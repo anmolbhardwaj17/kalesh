@@ -64,6 +64,83 @@ function levelsOf(parts, centre, budgets, classOf, raw = false) {
   return out;
 }
 
+/**
+ * Map `wheels.rim` {materials, r_max, rgb?, min_tris?, dark_below?} (P2-667): a file that draws tyre and rim in one
+ * material (the Rangeela's Tyre) has its rims shaded as rubber. Each piece (triangles joined by shared points, 0.1 mm)
+ * of a wheel part whose material matches and that lies wholly within r_max of the tyre's radius from the axis (spokes,
+ * barrel, disc, nuts, cap: the tyre's bead reaches further out) is reclassed metal (drawn as the rim class); with `rgb`,
+ * the pieces of `min_tris` triangles or more (default 500: spokes and barrel, not the cap or the nuts) darker than
+ * `dark_below` (vertex luminance, default 0.08: painted in the tyre's black) take that colour. Answers the new parts.
+ */
+export function rimPieces(parts, w, rim) {
+  if (!rim) return parts;
+  const mre = new RegExp(rim.materials || '.', 'i');
+  const rmax = (rim.r_max ?? 0.8) * w.r;
+  const minTris = rim.min_tris ?? 500;
+  const dark = rim.dark_below ?? 0.08;
+  const out = [];
+  for (const p of parts) {
+    if (!mre.test(p.mname || '')) {
+      out.push(p);
+      continue;
+    }
+    const nv = p.pos.length / 3;
+    const keyOf = new Map();
+    const pid = new Int32Array(nv);
+    for (let i = 0; i < nv; i++) {
+      const k = `${Math.round(p.pos[i * 3] * 1e4)},${Math.round(p.pos[i * 3 + 1] * 1e4)},${Math.round(p.pos[i * 3 + 2] * 1e4)}`;
+      let j = keyOf.get(k);
+      if (j === undefined) keyOf.set(k, (j = keyOf.size));
+      pid[i] = j;
+    }
+    const par = Int32Array.from({ length: keyOf.size }, (_, i) => i);
+    const root = (x) => {
+      while (par[x] !== x) {
+        par[x] = par[par[x]];
+        x = par[x];
+      }
+      return x;
+    };
+    for (let t = 0; t < p.idx.length; t += 3) {
+      const a = root(pid[p.idx[t]]);
+      par[root(pid[p.idx[t + 1]])] = a;
+      par[root(pid[p.idx[t + 2]])] = a;
+    }
+    const pieces = new Map();
+    for (let t = 0; t < p.idx.length; t += 3) {
+      const r = root(pid[p.idx[t]]);
+      let c = pieces.get(r);
+      if (!c) pieces.set(r, (c = { tris: [], far: 0, lum: 0 }));
+      c.tris.push(t);
+      for (let k = 0; k < 3; k++) {
+        const v = p.idx[t + k];
+        c.far = Math.max(c.far, Math.hypot(p.pos[v * 3 + 1] - w.centre[1], p.pos[v * 3 + 2] - w.centre[2]));
+        c.lum += (0.2126 * p.col[v * 4] + 0.7152 * p.col[v * 4 + 1] + 0.0722 * p.col[v * 4 + 2]) / 3;
+      }
+    }
+    const keep = [];
+    const metal = [];
+    let col = p.col;
+    for (const c of pieces.values()) {
+      const isRim = c.far <= rmax;
+      for (const t of c.tris) (isRim ? metal : keep).push(p.idx[t], p.idx[t + 1], p.idx[t + 2]);
+      if (isRim && rim.rgb && c.tris.length >= minTris && c.lum / c.tris.length < dark) {
+        if (col === p.col) col = Float32Array.from(p.col);
+        for (const t of c.tris) {
+          for (let k = 0; k < 3; k++) for (let a = 0; a < 3; a++) col[p.idx[t + k] * 4 + a] = rim.rgb[a];
+        }
+      }
+    }
+    if (!metal.length) {
+      out.push(p);
+      continue;
+    }
+    if (keep.length) out.push({ ...p, idx: Uint32Array.from(keep) });
+    out.push({ ...p, idx: Uint32Array.from(metal), cls: 'metal', col });
+  }
+  return out;
+}
+
 /** A copy of a flat part with only its triangles whose centre lies near wheel w (map `wheels.hub`). */
 export function nearWheel(p, w) {
   const keep = [];
@@ -79,6 +156,9 @@ export function visualWheels(flat, map, wheels, raw = false) {
   const vw = map.wheels.visual;
   if (!vw) return null;
   const calRe = map.wheels.caliper ? new RegExp(map.wheels.caliper, 'i') : null;
+  // map `wheels.caliper_nodes` (P2-569): the caliper by its node (the Rangeela's FL Brake shares the tyre's material)
+  const calNodeRe = map.wheels.caliper_nodes ? new RegExp(map.wheels.caliper_nodes, 'i') : null;
+  const isCal = (p) => (calRe && calRe.test(p.mname)) || (calNodeRe && calNodeRe.test(p.label));
   // map `wheels.hub` (P2-450): a node that holds the discs and calipers of all four wheels; each drawn wheel takes its
   // triangles near its own hub (centre within the radius on the axis plane, within 0.3 m across)
   const hubRe = map.wheels.hub ? new RegExp(map.wheels.hub, 'i') : null;
@@ -90,12 +170,12 @@ export function visualWheels(flat, map, wheels, raw = false) {
     const w = wheels[key];
     const own = flat.parts.filter((p) => re.test(p.label));
     const mine = own.concat(hubRe ? flat.parts.filter((p) => hubRe.test(p.label)).map((p) => nearWheel(p, w)).filter((p) => p.idx.length) : []);
-    const wheelParts = mine.filter((p) => !(calRe && calRe.test(p.mname)));
-    const calParts = mine.filter((p) => calRe && calRe.test(p.mname));
+    const wheelParts = rimPieces(mine.filter((p) => !isCal(p)), w, map.wheels.rim);
+    const calParts = mine.filter((p) => isCal(p));
     // the tyre's width: the x extent of what lies over 0.9 of the radius from the axis (tread and upper sidewall)
     let x0 = Infinity;
     let x1 = -Infinity;
-    for (const p of own.filter((q) => !(calRe && calRe.test(q.mname)))) {
+    for (const p of own.filter((q) => !isCal(q))) {
       for (let i = 0; i < p.pos.length; i += 3) {
         const d = Math.hypot(p.pos[i + 1] - w.centre[1], p.pos[i + 2] - w.centre[2]);
         if (d < w.r * 0.9) continue;

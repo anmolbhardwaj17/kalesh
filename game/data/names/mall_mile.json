@@ -1,0 +1,445 @@
+{
+ "area": "mall_mile",
+ "note": "Invented sign names for Mall Mile (GG-04): malls in a row on a main road under an elevated Metro, a Metro station on a bridge, car showrooms and hoardings. All invented parody names; no real mall, brand or company (P2-592).",
+ "scripts": {
+  "latn": "Latin (always present, fallback font)",
+  "deva": "Devanagari (optional)",
+  "arab": "Urdu Nastaliq (optional)"
+ },
+ "names": [
+  {
+   "kind": "mall_name",
+   "text": {
+    "latn": "Grand Gurugram Mall"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "mall_name",
+   "text": {
+    "latn": "Sunrise Square Mall"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "mall_name",
+   "text": {
+    "latn": "Emporia Arcade"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "mall_name",
+   "text": {
+    "latn": "Galleria Gold"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "mall_name",
+   "text": {
+    "latn": "Pinnacle Plaza Mall"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "mall_name",
+   "text": {
+    "latn": "Metro Walk Mall"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "mall_name",
+   "text": {
+    "latn": "Skyline Shopping Centre"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "mall_name",
+   "text": {
+    "latn": "Orchid Mall"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "mall_name",
+   "text": {
+    "latn": "Kingsway Mall"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "mall_name",
+   "text": {
+    "latn": "Crown Court Mall"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "mall_name",
+   "text": {
+    "latn": "Radiance Mall"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "mall_name",
+   "text": {
+    "latn": "Aurum Arcade"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "shop_board",
+   "text": {
+    "latn": "Fashion Factory Sale"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "shop_board",
+   "text": {
+    "latn": "Shoe Studio"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "shop_board",
+   "text": {
+    "latn": "Gadget Galaxy"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "shop_board",
+   "text": {
+    "latn": "Watch World"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "shop_board",
+   "text": {
+    "latn": "Perfume Palace"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "shop_board",
+   "text": {
+    "latn": "Jewel Junction"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "shop_board",
+   "text": {
+    "latn": "Kids Kingdom Toys"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "shop_board",
+   "text": {
+    "latn": "Home Haven Furnishing"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "shop_board",
+   "text": {
+    "latn": "Style Street Denim"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "shop_board",
+   "text": {
+    "latn": "Optic Express Eyes"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "shop_board",
+   "text": {
+    "latn": "Sweet Spot Mithai"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "shop_board",
+   "text": {
+    "latn": "Bag Bazaar"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "shop_board",
+   "text": {
+    "latn": "Smart Phones Hub"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "food_hall",
+   "text": {
+    "latn": "Food Plaza Level 3"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "food_hall",
+   "text": {
+    "latn": "Cinema Level 4"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "food_hall",
+   "text": {
+    "latn": "Cafe Court"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "food_hall",
+   "text": {
+    "latn": "Ice Cream Parlour"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "food_hall",
+   "text": {
+    "latn": "Pizza Pavilion"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "food_hall",
+   "text": {
+    "latn": "Biryani Bowl Counter"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "food_hall",
+   "text": {
+    "latn": "Burger Barn"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "metro",
+   "text": {
+    "latn": "Mall Mile Metro Station"
+   },
+   "weight": 6
+  },
+  {
+   "kind": "metro",
+   "text": {
+    "latn": "Towards Cyber City"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "metro",
+   "text": {
+    "latn": "Towards Qutub"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "metro",
+   "text": {
+    "latn": "Station Entry Stairs"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "metro",
+   "text": {
+    "latn": "Metro Feeder Auto Stand"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "metro",
+   "text": {
+    "latn": "Lift Platform 1"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "showroom",
+   "text": {
+    "latn": "Car Showroom Zone"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "showroom",
+   "text": {
+    "latn": "Used Cars Certified"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "showroom",
+   "text": {
+    "latn": "Two Wheeler Showroom"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "showroom",
+   "text": {
+    "latn": "Furniture Outlet"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "hoarding",
+   "text": {
+    "latn": "End Of Season Sale Up To 70 Off"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "hoarding",
+   "text": {
+    "latn": "Weekend Mega Sale"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "hoarding",
+   "text": {
+    "latn": "Win A Car Lucky Draw"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "hoarding",
+   "text": {
+    "latn": "Movie Night Tickets Half Price"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "hoarding",
+   "text": {
+    "latn": "New Launch Sector 70 Flats"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "hoarding",
+   "text": {
+    "latn": "Loan In 10 Minutes"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "road_sign",
+   "text": {
+    "latn": "MG Road"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "road_sign",
+   "text": {
+    "latn": "Sikanderpur Chowk"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "road_sign",
+   "text": {
+    "latn": "Cyber City 3 km"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "road_sign",
+   "text": {
+    "latn": "Flyover Ahead Keep Left"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "road_sign",
+   "text": {
+    "latn": "U Turn 400 m"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "road_sign",
+   "text": {
+    "latn": "No Parking Metro Pillars"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "bank_atm",
+   "text": {
+    "latn": "ATM Cash Here"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "bank_atm",
+   "text": {
+    "latn": "Currency Exchange"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "bank_atm",
+   "text": {
+    "latn": "Gold Loan Desk"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "bank_atm",
+   "text": {
+    "latn": "Insurance Help Desk"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "bus_stop",
+   "text": {
+    "latn": "Bus Stop Mall Mile"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "bus_stop",
+   "text": {
+    "latn": "Auto Rickshaw Stand"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "bus_stop",
+   "text": {
+    "latn": "Shuttle To Cyber City"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "bus_stop",
+   "text": {
+    "latn": "Cab Pickup Pillar 14"
+   },
+   "weight": 3
+  }
+ ]
+}

@@ -4,8 +4,8 @@
 // and towers (man_made=mast|tower with tower:type=communication, man_made=communications_tower). Every point goes
 // through the layout warp into world metres (harness/design/map/roads/warp.json, geoToWorld, the frame offset), then
 // stands on the composite city's tiles (game/world/tiles_city/index.json): a tower whose foot or any leg falls on
-// anything but bare ground or lawn (a road, a footway, a building, water, a deck overhead) slides along its line up to
-// 45 m, else it is left out and the span runs on to the next tower. A communication point on a building roof becomes a
+// anything but bare ground or lawn (a road, a footway, a building, water, a deck overhead), or whose leg square comes
+// within 2 m of a road, footway, deck or building (P2-665, power.ts KEEP_OFF), slides along its line up to 45 m, else it is left out and the span runs on to the next tower. A communication point on a building roof becomes a
 // rooftop pole; a share of the mid-rise roofs by building set carries one too (tools/infra/power.ts ROOF_SHARE).
 // Writes game/data/power_telecom.json (committed, small; the kinds table, towers, spans, telecom towers, rooftop
 // poles, beacon sites; the composite hash it stood on) and harness/reports/map/power/summary.json (the counts by
@@ -19,7 +19,7 @@ import { geoToWorld } from '../geo/projection.ts';
 import { loadWarp } from '../bake/frame/warp.ts';
 import { ZoneField } from '../bake/areas/zonemap.ts';
 import { bodies, corners, hull } from '../beacons/beacons.ts';
-import { BEACON_MIN_M, PYLONS, ROOF_POLE_H, TELECOM, feet, hash01, inside, kindForKv, lowPoint, pickBeacons, roofPole, telecomKind, thinLine, voltageKv, yawAt } from './power.ts';
+import { BEACON_MIN_M, KEEP_OFF, PYLON_CLEAR_M, PYLONS, ROOF_POLE_H, TELECOM, feet, hash01, inside, kindForKv, lowPoint, pickBeacons, roofPole, squareGrid, telecomKind, thinLine, voltageKv, yawAt } from './power.ts';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const WORLD = path.join(ROOT, 'game', 'world');
@@ -153,6 +153,10 @@ function stand(x, z, yaw, base) {
   const lo = Math.min(...ys);
   // a slope over 3 m across the foot: a lattice is not set there
   if (Math.max(...ys) - lo > 3) return null;
+  // (P2-665) the whole leg square on bare ground, and nothing to keep off (a road, a footway, a deck) within
+  // PYLON_CLEAR_M of it or over it
+  for (const [gx, gz] of squareGrid(x, z, yaw, base / 2, 1.5)) if (soft(gx, gz) === null) return null;
+  for (const [gx, gz] of squareGrid(x, z, yaw, base / 2 + PYLON_CLEAR_M, 1)) if ((under(gx, gz) ?? []).some((s) => KEEP_OFF.has(s.mat))) return null;
   return { y: lo, legs: ys.slice(1, 5) };
 }
 

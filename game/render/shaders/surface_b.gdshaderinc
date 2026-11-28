@@ -151,8 +151,21 @@ vec3 night_source(float h) {
 	float k = fract(h * 7.31 + 0.37);
 	// (P2-103: the cool tube a shade warmer and dimmer, so a tube lit room reads as a room in the night, not a pale blue
 	// white pane: a 6500 K tube seen through glass and curtains from the street is a soft cool white)
-	vec3 c = k < 0.42 ? vec3(1.0, 0.6, 0.3) : (k < 0.7 ? vec3(1.0, 0.8, 0.56) : (k < 0.95 ? vec3(0.8, 0.88, 0.86) : vec3(0.42, 0.55, 0.9)));
-	return c * (k < 0.7 ? 0.55 + 0.45 * fract(h * 13.7) : (k < 0.95 ? 0.45 + 0.3 * fract(h * 13.7) : 0.45));
+	// (P2-664, owner 2026-11-28 "every window the same yellow": Delhi homes burn LED battens and tubes as much as warm
+	// bulbs; a third cool white, a quarter neutral white, a quarter warm bulb, the rest warm CFL, a television's blue
+	// and the odd dim night lamp; levels from 0.3 to 1, so no two neighbours glow alike)
+	vec3 c = k < 0.3 ? vec3(0.78, 0.88, 0.95) : (k < 0.55 ? vec3(1.0, 0.9, 0.76) : (k < 0.8 ? vec3(1.0, 0.62, 0.32)
+		: (k < 0.92 ? vec3(1.0, 0.78, 0.52) : (k < 0.97 ? vec3(0.42, 0.55, 0.9) : vec3(1.0, 0.55, 0.3)))));
+	float lv = 0.45 + 0.55 * fract(h * 13.7);
+	return c * (k < 0.97 ? lv : 0.25) * (k < 0.3 ? 0.85 : 1.0);
+}
+
+// (P2-664) the share of a building's windows lit at night (owner 2026-11-28: "almost every window is lit, the same on
+// every floor"): by the night (0.12 at dusk's start, 0.45 at full night), by the building (`b`: some mostly dark, some
+// mostly lit), by the floor (`f`: lit floors come in clusters, a whole floor dark or most of it lit) and by the use
+// (`sm`: 1 a home, about 0.45 an office, dark late). Mean about 0.49 for homes at 22:00, a floor from 0.09 to 1.
+float window_share(float b, float f, float sm) {
+	return (0.14 + 0.4 * kit_night) * mix(0.45, 1.45, b) * mix(0.35, 1.55, f) * sm;
 }
 
 // the light across a lit pane (`q` 0..1 over the pane, v down): brightest high up round the room's lamp (a lit ceiling
@@ -163,47 +176,94 @@ float pane_glow(vec2 q, float h) {
 	return g * (1.0 - 0.5 * smoothstep(0.6, 0.85, q.y) * step(0.45, fract(h * 5.3)));
 }
 
+// (P2-664) what hangs inside a pane (`q` 0..1 over it, v down; `h` the window's draw): answers the light's filter
+// through it (rgb, linear factor) and how much of the pane it covers (a). An office (`office`): a roller blind let down
+// to some height, vertical blinds part drawn, or tinted glass, all grey, white or beige. A home: a pair of cloth curtains
+// in a muted colour, gathered unevenly to the sides with uneven folds and a gap, a single curtain pulled to one side,
+// a thin net, or nothing. Cloth passes a soft dim share of the room's light; fine detail averages out under a pixel.
+vec4 window_dress(float h, vec2 q, float fw, float detail_on, bool office) {
+	float cs = fract(h * 41.7);
+	float e = max(fw, 0.004);
+	if (office) {
+		int bc = int(fract(h * 11.9) * 2.999);
+		vec3 bcol = bc == 0 ? vec3(0.62, 0.62, 0.6) : (bc == 1 ? vec3(0.66, 0.62, 0.55) : vec3(0.5, 0.52, 0.53));
+		if (cs < 0.4) {
+			// a roller blind let down to `lev` of the pane: an even translucent sheet, its bottom bar a dark line
+			float lev = 0.25 + 0.7 * fract(h * 3.7);
+			float cov = 1.0 - smoothstep(lev - e, lev + e, q.y);
+			float bar = (1.0 - smoothstep(0.012 - e, 0.012 + e, abs(q.y - lev))) * detail_on;
+			return vec4(bcol * (1.0 - 0.7 * bar), cov);
+		} else if (cs < 0.75) {
+			// vertical blinds, the slats turned part open (the light between them), drawn back from one side
+			float drawn = fract(h * 5.3) * 0.6;
+			bool left = fract(h * 9.1) > 0.5;
+			float u = left ? q.x : 1.0 - q.x;
+			float cov = smoothstep(drawn - e, drawn + e, u);
+			float slat = mix(0.8, 0.55 + 0.45 * smoothstep(0.1, 0.35, abs(fract(q.x * 11.0) - 0.5)), detail_on);
+			return vec4(bcol * slat, cov);
+		}
+		// tinted glass, no blind: the room behind a grey or bronze film (a negative cover: a film, not a cloth)
+		return vec4(fract(h * 2.9) < 0.5 ? vec3(0.55, 0.6, 0.62) : vec3(0.62, 0.56, 0.48), -1.0);
+	}
+	int cp = int(fract(h * 11.9) * 5.999);
+	// muted cloth of Delhi homes, washed and sun faded: dusty maroon, ochre, sage, faded blue, cream, old rose
+	vec3 cc = cp == 0 ? vec3(0.5, 0.3, 0.27) : (cp == 1 ? vec3(0.66, 0.56, 0.38) : (cp == 2 ? vec3(0.48, 0.53, 0.43)
+		: (cp == 3 ? vec3(0.44, 0.48, 0.56) : (cp == 4 ? vec3(0.8, 0.75, 0.64) : vec3(0.64, 0.5, 0.47)))));
+	// cloth passes under half the light, the folds' backs a little more, their crowns less: uneven folds, closer where
+	// the cloth is gathered
+	float fq = 26.0 + 22.0 * fract(h * 2.3);
+	float fold = 0.72 + 0.28 * sin(q.x * fq + 2.6 * sin(q.x * 6.3 + h * 9.0) + h * 20.0);
+	fold = mix(1.0, fold, detail_on);
+	vec3 cloth = cc * 0.48 * fold;
+	if (cs < 0.45) {
+		// a pair drawn to the sides, each gathered to its own width, a gap of room light between them; the top of the
+		// gap a little narrower where the cloth hangs from the rod
+		float cl = 0.1 + 0.35 * fract(h * 3.7);
+		float cr = 0.1 + 0.35 * fract(h * 5.3);
+		float sag = 0.05 * (1.0 - q.y);
+		float cov = max(1.0 - smoothstep(cl + sag - e, cl + sag + e, q.x), smoothstep(1.0 - cr - sag - e, 1.0 - cr - sag + e, q.x));
+		return vec4(cloth, cov);
+	} else if (cs < 0.62) {
+		// one curtain pulled most of the way to one side, its edge leaning where it was tucked
+		float w = 0.3 + 0.45 * fract(h * 6.1);
+		bool left = fract(h * 9.1) > 0.5;
+		float u = left ? q.x : 1.0 - q.x;
+		float edge = w + 0.08 * (q.y - 0.5);
+		return vec4(cloth, 1.0 - smoothstep(edge - e, edge + e, u));
+	} else if (cs < 0.76) {
+		// a thin net across: the light comes through it whitened and softened
+		return vec4(vec3(0.82, 0.8, 0.74) * mix(1.0, 0.88 + 0.12 * sin(q.x * 70.0 + h * 11.0), detail_on), 0.7);
+	}
+	return vec4(vec3(1.0), 0.0);
+}
+
 // a lit window at night (P2-052, WORLD_LOGIC.md 1: lit windows vary, not all at once; P2-100: a frame, a mullion and a
 // transom, the light falling off across the pane, curtains, a blind or a sheer, and the source's colour, so a far
 // window is not a flat cream slab): `h` the window's own draw, `b` a draw per building, `q` 0..1 over the pane (v
 // down), `fw` how much of the pane a pixel spans (fine detail averages out once it is under a pixel). The share of lit
-// windows rises with the night (0.15 at dusk's start to 0.6) and differs per building (some dark, some most lit).
-vec3 lit_window(float h, float b, vec2 q, float fw) {
+// windows is window_share (P2-664): by the night, the building `b`, the floor `f` and the use `sm` (under 0.9 an
+// office: blinds and tinted glass, window_dress).
+vec3 lit_window(float h, float b, float f, float sm, vec2 q, float fw) {
 	if (kit_night <= 0.001) {
 		return vec3(0.0);
 	}
-	float share = (0.15 + 0.45 * kit_night) * mix(0.35, 1.6, b);
+	float share = window_share(b, f, sm);
 	if (h >= share) {
 		return vec3(0.0);
 	}
 	vec3 light = night_source(h) * pane_glow(q, h);
-	float cs = fract(h * 41.7);
-	int cp = int(fract(h * 11.9) * 5.999);
-	vec3 cc = cp == 0 ? vec3(0.62, 0.2, 0.16) : (cp == 1 ? vec3(0.85, 0.62, 0.25) : (cp == 2 ? vec3(0.32, 0.5, 0.34)
-		: (cp == 3 ? vec3(0.35, 0.42, 0.7) : (cp == 4 ? vec3(0.95, 0.88, 0.75) : vec3(0.8, 0.45, 0.55)))));
 	float detail_on = 1.0 - smoothstep(0.04, 0.12, fw);
-	float fold = mix(1.0, 0.72 + 0.28 * sin(q.x * 44.0 + h * 20.0), detail_on);
-	float cov = 0.0;
-	if (cs < 0.4) {
-		// a pair of curtains drawn to the sides
-		float cl = 0.12 + 0.3 * fract(h * 3.7);
-		float cr = 0.12 + 0.3 * fract(h * 5.3);
-		cov = max(1.0 - smoothstep(cl - fw, cl + fw, q.x), smoothstep(1.0 - cr - fw, 1.0 - cr + fw, q.x));
-	} else if (cs < 0.62) {
-		// a sheer drawn across: the light comes through it, coloured and softened
-		cov = 0.75;
-	} else if (cs < 0.72) {
-		// a blind: slats across, the light between them
-		cov = mix(0.55, 0.85 * step(0.45, fract(q.y * 11.0)), detail_on);
-		cc = vec3(0.78, 0.7, 0.56);
-	}
-	light = mix(light, light * cc * 1.25 * fold, cov);
+	// (P2-664, owner 2026-11-28 "flat panels with even stripes, candy colours, lit like a sign") the window's
+	// treatment by the building's use: an office keeps blinds and tinted glass, a home cloth curtains in muted colours,
+	// gathered unevenly and partly open, the light through the cloth softer and dimmer than through the open glass
+	vec4 tr = window_dress(h, q, fw, detail_on, sm < 0.9);
+	light = mix(light, light * tr.rgb, abs(tr.a));
 	// the frame round the pane, its mullion and transom (thin dark bars, averaged once under a pixel)
 	float ed = min(min(q.x, 1.0 - q.x), min(q.y, 1.0 - q.y));
-	float f = max(1.0 - smoothstep(0.045 - fw, 0.045 + fw, ed), 1.0 - smoothstep(0.022 - fw, 0.022 + fw, abs(q.x - 0.5)));
-	f = max(f, 1.0 - smoothstep(0.018 - fw, 0.018 + fw, abs(q.y - 0.3)));
+	float fr = max(1.0 - smoothstep(0.045 - fw, 0.045 + fw, ed), 1.0 - smoothstep(0.022 - fw, 0.022 + fw, abs(q.x - 0.5)));
+	fr = max(fr, 1.0 - smoothstep(0.018 - fw, 0.018 + fw, abs(q.y - 0.3)));
 	// capped gain (P2-052 round 2): the brightest pane peaks near 0.45 (night's exposure is 1.45 under the filmic curve)
-	return light * (1.0 - 0.85 * f) * 0.45 * kit_night;
+	return light * (1.0 - 0.85 * fr) * 0.45 * kit_night;
 }
 
 // interior mapping (P2-056): `f` the point on the room's open front in metres (x right, y down), `r` the view ray in the
@@ -610,7 +670,8 @@ void fragment() {
 				// (P2-100) the pane's own frame, v down, and how much of it one pixel spans
 				vec2 wq = vec2((fu - 0.32) / 0.36, 1.0 - (fv - 0.26) / 0.48);
 				float wfw = max(length(vec2(s_dkx.x, s_dky.x)) / 0.36, length(vec2(s_dkx.y, s_dky.y)) / 0.48);
-				emit = lit_window(wh, hash12(tint.rg * 97.0 + tint.b * 13.0), wq, wfw);
+				float wb = hash12(tint.rg * 97.0 + tint.b * 13.0);
+				emit = lit_window(wh, wb, hash12(vec2(floor(k_uv.y) * 1.73, wb * 31.0) + 2.9), 1.0, wq, wfw);
 				if (kit_rooms_on > 0.5 && kit_night < 0.65 && length(VERTEX) < 140.0) {
 					// (P2-056 attempt 2) by day a lived-in room behind the far pane, a home or an office, about one in
 					// eight dark, in the street's light with the street mirrored in the glass, as the modules' windows
@@ -664,6 +725,17 @@ void fragment() {
 				sh_acc = hs0 < 0.45 ? vec3(0.5, 0.51, 0.5) : sacc;
 			} else {
 				srgb = tint;
+				if (k_uv.y >= 1.0 && kit_night > 0.001) {
+					// (P2-664, owner 2026-11-28 "the lit windows light nothing around them") a lit window's light on its own
+					// wall: a soft spill on the sill and the wall under it, a little round the frame, in its source's colour
+					float sw = hash12(floor(k_uv) + vec2(3.1, 7.7));
+					float sb = hash12(tint.rg * 97.0 + tint.b * 13.0);
+					if (sw < window_share(sb, hash12(vec2(floor(k_uv.y) * 1.73, sb * 31.0) + 2.9), 1.0)) {
+						float dx = max(abs(fu - 0.5) - 0.18, 0.0);
+						float d = length(vec2(dx, max(0.26 - fv, 0.0) * 1.3 + max(fv - 0.74, 0.0) * 3.0));
+						emit = night_source(sw) * to_linear(tint) * exp(-d * 10.0) * 0.14 * kit_night;
+					}
+				}
 			}
 			float sdist = length(VERTEX);
 			if (shell_signs > 0.001 && sdist < 120.0 && k_uv.y >= 0.0) {
@@ -921,7 +993,9 @@ void fragment() {
 				// glass: lit from inside at night, per window (the bay's draw) and per building (its wall colour)
 				// (P2-100: panes of glazing about 1.4 by 1.6 m, each with its own draw)
 				vec2 gq = tuv / vec2(1.4, 1.6);
-				emit = lit_window(fract(k_var2 + hash12(floor(gq) + 0.5) * 0.37), hash12(tint.rg * 97.0 + tint.b * 13.0), fract(gq), max((abs(tuv_dx.x) + abs(tuv_dy.x)) / 1.4, (abs(tuv_dx.y) + abs(tuv_dy.y)) / 1.6));
+				// (P2-664) a glazed wall is an office's: lit by floors, dark late, its panes behind blinds or tinted
+				float gb = hash12(tint.rg * 97.0 + tint.b * 13.0);
+				emit = lit_window(fract(k_var2 + hash12(floor(gq) + 0.5) * 0.37), gb, hash12(vec2(floor(gq.y * 0.5) * 1.73, gb * 31.0) + 2.9), 0.45, fract(gq), max((abs(tuv_dx.x) + abs(tuv_dy.x)) / 1.4, (abs(tuv_dx.y) + abs(tuv_dy.y)) / 1.6));
 			}
 			if (L == 7 && !kit_shell && k_uv.x >= 100.0) {
 				// (P2-313 round 2) a garment on a cloth shop's rail or rod (goods_b.gdshaderinc goods_cloth)
@@ -1152,7 +1226,11 @@ void fragment() {
 			bool dark = room >= ROOM_N || kit_rooms_on < 0.5;
 			// a building's windows light as a group, a shop's tube lights are on most nights
 			float bld = hash12(tint.rg * 97.0 + tint.b * 13.0);
-			float lit_share = win ? (0.15 + 0.45 * kit_night) * mix(0.35, 1.6, bld) : 0.88;
+			// (P2-664) a window's share by the night, the building, its floor (the module's height: whole floors dark or
+			// most lit) and its use (an office, its room or a glass strip, dark late)
+			bool office = room == 8 || wide;
+			float flr = hash12(vec2(floor(MODEL_MATRIX[3].y / 2.9 + 0.5) * 1.73, bld * 31.0) + 2.9);
+			float lit_share = win ? window_share(bld, flr, office ? 0.45 : 1.0) : 0.88;
 			bool lit = k_var2 < lit_share;
 			float nt = smoothstep(0.25, 0.65, kit_night);
 			sk = 3;
@@ -1219,24 +1297,21 @@ void fragment() {
 				inside = mix(day_in, night_in, nt) * (wide ? vec3(0.78, 0.86, 0.9) : vec3(1.0));
 				col = mix(day, ngt, nt) * 0.05;
 				if (win) {
-					// curtains on the inside of the pane: none, a pair drawn to the sides, or a thin net, in the
-					// colours of Delhi homes; folds every few centimetres, lit from behind at night
+					// curtains and blinds on the inside of the pane (P2-664, window_dress): an office's blinds or tinted
+					// glass, a home's muted cloth gathered unevenly; at night the room's own light comes through the cloth
+					// softened and dimmed, falling off across the pane as the room's light does (not an even sheet)
 					float wu = wide ? fract(k_uv.x * 2.0) : (k_uv.x - 0.3) / 0.4;
-					float cw = fract(hb * 7.13);
-					float cl = cw < 0.3 ? 0.0 : (cw < 0.85 ? 0.12 + 0.3 * fract(hb * 3.7) : 0.0);
-					float cr = cw < 0.3 ? 0.0 : (cw < 0.85 ? 0.12 + 0.3 * fract(hb * 5.3) : 0.0);
-					float net = cw >= 0.85 ? 0.55 : 0.0;
-					int cp = int(fract(hb * 11.9) * 5.999);
-					vec3 cc = cp == 0 ? vec3(0.45, 0.12, 0.1) : (cp == 1 ? vec3(0.62, 0.48, 0.16) : (cp == 2 ? vec3(0.2, 0.32, 0.22)
-						: (cp == 3 ? vec3(0.22, 0.28, 0.45) : (cp == 4 ? vec3(0.7, 0.62, 0.5) : vec3(0.5, 0.3, 0.35)))));
-					cc = to_linear(cc);
-					float fold = 0.72 + 0.28 * sin(k_uv.x * rw * 38.0 + hb * 20.0);
-					float cov = max(max(step(wu, cl), step(1.0 - cr, wu)), net);
-					if (cov > 0.0) {
-						vec3 cloth = (net > 0.0 ? to_linear(vec3(0.82, 0.8, 0.74)) : cc) * fold;
-						col = mix(col, cloth * 0.5, cov);
-						inside = mix(inside, cloth * (nt * (lit ? 0.45 : 0.0) + (1.0 - nt) * (kit_room_day * 0.6)), cov);
-						rough = mix(rough, 0.9, cov * (1.0 - glass * 0.5));
+					vec2 cq = vec2(wu, clamp((k_uv.y - 0.22) / 0.58, 0.0, 1.0));
+					float cfw = length(vec2(s_dkx.x, s_dky.x)) / (wide ? 0.5 : 0.4);
+					vec4 tr = window_dress(hb, cq, cfw, 1.0 - smoothstep(0.04, 0.12, cfw), office);
+					if (tr.a < 0.0) {
+						inside *= tr.rgb;
+					} else if (tr.a > 0.0) {
+						vec3 cloth = to_linear(tr.rgb);
+						col = mix(col, cloth * 0.5, tr.a);
+						vec3 thru = mix(vec3(luma(inside)), inside, 0.35) * tr.rgb * 1.15 * (lit ? 1.0 : 0.0);
+						inside = mix(inside, thru * nt + cloth * (1.0 - nt) * (kit_room_day * 0.6), tr.a);
+						rough = mix(rough, 0.9, tr.a * (1.0 - glass * 0.5));
 					}
 				}
 			}
@@ -1709,7 +1784,27 @@ void fragment() {
 	if (!vertical && wnrm.y > 0.9) {
 		float rb = hash12(tint.rg * 53.0 + tint.b * 7.0 + 0.37);
 		col *= mix(0.86, 1.12, rb) * mix(vec3(1.0), vec3(1.05, 1.0, 0.9), step(0.6, fract(rb * 7.3)));
-		emit += vec3(1.0, 0.68, 0.4) * col * step(0.72, fract(rb * 13.1)) * 0.2 * kit_night;
+		// (P2-664, owner 2026-11-28 "roofs read as flat pale beige slabs, brighter than the walls at night") a terrace sees
+		// only the dark sky at night: its pale concrete greys and dims with the night, so the roofscape sits under the
+		// walls with their lit windows, not over them (the sky fill lands full on a flat top and half on a wall)
+		// (the shells' tops only: a shop's step or a plinth in front of a module keeps its tone under the street lamps)
+		if (kit_shell) {
+			col = mix(col, vec3(luma(col)) * vec3(0.97, 0.98, 1.0), 0.45 * kit_night) * (1.0 - 0.5 * kit_night);
+		}
+		// a terrace bulb or a stair head's light, not a glowing slab: a few small warm pools on the roofs, each round a
+		// point (cells of 9 m, about one in ten lit), bright at its bulb and gone 1.5 m out
+		if (kit_shell && kit_night > 0.001) {
+			vec2 rc = floor(wpos.xz / 9.0);
+			float rh = hash12(rc * 1.37 + 5.3);
+			if (rh < 0.1) {
+				vec2 bp = (rc + 0.15 + 0.7 * vec2(fract(rh * 17.3), fract(rh * 31.7))) * 9.0;
+				float bd = length(wpos.xz - bp);
+				vec3 bc = fract(rh * 53.1) < 0.85 ? vec3(1.0, 0.66, 0.38) : vec3(0.85, 0.88, 0.9);
+				// (from 40 to 70 m out only: there the bulb itself is under a pixel; nearer, a pool with no fitting on the
+				// terrace would break "light has a source", WORLD_LOGIC.md 1)
+				emit += bc * col * exp(-bd * bd * 1.6) * 1.2 * kit_night * smoothstep(40.0, 70.0, length(VERTEX));
+			}
+		}
 	}
 #endif
 #ifdef KIT

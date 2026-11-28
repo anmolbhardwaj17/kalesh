@@ -1,0 +1,201 @@
+{
+  "_doc": "Chassis spec suv_awd (harness/design/VEHICLE_PLATFORM.md section 2, P2-569): a big luxury SUV on an aluminium monocoque, front engine, permanent four wheel drive, double wishbones front and rear on air springs (the Maroota Rangeela on the Range Rover Sport L494). The shell is the body mass; this file is the running gear. Its fit ranges hold the suv_rangeela sheet with at least 3 percent to spare (game/tests/test_small_chassis.gd prints the table). Units: metres, kilograms, newtons, seconds, rpm. Front is -Z, right is +X, up is +Y, never mirrored. Ranges are [low, high].",
+  "id": "suv_awd",
+  "name": "Big SUV, front engine, four wheel drive",
+  "frame": "monocoque",
+  "fit": {
+    "_doc": "From the suv_rangeela sheet: wheelbase 2.923 m, tracks 1.69 and 1.685 m (proxies), tyre radius 0.39 m (275/45 R21); each range reaches at least 3 percent past them. Ground clearance from 0.18 m (the sheet 0.213 m) to 0.36 m (the imported body measures its sill, 0.315 m on the file).",
+    "wheelbase_m": [
+      2.75,
+      3.05
+    ],
+    "track_front_m": [
+      1.55,
+      1.78
+    ],
+    "track_rear_m": [
+      1.55,
+      1.78
+    ],
+    "ground_clearance_m": [
+      0.18,
+      0.36
+    ],
+    "tyre_radius_m": [
+      0.36,
+      0.42
+    ]
+  },
+  "mass": {
+    "_doc": "kg is the running gear without the shell (the 3.0 V6 diesel, the 8-speed box, the transfer case, both axles and subframes, the air springs): with the body 1,355 kg it makes the sheet 2,115 kg (a stand-in inside the DE range 2,083 to 2,471). front_share: the V6 over the front axle.",
+    "kg": 760,
+    "centre_height_m": 0.55,
+    "front_share": 0.55,
+    "unsprung_corner_kg": 55
+  },
+  "_ride": "P2-549: k = m (2 pi f)^2 per corner and c = 2 zeta sqrt(k m) (chassis_fit.gd) on the sheet masses; ride_hz (rear 10 to 15 percent over the front) and damping 0.28 bump, 0.55 rebound sit in the passenger car band (road cars 1 to 1.5 Hz: hpacademy.com/courses/suspension-tuning-and-optimization/foundation-concepts-suspension-frequency; damping ratio 0.2 to 0.4 and rebound over bump: bamason2.github.io/ttc066-module/notes/Section_5.html), kept as P2-447 set them. travel_bump_m is the small car class (no maker publishes it). wheelhouse_m: the tyre may rise that far behind the arch lip into the wheelhouse (a real car's liner; the imported bodies measure only the lip, 25 mm over the Balloono's tyre), so the fit keeps the bump travel (it cut it to 1 mm on the Balloono, 25 mm on the Desire: the cars stood on their bump stops, the kerb bounce of the owner note 2026-11-27).",
+  "front": {
+    "kind": "double_wishbone_air",
+    "ride_hz": 1.1,
+    "damping_bump": 0.26,
+    "damping_rebound": 0.5,
+    "travel_bump_m": 0.11,
+    "wheelhouse_m": 0.1,
+    "travel_droop_m": 0.12,
+    "anti_roll_n_per_m": 30000,
+    "bump_stop": {
+      "last_m": 0.02,
+      "rate_x": 4
+    }
+  },
+  "rear": {
+    "kind": "double_wishbone_air",
+    "ride_hz": 1.25,
+    "damping_bump": 0.26,
+    "damping_rebound": 0.5,
+    "travel_bump_m": 0.12,
+    "wheelhouse_m": 0.1,
+    "travel_droop_m": 0.13,
+    "anti_roll_n_per_m": 18000,
+    "bump_stop": {
+      "last_m": 0.02,
+      "rate_x": 4
+    }
+  },
+  "roll": {
+    "_doc": "A tall SUV held by active anti-roll on the real car: lean a touch over the big saloon, the roll axis higher.",
+    "deg_per_g": 6.5,
+    "axis_height_m": 0.2
+  },
+  "pitch": {
+    "anti_dive": 0.2
+  },
+  "steering": {
+    "_doc": "turning_circle_m: 12.3 m, a stand-in for a 2.92 m wheelbase SUV (no page read gave the L494 figure); the rest as sedan_rwd.",
+    "turning_circle_m": 12.3,
+    "ackermann": 0.5,
+    "rate_rad_s": 1,
+    "return_rad_s": 1.8,
+    "cut_max": 0.6,
+    "cut_kmh": 170
+  },
+  "engine": "tdv6_258",
+  "engines": {
+    "tdv6_258": {
+      "_doc": "3.0 V6 diesel (TDV6) of the L494: 190 kW at 4,000 rpm, 600 N m at 2,000 rpm (suv_rangeela sheet, de.wikipedia). Gearbox: the ZF 8HP70 ratios and a 3.73 final drive as a named proxy (no page read gave them).",
+      "idle_rpm": 750,
+      "redline_rpm": 4500,
+      "torque_nm": [
+        [
+          750,
+          330
+        ],
+        [
+          1250,
+          480
+        ],
+        [
+          1750,
+          600
+        ],
+        [
+          2250,
+          600
+        ],
+        [
+          3000,
+          560
+        ],
+        [
+          4000,
+          454
+        ],
+        [
+          4500,
+          390
+        ]
+      ],
+      "engine_brake_nm": 70,
+      "cylinders": 6,
+      "fuel": "diesel",
+      "gearbox": {
+        "ratios": [
+          4.71,
+          3.14,
+          2.11,
+          1.67,
+          1.29,
+          1,
+          0.84,
+          0.67
+        ],
+        "reverse": 3.32,
+        "final_drive": 3.73,
+        "efficiency": 0.86,
+        "shift_up_rpm": 4200,
+        "shift_down_rpm": 1400,
+        "shift_time_s": 0.25,
+        "launch_rpm": 1800
+      }
+    }
+  },
+  "gearbox": {
+    "_doc": "The default engine box.",
+    "ratios": [
+      4.71,
+      3.14,
+      2.11,
+      1.67,
+      1.29,
+      1,
+      0.84,
+      0.67
+    ],
+    "reverse": 3.32,
+    "final_drive": 3.73,
+    "efficiency": 0.86,
+    "shift_up_rpm": 4200,
+    "shift_down_rpm": 1400,
+    "shift_time_s": 0.25,
+    "launch_rpm": 1800
+  },
+  "drive": {
+    "_doc": "Permanent four wheel drive, a Torsen centre differential sharing the torque about evenly (de.wikipedia, Antriebe).",
+    "layout": "all",
+    "front_share": 0.5
+  },
+  "wheels": {
+    "tyre": "275/45 R21",
+    "radius_m": 0.39,
+    "width_m": 0.275,
+    "rim": "21 x 9.5",
+    "mass_kg": 30
+  },
+  "tyres": {
+    "_hop_hz": "P2-549 hop_hz: the wheel hop frequency of the unsprung corner (passenger cars 10 to 20 Hz: arxiv.org/pdf/2609.22205; a quarter car with 43 kg on a 100 kN/m tyre, 7.7 Hz: arxiv.org/pdf/2101.12629); 12 Hz on the 30 kg corner gives the tyre's radial rate 171 kN/m, the only give past full bump (the stop is solid). Before it the stop past full bump was 14 times the spring rate, about 320 kN/m on the Balloono, and threw the body.",
+    "hop_hz": 12,
+    "_doc": "Road tyre grip: a wide 275 tyre on a heavy SUV.",
+    "grip_front": 1.05,
+    "grip_rear": 1.05,
+    "grip_handbrake": 0.5,
+    "side_front": 1.2,
+    "side_rear": 1.1,
+    "side_damp": 0.2
+  },
+  "brakes": {
+    "_doc": "No published 100 to 0 for the L494 TDV6 on the pages read (sheet): a stand-in for a 2.1 t SUV on big discs.",
+    "stop_from_100_m": 38,
+    "front_share": 0.64,
+    "handbrake_share_of_rear": 0.5,
+    "disc_m": 0.35
+  },
+  "drag": {
+    "rolling": 0.013
+  },
+  "exhaust": {
+    "pipes": 2,
+    "side": "rear_left",
+    "tip_m": 0.08,
+    "sound": "V6 diesel, deep hum"
+  }
+}
