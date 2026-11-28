@@ -177,7 +177,7 @@ func test_parked_kinds_draw_delivered_models_as_banded_multimeshes() -> void:
 		return
 	var dir := Check.tmp_dir("plots_test2")
 	DirAccess.make_dir_recursive_absolute(dir + "plots")
-	var rec := {"p": [["sedan", 10.0, 0.0, 20.0, 0.0, 0.3], ["sedan", 16.0, 0.0, 20.0, 0.0, 0.7], ["erick", 22.0, 0.0, 20.0, 0.0, 0.5]], "w": [], "l": []}
+	var rec := {"p": [["sedan", 10.0, 0.0, 20.0, 0.0, 0.3], ["sedan", 16.0, 0.0, 20.0, 0.0, 0.7], ["cycle_rick", 22.0, 0.0, 20.0, 0.0, 0.5]], "w": [], "l": []}
 	var f := FileAccess.open(dir + "plots/0_0.json", FileAccess.WRITE)
 	f.store_string(JSON.stringify(rec))
 	f.close()
@@ -185,7 +185,7 @@ func test_parked_kinds_draw_delivered_models_as_banded_multimeshes() -> void:
 	var sys = PlotDress.new(root, dir, {"tiles": {"0_0": 3}})
 	var tile := {"key": Vector2i(0, 0), "origin": Vector3(0, 100, 0)}
 	var part: Dictionary = sys.prepare(tile)
-	t.ok(int(part.vehicles) == 3 and int(part.models) == 2, "two sedans from models, the e-rickshaw a stand-in (%d, %d)" % [part.vehicles, part.models])
+	t.ok(int(part.vehicles) == 3 and int(part.models) == 2, "two sedans from models, the cycle rickshaw a stand-in (P2-653: the e-rickshaw is a model now) (%d, %d)" % [part.vehicles, part.models])
 	var rows := 0
 	for id: String in part.groups:
 		rows += (part.groups[id].pos as PackedVector3Array).size()

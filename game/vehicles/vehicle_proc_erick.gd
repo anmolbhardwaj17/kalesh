@@ -22,6 +22,11 @@ const TRACK := 0.45
 const REXINE := Color("#2a1f1d")
 const STEEL := Color("#9a9fa3")
 const BLACK := Color("#1c1d1e")
+## The rolled side curtain (a dark blue grey tarpaulin) and the rod steps per span of its sag.
+const CURTAIN := Color("#3c444a")
+const CURTAIN_STEPS := 3
+## Word lengths (letters) of the front route sticker and the rear slogan sticker.
+const ROUTE_WORDS := [[7, 2, 3, 4], [4, 6, 3]]
 
 
 ## Builds the body into the two sinks; base is the paint class grey, glass the glass colour. Returns the model meta.
@@ -145,10 +150,59 @@ static func _canopy(big: Geo.Sink, small: Geo.Sink, base: Color, hl: float) -> v
 		for z: float in [0.4, 1.1]:
 			big.rod("metal", STEEL, Vector3(sx * 0.475, 0.79, z), Vector3(sx * 0.5, ROOF_Y + 0.005, z), 0.017, Geo.SEG_SMALL)
 		small.rod("metal", STEEL, Vector3(sx * 0.48, 1.12, 0.4), Vector3(sx * 0.49, 1.12, 1.1), 0.013, Geo.SEG_THIN)
-		# the side curtain rolled up, tied with two straps
-		small.rod("trim", Color("#3c444a"), Vector3(sx * 0.525, ROOF_Y - 0.035, -0.75), Vector3(sx * 0.525, ROOF_Y - 0.035, 1.3), 0.032, Geo.SEG_SMALL)
+		# the side curtain rolled up, tied with two straps; the roll sags between the straps and the ends (P2-653)
+		_curtain(small, sx)
 		for z: float in [-0.2, 0.85]:
 			small.box("dark", BLACK, Vector3(sx * 0.525, ROOF_Y - 0.035, z), Vector3(0.075, 0.08, 0.025))
+	_route_stickers(small, z0, z1)
+
+
+## The rolled curtain of one side (sx): a chain of short rods from the front end through the two straps to the rear
+## end, each span hanging a few cm in its middle (a parabola), the rolled cloth heavier than a straight bar.
+static func _curtain(small: Geo.Sink, sx: float) -> void:
+	var y := ROOF_Y - 0.035
+	var holds: Array[float] = [-0.75, -0.2, 0.85, 1.3]
+	var sags: Array[float] = [0.03, 0.045, 0.025]
+	for i in 3:
+		var za := holds[i]
+		var zb := holds[i + 1]
+		var prev := Vector3(sx * 0.525, y, za)
+		for k in range(1, CURTAIN_STEPS + 1):
+			var t := float(k) / CURTAIN_STEPS
+			# the roll swings out a little as it sags (it hangs off the roof edge, outboard of the poles)
+			var drop := 4.0 * t * (1.0 - t) * sags[i]
+			var p := Vector3(sx * (0.525 + drop * 0.25), y - drop, lerpf(za, zb, t))
+			small.rod("trim", CURTAIN, prev, p, 0.032, Geo.SEG_SMALL)
+			prev = p
+
+
+## Route stickers (P2-653; Delhi e-rickshaws carry the route and the owner's slogans as printed vinyl): a long white
+## strip with red lettering on the front valance (the route), a yellow one with dark lettering on the rear valance,
+## each with its face a 4 mm step proud of the valance, the letters a further 4 mm. Words are blocks of letter width (no real names).
+static func _route_stickers(small: Geo.Sink, z0: float, z1: float) -> void:
+	var y := ROOF_Y - 0.03
+	for front: bool in [true, false]:
+		var out := -1.0 if front else 1.0
+		var face := (z0 - 0.011) if front else (z1 + 0.011)
+		var base := Color("#eeeadf") if front else Color("#e6c234")
+		var ink := Color("#b3221c") if front else Color("#1d1e22")
+		var zs := face + out * 0.003
+		small.box("trim", base, Vector3(0, y, zs), Vector3(0.86, 0.055, 0.002))
+		var words: Array = ROUTE_WORDS[0 if front else 1]
+		var total := 0.0
+		for w: int in words:
+			total += w * 0.034 + 0.03
+		var x := -total * 0.5 + 0.015
+		for w: int in words:
+			for k in w:
+				var lw := 0.024 if (k + w) % 3 != 0 else 0.016
+				small.box("trim", ink, Vector3(x + 0.017, y, zs + out * 0.004), Vector3(lw, 0.034, 0.002))
+				x += 0.034
+			x += 0.03
+	# the dealer's sticker on each side of the cowl, above the stripes, its badge 3 mm off it
+	for sx: float in [-1.0, 1.0]:
+		small.box("trim", Color("#ece7da"), Vector3(sx * 0.356, 1.0, -1.2), Vector3(0.004, 0.07, 0.11))
+		small.box("trim", Color("#2c5aa0"), Vector3(sx * 0.362, 1.0, -1.2), Vector3(0.002, 0.04, 0.08))
 
 
 ## The rear: the footboard (chequer plate), the grab rail round it, the tail lamps, a red reflector and the bumper bar.

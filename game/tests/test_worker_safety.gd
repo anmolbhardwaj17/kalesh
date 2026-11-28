@@ -192,3 +192,16 @@ func test_parked_warm_runs_cold_on_a_thread() -> void:
 		await tree.process_frame
 	var got: Array = th.wait_to_finish()
 	t.ok(done and got.size() > 0, "the parked models load cold on a thread without the main thread (%d models, %d ms)" % [got.size(), Time.get_ticks_msec() - t0])
+
+
+## (P2-653) The parked table names the procedural e-rickshaw, so the boot's parked warm (boot_preload.gd, a Thread of
+## its own) builds it: from a cold cache its model and its parked bands are made on a worker without the main thread
+## (its bands are fresh meshes from its arrays: ArrayMesh.duplicate() reads back from the renderer and waits).
+func test_procedural_parked_model_builds_cold_on_a_worker() -> void:
+	VehicleSet.VehicleModels.VehicleProc.clear()
+	VehicleSet.VehicleModels.clear()
+	var out := {}
+	var done: bool = await _off_main(func() -> void:
+		var m: Dictionary = VehicleSet.VehicleModels.model("proc_veh_erickshaw")
+		out["bands"] = (VehicleSet.VehicleModels.parked_bands(m) as Dictionary).size())
+	t.ok(done and int(out.get("bands", 0)) == 4, "the procedural e-rickshaw and its 4 parked bands build cold on a worker (%s)" % [out])
