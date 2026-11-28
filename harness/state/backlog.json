@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-28T02:14:43.803Z",
+  "updated": "2026-11-28T02:15:00.572Z",
   "phases": [
     {
       "id": "P0",
@@ -25481,14 +25481,15 @@
       "agent": "builder",
       "priority": 3,
       "kind": "fix",
-      "status": "todo",
-      "attempts": 0,
+      "status": "doing",
+      "attempts": 1,
       "notes": [
         "From P2-654: the Balloono, Tribe and Yatriga packs still carry their hub badges on traffic levels (12 triangles each); rebuild them so the l0_only flag applies."
       ],
       "created": "2026-11-27T23:05:12.144Z",
       "type": "vehicle",
-      "lane": "cars"
+      "lane": "cars",
+      "started": "2026-11-28T02:15:00.572Z"
     },
     {
       "id": "P2-654",
