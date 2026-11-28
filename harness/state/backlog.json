@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-28T12:11:18.411Z",
+  "updated": "2026-11-28T12:38:46.480Z",
   "phases": [
     {
       "id": "P0",
@@ -26547,12 +26547,15 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-11-28T06:37:49.428Z",
       "type": "bug",
-      "started": "2026-11-28T06:39:06.966Z"
+      "started": "2026-11-28T06:39:06.966Z",
+      "done": "2026-11-28T12:38:46.462Z",
+      "summary": "The debug quit drains the audio first (game/audio/audio_drain.gd): engine loops d22_idle_off.wav and d22_low_on.wav still playing at quit left their playbacks and streams in use; now every player is stopped, its stream cleared and the playbacks freed before quitting. Before: platform_fit failed 2 of 2 with the drain disabled ('2 resources still in use at exit'); test_audio_drain failed 3 of 3 with a one-tick wait. After: builder 5 of 5; verifier 9 of 10 with no leak line in any run (1 run: a different headless error, 'Parameter \"t\" is null' in texture_2d_initialize, filed as P2-695). Boot right after npm test 7.9 s (verifier) and 6.7 s (builder), so the 10.2 s was load. HARNESS_GODOT_LOG keeps every engine line. Verifier: test_audio_drain 2/2, full Godot suite ok, quick 18/19 (material_audit tile-attach flake, P2-696). Also carries the owner's mode switch to one builder at a time plus a verifier.",
+      "commit": "df0d4a35b"
     },
     {
       "id": "P2-692",
