@@ -1502,3 +1502,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-29 03:07 [P2-728] added: foot_feel, foot_anim and lead_anim fail on main: find the merge that broke them and fix (type bug)
 - 2026-11-29 03:07 [P2-729] added: Motion test round 2: a fair CMU and 100STYLE column (hands, walk cuts, sit) before the owner picks a library (type system)
 - 2026-11-29 03:07 [P2-730] added: Crowd playback life: stroll speed, varied idles, softer blends, head and gaze layer (type system)
+- 2026-11-29 03:10 [P2-731] added: Mixamo on the MakeHuman body: shoulders sit too low (type bug)
