@@ -1847,6 +1847,18 @@
         "by": "orchestrator",
         "note": "Mixamo chosen as the one motion library; P2-731 shoulders; P2-730 Mixamo-only playback life; P2-729 skipped and parked"
       }
+    },
+    {
+      "id": "RP-150",
+      "msg": "mmx0xqo13",
+      "text": "ok so after this i want to stop work let this verifier finish",
+      "at": "2026-11-28T21:41:42.004Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-28T21:41:42.004Z",
+        "by": "orchestrator",
+        "note": "Stop after P2-727 is verified and merged; saved goal prompt updated"
+      }
     }
   ]
 }

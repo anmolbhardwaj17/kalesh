@@ -1113,3 +1113,4 @@
 {"id":"mmx0v31ua","ts":"2026-11-28T20:27:20.863Z","reply":"Noted.","tasks":[],"triage":{"kind":"answer"}}
 {"id":"mmx0xk4xt","ts":"2026-11-28T21:36:37.928Z","reply":"Status in the terminal: P2-727 motion comparison about 35 min into its 90.","tasks":[],"triage":{"kind":"answer"}}
 {"id":"mmx0xovta","ts":"2026-11-28T21:40:39.866Z","reply":"Mixamo it is, as the one library. P2-731 fixes the low shoulders on the new body; P2-730 moves the whole crowd to Mixamo with the playback fixes. The extra CMU round is parked.","tasks":[],"triage":{"kind":"direction","replan":"RP-149"},"noPromise":"plan change"}
+{"id":"mmx0xqo13","ts":"2026-11-28T21:41:42.005Z","reply":"Ok: the P2-727 verifier finishes, I merge it, then all work stops. The saved goal prompt is updated with the new order.","tasks":[],"triage":{"kind":"direction","replan":"RP-150"},"noPromise":"pause only"}

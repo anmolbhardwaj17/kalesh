@@ -1507,3 +1507,5 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-29 03:10 [P2-730] edited: desc+, accept+
 - 2026-11-29 03:10 replan RP-149 from note mmx0xovta: applied: Mixamo chosen as the one motion library; P2-731 shoulders; P2-730 Mixamo-only playback life; P2-729 skipped and parked
 - 2026-11-29 03:10 mentor message mmx0xovta handled (triage direction): Mixamo it is, as the one library. P2-731 fixes the low shoulders on the new body; P2-730 moves the whole crowd to Mixamo with the playback fixes. The extra CMU round is parked.
+- 2026-11-29 03:11 replan RP-150 from note mmx0xqo13: applied: Stop after P2-727 is verified and merged; saved goal prompt updated
+- 2026-11-29 03:11 mentor message mmx0xqo13 handled (triage direction): Ok: the P2-727 verifier finishes, I merge it, then all work stops. The saved goal prompt is updated with the new order.
