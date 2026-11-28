@@ -1453,3 +1453,5 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-28 20:07 [P2-725] edited: desc+
 - 2026-11-28 20:08 replan RP-138 from note mmx0imog4: applied: Stop after P2-725: no new task starts after it (P2-699, P2-700 onward wait for the owner)
 - 2026-11-28 20:08 mentor message mmx0imog4 handled (triage direction): Ok: P2-698 (already running) finishes, then P2-725 the flyover lamps with its verifier, then everything stops. Nothing else starts until you say.
+- 2026-11-28 20:23 replan RP-139 from note mmx0j64vb: applied: Pause after P2-698; P2-725 deferred to later
+- 2026-11-28 20:23 mentor message mmx0j64vb handled (triage direction): Ok: P2-725 stays queued for later. P2-698 finishes, gets checked and merged, then all work pauses until you say.

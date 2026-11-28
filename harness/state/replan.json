@@ -1715,6 +1715,18 @@
         "by": "orchestrator",
         "note": "Stop after P2-725: no new task starts after it (P2-699, P2-700 onward wait for the owner)"
       }
+    },
+    {
+      "id": "RP-139",
+      "msg": "mmx0j64vb",
+      "text": "i feel we shuld do this flyover one later only not right now, just pasue work after current builder",
+      "at": "2026-11-28T14:53:55.378Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-28T14:53:55.378Z",
+        "by": "orchestrator",
+        "note": "Pause after P2-698; P2-725 deferred to later"
+      }
     }
   ]
 }
