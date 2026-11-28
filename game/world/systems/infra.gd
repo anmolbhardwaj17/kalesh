@@ -73,6 +73,9 @@ var lazy := {}
 var _lazy_recs: Variant = null
 var _lazy_mutex := Mutex.new()
 var _deck_lamps := {}
+var _deck_faces := {}
+## (P2-681) the plan cell of deck_faces (m)
+const FACE_CELL := 16.0
 
 
 func _init(parent: Node3D, tile_records: Dictionary, folder := "", tile_stores := {}, mouth_records := {}, lazy_set := {}) -> void:
@@ -207,20 +210,51 @@ func prepare(tile: Dictionary) -> Variant:
 	return {"meshes": meshes, "triangles": int(built.triangles), "nodes": [], "labels": built.labels}
 
 
-## (P2-673) The deck kit lamps of a tile (kit_road.gd lamps_of over its edges, with what lies over its decks), worked
+## (P2-673) The deck kit lamps of a tile (kit_road.gd lamps_of over its edges, with what lies over its decks, and
+## P2-681 whether the edge is a ramp's fill), worked
 ## out once a tile: the street lamp rig (street_lamp_place.gd _decks) lights their heads. Main thread.
 func deck_lamps(tid: String) -> Array:
 	if _deck_lamps.has(tid):
 		return _deck_lamps[tid]
-	var recs: Dictionary = records.get(tid, {})
-	if recs.is_empty() and not lazy.is_empty() and str(stores.get(tid, "")) == str(lazy.folder):
-		recs = lazy_records().get(tid, {})
+	var recs := _recs_of(tid)
 	var out := []
 	var ov := RoadKit.overs(recs)
 	for e: Dictionary in recs.get("edges", []):
-		out.append_array(RoadKit.lamps_of(e, ov))
+		# (P2-681) and 1 on a ramp's fill (k "f": nothing under its road for the rig's light to reach)
+		for l: Array in RoadKit.lamps_of(e, ov):
+			l.append(str(e.get("k", "d")) == "f")
+			out.append(l)
 	_deck_lamps[tid] = out
 	return out
+
+
+## (P2-681) The faces of a tile's deck sides and ramp walls (kit_road.gd edge: the face from its foot to the barrier
+## top), for the street lamp rig's side clearance (street_lamp_place.gd side_free): {cells: {Vector2i (FACE_CELL m):
+## [[ax, az, bx, bz, lowest foot, highest top], ...]}}, a segment in every cell its plan box meets. Main thread.
+func deck_faces(tid: String) -> Dictionary:
+	if _deck_faces.has(tid):
+		return _deck_faces[tid]
+	var cells := {}
+	for e: Dictionary in _recs_of(tid).get("edges", []):
+		var p: Array = e.p
+		for i in range(0, p.size() - 13, 7):
+			var s := [float(p[i]), float(p[i + 2]), float(p[i + 7]), float(p[i + 9]), minf(float(p[i + 4]), float(p[i + 11])),
+				maxf(float(p[i + 3]), float(p[i + 10]))]
+			for cx in range(floori(minf(s[0], s[2]) / FACE_CELL), floori(maxf(s[0], s[2]) / FACE_CELL) + 1):
+				for cz in range(floori(minf(s[1], s[3]) / FACE_CELL), floori(maxf(s[1], s[3]) / FACE_CELL) + 1):
+					var k := Vector2i(cx, cz)
+					if not cells.has(k):
+						cells[k] = []
+					(cells[k] as Array).append(s)
+	_deck_faces[tid] = {"cells": cells}
+	return _deck_faces[tid]
+
+
+func _recs_of(tid: String) -> Dictionary:
+	var recs: Dictionary = records.get(tid, {})
+	if recs.is_empty() and not lazy.is_empty() and str(stores.get(tid, "")) == str(lazy.folder):
+		recs = lazy_records().get(tid, {})
+	return recs
 
 
 ## (P2-468) The lazy set's records by tile id, read once (any thread; the first caller reads, the others wait).

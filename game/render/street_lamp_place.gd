@@ -50,6 +50,26 @@ const CLEAR_FROM := 0.4
 const CLEAR_TOP := 0.6
 const CLEAR_RAY := 2.5
 const ARM_BAND := 1.5
+## (P2-681, p2673_ito_ramp: a pole between the ITO decks lit a deck side as a bright sheet) The rig's lights cast no
+## shadow and a deck side or ramp wall a few metres off a head takes its cone nearly square on: a pole is left out
+## (stats.side) when a deck or ramp face (infra.gd deck_faces) stands within SIDE_M of its head or its column's top
+## in plan and reaches from under the head to within SIDE_UNDER under it.
+const SIDE_M := 4.5
+const SIDE_UNDER := 4.0
+## (P2-681) A deck kit head's light stops DECK_UNDER under its deck (street_lamps.gd: else it lights the ground under
+## the deck), so its energy is raised by DECK_FILL times the falloff it loses at the deck to that short range, up to
+## DECK_GAIN_MAX: its pool on the deck as bright as a ground pole's (P2-673: 0.4 of it, the near ramp read dark).
+const DECK_UNDER := 4.5
+const DECK_FILL := 1.0
+const DECK_GAIN_MAX := 3.0
+const POLE_RANGE := 22.0
+## (P2-681) A lit deck head keeps DECK_NEAR times the rig's near decal (street_lamps.gd NEAR_DECAL): its short light
+## leaves the deck between its lamps (36 m apart, 11 m up) dark, and the decal box (8 m tall, 2 m under the road) does
+## not reach the ground under the deck;
+const DECK_NEAR := 2.0
+## (P2-681) and its pool decal runs DECK_ALONG times the rig's POOL_ALONG along the deck: 36 m, its lamp spacing
+## (LAMP_EVERY_M), so the deck reads lit end to end with the pools still brighter under the heads.
+const DECK_ALONG := 1.5
 ## A zone's twin-arm mast (MAST_LIGHTS) is this tall, its arms this long.
 const MAST_H := 9.3
 const MAST_ARM := 1.75
@@ -74,7 +94,7 @@ static func place(stream: Node, space: PhysicsDirectSpaceState3D, c: Vector3, bo
 ## through them until `budget_usec` is used (0: all) and answers true when every piece is done, finish() places the
 ## zones' fixed lamps and answers place()'s dictionary. `zones` may be passed in (fixed_zones() reads a file).
 static func begin(stream: Node, c: Vector3, boxes: Array, stats: Dictionary, zones: Variant = null) -> Dictionary:
-	for k in ["lamps", "wall", "inLane", "junction", "ground", "deck", "blocked", "near", "street", "sparse", "zone", "masts", "fixed", "decks"]:
+	for k in ["lamps", "wall", "inLane", "junction", "ground", "deck", "blocked", "near", "street", "sparse", "zone", "masts", "fixed", "decks", "side"]:
 		stats[k] = 0
 	return {"stream": stream, "c": c, "boxes": boxes, "stats": stats, "zones": zones if zones is Array else fixed_zones(stream),
 		"ids": stream.lanes.near(c.x, c.z, RADIUS), "i": 0, "feet": [], "walls": [], "taken": {}}
@@ -143,6 +163,9 @@ static func advance(job: Dictionary, space: PhysicsDirectSpaceState3D, budget_us
 			if not overhead_free(space, Vector3(q.x, float(g.y), q.z), s[1] as Vector3, POLE_H, ARM):
 				stats.deck += 1
 				continue
+			if not side_free(stream, Vector3(q.x, float(g.y), q.z), s[1] as Vector3):
+				stats.side += 1
+				continue
 			var lane_at: Vector3 = q + (s[1] as Vector3) * (float(p.width) * 0.5 + 1.3)
 			var ray := PhysicsRayQueryParameters3D.create(lane_at + Vector3.UP * 1.5, q - (s[1] as Vector3) * 0.4 + Vector3.UP * 1.5, 1)
 			if not space.intersect_ray(ray).is_empty():
@@ -166,7 +189,8 @@ static func finish(job: Dictionary, space: PhysicsDirectSpaceState3D) -> Diction
 
 
 ## (P2-673) The deck kit's lamps on the live tiles round `c` (the stream's infra system, kit_road.gd lamps_of) join
-## `feet` as [road, out, head, energy share]: the kit draws their poles and soffit fittings, the rig lights their heads.
+## `feet` as [road, out, head, energy share, how far its light may reach under the road (P2-681)]: the kit draws
+## their poles and soffit fittings, the rig lights their heads.
 static func _decks(stream: Node, c: Vector3, feet: Array, stats: Dictionary) -> void:
 	var inf: Variant = stream.get("infra")
 	var core: Variant = stream.get("core")
@@ -181,8 +205,54 @@ static func _decks(stream: Node, c: Vector3, feet: Array, stats: Dictionary) -> 
 			for l: Array in inf.deck_lamps(WorldFrame.tile_id(Vector2i(tx, tz))):
 				var head: Vector3 = l[3]
 				if Vector2(head.x - c.x, head.z - c.z).length() <= RADIUS:
-					feet.append([l[0], l[2], head, l[4]])
+					# (P2-681) a ramp on fill has nothing under its road: its light keeps a ground pole's range
+					var fill := l.size() > 7 and bool(l[7])
+					feet.append([l[0], l[2], head, float(l[4]) * (1.0 if fill else deck_gain(head.y - (l[0] as Vector3).y)), INF if fill else DECK_UNDER])
 					stats.decks += 1
+
+
+## (P2-681) The energy gain of a deck head `drop` metres over its road: Godot's window on a light's range,
+## (1 - (d / range)^4)^2, at the deck for a ground pole's POLE_RANGE over the same at drop + DECK_UNDER. Pure.
+static func deck_gain(drop: float) -> float:
+	var w := func(d: float, r: float) -> float: return pow(maxf(1.0 - pow(d / r, 4.0), 0.0), 2.0)
+	var short: float = w.call(drop, drop + DECK_UNDER)
+	return clampf(pow(float(w.call(drop, POLE_RANGE)) / maxf(short, 1e-3), DECK_FILL), 1.0, DECK_GAIN_MAX)
+
+
+## (P2-681) True when no deck side or ramp wall of the live tiles (infra.gd deck_faces) stands within SIDE_M in plan of
+## the head or the column top of a rig pole at `foot` (arm toward `out`) and spans from under the head to within
+## SIDE_UNDER under it: such a face takes the head's shadowless cone as a bright sheet.
+static func side_free(stream: Node, foot: Vector3, out: Vector3) -> bool:
+	var inf: Variant = stream.get("infra")
+	if inf == null or not (inf as Object).has_method("deck_faces"):
+		return true
+	var hy := foot.y + POLE_H
+	var cs: float = inf.FACE_CELL
+	for p: Vector3 in [foot + out * ARM, foot]:
+		var tiles := {}
+		for k: Vector2 in [Vector2(-1, -1), Vector2(1, -1), Vector2(-1, 1), Vector2(1, 1)]:
+			tiles[WorldFrame.tile_of(p.x + k.x * SIDE_M, p.z + k.y * SIDE_M)] = true
+		for tk: Vector2i in tiles:
+			var cells: Dictionary = (inf.deck_faces(WorldFrame.tile_id(tk)) as Dictionary).cells
+			if cells.is_empty():
+				continue
+			for cx in range(floori((p.x - SIDE_M) / cs), floori((p.x + SIDE_M) / cs) + 1):
+				for cz in range(floori((p.z - SIDE_M) / cs), floori((p.z + SIDE_M) / cs) + 1):
+					if _near_face(cells.get(Vector2i(cx, cz), []), p, hy):
+						return false
+	return true
+
+
+static func _near_face(faces: Array, p: Vector3, hy: float) -> bool:
+	for f: Array in faces:
+		if float(f[4]) >= hy or float(f[5]) < hy - SIDE_UNDER:
+			continue
+		var a := Vector2(float(f[0]), float(f[1]))
+		var d := Vector2(float(f[2]), float(f[3])) - a
+		var t := clampf((Vector2(p.x, p.z) - a).dot(d) / maxf(d.length_squared(), 1e-6), 0.0, 1.0)
+		if (a + d * t).distance_to(Vector2(p.x, p.z)) < SIDE_M:
+			return true
+	return false
 
 
 ## The fixed lamp zones in world metres: [{rect: Rect2 (x, z), slide, lamps: [{kind, at: Vector3, side}]}]; empty

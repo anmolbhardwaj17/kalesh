@@ -102,7 +102,7 @@ const POLE_H := Place.POLE_H
 const ARM := Place.ARM
 const BRACKET := 0.7
 const JOB_USEC := 1200
-const DECK_UNDER := 3.0
+const DECK_UNDER := Place.DECK_UNDER
 
 var night := 0.0
 var gain := 1.0
@@ -374,8 +374,8 @@ func _fill(feet: Array, walls: Array, masts := [], fixed_from := -1) -> void:
 		# (round 2: 18 by 10 read as a blob). P2-673: a deck kit lamp [road, out, head, gain], its pole the kit's, its
 		# light no further than DECK_UNDER under its deck (the rig's lights cast no shadow: it would light the ground below)
 		if deck:
-			_cap[i] = head.y - foot.y + DECK_UNDER
-		_add_head(i, foot, head, (Vector3.DOWN + out * 0.3).normalized(), false, POLE_E * (float(feet[i][3]) if deck else 1.0), 0.0, Vector3(POOL_ALONG, POOL_ACROSS, foot.y))
+			_cap[i] = head.y - foot.y + (float(feet[i][4]) if feet[i].size() > 4 else DECK_UNDER)
+		_add_head(i, foot, head, (Vector3.DOWN + out * 0.3).normalized(), false, POLE_E * (float(feet[i][3]) if deck else 1.0), 0.0, Vector3(POOL_ALONG * (Place.DECK_ALONG if deck else 1.0), POOL_ACROSS, foot.y))
 	for j in walls.size():
 		var foot: Vector3 = walls[j][0]
 		var out: Vector3 = walls[j][1]
@@ -569,7 +569,7 @@ func _pick() -> void:
 			var f := 1.0
 			if taken.has(i):
 				# a lit pole keeps part of its decal (the long throw along the road); a lit bulb none
-				f = maxf(smoothstep(_r - FADE_M, _r, d), float(tune.nearDecal) * (Place.FIXED_NEAR if i in _fixed else 1.0) if _range[i] <= 0.0 else 0.0)
+				f = maxf(smoothstep(_r - FADE_M, _r, d), float(tune.nearDecal) * (Place.FIXED_NEAR if i in _fixed else (Place.DECK_NEAR if _cap.has(i) else 1.0)) if _range[i] <= 0.0 else 0.0)
 				if f <= 0.02:
 					continue
 			_decal(used, i, f * Meshes.high_fade(c.y - _pool[i].z))
