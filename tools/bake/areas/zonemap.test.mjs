@@ -73,6 +73,20 @@ describe('the zone map from district files (fixture)', () => {
     expect(field.zoneAt(...at(1.0, 1.6)).id).toBe('BB/Z-OFF');
   });
 
+  it('a zone takes the lower floor cap of its set and its district (P2-657); no cap writes no field', () => {
+    const b = bible();
+    b.sets[0].max_floors = 6;
+    b.districts.AA.max_floors = 5;
+    b.sets[3].max_floors = 10;
+    const m = buildZoneMap({ districts: design(), outlines, bible: b }).map;
+    expect(m.zones.find((z) => z.id === 'AA/Z-LANES').maxFloors).toBe(5);
+    expect(m.zones.find((z) => z.id === 'AA/Z-BUNG').maxFloors).toBe(5);
+    expect(m.zones.find((z) => z.id === 'BB/Z-OFF').maxFloors).toBe(10);
+    expect('maxFloors' in map.zones.find((z) => z.id === 'AA/Z-LANES')).toBe(false);
+    b.sets[0].max_floors = 0;
+    expect(checkBible(b, [], [], new Map(b.sets.map((s) => [s.archetype, s.kits])), ['gali', 'lutyens', 'office'], ['neem', 'peepal', 'jamun'])).toContain('set lanes: max_floors must be a whole number from 1 to 60');
+  });
+
   it('a block zone lies over the ground zone it stands in, and one set on both sides has no belt', () => {
     expect(field.zoneAt(...at(0.37, 0.37)).id).toBe('AA/AA-01');
     expect(w(0.37, 0.26)).toEqual({ 'AA/AA-01': 1 }); // 10 m inside the block, same set as the lanes round it
@@ -324,6 +338,14 @@ describe('the real district bible and zone map (harness/data/districts.json, zon
     // the Lutyens sets the owner asked for exist, with the Lutyens kit only
     for (const s of ['lutyens_bungalow', 'lutyens_government', 'princely_houses', 'central_vista_offices']) expect(bible.sets.find((x) => x.id === s)?.kits, s).toEqual(['lutyens']);
     expect(bible.districts.RL.building_set).toEqual(expect.arrayContaining(['ceremonial_avenue', 'princely_houses', 'lutyens_government', 'central_vista_offices', 'lutyens_bungalow']));
+  });
+
+  it('P2-657: the old city is never a tower block: every zone of Purani Dilli and every old city set caps generated floors at 6', () => {
+    expect(bible.districts.PD.max_floors).toBe(6);
+    const old = map.zones.filter((z) => z.district === 'PD' || ['old_city_bazaar', 'old_city_lanes', 'basti', 'urban_village'].includes(z.set));
+    expect(old.length).toBeGreaterThan(30);
+    for (const z of old) expect(z.maxFloors, z.id).toBeLessThanOrEqual(6);
+    for (const z of map.zones.filter((q) => q.set === 'mixed_midrise')) expect(z.maxFloors, z.id).toBeLessThanOrEqual(10);
   });
 
   it('acceptance 9: every one of the 82 block building types resolves to a building set of its district, and no two market blocks share an identity', () => {

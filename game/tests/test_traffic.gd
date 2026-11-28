@@ -406,3 +406,36 @@ func test_the_erickshaw_draws_its_model_and_a_seated_driver() -> void:
 	t.ok(r.end.y < 1.86 and r.end.y > 1.6, "the driver's head is under the canopy (top %.2f m)" % r.end.y)
 	t.ok(r.position.z > -1.2 and r.end.z < -0.25, "the driver sits at the front, behind the cowl (z %.2f to %.2f)" % [r.position.z, r.end.z])
 	t.ok(absf(r.get_center().x) < 0.02 and r.size.x < 0.8, "the driver sits in the middle (%.2f m wide)" % r.size.x)
+
+
+## (P2-653) A parked e-rickshaw draws the same procedural model from the parked table (plot_dress.gd), not the old grey
+## stand-in: a pick of the kind is proc_veh_erickshaw in one of the set's e-rickshaw paints with wear, its parked bands
+## (close, near, mid, far) built, and no driver (the parked table hands out bodies only). The rolled curtains sag and
+## the route stickers sit on the valances: still every part inside the footprint, under the traffic budget.
+func test_parked_erickshaw_draws_the_model() -> void:
+	const VehicleSet := preload("res://vehicles/vehicle_set.gd")
+	const VehicleModels := preload("res://vehicles/vehicle_models.gd")
+	t.ok(VehicleSet.has_parked("erick"), "the parked table has an e-rickshaw mix")
+	var paints: Array = (VehicleSet.data().paints as Dictionary).get("erick", [])
+	var seen := {}
+	for seed in 12:
+		var pk := VehicleSet.parked_pick("erick", 1000 + seed * 7919, "")
+		t.ok(str(pk.get("id", "")) == "proc_veh_erickshaw", "a parked e-rickshaw picks proc_veh_erickshaw (%s)" % pk.get("id", ""))
+		if pk.is_empty():
+			return
+		t.ok(("#" + (pk.paint as Color).to_html(false)) in paints, "its paint is one of the set's e-rickshaw paints (%s)" % (pk.paint as Color).to_html(false))
+		t.ok(float(pk.wear) >= 0.25 and float(pk.wear) <= 0.85, "it wears (%.2f)" % float(pk.wear))
+		seen[(pk.paint as Color).to_html(false)] = true
+	t.ok(seen.size() >= 3, "a rank shows several paints (%d of 12 picks)" % seen.size())
+	var m := VehicleModels.model("proc_veh_erickshaw")
+	var bands := VehicleModels.parked_bands(m)
+	for b: String in ["close", "near", "mid", "far"]:
+		t.ok(bands.get(b) is ArrayMesh, "parked band %s built" % b)
+	var dims: Array = (m.meta as Dictionary).dims
+	var box: AABB = (m.traffic as ArrayMesh).get_aabb()
+	var tris := VehicleModels.triangles(m.traffic as ArrayMesh)
+	print("  parked e-rickshaw: %d triangles, box %s" % [tris, box])
+	t.ok(tris <= 6000, "the e-rickshaw %d triangles (traffic budget 6,000)" % tris)
+	t.ok(box.end.x <= float(dims[0]) * 0.5 + 0.01 and box.position.x >= -float(dims[0]) * 0.5 - 0.01
+		and absf(box.position.z) <= float(dims[2]) * 0.5 + 0.01 and box.end.z <= float(dims[2]) * 0.5 + 0.01,
+		"the sagging curtains and the stickers stay inside its dims (%s)" % box)

@@ -13,7 +13,7 @@ const index = JSON.parse(fs.readFileSync(path.join(ROOT, 'tiles_city/index.json'
 const cand: { c: P2; h: number; lamps: [number, number, number][]; set: string }[] = [];
 const bySet: Record<string, number> = {};
 for (const t of index.tiles) {
-  const b = fs.readFileSync(path.join(ROOT, t.file));
+  const b = fs.readFileSync(path.join(ROOT, t.file)) as Buffer;
   const n = b.readUInt32LE(8);
   const head = JSON.parse(b.subarray(12, 12 + n).toString()) as { origin: number[]; meshes: { material: string; vertices: number; indices: number; pos: number; idx: number }[] };
   const base = 12 + n;

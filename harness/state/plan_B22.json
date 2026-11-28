@@ -1,0 +1,404 @@
+{
+ "_doc": "Draft plan of batch B22 (GG-01 Cyber Adda, GG-02 Cyber City towers and Tower 9, GG-03 Jhatpat Gali: Cyber City, Gurugram) by the recipe of harness/design/ZONE_BATCHES.md, written by the zone sheets P2-602 for the planner to add two batches ahead. Studies: harness/data/blueprints/jantar_mantar.json places gg01, gg02, gg03 and the batch delta b22_delta. They sit in jantar_mantar.json (the smallest drawn blueprint that draws nothing) because none of the three zones has a drawn area: harness/data/areas/areas.geojson holds only the pilot centre (clipped to its outline, real lon/lat, no warp), Gurugram lies about 9 km south-west of it, and a blueprint whose area is not drawn throws in the bake. So all three zones stay at blueprint MISSING in studygate until their fronts task draws the area (using the area system call of B12-JP01-F), moves its place into its own blueprint and adds the restyle: B22-GG01-F (cyber_adda), B22-GG02-F (cyber_city_towers), B22-GG03-F (jhatpat_gali). None of the three zones is in the pilot set: every fronts task waits for P2-580 (buildings and plots beyond the pilot, the Gurugram part) and P2-213 (the bake reads the final road map). Target frames: GG-02 night and GG-03 dusk and night carry labelled stand-ins with wanted lines (online search only; the owner takes no photos). Order: the props round first (it needs only the studies), then per zone fronts, anchor, dressing, life (GG-02 adds its edge task: the interchange and the station box), then lights for the batch and one gate. Fixes after the checkpoint are not planned here (FAST BUILD: one round). Fixed views: harness/data/zone_views.json GG-01 to GG-03; board views gg01_ to gg03_<view>_<light> in harness/data/benchmark.json.",
+ "batch": "B22",
+ "task": "P2-602",
+ "made": "2026-11-28",
+ "zones": [
+  "GG-01",
+  "GG-02",
+  "GG-03"
+ ],
+ "estimate_h": {
+  "props": [
+   2,
+   3
+  ],
+  "per_zone": {
+   "fronts_with_new_area": [
+    3,
+    4.5
+   ],
+   "anchor": [
+    1.5,
+    3.5
+   ],
+   "dressing": [
+    1.5,
+    2.5
+   ],
+   "life": [
+    1.5,
+    2.5
+   ]
+  },
+  "edge": [
+   2,
+   3.5
+  ],
+  "lights": [
+   1.5,
+   2.5
+  ],
+  "gate": [
+   2.5,
+   3.5
+  ],
+  "_note": "from the PD-02 pace and the B12 plan; Tower 9 with its crown is a landmark anchor (Sis Ganj took 3.25 h); the glass tower kit is new (B22-PROPS) and carries most of GG-02"
+ },
+ "tasks": [
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B22",
+   "ref": "B22-PROPS",
+   "type": "prop",
+   "title": "B22 delta props round: the open-air stage, the court canopy with lanterns, the glass tower kit, the delivery scooter, the phone charger pole and the jersey barrier, one critic batch",
+   "desc": "Batch B22 props round (ZONE_BATCHES.md recipe: one round of delta props through intake, scored in one critic batch). The six kinds of harness/data/blueprints/jantar_mantar.json b22_delta.props by their what lines and photos: open_air_stage (code_parametric), court_canopy_lanterns (code_parametric), kit_glass_tower (code_parametric: bands, fins, top forms, the lit crown; Tower 9 is one instance), parked_delivery_scooter (code_model, invented brand colours), phone_charger_pole (code_parametric), jersey_barrier (code_parametric). Register the six new room net cards of b22_delta.trades_new (bar, restaurant, office_lobby, battery, tyre, dark_kitchen: net and night) with assets.mjs, procedural placeholders until art arrives. No placement here. No real brand anywhere. Wanted photos named in b22_delta: online search only, one Commons request every 8 to 10 s.",
+   "accept": [
+    "The six kinds are in harness/data/asset_library.json with their source and a model file each; node harness/bin/asset_library.mjs lists them (output pasted)",
+    "Each kind shot at 1.5 and 3 m on the prop stage in day and night light and read, with the fixed view it is judged in later named per kind (open_air_stage gg01_stage, court_canopy_lanterns gg01_walkway, kit_glass_tower gg02_tower9, parked_delivery_scooter gg03_bike_park, phone_charger_pole gg03_bike_park, jersey_barrier gg03_gali_west); self-scores with reality.mjs score --by builder (unverified)",
+    "One critic batch scores the six (reality.mjs critic); a kind under 6 on any line gets one fix round, the rest go to P2-308 rows",
+    "The six new room net cards are registered requests (assets.mjs list prints them) with procedural placeholders; Tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "P2-602"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B22",
+   "ref": "B22-GG01-F",
+   "zone": "GG-01",
+   "type": "area",
+   "title": "GG-01 fronts and ground: the court of bars and restaurants, the towers round it, the drawn area cyber_adda",
+   "desc": "Fronts and ground of GG-01 from harness/data/blueprints/jantar_mantar.json gg01 (plots, section lanes, signage, trades). First: draw the area cyber_adda in harness/data/areas/areas.geojson. Gurugram lies far outside the pilot outline and is warped like the east bank, so use the area system decision B12-JP01-F records (a warped lon/lat ring through tools/bake/frame/warp.ts realToGame, or a ring in game km); if B12 has not run, make that call here with the P2-579 or P2-580 composite and record it in decisions.md. Then move the place gg01 from jantar_mantar.json into harness/data/blueprints/cyber_adda.json with its facts (gg01_*) into cyber_adda_layout_facts.json (zones GG-01), rename cyber_adda_layout_study.md to cyber_adda_layout.md, add the area profile (archetype commercial_midrise) and game/data/names/cyber_adda.json if missing, point zone_views.json GG-01, its board views and its target board entry at the new area, and add the restyle so the blueprint draws (studygate then counts GG-01 blueprint ok). Merge main first; bake once at the end. Two storey bar and restaurant fronts with railed verandas and LED edged boards on the Cyber Adda walk (fact gg01_bar_fronts_low), the bar with a terrace (the M13 hub) as one interior room, glass towers of 40 to 55 m 10 m back (kit_glass_tower), the stone court floor, the car park at the gate.",
+   "accept": [
+    "studygate status GG-01 prints blueprint ok for cyber_adda (output pasted); the bake runs clean and the parcels log names the restyled plots",
+    "Fixed views gg01_walkway, gg01_bar_row, gg01_tower_road, gg01_viaduct_west shot in day and night (zone_views.js zone=GG-01) and read against the target frames of the zone",
+    "zone_ground --zone GG-01 prints every view ok after the move (output pasted); no road moved (final_network.json unchanged)",
+    "Tests and the zone scenarios green, 0 console errors; self-scores of the changed fronts with reality.mjs score --by builder (unverified)"
+   ],
+   "deps": [
+    "B22-PROPS",
+    "P2-580",
+    "P2-213"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B22",
+   "ref": "B22-GG01-A",
+   "zone": "GG-01",
+   "type": "landmark",
+   "title": "GG-01 anchor: the open-air stage in the court under the lantern canopy",
+   "desc": "The block sheet anchor of GG-01: open_air_stage and court_canopy_lanterns (B22-PROPS) at [-6.725, -6.3] on the Cyber Adda walk (fact gg01_stage_on_walk); sightline stage_down_walk.",
+   "accept": [
+    "From gg01_stage and gg01_walkway the stage reads in day, dusk and night (shots read); sightline stage_down_walk holds",
+    "Close views at 1.5 and 3 m of the stage and the canopy posts read: no floating parts, lanterns hang from the canopy",
+    "Self-scores with reality.mjs score --by builder (unverified); Tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B22-GG01-F"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B22",
+   "ref": "B22-GG01-D",
+   "zone": "GG-01",
+   "type": "area",
+   "title": "GG-01 dressing: planters, benches, bulb strings, the gate cart and booth, cabs at the bay",
+   "desc": "Dressing of GG-01 by jantar_mantar.json gg01 per100m (rings gg01_court and gg01_road, once groups gg01_stage and gg01_court_gate): planters and benches on the walk, led_string_facade, the sharbat cart, booth, barricade and totem at the gate, sedans and cabs on DLF Tower 10th Road; no car in the court (fact gg01_no_car_court).",
+   "accept": [
+    "node tools/plots/zone_report.mjs --zone GG-01 prints every per100m row of gg01 inside its range (output pasted)",
+    "Fixed views gg01_court_gate and gg01_walkway shot at 15 and read",
+    "Fixed view gg01_cab_bay shot at 15 and read; Tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B22-GG01-A",
+    "B22-PROPS"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B22",
+   "ref": "B22-GG01-L",
+   "zone": "GG-01",
+   "type": "area",
+   "title": "GG-01 life: the court crowd from 19:00, guards at the bar doors, cabs and riders at the gate",
+   "desc": "Life of GG-01: a traffic zone with life.home for GG-01 (no car on the walk, cabs at the bay), people by zone_views.json GG-01 rows.row10: office crowds at lunch, the court full from 19:00 to past midnight; late night fares (Act 2 stand).",
+   "accept": [
+    "zone_life.js zone=GG-01 prints the row7 no_car check green on ring gg01_court (output pasted)",
+    "zone_people.js zone=GG-01 prints people in view inside row10 for day, dusk and night at gg01_stage and gg01_bar_row",
+    "Fixed views gg01_walkway and gg01_cab_bay shot at 19 and 22 and read; Tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B22-GG01-D"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B22",
+   "ref": "B22-GG02-F",
+   "zone": "GG-02",
+   "type": "area",
+   "title": "GG-02 fronts and ground: the glass towers of Cyber City on forecourts, the drawn area cyber_city_towers",
+   "desc": "Fronts and ground of GG-02 from harness/data/blueprints/jantar_mantar.json gg02 (plots, section lanes, signage, trades). First: draw the area cyber_city_towers in harness/data/areas/areas.geojson. Gurugram lies far outside the pilot outline and is warped like the east bank, so use the area system decision B12-JP01-F records (a warped lon/lat ring through tools/bake/frame/warp.ts realToGame, or a ring in game km); if B12 has not run, make that call here with the P2-579 or P2-580 composite and record it in decisions.md. Then move the place gg02 from jantar_mantar.json into harness/data/blueprints/cyber_city_towers.json with its facts (gg02_*) into cyber_city_towers_layout_facts.json (zones GG-02), rename cyber_city_towers_layout_study.md to cyber_city_towers_layout.md, add the area profile (archetype commercial_midrise) and game/data/names/cyber_city_towers.json if missing, point zone_views.json GG-02, its board views and its target board entry at the new area, and add the restyle so the blueprint draws (studygate then counts GG-02 blueprint ok). Merge main first; bake once at the end. Glass towers of 60 to 150 m set 15 to 25 m back behind forecourts and hedges (fact gg02_towers_set_back) from kit_glass_tower, podiums with lobbies, a bank and the cafeteria, the planted median, the tower with the rooftop bar and its parking ramps (M13) as set pieces on the interior kit.",
+   "accept": [
+    "studygate status GG-02 prints blueprint ok for cyber_city_towers (output pasted); the bake runs clean and the parcels log names the restyled plots",
+    "Fixed views gg02_cyber_city_road, gg02_service_lane, gg02_rooftop_bar, gg02_jhatpat_mouth shot in day and night (zone_views.js zone=GG-02) and read against the target frames of the zone",
+    "zone_ground --zone GG-02 prints every view ok after the move (output pasted); no road moved (final_network.json unchanged)",
+    "Tests and the zone scenarios green, 0 console errors; self-scores of the changed fronts with reality.mjs score --by builder (unverified)"
+   ],
+   "deps": [
+    "B22-PROPS",
+    "P2-580",
+    "P2-213"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B22",
+   "ref": "B22-GG02-A",
+   "zone": "GG-02",
+   "type": "landmark",
+   "title": "GG-02 anchor: Tower 9 with the blue crown, its basement ramp and tanker bay gate",
+   "desc": "The block sheet anchor of GG-02: Tower 9 at [-6.61, -6.205] (fact gg02_tower9_blue_crown) from kit_glass_tower with a lit blue crown, its basement ramp and tanker bay gate on the Cyber City road at [-6.578, -6.19] (fact gg02_ramp_on_road; M21, M24 enter here); the basement rooms are the interior kit (not here); sightline tower9_from_road.",
+   "accept": [
+    "From gg02_tower9 and gg02_cyber_city_road Tower 9 and its crown read in day, dusk and night (shots read); sightline tower9_from_road holds, the crown the brightest top at 22:00",
+    "From gg02_ramp the ramp gate reads with its boom and booth; close views at 1.5 and 3 m of the gate read",
+    "Self-scores with reality.mjs score --by builder (unverified); Tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B22-GG02-F"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B22",
+   "ref": "B22-GG02-E",
+   "zone": "GG-02",
+   "type": "area",
+   "title": "GG-02 edge: the Cyber City interchange flyover and underpass walls, the Rapid Metro station box at the gate",
+   "desc": "The edge items B22 owns (ZONE_BATCHES.md B22): the Cyber City junction of GG.json interchanges (centre [-6.76, -6.08], NH-48 at +7 m over the Cyber City road, the underpass R0734 and R0638 at -6 m) dressed on the signed map (decks, walls, barriers; no road moved), and the Cyber City station box on piers at the gate [-6.744, -6.072] (fact gg02_metro_gate) with the metro_stair_head; the Rapid Metro viaduct itself is P7-009.",
+   "accept": [
+    "Fixed view gg02_metro_gate shot in day and night and read: the station box, the stair and the flyover behind, no floating deck",
+    "A drive through the underpass and over the flyover (grey drive scenario of the interchange) green, no road moved (final_network.json unchanged)",
+    "Close views at 3 and 10 m of the station box read; Tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B22-GG02-F",
+    "P7-009"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B22",
+   "ref": "B22-GG02-D",
+   "zone": "GG-02",
+   "type": "area",
+   "title": "GG-02 dressing: hedges, booths, bays, delivery bikes on the service roads, barriers at the Metro gate",
+   "desc": "Dressing of GG-02 by jantar_mantar.json gg02 per100m (rings gg02_road and gg02_service, once groups gg02_tower9 and gg02_metro_gate): hedges and median shrubs, guard booths and booms, solar lamp poles, scooters and delivery bikes on the service roads, jersey barriers at the gate.",
+   "accept": [
+    "node tools/plots/zone_report.mjs --zone GG-02 prints every per100m row of gg02 inside its range (output pasted)",
+    "Fixed views gg02_service_lane and gg02_tower9 shot at 15 and read",
+    "Fixed view gg02_metro_gate shot at 15 and read; Tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B22-GG02-A",
+    "B22-GG02-E",
+    "B22-PROPS"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B22",
+   "ref": "B22-GG02-L",
+   "zone": "GG-02",
+   "type": "area",
+   "title": "GG-02 life: office crowds at 9 and 18, an empty estate at night, cars, cabs and delivery bikes",
+   "desc": "Life of GG-02: a traffic zone with life.home for GG-02 (the Cyber City road traffic, buses in the morning, delivery bikes on the service roads), people by zone_views.json GG-02 rows.row10.",
+   "accept": [
+    "zone_life.js zone=GG-02 prints the traffic of the Cyber City road and the service roads (output pasted)",
+    "zone_people.js zone=GG-02 prints people in view inside row10 for day, dusk and night at gg02_tower9 and gg02_service_lane",
+    "Fixed views gg02_cyber_city_road and gg02_ramp shot at 19 and 22 and read; Tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B22-GG02-D"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B22",
+   "ref": "B22-GG03-F",
+   "zone": "GG-03",
+   "type": "area",
+   "title": "GG-03 fronts and ground: the shop row and dark kitchens of Jhatpat Gali, the tower wall behind, the drawn area jhatpat_gali",
+   "desc": "Fronts and ground of GG-03 from harness/data/blueprints/jantar_mantar.json gg03 (plots, section lanes, signage, trades). First: draw the area jhatpat_gali in harness/data/areas/areas.geojson. Gurugram lies far outside the pilot outline and is warped like the east bank, so use the area system decision B12-JP01-F records (a warped lon/lat ring through tools/bake/frame/warp.ts realToGame, or a ring in game km); if B12 has not run, make that call here with the P2-579 or P2-580 composite and record it in decisions.md. Then move the place gg03 from jantar_mantar.json into harness/data/blueprints/jhatpat_gali.json with its facts (gg03_*) into jhatpat_gali_layout_facts.json (zones GG-03), rename jhatpat_gali_layout_study.md to jhatpat_gali_layout.md, add the area profile (archetype commercial_midrise) and game/data/names/jhatpat_gali.json if missing, point zone_views.json GG-03, its board views and its target board entry at the new area, and add the restyle so the blueprint draws (studygate then counts GG-03 blueprint ok). Merge main first; bake once at the end. Battery, tyre and parts shops of 8 to 14 m on the lane edge with stacked flex boards over shutters (fact gg03_shops_on_lane_edge), the dark kitchen sheds against the tower plot wall, bare dust ground (fact gg03_no_planting), the tea stall with seats (plot K2) as one interior.",
+   "accept": [
+    "studygate status GG-03 prints blueprint ok for jhatpat_gali (output pasted); the bake runs clean and the parcels log names the restyled plots",
+    "Fixed views gg03_shop_row, gg03_gali_west, gg03_viaduct, gg03_tower_wall shot in day and night (zone_views.js zone=GG-03) and read against the target frames of the zone",
+    "zone_ground --zone GG-03 prints every view ok after the move (output pasted); no road moved (final_network.json unchanged)",
+    "Tests and the zone scenarios green, 0 console errors; self-scores of the changed fronts with reality.mjs score --by builder (unverified)"
+   ],
+   "deps": [
+    "B22-PROPS",
+    "P2-580",
+    "P2-213"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B22",
+   "ref": "B22-GG03-A",
+   "zone": "GG-03",
+   "type": "landmark",
+   "title": "GG-03 anchor: fifty parked delivery bikes and the tea stall at the fork",
+   "desc": "The block sheet anchor of GG-03: 40 to 60 parked_delivery_scooter (B22-PROPS) in rows on the dust ground at [-6.12, -6.11] with the phone charger pole, and the tea stall with seats at [-6.124, -6.094] (fact gg03_bike_park); sightline bikes_from_lane.",
+   "accept": [
+    "From gg03_bike_park and gg03_tea_stall the bike rows and the stall read in day, dusk and night (shots read); sightline bikes_from_lane holds",
+    "Close views at 1.5 and 3 m of the bike rows read: no bikes through each other, invented box colours, no real brand",
+    "Self-scores with reality.mjs score --by builder (unverified); Tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B22-GG03-F"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B22",
+   "ref": "B22-GG03-D",
+   "zone": "GG-03",
+   "type": "area",
+   "title": "GG-03 dressing: jersey barriers with posters, carts and kiosks at the corner, tyre stacks, cables, the generator",
+   "desc": "Dressing of GG-03 by jantar_mantar.json gg03 per100m (ring gg03_gali, once groups gg03_bike_park and gg03_tea_stall): jersey barriers, flex and painted shutters, the cart corner (handcart, pan kiosk), tyre stacks, cables on poles, the generator, one neem over the tea stall.",
+   "accept": [
+    "node tools/plots/zone_report.mjs --zone GG-03 prints every per100m row of gg03 inside its range (output pasted)",
+    "Fixed views gg03_cart_corner and gg03_gali_west shot at 15 and read",
+    "Fixed view gg03_shop_row shot at 15 and read; Tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B22-GG03-A",
+    "B22-PROPS"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B22",
+   "ref": "B22-GG03-L",
+   "zone": "GG-03",
+   "type": "area",
+   "title": "GG-03 life: riders waiting and leaving, order peaks at lunch and dinner, fast riders at night",
+   "desc": "Life of GG-03: a traffic zone with life.home for GG-03 (delivery scooters arriving and leaving, an auto, a handcart), people by zone_views.json GG-03 rows.row10, Chain 6 Jhatpat riders and delivery jobs start here.",
+   "accept": [
+    "zone_life.js zone=GG-03 prints delivery scooters arriving and leaving on ring gg03_gali (output pasted)",
+    "zone_people.js zone=GG-03 prints people in view inside row10 for day, dusk and night at gg03_bike_park and gg03_tea_stall",
+    "Fixed views gg03_viaduct and gg03_tower_wall shot at 19 and 22 and read; Tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B22-GG03-D"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B22",
+   "ref": "B22-LIGHTS",
+   "type": "area",
+   "title": "B22 lights by the hour: the lit court and lanterns, lit tower windows and the blue crown, dim kiosks and phone screens in the rider lane",
+   "desc": "Lights by the hour for the batch (one task, ZONE_BATCHES.md): lantern and bulb strings, LED edged boards and the lit stage in the court from 18:00; tower windows lit in grids, the blue crown of Tower 9 and the Metro station; bare tubes in the kiosks, the tea stall bulb and phone screens in Jhatpat Gali with dark stretches between. GG-02 night and GG-03 dusk and night are judged against labelled stand-in frames until an online search finds dated photos.",
+   "accept": [
+    "Fixed views gg01_stage, gg01_bar_row, gg02_tower9, gg02_rooftop_bar, gg03_bike_park and gg03_tea_stall shot at 19:00 and 22:00 and read: lamps on, no blown-out glow, the court the brightest place",
+    "The top views gg01_top, gg02_top and gg03_top shot at 22:00 and read: the lit court, the crown, the dim lane",
+    "Tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B22-GG01-L",
+    "B22-GG02-L",
+    "B22-GG03-L",
+    "B22-GG01-A",
+    "B22-GG02-A",
+    "B22-GG03-A"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "orchestrator",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B22",
+   "ref": "B22-GATE",
+   "type": "audit",
+   "title": "B22 zone gate: GG-01, GG-02 and GG-03, look-judge in three lights, measured cost, zones final, shown to the owner",
+   "desc": "One zone gate for the batch (ZONE_BATCHES.md): one look-judge run with a page per zone, one verifier that reads every task's shots and numbers, one cost row per zone in GOLDEN_STREET.md section 11, zones.mjs final per zone. Edge items checked here: the Cyber City interchange and the station box (B22-GG02-E), the Rapid Metro viaduct over GG-01, GG-02 and GG-03 (P7-009). The stand-ins (GG-01 day 2013, GG-02 night, GG-03 dusk and night, the stage photo) are shown to the owner. A zone that fails goes to a second round alone.",
+   "accept": [
+    "look-judge verdict per zone from judge.mjs packets of its fixed views (GG-01: gg01_top, gg01_stage, gg01_walkway, gg01_bar_row, gg01_court_gate, gg01_tower_road, gg01_cab_bay, gg01_viaduct_west; GG-02: gg02_top, gg02_tower9, gg02_ramp, gg02_cyber_city_road, gg02_metro_gate, gg02_service_lane, gg02_rooftop_bar, gg02_jhatpat_mouth; GG-03: gg03_top, gg03_bike_park, gg03_tea_stall, gg03_gali_west, gg03_shop_row, gg03_cart_corner, gg03_viaduct, gg03_tower_wall) in three lights; each zone at or above the bar, or its fix list",
+    "Verifier: verify --quick green on main plus zone_views.js, zone_life.js and zone_people.js for GG-01, GG-02 and GG-03",
+    "Cost row per zone in GOLDEN_STREET.md section 11 (hours from the journal)",
+    "zones.mjs final GG-01, GG-02, GG-03 (or the failing zone named with its second round task)"
+   ],
+   "deps": [
+    "B22-LIGHTS"
+   ]
+  }
+ ]
+}

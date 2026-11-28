@@ -60,6 +60,11 @@ export interface BuildingSet {
   props: { never: string[]; note: string };
   /** Heat map colour. */
   colour: string;
+  /**
+   * The most floors a building the generator draws may have in a zone of this set (P2-657): the old city stands 2 to 6
+   * floors, mixed midrise up to 10. OSM height and levels tags, blueprints and landmarks keep theirs. Unset: no cap.
+   */
+  max_floors?: number;
 }
 
 export interface DistrictBible {
@@ -70,6 +75,8 @@ export interface DistrictBible {
   planting: string;
   prop_recipe: string;
   target_frames: string[];
+  /** The most floors a generated building may have anywhere in the district (P2-657; Purani Dilli 6), under the set's cap. */
+  max_floors?: number;
 }
 
 export interface MarketIdentity {
@@ -111,6 +118,8 @@ export interface Zone {
   set: string;
   archetype: string;
   rings: XZ[][];
+  /** The most floors the generator may draw here (P2-657): the lower of the set's and the district's cap; absent: none. */
+  maxFloors?: number;
 }
 export interface Belt {
   a: string;
@@ -179,7 +188,8 @@ export function buildZoneMap(input: ZoneMapInput): { map: ZoneMapFile; problems:
         continue;
       }
       if (!(bible.districts[d.district]?.building_set ?? []).includes(set)) problems.push(`${key}: set ${set} is not in the building set of district ${d.district}`);
-      zones.push({ id: key, district: d.district, local: z.id, block: z.block, name: z.name || z.id, type: z.type, set, archetype: (sets.get(set) as BuildingSet).archetype, rings: z.rings.map((r) => r.map(designToBake)) });
+      const caps = [(sets.get(set) as BuildingSet).max_floors, bible.districts[d.district]?.max_floors].filter((v): v is number => typeof v === 'number');
+      zones.push({ id: key, district: d.district, local: z.id, block: z.block, name: z.name || z.id, type: z.type, set, archetype: (sets.get(set) as BuildingSet).archetype, rings: z.rings.map((r) => r.map(designToBake)), ...(caps.length ? { maxFloors: Math.min(...caps) } : {}) });
     }
     for (const b of d.belts) {
       if (local.has(b.a) && local.has(b.b)) belts.push({ a: `${d.district}/${b.a}`, b: `${d.district}/${b.b}`, widthM: b.widthM, why: b.why });

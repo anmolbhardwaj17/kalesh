@@ -257,7 +257,7 @@ func _attach(id: String) -> void:
 				for key: String in FLOOD_KEYS:
 					var st := float((fl as Dictionary).get(key if lod == 0 else "far", 0.0)) if fl is Dictionary else float(fl)
 					if st > 0.0:
-						_flood_part(mesh, keys.find(key), st, fl, r.get("fittings", []))
+						_flood_part(mesh, keys.find(key), st, fl, r)
 			var mi := MeshInstance3D.new()
 			if lod == 0 and part in LIT:
 				mi.name = "Landmark_%s_%s" % [id, part]
@@ -296,7 +296,7 @@ func _attach(id: String) -> void:
 ## (P2-164) A floodlit part's stone at level 0 gets its own copy of the stand-in material, tagged with the ground floods'
 ## wash as a library option (`flood`: strength, and the part's foot and top in its own frame from its box), the library
 ## stone with the wash (material_library.gd surface, lib_surface `flood`). Surface `i` is the part's stone.
-func _flood_part(mesh: ArrayMesh, i: int, strength: float, fl: Variant, fittings: Array) -> void:
+func _flood_part(mesh: ArrayMesh, i: int, strength: float, fl: Variant, r: Dictionary) -> void:
 	if i < 0 or i >= mesh.get_surface_count():
 		return
 	var mt := mesh.surface_get_material(i)
@@ -306,7 +306,7 @@ func _flood_part(mesh: ArrayMesh, i: int, strength: float, fl: Variant, fittings
 		return
 	var box := mesh.get_aabb()
 	var opts: Dictionary = (lib.opts_of(mt) as Dictionary).duplicate()
-	FloodLight.flood_opts(opts, strength, box, fl, fittings, mesh.surface_get_arrays(i)[Mesh.ARRAY_VERTEX])
+	FloodLight.flood_opts(opts, strength, box, fl, r.get("fittings", []), mesh.surface_get_arrays(i)[Mesh.ARRAY_VERTEX], r.get("occluders", []))
 	mesh.surface_set_material(i, lib.tag(mt.duplicate(), id, opts))
 
 

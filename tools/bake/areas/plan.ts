@@ -142,6 +142,11 @@ export interface BuildingPlan {
   worship: boolean;
   /** The variety rule changed it (colour, roof or floors) to differ from a neighbour. */
   varied: boolean;
+  /**
+   * (P2-657) The profile drew its floors in a zone whose floor cap is under the profile's p90: the zone, not the
+   * profile, sets its top, so the profile's floor check (AREA-03) leaves it out (a cap at p90 or over trims the tail only).
+   */
+  zoneHeld?: boolean;
   /** (P2-433) A blueprint swatch's alternatives: the other colour words of its restyle ring the variety rule may take. */
   swatchAlts?: string[];
 }
@@ -190,10 +195,12 @@ export interface Draft {
    * building class and an outbuilding's shed are taken only when the zone allows them, else the profile's mix decides.
    */
   allow: ReadonlySet<BuildingType> | null;
+  /** The zone's floor cap (P2-657, zone_map.json maxFloors): the most floors the profile may draw here; null: none. */
+  zoneCap: number | null;
 }
 
 /** The profile, the wear and what the map already says about the height: from the parcel's own seed alone. */
-export function draftParcel(f: PlanFootprint, weights: readonly Weight[], views: ReadonlyMap<string, ProfileView>, fallback: ProfileView, allow: ReadonlySet<BuildingType> | null = null): Draft {
+export function draftParcel(f: PlanFootprint, weights: readonly Weight[], views: ReadonlyMap<string, ProfileView>, fallback: ProfileView, allow: ReadonlySet<BuildingType> | null = null, zoneCap: number | null = null): Draft {
   const r = rngFor(f.tx, f.tz, f.id, 'profile');
   // the profile: a seeded pick with the blend weights; one that generates nothing hands over to the others
   const live = weights.filter((w) => (views.get(w.key)?.mix.length ?? 0) > 0);
@@ -271,7 +278,7 @@ export function draftParcel(f: PlanFootprint, weights: readonly Weight[], views:
       floors = uFloor < 0.3 && f.area >= 20 ? 2 : 1;
     }
   }
-  return { f, view, wear, from, floors, tagHeight, worship, type, u: r.next(), capped: false, allow };
+  return { f, view, wear, from, floors, tagHeight, worship, type, u: r.next(), capped: false, allow, zoneCap };
 }
 
 /** The type the map's building class names, when the zone allows that type's kit (always, without a zone map). */
@@ -342,8 +349,9 @@ export function finishParcel(d: Draft): BuildingPlan {
   const bpType = f.tags['gen:type'];
   let floors: number;
   let capped = false;
-  const cap = floorCap(f.area);
-  if (d.floors !== null) floors = d.floors;
+  // the footprint's cap, and the zone's (P2-657: the old city is never a tower block); a tag or a blueprint keeps its own
+  const cap = d.zoneCap !== null && (d.floors === null || d.from === 'small') ? Math.min(floorCap(f.area), d.zoneCap) : floorCap(f.area);
+  if (d.floors !== null) floors = d.from === 'small' ? Math.min(d.floors, cap) : d.floors;
   else {
     floors = floorsFor(view.floors, d.u);
     if (floors > cap) {
@@ -399,6 +407,7 @@ export function finishParcel(d: Draft): BuildingPlan {
   const floorM = tagHeight !== null ? tagHeight / floors : spec.floorM;
   const height = tagHeight !== null ? tagHeight : spec.groundM + (floors - 1) * spec.floorM + parapetM;
   const plan: BuildingPlan = { id: f.id, profile: view.key, type, floors, height, groundM, floorM, parapetM, roof, colour, tint: shade(rgb, shadeF), wear: d.wear, from, capped, cap, worship, varied: false };
+  if (d.zoneCap !== null && from === 'profile' && d.zoneCap < view.floors.p90) plan.zoneHeld = true;
   if (own >= 0) plan.swatchAlts = (f.tags['gen:tints'] ?? '').split(' ').filter((w) => w && w !== colourTag && view.swatches?.[w] !== undefined);
   return plan;
 }

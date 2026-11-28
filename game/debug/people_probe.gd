@@ -11,6 +11,7 @@ const CrowdBodies := preload("res://characters/crowd/crowd_bodies.gd")
 const Looks := preload("res://characters/crowd/crowd_looks.gd")
 const Scan := preload("res://ai/people_scan.gd")
 const DrawnSurface := preload("res://debug/drawn_surface.gd")
+const Walk := preload("res://ai/people_walk.gd")
 ## Survey letters of the drawn ground by tile material; anything else is '.'.
 const SURVEY_MATS := {"footpath": "f", "road": "r", "kerb": "k", "ground": "g", "plot": "p", "chowk": "c", "forecourt": "o", "walkway": "a", "pad": "d", "building": "B", "median": "m"}
 
@@ -51,7 +52,94 @@ func hook(method: String, a: Array) -> Dictionary:
 			return {"ok": true, "result": people.in_view(float(o.get("reach", 80.0)), bool(o.get("list", false)))}
 		"check":
 			return {"ok": true, "result": people.check()}
-	return {"ok": false, "error": "people(cmd): unknown cmd %s (info, view, check, sheet, survey)" % cmd}
+		"grid":
+			return {"ok": true, "result": _grid(people, o)}
+	return {"ok": false, "error": "people(cmd): unknown cmd %s (info, view, check, grid, sheet, survey, probe)" % cmd}
+
+
+## (P2-671) The walk grid against the world: `{path: id, s: [s0, s1], lat, ds}` answers one path's cells there
+## (ground_cells rows) and, every ds metres along `lat`, the height a walker stands at (people_paths.gd height_at) beside
+## the ground a ray from above finds, and the most they differ. `{path: "*", ds, lanes}` sweeps every path of the zone
+## on `lanes` lines across each strip (default 2 nl - 1: every grid line and the middles between) and answers the worst
+## of each path {path: {worst, at: [s, lat, x, z, height, ground]}} and of all, over the free cells (where walkers walk).
+func _grid(people: Node, o: Dictionary) -> Dictionary:
+	var walk: RefCounted = people.walk
+	var space: PhysicsDirectSpaceState3D = people.get_world_3d().direct_space_state
+	var ds := maxf(0.01, float(o.get("ds", 0.05)))
+	if str(o.get("path", "")) == "*":
+		var out := {}
+		var all := 0.0
+		var lines := 0
+		for pi in walk.paths.size():
+			var nl := int(walk.paths[pi].nl)
+			var n := maxi(1, int(o.get("lanes", 2 * nl - 1)))
+			var edge := float(nl - 1) * 0.5 * Walk.GRID_L
+			var row := {"worst": 0.0, "at": []}
+			for q in n:
+				var lat := lerpf(-edge, edge, float(q) / float(n - 1)) if n > 1 else 0.0
+				var r := _sweep(people, space, pi, 0.0, float(walk.paths[pi].len), lat, ds, false, true)
+				lines += 1
+				if float(r.worst) > float(row.worst):
+					row = {"worst": r.worst, "at": r.at}
+			out[str(walk.paths[pi].id)] = row
+			all = maxf(all, float(row.worst))
+		return {"paths": out, "worst": snappedf(all, 0.001), "lines": lines}
+	var pi := -1
+	for i in walk.paths.size():
+		if str(walk.paths[i].id) == str(o.get("path", "")):
+			pi = i
+	if pi < 0:
+		return {"error": "grid: no path %s" % str(o.get("path", ""))}
+	var span: Array = o.get("s", [0.0, float(walk.paths[pi].len)])
+	var lat := float(o.get("lat", 0.0))
+	var rows := []
+	var s := float(span[0])
+	while s <= float(span[1]) + 1e-4:
+		rows.append([snappedf(s, 0.01), walk.ground_cells(pi, s, lat)])
+		s += Walk.GRID_S
+	var out := _sweep(people, space, pi, float(span[0]), float(span[1]), lat, ds, true)
+	out["path"] = pi
+	out["nl"] = walk.paths[pi].nl
+	out["len"] = walk.paths[pi].len
+	out["rows"] = rows
+	return out
+
+
+## Along one line of a path: the walker's height against the ray's ground every ds metres {worst, at, samples}.
+## `uneven`: only where the four cells round the point differ in height or carry a step edge (the grid is exact on
+## level ground; a sweep of every path at every point is too many rays for one call).
+func _sweep(people: Node, space: PhysicsDirectSpaceState3D, pi: int, s0: float, s1: float, lat: float, ds: float, keep: bool, uneven := false) -> Dictionary:
+	var walk: RefCounted = people.walk
+	var samples := []
+	var worst := 0.0
+	var at_worst := []
+	var s := s0
+	while s <= s1 + 1e-4:
+		if uneven and (not _uneven(walk.ground_cells(pi, s, lat)) or int((walk.paths[pi].free as PackedByteArray)[walk.cell(pi, s, lat)]) == 0):
+			# level ground, or a taken cell no walker stands in (a plinth, a bollard)
+			s += ds
+			continue
+		var at: Vector3 = walk.point(pi, s, lat)
+		var gy: float = walk.height_at(pi, s, lat, at.x, at.z)
+		var ry: float = people.scan.ground(space, at.x, at.z, gy + 0.6, gy - 0.6)
+		if not is_nan(ry) and absf(gy - ry) > worst:
+			worst = absf(gy - ry)
+			at_worst = [snappedf(s, 0.01), snappedf(lat, 0.01), snappedf(at.x, 0.01), snappedf(at.z, 0.01), snappedf(gy, 0.001), snappedf(ry, 0.001)]
+		if keep:
+			samples.append([snappedf(s, 0.01), snappedf(at.x, 0.01), snappedf(at.z, 0.01), snappedf(gy, 0.001), snappedf(ry, 0.001) if not is_nan(ry) else null])
+		s += ds
+	return {"worst": snappedf(worst, 0.001), "at": at_worst, "samples": samples}
+
+
+static func _uneven(cells: Array) -> bool:
+	var lo := INF
+	var hi := -INF
+	for c: Array in cells:
+		lo = minf(lo, float(c[1]))
+		hi = maxf(hi, float(c[1]))
+		if float(c[4]) != -1.0 or float(c[5]) != -1.0:
+			return true
+	return hi - lo > 0.02
 
 
 ## A still sheet of people (a look check, the reality shots): a grid of `n` people from `at`, each on the next clip

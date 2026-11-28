@@ -43,3 +43,7 @@ Input for the zone sheet of GG-03 (batch B22 in `harness/design/ZONE_BATCHES.md`
 ## Checkable facts
 
 Not written yet. The zone sheet writes `jhatpat_gali_layout_facts.json` and adds the drawn area to `harness/data/areas/areas.geojson`. This file is named `jhatpat_gali_layout_study.md`, not `jhatpat_gali_layout.md`, on purpose: the study gate counts every `*_layout.md` as a study that needs a facts file and a drawn area. Rename it when the zone sheet adds both.
+
+## Zone sheet check (P2-602, 2026-11-28)
+
+Checked against final_network.json and GG.json: Jhatpat Gali is the drawn street GG-J1 (5.5 m, 148 m in the tile) and the real pair of service lanes that takes the name (f225093528, f690710075, f799735255, f799735257, 3.5 m, 339 m in the tile); the bike park [1] is at [-6.12, -6.11] at the fork (GG.json places), and the zone sheet puts the tea stall [2] 16 m north of it at [-6.124, -6.094] (invented spot). The Rapid Metro loop (GG-L1, 10 m up) crosses the east side of the tile, not named in the study: the gg03_viaduct view and the P7-009 edge item cover it. The zone sheet is the place `gg03` of `harness/data/blueprints/jantar_mantar.json`, its facts `gg03_*` in `jantar_mantar_layout_facts.json` and its views in `harness/data/zone_views.json` GG-03. This file keeps its `_layout_study.md` name until B22-GG03-F draws jhatpat_gali.

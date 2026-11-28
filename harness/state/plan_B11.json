@@ -1,0 +1,286 @@
+{
+ "_doc": "Draft plan of batch B11 (KG-02 Kashmere Gate and Purza Bazaar, KG-03 Kashti Ghat) by the recipe of harness/design/ZONE_BATCHES.md, written by the zone sheets P2-606 for the planner to add two batches ahead. Studies: harness/data/blueprints/chandni_chowk_galis.json places kg02 and kg03 and the batch delta b11_delta, held there (old_city_bazaar, like PD-11) because neither zone has a drawn area; studygate prints blueprint MISSING for both until their fronts tasks draw kashmere_gate_purza_bazaar and kashti_ghat and add the restyle. Pilot set: neither zone is in it (tiles -1_-24, 0_-24, 3_-23, 4_-23; index.json rows z -21 to 4), so the fronts tasks wait for P2-579 (the composite) and P2-213. Target frames: KG-02 dusk and night and KG-03 night carry labelled stand-ins with wanted lines (online search only; the owner takes no photos). Respect rule: Nigambodh Ghat is quiet ground (a wall, never framed or entered); the gate plaques and St James' Church stay untouched. St James' Church (owner asked) is inside the KG-02 box, not at its edge: built only on his pick (b11_delta.polish lm_st_james_church). Order: the props round first (it needs only the studies), then per zone fronts, anchor, dressing, life, then lights for the batch and one gate. Fixes after the checkpoint are not planned here (FAST BUILD: one round). Fixed views: harness/data/zone_views.json KG-02, KG-03; board views kg02_ and kg03_<view>_<light> in harness/data/benchmark.json.",
+ "batch": "B11",
+ "task": "P2-606",
+ "made": "2026-11-28",
+ "zones": [
+  "KG-02",
+  "KG-03"
+ ],
+ "estimate_h": {
+  "props": [
+   2,
+   3
+  ],
+  "per_zone": {
+   "fronts": [
+    2.5,
+    3.5
+   ],
+   "anchor": [
+    1.5,
+    3
+   ],
+   "dressing": [
+    1.5,
+    2.5
+   ],
+   "life": [
+    1.5,
+    2.5
+   ]
+  },
+  "lights": [
+   1.5,
+   2.5
+  ],
+  "gate": [
+   2.5,
+   3.5
+  ],
+  "_note": "from the PD-02 pace and the B3, B23 and B24 plans; KG-03 fronts is mostly ground and water, KG-02 anchor is one landmark"
+ },
+ "tasks": [
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B11",
+   "ref": "B11-PROPS",
+   "type": "prop",
+   "title": "B11 delta props round: Kashmere Gate, the parts display, the painted river boat, the boatman's shed, the gull flock and river grass, one critic batch",
+   "desc": "Batch B11 props round (ZONE_BATCHES.md recipe: one round of delta props through intake, scored in one critic batch). The six kinds of harness/data/blueprints/chandni_chowk_galis.json b11_delta.props by their what lines and photos: lm_kashmere_gate (code_model, at its OSM footprint way/464312292, the cannon scars kept), auto_parts_display (code_parametric), boat_river_painted (code_model; its hull is shared with the fisherman's boat of P11-007), boat_shed_tin (code_parametric), animal_gull_flock (cc0_library, float, fly and dive loops), veg_river_grass (code_parametric). Shared kinds come from their own deltas (stone_step_flight in concrete from b3_delta, wall_rubble_bastion with a brick face from b7_delta). Register the three new room net cards of b11_delta.trades_new (auto_parts, tyres, motor_workshop: net and night) with assets.mjs, procedural placeholders until art arrives. No placement here. Names invented, no brand. Wanted photos named in b11_delta: online search only, one Commons request every 8 to 10 s.",
+   "accept": [
+    "The six kinds are in harness/data/asset_library.json with their source and a model file each; node harness/bin/asset_library.mjs lists them (output pasted)",
+    "Each kind shot at 1.5 and 3 m on the prop stage in day and night light and read, with the fixed view it is judged in later named per kind (lm_kashmere_gate kg02_gate_south, auto_parts_display kg02_lothian_arcade, boat_river_painted kg03_boat_row, boat_shed_tin kg03_shed, animal_gull_flock kg03_steps_top, veg_river_grass kg03_river_lane); self-scores with reality.mjs score --by builder (unverified)",
+    "One critic batch scores the six (reality.mjs critic); a kind under 6 on any line gets one fix round, the rest go to P2-308 rows",
+    "The three new room net cards are registered requests (assets.mjs list prints them) with procedural placeholders; Tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "P2-606"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B11",
+   "ref": "B11-KG02-F",
+   "zone": "KG-02",
+   "type": "area",
+   "title": "KG-02 fronts and ground: the parts blocks and arcades of Lothian Road, Nicholson Road on the city wall, the gate lawn, the drawn area kashmere_gate_purza_bazaar",
+   "desc": "Fronts and ground of KG-02 from harness/data/blueprints/chandni_chowk_galis.json kg02 (plots, section lanes, signage, trades). First: draw the area kashmere_gate_purza_bazaar in harness/data/areas/areas.geojson (the map is true scale here: tools/geo/projection.ts lands OSM on the signed pieces; use the area system call of B12-JP01-F if it has run, else record it in decisions.md), move the place kg02 into harness/data/blueprints/kashmere_gate_purza_bazaar.json with its facts (kg02_*) into kashmere_gate_purza_bazaar_layout_facts.json (zones KG-02), rename kashmere_gate_purza_bazaar_layout_study.md to kashmere_gate_purza_bazaar_layout.md, add the area profile (set old_city_bazaar) and point zone_views.json KG-02, its board views and its target board entry at the new area, and add the restyle so the blueprint draws. Merge main first; bake once at the end on the P2-579 composite. Three and four storey parts blocks with a 3 m arcade (fact kg02_lothian_arcade), at most five storeys (fact kg02_heights), the brick wall and shop steps on Nicholson Road (fact kg02_nicholson_wall), the depot wall, the lawn kept empty (fact kg02_gate_at_osm), the church compound wall and gate (plot C1) unless the owner has picked the church.",
+   "accept": [
+    "studygate status KG-02 prints blueprint ok for kashmere_gate_purza_bazaar (output pasted); the bake runs clean and the parcels log names the restyled plots",
+    "Fixed views kg02_lothian_arcade, kg02_nicholson_wall, kg02_market_lane and kg02_purza_lane shot in day and night (zone_views.js zone=KG-02) and read against the target frames of the zone",
+    "zone_ground --zone KG-02 prints every view ok after the move (output pasted); no road moved (final_network.json unchanged)",
+    "Tests and the zone scenarios green, 0 console errors; self-scores of the changed fronts with reality.mjs score --by builder (unverified)"
+   ],
+   "deps": [
+    "B11-PROPS",
+    "P2-579",
+    "P2-213"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B11",
+   "ref": "B11-KG02-A",
+   "zone": "KG-02",
+   "type": "landmark",
+   "title": "KG-02 anchor: Kashmere Gate in its lawn, the wall stub, the plaques, the Metro gate",
+   "desc": "The block sheet anchor of KG-02: lm_kashmere_gate (B11-PROPS) at its OSM footprint centre [-0.041, 5.947] (way/464312292; the grey fly landmark pin moves here, study mismatch 4), the arches north and south, the lawn (way/265818322) with paths, wall_railing, plaques and the ASI board, a stub of the city wall (wall_rubble_bastion, brick face) west of it; the Metro street entrance (metro_stair_head) at [-0.09, 5.995]. Sightlines gate_from_south and gate_from_lothian. Facts kg02_gate_at_osm, kg02_gate_scars.",
+   "accept": [
+    "From kg02_gate_south, kg02_gate_lothian and kg02_metro_gali the gate reads in day, dusk and night (shots read); sightlines gate_from_south and gate_from_lothian hold",
+    "Close views at 1 to 3 m and 10 m of the arches and the plaques read: the cannon scars as broken brick, the plaques readable, no floating parts, the gate stands on the lawn level",
+    "Self-scores with reality.mjs score --by builder (unverified); Tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B11-KG02-F"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B11",
+   "ref": "B11-KG02-D",
+   "zone": "KG-02",
+   "type": "area",
+   "title": "KG-02 dressing: parts on the walk, nose-in parking, drums and handcarts, cables, the lawn trees",
+   "desc": "Dressing of KG-02 by chandni_chowk_galis.json kg02 per100m (rings kg02_road and kg02_lane, once groups kg02_gate, kg02_metro_gate and kg02_parts_corner): auto_parts_display at the arcades, cars and scooters nose in, oil drums and cartons, handcarts, cable loops, lamp poles, neem and peepal on the lawn. Weekday by day; the market shut on Sunday and after 20:00.",
+   "accept": [
+    "node tools/plots/zone_report.mjs --zone KG-02 prints every per100m row of kg02 inside its range (output pasted)",
+    "Fixed views kg02_lothian_arcade and kg02_market_lane shot at 15 and read: parts on the walk, nose-in rows, no prop through a wall or a pillar",
+    "Fixed view kg02_church_wall shot at 15 and read (sightline church_dome holds); Tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B11-KG02-A",
+    "B11-PROPS"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B11",
+   "ref": "B11-KG02-L",
+   "zone": "KG-02",
+   "type": "area",
+   "title": "KG-02 life by data: traders, mechanics and porters, tempos loading, the Metro walkers, a shut market at night",
+   "desc": "Life of KG-02 by data: the traffic zone (Lothian Road one way pair, the lanes car false), people by the row10 ranges of zone_views.json KG-02 (traders, mechanics, porters with handcarts by day; the market shut and only Metro walkers at night), life.home at the Metro gate.",
+   "accept": [
+    "zone_life.js zone=KG-02 and zone_people.js zone=KG-02 pass the row10 ranges in day, dusk and night (output pasted)",
+    "Fixed views kg02_lothian_arcade and kg02_gate_lothian shot at 15:00 and 22:00 and read: the busy market by day, the shut market and the floodlit gate at night",
+    "Tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B11-KG02-D"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B11",
+   "ref": "B11-KG03-F",
+   "zone": "KG-03",
+   "type": "area",
+   "title": "KG-03 fronts and ground: the ghat platform and steps, the bank and the water edge, the bund lanes, the quiet ground wall, the drawn area kashti_ghat",
+   "desc": "Ground of KG-03 from chandni_chowk_galis.json kg03 (plots, section lanes). First: draw the area kashti_ghat in areas.geojson (as B11-KG02-F), move the place kg03 into harness/data/blueprints/kashti_ghat.json with its facts (kg03_*) into kashti_ghat_layout_facts.json (zones KG-03), rename kashti_ghat_layout_study.md to kashti_ghat_layout.md, add the area profile (set riverside, not open_land: study mismatch 2) and point zone_views.json KG-03, its board views and its target board entry at the new area. The KG-A1 add patch (KG.json conflictsWithTheBake: the lane, the court, the footprints it cuts) if the composite lacks it. The platform 44 by 18 m, the steps (stone_step_flight, concrete) down from its north-east edge to the water, the bank and the water edge from frame_layers.json water refined to the steps, the bund sheds and yard walls, the plain wall and shut gate toward Nigambodh Ghat (plot Q1, fact kg03_quiet_ground). Merge main first; bake once at the end.",
+   "accept": [
+    "studygate status KG-03 prints blueprint ok for kashti_ghat (output pasted); the bake runs clean; the platform, the steps and the water edge meet with no gap or float",
+    "Fixed views kg03_ghat_road, kg03_steps_top, kg03_river_lane and kg03_bund_lane shot in day and night and read against the target frames of the zone",
+    "zone_ground --zone KG-03 prints every view ok after the move (output pasted); no road moved; no view frames the quiet ground (sightline quiet_ground)",
+    "Tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B11-PROPS",
+    "P2-579",
+    "P2-213"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B11",
+   "ref": "B11-KG03-A",
+   "zone": "KG-03",
+   "type": "landmark",
+   "title": "KG-03 anchor: the row of painted boats at the foot of the steps, the boatman's shed",
+   "desc": "The block sheet anchor of KG-03: 10 to 15 boat_river_painted pulled up nose to the bank at [1.075, 5.59] (fact kg03_boat_row), each with its own colours, number and name from game/data/names/kashti_ghat.json; the boatman's shed (boat_shed_tin) at [1.09, 5.57] on the bank strip east of the ghat road end with oars, life rings and the boat ride board, the tarp tea stall beside it. Sightline boats_from_ghat_road. The drivable boats are P11-007, which reuses the hull.",
+   "accept": [
+    "From kg03_boat_row, kg03_steps_top and kg03_shed the boat row and the shed read in day, dusk and night (shots read); sightline boats_from_ghat_road holds",
+    "Close views at 1 to 3 m and 10 m of a boat and the shed read: boats sit on the sand, not in it or above it; no two hulls through each other",
+    "Self-scores with reality.mjs score --by builder (unverified); Tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B11-KG03-F"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B11",
+   "ref": "B11-KG03-D",
+   "zone": "KG-03",
+   "type": "area",
+   "title": "KG-03 dressing: river grass and tamarisk, thorn trees on the bund, river notices, the platform clutter",
+   "desc": "Dressing of KG-03 by chandni_chowk_galis.json kg03 per100m (rings kg03_lane and kg03_ghat, once groups kg03_boat_row, kg03_steps and kg03_shed): veg_river_grass on the bank and sand bars, babul on the bund, kit_notice river warnings, scooters and cycles at the top of the steps, benches at the shed.",
+   "accept": [
+    "node tools/plots/zone_report.mjs --zone KG-03 prints every per100m row of kg03 inside its range (output pasted)",
+    "Fixed views kg03_river_lane and kg03_bund_lane shot at 15 and read: grass below eye height on the river side (sightline river_from_lane)",
+    "Fixed view kg03_top shot at 15 and read; Tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B11-KG03-A",
+    "B11-PROPS"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B11",
+   "ref": "B11-KG03-L",
+   "zone": "KG-03",
+   "type": "area",
+   "title": "KG-03 life by data: boatmen and visitors, winter gulls, the dawn boat ride, an empty ghat at night",
+   "desc": "Life of KG-03 by data: people by the row10 ranges of zone_views.json KG-03 (few by day, none at night), animal_gull_flock on the water November to March (sit, fly, dive), two or three boats out at dawn for the boat ride (block sheet uses), life.home at the platform for M18 and M52. No life walks toward the quiet ground.",
+   "accept": [
+    "zone_life.js zone=KG-03 and zone_people.js zone=KG-03 pass the row10 ranges in day, dusk and night (output pasted)",
+    "Fixed views kg03_steps_top and kg03_boat_row shot at 07:00 (dawn, gulls and boats out), 15:00 and 22:00 and read",
+    "Tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B11-KG03-D"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B11",
+   "ref": "B11-LIGHTS",
+   "type": "area",
+   "title": "B11 lights by the hour: the floodlit gate, a shut parts market, the Metro gate; lamps on the ghat lanes and a dark river",
+   "desc": "Lights by the hour for the batch (one task, ZONE_BATCHES.md): the gate floodlit from its lawn, the market shuttered by 20:00 with a few chemist and mobile glow boxes and lamp poles, the lit Metro gate in KG-02; a few lamps on the ghat lanes, the platform lamp, the dark water with lamp reflections and no boats in KG-03; no light points at the quiet ground. KG-02 dusk and night and KG-03 night are judged against labelled stand-in frames until an online search finds dated photos.",
+   "accept": [
+    "Fixed views kg02_gate_south, kg02_lothian_arcade, kg02_metro_gali, kg03_boat_row and kg03_river_lane shot at 19:00 and 22:00 and read: lamps on, no blown-out glow, the gate the brightest place of KG-02, the river dark",
+    "The top views kg02_top and kg03_top shot at 22:00 and read: the lit gate and Metro, the dark market and river",
+    "Tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B11-KG02-L",
+    "B11-KG03-L",
+    "B11-KG02-A",
+    "B11-KG03-A"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "orchestrator",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B11",
+   "ref": "B11-GATE",
+   "type": "audit",
+   "title": "B11 zone gate: KG-02 and KG-03, look-judge in three lights, measured cost, zones final, shown to the owner",
+   "desc": "One zone gate for the batch (ZONE_BATCHES.md): one look-judge run with a page per zone, one verifier that reads every task's shots and numbers, one cost row per zone in GOLDEN_STREET.md section 11, zones.mjs final per zone. Edge items checked here only: St James' Church from kg02_church_wall (built only on the owner's pick, else its compound wall and gate), the Hanuman Mandir flyover from kg03_flyover_edge (map structure), Nigambodh Ghat (quiet ground: only its wall, never framed) and Lothian Cemetery (outside our streets, not built). The stand-ins (KG-02 dusk and night, KG-03 night, the shed with no dated photo) are shown to the owner. A zone that fails goes to a second round alone.",
+   "accept": [
+    "look-judge verdict per zone from judge.mjs packets of its fixed views (KG-02: kg02_top, kg02_gate_south, kg02_gate_lothian, kg02_lothian_arcade, kg02_nicholson_wall, kg02_market_lane, kg02_church_wall, kg02_purza_lane, kg02_metro_gali; KG-03: kg03_top, kg03_boat_row, kg03_ghat_road, kg03_steps_top, kg03_shed, kg03_river_lane, kg03_flyover_edge, kg03_bund_lane) in three lights; each zone at or above the bar, or its fix list",
+    "Verifier: verify --quick green on main plus zone_views.js, zone_life.js and zone_people.js for KG-02 and KG-03; the respect rule holds (no view frames Nigambodh Ghat, the plaques and the church untouched)",
+    "Cost row per zone in GOLDEN_STREET.md section 11 (hours from the journal)",
+    "zones.mjs final KG-02, KG-03 (or the failing zone named with its second round task)"
+   ],
+   "deps": [
+    "B11-LIGHTS"
+   ]
+  }
+ ]
+}

@@ -164,6 +164,10 @@ static func wall_floods(m: KitMesh, a: Vector3, b: Vector3, h: float, out2: Vect
 ## (P2-164) A ground flood at the foot of the city wall (the wall's own floods, lit by the wall's wash, lib_surface
 ## `flood`): a low concrete block with one housing turned up at the face, its lens drawn in the glow material. `foot`
 ## on the ground, `target` the point of the face it aims at. Leaves the part on its material.
+## (P2-661) The beam's edge of a wall flood (degrees off its axis): a wide wall washer.
+const WALL_EDGE_DEG := 60.0
+
+
 static func wall_flood(m: KitMesh, foot: Vector3, target: Vector3, spill := 1.0, reach := 1.0) -> void:
 	var keep := m.part
 	var mat := m.mat
@@ -177,7 +181,8 @@ static func wall_flood(m: KitMesh, foot: Vector3, target: Vector3, spill := 1.0,
 	m.use(keep, "glow")
 	Gate._q(m, Vector3(-0.19, -0.12, -0.055), Vector3(0.19, -0.12, -0.055), Vector3(0.19, 0.12, -0.055), Vector3(-0.19, 0.12, -0.055), Vector3(0, 0, -1), LENS)
 	# (P2-441) its glare and spill (flood_light.gd)
-	FloodLight.note_fitting(m, m.xf * Vector3(0, 0, -0.055), (m.xf.basis * Vector3(0, 0, -1)).normalized(), 0, Vector2(target.x - foot.x, target.z - foot.z).length(), spill, reach)
+	# (P2-661) a wall washer's wide beam (the fit wash: its fan up the face)
+	FloodLight.note_fitting(m, m.xf * Vector3(0, 0, -0.055), (m.xf.basis * Vector3(0, 0, -1)).normalized(), 0, Vector2(target.x - foot.x, target.z - foot.z).length(), spill, reach, 1.0, WALL_EDGE_DEG)
 	m.pop()
 	m.use(keep, mat)
 
