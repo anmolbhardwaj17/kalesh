@@ -7,7 +7,8 @@
 ## (P2-518) The parked vehicle models (VehicleSet.warm, 0.4 s on the main thread in the plot dressing's setup before) load
 ## on a Thread of their own from the same moment, and `pending` waits for it with frames running: a load that needs a
 ## renderer flush finishes on the next frame and never hangs the boot (P2-216; test_worker_safety.gd proves the warm
-## runs with the main thread spinning). The plot dressing's own warm then reads the cache. Static, main thread only.
+## runs with the main thread spinning). The plot dressing's own warm then reads the cache. (P2-695) Not headless: there
+## the warm stays on the main thread (threads_make_resources). Static, main thread only.
 extends RefCounted
 
 const PropKinds := preload("res://world/props/prop_kinds.gd")
@@ -57,9 +58,10 @@ static func start(dir: String) -> int:
 	_held = []
 	_t0 = Time.get_ticks_msec()
 	_ms = -1
+	_warm_ms = -1
 	for p: String in _paths:
 		ResourceLoader.load_threaded_request(p)
-	if not "--vehicle-models=off" in OS.get_cmdline_user_args() and not _off("parked"):
+	if not "--vehicle-models=off" in OS.get_cmdline_user_args() and not _off("parked") and threads_make_resources():
 		var vs: GDScript = load("res://vehicles/vehicle_set.gd")
 		_warm = Thread.new()
 		_warm.start(func() -> int:
@@ -92,6 +94,14 @@ static func pending() -> bool:
 	_files = _held.size()
 	_paths = PackedStringArray()
 	return false
+
+
+## (P2-695) False in a headless run: the headless renderer's texture and mesh RID owners are not thread safe, and the
+## parked warm makes each model's atlas ImageTexture and its meshes while the main thread makes its own (a texture
+## made at the same moment came back broken: 'Parameter "t" is null' in texture_2d_initialize, about 1 headless city
+## boot in 10). Headless, the plot dressing warms them on the main thread (plot_dress.gd). Windowed renderers are safe.
+static func threads_make_resources() -> bool:
+	return DisplayServer.get_name() != "headless"
 
 
 ## True when `--style-off=` names `what` (the A/B of one boot step).
