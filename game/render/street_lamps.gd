@@ -94,11 +94,10 @@ const GLOW_NEAR_M := 45.0
 ## shop fronts, signs and windows carry the readability there). Eased over about a second as the camera crosses in.
 const GLOW_OLD := 0.7
 const FILL_OLD := 0.8
-## The pool decal of a pole: long along the road, narrow across it (a street lamp optic throws its light along the
-## carriageway). Round 3: 30 m, not 40: neighbours 30 m apart merged into one even band along the road; now the
-## road falls to about a fifth between two heads.
-const POOL_ALONG := 30.0
-const POOL_ACROSS := 9.0
+## The pool decal of a pole (P2-663, owner 2026-11-28 from 94 m: "oval glowing blobs on the road"): a round-to-wide
+## cone footprint over the road, kerb, walk and verge (Meshes.pool_texture), not the 30 by 9 m smear of round 3.
+const POOL_ALONG := 24.0
+const POOL_ACROSS := 16.0
 const POLE_H := 8.5
 const ARM := 1.8
 const BRACKET := 0.7
@@ -572,7 +571,7 @@ func _pick() -> void:
 				f = maxf(smoothstep(_r - FADE_M, _r, d), float(tune.nearDecal) * (Place.FIXED_NEAR if i in _fixed else 1.0) if _range[i] <= 0.0 else 0.0)
 				if f <= 0.02:
 					continue
-			_decal(used, i, f)
+			_decal(used, i, f * Meshes.high_fade(c.y - _pool[i].z))
 			used += 1
 	for k in range(used, _decals.size()):
 		_decals[k].visible = false
