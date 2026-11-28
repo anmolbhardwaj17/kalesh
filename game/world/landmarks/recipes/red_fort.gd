@@ -132,10 +132,11 @@ static func build(m: KitMesh, kit: Dictionary, lm: Dictionary, lod: int) -> Dict
 				Block.block(m, b, lod)
 	var lamps := _lights(m, kit, gates, lod, part_at)
 	# (P2-441) the wash on the outer faces only (the floods stand along the outer foot; the inner face and the moat's
-	# retaining wall facing the fort stay dark), the string courses with it (P2-430)
+	# retaining wall facing the fort stay dark), the string courses with it (P2-430); (P2-661) from the floods' own
+	# fittings: a fan of light up the face from each, falling off between them and toward the crest
 	var flood := {}
 	for k in SECTORS:
-		flood["wall%d" % k] = {"matte": FLOOD, "course": FLOOD, "wash": FLOOD, "far": FLOOD, "out": 1.0}
+		flood["wall%d" % k] = {"matte": FLOOD, "course": FLOOD, "wash": FLOOD, "far": FLOOD, "out": 1.0, "fit": 1.0}
 	# (P2-440) the registry's height is the wall's from its old footing: under the silted moat's bed lies the rest of
 	# what stands under the ground outside (registry extent wall_sunk_m less moat_depth_m)
 	var moat: Variant = kit.get("moat")

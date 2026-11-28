@@ -242,45 +242,67 @@ static func _tanks(m: KitMesh, at: Vector2, along: Vector2, inward: Vector2, y0:
 ## The spires' floods: one before each spire (toward the entrance) and one behind each tall one, on the terrace 1.3 m
 ## off its plinth, aimed at a third of its height; the face each one washes noted for the probe. The second flood of a
 ## spire throws no spill of its own (flood_light.gd: one spill a group).
+## (P2-661, P2-655's spire view: the faces away from the floods dark, the tops at 0.09) Every side of a spire that has
+## room on the terrace gets its block, the sides along the entrance too, and each block a second housing: a narrow spot
+## aimed high (TOP_AT of the spire's height) whose throw carries its light to the top (dated night photos: the
+## shikharas lit to the kalash from every side).
+const TOP_AT := 0.78
+const TOP_EDGE_DEG := 24.0
+const TOP_THROW := 0.6
+
+
 static func _floods(m: KitMesh, ring: PackedVector2Array, y0: float, spires: Array, inward: Vector2, along: Vector2, lod: int, out: Dictionary) -> void:
-	# (each flood stands before a face of its own spire's plinth, so the plinths keep out by their inscribed circle)
-	var discs := []
+	# (each flood stands before a face of its own spire's plinth, so the plinths keep out by their inscribed circle;
+	# the stair room and the tanks keep theirs)
+	var discs := (out.keep_out as Array).duplicate()
 	for sp: Dictionary in spires:
 		discs.append([sp.c, float(sp.w) * 0.62 + 0.2])
 	for sp: Dictionary in spires:
 		var hw := float(sp.w) * 0.62
-		var sides: Array = [-1.0]
+		var dirs: Array = [-inward]
 		if float(sp.h) > 12.0:
-			sides.append(1.0)
+			dirs.append(inward)
+		dirs.append_array([along, -along])
 		var first := true
-		for s: float in sides:
-			var f: Vector2 = (sp.c as Vector2) + inward * s * (hw + 1.3)
+		for dir: Vector2 in dirs:
+			var f: Vector2 = (sp.c as Vector2) + dir * (hw + 1.3)
 			if not Geom.fits(ring, discs, f, 0.5, 1.0):
 				continue
 			(out.keep_out as Array).append([f, 1.0])
+			discs.append([f, 1.0])
 			if lod != 0:
 				continue
+			var foot := Vector3(f.x, y0, f.y)
 			var target := Vector3(sp.c.x, y0 + 1.05 + float(sp.h) * 0.3, sp.c.y)
-			_flood(m, Vector3(f.x, y0, f.y), target, 0.6 if first else 0.0)
+			_flood(m, foot, target, 0.6 if first else 0.0)
+			# the spot for the top, on the same block beside the flood: its throw (strength) the light the near flood
+			# gives at its face carried to the top's distance (lib_surface: 36 / (36 + d^2))
+			var side := Vector3(dir.y, 0.0, -dir.x) * 0.2
+			var top := Vector3(sp.c.x, y0 + 1.05 + float(sp.h) * TOP_AT, sp.c.y)
+			var dn := foot.distance_squared_to(target)
+			var dt := foot.distance_squared_to(top)
+			_flood(m, foot + side, top, 0.0, TOP_THROW * (36.0 + dt) / (36.0 + dn), TOP_EDGE_DEG, false)
 			first = false
-			var fa: Vector2 = (sp.c as Vector2) + inward * s * hw - along * hw
-			var fb: Vector2 = (sp.c as Vector2) + inward * s * hw + along * hw
+			var perp := Vector2(-dir.y, dir.x)
+			var fa: Vector2 = (sp.c as Vector2) + dir * hw - perp * hw
+			var fb: Vector2 = (sp.c as Vector2) + dir * hw + perp * hw
 			FloodLight.note_face(m, Vector3(fa.x, y0, fa.y), Vector3(fb.x, y0, fb.y))
 
 
 ## A flood on the terrace: a low concrete block with one housing turned up at `target`, its lens in the glow material,
 ## its glare and spill noted (flood_light.gd; the fort's wall flood, red_fort_ground.gd wall_flood, with a spill share).
-static func _flood(m: KitMesh, foot: Vector3, target: Vector3, spill: float) -> void:
+static func _flood(m: KitMesh, foot: Vector3, target: Vector3, spill: float, throw := 1.0, edge_deg := 0.0, block := true) -> void:
 	var keep := m.part
 	var mat := m.mat
 	m.use(keep, "matte")
-	m.box(foot + Vector3(0, 0.1, 0), Vector3(0.6, 0.32, 0.6), BLOCK, 0.0, false, false)
+	if block:
+		m.box(foot + Vector3(0, 0.1, 0), Vector3(0.6, 0.32, 0.6), BLOCK, 0.0, false, false)
 	m.use(keep, "metal")
 	var aim := (target - (foot + Vector3(0, 0.4, 0))).normalized()
 	m.push(Transform3D(Basis.looking_at(aim, Vector3.UP), foot + Vector3(0, 0.4, 0)))
 	m.box(Vector3(0, 0, 0.05), Vector3(0.46, 0.32, 0.2), HOUSING, 0.0, false, false)
 	m.use(keep, "glow")
 	m.quad(Vector3(0.19, -0.12, -0.055), Vector3(-0.19, -0.12, -0.055), Vector3(-0.19, 0.12, -0.055), Vector3(0.19, 0.12, -0.055), LENS)
-	FloodLight.note_fitting(m, m.xf * Vector3(0, 0, -0.055), (m.xf.basis * Vector3(0, 0, -1)).normalized(), 0, Vector2(target.x - foot.x, target.z - foot.z).length(), spill)
+	FloodLight.note_fitting(m, m.xf * Vector3(0, 0, -0.055), (m.xf.basis * Vector3(0, 0, -1)).normalized(), 0, Vector2(target.x - foot.x, target.z - foot.z).length(), spill, 1.0, throw, edge_deg)
 	m.pop()
 	m.use(keep, mat)

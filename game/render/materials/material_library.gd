@@ -163,6 +163,11 @@ static func surface(id: String, opts := {}) -> ShaderMaterial:
 			la.append(Vector4(float(f[4]), float(f[5]), float(f[6]), float(f[7])))
 		m.set_shader_parameter("flood_lamp", lp)
 		m.set_shader_parameter("flood_aim", la)
+		# (P2-661) the lamps' shadow map (flood_light.gd shadow_map): the piers between a lamp and the stone hold it back
+		var sm: Variant = opts.get("flood_shadow")
+		m.set_shader_parameter("flood_shadow_on", 1.0 if sm is Texture2D else 0.0)
+		if sm is Texture2D:
+			m.set_shader_parameter("flood_shadow", sm)
 	# the day's bounce off the sunlit ground in front of a monument's face (`bounce`, P2-422)
 	m.set_shader_parameter("bounce", float(opts.get("bounce", 0.0)))
 	# (P2-371 round 2) an owner's surface image by asset id (`image`: [id, metres a repeat, strength]; lib_surface
