@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-28T00:12:36.073Z",
+  "updated": "2026-11-28T00:17:37.177Z",
   "phases": [
     {
       "id": "P0",
@@ -25509,14 +25509,17 @@
       "agent": "builder",
       "priority": 1,
       "kind": "fix",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [
         "Run in .worktrees/lane2 right after P2-374 (PD-02 lights) merges: same light rig. The owner's screenshots sit uncommitted in the main checkout (harness/reports/owner/2026-11-28_*.png); copy them into the task commit. The Lal Mandir is lm_jain_temple (P2-275)."
       ],
       "created": "2026-11-27T23:42:28.113Z",
       "type": "look",
-      "started": "2026-11-27T23:51:28.343Z"
+      "started": "2026-11-27T23:51:28.343Z",
+      "done": "2026-11-28T00:17:37.160Z",
+      "summary": "Owner note: far landmarks had no haze because the street haze shaders set fog_disabled, which in Godot 4.7 drops their own FOG; removed, and the haze ceiling lifts to 1 at night (landmark fog equals the city's at 0.5 to 3 km; Jama Masjid now a grey shape at distance). The Lal Mandir spires and the fort palace and barracks are lit from their own uplights with falloff (spire base 0.56, middle 0.33, top 0.09; lit face 0.38 vs shadow 0.06). Side effect by day: far heroes take the 0.7 haze as designed. p95 7.9 ms (load 7 to 26). Checked (orchestrator, merged with main): 37/37 landmark tests; before and after pairs read. Left for P2-661: light through solid columns at 3 m, dim spire tops, night photo sheet, lookproof, moving the fort walls and gurudwara to fitting light. PR #401.",
+      "commit": "7dab63d00"
     },
     {
       "id": "P2-656",
