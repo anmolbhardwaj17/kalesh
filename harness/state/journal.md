@@ -1278,3 +1278,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-28 05:58 [P2-659] start (attempt 1): Walker floats 0.19 m at the Sis Ganj gate step; e-rickshaw stands at the PD-02 ends
 - 2026-11-28 05:58 [P2-657] start (attempt 1): Old city generator buildings stand 20 floors (65 m) in Daryaganj and the walled city
 - 2026-11-28 05:58 [P2-569] start (attempt 1): Owner car: Range Rover Sport 2018 through the body intake
+- 2026-11-28 06:01 [P2-663] added: Street lamp pools read as fake oval blobs from above (type look)
