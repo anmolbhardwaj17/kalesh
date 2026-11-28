@@ -1264,3 +1264,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-28 05:31 [P2-659] added: Walker floats 0.19 m at the Sis Ganj gate step; e-rickshaw stands at the PD-02 ends (type bug)
 - 2026-11-28 05:32 [P2-660] added: Play button still opens the Baleno: the launcher passes --vehicle=hatch_balloono over the new default (type bug)
 - 2026-11-28 05:32 [P2-660] start (attempt 1): Play button still opens the Baleno: the launcher passes --vehicle=hatch_balloono over the new default
+- 2026-11-28 05:32 [P2-660] done: playcopy.mjs PLAY_START passed --vehicle=hatch_balloono, which beat the P2-568 default; it now names sedan_sultan, the Baleno stays a play choice. Checked: playcopy.test 7/7; plain Play args end --vehicle=sedan_sultan; the play copy holds sedan_sultan.glb. PR #399.
