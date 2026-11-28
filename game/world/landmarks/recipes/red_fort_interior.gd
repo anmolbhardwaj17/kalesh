@@ -161,7 +161,9 @@ static func build(m: KitMesh, kit: Dictionary, lm: Dictionary, lod: int) -> Dict
 		# (P2-441: along its front only, its other sides were lit with no source)
 		if lod == 0 and FLOOD.has(g):
 			var every := 12.0 if g == "palace" else 20.0
-			F.floods_round(m, b.get("ring", []), float(b.base) + 0.05, every, 4.0, 5.0)
+			# (P2-661) round the built box when the recipe returns one (the Diwan-i-Aam: round its footprint, floods stood
+			# inside the hall at its back wall)
+			F.floods_round(m, front.get("ring", b.get("ring", [])), float(b.base) + 0.05, every, 4.0, 5.0)
 		tallest = maxf(tallest, m.top)
 	var flood := {}
 	for n: String in m.part_names():

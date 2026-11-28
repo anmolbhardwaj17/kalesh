@@ -237,3 +237,33 @@ func test_flood_lamps_for_a_part() -> void:
 	t.ok(not opts.has("flood_lamps"), "without fit: the even wash")
 	FL.flood_opts(opts, 0.8, box, {"matte": 0.8, "far": 0.5, "fit": 1.0}, fittings, verts)
 	t.ok((opts.get("flood_lamps", []) as Array).size() == 2, "with fit: the part's lamps")
+	t.ok(not opts.has("flood_shadow"), "no occluders: no shadow map")
+
+
+## (P2-661) A fit wash's shadow map: a pier between a lamp and the wall holds its light back past the pier's front,
+## along its bearing only, under the line over its top; a lamp's own throw and edge come through lamps_for.
+func test_flood_shadow_map() -> void:
+	var FL: GDScript = load("res://world/landmarks/flood_light.gd")
+	var lamps := [[0.0, 0.4, 0.0, 1.0, 0.0, 0.7, 0.7, 0.7]]
+	t.ok(FL.shadow_map(lamps, []) == null, "no occluders: none")
+	t.ok(FL.shadow_map(lamps, [[Vector3(40, 0, 0), 0.5, 9.0]]) == null, "an occluder past the reach: none")
+	var tex: ImageTexture = FL.shadow_map(lamps, [[Vector3(5, 0, 0), 0.6, 9.0]])
+	t.ok(tex != null, "a pier 5 m east of the lamp: a map")
+	var img := tex.get_image()
+	t.ok(img.get_width() == FL.SHADOW_BINS and img.get_height() == 1, "a row a lamp, SHADOW_BINS bearings")
+	# bearing 0 (east, +x) is the middle bin
+	var east := img.get_pixel(FL.SHADOW_BINS / 2, 0)
+	t.near(east.r, 4.4, 0.05, "east: the pier's front at 4.4 m")
+	t.near(east.g, (9.0 - 0.4) / 4.4, 0.01, "and the slope over its top from the lamp")
+	t.near(east.b, 4.4, 0.05, "the steepest: the same pier")
+	var north := img.get_pixel(FL.SHADOW_BINS / 4, 0)
+	t.ok(north.r > 1000.0, "north (-z): clear")
+	# a low lip 2 m east before the pier: the nearest is the lip, the steepest still the pier
+	var img2: Image = (FL.shadow_map(lamps, [[Vector3(2.5, 0, 0), 0.5, 1.3], [Vector3(5, 0, 0), 0.6, 9.0]]) as ImageTexture).get_image()
+	var e2 := img2.get_pixel(FL.SHADOW_BINS / 2, 0)
+	t.near(e2.r, 2.0, 0.05, "the lip nearest")
+	t.near(e2.a, (9.0 - 0.4) / 4.4, 0.01, "the pier steepest")
+	var fittings := [[Vector3(5, 0.4, -4), Vector3(0, 0.7, 0.7), 0, 2.0, 1.0, 1.0, 3.5, 16.0]]
+	var l: Array = FL.lamps_for(fittings, AABB(Vector3(0, 0, 0), Vector3(10, 10, 10)))
+	t.near(float(l[0][3]), 3.5, 0.01, "a spot's throw")
+	t.near(float(l[0][7]), cos(deg_to_rad(16.0)), 0.001, "and its narrow beam")

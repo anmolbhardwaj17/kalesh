@@ -431,6 +431,20 @@ describe('the building of a parcel', () => {
     expect(w).toMatchObject({ worship: true, type: 'other', roof: 'flat' });
   });
 
+  it('a zone\'s floor cap holds the profile\'s draws under it, and an OSM levels tag over it is kept (P2-657)', () => {
+    const work = [{ key: 'area:work', w: 1 }];
+    const ps = Array.from({ length: 60 }, (_, k) => parcel(`way/cap${k}`, rect(0, 0, 30, 30)));
+    const free = ps.map((p) => finishParcel(draftParcel(p, work, views, view('rule:plain'))));
+    const held = ps.map((p) => finishParcel(draftParcel(p, work, views, view('rule:plain'), null, 6)));
+    expect(Math.max(...free.map((p) => p.floors))).toBeGreaterThan(6);
+    expect(Math.max(...held.map((p) => p.floors))).toBeLessThanOrEqual(6);
+    for (const p of held) expect(p.cap).toBeLessThanOrEqual(6);
+    // under the cap a draw stays as it was
+    for (let k = 0; k < ps.length; k++) if (free[k]!.floors <= 3) expect(held[k]!.floors).toBe(free[k]!.floors);
+    const tagged = finishParcel(draftParcel(parcel('way/capT', rect(0, 0, 30, 30), { levels: 12 }), work, views, view('rule:plain'), null, 6));
+    expect(tagged).toMatchObject({ floors: 12, from: 'levels' });
+  });
+
   it('with a zone map the map\'s building class and an outbuilding\'s shed are taken only where the zone allows their kit (P2-121)', () => {
     const offices = [{ key: 'area:work', w: 1 }];
     const flats = parcel('way/50', rect(0, 0, 20, 20), { tags: { building: 'apartments' } });
