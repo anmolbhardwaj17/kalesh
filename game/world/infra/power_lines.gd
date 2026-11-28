@@ -42,6 +42,15 @@ var _towers: Array = []
 var _telecom: Array = []
 
 
+## The city's power node (world_stream.gd setup): only with the landmarks built, on the composite city (the data
+## stands on its tiles) and without `--style-off=power`; null otherwise. state().world.power reads its info().
+static func city(stream: Node3D, beacons: Node, index: RefCounted, build_landmarks: bool, off: String) -> Node3D:
+	var composite := str(index.get("composite_hash"))
+	if not build_landmarks or composite == "" or "power" in off.split(","):
+		return null
+	return attach(stream, beacons, composite)
+
+
 ## A power node under `parent`, its beacon sites given to `beacons` (may be null). Null when the data file is missing.
 static func attach(parent: Node3D, beacons: Node, composite_hash := "") -> Node3D:
 	if not FileAccess.file_exists(DATA):
