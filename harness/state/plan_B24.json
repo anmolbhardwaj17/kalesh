@@ -1,0 +1,402 @@
+{
+ "_doc": "Draft plan of batch B24 (ST-02 GB Road, ST-03 Musafir Bazaar, ST-05 Gali Imli Wali: the Paharganj bazaars) by the recipe of harness/design/ZONE_BATCHES.md, written by the zone sheets P2-604 for the planner to add two batches ahead. Studies: harness/data/blueprints/gb_road_ajmeri_gate.json place st02, harness/data/blueprints/paharganj_station.json places st03 and st05 and the batch delta b24_delta. Both areas are drawn, but neither blueprint draws yet (ST-01 P2-382 draws gb_road_ajmeri_gate first; B24-ST03-F draws paharganj_station), so studygate prints blueprint MISSING for the three zones until their fronts tasks add the restyle. Pilot set: ST-02 and ST-05 are wholly in it; ST-03's west tile -7_-13 is not, and the drawn area paharganj_station covers only the bazaar's station end: B24-ST03-F widens the area, B24-ST03-E builds the west tile and Imperial Cinema (owner pick, OSM node/974361599, 71 m west of the box) after P2-579 and P2-213. Sheila Cinema (owner pick) is in ST-04 (B25). Target frames: ST-02 dusk and night and ST-05 night carry labelled stand-ins with wanted lines (online search only; the owner takes no photos). Respect rule (GAME.md) on GB Road in every task: the street and its hardware trade from public ground, nothing of the upper floors. Order: the props round first (it needs only the studies), then per zone fronts, anchor, dressing, life, then lights for the batch and one gate. Fixes after the checkpoint are not planned here (FAST BUILD: one round). Fixed views: harness/data/zone_views.json ST-02, ST-03, ST-05; board views st02_ to st05_<view>_<light> in harness/data/benchmark.json.",
+ "batch": "B24",
+ "task": "P2-604",
+ "made": "2026-11-28",
+ "zones": [
+  "ST-02",
+  "ST-03",
+  "ST-05"
+ ],
+ "estimate_h": {
+  "props": [
+   2,
+   3
+  ],
+  "per_zone": {
+   "fronts": [
+    2.5,
+    3.5
+   ],
+   "anchor": [
+    1.5,
+    3
+   ],
+   "dressing": [
+    1.5,
+    2.5
+   ],
+   "life": [
+    1.5,
+    2.5
+   ]
+  },
+  "edge_imperial": [
+   1.5,
+   2.5
+  ],
+  "lights": [
+   1.5,
+   2.5
+  ],
+  "gate": [
+   2.5,
+   3.5
+  ],
+  "_note": "from the PD-02 pace and the B3, B7 and B12 plans (ZONE_BATCHES.md B24 row: 28.6 to 47.4 h); B24-ST03-E is new (the west tile and Imperial, after P2-579)"
+ },
+ "tasks": [
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B24",
+   "ref": "B24-PROPS",
+   "type": "prop",
+   "title": "B24 delta props round: the barred balcony, the pump and motor display, the bazaar gate arch, the LED string facade, the tamarind tree and the street cow, one critic batch",
+   "desc": "Batch B24 props round (ZONE_BATCHES.md recipe: one round of delta props through intake, scored in one critic batch). The six kinds of harness/data/blueprints/paharganj_station.json b24_delta.props by their what lines and photos: kit_balcony_barred (code_parametric), pump_motor_display (code_model), bazaar_gate_arch (code_model), led_string_facade (code_parametric, emissive), veg_tree_tamarind (code_model), animal_cow (cc0_library, idle and walk loops). Register the five new room net cards of b24_delta.trades_new (pumps, sanitary, travel, money_change, laundry: net and night) with assets.mjs, procedural placeholders until art arrives. No placement here. Names invented, no brand. Wanted photos named in b24_delta: online search only, one Commons request every 8 to 10 s.",
+   "accept": [
+    "The six kinds are in harness/data/asset_library.json with their source and a model file each; node harness/bin/asset_library.mjs lists them (output pasted)",
+    "Each kind shot at 1.5 and 3 m on the prop stage in day and night light and read, with the fixed view it is judged in later named per kind (kit_balcony_barred st02_balcony_row, pump_motor_display st02_hardware_fronts, bazaar_gate_arch st03_gate_arch, led_string_facade st03_neon_tangle, veg_tree_tamarind st05_tamarind_close, animal_cow st03_erick_west); self-scores with reality.mjs score --by builder (unverified)",
+    "One critic batch scores the six (reality.mjs critic); a kind under 6 on any line gets one fix round, the rest go to P2-308 rows",
+    "The five new room net cards are registered requests (assets.mjs list prints them) with procedural placeholders; tests green, 0 console errors"
+   ],
+   "deps": [
+    "P2-604"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B24",
+   "ref": "B24-ST02-F",
+   "zone": "ST-02",
+   "type": "area",
+   "title": "ST-02 fronts and ground: the GB Road rows of three to five storeys, the planted median, the shop platforms, the back lane",
+   "desc": "Fronts and ground of ST-02 from harness/data/blueprints/gb_road_ajmeri_gate.json st02 (plots E1, E2, W1, W2, M1, L1, section lanes, signage, trades). Merge main first; bake once at the end. Draw the GB Road blocks of gb_road_ajmeri_gate.json (the area is drawn; P2-382 draws the ST-01 blocks of the same file, so take its restyle as the base) with zero setback, the shop platforms of 0.5 to 1.5 m, the planted median (fact planted_median) and the hardware kit fronts with the pumps and sanitary trades. Respect rule (fact st02_respect_upper_floors): no board, light or person above the first floor shop line. No road moved (final_network.json is signed).",
+   "accept": [
+    "studygate status ST-02 prints blueprint ok with place st02 (output pasted); the bake runs clean and the parcels log names the GB Road blocks",
+    "Fixed views st02_balcony_row, st02_hardware_fronts, st02_ajmeri_end and st02_north_end shot in day (zone_views.js zone=ST-02) and read against st02_day_p1, p2 and p3: continuous old rows, the median, the platforms",
+    "zone_ground --zone ST-02 prints 8 of 8 views ok (output pasted); final_network.json unchanged",
+    "Tests and the zone scenarios green, 0 console errors; self-scores of the changed fronts with reality.mjs score --by builder (unverified)"
+   ],
+   "deps": [
+    "B24-PROPS",
+    "P2-382"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B24",
+   "ref": "B24-ST02-A",
+   "zone": "ST-02",
+   "type": "landmark",
+   "title": "ST-02 anchor: the long row of barred balconies over pipe and motor shops on the east row",
+   "desc": "The block sheet anchor of ST-02 from st02 anchors.balcony_row and plot E1: kit_balcony_barred (B24-PROPS) at floors 1 and 2 on every front between y 3.86 and 3.98, no gap wider than one plot (fact st02_balcony_row), the shops below open with pumps and pipes; sightline row_from_footway holds. Respect rule: the balconies are empty, no light behind them at night.",
+   "accept": [
+    "From st02_balcony_row and st02_ajmeri_end the row reads as one long run of barred balconies in day, dusk and night (shots read against st02_day_p1 and st02_day_p2)",
+    "The place st02_balcony_row counts 16 to 30 kit_balcony_barred (zone_report.mjs --zone ST-02, output pasted)",
+    "Close views at 1.5 and 3 m of one balcony and one shop below read; self-scores with reality.mjs score --by builder (unverified)",
+    "Tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B24-ST02-F"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B24",
+   "ref": "B24-ST02-D",
+   "zone": "ST-02",
+   "type": "area",
+   "title": "ST-02 dressing: pumps and pipes on the platforms, handcarts and tempos, the cable band, the median shrubs",
+   "desc": "Dressing of ST-02 by recipe from st02 per100m (rings st02_road and st02_lanes, places st02_balcony_row and st02_gali_mouth): pump_motor_display, kit_goods_pipes, drums and cartons on the platforms, handcarts, scooters, cars at night along one side, the cable band at first floor under the balconies (fact cable_band), veg_median_shrub in the median.",
+   "accept": [
+    "zone_report.mjs --zone ST-02 prints every per100m kind of rings st02_road and st02_lanes inside its range (output pasted)",
+    "Fixed views st02_hardware_fronts, st02_gali_mouth and st02_back_lane shot in day and read: platforms dressed, no floating or clipping props",
+    "Tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B24-ST02-A",
+    "B24-PROPS"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B24",
+   "ref": "B24-ST02-L",
+   "zone": "ST-02",
+   "type": "area",
+   "title": "ST-02 life by data: loaders and shop men, tempos and handcarts, the night with shutters down; the respect rule held",
+   "desc": "Life of ST-02 by data: the traffic zone in game/data/traffic/zones.json (the pair takes all traffic, the lanes car false: zone_views.json ST-02 rows row7), people by the row10 ranges, life.home. Respect rule (GAME.md, fact st02_respect_upper_floors): people shown with dignity, nobody at the upper floors, no loitering spawn at the house doors; cop rescue calls only.",
+   "accept": [
+    "zone_life.js zone=ST-02 and zone_people.js zone=ST-02 pass the row7 and row10 ranges in day, dusk and night (output pasted)",
+    "Fixed views st02_auto_south and st02_balcony_row shot at 15:00 and 22:00 and read: loaders by day, shutters down and few people at night, nobody at an upper floor",
+    "Tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B24-ST02-D"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B24",
+   "ref": "B24-ST03-F",
+   "zone": "ST-03",
+   "type": "area",
+   "title": "ST-03 fronts and ground: Musafir Bazaar's hotel blocks of four to six storeys, no kerb, the area widened over the bazaar",
+   "desc": "Fronts and ground of ST-03 from paharganj_station.json st03 (plots G1, N1, S1, H1, L1, section lanes, signage, trades). Merge main first; bake once at the end. First widen the drawn area paharganj_station in harness/data/areas/areas.geojson over the bazaar to x -1.5 (only the station end lies inside it today: point test in the st03 _doc), then draw the blocks and the restyle of paharganj_station.json: four to six storey hotel blocks wall to wall, shop platforms with no kerb (fact main_bazar_no_kerb), the hotel kit with the travel, money_change and laundry trades, the one hotel lobby (H1) and the rooftop cafe roof (N1). The west tile -7_-13 waits for B24-ST03-E. No road moved.",
+   "accept": [
+    "studygate status ST-03 prints blueprint ok with place st03 (output pasted); the bake runs clean and the parcels log names the bazaar blocks",
+    "Fixed views st03_neon_tangle, st03_hotel_front, st03_rooftop_look and st03_erick_west shot in day (zone_views.js zone=ST-03) and read against st03_dusk_p1 and st03_night_p1: wall to wall fronts, no kerb, boards on every floor",
+    "zone_ground --zone ST-03 prints 8 of 8 views ok (output pasted); final_network.json unchanged",
+    "Tests and the zone scenarios green, 0 console errors; self-scores of the changed fronts with reality.mjs score --by builder (unverified)"
+   ],
+   "deps": [
+    "B24-PROPS"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B24",
+   "ref": "B24-ST03-A",
+   "zone": "ST-03",
+   "type": "landmark",
+   "title": "ST-03 anchor: the bazaar gate arch at the station end and the neon tangle behind it",
+   "desc": "The block sheet anchor of ST-03 from st03 anchors and plot G1: bazaar_gate_arch (B24-PROPS) over the mouth 15 m in from Chelmsford Road (fact st03_gate_arch), the tangle of kit_vboard, kit_glow and led_string_facade on both rows for the first 250 m; sightline arch_from_station holds.",
+   "accept": [
+    "From st03_gate_arch the arch frames the bazaar with the tangle beyond in day, dusk and night (shots read); the arch beam clears 8 m",
+    "From st03_neon_tangle at 22:00 the vertical boards and LED strings read on both rows to the fifth floor, no blown-out glow (shot read against st03_night_p1)",
+    "Close views at 1.5 and 3 m of an arch pier and 10 m of the arch read; self-scores with reality.mjs score --by builder (unverified)",
+    "Tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B24-ST03-F"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B24",
+   "ref": "B24-ST03-D",
+   "zone": "ST-03",
+   "type": "area",
+   "title": "ST-03 dressing: goods spilling out, stalls, scooters against the fronts, e-rickshaws at the station end, the cable tangle",
+   "desc": "Dressing of ST-03 by recipe from st03 per100m (rings st03_bazaar and st03_lanes, places st03_gate_arch and st03_hotel_front): stall_tarp, handcart, parked_scooter, parked_erick and parked_cycle_rick, kit_ac on the fronts, luggage_pile (shared) at the station end, the cables across at every storey with 4.5 m clear (st03 wires).",
+   "accept": [
+    "zone_report.mjs --zone ST-03 prints every per100m kind of rings st03_bazaar and st03_lanes inside its range (output pasted)",
+    "Fixed views st03_erick_west, st03_south_lane and st03_neon_tangle shot in day and read: the lane dressed, a clear way for e-rickshaws, no floating or clipping props",
+    "Tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B24-ST03-A",
+    "B24-PROPS"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B24",
+   "ref": "B24-ST03-L",
+   "zone": "ST-03",
+   "type": "area",
+   "title": "ST-03 life by data: backpackers, touts and porters, e-rickshaws, a cow in the lane, the night crowd",
+   "desc": "Life of ST-03 by data: the traffic zone (car false on the bazaar: row7), people by the row10 ranges (densest at night, st03_night_p1), animal_cow (B24-PROPS) at 0 to 1 per 100 m, life.home for the fixer's hotel contacts.",
+   "accept": [
+    "zone_life.js zone=ST-03 and zone_people.js zone=ST-03 pass the row7 and row10 ranges in day, dusk and night (output pasted)",
+    "Fixed views st03_erick_west and st03_hotel_front shot at 15:00 and 22:00 and read: no car in the bazaar, the night crowd denser than the day",
+    "Tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B24-ST03-D"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B24",
+   "ref": "B24-ST03-E",
+   "zone": "ST-03",
+   "type": "landmark",
+   "title": "ST-03 west end and Imperial Cinema (owner pick) at its real spot, once the tile is in",
+   "desc": "The west tile -7_-13 of ST-03 (plot W1) and the edge item Imperial Cinema (OSM node/974361599, [-1.821, 3.132], tile -8_-13, 71 m west of the box; fact st03_imperial_edge): both lie outside the pilot set, so this waits for P2-579 (buildings and plots beyond the pilot) and P2-213. The cinema: a red brick corner block with a scalloped parapet and the tall IMPERIAL name fin (st03_day_p1, 2010), disused, shutters down.",
+   "accept": [
+    "From st03_west_end the bazaar runs on west with its fronts and Imperial Cinema stands at its OSM spot with its name fin (shot read against st03_day_p1)",
+    "zone_ground --zone ST-03 still prints 8 of 8 views ok; the landmark position check of fact st03_imperial_edge passes (output pasted)",
+    "Close views at 1 to 3 m and 10 m of the cinema front read; self-scores with reality.mjs score --by builder (unverified); tests green, 0 console errors"
+   ],
+   "deps": [
+    "B24-ST03-F",
+    "P2-579",
+    "P2-213"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B24",
+   "ref": "B24-ST05-F",
+   "zone": "ST-05",
+   "type": "area",
+   "title": "ST-05 fronts and ground: the plastered house lanes of Gali Imli Wali, lodges, arches over the galis, Danny's house",
+   "desc": "Fronts and ground of ST-05 from paharganj_station.json st05 (plots T1, D1, R1, R2, S1, section lanes, trades). Merge main first; bake once at the end. Same blueprint as ST-03: take B24-ST03-F's restyle as the base. Three and four storey plastered houses and lodges, Danny's house D1 with its green door, the tree platform T1 kept clear (no block on it), the station side backs S1 under the flyover. No road moved.",
+   "accept": [
+    "studygate status ST-05 prints blueprint ok with place st05 (output pasted); the bake runs clean",
+    "Fixed views st05_danny_door, st05_west_gali, st05_bazaar_link and st05_flyover_lane shot in day (zone_views.js zone=ST-05) and read against st05_day_p1, p2 and p3",
+    "zone_ground --zone ST-05 prints 8 of 8 views ok (output pasted); final_network.json unchanged",
+    "Tests and the zone scenarios green, 0 console errors; self-scores of the changed fronts with reality.mjs score --by builder (unverified)"
+   ],
+   "deps": [
+    "B24-PROPS",
+    "B24-ST03-F"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B24",
+   "ref": "B24-ST05-A",
+   "zone": "ST-05",
+   "type": "landmark",
+   "title": "ST-05 anchor: the tamarind tree at the bend of Gali Imli Wali",
+   "desc": "The block sheet anchor of ST-05 from st05 anchors.tamarind_tree and plot T1: veg_tree_tamarind (B24-PROPS) on its plastered platform at [-1.244, 3.326] (fact st05_tamarind), the crown over the lane at 5 to 12 m, a wall lamp on the house behind; sightline tree_from_lane holds (no cable bundle under 6 m across the crown).",
+   "accept": [
+    "From st05_tamarind_bend and st05_west_gali the tree reads as the one big tree of the lanes, its crown over the bend, in day, dusk and night (shots read)",
+    "From st05_tamarind_close (about 9 m) and close views at 1.5 and 3 m the trunk, platform and niche read without clipping; self-scores with reality.mjs score --by builder (unverified)",
+    "The place st05_tamarind counts 1 veg_tree_tamarind (zone_report.mjs --zone ST-05, output pasted); tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B24-ST05-F"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B24",
+   "ref": "B24-ST05-D",
+   "zone": "ST-05",
+   "type": "area",
+   "title": "ST-05 dressing: scooters, wall lamps, lodge signs, arches and sacks in the galis",
+   "desc": "Dressing of ST-05 by recipe from st05 per100m (rings st05_lane and st05_gali, places st05_tamarind and st05_danny_door): parked_scooter, lamp_wall_bracket, kit_vsign, haveli_gate_arch (shared, b1_delta) over the galis, kit_goods_sacks, kit_tank on the roofs, cables clear of the tree crown.",
+   "accept": [
+    "zone_report.mjs --zone ST-05 prints every per100m kind of rings st05_lane and st05_gali inside its range (output pasted)",
+    "Fixed views st05_scooter_cut, st05_west_gali and st05_danny_door shot in day and read: a clear way for scooters, no floating or clipping props",
+    "Tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B24-ST05-A",
+    "B24-PROPS"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B24",
+   "ref": "B24-ST05-L",
+   "zone": "ST-05",
+   "type": "area",
+   "title": "ST-05 life by data: residents and porters, scooters on the shortcuts, Danny's hub",
+   "desc": "Life of ST-05 by data: the traffic zone (every piece car false: row7; scooters on the 1.8 m cut for the M51 chase lanes), people by the row10 ranges, life.home at Danny's door (the fixer hub).",
+   "accept": [
+    "zone_life.js zone=ST-05 and zone_people.js zone=ST-05 pass the row7 and row10 ranges in day, dusk and night (output pasted)",
+    "Fixed views st05_tamarind_bend and st05_scooter_cut shot at 15:00 and 22:00 and read: residents by day, dim lanes and a few lit doors at night",
+    "Tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B24-ST05-D"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B24",
+   "ref": "B24-LIGHTS",
+   "type": "area",
+   "title": "B24 lights by the hour: GB Road dark with shutters down, the bazaar's neon tangle, bulbs at the lane bends",
+   "desc": "Lights by the hour for the batch (one task, ZONE_BATCHES.md): GB Road street lamps and few lit boards after 21:00, nothing lit above the first floor (fact st02_shutters_night, the respect rule); the bazaar's glow boxes, vertical boards and LED strings from 18:00 and the lit arch; a bare bulb at each lane turn, lit lodge doors and the wall lamp at the tamarind in ST-05. ST-02 dusk and night and ST-05 night are judged against labelled stand-in frames until an online search finds dated photos.",
+   "accept": [
+    "Fixed views st02_balcony_row, st03_gate_arch, st03_neon_tangle, st05_tamarind_bend and st05_west_gali shot at 19:00 and 22:00 and read: lamps on, no blown-out glow, GB Road dark above the shop line by design",
+    "The top views st02_top, st03_top and st05_top shot at 22:00 and read: the lit bazaar, the dark lanes and road",
+    "Tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B24-ST02-L",
+    "B24-ST03-L",
+    "B24-ST05-L",
+    "B24-ST02-A",
+    "B24-ST03-A",
+    "B24-ST05-A"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "orchestrator",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B24",
+   "ref": "B24-GATE",
+   "type": "audit",
+   "title": "B24 zone gate: ST-02, ST-03 and ST-05, look-judge in three lights, measured cost, zones final, shown to the owner",
+   "desc": "One zone gate for the batch (ZONE_BATCHES.md): one look-judge run with a page per zone, one verifier that reads every task's shots and numbers, one cost row per zone in GOLDEN_STREET.md section 11, zones.mjs final per zone. Edge items checked here only: Ajmeri Gate and the ST-01 forecourt from st02_ajmeri_end, the station flyover from st05_flyover_lane (pilot structure), Imperial Cinema from st03_west_end if B24-ST03-E is done (else named as waiting for P2-579). Sheila Cinema is ST-04 (B25). The respect rule on GB Road is checked in every ST-02 view. The stand-ins (ST-02 dusk and night, ST-05 night, the gate arch and tamarind with no dated photo) are shown to the owner. A zone that fails goes to a second round alone.",
+   "accept": [
+    "look-judge verdict per zone from judge.mjs packets of its fixed views (ST-02: st02_top, st02_balcony_row, st02_hardware_fronts, st02_ajmeri_end, st02_north_end, st02_auto_south, st02_gali_mouth, st02_back_lane; ST-03: st03_top, st03_gate_arch, st03_neon_tangle, st03_hotel_front, st03_rooftop_look, st03_erick_west, st03_south_lane, st03_west_end; ST-05: st05_top, st05_tamarind_bend, st05_tamarind_close, st05_danny_door, st05_west_gali, st05_scooter_cut, st05_flyover_lane, st05_bazaar_link) in three lights; each zone at or above the bar, or its fix list",
+    "Verifier: verify --quick green on main plus zone_views.js, zone_life.js and zone_people.js for ST-02, ST-03 and ST-05; the respect rule holds in every ST-02 shot",
+    "Cost row per zone in GOLDEN_STREET.md section 11 (hours from the journal)",
+    "zones.mjs final ST-02, ST-03, ST-05 (or the failing zone named with its second round task)"
+   ],
+   "deps": [
+    "B24-LIGHTS"
+   ]
+  }
+ ]
+}
