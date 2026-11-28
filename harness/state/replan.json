@@ -1835,6 +1835,18 @@
         "by": "orchestrator",
         "note": "P2-727 changed: compare whole libraries, owner picks one library for crowd and leads; no per-motion mixing"
       }
+    },
+    {
+      "id": "RP-149",
+      "msg": "mmx0xovta",
+      "text": "mixamo seems best but shouldrs feel lowered",
+      "at": "2026-11-28T21:40:39.865Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-28T21:40:39.865Z",
+        "by": "orchestrator",
+        "note": "Mixamo chosen as the one motion library; P2-731 shoulders; P2-730 Mixamo-only playback life; P2-729 skipped and parked"
+      }
     }
   ]
 }

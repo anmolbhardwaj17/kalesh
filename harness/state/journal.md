@@ -1505,3 +1505,5 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-29 03:10 [P2-731] added: Mixamo on the MakeHuman body: shoulders sit too low (type bug)
 - 2026-11-29 03:10 [P2-729] skipped: Owner 2026-11-29 picked Mixamo from the motion test ('mixamo seems best'); a fair CMU and 100STYLE round only if he asks (DEFERRED.md)
 - 2026-11-29 03:10 [P2-730] edited: desc+, accept+
+- 2026-11-29 03:10 replan RP-149 from note mmx0xovta: applied: Mixamo chosen as the one motion library; P2-731 shoulders; P2-730 Mixamo-only playback life; P2-729 skipped and parked
+- 2026-11-29 03:10 mentor message mmx0xovta handled (triage direction): Mixamo it is, as the one library. P2-731 fixes the low shoulders on the new body; P2-730 moves the whole crowd to Mixamo with the playback fixes. The extra CMU round is parked.
