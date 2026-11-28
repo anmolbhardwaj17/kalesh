@@ -15,7 +15,7 @@ const BODIES := "res://data/vehicles/platform/bodies/"
 ## The six sheets and the chassis each sits on.
 const SHEETS := [
 	["hatch_aalu", "mono_fwd"], ["sedan_desire", "mono_fwd"], ["hatch_balloono", "mono_fwd"], ["mpv_tribe", "mono_fwd"],
-	["mpv_yatriga", "mono_fwd"], ["van_ekko", "van_rwd"], ["sedan_sultan", "sedan_rwd"],
+	["mpv_yatriga", "mono_fwd"], ["van_ekko", "van_rwd"], ["sedan_sultan", "sedan_rwd"], ["suv_rangeela", "suv_awd"],
 ]
 ## [fit range, sheet field, sheet sub key or ""]
 const ROWS := [
@@ -37,7 +37,7 @@ func _sheet(id: String) -> Dictionary:
 
 
 func test_chassis_check() -> void:
-	for id: String in ["mono_fwd", "van_rwd", "sedan_rwd"]:
+	for id: String in ["mono_fwd", "van_rwd", "sedan_rwd", "suv_awd"]:
 		var ch := ChassisSpec.load_id(id)
 		t.ok((ch.errors as Array).is_empty(), "%s passes the chassis check (%s)" % [id, ch.errors])
 	var mono := _spec("mono_fwd")
