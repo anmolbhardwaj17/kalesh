@@ -207,39 +207,37 @@ static func grid_steps(pp: Node, space: PhysicsDirectSpaceState3D, pi: int, i: i
 				_step_edge(pp, space, pi, mini(i, i2), j, mini(i, i2) + 1, j)
 
 
-## The step between two cells next to each other (the ground of both known, their ground more than STEP_TOL apart), found by halving
-## the gap between their middles with ground rays; kept only when the ground is each cell's own 8 cm either side of
-## it (a slope is no step: the walker follows the straight line between the cells there).
+## The step between two cells next to each other (the ground of both known), found by people_paths.gd find_edge with
+## ground rays between their middles: one step's edge, or ROUGH (two risers, a lip: walkers there ask the ray, P2-671).
 static func _step_edge(pp: Node, space: PhysicsDirectSpaceState3D, pi: int, ia: int, ja: int, ib: int, jb: int) -> void:
 	var walk: RefCounted = pp.walk
 	var p: Dictionary = walk.paths[pi]
 	var nl := int(p.nl)
 	var ka := ia * nl + ja
 	var kb := ib * nl + jb
-	var ys: PackedFloat32Array = p.ys
-	if not walk.ground_known(pi, ka) or not walk.ground_known(pi, kb) or absf(ys[kb] - ys[ka]) <= Walk.STEP_TOL:
+	var known_a: bool = walk.ground_known(pi, ka)
+	var known_b: bool = walk.ground_known(pi, kb)
+	if not known_a and not known_b:
 		return
+	var ys: PackedFloat32Array = p.ys
 	var ya := ys[ka]
 	var yb := ys[kb]
 	var a: Vector3 = walk.point(pi, minf(float(ia) * Walk.GRID_S, float(p.len)), walk.lat_of(pi, ja))
 	var b: Vector3 = walk.point(pi, minf(float(ib) * Walk.GRID_S, float(p.len)), walk.lat_of(pi, jb))
 	var top := maxf(ya, yb) + 0.6
 	var bottom := minf(ya, yb) - 0.6
-	var lo := 0.0
-	var hi := 1.0
-	for n in 6:
-		var t := (lo + hi) * 0.5
-		var y: float = pp.scan.ground(space, lerpf(a.x, b.x, t), lerpf(a.z, b.z, t), top, bottom)
-		if is_nan(y):
-			return
-		if absf(y - ya) <= absf(y - yb):
-			lo = t
-		else:
-			hi = t
-	var m := 0.08 / maxf(Vector2(b.x - a.x, b.z - a.z).length(), 0.01)
-	for q: Array in [[lo - m, ya], [hi + m, yb]]:
-		var t := clampf(float(q[0]), 0.0, 1.0)
-		var y: float = pp.scan.ground(space, lerpf(a.x, b.x, t), lerpf(a.z, b.z, t), top, bottom)
-		if is_nan(y) or absf(y - float(q[1])) > Walk.STEP_TOL:
-			return
-	walk.set_edge(pi, ka, ib != ia, (lo + hi) * 0.5)
+	var scan: RefCounted = pp.scan
+	var ground := func(t: float) -> float: return scan.ground(space, lerpf(a.x, b.x, t), lerpf(a.z, b.z, t), top, bottom)
+	if known_a != known_b:
+		# (P2-671) beside a cell with no ground of its own (a blocked row between two levels), the known cell's half may
+		# hold the other level's edge: a ledge 0.35 m up reached 17 cm into a free cell of fronts_n
+		var y0 := ya if known_a else yb
+		for t: float in ([0.3, 0.15] if known_a else [0.7, 0.85]):
+			var y: float = ground.call(t)
+			if not is_nan(y) and absf(y - y0) > Walk.STEP_TOL:
+				walk.set_edge(pi, ka, ib != ia, Walk.ROUGH)
+				return
+		return
+	var f := Walk.find_edge(ya, yb, Vector2(b.x - a.x, b.z - a.z).length(), ground)
+	if f != -1.0:
+		walk.set_edge(pi, ka, ib != ia, f)

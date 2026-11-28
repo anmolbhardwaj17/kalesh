@@ -298,7 +298,7 @@ describe('shimmer command', () => {
       expect(run('jobs', '--check').status).toBe(1);
       const w = run('jobs');
       expect(w.status).toBe(0);
-      expect(w.stdout).toMatch(/\d+ jobs \(29 coverage views\)/);
+      expect(w.stdout).toMatch(/\d+ jobs \(31 coverage views\)/);
       expect(run('jobs', '--check').status).toBe(0);
       expect(fs.existsSync(path.join(ROOT, 'harness', 'data', 'shimmer_jobs.json'))).toBe(true);
     });

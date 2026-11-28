@@ -2,7 +2,8 @@
 ## what stands parked and what moves, counted in the game as it is drawn. Read only: it moves nothing.
 ##   parked(city, zone id): the parked vehicles the plot pass draws (game/world/systems/plot_dress.gd parked_near)
 ##     inside the zone's metric rings (game/data/traffic/zones.json metrics.rings_km), by kind, with each one's place,
-##     whether its middle lies in a moving lane, and for the two-wheelers the rows they stand in;
+##     whether its middle lies in a moving lane, and for the two-wheelers the rows they stand in; with `kind` (P2-653)
+##     also `list`, every parked vehicle of that kind within the zone radius as [x, z] (shots of a rank);
 ##   in_view(city, reach): the traffic agents the current camera sees: inside its frustum, within `reach` metres,
 ##     with a clear ray to the body's middle (the rule GOLDEN_STREET.md gives for people).
 extends RefCounted
@@ -15,7 +16,7 @@ const TWO_WHEELERS := ["scooter", "moto"]
 const CARS := ["hatch", "sedan", "suv", "taxi", "van"]
 
 
-static func parked(city: Node, zone_id: String) -> Dictionary:
+static func parked(city: Node, zone_id: String, kind := "") -> Dictionary:
 	var z: Dictionary = Zone.zones().get(zone_id, {})
 	if z.is_empty() or city.plots == null:
 		return {"ok": false, "reason": "no zone %s or no plot pass" % zone_id}
@@ -32,6 +33,11 @@ static func parked(city: Node, zone_id: String) -> Dictionary:
 		rings[name] = ring
 	var out := {"ok": true, "zone": zone_id, "corridorM": float(m.get("corridor_m", 100.0)), "rings": {}, "inLane": [], "rows": []}
 	var all: Array = city.plots.parked_near(c.x, c.z, float(z.get("radius", 400.0)))
+	if kind != "":
+		out.list = []
+		for p: Array in all:
+			if str(p[0]) == kind:
+				out.list.append([snappedf(float(p[1]), 0.01), snappedf(float(p[2]), 0.01)])
 	var lanes: RefCounted = city.lanes
 	for name: String in rings:
 		var by := {}

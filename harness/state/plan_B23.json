@@ -1,0 +1,404 @@
+{
+ "_doc": "Draft plan of batch B23 (GG-04 Mall Mile, GG-H1 Sector 99A, GG-H2 Border Naka: the Gurugram edge) by the recipe of harness/design/ZONE_BATCHES.md, written by the zone sheets P2-603 for the planner to add two batches ahead. Studies: harness/data/blueprints/jantar_mantar.json places gg04, ggh1, ggh2 and the batch delta b23_delta. They sit in jantar_mantar.json for the reason of B22 (decisions.md 2026-11-28, P2-602): none of the three zones has a drawn area (harness/data/areas/areas.geojson holds only the pilot centre) and a blueprint whose area is not drawn throws in the bake. So all three zones stay at blueprint MISSING in studygate until their fronts task draws the area with the B12-JP01-F area call, moves its place into its own blueprint and adds the restyle: B23-GG04-F (mall_mile), B23-GGH1-F (sector_99a), B23-GGH2-F (border_naka). None of the three is in the pilot set: every fronts task waits for P2-580 (buildings and plots beyond the pilot) and P2-213 (the bake reads the final road map). GG-H1 and GG-H2 are hero strips (reach H): fronts and road class dressing for driving speed, 4 drive views at 1.4 m in a car and a top view, judged at speed, no walk density. Target frames: GG-04 dusk and GG-H1 and GG-H2 dusk and night carry labelled stand-ins with wanted lines (online search only; the owner takes no photos). Order: the props round first (it needs only the studies), then per zone fronts, anchor, dressing, life (GG-04 adds its edge task: the Cyber City south ramps), then lights for the batch and one gate. Fixes after the checkpoint are not planned here (FAST BUILD: one round). Fixed views: harness/data/zone_views.json GG-04, GG-H1, GG-H2; board views gg04_, ggh1_, ggh2_<view>_<light> in harness/data/benchmark.json. Exit X1 (the Gurugram toll, P8-009) is not in this batch.",
+ "batch": "B23",
+ "task": "P2-603",
+ "made": "2026-11-28",
+ "zones": [
+  "GG-04",
+  "GG-H1",
+  "GG-H2"
+ ],
+ "estimate_h": {
+  "props": [
+   2.5,
+   3.5
+  ],
+  "per_zone": {
+   "fronts_with_new_area": [
+    2.5,
+    4
+   ],
+   "anchor": [
+    1.5,
+    3
+   ],
+   "dressing": [
+    1,
+    2
+   ],
+   "life": [
+    1,
+    2
+   ]
+  },
+  "edge": [
+   1.5,
+   2.5
+  ],
+  "lights": [
+   1.5,
+   2.5
+  ],
+  "gate": [
+   2.5,
+   3.5
+  ],
+  "_note": "from the PD-02 pace and the B22 plan; the hero strips GG-H1 and GG-H2 carry no walk density, so their fronts and dressing sit at the low end; the toll gantry and the crane are new kits (B23-PROPS) and carry most of their anchors"
+ },
+ "tasks": [
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B23",
+   "ref": "B23-PROPS",
+   "type": "prop",
+   "title": "B23 delta props round: the mall front kit, the station bridge, the tower crane, the concrete frame kit, the toll gantry and the W-beam crash barrier, one critic batch",
+   "desc": "Batch B23 props round (ZONE_BATCHES.md recipe: one round of delta props through intake, scored in one critic batch). The six kinds of harness/data/blueprints/jantar_mantar.json b23_delta.props by their what lines and photos: kit_mall_front (code_parametric), metro_station_bridge (code_parametric), tower_crane (code_parametric, red lights and floodlights that light at night), kit_rcc_frame (code_parametric: slabs, columns, scaffold, green net, rebar), toll_gantry (code_parametric: canopy, booths, lane boards and lights, booms), crash_barrier_wbeam (code_parametric). Register the five new room net cards of b23_delta.trades_new (mall_store, food_hall, car_showroom, tanker_office, liquor: net and night) with assets.mjs, procedural placeholders until art arrives. No placement here. No real brand or developer anywhere. Wanted photos named in b23_delta: online search only, one Commons request every 8 to 10 s.",
+   "accept": [
+    "The six kinds are in harness/data/asset_library.json with their source and a model file each; node harness/bin/asset_library.mjs lists them (output pasted)",
+    "Each kind shot at 1.5 and 3 m on the prop stage in day and night light and read (tower_crane, toll_gantry and metro_station_bridge also at 10 m), with the fixed view it is judged in later named per kind (kit_mall_front gg04_mall_atrium, metro_station_bridge gg04_station, tower_crane ggh1_crane_road, kit_rcc_frame ggh1_sector_entry, toll_gantry ggh2_approach_north, crash_barrier_wbeam ggh2_liquor_row); self-scores with reality.mjs score --by builder (unverified)",
+    "One critic batch scores the six (reality.mjs critic); a kind under 6 on any line gets one fix round, the rest go to P2-308 rows",
+    "The five new room net cards are registered requests (assets.mjs list prints them) with procedural placeholders; Tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "P2-603"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B23",
+   "ref": "B23-GG04-F",
+   "zone": "GG-04",
+   "type": "area",
+   "title": "GG-04 fronts and ground: the mall row, the mall with the atrium, the car park under the viaduct, the drawn area mall_mile",
+   "desc": "Fronts and ground of GG-04 from harness/data/blueprints/jantar_mantar.json gg04 (plots, section lanes, signage, trades). First: draw the area mall_mile in harness/data/areas/areas.geojson with the area system call B12-JP01-F records (or, if B12 has not run, make it here with the P2-579 or P2-580 composite and record it in decisions.md). Then move the place gg04 into harness/data/blueprints/mall_mile.json with its facts (gg04_*) into mall_mile_layout_facts.json (zones GG-04), rename mall_mile_layout_study.md to mall_mile_layout.md, add the area profile (archetype commercial_midrise) and point zone_views.json GG-04, its board views and its target board entry at the new area, and add the restyle so the blueprint draws. Merge main first; bake once at the end. Curved malls of 5 to 8 floors 8 to 15 m back behind paved aprons (kit_mall_front, fact gg04_malls_set_back), no footpath on MG Road (fact gg04_no_footpath), the car park under the viaduct, the glass blocks at the east end.",
+   "accept": [
+    "studygate status GG-04 prints blueprint ok for mall_mile (output pasted); the bake runs clean and the parcels log names the restyled plots",
+    "Fixed views gg04_mall_atrium, gg04_mall_row, gg04_viaduct_lot and gg04_mg_drive shot in day and night (zone_views.js zone=GG-04) and read against the target frames of the zone",
+    "zone_ground --zone GG-04 prints every view ok after the move (output pasted); no road moved (final_network.json unchanged)",
+    "Tests and the zone scenarios green, 0 console errors; self-scores of the changed fronts with reality.mjs score --by builder (unverified)"
+   ],
+   "deps": [
+    "B23-PROPS",
+    "P2-580",
+    "P2-213"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B23",
+   "ref": "B23-GG04-A",
+   "zone": "GG-04",
+   "type": "landmark",
+   "title": "GG-04 anchor: the Metro station bridging the road, its stairs and the gate",
+   "desc": "The block sheet anchor of GG-04: metro_station_bridge (B23-PROPS) on the Yellow Line viaduct at about [-6.165, -6.628] with its bridge over the mall lane and MG Road (GG.json place [-6.165, -6.66], fact gg04_station_bridge), metro_stair_head at both ends, the gate at [-6.162, -6.624], the atrium doors at [-6.13, -6.645] (fact gg04_atrium_doors); sightlines bridge_from_mg_road and atrium_from_lane. The viaduct itself is P7-009.",
+   "accept": [
+    "From gg04_station, gg04_mg_drive and gg04_metro_gate the bridge and the station box read in day, dusk and night (shots read); sightline bridge_from_mg_road holds",
+    "Close views at 1 to 3 m and 10 m of the stair heads and the bridge read: no floating deck, the stairs meet the ground, the roundel has no real station name",
+    "Self-scores with reality.mjs score --by builder (unverified); Tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B23-GG04-F"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B23",
+   "ref": "B23-GG04-E",
+   "zone": "GG-04",
+   "type": "area",
+   "title": "GG-04 edge: the Cyber City south ramps at MG Road and the Yellow Line viaduct over the zone",
+   "desc": "The edge items B23 owns (ZONE_BATCHES.md B23): the Cyber City road at MG Road (GG.json interchanges [-6.59, -6.75]: slips, the U-turn underpass at -6 m, the closed arm south with Metro works) and the ramps R0746, R0753, R0748 in the north-west corner of the box, dressed on the signed map (walls, barriers, hoardings; no road moved); the Yellow Line viaduct GG-L2 over GG-04 and GG-H1 is P7-009 and is checked here against the station bridge.",
+   "accept": [
+    "Fixed views gg04_mg_drive and gg04_viaduct_lot shot in day and night and read: the ramps and the viaduct piers clear of the road, no floating deck",
+    "A drive along MG Road from the Cyber City junction to the station (grey drive scenario) green, no road moved (final_network.json unchanged)",
+    "Close views at 3 and 10 m of the ramp walls read; Tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B23-GG04-F",
+    "P7-009"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B23",
+   "ref": "B23-GG04-D",
+   "zone": "GG-04",
+   "type": "area",
+   "title": "GG-04 dressing: aprons and hedges, the auto stand, lamp poles, hoardings, the car park rows",
+   "desc": "Dressing of GG-04 by jantar_mantar.json gg04 per100m (rings gg04_mall and gg04_road, once groups gg04_station, gg04_auto_stand and gg04_atrium): lit boards and glass, hedges and booths at the aprons, the auto and cycle rickshaw queue at the stair, lamp poles and the median on MG Road, hoardings, cars in the car park.",
+   "accept": [
+    "node tools/plots/zone_report.mjs --zone GG-04 prints every per100m row of gg04 inside its range (output pasted)",
+    "Fixed views gg04_auto_queue and gg04_mall_atrium shot at 15 and read",
+    "Fixed view gg04_viaduct_lot shot at 15 and read; Tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B23-GG04-A",
+    "B23-PROPS"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B23",
+   "ref": "B23-GG04-L",
+   "zone": "GG-04",
+   "type": "area",
+   "title": "GG-04 life: shoppers at the doors, autos calling at the stair, the road edge walkers, the Rapid Metro race start",
+   "desc": "Life of GG-04: a traffic zone with life.home for GG-04 (cars, cabs, autos, cycle rickshaws, buses on MG Road; drop-offs on the mall lane), people by zone_views.json GG-04 rows.row10 (people on the road edge: no footpath), fares and fixer jobs, the Rapid Metro race start (GG.json routes mall-run).",
+   "accept": [
+    "zone_life.js zone=GG-04 prints traffic on MG Road and autos queueing at the stair (output pasted)",
+    "zone_people.js zone=GG-04 prints people in view inside row10 for day, dusk and night at gg04_auto_queue and gg04_mall_atrium",
+    "Fixed views gg04_station and gg04_mall_row shot at 19 and 22 and read; Tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B23-GG04-D"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B23",
+   "ref": "B23-GGH1-F",
+   "zone": "GG-H1",
+   "type": "area",
+   "title": "GG-H1 fronts and ground at driving speed: concrete frames, tin hoardings, dust shoulders, the unmarked sector road, the drawn area sector_99a",
+   "desc": "Hero strip (reach H): fronts and road class for driving speed from jantar_mantar.json ggh1 (plots, section lanes), judged at speed from the four drive views, no walk density. First: draw the area sector_99a (the B12-JP01-F area call), move the place ggh1 into harness/data/blueprints/sector_99a.json with its facts (ggh1_*), rename sector_99a_layout_study.md to sector_99a_layout.md, add the area profile (archetype open_ground with the commercial_midrise frames) and point zone_views.json GG-H1, its board views and its target board entry at the new area. Merge main first; bake once at the end. kit_rcc_frame frames 10 to 30 m back behind tin hoardings (fact ggh1_no_shop_fronts), the road class of Sector 99A (one carriageway broken tar, the other dirt, no marks: fact ggh1_unmarked_road) and the dirt track, the golf wall on the east edge.",
+   "accept": [
+    "studygate status GG-H1 prints blueprint ok for sector_99a (output pasted); the bake runs clean",
+    "Drive views ggh1_mg_drive, ggh1_sector_entry and ggh1_crane_road shot in day and night (zone_views.js zone=GG-H1) and read at driving speed against the target frames of the zone",
+    "zone_ground --zone GG-H1 prints every view ok after the move (output pasted); no road moved (final_network.json unchanged)",
+    "Tests and the zone scenarios green, 0 console errors; self-scores of the frames with reality.mjs score --by builder (unverified)"
+   ],
+   "deps": [
+    "B23-PROPS",
+    "P2-580",
+    "P2-213"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B23",
+   "ref": "B23-GGH1-A",
+   "zone": "GG-H1",
+   "type": "landmark",
+   "title": "GG-H1 anchor: the tower crane lit at night over its frame",
+   "desc": "The block sheet anchor of GG-H1: tower_crane (B23-PROPS) at [-7.07, -6.94] over a kit_rcc_frame of 20 floors on plot C1 (fact ggh1_crane_lit), its red lights and floodlights in the night schedule, the site hut and gate, a site mast; sightline crane_from_roads.",
+   "accept": [
+    "From ggh1_crane_road, ggh1_sector_entry and ggh1_mg_drive the crane reads in day, dusk and night (shots read); at 22:00 its red lights are the highest lit point; sightline crane_from_roads holds",
+    "Close views at 10 m of the crane foot and the frame read: the mast stands on its base, the jib clear of the frame top, no floating parts",
+    "Self-scores with reality.mjs score --by builder (unverified); Tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B23-GGH1-F"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B23",
+   "ref": "B23-GGH1-D",
+   "zone": "GG-H1",
+   "type": "area",
+   "title": "GG-H1 dressing for driving speed: hoardings, works barriers, rubble and pipes, pylons, the tanker yard rows",
+   "desc": "Road class dressing of GG-H1 by jantar_mantar.json ggh1 per100m (ring ggh1_road, once groups ggh1_crane and ggh1_tanker_yard), chosen to read at 40 to 60 km/h: tin hoardings, jersey barriers and water barricades at the works, earth and sand heaps, pipes, a mixer, poles and cables at the corner, the sign gantry, the tanker yard with tankers in rows (water_tanker polish row until made: a parked truck stand-in), the labour canteen (fact ggh1_tanker_yard_gate).",
+   "accept": [
+    "node tools/plots/zone_report.mjs --zone GG-H1 prints every per100m row of ggh1 inside its range (output pasted)",
+    "Drive views ggh1_tanker_yard and ggh1_mg_drive shot at 15 and read at driving speed",
+    "Top view ggh1_top shot at 15 and read; Tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B23-GGH1-A",
+    "B23-PROPS"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B23",
+   "ref": "B23-GGH1-L",
+   "zone": "GG-H1",
+   "type": "area",
+   "title": "GG-H1 life: tankers and mixers on the empty roads, the night auto race, the M23 tanker",
+   "desc": "Life of GG-H1: a traffic zone with life.home for GG-H1 (tankers, mixers, trucks, a few scooters and autos; nobody walking at night), people by zone_views.json GG-H1 rows.row10, the M23 routes m23-steal and m23-chase and the night auto race drivable without a stop.",
+   "accept": [
+    "zone_life.js zone=GG-H1 prints tankers and trucks on ring ggh1_road (output pasted)",
+    "zone_people.js zone=GG-H1 prints people in view inside row10 for day, dusk and night at ggh1_tanker_yard and ggh1_sector_entry",
+    "Drive views ggh1_crane_road and ggh1_mg_drive shot at 19 and 22 and read; Tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B23-GGH1-D"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B23",
+   "ref": "B23-GGH2-F",
+   "zone": "GG-H2",
+   "type": "area",
+   "title": "GG-H2 fronts and ground at driving speed: crash barriers, the median, the police post, the liquor row and the fuel station, the drawn area border_naka",
+   "desc": "Hero strip (reach H): fronts and road class for driving speed from jantar_mantar.json ggh2 (plots, section lanes), judged at speed from the four drive views, no walk density (NH-48 is foot false: fact ggh2_no_walkers). First: draw the area border_naka (the B12-JP01-F area call), move the place ggh2 into harness/data/blueprints/border_naka.json with its facts (ggh2_*), rename border_naka_layout_study.md to border_naka_layout.md, add the area profile (archetype government_colony_market for the post and shops) and point zone_views.json GG-H2, its board views and its target board entry at the new area. Merge main first; bake once at the end. W-beam crash barriers on both outer edges and the concrete median, the police post west (fact ggh2_police_post_west), the liquor shops behind the barrier east (fact ggh2_liquor_behind_barrier), the fuel station, dust shoulders with trucks.",
+   "accept": [
+    "studygate status GG-H2 prints blueprint ok for border_naka (output pasted); the bake runs clean",
+    "Drive views ggh2_police_post, ggh2_liquor_row and ggh2_exit_north shot in day and night (zone_views.js zone=GG-H2) and read at driving speed against the target frames of the zone",
+    "zone_ground --zone GG-H2 prints every view ok after the move (output pasted); no road moved (final_network.json unchanged)",
+    "Tests and the zone scenarios green, 0 console errors; self-scores of the changed fronts with reality.mjs score --by builder (unverified)"
+   ],
+   "deps": [
+    "B23-PROPS",
+    "P2-580",
+    "P2-213"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B23",
+   "ref": "B23-GGH2-A",
+   "zone": "GG-H2",
+   "type": "landmark",
+   "title": "GG-H2 anchor: the toll gantry across both carriageways with its booths and the ready barricade",
+   "desc": "The block sheet anchor of GG-H2: toll_gantry (B23-PROPS) across both carriageways at [-6.168, -5.14] (fact ggh2_gantry_across): the canopy 8 m high, booth islands, lane boards and lights, the boom barriers and the ready barricade the M12 chase and the highway beat use; masts at both ends; sightline gantry_from_both_ways. Booth islands stand on the carriageway without moving a road.",
+   "accept": [
+    "From ggh2_approach_north, ggh2_police_post and ggh2_liquor_row the gantry reads in day, dusk and night (shots read); sightline gantry_from_both_ways holds; the lane boards readable at 60 m",
+    "A drive through every booth lane both ways (grey drive scenario at the gantry) green: no car stuck on an island or a column; close views at 3 and 10 m of a booth and a column read",
+    "Self-scores with reality.mjs score --by builder (unverified); Tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B23-GGH2-F"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B23",
+   "ref": "B23-GGH2-D",
+   "zone": "GG-H2",
+   "type": "area",
+   "title": "GG-H2 dressing for driving speed: masts, cones and barricades at the plaza, road signs, the welcome gantry, the liquor row glow",
+   "desc": "Road class dressing of GG-H2 by jantar_mantar.json ggh2 per100m (ring ggh2_road, once groups ggh2_toll_plaza, ggh2_police_post and ggh2_liquor_row), chosen to read at 60 to 80 km/h: high masts, islands, cones and water barricades at the plaza, the police van and barricades at the post, the welcome sign gantry north, lit boards and bulb strings at the liquor row, the fuel canopy.",
+   "accept": [
+    "node tools/plots/zone_report.mjs --zone GG-H2 prints every per100m row of ggh2 inside its range (output pasted)",
+    "Drive views ggh2_exit_north and ggh2_liquor_row shot at 15 and read at driving speed",
+    "Top view ggh2_top shot at 15 and read; Tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B23-GGH2-A",
+    "B23-PROPS"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B23",
+   "ref": "B23-GGH2-L",
+   "zone": "GG-H2",
+   "type": "area",
+   "title": "GG-H2 life: the queue at the booths, trucks on the shoulder, police at the barricade, the M12 chase start",
+   "desc": "Life of GG-H2: a traffic zone with life.home for GG-H2 (trucks, buses, cars, autos, police jeeps; a queue at the booths that clears), police at the barricade and the post, buyers at the liquor row by zone_views.json GG-H2 rows.row10; the M12 courier chase starts here (GG.json routes m12-courier) and M20 ends here.",
+   "accept": [
+    "zone_life.js zone=GG-H2 prints a booth queue that clears and trucks on the shoulder (output pasted)",
+    "zone_people.js zone=GG-H2 prints people in view inside row10 for day, dusk and night at ggh2_police_post and ggh2_liquor_row",
+    "Drive views ggh2_approach_north and ggh2_police_post shot at 19 and 22 and read; Tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B23-GGH2-D"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B23",
+   "ref": "B23-LIGHTS",
+   "type": "area",
+   "title": "B23 lights by the hour: lit mall fronts and the station, the crane lights and site masts, the toll canopy and plaza masts",
+   "desc": "Lights by the hour for the batch (one task, ZONE_BATCHES.md): glowing mall fronts, bulb strings at the aprons, tube lights under the viaduct and the lit station box in GG-04; the crane red lights and floodlights, a few site masts and dark stretches in GG-H1; the toll canopy tubes, lane lights, plaza masts and the liquor row glow in GG-H2. GG-04 dusk and GG-H1 and GG-H2 dusk and night are judged against labelled stand-in frames until an online search finds dated photos.",
+   "accept": [
+    "Fixed views gg04_station, gg04_mall_atrium, ggh1_crane_road, ggh2_approach_north and ggh2_liquor_row shot at 19:00 and 22:00 and read: lamps on, no blown-out glow, the station, the crane and the canopy the brightest places of their zones",
+    "The top views gg04_top, ggh1_top and ggh2_top shot at 22:00 and read: the lit malls, the crane lights over the dark sector, the plaza",
+    "Tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B23-GG04-L",
+    "B23-GGH1-L",
+    "B23-GGH2-L",
+    "B23-GG04-A",
+    "B23-GGH1-A",
+    "B23-GGH2-A"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "orchestrator",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B23",
+   "ref": "B23-GATE",
+   "type": "audit",
+   "title": "B23 zone gate: GG-04, GG-H1 and GG-H2, look-judge in three lights (the hero strips at driving speed), measured cost, zones final, shown to the owner",
+   "desc": "One zone gate for the batch (ZONE_BATCHES.md): one look-judge run with a page per zone (GG-H1 and GG-H2 judged at speed from their drive views), one verifier that reads every task's shots and numbers, one cost row per zone in GOLDEN_STREET.md section 11, zones.mjs final per zone. Edge items checked here: the Cyber City south ramps (B23-GG04-E) and the Yellow Line viaduct over GG-04 and GG-H1 (P7-009). The stand-ins (GG-04 dusk, GG-H1 and GG-H2 dusk and night, the crane and toll photos before 2019) are shown to the owner. A zone that fails goes to a second round alone.",
+   "accept": [
+    "look-judge verdict per zone from judge.mjs packets of its fixed views (GG-04: gg04_top, gg04_station, gg04_auto_queue, gg04_mall_atrium, gg04_mall_row, gg04_mg_drive, gg04_viaduct_lot, gg04_metro_gate; GG-H1: ggh1_top, ggh1_mg_drive, ggh1_sector_entry, ggh1_crane_road, ggh1_tanker_yard; GG-H2: ggh2_top, ggh2_approach_north, ggh2_liquor_row, ggh2_police_post, ggh2_exit_north) in three lights; each zone at or above the bar, or its fix list",
+    "Verifier: verify --quick green on main plus zone_views.js, zone_life.js and zone_people.js for GG-04, GG-H1 and GG-H2",
+    "Cost row per zone in GOLDEN_STREET.md section 11 (hours from the journal)",
+    "zones.mjs final GG-04, GG-H1, GG-H2 (or the failing zone named with its second round task)"
+   ],
+   "deps": [
+    "B23-LIGHTS",
+    "B23-GG04-E"
+   ]
+  }
+ ]
+}

@@ -2355,6 +2355,35 @@
         "lic": "CC BY 2.0",
         "title": "Damaged car parked on gravel with broken front end and dirty headlight.jpg"
       }
+    ],
+    "traffic_erick": [
+      {
+        "file": "harness/design/reference/reality/parked_erick/00.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:A_packed_E-Rickshaw_in_Delhi.jpg",
+        "date": "2025-12-27",
+        "basis": "exif",
+        "author": "Nitin Maletha",
+        "lic": "CC BY-SA 4.0",
+        "title": "A packed E-Rickshaw in Delhi.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/parked_erick/03.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Station_Road,_Tanakpur.jpg",
+        "date": "2021",
+        "basis": "exif",
+        "author": "ArmouredCyborg",
+        "lic": "CC BY-SA 4.0",
+        "title": "Station Road, Tanakpur.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/parked_erick/04.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Darbhanga_junction.jpg",
+        "date": "2019-06-09",
+        "basis": "exif",
+        "author": "Tanmay Jha",
+        "lic": "CC BY-SA 4.0",
+        "title": "Darbhanga junction.jpg"
+      }
     ]
   }
 }
