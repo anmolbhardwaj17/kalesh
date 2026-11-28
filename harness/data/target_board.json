@@ -12110,10 +12110,8 @@
    "zones": [
     "AR-02"
    ],
-   "areas": [
-    "udaan_city_hotel_block"
-   ],
-   "note": "Own target of AR-02 (P2-591). Invented place photographed at its real stand-in, Aerocity, from the road and plaza only. One photo geotag is wrong (9 km off) and is not used. Real building marks in the photos are not copied.",
+   "areas": [],
+   "note": "Own target of AR-02 (P2-591). Invented place photographed at its real stand-in, Aerocity, from the road and plaza only. One photo geotag is wrong (9 km off) and is not used. Real building marks in the photos are not copied. (P2-611: areas left empty, a one-zone entry, so no zone reads another's frames through an undrawn area; the zone sheet lives in harness/data/blueprints/india_gate_kartavya_path.json ar02 until the fronts task draws the area.)",
    "lights": {
     "day": {
      "frames": [
@@ -12187,7 +12185,75 @@
      "wanted": "A dated 2019 or later day photo of a hotel porch with a drive and a doorman, from the road."
     },
     "dusk": {
-     "open": "No free dated dusk photo of Aerocity found (searched Commons 2026-11-28); a labelled stand-in until a dated online photo is found."
+     "frames": [
+      {
+       "id": "ar02_dusk_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/02_vinewood-street-dusk_gta.jpg",
+       "game": "GTA V",
+       "shot": "02",
+       "why": "A street at dusk with the lamps coming on: the bar for the avenue and the porch lights as the light goes.",
+       "signed": {
+        "words": "That's why it's better you do it.",
+        "date": "2026-11-18",
+        "by": "orchestrator",
+        "sha256": "cf3731edca077948b77b15c8c184f96a29431d2fa199dc04977b7cb1399adcb2",
+        "inbox": "mmwmdrqpn"
+       }
+      },
+      {
+       "id": "ar02_dusk_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/09_wide-avenue_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "09",
+       "why": "A wide avenue in low light: the bar for the empty one way pair with the glass blocks set back.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "af150f6d8cf14f458adc4615ef6a011b91e44a11c8780e30e6b52a4dd66cf502",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "ar02_dusk_p1",
+       "kind": "photo",
+       "file": "harness/design/target/CP-03/dusk_p1_barakhamba-canopy.jpg",
+       "title": "Barakhamba Road in New Delhi 01.jpg",
+       "date": "2022-08-30",
+       "author": "Pinakpani",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Barakhamba_Road_in_New_Delhi_01.jpg",
+       "why": "STAND-IN for the light only (P2-611): a wide divided road at 18:32 with its kerbs and lamps (2022, Barakhamba Road); take the road, kerb and sky light for the Udaan City avenue, not the trees.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "fce27e08dc70ef0dde8a544e111d17be146457e70e67223e8e78732ce1623684",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "ar02_dusk_p2",
+       "kind": "photo",
+       "file": "harness/design/target/RG-02/dusk_p6_jhandewalan-metro-station_48979f18.jpg",
+       "title": "Jhandewalan metro station.jpg",
+       "date": "2022-09-21",
+       "author": "Santosh4118",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Jhandewalan_metro_station.jpg",
+       "why": "STAND-IN for the light only (P2-611): a lit Metro gate under a deep blue sky (2022, Jhandewalan); take the lit glass front and the sky for the hotel porch and the Udaan City Metro gate.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-28",
+        "by": "orchestrator",
+        "sha256": "48979f18d306c09ebde8a7a03db80b0a970c2ce3103c6f2989031dde51f04db2",
+        "inbox": "mmwzcw9lj"
+       }
+      }
+     ],
+     "wanted": "A dated dusk photo of the Aerocity hotel avenue or a hotel porch at dusk, 2019 or later (online search; none free on Commons, searched 2026-11-28)."
     },
     "night": {
      "frames": [
@@ -12287,10 +12353,8 @@
    "zones": [
     "AR-03"
    ],
-   "areas": [
-    "mehmaanpur"
-   ],
-   "note": "Own target of AR-03 (P2-591). Invented place; its real model Mahipalpur has no free photo on Commons, so every content frame is a labelled stand-in until a dated online photo is found: the Paharganj hotel street, a highway cafe and a flyover road at Behror. The night frames are Diwali lights, brighter than a normal night.",
+   "areas": [],
+   "note": "Own target of AR-03 (P2-591). Invented place; its real model Mahipalpur has no free photo on Commons, so every content frame is a labelled stand-in until a dated online photo is found: the Paharganj hotel street, a highway cafe and a flyover road at Behror. The night frames are Diwali lights, brighter than a normal night. (P2-611: areas left empty, a one-zone entry; the zone sheet lives in harness/data/blueprints/india_gate_kartavya_path.json ar03 until the fronts task draws the area.)",
    "lights": {
     "day": {
      "frames": [
