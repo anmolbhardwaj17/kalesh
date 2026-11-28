@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-28T04:43:40.604Z",
+  "updated": "2026-11-28T04:44:15.004Z",
   "phases": [
     {
       "id": "P0",
@@ -24345,13 +24345,16 @@
       "agent": "builder",
       "priority": 3,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-11-27T14:55:29.565Z",
       "type": "tooling",
       "lane": "prep",
-      "started": "2026-11-28T04:27:39.955Z"
+      "started": "2026-11-28T04:27:39.955Z",
+      "done": "2026-11-28T04:44:14.974Z",
+      "summary": "B14 part 2 zone sheets: places ss07 (Rangrez Gali, the three-storey mural as anchor) and rl03 (Nawab Market, the U-shaped market middle lane) held in the drawn Lutyens area, study gate READY; 8 facts; zone_views 8 of 8 ok each; 48 board views; the last delta slot to mural_end_wall (own art by id, flat placeholder); records trade card; plan_B14.json with 23 tasks covering SS-01, SS-02, SS-03, SS-07, RL-03 (part 1 test narrowed to its own zones). Checked (orchestrator, merged with main): zone_study_b14b, b14a, zonemap, studygate, targetboard 82 passed.",
+      "commit": "c766b1b3e"
     },
     {
       "id": "P2-610",
