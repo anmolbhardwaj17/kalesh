@@ -2453,5 +2453,637 @@
     }
    }
   }
+ },
+ "JP-01": {
+  "_note": "Laxmi Nagar market on Vikas Marg (P2-601, block sheet: mixed_midrise under a Metro viaduct; anchor Metro pillar 54 with its wall of posters; the built station over the market). box_km: the three JP-01 tiles 13_-8, 14_-8, 15_-8 (x 3.25 to 4.0, y 1.75 to 2.0), none in the pilot set (the frame bake has the roads and ground). The east bank is warped about 950 m west (realToGame). Views stand on the signed Vikas Marg pair, the fork and the lanes; jp01_footbridge is on the station footbridge, camera 6.5 m over R0673 (the C1 frame). No drawn area covers the zone: the record and the place sit in area ito until B12-JP01-F draws laxmi_nagar_vikas_marg. The study: harness/data/blueprints/ito.json place jp01. Check: node tools/plots/zone_ground.mjs --zone JP-01.",
+  "area": "ito",
+  "box_km": [
+   3.25,
+   4,
+   1.75,
+   2
+  ],
+  "views": [
+   [
+    "jp01_top",
+    4321.6,
+    -1392.8,
+    -1,
+    320
+   ],
+   [
+    "jp01_pillar54",
+    4214,
+    -1310.9,
+    32,
+    1.7
+   ],
+   [
+    "jp01_footbridge",
+    4293.6,
+    -1354.8,
+    53,
+    6.5
+   ],
+   [
+    "jp01_home_stand",
+    4318.5,
+    -1385.9,
+    66,
+    1.7
+   ],
+   [
+    "jp01_station_under",
+    4386.5,
+    -1417,
+    236,
+    1.7
+   ],
+   [
+    "jp01_market_east",
+    4481.6,
+    -1502.8,
+    231,
+    1.7
+   ],
+   [
+    "jp01_coaching_lane",
+    4371.6,
+    -1360.8,
+    139,
+    1.7
+   ],
+   [
+    "jp01_cr_road",
+    4071.6,
+    -1398.8,
+    73,
+    1.7
+   ]
+  ],
+  "rings": {
+   "_note": "The plot pass has no JP-01 rings yet (the zone is not in the pilot set): the JP-01 dressing task draws jp01_road along the outer edges of the Vikas Marg pair through the market (one edge per carriageway) and jp01_lanes along both edges of the lanes behind it. Lengths from final_network.json in the box.",
+   "jp01_road": {
+    "group": "road",
+    "m": 817
+   },
+   "jp01_lanes": {
+    "group": "lanes",
+    "m": 13368
+   }
+  },
+  "places": [
+   "jp01_pillar54",
+   "jp01_station",
+   "jp01_home_stand"
+  ],
+  "report": {
+   "blueprint": "jp01",
+   "file": "harness/reports/zones/JP-01_placement.json"
+  },
+  "_life": "no life record yet: the zone has no traffic zone in game/data/traffic/zones.json (the JP-01 life task adds it and life.home); zone_life.js refuses the zone until then",
+  "rows": {
+   "_doc": "GOLDEN_STREET.md section 6 rows for the zone; every number from its own photos (blueprint jp01 per100m.life names the evidence), none from the golden Chowk",
+   "row7": {
+    "inside": {
+     "ring": "jp01_road",
+     "allow": [
+      "car",
+      "auto",
+      "scooter",
+      "moto",
+      "erick",
+      "cycle_rick",
+      "cycle"
+     ]
+    }
+   },
+   "row10": {
+    "views": {
+     "jp01_pillar54": "footpath",
+     "jp01_footbridge": "road",
+     "jp01_home_stand": "footpath",
+     "jp01_station_under": "road",
+     "jp01_market_east": "footpath",
+     "jp01_coaching_lane": "lane",
+     "jp01_cr_road": "lane"
+    },
+    "_ranges": "[min, max] people in view, and the least walking: the market fills from 17:00 to 22:00 (jp01_night_p1, 2024-10-12 20:17, the densest crowd of the district); day jp01_day_p1 (2024-10-13 13:24) shoppers and students; after 23:00 shutters down, autos waiting",
+    "ranges": {
+     "day": {
+      "footpath": [
+       15,
+       50,
+       4
+      ],
+      "road": [
+       8,
+       30,
+       2
+      ],
+      "lane": [
+       3,
+       15,
+       1
+      ]
+     },
+     "dusk": {
+      "footpath": [
+       25,
+       80,
+       8
+      ],
+      "road": [
+       12,
+       45,
+       3
+      ],
+      "lane": [
+       5,
+       20,
+       2
+      ]
+     },
+     "night": {
+      "footpath": [
+       20,
+       70,
+       6
+      ],
+      "road": [
+       10,
+       40,
+       3
+      ],
+      "lane": [
+       3,
+       15,
+       1
+      ]
+     }
+    }
+   }
+  }
+ },
+ "JP-02": {
+  "_note": "Kiran Mohalla (P2-601, block sheet: mixed_midrise lanes; anchor the water tank tower at the lane mouth; Bittu's home, the hub). box_km: the four JP-02 tiles 13_-6, 13_-7, 14_-6, 14_-7 (x 3.25 to 3.75, y 1.25 to 1.75), none in the pilot set. The mohalla is the drawn add patch JP-K0 to JP-K7 of final_network.json; jp02_festival_lane stands at the warped geotag of the real lane photo jp02_night_p1. Kept in area ito until B12-JP02-F draws laxmi_nagar_back_lanes. The study: ito.json place jp02. Check: node tools/plots/zone_ground.mjs --zone JP-02.",
+  "area": "ito",
+  "box_km": [
+   3.25,
+   3.75,
+   1.25,
+   1.75
+  ],
+  "views": [
+   [
+    "jp02_top",
+    4121.6,
+    -1032.8,
+    -1,
+    320
+   ],
+   [
+    "jp02_tank_mouth",
+    4221.6,
+    -1034.8,
+    32,
+    1.7
+   ],
+   [
+    "jp02_tank_north",
+    4266.6,
+    -1110.8,
+    208,
+    1.7
+   ],
+   [
+    "jp02_mohalla_road",
+    4121.6,
+    -994.8,
+    261,
+    1.7
+   ],
+   [
+    "jp02_bittu_home",
+    4052.6,
+    -1022.8,
+    183,
+    1.7
+   ],
+   [
+    "jp02_cricket_gali",
+    4001.6,
+    -932.8,
+    3,
+    1.7
+   ],
+   [
+    "jp02_back_lane",
+    4071.6,
+    -872.8,
+    87,
+    1.7
+   ],
+   [
+    "jp02_festival_lane",
+    4051.6,
+    -1227.8,
+    67,
+    1.7
+   ]
+  ],
+  "rings": {
+   "_note": "No JP-02 rings yet: the JP-02 dressing task draws jp02_mohalla along both edges of JP-K0 to JP-K7 and jp02_lanes along the real lanes. Lengths from final_network.json in the box.",
+   "jp02_mohalla": {
+    "group": "mohalla",
+    "m": 3506
+   },
+   "jp02_lanes": {
+    "group": "lanes",
+    "m": 3992
+   }
+  },
+  "places": [
+   "jp02_tank",
+   "jp02_chowk",
+   "jp02_mouth"
+  ],
+  "report": {
+   "blueprint": "jp02",
+   "file": "harness/reports/zones/JP-02_placement.json"
+  },
+  "_life": "no life record yet: the zone has no traffic zone in game/data/traffic/zones.json (the JP-02 life task adds it and life.home); zone_life.js refuses the zone until then",
+  "rows": {
+   "_doc": "GOLDEN_STREET.md section 6 rows for the zone; every number from its own photos (blueprint jp02 per100m.life names the evidence), none from the golden Chowk",
+   "row7": {
+    "no_car": {
+     "ring": "jp02_mohalla",
+     "deny": [
+      "car"
+     ],
+     "_note": "the galis JP-K1 to JP-K7 are auto, scooter and foot only in final_network.json; JP-K0 (6 m) allows cars but the ring counts the galis"
+    }
+   },
+   "row10": {
+    "views": {
+     "jp02_tank_mouth": "lane",
+     "jp02_tank_north": "lane",
+     "jp02_mohalla_road": "lane",
+     "jp02_bittu_home": "gali",
+     "jp02_cricket_gali": "gali",
+     "jp02_back_lane": "gali",
+     "jp02_festival_lane": "lane"
+    },
+    "_ranges": "[min, max] people in view, and the least walking: children, women on steps and carts by day (jp02_day_p1, 2024 stand-in); cricket and families at dusk (jp02_dusk_p1, 2023 stand-in); a festival night fills the lanes (jp02_night_p1, 2024-10-12 22:28), ordinary nights are quiet",
+    "ranges": {
+     "day": {
+      "lane": [
+       4,
+       18,
+       1
+      ],
+      "gali": [
+       2,
+       10,
+       0
+      ]
+     },
+     "dusk": {
+      "lane": [
+       6,
+       25,
+       2
+      ],
+      "gali": [
+       3,
+       14,
+       1
+      ]
+     },
+     "night": {
+      "lane": [
+       1,
+       12,
+       0
+      ],
+      "gali": [
+       0,
+       6,
+       0
+      ]
+     }
+    }
+   }
+  }
+ },
+ "JP-03": {
+  "_note": "Topper Gali (P2-601, block sheet: mixed_midrise coaching street; anchor the wall of toppers' photographs). box_km: the JP-03 tile 15_-7 (x 3.75 to 4.0, y 1.5 to 1.75), not in the pilot set. Only 38 m of the named lane Topper Gali lies in the box (its north-west corner); the other views stand on the Mother Dairy Road footways and the coaching lanes. Kept in area ito until B12-JP03-F draws topper_gali. The study: ito.json place jp03. Check: node tools/plots/zone_ground.mjs --zone JP-03.",
+  "area": "ito",
+  "box_km": [
+   3.75,
+   4,
+   1.5,
+   1.75
+  ],
+  "views": [
+   [
+    "jp03_top",
+    4496.6,
+    -1157.8,
+    -1,
+    320
+   ],
+   [
+    "jp03_toppers_wall",
+    4416,
+    -1212.9,
+    128,
+    1.7
+   ],
+   [
+    "jp03_gali_mouth",
+    4379.6,
+    -1254.8,
+    54,
+    1.7
+   ],
+   [
+    "jp03_gali_inner",
+    4441.6,
+    -1252.8,
+    207,
+    1.7
+   ],
+   [
+    "jp03_mother_dairy",
+    4391.6,
+    -1222.8,
+    139,
+    1.7
+   ],
+   [
+    "jp03_mother_dairy_south",
+    4521.6,
+    -1080.8,
+    316,
+    1.7
+   ],
+   [
+    "jp03_lane_west",
+    4387,
+    -1179.4,
+    8,
+    1.7
+   ]
+  ],
+  "rings": {
+   "_note": "No JP-03 rings yet: the JP-03 dressing task draws jp03_road along the outer edges of the Mother Dairy Road pair and jp03_gali along both edges of Topper Gali and the coaching lanes. Lengths from final_network.json in the box.",
+   "jp03_road": {
+    "group": "road",
+    "m": 639
+   },
+   "jp03_gali": {
+    "group": "gali",
+    "m": 622
+   }
+  },
+  "places": [
+   "jp03_wall",
+   "jp03_gali_mouth"
+  ],
+  "report": {
+   "blueprint": "jp03",
+   "file": "harness/reports/zones/JP-03_placement.json"
+  },
+  "_life": "no life record yet: the zone has no traffic zone in game/data/traffic/zones.json (the JP-03 life task adds it and life.home); zone_life.js refuses the zone until then",
+  "rows": {
+   "_doc": "GOLDEN_STREET.md section 6 rows for the zone; every number from its own photos (blueprint jp03 per100m.life names the evidence), none from the golden Chowk",
+   "row7": {
+    "no_car": {
+     "ring": "jp03_gali",
+     "deny": [
+      "car"
+     ],
+     "_note": "Topper Gali f1172385496 is 3.5 m, access car false"
+    }
+   },
+   "row10": {
+    "views": {
+     "jp03_toppers_wall": "footpath",
+     "jp03_gali_mouth": "gali",
+     "jp03_gali_inner": "gali",
+     "jp03_mother_dairy": "footpath",
+     "jp03_mother_dairy_south": "footpath",
+     "jp03_lane_west": "lane"
+    },
+    "_ranges": "[min, max] people in view: students in waves at class change (morning and evening), quiet at midday and after 22:00 (topper_gali_layout_study.md); day jp03_day_p1 (2024-10-13), night jp03_night_p1 (2024-10-14)",
+    "ranges": {
+     "day": {
+      "footpath": [
+       6,
+       30,
+       2
+      ],
+      "gali": [
+       5,
+       25,
+       2
+      ],
+      "lane": [
+       2,
+       10,
+       0
+      ]
+     },
+     "dusk": {
+      "footpath": [
+       10,
+       40,
+       4
+      ],
+      "gali": [
+       8,
+       35,
+       3
+      ],
+      "lane": [
+       3,
+       12,
+       1
+      ]
+     },
+     "night": {
+      "footpath": [
+       3,
+       20,
+       1
+      ],
+      "gali": [
+       2,
+       18,
+       1
+      ],
+      "lane": [
+       0,
+       6,
+       0
+      ]
+     }
+    }
+   }
+  }
+ },
+ "JP-04": {
+  "_note": "Gali Kabadi Wali (P2-601, block sheet: mixed_midrise back lanes; anchor the scrap yard's hill of bicycles; the den of M40). box_km: the JP-04 tiles 15_-9, 16_-9 (x 3.75 to 4.25, y 2.0 to 2.25), not in the pilot set. Views stand on the scrap lane, its back lanes and the Vikas Marg footway in the east. Kept in area ito until B12-JP04-F draws its part of laxmi_nagar_back_lanes. The study: ito.json place jp04. Check: node tools/plots/zone_ground.mjs --zone JP-04.",
+  "area": "ito",
+  "box_km": [
+   3.75,
+   4.25,
+   2,
+   2.25
+  ],
+  "views": [
+   [
+    "jp04_top",
+    4621.6,
+    -1657.8,
+    -1,
+    320
+   ],
+   [
+    "jp04_bicycle_hill",
+    4496.6,
+    -1644.8,
+    320,
+    1.7
+   ],
+   [
+    "jp04_gali_mouth",
+    4421.6,
+    -1564.8,
+    57,
+    1.7
+   ],
+   [
+    "jp04_godown_row",
+    4471.6,
+    -1597.8,
+    60,
+    1.7
+   ],
+   [
+    "jp04_vikas_mouth",
+    4541.6,
+    -1567.8,
+    330,
+    1.7
+   ],
+   [
+    "jp04_gali_north",
+    4491.6,
+    -1732.8,
+    186,
+    1.7
+   ],
+   [
+    "jp04_den_lane",
+    4432,
+    -1623,
+    14,
+    1.7
+   ],
+   [
+    "jp04_vikas_marg",
+    4721.6,
+    -1682.8,
+    233,
+    1.7
+   ]
+  ],
+  "rings": {
+   "_note": "No JP-04 rings yet: the JP-04 dressing task draws jp04_gali along both edges of Gali Kabadi Wali and jp04_lanes along the back lanes. Lengths from final_network.json in the box.",
+   "jp04_gali": {
+    "group": "gali",
+    "m": 1402
+   },
+   "jp04_lanes": {
+    "group": "lanes",
+    "m": 3256
+   }
+  },
+  "places": [
+   "jp04_bicycle_hill",
+   "jp04_mouth"
+  ],
+  "report": {
+   "blueprint": "jp04",
+   "file": "harness/reports/zones/JP-04_placement.json"
+  },
+  "_life": "no life record yet: the zone has no traffic zone in game/data/traffic/zones.json (the JP-04 life task adds it and life.home); zone_life.js refuses the zone until then",
+  "rows": {
+   "_doc": "GOLDEN_STREET.md section 6 rows for the zone; every number from its own photos (blueprint jp04 per100m.life names the evidence), none from the golden Chowk",
+   "row7": {
+    "inside": {
+     "ring": "jp04_gali",
+     "allow": [
+      "auto",
+      "scooter",
+      "moto",
+      "cycle",
+      "cycle_rick"
+     ]
+    }
+   },
+   "row10": {
+    "views": {
+     "jp04_bicycle_hill": "lane",
+     "jp04_gali_mouth": "lane",
+     "jp04_godown_row": "lane",
+     "jp04_vikas_mouth": "lane",
+     "jp04_gali_north": "lane",
+     "jp04_den_lane": "lane",
+     "jp04_vikas_marg": "footpath"
+    },
+    "_ranges": "[min, max] people in view: sorters, kabadi walas and loaders by day (jp04_day_p1 to p3, stand-ins and Shakarpur 2024); few at dusk; the lane empty at night, dogs (laxmi_nagar_back_lanes_layout_study.md)",
+    "ranges": {
+     "day": {
+      "lane": [
+       3,
+       14,
+       1
+      ],
+      "footpath": [
+       3,
+       15,
+       1
+      ]
+     },
+     "dusk": {
+      "lane": [
+       1,
+       8,
+       0
+      ],
+      "footpath": [
+       2,
+       10,
+       0
+      ]
+     },
+     "night": {
+      "lane": [
+       0,
+       4,
+       0
+      ],
+      "footpath": [
+       0,
+       6,
+       0
+      ]
+     }
+    }
+   }
+  }
  }
 }

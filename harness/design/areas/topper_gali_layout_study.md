@@ -42,3 +42,7 @@ Input for the zone sheet of JP-03 (P2-601, batch B12). Area sheet: `topper_gali.
 ## Checkable facts
 
 Not written yet. The zone sheet (P2-601, batch B12) writes `topper_gali_layout_facts.json` and adds the drawn area to `harness/data/areas/areas.geojson`. This file is named `topper_gali_layout_study.md`, not `topper_gali_layout.md`, on purpose: the study gate counts every `*_layout.md` as a study that needs a facts file and a drawn area. Rename it when the zone sheet adds both.
+
+## Zone sheet check (P2-601, 2026-11-28)
+
+Mismatch 3 confirmed: the named lane Topper Gali is f1172385496 (3.5 m, from Mother Dairy Road at [3.753, 1.719] to [3.784, 1.741]), only 38 m of it inside the box; the network also names the 6.8 m link R1098 at the Vikas Marg fork "Topper Gali". Most of the box is Mother Dairy Road, a one way pair (R0339 and R0340 10.2 m, R0345 and R0346 6.8 m) from the north-west corner to the south-east; the wall [2] stands 15 m east of R0339. The coaching lanes of the zone are f994845128, f994845129, f1453524522 and the Gurudwara Street end. The zone sheet is the place `jp03` of `harness/data/blueprints/ito.json`, its facts `jp03_*` in `ito_layout_facts.json` and its views in `harness/data/zone_views.json` JP-03. This file keeps its `_layout_study.md` name until B12-JP03-F draws topper_gali.
