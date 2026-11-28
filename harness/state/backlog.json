@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-28T01:27:31.814Z",
+  "updated": "2026-11-28T01:27:35.490Z",
   "phases": [
     {
       "id": "P0",
@@ -25837,6 +25837,31 @@
       "type": "vehicle",
       "lane": "cars",
       "started": "2026-11-28T01:14:05.573Z"
+    },
+    {
+      "id": "P2-668",
+      "phase": "P2",
+      "title": "One PD-02 walker 0.15 m high at the cross_w median bed edge (1 run in 9)",
+      "desc": "From P2-659: zone_pd02_walk_ground failed 1 of 9 runs on walker 150 on cross_w at (772.2, -4343.67), 0.15 m high at the north edge of the median bed; timing dependent. Rerun until offMaxAt prints its cells, fix, then move the scenario out of allOnly. Pillar: The city opens up.",
+      "accept": [
+        "zone_pd02_walk_ground passes 5 of 5 (flakecheck)",
+        "The cause at the median bed edge is named with its cells",
+        "test_people stays green",
+        "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
+        "A scenario or test that fails before the fix and passes after it is named, and both outputs are in the report",
+        "If the bug was seen by eye, the original view is re-shot at the same camera and passes (kept as a permanent test view)"
+      ],
+      "deps": [
+        "P2-659"
+      ],
+      "agent": "builder",
+      "priority": 3,
+      "kind": "fix",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-28T01:27:35.489Z",
+      "type": "bug"
     }
   ]
 }
