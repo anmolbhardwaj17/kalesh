@@ -829,3 +829,6 @@ Where no recent free photo exists, old Commons photos are labelled stand-ins (th
 The Mercedes 560 SEL file comes in as the Maroota Sultan, fitted by its wheelbase (5.278 m long with US bumpers), left hand drive as drawn, on a new sedan_rwd chassis (M117 class engine, 4-speed box as a named proxy, brake 42 m stand-in). Owner 2026-11-28: "can u make mercedes 560 sel as a main car in play latest build": normal play starts in the Sultan; harness runs keep the pin car; --vehicle still wins.
 ## 2026-11-28 Studs: white lane studs only on fast roads, glints keep their colour (P2-652)
 White lane and centre line studs only on motorway, trunk (NH) and decks; primary and secondary roads keep only the red left edge and amber median edge rows; undivided city centre lines get none. Glints are drawn mixed at the lens colour with the brightest channel capped, so red stays red and amber stays amber. Why: owner notes mmwzl8pob and mmwzlcp66.
+
+## 2026-11-28 Airport road references (P2-591)
+Five area sheets (terminal_3_forecourt, udaan_city_hotel_block, mehmaanpur, apron_perimeter_road, dhaula_kuan_cloverleaf). AR-03 and AR-H1 content is stand-in only: Commons has no photo of Mahipalpur or Dhaula Kuan. A dated online photo replaces a stand-in when one is found (the owner takes no photos).

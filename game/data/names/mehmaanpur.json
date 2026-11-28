@@ -1,0 +1,488 @@
+{
+ "area": "mehmaanpur",
+ "note": "Invented sign names for Mehmaanpur (AR-03): neon budget hotels, travel agents, taxi and shuttle desks, a dhaba for delivery riders under the flyover. Stand-ins photographed: Paharganj hotels and highway cafes. All invented parody names; no real hotel, chain or brand (P2-591).",
+ "scripts": {
+  "latn": "Latin (always present, fallback font)",
+  "deva": "Devanagari (optional)",
+  "arab": "Urdu Nastaliq (optional)"
+ },
+ "names": [
+  {
+   "kind": "hotel",
+   "text": {
+    "latn": "Neon Inn",
+    "deva": "नियॉन इन"
+   },
+   "weight": 6
+  },
+  {
+   "kind": "hotel",
+   "text": {
+    "latn": "Neon Lodge",
+    "deva": "नियॉन लॉज"
+   },
+   "weight": 6
+  },
+  {
+   "kind": "hotel",
+   "text": {
+    "latn": "Neon Guest House",
+    "deva": "नियॉन गेस्ट हाउस"
+   },
+   "weight": 6
+  },
+  {
+   "kind": "hotel",
+   "text": {
+    "latn": "Star Inn",
+    "deva": "स्टार इन"
+   },
+   "weight": 6
+  },
+  {
+   "kind": "hotel",
+   "text": {
+    "latn": "Star Lodge",
+    "deva": "स्टार लॉज"
+   },
+   "weight": 6
+  },
+  {
+   "kind": "hotel",
+   "text": {
+    "latn": "Star Guest House",
+    "deva": "स्टार गेस्ट हाउस"
+   },
+   "weight": 6
+  },
+  {
+   "kind": "hotel",
+   "text": {
+    "latn": "Royal Inn",
+    "deva": "रॉयल इन"
+   },
+   "weight": 6
+  },
+  {
+   "kind": "hotel",
+   "text": {
+    "latn": "Royal Lodge",
+    "deva": "रॉयल लॉज"
+   },
+   "weight": 6
+  },
+  {
+   "kind": "hotel",
+   "text": {
+    "latn": "Royal Guest House",
+    "deva": "रॉयल गेस्ट हाउस"
+   },
+   "weight": 6
+  },
+  {
+   "kind": "hotel",
+   "text": {
+    "latn": "New Inn",
+    "deva": "न्यू इन"
+   },
+   "weight": 6
+  },
+  {
+   "kind": "hotel",
+   "text": {
+    "latn": "New Lodge",
+    "deva": "न्यू लॉज"
+   },
+   "weight": 6
+  },
+  {
+   "kind": "hotel",
+   "text": {
+    "latn": "New Guest House",
+    "deva": "न्यू गेस्ट हाउस"
+   },
+   "weight": 6
+  },
+  {
+   "kind": "hotel",
+   "text": {
+    "latn": "Sunrise Inn",
+    "deva": "सनराइज़ इन"
+   },
+   "weight": 6
+  },
+  {
+   "kind": "hotel",
+   "text": {
+    "latn": "Sunrise Lodge",
+    "deva": "सनराइज़ लॉज"
+   },
+   "weight": 6
+  },
+  {
+   "kind": "hotel",
+   "text": {
+    "latn": "Sunrise Guest House",
+    "deva": "सनराइज़ गेस्ट हाउस"
+   },
+   "weight": 6
+  },
+  {
+   "kind": "hotel",
+   "text": {
+    "latn": "Sky Inn",
+    "deva": "स्काई इन"
+   },
+   "weight": 6
+  },
+  {
+   "kind": "hotel",
+   "text": {
+    "latn": "Hotel Sapno Ka Ghar",
+    "deva": "होटल सपनों का घर"
+   },
+   "weight": 6
+  },
+  {
+   "kind": "hotel",
+   "text": {
+    "latn": "Hotel Mehmaan Nawaz",
+    "deva": "होटल मेहमान नवाज़"
+   },
+   "weight": 6
+  },
+  {
+   "kind": "hotel",
+   "text": {
+    "latn": "Hotel Raat Ki Rani",
+    "deva": "होटल रात की रानी"
+   },
+   "weight": 6
+  },
+  {
+   "kind": "travel_agent",
+   "text": {
+    "latn": "Safar Travels",
+    "deva": "सफ़र ट्रैवल्स"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "travel_agent",
+   "text": {
+    "latn": "Udaan Tour and Travels",
+    "deva": "उड़ान टूर एंड ट्रैवल्स"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "travel_agent",
+   "text": {
+    "latn": "Manzil Tickets",
+    "deva": "मंज़िल टिकट"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "travel_agent",
+   "text": {
+    "latn": "Pehchaan Visa Desk"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "travel_agent",
+   "text": {
+    "latn": "Seedha Rasta Travels",
+    "deva": "सीधा रास्ता ट्रैवल्स"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "travel_agent",
+   "text": {
+    "latn": "Tez Booking Point"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "taxi_shuttle",
+   "text": {
+    "latn": "Airport Cab 24 Hours"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "taxi_shuttle",
+   "text": {
+    "latn": "Pickup and Drop Service"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "taxi_shuttle",
+   "text": {
+    "latn": "Hotel Shuttle Van"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "taxi_shuttle",
+   "text": {
+    "latn": "Kaali Peeli Taxi Stand",
+    "deva": "काली पीली टैक्सी स्टैंड"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "taxi_shuttle",
+   "text": {
+    "latn": "Raftaar Cabs",
+    "deva": "रफ़्तार कैब"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "taxi_shuttle",
+   "text": {
+    "latn": "Outstation Cabs"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "dhaba",
+   "text": {
+    "latn": "Sadak Kinare Dhaba",
+    "deva": "सड़क किनारे ढाबा"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "dhaba",
+   "text": {
+    "latn": "Rider Wala Dhaba",
+    "deva": "राइडर वाला ढाबा"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "dhaba",
+   "text": {
+    "latn": "Fauji Tandoor Dhaba",
+    "deva": "फौजी तंदूर ढाबा"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "dhaba",
+   "text": {
+    "latn": "Raat Bhar Dhaba",
+    "deva": "रात भर ढाबा"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "dhaba",
+   "text": {
+    "latn": "Truck Stop Chai",
+    "deva": "ट्रक स्टॉप चाय"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "dhaba",
+   "text": {
+    "latn": "Dilli Pulia Dhaba",
+    "deva": "दिल्ली पुलिया ढाबा"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "dhaba",
+   "text": {
+    "latn": "Garam Roti Dhaba",
+    "deva": "गरम रोटी ढाबा"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "shop",
+   "text": {
+    "latn": "Sim Card and Recharge"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "shop",
+   "text": {
+    "latn": "Forex and Money Transfer"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "shop",
+   "text": {
+    "latn": "Luggage Repair"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "shop",
+   "text": {
+    "latn": "Bags and Trolleys"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "shop",
+   "text": {
+    "latn": "Cloth Press"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "shop",
+   "text": {
+    "latn": "Mobile Charging Point"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "food",
+   "text": {
+    "latn": "Veg and Non Veg Family Restaurant"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "food",
+   "text": {
+    "latn": "Pure Veg Bhojan",
+    "deva": "शुद्ध शाकाहारी भोजन"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "food",
+   "text": {
+    "latn": "Biryani Point"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "food",
+   "text": {
+    "latn": "Paratha Corner",
+    "deva": "पराठा कॉर्नर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "food",
+   "text": {
+    "latn": "Chinese Corner"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "food",
+   "text": {
+    "latn": "Chai Sutta Point"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Rooms Available"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "AC Rooms 24 Hours Check In"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Parking for Guests"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Free Wifi"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Lift Available"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Reception 1st Floor"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "pharmacy_clinic",
+   "text": {
+    "latn": "Sehat Medical Store",
+    "deva": "सेहत मेडिकल स्टोर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "pharmacy_clinic",
+   "text": {
+    "latn": "Raahat Clinic",
+    "deva": "राहत क्लिनिक"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "pharmacy_clinic",
+   "text": {
+    "latn": "24 Hour Chemist"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "flyover",
+   "text": {
+    "latn": "Flyover Ahead"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "flyover",
+   "text": {
+    "latn": "Service Road"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "flyover",
+   "text": {
+    "latn": "Airport Road"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "flyover",
+   "text": {
+    "latn": "Slow Down Hotel Zone"
+   },
+   "weight": 2
+  }
+ ]
+}

@@ -1,0 +1,441 @@
+{
+ "area": "dhaula_kuan_cloverleaf",
+ "note": "Invented sign names for the Dhaula Kuan cloverleaf (AR-H1): road sign boards, hoardings on the slopes and a few shop boards on the service road. All invented; no real brand or person (P2-591).",
+ "scripts": {
+  "latn": "Latin (always present, fallback font)",
+  "deva": "Devanagari (optional)",
+  "arab": "Urdu Nastaliq (optional)"
+ },
+ "names": [
+  {
+   "kind": "road_sign",
+   "text": {
+    "latn": "Gurgaon"
+   },
+   "weight": 6
+  },
+  {
+   "kind": "road_sign",
+   "text": {
+    "latn": "Airport"
+   },
+   "weight": 6
+  },
+  {
+   "kind": "road_sign",
+   "text": {
+    "latn": "Delhi Cantonment"
+   },
+   "weight": 6
+  },
+  {
+   "kind": "road_sign",
+   "text": {
+    "latn": "Ring Road"
+   },
+   "weight": 6
+  },
+  {
+   "kind": "road_sign",
+   "text": {
+    "latn": "Naraina"
+   },
+   "weight": 6
+  },
+  {
+   "kind": "road_sign",
+   "text": {
+    "latn": "South Delhi"
+   },
+   "weight": 6
+  },
+  {
+   "kind": "road_sign",
+   "text": {
+    "latn": "Jaipur"
+   },
+   "weight": 6
+  },
+  {
+   "kind": "road_sign",
+   "text": {
+    "latn": "Terminal 3"
+   },
+   "weight": 6
+  },
+  {
+   "kind": "road_sign",
+   "text": {
+    "latn": "Lane Closed Ahead"
+   },
+   "weight": 6
+  },
+  {
+   "kind": "road_sign",
+   "text": {
+    "latn": "Speed Limit 60"
+   },
+   "weight": 6
+  },
+  {
+   "kind": "road_sign",
+   "text": {
+    "latn": "Keep Left"
+   },
+   "weight": 6
+  },
+  {
+   "kind": "road_sign",
+   "text": {
+    "latn": "Exit 300 m"
+   },
+   "weight": 6
+  },
+  {
+   "kind": "road_sign",
+   "text": {
+    "latn": "Mahipalpur"
+   },
+   "weight": 6
+  },
+  {
+   "kind": "road_sign",
+   "text": {
+    "latn": "Dwarka"
+   },
+   "weight": 6
+  },
+  {
+   "kind": "road_sign",
+   "text": {
+    "latn": "Vasant Kunj"
+   },
+   "weight": 6
+  },
+  {
+   "kind": "road_sign",
+   "text": {
+    "latn": "Lane Merge 500 m"
+   },
+   "weight": 6
+  },
+  {
+   "kind": "road_sign",
+   "text": {
+    "latn": "Exit 1 km"
+   },
+   "weight": 6
+  },
+  {
+   "kind": "road_sign",
+   "text": {
+    "latn": "Cantonment Road"
+   },
+   "weight": 6
+  },
+  {
+   "kind": "road_sign",
+   "text": {
+    "latn": "Slip Road"
+   },
+   "weight": 6
+  },
+  {
+   "kind": "road_sign",
+   "text": {
+    "latn": "Truck Lane"
+   },
+   "weight": 6
+  },
+  {
+   "kind": "hoarding",
+   "text": {
+    "latn": "Sarus Air Fly Home"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "hoarding",
+   "text": {
+    "latn": "Safar Cabs Book Now"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "hoarding",
+   "text": {
+    "latn": "Gulmohar Grand Hotel"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "hoarding",
+   "text": {
+    "latn": "Udaan Residency"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "hoarding",
+   "text": {
+    "latn": "Tez Fitness Clubs"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "hoarding",
+   "text": {
+    "latn": "Rasoi Rooms Weekly Stay"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "hoarding",
+   "text": {
+    "latn": "Pragati Business Centre"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "hoarding",
+   "text": {
+    "latn": "Nirman Towers Sale"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "hoarding",
+   "text": {
+    "latn": "Mehmaan Inn Rooms"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "hoarding",
+   "text": {
+    "latn": "Neon Star Lodge"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "bus_stop",
+   "text": {
+    "latn": "Dhaula Kuan Bus Stop",
+    "deva": "धौला कुआं बस स्टॉप"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "bus_stop",
+   "text": {
+    "latn": "Airport Bus Stand"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "bus_stop",
+   "text": {
+    "latn": "Cantonment Stop"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "bus_stop",
+   "text": {
+    "latn": "Cluster Bus Stop"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "service_shop",
+   "text": {
+    "latn": "Tyre and Puncture Repair",
+    "deva": "टायर पंचर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "service_shop",
+   "text": {
+    "latn": "Truck Mechanic"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "service_shop",
+   "text": {
+    "latn": "Tea and Biscuit Stall",
+    "deva": "चाय बिस्कुट"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "service_shop",
+   "text": {
+    "latn": "Cold Drink and Water"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "service_shop",
+   "text": {
+    "latn": "Highway Dhaba"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "service_shop",
+   "text": {
+    "latn": "Fuel Pump 2 km"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "metro",
+   "text": {
+    "latn": "Metro Viaduct Work Zone"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "metro",
+   "text": {
+    "latn": "Metro Station Next Exit"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "metro",
+   "text": {
+    "latn": "Express Line Pillar 112"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "metro",
+   "text": {
+    "latn": "Express Line Pillar 113"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "warning",
+   "text": {
+    "latn": "Slow Down Loop Ahead"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "warning",
+   "text": {
+    "latn": "Merging Traffic"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "warning",
+   "text": {
+    "latn": "Sharp Curve"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "warning",
+   "text": {
+    "latn": "No Pedestrians"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "warning",
+   "text": {
+    "latn": "Height Limit 5 m"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "warning",
+   "text": {
+    "latn": "Camera Enforced"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "authority",
+   "text": {
+    "latn": "Traffic Police Booth"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "authority",
+   "text": {
+    "latn": "Highway Patrol"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "authority",
+   "text": {
+    "latn": "Road Works Notice"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "authority",
+   "text": {
+    "latn": "Cantonment Land Notice"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "landmark_board",
+   "text": {
+    "latn": "Gate of the Cantonment"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "landmark_board",
+   "text": {
+    "latn": "Army Public School Road"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "landmark_board",
+   "text": {
+    "latn": "Green Belt"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "landmark_board",
+   "text": {
+    "latn": "Ridge Side"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "cab_stand",
+   "text": {
+    "latn": "Pickup and Drop Point"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "cab_stand",
+   "text": {
+    "latn": "Prepaid Auto Stand"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "cab_stand",
+   "text": {
+    "latn": "Cab Waiting Bay"
+   },
+   "weight": 2
+  }
+ ]
+}
