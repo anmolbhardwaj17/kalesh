@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-28T03:25:12.656Z",
+  "updated": "2026-11-28T03:25:21.330Z",
   "phases": [
     {
       "id": "P0",
@@ -26045,12 +26045,15 @@
       "agent": "verifier",
       "priority": 2,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-11-28T02:18:18.931Z",
       "type": "audit",
-      "started": "2026-11-28T02:18:26.225Z"
+      "started": "2026-11-28T02:18:26.225Z",
+      "done": "2026-11-28T03:25:21.309Z",
+      "summary": "Checkpoint on feab4256d (verifier, Sonnet): quick could not reach its scenarios (main red on typecheck from @types/node 26.6.6 at tools/beacons/build.ts and two stale tests; fixed in P2-671's branch). Shots: studs, flyover poles, pylons, city night, Rangeela rims pass; far landmarks vanish at 2.3 to 2.6 km (P2-677, priority 1), Yamuna bank ground and wire dashes (P2-678), e-rickshaw wear (P2-679), cabin blockout (P2-680), crowd mannequin (P2-670). Critic written to harness/reports/critic/P2-674.md: parked_erick 6.0, crowd 5.75.",
+      "commit": "f0f184030"
     },
     {
       "id": "P2-675",

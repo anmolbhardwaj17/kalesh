@@ -1339,3 +1339,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-28 08:54 [P2-680] added: Imported car cabin past the blockout: dash binnacle, vents, wheel hub and spokes, roof lining (type vehicle)
 - 2026-11-28 08:55 [P2-679] tagged: lane cars, look auto
 - 2026-11-28 08:55 [P2-680] tagged: lane cars, look auto
+- 2026-11-28 08:55 [P2-674] done: Checkpoint on feab4256d (verifier, Sonnet): quick could not reach its scenarios (main red on typecheck from @types/node 26.6.6 at tools/beacons/build.ts and two stale tests; fixed in P2-671's branch). Shots: studs, flyover poles, pylons, city night, Rangeela rims pass; far landmarks vanish at 2.3 to 2.6 km (P2-677, priority 1), Yamuna bank ground and wire dashes (P2-678), e-rickshaw wear (P2-679), cabin blockout (P2-680), crowd mannequin (P2-670). Critic written to harness/reports/critic/P2-674.md: parked_erick 6.0, crowd 5.75.
