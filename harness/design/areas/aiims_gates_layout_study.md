@@ -43,3 +43,7 @@ Input for the zone sheet of SS-01 (batch B14 in `harness/design/ZONE_BATCHES.md`
 ## Checkable facts
 
 Not written yet. The zone sheet writes `aiims_gates_layout_facts.json` and adds the drawn area to `harness/data/areas/areas.geojson`. This file is named `aiims_gates_layout_study.md`, not `aiims_gates_layout.md`, on purpose: the study gate counts every `*_layout.md` as a study that needs a facts file and a drawn area. Rename it when the zone sheet adds both.
+
+## Zone sheet check (P2-608, 2026-11-28)
+
+Checked against final_network.json, SS.json and the OSM extract. Gate 1 [1] stands at [-1.628, -3.82] on the east kerb of Aurobindo Marg (16 m from the carriageway); the waiting pavement [2] is the footway on the AIIMS wall either side of it; the slip ramp R1241 runs along it. The chemists and lodges row [3] is on the west kerb service lanes f1237197575.0 and f1237197576.0. The Seva hospital lobby [4] is at [-1.3, -3.78] on the colony road f31756505.0 at the east edge, not beside the gate. The foot subway SS-L1 [5] runs 4 m down from Gate 1 under Aurobindo Marg; the AIIMS Metro gate is on the west kerb at [-1.697, -3.971]. The flyover [6] starts 20 to 70 m north of the box. Owner pick Safdarjung Hospital: its east gate (OSM node/5595955621, [-1.718, -4.026]) is inside the box on the service lane f1237197569.0; its compound (way/454523330) is west of the box. The study lives in india_gate_kartavya_path.json place ss01 (P2-608) until this area is drawn; keep this file named _layout_study.md until then.
