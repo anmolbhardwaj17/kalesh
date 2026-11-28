@@ -1403,3 +1403,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-28 12:09 [P2-692] tagged: lane map, look auto
 - 2026-11-28 12:09 [P2-691] start (attempt 1): Quick flakes: platform_fit exit-time resource leak and a 10.2 s boot after npm test
 - 2026-11-28 12:09 [P2-692] start (attempt 1): Far ring missing in the whole-map world: city_lod_140 and far_ring_cost fail
+- 2026-11-28 12:09 [P2-693] start (attempt 1): Round the imported car cabin steering wheel rim (about 12 facets in the cockpit view)
