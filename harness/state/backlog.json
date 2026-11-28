@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-28T00:24:04.751Z",
+  "updated": "2026-11-28T00:25:10.719Z",
   "phases": [
     {
       "id": "P0",
@@ -25537,12 +25537,15 @@
       "agent": "builder",
       "priority": 1,
       "kind": "bug",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-11-27T23:51:18.297Z",
       "type": "bug",
-      "started": "2026-11-28T00:12:36.073Z"
+      "started": "2026-11-28T00:12:36.073Z",
+      "done": "2026-11-28T00:25:10.702Z",
+      "summary": "Bisect named PR #388 (P2-640 road studs): its lasting RoadStuds child kept the last studs in its MultiMesh and glint until a camera frame, which headless runs never have. Dropping the last tile now empties both (road_stud_glint clear()); test_streaming counts the draw as a kept child with 0 tiles and 0 instances; a new road stud test fails before (155, 1080 left) and passes after. Checked (orchestrator, merged with main and P2-658): test_streaming, test_road_studs, test_module_size 27/27. Builder: full test:godot 544 passed, 0 failed. PR #403.",
+      "commit": "e7cbc42d8"
     },
     {
       "id": "P2-657",
