@@ -85,10 +85,24 @@ void fragment() {
 	float share = 0.29;
 	alb *= 1.0 - window_dark * wall * mix(win, share, far);
 	if (kit_night > 0.001) {
-		float lit_share = 0.15 + 0.45 * kit_night;
-		float lit = step(hash12(floor(c) * vec2(1.0, 7.31) + along * 17.0), lit_share);
-		EMISSION = window_light * window_glow * kit_night * wall * mix(win * lit, share * lit_share, far);
+		// (P2-664, owner 2026-11-28 "every window the same yellow square, like wallpaper") as window_share and
+		// night_source in surface_b.gdshaderinc: a share by the night, the block (30 m cells) and the floor (whole floors
+		// dark or most lit), each lit window its own source (cool white LED and tube, neutral, warm bulb) and level
+		float bl = hash12(floor(wpos.xz / 30.0) + 0.5);
+		float fl = hash12(vec2(floor(c.y) * 1.73, bl * 31.0) + 2.9);
+		float lit_share = (0.14 + 0.4 * kit_night) * mix(0.45, 1.45, bl) * mix(0.35, 1.55, fl);
+		float wh = hash12(floor(c) * vec2(1.0, 7.31) + along * 17.0);
+		float lit = step(wh, lit_share);
+		float k = fract(wh * 7.31 + 0.37);
+		vec3 src = k < 0.3 ? vec3(0.66, 0.78, 0.9) : (k < 0.55 ? vec3(1.0, 0.86, 0.66) : window_light);
+		src *= 0.45 + 0.55 * fract(wh * 13.7);
+		// (the mean of the mix, where a window is under a pixel)
+		vec3 mean_src = vec3(0.82, 0.74, 0.62) * 0.72;
+		EMISSION = window_glow * kit_night * wall * mix(src * win * lit, mean_src * share * lit_share, far);
 	}
+	// (P2-664) a far roof greys and dims at night like the near shells' tops: it sees only the dark sky
+	float up = step(0.7, normalize(wnrm).y);
+	alb = mix(alb, mix(alb, vec3(dot(alb, vec3(0.2126, 0.7152, 0.0722))), 0.45 * kit_night) * (1.0 - 0.5 * kit_night), up);
 	ALBEDO = alb;
 	ROUGHNESS = 0.95;
 	SPECULAR = 0.2;

@@ -49,3 +49,7 @@ Matched: the railway yard behind the street with tracks, the station buildings t
 ## Checkable facts (P2-147)
 
 The checkable facts of this study, with the owner corrections, are in `gb_road_ajmeri_gate_layout_facts.json` (format: `LAYOUT_SUMMARY.md` "Checkable facts"). The zone-fit check loads them; area and landmark tasks of its zones start only when the study, its facts, a blueprint and target frames exist (`node harness/bin/studygate.mjs status`).
+
+## Zone sheet check (P2-604, 2026-11-28)
+
+The ST-02 zone sheet is the place `st02` of `harness/data/blueprints/gb_road_ajmeri_gate.json`, its facts `st02_*` in `gb_road_ajmeri_gate_layout_facts.json`, its views in `harness/data/zone_views.json` ST-02. Checked against final_network.json: GB Road [2][3] is a one way pair of 6.6 m (w44141522 south-east bound, w744248532 north-west bound) about 7 to 9 m apart from [-0.57, 3.70] to [-0.93, 4.28]; the back lane (Fasil Road, w169826205) and the galis of the old city side run east of it. The ST-02 box is the hull of three tiles; its fourth tile -4_-16 belongs to no block and holds no view. Respect rule: the sheet, its views and its frames show the street and its hardware trade from public ground only.

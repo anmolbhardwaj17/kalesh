@@ -79,6 +79,9 @@ export function visualWheels(flat, map, wheels, raw = false) {
   const vw = map.wheels.visual;
   if (!vw) return null;
   const calRe = map.wheels.caliper ? new RegExp(map.wheels.caliper, 'i') : null;
+  // map `wheels.caliper_nodes` (P2-569): the caliper by its node (the Rangeela's FL Brake shares the tyre's material)
+  const calNodeRe = map.wheels.caliper_nodes ? new RegExp(map.wheels.caliper_nodes, 'i') : null;
+  const isCal = (p) => (calRe && calRe.test(p.mname)) || (calNodeRe && calNodeRe.test(p.label));
   // map `wheels.hub` (P2-450): a node that holds the discs and calipers of all four wheels; each drawn wheel takes its
   // triangles near its own hub (centre within the radius on the axis plane, within 0.3 m across)
   const hubRe = map.wheels.hub ? new RegExp(map.wheels.hub, 'i') : null;
@@ -90,12 +93,12 @@ export function visualWheels(flat, map, wheels, raw = false) {
     const w = wheels[key];
     const own = flat.parts.filter((p) => re.test(p.label));
     const mine = own.concat(hubRe ? flat.parts.filter((p) => hubRe.test(p.label)).map((p) => nearWheel(p, w)).filter((p) => p.idx.length) : []);
-    const wheelParts = mine.filter((p) => !(calRe && calRe.test(p.mname)));
-    const calParts = mine.filter((p) => calRe && calRe.test(p.mname));
+    const wheelParts = mine.filter((p) => !isCal(p));
+    const calParts = mine.filter((p) => isCal(p));
     // the tyre's width: the x extent of what lies over 0.9 of the radius from the axis (tread and upper sidewall)
     let x0 = Infinity;
     let x1 = -Infinity;
-    for (const p of own.filter((q) => !(calRe && calRe.test(q.mname)))) {
+    for (const p of own.filter((q) => !isCal(q))) {
       for (let i = 0; i < p.pos.length; i += 3) {
         const d = Math.hypot(p.pos[i + 1] - w.centre[1], p.pos[i + 2] - w.centre[2]);
         if (d < w.r * 0.9) continue;

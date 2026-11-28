@@ -1,0 +1,1765 @@
+{
+ "_doc": "Blueprint of the drawn area paharganj_station (format _format.json, tools/bake/areas/blueprints.ts). The bake reads `area`, `evidence`, `clear` and `blocks`; it has no blocks yet (B24-ST03-F, the first area task of the batch, widens the area over Musafir Bazaar, draws the blocks and adds the restyle, then rebakes), so the bake changes nothing. It holds the zone study places of Musafir Bazaar (st03) and Gali Imli Wali (st05) and the batch delta of B24 (b24_delta, P2-604), which the bake ignores. ST-04 (Sarai Road hotels, batch B25) gets its own place when its study runs.",
+ "area": "paharganj_station",
+ "evidence": "paharganj_station.md (current photos C1 to C15, sources 1 to 24, Station zone photos and the two cinemas) and paharganj_station_layout.md; the zone places below name their own photos",
+ "blocks": [],
+ "st03": {
+  "_doc": "The ST-03 zone study (P2-604): Musafir Bazaar, the invented name of Paharganj Main Bazar (MAP_DESIGN.md), from the gate arch at the station end on Chelmsford Road west 640 m to the box edge: one bent 6.6 m lane with no kerb, four to six storey hotel blocks wall to wall, glow boxes and tall vertical boards on every floor, the neon tangle at night (the anchor with the gate arch), one hotel lobby and one rooftop cafe (the block sheet interiors). Tiles -7_-13, -6_-13, -5_-13 (box_km [-1.75, -1, 3, 3.25]); the west tile -7_-13 is not in the pilot set and the drawn area paharganj_station covers only the station end (point test 2026-11-28: [-1.12, 3.2] inside, [-1.4, 3.14] and [-1.74, 3.09] outside), so B24-ST03-F widens the area and the west tile waits for P2-579. Imperial Cinema (owner pick) is an edge item 71 m west of the box (OSM node/974361599, disused). The bake ignores this place.",
+  "zone": "ST-03",
+  "task": "P2-604",
+  "made": "2026-11-28",
+  "study": "harness/design/areas/paharganj_station_layout.md (Plan [1][3][4], Blocks and floors, Setbacks and frontages, Signage), paharganj_station.md (C1 to C13, Station zone photos and the two cinemas, P2-585), the block sheet row ST-03, the ST-03 target frames (st03_musafir_bazaar)",
+  "corridor": {
+   "x": [
+    -1.75,
+    -1.075
+   ],
+   "y": [
+    3.07,
+    3.215
+   ],
+   "lengthM": 689,
+   "_note": "the bazaar from Chelmsford Road [-1.075, 3.212] west to the box edge at x -1.75 (final_network.json w267447262.0 to .18)"
+  },
+  "lines": {
+   "_doc": "Centre lines from final_network.json (signed and locked).",
+   "bazaar": "w267447262.0 to .18 (6.6 m, two way, car false), from [-1.075, 3.212] at Chelmsford Road west to [-1.825, 3.075]; it bends at [-1.255, 3.179], [-1.484, 3.136] and [-1.636, 3.12]",
+   "chelmsford": "w80414533.2 (6.6 m one way) along the east edge, the station side",
+   "lanes": "Basant Road w1310427872.0 (6 m) from the bazaar mouth south-west; Gali Imli Wali w38235329.5 and w120287373.0 north into ST-05; Gali Chandi Wali and the numbered galis"
+  },
+  "section": {
+   "_doc": "Every walkable street of ST-03 in its zone tiles (final_network.json, level 0, open or drive; backdrop pieces left out). Same columns as st02.",
+   "lanes": [
+    {
+     "lane": "musafir_bazaar",
+     "pieces": [
+      "w267447262.0",
+      "w267447262.1",
+      "w267447262.10",
+      "w267447262.11",
+      "w267447262.12",
+      "w267447262.13",
+      "w267447262.14",
+      "w267447262.15",
+      "w267447262.16",
+      "w267447262.17",
+      "w267447262.18",
+      "w267447262.2",
+      "w267447262.3",
+      "w267447262.4",
+      "w267447262.5",
+      "w267447262.6",
+      "w267447262.7",
+      "w267447262.8",
+      "w267447262.9"
+     ],
+     "name": "Musafir Bazaar (the stand-in of Paharganj Main Bazar, w267447262.0 to .18), one bent lane of 6.6 m with no kerb from Chelmsford Road at the station end west to the box edge, autos, e-rickshaws and scooters, no cars",
+     "width_m": 6.6,
+     "access": {
+      "car": false,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 689,
+     "status": "open",
+     "oneway": false,
+     "photos_m": {
+      "carriageway": [
+       6,
+       8
+      ],
+      "kerb": [
+       0,
+       0
+      ],
+      "shop_platform": [
+       0.5,
+       1.2
+      ]
+     },
+     "tile": [
+      "-5_-13",
+      "-6_-13",
+      "-7_-13"
+     ],
+     "photo": "st03_dusk_p1 (2019-03-15), st03_night_p1 (2017-10-18), st03_night_p2 (2024-10-28); st03_day_p2 (2009) is older",
+     "rows": [
+      {
+       "part": "north row",
+       "photos": "four to six storey hotel blocks, glow boxes and tall vertical boards on every floor, shops below, a rooftop cafe canopy (paharganj_station.md C1, C7 to C12)"
+      },
+      {
+       "part": "south row",
+       "photos": "the same, travel agents and money changers, the hotel lobby at OSM node/4711593889"
+      }
+     ]
+    },
+    {
+     "lane": "gali_imli_wali",
+     "pieces": [
+      "w120287373.0",
+      "w360250365.1",
+      "w38235329.5"
+     ],
+     "name": "the south end of Gali Imli Wali (w38235329.5, w120287373.0, w360250365.1): the link from the bazaar north into ST-05",
+     "width_m": [
+      3.5,
+      6
+     ],
+     "access": {
+      "car": false,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 241,
+     "status": "open",
+     "oneway": false,
+     "photos_m": {
+      "carriageway": [
+       3.5,
+       6
+      ]
+     },
+     "tile": [
+      "-6_-13"
+     ],
+     "photo": "st05_day_p3 (2014-02-24, a lodge lane)",
+     "rows": [
+      {
+       "part": "both edges",
+       "photos": "lodge signs, porters, scooters"
+      }
+     ]
+    },
+    {
+     "lane": "roads",
+     "pieces": [
+      "w1386913756.0",
+      "w1493678696.0",
+      "w1493678696.1",
+      "w1493678696.2",
+      "w319329101.0",
+      "w319329101.1",
+      "w319329101.1/1",
+      "w319329101.2",
+      "w570812822.0",
+      "w714986188.0",
+      "w714986189.10",
+      "w714986189.11",
+      "w758626077.0",
+      "w80414533.2",
+      "w80414537.0",
+      "w80414546.3"
+     ],
+     "name": "Chelmsford Road at the station end (6.6 m one way) and the station forecourt roads, Ramdwara Road (6.6 m) at the south-west corner",
+     "width_m": [
+      3.5,
+      6.6
+     ],
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 724,
+     "status": "open",
+     "oneway": false,
+     "photos_m": {
+      "carriageway": [
+       6.6,
+       10
+      ],
+      "footway": [
+       1.5,
+       2.5
+      ]
+     },
+     "tile": [
+      "-5_-13",
+      "-7_-13"
+     ],
+     "photo": "wanted (online search): a dated photo of the bazaar mouth on Chelmsford Road",
+     "rows": [
+      {
+       "part": "east edge",
+       "photos": "the station side: autos and e-rickshaws queue, the gate arch over the bazaar mouth (block sheet anchor)"
+      }
+     ]
+    },
+    {
+     "lane": "lanes",
+     "pieces": [
+      "w1076749545.0",
+      "w1076749554.0",
+      "w1183845624.0",
+      "w123401415.0",
+      "w123401417.0",
+      "w123401417.1",
+      "w123406178.0",
+      "w123406178.1",
+      "w123406184.0",
+      "w123406184.1",
+      "w1305889560.0",
+      "w1310427872.0",
+      "w1478588138.2",
+      "w360250362.0",
+      "w360250362.1",
+      "w38235041.0",
+      "w38235260.0",
+      "w38235260.1",
+      "w38235260.2",
+      "w38235302.0",
+      "w38235329.3",
+      "w38235329.4",
+      "w38235329.6",
+      "w38235329.7",
+      "w38235349.0",
+      "w38235349.1",
+      "w993538739.0",
+      "w993538740.0"
+     ],
+     "name": "the 3 to 6 m lanes south of the bazaar (Basant Road w1310427872, the Nalwa Street and Ram Nagar lanes), no cars",
+     "width_m": [
+      3,
+      6
+     ],
+     "access": {
+      "car": false,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 1471,
+     "status": "open",
+     "oneway": false,
+     "photos_m": {
+      "carriageway": [
+       3,
+       6
+      ]
+     },
+     "tile": [
+      "-5_-13",
+      "-6_-13",
+      "-7_-13"
+     ],
+     "photo": "st05_day_p3 (2014-02-24) stands in",
+     "rows": [
+      {
+       "part": "both edges",
+       "photos": "lodges and guest houses, small shops at the corners, scooters"
+      }
+     ]
+    },
+    {
+     "lane": "galis",
+     "pieces": [
+      "w1076749544.1",
+      "w1076749546.1",
+      "w1076749552.0",
+      "w1076827648.0",
+      "w1183848312.0",
+      "w1183848780.0",
+      "w1187193756.0",
+      "w120287339.0",
+      "w120287339.1",
+      "w120287342.0",
+      "w120287343.0",
+      "w120287343.1",
+      "w120287346.0",
+      "w120287346.1",
+      "w120287354.1",
+      "w120287354.2",
+      "w120287354.3",
+      "w120287354.4",
+      "w120287359.1",
+      "w120287363.0",
+      "w120287370.0",
+      "w120287374.0",
+      "w120287377.0",
+      "w120287378.0",
+      "w120287378.1",
+      "w123401419.0",
+      "w123402056.0",
+      "w123406189.0",
+      "w123406196.0",
+      "w123406196.1",
+      "w169079848.1",
+      "w300626290.0",
+      "w360250362.2",
+      "w360250362.3",
+      "w360250365.0",
+      "w38235351.1",
+      "w38235351.2",
+      "w570812822.1",
+      "w778256872.0",
+      "w778256872.1",
+      "w80414537.1",
+      "w80414545.1",
+      "w80414545.2",
+      "w83675250.0",
+      "w83675250.1",
+      "w83675250.2"
+     ],
+     "name": "the galis between the bazaar and the lanes (1.8 to 4 m: Gali Chandi Wali and the numbered galis)",
+     "width_m": [
+      1.8,
+      4
+     ],
+     "access": {
+      "car": false,
+      "auto": false,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 2149,
+     "status": "open",
+     "oneway": false,
+     "photos_m": {
+      "carriageway": [
+       1.8,
+       4
+      ]
+     },
+     "tile": [
+      "-5_-13",
+      "-6_-13",
+      "-7_-13"
+     ],
+     "photo": "st05_day_p1 (2007-10-04), st05_day_p2 (2012-01-14) stand in",
+     "rows": [
+      {
+       "part": "both edges",
+       "photos": "arches, bare bulbs, sacks and cables (st05_day_p2)"
+      }
+     ]
+    }
+   ]
+  },
+  "plots": [
+   {
+    "id": "G1",
+    "side": "both",
+    "x": [
+     -1.105,
+     -1.075
+    ],
+    "y": [
+     3.195,
+     3.22
+    ],
+    "what": "the gate arch over the bazaar mouth at the station end: two square piers and a beam about 8 m clear with the bazaar's name lit at night, hotel boards crowding round it",
+    "buildings": "bazaar_gate_arch (B24 delta) between the corner blocks",
+    "frontage": "the mouth on Chelmsford Road, autos and e-rickshaws waiting",
+    "trades": [
+     "travel",
+     "phones"
+    ],
+    "evidence": "block sheet anchor (the bazaar's gate arch; no dated photo: wanted, online search); st03_night_p1 (2017-10-18, the station end at night)"
+   },
+   {
+    "id": "N1",
+    "side": "north",
+    "x": [
+     -1.5,
+     -1.105
+    ],
+    "y": [
+     3.155,
+     3.215
+    ],
+    "what": "the north row: four to six storey hotel blocks, glow boxes and vertical boards up every facade, cloth, bags and handicraft shops below; the one rooftop cafe on the fifth floor at about [-1.36, 3.168] (canopy, string lights, roof access by the hotel stair)",
+    "buildings": "hotel blocks, 4 to 6 floors, 4 to 8 m plots, rooftop_bar_canopy (shared) on one roof",
+    "frontage": "shop platforms 0.5 to 1.2 m, goods hung out, scooters against the fronts",
+    "trades": [
+     "hotel_reception",
+     "cloth",
+     "bags",
+     "handicrafts",
+     "cafe"
+    ],
+    "evidence": "paharganj_station.md C7 to C12 (2024-10-28), st03_night_p1; the real rooftop cafes stand further west (Kitchen Cafe Roof Top, OSM node/4336565091, [-1.619, 3.114] in tile -7_-13)"
+   },
+   {
+    "id": "S1",
+    "side": "south",
+    "x": [
+     -1.5,
+     -1.105
+    ],
+    "y": [
+     3.13,
+     3.2
+    ],
+    "what": "the south row: hotels and guest houses, travel agents, money changers, chemists, a tailor; the one hotel lobby at OSM node/4711593889 ([-1.258, 3.16])",
+    "buildings": "hotel blocks, 4 to 6 floors",
+    "frontage": "shop platforms, a lit lobby door, travel agency flex",
+    "trades": [
+     "hotel_reception",
+     "travel",
+     "money_change",
+     "chemist",
+     "tailor"
+    ],
+    "evidence": "OSM hotel and guest house nodes on Main Bazaar; layout study Blocks and floors"
+   },
+   {
+    "id": "H1",
+    "side": "south",
+    "x": [
+     -1.264,
+     -1.252
+    ],
+    "y": [
+     3.152,
+     3.172
+    ],
+    "what": "the one hotel lobby (block sheet interior): a narrow lobby behind a glass door, a reception counter with keys and a clock row, a stair up; the fixer's hotel contacts",
+    "buildings": "the ground floor of a five storey hotel",
+    "frontage": "a lit door under a vertical board",
+    "trades": [
+     "hotel_reception"
+    ],
+    "evidence": "OSM node/4711593889 (a hotel on Main Bazaar); block sheet ST-03 interiors"
+   },
+   {
+    "id": "W1",
+    "side": "both",
+    "x": [
+     -1.75,
+     -1.5
+    ],
+    "y": [
+     3.07,
+     3.15
+    ],
+    "what": "the west stretch in tile -7_-13 (outside the pilot set): the same rows, guest houses and cafes, toward Imperial Cinema past the box",
+    "buildings": "hotel blocks, 4 to 6 floors",
+    "frontage": "as N1 and S1",
+    "trades": [
+     "hotel_reception",
+     "cafe",
+     "cloth"
+    ],
+    "evidence": "OSM nodes Hare Krishna Guest House [-1.69, 3.111], Sushant Travels [-1.767, 3.078]; built by B24-ST03-E after P2-579"
+   },
+   {
+    "id": "L1",
+    "side": "south",
+    "x": [
+     -1.25,
+     -1.09
+    ],
+    "y": [
+     3.04,
+     3.2
+    ],
+    "what": "the lanes south of the bazaar: lodges, small shops at corners, scooters",
+    "buildings": "houses and lodges, 3 to 5 floors",
+    "frontage": "doors on the lane",
+    "trades": [
+     "tea_stall",
+     "laundry"
+    ],
+    "evidence": "layout study Blocks and floors (residential lanes); confidence medium"
+   }
+  ],
+  "anchors": {
+   "_doc": "The block sheet anchor of ST-03: the neon tangle and the bazaar's gate arch. The arch is invented at the real mouth (no dated photo of an arch here); the tangle is the lit vertical boards and LED strings of the first 250 m from the station end.",
+   "gate_arch": {
+    "plot": "G1",
+    "at": [
+     -1.09,
+     3.209
+    ],
+    "world": [
+     -468.4,
+     -2741.8
+    ],
+    "note": "the arch spans the 6.6 m bazaar 15 m in from Chelmsford Road, about 8 m clear, the name in Hindi and English, lit at night"
+   },
+   "neon_tangle": {
+    "plot": "N1",
+    "at": [
+     -1.31,
+     3.17
+    ],
+    "world": [
+     -688.4,
+     -2702.8
+    ],
+    "note": "the middle of the tangle: vertical hotel boards on both rows to the fifth floor, LED strings, cables across at 5 to 8 m"
+   }
+  },
+  "sightlines": [
+   {
+    "id": "arch_from_station",
+    "what": "the arch and the tangle beyond from st03_gate_arch",
+    "band": "Chelmsford Road footway at the mouth, looking west",
+    "rule": "no bus or truck parked across the mouth; nothing hung across the bazaar lower than the arch beam within 30 m behind it"
+   }
+  ],
+  "wires": {
+   "what": "a dense tangle across the bazaar at every storey, transformers on poles, bundles over the lane (paharganj_station.md Poles and wires)",
+   "rule": "nothing across the lane under 4.5 m (e-rickshaws and loaded carts)"
+  },
+  "parking": {
+   "what": "no car parking on the bazaar (fact no_car_parking); scooters against the fronts, e-rickshaws and cycle rickshaws waiting at the station end",
+   "evidence": "st03_dusk_p1 (2019-03-15), st03_day_p2"
+  },
+  "signage": {
+   "scripts": "English first with Hindi; a few Hebrew boards (paharganj_station.md Buildings)",
+   "mix": "the layout study mix: 40 percent glow boxes, 25 percent vertical boards, 20 percent flex, 15 percent painted; LED outlines and neon at night; names invented, no brand"
+  },
+  "trades": {
+   "_doc": "The shop trades of ST-03, each with its room net card. The kit is hotel (interior_rooms.gd TRADES.hotel). New trades are named tex_room_paharganj_station_<trade>_net and _night (registered by the B24 props round).",
+   "kit": "hotel",
+   "rows": [
+    {
+     "trade": "hotel_reception",
+     "card": "tex_room_hotel_net",
+     "what": "hotel and guest house receptions",
+     "plots": [
+      "N1",
+      "S1",
+      "H1",
+      "W1"
+     ]
+    },
+    {
+     "trade": "travel",
+     "card": "tex_room_paharganj_station_travel_net",
+     "night": "tex_room_paharganj_station_travel_night",
+     "new": true,
+     "what": "a travel agent: a desk, two chairs, maps and train and bus posters on the walls, a computer; NEW",
+     "plots": [
+      "G1",
+      "S1"
+     ]
+    },
+    {
+     "trade": "money_change",
+     "card": "tex_room_paharganj_station_money_change_net",
+     "night": "tex_room_paharganj_station_money_change_night",
+     "new": true,
+     "what": "a money changer: a glass counter, a rate board of currencies, a safe; NEW",
+     "plots": [
+      "S1"
+     ]
+    },
+    {
+     "trade": "cloth",
+     "card": "tex_room_cloth_net",
+     "what": "clothes for backpackers hung to the ceiling",
+     "plots": [
+      "N1",
+      "W1"
+     ]
+    },
+    {
+     "trade": "bags",
+     "card": "tex_room_gb_road_ajmeri_gate_bags_net",
+     "what": "bags and backpacks (the ST-01 card)",
+     "plots": [
+      "N1"
+     ]
+    },
+    {
+     "trade": "handicrafts",
+     "card": "tex_room_janpath_handicrafts_net",
+     "what": "handicrafts and incense (the B5 card)",
+     "plots": [
+      "N1"
+     ]
+    },
+    {
+     "trade": "cafe",
+     "card": "tex_room_cp_inner_circle_cafe_net",
+     "what": "a cafe (the B4 card)",
+     "plots": [
+      "N1",
+      "W1"
+     ]
+    },
+    {
+     "trade": "chemist",
+     "card": "tex_room_chemist_net",
+     "what": "a chemist",
+     "plots": [
+      "S1"
+     ]
+    },
+    {
+     "trade": "tailor",
+     "card": "tex_room_tailor_net",
+     "what": "a tailor",
+     "plots": [
+      "S1"
+     ]
+    },
+    {
+     "trade": "phones",
+     "card": "tex_room_phones_net",
+     "what": "phone recharge and SIM cards",
+     "plots": [
+      "G1"
+     ]
+    },
+    {
+     "trade": "tea_stall",
+     "card": "tex_room_tea_stall_net",
+     "what": "a tea counter",
+     "plots": [
+      "L1"
+     ]
+    },
+    {
+     "trade": "laundry",
+     "card": "tex_room_paharganj_station_laundry_net",
+     "night": "tex_room_paharganj_station_laundry_night",
+     "new": true,
+     "what": "a laundry and ironing shop: a pressing table with a coal iron, folded piles, clothes on hangers; NEW",
+     "plots": [
+      "L1"
+     ]
+    }
+   ]
+  },
+  "delta": {
+   "batch": "b24_delta",
+   "props": [
+    "bazaar_gate_arch",
+    "led_string_facade",
+    "animal_cow"
+   ],
+   "shared": [
+    "rooftop_bar_canopy",
+    "bunting_festoon",
+    "luggage_pile"
+   ],
+   "library": [
+    "kit_vboard",
+    "kit_glow",
+    "kit_vsign",
+    "kit_upboards",
+    "parked_scooter",
+    "parked_erick",
+    "parked_cycle_rick",
+    "lamp_wall_bracket",
+    "kit_ac"
+   ],
+   "polish": [
+    "hebrew_board",
+    "dish_antenna_cluster"
+   ]
+  },
+  "per100m": {
+   "_doc": "Prop counts per 100 m of the bazaar (ring st03_bazaar, both rows) and of the lanes and galis (ring st03_lanes), and once at the places.",
+   "props": {
+    "bazaar": {
+     "_doc": "per 100 m of Musafir Bazaar",
+     "kit_vboard": [
+      8,
+      16
+     ],
+     "_kit_vboard": "vertical hotel boards up the facades (fact vertical_boards; st03_night_p1)",
+     "kit_glow": [
+      10,
+      20
+     ],
+     "led_string_facade": [
+      2,
+      6
+     ],
+     "kit_cables": [
+      6,
+      12
+     ],
+     "parked_scooter": [
+      6,
+      14
+     ],
+     "parked_erick": [
+      1,
+      4
+     ],
+     "parked_cycle_rick": [
+      0,
+      2
+     ],
+     "stall_tarp": [
+      1,
+      4
+     ],
+     "handcart": [
+      1,
+      3
+     ],
+     "animal_cow": [
+      0,
+      1
+     ],
+     "kit_ac": [
+      4,
+      10
+     ],
+     "lamp_wall_bracket": [
+      1,
+      3
+     ]
+    },
+    "lane": {
+     "_doc": "per 100 m of the lanes and galis",
+     "parked_scooter": [
+      4,
+      10
+     ],
+     "kit_cables": [
+      4,
+      8
+     ],
+     "kit_vsign": [
+      1,
+      4
+     ],
+     "lamp_wall_bracket": [
+      1,
+      3
+     ]
+    },
+    "once": {
+     "st03_gate_arch": {
+      "bazaar_gate_arch": [
+       1,
+       1
+      ],
+      "parked_erick": [
+       2,
+       6
+      ],
+      "luggage_pile": [
+       0,
+       2
+      ]
+     },
+     "st03_hotel_front": {
+      "kit_vboard": [
+       1,
+       2
+      ],
+      "kit_glow": [
+       1,
+       3
+      ],
+      "parked_scooter": [
+       1,
+       4
+      ]
+     }
+    }
+   },
+   "life": {
+    "_doc": "life evidence for zone_views.json ST-03 rows",
+    "day": "st03_day_p2 (2009, older) and paharganj_station.md C3, C4 (2020): shoppers, backpackers, porters, e-rickshaws",
+    "dusk": "st03_dusk_p1 (2019-03-15): the bazaar filling, e-rickshaws in a line, boards coming on",
+    "night": "st03_night_p1 (2017-10-18), st03_night_p2 (2024-10-28): the densest hour, lit fronts and a crowd until late",
+    "vehicles": "e-rickshaws, cycle rickshaws, scooters; no cars (car false)"
+   }
+  },
+  "views": {
+   "_doc": "harness/data/zone_views.json ST-03",
+   "names": [
+    "st03_top",
+    "st03_gate_arch",
+    "st03_neon_tangle",
+    "st03_hotel_front",
+    "st03_rooftop_look",
+    "st03_erick_west",
+    "st03_south_lane",
+    "st03_west_end"
+   ]
+  },
+  "landmarks": {
+   "_doc": "Owner landmark pick and edge items of ST-03.",
+   "imperial_cinema": {
+    "status": "edge item, outside our streets for now",
+    "at": [
+     -1.821,
+     3.132
+    ],
+    "world": [
+     -1199.4,
+     -2664.8
+    ],
+    "source": "OSM node/974361599 (\"Imperial\", disused:amenity=cinema); P2-585 estimate 28.6408, 77.2108 (tile -8_-13) agrees within 80 m; the Commons geotag (the Ajmeri Gate side) is wrong",
+    "note": "71 m west of the box in tile -8_-13, not in the pilot set: red brick corner block, scalloped parapet, the tall IMPERIAL name fin (st03_day_p1, 2010). Built by B24-ST03-E once P2-579 brings the tile in; seen down the bazaar from st03_west_end"
+   },
+   "rk_ashram_marg_station": {
+    "status": "edge item, outside our streets",
+    "at": [
+     -2.05,
+     2.93
+    ],
+    "world": [
+     -1428.4,
+     -2462.8
+    ],
+    "source": "OSM gates node/3171969268, /3171969269, /3171969271, /12833065117 (Blue Line)",
+    "note": "about 300 m west of the box: the station task of the Blue Line, not B24"
+   }
+  },
+  "uses": {
+   "missions": [
+    "M41",
+    "M50",
+    "M51"
+   ],
+   "life": "fixer jobs: hotel contacts (block sheet); M50 starts here (Bittu finds Danny), M51 fight through the Paharganj lanes"
+  }
+ },
+ "st05": {
+  "_doc": "The ST-05 zone study (P2-604): Gali Imli Wali, the back lanes between the bazaar, the hotels and the station. The named lane winds north from the bazaar link to its bend at [-1.243, 3.319], where the tamarind tree stands (the anchor), east past Danny's door (his room upstairs is the fixer hub), then north on a 1.8 m cut to the station flyover end. The station flyover (w80414550 and w34940853, level 1) crosses the north edge of the box. Tiles -6_-14, -5_-14 (box_km [-1.5, -1, 3.25, 3.5]), both in the pilot set and inside the drawn area paharganj_station. Sheila Cinema (owner pick) stands 33 m north of the box in ST-04 (batch B25). The bake ignores this place.",
+  "zone": "ST-05",
+  "task": "P2-604",
+  "made": "2026-11-28",
+  "study": "harness/design/areas/paharganj_station_layout.md (Plan [14] the residential lanes, Blocks and floors), paharganj_station.md (Station zone photos and the two cinemas), the block sheet row ST-05, the ST-05 target frames (st05_gali_imli_wali)",
+  "corridor": {
+   "x": [
+    -1.5,
+    -1
+   ],
+   "y": [
+    3.25,
+    3.5
+   ],
+   "lengthM": 288,
+   "_note": "Gali Imli Wali in the zone tiles; the lanes and galis add the rest (section)"
+  },
+  "lines": {
+   "_doc": "Centre lines from final_network.json (signed and locked).",
+   "gali_imli_wali": "w360250365.1 to .3 (3.5 m) from [-1.262, 3.223] north to the bend [-1.243, 3.319]; w38235325.11 (4.6 m) east to [-1.198, 3.318]; w120287375.1 and .0 (3.5 then 1.8 m) north to [-1.189, 3.357]; w120287338.0 (1.8 m) north to [-1.147, 3.457]",
+   "tilak_gali": "w38235325.5 to .14 (1.8 to 6 m) west to east across the box through the bend",
+   "flyover": "w80414550.0 and w34940853.0 (level 1, 6.6 m one way each) along y 3.46 to 3.50; its west landing at DBG Road [-1.38, 3.49]"
+  },
+  "section": {
+   "_doc": "Every walkable street of ST-05 in its zone tiles (final_network.json, level 0, open or drive; the level 1 flyover and backdrop pieces left out). Same columns as st02.",
+   "lanes": [
+    {
+     "lane": "gali_imli_wali",
+     "pieces": [
+      "w120287338.0",
+      "w120287375.0",
+      "w120287375.1",
+      "w360250365.1",
+      "w360250365.2",
+      "w360250365.3",
+      "w38235325.11"
+     ],
+     "name": "Gali Imli Wali, the winding named lane: north from the bazaar link (w360250365, 3.5 m) to the bend at [-1.243, 3.319], east on w38235325.11 (4.6 m), north on w120287375 and the 1.8 m cut w120287338 to the station flyover end",
+     "width_m": [
+      1.8,
+      4.6
+     ],
+     "access": {
+      "car": false,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 288,
+     "status": "open",
+     "oneway": false,
+     "photos_m": {
+      "carriageway": [
+       1.8,
+       4.6
+      ],
+      "clear_way": [
+       1.2,
+       3
+      ]
+     },
+     "tile": [
+      "-5_-14",
+      "-6_-14"
+     ],
+     "photo": "st05_day_p3 (2014-02-24), st05_dusk_p1 (2015-11-07)",
+     "rows": [
+      {
+       "part": "both edges",
+       "photos": "three and four storey plastered houses and lodges, a green door, stairs, lodge signs, a bare bulb at the bend (st05_day_p2, st05_day_p3)"
+      }
+     ]
+    },
+    {
+     "lane": "roads",
+     "pieces": [
+      "w1102507027.3",
+      "w1493678695.0",
+      "w1493678696.2",
+      "w1493678696.3",
+      "w1493678696.4",
+      "w37194987.0",
+      "w442470201.0",
+      "w442470201.1",
+      "w442470201.2",
+      "w714986189.10",
+      "w714986189.6",
+      "w714986189.7",
+      "w714986189.8",
+      "w714986189.9",
+      "w77885906.0",
+      "w80414543.0",
+      "w80414543.1",
+      "w80414543.2"
+     ],
+     "name": "the roads on the north and east edges: Chelmsford Road (6.6 m one way pair), DBG Road (9.9 m) and the 4.5 m slip roads under the station flyover",
+     "width_m": [
+      4.5,
+      9.9
+     ],
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 1071,
+     "status": "open",
+     "oneway": true,
+     "photos_m": {
+      "carriageway": [
+       4.5,
+       10
+      ],
+      "footway": [
+       1,
+       2.5
+      ]
+     },
+     "tile": [
+      "-5_-14",
+      "-6_-14"
+     ],
+     "photo": "st04_day_p2 (2014-09-16, Arakashan Road) stands in for the road edge",
+     "rows": [
+      {
+       "part": "edges",
+       "photos": "the backs of the hotel blocks, autos, the flyover piers"
+      }
+     ]
+    },
+    {
+     "lane": "lanes",
+     "pieces": [
+      "w169079848.0",
+      "w38235325.10",
+      "w38235325.13",
+      "w38235325.14",
+      "w38235325.6",
+      "w38235329.2",
+      "w38235329.3",
+      "w38235329.7"
+     ],
+     "name": "the other lanes of the block (the 3 to 6 m stretches of Tilak Gali w38235325 and its links; its 1.8 m stretches are galis), no cars",
+     "width_m": [
+      3,
+      6
+     ],
+     "access": {
+      "car": false,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 236,
+     "status": "open",
+     "oneway": false,
+     "photos_m": {
+      "carriageway": [
+       3,
+       6
+      ]
+     },
+     "tile": [
+      "-5_-14",
+      "-6_-14"
+     ],
+     "photo": "st05_day_p1 (2007-10-04) stands in",
+     "rows": [
+      {
+       "part": "both edges",
+       "photos": "house walls, stair doors, scooters, cables"
+      }
+     ]
+    },
+    {
+     "lane": "galis",
+     "pieces": [
+      "w1076749546.0",
+      "w1076749546.1",
+      "w1127530262.0",
+      "w120287341.0",
+      "w120287341.1",
+      "w120287355.0",
+      "w120287363.0",
+      "w120287367.1",
+      "w120287369.0",
+      "w120287369.1",
+      "w120287369.2",
+      "w120287371.0",
+      "w120287371.1",
+      "w120287372.0",
+      "w123406179.0",
+      "w123406179.1",
+      "w169079848.1",
+      "w360250360.0",
+      "w360250364.0",
+      "w38235325.12",
+      "w38235325.7",
+      "w38235325.8",
+      "w38235325.9",
+      "w570812817.1",
+      "w570812817.2",
+      "w570812817.3",
+      "w570812817.4",
+      "w570812817.5",
+      "w570812822.1",
+      "w691419258.0",
+      "w696638733.0",
+      "w704509833.0",
+      "w704509834.0",
+      "w704509834.1",
+      "w704509834.2",
+      "w745649889.0",
+      "w745649890.0",
+      "w745649890.1",
+      "w745649890.2",
+      "w745649890.3",
+      "w745649890.4",
+      "w745649891.0",
+      "w745649892.0",
+      "w745649892.1",
+      "w80414537.1",
+      "w80414540.0",
+      "w80414540.1",
+      "w80414546.0",
+      "w80414546.1",
+      "w80414546.2"
+     ],
+     "name": "the galis and the station side service galis (1.8 to 3.5 m)",
+     "width_m": [
+      1.8,
+      3.5
+     ],
+     "access": {
+      "car": false,
+      "auto": false,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 2548,
+     "status": "open",
+     "oneway": false,
+     "photos_m": {
+      "carriageway": [
+       1.8,
+       3.5
+      ]
+     },
+     "tile": [
+      "-5_-14",
+      "-6_-14"
+     ],
+     "photo": "st05_day_p2 (2012-01-14, pointed brick arches over a lane) stands in",
+     "rows": [
+      {
+       "part": "both edges",
+       "photos": "arches, bulbs, sacks, cables"
+      }
+     ]
+    }
+   ]
+  },
+  "plots": [
+   {
+    "id": "T1",
+    "side": "north",
+    "x": [
+     -1.252,
+     -1.236
+    ],
+    "y": [
+     3.32,
+     3.332
+    ],
+    "what": "the anchor: the tamarind tree at the bend, a broad old tree about 12 m high with a dense feathery crown over the lane, its trunk in a plastered platform (chabutra) with a small shrine niche, a wall lamp on the house behind",
+    "buildings": "veg_tree_tamarind (B24 delta) on a platform 3 by 3 m, 0.5 m high",
+    "frontage": "the platform at the lane edge, scooters parked round it",
+    "trades": [],
+    "evidence": "block sheet anchor (no photo of the tree: wanted, online search: a dated photo of a tamarind tree in an Old Delhi lane); the nearest mapped tree is OSM node/4401477376 at [-1.298, 3.329], 55 m west on Tilak Gali"
+   },
+   {
+    "id": "D1",
+    "side": "south",
+    "x": [
+     -1.234,
+     -1.214
+    ],
+    "y": [
+     3.298,
+     3.31
+    ],
+    "what": "Danny's house: a three storey plastered house with a green door on the lane, a steep stair, his room on the second floor with a window to the tree (the fixer hub)",
+    "buildings": "a house, 3 floors, 5 m plot",
+    "frontage": "a door and a step on the lane, a scooter",
+    "trades": [],
+    "evidence": "block sheet ST-05 interiors (Danny's room, hub); st05_day_p3 (2014-02-24, a lodge lane) for the build"
+   },
+   {
+    "id": "R1",
+    "side": "both",
+    "x": [
+     -1.5,
+     -1.25
+    ],
+    "y": [
+     3.25,
+     3.42
+    ],
+    "what": "the house lanes west of the bend: three and four storey plastered houses and lodges, pointed brick arches over the galis, bare bulbs",
+    "buildings": "houses and lodges, 3 to 4 floors",
+    "frontage": "doors and steps, a kirana at a corner",
+    "trades": [
+     "kirana",
+     "tailor"
+    ],
+    "evidence": "st05_day_p1 (2007-10-04), st05_day_p2 (2012-01-14)"
+   },
+   {
+    "id": "R2",
+    "side": "both",
+    "x": [
+     -1.25,
+     -1.1
+    ],
+    "y": [
+     3.3,
+     3.46
+    ],
+    "what": "the lanes north of the bend to the flyover: lodges with signs, a dhaba, a laundry",
+    "buildings": "lodges, 4 floors",
+    "frontage": "lodge doors with signs",
+    "trades": [
+     "hotel_reception",
+     "dhaba",
+     "laundry",
+     "tea_stall"
+    ],
+    "evidence": "st05_day_p3 (2014-02-24, lodge signs and a porter), st05_dusk_p1 (2015-11-07)"
+   },
+   {
+    "id": "S1",
+    "side": "east",
+    "x": [
+     -1.1,
+     -1
+    ],
+    "y": [
+     3.25,
+     3.46
+    ],
+    "what": "the station side: service galis behind the hotel blocks of Chelmsford Road, the flyover piers at the north edge",
+    "buildings": "backs of hotel blocks, 4 to 5 floors",
+    "frontage": "service doors, water tanks, cables",
+    "trades": [],
+    "evidence": "layout study Plan [7]; confidence medium"
+   }
+  ],
+  "anchors": {
+   "_doc": "The block sheet anchor of ST-05: the tamarind tree at the lane bend, seen from below (st05_tamarind_bend) and close (st05_tamarind_close).",
+   "tamarind_tree": {
+    "plot": "T1",
+    "at": [
+     -1.244,
+     3.326
+    ],
+    "world": [
+     -622.4,
+     -2858.8
+    ],
+    "note": "7 m north of the bend junction [-1.243, 3.319] of w360250365.3 and w38235325.11, the outside corner of the turn; the crown spreads over the lane at 5 to 12 m"
+   },
+   "danny_door": {
+    "plot": "D1",
+    "at": [
+     -1.224,
+     3.309
+    ],
+    "world": [
+     -602.4,
+     -2841.8
+    ],
+    "note": "Danny's green door on the south side of w38235325.11, 20 m east of the tree"
+   }
+  },
+  "sightlines": [
+   {
+    "id": "tree_from_lane",
+    "what": "the tamarind crown from st05_tamarind_bend and st05_west_gali",
+    "band": "the lane south of the bend (w360250365.3) and Tilak Gali west of it",
+    "rule": "no cable bundle lower than 6 m across the crown and no tall board on the house fronts at the bend"
+   }
+  ],
+  "wires": {
+   "what": "bundles across every gali at 4 to 6 m, a bulb at each turn",
+   "rule": "clear the tree crown"
+  },
+  "parking": {
+   "what": "scooters along the lanes and round the tree platform; no cars (every piece car false)",
+   "evidence": "st05_day_p1, st05_day_p3"
+  },
+  "signage": {
+   "scripts": "English and Hindi",
+   "mix": "lodge signs (painted and small glow boxes), notices, wall writing; few shop boards; names invented"
+  },
+  "trades": {
+   "_doc": "The shop trades of ST-05, each with its room net card (hotel kit; the new laundry card is the ST-03 one).",
+   "kit": "hotel",
+   "rows": [
+    {
+     "trade": "kirana",
+     "card": "tex_room_laxmi_nagar_back_lanes_kirana_net",
+     "what": "a corner grocer (the B12 card)",
+     "plots": [
+      "R1"
+     ]
+    },
+    {
+     "trade": "tailor",
+     "card": "tex_room_tailor_net",
+     "what": "a tailor",
+     "plots": [
+      "R1"
+     ]
+    },
+    {
+     "trade": "hotel_reception",
+     "card": "tex_room_hotel_net",
+     "what": "lodge receptions",
+     "plots": [
+      "R2"
+     ]
+    },
+    {
+     "trade": "dhaba",
+     "card": "tex_room_gb_road_ajmeri_gate_dhaba_net",
+     "what": "an eating house (the ST-01 card)",
+     "plots": [
+      "R2"
+     ]
+    },
+    {
+     "trade": "laundry",
+     "card": "tex_room_paharganj_station_laundry_net",
+     "night": "tex_room_paharganj_station_laundry_night",
+     "new": true,
+     "what": "a laundry and ironing shop (the B24 card)",
+     "plots": [
+      "R2"
+     ]
+    },
+    {
+     "trade": "tea_stall",
+     "card": "tex_room_tea_stall_net",
+     "what": "a tea counter",
+     "plots": [
+      "R2"
+     ]
+    }
+   ]
+  },
+  "delta": {
+   "batch": "b24_delta",
+   "props": [
+    "veg_tree_tamarind",
+    "animal_cow"
+   ],
+   "shared": [
+    "haveli_gate_arch"
+   ],
+   "library": [
+    "parked_scooter",
+    "lamp_wall_bracket",
+    "kit_vsign",
+    "kit_tank",
+    "kit_goods_sacks"
+   ],
+   "polish": []
+  },
+  "per100m": {
+   "_doc": "Prop counts per 100 m of Gali Imli Wali and the lanes (ring st05_lane) and of the galis (ring st05_gali), and once at the places.",
+   "props": {
+    "lane": {
+     "_doc": "per 100 m of Gali Imli Wali and the lanes",
+     "parked_scooter": [
+      6,
+      14
+     ],
+     "kit_cables": [
+      4,
+      10
+     ],
+     "lamp_wall_bracket": [
+      2,
+      4
+     ],
+     "kit_vsign": [
+      1,
+      4
+     ],
+     "handcart": [
+      0,
+      2
+     ],
+     "animal_cow": [
+      0,
+      1
+     ]
+    },
+    "gali": {
+     "_doc": "per 100 m of the galis",
+     "parked_scooter": [
+      2,
+      6
+     ],
+     "kit_cables": [
+      4,
+      10
+     ],
+     "lamp_wall_bracket": [
+      1,
+      3
+     ],
+     "haveli_gate_arch": [
+      0,
+      2
+     ],
+     "_haveli_gate_arch": "pointed brick arches over the galis (st05_day_p2)",
+     "kit_goods_sacks": [
+      0,
+      3
+     ]
+    },
+    "once": {
+     "st05_tamarind": {
+      "veg_tree_tamarind": [
+       1,
+       1
+      ],
+      "parked_scooter": [
+       2,
+       6
+      ],
+      "lamp_wall_bracket": [
+       1,
+       1
+      ]
+     },
+     "st05_danny_door": {
+      "parked_scooter": [
+       1,
+       2
+      ],
+      "kit_tank": [
+       1,
+       2
+      ]
+     }
+    }
+   },
+   "life": {
+    "_doc": "life evidence for zone_views.json ST-05 rows",
+    "day": "st05_day_p1 (2007), st05_day_p3 (2014-02-24): residents, porters, scooters, children",
+    "dusk": "st05_dusk_p1 (2015-11-07): string lights, families at doors",
+    "night": "STAND-IN st03_night_p2 (2024-10-28, a Paharganj stall under bare bulbs): the lanes dim, a few lit doors",
+    "vehicles": "scooters and autos only where 3.5 m or wider"
+   }
+  },
+  "views": {
+   "_doc": "harness/data/zone_views.json ST-05",
+   "names": [
+    "st05_top",
+    "st05_tamarind_bend",
+    "st05_tamarind_close",
+    "st05_danny_door",
+    "st05_west_gali",
+    "st05_scooter_cut",
+    "st05_flyover_lane",
+    "st05_bazaar_link"
+   ]
+  },
+  "landmarks": {
+   "_doc": "Owner landmark pick and edge items of ST-05.",
+   "sheila_cinema": {
+    "status": "outside our streets: in ST-04 (batch B25)",
+    "at": [
+     -1.226,
+     3.533
+    ],
+    "world": [
+     -604.4,
+     -3065.8
+    ],
+    "source": "OSM way/351385942 \"Shiela Cinema\" (amenity cinema, check_date 2026-03-20), on Desh Bandhu Gupta Road; the layout study pin [11]",
+    "note": "33 m north of the ST-05 box, in tile -5_-15 of ST-04 (P2-585 placed it); built by the B25 plan, not here"
+   },
+   "station_flyover": {
+    "status": "edge item, pilot structure",
+    "source": "final_network.json w80414550.0 and w34940853.0 (New Delhi Railway Station Flyover, level 1)",
+    "note": "its west landing at DBG Road [-1.38, 3.49] and its deck over the north edge of the box; checked in B24-GATE from st05_flyover_lane, not rebuilt"
+   }
+  },
+  "uses": {
+   "missions": [
+    "M51"
+   ],
+   "life": "the fixer hub (Danny's room); M51 chase lanes; scooter shortcuts (block sheet)"
+  }
+ },
+ "b24_delta": {
+  "_doc": "The one delta list of batch B24 for ST-02, ST-03 and ST-05 (P2-604). props: at most 6 kinds the plots want that the library lacks (harness/data/asset_library.json kinds), each with its planned source; they go through intake in the B24 props round with one critic batch (plan_B24.json B24-PROPS). shared: kinds already planned by another delta (pd02.delta, b1_delta, b4_delta, st01.delta); nothing new to make here. library: kinds the plots want that the library has but asset set PD-01 does not. polish: the rest, rows for the golden polish batch P2-308. trades_new: the new room net cards. Every photo is found online (the owner takes none, 2026-11-28); a missing one is a labelled stand-in with a wanted (online search) line. Respect rule for ST-02: nothing made here marks the upper floors of GB Road. The bake ignores this object (no zone field).",
+  "batch": "B24",
+  "task": "P2-604",
+  "zones": [
+   "ST-02",
+   "ST-03",
+   "ST-05"
+  ],
+  "props": [
+   {
+    "kind": "kit_balcony_barred",
+    "source": "code_parametric",
+    "new": true,
+    "zones": [
+     "ST-02"
+    ],
+    "what": "an old balcony cage on carved stone or iron brackets, 0.8 to 1.2 m deep, the front barred with iron grilles (bars, a lattice band, a sunshade lip), painted green, blue or rust; from data (width, depth, bar pattern, paint, wear); the anchor row repeats it at floors 1 and 2",
+    "photos": "st02_day_p1, st02_day_p2 (2015-11-06)",
+    "for": "B24-ST02-A"
+   },
+   {
+    "kind": "pump_motor_display",
+    "source": "code_model",
+    "new": true,
+    "zones": [
+     "ST-02"
+    ],
+    "what": "water pumps and electric motors set out on a shop platform: three to eight casings in blue, green and grey, stacked or in a row, a carton or two, a price card; from data (count, mix)",
+    "photos": "st02_day_p2 (2015-11-06, the steel and tool fronts); wanted (online search): a dated close photo of a GB Road pump shop front",
+    "for": "B24-ST02-D"
+   },
+   {
+    "kind": "bazaar_gate_arch",
+    "source": "code_model",
+    "new": true,
+    "zones": [
+     "ST-03"
+    ],
+    "what": "a bazaar gate over the lane mouth: two square piers about 1 m wide and a deep beam 8 m clear, the bazaar name in Hindi and English on a lit board, ivy of cables and hotel boards round it; name from game/data/names (Musafir Bazaar), no brand",
+    "photos": "STAND-IN: no dated photo of an arch at the Main Bazar mouth; wanted (online search): a dated photo of a Delhi bazaar entrance arch (Paharganj, Karol Bagh or Sadar Bazar)",
+    "for": "B24-ST03-A"
+   },
+   {
+    "kind": "led_string_facade",
+    "source": "code_parametric",
+    "new": true,
+    "zones": [
+     "ST-03"
+    ],
+    "what": "strings of small LED and fairy lights hung down a whole facade or looped along balconies and boards, warm white and coloured, on at dusk and night (an emissive line set on the facade, from data: drops, spacing, colours)",
+    "photos": "st03_night_p2 (2024-10-28), paharganj_station.md C7 to C12 (the Diwali market, 2024-10-28), st05_dusk_p1 (2015-11-07)",
+    "for": "B24-ST03-A"
+   },
+   {
+    "kind": "veg_tree_tamarind",
+    "source": "code_model",
+    "new": true,
+    "zones": [
+     "ST-05"
+    ],
+    "what": "a tamarind tree about 12 m high: a thick dark trunk, a broad dense crown of fine feathery leaves, brown pods in season; on a plastered platform (chabutra) 3 by 3 m with a small niche",
+    "photos": "STAND-IN: no dated photo of the lane tree; wanted (online search): a dated Commons photo of a tamarind tree in a Delhi lane or court",
+    "for": "B24-ST05-A"
+   },
+   {
+    "kind": "animal_cow",
+    "source": "cc0_library",
+    "new": true,
+    "zones": [
+     "ST-03",
+     "ST-05"
+    ],
+    "what": "a street cow standing or sitting in the lane, white or brown, a calf at times; an idle loop and a slow walk (life, not a static prop); b1_delta (chandni_chowk_galis.json) lists it as a polish row for PD-04, so B24 makes it once for every zone",
+    "photos": "paharganj_station.md Vendors and street life (cows in the lane); wanted (online search): a dated photo of a cow on Main Bazar Paharganj",
+    "for": "B24-ST03-L"
+   }
+  ],
+  "shared": [
+   {
+    "kind": "rooftop_bar_canopy",
+    "planned": "b4_delta (cp_inner_circle.json)",
+    "zones": [
+     "ST-03"
+    ],
+    "what": "the one rooftop cafe canopy on the north row"
+   },
+   {
+    "kind": "bunting_festoon",
+    "planned": "pd02.delta (chandni_chowk_main.json)",
+    "zones": [
+     "ST-03"
+    ],
+    "what": "festival bunting across the bazaar"
+   },
+   {
+    "kind": "luggage_pile",
+    "planned": "st01.delta (gb_road_ajmeri_gate.json)",
+    "zones": [
+     "ST-03"
+    ],
+    "what": "backpacks and bags set down at the station end"
+   },
+   {
+    "kind": "haveli_gate_arch",
+    "planned": "b1_delta (chandni_chowk_galis.json)",
+    "zones": [
+     "ST-05"
+    ],
+    "what": "the pointed brick arches over the galis"
+   }
+  ],
+  "library": [
+   {
+    "kind": "kit_goods_pipes",
+    "source": "code_model",
+    "zones": [
+     "ST-02"
+    ],
+    "what": "pipe bundles on the platforms"
+   },
+   {
+    "kind": "kit_goods_drums",
+    "source": "code_model",
+    "zones": [
+     "ST-02"
+    ],
+    "what": "drums at the shops"
+   },
+   {
+    "kind": "kit_goods_cartons",
+    "source": "code_model",
+    "zones": [
+     "ST-02"
+    ],
+    "what": "cartons of fittings"
+   },
+   {
+    "kind": "kit_goods_sacks",
+    "source": "code_model",
+    "zones": [
+     "ST-05"
+    ],
+    "what": "sacks at doors"
+   },
+   {
+    "kind": "kit_upflex",
+    "source": "code_model",
+    "zones": [
+     "ST-02"
+    ],
+    "what": "the machinery flex stacked two high"
+   },
+   {
+    "kind": "kit_balcony",
+    "source": "code_model",
+    "zones": [
+     "ST-02"
+    ],
+    "what": "plain balconies between the barred ones"
+   },
+   {
+    "kind": "kit_vboard",
+    "source": "code_model",
+    "zones": [
+     "ST-03"
+    ],
+    "what": "the vertical hotel boards"
+   },
+   {
+    "kind": "kit_glow",
+    "source": "code_model",
+    "zones": [
+     "ST-03"
+    ],
+    "what": "glow boxes"
+   },
+   {
+    "kind": "kit_vsign",
+    "source": "code_model",
+    "zones": [
+     "ST-03",
+     "ST-05"
+    ],
+    "what": "lodge signs"
+   },
+   {
+    "kind": "kit_upboards",
+    "source": "code_model",
+    "zones": [
+     "ST-03"
+    ],
+    "what": "boards on every floor"
+   },
+   {
+    "kind": "kit_ac",
+    "source": "code_model",
+    "zones": [
+     "ST-03"
+    ],
+    "what": "AC units on the hotel fronts"
+   },
+   {
+    "kind": "kit_tank",
+    "source": "code_model",
+    "zones": [
+     "ST-05"
+    ],
+    "what": "black roof water tanks"
+   },
+   {
+    "kind": "parked_scooter",
+    "source": "code_model",
+    "zones": [
+     "ST-02",
+     "ST-03",
+     "ST-05"
+    ],
+    "what": "scooters at every door"
+   },
+   {
+    "kind": "parked_hatch",
+    "source": "code_model",
+    "zones": [
+     "ST-02"
+    ],
+    "what": "cars along GB Road at night"
+   },
+   {
+    "kind": "parked_erick",
+    "source": "code_model",
+    "zones": [
+     "ST-03"
+    ],
+    "what": "e-rickshaws at the station end"
+   },
+   {
+    "kind": "parked_cycle_rick",
+    "source": "code_model",
+    "zones": [
+     "ST-03"
+    ],
+    "what": "cycle rickshaws in the bazaar"
+   },
+   {
+    "kind": "lamp_wall_bracket",
+    "source": "code_model",
+    "zones": [
+     "ST-03",
+     "ST-05"
+    ],
+    "what": "wall lamps in the lanes"
+   },
+   {
+    "kind": "veg_tree_neem",
+    "source": "code_model",
+    "zones": [
+     "ST-02"
+    ],
+    "what": "a few trees in the GB Road median"
+   }
+  ],
+  "polish": [
+   {
+    "kind": "median_railing_low",
+    "source": "code_parametric",
+    "zones": [
+     "ST-02"
+    ],
+    "what": "the low railing on the GB Road median in stretches (a wall_railing style, not a new kind)",
+    "photos": "layout study Setbacks and frontages",
+    "for": "P2-308 polish batch"
+   },
+   {
+    "kind": "hebrew_board",
+    "source": "code_parametric",
+    "zones": [
+     "ST-03"
+    ],
+    "what": "a few boards in Hebrew and English (a sign text set of kit_board, not a prop)",
+    "photos": "paharganj_station.md Buildings (Backpacker signs in English and Hebrew); wanted (online search): a dated photo",
+    "for": "P2-308 polish batch"
+   },
+   {
+    "kind": "dish_antenna_cluster",
+    "source": "code_model",
+    "zones": [
+     "ST-03"
+    ],
+    "what": "dish antennas and a cell mast on the hotel roofs (a roof kit option)",
+    "photos": "paharganj_station.md Buildings",
+    "for": "P2-308 polish batch"
+   }
+  ],
+  "trades_new": [
+   {
+    "trade": "pumps",
+    "zone": "ST-02",
+    "area": "gb_road_ajmeri_gate",
+    "card": "tex_room_gb_road_ajmeri_gate_pumps_net",
+    "night": "tex_room_gb_road_ajmeri_gate_pumps_night"
+   },
+   {
+    "trade": "sanitary",
+    "zone": "ST-02",
+    "area": "gb_road_ajmeri_gate",
+    "card": "tex_room_gb_road_ajmeri_gate_sanitary_net",
+    "night": "tex_room_gb_road_ajmeri_gate_sanitary_night"
+   },
+   {
+    "trade": "travel",
+    "zone": "ST-03",
+    "area": "paharganj_station",
+    "card": "tex_room_paharganj_station_travel_net",
+    "night": "tex_room_paharganj_station_travel_night"
+   },
+   {
+    "trade": "money_change",
+    "zone": "ST-03",
+    "area": "paharganj_station",
+    "card": "tex_room_paharganj_station_money_change_net",
+    "night": "tex_room_paharganj_station_money_change_night"
+   },
+   {
+    "trade": "laundry",
+    "zone": "ST-03",
+    "area": "paharganj_station",
+    "card": "tex_room_paharganj_station_laundry_net",
+    "night": "tex_room_paharganj_station_laundry_night"
+   }
+  ]
+ }
+}

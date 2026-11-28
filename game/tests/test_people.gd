@@ -166,6 +166,45 @@ func test_two_streams_pass_on_a_footpath() -> void:
 	t.ok(start.size() == w.w_s.size(), "the arrays keep one row a walker")
 
 
+func test_walkers_step_where_the_step_is() -> void:
+	# P2-659: a 0.19 m step across a 20 m strip at s 10.2 (inside the 0.5 m between the cells at 10.0 and 10.5, as at
+	# the Sis Ganj gate) and a 1 in 10 slope from s 14 on: every walker stands on the ground under it, every tick
+	var w := _strip(20.0, 1.2)
+	var p: Dictionary = w.paths[0]
+	var nl := int(p.nl)
+	var ground := func(s: float) -> float: return (0.0 if s < 10.2 else 0.19) + maxf(0.0, s - 14.0) * 0.1
+	for i in int(p.ns):
+		for j in nl:
+			w.set_cell(0, i, j, true, ground.call(minf(float(i) * Walk.GRID_S, float(p.len))))
+	for j in nl:
+		w.set_edge(0, 20 * nl + j, true, 0.4)
+	t.ok(absf(w.ground_y(0, 10.15, 0.0)) < 1e-4 and absf(w.ground_y(0, 10.25, 0.3) - 0.19) < 1e-4, "the step is where its edge is: %.3f m at s 10.15, %.3f m at 10.25" % [w.ground_y(0, 10.15, 0.0), w.ground_y(0, 10.25, 0.3)])
+	t.ok(absf(w.ground_y(0, 15.2, -0.6) - 0.31) < 1e-4, "a slope is followed between the cells (%.3f m at s 15.2, want 0.31)" % w.ground_y(0, 15.2, -0.6))
+	var made := 0
+	for k in 8:
+		if w.spawn(0, 2.0 + float(k) * 2.2, 1.0 if k % 2 == 0 else -1.0, 1.3, 0.5) >= 0:
+			made += 1
+	var worst := 0.0
+	var crossed := 0
+	var last := PackedFloat32Array()
+	last.resize(w.w_alive.size())
+	for i in w.w_alive.size():
+		last[i] = w.w_pos[i].y
+	for tick in 60 * 40:
+		w.step(1.0 / 60.0)
+		for i in w.arrived:
+			w.w_dir[i] = -w.w_dir[i]
+		for i in w.w_alive.size():
+			if w.w_alive[i] == 0:
+				continue
+			worst = maxf(worst, absf(w.w_pos[i].y - float(ground.call(-w.w_pos[i].z))))
+			if absf(w.w_pos[i].y - last[i]) > 0.15:
+				crossed += 1
+			last[i] = w.w_pos[i].y
+	t.ok(made >= 6 and crossed >= 4, "the walkers cross the step (%d walkers, %d crossings)" % [made, crossed])
+	t.ok(worst <= 0.01, "nobody is more than 1 cm off the ground in 40 s (worst %.3f m)" % worst)
+
+
 func test_paths_join_at_ends_and_on_a_line() -> void:
 	var w := Walk.new()
 	var a := w.add_path("a", PackedVector3Array([Vector3(0, 0, 0), Vector3(0, 0, -20)]), 1.2)
