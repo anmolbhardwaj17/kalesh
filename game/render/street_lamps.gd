@@ -102,6 +102,7 @@ const POLE_H := Place.POLE_H
 const ARM := Place.ARM
 const BRACKET := 0.7
 const JOB_USEC := 1200
+const DECK_UNDER := 3.0
 
 var night := 0.0
 var gain := 1.0
@@ -149,6 +150,7 @@ var _r := LIGHT_M
 ## the range of each lit head now (head index to metres, eased toward its role's range)
 var _range_now := {}
 var _reach := {}  # a blueprint mast's own light range (head index to metres; a crossing's mast, P2-164 round 2)
+var _cap := {}  # P2-673: a deck kit head's longest light range (head index to metres)
 ## how far the camera is inside the old city (0 out, 1 in; eased), and the look's ambient fill it scales
 var _canyon := 0.0
 var _env: Environment = null
@@ -353,28 +355,27 @@ func _fill(feet: Array, walls: Array, masts := [], fixed_from := -1) -> void:
 	if _masts != null:
 		_masts.multimesh.instance_count = masts.size()
 	mast_at = masts
-	_heads.clear()
 	_range_now.clear()
-	_aim.clear()
-	_col.clear()
-	_head_e.clear()
-	_range.clear()
-	_pool.clear()
-	_old.clear()
-	_flicker.clear()
+	_cap.clear()
+	for a: Array in [_heads, _aim, _col, _head_e, _range, _pool, _old, _flicker]:
+		a.clear()
 	for k in ["led", "sodium", "bulb", "dead", "flicker"]:
 		stats[k] = 0
 	for i in feet.size():
 		var foot: Vector3 = feet[i][0]
 		var out: Vector3 = feet[i][1]
 		var b := Basis(Vector3.UP.cross(out), Vector3.UP, out)
-		pm.set_instance_transform(i, Transform3D(b, foot))
-		var head := foot + out * ARM + Vector3.UP * (POLE_H - 0.15)
+		var deck := (feet[i] as Array).size() > 2
+		pm.set_instance_transform(i, Transform3D(b.scaled(Vector3.ZERO) if deck else b, foot))
+		var head: Vector3 = feet[i][2] if deck else foot + out * ARM + Vector3.UP * (POLE_H - 0.15)
 		hm.set_instance_transform(i, Transform3D(b, head))
 		om.set_instance_transform(i, Transform3D(Basis(), head + Vector3.DOWN * 0.08))
-		# down and a little toward the road: the pool's centre lands about 2.5 m further out than the head; the far
-		# pool runs POOL_ALONG along the road and POOL_ACROSS over it (round 2: 18 by 10 read as a round blob)
-		_add_head(i, foot, head, (Vector3.DOWN + out * 0.3).normalized(), false, POLE_E, 0.0, Vector3(POOL_ALONG, POOL_ACROSS, foot.y))
+		# down and a little toward the road: the pool's centre about 2.5 m out from the head, POOL_ALONG by POOL_ACROSS
+		# (round 2: 18 by 10 read as a blob). P2-673: a deck kit lamp [road, out, head, gain], its pole the kit's, its
+		# light no further than DECK_UNDER under its deck (the rig's lights cast no shadow: it would light the ground below)
+		if deck:
+			_cap[i] = head.y - foot.y + DECK_UNDER
+		_add_head(i, foot, head, (Vector3.DOWN + out * 0.3).normalized(), false, POLE_E * (float(feet[i][3]) if deck else 1.0), 0.0, Vector3(POOL_ALONG, POOL_ACROSS, foot.y))
 	for j in walls.size():
 		var foot: Vector3 = walls[j][0]
 		var out: Vector3 = walls[j][1]
@@ -539,7 +540,7 @@ func _pick() -> void:
 		l.visible = true
 		l.light_color = _col[i]
 		l.light_energy = _head_e[i] * float(tune.energy) * night * (Meshes.flicker(get_node("/root/SimClock").t, i) if i in _flicker and has_node("/root/SimClock") else 1.0)
-		l.spot_range = float(_range_now[i])
+		l.spot_range = minf(float(_range_now[i]), float(_cap.get(i, INF)))
 		l.distance_fade_begin = maxf(_r - FADE_M, 1.0)
 		l.distance_fade_length = FADE_M
 		_light_of[i] = l
