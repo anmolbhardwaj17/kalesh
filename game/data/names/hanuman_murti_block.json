@@ -1,0 +1,444 @@
+{
+ "area": "hanuman_murti_block",
+ "note": "Invented sign names for the Hanuman statue block (RG-02): the giant statue beside the Metro, flower and offering stalls, sweet shops, the Metro gate, a bus stop and car part shops toward the colony. Temple boards are kept plain and respectful (GAME.md respect rule). All invented; no real brand, party or person (P2-593).",
+ "scripts": {
+  "latn": "Latin (always present, fallback font)",
+  "deva": "Devanagari (optional)",
+  "arab": "Urdu Nastaliq (optional)"
+ },
+ "names": [
+  {
+   "kind": "flower_stall",
+   "text": {
+    "latn": "Phool Mala Bhandar",
+    "deva": "फूल माला भंडार"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "flower_stall",
+   "text": {
+    "latn": "Genda Flower Point"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "flower_stall",
+   "text": {
+    "latn": "Fresh Garlands Daily"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "flower_stall",
+   "text": {
+    "latn": "Laxmi Flower Stall"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "flower_stall",
+   "text": {
+    "latn": "Marigold Corner"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "flower_stall",
+   "text": {
+    "latn": "Mala Ghar"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "flower_stall",
+   "text": {
+    "latn": "Gulab Phool Wala"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "offering_stall",
+   "text": {
+    "latn": "Prasad Bhandar",
+    "deva": "प्रसाद भंडार"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "offering_stall",
+   "text": {
+    "latn": "Sindoor And Chola"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "offering_stall",
+   "text": {
+    "latn": "Laddu Prasad Shop"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "offering_stall",
+   "text": {
+    "latn": "Pooja Samagri Store"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "offering_stall",
+   "text": {
+    "latn": "Diya Agarbatti Centre"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "offering_stall",
+   "text": {
+    "latn": "Nariyal Wala"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "offering_stall",
+   "text": {
+    "latn": "Chunri Aur Dhaga"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "offering_stall",
+   "text": {
+    "latn": "Kalawa Shop"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "sweet_shop",
+   "text": {
+    "latn": "Shudh Mishthan Bhandar",
+    "deva": "शुद्ध मिष्ठान भंडार"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "sweet_shop",
+   "text": {
+    "latn": "Bundi Laddu House"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "sweet_shop",
+   "text": {
+    "latn": "Ridge Sweets"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "sweet_shop",
+   "text": {
+    "latn": "Pehalwan Halwai"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "sweet_shop",
+   "text": {
+    "latn": "Ghee Wale Laddu"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "sweet_shop",
+   "text": {
+    "latn": "Jalebi Corner"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "metro",
+   "text": {
+    "latn": "Metro Gate 2"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "metro",
+   "text": {
+    "latn": "Metro Gate 3"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "metro",
+   "text": {
+    "latn": "Way To Platform"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "metro",
+   "text": {
+    "latn": "Lift For Senior Citizens"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "metro",
+   "text": {
+    "latn": "Smart Card Recharge"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "metro",
+   "text": {
+    "latn": "Feeder Bus Stop"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "metro",
+   "text": {
+    "latn": "Exit To Statue Side"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "bus_stop",
+   "text": {
+    "latn": "Hanuman Murti Bus Stop",
+    "deva": "हनुमान मूर्ति बस स्टॉप"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "bus_stop",
+   "text": {
+    "latn": "Route 310 Route 966"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "bus_stop",
+   "text": {
+    "latn": "Women Safety Helpline 181"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "bus_stop",
+   "text": {
+    "latn": "Shelter No. 14"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "parking",
+   "text": {
+    "latn": "Paid Parking",
+    "deva": "सशुल्क पार्किंग"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "parking",
+   "text": {
+    "latn": "No Parking Tow Away Zone"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "parking",
+   "text": {
+    "latn": "Two Wheeler Parking"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "parking",
+   "text": {
+    "latn": "Auto Stand"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "parking",
+   "text": {
+    "latn": "E Rickshaw Stand"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "parking",
+   "text": {
+    "latn": "Parking Rs 20 Per Hour"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "auto_parts",
+   "text": {
+    "latn": "Bhairo Auto Parts"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "auto_parts",
+   "text": {
+    "latn": "Shakti Motor Spares"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "auto_parts",
+   "text": {
+    "latn": "Karol Bagh Batteries"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "auto_parts",
+   "text": {
+    "latn": "Jai Ho Tyres"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "auto_parts",
+   "text": {
+    "latn": "Sapna Seat Covers"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "auto_parts",
+   "text": {
+    "latn": "Lucky Horn And Lights"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "auto_parts",
+   "text": {
+    "latn": "Bajrang Car Accessories"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "auto_parts",
+   "text": {
+    "latn": "Pawan Car Decor"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Remove Shoes Here",
+    "deva": "जूते यहाँ उतारें"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Shoe Stand Free Service"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Beware Of Pickpockets"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Queue For Darshan"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Keep The Area Clean"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Tuesday Saturday Rush Hours"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "hoarding",
+   "text": {
+    "latn": "Coaching For Bank Exams"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "hoarding",
+   "text": {
+    "latn": "Guest House AC Rooms"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "hoarding",
+   "text": {
+    "latn": "Shaadi Ka Lehenga Sale"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "hoarding",
+   "text": {
+    "latn": "Mobile Repair 30 Minutes"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "hoarding",
+   "text": {
+    "latn": "Dhaba Pure Veg 24 Hours"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "hoarding",
+   "text": {
+    "latn": "Spoken English In 30 Days"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "hoarding",
+   "text": {
+    "latn": "Gold Loan In 10 Minutes"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "hoarding",
+   "text": {
+    "latn": "Tent House And Caterers"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "hoarding",
+   "text": {
+    "latn": "Hostel For Girls Near Metro"
+   },
+   "weight": 2
+  }
+ ]
+}
