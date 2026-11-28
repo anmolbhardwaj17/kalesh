@@ -5,7 +5,7 @@
 // far off with the engine's own fog. The body and the reasons: landmark_haze.gdshaderinc. fog_color, fog_density and
 // cap are set by game/world/systems/landmarks.gd from the current light and the drawing camera.
 shader_type spatial;
-render_mode fog_disabled, cull_back, diffuse_burley, specular_disabled;
+render_mode cull_back, diffuse_burley, specular_disabled;
 
 #define STREET
 #include "res://world/landmarks/landmark_haze.gdshaderinc"
