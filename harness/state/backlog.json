@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-28T03:45:37.683Z",
+  "updated": "2026-11-28T03:49:55.636Z",
   "phases": [
     {
       "id": "P0",
@@ -26103,13 +26103,16 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-11-28T02:55:18.140Z",
       "type": "map",
       "lane": "map",
-      "started": "2026-11-28T02:55:28.488Z"
+      "started": "2026-11-28T02:55:28.488Z",
+      "done": "2026-11-28T03:49:55.619Z",
+      "summary": "After the P2-657 rebake: npm run passes (plots, vegetation, libs, layers) on bake 172f1d2be3b014; vegetation index and 23 layer tiles updated, layers 389 of 389, 0 left. Checked (orchestrator): tileset check TILES ok with no stale fixture, full Godot suite 549 passed.",
+      "commit": "1a57ad027"
     },
     {
       "id": "P2-677",
