@@ -218,6 +218,7 @@ func _wake(zid: String, z: Dictionary) -> void:
 	for p: Variant in z.get("corridor_km", []):
 		_corridor.append(km(p))
 	walk = Walk.new()
+	walk.ground_ray = _ground_ray
 	walk_us = 0
 	_prep = 0
 	_finish = 0
@@ -541,5 +542,11 @@ func check() -> Dictionary:
 
 
 ## The ground height near (x, z) for a standing spot (people_layout.gd).
+## (P2-671) The walk grid's ground ray (people_paths.gd ground_ray): the ground under (x, z) within 0.6 m of y,
+## street props not ground.
+func _ground_ray(x: float, z: float, y: float) -> float:
+	return scan.ground(get_world_3d().direct_space_state, x, z, y + 0.6, y - 0.6)
+
+
 func _ground_hint(x: float, z: float) -> float:
 	return Layout.ground_hint(self, x, z)
