@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-28T01:57:43.616Z",
+  "updated": "2026-11-28T01:57:46.969Z",
   "phases": [
     {
       "id": "P0",
@@ -25928,6 +25928,28 @@
       "notes": [],
       "created": "2026-11-28T01:57:43.615Z",
       "type": "look"
+    },
+    {
+      "id": "P2-671",
+      "phase": "P2",
+      "title": "Walker still 0.16 to 0.19 m off the ground at the Sis Ganj gate step after P2-659",
+      "desc": "zone_pd02_crowd_near failed on main after P2-659 and twice in P2-650: a gurudwara_gate walker at (913.3, -4324.3) is 0.19 m off the ground (cell again ok at y 223.095, walker at 223.1 on lat -0.3). Find why the P2-659 walk grid fix does not cover this path and lateral offset.",
+      "accept": [
+        "zone_pd02_crowd_near passes 3 of 3",
+        "No walker more than 0.05 m off its ground in the PD-02 walk (max printed)",
+        "A test that fails before and passes after is named, both outputs in the report",
+        "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
+        "If the bug was seen by eye, the original view is re-shot at the same camera and passes (kept as a permanent test view)"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-28T01:57:46.968Z",
+      "type": "bug"
     }
   ]
 }
