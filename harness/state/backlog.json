@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-28T03:45:26.643Z",
+  "updated": "2026-11-28T03:45:37.683Z",
   "phases": [
     {
       "id": "P0",
@@ -25491,7 +25491,7 @@
       "agent": "builder",
       "priority": 3,
       "kind": "fix",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [
         "From P2-654: the Balloono, Tribe and Yatriga packs still carry their hub badges on traffic levels (12 triangles each); rebuild them so the l0_only flag applies."
@@ -25499,7 +25499,10 @@
       "created": "2026-11-27T23:05:12.144Z",
       "type": "vehicle",
       "lane": "cars",
-      "started": "2026-11-28T02:15:00.572Z"
+      "started": "2026-11-28T02:15:00.572Z",
+      "done": "2026-11-28T03:45:37.667Z",
+      "summary": "Parked e-rickshaws (the Chandni Chowk mouth rank and every plot stand) draw proc_veh_erickshaw with the set's paints and no driver; route and dealer stickers, sagging curtains; procedural parked bands built with VehicleProc.copy (duplicate stalled the boot warm thread); traffic('life') returns positions; Balloono, Tribe, Yatriga packs rebuilt so hub badges are l0_only; traffic_erick catalog row. Checked (orchestrator, merged with main, new tiles): full Godot suite 551 passed after the plots test was updated; rank shot read (5 new models, paints vary). Builder: test_traffic, vehicle_models, worker_safety pass; golden_pd01_life fails only on the traffic tick cost line under load (pre-existing, P2-621). Wear and close finish: P2-679.",
+      "commit": "1a57ad027"
     },
     {
       "id": "P2-654",
