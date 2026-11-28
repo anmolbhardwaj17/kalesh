@@ -11,7 +11,9 @@
 // does not list is not checked.
 // Params: zone (required), shots (true: a shot per view, people_<view without the zone prefix>_<light>), only ([views]),
 // samples (5), strict (false: the numbers are printed and only the hard rules fail; true: every range fails the script),
-// nearM (20) and nearMin ({view: least people within nearM in every sample}, P2-649), eyeRoom (0.5 m: a head is about 0.2 m round, so the eye stays outside every body).
+// nearM (20) and nearMin ({view: least people within nearM in every sample}, P2-649), eyeRoom (0.5 m: a head is about 0.2 m round, so the eye stays outside every body),
+// groundMax (P2-659: m; people('check') every groundEvery s (0.25) through the samples, and the most anyone who walks
+// or stands is off the ground under it fails the view above groundMax; printed as GROUND).
 const S = window.__sim;
 const D = S.D;
 const P = window.__scriptParams || {};
@@ -67,6 +69,7 @@ for (const [name, x, z, heading, h, cls] of VIEWS) {
   let nearLast = null;
   let closestCam = Infinity;
   let last = null;
+  const ground = { max: 0, checks: 0, at: null };
   for (let i = 0; i < samples; i++) {
     last = await D.people('view', { reach: 80 });
     counts.push(last.count);
@@ -77,7 +80,20 @@ for (const [name, x, z, heading, h, cls] of VIEWS) {
     nears.push(nearLast.count);
     const all = await D.people('info', { list: true });
     for (const p of all.people || []) closestCam = Math.min(closestCam, Math.hypot(p.pos[0] - x, p.pos[2] - z));
-    await S.waitSim(1);
+    if (P.groundMax === undefined) {
+      await S.waitSim(1);
+      continue;
+    }
+    const every = P.groundEvery || 0.25;
+    for (let t = 0; t < 1 - 1e-6; t += every) {
+      await S.waitSim(every);
+      const c = await D.people('check');
+      ground.checks += 1;
+      if (c.offMax > ground.max) {
+        ground.max = c.offMax;
+        ground.at = c.offMaxAt;
+      }
+    }
   }
   const check = await D.people('check');
   const v = { class: cls, inView: median(counts), walking: median(walking), samples: counts, standing: last.standing, sitting: last.sitting, hidden: last.hidden, beyond80: last.far,
@@ -86,6 +102,11 @@ for (const [name, x, z, heading, h, cls] of VIEWS) {
   out.views[name] = v;
   S.log(`PEOPLE ${name} (${cls}, ${light}): in view ${v.inView} (walking ${v.walking}, standing ${v.standing}, sitting ${v.sitting}; hidden ${v.hidden}, beyond 80 m ${v.beyond80}); in lanes ${v.inLane}, inside geometry ${v.inGeometry}, off the ground ${v.offGround}, overlaps ${v.overlaps}, closest pair ${v.closest} m`);
   S.log(`PEOPLE ${name} near ${NEAR_M} m: median ${v.near}, least ${v.nearMin} (${nears.join(' ')}); by stand ${JSON.stringify(v.nearByStand)}, by path ${JSON.stringify(v.nearByPath)}; closest person to the eye ${v.closestToEye} m`);
+  if (P.groundMax !== undefined) {
+    v.offMax = ground.max;
+    S.log(`GROUND ${name}: the most anyone is off the ground under it ${ground.max} m over ${ground.checks} checks every ${P.groundEvery || 0.25} s (${JSON.stringify(ground.at)}), want ${P.groundMax} m or less`);
+    if (ground.max > P.groundMax) problems.push(`${name}: a person ${ground.max} m off the ground, want ${P.groundMax} m or less: ${JSON.stringify(ground.at)}`);
+  }
   const nearWant = (P.nearMin || {})[name];
   if (nearWant !== undefined && v.nearMin < nearWant) problems.push(`${name}: ${v.nearMin} people within ${NEAR_M} m at the thinnest, want ${nearWant} or more`);
   if (nearWant !== undefined && v.closestToEye < EYE_ROOM) problems.push(`${name}: a person ${v.closestToEye} m from the eye, want ${EYE_ROOM} m or more (a body in the lens)`);

@@ -1287,3 +1287,18 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-28 06:03 [P2-664] edited: desc+
 - 2026-11-28 06:03 [P2-664] edited: accept+
 - 2026-11-28 06:03 mentor message mmwzog4yl handled (triage known): Agreed: flat striped panels in candy pink, green and yellow, lit like signs, on an office tower. Offices get blinds and tinted glass; homes get muted cloth curtains with folds and gaps. Added to the city-lights fix (P2-664).
+- 2026-11-28 06:04 [P2-664] start (attempt 1): City at night reads fake: every window the same yellow square, roofs glow, streets dark
+- 2026-11-28 06:04 [P2-663] start (attempt 1): Street lamp pools read as fake oval blobs from above
+- 2026-11-28 06:05 [P2-665] added: Street lamp poles stand through flyover decks; an HV pylon stands at the road edge (Yamuna bank at the ITO bridge) (type map)
+- 2026-11-28 06:05 [P2-666] added from note mmwzoil4n (triage broken): Street lamp poles stand through flyover decks
+- 2026-11-28 06:05 mentor message mmwzoil4n handled (triage broken): Right: lamp poles meant for the road below stand straight up through the flyover deck, and a pylon leg sits on the footpath. Priority 1 fix added (P2-665): no pole or pylon through a deck or on a road anywhere on the map, with a check that counts them.
+- 2026-11-28 06:05 [P2-666] skipped: Duplicate of P2-665 (same owner note mmwzo... lamps through the flyover), made by the broken triage
+- 2026-11-28 06:05 [P2-665] tagged: lane map, look auto
+- 2026-11-28 06:43 [P2-569] done: The owner's Range Rover Sport comes in as the Maroota Rangeela: 523k triangles cut to 163k, 37 parts, doors, bonnet and tailgate on hinges, maker words and badges erased, Maroota marks, Delhi plates, wheels fitted to the real track; new suv_awd chassis (50:50 4WD, right-hand drive). Accel 0-100 7.13 s, brake 36.9 m, car_ride ok, row cost ratio 1.33 (load 54, unjudged), 0 console errors. Checked (orchestrator, merged with main): body and vehicles tests 66/66, test_small_chassis 4/4; the front three-quarter shot read. The Sultan stays the Play car (npm run play -- --vehicle=suv_rangeela). Left: the file has no interior (empty cabin through the glass at 1 to 3 m) and the rims render as rubber (P2-667). PR #406.
+- 2026-11-28 06:43 [P2-667] added: Imported cars with no interior get a cabin; the Rangeela rims read as metal (type vehicle)
+- 2026-11-28 06:43 [P2-667] tagged: lane cars, look auto
+- 2026-11-28 06:44 [P2-667] start (attempt 1): Imported cars with no interior get a cabin; the Rangeela rims read as metal
+- 2026-11-28 06:44 [P2-592] start (attempt 1): District reference, Gurugram: area sheets, layout studies and dated photos for GG-01, GG-02, GG-03, GG-04, GG-H1, GG-H2
+- 2026-11-28 06:57 [P2-659] done: A walker's height comes from people_paths ground_y with step edges found at wake (grid_steps); the old ease toward the nearest cell held walkers 0.15 to 0.19 m over the Sis Ganj gate step (now 0.025 m). E-rickshaw ranks at the east bollard line (3) and the H.C. Sen Marg mouth (2). Checked (orchestrator, merged with main): test_people 11/11. Builder: zone_pd02_crowd_near 3/3 twice; the new zone_pd02_walk_ground (allOnly) 8 of 9 (one walker 0.15 m at the cross_w median bed edge, P2-668). PR #407.
+- 2026-11-28 06:57 [P2-668] added: One PD-02 walker 0.15 m high at the cross_w median bed edge (1 run in 9) (type bug)
+- 2026-11-28 06:57 [P2-661] start (attempt 1): Landmark fitting light round 2: no light through columns, spire tops, the fort walls and gurudwara on fittings
