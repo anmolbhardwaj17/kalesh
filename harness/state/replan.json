@@ -1679,6 +1679,18 @@
         "by": "orchestrator",
         "note": "Added the crowd-on-MakeHuman-bodies planning task; starts when the owner's bodies are in"
       }
+    },
+    {
+      "id": "RP-136",
+      "msg": "mmx0ejz2k",
+      "text": "why cant we ahve these face rigs as wellf or all npcs along with main characters, also i feel we should make main character frm this only, this seems much better than tripo",
+      "at": "2026-11-28T12:44:40.303Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-28T12:44:40.303Z",
+        "by": "orchestrator",
+        "note": "P2-697 plan now covers face rigs for all NPCs and leads built on MakeHuman bodies"
+      }
     }
   ]
 }
