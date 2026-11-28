@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-28T03:25:05.996Z",
+  "updated": "2026-11-28T03:25:09.330Z",
   "phases": [
     {
       "id": "P0",
@@ -15307,7 +15307,8 @@
         "From P2-638: the Bichhoo A-pillar dark notch and headliner grab-handle sliver (a second cabin fine box costs about 1,000 triangles, 3,000 margin); the Balloono cockpit eye sits 10 cm right of the wheel axis; cover badge chrome reads bright at 0.6 m on the Balloono and Yatriga.",
         "From P2-652: an independent critic score for the road stud once a dated Delhi stud photo is found; a 0.41% flicker at walk CP-05 w01_d15_day; the gali_foot lookproof walk stalls at 92 of 255 m; check whether Ring Road is tagged trunk (white lane studs) or primary.",
         "From P2-374: the gurudwara gateway inner door is a flat lit field with no hall depth; the upper jaali windows stay dark at dusk and night (dusk photo shows them lit warm); fountain_e far pool pair 1.75; PD-02 needs target frames and an approved reference.",
-        "From P2-667 (polish rows): import cabin dashboard needs gauges, vents, trim; Rangeela tailgate lower shut line is a straight box cut; a dark disc where the right rear badge was."
+        "From P2-667 (polish rows): import cabin dashboard needs gauges, vents, trim; Rangeela tailgate lower shut line is a straight box cut; a dark disc where the right rear badge was.",
+        "From P2-674 (polish): road stud at 1.5 m is a plain grey box (p2640_india_gate_close_night); main road very dark from 73 m up at night (p2674_windows_73m)."
       ],
       "created": "2026-11-21T16:13:59.557Z",
       "model": "opus",
