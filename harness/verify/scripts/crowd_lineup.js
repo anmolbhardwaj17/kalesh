@@ -8,6 +8,14 @@
 // Params: bodies [ids] (default all 17), close (camera distance, m, 3), count (bodies in the row, repeated in more rows:
 // a cost probe; with count over the body list the per-body shots are skipped and perf is read with and without the row).
 // `node tools/characters/mh_intake.mjs --sheet` draws harness/reports/characters/mh_lineup.jpg from the shots.
+// P2-701 (plan P2-697 step 2): then each built crowd body of the MakeHuman rows (param crowd, default ['mh_male'];
+// rig/crowd/<id>.res, weight 0 so only the sheet shows it) stands in a row through people('sheet', {body}) on the
+// six poses walk (walk_a), jog, stand (idle_a), sit (sit_a, on a stool), squat and wave, held at one phase. Shots
+// crowd_<body>_poses_front and _poses_side (the row), crowd_<body>_stand_front and _stand_side and crowd_<body>_walk_side
+// at 3 m. Checks per body: the walk's slide at the planted ball of the foot under 5 percent (the bake's measure), its
+// own speed printed, both soles within 2 cm of the ground in the stand, levels within 26,756 / 3,500 / 1,000 triangles.
+// The crowd body is drawn plain mid grey like the raw row (param plain false: painted from looks.json).
+// Params: crowdOnly (skip the raw row), crowd [] (no crowd rows), phase (0.3), plain (true).
 const S = window.__sim;
 const D = S.D;
 const P = window.__scriptParams || {};
@@ -25,15 +33,15 @@ const out = {};
 const opts = { at: AT, spacing: SPACING };
 if (P.bodies) opts.bodies = P.bodies;
 if (P.count) opts.count = P.count;
-const r = await D.people('lineup', opts);
-if (!r || r.error || !r.bodies) {
+const r = P.crowdOnly ? { bodies: [], count: 0 } : await D.people('lineup', opts);
+if (!P.crowdOnly && (!r || r.error || !r.bodies)) {
   await D.hold({ release: true });
   return S.failed(`people('lineup') answered ${JSON.stringify(r)}`);
 }
 out.count = r.count;
 out.triangles = r.triangles;
 out.loadMs = r.loadMs;
-out.boneNames = r.bodies[0].boneNames;
+out.boneNames = r.bodies[0]?.boneNames;
 const row = r.bodies.filter((b, i) => i < (P.bodies || []).length || (!P.bodies && i < 17));
 out.bodies = row.map((b) => ({ id: b.id, heightM: b.heightM, manifestHeightM: b.manifestHeightM, offCm: Math.round((b.heightM - b.manifestHeightM) * 1000) / 10, feetY: b.feetY, bones: b.bones, shapeKeys: b.shapeKeys, triangles: b.triangles, surfaces: b.surfaces, frontZ: b.frontZ }));
 for (const b of out.bodies) {
@@ -50,8 +58,10 @@ const shoot = async (name, pos, target, fov) => {
 };
 const span = (row.length - 1) * SPACING;
 const cx = AT[0] + span / 2;
-await shoot('lineup_row', [cx, 1.1, AT[2] + Math.max(8, span * 0.95)], [cx, 0.85, AT[2]], 36);
-if (!P.count || P.count <= row.length) {
+if (!P.crowdOnly) await shoot('lineup_row', [cx, 1.1, AT[2] + Math.max(8, span * 0.95)], [cx, 0.85, AT[2]], 36);
+if (P.crowdOnly) {
+  // only the crowd rows below
+} else if (!P.count || P.count <= row.length) {
   for (const b of r.bodies.slice(0, row.length)) {
     const [x, y, z] = b.pos;
     // only this body and the pole of the view are shown (a view switch, nothing moves). Front: south of the body (it
@@ -73,8 +83,53 @@ if (!P.count || P.count <= row.length) {
   out.cost = { people: r.count, on: { drawCalls: on.drawCalls, triangles: on.triangles, frameP50: on.frameMs?.p50, cpuMs: on.cpuMs }, off: { drawCalls: off.drawCalls, triangles: off.triangles, frameP50: off.frameMs?.p50, cpuMs: off.cpuMs } };
   S.log(`LINEUP COST ${r.count} raw bodies: draw calls ${on.drawCalls} (without ${off.drawCalls}), triangles ${on.triangles} (without ${off.triangles}), frame p50 ${on.frameMs?.p50} ms (without ${off.frameMs?.p50})`);
 }
+if (!P.keep && !P.crowdOnly) await D.people('lineup', { clear: true });
+// P2-701: the built crowd bodies on the six poses. The sheet is made after the camera is set (the sim is held, so
+// the detail level is chosen as the sheet is made)
+const POSES = ['walk_a', 'jog', 'idle_a', 'sit_a', 'squat', 'wave'];
+const CAT = [AT[0], AT[1], AT[2] - 10];
+const CSP = 1.3;
+const phase = P.phase ?? 0.3;
+out.crowd = {};
+for (const body of P.crowd || ['mh_male']) {
+  const sheet = async (name, o, cam) => {
+    await D.setCamera({ pos: cam[0], target: cam[1], fov: cam[2] || 40 });
+    await S.frames(2);
+    const s = await D.people('sheet', { at: CAT, body, phase, seed: 7, looks: P.looks, plain: P.plain ?? true, ...o });
+    if (!s || s.error || !s.people) throw new Error(`sheet ${name}: ${JSON.stringify(s)}`);
+    await S.frames(4);
+    await S.shot(name);
+    return s;
+  };
+  const cx = CAT[0] + CSP * 2.5;
+  const front = await sheet(`crowd_${body}_poses_front`, { n: 6, cols: 6, spacing: CSP, clips: POSES, heading: 180, stools: true },
+    [[cx, 1.2, CAT[2] + 6.4], [cx, 0.85, CAT[2]], 50]);
+  await sheet(`crowd_${body}_poses_side`, { n: 6, cols: 6, spacing: CSP, clips: POSES, heading: 90, stools: true },
+    [[cx, 1.2, CAT[2] + 6.4], [cx, 0.85, CAT[2]], 50]);
+  const stand = await sheet(`crowd_${body}_stand_front`, { n: 1, clips: ['idle_a'], heading: 180 }, [[CAT[0], 1.0, CAT[2] + close], [CAT[0], 0.9, CAT[2]], 45]);
+  await sheet(`crowd_${body}_stand_side`, { n: 1, clips: ['idle_a'], heading: 90 }, [[CAT[0], 1.0, CAT[2] + close], [CAT[0], 0.9, CAT[2]], 45]);
+  await sheet(`crowd_${body}_walk_side`, { n: 1, clips: ['walk_a'], heading: 90 }, [[CAT[0], 0.9, CAT[2] + close], [CAT[0], 0.8, CAT[2]], 45]);
+  const info = front.info?.bodies?.[body] || {};
+  const by = Object.fromEntries(front.people.map((p) => [p.clip, p]));
+  const st = stand.people[0];
+  const scale = st.height / (front.info?.bodies?.[body]?.restHeight || 1.729);
+  const c = {
+    lodTris: info.lodTris, lodTo: info.lodTo, clips: info.clips,
+    walk: { clip: 'walk_a', speed: by.walk_a?.speed, slidePct: Math.round((by.walk_a?.slide ?? 1) * 1000) / 10 },
+    jog: { speed: by.jog?.speed, slidePct: Math.round((by.jog?.slide ?? 1) * 1000) / 10 },
+    standFeetCm: (st.feet || []).map((f) => Math.round(f * scale * 1000) / 10), standHeight: st.height,
+    sitSeat: by.sit_a?.seat, squatSeat: by.squat?.seat,
+  };
+  out.crowd[body] = c;
+  S.log(`CROWD ${body}: levels ${JSON.stringify(c.lodTris)} triangles to ${JSON.stringify(c.lodTo)} m; walk_a own speed ${c.walk.speed} m/s, slide ${c.walk.slidePct}% at the planted ball; jog ${c.jog.speed} m/s, slide ${c.jog.slidePct}%; stand soles ${JSON.stringify(c.standFeetCm)} cm off the ground`);
+  const lt = c.lodTris || [];
+  if (!(lt[0] <= 26756 && lt[1] <= 3500 && lt[2] <= 1000)) problems.push(`${body}: levels ${JSON.stringify(lt)} triangles (26,756 / 3,500 / 1,000 or less)`);
+  if (!(c.walk.slidePct < 5)) problems.push(`${body}: walk_a slides ${c.walk.slidePct}% at the planted ball (under 5)`);
+  if (!(c.walk.speed > 0.5)) problems.push(`${body}: walk_a own speed ${c.walk.speed} m/s`);
+  if (!(c.standFeetCm.length === 2 && c.standFeetCm.every((f) => Math.abs(f) <= 2))) problems.push(`${body}: stand soles ${JSON.stringify(c.standFeetCm)} cm off the ground (within 2)`);
+}
+if (!P.keep) await D.people('sheet', { clear: true });
 await D.setCamera(null);
-if (!P.keep) await D.people('lineup', { clear: true });
 await D.hold({ release: true });
 S.log('crowd_lineup', out);
 return problems.length ? S.failed(problems.join('; '), out) : S.ok(out);

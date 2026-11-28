@@ -45,10 +45,18 @@ func _build() -> String:
 		var scene := ps.instantiate()
 		# P2-650: a body painted from looks gets the near detail (crowd_parts.gd) at the looks' eye line
 		var opts := {}
-		if str(b.get("paint", "look")) == "look":
+		if str(b.get("paint", "look")) == "look" and bool(b.get("parts", true)):
 			var hl: Dictionary = (Looks.data().get("hairline", {}) as Dictionary).get(str(b.get("sex", "m")), {})
 			opts = {"parts": true, "sex": str(b.get("sex", "m")), "eye": float(hl.get("eye", 1.69))}
-		var r := Bake.bake(scene, data.clips, data.lods, bool(b.get("retarget", false)), opts)
+		# P2-701: a row may add clips of its own (`clips`, merged over the shared table) and its own `lods`, whose
+		# triangles are then a ceiling per level
+		var clips: Dictionary = (data.clips as Dictionary).duplicate()
+		clips.merge(b.get("clips", {}), true)
+		var lods: Array = b.get("lods", data.lods)
+		if b.has("lods"):
+			opts["cap"] = true
+		opts["hands"] = bool(b.get("aimHands", false))
+		var r := Bake.bake(scene, clips, lods, bool(b.get("retarget", false)), opts)
 		scene.free()
 		if not r.ok:
 			return "body %s: %s" % [id, r.error]
@@ -56,7 +64,7 @@ func _build() -> String:
 		res.set_meta("crowd", {
 			"id": id, "meshes": r.meshes, "bones": r.bones, "clips": r.clips, "binds": r.binds, "rest_height": r.rest_height,
 			"lod_tris": r.lod_tris, "lod_to": r.lod_to, "paint": str(b.get("paint", "look")), "sex": str(b.get("sex", "m")),
-			"stand_in": bool(b.get("standIn", false)), "has_uv": r.has_uv, "albedo": str(b.get("albedo", "")), "tailor": b.get("tailor", {}), "axes": r.axes,
+			"stand_in": bool(b.get("standIn", false)), "weight": float(b.get("weight", 1.0)), "has_uv": r.has_uv, "albedo": str(b.get("albedo", "")), "tailor": b.get("tailor", {}), "axes": r.axes,
 			"source": "Built by characters/tools/build_crowd.gd from %s" % b.scene,
 		})
 		var e := ResourceSaver.save(res, out_dir + id + ".res", ResourceSaver.FLAG_COMPRESS)
@@ -68,5 +76,6 @@ func _build() -> String:
 		print("body %s: parts %s" % [id, str(r.get("parts", {}))])
 		for c: String in r.clips:
 			var k: Dictionary = r.clips[c]
-			print("clip %s/%s: %s rows %d+%d, %.2f s, ground %.3f, speed %.2f, seat %.2f" % [id, c, k.kind, k.row, k.frames, k.len, k.ground, k.speed, k.seat])
+			print("clip %s/%s: %s rows %d+%d, %.2f s, ground %.3f, speed %.2f, seat %.2f, slide %.1f%%, feet %s, palm to the thigh %s deg" % [id, c, k.kind, k.row, k.frames, k.len, k.ground, k.speed, k.seat,
+				float(k.slide) * 100.0, str(k.feet), str(k.get("palm_in", []))])
 	return ""

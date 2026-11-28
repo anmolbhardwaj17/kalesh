@@ -10,7 +10,9 @@
 ##            one more row equal to its first, so the shader's linear filter loops without a seam.
 ##   clips    id -> {row, frames, fps, len, kind, tags, ground (m: the lowest sole over the clip, the model is lowered
 ##            by it), speed (m/s at scale 1: a walk's own ground speed, read from the planted ball of the foot), seat (m: a sit's
-##            hip underside over its soles)}
+##            hip underside over its soles; P2-701: slide, a walk's planted ball slip as a share of the distance; feet,
+##            each sole over the ground in the first pose; palms, [{f, l, r}] the palm normals at the clip's quarters;
+##            palm_in, each palm's degrees off the line to the body's middle in the first pose)}
 ## Poses are read from the clips' tracks directly (no AnimationPlayer); the Root bone is left at rest, so a clip that
 ## travels is baked in place.
 extends RefCounted
@@ -18,6 +20,7 @@ extends RefCounted
 const Mixamo := preload("res://characters/mixamo.gd")
 const Retarget := preload("res://characters/tools/lead_retarget.gd")
 const Parts := preload("res://characters/crowd/crowd_parts.gd")
+const Measure := preload("res://characters/crowd/crowd_measure.gd")
 const P := "%GeneralSkeleton:"
 const UAL := "res://characters/rig/ual_clips.res"
 const LOCO := "res://characters/rig/loco_clips.res"
@@ -50,10 +53,18 @@ static func bake(scene: Node, clips: Dictionary, lods: Array, retarget := false,
 			b = sk.find_bone(bname)
 		bind_bone.append(b)
 	var root_xf := _to_root(sk, scene)
-	var merged := _merge(mi.mesh, skin, sk, bind_bone)
+	var src_mesh: Mesh = mi.mesh
+	# P2-701: a model whose mesh is not stored in its skeleton's rest space (the MakeHuman FBX keeps centimetres and
+	# Z up in the vertices and the turn in the bind poses) is first skinned into it, so the painter's rest inputs,
+	# the regions and the heights read metres with Y up like the mannequin's
+	var fixed := Measure.rest_space(src_mesh, skin, sk, bind_bone)
+	if not fixed.is_empty():
+		src_mesh = fixed.mesh
+		skin = fixed.skin
+	var merged := _merge(src_mesh, skin, sk, bind_bone)
 	if not merged.ok:
 		return merged
-	var anims := _clips_for(sk, clips, retarget)
+	var anims := _clips_for(sk, clips, retarget, bool(opts.get("hands", false)))
 	if anims.has("error"):
 		return {"ok": false, "error": anims.error}
 	# rows of every clip
@@ -76,6 +87,15 @@ static func bake(scene: Node, clips: Dictionary, lods: Array, retarget := false,
 	var foot: PackedInt32Array = merged.by_region[REGIONS.foot]
 	var hips: PackedInt32Array = merged.by_region[REGIONS.hips]
 	# the ball of each foot (the toes bone; the ankle where a model has none): what stays put while a foot is planted
+	# P2-701: each foot's own sole (a rest x left or right of the middle: the models face +Z, their left is +X)
+	var pos_all: PackedVector3Array = merged.pos
+	var sole_l := PackedInt32Array()
+	var sole_r := PackedInt32Array()
+	for v in foot:
+		if pos_all[v].x >= 0.0:
+			sole_l.append(v)
+		else:
+			sole_r.append(v)
 	var lf := sk.find_bone("LeftToes") if sk.find_bone("LeftToes") >= 0 else sk.find_bone("LeftFoot")
 	var rf := sk.find_bone("RightToes") if sk.find_bone("RightToes") >= 0 else sk.find_bone("RightFoot")
 	for id: String in table:
@@ -86,6 +106,7 @@ static func bake(scene: Node, clips: Dictionary, lods: Array, retarget := false,
 		var seat := INF
 		var feet_l := PackedVector3Array()
 		var feet_r := PackedVector3Array()
+		var soles := Vector2(-INF, -INF)
 		for f in int(e.frames):
 			var t := float(e.from) + float(e.len) * float(f) / float(e.frames)
 			var pose := _pose(a, tracks, sk, t)
@@ -104,6 +125,17 @@ static func bake(scene: Node, clips: Dictionary, lods: Array, retarget := false,
 			if f == 0:
 				_write(data, width, int(e.row) + int(e.frames), mats)
 			lows.append(_lowest(merged, mats, foot))
+			if f == 0 and not sole_l.is_empty() and not sole_r.is_empty():
+				soles = Vector2(_lowest(merged, mats, sole_l), _lowest(merged, mats, sole_r))
+			# P2-701: the palms at the quarters of the clip (frames 0, n/4, n/2, 3n/4), checked against the mannequin's
+			if f % maxi(1, int(e.frames) / 4) == 0 and f / maxi(1, int(e.frames) / 4) < 4:
+				var pl := Measure.palm_normal(sk, global, root_xf, "Left")
+				var pr := Measure.palm_normal(sk, global, root_xf, "Right")
+				if f == 0:
+					e["palms"] = []
+					e["palm_in"] = [Measure.palm_in_deg(pl, "Left"), Measure.palm_in_deg(pr, "Right")]
+				(e.palms as Array).append({"f": f, "l": [snappedf(pl.x, 0.001), snappedf(pl.y, 0.001), snappedf(pl.z, 0.001)],
+					"r": [snappedf(pr.x, 0.001), snappedf(pr.y, 0.001), snappedf(pr.z, 0.001)]})
 			if str(e.kind) in ["sit", "squat"]:
 				seat = minf(seat, _lowest(merged, mats, hips))
 			if lf >= 0 and rf >= 0:
@@ -114,7 +146,11 @@ static func bake(scene: Node, clips: Dictionary, lods: Array, retarget := false,
 		lows.sort()
 		var low := lows[lows.size() / 2]
 		e["ground"] = snappedf(low, 0.0001)
-		e["speed"] = snappedf(_walk_speed(feet_l, feet_r, float(e.len) / float(e.frames)), 0.001) if str(e.kind) == "walk" else 0.0
+		e["speed"] = snappedf(Measure.walk_speed(feet_l, feet_r, float(e.len) / float(e.frames)), 0.001) if str(e.kind) == "walk" else 0.0
+		# P2-701: how far the planted ball of the foot slips (a share of the distance walked) and each sole's height over
+		# the clip's ground in its first pose (m)
+		e["slide"] = snappedf(Measure.walk_slide(feet_l, feet_r, float(e.len) / float(e.frames), float(e.speed)), 0.0001) if str(e.kind) == "walk" else 0.0
+		e["feet"] = [snappedf(soles.x - low, 0.0001), snappedf(soles.y - low, 0.0001)] if soles.x > -INF else []
 		e["seat"] = snappedf(seat - low, 0.001) if seat < INF else 0.0
 		e.erase("cut")
 		e.erase("from")
@@ -126,7 +162,7 @@ static func bake(scene: Node, clips: Dictionary, lods: Array, retarget := false,
 	var parts := {}
 	if bool(opts.get("parts", false)):
 		_smooth_cloth(merged)
-	var levels := _lods(merged, lods)
+	var levels := _lods(merged, lods, bool(opts.get("cap", false)))
 	if bool(opts.get("parts", false)):
 		parts = Parts.add(merged, levels, sk, bind_bone, opts).parts
 	for i in levels.size():
@@ -212,10 +248,15 @@ static func _to_root(sk: Skeleton3D, scene: Node) -> Transform3D:
 
 
 ## The animation of every clip id, fitted to the skeleton: {id: Animation} or {error}.
-static func _clips_for(sk: Skeleton3D, clips: Dictionary, retarget: bool) -> Dictionary:
+## `hands` (P2-701, a MakeHuman body): the hands are laid as the mannequin's too (Retarget.hand_aims).
+static func _clips_for(sk: Skeleton3D, clips: Dictionary, retarget: bool, hands := false) -> Dictionary:
 	var out := {}
 	var libs := {}
 	var man: Skeleton3D = null
+	var hand_q := {}
+	if retarget and hands:
+		man = _skeleton((load(MANNEQUIN) as PackedScene).instantiate())
+		hand_q = Retarget.hand_aims(sk, man).q
 	for id: String in clips:
 		var src := str((clips[id] as Dictionary).get("src", ""))
 		var parts := src.split(":")
@@ -230,14 +271,24 @@ static func _clips_for(sk: Skeleton3D, clips: Dictionary, retarget: bool) -> Dic
 			key = "mx/" + str(info.category)
 			if not libs.has(key):
 				var lib := Mixamo.library(str(info.category))
-				libs[key] = Mixamo.for_skeleton(lib, sk) if lib != null else null
+				if lib != null and not hand_q.is_empty():
+					var q: Dictionary = Mixamo.aims(sk).q.duplicate()
+					q.merge(hand_q, true)
+					lib = Retarget.retarget(lib, sk, q)
+					for n in lib.get_animation_list():
+						Mixamo.scale_positions(lib.get_animation(n), sk.get_bone_rest(sk.find_bone("Hips")).origin.y)
+					libs[key] = lib
+				else:
+					libs[key] = Mixamo.for_skeleton(lib, sk) if lib != null else null
 		elif not libs.has(key):
 			var path := UAL if key == "ual" else LOCO
 			var lib: AnimationLibrary = load(path) if key in ["ual", "loco"] and ResourceLoader.exists(path) else null
 			if lib != null and retarget:
 				if man == null:
 					man = _skeleton((load(MANNEQUIN) as PackedScene).instantiate())
-				lib = Retarget.retarget(lib, sk, Retarget.aims(sk, man).q)
+				var q: Dictionary = Retarget.aims(sk, man).q.duplicate()
+				q.merge(hand_q, true)
+				lib = Retarget.retarget(lib, sk, q)
 			libs[key] = lib
 		var from: AnimationLibrary = libs[key]
 		if from == null or not from.has_animation(name):
@@ -460,34 +511,9 @@ static func _lowest(merged: Dictionary, mats: Array[Transform3D], list: PackedIn
 	return low
 
 
-## A walk's own ground speed (m/s): how fast a planted foot moves back under the body. A foot counts as planted while
-## the ball of the foot is within PLANT_M of its lowest height of the cycle (the ankle rolls over the sole and reads
-## 14 percent slow on the built walk; the ball stays put from foot flat to push off).
-const PLANT_M := 0.012
-
-
-static func _walk_speed(left: PackedVector3Array, right: PackedVector3Array, dt: float) -> float:
-	var n := left.size()
-	if n < 4:
-		return 0.0
-	var travel := 0.0
-	var time := 0.0
-	for foot: PackedVector3Array in [left, right]:
-		var low := INF
-		for p in foot:
-			low = minf(low, p.y)
-		for f in n:
-			var g := (f + 1) % n
-			if foot[f].y > low + PLANT_M or foot[g].y > low + PLANT_M:
-				continue
-			travel += Vector2(foot[g].x - foot[f].x, foot[g].z - foot[f].z).length()
-			time += dt
-	return travel / time if time > 0.0 else 0.0
-
-
 ## The index list of each detail level: the full mesh when it is already under a level's triangle count, else the
 ## engine's simplifier (ImporterMesh.generate_lods, meshoptimizer) and the level nearest the count.
-static func _lods(merged: Dictionary, lods: Array) -> Array:
+static func _lods(merged: Dictionary, lods: Array, cap := false) -> Array:
 	var full: PackedInt32Array = merged.idx
 	var im := ImporterMesh.new()
 	var arr := []
@@ -505,7 +531,11 @@ static func _lods(merged: Dictionary, lods: Array) -> Array:
 		var want := int(l.get("tris", 1000))
 		var best: PackedInt32Array = full
 		for c: PackedInt32Array in cands:
-			if absi(c.size() / 3 - want) < absi(best.size() / 3 - want):
+			if cap:
+				# P2-701: a level's triangles are a ceiling: the largest candidate not over it
+				if c.size() / 3 <= want and (best.size() / 3 > want or c.size() > best.size()):
+					best = c
+			elif absi(c.size() / 3 - want) < absi(best.size() / 3 - want):
 				best = c
 		out.append(best)
 	return out

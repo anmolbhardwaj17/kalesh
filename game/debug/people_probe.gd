@@ -2,7 +2,9 @@
 ## (game/ai/people.gd) and the ambient sound (game/audio/ambience.gd) of the streamed city, and can put a still sheet
 ## of crowd people into any scene for look checks; they never move the player. A child of the debug server, made on
 ## first use.
-##   people info | view {reach} | check | sheet {at, n, cols, spacing, clips, sex, tags, looks, seed, heading, clear}
+##   people info | view {reach} | check | sheet {at, n, cols, spacing, clips, sex, tags, looks, seed, heading, clear,
+##          body, phase, stools, plain} (P2-701: one body for all, a fixed clip phase 0..1, a stool under each sitter,
+##          that body in plain mid grey)
 ##          | survey {rect: [x0, z0, x1, z1], step} | lineup {at, bodies, spacing, count, dir, clear, solo, view} (P2-700, mh_lineup.gd)
 ##   audio  info | events {reset}
 extends Node
@@ -167,6 +169,7 @@ func _make_sheet(o: Dictionary) -> Dictionary:
 	var heading := deg_to_rad(float(o.get("heading", 180.0)))
 	var bodies := CrowdBodies.new()
 	bodies.name = "PeopleSheet"
+	bodies.all_bodies = true
 	scene.add_child(bodies)
 	if not bodies.setup(n, AABB(at - Vector3(200, 20, 200), Vector3(400, 60, 400))):
 		var err: String = bodies.error
@@ -174,6 +177,8 @@ func _make_sheet(o: Dictionary) -> Dictionary:
 		bodies.free()
 		return {"error": err}
 	_sheet = bodies
+	if bool(o.get("plain", false)) and str(o.get("body", "")) != "":
+		bodies.plain_grey(str(o.body))
 	var data := Looks.data()
 	var rng := RandomNumberGenerator.new()
 	rng.seed = int(o.get("seed", 7))
@@ -184,7 +189,15 @@ func _make_sheet(o: Dictionary) -> Dictionary:
 	var out := []
 	for i in n:
 		var sex := str(sexes[i % sexes.size()])
-		var body: String = bodies.bodies_of(sex)[0]
+		var body: String = bodies.bodies_of(sex)[0] if bodies.bodies_of(sex).size() > 0 else ""
+		# (P2-701) one body for the whole sheet (a MakeHuman body that the street does not draw yet)
+		if str(o.get("body", "")) != "":
+			body = str(o.body)
+			if not bodies.bodies.has(body):
+				return {"error": "sheet: no built body %s" % body}
+			sex = str(bodies.bodies[body].sex)
+		if body == "":
+			continue
 		var list := Looks.choices(data, sex, tags)
 		if not want.is_empty():
 			list = list.filter(func(c: Array) -> bool: return want.has(str(c[0].id)))
@@ -205,12 +218,35 @@ func _make_sheet(o: Dictionary) -> Dictionary:
 		var pos := at + Vector3(float(i % cols) * spacing, 0.0, -float(i / cols) * spacing * 1.6)
 		var lift := -float(k.get("seat", 0.0)) if bool(o.get("seated", false)) else 0.0
 		bodies.place(id, pos, heading, float(p.height), float(p.build), clip, lift)
-		bodies.play(id, clip, 1.0)
-		out.append({"id": id, "body": body, "look": p.look, "key": p.key, "age": p.age, "clip": clip, "pos": [pos.x, pos.y, pos.z], "height": snappedf(float(p.height), 0.01)})
+		bodies.play(id, clip, 1.0, float(o.phase) if o.has("phase") else NAN)
+		if bool(o.get("stools", false)) and str(k.get("kind", "")) == "sit" and float(k.get("seat", 0.0)) > 0.0:
+			_stool(bodies, pos, float(k.seat) * float(p.height) / float(bodies.bodies[body].rest_height), heading)
+		out.append({"id": id, "body": body, "look": p.look, "key": p.key, "age": p.age, "clip": clip, "pos": [pos.x, pos.y, pos.z], "height": snappedf(float(p.height), 0.01),
+			"kind": str(k.get("kind", "")), "speed": float(k.get("speed", 0.0)), "slide": float(k.get("slide", 0.0)), "feet": k.get("feet", []),
+			"seat": float(k.get("seat", 0.0)), "ground": float(k.get("ground", 0.0))})
 	var cam := get_viewport().get_camera_3d()
 	bodies.relevel(cam.global_position if cam != null else at)
+	bodies.flush_looks()
 	SimClock.sim_tick.connect(_tick_sheet)
 	return {"people": out, "info": bodies.info()}
+
+
+## (P2-701) A plain stool under a sitter of the sheet: a 0.4 m box whose top is the clip's seat (`seat` m over the
+## soles), under the hips (a little ahead of the model's origin; a person faces `heading`).
+func _stool(parent: Node3D, feet: Vector3, seat: float, heading: float) -> void:
+	var mesh := BoxMesh.new()
+	mesh.size = Vector3(0.4, seat, 0.4)
+	var m := StandardMaterial3D.new()
+	m.albedo_color = Color(0.36, 0.3, 0.24)
+	m.roughness = 0.9
+	mesh.material = m
+	var mi := MeshInstance3D.new()
+	mi.mesh = mesh
+	mi.name = "Stool"
+	var back := -Vector3(sin(heading), 0.0, -cos(heading))
+	mi.position = feet - back * 0.12 + Vector3(0.0, seat * 0.5, 0.0)
+	mi.rotation.y = PI - heading
+	parent.add_child(mi)
 
 
 ## (P2-700) The owner's raw MakeHuman bodies in a row beside 2 m poles (mh_lineup.gd); `clear` removes the row.

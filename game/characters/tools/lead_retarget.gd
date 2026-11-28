@@ -37,6 +37,60 @@ static func aims(sk: Skeleton3D, man: Skeleton3D) -> Dictionary:
 	return {"q": q, "deg": deg}
 
 
+## (P2-701) The turn of each hand (bone name -> Quaternion in its rest frame) that lays the model's hand as the
+## mannequin's lies: the finger direction (hand to the middle finger's root) and the palm (across the knuckles, index
+## to little) both, not only one direction; and each finger joint aimed at the mannequin's like a limb. A MakeHuman hand rests bent forward at the wrist with the palm turned down
+## and back; aimed by the forearm only, it hung palm up with the fingers curled forward in every clip. {q, deg}.
+static func hand_aims(sk: Skeleton3D, man: Skeleton3D) -> Dictionary:
+	var q := {}
+	var deg := {}
+	for side in ["Left", "Right"]:
+		var a := hand_frame(sk, side)
+		var b := hand_frame(man, side)
+		if a == Basis() or b == Basis():
+			continue
+		var r := (b * a.inverse()).orthonormalized().get_rotation_quaternion()
+		q[side + "Hand"] = r
+		deg[side + "Hand"] = snappedf(rad_to_deg(r.get_angle()), 0.1)
+		# each finger joint aimed at the mannequin's (its child's direction): a MakeHuman finger rests curled and its
+		# thumb spread, and the clips' curls on top of that closed the hand into a claw with the thumb out sideways
+		var chains := [["ThumbMetacarpal", "ThumbProximal"], ["ThumbProximal", "ThumbDistal"]]
+		for f in ["Index", "Middle", "Ring", "Little"]:
+			chains.append([f + "Proximal", f + "Intermediate"])
+			chains.append([f + "Intermediate", f + "Distal"])
+		for pair: Array in chains:
+			var fb := sk.find_bone(side + str(pair[0]))
+			var fc := sk.find_bone(side + str(pair[1]))
+			var mc := man.find_bone(side + str(pair[1]))
+			if fb < 0 or fc < 0 or mc < 0:
+				continue
+			var d_lead := sk.get_bone_rest(fc).origin.normalized()
+			var d_man := man.get_bone_rest(mc).origin.normalized()
+			if d_lead.angle_to(d_man) < 1e-4:
+				continue
+			q[side + str(pair[0])] = Quaternion(d_lead, d_man)
+			deg[side + str(pair[0])] = snappedf(rad_to_deg(d_lead.angle_to(d_man)), 0.1)
+	return {"q": q, "deg": deg}
+
+
+## The hand's layout in its own rest frame: columns finger direction, palm normal, their cross (Basis() when a finger
+## root is missing).
+static func hand_frame(sk: Skeleton3D, side: String) -> Basis:
+	var h := sk.find_bone(side + "Hand")
+	var m := sk.find_bone(side + "MiddleProximal")
+	var i := sk.find_bone(side + "IndexProximal")
+	var l := sk.find_bone(side + "LittleProximal")
+	if h < 0 or m < 0 or i < 0 or l < 0:
+		return Basis()
+	var inv := sk.get_bone_global_rest(h).basis.orthonormalized().inverse()
+	var o := sk.get_bone_global_rest(h).origin
+	var f := (inv * (sk.get_bone_global_rest(m).origin - o)).normalized()
+	var across := inv * (sk.get_bone_global_rest(i).origin - sk.get_bone_global_rest(l).origin)
+	var n := f.cross(across).normalized()
+	var x := n.cross(f).normalized()
+	return Basis(f, n, x)
+
+
 ## A copy of `lib` with every key of the aimed bones and their children turned (see above). Bones the clip leaves at
 ## rest but whose parent or self is aimed get a one key track, so they follow too.
 static func retarget(lib: AnimationLibrary, sk: Skeleton3D, q: Dictionary) -> AnimationLibrary:

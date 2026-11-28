@@ -427,13 +427,18 @@ func test_crowd_bodies_are_built_and_a_new_model_drops_in() -> void:
 		var built: Dictionary = (load(path) as Resource).get_meta("crowd", {})
 		t.ok((built.get("meshes", []) as Array).size() == (data.lods as Array).size(), "%s has a mesh for each detail level" % b.id)
 		var tris: PackedInt32Array = built.lod_tris
-		t.ok(tris[0] <= 9000 and tris[tris.size() - 1] <= 1200, "%s: the near level is under 9,000 triangles and the far one under 1,200 (%s)" % [b.id, str(tris)])
+		# P2-701: a row with its own lods (a MakeHuman body) keeps under its own ceilings
+		var near_max := int((b.lods[0] as Dictionary).tris) if b.has("lods") else 9000
+		var far_max := int((b.lods[-1] as Dictionary).tris) if b.has("lods") else 1200
+		t.ok(tris[0] <= near_max and tris[tris.size() - 1] <= far_max, "%s: the near level is under %d triangles and the far one under %d (%s)" % [b.id, near_max, far_max, str(tris)])
 		for c: String in data.clips:
 			t.ok((built.clips as Dictionary).has(c), "%s has the clip %s" % [b.id, c])
 		for c: String in built.clips:
 			var k: Dictionary = built.clips[c]
 			if str(k.kind) == "walk":
-				t.ok(float(k.speed) > 0.7 and float(k.speed) < 2.0, "%s/%s: a walk's own speed is a walk (%.2f m/s)" % [b.id, c, k.speed])
+				# P2-701: a jog (tag jog) runs faster than a walk
+				var top := 5.0 if (k.tags as Array).has("jog") else 2.0
+				t.ok(float(k.speed) > 0.7 and float(k.speed) < top, "%s/%s: a walk's own speed is a walk (%.2f m/s)" % [b.id, c, k.speed])
 			if str(k.kind) == "sit":
 				t.ok(float(k.seat) > 0.35 and float(k.seat) < 0.6, "%s/%s: a sit's seat is chair high (%.2f m)" % [b.id, c, k.seat])
 			if str(k.kind) == "stand":
