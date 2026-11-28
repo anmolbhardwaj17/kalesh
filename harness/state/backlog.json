@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-28T00:31:05.173Z",
+  "updated": "2026-11-28T00:32:06.170Z",
   "phases": [
     {
       "id": "P0",
@@ -23812,7 +23812,7 @@
       "agent": "art-director",
       "priority": 3,
       "kind": "art",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [
         "From P2-637: every new area sheet with photos in current_photos.json needs game/data/names/<area>.json (60 or more invented sign names, 8 or more kinds; names.test.mjs) in the same task, or main goes red."
@@ -23820,7 +23820,10 @@
       "created": "2026-11-27T14:55:29.552Z",
       "type": "art",
       "lane": "prep",
-      "started": "2026-11-27T23:56:21.327Z"
+      "started": "2026-11-27T23:56:21.327Z",
+      "done": "2026-11-28T00:32:06.145Z",
+      "summary": "Airport road references: sheets and studies terminal_3_forecourt, udaan_city_hotel_block, mehmaanpur, apron_perimeter_road, dhaula_kuan_cloverleaf; dated photos 4 to 6 per zone (Mehmaanpur and Dhaula Kuan stand-ins only: Commons has no photo of Mahipalpur or Dhaula Kuan); five names files; 5 board entries, 40 frames signed with the owner's standing approval; airport from public ground only. Checked (orchestrator): targetboard check ok 65 entries, 607 frames; names.test 241/241. PR #404.",
+      "commit": "f2fc5cba8"
     },
     {
       "id": "P2-592",
