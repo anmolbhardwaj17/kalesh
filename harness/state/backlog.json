@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-28T02:17:05.509Z",
+  "updated": "2026-11-28T02:18:18.932Z",
   "phases": [
     {
       "id": "P0",
@@ -26014,6 +26014,28 @@
       "created": "2026-11-28T02:09:14.563Z",
       "type": "look",
       "started": "2026-11-28T02:15:04.553Z"
+    },
+    {
+      "id": "P2-674",
+      "phase": "P2",
+      "title": "Checkpoint on main feab4256d: verify --quick and shots of merges since 72e9aac3",
+      "desc": "FAST BUILD checkpoint. Merges since 72e9aac3 include P2-640 road studs, P2-648 e-rickshaw, P2-650 crowd faces, P2-655 landmark haze, P2-658 power lines, P2-663/664 city night, P2-665 flyover lamps, P2-667 Rangeela cabin. Snapshot in .worktrees/verify.",
+      "accept": [
+        "verify --quick run once on the snapshot, failures listed with reasons (reruns once alone)",
+        "Shots of the visible merges read, at most 8, each answered against OWNER_EYE.md",
+        "Critic scores recorded with reality.mjs critic; every finding written as a fix task line",
+        "The report lists every frame, zone or object read with a pass or fail and the evidence (shot path or number); the reader is not the builder of the work",
+        "Every finding that is not a polish item becomes a task through task.mjs add with a type and acceptance, and polish items are collected into one task"
+      ],
+      "deps": [],
+      "agent": "verifier",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-28T02:18:18.931Z",
+      "type": "audit"
     }
   ]
 }
