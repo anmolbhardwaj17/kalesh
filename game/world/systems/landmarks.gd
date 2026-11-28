@@ -23,7 +23,10 @@ const Haze := preload("res://world/landmarks/landmark_haze.gd")
 const FloodLight := preload("res://world/landmarks/flood_light.gd")
 ## The haze ceiling of the skyline material (landmark_haze.gdshader; P2-312): past the scene fog a landmark stays a pale
 ## silhouette; high and far the next pass with the engine's fog takes over. Level 0 keeps the look's materials and fog.
-const HAZE_CAP := 0.7
+## (P2-677) 0.35, the scene fog at about 165 m, near the level 0 switch: 0.7 was set while fog_disabled dropped the
+## shader's FOG (no haze at all); once P2-655 let it draw, 0.7 washed the Red Fort at 2.5 km and Rashtrapati Bhavan at
+## 2.3 km into the haze (landmark_street_haze 0.000 and 0.010 luma over what is behind them).
+const HAZE_CAP := 0.35
 const HAZE_EVERY_S := 0.5
 
 ## Level distances (m) of the tiers without far slots in the file: [from, to] for levels 0, 1, 2 and the far one.
