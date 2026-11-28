@@ -119,8 +119,10 @@ func spawn(path: int, s: float, dir: float, speed: float, side: float) -> int:
 	w_alive[i] = 1
 	w_held[i] = 0
 	w_rate[i] = 1
-	w_true[i] = point(path, s, lat)
-	w_pos[i] = w_true[i]
+	var at0 := point(path, s, lat)
+	at0.y = ground_y(path, s, lat)
+	w_true[i] = at0
+	w_pos[i] = at0
 	w_head[i] = heading(path, s, dir)
 	w_seg[i] = 0
 	count += 1
@@ -429,6 +431,7 @@ func _move(i: int, dt: float) -> void:
 		_bucket_add(i)
 	# the drawn point: the path's frame, eased over a corner or a join so the body never jumps
 	var now := point(path, s, lat)
+	now.y = ground_y(path, s, lat)
 	w_true[i] = now
 	var wc := _wcell(now)
 	if wc != w_wcell[i]:
@@ -437,9 +440,15 @@ func _move(i: int, dt: float) -> void:
 		_world_add(i)
 	# it follows the frame at a walker's own pace plus a little, so a corner's or a join's side step is walked
 	var flat := Vector2(w_pos[i].x, w_pos[i].z).move_toward(Vector2(now.x, now.z), (v + CATCH_UP) * dt)
-	var next := Vector3(flat.x, now.y, flat.y)
-	# a kerb is stepped, not jumped: the height follows at a walking step's pace
-	next.y = move_toward(w_pos[i].y, now.y, 1.2 * dt)
+	# (P2-659) on the ground where the drawn point stands, a step taken where its edge is: the height of the walk grid
+	# between cells (ground_y), at the frame's point moved by how far the drawn point is off it. It used to follow the
+	# nearer cell's height at 1.2 m/s, which held a walker 0.19 m over the paving at the Sis Ganj gate step
+	var off := Vector2(flat.x - now.x, flat.y - now.z)
+	var y := now.y
+	if off.length_squared() > 1e-4:
+		var d := tangent(path, s)
+		y = ground_y(path, s + off.dot(d), lat + off.dot(Vector2(d.y, -d.x)))
+	var next := Vector3(flat.x, y, flat.y)
 	var step_v := Vector2(next.x - w_pos[i].x, next.z - w_pos[i].z)
 	if step_v.length() > 0.25 * dt:
 		w_head[i] = rotate_toward(w_head[i], atan2(step_v.x, -step_v.y), TURN * dt)

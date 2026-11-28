@@ -175,9 +175,10 @@ static func in_view(pp: Node, reach := 80.0, list := false) -> Dictionary:
 
 
 ## Where nobody may be: {people, inLane, inGeometry, offGround, overlaps, bad: [first 12: {id, kind, pose, why, pos}]}.
+## offMax: the most any person who walks or stands is off the ground under it (m), offMaxAt: who and where (P2-659).
 ## A sitting person rests on its seat, so only its lane is checked.
 static func check(pp: Node) -> Dictionary:
-	var out := {"people": pp.people.size(), "inLane": 0, "inGeometry": 0, "offGround": 0, "overlaps": 0, "bad": [], "closest": -1.0}
+	var out := {"people": pp.people.size(), "inLane": 0, "inGeometry": 0, "offGround": 0, "overlaps": 0, "bad": [], "closest": -1.0, "offMax": 0.0, "offMaxAt": {}}
 	if pp.bodies == null or pp.city == null:
 		return out
 	var space: PhysicsDirectSpaceState3D = pp.get_world_3d().direct_space_state
@@ -193,6 +194,17 @@ static func check(pp: Node) -> Dictionary:
 			why = "lane " + lane
 		elif str(p.pose) != "sit":
 			var pr: Dictionary = pp.scan.probe(space, null, at.x, at.z, at.y)
+			if str(pr.why) != "no ground" and str(pr.why) != "step" and absf(float(pr.y) - at.y) > float(out.offMax):
+				out.offMax = snappedf(absf(float(pr.y) - at.y), 0.001)
+				out.offMaxAt = {"id": ids[a], "kind": p.kind, "off": snappedf(at.y - float(pr.y), 0.001), "pos": [snappedf(at.x, 0.01), snappedf(at.y, 0.01), snappedf(at.z, 0.01)],
+					"where": str(pp.stands[int(p.stand)].def.id) if str(p.kind) == "stand" else str(pp.path_defs[int(p.home)].def.id)}
+				if str(p.kind) == "walk":
+					var ww := int(p.walker)
+					var wk2: RefCounted = pp.walk
+					out.offMaxAt["s"] = snappedf(wk2.w_s[ww], 0.01)
+					out.offMaxAt["lat"] = snappedf(wk2.w_lat[ww], 0.01)
+					out.offMaxAt["lagM"] = snappedf((wk2.w_true[ww] as Vector3).distance_to(wk2.w_pos[ww]), 0.01)
+					out.offMaxAt["cells"] = wk2.ground_cells(wk2.w_path[ww], wk2.w_s[ww], wk2.w_lat[ww])
 			if not pr.ok:
 				out.inGeometry += 1
 				why = str(pr.why)

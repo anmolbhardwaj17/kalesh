@@ -7,6 +7,11 @@ extends RefCounted
 
 const GRID_S := 0.5
 const GRID_L := 0.3
+## (P2-659) Two cells next to each other whose ground differs by more than this (m) may have a step between them: the
+## wake looks for its edge (people_layout.gd grid_steps). A walker stands on the ground of its side of an edge, and on
+## the line between the two cells' heights where there is none (a slope), never on the nearer cell's height alone
+## (the 0.5 m cell split by the Sis Ganj gate step held a walker 0.19 m over the paving).
+const STEP_TOL := 0.02
 
 ## Each path: {id, pts: PackedVector3Array, cum: PackedFloat32Array, len, half, ns, nl, free: PackedByteArray,
 ## occ: PackedByteArray, ys: PackedFloat32Array, ends: [[{path, end}], [{path, end}]] (joins at s 0 and at len),
@@ -22,6 +27,13 @@ var _cum: Array[PackedFloat32Array] = []
 var _free: Array[PackedByteArray] = []
 var _occ: Array[PackedByteArray] = []
 var _ys: Array[PackedFloat32Array] = []
+# step edges, as a fraction of the way from a cell to the next one (-1: none, the ground runs straight between them):
+# along (cell k to k + nl) and across (k to k + 1)
+var _es: Array[PackedFloat32Array] = []
+var _el: Array[PackedFloat32Array] = []
+# 1 where a cell's height is the ground the world gave (a blocked cell has one too: a bollard or a parked cart stands
+# on ground), 0 where the world gave none and the height is a guess (no ground, a top too high to be ground)
+var _gk: Array[PackedByteArray] = []
 
 ## A path from its centre line. The grid starts all free and flat at the line's own heights; the owner fills it with
 ## set_cell(). `half` is the walkable half width.
@@ -56,6 +68,15 @@ func add_path(id: String, pts: PackedVector3Array, half: float, weight := 1.0) -
 	_free.append(free)
 	_occ.append(occ)
 	_ys.append(ys)
+	var none := PackedFloat32Array()
+	none.resize(ns * nl)
+	none.fill(-1.0)
+	_es.append(none)
+	_el.append(none.duplicate())
+	var known := PackedByteArray()
+	known.resize(ns * nl)
+	known.fill(1)
+	_gk.append(known)
 	return paths.size() - 1
 
 
@@ -128,9 +149,14 @@ func cell(path: int, s: float, lat: float) -> int:
 	return i * nl + j
 
 
-func set_cell(path: int, i: int, j: int, free: bool, y: float) -> void:
+## `known`: 1 the height is the world's ground there, 0 a guess, -1 as it was (P2-659).
+func set_cell(path: int, i: int, j: int, free: bool, y: float, known := -1) -> void:
 	var p: Dictionary = paths[path]
 	var k := i * _nl[path] + j
+	if known >= 0:
+		var g := _gk[path]
+		g[k] = known
+		_gk[path] = g
 	var f := _free[path]
 	f[k] = 1 if free else 0
 	_free[path] = f
@@ -139,6 +165,89 @@ func set_cell(path: int, i: int, j: int, free: bool, y: float) -> void:
 	ys[k] = y
 	_ys[path] = ys
 	p.ys = ys
+
+
+## (P2-659) The step edge between cell k and the next one along (`along` true: k + nl) or across (k + 1), at fraction
+## `f` of the way (-1: none).
+func set_edge(path: int, k: int, along: bool, f: float) -> void:
+	var e := _es[path] if along else _el[path]
+	e[k] = f
+	if along:
+		_es[path] = e
+	else:
+		_el[path] = e
+
+
+## (P2-659) The ground under (s, lat) of a path: between the four cells round the point, a step edge kept sharp (the
+## side of it the point is on), a slope followed in a straight line; a cell whose height is a guess (no ground found there)
+## gives none when its neighbour has one. A blocked cell still gives its ground: a bollard on a walk step blocks the
+## cell past the step, and taking the free cell's height there held a walker 0.15 m over the paving (P2-659).
+func ground_y(path: int, s: float, lat: float) -> float:
+	var nl := _nl[path]
+	var length := _len[path]
+	var ys := _ys[path]
+	var fr := _gk[path]
+	var es := _es[path]
+	var i0 := clampi(floori(s / GRID_S), 0, _ns[path] - 2)
+	var s0 := minf(float(i0) * GRID_S, length)
+	var s1 := minf(float(i0 + 1) * GRID_S, length)
+	var fs := clampf((s - s0) / (s1 - s0), 0.0, 1.0) if s1 - s0 > 1e-4 else 0.0
+	var k := i0 * nl
+	if nl == 1:
+		return _pair(ys, fr, k, k + nl, fs, es[k])
+	var fj := lat / GRID_L + float(nl - 1) * 0.5
+	var j0 := clampi(floori(fj), 0, nl - 2)
+	var fl := clampf(fj - float(j0), 0.0, 1.0)
+	k += j0
+	var ea := es[k]
+	var eb := es[k + 1]
+	if ea >= 0.0 and eb >= 0.0:
+		# one edge across both lines: where it crosses the point's own line, then the side the point is on
+		var kk := k if fs < lerpf(ea, eb, fl) else k + nl
+		return _pair(ys, fr, kk, kk + 1, fl, -1.0)
+	var ra := _pair(ys, fr, k, k + nl, fs, ea)
+	var rb := _pair(ys, fr, k + 1, k + 1 + nl, fs, eb)
+	var va := fr[k] == 1 or fr[k + nl] == 1
+	var vb := fr[k + 1] == 1 or fr[k + 1 + nl] == 1
+	if va != vb:
+		return ra if va else rb
+	var el := _el[path][k + (nl if fs >= 0.5 else 0)]
+	if el >= 0.0:
+		return ra if fl < el else rb
+	return lerpf(ra, rb, fl)
+
+
+static func _pair(ys: PackedFloat32Array, fr: PackedByteArray, a: int, b: int, f: float, e: float) -> float:
+	if fr[a] != fr[b]:
+		return ys[a] if fr[a] == 1 else ys[b]
+	if e >= 0.0:
+		return ys[a] if f < e else ys[b]
+	return lerpf(ys[a], ys[b], f)
+
+
+## (P2-659) The four cells round (s, lat) for a check's report: index, height, ground known, free, step edges.
+func ground_cells(path: int, s: float, lat: float) -> Array:
+	var nl := _nl[path]
+	var i0 := clampi(floori(s / GRID_S), 0, _ns[path] - 2)
+	var j0 := clampi(floori(lat / GRID_L + float(nl - 1) * 0.5), 0, maxi(0, nl - 2))
+	var out := []
+	for k: int in [i0 * nl + j0, i0 * nl + j0 + 1, (i0 + 1) * nl + j0, (i0 + 1) * nl + j0 + 1]:
+		if k < _ys[path].size():
+			out.append([k, snappedf(_ys[path][k], 0.001), _gk[path][k], _free[path][k], snappedf(_es[path][k], 0.01), snappedf(_el[path][k], 0.01)])
+	return out
+
+
+## Whether cell k's height is the world's ground (P2-659).
+func ground_known(path: int, k: int) -> bool:
+	return _gk[path][k] == 1
+
+
+## The unit direction (x, z) of a path's line at s, toward its end.
+func tangent(path: int, s: float) -> Vector2:
+	var pts := _pts[path]
+	var i := _seg(_cum[path], s)
+	var d := Vector2(pts[i + 1].x - pts[i].x, pts[i + 1].z - pts[i].z)
+	return d.normalized() if d.length_squared() > 1e-9 else Vector2(0, -1)
 
 
 ## Marks (add true) or clears a standing body of radius `r` at world (x, z) in every path it touches.

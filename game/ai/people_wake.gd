@@ -125,6 +125,7 @@ static func step(pp: Node) -> void:
 		while not queue.is_empty() and Time.get_ticks_usec() < until:
 			var job: Array = queue.pop_back()
 			Layout.grid_row(pp, space, int(job[0]), int(job[1]))
+			Layout.grid_steps(pp, space, int(job[0]), int(job[1]))
 		if queue.is_empty():
 			pp._finish = 1
 	else:
