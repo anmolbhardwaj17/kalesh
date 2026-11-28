@@ -567,10 +567,15 @@ func haze_report(at: Array) -> Dictionary:
 func info() -> Dictionary:
 	var built := 0
 	var tris := 0
+	# (P2-696) builds still on the worker pool: at boot they hold its low priority threads, where a teleport's tile reads
+	# queue behind them (verify waits for 0 before its first teleport)
+	var pending := 0
 	for id: String in entries:
+		if int(entries[id].task) >= 0 and not entries[id].built:
+			pending += 1
 		if entries[id].built:
 			built += 1
 			var lv: Array = entries[id].result.get("levels", [])
 			if not lv.is_empty():
 				tris += int(lv[0].triangles)
-	return {"kit": entries.size(), "built": built, "level0Triangles": tris, "farSilhouettes": far_nodes.size()}
+	return {"kit": entries.size(), "built": built, "pending": pending, "level0Triangles": tris, "farSilhouettes": far_nodes.size()}

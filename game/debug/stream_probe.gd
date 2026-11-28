@@ -18,6 +18,8 @@
 ##   precision {x, z, distM, ...}  P2-200: 32 bit vertex error and jitter at a far place (precision_probe.gd)
 ##   lamps {lights, decals, halos, glow}  P2-075: the street lamp night rig A/B (street_lamps.gd set_ab): the real light
 ##                                cap (0 to 24) and the decals, halos and street glow on or off; {} answers the stats
+##   busy {ms, tasks}             P2-696: `tasks` (32) low priority worker pool tasks that end `ms` from now (pool_hog.gd):
+##                                the pool's low priority threads held, as a loaded machine held them (a test fault)
 ## It reads the game and moves the player the way a staging hook may; it changes nothing in the streaming code.
 extends Node
 
@@ -25,6 +27,7 @@ const Stats := preload("res://debug/perf_stats.gd")
 const TileReader := preload("res://world/streaming/tile_reader.gd")
 const WorldFrame := preload("res://geo/world_frame.gd")
 const StreamLayers := preload("res://debug/stream_layers.gd")
+const PoolHog := preload("res://debug/pool_hog.gd")
 ## Drawn meshes that are not a surface to stand on (the bake leaves them out of the colliders too).
 const NOT_GROUND := ["marking", "water", "underside"]
 ## The heading of a scripted drive looks this far along the path.
@@ -220,7 +223,10 @@ func hook(a: Array) -> Dictionary:
 			if lamps == null or not lamps.has_method("set_ab"):
 				return {"ok": false, "error": "stream(lamps): no street lamps in this scene (the stylised B look of the city makes them)"}
 			return {"ok": true, "result": lamps.set_ab(o)}
-	return {"ok": false, "error": "stream(cmd, opts): unknown cmd '%s' (info, path, record, probe, mem, holes, precision, layers, lamps, shadow, dressing)" % cmd}
+		"busy":
+			# P2-696: holds the pool's low priority threads for `ms` (pool_hog.gd), the repro of a loaded machine
+			return {"ok": true, "result": PoolHog.hold(float(o.get("ms", 0.0)), int(o.get("tasks", 32)))}
+	return {"ok": false, "error": "stream(cmd, opts): unknown cmd '%s' (info, path, record, probe, mem, holes, precision, layers, lamps, shadow, dressing, busy)" % cmd}
 
 
 # ---------------------------------------------------------------- the scripted drive
