@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-28T01:37:38.457Z",
+  "updated": "2026-11-28T01:38:27.919Z",
   "phases": [
     {
       "id": "P0",
@@ -23843,7 +23843,7 @@
       "agent": "art-director",
       "priority": 3,
       "kind": "art",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [
         "From P2-637: every new area sheet with photos in current_photos.json needs game/data/names/<area>.json (60 or more invented sign names, 8 or more kinds; names.test.mjs) in the same task, or main goes red."
@@ -23851,7 +23851,10 @@
       "created": "2026-11-27T14:55:29.552Z",
       "type": "art",
       "lane": "prep",
-      "started": "2026-11-28T01:14:08.929Z"
+      "started": "2026-11-28T01:14:08.929Z",
+      "done": "2026-11-28T01:38:27.898Z",
+      "summary": "Gurugram references: six area sheets (GG-01 to GG-H2) with mismatch tables and layout studies, six invented-name files, 33 dated Commons photos with licences, six board rows signed under the owner's standing words. Open lights are labelled stand-ins. Checked (orchestrator, merged with main): zonemap.test 27/27, targetboard.test, names.test 271, targetboard check ok (71 entries, 667 frames).",
+      "commit": "9169ecd83"
     },
     {
       "id": "P2-593",
