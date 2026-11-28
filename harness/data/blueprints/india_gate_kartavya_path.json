@@ -10546,5 +10546,2337 @@
    }
   ],
   "_trades": "Every trade of the batch has a card: the two new ones above (registered by B20-PROPS through assets.mjs, procedural placeholders until art arrives) and cafe (CP), office_lobby (GG-02), eatery and tea_stall (PD-02), phones, hotel, travel and money_change (ST-03), courier (AR-01) from other batches."
+ },
+ "hm01": {
+  "_doc": "The HM-01 zone study (P2-612, batch B16): Talaab Wali Gali, an invented place (block sheet nameKind invented) photographed at its real stand-in, the Hauz Khas Village lanes. Reach A, urban village nightlife. The box holds the lane Talaab Wali Gali (HM.json drawn HM-V3 on the real way 88213604, 2 m, walkers and scooters only), the back gali HM-V4, Hauz Khas road HM-V2 with its spur to the village chowk (the one road in for a vehicle), the first metres of the madrasa terraces HM-F1 and the east bank of the tank walk HM-L1 (a foot layer: zone_views.json walk_layers). Anchor: fairy lights over a lane two metres wide, at the name point [-2.402, -4.559]; interiors: the bar with a terrace (the hub of M26, HM.json places [-2.375, -4.555]) and two stairwells. Edge items: the Deer Park gate [-2.237, -4.483] 13 m east of the box, and the Hauz Khas Metro gate front on the station road off Aurobindo Marg [-1.238, -5.259] (about 1.1 km from the box). Tiles -10_18 and -10_17, outside the pilot set. No drawn area: held in india_gate_kartavya_path.json until the HM-01 fronts task (B16-HM01-F) draws talaab_wali_gali and moves it. The bake ignores this place. Respect rule: no drunk or mocked person is a subject; terraces built empty or with silhouettes; real bar and brand names never copied (names from game/data/names/talaab_wali_gali.json).",
+  "zone": "HM-01",
+  "task": "P2-612",
+  "made": "2026-11-28",
+  "study": "harness/design/areas/talaab_wali_gali_layout_study.md (Plan [1] the fairy light lane, [2] the bar with a terrace, [3] the two stairwells, [4] the ruin wall end, [5] the boutique row; P2-590); talaab_wali_gali.md (photos C1 to C4); the block sheet row HM-01; target board hm01_talaab_wali_gali; HM.json drawn, places, gates, belts, waysIn, routes m26-tail",
+  "corridor": {
+   "x": [
+    -2.5,
+    -2.25
+   ],
+   "y": [
+    -4.75,
+    -4.25
+   ],
+   "lengthM": 791,
+   "_note": "walkable length at ground level inside the box: the lane, the back gali, Hauz Khas road and its spur, the madrasa terrace start and the tank walk east bank (filled by the build)"
+  },
+  "lines": {
+   "_doc": "Centre lines from final_network.json (signed and locked).",
+   "lane": "Talaab Wali Gali HM-V3 from the madrasa gate [-2.425, -4.614] north-east to the chowk [-2.314, -4.482] (2 m, open, foot and scooter)",
+   "back_gali": "HM-V4 from the chowk [-2.314, -4.482] north and round to the lane at [-2.388, -4.533] (2 m)",
+   "road": "Hauz Khas road HM-V2 from the chowk east to the Deer Park gate [-2.237, -4.483] (5 m) and the spur f400623281.0 north (6 m)",
+   "tank_walk": "the tank walk HM-L1 (foot layer, 10 m below the terraces) along the east bank from [-2.467, -4.405] to [-2.496, -4.62]"
+  },
+  "section": {
+   "_doc": "Every lane of HM-01 inside its box (every final_network.json piece with a point in box_km is in one lane). The foot layer HM-L1 (final_network.json footLayers) is ground too: zone_views.json walk_layers. A lane whose pieces carry two statuses (a split id) names both.",
+   "lanes": [
+    {
+     "lane": "gali",
+     "pieces": [
+      "HM-V3"
+     ],
+     "name": "Talaab Wali Gali, the lane of bars and boutiques from the chowk to the madrasa gate, two metres between faces (open to walkers and scooters)",
+     "width_m": 2,
+     "access": {
+      "car": false,
+      "auto": false,
+      "scooter": true,
+      "foot": true
+     },
+     "level": 0,
+     "status": "open",
+     "in_box_m": 180,
+     "tile": [
+      "-10_17",
+      "-10_18"
+     ],
+     "photo": "hm01 day_p1 (2022-06-24, the lane with boards stacked four floors and wires)",
+     "rows": [
+      {
+       "part": "both",
+       "photos": "four and five storey fronts on the lane edge, boards on every floor, stair doors, scooters along one side (C1)"
+      }
+     ]
+    },
+    {
+     "lane": "back_gali",
+     "pieces": [
+      "HM-V4"
+     ],
+     "name": "the back gali round the north of the village to the lane (open to walkers and scooters)",
+     "width_m": 2,
+     "access": {
+      "car": false,
+      "auto": false,
+      "scooter": true,
+      "foot": true
+     },
+     "level": 0,
+     "status": "open",
+     "in_box_m": 196,
+     "tile": [
+      "-10_17",
+      "-10_18"
+     ],
+     "photo": "hm01 day_p1 (2022-06-24, form only: the same build)",
+     "rows": [
+      {
+       "part": "both",
+       "photos": "stairwells with iron gates, tanks and wires, plain backs"
+      }
+     ]
+    },
+    {
+     "lane": "village_road",
+     "pieces": [
+      "HM-V2",
+      "f400623281.0"
+     ],
+     "name": "Hauz Khas road and its spur at the village chowk (open; the one road in for a vehicle)",
+     "width_m": [
+      5,
+      6
+     ],
+     "access": {
+      "car": false,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "level": 0,
+     "status": "open",
+     "in_box_m": 81,
+     "tile": [
+      "-10_17"
+     ],
+     "photo": "wanted (online search): a dated photo of the Hauz Khas Village chowk at closing time",
+     "rows": [
+      {
+       "part": "both",
+       "photos": "the car park, the auto stand, the Deer Park wall on the east"
+      }
+     ]
+    },
+    {
+     "lane": "madrasa_terrace",
+     "pieces": [
+      "HM-F1"
+     ],
+     "name": "the madrasa terraces on foot from the gate (HM-02; its first metres in this box)",
+     "width_m": 3,
+     "access": {
+      "car": false,
+      "auto": false,
+      "scooter": false,
+      "foot": true
+     },
+     "level": 0,
+     "status": "open",
+     "in_box_m": 89,
+     "tile": [
+      "-10_18"
+     ],
+     "photo": "hm02 day_p3 (2022-05-15, the arcade, the lawn and the path)",
+     "rows": [
+      {
+       "part": "both",
+       "photos": "the ruin wall, the gate and the ticket window"
+      }
+     ]
+    }
+   ]
+  },
+  "plots": [
+   {
+    "id": "L1",
+    "side": "both",
+    "x": [
+     -2.43,
+     -2.38
+    ],
+    "y": [
+     -4.62,
+     -4.53
+    ],
+    "what": "the fairy light lane, the narrow south half of Talaab Wali Gali (the anchor)",
+    "buildings": "village houses of four and five storeys (13 to 18 m) on 3 to 5 m plots, balconies and stairs over the lane, terrace tops at about 12 m",
+    "frontage": "boards stacked on every floor, street doors of bars and cafes with a stair up, boutiques with hung clothes, fairy light strings zigzag across the lane at 4 to 8 m",
+    "trades": [
+     "bar",
+     "cafe",
+     "boutique",
+     "tattoo_studio"
+    ],
+    "evidence": "HM.json drawn HM-V3 and the name point [-2.402, -4.559]; block sheet anchor; talaab_wali_gali.md C1 (2022-06-24)"
+   },
+   {
+    "id": "B1",
+    "side": "east",
+    "x": [
+     -2.39,
+     -2.36
+    ],
+    "y": [
+     -4.57,
+     -4.54
+    ],
+    "what": "the bar with a terrace (the hub of M26)",
+    "buildings": "a five storey house with a street door and a stair, a rooftop terrace with low seats, a cane lamp, palms in pots and a parapet of lamps",
+    "frontage": "a lit board over the street door, a bouncer stool, a menu stand",
+    "trades": [
+     "bar"
+    ],
+    "evidence": "HM.json places (The bar with a terrace (hub) [-2.375, -4.555]); layout study [2]; C2 (2012, old: the terrace mood only)"
+   },
+   {
+    "id": "L2",
+    "side": "both",
+    "x": [
+     -2.385,
+     -2.31
+    ],
+    "y": [
+     -4.535,
+     -4.48
+    ],
+    "what": "the boutique row, the north half of the lane to the chowk",
+    "buildings": "three to five storey houses, a few old three storey houses",
+    "frontage": "clothes hung out front, gallery boards, a chai kiosk, a hookah bar door",
+    "trades": [
+     "boutique",
+     "gallery",
+     "tea_stall",
+     "cafe"
+    ],
+    "evidence": "layout study [5]; C1"
+   },
+   {
+    "id": "S1",
+    "side": "both",
+    "x": [
+     -2.4,
+     -2.32
+    ],
+    "y": [
+     -4.52,
+     -4.43
+    ],
+    "what": "the back gali and its two stairwells",
+    "buildings": "plain backs of four storeys with tanks on the roofs",
+    "frontage": "two stairwells with iron gates up to the terraces, painted arrows, bins",
+    "trades": [],
+    "evidence": "block sheet interiors (Two stairwells); layout study [3]"
+   },
+   {
+    "id": "C1",
+    "side": "east",
+    "x": [
+     -2.32,
+     -2.25
+    ],
+    "y": [
+     -4.5,
+     -4.465
+    ],
+    "what": "the village chowk: the car park and the auto stand at closing time",
+    "buildings": "low shops and a two storey block at the chowk",
+    "frontage": "a paved car park, an auto line, a tea stall, a guard",
+    "trades": [
+     "tea_stall"
+    ],
+    "evidence": "HM.json places (Village chowk [-2.3, -4.49]); routes m26-tail (the tail ends here)"
+   },
+   {
+    "id": "R1",
+    "side": "south-west",
+    "x": [
+     -2.47,
+     -2.42
+    ],
+    "y": [
+     -4.63,
+     -4.5
+    ],
+    "what": "the ruin wall end: village houses climbing against the madrasa wall over the tank",
+    "buildings": "five floor houses with balconies and air conditioners pressed on the ruin wall",
+    "frontage": "the gate of the ruins with its ticket window at [-2.425, -4.614]",
+    "trades": [],
+    "evidence": "HM.json gates (The madrasa gate: a ticket window); layout study [4]; C4 (2009, old: height and packing)"
+   },
+   {
+    "id": "D1",
+    "side": "east",
+    "x": [
+     -2.27,
+     -2.25
+    ],
+    "y": [
+     -4.75,
+     -4.25
+    ],
+    "what": "the Deer Park wall at the east seam (belt HM-01 to Z-DEER, width 0)",
+    "buildings": "none: a rubble wall 2.5 m with trees over it",
+    "frontage": "the backs of the village houses",
+    "trades": [],
+    "evidence": "HM.json belts HM-01 to Z-DEER (seam: the Deer Park wall)"
+   }
+  ],
+  "anchors": {
+   "_doc": "The block sheet anchor of HM-01: fairy lights over a lane two metres wide; the bar is the M26 hub, the gate the way into HM-02.",
+   "fairy_lane": {
+    "plot": "L1",
+    "at": [
+     -2.402,
+     -4.559
+    ],
+    "world": [
+     -1780.4,
+     5026.2
+    ],
+    "note": "the name point of Talaab Wali Gali on HM-V3: the strings span the lane from 20 m south to 30 m north; views hm01_fairy_lane, hm01_top"
+   },
+   "bar_terrace": {
+    "plot": "B1",
+    "at": [
+     -2.375,
+     -4.555
+    ],
+    "world": [
+     -1753.4,
+     5022.2
+    ],
+    "note": "the bar with a terrace (HM.json places), 23 m from the lane by its street door and stair; view hm01_bar_terrace"
+   },
+   "madrasa_gate": {
+    "plot": "R1",
+    "at": [
+     -2.425,
+     -4.614
+    ],
+    "world": [
+     -1803.4,
+     5081.2
+    ],
+    "note": "the ticket window in the ruin wall at the end of the lane (HM.json gates); view hm01_madrasa_gate"
+   },
+   "chowk": {
+    "plot": "C1",
+    "at": [
+     -2.3,
+     -4.49
+    ],
+    "world": [
+     -1678.4,
+     4957.2
+    ],
+    "note": "the car park and the auto stand at closing time (HM.json places; M26 tail ends here); view hm01_chowk"
+   }
+  },
+  "sightlines": [
+   {
+    "id": "lights_over_lane",
+    "what": "the fairy light strings from hm01_fairy_lane",
+    "band": "bearing 0 to 40 up the lane, 4 to 8 m up",
+    "rule": "the strings read as a canopy over the lane; no board or balcony hides the run for more than one span"
+   },
+   {
+    "id": "gate_at_lane_end",
+    "what": "the ruin wall and the gate from hm01_madrasa_gate",
+    "band": "bearing 190 to 225",
+    "rule": "the gate and the ticket window close the lane; the dome tops of the madrasa show over the wall"
+   },
+   {
+    "id": "respect",
+    "what": "the whole zone",
+    "band": "every view",
+    "rule": "no drunk or mocked person is a subject; real bar and brand names never copied (names from game/data/names/talaab_wali_gali.json)"
+   }
+  ],
+  "wires": {
+   "what": "wires at every floor across the lane, cables bundled on the fronts (C1); the fairy light strings on their own spans",
+   "rule": "wires and strings never below 3 m over the lane"
+  },
+  "parking": {
+   "what": "scooters and bikes parked solid along one side of the lane; no car stops in the lane; cars and autos at the chowk car park",
+   "evidence": "layout study Parking; C1"
+  },
+  "signage": {
+   "scripts": "English with some Hindi",
+   "mix": "the layout study mix: 40 percent bars and cafes, 25 percent boutiques and galleries, 15 percent studios, 20 percent rooms and notices; boards stacked on every floor, flex and painted tin, neon tubes, wooden hanging signs on boutiques; names from game/data/names/talaab_wali_gali.json"
+  },
+  "trades": {
+   "_doc": "The trades of HM-01, each with its room net card. New trades are named after the future area: tex_room_talaab_wali_gali_<trade>_net and _night.",
+   "rows": [
+    {
+     "trade": "bar",
+     "card": "tex_room_cyber_adda_bar_net",
+     "what": "the bars on the upper floors with a street door and a stair (the GG-01 card); the hub bar with a terrace (M26)",
+     "plots": [
+      "L1",
+      "B1"
+     ]
+    },
+    {
+     "trade": "cafe",
+     "card": "tex_room_cp_inner_circle_cafe_net",
+     "what": "cafes on the upper floors (the CP card)",
+     "plots": [
+      "L1",
+      "L2"
+     ]
+    },
+    {
+     "trade": "boutique",
+     "card": "tex_room_chandni_chowk_galis_boutique_net",
+     "what": "boutiques with clothes hung out front (the B2 card)",
+     "plots": [
+      "L1",
+      "L2"
+     ]
+    },
+    {
+     "trade": "tattoo_studio",
+     "card": "tex_room_talaab_wali_gali_tattoo_studio_net",
+     "night": "tex_room_talaab_wali_gali_tattoo_studio_night",
+     "new": true,
+     "what": "a tattoo studio up a stair: a padded chair, a lamp on an arm, framed designs on the wall; NEW",
+     "plots": [
+      "L1"
+     ]
+    },
+    {
+     "trade": "gallery",
+     "card": "tex_room_talaab_wali_gali_gallery_net",
+     "night": "tex_room_talaab_wali_gali_gallery_night",
+     "new": true,
+     "what": "a small gallery: white walls, framed prints, a spot track, a desk at the door; NEW",
+     "plots": [
+      "L2"
+     ]
+    },
+    {
+     "trade": "tea_stall",
+     "card": "tex_room_tea_stall_net",
+     "what": "the chai kiosk in the lane and the tea stall at the chowk (the PD-02 card)",
+     "plots": [
+      "L2",
+      "C1"
+     ]
+    }
+   ]
+  },
+  "delta": {
+   "batch": "b16_delta",
+   "props": [
+    "fairy_light_span"
+   ],
+   "shared": [
+    "rooftop_bar_canopy",
+    "led_string_facade",
+    "veg_palm",
+    "parked_auto"
+   ],
+   "library": [
+    "kit_upboards",
+    "kit_stack",
+    "kit_ac",
+    "kit_tank",
+    "kit_grille_door",
+    "kit_stair",
+    "kit_balcony",
+    "parked_scooter",
+    "parked_auto",
+    "parked_hatch",
+    "plot_stand_sign",
+    "kit_goods_rack",
+    "plot_lamp_lantern"
+   ],
+   "polish": [
+    "lamp_cane_hanging"
+   ]
+  },
+  "per100m": {
+   "_doc": "Prop counts per 100 m of both sides of the lane and the back gali (ring hm01_lane) and once at the places. From talaab_wali_gali.md C1 to C4 and the layout study.",
+   "props": {
+    "lane": {
+     "_doc": "per 100 m of both sides of Talaab Wali Gali and the back gali",
+     "fairy_light_span": [
+      4,
+      8
+     ],
+     "kit_upboards": [
+      6,
+      12
+     ],
+     "kit_stack": [
+      2,
+      5
+     ],
+     "kit_cables": [
+      4,
+      8
+     ],
+     "kit_ac": [
+      6,
+      12
+     ],
+     "parked_scooter": [
+      6,
+      14
+     ],
+     "kit_grille_door": [
+      1,
+      3
+     ],
+     "plot_stand_sign": [
+      1,
+      3
+     ],
+     "kit_goods_rack": [
+      1,
+      3
+     ],
+     "dustbin_street": [
+      0,
+      2
+     ],
+     "electric_box": [
+      1,
+      2
+     ]
+    },
+    "once": {
+     "hm01_fairy_lane": {
+      "fairy_light_span": [
+       6,
+       10
+      ],
+      "led_string_facade": [
+       2,
+       4
+      ],
+      "kit_upboards": [
+       6,
+       10
+      ],
+      "_note": "the strings zigzag over the narrow south half of the lane (the anchor)"
+     },
+     "hm01_bar": {
+      "rooftop_bar_canopy": [
+       1,
+       1
+      ],
+      "veg_palm": [
+       2,
+       4
+      ],
+      "plot_lamp_lantern": [
+       1,
+       3
+      ],
+      "kit_stair": [
+       1,
+       1
+      ],
+      "plot_stand_sign": [
+       1,
+       1
+      ],
+      "_note": "the street door, the stair and the terrace with palms in pots and a cane lamp (C2); lamp_cane_hanging stands in as plot_lamp_lantern until its P2-308 row"
+     },
+     "hm01_stairwells": {
+      "kit_stair": [
+       2,
+       2
+      ],
+      "kit_grille_door": [
+       2,
+       2
+      ],
+      "kit_tank": [
+       2,
+       4
+      ],
+      "_note": "the two stairwells of the block sheet with iron gates"
+     },
+     "hm01_chowk": {
+      "parked_auto": [
+       3,
+       8
+      ],
+      "parked_hatch": [
+       2,
+       6
+      ],
+      "tea_stall": [
+       1,
+       1
+      ],
+      "lamp_street_pole": [
+       1,
+       2
+      ],
+      "_note": "the car park and the auto stand at closing time (M26 tail)"
+     }
+    }
+   },
+   "life": {
+    "_doc": "life evidence for zone_views.json HM-01 rows",
+    "day": "talaab_wali_gali.md C1 (2022-06-24: a man walking, scooters parked, a van); light by day (layout study)",
+    "dusk": "C2 (2012, old: terrace mood); busy from 19:00 (layout study Vehicles and crowd); STAND-IN for the lane light (P2-612: a Paharganj lane with string lights, 2015)",
+    "night": "busy from 19:00 to 01:00 with young walkers and delivery riders, bouncers at two doors (layout study); C3 (2014, old: the warm lounge light)",
+    "vehicles": "scooters and delivery bikes in the lane; autos and cars only at the chowk"
+   }
+  },
+  "views": {
+   "record": "harness/data/zone_views.json HM-01: 8 eye views and 1 top view at 320 m, each on walkable ground (node tools/plots/zone_ground.mjs --zone HM-01; walk_layers HM-L1 for hm01_tank_backs)",
+   "board": "harness/data/benchmark.json views hm01_<view>_<day|dusk|night> (27) at hours 15, 19 and 22, each with zone HM-01",
+   "target": "harness/data/target_board.json hm01_talaab_wali_gali (zone HM-01)",
+   "names": [
+    "hm01_top",
+    "hm01_fairy_lane",
+    "hm01_bar_terrace",
+    "hm01_madrasa_gate",
+    "hm01_lane_down",
+    "hm01_chowk",
+    "hm01_back_gali",
+    "hm01_tank_backs",
+    "hm01_deer_gate"
+   ]
+  },
+  "landmarks": {
+   "deer_park_gate": "edge item: the Deer Park gate on the village road (HM.json gates [-2.237, -4.483]), 13 m east of the box at the end of Hauz Khas road; seen from hm01_deer_gate; the gate piers and the park wall, built by B16-HM02-E with the Deer Park",
+   "hauz_khas_metro_gate": "edge item (ZONE_BATCHES.md stations: the Hauz Khas gate, gate front only): the Hauz Khas Metro gate (Yellow Line, HM.json metroGates [-1.238, -5.259], built false) at the end of the station road HM-H1 off Aurobindo Marg, about 1.1 km south-east of the box; no fixed view of this zone sees it; built with the station kits by B16-HM01-E and judged from its own spot shot on HM-H1",
+   "madrasa_wall": "the ruin wall of the madrasa at the south-west end of the lane (belt HM-01 to HM-02, seam: the ruin wall and the water)"
+  },
+  "uses": "M26 end (the tail from Aurobindo Marg to the village chowk, route m26-tail; the undercover ride ends at the bar). Chain 5 Reel Pinky. Night fares with twists. Schedule nightlife."
+ },
+ "hm02": {
+  "_doc": "The HM-02 zone study (P2-612, batch B16): the Hauz Khas tank and madrasa ruins, a real place (block sheet nameKind real). Reach A, ruins over water, on foot inside (HM.json waysIn: no vehicle, the gate at the end of Talaab Wali Gali). The box holds no road: its ground is the madrasa terrace walk HM-F1 (HM.json drawn, 3 m, foot only, its west half in the box) and the tank walk HM-L1 (HM.json and final_network.json footLayers, on the map data way 88213147, 10 m below the terraces), named in zone_views.json walk_layers as RL-04 names its garden walk (P2-607). Anchor: the tomb dome above the water, at the HM.json place [-2.487, -4.657], 13 m east of the box at the corner of the madrasa L (tile -10_18): it stays at its signed point (knowledge P2-608) and its views look at it from inside the box. Interiors: the ruin halls, open. Owner pick: the Deer Park beside the tank (LANDMARKS_BY_DISTRICT.md) has room: it is the drawn zone Z-DEER north and east of the tank (park with a deer enclosure, open on foot by its gates), seen from hm02_deer_park_edge and built by B16-HM02-E. Tiles -11_18, -11_17 and -11_16, outside the pilot set. No drawn area: held in india_gate_kartavya_path.json until the HM-02 fronts task (B16-HM02-F) draws hauz_khas_tank and moves it. The bake ignores this place. Respect rule (GAME.md): monuments, lawns and ruins from public visiting ground only; no worshipper is a subject; the mosques, dargahs and shrines of Mehrauli are quiet ground, shown from outside as architecture; the tomb of Firoz Shah is shown from the lawn as a building.",
+  "zone": "HM-02",
+  "task": "P2-612",
+  "made": "2026-11-28",
+  "study": "harness/design/areas/hauz_khas_tank_layout_study.md (Plan [1] the tomb dome, [2] the tank, [3] the madrasa arcade, [4] the sunken passage, [5] the arched hall, [6] the Deer Park; P2-590); hauz_khas_tank.md (photos C1 to C9); the block sheet row HM-02; target board hm02_hauz_khas_tank; HM.json drawn HM-F1, footLayers HM-L1, places, gates, belts, waysIn, zones Z-DEER",
+  "corridor": {
+   "x": [
+    -2.75,
+    -2.5
+   ],
+   "y": [
+    -4.75,
+    -4
+   ],
+   "lengthM": 459,
+   "_note": "walkable length inside the box: the terrace walk and the tank walk (filled by the build); the box holds no road"
+  },
+  "lines": {
+   "_doc": "Centre lines from final_network.json (signed and locked).",
+   "terrace": "HM-F1 from the madrasa gate [-2.425, -4.614] west, south to the tomb corner [-2.478, -4.655] and west along the west wing to [-2.565, -4.648] (3 m, open, foot only)",
+   "tank_walk": "HM-L1 Tank walk round the tank from [-2.646, -4.542] by the west bank [-2.741, -4.37], the north bank [-2.6, -4.345] and the east bank to [-2.567, -4.596] (foot layer, level 0, 10 m below the terraces)"
+  },
+  "section": {
+   "_doc": "Every lane of HM-02 inside its box (every final_network.json piece with a point in box_km is in one lane). The foot layer HM-L1 (final_network.json footLayers) is ground too: zone_views.json walk_layers. A lane whose pieces carry two statuses (a split id) names both.",
+   "lanes": [
+    {
+     "lane": "madrasa_terrace",
+     "pieces": [
+      "HM-F1"
+     ],
+     "name": "the madrasa terraces on foot: from the gate along the north wing to the tomb at the corner and out along the west wing, 10 m above the tank (open, foot only)",
+     "width_m": 3,
+     "access": {
+      "car": false,
+      "auto": false,
+      "scooter": false,
+      "foot": true
+     },
+     "level": 0,
+     "status": "open",
+     "in_box_m": 32,
+     "tile": [
+      "-11_18"
+     ],
+     "photo": "hm02 day_p3 (2022-05-15, the arcade, the lawn, the stone path and the hedge)",
+     "rows": [
+      {
+       "part": "north (tank)",
+       "photos": "a railing over the drop, the lawn strip, the water below (C3)"
+      },
+      {
+       "part": "south (halls)",
+       "photos": "the pillared arcade, the domed chhatris, open ruin halls (C3, C8, C9)"
+      }
+     ]
+    }
+   ]
+  },
+  "plots": [
+   {
+    "id": "T1",
+    "side": "centre",
+    "x": [
+     -2.74,
+     -2.45
+    ],
+    "y": [
+     -4.6,
+     -4.33
+    ],
+    "what": "the tank: flat dark green water with a dead tree standing in it (no building)",
+    "buildings": "none: the water, a stone and rubble retaining wall, a paved walk on the far bank",
+    "frontage": "the tank walk round it, single galvanised lamp posts, big neem, kikar and mango on the banks",
+    "trades": [],
+    "evidence": "HM.json footLayers HM-L1; layout study [2]; hauz_khas_tank.md C1 (2024-10-13), C2 (2024-07-09), C6 (2013, old: the light)"
+   },
+   {
+    "id": "M1",
+    "side": "south",
+    "x": [
+     -2.57,
+     -2.48
+    ],
+    "y": [
+     -4.68,
+     -4.64
+    ],
+    "what": "the madrasa west wing: the two storey arcade of pillars on the tank bank, the domed chhatris on its roof line",
+    "buildings": "grey rubble stone and plaster with sandstone trim, about 12 m high on a stepped base, 60 m long; domes 6 to 9 m across",
+    "frontage": "the terrace walk with a railing over the drop, a mown lawn and a clipped hedge on the land side",
+    "trades": [],
+    "evidence": "HM.json drawn HM-F1 (the terraces); layout study [3]; C3 (2022-05-15)"
+   },
+   {
+    "id": "H1",
+    "side": "south",
+    "x": [
+     -2.55,
+     -2.5
+    ],
+    "y": [
+     -4.7,
+     -4.66
+    ],
+    "what": "the open ruin halls behind the arcade (the interiors of the block sheet) and the sunken passage",
+    "buildings": "halls 6 to 9 m high, floors open to the sky, broken arches, a jali window",
+    "frontage": "rubble steps down, a dark arch with a lit far end",
+    "trades": [],
+    "evidence": "block sheet interiors (Ruin halls, open); layout study [4], [5]; C8 (2017, old), C9 (2013, old)"
+   },
+   {
+    "id": "L1",
+    "side": "south-west",
+    "x": [
+     -2.66,
+     -2.57
+    ],
+    "y": [
+     -4.66,
+     -4.59
+    ],
+    "what": "the madrasa lawn and the west end of the wing",
+    "buildings": "none: a mown lawn 15 to 25 m deep, a stone path, a green mesh fence",
+    "frontage": "the end of the west wing: a drop to the water, a guard at night (HM.json drawn HM-F1 ends)",
+    "trades": [],
+    "evidence": "HM.json drawn HM-F1 (ends); C3; layout study Setbacks"
+   },
+   {
+    "id": "G1",
+    "side": "south-east",
+    "x": [
+     -2.5,
+     -2.48
+    ],
+    "y": [
+     -4.67,
+     -4.64
+    ],
+    "what": "the tomb of Firoz Shah at the corner of the L (the anchor, its block 13 m east of the box)",
+    "buildings": "a square block 12 m on a side, a grey plastered dome to 14 m, an arched door",
+    "frontage": "a low iron railing, a lawn, big trees (C4)",
+    "trades": [],
+    "evidence": "HM.json places (The tomb dome above the water [-2.487, -4.657]); block sheet anchor; C4 (2022-05-15)"
+   },
+   {
+    "id": "N1",
+    "side": "north",
+    "x": [
+     -2.75,
+     -2.5
+    ],
+    "y": [
+     -4.33,
+     -4
+    ],
+    "what": "the Deer Park edge (owner pick): the park wall and the domed ruins on mounds of Z-DEER behind the north bank",
+    "buildings": "a small domed ruin on a grass mound (C5), no other building",
+    "frontage": "a low rubble wall and a mesh fence, a juice cart at the gate, deer in the trees",
+    "trades": [],
+    "evidence": "HM.json zones Z-DEER and belts HM-02 to Z-DEER (seam: the Deer Park wall); hauz_khas_tank.md C5 (2022-07-16); LANDMARKS_BY_DISTRICT.md owner picks"
+   }
+  ],
+  "anchors": {
+   "_doc": "The block sheet anchor of HM-02: the tomb dome above the water, at its signed point 13 m east of the box (tile -10_18); the madrasa arcade and the Deer Park are seen from inside the box.",
+   "tomb_dome": {
+    "plot": "G1",
+    "at": [
+     -2.487,
+     -4.657
+    ],
+    "world": [
+     -1865.4,
+     5124.2
+    ],
+    "outside_box_m": 13,
+    "note": "the tomb of Firoz Shah at the corner of the madrasa L (HM.json places), at its signed point; views hm02_tomb_over_water, hm02_madrasa_terrace, hm02_north_bank, hm02_top"
+   },
+   "madrasa_arcade": {
+    "plot": "M1",
+    "at": [
+     -2.533,
+     -4.65
+    ],
+    "world": [
+     -1911.4,
+     5117.2
+    ],
+    "note": "the west wing arcade on HM-F1; views hm02_madrasa_terrace, hm02_west_wing_end"
+   },
+   "dead_tree": {
+    "plot": "T1",
+    "at": [
+     -2.62,
+     -4.47
+    ],
+    "world": [
+     -1998.4,
+     4937.2
+    ],
+    "note": "the dead tree standing in the water (C2, C6), placed in the middle of the tank so that it reads from the west bank and the west wing; views hm02_west_bank, hm02_west_wing_end"
+   }
+  },
+  "sightlines": [
+   {
+    "id": "dome_over_water",
+    "what": "the tomb dome over the water from hm02_tomb_over_water and hm02_north_bank",
+    "band": "bearing 120 to 170",
+    "rule": "the dome reads against the sky over the water; no tree or lamp post hides it"
+   },
+   {
+    "id": "dark_at_night",
+    "what": "the whole tank at night",
+    "band": "every view at 22:00",
+    "rule": "no light on the ruins at night (the dark is the point): only the lamp posts on the bank and the village glow across the water"
+   },
+   {
+    "id": "respect",
+    "what": "the whole zone",
+    "band": "every view",
+    "rule": "monuments from public visiting ground only; the tomb shown from the lawn as a building; no worshipper is a subject"
+   }
+  ],
+  "wires": {
+   "what": "none over the tank or the ruins",
+   "rule": "no wire span in the zone; the lamp posts are fed underground"
+  },
+  "parking": {
+   "what": "none in the zone: autos and cars at the village chowk (HM-01)",
+   "evidence": "layout study Parking"
+  },
+  "signage": {
+   "scripts": "English and Hindi",
+   "mix": "the layout study mix: 55 percent notices and heritage boards, 25 percent kiosks, 20 percent services; heritage boards on iron frames, a ticket board, a deer park notice; names from game/data/names/hauz_khas_tank.json"
+  },
+  "trades": {
+   "_doc": "The trades of HM-02: none inside the ruins; the tea stall at the gate uses the PD-02 card.",
+   "rows": [
+    {
+     "trade": "tea_stall",
+     "card": "tex_room_tea_stall_net",
+     "what": "the chai kiosk at the madrasa gate (the PD-02 card)",
+     "plots": [
+      "G1"
+     ]
+    }
+   ]
+  },
+  "delta": {
+   "batch": "b16_delta",
+   "props": [
+    "kit_madrasa_arcade",
+    "lm_firoz_shah_tomb",
+    "animal_deer_herd"
+   ],
+   "shared": [
+    "kit_lodi_tomb",
+    "wall_rubble_bastion",
+    "wall_arcade_niches",
+    "asi_board"
+   ],
+   "library": [
+    "veg_tree_neem",
+    "veg_tree_babul",
+    "veg_tree_peepal",
+    "veg_bush_hedge",
+    "wall_site_mesh",
+    "plot_cart_icecream",
+    "animal_street_dog"
+   ],
+   "polish": [
+    "veg_tree_dead_snag"
+   ]
+  },
+  "per100m": {
+   "_doc": "Prop counts per 100 m of the tank walk and the terrace walk (rings hm02_tank_walk and hm02_terrace) and once at the places. From hauz_khas_tank.md C1 to C9 and the layout study.",
+   "props": {
+    "walk": {
+     "_doc": "per 100 m of the tank walk (both sides)",
+     "lamp_street_pole": [
+      1,
+      2
+     ],
+     "veg_tree_neem": [
+      2,
+      5
+     ],
+     "veg_tree_babul": [
+      1,
+      3
+     ],
+     "plot_bench": [
+      0,
+      2
+     ],
+     "wall_railing": [
+      0,
+      4
+     ],
+     "asi_board": [
+      0,
+      1
+     ],
+     "dustbin_street": [
+      0,
+      1
+     ]
+    },
+    "terrace": {
+     "_doc": "per 100 m of the terrace walk",
+     "wall_railing": [
+      6,
+      12
+     ],
+     "asi_board": [
+      1,
+      2
+     ],
+     "veg_bush_hedge": [
+      4,
+      10
+     ],
+     "plot_bench": [
+      0,
+      1
+     ]
+    },
+    "once": {
+     "hm02_tomb": {
+      "lm_firoz_shah_tomb": [
+       1,
+       1
+      ],
+      "wall_railing": [
+       2,
+       4
+      ],
+      "asi_board": [
+       1,
+       1
+      ],
+      "_note": "the tomb of Firoz Shah with its railing and board (C4)"
+     },
+     "hm02_madrasa": {
+      "kit_madrasa_arcade": [
+       1,
+       1
+      ],
+      "wall_arcade_niches": [
+       1,
+       2
+      ],
+      "wall_rubble_bastion": [
+       1,
+       2
+      ],
+      "wall_site_mesh": [
+       1,
+       2
+      ],
+      "_note": "the west wing arcade, its chhatris, the open halls and the mesh fence (C3, C8, C9)"
+     },
+     "hm02_tank": {
+      "veg_tree_babul": [
+       1,
+       1
+      ],
+      "lamp_street_pole": [
+       1,
+       2
+      ],
+      "_note": "the dead tree in the water (veg_tree_dead_snag stands in as a bare babul until its P2-308 row) and the lamp posts on the bank (C6)"
+     },
+     "hm02_deer_park": {
+      "animal_deer_herd": [
+       1,
+       1
+      ],
+      "kit_lodi_tomb": [
+       1,
+       1
+      ],
+      "wall_site_mesh": [
+       2,
+       4
+      ],
+      "plot_cart_icecream": [
+       0,
+       1
+      ],
+      "_note": "the owner pick: deer behind a mesh fence and a small domed ruin on a mound (C5)"
+     }
+    }
+   },
+   "life": {
+    "_doc": "life evidence for zone_views.json HM-02 rows",
+    "day": "hauz_khas_tank.md C1 (2024-10-13: a few walkers on the far walk), C5 (2022-07-16: a few far visitors); light by day with walkers and couples (layout study)",
+    "dusk": "C6 (2013, old: nobody), C7 (2024-12-10: a walker far off); quiet at dusk",
+    "night": "STAND-IN (P2-612): no dated night photo of the tank; closed and dark at night with only the M26 meeting and night visits (layout study)",
+    "vehicles": "none: on foot inside"
+   }
+  },
+  "views": {
+   "record": "harness/data/zone_views.json HM-02: 7 eye views and 1 top view at 320 m, on the terrace walk HM-F1 and the tank walk HM-L1 (walk_layers; node tools/plots/zone_ground.mjs --zone HM-02)",
+   "board": "harness/data/benchmark.json views hm02_<view>_<day|dusk|night> (24) at hours 15, 19 and 22, each with zone HM-02",
+   "target": "harness/data/target_board.json hm02_hauz_khas_tank (zone HM-02)",
+   "names": [
+    "hm02_top",
+    "hm02_tomb_over_water",
+    "hm02_madrasa_terrace",
+    "hm02_ruin_hall",
+    "hm02_west_wing_end",
+    "hm02_north_bank",
+    "hm02_deer_park_edge",
+    "hm02_west_bank"
+   ]
+  },
+  "landmarks": {
+   "tomb_of_firoz_shah": "the anchor (block sheet: the tomb dome above the water): at the HM.json place [-2.487, -4.657], 13 m east of the box at the corner of the madrasa L; kept at its signed point; built as lm_firoz_shah_tomb by B16-HM02-A",
+   "deer_park": "owner pick (LANDMARKS_BY_DISTRICT.md: only if the area has room): the room is the drawn zone Z-DEER (Deer Park and the Rose Garden, open on foot by its gates, belt HM-02 to Z-DEER of 300 m) north of the tank; the park wall, a domed ruin on a mound and a deer herd seen from hm02_deer_park_edge and hm02_top; built by B16-HM02-E",
+   "madrasa": "Hauz Khas madrasa and lake (LANDMARKS_STATUS.md, HM-02 at 0 m): the west wing in the box, the north wing from the gate to the tomb 0 to 75 m east of it"
+  },
+  "uses": "M26 (the meeting at the tomb). Stamp. Night visit. Schedule heritage."
+ },
+ "hm04": {
+  "_doc": "The HM-04 zone study (P2-612, batch B16): Phoolwalon ki Gali, an invented place (block sheet nameKind invented) photographed at its real stand-in, the Mehrauli bus stand and village lanes, where an octagonal domed tomb stands on a mound at the end of the street. Reach A, urban village bazaar. The box holds the bazaar street (HM.json name point [-2.976, -6.072] on the map data Bhulbhulaiya Road, 6 m, no cars), its south arm R0933 (6.8 m), MG Road H003 along the north edge (open past the bazaar, drive beyond), Aurobindo Marg at the bus stand corner, the bus stand service lanes, the village lanes, the living streets and Amrai Lane at the west edge; the mohalla mouths are shut (HM.json closures). Anchor: the tomb on the mound at the street end (HM.json places [-2.93, -6.062], 32 m from the street). Interior: Bakshi's map room (HM.json places [-3, -6.16], 8 m from R0933). The bus stand gate [-2.9, -6.11] and the flower sellers [-2.87, -6.07]. Edge items: the Qutub complex wall on the east seam (belt HM-03 to HM-04) and the Yellow Line viaduct HM-L6 (9 m up), which crosses the north-west corner of the box over MG Road from [-3.042, -5.984] to [-3.259, -6.036]. Tiles -13_24 and -12_24, outside the pilot set. No drawn area: held in india_gate_kartavya_path.json until the HM-04 fronts task (B16-HM04-F) draws phoolwalon_ki_gali and moves it. The bake ignores this place. Respect rule (GAME.md): monuments, lawns and ruins from public visiting ground only; no worshipper is a subject; the mosques, dargahs and shrines of Mehrauli are quiet ground, shown from outside as architecture; flower sellers are stalls of flowers, never subjects with faces; the Phool Walon ki Sair fair is not a subject.",
+  "zone": "HM-04",
+  "task": "P2-612",
+  "made": "2026-11-28",
+  "study": "harness/design/areas/phoolwalon_ki_gali_layout_study.md (Plan [1] the bus stand, [2] the flower row, [3] the tomb on the mound, [4] Bakshi's map room, [5] the side lanes; P2-590); phoolwalon_ki_gali.md (photos C1 to C5); the block sheet row HM-04; target board hm04_phoolwalon_ki_gali; HM.json places, gates, closures, belts, routes m33-hunt and m32-convoy",
+  "corridor": {
+   "x": [
+    -3.25,
+    -2.75
+   ],
+   "y": [
+    -6.25,
+    -6
+   ],
+   "lengthM": 2756,
+   "_note": "walkable length at ground level inside the box (filled by the build)"
+  },
+  "lines": {
+   "_doc": "Centre lines from final_network.json (signed and locked).",
+   "bazaar": "Phoolwalon ki Gali f97228610.0 from the tomb corner [-2.929, -6.102] west to [-3.12, -6.069] and f729487041 on to Amrai Lane [-3.249, -6.071] (6 m, open, no cars)",
+   "south_arm": "Phoolwalon ki Gali R0933 from the bus stand corner [-2.908, -6.085] south-west to [-3.091, -6.228] (6.8 m, open, no cars)",
+   "mg_road": "MG Road H003 from [-2.841, -5.939] to [-3.249, -6.137] (13.6 m; open in the box, drive past it)",
+   "stand": "the bus stand lanes f571450103 and f571450106 (3.5 m, open) south of the corner [-2.9, -6.08]"
+  },
+  "section": {
+   "_doc": "Every lane of HM-04 inside its box (every final_network.json piece with a point in box_km is in one lane). A lane whose pieces carry two statuses (a split id) names both.",
+   "lanes": [
+    {
+     "lane": "bazaar",
+     "pieces": [
+      "f97228610.0",
+      "f729487041.0",
+      "f729487041.1"
+     ],
+     "name": "Phoolwalon ki Gali, the bazaar street from Amrai Lane east to the tomb on the mound (open; autos and scooters, no cars)",
+     "width_m": 6,
+     "access": {
+      "car": false,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "level": 0,
+     "status": "open",
+     "in_box_m": 330,
+     "tile": [
+      "-12_24",
+      "-13_24"
+     ],
+     "photo": "hm04 day_p2 (2009-06-11, old: lane width and fronts)",
+     "rows": [
+      {
+       "part": "north",
+       "photos": "fronts of two to four storeys, awnings, sweets and itr, the MG Road backs (C2)"
+      },
+      {
+       "part": "south",
+       "photos": "flower stalls, the print shop with the map room over it, tailors"
+      }
+     ]
+    },
+    {
+     "lane": "bazaar_south",
+     "pieces": [
+      "R0933",
+      "f632926865.0",
+      "f632926865.1",
+      "R1787",
+      "R1620",
+      "R1788"
+     ],
+     "name": "Phoolwalon ki Gali, the south arm from the bus stand to the south loop (open; no cars)",
+     "width_m": [
+      5,
+      6.8
+     ],
+     "access": {
+      "car": false,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "level": 0,
+     "status": "open",
+     "in_box_m": 353,
+     "tile": [
+      "-12_24",
+      "-13_24"
+     ],
+     "photo": "hm04 day_p1 (2009-06-12, old: the stand, the stalls and the tomb)",
+     "rows": [
+      {
+       "part": "both",
+       "photos": "dhabas, tailors, scooters on the footway, mohalla gates shut by a chain"
+      }
+     ]
+    },
+    {
+     "lane": "mg_road",
+     "pieces": [
+      "H003"
+     ],
+     "name": "MG Road along the north edge of the box (open where it passes the bazaar, drive past it)",
+     "width_m": 13.6,
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "level": 0,
+     "status": [
+      "drive",
+      "open"
+     ],
+     "in_box_m": 317,
+     "tile": [
+      "-12_24",
+      "-13_24"
+     ],
+     "photo": "hm04 day_p3 (2015-11-06, old: the kerb blocks, the dashed line, the auto, tall trees)",
+     "rows": [
+      {
+       "part": "both",
+       "photos": "black and white kerb blocks, a dashed white line, galvanised poles, tall trees (C3)"
+      }
+     ]
+    },
+    {
+     "lane": "aurobindo",
+     "pieces": [
+      "R0111"
+     ],
+     "name": "Aurobindo Marg at the bus stand corner, where it meets MG Road and the bazaar (open)",
+     "width_m": 6.8,
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "level": 0,
+     "status": "open",
+     "in_box_m": 92,
+     "tile": [
+      "-12_24"
+     ],
+     "photo": "hm04 day_p1 (2009-06-12, old: the road at the stand)",
+     "rows": [
+      {
+       "part": "both",
+       "photos": "the bus bay, the gantry, autos in a line"
+      }
+     ]
+    },
+    {
+     "lane": "bus_stand",
+     "pieces": [
+      "f571450103.0",
+      "f571450103.1",
+      "f571450106.0",
+      "f571450106.1",
+      "f1126628824.0",
+      "f370543243.0"
+     ],
+     "name": "the service lanes of the Mehrauli bus stand and the park edge (open)",
+     "width_m": 3.5,
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "level": 0,
+     "status": "open",
+     "in_box_m": 531,
+     "tile": [
+      "-12_24"
+     ],
+     "photo": "hm04 day_p1 (2009-06-12, old: the bus stand under its gantry)",
+     "rows": [
+      {
+       "part": "both",
+       "photos": "buses in the bay, the snack and tea stalls, the umbrella, passengers waiting (C1)"
+      }
+     ]
+    },
+    {
+     "lane": "village_lanes",
+     "pieces": [
+      "f421980559.0",
+      "f421980559.1",
+      "f421980564.0",
+      "f707268154.0",
+      "f707268154.1",
+      "f707268154.2",
+      "f707546577.0",
+      "f707546577.1",
+      "f707546577.2",
+      "f994827374.0",
+      "f994827375.0",
+      "f994827377.0",
+      "f1121158697.0",
+      "f1074466981.0",
+      "f1074466981.1",
+      "f1074466981.2",
+      "f1074466981.3",
+      "f97228615.0"
+     ],
+     "name": "the village lanes, the flower row and Amrai Lane at the west edge (open)",
+     "width_m": 6,
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "level": 0,
+     "status": "open",
+     "in_box_m": 843,
+     "tile": [
+      "-12_24",
+      "-13_24"
+     ],
+     "photo": "hm04 day_p2 (2009-06-11, old: three storey fronts and awnings)",
+     "rows": [
+      {
+       "part": "both",
+       "photos": "three storey fronts, green awnings, hung goods, a bare wall (C2); the flower row by the tomb mound"
+      }
+     ]
+    },
+    {
+     "lane": "service_spur",
+     "pieces": [
+      "f1249852806.0"
+     ],
+     "name": "a service spur off the bazaar to the MG Road backs (open)",
+     "width_m": 3.5,
+     "access": {
+      "car": false,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "level": 0,
+     "status": "open",
+     "in_box_m": 18,
+     "tile": [
+      "-13_24"
+     ],
+     "photo": "none: a short spur",
+     "rows": [
+      {
+       "part": "both",
+       "photos": "back doors, bins"
+      }
+     ]
+    },
+    {
+     "lane": "living_streets",
+     "pieces": [
+      "f1035317788.0",
+      "f1035317788.1",
+      "f1035327974.0",
+      "f1035327974.1",
+      "f1035330828.0"
+     ],
+     "name": "the living streets of the village south of the bazaar (open to walkers and scooters)",
+     "width_m": 3.5,
+     "access": {
+      "car": false,
+      "auto": false,
+      "scooter": true,
+      "foot": true
+     },
+     "level": 0,
+     "status": "open",
+     "in_box_m": 271,
+     "tile": [
+      "-12_24",
+      "-13_24"
+     ],
+     "photo": "hm04 day_p2 (2009-06-11, old: the narrow lane)",
+     "rows": [
+      {
+       "part": "both",
+       "photos": "three storey fronts close on both sides, steps, scooters"
+      }
+     ]
+    },
+    {
+     "lane": "park_path",
+     "pieces": [
+      "HM-P3"
+     ],
+     "name": "the path into the Archaeological Park (HM-05) at the south-east corner (foot only)",
+     "width_m": 2,
+     "access": {
+      "car": false,
+      "auto": false,
+      "scooter": false,
+      "foot": true
+     },
+     "level": 0,
+     "status": "open",
+     "in_box_m": 1,
+     "tile": [
+      "-12_24"
+     ],
+     "photo": "none: the HM-05 study",
+     "rows": [
+      {
+       "part": "both",
+       "photos": "the park fence"
+      }
+     ]
+    },
+    {
+     "lane": "shut_lanes",
+     "pieces": [
+      "f421980550.0",
+      "f705329889.6",
+      "f1035319229.0",
+      "f1035327975.0"
+     ],
+     "name": "the mohalla mouths shut by a chain and a parked tempo (backdrop, HM.json closures)",
+     "width_m": [
+      3.5,
+      6
+     ],
+     "access": {
+      "car": false,
+      "auto": false,
+      "scooter": false,
+      "foot": false
+     },
+     "level": 0,
+     "status": "backdrop",
+     "in_box_m": 1,
+     "tile": [
+      "-12_24",
+      "-13_24"
+     ],
+     "photo": "none: backdrop behind a gate",
+     "rows": [
+      {
+       "part": "both",
+       "photos": "a gate, a chain, a parked tempo"
+      }
+     ]
+    }
+   ]
+  },
+  "plots": [
+   {
+    "id": "T1",
+    "side": "east",
+    "x": [
+     -2.95,
+     -2.91
+    ],
+    "y": [
+     -6.08,
+     -6.045
+    ],
+    "what": "the tomb on the mound at the street end (the anchor)",
+    "buildings": "an octagonal domed tomb about 15 m high on a mound 4 m high, a low stone wall round the mound, a lawn",
+    "frontage": "steps up the mound, the flower row at its foot",
+    "trades": [],
+    "evidence": "HM.json places (The tomb on the mound at the street's end [-2.93, -6.062]); block sheet anchor; phoolwalon_ki_gali.md C1 (2009, old: the layout of stand, stalls and tomb)"
+   },
+   {
+    "id": "B1",
+    "side": "south-east",
+    "x": [
+     -2.91,
+     -2.86
+    ],
+    "y": [
+     -6.13,
+     -6.09
+    ],
+    "what": "the Mehrauli bus stand under its signboard gantry",
+    "buildings": "a shelter roof, a ticket window, a high mast",
+    "frontage": "the bus bay, the gantry of route boards, a snack and tea stall under a red and yellow umbrella, autos and e-rickshaws in a line",
+    "trades": [
+     "tea_stall",
+     "eatery"
+    ],
+    "evidence": "HM.json gates (Mehrauli bus stand [-2.9, -6.11]); layout study [1]; C1"
+   },
+   {
+    "id": "F1",
+    "side": "north-east",
+    "x": [
+     -2.9,
+     -2.83
+    ],
+    "y": [
+     -6.08,
+     -6.06
+    ],
+    "what": "the flower row along the lane at the foot of the mound",
+    "buildings": "low one and two storey shops",
+    "frontage": "marigold and rose garlands heaped on mats and low tables, hand-lettered rate boards, awnings, itr and gajra stalls",
+    "trades": [
+     "flowers",
+     "attar"
+    ],
+    "evidence": "HM.json places (Flower sellers [-2.87, -6.07]); layout study [2]; block sheet purpose"
+   },
+   {
+    "id": "M1",
+    "side": "south",
+    "x": [
+     -3.01,
+     -2.98
+    ],
+    "y": [
+     -6.17,
+     -6.15
+    ],
+    "what": "the print shop with Bakshi's map room on the first floor (the M33 interior)",
+    "buildings": "a three storey old front with a narrow stair door",
+    "frontage": "a print shop at street level, a painted board, the map room window above",
+    "trades": [
+     "printing",
+     "map_room"
+    ],
+    "evidence": "HM.json places (Bakshi's map room [-3, -6.16]); layout study [4]; STORY.md (Professor Bakshi)"
+   },
+   {
+    "id": "N1",
+    "side": "both",
+    "x": [
+     -3.25,
+     -2.93
+    ],
+    "y": [
+     -6.08,
+     -6.06
+    ],
+    "what": "the bazaar street fronts",
+    "buildings": "two to four storey village fronts (7 to 13 m) of plaster and brick on 3 to 4 m plots, awnings and air conditioners",
+    "frontage": "stalls built out 1 to 2 m over the footway, sweets, itr, general shops, tailors",
+    "trades": [
+     "sweet",
+     "attar",
+     "kirana",
+     "tailor"
+    ],
+    "evidence": "layout study Blocks and floors, Setbacks; C2 (2009, old)"
+   },
+   {
+    "id": "S1",
+    "side": "south",
+    "x": [
+     -3.1,
+     -2.94
+    ],
+    "y": [
+     -6.25,
+     -6.12
+    ],
+    "what": "the south arm and the living streets of the village",
+    "buildings": "three storey fronts close on both sides",
+    "frontage": "dhabas, tailors, scooters on the footway, the mohalla gates shut by a chain",
+    "trades": [
+     "dhaba",
+     "tailor"
+    ],
+    "evidence": "layout study [5]; HM.json closures; C2"
+   },
+   {
+    "id": "R1",
+    "side": "north",
+    "x": [
+     -3.25,
+     -2.84
+    ],
+    "y": [
+     -6.14,
+     -6
+    ],
+    "what": "the MG Road edge",
+    "buildings": "the backs of the bazaar fronts, a petrol pump of the map data at the west end",
+    "frontage": "black and white kerb blocks, galvanised poles, tall trees, a fence",
+    "trades": [],
+    "evidence": "final_network.json H003; C3 (2015, old: the road kit)"
+   }
+  ],
+  "anchors": {
+   "_doc": "The block sheet anchor of HM-04: the tomb on the mound at the street end; the bus stand and the map room are the M33 places.",
+   "tomb_mound": {
+    "plot": "T1",
+    "at": [
+     -2.93,
+     -6.062
+    ],
+    "world": [
+     -2308.4,
+     6529.2
+    ],
+    "note": "the octagonal tomb on its mound (HM.json places), 32 m from the street end; views hm04_street_end_tomb, hm04_bus_stand, hm04_mg_road, hm04_top"
+   },
+   "bus_stand": {
+    "plot": "B1",
+    "at": [
+     -2.9,
+     -6.11
+    ],
+    "world": [
+     -2278.4,
+     6577.2
+    ],
+    "note": "the Mehrauli bus stand (HM.json gates); view hm04_bus_stand"
+   },
+   "map_room": {
+    "plot": "M1",
+    "at": [
+     -3,
+     -6.16
+    ],
+    "world": [
+     -2378.4,
+     6627.2
+    ],
+    "note": "Bakshi's map room over the print shop (HM.json places), 8 m from R0933; view hm04_bakshi_map_room"
+   },
+   "flower_sellers": {
+    "plot": "F1",
+    "at": [
+     -2.87,
+     -6.07
+    ],
+    "world": [
+     -2248.4,
+     6537.2
+    ],
+    "note": "the flower sellers (HM.json places), 23 m north of the lane at the foot of the mound; view hm04_flower_row"
+   }
+  },
+  "sightlines": [
+   {
+    "id": "tomb_at_street_end",
+    "what": "the tomb on its mound from hm04_street_end_tomb and hm04_bus_stand",
+    "band": "bearing 60 to 100 down the street; 300 to 340 from the stand",
+    "rule": "the dome and the octagon read over the low fronts; no gantry, hoarding or tree hides the dome"
+   },
+   {
+    "id": "flower_colour",
+    "what": "the flower row from hm04_flower_row",
+    "band": "the ground and the stall tables",
+    "rule": "marigold orange and rose red on the ground and the tables; garlands heaped, not hung like cloth"
+   },
+   {
+    "id": "respect",
+    "what": "the whole zone",
+    "band": "every view",
+    "rule": "the dargah lanes are not entered or shown at prayer; flower sellers are stalls, never subjects with faces; names from game/data/names/phoolwalon_ki_gali.json"
+   }
+  ],
+  "wires": {
+   "what": "wires over the lanes and on the fronts (C2), fewer on the bazaar street",
+   "rule": "no span below 4 m over the bazaar street"
+  },
+  "parking": {
+   "what": "buses in the bay, autos and e-rickshaws at the kerb, scooters on the footway; no car park",
+   "evidence": "layout study Parking; C1, C3"
+  },
+  "signage": {
+   "scripts": "Hindi and English",
+   "mix": "the layout study mix: 35 percent flowers and itr, 25 percent food and sweets, 20 percent general shops, 20 percent notices and bus boards; painted boards and flex over doors, route boards on the gantry, hand-lettered rate boards; names from game/data/names/phoolwalon_ki_gali.json"
+  },
+  "trades": {
+   "_doc": "The trades of HM-04, each with its room net card. New trades are named after the future area: tex_room_phoolwalon_ki_gali_<trade>_net and _night.",
+   "rows": [
+    {
+     "trade": "flowers",
+     "card": "tex_room_ito_flowers_net",
+     "what": "the flower stalls and shops (the B7 card)",
+     "plots": [
+      "F1"
+     ]
+    },
+    {
+     "trade": "attar",
+     "card": "tex_room_chandni_chowk_galis_attar_net",
+     "what": "itr and gajra stalls (the B2 card)",
+     "plots": [
+      "F1",
+      "N1"
+     ]
+    },
+    {
+     "trade": "tea_stall",
+     "card": "tex_room_tea_stall_net",
+     "what": "the tea stall at the bus stand (the PD-02 card)",
+     "plots": [
+      "B1"
+     ]
+    },
+    {
+     "trade": "eatery",
+     "card": "tex_room_eatery_net",
+     "what": "the snack stall at the stand (the PD-02 card)",
+     "plots": [
+      "B1"
+     ]
+    },
+    {
+     "trade": "printing",
+     "card": "tex_room_chandni_chowk_galis_printing_net",
+     "what": "the print shop under the map room (the PD card)",
+     "plots": [
+      "M1"
+     ]
+    },
+    {
+     "trade": "map_room",
+     "card": "tex_room_phoolwalon_ki_gali_map_room_net",
+     "night": "tex_room_phoolwalon_ki_gali_map_room_night",
+     "new": true,
+     "what": "Bakshi's map room seen through its window: map chests, rolled maps, a drafting table under a lamp, maps pinned on every wall (the M33 interior); NEW",
+     "plots": [
+      "M1"
+     ]
+    },
+    {
+     "trade": "sweet",
+     "card": "tex_room_sweet_net",
+     "what": "sweet shops on the bazaar street (the PD card)",
+     "plots": [
+      "N1"
+     ]
+    },
+    {
+     "trade": "kirana",
+     "card": "tex_room_laxmi_nagar_back_lanes_kirana_net",
+     "what": "general shops (the B12 card)",
+     "plots": [
+      "N1"
+     ]
+    },
+    {
+     "trade": "tailor",
+     "card": "tex_room_tailor_net",
+     "what": "tailors on the bazaar and the south arm (the PD card)",
+     "plots": [
+      "N1",
+      "S1"
+     ]
+    },
+    {
+     "trade": "dhaba",
+     "card": "tex_room_chandni_chowk_galis_dhaba_net",
+     "what": "dhabas on the south arm (the B2 card)",
+     "plots": [
+      "S1"
+     ]
+    }
+   ]
+  },
+  "delta": {
+   "batch": "b16_delta",
+   "props": [
+    "lm_adham_khan_tomb",
+    "flower_garland_stall"
+   ],
+   "shared": [
+    "sign_gantry",
+    "lamp_high_mast",
+    "pavement_goods_mat",
+    "parked_auto"
+   ],
+   "library": [
+    "kit_stair",
+    "traffic_bus",
+    "parked_erick",
+    "parked_scooter",
+    "kit_awning",
+    "kit_ac",
+    "kit_board",
+    "veg_tree_peepal",
+    "veg_tree_neem",
+    "road_kerb",
+    "kit_gate"
+   ],
+   "polish": [
+    "stall_umbrella",
+    "kerb_paint_black_white"
+   ]
+  },
+  "per100m": {
+   "_doc": "Prop counts per 100 m of both sides of the bazaar street and its south arm (ring hm04_bazaar) and once at the places. From phoolwalon_ki_gali.md C1 to C5 and the layout study.",
+   "props": {
+    "bazaar": {
+     "_doc": "per 100 m of both sides of Phoolwalon ki Gali",
+     "kit_awning": [
+      6,
+      12
+     ],
+     "kit_ac": [
+      4,
+      10
+     ],
+     "kit_board": [
+      6,
+      12
+     ],
+     "kit_cables": [
+      2,
+      5
+     ],
+     "stall_tarp": [
+      2,
+      6
+     ],
+     "pavement_goods_mat": [
+      2,
+      6
+     ],
+     "parked_scooter": [
+      6,
+      14
+     ],
+     "parked_erick": [
+      0,
+      3
+     ],
+     "lamp_street_pole": [
+      1,
+      3
+     ],
+     "dustbin_street": [
+      0,
+      2
+     ],
+     "electric_pole": [
+      1,
+      3
+     ]
+    },
+    "once": {
+     "hm04_tomb_mound": {
+      "lm_adham_khan_tomb": [
+       1,
+       1
+      ],
+      "veg_tree_peepal": [
+       1,
+       2
+      ],
+      "kit_gate": [
+       1,
+       1
+      ],
+      "_note": "the octagonal tomb on its mound with a low wall, steps and a lawn (C1)"
+     },
+     "hm04_bus_stand": {
+      "bus_stop": [
+       1,
+       1
+      ],
+      "sign_gantry": [
+       1,
+       1
+      ],
+      "lamp_high_mast": [
+       1,
+       1
+      ],
+      "traffic_bus": [
+       1,
+       2
+      ],
+      "tea_stall": [
+       1,
+       1
+      ],
+      "stall_tarp": [
+       1,
+       2
+      ],
+      "parked_auto": [
+       3,
+       8
+      ],
+      "_note": "the stand, its gantry and the stalls under the umbrella (C1); stall_umbrella stands in as stall_tarp until its P2-308 row"
+     },
+     "hm04_flower_row": {
+      "flower_garland_stall": [
+       4,
+       8
+      ],
+      "pavement_goods_mat": [
+       2,
+       6
+      ],
+      "kit_awning": [
+       2,
+       4
+      ],
+      "_note": "the flower sellers with heaped garlands at the foot of the mound"
+     },
+     "hm04_map_room": {
+      "kit_board": [
+       1,
+       1
+      ],
+      "kit_stair": [
+       1,
+       1
+      ],
+      "_note": "the print shop and the stair door to Bakshi's map room (M33)"
+     }
+    }
+   },
+   "life": {
+    "_doc": "life evidence for zone_views.json HM-04 rows",
+    "day": "phoolwalon_ki_gali.md C1 (2009, old: a crowd of passengers at the stand), C3 (2015, old: an auto); flower buyers from 05:00 to 10:00 (layout study)",
+    "dusk": "STAND-IN (P2-612): no dated dusk photo of the Mehrauli street; shoppers and passengers thin after dark (layout study)",
+    "night": "STAND-IN (P2-612): no dated night photo; light after dark, the stand and a few stalls lit",
+    "vehicles": "buses at the stand, autos and e-rickshaws, scooters; cars on MG Road only"
+   }
+  },
+  "views": {
+   "record": "harness/data/zone_views.json HM-04: 8 eye views and 1 top view at 320 m, each on walkable ground (node tools/plots/zone_ground.mjs --zone HM-04)",
+   "board": "harness/data/benchmark.json views hm04_<view>_<day|dusk|night> (27) at hours 15, 19 and 22, each with zone HM-04",
+   "target": "harness/data/target_board.json hm04_phoolwalon_ki_gali (zone HM-04)",
+   "names": [
+    "hm04_top",
+    "hm04_street_end_tomb",
+    "hm04_bus_stand",
+    "hm04_flower_row",
+    "hm04_bakshi_map_room",
+    "hm04_bazaar_west",
+    "hm04_side_lane",
+    "hm04_mg_road",
+    "hm04_south_lanes"
+   ]
+  },
+  "landmarks": {
+   "adham_khan_tomb": "the anchor (block sheet: the tomb on the mound at the street's end): the octagonal domed tomb at the HM.json place [-2.93, -6.062]; built as lm_adham_khan_tomb by B16-HM04-A",
+   "qutub_wall": "edge item: the wall of the Qutub complex on the east seam (belt HM-03 to HM-04); the complex itself is B17 (HM-03)",
+   "yellow_line_viaduct": "edge item: the Yellow Line viaduct (HM.json footLayers HM-L6, 9 m up), which crosses the north-west corner of the box over MG Road between [-3.042, -5.984] and [-3.259, -6.036] (its point [-3.151, -6.012] is 12 m inside the box); seen from hm04_mg_road; built with the Metro layer (P7-009)"
+  },
+  "uses": "M33 (refuse path: hunted through Mehrauli, route m33-hunt from the bazaar street to Amrai Lane). Chain 4 The cartographer (Professor Bakshi). M32 convoy on MG Road passes the north edge. Schedule retail."
+ },
+ "b16_delta": {
+  "_doc": "The one delta list of batch B16 (ZONE_BATCHES.md row 18, P2-612). props: kinds the plots want that the library lacks (harness/data/asset_library.json kinds), each with its planned source; they go through intake in the B16 props round with one critic batch (plan_B16.json B16-PROPS). shared: kinds already planned by another delta (b4_delta in cp_inner_circle.json, b24_delta in paharganj_station.json, pd02.delta in chandni_chowk_main.json, b8_delta and b14_delta in india_gate_kartavya_path.json, b6_delta and b7_delta in ito.json, b2_delta in chandni_chowk_galis.json, st01.delta in gb_road_ajmeri_gate.json, cp05.delta in janpath.json); nothing new to make here. library: kinds the plots want that the library has but asset set PD-01 does not (nothing to make). polish: the rest, rows for the golden polish batch P2-308. Every photo is found online (owner 2026-11-28); a missing one is a labelled stand-in. The bake ignores this object (no zone field).",
+  "batch": "B16",
+  "task": "P2-612",
+  "zones": [
+   "HM-01",
+   "HM-02",
+   "HM-04"
+  ],
+  "props": [
+   {
+    "kind": "fairy_light_span",
+    "source": "code_parametric",
+    "new": true,
+    "photos": "wanted (online search): a dated free photo of Hauz Khas Village lanes under fairy lights; none on Commons (searched 2026-11-28); hm01 dusk_p2 (STAND-IN: a Paharganj lane with string lights, 2015) for the form",
+    "for": "B16-HM01-A",
+    "zones": [
+     "HM-01"
+    ],
+    "what": "fairy light strings spanning a narrow lane from parameters: warm white and amber bulbs on thin black wire, zigzag or straight spans between fronts 2 to 4 m apart, 4 to 8 m up, a slight sag; parameters spacing, colour mix, sag; off by day (thin wire only), on from dusk, never blooming the boards; the HM-01 anchor"
+   },
+   {
+    "kind": "kit_madrasa_arcade",
+    "source": "code_parametric",
+    "new": true,
+    "photos": "hm02 day_p3 (hauz_khas_tank.md C3, 2022-05-15, the two storey arcade of pillars with two domed chhatris over a mown lawn), C8 (2017, old: the ruin stone)",
+    "for": "B16-HM02-A",
+    "zones": [
+     "HM-02"
+    ],
+    "what": "the madrasa wing from parameters: a two storey arcade of square grey stone pillars and lintels on a stepped base, about 12 m high, domed chhatris on the roof line every 20 to 30 m, rubble stone and plaster with sandstone trim, broken bays and open halls behind; parameters bays, height, chhatri spacing, ruin level; close detail at 1.5, 3 and 10 m"
+   },
+   {
+    "kind": "lm_firoz_shah_tomb",
+    "source": "code_model",
+    "new": true,
+    "photos": "hm02 day_p3 and the area sheet C4 (2022-05-15, the tomb from the lawn: a grey plastered dome on a square block, an arched door, an iron railing)",
+    "for": "B16-HM02-A",
+    "zones": [
+     "HM-02"
+    ],
+    "what": "the tomb of Firoz Shah: a square block 12 m on a side with a grey plastered dome to 14 m, arched doors with sandstone trim, a low iron railing; seen over the water and from the terrace; respect rule: a monument shown from the lawn as a building; close detail at 1.5, 3 and 10 m"
+   },
+   {
+    "kind": "animal_deer_herd",
+    "source": "code_model",
+    "new": true,
+    "photos": "wanted (online search): a dated free photo of the spotted deer of the Hauz Khas Deer Park; hauz_khas_tank.md C5 (2022-07-16, the park ground and a domed ruin) for the setting",
+    "for": "B16-HM02-E",
+    "zones": [
+     "HM-02"
+    ],
+    "what": "a small herd of spotted deer (chital) as small animals: 4 to 8 bodies of two sizes, grazing and standing poses, slow idle movement behind a mesh fence in the trees; the owner pick of the Deer Park, only seen from the tank walk and the top view"
+   },
+   {
+    "kind": "lm_adham_khan_tomb",
+    "source": "code_model",
+    "new": true,
+    "photos": "hm04 day_p1 (phoolwalon_ki_gali.md C1, 2009-06-12, old: the octagonal domed tomb on its mound from the bus stand, form only)",
+    "for": "B16-HM04-A",
+    "zones": [
+     "HM-04"
+    ],
+    "what": "the octagonal domed tomb on its mound at the street end: an octagon of rubble stone with an arched verandah on each face, a plain dome, about 15 m high on a mound 4 m high held by a low stone wall with steps; the HM-04 anchor; close detail at 3 and 10 m"
+   },
+   {
+    "kind": "flower_garland_stall",
+    "source": "code_model",
+    "new": true,
+    "photos": "wanted (online search): a dated free photo of a Mehrauli flower stall; none on Commons (searched 2026-11-28); the form from the layout study and the block sheet",
+    "for": "B16-HM04-D",
+    "zones": [
+     "HM-04"
+    ],
+    "what": "a flower seller's stall: a low table and a mat heaped with marigold and rose garlands, loose petals in baskets, a hand-lettered rate board, a tarp or umbrella over it; variants heaped, hung on a bamboo rail, a gajra tray; no seller with a face"
+   }
+  ],
+  "shared": [
+   {
+    "kind": "rooftop_bar_canopy",
+    "planned": "cp_inner_circle.json b4_delta",
+    "zones": [
+     "HM-01"
+    ],
+    "what": "the terrace of the bar with low seats and a canopy (C2)"
+   },
+   {
+    "kind": "led_string_facade",
+    "planned": "paharganj_station.json b24_delta",
+    "zones": [
+     "HM-01"
+    ],
+    "what": "string lights down the fronts beside the spans"
+   },
+   {
+    "kind": "veg_palm",
+    "planned": "pd02.delta (chandni_chowk_main.json)",
+    "zones": [
+     "HM-01"
+    ],
+    "what": "palms in pots on the terraces (C2)"
+   },
+   {
+    "kind": "kit_lodi_tomb",
+    "planned": "india_gate_kartavya_path.json b8_delta",
+    "zones": [
+     "HM-02"
+    ],
+    "what": "the small domed ruin on a mound in the Deer Park (C5)"
+   },
+   {
+    "kind": "wall_rubble_bastion",
+    "planned": "ito.json b7_delta",
+    "zones": [
+     "HM-02"
+    ],
+    "what": "the rubble retaining wall to the tank and the ruin walls (C8)"
+   },
+   {
+    "kind": "wall_arcade_niches",
+    "planned": "ito.json b7_delta",
+    "zones": [
+     "HM-02"
+    ],
+    "what": "the broken arches and niches of the open halls (C9)"
+   },
+   {
+    "kind": "asi_board",
+    "planned": "ito.json b6_delta",
+    "zones": [
+     "HM-02"
+    ],
+    "what": "the heritage boards on iron frames at the ruins"
+   },
+   {
+    "kind": "sign_gantry",
+    "planned": "ito.json b6_delta",
+    "zones": [
+     "HM-04"
+    ],
+    "what": "the signboard gantry over the bus stand (C1), with route boards of our own"
+   },
+   {
+    "kind": "lamp_high_mast",
+    "planned": "st01.delta (gb_road_ajmeri_gate.json)",
+    "zones": [
+     "HM-04"
+    ],
+    "what": "the high mast at the bus stand"
+   },
+   {
+    "kind": "pavement_goods_mat",
+    "planned": "chandni_chowk_galis.json b2_delta",
+    "zones": [
+     "HM-04"
+    ],
+    "what": "mats of goods and flowers on the footway"
+   },
+   {
+    "kind": "parked_auto",
+    "planned": "cp05.delta (janpath.json)",
+    "zones": [
+     "HM-01",
+     "HM-04"
+    ],
+    "what": "autos at the chowk and at the bus stand"
+   }
+  ],
+  "library": [
+   {
+    "kind": "kit_upboards",
+    "source": "code_model",
+    "zones": [
+     "HM-01"
+    ],
+    "what": "boards stacked up four floors (C1)"
+   },
+   {
+    "kind": "kit_stack",
+    "source": "code_model",
+    "zones": [
+     "HM-01"
+    ],
+    "what": "stacked board columns on the corner fronts"
+   },
+   {
+    "kind": "kit_ac",
+    "source": "code_model",
+    "zones": [
+     "HM-01",
+     "HM-04"
+    ],
+    "what": "window and split air conditioners on the fronts (C1, C2, C4)"
+   },
+   {
+    "kind": "kit_tank",
+    "source": "code_model",
+    "zones": [
+     "HM-01"
+    ],
+    "what": "water tanks on the roofs and at the stairwells"
+   },
+   {
+    "kind": "kit_grille_door",
+    "source": "code_model",
+    "zones": [
+     "HM-01"
+    ],
+    "what": "the iron gates of the two stairwells"
+   },
+   {
+    "kind": "kit_stair",
+    "source": "code_parametric",
+    "zones": [
+     "HM-01",
+     "HM-04"
+    ],
+    "what": "the stairs up to the terraces and to the map room"
+   },
+   {
+    "kind": "kit_balcony",
+    "source": "code_parametric",
+    "zones": [
+     "HM-01"
+    ],
+    "what": "balconies over the lane (C4)"
+   },
+   {
+    "kind": "parked_scooter",
+    "source": "owner_upload",
+    "zones": [
+     "HM-01",
+     "HM-04"
+    ],
+    "what": "scooters parked solid along one side (C1) and on the footway"
+   },
+   {
+    "kind": "parked_hatch",
+    "source": "owner_upload",
+    "zones": [
+     "HM-01"
+    ],
+    "what": "cars at the chowk car park"
+   },
+   {
+    "kind": "plot_stand_sign",
+    "source": "code_model",
+    "zones": [
+     "HM-01"
+    ],
+    "what": "standing boards at the bar doors"
+   },
+   {
+    "kind": "kit_goods_rack",
+    "source": "code_model",
+    "zones": [
+     "HM-01"
+    ],
+    "what": "clothes hung out front of the boutiques"
+   },
+   {
+    "kind": "plot_lamp_lantern",
+    "source": "code_model",
+    "zones": [
+     "HM-01"
+    ],
+    "what": "the terrace lamps (until lamp_cane_hanging)"
+   },
+   {
+    "kind": "veg_tree_neem",
+    "source": "code_model",
+    "zones": [
+     "HM-02",
+     "HM-04"
+    ],
+    "what": "big neem on the tank banks (C1) and at the stand"
+   },
+   {
+    "kind": "veg_tree_babul",
+    "source": "code_model",
+    "zones": [
+     "HM-02"
+    ],
+    "what": "kikar on the banks; a bare one stands in for the dead tree in the water"
+   },
+   {
+    "kind": "veg_tree_peepal",
+    "source": "code_model",
+    "zones": [
+     "HM-02",
+     "HM-04"
+    ],
+    "what": "peepal at the bus stand and on the mound (C1)"
+   },
+   {
+    "kind": "veg_bush_hedge",
+    "source": "code_model",
+    "zones": [
+     "HM-02"
+    ],
+    "what": "the clipped hedge in front of the madrasa (C3)"
+   },
+   {
+    "kind": "wall_site_mesh",
+    "source": "code_parametric",
+    "zones": [
+     "HM-02"
+    ],
+    "what": "the green mesh fence along the madrasa path (C3) and the deer fence"
+   },
+   {
+    "kind": "plot_cart_icecream",
+    "source": "code_model",
+    "zones": [
+     "HM-02"
+    ],
+    "what": "the juice cart at the deer park gate (a cart stands in)"
+   },
+   {
+    "kind": "animal_street_dog",
+    "source": "code_model",
+    "zones": [
+     "HM-02"
+    ],
+    "what": "dogs on the tank walk"
+   },
+   {
+    "kind": "traffic_bus",
+    "source": "code_model",
+    "zones": [
+     "HM-04"
+    ],
+    "what": "a city bus in the bay (C1)"
+   },
+   {
+    "kind": "parked_erick",
+    "source": "code_model",
+    "zones": [
+     "HM-04"
+    ],
+    "what": "e-rickshaws in a line"
+   },
+   {
+    "kind": "kit_awning",
+    "source": "code_model",
+    "zones": [
+     "HM-04"
+    ],
+    "what": "green awnings on the fronts (C2)"
+   },
+   {
+    "kind": "kit_board",
+    "source": "code_model",
+    "zones": [
+     "HM-04"
+    ],
+    "what": "painted boards over the doors and the print shop board"
+   },
+   {
+    "kind": "road_kerb",
+    "source": "code_parametric",
+    "zones": [
+     "HM-04"
+    ],
+    "what": "the kerb of MG Road (painted until kerb_paint_black_white)"
+   },
+   {
+    "kind": "kit_gate",
+    "source": "code_parametric",
+    "zones": [
+     "HM-04"
+    ],
+    "what": "the gate in the low wall of the tomb mound"
+   }
+  ],
+  "polish": [
+   {
+    "kind": "lamp_cane_hanging",
+    "source": "code_model",
+    "row": "P2-308",
+    "for": "P2-308 polish batch",
+    "zones": [
+     "HM-01"
+    ],
+    "what": "the hanging cane lamp of the terraces (C2); until then plot_lamp_lantern"
+   },
+   {
+    "kind": "veg_tree_dead_snag",
+    "source": "code_model",
+    "row": "P2-308",
+    "for": "P2-308 polish batch",
+    "zones": [
+     "HM-02"
+    ],
+    "what": "the dead tree standing in the water (C2, C6); until then a bare veg_tree_babul"
+   },
+   {
+    "kind": "stall_umbrella",
+    "source": "code_model",
+    "row": "P2-308",
+    "for": "P2-308 polish batch",
+    "zones": [
+     "HM-04"
+    ],
+    "what": "the red and yellow umbrella over the snack stall (C1); until then stall_tarp"
+   },
+   {
+    "kind": "kerb_paint_black_white",
+    "source": "code_parametric",
+    "row": "P2-308",
+    "for": "P2-308 polish batch",
+    "zones": [
+     "HM-04"
+    ],
+    "what": "the black and white painted kerb blocks of MG Road (C3); until then road_kerb"
+   }
+  ],
+  "trades_new": [
+   {
+    "trade": "tattoo_studio",
+    "area": "talaab_wali_gali",
+    "card": "tex_room_talaab_wali_gali_tattoo_studio_net",
+    "night": "tex_room_talaab_wali_gali_tattoo_studio_night",
+    "zones": [
+     "HM-01"
+    ]
+   },
+   {
+    "trade": "gallery",
+    "area": "talaab_wali_gali",
+    "card": "tex_room_talaab_wali_gali_gallery_net",
+    "night": "tex_room_talaab_wali_gali_gallery_night",
+    "zones": [
+     "HM-01"
+    ]
+   },
+   {
+    "trade": "map_room",
+    "area": "phoolwalon_ki_gali",
+    "card": "tex_room_phoolwalon_ki_gali_map_room_net",
+    "night": "tex_room_phoolwalon_ki_gali_map_room_night",
+    "zones": [
+     "HM-04"
+    ]
+   }
+  ],
+  "_trades": "Every trade of the batch has a card: the three new ones above (registered by B16-PROPS through assets.mjs, procedural placeholders until art arrives) and bar (GG-01), cafe (CP), boutique, attar and dhaba (B2), printing, sweet and tailor (PD), tea_stall and eatery (PD-02), flowers (B7), kirana (B12) from other batches."
  }
 }

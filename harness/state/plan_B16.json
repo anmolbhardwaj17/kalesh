@@ -1,0 +1,448 @@
+{
+ "_doc": "Draft plan of batch B16 (HM-01 Talaab Wali Gali, HM-02 Hauz Khas tank and madrasa ruins, HM-04 Phoolwalon ki Gali) by the recipe of harness/design/ZONE_BATCHES.md, written by the zone sheets P2-612 for the planner to add two batches ahead. Studies: harness/data/blueprints/india_gate_kartavya_path.json places hm01, hm02, hm04 and the batch delta b16_delta, held there like B8, B14, B20 and B21 (decisions.md 2026-11-28, P2-607, P2-608, P2-610, P2-611): no zone has a drawn area and the prep lane may not draw one (a bake input); a place adds nothing to the bake, so studygate prints READY. Each fronts task draws its area with the B12-JP01-F area call and moves its place: B16-HM01-F (talaab_wali_gali), B16-HM02-F (hauz_khas_tank), B16-HM04-F (phoolwalon_ki_gali). None is in the pilot set: every fronts task waits for P2-580 (buildings and plots beyond the pilot) and P2-213 (the bake reads the final road map). Edge items: the Deer Park gate and the Hauz Khas Metro gate front (B16-HM01-E), the Deer Park, owner pick (B16-HM02-E), the Qutub wall and the Yellow Line viaduct (B16-HM04-E). Target frames: HM-01 dusk carries a labelled stand-in for the strings; HM-02 night and HM-04 dusk and night are labelled stand-ins with wanted lines (online search only, the owner takes no photos). Order: the props round first (it needs only the studies), then per zone fronts, anchor, dressing, life and the edge task, then lights for the batch and one gate. Fixes after the checkpoint are not planned here (FAST BUILD: one round). Fixed views: harness/data/zone_views.json HM-01, HM-02, HM-04; board views hm01_, hm02_, hm04_<view>_<light> in harness/data/benchmark.json.",
+ "batch": "B16",
+ "task": "P2-612",
+ "made": "2026-11-28",
+ "zones": [
+  "HM-01",
+  "HM-02",
+  "HM-04"
+ ],
+ "estimate_h": {
+  "props": [
+   3.5,
+   5
+  ],
+  "per_zone": {
+   "fronts_with_new_area": [
+    2.5,
+    4
+   ],
+   "anchor": [
+    2,
+    4
+   ],
+   "dressing": [
+    1,
+    2
+   ],
+   "life": [
+    1,
+    2
+   ]
+  },
+  "edge": [
+   1,
+   2
+  ],
+  "lights": [
+   1.5,
+   2.5
+  ],
+  "gate": [
+   2.5,
+   3.5
+  ],
+  "_note": "from the PD-02 pace and the B20 plan; ZONE_BATCHES.md row 21 gives 28.6 to 47.4 h for the batch; the two tombs and the madrasa arcade carry most of the anchors (landmark anchors cost more than a front, ZONE_BATCHES.md); the tank water is a ground task of B16-HM02-F"
+ },
+ "tasks": [
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B16",
+   "ref": "B16-PROPS",
+   "type": "prop",
+   "title": "B16 delta props round: the fairy light span, the madrasa arcade, the tomb of Firoz Shah, the deer herd, the tomb on the mound and the flower garland stall, one critic batch",
+   "desc": "Batch B16 props round (ZONE_BATCHES.md recipe: one round of delta props through intake, scored in one critic batch). The six kinds of harness/data/blueprints/india_gate_kartavya_path.json b16_delta.props by their what lines and photos: fairy_light_span, kit_madrasa_arcade (code_parametric), lm_firoz_shah_tomb, animal_deer_herd, lm_adham_khan_tomb, flower_garland_stall (code_model). Register the three new room net cards of b16_delta.trades_new (tattoo_studio and gallery of talaab_wali_gali, map_room of phoolwalon_ki_gali: net and night) with assets.mjs, procedural placeholders until art arrives. No placement here. No real bar or brand name copied (names from game/data/names/talaab_wali_gali.json, hauz_khas_tank.json, phoolwalon_ki_gali.json). The tombs are monuments shown as buildings; no worshipper and no flower seller with a face. Wanted photos named in b16_delta: online search only, one Commons request every 8 to 10 s.",
+   "accept": [
+    "The six kinds are in harness/data/asset_library.json with their source and a model file each; node harness/bin/asset_library.mjs lists them (output pasted)",
+    "Each kind shot at 1.5 and 3 m on the prop stage in day and night light and read (the two tombs and kit_madrasa_arcade also at 10 m), with the fixed view it is judged in later named per kind (fairy_light_span hm01_fairy_lane, kit_madrasa_arcade hm02_madrasa_terrace, lm_firoz_shah_tomb hm02_tomb_over_water, animal_deer_herd hm02_deer_park_edge, lm_adham_khan_tomb hm04_street_end_tomb, flower_garland_stall hm04_flower_row); self-scores with reality.mjs score --by builder (unverified)",
+    "One critic batch scores the six (reality.mjs critic); a kind under 6 on any line gets one fix round, the rest go to P2-308 rows",
+    "The three new room net cards are registered requests (assets.mjs list prints them) with procedural placeholders; Tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "P2-612"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B16",
+   "ref": "B16-HM01-F",
+   "zone": "HM-01",
+   "type": "area",
+   "title": "HM-01 fronts and ground: the four and five storey village houses on a lane two metres wide, the drawn area talaab_wali_gali",
+   "desc": "Fronts and ground from harness/data/blueprints/india_gate_kartavya_path.json hm01 (its plots and section lanes). First: draw the area talaab_wali_gali (the B12-JP01-F area call), move the place hm01 out of india_gate_kartavya_path.json into harness/data/blueprints/talaab_wali_gali.json with its facts (hm01_*), rename talaab_wali_gali_layout_study.md to talaab_wali_gali_layout.md, point zone_views.json, its board views and its target board entry at the new area. Merge main first; bake once at the end. Village houses of 4 to 5 storeys (13 to 18 m) on 3 to 5 m plots with no setback, balconies and stairs over the lane, terrace tops at 12 m (fact hm01_tall_narrow); the ruin wall end at the madrasa gate (plot R1); the Deer Park wall at the east seam (plot D1).",
+   "accept": [
+    "studygate status HM-01 prints blueprint ok for talaab_wali_gali (output pasted); the bake runs clean",
+    "Fixed views hm01_fairy_lane, hm01_lane_down, hm01_tank_backs and hm01_top shot in day and read against the target frames of the zone; close views at 1.5 and 3 m of a front read",
+    "zone_ground --zone HM-01 prints every view ok after the move (output pasted); no road moved (final_network.json unchanged)",
+    "Tests and the zone scenarios green, 0 console errors; self-scores with reality.mjs score --by builder (unverified) of the changed fronts; the lane reads 2 to 3 m between faces at hm01_fairy_lane"
+   ],
+   "deps": [
+    "B16-PROPS",
+    "P2-580",
+    "P2-213"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B16",
+   "ref": "B16-HM01-A",
+   "zone": "HM-01",
+   "type": "landmark",
+   "title": "HM-01 anchor: fairy lights over the lane, the bar with a terrace and the madrasa gate",
+   "desc": "The anchor of harness/data/blueprints/india_gate_kartavya_path.json hm01: fairy_light_span strings across Talaab Wali Gali round the name point [-2.402, -4.559] (fact hm01_fairy_lane, sightline lights_over_lane); the bar with a terrace at [-2.375, -4.555] with its street door, stair and rooftop (rooftop_bar_canopy, palms, a lantern; fact hm01_bar_hub); the gate of the ruins with its ticket window at [-2.425, -4.614].",
+   "accept": [
+    "Fixed views hm01_fairy_lane and hm01_bar_terrace shot in day and night and read: the strings over the lane as a canopy, off by day and lit at 22:00 without blooming the boards",
+    "Fixed view hm01_madrasa_gate shot in day and read: the gate and the ticket window close the lane, the dome tops over the wall",
+    "Close views of a string span and the bar door at 1.5 and 3 m read; no floating wire, no string through a front",
+    "Tests and the zone scenarios green, 0 console errors; self-scores with reality.mjs score --by builder (unverified)"
+   ],
+   "deps": [
+    "B16-HM01-F"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B16",
+   "ref": "B16-HM01-D",
+   "zone": "HM-01",
+   "type": "area",
+   "title": "HM-01 dressing: stacked boards, wires, air conditioners and scooters along one side, the stairwells and the chowk by the counts",
+   "desc": "Dressing by harness/data/blueprints/india_gate_kartavya_path.json hm01.per100m (ring hm01_lane, once groups hm01_fairy_lane, hm01_bar, hm01_stairwells, hm01_chowk). Scooters on one side only; no car in the lane (fact hm01_no_cars_in_lane); autos and cars at the chowk.",
+   "accept": [
+    "zone_report --zone HM-01 counts inside the hm01 ranges for the ring and every once group (output pasted)",
+    "Fixed views hm01_lane_down and hm01_back_gali shot in day and read: boards stacked up the floors, wires, the two stairwells with iron gates",
+    "Fixed view hm01_chowk shot in day and at 01:00 and read: the car park and the auto stand at closing time; Tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B16-HM01-A"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B16",
+   "ref": "B16-HM01-L",
+   "zone": "HM-01",
+   "type": "area",
+   "title": "HM-01 life: walkers and delivery scooters in the lane, busy from 19:00 to 01:00, autos at the chowk",
+   "desc": "Life by zone_views.json HM-01 rows: add the traffic zone in game/data/traffic/zones.json and life.home (walkers and delivery riders in the lane; bouncers at two doors at night; autos waiting at the chowk at closing time). Respect rule: no drunk or mocked person; silhouettes on the terraces.",
+   "accept": [
+    "zone_people.js HM-01: people in view inside the row10 ranges in day, dusk and night (numbers pasted)",
+    "zone_life.js HM-01 runs green; fixed views hm01_fairy_lane and hm01_chowk shot at 22:00 and read",
+    "Tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B16-HM01-D"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B16",
+   "ref": "B16-HM01-E",
+   "zone": "HM-01",
+   "type": "area",
+   "title": "HM-01 edge items: the Deer Park gate on the village road and the Hauz Khas Metro gate front on the station road",
+   "desc": "The Deer Park gate (HM.json gates [-2.237, -4.483], 13 m east of the box: gate piers, the park wall, trees over it) and the Hauz Khas Metro gate front (Yellow Line, HM.json metroGates [-1.238, -5.259], built false, at the end of the station road HM-H1 off Aurobindo Marg; ZONE_BATCHES.md: gate front only) with the station kits. Needs the tiles of the station road baked (P2-580).",
+   "accept": [
+    "Fixed view hm01_deer_gate shot in day and night and read: the gate piers and the wall at the end of Hauz Khas road",
+    "A spot shot of the Hauz Khas Metro gate front from the station road HM-H1 at 1.7 m, day and night, read: the canopy, the stairs down, the auto rank",
+    "Tests and the zone scenarios green, 0 console errors; self-scores with reality.mjs score --by builder (unverified)"
+   ],
+   "deps": [
+    "B16-HM01-F"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B16",
+   "ref": "B16-HM02-F",
+   "zone": "HM-02",
+   "type": "area",
+   "title": "HM-02 fronts and ground: the tank water, the madrasa wing on its stepped base, the ruin halls and the lawn, the drawn area hauz_khas_tank",
+   "desc": "Fronts and ground from harness/data/blueprints/india_gate_kartavya_path.json hm02 (its plots and section lanes). First: draw the area hauz_khas_tank (the B12-JP01-F area call), move the place hm02 out of india_gate_kartavya_path.json into harness/data/blueprints/hauz_khas_tank.json with its facts (hm02_*), rename hauz_khas_tank_layout_study.md to hauz_khas_tank_layout.md, point zone_views.json, its board views and its target board entry at the new area. Merge main first; bake once at the end. The tank as a water surface with the stone and rubble retaining wall and the tank walk (plot T1); the madrasa west wing on its stepped base with the open halls behind (plots M1, H1; kit_madrasa_arcade, wall_arcade_niches, wall_rubble_bastion); the lawn and the hedge (plot L1). No road (fact hm02_on_foot).",
+   "accept": [
+    "studygate status HM-02 prints blueprint ok for hauz_khas_tank (output pasted); the bake runs clean",
+    "Fixed views hm02_west_wing_end, hm02_north_bank, hm02_west_bank and hm02_top shot in day and read against the target frames of the zone; close views at 1.5 and 3 m of a front read",
+    "zone_ground --zone HM-02 prints every view ok after the move (output pasted); no road moved (final_network.json unchanged)",
+    "Tests and the zone scenarios green, 0 console errors; self-scores with reality.mjs score --by builder (unverified) of the changed fronts; the water reads flat and dark green from hm02_west_bank"
+   ],
+   "deps": [
+    "B16-PROPS",
+    "P2-580",
+    "P2-213"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B16",
+   "ref": "B16-HM02-A",
+   "zone": "HM-02",
+   "type": "landmark",
+   "title": "HM-02 anchor: the tomb of Firoz Shah above the water and the madrasa arcade with its chhatris",
+   "desc": "The anchor of harness/data/blueprints/india_gate_kartavya_path.json hm02: lm_firoz_shah_tomb at its signed point [-2.487, -4.657] at the corner of the madrasa L (fact hm02_tomb_anchor, sightline dome_over_water), kit_madrasa_arcade along HM-F1 with its domed chhatris, the railing and the heritage boards. Kept dark at night (fact hm02_dark_at_night).",
+   "accept": [
+    "Fixed views hm02_tomb_over_water and hm02_north_bank shot in day and dusk and read: the dome over the water, nothing hides it",
+    "Fixed views hm02_madrasa_terrace and hm02_ruin_hall shot in day and read: the pillared arcade, the chhatris, the open halls",
+    "Close views of the tomb door and an arcade bay at 1.5, 3 and 10 m read; no floating part, no z-fighting",
+    "Tests and the zone scenarios green, 0 console errors; self-scores with reality.mjs score --by builder (unverified)"
+   ],
+   "deps": [
+    "B16-HM02-F"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B16",
+   "ref": "B16-HM02-D",
+   "zone": "HM-02",
+   "type": "area",
+   "title": "HM-02 dressing: trees on the banks, the dead tree in the water, railings, benches and boards by the counts",
+   "desc": "Dressing by harness/data/blueprints/india_gate_kartavya_path.json hm02.per100m (rings hm02_tank_walk and hm02_terrace, once groups hm02_tomb, hm02_madrasa, hm02_tank, hm02_deer_park). The dead tree stands in the water (a bare veg_tree_babul until veg_tree_dead_snag); lamp posts only on the bank.",
+   "accept": [
+    "zone_report --zone HM-02 counts inside the hm02 ranges for both rings and every once group (output pasted)",
+    "Fixed views hm02_west_bank and hm02_west_wing_end shot in day and read: the dead tree in the water, the big trees close on the banks",
+    "Fixed view hm02_madrasa_terrace shot in day and read: the railing over the drop, the hedge, the heritage board; Tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B16-HM02-A"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B16",
+   "ref": "B16-HM02-L",
+   "zone": "HM-02",
+   "type": "area",
+   "title": "HM-02 life: walkers and couples by day, quiet at dusk, the M26 meeting and a guard at night",
+   "desc": "Life by zone_views.json HM-02 rows: add the traffic zone (foot only) in game/data/traffic/zones.json and life.home (walkers, couples and joggers on the walks; a guard at the end of the west wing at night; the M26 meeting at the tomb). Respect rule: no worshipper is a subject.",
+   "accept": [
+    "zone_people.js HM-02: people in view inside the row10 ranges in day, dusk and night (numbers pasted)",
+    "zone_life.js HM-02 runs green; fixed views hm02_madrasa_terrace and hm02_north_bank shot at 15:00 and 22:00 and read",
+    "Tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B16-HM02-D"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B16",
+   "ref": "B16-HM02-E",
+   "zone": "HM-02",
+   "type": "area",
+   "title": "HM-02 edge item, owner pick: the Deer Park beside the tank, its wall, a domed ruin on a mound and the deer herd",
+   "desc": "The Deer Park (LANDMARKS_BY_DISTRICT.md owner pick, only if the area has room: the room is the drawn zone Z-DEER north of the tank, belt HM-02 to Z-DEER) as backdrop seen from the tank walk: the low wall and mesh fence, kit_lodi_tomb on a grass mound (C5), animal_deer_herd grazing in the trees (fact hm02_deer_park), the juice cart at the gate. Not a play space in this task.",
+   "accept": [
+    "Fixed view hm02_deer_park_edge shot in day and dusk and read: the wall, the domed ruin on its mound, deer behind the fence",
+    "Fixed view hm02_top shot in day and read: the park north of the tank with its trees and the ruin",
+    "Tests and the zone scenarios green, 0 console errors; self-scores with reality.mjs score --by builder (unverified)"
+   ],
+   "deps": [
+    "B16-HM02-F"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B16",
+   "ref": "B16-HM04-F",
+   "zone": "HM-04",
+   "type": "area",
+   "title": "HM-04 fronts and ground: the low village fronts of the bazaar street and the lanes, the drawn area phoolwalon_ki_gali",
+   "desc": "Fronts and ground from harness/data/blueprints/india_gate_kartavya_path.json hm04 (its plots and section lanes). First: draw the area phoolwalon_ki_gali (the B12-JP01-F area call), move the place hm04 out of india_gate_kartavya_path.json into harness/data/blueprints/phoolwalon_ki_gali.json with its facts (hm04_*), rename phoolwalon_ki_gali_layout_study.md to phoolwalon_ki_gali_layout.md, point zone_views.json, its board views and its target board entry at the new area. Merge main first; bake once at the end. Two to four storey fronts (7 to 13 m) on 3 to 4 m plots, stalls reaching 1 to 2 m over the footway (fact hm04_low_fronts); the print shop with the map room over it (plot M1); the tomb mound with its low wall and lawn (plot T1, the tomb itself is B16-HM04-A); the MG Road edge (plot R1).",
+   "accept": [
+    "studygate status HM-04 prints blueprint ok for phoolwalon_ki_gali (output pasted); the bake runs clean",
+    "Fixed views hm04_bazaar_west, hm04_side_lane, hm04_south_lanes and hm04_top shot in day and read against the target frames of the zone; close views at 1.5 and 3 m of a front read",
+    "zone_ground --zone HM-04 prints every view ok after the move (output pasted); no road moved (final_network.json unchanged)",
+    "Tests and the zone scenarios green, 0 console errors; self-scores with reality.mjs score --by builder (unverified) of the changed fronts; nothing on the street stands taller than the tomb"
+   ],
+   "deps": [
+    "B16-PROPS",
+    "P2-580",
+    "P2-213"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B16",
+   "ref": "B16-HM04-A",
+   "zone": "HM-04",
+   "type": "landmark",
+   "title": "HM-04 anchor: the octagonal tomb on its mound at the street end and Bakshi's map room",
+   "desc": "The anchor of harness/data/blueprints/india_gate_kartavya_path.json hm04: lm_adham_khan_tomb on its mound at [-2.93, -6.062] (fact hm04_tomb_mound, sightline tomb_at_street_end), the steps and the low wall; Bakshi's map room over the print shop at [-3, -6.16] with its window and the room card tex_room_phoolwalon_ki_gali_map_room_net (M33).",
+   "accept": [
+    "Fixed views hm04_street_end_tomb and hm04_bus_stand shot in day and dusk and read: the dome and the octagon over the low fronts, nothing hides the dome",
+    "Fixed view hm04_bakshi_map_room shot in day and night and read: the print shop, the stair door and the map room window lit at night",
+    "Close views of the tomb verandah at 3 and 10 m and the map room door at 1.5 m read; no floating part, no z-fighting",
+    "Tests and the zone scenarios green, 0 console errors; self-scores with reality.mjs score --by builder (unverified)"
+   ],
+   "deps": [
+    "B16-HM04-F"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B16",
+   "ref": "B16-HM04-D",
+   "zone": "HM-04",
+   "type": "area",
+   "title": "HM-04 dressing: the flower row, the bus stand with its gantry, awnings and boards by the counts",
+   "desc": "Dressing by harness/data/blueprints/india_gate_kartavya_path.json hm04.per100m (ring hm04_bazaar, once groups hm04_tomb_mound, hm04_bus_stand, hm04_flower_row, hm04_map_room): flower_garland_stall heaped with marigold and rose at the foot of the mound (sightline flower_colour), the bus stand with sign_gantry, bus_stop and the high mast (fact hm04_bus_stand), no parked car on the bazaar (fact hm04_bazaar_no_cars).",
+   "accept": [
+    "zone_report --zone HM-04 counts inside the hm04 ranges for the ring and every once group (output pasted)",
+    "Fixed views hm04_flower_row and hm04_bus_stand shot in day and read: orange and red garlands on the ground and tables, the gantry, a bus in the bay",
+    "Fixed view hm04_bazaar_west shot in day and read: awnings, boards, scooters on the footway, no car; Tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B16-HM04-A"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B16",
+   "ref": "B16-HM04-L",
+   "zone": "HM-04",
+   "type": "area",
+   "title": "HM-04 life: passengers at the stand, shoppers and flower buyers on the bazaar, buses, autos and e-rickshaws",
+   "desc": "Life by zone_views.json HM-04 rows: add the traffic zone in game/data/traffic/zones.json and life.home (passengers at the stand from dawn, flower buyers in the morning, shoppers on the bazaar, buses in the bay, autos and e-rickshaws; light after dark). M33 refuse path: the route m33-hunt runs through it.",
+   "accept": [
+    "zone_people.js HM-04: people in view inside the row10 ranges in day, dusk and night (numbers pasted)",
+    "zone_life.js HM-04 runs green; fixed views hm04_bus_stand and hm04_street_end_tomb shot at 09:00 and 22:00 and read",
+    "Tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B16-HM04-D"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B16",
+   "ref": "B16-HM04-E",
+   "zone": "HM-04",
+   "type": "area",
+   "title": "HM-04 edge items: the Qutub complex wall on the east seam and the Yellow Line viaduct over MG Road",
+   "desc": "The wall of the Qutub complex on the east seam (belt HM-03 to HM-04; the complex is B17) and the Yellow Line viaduct HM-L6 (9 m up) over MG Road at the north-west corner of the box, with the Metro layer (P7-009) when it is there, else its stand-in mass.",
+   "accept": [
+    "Fixed view hm04_mg_road shot in day and night and read: the viaduct crossing over MG Road on its piers, the kerb and the trees",
+    "Fixed view hm04_top shot in day and read: the complex wall on the east seam, no gap in the edge",
+    "Tests and the zone scenarios green, 0 console errors; self-scores with reality.mjs score --by builder (unverified)"
+   ],
+   "deps": [
+    "B16-HM04-F"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B16",
+   "ref": "B16-LIGHTS",
+   "type": "look",
+   "title": "B16 lights by the hour: the fairy lights and terraces of the lane, the dark tank, the bus stand and the bazaar after dark",
+   "desc": "Lights for the batch at 15:00, 19:00 and 22:00: the fairy light spans and terrace lamps of HM-01 on from dusk; HM-02 dark at night but for the bank lamp posts and the village glow across the water (fact hm02_dark_at_night); the bus stand mast, stall bulbs and the map room window of HM-04. The stand-in frames (HM-01 dusk, HM-02 night, HM-04 dusk and night) are compared for light only.",
+   "accept": [
+    "Fixed views hm01_fairy_lane and hm01_tank_backs shot at 19:00 and 22:00 and read: the strings and terraces lit, no blown glow",
+    "Fixed views hm02_north_bank and hm02_tomb_over_water shot at 22:00 and read: the ruins dark, only the bank lamps and the village glow on the water",
+    "Fixed views hm04_bus_stand and hm04_flower_row shot at 19:00 and 22:00 and read: the mast and the stall bulbs lit, the street not dark",
+    "Tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B16-HM01-L",
+    "B16-HM02-L",
+    "B16-HM04-L",
+    "B16-HM01-A",
+    "B16-HM02-A",
+    "B16-HM04-A"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "orchestrator",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B16",
+   "ref": "B16-GATE",
+   "type": "audit",
+   "title": "B16 zone gate: HM-01, HM-02 and HM-04, look-judge in three lights, measured cost, zones final, shown to the owner",
+   "desc": "One zone gate for the batch (ZONE_BATCHES.md): one look-judge run with a page per zone, one verifier that reads every task's shots and numbers, one cost row per zone in GOLDEN_STREET.md section 11, zones.mjs final per zone. Edge items checked here: the Deer Park gate and the Hauz Khas Metro gate front (B16-HM01-E), the Deer Park (B16-HM02-E, owner pick), the Qutub wall and the viaduct (B16-HM04-E). The stand-ins (HM-01 dusk, HM-02 night, HM-04 dusk and night) are shown to the owner. A zone that fails goes to a second round alone.",
+   "accept": [
+    "look-judge verdict per zone from judge.mjs packets of its fixed views (HM-01: hm01_top, hm01_fairy_lane, hm01_bar_terrace, hm01_madrasa_gate, hm01_lane_down, hm01_chowk, hm01_back_gali, hm01_tank_backs, hm01_deer_gate; HM-02: hm02_top, hm02_tomb_over_water, hm02_madrasa_terrace, hm02_ruin_hall, hm02_west_wing_end, hm02_north_bank, hm02_deer_park_edge, hm02_west_bank; HM-04: hm04_top, hm04_street_end_tomb, hm04_bus_stand, hm04_flower_row, hm04_bakshi_map_room, hm04_bazaar_west, hm04_side_lane, hm04_mg_road, hm04_south_lanes) in three lights; each zone at or above the bar, or its fix list",
+    "Verifier: verify --quick green on main plus zone_views.js, zone_life.js and zone_people.js for HM-01, HM-02 and HM-04",
+    "Cost row per zone in GOLDEN_STREET.md section 11 (hours from the journal)",
+    "zones.mjs final HM-01, HM-02, HM-04 (or the failing zone named with its second round task)"
+   ],
+   "deps": [
+    "B16-LIGHTS",
+    "B16-HM01-E",
+    "B16-HM02-E",
+    "B16-HM04-E"
+   ]
+  }
+ ]
+}

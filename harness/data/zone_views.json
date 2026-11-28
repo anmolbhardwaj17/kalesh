@@ -6577,5 +6577,508 @@
     }
    }
   }
+ },
+ "HM-01": {
+  "_note": "Talaab Wali Gali (P2-612, block sheet: urban village, nightlife; anchor fairy lights over a lane two metres wide; interiors one bar with a terrace (hub) and two stairwells; schedule nightlife; missions M26 end; chain 5 Reel Pinky). Reach A: 8 eye views and 1 top view. box_km: the HM-01 tiles -10_18 and -10_17 (x -2.5 to -2.25, y -4.75 to -4.25), not in the pilot set. The lane HM-V3 (2 m, foot and scooter), the back gali HM-V4, Hauz Khas road and its spur at the chowk, the first metres of the madrasa terraces and the east bank of the tank walk HM-L1 (walk_layers, for hm01_tank_backs). Edge items: the Deer Park gate 13 m east (seen from hm01_deer_gate) and the Hauz Khas Metro gate front 1.1 km south-east (no view here). No drawn area: kept in india_gate_kartavya_path until the HM-01 fronts task draws talaab_wali_gali. The study: harness/data/blueprints/india_gate_kartavya_path.json place hm01. Check: node tools/plots/zone_ground.mjs --zone HM-01.",
+  "area": "india_gate_kartavya_path",
+  "box_km": [
+   -2.5,
+   -2.25,
+   -4.75,
+   -4.25
+  ],
+  "walk_layers": [
+   "HM-L1"
+  ],
+  "views": [
+   [
+    "hm01_top",
+    -1753.4,
+    4967.2,
+    -1,
+    320
+   ],
+   [
+    "hm01_fairy_lane",
+    -1780.4,
+    5026.2,
+    20,
+    1.7
+   ],
+   [
+    "hm01_bar_terrace",
+    -1772.4,
+    5007.2,
+    128,
+    1.7
+   ],
+   [
+    "hm01_madrasa_gate",
+    -1794.4,
+    5063.2,
+    207,
+    1.7
+   ],
+   [
+    "hm01_lane_down",
+    -1727.4,
+    4969.2,
+    234,
+    1.7
+   ],
+   [
+    "hm01_chowk",
+    -1673.4,
+    4946.2,
+    261,
+    1.7
+   ],
+   [
+    "hm01_back_gali",
+    -1770.4,
+    4928.2,
+    178,
+    1.7
+   ],
+   [
+    "hm01_tank_backs",
+    -1823.4,
+    4935.2,
+    100,
+    1.7
+   ],
+   [
+    "hm01_deer_gate",
+    -1634.4,
+    4945.2,
+    105,
+    1.7
+   ]
+  ],
+  "rings": {
+   "_note": "No HM-01 ring yet: the HM-01 dressing task draws hm01_lane along Talaab Wali Gali and the back gali. Length from final_network.json inside the box.",
+   "hm01_lane": {
+    "group": "lane",
+    "m": 376
+   }
+  },
+  "places": [
+   "hm01_fairy_lane",
+   "hm01_bar",
+   "hm01_stairwells",
+   "hm01_chowk"
+  ],
+  "report": {
+   "blueprint": "hm01",
+   "file": "harness/reports/zones/HM-01_placement.json"
+  },
+  "_life": "no life record yet: the zone has no traffic zone in game/data/traffic/zones.json (the HM-01 life task adds it: walkers and delivery scooters in the lane, light by day and busy from 19:00 to 01:00, bouncers at two doors, autos at the chowk at closing time); zone_life.js refuses the zone until then",
+  "rows": {
+   "_doc": "GOLDEN_STREET.md section 6 rows for the zone; every number from its own photos (blueprint hm01 per100m.life names the evidence), none from the golden Chowk",
+   "row10": {
+    "views": {
+     "hm01_fairy_lane": "lane",
+     "hm01_bar_terrace": "lane",
+     "hm01_madrasa_gate": "lane",
+     "hm01_lane_down": "lane",
+     "hm01_chowk": "chowk",
+     "hm01_back_gali": "gali",
+     "hm01_tank_backs": "walk",
+     "hm01_deer_gate": "chowk"
+    },
+    "_ranges": "[min, max] people in view: light by day in the lane (C1 2022: one walker), busy from 19:00 to 01:00 with young walkers and riders (layout study); the chowk with autos and drivers at closing time; the back gali and the tank walk quiet; dusk STAND-IN",
+    "ranges": {
+     "day": {
+      "lane": [
+       1,
+       8,
+       0
+      ],
+      "chowk": [
+       1,
+       6,
+       0
+      ],
+      "gali": [
+       0,
+       3,
+       0
+      ],
+      "walk": [
+       0,
+       3,
+       0
+      ]
+     },
+     "dusk": {
+      "lane": [
+       4,
+       14,
+       0
+      ],
+      "chowk": [
+       2,
+       8,
+       0
+      ],
+      "gali": [
+       0,
+       4,
+       0
+      ],
+      "walk": [
+       0,
+       3,
+       0
+      ]
+     },
+     "night": {
+      "lane": [
+       8,
+       24,
+       0
+      ],
+      "chowk": [
+       3,
+       10,
+       0
+      ],
+      "gali": [
+       1,
+       6,
+       0
+      ],
+      "walk": [
+       0,
+       2,
+       0
+      ]
+     }
+    }
+   }
+  }
+ },
+ "HM-02": {
+  "_note": "Hauz Khas tank and madrasa ruins (P2-612, block sheet: ruins over water; anchor the tomb dome above the water; interiors the ruin halls, open; schedule heritage; missions M26 (the meeting); stamp; night visit). Reach A: 7 eye views and 1 top view. box_km: the HM-02 tiles -11_18, -11_17 and -11_16 (x -2.75 to -2.5, y -4.75 to -4), not in the pilot set. No road in the box: the ground is the madrasa terrace walk HM-F1 and the tank walk HM-L1, a foot layer named in walk_layers (as RL-04, P2-607). The anchor, the tomb of Firoz Shah, stands at its signed point 13 m east of the box; the Deer Park (owner pick) is the zone Z-DEER north of the tank (seen from hm02_deer_park_edge). Night is a labelled stand-in. No drawn area: kept in india_gate_kartavya_path until the HM-02 fronts task draws hauz_khas_tank. The study: harness/data/blueprints/india_gate_kartavya_path.json place hm02. Check: node tools/plots/zone_ground.mjs --zone HM-02.",
+  "area": "india_gate_kartavya_path",
+  "box_km": [
+   -2.75,
+   -2.5,
+   -4.75,
+   -4
+  ],
+  "walk_layers": [
+   "HM-L1"
+  ],
+  "views": [
+   [
+    "hm02_top",
+    -2003.4,
+    4867.2,
+    -1,
+    320
+   ],
+   [
+    "hm02_tomb_over_water",
+    -1945.4,
+    5063.2,
+    127,
+    1.7
+   ],
+   [
+    "hm02_madrasa_terrace",
+    -1911.4,
+    5117.2,
+    95,
+    1.7
+   ],
+   [
+    "hm02_ruin_hall",
+    -1888.4,
+    5126.2,
+    190,
+    1.7
+   ],
+   [
+    "hm02_west_wing_end",
+    -1938.4,
+    5115.2,
+    340,
+    1.7
+   ],
+   [
+    "hm02_north_bank",
+    -1978.4,
+    4812.2,
+    162,
+    1.7
+   ],
+   [
+    "hm02_deer_park_edge",
+    -2081.4,
+    4783.2,
+    15,
+    1.7
+   ],
+   [
+    "hm02_west_bank",
+    -2119.4,
+    4837.2,
+    100,
+    1.7
+   ]
+  ],
+  "rings": {
+   "_note": "No HM-02 ring yet: the HM-02 dressing task draws hm02_tank_walk along the tank walk and hm02_terrace along the terrace walk. Lengths from final_network.json inside the box (the tank walk from its footLayers points).",
+   "hm02_tank_walk": {
+    "group": "walk",
+    "m": 427
+   },
+   "hm02_terrace": {
+    "group": "terrace",
+    "m": 32
+   }
+  },
+  "places": [
+   "hm02_tomb",
+   "hm02_madrasa",
+   "hm02_tank",
+   "hm02_deer_park"
+  ],
+  "report": {
+   "blueprint": "hm02",
+   "file": "harness/reports/zones/HM-02_placement.json"
+  },
+  "_life": "no life record yet: the zone has no traffic zone in game/data/traffic/zones.json (the HM-02 life task adds it: walkers, couples and joggers on the walks by day, quiet at dusk, nobody but the M26 meeting and a guard at night, deer in the park); zone_life.js refuses the zone until then",
+  "rows": {
+   "_doc": "GOLDEN_STREET.md section 6 rows for the zone; every number from its own photos (blueprint hm02 per100m.life names the evidence), none from the golden Chowk",
+   "row10": {
+    "views": {
+     "hm02_tomb_over_water": "walk",
+     "hm02_madrasa_terrace": "terrace",
+     "hm02_ruin_hall": "terrace",
+     "hm02_west_wing_end": "terrace",
+     "hm02_north_bank": "walk",
+     "hm02_deer_park_edge": "walk",
+     "hm02_west_bank": "walk"
+    },
+    "_ranges": "[min, max] people in view: a few walkers and couples by day (C1 2024, C5 2022), quiet at dusk (C7 2024: one walker), closed and dark at night with the M26 meeting only (layout study); night STAND-IN",
+    "ranges": {
+     "day": {
+      "walk": [
+       0,
+       6,
+       0
+      ],
+      "terrace": [
+       1,
+       6,
+       0
+      ]
+     },
+     "dusk": {
+      "walk": [
+       0,
+       4,
+       0
+      ],
+      "terrace": [
+       0,
+       4,
+       0
+      ]
+     },
+     "night": {
+      "walk": [
+       0,
+       2,
+       0
+      ],
+      "terrace": [
+       0,
+       2,
+       0
+      ]
+     }
+    }
+   }
+  }
+ },
+ "HM-04": {
+  "_note": "Phoolwalon ki Gali (P2-612, block sheet: urban village bazaar; anchor the tomb on the mound at the street's end; interior Bakshi's map room; schedule retail; missions M33 (refuse path); chain 4 The cartographer). Reach A: 8 eye views and 1 top view. box_km: the HM-04 tiles -13_24 and -12_24 (x -3.25 to -2.75, y -6.25 to -6), not in the pilot set. The bazaar street (no cars) and its south arm, MG Road along the north edge, Aurobindo Marg at the bus stand corner, the bus stand lanes, the village lanes and living streets, Amrai Lane at the west edge; the mohalla mouths are shut. Edge items: the Qutub complex wall on the east seam and the Yellow Line viaduct over the north-west corner of the box (seen from hm04_mg_road). Dusk and night are labelled stand-ins. No drawn area: kept in india_gate_kartavya_path until the HM-04 fronts task draws phoolwalon_ki_gali. The study: harness/data/blueprints/india_gate_kartavya_path.json place hm04. Check: node tools/plots/zone_ground.mjs --zone HM-04.",
+  "area": "india_gate_kartavya_path",
+  "box_km": [
+   -3.25,
+   -2.75,
+   -6.25,
+   -6
+  ],
+  "views": [
+   [
+    "hm04_top",
+    -2378.4,
+    6592.2,
+    -1,
+    320
+   ],
+   [
+    "hm04_street_end_tomb",
+    -2360.4,
+    6538.2,
+    80,
+    1.7
+   ],
+   [
+    "hm04_bus_stand",
+    -2275.4,
+    6567.2,
+    319,
+    1.7
+   ],
+   [
+    "hm04_flower_row",
+    -2235.4,
+    6557.2,
+    284,
+    1.7
+   ],
+   [
+    "hm04_bakshi_map_room",
+    -2371.4,
+    6631.2,
+    300,
+    1.7
+   ],
+   [
+    "hm04_bazaar_west",
+    -2591.4,
+    6541.2,
+    92,
+    1.7
+   ],
+   [
+    "hm04_side_lane",
+    -2314.4,
+    6678.2,
+    268,
+    1.7
+   ],
+   [
+    "hm04_mg_road",
+    -2408.4,
+    6514.2,
+    286,
+    1.7
+   ],
+   [
+    "hm04_south_lanes",
+    -2453.4,
+    6687.2,
+    50,
+    1.7
+   ]
+  ],
+  "rings": {
+   "_note": "No HM-04 ring yet: the HM-04 dressing task draws hm04_bazaar along Phoolwalon ki Gali and its south arm. Length from final_network.json inside the box.",
+   "hm04_bazaar": {
+    "group": "bazaar",
+    "m": 683
+   }
+  },
+  "places": [
+   "hm04_tomb_mound",
+   "hm04_bus_stand",
+   "hm04_flower_row",
+   "hm04_map_room"
+  ],
+  "report": {
+   "blueprint": "hm04",
+   "file": "harness/reports/zones/HM-04_placement.json"
+  },
+  "_life": "no life record yet: the zone has no traffic zone in game/data/traffic/zones.json (the HM-04 life task adds it: passengers at the stand from dawn, flower buyers from 05:00 to 10:00, shoppers on the bazaar, buses, autos and e-rickshaws, light after dark); zone_life.js refuses the zone until then",
+  "rows": {
+   "_doc": "GOLDEN_STREET.md section 6 rows for the zone; every number from its own photos (blueprint hm04 per100m.life names the evidence), none from the golden Chowk",
+   "row10": {
+    "views": {
+     "hm04_street_end_tomb": "bazaar",
+     "hm04_bus_stand": "stand",
+     "hm04_flower_row": "bazaar",
+     "hm04_bakshi_map_room": "bazaar",
+     "hm04_bazaar_west": "bazaar",
+     "hm04_side_lane": "lane",
+     "hm04_mg_road": "road",
+     "hm04_south_lanes": "lane"
+    },
+    "_ranges": "[min, max] people in view: a crowd of passengers at the stand (C1 2009, old), shoppers on the bazaar by day, light after dark (layout study); dusk and night STAND-IN",
+    "ranges": {
+     "day": {
+      "bazaar": [
+       4,
+       16,
+       0
+      ],
+      "stand": [
+       6,
+       20,
+       0
+      ],
+      "lane": [
+       1,
+       6,
+       0
+      ],
+      "road": [
+       0,
+       4,
+       0
+      ]
+     },
+     "dusk": {
+      "bazaar": [
+       3,
+       12,
+       0
+      ],
+      "stand": [
+       4,
+       14,
+       0
+      ],
+      "lane": [
+       1,
+       5,
+       0
+      ],
+      "road": [
+       0,
+       4,
+       0
+      ]
+     },
+     "night": {
+      "bazaar": [
+       0,
+       6,
+       0
+      ],
+      "stand": [
+       1,
+       6,
+       0
+      ],
+      "lane": [
+       0,
+       3,
+       0
+      ],
+      "road": [
+       0,
+       3,
+       0
+      ]
+     }
+    }
+   }
+  }
  }
 }
