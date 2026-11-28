@@ -44,3 +44,7 @@ Input for the zone sheet of RL-S1 and RL-S3 (batch in `harness/design/ZONE_BATCH
 ## Checkable facts
 
 Not written yet. The zone sheet writes `lutyens_compounds_layout_facts.json` and adds the drawn area to `harness/data/areas/areas.geojson`. This file is named `lutyens_compounds_layout_study.md`, not `lutyens_compounds_layout.md`, on purpose: the study gate counts every `*_layout.md` as a study that needs a facts file and a drawn area. Rename it when the zone sheet adds both.
+
+## Zone sheet check (P2-607, 2026-11-28)
+
+Checked against final_network.json, RL.json and the OSM extract (frame.osm.pbf, projected with tools/geo/projection.ts). RL-S1: the real Delhi Gymkhana Club compound (way/80954566, 518 by 460 m) fills the box west of Safdarjung Road (R0658, R1751, 13.6 m, drive); the gate [2] is RL.json's [-2.3, -1.52] and the portico [1] RL.json's [-2.31, -1.54], so the forecourt between them is about 20 m deep. RL-S3: Janpath is two one way carriageways (R0212, R0224, 6.8 m); Amaltas Lane [6] is f80950060.0 (6 m, status set, foot only) from the mouth [-1.126, -0.833] west, shut by the guard hut [4] (RL.json closures; its leadsInto names RL-S1, a slip for P2-210). The bungalow [5] is placed north of the lane at [-1.2, -0.805], its gate at [-1.2, -0.837]. The places are rls1 and rls3 of india_gate_kartavya_path.json until B8-RLS1-F draws this area; facts rls1_* and rls3_* in india_gate_kartavya_path_layout_facts.json; fixed views in zone_views.json RL-S1 and RL-S3; plan harness/state/plan_B8.json.

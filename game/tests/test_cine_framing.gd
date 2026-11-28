@@ -113,3 +113,32 @@ func test_a_deep_subject_is_measured_by_its_silhouette_not_its_box() -> void:
 	far.global_position = Vector3(0, 10, -60)
 	t.ok(Framing.node_points(root).size() == pts.size(), "a coarser level (_l1) adds no points")
 	root.queue_free()
+
+
+func test_the_settle_check_reads_a_missing_prop_and_not_the_same_frame() -> void:
+	# P2-682: a still taken before the near props were banded in, against the same pose later
+	var a := Image.create(108, 192, false, Image.FORMAT_RGBA8)
+	a.fill(Color(0.45, 0.6, 0.8))
+	var same := a.duplicate() as Image
+	var prop := a.duplicate() as Image
+	prop.fill_rect(Rect2i(30, 110, 40, 60), Color(0.35, 0.22, 0.12))
+	var d0 := Framing.image_diff(a, same)
+	var d1 := Framing.image_diff(a, prop)
+	t.ok(float(d0.meanDiff) == 0.0 and float(d0.changedPct) == 0.0, "the same frame reads no change (%s)" % d0)
+	t.ok(float(d1.changedPct) > 6.0 and float(d1.changedPct) < 18.0, "a prop of 11.6 %% of the frame reads as changed (%s)" % d1)
+	t.ok(float(Framing.image_diff(a, null).meanDiff) < 0.0, "a missing frame reads -1")
+
+
+
+func test_a_blockout_region_names_its_zone_point_by_point() -> void:
+	# P2-682: the zone map's block rings on the baked world, with a hole ring
+	var raw := [{"zone": "PD-01", "box": [0, 0, 100, 100], "rings": [[[0, 0], [100, 0], [100, 100], [0, 100]], [[40, 40], [60, 40], [60, 60], [40, 60]]]},
+		{"zone": "PD-02", "box": [100, 0, 200, 100], "rings": [[[100, 0], [200, 0], [200, 100], [100, 100]]]}]
+	var regions := Framing.regions_of(raw)
+	t.ok(regions.size() == 2, "two regions")
+	t.ok(Framing.zone_at(regions, 10.0, 10.0) == "PD-01", "a point in the first block")
+	t.ok(Framing.zone_at(regions, 50.0, 50.0) == "", "a point in the hole is in no zone")
+	t.ok(Framing.zone_at(regions, 150.0, 20.0) == "PD-02", "a point in the next block, the same tile")
+	var all := func(_k: Vector2i) -> bool: return true
+	var v := Framing.edge_verdict([Vector3(10, 0, 10), Vector3(150, 0, 20), Vector3(50, 0, 50), null], all, all, regions)
+	t.ok(v.blockoutRays == 2 and v.groundRays == 3 and "PD-02" in v.blockoutZones and "PD-01" in v.blockoutZones, "ground points named by region (%s)" % v)

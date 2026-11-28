@@ -42,3 +42,7 @@ Input for the zone sheet of RL-04 (batch in `harness/design/ZONE_BATCHES.md`). A
 ## Checkable facts
 
 Not written yet. The zone sheet writes `lodhi_garden_corner_layout_facts.json` and adds the drawn area to `harness/data/areas/areas.geojson`. This file is named `lodhi_garden_corner_layout_study.md`, not `lodhi_garden_corner_layout.md`, on purpose: the study gate counts every `*_layout.md` as a study that needs a facts file and a drawn area. Rename it when the zone sheet adds both.
+
+## Zone sheet check (P2-607, 2026-11-28)
+
+Checked against final_network.json, RL.json and the OSM extract. Bara Gumbad [1] (way/220693076, Q11914956, about 48 by 47 m with the mosque and guest hall) at [-0.892, -2.199] and Shish Gumbad [2] (way/163779658, Q22077087) at [-0.907, -2.121] are inside the box, 78 m apart. Sikandar Lodi's tomb and its battlemented wall [3] (way/359512682) are 161 m north of the box and Muhammad Shah Sayyid's tomb (way/243175581) 175 m south: in the garden, outside the zone. Inside the walls the only signed ground is the foot layer RL-L5 (the walk from the corner gate [6] past both domes to Gate 1 [5]), counted by zone_ground through `walk_layers`; it crosses the Bara Gumbad footprint at [-0.88, -2.21] and is fitted round the plinth. The west wall stands on Amrita Shergil Lane (f738895057.1). The place is rl04 of india_gate_kartavya_path.json until B8-RL04-F draws this area; facts rl04_*; fixed views zone_views.json RL-04; plan harness/state/plan_B8.json.
