@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-28T02:00:18.814Z",
+  "updated": "2026-11-28T02:08:47.194Z",
   "phases": [
     {
       "id": "P0",
@@ -25804,13 +25804,16 @@
       "agent": "builder",
       "priority": 1,
       "kind": "bug",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-11-28T00:35:42.586Z",
       "type": "map",
       "lane": "map",
-      "started": "2026-11-28T01:30:37.034Z"
+      "started": "2026-11-28T01:30:37.034Z",
+      "done": "2026-11-28T02:08:47.177Z",
+      "summary": "Owner note (lamps through the flyover): a lattice pole or zone mast whose column, arm or head meets anything overhead is left out (street_lamp_place overhead_free, ray down from over the pole top); pylon legs checked on a 1.5 m grid with a 2 m ring off roads, footways and decks. Whole-map clearance.mjs: poles through a deck 194 to 0, pylons on a road or footway 10 to 0 (225 towers to 223). Owner site re-shot at night: no pole through the deck. Checked (orchestrator, merged with main): clearance.mjs exit 0, power.test 6/6, full Godot suite 548 passed; owner-view shot read. Left: 56 deck-kit lamps under another deck, the ITO ramp now unlit (follow-up).",
+      "commit": "f0f184030"
     },
     {
       "id": "P2-666",
