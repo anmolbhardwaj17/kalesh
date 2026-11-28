@@ -30,6 +30,9 @@ const WHEEL_AHEAD := 0.32
 const DASH_AHEAD := 0.58
 const PEDAL_AHEAD := 0.8
 const WHEEL_R := 0.19
+## The rim's points round the wheel (P2-693: 24 read as a polygon at the cockpit view's 0.5 m; 32 with the smooth
+## section keep the cabin under its 3,500 triangles).
+const RIM_SIDES := 32
 const WHEEL_TILT := 24.0
 
 
@@ -145,7 +148,7 @@ static func spec_of(pack: Dictionary) -> Dictionary:
 			"cushion_top_y": hy - HIP_CUSHION, "back_deg": 21.0},
 		"floor": {"y": floor_y, "x": wi, "z": [dz0, rz + 0.45]},
 		"dash": {"z": [dz0, dz1], "y": [dy0, dy1], "x": wi},
-		"wheel": {"x": sd.x, "y": dy1, "z": fz - WHEEL_AHEAD, "r": WHEEL_R, "tilt_deg": WHEEL_TILT, "sides": 24},
+		"wheel": {"x": sd.x, "y": dy1, "z": fz - WHEEL_AHEAD, "r": WHEEL_R, "tilt_deg": WHEEL_TILT, "sides": RIM_SIDES},
 		"pedal_z": fz - PEDAL_AHEAD,
 		"shelf": {"z": [shelf_z0, shelf_z1], "y": belt - 0.1, "x": wi - 0.04},
 		"visors": {"y": scr.end.y - 0.035, "z": scr.end.z + 0.06 - cz},

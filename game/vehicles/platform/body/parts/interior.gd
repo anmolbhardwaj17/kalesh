@@ -108,7 +108,8 @@ static func _full(g: Geo, spec: Dictionary, off: Vector3, wheel: Dictionary, fz:
 	g.cbox_in(Basis.IDENTITY, Vector3(0.0, fy + 0.05, (float(fzr[0]) + 1.0) * 0.5 + off.z), Vector3(0.22, 0.1, 1.0 - float(fzr[0])), 0.03, 0.6)
 	# the dashboard (padded and stitched top, binnacle, vents, centre screen and stack, console) and the steering wheel
 	# (rim, hub, spokes with switch pads, column and stalks): cabin_dash.gd (P2-680). The spec's `wheel.sides` (P2-667:
-	# an imported pack's cabin takes 24, at the cockpit view's 0.5 m twelve read as a polygon; a code pack's keeps 12)
+	# an imported pack's cabin takes import_cabin.gd RIM_SIDES, 32 since P2-693, at the cockpit view's 0.5 m twelve read as a
+	# polygon; a code pack's keeps 12)
 	var full := bool(spec.get("cabin_detail", false))
 	Dash.dash(g, spec, off, wheel, fz, full)
 	Dash.wheel(g, wheel, int((spec.wheel as Dictionary).get("sides", 12)), full)
