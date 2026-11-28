@@ -1433,3 +1433,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-28 18:59 [P2-696] start (attempt 1): material_audit flake: mv_doors_gali tiles not attached after 30 s of sim
 - 2026-11-28 19:00 [P2-692] unblocked: Paused by the owner's one-builder rule 2026-11-28; work kept uncommitted in its worktree, resumes in queue order
 - 2026-11-28 19:00 [P2-684] unblocked: Paused by the owner's one-builder rule 2026-11-28; work kept uncommitted in its worktree, resumes in queue order
+- 2026-11-28 19:00 [P2-613] unblocked: Paused by the owner's one-builder rule 2026-11-28; work kept uncommitted in its worktree, resumes in queue order
