@@ -96,6 +96,13 @@
       ]
     },
     {
+      "path": "game/render/tunnel_lights.gd",
+      "scenarios": [
+        "p2732_tunnel_car_light",
+        "relight_live_street"
+      ]
+    },
+    {
       "path": "game/render/shaders/shimmer.gdshader",
       "scenarios": [
         "shimmer_glass_bay",

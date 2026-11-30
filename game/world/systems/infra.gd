@@ -12,6 +12,7 @@ const Kit := preload("res://scenes/standin/kit.gd")
 const KitMesh := preload("res://world/landmarks/kit_mesh.gd")
 const RailKit := preload("res://world/infra/kit_rail.gd")
 const DeckLamps := preload("res://world/infra/deck_lamps.gd")
+const TunnelLight := preload("res://world/infra/kit_tunnel_light.gd")
 const Baked := preload("res://world/baked/baked_libs.gd")
 const MURAL_SHADER := preload("res://world/infra/tunnel_mural.gdshader")
 const MURAL_INSIDE_SHADER := preload("res://world/infra/tunnel_mural_inside.gdshader")
@@ -74,6 +75,7 @@ var _lazy_recs: Variant = null
 var _lazy_mutex := Mutex.new()
 var _deck_lamps := {}
 var _deck_faces := {}
+var _strips := {}
 ## (P2-681) the plan cell of deck_faces (m)
 const FACE_CELL := 16.0
 ## (P2-725) with_near: how far past its half width a neighbour's strip may lie from a tile's edges' plan box (m): the
@@ -228,6 +230,17 @@ func deck_lamps(tid: String) -> Array:
 			l.append(str(e.get("k", "d")) == "f")
 			out.append(l)
 	_deck_lamps[tid] = out
+	return out
+
+
+## (P2-732) The LED strip lines of a tile's roofed tunnels in world metres (kit_tunnel_light.gd strips: [{a, b, line}],
+## the segments of a line in order), once a tile: the tunnel light rig (render/tunnel_lights.gd) lights what stands
+## under them. Main thread.
+func tunnel_strips(tid: String) -> Array:
+	if _strips.has(tid):
+		return _strips[tid]
+	var out := TunnelLight.strips(_recs_of(tid).get("tceils", []), Transform3D.IDENTITY)
+	_strips[tid] = out
 	return out
 
 

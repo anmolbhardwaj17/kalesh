@@ -401,6 +401,9 @@ func _pick() -> void:
 	var c := cam.global_position
 	var fwd := -cam.global_transform.basis.z
 	var high := _high > 0.001
+	# (P2-732) the tunnel rig's roof: the height over which a head's light would reach the player through a tunnel roof
+	var tun := get_tree().get_first_node_in_group("tunnel_lights")
+	var roof_y: float = float(tun.get("roof_y")) if tun != null and bool(tun.get("under")) else INF
 	var far_m := lerpf(DECAL_M, High.DECAL_HIGH_M, _high)
 	# the old city round the camera: less street glow and ambient fill (eased over about a second)
 	# (P2-164) not on a zone street (an arterial with its own lamp plan, the sky over a 40 m road)
@@ -435,6 +438,9 @@ func _pick() -> void:
 		if d > light_m and not (high and _high > 0.5 and float(key[i]) <= High.HIGH_LIGHT_R):
 			continue
 		if _head_e[i] <= 0.0:
+			continue
+		# (P2-732) under a tunnel roof no head over it lights the car through it (the rig casts no shadow)
+		if _heads[i].y > roof_y:
 			continue
 		var to: Vector3 = _heads[i] - c
 		if d > BEHIND_M and to.dot(fwd) < -0.3 * d:
@@ -525,7 +531,7 @@ func _pick() -> void:
 	stats.high = snappedf(_high, 0.01)
 	# the street glow over the camera, as strong as the lamps near it allow (half at least: the haze glows anyway, and a
 	# street with its poles out of reach left the foreground black, round 2)
-	_street_glow.visible = bool(ab.glow)
+	_street_glow.visible = bool(ab.glow) and roof_y == INF
 	if _street_glow.visible:
 		# (P2-164) a zone street's masts stand 35 m apart on a 40 m road: few heads near, yet their spill lights it
 		var zone := Place.in_zone(_zones, c)

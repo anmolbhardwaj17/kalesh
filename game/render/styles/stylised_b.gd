@@ -20,6 +20,7 @@ const GLOW_WINDOW_SHADER := preload("res://render/shaders/glow_window.gdshader")
 const HAZE_SHADER := preload("res://render/shaders/haze_b.gdshader")
 const SKY_SHADER := preload("res://render/shaders/sky_b.gdshader")
 const STREET_LAMPS := preload("res://render/street_lamps.gd")
+const TUNNEL_LIGHTS := preload("res://render/tunnel_lights.gd")
 ## The night asphalt (the dark flat twins and road_b.gdshader): roughness and F0 (metallic_specular) at full night.
 ## P2-105 (owner: "why road is too shiny like this at night?"): dry Delhi asphalt stays matte at night. The P2-075 sheen
 ## (0.38 and 0.62) read as a wet mirror under every lamp; now the road keeps about its day roughness (the night value
@@ -437,6 +438,7 @@ func _decal(holder: Node3D, p: Vector3, y: float, n: Vector3, size: Vector2, tex
 ## WorldEnvironment with the metadata no_heat_shimmer gets none.
 func decorate_environment(we: WorldEnvironment) -> void:
 	_add_street_lamps(we)
+	_add_tunnel_lights(we)
 	# P2-478: the look-wide anti-aliasing (game/render/anti_alias.gd; --style-off=aa-<mode> for a style test)
 	if we.is_inside_tree():
 		AA.apply(we.get_viewport(), aa_mode())
@@ -490,6 +492,18 @@ func _add_street_lamps(we: WorldEnvironment) -> void:
 	_street_lamps.set_night(light.night, light.lamp_gain)
 	if we.environment != null:
 		_street_lamps.set_ambient(we.environment, light.ambient_energy)
+
+
+## The tunnel strips' light on the cars under a roof (P2-732, game/render/tunnel_lights.gd): one node per scene beside
+## the street lamps; it places nothing without a world stream. --style-off=lights leaves it out.
+func _add_tunnel_lights(we: WorldEnvironment) -> void:
+	if off.has("lights") or not _lean() or we.get_parent() == null:
+		return
+	var parent := we.get_parent()
+	if parent.get_node_or_null("TunnelLights") == null:
+		var t := TUNNEL_LIGHTS.new()
+		t.name = "TunnelLights"
+		parent.add_child.call_deferred(t)
 
 
 # ---------------------------------------------------------------- materials

@@ -10,7 +10,7 @@ import sharp from 'sharp';
 
 const argv = process.argv.slice(2);
 if (!argv[0] || argv[0] === '--help') {
-  console.log('usage: node tools/look/car_luma.mjs <shoot output with the CARLUMA line> [--shots <dir>]');
+  console.log('usage: node tools/look/car_luma.mjs <shoot output with the CARLUMA line> [--shots <dir>] [--tunnel]');
   process.exit(argv[0] ? 0 : 2);
 }
 const shotsAt = argv.indexOf('--shots');
@@ -34,6 +34,33 @@ function patch(img, w, h, ch, at, r = 4) {
       n++;
     }
   return n ? sum / n : NaN;
+}
+// P2-732 (--tunnel, harness/verify/scripts/p2732_tunnel_car_light.js): the car under a tunnel roof by day and by night
+// takes the strips' light only, so its roof reads the same at both hours: passes when the day and night roof luminance
+// differ by under 20 percent of the brighter. Prints each view's roof and boot luminance and its warmth (R / B).
+if (argv.includes('--tunnel')) {
+  const rows = {};
+  for (const [name, v] of Object.entries(data.views)) {
+    const file = path.join(dir, `${v.shot}.png`);
+    const { data: img, info } = await sharp(file).raw().toBuffer({ resolveWithObject: true });
+    const r = patch(img, info.width, info.height, info.channels, v.roof);
+    const b = patch(img, info.width, info.height, info.channels, v.boot);
+    let rs = 0;
+    let bs = 0;
+    for (let j = v.roof[1] - 4; j <= v.roof[1] + 4; j++)
+      for (let i = v.roof[0] - 4; i <= v.roof[0] + 4; i++) {
+        const o = (j * info.width + i) * info.channels;
+        rs += img[o];
+        bs += img[o + 2];
+      }
+    rows[name] = r;
+    console.log(`${name}: roof px ${v.roof} L ${r.toFixed(4)} warmth ${(rs / Math.max(bs, 1)).toFixed(2)}; boot px ${v.boot} L ${b.toFixed(4)}`);
+  }
+  const ls = Object.values(rows);
+  const spread = (Math.max(...ls) - Math.min(...ls)) / Math.max(...ls, 1e-6);
+  const ok = ls.length >= 2 && spread < 0.2;
+  console.log(`roof spread over the hours ${(spread * 100).toFixed(1)} %: ${ok ? 'PASS' : 'FAIL'} (want under 20 %)`);
+  process.exit(ok ? 0 : 1);
 }
 let ground = -Infinity;
 let deck = -Infinity;
