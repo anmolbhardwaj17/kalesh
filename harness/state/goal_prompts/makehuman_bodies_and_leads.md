@@ -2,11 +2,12 @@
 
 Saved 2026-11-29 for Anmol, updated after the motion test (Mixamo chosen). To start: type `/goal ` and paste the text in the block below.
 
-Already merged: P2-700 (body intake), P2-701 (first body, hands fixed), P2-727 (motion test). Order now: P2-728, P2-731, P2-702, P2-730, P2-703 to P2-708, P2-712, P2-719, P2-721 to P2-724 (decisions.md 2026-11-28 "MakeHuman scope" and 2026-11-29 "Mixamo is the one library").
+Already merged: P2-700 (body intake), P2-701 (first body, hands fixed), P2-727 (motion test). Order now: P2-732, P2-728, P2-731, P2-702, P2-730, P2-703 to P2-708, P2-712, P2-719, P2-721 to P2-724 (decisions.md 2026-11-28 "MakeHuman scope" and 2026-11-29 "Mixamo is the one library").
 
 ```
 Kalesh: run the MakeHuman bodies, the motion fixes, the two pieces the leads need, and the three leads, one builder at a time with a verifier, unattended. Complete only when all of these are true and shown in the transcript:
 
+0. P2-732 merged (priority 1, owner 2026-11-29: tunnel lights light the walls but not the car, day or night; before and after shots of the car in a tunnel).
 1. P2-728 merged (priority 1: foot_feel, foot_anim and lead_anim fail on main; find the merge that broke them and fix, keeping the owner's hand fix).
 2. P2-731 merged (Mixamo on the MakeHuman body: shoulders sit too low; before and after shots).
 3. P2-702 merged (all 17 bodies plus blends as crowd rows), then P2-730 merged (crowd playback life on Mixamo only: stroll speeds, several idles, eased blends, head and gaze layer).
