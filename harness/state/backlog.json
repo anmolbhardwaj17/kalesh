@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:16:12.393Z",
+  "updated": "2026-12-01T20:16:12.618Z",
   "phases": [
     {
       "id": "P0",
@@ -27533,7 +27533,7 @@
     },
     {
       "id": "P2-721",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Bittu rebuilt on a MakeHuman body: own face, hair and clothes from the style bible",
       "desc": "Plan P2-697 step 22 of 25 (decisions.md 2026-11-28 'Crowd and leads on the owner's MakeHuman bodies'). Owner 2026-11-28: 'also i feel we should make main character frm this only, this seems much better than tripo'. The leads keep their fixed looks (STYLE_BIBLE.md 'Characters', GAME.md 'The three characters', STORY.md) and move onto the same bodies, so they share the skeleton and every clip. New lead path: game/data/people/leads.json holds a recipe per lead (base body and its MPFB macro values, face targets from MPFB's data/targets: nose, eyes, mouth, chin, cheeks, skin tone, hair, beard, garments); tools/characters/lead_build.mjs runs it in Blender (MPFB, through mh_dress.mjs) to a GLB with the 53 bone skeleton and the 52 face shape keys kept, then into game/characters/rig/lead_bittu.scn through mh_bone_map.tres, and rebuilds loco_bittu.res and clips_bittu.res with build_locomotion.gd. Bittu: 28, khaki uniform shirt with rolled sleeves, dark trousers, sandals, a gamchha over the shoulder, tired but alert, Auto green #46d67c on small accents only; skin from step 5. The Tripo model stays in public/assets until step 24. Folds in P2-291 (gait limits, skipped) and replaces P2-322 (skipped). Pillar: Three lives, one city.",
       "accept": [
