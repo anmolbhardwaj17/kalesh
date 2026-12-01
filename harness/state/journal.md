@@ -1615,3 +1615,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-02 00:30 [P2-707] edited: accept+
 - 2026-12-02 00:30 replan RP-156 from note mmx529vj1: applied: P2-707 acceptance: garments draw their own pack textures and normal maps tinted by the look row; no puffed shoulders or shrink-wrapped legs; before and after of the owner's view
 - 2026-12-02 00:30 mentor message mmx529vj1 handled (triage direction): Agreed, it looks bad. Cause: we throw away each garment's own textures and paint it one flat colour with fake code folds, and we push cloth outward (puffed shoulders). Added to P2-707 now: draw the packs' own textures with our colour as a tint, no puffed shoulders, clean hems; same view before and after.
+- 2026-12-02 00:33 [P2-745] partial: Switch-off lookproof compare not shown (approved set is the old Phase 0 look, needs a main baseline); city_ground_cost not judged (load 68 to 241) (follow-up P2-758, lane map)
