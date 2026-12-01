@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:20.827Z",
+  "updated": "2026-12-01T20:15:21.056Z",
   "phases": [
     {
       "id": "P0",
@@ -2749,7 +2749,7 @@
     },
     {
       "id": "P2-015",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Hero roads 1: the Connaught Place circles and radials",
       "desc": "Owner (decisions.md \"Hero roads (Anmol)\"): some roads must be realistic. MAP_REPAIR.md \"Hero roads\" (HR1), rule R-HERO. Hero road specs in harness/data/hero_roads/ for the inner, middle and outer circles and the radials of Connaught Place (the inner circle spec exists from Phase 0): checked lane counts, medians, kerbs, footpaths, the colonnade edge, parking bays, tree lines and street furniture, each field with a reference from the cp_inner_circle and cp_outer_circle sheets. The repair layer never changes a hero road on its own. Bake them and compare with the reference photos. Pillar: the city opens up (Connaught Place must read as Connaught Place from the driving seat).",
       "accept": [
