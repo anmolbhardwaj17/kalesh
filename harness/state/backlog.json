@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:55.779Z",
+  "updated": "2026-12-01T20:15:56.004Z",
   "phases": [
     {
       "id": "P0",
@@ -21888,7 +21888,7 @@
     },
     {
       "id": "P2-516",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Red Fort wall moulding at night: a hard black slit along the wall and a flat orange wash above it",
       "desc": "Checkpoint 2026-11-27 on main 861d14e0 (shot rf_moat_bridge_night, right side): a hard black slit runs diagonally along the wall about a third of the way up (a pink moulding line by day), and the face above is a flat even orange wash with no falloff. Light the moulding's underside from the floods and give the face a falloff with height and distance from the fitting.",
       "accept": [
