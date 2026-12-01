@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:42.330Z",
+  "updated": "2026-12-01T20:15:42.560Z",
   "phases": [
     {
       "id": "P0",
@@ -17413,7 +17413,7 @@
     },
     {
       "id": "P2-369",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Art cards: folded room nets for the new trades of PD-07 and ST-01 (tex_room_<area>_<trade>_net and _night)",
       "desc": "Replan RP-73, light slot (touches harness/requests only). The golden street's ground floor shops are folded rooms from one unfolded box net image per trade (decisions.md 2026-11-25 P2-350; the 24 cards tex_room_<trade>_net and tex_room_<trade>_net_night in harness/requests/assets.json, plus-shaped cross: back wall in the middle, left and right walls, ceiling and floor). The new districts get nets per area: read the trade lists of the PD-07 study (area chandni_chowk_galis: brass and steel pots, paper and cards, wedding cards, schoolbooks and the like) and the ST-01 study (area gb_road_ajmeri_gate: station front shops and stalls), and register one card pair per new trade, ids tex_room_chandni_chowk_galis_<trade>_net, tex_room_gb_road_ajmeri_gate_<trade>_net and their _night cards, with the exact net layout, size and format of the existing cards and prompts from STYLE_BIBLE.md and the area sheet's photos (dated, current). A trade an existing card already covers reuses it (no new card). Order them at the top of To make by the district build order (PD-07 first). Nothing waits for them: the build tasks use the stand-in net unfolded in code from the old room photo, and a dropped file replaces it. Pillar: The city opens up.",
       "accept": [
