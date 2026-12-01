@@ -1,0 +1,87 @@
+// The scanned surface sets on walls (P2-744, content pilot behind --surfaces=sets; game/render/materials/surface_sets.gd
+// loads them). Three arrays, one layer per wall set (surface_sets.gd WALL_IDS): albedo (sRGB), normal (OpenGL, +Y up the
+// image, two channels: z is rebuilt) and the packed occlusion, roughness and metal map (linear), each a 2 m tile. Read by
+// the area kit's sets variants (kit_sets_b, kit_shell_sets_b: SURF_SETS) and the library surface (lib_surface). Until the
+// arrays are bound sets_on is 0 and nothing here is read.
+uniform sampler2DArray set_albedo : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2DArray set_normal : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2DArray set_orm : hint_default_white, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform float sets_on = 0.0;
+// metres a tile of the first draw and of the second (mirrored along the wall, so rain runs stay vertical): two draws
+// blended by a slow noise, each set off per building, so no 2 m repeat lines up at 15 or 60 m
+const float SS_TILE_A = 2.0;
+const float SS_TILE_B = 2.74;
+// the slope gain of each set's normal map (layers of surface_sets.gd WALL_IDS: painted plaster, peeling plaster, lime wash,
+// old brick, cement render, sandstone ashlar): the plaster scans are near flat (a slope spread of 0.03 to 0.05 against
+// 0.26 for the brick), so their trowel marks, pits and chips are lifted to read under a low sun
+const float SS_GAIN[6] = float[](3.0, 1.3, 2.6, 1.3, 1.5, 1.2);
+
+// a set's albedo, tangent normal and packed map at the planar metres `q` (v down the wall) with its screen gradients;
+// `pick` 0..1 blends the second draw in, `seed` sets the draws off; the normal and packed map only with `full`
+void ss_read(int l, vec2 q, vec2 qdx, vec2 qdy, float pick, float seed, bool full, inout vec3 alb, inout vec3 nts, inout vec3 orm) {
+	float L = float(l);
+	vec2 a = q / SS_TILE_A + vec2(seed * 5.0, seed * 2.3);
+	vec2 adx = qdx / SS_TILE_A;
+	vec2 ady = qdy / SS_TILE_A;
+	vec2 b = vec2(-q.x, q.y) / SS_TILE_B + vec2(0.31 + seed * 3.0, 0.57 + seed * 1.7);
+	vec2 bdx = vec2(-qdx.x, qdx.y) / SS_TILE_B;
+	vec2 bdy = vec2(-qdy.x, qdy.y) / SS_TILE_B;
+	vec3 ca = vec3(0.0);
+	vec3 cb = vec3(0.0);
+	vec2 na = vec2(0.0);
+	vec2 nb = vec2(0.0);
+	vec3 oa = vec3(1.0);
+	vec3 ob = vec3(1.0);
+	if (pick < 0.999) {
+		ca = textureGrad(set_albedo, vec3(a, L), adx, ady).rgb;
+		if (full) {
+			na = textureGrad(set_normal, vec3(a, L), adx, ady).rg * 2.0 - 1.0;
+			oa = textureGrad(set_orm, vec3(a, L), adx, ady).rgb;
+		}
+	}
+	if (pick > 0.001) {
+		cb = textureGrad(set_albedo, vec3(b, L), bdx, bdy).rgb;
+		if (full) {
+			nb = textureGrad(set_normal, vec3(b, L), bdx, bdy).rg * 2.0 - 1.0;
+			// (mirrored along: its x slope turns)
+			nb.x = -nb.x;
+			ob = textureGrad(set_orm, vec3(b, L), bdx, bdy).rgb;
+		}
+	}
+	alb = mix(ca, cb, pick);
+	if (full) {
+		// (less the map's mean slope, a scan's tilt over its whole tile, then the set's gain; capped short of grazing)
+		vec2 nm = textureLod(set_normal, vec3(0.5, 0.5, L), 10.0).rg * 2.0 - 1.0;
+		vec2 n2 = (mix(na, nb, pick) - mix(nm, vec2(-nm.x, nm.y), pick)) * SS_GAIN[clamp(l, 0, 5)];
+		float nl = length(n2);
+		n2 *= nl > 0.85 ? 0.85 / nl : 1.0;
+		nts = vec3(n2, sqrt(max(1.0 - dot(n2, n2), 0.0)));
+		orm = mix(oa, ob, pick);
+	}
+}
+
+// the mean albedo of a set (its last mip)
+vec3 ss_mean(int l) {
+	return max(textureLod(set_albedo, vec3(0.5, 0.5, float(l)), 10.0).rgb, vec3(0.02));
+}
+
+// the world normal `n` tilted by a tangent normal `nts` read at planar metres whose screen gradients are qdx, qdy, with
+// the position's gradients pdx, pdy (a cotangent frame, Schueler 2013: works on any planar frame, mirrored or not);
+// `k` scales the slopes (0: none). The image's up (+Y) is toward smaller v.
+vec3 ss_perturb(vec3 n, vec3 pdx, vec3 pdy, vec2 qdx, vec2 qdy, vec3 nts, float k) {
+	vec3 dp2perp = cross(pdy, n);
+	vec3 dp1perp = cross(n, pdx);
+	vec3 t = dp2perp * qdx.x + dp1perp * qdy.x;
+	vec3 b = dp2perp * qdx.y + dp1perp * qdy.y;
+	float im = inversesqrt(max(max(dot(t, t), dot(b, b)), 1e-24));
+	vec3 p = normalize(t * im * nts.x * k - b * im * nts.y * k + n * nts.z);
+	return dot(p, p) > 0.5 ? p : n;
+}
+
+// a plastered wall's coat from a set over the wall colour `base`: the set's light and a share of its colour (old paint,
+// patches) as a ratio to its mean, so the bay keeps the signed palette colour and the scan gives the detail
+vec3 ss_coat(vec3 base, vec3 alb, int l, float own) {
+	vec3 r = alb / ss_mean(l);
+	float lr = dot(r, vec3(0.2126, 0.7152, 0.0722));
+	return base * clamp(mix(vec3(lr), r, own), vec3(0.3), vec3(1.8));
+}

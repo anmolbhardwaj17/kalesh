@@ -256,6 +256,7 @@ func material(kit: String, shell := false, surf := false) -> ShaderMaterial:
 	var k: Dictionary = data.kits[kit]
 	var s := ShaderMaterial.new()
 	s.shader = SHELL_SHADER if shell else (SURF_SHADER if surf else KIT_SHADER)
+	if not surf: preload("res://render/materials/surface_sets.gd").kit_material(s, kit, shell)  # (P2-744) --surfaces=sets
 	s.resource_name = "kit_%s%s" % [kit, "_surf" if surf else ""]
 	# (P2-510) the kit's tiles, atlas and signs come from bind_kit (every kit at once, or by district)
 	s.set_shader_parameter("kit_noise", load(TEX_DIR + "kit_noise.png"))

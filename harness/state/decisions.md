@@ -1001,3 +1001,7 @@ By: builder P2-428.
 ## 2026-12-01 P2-743: surface set seam measure, tone sources, formats
 - Decision: seam error is "wrap step minus the p99 of the inside steps" (the first version, minus the mean, refused 4 sets whose scan edge falls on a joint line though the 4x wrap zoom shows no seam). Tones come from what the pilot block replaces: walls from the kits.json palette (market_red, market_red_faded on M2 and M3), ground, plinth and sheet from materials.json surface tones, the shutter from bazaar accent 0, asphalt from road_b tone; matching is a per channel gain in linear light. Maps are WebP (albedo lossy q92, normal and ORM lossless), 32 MB under game/assets/surfaces; sources stay in the gitignored data/surfaces/.
 - Why: detail from the scan, colour from the signed palette, and no false seam refusals.
+
+## 2026-12-01 P2-744: surface sets on the walls
+- Decision: kits switch to SURF_SETS shader variants and lib_surface uses a sets_on uniform branch; normals use a cotangent frame from screen derivatives; plaster scans get a slope gain of 2.6 to 3 (their normal maps are near flat) and each map's mean tilt is removed; S3TC at load, normal as two-channel RGTC; only the 6 wall sets load (16 MB).
+- Why: the switch off must cost nothing and change nothing, and the flat plaster scans showed no relief at the stock gain.

@@ -80,6 +80,12 @@ uniform float kit_surf_on = 0.0;
 // metres a tile of the kit's procedural brick layer spans: real 8.5 cm courses (P2-100, module_library.gd brick_tile)
 uniform float kit_brick_tile = 0.96;
 uniform int kit_wall_close = -1;
+#ifdef SURF_SETS
+// (P2-744) the scanned surface sets on the kit's walls (--surfaces=sets: the sets variants kit_sets_b and
+// kit_shell_sets_b): x the set of the kit's plastered walls, y its second coat in patches (surface_sets.gd KIT_WALLS)
+#include "res://render/shaders/surface_sets.gdshaderinc"
+uniform ivec2 set_wall = ivec2(0, 4);
+#endif
 const vec4 SIGN_RECT[8] = vec4[](vec4(0.0, 0.0, 0.25, 0.0625), vec4(0.0, 0.3125, 0.25, 0.09375), vec4(0.0, 0.5, 0.25, 0.0625),
 	vec4(0.0, 0.625, 0.25, 0.0625), vec4(0.0, 0.6875, 0.0625, 0.25), vec4(0.5, 0.6875, 0.125, 0.125), vec4(0.5, 0.8125, 0.125, 0.0625),
 	vec4(0.0, 0.9375, 0.125, 0.0625));
@@ -889,6 +895,11 @@ void fragment() {
 	// (its screen gradients, taken outside any branch, for images sampled with jumps in their UV)
 	vec2 tuv_dx = dFdx(tuv);
 	vec2 tuv_dy = dFdy(tuv);
+#ifdef SURF_SETS
+	vec3 ss_wdx = dFdx(wpos);
+	vec3 ss_wdy = dFdy(wpos);
+	bool ss_done = false;
+#endif
 #endif
 	float rough = roughness_base;
 	vec3 col = base;
@@ -950,7 +961,72 @@ void fragment() {
 				mask = 0.0;
 				hgt = luma(st) * 0.02;
 			}
+#ifdef SURF_SETS
+			if (sets_on > 0.5 && vertical && (L == 0 || L == 1 || L == 3) && mode == 1 && length(VERTEX) < 120.0) {
+				// (P2-744) the scanned sets: brick on brick walls, cement render on grey ones, the kit's coat on the rest with
+				// its second coat in patches; two draws of each against repeats and the owner's wall image as the building
+				// scale variation over them; relief from the set's normal, faded out by 45 m; the wear and grime below
+				// stay on top
+				float wd = length(VERTEX);
+				float bo = hash12(tint.rg * 71.0 + tint.b * 19.0 + 0.7);
+				int s1 = L == 1 ? 3 : (L == 3 ? 4 : set_wall.x);
+				int s2 = set_wall.y;
+				float nf = 1.0 - smoothstep(25.0, 45.0, wd);
+				bool full = nf > 0.0;
+				// (past 45 m, where most of a street view's wall pixels are, the blend between the two draws is narrow, so
+				// most pixels read one draw; the second coat goes by 60 m: one or two albedo reads a pixel)
+				float pv = vnoise(tuv * 0.21 + 5.0 + bo * 11.0);
+				float pick = full ? smoothstep(0.35, 0.65, pv) : smoothstep(0.47, 0.53, pv);
+				// the second coat in patches a few metres across (a ragged edge from a finer noise)
+				// (faded out from 40 to 60 m and left out past it)
+				float pz = (L == 0 && wd < 60.0) ? smoothstep(0.6, 0.66, vnoise(tuv * 0.16 + vec2(bo * 13.0, 7.0)) + 0.05 * (vnoise(tuv * 1.3 + 3.0) - 0.5)) * (1.0 - smoothstep(40.0, 60.0, wd)) : 0.0;
+				vec3 alb = vec3(0.0);
+				vec3 nts = vec3(0.0, 0.0, 1.0);
+				vec3 orm = vec3(1.0);
+				vec3 sc = col;
+				if (pz < 0.999) {
+					ss_read(s1, tuv, tuv_dx, tuv_dy, pick, bo, full, alb, nts, orm);
+					if (s1 == 3) {
+						// old brick as it is, a little per building in tone (fired darker or paler)
+						sc = alb * mix(0.86, 1.1, bo) * mix(vec3(1.0), vec3(1.04, 0.97, 0.92), step(0.6, fract(bo * 7.3)));
+					} else {
+						sc = ss_coat(base, alb, s1, 0.45);
+					}
+				}
+				if (pz > 0.001) {
+					vec3 alb2 = vec3(0.0);
+					vec3 nts2 = vec3(0.0, 0.0, 1.0);
+					vec3 orm2 = vec3(1.0);
+					ss_read(s2, tuv, tuv_dx, tuv_dy, pick, fract(bo * 7.7), full, alb2, nts2, orm2);
+					// (the peeling set keeps more of its own colour: the brick under the coat is brick)
+					vec3 sc2 = ss_coat(base, alb2, s2, s2 == 1 ? 0.85 : 0.45);
+					sc = mix(sc, sc2, pz);
+					nts = normalize(mix(nts, nts2, pz));
+					orm = mix(orm, orm2, pz);
+				}
+				float kf = 1.0 - smoothstep(80.0, 120.0, wd);
+				col = mix(col, sc, kf);
+				if (s1 != 3 && kit_surf_on > 0.5 && kit_wall_close >= 0) {
+					// the building scale variation of the owner's wall image (6.6 m a tile: paint layers, stains, patches)
+					vec3 mean = textureLod(kit_surf, vec3(0.5, 0.5, float(kit_wall_close)), 10.0).rgb;
+					vec3 tm = texture(kit_surf, vec3(tuv / 6.6 + vec2(bo * 3.7, bo * 1.3), float(kit_wall_close))).rgb;
+					vec3 rm = clamp(mix(vec3(luma(tm / max(mean, vec3(0.02)))), tm / max(mean, vec3(0.02)), 0.5), vec3(0.45), vec3(1.6));
+					col *= mix(vec3(1.0), rm, 0.4);
+				}
+				if (full) {
+					// the scan's occlusion in its pits and joints, and its relief under the sun
+					col *= mix(1.0, orm.r, 0.8 * nf);
+					vec3 sn = ss_perturb(wnrm, ss_wdx, ss_wdy, tuv_dx, tuv_dy, nts, nf);
+					NORMAL = normalize((VIEW_MATRIX * vec4(sn, 0.0)).xyz);
+				}
+				mask *= s1 == 3 ? 0.4 : 0.5;
+				brick = s1 == 3;
+				ss_done = true;
+			}
+			if (!ss_done && kit_surf_on > 0.5 && vertical && (L == 0 || L == 1 || L == 3) && mode == 1) {
+#else
 			if (kit_surf_on > 0.5 && vertical && (L == 0 || L == 1 || L == 3) && mode == 1) {
+#endif
 				// the owner's wall image of the kit (brick on brick walls) on every plain wall, modules and far shells alike
 				// (P2-095: the shells were flat colour squares beside the new doors; one fidelity level per street):
 				// - plaster and render: close detail over the wall colour at 2 m a tile, its light and a little of its colour

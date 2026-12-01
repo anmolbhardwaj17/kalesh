@@ -18,6 +18,10 @@ render_mode blend_mix, depth_draw_opaque, cull_back, diffuse_burley, specular_sc
 #include "res://render/materials/material_lib.gdshaderinc"
 // (the variants of the street props only: baked detail, cut stone; P2-264)
 #include "res://render/materials/lib_bake.gdshaderinc"
+// (P2-744) the scanned surface sets on walls (--surfaces=sets; surface_sets.gd binds them and sets set_layer: -1 none,
+// -2 by the tint, a structure's masonry; else the layer of surface_sets.gd WALL_IDS)
+#include "res://render/shaders/surface_sets.gdshaderinc"
+uniform int set_layer = -1;
 
 // 0 concrete, 1 pavers or tiles, 2 dressed stone, 3 plaster or painted masonry, 4 painted metal, 5 bare or
 // galvanised metal, 6 earth, 7 still water, 8 wood, 9 plastic or rubber, 10 a structure's masonry by its tint (the
@@ -246,6 +250,12 @@ void fragment() {
 	vec2 cf = cflat ? gl.yx : vec2(p.x, v_l.y - courses.w);
 	vec2 cfw = min(fwidth(cf), vec2(fwm));
 	float near = 1.0 - smoothstep(22.0, 55.0, dist);
+	// (P2-744) the sets' planar metres (v down a wall) and gradients, taken outside any branch
+	vec2 ss_q = vec2(p.x, -p.y);
+	vec2 ss_qdx = dFdx(ss_q);
+	vec2 ss_qdy = dFdy(ss_q);
+	vec3 ss_pdx = dFdx(v_w);
+	vec3 ss_pdy = dFdy(v_w);
 	float close = 1.0 - smoothstep(6.0, 18.0, dist);
 	bool top = n.y > 0.7;
 	bool wall = abs(n.y) <= 0.7;
@@ -895,6 +905,37 @@ void fragment() {
 		float nd = near_dust * near;
 		col = mix(col, vec3(dot(col, vec3(0.2126, 0.7152, 0.0722))) * vec3(1.55, 0.98, 0.88), nd);
 	}
+	// (P2-744) a wall with a scanned set: its light and some colour as a ratio over the material (its tones, pieces and wear
+	// marks stay), its occlusion and roughness, and its relief in place of most of the procedural bump, faded out by 45 m
+	bool ss_on = false;
+	vec3 ss_n = n;
+	if (sets_on > 0.5 && set_layer != -1 && wall && dist < 120.0 && detail > 0.5) {
+		int sl = set_layer;
+		if (sl == -2) {
+			float mx = max(base.r, max(base.g, base.b));
+			float st = (mx - min(base.r, min(base.g, base.b))) / max(mx, 0.001);
+			sl = (st > 0.28 && base.r > base.b * 1.35) ? 3 : (st < 0.09 ? 4 : 0);
+		}
+		float pick = smoothstep(0.35, 0.65, lib_vn(ss_q * 0.21 + 5.0 + v_seed));
+		float nf = 1.0 - smoothstep(25.0, 45.0, dist);
+		vec3 alb = vec3(0.0);
+		vec3 nts = vec3(0.0, 0.0, 1.0);
+		vec3 orm = vec3(1.0);
+		ss_read(sl, ss_q, ss_qdx, ss_qdy, pick, fract(v_seed * 0.37), nf > 0.0, alb, nts, orm);
+		float kf = 1.0 - smoothstep(80.0, 120.0, dist);
+		col = mix(col, ss_coat(col, alb, sl, sl == 3 ? 0.8 : 0.45), kf);
+		if (nf > 0.0) {
+			col *= mix(1.0, orm.r, 0.8 * nf);
+			r = mix(r, orm.g, 0.5 * nf);
+			vec3 sn0 = n;
+#ifdef LIB_BASIS
+			sn0 = nw_lit;
+#endif
+			ss_n = ss_perturb(sn0, ss_pdx, ss_pdy, ss_qdx, ss_qdy, nts, nf);
+			h *= 1.0 - 0.7 * nf;
+			ss_on = true;
+		}
+	}
 	ALBEDO = lib_night(col);
 	if (bounce > 0.0 && kit_night < 0.99) {
 		EMISSION = col * kit_room_day * bounce * 0.5 * (1.0 - smoothstep(0.5, 0.85, abs(v_n.y))) * (1.0 - kit_night);
@@ -964,6 +1005,9 @@ void fragment() {
 #ifdef LIB_BASIS
 	NORMAL = normalize((VIEW_MATRIX * vec4(nw_lit, 0.0)).xyz);
 #endif
+	if (ss_on) {
+		NORMAL = normalize((VIEW_MATRIX * vec4(ss_n, 0.0)).xyz);
+	}
 	NORMAL = lib_bump(NORMAL, VERTEX, h * (1.0 - smoothstep(18.0, 45.0, dist)));
 #ifdef LIB_BAKE
 	AO = bk_n.a;
