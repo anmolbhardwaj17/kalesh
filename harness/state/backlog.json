@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:16:11.512Z",
+  "updated": "2026-12-01T20:16:11.740Z",
   "phases": [
     {
       "id": "P0",
@@ -27412,7 +27412,7 @@
     },
     {
       "id": "P2-717",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Winter wear over any outfit: sweaters, jackets, hoodies, shawls and mufflers",
       "desc": "Plan P2-697 step 18 of 25 (decisions.md 2026-11-28 'Crowd and leads on the owner's MakeHuman bodies'). An over layer that fits over every outfit family. From the packs: shirts01 toigo_fisherman_sweater, shirts02 mindfront_knitted_sweater_01 and _02, mindfront_cardigan_long_open_front, janexx_old_female_sweater, elvs_hooded_sweat_jacket1. Made with the step 13 authoring path: a padded jacket, a short leather jacket, a shawl and a stole (women and elders), a muffler and a knitted monkey cap for elders. The over layer must clear the garment under it (fitted with an offset over the dressed body). Season comes from looks.json v2 (step 9); if the game has no season input, add a debug override --season=winter documented in docs/GAME_HOOKS.md. Street check: golden_pd01_people day in the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km) with the winter season. Pillar: The city opens up.",
       "accept": [
