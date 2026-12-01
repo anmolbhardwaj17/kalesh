@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:46.655Z",
+  "updated": "2026-12-01T20:15:46.886Z",
   "phases": [
     {
       "id": "P0",
@@ -18965,7 +18965,7 @@
     },
     {
       "id": "P2-423",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Phase gates silently skip the milestone rule: task.mjs gatePath passes missionReasonsFn, gatecheck takes milestoneReasonsFn",
       "desc": "Found by P2-309: task.mjs gatePath passes `missionReasonsFn`, but gatecheck.fullRunReasons and decideRetry read `milestoneReasonsFn`, so a phase gate never applies the milestone rule. Fix the name, add a scratch-root test that a gate with a failing milestone is refused.",
       "accept": [
