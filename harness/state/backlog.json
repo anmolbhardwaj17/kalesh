@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:27.451Z",
+  "updated": "2026-12-01T20:15:27.684Z",
   "phases": [
     {
       "id": "P0",
@@ -5326,7 +5326,7 @@
     },
     {
       "id": "P2-056",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Shop fronts and windows with depth: interior mapping, goods and awnings by area",
       "desc": "FIDELITY_BAR.md row 6, gap 5. Every shop in the kits shows one repeated coloured shelf module and windows are flat dark panes. Add an interior mapping shader (parallax cube room from a small atlas per kit, about 8 room kinds per area: cloth, hardware, sweets, mobile phones, chemist, dhaba, hotel reception, office) for shop interiors and upper windows (curtains, fans, tube lights, a share empty), goods that spill onto the footpath and hang from the shop front by shop kind, varied awnings and tarps from the cloth palette, shutters fully up, half down or closed. Shop kinds per area come from the area profile and the dated photo boards; the night version lights the same rooms (lit windows share, P3-007). Modules keep their fixed ids (P2-010).",
       "accept": [
