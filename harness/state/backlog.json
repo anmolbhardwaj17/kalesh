@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:14:59.330Z",
+  "updated": "2026-12-01T20:14:59.575Z",
   "phases": [
     {
       "id": "P0",
@@ -27144,15 +27144,13 @@
     {
       "id": "P2-708",
       "phase": "P2",
-      "title": "Who wears what: the looks rules file by place, hour and season",
-      "desc": "Plan P2-697 step 9 of 25 (decisions.md 2026-11-28 'Crowd and leads on the owner's MakeHuman bodies'). Owner 2026-11-28: 'people do wear saree and dupatta but doesnt mean they dont wear crop top tshirts etc or mini skirts or dresses as wll, depending on area'. Write version 2 of game/data/people/looks.json (read by game/characters/crowd/crowd_looks.gd): one draw per person picks the body row, skin tone, eye colour, hair style and colour, beard, outfit family and its colours, over layer and accessories, by area class (old city bazaar: PD-01 and PD-02; CP; Hauz Khas village and the colleges; Gurugram offices; railway station; residential colony), age band (kid, teen, adult, middle, elder), sex, hour (morning, afternoon, evening, night) and season (summer, monsoon, winter). Indian and Western wear mix by area: more Western in Hauz Khas, CP, the colleges and Gurugram. Items not built yet are listed with weight 0 and 'pending: <task id>' (steps 12 to 20), so each later wardrobe task only turns its weights on. Kids are drawn in a group with an adult. Respect rule (GAME.md): no garment, tone or head covering keyed to a role (vendor, thug, cop), a hostile kind or a faith label; head coverings and turbans at real shares in every area class. Only the old city area is judged on the street now; the other area classes are data until their zones get life (DEFERRED.md row). Pillar: The city opens up.",
+      "title": "Who wears what in the old city: looks.json v2 for PD-01, day and night",
+      "desc": "Plan P2-697 step 9 of 25 (decisions.md 2026-11-28 'Crowd and leads on the owner's MakeHuman bodies'). Owner 2026-11-28: 'people do wear saree and dupatta but doesnt mean they dont wear crop top tshirts etc or mini skirts or dresses as wll, depending on area'. Write version 2 of game/data/people/looks.json (read by game/characters/crowd/crowd_looks.gd): one draw per person picks the body row, skin tone, eye colour, hair style and colour, beard, outfit family and its colours, over layer and accessories, by area class (old city bazaar: PD-01 and PD-02; CP; Hauz Khas village and the colleges; Gurugram offices; railway station; residential colony), age band (kid, teen, adult, middle, elder), sex, hour (morning, afternoon, evening, night) and season (summer, monsoon, winter). Indian and Western wear mix by area: more Western in Hauz Khas, CP, the colleges and Gurugram. Items not built yet are listed with weight 0 and 'pending: <task id>' (steps 12 to 20), so each later wardrobe task only turns its weights on. Kids are drawn in a group with an adult. Respect rule (GAME.md): no garment, tone or head covering keyed to a role (vendor, thug, cop), a hostile kind or a faith label; head coverings and turbans at real shares in every area class. Only the old city area is judged on the street now; the other area classes are data until their zones get life (DEFERRED.md row). Pillar: The city opens up. GOLDEN STREET FINISH FREEZE (RP-159, harness/design/GOLDEN_FINISH_PLAN.md), which wins over the text above where they differ. Golden corridor x 0.660 to 0.740 km, y 4.620 to 4.800 km plus the Chowk mouth. Finish views: the nine eye-height views of zone PD-01 (all but pd01_top) at 15:00 and 22:00 (node harness/bin/shoot.mjs --query \"time=15\" --hud off --zone PD-01 --script harness/verify/scripts/golden_pd01_views.js). Done is what a player sees on those frames; a leftover becomes a punch row (P2-308), not a partial or a new task. Cut: one area class only, old city bazaar (PD-01), day and night, summer. Other area classes, seasons and winter layers are parked (DEFERRED.md \"Golden street finish freeze\"). Rows name built items only (P2-707 now; the kurta and salwar rows join with P2-712 to P2-715).",
       "accept": [
-        "The validator finds 0 errors on the file; every row names a built item or a pending task; 5 broken cases are refused (unit tests in game/tests/test_people.gd, npm run test:godot green)",
-        "Shares of 1,000 seeded draws printed for old city afternoon, CP evening, Hauz Khas evening and Gurugram morning: the Western share rises from the old city to Gurugram, and no family is above 40 percent in any case",
-        "Season: winter draws give an over layer to 60 percent or more of adults, summer to 10 percent or less (printed)",
-        "Respect test: role tags and hostile kinds carry no garment, tone or head covering filter (test passes; the list of role tags is printed)",
-        "A scenario or play script drives the feature with real inputs only (no position or flag writes) and its shots show it working; the scenario name is in the report",
-        "Any new debug hook is under window.__game.debug and documented in docs/GAME_HOOKS.md; the game logs no console error"
+        "The validator finds 0 errors on the file; 5 broken cases are refused (game/tests/test_people.gd)",
+        "1,000 seeded old city draws by day print the shares of outfit family, colour and hair; 8 or more colour pairs per family",
+        "Respect test passes: role tags and hostile kinds carry no garment, tone or head covering filter (list printed)",
+        "One golden_pd01_people day shot with the v2 draws is read; the scenario stays green"
       ],
       "deps": [
         "P2-707"
