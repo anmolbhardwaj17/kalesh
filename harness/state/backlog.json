@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:37.364Z",
+  "updated": "2026-12-01T20:15:37.591Z",
   "phases": [
     {
       "id": "P0",
@@ -12887,7 +12887,7 @@
     },
     {
       "id": "P2-259",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Grey drive blocks 3: unexplained stops, wrong-way lanes and the gali leg (loop11, loop14, M07, M43_leg2, M08_leg1)",
       "desc": "From P2-244. (h) Spot drive with shots where the reports give no cause: loop11 at the R0746 portal (-5956, 7214), loop14 on the s1178 bend (5517, 294), M07_leg1 at jn938409431 (43, -3094), M43_leg2 at jf8329 (-857, 4077). (i) Wrong-way lanes at 8 sites (one row in drives.json). (j) M08_leg1: the galis are not in the auto's lane graph, so the leg drove 9 min (4.26 km against 1.83).",
       "accept": [
