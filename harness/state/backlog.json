@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:54.885Z",
+  "updated": "2026-12-01T20:15:55.104Z",
   "phases": [
     {
       "id": "P0",
@@ -21630,7 +21630,7 @@
     },
     {
       "id": "P2-507",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Reels ledger, the weekly slate and three a week",
       "desc": "Reel lane task (lane reel, .worktrees/reel). Replan RP-109. Replaces P2-181 (skipped 19 Nov). Pillar: 3 The city opens up. Audit R26, R27, D9; owner decisions 4 and 15 (three a week; he approves the first five). harness/reels/reels_log.json gets its writers: date, subject, place, format, mood, hook type, track, cover hash, posted, and after a post views, stayed past 3 s and shares (added by the owner or the orchestrator). harness/cine/slate.mjs writes a weekly slate of three one-line ideas from the ideas list, reel_ready.json and the ledger, put to the owner as a Needs-you notice for his tick (the defaults are used if he does not tick). A loop step for reels in REELS.md 'Cadence' (the orchestrator links it from the project rules), off until the owner approves one reel; three a week once on; daily only when five places are reel-ready and the city has people and traffic. After ten posted reels the slate ranks ideas by the posted numbers.",
       "accept": [
