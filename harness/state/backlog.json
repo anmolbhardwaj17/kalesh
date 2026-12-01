@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:16:07.197Z",
+  "updated": "2026-12-01T20:16:07.420Z",
   "phases": [
     {
       "id": "P0",
@@ -25278,7 +25278,7 @@
     },
     {
       "id": "P2-642",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Empty car narrow and bus scenarios reliably green; the bus and two-wheeler overlap on s3815",
       "desc": "From P2-629. golden_pd01_empty_car_narrow passed once and failed once (a ring agent stuck over 14 s is put down ahead of the car; the row-jump fix after it was never run); golden_pd01_empty_car_bus passed on its logic but its pick can choose a bus behind a stopped queue (s3815) that never reaches the car: skip such lanes or wait for a second bus. Also bus 34 overlaps two-wheeler 65 on s3815.2:1 and s3815.3:1 at about t=16 s in every zone run (0.35 to 0.56 m, neither changing lane): check it on main and fix. Pillar: The city opens up (traffic that behaves like Delhi traffic).",
       "accept": [
