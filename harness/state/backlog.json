@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:37.822Z",
+  "updated": "2026-12-01T20:15:38.061Z",
   "phases": [
     {
       "id": "P0",
@@ -12979,7 +12979,7 @@
     },
     {
       "id": "P2-262",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Plot gate leaves drawn at the tile origin: only rails show across gateways",
       "desc": "Found by the P2-121 verifier at the Baroda gate (vq3_bar_a_street.png): a thin green bar hangs across the gateway at about 1.82 m and a 0.08 m rail lies on the paving. Cause (P2-121 builder): game/world/plots/plot_kit.gd _gate builds the gate in its local frame through the sink, but the leaf bars go through _panel into the shared tile-frame quads q['fence_bars'], which ignore that frame, so the bars land near the tile origin and only the rails show at the gateway. Affects every plot gate in the game (P2-038, P2-021).",
       "accept": [
