@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:24.269Z",
+  "updated": "2026-12-01T20:15:24.491Z",
   "phases": [
     {
       "id": "P0",
@@ -4205,7 +4205,7 @@
     },
     {
       "id": "P3-005",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Animated vehicle entry and exit: doors, getting in, sitting, camera blend",
       "desc": "Anmol 2026-11-13: 'animations of door opening and guy entering the car and all, and then car transition'. Car and patrol car: walk to the nearest door, the hinged door opens, the character climbs in and sits, the door closes, the camera blends smoothly from the on-foot camera to the chase camera (no cut); exit is the reverse, and a door can be left open if the player runs off. Auto: climb in from the side (no door), sit in the driver seat. Scooter: swing a leg over and kick the stand up. Passenger seats use the same path. Uses the P1-023 humanoid and its sit clips; missing clips (auto seat, scooter ride) stay as art requests with stand-in poses. Acceptance: car entry and exit each 1.5 to 2.5 s with no clipping through the body or door (shots at 4 points of each), the seated driver is visible in all four vehicles, the camera blend has no frame where it is inside the car or a wall, a player who presses F while running gets in without snapping, and the interrupted exit (move key pressed mid exit) is handled. Pillar: filmi, never cheap. P3 plan 2026-11-20: the three leads are now the owner's models (P2-289: Mixamo rigged, A-pose rest; Danny's rig has no finger bones, so hands on the wheel, the handlebar and the door are posed at the hand bone). Passenger boarding for fares (P3-038) uses this same entry path, so keep it callable for any person and seat. Runs after the golden street sign-off.",
       "accept": [

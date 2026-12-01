@@ -1765,3 +1765,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-02 01:45 [P2-027] moved P2 -> P2X, priority 3
 - 2026-12-02 01:45 [P2-028] moved P2 -> P2X, priority 3
 - 2026-12-02 01:45 [P2-029] moved P2 -> P2X, priority 2
+- 2026-12-02 01:45 [P3-005] moved P2 -> P2X, priority 2
