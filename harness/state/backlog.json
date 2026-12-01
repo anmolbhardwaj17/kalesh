@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T11:13:48.560Z",
+  "updated": "2026-12-01T11:13:52.134Z",
   "phases": [
     {
       "id": "P0",
@@ -28001,12 +28001,15 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-12-01T08:34:14.062Z",
       "type": "system",
-      "started": "2026-12-01T10:02:45.691Z"
+      "started": "2026-12-01T10:02:45.691Z",
+      "done": "2026-12-01T11:13:52.116Z",
+      "summary": "Per-sex skin gain puts each face on its swatch (worst single face 4.3 percent, was 15.6 to 19.4); dusk sheet faces west, cheek luma 0.279 to 0.739 (was 0.07 to 0.25); limb pores cut, no fur on dark forearms; skin_cost 12 ABBA pairs through the perf window; skin board view skin_lineup_d2 and lookproof P2-704 sets, compare ok; random walk checks pass. Verifier PASS on b5e6dad12: quick 19/19 after one flyover flake rerun; skin_cost not judged under load (gate rerun carried to P2-706).",
+      "commit": "b5e6dad12"
     },
     {
       "id": "P2-739",
