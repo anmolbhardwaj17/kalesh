@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:40.991Z",
+  "updated": "2026-12-01T20:15:41.200Z",
   "phases": [
     {
       "id": "P0",
@@ -16307,7 +16307,7 @@
     },
     {
       "id": "P2-336",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Dents: reading the hit, the dent field in the platform shader, scratches and chips",
       "desc": "Car lane task: runs in .worktrees/cars, never touches golden street files. Read harness/design/VEHICLE_PLATFORM.md section 11 (the hit, dents, scratches and chips, saved) and GAME.md \"Vehicles and driving\". Owner 2026-11-24: \"I want damage and all as well in these cars ... if it hits somewhere, the bumper is damaged\". Build game/vehicles/platform/damage/: impact.gd (the platform vehicle reads its contacts each tick: point, normal, the other body, and the change of its own speed across the step; nothing under 4 km/h; one function others read; it never changes the crash response, which is P2-318's); dent_field.gd (pure: add, merge within 0.6 of a radius, cap at 16, pack); in vehicle_p.gdshader 16 dents as uniform arrays on the car's own material: vertices pushed along the dent's direction scaled by dent weight and the part's cap, the normal bent to match, crumple noise inside the dent, streaks along the car for a side scrape, primer and bare metal where the crumple is deep and at panel edges, pale scuffs on plastic; health loss of 6 points per km/h of speed change above 10. `damage_state()` and `apply_damage_state()`. `car('hit', {...})` for unit shots. Use the imported suv_bichhoo pack (P2-344): its parts, pivots and damage channels come from the body intake and its parts map (tools/vehicles/bodies/suv_bichhoo.parts.json); a missing part or mount is added to the map, never to the mesh by hand. The test_saloon stays as the second fixture in the unit tests. Find 2 dated public photos of dented cars. No mesh is edited and the collision hulls do not change. Checks: this task's scenarios and tests plus the replay fixture (car_accel, car_brake, auto_tip, scooter_stable); no verify --quick (car lane rule). Pillar: Filmi, never cheap.",
       "accept": [
