@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:16:07.644Z",
+  "updated": "2026-12-01T20:16:07.874Z",
   "phases": [
     {
       "id": "P0",
@@ -25328,7 +25328,7 @@
     },
     {
       "id": "P2-644",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Indicators left over: side repeaters, turns at unsignalled junctions, the quiet cost run, the s3815 lane kink",
       "desc": "Car lane. From P2-634: add side repeaters to the packs (mirror or front fender, per the real car); traffic signals a turn at a junction with no traffic signal too (today only signal approaches pick the next piece early; do it without moving the seeded random draws); run golden_pd01_vehicle_cost_traffic in a quiet window (the glow is one MultiMesh, about one draw call); look at the lane kink near (1327, -4018) on s3815.2:1 where bodies face 5 to 8 degrees off their path. Noted flakes at load 27: car_indicators 'day right: the lit frame has left 0 right 0' and golden_pd01_empty_car once each. Pillar: The city opens up.",
       "accept": [
