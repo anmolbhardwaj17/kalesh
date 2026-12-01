@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:14.450Z",
+  "updated": "2026-12-01T20:15:14.681Z",
   "phases": [
     {
       "id": "P0",
@@ -2632,10 +2632,10 @@
       "started": "2026-11-27T02:28:08.766Z",
       "partial": {
         "at": "2026-11-27T04:18:41.802Z",
-        "reason": "90 minute time-box (FAST BUILD): triangle cut 0.80 to 0.84 against 0.85, two frames over 33 ms from the lod probe, C2 C4 C8 C9 not run",
+        "reason": "Parked by the golden street finish freeze (RP-159, DEFERRED.md); legacy so it holds no golden work. Was: 90 minute time-box (FAST BUILD): triangle cut 0.80 to 0.84 against 0.85, two frames over 33 ms from the lod probe, C2 C4 C8 C9 not run",
         "followup": "P2-524",
         "lane": "main",
-        "forced": true
+        "legacy": true
       },
       "summary": "Far city rings in game: 389 block shell tiles and 34 skyline cells of 1 km baked in 2.6 s, held under 40 MB, horizon continuous. Checked (orchestrator, main merged in): farlod vitest 5/5, godot test 471/0 (far_lod.gdshader registered as not world), far_ring_compass and hooks_contract ok with 0 console errors, compass shots read",
       "done": "2026-11-27T04:18:41.802Z",
