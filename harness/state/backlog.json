@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T13:36:15.102Z",
+  "updated": "2026-12-01T13:43:50.005Z",
   "phases": [
     {
       "id": "P0",
@@ -28560,6 +28560,29 @@
       "created": "2026-12-01T12:25:45.264Z",
       "model": "opus",
       "type": "planner"
+    },
+    {
+      "id": "P2-759",
+      "phase": "P2",
+      "title": "Metal 'timeout waiting for fence' console error fails walk and look proof runs under load",
+      "desc": "Seen in P2-705 rounds 1 and 2, P2-742 and on base build 70c056e24 at load 14 to 37: the PD-01 seed 7 life walk (walk_shots_life) and some lookproof shoots log 'ERROR: timeout waiting for fence' from the Metal driver, which fails the run as a console error. It is not caused by one task. Find the cause (GPU queue stall under a second Godot process, a long frame, readback timing) or, if it is a driver timeout with no game fault, classify it as a load warning in verify with a rerun, never silence real errors.",
+      "accept": [
+        "The cause is named with evidence (log, frame timing) or shown to be a driver timeout under load only",
+        "walk_shots_life seed 7 passes 3 of 3 runs at load under 20 with 0 console errors, or the error is a counted load warning with a rerun",
+        "No other engine error line is hidden by the change",
+        "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
+        "A scenario or test that fails before the fix and passes after it is named, and both outputs are in the report",
+        "If the bug was seen by eye, the original view is re-shot at the same camera and passes (kept as a permanent test view)"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "bug",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-01T13:43:50.003Z",
+      "type": "bug"
     }
   ]
 }
