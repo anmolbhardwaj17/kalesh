@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:55.328Z",
+  "updated": "2026-12-01T20:15:55.554Z",
   "phases": [
     {
       "id": "P0",
@@ -21721,7 +21721,7 @@
     },
     {
       "id": "P2-510",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Landmarks, kits and textures loaded by district: video memory under 1.2 GB",
       "desc": "Scaling review 2026-11-27 (harness/design/audits/2026-11-27_SCALING_REVIEW.md), owner 2026-11-27: 'yes, cue the 5 changes from the scaling review. Implement them immediately.' Change 3b. Video memory is 752 MB today (textures 508 MB, 196 MB on 13 Nov) with 8 kits; the review projects 1.6 to 2.4 GB if every kit and landmark loads at boot (Godot has no texture streaming). Load and free kits, landmark parts and their textures by district as the player moves (a district residency set with a margin ring), keep the common library resident.",
       "accept": [
