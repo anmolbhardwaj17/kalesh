@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:24.491Z",
+  "updated": "2026-12-01T20:15:24.724Z",
   "phases": [
     {
       "id": "P0",
@@ -4277,7 +4277,7 @@
     },
     {
       "id": "P2-030",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Water network: the Yamuna, canals, drains and ponds, right by height and flowing",
       "desc": "Anmol 2026-11-13: a proper flowing river system, hydrologically correct by elevation. DELHI_WORLD.md 'Water: the Yamuna, canals, drains and ponds'. Today each water body is one flat level over a carved bed (tools/bake/terrain/build.ts C_WATER). Build: (1) a directed water graph from OSM waterway lines and water polygons, direction from tags or the DEM; (2) surface heights that only fall downstream (Yamuna about 0.2 to 0.3 m per km north to south), level joins, level pools with outlets for ponds and the Kartavya Path canals; (3) bed and banks cut into the terrain, bunds and ghats where they exist; (4) the deck over water rule in the lane model (clearance over the surface) and culverts for drains under roads; (5) a flowing water shader with direction and speed per segment, foam at weirs and piers, colour by kind; (6) a bake check failing any rising surface or a step at a join. Use real references (photos, satellite) for the Yamuna at ITO and the Kartavya Path canals.",
       "accept": [
