@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:21.056Z",
+  "updated": "2026-12-01T20:15:21.290Z",
   "phases": [
     {
       "id": "P0",
@@ -2784,7 +2784,7 @@
     },
     {
       "id": "P2-016",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Hero roads 2: Janpath, Kartavya Path and the India Gate hexagon",
       "desc": "The next hero roads of the owner's list inside the pilot: Janpath with its market edge; Kartavya Path with its lawns, water channels, lamp posts and bollards; the India Gate hexagon with its radial avenues and their Lutyens avenue trees; and the garden edge of the India Gate lawns. Specs with references from the janpath and india_gate_kartavya_path sheets, the same rules as P2-015. Pillar: the city opens up (India Gate at the end of Kartavya Path is a first-sight moment).  Owner 2026-11-15: the India Gate hexagon and Kartavya Path must read as open lawns with walks, benches and canals; coordinate with P2-021.",
       "accept": [
