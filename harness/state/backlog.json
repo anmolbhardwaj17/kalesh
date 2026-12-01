@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:10.317Z",
+  "updated": "2026-12-01T20:15:10.545Z",
   "phases": [
     {
       "id": "P0",
@@ -9515,14 +9515,15 @@
       "agent": "orchestrator",
       "priority": 1,
       "kind": "feature",
-      "status": "partial",
-      "attempts": 1,
+      "status": "todo",
+      "attempts": 0,
       "notes": [
         "Before the judge reviews the golden street: the look-judge changed after its passing exam (P2-139 misses folded in), so run one exam on a new packet (judge.mjs exam --good-from harness/reports/judge/_exam/2026-11-18_3), grade with the meaning pass at the 85 percent bar; zones.mjs final refuses until it passes. The PD-01 packet carries the scope block, so missing later things are 'later', not fails.",
         "Gate needs P2-292 (solid traffic, vehicle GPU cost) done first: the owner will drive the street.",
         "Judge exam passed 2026-11-26 on the third packet (harness/reports/judge/_exam/2026-11-25_3): 43 of 60 automatic, 54 of 60 by meaning (90 percent; two weak catches, still 86.7 percent without them), 60 of 60 real photos. The six misses (pavement merging, dotted shadow, basic boards, imperfect streets, CP layout, paving direction) are listed with fixes in meaning.json.",
         "Replan of the 2026-11-25 PD-01 judge run (not_final, 151 findings): fix tasks P2-429 (judge packet: life on, all 30 fixed frames, corridor walk, edges) and corridor P2-430 to P2-436 come before the next judge run; surroundings P2-437 to P2-439 sit behind them. A re-judge on the golden scope needs P2-429 first.",
-        "partial over the lane limit (--force), lane main already had P2-364"
+        "partial over the lane limit (--force), lane main already had P2-364",
+        "unblocked: Redefined as the golden street finish sign-off by RP-159 (owner 2026-12-02 freeze); the 25 Nov gate partial is history."
       ],
       "created": "2026-11-15T16:18:06.443Z",
       "order": 90,

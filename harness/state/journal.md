@@ -1704,3 +1704,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-02 01:45 [P2-533] skipped: Merged into P2-770 by the golden finish freeze (RP-159): the drive p95 is measured once at the end.
 - 2026-12-02 01:45 [P2-736] skipped: Merged into P2-710 by the golden finish freeze (RP-159): people cost measured once in the corridor.
 - 2026-12-02 01:45 [P2-544] skipped: Merged into P2-710 by the golden finish freeze (RP-159): people cost measured once in the corridor.
+- 2026-12-02 01:45 [P2-165] unblocked: Redefined as the golden street finish sign-off by RP-159 (owner 2026-12-02 freeze); the 25 Nov gate partial is history.
