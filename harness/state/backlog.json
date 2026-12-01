@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:27.911Z",
+  "updated": "2026-12-01T20:15:28.129Z",
   "phases": [
     {
       "id": "P0",
@@ -5883,7 +5883,7 @@
     },
     {
       "id": "P2-070",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Quality presets: M2 minimum to gaming PC, one look",
       "desc": "Anmol 2026-11-14: never lose quality, but run well from a Mac M2 (minimum) up to a good gaming PC or laptop. Build Low, Medium, High and Ultra presets on top of the one signed stylised B look: render scale and upscaling (FSR on PC, MetalFX if available), shadow resolution and cascades, SSAO and SSIL quality, decal and dressing draw distance, kit module ranges, texture size, crowd and traffic density, reflection quality, haze and glow. M2 runs Medium at 1080p within the signed budgets; High and Ultra add on a PC GPU without changing the art. Auto-pick by a short benchmark on first boot, a settings menu to change it. A shot sheet of the same 4 views per preset, read for the look staying the same (only crisper and denser upward).",
       "accept": [
