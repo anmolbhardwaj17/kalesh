@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:40.538Z",
+  "updated": "2026-12-01T20:15:40.766Z",
   "phases": [
     {
       "id": "P0",
@@ -15709,7 +15709,7 @@
     },
     {
       "id": "P2-318",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Crash feel: traffic cars shove by mass instead of stopping the player dead; light street props knock over when hit hard enough",
       "desc": "Owner 2026-11-24 (inbox mmwuowfoz): hitting a smaller car stops the player instantly; pillars and bollards should fall when hit hard. Cause found: traffic cars are kinematic boxes (game/ai/traffic_solid.gd), so they act like walls of infinite mass; props are StaticBody3D (game/world/props/prop_placer.gd). Want: a contact between the player and a traffic body trades momentum by mass (a car shunts an auto or bike, a bus barely moves) with a short skid, and the traffic body recovers to its lane; each prop kind gets a break speed (cone and plastic barricade low, steel barricade middle, stone bollard and heritage lamp only at high speed or never) above which it becomes a rigid body for a few seconds, then sleeps and respawns out of view. Keep the p95 12 ms budget. Fits the GAME.md damage model (SLICE).",
       "accept": [
