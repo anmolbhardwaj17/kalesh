@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:51.937Z",
+  "updated": "2026-12-01T20:15:52.143Z",
   "phases": [
     {
       "id": "P0",
@@ -21280,7 +21280,7 @@
     },
     {
       "id": "P2-494",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Reel audio layers: ambience, spot effects, the game's own sound, J and L cuts, loudness",
       "desc": "Reel lane task (lane reel, .worktrees/reel). Replan RP-109. Replaces P2-169 (skipped 19 Nov). Pillar: 2 Filmi, never cheap. Audit R20. edit.json gets audio layers: music from its beat map start point, an ambience bed, the plate's game audio stem (from the plates task), spot effects with lead and tail times (J and L cuts), riser and impact, using the nine sfx_reel_* files in public/assets/audio/sfx; fades; a loudness target of -14 LUFS integrated with true peak under -1 dBTP. The logic lives in harness/cine/audio.mjs (moved from reel_lib.mjs soundPlan by the cleanup task), so the trailer uses it too.",
       "accept": [
