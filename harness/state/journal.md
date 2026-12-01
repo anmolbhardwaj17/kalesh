@@ -1531,3 +1531,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-01 08:48 [P2-730] start (attempt 1): Crowd playback life: stroll speed, varied idles, softer blends, head and gaze layer
 - 2026-12-01 09:20 [P2-735] added: P2-730 round 2: Mixamo-only crowd files, crowd GPU cost, close head-turn shots (type system)
 - 2026-12-01 09:34 [P2-730] partial: Time-box: non-Mixamo clips still stored in the crowd files (no longer picked), crowd GPU cost not measured (machine busy), close head-turn shots and a busier street video left; follow-up runs next by the owner's goal order (follow-up P2-735, lane main)
+- 2026-12-01 09:35 [P2-735] start (attempt 1): P2-730 round 2: Mixamo-only crowd files, crowd GPU cost, close head-turn shots

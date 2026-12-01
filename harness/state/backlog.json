@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T04:04:34.288Z",
+  "updated": "2026-12-01T04:05:02.892Z",
   "phases": [
     {
       "id": "P0",
@@ -27868,13 +27868,14 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "todo",
-      "attempts": 0,
+      "status": "doing",
+      "attempts": 1,
       "notes": [
         "From the P2-730 verifier: the grey-shirt phone man in life_after_gaze_a/_b (about x=790 px) shows a pale, translucent-looking torso; check it in the close shots and file it if it predates P2-730. Watch the head turn for any over-the-shoulder twist."
       ],
       "created": "2026-12-01T03:50:02.511Z",
-      "type": "system"
+      "type": "system",
+      "started": "2026-12-01T04:05:02.892Z"
     }
   ]
 }
