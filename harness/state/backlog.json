@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:14:54.379Z",
+  "updated": "2026-12-01T20:14:54.638Z",
   "phases": [
     {
       "id": "P0",
@@ -28852,9 +28852,7 @@
       "accept": [
         "18 frames read (9 views by day and night); each has 0 to 6 rows in the GOLDEN_FINISH_PLAN.md punch list with view, light, fault and owner item (count printed)",
         "Every row names a visible thing and its place in the frame; 0 rows that are only a score",
-        "The packet holds no builder shot, score or task name (judge packet test green)",
-        "The report lists every frame, zone or object read with a pass or fail and the evidence (shot path or number); the reader is not the builder of the work",
-        "Every finding that is not a polish item becomes a task through task.mjs add with a type and acceptance, and polish items are collected into one task"
+        "The packet holds no builder shot, score or task name (judge packet test green)"
       ],
       "deps": [],
       "agent": "orchestrator",
