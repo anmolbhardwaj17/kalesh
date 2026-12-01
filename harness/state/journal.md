@@ -1636,3 +1636,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-02 01:26 mentor message mmx549p0e handled (triage answer): Recorded with the freeze decision (decisions.md 2026-12-02).
 - 2026-12-02 01:26 mentor message mmx549rr7 handled (triage answer): Recorded with the freeze decision (decisions.md 2026-12-02).
 - 2026-12-02 01:26 mentor message mmx549udb handled (triage answer): Recorded with the freeze decision (decisions.md 2026-12-02).
+- 2026-12-02 01:26 [P2-707] failed attempt 2: Round 2: owner view much better (real crew tee with folds, woven trousers) but tee_m decimation brought back armpit pokes up to 13.5 mm in walk_b; kid squat 8.4 mm; ragged tee hems over jeans and shorts; shirt chest crescents (o3m, o4m); white tee near blown out in sun
