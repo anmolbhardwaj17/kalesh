@@ -1683,3 +1683,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-02 01:45 [P2-750] deps now: P2-744, P2-746, P2-747
 - 2026-12-02 01:45 [P2-751] deps now: P2-745, P2-747
 - 2026-12-02 01:45 [P2-754] deps now: P2-744, P2-753, P2-747
+- 2026-12-02 01:45 [P2-756] deps now: P2-747, P2-748, P2-749, P2-750, P2-751, P2-754
