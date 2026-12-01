@@ -1931,6 +1931,18 @@
         "by": "orchestrator",
         "note": "P2-707 acceptance: garments draw their own pack textures and normal maps tinted by the look row; no puffed shoulders or shrink-wrapped legs; before and after of the owner's view"
       }
+    },
+    {
+      "id": "RP-157",
+      "msg": "mmx52gkxc",
+      "text": "then this p2707 should, be high priority right",
+      "at": "2026-12-01T19:05:03.820Z",
+      "status": "done",
+      "done": {
+        "at": "2026-12-01T19:05:03.820Z",
+        "by": "orchestrator",
+        "note": "P2-707 marked owner high priority in its notes; it does not merge until the owner's view is fixed"
+      }
     }
   ]
 }
