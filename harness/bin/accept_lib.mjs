@@ -102,11 +102,12 @@ export const MAX_TEMPLATE_LINES = 3;
 // The "green" line goes last: the builder's own checks and the report already carry it, so it is the first to fall off the cap.
 const LAST_COMMON = new Set(['green']);
 
-/** The template lines of a type for a task, in order: common (green last), the type's, and the bug lines when the task kind is bug. */
+/** The template lines of a type for a task, in order: common (green last), the type's, and the bug lines when the task kind is bug (not for a noBugLines type). */
 export function linesFor(tpl, type, t) {
   const common = tpl.common || [];
   const out = [...common.filter((l) => !LAST_COMMON.has(l.id)), ...(tpl.lines?.[type] || []), ...common.filter((l) => LAST_COMMON.has(l.id))];
-  if (t?.kind === 'bug' && type !== 'bug') out.push(...(tpl.bug_lines || []));
+  // P2-480: a type in noBugLines (fix) keeps its own lines only, whatever the task kind
+  if (t?.kind === 'bug' && type !== 'bug' && !(tpl.noBugLines || []).includes(type)) out.push(...(tpl.bug_lines || []));
   if (type === 'bug') out.push(...(tpl.bug_lines || []));
   return out.filter((l) => lineOn(l, t || {}, type));
 }

@@ -112,6 +112,21 @@ describe('buildBrief over five fixture tasks (look, area, tooling, map, reel)', 
     expect(briefs.look.text).toMatch(/Lines of the template this task still lacks/);
     expect(briefs.tooling.text).toMatch(/Unit tests \(vitest\) cover the logic/);
   });
+  it('fix (P2-480): the look rules without the rulebook read and the score bar, and only the 3 fix lines to prove', () => {
+    const t = task('P2-991', 'Owner fix: awning clips the lamp at the Chowk', { type: 'fix', kind: 'bug', accept: ['The awning clears the lamp'] });
+    const b = buildBrief(ctx, t, text(t), { now: NOW });
+    expect(b.error).toBeUndefined();
+    expect(b.area).toBe('Rendering and look');
+    expect(b.text).toMatch(/Emptiness is a blocker/);
+    expect(b.text).not.toMatch(/Read OWNER_EYE, WORLD_LOGIC, REALITY_MATCH and FIDELITY_BAR/);
+    expect(b.text).not.toContain('OWNER_EYE.md, WORLD_LOGIC.md, REALITY_MATCH.md and FIDELITY_BAR.md in full');
+    expect(b.text).not.toMatch(/Score each object you add or change/);
+    const tplPart = b.text.split('## Acceptance template (fix)')[1].split('\n## ')[0];
+    expect(tplPart.split('\n').filter((l) => l.startsWith('- '))).toHaveLength(3);
+    expect(tplPart).toMatch(/owner's view/);
+    expect(tplPart).not.toMatch(/OWNER_EYE|target frame|Random walk|wide shot|registry position|class of the bug is a rule/);
+    for (const r of ROLES) expect(renderDigest(ctx.reg, ctx.dg, 'fix', r).over).toBe(false);
+  });
   it('a rule added to rules.json shows in the next brief of a matching task, and only there', () => {
     const reg = JSON.parse(JSON.stringify(ctx.reg));
     reg.rules.push({ id: 'test_new_rule', text: 'Every awning casts a soft shadow on the pavement below it.', class: 'light_logic', scope: 'look', src: [{ ref: 'test' }], enforced_by: [], status: 'not_enforced', task: null });

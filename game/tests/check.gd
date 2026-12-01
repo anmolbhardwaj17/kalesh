@@ -7,9 +7,22 @@ var checks := 0
 var skipped := ""
 
 
+## (P2-481) Tripwire warnings of the test: [{name, item}]. A tripwire is a size or count limit that breaks nothing when
+## crossed (a file over 600 lines, a fixed crowd band); the runner prints `WARN tripwire <name>` and the test passes.
+## The names: harness/bin/tripwire.mjs NAMES. A behaviour check uses ok(), never trip().
+var warnings: Array[Dictionary] = []
+
+
 ## Marks the test skipped with a reason; the test returns right after. Never for a missing input of the main checkout.
 func skip(why: String) -> void:
 	skipped = why
+
+
+## (P2-481) A tripwire: counts as a check, and when cond is false records a warning instead of a failure.
+func trip(name: String, cond: bool, msg: String) -> void:
+	checks += 1
+	if not cond:
+		warnings.append({"name": name, "item": msg})
 
 
 func ok(cond: bool, msg: String) -> void:

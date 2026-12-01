@@ -6,6 +6,7 @@ import path from 'node:path';
 import { describe, it, expect } from 'vitest';
 import { norm, ruleLines, anchorFor, coverage, validate, counts, relink, makeResolver, boardRules, dashboardSummary, stringifyRegistry } from './rules_lib.mjs';
 import { DEFAULT_ROOT, readTexts, runValidate, loadRegistry } from './rules.mjs';
+import { tripwire } from './tripwire.mjs';
 
 const ROOT = DEFAULT_ROOT;
 const FIX = 'harness/bin/fixtures/rules/RULES_FIXTURE.md';
@@ -143,10 +144,12 @@ describe('counts and the dashboard list', () => {
 
 describe('the real registry (harness/data/rules.json)', () => {
   const reg = loadRegistry();
-  it('covers every rule line of the eight rule files (rules.mjs coverage)', () => {
+  // P2-481: a rule file line with no row, or a row whose line changed, is a tripwire (rule_rows): it warns and the
+  // registry catches up in a task of its own (node harness/bin/rules.mjs coverage). Two rows on one line still fail.
+  it('covers every rule line of the eight rule files (rules.mjs coverage; unmapped and stale lines warn)', () => {
     const cov = coverage(reg, readTexts(reg, ROOT));
-    const msg = [...cov.unmapped.map((u) => `unmapped ${u.file}:${u.line} anchor "${u.anchor}"`), ...cov.stale.map((s) => `stale ${s.file} ${s.id} "${s.anchor}"`), ...cov.ambiguous.map((a) => `ambiguous ${a.file} ${a.id}`)].join('\n');
-    expect(msg, 'A rule file changed: add or fix its rows in harness/data/rules.json (node harness/bin/rules.mjs coverage)').toBe('');
+    tripwire('rule_rows', [...cov.unmapped.map((u) => `unmapped ${u.file}:${u.line} anchor "${u.anchor}": add its row to harness/data/rules.json`), ...cov.stale.map((s) => `stale ${s.file} ${s.id} "${s.anchor}": fix its row in harness/data/rules.json`)]);
+    expect(cov.ambiguous.map((a) => `ambiguous ${a.file} ${a.id}`).join('\n'), 'Two rows match one rule line: fix them in harness/data/rules.json').toBe('');
     expect(reg.files.filter((f) => f.full).map((f) => path.basename(f.file)).sort()).toEqual(['CINEMATOGRAPHY.md', 'FIDELITY_BAR.md', 'OWNER_EYE.md', 'REALITY_MATCH.md', 'REELS.md', 'STYLE_BIBLE.md', 'VERIFY.md', 'WORLD_LOGIC.md']);
   });
   it('validates: every check id resolves (rules.mjs validate)', async () => {

@@ -934,6 +934,9 @@ function renderOverview() {
       <div class="small muted" style="margin-top:4px">${esc(checks)}${rep.missionsRun ? `, ${esc(S.milestoneWord || 'milestone')}s ${rep.missionsOk}/${rep.missionsRun} passed` : ''}${rep.gl ? `, WebGL: ${esc(rep.gl.renderer)}${rep.gl.software ? ' (software)' : ''}` : ''}</div>
       ${rep.failReason ? `<pre>${esc(rep.failReason)}</pre>` : ''}</div>`;
   }
+  const tw = S.tripwires;
+  // P2-481: tripwire warnings of the last npm test (limits that warn instead of failing: file length, byte caps, rule rows, crowd counts)
+  if (tw && tw.count) v += `<details class="fold" data-key="tripwires"${openDetails.has('tripwires') ? ' open' : ''}><summary><span class="dot"></span><b>Tripwires: ${tw.count} warning${tw.count === 1 ? '' : 's'}</b> <span class="muted small">last npm test, ${ago(tw.at)}; warnings, not failures</span></summary><div class="frows">${(tw.warnings || []).map((w) => `<div class="small"><code>${esc(w.name)}</code> ${esc(w.item)}</div>`).join('')}</div></details>`;
   const folds = debtBlock() + promisesBlock() + forcedDepsBlock();
   const jl = S.journal.slice(-8).reverse().map((l) => `<li>${esc(l.slice(2))}</li>`).join('') || '<li class="muted">Nothing yet</li>';
   const cl = (S.commits || []).slice(0, 8).map((c) => `<li>${esc(c)}</li>`).join('') || `<li class="muted">${S.commitsError ? `Commits not read: ${esc(S.commitsError)}` : 'No commits yet'}</li>`;
@@ -1290,7 +1293,7 @@ document.addEventListener('click', (e) => { const c = e.target.closest('[data-re
 function renderJournal() { return `<h2>Journal</h2><ul class="journal">${S.journal.slice().reverse().map((l) => `<li>${esc(l.slice(2))}</li>`).join('') || '<li class="muted">Empty</li>'}</ul>`; }
 
 const panels = {
-  overview: [() => ({ nt: S.notices, fy: S.forYou, g: S.grey, stg: S.stages, debt: S.debt, pr2: S.promises, fd: S.forcedDeps, so: S.signoffs, ag: S.agents, pr: S.processes, min: Math.floor(Date.now() / 60000), r: S.report, lv: S.live, j: S.journal.slice(-8), c: S.commits }), renderOverview, '#p-overview'],
+  overview: [() => ({ nt: S.notices, fy: S.forYou, g: S.grey, stg: S.stages, debt: S.debt, pr2: S.promises, fd: S.forcedDeps, so: S.signoffs, ag: S.agents, pr: S.processes, min: Math.floor(Date.now() / 60000), r: S.report, tw: S.tripwires, lv: S.live, j: S.journal.slice(-8), c: S.commits }), renderOverview, '#p-overview'],
   needs: [() => ({ r: S.requests, f: needsFilter, k: needsKind, p: S.phases.map((p) => p.playtest), n: S.notices, o: [...openDetails].filter((k) => k.startsWith('parked-')) }), renderNeeds, '#p-needs'],
   missions: [() => ({ m: S.missions, s: S.shots.filter((x) => /_(start|end)\.png$/.test(x.name)) }), renderMissions, '#p-missions'],
   tasks: [() => ({ t: S.tasks, p: S.phases, f: TF }), renderTasks, '#p-tasks'],

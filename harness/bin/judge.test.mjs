@@ -9,6 +9,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import sharp from 'sharp';
 import { checkSources, SOURCES } from './judge.mjs';
+import { tripwire } from './tripwire.mjs';
 
 const HERE = import.meta.dirname;
 const REPO = path.resolve(HERE, '..', '..');
@@ -302,10 +303,11 @@ describe('judge.mjs CLI on a scratch root', () => {
 
 describe('the agent file', () => {
   const t = fs.readFileSync(path.join(REPO, '.claude', 'agents', 'look-judge.md'), 'utf8');
-  it('is Opus, 6 KB or less, plain text, and names its packet, its limits and the record command', () => {
+  // P2-481: the 6 KB cap is a tripwire: over it warns (agent_file_bytes), the content checks stay hard
+  it('is Opus, plain text, and names its packet, its limits and the record command; over 6 KB warns', () => {
     expect(t).toMatch(/^---\nname: look-judge\n/);
     expect(t).toMatch(/\nmodel: opus\n/);
-    expect(Buffer.byteLength(t)).toBeLessThanOrEqual(6144);
+    tripwire('agent_file_bytes', Buffer.byteLength(t) > 6144 ? [`.claude/agents/look-judge.md: ${Buffer.byteLength(t)} bytes, over the 6144 byte cap: move detail into the judge's linked docs`] : []);
     expect(t).not.toMatch(/—/);
     for (const s of ['Godot', 'judge.mjs reveal', 'judge.mjs record', 'harness/state/', '.sealed', 'a close range flaw in a view the player can reach is a blocker', 'polish is only for views the player cannot reach', 'One fidelity level per view'.toLowerCase(), 'the 100 to 250 m blend', 'WORLD_LOGIC.md', 'REALITY_MATCH.md', 'BENCHMARK.md "Look judge"']) expect(t.toLowerCase(), s).toContain(s.toLowerCase());
   });

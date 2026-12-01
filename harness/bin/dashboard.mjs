@@ -281,6 +281,8 @@ function buildState() {
     })(),
     report: report && { mode: report.mode, ok: report.ok, finishedAt: report.finishedAt, durationMs: report.durationMs, gl: report.gl, failReason: report.failReason, consoleErrors: (report.consoleErrors || []).slice(0, 5), checks: Object.fromEntries(Object.entries(report.checks || {}).map(([k, v]) => [k, { ran: v.ran, ok: v.ok }])), scenarios: Object.fromEntries(Object.entries(report.scenarios || {}).map(([k, v]) => [k, { ok: v.ok, error: v.errors?.[0] || null, perf: v.perf || null }])), missionsRun: Object.keys(report.milestones || {}).length, missionsOk: Object.values(report.milestones || {}).filter((m) => m.ok).length },
     perf: lastPerf(),
+    // P2-481: the tripwire warnings of the last npm test (testguard.mjs writes harness/reports/tripwires.json).
+    tripwires: readJSON(H('reports', 'tripwires.json'), null),
     // The map health of the last bake (P1-011), the same numbers as harness/reports/map/health.json.
     mapHealth: mapHealth(),
     // P2-138: the zone states (harness/data/zones.json) drawn on the Map health map, final and blockout in two colours.

@@ -6,11 +6,13 @@ import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { tripwire } from './tripwire.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 const AGENTS = path.join(ROOT, '.claude', 'agents');
-const CAP = 7680; // 7.5 KB (was 6 KB; raised 2026-11-21 for the process review rules)
+// 7.5 KB (was 6 KB; raised 2026-11-21 for the process review rules). P2-481: a tripwire, an agent file over it warns.
+const CAP = 7680;
 const EXPECTED = ['art-director', 'art-reviewer', 'builder', 'content-writer', 'director', 'editor', 'planner', 'verifier'];
 
 // The two halves of the rule every copy must carry, and wording of the old rule that must not come back.
@@ -24,9 +26,9 @@ describe('agent files (.claude/agents)', () => {
     const have = fs.readdirSync(AGENTS).filter((f) => f.endsWith('.md')).map((f) => f.replace(/\.md$/, ''));
     for (const n of EXPECTED) expect(have).toContain(n);
   });
-  it('each is 7.5 KB or less, names Godot and task.mjs brief, and has no browser-era or em dash text', () => {
+  it('each names Godot and task.mjs brief and has no browser-era or em dash text; over 7.5 KB warns', () => {
+    tripwire('agent_file_bytes', files.filter(({ t }) => Buffer.byteLength(t) > CAP).map(({ n, t }) => `.claude/agents/${n}.md: ${Buffer.byteLength(t)} bytes, over the ${CAP} byte cap: move detail into a linked doc`));
     for (const { n, t } of files) {
-      expect(Buffer.byteLength(t), n).toBeLessThanOrEqual(CAP);
       expect(t, n).toMatch(/Godot/);
       expect(t, n).toMatch(/task\.mjs brief/);
       expect(t, n).not.toMatch(/real browser/i);

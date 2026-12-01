@@ -356,8 +356,11 @@ func test_zone_and_sound_files_are_sound() -> void:
 	# views 40 to 90, the corridor 80 to 150 alive by day, dusk 1.2 times day; the zone reaches past the corridor on both
 	# sides, so it asks for more than the corridor holds. Its dusk peak with the spots must fit the body pool, or the
 	# last walkers are never drawn (P2-461: 260 alive of 263 wanted on a 260 pool). Measured cost at dusk: P2-461 report.
-	t.ok(day >= 150 and day <= 250, "the golden street asks for a dense crowd by day (%d, want 150 to 250)" % day)
-	t.ok(dusk >= day and dusk + spots_dusk <= People.CAPACITY, "the golden street asks for a crowd the bodies can hold (%d by day, %d at dusk with %d spots, pool %d)" % [day, dusk, spots_dusk, People.CAPACITY])
+	# (P2-481) the day band and dusk at least day are design targets, a tripwire (crowd_counts): they warn. The pool check
+	# stays hard: a crowd over the pool leaves walkers undrawn.
+	t.trip("crowd_counts", day >= 150 and day <= 250, "the golden street asks for a dense crowd by day (%d, want 150 to 250)" % day)
+	t.trip("crowd_counts", dusk >= day, "the golden street asks for at least the day crowd at dusk (%d by day, %d at dusk)" % [day, dusk])
+	t.ok(dusk + spots_dusk <= People.CAPACITY, "the golden street asks for a crowd the bodies can hold (%d by day, %d at dusk with %d spots, pool %d)" % [day, dusk, spots_dusk, People.CAPACITY])
 	# P2-649: every zone's dusk peak with its spots fits the pool (PD-02 with the near crowd of the fountain chowk asks
 	# for about 340 at dusk; the 300 pool capped it)
 	for zid: String in zones.zones:

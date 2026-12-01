@@ -71,11 +71,12 @@ const HELP = `Harness task CLI
   move <id> --phase P7 [--priority 4]  Move an open task to another phase (id kept)
   order <id,id,...>               Explicit order among tasks of the same phase and priority
   planned <P>                     Mark a phase as planned (end of PLAN_PHASE); until then next prints PHASE_NEEDS_PLANNING
-  add --phase P2 --title "..." --desc "..." [--accept "a|b|c"] [--deps P2-001,P2-002] [--type look|area|landmark|prop|vehicle|map|tooling|reel|bug|content|planner|mission|art|system|audit|owner]
+  add --phase P2 --title "..." --desc "..." [--accept "a|b|c"] [--deps P2-001,P2-002] [--type look|area|landmark|prop|vehicle|map|tooling|reel|bug|content|planner|mission|art|system|audit|owner|fix]
       [--agent builder|planner|content-writer|art-director] [--priority 1-5] [--kind feature|bug|polish|mentor|art|content] [--model fable]
                                   Appends the acceptance lines of the task type (harness/data/accept_templates.json, P2-131); lines whose
                                   check is not built end in (pending: <task id>). A task that looks like look, area, landmark or prop work
-                                  is refused without --type; any other task takes the type guessed from its agent, kind and title
+                                  is refused without --type; any other task takes the type guessed from its agent, kind and title.
+                                  --type fix (P2-480): an owner fix that passes on the complaint, exactly 3 lines. A wrong flag exits 2
   add-json <file>                 Add many tasks: [{phase,title,desc,accept[],deps[],agent,priority,kind,type,model?}] (same type rule)
   phase-add --id P8 --name "..." --goal "..." [--exit "a|b"] [--milestones L05,L06] [--after P7]
   phase-edit <P> [--name "..."] [--goal "..."] [--exit "a|b"] [--exit-add "a|b"] [--planned false|true]
@@ -616,6 +617,10 @@ switch (cmd) {
   }
 
   case 'add': {
+    // P2-480: a wrong flag prints the add usage line and exits 2 (it used to be ignored)
+    const ADD_FLAGS = ['_', 'phase', 'title', 'desc', 'accept', 'deps', 'type', 'agent', 'priority', 'kind', 'model'];
+    const bad = Object.keys(args).filter((k) => !ADD_FLAGS.includes(k));
+    if (bad.length) { console.error(`add: unknown flag --${bad.join(', --')}\n${cmdUsage('add')}`); process.exit(2); }
     const b = loadBacklog();
     const phase = args.phase && args.phase !== true ? String(args.phase) : activePhase(b)?.id;
     if (!phase || phaseIndex(b, phase) < 0) { console.error(`Unknown phase ${phase}`); process.exit(2); }
