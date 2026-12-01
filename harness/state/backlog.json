@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:16:09.022Z",
+  "updated": "2026-12-01T20:16:09.247Z",
   "phases": [
     {
       "id": "P0",
@@ -26386,7 +26386,7 @@
     },
     {
       "id": "P2-683",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Flyover night round 3: lamp_deck refs and critic, hung fitting close shots, road between the ITO decks, Loha Pul deck flat near the camera",
       "desc": "From P2-681 (merged partial): attach refs to lamp_deck (harness/design/reference/infrastructure/img/bridge_loha_pul_01.jpg, 03.jpg, flyover_aiims_ring_road.jpg) for the critic; close shots of a hung soffit fitting at 1 to 3 m; lookproof P2-681 and walk shots; mirror side_free in clearance.mjs; a unit test for deck_gain and side_free; the at-grade road between the ITO decks is dark now its pole is out (soffit fitting or a pole on the far kerb); Loha Pul deck reads hot and flat near the camera (pool contrast 2.97 to 1.76; try DECK_NEAR 1.5).",
       "accept": [
