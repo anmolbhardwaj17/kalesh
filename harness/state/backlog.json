@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:43.700Z",
+  "updated": "2026-12-01T20:15:43.929Z",
   "phases": [
     {
       "id": "P0",
@@ -17759,7 +17759,7 @@
     },
     {
       "id": "P2-380",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "PD-07 in day, dusk and night: lane light from real fittings, shop glow, readable lanes at night",
       "desc": "Replan RP-73. Zone PD-07, views in zone_views.json. Shoot the PD-07 views at --time=15, 19 and 22 with life on, on the shared light rig that passed on PD-01 (P2-164). The lanes have no street lamps in most stretches: light comes from bulbs at shop fronts, tube lights, wall brackets and the folded rooms' night nets; at night most shutters are down. Fix only what this zone shows; one round rule; leftovers as rows on the district polish batch. Checks: zone_views.js zone=PD-07 at three times; no verify --quick (checkpoint). Pillar: Filmi, never cheap.",
       "accept": [
