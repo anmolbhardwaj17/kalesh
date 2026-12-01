@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T21:17:06.372Z",
+  "updated": "2026-12-01T21:28:11.578Z",
   "phases": [
     {
       "id": "P0",
@@ -28882,13 +28882,16 @@
       "agent": "orchestrator",
       "priority": 2,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-12-01T20:11:00.012Z",
       "type": "audit",
       "order": 30,
-      "started": "2026-12-01T20:27:33.232Z"
+      "started": "2026-12-01T20:27:33.232Z",
+      "done": "2026-12-01T21:28:11.558Z",
+      "summary": "Look-judge on the golden packet from main (judge.mjs PD-01 --scope golden, 54 views, 30 fixed, 72 walk shots, drive and 5 boundaries): not final, 0 of 54 views at the bar, 211 findings; record clean, 16 judge object scores. 69 punch rows in GOLDEN_FINISH_PLAN.md section 9 (67 over the 18 finish frames, 0 to 6 each, plus b05 and t01): 38 punch, the rest owned by P2-754, P2-562, P2-709, P2-768, P2-756, P2-769, P2-565, P2-345, P2-071, P2-479, P2-058. The Lal Mandir corner and the subway board are on the street and go to punch (no plan item owns them).",
+      "commit": "86eb9409c"
     },
     {
       "id": "P2-766",
