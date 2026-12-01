@@ -258,3 +258,8 @@ The only fault list of the freeze. Rows come from fault list 1 (P2-765), review 
 | 73 | market fronts (close) | day | The golden market fronts carry Janpath shop names (Janpath Mobile Corner, Kitaab Kothi Janpath) because they share the market kit's sign atlas with Janpath: they need Chandni Chowk names | P2-071 builder and orchestrator read of fronts15.jpg | P2-756 | open |
 | 74 | pd01_market_fp_n, pd01_market_fp_s | day, night | No shop front inside 30 m that a player can read: fp_n frames the fronts as a sliver at the left edge at 18 to 30 m, fp_s has none nearer than 40 m, so the owner's boards are 10 px blobs | P2-071 builder | P2-756 | open |
 | 75 | owner boards | night | Tin and enamel boards (Natak Kitab Ghar, Chandni Mithai Ghar) read dim at 22:00 with no street light on them | P2-071 builder | P2-565 | open |
+| 76 | all finish views | day | Middle-aged and elder women wear a painted kurta over a tee and trousers body: a tee hem ridge shows, the paint splits down each leg, no dupatta (10 to 20 percent of each view) | P2-709 builder | P2-715 | open |
+| 77 | all day views | day | Day crowd reads as bright saturated Western tees and jeans (orange, yellow, cyan), not an old Delhi mix | P2-709 builder | P2-714 | open |
+| 78 | close views | day | Darkest skin tones read near black in shade at about 3 m | P2-709 builder | punch | open |
+| 79 | pd01_crossing_chowk | night | At 22:00 the crossing reads empty: almost no people can be seen in the dark | P2-709 builder | P2-565 | open |
+| 80 | pd01_chowk_to_fort | dusk | Dusk count in pd01_chowk_to_fort is 45 against its floor of 48 | P2-709 builder | P2-768 | open |
