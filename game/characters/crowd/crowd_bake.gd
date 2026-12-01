@@ -221,7 +221,7 @@ static func bake(scene: Node, clips: Dictionary, lods: Array, retarget := false,
 		axes = [arm.origin.y, arm.origin.z, absf((root_xf * sk.get_bone_global_rest(ul)).origin.x), -0.02]
 	return {"ok": true, "error": "", "meshes": meshes, "bones": img, "clips": table, "binds": binds, "axes": axes,
 		"rest_height": snappedf(float(merged.top) - float(merged.bottom), 0.001), "lod_tris": lod_tris, "lod_to": lod_to,
-		"hair_tris": hair_tris, "vertices": (merged.pos as PackedVector3Array).size(), "has_uv": not (merged.uv as PackedVector2Array).is_empty(), "parts": parts,
+		"hair_tris": hair_tris, "head_top": _head_top(merged), "vertices": (merged.pos as PackedVector3Array).size(), "has_uv": not (merged.uv as PackedVector2Array).is_empty(), "parts": parts,
 		"bone_texels": texels, "rigid_err": rigid_err}
 
 
@@ -511,7 +511,9 @@ static func _merge(mesh: Mesh, skin: Skin, sk: Skeleton3D, bind_bone: PackedInt3
 		var list: PackedInt32Array = by_region[region[v]]
 		list.append(v)
 		by_region[region[v]] = list
-		top = maxf(top, pos[v].y)
+		# P2-706 round 2: the hair cards are no part of a body's height (a bun or a topknot drew its wearer shorter)
+		if rest[v * 4 + 3] < SLOT_BASE + float(HAIR_SLOT) - 0.5:
+			top = maxf(top, pos[v].y)
 		bottom = minf(bottom, pos[v].y)
 	return {"ok": true, "pos": pos, "nrm": nrm, "uv": uv, "rest": rest, "bidx": bidx, "bw": bw, "bones4": bones4,
 		"weights4": weights4, "idx": idx, "by_region": by_region, "top": top, "bottom": bottom}
@@ -562,17 +564,20 @@ static func _lods(merged: Dictionary, lods: Array, cap := false) -> Array:
 	var face: PackedInt32Array = Pack.face_split({"rest": merged.rest, "idx": parts[1]}, SLOT_BASE + float(HAIR_SLOT) - 0.5)[0]
 	if not face.is_empty():
 		full = parts[0]
-	var im := ImporterMesh.new()
-	var arr := []
-	arr.resize(Mesh.ARRAY_MAX)
-	arr[Mesh.ARRAY_VERTEX] = merged.pos
-	arr[Mesh.ARRAY_NORMAL] = merged.nrm
-	arr[Mesh.ARRAY_INDEX] = full
-	im.add_surface(Mesh.PRIMITIVE_TRIANGLES, arr)
-	im.generate_lods(60.0, 25.0, [])
-	var cands: Array = [full]
-	for i in im.get_surface_lod_count(0):
-		cands.append(im.get_surface_lod_indices(0, i))
+	# P2-706 round 2: the simplifier sees only the body's own vertices (_simplified), and when its steps jump past a
+	# level's ceiling (a man's 1,432 to 176: the far level lost its tee) the nearest larger step is simplified again
+	var cands: Array = _simplified(merged, full)
+	for l: Dictionary in lods:
+		var want := int(l.get("tris", 1000))
+		var under := 0
+		var above: PackedInt32Array = full
+		for c: PackedInt32Array in cands:
+			if c.size() / 3 <= want:
+				under = maxi(under, c.size() / 3)
+			elif c.size() < above.size():
+				above = c
+		if under * 2 < want and above.size() / 3 > want:
+			cands.append_array(_simplified(merged, above).slice(1))
 	var out := []
 	for l: Dictionary in lods:
 		var want := int(l.get("tris", 1000))
@@ -588,6 +593,54 @@ static func _lods(merged: Dictionary, lods: Array, cap := false) -> Array:
 			best = best.duplicate()
 			best.append_array(face)
 		out.append(best)
+	return out
+
+
+## (P2-706 round 2) The top of a dressed MakeHuman body's head in its rest (m): the highest skin vertex (slot 0), so
+## crowd_body.gdshaderinc paints the scalp under the hair from it; 0 when the body has no slots (no MakeHuman row).
+static func _head_top(merged: Dictionary) -> float:
+	var rest: PackedFloat32Array = merged.rest
+	var top := 0.0
+	for i in rest.size() / 4:
+		var w := rest[i * 4 + 3]
+		if w > SLOT_BASE - 0.5 and w < SLOT_BASE + 0.5:
+			top = maxf(top, rest[i * 4 + 1])
+	return snappedf(top, 0.001)
+
+
+## (P2-706) `idx` and the simplifier's steps of it (Godot's generate_lods, each about half the last), as index lists of
+## `merged`; the simplifier is given only the vertices `idx` uses, so other parts' vertices do not move its scale.
+static func _simplified(merged: Dictionary, idx: PackedInt32Array) -> Array:
+	var src: PackedVector3Array = merged.pos
+	var srn: PackedVector3Array = merged.nrm
+	var back := PackedInt32Array()
+	var to := {}
+	var cpos := PackedVector3Array()
+	var cnrm := PackedVector3Array()
+	var cidx := PackedInt32Array()
+	cidx.resize(idx.size())
+	for k in idx.size():
+		var v := idx[k]
+		if not to.has(v):
+			to[v] = back.size()
+			back.append(v)
+			cpos.append(src[v])
+			cnrm.append(srn[v])
+		cidx[k] = int(to[v])
+	var im := ImporterMesh.new()
+	var arr := []
+	arr.resize(Mesh.ARRAY_MAX)
+	arr[Mesh.ARRAY_VERTEX] = cpos
+	arr[Mesh.ARRAY_NORMAL] = cnrm
+	arr[Mesh.ARRAY_INDEX] = cidx
+	im.add_surface(Mesh.PRIMITIVE_TRIANGLES, arr)
+	im.generate_lods(60.0, 25.0, [])
+	var out: Array = [idx]
+	for i in im.get_surface_lod_count(0):
+		var c := im.get_surface_lod_indices(0, i)
+		for k in c.size():
+			c[k] = back[c[k]]
+		out.append(c)
 	return out
 
 

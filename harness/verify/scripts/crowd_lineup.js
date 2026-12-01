@@ -410,7 +410,9 @@ if (P.hairSheet || P.hairCols || P.hairGroup) {
   }
   if (P.hairGroup) {
     const gb = ['mh_male_o1m', 'mh_female_o1f', 'mh_male_old_o1m', 'mh_female_old_o1f', 'mh_teen_girl_o1f', 'mh_teen_boy_o1m', 'mh_female_middle_o1f', 'mh_male_heavy_o1m'];
-    for (const [name, dist, fov] of [['group_8m', 8, 40], ['group_1m5', 1.5, 60]]) {
+    // round 2: group_45m (fov 12) is the far level (no hair cards: the painted scalp), and group_8m_b the 8 m shot again
+    // with the camera turned 0.02 degrees (3 mm): the alpha scissor's shimmer check compares the pair
+    for (const [name, dist, fov] of [['group_8m', 8, 40], ['group_1m5', 1.5, 60], ['group_45m', 45, 12]]) {
       const extra = { bodies: gb, n: gb.length, clips: ['idle_a', 'walk_c', 'idle_b', 'walk_d'], cols: 4, spacing: 0.9 };
       await D.people('sheet', { at: [HAT[0] - 1.35, HAT[1], HAT[2] + 0.72], phase: 0.3, rest: true, heading: hd, seed: 11, ...extra });
       await cam(dist, 1.6, 1.3, 15, fov);
@@ -419,6 +421,11 @@ if (P.hairSheet || P.hairCols || P.hairGroup) {
       if (!s || s.error) { problems.push(`${name}: ${JSON.stringify(s)}`); continue; }
       await S.frames(6);
       await S.shot(`hair_${tag}_${name}`);
+      if (name === 'group_8m') {
+        await cam(dist, 1.6, 1.3, 15.02, fov);
+        await S.frames(6);
+        await S.shot(`hair_${tag}_${name}_b`);
+      }
       out.hair.push({ name, people: (s.people || []).map((p) => `${p.body} ${p.look} ${p.age}`) });
     }
   }

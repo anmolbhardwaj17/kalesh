@@ -32,11 +32,11 @@
     {"id": "dark_brown", "col": "#2b1d15", "share": {"young": 0.25, "adult": 0.25, "elder": 0.06}},
     {"id": "brown", "col": "#4a3122", "share": {"young": 0.1, "adult": 0.07, "elder": 0.02}},
     {"id": "grey", "col": "#7a756e", "share": {"young": 0.01, "adult": 0.1, "elder": 0.35}},
-    {"id": "white", "col": "#cbc6bc", "share": {"young": 0.0, "adult": 0.01, "elder": 0.3}},
-    {"id": "henna", "col": "#7c3018", "share": {"young": 0.02, "adult": 0.02, "elder": 0.15}}
+    {"id": "white", "col": "#b3aea4", "share": {"young": 0.0, "adult": 0.01, "elder": 0.3}},
+    {"id": "henna", "col": "#5c3b29", "dyed": true, "share": {"young": 0.02, "adult": 0.02, "elder": 0.15}}
   ],
   "hairThinElder": 0.2,
-  "_hairColours": "P2-706: the hair colour dial by age band (crowd_looks.gd hair_colour): black most, grey and white with age, henna red for some elders (a henna rinse over grey, mostly women in life; drawn evenly here, never by role, look or tone). Kids draw as young.",
+  "_hairColours": "P2-706: the hair colour dial by age band (crowd_looks.gd hair_colour): black most, grey and white with age, henna red for some elders (a henna rinse over grey, mostly women in life; drawn evenly here, never by role, look or tone). Kids draw as young. Round 2: henna is a dull orange brown to rust (a rinse over grey reads so in dated Delhi photos, never tomato red; round 2 measured it at 1.5 m in the afternoon sun at sRGB (171, 103, 63) from #6e4630, so it went down to #5c3b29, and white to #b3aea4 as #cbc6bc clipped to 255), and a `dyed` colour never reaches the brows: they keep the natural colour for the age (grey for an elder, black else; look texel 12 b).",
   "hairline": {
     "m": {
       "front": [

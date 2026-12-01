@@ -81,6 +81,11 @@ const vec3 CATCH_L = vec3(-0.25, 0.22, 0.94);
 // a layer a style (tools/characters/mh_hair.mjs: rgb the strand luma, 0.5 the mean; a the card's cut).
 const float SLOT_HAIR_W = 21.0;
 uniform sampler2DArray hair_tex : source_color, filter_linear_mipmap, repeat_enable;
+// P2-706 round 2: the top of a MakeHuman head in its rest (crowd_bake.gd _head_top; 0 on other bodies): the scalp under
+// the hair is painted in the hair colour from it down to a hairline set by the head's size, so a far head (no hair
+// cards) is not bald and no scalp shows between near cards. Look texel 12 b, a: the brows' natural colour (a linear
+// luma, a 1 when set): dyed hair (henna) never recolours the brows or the lashes.
+uniform float head_top = 0.0;
 
 varying float region;
 varying vec4 rest;
@@ -459,8 +464,8 @@ void fragment() {
 				rough = 0.1; skin_px = false;
 				spec = 0.5;
 			} else if (slot > 7.5 && slot < 8.5) {
-				// the lashes' root band, dark as the hair
-				c = hair * 0.22;
+				// the lashes' root band, dark as the hair (round 2: the natural colour, never a dye)
+				c = (look(12).a > 0.5 ? vec3(look(12).b) * vec3(1.06, 1.0, 0.92) : hair) * 0.22;
 				rough = 0.85; skin_px = false;
 				spec = 0.2; rim_k = 0.0;
 			} else if (slot > 8.5 && slot < 9.5) {
@@ -500,10 +505,17 @@ void fragment() {
 		} else if (is_region(0.0)) {
 			// head and neck: hair above a hairline that drops from the brow to the nape
 			float line = mix(l_top2.a, l_top.a, smoothstep(-0.03, 0.07, p.z));
+			if (head_top > 0.0) {
+				// round 2: the head's height is about 0.12 of the body's plus 2 cm (a kid's head is a larger share); the
+				// line sits a fifth of it under the top at the brow and over half of it at the nape
+				float hh = head_top * 0.12 + 0.02;
+				line = head_top - hh * mix(0.56, 0.2, smoothstep(-0.03, 0.07, p.z));
+			}
 			c = skin;
 			rough = skin_rough; skin_px = true;
 			if (p.y > line) {
-				c = hair;
+				// round 2: an elder's thinned hair (look texel 12 g) leaves some scalp showing through the paint too
+				c = head_top > 0.0 ? mix(hair, skin, smoothstep(0.05, 0.3, look(12).g) * 0.45) : hair;
 				rough = 0.7; skin_px = false;
 			}
 			// long hair: down the neck at the back
@@ -519,7 +531,9 @@ void fragment() {
 					float st = look(11).a;
 					// round 2: the hair strands thin out in the mask's mips (the mean of a 0.8 m texel is a third of a
 					// strand's), so the density is lifted; the slight style (r, 22,910 texels) a little more
-					float bk = st < 0.5 ? fm.r * 1.35 : (st < 1.5 ? fm.g : fm.b);
+					// round 2 (P2-706): the women's and kids' brows read faint at 1.5 m, so the slight style (worn by
+					// women only) and the shared one are lifted further
+					float bk = st < 0.5 ? fm.r * 2.0 : (st < 1.5 ? fm.g : fm.b * 1.35);
 					brow_k = smoothstep(0.02, 0.5, bk);
 					lash_k = smoothstep(0.02, 0.42, fm.a);
 				}
@@ -641,8 +655,10 @@ void fragment() {
 		NORMAL = skin_normal(NORMAL, VERTEX, UV, bend);
 		// P2-705: brow hairs in the hair's colour (round 2: the density lifted above carries them, the colour a shade
 		// under the scalp's), the lash line darker; both matte
-		vec3 hc = look(1).rgb;
-		c = mix(c, hc * 0.9, brow_k * 0.93);
+		// round 2 (P2-706): in the brows' own natural colour (look texel 12 b), so a henna rinse leaves them dark or
+		// grey, and a shade deeper so they read at 1.5 m
+		vec3 hc = look(12).a > 0.5 ? vec3(look(12).b) * vec3(1.06, 1.0, 0.92) : look(1).rgb;
+		c = mix(c, hc * 0.8, brow_k * 0.95);
 		c = mix(c, hc * 0.35, lash_k * 0.85);
 		rough = mix(rough, 0.75, max(brow_k, lash_k));
 	}

@@ -80,7 +80,8 @@ export function systemAssets() {
 
 /** The hair styles an outfit of `sex` wears (hair.json styles of that sex), as face parts of the job. */
 export function hairJob(hair, sex, mhcloOf) {
-  return (hair.styles || []).map((h, i) => ({ h, i })).filter(({ h }) => h.sex === sex)
+  // a style with `use` wears another style's fit (round 2: the kid boy's side parting), so it is not fitted again
+  return (hair.styles || []).map((h, i) => ({ h, i })).filter(({ h }) => h.sex === sex && !h.use)
     .map(({ h, i }) => ({ id: h.id, slot: 'hair', style: i, mhclo: mhcloOf(h), ...(h.tris ? { tris: h.tris } : {}) }));
 }
 
@@ -290,7 +291,7 @@ function main() {
   if (!fs.existsSync(path.join(tmp, 'out.json'))) { console.log(`mh_dress: Blender failed (exit ${r.status})\n${(r.stdout + r.stderr).slice(-3000)}`); process.exit(1); }
   const res = JSON.parse(fs.readFileSync(path.join(tmp, 'out.json'), 'utf8'));
   const out = res.rows;
-  for (const [oid, n] of Object.entries(res.cover || {})) console.log(`cover ${oid}: ${n} skin vertices under the cloth on 80 percent or more of the ${manifest.files.length} bodies removed (${res.coverSeconds} s for every cover pass)`);
+  for (const [oid, n] of Object.entries(res.cover || {})) console.log(`cover ${oid}: ${n} skin vertices under the cloth on 80 percent or more of the ${manifest.files.length} bodies removed, ${(res.kept || {})[oid] ?? 0} kept out of the delete groups as they show at an opening (${res.coverSeconds} s for every cover pass)`);
   fs.rmSync(tmp, { recursive: true, force: true });
   let fails = 0;
   let dressed = 0;

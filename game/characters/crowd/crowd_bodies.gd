@@ -186,6 +186,8 @@ func _add_body(built: Dictionary, bounds: AABB) -> void:
 	var rh := float(built.get("rest_height", 1.75))
 	mat.set_shader_parameter("head_band", Vector2(rh * 0.815, rh * 0.86))
 	mat.set_shader_parameter("paint_albedo", 1.0 if str(built.get("paint", "look")) == "albedo" else 0.0)
+	# P2-706 round 2: a MakeHuman head paints its scalp in the hair colour from its own top (crowd_bake.gd _head_top)
+	mat.set_shader_parameter("head_top", float(built.get("head_top", 0.0)))
 	var tl: Dictionary = built.get("tailor", {})
 	if not tl.is_empty():
 		var cloth: Array = tl.get("cloth", [0.0, 0.0])
@@ -300,11 +302,18 @@ func add(body: String, texels: PackedColorArray) -> int:
 		# P2-704: a skin age of -1 is the body's own (skin_age)
 		if k == 10 and t.g < 0.0:
 			t.g = float(bodies[body].get("skin_age", 0.0))
-		# P2-706: a kid body wears its sex's kid hair style
+		# P2-706: a kid body wears its sex's kid hair style; round 2: and a kid's own colour (a look drawn for an elder
+		# put grey or henna on a kid body; Looks.kid_hair keeps a young band colour, else black)
+		if k == 1 and str(body).contains("kid"):
+			var kc := Looks.kid_hair(Looks.data(), t)
+			t = Color(kc.r, kc.g, kc.b, t.a)
 		if k == 12 and str(body).contains("kid"):
 			var ks := Looks.kid_style(Looks.hair_data(), str(bodies[body].sex))
 			if ks >= 0:
 				t = Color(float(ks), 0.0, t.b, t.a)
+			var kc := Looks.kid_hair(Looks.data(), texels[1])
+			t.b = kc.get_luminance()
+			t.a = 1.0
 		_look_img.set_pixel(k, id, t)
 	_look_dirty = true
 	count += 1
