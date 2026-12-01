@@ -1859,6 +1859,18 @@
         "by": "orchestrator",
         "note": "Stop after P2-727 is verified and merged; saved goal prompt updated"
       }
+    },
+    {
+      "id": "RP-151",
+      "msg": "mmx3zr8ck",
+      "text": "bro i dont think u should use these tripo models for bittu, danny and meera, we should use these make human only, otherwise consistnency wont be there",
+      "at": "2026-12-01T01:01:48.276Z",
+      "status": "done",
+      "done": {
+        "at": "2026-12-01T01:01:48.276Z",
+        "by": "orchestrator",
+        "note": "Leads are MakeHuman only (owner 2026-12-01). P2-733 stops at getting main green; no further Tripo lead tuning. P2-721 to P2-723 carry the lead_anim check onto the MakeHuman leads and retire the Tripo models."
+      }
     }
   ]
 }

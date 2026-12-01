@@ -1517,3 +1517,5 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-01 05:37 [P2-728] start (attempt 1): foot_feel, foot_anim and lead_anim fail on main: find the merge that broke them and fix
 - 2026-12-01 06:02 [P2-733] added: P2-728 round 2: foot_feel stop jerk and Danny sprint wander, then the full checks (type bug)
 - 2026-12-01 06:02 [P2-733] start (attempt 1): P2-728 round 2: foot_feel stop jerk and Danny sprint wander, then the full checks
+- 2026-12-01 06:31 replan RP-151 from note mmx3zr8ck: applied: Leads are MakeHuman only (owner 2026-12-01). P2-733 stops at getting main green; no further Tripo lead tuning. P2-721 to P2-723 carry the lead_anim check onto the MakeHuman leads and retire the Tripo models.
+- 2026-12-01 06:31 mentor message mmx3zr8ck handled (triage direction): Agreed: MakeHuman only for Bittu, Meera and Danny. P2-721 to P2-723 rebuild them on MakeHuman bodies and retire the Tripo models; no more tuning time goes into the Tripo leads after P2-733 gets main green.
