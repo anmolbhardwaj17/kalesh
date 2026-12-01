@@ -42,8 +42,8 @@ export const CLASSES = {
   organic: {
     label: 'Organic and complex',
     examples: 'trees, shrubs, people in crowds, animals',
-    who: 'CC0 library or AI image-to-3D from an approved picture; agent code only when its spec and the judge pass it.',
-    makers: ['cc0_library', 'ai_3d', 'code_model'],
+    who: 'CC0 library or AI image-to-3D from an approved picture; agent code only when its spec and the judge pass it. The owner\'s MakeHuman bodies and packs for the crowd (decisions.md 2026-11-28, P2-700) are owner uploads, each with its licence.',
+    makers: ['cc0_library', 'ai_3d', 'code_model', 'owner_upload'],
   },
   landmark: {
     label: 'Landmarks',
@@ -79,6 +79,7 @@ export const BUDGETS = {
   player_vehicle: { tris: [40000, 8000, 3200, 800], texel: 512, ref: 'FIDELITY_BAR row 2: player vehicle 40,000 (any traffic vehicle can be taken)' },
   lead_character: { tris: [30000], texel: 512, ref: 'FIDELITY_BAR row 2: lead character 30,000' },
   crowd_member: { tris: [6000, 2000, 400], texel: 512, ref: 'FIDELITY_BAR row 2: crowd member 6,000' },
+  crowd_hair: { tris: [3600, 1200], texel: 512, ref: 'est: one hair style of a crowd member (game/data/people/hair.json tris; near whole, mid a lighter shell, far none)' },
   hero_landmark: { tris: [150000, 40000], texel: 512, ref: 'FIDELITY_BAR row 2: hero landmark 150,000; level 1 from 350 m' },
   tree: { tris: [6000, 2000, 12], texel: 512, ref: 'est: hero prop row, card past 150 m (FIDELITY_BAR row 5)' },
   shrub: { tris: [1500, 500, 12], texel: 512, ref: 'est: between medium and small prop, card far' },
@@ -110,6 +111,8 @@ const has = (re) => (e) => re.test(e.id);
 const RULES = [
   // the crowd's bodies and the street animals (P2-162): organic, not the leads' class (the source table: people in crowds, animals)
   [(e) => e.kind === 'character' && /^(crowd|animal)_/.test(e.id), { cls: 'organic', budget: 'crowd_member', mats: ['character_lead'], col: 'capsule', scale: [0.82, 1.02] }],
+  // the MakeHuman crowd's hair styles and colours (P2-706, P2-771): organic, worn by a crowd member, no collision of their own
+  [(e) => e.kind === 'crowd_hair', { cls: 'organic', budget: 'crowd_hair', mats: ['character_lead'], col: 'none', scale: [0.82, 1.02] }],
   [(e) => e.kind === 'character', { cls: 'hero_character', budget: 'lead_character', mats: ['character_lead'], col: 'capsule', scale: [1, 1] }],
   [(e) => e.kind === 'vehicle' && /^traffic_/.test(e.id), { cls: 'vehicle', budget: 'player_vehicle', mats: ['vehicle_body', 'vehicle_glass'], col: 'convex', scale: [1, 1] }],
   [(e) => e.kind === 'vehicle', { cls: 'vehicle', budget: 'parked_vehicle', mats: ['vehicle_body', 'vehicle_glass'], col: 'convex', scale: [1, 1] }],
@@ -205,6 +208,22 @@ export function classify(e) {
   return { class: r.cls, spec: makeSpec({ budget, mats: r.mats, col: r.col, scale: r.scale }), breakable: !!fam, breakPlan: fam ? breakPlan(fam) : null };
 }
 
+/** P2-771: the MakeHuman crowd (P2-700 on). The owner delivered the bodies (made with MPFB) and the asset packs; the
+ * garments and hair styles are pack items fitted by tools/characters/mh_dress.mjs, each with its own licence (CC0 or
+ * CC-BY, the CC-BY authors credited). A hair colour is a tint in looks.json (agent code): null, the code source. */
+export const MH_URL = 'http://www.makehumancommunity.org/';
+export const MH_BODY_LICENCE = 'CC0-1.0 MakeHuman base mesh, skins and face units; garments CC0 or CC-BY per item (game/data/people/wardrobe.json, from mh_licences.json; CC-BY authors in game/data/credits.json)';
+export const MH_HAIR_LICENCE = 'CC0 or CC-BY per style (game/data/people/hair.json licence and author, from mh_licences.json; CC-BY authors in game/data/credits.json)';
+export function mhSource(e, defFiles = []) {
+  if (e.kind === 'character' && /^crowd_mh_/.test(e.id)) {
+    return { source: 'owner_upload', licence: MH_BODY_LICENCE, sourceUrl: MH_URL, files: [...new Set([...defFiles, 'game/data/people/mh_bodies.json', 'game/data/people/wardrobe.json'])] };
+  }
+  if (e.kind === 'crowd_hair' && /^hair_/.test(e.id) && !/^hair_colour_/.test(e.id)) {
+    return { source: 'owner_upload', licence: MH_HAIR_LICENCE, sourceUrl: MH_URL, files: [...new Set([...defFiles, 'game/characters/crowd/skin/hair_array.png'])] };
+  }
+  return null;
+}
+
 /** The current source of a catalog entry: owner models from the manifest (vehicles by vehicle_set.json, the leads by
  * id), else the code that defines it, else none. */
 export function currentSource(e, cls, { vehicleSet = null, manifest = null } = {}) {
@@ -215,6 +234,8 @@ export function currentSource(e, cls, { vehicleSet = null, manifest = null } = {
     return files.length ? { source: 'owner_upload', licence: null, sourceUrl: null, files, models: ids.filter((id) => models[id]?.path) } : null;
   };
   if (e.status === 'missing') return { source: 'none', licence: null, sourceUrl: null, files: [] };
+  const mh = mhSource(e, defFiles);
+  if (mh) return mh;
   if (cls === 'hero_character') {
     const hit = owner([`model_${e.id.replace(/^char_/, 'lead_')}`]);
     if (hit) return hit;
@@ -364,6 +385,8 @@ export function kindProblems(k, { materialIds = null } = {}) {
     if (!k.licence) at('an AI 3D mesh needs the licence of the tool output');
     if (!k.sourceUrl) at('an AI 3D mesh needs the approved picture or the tool page as sourceUrl');
   }
+  // P2-771: an owner upload of an organic kind (the MakeHuman crowd) carries its licence: the packs mix CC0 and CC-BY
+  if (k.source === 'owner_upload' && k.class === 'organic' && !k.licence) at('an owner upload of an organic kind needs its licence (the packs mix CC0 and CC-BY)');
   if (['code_parametric', 'code_model', 'owner_upload', 'cc0_library', 'ai_3d'].includes(k.source) && !(k.files || []).length) at(`source ${k.source} needs its files`);
   if ((k.source === 'code_parametric' || k.source === 'code_model') && k.licence !== CODE_LICENCE) at(`code needs licence "${CODE_LICENCE}"`);
   const s = k.spec;
