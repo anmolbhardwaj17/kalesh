@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:36.478Z",
+  "updated": "2026-12-01T20:15:36.704Z",
   "phases": [
     {
       "id": "P0",
@@ -12704,7 +12704,7 @@
     },
     {
       "id": "P2-253",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Judge packet fixes: cameras in tree crowns, 60 m walk height, b02 edge site, light labels, drive frames through trunks",
       "desc": "From the look-judge's first run and P2-136's follow-ups: v06 camera inside a tree crown, v21 and v03 crowns blocking the frame; the 60 m walk shots are taken 10 to 15 m up instead of at eye level; b02 out shot 30 m inside the zone shows a generic street (edge site or unbuilt part); v26 labelled golden hour but blown out, v25 plain daylight; drive frames f22 and f27 look through a trunk (posesOf treeBlocked); make the drive a recorded vehicle drive; benchmark.mjs shoot must stop rewriting tracked benchmark_jobs.json.",
       "accept": [
