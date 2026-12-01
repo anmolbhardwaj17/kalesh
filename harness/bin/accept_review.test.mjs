@@ -65,9 +65,8 @@ describe('line switches', () => {
     expect(line('doc_one').unless).toBe(PLAN_TITLE_RE.source);
   });
 
-  it('owner rules: look types read the owner rulebooks, bugs become rules, bug flakecheck only after a failure', () => {
-    for (const ty of ['look', 'area', 'landmark', 'prop', 'vehicle']) expect(ids(ty, task('P', 'x')), ty).toContain('owner_eye');
-    expect(ids('system', task('P', 'x'))).not.toContain('owner_eye');
+  it('owner rules: no type appends the rulebook-read line (P2-480), bugs become rules, bug flakecheck only after a failure', () => {
+    for (const ty of ['look', 'area', 'landmark', 'prop', 'vehicle', 'system', 'fix']) expect(ids(ty, task('P', 'x')), ty).not.toContain('owner_eye');
     expect(ids('look', task('P', 'Fix', { kind: 'bug' }))).toContain('bug_rule');
     expect(line('bug_flake').text).toMatch(/failed once/);
     expect(line('bug_flake').text).toMatch(/long grey drive never/);

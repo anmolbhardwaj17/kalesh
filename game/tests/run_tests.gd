@@ -131,6 +131,7 @@ func _run_all() -> void:
 	var passed := 0
 	var failed := 0
 	var skipped := 0
+	var tripped: Array[Dictionary] = []
 	# GODOT_TEST_ONLY=<part of a suite path>[,<another>] runs only the matching suites (a quick loop on a few suites)
 	var only := Array(OS.get_environment("GODOT_TEST_ONLY").split(",", false))
 	for path in SUITES:
@@ -156,6 +157,9 @@ func _run_all() -> void:
 			for i in 2:
 				await process_frame
 			var label := "%s %s" % [path.get_file().get_basename(), name]
+			for w: Dictionary in t.warnings:
+				tripped.append({"name": w.name, "item": "%s: %s" % [label, w.item], "source": "godot"})
+				print("WARN tripwire ", w.name, ": ", label, ": ", w.item)
 			if t.failures.is_empty() and t.skipped != "":
 				skipped += 1
 				print("SKIP ", label, ": ", t.skipped)
@@ -171,5 +175,24 @@ func _run_all() -> void:
 	# (P2-741) skipped tests (WARN SKIP lines above) count neither way; the summary line below keeps its form (godot.mjs reads it)
 	if skipped > 0:
 		print("WARN godot tests skipped: %d (inputs this checkout lacks, see the SKIP lines)" % skipped)
+	# (P2-481) tripwire warnings (WARN tripwire lines above) pass; under npm test they go to the testguard log too
+	if not tripped.is_empty():
+		print("WARN godot tripwires: %d (warnings, not failures; see the WARN tripwire lines)" % tripped.size())
+		_log_tripwires(tripped)
 	print("godot tests: %d passed, %d failed" % [passed, failed])
 	quit(1 if failed > 0 or passed == 0 else 0)
+
+
+## (P2-481) Appends the warnings, one JSON line each, to the log testguard.mjs names in KALESH_TRIPWIRE_LOG.
+func _log_tripwires(tripped: Array[Dictionary]) -> void:
+	var file := OS.get_environment("KALESH_TRIPWIRE_LOG")
+	if file == "":
+		return
+	var f := FileAccess.open(file, FileAccess.READ_WRITE) if FileAccess.file_exists(file) else FileAccess.open(file, FileAccess.WRITE)
+	if f == null:
+		print("WARN tripwire log not written: ", file)
+		return
+	f.seek_end()
+	for e in tripped:
+		f.store_line(JSON.stringify(e))
+	f.close()

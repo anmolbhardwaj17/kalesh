@@ -65,26 +65,40 @@ describe('appending the template', () => {
     const t = task('P2-900', 'Night street light follow-up', { accept: ['One custom line'] });
     const r = appendTemplate(tpl, 'look', t, ctx);
     expect(r.accept[0]).toBe('One custom line');
-    expect(r.added).toHaveLength(MAX_TEMPLATE_LINES);
+    expect(r.added.length).toBeLessThanOrEqual(MAX_TEMPLATE_LINES);
     const text = r.accept.join('\n');
-    expect(text).toMatch(/target frame comparison/);
+    // P2-480: the rulebook-read, target frame and random walk lines are no longer appended
+    expect(text).not.toMatch(/OWNER_EYE|target frame comparison/);
     expect(text).toMatch(/Close range shots \(1 to 3 m\)/);
     expect(text).not.toMatch(/pending:/);
     expect(text).not.toMatch(/library score/);
     expect(text).not.toMatch(/Random walk shots/);
     expect(text).not.toMatch(/names the scenario, test, view or shot/);
-    expect(r.accept.find((a) => /target frame comparison/.test(a))).toContain('lookproof --set P2-900');
   });
 
   it('a line whose check task is done comes back as a plain line', () => {
     const t = task('P2-905', 'Night street light follow-up', { accept: ['One custom line'] });
-    const done = { rules, backlog: { tasks: [{ id: 'P2-135', status: 'done' }] } };
+    const done = { rules, backlog: { tasks: [{ id: 'P2-133', status: 'done' }] } };
     const ids = templateLines(tpl, 'look', t, done).map((l) => l.id);
-    expect(templateLines(tpl, 'look', t, ctx).map((l) => l.id)).not.toContain('look_walk');
+    expect(templateLines(tpl, 'look', t, ctx).map((l) => l.id)).not.toContain('look_complaint');
+    expect(ids).toContain('look_complaint');
     expect(ids.length).toBeLessThanOrEqual(MAX_TEMPLATE_LINES);
-    const all = linesFor(tpl, 'look', t).filter((l) => l.task === 'P2-135');
+    const all = linesFor(tpl, 'look', t).filter((l) => l.task === 'P2-133');
     expect(all.length).toBeGreaterThan(0);
     expect(renderLine(all[0], t, done)).not.toContain('pending');
+  });
+
+  it('fix (P2-480): exactly the 3 fix lines, no common line, no bug line, whatever the title or kind', () => {
+    const ids = (t) => templateLines(tpl, 'fix', t, ctx).map((l) => l.id);
+    expect(ids(task('P2-906', 'Owner fix: awning'))).toEqual(['fix_view', 'fix_read', 'fix_green']);
+    expect(ids(task('P2-907', 'Camera framing fix, perf and LOD of the Chowk', { kind: 'bug' }))).toEqual(['fix_view', 'fix_read', 'fix_green']);
+    expect(linesFor(tpl, 'fix', task('P2-907', 'Camera framing fix', { kind: 'bug' })).map((l) => l.id)).toEqual(['fix_view', 'fix_read', 'fix_green']);
+    // the bug lines still go to a look task of kind bug
+    expect(linesFor(tpl, 'look', task('P2-908', 'x', { kind: 'bug' })).map((l) => l.id)).toContain('bug_rule');
+    // the three dropped lines are gone from every type; the look and fix types ask for none of them in other words
+    // (area_look, a line of its own, still names the target frame comparison: not one of the three)
+    for (const ty of tpl.types) expect(linesFor(tpl, ty, task('P2-909', 'Camera perf grey drive timing plan phase', { kind: 'bug' })).map((l) => l.id).filter((id) => /^(owner_eye|look_target|look_walk)$/.test(id)), ty).toEqual([]);
+    for (const ty of ['look', 'fix']) for (const l of linesFor(tpl, ty, task('P2-909', 'Camera perf', { kind: 'bug' }))) expect(l.text, `${ty} ${l.id}`).not.toMatch(/are read against harness\/design\/OWNER_EYE|target frame comparison|Random walk/);
   });
 
   it('area adds the layout study and zone-fit lines, and landmark the same plus a position line', () => {
@@ -127,12 +141,12 @@ describe('appending the template', () => {
     const none = hardenable(tpl, tt, ctx);
     expect(none).toHaveLength(pend.length);
     expect(none.every((h) => h.to === null)).toBe(true);
-    const done = { rules, backlog: { tasks: [{ id: 'P2-135', status: 'done' }, { id: 'P2-137', status: 'todo' }] } };
+    const done = { rules, backlog: { tasks: [{ id: 'P2-133', status: 'done' }, { id: 'P2-137', status: 'todo' }] } };
     const h = hardenable(tpl, tt, done);
     const plain = h.filter((x) => x.to !== null);
     expect(plain).toHaveLength(1);
     expect(plain[0].to).toBe(baseText(plain[0].from));
-    expect(plain[0].to).toMatch(/Random walk/);
+    expect(plain[0].to).toMatch(/complaint view/);
     expect(h.filter((x) => x.to === null)).toHaveLength(pend.length - 1);
     const enforced = { rules: { rules: rules.rules.map((r) => (r.id === 'rm_builder_scores' ? { ...r, status: 'enforced', enforced_by: ['x'] } : r)) }, backlog: { tasks: [] } };
     expect(hardenable(tpl, tt, enforced).filter((x) => x.to !== null).map((x) => x.to).join('|')).toMatch(/library score/);
@@ -258,7 +272,10 @@ describe('task.mjs add, add-json, edit --type, apply_templates and accept_check 
     const t = backlog().tasks.at(-1);
     expect(t.type).toBe('look');
     expect(t.accept[0]).toBe('custom one');
-    expect(t.accept.join('\n')).toMatch(/target frame comparison/);
+    expect(t.accept.join('\n')).toMatch(/Close range shots/);
+    // P2-480: no rulebook-read, target frame or random walk line, in the task or in what add prints
+    expect(t.accept.join('\n')).not.toMatch(/OWNER_EYE|target frame|Random walk/);
+    expect(r.stdout).not.toMatch(/OWNER_EYE|target frame|Random walk/);
     expect(t.accept.length).toBeLessThanOrEqual(1 + MAX_TEMPLATE_LINES);
     expect(t.accept.join('\n')).not.toMatch(/pending:/);
     const n = backlog().tasks.length;
@@ -272,13 +289,35 @@ describe('task.mjs add, add-json, edit --type, apply_templates and accept_check 
     expect(run('task.mjs', 'add', '--phase', 'P2', '--title', 'x', '--type', 'bogus').status).toBe(2);
   });
 
+  it('add --type fix (P2-480) makes a task with exactly the 3 fix lines, even as a bug kind with camera and perf words', () => {
+    const r = run('task.mjs', 'add', '--phase', 'P2', '--title', 'Owner fix: camera clips the awning, perf drop at the Chowk', '--desc', 'owner walk note', '--type', 'fix', '--kind', 'bug');
+    expect(r.status, r.stderr).toBe(0);
+    const t = backlog().tasks.at(-1);
+    expect(t.type).toBe('fix');
+    expect(t.accept).toEqual(tpl.lines.fix.map((l) => l.text));
+    expect(t.accept).toHaveLength(3);
+    expect(t.accept.join('\n')).toMatch(/owner's view: the same camera shot before and after/);
+    expect(t.accept.join('\n')).toMatch(/read at about 1600 px/);
+    expect(t.accept.join('\n')).toMatch(/0 console errors/);
+    // an edit to type fix keeps the task's own lines and adds only what the fix lines lack
+    const e = run('task.mjs', 'edit', 'P2-002', '--type', 'fix');
+    expect(e.status, e.stderr).toBe(0);
+    expect(get('P2-002').accept).toEqual(tpl.lines.fix.map((l) => l.text));    // a wrong flag prints the add usage line and exits 2, adding nothing
+    const n = backlog().tasks.length;
+    const bad = run('task.mjs', 'add', '--phase', 'P2', '--title', 'x', '--type', 'fix', '--bogus', 'y');
+    expect(bad.status).toBe(2);
+    expect(bad.stderr).toMatch(/unknown flag --bogus/);
+    expect(bad.stderr).toMatch(/add --phase P2 --title .*\|fix\]/);
+    expect(backlog().tasks.length).toBe(n);
+  });
+
   it('add-json takes type in the JSON and refuses an untyped look item (nothing added)', () => {
     const f = path.join(root, 'in.json');
     fs.writeFileSync(f, JSON.stringify([{ phase: 'P2', title: 'Night street light follow-up', type: 'look', accept: ['a'] }, { phase: 'P2', title: 'task.mjs b' }]));
     const r = run('task.mjs', 'add-json', f);
     expect(r.status, r.stderr).toBe(0);
     const ts = backlog().tasks.slice(-2);
-    expect(ts[0].type).toBe('look'); expect(ts[0].accept.length).toBe(1 + MAX_TEMPLATE_LINES);
+    expect(ts[0].type).toBe('look'); expect(ts[0].accept.length).toBe(1 + templateLines(tpl, 'look', ts[0], { rules, backlog: backlog() }).length);
     expect(ts[1].type).toBe('tooling');
     const n = backlog().tasks.length;
     fs.writeFileSync(f, JSON.stringify([{ phase: 'P2', title: 'task.mjs c' }, { phase: 'P2', title: 'Area pass: Rohini' }]));
@@ -340,16 +379,16 @@ describe('task.mjs add, add-json, edit --type, apply_templates and accept_check 
     expect(get('P2-001').type).toBeUndefined();
     expect(get('P2-001').accept).toEqual(['looks right']);
     run('apply_templates.mjs', '--quiet');
-    const walk = (id) => get(id).accept.find((a) => /Random walk/.test(a));
+    const walk = (id) => get(id).accept.find((a) => /complaint view/.test(a));
     run('task.mjs', 'edit', 'P2-002', '--type', 'look');
     // an old task that still carries pending lines (written before the cap)
     const b = backlog();
     const t2 = b.tasks.find((x) => x.id === 'P2-002');
-    t2.accept.push(...linesFor(tpl, 'look', t2).filter((l) => /Random walk|library score/.test(l.text)).map((l) => renderLine(l, t2, { rules, backlog: { tasks: [] } })));
+    t2.accept.push(...linesFor(tpl, 'look', t2).filter((l) => /complaint view|library score/.test(l.text)).map((l) => renderLine(l, t2, { rules, backlog: { tasks: [] } })));
     fs.writeFileSync(file('state', 'backlog.json'), JSON.stringify(b));
-    expect(walk('P2-002')).toContain('(pending: P2-135)');
+    expect(walk('P2-002')).toContain('(pending: P2-133)');
     const b2 = backlog();
-    b2.tasks.push(task('P2-135', 'Walk shots', { status: 'done' }));
+    b2.tasks.push(task('P2-133', 'Complaint views', { status: 'done' }));
     fs.writeFileSync(file('state', 'backlog.json'), JSON.stringify(b2));
     const chk = run('accept_check.mjs');
     expect(chk.stdout).toMatch(/ready to harden/);
