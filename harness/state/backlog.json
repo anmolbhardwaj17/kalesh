@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:16:13.075Z",
+  "updated": "2026-12-01T20:16:13.313Z",
   "phases": [
     {
       "id": "P0",
@@ -27629,7 +27629,7 @@
     },
     {
       "id": "P2-724",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Lead faces: blinks, gaze and expressions on the three leads",
       "desc": "Plan P2-697 step 25 of 25 (decisions.md 2026-11-28 'Crowd and leads on the owner's MakeHuman bodies'). Owner 2026-11-28: face rigs for the lead characters too, driven only near the view. The leads (steps 22 to 24) carry the 52 face units as blend shapes. game/characters/lead_face.gd drives idle blinks every 2 to 6 s, eye gaze toward a target, and named expressions (neutral, smile, frown, angry, surprised, talk flap) mixed from the face units; it writes blend shapes only when the lead is on screen and within 6 m of the view, else it holds them. Debug hook debug.lead_face(id, expression) under window.__game.debug, documented in docs/GAME_HOOKS.md. P3-010 later drives the mouth from voice and dialogue on top of this (its ingest of a face onto a model is no longer needed). Scenario: lead_sheet head close shots. Pillar: Three lives, one city.",
       "accept": [
