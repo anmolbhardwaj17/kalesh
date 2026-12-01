@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:13.311Z",
+  "updated": "2026-12-01T20:15:13.534Z",
   "phases": [
     {
       "id": "P0",
@@ -28224,10 +28224,10 @@
       "started": "2026-12-01T14:13:10.171Z",
       "partial": {
         "at": "2026-12-01T16:02:50.768Z",
-        "reason": "With --surfaces=sets on, city_buildings_busiest at busiest_40m reads 2.21 and 2.49 ms against the 2.0 ms budget (loaded windows, not judged); brick_old_exposed too saturated and clean beside the off view",
-        "followup": "P2-760",
-        "lane": "map",
-        "forced": true
+        "reason": "Kept for the golden street finish (RP-159); closes when P2-770 lands, leftovers go to the punch list P2-308. Was: With --surfaces=sets on, city_buildings_busiest at busiest_40m reads 2.21 and 2.49 ms against the 2.0 ms budget (loaded windows, not judged); brick_old_exposed too saturated and clean beside the off view",
+        "followup": "P2-770",
+        "lane": "main",
+        "legacy": true
       },
       "summary": "Wall kinds with a set read albedo, normal and ORM in SURF_SETS shader variants behind --surfaces=sets (off by default, off changes nothing). 3 m relief, no repeat at 15 and 60 m, textures +16 MB, video +14 to +30 MB. Lean check: test_surface_sets 5 of 5; surface_sets and surface_sets_off ok, 0 console errors; A/B shots read. Merged in PR #467.",
       "done": "2026-12-01T16:02:50.768Z",
