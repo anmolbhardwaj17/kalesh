@@ -1,0 +1,31 @@
+{
+  "kind": "trim_test_bay",
+  "class": "hard_surface",
+  "original": "trim_test_bay.glb",
+  "state": "candidate",
+  "stateReason": "passed the intake; an asset is approved only after a critic or the judge scores it in place",
+  "source": "code_model",
+  "licence": "own code (project)",
+  "sourceUrl": null,
+  "files": [
+    "game/assets/library/trim_test_bay/trim_test_bay.glb"
+  ],
+  "sha256": "ba57cf488bd2bf7179dda7c7e8840e6f15688a7a43a9464f4b6da06829125a41",
+  "measured": {
+    "tris": [
+      264,
+      198,
+      46
+    ],
+    "texelDensity": "procedural",
+    "materials": [
+      "kit_limewash",
+      "trim_old_city",
+      "wood_plank"
+    ],
+    "collision": "box",
+    "scale": 1
+  },
+  "date": "2026-12-01T19:31:46.067Z",
+  "report": "harness/reports/intake/trim_test_bay.json"
+}

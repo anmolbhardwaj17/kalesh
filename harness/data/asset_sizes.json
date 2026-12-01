@@ -69,6 +69,9 @@
     { "match": "^lm_cp_circle$", "height": [8, 30], "footprint": [100, 700] },
     { "match": "^lm_(hyderabad|baroda|patiala|jaipur|bikaner)_house$", "height": [10, 30], "footprint": [30, 140], "note": "P2-121 princely houses: two tall storeys, 12 to 15 m to the parapet, the dome over it; plans 45 m (Baroda) to 130 m (Hyderabad) across" },
     { "match": "^char_", "height": [1.45, 2], "footprint": [0.3, 2], "note": "leads in T or A pose" },
+    {"match": "^trim_test_bay$", "height": [3.5, 5.5], "footprint": [2.5, 3.5], "note": "P2-746 (row added in P2-771): a 3 m bay of old city wall from plinth to parapet coping, 4.42 m high and 3.04 m wide at its intake; only in the props test street"},
+    {"match": "^crowd_mh_(kid|teen)", "height": [1.0, 1.75], "footprint": [0.25, 1.8], "note": "P2-771: the MakeHuman kid (1.25 m) and teen (1.38 to 1.49 m) bodies at their rest heights (game/data/people/mh_bodies.json); the crowd rows scale them (P2-702)"},
+    {"match": "^hair_", "height": [0.05, 0.9], "footprint": [0.15, 0.6], "note": "P2-771: one MakeHuman crowd hair style fitted to a head, a crop to a long braid down the back (game/data/people/hair.json); hair_colour_ kinds are tints with no model of their own"},
     {"match": "^crowd_", "height": [1.45, 1.9], "footprint": [0.3, 2.0], "note": "P2-162: a crowd body in its rest pose (arms out); people are drawn 1.5 to 1.85 m tall (WORLD_LOGIC.md scale)"},
     {"match": "^animal_pigeon$", "height": [0.12, 0.25], "footprint": [0.2, 0.4], "note": "P2-162: a rock pigeon, about 32 cm beak to tail, standing"},
     {"match": "^animal_street_dog$", "height": [0.15, 0.75], "footprint": [0.5, 1.2], "note": "P2-162: an Indian street dog, lying (the stand-in) or standing"}
