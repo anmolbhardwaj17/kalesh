@@ -6,7 +6,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { dressedFiles, sourceFiles } from './crowd_build.mjs';
-import { checkWardrobe, outfitRows, parseArgs, upsertRows } from './mh_dress.mjs';
+import { checkHair, checkWardrobe, hairJob, HAIR_TRIS, outfitRows, parseArgs, upsertRows } from './mh_dress.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const read = (rel) => JSON.parse(fs.readFileSync(path.join(ROOT, rel), 'utf8'));
@@ -119,5 +119,23 @@ describe('outfit rows', () => {
     const all = upsertRows(bodies, rows).bodies;
     expect(sourceFiles(all).sort()).toEqual(['female.fbx', 'male.fbx']);
     expect(dressedFiles(all).sort()).toEqual(['female__o1f.fbx', 'female__o1m.fbx', 'male__o1m.fbx']);
+  });
+});
+
+// P2-706 round 2: hair.json passes its licence and credit check, no style is over HAIR_TRIS, and a kid row with `use`
+// wears another style's fit (it is not fitted again)
+describe('hair styles', () => {
+  const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+  const read = (f) => JSON.parse(fs.readFileSync(path.join(root, f), 'utf8'));
+  it('hair.json passes against the pack licences and the credits', () => {
+    const hair = read('game/data/people/hair.json');
+    expect(checkHair(hair, read('game/data/people/mh_licences.json'), read('game/data/credits.json'))).toEqual([]);
+    expect(hair.styles.length).toBeGreaterThanOrEqual(8);
+    for (const h of hair.styles) expect(h.tris || 0).toBeLessThanOrEqual(HAIR_TRIS);
+  });
+  it('a style with `use` is not fitted again', () => {
+    const hair = { styles: [{ id: 'a', sex: 'm' }, { id: 'k', sex: 'm', kid: true, use: 'a' }, { id: 'f', sex: 'f' }] };
+    const job = hairJob(hair, 'm', (h) => `${h.id}.mhclo`);
+    expect(job.map((j) => [j.id, j.style])).toEqual([['a', 0]]);
   });
 });

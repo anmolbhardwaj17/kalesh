@@ -1,0 +1,19 @@
+{
+  "views": {
+    "face_board_m": {
+      "file": "face_board_m.png",
+      "at": "2026-12-01T17:20:29.368Z",
+      "query": "debug=1&verify=1&light=afternoon",
+      "error": null
+    },
+    "face_board_f": {
+      "file": "face_board_f.png",
+      "at": "2026-12-01T17:20:43.893Z",
+      "query": "debug=1&verify=1&light=afternoon",
+      "error": null
+    }
+  },
+  "commit": "83ab3dc98",
+  "gl": "Godot 4.7.2.stable Apple M2 Pro (Apple8) (metal, forward_plus)",
+  "at": "2026-12-01T17:20:44.580Z"
+}

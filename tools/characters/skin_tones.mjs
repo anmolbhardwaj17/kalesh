@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // The skin tone sheet (P2-704): the eight tones of the dial beside their dated Delhi photos.
-// usage: node tools/characters/skin_tones.mjs [--shots dir] [--dusk dir] [--report file] [--calibrate] [--help]
+// usage: node tools/characters/skin_tones.mjs [--shots dir] [--dusk dir] [--report file] [--tag street] [--calibrate] [--help]
 //   reads harness/design/reference/skin/tones.json (the swatches: the median cheek of each photo), the skin_tones
 //   scenario's shots skin_tone_<i>.png (--shots, default harness/reports/shots) and the cheek screen points it logged
 //   (--report, default harness/reports/latest.json); prints each tone's day cheek luma and hue (R over G) against its
@@ -24,7 +24,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const TONES = 'harness/design/reference/skin/tones.json';
 const LOOKS = 'game/data/people/looks.json';
 const OUT = 'harness/reports/characters/skin_tones.jpg';
-export const USAGE = 'usage: node tools/characters/skin_tones.mjs [--shots dir] [--dusk dir] [--report file] [--calibrate] [--help]';
+export const USAGE = 'usage: node tools/characters/skin_tones.mjs [--shots dir] [--dusk dir] [--report file] [--tag street] [--calibrate] [--help]';
 export const TOLERANCE = 0.1;
 
 export const toLin = (c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
@@ -106,14 +106,17 @@ async function main() {
   const shots = path.resolve(ROOT, opt('--shots', 'harness/reports/shots'));
   const dusk = opt('--dusk', null);
   const tones = JSON.parse(fs.readFileSync(path.join(ROOT, TONES), 'utf8'));
-  const cheeks = cheeksOf(path.resolve(ROOT, opt('--report', 'harness/reports/latest.json')));
+  // P2-706: --tag street reads the skin_tones_street run (its SKIN STREET TONES line, shots skin_street_tone_<i>)
+  const tag = opt('--tag', '');
+  const cheeks = tag ? cheeksOf(path.resolve(ROOT, opt('--report', 'harness/reports/latest.json')), `SKIN ${tag.toUpperCase()} TONES `) : cheeksOf(path.resolve(ROOT, opt('--report', 'harness/reports/latest.json')));
+  if (!cheeks) throw new Error(`no SKIN ${tag.toUpperCase()} TONES line in the report (run verify --only skin_tones_${tag})`);
   const looks = JSON.parse(fs.readFileSync(path.join(ROOT, LOOKS), 'utf8'));
   const rows = [];
   let worst = 0;
   let worstFace = 0;
   for (const c of cheeks) {
     const t = tones.tones[c.i];
-    const img = sharp(path.join(shots, `skin_tone_${c.i}.png`));
+    const img = sharp(path.join(shots, `skin_${tag ? `${tag}_` : ''}tone_${c.i}.png`));
     const { data, info } = await img.raw().toBuffer({ resolveWithObject: true });
     // each face's lit cheek (the photo's cheek is a lit one)
     const got = c.cheeks.map((pts) => litCheek(data, info.width, info.height, info.channels, pts));
@@ -176,7 +179,7 @@ async function main() {
       if (!fs.existsSync(f)) return sharp({ create: { width: 2 * W, height: W, channels: 3, background: '#222' } }).png().toBuffer();
       return sharp(f).extract({ left: 300, top: 120, width: 1000, height: 500 }).resize(2 * W, W).toBuffer();
     };
-    const row = [crop, sw, await faces(shots, 'skin')];
+    const row = [crop, sw, await faces(shots, tag ? `skin_${tag}` : 'skin')];
     if (dusk) row.push(await faces(path.resolve(ROOT, dusk), 'skin_dusk'));
     tiles.push(row);
   }
@@ -190,8 +193,9 @@ async function main() {
     }
   });
   fs.mkdirSync(path.dirname(path.join(ROOT, OUT)), { recursive: true });
-  await sharp({ create: { width: cols * W, height: rows.length * W, channels: 3, background: '#111' } }).composite(comp).jpeg({ quality: 86 }).toFile(path.join(ROOT, OUT));
-  console.log(`SKIN sheet ${OUT}`);
+  const out = tag ? OUT.replace('.jpg', `_${tag}.jpg`) : OUT;
+  await sharp({ create: { width: cols * W, height: rows.length * W, channels: 3, background: '#111' } }).composite(comp).jpeg({ quality: 86 }).toFile(path.join(ROOT, out));
+  console.log(`SKIN sheet ${out}`);
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

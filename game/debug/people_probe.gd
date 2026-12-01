@@ -160,7 +160,7 @@ func _make_sheet(o: Dictionary) -> Dictionary:
 	if bool(o.get("keep", false)) and o.has("layers") and _sheet != null and is_instance_valid(_sheet):
 		var kept := _sheet as CrowdBodies
 		for b: String in kept.body_ids:
-			(kept.bodies[b].material as ShaderMaterial).set_shader_parameter("skin_layers", float(o.layers))
+			kept.set_param(b, "skin_layers", float(o.layers))
 		return {"layers": float(o.layers), "kept": true}
 	if _sheet != null and is_instance_valid(_sheet):
 		SimClock.sim_tick.disconnect(_tick_sheet)
@@ -243,6 +243,12 @@ func _make_sheet(o: Dictionary) -> Dictionary:
 		var eyes: Array = o.get("eyes", [])
 		if not eyes.is_empty():
 			p.texels = Looks.with_eyes(data, p.texels, int(eyes[i % eyes.size()]))
+		# (P2-706) `hair` [style, ...] (hair.json index, -1 keeps the drawn one) and `hairCol` [index, ...] (looks.json
+		# hairColours, -1 keeps it): person i's hair set by hand
+		var hst: Array = o.get("hair", [])
+		var hco: Array = o.get("hairCol", [])
+		if not hst.is_empty() or not hco.is_empty():
+			p.texels = Looks.with_hair(data, p.texels, int(hst[i % hst.size()]) if not hst.is_empty() else -1, int(hco[i % hco.size()]) if not hco.is_empty() else -1)
 		var id: int = bodies.add(body, p.texels)
 		var clip := str(clips[i % clips.size()])
 		var k: Dictionary = bodies.clip(body, clip)

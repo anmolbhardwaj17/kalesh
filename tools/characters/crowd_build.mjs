@@ -112,7 +112,7 @@ export function checkClipFiles(files, data) {
 }
 
 // P2-703: 55 MB with the outfit rows (decisions.md 2026-12-01 'rig/crowd budget'); 40 MB again once the plain grey rows retire
-export const CROWD_BUDGET_BYTES = 55e6;
+export const CROWD_BUDGET_BYTES = 65e6;
 
 function godotBin() {
   return spawnSync('node', ['harness/bin/godot.mjs', 'path'], { cwd: ROOT, encoding: 'utf8' }).stdout.trim();

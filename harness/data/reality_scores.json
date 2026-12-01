@@ -5156,33 +5156,49 @@
     },
     {
       "id": "crowd_man_a",
-      "task": "P2-738",
+      "task": "P2-706",
       "date": "2026-12-01",
-      "scorer": "builder",
-      "verified": false,
-      "by": "builder",
-      "commit": "a73bb7c9b",
+      "scorer": "critic",
+      "verified": true,
+      "by": "verifier P2-706 1b9c807",
+      "commit": "1b9c807",
+      "source": {
+        "report": "harness/data/critic/P2-706/2026-12-01.json",
+        "role": "verifier",
+        "task": "P2-706",
+        "commit": "1b9c807"
+      },
       "sheet": "harness/reports/reality/crowd_man_a.jpg",
       "refs": [
         "harness/design/reference/reality/crowd_man_a/06.jpg",
         "harness/design/reference/reality/crowd_man_a/08.jpg"
       ],
       "scores": {
-        "shape": 6.5,
+        "shape": 7.5,
         "size": 7.5,
-        "material": 7,
-        "wear": 7,
+        "material": 6.5,
+        "wear": 6.5,
         "detail": 7,
-        "mounting": 7,
-        "light": 7,
+        "mounting": 7.5,
+        "light": 6.5,
         "game": 7
+      },
+      "why": {
+        "shape": "head has a cut, eyes and brows, faces still near clones across male, teen_boy and male_old",
+        "size": "right on 1.27 to 1.75 m bodies",
+        "material": "skin tone in skin_tones_street.jpg rows 3 to 7 sits darker and greyer than the swatch (criterion 10 open",
+        "wear": "no age marks except male_old, clean hair",
+        "detail": "eyes, brows, hair cut read at 1.5 m",
+        "mounting": "hair and eyes sit clean",
+        "light": "flat hair, no wet eye catchlight",
+        "game": "reads as a person"
       },
       "average": 7,
       "meets": false,
       "pass": false,
-      "notes": "P2-738: own cheek within 4.3 percent of every swatch, dusk faces lit (lowest cheek 0.279), no fur on the forearms; still bald and eyeless",
+      "notes": "hair and eyes help; tone fit and wear left",
       "status": "redo",
-      "round": 4,
+      "round": 5,
       "history": [
         {
           "date": "2026-11-20",
@@ -5234,38 +5250,71 @@
             "light": 6.5,
             "game": 7
           }
+        },
+        {
+          "date": "2026-12-01",
+          "scorer": "builder",
+          "by": "builder",
+          "average": 7,
+          "pass": false,
+          "scores": {
+            "shape": 6.5,
+            "size": 7.5,
+            "material": 7,
+            "wear": 7,
+            "detail": 7,
+            "mounting": 7,
+            "light": 7,
+            "game": 7
+          }
         }
       ]
     },
     {
       "id": "crowd_woman_a",
-      "task": "P2-738",
+      "task": "P2-706",
       "date": "2026-12-01",
-      "scorer": "builder",
-      "verified": false,
-      "by": "builder",
-      "commit": "a73bb7c9b",
+      "scorer": "critic",
+      "verified": true,
+      "by": "verifier P2-706 1b9c807",
+      "commit": "1b9c807",
+      "source": {
+        "report": "harness/data/critic/P2-706/2026-12-01.json",
+        "role": "verifier",
+        "task": "P2-706",
+        "commit": "1b9c807"
+      },
       "sheet": "harness/reports/reality/crowd_woman_a.jpg",
       "refs": [
         "harness/design/reference/reality/crowd_woman_a/01.jpg",
         "harness/design/reference/reality/crowd_woman_a/05.jpg"
       ],
       "scores": {
-        "shape": 6.5,
+        "shape": 7.5,
         "size": 7.5,
         "material": 7,
-        "wear": 7,
-        "detail": 6.5,
+        "wear": 6.5,
+        "detail": 7,
         "mounting": 7,
-        "light": 7,
+        "light": 6.5,
         "game": 7
       },
-      "average": 6.94,
+      "why": {
+        "shape": "braid, bun and long styles give her a readable head; faces still close",
+        "size": "ok",
+        "material": "skin tone closer to swatch on the female",
+        "wear": "no wear",
+        "detail": "eyes, brows and plait read at 1.5 m (brows lifted",
+        "mounting": "long hair hem torn on one style",
+        "light": "flat hair",
+        "game": "reads as a woman"
+      },
+      "average": 7,
       "meets": false,
       "pass": false,
-      "notes": "P2-738: own cheek within 1.5 percent of every swatch, dusk faces lit, arms smooth; still bald and eyeless",
+      "notes": "the long open hem keeps mounting at 7",
       "status": "redo",
-      "round": 4,
+      "round": 5,
       "history": [
         {
           "date": "2026-11-20",
@@ -5313,6 +5362,23 @@
             "material": 7,
             "wear": 6.5,
             "detail": 7,
+            "mounting": 7,
+            "light": 7,
+            "game": 7
+          }
+        },
+        {
+          "date": "2026-12-01",
+          "scorer": "builder",
+          "by": "builder",
+          "average": 6.94,
+          "pass": false,
+          "scores": {
+            "shape": 6.5,
+            "size": 7.5,
+            "material": 7,
+            "wear": 7,
+            "detail": 6.5,
             "mounting": 7,
             "light": 7,
             "game": 7
