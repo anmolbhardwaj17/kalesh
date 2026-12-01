@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T22:01:09.336Z",
+  "updated": "2026-12-01T22:09:59.670Z",
   "phases": [
     {
       "id": "P0",
@@ -5924,7 +5924,7 @@
       "agent": "builder",
       "priority": 2,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [
         "Owner 2026-11-15: the same board (Dilli Hindustani Patrika) appears three times on one corner. Sign picks must not repeat within one facade or corner, and rarely within a street.",
@@ -5935,7 +5935,10 @@
       "model": "sonnet",
       "type": "prop",
       "order": 70,
-      "started": "2026-12-01T21:47:12.113Z"
+      "started": "2026-12-01T21:47:12.113Z",
+      "done": "2026-12-01T22:09:59.650Z",
+      "summary": "The owner's 26 photo boards are in the six kit sign atlases, on fronts of matching trade, the right way round (tools/kits/owner_boards.mjs); 8 owner-capable boards within 30 m of fp_n, 0 mismatched; the jeweller glow box lit at 22:00. Lean check: vitest tools/kits 16 of 16, Godot area kits and shop hours 19 of 19 (builder), city_shop_boards ok with 0 console errors, close fronts read. Not met on the finish frames: the fronts sit at 18 to 30 m at the frame edge (punch 74, P2-756), the market kit's Janpath names (punch 73, P2-756), dim tin boards at night (punch 75, P2-565); fit stays pending for the art reviewer.",
+      "commit": "4b4e9922d"
     },
     {
       "id": "P2-072",
