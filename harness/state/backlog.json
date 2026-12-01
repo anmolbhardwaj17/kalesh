@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:58.957Z",
+  "updated": "2026-12-01T20:15:59.167Z",
   "phases": [
     {
       "id": "P0",
@@ -22436,7 +22436,7 @@
     },
     {
       "id": "P2-536",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Repo growth: keep look_proof task shots and map renders out of git going forward",
       "desc": "P2-512 measured the growth (node harness/bin/repogrowth.mjs on branch task/P2-512-binaries-out): 112.5 MB a day; generated tile sets were only 1.1 MB of it. The real growth: look_proof task shot sets (31.7 MB a day, 126 MB on 11-26) and map render PNGs (45.8 MB a day until 11-17), then art. Keep approved reference shots (harness/look_proof/approved) in git; send per-task look_proof sets and map renders to a gitignored folder (the dashboard and verifiers read them from disk), with no history rewrite. The pinned store on the P2-512 branch is there if a regenerate path is needed.",
       "accept": [
