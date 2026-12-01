@@ -1046,3 +1046,6 @@ Why: the packs' cards end in alpha fades that a scissor cut turned into shards, 
 ## 2026-12-02 P2-746: old city trim sheet
 - Decision: the trim sheet reaches the game as lib_surface variant LIB_TRIM with its normal built from screen derivatives (meshes need no tangents); the sheet's colour sits under the library wear passes (trim_mix 0.9); stone and shutter rows take their set's mean tone plus the grain of a jointless set, because the scanned ashlar's own joints fought the modelled joints.
 - Why: one bake reused by every facade piece, wear still added per piece.
+## 2026-12-02 Fable game dev practice audit (owner)
+- Decision: one Fable run (budget 63 to 64) audits how Kalesh is built against standard game dev practice (vertical slice, scope control, milestones, art pipeline, definition of done, task flow) and writes a refined plan to a finished golden street walk and drive teaser. Report only; Opus builders apply it after the owner reads it.
+- Why: owner 2026-12-02: "we keep on creating more taks everytime, this way nothing will be finished" and "i wan tot run fable agent to do proper analsusis of what we did, what we are doing wrong and right as per best game dev practices". Since 25 Nov 413 tasks were added and 217 finished. Teaser first: golden street walk and drive (owner pick).
