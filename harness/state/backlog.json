@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T11:22:44.173Z",
+  "updated": "2026-12-01T11:35:03.639Z",
   "phases": [
     {
       "id": "P0",
@@ -28040,6 +28040,31 @@
       "notes": [],
       "created": "2026-12-01T11:13:40.801Z",
       "type": "bug"
+    },
+    {
+      "id": "P2-740",
+      "phase": "P2",
+      "title": "Content production audit: why one street has not finished, the Watch Dogs 2 gap, and a way to build the city that scales",
+      "desc": "Owner 2026-12-01: \"it's been so many days and we are not able to finish one street ... there can be something we can do\". Facts at the start: 114 objects scored, median 6.81, 4 pass the 8.0 bar, 63 under 7; 0 of 82 zones final; the golden street gate P2-165 open since 2026-11-15; look tasks plateau at 6.5 to 6.9 after two rounds (Red Fort 6.57, skin 6.81). Builds on, never repeats: harness/design/audits/2026-11-27_SCALING_REVIEW.md (engine and perf scale) and harness/reports/process/process_review_2026-11-27.md (process speed). This audit is about CONTENT: how the city's look is made. Compare our frames with the owner's Watch Dogs 2 and GTA V frames in harness/design/reference/games (local, gitignored) element by element (walls, shop fronts, signs, ground, kerbs, wires, props, wear, decals, light, people); say for each gap what closes it (authored mesh, texture set, trim sheet, decal, light) and whether code and procedural shaders can reach it. Survey real sources with licences and prices (paid kits, scanned CC0 libraries, AI texture and model tools, commissioning) that fit Godot and a commercial game. Propose a production method: a reusable asset library of modular Delhi pieces, a decal set, placement by data, how a street is assembled, and what changes in the verify and critic process. Prove it with numbers: time and cost per block now versus the proposal, and a one-block pilot plan with acceptance. Report only: no game code changes.",
+      "accept": [
+        "harness/design/audits/2026-12-01_CONTENT_AUDIT.md written: element by element gap table with our shot and the reference frame named per row, each gap's fix type, and whether code can reach it",
+        "Source survey with licence, price and Godot fit per source",
+        "A production method with the asset library list (pieces, counts), decals, placement by data, and the process changes",
+        "Numbers: measured time per block now (from the backlog and journal), estimated time per block with the method, and what the whole map costs each way",
+        "A one-block pilot plan written as tasks ready for task.mjs add-json, plus a short plain summary for the owner (under 15 lines, no em dashes)",
+        "No owner rule or signed decision is lost or changed: every rule removed, merged or moved is listed with where it lives now, and a change to a signed design quotes the owner words it follows",
+        "Each rule the task writes lives in one place: the doc, harness/data/rules.json and the brief digest agree, and a grep for the old wording finds no stale copy (the grep and its count are in the report)"
+      ],
+      "deps": [],
+      "agent": "planner",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-01T11:35:03.638Z",
+      "model": "fable",
+      "type": "planner"
     }
   ]
 }
