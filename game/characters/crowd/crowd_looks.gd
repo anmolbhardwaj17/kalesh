@@ -110,10 +110,11 @@ static func _col(v: Variant, r: float, fallback: String) -> Color:
 
 ## One person of `look`: {look, age, key (what makes two people look alike: look, top and bottom colour), height,
 ## build, texels: PackedColorArray of ROW_W (the look row), tags}. `rnd` is 16 numbers in 0..1 (the person's own).
-static func draw(d: Dictionary, look: Dictionary, rnd: PackedFloat32Array) -> Dictionary:
+## `age_in` (P2-708, looks v2): the hair age the person's band asks for (young, adult, elder), else drawn from the look.
+static func draw(d: Dictionary, look: Dictionary, rnd: PackedFloat32Array, age_in := "") -> Dictionary:
 	var sex := str(look.sex)
 	var ages: Array = look.get("ages", ["adult"])
-	var age := str(_pick(ages, rnd[0]))
+	var age := age_in if age_in in AGES else str(_pick(ages, rnd[0]))
 	var hl: Dictionary = (d.get("hairline", {}) as Dictionary).get(sex, {})
 	# P2-704: the tone dial over the measured ramp (skinTones), else the old list
 	var tone := rnd[1]
