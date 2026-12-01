@@ -60,7 +60,11 @@ func hook(method: String, a: Array) -> Dictionary:
 			return {"ok": true, "result": people.check()}
 		"grid":
 			return {"ok": true, "result": _grid(people, o)}
-	return {"ok": false, "error": "people(cmd): unknown cmd %s (info, view, check, grid, sheet, survey, probe)" % cmd}
+		"life":
+			# P2-730: the playback life (game/ai/people_life_run.gd numbers)
+			people.sync_positions()
+			return {"ok": true, "result": people.life.numbers(people, bool(o.get("gaze", false)), people._focus())}
+	return {"ok": false, "error": "people(cmd): unknown cmd %s (info, view, check, grid, life, sheet, survey, probe)" % cmd}
 
 
 ## (P2-671) The walk grid against the world: `{path: id, s: [s0, s1], lat, ds}` answers one path's cells there

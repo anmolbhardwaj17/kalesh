@@ -7,9 +7,14 @@
 //             2 hips, 3 arm, 4 hand, 5 leg, 6 foot, 7 a part of crowd_parts.gd: CUSTOM0.w is its code plus its share
 //             along the part times 0.9: 1 skirt, 6 its inside, 2 bun, 3 braid, 4 nose, 5 ears; P2-650)
 //   instance  INSTANCE_CUSTOM (clip now, its phase offset, its cycles a second, the look row)
-//             COLOR           (clip before, its phase offset, its cycles a second, the sim second the change began)
+//             COLOR           (clip before plus a quarter of the fade's seconds, its phase offset, its cycles a
+//                             second, the sim second the change began)
 //   pose      phase = fract(offset + people_t * rate); row = clip start + phase * clip frames; the linear filter
-//             blends the two keys. For BLEND_S after a change the clip before fades into the clip now.
+//             blends the two keys. After a change the clip before fades into the clip now over the change's own time
+//             (P2-730, game/ai/people_life.gd BLEND; BLEND_S when none) on smoothstep, the player's xfade_ease curve.
+//   head      (P2-730) gaze_tex row of the person (yaw before, yaw to, start second, seconds): the head and the neck
+//             above head_band turn about the body's up (+ toward the model's left), eased, before the skinning, so
+//             the head bone carries the turn; nose, ears, bun and braid turn with it.
 // Clothes are painted from the rest pose as in rig/lead_look.gdshader, so nothing pokes through the body; each look
 // is a row of look_tex (crowd_looks.gd, game/data/people/looks.json). A body with paint_albedo 1 shows its own
 // texture instead (an owner model). Clean cloth and skin, no grime on people (STYLE_BIBLE.md "Characters").
@@ -28,6 +33,10 @@ uniform vec2 bone_size = vec2(195.0, 1.0);
 uniform float bone_quat = 0.0;
 uniform vec2 clip_rows[48];
 uniform float people_t = 0.0;
+uniform sampler2D gaze_tex : filter_nearest, repeat_disable;
+// the rest heights (m) where the head's turn starts (the neck's base) and is whole (the chin), and the turn's axis depth
+uniform vec2 head_band = vec2(1.49, 1.57);
+uniform float head_z = -0.02;
 uniform float paint_albedo = 0.0;
 // The tailor (stand-in mannequins only; an owner model keeps 1, 1, 1, 1 and 1, 0, 0): the library's mannequin is an
 // athlete with ball joints. In the rest pose, before skinning: the upper arm and forearm are slimmed about the arm's
@@ -119,13 +128,15 @@ void vertex() {
 	vec4 r2;
 	pose_rows(ic.x, ic.y, ic.z, bi, v);
 	sample_pose(v, bi, w, r0, r1, r2);
-	float k = clamp((people_t - prev.w) / BLEND_S, 0.0, 1.0);
+	float prev_clip = floor(prev.x + 0.001);
+	float blend_s = (prev.x - prev_clip) * 4.0;
+	float k = clamp((people_t - prev.w) / (blend_s > 0.04 ? blend_s : BLEND_S), 0.0, 1.0);
 	if (k < 0.999) {
 		float vb;
 		vec4 q0;
 		vec4 q1;
 		vec4 q2;
-		pose_rows(prev.x, prev.y, prev.z, bi, vb);
+		pose_rows(prev_clip, prev.y, prev.z, bi, vb);
 		sample_pose(vb, bi, w, q0, q1, q2);
 		k = k * k * (3.0 - 2.0 * k);
 		r0 = mix(q0, r0, k);
@@ -201,6 +212,26 @@ void vertex() {
 				push += l9.b > 1.5 ? 0.03 * smoothstep(0.14, 0.4, y) : (l9.b > 0.5 ? 0.011 * smoothstep(0.12, 0.2, y) : 0.0);
 			}
 			v0 += NORMAL * push;
+		}
+	}
+	// the head layer (P2-730): the head, the face's parts and the hair's turn by the share of the neck they sit on
+	float hw = 0.0;
+	if (region < 0.5) {
+		hw = smoothstep(head_band.x, head_band.y, rest.y);
+	} else if (region > 6.5) {
+		float code = part_code(rest.w);
+		hw = (code == 2.0 || code == 4.0 || code == 5.0) ? 1.0 : (code == 3.0 ? smoothstep(head_band.x - 0.1, head_band.y, v0.y) : 0.0);
+	}
+	if (hw > 0.0) {
+		vec4 gz = texelFetch(gaze_tex, ivec2(int(look_row + 0.5), 0), 0);
+		float kg = clamp((people_t - gz.z) / max(gz.w, 0.01), 0.0, 1.0);
+		float yaw = mix(gz.x, gz.y, kg * kg * (3.0 - 2.0 * kg)) * hw;
+		if (abs(yaw) > 0.001) {
+			float cy = cos(yaw);
+			float sy = sin(yaw);
+			float dz = v0.z - head_z;
+			v0 = vec3(v0.x * cy + dz * sy, v0.y, -v0.x * sy + dz * cy + head_z);
+			NORMAL = vec3(NORMAL.x * cy + NORMAL.z * sy, NORMAL.y, -NORMAL.x * sy + NORMAL.z * cy);
 		}
 	}
 	vec4 p = vec4(v0, 1.0);

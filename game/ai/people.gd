@@ -17,6 +17,8 @@ const Checks := preload("res://ai/people_checks.gd")
 const Animals := preload("res://ai/street_animals.gd")
 const Layout := preload("res://ai/people_layout.gd")
 const Wake := preload("res://ai/people_wake.gd")
+const Life := preload("res://ai/people_life.gd")
+const LifeRun := preload("res://ai/people_life_run.gd")
 const DATA := "res://data/people/zones.json"
 ## The body pool. The PD-01 zone asks for 222 by day and 262 at dusk plus its spots (P2-444, the denser Chowk); 260
 ## clamped the dusk peak (alive 260 of 263 wanted, P2-461), so the pool has room for the peak and the come-and-go.
@@ -46,6 +48,8 @@ var error := ""
 var bodies: Node3D = null
 var animals: Node3D = null
 var walk := Walk.new()
+## (P2-730) The playback life: idle cycles, blends by transition, the head layer (people_life_run.gd).
+var life := LifeRun.new()
 var scan := Scan.new()
 var zone_id := ""
 var zone := {}
@@ -219,6 +223,7 @@ func _wake(zid: String, z: Dictionary) -> void:
 		_corridor.append(km(p))
 	walk = Walk.new()
 	walk.ground_ray = _ground_ray
+	life.reset(_rng.seed)
 	walk_us = 0
 	_prep = 0
 	_finish = 0
@@ -381,7 +386,8 @@ func _add_stander(si: int, k: int) -> bool:
 	sl["static"] = walk.add_static(sl.pos.x, sl.pos.z)
 	_keys[str(p.key)] = int(_keys.get(str(p.key), 0)) + 1
 	people[id] = {"kind": "stand", "stand": si, "slot": k, "pos": sl.pos, "pose": pose, "key": p.key, "sex": p.sex, "age": p.age,
-		"look": p.look, "height": height, "build": p.build, "body": p.body, "clip": clip, "of": sl.of, "since": ticks}
+		"look": p.look, "height": height, "build": p.build, "body": p.body, "clip": clip, "of": sl.of, "since": ticks, "heading": float(sl.heading)}
+	life.start_cycle(self, people[id], float(sl.get("seat", 0.0)))
 	return true
 
 
@@ -410,12 +416,24 @@ func _add_walker(pi: int, anywhere: bool, focus: Vector3) -> bool:
 	if p.is_empty():
 		walk.remove(w)
 		return false
-	var tags: Array = ["slow"] if str(p.age) == "elder" else (["phone"] if _rng.randf() < 0.07 else (["f", "any"] if str(p.sex) == "f" else ["any"]))
-	var clip := _clip_for(str(p.body), "walk", tags)
-	var c: Dictionary = bodies.clip(str(p.body), clip)
+	var elder := str(p.age) == "elder"
+	var tags: Array = ["slow"] if elder else (["phone"] if _rng.randf() < 0.07 else (["f", "any"] if str(p.sex) == "f" else ["any"]))
 	var scale := float(p.height) / float(bodies.bodies[str(p.body)].rest_height)
+	# (P2-730) a stroll drawn first, then the walk clip that plays it at a rate near its own (people_life.gd)
+	# (the people's own draws stay as they were, so the zone puts down the same people: the life draws its own)
+	_rng.randi()
+	_rng.randf()
+	var want := Life.stroll_speed(life.draw(), life.draw(), elder)
+	var fit := Life.fit_walk(want, _walk_owns(str(p.body), tags, scale))
+	if fit.is_empty() or float(fit.speed) < Life.STROLL.x - 0.001:
+		fit = Life.fit_walk(want, _walk_owns(str(p.body), ["f", "any"] if str(p.sex) == "f" else ["any"], scale))
+	if fit.is_empty():
+		walk.remove(w)
+		return false
+	var clip := str(fit.clip)
+	var c: Dictionary = bodies.clip(str(p.body), clip)
 	var own := float(c.speed) * scale
-	var speed := clampf(own * _rng.randf_range(0.9, 1.06), 0.75, 1.7)
+	var speed := float(fit.speed)
 	walk.w_speed[w] = speed
 	walk.w_v[w] = speed
 	walk.w_want[w] = speed
@@ -423,7 +441,12 @@ func _add_walker(pi: int, anywhere: bool, focus: Vector3) -> bool:
 	if id < 0:
 		walk.remove(w)
 		return false
-	var idle := _clip_for(str(p.body), "stand", ["idle"])
+	# two idles for its stops, played in turn
+	var idles: Array[String] = bodies.clips_of(str(p.body), "stand", ["idle"])
+	_rng.randi()
+	var a := int(life.draw() * 997.0) % maxi(1, idles.size())
+	var two: Array = [] if idles.is_empty() else [idles[a], idles[(a + 1 + int(life.draw() * 997.0) % maxi(1, idles.size() - 1)) % idles.size()]]
+	var idle := str(two[0]) if not two.is_empty() else ""
 	bodies.place(id, walk.w_pos[w], walk.w_head[w], float(p.height), float(p.build), clip)
 	bodies.play(id, clip, speed / own)
 	_walker_person[w] = id
@@ -438,7 +461,8 @@ func _add_walker(pi: int, anywhere: bool, focus: Vector3) -> bool:
 	_keys[str(p.key)] = int(_keys.get(str(p.key), 0)) + 1
 	people[id] = {"kind": "walk", "walker": w, "home": pi, "pos": walk.w_pos[w], "pose": "walk", "key": p.key, "sex": p.sex, "age": p.age,
 		"look": p.look, "height": p.height, "build": p.build, "body": p.body, "clip": clip, "walk_clip": clip, "idle_clip": idle,
-		"own": own, "rate": speed / own, "lift": float(c.ground) * scale, "still": 0.0, "since": ticks}
+		"own": own, "rate": speed / own, "lift": float(c.ground) * scale, "still": 0.0, "since": ticks,
+		"idles": two, "cruise": speed, "cruise_rate": speed / own}
 	return true
 
 
@@ -502,19 +526,30 @@ func _step(dt: float, focus: Vector3) -> void:
 		var v := walk.w_v[w]
 		if v < 0.12:
 			p.still = float(p.still) + dt * float(rate * Walk.THINK)
-			if float(p.still) > 0.5 and str(p.clip) != str(p.idle_clip) and str(p.idle_clip) != "":
-				p.clip = p.idle_clip
-				bodies.play(id, str(p.idle_clip), 1.0)
+			var idles: Array = p.idles
+			if float(p.still) > Life.STILL_TO_IDLE_S and str(p.clip) == str(p.walk_clip) and not idles.is_empty():
+				p.idle_k = (int(p.get("idle_k", -1)) + 1) % idles.size()
+				p.clip = idles[p.idle_k]
+				life.play(self, id, str(p.clip), 1.0, "walk", "stand")
 		else:
 			p.still = 0.0
 			var r := v / float(p.own)
 			if str(p.clip) != str(p.walk_clip):
 				p.clip = p.walk_clip
 				p.rate = r
-				bodies.play(id, str(p.walk_clip), r)
+				life.play(self, id, str(p.walk_clip), r, "stand", "walk")
 			elif absf(r - float(p.rate)) > 0.06:
 				p.rate = r
 				bodies.set_rate(id, r)
+	life.tick(self, dt, focus)
+
+
+## {walk clip: its own speed at `scale` (m/s)} of a body for `tags`.
+func _walk_owns(body: String, tags: Array, scale: float) -> Dictionary:
+	var out := {}
+	for c in bodies.clips_of(body, "walk", tags):
+		out[c] = float(bodies.clip(body, c).speed) * scale
+	return out
 
 
 ## Every walker's place written back to its row (the checks and the hooks read `pos`; the tick keeps it only roughly).
