@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:21.290Z",
+  "updated": "2026-12-01T20:15:21.546Z",
   "phases": [
     {
       "id": "P0",
@@ -2821,7 +2821,7 @@
     },
     {
       "id": "P2-017",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Map inspector step 3: hero roads, focus outlines and map edges",
       "desc": "MAP_REPAIR.md \"Map inspector\" build order, step 3. Hero roads listed beside their reference photos (local files from the area sheets, no outside request), with their spec fields and references; the focus outlines; and the roads that end at the map edge. Editing a spec field writes a spec override and an inbox entry with source inspector. Corridors get their layer when the first far block is built (P8). Pillar: the city opens up.",
       "accept": [
