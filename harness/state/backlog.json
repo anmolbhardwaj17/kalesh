@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:52.368Z",
+  "updated": "2026-12-01T20:15:52.609Z",
   "phases": [
     {
       "id": "P0",
@@ -21339,7 +21339,7 @@
     },
     {
       "id": "P2-496",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Reel reference board: frames and clips the critic compares against",
       "desc": "Reel lane task (lane reel), no game run, no bake, no heavy lock: may run ahead in any free light slot. Replan RP-109. Replaces P2-177 (skipped 19 Nov). Pillar: 2 Filmi, never cheap. Audit R7; owner decision 3 as the owner set it (we build it from public trailers and creators, he does not supply one). 20 to 30 frames and 5 or 6 short clips (game trailers, solo developer devlog reels, Indian series title work, drone city films), kept local and gitignored in harness/assets/reel_refs/, each with its source URL, a one-line reason and its format and mood tags in harness/reels/reference.json. A pick sheet image and a Needs-you notice ask the owner to pick; the default set is used, marked unsigned, until he does.",
       "accept": [
