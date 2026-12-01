@@ -400,10 +400,14 @@ def tuck(clothes):
         bm = bmesh.new()
         bm.from_mesh(outer.data)
         hem = set()
+        opened = {}
         for e in bm.edges:
             if e.is_boundary:
                 hem.update(x.index for x in e.verts)
+                for f in e.link_faces:
+                    opened.setdefault(f.index, []).append((e.verts[0].index, e.verts[1].index))
         bm.free()
+        raw = bool(outer.get('kalesh_raw'))
         kd = KDTree(max(1, len(hem)))
         for i in hem:
             kd.insert(pts[i], i)
@@ -414,7 +418,21 @@ def tuck(clothes):
             for v in c.data.vertices:
                 co = cw @ v.co
                 hit = tree.find_nearest(co, TUCK_REACH_M)
-                if hit[0] is None or (hem and kd.find(hit[0])[2] < TUCK_HEM_M):
+                if hit[0] is None:
+                    continue
+                if raw:
+                    # round 5: a raw outer is not flared over the inner, so the inner tucks right up to its hem; only
+                    # an inner vertex past the hem (its nearest outer point on an open edge) stays, so nothing dents
+                    # below the hem
+                    past = False
+                    for a, b in opened.get(hit[2], ()):
+                        p, t = intersect_point_line(hit[0], pts[a], pts[b])
+                        if 0.0 <= t <= 1.0 and (p - hit[0]).length < ON_EDGE_M:
+                            past = True
+                            break
+                    if past:
+                        continue
+                elif hem and kd.find(hit[0])[2] < TUCK_HEM_M:
                     continue
                 d = (co - hit[0]).dot(hit[1])
                 if d > -TUCK_M:
@@ -437,7 +455,7 @@ def flare(clothes):
     for outer in clothes:
         lo = layer_of(outer)
         inner = [c for c in clothes if layer_of(c) < lo]
-        if not inner:
+        if not inner or outer.get('kalesh_raw'):
             continue
         trees = []
         for c in inner:
@@ -586,13 +604,17 @@ SINK_M = 0.012
 # which keeps the instep in the shoe's mouth under it in a stride (a 3.9 mm poke on the old and thin blend, P2-737)
 SINK_SLOTS = ('top', 'bottom', 'over')
 FOOT_SINK_M = 0.005
+# P2-707 round 5: under a raw garment (a tee at MPFB's own fit, no push) the skin sinks RAW_SINK_M, its only clearance.
+# 22 mm was tried and was worse (93 pokes, the underarm skin sunk through to the far side of the fold on four blends);
+# at 12 mm only the old and thin blends' underarm comes 4.6 to 15 mm through the raw tee in a stride
+RAW_SINK_M = 0.012
 
 
 def sink(human, clothes):
     me = human.data
     mw = human.matrix_world
     inv = mw.inverted()
-    cloths = [(Cloth(c), SINK_M if c['kalesh_slot'] in SINK_SLOTS else FOOT_SINK_M) for c in clothes if c['kalesh_slot'] in SINK_SLOTS + ('feet',)]
+    cloths = [(Cloth(c), (RAW_SINK_M if c.get('kalesh_raw') else SINK_M) if c['kalesh_slot'] in SINK_SLOTS else FOOT_SINK_M) for c in clothes if c['kalesh_slot'] in SINK_SLOTS + ('feet',)]
     moved = 0
     for v in me.vertices:
         co = mw @ v.co
@@ -808,8 +830,14 @@ def dress(body, outfit, extra=None, probe=False, keep=None):
             c['kalesh_layer'] = int(g['layer'])
         if g.get('subdiv'):
             subdivide(c, int(g['subdiv']))
-        smooth_hems(c)
-        push(c, g['slot'], human)
+        # P2-707 round 5 (control test, harness/reports/characters/p2-707/control_pipeline_stages.jpg): a raw garment
+        # (the tees) keeps MPFB's fit untouched: no hem smoothing, no push, no flare (each tore a rolled sleeve or
+        # flared the hem); its poke clearance comes from the skin sunk under it (sink) and the inner garment tucked
+        # behind it (tuck)
+        c['kalesh_raw'] = bool(g.get('raw'))
+        if not c['kalesh_raw']:
+            smooth_hems(c)
+            push(c, g['slot'], human)
         clothes.append(c)
     face = [] if probe else add_face(human, outfit.get('face', []))
     tuck(clothes)

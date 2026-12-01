@@ -86,6 +86,12 @@ uniform sampler2DArray hair_tex : source_color, filter_linear_mipmap, repeat_ena
 // g b the normal's x y (0.5 flat), a the painted occlusion. A garment vertex carries its layer + 1 in rest.w as
 // layer / 32 over its slot (0: none, the code folds stay). The look row's colour tints it.
 uniform sampler2DArray cloth_tex : filter_linear_mipmap, repeat_enable;
+// P2-707 round 5 (owner: white blob shoes, cloth that lost its print and wash): the pack's own albedo, a layer a garment
+// (tools/characters/mh_cloth.mjs cloth_albedo.png); cloth_uv's w is how much of it a garment draws (its cloth.keep),
+// the look colour a subtle tint over it (CLOTH_TINT); a negative x (its metres a UV unit) marks a garment whose UV
+// takes no pattern (a tee, trousers: plain)
+uniform sampler2DArray cloth_albedo : source_color, filter_linear_mipmap, repeat_enable;
+const float CLOTH_TINT = 0.3;
 uniform float cloth_on = 0.0;
 // how far the pack's relief bends the normal
 const float CLOTH_BEND = 0.9;
@@ -106,12 +112,15 @@ float cloth_wave(float x) {
 
 // the top's pattern on a garment (pat as the look row's: 1 stripes, 2 checks, 3 a small print), in its UV (cloth_uv)
 vec3 cloth_pattern(vec3 a, vec3 b, float pat, vec2 uv, vec4 cu) {
+	if (cu.x < 0.0) {
+		return a;
+	}
 	vec2 up = normalize(cu.yz + vec2(0.0, 1e-4));
 	vec2 q = uv * cu.x;
 	float along = dot(q, up);
 	float across = dot(q, vec2(up.y, -up.x));
 	if (pat > 0.5 && pat < 1.5) {
-		return mix(a, b, cloth_wave(across * 42.0) * 0.85);
+		return mix(a, b, cloth_wave(across * 42.0) * 0.7);
 	} else if (pat > 1.5 && pat < 2.5) {
 		return mix(a, b, (cloth_wave(across * 16.0) + cloth_wave(along * 16.0)) * 0.42);
 	} else if (pat > 2.5 && pat < 3.5) {
@@ -549,6 +558,13 @@ void fragment() {
 				plain = mix(plain, l_scarf.rgb, second);
 				plain *= min(1.0, CLOTH_LUMA_MAX / max(dot(plain, vec3(0.2126, 0.7152, 0.0722)), 1e-3));
 				c = plain * clamp(ct.r * 2.0, 0.5, 1.5) * mix(1.0, mix(ct.a, 1.0, second), 0.8);
+				// round 5: the pack's own albedo, the look colour a subtle tint over it (its hue, not its value)
+				vec4 cu = cloth_uv[clamp(int(cl) - 1, 0, 15)];
+				if (cu.w > 0.001) {
+					vec3 pack = texture(cloth_albedo, vec3(UV, cl - 1.0)).rgb;
+					vec3 tint = mix(vec3(1.0), plain / max(max(plain.r, max(plain.g, plain.b)), 1e-3), CLOTH_TINT);
+					c = mix(c, pack * tint, cu.w);
+				}
 				cloth_bend = (ct.gb - 0.5) * 2.0 * CLOTH_BEND * (1.0 - smoothstep(4.0, 12.0, length(VERTEX)));
 				rough = slot > 2.5 && slot < 3.5 ? 0.75 : 0.93;
 				spec = 0.2;

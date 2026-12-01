@@ -2,7 +2,7 @@
 
 importer="2d_array_texture"
 type="CompressedTexture2DArray"
-uid="uid://eof7rwbquf7j"
+uid="uid://v7vl0ejgh4l8"
 path.s3tc="res://.godot/imported/cloth_array.png-cd479af4e078c29948fa35636e7f8e1d.s3tc.ctexarray"
 path.etc2="res://.godot/imported/cloth_array.png-cd479af4e078c29948fa35636e7f8e1d.etc2.ctexarray"
 metadata={
@@ -27,4 +27,4 @@ compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1
 slices/horizontal=1
-slices/vertical=15
+slices/vertical=14

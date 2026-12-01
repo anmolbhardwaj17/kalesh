@@ -37,6 +37,13 @@ export const AO_DEFAULT = 0.45;
 // occlusion never goes this low: 1 - ao, ao 1 at most, is 0 only for a full black; it is kept at 0.1 or more)
 export const SECOND_A = 8;
 export const USAGE = 'usage: node tools/characters/mh_cloth.mjs [--help]';
+// round 5 (owner on the white blob shoes and the flat recoloured cloth): a second array of the pack's own albedo (RGB,
+// sRGB), one layer a garment in the same order; a row's cloth.keep (0..1) is how much of it the crowd draws, the
+// look colour a subtle tint over it (crowd_body.gdshaderinc). Unpainted texels and erased rects take the mean colour.
+const ALBEDO_OUT = 'game/characters/crowd/skin/cloth_albedo.png';
+// round 5: cloth.fabric (0..1) lays a procedural cotton twill over a near flat pack map (the shorts): heathered
+// mottle, slubs and a 2/1 twill diagonal, in the luma (so the detail and the luma normal carry it)
+export const TWILL_TEXELS = 3;
 
 /** {diffuse, normal} files of a garment folder (its .mhmat `diffuseTexture`, `normalmapTexture`). */
 export function mapsOf(dir) {
@@ -166,6 +173,72 @@ function blur(src, n, rad) {
   return out;
 }
 
+/** (Round 5) A seeded value noise in [0, 1] at `cell` texels (tiles every n texels when cell divides n). */
+function valueNoise(n, cell, seed) {
+  const g = Math.max(1, Math.round(n / cell));
+  const h = (x, y) => { let k = ((x % g) * 374761393 + (y % g) * 668265263 + seed * 2147483647) | 0; k = (k ^ (k >>> 13)) * 1274126177; return ((k ^ (k >>> 16)) >>> 0) / 4294967295; };
+  const out = new Float32Array(n * n);
+  for (let y = 0; y < n; y++) {
+    for (let x = 0; x < n; x++) {
+      const fx = (x / n) * g;
+      const fy = (y / n) * g;
+      const x0 = Math.floor(fx);
+      const y0 = Math.floor(fy);
+      const tx = fx - x0;
+      const ty = fy - y0;
+      const sx = tx * tx * (3 - 2 * tx);
+      const sy = ty * ty * (3 - 2 * ty);
+      const a = h(x0, y0) + (h(x0 + 1, y0) - h(x0, y0)) * sx;
+      const b = h(x0, y0 + 1) + (h(x0 + 1, y0 + 1) - h(x0, y0 + 1)) * sx;
+      out[y * n + x] = a + (b - a) * sy;
+    }
+  }
+  return out;
+}
+
+/** (Round 5) The cotton twill luma factor (about 1, +-k/2) of an n x n tile: heather, slub and a diagonal twill rib. */
+export function twill(n, k) {
+  const big = valueNoise(n, 24, 1);
+  const mid = valueNoise(n, 6, 2);
+  const slub = valueNoise(n, 2, 3);
+  const out = new Float32Array(n * n);
+  for (let y = 0; y < n; y++) {
+    for (let x = 0; x < n; x++) {
+      const i = y * n + x;
+      // the rib: a soft wave across the diagonal, two up and one down
+      const t = ((x + y) % TWILL_TEXELS) / TWILL_TEXELS;
+      const rib = 0.5 + 0.5 * Math.cos(t * Math.PI * 2);
+      const v = 0.35 * (big[i] - 0.5) + 0.3 * (mid[i] - 0.5) + 0.2 * (slub[i] - 0.5) + 0.25 * (rib - 0.5);
+      out[i] = 1 + v * k * 2;
+    }
+  }
+  return out;
+}
+
+/** (Round 5) The pack's own albedo layer (RGBA, n x n): painted texels as drawn, the rest and the erased rects the
+ * painted texels' mean colour (no orange background or maker logo bleeds into the mips). */
+export function albedoLayer(dif, n, opt = {}, mask = null) {
+  const paint = new Uint8Array(n * n);
+  let sr = 0;
+  let sg = 0;
+  let sb = 0;
+  let cnt = 0;
+  for (let i = 0; i < n * n; i++) {
+    const l = (0.2126 * dif[i * 4] + 0.7152 * dif[i * 4 + 1] + 0.0722 * dif[i * 4 + 2]) / 255;
+    if (dif[i * 4 + 3] >= 128 && l > 0.015 && (!mask || mask[i] === 1)) { paint[i] = 1; sr += dif[i * 4]; sg += dif[i * 4 + 1]; sb += dif[i * 4 + 2]; cnt++; }
+  }
+  const mean = cnt ? [sr / cnt, sg / cnt, sb / cnt].map(Math.round) : [128, 128, 128];
+  for (const [x0, y0, x1, y1] of opt.erase || []) {
+    for (let y = Math.floor(y0 * n); y < Math.ceil(y1 * n); y++) for (let x = Math.floor(x0 * n); x < Math.ceil(x1 * n); x++) paint[y * n + x] = 0;
+  }
+  const out = Buffer.alloc(n * n * 4);
+  for (let i = 0; i < n * n; i++) {
+    const src = paint[i] ? [dif[i * 4], dif[i * 4 + 1], dif[i * 4 + 2]] : mean;
+    out[i * 4] = src[0]; out[i * 4 + 1] = src[1]; out[i * 4 + 2] = src[2]; out[i * 4 + 3] = 255;
+  }
+  return { data: out, mean };
+}
+
 /** One layer (RGBA, n x n) from the diffuse's raw RGBA and the normal map's raw RGBA or null; `opt` a wardrobe row's
  * cloth {detail, bump, ao, erase} and `mask` its UV islands (uvMask) or null. */
 export function layer(dif, nrm, n, opt = {}, mask = null) {
@@ -198,6 +271,10 @@ export function layer(dif, nrm, n, opt = {}, mask = null) {
       for (let x = Math.floor(x0 * n); x < Math.ceil(x1 * n); x++) { lum[y * n + x] = med; erased[y * n + x] = 1; }
     }
   }
+  if (opt.fabric) {
+    const f = twill(n, opt.fabric);
+    for (let i = 0; i < n * n; i++) if (paint[i]) lum[i] *= f[i];
+  }
   const fine = blur(lum, n, 2);
   const broad = blur(lum, n, 24);
   const out = Buffer.alloc(n * n * 4);
@@ -217,7 +294,8 @@ export function layer(dif, nrm, n, opt = {}, mask = null) {
         nx = nrm[i * 4] / 255 - 0.5;
         ny = nrm[i * 4 + 1] / 255 - 0.5;
       } else {
-        const h = (xx, yy) => fine[Math.min(n - 1, Math.max(0, yy)) * n + Math.min(n - 1, Math.max(0, xx))] / med;
+        const src = opt.fabric ? lum : fine;
+        const h = (xx, yy) => src[Math.min(n - 1, Math.max(0, yy)) * n + Math.min(n - 1, Math.max(0, xx))] / med;
         nx = (h(x - 1, y) - h(x + 1, y)) * BUMP_K * 0.5;
         ny = (h(x, y + 1) - h(x, y - 1)) * BUMP_K * 0.5;
       }
@@ -236,6 +314,7 @@ async function main() {
   const w = JSON.parse(fs.readFileSync(path.join(ROOT, 'game/data/people/wardrobe.json'), 'utf8'));
   const items = w.items || [];
   const all = Buffer.alloc(TILE * TILE * 4 * items.length);
+  const alb = Buffer.alloc(TILE * TILE * 4 * items.length);
   const frames = [];
   for (let s = 0; s < items.length; s++) {
     const r = items[s];
@@ -248,17 +327,23 @@ async function main() {
     const mask = obj ? uvMask(fs.readFileSync(path.join(dir, obj), 'utf8'), TILE) : null;
     const l = layer(dif, nrm, TILE, r.cloth || {}, mask);
     const fr = obj ? uvFrame(fs.readFileSync(path.join(dir, obj), 'utf8')) : { m: 1, up: [0, -1] };
-    frames.push({ id: r.id, m: Number(fr.m.toFixed(4)), up: fr.up.map((x) => Number(x.toFixed(4))) });
+    // round 5: keep (the pack albedo's share) and pattern (a shirt's UV suits the look's stripes and checks: rows whose
+    // channels name top2; a tee or trousers stay plain)
+    frames.push({ id: r.id, m: Number(fr.m.toFixed(4)), up: fr.up.map((x) => Number(x.toFixed(4))), keep: Number((r.cloth?.keep ?? 0).toFixed(3)), pattern: (r.channels || []).includes('top2') });
     l.data.copy(all, s * TILE * TILE * 4);
+    albedoLayer(dif, TILE, r.cloth || {}, mask).data.copy(alb, s * TILE * TILE * 4);
     console.log(`cloth ${s + 1} ${r.id}: ${path.basename(maps.diffuse)}${maps.normal ? ` + ${path.basename(maps.normal)}` : ' (normal from the luma)'}, median luma ${l.median.toFixed(3)}`);
   }
   await sharp(all, { raw: { width: TILE, height: TILE * items.length, channels: 4 } }).png({ compressionLevel: 9 }).toFile(path.join(ROOT, OUT));
-  const imp = `${path.join(ROOT, OUT)}.import`;
-  if (!fs.existsSync(imp) || !fs.readFileSync(imp, 'utf8').includes(`slices/vertical=${items.length}\n`)) {
-    fs.writeFileSync(imp, `[remap]\n\nimporter="2d_array_texture"\ntype="CompressedTexture2DArray"\n\n[params]\n\ncompress/mode=2\ncompress/high_quality=false\ncompress/lossy_quality=0.7\ncompress/hdr_compression=1\ncompress/channel_pack=0\nmipmaps/generate=true\nmipmaps/limit=-1\nslices/horizontal=1\nslices/vertical=${items.length}\n`);
+  await sharp(alb, { raw: { width: TILE, height: TILE * items.length, channels: 4 } }).png({ compressionLevel: 9 }).toFile(path.join(ROOT, ALBEDO_OUT));
+  for (const o of [OUT, ALBEDO_OUT]) {
+    const imp = `${path.join(ROOT, o)}.import`;
+    if (!fs.existsSync(imp) || !fs.readFileSync(imp, 'utf8').includes(`slices/vertical=${items.length}\n`)) {
+      fs.writeFileSync(imp, `[remap]\n\nimporter="2d_array_texture"\ntype="CompressedTexture2DArray"\n\n[params]\n\ncompress/mode=2\ncompress/high_quality=false\ncompress/lossy_quality=0.7\ncompress/hdr_compression=1\ncompress/channel_pack=0\nmipmaps/generate=true\nmipmaps/limit=-1\nslices/horizontal=1\nslices/vertical=${items.length}\n`);
+    }
   }
   fs.writeFileSync(path.join(ROOT, FRAMES), `${JSON.stringify({ note: 'tools/characters/mh_cloth.mjs uvFrame: m the metres a UV unit spans, up the UV direction of the garment up (u, 1 - v); a layer each, wardrobe.json order', layers: frames }, null, 2)}\n`);
-  for (const f of frames) console.log(`cloth frame ${f.id}: ${f.m} m a UV unit, up (${f.up.join(', ')})`);
+  for (const f of frames) console.log(`cloth frame ${f.id}: ${f.m} m a UV unit, up (${f.up.join(', ')}), keep ${f.keep}, pattern ${f.pattern}`);
   console.log(`mh_cloth: ${items.length} garments in ${OUT} (${TILE} x ${TILE * items.length}) and their UV frames in ${FRAMES}`);
 }
 

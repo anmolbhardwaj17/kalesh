@@ -215,6 +215,9 @@ export function garmentJob(wardrobe, o, mhcloOf) {
     if (r.tris) g.tris = r.tris;
     // round 3: a garment's loose pieces hanging more than `drop` m off its shell (the shorts' wallet chain) are taken out
     if (r.drop) g.drop = r.drop;
+    // round 5 (control test: the raw pack tee on the plain body is clean; our push, flare and hem smoothing tore its
+    // sleeve rolls and flared its hem): a `raw` garment keeps MPFB's fit as it is, the skin under it sinks instead
+    if (r.raw) g.raw = true;
     if (tucked && r.slot === 'top') g.layer = 0;
     if (tucked && r.slot === 'bottom') g.layer = 1;
     return g;

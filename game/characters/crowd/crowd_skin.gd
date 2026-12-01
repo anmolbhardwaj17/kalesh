@@ -11,6 +11,8 @@ const SKIN_DETAIL := "res://characters/crowd/skin/skin_detail_%s.png"
 const CLOTH_TEX := "res://characters/crowd/skin/cloth_array.png"
 ## round 3: each layer's UV frame (tools/characters/mh_cloth.mjs uvFrame): the shader lays a pattern in the garment's UV
 const CLOTH_FRAMES := "res://characters/crowd/skin/cloth_array.json"
+## P2-707 round 5: the garments' own pack albedo (tools/characters/mh_cloth.mjs), drawn by each layer's keep share
+const CLOTH_ALBEDO := "res://characters/crowd/skin/cloth_albedo.png"
 static var _cloth_uv: PackedVector4Array = PackedVector4Array()
 const SKIN_MICRO := "res://characters/crowd/skin/skin_micro.png"
 ## (P2-705) the brows and lash line on the MakeHuman UV and the crop they cover (tools/characters/mh_face.mjs)
@@ -37,6 +39,8 @@ static func setup(mat: ShaderMaterial, built: Dictionary, id: String, rest_heigh
 			mat.set_shader_parameter("cloth_tex", load(CLOTH_TEX))
 			mat.set_shader_parameter("cloth_on", 1.0)
 			mat.set_shader_parameter("cloth_uv", cloth_uv())
+			if ResourceLoader.exists(CLOTH_ALBEDO):
+				mat.set_shader_parameter("cloth_albedo", load(CLOTH_ALBEDO))
 		if ResourceLoader.exists(SKIN_MICRO):
 			mat.set_shader_parameter("skin_micro", load(SKIN_MICRO))
 			mat.set_shader_parameter("skin_micro_on", 1.0)
@@ -138,7 +142,7 @@ static func face_crop() -> Vector4:
 
 
 ## (P2-707 round 3) The cloth layers' UV frames for the shader's cloth_uv (16 vec4: x the metres a UV unit spans, yz the
-## UV direction of the garment's up), read once from cloth_array.json; a missing layer gets 1 m and v down.
+## UV direction of the garment's up, w the pack albedo's share; round 5), read once from cloth_array.json; a missing layer gets 1 m and v down.
 static func cloth_uv() -> PackedVector4Array:
 	if _cloth_uv.size() == 16:
 		return _cloth_uv
@@ -152,6 +156,8 @@ static func cloth_uv() -> PackedVector4Array:
 		for i in mini(layers.size(), 16):
 			var l: Dictionary = layers[i]
 			var up: Array = l.get("up", [0.0, -1.0])
-			out[i] = Vector4(float(l.get("m", 1.0)), float(up[0]), float(up[1]), 0.0)
+			# round 5: w the pack albedo's share (keep); x negative when the garment's UV takes no pattern
+			var m := float(l.get("m", 1.0)) * (1.0 if bool(l.get("pattern", true)) else -1.0)
+			out[i] = Vector4(m, float(up[0]), float(up[1]), float(l.get("keep", 0.0)))
 	_cloth_uv = out
 	return out

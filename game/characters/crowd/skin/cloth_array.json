@@ -7,7 +7,9 @@
       "up": [
         0.0103,
         -0.9999
-      ]
+      ],
+      "keep": 0,
+      "pattern": false
     },
     {
       "id": "tee_f",
@@ -15,7 +17,9 @@
       "up": [
         -0.0092,
         -1
-      ]
+      ],
+      "keep": 0,
+      "pattern": false
     },
     {
       "id": "pants_wool",
@@ -23,7 +27,9 @@
       "up": [
         -0.9991,
         -0.043
-      ]
+      ],
+      "keep": 0,
+      "pattern": false
     },
     {
       "id": "shoes_cloth",
@@ -31,7 +37,9 @@
       "up": [
         -0.3586,
         -0.9335
-      ]
+      ],
+      "keep": 0.8,
+      "pattern": false
     },
     {
       "id": "polo_m",
@@ -39,7 +47,9 @@
       "up": [
         -1,
         -0.0033
-      ]
+      ],
+      "keep": 0,
+      "pattern": true
     },
     {
       "id": "shirt_untucked_m",
@@ -47,15 +57,9 @@
       "up": [
         0.1403,
         -0.9901
-      ]
-    },
-    {
-      "id": "shirt_office_m",
-      "m": 1.5423,
-      "up": [
-        -0.9993,
-        -0.0387
-      ]
+      ],
+      "keep": 0,
+      "pattern": true
     },
     {
       "id": "cargo",
@@ -63,7 +67,9 @@
       "up": [
         -0.0166,
         -0.9999
-      ]
+      ],
+      "keep": 0,
+      "pattern": false
     },
     {
       "id": "jeans_straight",
@@ -71,7 +77,9 @@
       "up": [
         0.0151,
         -0.9999
-      ]
+      ],
+      "keep": 0.8,
+      "pattern": false
     },
     {
       "id": "trousers_m",
@@ -79,7 +87,9 @@
       "up": [
         0.0001,
         -1
-      ]
+      ],
+      "keep": 0,
+      "pattern": false
     },
     {
       "id": "shorts_trouser_m",
@@ -87,7 +97,9 @@
       "up": [
         0.0039,
         -1
-      ]
+      ],
+      "keep": 0,
+      "pattern": false
     },
     {
       "id": "sneakers",
@@ -95,7 +107,9 @@
       "up": [
         -0.2988,
         -0.9543
-      ]
+      ],
+      "keep": 0.9,
+      "pattern": false
     },
     {
       "id": "flipflops",
@@ -103,7 +117,9 @@
       "up": [
         0.9894,
         -0.1449
-      ]
+      ],
+      "keep": 0.35,
+      "pattern": false
     },
     {
       "id": "sandals",
@@ -111,7 +127,9 @@
       "up": [
         0.7118,
         -0.7024
-      ]
+      ],
+      "keep": 0.9,
+      "pattern": false
     },
     {
       "id": "monk_m",
@@ -119,7 +137,9 @@
       "up": [
         0.0405,
         -0.9992
-      ]
+      ],
+      "keep": 0.85,
+      "pattern": false
     }
   ]
 }
