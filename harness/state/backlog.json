@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:31.498Z",
+  "updated": "2026-12-01T20:15:31.725Z",
   "phases": [
     {
       "id": "P0",
@@ -7397,7 +7397,7 @@
     },
     {
       "id": "P2-102",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Vegetation round 2: photo side by sides, balcony plants, grass tufts, ridge scrub, cost",
       "desc": "From P2-037 (partial). Dated photo side by sides and REALITY_MATCH scoring for India Gate lawns, a Lutyens avenue, a CP radial, an old city lane and a residential street. Balcony pots, tulsi on doorsteps, creepers on old walls. 3D grass tufts on verges (weeds read as specks at 2 m). Leaf litter beyond the trunk ring. Ridge scrub (karonda, wild). Per-road species map for Lutyens avenues. CP Central Park may be too bare (canopy 1 percent; real has edge trees). Leaf atlas off the main thread (110 ms at boot). Far impostor texture and fewer hedge blocks to bring city_vegetation_cost toward 0.6 ms. Use the owner's leaf, bark, lawn, hedge and bougainvillea images when they arrive (8 cards). Rerun npm run vegetation after every rebake or plots change. Owner 2026-11-15: 'bushes and trees should be more; the game feels empty and not real; only some bushes have flowers and only pink; trees and bushes both have low density.' Density was cut on purpose in P2-037 (open lawns at India Gate, the 0.8 ms foliage line) and the area profiles came out sparse elsewhere. Raise density per area to match dated photos (Lutyens: dense canopies and hedges; residential: trees on every verge and compound, bushes along walls and gates; CP: trees round the park and radials; roundabouts and medians planted), keep only the India Gate lawn middles open. Flower variety by species and season: bougainvillea in magenta, orange, white and mixed; oleander (kaner) in pink, white and yellow; hibiscus red; marigold orange and yellow beds; ixora red; some bushes in flower, many green only. Keep the cost inside the line with impostors and LODs (the far impostor texture), measured before and after. Owner 2026-11-15 on Kartavya Path: (1) hedges are two parallel staggered rows of shrub cards in a zigzag, too linear and systematic: where the real place has a clipped hedge, build one continuous dense clipped mass (rounded top, leaf surface, slight waviness, gaps only where real); elsewhere shrubs are scattered naturally (clusters of varied size and species, irregular spacing, some gaps, not two rows). (2) All trees look exactly the same: every tree needs variation (per-instance scale, crown shape, lean, branch layout, leaf tint, trunk girth), several mesh variants per species from the tree builder, never a repeated clone. Owner 2026-11-15: plants float above the ground (median shrubs seen floating). Every plant everywhere sits on the surface under it (terrain, lawn, median top, planter) with a contact shadow; a placement check fails any plant base more than 5 cm off its surface.",
       "accept": [
