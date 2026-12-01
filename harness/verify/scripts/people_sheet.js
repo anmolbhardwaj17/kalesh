@@ -21,9 +21,10 @@ async function sheet(name, opts, cam) {
   out[name] = { people: r.people.length, looks: [...new Set(r.people.map((p) => p.look))], info: r.info };
   return r;
 }
-const walks = ['walk_a', 'walk_b', 'walk_c', 'walk_d', 'walk_f', 'walk_text'];
+// P2-735: Mixamo clips only (owner 2026-11-29): walk_a (loco) and sit_b (UAL) are gone
+const walks = ['walk_b', 'walk_c', 'walk_d', 'walk_f', 'walk_text', 'walk_b'];
 const stands = ['idle_a', 'idle_b', 'idle_c', 'idle_d', 'idle_e', 'bored', 'talk_a', 'talk_b', 'phone', 'text', 'wave', 'lean_wall'];
-const sits = ['sit_a', 'sit_b', 'sit_talk'];
+const sits = ['sit_a', 'sit_talk', 'sit_a'];
 const only = P.only || null;
 const want = (n) => !only || only.includes(n);
 if (want('looks')) await sheet('people_sheet_looks', { n: 12, cols: 12, spacing: 0.85, clips: ['idle_a', 'idle_b', 'idle_c', 'look'], seed: P.seed || 11 }, [4.7, 1.25, 6.4, 4.7, 0.95, 0, 46]);
@@ -33,7 +34,7 @@ if (want('walks')) await sheet('people_sheet_walks', { n: 12, cols: 12, spacing:
 if (want('stands')) await sheet('people_sheet_stands', { n: 12, cols: 12, spacing: 0.95, clips: stands, seed: 3 }, [5.2, 1.3, 6.9, 5.2, 0.95, 0, 46]);
 if (want('sits')) await sheet('people_sheet_sits', { n: 6, cols: 6, spacing: 1.0, clips: sits.flatMap((c) => [c, c]), seed: 9, seated: false }, [3.5, 1.0, 5.4, 3.5, 0.6, 0, 46]);
 if (want('close')) await sheet('people_sheet_close', { n: 4, cols: 4, spacing: 0.8, clips: ['idle_a', 'talk_a', 'idle_b', 'text'], seed: P.seed || 21 }, [1.2, 1.5, 2.9, 1.2, 1.0, 0, 50]);
-if (want('side')) await sheet('people_sheet_walk_side', { n: 4, cols: 4, spacing: 1.4, clips: ['walk_a', 'walk_b', 'walk_f', 'walk_c'], seed: 5, heading: 90 }, [2.1, 1.2, 4.6, 2.1, 0.95, 0, 46]);
+if (want('side')) await sheet('people_sheet_walk_side', { n: 4, cols: 4, spacing: 1.4, clips: ['walk_d', 'walk_b', 'walk_f', 'walk_c'], seed: 5, heading: 90 }, [2.1, 1.2, 4.6, 2.1, 0.95, 0, 46]);
 if (!P.keep) await D.people('sheet', { clear: true });
 await D.setCamera(null);
 return S.ok(out);

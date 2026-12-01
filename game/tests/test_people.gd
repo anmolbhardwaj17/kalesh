@@ -467,12 +467,12 @@ func test_crowd_bodies_are_built_and_a_new_model_drops_in() -> void:
 	var lead := "res://characters/rig/lead_danny.scn"
 	if ResourceLoader.exists(lead):
 		var scene := (load(lead) as PackedScene).instantiate()
-		var r := Bake.bake(scene, {"walk_a": data.clips.walk_a, "idle_a": data.clips.idle_a}, data.lods, true)
+		var r := Bake.bake(scene, {"walk_b": data.clips.walk_b, "idle_a": data.clips.idle_a}, data.lods, true)
 		scene.free()
 		t.ok(bool(r.ok), "a lead model bakes as a crowd body: %s" % str(r.get("error", "")))
 		if r.ok:
-			t.ok((r.meshes as Array).size() == 3 and (r.bones as Image).get_height() == int(r.clips.walk_a.frames) + int(r.clips.idle_a.frames) + 2, "with its three levels and both clips")
-			t.ok(float(r.clips.walk_a.speed) > 1.0, "and its walk's own speed is measured (%.2f m/s)" % r.clips.walk_a.speed)
+			t.ok((r.meshes as Array).size() == 3 and (r.bones as Image).get_height() == int(r.clips.walk_b.frames) + int(r.clips.idle_a.frames) + 2, "with its three levels and both clips")
+			t.ok(float(r.clips.walk_b.speed) > 1.0, "and its walk's own speed is measured (%.2f m/s)" % r.clips.walk_b.speed)
 
 
 ## P2-650: the stand-in bodies carry the near detail (a long top's skirt, bun, braid, nose, ears) as skinned parts of

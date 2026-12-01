@@ -10,7 +10,11 @@
 // present: the old code has none) when a cruising walker is outside 1.0 to 1.4 m/s or its rate outside 0.9 to 1.15,
 // a stander that stood the whole run kept one idle, no head turned toward the player at the gaze beat, or the people
 // tick p95 is over tickP95Us.
-// Params: tag ('after'), view ([x, z, heading, h]), secs (8), fps (10), tickP95Us (1000).
+// P2-735: the close head turn: shots life_<tag>_gaze_close_a and _b at closeM metres from the person's head (default
+// 2.2, the 1.5 to 3 m on-foot range) on the line to the player, with the player front right, then after the walk past; INVIEW
+// counts the people in the camera's cone (70 degrees, 40 m) at this view and at each of `compare` (default
+// pd01_market_fp_n), so a busier view is shown busier with a number.
+// Params: tag ('after'), view ([x, z, heading, h]), secs (8), fps (10), tickP95Us (1000), closeM (2.2), compare.
 const S = window.__sim;
 const D = S.D;
 const P = window.__scriptParams || {};
@@ -46,6 +50,23 @@ await D.setCamera({ pos: [VX, y + EYE, VZ], target: [VX + fx * 40, y + EYE + 0.5
 let info = null;
 await S.until(async () => { info = await D.people('info'); return info && info.ready; }, { sim: 40, label: 'the people zone is awake' });
 await S.waitSim(4);
+// P2-735: the people in a view's cone (70 degrees wide, 40 m deep) from the people list
+const inView = (people, x, z, hdg) => {
+  const r = (hdg * Math.PI) / 180;
+  const f = [Math.sin(r), -Math.cos(r)];
+  return people.filter((p) => {
+    const dx = p.pos[0] - x;
+    const dz = p.pos[2] - z;
+    const d = Math.hypot(dx, dz);
+    return d > 0.5 && d < 40 && (dx * f[0] + dz * f[1]) / d > Math.cos((35 * Math.PI) / 180);
+  }).length;
+};
+{
+  const all = (await D.people('info', { list: true })).people || [];
+  const views = [['this view', VX, VZ, VH], ...(P.compare || [['pd01_market_fp_n', 1306.5, -4187.8, 10]])];
+  out.inView = Object.fromEntries(views.map(([n, x, z, h]) => [n, inView(all, x, z, h)]));
+  S.log(`INVIEW people in the camera cone (70 deg, 40 m) of ${all.length} alive: ${JSON.stringify(out.inView)}`);
+}
 const life0 = await lifeOf();
 const hasLife = life0 && !life0.error && life0.walk;
 const n = Math.round(secs * fps);
@@ -105,6 +126,20 @@ else {
   const ga = await lifeOf({ gaze: true });
   const ta = ((await D.people('info', { list: true })).people || []).find((p) => p.id === t.id) || {};
   await S.shot(`life_${tag}_gaze_a`);
+  // P2-735: the same beat close, from in front of the face at closeM (1.5 to 3 m)
+  const CM = P.closeM ?? 2.2;
+  // on the line from the person to the player, CM from the head (the player stands behind the camera): what the
+  // player sees of a head turned toward them, without a talk partner in front of the face
+  const closeCam = async () => {
+    const pp = D.state().player.pos;
+    const d = Math.hypot(pp[0] - t.pos[0], pp[2] - t.pos[2]) || 1;
+    const c = [t.pos[0] + ((pp[0] - t.pos[0]) / d) * CM, t.pos[2] + ((pp[2] - t.pos[2]) / d) * CM];
+    await D.setCamera({ pos: [c[0], head[1] + 0.1, c[1]], target: [head[0], head[1] + 0.05, head[2]], fov: 40 });
+    await S.frames(2);
+    return Math.round(Math.hypot(c[0] - head[0], 0.1, c[1] - head[2]) * 100) / 100;
+  };
+  const dA = await closeCam();
+  await S.shot(`life_${tag}_gaze_close_a`);
   D.setCamera(null);
   D.input('walk', true);
   D.input('move_y', 1);
@@ -117,6 +152,10 @@ else {
   const gb = await lifeOf({ gaze: true });
   const tb = ((await D.people('info', { list: true })).people || []).find((p) => p.id === t.id) || {};
   await S.shot(`life_${tag}_gaze_b`);
+  const tb2 = ((await D.people('info', { list: true })).people || []).find((p) => p.id === t.id) || {};
+  const dB = await closeCam();
+  await S.shot(`life_${tag}_gaze_close_b`);
+  S.log(`GAZE close shots at ${dA} m and ${dB} m from the head (1.5 to 3 m); head ${Math.round(((tb2.headYaw || 0) * 180) / Math.PI)} deg at ${tb2.gazeAt || 'ahead'} at the second`);
   D.setCamera(null);
   if (hasLife) {
     out.gaze = { a: ga.gaze, b: gb.gaze, person: { id: t.id, pose: t.pose, a: [ta.headYaw, ta.gazeAt], b: [tb.headYaw, tb.gazeAt] } };

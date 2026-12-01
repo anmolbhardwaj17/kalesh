@@ -89,9 +89,18 @@ func test_head_turns_toward_a_target_and_not_behind() -> void:
 
 
 func test_only_mixamo_clips_play_on_the_street() -> void:
-	var d: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://data/people/bodies.json"))
+	# a table with one clip of each other library: those are foreign, Mixamo's are not
+	var d := {"clips": {"walk_a": {"src": "loco:Walk_K"}, "walk_b": {"src": "mx:walking"}, "sit_b": {"src": "ual:Sitting_Idle"}},
+		"mhClips": {"jog": {"src": "mx:jogging"}}, "bodies": [{"id": "man_a"}, {"id": "mh_x", "clips": {"cmu_walk": {"src": "cmu:walk"}}}]}
 	var f := Life.foreign_clips(d)
 	t.ok((f.man_a as Dictionary).has("walk_a") and (f.man_a as Dictionary).has("sit_b"), "the loco walk and the UAL sit are foreign (%s)" % str(f.man_a.keys()))
-	t.ok(not (f.man_a as Dictionary).has("walk_b") and not (f.man_a as Dictionary).has("idle_a"), "Mixamo clips are not")
-	t.ok((f.mh_male as Dictionary).has("jog") and (f.mh_male as Dictionary).has("cmu_walk"), "mh_male's loco jog and its motion tests are foreign")
-	t.ok(not (f.mh_female as Dictionary).has("jog"), "mh_female's jog is Mixamo's")
+	t.ok(not (f.man_a as Dictionary).has("walk_b") and not (f.man_a as Dictionary).has("jog"), "Mixamo clips are not")
+	t.ok((f.mh_x as Dictionary).has("cmu_walk"), "a row's own CMU clip is foreign")
+	# P2-735: the game's table ships no clip of another library on any row (owner 2026-11-29: Mixamo only)
+	var real: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://data/people/bodies.json"))
+	var rf := Life.foreign_clips(real)
+	var bad := []
+	for b: String in rf:
+		for c: String in rf[b]:
+			bad.append("%s/%s" % [b, c])
+	t.ok(rf.size() >= 25 and bad.is_empty(), "%d rows of bodies.json, clips of another library: %s" % [rf.size(), str(bad)])
