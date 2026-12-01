@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:32.388Z",
+  "updated": "2026-12-01T20:15:32.616Z",
   "phases": [
     {
       "id": "P0",
@@ -7692,7 +7692,7 @@
     },
     {
       "id": "P2-112",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Real Indian national flag that waves in the wind (CP Central Park and every flag)",
       "desc": "Owner 2026-11-15 on CP Central Park: 'should be a real Indian flag here asap and it should blow with wind, not this flat look; and it should have that LOD or hazy look from far and clear when closer'. Today it is a flat stiff card on a thin pole with a plain blue dot. Build: a cloth flag mesh with a wind wave shader (travelling waves from the hoist, flutter stronger at the fly end, gusts from the scene wind, never clipping the mast), correct proportions 3:2, correct colours (India saffron, white, India green) and a navy Ashoka Chakra with 24 spokes, centred, at the true size (Flag Code of India: always correct and respectful, never on the ground, never torn). The CP Central Park mast is about 63 m (207 ft) with a flag about 18 x 27 m: real scale, a steel tapered mast with a base plinth and floodlights at night. Far levels follow P2-106: lighter and softer in haze from far, crisp up close, no pop. Reuse the same flag for every flag in the game (Rashtrapati Bhavan, India Gate area, government buildings, the CP circle flag) with sizes per place.",
       "accept": [
