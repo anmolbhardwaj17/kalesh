@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:16.056Z",
+  "updated": "2026-12-01T20:15:16.282Z",
   "phases": [
     {
       "id": "P0",
@@ -19970,10 +19970,10 @@
       "started": "2026-11-27T13:37:58.736Z",
       "partial": {
         "at": "2026-11-27T14:22:07.361Z",
-        "reason": "mpv_tribe_accel 13.98 s against 14.75 to 19.95: the course runs quick for every small car (7 to 9 percent), so the fix is in the course model (P2-574), not this pack; forced past the one-partial-per-lane rule for that reason. Critic score and the quiet perf window still due",
+        "reason": "Parked by the golden street finish freeze (RP-159, DEFERRED.md); legacy so it holds no golden work. Was: mpv_tribe_accel 13.98 s against 14.75 to 19.95: the course runs quick for every small car (7 to 9 percent), so the fix is in the course model (P2-574), not this pack; forced past the one-partial-per-lane rule for that reason. Critic score and the quiet perf window still due",
         "followup": "P2-574",
         "lane": "cars",
-        "forced": true
+        "legacy": true
       },
       "summary": "Pack mpv_tribe from renault_triber.glb on mono_fwd: body_pack_check ok, 39 parts with pivots, its own wheels worst 0.25 mm off, needs within 0.2 percent of the sheet; levels 263,202 / 4,877 (cabin 216) / 1,967 / 710 / 113; 6 paints on the body only; brand marks erased with Maroota; brake 43.09 m (stand-in 44.5 m named); row cost ratio 1.21 provisional (load 6.4). Replay fixture 4/4 ok, Godot body tests 16/16. Checked (orchestrator, ae57432e): vitest body 23/23, typecheck ok, bay_front34_tribe and bichhoo_close_front34_tribe read. PR 336.",
       "done": "2026-11-27T14:22:07.361Z",
