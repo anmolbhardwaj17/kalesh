@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:16:06.755Z",
+  "updated": "2026-12-01T20:16:06.986Z",
   "phases": [
     {
       "id": "P0",
@@ -24982,7 +24982,7 @@
     },
     {
       "id": "P2-631",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Stale street layers after a merge: catch a change to a layers input before it reaches main",
       "desc": "Found by P2-624: editing any file in the layers pass's own inputs (layers_inputs.gd OWN: tile_index.gd, tile_mesh.gd, buildings.gd, tile_reader.gd and others) stales every tile's layers file through the global key. P2-468 merged without rerunning the pass, and after P2-624 merged main in, all 389 tiles were stale again (a later merge, likely P2-627's world_stream.gd split, is in the key). Each stale merge costs the next baker an 85 minute pass under load. Fix: a quick check (shimmer.mjs layers --dry in verify --quick or the merge step) that fails when committed layers are stale, and narrow the global key to the files that change what the pass writes, so a refactor that moves code does not stale every tile.",
       "accept": [
