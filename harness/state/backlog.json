@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:48.233Z",
+  "updated": "2026-12-01T20:15:48.469Z",
   "phases": [
     {
       "id": "P0",
@@ -19937,7 +19937,7 @@
     },
     {
       "id": "P2-452",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Imported car 5 of 6: Renault Triber as mpv_tribe through the body intake, with its own wheels",
       "desc": "Car lane task: runs in .worktrees/cars, never touches golden street files (game/world, game/ai, game/render, vehicle_b.gdshader, vehicle_models.gd, vehicle_set.json) before P2-165. Replan RP-80 (owner 2026-11-25: \"How much time will it take to import all these cars in our game now?\" and \"I hope we'll use the proper wheels now from these models that I've shared\"). Scope: the body pack mpv_tribe (the parody name the reference task picked) from assets_inbox/vehicles_raw/renault_triber.glb, on the mono_fwd chassis; views in carbay only (bay_front, bay_rear, bay_side, bay_front34, bay_rear34, bay_chase, close shots). Read harness/design/VEHICLE_PLATFORM.md sections 6 and 9, decisions.md 2026-11-25 \"Imported body intake\" and 2026-11-26 \"Player Bichhoo cut gently\" and \"Traffic car detail by distance\", and copy what the Bichhoo import (P2-344) learned: write tools/vehicles/bodies/mpv_tribe.parts.json (parts by node or material, cuts only where the file is fused), run node tools/vehicles/build.mjs --body mpv_tribe, fit the chassis to the measured needs, the file's own wheels on the platform wheel nodes, the brand strip for the game pack, the body paint as the platform paint class (paints from the car list). Traffic levels keep only a simple cabin behind tinted glass; the full interior is in the player level, which the player's car and the nearest traffic cars use (decisions.md 2026-11-26). Write game/data/vehicles/platform/cars/mpv_tribe.json so --vehicle=mpv_tribe drives it, the course scenarios mpv_tribe_accel and mpv_tribe_brake, and platform_row_cost_mpv_tribe (a copy of platform_row_cost_bichhoo). If the reference task marked its licence not usable, skip this task with that reason. Checks: this task's scenarios and tests plus the replay fixture (car_accel, car_brake, auto_tip, scooter_stable); no verify --quick (car lane rule). One raw model loaded at a time (the machine load rule). Not in traffic here: the six join the sets after the golden gate in their own task. New to play: npm run play -- --vehicle=mpv_tribe. Pillar: Filmi, never cheap.",
       "accept": [
