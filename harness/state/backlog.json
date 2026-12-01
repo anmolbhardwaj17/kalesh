@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:32.842Z",
+  "updated": "2026-12-01T20:15:33.066Z",
   "phases": [
     {
       "id": "P0",
@@ -7804,7 +7804,7 @@
     },
     {
       "id": "P2-116",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "India Gate and far landmarks: last gaps",
       "desc": "From the P2-021 and P2-106 checks (partial, about 7.0; far levels now pale, not dark). Far landmarks at 2 to 2.5 km float on haze with no ground under them (Rashtrapati Bhavan's base hovers above the road end in kp_mid_west): add a distant ground or horizon plane, or fade bases into the haze. War Memorial: name tablets barely visible, the floating arc reads as a wire, the paving speckle (recheck after the P2-104 weeds fix, now merged). Canal water is a flat green plane: water material with reflections and ripples, coping and the fountains as in the photos. Red Fort far levels still saturated at 1 km; Jama Masjid distance views blocked (better camera points). Golden hour (recheck after P2-105, now merged). North and South Block as far landmarks (find the OSM and Wikidata ids). The bake timing test needs a whole bake on a calm machine. Owner 2026-11-15 on a Kartavya Path walk: 'this water looks very fake'. It is a flat grey-green plane with a flat tan strip for an edge. Build one real water material for all water in the game (canals, ponds, later the Yamuna): reflections of sky and trees (screen-space or a reflection probe), Fresnel (clear and see-through looking down, mirror-like at a low angle), normal-mapped ripples moving with the wind, depth tint and a visible shallow floor in the Central Vista canals, the fountains, a wet dark band and slight foam where water meets stone; the canal edge as a raised red sandstone coping with a real step down to the water, not a flat strip. Cheap enough for the M2 budget. Owner 2026-11-15: on the Kartavya Path walk a cream band in the red paving runs across the walk instead of following the road; paving bands and joints must follow the walk's direction (UV along the path), checked on the curved and straight walks.",
       "accept": [
