@@ -336,6 +336,27 @@
       "source": "https://github.com/makehumancommunity/mpfb2",
       "since": "P2-700",
       "note": "MPFB 2.0.18 in Blender 5.0.1, rig game_engine (manifest.json); the CC-BY pack items the game uses get their own lines (game/data/people/mh_licences.json)."
+    },
+    {
+      "id": "mh_hair_elvaerwyn",
+      "text": "Hair \"elvs_grump_hair\" by Elvaerwyn (MakeHuman community asset pack hair02), changed: fitted to the bodies, simplified, recoloured; in game as the crowd hair style m_slick",
+      "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
+      "source": "http://www.makehumancommunity.org/node/2796",
+      "since": "P2-706"
+    },
+    {
+      "id": "mh_hair_culturalibre_13",
+      "text": "Hair \"culturalibre_hair_13\" by culturalibre, after an original by ucupumar (MakeHuman community asset pack hair03), changed: fitted to the bodies, simplified, recoloured; in game as the crowd hair style f_pony",
+      "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
+      "source": "http://www.makehumancommunity.org/node/2421",
+      "since": "P2-706"
+    },
+    {
+      "id": "mh_hair_cc0",
+      "text": "Hair by culturalibre, Cortu, Elvaerwyn, RehmanPolanski and MargaretToigo (MakeHuman community asset pack hair01: culturalibre_hair_02, culturalibre_hair_05, cortu_short_messy_hair, elvs_french_braid_variation, rehmanpolanski_hair_bun_brown, toigo_blunt_bob, elvs_double_mh_braid), changed: fitted, simplified, recoloured",
+      "licence": "CC0 1.0 Universal (credited by choice)",
+      "source": "http://www.makehumancommunity.org/clothesgallery.html",
+      "since": "P2-706"
     }
   ]
 }

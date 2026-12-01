@@ -17,6 +17,10 @@
 // system assets, CC0, downloaded once into data/characters (pinned in data/SOURCES.json, sha256 checked) and its face
 // folders unzipped into tools/characters/cache/system); the
 // triangles they add to the near level are printed per body (FACE_TRIS or less).
+// P2-706: every outfit also wears the hair styles of its sex (game/data/people/hair.json, packs hair01 to hair03),
+// each decimated once before the fit to its `tris` (HAIR_TRIS or less) and painted slot 11 with its style index in the
+// colour's green; the near level's triangles per style are printed (hairTable) and every CC-BY style's author must be
+// in credits.json (checkHair).
 // The garment packs are unzipped once into tools/characters/cache/clothes/<pack> (gitignored). Blender: env BLENDER
 // (default /opt/homebrew/bin/blender) with MPFB 2.0.18 installed as an extension. Then: node tools/characters/crowd_build.mjs.
 import { spawnSync } from 'node:child_process';
@@ -35,6 +39,9 @@ const WARDROBE = 'game/data/people/wardrobe.json';
 const BODIES = 'game/data/people/bodies.json';
 const LICENCES = 'game/data/people/mh_licences.json';
 const CREDITS = 'game/data/credits.json';
+const HAIR = 'game/data/people/hair.json';
+// the heaviest hair style's near level triangles (P2-706 acceptance)
+export const HAIR_TRIS = 4000;
 export const USAGE = 'usage: node tools/characters/mh_dress.mjs [--bodies a,b] [--check-only] [--no-rows] [--help]';
 export const GAP_MM = 1;
 export const NEAR_TRIS = 30000;
@@ -69,6 +76,42 @@ export function systemAssets() {
   const r = spawnSync('unzip', ['-oq', zip, 'eyes/*', 'teeth/*', 'tongue/*', 'eyelashes/*', 'packs/*', '-d', SYSTEM], { encoding: 'utf8' });
   if (r.status !== 0) throw new Error(`unzip of the MakeHuman system assets failed: ${r.stderr}`);
   return SYSTEM;
+}
+
+/** The hair styles an outfit of `sex` wears (hair.json styles of that sex), as face parts of the job. */
+export function hairJob(hair, sex, mhcloOf) {
+  return (hair.styles || []).map((h, i) => ({ h, i })).filter(({ h }) => h.sex === sex)
+    .map(({ h, i }) => ({ id: h.id, slot: 'hair', style: i, mhclo: mhcloOf(h), ...(h.tris ? { tris: h.tris } : {}) }));
+}
+
+/** hair.json against the pack licences and credits.json (as checkWardrobe): the problems, empty when it passes. */
+export function checkHair(hair, licences, credits) {
+  const errs = [];
+  const creditText = (credits.lines || []).map((l) => `${l.text || ''} ${l.note || ''}`).join('\n');
+  const styles = hair.styles || [];
+  if (styles.length > 15) errs.push(`${styles.length} styles: the colour's green holds 15`);
+  for (const h of styles) {
+    const l = licenceOf(licences, h.pack, h.asset);
+    if (!l) { errs.push(`${h.id}: ${h.pack}/${h.asset} is not in mh_licences.json`); continue; }
+    if (h.licence !== l.row[1]) errs.push(`${h.id}: licence ${h.licence}, the pack says ${l.row[1]}`);
+    if (h.author !== l.row[2]) errs.push(`${h.id}: author ${h.author}, the pack says ${l.row[2]}`);
+    if (!['m', 'f'].includes(h.sex)) errs.push(`${h.id}: sex ${h.sex}`);
+    if (h.tris && h.tris > HAIR_TRIS) errs.push(`${h.id}: tris ${h.tris} over ${HAIR_TRIS}`);
+    if (/BY/i.test(String(l.row[1]))) {
+      for (const who of [l.row[2], l.row[3]].filter(Boolean)) if (!creditText.includes(who)) errs.push(`${h.id}: CC-BY author ${who} is not in credits.json`);
+    }
+  }
+  return errs;
+}
+
+/** The table of hair styles fitted per body (rows of {body, outfit, hair: [{id, tris}]}) as printed lines. */
+export function hairTable(rows) {
+  const lines = [];
+  for (const r of rows) for (const o of r.outfits || []) {
+    const hair = (o.face || []).filter((f) => f.slot === 'hair');
+    if (hair.length) lines.push(`hair ${r.name} ${o.id}: ${hair.map((f) => `${f.id} ${f.tris}`).join(', ')}`);
+  }
+  return lines;
 }
 
 /** The face parts of the job (absolute .mhclo paths). */
@@ -188,7 +231,7 @@ function unzipPack(dir, licences, pack) {
   const p = (licences.packs || []).find((x) => x.pack === pack);
   if (!p) throw new Error(`pack ${pack} is not in mh_licences.json`);
   const to = path.join(CACHE, pack);
-  if (fs.existsSync(path.join(to, 'clothes'))) return to;
+  if (fs.existsSync(path.join(to, 'clothes')) || fs.existsSync(path.join(to, 'hair'))) return to;
   fs.mkdirSync(to, { recursive: true });
   const r = spawnSync('unzip', ['-oq', path.join(dir, 'packs', p.zip), '-d', to], { encoding: 'utf8' });
   if (r.status !== 0) throw new Error(`unzip ${p.zip} failed: ${r.stderr}`);
@@ -206,7 +249,8 @@ function main() {
   const wardrobe = readJson(WARDROBE);
   const licences = readJson(LICENCES);
   const credits = readJson(CREDITS);
-  const bad = checkWardrobe(wardrobe, licences, credits);
+  const hair = readJson(HAIR);
+  const bad = [...checkWardrobe(wardrobe, licences, credits), ...checkHair(hair, licences, credits)];
   if (bad.length) { console.log(`mh_dress: wardrobe.json refused:\n  ${bad.join('\n  ')}`); process.exit(1); }
   const bodies = readJson(BODIES);
   const { rows, pairs } = outfitRows(bodies, wardrobe);
@@ -219,7 +263,8 @@ function main() {
     const base = baseOf(f.name);
     const outfits = args.checkOnly ? [] : pairs.filter((p) => p[0] === base).map(([, oid]) => {
       const o = wardrobe.outfits.find((x) => x.id === oid);
-      return { id: oid, base: `${base}__${oid}`, out: path.join(MH_SRC, `${base}__${oid}.fbx`), face, garments: o.items.map((id) => {
+      const hairOf = (h) => path.join(unzipPack(dir, licences, h.pack), 'hair', h.asset, `${h.asset}.mhclo`);
+      return { id: oid, base: `${base}__${oid}`, out: path.join(MH_SRC, `${base}__${oid}.fbx`), face: [...face, ...hairJob(hair, o.sex, hairOf)], garments: o.items.map((id) => {
         const r = item(id);
         return { id, slot: r.slot, mhclo: path.join(unzipPack(dir, licences, r.pack), 'clothes', r.asset, `${r.asset}.mhclo`) };
       }) };
@@ -251,8 +296,10 @@ function main() {
   let dressed = 0;
   for (const b of out) {
     for (const o of b.outfits || []) {
-      const ft = (o.face || []).reduce((a, f) => a + f.tris, 0);
-      console.log(`face ${b.name} ${o.id}: ${(o.face || []).map((f) => `${f.id} ${f.tris} tris${f.trisBefore !== f.tris ? ` (of ${f.trisBefore})` : ''}`).join(', ')}; ${ft} added to the near level (${FACE_TRIS} or less: ${ft <= FACE_TRIS ? 'pass' : 'FAIL'})`);
+      const parts = (o.face || []).filter((f) => f.slot !== 'hair');
+      const ft = parts.reduce((a, f) => a + f.tris, 0);
+      for (const f of (o.face || []).filter((x) => x.slot === 'hair' && x.tris > HAIR_TRIS)) b.error = b.error || `hair ${f.id} ${f.tris} triangles over ${HAIR_TRIS}`;
+      console.log(`face ${b.name} ${o.id}: ${parts.map((f) => `${f.id} ${f.tris} tris${f.trisBefore !== f.tris ? ` (of ${f.trisBefore})` : ''}`).join(', ')}; ${ft} added to the near level (${FACE_TRIS} or less: ${ft <= FACE_TRIS ? 'pass' : 'FAIL'})`);
       if (ft > FACE_TRIS) b.error = b.error || `face parts ${ft} triangles over ${FACE_TRIS}`;
     }
     const ok = !b.error && b.gapMm != null && b.gapMm <= GAP_MM && b.vertices[0] === b.vertices[1];
@@ -262,6 +309,7 @@ function main() {
     console.log(`${ok ? 'pass' : 'FAIL'} ${b.name}: recreated ${b.vertices ? b.vertices.join(' vs ') : '?'} vertices, largest gap ${b.gapMm ?? '?'} mm (mean ${b.meanGapMm ?? '?'} mm), ${b.bones} bones${fits.length ? `; ${fits.join('; ')}` : ''}${b.error ? `  ERROR ${b.error}\n${b.trace}` : ''}`);
     for (const o of b.outfits || []) fs.writeFileSync(path.join(MH_SRC, `${o.id ? `${b.name}__${o.id}` : b.name}.fbx.import`), mhImport(`${b.name}__${o.id}.fbx`));
   }
+  for (const l of hairTable(out)) console.log(l);
   const secs = ((Date.now() - t0) / 1000).toFixed(1);
   console.log(`mh_dress: ${out.length - fails} of ${out.length} bodies recreated within ${GAP_MM} mm; ${dressed} dressed files in ${secs} s`);
   if (fails) process.exit(1);

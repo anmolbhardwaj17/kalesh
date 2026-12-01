@@ -14,6 +14,9 @@ const Life := preload("res://ai/people_life.gd")
 const Files := preload("res://characters/crowd/crowd_files.gd")
 const CrowdSkin := preload("res://characters/crowd/crowd_skin.gd")
 const SHADER := preload("res://characters/crowd/crowd_body.gdshader")
+## P2-706: the hair cards' surface (a MakeHuman body's second surface at the near and mid levels) and their textures
+const HAIR_SHADER := preload("res://characters/crowd/crowd_hair.gdshader")
+const HAIR_TEX := "res://characters/crowd/skin/hair_array.png"
 const DATA := "res://data/people/bodies.json"
 ## Metres of hysteresis at a detail level's line, and how many people are checked for their level each tick.
 const HYST_M := 1.5
@@ -206,8 +209,20 @@ func _add_body(built: Dictionary, bounds: AABB) -> void:
 		clip_ids.append(c)
 		clips[c] = k
 	mat.set_shader_parameter("clip_rows", rows)
-	var levels := []
+	# P2-706: a body whose levels carry a hair surface draws it with a copy of its material on the hair shader
 	var meshes: Array = built.meshes
+	var hair_mat: ShaderMaterial = null
+	for m: Mesh in meshes:
+		if m.get_surface_count() > 1 and hair_mat == null:
+			hair_mat = ShaderMaterial.new()
+			hair_mat.shader = HAIR_SHADER
+			for u: Dictionary in SHADER.get_shader_uniform_list():
+				var v: Variant = mat.get_shader_parameter(u.name)
+				if v != null:
+					hair_mat.set_shader_parameter(u.name, v)
+			if ResourceLoader.exists(HAIR_TEX):
+				hair_mat.set_shader_parameter("hair_tex", load(HAIR_TEX))
+	var levels := []
 	for l in meshes.size():
 		var mm := MultiMesh.new()
 		mm.transform_format = MultiMesh.TRANSFORM_3D
@@ -219,13 +234,17 @@ func _add_body(built: Dictionary, bounds: AABB) -> void:
 		var node := MultiMeshInstance3D.new()
 		node.name = "people_%s_lod%d" % [id, l]
 		node.multimesh = mm
-		node.material_override = mat
+		if hair_mat != null and (meshes[l] as Mesh).get_surface_count() > 1:
+			(meshes[l] as ArrayMesh).surface_set_material(0, mat)
+			(meshes[l] as ArrayMesh).surface_set_material(1, hair_mat)
+		else:
+			node.material_override = mat
 		node.custom_aabb = bounds
 		node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if SHADOW[mini(l, SHADOW.size() - 1)] else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		add_child(node)
 		levels.append({"mm": mm, "node": node, "people": PackedInt32Array(), "to": float((built.lod_to as PackedFloat32Array)[l])})
 	bodies[id] = {"id": id, "sex": str(built.get("sex", "m")), "paint": str(built.get("paint", "look")), "stand_in": bool(built.get("stand_in", false)),
-		"rest_height": float(built.rest_height), "clips": clips, "clip_ids": clip_ids, "material": mat, "levels": levels,
+		"rest_height": float(built.rest_height), "clips": clips, "clip_ids": clip_ids, "material": mat, "hair_material": hair_mat, "levels": levels,
 		"lod_tris": built.lod_tris, "skin_age": CrowdSkin.skin_age(id)}
 	body_ids.append(id)
 
@@ -281,6 +300,11 @@ func add(body: String, texels: PackedColorArray) -> int:
 		# P2-704: a skin age of -1 is the body's own (skin_age)
 		if k == 10 and t.g < 0.0:
 			t.g = float(bodies[body].get("skin_age", 0.0))
+		# P2-706: a kid body wears its sex's kid hair style
+		if k == 12 and str(body).contains("kid"):
+			var ks := Looks.kid_style(Looks.hair_data(), str(bodies[body].sex))
+			if ks >= 0:
+				t = Color(float(ks), 0.0, t.b, t.a)
 		_look_img.set_pixel(k, id, t)
 	_look_dirty = true
 	count += 1
@@ -416,7 +440,7 @@ func tick(dt: float, cam: Vector3, camera: Camera3D = null) -> void:
 		_look_tex.update(_look_img)
 		_look_dirty = false
 	for id in body_ids:
-		(bodies[id].material as ShaderMaterial).set_shader_parameter("people_t", time)
+		set_param(id, "people_t", time)
 	for n in mini(LEVEL_CHECKS, capacity):
 		_next_check = (_next_check + 1) % capacity
 		if _alive[_next_check] != 0:
@@ -427,9 +451,16 @@ func tick(dt: float, cam: Vector3, camera: Camera3D = null) -> void:
 ## rim that reads a silhouette by day is turned down, or a white shirt glows in a dark street.
 func set_night(night: float) -> void:
 	for id in body_ids:
-		var m: ShaderMaterial = bodies[id].material
-		m.set_shader_parameter("rim_gain", lerpf(0.25, 0.06, night))
-		m.set_shader_parameter("cloth_gain", lerpf(0.8, 0.5, night))
+		set_param(id, "rim_gain", lerpf(0.25, 0.06, night))
+		set_param(id, "cloth_gain", lerpf(0.8, 0.5, night))
+
+
+## A shader parameter of `body`'s material and (P2-706) of its hair material when it has one.
+func set_param(body: String, param: String, v: Variant) -> void:
+	(bodies[body].material as ShaderMaterial).set_shader_parameter(param, v)
+	var h: Variant = bodies[body].get("hair_material")
+	if h != null:
+		(h as ShaderMaterial).set_shader_parameter(param, v)
 
 
 ## Every person's detail level at once (a camera cut: a teleport, a shot).

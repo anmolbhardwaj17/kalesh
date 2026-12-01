@@ -146,7 +146,7 @@ func _build() -> String:
 		var res := Resource.new()
 		res.set_meta("crowd", {
 			"id": id, "meshes": r.meshes, "clips_file": clips_file, "body": body, "binds": r.binds, "bone_texels": r.bone_texels, "rest_height": r.rest_height,
-			"lod_tris": r.lod_tris, "lod_to": r.lod_to, "paint": str(b.get("paint", "look")), "sex": str(b.get("sex", "m")),
+			"lod_tris": r.lod_tris, "hair_tris": r.get("hair_tris", PackedInt32Array()), "lod_to": r.lod_to, "paint": str(b.get("paint", "look")), "sex": str(b.get("sex", "m")),
 			"stand_in": bool(b.get("standIn", false)), "weight": float(b.get("weight", 1.0)), "has_uv": r.has_uv, "albedo": str(b.get("albedo", "")), "tailor": b.get("tailor", {}), "axes": r.axes,
 			"source": "Built by characters/tools/build_crowd.gd from %s" % _scene_path(b, "a"),
 		})
@@ -156,6 +156,7 @@ func _build() -> String:
 		var img: Image = r.bones
 		print("body %s: %d vertices, levels %s triangles, %d binds, bone image %d x %d, height %.3f m, %d ms" % [id, r.vertices,
 			str(r.lod_tris), r.binds, img.get_width(), img.get_height(), r.rest_height, Time.get_ticks_msec() - t0])
+		print("body %s: hair triangles by level %s" % [id, str(r.get("hair_tris", PackedInt32Array()))])
 		print("body %s: parts %s, %d texels a bind, worst non-rigid %.5f" % [id, str(r.get("parts", {})), r.bone_texels, r.rigid_err])
 		for c: String in r.clips:
 			var k: Dictionary = r.clips[c]

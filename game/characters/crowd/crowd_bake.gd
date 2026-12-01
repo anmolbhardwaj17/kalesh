@@ -39,6 +39,12 @@ const SLOT_BASE := 10.0
 ## the face parts (7 eye, 8 lash, 9 teeth, 10 tongue), drawn only by the first (near) level.
 const SLOT_SCALE := 16.0
 const FACE_SLOT := 7
+## P2-706: the hair styles' slot (mh_dress_blender.py) and the share of a slot their style index takes in the rest's w;
+## hair is its own surface of the near and mid levels (crowd_hair.gdshader, alpha scissor), never of the body's
+const HAIR_SLOT := 11
+const HAIR_STYLE_K := 32.0
+## the mid level's hair shell: this share of the near level's hair triangles (the engine's simplifier)
+const HAIR_MID := 0.3
 
 
 ## The body of `scene` (an instantiated model) baked with `clips` (bodies.json `clips`) and `lods`
@@ -196,9 +202,14 @@ static func bake(scene: Node, clips: Dictionary, lods: Array, retarget := false,
 	var levels := _lods(merged, lods, bool(opts.get("cap", false)))
 	if bool(opts.get("parts", false)):
 		parts = Parts.add(merged, levels, sk, bind_bone, opts).parts
+	# P2-706: the hair styles' triangles, the near level's whole and the mid level's lighter shell
+	var hair_levels := _hair_lods(merged, levels.size())
+	var hair_tris := PackedInt32Array()
 	for i in levels.size():
-		meshes.append(Pack.mesh(merged, levels[i], bool(opts.get("lean", false))))
+		var hl: PackedInt32Array = hair_levels[i]
+		meshes.append(Pack.mesh(merged, levels[i], bool(opts.get("lean", false)), hl))
 		lod_tris.append((levels[i] as PackedInt32Array).size() / 3)
+		hair_tris.append(hl.size() / 3)
 		lod_to.append(float((lods[i] as Dictionary).get("to", 100.0)))
 	# where the tailor of crowd_body.gdshader works: the arm axis' height and depth, the leg axis' distance from the
 	# middle, the chest's middle depth (rest pose, model metres)
@@ -210,7 +221,7 @@ static func bake(scene: Node, clips: Dictionary, lods: Array, retarget := false,
 		axes = [arm.origin.y, arm.origin.z, absf((root_xf * sk.get_bone_global_rest(ul)).origin.x), -0.02]
 	return {"ok": true, "error": "", "meshes": meshes, "bones": img, "clips": table, "binds": binds, "axes": axes,
 		"rest_height": snappedf(float(merged.top) - float(merged.bottom), 0.001), "lod_tris": lod_tris, "lod_to": lod_to,
-		"vertices": (merged.pos as PackedVector3Array).size(), "has_uv": not (merged.uv as PackedVector2Array).is_empty(), "parts": parts,
+		"hair_tris": hair_tris, "vertices": (merged.pos as PackedVector3Array).size(), "has_uv": not (merged.uv as PackedVector2Array).is_empty(), "parts": parts,
 		"bone_texels": texels, "rigid_err": rigid_err}
 
 
@@ -478,7 +489,11 @@ static func _merge(mesh: Mesh, skin: Skin, sk: Skeleton3D, bind_bone: PackedInt3
 			rest.append(p[v].y)
 			rest.append(p[v].z)
 			if slotted:
-				rest.append(SLOT_BASE + float(roundi(col[v].srgb_to_linear().r * SLOT_SCALE)))
+				var slot := roundi(col[v].srgb_to_linear().r * SLOT_SCALE)
+				# P2-706: a hair vertex (slot HAIR_SLOT) carries its style (game/data/people/hair.json) in the green, kept in
+				# the rest's w as style / HAIR_STYLE_K over its slot (crowd_body.gdshader hair_style)
+				var style := float(roundi(col[v].srgb_to_linear().g * SLOT_SCALE)) / HAIR_STYLE_K if slot == HAIR_SLOT else 0.0
+				rest.append(SLOT_BASE + float(slot) + style)
 			else:
 				rest.append(clampf((absf(p[v].x) - sh) / maxf(wr - sh, 1e-3), 0.0, 1.5) if r in [REGIONS.arm, REGIONS.hand] else 0.0)
 		if has_uv:
@@ -543,7 +558,8 @@ static func _lods(merged: Dictionary, lods: Array, cap := false) -> Array:
 	# P2-705: the face parts (slots FACE_SLOT on) belong to the near level only: every level is chosen from the body
 	# without them, and the first level gets them back whole (mid and far add no triangle)
 	var parts := Pack.face_split(merged, SLOT_BASE + float(FACE_SLOT) - 0.5)
-	var face: PackedInt32Array = parts[1]
+	# P2-706: the hair (slot HAIR_SLOT) is no level's body surface (_hair_lods)
+	var face: PackedInt32Array = Pack.face_split({"rest": merged.rest, "idx": parts[1]}, SLOT_BASE + float(HAIR_SLOT) - 0.5)[0]
 	if not face.is_empty():
 		full = parts[0]
 	var im := ImporterMesh.new()
@@ -576,3 +592,48 @@ static func _lods(merged: Dictionary, lods: Array, cap := false) -> Array:
 
 
 ## One detail level as a mesh: only the vertices its triangles use.
+
+
+## (P2-706) The hair surface's index list of each of `n` levels: the near level every style whole, the mid level each
+## style simplified to about HAIR_MID of it (one style at a time, so no style borrows another's vertices), the rest none.
+static func _hair_lods(merged: Dictionary, n: int) -> Array:
+	var hair: PackedInt32Array = Pack.face_split(merged, SLOT_BASE + float(HAIR_SLOT) - 0.5)[1]
+	var out := []
+	for i in n:
+		out.append(PackedInt32Array())
+	if hair.is_empty() or n == 0:
+		return out
+	out[0] = hair
+	if n < 2:
+		return out
+	var rest: PackedFloat32Array = merged.rest
+	var by_style := {}
+	for t in range(0, hair.size(), 3):
+		var st := roundi((rest[hair[t] * 4 + 3] - SLOT_BASE - float(HAIR_SLOT)) * HAIR_STYLE_K)
+		if not by_style.has(st):
+			by_style[st] = PackedInt32Array()
+		var l: PackedInt32Array = by_style[st]
+		l.append(hair[t])
+		l.append(hair[t + 1])
+		l.append(hair[t + 2])
+		by_style[st] = l
+	var mid := PackedInt32Array()
+	for st: int in by_style:
+		var full: PackedInt32Array = by_style[st]
+		var im := ImporterMesh.new()
+		var arr := []
+		arr.resize(Mesh.ARRAY_MAX)
+		arr[Mesh.ARRAY_VERTEX] = merged.pos
+		arr[Mesh.ARRAY_NORMAL] = merged.nrm
+		arr[Mesh.ARRAY_INDEX] = full
+		im.add_surface(Mesh.PRIMITIVE_TRIANGLES, arr)
+		im.generate_lods(60.0, 25.0, [])
+		var want := int(float(full.size() / 3) * HAIR_MID)
+		var best := full
+		for k in im.get_surface_lod_count(0):
+			var c := im.get_surface_lod_indices(0, k)
+			if absi(c.size() / 3 - want) < absi(best.size() / 3 - want):
+				best = c
+		mid.append_array(best)
+	out[1] = mid
+	return out

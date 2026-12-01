@@ -59,7 +59,16 @@ static func write_quat(data: PackedFloat32Array, width: int, row: int, mats: Arr
 
 ## `lean` (P2-702, a MakeHuman row with no parts): the rest channel in half floats and the position, normal and UV
 ## compressed (Godot's compressed attributes: 16 bits in the mesh's box), so a mesh file is about two thirds the size.
-static func mesh(merged: Dictionary, idx: PackedInt32Array, lean := false) -> ArrayMesh:
+## P2-706: `hair` (index list, may be empty) becomes a second surface, drawn by crowd_hair.gdshader (crowd_bodies.gd).
+static func mesh(merged: Dictionary, idx: PackedInt32Array, lean := false, hair := PackedInt32Array()) -> ArrayMesh:
+	var mesh := ArrayMesh.new()
+	for part: PackedInt32Array in ([idx, hair] if not hair.is_empty() else [idx]):
+		var sa := _surface(merged, part, lean)
+		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, sa[0], [], {}, int(sa[1]))
+	return mesh
+
+
+static func _surface(merged: Dictionary, idx: PackedInt32Array, lean: bool) -> Array:
 	var map := {}
 	var pos := PackedVector3Array()
 	var nrm := PackedVector3Array()
@@ -109,9 +118,7 @@ static func mesh(merged: Dictionary, idx: PackedInt32Array, lean := false) -> Ar
 			| (Mesh.ARRAY_CUSTOM_RGBA8_UNORM << Mesh.ARRAY_FORMAT_CUSTOM1_SHIFT) \
 			| (Mesh.ARRAY_CUSTOM_RGBA8_UNORM << Mesh.ARRAY_FORMAT_CUSTOM2_SHIFT) \
 			| Mesh.ARRAY_FLAG_COMPRESS_ATTRIBUTES
-	var mesh := ArrayMesh.new()
-	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr, [], {}, flags)
-	return mesh
+	return [arr, flags]
 
 
 ## (P2-705) The index list of `merged` split into [the body's triangles, the face parts' triangles]: a face part

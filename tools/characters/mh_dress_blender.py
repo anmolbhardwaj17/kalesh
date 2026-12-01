@@ -28,7 +28,7 @@ from bl_ext.blender_org.mpfb.services.humanservice import HumanService
 from bl_ext.blender_org.mpfb.services.targetservice import TargetService
 
 SLOTS = {'skin': 0, 'top': 1, 'bottom': 2, 'feet': 3, 'over': 4, 'head': 5, 'hand': 6,
-         'eye': 7, 'lash': 8, 'teeth': 9, 'tongue': 10}
+         'eye': 7, 'lash': 8, 'teeth': 9, 'tongue': 10, 'hair': 11}
 # the slot rides in the colour's red as slot / SLOT_SCALE (P2-705: 16, so the face parts' slots 7 to 10 fit under 1)
 SLOT_SCALE = 16.0
 
@@ -77,12 +77,14 @@ def select_only(objs, active):
     bpy.context.view_layer.objects.active = active
 
 
-def paint_slot(obj, slot):
+def paint_slot(obj, slot, style=0):
+    # P2-706: a hair style's index (game/data/people/hair.json) rides in the green as style / SLOT_SCALE
     me = obj.data
     attr = me.color_attributes.get('slot') or me.color_attributes.new(name='slot', type='FLOAT_COLOR', domain='POINT')
     v = SLOTS[slot] / SLOT_SCALE
+    g = style / SLOT_SCALE
     for d in attr.data:
-        d.color = (v, 0.0, 0.0, 1.0)
+        d.color = (v, g, 0.0, 1.0)
     me.color_attributes.active_color = attr
     me.color_attributes.render_color_index = me.color_attributes.find('slot')
 
@@ -477,6 +479,7 @@ def add_face(human, parts):
         c['kalesh_src_tris'] = int(g.get('trisSource', 0))
         c['kalesh_squash'] = float(g.get('squash', 0.0))
         c['kalesh_back'] = float(g.get('back', 0.0))
+        c['kalesh_style'] = int(g.get('style', 0))
         out.append(c)
     return out
 
@@ -536,7 +539,7 @@ def finish_face(human, parts):
             while c.modifiers.find('decimate') > 0:
                 bpy.ops.object.modifier_move_up(modifier='decimate')
             bpy.ops.object.modifier_apply(modifier='decimate')
-        paint_slot(c, c['kalesh_slot'])
+        paint_slot(c, c['kalesh_slot'], c['kalesh_style'])
         c.data.materials.clear()
         mat = bpy.data.materials.get('slot_' + c['kalesh_slot']) or bpy.data.materials.new('slot_' + c['kalesh_slot'])
         c.data.materials.append(mat)
@@ -647,6 +650,15 @@ def decimate_part(g, out_dir):
     mod.use_collapse_triangulate = True
     select_only([o], o)
     bpy.ops.object.modifier_apply(modifier='decimate')
+    # P2-706: a decimated hair card leaves faces of no area and loose vertices that an importer drops, so the .mhclo
+    # rows would outnumber the vertices: take them out here
+    bm = bmesh.new()
+    bm.from_mesh(o.data)
+    bmesh.ops.dissolve_degenerate(bm, dist=1e-6, edges=bm.edges[:])
+    bmesh.ops.delete(bm, geom=[v for v in bm.verts if not v.link_faces], context='VERTS')
+    bm.to_mesh(o.data)
+    bm.free()
+    o.data.update()
     kd = KDTree(len(orig))
     for i, co in enumerate(orig):
         kd.insert(co, i)

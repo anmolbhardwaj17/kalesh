@@ -27,6 +27,16 @@
     "#aeaaa3",
     "#5e5a57"
   ],
+  "hairColours": [
+    {"id": "black", "col": "#15110f", "share": {"young": 0.62, "adult": 0.55, "elder": 0.12}},
+    {"id": "dark_brown", "col": "#2b1d15", "share": {"young": 0.25, "adult": 0.25, "elder": 0.06}},
+    {"id": "brown", "col": "#4a3122", "share": {"young": 0.1, "adult": 0.07, "elder": 0.02}},
+    {"id": "grey", "col": "#7a756e", "share": {"young": 0.01, "adult": 0.1, "elder": 0.35}},
+    {"id": "white", "col": "#cbc6bc", "share": {"young": 0.0, "adult": 0.01, "elder": 0.3}},
+    {"id": "henna", "col": "#7c3018", "share": {"young": 0.02, "adult": 0.02, "elder": 0.15}}
+  ],
+  "hairThinElder": 0.2,
+  "_hairColours": "P2-706: the hair colour dial by age band (crowd_looks.gd hair_colour): black most, grey and white with age, henna red for some elders (a henna rinse over grey, mostly women in life; drawn evenly here, never by role, look or tone). Kids draw as young.",
   "hairline": {
     "m": {
       "front": [
