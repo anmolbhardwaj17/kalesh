@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:51.478Z",
+  "updated": "2026-12-01T20:15:51.712Z",
   "phases": [
     {
       "id": "P0",
@@ -21225,7 +21225,7 @@
     },
     {
       "id": "P2-492",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Text system and the wordmark end card as shared style data",
       "desc": "Reel lane task (lane reel, .worktrees/reel). Replan RP-109. Replaces the text and end card part of P2-170 (skipped 19 Nov). Pillar: 2 Filmi, never cheap (the same title style serves mission intros and cutscene subtitles later). Audit R16, R17; owner decisions 8, 10, 11. game/data/cine/text_styles.json is the one source: the location title (top right, appearing whole, three lines: line 1 unchanged, lines 2 and 3 at 26 px on a 1080 wide frame), the subtitle (plain translucent box, white or yellow, no shadow, no rounded box, no colour block), the one hook line, and the safe rectangles per platform (Instagram 9:16 with the top 10 percent and bottom 20 percent clear; 16:9; the cover grid 1080 by 1440). The Remotion text layers read it; the in-game title and subtitle layers of P3-003 read it later. End card: the owner's wordmark (public/assets/keyart/keyart_kalesh_wordmark.webp) on a clean dark field for 1.2 s, keyed with a tighter key until a wordmark on pure black arrives (a request card via assets.mjs, never waited for). A phone-size preview sheet (the frame at 390 px wide) for judging sizes, as the owner asked instead of a phone check.",
       "accept": [
