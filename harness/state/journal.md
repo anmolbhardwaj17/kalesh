@@ -1544,3 +1544,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-01 13:01 [P2-703] partial closed: Closed by P2-737: all 23 outfit rows clean of skin through cloth, tee hems and neckline even. Dress tool merged in PR #458.
 - 2026-12-01 13:02 [P2-704] start (attempt 1): Skin shader on the new bodies: a tone dial with age, tan and blush layers
 - 2026-12-01 14:04 [P2-738] added: P2-704 round 2: male cheek reading, tan line, t1 swatch, skin board view (type system)
+- 2026-12-01 14:21 [P2-704] failed attempt 1: npm test red (crowd_bodies.gd 630 lines, limit 600); critic 6.56 and 6.69 under 7.0: no pores or fine normal at 1.5 m, no age spots, tan line not visible, t0 to t2 too red; skin_tones and dusk shots share names; skin_cost gpuMs null
