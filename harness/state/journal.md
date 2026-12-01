@@ -1675,3 +1675,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-02 01:45 [P2-454] edited: title, desc+, accept
 - 2026-12-02 01:45 [P2-639] edited: desc+, accept
 - 2026-12-02 01:45 [P2-058] edited: title, desc+, accept
+- 2026-12-02 01:45 [P2-308] edited: title, desc, accept
