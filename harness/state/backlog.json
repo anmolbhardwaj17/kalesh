@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:25.157Z",
+  "updated": "2026-12-01T20:15:25.378Z",
   "phases": [
     {
       "id": "P0",
@@ -4487,7 +4487,7 @@
     },
     {
       "id": "P2-036",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Asset library batch 2: the rest of the prop redo list, street furniture and signage as real meshes",
       "desc": "Rewritten by the audit plan 2026-11-15 (system audit S1, S17, S18; replaces the code kit of P2-110 and the original scope of this task). After the golden street passes (P2-165), take every remaining visible prop kind of the pilot through the asset library and intake (P2-148, P2-150) worst first by critic score: guard hut, barricade, fuel kiosk, e-rickshaw, stand sign, generator, booth, ITO skywalk, Kartavya lantern, subway mouth, AC, roof tank, gate, street lamp, flyover piers and onward (node harness/bin/reality.mjs list), plus the kinds this task first named: electric poles with wires and transformer boxes, streetlights by area, traffic signals with countdown timers, green direction boards and gantries, DTC bus shelters, police barricades and jersey barriers, bollards, dustbins, phone and fibre boxes, hoardings and wall ads (invented brands), political posters; and the missing kinds (bus stop, MCD bin, police booth, tea stall, entrance steps). Wires, poles and other parametric shapes may stay code; everything else is a mesh from CC0 libraries, AI image-to-3D or owner uploads under their contract. Each breakable kind carries its break plan (named parts, collision, mass, strength) for P3. Night lights on lanterns, booths, kiosks, foot over bridges and flyover undersides. Placed by the recipes of P2-013. No real brand or real person on any sign.",
       "accept": [
