@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:21.546Z",
+  "updated": "2026-12-01T20:15:21.791Z",
   "phases": [
     {
       "id": "P0",
@@ -2848,7 +2848,7 @@
     },
     {
       "id": "P2-018",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Map inspector step 4: the area view and the landmark view",
       "desc": "DELHI_WORLD.md \"Map inspector: area view\" and section 10 \"Inspector views\"; MAP_REPAIR.md build order, step 4. The area view: the map coloured by area; click an area to see its profile fields with their evidence lines and a generated block preview; edit a field. The landmark view: tier icons, fly to, the registry entry, the flags; the pilot candidates with their proposed tiers, and the name-fallback matches as a filter. Every edit writes an override file (areas or landmarks) and an inbox entry with source inspector. Pillar: the city opens up (Anmol can correct how an area or a landmark is read).",
       "accept": [
