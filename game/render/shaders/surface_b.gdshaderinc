@@ -896,8 +896,6 @@ void fragment() {
 	vec2 tuv_dx = dFdx(tuv);
 	vec2 tuv_dy = dFdy(tuv);
 #ifdef SURF_SETS
-	vec3 ss_wdx = dFdx(wpos);
-	vec3 ss_wdy = dFdy(wpos);
 	bool ss_done = false;
 #endif
 #endif
@@ -962,23 +960,20 @@ void fragment() {
 				hgt = luma(st) * 0.02;
 			}
 #ifdef SURF_SETS
+#ifndef KIT_SHELL
+			// (P2-761) modules only: the shells draw the owner's wall image below as the switch off does, their brick in the
+			// sets' palette tone (one multiply): the variant's cost was its register load on every pixel it draws, not
+			// its reads, and the shells are most of a street's wall pixels (the scan on a shell was a fade past 35 m)
 			if (sets_on > 0.5 && vertical && (L == 0 || L == 1 || L == 3) && mode == 1 && length(VERTEX) < 120.0) {
 				// (P2-744) the scanned sets: brick on brick walls, cement render on grey ones, the kit's coat on the rest with
 				// its second coat in patches; two draws of each against repeats and the owner's wall image as the building
-				// scale variation over them; relief from the set's normal, faded out by 35 m (none on shells); the wear and grime below
+				// scale variation over them; relief from the set's normal, faded out by 35 m; the wear and grime below
 				// stay on top
 				float wd = length(VERTEX);
 				float bo = hash12(tint.rg * 71.0 + tint.b * 19.0 + 0.7);
 				int s1 = L == 1 ? 3 : (L == 3 ? 4 : set_wall.x);
 				int s2 = set_wall.y;
-#ifdef KIT_SHELL
-				// (P2-760) no relief on the shells (the modules' ends at 35 m): the shells are most of a street's wall pixels
-				// and the walk-up fronts are modules; a constant 0, so the shell variant compiles no relief reads at all
-				// (measured: 25 m left the busiest frame at 2.13 and 2.15 ms against 2.0)
-				float nf = 0.0;
-#else
 				float nf = 1.0 - smoothstep(20.0, 35.0, wd);
-#endif
 				bool full = nf > 0.0;
 				// (P2-760) the scan is read to 50 m (faded from 35 m to its mean: past that a 2 m tile is a few pixels of
 				// mip and most of a street view's wall pixels are there); the second draw blends only inside the relief
@@ -988,39 +983,34 @@ void fragment() {
 				float pick = full ? smoothstep(0.35, 0.65, pv) : smoothstep(0.47, 0.53, pv);
 				// the second coat in patches a few metres across (a ragged edge from a finer noise)
 				float pz = (L == 0 && sf > 0.0) ? smoothstep(0.6, 0.66, vnoise(tuv * 0.16 + vec2(bo * 13.0, 7.0)) + 0.05 * (vnoise(tuv * 1.3 + 3.0) - 0.5)) * sf : 0.0;
-				vec3 alb = ss_mean(s1);
+				// (P2-761, lean: one set read a pixel) the coat that holds the pixel is read; across the patch edge it
+				// fades to the other coat's mean (the bay's colour), so the edge stays soft with no second read
+				bool p2 = pz >= 0.5;
+				int sl = p2 ? s2 : s1;
+				vec3 alb = ss_mean(sl);
 				vec3 nts = vec3(0.0, 0.0, 1.0);
 				vec3 orm = vec3(1.0);
-				vec3 sc = col;
-				if (pz < 0.999) {
-					if (sf > 0.0) {
-						vec3 ra = vec3(0.0);
-						ss_read(s1, tuv, tuv_dx, tuv_dy, pick, bo, full, ra, nts, orm);
-						alb = mix(alb, ra, sf);
-					}
-					if (s1 == 3) {
-						// old brick in the palette's tone (set_gain), a little per building (fired darker or paler), and
-						// (P2-760) its wear: kiln tone in patches a metre or two across (some bricks browner, some paler)
-						// and soot in soft drifts running down the wall (the grime at the foot is the wear below)
-						float bv = fbm(tuv * 0.37 + vec2(bo * 9.0, 3.1));
-						vec3 bt = alb * set_gain[3] * mix(0.86, 1.08, bo) * mix(vec3(1.0), vec3(1.05, 0.98, 0.9), step(0.6, fract(bo * 7.3)));
-						bt *= mix(vec3(0.86, 0.9, 0.97), vec3(1.1, 1.06, 0.95), smoothstep(0.3, 0.7, bv));
-						float soot = smoothstep(0.5, 0.7, fbm(tuv * vec2(0.3, 0.14) + vec2(bo * 5.0, 1.7)));
-						sc = mix(bt, vec3(luma(bt)) * vec3(0.6, 0.56, 0.53), soot * 0.6);
-					} else {
-						sc = ss_coat(base, alb, s1, 0.45);
-					}
+				if (sf > 0.0) {
+					vec3 ra = vec3(0.0);
+					ss_read(sl, tuv, tuv_dx, tuv_dy, pick, p2 ? fract(bo * 7.7) : bo, full, ra, nts, orm);
+					alb = mix(alb, ra, sf);
 				}
-				if (pz > 0.001) {
-					vec3 alb2 = vec3(0.0);
-					vec3 nts2 = vec3(0.0, 0.0, 1.0);
-					vec3 orm2 = vec3(1.0);
-					ss_read(s2, tuv, tuv_dx, tuv_dy, pick, fract(bo * 7.7), full, alb2, nts2, orm2);
+				vec3 sc;
+				if (sl == 3) {
+					// old brick in the palette's tone (set_gain), a little per building (fired darker or paler), and
+					// (P2-760) its wear: kiln tone in patches a metre or two across (some bricks browner, some paler)
+					// and soot in soft drifts running down the wall (the grime at the foot is the wear below)
+					float bv = fbm(tuv * 0.37 + vec2(bo * 9.0, 3.1));
+					vec3 bt = alb * set_gain[3] * mix(0.86, 1.08, bo) * mix(vec3(1.0), vec3(1.05, 0.98, 0.9), step(0.6, fract(bo * 7.3)));
+					bt *= mix(vec3(0.86, 0.9, 0.97), vec3(1.1, 1.06, 0.95), smoothstep(0.3, 0.7, bv));
+					float soot = smoothstep(0.5, 0.7, fbm(tuv * vec2(0.3, 0.14) + vec2(bo * 5.0, 1.7)));
+					sc = mix(bt, vec3(luma(bt)) * vec3(0.6, 0.56, 0.53), soot * 0.6);
+				} else {
 					// (the peeling set keeps more of its own colour: the brick under the coat is brick)
-					vec3 sc2 = ss_coat(base, alb2, s2, s2 == 1 ? 0.85 : 0.45);
-					sc = mix(sc, sc2, pz);
-					nts = normalize(mix(nts, nts2, pz));
-					orm = mix(orm, orm2, pz);
+					sc = ss_coat(base, alb, sl, p2 && s2 == 1 ? 0.85 : 0.45);
+					float po = p2 ? 1.0 - pz : pz;
+					sc = mix(sc, base, po);
+					nts = normalize(mix(nts, vec3(0.0, 0.0, 1.0), po));
 				}
 				float kf = 1.0 - smoothstep(80.0, 120.0, wd);
 				col = mix(col, sc, kf);
@@ -1031,19 +1021,17 @@ void fragment() {
 					vec3 rm = clamp(mix(vec3(luma(tm / max(mean, vec3(0.02)))), tm / max(mean, vec3(0.02)), 0.5), vec3(0.45), vec3(1.6));
 					col *= mix(vec3(1.0), rm, 0.4);
 				}
-#ifndef KIT_SHELL
-				// (P2-760) never in the shell variant (no relief there; the off kit shaders never write NORMAL)
 				if (full) {
 					// the scan's occlusion in its pits and joints, and its relief under the sun
 					col *= mix(1.0, orm.r, 0.8 * nf);
-					vec3 sn = ss_perturb(wnrm, ss_wdx, ss_wdy, tuv_dx, tuv_dy, nts, nf);
+					vec3 sn = ss_perturb_wall(wnrm, vec3(wt.x, 0.0, wt.y), nts, nf);
 					NORMAL = normalize((VIEW_MATRIX * vec4(sn, 0.0)).xyz);
 				}
-#endif
 				mask *= s1 == 3 ? 0.4 : 0.5;
 				brick = s1 == 3;
 				ss_done = true;
 			}
+#endif
 			if (!ss_done && kit_surf_on > 0.5 && vertical && (L == 0 || L == 1 || L == 3) && mode == 1) {
 #else
 			if (kit_surf_on > 0.5 && vertical && (L == 0 || L == 1 || L == 3) && mode == 1) {
@@ -1070,6 +1058,10 @@ void fragment() {
 						vec3 tw = textureGrad(kit_surf, vec3(ba, 12.0), tuv_dx / 1.66, tuv_dy / 1.66).rgb;
 						// a little per building in tone (fired darker or paler), never the paint colour
 						tw *= mix(0.86, 1.1, bo) * mix(vec3(1.0), vec3(1.04, 0.97, 0.92), step(0.6, fract(bo * 7.3)));
+#ifdef SURF_SETS
+						// (P2-761, a shell with the sets on) the owner's brick in the sets' palette tone, as on the modules
+						tw *= sets_on > 0.5 ? set_mean[3] * set_gain[3] / max(mean, vec3(0.02)) : vec3(1.0);
+#endif
 						col = mix(col, tw, 0.92);
 						mask *= 0.4;
 					} else {
