@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T12:05:57.785Z",
+  "updated": "2026-12-01T12:23:36.651Z",
   "phases": [
     {
       "id": "P0",
@@ -15329,7 +15329,8 @@
         "From P2-701 verifier: closed-fist rim scalloping at 0.9 m in walk and jog (v_hand_walk.png); sit hand on knee a bit flat (v_sit_a_0.3_side.png). Check again with clothes in P2-703.",
         "From P2-735: stand-in woman_a look paint shows a pale grey patch under the V neckline and a ragged collar edge at 2.2 m (predates P2-730).",
         "From P2-737: crude tees from the garment mesh: male tee thin vertical front fold; female tee back neckline small pointed corners at both sides; female sleeve ends slight wobble (dress_close_mh_*_back.png).",
-        "From P2-738: white tee near blown on the golden-hour sheet (skin_dusk_tone_3.png)."
+        "From P2-738: white tee near blown on the golden-hour sheet (skin_dusk_tone_3.png).",
+        "From P2-428: Red Fort carved relief (jali, carved panels, plaster band, true multifoil cusps), plaster that does not read as concrete, gate hue at 34 m (17.7 against 11.5): asset work, waits on the content pilot decision."
       ],
       "created": "2026-11-21T16:13:59.557Z",
       "model": "opus",
