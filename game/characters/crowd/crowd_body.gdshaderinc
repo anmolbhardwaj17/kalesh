@@ -86,6 +86,11 @@ uniform sampler2DArray hair_tex : source_color, filter_linear_mipmap, repeat_ena
 // cards) is not bald and no scalp shows between near cards. Look texel 12 b, a: the brows' natural colour (a linear
 // luma, a 1 when set): dyed hair (henna) never recolours the brows or the lashes.
 uniform float head_top = 0.0;
+// P2-762: a style's finish (hair.json `fx`, crowd_looks.gd hair_fx), one a style: x how much the card's own fade at its
+// tips is cut strand by strand (the strands outlast the gaps, so a hem tapers to fine ends, not hard shards), y how much
+// the card fades along its length past z (a card with no fade of its own: a bob's blunt end), z where along the card
+// (UV v, root 0, tip 1) the end begins, w how far the end curls in toward the neck (a bob's rounded back).
+uniform vec4 hair_fx[16];
 
 varying float region;
 varying vec4 rest;
@@ -181,6 +186,15 @@ void vertex() {
 #ifdef CROWD_HAIR
 	// P2-706: a hair style the look does not wear: every vertex on one point (P2-650)
 	hidden = abs((rest.w - SLOT_HAIR_W) * 32.0 - texelFetch(look_tex, ivec2(12, int(look_row + 0.5)), 0).r) > 0.5;
+	// P2-762: the end of a style curls in toward the neck (fx.w, a bob's back rounded, not a square slab) and up a little
+	vec4 hfx = hair_fx[clamp(int(floor((rest.w - SLOT_HAIR_W) * 32.0 + 0.5)), 0, 15)];
+	if (hfx.w > 0.0) {
+		float ce = smoothstep(hfx.z - 0.3, 1.0, UV.y);
+		ce *= ce * hfx.w;
+		v0.x *= 1.0 - ce;
+		v0.z = head_z + (v0.z - head_z) * (1.0 - ce);
+		v0.y += ce * 0.12;
+	}
 #endif
 	// P2-705 round 2: the teeth and tongue (dressed slots 9 and 10) sit 5 mm further back and 1.5 mm lower than the
 	// fit, deeper in the lips' shade (a crowd mouth never opens; the slit's colour is set in fragment())
@@ -289,6 +303,15 @@ void vertex() {
 		VERTEX = vec3(0.0, 1.0, 0.0);
 	}
 	NORMAL = normalize(vec3(dot(r0.xyz, NORMAL), dot(r1.xyz, NORMAL), dot(r2.xyz, NORMAL)));
+#ifdef CROWD_HAIR
+	// P2-762: the strand direction for the sheen, smooth over the head (a card's own UV turns from card to card and
+	// a screen derivative is flat a triangle, both draw the light in facets): from the crown out and down, posed
+	vec3 sd = v0 - vec3(0.0, head_top - 0.03, head_z - 0.03);
+	sd.y = min(sd.y, 0.0) - 0.06;
+	sd = normalize(sd);
+	BINORMAL = normalize(vec3(dot(r0.xyz, sd), dot(r1.xyz, sd), dot(r2.xyz, sd)));
+	TANGENT = normalize(cross(BINORMAL, NORMAL));
+#endif
 }
 
 bool is_region(float r) {
@@ -347,21 +370,46 @@ void fragment() {
 	float style = floor((rest.w - SLOT_HAIR_W) * 32.0 + 0.5);
 	vec4 t = texture(hair_tex, vec3(UV, style));
 	float thin = look(12).g;
-	float a = t.a;
+	float strand = clamp(t.r * 2.0, 0.0, 2.0);
+	vec4 fx = hair_fx[clamp(int(style), 0, 15)];
+	// P2-762: the tips. Where the card fades (its own alpha under 1, or past fx.z along the card) the bright strands
+	// outlast the dark gaps between them, so the end thins to fine strands instead of the hard jagged cut a scissor of
+	// the fade draws (round 2 of P2-706: the long open hair's hem lay on the dress as shards)
+	// a clump's length along the hem jitters (clumps of strands across the card, UV u), so the end is not one line
+	float clump = 0.5 + 0.5 * sin(UV.x * 230.0) * sin(UV.x * 67.0 + 1.3);
+	float tip = (1.0 - smoothstep(0.42 + 0.2 * clump, 1.0, t.a)) * fx.x;
+	float end = smoothstep(fx.z + 0.1 * clump, 0.97, UV.y) * fx.y;
+	float sk = clamp((strand - 0.2) * 0.95, 0.0, 1.35);
+	float a = t.a * mix(1.0, sk, tip) - 0.22 * tip * tip - end * (1.1 - 0.75 * sk);
 	float fw = max(fwidth(a), 1e-3);
 	a = clamp((a - 0.5 - thin) / fw * 0.5 + 0.5, 0.0, 1.0);
 	vec3 hc = look(1).rgb;
-	float strand = clamp(t.r * 2.0, 0.0, 2.0);
-	ALBEDO = hc * mix(0.62, 1.32, smoothstep(0.2, 1.8, strand));
+	// slight value variation from card to card and along the length (one colour pot reads as a moulded shell)
+	float vary = 1.0 + 0.07 * sin(UV.x * 41.0 + UV.y * 5.0) + 0.04 * sin(UV.x * 113.0 - UV.y * 17.0);
+	ALBEDO = hc * mix(0.62, 1.32, smoothstep(0.2, 1.8, strand)) * vary;
 	ALPHA = a;
 	ALPHA_SCISSOR_THRESHOLD = 0.5;
 	if (!FRONT_FACING) {
 		NORMAL = -NORMAL;
 	}
-	ROUGHNESS = mix(0.58, 0.72, smoothstep(0.6, 1.4, strand));
-	SPECULAR = 0.3;
-	RIM = rim_gain * 0.6;
-	RIM_TINT = 0.6;
+	// P2-762: the strand sheen: the specular lobe stretched across the strands (Godot's anisotropy stretches along
+	// TANGENT; the strand direction is set in vertex(), smooth over the head), so the light lies on the hair as a soft
+	// band, the sheen of oiled Delhi hair, not the flat matte of round 2; kept low so the sky does not paint it blue
+	vec3 along = normalize(BINORMAL - NORMAL * dot(BINORMAL, NORMAL) + vec3(0.0, 1e-4, 0.0));
+	BINORMAL = along;
+	TANGENT = normalize(cross(along, NORMAL));
+	ANISOTROPY = 0.5;
+	ROUGHNESS = mix(0.46, 0.64, smoothstep(0.6, 1.4, strand));
+	// the thinning tips catch less of it (round 1 lit the long hem in the low sun like bleached ends)
+	SPECULAR = 0.22 * (1.0 - 0.7 * max(tip, end));
+	if (!FRONT_FACING) {
+		// the inside of the hair (a card's back face, toward the neck) sits in its own shade: no sky sheen on it
+		SPECULAR = 0.1;
+		AO = 0.45;
+		AO_LIGHT_AFFECT = 0.3;
+	}
+	RIM = rim_gain * 1.1;
+	RIM_TINT = 0.45;
 #else
 	vec3 p = rest.xyz;
 	float ax = abs(p.x);

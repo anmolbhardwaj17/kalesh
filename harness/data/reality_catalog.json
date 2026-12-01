@@ -1,9 +1,9 @@
 {
   "_doc": "Reality match catalog (P2-069, tools/reality/catalog.mjs; do not edit by hand, run node harness/bin/reality.mjs catalog). Every visible object kind the game draws, found from the code and the baked data: id, name, kind, status (present, or missing: the owner asked for it and the game does not draw it yet), defs (file, line, symbol), usage (instances in the pilot, by area, tiles; estimated for kit pieces from the module placements and the kit shares; runtime for things placed while playing), visibility (a rough rank), sweep (in the shot sweep list), refs (dated reference photos, harness/data/reality_refs.json). Scores: harness/data/reality_scores.json. outside_areas: in the pilot but outside the 11 area outlines.",
-  "generated": "2026-11-28",
-  "bakeHash": "05208bcffb9a98",
+  "generated": "2026-12-01",
+  "bakeHash": "172f1d2be3b014",
   "tiles": 389,
-  "count": 265,
+  "count": 323,
   "kinds": {
     "street_prop": 45,
     "plot_edge": 14,
@@ -17,7 +17,8 @@
     "road_furniture": 6,
     "vegetation": 17,
     "landmark": 20,
-    "character": 7
+    "character": 53,
+    "crowd_hair": 12
   },
   "entries": [
     {
@@ -1946,19 +1947,19 @@
         }
       ],
       "usage": {
-        "count": 18,
+        "count": 23,
         "areas": {
-          "chandni_chowk_main": 8,
+          "chandni_chowk_main": 13,
           "outside_areas": 7,
           "ito": 3
         },
-        "tiles": 3,
+        "tiles": 5,
         "at": [
-          1294.3,
-          -4275.9
+          880.6,
+          -4356.7
         ]
       },
-      "visibility": 108,
+      "visibility": 138,
       "sweep": true,
       "refs": [
         {
@@ -2620,12 +2621,12 @@
         }
       ],
       "usage": {
-        "count": 22360,
+        "count": 26413,
         "areas": {
-          "outside_areas": 13765,
-          "chandni_chowk_galis": 4219,
-          "paharganj_station": 1585,
-          "chandni_chowk_main": 1277,
+          "outside_areas": 17710,
+          "chandni_chowk_galis": 4265,
+          "paharganj_station": 1642,
+          "chandni_chowk_main": 1282,
           "gb_road_ajmeri_gate": 1081,
           "janpath": 182,
           "red_fort_surroundings": 110,
@@ -2638,15 +2639,15 @@
           -4787.7
         ],
         "byKit": {
-          "bazaar": 14779,
+          "bazaar": 18381,
           "gali": 1182,
           "hardware": 1765,
-          "office": 2848,
+          "office": 3339,
           "market": 365,
-          "hotel": 1421
+          "hotel": 1381
         }
       },
-      "visibility": 1118,
+      "visibility": 1321,
       "sweep": true,
       "refs": [
         {
@@ -2701,11 +2702,11 @@
         }
       ],
       "usage": {
-        "count": 38303,
+        "count": 38665,
         "areas": {
-          "outside_areas": 31239,
-          "chandni_chowk_galis": 3768,
-          "paharganj_station": 1674,
+          "outside_areas": 31619,
+          "chandni_chowk_galis": 3746,
+          "paharganj_station": 1678,
           "gb_road_ajmeri_gate": 652,
           "janpath": 233,
           "ito": 230,
@@ -2720,17 +2721,17 @@
           -4783.5
         ],
         "byKit": {
-          "bazaar": 9992,
-          "gali": 11811,
+          "bazaar": 11688,
+          "gali": 10733,
           "hardware": 1678,
-          "office": 8846,
+          "office": 8633,
           "colonnade": 161,
           "lutyens": 4052,
           "market": 91,
-          "hotel": 1672
+          "hotel": 1629
         }
       },
-      "visibility": 1915,
+      "visibility": 1933,
       "sweep": true,
       "refs": [
         {
@@ -2782,18 +2783,18 @@
         }
       ],
       "usage": {
-        "count": 40010,
+        "count": 36951,
         "areas": {
-          "outside_areas": 37180,
-          "chandni_chowk_galis": 764,
+          "outside_areas": 34184,
+          "chandni_chowk_galis": 753,
           "ito": 707,
           "janpath": 530,
           "jantar_mantar": 277,
-          "paharganj_station": 162,
           "cp_outer_circle": 140,
+          "paharganj_station": 113,
           "gb_road_ajmeri_gate": 110,
           "red_fort_surroundings": 99,
-          "chandni_chowk_main": 41
+          "chandni_chowk_main": 38
         },
         "tiles": 336,
         "at": [
@@ -2801,14 +2802,14 @@
           -4783.8
         ],
         "byKit": {
-          "gali": 12757,
-          "office": 17238,
+          "gali": 10618,
+          "office": 16318,
           "hardware": 1373,
           "colonnade": 82,
           "lutyens": 8560
         }
       },
-      "visibility": 2001,
+      "visibility": 1848,
       "sweep": false,
       "refs": []
     },
@@ -2829,14 +2830,14 @@
         }
       ],
       "usage": {
-        "count": 4841,
+        "count": 4383,
         "areas": {
-          "outside_areas": 4784,
-          "paharganj_station": 26,
-          "chandni_chowk_galis": 11,
-          "chandni_chowk_main": 6,
+          "outside_areas": 4346,
+          "chandni_chowk_galis": 9,
+          "paharganj_station": 9,
           "gb_road_ajmeri_gate": 6,
           "red_fort_surroundings": 5,
+          "chandni_chowk_main": 5,
           "ito": 3
         },
         "tiles": 206,
@@ -2846,10 +2847,10 @@
         ],
         "byKit": {
           "hardware": 555,
-          "gali": 4286
+          "gali": 3828
         }
       },
-      "visibility": 242,
+      "visibility": 219,
       "sweep": false,
       "refs": []
     },
@@ -2949,14 +2950,14 @@
         }
       ],
       "usage": {
-        "count": 369424,
+        "count": 377096,
         "areas": {
-          "outside_areas": 309618,
-          "chandni_chowk_galis": 30395,
-          "paharganj_station": 10363,
+          "outside_areas": 314879,
+          "chandni_chowk_galis": 30307,
+          "paharganj_station": 12864,
           "ito": 5380,
-          "gb_road_ajmeri_gate": 4884,
-          "chandni_chowk_main": 4372,
+          "gb_road_ajmeri_gate": 4897,
+          "chandni_chowk_main": 4357,
           "janpath": 1604,
           "red_fort_surroundings": 1434,
           "jantar_mantar": 942,
@@ -2968,17 +2969,17 @@
           -4805.9
         ],
         "byKit": {
-          "bazaar": 92600,
-          "gali": 122827,
-          "hardware": 11218,
-          "office": 94656,
+          "bazaar": 128712,
+          "gali": 92317,
+          "hardware": 11221,
+          "office": 95676,
           "colonnade": 1480,
           "lutyens": 36096,
           "market": 383,
-          "hotel": 10164
+          "hotel": 11211
         }
       },
-      "visibility": 18471,
+      "visibility": 18855,
       "sweep": false,
       "refs": []
     },
@@ -3001,13 +3002,13 @@
         }
       ],
       "usage": {
-        "count": 198701,
+        "count": 194395,
         "areas": {
-          "outside_areas": 154474,
-          "chandni_chowk_galis": 31114,
-          "paharganj_station": 7200,
-          "chandni_chowk_main": 3168,
-          "gb_road_ajmeri_gate": 2140,
+          "outside_areas": 148969,
+          "chandni_chowk_galis": 30764,
+          "paharganj_station": 8700,
+          "chandni_chowk_main": 3204,
+          "gb_road_ajmeri_gate": 2153,
           "red_fort_surroundings": 349,
           "ito": 97,
           "cp_outer_circle": 69,
@@ -3020,13 +3021,13 @@
           -4790
         ],
         "byKit": {
-          "bazaar": 71859,
-          "gali": 113961,
+          "bazaar": 97762,
+          "gali": 82821,
           "hardware": 4595,
-          "hotel": 8286
+          "hotel": 9217
         }
       },
-      "visibility": 9935,
+      "visibility": 9720,
       "sweep": true,
       "refs": [
         {
@@ -3065,12 +3066,12 @@
         }
       ],
       "usage": {
-        "count": 11918,
+        "count": 11951,
         "areas": {
           "chandni_chowk_galis": 7551,
           "outside_areas": 3955,
           "chandni_chowk_main": 259,
-          "paharganj_station": 141,
+          "paharganj_station": 174,
           "gb_road_ajmeri_gate": 12
         },
         "tiles": 56,
@@ -3079,10 +3080,10 @@
           -4279.5
         ],
         "byKit": {
-          "gali": 11918
+          "gali": 11951
         }
       },
-      "visibility": 596,
+      "visibility": 598,
       "sweep": false,
       "refs": []
     },
@@ -3109,14 +3110,14 @@
         }
       ],
       "usage": {
-        "count": 156623,
+        "count": 151076,
         "areas": {
-          "outside_areas": 132512,
-          "chandni_chowk_galis": 11588,
+          "outside_areas": 126295,
+          "chandni_chowk_galis": 11570,
+          "paharganj_station": 3232,
           "ito": 2533,
-          "paharganj_station": 2532,
-          "gb_road_ajmeri_gate": 2382,
-          "chandni_chowk_main": 1979,
+          "gb_road_ajmeri_gate": 2376,
+          "chandni_chowk_main": 1973,
           "janpath": 1102,
           "cp_outer_circle": 805,
           "jantar_mantar": 739,
@@ -3128,17 +3129,17 @@
           -4792.3
         ],
         "byKit": {
-          "bazaar": 34960,
-          "gali": 34257,
-          "hardware": 12459,
-          "office": 63317,
+          "bazaar": 45731,
+          "gali": 27524,
+          "hardware": 12465,
+          "office": 53584,
           "colonnade": 1291,
           "lutyens": 7664,
           "market": 513,
-          "hotel": 2162
+          "hotel": 2304
         }
       },
-      "visibility": 7831,
+      "visibility": 7554,
       "sweep": false,
       "refs": []
     },
@@ -3158,14 +3159,14 @@
         }
       ],
       "usage": {
-        "count": 262108,
+        "count": 221797,
         "areas": {
-          "outside_areas": 238798,
+          "outside_areas": 198280,
           "ito": 10518,
           "janpath": 4837,
           "jantar_mantar": 3149,
           "cp_outer_circle": 2210,
-          "paharganj_station": 1264,
+          "paharganj_station": 1471,
           "gb_road_ajmeri_gate": 720,
           "chandni_chowk_main": 256,
           "red_fort_surroundings": 189,
@@ -3177,10 +3178,10 @@
           -4806.3
         ],
         "byKit": {
-          "office": 262108
+          "office": 221797
         }
       },
-      "visibility": 13105,
+      "visibility": 11090,
       "sweep": false,
       "refs": []
     },
@@ -3242,13 +3243,13 @@
         }
       ],
       "usage": {
-        "count": 76406,
+        "count": 77095,
         "areas": {
-          "outside_areas": 61604,
-          "chandni_chowk_galis": 7018,
-          "paharganj_station": 3391,
-          "gb_road_ajmeri_gate": 1387,
-          "chandni_chowk_main": 1042,
+          "outside_areas": 62255,
+          "chandni_chowk_galis": 7007,
+          "paharganj_station": 3427,
+          "gb_road_ajmeri_gate": 1389,
+          "chandni_chowk_main": 1053,
           "janpath": 623,
           "ito": 526,
           "jantar_mantar": 310,
@@ -3261,17 +3262,17 @@
           -4783.5
         ],
         "byKit": {
-          "bazaar": 19812,
-          "gali": 23348,
+          "bazaar": 24080,
+          "gali": 20394,
           "hardware": 2917,
-          "office": 20572,
+          "office": 20030,
           "colonnade": 500,
           "lutyens": 6062,
           "market": 341,
-          "hotel": 2854
+          "hotel": 2771
         }
       },
-      "visibility": 3820,
+      "visibility": 3855,
       "sweep": false,
       "refs": []
     },
@@ -3298,13 +3299,13 @@
         }
       ],
       "usage": {
-        "count": 5640,
+        "count": 6679,
         "estimated": true,
         "areas": {
-          "outside_areas": 3472,
-          "chandni_chowk_galis": 1064,
-          "paharganj_station": 400,
-          "chandni_chowk_main": 322,
+          "outside_areas": 4479,
+          "chandni_chowk_galis": 1079,
+          "paharganj_station": 415,
+          "chandni_chowk_main": 324,
           "gb_road_ajmeri_gate": 273,
           "janpath": 46,
           "red_fort_surroundings": 28,
@@ -3324,7 +3325,7 @@
         },
         "on": "gf_shop"
       },
-      "visibility": 564,
+      "visibility": 668,
       "sweep": true,
       "refs": [
         {
@@ -3368,17 +3369,17 @@
         }
       ],
       "usage": {
-        "count": 2683,
+        "count": 3151,
         "estimated": true,
         "areas": {
-          "outside_areas": 1651,
-          "chandni_chowk_galis": 506,
-          "paharganj_station": 190,
+          "outside_areas": 2113,
+          "chandni_chowk_galis": 509,
+          "paharganj_station": 196,
           "chandni_chowk_main": 153,
-          "gb_road_ajmeri_gate": 130,
+          "gb_road_ajmeri_gate": 129,
           "janpath": 22,
           "red_fort_surroundings": 13,
-          "cp_outer_circle": 11,
+          "cp_outer_circle": 10,
           "jantar_mantar": 6
         },
         "tiles": 0,
@@ -3392,7 +3393,7 @@
         },
         "on": "gf_shop"
       },
-      "visibility": 268,
+      "visibility": 315,
       "sweep": false,
       "refs": []
     },
@@ -3416,16 +3417,16 @@
         }
       ],
       "usage": {
-        "count": 2093,
+        "count": 2523,
         "estimated": true,
         "areas": {
-          "outside_areas": 1288,
-          "chandni_chowk_galis": 395,
-          "paharganj_station": 148,
-          "chandni_chowk_main": 120,
-          "gb_road_ajmeri_gate": 101,
+          "outside_areas": 1692,
+          "chandni_chowk_galis": 407,
+          "paharganj_station": 157,
+          "chandni_chowk_main": 122,
+          "gb_road_ajmeri_gate": 103,
           "janpath": 17,
-          "red_fort_surroundings": 10,
+          "red_fort_surroundings": 11,
           "cp_outer_circle": 8,
           "jantar_mantar": 5
         },
@@ -3439,7 +3440,7 @@
         },
         "on": "gf_shop"
       },
-      "visibility": 209,
+      "visibility": 252,
       "sweep": false,
       "refs": []
     },
@@ -3464,16 +3465,16 @@
         }
       ],
       "usage": {
-        "count": 4830,
+        "count": 5566,
         "estimated": true,
         "areas": {
-          "outside_areas": 2973,
-          "chandni_chowk_galis": 911,
-          "paharganj_station": 342,
-          "chandni_chowk_main": 276,
-          "gb_road_ajmeri_gate": 234,
-          "janpath": 39,
-          "red_fort_surroundings": 24,
+          "outside_areas": 3732,
+          "chandni_chowk_galis": 899,
+          "paharganj_station": 346,
+          "chandni_chowk_main": 270,
+          "gb_road_ajmeri_gate": 228,
+          "janpath": 38,
+          "red_fort_surroundings": 23,
           "cp_outer_circle": 19,
           "jantar_mantar": 11
         },
@@ -3488,7 +3489,7 @@
         },
         "on": "gf_shop"
       },
-      "visibility": 483,
+      "visibility": 557,
       "sweep": false,
       "refs": []
     },
@@ -3514,17 +3515,17 @@
         }
       ],
       "usage": {
-        "count": 6184,
+        "count": 7395,
         "estimated": true,
         "areas": {
-          "outside_areas": 3807,
-          "chandni_chowk_galis": 1167,
-          "paharganj_station": 438,
-          "chandni_chowk_main": 353,
-          "gb_road_ajmeri_gate": 299,
-          "janpath": 50,
-          "red_fort_surroundings": 30,
-          "cp_outer_circle": 24,
+          "outside_areas": 4959,
+          "chandni_chowk_galis": 1194,
+          "paharganj_station": 460,
+          "chandni_chowk_main": 359,
+          "gb_road_ajmeri_gate": 303,
+          "janpath": 51,
+          "red_fort_surroundings": 31,
+          "cp_outer_circle": 25,
           "jantar_mantar": 15
         },
         "tiles": 0,
@@ -3539,7 +3540,7 @@
         },
         "on": "gf_shop"
       },
-      "visibility": 618,
+      "visibility": 740,
       "sweep": false,
       "refs": []
     },
@@ -3564,19 +3565,19 @@
         }
       ],
       "usage": {
-        "count": 90838,
+        "count": 99993,
         "estimated": true,
         "areas": {
-          "outside_areas": 76132,
-          "chandni_chowk_galis": 7474,
-          "paharganj_station": 2548,
-          "ito": 1323,
-          "gb_road_ajmeri_gate": 1201,
-          "chandni_chowk_main": 1075,
-          "janpath": 394,
-          "red_fort_surroundings": 353,
-          "jantar_mantar": 232,
-          "cp_outer_circle": 106
+          "outside_areas": 83495,
+          "chandni_chowk_galis": 8036,
+          "paharganj_station": 3411,
+          "ito": 1427,
+          "gb_road_ajmeri_gate": 1299,
+          "chandni_chowk_main": 1155,
+          "janpath": 425,
+          "red_fort_surroundings": 380,
+          "jantar_mantar": 250,
+          "cp_outer_circle": 115
         },
         "tiles": 0,
         "shares": {
@@ -3589,7 +3590,7 @@
         },
         "on": "up_window"
       },
-      "visibility": 9084,
+      "visibility": 9999,
       "sweep": true,
       "refs": [
         {
@@ -3634,19 +3635,19 @@
         }
       ],
       "usage": {
-        "count": 129062,
+        "count": 127046,
         "estimated": true,
         "areas": {
-          "outside_areas": 108168,
-          "chandni_chowk_galis": 10619,
-          "paharganj_station": 3620,
-          "ito": 1880,
-          "gb_road_ajmeri_gate": 1706,
-          "chandni_chowk_main": 1527,
-          "janpath": 560,
-          "red_fort_surroundings": 501,
-          "jantar_mantar": 329,
-          "cp_outer_circle": 151
+          "outside_areas": 106085,
+          "chandni_chowk_galis": 10211,
+          "paharganj_station": 4334,
+          "ito": 1813,
+          "gb_road_ajmeri_gate": 1650,
+          "chandni_chowk_main": 1468,
+          "janpath": 540,
+          "red_fort_surroundings": 483,
+          "jantar_mantar": 317,
+          "cp_outer_circle": 146
         },
         "tiles": 0,
         "shares": {
@@ -3660,7 +3661,7 @@
         },
         "on": "up_window"
       },
-      "visibility": 12906,
+      "visibility": 12705,
       "sweep": false,
       "refs": []
     },
@@ -3685,19 +3686,19 @@
         }
       ],
       "usage": {
-        "count": 36244,
+        "count": 38589,
         "estimated": true,
         "areas": {
-          "outside_areas": 30377,
-          "chandni_chowk_galis": 2982,
-          "paharganj_station": 1017,
-          "ito": 528,
-          "gb_road_ajmeri_gate": 479,
-          "chandni_chowk_main": 429,
-          "janpath": 157,
-          "red_fort_surroundings": 141,
-          "jantar_mantar": 92,
-          "cp_outer_circle": 42
+          "outside_areas": 32222,
+          "chandni_chowk_galis": 3101,
+          "paharganj_station": 1316,
+          "ito": 551,
+          "gb_road_ajmeri_gate": 501,
+          "chandni_chowk_main": 446,
+          "janpath": 164,
+          "red_fort_surroundings": 147,
+          "jantar_mantar": 96,
+          "cp_outer_circle": 44
         },
         "tiles": 0,
         "shares": {
@@ -3710,7 +3711,7 @@
         },
         "on": "up_window"
       },
-      "visibility": 3624,
+      "visibility": 3859,
       "sweep": false,
       "refs": []
     },
@@ -3735,19 +3736,19 @@
         }
       ],
       "usage": {
-        "count": 139925,
+        "count": 145009,
         "estimated": true,
         "areas": {
-          "outside_areas": 117272,
-          "chandni_chowk_galis": 11513,
-          "paharganj_station": 3925,
-          "ito": 2038,
-          "gb_road_ajmeri_gate": 1850,
-          "chandni_chowk_main": 1656,
-          "janpath": 608,
-          "red_fort_surroundings": 543,
-          "jantar_mantar": 357,
-          "cp_outer_circle": 164
+          "outside_areas": 121084,
+          "chandni_chowk_galis": 11654,
+          "paharganj_station": 4947,
+          "ito": 2069,
+          "gb_road_ajmeri_gate": 1883,
+          "chandni_chowk_main": 1675,
+          "janpath": 617,
+          "red_fort_surroundings": 551,
+          "jantar_mantar": 362,
+          "cp_outer_circle": 166
         },
         "tiles": 0,
         "shares": {
@@ -3760,7 +3761,7 @@
         },
         "on": "up_window"
       },
-      "visibility": 13993,
+      "visibility": 14501,
       "sweep": false,
       "refs": []
     },
@@ -3786,19 +3787,19 @@
         }
       ],
       "usage": {
-        "count": 183550,
+        "count": 186245,
         "estimated": true,
         "areas": {
-          "outside_areas": 153835,
-          "chandni_chowk_galis": 15102,
-          "paharganj_station": 5149,
-          "ito": 2673,
-          "gb_road_ajmeri_gate": 2427,
-          "chandni_chowk_main": 2172,
-          "janpath": 797,
-          "red_fort_surroundings": 712,
-          "jantar_mantar": 468,
-          "cp_outer_circle": 215
+          "outside_areas": 155517,
+          "chandni_chowk_galis": 14968,
+          "paharganj_station": 6353,
+          "ito": 2657,
+          "gb_road_ajmeri_gate": 2419,
+          "chandni_chowk_main": 2152,
+          "janpath": 792,
+          "red_fort_surroundings": 708,
+          "jantar_mantar": 465,
+          "cp_outer_circle": 213
         },
         "tiles": 0,
         "shares": {
@@ -3812,7 +3813,7 @@
         },
         "on": "up_window"
       },
-      "visibility": 18355,
+      "visibility": 18625,
       "sweep": false,
       "refs": []
     },
@@ -3842,19 +3843,19 @@
         }
       ],
       "usage": {
-        "count": 271677,
+        "count": 274893,
         "estimated": true,
         "areas": {
-          "outside_areas": 227695,
-          "chandni_chowk_galis": 22353,
-          "paharganj_station": 7621,
-          "ito": 3956,
-          "gb_road_ajmeri_gate": 3592,
-          "chandni_chowk_main": 3215,
-          "janpath": 1180,
-          "red_fort_surroundings": 1055,
-          "jantar_mantar": 693,
-          "cp_outer_circle": 318
+          "outside_areas": 229538,
+          "chandni_chowk_galis": 22093,
+          "paharganj_station": 9378,
+          "ito": 3922,
+          "gb_road_ajmeri_gate": 3570,
+          "chandni_chowk_main": 3176,
+          "janpath": 1169,
+          "red_fort_surroundings": 1045,
+          "jantar_mantar": 687,
+          "cp_outer_circle": 315
         },
         "tiles": 0,
         "shares": {
@@ -3867,7 +3868,7 @@
         },
         "on": "up_window"
       },
-      "visibility": 27168,
+      "visibility": 27489,
       "sweep": false,
       "refs": [
         {
@@ -3931,18 +3932,18 @@
         }
       ],
       "usage": {
-        "count": 3487,
+        "count": 3455,
         "estimated": true,
         "areas": {
-          "outside_areas": 2147,
-          "chandni_chowk_galis": 658,
-          "paharganj_station": 247,
-          "chandni_chowk_main": 199,
-          "gb_road_ajmeri_gate": 169,
-          "janpath": 28,
-          "red_fort_surroundings": 17,
-          "cp_outer_circle": 14,
-          "jantar_mantar": 8
+          "outside_areas": 2317,
+          "chandni_chowk_galis": 558,
+          "paharganj_station": 215,
+          "chandni_chowk_main": 168,
+          "gb_road_ajmeri_gate": 141,
+          "janpath": 24,
+          "red_fort_surroundings": 14,
+          "cp_outer_circle": 12,
+          "jantar_mantar": 7
         },
         "tiles": 0,
         "shares": {
@@ -3953,7 +3954,7 @@
         },
         "on": "gf_shop"
       },
-      "visibility": 349,
+      "visibility": 346,
       "sweep": true,
       "refs": [
         {
@@ -3997,19 +3998,19 @@
         }
       ],
       "usage": {
-        "count": 185541,
+        "count": 196811,
         "estimated": true,
         "areas": {
-          "outside_areas": 155504,
-          "chandni_chowk_galis": 15266,
-          "paharganj_station": 5205,
-          "ito": 2702,
-          "gb_road_ajmeri_gate": 2453,
-          "chandni_chowk_main": 2196,
-          "janpath": 806,
-          "red_fort_surroundings": 720,
-          "jantar_mantar": 473,
-          "cp_outer_circle": 217
+          "outside_areas": 164339,
+          "chandni_chowk_galis": 15818,
+          "paharganj_station": 6714,
+          "ito": 2808,
+          "gb_road_ajmeri_gate": 2556,
+          "chandni_chowk_main": 2274,
+          "janpath": 837,
+          "red_fort_surroundings": 748,
+          "jantar_mantar": 492,
+          "cp_outer_circle": 225
         },
         "tiles": 0,
         "shares": {
@@ -4022,7 +4023,7 @@
         },
         "on": "up_window"
       },
-      "visibility": 18554,
+      "visibility": 19681,
       "sweep": false,
       "refs": []
     },
@@ -4046,17 +4047,17 @@
         }
       ],
       "usage": {
-        "count": 9243,
+        "count": 9208,
         "estimated": true,
         "areas": {
-          "outside_areas": 7538,
-          "chandni_chowk_galis": 909,
-          "paharganj_station": 404,
-          "gb_road_ajmeri_gate": 157,
-          "janpath": 56,
+          "outside_areas": 7530,
+          "chandni_chowk_galis": 892,
+          "paharganj_station": 400,
+          "gb_road_ajmeri_gate": 155,
+          "janpath": 55,
           "ito": 55,
           "chandni_chowk_main": 46,
-          "red_fort_surroundings": 31,
+          "red_fort_surroundings": 30,
           "jantar_mantar": 25,
           "cp_outer_circle": 20
         },
@@ -4070,7 +4071,7 @@
         },
         "on": "gf_door"
       },
-      "visibility": 924,
+      "visibility": 921,
       "sweep": false,
       "refs": []
     },
@@ -4096,19 +4097,19 @@
         }
       ],
       "usage": {
-        "count": 18500,
+        "count": 18149,
         "estimated": true,
         "areas": {
-          "outside_areas": 15088,
-          "chandni_chowk_galis": 1820,
-          "paharganj_station": 809,
-          "gb_road_ajmeri_gate": 315,
-          "janpath": 113,
-          "ito": 111,
-          "chandni_chowk_main": 93,
-          "red_fort_surroundings": 62,
-          "jantar_mantar": 51,
-          "cp_outer_circle": 40
+          "outside_areas": 14841,
+          "chandni_chowk_galis": 1758,
+          "paharganj_station": 788,
+          "gb_road_ajmeri_gate": 306,
+          "janpath": 109,
+          "ito": 108,
+          "chandni_chowk_main": 90,
+          "red_fort_surroundings": 60,
+          "jantar_mantar": 49,
+          "cp_outer_circle": 38
         },
         "tiles": 0,
         "shares": {
@@ -4122,7 +4123,7 @@
         },
         "on": "gf_door"
       },
-      "visibility": 1850,
+      "visibility": 1815,
       "sweep": false,
       "refs": []
     },
@@ -4194,19 +4195,19 @@
         }
       ],
       "usage": {
-        "count": 18480,
+        "count": 16233,
         "estimated": true,
         "areas": {
-          "outside_areas": 17173,
-          "chandni_chowk_galis": 353,
-          "ito": 327,
-          "janpath": 245,
-          "jantar_mantar": 128,
-          "paharganj_station": 75,
-          "cp_outer_circle": 65,
-          "gb_road_ajmeri_gate": 51,
-          "red_fort_surroundings": 46,
-          "chandni_chowk_main": 19
+          "outside_areas": 15017,
+          "chandni_chowk_galis": 331,
+          "ito": 311,
+          "janpath": 233,
+          "jantar_mantar": 122,
+          "cp_outer_circle": 62,
+          "paharganj_station": 50,
+          "gb_road_ajmeri_gate": 48,
+          "red_fort_surroundings": 43,
+          "chandni_chowk_main": 17
         },
         "tiles": 0,
         "shares": {
@@ -4220,7 +4221,7 @@
         },
         "on": "gf_plain"
       },
-      "visibility": 1848,
+      "visibility": 1623,
       "sweep": false,
       "refs": []
     },
@@ -4245,19 +4246,19 @@
         }
       ],
       "usage": {
-        "count": 16201,
+        "count": 14214,
         "estimated": true,
         "areas": {
-          "outside_areas": 15055,
-          "chandni_chowk_galis": 309,
-          "ito": 286,
-          "janpath": 215,
-          "jantar_mantar": 112,
-          "paharganj_station": 66,
-          "cp_outer_circle": 57,
-          "gb_road_ajmeri_gate": 45,
-          "red_fort_surroundings": 40,
-          "chandni_chowk_main": 17
+          "outside_areas": 13149,
+          "chandni_chowk_galis": 290,
+          "ito": 272,
+          "janpath": 204,
+          "jantar_mantar": 107,
+          "cp_outer_circle": 54,
+          "paharganj_station": 43,
+          "gb_road_ajmeri_gate": 42,
+          "red_fort_surroundings": 38,
+          "chandni_chowk_main": 15
         },
         "tiles": 0,
         "shares": {
@@ -4270,7 +4271,7 @@
         },
         "on": "gf_plain"
       },
-      "visibility": 1620,
+      "visibility": 1421,
       "sweep": false,
       "refs": []
     },
@@ -4294,19 +4295,19 @@
         }
       ],
       "usage": {
-        "count": 11873,
+        "count": 10055,
         "estimated": true,
         "areas": {
-          "outside_areas": 11033,
-          "chandni_chowk_galis": 227,
-          "ito": 210,
-          "janpath": 157,
-          "jantar_mantar": 82,
-          "paharganj_station": 48,
-          "cp_outer_circle": 42,
-          "gb_road_ajmeri_gate": 33,
-          "red_fort_surroundings": 29,
-          "chandni_chowk_main": 12
+          "outside_areas": 9302,
+          "chandni_chowk_galis": 205,
+          "ito": 192,
+          "janpath": 144,
+          "jantar_mantar": 75,
+          "cp_outer_circle": 38,
+          "paharganj_station": 31,
+          "gb_road_ajmeri_gate": 30,
+          "red_fort_surroundings": 27,
+          "chandni_chowk_main": 10
         },
         "tiles": 0,
         "shares": {
@@ -4318,7 +4319,7 @@
         },
         "on": "gf_plain"
       },
-      "visibility": 1187,
+      "visibility": 1006,
       "sweep": false,
       "refs": []
     },
@@ -4344,17 +4345,17 @@
         }
       ],
       "usage": {
-        "count": 9413,
+        "count": 10924,
         "estimated": true,
         "areas": {
-          "outside_areas": 5795,
-          "chandni_chowk_galis": 1776,
-          "paharganj_station": 667,
-          "chandni_chowk_main": 538,
-          "gb_road_ajmeri_gate": 455,
-          "janpath": 77,
-          "red_fort_surroundings": 46,
-          "cp_outer_circle": 37,
+          "outside_areas": 7324,
+          "chandni_chowk_galis": 1764,
+          "paharganj_station": 679,
+          "chandni_chowk_main": 530,
+          "gb_road_ajmeri_gate": 447,
+          "janpath": 75,
+          "red_fort_surroundings": 45,
+          "cp_outer_circle": 36,
           "jantar_mantar": 22
         },
         "tiles": 0,
@@ -4369,7 +4370,7 @@
         },
         "on": "gf_shop"
       },
-      "visibility": 941,
+      "visibility": 1092,
       "sweep": false,
       "refs": []
     },
@@ -4392,13 +4393,13 @@
         "count": 530,
         "estimated": true,
         "areas": {
-          "outside_areas": 326,
-          "chandni_chowk_galis": 100,
-          "paharganj_station": 38,
-          "chandni_chowk_main": 30,
-          "gb_road_ajmeri_gate": 26,
+          "outside_areas": 355,
+          "chandni_chowk_galis": 86,
+          "paharganj_station": 33,
+          "chandni_chowk_main": 26,
+          "gb_road_ajmeri_gate": 22,
           "janpath": 4,
-          "red_fort_surroundings": 3,
+          "red_fort_surroundings": 2,
           "cp_outer_circle": 2,
           "jantar_mantar": 1
         },
@@ -4431,13 +4432,13 @@
         "count": 530,
         "estimated": true,
         "areas": {
-          "outside_areas": 326,
-          "chandni_chowk_galis": 100,
-          "paharganj_station": 38,
-          "chandni_chowk_main": 30,
-          "gb_road_ajmeri_gate": 26,
+          "outside_areas": 355,
+          "chandni_chowk_galis": 86,
+          "paharganj_station": 33,
+          "chandni_chowk_main": 26,
+          "gb_road_ajmeri_gate": 22,
           "janpath": 4,
-          "red_fort_surroundings": 3,
+          "red_fort_surroundings": 2,
           "cp_outer_circle": 2,
           "jantar_mantar": 1
         },
@@ -4472,15 +4473,15 @@
         }
       ],
       "usage": {
-        "count": 3977,
+        "count": 4717,
         "estimated": true,
         "areas": {
-          "outside_areas": 2448,
-          "chandni_chowk_galis": 750,
-          "paharganj_station": 282,
-          "chandni_chowk_main": 227,
-          "gb_road_ajmeri_gate": 192,
-          "janpath": 32,
+          "outside_areas": 3163,
+          "chandni_chowk_galis": 762,
+          "paharganj_station": 293,
+          "chandni_chowk_main": 229,
+          "gb_road_ajmeri_gate": 193,
+          "janpath": 33,
           "red_fort_surroundings": 20,
           "cp_outer_circle": 16,
           "jantar_mantar": 9
@@ -4496,7 +4497,7 @@
         },
         "on": "gf_shop"
       },
-      "visibility": 795,
+      "visibility": 943,
       "sweep": false,
       "refs": []
     },
@@ -4517,14 +4518,14 @@
         }
       ],
       "usage": {
-        "count": 2246,
+        "count": 2679,
         "estimated": true,
         "areas": {
-          "outside_areas": 1383,
-          "chandni_chowk_galis": 424,
-          "paharganj_station": 159,
-          "chandni_chowk_main": 128,
-          "gb_road_ajmeri_gate": 109,
+          "outside_areas": 1796,
+          "chandni_chowk_galis": 433,
+          "paharganj_station": 167,
+          "chandni_chowk_main": 130,
+          "gb_road_ajmeri_gate": 110,
           "janpath": 18,
           "red_fort_surroundings": 11,
           "cp_outer_circle": 9,
@@ -4537,7 +4538,7 @@
         },
         "on": "gf_shop"
       },
-      "visibility": 449,
+      "visibility": 536,
       "sweep": false,
       "refs": []
     },
@@ -4557,17 +4558,17 @@
         }
       ],
       "usage": {
-        "count": 6207,
+        "count": 7720,
         "estimated": true,
         "areas": {
-          "outside_areas": 3821,
-          "chandni_chowk_galis": 1171,
-          "paharganj_station": 440,
-          "chandni_chowk_main": 354,
-          "gb_road_ajmeri_gate": 300,
-          "janpath": 51,
-          "red_fort_surroundings": 31,
-          "cp_outer_circle": 24,
+          "outside_areas": 5176,
+          "chandni_chowk_galis": 1247,
+          "paharganj_station": 480,
+          "chandni_chowk_main": 375,
+          "gb_road_ajmeri_gate": 316,
+          "janpath": 53,
+          "red_fort_surroundings": 32,
+          "cp_outer_circle": 26,
           "jantar_mantar": 15
         },
         "tiles": 0,
@@ -4576,7 +4577,7 @@
         },
         "on": "gf_shop"
       },
-      "visibility": 1241,
+      "visibility": 1544,
       "sweep": false,
       "refs": []
     },
@@ -4599,19 +4600,19 @@
         }
       ],
       "usage": {
-        "count": 19977,
+        "count": 20127,
         "estimated": true,
         "areas": {
-          "outside_areas": 16902,
-          "chandni_chowk_galis": 1478,
-          "ito": 323,
-          "paharganj_station": 323,
-          "gb_road_ajmeri_gate": 304,
-          "chandni_chowk_main": 252,
-          "janpath": 141,
-          "cp_outer_circle": 103,
-          "jantar_mantar": 94,
-          "red_fort_surroundings": 58
+          "outside_areas": 16825,
+          "chandni_chowk_galis": 1541,
+          "paharganj_station": 431,
+          "ito": 337,
+          "gb_road_ajmeri_gate": 317,
+          "chandni_chowk_main": 263,
+          "janpath": 147,
+          "cp_outer_circle": 107,
+          "jantar_mantar": 98,
+          "red_fort_surroundings": 60
         },
         "tiles": 0,
         "shares": {
@@ -4622,7 +4623,7 @@
         },
         "on": "up_blank"
       },
-      "visibility": 1998,
+      "visibility": 2013,
       "sweep": true,
       "refs": [
         {
@@ -4659,19 +4660,19 @@
         }
       ],
       "usage": {
-        "count": 17106,
+        "count": 17060,
         "estimated": true,
         "areas": {
-          "outside_areas": 13792,
-          "chandni_chowk_galis": 1571,
-          "paharganj_station": 759,
-          "gb_road_ajmeri_gate": 311,
+          "outside_areas": 13776,
+          "chandni_chowk_galis": 1551,
+          "paharganj_station": 758,
+          "gb_road_ajmeri_gate": 307,
           "chandni_chowk_main": 233,
-          "janpath": 139,
-          "ito": 118,
+          "janpath": 138,
+          "ito": 116,
           "jantar_mantar": 69,
           "red_fort_surroundings": 60,
-          "cp_outer_circle": 53
+          "cp_outer_circle": 52
         },
         "tiles": 0,
         "shares": {
@@ -4686,7 +4687,7 @@
         },
         "on": "roof_parapet"
       },
-      "visibility": 1711,
+      "visibility": 1706,
       "sweep": true,
       "refs": [
         {
@@ -4730,19 +4731,19 @@
         }
       ],
       "usage": {
-        "count": 33040,
+        "count": 33198,
         "estimated": true,
         "areas": {
-          "outside_areas": 26639,
-          "chandni_chowk_galis": 3035,
-          "paharganj_station": 1466,
-          "gb_road_ajmeri_gate": 600,
-          "chandni_chowk_main": 451,
-          "janpath": 269,
-          "ito": 227,
-          "jantar_mantar": 134,
-          "red_fort_surroundings": 117,
-          "cp_outer_circle": 102
+          "outside_areas": 26807,
+          "chandni_chowk_galis": 3017,
+          "paharganj_station": 1476,
+          "gb_road_ajmeri_gate": 598,
+          "chandni_chowk_main": 453,
+          "janpath": 268,
+          "ito": 226,
+          "jantar_mantar": 133,
+          "red_fort_surroundings": 116,
+          "cp_outer_circle": 101
         },
         "tiles": 0,
         "shares": {
@@ -4755,7 +4756,7 @@
         },
         "on": "roof_parapet"
       },
-      "visibility": 3304,
+      "visibility": 3320,
       "sweep": false,
       "refs": []
     },
@@ -4782,18 +4783,18 @@
         }
       ],
       "usage": {
-        "count": 100877,
+        "count": 103282,
         "estimated": true,
         "areas": {
-          "outside_areas": 84546,
-          "chandni_chowk_galis": 8300,
-          "paharganj_station": 2830,
-          "ito": 1469,
-          "gb_road_ajmeri_gate": 1334,
-          "chandni_chowk_main": 1194,
-          "janpath": 438,
-          "red_fort_surroundings": 392,
-          "jantar_mantar": 257,
+          "outside_areas": 86242,
+          "chandni_chowk_galis": 8301,
+          "paharganj_station": 3523,
+          "ito": 1474,
+          "gb_road_ajmeri_gate": 1341,
+          "chandni_chowk_main": 1193,
+          "janpath": 439,
+          "red_fort_surroundings": 393,
+          "jantar_mantar": 258,
           "cp_outer_circle": 118
         },
         "tiles": 0,
@@ -4809,7 +4810,7 @@
         },
         "on": "up_window"
       },
-      "visibility": 10088,
+      "visibility": 10328,
       "sweep": true,
       "refs": [
         {
@@ -7395,10 +7396,10 @@
       "usage": {
         "count": 11876,
         "areas": {
-          "outside_areas": 10545,
+          "outside_areas": 10548,
           "ito": 466,
           "india_gate_kartavya_path": 214,
-          "chandni_chowk_galis": 141,
+          "chandni_chowk_galis": 138,
           "janpath": 131,
           "jantar_mantar": 104,
           "red_fort_surroundings": 72,
@@ -7508,10 +7509,10 @@
         "areas": {
           "outside_areas": 5196,
           "ito": 272,
-          "chandni_chowk_galis": 94,
+          "chandni_chowk_galis": 93,
           "janpath": 82,
           "paharganj_station": 65,
-          "chandni_chowk_main": 33,
+          "chandni_chowk_main": 34,
           "gb_road_ajmeri_gate": 17,
           "cp_outer_circle": 10,
           "cp_inner_circle": 9,
@@ -7769,9 +7770,9 @@
       "usage": {
         "count": 8372,
         "areas": {
-          "outside_areas": 7687,
+          "outside_areas": 7686,
           "ito": 203,
-          "chandni_chowk_galis": 121,
+          "chandni_chowk_galis": 122,
           "janpath": 96,
           "jantar_mantar": 84,
           "red_fort_surroundings": 61,
@@ -7812,9 +7813,9 @@
       "usage": {
         "count": 13173,
         "areas": {
-          "outside_areas": 12114,
+          "outside_areas": 12113,
           "ito": 279,
-          "chandni_chowk_galis": 227,
+          "chandni_chowk_galis": 228,
           "janpath": 202,
           "paharganj_station": 96,
           "jantar_mantar": 75,
@@ -7876,11 +7877,11 @@
         "count": 8361,
         "areas": {
           "outside_areas": 7696,
-          "chandni_chowk_galis": 217,
+          "chandni_chowk_galis": 216,
           "ito": 156,
           "janpath": 84,
           "paharganj_station": 75,
-          "chandni_chowk_main": 32,
+          "chandni_chowk_main": 33,
           "cp_outer_circle": 30,
           "jantar_mantar": 27,
           "gb_road_ajmeri_gate": 27,
@@ -8991,6 +8992,1615 @@
           "title": "Old Delhi market, Jama Masjid.jpg"
         }
       ]
+    },
+    {
+      "status": "present",
+      "variants": [],
+      "id": "crowd_mh_male",
+      "name": "Crowd person: mh_male",
+      "kind": "character",
+      "defs": [
+        {
+          "file": "game/data/people/bodies.json",
+          "line": 1,
+          "symbol": "body \"mh_male\""
+        },
+        {
+          "file": "game/characters/crowd/crowd_bodies.gd",
+          "line": 1,
+          "symbol": "CrowdBodies"
+        }
+      ],
+      "usage": {
+        "count": null,
+        "areas": {},
+        "tiles": 0,
+        "runtime": "people zones (game/ai/people.gd), looks of game/data/people/looks.json"
+      },
+      "visibility": 0,
+      "sweep": false,
+      "refs": []
+    },
+    {
+      "status": "present",
+      "variants": [],
+      "id": "crowd_mh_female",
+      "name": "Crowd person: mh_female",
+      "kind": "character",
+      "defs": [
+        {
+          "file": "game/data/people/bodies.json",
+          "line": 1,
+          "symbol": "body \"mh_female\""
+        },
+        {
+          "file": "game/characters/crowd/crowd_bodies.gd",
+          "line": 1,
+          "symbol": "CrowdBodies"
+        }
+      ],
+      "usage": {
+        "count": null,
+        "areas": {},
+        "tiles": 0,
+        "runtime": "people zones (game/ai/people.gd), looks of game/data/people/looks.json"
+      },
+      "visibility": 0,
+      "sweep": false,
+      "refs": []
+    },
+    {
+      "status": "present",
+      "variants": [],
+      "id": "crowd_mh_kid",
+      "name": "Crowd person: mh_kid",
+      "kind": "character",
+      "defs": [
+        {
+          "file": "game/data/people/bodies.json",
+          "line": 1,
+          "symbol": "body \"mh_kid\""
+        },
+        {
+          "file": "game/characters/crowd/crowd_bodies.gd",
+          "line": 1,
+          "symbol": "CrowdBodies"
+        }
+      ],
+      "usage": {
+        "count": null,
+        "areas": {},
+        "tiles": 0,
+        "runtime": "people zones (game/ai/people.gd), looks of game/data/people/looks.json"
+      },
+      "visibility": 0,
+      "sweep": false,
+      "refs": []
+    },
+    {
+      "status": "present",
+      "variants": [],
+      "id": "crowd_mh_kid_boy",
+      "name": "Crowd person: mh_kid_boy",
+      "kind": "character",
+      "defs": [
+        {
+          "file": "game/data/people/bodies.json",
+          "line": 1,
+          "symbol": "body \"mh_kid_boy\""
+        },
+        {
+          "file": "game/characters/crowd/crowd_bodies.gd",
+          "line": 1,
+          "symbol": "CrowdBodies"
+        }
+      ],
+      "usage": {
+        "count": null,
+        "areas": {},
+        "tiles": 0,
+        "runtime": "people zones (game/ai/people.gd), looks of game/data/people/looks.json"
+      },
+      "visibility": 0,
+      "sweep": false,
+      "refs": []
+    },
+    {
+      "status": "present",
+      "variants": [],
+      "id": "crowd_mh_kid_girl",
+      "name": "Crowd person: mh_kid_girl",
+      "kind": "character",
+      "defs": [
+        {
+          "file": "game/data/people/bodies.json",
+          "line": 1,
+          "symbol": "body \"mh_kid_girl\""
+        },
+        {
+          "file": "game/characters/crowd/crowd_bodies.gd",
+          "line": 1,
+          "symbol": "CrowdBodies"
+        }
+      ],
+      "usage": {
+        "count": null,
+        "areas": {},
+        "tiles": 0,
+        "runtime": "people zones (game/ai/people.gd), looks of game/data/people/looks.json"
+      },
+      "visibility": 0,
+      "sweep": false,
+      "refs": []
+    },
+    {
+      "status": "present",
+      "variants": [],
+      "id": "crowd_mh_teen_boy",
+      "name": "Crowd person: mh_teen_boy",
+      "kind": "character",
+      "defs": [
+        {
+          "file": "game/data/people/bodies.json",
+          "line": 1,
+          "symbol": "body \"mh_teen_boy\""
+        },
+        {
+          "file": "game/characters/crowd/crowd_bodies.gd",
+          "line": 1,
+          "symbol": "CrowdBodies"
+        }
+      ],
+      "usage": {
+        "count": null,
+        "areas": {},
+        "tiles": 0,
+        "runtime": "people zones (game/ai/people.gd), looks of game/data/people/looks.json"
+      },
+      "visibility": 0,
+      "sweep": false,
+      "refs": []
+    },
+    {
+      "status": "present",
+      "variants": [],
+      "id": "crowd_mh_teen_girl",
+      "name": "Crowd person: mh_teen_girl",
+      "kind": "character",
+      "defs": [
+        {
+          "file": "game/data/people/bodies.json",
+          "line": 1,
+          "symbol": "body \"mh_teen_girl\""
+        },
+        {
+          "file": "game/characters/crowd/crowd_bodies.gd",
+          "line": 1,
+          "symbol": "CrowdBodies"
+        }
+      ],
+      "usage": {
+        "count": null,
+        "areas": {},
+        "tiles": 0,
+        "runtime": "people zones (game/ai/people.gd), looks of game/data/people/looks.json"
+      },
+      "visibility": 0,
+      "sweep": false,
+      "refs": []
+    },
+    {
+      "status": "present",
+      "variants": [],
+      "id": "crowd_mh_male_old",
+      "name": "Crowd person: mh_male_old",
+      "kind": "character",
+      "defs": [
+        {
+          "file": "game/data/people/bodies.json",
+          "line": 1,
+          "symbol": "body \"mh_male_old\""
+        },
+        {
+          "file": "game/characters/crowd/crowd_bodies.gd",
+          "line": 1,
+          "symbol": "CrowdBodies"
+        }
+      ],
+      "usage": {
+        "count": null,
+        "areas": {},
+        "tiles": 0,
+        "runtime": "people zones (game/ai/people.gd), looks of game/data/people/looks.json"
+      },
+      "visibility": 0,
+      "sweep": false,
+      "refs": []
+    },
+    {
+      "status": "present",
+      "variants": [],
+      "id": "crowd_mh_female_old",
+      "name": "Crowd person: mh_female_old",
+      "kind": "character",
+      "defs": [
+        {
+          "file": "game/data/people/bodies.json",
+          "line": 1,
+          "symbol": "body \"mh_female_old\""
+        },
+        {
+          "file": "game/characters/crowd/crowd_bodies.gd",
+          "line": 1,
+          "symbol": "CrowdBodies"
+        }
+      ],
+      "usage": {
+        "count": null,
+        "areas": {},
+        "tiles": 0,
+        "runtime": "people zones (game/ai/people.gd), looks of game/data/people/looks.json"
+      },
+      "visibility": 0,
+      "sweep": false,
+      "refs": []
+    },
+    {
+      "status": "present",
+      "variants": [],
+      "id": "crowd_mh_male_heavy",
+      "name": "Crowd person: mh_male_heavy",
+      "kind": "character",
+      "defs": [
+        {
+          "file": "game/data/people/bodies.json",
+          "line": 1,
+          "symbol": "body \"mh_male_heavy\""
+        },
+        {
+          "file": "game/characters/crowd/crowd_bodies.gd",
+          "line": 1,
+          "symbol": "CrowdBodies"
+        }
+      ],
+      "usage": {
+        "count": null,
+        "areas": {},
+        "tiles": 0,
+        "runtime": "people zones (game/ai/people.gd), looks of game/data/people/looks.json"
+      },
+      "visibility": 0,
+      "sweep": false,
+      "refs": []
+    },
+    {
+      "status": "present",
+      "variants": [],
+      "id": "crowd_mh_female_heavy",
+      "name": "Crowd person: mh_female_heavy",
+      "kind": "character",
+      "defs": [
+        {
+          "file": "game/data/people/bodies.json",
+          "line": 1,
+          "symbol": "body \"mh_female_heavy\""
+        },
+        {
+          "file": "game/characters/crowd/crowd_bodies.gd",
+          "line": 1,
+          "symbol": "CrowdBodies"
+        }
+      ],
+      "usage": {
+        "count": null,
+        "areas": {},
+        "tiles": 0,
+        "runtime": "people zones (game/ai/people.gd), looks of game/data/people/looks.json"
+      },
+      "visibility": 0,
+      "sweep": false,
+      "refs": []
+    },
+    {
+      "status": "present",
+      "variants": [],
+      "id": "crowd_mh_male_thin",
+      "name": "Crowd person: mh_male_thin",
+      "kind": "character",
+      "defs": [
+        {
+          "file": "game/data/people/bodies.json",
+          "line": 1,
+          "symbol": "body \"mh_male_thin\""
+        },
+        {
+          "file": "game/characters/crowd/crowd_bodies.gd",
+          "line": 1,
+          "symbol": "CrowdBodies"
+        }
+      ],
+      "usage": {
+        "count": null,
+        "areas": {},
+        "tiles": 0,
+        "runtime": "people zones (game/ai/people.gd), looks of game/data/people/looks.json"
+      },
+      "visibility": 0,
+      "sweep": false,
+      "refs": []
+    },
+    {
+      "status": "present",
+      "variants": [],
+      "id": "crowd_mh_female_thin",
+      "name": "Crowd person: mh_female_thin",
+      "kind": "character",
+      "defs": [
+        {
+          "file": "game/data/people/bodies.json",
+          "line": 1,
+          "symbol": "body \"mh_female_thin\""
+        },
+        {
+          "file": "game/characters/crowd/crowd_bodies.gd",
+          "line": 1,
+          "symbol": "CrowdBodies"
+        }
+      ],
+      "usage": {
+        "count": null,
+        "areas": {},
+        "tiles": 0,
+        "runtime": "people zones (game/ai/people.gd), looks of game/data/people/looks.json"
+      },
+      "visibility": 0,
+      "sweep": false,
+      "refs": []
+    },
+    {
+      "status": "present",
+      "variants": [],
+      "id": "crowd_mh_male_muscle",
+      "name": "Crowd person: mh_male_muscle",
+      "kind": "character",
+      "defs": [
+        {
+          "file": "game/data/people/bodies.json",
+          "line": 1,
+          "symbol": "body \"mh_male_muscle\""
+        },
+        {
+          "file": "game/characters/crowd/crowd_bodies.gd",
+          "line": 1,
+          "symbol": "CrowdBodies"
+        }
+      ],
+      "usage": {
+        "count": null,
+        "areas": {},
+        "tiles": 0,
+        "runtime": "people zones (game/ai/people.gd), looks of game/data/people/looks.json"
+      },
+      "visibility": 0,
+      "sweep": false,
+      "refs": []
+    },
+    {
+      "status": "present",
+      "variants": [],
+      "id": "crowd_mh_female_muscle",
+      "name": "Crowd person: mh_female_muscle",
+      "kind": "character",
+      "defs": [
+        {
+          "file": "game/data/people/bodies.json",
+          "line": 1,
+          "symbol": "body \"mh_female_muscle\""
+        },
+        {
+          "file": "game/characters/crowd/crowd_bodies.gd",
+          "line": 1,
+          "symbol": "CrowdBodies"
+        }
+      ],
+      "usage": {
+        "count": null,
+        "areas": {},
+        "tiles": 0,
+        "runtime": "people zones (game/ai/people.gd), looks of game/data/people/looks.json"
+      },
+      "visibility": 0,
+      "sweep": false,
+      "refs": []
+    },
+    {
+      "status": "present",
+      "variants": [],
+      "id": "crowd_mh_male_middle",
+      "name": "Crowd person: mh_male_middle",
+      "kind": "character",
+      "defs": [
+        {
+          "file": "game/data/people/bodies.json",
+          "line": 1,
+          "symbol": "body \"mh_male_middle\""
+        },
+        {
+          "file": "game/characters/crowd/crowd_bodies.gd",
+          "line": 1,
+          "symbol": "CrowdBodies"
+        }
+      ],
+      "usage": {
+        "count": null,
+        "areas": {},
+        "tiles": 0,
+        "runtime": "people zones (game/ai/people.gd), looks of game/data/people/looks.json"
+      },
+      "visibility": 0,
+      "sweep": false,
+      "refs": []
+    },
+    {
+      "status": "present",
+      "variants": [],
+      "id": "crowd_mh_female_middle",
+      "name": "Crowd person: mh_female_middle",
+      "kind": "character",
+      "defs": [
+        {
+          "file": "game/data/people/bodies.json",
+          "line": 1,
+          "symbol": "body \"mh_female_middle\""
+        },
+        {
+          "file": "game/characters/crowd/crowd_bodies.gd",
+          "line": 1,
+          "symbol": "CrowdBodies"
+        }
+      ],
+      "usage": {
+        "count": null,
+        "areas": {},
+        "tiles": 0,
+        "runtime": "people zones (game/ai/people.gd), looks of game/data/people/looks.json"
+      },
+      "visibility": 0,
+      "sweep": false,
+      "refs": []
+    },
+    {
+      "status": "present",
+      "variants": [],
+      "id": "crowd_mh_mix_mf25",
+      "name": "Crowd person: mh_mix_mf25",
+      "kind": "character",
+      "defs": [
+        {
+          "file": "game/data/people/bodies.json",
+          "line": 1,
+          "symbol": "body \"mh_mix_mf25\""
+        },
+        {
+          "file": "game/characters/crowd/crowd_bodies.gd",
+          "line": 1,
+          "symbol": "CrowdBodies"
+        }
+      ],
+      "usage": {
+        "count": null,
+        "areas": {},
+        "tiles": 0,
+        "runtime": "people zones (game/ai/people.gd), looks of game/data/people/looks.json"
+      },
+      "visibility": 0,
+      "sweep": false,
+      "refs": []
+    },
+    {
+      "status": "present",
+      "variants": [],
+      "id": "crowd_mh_mix_mf75",
+      "name": "Crowd person: mh_mix_mf75",
+      "kind": "character",
+      "defs": [
+        {
+          "file": "game/data/people/bodies.json",
+          "line": 1,
+          "symbol": "body \"mh_mix_mf75\""
+        },
+        {
+          "file": "game/characters/crowd/crowd_bodies.gd",
+          "line": 1,
+          "symbol": "CrowdBodies"
+        }
+      ],
+      "usage": {
+        "count": null,
+        "areas": {},
+        "tiles": 0,
+        "runtime": "people zones (game/ai/people.gd), looks of game/data/people/looks.json"
+      },
+      "visibility": 0,
+      "sweep": false,
+      "refs": []
+    },
+    {
+      "status": "present",
+      "variants": [],
+      "id": "crowd_mh_mix_male_heavy50",
+      "name": "Crowd person: mh_mix_male_heavy50",
+      "kind": "character",
+      "defs": [
+        {
+          "file": "game/data/people/bodies.json",
+          "line": 1,
+          "symbol": "body \"mh_mix_male_heavy50\""
+        },
+        {
+          "file": "game/characters/crowd/crowd_bodies.gd",
+          "line": 1,
+          "symbol": "CrowdBodies"
+        }
+      ],
+      "usage": {
+        "count": null,
+        "areas": {},
+        "tiles": 0,
+        "runtime": "people zones (game/ai/people.gd), looks of game/data/people/looks.json"
+      },
+      "visibility": 0,
+      "sweep": false,
+      "refs": []
+    },
+    {
+      "status": "present",
+      "variants": [],
+      "id": "crowd_mh_mix_middle_heavy",
+      "name": "Crowd person: mh_mix_middle_heavy",
+      "kind": "character",
+      "defs": [
+        {
+          "file": "game/data/people/bodies.json",
+          "line": 1,
+          "symbol": "body \"mh_mix_middle_heavy\""
+        },
+        {
+          "file": "game/characters/crowd/crowd_bodies.gd",
+          "line": 1,
+          "symbol": "CrowdBodies"
+        }
+      ],
+      "usage": {
+        "count": null,
+        "areas": {},
+        "tiles": 0,
+        "runtime": "people zones (game/ai/people.gd), looks of game/data/people/looks.json"
+      },
+      "visibility": 0,
+      "sweep": false,
+      "refs": []
+    },
+    {
+      "status": "present",
+      "variants": [],
+      "id": "crowd_mh_mix_old_thin_f",
+      "name": "Crowd person: mh_mix_old_thin_f",
+      "kind": "character",
+      "defs": [
+        {
+          "file": "game/data/people/bodies.json",
+          "line": 1,
+          "symbol": "body \"mh_mix_old_thin_f\""
+        },
+        {
+          "file": "game/characters/crowd/crowd_bodies.gd",
+          "line": 1,
+          "symbol": "CrowdBodies"
+        }
+      ],
+      "usage": {
+        "count": null,
+        "areas": {},
+        "tiles": 0,
+        "runtime": "people zones (game/ai/people.gd), looks of game/data/people/looks.json"
+      },
+      "visibility": 0,
+      "sweep": false,
+      "refs": []
+    },
+    {
+      "status": "present",
+      "variants": [],
+      "id": "crowd_mh_mix_old_thin_m",
+      "name": "Crowd person: mh_mix_old_thin_m",
+      "kind": "character",
+      "defs": [
+        {
+          "file": "game/data/people/bodies.json",
+          "line": 1,
+          "symbol": "body \"mh_mix_old_thin_m\""
+        },
+        {
+          "file": "game/characters/crowd/crowd_bodies.gd",
+          "line": 1,
+          "symbol": "CrowdBodies"
+        }
+      ],
+      "usage": {
+        "count": null,
+        "areas": {},
+        "tiles": 0,
+        "runtime": "people zones (game/ai/people.gd), looks of game/data/people/looks.json"
+      },
+      "visibility": 0,
+      "sweep": false,
+      "refs": []
+    },
+    {
+      "status": "present",
+      "variants": [],
+      "id": "crowd_mh_male_o1m",
+      "name": "Crowd person: mh_male_o1m",
+      "kind": "character",
+      "defs": [
+        {
+          "file": "game/data/people/bodies.json",
+          "line": 1,
+          "symbol": "body \"mh_male_o1m\""
+        },
+        {
+          "file": "game/characters/crowd/crowd_bodies.gd",
+          "line": 1,
+          "symbol": "CrowdBodies"
+        }
+      ],
+      "usage": {
+        "count": null,
+        "areas": {},
+        "tiles": 0,
+        "runtime": "people zones (game/ai/people.gd), looks of game/data/people/looks.json"
+      },
+      "visibility": 0,
+      "sweep": false,
+      "refs": []
+    },
+    {
+      "status": "present",
+      "variants": [],
+      "id": "crowd_mh_female_o1f",
+      "name": "Crowd person: mh_female_o1f",
+      "kind": "character",
+      "defs": [
+        {
+          "file": "game/data/people/bodies.json",
+          "line": 1,
+          "symbol": "body \"mh_female_o1f\""
+        },
+        {
+          "file": "game/characters/crowd/crowd_bodies.gd",
+          "line": 1,
+          "symbol": "CrowdBodies"
+        }
+      ],
+      "usage": {
+        "count": null,
+        "areas": {},
+        "tiles": 0,
+        "runtime": "people zones (game/ai/people.gd), looks of game/data/people/looks.json"
+      },
+      "visibility": 0,
+      "sweep": false,
+      "refs": []
+    },
+    {
+      "status": "present",
+      "variants": [],
+      "id": "crowd_mh_kid_o1f",
+      "name": "Crowd person: mh_kid_o1f",
+      "kind": "character",
+      "defs": [
+        {
+          "file": "game/data/people/bodies.json",
+          "line": 1,
+          "symbol": "body \"mh_kid_o1f\""
+        },
+        {
+          "file": "game/characters/crowd/crowd_bodies.gd",
+          "line": 1,
+          "symbol": "CrowdBodies"
+        }
+      ],
+      "usage": {
+        "count": null,
+        "areas": {},
+        "tiles": 0,
+        "runtime": "people zones (game/ai/people.gd), looks of game/data/people/looks.json"
+      },
+      "visibility": 0,
+      "sweep": false,
+      "refs": []
+    },
+    {
+      "status": "present",
+      "variants": [],
+      "id": "crowd_mh_kid_boy_o1m",
+      "name": "Crowd person: mh_kid_boy_o1m",
+      "kind": "character",
+      "defs": [
+        {
+          "file": "game/data/people/bodies.json",
+          "line": 1,
+          "symbol": "body \"mh_kid_boy_o1m\""
+        },
+        {
+          "file": "game/characters/crowd/crowd_bodies.gd",
+          "line": 1,
+          "symbol": "CrowdBodies"
+        }
+      ],
+      "usage": {
+        "count": null,
+        "areas": {},
+        "tiles": 0,
+        "runtime": "people zones (game/ai/people.gd), looks of game/data/people/looks.json"
+      },
+      "visibility": 0,
+      "sweep": false,
+      "refs": []
+    },
+    {
+      "status": "present",
+      "variants": [],
+      "id": "crowd_mh_kid_girl_o1f",
+      "name": "Crowd person: mh_kid_girl_o1f",
+      "kind": "character",
+      "defs": [
+        {
+          "file": "game/data/people/bodies.json",
+          "line": 1,
+          "symbol": "body \"mh_kid_girl_o1f\""
+        },
+        {
+          "file": "game/characters/crowd/crowd_bodies.gd",
+          "line": 1,
+          "symbol": "CrowdBodies"
+        }
+      ],
+      "usage": {
+        "count": null,
+        "areas": {},
+        "tiles": 0,
+        "runtime": "people zones (game/ai/people.gd), looks of game/data/people/looks.json"
+      },
+      "visibility": 0,
+      "sweep": false,
+      "refs": []
+    },
+    {
+      "status": "present",
+      "variants": [],
+      "id": "crowd_mh_teen_boy_o1m",
+      "name": "Crowd person: mh_teen_boy_o1m",
+      "kind": "character",
+      "defs": [
+        {
+          "file": "game/data/people/bodies.json",
+          "line": 1,
+          "symbol": "body \"mh_teen_boy_o1m\""
+        },
+        {
+          "file": "game/characters/crowd/crowd_bodies.gd",
+          "line": 1,
+          "symbol": "CrowdBodies"
+        }
+      ],
+      "usage": {
+        "count": null,
+        "areas": {},
+        "tiles": 0,
+        "runtime": "people zones (game/ai/people.gd), looks of game/data/people/looks.json"
+      },
+      "visibility": 0,
+      "sweep": false,
+      "refs": []
+    },
+    {
+      "status": "present",
+      "variants": [],
+      "id": "crowd_mh_teen_girl_o1f",
+      "name": "Crowd person: mh_teen_girl_o1f",
+      "kind": "character",
+      "defs": [
+        {
+          "file": "game/data/people/bodies.json",
+          "line": 1,
+          "symbol": "body \"mh_teen_girl_o1f\""
+        },
+        {
+          "file": "game/characters/crowd/crowd_bodies.gd",
+          "line": 1,
+          "symbol": "CrowdBodies"
+        }
+      ],
+      "usage": {
+        "count": null,
+        "areas": {},
+        "tiles": 0,
+        "runtime": "people zones (game/ai/people.gd), looks of game/data/people/looks.json"
+      },
+      "visibility": 0,
+      "sweep": false,
+      "refs": []
+    },
+    {
+      "status": "present",
+      "variants": [],
+      "id": "crowd_mh_male_old_o1m",
+      "name": "Crowd person: mh_male_old_o1m",
+      "kind": "character",
+      "defs": [
+        {
+          "file": "game/data/people/bodies.json",
+          "line": 1,
+          "symbol": "body \"mh_male_old_o1m\""
+        },
+        {
+          "file": "game/characters/crowd/crowd_bodies.gd",
+          "line": 1,
+          "symbol": "CrowdBodies"
+        }
+      ],
+      "usage": {
+        "count": null,
+        "areas": {},
+        "tiles": 0,
+        "runtime": "people zones (game/ai/people.gd), looks of game/data/people/looks.json"
+      },
+      "visibility": 0,
+      "sweep": false,
+      "refs": []
+    },
+    {
+      "status": "present",
+      "variants": [],
+      "id": "crowd_mh_female_old_o1f",
+      "name": "Crowd person: mh_female_old_o1f",
+      "kind": "character",
+      "defs": [
+        {
+          "file": "game/data/people/bodies.json",
+          "line": 1,
+          "symbol": "body \"mh_female_old_o1f\""
+        },
+        {
+          "file": "game/characters/crowd/crowd_bodies.gd",
+          "line": 1,
+          "symbol": "CrowdBodies"
+        }
+      ],
+      "usage": {
+        "count": null,
+        "areas": {},
+        "tiles": 0,
+        "runtime": "people zones (game/ai/people.gd), looks of game/data/people/looks.json"
+      },
+      "visibility": 0,
+      "sweep": false,
+      "refs": []
+    },
+    {
+      "status": "present",
+      "variants": [],
+      "id": "crowd_mh_male_heavy_o1m",
+      "name": "Crowd person: mh_male_heavy_o1m",
+      "kind": "character",
+      "defs": [
+        {
+          "file": "game/data/people/bodies.json",
+          "line": 1,
+          "symbol": "body \"mh_male_heavy_o1m\""
+        },
+        {
+          "file": "game/characters/crowd/crowd_bodies.gd",
+          "line": 1,
+          "symbol": "CrowdBodies"
+        }
+      ],
+      "usage": {
+        "count": null,
+        "areas": {},
+        "tiles": 0,
+        "runtime": "people zones (game/ai/people.gd), looks of game/data/people/looks.json"
+      },
+      "visibility": 0,
+      "sweep": false,
+      "refs": []
+    },
+    {
+      "status": "present",
+      "variants": [],
+      "id": "crowd_mh_female_heavy_o1f",
+      "name": "Crowd person: mh_female_heavy_o1f",
+      "kind": "character",
+      "defs": [
+        {
+          "file": "game/data/people/bodies.json",
+          "line": 1,
+          "symbol": "body \"mh_female_heavy_o1f\""
+        },
+        {
+          "file": "game/characters/crowd/crowd_bodies.gd",
+          "line": 1,
+          "symbol": "CrowdBodies"
+        }
+      ],
+      "usage": {
+        "count": null,
+        "areas": {},
+        "tiles": 0,
+        "runtime": "people zones (game/ai/people.gd), looks of game/data/people/looks.json"
+      },
+      "visibility": 0,
+      "sweep": false,
+      "refs": []
+    },
+    {
+      "status": "present",
+      "variants": [],
+      "id": "crowd_mh_male_thin_o1m",
+      "name": "Crowd person: mh_male_thin_o1m",
+      "kind": "character",
+      "defs": [
+        {
+          "file": "game/data/people/bodies.json",
+          "line": 1,
+          "symbol": "body \"mh_male_thin_o1m\""
+        },
+        {
+          "file": "game/characters/crowd/crowd_bodies.gd",
+          "line": 1,
+          "symbol": "CrowdBodies"
+        }
+      ],
+      "usage": {
+        "count": null,
+        "areas": {},
+        "tiles": 0,
+        "runtime": "people zones (game/ai/people.gd), looks of game/data/people/looks.json"
+      },
+      "visibility": 0,
+      "sweep": false,
+      "refs": []
+    },
+    {
+      "status": "present",
+      "variants": [],
+      "id": "crowd_mh_female_thin_o1f",
+      "name": "Crowd person: mh_female_thin_o1f",
+      "kind": "character",
+      "defs": [
+        {
+          "file": "game/data/people/bodies.json",
+          "line": 1,
+          "symbol": "body \"mh_female_thin_o1f\""
+        },
+        {
+          "file": "game/characters/crowd/crowd_bodies.gd",
+          "line": 1,
+          "symbol": "CrowdBodies"
+        }
+      ],
+      "usage": {
+        "count": null,
+        "areas": {},
+        "tiles": 0,
+        "runtime": "people zones (game/ai/people.gd), looks of game/data/people/looks.json"
+      },
+      "visibility": 0,
+      "sweep": false,
+      "refs": []
+    },
+    {
+      "status": "present",
+      "variants": [],
+      "id": "crowd_mh_male_muscle_o1m",
+      "name": "Crowd person: mh_male_muscle_o1m",
+      "kind": "character",
+      "defs": [
+        {
+          "file": "game/data/people/bodies.json",
+          "line": 1,
+          "symbol": "body \"mh_male_muscle_o1m\""
+        },
+        {
+          "file": "game/characters/crowd/crowd_bodies.gd",
+          "line": 1,
+          "symbol": "CrowdBodies"
+        }
+      ],
+      "usage": {
+        "count": null,
+        "areas": {},
+        "tiles": 0,
+        "runtime": "people zones (game/ai/people.gd), looks of game/data/people/looks.json"
+      },
+      "visibility": 0,
+      "sweep": false,
+      "refs": []
+    },
+    {
+      "status": "present",
+      "variants": [],
+      "id": "crowd_mh_female_muscle_o1f",
+      "name": "Crowd person: mh_female_muscle_o1f",
+      "kind": "character",
+      "defs": [
+        {
+          "file": "game/data/people/bodies.json",
+          "line": 1,
+          "symbol": "body \"mh_female_muscle_o1f\""
+        },
+        {
+          "file": "game/characters/crowd/crowd_bodies.gd",
+          "line": 1,
+          "symbol": "CrowdBodies"
+        }
+      ],
+      "usage": {
+        "count": null,
+        "areas": {},
+        "tiles": 0,
+        "runtime": "people zones (game/ai/people.gd), looks of game/data/people/looks.json"
+      },
+      "visibility": 0,
+      "sweep": false,
+      "refs": []
+    },
+    {
+      "status": "present",
+      "variants": [],
+      "id": "crowd_mh_male_middle_o1m",
+      "name": "Crowd person: mh_male_middle_o1m",
+      "kind": "character",
+      "defs": [
+        {
+          "file": "game/data/people/bodies.json",
+          "line": 1,
+          "symbol": "body \"mh_male_middle_o1m\""
+        },
+        {
+          "file": "game/characters/crowd/crowd_bodies.gd",
+          "line": 1,
+          "symbol": "CrowdBodies"
+        }
+      ],
+      "usage": {
+        "count": null,
+        "areas": {},
+        "tiles": 0,
+        "runtime": "people zones (game/ai/people.gd), looks of game/data/people/looks.json"
+      },
+      "visibility": 0,
+      "sweep": false,
+      "refs": []
+    },
+    {
+      "status": "present",
+      "variants": [],
+      "id": "crowd_mh_female_middle_o1f",
+      "name": "Crowd person: mh_female_middle_o1f",
+      "kind": "character",
+      "defs": [
+        {
+          "file": "game/data/people/bodies.json",
+          "line": 1,
+          "symbol": "body \"mh_female_middle_o1f\""
+        },
+        {
+          "file": "game/characters/crowd/crowd_bodies.gd",
+          "line": 1,
+          "symbol": "CrowdBodies"
+        }
+      ],
+      "usage": {
+        "count": null,
+        "areas": {},
+        "tiles": 0,
+        "runtime": "people zones (game/ai/people.gd), looks of game/data/people/looks.json"
+      },
+      "visibility": 0,
+      "sweep": false,
+      "refs": []
+    },
+    {
+      "status": "present",
+      "variants": [],
+      "id": "crowd_mh_mix_mf25_o1m",
+      "name": "Crowd person: mh_mix_mf25_o1m",
+      "kind": "character",
+      "defs": [
+        {
+          "file": "game/data/people/bodies.json",
+          "line": 1,
+          "symbol": "body \"mh_mix_mf25_o1m\""
+        },
+        {
+          "file": "game/characters/crowd/crowd_bodies.gd",
+          "line": 1,
+          "symbol": "CrowdBodies"
+        }
+      ],
+      "usage": {
+        "count": null,
+        "areas": {},
+        "tiles": 0,
+        "runtime": "people zones (game/ai/people.gd), looks of game/data/people/looks.json"
+      },
+      "visibility": 0,
+      "sweep": false,
+      "refs": []
+    },
+    {
+      "status": "present",
+      "variants": [],
+      "id": "crowd_mh_mix_mf75_o1f",
+      "name": "Crowd person: mh_mix_mf75_o1f",
+      "kind": "character",
+      "defs": [
+        {
+          "file": "game/data/people/bodies.json",
+          "line": 1,
+          "symbol": "body \"mh_mix_mf75_o1f\""
+        },
+        {
+          "file": "game/characters/crowd/crowd_bodies.gd",
+          "line": 1,
+          "symbol": "CrowdBodies"
+        }
+      ],
+      "usage": {
+        "count": null,
+        "areas": {},
+        "tiles": 0,
+        "runtime": "people zones (game/ai/people.gd), looks of game/data/people/looks.json"
+      },
+      "visibility": 0,
+      "sweep": false,
+      "refs": []
+    },
+    {
+      "status": "present",
+      "variants": [],
+      "id": "crowd_mh_mix_male_heavy50_o1m",
+      "name": "Crowd person: mh_mix_male_heavy50_o1m",
+      "kind": "character",
+      "defs": [
+        {
+          "file": "game/data/people/bodies.json",
+          "line": 1,
+          "symbol": "body \"mh_mix_male_heavy50_o1m\""
+        },
+        {
+          "file": "game/characters/crowd/crowd_bodies.gd",
+          "line": 1,
+          "symbol": "CrowdBodies"
+        }
+      ],
+      "usage": {
+        "count": null,
+        "areas": {},
+        "tiles": 0,
+        "runtime": "people zones (game/ai/people.gd), looks of game/data/people/looks.json"
+      },
+      "visibility": 0,
+      "sweep": false,
+      "refs": []
+    },
+    {
+      "status": "present",
+      "variants": [],
+      "id": "crowd_mh_mix_middle_heavy_o1m",
+      "name": "Crowd person: mh_mix_middle_heavy_o1m",
+      "kind": "character",
+      "defs": [
+        {
+          "file": "game/data/people/bodies.json",
+          "line": 1,
+          "symbol": "body \"mh_mix_middle_heavy_o1m\""
+        },
+        {
+          "file": "game/characters/crowd/crowd_bodies.gd",
+          "line": 1,
+          "symbol": "CrowdBodies"
+        }
+      ],
+      "usage": {
+        "count": null,
+        "areas": {},
+        "tiles": 0,
+        "runtime": "people zones (game/ai/people.gd), looks of game/data/people/looks.json"
+      },
+      "visibility": 0,
+      "sweep": false,
+      "refs": []
+    },
+    {
+      "status": "present",
+      "variants": [],
+      "id": "crowd_mh_mix_old_thin_f_o1f",
+      "name": "Crowd person: mh_mix_old_thin_f_o1f",
+      "kind": "character",
+      "defs": [
+        {
+          "file": "game/data/people/bodies.json",
+          "line": 1,
+          "symbol": "body \"mh_mix_old_thin_f_o1f\""
+        },
+        {
+          "file": "game/characters/crowd/crowd_bodies.gd",
+          "line": 1,
+          "symbol": "CrowdBodies"
+        }
+      ],
+      "usage": {
+        "count": null,
+        "areas": {},
+        "tiles": 0,
+        "runtime": "people zones (game/ai/people.gd), looks of game/data/people/looks.json"
+      },
+      "visibility": 0,
+      "sweep": false,
+      "refs": []
+    },
+    {
+      "status": "present",
+      "variants": [],
+      "id": "crowd_mh_mix_old_thin_m_o1m",
+      "name": "Crowd person: mh_mix_old_thin_m_o1m",
+      "kind": "character",
+      "defs": [
+        {
+          "file": "game/data/people/bodies.json",
+          "line": 1,
+          "symbol": "body \"mh_mix_old_thin_m_o1m\""
+        },
+        {
+          "file": "game/characters/crowd/crowd_bodies.gd",
+          "line": 1,
+          "symbol": "CrowdBodies"
+        }
+      ],
+      "usage": {
+        "count": null,
+        "areas": {},
+        "tiles": 0,
+        "runtime": "people zones (game/ai/people.gd), looks of game/data/people/looks.json"
+      },
+      "visibility": 0,
+      "sweep": false,
+      "refs": []
+    },
+    {
+      "status": "present",
+      "variants": [],
+      "id": "hair_m_side_part",
+      "name": "Crowd hair: short side parting (m_side_part)",
+      "kind": "crowd_hair",
+      "defs": [
+        {
+          "file": "game/data/people/hair.json",
+          "line": 1,
+          "symbol": "style \"m_side_part\""
+        },
+        {
+          "file": "game/characters/crowd/crowd_hair.gdshader",
+          "line": 1,
+          "symbol": "CROWD_HAIR"
+        }
+      ],
+      "usage": {
+        "count": null,
+        "areas": {},
+        "tiles": 0,
+        "runtime": "worn by the MakeHuman crowd (crowd_hair.gdshader, crowd_looks.gd hair_style and hair_colour)"
+      },
+      "visibility": 0,
+      "sweep": false,
+      "refs": []
+    },
+    {
+      "status": "present",
+      "variants": [],
+      "id": "hair_m_crop",
+      "name": "Crowd hair: short crop (m_crop)",
+      "kind": "crowd_hair",
+      "defs": [
+        {
+          "file": "game/data/people/hair.json",
+          "line": 1,
+          "symbol": "style \"m_crop\""
+        },
+        {
+          "file": "game/characters/crowd/crowd_hair.gdshader",
+          "line": 1,
+          "symbol": "CROWD_HAIR"
+        }
+      ],
+      "usage": {
+        "count": null,
+        "areas": {},
+        "tiles": 0,
+        "runtime": "worn by the MakeHuman crowd (crowd_hair.gdshader, crowd_looks.gd hair_style and hair_colour)"
+      },
+      "visibility": 0,
+      "sweep": false,
+      "refs": []
+    },
+    {
+      "status": "present",
+      "variants": [],
+      "id": "hair_m_slick",
+      "name": "Crowd hair: slicked back (m_slick)",
+      "kind": "crowd_hair",
+      "defs": [
+        {
+          "file": "game/data/people/hair.json",
+          "line": 1,
+          "symbol": "style \"m_slick\""
+        },
+        {
+          "file": "game/characters/crowd/crowd_hair.gdshader",
+          "line": 1,
+          "symbol": "CROWD_HAIR"
+        }
+      ],
+      "usage": {
+        "count": null,
+        "areas": {},
+        "tiles": 0,
+        "runtime": "worn by the MakeHuman crowd (crowd_hair.gdshader, crowd_looks.gd hair_style and hair_colour)"
+      },
+      "visibility": 0,
+      "sweep": false,
+      "refs": []
+    },
+    {
+      "status": "present",
+      "variants": [],
+      "id": "hair_m_kid",
+      "name": "Crowd hair: a boy's short side parting (m_kid)",
+      "kind": "crowd_hair",
+      "defs": [
+        {
+          "file": "game/data/people/hair.json",
+          "line": 1,
+          "symbol": "style \"m_kid\""
+        },
+        {
+          "file": "game/characters/crowd/crowd_hair.gdshader",
+          "line": 1,
+          "symbol": "CROWD_HAIR"
+        }
+      ],
+      "usage": {
+        "count": null,
+        "areas": {},
+        "tiles": 0,
+        "runtime": "worn by the MakeHuman crowd (crowd_hair.gdshader, crowd_looks.gd hair_style and hair_colour)"
+      },
+      "visibility": 0,
+      "sweep": false,
+      "refs": []
+    },
+    {
+      "status": "present",
+      "variants": [],
+      "id": "hair_f_braid",
+      "name": "Crowd hair: long single braid (f_braid)",
+      "kind": "crowd_hair",
+      "defs": [
+        {
+          "file": "game/data/people/hair.json",
+          "line": 1,
+          "symbol": "style \"f_braid\""
+        },
+        {
+          "file": "game/characters/crowd/crowd_hair.gdshader",
+          "line": 1,
+          "symbol": "CROWD_HAIR"
+        }
+      ],
+      "usage": {
+        "count": null,
+        "areas": {},
+        "tiles": 0,
+        "runtime": "worn by the MakeHuman crowd (crowd_hair.gdshader, crowd_looks.gd hair_style and hair_colour)"
+      },
+      "visibility": 0,
+      "sweep": false,
+      "refs": []
+    },
+    {
+      "status": "present",
+      "variants": [],
+      "id": "hair_f_bun",
+      "name": "Crowd hair: low bun (f_bun)",
+      "kind": "crowd_hair",
+      "defs": [
+        {
+          "file": "game/data/people/hair.json",
+          "line": 1,
+          "symbol": "style \"f_bun\""
+        },
+        {
+          "file": "game/characters/crowd/crowd_hair.gdshader",
+          "line": 1,
+          "symbol": "CROWD_HAIR"
+        }
+      ],
+      "usage": {
+        "count": null,
+        "areas": {},
+        "tiles": 0,
+        "runtime": "worn by the MakeHuman crowd (crowd_hair.gdshader, crowd_looks.gd hair_style and hair_colour)"
+      },
+      "visibility": 0,
+      "sweep": false,
+      "refs": []
+    },
+    {
+      "status": "present",
+      "variants": [],
+      "id": "hair_f_long",
+      "name": "Crowd hair: long hair worn open (f_long)",
+      "kind": "crowd_hair",
+      "defs": [
+        {
+          "file": "game/data/people/hair.json",
+          "line": 1,
+          "symbol": "style \"f_long\""
+        },
+        {
+          "file": "game/characters/crowd/crowd_hair.gdshader",
+          "line": 1,
+          "symbol": "CROWD_HAIR"
+        }
+      ],
+      "usage": {
+        "count": null,
+        "areas": {},
+        "tiles": 0,
+        "runtime": "worn by the MakeHuman crowd (crowd_hair.gdshader, crowd_looks.gd hair_style and hair_colour)"
+      },
+      "visibility": 0,
+      "sweep": false,
+      "refs": []
+    },
+    {
+      "status": "present",
+      "variants": [],
+      "id": "hair_f_bob",
+      "name": "Crowd hair: shoulder bob (f_bob)",
+      "kind": "crowd_hair",
+      "defs": [
+        {
+          "file": "game/data/people/hair.json",
+          "line": 1,
+          "symbol": "style \"f_bob\""
+        },
+        {
+          "file": "game/characters/crowd/crowd_hair.gdshader",
+          "line": 1,
+          "symbol": "CROWD_HAIR"
+        }
+      ],
+      "usage": {
+        "count": null,
+        "areas": {},
+        "tiles": 0,
+        "runtime": "worn by the MakeHuman crowd (crowd_hair.gdshader, crowd_looks.gd hair_style and hair_colour)"
+      },
+      "visibility": 0,
+      "sweep": false,
+      "refs": []
+    },
+    {
+      "status": "present",
+      "variants": [],
+      "id": "hair_f_kid",
+      "name": "Crowd hair: a girl's two plaits (f_kid)",
+      "kind": "crowd_hair",
+      "defs": [
+        {
+          "file": "game/data/people/hair.json",
+          "line": 1,
+          "symbol": "style \"f_kid\""
+        },
+        {
+          "file": "game/characters/crowd/crowd_hair.gdshader",
+          "line": 1,
+          "symbol": "CROWD_HAIR"
+        }
+      ],
+      "usage": {
+        "count": null,
+        "areas": {},
+        "tiles": 0,
+        "runtime": "worn by the MakeHuman crowd (crowd_hair.gdshader, crowd_looks.gd hair_style and hair_colour)"
+      },
+      "visibility": 0,
+      "sweep": false,
+      "refs": []
+    },
+    {
+      "status": "present",
+      "variants": [],
+      "id": "hair_colour_grey",
+      "name": "Crowd hair colour: grey",
+      "kind": "crowd_hair",
+      "defs": [
+        {
+          "file": "game/data/people/looks.json",
+          "line": 1,
+          "symbol": "hairColours \"grey\""
+        }
+      ],
+      "usage": {
+        "count": null,
+        "areas": {},
+        "tiles": 0,
+        "runtime": "worn by the MakeHuman crowd (crowd_hair.gdshader, crowd_looks.gd hair_style and hair_colour)"
+      },
+      "visibility": 0,
+      "sweep": false,
+      "refs": []
+    },
+    {
+      "status": "present",
+      "variants": [],
+      "id": "hair_colour_white",
+      "name": "Crowd hair colour: white",
+      "kind": "crowd_hair",
+      "defs": [
+        {
+          "file": "game/data/people/looks.json",
+          "line": 1,
+          "symbol": "hairColours \"white\""
+        }
+      ],
+      "usage": {
+        "count": null,
+        "areas": {},
+        "tiles": 0,
+        "runtime": "worn by the MakeHuman crowd (crowd_hair.gdshader, crowd_looks.gd hair_style and hair_colour)"
+      },
+      "visibility": 0,
+      "sweep": false,
+      "refs": []
+    },
+    {
+      "status": "present",
+      "variants": [],
+      "id": "hair_colour_henna",
+      "name": "Crowd hair colour: henna",
+      "kind": "crowd_hair",
+      "defs": [
+        {
+          "file": "game/data/people/looks.json",
+          "line": 1,
+          "symbol": "hairColours \"henna\""
+        }
+      ],
+      "usage": {
+        "count": null,
+        "areas": {},
+        "tiles": 0,
+        "runtime": "worn by the MakeHuman crowd (crowd_hair.gdshader, crowd_looks.gd hair_style and hair_colour)"
+      },
+      "visibility": 0,
+      "sweep": false,
+      "refs": []
     },
     {
       "status": "present",

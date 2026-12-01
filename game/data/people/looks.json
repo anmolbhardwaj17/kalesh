@@ -4,11 +4,11 @@
   "skinTones": ["#90726e","#7e6662","#6e554f","#583a31","#4e3732","#463a38","#44302a","#392922"],
   "_skinTones": "P2-704: the tone dial's ramp, 0 light to 1 deep, eight measured Delhi tones (harness/design/reference/skin/tones.json) as albedo (sRGB), calibrated by hue and luma so the mean of the male and female day cheeks matches its photo swatch (skin_tones scenario, round 2). A person's tone is drawn evenly over the dial; it never follows a role, a look or a class (respect rule). skinLayers: the ranges of tan and blush drawn per person (age comes from the body).",
   "skinLayers": {"tan": [0.0, 0.7], "blush": [0.15, 0.6]},
-  "skinSexGain": {"m": 1.2, "f": 0.86},
+  "skinSexGain": {"m": 0.75, "f": 0.86},
   "eyeColours": [{"id": "deep_brown", "col": "#24160f", "share": 0.55}, {"id": "dark_brown", "col": "#3a2113", "share": 0.27}, {"id": "brown", "col": "#4a2e1a", "share": 0.12}, {"id": "hazel", "col": "#57482a", "share": 0.045}, {"id": "grey_green", "col": "#59604f", "share": 0.015}],
   "browStyles": [{"style": "mindfront_eyebrows_02", "sex": ["f"]}, {"style": "mindfront_eyebrows_06", "sex": ["m"]}, {"style": "mindfront_eyebrows_11", "sex": ["m", "f"]}],
   "_eyeColours": "P2-705: the eye colour dial (crowd_looks.gd eye_colour), iris albedo as sRGB, each colour drawn by its share (the shares sum to 1). Delhi faces are dark brown by a wide margin, a few light brown or hazel, grey green rare (dated Delhi portraits, harness/design/reference/faces/faces.json). Drawn from the person's own numbers, never by role, look or skin tone (respect rule). browStyles: the brow styles of the face mask, one channel each in this order (eyebrows01 pack, CC0; tools/characters/mh_face.mjs paints them onto the MakeHuman skin UV), and the sexes that wear each; the lash line is the mask's fourth channel.",
-  "_skinSexGain": "P2-738: the albedo trim of a MakeHuman body by its sex (crowd_skin.gd sex_gain). One tone read 15 to 20 percent apart on the two faces of the tone sheet (the male head hangs a little forward in the standing clips, so his cheek takes less sun); each sex's trim puts its own lit day cheek on the swatch, fitted with skinTones by tools/characters/skin_tones.mjs --calibrate. A lighting correction of the two test faces, not a tone rule: the dial and its draw are the same for everyone.",
+  "_skinSexGain": "P2-762: refitted on the walk (skin_tones_street, walk_c, the street pose), each cheek read where the head is drawn (people_skin_probe.gd): m 0.75, f 0.86 put both walking faces within 10 percent of every swatch; the standing idle_a read of the man is about 30 percent under (his head hangs forward and takes less sun), a pose effect, not a tone one. Before, P2-738: the albedo trim of a MakeHuman body by its sex (crowd_skin.gd sex_gain). One tone read 15 to 20 percent apart on the two faces of the tone sheet (the male head hangs a little forward in the standing clips, so his cheek takes less sun); each sex's trim puts its own lit day cheek on the swatch, fitted with skinTones by tools/characters/skin_tones.mjs --calibrate. A lighting correction of the two test faces, not a tone rule: the dial and its draw are the same for everyone.",
   "skin": [
     "#8d5a3b",
     "#a86b45",
@@ -31,12 +31,12 @@
     {"id": "black", "col": "#15110f", "share": {"young": 0.62, "adult": 0.55, "elder": 0.12}},
     {"id": "dark_brown", "col": "#2b1d15", "share": {"young": 0.25, "adult": 0.25, "elder": 0.06}},
     {"id": "brown", "col": "#4a3122", "share": {"young": 0.1, "adult": 0.07, "elder": 0.02}},
-    {"id": "grey", "col": "#7a756e", "share": {"young": 0.01, "adult": 0.1, "elder": 0.35}},
-    {"id": "white", "col": "#b3aea4", "share": {"young": 0.0, "adult": 0.01, "elder": 0.3}},
+    {"id": "grey", "col": "#727679", "share": {"young": 0.01, "adult": 0.1, "elder": 0.35}},
+    {"id": "white", "col": "#abafb2", "share": {"young": 0.0, "adult": 0.01, "elder": 0.3}},
     {"id": "henna", "col": "#5c3b29", "dyed": true, "share": {"young": 0.02, "adult": 0.02, "elder": 0.15}}
   ],
   "hairThinElder": 0.2,
-  "_hairColours": "P2-706: the hair colour dial by age band (crowd_looks.gd hair_colour): black most, grey and white with age, henna red for some elders (a henna rinse over grey, mostly women in life; drawn evenly here, never by role, look or tone). Kids draw as young. Round 2: henna is a dull orange brown to rust (a rinse over grey reads so in dated Delhi photos, never tomato red; round 2 measured it at 1.5 m in the afternoon sun at sRGB (171, 103, 63) from #6e4630, so it went down to #5c3b29, and white to #b3aea4 as #cbc6bc clipped to 255), and a `dyed` colour never reaches the brows: they keep the natural colour for the age (grey for an elder, black else; look texel 12 b).",
+  "_hairColours": "P2-762: grey #727679 and white #abafb2 are a cool silver (round 2 read khaki or olive in the warm sun). P2-706: the hair colour dial by age band (crowd_looks.gd hair_colour): black most, grey and white with age, henna red for some elders (a henna rinse over grey, mostly women in life; drawn evenly here, never by role, look or tone). Kids draw as young. Round 2: henna is a dull orange brown to rust (a rinse over grey reads so in dated Delhi photos, never tomato red; round 2 measured it at 1.5 m in the afternoon sun at sRGB (171, 103, 63) from #6e4630, so it went down to #5c3b29, and white to #b3aea4 as #cbc6bc clipped to 255), and a `dyed` colour never reaches the brows: they keep the natural colour for the age (grey for an elder, black else; look texel 12 b).",
   "hairline": {
     "m": {
       "front": [

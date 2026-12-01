@@ -278,7 +278,10 @@ if (P.skinSheet) {
     const tone = i / 7;
     await D.setCamera({ pos: cam[0], target: cam[1], fov: FOV });
     await S.frames(2);
-    const s = await D.people('sheet', { ...sheetAt, bodies: pair, n: 2, clips: [CLIP], phase: P.skinPhase ?? 0, rest: true, turns: TURNS, skin: [[tone, 0.15, 0, 0]] });
+    // P2-762: the two cheek points in each body's rest, answered where the pose draws them (people_skin_probe.gd), so
+    // the read follows the head in a walk (walk_c bobs and leans it; the rest point read the cheek off the face)
+    const restPoints = hs.map((h) => [-1, 1].map((sd) => [sd * 0.045, h * 0.92 - 0.045, 0.08]));
+    const s = await D.people('sheet', { ...sheetAt, bodies: pair, n: 2, clips: [CLIP], phase: P.skinPhase ?? 0, rest: true, turns: TURNS, skin: [[tone, 0.15, 0, 0]], restPoints });
     if (!s || s.error) { problems.push(`skin sheet: ${JSON.stringify(s)}`); break; }
     await S.frames(4);
     if (P.pose) break;
@@ -287,6 +290,7 @@ if (P.skinSheet) {
     // band between them: the idle clip turns a head a little, so a projected point alone can land on the nose's side)
     // (each turned with its body: crowd_bodies.gd basis_of turns the model by PI - heading about up)
     const cheeks = s.people.map((pp, k) => {
+      if (Array.isArray(pp.points) && pp.points.length === 2) return pp.points.map((w) => project(cam, w, FOV));
       const a = (-((HEAD - 180) + (TURNS[k % TURNS.length] || 0)) * Math.PI) / 180;
       return [-1, 1].map((sd) => {
         const lx = sd * 0.045, lz = 0.08;
@@ -323,7 +327,10 @@ if (P.faceSheet || P.faceEyes || P.facePose) {
   const CLIP = 'idle_a';
   const D08 = P.faceDist || 0.8;
   out.faces = [];
-  const sheet = (body, extra) => D.people('sheet', { at: FAT, bodies: [body], n: 1, clips: [CLIP], phase: 0, rest: true, heading: 180, turns: [body.includes('_male') || body.includes('_boy') ? -20 : 0], skin: [[0.45, -1, 0.2, 0.3]], ...extra });
+  // P2-762: the face views wear a pinned hair (black, the side parting or the braid by sex), so a hair colour or style
+  // draw never moves the face board's compare
+  const pinHair = (body) => ({ hair: [/female|girl/.test(body) ? 4 : 0], hairCol: [0] });
+  const sheet = (body, extra) => D.people('sheet', { at: FAT, bodies: [body], n: 1, clips: [CLIP], phase: 0, rest: true, heading: 180, turns: [body.includes('_male') || body.includes('_boy') ? -20 : 0], skin: [[0.45, -1, 0.2, 0.3]], ...pinHair(body), ...extra });
   const shootFace = async (name, body, extra, dist, fov) => {
     // the camera goes up before the sheet that is shot: a held sim picks each person's level from the camera then
     const probe = await sheet(body, extra);

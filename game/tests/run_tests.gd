@@ -38,6 +38,7 @@ const SUITES := [
 	"res://tests/test_locomotion.gd",
 	"res://tests/test_mixamo.gd",
 	"res://tests/test_people.gd",
+	"res://tests/test_people_hair.gd",
 	"res://tests/test_mh_bodies.gd",
 	"res://tests/test_crowd_blend.gd",
 	"res://tests/test_people_life.gd",
