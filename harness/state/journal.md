@@ -1984,3 +1984,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-02 01:46 [P2-726] moved P2 -> P2X, priority 2
 - 2026-12-02 01:46 [P2-734] moved P2 -> P2X, priority 3
 - 2026-12-02 01:46 [P2-739] moved P2 -> P2X, priority 3
+- 2026-12-02 01:46 order set: P2-764, P2-707, P2-765, P2-481, P2-753, P2-480, P2-071, P2-708, P2-747, P2-709, P2-766, P2-712, P2-748, P2-714, P2-749, P2-715, P2-750, P2-768, P2-751, P2-710, P2-754, P2-345, P2-756, P2-454, P2-767, P2-639, P2-466, P2-769, P2-562, P2-058, P2-565, P2-479, P2-308, P2-770, P2-165
