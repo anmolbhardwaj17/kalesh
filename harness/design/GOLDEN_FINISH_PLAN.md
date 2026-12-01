@@ -174,3 +174,72 @@ The only fault list of the freeze. Rows come from fault list 1 (P2-765), review 
 
 | # | View | Light | Fault (a visible thing and where) | Source | Owner | Status |
 |---|---|---|---|---|---|---|
+| 1 | market_fp_n | day | Bare tan sand under the trees, right of the footpath, with one table stall on it | judge 2026-12-01 pd01_market_fp_n_day | punch | open |
+| 2 | market_fp_n | day | Handcart at left with two loaf-shaped sacks | judge 2026-12-01 pd01_market_fp_n_day | punch | open |
+| 3 | market_fp_n | day | Near carriageway at right has parallel tyre lines like rails | judge 2026-12-01 pd01_market_fp_n_day | punch | open |
+| 4 | market_fp_n | day | Shop fronts at left are bare brick with blank upper floors | judge 2026-12-01 pd01_market_fp_n_day | P2-756 | open |
+| 5 | market_fp_n | day | Sign boards on the fronts are small plain bands | judge 2026-12-01 pd01_market_fp_n_day | P2-071 | open |
+| 6 | market_fp_n | day | Tree crowns down the road are one repeated umbrella shape | judge 2026-12-01 pd01_market_fp_n_day | P2-479 | open |
+| 7 | market_fp_n | night | Bare sand foreground with one table stall | judge 2026-12-01 pd01_market_fp_n_night | punch | open |
+| 8 | market_fp_n | night | Loaf-sack handcart at left | judge 2026-12-01 pd01_market_fp_n_night | punch | open |
+| 9 | market_fp_n | night | Lamp at right lights little of the road, foreground dark | judge 2026-12-01 pd01_market_fp_n_night | P2-565 | open |
+| 10 | market_fp_n | night | Shop fronts at left are dim | judge 2026-12-01 pd01_market_fp_n_night | P2-562 | open |
+| 11 | market_fp_s | day | Temple corner at left is a long red arcaded block, not the red spires behind a railing | judge 2026-12-01 pd01_market_fp_s_day | punch | open |
+| 12 | market_fp_s | day | Centre of the frame is a bare sand forecourt | judge 2026-12-01 pd01_market_fp_s_day | punch | open |
+| 13 | market_fp_s | day | Blue direction sign has tiny unreadable lines | judge 2026-12-01 pd01_market_fp_s_day | punch | open |
+| 14 | market_fp_s | day | Woman in white near the camera has a square torso, pinned arms and one dark grey skin | judge 2026-12-01 pd01_market_fp_s_day | P2-709 | open |
+| 15 | market_fp_s | day | Old fronts behind are plain brick blocks, no peeling plaster or tarp awnings | judge 2026-12-01 pd01_market_fp_s_day | P2-756 | open |
+| 16 | market_fp_s | day | Footpath slabs and kerb are clean, no wear | judge 2026-12-01 pd01_market_fp_s_day | P2-754 | open |
+| 17 | market_fp_s | night | Arcaded block in place of the temple and railing, at left | judge 2026-12-01 pd01_market_fp_s_night | punch | open |
+| 18 | market_fp_s | night | Lamp at top left lights nothing on the footpath under it | judge 2026-12-01 pd01_market_fp_s_night | P2-565 | open |
+| 19 | market_fp_s | night | Shops far off are dim | judge 2026-12-01 pd01_market_fp_s_night | P2-562 | open |
+| 20 | crossing_chowk | day | Temple at left is an arcaded block with spires behind, no red railing | judge 2026-12-01 pd01_crossing_chowk_day | punch | open |
+| 21 | crossing_chowk | day | Half the frame is bare asphalt crossing with no rickshaws | judge 2026-12-01 pd01_crossing_chowk_day | punch | open |
+| 22 | crossing_chowk | day | Fronts at right are uniform four-storey brick blocks with small boards | judge 2026-12-01 pd01_crossing_chowk_day | P2-756 | open |
+| 23 | crossing_chowk | day | Crowd at the mouth has one skin tone and stiff poses | judge 2026-12-01 pd01_crossing_chowk_day | P2-768 | open |
+| 24 | crossing_chowk | night | Spire at left is a flat orange glow | judge 2026-12-01 pd01_crossing_chowk_night | punch | open |
+| 25 | crossing_chowk | night | Asphalt in the foreground is dark | judge 2026-12-01 pd01_crossing_chowk_night | punch | open |
+| 26 | crossing_chowk | night | Cycle rickshaw at right has a plain blue box seat and no canopy frame | judge 2026-12-01 pd01_crossing_chowk_night | punch | open |
+| 27 | chowk_mouth_w | day | Arcaded block at left in place of the temple | judge 2026-12-01 pd01_chowk_mouth_w_day | punch | open |
+| 28 | chowk_mouth_w | day | Median bollards are plain stacked drums with no carved star | judge 2026-12-01 pd01_chowk_mouth_w_day | punch | open |
+| 29 | chowk_mouth_w | day | Sandstone paving is spotless and one tone, no stains at the joints | judge 2026-12-01 pd01_chowk_mouth_w_day | P2-754 | open |
+| 30 | chowk_mouth_w | day | No cycle rickshaws or vendors along the stretch | judge 2026-12-01 pd01_chowk_mouth_w_day | punch | open |
+| 31 | chowk_mouth_w | day | Woman in yellow at left walks with stiff arms | judge 2026-12-01 pd01_chowk_mouth_w_day | P2-709 | open |
+| 32 | chowk_mouth_w | night | Spire is a flat orange glow | judge 2026-12-01 pd01_chowk_mouth_w_night | punch | open |
+| 33 | chowk_mouth_w | night | Shop interiors at right are evenly lit bright boxes showing the whole inside | judge 2026-12-01 pd01_chowk_mouth_w_night | P2-562 | open |
+| 34 | chowk_mouth_w | night | Sandstone floor is one red-orange tone under white lamps | judge 2026-12-01 pd01_chowk_mouth_w_night | punch | open |
+| 35 | chowk_mouth_w | night | Runner at left is a dark featureless body | judge 2026-12-01 pd01_chowk_mouth_w_night | P2-709 | open |
+| 36 | chowk_to_fort | day | Hard-edged blocky white patches at the base of the red building at right | judge 2026-12-01 pd01_chowk_to_fort_day | P2-754 | open |
+| 37 | chowk_to_fort | day | Woman in cream at right has bulged square shoulders; old man in stripes has smooth grey cap hair; all skin one dark grey | judge 2026-12-01 pd01_chowk_to_fort_day | P2-709 | open |
+| 38 | chowk_to_fort | night | Hard-edged blocky white patches at the base of the building at right | judge 2026-12-01 pd01_chowk_to_fort_night | P2-754 | open |
+| 39 | chowk_to_fort | night | Shop at left is a flat evenly lit bright box | judge 2026-12-01 pd01_chowk_to_fort_night | P2-562 | open |
+| 40 | chowk_to_fort | night | The walk to the fort is empty of people | judge 2026-12-01 pd01_chowk_to_fort_night | P2-768 | open |
+| 41 | to_lahori | day | Lahori Gate at the far end reads low and flat, no relief on the arch or chhatris | judge 2026-12-01 pd01_to_lahori_day | punch | open |
+| 42 | to_lahori | day | Low plain brown sheds on both sides of the court are boxes with no openings | judge 2026-12-01 pd01_to_lahori_day | punch | open |
+| 43 | to_lahori | day | Lawns with benches flank the approach where paving should be | judge 2026-12-01 pd01_to_lahori_day | punch | open |
+| 44 | to_lahori | day | Forecourt crowd is thin | judge 2026-12-01 pd01_to_lahori_day | P2-768 | open |
+| 45 | to_lahori | day | Paving slabs are spotless, no litter | judge 2026-12-01 pd01_to_lahori_day | P2-754 | open |
+| 46 | to_lahori | day | Flag on the gate is a stiff card | judge 2026-12-01 pd01_to_lahori_day | P2-058 | open |
+| 47 | to_lahori | night | Wall along the court is washed in spaced pink pools, not one even orange wash | judge 2026-12-01 pd01_to_lahori_night | punch | open |
+| 48 | to_lahori | night | Few people on the forecourt | judge 2026-12-01 pd01_to_lahori_night | P2-768 | open |
+| 49 | fortside_to_market | day | Bus behind the median is a green box | judge 2026-12-01 pd01_fortside_to_market_day | punch | open |
+| 50 | fortside_to_market | day | Auto at right drives with an empty driver seat | judge 2026-12-01 pd01_fortside_to_market_day | P2-769 | open |
+| 51 | fortside_to_market | day | Half the frame is bare asphalt with no markings, crossing or signal | judge 2026-12-01 pd01_fortside_to_market_day | punch | open |
+| 52 | fortside_to_market | day | Market front is hidden behind trees, barely readable | judge 2026-12-01 pd01_fortside_to_market_day | punch | open |
+| 53 | fortside_to_market | night | Median soil is lit orange, the frame reads far too warm | judge 2026-12-01 pd01_fortside_to_market_night | punch | open |
+| 54 | fortside_to_market | night | Road is empty | judge 2026-12-01 pd01_fortside_to_market_night | P2-345 | open |
+| 55 | fortside_to_market | night | Road foreground is dark brown | judge 2026-12-01 pd01_fortside_to_market_night | punch | open |
+| 56 | stand | day | Auto in the foreground moves with no driver in the seat | judge 2026-12-01 pd01_stand_day | P2-769 | open |
+| 57 | stand | day | No agave or palms behind a low red wall, no billboards on scaffolds | judge 2026-12-01 pd01_stand_day | punch | open |
+| 58 | stand | day | No auto rank and no fence at the stand | judge 2026-12-01 pd01_stand_day | punch | open |
+| 59 | stand | day | Plain brick box building in front of the fort | judge 2026-12-01 pd01_stand_day | punch | open |
+| 60 | stand | day | No blue subway board or entry shed | judge 2026-12-01 pd01_stand_day | punch | open |
+| 61 | stand | night | Temple at left glows flat orange | judge 2026-12-01 pd01_stand_night | punch | open |
+| 62 | stand | night | Road and stand are empty | judge 2026-12-01 pd01_stand_night | P2-769 | open |
+| 63 | south_drive | day | Two identical handcarts with identical yellow sacks on the fort-side footpath | judge 2026-12-01 pd01_south_drive_day | punch | open |
+| 64 | south_drive | day | Fort side has no red-painted wall with agave and palms | judge 2026-12-01 pd01_south_drive_day | punch | open |
+| 65 | south_drive | day | Road ahead is nearly empty | judge 2026-12-01 pd01_south_drive_day | P2-345 | open |
+| 66 | south_drive | day | Lane dashes are crisp and fresh | judge 2026-12-01 pd01_south_drive_day | P2-754 | open |
+| 67 | south_drive | night | Same two identical handcarts on the fort-side footpath | judge 2026-12-01 pd01_south_drive_night | punch | open |
+| 68 | b05_out | day | Lahori Gate massing is cut off with a sloped end; cream sheds with black hole windows beyond the forecourt | judge 2026-12-01 b05_out_day | punch | open |
+| 69 | t01_drive | day | Acacia crowns in identical flat rows down the median of the drive | judge 2026-12-01 t01_f30 | punch | open |
