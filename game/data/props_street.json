@@ -3,37 +3,37 @@
  "walk": {
   "top": 0.15,
   "z": [
-   -9.0,
-   4.0
+   -9,
+   4
   ],
   "x": [
-   -30.0,
-   225.0
+   -30,
+   235
   ]
  },
  "kerb": {
   "z": [
-   4.0,
+   4,
    4.3
   ]
  },
  "road": {
   "z": [
    4.3,
-   14.0
+   14
   ]
  },
  "wall": {
   "z": [
    -9.5,
-   -9.0
+   -9
   ],
-  "height": 3.0
+  "height": 3
  },
  "figure": {
   "offset": [
    1.25,
-   0.0
+   0
   ],
   "yaw": 200
  },
@@ -41,8 +41,8 @@
   {
    "id": "cc_bollard_octagonal",
    "at": [
-    0.0,
-    1.0
+    0,
+    1
    ],
    "yaw": 180,
    "size": [
@@ -53,8 +53,8 @@
   {
    "id": "cc_jaali_screen",
    "at": [
-    7.0,
-    1.0
+    7,
+    1
    ],
    "yaw": 180,
    "size": [
@@ -65,8 +65,8 @@
   {
    "id": "cc_planter_terracotta",
    "at": [
-    14.0,
-    1.0
+    14,
+    1
    ],
    "yaw": 180,
    "size": [
@@ -77,8 +77,8 @@
   {
    "id": "veg_planter_sapling",
    "at": [
-    21.0,
-    1.0
+    21,
+    1
    ],
    "yaw": 180,
    "size": [
@@ -89,8 +89,8 @@
   {
    "id": "cc_median_fence",
    "at": [
-    28.0,
-    1.0
+    28,
+    1
    ],
    "yaw": 180,
    "size": [
@@ -102,20 +102,20 @@
   {
    "id": "veg_median_shrub",
    "at": [
-    35.0,
-    1.0
+    35,
+    1
    ],
    "yaw": 180,
    "size": [
-    2.0,
+    2,
     0.95
    ]
   },
   {
    "id": "cc_lamp_heritage",
    "at": [
-    42.0,
-    1.0
+    42,
+    1
    ],
    "yaw": 180,
    "size": [
@@ -127,8 +127,8 @@
   {
    "id": "cc_kiosk_sandstone",
    "at": [
-    49.0,
-    1.0
+    49,
+    1
    ],
    "yaw": 180,
    "size": [
@@ -140,7 +140,7 @@
    "id": "bollard_striped",
    "at": [
     56.2,
-    1.0
+    1
    ],
    "yaw": 180,
    "size": [
@@ -152,7 +152,7 @@
    "id": "road_bollard",
    "at": [
     63.2,
-    1.0
+    1
    ],
    "yaw": 180,
    "size": [
@@ -164,11 +164,11 @@
    "id": "plot_barricade",
    "at": [
     70.2,
-    1.0
+    1
    ],
    "yaw": 180,
    "size": [
-    2.0,
+    2,
     1.1
    ]
   },
@@ -176,7 +176,7 @@
    "id": "barricade_water_red",
    "at": [
     77.2,
-    1.0
+    1
    ],
    "yaw": 180,
    "size": [
@@ -188,20 +188,20 @@
    "id": "lamp_street_pole",
    "at": [
     84.2,
-    1.0
+    1
    ],
    "yaw": 180,
    "size": [
     3.6,
     9.4
    ],
-   "head": 9.0
+   "head": 9
   },
   {
    "id": "wall_railing",
    "at": [
     92.3,
-    1.0
+    1
    ],
    "yaw": 180,
    "size": [
@@ -213,7 +213,7 @@
    "id": "road_sign",
    "at": [
     99.7,
-    1.0
+    1
    ],
    "yaw": 180,
    "size": [
@@ -231,14 +231,14 @@
    "yaw": 180,
    "size": [
     0.6,
-    3.0
+    3
    ],
    "closeLook": 2.3
   },
   {
    "id": "billboard_scaffold",
    "at": [
-    116.0,
+    116,
     1
    ],
    "yaw": 180,
@@ -251,7 +251,7 @@
   {
    "id": "traffic_signal",
    "at": [
-    125.0,
+    125,
     1
    ],
    "yaw": 180,
@@ -264,20 +264,20 @@
   {
    "id": "electric_pole",
    "at": [
-    132.0,
+    132,
     1
    ],
    "yaw": 180,
    "size": [
     1.4,
-    9.0
+    9
    ],
    "head": 3.2
   },
   {
    "id": "electric_box",
    "at": [
-    139.0,
+    139,
     1
    ],
    "yaw": 180,
@@ -300,12 +300,12 @@
    "closeLook": 7.2,
    "close": 2.2,
    "closeEye": 6.6,
-   "closeX": 3.0
+   "closeX": 3
   },
   {
    "id": "stall_tarp",
    "at": [
-    159.0,
+    159,
     1
    ],
    "yaw": 180,
@@ -317,13 +317,13 @@
   {
    "id": "tea_stall",
    "at": [
-    167.0,
+    167,
     1
    ],
    "yaw": 180,
    "size": [
     3.05,
-    2.0
+    2
    ]
   },
   {
@@ -341,19 +341,19 @@
   {
    "id": "dustbin_street",
    "at": [
-    181.0,
+    181,
     1
    ],
    "yaw": 180,
    "size": [
     0.94,
-    1.0
+    1
    ]
   },
   {
    "id": "traffic_cone",
    "at": [
-    186.0,
+    186,
     1
    ],
    "yaw": 180,
@@ -365,7 +365,7 @@
   {
    "id": "police_booth",
    "at": [
-    192.0,
+    192,
     1
    ],
    "yaw": 180,
@@ -377,7 +377,7 @@
   {
    "id": "bus_stop",
    "at": [
-    201.0,
+    201,
     1
    ],
    "yaw": 180,
@@ -390,7 +390,7 @@
   {
    "id": "plot_bench",
    "at": [
-    210.0,
+    210,
     1
    ],
    "yaw": 180,
@@ -402,7 +402,7 @@
   {
    "id": "parked_moto",
    "at": [
-    216.0,
+    216,
     1
    ],
    "yaw": 180,
@@ -410,13 +410,26 @@
     0.8,
     1.1
    ]
+  },
+  {
+   "id": "trim_test_bay",
+   "at": [
+    221.5,
+    1
+   ],
+   "yaw": 180,
+   "size": [
+    3,
+    4.42
+   ],
+   "closeLook": 1
   }
  ],
  "context": {
   "id": "cc_lamp_heritage",
   "z": -5.5,
-  "from": -24.0,
-  "every": 16.0,
+  "from": -24,
+  "every": 16,
   "_doc": "the walk's own lamps (the Chowk has a heritage lamp every 15 to 20 m): context and the night light of every prop; drawn as context_* nodes, so the props cost A/B (layers props_*) leaves them on"
  }
 }

@@ -231,6 +231,11 @@ void fragment() {
 	float bk_curv = (bk_m.r - 0.5) * 2.0;
 	float bk_cav = clamp((0.5 - bk_m.g) * 2.0, 0.0, 1.0);
 #endif
+#ifdef LIB_TRIM
+	vec4 tr_a = texture(trim_a, UV);
+	vec4 tr_m = texture(trim_m, UV);
+	nw_lit = trim_frame(n, v_w, UV, texture(trim_n, UV).rgb * 2.0 - 1.0);
+#endif
 	int kd = int(v_kind + 0.5);
 	bool brick = kd == 11;
 	if (brick) {
@@ -958,6 +963,11 @@ void fragment() {
 		h *= 1.0 - 0.7 * ss_g;
 		ss_on = true;
 	}
+#ifdef LIB_TRIM
+	// the sheet's colour under the library's wear passes (their shade over the plain tone, held near 1)
+	col = mix(col, tr_a.rgb * clamp(col / max(base, vec3(0.02)), vec3(0.6), vec3(1.2)), trim_mix);
+	r = mix(r, tr_m.g, trim_mix);
+#endif
 	ALBEDO = lib_night(col);
 	if (bounce > 0.0 && kit_night < 0.99) {
 		EMISSION = col * kit_room_day * bounce * 0.5 * (1.0 - smoothstep(0.5, 0.85, abs(v_n.y))) * (1.0 - kit_night);
@@ -1034,6 +1044,10 @@ void fragment() {
 #ifdef LIB_BAKE
 	AO = bk_n.a;
 	AO_LIGHT_AFFECT = 0.3;
+#endif
+#ifdef LIB_TRIM
+	AO = tr_m.r;
+	AO_LIGHT_AFFECT = 0.35;
 #endif
 #ifdef LIB_CUT
 	AO = 1.0 - ct_wall * (0.25 + 0.5 * ct_depth);
