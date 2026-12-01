@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:16:12.850Z",
+  "updated": "2026-12-01T20:16:13.075Z",
   "phases": [
     {
       "id": "P0",
@@ -27597,7 +27597,7 @@
     },
     {
       "id": "P2-723",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Danny rebuilt on a MakeHuman body: own face, hair and clothes; Tripo leads retired",
       "desc": "Plan P2-697 step 24 of 25 (decisions.md 2026-11-28 'Crowd and leads on the owner's MakeHuman bodies'). Uses the lead path of step 22. Danny (Dhananjay; STYLE_BIBLE.md 'Characters', GAME.md, STORY.md): a flashy maroon jacket over a patterned shirt, a gold chain, sunglasses pushed up on the head, Rani pink #ff4f9a on small accents. His own face sculpt from MPFB face targets. Then retire the Tripo lead models from the game: --lead=bittu|meera|danny all load the MakeHuman scenes and nothing in game/ reads model_lead_*.glb (the files may stay in public/assets with a manifest note). Pillar: Three lives, one city.",
       "accept": [
