@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:51.712Z",
+  "updated": "2026-12-01T20:15:51.937Z",
   "phases": [
     {
       "id": "P0",
@@ -21254,7 +21254,7 @@
     },
     {
       "id": "P2-493",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Beat map, the music folder and the sync note",
       "desc": "Reel lane task (lane reel, .worktrees/reel). Replan RP-109. Replaces P2-173 (skipped 19 Nov). Pillar: 2 Filmi, never cheap (the trailer cuts to the same beat map). Audit R19; owner decisions 5 and 13. harness/cine/beatmap.mjs <track>: tempo, downbeats and the drop by offline onset detection, written beside the track as <name>.beats.json. validateEdit reports the share of cuts within one frame of a beat. Music folder harness/assets/music/<mood>/ (gitignored) with a README of the moods (thriller in the Mirzapur style, Delhi rap, Punjabi, Delhi pop, high-beat Bollywood, calm hip-hop; never qawwali or shehnai by default) and a request card asking the owner for a few tracks per mood. Until his tracks arrive a licence-free stand-in is used and the reel is marked not for posting. Twitter versions bake music only when the track's rights allow it, else they post without it.",
       "accept": [
