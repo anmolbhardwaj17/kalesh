@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:38.511Z",
+  "updated": "2026-12-01T20:15:38.735Z",
   "phases": [
     {
       "id": "P0",
@@ -13219,7 +13219,7 @@
     },
     {
       "id": "P2-269",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Acceptance templates follow the cut: docs, help and unit-test lines only for commands; bug rule line only on a repeat",
       "desc": "Owner cut 2026-11-19 ('Okay, then yes, cut it.'). In harness/data/accept_templates.json give tool_tests and tool_docs the same 'when' as tool_cli (a task that builds a command); bug_rule becomes: one knowledge line names the cause, and a rule plus check only when the same class came back before. Keep the file's formatting, update accept.test.mjs, then strip the dropped template lines from the open golden street tasks (P2-159 to P2-165, P2-264, P2-156, P2-115, P2-013, P2-265, P2-268) with task.mjs edit.",
       "accept": [
