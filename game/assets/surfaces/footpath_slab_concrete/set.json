@@ -1,0 +1,40 @@
+{
+ "id": "footpath_slab_concrete",
+ "name": "concrete footpath slab",
+ "task": "P2-743",
+ "replaces": "the grey footpath pavers (paving_footpath)",
+ "source": {
+  "library": "ambientcg",
+  "asset": "PavingStones099",
+  "page": "https://ambientcg.com/a/PavingStones099",
+  "licence": "CC0-1.0",
+  "licenceRecord": "ambientcg_cc0",
+  "credit": "Created using PavingStones099 from ambientCG.com, licensed under the Creative Commons CC0 1.0 Universal License"
+ },
+ "tile_m": 2,
+ "px": 1024,
+ "scan_m": [
+  2,
+  2
+ ],
+ "repeats": [
+  1,
+  1
+ ],
+ "px_per_m": [
+  512,
+  512
+ ],
+ "tone": {
+  "hex": "#77746e",
+  "from": "game/data/materials.json paving_footpath.surface.tone"
+ },
+ "mean_albedo": "#77746e",
+ "tone_error": 0.0042,
+ "seam_error": 0.0044,
+ "maps": {
+  "albedo": "albedo.webp (sRGB, tone matched)",
+  "normal": "normal.webp (OpenGL: +X right, +Y green up; Godot convention)",
+  "orm": "orm.webp (R occlusion, G roughness, B metal; linear data)"
+ }
+}

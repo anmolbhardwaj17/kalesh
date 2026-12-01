@@ -153,7 +153,7 @@ describe.skipIf(!haveGodot)('intake.mjs through Godot on a scratch root', () => 
     root = fs.mkdtempSync(path.join(os.tmpdir(), 'kalesh-intake-root-'));
     dir = fs.mkdtempSync(path.join(os.tmpdir(), 'kalesh-intake-models-'));
     // P2-154: asset_library.mjs check also reads the licence records, their saved pages and the cards
-    for (const f of ['harness/data/asset_library.json', 'harness/data/asset_sizes.json', 'game/data/materials.json', 'harness/kit.config.json', 'harness/data/licence_records.json', 'harness/data/licences/polyhaven_license.txt', 'harness/data/licences/cc0_1_0_legalcode.txt', 'harness/data/licences/owner_card_vehicles.txt', 'harness/requests/assets.json']) {
+    for (const f of ['harness/data/asset_library.json', 'harness/data/asset_sizes.json', 'game/data/materials.json', 'harness/kit.config.json', 'harness/data/licence_records.json', 'harness/data/licences/polyhaven_license.txt', 'harness/data/licences/cc0_1_0_legalcode.txt', 'harness/data/licences/owner_card_vehicles.txt', 'harness/data/licences/ambientcg_license.txt', 'harness/requests/assets.json']) {
       fs.mkdirSync(path.dirname(path.join(root, f)), { recursive: true });
       fs.copyFileSync(path.join(REPO, f), path.join(root, f));
     }
