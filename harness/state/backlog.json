@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:48.694Z",
+  "updated": "2026-12-01T20:15:48.919Z",
   "phases": [
     {
       "id": "P0",
@@ -20126,7 +20126,7 @@
     },
     {
       "id": "P2-457",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Fold the eight misses of judge exam 2026-11-26_1 into the judge's instructions and sit a new exam",
       "desc": "Exam 2026-11-26_1 passed by meaning at 52 of 60. Its eight real misses and their fixes are in harness/reports/judge/_exam/2026-11-26_1/meaning.json: tunnel light bars floating with no fitting, lane and kerb lines glowing at night, shop board lettering read as clean decal text (twice), glossy road sheen at night, kerbs, lines and railings too clean at night, street props as plain boxes (bins, booths), paving course lines running across the road. Put them in look-judge.md (stay under 6,144 bytes; detail in BENCHMARK.md 'Look judge: the frame pass') and sit a new exam. Run only after the golden-scope re-judge, since any edit to look-judge.md voids the passed exam. Do not edit rules.json or brief_digest.json while the exam runs.",
       "accept": [
