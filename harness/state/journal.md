@@ -1630,3 +1630,5 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-02 00:53 mentor message mmx5319ub handled (triage direction): Agreed. A Fable run now audits what we did against standard game dev practice (vertical slice, scope control, definition of done, art pipeline) and writes one refined plan to a finished golden street walk and drive teaser. Report first, then we apply it.
 - 2026-12-02 01:05 [P2-763] added: test_materials red on main: crowd_hair.gdshader not registered (from P2-706) (type bug)
 - 2026-12-02 01:07 [P2-746] partial: Test bay builder pre-score 6.31 (wear 5.5: clean plinth, light soot), reads plain beside the WD2 frame and the Delhi photo; rule docs not read line by line (follow-up P2-758, lane map)
+- 2026-12-02 01:25 replan RP-159 from note mmx549x9q: open
+- 2026-12-02 01:25 mentor message mmx549x9q handled (triage direction): Freeze on: only finishing the golden street (buildings, shops, people, cars, day and night). A planner rewrites the cut list now and parks the rest in DEFERRED.md; I show you the list before work moves on.

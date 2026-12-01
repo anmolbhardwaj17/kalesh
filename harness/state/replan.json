@@ -1955,6 +1955,13 @@
         "by": "orchestrator",
         "note": "Fable game dev practice audit started (budget 64); teaser target golden street walk and drive"
       }
+    },
+    {
+      "id": "RP-159",
+      "msg": "mmx549x9q",
+      "text": "Rewrite the 2026-12-02 game dev practice audit cut list for the owner's target: the golden street finished as a place (real buildings and shop fronts, shops with goods, people in real clothes, cars), day and night, no teaser or capture work, no paid assets, Mac stays busy. Park everything else in DEFERRED.md rows, apply the audit's housekeeping, redefine P2-165 as the golden street finish sign-off.",
+      "at": "2026-12-01T19:55:59.407Z",
+      "status": "open"
     }
   ]
 }
