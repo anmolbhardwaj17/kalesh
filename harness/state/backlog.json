@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:18.091Z",
+  "updated": "2026-12-01T20:15:18.318Z",
   "phases": [
     {
       "id": "P0",
@@ -22208,10 +22208,10 @@
       "started": "2026-11-27T04:36:09.492Z",
       "partial": {
         "at": "2026-11-27T06:02:26.929Z",
-        "reason": "90 minute time-box: row cost not measured, inner tyre touches the hatch lower arm at full lock plus bump (18.3 mm), no steering rack yet",
+        "reason": "Parked by the golden street finish freeze (RP-159, DEFERRED.md); legacy so it holds no golden work. Was: 90 minute time-box: row cost not measured, inner tyre touches the hatch lower arm at full lock plus bump (18.3 mm), no steering rack yet",
         "followup": "P2-530",
-        "lane": "cars",
-        "forced": true
+        "lane": "main",
+        "legacy": true
       },
       "summary": "Rig kinds come from the chassis file: hatch_mule monocoque with struts and a twist beam, no prop shaft; van_mule struts and a leaf axle with a short shaft; Bichhoo ladder rig unchanged. test_rig_mono: no part inside a tyre at ride, bump, droop, twist or lock (one counted exception). Replay fixture 0.0 m change. Checked (orchestrator, main merged in): platform_mono_rig, fwd_accel, van_accel 3/3 with 0 console errors, godot test 478/0, two bare-chassis shots read",
       "done": "2026-11-27T06:02:26.929Z",
