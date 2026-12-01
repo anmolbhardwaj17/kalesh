@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:50.082Z",
+  "updated": "2026-12-01T20:15:50.309Z",
   "phases": [
     {
       "id": "P0",
@@ -20688,7 +20688,7 @@
     },
     {
       "id": "P2-475",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Plain building masses on the frame: frontage boxes by the district zone's building set",
       "desc": "Replan RP-96, after the roads and ground pass (owner 2026-11-26: \"We don't have to build anything there\"; plain masses come after the roads, only if cheap). On the frame-only tiles, cut lots along road frontage with the area generator's infill (tools/bake/areas/infill.ts) in a rough mode (frontage lots wherever the zone's set builds, since there are no footprints outside the pilot and no new source download in this task), and give each lot a plain shell (tools/bake/areas/shellgen.ts) with the height, depth and wall colour of the zone's building set (district bible in harness/data/districts.json, zone map sets). Shells only: the facade UV for the window shader, one collider per shell, no modules, no plots, no dressing. Open ground, ridge_forest, water and landmark zones stay empty. One frame bake at the end; the pilot set is not rebaked. Pillar 3.",
       "accept": [
