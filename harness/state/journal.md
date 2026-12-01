@@ -1604,3 +1604,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-01 23:02 [P2-761] start (attempt 1): Surface sets: a lighter shader variant so the busiest frame stays under 2.0 ms
 - 2026-12-01 23:10 [P2-762] added: Hair finish: tapered long-hair hem, rounded bob, silver grey, strand sheen, male skin gain on the walk (type look)
 - 2026-12-01 23:10 [P2-706] partial: Critic hair rows 6.3 to 7.1 (avg 6.7): ragged long-hair hem, slab-backed bob, khaki grey, no strand sheen; crowd_man_a 6.94; male skin gain 31 to 37 percent over swatch in walk; skin_cost not judged (no quiet window) (follow-up P2-762, lane main)
+- 2026-12-01 23:10 [P2-762] start (attempt 1): Hair finish: tapered long-hair hem, rounded bob, silver grey, strand sheen, male skin gain on the walk
