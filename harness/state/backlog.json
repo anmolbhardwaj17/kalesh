@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:02.033Z",
+  "updated": "2026-12-01T20:15:02.350Z",
   "phases": [
     {
       "id": "P0",
@@ -9485,17 +9485,13 @@
     {
       "id": "P2-165",
       "phase": "P2",
-      "title": "Golden street gate: the look-judge, the owner's sign-off request, and the measured cost",
-      "desc": "System audit S3 and target system 3 (first change 4). Run the look-judge (exam passed) on the street in the three lights with life on. When it passes: zones.mjs final for the street; show it in the Ready for your eye feed beside the target frames and ask the owner to sign; record the hours, builder runs and usage spent on the street (from the journal) in GOLDEN_STREET.md. The street's frames become the target board's own frames and the approved lookproof references per light (P2-001). Never wait: finishing work elsewhere starts on the judge pass; the owner's words are recorded when they come, and a rejection reopens the street as a priority 1 task. Final map 2026-11-16 (harness/design/map/roads/FINAL_MAP.md, decisions.md): the street is the Red Fort crossing (PD-01). After it the golden route goes on: a gali of Kagazi Bazaar, the Ajmeri Gate forecourt, a CP quadrant (P2-166 plans them from the measured cost). Owner 2026-11-19: vehicle models are not final. The look-judge marks vehicle model looks (body, wheels, materials, flicker on the models) as 'later', not a fail; placement and motion of vehicles still count. Replan RP-59 (process review 2026-11-21 section 4; owner: \"Bro u can decide best I feel\"): the balance pass P2-307 runs before the judge (all 17 rows of GOLDEN_STREET.md section 6 on the final bake). The plan sweep P2-273 is folded in here: the verifier and the judge pass read the GOLDEN_STREET.md section 8 plan checklist, every element against its photo on the current build, median wall first. Order: judge, then at most one fix batch for blockers, then the notice to the owner. Findings that are not blockers go to the polish batch P2-308, which runs after this task.",
+      "title": "Golden street finish sign-off: the owner walks and drives it by day and night and says yes",
+      "desc": "GOLDEN STREET FINISH FREEZE (RP-159, harness/design/GOLDEN_FINISH_PLAN.md). Redefined from the 25 Nov gate (owner 2026-12-02: \"bro but i wont be able to show goldenstreet properly until unless it has proper building, shop, peopl and all\", then \"Yes, finish golden street\"). The 25 Nov sign-off (\"Sign off now\") is replaced by this one (decisions.md 2026-12-02). Golden corridor x 0.660 to 0.740 km, y 4.620 to 4.800 km plus the Chowk mouth. Ask only when the punch list is closed (P2-308) and the cost is measured (P2-770) (audit change 11). Then: node harness/bin/playcopy.mjs --verified; a Ready for your eye card with the last dailies sheet, the cost table and the rows marked \"after the finish\"; the owner walks the golden route and drives it in the play copy by day and night (the route of golden_pd01_corridor: the car south from the spawn past pd01_south_drive into the Chowk mouth, then on foot west along the car-free Chowk) and answers in his words. On yes: the sign-off line in decisions.md, GOLDEN_STREET.md section 11 (hours, builder runs, cost), and the planner REPLAN of the parked phase P2X. On no: each fault he names becomes a punch row and the street stays open. If he wants to move on before he is happy, it is recorded as \"moved on, not signed\". The judge finds faults; it does not pass or fail the street. Pillar: The city opens up.",
       "accept": [
-        "A judge report with verdict final for day, dusk and night, from a judge whose last exam passed",
-        "zones.json marks the street final; the approved references per light point at its frames",
-        "GOLDEN_STREET.md records hours, runs and usage spent; the owner's sign-off is requested in the Ready feed",
-        "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
-        "The owner's words are recorded verbatim (task.mjs inbox-add) and acknowledged, and the decision is written to decisions.md with the date",
-        "No other task waits for the answer: work goes on with the default and the answer is applied when it arrives",
-        "The question or request is put to the owner through the dashboard or the terminal with the options, the recommendation and what happens by default",
-        "The verifier and judge pass answer the GOLDEN_STREET.md section 8 plan checklist (from P2-273) row by row against its photo on the current build, median wall first, each with pass or fail and its shot; a blocker goes to the one fix batch, the rest to P2-308"
+        "The play copy and a Ready for your eye card posted with the dailies sheet, the cost table and the \"after the finish\" rows (paths listed); a notice asks him to walk and drive it",
+        "His words recorded verbatim (task.mjs inbox-add) and acknowledged; decisions.md \"Sign-offs, word for word\" carries the date and his words",
+        "On yes: GOLDEN_STREET.md section 11 filled and the P2X REPLAN item opened; on no: each fault he names is a punch row (count printed)",
+        "No other task waits meanwhile: the default is the P2 gate run (verify --all) and the P2X REPLAN as a proposal; nothing is built off the street before his yes or his word to move on"
       ],
       "deps": [
         "P2-161",
