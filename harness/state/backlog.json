@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:50.550Z",
+  "updated": "2026-12-01T20:15:50.778Z",
   "phases": [
     {
       "id": "P0",
@@ -20746,7 +20746,7 @@
     },
     {
       "id": "P2-477",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Zone batches from PD-02's measured pace: rewrite PD-07 and plan the next batches",
       "desc": "Replan RP-97 (owner 2026-11-26: \"I guess you are right. We can patch similar zones.\", read as batch). harness/design/ZONE_BATCHES.md groups the 82 zones into 25 batches of zones that share a look, plus three solo zones (PD-01 finish, PD-02, ST-01). A batch gets one shared study, one round of delta props, one critic batch and one zone gate; each zone keeps its own facts, fixed views (harness/data/zone_views.json) and judge pages. Once the PD-02 gate (P2-375) has written its cost row (GOLDEN_STREET.md section 11: hours per recipe step), the planner: (1) checks the batch saving against that pace and records it in ZONE_BATCHES.md; (2) rewrites PD-07's tasks P2-367 and P2-376 to P2-381 as batch B1 (PD-04 to PD-07) unless the batch would put the M01 route drive (P2-389) more than 3 builder days later than PD-07 alone, in which case PD-07 stays solo and B1 is PD-04 to PD-06; (3) writes the tasks of the next two batches in mission order (B5 Janpath with CP-05 for M01, then B2) with the right-size rule; (4) updates the estimate for all zones in decisions.md. Pillar 3.",
       "accept": [
