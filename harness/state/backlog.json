@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:50.309Z",
+  "updated": "2026-12-01T20:15:50.550Z",
   "phases": [
     {
       "id": "P0",
@@ -20719,7 +20719,7 @@
     },
     {
       "id": "P2-476",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Far landmark stand-ins, part 1: Qutub Minar, the Hanuman statue, the T3 control tower, the Cyber City towers",
       "desc": "Replan RP-96, after the roads and ground pass. The grey test's landmark list (harness/design/map/STAGE4_GREY_TEST.md 'Landmarks') outside the pilot as stand-in masses at their warp positions (roads/warp.json), footprint and height from the landmark registry, the landmark kit's far levels and the silhouettes of landmarks.json where they exist: Humayun's Tomb, Qutub Minar, the Hanuman statue, the Shiv Murti, the T3 control tower, the Cyber City towers, Akshardham behind its wall, Safdarjung's Tomb, the Lodhi tombs, Malcha Mahal and the Lal Kot walls. Sets stay closed (DEFERRED.md). Reused: the landmark kit stand-ins, the silhouettes, the landmark position tests. New: registry rows placed for the frame stage. Pillar 3 (first sight of a landmark is a moment). REVIEW 2026-11-27 (Fable): the four that stand at named rough views come before the whole-map check; the other seven get their own task after the PD-02 gate. Take a landmark out of the pilot file's far silhouettes when it gets a stand-in (Akshardham's silhouette is 510 m from its warp place; Humayun's Tomb's is inside the drivable frame). Rough bar: registry footprint and height, a silhouette compare, no detail.",
       "accept": [
