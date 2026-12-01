@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T10:02:45.692Z",
+  "updated": "2026-12-01T11:13:40.802Z",
   "phases": [
     {
       "id": "P0",
@@ -28004,6 +28004,28 @@
       "created": "2026-12-01T08:34:14.062Z",
       "type": "system",
       "started": "2026-12-01T10:02:45.691Z"
+    },
+    {
+      "id": "P2-739",
+      "phase": "P2",
+      "title": "city_ito_flyover_drive flakes under machine load",
+      "desc": "From the P2-738 verifier: city_ito_flyover_drive failed once with '6.1 m off the route at 653 of 653 m' at load 12.8 with perf forced, passed alone on a rerun with no change (report harness/reports/history/2026-12-01T11-01-51-062Z-quick.json in .worktrees/verify). Find why load moves the car off the route.",
+      "accept": [
+        "city_ito_flyover_drive flakecheck 5 of 5 with --jobs 2",
+        "Cause named",
+        "Perf: the named perf scenario (perf_budgets.json) stays inside its signed budget on a quiet machine, with the load printed",
+        "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
+        "A scenario or test that fails before the fix and passes after it is named, and both outputs are in the report"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 3,
+      "kind": "bug",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-01T11:13:40.801Z",
+      "type": "bug"
     }
   ]
 }
