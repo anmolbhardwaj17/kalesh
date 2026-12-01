@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:53.526Z",
+  "updated": "2026-12-01T20:15:53.751Z",
   "phases": [
     {
       "id": "P0",
@@ -21469,7 +21469,7 @@
     },
     {
       "id": "P2-501",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "First reel to the owner: fix what the gates found, release, record his words",
       "desc": "Reel lane task (lane reel, .worktrees/reel). Replan RP-109. Replaces the second half of P2-180 (skipped 19 Nov). Pillar: 3 The city opens up. The first reel's second round: fix what preflight 1, preflight 2 and the critic found on the draft (one round), then release it and put it to the owner with the three-line report. Golden corridor only once in the game view (x 0.660 to 0.740 km, y 4.620 to 4.800 km; fixed views pd01_*). His track and his line replace the stand-ins when he gives them (the stand-in version is marked not for posting). His words are recorded verbatim with task.mjs inbox-add and acknowledged; a note becomes a replaced line in REELS.md and, where it can be measured, a check. Nothing waits for his answer: the next reel tasks go on.",
       "accept": [
