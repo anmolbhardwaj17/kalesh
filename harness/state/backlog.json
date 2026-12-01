@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:16:03.520Z",
+  "updated": "2026-12-01T20:16:03.746Z",
   "phases": [
     {
       "id": "P0",
@@ -23552,7 +23552,7 @@
     },
     {
       "id": "P2-579",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Buildings and plots beyond the pilot, part 1: the pinned source in the composite bake for Jamna paar, Kashmere Gate and the Bangla Sahib site",
       "desc": "Found by P2-577: the frame set outside the pilot has roads, kerbs, footpaths and real heights but no buildings, plots, landmarks or pins (decisions.md 2026-11-27 rim tiles: \"no frame-only tile has any\"), and P2-475 makes only plain frontage boxes. A zone batch outside the pilot cannot start its fronts without real footprints and plots. This task pins an OpenStreetMap building, land use and POI extract for the A, S and H blocks of the Jamna paar and Kashmere Gate districts (JP-01 to JP-05, JP-H1, JP-H2, KG-01, KG-02) and the Bangla Sahib site west of CP-06 (real 28.6262 N, 77.2090 E), runs it through the same area generator as the pilot (footprints, plots, lots by the district zone sets of harness/data/zones.json) with the block frame warp of roads/warp.json, and writes the result into the composite index so the street builders find buildings where the batch studies put their plots. One frame bake at the end. The pilot set stays byte for byte. Pillar: The city opens up.",
       "accept": [
