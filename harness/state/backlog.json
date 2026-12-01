@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:16:11.740Z",
+  "updated": "2026-12-01T20:16:11.962Z",
   "phases": [
     {
       "id": "P0",
@@ -27442,7 +27442,7 @@
     },
     {
       "id": "P2-718",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Uniforms and school clothes: crowd police, guards, porters, pupils",
       "desc": "Plan P2-697 step 19 of 25 (decisions.md 2026-11-28 'Crowd and leads on the owner's MakeHuman bodies'). Made with the step 13 authoring path or from pack pieces recoloured: crowd police (khaki shirt and trousers, belt, a beret or peaked cap, the invented force badge; never a real unit, GAME.md respect rule), private guards (grey or navy with a cap), railway porters (red kurta with a brass arm badge, invented numbers), school uniforms (white shirt, grey or navy trousers, pinafore or skirt, a tie; plaits for girls). A uniform is drawn from a role tag in looks.json v2 (a cop at the corner, a guard at a bank door, a porter at the station): a job, not a costume. SI Meera Rana's own uniform is step 23. Street check: golden_pd01_people day in the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km). Pillar: The city opens up.",
       "accept": [
