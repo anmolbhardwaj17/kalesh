@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:24.953Z",
+  "updated": "2026-12-01T20:15:25.157Z",
   "phases": [
     {
       "id": "P0",
@@ -4449,7 +4449,7 @@
     },
     {
       "id": "P2-035",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Road surfaces to Delhi standard: markings, kerbs, speed breakers, manholes, wear, pavers, roadside drains",
       "desc": "Gap found for Anmol 2026-11-13 ('find what I am missing'). From references (P2-033 method): lane lines, stop lines, zebras, arrows, yellow box junctions and bus lanes as Delhi paints them; black and yellow kerb paint where used; speed breakers with paint; manholes and drain grates; patched and worn asphalt, tyre marks, oil stains by road class and area; interlocking paver and stone footpaths by area; open roadside drains with slabs where the old city has them. Stylised B, decals and atlases, within the perf budget.",
       "accept": [
