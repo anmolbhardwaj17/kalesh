@@ -8,6 +8,9 @@ const Looks := preload("res://characters/crowd/crowd_looks.gd")
 ## the detail map of a sex on the MakeHuman UV and the tileable micro map (pores, fine creases, the sheen's variation)
 const SKIN_DETAIL := "res://characters/crowd/skin/skin_detail_%s.png"
 const SKIN_MICRO := "res://characters/crowd/skin/skin_micro.png"
+## (P2-705) the brows and lash line on the MakeHuman UV and the crop they cover (tools/characters/mh_face.mjs)
+const FACE_MASK := "res://characters/crowd/skin/face_mask.png"
+const FACE_PARTS := "res://data/people/face_parts.json"
 ## the wardrobe slot of a top (game/data/people/wardrobe.json slots) and the arm region (crowd_body.gdshader)
 const SLOT_TOP := 1
 const REGION_ARM := 3
@@ -28,6 +31,11 @@ static func setup(mat: ShaderMaterial, built: Dictionary, id: String, rest_heigh
 			mat.set_shader_parameter("skin_micro", load(SKIN_MICRO))
 			mat.set_shader_parameter("skin_micro_on", 1.0)
 		mat.set_shader_parameter("skin_gain", sex_gain(Looks.data(), sex))
+		var crop := face_crop()
+		if ResourceLoader.exists(FACE_MASK) and crop.z > 0.0:
+			mat.set_shader_parameter("face_mask", load(FACE_MASK))
+			mat.set_shader_parameter("face_crop", crop)
+			mat.set_shader_parameter("face_on", 1.0)
 	var axes: Array = built.get("axes", [ARM_Y])
 	var arm_y := float(axes[0]) if not axes.is_empty() else ARM_Y
 	mat.set_shader_parameter("skin_arm", Vector2(arm_y, rest_height))
@@ -106,3 +114,14 @@ static func _rest_at(rest: Variant, i: int, k: int) -> float:
 	if rest is PackedByteArray:
 		return (rest as PackedByteArray).decode_half((i * 4 + k) * 2)
 	return 0.0
+
+
+## (P2-705) The face mask's crop of the MakeHuman skin UV (u, v, width, height), zero when face_parts.json is missing.
+static func face_crop() -> Vector4:
+	if not FileAccess.file_exists(FACE_PARTS):
+		return Vector4.ZERO
+	var d: Variant = JSON.parse_string(FileAccess.get_file_as_string(FACE_PARTS))
+	if not (d is Dictionary) or not ((d as Dictionary).get("crop") is Array) or ((d as Dictionary).crop as Array).size() != 4:
+		return Vector4.ZERO
+	var c: Array = d.crop
+	return Vector4(float(c[0]), float(c[1]), float(c[2]), float(c[3]))

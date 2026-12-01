@@ -60,6 +60,17 @@ uniform vec2 skin_arm = vec2(1.43, 1.75);
 // P2-704: the outfit's sleeve hem (crowd_skin.gd sleeve_hem): xy the arm's axis in (|x|, y) of the rest pose, z how far
 // along it the sleeve reaches (all zero: none)
 uniform vec3 skin_sleeve = vec3(0.0);
+// P2-705: the brows and the lash line painted on a MakeHuman face (tools/characters/mh_face.mjs): face_mask's channels
+// r, g, b one brow style each (look texel 11 a picks), a the lash line, over the crop face_crop (u, v, width, height)
+// of the skin UV; face_on 1 on a MakeHuman body (crowd_skin.gd)
+uniform sampler2D face_mask : hint_default_black, filter_linear_mipmap, repeat_disable;
+uniform vec4 face_crop = vec4(0.0, 0.0, 1.0, 1.0);
+uniform float face_on = 0.0;
+// the iris centres on the MakeHuman eye's UV (the system asset's eye texture, two eyes on one map) and the iris radius
+// (a little over the texture's, 0.106: in the dated Delhi portraits the iris fills more of the opening)
+const vec2 IRIS_A = vec2(0.706, 0.295);
+const vec2 IRIS_B = vec2(0.290, 0.707);
+const float IRIS_R = 0.118;
 
 varying float region;
 varying vec4 rest;
@@ -306,6 +317,9 @@ void fragment() {
 	vec3 c;
 	float rough = 0.88;
 	bool skin_px = false;
+	// P2-705: the painted brow and lash line (0..1), laid over the skin after its layers
+	float brow_k = 0.0;
+	float lash_k = 0.0;
 	if (paint_albedo > 0.5) {
 		c = texture(albedo_tex, UV).rgb;
 	} else {
@@ -375,6 +389,33 @@ void fragment() {
 			} else if (slot < 3.5) {
 				c = l_shoes.rgb;
 				rough = 0.8; skin_px = false;
+			} else if (slot > 6.5 && slot < 7.5) {
+				// P2-705: an eye. The iris in the look's eye colour with fibres and a darker limbal ring, a lighter
+				// collarette round a daylight pupil, the white a warm off white that greys toward the corners; wet
+				vec2 ea = UV - IRIS_A;
+				vec2 eb = UV - IRIS_B;
+				vec2 e = dot(ea, ea) < dot(eb, eb) ? ea : eb;
+				float r = length(e) / IRIS_R;
+				float ang = atan(e.y, e.x);
+				float fib = 0.5 + 0.5 * sin(ang * 41.0 + sin(ang * 13.0) * 2.3) * sin(ang * 17.0 + r * 9.0);
+				vec3 iris = look(11).rgb * mix(0.75, 1.25, fib) * mix(1.2, 0.75, smoothstep(0.3, 0.95, r));
+				vec3 white = vec3(0.36, 0.32, 0.27) * mix(1.0, 0.6, smoothstep(1.1, 2.2, r));
+				c = mix(iris, white, smoothstep(0.93, 1.05, r));
+				c *= 1.0 - 0.5 * smoothstep(0.8, 0.97, r) * (1.0 - smoothstep(0.97, 1.08, r));
+				c = mix(vec3(0.008), c, smoothstep(0.27, 0.32, r));
+				rough = 0.12; skin_px = false;
+			} else if (slot > 7.5 && slot < 8.5) {
+				// the lashes' root band, dark as the hair
+				c = hair * 0.3;
+				rough = 0.85; skin_px = false;
+			} else if (slot > 8.5 && slot < 9.5) {
+				// in the mouth's shade: a closed mouth shows only a dark line between the lips (no face rig opens a
+				// crowd mouth; the lit mouth inside comes with the leads' face rig)
+				c = vec3(0.035, 0.03, 0.024);
+				rough = 0.35; skin_px = false;
+			} else if (slot > 9.5 && slot < 10.5) {
+				c = vec3(0.05, 0.012, 0.012);
+				rough = 0.4; skin_px = false;
 			} else {
 				c = l_accent.rgb;
 			}
@@ -410,6 +451,16 @@ void fragment() {
 			if (look(9).g < 0.5 && l_accent.a > 0.5 && p.z < -0.02 && p.y > l_accent.a) {
 				c = hair;
 				rough = 0.7; skin_px = false;
+			}
+			// P2-705: a MakeHuman face's brows and lash line from the face mask (its own UV crop)
+			if (face_on > 0.5 && skin_px) {
+				vec2 fu = (UV - face_crop.xy) / face_crop.zw;
+				if (fu.x > 0.0 && fu.y > 0.0 && fu.x < 1.0 && fu.y < 1.0) {
+					vec4 fm = texture(face_mask, fu);
+					float st = look(11).a;
+					brow_k = st < 0.5 ? fm.r : (st < 1.5 ? fm.g : fm.b);
+					lash_k = fm.a;
+				}
 			}
 			// P2-704: a MakeHuman head (skin_uv) has its own face: no painted eyes, brows or lips over it
 			if (p.z > 0.06 && skin_uv < 0.5) {
@@ -526,6 +577,12 @@ void fragment() {
 		vec3 lay = skin_of(base, look(10), UV, length(VERTEX), rough, bend);
 		c *= lay / max(base, vec3(1e-4));
 		NORMAL = skin_normal(NORMAL, VERTEX, UV, bend);
+		// P2-705: brow hairs in the hair's colour (a little lighter than the scalp's, they are sparse), the lash line
+		// darker; both matte
+		vec3 hc = look(1).rgb;
+		c = mix(c, hc * 1.1, clamp(brow_k * 1.15, 0.0, 0.92));
+		c = mix(c, hc * 0.5, clamp(lash_k * 1.1, 0.0, 0.85));
+		rough = mix(rough, 0.75, max(brow_k, lash_k));
 	}
 	ALBEDO = c;
 	ROUGHNESS = rough;

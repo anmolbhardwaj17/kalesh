@@ -311,6 +311,53 @@ if (P.skinSheet) {
   if (!P.pose) await two(`${tag}blush`, 'mh_female_o1f', [[0.3, 0.15, 0.3, 0], [0.3, 0.15, 0.3, 1]], [cx, face, SAT[2] + 1.0], [cx, face - 0.03, SAT[2]], 55);
   out.skin.ageBodyHeight = hm;
 }
+// P2-705: the face parts (eyes, lashes, teeth, painted brows and lash line; tools/characters/mh_face.mjs). `faceSheet`
+// true: each body of `faceBodies` (default the six of the acceptance) alone at 0.8 m, its face square to the camera,
+// standing at one phase, mid tone: shots face_<body>. `faceEyes` true: the eye colour sheet, mh_female_o1f at 0.8 m in
+// each of the five colours of looks.json eyeColours (people('sheet', {eyes})): shots face_eye_<i>. Then the levels:
+// face_<body>_mid at 10 m and face_<body>_far at 45 m (the first body), where the painted brows and lash line carry the
+// face and no part mesh is drawn.
+if (P.faceSheet || P.faceEyes || P.facePose) {
+  const FAT = [AT[0], AT[1], AT[2] - 84];
+  const bodies = P.faceBodies || ['mh_male_o1m', 'mh_female_o1f', 'mh_kid_girl_o1f', 'mh_male_old_o1m', 'mh_female_middle_o1f', 'mh_teen_boy_o1m'];
+  const CLIP = 'idle_a';
+  const D08 = P.faceDist || 0.8;
+  out.faces = [];
+  const sheet = (body, extra) => D.people('sheet', { at: FAT, bodies: [body], n: 1, clips: [CLIP], phase: 0, rest: true, heading: 180, turns: [body.includes('_male') || body.includes('_boy') ? -20 : 0], skin: [[0.45, -1, 0.2, 0.3]], ...extra });
+  const shootFace = async (name, body, extra, dist, fov) => {
+    // the camera goes up before the sheet that is shot: a held sim picks each person's level from the camera then
+    const probe = await sheet(body, extra);
+    if (!probe || probe.error) { problems.push(`${name}: ${JSON.stringify(probe)}`); return; }
+    const h = probe.info?.bodies?.[body]?.restHeight || 1.7;
+    const eye = h * 0.935 - 0.035;
+    await D.setCamera({ pos: [FAT[0], eye + 0.01, FAT[2] + dist], target: [FAT[0], eye - 0.02, FAT[2]], fov });
+    await S.frames(2);
+    const s = await sheet(body, extra);
+    if (!s || s.error) { problems.push(`${name}: ${JSON.stringify(s)}`); return; }
+    await S.frames(6);
+    await S.shot(name);
+    out.faces.push({ name, body, restHeight: h, dist });
+  };
+  // `facePose` <body>: stage that body's 0.8 m face view and shoot nothing (the face board views of poses.json)
+  if (P.facePose) {
+    const probe = await sheet(P.facePose, {});
+    const h = probe?.info?.bodies?.[P.facePose]?.restHeight || 1.7;
+    const eye = h * 0.935 - 0.035;
+    await D.setCamera({ pos: [FAT[0], eye + 0.01, FAT[2] + D08], target: [FAT[0], eye - 0.02, FAT[2]], fov: 30 });
+    await S.frames(2);
+    await sheet(P.facePose, {});
+    await S.frames(4);
+  }
+  if (P.faceSheet && !P.facePose) {
+    for (const b of bodies) await shootFace(`face_${b}`, b, {}, D08, 30);
+    await shootFace(`face_${bodies[0]}_mid`, bodies[0], {}, 10, 30);
+    await shootFace(`face_${bodies[0]}_far`, bodies[0], {}, 45, 30);
+  }
+  if (P.faceEyes && !P.facePose) {
+    for (let i = 0; i < 5; i++) await shootFace(`face_eye_${i}`, 'mh_female_o1f', { eyes: [i] }, D08, 24);
+  }
+  if (!P.facePose) S.log('FACES', JSON.stringify(out.faces));
+}
 if (P.skinCost) {
   const n = P.skinCost === true ? 60 : P.skinCost;
   const CAT2 = [AT[0], AT[1], AT[2] - 70];
@@ -376,8 +423,8 @@ if (P.skinCost) {
   S.log(`SKIN COST verdict ${j.level}: ${j.message}${win.clean ? '' : ` (${win.reasons.join('; ')})`}`);
   if (j.level === 'fail') problems.push(`skin layers cost ${out.skinCost.gpuMs} ms people GPU on ${n} people (0.05 or less)`);
 }
-if (!P.keep && !P.pose) await D.people('sheet', { clear: true });
-if (!P.pose) await D.setCamera(null);
+if (!P.keep && !P.pose && !P.facePose) await D.people('sheet', { clear: true });
+if (!P.pose && !P.facePose) await D.setCamera(null);
 await D.hold({ release: true });
 S.log('crowd_lineup', out);
 return problems.length ? S.failed(problems.join('; '), out) : S.ok(out);

@@ -1,6 +1,17 @@
 {
   "_doc": "Pin list of every source data download. Written by the bake driver (tools/bake/main.ts, stage \"sources\") and, for the Phase 0 bench files, by harness/bench/pilot_data/fetch.mjs. The files live in the gitignored data/ folder; this list is versioned. sha256 and bytes are of the local file. A file cut out of a larger remote file names the remote in url and how it was cut in note; box is the cut in degrees. Every entry carries its licence and credit line (tools/bake/pins.test.ts fails on one without).",
   "files": {
+    "makehuman_system_assets": {
+      "file": "data/characters/makehuman_system_assets_cc0.zip",
+      "bytes": 280737770,
+      "sha256": "b542127a8e25547c7c29c19f2d1d2adb9a664c80396ecd694095dbc8028a0107",
+      "date": "2026-12-01",
+      "url": "http://files.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip",
+      "licence": "CC0 1.0 (released by the MakeHuman team in September 2020)",
+      "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "credit": "MakeHuman team (makehuman_system assets)",
+      "note": "P2-705: the eyes (low-poly), eyelashes01, teeth_base and tongue01 of the official MakeHuman system asset pack, fitted to the crowd bodies by tools/characters/mh_dress.mjs (FACE_PARTS), which downloads it once (here, gitignored), checks this sha256 and unzips the face folders into tools/characters/cache/system."
+    },
     "asi_delhi_list": {
       "file": "data/pilot/landmarks/asi_delhi_list.html",
       "bytes": 8355901,

@@ -112,3 +112,18 @@ static func mesh(merged: Dictionary, idx: PackedInt32Array, lean := false) -> Ar
 	var mesh := ArrayMesh.new()
 	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr, [], {}, flags)
 	return mesh
+
+
+## (P2-705) The index list of `merged` split into [the body's triangles, the face parts' triangles]: a face part
+## triangle has its first vertex's rest w over `face_w` (crowd_bake.gd SLOT_BASE + FACE_SLOT).
+static func face_split(merged: Dictionary, face_w: float) -> Array:
+	var body := PackedInt32Array()
+	var face := PackedInt32Array()
+	var rest: PackedFloat32Array = merged.rest
+	var idx: PackedInt32Array = merged.idx
+	for t in range(0, idx.size(), 3):
+		var into := face if rest[idx[t] * 4 + 3] > face_w else body
+		into.append(idx[t])
+		into.append(idx[t + 1])
+		into.append(idx[t + 2])
+	return [body, face]

@@ -35,6 +35,10 @@ const CUT_FADE_S := 0.5
 const REGIONS := {"head": 0, "torso": 1, "hips": 2, "arm": 3, "hand": 4, "leg": 5, "foot": 6}
 ## P2-703: the rest w of a dressed body's vertex is SLOT_BASE plus its wardrobe slot (crowd_body.gdshader, wardrobe.json slots).
 const SLOT_BASE := 10.0
+## P2-705: a dressed body's colour red holds its slot / SLOT_SCALE (mh_dress_blender.py); slots from FACE_SLOT on are
+## the face parts (7 eye, 8 lash, 9 teeth, 10 tongue), drawn only by the first (near) level.
+const SLOT_SCALE := 16.0
+const FACE_SLOT := 7
 
 
 ## The body of `scene` (an instantiated model) baked with `clips` (bodies.json `clips`) and `lods`
@@ -431,7 +435,7 @@ static func _merge(mesh: Mesh, skin: Skin, sk: Skeleton3D, bind_bone: PackedInt3
 			return {"ok": false, "error": "surface %d has no vertices, normals or bone weights" % s}
 		var u: PackedVector2Array = arr[Mesh.ARRAY_TEX_UV] if arr[Mesh.ARRAY_TEX_UV] != null else PackedVector2Array()
 		# P2-703: a dressed MakeHuman body (tools/characters/mh_dress.mjs) carries each vertex's wardrobe slot in its
-		# colour's red (slot / 8 linear: 0 skin, 1 top, 2 bottom, 3 feet, ...; the import hands it over as sRGB); it rides in the rest's w as 10 + slot, which
+		# colour's red (slot / 16 linear, P2-705: 0 skin, 1 top, 2 bottom, 3 feet, ..., 7 to 10 the face parts; the import hands it over as sRGB); it rides in the rest's w as 10 + slot, which
 		# crowd_body.gdshader paints by (no arm share is needed: a dressed body is never tailored)
 		var col: PackedColorArray = arr[Mesh.ARRAY_COLOR] if arr[Mesh.ARRAY_COLOR] != null else PackedColorArray()
 		var slotted := col.size() == p.size()
@@ -474,7 +478,7 @@ static func _merge(mesh: Mesh, skin: Skin, sk: Skeleton3D, bind_bone: PackedInt3
 			rest.append(p[v].y)
 			rest.append(p[v].z)
 			if slotted:
-				rest.append(SLOT_BASE + float(roundi(col[v].srgb_to_linear().r * 8.0)))
+				rest.append(SLOT_BASE + float(roundi(col[v].srgb_to_linear().r * SLOT_SCALE)))
 			else:
 				rest.append(clampf((absf(p[v].x) - sh) / maxf(wr - sh, 1e-3), 0.0, 1.5) if r in [REGIONS.arm, REGIONS.hand] else 0.0)
 		if has_uv:
@@ -536,6 +540,12 @@ static func _lowest(merged: Dictionary, mats: Array[Transform3D], list: PackedIn
 ## engine's simplifier (ImporterMesh.generate_lods, meshoptimizer) and the level nearest the count.
 static func _lods(merged: Dictionary, lods: Array, cap := false) -> Array:
 	var full: PackedInt32Array = merged.idx
+	# P2-705: the face parts (slots FACE_SLOT on) belong to the near level only: every level is chosen from the body
+	# without them, and the first level gets them back whole (mid and far add no triangle)
+	var parts := Pack.face_split(merged, SLOT_BASE + float(FACE_SLOT) - 0.5)
+	var face: PackedInt32Array = parts[1]
+	if not face.is_empty():
+		full = parts[0]
 	var im := ImporterMesh.new()
 	var arr := []
 	arr.resize(Mesh.ARRAY_MAX)
@@ -558,6 +568,9 @@ static func _lods(merged: Dictionary, lods: Array, cap := false) -> Array:
 					best = c
 			elif absi(c.size() / 3 - want) < absi(best.size() / 3 - want):
 				best = c
+		if out.is_empty() and not face.is_empty():
+			best = best.duplicate()
+			best.append_array(face)
 		out.append(best)
 	return out
 
