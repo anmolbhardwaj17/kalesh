@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:36.927Z",
+  "updated": "2026-12-01T20:15:37.137Z",
   "phases": [
     {
       "id": "P0",
@@ -12826,7 +12826,7 @@
     },
     {
       "id": "P2-257",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Grey drive blocks 1: closures and gates on route lines (C1702, C1767, bar_182, G95)",
       "desc": "From P2-244 (drives.json, bake 19585404ef3331). (a) Closure C1702 stands on Aurobindo Marg (-989, 3170) on the route line, and lane s691.4 runs 20 m west over the southbound s356 lanes: put the gate off the running lanes and the lane back with the northbound set (a bake fault, not a map move; if it needs a road move, notice to the owner first). (b) Closure C1767 (3033, 3774): loop09 climbs the gate. (c) Closed gate bar_182 (294, -3630): M04_leg2 is routed through it; gen_grey_drives must skip lanes a stopping gate shuts. (d) M23_leg2 starts inside gateway G95 (-6584, 7453).",
       "accept": [
