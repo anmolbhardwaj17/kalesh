@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:14:53.900Z",
+  "updated": "2026-12-01T20:14:54.135Z",
   "phases": [
     {
       "id": "P0",
@@ -67,19 +67,14 @@
     },
     {
       "id": "P2",
-      "name": "Pilot made rich: landmarks, areas and hero roads in stylised B",
-      "goal": "Pillar 3 (the city opens up: real Delhi is the reward and first sight of a landmark is a moment) and pillar 2 (filmi, never cheap: places worth a set piece). The pilot centre looks and reads like its real places: the landmark registry and placement, the stand-in heroes (Connaught Place circle, India Gate, Red Fort), area profiles and the generator, area kits, street dressing, hero roads, LOD rings and the Blue Line viaduct, each area built from its area sheet under the respect rule. Procedural first: art cards with prompts are on the dashboard and nothing waits for art.",
+      "name": "Pilot made rich, step 1: the golden street finished as a place",
+      "goal": "Pillar 3 (the city opens up) and pillar 2 (filmi, never cheap). Golden street finish freeze (owner 2026-12-02: \"Yes, finish golden street\"). The golden street (corridor x 0.660 to 0.740 km, y 4.620 to 4.800 km plus the Chowk mouth) finished as a place, day and night: real buildings and shop fronts, shops with goods, real people in real clothes walking it, cars driving it. New to play: walk and drive the finished golden street by day and night in the play copy. Cut list, done list and punch list: harness/design/GOLDEN_FINISH_PLAN.md. The rest of the pilot is parked in phase P2X.",
       "exit": [
-        "landmark position tests pass against real coordinates (hero 5 m and 5 degrees, signature 10 m, marker 15 m)",
-        "the side by side sheets of every pilot area and hero against its reference photos are read by the verifier and pass (silhouette, colour, density, street life), with no generic look",
-        "the area difference metric passes for every pair of pilot areas, with variety inside each area and smooth edges",
-        "perf on the pilot camera paths at 60, 140 and 200 km/h in four lights is inside the signed budgets, the night bazaar lane included",
-        "the map inspector has all four steps (issues, lanes, hero roads and outlines, areas and landmarks) and its edits reach the next bake",
-        "OSM attribution and every other source credit show in the game",
-        "art cards for the pilot heroes, area kits, vehicles, people and trees are on the dashboard",
-        "both routes of every slice mission space (main road and gali or service lane) are drivable or walkable by input-only route scenarios",
-        "the respect rule check passes on every area",
-        "verify --all is green"
+        "The owner walks and drives the golden street in the play copy by day and night and says yes in his words (P2-165)",
+        "The nine finish views by day and night meet the GOLDEN_FINISH_PLAN.md done list: fronts with depth and signs of use, shops with goods, people in real clothes, imported cars in traffic, lit at night",
+        "The punch list is closed: every row fixed or marked after the finish (P2-308)",
+        "The walk and drive route (golden_pd01_corridor_day and _night) runs start to end with no crash; the cost is measured once and reported, not as a gate (P2-770)",
+        "verify --all at the gate; a failure outside the corridor goes to a P2X task, not into the finish"
       ],
       "milestones": [],
       "status": "active",
