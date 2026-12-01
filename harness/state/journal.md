@@ -1703,3 +1703,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-02 01:45 [P2-458] skipped: Merged into P2-770 by the golden finish freeze (RP-159): the corridor vehicle cost is measured once at the end; the walk checks are in P2-709 and P2-308.
 - 2026-12-02 01:45 [P2-533] skipped: Merged into P2-770 by the golden finish freeze (RP-159): the drive p95 is measured once at the end.
 - 2026-12-02 01:45 [P2-736] skipped: Merged into P2-710 by the golden finish freeze (RP-159): people cost measured once in the corridor.
+- 2026-12-02 01:45 [P2-544] skipped: Merged into P2-710 by the golden finish freeze (RP-159): people cost measured once in the corridor.
