@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:53.978Z",
+  "updated": "2026-12-01T20:15:54.185Z",
   "phases": [
     {
       "id": "P0",
@@ -21521,7 +21521,7 @@
     },
     {
       "id": "P2-503",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Grade presets as shared data: the same look in the game and in the cut",
       "desc": "Reel lane task (lane reel, .worktrees/reel). Replan RP-109, new (reuse). Pillar: 2 Filmi, never cheap (cutscene grade nudges and photo mode filters use the same presets). game/data/cine/grades.json: presets day_clean, golden, night_street and dark_story as exposure, contrast, saturation, temperature, tint, lift, gamma and gain, and an optional 3D LUT file. harness/cine/grade.mjs applies them with ffmpeg on plates; game/cine/grade.gd applies the same preset in the running game (Environment adjustments plus the colour correction LUT), for cutscenes, mission intros and photo mode later. The two LUTs of motion_lib.mjs (simple, dark_collage) become presets and the old table goes. Mood variety stays the owner's rule: no preset is a default.",
       "accept": [
