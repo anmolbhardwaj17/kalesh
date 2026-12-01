@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:22.480Z",
+  "updated": "2026-12-01T20:15:22.705Z",
   "phases": [
     {
       "id": "P0",
@@ -3002,7 +3002,7 @@
     },
     {
       "id": "P2-022",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Area pass: ITO with Pragati Maidan",
       "desc": "Area build pass, one per group of pilot areas. Standing rule (decisions.md \"Every area is built from real references\"): this task works from the area sheets and reference boards named below and its verifier compares game shots with the boards and fails a generic look. Sheet: ito (after its top-up, P2-002). The office and institutional blocks, the flyovers and their ramps, the Blue Line overhead, the Yamuna bank. Mission spaces of M03: an invented police station place near ITO, the pursuit line from Connaught Place to the ITO flyovers with the flyover split, the junction ahead where the barricade stands, and the space of the short standoff and foot chase. Work through data first: tune the area profile files, the kit modules, the dressing rules and override patches; hand-place only at hero places and mission spaces. Check every mission space at player height (GAME.md \"Level design rules\"): the goal readable, two routes for every chase or getaway, the props the profile asks for near the player. Collect flaws seen only from views the player cannot reach as polish notes for P14. Pillar: filmi, never cheap (the flyover pursuit and the barricade), and the city opens up.",
       "accept": [
