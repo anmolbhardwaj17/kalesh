@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:08.676Z",
+  "updated": "2026-12-01T20:15:08.916Z",
   "phases": [
     {
       "id": "P0",
@@ -28612,11 +28612,12 @@
       "agent": "planner",
       "priority": 2,
       "kind": "feature",
-      "status": "todo",
+      "status": "skipped",
       "attempts": 0,
       "notes": [
         "From P2-761: judge the surface sets cost here in a quiet window with no other Godot: city_surface_sets_variant (paired, one session), city_buildings_busiest_sets and city_buildings_busiest. Last loaded readings: busiest on 1.91 and 2.14 ms, off 1.59 and 1.74; paired variant delta 0.07 to 0.51.",
-        "From P2-745: judge here in a quiet window: city_ground_sets_variant (paired) and city_ground_cost_sets; also shoot a main baseline look set and compare P2-745_off against it (the approved set is the old Phase 0 look). The asphalt scan reads finer and flatter than the old aggregate; the Chowk's long slabs are replaced by the scan lay within 45 m (judge items)."
+        "From P2-745: judge here in a quiet window: city_ground_sets_variant (paired) and city_ground_cost_sets; also shoot a main baseline look set and compare P2-745_off against it (the approved set is the old Phase 0 look). The asphalt scan reads finer and flatter than the old aggregate; the Chowk's long slabs are replaced by the scan lay within 45 m (judge items).",
+        "skipped: Replaced by the golden finish freeze (RP-159): the owner decides at the A/B (P2-766) and the sign-off (P2-165); the cost lines go to P2-770; library families 2 to 6 stay held in DEFERRED.md."
       ],
       "created": "2026-12-01T12:25:45.264Z",
       "model": "opus",
