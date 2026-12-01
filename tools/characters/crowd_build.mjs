@@ -51,12 +51,27 @@ export function mhImport(file) {
 }
 
 // P2-702: the MakeHuman FBX files the rows (of the ids asked, all when none) read: a row's `src`, a blend's `a` and `b`.
+// P2-703: an outfit row's files (`dressed`, a blend of <body>__<outfit>.fbx) are written into mh_src by
+// tools/characters/mh_dress.mjs, not copied from the delivery: they are left out here (dressedFiles lists them).
+export const isDressed = (file) => String(file).includes('__');
+
+export function dressedFiles(bodies, ids = []) {
+  const out = new Set();
+  for (const b of bodies) {
+    if (ids.length && !ids.includes(b.id)) continue;
+    if (b.dressed) out.add(b.dressed);
+    if (b.blend) for (const f of [b.blend.a, b.blend.b]) if (isDressed(f)) out.add(f);
+  }
+  return [...out];
+}
+
 export function sourceFiles(bodies, ids = []) {
   const out = new Set();
   for (const b of bodies) {
     if (ids.length && !ids.includes(b.id)) continue;
+    if (b.dressed) continue;
     if (b.src) out.add(b.src);
-    if (b.blend) { out.add(b.blend.a); out.add(b.blend.b); }
+    if (b.blend) for (const f of [b.blend.a, b.blend.b]) if (!isDressed(f)) out.add(f);
   }
   return [...out];
 }
@@ -96,7 +111,8 @@ export function checkClipFiles(files, data) {
   return out;
 }
 
-export const CROWD_BUDGET_BYTES = 40e6;
+// P2-703: 55 MB with the outfit rows (decisions.md 2026-12-01 'rig/crowd budget'); 40 MB again once the plain grey rows retire
+export const CROWD_BUDGET_BYTES = 55e6;
 
 function godotBin() {
   return spawnSync('node', ['harness/bin/godot.mjs', 'path'], { cwd: ROOT, encoding: 'utf8' }).stdout.trim();
@@ -106,10 +122,19 @@ function godotBin() {
 function prepareSources(ids) {
   const data = JSON.parse(fs.readFileSync(path.join(ROOT, 'game/data/people/bodies.json'), 'utf8'));
   const files = sourceFiles(data.bodies, ids);
-  if (!files.length) return;
+  const dressed = dressedFiles(data.bodies, ids);
+  for (const f of dressed) {
+    if (!fs.existsSync(path.join(MH_SRC, f))) { console.log(`crowd_build: failed (no ${path.join(MH_SRC, f)}: run node tools/characters/mh_dress.mjs first)`); process.exit(1); }
+  }
+  if (!files.length && !dressed.length) return;
   const dir = deliveryDir();
   fs.mkdirSync(MH_SRC, { recursive: true });
-  let changed = false;
+  // a dressed file newer than its import is imported again
+  let changed = dressed.some((f) => {
+    const imported = path.join(ROOT, 'game/.godot/imported');
+    const hit = fs.existsSync(imported) && fs.readdirSync(imported).find((x) => x.startsWith(`${f}-`) && x.endsWith('.scn'));
+    return !hit || fs.statSync(path.join(imported, hit)).mtimeMs < fs.statSync(path.join(MH_SRC, f)).mtimeMs;
+  });
   for (const file of files) {
     const from = path.join(dir, file);
     if (!fs.existsSync(from)) { console.log(`crowd_build: failed (no ${from}; the MakeHuman delivery is gitignored, main checkout only)`); process.exit(1); }
@@ -123,7 +148,7 @@ function prepareSources(ids) {
   if (changed || !fs.existsSync(path.join(ROOT, 'game/.godot/imported'))) {
     const r = spawnSync(godotBin(), ['--headless', '--path', 'game', '--import'], { cwd: ROOT, encoding: 'utf8', timeout: 900000, maxBuffer: 64 * 1024 * 1024 });
     if (r.status !== 0) { console.log(`crowd_build: import failed (exit ${r.status})\n${r.stderr.slice(-2000)}`); process.exit(1); }
-    console.log(`crowd_build: imported ${files.join(', ')} through rig/mh_bone_map.tres`);
+    console.log(`crowd_build: imported ${[...files, ...dressed].join(", ")} through rig/mh_bone_map.tres`);
   }
 }
 

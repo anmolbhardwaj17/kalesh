@@ -10,8 +10,9 @@ const Pack := preload("res://characters/crowd/crowd_pack.gd")
 const CrowdBodies := preload("res://characters/crowd/crowd_bodies.gd")
 const DATA := "res://data/people/bodies.json"
 const MH_SRC := "res://characters/mh_src/"
-## rig/crowd may hold this many bytes (the task's 40 MB).
-const BUDGET := 40000000
+## rig/crowd may hold this many bytes: 40 MB (P2-702), 55 MB since the outfit rows (P2-703, decisions.md 2026-12-01
+## 'rig/crowd budget'; back under 40 when the plain grey rows retire at the swap, plan P2-697 step 10).
+const BUDGET := 55000000
 
 var t
 
@@ -117,7 +118,8 @@ func test_the_male_and_male_heavy_blend_puts_hands_and_feet_on_the_mean() -> voi
 func test_every_makehuman_row_is_built_delhi_tall_and_walks_planted() -> void:
 	var data := _data()
 	var heights: Dictionary = data.get("heights", {})
-	var rows := (data.bodies as Array).filter(func(b: Dictionary) -> bool: return b.has("src") or b.has("blend"))
+	# the plain rows (P2-703's outfit rows share their body's clip file: test_mh_dress.gd)
+	var rows := (data.bodies as Array).filter(func(b: Dictionary) -> bool: return (b.has("src") or b.has("blend")) and not b.has("outfit"))
 	t.ok(rows.filter(func(b: Dictionary) -> bool: return b.has("src")).size() == 17, "17 delivered bodies are rows")
 	t.ok(rows.filter(func(b: Dictionary) -> bool: return b.has("blend")).size() >= 6, "6 or more blends are rows")
 	var clip_files := {}
@@ -143,4 +145,4 @@ func test_every_makehuman_row_is_built_delhi_tall_and_walks_planted() -> void:
 		for f in dir.get_files():
 			if f.ends_with(".res"):
 				total += FileAccess.open(str(data.out) + f, FileAccess.READ).get_length()
-	t.ok(total > 0 and total <= BUDGET, "rig/crowd holds %.2f MB (40 or less)" % (total / 1e6))
+	t.ok(total > 0 and total <= BUDGET, "rig/crowd holds %.2f MB (55 or less)" % (total / 1e6))

@@ -127,6 +127,9 @@ static func rest_space(mesh: Mesh, skin: Skin, sk: Skeleton3D, bind_bone: Packed
 		keep[Mesh.ARRAY_VERTEX] = p
 		keep[Mesh.ARRAY_NORMAL] = n
 		keep[Mesh.ARRAY_TEX_UV] = arr[Mesh.ARRAY_TEX_UV]
+		# P2-703: a dressed body's wardrobe slot (colour) and vertex index (UV2), read by the bake and crowd_blend.gd
+		keep[Mesh.ARRAY_TEX_UV2] = arr[Mesh.ARRAY_TEX_UV2]
+		keep[Mesh.ARRAY_COLOR] = arr[Mesh.ARRAY_COLOR]
 		keep[Mesh.ARRAY_BONES] = b
 		keep[Mesh.ARRAY_WEIGHTS] = w
 		keep[Mesh.ARRAY_INDEX] = arr[Mesh.ARRAY_INDEX]

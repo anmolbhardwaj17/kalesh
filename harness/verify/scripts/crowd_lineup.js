@@ -144,11 +144,12 @@ if (P.bodyset) {
   const BAT = [AT[0], AT[1], AT[2] - 24];
   const probe = await D.people('sheet', { at: BAT, body: 'mh_male', n: 1, clips: ['idle_a'], plain: true, rest: true });
   if (!probe || probe.error) throw new Error(`bodyset: ${JSON.stringify(probe)}`);
-  const all = Object.keys(probe.info?.bodies || {}).filter((id) => id.startsWith('mh_'));
+  // the plain rows (P2-703's dressed outfit rows, <row>_<outfit>, are checked by test_mh_dress.gd and dress_close)
+  const all = Object.keys(probe.info?.bodies || {}).filter((id) => id.startsWith('mh_') && !/_o\d+[mf]$/.test(id));
   const ids = Array.isArray(P.bodyset) ? P.bodyset : all;
   const groups = probe.groups || {};
   const heights = probe.heights || {};
-  const nums = await D.people('sheet', { at: BAT, bodies: ids, n: ids.length * 2, cols: ids.length * 2, spacing: 0.9, clips: ['walk_b', 'idle_a'], phase, plain: true, rest: true, heading: 180 });
+  const nums = await D.people('sheet', { at: BAT, bodies: ids, n: ids.length * 2, cols: ids.length * 2, spacing: 0.9, clips: [...ids.map(() => 'walk_b'), ...ids.map(() => 'idle_a')], phase, plain: true, rest: true, heading: 180 });
   if (!nums || nums.error) throw new Error(`bodyset numbers: ${JSON.stringify(nums)}`);
   const table = [];
   for (const id of ids) {
@@ -200,6 +201,26 @@ if (P.bodyset) {
     await S.frames(4);
     await S.shot(`crowd_bodyset_${id}_close`);
   }
+}
+// P2-703: `dress` [outfit row ids] (bodies dressed by tools/characters/mh_dress.mjs): each alone, painted from a look
+// (seed 7), standing (idle_a), at its rest height; shots dress_close_<id>_front and _back at 1.5 m (fov 62, the whole
+// body: the hems at the waist and ankle and the collar in one frame), the camera at hip height.
+if (Array.isArray(P.dress)) {
+  const DAT = [AT[0], AT[1], AT[2] - 40];
+  const DIST = P.dressDist || 1.5;
+  out.dress = [];
+  for (const id of P.dress) {
+    for (const [side, heading] of [['front', 180], ['back', 0]]) {
+      await D.setCamera({ pos: [DAT[0], 0.9, DAT[2] + DIST], target: [DAT[0], 0.86, DAT[2]], fov: 62 });
+      await S.frames(2);
+      const s = await D.people('sheet', { at: DAT, bodies: [id], n: 1, clips: ['idle_a'], phase: P.phase ?? 0.3, rest: true, heading, seed: 7 });
+      if (!s || s.error) { problems.push(`dress ${id}: ${JSON.stringify(s)}`); break; }
+      await S.frames(4);
+      await S.shot(`dress_close_${id}_${side}`);
+      if (side === 'front') out.dress.push({ id, look: s.people?.[0]?.look, height: s.people?.[0]?.height });
+    }
+  }
+  S.log('DRESS', out.dress.map((d) => `${d.id} look ${d.look} ${d.height} m`).join(', '));
 }
 if (!P.keep) await D.people('sheet', { clear: true });
 await D.setCamera(null);

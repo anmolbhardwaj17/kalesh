@@ -43,9 +43,31 @@ static func blend_points(a: PackedVector3Array, b: PackedVector3Array, w: float,
 
 ## The vertex order of a body B in body A's (one topology, each import its own order): perm[vertex of B] = the vertex
 ## of A with the same UV. {perm} or {error} when a UV is missing or repeated, or B's triangles mapped are not A's.
+## The match key of a surface's vertices: the UV, or (P2-703, a body dressed by mh_dress.mjs, whose garments may repeat
+## a UV) the vertex index of the second UV with the UV folded in, the same in every body dressed in one outfit.
+static func _key(x: Array) -> PackedVector2Array:
+	var uv: PackedVector2Array = x[Mesh.ARRAY_TEX_UV]
+	var uv2: Variant = x[Mesh.ARRAY_TEX_UV2]
+	if uv2 == null or (uv2 as PackedVector2Array).size() != uv.size():
+		return uv
+	var out := PackedVector2Array()
+	out.resize(uv.size())
+	for i in uv.size():
+		out[i] = Vector2((uv2 as PackedVector2Array)[i].x, uv[i].x * 1000.0 + uv[i].y)
+	return out
+
+
 static func match_order(uv_a: PackedVector2Array, idx_a: PackedInt32Array, uv_b: PackedVector2Array, idx_b: PackedInt32Array) -> Dictionary:
 	if uv_a.size() != uv_b.size() or idx_a.size() != idx_b.size():
 		return {"error": "the two meshes do not share one topology (%d and %d vertices, %d and %d indices)" % [uv_a.size(), uv_b.size(), idx_a.size(), idx_b.size()]}
+	# P2-703: two bodies dressed by mh_dress.mjs come out of the import in one order (the same triangles and UVs):
+	# kept as they are (a garment may repeat a UV on two vertices, which the UV match below cannot take)
+	if idx_a == idx_b and uv_a == uv_b:
+		var same := PackedInt32Array()
+		same.resize(uv_a.size())
+		for i in uv_a.size():
+			same[i] = i
+		return {"perm": same}
 	var at := {}
 	for i in uv_a.size():
 		if at.has(uv_a[i]):
@@ -139,7 +161,7 @@ static func apply(scene_a: Node, scene_b: Node, w: float, height := 0.0) -> Dict
 		for k in (ra.surfaces as Array).size():
 			var xa: Array = ra.surfaces[k]
 			var xb: Array = rb.surfaces[k]
-			var m := match_order(xa[Mesh.ARRAY_TEX_UV], xa[Mesh.ARRAY_INDEX], xb[Mesh.ARRAY_TEX_UV], xb[Mesh.ARRAY_INDEX])
+			var m := match_order(_key(xa), xa[Mesh.ARRAY_INDEX], _key(xb), xb[Mesh.ARRAY_INDEX])
 			if m.has("error"):
 				return {"ok": false, "error": "surface %d: %s" % [k, m.error]}
 			var perm: PackedInt32Array = m.perm
@@ -252,7 +274,7 @@ static func _rest_body(scene: Node) -> Dictionary:
 		# only what the bake reads (rest_space keeps the same; a raw mesh's custom channels need format flags)
 		var keep := []
 		keep.resize(Mesh.ARRAY_MAX)
-		for c: int in [Mesh.ARRAY_VERTEX, Mesh.ARRAY_NORMAL, Mesh.ARRAY_TEX_UV, Mesh.ARRAY_BONES, Mesh.ARRAY_WEIGHTS, Mesh.ARRAY_INDEX]:
+		for c: int in [Mesh.ARRAY_VERTEX, Mesh.ARRAY_NORMAL, Mesh.ARRAY_TEX_UV, Mesh.ARRAY_TEX_UV2, Mesh.ARRAY_COLOR, Mesh.ARRAY_BONES, Mesh.ARRAY_WEIGHTS, Mesh.ARRAY_INDEX]:
 			keep[c] = arr[c]
 		for v: Vector3 in arr[Mesh.ARRAY_VERTEX]:
 			lo = minf(lo, v.y)
