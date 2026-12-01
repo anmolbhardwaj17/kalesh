@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:49.135Z",
+  "updated": "2026-12-01T20:15:49.371Z",
   "phases": [
     {
       "id": "P0",
@@ -20292,7 +20292,7 @@
     },
     {
       "id": "P2-463",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Road lock reads BROKEN on the mesh hash only: find the change and re-record the signed road mesh",
       "desc": "tools/bake/frame/roadlock.mjs on bake 0b42cd47fa4ef5 (P2-433) and before: graph, repair, lanes, elevation and the four road files equal the signed record (harness/data/pilot_roads.json, signed bake 04c7b6d34127ff), only the road mesh hash differs (13c94b91c0a147 against 038946bb5efc17). The road positions are unchanged (inputs equal), so this is mesh finish work after the sign-off (kerbs, surfaces, the raised Chowk strip of P2-310 or similar), not a road or block move. Find the commit that changed the mesh output (bisect the bake hash of tools/bake road mesh code), confirm no carriageway, kerb line or junction moved more than 0.05 m (a geometry diff of the road mesh printed), and re-record the mesh hash in pilot_roads.json with the reason. If any road moved, stop and put it to the owner as a notice with a recommended default (map locked).",
       "accept": [
