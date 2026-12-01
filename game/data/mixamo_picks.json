@@ -19,7 +19,8 @@
         "w": 0.8,
         "plant": true,
         "pace": 1.06,
-        "ease": 0.04
+        "ease": 0.04,
+        "plant_x": true
       },
       "start": "start_walking",
       "stop": "stop_walking",
@@ -71,7 +72,8 @@
         "w": 0.8,
         "pace": 1.06,
         "plant": true,
-        "ease": 0.02
+        "ease": 0.02,
+        "plant_x": true
       },
       "start": "start_walking",
       "stop": "stop_walking",

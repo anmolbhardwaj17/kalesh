@@ -416,8 +416,9 @@ static func plant(k: Kit, clip: String, v: float, hold_x := false, ease := PLANT
 			var f := k.sk.get_bone_global_pose(k.legs[side][2])
 			var pts := k.sole_points(side, f)
 			h[side].append(minf(pts[0].y, pts[1].y))
-			gz[side].append((f * (k.ball[side] as Vector3)).z)
-			ax[side].append(f.origin.x)
+			var b := f * (k.ball[side] as Vector3)
+			gz[side].append(b.z)
+			ax[side].append(b.x)
 	var lo := 1e9
 	for side in Kit.SIDES:
 		for y in h[side]:
@@ -451,9 +452,10 @@ static func plant(k: Kit, clip: String, v: float, hold_x := false, ease := PLANT
 			if hold[side].has(i):
 				var hv: Array = hold[side][i]
 				var f := k.sk.get_bone_global_pose(k.legs[side][2])
-				# the ball (the contact point the game's foot contact reads) moved onto the held line, along z only
+				# the ball (the contact point the game's foot contact reads) moved onto the held line, along z, and along x
+				# too with `hold_x` (`plant_x` in the pick: a sprint's ball swings sideways as the foot turns, P2-733)
 				var ball := f * (k.ball[side] as Vector3)
-				var target := f.origin + Vector3((float(hv[1]) - f.origin.x) if hold_x else 0.0, 0.0, float(hv[2]) - ball.z)
+				var target := f.origin + Vector3((float(hv[1]) - ball.x) if hold_x else 0.0, 0.0, float(hv[2]) - ball.z)
 				LegIK.solve(k.sk, k.legs[side], f.origin.lerp(target, float(hv[0])), f.basis.orthonormalized(), true, true)
 			for b in k.legs[side]:
 				keys[b].append(k.sk.get_bone_pose_rotation(b))

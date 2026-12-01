@@ -71,7 +71,7 @@ static func anim(p: Node, gait: String) -> Dictionary:
 		"rate": snappedf(rate, 0.0001), "cadenceSpm": snappedf(spm, 0.1), "sourceRate": built.get("source_rate", null),
 		"sampleTicks": n, "groundMs": snappedf(ground, 0.0001),
 		"footMs": snappedf(float(res.footSpeed), 0.0001), "slidePct": snappedf(100.0 * float(res.slide), 0.01),
-		"wanderPct": snappedf(100.0 * float(res.abs), 0.01), "downShare": snappedf(float(res.share), 0.001),
+		"wanderPct": snappedf(100.0 * float(res.abs), 0.01), "wanderSidePct": snappedf(100.0 * float(res.absSide), 0.01), "downShare": snappedf(float(res.share), 0.001),
 		"switches": res.switches, "animMsPerTick": cost,
 		"look": h.look_id, "scale": snappedf(h.body_scale, 0.0001),
 	}

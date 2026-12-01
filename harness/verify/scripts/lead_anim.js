@@ -13,7 +13,7 @@ for (const look of ['bittu', 'meera', 'danny']) {
   out[look] = {};
   for (const gait of ['walk', 'jog', 'sprint']) {
     const r = await D.foot('anim', { gait, look });
-    out[look][gait] = { rate: r.rate, slidePct: r.slidePct, wanderPct: r.wanderPct, state: r.state, look: r.look };
+    out[look][gait] = { rate: r.rate, slidePct: r.slidePct, wanderPct: r.wanderPct, wanderSidePct: r.wanderSidePct, downShare: r.downShare, state: r.state, look: r.look };
     if (r.look !== look) problems.push(`${look} ${gait}: the body is ${r.look}`);
     if (!(r.rate >= 0.9 && r.rate <= 1.15)) problems.push(`${look} ${gait}: play rate ${r.rate} (want 0.9 to 1.15)`);
     if (!(r.slidePct < 5)) problems.push(`${look} ${gait}: foot slide ${r.slidePct} percent (want under 5)`);

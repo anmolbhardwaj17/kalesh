@@ -56,7 +56,7 @@ static func _pose(sk: Skeleton3D) -> Array:
 
 
 static func pops(p: Node, move: String) -> Dictionary:
-	var out := {"move": move, "coreDeg": 0.0, "limbDeg": 0.0, "hipsJerkM": 0.0, "footJerkM": 0.0, "states": {}, "runs": 0, "worstBone": "", "worstCore": ""}
+	var out := {"move": move, "coreDeg": 0.0, "limbDeg": 0.0, "hipsJerkM": 0.0, "footJerkM": 0.0, "states": {}, "runs": 0, "worstBone": "", "worstCore": "", "worstFoot": ""}
 	var leads := [75, 81, 87] if move in ["stop", "turn"] else [75]
 	for lead in leads:
 		await p.stage(PAD_X, PAD_Z, 0.0)
@@ -87,10 +87,12 @@ static func pops(p: Node, move: String) -> Dictionary:
 				p.press("move_forward", 0.0)
 				p.press("move_back", 1.0)
 		var phases := [h.phase]
+		var states := [h.state]
 		for i in 54:
 			await p.tick()
 			poses.append(_pose(sk))
 			phases.append(h.phase)
+			states.append(h.state)
 			out.states[h.state] = true
 		p.release()
 		for i in range(1, poses.size()):
@@ -109,7 +111,10 @@ static func pops(p: Node, move: String) -> Dictionary:
 				var z: Array = poses[i - 2]
 				out.hipsJerkM = maxf(out.hipsJerkM, ((b[1][hips] - a[1][hips]) - (a[1][hips] - z[1][hips])).length() * h.body_scale)
 				for f in feet:
-					out.footJerkM = maxf(out.footJerkM, ((b[1][f] - a[1][f]) - (a[1][f] - z[1][f])).length() * h.body_scale)
+					var jerk: float = ((b[1][f] - a[1][f]) - (a[1][f] - z[1][f])).length() * h.body_scale
+					if jerk > out.footJerkM:
+						out.footJerkM = jerk
+						out.worstFoot = "%s at tick %d, phase %.3f, lead %d, %s" % [sk.get_bone_name(f), i, phases[i], lead, states[i]]
 		out.runs += 1
 		await p.ticks(20)
 	out.states = out.states.keys()
