@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:16:09.701Z",
+  "updated": "2026-12-01T20:16:09.929Z",
   "phases": [
     {
       "id": "P0",
@@ -26513,7 +26513,7 @@
     },
     {
       "id": "P2-688",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Hard horizon band where the far ring meets the sky; far landmark haze matching the city round it",
       "desc": "From P2-677: in p2312_street_red_fort_2500_golden and the p2106 Jama Masjid golden and afternoon views a hard straight line splits a cream sky (luma 0.99) from the fogged far ring (0.886): the far ring (P2-012) runs to the horizon in fog colour (0.80, 0.78, 0.74) under sky_b's sky_horizon. Blend the sky's horizon toward the fog colour or retune fog colour and aerial per light. Also the Red Fort at 2.5 km hazes less than the city blocks round it, so it reads as floating above them; and landmark_distances still uses axisZ 445 (move its camera onto the road like P2-677).",
       "accept": [
