@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:16:10.584Z",
+  "updated": "2026-12-01T20:16:10.818Z",
   "phases": [
     {
       "id": "P0",
@@ -26795,7 +26795,7 @@
     },
     {
       "id": "P2-699",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "enter_exit_vehicle load timeout and a boot hang under parallel runs",
       "desc": "From the P2-696 verifier: enter_exit_vehicle 'load timed out after 60000 ms' once in a parallel quick (loadMs 7.3 s, 82 s total), clean alone and in the next quick; and in a flakecheck one material_audit boot hung (main thread waiting on a condition variable at about frame 29, 8 tiles live), retried by the harness and passed (harness/reports/boot_hangs/material_audit_4-*.txt in .worktrees/verify). Find whether both are the same wait (a lock or a pool wait at boot).",
       "accept": [
@@ -26810,7 +26810,7 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "doing",
+      "status": "todo",
       "attempts": 1,
       "notes": [
         "From P2-698's quick: ledger_views failed once with 'tiles attached: not true after 30 s' (windowed), passed alone: give it the P2-696 S.tilesReady wait in this task.",
