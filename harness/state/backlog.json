@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:59.389Z",
+  "updated": "2026-12-01T20:15:59.613Z",
   "phases": [
     {
       "id": "P0",
@@ -22503,7 +22503,7 @@
     },
     {
       "id": "P2-539",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Imported cars: black square in the Dzire's open boot, level 1 gap audit",
       "desc": "P2-535 left over. bay_boot_desire_open: dark openings where the beige side trims end and a black boot floor and front wall; the file's rear seat back is pure black (raw material wheel_rf.2, luminance 0.000). Find whether it is the seat back or a back face through a trim hole; recolour key in the parts map or fill the hole. The level 1 gap audit fails on both imports (Dzire 9,599, Ertiga 5,081 points over 3 mm): check the intake's level 1 lock against the see-through measure (shade.mjs --holes).",
       "accept": [
