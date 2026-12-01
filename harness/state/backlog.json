@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:56.004Z",
+  "updated": "2026-12-01T20:15:56.229Z",
   "phases": [
     {
       "id": "P0",
@@ -21910,7 +21910,7 @@
     },
     {
       "id": "P2-517",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Logic stutters of 70 to 90 ms when the car reaches PD-01 at speed",
       "desc": "P2-508 (2026-11-27): stream_200_pd01 has 20 frames over 33 ms, worst 90.9 ms at 47.5 s (84 ms game logic, streaming 0.86 ms, 0 shader compiles); stream_140_pd01 worst 74.7 ms about 1 s before PD-01 (logic 70.6). Likely the street's life (people, traffic, stalls) waking at once as the car arrives. Find the frame's owner with bench('split') and spread the work over frames.",
       "accept": [
