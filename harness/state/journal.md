@@ -1695,3 +1695,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-02 01:45 [P2-165] deps now: P2-161, P2-162, P2-164, P2-139, P2-265, P2-292, P2-307, P2-163, P2-301, P2-310, P2-311, P2-312, P2-313, P2-314, P2-316, P2-320, P2-321, P2-308, P2-770
 - 2026-12-02 01:45 [P2-155] skipped: Superseded (RP-159, audit 2026-12-02 section 3.5): its 11 passing kinds are merged and the other 4 went to P2-264; the golden street props now come through the finish plan (harness/design/GOLDEN_FINISH_PLAN.md).
 - 2026-12-02 01:45 [P2-752] skipped: Merged into P2-751 by the golden finish freeze (RP-159): the ten kerb, drain, cover and pit pieces in one run.
+- 2026-12-02 01:45 [P2-755] skipped: Merged into P2-754 by the golden finish freeze (RP-159): wall and ground decals by recipe in one run.
