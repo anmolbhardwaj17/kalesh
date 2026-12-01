@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:16.506Z",
+  "updated": "2026-12-01T20:15:16.738Z",
   "phases": [
     {
       "id": "P0",
@@ -20372,9 +20372,10 @@
       ],
       "partial": {
         "at": "2026-11-26T15:16:31.760Z",
-        "reason": "Round 2 of 2: head-on nose reads as bent metal; scrape still a smear at 6 m with no bare steel, nose chips not crisp, plate floats over crushed bumper, dent cost scenario still on 0.45, cost and contact not judged clean",
+        "reason": "Parked by the golden street finish freeze (RP-159, DEFERRED.md); legacy so it holds no golden work. Was: Round 2 of 2: head-on nose reads as bent metal; scrape still a smear at 6 m with no bare steel, nose chips not crisp, plate floats over crushed bumper, dent cost scenario still on 0.45, cost and contact not judged clean",
         "followup": "P2-467",
-        "lane": "cars"
+        "lane": "main",
+        "legacy": true
       },
       "summary": "Damage look round 2: folds, grey primer, dull bare steel on fold lines; quiet contact ticks by closing and slide speed; dent cost line 0.55 ms for 16 in decisions.md; tests 7/7, 9/9, 2/2; verifier notes P2-465_round2.md",
       "done": "2026-11-26T15:16:31.760Z",
