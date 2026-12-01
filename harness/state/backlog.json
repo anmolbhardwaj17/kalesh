@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T14:13:10.171Z",
+  "updated": "2026-12-01T14:42:16.624Z",
   "phases": [
     {
       "id": "P0",
@@ -28122,12 +28122,15 @@
       "agent": "builder",
       "priority": 1,
       "kind": "bug",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-12-01T12:23:47.414Z",
       "type": "look",
-      "started": "2026-12-01T12:29:54.870Z"
+      "started": "2026-12-01T12:29:54.870Z",
+      "done": "2026-12-01T14:42:16.572Z",
+      "summary": "Chhatta Chowk lit by real lights: a warm white spot per bay lantern and an omni per open shop; the board strip removed; the Naubat snow band is now a red frieze and chhajja under a white parapet. Verifier on fad52ffa2: night floor luma 0.077 to 0.319, stall fronts 0.250 to 0.424; strips gone; landmark_heroes ok on rerun (first run hit the Metal fence flake, P2-759); a non-fort night view unchanged against the parent (0.13 percent of pixels moved). Critic 6.50 Chhatta, 6.56 Naubat (light 4.5 to 7), accepted on the complaint under FAST BUILD; wear, cloth and relief wait on the content pilot.",
+      "commit": "9834e8042"
     },
     {
       "id": "P2-743",
