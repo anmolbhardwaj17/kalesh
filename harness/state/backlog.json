@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:28.583Z",
+  "updated": "2026-12-01T20:15:28.812Z",
   "phases": [
     {
       "id": "P0",
@@ -6161,7 +6161,7 @@
     },
     {
       "id": "P2-079",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Road medians to Delhi standard",
       "desc": "Owner 2026-11-15 on an ITO street shot: the dividers look wrong. Today a median is a flat lime-green slab, its width changes in hard steps (jagged notches along its length), its side is a plain dark face with no kerb stone, and nothing grows on it. Delhi medians (check the area layout studies P2-078 and dated photos): a raised concrete kerb of precast blocks about 15 to 30 cm high, painted black and yellow (or black and white) in alternating blocks, chipped and dirty; inside, soil with patchy grass, oleander or bougainvillea shrubs, small trees on wide arterials, sometimes an iron railing or a steel crash barrier on fast roads; gaps for U-turns with worn ends; light poles in the median on arterials with base plates and a little soil disturbance. Fix in the map (smooth width transitions, no notches: the median outline follows the lane taper as a smooth curve) and in the game (kerb blocks with the painted stripes and wear per OWNER_EYE, planted fill per area via P2-037 species, railings where real). Before and after at ITO, the CP radials and Kartavya Path, side by side with dated photos.",
       "accept": [
