@@ -101,9 +101,42 @@ describe('source table', () => {
     expect(CLASSES.organic.makers.slice(0, 2)).toEqual(['cc0_library', 'ai_3d']);
     expect(CLASSES.vehicle.makers[0]).toBe('owner_upload');
     expect(CLASSES.hero_character.makers[0]).toBe('owner_upload');
+    // organic takes the owner's MakeHuman crowd too (decisions.md 2026-11-28, P2-771), last in its list
     const ownerClasses = Object.entries(CLASSES).filter(([, c]) => c.makers.includes('owner_upload')).map(([id]) => id);
-    expect(ownerClasses.sort()).toEqual(['hero_character', 'vehicle']);
+    expect(ownerClasses.sort()).toEqual(['hero_character', 'organic', 'vehicle']);
+    expect(CLASSES.organic.makers.at(-1)).toBe('owner_upload');
     expect(Object.entries(CLASSES).filter(([, c]) => c.makers.includes('code_parametric')).map(([id]) => id)).toEqual(['parametric']);
+  });
+});
+
+describe('the MakeHuman crowd (P2-771)', () => {
+  const lib = buildLibrary(CATALOG, { scores: SCORES, vehicleSet: VSET, manifest: MANIFEST, materialIds: MATS });
+  const mhKinds = CATALOG.entries.filter((e) => /^crowd_mh_/.test(e.id) || e.kind === 'crowd_hair');
+  it('every crowd_mh body and crowd hair kind of the catalog has an entry: organic, with its source, licence and files', () => {
+    expect(mhKinds.length).toBeGreaterThanOrEqual(58);
+    for (const e of mhKinds) {
+      const k = lib.kinds.find((x) => x.id === e.id);
+      expect(k, e.id).toBeTruthy();
+      expect(k.class, e.id).toBe('organic');
+      expect(k.licence, e.id).toBeTruthy();
+      for (const f of k.files) expect(fs.existsSync(path.join(REPO, f)), `${e.id}: ${f}`).toBe(true);
+    }
+  });
+  it('bodies and hair styles are the owner\'s packs (CC0 and CC-BY, credited); a hair colour is a tint in code', () => {
+    const k = (id) => lib.kinds.find((x) => x.id === id);
+    expect(k('crowd_mh_male_o1m')).toMatchObject({ source: 'owner_upload', sourceUrl: 'http://www.makehumancommunity.org/', spec: { budget: 'crowd_member' } });
+    expect(k('crowd_mh_male_o1m').licence).toMatch(/CC0-1.0 MakeHuman base mesh.*CC-BY.*credits\.json/);
+    expect(k('crowd_mh_male_o1m').files).toContain('game/data/people/wardrobe.json');
+    expect(k('hair_m_slick')).toMatchObject({ source: 'owner_upload', spec: { budget: 'crowd_hair', collision: 'none' } });
+    expect(k('hair_m_slick').licence).toMatch(/hair\.json licence and author/);
+    expect(k('hair_colour_grey')).toMatchObject({ source: 'code_model', licence: CODE_LICENCE, files: ['game/data/people/looks.json'] });
+    // not measured yet: placeholder until a measure and the judge, never lifted by the source
+    expect(k('crowd_mh_male_o1m').state).toBe('placeholder');
+  });
+  it('an owner upload of an organic kind without its licence is refused (a vehicle without one stays a warning)', () => {
+    const body = lib.kinds.find((x) => x.id === 'crowd_mh_male');
+    expect(kindProblems(body, { materialIds: MATS })).toEqual([]);
+    expect(kindProblems({ ...body, licence: null }, { materialIds: MATS }).join()).toMatch(/owner upload of an organic kind needs its licence/);
   });
 });
 
