@@ -1067,3 +1067,7 @@ Why: the 65 MB budget holds 20 more rows only with the near cap the plan asked f
 ## 2026-12-02 P2-764: golden dailies compare runs, not calendar days
 - Decision: the dailies "last" column is the previous run (any commit, same day included); the sheet for a date is overwritten by later runs that day.
 - Why: the sheet must compare two commits even when both land on one day.
+
+## 2026-12-02 P2-753: decal atlas edge rule and sizes
+- Decision: a decal has a hard square edge when its alpha is above 2/255 on the cell's outer 2 px ring, or when on any side the silhouette starts on one straight line along 50 percent or more of that side inside the outer 12 percent band; every cell gets a noise-ragged soft window, cut pieces sit inside a 4 percent margin (12 for handbills). Real sizes are our call where ambientCG gives none (AsphaltDamageSet001 as 4 m, the owner peel sheet as 2.6 m from its brick courses).
+- Why: decals must never show a square sticker edge on a wall or road.

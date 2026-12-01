@@ -243,3 +243,6 @@ The only fault list of the freeze. Rows come from fault list 1 (P2-765), review 
 | 67 | south_drive | night | Same two identical handcarts on the fort-side footpath | judge 2026-12-01 pd01_south_drive_night | punch | open |
 | 68 | b05_out | day | Lahori Gate massing is cut off with a sloped end; cream sheds with black hole windows beyond the forecourt | judge 2026-12-01 b05_out_day | punch | open |
 | 69 | t01_drive | day | Acacia crowns in identical flat rows down the median of the drive | judge 2026-12-01 t01_f30 | punch | open |
+| 70 | decal sheet | day | Paan stain decals read as bright red blood splatter; real paan is dull rust-brown splashes at corners and stair bases | orchestrator read of decals_wall.jpg (P2-753) | punch | open |
+| 71 | decal sheet | day | Crack decals read as thin black hairs or wires lying on the wall, not breaks in plaster | orchestrator read of decals_wall.jpg (P2-753) | punch | open |
+| 72 | decal sheet | day | Soot plumes over shutters leave a faint wide box of haze across the cell; asphalt patches too black, cement patch too clean | P2-753 builder and orchestrator | punch | open |
