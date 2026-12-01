@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:26.548Z",
+  "updated": "2026-12-01T20:15:26.773Z",
   "phases": [
     {
       "id": "P0",
@@ -5048,7 +5048,7 @@
     },
     {
       "id": "P2-047",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Chandni Chowk as it looks today: current photo board, sandstone street and its furniture",
       "desc": "Anmol 2026-11-14 (decisions.md 'Areas are built from how they look today'). Collect current (2021 or later) licensed photos of Chandni Chowk main road from Fatehpuri Masjid to the Red Fort end (Wikimedia Commons and other free licences only, credited) into a new board harness/design/areas/chandni_chowk_today_board.jpg with a short list of what the street is made of today: the red sandstone paving and its pattern, how the carriageway, footpath and shop line meet, bollards, planters, benches, poles and lights, signage, what replaced the median and the overhead wires, colours of the facades. Then build it: the paving material and pattern in stylised B on the main road surface (bake surface class plus the game material), the street furniture from the photos, and the facade colour range for the bazaar kit sampled from the photos. Work with P2-044 (car-free streets) where it overlaps. P2-146 (2026-11-18): the Chowk ground and median kit is made first by the golden street (P2-154, P2-159) for the whole Chowk in view; this task reuses that kit for the fronts and furniture of PD-02 and PD-03, and adds owner photos 01 to 09 (harness/design/reference/owner/chandni_chowk_main/) to its board.",
       "accept": [
