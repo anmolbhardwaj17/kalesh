@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:07.746Z",
+  "updated": "2026-12-01T20:15:07.988Z",
   "phases": [
     {
       "id": "P0",
@@ -9055,7 +9055,7 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "blocked",
+      "status": "skipped",
       "attempts": 3,
       "notes": [
         "From P2-154: add a terracotta material to the library; reset road_bollard spec materials to steel; the two Poly Haven scans need heavy decimation (76,914 and 47,813 triangles); plan in asset_library.mjs plans PD-01.",
@@ -9065,7 +9065,8 @@
         "Root cause check after two failed rounds: (1) wear is drawn by one generic age layer tuned by shader values, judged soft and generic; the critic asks for cause-specific marks per kind (foot dirt, scuffs, salt bloom on stone and terracotta, paint loss at edges, tyre marks on low posts): round 3 builds a small per-kind wear recipe list (where each mark sits and why) on top of the age layer, checked on the close boards. (2) perf rose from 0.05-0.08 to 0.44-0.51 ms in a quiet window after round 2: find the cause (age layer shader cost, LOD0 triangles of the rebuilt four, or draw calls) with one A/B before any look work, and fix it first. (3) the close boards of both lamps framed sky or shaft: fix the camera framing per kind height. (4) the critic's per-kind shape fixes (bollard octagonal tiers and tips, jaali floral scroll, barrier slots and hand holes, railing bar tops and coping) stay in scope. Owner notice N35 asks whether the bar should relax for props seen mostly from a distance; default: keep 8.",
         "Owner 2026-11-19 (N35, 'Yes, we can do the option'): road-seen kinds pass at 7.5 with no line under 6, walk-up kinds keep 8. Round 3 adds a view class per kind (road or walkup) in the asset library, and the pass (scores.mjs countedPass and meetsBar, the Props page, the critic import) reads it, with a test; then the round 2 scores are re-read under it. Proposed classes: road for wall_railing, lamp_street_pole, barricade_water_red, plot_barricade, road_bollard, bollard_striped, veg_median_shrub, cc_median_fence; walkup for cc_bollard_octagonal, cc_jaali_screen, cc_planter_terracotta, cc_lamp_heritage, cc_kiosk_sandstone, veg_planter_sapling, road_sign. Under it round 2 has 11 of 15; round 3 must lift at least one walk-up kind (bollard octagonal, jaali, planter, heritage lamp) and fix perf.",
         "attempt 3 failed: Critic round 3 on 4262245c: 11 of 15 pass under the view class bar (needs 12). Perf met (0.121 and 0.048 ms clean, budget 0.3); quick 13/13. Walk-up kinds rose but stay under 8: cc_planter_terracotta 7.88 (salt as blotches not a ribbon, lip chips, bounce inside the bowl at night), cc_lamp_heritage 7.75 (smooth arm curves, milky glass globe, matching arm paint, rust), cc_jaali_screen 7.63 (denser floral holes from photo 05, dust, chips), cc_bollard_octagonal 7.38 (4 to 5 tiers, tip geometry on every face, star per face, chips, grain). Regenerate all 15 sheets. Scores recorded (harness/data/critic/P2-155/).",
-        "Blocked after 3 rounds at 11 of 15 under the owner's view class bar. The 11 passing kinds, the view class bar, the critic import and the props infrastructure are merged (PR); the 4 walk-up kinds go to P2-264 with a different approach (baked detail maps). P2-160 depends on P2-264."
+        "Blocked after 3 rounds at 11 of 15 under the owner's view class bar. The 11 passing kinds, the view class bar, the critic import and the props infrastructure are merged (PR); the 4 walk-up kinds go to P2-264 with a different approach (baked detail maps). P2-160 depends on P2-264.",
+        "skipped: Superseded (RP-159, audit 2026-12-02 section 3.5): its 11 passing kinds are merged and the other 4 went to P2-264; the golden street props now come through the finish plan (harness/design/GOLDEN_FINISH_PLAN.md)."
       ],
       "created": "2026-11-15T16:18:06.442Z",
       "model": "opus",
