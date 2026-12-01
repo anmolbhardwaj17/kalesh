@@ -91,7 +91,10 @@ static func _dress(mesh: Mesh, opts: Dictionary, kind_id := "", lod := -1, info 
 		var o: Dictionary = opts.get(id, {})
 		var m: Material = null
 		var lib := Lib.entry(id).has("surface")
-		if lib and not cut.is_empty() and str(cut.get("slot", "")) == id and lod in (cut.get("lods", []) as Array):
+		var trim: Dictionary = info.get("trim", {})
+		if lib and id in (trim.get("slots", []) as Array):
+			m = _trim(kind_id, lod, id, o, str(trim.get("sheet", "")))
+		elif lib and not cut.is_empty() and str(cut.get("slot", "")) == id and lod in (cut.get("lods", []) as Array):
 			m = _cut(kind_id, lod, id, o, cut)
 		elif lib and lod in (bake.get("lods", []) as Array) and not id in (bake.get("skip", []) as Array) and mesh.surface_get_format(k) & Mesh.ARRAY_FORMAT_TEX_UV2:
 			m = _baked(kind_id, lod, id, o)
@@ -109,6 +112,18 @@ static func _baked(kind_id: String, lod: int, id: String, opts: Dictionary) -> M
 		push_warning("prop library: %s level %d has no baked maps (run node tools/assets/props_build.mjs)" % [kind_id, lod])
 		return null
 	return Lib.baked(id, opts, "LIB_BAKE", {"bake_n": load(pn), "bake_m": load(pm)}, "%s|%d|%s" % [kind_id, lod, id])
+
+
+## (P2-746) A slot drawn from a trim sheet (res://assets/trims/<sheet>/: albedo, normal, orm; LIB_TRIM), null when
+## the sheet is missing (the plain surface draws).
+static func _trim(kind_id: String, lod: int, id: String, opts: Dictionary, sheet: String) -> Material:
+	var dir := "res://assets/trims/%s/" % sheet
+	var paths := [dir + "albedo.png", dir + "normal.png", dir + "orm.png"]
+	for p: String in paths:
+		if not ResourceLoader.exists(p):
+			push_warning("prop library: %s has no trim sheet %s (run node tools/assets/trim_bake.mjs)" % [kind_id, sheet])
+			return null
+	return Lib.baked(id, opts, "LIB_TRIM", {"trim_a": load(paths[0]), "trim_n": load(paths[1]), "trim_m": load(paths[2])}, "%s|%d|%s|trim" % [kind_id, lod, id])
 
 
 ## A pierced panel's material from its cut map.

@@ -30,6 +30,8 @@ const IDS := [
 	"tea_stall", "handcart", "dustbin_street", "traffic_cone", "police_booth", "bus_stop", "plot_bench", "parked_moto",
 	# (P2-310) the Red Fort direction board: road_sign's board with its own face
 	"lal_qila_road_sign",
+	# (P2-746, content pilot) the old city trim sheet's 3 m test bay
+	"trim_test_bay",
 ]
 
 
@@ -50,6 +52,8 @@ static func info(id: String) -> Dictionary:
 		"bay_m": float(c.get("BAY_M", 0.0)), "code": has_build(s),
 		# (P2-264) the levels baked from its high-detail build, and a pierced panel's cut map
 		"bake": c.get("BAKE", {}), "cut": c.get("CUT", {}),
+		# (P2-746) the slots drawn from a trim sheet (TRIM_SHEET; TRIM is a paint colour in some kinds): {"sheet": <folder under res://assets/trims/>, "slots": [ids]}
+		"trim": c.get("TRIM_SHEET", {}),
 	}
 
 

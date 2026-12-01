@@ -134,15 +134,15 @@ describe('CC0 plants (pure)', () => {
 
 describe('the props test street', () => {
   const layout = readJ('game/data/props_street.json');
-  it('places one of each of the 30 kinds, in the plan order, on the walk', () => {
-    expect(layout.items.map((i) => i.id)).toEqual(IDS);
+  it('places one of each of the 30 kinds, in the plan order, on the walk (and the trim sheet test bay, P2-746)', () => {
+    expect(layout.items.map((i) => i.id)).toEqual([...IDS, 'trim_test_bay']);
     const xs = layout.items.map((i) => i.at[0]);
     for (let k = 1; k < xs.length; k++) expect(xs[k] - xs[k - 1], layout.items[k].id).toBeGreaterThanOrEqual(5);
     for (const it of layout.items) expect(it.at[1] > layout.walk.z[0] && it.at[1] < layout.walk.z[1]).toBe(true);
   });
   it('the jobs frame every prop: six views, the close view 1 to 3 m from it', () => {
     const jobs = buildJobs(layout);
-    expect(jobs.jobs.length).toBe(30);
+    expect(jobs.jobs.length).toBe(31);
     for (const j of jobs.jobs) {
       // a lamp or a signal (an item with a `head`) has its head's close view too
       const lamp = typeof layout.items.find((x) => x.id === j.id)?.head === 'number';

@@ -1,0 +1,204 @@
+{
+ "_doc": "The old city trim sheet (P2-746, tools/assets/trim_bake.mjs). Rows top to bottom; v is the Godot UV (0 at the top of the sheet), u runs 0 to 1 over sheet_m metres and tiles. density_px_per_m is [along, across] the strip. h_m is the real height of the moulding across the strip. Maps: albedo.png (sRGB), normal.png (tangent space, OpenGL, +Y up the sheet), orm.png (R occlusion, G roughness, B curvature, 0.5 flat).",
+ "sheet": {
+  "px": 2048,
+  "sheet_m": 4,
+  "px_per_m": 512,
+  "pad_px": 24,
+  "source": "baked in headless Blender (Cycles CPU, seed 0, 64 samples) from tools/assets/trim_bake_blender.py; albedo from game/assets/surfaces (CC0)",
+  "licence": "own code (project); albedo from CC0-1.0 surface sets",
+  "high_tris": 829001
+ },
+ "rows": [
+  {
+   "id": "cornice",
+   "name": "cornice with brackets",
+   "set": "lime_wash",
+   "h_m": 0.56,
+   "v": [
+    0.011719,
+    0.151855
+   ],
+   "px": [
+    24,
+    311
+   ],
+   "density_px_per_m": [
+    512,
+    512.5
+   ],
+   "use": "the drip cornice over a shop front or a floor band, brackets every 0.5 m"
+  },
+  {
+   "id": "string_course",
+   "name": "string course",
+   "set": "lime_wash",
+   "h_m": 0.18,
+   "v": [
+    0.163574,
+    0.208496
+   ],
+   "px": [
+    335,
+    427
+   ],
+   "density_px_per_m": [
+    512,
+    511.11
+   ],
+   "use": "the band between floors"
+  },
+  {
+   "id": "sill",
+   "name": "sill",
+   "set": "sandstone_red_ashlar",
+   "h_m": 0.14,
+   "v": [
+    0.220215,
+    0.255371
+   ],
+   "px": [
+    451,
+    523
+   ],
+   "density_px_per_m": [
+    512,
+    514.29
+   ],
+   "use": "a window sill, stone in 1 m lengths"
+  },
+  {
+   "id": "lintel",
+   "name": "lintel",
+   "set": "sandstone_red_ashlar",
+   "h_m": 0.24,
+   "v": [
+    0.26709,
+    0.327148
+   ],
+   "px": [
+    547,
+    670
+   ],
+   "density_px_per_m": [
+    512,
+    512.5
+   ],
+   "use": "a door or window head, stone in 0.8 m lengths"
+  },
+  {
+   "id": "plinth",
+   "name": "plinth",
+   "set": "sandstone_red_ashlar",
+   "h_m": 0.6,
+   "v": [
+    0.338867,
+    0.48877
+   ],
+   "px": [
+    694,
+    1001
+   ],
+   "density_px_per_m": [
+    512,
+    511.67
+   ],
+   "use": "the kursi under a front, two courses of 1 m blocks"
+  },
+  {
+   "id": "door_frame",
+   "name": "door frame",
+   "set": "wood_plank_painted",
+   "h_m": 0.2,
+   "v": [
+    0.500488,
+    0.550293
+   ],
+   "px": [
+    1025,
+    1127
+   ],
+   "density_px_per_m": [
+    512,
+    510
+   ],
+   "use": "a chaukhat jamb or head (turned upright for a jamb)"
+  },
+  {
+   "id": "window_frame",
+   "name": "window frame",
+   "set": "wood_plank_painted",
+   "h_m": 0.12,
+   "v": [
+    0.562012,
+    0.591797
+   ],
+   "px": [
+    1151,
+    1212
+   ],
+   "density_px_per_m": [
+    512,
+    508.33
+   ],
+   "use": "a window frame member"
+  },
+  {
+   "id": "shutter_box",
+   "name": "shutter box",
+   "set": "shutter_ribbed_steel",
+   "h_m": 0.42,
+   "v": [
+    0.603516,
+    0.708496
+   ],
+   "px": [
+    1236,
+    1451
+   ],
+   "density_px_per_m": [
+    512,
+    511.9
+   ],
+   "use": "the rolling shutter housing over a shop opening"
+  },
+  {
+   "id": "parapet_coping",
+   "name": "parapet coping",
+   "set": "cement_patch_render",
+   "h_m": 0.22,
+   "v": [
+    0.720215,
+    0.775391
+   ],
+   "px": [
+    1475,
+    1588
+   ],
+   "density_px_per_m": [
+    512,
+    513.64
+   ],
+   "use": "the cement cap on a roof parapet"
+  },
+  {
+   "id": "drain_pipe",
+   "name": "drain pipe",
+   "set": "cement_patch_render",
+   "h_m": 0.14,
+   "v": [
+    0.787109,
+    0.822266
+   ],
+   "px": [
+    1612,
+    1684
+   ],
+   "density_px_per_m": [
+    512,
+    514.29
+   ],
+   "use": "a 110 mm rain water pipe with sockets every 2 m and clamps (turned upright)"
+  }
+ ]
+}

@@ -74,3 +74,30 @@ vec4 cut_march(vec3 l, vec3 nl, vec3 d, float lod) {
 	return vec4(0.0, 0.0, 0.0, -1.0);
 }
 #endif
+
+// (P2-746, content pilot) LIB_TRIM: a moulding drawn from the old city trim sheet (tools/assets/trim_bake.mjs,
+// game/assets/trims/old_city): its albedo (sRGB), its tangent space normal (OpenGL, +Y up the sheet) and its packed
+// occlusion, roughness and curvature, all read by UV (the piece maps each face onto its row, rows.json). No tangents
+// in the mesh: the frame comes from the screen derivatives of the world position and the UV (a cotangent frame).
+#ifdef LIB_TRIM
+uniform sampler2D trim_a : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D trim_n : filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D trim_m : filter_linear_mipmap_anisotropic, repeat_enable;
+// how far the sheet's colour and roughness replace the library surface's own (its wear passes stay as a shade)
+uniform float trim_mix = 0.9;
+
+// The world normal of a tangent space normal `t` (-1..1, OpenGL green) on a face of world normal `n` at `pw`, `uv`.
+vec3 trim_frame(vec3 n, vec3 pw, vec2 uv, vec3 t) {
+	vec3 dp1 = dFdx(pw);
+	vec3 dp2 = dFdy(pw);
+	vec2 du1 = dFdx(uv);
+	vec2 du2 = dFdy(uv);
+	vec3 dp2p = cross(dp2, n);
+	vec3 dp1p = cross(n, dp1);
+	vec3 tu = dp2p * du1.x + dp1p * du2.x;
+	vec3 tv = dp2p * du1.y + dp1p * du2.y;
+	float im = inversesqrt(max(max(dot(tu, tu), dot(tv, tv)), 1e-20));
+	// v runs down the image, the map's green up it
+	return normalize(tu * im * t.x - tv * im * t.y + n * t.z);
+}
+#endif
