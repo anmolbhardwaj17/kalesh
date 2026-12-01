@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:38.283Z",
+  "updated": "2026-12-01T20:15:38.511Z",
   "phases": [
     {
       "id": "P0",
@@ -13194,7 +13194,7 @@
     },
     {
       "id": "P2-268",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Boot margin: boot 5.5 to 5.7 s against the 5.6 s ceiling",
       "desc": "After P2-076 boot measured 5715, 5544 and 5612 ms. About 3 s is the spawn ring waiting on low-priority worker threads shared with landmark and image loads. Run the first ring's tile jobs at high priority during boot, or hold low-priority landmark and image builds until the first ring is in. Gotcha to keep: tools/reality/catalog.mjs reads kit designs from the match arms of kit_modules.gd sink (or build); if the match moves, the kit_* kinds drop out.",
       "accept": [
