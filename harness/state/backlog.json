@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:29.035Z",
+  "updated": "2026-12-01T20:15:29.259Z",
   "phases": [
     {
       "id": "P0",
@@ -6405,7 +6405,7 @@
     },
     {
       "id": "P2-086",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Institutions in every area: schools, colleges, hospitals, places of worship, police stations, government offices",
       "desc": "Owner 2026-11-15: do not forget schools (Modern School on Barakhamba Road, famous) and the other institutions every area has. The P2-078 CP study missed Modern School. (1) Inventory per pilot area from OSM (amenity school, college, university, hospital, clinic, place_of_worship, police, fire_station, townhall, embassy, government offices) checked against satellite and dated photos; mark the famous ones as notable (Modern School Barakhamba Road, Maulana Azad Medical College and LNJP Hospital near ITO and Delhi Gate, Sis Ganj and Jama Masjid already landmarks, police stations and fire stations, embassies on the Lutyens edge), add them to each area's layout file. (2) An institution kit per type in stylised B with real materials: school campus (main block, compound wall with a painted name board and crest, main gate with guard booth, playground, school buses and vans parked outside at the right times, zebra and school zone signs), hospital (casualty entrance, ambulances, chemist row outside), temple, gurdwara, mosque, church, police station (barricades, impounded vehicles), government office (gate, guard, flag). (3) Notable ones built to their real layout from photos; names by the parody names rule (harness/design/areas/parody_names.md) unless decided otherwise. (4) Standing rule: every new area's layout study and area pass includes its institutions.",
       "accept": [
