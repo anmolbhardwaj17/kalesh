@@ -1,0 +1,175 @@
+{
+ "_doc": "P2-704: eight measured Delhi skin tones, the tone dial ramp from light (0) to deep (1): each the median sRGB of a cheek patch (at, radius r px) in a dated photo of people in Delhi on Wikimedia Commons (downscaled copies here, sheet: node tools/characters/skin_tones.mjs). All are the 2019 Delhi street photos as shot (natural colour, no white balance by hand); round 2 replaced t1's Chhath Puja photo (p21, too red after its white balance) with p31, a schoolboy at Humayun's Tomb in hazy neutral daylight. The swatch is the lit cheek as the camera saw it, so the day shot cheek is compared with it (P2-704 criterion 1). Respect rule: the full real range, no lightening, no tone tied to a role or a class.",
+ "tones": [
+  {
+   "id": "t0",
+   "hex": "#c88f74",
+   "luma": 0.3319,
+   "photo": "p03.jpg",
+   "at": [
+    571,
+    683
+   ],
+   "r": 10,
+   "sex": "f"
+  },
+  {
+   "id": "t1",
+   "hex": "#b28071",
+   "luma": 0.261,
+   "photo": "p31.jpg",
+   "at": [
+    1060,
+    570
+   ],
+   "r": 12,
+   "sex": "m"
+  },
+  {
+   "id": "t2",
+   "hex": "#9c684f",
+   "luma": 0.1753,
+   "photo": "p02.jpg",
+   "at": [
+    1466,
+    218
+   ],
+   "r": 9,
+   "sex": "m"
+  },
+  {
+   "id": "t3",
+   "hex": "#7f462e",
+   "luma": 0.0909,
+   "photo": "p08.jpg",
+   "at": [
+    1044,
+    1087
+   ],
+   "r": 14,
+   "sex": "m"
+  },
+  {
+   "id": "t4",
+   "hex": "#70422f",
+   "luma": 0.0755,
+   "photo": "p07.jpg",
+   "at": [
+    742,
+    413
+   ],
+   "r": 9,
+   "sex": "m"
+  },
+  {
+   "id": "t5",
+   "hex": "#62463f",
+   "luma": 0.0734,
+   "photo": "p02.jpg",
+   "at": [
+    1782,
+    161
+   ],
+   "r": 8,
+   "sex": "m"
+  },
+  {
+   "id": "t6",
+   "hex": "#613929",
+   "luma": 0.0563,
+   "photo": "p06.jpg",
+   "at": [
+    393,
+    336
+   ],
+   "r": 8,
+   "sex": "m"
+  },
+  {
+   "id": "t7",
+   "hex": "#513222",
+   "luma": 0.0415,
+   "photo": "p07.jpg",
+   "at": [
+    582,
+    798
+   ],
+   "r": 12,
+   "sex": "m"
+  }
+ ],
+ "photos": {
+  "p03.jpg": {
+   "title": "20191205 Dw\u00f3ch m\u0119\u017cczyzn na bazarze w Starym Delhi 0533 6706.jpg",
+   "date": "2019-12-05",
+   "url": "https://commons.wikimedia.org/wiki/File:20191205_Dw%C3%B3ch_m%C4%99%C5%BCczyzn_na_bazarze_w_Starym_Delhi_0533_6706.jpg",
+   "author": "Jakub Ha\u0142un",
+   "lic": "CC BY-SA 4.0",
+   "size": [
+    1920,
+    2887
+   ],
+   "wb": null
+  },
+  "p02.jpg": {
+   "title": "20191203 Stragany z wod\u0105 na ulicy w Delhi 0652 6450 DxO.jpg",
+   "date": "2019-12-03",
+   "url": "https://commons.wikimedia.org/wiki/File:20191203_Stragany_z_wod%C4%85_na_ulicy_w_Delhi_0652_6450_DxO.jpg",
+   "author": "Jakub Ha\u0142un",
+   "lic": "CC BY-SA 4.0",
+   "size": [
+    1920,
+    1313
+   ],
+   "wb": null
+  },
+  "p08.jpg": {
+   "title": "20191205 Sprzedawca betelu w Delhi 0507 6690.jpg",
+   "date": "2019-12-05",
+   "url": "https://commons.wikimedia.org/wiki/File:20191205_Sprzedawca_betelu_w_Delhi_0507_6690.jpg",
+   "author": "Jakub Ha\u0142un",
+   "lic": "CC BY-SA 4.0",
+   "size": [
+    1920,
+    2888
+   ],
+   "wb": null
+  },
+  "p07.jpg": {
+   "title": "20191205 M\u0119\u017cczy\u017ani na ulicy Starego Delhi 0626 6738.jpg",
+   "date": "2019-12-05",
+   "url": "https://commons.wikimedia.org/wiki/File:20191205_M%C4%99%C5%BCczy%C5%BAni_na_ulicy_Starego_Delhi_0626_6738.jpg",
+   "author": "Jakub Ha\u0142un",
+   "lic": "CC BY-SA 4.0",
+   "size": [
+    1920,
+    2887
+   ],
+   "wb": null
+  },
+  "p06.jpg": {
+   "title": "20191205 M\u0119\u017cczyzna na w\u00f3zku w Delhi 0652 6750.jpg",
+   "date": "2019-12-05",
+   "url": "https://commons.wikimedia.org/wiki/File:20191205_M%C4%99%C5%BCczyzna_na_w%C3%B3zku_w_Delhi_0652_6750.jpg",
+   "author": "Jakub Ha\u0142un",
+   "lic": "CC BY-SA 4.0",
+   "size": [
+    1920,
+    1276
+   ],
+   "wb": null
+  },
+  "p31.jpg": {
+   "title": "20191205 Grupa uczni\u00f3w przed Grobowcem Humajuna w Delhi 1100 6798.jpg",
+   "date": "2019-12-05",
+   "url": "https://commons.wikimedia.org/wiki/File:20191205_Grupa_uczni%C3%B3w_przed_Grobowcem_Humajuna_w_Delhi_1100_6798.jpg",
+   "author": "Jakub Ha\u0142un",
+   "lic": "CC BY-SA 4.0",
+   "size": [
+    1920,
+    2888
+   ],
+   "wb": null
+  }
+ }
+}

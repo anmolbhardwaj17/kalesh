@@ -21,6 +21,8 @@
 shader_type spatial;
 render_mode cull_back;
 
+#include "res://characters/skin.gdshaderinc"
+
 const float BLEND_S = 0.35;
 const int MAX_CLIPS = 48;
 
@@ -53,6 +55,11 @@ uniform vec4 rest_axes = vec4(1.441, -0.066, 0.089, -0.02);
 uniform float cloth_gain = 0.8;
 // Night: a little of the lamp light the street gets is missing on thin bodies; the rim keeps the silhouette readable.
 uniform float rim_gain = 0.25;
+// P2-704: the skin layers' body numbers: the shoulder joint's rest height (m) and the body's rest height (m)
+uniform vec2 skin_arm = vec2(1.43, 1.75);
+// P2-704: the outfit's sleeve hem (crowd_skin.gd sleeve_hem): xy the arm's axis in (|x|, y) of the rest pose, z how far
+// along it the sleeve reaches (all zero: none)
+uniform vec3 skin_sleeve = vec3(0.0);
 
 varying float region;
 varying vec4 rest;
@@ -252,11 +259,51 @@ vec4 look(int k) {
 	return texelFetch(look_tex, ivec2(k, int(look_row + 0.5)), 0);
 }
 
+// P2-704: the person's skin (skin.gdshaderinc) with this body's masks. Tan: the face and neck, the hands and the arm
+// under the sleeve: on a dressed MakeHuman body 2.2 cm down the arm past its outfit's own sleeve hem (skin_sleeve,
+// crowd_skin.gd sleeve_hem: across the arm's axis), so an even pale band shows under the hem and the line under it;
+// on a mannequin a little above the elbow (the arm share rest.w). A soft 6 mm edge. Blush: the cheeks, the lips and
+// the ears; sheen: the forehead and the nose (the T zone), by the head's rest place (eyes about 0.92 of the rest height).
+vec3 skin_of(vec3 base, vec4 lay, vec2 uv, float dist, out float rough, out vec2 bend) {
+	vec3 p = rest.xyz;
+	float h = skin_arm.y;
+	float tan_k = 0.0;
+	float blush_k = 0.0;
+	float sheen_k = 0.0;
+	if (is_region(0.0)) {
+		tan_k = 1.0;
+		float eye = h * 0.92;
+		float ax = abs(p.x);
+		float front = smoothstep(0.02, 0.06, p.z);
+		vec2 ck = vec2((ax - 0.04) / 0.02, (p.y - (eye - 0.035)) / 0.024);
+		float cheek = exp(-dot(ck, ck)) * front;
+		vec2 lp = vec2(ax / 0.024, (p.y - (eye - 0.078)) / 0.01);
+		float lips = exp(-dot(lp, lp) * 1.5) * front;
+		float ears = smoothstep(0.062, 0.072, ax) * (1.0 - smoothstep(0.03, 0.045, abs(p.y - (eye - 0.02)))) * (1.0 - smoothstep(0.0, 0.03, -p.z - 0.02));
+		blush_k = max(max(cheek, lips * 0.8), ears * 0.7);
+		float brow = (1.0 - smoothstep(0.03, 0.06, ax)) * smoothstep(eye + 0.005, eye + 0.03, p.y) * (1.0 - smoothstep(eye + 0.06, eye + 0.09, p.y));
+		float nose = (1.0 - smoothstep(0.008, 0.02, ax)) * smoothstep(eye - 0.06, eye - 0.03, p.y) * (1.0 - smoothstep(eye - 0.005, eye + 0.01, p.y));
+		sheen_k = max(brow, nose) * front;
+	} else if (is_region(4.0)) {
+		tan_k = 1.0;
+	} else if (is_region(3.0)) {
+		if (rest.w > 9.5 && skin_sleeve.y < -0.1) {
+			float along = dot(vec2(abs(p.x), p.y), skin_sleeve.xy);
+			tan_k = smoothstep(skin_sleeve.z + 0.022, skin_sleeve.z + 0.028, along);
+		} else {
+			float share = rest.w < 9.5 ? rest.w : (skin_arm.x - p.y) / (0.24 * h);
+			tan_k = smoothstep(0.46, 0.46 + 0.015 / (0.24 * h) * 2.0, share);
+		}
+	}
+	return skin_albedo(base, uv, p, lay.g, lay.b, tan_k, lay.a, blush_k, sheen_k, dist, rough, bend);
+}
+
 void fragment() {
 	vec3 p = rest.xyz;
 	float ax = abs(p.x);
 	vec3 c;
 	float rough = 0.88;
+	bool skin_px = false;
 	if (paint_albedo > 0.5) {
 		c = texture(albedo_tex, UV).rgb;
 	} else {
@@ -272,6 +319,8 @@ void fragment() {
 		vec4 l_scarf = look(6);
 		vec4 l_accent = look(7);
 		vec4 l_misc = look(8);
+		// P2-704: the plain tone here; the skin layers (skin.gdshaderinc) go on below, only on the skin's own pixels
+		float skin_rough = 0.6;
 		vec3 skin = l_skin.rgb;
 		vec3 hair = l_hair.rgb;
 		l_top.rgb *= cloth_gain;
@@ -316,14 +365,14 @@ void fragment() {
 		if (dressed && !(slot < 0.5 && is_region(0.0))) {
 			if (slot < 0.5) {
 				c = skin;
-				rough = 0.62;
+				rough = skin_rough; skin_px = true;
 			} else if (slot < 1.5 || (slot > 3.5 && slot < 4.5)) {
 				c = top * (1.0 - fold_k);
 			} else if (slot < 2.5) {
 				c = bottom * (1.0 - fold_k * 0.7);
 			} else if (slot < 3.5) {
 				c = l_shoes.rgb;
-				rough = 0.8;
+				rough = 0.8; skin_px = false;
 			} else {
 				c = l_accent.rgb;
 			}
@@ -335,32 +384,33 @@ void fragment() {
 				c = top * (1.0 - fold_k * (0.6 + 1.2 * t));
 				if (t > 0.94) c *= 0.86;
 				if (code == 6.0) c = top * 0.5;
-				rough = 0.9;
+				rough = 0.9; skin_px = false;
 			} else if (code == 2.0 || code == 3.0) {
 				c = hair * (0.85 + 0.3 * step(0.5, fract(p.y * 55.0 + p.x * 30.0)));
-				rough = 0.7;
+				rough = 0.7; skin_px = false;
 			} else if (code == 4.0) {
 				c = skin * mix(1.0, 0.62, smoothstep(0.85, 1.0, t)) * (1.0 - 0.12 * smoothstep(0.6, 0.0, t));
-				rough = 0.6;
+				rough = 0.6; skin_px = false;
 			} else {
 				c = skin * mix(0.94, 0.78, t);
-				rough = 0.62;
+				rough = skin_rough; skin_px = true;
 			}
 		} else if (is_region(0.0)) {
 			// head and neck: hair above a hairline that drops from the brow to the nape
 			float line = mix(l_top2.a, l_top.a, smoothstep(-0.03, 0.07, p.z));
 			c = skin;
-			rough = 0.62;
+			rough = skin_rough; skin_px = true;
 			if (p.y > line) {
 				c = hair;
-				rough = 0.7;
+				rough = 0.7; skin_px = false;
 			}
 			// long hair: down the neck at the back
 			if (look(9).g < 0.5 && l_accent.a > 0.5 && p.z < -0.02 && p.y > l_accent.a) {
 				c = hair;
-				rough = 0.7;
+				rough = 0.7; skin_px = false;
 			}
-			if (p.z > 0.06) {
+			// P2-704: a MakeHuman head (skin_uv) has its own face: no painted eyes, brows or lips over it
+			if (p.z > 0.06 && skin_uv < 0.5) {
 				// the painted face stands in until the requested tex_crowd_face_atlas arrives (assets.mjs)
 				// a face (P2-650): soft sockets, eyes with their whites and a dark iris under the lid line, arched brows,
 				// lips a shade deeper than the skin; real sizes (an eye 2.5 cm wide), nothing cartoon sized
@@ -373,7 +423,7 @@ void fragment() {
 					c = vec3(0.52, 0.47, 0.42);
 					if (length(vec2(ex + 0.0008, ey + 0.0005)) < 0.0052) c = vec3(0.05, 0.03, 0.02);
 					if (ey > lid - 0.0016) c = vec3(0.035, 0.025, 0.02);
-					rough = 0.25;
+					rough = 0.25; skin_px = false;
 				} else if (abs(ey - lid) < 0.0012 && abs(ex) < 0.0135) {
 					c = vec3(0.04, 0.03, 0.025);
 				}
@@ -385,21 +435,21 @@ void fragment() {
 				if (abs(lip) < 1.0 && ax < 0.023 * (1.0 - 0.45 * lip * lip)) {
 					c = skin * vec3(0.74, 0.55, 0.53);
 					if (abs(p.y - my) < 0.0011) c = skin * 0.42;
-					rough = 0.45;
+					rough = 0.45; skin_px = false;
 				}
 				if (l_misc.r > 0.5 && p.y > eye_y - 0.069 && p.y < eye_y - 0.058 && ax < 0.03 - (p.y - eye_y + 0.069) * 0.4) c = hair;
 			}
 			// a short beard: the jaw and chin under the mouth line
-			if (l_misc.r > 1.5 && p.z > 0.0 && p.y < eye_y - 0.062 && p.y > eye_y - 0.135 && !(ax < 0.022 && p.y > eye_y - 0.085)) {
+			if (skin_uv < 0.5 && l_misc.r > 1.5 && p.z > 0.0 && p.y < eye_y - 0.062 && p.y > eye_y - 0.135 && !(ax < 0.022 && p.y > eye_y - 0.085)) {
 				c = mix(skin, hair, 0.6);
-				rough = 0.75;
+				rough = 0.75; skin_px = false;
 			}
 		} else if (is_region(3.0) || is_region(4.0)) {
 			c = skin;
-			rough = 0.62;
+			rough = skin_rough; skin_px = true;
 			if (is_region(3.0) && rest.w < sleeve) {
 				c = top;
-				rough = 0.88;
+				rough = 0.88; skin_px = false;
 				if (rest.w > sleeve - 0.05 && sleeve < 0.9) c = top * 0.82;
 			}
 		} else if (is_region(6.0) && p.y > 0.115) {
@@ -410,9 +460,9 @@ void fragment() {
 			if (l_shoes.a > 0.5) {
 				// sandals or slippers: the foot shows, a sole and one or two straps
 				c = skin;
-				rough = 0.62;
+				rough = skin_rough; skin_px = true;
 				bool strap = (p.y < 0.085 && abs(p.z - 0.06) < 0.025) || p.y < 0.035;
-				if (strap) { c = l_shoes.rgb; rough = 0.8; }
+				if (strap) { c = l_shoes.rgb; rough = 0.8; skin_px = false; }
 			}
 		} else {
 			// torso, hips and legs (the hips' sides follow the thigh bones): the top above its hem, the bottom below
@@ -432,7 +482,7 @@ void fragment() {
 			if (trunk && l_misc.a > 1.5 && p.y > 1.425 && p.z > 0.03 && ax < 0.06 - (1.49 - p.y) * 0.75) {
 				// a round or V neck shows the skin under the throat
 				c = skin;
-				rough = 0.62;
+				rough = skin_rough; skin_px = true;
 			}
 		}
 		// long hair down the upper back
@@ -440,7 +490,7 @@ void fragment() {
 		float hair_do = look(9).g;
 		if (!dressed && hair_do < 0.5 && l_accent.a > 0.5 && is_region(1.0) && p.z < -0.03 && p.y > l_accent.a + ax * ax * 9.0 && ax < 0.085 - (1.5 - p.y) * 0.08) {
 			c = hair;
-			rough = 0.7;
+			rough = 0.7; skin_px = false;
 		}
 		// a scarf: 1 a checked gamchha over the left shoulder, 2 a dupatta over both shoulders falling down the
 		// front, 3 a stole round the neck
@@ -451,7 +501,7 @@ void fragment() {
 		} else if (sk > 0.5 && sk < 1.5 && upper && p.x > 0.07 && p.x < 0.19 && p.y > 1.1) {
 			float kk = mod(floor(p.y * 26.0) + floor((p.x + p.z) * 26.0), 2.0);
 			c = kk < 1.0 ? l_scarf.rgb : l_accent.rgb;
-			rough = 0.9;
+			rough = 0.9; skin_px = false;
 		} else if (sk > 1.5 && sk < 2.5 && upper) {
 			// a dupatta worn round the neck: across the back of the shoulders, its two ends straight down the front
 			bool ends = p.z > 0.0 && ax > 0.045 && ax < 0.105 && p.y > 1.0;
@@ -460,15 +510,24 @@ void fragment() {
 			if (ends || back || top_of) {
 				c = l_scarf.rgb * (0.9 + 0.1 * step(0.5, fract(p.y * 36.0 + ax * 20.0)));
 				if (ends && p.y < 1.03) c *= 0.8;
-				rough = 0.9;
+				rough = 0.9; skin_px = false;
 			}
 		} else if (sk > 2.5 && (is_region(0.0) || is_region(1.0)) && p.y > 1.4 && p.y < 1.5) {
 			c = l_scarf.rgb;
-			rough = 0.9;
+			rough = 0.9; skin_px = false;
 		}
+	}
+	if (skin_px && paint_albedo < 0.5) {
+		// P2-704: the skin layers (texel 10: tone, age, tan, blush) as a scale of the plain tone the branches above used
+		vec3 base = look(0).rgb;
+		vec2 bend;
+		vec3 lay = skin_of(base, look(10), UV, length(VERTEX), rough, bend);
+		c *= lay / max(base, vec3(1e-4));
+		NORMAL = skin_normal(NORMAL, VERTEX, UV, bend);
 	}
 	ALBEDO = c;
 	ROUGHNESS = rough;
+	// skin's F0 is about 0.028 (0.35): its sheen at 1.5 m comes from the roughness variation (skin.gdshaderinc)
 	SPECULAR = 0.35;
 	RIM = rim_gain;
 	RIM_TINT = 0.5;

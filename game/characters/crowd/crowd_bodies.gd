@@ -11,7 +11,8 @@ extends Node3D
 
 const Looks := preload("res://characters/crowd/crowd_looks.gd")
 const Life := preload("res://ai/people_life.gd")
-const BootPreload := preload("res://core/boot_preload.gd")
+const Files := preload("res://characters/crowd/crowd_files.gd")
+const CrowdSkin := preload("res://characters/crowd/crowd_skin.gd")
 const SHADER := preload("res://characters/crowd/crowd_body.gdshader")
 const DATA := "res://data/people/bodies.json"
 ## Metres of hysteresis at a detail level's line, and how many people are checked for their level each tick.
@@ -72,78 +73,21 @@ var _cone_dir := Vector3.FORWARD
 var _cone_cos := -2.0
 
 
-## (P2-517) Starts loading every built body on the engine's loader threads (at the world's start), so the first zone
-## that wakes takes them ready: loading them on the wake's tick took about 60 ms in one frame as a car came into PD-01.
-## (P2-698) Not headless: the loader's threads would make the bodies' meshes off the main thread (BootPreload
-## threads_make_resources); there `_built` loads a body when its zone wakes.
+## (P2-517, P2-701, P2-702) The files of the built bodies: crowd_files.gd.
 static func prefetch() -> void:
-	if not BootPreload.threads_make_resources():
-		return
-	var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(DATA)) if FileAccess.file_exists(DATA) else null
-	if not (data is Dictionary):
-		return
-	for b: Dictionary in data.get("bodies", []):
-		if not on_street(b):
-			continue
-		for path in _files_of(data, b):
-			if ResourceLoader.exists(path) and ResourceLoader.load_threaded_get_status(path) == ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
-				ResourceLoader.load_threaded_request(path)
+	Files.prefetch()
 
 
-## (P2-701) A row of bodies.json the street may draw: its `weight` (default 1) is over 0. A body with weight 0 (a
-## MakeHuman body still being brought in) is built and shown only by the sheet and the lineup.
 static func on_street(row: Dictionary) -> bool:
-	return float(row.get("weight", 1.0)) > 0.0
+	return Files.on_street(row)
 
 
-## Takes the prefetched bodies nobody used (no zone woke): a threaded load left open at exit leaks its resource.
 static func drop_prefetch() -> void:
-	var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(DATA)) if FileAccess.file_exists(DATA) else null
-	if not (data is Dictionary):
-		return
-	for b: Dictionary in data.get("bodies", []):
-		for path in _files_of(data, b):
-			if ResourceLoader.load_threaded_get_status(path) != ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
-				ResourceLoader.load_threaded_get(path)
+	Files.drop_prefetch()
 
 
-## (P2-702) A built row whose clips live in its body's clip file (rig/crowd/<body>_clips.res, shared by that body's
-## outfit rows): the row's data with the clip file's bone image, clip table and binds. A row built with its clips
-## inline (the stand-in mannequins) comes back as it is.
 static func with_clips(built: Dictionary) -> Dictionary:
-	var file := str(built.get("clips_file", ""))
-	if file == "" or built.has("bones"):
-		return built
-	if not ResourceLoader.exists(file):
-		return built
-	var c: Dictionary = _built(file).get_meta("crowd_clips", {})
-	if c.is_empty():
-		return built
-	var out := built.duplicate()
-	out["bones"] = c.bones
-	out["clips"] = c.clips
-	out["binds"] = c.binds
-	out["bone_texels"] = int(c.get("bone_texels", 3))
-	return out
-
-
-## The files a row loads: its own and (P2-702) its body's clip file when built.
-static func _files_of(data: Dictionary, b: Dictionary) -> Array[String]:
-	var out_dir := str(data.get("out", "res://characters/rig/crowd/"))
-	var files: Array[String] = [out_dir + str(b.id) + ".res"]
-	var clips := out_dir + str(b.get("body", b.id)) + "_clips.res"
-	if ResourceLoader.exists(clips):
-		files.append(clips)
-	return files
-
-
-## A built body: from the prefetch when it was asked for (waits for it if it is still loading), else loaded now.
-static func _built(path: String) -> Resource:
-	if ResourceLoader.load_threaded_get_status(path) != ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
-		var r := ResourceLoader.load_threaded_get(path)
-		if r != null:
-			return r
-	return load(path)
+	return Files.with_clips(built)
 
 
 ## Loads every built body. False (and `error`) when the data or a built file is missing: the caller draws nobody.
@@ -199,7 +143,7 @@ func add_next() -> bool:
 	if not ResourceLoader.exists(path):
 		error = "body %s is not built (%s): run node tools/characters/crowd_build.mjs" % [path.get_file().get_basename(), path]
 		return false
-	var built: Dictionary = with_clips(_built(path).get_meta("crowd", {}))
+	var built: Dictionary = with_clips(Files.built(path).get_meta("crowd", {}))
 	if built.is_empty() or not built.has("bones"):
 		error = "%s has no crowd data (or its clip file %s is missing)" % [path, str(built.get("clips_file", ""))]
 		return false
@@ -246,6 +190,8 @@ func _add_body(built: Dictionary, bounds: AABB) -> void:
 		mat.set_shader_parameter("tailor_b", Vector3(float(cloth[0]), float(cloth[1]), 0.0))
 		var ax: Array = built.get("axes", [1.441, -0.066, 0.089, -0.02])
 		mat.set_shader_parameter("rest_axes", Vector4(float(ax[0]), float(ax[1]), float(ax[2]), float(ax[3])))
+	# P2-704: the skin layers (crowd_skin.gd)
+	CrowdSkin.setup(mat, built, id, rh)
 	var albedo := str(built.get("albedo", ""))
 	if albedo != "" and ResourceLoader.exists(albedo):
 		mat.set_shader_parameter("albedo_tex", load(albedo))
@@ -280,7 +226,7 @@ func _add_body(built: Dictionary, bounds: AABB) -> void:
 		levels.append({"mm": mm, "node": node, "people": PackedInt32Array(), "to": float((built.lod_to as PackedFloat32Array)[l])})
 	bodies[id] = {"id": id, "sex": str(built.get("sex", "m")), "paint": str(built.get("paint", "look")), "stand_in": bool(built.get("stand_in", false)),
 		"rest_height": float(built.rest_height), "clips": clips, "clip_ids": clip_ids, "material": mat, "levels": levels,
-		"lod_tris": built.lod_tris}
+		"lod_tris": built.lod_tris, "skin_age": CrowdSkin.skin_age(id)}
 	body_ids.append(id)
 
 
@@ -331,7 +277,11 @@ func add(body: String, texels: PackedColorArray) -> int:
 	_gaze_img.set_pixel(id, 0, Color(0, 0, -1000.0, 0.3))
 	_gaze_dirty = true
 	for k in mini(texels.size(), Looks.ROW_W):
-		_look_img.set_pixel(k, id, texels[k])
+		var t := texels[k]
+		# P2-704: a skin age of -1 is the body's own (skin_age)
+		if k == 10 and t.g < 0.0:
+			t.g = float(bodies[body].get("skin_age", 0.0))
+		_look_img.set_pixel(k, id, t)
 	_look_dirty = true
 	count += 1
 	return id

@@ -3,7 +3,7 @@
 ## of crowd people into any scene for look checks; they never move the player. A child of the debug server, made on
 ## first use.
 ##   people info | view {reach} | check | sheet {at, n, cols, spacing, clips, sex, tags, looks, seed, heading, clear,
-##          body, phase, stools, plain} (P2-701: one body for all, a fixed clip phase 0..1, a stool under each sitter,
+##          body, phase, stools, plain, skin, turns} (P2-704: skin [[tone, age, tan, blush], ...] per person, turns [deg] per person; P2-701: one body for all, a fixed clip phase 0..1, a stool under each sitter,
 ##          that body in plain mid grey; P2-727: an empty clip id leaves its slot empty)
 ##          | survey {rect: [x0, z0, x1, z1], step} | lineup {at, bodies, spacing, count, dir, clear, solo, view} (P2-700, mh_lineup.gd)
 ##   audio  info | events {reset}
@@ -228,6 +228,10 @@ func _make_sheet(o: Dictionary) -> Dictionary:
 		for k in 16:
 			rnd.append(rng.randf())
 		var p := Looks.draw(data, Looks.weighted(list, rng.randf()), rnd)
+		# (P2-704) `skin` [[tone, age, tan, blush], ...]: person i's skin set by hand (age -1: the body's own)
+		var skins: Array = o.get("skin", [])
+		if not skins.is_empty() and skins[i % skins.size()] is Array:
+			p.texels = Looks.with_skin(data, p.texels, skins[i % skins.size()])
 		var id: int = bodies.add(body, p.texels)
 		var clip := str(clips[i % clips.size()])
 		var k: Dictionary = bodies.clip(body, clip)
@@ -237,13 +241,20 @@ func _make_sheet(o: Dictionary) -> Dictionary:
 		if bool(o.get("rest", false)):
 			p.height = float(bodies.bodies[body].rest_height)
 			p.build = 1.0
-		bodies.place(id, pos, heading, float(p.height), float(p.build), clip, lift)
+		# (P2-704) `turns` [deg, ...]: person i turned by that much from `heading` (a clip that turns the head)
+		var turns: Array = o.get("turns", [])
+		var hd := heading + (deg_to_rad(float(turns[i % turns.size()])) if not turns.is_empty() else 0.0)
+		bodies.place(id, pos, hd, float(p.height), float(p.build), clip, lift)
 		bodies.play(id, clip, 1.0, float(o.phase) if o.has("phase") else NAN)
 		if bool(o.get("stools", false)) and str(k.get("kind", "")) == "sit" and float(k.get("seat", 0.0)) > 0.0:
 			_stool(bodies, pos, float(k.seat) * float(p.height) / float(bodies.bodies[body].rest_height), heading)
 		out.append({"id": id, "body": body, "look": p.look, "key": p.key, "age": p.age, "clip": clip, "pos": [pos.x, pos.y, pos.z], "height": snappedf(float(p.height), 0.01),
 			"kind": str(k.get("kind", "")), "speed": float(k.get("speed", 0.0)), "slide": float(k.get("slide", 0.0)), "feet": k.get("feet", []),
 			"seat": float(k.get("seat", 0.0)), "ground": float(k.get("ground", 0.0))})
+	# (P2-704) `layers` 0 or 1: the skin layers off or on for every body of the sheet (the cost probe)
+	if o.has("layers"):
+		for b: String in bodies.body_ids:
+			(bodies.bodies[b].material as ShaderMaterial).set_shader_parameter("skin_layers", float(o.layers))
 	var cam := get_viewport().get_camera_3d()
 	bodies.relevel(cam.global_position if cam != null else at)
 	bodies.flush_looks()
