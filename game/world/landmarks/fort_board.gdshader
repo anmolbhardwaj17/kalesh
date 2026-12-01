@@ -1,7 +1,8 @@
 // A lettered shop board of the landmark kit (P2-428, the Chhatta Chowk's shops; the critic: "a green board with white
 // bars and no text"): a cell of a street kit's sign atlas (tools/kits/make_signs.mjs, game/world/kits/textures/
 // <kit>_signs.png) drawn on the board's quad by its UV, tinted by the vertex colour (white: as printed). At night the
-// board is lit by the tube light over it (fort_chhatta_chowk.gd draws the tube), so its print glows a little.
+// board is lit by the bay lantern over the street and the shop's own tube (fort_chhatta_chowk.gd lamps, P2-742), so
+// its print glows a little.
 shader_type spatial;
 render_mode blend_mix, depth_draw_opaque, cull_back, diffuse_burley, specular_schlick_ggx;
 
