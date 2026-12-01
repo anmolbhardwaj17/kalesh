@@ -138,6 +138,13 @@ export async function writeFaces(dir, root = path.resolve(path.dirname(fileURLTo
   const bark = path.join(dir, 'shrub_bark.png');
   await sharp(path.join(root, BARK)).resize(256, 256).png().toFile(bark);
   out.push(bark);
+  // (P2-747) the owner's own lettering on the tracer front's sign frame: decal_shutter_text_01 ("Shri Ram Hardware
+  // Store" with a phone line, his delivery of 14 Nov; the market kit's atlas does not carry it, so the board is not
+  // twice on the front), cropped to the lettering and painted on a green tin board, 4:1 as the frame's face
+  const board = path.join(dir, 'facade_sign_owner.png');
+  const letters = await sharp(path.join(root, 'public/assets/decals/decal_shutter_text_01.webp')).extract({ left: 10, top: 330, width: 1510, height: 400 }).resize(1180, 300, { fit: 'fill' }).png().toBuffer();
+  await sharp({ create: { width: 1280, height: 320, channels: 4, background: { r: 33, g: 78, b: 60, alpha: 1 } } }).composite([{ input: letters, left: 50, top: 10 }]).png().toFile(board);
+  out.push(board);
   return out;
 }
 
