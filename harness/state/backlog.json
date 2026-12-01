@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T23:22:34.204Z",
+  "updated": "2026-12-01T23:22:38.936Z",
   "phases": [
     {
       "id": "P0",
@@ -5418,7 +5418,7 @@
       ],
       "created": "2026-11-14T08:58:18.634Z",
       "type": "look",
-      "order": 300
+      "order": 230
     },
     {
       "id": "P2-059",
@@ -9532,7 +9532,7 @@
         "unblocked: Redefined as the golden street finish sign-off by RP-159 (owner 2026-12-02 freeze); the 25 Nov gate partial is history."
       ],
       "created": "2026-11-15T16:18:06.443Z",
-      "order": 350,
+      "order": 260,
       "type": "owner",
       "started": "2026-11-25T19:36:34.095Z",
       "partial": {
@@ -15362,7 +15362,7 @@
       "created": "2026-11-21T16:13:59.557Z",
       "model": "opus",
       "type": "look",
-      "order": 330
+      "order": 240
     },
     {
       "id": "P2-309",
@@ -16719,7 +16719,7 @@
       "model": "opus",
       "type": "vehicle",
       "lane": "cars",
-      "order": 220
+      "order": 150
     },
     {
       "id": "P2-346",
@@ -20066,7 +20066,7 @@
       "type": "vehicle",
       "lane": "cars",
       "look": true,
-      "order": 240
+      "order": 170
     },
     {
       "id": "P2-455",
@@ -20412,7 +20412,7 @@
       "notes": [],
       "created": "2026-11-26T14:15:40.993Z",
       "type": "look",
-      "order": 270
+      "order": 160
     },
     {
       "id": "P2-467",
@@ -20843,7 +20843,7 @@
       "notes": [],
       "created": "2026-11-26T19:22:07.568Z",
       "type": "prop",
-      "order": 320
+      "order": 220
     },
     {
       "id": "P2-480",
@@ -23148,7 +23148,7 @@
       "notes": [],
       "created": "2026-11-27T11:27:36.979Z",
       "type": "look",
-      "order": 290
+      "order": 180
     },
     {
       "id": "P2-563",
@@ -23219,7 +23219,7 @@
       "notes": [],
       "created": "2026-11-27T12:57:40.073Z",
       "type": "look",
-      "order": 310
+      "order": 80
     },
     {
       "id": "P2-566",
@@ -25243,7 +25243,7 @@
       "created": "2026-11-27T20:51:15.049Z",
       "type": "look",
       "lane": "cars",
-      "order": 260
+      "order": 190
     },
     {
       "id": "P2-640",
@@ -26217,7 +26217,8 @@
       "attempts": 0,
       "notes": [],
       "created": "2026-11-28T02:54:40.871Z",
-      "type": "look"
+      "type": "look",
+      "order": 100
     },
     {
       "id": "P2-676",
@@ -27265,7 +27266,7 @@
       "created": "2026-11-28T14:33:16.802Z",
       "model": "opus",
       "type": "look",
-      "order": 100,
+      "order": 10,
       "started": "2026-12-01T23:15:01.633Z"
     },
     {
@@ -27294,7 +27295,7 @@
       "created": "2026-11-28T14:33:16.802Z",
       "model": "opus",
       "type": "system",
-      "order": 200
+      "order": 130
     },
     {
       "id": "P2-711",
@@ -27353,7 +27354,7 @@
       "created": "2026-11-28T14:33:16.802Z",
       "model": "opus",
       "type": "look",
-      "order": 120
+      "order": 50
     },
     {
       "id": "P2-713",
@@ -27409,7 +27410,7 @@
       "created": "2026-11-28T14:33:16.803Z",
       "model": "opus",
       "type": "look",
-      "order": 140
+      "order": 70
     },
     {
       "id": "P2-715",
@@ -27436,7 +27437,7 @@
       "created": "2026-11-28T14:33:16.803Z",
       "model": "opus",
       "type": "look",
-      "order": 160
+      "order": 90
     },
     {
       "id": "P2-716",
@@ -28611,7 +28612,7 @@
       "created": "2026-12-01T12:25:45.262Z",
       "model": "opus",
       "type": "system",
-      "order": 210
+      "order": 120
     },
     {
       "id": "P2-755",
@@ -28667,7 +28668,7 @@
       "created": "2026-12-01T12:25:45.263Z",
       "model": "opus",
       "type": "area",
-      "order": 230
+      "order": 200
     },
     {
       "id": "P2-757",
@@ -28985,7 +28986,7 @@
       "notes": [],
       "created": "2026-12-01T20:11:00.013Z",
       "type": "prop",
-      "order": 250
+      "order": 140
     },
     {
       "id": "P2-768",
@@ -29009,7 +29010,7 @@
       "notes": [],
       "created": "2026-12-01T20:11:00.013Z",
       "type": "look",
-      "order": 180
+      "order": 110
     },
     {
       "id": "P2-769",
@@ -29033,7 +29034,7 @@
       "notes": [],
       "created": "2026-12-01T20:11:00.014Z",
       "type": "vehicle",
-      "order": 280
+      "order": 210
     },
     {
       "id": "P2-770",
@@ -29057,7 +29058,7 @@
       "notes": [],
       "created": "2026-12-01T20:11:00.014Z",
       "type": "system",
-      "order": 340
+      "order": 250
     },
     {
       "id": "P2-771",
@@ -29107,7 +29108,8 @@
       "notes": [],
       "created": "2026-12-01T23:19:57.930Z",
       "model": "opus",
-      "type": "area"
+      "type": "area",
+      "order": 20
     },
     {
       "id": "P2-773",
@@ -29131,7 +29133,8 @@
       "notes": [],
       "created": "2026-12-01T23:19:57.931Z",
       "model": "opus",
-      "type": "landmark"
+      "type": "landmark",
+      "order": 40
     },
     {
       "id": "P2-774",
@@ -29153,7 +29156,8 @@
       "notes": [],
       "created": "2026-12-01T23:19:57.931Z",
       "model": "opus",
-      "type": "area"
+      "type": "area",
+      "order": 60
     },
     {
       "id": "P2-775",
@@ -29175,7 +29179,8 @@
       "notes": [],
       "created": "2026-12-01T23:19:57.931Z",
       "model": "opus",
-      "type": "vehicle"
+      "type": "vehicle",
+      "order": 30
     }
   ]
 }
