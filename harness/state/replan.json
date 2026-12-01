@@ -1871,6 +1871,54 @@
         "by": "orchestrator",
         "note": "Leads are MakeHuman only (owner 2026-12-01). P2-733 stops at getting main green; no further Tripo lead tuning. P2-721 to P2-723 carry the lead_anim check onto the MakeHuman leads and retire the Tripo models."
       }
+    },
+    {
+      "id": "RP-152",
+      "msg": "mmx4lx2uu",
+      "text": "ok then lets have anither agent builder and verifer group working on map and look of the city part",
+      "at": "2026-12-01T11:21:57.868Z",
+      "status": "done",
+      "done": {
+        "at": "2026-12-01T11:21:57.868Z",
+        "by": "orchestrator",
+        "note": "Mode TWO LANES (owner 2026-12-01): MakeHuman lane in the main checkout and a city lane (map and look) in .worktrees/lane2, each one builder plus one verifier; city lane order P2-428, P2-458, P2-562, P2-479, then the P2-165 re-judge, P2-166 and the area passes"
+      }
+    },
+    {
+      "id": "RP-153",
+      "msg": "mmx4me2ci",
+      "text": "Okay, run this focused audit if you think it can help. And use Fable for it. Because I am also concerned about the same thing, that it's been so many days and we are not able to finish one street. I know each street might have different look and all, but there can be something we can do. I'm a li...",
+      "at": "2026-12-01T11:35:15.199Z",
+      "status": "done",
+      "done": {
+        "at": "2026-12-01T11:35:15.199Z",
+        "by": "orchestrator",
+        "note": "P2-740 content production audit on Fable (budget 62 to 63); report only"
+      }
+    },
+    {
+      "id": "RP-154",
+      "msg": "mmx4o725b",
+      "text": "ok sure",
+      "at": "2026-12-01T12:25:35.644Z",
+      "status": "done",
+      "done": {
+        "at": "2026-12-01T12:25:35.644Z",
+        "by": "orchestrator",
+        "note": "Content pilot approved (owner 2026-12-01 'ok sure' to running the one-block trial): 16 tasks from plan_content_pilot.json added for the city lane; P2-742 first, then the pilot; P2-458, P2-562, P2-479 after it"
+      }
+    },
+    {
+      "id": "RP-155",
+      "msg": "mmx4uw7ei",
+      "text": "but why has our system bacame so slow man, these used to be fast work, we are doing too much verification it seems",
+      "at": "2026-12-01T15:34:38.113Z",
+      "status": "done",
+      "done": {
+        "at": "2026-12-01T15:34:38.113Z",
+        "by": "orchestrator",
+        "note": "Mode LEAN CHECK added to project rules and decisions.md (commit 5f1c9905f)"
+      }
     }
   ]
 }

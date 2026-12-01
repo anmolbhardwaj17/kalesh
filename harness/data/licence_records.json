@@ -11,7 +11,9 @@
       "fetched": "2026-11-18",
       "saved": "harness/data/licences/polyhaven_license.txt",
       "sha256": "345c87ad43ab9f23d96bdd8cd3d70243e68b3f066ebe1a86163385d5ec9e04e3",
-      "sources": ["cc0_library"],
+      "sources": [
+        "cc0_library"
+      ],
       "note": "Every asset on Poly Haven (HDRIs, textures, 3D models) is CC0: any use, commercial too, no credit needed. The asset page (https://polyhaven.com/a/<id>) and the API record (https://api.polyhaven.com/info/<id>) name the authors."
     },
     {
@@ -35,8 +37,24 @@
       "fetched": "2026-11-20",
       "saved": "harness/data/licences/cc0_1_0_legalcode.txt",
       "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
-      "sources": ["cc0_library"],
+      "sources": [
+        "cc0_library"
+      ],
       "note": "P2-162: the placeholder sounds of the ambient bed (game/audio/placeholder/, 19 files from 16 recordings). Each file's own page was read for its licence on 2026-11-20; title, author, page, place of recording, the seconds cut and the changes are in game/data/audio/ambience.json `sounds`, the credit lines in game/data/credits.json (ids snd_*). CC0: any use, no credit needed; the credits are given anyway. The freesound files were taken as the site's public preview copy."
+    },
+    {
+      "id": "ambientcg_cc0",
+      "library": "ambientCG (ambientcg.com)",
+      "licence": "CC0-1.0",
+      "url": "https://docs.ambientcg.com/license/",
+      "legal": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "fetched": "2026-12-01",
+      "saved": "harness/data/licences/ambientcg_license.txt",
+      "sha256": "6b064f7b5cd6be0d0ab03af1a82aafd17146a0ed8952ccf929263479e9238d6b",
+      "sources": [
+        "cc0_library"
+      ],
+      "note": "P2-743: every ambientCG asset (materials, models and their preview renders) is CC0 1.0: copy, modify and use commercially, no credit needed (the page asks for an optional line: Created using <asset name> from ambientCG.com, licensed under the Creative Commons CC0 1.0 Universal License; tools/assets/surface_sets.mjs writes it as the credit). The asset page is https://ambientcg.com/a/<id>."
     }
   ]
 }

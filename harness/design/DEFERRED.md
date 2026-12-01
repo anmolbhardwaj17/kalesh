@@ -235,3 +235,7 @@ These come from the signed game design. They return after the first release or w
 | The drive t01 Purani Dilli to Kashmere Gate across the KG-S1 edge | Closed 2026-11-26 | KG-S1 was baked all along; t01 failed because its start stood inside the fort compound. P2-429 moved the start to the nearest PD-01 road and t01 shoots 80 frames | Orchestrator | Nothing: closed | P2-429 |
 
 | 2026-11-29 | P2-729 fair CMU and 100STYLE motion round | Owner picked Mixamo from the first motion test video | Owner, after the motion test | The owner asks to compare again | P2-729 (skipped) |
+| Content pilot (one block from a surface library, 16 tasks) | Running | Owner said go ("ok sure", 1 Dec); behind --surfaces=sets, default off, so the signed style lines stay until the A/B verdict | Owner, 1 Dec | Running now | P2-743 to P2-758 |
+| Surface library families 2 to 6 (beyond the old city pilot) | Held | Built only if the pilot passes its A/B | Content audit, 1 Dec | Pilot verdict go | none yet |
+| Paid asset sources (KitBash3D New Delhi kit and others in the audit survey) | Held | Free CC0 first; prices not all checked | Owner 15 Nov (free first), content audit 1 Dec | Owner chooses to spend | none |
+| Trees and people in the surface library | Held | Out of the pilot's scope | Content audit, 1 Dec | Pilot verdict go | none |
