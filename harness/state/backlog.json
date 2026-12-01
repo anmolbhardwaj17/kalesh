@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:16:13.540Z",
+  "updated": "2026-12-01T20:16:13.767Z",
   "phases": [
     {
       "id": "P0",
@@ -27933,7 +27933,7 @@
     },
     {
       "id": "P2-734",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "golden_pd01_people vendor call rate flakes under machine load",
       "desc": "From the P2-702 verifier: golden_pd01_people failed once with '0.86 vendor calls a minute, want 1 to 4' at machine load 11.7, passed on a rerun with no change (load 9.9). Count the vendor call rate in sim time so load cannot change it.",
       "accept": [
