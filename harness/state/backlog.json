@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:52.143Z",
+  "updated": "2026-12-01T20:15:52.368Z",
   "phases": [
     {
       "id": "P0",
@@ -21307,7 +21307,7 @@
     },
     {
       "id": "P2-495",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "First reel, draft: satellite to street in one move at the Red Fort crossing",
       "desc": "Reel lane task (lane reel, .worktrees/reel). Replan RP-109. Replaces the first half of P2-180 (skipped 19 Nov). Pillar: 3 The city opens up (the claim nobody else can make: a real city rebuilt from satellite). Audit D7 and D8; owner decision 14, its alternative: the golden street, signed by the owner on 25 Nov, is the one final zone with traffic and people (India Gate RL-01 is not final and its empty lawns are what R21 warns about; decisions.md 2026-11-27). One continuous shot, about 12 to 15 s: open on the sharp satellite image of the Red Fort crossing and the Chandni Chowk mouth; it becomes the game's top view (fixed view pd01_top, 320 m); the camera drops in one move to Netaji Subhash Marg and runs low into the market side with its traffic and people at golden hour; it lands on the wordmark end card. Once in the game view the frame stays on the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km) and its fixed views (pd01_* in harness/data/zone_views.json); the satellite covers the high part, so no blockout ground shows. The hook line is on screen by 0.5 s (three plain first-person candidates in the brief; the first is used for the draft until the owner picks). The chain, with every output saved in harness/reels/<id>/: brief, scout stills and numbers, the plan (the orchestrator spawns the director agent on the scout sheet), plates, the cut (the orchestrator spawns the editor agent) to the stand-in track's beat map with audio layers. Makers never score. The draft stays stamped DRAFT and goes to nobody: the gates are built next and judge it, and the owner sees it only after the release task.",
       "accept": [
