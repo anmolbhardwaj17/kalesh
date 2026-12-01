@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:35.339Z",
+  "updated": "2026-12-01T20:15:35.566Z",
   "phases": [
     {
       "id": "P0",
@@ -12347,7 +12347,7 @@
     },
     {
       "id": "P2-242",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Slice first: M01 to M04 spot drives (CP circles, ITO flyovers, Chandni Chowk to Ajmeri Gate)",
       "desc": "Owner 2026-11-17 chose slice first after the grey drive: fix only what missions M01 to M04 use. From P2-238: these missions sit inside the pilot, away from the join; they need the pilot direction rule, the CP and Tilak wall rules, and an answer on M01 leg 1 (29 percent of contacts off road, 2.5 min against 0.6 on the old frame). Spot drives over the mission routes, both ways.",
       "accept": [
