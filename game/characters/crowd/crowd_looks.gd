@@ -6,7 +6,7 @@ extends RefCounted
 
 const DATA := "res://data/people/looks.json"
 ## Texels of a look row (crowd_body.gdshader `look(k)`).
-const ROW_W := 11
+const ROW_W := 12
 const AGES := ["adult", "young", "elder"]
 
 static var _data := {}
@@ -127,6 +127,15 @@ static func draw(d: Dictionary, look: Dictionary, rnd: PackedFloat32Array) -> Di
 	if scarf_kind > 1.5 and scarf.is_equal_approx(top):
 		scarf = scarf.lerp(Color.html("#f0e6d2").srgb_to_linear(), 0.6)
 	var build := _range(look.get("build"), rnd[2] * 0.5 + rnd[9] * 0.5, 1.0)
+	var eye: Color = eye_colour(d, fposmod(rnd[4] * 13.37 + rnd[10] * 7.1 + rnd[1] * 0.31, 1.0))[1]
+	# P2-705: the brow styles this sex wears (looks.json browStyles: a channel of the face mask each)
+	var brow_ch := PackedInt32Array()
+	var bs: Array = d.get("browStyles", [])
+	for k in bs.size():
+		if ((bs[k] as Dictionary).get("sex", ["m", "f"]) as Array).has(sex):
+			brow_ch.append(k)
+	if brow_ch.is_empty():
+		brow_ch.append(0)
 	var px: PackedColorArray = [
 		Color(skin.r, skin.g, skin.b, _range(look.get("sleeve"), rnd[13], 0.5)),
 		Color(hair.r, hair.g, hair.b, _range(look.get("hem"), rnd[14], 0.93)),
@@ -143,6 +152,9 @@ static func draw(d: Dictionary, look: Dictionary, rnd: PackedFloat32Array) -> Di
 			0.014 if sex == "f" else (0.005 if age == "elder" else 0.008)),
 		# P2-704: the skin layers (skin.gdshaderinc): tone, age (-1: the body's own, crowd_bodies.gd add), tan, blush
 		Color(tone, -1.0, _range(lay.get("tan"), fposmod(rnd[6] * 5.3 + rnd[13], 1.0), 0.3), _range(lay.get("blush"), fposmod(rnd[7] * 3.1 + rnd[14], 1.0), 0.3)),
+		# P2-705: the eye colour (eyeColours by share; never by role, look or tone) and the brow style (a channel of
+		# the face mask, game/data/people/face_parts.json), each from the person's own numbers
+		Color(eye.r, eye.g, eye.b, float(brow_ch[mini(int(fposmod(rnd[3] * 11.7 + rnd[12] * 5.9, 1.0) * float(brow_ch.size())), brow_ch.size() - 1)])),
 	]
 	var h := _range(look.get("height"), rnd[0] * 0.37 + rnd[5] * 0.63, 1.68)
 	if age == "elder":
@@ -170,6 +182,34 @@ static func with_skin(d: Dictionary, texels: PackedColorArray, s: Array) -> Pack
 	var c := skin_tone(d, float(s[0]))
 	out[0] = Color(c.r, c.g, c.b, out[0].a)
 	out[10] = Color(float(s[0]), float(s[1]) if s.size() > 1 else -1.0, float(s[2]) if s.size() > 2 else 0.0, float(s[3]) if s.size() > 3 else 0.0)
+	return out
+
+
+## (P2-705) The eye colour dial (looks.json eyeColours [{id, col, share}]): the colour whose share band holds r (0..1),
+## as [index, linear colour]. Shares are the people of Delhi by eye colour (mostly dark brown, rarely grey green).
+static func eye_colour(d: Dictionary, r: float) -> Array:
+	var list: Array = d.get("eyeColours", [])
+	if list.is_empty():
+		return [0, Color.html("#2a1a12").srgb_to_linear()]
+	var sum := 0.0
+	for e: Dictionary in list:
+		sum += float(e.get("share", 0.0))
+	var at := clampf(r, 0.0, 0.999999) * maxf(sum, 1e-6)
+	for i in list.size():
+		at -= float((list[i] as Dictionary).get("share", 0.0))
+		if at < 0.0:
+			return [i, Color.html(str(list[i].col)).srgb_to_linear()]
+	return [list.size() - 1, Color.html(str(list[list.size() - 1].col)).srgb_to_linear()]
+
+
+## (P2-705) A look row with its eye colour set by hand (the eye colour sheet): `i` an index of eyeColours.
+static func with_eyes(d: Dictionary, texels: PackedColorArray, i: int) -> PackedColorArray:
+	var out := texels.duplicate()
+	var list: Array = d.get("eyeColours", [])
+	if list.is_empty():
+		return out
+	var c := Color.html(str(list[clampi(i, 0, list.size() - 1)].col)).srgb_to_linear()
+	out[11] = Color(c.r, c.g, c.b, out[11].a)
 	return out
 
 

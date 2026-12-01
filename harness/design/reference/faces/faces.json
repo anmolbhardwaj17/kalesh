@@ -1,0 +1,92 @@
+{
+ "_doc": "P2-705: dated Delhi faces for the face parts (eyes, brows, lashes, mouth) of the MakeHuman crowd, read beside the mh_faces shots (harness/reports/characters/p2-705/). face_board.jpg crops each face named in crops (file, centre px, size px). The p*.jpg photos are the skin references (harness/design/reference/skin/tones.json). What they show: dark brown irises that fill most of the eye opening, little white at the corners, a strong dark upper lash line, dark brows of medium thickness (shaped thin on some women), closed or barely parted lips with no teeth showing at rest.",
+ "photos": {
+  "f01.jpg": {
+   "title": "20191205 Grupa dzieci i dorosłych na ulicy Delhi 0746 6774.jpg",
+   "date": "2019-12-05",
+   "url": "https://commons.wikimedia.org/wiki/File:20191205_Grupa_dzieci_i_doros%C5%82ych_na_ulicy_Delhi_0746_6774.jpg",
+   "author": "Jakub Hałun",
+   "lic": "CC BY-SA 4.0"
+  },
+  "f02.jpg": {
+   "title": "Smt. Debasree Chaudhuri taking charge as the Minister of State for Women and Child Development, in New Delhi on May 31, 2019.jpg",
+   "date": "2019-05-31",
+   "url": "https://commons.wikimedia.org/wiki/File:Smt._Debasree_Chaudhuri_taking_charge_as_the_Minister_of_State_for_Women_and_Child_Development,_in_New_Delhi_on_May_31,_2019.jpg",
+   "author": "Press Information Bureau (Ministry of Women and Child Development)",
+   "lic": "GODL-India"
+  },
+  "p31.jpg": {
+   "see": "harness/design/reference/skin/tones.json",
+   "date": "2019"
+  },
+  "p03.jpg": {
+   "see": "harness/design/reference/skin/tones.json",
+   "date": "2019-12-05"
+  }
+ },
+ "crops": [
+  {
+   "file": "skin/p31.jpg",
+   "centre": [
+    620,
+    620
+   ],
+   "size": 300,
+   "who": "schoolboy"
+  },
+  {
+   "file": "skin/p31.jpg",
+   "centre": [
+    975,
+    500
+   ],
+   "size": 300,
+   "who": "schoolboy"
+  },
+  {
+   "file": "skin/p31.jpg",
+   "centre": [
+    1325,
+    590
+   ],
+   "size": 300,
+   "who": "boy"
+  },
+  {
+   "file": "skin/p03.jpg",
+   "centre": [
+    1035,
+    560
+   ],
+   "size": 320,
+   "who": "elder man"
+  },
+  {
+   "file": "faces/f02.jpg",
+   "centre": [
+    870,
+    686
+   ],
+   "size": 140,
+   "who": "woman"
+  },
+  {
+   "file": "faces/f01.jpg",
+   "centre": [
+    1632,
+    290
+   ],
+   "size": 130,
+   "who": "teen boy"
+  },
+  {
+   "file": "faces/f01.jpg",
+   "centre": [
+    1446,
+    470
+   ],
+   "size": 110,
+   "who": "girl"
+  }
+ ]
+}

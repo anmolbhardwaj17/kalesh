@@ -18,7 +18,7 @@ const CLIPS := ["walk_b", "sit_a", "squat"]
 const FRAMES := 10
 const COVER_M := 0.02
 const POKE_M := 0.003
-const SLOT_NAMES := ["skin", "top", "bottom", "feet", "over", "head", "hand"]
+const SLOT_NAMES := ["skin", "top", "bottom", "feet", "over", "head", "hand", "eye", "lash", "teeth", "tongue"]
 
 var t
 
@@ -36,6 +36,9 @@ static func covered(merged: Dictionary) -> Array:
 	var cells := {}
 	var skin := PackedInt32Array()
 	for v in pos.size():
+		# P2-705: the face parts (eyes, lashes, teeth, tongue) are neither cloth nor skin here
+		if rest[v * 4 + 3] > Bake.SLOT_BASE + float(Bake.FACE_SLOT) - 0.5:
+			continue
 		if rest[v * 4 + 3] > Bake.SLOT_BASE + 0.5:
 			var key := Vector3i((pos[v] / COVER_M).floor())
 			if not cells.has(key):

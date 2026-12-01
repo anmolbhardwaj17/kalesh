@@ -8,8 +8,8 @@
 # in mm). Per outfit: each garment is loaded with HumanService.add_mhclo_asset, which fits it with
 # ClothesService.fit_clothes_to_human, writes its delete group on the body and sets up its rigging on the game_engine
 # rig (ClothesService.set_up_rigging: weights interpolated from the body); the delete groups and the helper mask are
-# applied, so the skin under the cloth is gone; each vertex gets a colour attribute `slot` (red = slot index / 8: 0 skin,
-# 1 top, 2 bottom, 3 feet, 4 over, 5 head, 6 hand) and the garments are joined into the body, one mesh on the rig;
+# applied, so the skin under the cloth is gone; each vertex gets a colour attribute `slot` (red = slot index / 16: 0 skin,
+# 1 top, 2 bottom, 3 feet, 4 over, 5 head, 6 hand; P2-705 the face parts 7 eye, 8 lash, 9 teeth, 10 tongue) and the garments are joined into the body, one mesh on the rig;
 # exported with the delivery's FBX settings (manifest.json fbx_export), objects named <base> and <base>_rig as the
 # delivery names them (crowd_build.mjs imports <base>_rig/Skeleton3D).
 import json
@@ -27,7 +27,10 @@ from mathutils.kdtree import KDTree
 from bl_ext.blender_org.mpfb.services.humanservice import HumanService
 from bl_ext.blender_org.mpfb.services.targetservice import TargetService
 
-SLOTS = {'skin': 0, 'top': 1, 'bottom': 2, 'feet': 3, 'over': 4, 'head': 5, 'hand': 6}
+SLOTS = {'skin': 0, 'top': 1, 'bottom': 2, 'feet': 3, 'over': 4, 'head': 5, 'hand': 6,
+         'eye': 7, 'lash': 8, 'teeth': 9, 'tongue': 10}
+# the slot rides in the colour's red as slot / SLOT_SCALE (P2-705: 16, so the face parts' slots 7 to 10 fit under 1)
+SLOT_SCALE = 16.0
 
 
 def clear():
@@ -77,7 +80,7 @@ def select_only(objs, active):
 def paint_slot(obj, slot):
     me = obj.data
     attr = me.color_attributes.get('slot') or me.color_attributes.new(name='slot', type='FLOAT_COLOR', domain='POINT')
-    v = SLOTS[slot] / 8.0
+    v = SLOTS[slot] / SLOT_SCALE
     for d in attr.data:
         d.color = (v, 0.0, 0.0, 1.0)
     me.color_attributes.active_color = attr
@@ -453,6 +456,95 @@ def transfer_weights(human, clothes, rig):
     return moved
 
 
+# P2-705: the face parts (MakeHuman system assets, CC0): eyes, lashes, teeth and tongue fitted like a garment (MPFB's
+# fit through the .mhclo references, weights interpolated from the body, so they ride the head bone), never part of the
+# cover, sink or weight transfer of the cloth. A part with `tris` is decimated to about that many triangles (the teeth
+# are 7,120 in the pack); a part with `squash` has each vertex drawn toward its nearest point on the skin, keeping that
+# share of its height (the lash card, drawn without alpha by the crowd shader, keeps only its root band: a dark fringe
+# along the lid, the lash line painted on the skin under it); a part with `back` moves that far back into the head (the
+# teeth and tongue, so no light line of tooth shows between closed lips).
+LASH_OFF_M = 0.0004
+
+
+def add_face(human, parts):
+    out = []
+    for g in parts:
+        c = HumanService.add_mhclo_asset(g['mhclo'], human, asset_type='Clothes', subdiv_levels=0, material_type='NONE',
+                                         set_up_rigging=True, interpolate_weights=True, import_subrig=False, import_weights=True)
+        c['kalesh_slot'] = g['slot']
+        c['kalesh_id'] = g['id']
+        c['kalesh_tris'] = int(g.get('tris', 0))
+        c['kalesh_src_tris'] = int(g.get('trisSource', 0))
+        c['kalesh_squash'] = float(g.get('squash', 0.0))
+        c['kalesh_back'] = float(g.get('back', 0.0))
+        out.append(c)
+    return out
+
+
+def finish_face(human, parts):
+    """After the body's shape keys are applied: squash and decimate each part, apply its modifiers (not the armature)."""
+    dg = bpy.context.evaluated_depsgraph_get()
+    ev = human.evaluated_get(dg)
+    me = ev.to_mesh()
+    mw = human.matrix_world
+    tree = BVHTree.FromPolygons([mw @ v.co for v in me.vertices], [list(p.vertices) for p in me.polygons])
+    ev.to_mesh_clear()
+    rows = []
+    for c in parts:
+        select_only([c], c)
+        if c.data.shape_keys:
+            bpy.ops.object.shape_key_remove(all=True, apply_mix=True)
+        for m in list(c.modifiers):
+            if m.type in ('MASK', 'SUBSURF'):
+                bpy.ops.object.modifier_apply(modifier=m.name)
+        keep = c['kalesh_squash']
+        if keep > 0.0:
+            # toward the eyeball (P2-705 round 2): the root row lies on the lid margin, so it closes to a thin dark rim
+            # on the eye's edge, and the rest of the card goes under the lid skin (toward the nearest skin it lay on
+            # the lid as a smudge)
+            eye = [e for e in parts if e['kalesh_slot'] == 'eye']
+            target = tree
+            if eye:
+                ew = eye[0].matrix_world
+                target = BVHTree.FromPolygons([ew @ v.co for v in eye[0].data.vertices], [list(p.vertices) for p in eye[0].data.polygons])
+            cw = c.matrix_world
+            inv = cw.inverted()
+            for v in c.data.vertices:
+                co = cw @ v.co
+                hit = target.find_nearest(co, 0.05)
+                if hit[0] is not None:
+                    off = co - hit[0]
+                    d = max(off.length * keep, LASH_OFF_M)
+                    v.co = inv @ (hit[0] + off.normalized() * d)
+            c.data.update()
+        back = c['kalesh_back']
+        if back > 0.0:
+            # into the mouth, away from the lips (MPFB's human faces -Y)
+            cw = c.matrix_world
+            inv = cw.inverted()
+            for v in c.data.vertices:
+                v.co = inv @ (cw @ v.co + Vector((0.0, back, 0.0)))
+            c.data.update()
+        tris = sum(len(p.vertices) - 2 for p in c.data.polygons)
+        want = c['kalesh_tris']
+        if want and tris > want:
+            mod = c.modifiers.new('decimate', 'DECIMATE')
+            mod.ratio = want / float(tris)
+            mod.use_collapse_triangulate = True
+            select_only([c], c)
+            # the decimate goes first, under the armature
+            while c.modifiers.find('decimate') > 0:
+                bpy.ops.object.modifier_move_up(modifier='decimate')
+            bpy.ops.object.modifier_apply(modifier='decimate')
+        paint_slot(c, c['kalesh_slot'])
+        c.data.materials.clear()
+        mat = bpy.data.materials.get('slot_' + c['kalesh_slot']) or bpy.data.materials.new('slot_' + c['kalesh_slot'])
+        c.data.materials.append(mat)
+        rows.append({'id': c['kalesh_id'], 'slot': c['kalesh_slot'], 'vertices': len(c.data.vertices),
+                     'tris': sum(len(p.vertices) - 2 for p in c.data.polygons), 'trisBefore': c['kalesh_src_tris'] or tris})
+    return rows
+
+
 def dress(body, outfit, extra=None, probe=False):
     t0 = time.time()
     human, rig = recreate(body['settings'])
@@ -466,6 +558,7 @@ def dress(body, outfit, extra=None, probe=False):
         smooth_hems(c)
         push(c, g['slot'])
         clothes.append(c)
+    face = [] if probe else add_face(human, outfit.get('face', []))
     tuck(clothes)
     flared = flare(clothes)
     # the body's shape keys (MPFB's macro targets) are baked into its rest so the masks can be applied
@@ -499,14 +592,15 @@ def dress(body, outfit, extra=None, probe=False):
         mat = bpy.data.materials.get('slot_' + c['kalesh_slot']) or bpy.data.materials.new('slot_' + c['kalesh_slot'])
         c.data.materials.append(mat)
         garments.append({'id': c['kalesh_id'], 'slot': c['kalesh_slot'], 'vertices': len(c.data.vertices), 'faces': len(c.data.polygons)})
+    face_rows = finish_face(human, face)
     human.data.materials.clear()
     human.data.materials.append(bpy.data.materials.get('slot_skin') or bpy.data.materials.new('slot_skin'))
     # garments that ride a sub-rig would be parented to it; set_up_rigging without a sub-rig parents them to the rig
-    for c in clothes:
+    for c in clothes + face:
         mw = c.matrix_world.copy()
         c.parent = None
         c.matrix_world = mw
-    select_only([human] + clothes, human)
+    select_only([human] + clothes + face, human)
     bpy.ops.object.join()
     base = outfit['base']
     human.name = base
@@ -530,13 +624,88 @@ def dress(body, outfit, extra=None, probe=False):
     return {'id': outfit['id'], 'out': outfit['out'], 'bodyVerticesBefore': before, 'skinVertices': skin, 'coveredRemoved': removed, 'sunk': sunk,
             'reweighted': reweighted, 'flared': flared,
             'skinRemoved': before - skin, 'vertices': len(human.data.vertices), 'faces': len(human.data.polygons),
-            'garments': garments, 'seconds': round(time.time() - t0, 2)}
+            'garments': garments, 'face': face_rows, 'seconds': round(time.time() - t0, 2)}
+
+
+# P2-705: a part with `tris` is decimated once, before any fitting, into a new .obj and .mhclo (each kept vertex takes the
+# reference row of the nearest source vertex), so every body wears the same topology (the blends match vertices by
+# index; a decimate after the fit picks its collapses by each body's shape).
+def decimate_part(g, out_dir):
+    import os
+    src = g['mhclo']
+    with open(src) as f:
+        lines = f.read().split('\n')
+    obj_name = next(l.split()[1] for l in lines if l.startswith('obj_file'))
+    obj_path = os.path.join(os.path.dirname(src), obj_name)
+    clear()
+    bpy.ops.wm.obj_import(filepath=obj_path, forward_axis='NEGATIVE_Z', up_axis='Y')
+    o = [x for x in bpy.data.objects if x.type == 'MESH'][0]
+    orig = [v.co.copy() for v in o.data.vertices]
+    tris = sum(len(p.vertices) - 2 for p in o.data.polygons)
+    mod = o.modifiers.new('decimate', 'DECIMATE')
+    mod.ratio = min(1.0, g['tris'] / float(tris))
+    mod.use_collapse_triangulate = True
+    select_only([o], o)
+    bpy.ops.object.modifier_apply(modifier='decimate')
+    kd = KDTree(len(orig))
+    for i, co in enumerate(orig):
+        kd.insert(co, i)
+    kd.balance()
+    at = next(i for i, l in enumerate(lines) if l.startswith('verts'))
+    refs = []
+    end = at + 1
+    while end < len(lines) and lines[end].strip() and all(_num(x) for x in lines[end].split()):
+        refs.append(lines[end])
+        end += 1
+    me = o.data
+    pick = [kd.find(v.co)[1] for v in me.vertices]
+    base = os.path.splitext(os.path.basename(src))[0] + '_lo'
+    os.makedirs(out_dir, exist_ok=True)
+    uv = me.uv_layers.active
+    with open(os.path.join(out_dir, base + '.obj'), 'w') as f:
+        for v in me.vertices:
+            f.write('v %.6f %.6f %.6f\n' % (v.co.x, v.co.z, -v.co.y))
+        for loop in me.loops:
+            u = uv.data[loop.index].uv if uv else (0.0, 0.0)
+            f.write('vt %.6f %.6f\n' % (u[0], u[1]))
+        for p in me.polygons:
+            f.write('f ' + ' '.join('%d/%d' % (me.loops[li].vertex_index + 1, li + 1) for li in p.loop_indices) + '\n')
+    head = [('obj_file %s.obj' % base) if l.startswith('obj_file') else l for l in lines[:at]]
+    head = [l for l in head if not l.startswith('material')]
+    with open(os.path.join(out_dir, base + '.mhclo'), 'w') as f:
+        f.write('\n'.join(head + [lines[at]] + [refs[i] for i in pick] + lines[end:]))
+    out = dict(g)
+    out['mhclo'] = os.path.join(out_dir, base + '.mhclo')
+    out['tris'] = 0
+    out['trisSource'] = tris
+    return out
+
+
+def _num(x):
+    try:
+        float(x)
+        return True
+    except ValueError:
+        return False
 
 
 def main():
     argv = sys.argv[sys.argv.index('--') + 1:]
     with open(argv[0]) as f:
         job = json.load(f)
+    # the decimated face parts, made once for every body (see decimate_part)
+    lo = {}
+    for body in job['bodies']:
+        for o in body.get('outfits', []):
+            parts = []
+            for g in o.get('face', []):
+                if g.get('tris'):
+                    if g['id'] not in lo:
+                        lo[g['id']] = decimate_part(g, job['faceDir'])
+                    parts.append(lo[g['id']])
+                else:
+                    parts.append(g)
+            o['face'] = parts
     # pass 1: the covered skin of each outfit on every body of the delivery, intersected, kept conservative
     extra = {}
     t1 = time.time()

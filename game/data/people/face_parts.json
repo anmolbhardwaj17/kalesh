@@ -1,0 +1,71 @@
+{
+  "_doc": "P2-705: the MakeHuman face parts. crop: the face mask's rectangle of the skin UV (Godot UV, v down: u, v, width, height); channels: what each channel of game/characters/crowd/skin/face_mask.png holds (written by tools/characters/mh_face.mjs). meshes: the near level's face part meshes fitted by tools/characters/mh_dress.mjs (MakeHuman system assets, CC0) and their wardrobe slots; mid and far levels draw none of them (crowd_bake.gd).",
+  "crop": [
+    0.813429,
+    0.452844,
+    0.036235,
+    0.128709
+  ],
+  "size": [
+    384,
+    1364
+  ],
+  "channels": [
+    {
+      "id": "mindfront_eyebrows_02",
+      "channel": "r",
+      "hairs": 17622,
+      "texels": 22910
+    },
+    {
+      "id": "mindfront_eyebrows_06",
+      "channel": "g",
+      "hairs": 31968,
+      "texels": 50377
+    },
+    {
+      "id": "mindfront_eyebrows_11",
+      "channel": "b",
+      "hairs": 37134,
+      "texels": 61192
+    },
+    {
+      "id": "mindfront_eyelashes_02",
+      "channel": "a",
+      "hairs": 25488,
+      "texels": 12422
+    }
+  ],
+  "meshes": [
+    {
+      "id": "eyes",
+      "slot": 7,
+      "asset": "eyes/low-poly",
+      "material": "procedural iris (looks.json eyeColours)"
+    },
+    {
+      "id": "lashes",
+      "slot": 8,
+      "asset": "eyelashes/eyelashes01",
+      "note": "the card drawn to its root band, a dark fringe on the lid"
+    },
+    {
+      "id": "teeth",
+      "slot": 9,
+      "asset": "teeth/teeth_base",
+      "note": "decimated"
+    },
+    {
+      "id": "tongue",
+      "slot": 10,
+      "asset": "tongue/tongue01",
+      "note": "decimated"
+    }
+  ],
+  "source": {
+    "pack": "makehuman_system_assets_cc0.zip",
+    "url": "http://files.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip",
+    "licence": "CC0",
+    "author": "MakeHuman team (makehuman_system)"
+  }
+}
