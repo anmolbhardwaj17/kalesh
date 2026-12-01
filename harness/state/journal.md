@@ -1539,3 +1539,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-01 11:23 [P2-737] added: P2-703 round 2: skin through cloth on three outfit rows (type bug)
 - 2026-12-01 11:44 [P2-737] edited: desc+, accept+
 - 2026-12-01 11:44 [P2-703] partial: 3 of 23 outfit rows still show skin through cloth (held by a KNOWN table); tee back hem ragged and male neckline uneven; follow-up runs next by the owner's goal order (follow-up P2-737, lane main)
+- 2026-12-01 11:44 [P2-737] start (attempt 1): P2-703 round 2: skin through cloth on three outfit rows
