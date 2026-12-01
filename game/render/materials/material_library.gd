@@ -120,7 +120,7 @@ static func surface(id: String, opts := {}) -> ShaderMaterial:
 	m.set_shader_parameter("lib_noise", load(NOISE))
 	m.set_shader_parameter("kind", int(s.get("kind", 0)))
 	# (P2-744) --surfaces=sets: the scanned set of its walls (off: nothing set)
-	SurfaceSets.lib_material(m, int(s.get("kind", 0)), Color.html(str(s.get("tone", "#808080"))))
+	SurfaceSets.lib_material(m, int(s.get("kind", 0)), Color.html(str(s.get("tone", "#808080"))), id)
 	m.set_shader_parameter("tone", _lin(opts.get("tone", Color.html(str(s.get("tone", "#808080"))))))
 	m.set_shader_parameter("tone2", _lin(opts.get("tone2", Color.html(str(s.get("tone2", s.get("tone", "#808080")))))))
 	m.set_shader_parameter("rough", float(opts.get("rough", s.get("rough", 0.9))))

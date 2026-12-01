@@ -80,12 +80,12 @@ func test_set_means_and_the_brick_gain() -> void:
 	alb.generate_mipmaps()
 	var keep: Array[Vector3] = Sets.means
 	Sets.means = []
-	for i in Sets.WALL_IDS.size():
+	for i in Sets.IDS.size():
 		var m := Sets.last_mip(alb).srgb_to_linear()
 		Sets.means.append(Vector3(m.r, m.g, m.b))
 	var g := Sets.gains()
 	Sets.means = keep
-	t.ok(g.size() == Sets.WALL_IDS.size(), "a gain per set")
+	t.ok(g.size() == Sets.IDS.size(), "a gain per set")
 	t.ok(g[Sets.PAINTED] == Vector3.ONE and g[Sets.LIME] == Vector3.ONE, "plaster sets keep their tone")
 	var mm := Sets.last_mip(alb).srgb_to_linear()
 	var to := Color.html(str(Sets.TONE[Sets.BRICK])).srgb_to_linear()
@@ -97,3 +97,84 @@ func test_set_means_and_the_brick_gain() -> void:
 	var sat_new := (got.x - got.z) / maxf(got.x, 0.001)
 	t.ok(sat_new < sat_scan, "the brick is less saturated than its scan (%.2f < %.2f)" % [sat_new, sat_scan])
 	t.ok(lum.call(got) > 0.0, "the brick keeps a tone")
+
+
+## (P2-745) the ground sets: layers 6 to 8 after the wall sets, every map on disk, and the shader's per set arrays as
+## long as the arrays hold layers (a short uniform array would read past its end for the ground layers).
+func test_the_ground_sets_follow_the_wall_sets() -> void:
+	t.ok(Sets.IDS.size() == Sets.WALL_IDS.size() + Sets.GROUND_IDS.size(), "the arrays hold the wall and ground sets")
+	for i in Sets.WALL_IDS.size():
+		t.ok(Sets.IDS[i] == Sets.WALL_IDS[i], "wall set %s keeps its layer %d" % [Sets.WALL_IDS[i], i])
+	t.ok(Sets.IDS[Sets.ASPHALT] == "asphalt_worn", "layer ASPHALT is the worn asphalt")
+	t.ok(Sets.IDS[Sets.FOOTWAY] == "footpath_slab_concrete", "layer FOOTWAY is the footway pavers")
+	t.ok(Sets.IDS[Sets.PAVE_RED] == "paving_sandstone_red", "layer PAVE_RED is the red sandstone paving")
+	for id: String in Sets.GROUND_IDS:
+		for map: String in Sets.MAPS:
+			t.ok(FileAccess.file_exists(Sets.DIR + "%s/%s.webp" % [id, map]), "%s/%s is on disk" % [id, map])
+	var inc := FileAccess.get_file_as_string("res://render/shaders/surface_sets.gdshaderinc")
+	var n := Sets.IDS.size()
+	for u: String in ["set_mean[%d]", "set_tilt[%d]", "set_gain[%d]", "SS_GAIN[%d]"]:
+		t.ok(inc.contains(u % n), "the shader's %s holds every layer" % (u % n))
+	t.ok(inc.contains("clamp(l, 0, %d)" % (n - 1)) and not inc.contains("clamp(l, 0, %d)" % (n - 4)), "the shader clamps a layer to the last one")
+	# the shader reads these layers by number
+	var road := FileAccess.get_file_as_string("res://render/shaders/road_b.gdshaderinc")
+	var ground := FileAccess.get_file_as_string("res://world/plots/ground_cover.gdshaderinc")
+	t.ok(road.contains("ss_read(%d," % Sets.ASPHALT), "the road reads layer ASPHALT")
+	t.ok(ground.contains("gc_set(%d," % Sets.FOOTWAY) and ground.contains("gc_set(%d," % Sets.PAVE_RED), "the ground reads FOOTWAY and PAVE_RED")
+
+
+## (P2-745) the switch off: a road or ground material keeps its shader and the variant files only name SURF_SETS over the
+## same body, so the off shaders compile the text they compiled before.
+func test_ground_off_changes_nothing() -> void:
+	var m := ShaderMaterial.new()
+	var sh := Shader.new()
+	m.shader = sh
+	Sets.ground_material(m, false)
+	Sets.ground_material(m, true)
+	t.ok(m.shader == sh and not m.has_meta("sets_group"), "off: a road or ground material is left as it is")
+	for pair: Array in [["res://render/shaders/road_b.gdshader", "res://render/shaders/road_sets_b.gdshader", "road_b.gdshaderinc"],
+			["res://world/plots/ground_cover.gdshader", "res://world/plots/ground_cover_sets.gdshader", "ground_cover.gdshaderinc"]]:
+		var off := FileAccess.get_file_as_string(pair[0])
+		var on := FileAccess.get_file_as_string(pair[1])
+		t.ok(off.contains(pair[2]) and on.contains(pair[2]), "%s and its variant include one body" % pair[0].get_file())
+		t.ok(not off.contains("SURF_SETS") and on.contains("#define SURF_SETS"), "only the variant defines SURF_SETS")
+		var sd: Shader = load(pair[1])
+		t.ok(sd != null and sd.get_mode() == Shader.MODE_SPATIAL, "%s loads" % pair[1].get_file())
+		var uniforms := {}
+		for u: Dictionary in sd.get_shader_uniform_list():
+			uniforms[u.name] = true
+		t.ok(uniforms.has("sets_on") and uniforms.has("set_albedo"), "%s has the sets uniforms (it compiled)" % pair[1].get_file())
+
+
+## (P2-745) a Texture2DArray takes layers of one format only: every set's map compresses to the same format as the
+## first wall set's (a ground scan that compressed otherwise left the arrays unmade: "All images must share the same
+## format").
+func test_every_set_compresses_to_one_format_per_map() -> void:
+	Sets._images = []
+	Sets._images.resize(Sets.IDS.size() * Sets.MAPS.size())
+	Sets._stats = []
+	Sets._stats.resize(Sets.IDS.size() * Sets.MAPS.size())
+	var check := [0] + range(Sets.WALL_IDS.size(), Sets.IDS.size())
+	for si: int in check:
+		for mi in Sets.MAPS.size():
+			Sets._load_one(si * Sets.MAPS.size() + mi)
+	for mi in Sets.MAPS.size():
+		var first: Image = Sets._images[mi]
+		for si: int in check:
+			var img: Variant = Sets._images[si * Sets.MAPS.size() + mi]
+			t.ok(img is Image and (img as Image).get_format() == first.get_format() and (img as Image).get_mipmap_count() == first.get_mipmap_count(),
+				"%s/%s compresses as the first set (%s, %s)" % [Sets.IDS[si], Sets.MAPS[mi], (img as Image).get_format() if img is Image else -1, first.get_format()])
+	Sets._images = []
+	Sets._stats = []
+
+
+## (P2-745) the library's pavings that read a ground set are registry entries with a paving kind, and the set is a
+## ground layer.
+func test_the_library_pavings_name_ground_layers() -> void:
+	var reg: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/materials.json")).materials
+	for id: String in Sets.GROUND_LIB:
+		t.ok(reg.has(id) and int(reg[id].surface.kind) in [1, 2], "%s is a paving of the registry" % id)
+		var l := int(Sets.GROUND_LIB[id])
+		t.ok(l >= Sets.WALL_IDS.size() and l < Sets.IDS.size(), "%s reads ground layer %d" % [id, l])
+	var lib := FileAccess.get_file_as_string("res://render/materials/lib_surface.gdshader")
+	t.ok(lib.contains("uniform int set_ground = -1;") and lib.contains("ss_read(set_ground,"), "lib_surface reads set_ground on tops")
