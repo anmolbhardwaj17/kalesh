@@ -1,7 +1,8 @@
 ## Headless GDScript test runner (no addon). Run by `node harness/bin/godot.mjs test`, which `npm test` calls:
 ##   godot --headless --path game -s res://tests/run_tests.gd
 ## Each suite is a script in SUITES that extends RefCounted, has `var t` (the assert helper, tests/check.gd) and
-## `var tree` (this SceneTree), and methods named test_* (a test may await engine frames). Prints PASS or FAIL per test and exits 1 on any failure.
+## `var tree` (this SceneTree), and methods named test_* (a test may await engine frames). Prints PASS or FAIL per test
+## (SKIP when a test skips itself with t.skip, P2-741) and exits 1 on any failure.
 extends SceneTree
 
 const Check := preload("res://tests/check.gd")
@@ -127,6 +128,7 @@ func _run_all() -> void:
 	Check.prune_runs()
 	var passed := 0
 	var failed := 0
+	var skipped := 0
 	# GODOT_TEST_ONLY=<part of a suite path>[,<another>] runs only the matching suites (a quick loop on a few suites)
 	var only := Array(OS.get_environment("GODOT_TEST_ONLY").split(",", false))
 	for path in SUITES:
@@ -152,7 +154,10 @@ func _run_all() -> void:
 			for i in 2:
 				await process_frame
 			var label := "%s %s" % [path.get_file().get_basename(), name]
-			if t.failures.is_empty():
+			if t.failures.is_empty() and t.skipped != "":
+				skipped += 1
+				print("SKIP ", label, ": ", t.skipped)
+			elif t.failures.is_empty():
 				passed += 1
 				print("PASS ", label, " (", t.checks, " checks)")
 			else:
@@ -161,5 +166,8 @@ func _run_all() -> void:
 				for f in t.failures:
 					print("    ", f)
 	Check.remove_tree(Check.run_dir())
+	# (P2-741) skipped tests (WARN SKIP lines above) count neither way; the summary line below keeps its form (godot.mjs reads it)
+	if skipped > 0:
+		print("WARN godot tests skipped: %d (inputs this checkout lacks, see the SKIP lines)" % skipped)
 	print("godot tests: %d passed, %d failed" % [passed, failed])
 	quit(1 if failed > 0 or passed == 0 else 0)
