@@ -1,5 +1,5 @@
 {
- "_doc": "P2-704: eight measured Delhi skin tones, the tone dial ramp from light (0) to deep (1): each the median sRGB of a cheek patch (at, radius r px) in a dated photo of people in Delhi on Wikimedia Commons (downscaled copies here, sheet: node tools/characters/skin_tones.mjs). p21 (Chhath Puja, 2022) is white balanced by its lime-washed wall; the 2019 Old Delhi street photos as shot. The swatch is the lit cheek as the camera saw it, so the day shot cheek is compared with it (P2-704 criterion 1). Respect rule: the full real range, no lightening, no tone tied to a role or a class.",
+ "_doc": "P2-704: eight measured Delhi skin tones, the tone dial ramp from light (0) to deep (1): each the median sRGB of a cheek patch (at, radius r px) in a dated photo of people in Delhi on Wikimedia Commons (downscaled copies here, sheet: node tools/characters/skin_tones.mjs). All are the 2019 Delhi street photos as shot (natural colour, no white balance by hand); round 2 replaced t1's Chhath Puja photo (p21, too red after its white balance) with p31, a schoolboy at Humayun's Tomb in hazy neutral daylight. The swatch is the lit cheek as the camera saw it, so the day shot cheek is compared with it (P2-704 criterion 1). Respect rule: the full real range, no lightening, no tone tied to a role or a class.",
  "tones": [
   {
    "id": "t0",
@@ -15,15 +15,15 @@
   },
   {
    "id": "t1",
-   "hex": "#c66f56",
-   "luma": 0.241,
-   "photo": "p21.jpg",
+   "hex": "#b28071",
+   "luma": 0.261,
+   "photo": "p31.jpg",
    "at": [
-    1565,
-    413
+    1060,
+    570
    ],
    "r": 12,
-   "sex": "f"
+   "sex": "m"
   },
   {
    "id": "t2",
@@ -111,22 +111,6 @@
    ],
    "wb": null
   },
-  "p21.jpg": {
-   "title": "Rituals and Tradition of Chhath Puja in Delhi 45.jpg",
-   "date": "2022-10-30",
-   "url": "https://commons.wikimedia.org/wiki/File:Rituals_and_Tradition_of_Chhath_Puja_in_Delhi_45.jpg",
-   "author": "Goutam1962",
-   "lic": "CC BY-SA 4.0",
-   "size": [
-    1920,
-    1440
-   ],
-   "wb": [
-    1.0,
-    1.2222222222222223,
-    1.5942028985507246
-   ]
-  },
   "p02.jpg": {
    "title": "20191203 Stragany z wod\u0105 na ulicy w Delhi 0652 6450 DxO.jpg",
    "date": "2019-12-03",
@@ -172,6 +156,18 @@
    "size": [
     1920,
     1276
+   ],
+   "wb": null
+  },
+  "p31.jpg": {
+   "title": "20191205 Grupa uczni\u00f3w przed Grobowcem Humajuna w Delhi 1100 6798.jpg",
+   "date": "2019-12-05",
+   "url": "https://commons.wikimedia.org/wiki/File:20191205_Grupa_uczni%C3%B3w_przed_Grobowcem_Humajuna_w_Delhi_1100_6798.jpg",
+   "author": "Jakub Ha\u0142un",
+   "lic": "CC BY-SA 4.0",
+   "size": [
+    1920,
+    2888
    ],
    "wb": null
   }

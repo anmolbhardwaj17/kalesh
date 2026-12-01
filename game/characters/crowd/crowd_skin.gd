@@ -1,0 +1,96 @@
+## The skin numbers of a crowd body (P2-704, plan P2-697 step 5; split from crowd_bodies.gd): the detail maps of
+## game/characters/skin.gdshaderinc (built by tools/characters/skin_build.mjs), the age layer by the body row, and the
+## sleeve hem of a dressed outfit row, which puts the tan line where that row's top ends on the arm.
+extends RefCounted
+
+## the detail map of a sex on the MakeHuman UV and the tileable micro map (pores, fine creases, the sheen's variation)
+const SKIN_DETAIL := "res://characters/crowd/skin/skin_detail_%s.png"
+const SKIN_MICRO := "res://characters/crowd/skin/skin_micro.png"
+## the wardrobe slot of a top (game/data/people/wardrobe.json slots) and the arm region (crowd_body.gdshader)
+const SLOT_TOP := 1
+const REGION_ARM := 3
+const REGION_HAND := 4
+## the shoulder joint's rest height when a row has none
+const ARM_Y := 1.441
+
+
+## Sets the skin uniforms of `mat` for the body row `id` of `built` (crowd_bodies.gd _add_body): the maps on a
+## MakeHuman body, the shoulder joint's and the body's rest heights, and the sleeve hem (sleeve_hem).
+static func setup(mat: ShaderMaterial, built: Dictionary, id: String, rest_height: float) -> void:
+	var sex := str(built.get("sex", "m"))
+	var detail := SKIN_DETAIL % ("f" if sex == "f" else "m")
+	if id.begins_with("mh_") and ResourceLoader.exists(detail):
+		mat.set_shader_parameter("skin_detail", load(detail))
+		mat.set_shader_parameter("skin_uv", 1.0)
+		if ResourceLoader.exists(SKIN_MICRO):
+			mat.set_shader_parameter("skin_micro", load(SKIN_MICRO))
+			mat.set_shader_parameter("skin_micro_on", 1.0)
+	var axes: Array = built.get("axes", [ARM_Y])
+	var arm_y := float(axes[0]) if not axes.is_empty() else ARM_Y
+	mat.set_shader_parameter("skin_arm", Vector2(arm_y, rest_height))
+	var meshes: Array = built.get("meshes", [])
+	var hem := sleeve_hem(meshes[meshes.size() - 1] as Mesh) if not meshes.is_empty() else Vector3.ZERO
+	mat.set_shader_parameter("skin_sleeve", hem)
+
+
+## The skin age layer of a body (0 young to 1 old) by its MakeHuman row: the old bodies 1, the middle aged 0.5, a blend
+## toward an old body 0.6, a kid or teen 0, any other adult 0.15.
+static func skin_age(id: String) -> float:
+	if id.contains("_old") and not id.contains("mix_"):
+		return 1.0
+	if id.contains("mix_old"):
+		return 0.6
+	if id.contains("middle"):
+		return 0.5
+	if id.contains("kid") or id.contains("teen"):
+		return 0.0
+	return 0.15
+
+
+## The sleeve hem of a dressed body in its A-pose rest: (x, y) the arm's axis (unit, in the plane of |x| and y: from
+## the arm's middle toward the hand) and z how far along that axis the top garment (rest.w 10 + slot 1) reaches on the
+## arm, its furthest vertex (m, measured from the origin as dot((|x|, y), axis)). The tan line is drawn across the
+## axis just past it, so the pale band under the hem is even all round the arm. Zero when the mesh is not a
+## dressed MakeHuman body or its top has no sleeve on the arm. Read from the coarsest level (a few hundred vertices).
+static func sleeve_hem(mesh: Mesh) -> Vector3:
+	var none := Vector3.ZERO
+	if mesh == null or mesh.get_surface_count() == 0:
+		return none
+	var arr := mesh.surface_get_arrays(0)
+	var rest: Variant = arr[Mesh.ARRAY_CUSTOM0]
+	var bw: Variant = arr[Mesh.ARRAY_CUSTOM2]
+	if not (bw is PackedByteArray):
+		return none
+	var w := bw as PackedByteArray
+	var n := w.size() / 4
+	var arm := Vector2.ZERO
+	var hand := Vector2.ZERO
+	var na := 0
+	var nh := 0
+	for i in n:
+		var region := int(roundf(float(w[i * 4 + 3]) / 32.0))
+		var q := Vector2(absf(_rest_at(rest, i, 0)), _rest_at(rest, i, 1))
+		if region == REGION_ARM:
+			arm += q
+			na += 1
+		elif region == REGION_HAND:
+			hand += q
+			nh += 1
+	if na == 0 or nh == 0:
+		return none
+	var axis := (hand / float(nh) - arm / float(na)).normalized()
+	var far := -INF
+	for i in n:
+		if int(roundf(float(w[i * 4 + 3]) / 32.0)) != REGION_ARM or floori(_rest_at(rest, i, 3) - 9.5) != SLOT_TOP:
+			continue
+		far = maxf(far, Vector2(absf(_rest_at(rest, i, 0)), _rest_at(rest, i, 1)).dot(axis))
+	return Vector3(axis.x, axis.y, far) if far > -INF else none
+
+
+## Component `k` of vertex `i`'s rest channel: floats, or half floats in bytes on a lean mesh (crowd_pack.gd mesh).
+static func _rest_at(rest: Variant, i: int, k: int) -> float:
+	if rest is PackedFloat32Array:
+		return (rest as PackedFloat32Array)[i * 4 + k]
+	if rest is PackedByteArray:
+		return (rest as PackedByteArray).decode_half((i * 4 + k) * 2)
+	return 0.0

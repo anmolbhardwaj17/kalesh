@@ -4,8 +4,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { BLOB, HI, LO, decodeRatio, encodeRatio } from './skin_build.mjs';
-import { hexLin, linHex, luma, patchMedian } from './skin_tones.mjs';
+import { BLOB, HI, LO, MICRO, decodeRatio, encodeRatio, microMap } from './skin_build.mjs';
+import { calibrate, hexLin, linHex, luma, patchMedian } from './skin_tones.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const read = (rel) => JSON.parse(fs.readFileSync(path.join(ROOT, rel), 'utf8'));
@@ -19,6 +19,33 @@ describe('skin detail coding', () => {
     expect(decodeRatio(encodeRatio(140, 100))).toBeCloseTo(HI, 2);
     expect(decodeRatio(encodeRatio(BLOB * 100 + 1, 100))).toBeCloseTo(LO, 2);
     expect(encodeRatio(BLOB * 100 - 5, 100)).toBe(128);
+  });
+});
+
+describe('skin micro map', () => {
+  const m = microMap(64, 5);
+  it('is a normal map around flat with sheen and albedo channels, seeded', () => {
+    expect(m.length).toBe(64 * 64 * 4);
+    let r = 0;
+    let g = 0;
+    for (let i = 0; i < 64 * 64; i++) {
+      r += m[i * 4];
+      g += m[i * 4 + 1];
+    }
+    expect(Math.abs(r / 4096 - 127.5)).toBeLessThan(6);
+    expect(Math.abs(g / 4096 - 127.5)).toBeLessThan(6);
+    expect(Buffer.compare(m, microMap(64, 5))).toBe(0);
+    expect(MICRO).toBe(256);
+  });
+  it('tiles: the left and right columns meet as neighbours do', () => {
+    let edge = 0;
+    let inner = 0;
+    for (let y = 0; y < 64; y++) {
+      const at = (x) => m[(y * 64 + x) * 4 + 3];
+      edge += Math.abs(at(63) - at(0));
+      inner += Math.abs(at(31) - at(32));
+    }
+    expect(edge).toBeLessThan(inner * 3 + 64);
   });
 });
 
@@ -42,6 +69,15 @@ describe('skin tones', () => {
     // the calibration may swap two near equal swatches (t4 and t5 are 3 percent apart) by a little
     for (let i = 1; i < l.length; i++) expect(l[i]).toBeLessThan(l[i - 1] * 1.1);
     expect(l[0] / l[7]).toBeGreaterThan(5);
+  });
+  it('calibrates hue as well as luma, never purple', () => {
+    const sw = hexLin('#b28071');
+    const got = hexLin('#c66f56');
+    const al = calibrate(hexLin('#8b4c3a'), sw, got);
+    expect(al[0] / al[1]).toBeLessThan(hexLin('#8b4c3a')[0] / hexLin('#8b4c3a')[1]);
+    expect(al[2]).toBeLessThanOrEqual(al[1]);
+    const same = calibrate([0.2, 0.1, 0.05], [0.4, 0.2, 0.1], [0.2, 0.1, 0.05]);
+    expect(same[0]).toBeCloseTo(0.4, 5);
   });
   it('round trips hex through linear light and takes a patch median', () => {
     expect(linHex(hexLin('#8f6551'))).toBe('#8f6551');

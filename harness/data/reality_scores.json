@@ -5156,49 +5156,33 @@
     },
     {
       "id": "crowd_man_a",
-      "task": "P2-650",
-      "date": "2026-11-28",
-      "scorer": "critic",
-      "verified": true,
-      "by": "verifier P2-650 a64eb22",
-      "commit": "a64eb22",
-      "source": {
-        "report": "harness/data/critic/P2-650/2026-11-28.json",
-        "role": "verifier",
-        "task": "P2-650",
-        "commit": "a64eb22"
-      },
+      "task": "P2-704",
+      "date": "2026-12-01",
+      "scorer": "builder",
+      "verified": false,
+      "by": "builder",
+      "commit": "4029102c8",
       "sheet": "harness/reports/reality/crowd_man_a.jpg",
       "refs": [
         "harness/design/reference/reality/crowd_man_a/06.jpg",
         "harness/design/reference/reality/crowd_man_a/08.jpg"
       ],
       "scores": {
-        "shape": 6,
-        "size": 7,
-        "material": 5.5,
-        "wear": 4.5,
-        "detail": 6,
+        "shape": 6.5,
+        "size": 7.5,
+        "material": 7,
+        "wear": 6.5,
+        "detail": 7,
         "mounting": 7,
-        "light": 7,
-        "game": 6.5
+        "light": 6.5,
+        "game": 7
       },
-      "why": {
-        "shape": "face with brow and nose, white hair, collar and waistcoat fold read as a man; the skirt below the waist is still one smooth tube (people_close_line_s_day",
-        "size": "about 1.7 m beside the shutters",
-        "material": "cream cloth with a sheen and stripe, skin one flat brown",
-        "wear": "no crease, dust or stain on the kurta at 2 m",
-        "detail": "face, hair and a ruffled collar now show; hands are blocks",
-        "mounting": "feet on the paving with a shadow",
-        "light": "sun and shade fall on the body correctly",
-        "game": "reads as a person with a face"
-      },
-      "average": 6.19,
+      "average": 6.88,
       "meets": false,
       "pass": false,
-      "notes": "better than the faceless P2-670 start; still a mannequin below the chest, owner P2-670",
+      "notes": "round 2: native pore normal and micro map, sheen, age spots, tan line at the sleeve hem, hue matched; still bald and eyeless (P2-705), dusk faces dark (P2-738)",
       "status": "redo",
-      "round": 2,
+      "round": 3,
       "history": [
         {
           "date": "2026-11-20",
@@ -5216,54 +5200,55 @@
             "light": 6,
             "game": 4
           }
+        },
+        {
+          "date": "2026-11-28",
+          "scorer": "critic",
+          "by": "verifier P2-650 a64eb22",
+          "average": 6.19,
+          "pass": false,
+          "scores": {
+            "shape": 6,
+            "size": 7,
+            "material": 5.5,
+            "wear": 4.5,
+            "detail": 6,
+            "mounting": 7,
+            "light": 7,
+            "game": 6.5
+          }
         }
       ]
     },
     {
       "id": "crowd_woman_a",
-      "task": "P2-650",
-      "date": "2026-11-28",
-      "scorer": "critic",
-      "verified": true,
-      "by": "verifier P2-650 a64eb22",
-      "commit": "a64eb22",
-      "source": {
-        "report": "harness/data/critic/P2-650/2026-11-28.json",
-        "role": "verifier",
-        "task": "P2-650",
-        "commit": "a64eb22"
-      },
+      "task": "P2-704",
+      "date": "2026-12-01",
+      "scorer": "builder",
+      "verified": false,
+      "by": "builder",
+      "commit": "4029102c8",
       "sheet": "harness/reports/reality/crowd_woman_a.jpg",
       "refs": [
         "harness/design/reference/reality/crowd_woman_a/01.jpg",
         "harness/design/reference/reality/crowd_woman_a/05.jpg"
       ],
       "scores": {
-        "shape": 6,
-        "size": 7,
-        "material": 5.5,
-        "wear": 4.5,
-        "detail": 5.5,
+        "shape": 6.5,
+        "size": 7.5,
+        "material": 7,
+        "wear": 6.5,
+        "detail": 7,
         "mounting": 7,
         "light": 7,
-        "game": 6.5
+        "game": 7
       },
-      "why": {
-        "shape": "bun, face and sleeves read; the dress hangs as a smooth bell with no waist or fold (people_close_line_s_day",
-        "size": "about 1.6 m",
-        "material": "flat pink with a plastic sheen",
-        "wear": "no wear, no dust",
-        "detail": "face and bun painted, no dupatta, bangles only a hint",
-        "mounting": "standing on the paving",
-        "light": "right",
-        "game": "reads as a person"
-      },
-      "average": 6.13,
+      "average": 6.94,
       "meets": false,
       "pass": false,
-      "notes": "owner P2-670",
+      "notes": "round 2: light tones no longer orange (hue calibrated, t1 photo replaced), pores and sheen at 1.5 m; bald, eyeless",
       "status": "redo",
-      "round": 2,
+      "round": 3,
       "history": [
         {
           "date": "2026-11-20",
@@ -5280,6 +5265,23 @@
             "mounting": 8,
             "light": 6,
             "game": 4
+          }
+        },
+        {
+          "date": "2026-11-28",
+          "scorer": "critic",
+          "by": "verifier P2-650 a64eb22",
+          "average": 6.13,
+          "pass": false,
+          "scores": {
+            "shape": 6,
+            "size": 7,
+            "material": 5.5,
+            "wear": 4.5,
+            "detail": 5.5,
+            "mounting": 7,
+            "light": 7,
+            "game": 6.5
           }
         }
       ]

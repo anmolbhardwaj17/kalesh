@@ -57,6 +57,9 @@ uniform float cloth_gain = 0.8;
 uniform float rim_gain = 0.25;
 // P2-704: the skin layers' body numbers: the shoulder joint's rest height (m) and the body's rest height (m)
 uniform vec2 skin_arm = vec2(1.43, 1.75);
+// P2-704: the outfit's sleeve hem (crowd_skin.gd sleeve_hem): xy the arm's axis in (|x|, y) of the rest pose, z how far
+// along it the sleeve reaches (all zero: none)
+uniform vec3 skin_sleeve = vec3(0.0);
 
 varying float region;
 varying vec4 rest;
@@ -256,16 +259,17 @@ vec4 look(int k) {
 	return texelFetch(look_tex, ivec2(k, int(look_row + 0.5)), 0);
 }
 
-// P2-704: the person's skin (skin.gdshaderinc) with this body's masks. Tan: the face and neck, the hands and the
-// forearm past a line a little above the elbow (the arm share: the mannequin's rest.w, or on a dressed MakeHuman body
-// the drop under the shoulder joint in its A-pose rest, about 0.24 of the height from shoulder to wrist); a soft 1.5 cm
-// edge, so a short sleeve shows the paler band and the line. Blush: the cheeks, the lips and the ears, by the head's
-// rest place (eyes about 0.92 of the rest height).
-vec3 skin_of(vec3 base, vec4 lay, vec2 uv, float dist, out float rough) {
+// P2-704: the person's skin (skin.gdshaderinc) with this body's masks. Tan: the face and neck, the hands and the arm
+// under the sleeve: on a dressed MakeHuman body 2.2 cm down the arm past its outfit's own sleeve hem (skin_sleeve,
+// crowd_skin.gd sleeve_hem: across the arm's axis), so an even pale band shows under the hem and the line under it;
+// on a mannequin a little above the elbow (the arm share rest.w). A soft 6 mm edge. Blush: the cheeks, the lips and
+// the ears; sheen: the forehead and the nose (the T zone), by the head's rest place (eyes about 0.92 of the rest height).
+vec3 skin_of(vec3 base, vec4 lay, vec2 uv, float dist, out float rough, out vec2 bend) {
 	vec3 p = rest.xyz;
 	float h = skin_arm.y;
 	float tan_k = 0.0;
 	float blush_k = 0.0;
+	float sheen_k = 0.0;
 	if (is_region(0.0)) {
 		tan_k = 1.0;
 		float eye = h * 0.92;
@@ -277,13 +281,21 @@ vec3 skin_of(vec3 base, vec4 lay, vec2 uv, float dist, out float rough) {
 		float lips = exp(-dot(lp, lp) * 1.5) * front;
 		float ears = smoothstep(0.062, 0.072, ax) * (1.0 - smoothstep(0.03, 0.045, abs(p.y - (eye - 0.02)))) * (1.0 - smoothstep(0.0, 0.03, -p.z - 0.02));
 		blush_k = max(max(cheek, lips * 0.8), ears * 0.7);
+		float brow = (1.0 - smoothstep(0.03, 0.06, ax)) * smoothstep(eye + 0.005, eye + 0.03, p.y) * (1.0 - smoothstep(eye + 0.06, eye + 0.09, p.y));
+		float nose = (1.0 - smoothstep(0.008, 0.02, ax)) * smoothstep(eye - 0.06, eye - 0.03, p.y) * (1.0 - smoothstep(eye - 0.005, eye + 0.01, p.y));
+		sheen_k = max(brow, nose) * front;
 	} else if (is_region(4.0)) {
 		tan_k = 1.0;
 	} else if (is_region(3.0)) {
-		float share = rest.w < 9.5 ? rest.w : (skin_arm.x - p.y) / (0.24 * h);
-		tan_k = smoothstep(0.46, 0.46 + 0.015 / (0.24 * h) * 2.0, share);
+		if (rest.w > 9.5 && skin_sleeve.y < -0.1) {
+			float along = dot(vec2(abs(p.x), p.y), skin_sleeve.xy);
+			tan_k = smoothstep(skin_sleeve.z + 0.022, skin_sleeve.z + 0.028, along);
+		} else {
+			float share = rest.w < 9.5 ? rest.w : (skin_arm.x - p.y) / (0.24 * h);
+			tan_k = smoothstep(0.46, 0.46 + 0.015 / (0.24 * h) * 2.0, share);
+		}
 	}
-	return skin_albedo(base, uv, lay.g, lay.b, tan_k, lay.a, blush_k, dist, rough);
+	return skin_albedo(base, uv, p, lay.g, lay.b, tan_k, lay.a, blush_k, sheen_k, dist, rough, bend);
 }
 
 void fragment() {
@@ -307,10 +319,9 @@ void fragment() {
 		vec4 l_scarf = look(6);
 		vec4 l_accent = look(7);
 		vec4 l_misc = look(8);
-		// P2-704: the skin layers (skin.gdshaderinc); texel 10: tone, age, tan, blush
-		vec4 l_layers = look(10);
-		float skin_rough;
-		vec3 skin = skin_of(l_skin.rgb, l_layers, UV, length(VERTEX), skin_rough);
+		// P2-704: the plain tone here; the skin layers (skin.gdshaderinc) go on below, only on the skin's own pixels
+		float skin_rough = 0.6;
+		vec3 skin = l_skin.rgb;
 		vec3 hair = l_hair.rgb;
 		l_top.rgb *= cloth_gain;
 		l_top2.rgb *= cloth_gain;
@@ -507,10 +518,16 @@ void fragment() {
 		}
 	}
 	if (skin_px && paint_albedo < 0.5) {
-		NORMAL = skin_normal(NORMAL, VERTEX, UV, look(10).g, length(VERTEX));
+		// P2-704: the skin layers (texel 10: tone, age, tan, blush) as a scale of the plain tone the branches above used
+		vec3 base = look(0).rgb;
+		vec2 bend;
+		vec3 lay = skin_of(base, look(10), UV, length(VERTEX), rough, bend);
+		c *= lay / max(base, vec3(1e-4));
+		NORMAL = skin_normal(NORMAL, VERTEX, UV, bend);
 	}
 	ALBEDO = c;
 	ROUGHNESS = rough;
+	// skin's F0 is about 0.028 (0.35): its sheen at 1.5 m comes from the roughness variation (skin.gdshaderinc)
 	SPECULAR = 0.35;
 	RIM = rim_gain;
 	RIM_TINT = 0.5;

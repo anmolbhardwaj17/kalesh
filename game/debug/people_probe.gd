@@ -3,7 +3,7 @@
 ## of crowd people into any scene for look checks; they never move the player. A child of the debug server, made on
 ## first use.
 ##   people info | view {reach} | check | sheet {at, n, cols, spacing, clips, sex, tags, looks, seed, heading, clear,
-##          body, phase, stools, plain, skin} (P2-704: skin [[tone, age, tan, blush], ...] per person; P2-701: one body for all, a fixed clip phase 0..1, a stool under each sitter,
+##          body, phase, stools, plain, skin, turns} (P2-704: skin [[tone, age, tan, blush], ...] per person, turns [deg] per person; P2-701: one body for all, a fixed clip phase 0..1, a stool under each sitter,
 ##          that body in plain mid grey; P2-727: an empty clip id leaves its slot empty)
 ##          | survey {rect: [x0, z0, x1, z1], step} | lineup {at, bodies, spacing, count, dir, clear, solo, view} (P2-700, mh_lineup.gd)
 ##   audio  info | events {reset}
@@ -241,7 +241,10 @@ func _make_sheet(o: Dictionary) -> Dictionary:
 		if bool(o.get("rest", false)):
 			p.height = float(bodies.bodies[body].rest_height)
 			p.build = 1.0
-		bodies.place(id, pos, heading, float(p.height), float(p.build), clip, lift)
+		# (P2-704) `turns` [deg, ...]: person i turned by that much from `heading` (a clip that turns the head)
+		var turns: Array = o.get("turns", [])
+		var hd := heading + (deg_to_rad(float(turns[i % turns.size()])) if not turns.is_empty() else 0.0)
+		bodies.place(id, pos, hd, float(p.height), float(p.build), clip, lift)
 		bodies.play(id, clip, 1.0, float(o.phase) if o.has("phase") else NAN)
 		if bool(o.get("stools", false)) and str(k.get("kind", "")) == "sit" and float(k.get("seat", 0.0)) > 0.0:
 			_stool(bodies, pos, float(k.seat) * float(p.height) / float(bodies.bodies[body].rest_height), heading)

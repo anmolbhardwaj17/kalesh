@@ -248,8 +248,15 @@ if (P.skinSheet) {
   };
   const pair = ['mh_male_o1m', 'mh_female_o1f'];
   const GAP = 0.62;
+  // the dusk run (skin_tones_dusk, P.skinTag 'dusk') writes its own shot names: skin_dusk_tone_<i>, skin_dusk_age, ...
+  const tag = P.skinTag ? `skin_${P.skinTag}_` : 'skin_';
+  // the standing clip (idle_a: no root drift, so the projected cheek points land on the face) turns mh_male_o1m's
+  // head to his right: his body is turned back so both faces meet the camera and the sun alike (round 1 read his
+  // cheek on the nose's side)
+  const CLIP = P.skinClip || 'idle_a';
+  const TURNS = P.skinTurns || [-20, 0];
   out.skin = { tones: [], viewport: [VW, VH] };
-  const probe = await D.people('sheet', { at: SAT, bodies: pair, n: 2, clips: ['idle_a'], phase: 0, rest: true });
+  const probe = await D.people('sheet', { at: SAT, bodies: pair, n: 2, clips: [CLIP], phase: 0, rest: true });
   const hs = pair.map((b) => probe.info?.bodies?.[b]?.restHeight || 1.7);
   const face = (hs[0] * 0.935 + hs[1] * 0.935) / 2 - 0.06;
   const cx = SAT[0] + GAP / 2;
@@ -259,27 +266,35 @@ if (P.skinSheet) {
     const tone = i / 7;
     await D.setCamera({ pos: cam[0], target: cam[1], fov: FOV });
     await S.frames(2);
-    const s = await D.people('sheet', { at: SAT, bodies: pair, n: 2, cols: 2, spacing: GAP, clips: ['idle_a'], phase: P.skinPhase ?? 0, rest: true, heading: 180, skin: [[tone, 0.15, 0, 0]] });
+    const s = await D.people('sheet', { at: SAT, bodies: pair, n: 2, cols: 2, spacing: GAP, clips: [CLIP], phase: P.skinPhase ?? 0, rest: true, heading: 180, turns: TURNS, skin: [[tone, 0.15, 0, 0]] });
     if (!s || s.error) { problems.push(`skin sheet: ${JSON.stringify(s)}`); break; }
     await S.frames(4);
-    await S.shot(`skin_tone_${i}`);
-    // both cheeks of each face (skin_tones.mjs reads the sunlit one, the brighter)
-    const cheeks = s.people.map((pp, k) => [-1, 1].map((sd) => project(cam, [pp.pos[0] + sd * 0.045, pp.pos[1] + hs[k] * 0.92 - 0.045, pp.pos[2] + 0.08], FOV)));
+    await S.shot(`${tag}tone_${i}`);
+    // both cheeks of each face and the face's middle at cheek height (skin_tones.mjs reads the lit cheek along the
+    // band between them: the idle clip turns a head a little, so a projected point alone can land on the nose's side)
+    // (each turned with its body: crowd_bodies.gd basis_of turns the model by PI - heading about up)
+    const cheeks = s.people.map((pp, k) => {
+      const a = (-(TURNS[k % TURNS.length] || 0) * Math.PI) / 180;
+      return [-1, 1].map((sd) => {
+        const lx = sd * 0.045, lz = 0.08;
+        return project(cam, [pp.pos[0] + lx * Math.cos(a) + lz * Math.sin(a), pp.pos[1] + hs[k] * 0.92 - 0.045, pp.pos[2] - lx * Math.sin(a) + lz * Math.cos(a)], FOV);
+      });
+    });
     out.skin.tones.push({ i, tone, cheeks });
   }
   S.log('SKIN TONES', JSON.stringify(out.skin.tones));
   const two = async (name, body, skins, camPos, camAt, fov) => {
     await D.setCamera({ pos: camPos, target: camAt, fov });
     await S.frames(2);
-    const s = await D.people('sheet', { at: SAT, bodies: [body], n: 2, cols: 2, spacing: GAP, clips: ['idle_a'], phase: 0, rest: true, heading: 180, skin: skins });
+    const s = await D.people('sheet', { at: SAT, bodies: [body], n: 2, cols: 2, spacing: GAP, clips: [CLIP], phase: 0, rest: true, heading: 180, skin: skins });
     if (!s || s.error) problems.push(`${name}: ${JSON.stringify(s)}`);
     await S.frames(4);
     await S.shot(name);
   };
   const hm = probe.info?.bodies?.mh_male_old_o1m?.restHeight || 1.7;
-  await two('skin_age', 'mh_male_old_o1m', [[0.35, 0, 0, 0.2], [0.35, 1, 0, 0.2]], [cx, 1.45, SAT[2] + 1.5], [cx, 1.3, SAT[2]], 45);
-  await two('skin_tan', 'mh_male_o1m', [[0.3, 0.15, 0, 0.2], [0.3, 0.15, 1, 0.2]], [cx, 1.2, SAT[2] + 1.5], [cx, 1.15, SAT[2]], 50);
-  await two('skin_blush', 'mh_female_o1f', [[0.3, 0.15, 0.3, 0], [0.3, 0.15, 0.3, 1]], [cx, face, SAT[2] + 1.0], [cx, face - 0.03, SAT[2]], 55);
+  await two(`${tag}age`, 'mh_male_old_o1m', [[0.35, 0, 0, 0.2], [0.35, 1, 0, 0.2]], [cx, 1.45, SAT[2] + 1.5], [cx, 1.3, SAT[2]], 45);
+  await two(`${tag}tan`, 'mh_male_o1m', [[0.3, 0.15, 0, 0.2], [0.3, 0.15, 1, 0.2]], [cx, 1.2, SAT[2] + 1.5], [cx, 1.15, SAT[2]], 50);
+  await two(`${tag}blush`, 'mh_female_o1f', [[0.3, 0.15, 0.3, 0], [0.3, 0.15, 0.3, 1]], [cx, face, SAT[2] + 1.0], [cx, face - 0.03, SAT[2]], 55);
   out.skin.ageBodyHeight = hm;
 }
 if (P.skinCost) {
@@ -320,8 +335,13 @@ if (P.skinCost) {
   }
   await D.bench('ballast', { n: 0 });
   const r3 = (v) => (v == null ? null : Math.round(v * 1000) / 1000);
-  out.skinCost = { people: n, gpuOn: ga.map(r3), gpuOff: gb.map(r3), gpuMs: ga.length === 4 && gb.length === 4 ? r3(median(ga.map((v, i) => v - gb[i]))) : null, frameMs: r3(median(fa.map((v, i) => v - fb[i]))), frameOn: fa.map(r3), frameOff: fb.map(r3), ballastN: bn };
-  S.log(`SKIN COST ${n} people: people GPU with the layers on minus off ${out.skinCost.gpuMs} ms (frame p50 under a GPU ballast of ${bn}: ${out.skinCost.frameMs} ms); frames on ${JSON.stringify(out.skinCost.frameOn)} off ${JSON.stringify(out.skinCost.frameOff)}`);
+  // Metal has no GPU timer (debug_perf.gd gpuNote): then the people GPU is the frame time difference under the ballast,
+  // which keeps the GPU the bottleneck (as golden_pd01_people_cost.js reads it)
+  const timer = ga.length === 4 && gb.length === 4 ? r3(median(ga.map((v, i) => v - gb[i]))) : null;
+  const frame = r3(median(fa.map((v, i) => v - fb[i])));
+  out.skinCost = { people: n, gpuMs: timer ?? frame, gpuFrom: timer != null ? 'gpu timer' : 'frame p50 under the ballast (no GPU timer on Metal)', gpuOn: ga.map(r3), gpuOff: gb.map(r3), frameMs: frame, frameOn: fa.map(r3), frameOff: fb.map(r3), ballastN: bn };
+  S.log(`SKIN COST ${n} people: people GPU with the layers on minus off ${out.skinCost.gpuMs} ms (${out.skinCost.gpuFrom}; ballast ${bn}); frames on ${JSON.stringify(out.skinCost.frameOn)} off ${JSON.stringify(out.skinCost.frameOff)}`);
+  if (!(out.skinCost.gpuMs <= 0.05)) problems.push(`skin layers cost ${out.skinCost.gpuMs} ms people GPU on ${n} people (0.05 or less)`);
 }
 if (!P.keep) await D.people('sheet', { clear: true });
 await D.setCamera(null);

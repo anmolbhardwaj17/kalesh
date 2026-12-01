@@ -9,6 +9,7 @@ extends RefCounted
 const Looks := preload("res://characters/crowd/crowd_looks.gd")
 const Bake := preload("res://characters/crowd/crowd_bake.gd")
 const CrowdBodiesScript := preload("res://characters/crowd/crowd_bodies.gd")
+const CrowdSkin := preload("res://characters/crowd/crowd_skin.gd")
 const Spots := preload("res://ai/people_spots.gd")
 const Walk := preload("res://ai/people_walk.gd")
 const Scan := preload("res://ai/people_scan.gd")
@@ -550,4 +551,13 @@ func test_skin_dial_and_layers() -> void:
 	t.ok(lay.b >= float(lr.tan[0]) and lay.b <= float(lr.tan[1]) and lay.a >= float(lr.blush[0]) and lay.a <= float(lr.blush[1]), "tan and blush in their ranges (%s)" % lay)
 	var w := Looks.with_skin(d, p.texels, [1.0, 0.5, 0.8, 0.2])
 	t.ok(Color(w[0].r, w[0].g, w[0].b).is_equal_approx(Color(b.r, b.g, b.b)) and is_equal_approx(w[10].g, 0.5) and is_equal_approx(w[10].b, 0.8), "a hand set skin lands in the row")
-	t.ok(CrowdBodiesScript.skin_age("mh_male_old_o1m") == 1.0 and CrowdBodiesScript.skin_age("mh_kid_boy") == 0.0 and CrowdBodiesScript.skin_age("mh_male_middle") == 0.5, "skin ages by body row")
+	t.ok(CrowdSkin.skin_age("mh_male_old_o1m") == 1.0 and CrowdSkin.skin_age("mh_kid_boy") == 0.0 and CrowdSkin.skin_age("mh_male_middle") == 0.5, "skin ages by body row")
+	# the tan line sits under the outfit row's own sleeve hem: a tee's sleeve ends part way down the arm's axis
+	var built_path := "res://characters/rig/crowd/mh_male_o1m.res"
+	if ResourceLoader.exists(built_path):
+		var bm: Dictionary = (load(built_path) as Resource).get_meta("crowd", {})
+		var ms: Array = bm.get("meshes", [])
+		var hem := CrowdSkin.sleeve_hem(ms[ms.size() - 1] as Mesh) if not ms.is_empty() else Vector3.ZERO
+		t.ok(hem.y < -0.5 and hem.x > 0.0 and is_equal_approx(Vector2(hem.x, hem.y).length(), 1.0), "the arm's axis runs out and down (%s)" % hem)
+		var shoulder := Vector2(0.2, float((bm.get("axes", [1.38]) as Array)[0])).dot(Vector2(hem.x, hem.y))
+		t.ok(hem.z - shoulder > 0.05 and hem.z - shoulder < 0.35, "mh_male_o1m's tee sleeve ends %.3f m down the arm" % (hem.z - shoulder))

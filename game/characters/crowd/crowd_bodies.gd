@@ -11,11 +11,10 @@ extends Node3D
 
 const Looks := preload("res://characters/crowd/crowd_looks.gd")
 const Life := preload("res://ai/people_life.gd")
-const BootPreload := preload("res://core/boot_preload.gd")
+const Files := preload("res://characters/crowd/crowd_files.gd")
+const CrowdSkin := preload("res://characters/crowd/crowd_skin.gd")
 const SHADER := preload("res://characters/crowd/crowd_body.gdshader")
 const DATA := "res://data/people/bodies.json"
-## (P2-704) the skin detail map of a sex (tools/characters/skin_build.mjs)
-const SKIN_DETAIL := "res://characters/crowd/skin/skin_detail_%s.png"
 ## Metres of hysteresis at a detail level's line, and how many people are checked for their level each tick.
 const HYST_M := 1.5
 const LEVEL_CHECKS := 48
@@ -74,78 +73,21 @@ var _cone_dir := Vector3.FORWARD
 var _cone_cos := -2.0
 
 
-## (P2-517) Starts loading every built body on the engine's loader threads (at the world's start), so the first zone
-## that wakes takes them ready: loading them on the wake's tick took about 60 ms in one frame as a car came into PD-01.
-## (P2-698) Not headless: the loader's threads would make the bodies' meshes off the main thread (BootPreload
-## threads_make_resources); there `_built` loads a body when its zone wakes.
+## (P2-517, P2-701, P2-702) The files of the built bodies: crowd_files.gd.
 static func prefetch() -> void:
-	if not BootPreload.threads_make_resources():
-		return
-	var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(DATA)) if FileAccess.file_exists(DATA) else null
-	if not (data is Dictionary):
-		return
-	for b: Dictionary in data.get("bodies", []):
-		if not on_street(b):
-			continue
-		for path in _files_of(data, b):
-			if ResourceLoader.exists(path) and ResourceLoader.load_threaded_get_status(path) == ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
-				ResourceLoader.load_threaded_request(path)
+	Files.prefetch()
 
 
-## (P2-701) A row of bodies.json the street may draw: its `weight` (default 1) is over 0. A body with weight 0 (a
-## MakeHuman body still being brought in) is built and shown only by the sheet and the lineup.
 static func on_street(row: Dictionary) -> bool:
-	return float(row.get("weight", 1.0)) > 0.0
+	return Files.on_street(row)
 
 
-## Takes the prefetched bodies nobody used (no zone woke): a threaded load left open at exit leaks its resource.
 static func drop_prefetch() -> void:
-	var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(DATA)) if FileAccess.file_exists(DATA) else null
-	if not (data is Dictionary):
-		return
-	for b: Dictionary in data.get("bodies", []):
-		for path in _files_of(data, b):
-			if ResourceLoader.load_threaded_get_status(path) != ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
-				ResourceLoader.load_threaded_get(path)
+	Files.drop_prefetch()
 
 
-## (P2-702) A built row whose clips live in its body's clip file (rig/crowd/<body>_clips.res, shared by that body's
-## outfit rows): the row's data with the clip file's bone image, clip table and binds. A row built with its clips
-## inline (the stand-in mannequins) comes back as it is.
 static func with_clips(built: Dictionary) -> Dictionary:
-	var file := str(built.get("clips_file", ""))
-	if file == "" or built.has("bones"):
-		return built
-	if not ResourceLoader.exists(file):
-		return built
-	var c: Dictionary = _built(file).get_meta("crowd_clips", {})
-	if c.is_empty():
-		return built
-	var out := built.duplicate()
-	out["bones"] = c.bones
-	out["clips"] = c.clips
-	out["binds"] = c.binds
-	out["bone_texels"] = int(c.get("bone_texels", 3))
-	return out
-
-
-## The files a row loads: its own and (P2-702) its body's clip file when built.
-static func _files_of(data: Dictionary, b: Dictionary) -> Array[String]:
-	var out_dir := str(data.get("out", "res://characters/rig/crowd/"))
-	var files: Array[String] = [out_dir + str(b.id) + ".res"]
-	var clips := out_dir + str(b.get("body", b.id)) + "_clips.res"
-	if ResourceLoader.exists(clips):
-		files.append(clips)
-	return files
-
-
-## A built body: from the prefetch when it was asked for (waits for it if it is still loading), else loaded now.
-static func _built(path: String) -> Resource:
-	if ResourceLoader.load_threaded_get_status(path) != ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
-		var r := ResourceLoader.load_threaded_get(path)
-		if r != null:
-			return r
-	return load(path)
+	return Files.with_clips(built)
 
 
 ## Loads every built body. False (and `error`) when the data or a built file is missing: the caller draws nobody.
@@ -201,7 +143,7 @@ func add_next() -> bool:
 	if not ResourceLoader.exists(path):
 		error = "body %s is not built (%s): run node tools/characters/crowd_build.mjs" % [path.get_file().get_basename(), path]
 		return false
-	var built: Dictionary = with_clips(_built(path).get_meta("crowd", {}))
+	var built: Dictionary = with_clips(Files.built(path).get_meta("crowd", {}))
 	if built.is_empty() or not built.has("bones"):
 		error = "%s has no crowd data (or its clip file %s is missing)" % [path, str(built.get("clips_file", ""))]
 		return false
@@ -248,16 +190,8 @@ func _add_body(built: Dictionary, bounds: AABB) -> void:
 		mat.set_shader_parameter("tailor_b", Vector3(float(cloth[0]), float(cloth[1]), 0.0))
 		var ax: Array = built.get("axes", [1.441, -0.066, 0.089, -0.02])
 		mat.set_shader_parameter("rest_axes", Vector4(float(ax[0]), float(ax[1]), float(ax[2]), float(ax[3])))
-	# P2-704: the skin layers (game/characters/skin.gdshaderinc): the detail map of the body's sex on the MakeHuman UV
-	# (tools/characters/skin_build.mjs), the shoulder joint's rest height and the rest height for the tan line
-	var sex := str(built.get("sex", "m"))
-	var detail := SKIN_DETAIL % ("f" if sex == "f" else "m")
-	var mh := id.begins_with("mh_")
-	if mh and ResourceLoader.exists(detail):
-		mat.set_shader_parameter("skin_detail", load(detail))
-		mat.set_shader_parameter("skin_uv", 1.0)
-	var axes0: Array = built.get("axes", [1.441])
-	mat.set_shader_parameter("skin_arm", Vector2(float(axes0[0]), rh))
+	# P2-704: the skin layers (crowd_skin.gd)
+	CrowdSkin.setup(mat, built, id, rh)
 	var albedo := str(built.get("albedo", ""))
 	if albedo != "" and ResourceLoader.exists(albedo):
 		mat.set_shader_parameter("albedo_tex", load(albedo))
@@ -292,22 +226,8 @@ func _add_body(built: Dictionary, bounds: AABB) -> void:
 		levels.append({"mm": mm, "node": node, "people": PackedInt32Array(), "to": float((built.lod_to as PackedFloat32Array)[l])})
 	bodies[id] = {"id": id, "sex": str(built.get("sex", "m")), "paint": str(built.get("paint", "look")), "stand_in": bool(built.get("stand_in", false)),
 		"rest_height": float(built.rest_height), "clips": clips, "clip_ids": clip_ids, "material": mat, "levels": levels,
-		"lod_tris": built.lod_tris, "skin_age": skin_age(id)}
+		"lod_tris": built.lod_tris, "skin_age": CrowdSkin.skin_age(id)}
 	body_ids.append(id)
-
-
-## (P2-704) The skin age layer of a body (0 young to 1 old) by its MakeHuman row: the old bodies 1, the middle aged
-## 0.5, a blend toward an old body 0.6, a kid or teen 0, any other adult 0.15.
-static func skin_age(id: String) -> float:
-	if id.contains("_old") and not id.contains("mix_"):
-		return 1.0
-	if id.contains("mix_old"):
-		return 0.6
-	if id.contains("middle"):
-		return 0.5
-	if id.contains("kid") or id.contains("teen"):
-		return 0.0
-	return 0.15
 
 
 ## The body ids a person of `sex` may have.

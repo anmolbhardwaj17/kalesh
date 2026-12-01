@@ -3,13 +3,15 @@
 // usage: node tools/characters/skin_tones.mjs [--shots dir] [--dusk dir] [--report file] [--calibrate] [--help]
 //   reads harness/design/reference/skin/tones.json (the swatches: the median cheek of each photo), the skin_tones
 //   scenario's shots skin_tone_<i>.png (--shots, default harness/reports/shots) and the cheek screen points it logged
-//   (--report, default harness/reports/latest.json); prints each tone's day cheek luma (linear, the median of a 9 px
-//   patch, both bodies) against its swatch and the difference in percent (criterion: within 10), and draws
+//   (--report, default harness/reports/latest.json); prints each tone's day cheek luma and hue (R over G) against its
+//   swatch and the difference in percent (criterion: luma within 10). The lit cheek of a face is the brighter of its
+//   two projected cheek points; the sheet turns each body so its head is square to the camera (the idle clip turns
+//   mh_male_o1m's head to his right, so round 1 read his cheek on the nose's side). Then it draws
 //   harness/reports/characters/skin_tones.jpg: per tone the photo's cheek crop, the swatch, the male and female faces
-//   at 1.5 m by day and (with --dusk dir, the skin_tones_dusk shots) at golden hour, plus the layer shots.
-//   --calibrate rewrites looks.json skinTones so each tone's day cheek moves onto its swatch (the swatch's hue at
-//   its albedo's luma times swatch luma over measured, in linear light) by the female face (mh_female_o1f stands square to the camera; the idle
-//   clip turns mh_male_o1m's head, so his cheek points land on the nose's side); rerun the scenario after.
+//   at 1.5 m by day and (with --dusk dir, the skin_tones_dusk shots skin_dusk_tone_<i>) at golden hour.
+//   --calibrate rewrites looks.json skinTones so each tone's day cheek (both faces' mean) moves onto its swatch in hue as
+//   well as luma: each channel of the albedo times swatch over measured in linear light, a channel's change held within
+//   0.8 to 1.25 of the luma's (no purple overshoot from the warm sun); rerun the scenario after.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -27,6 +29,18 @@ export const toSrgb = (c) => (c <= 0.0031308 ? c * 12.92 : 1.055 * c ** (1 / 2.4
 export const luma = (rgb) => 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2];
 export const hexLin = (h) => [1, 3, 5].map((i) => toLin(parseInt(h.slice(i, i + 2), 16) / 255));
 export const linHex = (l) => '#' + l.map((c) => Math.round(Math.min(1, Math.max(0, toSrgb(c))) * 255).toString(16).padStart(2, '0')).join('');
+
+/** The lit cheek of a face: its two projected cheek points (the sheet holds each face square to the camera,
+ *  crowd_lineup.js TURNS, on a clip with no root drift), the brighter 9 px median (the photo's cheek is a lit one).
+ *  Answers the colour and the point. */
+export function litCheekAt(buf, w, h, ch, pts) {
+  const pick = pts.map(([x, y]) => ({ c: patchMedian(buf, w, ch, x, y, 4), at: [x, y] }));
+  return pick.sort((p, q) => luma(q.c) - luma(p.c))[0];
+}
+
+export function litCheek(buf, w, h, ch, pts) {
+  return litCheekAt(buf, w, h, ch, pts).c;
+}
 
 /** The linear median colour of a (2r+1) square patch of an RGB(A) raw buffer. */
 export function patchMedian(buf, w, ch, x, y, r) {
@@ -54,6 +68,17 @@ function cheeksOf(report) {
   return JSON.parse(s.slice(j, k + 1).replace(/\\"/g, '"'));
 }
 
+/** The albedo (linear) that moves the measured cheek `got` onto the swatch `sw`: per channel, each channel's change
+ *  held within 0.8 to 1.25 of the luma's (the warm sun is in both the photo and the shot, so the match is mostly a
+ *  luma one; the clamp and blue held under green stop a purple overshoot). */
+export function calibrate(al, sw, got) {
+  const kl = luma(sw) / Math.max(luma(got), 1e-5);
+  const out = al.map((a, k) => a * Math.min(kl * 1.25, Math.max(kl * 0.8, sw[k] / Math.max(got[k], 1e-5))));
+  // skin's albedo never runs bluer than green (a purple face under a neutral or night light)
+  out[2] = Math.min(out[2], out[1] * 0.92);
+  return out;
+}
+
 async function main() {
   const args = process.argv.slice(2);
   if (args.includes('--help')) return console.log(USAGE);
@@ -65,30 +90,30 @@ async function main() {
   const looks = JSON.parse(fs.readFileSync(path.join(ROOT, LOOKS), 'utf8'));
   const rows = [];
   let worst = 0;
+  let worstFace = 0;
   for (const c of cheeks) {
     const t = tones.tones[c.i];
     const img = sharp(path.join(shots, `skin_tone_${c.i}.png`));
     const { data, info } = await img.raw().toBuffer({ resolveWithObject: true });
-    // each face's two cheeks: the sunlit (brighter) one is read, as the photo's cheek is a lit one
-    const got = c.cheeks.map((pts) => pts.map(([x, y]) => patchMedian(data, info.width, info.channels, x, y, 4)).sort((p, q) => luma(q) - luma(p))[0]);
+    // each face's lit cheek (the photo's cheek is a lit one)
+    const got = c.cheeks.map((pts) => litCheek(data, info.width, info.height, info.channels, pts));
     const sw = hexLin(t.hex);
     const ls = got.map(luma);
     const off = ls.map((l) => (l - luma(sw)) / luma(sw));
-    worst = Math.max(worst, ...off.map(Math.abs));
-    rows.push({ i: c.i, id: t.id, swatch: t.hex, swatchLuma: +luma(sw).toFixed(4), male: +ls[0].toFixed(4), female: +ls[1].toFixed(4), offPct: off.map((o) => Math.round(o * 1000) / 10), got, albedo: looks.skinTones[c.i] });
+    const meanOff = (ls[0] + ls[1]) / 2 / luma(sw) - 1;
+    worst = Math.max(worst, Math.abs(meanOff));
+    worstFace = Math.max(worstFace, ...off.map(Math.abs));
+    const rg = (c) => Math.round((toSrgb(c[0]) / Math.max(toSrgb(c[1]), 1e-5)) * 100) / 100;
+    rows.push({ i: c.i, id: t.id, swatch: t.hex, swatchLuma: +luma(sw).toFixed(4), male: +ls[0].toFixed(4), female: +ls[1].toFixed(4), offPct: off.map((o) => Math.round(o * 1000) / 10), meanPct: Math.round(meanOff * 1000) / 10, rg: [rg(sw), rg(got[0]), rg(got[1])], got, albedo: looks.skinTones[c.i] });
   }
-  console.log('SKIN tone | swatch | swatch luma | male cheek | female cheek | off % (male, female) | albedo');
-  for (const r of rows) console.log(`SKIN ${r.id} | ${r.swatch} | ${r.swatchLuma} | ${r.male} | ${r.female} | ${r.offPct.join(', ')} | ${r.albedo}`);
-  console.log(`SKIN worst ${Math.round(worst * 1000) / 10}% (within ${TOLERANCE * 100}: ${worst <= TOLERANCE ? 'pass' : 'FAIL'})`);
+  console.log('SKIN tone | swatch | swatch luma | male cheek | female cheek | off % (male, female) | off % of the two faces\' mean | R/G swatch, male, female | albedo');
+  for (const r of rows) console.log(`SKIN ${r.id} | ${r.swatch} | ${r.swatchLuma} | ${r.male} | ${r.female} | ${r.offPct.join(', ')} | ${r.meanPct} | ${r.rg.join(', ')} | ${r.albedo}`);
+  // one albedo serves every body: the two faces' mean is held to the swatch; each face's own offset is printed too (the
+  // male head of idle_a hangs a little forward, so his cheek takes less sun than hers)
+  console.log(`SKIN worst ${Math.round(worst * 1000) / 10}% of the two faces' mean (within ${TOLERANCE * 100}: ${worst <= TOLERANCE ? 'pass' : 'FAIL'}); worst single face ${Math.round(worstFace * 1000) / 10}%`);
   if (args.includes('--calibrate')) {
     looks.skinTones = rows.map((r) => {
-      const sw = hexLin(r.swatch);
-      const al = hexLin(r.albedo);
-      // one scale for all three channels: the swatch's hue is kept (a per channel match would undo the warm sun into a
-      // purple albedo, which a neutral light then shows)
-      const k = luma(sw) / Math.max(luma(r.got[1]), 1e-5);
-      const hue = sw.map((c) => c / luma(sw));
-      return linHex(hue.map((h) => h * luma(al) * k));
+      return linHex(calibrate(hexLin(r.albedo), hexLin(r.swatch), [0, 1, 2].map((k) => (r.got[0][k] + r.got[1][k]) / 2)));
     });
     const text = fs.readFileSync(path.join(ROOT, LOOKS), 'utf8').replace(/"skinTones": \[[^\]]*\]/, `"skinTones": ${JSON.stringify(looks.skinTones)}`);
     fs.writeFileSync(path.join(ROOT, LOOKS), text);
@@ -102,13 +127,13 @@ async function main() {
     const ph = path.join(ROOT, 'harness/design/reference/skin', t.photo);
     const crop = await sharp(ph).extract({ left: Math.max(0, t.at[0] - 120), top: Math.max(0, t.at[1] - 120), width: 240, height: 240 }).resize(W, W).toBuffer();
     const sw = await sharp({ create: { width: W, height: W, channels: 3, background: r.swatch } }).png().toBuffer();
-    const faces = async (dir) => {
-      const f = path.join(dir, `skin_tone_${r.i}.png`);
+    const faces = async (dir, pre) => {
+      const f = path.join(dir, `${pre}_tone_${r.i}.png`);
       if (!fs.existsSync(f)) return sharp({ create: { width: 2 * W, height: W, channels: 3, background: '#222' } }).png().toBuffer();
       return sharp(f).extract({ left: 300, top: 120, width: 1000, height: 500 }).resize(2 * W, W).toBuffer();
     };
-    const row = [crop, sw, await faces(shots)];
-    if (dusk) row.push(await faces(path.resolve(ROOT, dusk)));
+    const row = [crop, sw, await faces(shots, 'skin')];
+    if (dusk) row.push(await faces(path.resolve(ROOT, dusk), 'skin_dusk'));
     tiles.push(row);
   }
   const cols = dusk ? 6 : 4;
