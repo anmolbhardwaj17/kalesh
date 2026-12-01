@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:33.066Z",
+  "updated": "2026-12-01T20:15:33.295Z",
   "phases": [
     {
       "id": "P0",
@@ -7841,7 +7841,7 @@
     },
     {
       "id": "P2-117",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "In-game time of day switch for the owner's play copy",
       "desc": "Owner 2026-11-15: 'should we have an option to change the time, so I can see night and day in the same area?' Today only a launch flag exists (--light=dawn|afternoon|golden|night, --time). Add a small in-game control in the play build: keys to step the hour (for example [ and ] by one hour, with Shift for 15 minutes), a key to pause or run the day clock, and number keys for the four presets, with a short on-screen line showing the time for 2 s. Works on foot and in a vehicle; never in the shipped release build without the debug flag. Model sonnet.",
       "accept": [
