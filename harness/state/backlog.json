@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:46.412Z",
+  "updated": "2026-12-01T20:15:46.655Z",
   "phases": [
     {
       "id": "P0",
@@ -18925,7 +18925,7 @@
     },
     {
       "id": "P2-422",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Red Fort still reads dull brown in morning shade and the inside sandstone is too orange (owner 2026-11-25 'almost dark purple')",
       "desc": "From P2-364 finish: the stone is now warm red-brown and matches the 2022-12-25 photo at 16:00 (value 0.61 against 0.60), but at 11:00 the west gate face reads value 0.40 against 0.60: shade, sky ambient and morning haze on west faces, not the stone. Also the inside's sandstone (red_fort_facade.gd F.RED #9a5341) is brighter orange than the new wall stone, and the ground behind the inside buildings reads darker in the wide view. Round 2 look rows of P2-364 (critic P2-364_r2.md): Chhatta Chowk goods and lettered boards, the sky-blue vault light at night, the Naubat Khana night flood. Owner shots: harness/design/reference/owner/2026-11-25_red_fort_day_dark_*.png.",
       "accept": [
