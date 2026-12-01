@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T08:52:20.166Z",
+  "updated": "2026-12-01T09:43:45.529Z",
   "phases": [
     {
       "id": "P0",
@@ -27969,11 +27969,12 @@
       "id": "P2-738",
       "phase": "P2",
       "title": "P2-704 round 2: male cheek reading, tan line, t1 swatch, skin board view",
-      "desc": "Follow-up of P2-704 (time-box, network cut). Items left after P2-704 attempt 2: (1) Add a board view and target frame for the skin lineup (harness/design/BENCHMARK.md) and run lookproof --set P2-704 then --compare P2-704, plus the random walk scripted checks (criteria 6 and 7 of P2-704). (2) Dusk faces read near black in skin_tones_dusk: keep the faces readable (luma 0.15 or more) or pick a dusk angle that lights them. (3) Anything P2-704 attempt 2 reports as left.",
+      "desc": "Follow-up of P2-704 (time-box, network cut). Items left after P2-704 attempt 2: (1) Add a board view and target frame for the skin lineup (harness/design/BENCHMARK.md) and run lookproof --set P2-704 then --compare P2-704, plus the random walk scripted checks (criteria 6 and 7 of P2-704). (2) Dusk faces read near black in skin_tones_dusk: keep the faces readable (luma 0.15 or more) or pick a dusk angle that lights them. (3) Anything P2-704 attempt 2 reports as left.  From P2-704 round 2: each face's own cheek is 15 to 20 percent off its swatch (male under by 15.6 to 19.2, female over by 13.4 to 19.4; the two faces' mean within 2.3 percent): his head hangs forward in idle_a. Bring each face within 10 percent. Make the skin_cost probe quieter (frame delta swings 0.05 to 0.2 ms under load).",
       "accept": [
         "lookproof --set P2-704 and --compare P2-704 pass, sheets read; random walk scripted checks pass",
         "Dusk tone sheet faces at luma 0.15 or more (printed)",
-        "typecheck, npm test and verify --quick green, 0 console errors"
+        "typecheck, npm test and verify --quick green, 0 console errors",
+        "mh_male and mh_female cheek luma each within 10 percent of every swatch in the day shot (printed)"
       ],
       "deps": [
         "P2-704"
