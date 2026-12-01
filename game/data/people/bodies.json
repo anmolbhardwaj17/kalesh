@@ -32,7 +32,8 @@
           0.011,
           0.006
         ]
-      }
+      },
+      "weight": 0
     },
     {
       "id": "woman_a",
@@ -49,7 +50,8 @@
           0.011,
           0.005
         ]
-      }
+      },
+      "weight": 0
     },
     {
       "id": "mh_male",
@@ -746,7 +748,7 @@
       "sex": "m",
       "standIn": false,
       "retarget": true,
-      "weight": 0,
+      "weight": 1,
       "parts": false,
       "lods": [
         {
@@ -777,7 +779,7 @@
       "sex": "f",
       "standIn": false,
       "retarget": true,
-      "weight": 0,
+      "weight": 1,
       "parts": false,
       "lods": [
         {
@@ -902,7 +904,7 @@
       "sex": "m",
       "standIn": false,
       "retarget": true,
-      "weight": 0,
+      "weight": 1,
       "parts": false,
       "lods": [
         {
@@ -934,7 +936,7 @@
       "sex": "f",
       "standIn": false,
       "retarget": true,
-      "weight": 0,
+      "weight": 1,
       "parts": false,
       "lods": [
         {
@@ -966,7 +968,7 @@
       "sex": "m",
       "standIn": false,
       "retarget": true,
-      "weight": 0,
+      "weight": 1,
       "parts": false,
       "lods": [
         {
@@ -997,7 +999,7 @@
       "sex": "f",
       "standIn": false,
       "retarget": true,
-      "weight": 0,
+      "weight": 1,
       "parts": false,
       "lods": [
         {
@@ -1028,7 +1030,7 @@
       "sex": "m",
       "standIn": false,
       "retarget": true,
-      "weight": 0,
+      "weight": 1,
       "parts": false,
       "lods": [
         {
@@ -1059,7 +1061,7 @@
       "sex": "f",
       "standIn": false,
       "retarget": true,
-      "weight": 0,
+      "weight": 1,
       "parts": false,
       "lods": [
         {
@@ -1090,7 +1092,7 @@
       "sex": "m",
       "standIn": false,
       "retarget": true,
-      "weight": 0,
+      "weight": 1,
       "parts": false,
       "lods": [
         {
@@ -1121,7 +1123,7 @@
       "sex": "f",
       "standIn": false,
       "retarget": true,
-      "weight": 0,
+      "weight": 1,
       "parts": false,
       "lods": [
         {
@@ -1214,7 +1216,7 @@
       "sex": "m",
       "standIn": false,
       "retarget": true,
-      "weight": 0,
+      "weight": 1,
       "parts": false,
       "lods": [
         {
@@ -1245,7 +1247,7 @@
       "sex": "f",
       "standIn": false,
       "retarget": true,
-      "weight": 0,
+      "weight": 1,
       "parts": false,
       "lods": [
         {
@@ -1412,7 +1414,7 @@
       "sex": "m",
       "standIn": false,
       "retarget": true,
-      "weight": 0,
+      "weight": 1,
       "parts": false,
       "lods": [
         {
@@ -1444,7 +1446,7 @@
       "sex": "m",
       "standIn": false,
       "retarget": true,
-      "weight": 0,
+      "weight": 1,
       "parts": false,
       "lods": [
         {
@@ -1476,7 +1478,7 @@
       "sex": "m",
       "standIn": false,
       "retarget": true,
-      "weight": 0,
+      "weight": 1,
       "parts": false,
       "lods": [
         {
@@ -1508,7 +1510,7 @@
       "sex": "f",
       "standIn": false,
       "retarget": true,
-      "weight": 0,
+      "weight": 1,
       "parts": false,
       "lods": [
         {
@@ -1572,7 +1574,7 @@
       "sex": "m",
       "standIn": false,
       "retarget": true,
-      "weight": 0,
+      "weight": 1,
       "parts": false,
       "lods": [
         {
@@ -1605,7 +1607,7 @@
       "sex": "m",
       "standIn": false,
       "retarget": true,
-      "weight": 0,
+      "weight": 1,
       "parts": false,
       "lods": [
         {
@@ -1638,7 +1640,7 @@
       "sex": "f",
       "standIn": false,
       "retarget": true,
-      "weight": 0,
+      "weight": 1,
       "parts": false,
       "lods": [
         {
@@ -1671,7 +1673,7 @@
       "sex": "m",
       "standIn": false,
       "retarget": true,
-      "weight": 0,
+      "weight": 1,
       "parts": false,
       "lods": [
         {
@@ -1703,7 +1705,7 @@
       "sex": "f",
       "standIn": false,
       "retarget": true,
-      "weight": 0,
+      "weight": 1,
       "parts": false,
       "lods": [
         {
@@ -1735,7 +1737,7 @@
       "sex": "m",
       "standIn": false,
       "retarget": true,
-      "weight": 0,
+      "weight": 1,
       "parts": false,
       "lods": [
         {
@@ -1767,7 +1769,7 @@
       "sex": "m",
       "standIn": false,
       "retarget": true,
-      "weight": 0,
+      "weight": 1,
       "parts": false,
       "lods": [
         {
@@ -1799,7 +1801,7 @@
       "sex": "m",
       "standIn": false,
       "retarget": true,
-      "weight": 0,
+      "weight": 1,
       "parts": false,
       "lods": [
         {
@@ -1831,7 +1833,7 @@
       "sex": "m",
       "standIn": false,
       "retarget": true,
-      "weight": 0,
+      "weight": 1,
       "parts": false,
       "lods": [
         {
@@ -1863,7 +1865,7 @@
       "sex": "m",
       "standIn": false,
       "retarget": true,
-      "weight": 0,
+      "weight": 1,
       "parts": false,
       "lods": [
         {
@@ -1895,7 +1897,7 @@
       "sex": "m",
       "standIn": false,
       "retarget": true,
-      "weight": 0,
+      "weight": 1,
       "parts": false,
       "lods": [
         {
@@ -1927,7 +1929,7 @@
       "sex": "m",
       "standIn": false,
       "retarget": true,
-      "weight": 0,
+      "weight": 1,
       "parts": false,
       "lods": [
         {
@@ -1959,7 +1961,7 @@
       "sex": "m",
       "standIn": false,
       "retarget": true,
-      "weight": 0,
+      "weight": 1,
       "parts": false,
       "lods": [
         {
@@ -1991,7 +1993,7 @@
       "sex": "m",
       "standIn": false,
       "retarget": true,
-      "weight": 0,
+      "weight": 1,
       "parts": false,
       "lods": [
         {
@@ -2023,7 +2025,7 @@
       "sex": "m",
       "standIn": false,
       "retarget": true,
-      "weight": 0,
+      "weight": 1,
       "parts": false,
       "lods": [
         {
@@ -2059,7 +2061,7 @@
       "sex": "m",
       "standIn": false,
       "retarget": true,
-      "weight": 0,
+      "weight": 1,
       "parts": false,
       "lods": [
         {

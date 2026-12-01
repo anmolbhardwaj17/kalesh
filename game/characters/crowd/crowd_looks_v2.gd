@@ -18,6 +18,15 @@ const FILTER_KEYS := ["tags", "role", "roles", "kind", "kinds", "faith", "religi
 const WARDROBE := "res://data/people/wardrobe.json"
 ## The bands the street draws now: a kid walks only with an adult, which the street can place from P2-709 (the swap).
 const STREET_BANDS := ["teen", "adult", "middle", "elder"]
+## (P2-709) A look whose hem is under this (rest metres) is Indian wear (a kurta, a kurti, a kurta set): v2 has no garment
+## for it yet (P2-714, P2-715), so a person who keeps a v1 look wears it on the plain outfit of its sex, the top's colour
+## painted down over the trousers to the hem (crowd_body.gdshaderinc).
+const INDIAN_HEM := 0.83
+const PLAIN_OUTFIT := {"m": "o1m", "f": "o1f"}
+## (P2-709) A uniform look worn on the outfit nearest its cut until the uniforms (P2-718).
+const UNIFORM_OUTFIT := {"auto_driver": "o3m", "guard": "o4m"}
+## The v1 age of a look -> the band whose bodies wear it.
+const AGE_BAND := {"young": "adult", "adult": "adult", "elder": "elder"}
 
 static var _wardrobe := {}
 
@@ -35,8 +44,9 @@ static func wardrobe() -> Dictionary:
 ## `female_share`, the same numbers in the same order as before v2.
 static func street_person(d: Dictionary, zone_id: String, hour: float, sex_want: String, female_share: float, tags: Array, rng: RandomNumberGenerator) -> Dictionary:
 	var area := area_of_zone(d, zone_id) if int(d.get("version", 1)) >= 2 else ""
-	# an area class is drawn by v2 on the street only when `live` (P2-708: off until P2-709 or the first Indian wear)
-	if area != "" and bool(((d.get("areaClasses", {}) as Dictionary).get(area, {}) as Dictionary).get("live", false)):
+	# an area class is drawn by v2 on the street only when `live` (P2-708: off until P2-709 or the first Indian wear);
+	# (P2-709) a spot only for a uniformed job (the auto stand's drivers, a guard) keeps its v1 uniform look until P2-718
+	if area != "" and not uniform_spot(d, tags) and bool(((d.get("areaClasses", {}) as Dictionary).get(area, {}) as Dictionary).get("live", false)):
 		# the person's numbers come from its own generator, seeded by as many of the zone's numbers as the v1 draw
 		# takes (18, 17 with a sex asked for), so where people stand and walk stays the zone's own sequence
 		var own := RandomNumberGenerator.new()
@@ -47,7 +57,7 @@ static func street_person(d: Dictionary, zone_id: String, hour: float, sex_want:
 		var rnd := PackedFloat32Array()
 		for k in RND:
 			rnd.append(own.randf())
-		var p := draw(d, wardrobe(), {"area": area, "hour": hour, "season": "summer", "sex": sex_want if sex_want in ["m", "f"] else "", "bands": STREET_BANDS}, rnd)
+		var p := draw(d, wardrobe(), {"area": area, "hour": hour, "season": "summer", "sex": sex_want if sex_want in ["m", "f"] else "", "bands": STREET_BANDS, "gaps": true}, rnd)
 		if not p.is_empty():
 			return p
 	var sex := sex_want if sex_want in ["m", "f"] else ("f" if rng.randf() < female_share else "m")
@@ -57,7 +67,51 @@ static func street_person(d: Dictionary, zone_id: String, hour: float, sex_want:
 	var r16 := PackedFloat32Array()
 	for k in 16:
 		r16.append(rng.randf())
-	return Looks.draw(d, Looks.weighted(list, rng.randf()), r16)
+	var v1 := Looks.draw(d, Looks.weighted(list, rng.randf()), r16)
+	# (P2-709) the v1 look on a dressed MakeHuman row of its age (the stand-in mannequins are off the street)
+	return dress_v1(d, wardrobe(), v1, str(AGE_BAND.get(str(v1.get("age", "adult")), "adult")), r16[5])
+
+
+## (P2-709) A spot whose every tag is a uniformed job (looks.json uniforms `job`): its people wear the job's uniform.
+static func uniform_spot(d: Dictionary, tags: Array) -> bool:
+	if tags.is_empty():
+		return false
+	var jobs := {}
+	for u: Dictionary in d.get("uniforms", []):
+		jobs[str(u.get("job", ""))] = true
+	for t: Variant in tags:
+		if not jobs.has(str(t)):
+			return false
+	return true
+
+
+## (P2-709) A person of a v1 look `p` put on a dressed row of `band` ({} rows: p as it was): the outfit is the one the
+## look's family wears (wardrobe.json `look`), the uniform's nearest cut, or for Indian wear and anything else the plain
+## outfit of its sex (the shader paints a kurta down to the look's hem). Adds row, body, outfit, band and gap true.
+static func dress_v1(d: Dictionary, wardrobe: Dictionary, p: Dictionary, band: String, r: float) -> Dictionary:
+	var sex := str(p.get("sex", "m"))
+	var lid := str(p.get("look", ""))
+	var outfit := str(UNIFORM_OUTFIT.get(lid, ""))
+	var hm: Variant = look(d, lid).get("hem", 1.0)
+	if outfit == "" and float(hm[1] if hm is Array else hm) >= INDIAN_HEM:
+		for o: Dictionary in wardrobe.get("outfits", []):
+			if str(o.get("look", "")) == lid and str(o.get("sex", sex)) == sex:
+				outfit = str(o.id)
+				break
+	var rows := []
+	if outfit != "":
+		rows = rows_of(d, wardrobe, {"outfits": [outfit]}, sex, band)
+	if rows.is_empty():
+		rows = rows_of(d, wardrobe, {"outfits": [PLAIN_OUTFIT.get(sex, "o1m")]}, sex, band)
+	if rows.is_empty():
+		return p
+	var row: Array = Looks.weighted(rows.map(func(x: Array) -> Array: return [x, x[3]]), r)
+	p["row"] = str(row[0])
+	p["body"] = str(row[1])
+	p["outfit"] = str(row[2])
+	p["band"] = band
+	p["gap"] = true
+	return p
 
 
 ## The band of the hour `h` (0..24) in looks.json `hours` ({name: [from, to)}, a range may wrap midnight).
@@ -164,7 +218,8 @@ static func _family_shares(d: Dictionary, t: Dictionary, cell: String, hour: Str
 
 ## The cells ("sex/band") a person may be drawn from: [[cell, share]], only cells whose built families cover minCover
 ## of their share (a cell not covered is dropped, its share is not handed to another). `sex` "" any; `bands` [] any.
-static func who(d: Dictionary, t: Dictionary, hour: String, sex: String, bands: Array) -> Array:
+## `gaps` (P2-709, the street): every cell, covered or not (draw wears an uncovered one in v1 Indian wear).
+static func who(d: Dictionary, t: Dictionary, hour: String, sex: String, bands: Array, gaps := false) -> Array:
 	var out := []
 	var shares: Dictionary = (t.get("who", {}) as Dictionary).get(hour, {})
 	var floor_cover := float(d.get("minCover", 0.15))
@@ -172,7 +227,7 @@ static func who(d: Dictionary, t: Dictionary, hour: String, sex: String, bands: 
 		var sb := cell.split("/")
 		if (sex != "" and sb[0] != sex) or (not bands.is_empty() and not bands.has(sb[1])):
 			continue
-		if float(shares[cell]) > 0.0 and cover(d, t, cell, hour) >= floor_cover:
+		if float(shares[cell]) > 0.0 and (gaps or cover(d, t, cell, hour) >= floor_cover):
 			out.append([cell, float(shares[cell])])
 	return out
 
@@ -185,13 +240,16 @@ static func draw(d: Dictionary, wardrobe: Dictionary, ctx: Dictionary, rnd: Pack
 	var hour := hour_name(d, float(ctx.get("hour", 15.0)))
 	var season := str(ctx.get("season", "summer"))
 	var t := tables(d, str(ctx.get("area", "")), season)
-	var cells := who(d, t, hour, str(ctx.get("sex", "")), ctx.get("bands", []))
+	var gaps := bool(ctx.get("gaps", false))
+	var cells := who(d, t, hour, str(ctx.get("sex", "")), ctx.get("bands", []), gaps)
 	if cells.is_empty():
 		return {}
 	var cell := str(Looks.weighted(cells, rnd[16]))
 	var sb := cell.split("/")
 	var sex := sb[0]
 	var band := sb[1]
+	if gaps and cover(d, t, cell, hour) < float(d.get("minCover", 0.15)):
+		return _gap(d, wardrobe, sex, band, hour, rnd)
 	var fams := _family_shares(d, t, cell, hour, true)
 	var fam: Dictionary = Looks.weighted(fams, rnd[17])
 	var lk := look(d, str(fam.look))
@@ -234,6 +292,33 @@ static func draw(d: Dictionary, wardrobe: Dictionary, ctx: Dictionary, rnd: Pack
 		group.append(adult)
 	p["group"] = group
 	return p
+
+
+## (P2-709) A person of a cell whose built families cover under minCover (the old city's middle-aged and elder women
+## until the salwar kameez and the sari, P2-715, P2-716): the street keeps them in a v1 Indian wear look of the band's
+## hair age (hem under INDIAN_HEM) on the band's own body, never drops them (owner: the street keeps its women and
+## elders).
+static func _gap(d: Dictionary, wardrobe: Dictionary, sex: String, band: String, hour: String, rnd: PackedFloat32Array) -> Dictionary:
+	var bdef: Dictionary = (d.get("ageBands", {}) as Dictionary).get(band, {})
+	var age := str(bdef.get("hairAge", "adult"))
+	var list := []
+	for l: Dictionary in d.get("looks", []):
+		if str(l.sex) != sex or not (l.get("ages", ["adult"]) as Array).has(age):
+			continue
+		var hm: Variant = l.get("hem", 1.0)
+		if float(hm[1] if hm is Array else hm) < INDIAN_HEM and float(l.get("weight", 1.0)) > 0.0:
+			list.append([l, float(l.get("weight", 1.0))])
+	if list.is_empty():
+		return {}
+	var p := Looks.draw(d, Looks.weighted(list, rnd[17]), rnd.slice(0, 16), age)
+	p["sex"] = sex
+	p["family"] = "v1:" + str(p.get("look", ""))
+	p["hour"] = hour
+	for k in ["head", "over", "beard"]:
+		p[k] = ""
+	p["accessories"] = []
+	p["group"] = []
+	return dress_v1(d, wardrobe, p, band, rnd[18])
 
 
 ## One item of `items` worn by the share table `shares` ({id: share of the sex}), only built ones; `with` ties an item

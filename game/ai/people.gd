@@ -341,7 +341,9 @@ func _draw_person(pos: Vector3, def: Dictionary) -> Dictionary:
 	var body_list: Array[String] = bodies.bodies_of(str(best.sex))
 	if body_list.is_empty():
 		return {}
-	best["body"] = body_list[_rng.randi() % body_list.size()]
+	var pick := _rng.randi()
+	# (P2-709) the dressed MakeHuman row the draw chose (looks v2 or a v1 look put on its age's row), when loaded
+	best["body"] = str(best.get("row", "")) if bodies.bodies.has(str(best.get("row", ""))) else body_list[pick % body_list.size()]
 	return best
 
 
@@ -381,7 +383,7 @@ func _add_stander(si: int, k: int) -> bool:
 	walk.mark(sl.pos.x, sl.pos.z, 0.45, true)
 	sl["static"] = walk.add_static(sl.pos.x, sl.pos.z)
 	_keys[str(p.key)] = int(_keys.get(str(p.key), 0)) + 1
-	people[id] = {"kind": "stand", "stand": si, "slot": k, "pos": sl.pos, "pose": pose, "key": p.key, "sex": p.sex, "age": p.age,
+	people[id] = {"kind": "stand", "stand": si, "slot": k, "pos": sl.pos, "pose": pose, "key": p.key, "sex": p.sex, "age": p.age, "gap": bool(p.get("gap", false)),
 		"look": p.look, "height": height, "build": p.build, "body": p.body, "clip": clip, "of": sl.of, "since": ticks, "heading": float(sl.heading)}
 	life.start_cycle(self, people[id], float(sl.get("seat", 0.0)))
 	return true
@@ -455,7 +457,7 @@ func _add_walker(pi: int, anywhere: bool, focus: Vector3) -> bool:
 	_w_lift[w] = float(c.ground) * scale
 	path_defs[pi].walkers = int(path_defs[pi].walkers) + 1
 	_keys[str(p.key)] = int(_keys.get(str(p.key), 0)) + 1
-	people[id] = {"kind": "walk", "walker": w, "home": pi, "pos": walk.w_pos[w], "pose": "walk", "key": p.key, "sex": p.sex, "age": p.age,
+	people[id] = {"kind": "walk", "walker": w, "home": pi, "pos": walk.w_pos[w], "pose": "walk", "key": p.key, "sex": p.sex, "age": p.age, "gap": bool(p.get("gap", false)),
 		"look": p.look, "height": p.height, "build": p.build, "body": p.body, "clip": clip, "walk_clip": clip, "idle_clip": idle,
 		"own": own, "rate": speed / own, "lift": float(c.ground) * scale, "still": 0.0, "since": ticks,
 		"idles": two, "cruise": speed, "cruise_rate": speed / own}

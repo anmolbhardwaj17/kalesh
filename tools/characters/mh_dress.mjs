@@ -242,7 +242,9 @@ export function outfitRows(bodies, wardrobe, only = []) {
   for (const b of bodies.bodies || []) {
     if (b.outfit || !(b.src || b.blend)) continue;
     for (const o of outfitsFor(wardrobe, b, only)) {
-    const row = { ...b, id: `${b.id}_${o.id}`, body: b.id, outfit: o.id, weight: 0 };
+    // (P2-709) a rewrite keeps the row's street weight (the swap turned the street's rows on); a new row starts off
+    const prev = (bodies.bodies || []).find((r) => r.id === `${b.id}_${o.id}`);
+    const row = { ...b, id: `${b.id}_${o.id}`, body: b.id, outfit: o.id, weight: prev?.weight ?? 0 };
     if (o.family) row.family = o.family;
     // the near level keeps the whole dressed mesh (body less the skin under the cloth, plus the garments), or (P2-707)
     // the outfit's `near` ceiling
