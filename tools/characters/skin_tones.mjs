@@ -1,0 +1,133 @@
+#!/usr/bin/env node
+// The skin tone sheet (P2-704): the eight tones of the dial beside their dated Delhi photos.
+// usage: node tools/characters/skin_tones.mjs [--shots dir] [--dusk dir] [--report file] [--calibrate] [--help]
+//   reads harness/design/reference/skin/tones.json (the swatches: the median cheek of each photo), the skin_tones
+//   scenario's shots skin_tone_<i>.png (--shots, default harness/reports/shots) and the cheek screen points it logged
+//   (--report, default harness/reports/latest.json); prints each tone's day cheek luma (linear, the median of a 9 px
+//   patch, both bodies) against its swatch and the difference in percent (criterion: within 10), and draws
+//   harness/reports/characters/skin_tones.jpg: per tone the photo's cheek crop, the swatch, the male and female faces
+//   at 1.5 m by day and (with --dusk dir, the skin_tones_dusk shots) at golden hour, plus the layer shots.
+//   --calibrate rewrites looks.json skinTones so each tone's day cheek moves onto its swatch (the swatch's hue at
+//   its albedo's luma times swatch luma over measured, in linear light) by the female face (mh_female_o1f stands square to the camera; the idle
+//   clip turns mh_male_o1m's head, so his cheek points land on the nose's side); rerun the scenario after.
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import sharp from 'sharp';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+const TONES = 'harness/design/reference/skin/tones.json';
+const LOOKS = 'game/data/people/looks.json';
+const OUT = 'harness/reports/characters/skin_tones.jpg';
+export const USAGE = 'usage: node tools/characters/skin_tones.mjs [--shots dir] [--dusk dir] [--report file] [--calibrate] [--help]';
+export const TOLERANCE = 0.1;
+
+export const toLin = (c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
+export const toSrgb = (c) => (c <= 0.0031308 ? c * 12.92 : 1.055 * c ** (1 / 2.4) - 0.055);
+export const luma = (rgb) => 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2];
+export const hexLin = (h) => [1, 3, 5].map((i) => toLin(parseInt(h.slice(i, i + 2), 16) / 255));
+export const linHex = (l) => '#' + l.map((c) => Math.round(Math.min(1, Math.max(0, toSrgb(c))) * 255).toString(16).padStart(2, '0')).join('');
+
+/** The linear median colour of a (2r+1) square patch of an RGB(A) raw buffer. */
+export function patchMedian(buf, w, ch, x, y, r) {
+  const px = [[], [], []];
+  for (let j = -r; j <= r; j++) {
+    for (let i = -r; i <= r; i++) {
+      const o = ((y + j) * w + (x + i)) * ch;
+      for (let k = 0; k < 3; k++) px[k].push(toLin(buf[o + k] / 255));
+    }
+  }
+  return px.map((a) => a.sort((p, q) => p - q)[a.length >> 1]);
+}
+
+function cheeksOf(report) {
+  const s = JSON.stringify(JSON.parse(fs.readFileSync(report, 'utf8')));
+  const i = s.indexOf('SKIN TONES ');
+  if (i < 0) throw new Error(`${report}: no SKIN TONES line (run verify --only skin_tones)`);
+  const j = s.indexOf('[', i);
+  let depth = 0;
+  let k = j;
+  for (; k < s.length; k++) {
+    if (s[k] === '[') depth++;
+    if (s[k] === ']' && --depth === 0) break;
+  }
+  return JSON.parse(s.slice(j, k + 1).replace(/\\"/g, '"'));
+}
+
+async function main() {
+  const args = process.argv.slice(2);
+  if (args.includes('--help')) return console.log(USAGE);
+  const opt = (n, d) => (args.indexOf(n) >= 0 ? args[args.indexOf(n) + 1] : d);
+  const shots = path.resolve(ROOT, opt('--shots', 'harness/reports/shots'));
+  const dusk = opt('--dusk', null);
+  const tones = JSON.parse(fs.readFileSync(path.join(ROOT, TONES), 'utf8'));
+  const cheeks = cheeksOf(path.resolve(ROOT, opt('--report', 'harness/reports/latest.json')));
+  const looks = JSON.parse(fs.readFileSync(path.join(ROOT, LOOKS), 'utf8'));
+  const rows = [];
+  let worst = 0;
+  for (const c of cheeks) {
+    const t = tones.tones[c.i];
+    const img = sharp(path.join(shots, `skin_tone_${c.i}.png`));
+    const { data, info } = await img.raw().toBuffer({ resolveWithObject: true });
+    // each face's two cheeks: the sunlit (brighter) one is read, as the photo's cheek is a lit one
+    const got = c.cheeks.map((pts) => pts.map(([x, y]) => patchMedian(data, info.width, info.channels, x, y, 4)).sort((p, q) => luma(q) - luma(p))[0]);
+    const sw = hexLin(t.hex);
+    const ls = got.map(luma);
+    const off = ls.map((l) => (l - luma(sw)) / luma(sw));
+    worst = Math.max(worst, ...off.map(Math.abs));
+    rows.push({ i: c.i, id: t.id, swatch: t.hex, swatchLuma: +luma(sw).toFixed(4), male: +ls[0].toFixed(4), female: +ls[1].toFixed(4), offPct: off.map((o) => Math.round(o * 1000) / 10), got, albedo: looks.skinTones[c.i] });
+  }
+  console.log('SKIN tone | swatch | swatch luma | male cheek | female cheek | off % (male, female) | albedo');
+  for (const r of rows) console.log(`SKIN ${r.id} | ${r.swatch} | ${r.swatchLuma} | ${r.male} | ${r.female} | ${r.offPct.join(', ')} | ${r.albedo}`);
+  console.log(`SKIN worst ${Math.round(worst * 1000) / 10}% (within ${TOLERANCE * 100}: ${worst <= TOLERANCE ? 'pass' : 'FAIL'})`);
+  if (args.includes('--calibrate')) {
+    looks.skinTones = rows.map((r) => {
+      const sw = hexLin(r.swatch);
+      const al = hexLin(r.albedo);
+      // one scale for all three channels: the swatch's hue is kept (a per channel match would undo the warm sun into a
+      // purple albedo, which a neutral light then shows)
+      const k = luma(sw) / Math.max(luma(r.got[1]), 1e-5);
+      const hue = sw.map((c) => c / luma(sw));
+      return linHex(hue.map((h) => h * luma(al) * k));
+    });
+    const text = fs.readFileSync(path.join(ROOT, LOOKS), 'utf8').replace(/"skinTones": \[[^\]]*\]/, `"skinTones": ${JSON.stringify(looks.skinTones)}`);
+    fs.writeFileSync(path.join(ROOT, LOOKS), text);
+    console.log(`SKIN calibrated skinTones ${JSON.stringify(looks.skinTones)}`);
+  }
+  // the sheet: per tone a row of the photo's cheek crop, the swatch, the day pair, the dusk pair
+  const W = 300;
+  const tiles = [];
+  for (const r of rows) {
+    const t = tones.tones[r.i];
+    const ph = path.join(ROOT, 'harness/design/reference/skin', t.photo);
+    const crop = await sharp(ph).extract({ left: Math.max(0, t.at[0] - 120), top: Math.max(0, t.at[1] - 120), width: 240, height: 240 }).resize(W, W).toBuffer();
+    const sw = await sharp({ create: { width: W, height: W, channels: 3, background: r.swatch } }).png().toBuffer();
+    const faces = async (dir) => {
+      const f = path.join(dir, `skin_tone_${r.i}.png`);
+      if (!fs.existsSync(f)) return sharp({ create: { width: 2 * W, height: W, channels: 3, background: '#222' } }).png().toBuffer();
+      return sharp(f).extract({ left: 300, top: 120, width: 1000, height: 500 }).resize(2 * W, W).toBuffer();
+    };
+    const row = [crop, sw, await faces(shots)];
+    if (dusk) row.push(await faces(path.resolve(ROOT, dusk)));
+    tiles.push(row);
+  }
+  const cols = dusk ? 6 : 4;
+  const comp = [];
+  tiles.forEach((row, y) => {
+    let x = 0;
+    for (const b of row) {
+      comp.push({ input: b, left: x, top: y * W });
+      x += b === row[0] || b === row[1] ? W : 2 * W;
+    }
+  });
+  fs.mkdirSync(path.dirname(path.join(ROOT, OUT)), { recursive: true });
+  await sharp({ create: { width: cols * W, height: rows.length * W, channels: 3, background: '#111' } }).composite(comp).jpeg({ quality: 86 }).toFile(path.join(ROOT, OUT));
+  console.log(`SKIN sheet ${OUT}`);
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  main().catch((e) => {
+    console.error(e.message);
+    process.exit(1);
+  });
+}

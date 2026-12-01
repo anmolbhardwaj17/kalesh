@@ -6,7 +6,7 @@ extends RefCounted
 
 const DATA := "res://data/people/looks.json"
 ## Texels of a look row (crowd_body.gdshader `look(k)`).
-const ROW_W := 10
+const ROW_W := 11
 const AGES := ["adult", "young", "elder"]
 
 static var _data := {}
@@ -103,7 +103,10 @@ static func draw(d: Dictionary, look: Dictionary, rnd: PackedFloat32Array) -> Di
 	var ages: Array = look.get("ages", ["adult"])
 	var age := str(_pick(ages, rnd[0]))
 	var hl: Dictionary = (d.get("hairline", {}) as Dictionary).get(sex, {})
-	var skin := _col(d.get("skin"), rnd[1], "#a86b45")
+	# P2-704: the tone dial over the measured ramp (skinTones), else the old list
+	var tone := rnd[1]
+	var skin := skin_tone(d, tone) if d.has("skinTones") else _col(d.get("skin"), rnd[1], "#a86b45")
+	var lay: Dictionary = d.get("skinLayers", {})
 	var hair := _col(d.get("hairGrey") if age == "elder" else d.get("hair"), rnd[2], "#1f1b1a")
 	var top := _col(look.get("top"), rnd[3], "#d9d4c6")
 	var top2 := _col(look.get("top2"), rnd[4], "#8a8478")
@@ -138,12 +141,36 @@ static func draw(d: Dictionary, look: Dictionary, rnd: PackedFloat32Array) -> Di
 		# 1 a bun, 2 a braid), the legs' cut (0 fitted, 1 straight, 2 a loose salwar or pyjama), the hair's thickness (m)
 		Color(clampf((build - 1.0) * 6.0, 0.0, 1.0) * (0.6 if sex == "f" else 1.0), hair_do, float(look.get("legs", 1)),
 			0.014 if sex == "f" else (0.005 if age == "elder" else 0.008)),
+		# P2-704: the skin layers (skin.gdshaderinc): tone, age (-1: the body's own, crowd_bodies.gd add), tan, blush
+		Color(tone, -1.0, _range(lay.get("tan"), fposmod(rnd[6] * 5.3 + rnd[13], 1.0), 0.3), _range(lay.get("blush"), fposmod(rnd[7] * 3.1 + rnd[14], 1.0), 0.3)),
 	]
 	var h := _range(look.get("height"), rnd[0] * 0.37 + rnd[5] * 0.63, 1.68)
 	if age == "elder":
 		h -= 0.02
 	return {"look": str(look.id), "sex": sex, "age": age, "key": "%s/%s/%s" % [look.id, top.linear_to_srgb().to_html(false), bottom.linear_to_srgb().to_html(false)],
 		"height": h, "build": build, "texels": px, "tags": look.get("tags", [])}
+
+
+## (P2-704) The dial's colour at `t` (0 light to 1 deep) on the skinTones ramp, linear (as the look texture holds it):
+## the two measured tones around it mixed in linear light.
+static func skin_tone(d: Dictionary, t: float) -> Color:
+	var ramp: Array = d.get("skinTones", [])
+	if ramp.is_empty():
+		return Color.html("#a86b45").srgb_to_linear()
+	var x := clampf(t, 0.0, 1.0) * float(ramp.size() - 1)
+	var i := mini(int(x), ramp.size() - 2) if ramp.size() > 1 else 0
+	var a := Color.html(str(ramp[i])).srgb_to_linear()
+	var b := Color.html(str(ramp[mini(i + 1, ramp.size() - 1)])).srgb_to_linear()
+	return a.lerp(b, x - float(i))
+
+
+## (P2-704) A look row with its skin set by hand (the tone sheet): `s` is [tone, age, tan, blush]; age -1 keeps the body's.
+static func with_skin(d: Dictionary, texels: PackedColorArray, s: Array) -> PackedColorArray:
+	var out := texels.duplicate()
+	var c := skin_tone(d, float(s[0]))
+	out[0] = Color(c.r, c.g, c.b, out[0].a)
+	out[10] = Color(float(s[0]), float(s[1]) if s.size() > 1 else -1.0, float(s[2]) if s.size() > 2 else 0.0, float(s[3]) if s.size() > 3 else 0.0)
+	return out
 
 
 ## A weighted choice of `choices` ([[item, weight]]) by r in 0..1.

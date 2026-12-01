@@ -14,6 +14,8 @@ const Life := preload("res://ai/people_life.gd")
 const BootPreload := preload("res://core/boot_preload.gd")
 const SHADER := preload("res://characters/crowd/crowd_body.gdshader")
 const DATA := "res://data/people/bodies.json"
+## (P2-704) the skin detail map of a sex (tools/characters/skin_build.mjs)
+const SKIN_DETAIL := "res://characters/crowd/skin/skin_detail_%s.png"
 ## Metres of hysteresis at a detail level's line, and how many people are checked for their level each tick.
 const HYST_M := 1.5
 const LEVEL_CHECKS := 48
@@ -246,6 +248,16 @@ func _add_body(built: Dictionary, bounds: AABB) -> void:
 		mat.set_shader_parameter("tailor_b", Vector3(float(cloth[0]), float(cloth[1]), 0.0))
 		var ax: Array = built.get("axes", [1.441, -0.066, 0.089, -0.02])
 		mat.set_shader_parameter("rest_axes", Vector4(float(ax[0]), float(ax[1]), float(ax[2]), float(ax[3])))
+	# P2-704: the skin layers (game/characters/skin.gdshaderinc): the detail map of the body's sex on the MakeHuman UV
+	# (tools/characters/skin_build.mjs), the shoulder joint's rest height and the rest height for the tan line
+	var sex := str(built.get("sex", "m"))
+	var detail := SKIN_DETAIL % ("f" if sex == "f" else "m")
+	var mh := id.begins_with("mh_")
+	if mh and ResourceLoader.exists(detail):
+		mat.set_shader_parameter("skin_detail", load(detail))
+		mat.set_shader_parameter("skin_uv", 1.0)
+	var axes0: Array = built.get("axes", [1.441])
+	mat.set_shader_parameter("skin_arm", Vector2(float(axes0[0]), rh))
 	var albedo := str(built.get("albedo", ""))
 	if albedo != "" and ResourceLoader.exists(albedo):
 		mat.set_shader_parameter("albedo_tex", load(albedo))
@@ -280,8 +292,22 @@ func _add_body(built: Dictionary, bounds: AABB) -> void:
 		levels.append({"mm": mm, "node": node, "people": PackedInt32Array(), "to": float((built.lod_to as PackedFloat32Array)[l])})
 	bodies[id] = {"id": id, "sex": str(built.get("sex", "m")), "paint": str(built.get("paint", "look")), "stand_in": bool(built.get("stand_in", false)),
 		"rest_height": float(built.rest_height), "clips": clips, "clip_ids": clip_ids, "material": mat, "levels": levels,
-		"lod_tris": built.lod_tris}
+		"lod_tris": built.lod_tris, "skin_age": skin_age(id)}
 	body_ids.append(id)
+
+
+## (P2-704) The skin age layer of a body (0 young to 1 old) by its MakeHuman row: the old bodies 1, the middle aged
+## 0.5, a blend toward an old body 0.6, a kid or teen 0, any other adult 0.15.
+static func skin_age(id: String) -> float:
+	if id.contains("_old") and not id.contains("mix_"):
+		return 1.0
+	if id.contains("mix_old"):
+		return 0.6
+	if id.contains("middle"):
+		return 0.5
+	if id.contains("kid") or id.contains("teen"):
+		return 0.0
+	return 0.15
 
 
 ## The body ids a person of `sex` may have.
@@ -331,7 +357,11 @@ func add(body: String, texels: PackedColorArray) -> int:
 	_gaze_img.set_pixel(id, 0, Color(0, 0, -1000.0, 0.3))
 	_gaze_dirty = true
 	for k in mini(texels.size(), Looks.ROW_W):
-		_look_img.set_pixel(k, id, texels[k])
+		var t := texels[k]
+		# P2-704: a skin age of -1 is the body's own (skin_age)
+		if k == 10 and t.g < 0.0:
+			t.g = float(bodies[body].get("skin_age", 0.0))
+		_look_img.set_pixel(k, id, t)
 	_look_dirty = true
 	count += 1
 	return id
