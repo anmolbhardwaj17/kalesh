@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:32.616Z",
+  "updated": "2026-12-01T20:15:32.842Z",
   "phases": [
     {
       "id": "P0",
@@ -7722,7 +7722,7 @@
     },
     {
       "id": "P2-113",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "One data pipeline command with a dependency chain (bake, plots, vegetation, landmarks)",
       "desc": "Makeshift today: the bake, npm run plots, npm run vegetation and npm run landmarks must be rerun by hand in the right order after any map change; a missed step leaves stale plots or trees on new roads (seen in P2-046 and P2-021). The main checkout's tiles are copied by hand from worktrees. Make one command (npm run world) that rebuilds only what is stale by a hash chain (OSM and repair data, then tiles, then plots, then vegetation, then landmark extents), refuses to run a later step on an earlier step's stale output, and writes one world hash the game, snapshot and playcopy check. Model sonnet. Final map 2026-11-16 (harness/design/map/roads/FINAL_MAP.md, decisions.md): the chain starts one step earlier: a change of the pilot's 2D graph runs the stitch and its checks again (harness/design/map/tools/roads_stitch.mjs, roads_times.mjs, roads_check_places.mjs) and then the frame stage, so final_network.json never names a baked id that is gone (P2-213 builds that step; this command calls it).",
       "accept": [
