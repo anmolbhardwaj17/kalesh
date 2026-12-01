@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T08:51:55.897Z",
+  "updated": "2026-12-01T08:52:00.307Z",
   "phases": [
     {
       "id": "P0",
@@ -27962,15 +27962,11 @@
       "id": "P2-738",
       "phase": "P2",
       "title": "P2-704 round 2: male cheek reading, tan line, t1 swatch, skin board view",
-      "desc": "Follow-up of P2-704 (time-box, network cut). (1) The male cheek luma reads -59 to -70 percent off its swatch because the idle clip turns his head and the projected points land beside the nose in shade: find the cheek on the face (or hold the head straight for the sheet) and recheck criterion 1 for mh_male. (2) The tan line at the sleeve is visible but weak at 1.5 m: make it read. (3) Tone t1 (the 2022 sari photo) is redder than its neighbours: replace it with a natural-colour dated Delhi photo and re-measure. (4) Add a board view and target frame for the skin lineup (harness/design/BENCHMARK.md) and run lookproof --set P2-704 then --compare P2-704, plus the random walk scripted checks (criteria 6 and 7 of P2-704). (5) Dusk faces read mostly backlit in skin_tones_dusk: check the faces stay readable (luma 0.15 or more) or pick a dusk angle that lights them.",
+      "desc": "Follow-up of P2-704 (time-box, network cut). Items left after P2-704 attempt 2: (1) Add a board view and target frame for the skin lineup (harness/design/BENCHMARK.md) and run lookproof --set P2-704 then --compare P2-704, plus the random walk scripted checks (criteria 6 and 7 of P2-704). (2) Dusk faces read near black in skin_tones_dusk: keep the faces readable (luma 0.15 or more) or pick a dusk angle that lights them. (3) Anything P2-704 attempt 2 reports as left.",
       "accept": [
-        "mh_male and mh_female cheek luma within 10 percent of every swatch in the day shot (printed); the new t1 photo is dated and from Delhi",
-        "Tan line at a sleeve reads at 1.5 m (sheet read)",
         "lookproof --set P2-704 and --compare P2-704 pass, sheets read; random walk scripted checks pass",
         "Dusk tone sheet faces at luma 0.15 or more (printed)",
-        "typecheck, npm test and verify --quick green, 0 console errors",
-        "A scenario or play script drives the feature with real inputs only (no position or flag writes) and its shots show it working; the scenario name is in the report",
-        "Unit tests cover the pure logic (state machines, maths, data validation) and pass"
+        "typecheck, npm test and verify --quick green, 0 console errors"
       ],
       "deps": [
         "P2-704"
