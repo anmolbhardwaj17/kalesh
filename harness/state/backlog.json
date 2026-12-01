@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:51.004Z",
+  "updated": "2026-12-01T20:15:51.231Z",
   "phases": [
     {
       "id": "P0",
@@ -20955,7 +20955,7 @@
     },
     {
       "id": "P2-485",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Bichhoo scrape and torn edges read as metal up close, dent cost judged in a quiet window",
       "desc": "Follow-up of partial P2-467 (critic 2026-11-27 harness/reports/critic/P2-467_r2.md: car_dents 6.88, wear 6). At 2.6 m the scrape reads as soot or mud: a thin bright primer and steel edge on 2 to 3 flakes per streak, a lighter streak core, no soot-brown (photo 07); torn grille and bumper edges get crisp bright metal (photos 00, 15); mind the frost line on light paint (P2-465 knowledge). Re-measure platform_dent_cost once at load 6 or less and print the contact reading; if the 4-dent margin stays near 0, set the line from the clean median. Can ride with the shared wear system (P2-482).",
       "accept": [
