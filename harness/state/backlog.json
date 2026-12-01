@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:47.331Z",
+  "updated": "2026-12-01T20:15:47.556Z",
   "phases": [
     {
       "id": "P0",
@@ -19445,7 +19445,7 @@
     },
     {
       "id": "P2-437",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "PD-01 surroundings: old city heights and fronts on the untouched blocks",
       "desc": "Look-judge PD-01 2026-11-25 (report harness/data/judge/PD-01/2026-11-25.json). Scope: the zone's untouched surroundings, outside the golden corridor (corridor game km x 0.660 to 0.740, y 4.620 to 4.800), on PD-01's tiles 2_-19, 2_-20, 3_-19, 3_-20; behind the corridor fixes. The judge's walk ran about 180 m north of the corridor (world z -4512 to -4529). Findings carried: 8 to 15 storey grey towers and four to six storey grey concrete blocks where the area board (2019 to 2026) and owner photos 03 and 05 (2025-10) show a 1 to 4 storey red-painted old city (v01, v02, v03, v04, v05, v06, v09, v12, v15, v18, v19, v21, v22, v23, v24); yellow-ochre plaster where the photos show red paint (v13); a cream balustrade with iron panels on the park edge where photo 01 shows the low red-painted wall (v14, v16, v20); a plain grey cracked compound wall (b02_out_day) and a cream to pink wall change at the PD-08 gate (b03_in_day); bare flat roofs with one black box (v03) and a bare dirt lot (v09); a thick plain plank awning and a black untextured underside (v20). Heights from the map where it has them, the area profile's cap otherwise, by restyle rings as task #5 does in the corridor. No footprint, road or block moves: a dirt lot stays a lot and gets lived-in ground (map locked; any such need goes to the owner as a question). The Jama Masjid cue at b03 is P2-023's. One bake at the end. Pillar: The city opens up.",
       "accept": [
