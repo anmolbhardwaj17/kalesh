@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:28.812Z",
+  "updated": "2026-12-01T20:15:29.035Z",
   "phases": [
     {
       "id": "P0",
@@ -6375,7 +6375,7 @@
     },
     {
       "id": "P2-085",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Tunnel polish: decal edges, mural repeat, kerb chips, lit facet",
       "desc": "From the P2-074 verifier and builder: feather rectangular decal patch edges on tunnel asphalt at 2 m; break the repeating tree motif across the ramp mural; vary kerb paint chip sizes; remove the lit triangular facet on wide tunnel roads near kerbs (strip light choice per road piece). Watch: tunnel_drive flaked once at load 190 (route tun-t3_67_1948, wheel 0.088 m off the surface near 83.6, -1981); if it fails at the gate, a P1 bug.",
       "accept": [
