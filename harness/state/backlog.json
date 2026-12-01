@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:16.738Z",
+  "updated": "2026-12-01T20:15:16.966Z",
   "phases": [
     {
       "id": "P0",
@@ -20437,9 +20437,10 @@
       ],
       "partial": {
         "at": "2026-11-26T21:52:31.543Z",
-        "reason": "Round 2 of 2: critic car_dents 6.88 (wear 6); scrape at 2.6 m reads as dirt, no bright primer or steel; torn nose edges lack bright metal; dent cost not judged in a clean window (4-dent margin about 0)",
+        "reason": "Parked by the golden street finish freeze (RP-159, DEFERRED.md); legacy so it holds no golden work. Was: Round 2 of 2: critic car_dents 6.88 (wear 6); scrape at 2.6 m reads as dirt, no bright primer or steel; torn nose edges lack bright metal; dent cost not judged in a clean window (4-dent margin about 0)",
         "followup": "P2-485",
-        "lane": "cars"
+        "lane": "main",
+        "legacy": true
       },
       "summary": "Scrape and chip colours from the paint's own value (dark gouge lip, mid-grey primer, dull steel, flakes), a 1.8 m streak band that reads at 6 m; bonnet tent and creases shade as painted metal; number plate bends with the bumper; dent lines 0.30 (4) and 0.55 (16) ms enforced, builder 0.293 and 0.527 at load 4.3; 8 car scenarios ok, 0 console errors; 24 draws, 263,594 triangles; verifier PARTIAL, critic harness/reports/critic/P2-467_r2.md",
       "done": "2026-11-26T21:52:31.543Z",
