@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:58.494Z",
+  "updated": "2026-12-01T20:15:58.731Z",
   "phases": [
     {
       "id": "P0",
@@ -22380,7 +22380,7 @@
     },
     {
       "id": "P2-534",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Library prop textures and script-made images by district (the big video memory owners)",
       "desc": "P2-510 left over. The kit residency set saves little (kits about 6 MB each). Library prop textures (assets/library, 204 MB, 47 files, loaded per kind, never freed) go through the same residency set, keyed by each tile's dress kinds. Images made in script (about 200 MB: rooms, surfaces, nets, render targets) need an owner breakdown with city('vram', {top}), then residency where it applies. Regenerate city_paths.json (gen_city_paths.mjs) so city_path_chandni_main_60 runs.",
       "accept": [
