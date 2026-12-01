@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:40.766Z",
+  "updated": "2026-12-01T20:15:40.991Z",
   "phases": [
     {
       "id": "P0",
@@ -16089,7 +16089,7 @@
     },
     {
       "id": "P2-331",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Body loft kit: a smooth skin from side, top and front profiles, rebuilt per level",
       "desc": "Car lane task: runs in .worktrees/cars, never touches golden street files. Read harness/design/VEHICLE_PLATFORM.md section 8 (steps 1 to 3 and 7, and the numbers table). This is the base of every body built in code, and the biggest risk of the platform, so it is proven on a plain test body first. Build game/vehicles/platform/body/loft.gd (pure, unit tested): the profile schema (JSON polylines in metres for the side lines, the top view lines, and corner radii and side lean per station), cross-sections with a fixed point count, the skin as a quad grid with its own (u, v) coordinates and normals from the surface, feature lines as two rows 8 mm apart, and levels made by building again with fewer stations and points. Build the audit `node tools/vehicles/audit.mjs <body>` (a headless script, geometry only): outline overlap against the profiles in side, front and top view, the largest angle between neighbouring faces on smooth skin, slivers, triangles per level, coplanar faults (game/world/props/prop_finish.gd `faults`). Add a stripe debug material and the views `bay_zebra_side` and `bay_zebra_front34`. Fixture: `test_saloon`, a three box saloon skin from made-up profiles with a curved roof, sides that lean in and a rounded nose. Skin only, no panels. Write the profile schema with one short example into VEHICLE_PLATFORM.md section 8.",
       "accept": [
