@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:16:11.962Z",
+  "updated": "2026-12-01T20:16:12.169Z",
   "phases": [
     {
       "id": "P0",
@@ -27472,7 +27472,7 @@
     },
     {
       "id": "P2-719",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Head accessories on bones: glasses, caps, turbans, helmets and bindis",
       "desc": "Plan P2-697 step 20 of 25 (decisions.md 2026-11-28 'Crowd and leads on the owner's MakeHuman bodies'). Rigid to the head bone, carried as hidden parts of the body rows. From the packs: glasses01 (CC0) optical frames, glasses02 (CC-BY) elvs_ladies_sunglass1 and punkduck_sport-sunglasses; hats01 jujube_newsboy_cap, hats03 elvs_male_flat_cap1 and elvs_slouchy_beanie1; hats02 culturalibre_motorcycle_helmet (CC0) and hats04 the bicycle helmet for riders. Made with the step 13 authoring path: two turbans (a Sikh dastar in two wraps and colours, a pagri for elders) and a baseball cap without a logo. The bindi is a forehead decal in the skin shader (step 5), on some women by data. Hair under a turban, cap or helmet is hidden. Respect rule: turbans with a real wrap and the same care, at real shares, never on hostile kinds only. Street check: golden_pd01_people day in the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km). Pillar: The city opens up.",
       "accept": [
