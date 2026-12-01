@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:16:01.936Z",
+  "updated": "2026-12-01T20:16:02.144Z",
   "phases": [
     {
       "id": "P0",
@@ -23153,7 +23153,7 @@
     },
     {
       "id": "P2-564",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Imported car critic rows and small details: Yatriga, Balloono, Ekko",
       "desc": "Checkpoint ee7ccae4: veh_mpv_yatriga 7.13, veh_hatch_balloono 7.25, veh_van_ekko 7.0 could not be recorded (not known object kinds): add their reality_scores rows as P2-448 did for veh_sedan_desire, then record the critic reports P2-449.md, P2-450.md, P2-451.md (in .worktrees/verify/harness/reports/critic/). Details: Yatriga roof rails and the chrome strip over the plate; Balloono tailgate chrome strip; Ekko lit head lamp a pure white blob at night (a lens read).",
       "accept": [
