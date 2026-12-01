@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:36.024Z",
+  "updated": "2026-12-01T20:15:36.248Z",
   "phases": [
     {
       "id": "P0",
@@ -12608,7 +12608,7 @@
     },
     {
       "id": "P2-250",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Dithered shadow edges and awning stripe aliasing in the current build",
       "desc": "From P2-084: the board's new dither band flags the current build at ig_base_c1, parked_auto_d2, gate_hardware_d2 and gali_paving_d15 (dithered shadow edges), and signs_gbroad_d15 (awning stripe aliasing); car_chase_night_d15 reads sheen 0.16 against 0.12. A render fix at the cause, judged on those board views.",
       "accept": [
