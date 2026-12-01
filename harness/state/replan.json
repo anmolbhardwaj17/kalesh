@@ -1907,6 +1907,18 @@
         "by": "orchestrator",
         "note": "Content pilot approved (owner 2026-12-01 'ok sure' to running the one-block trial): 16 tasks from plan_content_pilot.json added for the city lane; P2-742 first, then the pilot; P2-458, P2-562, P2-479 after it"
       }
+    },
+    {
+      "id": "RP-155",
+      "msg": "mmx4uw7ei",
+      "text": "but why has our system bacame so slow man, these used to be fast work, we are doing too much verification it seems",
+      "at": "2026-12-01T15:34:38.113Z",
+      "status": "done",
+      "done": {
+        "at": "2026-12-01T15:34:38.113Z",
+        "by": "orchestrator",
+        "note": "Mode LEAN CHECK added to project rules and decisions.md (commit 5f1c9905f)"
+      }
     }
   ]
 }
