@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:33.295Z",
+  "updated": "2026-12-01T20:15:33.519Z",
   "phases": [
     {
       "id": "P0",
@@ -7866,7 +7866,7 @@
     },
     {
       "id": "P2-118",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Mouse look while driving (free look with auto recentre)",
       "desc": "Owner 2026-11-15: 'when I move my mouse around while driving, the camera doesn't move.' The chase camera (game/camera/chase_camera.gd) ignores mouse input in vehicles. Add free look like GTA: the mouse (and right stick) orbits the camera around the vehicle (yaw full circle, pitch limited), it holds while the player looks, then eases back behind the vehicle after about 1.5 s of no input or when speed rises; look-behind key still works; no clipping through walls (use the existing collision and wall fade). Tune sensitivity like on-foot. Camera task: run a 5-run flakecheck.",
       "accept": [
