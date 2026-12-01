@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:33.519Z",
+  "updated": "2026-12-01T20:15:33.744Z",
   "phases": [
     {
       "id": "P0",
@@ -8721,7 +8721,7 @@
     },
     {
       "id": "P2-145",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "STYLE_BIBLE.md cut to what the target board cannot say; FIDELITY_BAR.md reconciled",
       "desc": "System audit S2, S16, S24. STYLE_BIBLE.md (41 KB, signed 10 Nov for the lean stylised B path) and FIDELITY_BAR.md (14 Nov, Watch Dogs 2 richness) pull in different directions. Cut STYLE_BIBLE.md to what pictures cannot say: palette numbers, budgets, the readability floor, the respect rules, prompt anchors. Mark its renderer limits (no SSR, no GI, no volumetric fog) as open until the render A/B on the golden street decides. Point both files at target_board.json as the source of truth for the look, and put the honest ceiling in FIDELITY_BAR.md. Update the rule registry rows that change.",
       "accept": [
