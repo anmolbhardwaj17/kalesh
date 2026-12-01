@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:42.103Z",
+  "updated": "2026-12-01T20:15:42.330Z",
   "phases": [
     {
       "id": "P0",
@@ -17343,7 +17343,7 @@
     },
     {
       "id": "P2-367",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "PD-07 zone study (Kagazi Bazaar and Kitab Sadak): blueprint, facts, fixed views, gali target frames, delta kinds, light slot",
       "desc": "Replan RP-73, light slot (no game run, no bake, no heavy lock; data, photos and docs only), so it may run now. Zone PD-07, Kagazi Bazaar and Kitab Sadak (invented names, the real Chawri Bazar and Nai Sarak), tiles -2_-17, -1_-17, 0_-17, -1_-18, area chandni_chowk_galis (sheet and layout study exist; studygate says blueprint MISSING and no target frames). Block sheet: brass, paper, wedding cards, schoolbooks; the deepest Metro station; anchor the crossroads with the Metro stair and the brass pots stacked to the first floor; the M01 gali shortcut runs through it; M04, M08, M58 use it. Work like P2-158 did for PD-01, shorter: (1) harness/data/blueprints/chandni_chowk_galis.json with a `pd07` place (format _format.json): the lane section per lane (widths from the sheet: Chawri Bazar about 8 to 10 m before parking, bazaar lanes about 4 m, small galis 2.5 to 3.5 m) against final_network.json, plots both sides, the crossroads anchor, wires, parking, `per100m.props` and `per100m.life`; (2) facts in the area facts file (checkable, like pd01_*); (3) a PD-07 row in harness/data/zone_views.json (shape in the zone scripts task) with 6 to 8 eye views (1.7 m, one at 1.4 m in an auto down the shortcut) and one top view, plus the views as board views pd07_<view>_<light> in benchmark.json at hours 15, 19, 22; (4) a target board entry for the old city lane (harness/data/target_board.json, kind of P2-143): per light 2 game frames from the local games folder (craft) and 2 dated Delhi photos of these lanes from Commons with licence (content), zones PD-07, PD-05, PD-06; the owner signs it on the Board page (a notice, never wait); (5) the delta list: kinds the plots want that asset set PD-01 lacks (asset_library.mjs plans PD-01), at most 6, the rest polish rows; (6) the shop trades with a card id each, new trades named tex_room_chandni_chowk_galis_<trade>_net and _night for the art task. Pillar: The city opens up (and the M01 shortcut, pillar 2).",
       "accept": [
