@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:18.318Z",
+  "updated": "2026-12-01T20:15:18.540Z",
   "phases": [
     {
       "id": "P0",
@@ -22292,9 +22292,10 @@
       "started": "2026-11-27T06:24:01.590Z",
       "partial": {
         "at": "2026-11-27T06:49:01.453Z",
-        "reason": "Row cost needs a body pack (box mules); ladder rig has no steering linkage yet; car cost with body on not measured",
+        "reason": "Parked by the golden street finish freeze (RP-159, DEFERRED.md); legacy so it holds no golden work. Was: Row cost needs a body pack (box mules); ladder rig has no steering linkage yet; car cost with body on not measured",
         "followup": "P2-532",
-        "lane": "cars"
+        "lane": "main",
+        "legacy": true
       },
       "summary": "Steering rack and tie rods on the monocoque rigs (test_rig_steer 182 checks: rods meet rack and arm in every pose, nothing in a tyre); hatch lower arm clears the tyre at full lock plus bump (0 vertices, was 18 at 18.3 mm) by a longer arm neck, turning circle kept 9.6 m; rack end stop at full lock. Strut rig 23 draw calls (was 20), budget raised in decisions.md. Checked (orchestrator): platform_mono_rig and fwd_accel ok with 0 console errors, godot test 481/0",
       "done": "2026-11-27T06:49:01.453Z",
