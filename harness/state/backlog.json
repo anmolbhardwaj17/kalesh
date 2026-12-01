@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T02:11:27.177Z",
+  "updated": "2026-12-01T03:02:56.646Z",
   "phases": [
     {
       "id": "P0",
@@ -27726,7 +27726,9 @@
       "kind": "feature",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "From P2-702: pick the Mixamo walk_a and sit_b for the MakeHuman rows (left out for size); mh_male still carries the loco, UAL and CMU motion-test clips: remove them (Mixamo only, owner 2026-11-29). Size budget 40 MB for rig/crowd, now 38.7 MB: stand, sit and squat at 10 keys a second."
+      ],
       "created": "2026-11-28T21:37:33.055Z",
       "type": "system"
     },
