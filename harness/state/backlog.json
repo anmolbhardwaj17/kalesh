@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:45.295Z",
+  "updated": "2026-12-01T20:15:45.522Z",
   "phases": [
     {
       "id": "P0",
@@ -17956,7 +17956,7 @@
     },
     {
       "id": "P2-387",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "ST-01 in day, dusk and night: the lamp mast cluster, the lit station front and the gate floodlit",
       "desc": "Replan RP-73. Zone ST-01, views in zone_views.json. Shoot the ST-01 views at --time=15, 19 and 22 with life on, on the shared light rig (P2-164). The forecourt is lit from the tall mast cluster and the station front; Ajmeri Gate is floodlit as the real one is; no light without a source. One round rule; leftovers as rows on the district polish batch. Checks: zone_views.js zone=ST-01 at three times; no verify --quick (checkpoint). Pillar: Filmi, never cheap.",
       "accept": [
