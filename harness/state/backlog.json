@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:38.735Z",
+  "updated": "2026-12-01T20:15:38.972Z",
   "phases": [
     {
       "id": "P0",
@@ -13272,7 +13272,7 @@
     },
     {
       "id": "P2-271",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Bench by area: red sandstone bench at India Gate and Kartavya Path, other kinds per district, each judged against its own area's photos",
       "desc": "Owner 2026-11-19 on the Props page (plot_bench 5.3 Redo, judged against a blue cast iron park bench photo): 'different areas will have different kind of these, like India Gate will have different, park can have different, some other region can have different, because for sure India Gate has sandstone, this reddish look bench only'. One bench kind is placed in 156 spots across the pilot and scored against one photo from another place. Split plot_bench into area variants in the asset library (India Gate and Kartavya Path: the red sandstone slab bench of the redevelopment; city parks: cast iron and wooden slat; old city: plain stone or concrete ledge), placed by the area profile, and give each variant reference photos from its own area so the score compares like with like. Build in code as real meshes with the material library.",
       "accept": [
