@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:29.259Z",
+  "updated": "2026-12-01T20:15:29.485Z",
   "phases": [
     {
       "id": "P0",
@@ -6435,7 +6435,7 @@
     },
     {
       "id": "P2-087",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Recognisable buildings the GTA way: Statesman House, Palika Kendra and the area's famous everyday buildings",
       "desc": "Decision 2026-11-15 'Recognisable buildings, the GTA way'. (1) Per pilot area, finalise the list of distinctive everyday buildings (start from the decision's candidates, check each against dated photos and the P2-078 layout studies, add any the studies show; Statesman House and Palika Kendra first, the owner named them). (2) Promote them in the landmark registry from marker to signature (hero if they dominate a view), with real position, footprint, height and orientation. (3) Build each from 4 or more dated photos with the landmark parts kit on real materials (the hard material rule): silhouette and massing, facade rhythm (fins, grids, balconies, window bands), colour and material, rooftop features (water tanks, signs, crowns), ground floor and forecourt; changed slightly with a parody name (harness/design/areas/parody_names.md), no real logos. (4) For any that the parts kit cannot carry (a strong curved or sculpted form), add a model card or a facade image card in Needs-you. Proof: per building a sheet of the game at 15 and 60 m next to a dated photo from a similar angle, scored on REALITY_MATCH; a Delhiite should name it at a glance. Owner 2026-11-15: landmarks must hold up close, not only from a distance: India Gate today is flat panels with no carving, no inscriptions (INDIA, the soldiers' names), plain cornices. Each recognisable building gets a close-detail pass (1 to 3 m and 10 m) checked by the benchmark's close-detail tier: real proportions, carved relief and lettering (normal or parallax detail where geometry is too costly), weathered stone, steps, plaques, lights.",
       "accept": [
