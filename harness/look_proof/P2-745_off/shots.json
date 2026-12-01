@@ -1,0 +1,97 @@
+{
+  "views": {
+    "cp_street_eye": {
+      "file": "cp_street_eye.png",
+      "at": "2026-12-01T18:42:32.083Z",
+      "query": "debug=1&verify=1",
+      "error": null
+    },
+    "ito_junction": {
+      "file": "ito_junction.png",
+      "at": "2026-12-01T18:42:42.558Z",
+      "query": "debug=1&verify=1",
+      "error": null
+    },
+    "city_flyover_ramp": {
+      "file": "city_flyover_ramp.png",
+      "at": "2026-12-01T18:42:52.791Z",
+      "query": "debug=1&verify=1",
+      "error": null
+    },
+    "gali_foot": {
+      "file": "gali_foot.png",
+      "at": "2026-12-01T18:43:32.587Z",
+      "query": "debug=1&verify=1",
+      "error": "script harness/verify/scripts/city_look_gali.js: into the gali: stuck at 92.1 of 255 m (1195.11, 219.54, -4162.06)"
+    },
+    "india_gate_lawns": {
+      "file": "india_gate_lawns.png",
+      "at": "2026-12-01T18:43:43.538Z",
+      "query": "debug=1&verify=1",
+      "error": null
+    },
+    "city_busiest_40m": {
+      "file": "city_busiest_40m.png",
+      "at": "2026-12-01T18:43:55.992Z",
+      "query": "debug=1&verify=1",
+      "error": null
+    },
+    "car_closeup": {
+      "file": "car_closeup.png",
+      "at": "2026-12-01T18:44:23.661Z",
+      "query": "debug=1&verify=1",
+      "error": null
+    },
+    "street_eye": {
+      "file": "street_eye.png",
+      "at": "2026-12-01T18:44:33.637Z",
+      "query": "debug=1&verify=1",
+      "error": null
+    },
+    "junction": {
+      "file": "junction.png",
+      "at": "2026-12-01T18:44:43.661Z",
+      "query": "debug=1&verify=1",
+      "error": null
+    },
+    "flyover_ramp": {
+      "file": "flyover_ramp.png",
+      "at": "2026-12-01T18:44:54.105Z",
+      "query": "debug=1&verify=1",
+      "error": null
+    },
+    "hud_play": {
+      "file": "hud_play.png",
+      "at": "2026-12-01T18:45:07.119Z",
+      "query": "debug=1&verify=1",
+      "error": null
+    },
+    "busiest_40m": {
+      "file": "busiest_40m.png",
+      "at": "2026-12-01T18:45:20.845Z",
+      "query": "debug=1&verify=1",
+      "error": null
+    },
+    "landmark_tiers": {
+      "file": "landmark_tiers.png",
+      "at": "2026-12-01T18:45:34.640Z",
+      "query": "debug=1&verify=1",
+      "error": null
+    },
+    "area_blocks_30m": {
+      "file": "area_blocks_30m.png",
+      "at": "2026-12-01T18:45:51.231Z",
+      "query": "debug=1&verify=1",
+      "error": null
+    },
+    "on_foot_bazaar": {
+      "file": "on_foot_bazaar.png",
+      "at": "2026-12-01T18:46:06.717Z",
+      "query": "debug=1&verify=1",
+      "error": null
+    }
+  },
+  "commit": "6394cf3f5",
+  "gl": "Godot 4.7.2.stable Apple M2 Pro (Apple8) (metal, forward_plus)",
+  "at": "2026-12-01T18:46:07.312Z"
+}
