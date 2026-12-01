@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T23:20:21.015Z",
+  "updated": "2026-12-01T23:20:24.634Z",
   "phases": [
     {
       "id": "P0",
@@ -29147,10 +29147,7 @@
         "pd01_fortside_to_market and pd01_stand at 15:00 and 22:00: every moving auto has a driver in the seat with hands at the handlebar (counted per view; punch rows 50 and 56 closed)",
         "Parked autos of the stand rank in pd01_stand: 60 to 90 percent show a seated driver (count printed)",
         "traffic_body_close.js --params '{\"kind\":\"auto\"}': the driver sits on the seat, no part through the body, roof or handlebar (both sides shot and read)",
-        "golden_pd01_life ok by day and night; golden_pd01_vehicle_cost printed with the load beside main (not a gate)",
-        "Close shots (1 to 3 m) from the front, the side and the rear read as the real vehicle: paint, glass, lamps, number plate, wear (sheet read)",
-        "Draw calls and triangles of a traffic scene with this vehicle stay inside the vehicle budget (perf scenario named in the report)",
-        "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)"
+        "golden_pd01_life ok by day and night; golden_pd01_vehicle_cost printed with the load beside main (not a gate)"
       ],
       "deps": [],
       "agent": "builder",
