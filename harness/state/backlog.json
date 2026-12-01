@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:27.684Z",
+  "updated": "2026-12-01T20:15:27.911Z",
   "phases": [
     {
       "id": "P0",
@@ -5367,7 +5367,7 @@
     },
     {
       "id": "P2-057",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Image quality: anti-aliasing for wires, railings and grilles, measured and chosen",
       "desc": "FIDELITY_BAR.md row 14. With dense wires, railings and grilles (P2-010, P2-036), thin detail crawls without AA. Measure on the busiest city views and a moving frame sequence at 60 km/h: none, FXAA, SMAA (Godot 4.7), MSAA 2x and TAA (1.23 ms measured in P0). Choose the cheapest that stops the crawl on wires at 20 to 60 m and railings at the play camera, inside the 10 ms frame; if it does not fit, propose a measured trade (the afternoon heat shimmer first) in decisions.md. Write the numbers to harness/reports/arch/aa.json.",
       "accept": [
