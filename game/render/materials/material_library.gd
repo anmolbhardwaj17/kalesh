@@ -170,6 +170,10 @@ static func surface(id: String, opts := {}) -> ShaderMaterial:
 			m.set_shader_parameter("flood_shadow", sm)
 	# the day's bounce off the sunlit ground in front of a monument's face (`bounce`, P2-422)
 	m.set_shader_parameter("bounce", float(opts.get("bounce", 0.0)))
+	# (P2-428) the dust on a monument's stone at walking range (`near_dust`) and its night wash's colour (`flood_tint`)
+	m.set_shader_parameter("near_dust", float(opts.get("near_dust", 0.0)))
+	var ft: Variant = opts.get("flood_tint", Color(1.0, 0.78, 0.56))
+	m.set_shader_parameter("flood_tint", Vector3(ft.r, ft.g, ft.b) if ft is Color else Vector3(float(ft[0]), float(ft[1]), float(ft[2])))
 	# (P2-371 round 2) an owner's surface image by asset id (`image`: [id, metres a repeat, strength]; lib_surface
 	# `img_on`): the image over its own mean, laid over the tint. Not delivered yet: the procedural surface alone.
 	var im: Variant = opts.get("image")
@@ -232,7 +236,7 @@ const LANDMARK_PLASTER := {"cp_circle": "kit_limewash"}
 ## is off for it, as its fixed buff turned the dark stone olive.
 const LANDMARK_STONE_OPTS := {"india_gate": {"courses": [0.95, 1.9, 0.014, 1.5], "wear": 0.15},
 	"red_fort": {"courses": [0.5, 1.4, 0.018, 0.0], "wear": 0.85, "age": [1.0, 0.0, 0.9, 0.0], "tone2": Color("#dad5d0"),
-		"weather": [1.8, 0.9, 0.9, 0.85], "bounce": 1.6},
+		"weather": [1.8, 0.9, 0.9, 0.85], "bounce": 1.6, "near_dust": 0.75, "flood_tint": [1.0, 0.86, 0.72]},
 	# (P2-371 round 2, the orchestrator: "a long flat beige brick wall, like a fort wall, not the white marble face"):
 	# Gurdwara Sis Ganj Sahib's front in white marble slabs 0.6 m by 1.2 m with hairline joints, the owner's marble image
 	# (tex_marble_white_gurudwara) laid over the tint, kept clean (a temple's marble is washed: faint runs, a light film
@@ -271,6 +275,8 @@ const LANDMARK_LODGE := {"wear": 0.85, "age": [1.0, 0.0, 0.8, 0.65]}
 ## 1.4 m blocks read as a sandstone wall at 2 m, the photos show coursed rubble a third that size.
 ## Round 2 (the critic: "crack lines drawn like snake marks", "stains are soft blobs"): the lime's wear 0.6 to 0.3, which
 ## halves its patches, and its hairline cracks a fifth as strong (`hairline`).
+## (P2-428) The Chhatta Chowk's lime lit at night by the bay lamps and shop tubes under its vault, times its albedo.
+const FORT_BAZAAR_LAMPLIT := 0.24
 const FORT_LIME := {"wear": 0.3, "hairline": 0.2, "contact": 1, "age": [1.0, 0.0, 0.7, 0.35], "render": [3.0, 0.1, 1.0, 9.0]}
 const FORT_MARBLE := {"courses": [0.6, 1.2, 0.004, 0.0], "wear": 0.25, "age": [1.0, 0.0, 0.4, 0.15], "tone2": Color("#e0dfd8")}
 const FORT_RUBBLE := {"courses": [0.3, 0.55, 0.01, 0.0], "wear": 0.8, "age": [1.0, 0.0, 0.8, 0.5], "tone2": Color("#9a9894")}
@@ -306,6 +312,11 @@ static func fort_interior(fort: Dictionary, matte: Material) -> Dictionary:
 	out["plaster"] = tag(matte.duplicate(), "kit_limewash", FORT_LIME.duplicate(true))
 	out["marble"] = tag(matte.duplicate(), "kit_stone", FORT_MARBLE.duplicate(true))
 	out["rubble"] = tag(matte.duplicate(), "kit_stone", FORT_RUBBLE.duplicate(true))
+	# (P2-428) the Chhatta Chowk's lime inside its vault: no floods' wash (none stand under the vault), lit at night only
+	# by its own lamps and shop tubes (`lamplit`, a warm share of its albedo; the critic: "vault lit sky blue inside a roof")
+	var baz := FORT_LIME.duplicate(true)
+	baz["lamplit"] = FORT_BAZAAR_LAMPLIT
+	out["bazaar"] = tag(matte.duplicate(), "kit_limewash", baz)
 	return out
 ## The painted render of a plinth of the plots (P2-298 round 2, the Lal Qila fence; the critic: "a smooth soft-noise
 ## render with no joint or pore"): a cut joint every 1.8 m, each panel its own coat, pores and pits, paint flaked to
