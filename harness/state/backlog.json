@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:44.603Z",
+  "updated": "2026-12-01T20:15:44.833Z",
   "phases": [
     {
       "id": "P0",
@@ -17873,7 +17873,7 @@
     },
     {
       "id": "P2-384",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "ST-01 delta props through intake, scored in one critic batch (luggage piles, porter trolleys, the lamp mast cluster and the rest of the delta list)",
       "desc": "Replan RP-73. Zone ST-01, area gb_road_ajmeri_gate. Build only the kinds of the ST-01 delta list (at most 6; the study names them, for example luggage piles and bundles, porter trolleys, the tall lamp mast with its cluster of heads, the taxi and auto rank boards, queue barriers) as code meshes through the asset library intake (P2-150), with the prop rules (real scale, ground contact, wear, budgets). One critic batch for all of them (one reality.mjs critic run); 7.0 or more with no line under 6 is placeable (one round rule); a kind under 7.0 gets its one fix round inside this task, then stays off the street as a polish row. No verify --quick (checkpoint). Pillar: The city opens up.",
       "accept": [
