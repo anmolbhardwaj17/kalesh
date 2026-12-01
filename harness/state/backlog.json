@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:33.744Z",
+  "updated": "2026-12-01T20:15:33.979Z",
   "phases": [
     {
       "id": "P0",
@@ -8847,7 +8847,7 @@
     },
     {
       "id": "P2-149",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "One shared definition per prop kind (lamps in 9 files, railings in 7, cars in 6)",
       "desc": "From P2-110 (skipped, replaced by the asset library) and system audit S1. Consolidate the prop code so each kind is one shared definition addressed by its library id: lamps (9 files), railings (7), cars (6), gates (3), kerbs (4), signs (5), barricade (2), trees (2); booth, guard hut and site hut become their own kinds instead of one shared box. Placement code asks the library for a kind and never builds a prop inline. No visual change in this task.",
       "accept": [
