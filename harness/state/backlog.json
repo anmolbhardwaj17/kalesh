@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:16:03.971Z",
+  "updated": "2026-12-01T20:16:04.180Z",
   "phases": [
     {
       "id": "P0",
@@ -23602,7 +23602,7 @@
     },
     {
       "id": "P2-581",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Buildings and plots beyond the pilot, part 3: Lutyens west, the South spine, Hauz Khas and Mehrauli and the Ridge in the composite bake",
       "desc": "Same pipeline as parts 1 and 2 for RL-02 to RL-04, RL-S1 to RL-S3, RL-H1 (Vijay Chowk, Raisina Hill, Rashtrapati Bhavan, North and South Block, Parliament House sites), SS-01 to SS-07 (with the Safdarjung Tomb site on Lodhi Road), HM-01 to HM-07, HM-S1, RG-01 to RG-04, RG-H1. Forest and ruin blocks keep their open ground (the ridge_forest and ruins_park sets build no frontage). Batches B8, B9, B14, B15, B16, B17, B18 and B19 of harness/design/ZONE_BATCHES.md wait for it. Pillar: The city opens up.",
       "accept": [
