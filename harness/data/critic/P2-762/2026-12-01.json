@@ -1,0 +1,366 @@
+{
+  "_doc": "Critic report (P2-260, recorded by node harness/bin/reality.mjs critic; do not edit). The scores of a verifier or critic, recorded as scorer critic in harness/data/reality_scores.json.",
+  "role": "verifier",
+  "task": "P2-762",
+  "commit": "6f943dec1",
+  "sha": "6f943dec1832fad5a424dc1c4da3b566fb3621c8",
+  "date": "2026-12-01",
+  "hash": "b94740ba94b97ce2",
+  "from": "harness/reports/critic/P2-762.md",
+  "imported": "2026-12-01T18:18:55.838Z",
+  "recorded": [
+    "hair_m_side_part",
+    "hair_m_crop",
+    "hair_m_slick",
+    "hair_m_kid",
+    "hair_f_braid",
+    "hair_f_bun",
+    "hair_f_long",
+    "hair_f_bob",
+    "hair_f_kid",
+    "hair_colour_grey",
+    "hair_colour_white",
+    "hair_colour_henna",
+    "crowd_man_a",
+    "crowd_woman_a"
+  ],
+  "skipped": [],
+  "objects": [
+    {
+      "id": "hair_m_side_part",
+      "scores": {
+        "shape": 7,
+        "size": 7.5,
+        "material": 7,
+        "wear": 6,
+        "detail": 7,
+        "mounting": 7.5,
+        "light": 7,
+        "game": 7.5
+      },
+      "why": {
+        "shape": "smooth cap with parting reads as a real cut (hair_close_front r1c1",
+        "size": "sits on the skull",
+        "material": "dusk sheen lifts it off a flat black (hair_dusk",
+        "wear": "clean cap, no oil or dust",
+        "detail": "thin strand relief at the back",
+        "mounting": "no gap at the nape",
+        "light": "soft rim at dusk, still dark at day",
+        "game": "right for Delhi men"
+      },
+      "note": "clean and believable, no wear"
+    },
+    {
+      "id": "hair_m_crop",
+      "scores": {
+        "shape": 7.5,
+        "size": 7.5,
+        "material": 7,
+        "wear": 6,
+        "detail": 7.5,
+        "mounting": 7.5,
+        "light": 7,
+        "game": 7.5
+      },
+      "why": {
+        "shape": "curly crop reads as short curls, front and back (r1c2, back r1c2",
+        "size": "right",
+        "material": "curls catch some light",
+        "wear": "clean",
+        "detail": "curl strands show at 1.5 m",
+        "mounting": "ok",
+        "light": "ok",
+        "game": "common cut"
+      },
+      "note": "the strongest male style"
+    },
+    {
+      "id": "hair_m_slick",
+      "scores": {
+        "shape": 7,
+        "size": 7.5,
+        "material": 7,
+        "wear": 6,
+        "detail": 7,
+        "mounting": 7.5,
+        "light": 7,
+        "game": 7.5
+      },
+      "why": {
+        "shape": "swept fringe with side lock reads (r1c3",
+        "size": "right",
+        "material": "dusk sheen shows strands (hair_dusk c2",
+        "wear": "no oil or dust",
+        "detail": "strand lines visible",
+        "mounting": "ok",
+        "light": "ok",
+        "game": "ok"
+      },
+      "note": "fine"
+    },
+    {
+      "id": "hair_m_kid",
+      "scores": {
+        "shape": 7,
+        "size": 7.5,
+        "material": 7,
+        "wear": 6,
+        "detail": 6.5,
+        "mounting": 7.5,
+        "light": 7,
+        "game": 7.5
+      },
+      "why": {
+        "shape": "short with a parting, boy reads as a child (r3c3",
+        "size": "ok",
+        "material": "ok",
+        "wear": "clean",
+        "detail": "smooth",
+        "mounting": "ok",
+        "light": "ok",
+        "game": "ok"
+      },
+      "note": "fine"
+    },
+    {
+      "id": "hair_f_braid",
+      "scores": {
+        "shape": 7.5,
+        "size": 7.5,
+        "material": 7.5,
+        "wear": 6.5,
+        "detail": 7.5,
+        "mounting": 7.5,
+        "light": 7.5,
+        "game": 7.5
+      },
+      "why": {
+        "shape": "plait reads from front and back, weave visible (back r2c1, dusk",
+        "size": "width and length right",
+        "material": "glossy plait with sheen at dusk",
+        "wear": "tidy",
+        "detail": "weave visible at 1.5 m",
+        "mounting": "ok at the nape",
+        "light": "sheen at dusk",
+        "game": "the most Delhi style"
+      },
+      "note": "best of the set"
+    },
+    {
+      "id": "hair_f_bun",
+      "scores": {
+        "shape": 7,
+        "size": 7.5,
+        "material": 7,
+        "wear": 6,
+        "detail": 7,
+        "mounting": 7.5,
+        "light": 7,
+        "game": 7.5
+      },
+      "why": {
+        "shape": "low bun with parting reads (r2c2",
+        "size": "ok",
+        "material": "ok",
+        "wear": "clean",
+        "detail": "bun round, parting line",
+        "mounting": "ok",
+        "light": "ok",
+        "game": "ok"
+      },
+      "note": "fine"
+    },
+    {
+      "id": "hair_f_long",
+      "scores": {
+        "shape": 6.5,
+        "size": 7,
+        "material": 6.5,
+        "wear": 6,
+        "detail": 6.5,
+        "mounting": 6,
+        "light": 6.5,
+        "game": 7
+      },
+      "why": {
+        "shape": "back hem is now a long sawtooth of dark spikes (back r2c3, r3c1, dusk back); front still ends in short dark clumps on the chest (front r2c3, r3c1",
+        "size": "long enough",
+        "material": "sheen helps at dusk, flat at day",
+        "wear": "no wear",
+        "detail": "strands visible but the hem is clumpy",
+        "mounting": "hem lies on the dress and reads as shards at 1.5 m front and back",
+        "light": "dark mass at day",
+        "game": "common style"
+      },
+      "note": "tapered a little but the hem is still ragged, the known open fault"
+    },
+    {
+      "id": "hair_f_bob",
+      "scores": {
+        "shape": 7,
+        "size": 7.5,
+        "material": 7,
+        "wear": 6,
+        "detail": 6.5,
+        "mounting": 7.5,
+        "light": 7,
+        "game": 7
+      },
+      "why": {
+        "shape": "back now rounded, reads as a bob not a helmet (back r2c4",
+        "size": "ok",
+        "material": "ok",
+        "wear": "clean",
+        "detail": "smooth blunt edge, no strands",
+        "mounting": "ok",
+        "light": "ok",
+        "game": "ok"
+      },
+      "note": "fixed, still smooth"
+    },
+    {
+      "id": "hair_f_kid",
+      "scores": {
+        "shape": 7,
+        "size": 7.5,
+        "material": 7,
+        "wear": 6,
+        "detail": 7,
+        "mounting": 7.5,
+        "light": 7,
+        "game": 7.5
+      },
+      "why": {
+        "shape": "side sweep and twin plaits read (r3c4, back r3c4",
+        "size": "ok",
+        "material": "ok",
+        "wear": "clean",
+        "detail": "plaits show weave",
+        "mounting": "ok",
+        "light": "ok",
+        "game": "ok"
+      },
+      "note": "fine"
+    },
+    {
+      "id": "hair_colour_grey",
+      "scores": {
+        "shape": 6.5,
+        "size": 7.5,
+        "material": 7.5,
+        "wear": 6.5,
+        "detail": 6.5,
+        "mounting": 7.5,
+        "light": 6.5,
+        "game": 7
+      },
+      "why": {
+        "shape": "same short shell, only the colour says elder",
+        "size": "ok",
+        "material": "now a cool silver, no olive (hair_colours c4, male_old",
+        "wear": "patchy mottle reads as age but a little marbled",
+        "detail": "marble blotches on the side",
+        "mounting": "ok",
+        "light": "flat at day",
+        "game": "grey by age present"
+      },
+      "note": "colour fix landed"
+    },
+    {
+      "id": "hair_colour_white",
+      "scores": {
+        "shape": 6.5,
+        "size": 7.5,
+        "material": 7.5,
+        "wear": 6.5,
+        "detail": 6.5,
+        "mounting": 7.5,
+        "light": 6.5,
+        "game": 7
+      },
+      "why": {
+        "shape": "same shell",
+        "size": "ok",
+        "material": "bright cool white, no yellow (c5",
+        "wear": "bluish blotches read slightly dirty",
+        "detail": "mottle",
+        "mounting": "ok",
+        "light": "flat",
+        "game": "rare but real"
+      },
+      "note": "fine"
+    },
+    {
+      "id": "hair_colour_henna",
+      "scores": {
+        "shape": 6.5,
+        "size": 7.5,
+        "material": 7,
+        "wear": 6.5,
+        "detail": 6.5,
+        "mounting": 7.5,
+        "light": 7,
+        "game": 7
+      },
+      "why": {
+        "shape": "same shell, rust reads as henna (c3, c6",
+        "size": "ok",
+        "material": "rust with a little sheen",
+        "wear": "no root fade",
+        "detail": "no roots",
+        "mounting": "ok",
+        "light": "takes warm light",
+        "game": "Delhi elders use henna"
+      },
+      "note": "fine"
+    },
+    {
+      "id": "crowd_man_a",
+      "scores": {
+        "shape": 7.5,
+        "size": 7.5,
+        "material": 7,
+        "wear": 6.5,
+        "detail": 7,
+        "mounting": 7.5,
+        "light": 6.5,
+        "game": 7
+      },
+      "why": {
+        "shape": "head, eyes, brows and hair cut read; faces still near clones",
+        "size": "right on the bodies",
+        "material": "skin tone follows the swatch in skin_tones_street (builder 8.1 percent in walk_c), flat skin without pores",
+        "wear": "no marks except male_old",
+        "detail": "eyes, brows and hair strands read at 1.5 m",
+        "mounting": "hair and eyes clean",
+        "light": "hair still dark at day, skin matte",
+        "game": "reads as a person"
+      },
+      "note": "tone fit is better than P2-706"
+    },
+    {
+      "id": "crowd_woman_a",
+      "scores": {
+        "shape": 7.5,
+        "size": 7.5,
+        "material": 7,
+        "wear": 6.5,
+        "detail": 7,
+        "mounting": 6.5,
+        "light": 6.5,
+        "game": 7
+      },
+      "why": {
+        "shape": "braid, bun, bob and long styles give a readable head",
+        "size": "ok",
+        "material": "tone close to the swatch",
+        "wear": "no wear",
+        "detail": "eyes, brows and plait read",
+        "mounting": "the long hem lies on the dress",
+        "light": "flat at day",
+        "game": "reads as a woman"
+      },
+      "note": "long open hem still holds mounting at 6.5"
+    }
+  ]
+}
