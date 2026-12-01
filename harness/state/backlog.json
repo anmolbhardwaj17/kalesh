@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:23.819Z",
+  "updated": "2026-12-01T20:15:24.044Z",
   "phases": [
     {
       "id": "P0",
@@ -3230,7 +3230,7 @@
     },
     {
       "id": "P2-028",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Credits: OSM attribution and every source credit in the game",
       "desc": "ODbL asks for attribution, and every other source and asset licence must be credited (TECH.md \"World pipeline\"; DELHI_WORLD.md section 8 item 8). Show \"© OpenStreetMap contributors\" on the title screen stand-in and wherever the game shows a map, and add a credits screen that is generated from data so a new source cannot be missed: every credit line of data/SOURCES.json (OSM, Overture, GEDTM30, Copernicus GLO-30 if used, Wikidata) plus an asset licence file (the Quaternius CC0 library, the four CC0 sounds, fonts under OFL when added). The menus of P3 link to the same screen. Add a short doc note on how the repaired map data is published as ODbL asks, as a release step for P14. Pillar: the city opens up (the real city is built on open data, and says so).",
       "accept": [
