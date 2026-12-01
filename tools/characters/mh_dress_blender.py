@@ -28,7 +28,7 @@ from bl_ext.blender_org.mpfb.services.humanservice import HumanService
 from bl_ext.blender_org.mpfb.services.targetservice import TargetService
 
 SLOTS = {'skin': 0, 'top': 1, 'bottom': 2, 'feet': 3, 'over': 4, 'head': 5, 'hand': 6,
-         'eye': 7, 'lash': 8, 'teeth': 9, 'tongue': 10}
+         'eye': 7, 'lash': 8, 'teeth': 9, 'tongue': 10, 'hair': 11}
 # the slot rides in the colour's red as slot / SLOT_SCALE (P2-705: 16, so the face parts' slots 7 to 10 fit under 1)
 SLOT_SCALE = 16.0
 
@@ -77,12 +77,14 @@ def select_only(objs, active):
     bpy.context.view_layer.objects.active = active
 
 
-def paint_slot(obj, slot):
+def paint_slot(obj, slot, style=0):
+    # P2-706: a hair style's index (game/data/people/hair.json) rides in the green as style / SLOT_SCALE
     me = obj.data
     attr = me.color_attributes.get('slot') or me.color_attributes.new(name='slot', type='FLOAT_COLOR', domain='POINT')
     v = SLOTS[slot] / SLOT_SCALE
+    g = style / SLOT_SCALE
     for d in attr.data:
-        d.color = (v, 0.0, 0.0, 1.0)
+        d.color = (v, g, 0.0, 1.0)
     me.color_attributes.active_color = attr
     me.color_attributes.render_color_index = me.color_attributes.find('slot')
 
@@ -107,32 +109,113 @@ def covered(human, clothes):
     mw = human.matrix_world
     trees = []
     for c in clothes:
-        cw = c.matrix_world
-        pts = [cw @ v.co for v in c.data.vertices]
-        bm = bmesh.new()
-        bm.from_mesh(c.data)
-        hem = set()
-        for e in bm.edges:
-            if e.is_boundary:
-                hem.update(x.index for x in e.verts)
-        bm.free()
-        kd = KDTree(max(1, len(hem)))
-        for i in hem:
-            kd.insert(pts[i], i)
+        cl = Cloth(c)
+        kd = KDTree(max(1, len(cl.hem)))
+        for i in cl.hem:
+            kd.insert(cl.pts[i], i)
         kd.balance()
-        trees.append((BVHTree.FromPolygons(pts, [list(p.vertices) for p in c.data.polygons]), kd, bool(hem)))
+        trees.append((cl, kd))
     out = set()
     for v in me.vertices:
         co = mw @ v.co
-        for tree, kd, has_hem in trees:
-            hit = tree.find_nearest(co, COVER_M)
-            if hit[0] is None or (co - hit[0]).dot(hit[1]) >= POKE_OUT_M:
+        for cl, kd in trees:
+            hit = cl.tree.find_nearest(co, COVER_M)
+            if hit[0] is None:
                 continue
-            if has_hem and kd.find(hit[0])[2] < HEM_KEEP_M:
+            off = co - hit[0]
+            d = off.dot(hit[1])
+            if d >= POKE_OUT_M:
+                continue
+            if cl.hem and kd.find(hit[0])[2] < HEM_KEEP_M:
+                continue
+            # P2-706 round 2: skin beyond an opening (the chest in a tee's scoop collar, the arm past a sleeve end) has
+            # its nearest point on the open edge and lies off to its side: it shows, so it is never taken (taken, it
+            # left jagged notches of missing skin inside every man's collar at 1.5 m); the same test as Cloth.under
+            if beyond_opening(cl, hit, off, d):
                 continue
             out.add(v.index)
             break
     return out
+
+
+def beyond_opening(cl, hit, off, d):
+    lat = (off - hit[1] * d).length
+    if lat < max(UNDER_LAT_M, -d):
+        return False
+    for a, b in cl.open.get(hit[2], ()):
+        p, t = intersect_point_line(hit[0], cl.pts[a], cl.pts[b])
+        if 0.0 <= t <= 1.0 and (p - hit[0]).length < ON_EDGE_M:
+            return True
+    return False
+
+
+# P2-706 round 2: a garment's own delete group (its .mhclo delete_verts, made for MakeHuman's default body) also takes
+# skin that shows through its openings once the garment is fitted, pushed and flared here (the tee's scoop collar:
+# jagged notches of missing skin on every man at 1.5 m). The probe finds the deleted vertices beyond an opening or at a
+# hem on KEEP_SHARE of the bodies or more; they are taken out of the delete groups for every body (one topology).
+KEEP_SHARE = 0.5
+
+
+def mask_removed(human):
+    """(removed by the delete masks, removed by the other masks) as sets of the unmasked mesh's vertex indices."""
+    dele = set()
+    other = set()
+    groups = {g.index: g.name for g in human.vertex_groups}
+    member = {}
+    for v in human.data.vertices:
+        for g in v.groups:
+            if g.weight > 0.0:
+                member.setdefault(groups[g.group], set()).add(v.index)
+    n = len(human.data.vertices)
+    for m in human.modifiers:
+        if m.type != 'MASK' or not m.vertex_group:
+            continue
+        inside = member.get(m.vertex_group, set())
+        if m.invert_vertex_group:
+            dele |= inside
+        else:
+            other |= set(range(n)) - inside
+    return dele, other
+
+
+def shown_deleted(human, clothes, cand):
+    """The vertices of `cand` beyond a garment's opening or at its hem (they show; deleted, they leave a hole)."""
+    mw = human.matrix_world
+    trees = []
+    for c in clothes:
+        cl = Cloth(c)
+        kd = KDTree(max(1, len(cl.hem)))
+        for i in cl.hem:
+            kd.insert(cl.pts[i], i)
+        kd.balance()
+        trees.append((cl, kd))
+    out = set()
+    verts = human.data.vertices
+    for i in cand:
+        co = mw @ verts[i].co
+        best = None
+        for cl, kd in trees:
+            hit = cl.tree.find_nearest(co, COVER_M)
+            if hit[0] is not None and (best is None or hit[3] < best[0][3]):
+                best = (hit, cl, kd)
+        if best is None:
+            continue
+        hit, cl, kd = best
+        off = co - hit[0]
+        d = off.dot(hit[1])
+        if beyond_opening(cl, hit, off, d) or (cl.hem and kd.find(hit[0])[2] < HEM_KEEP_M):
+            out.add(i)
+    return out
+
+
+def unmask(human, keep):
+    """Takes `keep` (unmasked vertex indices) out of every delete group, so the masks leave them on the body."""
+    if not keep:
+        return
+    ids = list(keep)
+    for m in human.modifiers:
+        if m.type == 'MASK' and m.invert_vertex_group and m.vertex_group in human.vertex_groups:
+            human.vertex_groups[m.vertex_group].remove(ids)
 
 
 def conservative(me, keep_out):
@@ -466,10 +549,36 @@ def transfer_weights(human, clothes, rig):
 LASH_OFF_M = 0.0004
 
 
+def no_delete(mhclo):
+    """A copy of `mhclo` beside it without its delete_verts block (the same file when it has none)."""
+    import os
+    with open(mhclo) as f:
+        lines = f.read().split('\n')
+    if not any(l.strip() == 'delete_verts' for l in lines):
+        return mhclo
+    out = []
+    skip = False
+    for l in lines:
+        if l.strip() == 'delete_verts':
+            skip = True
+            continue
+        if skip and l.strip() and all(_num(x) or x == '-' for x in l.split()):
+            continue
+        skip = False
+        out.append(l)
+    to = mhclo[:-len('.mhclo')] + '_kalesh_keep.mhclo'
+    with open(to, 'w') as f:
+        f.write('\n'.join(out))
+    return to
+
+
 def add_face(human, parts):
     out = []
     for g in parts:
-        c = HumanService.add_mhclo_asset(g['mhclo'], human, asset_type='Clothes', subdiv_levels=0, material_type='NONE',
+        # P2-706 round 2: a hair style's delete_verts are dropped: every style is a hidden part of one body, so one
+        # style's cut (culturalibre_hair_05) left a hole in every man's scalp and broke his far level's simplify
+        src = no_delete(g['mhclo']) if g['slot'] == 'hair' else g['mhclo']
+        c = HumanService.add_mhclo_asset(src, human, asset_type='Clothes', subdiv_levels=0, material_type='NONE',
                                          set_up_rigging=True, interpolate_weights=True, import_subrig=False, import_weights=True)
         c['kalesh_slot'] = g['slot']
         c['kalesh_id'] = g['id']
@@ -477,6 +586,7 @@ def add_face(human, parts):
         c['kalesh_src_tris'] = int(g.get('trisSource', 0))
         c['kalesh_squash'] = float(g.get('squash', 0.0))
         c['kalesh_back'] = float(g.get('back', 0.0))
+        c['kalesh_style'] = int(g.get('style', 0))
         out.append(c)
     return out
 
@@ -536,7 +646,7 @@ def finish_face(human, parts):
             while c.modifiers.find('decimate') > 0:
                 bpy.ops.object.modifier_move_up(modifier='decimate')
             bpy.ops.object.modifier_apply(modifier='decimate')
-        paint_slot(c, c['kalesh_slot'])
+        paint_slot(c, c['kalesh_slot'], c['kalesh_style'])
         c.data.materials.clear()
         mat = bpy.data.materials.get('slot_' + c['kalesh_slot']) or bpy.data.materials.new('slot_' + c['kalesh_slot'])
         c.data.materials.append(mat)
@@ -545,7 +655,7 @@ def finish_face(human, parts):
     return rows
 
 
-def dress(body, outfit, extra=None, probe=False):
+def dress(body, outfit, extra=None, probe=False, keep=None):
     t0 = time.time()
     human, rig = recreate(body['settings'])
     before = len(evaluated_points(human))
@@ -565,11 +675,14 @@ def dress(body, outfit, extra=None, probe=False):
     select_only([human], human)
     if human.data.shape_keys:
         bpy.ops.object.shape_key_remove(all=True, apply_mix=True)
+    if probe:
+        # round 2: both in the unmasked mesh's indices (main maps the covered set through the masks)
+        dele, other = mask_removed(human)
+        return covered(human, clothes), shown_deleted(human, clothes, dele - other)
+    unmask(human, keep)
     for m in list(human.modifiers):
         if m.type == 'MASK':
             bpy.ops.object.modifier_apply(modifier=m.name)
-    if probe:
-        return covered(human, clothes)
     removed = 0
     if extra:
         removed = len(extra)
@@ -647,6 +760,15 @@ def decimate_part(g, out_dir):
     mod.use_collapse_triangulate = True
     select_only([o], o)
     bpy.ops.object.modifier_apply(modifier='decimate')
+    # P2-706: a decimated hair card leaves faces of no area and loose vertices that an importer drops, so the .mhclo
+    # rows would outnumber the vertices: take them out here
+    bm = bmesh.new()
+    bm.from_mesh(o.data)
+    bmesh.ops.dissolve_degenerate(bm, dist=1e-6, edges=bm.edges[:])
+    bmesh.ops.delete(bm, geom=[v for v in bm.verts if not v.link_faces], context='VERTS')
+    bm.to_mesh(o.data)
+    bm.free()
+    o.data.update()
     kd = KDTree(len(orig))
     for i, co in enumerate(orig):
         kd.insert(co, i)
@@ -708,14 +830,20 @@ def main():
             o['face'] = parts
     # pass 1: the covered skin of each outfit on every body of the delivery, intersected, kept conservative
     extra = {}
+    keeps = {}
     t1 = time.time()
     for oid, probe in job.get('cover', {}).items():
         votes = {}
+        shown = {}
         for b in probe['bodies']:
-            for i in dress(b, probe['outfit'], probe=True):
+            cov, sh = dress(b, probe['outfit'], probe=True)
+            for i in cov:
                 votes[i] = votes.get(i, 0) + 1
+            for i in sh:
+                shown[i] = shown.get(i, 0) + 1
         need = math.ceil(COVER_SHARE * len(probe['bodies']))
-        common = set(i for i, n in votes.items() if n >= need)
+        keep = set(i for i, n in shown.items() if n >= math.ceil(KEEP_SHARE * len(probe['bodies'])))
+        keeps[oid] = keep
         human, rig = recreate(probe['bodies'][0]['settings'])
         for g in probe['outfit']['garments']:
             HumanService.add_mhclo_asset(g['mhclo'], human, asset_type='Clothes', subdiv_levels=0, material_type='NONE',
@@ -723,11 +851,22 @@ def main():
         select_only([human], human)
         if human.data.shape_keys:
             bpy.ops.object.shape_key_remove(all=True, apply_mix=True)
+        # the covered votes are unmasked indices: kept through the masks (with `keep` taken out of them) by rank
+        dele, other = mask_removed(human)
+        gone = (dele - keep) | other
+        rank = {}
+        for i in range(len(human.data.vertices)):
+            if i not in gone:
+                rank[i] = len(rank)
+        common = set(rank[i] for i, n in votes.items() if n >= need and i in rank)
+        unmask(human, keep)
         for m in list(human.modifiers):
             if m.type == 'MASK':
                 bpy.ops.object.modifier_apply(modifier=m.name)
+        if len(human.data.vertices) != len(rank):
+            raise RuntimeError('cover %s: %d vertices after the masks, %d by rank' % (oid, len(human.data.vertices), len(rank)))
         extra[oid] = conservative(human.data, common or set())
-        print('MH_DRESS_COVER %s %d covered on %d or more of %d bodies, %d removed' % (oid, len(common), need, len(probe['bodies']), len(extra[oid])), flush=True)
+        print('MH_DRESS_COVER %s %d covered on %d or more of %d bodies, %d removed; %d kept out of the delete groups (they show)' % (oid, len(common), need, len(probe['bodies']), len(extra[oid]), len(keep)), flush=True)
     rows = []
     cover_s = round(time.time() - t1, 2)
     for body in job['bodies']:
@@ -743,7 +882,7 @@ def main():
                 row['gapMm'] = round(max(gaps) * 1000.0, 4)
                 row['meanGapMm'] = round(sum(gaps) / len(gaps) * 1000.0, 5)
             row['bones'] = len(rig.data.bones) if rig else 0
-            row['outfits'] = [dress(body, o, extra.get(o['id'])) for o in body.get('outfits', [])]
+            row['outfits'] = [dress(body, o, extra.get(o['id']), keep=keeps.get(o['id'])) for o in body.get('outfits', [])]
         except Exception as e:  # one body that fails is a fail row, not a crash of the run
             import traceback
             row['error'] = '%s: %s' % (type(e).__name__, e)
@@ -752,7 +891,7 @@ def main():
         rows.append(row)
         print('MH_DRESS_BODY %s' % json.dumps({k: row.get(k) for k in ('name', 'gapMm', 'error', 'seconds')}), flush=True)
     with open(argv[1], 'w') as f:
-        json.dump({'rows': rows, 'cover': {k: len(v) for k, v in extra.items()}, 'coverSeconds': cover_s}, f)
+        json.dump({'rows': rows, 'cover': {k: len(v) for k, v in extra.items()}, 'kept': {k: len(v) for k, v in keeps.items()}, 'coverSeconds': cover_s}, f)
     print('MH_DRESS_DONE %d' % len(rows))
 
 

@@ -358,6 +358,79 @@ if (P.faceSheet || P.faceEyes || P.facePose) {
   }
   if (!P.facePose) S.log('FACES', JSON.stringify(out.faces));
 }
+// P2-706: the hair (game/data/people/hair.json, crowd_hair.gdshader). `hairSheet` true: each body of `hairBodies`
+// alone at 1.5 m (head and shoulders, fov 34), in each of its styles (`hairStyles` {body: [index...]}), seen front
+// three quarters and from the back, walking (walk_c at phase 0.25) or standing (`hairClip`): shots
+// hair_<tag>_<body>_<style>_<front|back>. `hairCols` true: mh_male_o1m in the side parting in each colour of
+// looks.json hairColours: hair_<tag>_col_<i>. `hairGroup` true: 8 people of mixed bodies and drawn styles at 8 m and
+// 1.5 m: hair_<tag>_group_8m and _group_1m5. `hairTag` names the light (day); `hairHeading` (180) turns the people and
+// puts the camera before them (270: facing the golden hour sun).
+if (P.hairSheet || P.hairCols || P.hairGroup) {
+  const HAT = [AT[0], AT[1], AT[2] - 96];
+  const tag = P.hairTag || 'day';
+  const hd = P.hairHeading ?? 180;
+  const rad = (hd * Math.PI) / 180;
+  const face = [Math.sin(rad), -Math.cos(rad)];
+  const side = [face[1], -face[0]];
+  const clip = P.hairClip || 'walk_c';
+  const phase = P.hairPhase ?? 0.25;
+  const cam = (dist, eye, lookY, turn, fov) => {
+    const a = (turn * Math.PI) / 180;
+    const dx = face[0] * Math.cos(a) + side[0] * Math.sin(a);
+    const dz = face[1] * Math.cos(a) + side[1] * Math.sin(a);
+    return D.setCamera({ pos: [HAT[0] + dx * dist, eye, HAT[2] + dz * dist], target: [HAT[0], lookY, HAT[2]], fov });
+  };
+  out.hair = [];
+  const one = async (name, body, extra, dist, turn, fov, yFrac) => {
+    const probe = await D.people('sheet', { at: HAT, bodies: [body], n: 1, clips: [clip], phase, rest: true, heading: hd, seed: 7, ...extra });
+    if (!probe || probe.error) { problems.push(`${name}: ${JSON.stringify(probe)}`); return; }
+    const h = probe.info?.bodies?.[body]?.restHeight || 1.7;
+    const y = h * (yFrac ?? 0.9);
+    await cam(dist, y + 0.05, y, turn, fov);
+    await S.frames(2);
+    const s = await D.people('sheet', { at: HAT, bodies: [body], n: 1, clips: [clip], phase, rest: true, heading: hd, seed: 7, ...extra });
+    if (!s || s.error) { problems.push(`${name}: ${JSON.stringify(s)}`); return; }
+    await S.frames(6);
+    await S.shot(name);
+    out.hair.push({ name, body, look: s.people?.[0]?.look });
+  };
+  if (P.hairSheet) {
+    const bodies = P.hairBodies || ['mh_male_o1m', 'mh_male_old_o1m', 'mh_female_o1f', 'mh_teen_girl_o1f', 'mh_kid_boy_o1m', 'mh_kid_girl_o1f'];
+    const styles = P.hairStyles || { mh_male_o1m: [0, 1, 2], mh_male_old_o1m: [0], mh_female_o1f: [4, 5, 6, 7], mh_teen_girl_o1f: [4, 5, 6, 7], mh_kid_boy_o1m: [-1], mh_kid_girl_o1f: [-1] };
+    for (const b of bodies) {
+      for (const st of styles[b] || [-1]) {
+        for (const [view, turn] of [['front', 35], ['back', 160]]) {
+          await one(`hair_${tag}_${b}_${st < 0 ? 'kid' : st}_${view}`, b, { hair: [st], hairCol: [b.includes('_old') ? 3 : 0] }, P.hairDist || 1.5, turn, 34, 0.86);
+        }
+      }
+    }
+  }
+  if (P.hairCols) {
+    for (let i = 0; i < 6; i++) await one(`hair_${tag}_col_${i}`, 'mh_male_o1m', { hair: [0], hairCol: [i] }, 1.5, 35, 30, 0.9);
+  }
+  if (P.hairGroup) {
+    const gb = ['mh_male_o1m', 'mh_female_o1f', 'mh_male_old_o1m', 'mh_female_old_o1f', 'mh_teen_girl_o1f', 'mh_teen_boy_o1m', 'mh_female_middle_o1f', 'mh_male_heavy_o1m'];
+    // round 2: group_45m (fov 12) is the far level (no hair cards: the painted scalp), and group_8m_b the 8 m shot again
+    // with the camera turned 0.02 degrees (3 mm): the alpha scissor's shimmer check compares the pair
+    for (const [name, dist, fov] of [['group_8m', 8, 40], ['group_1m5', 1.5, 60], ['group_45m', 45, 12]]) {
+      const extra = { bodies: gb, n: gb.length, clips: ['idle_a', 'walk_c', 'idle_b', 'walk_d'], cols: 4, spacing: 0.9 };
+      await D.people('sheet', { at: [HAT[0] - 1.35, HAT[1], HAT[2] + 0.72], phase: 0.3, rest: true, heading: hd, seed: 11, ...extra });
+      await cam(dist, 1.6, 1.3, 15, fov);
+      await S.frames(2);
+      const s = await D.people('sheet', { at: [HAT[0] - 1.35, HAT[1], HAT[2] + 0.72], phase: 0.3, rest: true, heading: hd, seed: 11, ...extra });
+      if (!s || s.error) { problems.push(`${name}: ${JSON.stringify(s)}`); continue; }
+      await S.frames(6);
+      await S.shot(`hair_${tag}_${name}`);
+      if (name === 'group_8m') {
+        await cam(dist, 1.6, 1.3, 15.02, fov);
+        await S.frames(6);
+        await S.shot(`hair_${tag}_${name}_b`);
+      }
+      out.hair.push({ name, people: (s.people || []).map((p) => `${p.body} ${p.look} ${p.age}`) });
+    }
+  }
+  S.log('HAIR', JSON.stringify(out.hair));
+}
 if (P.skinCost) {
   const n = P.skinCost === true ? 60 : P.skinCost;
   const CAT2 = [AT[0], AT[1], AT[2] - 70];

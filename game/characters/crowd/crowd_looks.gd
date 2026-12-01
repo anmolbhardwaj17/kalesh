@@ -6,10 +6,22 @@ extends RefCounted
 
 const DATA := "res://data/people/looks.json"
 ## Texels of a look row (crowd_body.gdshader `look(k)`).
-const ROW_W := 12
+const ROW_W := 13
+## P2-706: the hair styles of the MakeHuman crowd (texel 12 r: the style's index there)
+const HAIR := "res://data/people/hair.json"
 const AGES := ["adult", "young", "elder"]
 
 static var _data := {}
+static var _hair := {}
+
+
+## (P2-706) game/data/people/hair.json.
+static func hair_data() -> Dictionary:
+	if _hair.is_empty() and FileAccess.file_exists(HAIR):
+		var d: Variant = JSON.parse_string(FileAccess.get_file_as_string(HAIR))
+		if d is Dictionary:
+			_hair = d
+	return _hair
 
 
 static func data() -> Dictionary:
@@ -108,6 +120,13 @@ static func draw(d: Dictionary, look: Dictionary, rnd: PackedFloat32Array) -> Di
 	var skin := skin_tone(d, tone) if d.has("skinTones") else _col(d.get("skin"), rnd[1], "#a86b45")
 	var lay: Dictionary = d.get("skinLayers", {})
 	var hair := _col(d.get("hairGrey") if age == "elder" else d.get("hair"), rnd[2], "#1f1b1a")
+	# P2-706: the hair colour dial by age band (looks.json hairColours) and the style (hair.json) by sex and age
+	var brow := -1.0
+	if d.has("hairColours"):
+		var hcol: Array = hair_colour(d, age, rnd[2])
+		hair = hcol[1]
+		brow = brow_luma(d, age, int(hcol[0]))
+	var hs := hair_style(hair_data(), sex, age, fposmod(rnd[11] * 5.31 + rnd[2] * 2.7, 1.0))
 	var top := _col(look.get("top"), rnd[3], "#d9d4c6")
 	var top2 := _col(look.get("top2"), rnd[4], "#8a8478")
 	var bottom := _col(look.get("bottom"), rnd[5], "#3b3a3c")
@@ -155,6 +174,9 @@ static func draw(d: Dictionary, look: Dictionary, rnd: PackedFloat32Array) -> Di
 		# P2-705: the eye colour (eyeColours by share; never by role, look or tone) and the brow style (a channel of
 		# the face mask, game/data/people/face_parts.json), each from the person's own numbers
 		Color(eye.r, eye.g, eye.b, float(brow_ch[mini(int(fposmod(rnd[3] * 11.7 + rnd[12] * 5.9, 1.0) * float(brow_ch.size())), brow_ch.size() - 1)])),
+		# P2-706: the hair style (hair.json index, -1 none) and its thinning (the share of the card's cut taken away)
+		# round 2: b, a the brows' natural colour (a linear luma; a 1 when set), never a dye (brow_luma)
+		Color(float(hs), float(d.get("hairThinElder", 0.0)) if age == "elder" and sex == "m" else _thin(hair_data(), hs), maxf(brow, 0.0), 1.0 if brow >= 0.0 else 0.0),
 	]
 	var h := _range(look.get("height"), rnd[0] * 0.37 + rnd[5] * 0.63, 1.68)
 	if age == "elder":
@@ -200,6 +222,108 @@ static func eye_colour(d: Dictionary, r: float) -> Array:
 		if at < 0.0:
 			return [i, Color.html(str(list[i].col)).srgb_to_linear()]
 	return [list.size() - 1, Color.html(str(list[list.size() - 1].col)).srgb_to_linear()]
+
+
+## (P2-706) The hair colour dial (looks.json hairColours [{id, col, share: {young, adult, elder}}]): the colour whose
+## share band of `age` holds r, as [index, linear colour].
+static func hair_colour(d: Dictionary, age: String, r: float) -> Array:
+	var list: Array = d.get("hairColours", [])
+	var band := age if age in AGES else "young"
+	var sum := 0.0
+	for c: Dictionary in list:
+		sum += float((c.get("share", {}) as Dictionary).get(band, 0.0))
+	var acc := 0.0
+	for i in list.size():
+		acc += float(((list[i] as Dictionary).get("share", {}) as Dictionary).get(band, 0.0))
+		if r * sum < acc:
+			return [i, Color.html(str(list[i].col)).srgb_to_linear()]
+	return [-1, Color.html("#15110f").srgb_to_linear()] if list.is_empty() else [list.size() - 1, Color.html(str(list[-1].col)).srgb_to_linear()]
+
+
+## (P2-706) The hair style a person of `sex` and `age` wears (hair.json styles, by their share of that age band; kid
+## styles never), as its index, -1 when the file has none.
+static func hair_style(h: Dictionary, sex: String, age: String, r: float) -> int:
+	var styles: Array = h.get("styles", [])
+	var sum := 0.0
+	for st: Dictionary in styles:
+		if str(st.sex) == sex and not bool(st.get("kid", false)):
+			sum += float((st.get("share", {}) as Dictionary).get(age, 0.0))
+	var acc := 0.0
+	for i in styles.size():
+		var st: Dictionary = styles[i]
+		if str(st.sex) == sex and not bool(st.get("kid", false)):
+			acc += float((st.get("share", {}) as Dictionary).get(age, 0.0))
+			if sum > 0.0 and r * sum < acc:
+				return i
+	return -1
+
+
+## (P2-706) The kid style of `sex` (hair.json `kid`), -1 when none. A kid row with `use` (round 2) is worn as that
+## style's fit on the kid's own head: its index.
+static func kid_style(h: Dictionary, sex: String) -> int:
+	var styles: Array = h.get("styles", [])
+	for i in styles.size():
+		if str(styles[i].sex) == sex and bool(styles[i].get("kid", false)):
+			var use := str((styles[i] as Dictionary).get("use", ""))
+			if use != "":
+				for k in styles.size():
+					if str(styles[k].id) == use:
+						return k
+			return i
+	return -1
+
+
+## (P2-706 round 2) The brows' natural colour as a linear luma for hair colour `i` of looks.json hairColours worn at
+## `age`: the colour's own, or for a `dyed` one (henna) the grey row's for an elder and the black row's else; -1 when
+## the dial is empty.
+static func brow_luma(d: Dictionary, age: String, i: int) -> float:
+	var list: Array = d.get("hairColours", [])
+	if list.is_empty() or i < 0 or i >= list.size():
+		return -1.0
+	var row: Dictionary = list[i]
+	if bool(row.get("dyed", false)):
+		var want := "grey" if age == "elder" else "black"
+		row = list[0]
+		for r: Dictionary in list:
+			if str(r.get("id", "")) == want:
+				row = r
+	return Color.html(str(row.col)).srgb_to_linear().get_luminance()
+
+
+## (P2-706 round 2) A kid's hair colour for the drawn colour `c` (linear): `c` when it is a hairColours row a young
+## person wears (share 0.05 or more) and not dyed, else the black row.
+static func kid_hair(d: Dictionary, c: Color) -> Color:
+	var list: Array = d.get("hairColours", [])
+	var black := Color.html("#15110f").srgb_to_linear()
+	for r: Dictionary in list:
+		var rc := Color.html(str(r.col)).srgb_to_linear()
+		if str(r.get("id", "")) == "black":
+			black = rc
+		if float((r.get("share", {}) as Dictionary).get("young", 0.0)) >= 0.05 and not bool(r.get("dyed", false)) and Color(c.r, c.g, c.b).is_equal_approx(rc):
+			return rc
+	return black
+
+
+static func _thin(h: Dictionary, i: int) -> float:
+	var styles: Array = h.get("styles", [])
+	return float((styles[i] as Dictionary).get("thin", 0.0)) if i >= 0 and i < styles.size() else 0.0
+
+
+## (P2-706) A look row with its hair set by hand (the hair sheets): `style` a hair.json index (-1 keeps it), `colour` a
+## hairColours index (-1 keeps it).
+static func with_hair(d: Dictionary, texels: PackedColorArray, style: int, colour: int) -> PackedColorArray:
+	var out := texels.duplicate()
+	if style >= 0:
+		out[12] = Color(float(style), _thin(hair_data(), style), out[12].b, out[12].a)
+	var list: Array = d.get("hairColours", [])
+	if colour >= 0 and not list.is_empty():
+		var ci := clampi(colour, 0, list.size() - 1)
+		var c := Color.html(str(list[ci].col)).srgb_to_linear()
+		out[1] = Color(c.r, c.g, c.b, out[1].a)
+		# round 2: a natural colour sets the brows too; a dye keeps the person's own (drawn by age)
+		if not bool((list[ci] as Dictionary).get("dyed", false)):
+			out[12] = Color(out[12].r, out[12].g, brow_luma(d, "adult", ci), 1.0)
+	return out
 
 
 ## (P2-705) A look row with its eye colour set by hand (the eye colour sheet): `i` an index of eyeColours.
