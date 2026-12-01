@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T22:00:39.481Z",
+  "updated": "2026-12-01T22:01:05.896Z",
   "phases": [
     {
       "id": "P0",
@@ -29032,14 +29032,15 @@
     {
       "id": "P2-771",
       "phase": "P2",
-      "title": "asset_library check red on main: 58 crowd_mh catalog kinds without library entries",
-      "desc": "Seen by the P2-753 builder on main: node harness/bin/asset_library.mjs check exits 1 on 58 crowd_mh kinds added to the reality catalog by the MakeHuman lane (P2-706, P2-762, P2-707) with no asset library entry. Give each kind its library entry (source pack, licence, spec, state) or exempt crowd parts the way the check intends, so the check is green on main again.",
+      "title": "Main red: asset library missing 58 crowd kinds, and the trim test bay model never committed",
+      "desc": "Seen by the P2-753 builder on main: node harness/bin/asset_library.mjs check exits 1 on 58 crowd_mh kinds added to the reality catalog by the MakeHuman lane (P2-706, P2-762, P2-707) with no asset library entry. Give each kind its library entry (source pack, licence, spec, state) or exempt crowd parts the way the check intends, so the check is green on main again.  Also (seen by the P2-481 builder): P2-746 never committed its test bay model; the folder game/assets/library/trim_test_bay/ exists only untracked in .worktrees/lane2, so on main test_props and the props intake fail (asset_library has 265 kinds against 323 in reality_catalog.json). Copy that folder from .worktrees/lane2 (read only there) into the main checkout, or rebuild it with props_build.mjs --ids trim_test_bay, and commit it.",
       "accept": [
         "node harness/bin/asset_library.mjs check exits 0 on main",
         "No real check is weakened: every crowd_mh kind has a library entry or a named exemption",
         "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
         "A scenario or test that fails before the fix and passes after it is named, and both outputs are in the report",
-        "If the bug was seen by eye, the original view is re-shot at the same camera and passes (kept as a permanent test view)"
+        "If the bug was seen by eye, the original view is re-shot at the same camera and passes (kept as a permanent test view)",
+        "test_props and the props vitest green on main; npm test vitest half green"
       ],
       "deps": [],
       "agent": "builder",
