@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:34.421Z",
+  "updated": "2026-12-01T20:15:34.646Z",
   "phases": [
     {
       "id": "P0",
@@ -11064,7 +11064,7 @@
     },
     {
       "id": "P2-212",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Map facts report and the place registry test",
       "desc": "Map audit M14 and M10: nobody quotes an estimate again. (1) `node harness/bin/mapfacts.mjs` writes harness/reports/map/facts.json and a dashboard section, made by a tool and never by hand: area by tier; street km by status and speed kind from final_network.json; blocks by district and by first act; things to do per block against the targets (walkable 25 to 40 per km2, drive-through 3 to 4 beats per km, corridors one beat per 500 m), counted from the uses, interiors and anchors of the block data; the drive time table by vehicle (drive_times.json and the grey test's driven numbers); dead stretches; compass landmark coverage; interiors by kind (shopfront blocks, hubs, mission sets: M7). (2) The place registry test: every place named in GAME.md, STORY_OUTLINE.md, milestones.json, the block data and the names registry exists in harness/data/districts/places.json with coordinates checked against the map data; Malcha Mahal sits at 28.6096 N on Bistdari Road with its longitude confirmed from map data; a doc that names a place the registry lacks fails the test. Self-check tier.",
       "accept": [
