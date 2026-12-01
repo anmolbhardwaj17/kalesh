@@ -1068,6 +1068,14 @@ Why: the 65 MB budget holds 20 more rows only with the near cap the plan asked f
 - Decision: the dailies "last" column is the previous run (any commit, same day included); the sheet for a date is overwritten by later runs that day.
 - Why: the sheet must compare two commits even when both land on one day.
 
+## 2026-12-02 P2-481: tripwire tests warn, behaviour tests stay hard
+- Decision: the 600 and 800 line limits, the agent file byte caps (7,680; look-judge 6,144), unmapped or stale rule file lines and the PD-01 day crowd band (and dusk at least day) warn through tripwire.mjs and Check.trip; testguard prints them after npm test and writes harness/reports/tripwires.json for the dashboard. The brief digest cap (6,144 bytes) stays a hard refusal in brief_lib.mjs, and the people pool capacity stays a hard test.
+- Why: process review 2026-11-27 cut 7, four of six red checkpoints were these limits. The digest refusal is a tool guard on every agent's context (2,099 of 6,144 bytes today) and never went red; a crowd over the pool leaves walkers undrawn, which a player sees.
+
+## 2026-12-02 P2-480: fix type and the three dropped look lines
+- Decision: accept_templates.json no longer appends owner_eye, look_target and look_walk (area_look, a separate area line, stays). Type fix gets exactly fix_view, fix_read, fix_green. The fix brief digest carries the look rule lines except lk_read (read the four rulebooks) and lk_score (the 7.5 score bar), plus rb_frame and pf_budget; no Read first line for the four look files. task.mjs add now refuses an unknown flag (exit 2).
+- Why: FAST BUILD (owner 2026-11-27) and process review cut 4: an owner fix passes on the complaint, the critic score is recorded, not a gate; freeze audit 2026-12-02 change 8. The rules stay in their rulebooks and the verifier rubric.
+
 ## 2026-12-02 P2-753: decal atlas edge rule and sizes
 - Decision: a decal has a hard square edge when its alpha is above 2/255 on the cell's outer 2 px ring, or when on any side the silhouette starts on one straight line along 50 percent or more of that side inside the outer 12 percent band; every cell gets a noise-ragged soft window, cut pieces sit inside a 4 percent margin (12 for handbills). Real sizes are our call where ambientCG gives none (AsphaltDamageSet001 as 4 m, the owner peel sheet as 2.6 m from its brick courses).
 - Why: decals must never show a square sticker edge on a wall or road.

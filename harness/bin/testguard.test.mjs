@@ -97,7 +97,7 @@ describe('testguard CLI', () => {
   function checkout() {
     const root = scratch();
     fs.mkdirSync(path.join(root, 'harness', 'bin'), { recursive: true });
-    for (const f of ['testguard.mjs', 'livelanes.mjs']) fs.copyFileSync(path.join(import.meta.dirname, f), path.join(root, 'harness', 'bin', f));
+    for (const f of ['testguard.mjs', 'livelanes.mjs', 'tripwire.mjs']) fs.copyFileSync(path.join(import.meta.dirname, f), path.join(root, 'harness', 'bin', f));
     put(root, 'map/health.json');
     return { root, guard: path.join(root, 'harness', 'bin', 'testguard.mjs') };
   }

@@ -3,8 +3,11 @@
 // files keep each module to one job. The GDScript side is game/tests/test_module_size.gd (600 lines).
 //
 // Files already over the limit go on EXCEPTIONS with the backlog task that splits or retires them. An entry that is
-// back under the limit, or whose file is gone, fails too.
+// back under the limit, or whose file is gone, is reported too.
+// P2-481: a tripwire, not a failure. A file over the limit or a stale exception prints `WARN tripwire module_size_ts`
+// (harness/bin/tripwire.mjs) and the test passes; an exception without a task id and a reason still fails.
 import { describe, expect, it } from 'vitest';
+import { tripwire } from '../harness/bin/tripwire.mjs';
 
 const LIMIT = 800;
 // Repo-relative path -> [task id, why]. None today.
@@ -28,24 +31,26 @@ describe('module size', () => {
     expect([lineCount(''), lineCount('a'), lineCount('a\n'), lineCount('a\nb'), lineCount('a\n\nb\n')]).toEqual([0, 1, 1, 2, 3]);
   });
 
-  it(`no TypeScript file is over ${LIMIT} lines`, () => {
+  it(`no TypeScript file is over ${LIMIT} lines (a tripwire: warns)`, () => {
     expect(FILES.size).toBeGreaterThan(10);
     expect(FILES.has('tools/geo/projection.ts')).toBe(true); // vite leaves the importing file itself out
     const over = [...FILES]
       .map(([file, text]) => ({ file, lines: lineCount(text) }))
       .filter((r) => r.lines > LIMIT && !(r.file in EXCEPTIONS))
-      .map((r) => `${r.file}: ${r.lines} lines, split it (one job per file)`);
-    expect(over).toEqual([]);
+      .map((r) => `${r.file}: ${r.lines} lines, over ${LIMIT}: split it (one job per file)`);
+    tripwire('module_size_ts', over);
   });
 
-  it('every exception is still over the limit and names the task that splits or retires it', () => {
+  it('every exception names the task that splits or retires it; a stale one warns', () => {
     const bad: string[] = [];
+    const stale: string[] = [];
     for (const [file, [task, why]] of Object.entries(EXCEPTIONS)) {
       const text = FILES.get(file);
-      if (text === undefined) bad.push(`${file}: the file is gone, take it off the list`);
-      else if (lineCount(text) <= LIMIT) bad.push(`${file}: back under ${LIMIT} lines, take it off the list`);
+      if (text === undefined) stale.push(`${file}: the file is gone, take it off the list`);
+      else if (lineCount(text) <= LIMIT) stale.push(`${file}: back under ${LIMIT} lines, take it off the list`);
       if (!/^P\d+-\d{3}$/.test(task) || why.length < 10) bad.push(`${file}: needs a task id and a reason`);
     }
+    tripwire('module_size_ts', stale);
     expect(bad).toEqual([]);
   });
 });

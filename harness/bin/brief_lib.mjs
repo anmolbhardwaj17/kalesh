@@ -20,18 +20,20 @@ import { guessType, missingLines } from './accept_lib.mjs';
 
 export const ROLES = ['builder', 'verifier', 'director', 'editor'];
 export const LOOK_TYPES = ['look', 'area', 'landmark', 'prop', 'vehicle'];
-export const TYPES = ['look', 'area', 'landmark', 'prop', 'vehicle', 'map', 'tooling', 'reel', 'bug', 'content', 'planner', 'mission', 'art', 'system', 'audit', 'owner'];
+// P2-480: fix, an owner fix task that passes on the complaint (accept_templates.json); its digest has the look lines
+// without the rulebook read (lk_read) and the score bar (lk_score), and no Read first line for the four look files.
+export const TYPES = ['look', 'area', 'landmark', 'prop', 'vehicle', 'map', 'tooling', 'reel', 'bug', 'content', 'planner', 'mission', 'art', 'system', 'audit', 'owner', 'fix'];
 /** Which task types see a registry row that no digest line merges yet, by the row's scope. */
 export const SCOPE_TYPES = {
-  look: LOOK_TYPES,
+  look: [...LOOK_TYPES, 'fix'],
   map: ['map'],
   reel: ['reel'],
-  perf: [...LOOK_TYPES, 'map', 'system'],
-  verify: [...LOOK_TYPES, 'map', 'tooling', 'system', 'mission', 'bug', 'audit'],
+  perf: [...LOOK_TYPES, 'map', 'system', 'fix'],
+  verify: [...LOOK_TYPES, 'map', 'tooling', 'system', 'mission', 'bug', 'audit', 'fix'],
   process: [...LOOK_TYPES, 'planner', 'audit'],
 };
 /** The registry scope a type's full rule list is under (the pointer under the digest). */
-const LIST_SCOPE = (type) => (LOOK_TYPES.includes(type) ? 'look' : ['map', 'reel'].includes(type) ? type : 'verify');
+const LIST_SCOPE = (type) => (LOOK_TYPES.includes(type) || type === 'fix' ? 'look' : ['map', 'reel'].includes(type) ? type : 'verify');
 export const DIGEST_HEAD = '## Rule digest';
 export const STAMP_RE = /^BRIEF STAMP (\S+) role:(\S+) digest:([0-9a-f]{12}) at:(\S+)\s*$/gm;
 
@@ -144,8 +146,9 @@ const TYPE_AREA = {
   owner: 'Verify scripts and harness tooling', reel: 'Verify scripts and harness tooling', map: 'World, map data and bake',
   look: 'Rendering and look', area: 'Rendering and look', landmark: 'Rendering and look', prop: 'Rendering and look', vehicle: 'Rendering and look',
   mission: 'Story runtime', content: 'Story runtime', art: 'Assets and ingest', system: 'Streaming and world runtime', bug: 'Rendering and look',
+  fix: 'Rendering and look',
 };
-// Title words that name a READ_MAP area better than the type does (system, bug, mission and map work only).
+// Title words that name a READ_MAP area better than the type does (system, bug, mission, map and fix work only).
 const KEY_AREA = [
   [/\binspector\b/i, 'Map inspector'],
   [/\b(camera|driving|handling|tyres?|chase|steering)\b/i, 'Driving and camera'],
@@ -162,7 +165,7 @@ const findHeading = (heads, name) => heads.find((h) => h.toLowerCase() === Strin
 /** The READ_MAP area of a task: --area, the task's `area` field, a title keyword (system, bug, mission, map), else by type. */
 export function areaOf(t, type, heads, given) {
   for (const n of [given, t?.area]) { if (n && n !== true) { const h = findHeading(heads, n); if (h) return h; } }
-  if (['system', 'bug', 'mission', 'map'].includes(type)) {
+  if (['system', 'bug', 'mission', 'map', 'fix'].includes(type)) {
     for (const [re, name] of KEY_AREA) if (re.test(t?.title || '')) { const h = findHeading(heads, name); if (h && (type !== 'map' || name === 'Map inspector')) return h; }
   }
   return findHeading(heads, TYPE_AREA[type] || 'Verify scripts and harness tooling') || heads[0] || null;

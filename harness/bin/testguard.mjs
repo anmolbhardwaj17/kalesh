@@ -7,12 +7,16 @@
 // added, changed or removed. A test writes its pictures and reports into its own temp folder (a bake: beside its
 // healthFile), never into harness/reports.
 //   node harness/bin/testguard.mjs -- <cmd ...>      run <cmd>, then fail (exit 1) if it touched a guarded file
+// Tripwires (P2-481): the child gets KALESH_TRIPWIRE_LOG (a temp file); after the run the guard prints the tripwire
+// warnings the tests logged and writes harness/reports/tripwires.json (under HARNESS_ROOT when set) for the dashboard.
 // Library: fingerprint(root), diffPrints(before, after), guardedLabel(change).
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { scanReports } from './livelanes.mjs';
+import { LOG_ENV, finishRun } from './tripwire.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 /** Folders of harness/reports where every file is guarded, at any depth. */
@@ -74,11 +78,14 @@ async function main() {
     process.exit(2);
   }
   const before = fingerprint(ROOT);
+  const twLog = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'kalesh-tripwire-')), 'log.jsonl');
   const code = await new Promise((resolve) => {
-    const child = spawn(cmd[0], cmd.slice(1), { stdio: 'inherit', cwd: process.cwd(), env: process.env });
+    const child = spawn(cmd[0], cmd.slice(1), { stdio: 'inherit', cwd: process.cwd(), env: { ...process.env, [LOG_ENV]: twLog } });
     child.on('error', (e) => { console.error(`[testguard] could not run ${cmd[0]}: ${e.message}`); resolve(2); });
     child.on('exit', (c, sig) => resolve(c ?? (sig ? 1 : 0)));
   });
+  finishRun(twLog, process.env.HARNESS_ROOT ? path.resolve(process.env.HARNESS_ROOT) : ROOT);
+  try { fs.rmSync(path.dirname(twLog), { recursive: true, force: true }); } catch { /* gone */ }
   const report = guardReport(diffPrints(before, fingerprint(ROOT)));
   if (report) {
     console.error(report);
