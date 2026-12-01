@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:15.129Z",
+  "updated": "2026-12-01T20:15:15.359Z",
   "phases": [
     {
       "id": "P0",
@@ -17268,9 +17268,10 @@
       ],
       "partial": {
         "at": "2026-11-25T16:19:40.437Z",
-        "reason": "Two look rounds spent: critic mean 6.57 (Chhatta 6.38, Naubat 6.5, lines at 5.5). Merged: lime barracks with fittings, jali, sourced night light, hazed inside, warm stone. Rest in P2-422.",
+        "reason": "Parked by the golden street finish freeze (RP-159, DEFERRED.md); legacy so it holds no golden work. Was: Two look rounds spent: critic mean 6.57 (Chhatta 6.38, Naubat 6.5, lines at 5.5). Merged: lime barracks with fittings, jali, sourced night light, hazed inside, warm stone. Rest in P2-422.",
         "followup": "P2-422",
-        "lane": "main"
+        "lane": "main",
+        "legacy": true
       },
       "summary": "Red Fort inside: 79 footprints named from dated photos (barracks museums, Naubat Khana, Diwan-i-Aam, marble palaces, Chhatta Chowk, offices, canteen, workshops); flag faces the street; owner colour note: stone warmed from mauve to red-brown (plaza 16:00 value 0.61 vs photo 0.60). Verifier round 2 at 387b5e28: criteria 1, 2 met, flag met, critic 6.38 to 7.0. Finish run: npm test green (vitest 2230, godot 397), intake test fixed, wide view hazed with real colours (read), side by side rebuilt, landmarks_two_heroes 0.618 ms vs main 0.748 (both over 0.5, P2-163 takes the quiet number).",
       "done": "2026-11-25T16:19:40.437Z",
