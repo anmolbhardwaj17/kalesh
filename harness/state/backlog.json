@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:16:11.288Z",
+  "updated": "2026-12-01T20:16:11.512Z",
   "phases": [
     {
       "id": "P0",
@@ -27382,7 +27382,7 @@
     },
     {
       "id": "P2-716",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "The sari, built with care: pleats, pallu and blouse on every adult woman",
       "desc": "Plan P2-697 step 17 of 25 (decisions.md 2026-11-28 'Crowd and leads on the owner's MakeHuman bodies'). The owner named the sari as its own careful build. Made with the step 13 authoring path: a short sleeve blouse, the petticoat line, the front pleats tucked at the waist, the drape round the hips, the pallu over the left shoulder falling down the back (the common nivi drape), the midriff gap as worn; for some elders the pallu over the head (drawn by looks.json v2 at real shares). The pleat panel is weighted between the thighs so the pleats split in the stride with no leg through. A contrasting border on the pallu and hem, prints from the look row. Sway as the dupatta (step 16). Fitted to female, female_heavy, female_thin, female_middle, female_old and female_muscle. Street check: golden_pd01_people day and dusk in the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km). Pillar: The city opens up.",
       "accept": [
