@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:34.189Z",
+  "updated": "2026-12-01T20:15:34.421Z",
   "phases": [
     {
       "id": "P0",
@@ -11034,7 +11034,7 @@
     },
     {
       "id": "P2-211",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Names registry: the 67 invented names and the kept real ones, checked against map data",
       "desc": "MAP_DESIGN.md 'Names' (owner rule 2026-11-15, map decisions 4 and 5). harness/data/map/names.json: every invented name with what it is inspired by, its kind and its block; every real name the game keeps (landmarks, districts, main roads, bridges); the plain names for places named after modern politicians (Connaught Place station, Dilli International, Kotla Stadium); and the game names of the 27 Metro gates. A check against the pinned map data of the whole frame: an invented name must not be the real name of another street or place in the frame (the design checked from memory only). List any clash with a replacement in the same form (Kucha, Katra, Gali ... Wali, Bazaar, Market, Mohalla, Nagar, Ghat, pur). A test that game text (game/data/names, the sign atlases, fly places, map labels, milestones.json, dialogue files) uses no real everyday-place name the list replaces (the 'inspired by' column: Khari Baoli, Chawri Bazar, Palika Bazaar, Khan Market, INA Market, Sarojini Nagar, Aerocity and the rest), apart from the files that record the mapping. Self-check tier.",
       "accept": [
