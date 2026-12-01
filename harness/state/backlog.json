@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:18.998Z",
+  "updated": "2026-12-01T20:15:19.227Z",
   "phases": [
     {
       "id": "P0",
@@ -22875,9 +22875,10 @@
       "started": "2026-11-27T13:37:55.283Z",
       "partial": {
         "at": "2026-11-27T14:18:44.838Z",
-        "reason": "city_far_drive (real inputs) fails on 207 to 217 undrawn wheel contacts (0.5 percent), first on the rim; probe blind spot or real hole not proven",
+        "reason": "Parked by the golden street finish freeze (RP-159, DEFERRED.md); legacy so it holds no golden work. Was: city_far_drive (real inputs) fails on 207 to 217 undrawn wheel contacts (0.5 percent), first on the rim; probe blind spot or real hole not proven",
         "followup": "P2-573",
-        "lane": "map"
+        "lane": "map",
+        "legacy": true
       },
       "summary": "stream_far_200 India Gate to Dhaula Kuan and the T3 fork (14,455 m): 0 frames over 33 ms in 30,559, step p99 0.62 ms, 22 tiles and 19.3 MB max, infra store hits 46 built 0. npm run build bakes infra_tiles_frame (204) and infra_tiles_city (22); snapshot and play copy carry the composite (CHECK CITY OK 2000 tiles, 0 errors). Nine rough views at eye level show road and ground, peak VRAM 878.7 MB. Checked (orchestrator, 77c1cecc): vitest 26/26, playcopy --check-city OK 2000 tiles 0 engine errors, shots stream_far_200 and rough_lm_kashmere_gate_eye read.",
       "done": "2026-11-27T14:18:44.838Z",
