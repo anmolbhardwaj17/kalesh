@@ -8,6 +8,7 @@ extends RefCounted
 
 const SHADER := preload("res://render/shaders/road_b.gdshader")
 const AssetImages := preload("res://core/asset_images.gd")
+const SurfaceSets := preload("res://render/materials/surface_sets.gd")
 const STYLE_FILE := "res://data/road_style.json"
 ## The index whose world frame offset places the grid: the composite city's first (P2-469), the pilot set's otherwise
 ## (both use one offset today).
@@ -63,6 +64,9 @@ func material(name: String, tone: Color) -> ShaderMaterial:
 		return materials[name]
 	var m := ShaderMaterial.new()
 	m.shader = SHADER
+	# (P2-745) --surfaces=sets: the asphalt reads the scanned ground set (the sets variant; off: nothing changes)
+	if SURFACES[name] <= 2 or SURFACES[name] == 4:
+		SurfaceSets.ground_material(m, false)
 	m.resource_name = "road_%s" % name
 	m.set_shader_parameter("surface", SURFACES[name])
 	var lin := tone.srgb_to_linear()

@@ -22,6 +22,9 @@ render_mode blend_mix, depth_draw_opaque, cull_back, diffuse_burley, specular_sc
 // -2 by the tint, a structure's masonry; else the layer of surface_sets.gd WALL_IDS)
 #include "res://render/shaders/surface_sets.gdshaderinc"
 uniform int set_layer = -1;
+// (P2-745) the ground set of a paving's tops (surface_sets.gd GROUND_LIB: -1 none, else FOOTWAY or PAVE_RED): within
+// 45 m the scan carries the lay (pieces, joints, grain) in place of the procedural pieces
+uniform int set_ground = -1;
 
 // 0 concrete, 1 pavers or tiles, 2 dressed stone, 3 plaster or painted masonry, 4 painted metal, 5 bare or
 // galvanised metal, 6 earth, 7 still water, 8 wood, 9 plastic or rubber, 10 a structure's masonry by its tint (the
@@ -259,6 +262,8 @@ void fragment() {
 	float close = 1.0 - smoothstep(6.0, 18.0, dist);
 	bool top = n.y > 0.7;
 	bool wall = abs(n.y) <= 0.7;
+	// (P2-745) the ground set's share on a paving's top: whole within 30 m, none from 45 m (no read past it)
+	float ss_g = (sets_on > 0.5 && set_ground >= 0 && top && detail > 0.5) ? 1.0 - smoothstep(30.0, 45.0, dist) : 0.0;
 	vec3 base = mix(tone, tone * v_c.rgb, use_color);
 	// the second tone follows the tint where it is more of the same stuff (the other pieces, a newer coat); under
 	// paint and on metal it is the primer or the rust, whatever the coat's colour
@@ -350,6 +355,11 @@ void fragment() {
 				jh = pc.x;
 				pf = lib_piece_fade(pz, fwp);
 				rim = lib_pieces_f(pp, pz, jw * 4.0, bond, fwp).x - pc.x;
+				// (P2-745) where a ground set lays the pieces, the procedural pieces fade to their mean
+				pc.x *= 1.0 - ss_g;
+				jh *= 1.0 - ss_g;
+				rim *= 1.0 - ss_g;
+				pf *= 1.0 - ss_g;
 			}
 			jm = pc.x;
 			pid = pc.zw;
@@ -935,6 +945,18 @@ void fragment() {
 			h *= 1.0 - 0.7 * nf;
 			ss_on = true;
 		}
+	}
+	// (P2-745) a paving's top with a ground set: the scan's lay over the material's tone and wear (its light and half its
+	// colour as a ratio to its mean), its relief in the ground's own frame (p is x, z on a top), no read past 45 m
+	if (ss_g > 0.0) {
+		vec3 alb = vec3(0.0);
+		vec3 nts = vec3(0.0, 0.0, 1.0);
+		vec3 orm = vec3(1.0);
+		ss_read(set_ground, p, vec2(ss_qdx.x, -ss_qdx.y), vec2(ss_qdy.x, -ss_qdy.y), smoothstep(0.45, 0.55, lib_vn(p * 0.21 + 5.0)), 0.0, true, alb, nts, orm);
+		col = mix(col, ss_coat(col, alb, set_ground, 0.5), ss_g);
+		ss_n = ss_perturb_ground(n, nts, ss_g);
+		h *= 1.0 - 0.7 * ss_g;
+		ss_on = true;
 	}
 	ALBEDO = lib_night(col);
 	if (bounce > 0.0 && kit_night < 0.99) {

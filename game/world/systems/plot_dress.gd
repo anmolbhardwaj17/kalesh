@@ -11,6 +11,7 @@
 extends RefCounted
 
 const Lib := preload("res://render/materials/material_library.gd")
+const SurfaceSets := preload("res://render/materials/surface_sets.gd")
 const PlotKit := preload("res://world/plots/plot_kit.gd")
 const Static := preload("res://world/plots/plot_dress_static.gd")
 const Kit := preload("res://scenes/standin/kit.gd")
@@ -151,6 +152,9 @@ static func ground_materials(dir: String, data: Dictionary) -> Dictionary:
 	for name: String in GROUND_SURFACES:
 		var m := ShaderMaterial.new()
 		m.shader = GROUND_SHADER
+		# (P2-745) --surfaces=sets: the footway pavers and the Chowk sandstone read the scanned ground sets (every surface:
+		# the Chowk's cover reaches the open ground too; off: nothing)
+		SurfaceSets.ground_material(m, true)
 		m.set_shader_parameter("cover_code", tex)
 		m.set_shader_parameter("cover_field", tex)
 		m.set_shader_parameter("cover_rect", Vector4(float(cover.x0), float(cover.z0), w * float(cover.res), h * float(cover.res)))

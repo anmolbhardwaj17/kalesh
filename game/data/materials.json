@@ -129,6 +129,8 @@
     "res://world/props/foliage_scan.gdshader": "foliage_scan",
     "res://render/shaders/road_b.gdshader": {"param": "surface", "ids": {"0": "road_asphalt", "1": "road_parking", "2": "road_gore", "3": "road_joint", "4": "road_marking", "5": "road_kerb", "6": "road_median_top"}},
     "res://world/plots/ground_cover.gdshader": {"param": "surface", "ids": {"0": "ground_open", "1": "ground_forecourt", "2": "ground_footway", "3": "ground_chowk"}},
+    "res://render/shaders/road_sets_b.gdshader": {"param": "surface", "ids": {"0": "road_asphalt", "1": "road_parking", "2": "road_gore", "3": "road_joint", "4": "road_marking", "5": "road_kerb", "6": "road_median_top"}},
+    "res://world/plots/ground_cover_sets.gdshader": {"param": "surface", "ids": {"0": "ground_open", "1": "ground_forecourt", "2": "ground_footway", "3": "ground_chowk"}},
     "res://world/vegetation/lawn.gdshader": "ground_lawn",
     "res://render/shaders/kit_b.gdshader": "facade_module",
     "res://render/shaders/kit_surf_b.gdshader": "facade_close",
