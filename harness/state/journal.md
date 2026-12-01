@@ -1640,3 +1640,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-02 01:26 [P2-707] start (attempt 3): Western everyday wear, set 1: shirts, tees, jeans, trousers, shorts and shoes [approach: Root cause first, no new garments: undecimated or lighter-decimated tee_m with weights transferred after the decimation (or decimate before the fit), tucked or swapped toigo tee over jeans and shorts, shirt fit at the chest for o3m and o4m, white cloth albedo capped so sun does not blow it out]
 - 2026-12-02 01:29 [P2-707] edited: accept+
 - 2026-12-02 01:29 mentor message mmx54f550 handled (triage known): That is bad: flat pasted stripes, torn sleeve and body hems, a hanging chain, fabric-less shorts, white blob shoes. It is round 3 in progress, not merged; every point is now a P2-707 acceptance line and sent to the builder, with your view before and after.
+- 2026-12-02 01:41 added 7 tasks: P2-764, P2-765, P2-766, P2-767, P2-768, P2-769, P2-770
