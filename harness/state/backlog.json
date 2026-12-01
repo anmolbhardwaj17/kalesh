@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:21.791Z",
+  "updated": "2026-12-01T20:15:22.025Z",
   "phases": [
     {
       "id": "P0",
@@ -2880,7 +2880,7 @@
     },
     {
       "id": "P2-019",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "The Blue Line viaduct, its stations and the foot over bridges",
       "desc": "The pilot metro line (DELHI_WORLD.md section 4, MAP_REPAIR.md \"Pilot\"): the elevated Blue Line stretch from Mandi House past Pragati Maidan to Indraprastha, beside ITO. Build the viaduct through the lane model's structure rules with piers that stand clear of every lane (rules R-RAIL), the stations from the stand-in parts with stairs that reach the footpath, and the foot over bridges where OSM has them (R-FOB: stairs or ramps join footpaths at both ends). Colliders match what is drawn. A running train is a RELEASE item and is not built here. Pillar: the city opens up (the Metro overhead is part of how Delhi looks).",
       "accept": [
