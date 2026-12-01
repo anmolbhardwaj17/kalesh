@@ -20,6 +20,7 @@ extends RefCounted
 const FILE := "res://data/materials.json"
 const SURFACE := preload("res://render/materials/lib_surface.gdshader")
 const AssetImages := preload("res://core/asset_images.gd")
+const SurfaceSets := preload("res://render/materials/surface_sets.gd")
 ## The side (px) an owner's surface image is held at (`image`): a 2048 px slab seen at 3 m needs no more than its mip 1.
 const IMAGE_PX := 1024
 ## (P2-655) the most fittings one flood material reads (lib_surface.gdshader flood_lamp[64]).
@@ -118,6 +119,8 @@ static func surface(id: String, opts := {}) -> ShaderMaterial:
 	m.set_meta(META, id)
 	m.set_shader_parameter("lib_noise", load(NOISE))
 	m.set_shader_parameter("kind", int(s.get("kind", 0)))
+	# (P2-744) --surfaces=sets: the scanned set of its walls (off: nothing set)
+	SurfaceSets.lib_material(m, int(s.get("kind", 0)), Color.html(str(s.get("tone", "#808080"))))
 	m.set_shader_parameter("tone", _lin(opts.get("tone", Color.html(str(s.get("tone", "#808080"))))))
 	m.set_shader_parameter("tone2", _lin(opts.get("tone2", Color.html(str(s.get("tone2", s.get("tone", "#808080")))))))
 	m.set_shader_parameter("rough", float(opts.get("rough", s.get("rough", 0.9))))
