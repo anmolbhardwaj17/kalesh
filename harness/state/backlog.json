@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:14:57.646Z",
+  "updated": "2026-12-01T20:14:57.883Z",
   "phases": [
     {
       "id": "P0",
@@ -28512,16 +28512,13 @@
     {
       "id": "P2-754",
       "phase": "P2",
-      "title": "Wall decals placed by recipe in the placement layers pass",
-      "desc": "Content pilot (harness/design/audits/2026-12-01_CONTENT_AUDIT.md section 8). Golden corridor only (x 0.660 to 0.740 km, y 4.620 to 4.800 km), pilot block: the market front plots M1 to M3 of blueprint chandni_chowk_main, about 60 m of frontage with its footpath, kerb and near carriageway. Everything new sits behind the switch --surfaces=sets (default off), so the street as it is stays the default until the owner has seen the A/B (rule rm_image_vs_procedural). Free sources only (owner 2026-11-15: \"this is for later, because i cant buy\"); agents run Blender headless, the owner is never asked for Blender work. A look fault is fixed in the piece or the surface set, never in the view. A decal recipe table in game/data (one row per rule): a leak under a sill 0.6, soot over a shutter 0.4, a damp band at every wall base, 2 to 6 handbills per 10 m of blank bay, a crack per 20 m2 of wall. Seeded by plot id, baked by the layers pass as instanced quads (MultiMesh per 125 m cell, on the layer table so nothing is coplanar), faded out by 55 m. Only the pilot block, behind the switch.",
+      "title": "Wall and ground decals by recipe on every front and footpath the finish views see inside 30 m",
+      "desc": "Content pilot (harness/design/audits/2026-12-01_CONTENT_AUDIT.md section 8). Golden corridor only (x 0.660 to 0.740 km, y 4.620 to 4.800 km), pilot block: the market front plots M1 to M3 of blueprint chandni_chowk_main, about 60 m of frontage with its footpath, kerb and near carriageway. Everything new sits behind the switch --surfaces=sets (default off), so the street as it is stays the default until the owner has seen the A/B (rule rm_image_vs_procedural). Free sources only (owner 2026-11-15: \"this is for later, because i cant buy\"); agents run Blender headless, the owner is never asked for Blender work. A look fault is fixed in the piece or the surface set, never in the view. A decal recipe table in game/data (one row per rule): a leak under a sill 0.6, soot over a shutter 0.4, a damp band at every wall base, 2 to 6 handbills per 10 m of blank bay, a crack per 20 m2 of wall. Seeded by plot id, baked by the layers pass as instanced quads (MultiMesh per 125 m cell, on the layer table so nothing is coplanar), faded out by 55 m. Only the pilot block, behind the switch. GOLDEN STREET FINISH FREEZE (RP-159, harness/design/GOLDEN_FINISH_PLAN.md), which wins over the text above where they differ. Golden corridor x 0.660 to 0.740 km, y 4.620 to 4.800 km plus the Chowk mouth. Finish views: the nine eye-height views of zone PD-01 (all but pd01_top) at 15:00 and 22:00 (node harness/bin/shoot.mjs --query \"time=15\" --hud off --zone PD-01 --script harness/verify/scripts/golden_pd01_views.js). Done is what a player sees on those frames; a leftover becomes a punch row (P2-308), not a partial or a new task. Merges P2-755 (the ground rows of the recipe: cracks, patches, covers, the wet gutter line, litter at the kerb foot, dust at wall feet). Scope: the fronts and footpaths of plots M1 to M6 and C1 to C4, behind the switch. The decal cost line moves to the end measure P2-770.",
       "accept": [
-        "Counts in the block within 15 percent of the recipe (test prints the table)",
-        "Views pd01_market_fp_n and mv_close_wall_base, switch off and on, read: leaks sit under sills, soot over shutters, nothing floats or crosses a door or a sign",
-        "Shimmer check: 0 flicker flags at the two views",
-        "Decal cost 0.5 ms or less in a quiet window (printed); 12 draw calls or fewer added per cell",
-        "A scenario or play script drives the feature with real inputs only (no position or flag writes) and its shots show it working; the scenario name is in the report",
-        "Any new debug hook is under window.__game.debug and documented in docs/GAME_HOOKS.md; the game logs no console error",
-        "Unit tests cover the pure logic (state machines, maths, data validation) and pass"
+        "Decal counts within 15 percent of the recipe on those fronts and footpaths (test prints the table)",
+        "pd01_market_fp_n, pd01_crossing_chowk and pd01_chowk_mouth_w at 15:00, switch on: every wall and ground surface inside 15 m shows at least one sign of use; leaks under sills, soot over shutters, nothing floats, nothing on a zebra, lane line or doorway (shots read)",
+        "Shimmer check: 0 flicker flags at those three views",
+        "12 draw calls or fewer added per cell (printed)"
       ],
       "deps": [
         "P2-744",
