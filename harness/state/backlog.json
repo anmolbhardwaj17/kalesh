@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:39.184Z",
+  "updated": "2026-12-01T20:15:39.406Z",
   "phases": [
     {
       "id": "P0",
@@ -13696,7 +13696,7 @@
     },
     {
       "id": "P2-284",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Delhi-only references: reality refs carry a place; refs-find and the sheet refuse a non-Delhi or NCR reference; a check lists every kind whose references or counted score rest on another city",
       "desc": "From owner note mmwo0nm1g (2026-11-20): \"you are comparing it with a different city dustbin. That's not the dustbin in Delhi. Twin bin thing. (screenshot: dustbin_street sheet, reference Wikimedia 'Dustbins near Necklace Road' Hyderabad)\". New class of problem: rule rm_delhi_refs_only (\"Every reference photo used to build or score a Delhi object is from Delhi or NCR, with its place named on the sheet. A photo from another city never builds or scores a Delhi object; refs-find keeps...\"), class reference_city. Build the check that enforces it (a test, scenario, critic line or image check) before the instance is fixed, then set the rule row's enforced_by and status enforced.",
       "accept": [
