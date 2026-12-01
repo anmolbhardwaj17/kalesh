@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:59.167Z",
+  "updated": "2026-12-01T20:15:59.389Z",
   "phases": [
     {
       "id": "P0",
@@ -22482,7 +22482,7 @@
     },
     {
       "id": "P2-538",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Checkpoint 813c6604 small findings: paint sheet folder, first six paints, far rectangle, lamp close view",
       "desc": "paint_sheet.mjs --tag desire wrote into cars/suv_bichhoo/; derive the car folder from the body. The first three paints of the car list are near-white: pick a varied first six for the sheet. At the golden street vanishing point (v531_street, x 825 y 285 of 1600) a pale rectangle floats above the far building: find what it is (far ring sign, billboard) and fix if wrong. A close view of a street lamp after the P2-531 slice rebuild. platform_sedan_desire_paint timed out at 60 s once under load: raise its load timeout.",
       "accept": [
