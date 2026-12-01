@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:16:05.609Z",
+  "updated": "2026-12-01T20:16:05.852Z",
   "phases": [
     {
       "id": "P0",
@@ -24631,7 +24631,7 @@
     },
     {
       "id": "P2-618",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Batch zone sheets B25 (Sarai Road and the rail basti): ST-04, ST-06: blueprint places, fixed views and one delta list",
       "desc": "District prep lane (mode DISTRICT PREP LANE, owner 2026-11-27: \"it should not miss out anything. It should be a proper district planning.\"): light work only, data, photos and docs; no bake, no layers pass, no edits to game/ code or baked tiles; anything that needs a game run takes the heavy lock and stays short. Plan: harness/design/ZONE_BATCHES.md (P2-577). Batch B25 of ZONE_BATCHES.md, shared look (building sets) hotel_strip, basti. Zones, from harness/design/map/block_sheet.json: ST-04 Sarai Road hotels (reach A, hotel_strip, budget; box_km [-1.5,-1,3.5,3.75]; anchor: Hotel signs stacked up both sides of the road; interiors: Jaggi's room (M41, M51). One hotel stair and roof. The fight yard. schedule hotel; missions M41, M51; also M41, M51. Activity: street fight rounds.) | ST-06 Patri Wali Basti (reach A, basti; box_km [-1.5,-1.25,4,4.25]; anchor: The hand pump, and the wall along the tracks painted by the children; interiors: None: open doors and one courtyard. schedule basti; missions none; also Chain 13 (a waiting family lives here). Fares. Cop calls.). Work like P2-366 (PD-02, 24 minutes with its references ready): (1) a blueprint place per zone in harness/data/blueprints/<area>.json (format _format.json): plots, the street section of every lane against final_network.json, the anchor, sightlines, per100m props and life; (2) checkable facts per zone in the area facts file; (3) a record per zone in harness/data/zone_views.json (shape in its _format) with 6 to 8 eye views and 1 top view inside the zone's box_km, and their board views <zone>_<view>_<light> at hours 15, 19 and 22 in benchmark.json; (4) one delta list for the batch: at most 6 kinds the plots want that the library lacks, with a planned source each, the rest polish rows, and every shop trade with a card id; (5) a draft plan harness/state/plan_B25.json of the batch's build tasks and its gate by the recipe in ZONE_BATCHES.md (fronts and ground per zone, the anchor per zone, one delta props round with one critic batch, dressing and life per zone, lights by the hour for the batch, one zone gate), each with 3 to 5 own acceptance lines naming its zone's fixed views, for the planner to add. Pillar: The city opens up.",
       "accept": [
