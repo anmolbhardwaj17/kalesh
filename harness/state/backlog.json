@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:41.873Z",
+  "updated": "2026-12-01T20:15:42.103Z",
   "phases": [
     {
       "id": "P0",
@@ -17231,7 +17231,7 @@
     },
     {
       "id": "P2-364",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Buildings inside the Red Fort are plain dark blocks: build them as the real ones (owner 2026-11-25)",
       "desc": "Owner 2026-11-25 with his night view from 36 m up (harness/design/reference/owner/2026-11-25_red_fort_night_interior.png): 'you have just made red blocks. Those are actually buildings inside Redford. In that reddish theme only. Some of them are offices, some are like museums, some are like canteens, some are like reconstruction workplaces.' Today the fort's inside holds plain boxes. Build each from dated photos of the real ones: the British-era barracks now museums (Azadi ke Diwane, the Subhas Chandra Bose INA museum, Yaad-e-Jallian, Drishyakala), Chhatta Chowk's covered bazaar, the Naubat Khana, the Diwan-i-Aam in red sandstone, the white marble palaces along the river side (Rang Mahal, Khas Mahal, Diwan-i-Khas), the ASI offices, a canteen and the conservation workshops and scaffolds. Colours follow the photos (red sandstone, colonial lime-washed barracks, white marble), not one red. Lit at night as the real ones are. Map locked: footprints stay where the map has them; a move goes to the owner first.",
       "accept": [
