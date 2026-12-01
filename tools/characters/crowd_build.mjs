@@ -111,8 +111,9 @@ export function checkClipFiles(files, data) {
   return out;
 }
 
-// P2-703: 55 MB with the outfit rows (decisions.md 2026-12-01 'rig/crowd budget'); 40 MB again once the plain grey rows retire
-export const CROWD_BUDGET_BYTES = 65e6;
+// P2-703: 55 MB with the outfit rows (decisions.md 2026-12-01 'rig/crowd budget'); 40 MB again once the plain grey rows retire;
+// 68 MB while the pack tees are fitted whole (decisions.md 2026-12-02 'P2-707 round 5 budgets', until P2-712)
+export const CROWD_BUDGET_BYTES = 68e6;
 
 function godotBin() {
   return spawnSync('node', ['harness/bin/godot.mjs', 'path'], { cwd: ROOT, encoding: 'utf8' }).stdout.trim();

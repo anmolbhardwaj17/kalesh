@@ -3,7 +3,9 @@
 ## and jeans, polo and trousers, tee and shorts), each family with its look (looks.json) that gives the colour and the
 ## pattern of its cloth; 20 seeded people of a family show 8 or more distinct colour and pattern pairs. Every built
 ## family row keeps the plan's caps per dressed row (decisions.md 2026-11-28): near 14,000 triangles with the face
-## parts, mid 3,500, far 1,000 (the hair is its own surface: one style a person, printed apart).
+## parts, mid 3,500, far 1,000 (the hair is its own surface: one style a person, printed apart). An outfit whose top
+## is fitted whole (a `raw` pack tee, round 5) may draw 20,000 at the near level (decisions.md 2026-12-02 'P2-707 round
+## 5 budgets': only the few people next to the camera draw it; until P2-712's authored garments).
 extends RefCounted
 
 const Looks := preload("res://characters/crowd/crowd_looks.gd")
@@ -11,6 +13,7 @@ const WARDROBE := "res://data/people/wardrobe.json"
 const BODIES := "res://data/people/bodies.json"
 const FAMILIES := ["shirt_trousers", "tee_jeans", "polo_trousers", "tee_shorts"]
 const CAPS := [14000, 3500, 1000]
+const WHOLE_TEE_NEAR := 20000
 const PEOPLE := 20
 const PAIRS := 8
 
@@ -74,6 +77,16 @@ func test_twenty_people_of_a_family_show_eight_colour_and_pattern_pairs() -> voi
 
 func test_family_rows_keep_the_triangle_caps() -> void:
 	var data := _json(BODIES)
+	var w := _json(WARDROBE)
+	var raw_tops := {}
+	for it: Dictionary in w.get("items", []):
+		if str(it.get("slot", "")) == "top" and bool(it.get("raw", false)):
+			raw_tops[str(it.id)] = true
+	var whole := {}
+	for o: Dictionary in w.get("outfits", []):
+		for it: String in o.get("items", []):
+			if raw_tops.has(it):
+				whole[str(o.id)] = true
 	var rows: Array = (data.get("bodies", []) as Array).filter(func(b: Dictionary) -> bool: return b.has("family"))
 	t.ok(rows.size() >= 12, "%d family rows in bodies.json" % rows.size())
 	for b: Dictionary in rows:
@@ -86,4 +99,5 @@ func test_family_rows_keep_the_triangle_caps() -> void:
 		var hair: PackedInt32Array = meta.get("hair_tris", PackedInt32Array())
 		print("P2-707 tris %s (%s): near %s, mid %s, far %s; hair surface (every style, one drawn a person) %s" % [b.id, b.family, tris[0] if tris.size() > 0 else -1, tris[1] if tris.size() > 1 else -1, tris[2] if tris.size() > 2 else -1, str(hair)])
 		for i in mini(tris.size(), CAPS.size()):
-			t.ok(tris[i] <= CAPS[i], "%s level %d: %d triangles, %d or less" % [b.id, i, tris[i], CAPS[i]])
+			var cap: int = WHOLE_TEE_NEAR if i == 0 and whole.has(str(b.get("outfit", ""))) else CAPS[i]
+			t.ok(tris[i] <= cap, "%s level %d: %d triangles, %d or less" % [b.id, i, tris[i], cap])

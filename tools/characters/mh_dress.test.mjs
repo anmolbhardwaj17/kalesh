@@ -104,8 +104,10 @@ describe('outfit rows', () => {
     expect(rows.map((r) => r.id)).toEqual(['mh_male_o1m', 'mh_female_o1f', 'mh_mix_mf25_o1m']);
     expect(rows[0]).toMatchObject({ body: 'mh_male', outfit: 'o1m', dressed: 'male__o1m.fbx', scene: 'res://characters/mh_src/male__o1m.fbx', weight: 0 });
     expect(rows[0].src).toBeUndefined();
-    // P2-707: the first outfits carry the plan's near ceiling too (wardrobe.json near 13,000 plus the face parts)
-    expect(rows[0].lods[0].tris).toBe(13000);
+    // P2-707: the first outfits carry the outfit's near ceiling (round 6: o1m's whole pack tee, wardrobe.json near
+    // 20,000, decisions.md 2026-12-02 'P2-707 round 5 budgets')
+    expect(rows[0].lods[0].tris).toBe(20000);
+    expect(rows[1].lods[0].tris).toBe(13000);
     expect(rows[0].lods[1].tris).toBe(3500);
     expect(rows[2].blend).toEqual({ a: 'male__o1m.fbx', b: 'female__o1m.fbx', w: 0.25 });
     expect(pairs.map((p) => p.join('|')).sort()).toEqual(['female|o1f', 'female|o1m', 'male|o1m']);
@@ -156,6 +158,22 @@ describe('outfit families', () => {
     expect(outfitsFor(w, bodies.bodies[4]).map((o) => o.id)).toEqual(['o1m']);
     expect(outfitsFor(w, bodies.bodies[0], ['ob']).map((o) => o.id)).toEqual(['ob']);
     expect(outfitsFor({ ...w, outfits: w.outfits.map((o) => ({ ...o, blends: false })) }, bodies.bodies[3]).map((o) => o.id)).toEqual([]);
+  });
+  it('round 6: `except` keeps a row out of an outfit; a `blends` list lets only those blend rows wear it', () => {
+    const w2 = { ...w, outfits: w.outfits.map((o) => (o.id === 'o1m' ? { ...o, except: ['mh_mix_male_heavy50'] } : o.id === 'oa' ? { ...o, blends: ['mh_mix_male_heavy50'] } : o)) };
+    expect(outfitsFor(w2, bodies.bodies[3]).map((o) => o.id)).toEqual(['oa']);
+    expect(outfitsFor(w2, bodies.bodies[0]).map((o) => o.id)).toEqual(['o1m', 'oa', 'ob']);
+    const w3 = { ...w, outfits: w.outfits.map((o) => (o.id === 'oa' ? { ...o, blends: ['mh_other'] } : o)) };
+    expect(outfitsFor(w3, bodies.bodies[3]).map((o) => o.id)).toEqual(['o1m']);
+  });
+  it('round 6: the old and thin blends wear no whole tee; the man wears the shirt and trousers', () => {
+    const real = JSON.parse(fs.readFileSync(path.join(ROOT, 'game/data/people/wardrobe.json'), 'utf8'));
+    const raw = new Set(real.items.filter((r) => r.slot === 'top' && r.raw).map((r) => r.id));
+    for (const [id, a, b, sex] of [['mh_mix_old_thin_m', 'male_old', 'male_thin', 'm'], ['mh_mix_old_thin_f', 'female_old', 'female_thin', 'f']]) {
+      const outs = outfitsFor(real, { id, blend: { a: `${a}.fbx`, b: `${b}.fbx`, w: 0.5 }, sex });
+      expect(outs.filter((o) => o.items.some((x) => raw.has(x))).map((o) => o.id)).toEqual([]);
+    }
+    expect(outfitsFor(real, { id: 'mh_mix_old_thin_m', blend: { a: 'male_old.fbx', b: 'male_thin.fbx', w: 0.5 }, sex: 'm' }).map((o) => o.id)).toEqual(['o3m']);
   });
   it('family rows carry the family and the near ceiling; the first outfit keeps the whole mesh', () => {
     const { rows, pairs } = outfitRows(bodies, w, ['oa', 'ob']);

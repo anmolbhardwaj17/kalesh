@@ -336,11 +336,12 @@
       ],
       "drop": 0.02,
       "cloth": {
-        "detail": 0.45,
-        "bump": 0.7,
+        "detail": 0.3,
+        "bump": 0.4,
         "ao": 0.3,
         "fabric": 0.3
-      }
+      },
+      "_note": "P2-707 round 6: detail 0.3 and bump 0.4 (were 0.45 and 0.7): the twill read as stains"
     },
     {
       "id": "sneakers",
@@ -446,11 +447,20 @@
         "male_thin"
       ],
       "cloth": {
-        "keep": 0.85,
+        "keep": 0.5,
         "detail": 0.2,
         "bump": 0.5,
-        "ao": 0.2
-      }
+        "ao": 0.2,
+        "erase": [
+          [
+            0.02,
+            0.59,
+            0.58,
+            0.94
+          ]
+        ]
+      },
+      "_note": "P2-707 round 6: keep 0.5 (was 0.85) and the pack's white lining (its UV rect) erased to the shoe colour: no white patch at the ankle"
     }
   ],
   "outfits": [
@@ -462,7 +472,11 @@
         "shoes_cloth"
       ],
       "sex": "m",
-      "near": 24000
+      "near": 20000,
+      "except": [
+        "mh_mix_old_thin_m"
+      ],
+      "_note": "P2-707 round 6 (decisions.md 2026-12-02 P2-707 round 5 budgets): the whole pack tee, near 20,000; the old and thin blend pokes through it (15 mm underarm) and wears o3m"
     },
     {
       "id": "o1f",
@@ -472,7 +486,11 @@
         "shoes_cloth"
       ],
       "sex": "f",
-      "near": 13000
+      "near": 13000,
+      "except": [
+        "mh_mix_old_thin_f"
+      ],
+      "_note": "P2-707 round 6: the old and thin blend pokes through the whole tee (4.6 mm underarm); set 1 has no other top for women, so it has no dressed row until one exists"
     },
     {
       "id": "o2m",
@@ -488,7 +506,7 @@
         "male_thin",
         "teen_boy"
       ],
-      "near": 24000,
+      "near": 20000,
       "blends": false,
       "look": "tee_jeans"
     },
@@ -508,8 +526,11 @@
         "male_middle"
       ],
       "near": 13000,
-      "blends": false,
-      "look": "shirt_out"
+      "blends": [
+        "mh_mix_old_thin_m"
+      ],
+      "look": "shirt_out",
+      "_note": "P2-707 round 6: the old and thin blend (both its sources wear o3m) wears the shirt and trousers"
     },
     {
       "id": "o4m",
@@ -562,7 +583,7 @@
         "teen_boy",
         "male"
       ],
-      "near": 24000,
+      "near": 20000,
       "blends": false,
       "look": "tee_shorts"
     },
@@ -578,7 +599,7 @@
       "bodies": [
         "kid_boy"
       ],
-      "near": 24000,
+      "near": 20000,
       "blends": false,
       "look": "tee_shorts"
     },

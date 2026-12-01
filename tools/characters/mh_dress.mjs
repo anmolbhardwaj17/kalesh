@@ -17,7 +17,8 @@
 // P2-707: an outfit may name the delivered `bodies` it fits (else every body of its sex; a blend only when both its
 // sources are named), its `family` (shirt and trousers, tee and jeans, ...) and a `near` ceiling for the near level's
 // body triangles (decisions.md 2026-11-28: a dressed row's near level 14,000 with the face parts) and `blends: false`
-// (no blend row wears it: rig/crowd's 65 MB budget). A garment row with
+// (no blend row wears it: rig/crowd's 68 MB budget; a list: only those blend rows) and `except` (body rows that never
+// wear it). A garment row with
 // `tucked` sits under the bottom's waist (its layer 0, the bottom's 1; mh_dress_blender.py layer_of).
 // P2-705: every dressed body also wears the face parts (FACE_PARTS: eyes, lashes, teeth, tongue from the MakeHuman
 // system assets, CC0, downloaded once into data/characters (pinned in data/SOURCES.json, sha256 checked) and its face
@@ -198,8 +199,12 @@ export function outfitFor(wardrobe, sex) {
  */
 export function outfitsFor(wardrobe, b, only = []) {
   const srcs = b.src ? [baseOf(b.src)] : b.blend ? [baseOf(b.blend.a), baseOf(b.blend.b)] : [];
+  // round 6 (decisions.md 2026-12-02 'P2-707 round 5 budgets'): `except` names the body rows that never wear an outfit
+  // (the old and thin blends poke through the whole tee); `blends` as a list lets only those blend rows wear it
+  const blendOk = (o) => !b.blend || (Array.isArray(o.blends) ? o.blends.includes(b.id) : o.blends !== false);
   return (wardrobe.outfits || []).filter((o) => o.sex === b.sex && (!only.length || only.includes(o.id))
-    && (!Array.isArray(o.bodies) || srcs.every((s) => o.bodies.includes(s))) && !(b.blend && o.blends === false));
+    && (!Array.isArray(o.bodies) || srcs.every((s) => o.bodies.includes(s))) && blendOk(o)
+    && !(Array.isArray(o.except) && o.except.includes(b.id)));
 }
 
 /** (P2-707) The garments of an outfit for the Blender job: a `tucked` top under the bottom (layers 0 and 1). */

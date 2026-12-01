@@ -41,8 +41,8 @@ export const USAGE = 'usage: node tools/characters/mh_cloth.mjs [--help]';
 // sRGB), one layer a garment in the same order; a row's cloth.keep (0..1) is how much of it the crowd draws, the
 // look colour a subtle tint over it (crowd_body.gdshaderinc). Unpainted texels and erased rects take the mean colour.
 const ALBEDO_OUT = 'game/characters/crowd/skin/cloth_albedo.png';
-// round 5: cloth.fabric (0..1) lays a procedural cotton twill over a near flat pack map (the shorts): heathered
-// mottle, slubs and a 2/1 twill diagonal, in the luma (so the detail and the luma normal carry it)
+// round 5: cloth.fabric (0..1) lays a procedural cotton twill over a near flat pack map (the shorts): a faint
+// heather, slubs and a 2/1 twill diagonal (round 6: the broad mottle read as stains, now faint), in the luma (so the detail and the luma normal carry it)
 export const TWILL_TEXELS = 3;
 
 /** {diffuse, normal} files of a garment folder (its .mhmat `diffuseTexture`, `normalmapTexture`). */
@@ -208,7 +208,9 @@ export function twill(n, k) {
       // the rib: a soft wave across the diagonal, two up and one down
       const t = ((x + y) % TWILL_TEXELS) / TWILL_TEXELS;
       const rib = 0.5 + 0.5 * Math.cos(t * Math.PI * 2);
-      const v = 0.35 * (big[i] - 0.5) + 0.3 * (mid[i] - 0.5) + 0.2 * (slub[i] - 0.5) + 0.25 * (rib - 0.5);
+      // round 6 (the shorts read as stained): the broad mottle nearly gone; the rib faint, since its 3 texel period
+      // aliases into dark blotches at 1.5 m (6 mm a period at the shorts' 2 mm texel); the slubs carry the cotton
+      const v = 0.05 * (big[i] - 0.5) + 0.1 * (mid[i] - 0.5) + 0.3 * (slub[i] - 0.5) + 0.1 * (rib - 0.5);
       out[i] = 1 + v * k * 2;
     }
   }
@@ -294,7 +296,8 @@ export function layer(dif, nrm, n, opt = {}, mask = null) {
         nx = nrm[i * 4] / 255 - 0.5;
         ny = nrm[i * 4 + 1] / 255 - 0.5;
       } else {
-        const src = opt.fabric ? lum : fine;
+        // round 6: the fabric's normal from the softened luma too (the raw twill's rib aliased into blotches)
+        const src = fine;
         const h = (xx, yy) => src[Math.min(n - 1, Math.max(0, yy)) * n + Math.min(n - 1, Math.max(0, xx))] / med;
         nx = (h(x - 1, y) - h(x + 1, y)) * BUMP_K * 0.5;
         ny = (h(x, y + 1) - h(x, y - 1)) * BUMP_K * 0.5;
