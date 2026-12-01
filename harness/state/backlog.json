@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:47.102Z",
+  "updated": "2026-12-01T20:15:47.331Z",
   "phases": [
     {
       "id": "P0",
@@ -19318,7 +19318,7 @@
     },
     {
       "id": "P2-434",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Facade logic in the building kit: outside stairs clear of doors, boards the right way round and on shop floors",
       "desc": "Look-judge PD-01 2026-11-25 (report harness/data/judge/PD-01/2026-11-25.json). A shared system of the building kit, built once, measured on the golden corridor (game km x 0.660 to 0.740, y 4.620 to 4.800 plus the Chowk mouth; city_shop_boards live ring and the ten fixed views) and on the judge's fault views, re-shot at their cameras (harness/reports/walk/judge_PD-01_2026-11-25_1_s3394/walk.json poses; boundary poses in the packet). Findings carried, all outside the corridor but in the shared kit: the outside stair climbs across the wooden door or stands in front of a grille doorway (v07, v08, v10); the red outside stair climbs through the corrugated awning and lands inside the shop opening (b01_out_day); the Press Stationers board mirrored, text reads backwards (v08); shop boards and English blades up to the fifth and ninth floors of tall blocks (v03, v09, v15); the same AJMERI blade twice on one facade (v07); the Kesar Elaichi Traders board twice in one row (b02_in_day); a clinic board over a sari and steel pot shop (b01_out_day); a wall of boards with no shop under them (v10). The board census of P2-362 (city('boards'), game/debug/board_census.gd) is the tool for the trade and twin rules; extend it, do not fork it. Plain one-line board art (v02, v13) is P2-071's (the owner's sign photos), not this task's. Pillar: Filmi, never cheap.",
       "accept": [
