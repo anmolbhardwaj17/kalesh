@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T19:56:55.731Z",
+  "updated": "2026-12-01T19:59:46.533Z",
   "phases": [
     {
       "id": "P0",
@@ -27102,7 +27102,8 @@
         "The board views of the task pass the target frame comparison against the approved reference (lookproof --set P2-707, then --compare P2-707; the sheets are read)",
         "Random walk shots of the changed zone pass the scripted checks (support, scale, flat colour, shimmer, clones)",
         "Owner 2026-12-02 (screenshot dress_close_mh_mix_old_thin_m_o1m_front: 'looks so weird and dont feel poperly settled on body'): every garment draws its own pack textures (albedo detail, normal map with folds and seams, AO) with the look row colour as a tint over them, not one flat colour with code folds",
-        "No puffed or padded shoulders, no shrink-wrapped legs, clean hems at the ankle and waist: the same 1.5 m front view of that body before and after is read and shown"
+        "No puffed or padded shoulders, no shrink-wrapped legs, clean hems at the ankle and waist: the same 1.5 m front view of that body before and after is read and shown",
+        "Owner 2026-12-02 (dress_close_mh_male_o6m_front 'bro wtf is this'): patterns follow the garment's own UV and folds (no flat stripes pasted straight down the body), sleeve and body hems are clean (no torn ragged edges), no chain or drawstring hanging, shorts show real fabric, shoes show their pack texture and shape (no white blobs); the o6m tee and shorts view is shown before and after"
       ],
       "deps": [
         "P2-706"
