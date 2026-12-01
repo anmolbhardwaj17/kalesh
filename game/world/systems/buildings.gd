@@ -19,6 +19,7 @@ const Layers := preload("res://world/kits/placement_layers.gd")
 const Folded := preload("res://world/kits/folded_rooms.gd")
 const ShellCut := preload("res://world/kits/shell_cut.gd")
 const Sets := preload("res://render/materials/surface_sets.gd")
+const Tracer := preload("res://world/kits/tracer_front.gd")
 const ONLY := ["building"]
 const CELL_M := 125.0
 ## visibility range ends, measured from a cell's middle (a 125 m cell reaches about 88 m from it)
@@ -57,6 +58,8 @@ var layers_dir := ""
 var folded_on := true
 ## the folded rooms of the live tiles: shops, shops whose wall the shell did not reach (left as shader rooms), shops
 ## whose opening the shell had only in part, and the opening area asked and cut (m2)
+## (P2-747) the tile that holds the tracer front's pieces ("" none)
+var tracer_at := ""
 var fold_stats := {"shops": 0, "unfolded": 0, "partial": 0, "holeM2": 0.0, "cutM2": 0.0}
 
 
@@ -148,7 +151,7 @@ func prepare(tile: Dictionary) -> Variant:
 	var rmesh: ArrayMesh = Folded.mesh(rooms.ok, lib.room_material) if not (rooms.ok as Array).is_empty() else null
 	return {"kits": cells.kits, "mesh": shell.mesh, "triangles": int(shell.triangles) + (rmesh.surface_get_array_index_len(0) / 3 if rmesh != null else 0),
 		"node": null, "groups": groups, "instances": cells.instances, "unknown": cells.unknown, "nodes": [], "at": 0, "rooms": rmesh,
-		"fold": rooms.stats}
+		"fold": rooms.stats, "tracer": cells.tracer}
 
 
 ## (P2-350) The folds whose opening the shell had (`cut` against each hole's area): those get rooms; a fold whose wall the
@@ -198,6 +201,8 @@ static func cells_of(tile: Dictionary, library: Library, back_faces: Array = [],
 	var rooms := room_codes(tile, library)
 	var folds := []
 	var net_codes := {}
+	var trace := Tracer.on()
+	var tracer := []
 	for r: String in Rooms.net_rooms():
 		net_codes[Rooms.index_of(r)] = true
 	for pi in placements.size():
@@ -284,8 +289,21 @@ static func cells_of(tile: Dictionary, library: Library, back_faces: Array = [],
 					(back_alt[which][cell] as Array).append(key)
 					total += 1
 					continue
-			(outs[0][cell] as Array).append(key)
-			total += 1
+			# (P2-747) the tracer front, switch on: its upper bays and parapet go to library pieces, its shops keep the module
+			# (a swapped bay keeps the kit's pieces on it: blade boards, AC units, grilles; the shop under the library sign
+			# frame keeps none, so its kit board does not stand in the frame's place)
+			var tf := Tracer.front_of(tile.origin.x + ox, tile.origin.z + oz, xf, b) if trace else -1
+			var swapped := false
+			if tf >= 0:
+				tracer.append({"part": part, "xf": Tracer.xf_of(xf, b), "front": tf})
+				if part == "gf_shop":
+					(outs[0][cell] as Array).append(key)
+					total += 1
+					continue
+				swapped = Tracer.swap_of(part, false) != "keep"
+			if not swapped:
+				(outs[0][cell] as Array).append(key)
+				total += 1
 			for pc: Array in pieces:
 				var hy := 0 if pc[1] else roundi(xf[b + 7] * 2.0)
 				var h := bay_hash(ox, oz, hy, pc[3])
@@ -358,7 +376,8 @@ static func cells_of(tile: Dictionary, library: Library, back_faces: Array = [],
 	var kits := kit_n.keys()
 	if not kits.has(main):
 		kits.append(main)
-	return {"groups": groups, "instances": total, "unknown": unknown_n, "tints": tints, "kit": main, "folds": folds, "kits": kits}
+	return {"groups": groups, "instances": total, "unknown": unknown_n, "tints": tints, "kit": main, "folds": folds, "kits": kits,
+		"tracer": tracer}
 
 
 ## The shell UV2 with every wall tint repainted: the colour its modules took (same building, same baked tint), else the
@@ -490,6 +509,11 @@ func attach(tile: Dictionary, part: Variant) -> bool:
 			ri.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			root.add_child(ri)
 			part.nodes.append(ri)
+		if not (part.get("tracer", []) as Array).is_empty():  # (P2-747) the tracer front's library pieces
+			var tn: Node3D = Tracer.place(root, str(tile.id), tile.origin, part.tracer)
+			if tn != null:
+				part.nodes.append(tn)
+				tracer_at = tile.id
 	var groups: Array = part.groups
 	var end := mini(int(part.at) + STEP_NODES, groups.size())
 	for gi in range(int(part.at), end):
@@ -562,5 +586,5 @@ func residency() -> Dictionary:
 
 func info() -> Dictionary:
 	return {"residency": residency(), "tiles": live, "triangles": triangles, "instances": instances, "multimeshes": multimeshes, "unknownModules": unknown, "rooms": lib.rooms_info(), "surfaces": lib.surfaces_info(),
-		"surfaceSets": Sets.info(),
+		"surfaceSets": Sets.info(), "tracer": {"on": Tracer.on(), "tile": tracer_at, "seen": Tracer.seen, "decals": Tracer.decals},
 		"folded": fold_stats.merged({"on": folded_on, "nets": lib.nets_info()})}

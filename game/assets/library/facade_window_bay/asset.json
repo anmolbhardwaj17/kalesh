@@ -1,0 +1,33 @@
+{
+  "kind": "facade_window_bay",
+  "class": "hard_surface",
+  "original": "facade_window_bay.glb",
+  "state": "candidate",
+  "stateReason": "passed the intake; an asset is approved only after a critic or the judge scores it in place",
+  "source": "code_model",
+  "licence": "own code (project)",
+  "sourceUrl": null,
+  "files": [
+    "game/assets/library/facade_window_bay/facade_window_bay.glb"
+  ],
+  "sha256": "9e198d938463ea44ab87d68a29b6493d62c0d9554059aa5e4dede87030d7487e",
+  "measured": {
+    "tris": [
+      378,
+      260,
+      20
+    ],
+    "texelDensity": "procedural",
+    "materials": [
+      "plaster_painted",
+      "wood_plank",
+      "metal_painted_dark",
+      "trim_old_city",
+      "concrete_cast"
+    ],
+    "collision": "box",
+    "scale": 1
+  },
+  "date": "2026-12-01T22:49:46.335Z",
+  "report": "harness/reports/intake/facade_window_bay.json"
+}

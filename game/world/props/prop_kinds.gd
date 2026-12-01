@@ -32,6 +32,8 @@ const IDS := [
 	"lal_qila_road_sign",
 	# (P2-746, content pilot) the old city trim sheet's 3 m test bay
 	"trim_test_bay",
+	# (P2-747, the tracer front) the shop-house facade pieces: sign frame, window bay, balcony bay, parapet
+	"facade_sign_frame", "facade_window_bay", "facade_balcony_bay", "facade_parapet",
 ]
 
 
