@@ -1574,3 +1574,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-01 17:55 mentor message mmx4o725b handled (triage direction): Go recorded for the content trial: the 16 pilot tasks are added and the city lane runs them in order, behind a switch that is off by default.
 - 2026-12-01 17:55 added 16 tasks: P2-743, P2-744, P2-745, P2-746, P2-747, P2-748, P2-749, P2-750, P2-751, P2-752, P2-753, P2-754, P2-755, P2-756, P2-757, P2-758
 - 2026-12-01 17:59 [P2-742] start (attempt 1): Chhatta Chowk black at night, white strips over the boards and the Naubat cornice
+- 2026-12-01 18:07 mentor message mmx4omq41 handled (triage answer): The Fable content audit plan is the content pilot P2-743 to P2-758. It runs in the city lane right after P2-742, which is building now.
