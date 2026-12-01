@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:29.485Z",
+  "updated": "2026-12-01T20:15:29.716Z",
   "phases": [
     {
       "id": "P0",
@@ -6500,7 +6500,7 @@
     },
     {
       "id": "P2-088",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Night street light follow-up: density of light sources and the old city main street",
       "desc": "P2-075 merged as a clear improvement at REALITY_MATCH 7.4 (owner rule: partial work merges when clearly better, gaps named). Remaining gaps against the owner's night photos (harness/reports/reality/street_lamps_night_r3.jpg in the P2-075 run): real Delhi nights are full of light sources: shop spill light onto the street, lit upper windows, decorative lights, signs, vehicle lights; the game streets read dark and empty between lamps. Chandni Chowk main street at 6.5 (one broad pool under the camera; try a road-shaped cookie from an imported PNG, lower pole heads in the old city). CP sheen weaker than round 2. Night look-proof set rerun and approved. Coordinate with P2-055 street life (traffic and people bring most of the missing light) and P2-056 shop interiors.",
       "accept": [
