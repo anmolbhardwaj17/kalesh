@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:36.248Z",
+  "updated": "2026-12-01T20:15:36.478Z",
   "phases": [
     {
       "id": "P0",
@@ -12670,7 +12670,7 @@
     },
     {
       "id": "P2-252",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "India Gate zone (RL-01) to the judge's bar: water, carved stone, plaza from photos, life, night lamps, edges",
       "desc": "From the look-judge's first verdict (harness/data/judge/RL-01/2026-11-18.json, not_final, 21 blockers, 16 gaps). Main blockers: canals are an opaque flat plane or dry basins (photo C10 shows clear water below a red sandstone edge); India Gate names and INDIA lettering are flat panels, sandstone has a marble vein texture, base saturated orange, a panel stands off the wall; no people, vendors or carts at the evening hub; at night the lantern lamps are dark and the gate glows evenly with no source, bright seams on pier edges; a black steel fence on brick rings the gate where photos C11 and C14 show an open plaza with low chains and flower beds, misaligned flickering top rail, toy bollards at 1.5 m; boundaries b01 and b02 (hard cut from granite to bare dirt, lamp type change, generic street); drive t01 (hard line at f27 to f29, Tilak Marg lined with apartment blocks and old-city shops, no Supreme Court or princely houses). Fix at the cause, using the walk shots, board and judge.",
       "accept": [
