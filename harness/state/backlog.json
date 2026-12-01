@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:12.397Z",
+  "updated": "2026-12-01T20:15:12.620Z",
   "phases": [
     {
       "id": "P0",
@@ -19378,10 +19378,10 @@
       "started": "2026-11-27T10:04:32.421Z",
       "partial": {
         "at": "2026-11-27T12:34:43.950Z",
-        "reason": "Two rounds done: b02 shutters down at midday, the v13 office front, the room depth ratio on a fixed image, criterion 3 in display luma and the lookproof set are open",
+        "reason": "Kept for the golden street finish (RP-159); closes when P2-562 lands, leftovers go to the punch list P2-308. Was: Two rounds done: b02 shutters down at midday, the v13 office front, the room depth ratio on a fixed image, criterion 3 in display luma and the lookproof set are open",
         "followup": "P2-562",
         "lane": "main",
-        "forced": true
+        "legacy": true
       },
       "summary": "Shop hours in one place (shop_hours.gd mirrors the shader), a night share per kit (market and hardware 0.5, bazaar 1.0; Chowk 113 of 212 open at 22:00, corridor 110 of 115 open 10:00 to 20:00), no wall glow round vertical signs (0 wall quads, ring steps 0.019 to 0.038 at v04 and v17), a projected shop mouth pool on the walk (switchable, costs 0.3 ms at most), lit rooms darker toward the back. A/B in one quiet session: branch within 0.45 ms of main at market_fp_s, crossing_chowk and fortside_to_market. Placement layers rebuilt (389 tiles and the test set). Checked (orchestrator, main merged in): godot test 506/0, golden_pd01_frame_night ok with 0 console errors, v04 night shot read (no sign ovals). Night market views for the checkpoint critic in harness/reports/shots/p2435/",
       "done": "2026-11-27T12:34:43.950Z",
