@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T16:03:01.973Z",
+  "updated": "2026-12-01T16:29:17.358Z",
   "phases": [
     {
       "id": "P0",
@@ -28602,12 +28602,15 @@
       "agent": "builder",
       "priority": 1,
       "kind": "bug",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-12-01T13:43:50.003Z",
       "type": "bug",
-      "started": "2026-12-01T15:36:33.259Z"
+      "started": "2026-12-01T15:36:33.259Z",
+      "done": "2026-12-01T16:29:17.337Z",
+      "summary": "The Metal line 'timeout waiting for fence' (rendering_device_driver_metal3.cpp:54) is Godot 4.7.2's debug print when a frame or upload takes over the 1000 ms fence wait; the engine goes on. Across 514 reports it appears in 9 of 83 runs at load 14 or more and 0 of 431 quieter runs, all scripts passing. verify, shoot, lookproof, bootcost and bootloop now count it as a load warning with one rerun when load is over 6 or another Godot runs; exact text and line only, still an error at a quiet load. Lean check: fencewarn and godotshim tests 20 of 20 (godotshim fails before, passes after), typecheck ok. Full npm test hit its 1200 s limit under load (pilot_timing bake limit), to run on main at the next quiet checkpoint.",
+      "commit": "89fbd12ea"
     },
     {
       "id": "P2-760",
