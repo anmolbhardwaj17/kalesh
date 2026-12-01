@@ -492,7 +492,8 @@ static func _merge(mesh: Mesh, skin: Skin, sk: Skeleton3D, bind_bone: PackedInt3
 				var slot := roundi(col[v].srgb_to_linear().r * SLOT_SCALE)
 				# P2-706: a hair vertex (slot HAIR_SLOT) carries its style (game/data/people/hair.json) in the green, kept in
 				# the rest's w as style / HAIR_STYLE_K over its slot (crowd_body.gdshader hair_style)
-				var style := float(roundi(col[v].srgb_to_linear().g * SLOT_SCALE)) / HAIR_STYLE_K if slot == HAIR_SLOT else 0.0
+				# P2-707 round 2: a garment (slots 1 to 4) carries its cloth texture layer (wardrobe order + 1) the same way
+				var style := float(roundi(col[v].srgb_to_linear().g * SLOT_SCALE)) / HAIR_STYLE_K if slot == HAIR_SLOT or (slot >= 1 and slot <= 4) else 0.0
 				rest.append(SLOT_BASE + float(slot) + style)
 			else:
 				rest.append(clampf((absf(p[v].x) - sh) / maxf(wr - sh, 1e-3), 0.0, 1.5) if r in [REGIONS.arm, REGIONS.hand] else 0.0)

@@ -44,6 +44,7 @@ const SUITES := [
 	"res://tests/test_people_life.gd",
 	"res://tests/test_mh_shoulders.gd",
 	"res://tests/test_mh_dress.gd",
+	"res://tests/test_mh_wardrobe.gd",
 	"res://tests/test_mh_face.gd",
 	"res://tests/test_cmu_clip.gd",
 	"res://tests/test_scene.gd",

@@ -7,6 +7,13 @@ const Looks := preload("res://characters/crowd/crowd_looks.gd")
 
 ## the detail map of a sex on the MakeHuman UV and the tileable micro map (pores, fine creases, the sheen's variation)
 const SKIN_DETAIL := "res://characters/crowd/skin/skin_detail_%s.png"
+## P2-707 round 2: a layer a garment of wardrobe.json (tools/characters/mh_cloth.mjs)
+const CLOTH_TEX := "res://characters/crowd/skin/cloth_array.png"
+## round 3: each layer's UV frame (tools/characters/mh_cloth.mjs uvFrame): the shader lays a pattern in the garment's UV
+const CLOTH_FRAMES := "res://characters/crowd/skin/cloth_array.json"
+## P2-707 round 5: the garments' own pack albedo (tools/characters/mh_cloth.mjs), drawn by each layer's keep share
+const CLOTH_ALBEDO := "res://characters/crowd/skin/cloth_albedo.png"
+static var _cloth_uv: PackedVector4Array = PackedVector4Array()
 const SKIN_MICRO := "res://characters/crowd/skin/skin_micro.png"
 ## (P2-705) the brows and lash line on the MakeHuman UV and the crop they cover (tools/characters/mh_face.mjs)
 const FACE_MASK := "res://characters/crowd/skin/face_mask.png"
@@ -27,6 +34,13 @@ static func setup(mat: ShaderMaterial, built: Dictionary, id: String, rest_heigh
 	if id.begins_with("mh_") and ResourceLoader.exists(detail):
 		mat.set_shader_parameter("skin_detail", load(detail))
 		mat.set_shader_parameter("skin_uv", 1.0)
+		# P2-707 round 2: the garments' own pack maps (tools/characters/mh_cloth.mjs)
+		if ResourceLoader.exists(CLOTH_TEX):
+			mat.set_shader_parameter("cloth_tex", load(CLOTH_TEX))
+			mat.set_shader_parameter("cloth_on", 1.0)
+			mat.set_shader_parameter("cloth_uv", cloth_uv())
+			if ResourceLoader.exists(CLOTH_ALBEDO):
+				mat.set_shader_parameter("cloth_albedo", load(CLOTH_ALBEDO))
 		if ResourceLoader.exists(SKIN_MICRO):
 			mat.set_shader_parameter("skin_micro", load(SKIN_MICRO))
 			mat.set_shader_parameter("skin_micro_on", 1.0)
@@ -125,3 +139,25 @@ static func face_crop() -> Vector4:
 		return Vector4.ZERO
 	var c: Array = d.crop
 	return Vector4(float(c[0]), float(c[1]), float(c[2]), float(c[3]))
+
+
+## (P2-707 round 3) The cloth layers' UV frames for the shader's cloth_uv (16 vec4: x the metres a UV unit spans, yz the
+## UV direction of the garment's up, w the pack albedo's share; round 5), read once from cloth_array.json; a missing layer gets 1 m and v down.
+static func cloth_uv() -> PackedVector4Array:
+	if _cloth_uv.size() == 16:
+		return _cloth_uv
+	var out := PackedVector4Array()
+	out.resize(16)
+	for i in 16:
+		out[i] = Vector4(1.0, 0.0, -1.0, 0.0)
+	var d: Variant = JSON.parse_string(FileAccess.get_file_as_string(CLOTH_FRAMES)) if FileAccess.file_exists(CLOTH_FRAMES) else null
+	if d is Dictionary:
+		var layers: Array = (d as Dictionary).get("layers", [])
+		for i in mini(layers.size(), 16):
+			var l: Dictionary = layers[i]
+			var up: Array = l.get("up", [0.0, -1.0])
+			# round 5: w the pack albedo's share (keep); x negative when the garment's UV takes no pattern
+			var m := float(l.get("m", 1.0)) * (1.0 if bool(l.get("pattern", true)) else -1.0)
+			out[i] = Vector4(m, float(up[0]), float(up[1]), float(l.get("keep", 0.0)))
+	_cloth_uv = out
+	return out

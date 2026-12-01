@@ -750,7 +750,7 @@
       "parts": false,
       "lods": [
         {
-          "tris": 30000,
+          "tris": 20000,
           "to": 8
         },
         {
@@ -781,7 +781,7 @@
       "parts": false,
       "lods": [
         {
-          "tris": 30000,
+          "tris": 13000,
           "to": 8
         },
         {
@@ -812,7 +812,7 @@
       "parts": false,
       "lods": [
         {
-          "tris": 30000,
+          "tris": 13000,
           "to": 8
         },
         {
@@ -843,7 +843,7 @@
       "parts": false,
       "lods": [
         {
-          "tris": 30000,
+          "tris": 20000,
           "to": 8
         },
         {
@@ -874,7 +874,7 @@
       "parts": false,
       "lods": [
         {
-          "tris": 30000,
+          "tris": 13000,
           "to": 8
         },
         {
@@ -906,7 +906,7 @@
       "parts": false,
       "lods": [
         {
-          "tris": 30000,
+          "tris": 20000,
           "to": 8
         },
         {
@@ -938,7 +938,7 @@
       "parts": false,
       "lods": [
         {
-          "tris": 30000,
+          "tris": 13000,
           "to": 8
         },
         {
@@ -970,7 +970,7 @@
       "parts": false,
       "lods": [
         {
-          "tris": 30000,
+          "tris": 20000,
           "to": 8
         },
         {
@@ -1001,7 +1001,7 @@
       "parts": false,
       "lods": [
         {
-          "tris": 30000,
+          "tris": 13000,
           "to": 8
         },
         {
@@ -1032,7 +1032,7 @@
       "parts": false,
       "lods": [
         {
-          "tris": 30000,
+          "tris": 20000,
           "to": 8
         },
         {
@@ -1063,7 +1063,7 @@
       "parts": false,
       "lods": [
         {
-          "tris": 30000,
+          "tris": 13000,
           "to": 8
         },
         {
@@ -1094,7 +1094,7 @@
       "parts": false,
       "lods": [
         {
-          "tris": 30000,
+          "tris": 20000,
           "to": 8
         },
         {
@@ -1125,7 +1125,7 @@
       "parts": false,
       "lods": [
         {
-          "tris": 30000,
+          "tris": 13000,
           "to": 8
         },
         {
@@ -1156,7 +1156,7 @@
       "parts": false,
       "lods": [
         {
-          "tris": 30000,
+          "tris": 20000,
           "to": 8
         },
         {
@@ -1187,7 +1187,7 @@
       "parts": false,
       "lods": [
         {
-          "tris": 30000,
+          "tris": 13000,
           "to": 8
         },
         {
@@ -1218,7 +1218,7 @@
       "parts": false,
       "lods": [
         {
-          "tris": 30000,
+          "tris": 20000,
           "to": 8
         },
         {
@@ -1249,7 +1249,7 @@
       "parts": false,
       "lods": [
         {
-          "tris": 30000,
+          "tris": 13000,
           "to": 8
         },
         {
@@ -1284,7 +1284,7 @@
       "parts": false,
       "lods": [
         {
-          "tris": 30000,
+          "tris": 20000,
           "to": 8
         },
         {
@@ -1318,7 +1318,7 @@
       "parts": false,
       "lods": [
         {
-          "tris": 30000,
+          "tris": 13000,
           "to": 8
         },
         {
@@ -1352,7 +1352,7 @@
       "parts": false,
       "lods": [
         {
-          "tris": 30000,
+          "tris": 20000,
           "to": 8
         },
         {
@@ -1386,7 +1386,7 @@
       "parts": false,
       "lods": [
         {
-          "tris": 30000,
+          "tris": 20000,
           "to": 8
         },
         {
@@ -1406,12 +1406,104 @@
       "outfit": "o1m"
     },
     {
-      "id": "mh_mix_old_thin_f_o1f",
-      "blend": {
-        "a": "female_old__o1f.fbx",
-        "b": "female_thin__o1f.fbx",
-        "w": 0.5
-      },
+      "id": "mh_male_o2m",
+      "scene": "res://characters/mh_src/male__o2m.fbx",
+      "paint": "look",
+      "sex": "m",
+      "standIn": false,
+      "retarget": true,
+      "weight": 0,
+      "parts": false,
+      "lods": [
+        {
+          "tris": 20000,
+          "to": 8
+        },
+        {
+          "tris": 3500,
+          "to": 40
+        },
+        {
+          "tris": 1000,
+          "to": 135
+        }
+      ],
+      "aimHands": true,
+      "aimShoulders": true,
+      "group": "man",
+      "mixamo": true,
+      "body": "mh_male",
+      "outfit": "o2m",
+      "family": "tee_jeans",
+      "dressed": "male__o2m.fbx"
+    },
+    {
+      "id": "mh_male_o5m",
+      "scene": "res://characters/mh_src/male__o5m.fbx",
+      "paint": "look",
+      "sex": "m",
+      "standIn": false,
+      "retarget": true,
+      "weight": 0,
+      "parts": false,
+      "lods": [
+        {
+          "tris": 13000,
+          "to": 8
+        },
+        {
+          "tris": 3500,
+          "to": 40
+        },
+        {
+          "tris": 1000,
+          "to": 135
+        }
+      ],
+      "aimHands": true,
+      "aimShoulders": true,
+      "group": "man",
+      "mixamo": true,
+      "body": "mh_male",
+      "outfit": "o5m",
+      "family": "polo_trousers",
+      "dressed": "male__o5m.fbx"
+    },
+    {
+      "id": "mh_male_o6m",
+      "scene": "res://characters/mh_src/male__o6m.fbx",
+      "paint": "look",
+      "sex": "m",
+      "standIn": false,
+      "retarget": true,
+      "weight": 0,
+      "parts": false,
+      "lods": [
+        {
+          "tris": 20000,
+          "to": 8
+        },
+        {
+          "tris": 3500,
+          "to": 40
+        },
+        {
+          "tris": 1000,
+          "to": 135
+        }
+      ],
+      "aimHands": true,
+      "aimShoulders": true,
+      "group": "man",
+      "mixamo": true,
+      "body": "mh_male",
+      "outfit": "o6m",
+      "family": "tee_shorts",
+      "dressed": "male__o6m.fbx"
+    },
+    {
+      "id": "mh_female_o2f",
+      "scene": "res://characters/mh_src/female__o2f.fbx",
       "paint": "look",
       "sex": "f",
       "standIn": false,
@@ -1420,7 +1512,7 @@
       "parts": false,
       "lods": [
         {
-          "tris": 30000,
+          "tris": 13000,
           "to": 8
         },
         {
@@ -1436,14 +1528,531 @@
       "aimShoulders": true,
       "group": "woman",
       "mixamo": true,
-      "body": "mh_mix_old_thin_f",
-      "outfit": "o1f"
+      "body": "mh_female",
+      "outfit": "o2f",
+      "family": "tee_jeans",
+      "dressed": "female__o2f.fbx"
     },
     {
-      "id": "mh_mix_old_thin_m_o1m",
+      "id": "mh_kid_boy_o7m",
+      "scene": "res://characters/mh_src/kid_boy__o7m.fbx",
+      "paint": "look",
+      "sex": "m",
+      "standIn": false,
+      "retarget": true,
+      "weight": 0,
+      "parts": false,
+      "lods": [
+        {
+          "tris": 20000,
+          "to": 8
+        },
+        {
+          "tris": 3500,
+          "to": 40
+        },
+        {
+          "tris": 1000,
+          "to": 135
+        }
+      ],
+      "aimHands": true,
+      "aimShoulders": true,
+      "group": "kid",
+      "mixamo": true,
+      "body": "mh_kid_boy",
+      "outfit": "o7m",
+      "family": "tee_shorts",
+      "dressed": "kid_boy__o7m.fbx"
+    },
+    {
+      "id": "mh_teen_boy_o2m",
+      "scene": "res://characters/mh_src/teen_boy__o2m.fbx",
+      "paint": "look",
+      "sex": "m",
+      "standIn": false,
+      "retarget": true,
+      "weight": 0,
+      "parts": false,
+      "lods": [
+        {
+          "tris": 20000,
+          "to": 8
+        },
+        {
+          "tris": 3500,
+          "to": 40
+        },
+        {
+          "tris": 1000,
+          "to": 135
+        }
+      ],
+      "aimHands": true,
+      "aimShoulders": true,
+      "group": "teen_boy",
+      "height": 1.6,
+      "mixamo": true,
+      "body": "mh_teen_boy",
+      "outfit": "o2m",
+      "family": "tee_jeans",
+      "dressed": "teen_boy__o2m.fbx"
+    },
+    {
+      "id": "mh_teen_boy_o6m",
+      "scene": "res://characters/mh_src/teen_boy__o6m.fbx",
+      "paint": "look",
+      "sex": "m",
+      "standIn": false,
+      "retarget": true,
+      "weight": 0,
+      "parts": false,
+      "lods": [
+        {
+          "tris": 20000,
+          "to": 8
+        },
+        {
+          "tris": 3500,
+          "to": 40
+        },
+        {
+          "tris": 1000,
+          "to": 135
+        }
+      ],
+      "aimHands": true,
+      "aimShoulders": true,
+      "group": "teen_boy",
+      "height": 1.6,
+      "mixamo": true,
+      "body": "mh_teen_boy",
+      "outfit": "o6m",
+      "family": "tee_shorts",
+      "dressed": "teen_boy__o6m.fbx"
+    },
+    {
+      "id": "mh_teen_girl_o2f",
+      "scene": "res://characters/mh_src/teen_girl__o2f.fbx",
+      "paint": "look",
+      "sex": "f",
+      "standIn": false,
+      "retarget": true,
+      "weight": 0,
+      "parts": false,
+      "lods": [
+        {
+          "tris": 13000,
+          "to": 8
+        },
+        {
+          "tris": 3500,
+          "to": 40
+        },
+        {
+          "tris": 1000,
+          "to": 135
+        }
+      ],
+      "aimHands": true,
+      "aimShoulders": true,
+      "group": "teen_girl",
+      "height": 1.54,
+      "mixamo": true,
+      "body": "mh_teen_girl",
+      "outfit": "o2f",
+      "family": "tee_jeans",
+      "dressed": "teen_girl__o2f.fbx"
+    },
+    {
+      "id": "mh_male_heavy_o5m",
+      "scene": "res://characters/mh_src/male_heavy__o5m.fbx",
+      "paint": "look",
+      "sex": "m",
+      "standIn": false,
+      "retarget": true,
+      "weight": 0,
+      "parts": false,
+      "lods": [
+        {
+          "tris": 13000,
+          "to": 8
+        },
+        {
+          "tris": 3500,
+          "to": 40
+        },
+        {
+          "tris": 1000,
+          "to": 135
+        }
+      ],
+      "aimHands": true,
+      "aimShoulders": true,
+      "group": "man",
+      "mixamo": true,
+      "body": "mh_male_heavy",
+      "outfit": "o5m",
+      "family": "polo_trousers",
+      "dressed": "male_heavy__o5m.fbx"
+    },
+    {
+      "id": "mh_female_heavy_o2f",
+      "scene": "res://characters/mh_src/female_heavy__o2f.fbx",
+      "paint": "look",
+      "sex": "f",
+      "standIn": false,
+      "retarget": true,
+      "weight": 0,
+      "parts": false,
+      "lods": [
+        {
+          "tris": 13000,
+          "to": 8
+        },
+        {
+          "tris": 3500,
+          "to": 40
+        },
+        {
+          "tris": 1000,
+          "to": 135
+        }
+      ],
+      "aimHands": true,
+      "aimShoulders": true,
+      "group": "woman",
+      "mixamo": true,
+      "body": "mh_female_heavy",
+      "outfit": "o2f",
+      "family": "tee_jeans",
+      "dressed": "female_heavy__o2f.fbx"
+    },
+    {
+      "id": "mh_male_thin_o2m",
+      "scene": "res://characters/mh_src/male_thin__o2m.fbx",
+      "paint": "look",
+      "sex": "m",
+      "standIn": false,
+      "retarget": true,
+      "weight": 0,
+      "parts": false,
+      "lods": [
+        {
+          "tris": 20000,
+          "to": 8
+        },
+        {
+          "tris": 3500,
+          "to": 40
+        },
+        {
+          "tris": 1000,
+          "to": 135
+        }
+      ],
+      "aimHands": true,
+      "aimShoulders": true,
+      "group": "man",
+      "mixamo": true,
+      "body": "mh_male_thin",
+      "outfit": "o2m",
+      "family": "tee_jeans",
+      "dressed": "male_thin__o2m.fbx"
+    },
+    {
+      "id": "mh_male_middle_o5m",
+      "scene": "res://characters/mh_src/male_middle__o5m.fbx",
+      "paint": "look",
+      "sex": "m",
+      "standIn": false,
+      "retarget": true,
+      "weight": 0,
+      "parts": false,
+      "lods": [
+        {
+          "tris": 13000,
+          "to": 8
+        },
+        {
+          "tris": 3500,
+          "to": 40
+        },
+        {
+          "tris": 1000,
+          "to": 135
+        }
+      ],
+      "aimHands": true,
+      "aimShoulders": true,
+      "group": "man",
+      "mixamo": true,
+      "body": "mh_male_middle",
+      "outfit": "o5m",
+      "family": "polo_trousers",
+      "dressed": "male_middle__o5m.fbx"
+    },
+    {
+      "id": "mh_male_o3m",
+      "scene": "res://characters/mh_src/male__o3m.fbx",
+      "paint": "look",
+      "sex": "m",
+      "standIn": false,
+      "retarget": true,
+      "weight": 0,
+      "parts": false,
+      "lods": [
+        {
+          "tris": 13000,
+          "to": 8
+        },
+        {
+          "tris": 3500,
+          "to": 40
+        },
+        {
+          "tris": 1000,
+          "to": 135
+        }
+      ],
+      "aimHands": true,
+      "aimShoulders": true,
+      "group": "man",
+      "mixamo": true,
+      "body": "mh_male",
+      "outfit": "o3m",
+      "family": "shirt_trousers",
+      "dressed": "male__o3m.fbx"
+    },
+    {
+      "id": "mh_male_o4m",
+      "scene": "res://characters/mh_src/male__o4m.fbx",
+      "paint": "look",
+      "sex": "m",
+      "standIn": false,
+      "retarget": true,
+      "weight": 0,
+      "parts": false,
+      "lods": [
+        {
+          "tris": 13000,
+          "to": 8
+        },
+        {
+          "tris": 3500,
+          "to": 40
+        },
+        {
+          "tris": 1000,
+          "to": 135
+        }
+      ],
+      "aimHands": true,
+      "aimShoulders": true,
+      "group": "man",
+      "mixamo": true,
+      "body": "mh_male",
+      "outfit": "o4m",
+      "family": "shirt_trousers",
+      "dressed": "male__o4m.fbx"
+    },
+    {
+      "id": "mh_male_old_o3m",
+      "scene": "res://characters/mh_src/male_old__o3m.fbx",
+      "paint": "look",
+      "sex": "m",
+      "standIn": false,
+      "retarget": true,
+      "weight": 0,
+      "parts": false,
+      "lods": [
+        {
+          "tris": 13000,
+          "to": 8
+        },
+        {
+          "tris": 3500,
+          "to": 40
+        },
+        {
+          "tris": 1000,
+          "to": 135
+        }
+      ],
+      "aimHands": true,
+      "aimShoulders": true,
+      "group": "man",
+      "mixamo": true,
+      "body": "mh_male_old",
+      "outfit": "o3m",
+      "family": "shirt_trousers",
+      "dressed": "male_old__o3m.fbx"
+    },
+    {
+      "id": "mh_male_old_o4m",
+      "scene": "res://characters/mh_src/male_old__o4m.fbx",
+      "paint": "look",
+      "sex": "m",
+      "standIn": false,
+      "retarget": true,
+      "weight": 0,
+      "parts": false,
+      "lods": [
+        {
+          "tris": 13000,
+          "to": 8
+        },
+        {
+          "tris": 3500,
+          "to": 40
+        },
+        {
+          "tris": 1000,
+          "to": 135
+        }
+      ],
+      "aimHands": true,
+      "aimShoulders": true,
+      "group": "man",
+      "mixamo": true,
+      "body": "mh_male_old",
+      "outfit": "o4m",
+      "family": "shirt_trousers",
+      "dressed": "male_old__o4m.fbx"
+    },
+    {
+      "id": "mh_male_thin_o3m",
+      "scene": "res://characters/mh_src/male_thin__o3m.fbx",
+      "paint": "look",
+      "sex": "m",
+      "standIn": false,
+      "retarget": true,
+      "weight": 0,
+      "parts": false,
+      "lods": [
+        {
+          "tris": 13000,
+          "to": 8
+        },
+        {
+          "tris": 3500,
+          "to": 40
+        },
+        {
+          "tris": 1000,
+          "to": 135
+        }
+      ],
+      "aimHands": true,
+      "aimShoulders": true,
+      "group": "man",
+      "mixamo": true,
+      "body": "mh_male_thin",
+      "outfit": "o3m",
+      "family": "shirt_trousers",
+      "dressed": "male_thin__o3m.fbx"
+    },
+    {
+      "id": "mh_male_thin_o4m",
+      "scene": "res://characters/mh_src/male_thin__o4m.fbx",
+      "paint": "look",
+      "sex": "m",
+      "standIn": false,
+      "retarget": true,
+      "weight": 0,
+      "parts": false,
+      "lods": [
+        {
+          "tris": 13000,
+          "to": 8
+        },
+        {
+          "tris": 3500,
+          "to": 40
+        },
+        {
+          "tris": 1000,
+          "to": 135
+        }
+      ],
+      "aimHands": true,
+      "aimShoulders": true,
+      "group": "man",
+      "mixamo": true,
+      "body": "mh_male_thin",
+      "outfit": "o4m",
+      "family": "shirt_trousers",
+      "dressed": "male_thin__o4m.fbx"
+    },
+    {
+      "id": "mh_male_middle_o3m",
+      "scene": "res://characters/mh_src/male_middle__o3m.fbx",
+      "paint": "look",
+      "sex": "m",
+      "standIn": false,
+      "retarget": true,
+      "weight": 0,
+      "parts": false,
+      "lods": [
+        {
+          "tris": 13000,
+          "to": 8
+        },
+        {
+          "tris": 3500,
+          "to": 40
+        },
+        {
+          "tris": 1000,
+          "to": 135
+        }
+      ],
+      "aimHands": true,
+      "aimShoulders": true,
+      "group": "man",
+      "mixamo": true,
+      "body": "mh_male_middle",
+      "outfit": "o3m",
+      "family": "shirt_trousers",
+      "dressed": "male_middle__o3m.fbx"
+    },
+    {
+      "id": "mh_male_middle_o4m",
+      "scene": "res://characters/mh_src/male_middle__o4m.fbx",
+      "paint": "look",
+      "sex": "m",
+      "standIn": false,
+      "retarget": true,
+      "weight": 0,
+      "parts": false,
+      "lods": [
+        {
+          "tris": 13000,
+          "to": 8
+        },
+        {
+          "tris": 3500,
+          "to": 40
+        },
+        {
+          "tris": 1000,
+          "to": 135
+        }
+      ],
+      "aimHands": true,
+      "aimShoulders": true,
+      "group": "man",
+      "mixamo": true,
+      "body": "mh_male_middle",
+      "outfit": "o4m",
+      "family": "shirt_trousers",
+      "dressed": "male_middle__o4m.fbx"
+    },
+    {
+      "id": "mh_mix_old_thin_m_o3m",
       "blend": {
-        "a": "male_old__o1m.fbx",
-        "b": "male_thin__o1m.fbx",
+        "a": "male_old__o3m.fbx",
+        "b": "male_thin__o3m.fbx",
         "w": 0.5
       },
       "paint": "look",
@@ -1454,7 +2063,7 @@
       "parts": false,
       "lods": [
         {
-          "tris": 30000,
+          "tris": 13000,
           "to": 8
         },
         {
@@ -1471,7 +2080,8 @@
       "group": "man",
       "mixamo": true,
       "body": "mh_mix_old_thin_m",
-      "outfit": "o1m"
+      "outfit": "o3m",
+      "family": "shirt_trousers"
     }
   ],
   "clips": {

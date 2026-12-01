@@ -1,0 +1,31 @@
+{
+  "views": {
+    "wear_board_shirt": {
+      "file": "wear_board_shirt.png",
+      "at": "2026-12-01T19:14:04.630Z",
+      "query": "debug=1&verify=1&light=afternoon",
+      "error": null
+    },
+    "wear_board_jeans_f": {
+      "file": "wear_board_jeans_f.png",
+      "at": "2026-12-01T19:14:18.467Z",
+      "query": "debug=1&verify=1&light=afternoon",
+      "error": null
+    },
+    "wear_board_polo": {
+      "file": "wear_board_polo.png",
+      "at": "2026-12-01T19:14:31.074Z",
+      "query": "debug=1&verify=1&light=afternoon",
+      "error": null
+    },
+    "wear_board_shorts": {
+      "file": "wear_board_shorts.png",
+      "at": "2026-12-01T19:14:43.602Z",
+      "query": "debug=1&verify=1&light=afternoon",
+      "error": null
+    }
+  },
+  "commit": "6ebcb080b",
+  "gl": "Godot 4.7.2.stable Apple M2 Pro (Apple8) (metal, forward_plus)",
+  "at": "2026-12-01T19:14:44.179Z"
+}
