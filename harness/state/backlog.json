@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:34.882Z",
+  "updated": "2026-12-01T20:15:35.107Z",
   "phases": [
     {
       "id": "P0",
@@ -11129,7 +11129,7 @@
     },
     {
       "id": "P2-214",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Closure kit in the pilot: every shut lane mouth closed the way Delhi closes it",
       "desc": "Map audit M1 ('side lanes are closed the way Delhi closes them'), ROAD_RULES.md section 10, and the side closures, gates and closed arms of final_network.json that lie inside the pilot. Replace the stand-in closure objects of the bake with a kit chosen by `kind` and district: colony gates, compound walls with a board, a parked tempo, a water board trench with its barriers, police barricades, bollards for lanes a car may not use. From the asset library only. Works closures on six arms at most over the whole map and never two within sight of each other; a closure never blocks a footpath a walker may use. Pillar: the city opens up (never an invisible wall).",
       "accept": [
