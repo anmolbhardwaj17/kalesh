@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:35.107Z",
+  "updated": "2026-12-01T20:15:35.339Z",
   "phases": [
     {
       "id": "P0",
@@ -12106,7 +12106,7 @@
     },
     {
       "id": "P2-234",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Road map repair 3 (after the owner drives): kerb wedges at forks, Mehmaanpur slips, Tilak island and nose seams, river bed seams, R1511 junction step",
       "desc": "Left by P2-231, listed as known spots on the Grey test page until fixed: (1) a kerb wedge across the lane where a fork became a junction: Lala Lajpat Rai Path (1698,2420), AIIMS start (-1032,4011), 0.2 to 0.45 m (lane model plus stitch); (2) Mehmaanpur slips moved 50 m north (T37); (3) seams not fixed: Tilak island (1727,-938) 33 pairs, island nose (1702,-957) 7, CP ramp (-55,-2845) 15, the river bed at the pilot outline (about half of all 12,875 pairs), median slots at Kashmere Gate; the FRAME-20 seam gate holds the count, target 0; (4) a 0.25 m road step in the junction bend at (-6497,6999) on S020 R1511. Never pin the ground to the road where no wall is built (it sank CP by 3.8 m with every gate green: diff the ground before and after).",
       "accept": [
