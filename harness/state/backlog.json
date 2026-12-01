@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:16:02.831Z",
+  "updated": "2026-12-01T20:16:03.059Z",
   "phases": [
     {
       "id": "P0",
@@ -23358,7 +23358,7 @@
     },
     {
       "id": "P2-572",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "PD-02 gurudwara polish: forecourt reads as asphalt, flat repeated windows, khaki block east of it",
       "desc": "From the orchestrator read of P2-371 round 2 (pd02_gurudwara_front_day, p2371_side_by_side_day). The white front, gold domes and gateway now read as Sis Ganj Sahib. Left: the forecourt between the steps and the median sits in afternoon shade and reads as a dark blue-grey asphalt band (make it marble or stone paving that stays light in shade); the upper storeys are two flat rows of identical plain arches (add jharokha depth, chhajja shadow lines and a little wear per FIDELITY_BAR); the neighbour block east of the gurudwara is a flat khaki brick wall with no windows that fills the C7 view (give it a real PD-02 front). Night shots of the gurudwara were not re-shot after round 2: re-shoot p2371_domes_c7_night and gate_3m_night. Critic score for lm_gurudwara (builder self score 6.44) is recorded by the next checkpoint verifier.",
       "accept": [
