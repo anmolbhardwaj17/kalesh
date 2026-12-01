@@ -54,7 +54,8 @@ static func apply(city: Node, o: Dictionary) -> Dictionary:
 	var param: Variant = o.get("param")
 	if param is Dictionary and (param as Dictionary).has("sets_variant"):
 		# (P2-761) the surface sets' variant A/B: every kit material on its sets shader or on the plain one (every tile; lib false leaves the library surfaces)
-		out["param"] = {"materials": load("res://render/materials/surface_sets.gd").use_variant(bool(param.sets_variant), bool(o.get("lib", true)))}
+		# (P2-745) group "kit" or "ground": only the kit, or only the road and ground materials
+		out["param"] = {"materials": load("res://render/materials/surface_sets.gd").use_variant(bool(param.sets_variant), bool(o.get("lib", true)), str(o.get("group", "")))}
 		return out
 	if param is Dictionary:
 		var mats := {}

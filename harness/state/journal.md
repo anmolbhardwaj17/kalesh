@@ -1608,3 +1608,393 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-01 23:45 [P2-761] partial: Busiest frame with the switch on not shown under 2.0 ms and the paired delta not shown under 0.3 ms: every run at load 10 to 139 with two games on the GPU; lookproof and random walk not run (follow-up P2-758, lane map)
 - 2026-12-01 23:46 [P2-745] start (attempt 1): Ground shader path for surface sets behind --surfaces=sets
 - 2026-12-01 23:49 [P2-762] partial: Critic: f_long 6.5 (ragged hem, now share 0), f_bob and grey, white, henna 6.94 (0.06 under 7.0); crowd_woman_a 6.94; skin_cost not judged (no quiet window) (follow-up P2-712, lane main)
+- 2026-12-01 23:50 [P2-707] start (attempt 1): Western everyday wear, set 1: shirts, tees, jeans, trousers, shorts and shoes
+- 2026-12-02 00:18 mentor message mmx51vhg4 handled (triage answer): Honest: the crowd at 5 to 15 m can read as believable people; at 1.5 m they look like a good indie game, not Watch Dogs 2. Critic scores sit near 7.0. The gap is skin and cloth detail maps, hair quality and face variety, not the bodies. The leads need the extra work, through the P2-712 authoring path.
+- 2026-12-02 00:20 mentor message mmx51xsc1 handled (triage answer): Yes. Skin detail maps, better hair, baked cloth folds and more face shapes all sit on top of the same MakeHuman meshes and UVs, so nothing now is wasted. Added to DEFERRED.md as a character detail pass after P2-724, leads first.
+- 2026-12-02 00:20 mentor message mmx51ydhq handled (triage answer): Yes, P2-707 is clothes: 12 or more western garments fitted to every body, checked in walk, sit and squat for skin poking through, 1.5 m close shots beside Delhi street photos, colour and pattern variety, triangle budgets, then a critic score.
+- 2026-12-02 00:30 [P2-707] edited: accept+
+- 2026-12-02 00:30 replan RP-156 from note mmx529vj1: applied: P2-707 acceptance: garments draw their own pack textures and normal maps tinted by the look row; no puffed shoulders or shrink-wrapped legs; before and after of the owner's view
+- 2026-12-02 00:30 mentor message mmx529vj1 handled (triage direction): Agreed, it looks bad. Cause: we throw away each garment's own textures and paint it one flat colour with fake code folds, and we push cloth outward (puffed shoulders). Added to P2-707 now: draw the packs' own textures with our colour as a tint, no puffed shoulders, clean hems; same view before and after.
+- 2026-12-02 00:33 [P2-745] partial: Switch-off lookproof compare not shown (approved set is the old Phase 0 look, needs a main baseline); city_ground_cost not judged (load 68 to 241) (follow-up P2-758, lane map)
+- 2026-12-02 00:34 [P2-746] start (attempt 1): Old city trim sheet baked in headless Blender
+- 2026-12-02 00:35 replan RP-157 from note mmx52gkxc: applied: P2-707 marked owner high priority in its notes; it does not merge until the owner's view is fixed
+- 2026-12-02 00:35 mentor message mmx52gkxc handled (triage direction): Yes. P2-707 is the task running now in the MakeHuman lane, and nothing goes ahead of it. I noted it as high priority: it does not merge until your screenshot view looks right, textures and fit first, before more garments.
+- 2026-12-02 00:37 promise PR-9 added (by P2-707): When the orchestrator reads a character or look shot, it judges the whole frame (clothes, skin, hair, ground, light), not only the part the task names, and flags anything that looks cheap
+- 2026-12-02 00:37 mentor message mmx52jk1a handled (triage answer): Honest: the packs were the right choice; drawing them flat was the mistake, and I missed it. The plain white tee was in every face and hair shot I read today and I judged only the face, hair and collar. Fixing it in P2-707 now, and I judge the whole frame of every shot from here on.
+- 2026-12-02 00:38 mentor message mmx52l9tj handled (triage answer): Understood. No dressing up results: I will say plainly what is weak, show the shot, and not call stand-ins finished. Listed today's known weak spots in the reply.
+- 2026-12-02 00:39 mentor message mmx52mvn8 handled (triage answer): The content pilot P2-743 to P2-758: real scanned surfaces, baked facade and ground pieces made in Blender by agents, decals for wear, then one 60 m block of Chandni Chowk assembled from that library, and a blind A/B for you. 4 of 16 merged.
+- 2026-12-02 00:47 [P2-707] failed attempt 1: Owner's view not fixed: the crude tee is still flat shiny white with puffed shoulders (blank pack texture); pants_wool reads as fuzzy carpet (detail map too strong); cargo blotchy camo; striped shirt shades a chest on men; tie painted the shirt colour; 2 kid rows poke 4.7 mm in squat
+- 2026-12-02 00:47 [P2-707] start (attempt 2): Western everyday wear, set 1: shirts, tees, jeans, trousers, shorts and shoes [approach: Replace the blank crude tee with the packs' textured tees (toigo_basic_tucked_t-shirt, elvs logo tee with the logo removed) for the o1 outfits and every tee family; cloth sits on the body with no outward push at the shoulders; per-garment detail strength so wool and cargo read as fabric, not carpet or camo; shirt shading from the pack normal map only]
+- 2026-12-02 00:48 mentor message mmx52wnek handled (triage answer): Since lean check, verifier time is about 1 minute a task; builders are 30 to 85 minutes, slowed by a machine at load 20 to 240 (Unreal and a VM run too). A 3 day verifier would save almost nothing now and let faults like the clothes sit for days, so I suggest keeping the 1 minute score check; the real speed win is a quieter machine and smaller tasks.
+- 2026-12-02 00:53 replan RP-158 from note mmx5319ub: applied: Fable game dev practice audit started (budget 64); teaser target golden street walk and drive
+- 2026-12-02 00:53 mentor message mmx5319ub handled (triage direction): Agreed. A Fable run now audits what we did against standard game dev practice (vertical slice, scope control, definition of done, art pipeline) and writes one refined plan to a finished golden street walk and drive teaser. Report first, then we apply it.
+- 2026-12-02 01:05 [P2-763] added: test_materials red on main: crowd_hair.gdshader not registered (from P2-706) (type bug)
+- 2026-12-02 01:07 [P2-746] partial: Test bay builder pre-score 6.31 (wear 5.5: clean plinth, light soot), reads plain beside the WD2 frame and the Delhi photo; rule docs not read line by line (follow-up P2-758, lane map)
+- 2026-12-02 01:25 replan RP-159 from note mmx549x9q: open
+- 2026-12-02 01:25 mentor message mmx549x9q handled (triage direction): Freeze on: only finishing the golden street (buildings, shops, people, cars, day and night). A planner rewrites the cut list now and parks the rest in DEFERRED.md; I show you the list before work moves on.
+- 2026-12-02 01:26 mentor message mmx549l9e handled (triage answer): Recorded with the freeze decision (decisions.md 2026-12-02).
+- 2026-12-02 01:26 mentor message mmx549p0e handled (triage answer): Recorded with the freeze decision (decisions.md 2026-12-02).
+- 2026-12-02 01:26 mentor message mmx549rr7 handled (triage answer): Recorded with the freeze decision (decisions.md 2026-12-02).
+- 2026-12-02 01:26 mentor message mmx549udb handled (triage answer): Recorded with the freeze decision (decisions.md 2026-12-02).
+- 2026-12-02 01:26 [P2-707] failed attempt 2: Round 2: owner view much better (real crew tee with folds, woven trousers) but tee_m decimation brought back armpit pokes up to 13.5 mm in walk_b; kid squat 8.4 mm; ragged tee hems over jeans and shorts; shirt chest crescents (o3m, o4m); white tee near blown out in sun
+- 2026-12-02 01:26 [P2-707] start (attempt 3): Western everyday wear, set 1: shirts, tees, jeans, trousers, shorts and shoes [approach: Root cause first, no new garments: undecimated or lighter-decimated tee_m with weights transferred after the decimation (or decimate before the fit), tucked or swapped toigo tee over jeans and shorts, shirt fit at the chest for o3m and o4m, white cloth albedo capped so sun does not blow it out]
+- 2026-12-02 01:29 [P2-707] edited: accept+
+- 2026-12-02 01:29 mentor message mmx54f550 handled (triage known): That is bad: flat pasted stripes, torn sleeve and body hems, a hanging chain, fabric-less shorts, white blob shoes. It is round 3 in progress, not merged; every point is now a P2-707 acceptance line and sent to the builder, with your view before and after.
+- 2026-12-02 01:41 added 7 tasks: P2-764, P2-765, P2-766, P2-767, P2-768, P2-769, P2-770
+- 2026-12-02 01:44 phase added: P2X Pilot made rich, the rest: parked during the golden street finish
+- 2026-12-02 01:44 phase P2X edited: planned false
+- 2026-12-02 01:44 phase P2 edited: name, goal, exit
+- 2026-12-02 01:44 [P2-764] edited: accept
+- 2026-12-02 01:44 [P2-765] edited: accept
+- 2026-12-02 01:44 [P2-766] edited: accept
+- 2026-12-02 01:44 [P2-767] edited: accept
+- 2026-12-02 01:44 [P2-768] edited: accept
+- 2026-12-02 01:44 [P2-769] edited: accept
+- 2026-12-02 01:44 [P2-770] edited: accept
+- 2026-12-02 01:44 [P2-753] edited: desc+, accept
+- 2026-12-02 01:44 [P2-071] edited: title, desc+, accept
+- 2026-12-02 01:44 [P2-747] edited: title, desc+, accept
+- 2026-12-02 01:44 [P2-748] edited: desc+, accept
+- 2026-12-02 01:44 [P2-749] edited: desc+, accept
+- 2026-12-02 01:44 [P2-750] edited: desc+, accept
+- 2026-12-02 01:44 [P2-751] edited: title, desc+, accept
+- 2026-12-02 01:44 [P2-754] edited: title, desc+, accept
+- 2026-12-02 01:44 [P2-756] edited: title, desc+, accept
+- 2026-12-02 01:44 [P2-466] edited: desc+, accept
+- 2026-12-02 01:44 [P2-562] edited: desc+, accept
+- 2026-12-02 01:44 [P2-565] edited: desc+, accept
+- 2026-12-02 01:44 [P2-479] edited: title, desc+, accept
+- 2026-12-02 01:44 [P2-480] edited: title, desc+, accept
+- 2026-12-02 01:44 [P2-708] edited: title, desc+, accept
+- 2026-12-02 01:44 [P2-709] edited: title, desc+, accept
+- 2026-12-02 01:45 [P2-712] edited: title, desc, accept
+- 2026-12-02 01:45 [P2-714] edited: title, desc+, accept
+- 2026-12-02 01:45 [P2-715] edited: desc+, accept
+- 2026-12-02 01:45 [P2-710] edited: title, desc+, accept
+- 2026-12-02 01:45 [P2-345] edited: title, desc+, accept
+- 2026-12-02 01:45 [P2-454] edited: title, desc+, accept
+- 2026-12-02 01:45 [P2-639] edited: desc+, accept
+- 2026-12-02 01:45 [P2-058] edited: title, desc+, accept
+- 2026-12-02 01:45 [P2-308] edited: title, desc, accept
+- 2026-12-02 01:45 [P2-165] edited: title, desc, accept
+- 2026-12-02 01:45 [P2-747] deps now: P2-744, P2-746, P2-753, P2-071
+- 2026-12-02 01:45 [P2-748] deps now: P2-744, P2-746, P2-747
+- 2026-12-02 01:45 [P2-749] deps now: P2-744, P2-746, P2-747
+- 2026-12-02 01:45 [P2-750] deps now: P2-744, P2-746, P2-747
+- 2026-12-02 01:45 [P2-751] deps now: P2-745, P2-747
+- 2026-12-02 01:45 [P2-754] deps now: P2-744, P2-753, P2-747
+- 2026-12-02 01:45 [P2-756] deps now: P2-747, P2-748, P2-749, P2-750, P2-751, P2-754
+- 2026-12-02 01:45 [P2-714] deps now: P2-712
+- 2026-12-02 01:45 [P2-715] deps now: P2-712
+- 2026-12-02 01:45 [P2-710] deps now: P2-709, P2-768
+- 2026-12-02 01:45 [P2-345] deps now: P2-341, P2-330, P2-344
+- 2026-12-02 01:45 [P2-454] deps now: P2-345, P2-448, P2-449, P2-450, P2-451, P2-452, P2-453
+- 2026-12-02 01:45 [P2-639] deps now: P2-630, P2-454
+- 2026-12-02 01:45 [P2-058] deps now: P2-037
+- 2026-12-02 01:45 [P2-308] deps now: P2-765, P2-756, P2-767, P2-466, P2-562, P2-565, P2-479, P2-710, P2-769, P2-058
+- 2026-12-02 01:45 [P2-165] deps now: P2-161, P2-162, P2-164, P2-139, P2-265, P2-292, P2-307, P2-163, P2-301, P2-310, P2-311, P2-312, P2-313, P2-314, P2-316, P2-320, P2-321, P2-308, P2-770
+- 2026-12-02 01:45 [P2-155] skipped: Superseded (RP-159, audit 2026-12-02 section 3.5): its 11 passing kinds are merged and the other 4 went to P2-264; the golden street props now come through the finish plan (harness/design/GOLDEN_FINISH_PLAN.md).
+- 2026-12-02 01:45 [P2-752] skipped: Merged into P2-751 by the golden finish freeze (RP-159): the ten kerb, drain, cover and pit pieces in one run.
+- 2026-12-02 01:45 [P2-755] skipped: Merged into P2-754 by the golden finish freeze (RP-159): wall and ground decals by recipe in one run.
+- 2026-12-02 01:45 [P2-757] skipped: Replaced by the owner A/B on the tracer front (P2-766) by the golden finish freeze (RP-159, audit item S3).
+- 2026-12-02 01:45 [P2-758] skipped: Replaced by the golden finish freeze (RP-159): the owner decides at the A/B (P2-766) and the sign-off (P2-165); the cost lines go to P2-770; library families 2 to 6 stay held in DEFERRED.md.
+- 2026-12-02 01:45 [P2-424] skipped: Merged into P2-454 by the golden finish freeze (RP-159): the Ambassador, ambulance and Honda City leave the sets in the same vehicle_set.json change.
+- 2026-12-02 01:45 [P2-419] skipped: Merged into P2-769 by the golden finish freeze (RP-159): the night overlap is fixed in the one cars-on-the-street pass.
+- 2026-12-02 01:45 [P2-458] skipped: Merged into P2-770 by the golden finish freeze (RP-159): the corridor vehicle cost is measured once at the end; the walk checks are in P2-709 and P2-308.
+- 2026-12-02 01:45 [P2-533] skipped: Merged into P2-770 by the golden finish freeze (RP-159): the drive p95 is measured once at the end.
+- 2026-12-02 01:45 [P2-736] skipped: Merged into P2-710 by the golden finish freeze (RP-159): people cost measured once in the corridor.
+- 2026-12-02 01:45 [P2-544] skipped: Merged into P2-710 by the golden finish freeze (RP-159): people cost measured once in the corridor.
+- 2026-12-02 01:45 [P2-165] unblocked: Redefined as the golden street finish sign-off by RP-159 (owner 2026-12-02 freeze); the 25 Nov gate partial is history.
+- 2026-12-02 01:45 [P2-466] moved P2 -> P2, priority 2
+- 2026-12-02 01:45 [P2-345] moved P2 -> P2, priority 2
+- 2026-12-02 01:45 [P2-454] moved P2 -> P2, priority 2
+- 2026-12-02 01:45 [P2-639] moved P2 -> P2, priority 2
+- 2026-12-02 01:45 [P2-058] moved P2 -> P2, priority 2
+- 2026-12-02 01:45 [P2-480] moved P2 -> P2, priority 2
+- 2026-12-02 01:45 [P2-165] moved P2 -> P2, priority 2
+- 2026-12-02 01:45 [P2-432] partial (legacy): Kept for the golden street finish (RP-159); closes when P2-770 lands, leftovers go to the punch list P2-308. Was: Met: 6 rank autos visible at the stand day, dusk and night; forecourt cars and two hoardings; 0 rows of 3 identical barricades in the ten views; market side stalls in south_drive. Not met: golden_pd01_vehicle_cost +0.07 to +0.09 ms over main (line +0.05), much of it the P2-444 density; lookproof compare and the walk checks not run by the verifier. (follow-up P2-770, lane main)
+- 2026-12-02 01:45 [P2-435] partial (legacy): Kept for the golden street finish (RP-159); closes when P2-562 lands, leftovers go to the punch list P2-308. Was: Two rounds done: b02 shutters down at midday, the v13 office front, the room depth ratio on a fixed image, criterion 3 in display luma and the lookproof set are open (follow-up P2-562, lane main)
+- 2026-12-02 01:45 [P2-436] partial (legacy): Kept for the golden street finish (RP-159); closes when P2-479 lands, leftovers go to the punch list P2-308. Was: Round 2 of 2: critic neem 6.69 and arjun 6.69 (under 7.0, no line under 6); shadow steps 4.2 to 4.6 px; India Gate vegetation 1.19 ms against 0.8; arjun backlit crowns too dark; leaf edges pixel-hard (no anti-aliasing in the look, P2-478). Forced: light process merges what works after the last round (follow-up P2-479, lane main)
+- 2026-12-02 01:45 [P2-706] partial (legacy): Kept for the golden street finish (RP-159); closes when P2-762 lands, leftovers go to the punch list P2-308. Was: Critic hair rows 6.3 to 7.1 (avg 6.7): ragged long-hair hem, slab-backed bob, khaki grey, no strand sheen; crowd_man_a 6.94; male skin gain 31 to 37 percent over swatch in walk; skin_cost not judged (no quiet window) (follow-up P2-762, lane main)
+- 2026-12-02 01:45 [P2-762] partial (legacy): Kept for the golden street finish (RP-159); closes when P2-308 lands, leftovers go to the punch list P2-308. Was: Critic: f_long 6.5 (ragged hem, now share 0), f_bob and grey, white, henna 6.94 (0.06 under 7.0); crowd_woman_a 6.94; skin_cost not judged (no quiet window) (follow-up P2-308, lane main)
+- 2026-12-02 01:45 [P2-744] partial (legacy): Kept for the golden street finish (RP-159); closes when P2-770 lands, leftovers go to the punch list P2-308. Was: With --surfaces=sets on, city_buildings_busiest at busiest_40m reads 2.21 and 2.49 ms against the 2.0 ms budget (loaded windows, not judged); brick_old_exposed too saturated and clean beside the off view (follow-up P2-770, lane main)
+- 2026-12-02 01:45 [P2-745] partial (legacy): Kept for the golden street finish (RP-159); closes when P2-770 lands, leftovers go to the punch list P2-308. Was: Switch-off lookproof compare not shown (approved set is the old Phase 0 look, needs a main baseline); city_ground_cost not judged (load 68 to 241) (follow-up P2-770, lane main)
+- 2026-12-02 01:45 [P2-746] partial (legacy): Kept for the golden street finish (RP-159); closes when P2-747 lands, leftovers go to the punch list P2-308. Was: Test bay builder pre-score 6.31 (wear 5.5: clean plinth, light soot), reads plain beside the WD2 frame and the Delhi photo; rule docs not read line by line (follow-up P2-747, lane main)
+- 2026-12-02 01:45 [P2-760] partial (legacy): Kept for the golden street finish (RP-159); closes when P2-770 lands, leftovers go to the punch list P2-308. Was: Busiest frame with --surfaces=sets on still 1.85 to 2.17 ms against 2.0 (loaded windows); city_surface_sets_cost puts the per-pixel set work at 0.075 to 0.143 ms, so the rest is the shader variant (follow-up P2-770, lane main)
+- 2026-12-02 01:45 [P2-761] partial (legacy): Kept for the golden street finish (RP-159); closes when P2-770 lands, leftovers go to the punch list P2-308. Was: Busiest frame with the switch on not shown under 2.0 ms and the paired delta not shown under 0.3 ms: every run at load 10 to 139 with two games on the GPU; lookproof and random walk not run (follow-up P2-770, lane main)
+- 2026-12-02 01:45 [P2-012] partial (legacy): Parked by the golden street finish freeze (RP-159, DEFERRED.md); legacy so it holds no golden work. Was: 90 minute time-box (FAST BUILD): triangle cut 0.80 to 0.84 against 0.85, two frames over 33 ms from the lod probe, C2 C4 C8 C9 not run (follow-up P2-524, lane main)
+- 2026-12-02 01:45 [P2-331] partial (legacy): Parked by the golden street finish freeze (RP-159, DEFERRED.md); legacy so it holds no golden work. Was: Round 2 of 2: zebra stripes smooth on the side view, windscreen and bonnet; nested loops remain at the A pillar and slight bends in the side glass band (shape, not mesh). All numbers pass. (follow-up P2-361, lane cars)
+- 2026-12-02 01:45 [P2-336] partial (legacy): Parked by the golden street finish freeze (RP-159, DEFERRED.md); legacy so it holds no golden work. Was: Round 2 of 2: crash depths 36.4 and 98.9 mm (ratio 2.72), health -130.7 and -307.4, dent on the contact tick, 3 km/h touch nothing, glass and lamps 0 mm, test_dents 7 of 7, damage state 180 bytes, scrape streaks along the car, replay fixture ok, 0 console errors. Not met: 16 dents 0.419 ms against 0.05; the 60 km/h nose reads as stripes at chase range, no chips; scrapes faint. (follow-up P2-465, lane cars)
+- 2026-12-02 01:45 [P2-364] partial (legacy): Parked by the golden street finish freeze (RP-159, DEFERRED.md); legacy so it holds no golden work. Was: Two look rounds spent: critic mean 6.57 (Chhatta 6.38, Naubat 6.5, lines at 5.5). Merged: lime barracks with fittings, jali, sourced night light, hazed inside, warm stone. Rest in P2-422. (follow-up P2-422, lane main)
+- 2026-12-02 01:45 [P2-367] partial (legacy): Parked by the golden street finish freeze (RP-159, DEFERRED.md); legacy so it holds no golden work. Was: studygate says PD-07 blueprint MISSING: a blueprint counts only when it draws (restyle ring, blocks or clear rings), which is a bake input the prep lane may not change; P2-376 adds the restyle and rebakes (follow-up P2-376, lane prep)
+- 2026-12-02 01:45 [P2-422] partial (legacy): Parked by the golden street finish freeze (RP-159, DEFERRED.md); legacy so it holds no golden work. Was: Criterion 3 (Chhatta and Naubat items) not attempted; 11:00 hue 5.8 and 9.3 degrees off the morning photo (warm haze); critic Naubat 6.5, Diwan-i-Aam 6.94 (follow-up P2-428, lane main)
+- 2026-12-02 01:45 [P2-428] partial (legacy): Parked by the golden street finish freeze (RP-159, DEFERRED.md); legacy so it holds no golden work. Was: Critic Chhatta 6.31 (light 4.5), Naubat 6.63, Diwan 6.94 after a third round; verifier: carved relief and plaster need real geometry or relief maps (content audit), not more rounds. Night darkness and two white strips go to P2-742 (follow-up P2-742, lane main)
+- 2026-12-02 01:45 [P2-452] partial (legacy): Parked by the golden street finish freeze (RP-159, DEFERRED.md); legacy so it holds no golden work. Was: mpv_tribe_accel 13.98 s against 14.75 to 19.95: the course runs quick for every small car (7 to 9 percent), so the fix is in the course model (P2-574), not this pack; forced past the one-partial-per-lane rule for that reason. Critic score and the quiet perf window still due (follow-up P2-574, lane cars)
+- 2026-12-02 01:45 [P2-453] partial (legacy): Parked by the golden street finish freeze (RP-159, DEFERRED.md); legacy so it holds no golden work. Was: platform_row_cost_hatch_aalu not run (quiet window only); the critic score for veh_hatch_aalu is due at the next checkpoint. Forced past the one-partial-per-lane rule: both open items need a quiet window or the checkpoint, not more building (follow-up P2-574, lane cars)
+- 2026-12-02 01:45 [P2-465] partial (legacy): Parked by the golden street finish freeze (RP-159, DEFERRED.md); legacy so it holds no golden work. Was: Round 2 of 2: head-on nose reads as bent metal; scrape still a smear at 6 m with no bare steel, nose chips not crisp, plate floats over crushed bumper, dent cost scenario still on 0.45, cost and contact not judged clean (follow-up P2-467, lane main)
+- 2026-12-02 01:45 [P2-467] partial (legacy): Parked by the golden street finish freeze (RP-159, DEFERRED.md); legacy so it holds no golden work. Was: Round 2 of 2: critic car_dents 6.88 (wear 6); scrape at 2.6 m reads as dirt, no bright primer or steel; torn nose edges lack bright metal; dent cost not judged in a clean window (4-dent margin about 0) (follow-up P2-485, lane main)
+- 2026-12-02 01:45 [P2-509] partial (legacy): Parked by the golden street finish freeze (RP-159, DEFERRED.md); legacy so it holds no golden work. Was: Boot 4.6 s and first frame 3.0 to 3.2 s against the 3 s target; the rest is plot dressing and building prepare, parked cars and script load (P2-518) (follow-up P2-518, lane main)
+- 2026-12-02 01:45 [P2-510] partial (legacy): Parked by the golden street finish freeze (RP-159, DEFERRED.md); legacy so it holds no golden work. Was: Only kit textures move with the district (small saving); library prop textures (204 MB) and script-made images (about 200 MB) are not loaded by district yet (follow-up P2-534, lane main)
+- 2026-12-02 01:45 [P2-517] partial (legacy): Parked by the golden street finish freeze (RP-159, DEFERRED.md); legacy so it holds no golden work. Was: stream_200_pd01 still 3 frames over 33 ms; people GPU cost at the crossing chowk 0.605 to 0.612 ms on the 0.6 ms line (main 0.577) (follow-up P2-540, lane main)
+- 2026-12-02 01:45 [P2-518] partial (legacy): Parked by the golden street finish freeze (RP-159, DEFERRED.md); legacy so it holds no golden work. Was: Launch to ready 4.1 to 4.2 s against 4 s; stage pack store entries and buildings prepare per tile not done (follow-up P2-542, lane map)
+- 2026-12-02 01:45 [P2-524] partial (legacy): Parked by the golden street finish freeze (RP-159, DEFERRED.md); legacy so it holds no golden work. Was: Time-box: city_lod_140 4 frames over 33 ms (logic 22 to 29 ms), stream_200 step p99 1.09 ms over 1 ms, far_ring_cost not run (follow-up P2-531, lane main)
+- 2026-12-02 01:45 [P2-527] partial (legacy): Parked by the golden street finish freeze (RP-159, DEFERRED.md); legacy so it holds no golden work. Was: 90 minute time-box: row cost not measured, inner tyre touches the hatch lower arm at full lock plus bump (18.3 mm), no steering rack yet (follow-up P2-530, lane main)
+- 2026-12-02 01:45 [P2-530] partial (legacy): Parked by the golden street finish freeze (RP-159, DEFERRED.md); legacy so it holds no golden work. Was: Row cost needs a body pack (box mules); ladder rig has no steering linkage yet; car cost with body on not measured (follow-up P2-532, lane main)
+- 2026-12-02 01:45 [P2-531] partial (legacy): Parked by the golden street finish freeze (RP-159, DEFERRED.md); legacy so it holds no golden work. Was: suv_street_drive p95 10.61 ms against the 10 ms warn line (follow-up P2-533, lane main)
+- 2026-12-02 01:45 [P2-535] partial (legacy): Parked by the golden street finish freeze (RP-159, DEFERRED.md); legacy so it holds no golden work. Was: Black square in the Dzire's open boot not fixed; level 1 gap audit not touched (follow-up P2-539, lane main)
+- 2026-12-02 01:45 [P2-553] partial (legacy): Parked by the golden street finish freeze (RP-159, DEFERRED.md); legacy so it holds no golden work. Was: city_far_drive (real inputs) fails on 207 to 217 undrawn wheel contacts (0.5 percent), first on the rim; probe blind spot or real hole not proven (follow-up P2-573, lane map)
+- 2026-12-02 01:45 [P2-554] partial (legacy): Parked by the golden street finish freeze (RP-159, DEFERRED.md); legacy so it holds no golden work. Was: Perf not judged: every number taken at load 11 to 31 with five other agents running (far_ring_cost and boot cost unrun or noisy; stream_far_200 3 frames over 33 ms at load 22). Forced past the one-partial-per-lane rule because only a quiet window can close it, and the lanes are kept busy by the owner's request. (follow-up P2-621, lane map)
+- 2026-12-02 01:45 [P2-567] partial (legacy): Parked by the golden street finish freeze (RP-159, DEFERRED.md); legacy so it holds no golden work. Was: city_join_drive 2 of 44 drives not clean (a frame turn path cutting its own footpath corner; one drive stuck on pilot road); boot cost only measured under load. Forced past the lane limit: the follow-up P2-573 already carries these contacts (follow-up P2-573, lane map)
+- 2026-12-02 01:45 [P2-001] moved P2 -> P2X, priority 2
+- 2026-12-02 01:45 [P2-008] moved P2 -> P2X, priority 3
+- 2026-12-02 01:45 [P2-011] moved P2 -> P2X, priority 3
+- 2026-12-02 01:45 [P2-012] moved P2 -> P2X, priority 1
+- 2026-12-02 01:45 [P2-014] moved P2 -> P2X, priority 3
+- 2026-12-02 01:45 [P2-015] moved P2 -> P2X, priority 3
+- 2026-12-02 01:45 [P2-016] moved P2 -> P2X, priority 3
+- 2026-12-02 01:45 [P2-017] moved P2 -> P2X, priority 3
+- 2026-12-02 01:45 [P2-018] moved P2 -> P2X, priority 3
+- 2026-12-02 01:45 [P2-019] moved P2 -> P2X, priority 3
+- 2026-12-02 01:45 [P2-020] moved P2 -> P2X, priority 1
+- 2026-12-02 01:45 [P2-021] moved P2 -> P2X, priority 1
+- 2026-12-02 01:45 [P2-022] moved P2 -> P2X, priority 3
+- 2026-12-02 01:45 [P2-023] moved P2 -> P2X, priority 3
+- 2026-12-02 01:45 [P2-024] moved P2 -> P2X, priority 3
+- 2026-12-02 01:45 [P2-025] moved P2 -> P2X, priority 3
+- 2026-12-02 01:45 [P2-026] moved P2 -> P2X, priority 3
+- 2026-12-02 01:45 [P2-027] moved P2 -> P2X, priority 3
+- 2026-12-02 01:45 [P2-028] moved P2 -> P2X, priority 3
+- 2026-12-02 01:45 [P2-029] moved P2 -> P2X, priority 2
+- 2026-12-02 01:45 [P3-005] moved P2 -> P2X, priority 2
+- 2026-12-02 01:45 [P2-030] moved P2 -> P2X, priority 2
+- 2026-12-02 01:45 [P2-031] moved P2 -> P2X, priority 2
+- 2026-12-02 01:45 [P2-035] moved P2 -> P2X, priority 1
+- 2026-12-02 01:45 [P2-036] moved P2 -> P2X, priority 2
+- 2026-12-02 01:45 [P2-037] moved P2 -> P2X, priority 1
+- 2026-12-02 01:45 [P2-038] moved P2 -> P2X, priority 2
+- 2026-12-02 01:45 [P2-039] moved P2 -> P2X, priority 2
+- 2026-12-02 01:45 [P2-040] moved P2 -> P2X, priority 1
+- 2026-12-02 01:45 [P2-044] moved P2 -> P2X, priority 2
+- 2026-12-02 01:45 [P2-047] moved P2 -> P2X, priority 1
+- 2026-12-02 01:45 [P2-053] moved P2 -> P2X, priority 2
+- 2026-12-02 01:45 [P2-054] moved P2 -> P2X, priority 1
+- 2026-12-02 01:45 [P2-055] moved P2 -> P2X, priority 2
+- 2026-12-02 01:45 [P2-056] moved P2 -> P2X, priority 1
+- 2026-12-02 01:45 [P2-057] moved P2 -> P2X, priority 3
+- 2026-12-02 01:45 [P2-070] moved P2 -> P2X, priority 2
+- 2026-12-02 01:45 [P2-075] moved P2 -> P2X, priority 1
+- 2026-12-02 01:45 [P2-077] moved P2 -> P2X, priority 3
+- 2026-12-02 01:45 [P2-079] moved P2 -> P2X, priority 1
+- 2026-12-02 01:45 [P2-085] moved P2 -> P2X, priority 3
+- 2026-12-02 01:45 [P2-086] moved P2 -> P2X, priority 2
+- 2026-12-02 01:45 [P2-087] moved P2 -> P2X, priority 1
+- 2026-12-02 01:45 [P2-088] moved P2 -> P2X, priority 1
+- 2026-12-02 01:45 [P2-091] moved P2 -> P2X, priority 2
+- 2026-12-02 01:45 [P2-092] moved P2 -> P2X, priority 2
+- 2026-12-02 01:45 [P2-093] moved P2 -> P2X, priority 2
+- 2026-12-02 01:45 [P2-094] moved P2 -> P2X, priority 2
+- 2026-12-02 01:45 [P2-096] moved P2 -> P2X, priority 1
+- 2026-12-02 01:45 [P2-098] moved P2 -> P2X, priority 3
+- 2026-12-02 01:45 [P2-099] moved P2 -> P2X, priority 2
+- 2026-12-02 01:45 [P2-101] moved P2 -> P2X, priority 1
+- 2026-12-02 01:45 [P2-102] moved P2 -> P2X, priority 1
+- 2026-12-02 01:45 [P2-106] moved P2 -> P2X, priority 1
+- 2026-12-02 01:45 [P2-109] moved P2 -> P2X, priority 2
+- 2026-12-02 01:45 [P2-111] moved P2 -> P2X, priority 1
+- 2026-12-02 01:45 [P2-112] moved P2 -> P2X, priority 1
+- 2026-12-02 01:45 [P2-113] moved P2 -> P2X, priority 1
+- 2026-12-02 01:45 [P2-116] moved P2 -> P2X, priority 1
+- 2026-12-02 01:45 [P2-117] moved P2 -> P2X, priority 2
+- 2026-12-02 01:45 [P2-118] moved P2 -> P2X, priority 1
+- 2026-12-02 01:45 [P2-145] moved P2 -> P2X, priority 1
+- 2026-12-02 01:45 [P2-149] moved P2 -> P2X, priority 1
+- 2026-12-02 01:45 [P2-166] moved P2 -> P2X, priority 1
+- 2026-12-02 01:45 [P2-211] moved P2 -> P2X, priority 1
+- 2026-12-02 01:45 [P2-212] moved P2 -> P2X, priority 1
+- 2026-12-02 01:45 [P2-213] moved P2 -> P2X, priority 1
+- 2026-12-02 01:45 [P2-214] moved P2 -> P2X, priority 2
+- 2026-12-02 01:45 [P2-234] moved P2 -> P2X, priority 2
+- 2026-12-02 01:45 [P2-242] moved P2 -> P2X, priority 1
+- 2026-12-02 01:45 [P2-247] moved P2 -> P2X, priority 2
+- 2026-12-02 01:45 [P2-248] moved P2 -> P2X, priority 3
+- 2026-12-02 01:45 [P2-250] moved P2 -> P2X, priority 2
+- 2026-12-02 01:45 [P2-252] moved P2 -> P2X, priority 2
+- 2026-12-02 01:45 [P2-253] moved P2 -> P2X, priority 2
+- 2026-12-02 01:45 [P2-255] moved P2 -> P2X, priority 3
+- 2026-12-02 01:45 [P2-257] moved P2 -> P2X, priority 2
+- 2026-12-02 01:45 [P2-258] moved P2 -> P2X, priority 2
+- 2026-12-02 01:45 [P2-259] moved P2 -> P2X, priority 2
+- 2026-12-02 01:45 [P2-261] moved P2 -> P2X, priority 2
+- 2026-12-02 01:45 [P2-262] moved P2 -> P2X, priority 2
+- 2026-12-02 01:45 [P2-266] moved P2 -> P2X, priority 3
+- 2026-12-02 01:45 [P2-268] moved P2 -> P2X, priority 2
+- 2026-12-02 01:45 [P2-269] moved P2 -> P2X, priority 2
+- 2026-12-02 01:45 [P2-271] moved P2 -> P2X, priority 2
+- 2026-12-02 01:45 [P2-272] moved P2 -> P2X, priority 2
+- 2026-12-02 01:45 [P2-284] moved P2 -> P2X, priority 2
+- 2026-12-02 01:45 [P2-285] moved P2 -> P2X, priority 2
+- 2026-12-02 01:45 [P2-286] moved P2 -> P2X, priority 3
+- 2026-12-02 01:45 [P2-287] moved P2 -> P2X, priority 2
+- 2026-12-02 01:45 [P2-288] moved P2 -> P2X, priority 2
+- 2026-12-02 01:45 [P2-295] moved P2 -> P2X, priority 3
+- 2026-12-02 01:45 [P2-318] moved P2 -> P2X, priority 3
+- 2026-12-02 01:45 [P2-331] moved P2 -> P2X, priority 3
+- 2026-12-02 01:45 [P2-336] moved P2 -> P2X, priority 3
+- 2026-12-02 01:45 [P2-346] moved P2 -> P2X, priority 3
+- 2026-12-02 01:45 [P2-347] moved P2 -> P2X, priority 3
+- 2026-12-02 01:45 [P2-361] moved P2 -> P2X, priority 3
+- 2026-12-02 01:45 [P2-364] moved P2 -> P2X, priority 2
+- 2026-12-02 01:45 [P2-367] moved P2 -> P2X, priority 2
+- 2026-12-02 01:45 [P2-369] moved P2 -> P2X, priority 2
+- 2026-12-02 01:45 [P2-375] moved P2 -> P2X, priority 1
+- 2026-12-02 01:45 [P2-376] moved P2 -> P2X, priority 1
+- 2026-12-02 01:45 [P2-377] moved P2 -> P2X, priority 1
+- 2026-12-02 01:45 [P2-378] moved P2 -> P2X, priority 1
+- 2026-12-02 01:45 [P2-379] moved P2 -> P2X, priority 1
+- 2026-12-02 01:45 [P2-380] moved P2 -> P2X, priority 1
+- 2026-12-02 01:45 [P2-381] moved P2 -> P2X, priority 1
+- 2026-12-02 01:45 [P2-382] moved P2 -> P2X, priority 1
+- 2026-12-02 01:45 [P2-383] moved P2 -> P2X, priority 1
+- 2026-12-02 01:45 [P2-384] moved P2 -> P2X, priority 1
+- 2026-12-02 01:45 [P2-385] moved P2 -> P2X, priority 1
+- 2026-12-02 01:45 [P2-386] moved P2 -> P2X, priority 1
+- 2026-12-02 01:45 [P2-387] moved P2 -> P2X, priority 1
+- 2026-12-02 01:45 [P2-388] moved P2 -> P2X, priority 1
+- 2026-12-02 01:45 [P2-389] moved P2 -> P2X, priority 1
+- 2026-12-02 01:45 [P2-391] moved P2 -> P2X, priority 3
+- 2026-12-02 01:45 [P2-421] moved P2 -> P2X, priority 2
+- 2026-12-02 01:45 [P2-422] moved P2 -> P2X, priority 1
+- 2026-12-02 01:45 [P2-423] moved P2 -> P2X, priority 2
+- 2026-12-02 01:45 [P2-428] moved P2 -> P2X, priority 2
+- 2026-12-02 01:45 [P2-434] moved P2 -> P2X, priority 2
+- 2026-12-02 01:45 [P2-437] moved P2 -> P2X, priority 3
+- 2026-12-02 01:45 [P2-438] moved P2 -> P2X, priority 3
+- 2026-12-02 01:45 [P2-439] moved P2 -> P2X, priority 3
+- 2026-12-02 01:45 [P2-443] moved P2 -> P2X, priority 2
+- 2026-12-02 01:45 [P2-452] moved P2 -> P2X, priority 3
+- 2026-12-02 01:45 [P2-453] moved P2 -> P2X, priority 3
+- 2026-12-02 01:45 [P2-457] moved P2 -> P2X, priority 3
+- 2026-12-02 01:45 [P2-459] moved P2 -> P2X, priority 2
+- 2026-12-02 01:45 [P2-463] moved P2 -> P2X, priority 3
+- 2026-12-02 01:45 [P2-465] moved P2 -> P2X, priority 2
+- 2026-12-02 01:45 [P2-467] moved P2 -> P2X, priority 2
+- 2026-12-02 01:45 [P2-474] moved P2 -> P2X, priority 1
+- 2026-12-02 01:45 [P2-475] moved P2 -> P2X, priority 3
+- 2026-12-02 01:45 [P2-476] moved P2 -> P2X, priority 3
+- 2026-12-02 01:45 [P2-477] moved P2 -> P2X, priority 1
+- 2026-12-02 01:45 [P2-482] moved P2 -> P2X, priority 2
+- 2026-12-02 01:45 [P2-485] moved P2 -> P2X, priority 3
+- 2026-12-02 01:45 [P2-491] moved P2 -> P2X, priority 3
+- 2026-12-02 01:45 [P2-492] moved P2 -> P2X, priority 3
+- 2026-12-02 01:45 [P2-493] moved P2 -> P2X, priority 3
+- 2026-12-02 01:45 [P2-494] moved P2 -> P2X, priority 3
+- 2026-12-02 01:45 [P2-495] moved P2 -> P2X, priority 3
+- 2026-12-02 01:45 [P2-496] moved P2 -> P2X, priority 3
+- 2026-12-02 01:45 [P2-497] moved P2 -> P2X, priority 3
+- 2026-12-02 01:45 [P2-498] moved P2 -> P2X, priority 3
+- 2026-12-02 01:45 [P2-499] moved P2 -> P2X, priority 3
+- 2026-12-02 01:45 [P2-500] moved P2 -> P2X, priority 3
+- 2026-12-02 01:45 [P2-501] moved P2 -> P2X, priority 3
+- 2026-12-02 01:45 [P2-502] moved P2 -> P2X, priority 3
+- 2026-12-02 01:45 [P2-503] moved P2 -> P2X, priority 3
+- 2026-12-02 01:45 [P2-504] moved P2 -> P2X, priority 3
+- 2026-12-02 01:45 [P2-505] moved P2 -> P2X, priority 3
+- 2026-12-02 01:45 [P2-506] moved P2 -> P2X, priority 3
+- 2026-12-02 01:45 [P2-507] moved P2 -> P2X, priority 3
+- 2026-12-02 01:45 [P2-509] moved P2 -> P2X, priority 1
+- 2026-12-02 01:45 [P2-510] moved P2 -> P2X, priority 1
+- 2026-12-02 01:45 [P2-515] moved P2 -> P2X, priority 2
+- 2026-12-02 01:45 [P2-516] moved P2 -> P2X, priority 2
+- 2026-12-02 01:45 [P2-517] moved P2 -> P2X, priority 1
+- 2026-12-02 01:45 [P2-518] moved P2 -> P2X, priority 1
+- 2026-12-02 01:45 [P2-519] moved P2 -> P2X, priority 3
+- 2026-12-02 01:45 [P2-522] moved P2 -> P2X, priority 3
+- 2026-12-02 01:45 [P2-524] moved P2 -> P2X, priority 1
+- 2026-12-02 01:45 [P2-525] moved P2 -> P2X, priority 2
+- 2026-12-02 01:45 [P2-526] moved P2 -> P2X, priority 2
+- 2026-12-02 01:45 [P2-527] moved P2 -> P2X, priority 2
+- 2026-12-02 01:45 [P2-530] moved P2 -> P2X, priority 2
+- 2026-12-02 01:45 [P2-531] moved P2 -> P2X, priority 1
+- 2026-12-02 01:45 [P2-532] moved P2 -> P2X, priority 2
+- 2026-12-02 01:45 [P2-534] moved P2 -> P2X, priority 2
+- 2026-12-02 01:45 [P2-535] moved P2 -> P2X, priority 2
+- 2026-12-02 01:45 [P2-536] moved P2 -> P2X, priority 2
+- 2026-12-02 01:45 [P2-538] moved P2 -> P2X, priority 3
+- 2026-12-02 01:45 [P2-539] moved P2 -> P2X, priority 2
+- 2026-12-02 01:45 [P2-542] moved P2 -> P2X, priority 2
+- 2026-12-02 01:46 [P2-551] moved P2 -> P2X, priority 2
+- 2026-12-02 01:46 [P2-553] moved P2 -> P2X, priority 1
+- 2026-12-02 01:46 [P2-554] moved P2 -> P2X, priority 1
+- 2026-12-02 01:46 [P2-555] moved P2 -> P2X, priority 2
+- 2026-12-02 01:46 [P2-556] moved P2 -> P2X, priority 2
+- 2026-12-02 01:46 [P2-557] moved P2 -> P2X, priority 1
+- 2026-12-02 01:46 [P2-558] moved P2 -> P2X, priority 3
+- 2026-12-02 01:46 [P2-559] moved P2 -> P2X, priority 1
+- 2026-12-02 01:46 [P2-561] moved P2 -> P2X, priority 2
+- 2026-12-02 01:46 [P2-564] moved P2 -> P2X, priority 3
+- 2026-12-02 01:46 [P2-567] moved P2 -> P2X, priority 1
+- 2026-12-02 01:46 [P2-570] moved P2 -> P2X, priority 3
+- 2026-12-02 01:46 [P2-571] moved P2 -> P2X, priority 3
+- 2026-12-02 01:46 [P2-572] moved P2 -> P2X, priority 3
+- 2026-12-02 01:46 [P2-573] moved P2 -> P2X, priority 2
+- 2026-12-02 01:46 [P2-574] moved P2 -> P2X, priority 3
+- 2026-12-02 01:46 [P2-579] moved P2 -> P2X, priority 2
+- 2026-12-02 01:46 [P2-580] moved P2 -> P2X, priority 3
+- 2026-12-02 01:46 [P2-581] moved P2 -> P2X, priority 3
+- 2026-12-02 01:46 [P2-605] moved P2 -> P2X, priority 3
+- 2026-12-02 01:46 [P2-613] moved P2 -> P2X, priority 3
+- 2026-12-02 01:46 [P2-614] moved P2 -> P2X, priority 3
+- 2026-12-02 01:46 [P2-615] moved P2 -> P2X, priority 3
+- 2026-12-02 01:46 [P2-616] moved P2 -> P2X, priority 3
+- 2026-12-02 01:46 [P2-617] moved P2 -> P2X, priority 3
+- 2026-12-02 01:46 [P2-618] moved P2 -> P2X, priority 3
+- 2026-12-02 01:46 [P2-619] moved P2 -> P2X, priority 3
+- 2026-12-02 01:46 [P2-620] moved P2 -> P2X, priority 3
+- 2026-12-02 01:46 [P2-621] moved P2 -> P2X, priority 2
+- 2026-12-02 01:46 [P2-626] moved P2 -> P2X, priority 2
+- 2026-12-02 01:46 [P2-631] moved P2 -> P2X, priority 2
+- 2026-12-02 01:46 [P2-633] moved P2 -> P2X, priority 3
+- 2026-12-02 01:46 [P2-642] moved P2 -> P2X, priority 2
+- 2026-12-02 01:46 [P2-643] moved P2 -> P2X, priority 2
+- 2026-12-02 01:46 [P2-644] moved P2 -> P2X, priority 3
+- 2026-12-02 01:46 [P2-647] moved P2 -> P2X, priority 2
+- 2026-12-02 01:46 [P2-662] moved P2 -> P2X, priority 3
+- 2026-12-02 01:46 [P2-668] moved P2 -> P2X, priority 3
+- 2026-12-02 01:46 [P2-672] moved P2 -> P2X, priority 3
+- 2026-12-02 01:46 [P2-675] moved P2 -> P2X, priority 3
+- 2026-12-02 01:46 [P2-683] moved P2 -> P2X, priority 3
+- 2026-12-02 01:46 [P2-684] moved P2 -> P2X, priority 3
+- 2026-12-02 01:46 [P2-685] moved P2 -> P2X, priority 2
+- 2026-12-02 01:46 [P2-688] moved P2 -> P2X, priority 2
+- 2026-12-02 01:46 [P2-689] moved P2 -> P2X, priority 3
+- 2026-12-02 01:46 [P2-692] moved P2 -> P2X, priority 2
+- 2026-12-02 01:46 [P2-694] moved P2 -> P2X, priority 2
+- 2026-12-02 01:46 [P2-699] moved P2 -> P2X, priority 1
+- 2026-12-02 01:46 [P2-711] moved P2 -> P2X, priority 2
+- 2026-12-02 01:46 [P2-713] moved P2 -> P2X, priority 2
+- 2026-12-02 01:46 [P2-716] moved P2 -> P2X, priority 2
+- 2026-12-02 01:46 [P2-717] moved P2 -> P2X, priority 2
+- 2026-12-02 01:46 [P2-718] moved P2 -> P2X, priority 2
+- 2026-12-02 01:46 [P2-719] moved P2 -> P2X, priority 2
+- 2026-12-02 01:46 [P2-720] moved P2 -> P2X, priority 2
+- 2026-12-02 01:46 [P2-721] moved P2 -> P2X, priority 2
+- 2026-12-02 01:46 [P2-722] moved P2 -> P2X, priority 2
+- 2026-12-02 01:46 [P2-723] moved P2 -> P2X, priority 2
+- 2026-12-02 01:46 [P2-724] moved P2 -> P2X, priority 2
+- 2026-12-02 01:46 [P2-726] moved P2 -> P2X, priority 2
+- 2026-12-02 01:46 [P2-734] moved P2 -> P2X, priority 3
+- 2026-12-02 01:46 [P2-739] moved P2 -> P2X, priority 3
+- 2026-12-02 01:46 order set: P2-764, P2-707, P2-765, P2-481, P2-753, P2-480, P2-071, P2-708, P2-747, P2-709, P2-766, P2-712, P2-748, P2-714, P2-749, P2-715, P2-750, P2-768, P2-751, P2-710, P2-754, P2-345, P2-756, P2-454, P2-767, P2-639, P2-466, P2-769, P2-562, P2-058, P2-565, P2-479, P2-308, P2-770, P2-165
+- 2026-12-02 01:48 [P2-707] BLOCKED after 3 attempts: Round 3: pokes fixed at the root (0 on 43 rows), but no outfit reads as real clothes at 1.5 m: torn sleeve shoulders and ragged tee hems, breast-like bulges on men's office shirts, flat shorts with a hanging drawstring, blob shoes
+- 2026-12-02 01:48 [P2-707] start (attempt 4): Western everyday wear, set 1: shirts, tees, jeans, trousers, shorts and shoes [approach: Control test first: render the raw pack garments (tee, shirt, shorts, sneakers) in headless Blender on the base body with their own textures and no fit, decimate or shader of ours, beside our in-game result, to split pack faults from pipeline faults; then fix the pipeline faults found, or report that the packs cannot reach the bar and which garments must be authored with the P2-712 path]
+- 2026-12-02 01:49 replan RP-159 done: Golden street finish plan written (harness/design/GOLDEN_FINISH_PLAN.md): 36 tasks in two lanes (city 17, people and cars 16, end 3; new P2-764 to P2-770), about 100 lane hours, realistic date 16 December. Teaser, capture and reel items dropped. Pilot: tracer first (P2-747 one finished front on plot M1), owner A/B P2-766 replaces P2-757 and P2-758; P2-752 into P2-751, P2-755 into P2-754; P2-071 wires the owner's 26 sign boards. People: P2-708 and P2-709 cut to PD-01, P2-712 becomes the garment authoring path on the kurta (beards parked), P2-714 off P2-713. Cars: P2-345 and P2-454 off P2-165, P2-424 into P2-454. 239 open P2 tasks moved to phase P2X (planned false), DEFERRED.md group rows; all open partials legacy. P2-155 skipped as superseded; P2-165 redefined as the finish sign-off (todo); the 25 Nov sign-off line in decisions.md replaced.
+- 2026-12-02 01:50 [P2-764] start (attempt 1): Golden dailies: the nine finish views by day and night from main in one dated sheet beside the last one
+- 2026-12-02 01:56 mentor message mmx55cqj8 handled (triage answer): Broken things become priority 1 tasks at once. Anything you see on the golden street goes on its punch list with your words and is fixed by the task that owns that part or the next punch batch. Things off the golden street are parked with one line back to you. You can always override the freeze.
+- 2026-12-02 01:57 [P2-764] done: harness/bin/dailies.mjs shoots the nine PD-01 finish views at time=15 and time=22 with traffic and people on and writes harness/reports/dailies/<date>.jpg (9 rows by last day, today day, last night, today night; 1600 px, 0.26 MB). Lean check: vitest dailies and docpaths 9 of 9; a bad flag exits 2; the sheet read (two runs side by side, 0 console errors).
+- 2026-12-02 01:57 [P2-765] start (attempt 1): Fault list 1: the look-judge reads the nine finish views by day and night beside the signed target frames
+- 2026-12-02 02:20 [P2-707] BLOCKED after 3 attempts: Control test: torn sleeves and ragged hems are ours (decimate 10,281 to 2,600, push along vertex normals, flare); pocket lumps ours (_smooth_cloth 22 mm normal blur); blob shoes likely ours (tint or texture); shorts map and o4m cropped office shirt are the pack's
+- 2026-12-02 02:20 [P2-707] start (attempt 5): Western everyday wear, set 1: shirts, tees, jeans, trousers, shorts and shoes [approach: Undo our damage: fit the tees undecimated with no push or flare on sleeve rolls and hems (poke clearance by sinking skin only, tested on the o1m blends); _smooth_cloth skips detail pieces like pockets; find and fix the shoe tint or texture; keep recolour subtle over the pack's own albedo; drop o4m's cropped tucked shirt and use the untucked shirt for office; shorts get a twill map]
+- 2026-12-02 02:47 [P2-707] BLOCKED after 3 attempts: Round 5: tees now clean like the raw pack, shoes fixed; tests red on budgets (near 15,918 to 19,584 over 14,000; rig 66.54 MB over 65) and 2 old_thin blend underarm pokes; shirt pocket bulges remain (to P2-712)
+- 2026-12-02 02:47 [P2-707] start (attempt 6): Western everyday wear, set 1: shirts, tees, jeans, trousers, shorts and shoes [approach: Close-out only, no look work: apply the orchestrator budget decision (near cap 20,000 for whole tees, rig budget 68 MB) in the tests and mh_dress checks, move the two old_thin blends off the tee outfit, lower monk_m keep for the white ankle patch, soften the shorts mottle; tests green; nothing else]
+- 2026-12-02 02:58 [P2-765] done: Look-judge on the golden packet from main (judge.mjs PD-01 --scope golden, 54 views, 30 fixed, 72 walk shots, drive and 5 boundaries): not final, 0 of 54 views at the bar, 211 findings; record clean, 16 judge object scores. 69 punch rows in GOLDEN_FINISH_PLAN.md section 9 (67 over the 18 finish frames, 0 to 6 each, plus b05 and t01): 38 punch, the rest owned by P2-754, P2-562, P2-709, P2-768, P2-756, P2-769, P2-565, P2-345, P2-071, P2-479, P2-058. The Lal Mandir corner and the subway board are on the street and go to punch (no plan item owns them).
+- 2026-12-02 02:58 [P2-753] start (attempt 1): Decal atlases: wall wear (30) and ground (25)

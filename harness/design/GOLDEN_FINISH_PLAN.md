@@ -1,0 +1,245 @@
+# Golden street finish plan (freeze of 2026-12-02)
+
+The cut list, the done list and the punch list of the golden street finish. Written by the planner for replan RP-159 from the game dev practice audit (`harness/design/audits/2026-12-02_GAMEDEV_PRACTICE_AUDIT.md`, sections 2 and 3), rewritten for the owner's target. Mode: GOLDEN STREET FINISH FREEZE (project rules "Modes"). Decision: `harness/state/decisions.md` "2026-12-02 Golden street finish plan (RP-159)". Parked work: `harness/design/DEFERRED.md` "Golden street finish freeze".
+
+## 0. In one minute
+
+- **Target.** The golden street finished as a place, day and night: real buildings and shop fronts, shops with goods, real people in real clothes walking it, cars driving it. Owner, 2 Dec: "bro but i wont be able to show goldenstreet properly until unless it has proper building, shop, peopl and all", then "Yes, finish golden street".
+- **Not in it.** No teaser, capture, cut or reel work ("teaser when i want I'll run another agent for it"). No paid assets ("No money for now"). Other apps stay open on the Mac ("Keep them open"), so cost is measured once, at the end.
+- **The list.** 36 tasks in two lanes: city 17, people and cars 16, and 3 at the end. 29 existed, 7 are new (P2-764 to P2-770).
+- **Time.** About 78 lane hours of work, about 100 with second rounds. Realistic date: **16 December** (range 12 to 18 December, section 5).
+- **Everything else** (239 open tasks) is parked in phase P2X. `task.mjs next` does not hand it out while P2 is open.
+
+## 1. Where and what is judged
+
+- **Corridor:** x 0.660 to 0.740 km, y 4.620 to 4.800 km, plus the Chowk mouth. Plots M1 to M6 (market front), C1 to C4 (Chowk mouth), F1 to F4 (fort side) of blueprint `chandni_chowk_main` `golden`.
+- **Finish views:** the nine eye-height views of zone PD-01 (`harness/data/zone_views.json`, all but `pd01_top`): `pd01_market_fp_n`, `pd01_market_fp_s`, `pd01_crossing_chowk`, `pd01_chowk_mouth_w`, `pd01_chowk_to_fort`, `pd01_to_lahori`, `pd01_fortside_to_market`, `pd01_stand`, `pd01_south_drive`. Day is 15:00, night is 22:00: 18 frames. Shot with `node harness/bin/shoot.mjs --query "time=15" --hud off --zone PD-01 --script harness/verify/scripts/golden_pd01_views.js` (and `time=22`).
+- **Route:** the walk and drive of `golden_pd01_corridor_day` and `_night`: the car south from the spawn past `pd01_south_drive` into the Chowk mouth, then on foot west along the car-free Chowk.
+- **Dress to camera.** What no finish view and no part of the route shows is not worked.
+
+## 2. Done, as a player sees it
+
+Each of the 18 frames, read by eye on the frame (a score is advice, never the gate):
+
+1. Nothing is a placeholder: no mannequin, no grey body, no bare box, no missing texture.
+2. Every building front inside 30 m has depth (frame, sill, shutter box, plinth, chhajja or balcony) and at least one sign of use (stain, poster, crack, wire, worn edge, a sign board).
+3. Every open shop inside 30 m shows its trade's goods at the door and a stocked room. At night open shops are lit from inside and shut ones are shuttered.
+4. Every person wears clothes that read as cloth at 5 m and beyond (weave or print, folds, hems), has hair and stands on the ground. Two look-alikes never stand side by side.
+5. Cars sit on the road with a contact shadow, wheels turn, nothing slides or overlaps. The imported cars are in the mix. At night their lamps are lit.
+6. At night every light has a fitting, the road in the foreground is readable (luma 0.15 or more) and the fort wall is floodlit.
+7. Something moves besides people and cars (leaves, a tarp, the fort flag, pigeons).
+8. The frame's punch rows are fixed, or marked "after the finish" for the owner.
+
+The whole street:
+- The route runs start to end in the play copy with no crash and nothing a player would call broken.
+- The cost is measured once (P2-770) and reported with the sign-off. It is not a gate.
+- The owner walks and drives the play copy by day and night and says yes in his own words. That closes P2-165. The look-judge finds faults; it does not pass or fail the street.
+
+## 3. Buildings: what the content pilot becomes
+
+The audit read the pilot's first result on disk: with the scanned surface sets on, the wall changes by about 7 of 255 at 3 m and 3 at 15 m. The scan alone does not make a building real. Depth (frames, sills, shutter boxes, balconies, parapets) and signs of use (stains, posters, cracks, wires, the owner's sign boards) do. So:
+
+| Pilot task | What happens | Why |
+|---|---|---|
+| P2-743 sets, P2-744 wall path, P2-745 ground path | Stay as merged (switch `--surfaces=sets`). No more cost rounds. Their open cost lines close with the one end measure P2-770 | A switch that is off by default has no cost gate (audit change 10) |
+| P2-760, P2-761 cost chain | Close with P2-770. No more shader work | Three rounds went on cost before anyone asked if the look moved |
+| P2-746 trim sheet | Stays. Judged on the tracer front (P2-747), not on a test bay | Judge the frame, not the part |
+| P2-747 shop pieces | **Becomes the tracer:** one finished shop-house front on plot M1, in the real street, with pieces from P2-749 and P2-750, decals and one owner sign board | Tracer first (audit change 4): one real result before the pipeline |
+| P2-748, P2-749, P2-750 facade pieces | Stay, after the tracer, judged on fronts in the finish views. P2-749 and P2-750 have 4 pieces left each | The pieces give the depth |
+| P2-751 and P2-752 ground kit | Merge into P2-751 (10 pieces, one run) | One kind of object |
+| P2-753 decal atlases | Stays (files only, no game run) | Signs of use |
+| P2-754 and P2-755 decals | Merge into P2-754, on every front and footpath of the finish views | One placement system |
+| P2-756 assembly | Grows from the pilot block (M1 to M3) to every front the finish views see inside 30 m (M1 to M6, C1 to C4) | The street, not a block |
+| P2-757 judge packet, P2-758 verdict | Go. Replaced by the owner's A/B on the tracer (P2-766) and the sign-off | The owner decides the two style lines, in his words |
+| New: P2-071 the owner's 26 sign boards and posters | Pulled in: delivered on 14 Nov, reviewed ok, never wired | File first: the owner's own images are the best source the street has |
+
+**What gives the street real buildings:** the owner's sign boards on every front (P2-071), the library pieces on every front inside 30 m (P2-747 to P2-750, P2-756), the ground kit at the kerb (P2-751), decals for use and age (P2-754), goods at the doors (P2-767), lit rooms at night (P2-562). The library stays behind `--surfaces=sets` until the owner says yes at the A/B (P2-766); then P2-756 turns it on by default inside the corridor only. If he says no, the fronts keep today's kit plus the decals and the sign boards.
+
+## 4. The cut list, in lane order
+
+Two lanes, each one builder plus one verifier (project rules "TWO LANES"). The city lane runs in `.worktrees/lane2`. The people lane runs in the main checkout, because the MakeHuman sources are gitignored there; its car items may run there too. Hours are one round of builder work. `task.mjs order` follows this order; `task.mjs next` hands out whatever is ready, so the orchestrator takes each lane's next item from these tables.
+
+### City lane (17 items, about 36 h)
+
+| # | Id | What | Done when (on the street frame) | Hours |
+|---|---|---|---|---|
+| 1 | P2-764 (new) | Dailies: the 18 frames from main in one dated sheet beside the last one | The sheet exists for every evening of the freeze, one line per view in section 8 | 1 |
+| 2 | P2-765 (new) | Fault list 1: the look-judge reads the 18 frames beside the signed target frames | At most 6 rows per frame in the punch list (section 9), each a visible thing | 1 |
+| 3 | P2-753 | Decal atlases, wall 30 and ground 25 (no game run) | Files and contact sheets exist; no brand names, no hard square edges | 1.5 |
+| 4 | P2-071 | The owner's 26 sign boards and posters on the fronts | 6 or more of his boards on fronts inside 30 m in the market views, lit right at night | 2 |
+| 5 | P2-747 | **Tracer:** one finished shop-house front on plot M1 | `pd01_market_fp_n` and its 3 m and 10 m views show depth, use and his sign board, switch on beside off | 3 |
+| 6 | P2-766 (new) | Owner A/B on the tracer front, day and night | 4 pairs posted, his words recorded. Work never waits | 0.5 |
+| 7 | P2-748 | Facade pieces 1b: entries and walls (5) | Seen on fronts in `pd01_market_fp_s` or `pd01_chowk_mouth_w`, no gaps, nothing floating | 2 |
+| 8 | P2-749 | Facade pieces 2a: upper floors (4 left) | Seen on fronts in `pd01_market_fp_n` or `pd01_fortside_to_market` | 2 |
+| 9 | P2-750 | Facade pieces 2b: balconies and roof line (4 left) | Seen on fronts in `pd01_stand` or `pd01_fortside_to_market` | 2 |
+| 10 | P2-751 | Ground kit: kerb, drain, cover, pit (10, P2-752 merged) | The kerb has a worn edge and a gutter, 2 or more covers inside 15 m, readable at night | 3 |
+| 11 | P2-754 | Wall and ground decals by recipe (P2-755 merged) | Every surface inside 15 m shows a sign of use in three views, no flicker | 3 |
+| 12 | P2-756 | The corridor assembled from the library | All 18 frames: every front inside 30 m has depth and use, no look-alike fronts | 4 |
+| 13 | P2-767 (new) | Goods at the open shop doors, by trade | Every open shop inside 30 m shows goods by day; none outside a shut shop at night | 3.5 |
+| 14 | P2-466 | The owner's shoes, hardware and tea stall room images | The three trades fold in shop rooms of the finish views, day and night | 1 |
+| 15 | P2-562 | Shop fronts by the hour, part 2 | All 9 views at 22:00: open shops lit inside, shut ones shuttered; b02 and v13 open by day | 2 |
+| 16 | P2-565 | Night road pools in the market foreground | Road luma 0.15 or more in `pd01_market_fp_s` and `pd01_south_drive` at 22:00, each pool under a fitting | 1.5 |
+| 17 | P2-479 | Corridor neem and arjun with the owner's bark and leaf images (corridor part of P2-561) | Crowns read as layered trees, not flat cards, in three views; arjun not black against the sky | 3 |
+
+### People and cars lane (16 items, about 34 h)
+
+| # | Id | What | Done when (on the street frame) | Hours |
+|---|---|---|---|---|
+| 1 | P2-707 (running) | Western wear set 1 with the packs' own maps | As its acceptance, plus judged in the street at 5, 10 and 20 m | 1.5 |
+| 2 | P2-763 | test_materials green on main (rides in P2-707) | The test passes on main | 0.25 |
+| 3 | P2-481 | Tripwire tests become warnings | npm test green; the four tripwires warn | 2 |
+| 4 | P2-480 | Look template: drop the three boilerplate lines, add a fix type | A new look task gets none of the three lines | 1.5 |
+| 5 | P2-708 | Who wears what, PD-01 only, day and night | 1,000 draws print shares; 8 or more colour pairs per family | 2 |
+| 6 | P2-709 | The golden crowd on the new bodies: mannequins out of PD-01 | 0 mannequins and 0 grey bodies in the 9 views; a walk shot every 20 m reads as cloth | 2.5 |
+| 7 | P2-712 | Garment authoring path, proven on a long kurta and pyjama (beards parked) | Men in kurta-pyjama on the market footpath read as cloth at 5 to 20 m | 3 |
+| 8 | P2-714 | Short kurta, kurta over jeans, churidar (no longer behind P2-713) | Read as cloth at 5 to 20 m in the Chowk views; share of men matches the photos | 2.5 |
+| 9 | P2-715 | Salwar kameez with dupatta, kurti (now behind P2-712) | Read as cloth at 5 to 20 m; the dupatta sways 2 to 6 cm | 3 |
+| 10 | P2-768 (new) | The crowd at 8 to 40 m | 0 bald heads, 0 grey bodies, 0 look-alike pairs within 5 m, 6 or more colours a view | 3 |
+| 11 | P2-710 | People cost measured once (P2-736, P2-544 merged) | Number printed with the load; over 0.6 ms means fewer near people | 1.5 |
+| 12 | P2-345 | Platform cars in golden traffic by default, the Bichhoo first (no wait on P2-165) | The Bichhoo drives and parks in `pd01_south_drive` and `pd01_fortside_to_market` | 2 |
+| 13 | P2-454 | The six imported cars join traffic and parked sets; Ambassador, ambulance, Honda City out (P2-424 merged) | 3 or more imported cars moving and 2 or more parked in two views | 3 |
+| 14 | P2-639 | Contact shadow under platform cars | No floating gap at 2 m and 10 m, day and night | 1.5 |
+| 15 | P2-769 (new) | Cars on the street day and night (P2-419 merged) | Lamps lit at night, no overlap, no slide, the drive ends with 0 collisions | 2.5 |
+| 16 | P2-058 | Small motion: tree sway, a tarp, the fort flag, pigeons | Something moves in 3 views besides people and cars | 2.5 |
+
+### End (both lanes, about 8 h)
+
+| # | Id | What | Done when | Hours |
+|---|---|---|---|---|
+| 1 | P2-308 | Punch list: review 2 by the look-judge, then at most two batches of 15 rows | Every row fixed (same view before and after) or marked "after the finish" | 6 (3 a lane) |
+| 2 | P2-770 (new) | Cost measured once: the 18 frames, the route, people, vehicles, surfaces (P2-458, P2-533 merged) | One table in GOLDEN_STREET.md section 11, each number with its load | 1.5 |
+| 3 | P2-165 | Sign-off: the owner walks and drives it by day and night and says yes | His words recorded. "Moved on, not signed" if he moves on before | 0.5 |
+
+Kept partials (merged work of the street, now legacy): P2-432 and P2-744, P2-745, P2-760, P2-761 close with P2-770; P2-435 with P2-562; P2-436 with P2-479; P2-746 with P2-747; P2-706 and P2-762 with P2-308 (the hair rows at 6.94 are punch rows).
+
+## 5. Totals and date
+
+| Lane | Items | Hours, one round |
+|---|---|---|
+| City | 17 | 36 |
+| People and cars | 16 | 34 |
+| End | 3 | 8 |
+| Sum | 36 | 78 |
+| With 30 percent for second rounds | | about 100 (about 50 a lane) |
+
+Machine load decides the pace. The owner keeps Docker, the virtual machine and his other apps open, so the load runs from about 20 to 240.
+
+| Load | Pace | Work days a lane | Done about |
+|---|---|---|---|
+| 20 to 60 (our two games and light apps) | About 10 builder hours a lane a day | 5, plus the A/B and two reviews | 8 to 9 December |
+| 100 to 240 (heavy apps open, as now) | About half: runs slow, checks time out and repeat | about 10 | 12 to 13 December |
+| History | Our estimates slipped about 2 times (audit section 3.8) | | 16 to 18 December |
+
+**Realistic date: 16 December.** Earliest 9 December, latest 18 December if the load stays above 100 most of the day. The orchestrator restates the estimate against the actual hours at each dailies line, with this table's date beside it.
+
+## 6. The rule for owner notes and leftovers during the freeze
+
+Notes come any time. Each gets one line back at once. What changes is what gets worked.
+
+| The note is about | What happens | Example |
+|---|---|---|
+| Something broken (crash, cannot walk or drive the route, a thing that worked is broken) | Priority 1 bug task, jumps the queue (inbox triage `broken`) | "Play button still opens the Baleno" |
+| Something on the golden street, in any light | A row in the punch list (section 9) with his words and the view. Worked in the next punch batch or by the build item that owns it. No new task (triage `known` or `direction --applied`) | "clothes looks so weird and dont feel poperly settled on body" |
+| Something off the golden street | Parked. Reply: "parked until the golden street is signed". One row in DEFERRED.md "Golden street finish freeze" | Road studs, flyover lamps, a far landmark |
+| A new feature, lane, district or mode | Parked the same way, and the reply says what it would cost the finish in days, so he can choose | "when are we going to start working on the new districts" |
+| He says to stop or change the freeze | His call wins. Record it as a direction change | |
+
+Leftovers:
+- **No follow-up tasks and no partials for look work during the freeze** (audit change 3). A finish task merges when its done-when shows on the frame, or when the frame is better with no new blocker; what is left becomes a punch row. Its status is done.
+- **A second round** only for a blocker a player sees on the frame, never to lift a score. A fault that survives two rounds gets a read-only root cause check before a third fix (decisions.md 2026-11-17).
+- **Limits that keep it finite:** at most two builder runs a lane a day on punch rows; each frame's rows close after review 2 (in P2-308); later notes on that frame go to "after the finish", for the owner at the sign-off.
+- **Source ladder** (audit change 5): for every new asset, file first (the owner's images, a pack's own maps, a CC0 scan), baked offline second, run-time code last. Throwing a source file away needs a line in decisions.md.
+- **First glance** (audit change 7): before a look task merges, the orchestrator reads one shot in the street and writes in the summary "what would the owner wince at here". An empty answer needs a second reader.
+- **Sign-off only when done** (audit change 11): P2-165 is asked only when the punch list is closed and the cost is measured.
+
+## 7. How the parking works
+
+- Phase P2 is now "Pilot made rich, step 1: the golden street finished as a place". It holds only the 36 finish tasks and 10 kept partials.
+- The other 239 open P2 tasks moved to phase **P2X** ("Pilot made rich, the rest"), with their ids, deps and notes kept. `task.mjs next` hands out only tasks of the active phase or earlier, so nothing in P2X is handed out while P2 is open. P2X is marked not planned: when P2 closes, `next` prints `PHASE_NEEDS_PLANNING P2X` and a planner REPLAN sizes what returns. The old P2 exit lines now sit on P2X.
+- `task.mjs status` still counts every todo task (330, most of them parked). The finish count is the open tasks of P2: 36.
+- Every open partial is legacy now (shown as debt, no lane hold). The 23 parked partials keep their follow-ups; the 10 kept ones point at the finish item that closes them.
+- P2-699 was a stale "doing" (paused by the owner on 28 Nov); it is parked as todo, its branch `task/P2-699-boot-wait` keeps the work.
+- Closed, not parked: P2-155 (superseded), P2-752, P2-755, P2-757, P2-758, P2-424, P2-419, P2-458, P2-533, P2-736, P2-544 (each merged into a kept task).
+
+## 8. Dailies log
+
+One line per view each evening from P2-764's sheet: better, same or worse, the worst thing still in frame, and the estimate against the actual hours.
+
+| Date | View | Day | Night | Worst thing in frame |
+|---|---|---|---|---|
+
+## 9. Punch list
+
+The only fault list of the freeze. Rows come from fault list 1 (P2-765), review 2 (P2-308), the owner's notes on the street and the leftovers of finish tasks. Owner is the item that fixes the row ("punch" means P2-308). Status: open, fixed (with the before and after shots), or after the finish.
+
+| # | View | Light | Fault (a visible thing and where) | Source | Owner | Status |
+|---|---|---|---|---|---|---|
+| 1 | market_fp_n | day | Bare tan sand under the trees, right of the footpath, with one table stall on it | judge 2026-12-01 pd01_market_fp_n_day | punch | open |
+| 2 | market_fp_n | day | Handcart at left with two loaf-shaped sacks | judge 2026-12-01 pd01_market_fp_n_day | punch | open |
+| 3 | market_fp_n | day | Near carriageway at right has parallel tyre lines like rails | judge 2026-12-01 pd01_market_fp_n_day | punch | open |
+| 4 | market_fp_n | day | Shop fronts at left are bare brick with blank upper floors | judge 2026-12-01 pd01_market_fp_n_day | P2-756 | open |
+| 5 | market_fp_n | day | Sign boards on the fronts are small plain bands | judge 2026-12-01 pd01_market_fp_n_day | P2-071 | open |
+| 6 | market_fp_n | day | Tree crowns down the road are one repeated umbrella shape | judge 2026-12-01 pd01_market_fp_n_day | P2-479 | open |
+| 7 | market_fp_n | night | Bare sand foreground with one table stall | judge 2026-12-01 pd01_market_fp_n_night | punch | open |
+| 8 | market_fp_n | night | Loaf-sack handcart at left | judge 2026-12-01 pd01_market_fp_n_night | punch | open |
+| 9 | market_fp_n | night | Lamp at right lights little of the road, foreground dark | judge 2026-12-01 pd01_market_fp_n_night | P2-565 | open |
+| 10 | market_fp_n | night | Shop fronts at left are dim | judge 2026-12-01 pd01_market_fp_n_night | P2-562 | open |
+| 11 | market_fp_s | day | Temple corner at left is a long red arcaded block, not the red spires behind a railing | judge 2026-12-01 pd01_market_fp_s_day | punch | open |
+| 12 | market_fp_s | day | Centre of the frame is a bare sand forecourt | judge 2026-12-01 pd01_market_fp_s_day | punch | open |
+| 13 | market_fp_s | day | Blue direction sign has tiny unreadable lines | judge 2026-12-01 pd01_market_fp_s_day | punch | open |
+| 14 | market_fp_s | day | Woman in white near the camera has a square torso, pinned arms and one dark grey skin | judge 2026-12-01 pd01_market_fp_s_day | P2-709 | open |
+| 15 | market_fp_s | day | Old fronts behind are plain brick blocks, no peeling plaster or tarp awnings | judge 2026-12-01 pd01_market_fp_s_day | P2-756 | open |
+| 16 | market_fp_s | day | Footpath slabs and kerb are clean, no wear | judge 2026-12-01 pd01_market_fp_s_day | P2-754 | open |
+| 17 | market_fp_s | night | Arcaded block in place of the temple and railing, at left | judge 2026-12-01 pd01_market_fp_s_night | punch | open |
+| 18 | market_fp_s | night | Lamp at top left lights nothing on the footpath under it | judge 2026-12-01 pd01_market_fp_s_night | P2-565 | open |
+| 19 | market_fp_s | night | Shops far off are dim | judge 2026-12-01 pd01_market_fp_s_night | P2-562 | open |
+| 20 | crossing_chowk | day | Temple at left is an arcaded block with spires behind, no red railing | judge 2026-12-01 pd01_crossing_chowk_day | punch | open |
+| 21 | crossing_chowk | day | Half the frame is bare asphalt crossing with no rickshaws | judge 2026-12-01 pd01_crossing_chowk_day | punch | open |
+| 22 | crossing_chowk | day | Fronts at right are uniform four-storey brick blocks with small boards | judge 2026-12-01 pd01_crossing_chowk_day | P2-756 | open |
+| 23 | crossing_chowk | day | Crowd at the mouth has one skin tone and stiff poses | judge 2026-12-01 pd01_crossing_chowk_day | P2-768 | open |
+| 24 | crossing_chowk | night | Spire at left is a flat orange glow | judge 2026-12-01 pd01_crossing_chowk_night | punch | open |
+| 25 | crossing_chowk | night | Asphalt in the foreground is dark | judge 2026-12-01 pd01_crossing_chowk_night | punch | open |
+| 26 | crossing_chowk | night | Cycle rickshaw at right has a plain blue box seat and no canopy frame | judge 2026-12-01 pd01_crossing_chowk_night | punch | open |
+| 27 | chowk_mouth_w | day | Arcaded block at left in place of the temple | judge 2026-12-01 pd01_chowk_mouth_w_day | punch | open |
+| 28 | chowk_mouth_w | day | Median bollards are plain stacked drums with no carved star | judge 2026-12-01 pd01_chowk_mouth_w_day | punch | open |
+| 29 | chowk_mouth_w | day | Sandstone paving is spotless and one tone, no stains at the joints | judge 2026-12-01 pd01_chowk_mouth_w_day | P2-754 | open |
+| 30 | chowk_mouth_w | day | No cycle rickshaws or vendors along the stretch | judge 2026-12-01 pd01_chowk_mouth_w_day | punch | open |
+| 31 | chowk_mouth_w | day | Woman in yellow at left walks with stiff arms | judge 2026-12-01 pd01_chowk_mouth_w_day | P2-709 | open |
+| 32 | chowk_mouth_w | night | Spire is a flat orange glow | judge 2026-12-01 pd01_chowk_mouth_w_night | punch | open |
+| 33 | chowk_mouth_w | night | Shop interiors at right are evenly lit bright boxes showing the whole inside | judge 2026-12-01 pd01_chowk_mouth_w_night | P2-562 | open |
+| 34 | chowk_mouth_w | night | Sandstone floor is one red-orange tone under white lamps | judge 2026-12-01 pd01_chowk_mouth_w_night | punch | open |
+| 35 | chowk_mouth_w | night | Runner at left is a dark featureless body | judge 2026-12-01 pd01_chowk_mouth_w_night | P2-709 | open |
+| 36 | chowk_to_fort | day | Hard-edged blocky white patches at the base of the red building at right | judge 2026-12-01 pd01_chowk_to_fort_day | P2-754 | open |
+| 37 | chowk_to_fort | day | Woman in cream at right has bulged square shoulders; old man in stripes has smooth grey cap hair; all skin one dark grey | judge 2026-12-01 pd01_chowk_to_fort_day | P2-709 | open |
+| 38 | chowk_to_fort | night | Hard-edged blocky white patches at the base of the building at right | judge 2026-12-01 pd01_chowk_to_fort_night | P2-754 | open |
+| 39 | chowk_to_fort | night | Shop at left is a flat evenly lit bright box | judge 2026-12-01 pd01_chowk_to_fort_night | P2-562 | open |
+| 40 | chowk_to_fort | night | The walk to the fort is empty of people | judge 2026-12-01 pd01_chowk_to_fort_night | P2-768 | open |
+| 41 | to_lahori | day | Lahori Gate at the far end reads low and flat, no relief on the arch or chhatris | judge 2026-12-01 pd01_to_lahori_day | punch | open |
+| 42 | to_lahori | day | Low plain brown sheds on both sides of the court are boxes with no openings | judge 2026-12-01 pd01_to_lahori_day | punch | open |
+| 43 | to_lahori | day | Lawns with benches flank the approach where paving should be | judge 2026-12-01 pd01_to_lahori_day | punch | open |
+| 44 | to_lahori | day | Forecourt crowd is thin | judge 2026-12-01 pd01_to_lahori_day | P2-768 | open |
+| 45 | to_lahori | day | Paving slabs are spotless, no litter | judge 2026-12-01 pd01_to_lahori_day | P2-754 | open |
+| 46 | to_lahori | day | Flag on the gate is a stiff card | judge 2026-12-01 pd01_to_lahori_day | P2-058 | open |
+| 47 | to_lahori | night | Wall along the court is washed in spaced pink pools, not one even orange wash | judge 2026-12-01 pd01_to_lahori_night | punch | open |
+| 48 | to_lahori | night | Few people on the forecourt | judge 2026-12-01 pd01_to_lahori_night | P2-768 | open |
+| 49 | fortside_to_market | day | Bus behind the median is a green box | judge 2026-12-01 pd01_fortside_to_market_day | punch | open |
+| 50 | fortside_to_market | day | Auto at right drives with an empty driver seat | judge 2026-12-01 pd01_fortside_to_market_day | P2-769 | open |
+| 51 | fortside_to_market | day | Half the frame is bare asphalt with no markings, crossing or signal | judge 2026-12-01 pd01_fortside_to_market_day | punch | open |
+| 52 | fortside_to_market | day | Market front is hidden behind trees, barely readable | judge 2026-12-01 pd01_fortside_to_market_day | punch | open |
+| 53 | fortside_to_market | night | Median soil is lit orange, the frame reads far too warm | judge 2026-12-01 pd01_fortside_to_market_night | punch | open |
+| 54 | fortside_to_market | night | Road is empty | judge 2026-12-01 pd01_fortside_to_market_night | P2-345 | open |
+| 55 | fortside_to_market | night | Road foreground is dark brown | judge 2026-12-01 pd01_fortside_to_market_night | punch | open |
+| 56 | stand | day | Auto in the foreground moves with no driver in the seat | judge 2026-12-01 pd01_stand_day | P2-769 | open |
+| 57 | stand | day | No agave or palms behind a low red wall, no billboards on scaffolds | judge 2026-12-01 pd01_stand_day | punch | open |
+| 58 | stand | day | No auto rank and no fence at the stand | judge 2026-12-01 pd01_stand_day | punch | open |
+| 59 | stand | day | Plain brick box building in front of the fort | judge 2026-12-01 pd01_stand_day | punch | open |
+| 60 | stand | day | No blue subway board or entry shed | judge 2026-12-01 pd01_stand_day | punch | open |
+| 61 | stand | night | Temple at left glows flat orange | judge 2026-12-01 pd01_stand_night | punch | open |
+| 62 | stand | night | Road and stand are empty | judge 2026-12-01 pd01_stand_night | P2-769 | open |
+| 63 | south_drive | day | Two identical handcarts with identical yellow sacks on the fort-side footpath | judge 2026-12-01 pd01_south_drive_day | punch | open |
+| 64 | south_drive | day | Fort side has no red-painted wall with agave and palms | judge 2026-12-01 pd01_south_drive_day | punch | open |
+| 65 | south_drive | day | Road ahead is nearly empty | judge 2026-12-01 pd01_south_drive_day | P2-345 | open |
+| 66 | south_drive | day | Lane dashes are crisp and fresh | judge 2026-12-01 pd01_south_drive_day | P2-754 | open |
+| 67 | south_drive | night | Same two identical handcarts on the fort-side footpath | judge 2026-12-01 pd01_south_drive_night | punch | open |
+| 68 | b05_out | day | Lahori Gate massing is cut off with a sloped end; cream sheds with black hole windows beyond the forecourt | judge 2026-12-01 b05_out_day | punch | open |
+| 69 | t01_drive | day | Acacia crowns in identical flat rows down the median of the drive | judge 2026-12-01 t01_f30 | punch | open |
