@@ -36,48 +36,30 @@ float ss_lod(vec2 dx, vec2 dy) {
 
 void ss_read(int l, vec2 q, vec2 qdx, vec2 qdy, float pick, float seed, bool full, inout vec3 alb, inout vec3 nts, inout vec3 orm) {
 	float L = float(l);
+	// (P2-761, lean: the variant's own cost was its register load, not its reads) the draw that holds the pixel is read
+	// once for its albedo, normal and packed map; the other draw's albedo only where the two blend
+	bool hb = pick >= 0.5;
 	vec2 a = q / SS_TILE_A + vec2(seed * 5.0, seed * 2.3);
-	vec2 adx = qdx / SS_TILE_A;
-	vec2 ady = qdy / SS_TILE_A;
 	vec2 b = vec2(-q.x, q.y) / SS_TILE_B + vec2(0.31 + seed * 3.0, 0.57 + seed * 1.7);
-	vec2 bdx = vec2(-qdx.x, qdx.y) / SS_TILE_B;
-	vec2 bdy = vec2(-qdy.x, qdy.y) / SS_TILE_B;
-	vec3 ca = vec3(0.0);
-	vec3 cb = vec3(0.0);
-	vec2 na = vec2(0.0);
-	vec2 nb = vec2(0.0);
-	vec3 oa = vec3(1.0);
-	vec3 ob = vec3(1.0);
-	float la = ss_lod(adx, ady);
-	float lb = ss_lod(bdx, bdy);
-	if (pick < 0.999) {
-		ca = textureLod(set_albedo, vec3(a, L), la).rgb;
-		if (full && pick < 0.5) {
-			na = textureLod(set_normal, vec3(a, L), la).rg * 2.0 - 1.0;
-			oa = textureLod(set_orm, vec3(a, L), la).rgb;
-		}
+	// (the two tiles' gradients differ only by their scale, the mirror does not change a footprint)
+	float l0 = ss_lod(qdx, qdy);
+	vec3 h = vec3(hb ? b : a, L);
+	float lh = l0 - log2(hb ? SS_TILE_B : SS_TILE_A);
+	alb = textureLod(set_albedo, h, lh).rgb;
+	float po = hb ? 1.0 - pick : pick;
+	if (po > 0.001) {
+		alb = mix(alb, textureLod(set_albedo, vec3(hb ? a : b, L), l0 - log2(hb ? SS_TILE_A : SS_TILE_B)).rgb, po);
 	}
-	if (pick > 0.001) {
-		cb = textureLod(set_albedo, vec3(b, L), lb).rgb;
-		if (full && pick >= 0.5) {
-			nb = textureLod(set_normal, vec3(b, L), lb).rg * 2.0 - 1.0;
-			// (mirrored along: its x slope turns)
-			nb.x = -nb.x;
-			ob = textureLod(set_orm, vec3(b, L), lb).rgb;
-		}
-	}
-	alb = mix(ca, cb, pick);
 	if (full) {
-		// (less the map's mean slope, a scan's tilt over its whole tile, then the set's gain; capped short of grazing)
+		vec2 nh = textureLod(set_normal, h, lh).rg * 2.0 - 1.0;
+		// (the mirrored draw's x slope turns; less the map's mean slope, a scan's tilt over its whole tile, then the
+		// set's gain; capped short of grazing)
 		vec2 nm = set_tilt[clamp(l, 0, 5)];
-		// (P2-760) the relief and occlusion of the draw that holds the pixel (the albedo blends both): half the relief
-		// reads where the draws blend, and the switch lies in the noise's soft middle, where both draws look alike
-		bool hb = pick >= 0.5;
-		vec2 n2 = ((hb ? nb : na) - (hb ? vec2(-nm.x, nm.y) : nm)) * SS_GAIN[clamp(l, 0, 5)];
+		vec2 n2 = (hb ? vec2(-nh.x, nh.y) - vec2(-nm.x, nm.y) : nh - nm) * SS_GAIN[clamp(l, 0, 5)];
 		float nl = length(n2);
 		n2 *= nl > 0.85 ? 0.85 / nl : 1.0;
 		nts = vec3(n2, sqrt(max(1.0 - dot(n2, n2), 0.0)));
-		orm = hb ? ob : oa;
+		orm = textureLod(set_orm, h, lh).rgb;
 	}
 }
 
@@ -97,6 +79,13 @@ vec3 ss_perturb(vec3 n, vec3 pdx, vec3 pdy, vec2 qdx, vec2 qdy, vec3 nts, float 
 	float im = inversesqrt(max(max(dot(t, t), dot(b, b)), 1e-24));
 	vec3 p = normalize(t * im * nts.x * k - b * im * nts.y * k + n * nts.z);
 	return dot(p, p) > 0.5 ? p : n;
+}
+
+// (P2-761) the same tilt on a kit wall, whose planar frame is known: `t` the world direction of the planar u (along
+// the wall), the image's up is world up (v runs down the wall); no screen derivatives
+vec3 ss_perturb_wall(vec3 n, vec3 t, vec3 nts, float k) {
+	vec3 up = normalize(vec3(0.0, 1.0, 0.0) - n * n.y + vec3(1e-5));
+	return normalize(t * (nts.x * k) + up * (nts.y * k) + n * nts.z);
 }
 
 // a plastered wall's coat from a set over the wall colour `base`: the set's light and a share of its colour (old paint,
