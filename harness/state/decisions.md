@@ -1076,3 +1076,6 @@ Why: the 65 MB budget holds 20 more rows only with the near cap the plan asked f
 - Decision: accept_templates.json no longer appends owner_eye, look_target and look_walk (area_look, a separate area line, stays). Type fix gets exactly fix_view, fix_read, fix_green. The fix brief digest carries the look rule lines except lk_read (read the four rulebooks) and lk_score (the 7.5 score bar), plus rb_frame and pf_budget; no Read first line for the four look files. task.mjs add now refuses an unknown flag (exit 2).
 - Why: FAST BUILD (owner 2026-11-27) and process review cut 4: an owner fix passes on the complaint, the critic score is recorded, not a gate; freeze audit 2026-12-02 change 8. The rules stay in their rulebooks and the verifier rubric.
 
+## 2026-12-02 P2-753: decal atlas edge rule and sizes
+- Decision: a decal has a hard square edge when its alpha is above 2/255 on the cell's outer 2 px ring, or when on any side the silhouette starts on one straight line along 50 percent or more of that side inside the outer 12 percent band; every cell gets a noise-ragged soft window, cut pieces sit inside a 4 percent margin (12 for handbills). Real sizes are our call where ambientCG gives none (AsphaltDamageSet001 as 4 m, the owner peel sheet as 2.6 m from its brick courses).
+- Why: decals must never show a square sticker edge on a wall or road.

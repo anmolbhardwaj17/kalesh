@@ -1,0 +1,858 @@
+{
+ "_doc": "Decal atlas \"ground\" (P2-753, tools/assets/decal_atlas.mjs). 2048 px square. albedo.webp: sRGB colour, alpha the coverage (every cell fades to 0 at its border, colour bled under the clear parts, 8 px gutter). normal.webp: OpenGL tangent normal (+X right, +Y green up; Godot convention), flat outside the cells. orm.webp: R occlusion, G roughness, B metal (linear). Per entry: rect [x, y, w, h] px from the top left, uv [u0, v0, u1, v1], size_m the real size [w, h] in metres (h up the wall for wall decals, along the travel for ground strips), px_per_m, class, anchor (top: hangs from a sill, bracket or outlet; bottom: stands on a wall foot or shutter box), source, licence, credit, measures. Read only behind --surfaces=sets (content pilot; placement P2-754).",
+ "atlas": "ground",
+ "px": 2048,
+ "px_per_m": 461,
+ "entries": [
+  {
+   "id": "g_crack_01",
+   "class": "crack",
+   "rect": [
+    1169,
+    853,
+    770,
+    359
+   ],
+   "uv": [
+    0.570801,
+    0.416504,
+    0.946777,
+    0.591797
+   ],
+   "size_m": [
+    1.67,
+    0.78
+   ],
+   "px_per_m": [
+    461,
+    460
+   ],
+   "anchor": "centre",
+   "source": "ambientCG AsphaltDamageSet001 rect 520,584,856,400",
+   "licence": "CC0-1.0",
+   "credit": "Created using AsphaltDamageSet001 from ambientCG.com, licensed under the Creative Commons CC0 1.0 Universal License",
+   "measures": {
+    "box_edge": 0,
+    "straight": 0.056,
+    "hard_square": false,
+    "coverage": 0.094
+   }
+  },
+  {
+   "id": "g_crack_02",
+   "class": "crack",
+   "rect": [
+    8,
+    853,
+    576,
+    401
+   ],
+   "uv": [
+    0.003906,
+    0.416504,
+    0.285156,
+    0.612305
+   ],
+   "size_m": [
+    1.25,
+    0.87
+   ],
+   "px_per_m": [
+    461,
+    461
+   ],
+   "anchor": "centre",
+   "source": "ambientCG AsphaltDamageSet001 rect 1400,536,640,448",
+   "licence": "CC0-1.0",
+   "credit": "Created using AsphaltDamageSet001 from ambientCG.com, licensed under the Creative Commons CC0 1.0 Universal License",
+   "measures": {
+    "box_edge": 0,
+    "straight": 0.075,
+    "hard_square": false,
+    "coverage": 0.164
+   }
+  },
+  {
+   "id": "g_crack_03",
+   "class": "crack",
+   "rect": [
+    876,
+    8,
+    539,
+    452
+   ],
+   "uv": [
+    0.427734,
+    0.003906,
+    0.690918,
+    0.224609
+   ],
+   "size_m": [
+    1.17,
+    0.98
+   ],
+   "px_per_m": [
+    461,
+    461
+   ],
+   "anchor": "centre",
+   "source": "ambientCG AsphaltDamageSet001 rect 16,1544,600,504",
+   "licence": "CC0-1.0",
+   "credit": "Created using AsphaltDamageSet001 from ambientCG.com, licensed under the Creative Commons CC0 1.0 Universal License",
+   "measures": {
+    "box_edge": 0,
+    "straight": 0.221,
+    "hard_square": false,
+    "coverage": 0.209
+   }
+  },
+  {
+   "id": "g_pothole_01",
+   "class": "pothole",
+   "rect": [
+    1608,
+    1609,
+    166,
+    175
+   ],
+   "uv": [
+    0.785156,
+    0.785645,
+    0.866211,
+    0.871094
+   ],
+   "size_m": [
+    0.36,
+    0.38
+   ],
+   "px_per_m": [
+    461,
+    461
+   ],
+   "anchor": "centre",
+   "source": "ambientCG AsphaltDamageSet001 rect 312,784,184,192",
+   "licence": "CC0-1.0",
+   "credit": "Created using AsphaltDamageSet001 from ambientCG.com, licensed under the Creative Commons CC0 1.0 Universal License",
+   "measures": {
+    "box_edge": 0,
+    "straight": 0.108,
+    "hard_square": false,
+    "coverage": 0.192
+   }
+  },
+  {
+   "id": "g_pothole_02",
+   "class": "pothole",
+   "rect": [
+    339,
+    1855,
+    304,
+    143
+   ],
+   "uv": [
+    0.165527,
+    0.905762,
+    0.313965,
+    0.975586
+   ],
+   "size_m": [
+    0.66,
+    0.31
+   ],
+   "px_per_m": [
+    461,
+    461
+   ],
+   "anchor": "centre",
+   "source": "ambientCG AsphaltDamageSet001 rect 840,1312,336,160",
+   "licence": "CC0-1.0",
+   "credit": "Created using AsphaltDamageSet001 from ambientCG.com, licensed under the Creative Commons CC0 1.0 Universal License",
+   "measures": {
+    "box_edge": 0,
+    "straight": 0.07,
+    "hard_square": false,
+    "coverage": 0.155
+   }
+  },
+  {
+   "id": "g_pothole_03",
+   "class": "pothole",
+   "rect": [
+    1431,
+    8,
+    539,
+    424
+   ],
+   "uv": [
+    0.69873,
+    0.003906,
+    0.961914,
+    0.210938
+   ],
+   "size_m": [
+    1.17,
+    0.92
+   ],
+   "px_per_m": [
+    461,
+    461
+   ],
+   "anchor": "centre",
+   "source": "ambientCG AsphaltDamageSet001 rect 1048,1552,600,472",
+   "licence": "CC0-1.0",
+   "credit": "Created using AsphaltDamageSet001 from ambientCG.com, licensed under the Creative Commons CC0 1.0 Universal License",
+   "measures": {
+    "box_edge": 0,
+    "straight": 0.158,
+    "hard_square": false,
+    "coverage": 0.356
+   }
+  },
+  {
+   "id": "g_patch_asphalt_01",
+   "class": "patch",
+   "rect": [
+    600,
+    853,
+    553,
+    369
+   ],
+   "uv": [
+    0.292969,
+    0.416504,
+    0.562988,
+    0.59668
+   ],
+   "size_m": [
+    1.2,
+    0.8
+   ],
+   "px_per_m": [
+    461,
+    461
+   ],
+   "anchor": "centre",
+   "source": "code recipe patch; cut from the surface set asphalt_worn (game/assets/surfaces, CC0)",
+   "licence": "made by code in this repo (tools/assets/decal_atlas.mjs), no third-party source plus CC0-1.0 parts",
+   "credit": "Kalesh (procedural)",
+   "measures": {
+    "box_edge": 0,
+    "straight": 0.244,
+    "hard_square": false,
+    "coverage": 0.63
+   }
+  },
+  {
+   "id": "g_patch_asphalt_02",
+   "class": "patch",
+   "rect": [
+    8,
+    1270,
+    415,
+    323
+   ],
+   "uv": [
+    0.003906,
+    0.620117,
+    0.206543,
+    0.777832
+   ],
+   "size_m": [
+    0.9,
+    0.7
+   ],
+   "px_per_m": [
+    461,
+    461
+   ],
+   "anchor": "centre",
+   "source": "code recipe patch; cut from the surface set asphalt_worn (game/assets/surfaces, CC0)",
+   "licence": "made by code in this repo (tools/assets/decal_atlas.mjs), no third-party source plus CC0-1.0 parts",
+   "credit": "Kalesh (procedural)",
+   "measures": {
+    "box_edge": 0,
+    "straight": 0.328,
+    "hard_square": false,
+    "coverage": 0.624
+   }
+  },
+  {
+   "id": "g_patch_cement_01",
+   "class": "patch",
+   "rect": [
+    778,
+    1270,
+    369,
+    276
+   ],
+   "uv": [
+    0.379883,
+    0.620117,
+    0.560059,
+    0.754883
+   ],
+   "size_m": [
+    0.8,
+    0.6
+   ],
+   "px_per_m": [
+    461,
+    460
+   ],
+   "anchor": "centre",
+   "source": "code recipe patch; cut from the surface set cement_patch_render (game/assets/surfaces, CC0)",
+   "licence": "made by code in this repo (tools/assets/decal_atlas.mjs), no third-party source plus CC0-1.0 parts",
+   "credit": "Kalesh (procedural)",
+   "measures": {
+    "box_edge": 0,
+    "straight": 0.447,
+    "hard_square": false,
+    "coverage": 0.68
+   }
+  },
+  {
+   "id": "g_oil_01",
+   "class": "oil",
+   "rect": [
+    8,
+    1609,
+    323,
+    230
+   ],
+   "uv": [
+    0.003906,
+    0.785645,
+    0.161621,
+    0.897949
+   ],
+   "size_m": [
+    0.7,
+    0.5
+   ],
+   "px_per_m": [
+    461,
+    460
+   ],
+   "anchor": "centre",
+   "source": "code recipe oil",
+   "licence": "made by code in this repo (tools/assets/decal_atlas.mjs), no third-party source",
+   "credit": "Kalesh (procedural)",
+   "measures": {
+    "box_edge": 0,
+    "straight": 0.006,
+    "hard_square": false,
+    "coverage": 0.126
+   }
+  },
+  {
+   "id": "g_oil_02",
+   "class": "oil",
+   "rect": [
+    1362,
+    1609,
+    230,
+    184
+   ],
+   "uv": [
+    0.665039,
+    0.785645,
+    0.777344,
+    0.875488
+   ],
+   "size_m": [
+    0.5,
+    0.4
+   ],
+   "px_per_m": [
+    460,
+    460
+   ],
+   "anchor": "centre",
+   "source": "code recipe oil",
+   "licence": "made by code in this repo (tools/assets/decal_atlas.mjs), no third-party source",
+   "credit": "Kalesh (procedural)",
+   "measures": {
+    "box_edge": 0,
+    "straight": 0,
+    "hard_square": false,
+    "coverage": 0.086
+   }
+  },
+  {
+   "id": "g_oil_trail_01",
+   "class": "oil",
+   "rect": [
+    653,
+    8,
+    207,
+    507
+   ],
+   "uv": [
+    0.318848,
+    0.003906,
+    0.419922,
+    0.251465
+   ],
+   "size_m": [
+    0.45,
+    1.1
+   ],
+   "px_per_m": [
+    460,
+    461
+   ],
+   "anchor": "centre",
+   "source": "code recipe oil",
+   "licence": "made by code in this repo (tools/assets/decal_atlas.mjs), no third-party source",
+   "credit": "Kalesh (procedural)",
+   "measures": {
+    "box_edge": 0,
+    "straight": 0.246,
+    "hard_square": false,
+    "coverage": 0.133
+   }
+  },
+  {
+   "id": "g_tyre_tread_01",
+   "class": "tyre_mark",
+   "rect": [
+    372,
+    8,
+    92,
+    737
+   ],
+   "uv": [
+    0.181641,
+    0.003906,
+    0.226563,
+    0.36377
+   ],
+   "size_m": [
+    0.2,
+    1.6
+   ],
+   "px_per_m": [
+    460,
+    461
+   ],
+   "anchor": "centre",
+   "source": "ambientCG TireTracks001 rect 0,140,2048,232",
+   "licence": "CC0-1.0",
+   "credit": "Created using TireTracks001 from ambientCG.com, licensed under the Creative Commons CC0 1.0 Universal License",
+   "measures": {
+    "box_edge": 0,
+    "straight": 0.193,
+    "hard_square": false,
+    "coverage": 0.22
+   }
+  },
+  {
+   "id": "g_tyre_skid_01",
+   "class": "tyre_mark",
+   "rect": [
+    218,
+    8,
+    138,
+    737
+   ],
+   "uv": [
+    0.106445,
+    0.003906,
+    0.173828,
+    0.36377
+   ],
+   "size_m": [
+    0.3,
+    1.6
+   ],
+   "px_per_m": [
+    460,
+    461
+   ],
+   "anchor": "centre",
+   "source": "code recipe skid",
+   "licence": "made by code in this repo (tools/assets/decal_atlas.mjs), no third-party source",
+   "credit": "Kalesh (procedural)",
+   "measures": {
+    "box_edge": 0,
+    "straight": 0,
+    "hard_square": false,
+    "coverage": 0.125
+   }
+  },
+  {
+   "id": "g_wet_gutter_01",
+   "class": "wet_gutter",
+   "rect": [
+    8,
+    8,
+    194,
+    829
+   ],
+   "uv": [
+    0.003906,
+    0.003906,
+    0.098633,
+    0.408691
+   ],
+   "size_m": [
+    0.42,
+    1.8
+   ],
+   "px_per_m": [
+    462,
+    461
+   ],
+   "anchor": "centre",
+   "source": "code recipe gutter",
+   "licence": "made by code in this repo (tools/assets/decal_atlas.mjs), no third-party source",
+   "credit": "Kalesh (procedural)",
+   "measures": {
+    "box_edge": 0,
+    "straight": 0.227,
+    "hard_square": false,
+    "coverage": 0.256
+   }
+  },
+  {
+   "id": "g_wet_gutter_02",
+   "class": "wet_gutter",
+   "rect": [
+    480,
+    8,
+    157,
+    645
+   ],
+   "uv": [
+    0.234375,
+    0.003906,
+    0.311035,
+    0.318848
+   ],
+   "size_m": [
+    0.34,
+    1.4
+   ],
+   "px_per_m": [
+    462,
+    461
+   ],
+   "anchor": "centre",
+   "source": "code recipe gutter",
+   "licence": "made by code in this repo (tools/assets/decal_atlas.mjs), no third-party source",
+   "credit": "Kalesh (procedural)",
+   "measures": {
+    "box_edge": 0,
+    "straight": 0.261,
+    "hard_square": false,
+    "coverage": 0.249
+   }
+  },
+  {
+   "id": "g_dust_drift_01",
+   "class": "dust_drift",
+   "rect": [
+    1163,
+    1270,
+    553,
+    230
+   ],
+   "uv": [
+    0.567871,
+    0.620117,
+    0.837891,
+    0.732422
+   ],
+   "size_m": [
+    1.2,
+    0.5
+   ],
+   "px_per_m": [
+    461,
+    460
+   ],
+   "anchor": "centre",
+   "source": "code recipe dust",
+   "licence": "made by code in this repo (tools/assets/decal_atlas.mjs), no third-party source",
+   "credit": "Kalesh (procedural)",
+   "measures": {
+    "box_edge": 0,
+    "straight": 0.389,
+    "hard_square": false,
+    "coverage": 0.135
+   }
+  },
+  {
+   "id": "g_dust_drift_02",
+   "class": "dust_drift",
+   "rect": [
+    639,
+    1609,
+    415,
+    207
+   ],
+   "uv": [
+    0.312012,
+    0.785645,
+    0.514648,
+    0.886719
+   ],
+   "size_m": [
+    0.9,
+    0.45
+   ],
+   "px_per_m": [
+    461,
+    460
+   ],
+   "anchor": "centre",
+   "source": "code recipe dust",
+   "licence": "made by code in this repo (tools/assets/decal_atlas.mjs), no third-party source",
+   "credit": "Kalesh (procedural)",
+   "measures": {
+    "box_edge": 0,
+    "straight": 0.325,
+    "hard_square": false,
+    "coverage": 0.139
+   }
+  },
+  {
+   "id": "g_dust_corner_01",
+   "class": "dust_drift",
+   "rect": [
+    439,
+    1270,
+    323,
+    323
+   ],
+   "uv": [
+    0.214355,
+    0.620117,
+    0.37207,
+    0.777832
+   ],
+   "size_m": [
+    0.7,
+    0.7
+   ],
+   "px_per_m": [
+    461,
+    461
+   ],
+   "anchor": "centre",
+   "source": "code recipe dust",
+   "licence": "made by code in this repo (tools/assets/decal_atlas.mjs), no third-party source",
+   "credit": "Kalesh (procedural)",
+   "measures": {
+    "box_edge": 0,
+    "straight": 0.223,
+    "hard_square": false,
+    "coverage": 0.167
+   }
+  },
+  {
+   "id": "g_paint_spill_01",
+   "class": "paint_spill",
+   "rect": [
+    347,
+    1609,
+    276,
+    230
+   ],
+   "uv": [
+    0.169434,
+    0.785645,
+    0.304199,
+    0.897949
+   ],
+   "size_m": [
+    0.6,
+    0.5
+   ],
+   "px_per_m": [
+    460,
+    460
+   ],
+   "anchor": "centre",
+   "source": "code recipe paint",
+   "licence": "made by code in this repo (tools/assets/decal_atlas.mjs), no third-party source",
+   "credit": "Kalesh (procedural)",
+   "measures": {
+    "box_edge": 0,
+    "straight": 0.062,
+    "hard_square": false,
+    "coverage": 0.15
+   }
+  },
+  {
+   "id": "g_paint_spill_02",
+   "class": "paint_spill",
+   "rect": [
+    1790,
+    1609,
+    194,
+    166
+   ],
+   "uv": [
+    0.874023,
+    0.785645,
+    0.96875,
+    0.866699
+   ],
+   "size_m": [
+    0.42,
+    0.36
+   ],
+   "px_per_m": [
+    462,
+    461
+   ],
+   "anchor": "centre",
+   "source": "code recipe paint",
+   "licence": "made by code in this repo (tools/assets/decal_atlas.mjs), no third-party source",
+   "credit": "Kalesh (procedural)",
+   "measures": {
+    "box_edge": 0,
+    "straight": 0.108,
+    "hard_square": false,
+    "coverage": 0.108
+   }
+  },
+  {
+   "id": "g_litter_card_01",
+   "class": "litter",
+   "rect": [
+    8,
+    1855,
+    152,
+    166
+   ],
+   "uv": [
+    0.003906,
+    0.905762,
+    0.078125,
+    0.986816
+   ],
+   "size_m": [
+    0.33,
+    0.36
+   ],
+   "px_per_m": [
+    461,
+    461
+   ],
+   "anchor": "centre",
+   "source": "ambientCG CardboardSet001 rect 1560,8,448,496",
+   "licence": "CC0-1.0",
+   "credit": "Created using CardboardSet001 from ambientCG.com, licensed under the Creative Commons CC0 1.0 Universal License",
+   "measures": {
+    "box_edge": 0,
+    "straight": 0.319,
+    "hard_square": false,
+    "coverage": 0.363
+   }
+  },
+  {
+   "id": "g_litter_card_02",
+   "class": "litter",
+   "rect": [
+    176,
+    1855,
+    147,
+    147
+   ],
+   "uv": [
+    0.085938,
+    0.905762,
+    0.157715,
+    0.977539
+   ],
+   "size_m": [
+    0.32,
+    0.32
+   ],
+   "px_per_m": [
+    459,
+    459
+   ],
+   "anchor": "centre",
+   "source": "ambientCG CardboardSet001 rect 40,560,440,432",
+   "licence": "CC0-1.0",
+   "credit": "Created using CardboardSet001 from ambientCG.com, licensed under the Creative Commons CC0 1.0 Universal License",
+   "measures": {
+    "box_edge": 0,
+    "straight": 0.109,
+    "hard_square": false,
+    "coverage": 0.462
+   }
+  },
+  {
+   "id": "g_litter_card_03",
+   "class": "litter",
+   "rect": [
+    659,
+    1855,
+    161,
+    129
+   ],
+   "uv": [
+    0.321777,
+    0.905762,
+    0.400391,
+    0.96875
+   ],
+   "size_m": [
+    0.35,
+    0.28
+   ],
+   "px_per_m": [
+    460,
+    461
+   ],
+   "anchor": "centre",
+   "source": "ambientCG CardboardSet001 rect 528,584,480,376",
+   "licence": "CC0-1.0",
+   "credit": "Created using CardboardSet001 from ambientCG.com, licensed under the Creative Commons CC0 1.0 Universal License",
+   "measures": {
+    "box_edge": 0,
+    "straight": 0.348,
+    "hard_square": false,
+    "coverage": 0.446
+   }
+  },
+  {
+   "id": "g_litter_leaves_01",
+   "class": "litter",
+   "rect": [
+    1070,
+    1609,
+    276,
+    207
+   ],
+   "uv": [
+    0.522461,
+    0.785645,
+    0.657227,
+    0.886719
+   ],
+   "size_m": [
+    0.6,
+    0.45
+   ],
+   "px_per_m": [
+    460,
+    460
+   ],
+   "anchor": "centre",
+   "source": "code recipe scatter; leaves of ambientCG LeafSet030 (CC0)",
+   "licence": "made by code in this repo (tools/assets/decal_atlas.mjs), no third-party source plus CC0-1.0 parts",
+   "credit": "Kalesh (procedural); Created using LeafSet030 from ambientCG.com, licensed under the Creative Commons CC0 1.0 Universal License",
+   "measures": {
+    "box_edge": 0,
+    "straight": 0.063,
+    "hard_square": false,
+    "coverage": 0.144
+   }
+  }
+ ]
+}
