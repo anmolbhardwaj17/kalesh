@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:16:00.062Z",
+  "updated": "2026-12-01T20:16:00.309Z",
   "phases": [
     {
       "id": "P0",
@@ -22849,7 +22849,7 @@
     },
     {
       "id": "P2-553",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Composite at speed: stream_far_200, the frame's baked store, snapshot and play copy",
       "desc": "RP-96 review. stream_far_200 by stream('path') like stream_200 (India Gate to Dhaula Kuan and the T3 fork, route made from the composite lane graph); tools/libs/bake.mjs for the frame's 220 infra tiles in npm run build; snapshot.mjs provides the frame set, tiles_city and the far meshes; playcopy the same. Pillar 3.",
       "accept": [
