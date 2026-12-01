@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:59.837Z",
+  "updated": "2026-12-01T20:16:00.062Z",
   "phases": [
     {
       "id": "P0",
@@ -22799,7 +22799,7 @@
     },
     {
       "id": "P2-551",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Eeco follow-ups: front lid opens onto an empty bay, blue through the bumper grille, tail lamp roles, row cost in a quiet window",
       "desc": "P2-451 left over. The real Eeco has its engine under the front seats: its front panel should not open as a bonnet onto an empty black bay (bay_front34_ekko_open); check dated photos (a small service flap at most) and fix the mount. Blue body paint shows through the lower bumper grille opening (bay_close_front_ekko): black fill or recolour. Tail lamp roles are set by height (tail above y 0.93, indicator 0.83 to 0.93, reverse below): check p2341_tail_close_brake_ekko and the night shots against a photo. Exhaust and fuel filler mounts are estimates: place them from photos. platform_row_cost_van_ekko in a quiet window (ratio 1.11 under load 17).",
       "accept": [
