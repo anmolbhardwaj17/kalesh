@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:44.372Z",
+  "updated": "2026-12-01T20:15:44.603Z",
   "phases": [
     {
       "id": "P0",
@@ -17846,7 +17846,7 @@
     },
     {
       "id": "P2-383",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "ST-01 anchor: Ajmeri Gate, the Mughal gate standing in the road, with traffic round it",
       "desc": "Replan RP-73. Zone ST-01, area gb_road_ajmeri_gate. Ajmeri Gate (1644, one of the gates of Shahjahanabad) is not in the landmark registry: add it through harness/data/landmarks.overrides.json at the position the ST-01 study gives (from OSM or Wikidata; signature tier, 10 m) and build it from the owner's photos (harness/design/reference/owner/ajmeri_gate/ 01 front arch, 02 bastion with traffic, 03 side with tree and plaza; local, never copied) and the sheet's dated Commons photos: the arched gateway in rubble stone with its red sandstone dressing, the bastions, the small plaza and tree, the island traffic goes round. Code meshes and library materials through intake; a far level for the station views. The road round it stays the signed road. One round rule. One bake at the end. No verify --quick (checkpoint). Pillar: The city opens up (first sight of a landmark is a moment).",
       "accept": [
