@@ -210,7 +210,7 @@ function main() {
   for (const b of out) {
     const ok = !b.error && b.gapMm != null && b.gapMm <= GAP_MM && b.vertices[0] === b.vertices[1];
     if (!ok) fails++;
-    const fits = (b.outfits || []).map((o) => `${o.id} ${o.vertices} v (skin ${o.skinVertices}: ${o.skinRemoved - (o.coveredRemoved || 0)} by the delete groups, ${o.coveredRemoved || 0} covered; ${o.garments.map((g) => `${g.id} ${g.vertices}`).join(', ')}) ${o.seconds} s`);
+    const fits = (b.outfits || []).map((o) => `${o.id} ${o.vertices} v (skin ${o.skinVertices}: ${o.skinRemoved - (o.coveredRemoved || 0)} by the delete groups, ${o.coveredRemoved || 0} covered; ${o.reweighted ?? '?'} reweighted and ${o.sunk ?? '?'} sunk under the cloth, ${o.flared ?? '?'} hem vertices flared; ${o.garments.map((g) => `${g.id} ${g.vertices}`).join(', ')}) ${o.seconds} s`);
     dressed += (b.outfits || []).length;
     console.log(`${ok ? 'pass' : 'FAIL'} ${b.name}: recreated ${b.vertices ? b.vertices.join(' vs ') : '?'} vertices, largest gap ${b.gapMm ?? '?'} mm (mean ${b.meanGapMm ?? '?'} mm), ${b.bones} bones${fits.length ? `; ${fits.join('; ')}` : ''}${b.error ? `  ERROR ${b.error}\n${b.trace}` : ''}`);
     for (const o of b.outfits || []) fs.writeFileSync(path.join(MH_SRC, `${o.id ? `${b.name}__${o.id}` : b.name}.fbx.import`), mhImport(`${b.name}__${o.id}.fbx`));
