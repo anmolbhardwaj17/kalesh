@@ -2,7 +2,7 @@
 ## (game/ai/people.gd) and the ambient sound (game/audio/ambience.gd) of the streamed city, and can put a still sheet
 ## of crowd people into any scene for look checks; they never move the player. A child of the debug server, made on
 ## first use.
-##   people info | view {reach} | check | sheet {at, n, cols, spacing, clips, sex, tags, looks, seed, heading, clear,
+##   people info | view {reach} | check | sheet {at, n, cols, spacing, clips, sex, tags, looks, seed, heading, clear, restPoints (P2-762),
 ##          body, phase, stools, plain, skin, turns} (P2-704: skin [[tone, age, tan, blush], ...] per person, turns [deg] per person; P2-701: one body for all, a fixed clip phase 0..1, a stool under each sitter,
 ##          that body in plain mid grey; P2-727: an empty clip id leaves its slot empty)
 ##          | survey {rect: [x0, z0, x1, z1], step} | lineup {at, bodies, spacing, count, dir, clear, solo, view} (P2-700, mh_lineup.gd)
@@ -15,6 +15,7 @@ const Scan := preload("res://ai/people_scan.gd")
 const DrawnSurface := preload("res://debug/drawn_surface.gd")
 const Walk := preload("res://ai/people_walk.gd")
 const Lineup := preload("res://debug/mh_lineup.gd")
+const SkinProbe := preload("res://debug/people_skin_probe.gd")
 ## Survey letters of the drawn ground by tile material; anything else is '.'.
 const SURVEY_MATS := {"footpath": "f", "road": "r", "kerb": "k", "ground": "g", "plot": "p", "chowk": "c", "forecourt": "o", "walkway": "a", "pad": "d", "building": "B", "median": "m"}
 
@@ -268,6 +269,10 @@ func _make_sheet(o: Dictionary) -> Dictionary:
 		out.append({"id": id, "body": body, "look": p.look, "key": p.key, "age": p.age, "clip": clip, "pos": [pos.x, pos.y, pos.z], "height": snappedf(float(p.height), 0.01),
 			"kind": str(k.get("kind", "")), "speed": float(k.get("speed", 0.0)), "slide": float(k.get("slide", 0.0)), "feet": k.get("feet", []),
 			"seat": float(k.get("seat", 0.0)), "ground": float(k.get("ground", 0.0))})
+		# (P2-762) `restPoints` [[[x, y, z], ...] per person]: those rest-space points where the person's pose draws them
+		var rp: Array = o.get("restPoints", [])
+		if not rp.is_empty():
+			(out[out.size() - 1] as Dictionary)["points"] = SkinProbe.points(bodies, id, rp[i % rp.size()]).map(func(v: Vector3) -> Array: return [v.x, v.y, v.z])
 	# (P2-704) `layers` 0 or 1: the skin layers off or on for every body of the sheet (the cost probe)
 	if o.has("layers"):
 		for b: String in bodies.body_ids:
