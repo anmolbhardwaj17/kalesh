@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:23.138Z",
+  "updated": "2026-12-01T20:15:23.369Z",
   "phases": [
     {
       "id": "P0",
@@ -3125,7 +3125,7 @@
     },
     {
       "id": "P2-025",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Pilot verification: landmark positions and the area difference metric",
       "desc": "DELHI_WORLD.md section 6 and section 4 (the exit for the pilot). (1) A unit test projects every registry entry with a high position confidence and checks the baked position and orientation in its block frame (hero 5 m and 5 degrees, signature 10 m, marker 15 m). (2) A scenario teleports to each pilot hero and reads its world position through the hooks: north is -Z and the landmark is on the right side of the map. (3) The area difference metric tool harness/bin/areametric.mjs: per area, from the generated output and from lookproof shots, the building height histogram, the facade colour histogram in Lab, props per 100 m of road, tree cover and sign density; the distance between every pair of pilot areas against a threshold set from this first measurement and written to DELHI_WORLD.md section 6; variety inside an area; smooth edges on transects. Pillar: the city opens up (each area visibly its own).",
       "accept": [
