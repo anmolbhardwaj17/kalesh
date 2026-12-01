@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:15.818Z",
+  "updated": "2026-12-01T20:15:16.056Z",
   "phases": [
     {
       "id": "P0",
@@ -19129,9 +19129,10 @@
       ],
       "partial": {
         "at": "2026-12-01T12:23:59.541Z",
-        "reason": "Critic Chhatta 6.31 (light 4.5), Naubat 6.63, Diwan 6.94 after a third round; verifier: carved relief and plaster need real geometry or relief maps (content audit), not more rounds. Night darkness and two white strips go to P2-742",
+        "reason": "Parked by the golden street finish freeze (RP-159, DEFERRED.md); legacy so it holds no golden work. Was: Critic Chhatta 6.31 (light 4.5), Naubat 6.63, Diwan 6.94 after a third round; verifier: carved relief and plaster need real geometry or relief maps (content audit), not more rounds. Night darkness and two white strips go to P2-742",
         "followup": "P2-742",
-        "lane": "main"
+        "lane": "main",
+        "legacy": true
       },
       "summary": "Near stone dust and saturation (Naubat 3 m 0.49, Diwan 0.38), night flood tint (Naubat 0.50, Moti Masjid 0.48), gate hue 14.6 from the plaza, Chhatta goods, lettered boards and bay lanterns. Verifier on 8e37e63bc: quick 19/19 scenarios, 0 console errors, landmark tests pass; critic 6.31 / 6.63 / 6.94.",
       "done": "2026-12-01T12:23:59.541Z",
