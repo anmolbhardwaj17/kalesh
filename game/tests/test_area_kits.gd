@@ -359,6 +359,9 @@ func test_sign_boards_take_names_only_from_the_kit_names_file() -> void:
 			if str(c.group) == "notice":
 				continue
 			named += 1
+			# (P2-071) the owner's photo boards (tools/kits/owner_boards.mjs) carry the names he chose
+			if c.has("owner"):
+				continue
 			if not known.has(JSON.stringify(c.text, "", true)):
 				missing += 1
 		t.ok(str(boards.kits[kit].area) == area, "kit %s boards are from %s" % [kit, area])

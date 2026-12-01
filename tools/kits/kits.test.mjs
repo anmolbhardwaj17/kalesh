@@ -9,6 +9,7 @@ import { BUILDING_TYPES } from '../bake/areas/schema.ts';
 import { KEEP_WORDS, PLACE_WORDS } from './sample_walls.mjs';
 import { KIT_TRADES, TRADE_KINDS, tradeCells, tradeOf } from './make_signs.mjs';
 import { boardTrades } from './make_textures.mjs';
+import { OWNER_BOARDS, OWNER_CELLS, ownerBoardIds } from './owner_boards.mjs';
 
 const hsv = (h) => {
   const [r, g, b] = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
@@ -76,14 +77,14 @@ describe('area kits', () => {
   it('keeps old city walls dusty: no bazaar or gali wall colour above 0.3 saturation', () => {
     for (const id of ['bazaar', 'gali']) for (const c of KITS.kits[id].walls.colours) expect(hsv(c)[1], `${id} ${c}`).toBeLessThanOrEqual(0.3);
   });
-  it('writes sign boards only with names from the kit names file (P2-048: every kind but paper notices)', () => {
+  it('writes sign boards only with names from the kit names file (P2-048: every kind but paper notices; P2-071: the owner\'s photo boards carry his own names)', () => {
     for (const [id, k] of Object.entries(KITS.kits)) {
       const b = BOARDS.kits[id];
       expect(b.area, id).toBe(k.area);
       const total = BOARDS.groups.reduce((a, g) => a + g.count, 0);
       expect(b.cells.length, id).toBe(total);
       const names = read(`game/data/names/${k.area}.json`).names.map((n) => JSON.stringify(n.text));
-      for (const c of b.cells) if (c.group !== 'notice') expect(names, `${id} ${c.group} ${c.cell}`).toContain(JSON.stringify(c.text));
+      for (const c of b.cells) if (c.group !== 'notice' && !c.owner) expect(names, `${id} ${c.group} ${c.cell}`).toContain(JSON.stringify(c.text));
     }
   });
   it('shows phone numbers one digit short, so no real line is ever on a board', () => {
@@ -181,5 +182,27 @@ describe('area kits', () => {
     const credits = fs.readFileSync(path.join(ROOT, 'tools/kits/fonts/CREDITS.md'), 'utf8');
     for (const f of fs.readdirSync(path.join(ROOT, 'tools/kits/fonts')).filter((x) => x.endsWith('.ttf'))) expect(credits, f).toContain(f);
     expect(credits).toMatch(/SIL Open Font License/);
+  });
+  it('puts all 26 of the owner\'s board photos in the sign atlases, each in a cell of its own trade or none (P2-071)', () => {
+    const ids = ownerBoardIds();
+    expect(ids.length).toBe(26);
+    for (const id of Object.keys(OWNER_BOARDS)) expect(fs.existsSync(path.join(ROOT, 'public/assets/decals', `${id}.webp`)), id).toBe(true);
+    const seen = new Set();
+    for (const [kit, plan] of Object.entries(OWNER_CELLS)) {
+      const perKit = new Set();
+      for (const [g, list] of Object.entries(plan))
+        for (const [i, owner] of list) {
+          const c = BOARDS.kits[kit].cells.find((x) => x.group === g && x.cell === i);
+          expect(c.owner, `${kit} ${g} ${i}`).toEqual(owner);
+          // the cell's trade is the one the procedural board had (board_trades.json unchanged), never another trade's
+          if (c.trade) expect(OWNER_BOARDS[owner[0]].trade, `${kit} ${g} ${i}`).toBe(c.trade);
+          for (const id of owner) {
+            expect(perKit.has(id), `${id} twice in ${kit}`).toBe(false);
+            perKit.add(id);
+            seen.add(id);
+          }
+        }
+    }
+    expect(seen.size).toBe(26);
   });
 });
