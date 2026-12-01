@@ -1592,3 +1592,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-01 21:06 [P2-759] start (attempt 1): Metal 'timeout waiting for fence' console error fails walk and look proof runs under load
 - 2026-12-01 21:09 [P2-760] added: Surface sets cost: busiest frame back under 2.0 ms with --surfaces=sets (type look)
 - 2026-12-01 21:32 [P2-744] partial: With --surfaces=sets on, city_buildings_busiest at busiest_40m reads 2.21 and 2.49 ms against the 2.0 ms budget (loaded windows, not judged); brick_old_exposed too saturated and clean beside the off view (follow-up P2-760, lane map)
+- 2026-12-01 21:33 [P2-760] start (attempt 1): Surface sets cost: busiest frame back under 2.0 ms with --surfaces=sets
