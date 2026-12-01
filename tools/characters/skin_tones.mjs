@@ -9,6 +9,9 @@
 //   mh_male_o1m's head to his right, so round 1 read his cheek on the nose's side). Then it draws
 //   harness/reports/characters/skin_tones.jpg: per tone the photo's cheek crop, the swatch, the male and female faces
 //   at 1.5 m by day and (with --dusk dir, the skin_tones_dusk shots skin_dusk_tone_<i>) at golden hour.
+//   P2-738: each face's own cheek is judged too (male and female within 10 percent of every swatch), --calibrate also
+//   fits looks.json skinSexGain (the per sex trim, sexTrim), and a skin_tones_dusk run in the same report (its
+//   SKIN DUSK TONES line, the faces turned to the low sun) prints each face's lit cheek sRGB luma (0.15 or more).
 //   --calibrate rewrites looks.json skinTones so each tone's day cheek (both faces' mean) moves onto its swatch in hue as
 //   well as luma: each channel of the albedo times swatch over measured in linear light, a channel's change held within
 //   0.8 to 1.25 of the luma's (no purple overshoot from the warm sun); rerun the scenario after.
@@ -54,10 +57,13 @@ export function patchMedian(buf, w, ch, x, y, r) {
   return px.map((a) => a.sort((p, q) => p - q)[a.length >> 1]);
 }
 
-function cheeksOf(report) {
+function cheeksOf(report, key = 'SKIN TONES ') {
   const s = JSON.stringify(JSON.parse(fs.readFileSync(report, 'utf8')));
-  const i = s.indexOf('SKIN TONES ');
-  if (i < 0) throw new Error(`${report}: no SKIN TONES line (run verify --only skin_tones)`);
+  const i = s.indexOf(key);
+  if (i < 0) {
+    if (key !== 'SKIN TONES ') return null;
+    throw new Error(`${report}: no SKIN TONES line (run verify --only skin_tones)`);
+  }
   const j = s.indexOf('[', i);
   let depth = 0;
   let k = j;
@@ -71,6 +77,20 @@ function cheeksOf(report) {
 /** The albedo (linear) that moves the measured cheek `got` onto the swatch `sw`: per channel, each channel's change
  *  held within 0.8 to 1.25 of the luma's (the warm sun is in both the photo and the shot, so the match is mostly a
  *  luma one; the clamp and blue held under green stop a purple overshoot). */
+/** The per sex trims (P2-738): each face's own day cheek onto the swatches. `rows` [{sw, male, female}] in linear
+ *  luma; answers the factors {m, f} to multiply looks.json skinSexGain by (the geometric mean of swatch over face over
+ *  the tones, split so the two trims keep their product: the tone ramp carries the common part). */
+export function sexTrim(rows) {
+  const gm = (a) => Math.exp(a.reduce((x, v) => x + Math.log(v), 0) / a.length);
+  const m = gm(rows.map((r) => r.sw / r.male));
+  const f = gm(rows.map((r) => r.sw / r.female));
+  const k = Math.sqrt(m * f);
+  return { m: m / k, f: f / k };
+}
+
+/** The sRGB luma (0..1) of a linear colour: what the shot shows (the readability floor, 0.15 at dusk and night). */
+export const srgbLuma = (c) => luma(c.map(toSrgb));
+
 export function calibrate(al, sw, got) {
   const kl = luma(sw) / Math.max(luma(got), 1e-5);
   const out = al.map((a, k) => a * Math.min(kl * 1.25, Math.max(kl * 0.8, sw[k] / Math.max(got[k], 1e-5))));
@@ -111,13 +131,37 @@ async function main() {
   // one albedo serves every body: the two faces' mean is held to the swatch; each face's own offset is printed too (the
   // male head of idle_a hangs a little forward, so his cheek takes less sun than hers)
   console.log(`SKIN worst ${Math.round(worst * 1000) / 10}% of the two faces' mean (within ${TOLERANCE * 100}: ${worst <= TOLERANCE ? 'pass' : 'FAIL'}); worst single face ${Math.round(worstFace * 1000) / 10}%`);
+  // each face's own cheek against every swatch (criterion 4 of P2-738: both within 10 percent)
+  console.log(`SKIN worst single face ${Math.round(worstFace * 1000) / 10}% (each face within ${TOLERANCE * 100}: ${worstFace <= TOLERANCE ? 'pass' : 'FAIL'})`);
   if (args.includes('--calibrate')) {
+    // the per sex trims first (each face onto the swatch), then the ramp on the two faces' mean as the trims will draw it
+    const tr = sexTrim(rows.map((r) => ({ sw: r.swatchLuma, male: r.male, female: r.female })));
+    const gain = looks.skinSexGain || { m: 1, f: 1 };
+    looks.skinSexGain = { m: Math.round(gain.m * tr.m * 1000) / 1000, f: Math.round(gain.f * tr.f * 1000) / 1000 };
     looks.skinTones = rows.map((r) => {
-      return linHex(calibrate(hexLin(r.albedo), hexLin(r.swatch), [0, 1, 2].map((k) => (r.got[0][k] + r.got[1][k]) / 2)));
+      return linHex(calibrate(hexLin(r.albedo), hexLin(r.swatch), [0, 1, 2].map((k) => (r.got[0][k] * tr.m + r.got[1][k] * tr.f) / 2)));
     });
-    const text = fs.readFileSync(path.join(ROOT, LOOKS), 'utf8').replace(/"skinTones": \[[^\]]*\]/, `"skinTones": ${JSON.stringify(looks.skinTones)}`);
+    const text = fs.readFileSync(path.join(ROOT, LOOKS), 'utf8')
+      .replace(/"skinTones": \[[^\]]*\]/, `"skinTones": ${JSON.stringify(looks.skinTones)}`)
+      .replace(/"skinSexGain": \{[^}]*\}/, `"skinSexGain": {"m": ${looks.skinSexGain.m}, "f": ${looks.skinSexGain.f}}`);
     fs.writeFileSync(path.join(ROOT, LOOKS), text);
-    console.log(`SKIN calibrated skinTones ${JSON.stringify(looks.skinTones)}`);
+    console.log(`SKIN calibrated skinSexGain ${JSON.stringify(looks.skinSexGain)} skinTones ${JSON.stringify(looks.skinTones)}`);
+  }
+  // the dusk read (P2-738 criterion 2): each face's lit cheek in the skin_tones_dusk shots, sRGB luma 0.15 or more
+  const duskCheeks = cheeksOf(path.resolve(ROOT, opt('--report', 'harness/reports/latest.json')), 'SKIN DUSK TONES ');
+  if (duskCheeks) {
+    const ddir = dusk ? path.resolve(ROOT, dusk) : shots;
+    let low = 1;
+    const parts = [];
+    for (const c of duskCheeks) {
+      const f = path.join(ddir, `skin_dusk_tone_${c.i}.png`);
+      if (!fs.existsSync(f)) continue;
+      const { data, info } = await sharp(f).raw().toBuffer({ resolveWithObject: true });
+      const ls = c.cheeks.map((pts) => srgbLuma(litCheek(data, info.width, info.height, info.channels, pts)));
+      low = Math.min(low, ...ls);
+      parts.push(`t${c.i} ${ls.map((l) => l.toFixed(3)).join('/')}`);
+    }
+    console.log(`SKIN DUSK lit cheek sRGB luma (male/female): ${parts.join(', ')}; lowest ${low.toFixed(3)} (0.15 or more: ${low >= 0.15 ? 'pass' : 'FAIL'})`);
   }
   // the sheet: per tone a row of the photo's cheek crop, the swatch, the day pair, the dusk pair
   const W = 300;

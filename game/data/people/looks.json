@@ -4,6 +4,8 @@
   "skinTones": ["#90726e","#7e6662","#6e554f","#583a31","#4e3732","#463a38","#44302a","#392922"],
   "_skinTones": "P2-704: the tone dial's ramp, 0 light to 1 deep, eight measured Delhi tones (harness/design/reference/skin/tones.json) as albedo (sRGB), calibrated by hue and luma so the mean of the male and female day cheeks matches its photo swatch (skin_tones scenario, round 2). A person's tone is drawn evenly over the dial; it never follows a role, a look or a class (respect rule). skinLayers: the ranges of tan and blush drawn per person (age comes from the body).",
   "skinLayers": {"tan": [0.0, 0.7], "blush": [0.15, 0.6]},
+  "skinSexGain": {"m": 1.2, "f": 0.86},
+  "_skinSexGain": "P2-738: the albedo trim of a MakeHuman body by its sex (crowd_skin.gd sex_gain). One tone read 15 to 20 percent apart on the two faces of the tone sheet (the male head hangs a little forward in the standing clips, so his cheek takes less sun); each sex's trim puts its own lit day cheek on the swatch, fitted with skinTones by tools/characters/skin_tones.mjs --calibrate. A lighting correction of the two test faces, not a tone rule: the dial and its draw are the same for everyone.",
   "skin": [
     "#8d5a3b",
     "#a86b45",

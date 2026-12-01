@@ -1,0 +1,19 @@
+{
+  "views": {
+    "skin_board_t2": {
+      "file": "skin_board_t2.png",
+      "at": "2026-12-01T10:16:53.871Z",
+      "query": "debug=1&verify=1&light=afternoon",
+      "error": null
+    },
+    "skin_board_t6": {
+      "file": "skin_board_t6.png",
+      "at": "2026-12-01T10:17:03.747Z",
+      "query": "debug=1&verify=1&light=afternoon",
+      "error": null
+    }
+  },
+  "commit": "a73bb7c9b",
+  "gl": "Godot 4.7.2.stable Apple M2 Pro (Apple8) (metal, forward_plus)",
+  "at": "2026-12-01T10:17:04.186Z"
+}

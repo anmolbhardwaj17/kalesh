@@ -229,7 +229,12 @@ if (Array.isArray(P.dress)) {
 // day shot's cheek luma against the swatch. Then the layers at 1.5 m: skin_age (mh_male_old_o1m at age 0 and 1),
 // skin_tan (mh_male_o1m at tan 0 and 1: the forearm past the line darker, the band under the sleeve not), skin_blush
 // (mh_female_o1f at blush 0 and 1, at 1 m on the faces). `skinCost` n (60): n dressed people in rows, the people GPU
-// with the layers on and off (four pairs, the median of the differences).
+// with the layers on and off (P2-738: the layers switched on one unchanged sheet, 12 pairs, the median of the
+// differences, so three runs give the same pass or fail).
+// P2-738: `skinHeading` (deg, default 180: the faces toward +Z, the camera south of them) turns the pair and the camera
+// together: skin_tones_dusk uses 270 (the faces west, toward the golden hour's low west north west sun, the camera
+// west of them), so the dusk read is a lit face, not a backlit one. `skinOnly` [tone indices] shoots only those tones;
+// `pose` true leaves the sheet and the camera up and shoots nothing (a look proof view stages itself with it).
 if (P.skinSheet) {
   const SAT = [AT[0], AT[1], AT[2] - 56];
   const VW = 1600, VH = 900;
@@ -260,21 +265,29 @@ if (P.skinSheet) {
   const hs = pair.map((b) => probe.info?.bodies?.[b]?.restHeight || 1.7);
   const face = (hs[0] * 0.935 + hs[1] * 0.935) / 2 - 0.06;
   const cx = SAT[0] + GAP / 2;
-  const cam = [[cx, face, SAT[2] + 1.5], [cx, face - 0.05, SAT[2]]];
+  // the pair side by side across the camera's view: along +X facing south (heading 180), or one north of the other
+  // facing west (heading 270: the sheet's next row is 1.6 spacings north)
+  const HEAD = P.skinHeading ?? 180;
+  const west = HEAD === 270;
+  const cz = SAT[2] - GAP / 2;
+  const cam = west ? [[SAT[0] - 1.5, face, cz], [SAT[0], face - 0.05, cz]] : [[cx, face, SAT[2] + 1.5], [cx, face - 0.05, SAT[2]]];
+  const sheetAt = { at: SAT, cols: west ? 1 : 2, spacing: west ? GAP / 1.6 : GAP, heading: HEAD };
   const FOV = 38;
-  for (let i = 0; i < 8; i++) {
+  const only = P.skinOnly || [0, 1, 2, 3, 4, 5, 6, 7];
+  for (const i of only) {
     const tone = i / 7;
     await D.setCamera({ pos: cam[0], target: cam[1], fov: FOV });
     await S.frames(2);
-    const s = await D.people('sheet', { at: SAT, bodies: pair, n: 2, cols: 2, spacing: GAP, clips: [CLIP], phase: P.skinPhase ?? 0, rest: true, heading: 180, turns: TURNS, skin: [[tone, 0.15, 0, 0]] });
+    const s = await D.people('sheet', { ...sheetAt, bodies: pair, n: 2, clips: [CLIP], phase: P.skinPhase ?? 0, rest: true, turns: TURNS, skin: [[tone, 0.15, 0, 0]] });
     if (!s || s.error) { problems.push(`skin sheet: ${JSON.stringify(s)}`); break; }
     await S.frames(4);
+    if (P.pose) break;
     await S.shot(`${tag}tone_${i}`);
     // both cheeks of each face and the face's middle at cheek height (skin_tones.mjs reads the lit cheek along the
     // band between them: the idle clip turns a head a little, so a projected point alone can land on the nose's side)
     // (each turned with its body: crowd_bodies.gd basis_of turns the model by PI - heading about up)
     const cheeks = s.people.map((pp, k) => {
-      const a = (-(TURNS[k % TURNS.length] || 0) * Math.PI) / 180;
+      const a = (-((HEAD - 180) + (TURNS[k % TURNS.length] || 0)) * Math.PI) / 180;
       return [-1, 1].map((sd) => {
         const lx = sd * 0.045, lz = 0.08;
         return project(cam, [pp.pos[0] + lx * Math.cos(a) + lz * Math.sin(a), pp.pos[1] + hs[k] * 0.92 - 0.045, pp.pos[2] - lx * Math.sin(a) + lz * Math.cos(a)], FOV);
@@ -282,7 +295,8 @@ if (P.skinSheet) {
     });
     out.skin.tones.push({ i, tone, cheeks });
   }
-  S.log('SKIN TONES', JSON.stringify(out.skin.tones));
+  // the dusk run logs its own line (skin_tones.mjs reads both from one report)
+  S.log(P.skinTag ? `SKIN ${P.skinTag.toUpperCase()} TONES` : 'SKIN TONES', JSON.stringify(out.skin.tones));
   const two = async (name, body, skins, camPos, camAt, fov) => {
     await D.setCamera({ pos: camPos, target: camAt, fov });
     await S.frames(2);
@@ -292,9 +306,9 @@ if (P.skinSheet) {
     await S.shot(name);
   };
   const hm = probe.info?.bodies?.mh_male_old_o1m?.restHeight || 1.7;
-  await two(`${tag}age`, 'mh_male_old_o1m', [[0.35, 0, 0, 0.2], [0.35, 1, 0, 0.2]], [cx, 1.45, SAT[2] + 1.5], [cx, 1.3, SAT[2]], 45);
-  await two(`${tag}tan`, 'mh_male_o1m', [[0.3, 0.15, 0, 0.2], [0.3, 0.15, 1, 0.2]], [cx, 1.2, SAT[2] + 1.5], [cx, 1.15, SAT[2]], 50);
-  await two(`${tag}blush`, 'mh_female_o1f', [[0.3, 0.15, 0.3, 0], [0.3, 0.15, 0.3, 1]], [cx, face, SAT[2] + 1.0], [cx, face - 0.03, SAT[2]], 55);
+  if (!P.pose) await two(`${tag}age`, 'mh_male_old_o1m', [[0.35, 0, 0, 0.2], [0.35, 1, 0, 0.2]], [cx, 1.45, SAT[2] + 1.5], [cx, 1.3, SAT[2]], 45);
+  if (!P.pose) await two(`${tag}tan`, 'mh_male_o1m', [[0.3, 0.15, 0, 0.2], [0.3, 0.15, 1, 0.2]], [cx, 1.2, SAT[2] + 1.5], [cx, 1.15, SAT[2]], 50);
+  if (!P.pose) await two(`${tag}blush`, 'mh_female_o1f', [[0.3, 0.15, 0.3, 0], [0.3, 0.15, 0.3, 1]], [cx, face, SAT[2] + 1.0], [cx, face - 0.03, SAT[2]], 55);
   out.skin.ageBodyHeight = hm;
 }
 if (P.skinCost) {
@@ -323,12 +337,25 @@ if (P.skinCost) {
   }
   await D.bench('blank', { on: false });
   const ga = [], gb = [], fa = [], fb = [];
-  for (let r = 0; r < 4; r++) {
+  // the shared perf window (perfwindow.mjs): wait for a quiet machine, read the load through the pairs; a number from a
+  // loaded or noisy window (the pairs' spread over the budget) is printed as not judged, neither pass nor fail (P2-738:
+  // under verify --quick's parallel load the pairs spread 0.145 ms and read 0.082)
+  const PW = window.__perfWindow || null;
+  if (PW) await PW.waitQuiet();
+  const loads = [];
+  // one sheet for the whole probe (P2-738): the layers are switched on it (people('sheet', {keep, layers})), so every
+  // window draws the same scene and only the skin's shader path differs; ABBA order cancels a slow drift of the clock
+  await D.people('sheet', { at: CAT2, bodies: ['mh_male_o1m', 'mh_female_o1f'], n, cols, spacing: 1.0, clips: ['idle_a', 'walk_b'], seed: 7, rest: true, heading: 180, layers: 1 });
+  await S.frames(10);
+  await D.perf(600);
+  const PAIRS = P.skinCostPairs || 12;
+  for (let r = 0; r < PAIRS; r++) {
     for (const on of r % 2 ? [false, true] : [true, false]) {
-      await D.people('sheet', { at: CAT2, bodies: ['mh_male_o1m', 'mh_female_o1f'], n, cols, spacing: 1.0, clips: ['idle_a', 'walk_b'], seed: 7, rest: true, heading: 180, layers: on ? 1 : 0 });
-      await S.frames(6);
-      await D.perf(400);
-      const w = await D.perf(1500);
+      await D.people('sheet', { keep: true, layers: on ? 1 : 0 });
+      await S.frames(4);
+      await D.perf(250);
+      const w = await D.perf(900);
+      if (PW) loads.push(PW.load());
       (on ? fa : fb).push(w.frameMs?.p50);
       if (w.gpuMs && w.gpuMs.p50 > 0) (on ? ga : gb).push(w.gpuMs.p50);
     }
@@ -337,14 +364,20 @@ if (P.skinCost) {
   const r3 = (v) => (v == null ? null : Math.round(v * 1000) / 1000);
   // Metal has no GPU timer (debug_perf.gd gpuNote): then the people GPU is the frame time difference under the ballast,
   // which keeps the GPU the bottleneck (as golden_pd01_people_cost.js reads it)
-  const timer = ga.length === 4 && gb.length === 4 ? r3(median(ga.map((v, i) => v - gb[i]))) : null;
+  const timer = ga.length === PAIRS && gb.length === PAIRS ? r3(median(ga.map((v, i) => v - gb[i]))) : null;
   const frame = r3(median(fa.map((v, i) => v - fb[i])));
-  out.skinCost = { people: n, gpuMs: timer ?? frame, gpuFrom: timer != null ? 'gpu timer' : 'frame p50 under the ballast (no GPU timer on Metal)', gpuOn: ga.map(r3), gpuOff: gb.map(r3), frameMs: frame, frameOn: fa.map(r3), frameOff: fb.map(r3), ballastN: bn };
-  S.log(`SKIN COST ${n} people: people GPU with the layers on minus off ${out.skinCost.gpuMs} ms (${out.skinCost.gpuFrom}; ballast ${bn}); frames on ${JSON.stringify(out.skinCost.frameOn)} off ${JSON.stringify(out.skinCost.frameOff)}`);
-  if (!(out.skinCost.gpuMs <= 0.05)) problems.push(`skin layers cost ${out.skinCost.gpuMs} ms people GPU on ${n} people (0.05 or less)`);
+  out.skinCost = { people: n, gpuMs: timer ?? frame, gpuFrom: timer != null ? 'gpu timer' : 'frame p50 under the ballast (no GPU timer on Metal)', gpuOn: ga.map(r3), gpuOff: gb.map(r3), frameMs: frame, frameOn: fa.map(r3), frameOff: fb.map(r3), ballastN: bn, pairs: PAIRS, diffs: fa.map((v, i) => r3(v - fb[i])), mad: r3(median(fa.map((v, i) => Math.abs(v - fb[i] - frame)))) };
+  S.log(`SKIN COST ${n} people: people GPU with the layers on minus off ${out.skinCost.gpuMs} ms (${out.skinCost.gpuFrom}; ballast ${bn}; ${PAIRS} pairs, spread ${out.skinCost.mad}); frames on ${JSON.stringify(out.skinCost.frameOn)} off ${JSON.stringify(out.skinCost.frameOff)}`);
+  const minMs = Math.min(...fa.map((v, i) => v - fb[i]));
+  const win = PW ? PW.verdict({ loads, spread: out.skinCost.mad, minMs, budget: 0.05 }) : { clean: true, reasons: [] };
+  const j = PW ? PW.judge({ ms: out.skinCost.gpuMs, budget: 0.05, clean: win.clean, label: `skin layers on ${n} people` }) : { level: out.skinCost.gpuMs <= 0.05 ? 'ok' : 'fail', message: `skin layers ${out.skinCost.gpuMs} ms` };
+  out.skinCost.verdict = j.level;
+  out.skinCost.window = { clean: win.clean, loadMax: win.loadMax, reasons: win.reasons };
+  S.log(`SKIN COST verdict ${j.level}: ${j.message}${win.clean ? '' : ` (${win.reasons.join('; ')})`}`);
+  if (j.level === 'fail') problems.push(`skin layers cost ${out.skinCost.gpuMs} ms people GPU on ${n} people (0.05 or less)`);
 }
-if (!P.keep) await D.people('sheet', { clear: true });
-await D.setCamera(null);
+if (!P.keep && !P.pose) await D.people('sheet', { clear: true });
+if (!P.pose) await D.setCamera(null);
 await D.hold({ release: true });
 S.log('crowd_lineup', out);
 return problems.length ? S.failed(problems.join('; '), out) : S.ok(out);

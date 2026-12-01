@@ -28,6 +28,15 @@ uniform float skin_detail_far = 14.0;
 // the micro map's tiles per UV unit (about 1.5 cm a tile on the MakeHuman head) and the coarser scale's share of it
 uniform float skin_micro_tile = 44.0;
 uniform float skin_micro_coarse = 0.36;
+// P2-738: how far the micro map is read (m): its grain is a 1.5 m view's; past this it fades out and is not read
+uniform float skin_micro_far = 5.0;
+// P2-738: the body's albedo trim (crowd_skin.gd, looks.json skinSexGain by the body's sex): the male MakeHuman head
+// hangs a little forward in the standing clips and his cheek takes less sun than hers, so one tone read 15 to 20
+// percent apart on the two faces; each sex's trim puts its own lit cheek on the measured swatch
+uniform float skin_gain = 1.0;
+// P2-738: the share of the pore and wrinkle normal kept on the limbs (arms, hands): the MakeHuman body map's arm and
+// the micro map stretched along the forearm's UV read as fur at 1.5 m (dress_close, the deep tones); the face keeps it all
+const float SKIN_LIMB_BEND = 0.3;
 
 // the tan's colour (a share of the skin's own) and the blush's (both multiply: a deep tone darkens and reddens less)
 const vec3 SKIN_TAN = vec3(0.72, 0.63, 0.57);
@@ -70,22 +79,33 @@ float skin_near(float dist) {
 // The skin's albedo: the dial's colour with its detail (aged by `age`), age spots on the sunlit skin, tanned where
 // `tan_k` and flushed where `blush_k`. `p` is the rest position (m), `dist` the camera distance (m); `rough` comes
 // out by the micro sheen, the T zone (`sheen_k`) and the age.
-vec3 skin_albedo(vec3 base, vec2 uv, vec3 p, float age, float tan_v, float tan_k, float blush, float blush_k, float sheen_k, float dist, out float rough, out vec2 bend) {
+vec3 skin_albedo(vec3 base, vec2 uv, vec3 p, float age, float tan_v, float tan_k, float blush, float blush_k, float sheen_k, float limb, float dist, out float rough, out vec2 bend) {
 	rough = 0.6;
 	bend = vec2(0.0);
+	base *= skin_gain;
 	if (skin_layers < 0.5) {
 		return base;
 	}
 	float near = skin_near(dist);
-	vec4 dt = texture(skin_detail, uv);
-	vec2 d = vec2(1.0) + (dt.rg - vec2(0.5)) * 0.5;
-	vec4 mc = skin_micro_at(uv);
-	float k = mix(d.x, d.y, age) * mix(1.0, mc.w, near);
-	vec3 c = base * mix(1.0, k, near);
-	// a soft mottle of the skin's own colour (about 3 cm): a little redder and browner patches, never a new tone (the
-	// micro map's slow sheen channel at a coarse scale, one texture read)
-	float mot = (texture(skin_micro, uv * skin_micro_tile * 0.05 + vec2(0.11, 0.73)).z - 0.5) * skin_micro_on;
-	c *= vec3(1.0 + mot * 0.07, 1.0 - mot * 0.02, 1.0 - mot * 0.05);
+	vec3 c = base;
+	vec4 dt = vec4(0.5);
+	vec4 mc = vec4(0.0, 0.0, 0.5, 1.0);
+	// past skin_detail_far no map is read (P2-738: the layers' cost on a far face is the tan and blush only)
+	if (near > 0.0) {
+		dt = texture(skin_detail, uv);
+		vec2 d = vec2(1.0) + (dt.rg - vec2(0.5)) * 0.5;
+		// the micro map only near (its 1.5 m grain): faded out by skin_micro_far and not read past it
+		float mn = 1.0 - smoothstep(skin_micro_far * 0.6, skin_micro_far, dist);
+		if (mn > 0.0) {
+			mc = mix(mc, skin_micro_at(uv), mn);
+		}
+		float k = mix(d.x, d.y, age) * mix(1.0, mc.w, near);
+		c = base * mix(1.0, k, near);
+		// a soft mottle of the skin's own colour (about 3 cm): a little redder and browner patches, never a new tone
+		// (the micro map's slow sheen channel at a coarse scale, one texture read)
+		float mot = (texture(skin_micro, uv * skin_micro_tile * 0.05 + vec2(0.11, 0.73)).z - 0.5) * skin_micro_on * near;
+		c *= vec3(1.0 + mot * 0.07, 1.0 - mot * 0.02, 1.0 - mot * 0.05);
+	}
 	// older skin greys a little toward its own luma and gets spots where the sun reaches
 	float l = dot(c, vec3(0.2126, 0.7152, 0.0722));
 	c = mix(c, vec3(l), 0.1 * age);
@@ -104,7 +124,11 @@ vec3 skin_albedo(vec3 base, vec2 uv, vec3 p, float age, float tan_v, float tan_k
 	// of it) and the micro map's, faded out by distance (no shimmer) and held under 0.85
 	vec2 m = ((dt.ba * 2.0 - 1.0) * (0.45 + 0.5 * age) + mc.xy * 0.55) * step(0.5, skin_uv);
 	float nb = 1.0 - smoothstep(skin_detail_far * 0.4, skin_detail_far * 0.8, dist);
-	bend = m * nb * min(1.0, 0.85 / max(length(m), 1e-4));
+	// the limbs keep a share of it (SKIN_LIMB_BEND), and a deep tone a little less again: on dark skin the light the
+	// bent normal moves is mostly the sheen, which reads as hairs along the arm (P2-738)
+	float lb = dot(base, vec3(0.2126, 0.7152, 0.0722));
+	float keep = mix(1.0, SKIN_LIMB_BEND, limb) * mix(0.7, 1.0, smoothstep(0.03, 0.12, lb));
+	bend = m * nb * keep * min(1.0, 0.85 / max(length(m), 1e-4));
 	return c;
 }
 

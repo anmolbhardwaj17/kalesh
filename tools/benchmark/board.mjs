@@ -72,6 +72,13 @@ export function jobOf(v, jobsData = null) {
     return { ...base, ground: false, pos: pose.pos, target: pose.target, player: j.player };
   }
   if (p.lead) return { ...base, ground: true, lead: p.lead, pos: null, target: null, player: null };
+  // P2-738: a people sheet in the course scene (the skin lineup): `bodies` [ids], `skin` [[tone, age, tan, blush]],
+  // `heading`, `turns`, `clip`, and the camera `pos`, `target` (absolute, the course scene); shot last
+  if (p.sheet) {
+    const q = p.sheet;
+    if (!Array.isArray(q.bodies) || !q.bodies.length || !Array.isArray(q.pos) || !Array.isArray(q.target)) throw new Error(`${v.id}: pose.sheet needs bodies, pos and target`);
+    return { ...base, ground: false, sheet: q, pos: null, target: null, player: null };
+  }
   if (p.ride) {
     const r = p.ride;
     if (!Array.isArray(r.at) || r.at.length !== 2 || !r.use) throw new Error(`${v.id}: pose.ride needs use (a vehicle id) and at [x, z]`);

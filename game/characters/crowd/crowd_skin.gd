@@ -3,6 +3,8 @@
 ## sleeve hem of a dressed outfit row, which puts the tan line where that row's top ends on the arm.
 extends RefCounted
 
+const Looks := preload("res://characters/crowd/crowd_looks.gd")
+
 ## the detail map of a sex on the MakeHuman UV and the tileable micro map (pores, fine creases, the sheen's variation)
 const SKIN_DETAIL := "res://characters/crowd/skin/skin_detail_%s.png"
 const SKIN_MICRO := "res://characters/crowd/skin/skin_micro.png"
@@ -25,12 +27,22 @@ static func setup(mat: ShaderMaterial, built: Dictionary, id: String, rest_heigh
 		if ResourceLoader.exists(SKIN_MICRO):
 			mat.set_shader_parameter("skin_micro", load(SKIN_MICRO))
 			mat.set_shader_parameter("skin_micro_on", 1.0)
+		mat.set_shader_parameter("skin_gain", sex_gain(Looks.data(), sex))
 	var axes: Array = built.get("axes", [ARM_Y])
 	var arm_y := float(axes[0]) if not axes.is_empty() else ARM_Y
 	mat.set_shader_parameter("skin_arm", Vector2(arm_y, rest_height))
 	var meshes: Array = built.get("meshes", [])
 	var hem := sleeve_hem(meshes[meshes.size() - 1] as Mesh) if not meshes.is_empty() else Vector3.ZERO
 	mat.set_shader_parameter("skin_sleeve", hem)
+
+
+## (P2-738) The albedo trim of a MakeHuman body of sex `sex` ("m" or "f"): looks.json skinSexGain, fitted by
+## tools/characters/skin_tones.mjs --calibrate so each face's own lit cheek sits on its swatch (1 when absent).
+static func sex_gain(d: Dictionary, sex: String) -> float:
+	var g: Variant = d.get("skinSexGain", {})
+	if g is Dictionary:
+		return clampf(float((g as Dictionary).get("f" if sex == "f" else "m", 1.0)), 0.5, 2.0)
+	return 1.0
 
 
 ## The skin age layer of a body (0 young to 1 old) by its MakeHuman row: the old bodies 1, the middle aged 0.5, a blend
