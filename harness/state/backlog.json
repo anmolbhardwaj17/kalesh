@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:37.137Z",
+  "updated": "2026-12-01T20:15:37.364Z",
   "phases": [
     {
       "id": "P0",
@@ -12856,7 +12856,7 @@
     },
     {
       "id": "P2-258",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Grey drive blocks 2: U-turn over a median, rail piers in a deck, surface under the lane (jn11959535738, RBR-U1, jf10385, U10)",
       "desc": "From P2-244. (e) U-turn path jn11959535738.0 (2519, -252) crosses a built median: lane link and mesh must agree. (f) Rail pier walls RBR-U1 stand through the s538 deck (2633, -5214). (g) Drawn surface 0.4 to 0.6 m under the lane at junction jf10385 under NH-48 (-4762, 3999) and at the SPM Marg U10 mouth (1608, -4966; 43 seam pairs).",
       "accept": [
