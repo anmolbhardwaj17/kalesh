@@ -2020,3 +2020,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-02 04:44 replan RP-161 from note mmx5bdpsb: applied: Owner allowed normal maps and palette-matched scanned surfaces (STYLE_BIBLE and FIDELITY_BAR lines to be updated by the replan planner with his words)
 - 2026-12-02 04:44 mentor message mmx5bdpsb handled (triage direction): Recorded: normal maps and palette-matched scanned surfaces are allowed (style stays stylised B); the two rule lines get updated with your words and the switch can be turned on where it helps.
 - 2026-12-02 04:45 [P2-709] start (attempt 1): The golden street crowd on the new bodies: mannequins out of PD-01
+- 2026-12-02 04:49 added 4 tasks: P2-772, P2-773, P2-774, P2-775
