@@ -1602,3 +1602,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-01 23:01 [P2-761] added: Surface sets: a lighter shader variant so the busiest frame stays under 2.0 ms (type look)
 - 2026-12-01 23:02 [P2-760] partial: Busiest frame with --surfaces=sets on still 1.85 to 2.17 ms against 2.0 (loaded windows); city_surface_sets_cost puts the per-pixel set work at 0.075 to 0.143 ms, so the rest is the shader variant (follow-up P2-761, lane map)
 - 2026-12-01 23:02 [P2-761] start (attempt 1): Surface sets: a lighter shader variant so the busiest frame stays under 2.0 ms
+- 2026-12-01 23:10 [P2-762] added: Hair finish: tapered long-hair hem, rounded bob, silver grey, strand sheen, male skin gain on the walk (type look)
