@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:57.588Z",
+  "updated": "2026-12-01T20:15:57.813Z",
   "phases": [
     {
       "id": "P0",
@@ -22184,7 +22184,7 @@
     },
     {
       "id": "P2-527",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Car lane: monocoque running gear for small cars (struts, twist beam, no prop shaft on front drive)",
       "desc": "P2-447 follow-up. Every platform car still shows the ladder_suv rig (frame rails, live axle, prop shaft), even on mono_fwd. Before an imported small car is shown, mono_fwd and van_rwd pick a visible rig from chassis data: MacPherson struts in front, a twist beam at the rear, no prop shaft on front drive; van_rwd keeps a short shaft to the rear axle. One code path, rig chosen by the chassis file.",
       "accept": [
