@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:37.591Z",
+  "updated": "2026-12-01T20:15:37.822Z",
   "phases": [
     {
       "id": "P0",
@@ -12952,7 +12952,7 @@
     },
     {
       "id": "P2-261",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "District street sections drive the bake: footpaths, cycle tracks, bus stops and footpath state per zone",
       "desc": "Owner 2026-11-18: footpaths, pedestrian walks, cycle tracks and bus stands differ by zone (some have none, some broken, some places have bus stands). Today footpath width comes only from the road class (ROAD_RULES table: primary and secondary 2.0 m, tertiary 1.8 m, lanes and galis none), and districts.json bible street_section is text only; bus stops have no placement rule. Make street_section data per district and zone (footpath yes or no and width per road class, raised or flush, kerb type, surface and state: new, worn, broken, encroached by stalls or parking; cycle track where it really exists, e.g. Central Vista and parts of Lutyens; bus stop shelters on DTC routes with real spacing from dated photos and the DTC stop list) and have the road mesh and props read it, never changing the signed road lines or lanes (bend rule). The finished look of each footpath stays with its zone pass.",
       "accept": [
