@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:14:58.127Z",
+  "updated": "2026-12-01T20:14:58.360Z",
   "phases": [
     {
       "id": "P0",
@@ -20379,13 +20379,11 @@
       "id": "P2-466",
       "phase": "P2",
       "title": "Wire the shoes, hardware and tea stall room nets into the shop rooms",
-      "desc": "Art review 2026-11-26: tex_room_shoes_net, tex_room_hardware_net and tex_room_tea_stall_net (day and night) are delivered and reviewed ok, but Rooms.net_rooms() does not list those trades, so the game never loads them (fit pending). Add them, and check the fold: those nets are not an exact 3x3 grid (middle-row panels taller than a third), while the cell cut is at 1024 px.",
+      "desc": "Art review 2026-11-26: tex_room_shoes_net, tex_room_hardware_net and tex_room_tea_stall_net (day and night) are delivered and reviewed ok, but Rooms.net_rooms() does not list those trades, so the game never loads them (fit pending). Add them, and check the fold: those nets are not an exact 3x3 grid (middle-row panels taller than a third), while the cell cut is at 1024 px. GOLDEN STREET FINISH FREEZE (RP-159, harness/design/GOLDEN_FINISH_PLAN.md), which wins over the text above where they differ. Golden corridor x 0.660 to 0.740 km, y 4.620 to 4.800 km plus the Chowk mouth. Finish views: the nine eye-height views of zone PD-01 (all but pd01_top) at 15:00 and 22:00 (node harness/bin/shoot.mjs --query \"time=15\" --hud off --zone PD-01 --script harness/verify/scripts/golden_pd01_views.js). Done is what a player sees on those frames; a leftover becomes a punch row (P2-308), not a partial or a new task.",
       "accept": [
-        "The three trades fold in shop fronts by day and night with seams holding (p2350_rooms.js shots read), 0 console errors",
+        "The shoes, hardware and tea stall rooms fold in shop fronts of the finish views at 15:00 and 22:00 with seams holding (p2350_rooms.js shots read)",
         "assets.mjs review --fit ok for the six cards",
-        "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
-        "The board views of the task pass the target frame comparison against the approved reference (lookproof --set P2-466, then --compare P2-466; the sheets are read)",
-        "Random walk shots of the changed zone pass the scripted checks (support, scale, flat colour, shimmer, clones)"
+        "kit_rooms_on green, 0 console errors"
       ],
       "deps": [],
       "agent": "builder",
