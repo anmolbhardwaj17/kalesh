@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:43.929Z",
+  "updated": "2026-12-01T20:15:44.140Z",
   "phases": [
     {
       "id": "P0",
@@ -17787,7 +17787,7 @@
     },
     {
       "id": "P2-381",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "PD-07 zone gate: look-judge in three lights, measured cost, zone final, shown to the owner",
       "desc": "Replan RP-73. Zone PD-07. As the PD-02 zone gate: judge.mjs packet of the pd07_* board views with life on, the look-judge (exam passed) at the GOLDEN_STREET.md section 6 row 1 bar; a blocker back to its owning task for its one fix round; the rest as rows on the district polish batch. Quiet window cost (perfwindow.mjs), a PD-07 row in GOLDEN_STREET.md section 11 (hours, runs, cost), zones.mjs final PD-07, the day, dusk and night views in the Ready feed with a notice; never wait. Pillar: The city opens up.",
       "accept": [
