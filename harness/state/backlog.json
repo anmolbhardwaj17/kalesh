@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T05:53:51.451Z",
+  "updated": "2026-12-01T05:53:56.204Z",
   "phases": [
     {
       "id": "P0",
@@ -27095,7 +27095,8 @@
       "attempts": 0,
       "notes": [
         "Step numbers of plan P2-697 map to ids: step n is P2-(699+n) (step 1 P2-700, step 4 dress tool P2-703, step 13 authoring path P2-712, step 22 lead path P2-721). Sources: assets_inbox/characters_raw/makehuman_2026-11-28/ (main checkout only, gitignored).",
-        "From the P2-735 verifier: the stand-in crowd bodies (man_a, woman_a) at 2.2 m show a notched neckline, light facets at the chest and flat pale striped torsos (life_after_gaze_close_a/_b). The swap to MakeHuman bodies must leave none of these on the street; recheck at 2 m."
+        "From the P2-735 verifier: the stand-in crowd bodies (man_a, woman_a) at 2.2 m show a notched neckline, light facets at the chest and flat pale striped torsos (life_after_gaze_close_a/_b). The swap to MakeHuman bodies must leave none of these on the street; recheck at 2 m.",
+        "From P2-703: rig/crowd is 49 MB with the outfit rows (budget raised to 55 MB in decisions.md 2026-12-01). Retire the 23 plain grey MakeHuman rows (about 12 MB) at the swap."
       ],
       "created": "2026-11-28T14:33:16.802Z",
       "model": "opus",
