@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:44.833Z",
+  "updated": "2026-12-01T20:15:45.065Z",
   "phases": [
     {
       "id": "P0",
@@ -17899,7 +17899,7 @@
     },
     {
       "id": "P2-385",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "ST-01 dressing by recipe and points, with the M01 drop-off route by auto",
       "desc": "Replan RP-73. Zone ST-01. Add an st01 ring and points to harness/data/dressing.json from the st01 blueprint (the arch sign, the lamp mast, barriers, bins, benches, rank boards, stalls and the delta kinds that passed), never in a lane, a bay or a doorway. One input-only route scenario: route_m01_station_dropoff, an auto from the Ajmeri Gate road into the forecourt that stops inside the drop-off bay (GAME.md M01 step 4). Checks: zone_report.mjs --zone ST-01, the dressing test, the route once; no verify --quick (checkpoint). Pillar: Filmi, never cheap (the deadline drive ends here).",
       "accept": [
