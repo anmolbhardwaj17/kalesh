@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:39.852Z",
+  "updated": "2026-12-01T20:15:40.085Z",
   "phases": [
     {
       "id": "P0",
@@ -13774,7 +13774,7 @@
     },
     {
       "id": "P2-287",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Landmark watch in briefs: task.mjs brief adds the owner's picks for the task's district or zone from harness/data/landmark_watch.json; the report must answer each pick",
       "desc": "From owner note mmwo1g7pr (2026-11-20): \"Bro, I said couple of things. Like the motorcycle thing I mentioned. Plus I asked about the landmark locations. I sent to add few of them. Do you remember that? And have you set the logic for all that? That we need all this in these location.\". New class of problem: rule pl_landmark_watch (\"The owner's landmark picks (harness/data/landmark_watch.json, from LANDMARKS_BY_DISTRICT.md 'Owner picks') each carry a district and a real position checked against map data. Every area, landmark o...\"), class landmark_watch. Build the check that enforces it (a test, scenario, critic line or image check) before the instance is fixed, then set the rule row's enforced_by and status enforced.",
       "accept": [
