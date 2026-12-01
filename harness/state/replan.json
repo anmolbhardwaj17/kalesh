@@ -1919,6 +1919,18 @@
         "by": "orchestrator",
         "note": "Mode LEAN CHECK added to project rules and decisions.md (commit 5f1c9905f)"
       }
+    },
+    {
+      "id": "RP-156",
+      "msg": "mmx529vj1",
+      "text": "bro they looks bad, why are we not putting them properly if they were made for makehuman then they shuld fit properly as well right now i see this, clothes looks so weird and dont feel poperly settled on body (screenshot: dress_close_mh_mix_old_thin_m_o1m_front, plain white tee with puffed should...",
+      "at": "2026-12-01T19:00:09.455Z",
+      "status": "done",
+      "done": {
+        "at": "2026-12-01T19:00:09.455Z",
+        "by": "orchestrator",
+        "note": "P2-707 acceptance: garments draw their own pack textures and normal maps tinted by the look row; no puffed shoulders or shrink-wrapped legs; before and after of the owner's view"
+      }
     }
   ]
 }
