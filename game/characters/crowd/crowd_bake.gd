@@ -66,7 +66,7 @@ static func bake(scene: Node, clips: Dictionary, lods: Array, retarget := false,
 	var merged := _merge(src_mesh, skin, sk, bind_bone)
 	if not merged.ok:
 		return merged
-	var anims := _clips_for(sk, clips, retarget, bool(opts.get("hands", false)))
+	var anims := _clips_for(sk, clips, retarget, bool(opts.get("hands", false)), bool(opts.get("shoulders", false)))
 	if anims.has("error"):
 		return {"ok": false, "error": anims.error}
 	# rows of every clip
@@ -250,8 +250,9 @@ static func _to_root(sk: Skeleton3D, scene: Node) -> Transform3D:
 
 
 ## The animation of every clip id, fitted to the skeleton: {id: Animation} or {error}.
-## `hands` (P2-701, a MakeHuman body): the hands are laid as the mannequin's too (Retarget.hand_aims).
-static func _clips_for(sk: Skeleton3D, clips: Dictionary, retarget: bool, hands := false) -> Dictionary:
+## `hands` (P2-701, a MakeHuman body): the hands are laid as the mannequin's too (Retarget.hand_aims). `shoulders`
+## (P2-731, an A-pose body): the Mixamo clips lift its clavicles from the source's T-pose shoulder (Mixamo.shoulder_lift).
+static func _clips_for(sk: Skeleton3D, clips: Dictionary, retarget: bool, hands := false, shoulders := false) -> Dictionary:
 	var out := {}
 	var libs := {}
 	var man: Skeleton3D = null
@@ -273,9 +274,12 @@ static func _clips_for(sk: Skeleton3D, clips: Dictionary, retarget: bool, hands 
 			key = "mx/" + str(info.category)
 			if not libs.has(key):
 				var lib := Mixamo.library(str(info.category))
-				if lib != null and not hand_q.is_empty():
+				if lib != null and (not hand_q.is_empty() or shoulders):
 					var q: Dictionary = Mixamo.aims(sk).q.duplicate()
 					q.merge(hand_q, true)
+					if shoulders:
+						# (P2-731) an A-pose body's clavicles turned from its settled shoulders, not the T-pose's
+						q.merge(Retarget.shoulder_lifts(sk, Mixamo.shoulder_lift(sk)).q, true)
 					lib = Retarget.retarget(lib, sk, q)
 					for n in lib.get_animation_list():
 						Mixamo.scale_positions(lib.get_animation(n), sk.get_bone_rest(sk.find_bone("Hips")).origin.y)

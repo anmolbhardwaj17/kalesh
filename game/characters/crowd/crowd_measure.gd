@@ -141,3 +141,18 @@ static func rest_space(mesh: Mesh, skin: Skin, sk: Skeleton3D, bind_bone: Packed
 		else:
 			sk2.add_bind(skin.get_bind_bone(k), inv)
 	return {"mesh": out, "skin": sk2}
+
+
+## P2-731: a shoulder in the pose `global` (bone globals, skeleton space): `clav` the clavicle's direction (its root to
+## the upper arm's head), `elev` its degrees above level, `upper` the upper arm's direction, `rise` the upper arm's
+## head above the clavicle's root, `neck` below the neck's root and `hips` above the hips (m). {} without the bones.
+static func shoulder(sk: Skeleton3D, global: Array, side: String) -> Dictionary:
+	var ids := [sk.find_bone(side + "Shoulder"), sk.find_bone(side + "UpperArm"), sk.find_bone(side + "LowerArm"), sk.find_bone("Neck"), sk.find_bone("Hips")]
+	if ids.has(-1):
+		return {}
+	var c := (global[ids[0]] as Transform3D).origin
+	var u := (global[ids[1]] as Transform3D).origin
+	var clav := (u - c).normalized()
+	return {"clav": clav, "elev": rad_to_deg(asin(clampf(clav.y, -1.0, 1.0))), "upper": ((global[ids[2]] as Transform3D).origin - u).normalized(),
+		"rise": u.y - c.y, "neck": (global[ids[3]] as Transform3D).origin.y - u.y, "hips": u.y - (global[ids[4]] as Transform3D).origin.y}
+
