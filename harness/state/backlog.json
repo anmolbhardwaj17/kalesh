@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:45.065Z",
+  "updated": "2026-12-01T20:15:45.295Z",
   "phases": [
     {
       "id": "P0",
@@ -17928,7 +17928,7 @@
     },
     {
       "id": "P2-386",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "ST-01 life by data: auto and taxi ranks, porters in red, travellers with luggage and the station sound bed",
       "desc": "Replan RP-73. Zone ST-01. A st01 row in game/data/traffic/zones.json and life points from the st01 blueprint per100m.life, on the P2-161 and P2-162 systems (no new system; a number that needs code is a polish row): autos, e-rickshaws and cabs in rank rows 4 to 6 wide with drivers by them, vehicles dropping off and leaving, porters in red with loads, travellers with luggage, the crowd at the entrance (the transit schedule: busy at every hour, quieter after midnight). Sound: a station bed (announcements, horns, the crowd) as a new card sfx_amb_station_forecourt with a placeholder, or the closest existing bed. Checks: zone_life.js and zone_people.js zone=ST-01, test:godot once; no verify --quick (checkpoint). May be batched with the ST-01 dressing task. Pillar: Three lives, one city, and The city opens up.",
       "accept": [
