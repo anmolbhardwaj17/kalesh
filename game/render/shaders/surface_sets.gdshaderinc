@@ -7,6 +7,11 @@ uniform sampler2DArray set_albedo : source_color, filter_linear_mipmap_anisotrop
 uniform sampler2DArray set_normal : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2DArray set_orm : hint_default_white, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform float sets_on = 0.0;
+// (P2-760) per set: its mean albedo (linear, the 1 px mip: surface_sets.gd reads it at load, so no pixel fetches it), its
+// normal map's mean slope (the scan's tilt over the tile) and its tone gain (1, or the gain to its palette tone)
+uniform vec3 set_mean[6];
+uniform vec2 set_tilt[6];
+uniform vec3 set_gain[6];
 // metres a tile of the first draw and of the second (mirrored along the wall, so rain runs stay vertical): two draws
 // blended by a slow noise, each set off per building, so no 2 m repeat lines up at 15 or 60 m
 const float SS_TILE_A = 2.0;
@@ -18,6 +23,17 @@ const float SS_GAIN[6] = float[](3.0, 1.3, 2.6, 1.3, 1.5, 1.2);
 
 // a set's albedo, tangent normal and packed map at the planar metres `q` (v down the wall) with its screen gradients;
 // `pick` 0..1 blends the second draw in, `seed` sets the draws off; the normal and packed map only with `full`
+// (P2-760) the mip a read takes from its tile gradients with at most a 2:1 footprint (no anisotropic taps): every set
+// read is a textureLod at this mip, a full rate fetch (anisotropic textureGrad reads were the dearest part of the sets at
+// street eye, where the walls run away at a grazing angle)
+float ss_lod(vec2 dx, vec2 dy) {
+	float a = dot(dx, dx);
+	float b = dot(dy, dy);
+	float mj = max(a, b);
+	float mn = min(a, b);
+	return 0.5 * log2(max(max(mj * 0.25, mn) * 1048576.0, 1e-8));
+}
+
 void ss_read(int l, vec2 q, vec2 qdx, vec2 qdy, float pick, float seed, bool full, inout vec3 alb, inout vec3 nts, inout vec3 orm) {
 	float L = float(l);
 	vec2 a = q / SS_TILE_A + vec2(seed * 5.0, seed * 2.3);
@@ -32,37 +48,42 @@ void ss_read(int l, vec2 q, vec2 qdx, vec2 qdy, float pick, float seed, bool ful
 	vec2 nb = vec2(0.0);
 	vec3 oa = vec3(1.0);
 	vec3 ob = vec3(1.0);
+	float la = ss_lod(adx, ady);
+	float lb = ss_lod(bdx, bdy);
 	if (pick < 0.999) {
-		ca = textureGrad(set_albedo, vec3(a, L), adx, ady).rgb;
-		if (full) {
-			na = textureGrad(set_normal, vec3(a, L), adx, ady).rg * 2.0 - 1.0;
-			oa = textureGrad(set_orm, vec3(a, L), adx, ady).rgb;
+		ca = textureLod(set_albedo, vec3(a, L), la).rgb;
+		if (full && pick < 0.5) {
+			na = textureLod(set_normal, vec3(a, L), la).rg * 2.0 - 1.0;
+			oa = textureLod(set_orm, vec3(a, L), la).rgb;
 		}
 	}
 	if (pick > 0.001) {
-		cb = textureGrad(set_albedo, vec3(b, L), bdx, bdy).rgb;
-		if (full) {
-			nb = textureGrad(set_normal, vec3(b, L), bdx, bdy).rg * 2.0 - 1.0;
+		cb = textureLod(set_albedo, vec3(b, L), lb).rgb;
+		if (full && pick >= 0.5) {
+			nb = textureLod(set_normal, vec3(b, L), lb).rg * 2.0 - 1.0;
 			// (mirrored along: its x slope turns)
 			nb.x = -nb.x;
-			ob = textureGrad(set_orm, vec3(b, L), bdx, bdy).rgb;
+			ob = textureLod(set_orm, vec3(b, L), lb).rgb;
 		}
 	}
 	alb = mix(ca, cb, pick);
 	if (full) {
 		// (less the map's mean slope, a scan's tilt over its whole tile, then the set's gain; capped short of grazing)
-		vec2 nm = textureLod(set_normal, vec3(0.5, 0.5, L), 10.0).rg * 2.0 - 1.0;
-		vec2 n2 = (mix(na, nb, pick) - mix(nm, vec2(-nm.x, nm.y), pick)) * SS_GAIN[clamp(l, 0, 5)];
+		vec2 nm = set_tilt[clamp(l, 0, 5)];
+		// (P2-760) the relief and occlusion of the draw that holds the pixel (the albedo blends both): half the relief
+		// reads where the draws blend, and the switch lies in the noise's soft middle, where both draws look alike
+		bool hb = pick >= 0.5;
+		vec2 n2 = ((hb ? nb : na) - (hb ? vec2(-nm.x, nm.y) : nm)) * SS_GAIN[clamp(l, 0, 5)];
 		float nl = length(n2);
 		n2 *= nl > 0.85 ? 0.85 / nl : 1.0;
 		nts = vec3(n2, sqrt(max(1.0 - dot(n2, n2), 0.0)));
-		orm = mix(oa, ob, pick);
+		orm = hb ? ob : oa;
 	}
 }
 
-// the mean albedo of a set (its last mip)
+// the mean albedo of a set (its last mip, surface_sets.gd set_mean)
 vec3 ss_mean(int l) {
-	return max(textureLod(set_albedo, vec3(0.5, 0.5, float(l)), 10.0).rgb, vec3(0.02));
+	return max(set_mean[clamp(l, 0, 5)], vec3(0.02));
 }
 
 // the world normal `n` tilted by a tangent normal `nts` read at planar metres whose screen gradients are qdx, qdy, with
