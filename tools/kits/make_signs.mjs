@@ -24,6 +24,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
 import { fitLine } from './signtext.mjs';
+import { placeOwnerBoards } from './owner_boards.mjs';
 
 export const SIGN_ATLAS = 2048;
 /** The sign atlas layout: cells of a group sit left to right, then down. Mirrored in kit_b (surface_b.gdshaderinc SIGN_*). */
@@ -1209,7 +1210,7 @@ function wearCell(buf, W, g, cx0, cy0, spec, seed) {
 
 // ------------------------------------------------------------------ the atlas of one kit
 /** Draws the sign atlas of one kit; returns the cells for boards.json. */
-export async function signAtlas(id, kit, names, outFile) {
+export async function signAtlas(id, kit, names, outFile, root = path.resolve(path.dirname(outFile), '../../../..')) {
   const st = STYLE[id] || STYLE.market;
   const boards = kit.boards;
   let svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${SIGN_ATLAS}" height="${SIGN_ATLAS}"><rect width="${SIGN_ATLAS}" height="${SIGN_ATLAS}" fill="#4a4743"/>`;
@@ -1245,8 +1246,12 @@ export async function signAtlas(id, kit, names, outFile) {
     rgba[q + 3] = 255;
   }
   for (const s of specs) wearCell(rgba, W, s.g, s.cx, s.cy, s.spec, s.seed & 0xffff);
-  await sharp(rgba, { raw: { width: W, height: info.height, channels: 4 } }).removeAlpha().png({ palette: true, colours: 256, dither: 0.6, effort: 8 }).toFile(outFile);
-  return { wear: st.wear, trades: KIT_TRADES[id] || {}, cells };
+  // (P2-071) the owner's photo boards over their cells (tools/kits/owner_boards.mjs); an atlas that holds photos is kept in
+  // full colour (a 256 colour palette bands a photo), the others stay palette PNGs
+  const owner = await placeOwnerBoards(root, id, rgba, W, GROUPS, cells);
+  const png = owner.length ? { compressionLevel: 9, adaptiveFiltering: true } : { palette: true, colours: 256, dither: 0.6, effort: 8 };
+  await sharp(rgba, { raw: { width: W, height: info.height, channels: 4 } }).removeAlpha().png(png).toFile(outFile);
+  return { wear: st.wear, trades: KIT_TRADES[id] || {}, cells, ...(owner.length ? { owner } : {}) };
 }
 
 /** Every kit's sign atlas (tools/kits/make_textures.mjs calls this). */
@@ -1254,7 +1259,7 @@ export async function allSigns(root, kits, outDir) {
   const res = {};
   for (const [id, kit] of Object.entries(kits)) {
     const names = JSON.parse(fs.readFileSync(path.join(root, 'game/data/names', `${kit.area}.json`), 'utf8'));
-    res[id] = { area: kit.area, ...(await signAtlas(id, kit, names, path.join(outDir, `${id}_signs.png`))) };
+    res[id] = { area: kit.area, ...(await signAtlas(id, kit, names, path.join(outDir, `${id}_signs.png`), root)) };
   }
   return res;
 }

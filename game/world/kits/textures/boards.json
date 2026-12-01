@@ -555,17 +555,14 @@
     {
      "group": "glow",
      "cell": 3,
-     "extra": [
-      "CHEMISTS & DRUGGISTS",
-      "Ph. 2308 752",
-      "Outer Circle, C.P."
+     "owner": [
+      "decal_sign_glowbox_01"
      ],
-     "scripts": "e",
      "kind": "chemist",
      "text": {
-      "latn": "Health Point Pharmacy",
-      "deva": "हेल्थ पॉइंट फ़ार्मेसी"
+      "latn": "Colonnade Chemists"
      },
+     "extra": [],
      "trade": "chemist"
     },
     {
@@ -1050,6 +1047,9 @@
       "M. 99142 9374"
      ]
     }
+   ],
+   "owner": [
+    "decal_sign_glowbox_01"
    ]
   },
   "bazaar": {
@@ -1070,16 +1070,15 @@
     {
      "group": "fascia",
      "cell": 0,
-     "extra": [
-      "साड़ी • सूट • दुपट्टा",
-      "M. 99893 1362"
+     "owner": [
+      "decal_sign_tin_02"
      ],
-     "scripts": "h",
      "kind": "cloth",
      "text": {
-      "latn": "Lal Chand Textiles",
-      "deva": "लाल चंद टेक्सटाइल्स"
+      "hi": "श्री गंगा साड़ी भंडार",
+      "latn": "Shree Ganga Saree Bhandar"
      },
+     "extra": [],
      "trade": "cloth"
     },
     {
@@ -1169,16 +1168,15 @@
     {
      "group": "fascia",
      "cell": 7,
-     "extra": [
-      "मिठाई • नमकीन • घेवर"
+     "owner": [
+      "decal_sign_tin_01"
      ],
-     "scripts": "h",
      "kind": "sweets",
      "text": {
-      "latn": "Purani Mashhoor Imarti Wala",
-      "deva": "पुरानी मशहूर इमरती वाला"
+      "hi": "चाँदनी मिठाई घर",
+      "latn": "Chandni Mithai Ghar"
      },
-     "tagline": "Sau saal se garam",
+     "extra": [],
      "trade": "sweet"
     },
     {
@@ -1259,32 +1257,30 @@
     {
      "group": "fascia",
      "cell": 13,
-     "extra": [
-      "किताबें • कॉपियाँ",
-      "M. 97458 3563"
+     "owner": [
+      "decal_sign_tin_04"
      ],
-     "scripts": "h",
      "kind": "books",
      "text": {
-      "latn": "Bharat Bazaar Books",
-      "deva": "भारत बाज़ार बुक्स"
+      "ur": "اردو کتاب گھر",
+      "latn": "Urdu Kitab Ghar"
      },
-     "tagline": "Nayi purani sab kitaabein",
+     "extra": [],
      "trade": "bookshop"
     },
     {
      "group": "fascia",
      "cell": 14,
-     "extra": [
-      "स्था. 1953"
+     "owner": [
+      "decal_sign_tin_03"
      ],
-     "scripts": "he",
      "kind": "eatery",
      "text": {
-      "latn": "Makhani Mahal Lassi Wala",
-      "deva": "मखनी महल लस्सी वाला"
+      "ur": "نہاری والے چاچا",
+      "hi": "नहारी वाले चाचा",
+      "latn": "Nihari Wale Chacha"
      },
-     "tagline": "Malai maar ke"
+     "extra": []
     },
     {
      "group": "fascia",
@@ -1531,18 +1527,15 @@
     {
      "group": "glow",
      "cell": 1,
-     "extra": [
-      "GOLD • SILVER • DIAMOND",
-      "M. 98432 9064",
-      "Main Road Chandni Chowk"
+     "owner": [
+      "decal_sign_glowbox_03"
      ],
-     "scripts": "e",
      "kind": "jeweller",
      "text": {
-      "latn": "Chandi Mahal Jewels",
-      "deva": "चांदी महल ज्वेल्स"
+      "hi": "हीरा मोती ज्वैलर्स",
+      "latn": "Hira Moti Jewellers"
      },
-     "tagline": "Shuddhta ki guarantee",
+     "extra": [],
      "trade": "jeweller"
     },
     {
@@ -1641,13 +1634,15 @@
     {
      "group": "wall",
      "cell": 0,
-     "extra": [],
-     "scripts": "he",
-     "kind": "transport",
+     "owner": [
+      "decal_shutter_text_02"
+     ],
+     "kind": "notice",
      "text": {
-      "latn": "Ghar Tak Tempo Service",
-      "deva": "घर तक टेम्पो सर्विस"
-     }
+      "hi": "माल उतारना यहाँ मना है",
+      "latn": "Maal Utarna Yahan Mana Hai"
+     },
+     "extra": []
     },
     {
      "group": "wall",
@@ -1679,15 +1674,15 @@
     {
      "group": "wall",
      "cell": 3,
-     "extra": [
-      "ऊपर"
+     "owner": [
+      "decal_shutter_text_03"
      ],
-     "scripts": "eh",
-     "kind": "printing",
+     "kind": "tailor",
      "text": {
-      "latn": "Shabnam Card Printers",
-      "deva": "शबनम कार्ड प्रिंटर्स"
-     }
+      "ur": "خان ٹیلرز",
+      "latn": "Khan Tailors"
+     },
+     "extra": []
     },
     {
      "group": "vertical",
@@ -1830,15 +1825,15 @@
     {
      "group": "enamel",
      "cell": 0,
-     "extra": [
-      "सोना चाँदी हीरा"
+     "owner": [
+      "decal_sign_enamel_01"
      ],
      "kind": "jeweller",
      "text": {
-      "latn": "Chandi Wale Bhaiya",
-      "deva": "चांदी वाले भैया"
+      "hi": "पुराना सोना चाँदी ख़रीदा जाता है",
+      "latn": "Purana Sona Chandi Kharida Jata Hai"
      },
-     "tagline": "Pazeb, thali, tamasha",
+     "extra": [],
      "trade": "jeweller"
     },
     {
@@ -1858,15 +1853,15 @@
     {
      "group": "enamel",
      "cell": 2,
-     "extra": [
-      "छोले भटूरे पराठे थाली"
+     "owner": [
+      "decal_sign_enamel_02"
      ],
-     "kind": "eatery",
+     "kind": "hakim",
      "text": {
-      "latn": "Rangraj Dahi Vada Corner",
-      "deva": "रंगराज दही वड़ा कॉर्नर"
+      "ur": "یونانی دواخانہ",
+      "latn": "Unani Dawakhana"
      },
-     "tagline": "Thanda, meetha, pakka"
+     "extra": []
     },
     {
      "group": "enamel",
@@ -1910,15 +1905,15 @@
     {
      "group": "small",
      "cell": 2,
-     "extra": [
-      "मरम्मत",
-      "Ph. 2384 914"
+     "owner": [
+      "decal_sign_tin_05"
      ],
      "kind": "repair",
      "text": {
-      "latn": "Mobile Repair Centre",
-      "deva": "मोबाइल रिपेयर सेंटर"
-     }
+      "hi": "चाबी बनाने वाले",
+      "latn": "Chabi Banane Wale"
+     },
+     "extra": []
     },
     {
      "group": "small",
@@ -1991,24 +1986,31 @@
     {
      "group": "notice",
      "cell": 0,
-     "extra": [
-      "ट्यूशन",
-      "Tuition Classes",
-      "खोया पाया",
-      "Lost & Found"
-     ]
+     "owner": [
+      "decal_poster_01",
+      "decal_poster_03"
+     ],
+     "kind": "notice",
+     "text": {
+      "hi": "किराये के लिए कमरा खाली है",
+      "latn": "Kiraye Ke Liye Kamra Khali Hai"
+     },
+     "extra": []
     },
     {
      "group": "notice",
      "cell": 1,
-     "extra": [
-      "बिजली मिस्त्री",
-      "Electrician",
-      "पीजी",
-      "PG for Boys",
-      "कमरा खाली है",
-      "Room Available"
-     ]
+     "owner": [
+      "decal_poster_02",
+      "decal_poster_04"
+     ],
+     "kind": "notice",
+     "text": {
+      "ur": "اردو ٹیوشن سینٹر",
+      "hi": "टेलरिंग कोर्स सेंटर",
+      "latn": "Urdu Tuition Centre"
+     },
+     "extra": []
     },
     {
      "group": "notice",
@@ -2072,6 +2074,22 @@
       "M. 99251 7905"
      ]
     }
+   ],
+   "owner": [
+    "decal_sign_tin_01",
+    "decal_sign_tin_02",
+    "decal_sign_tin_04",
+    "decal_sign_tin_03",
+    "decal_sign_glowbox_03",
+    "decal_sign_tin_05",
+    "decal_shutter_text_02",
+    "decal_shutter_text_03",
+    "decal_sign_enamel_01",
+    "decal_sign_enamel_02",
+    "decal_poster_01",
+    "decal_poster_03",
+    "decal_poster_02",
+    "decal_poster_04"
    ]
   },
   "gali": {
@@ -2136,30 +2154,29 @@
     {
      "group": "fascia",
      "cell": 3,
-     "extra": [
-      "किताबें • कॉपियाँ"
+     "owner": [
+      "decal_sign_tin_06"
      ],
-     "scripts": "h",
      "kind": "books",
      "text": {
-      "latn": "Nai Sadak Kitab Ghar",
-      "deva": "नई सड़क किताब घर"
+      "hi": "नाटक किताब घर",
+      "latn": "Natak Kitab Ghar"
      },
-     "tagline": "Course ki kitaabein",
+     "extra": [],
      "trade": "bookshop"
     },
     {
      "group": "fascia",
      "cell": 4,
-     "extra": [
-      "किताबें • कॉपियाँ"
+     "owner": [
+      "decal_sign_tin_04"
      ],
-     "scripts": "uh",
      "kind": "books",
      "text": {
-      "latn": "Qasim Jan Shayari Corner",
-      "arab": "قاسم جان شاعری کارنر"
+      "ur": "اردو کتاب گھر",
+      "latn": "Urdu Kitab Ghar"
      },
+     "extra": [],
      "trade": "bookshop"
     },
     {
@@ -2248,16 +2265,15 @@
     {
      "group": "fascia",
      "cell": 11,
-     "extra": [
-      "मिठाई • नमकीन • घेवर"
+     "owner": [
+      "decal_sign_tin_01"
      ],
-     "scripts": "h",
      "kind": "sweets",
      "text": {
-      "latn": "Kulfi Kothi Falooda Wali",
-      "deva": "कुल्फ़ी कोठी फ़ालूदा वाली"
+      "hi": "चाँदनी मिठाई घर",
+      "latn": "Chandni Mithai Ghar"
      },
-     "tagline": "Rabri ke saath",
+     "extra": [],
      "trade": "sweet"
     },
     {
@@ -2291,16 +2307,16 @@
     {
      "group": "fascia",
      "cell": 14,
-     "extra": [
-      "Estd. 1910"
+     "owner": [
+      "decal_sign_tin_03"
      ],
-     "scripts": "he",
      "kind": "eatery",
      "text": {
-      "latn": "Kanji Vada Karnama",
-      "deva": "कांजी वड़ा करनामा"
+      "ur": "نہاری والے چاچا",
+      "hi": "नहारी वाले चाचा",
+      "latn": "Nihari Wale Chacha"
      },
-     "tagline": "Teekha, khatta, chatpata"
+     "extra": []
     },
     {
      "group": "fascia",
@@ -2656,16 +2672,15 @@
     {
      "group": "wall",
      "cell": 1,
-     "extra": [
-      "गली में",
-      "M. 98421 7514"
+     "owner": [
+      "decal_shutter_text_03"
      ],
-     "scripts": "uh",
-     "kind": "coaching",
+     "kind": "tailor",
      "text": {
-      "latn": "Urdu Tuition Centre",
-      "arab": "اردو ٹیوشن سینٹر"
-     }
+      "ur": "خان ٹیلرز",
+      "latn": "Khan Tailors"
+     },
+     "extra": []
     },
     {
      "group": "wall",
@@ -2681,16 +2696,15 @@
     {
      "group": "wall",
      "cell": 3,
-     "extra": [
-      "गली में",
-      "M. 99700 6536"
+     "owner": [
+      "decal_shutter_text_02"
      ],
-     "scripts": "h",
-     "kind": "repair",
+     "kind": "notice",
      "text": {
-      "latn": "Chabi Banane Wale",
-      "deva": "चाबी बनाने वाले"
-     }
+      "hi": "माल उतारना यहाँ मना है",
+      "latn": "Maal Utarna Yahan Mana Hai"
+     },
+     "extra": []
     },
     {
      "group": "vertical",
@@ -2859,15 +2873,15 @@
     {
      "group": "enamel",
      "cell": 2,
-     "extra": [
-      "छोले भटूरे पराठे थाली"
+     "owner": [
+      "decal_sign_enamel_02"
      ],
-     "kind": "eatery",
+     "kind": "hakim",
      "text": {
-      "latn": "Parantha Palace Gali No. 3",
-      "deva": "परांठा पैलेस गली नं. 3"
+      "ur": "یونانی دواخانہ",
+      "latn": "Unani Dawakhana"
      },
-     "tagline": "Bharwa, bharpoor"
+     "extra": []
     },
     {
      "group": "enamel",
@@ -2885,15 +2899,15 @@
     {
      "group": "small",
      "cell": 0,
-     "extra": [
-      "मरम्मत",
-      "Ph. 2335 968"
+     "owner": [
+      "decal_sign_tin_05"
      ],
      "kind": "repair",
      "text": {
-      "latn": "Jooti Mochi Corner",
-      "deva": "जूती मोची कॉर्नर"
-     }
+      "hi": "चाबी बनाने वाले",
+      "latn": "Chabi Banane Wale"
+     },
+     "extra": []
     },
     {
      "group": "small",
@@ -2993,22 +3007,31 @@
     {
      "group": "notice",
      "cell": 0,
-     "extra": [
-      "ट्यूशन",
-      "Tuition Classes",
-      "खोया पाया",
-      "Lost & Found",
-      "कमरा खाली है",
-      "Room Available"
-     ]
+     "owner": [
+      "decal_poster_02",
+      "decal_poster_01"
+     ],
+     "kind": "notice",
+     "text": {
+      "ur": "اردو ٹیوشن سینٹر",
+      "hi": "टेलरिंग कोर्स सेंटर",
+      "latn": "Urdu Tuition Centre"
+     },
+     "extra": []
     },
     {
      "group": "notice",
      "cell": 1,
-     "extra": [
-      "प्लंबर",
-      "Plumber"
-     ]
+     "owner": [
+      "decal_poster_03",
+      "decal_poster_04"
+     ],
+     "kind": "notice",
+     "text": {
+      "hi": "सेठी सेवा ट्रस्ट मुफ्त नेत्र शिविर",
+      "latn": "Sethi Seva Trust Muft Netra Shivir"
+     },
+     "extra": []
     },
     {
      "group": "notice",
@@ -3067,6 +3090,20 @@
       "M. 99805 3899"
      ]
     }
+   ],
+   "owner": [
+    "decal_sign_tin_06",
+    "decal_sign_tin_04",
+    "decal_sign_tin_01",
+    "decal_sign_tin_03",
+    "decal_sign_tin_05",
+    "decal_shutter_text_03",
+    "decal_shutter_text_02",
+    "decal_sign_enamel_02",
+    "decal_poster_02",
+    "decal_poster_01",
+    "decal_poster_03",
+    "decal_poster_04"
    ]
   },
   "hotel": {
@@ -3547,17 +3584,14 @@
     {
      "group": "glow",
      "cell": 2,
-     "extra": [
-      "Ph. 2339 064",
-      "Main Bazar, Paharganj"
+     "owner": [
+      "decal_sign_glowbox_02"
      ],
-     "scripts": "he",
      "kind": "hotel",
      "text": {
-      "latn": "Hotel Rail Rani",
-      "deva": "होटल रेल रानी"
+      "latn": "Himalaya Tours and Travels"
      },
-     "tagline": "Gaadi ke saath-saath",
+     "extra": [],
      "trade": "hotel_reception"
     },
     {
@@ -3693,20 +3727,14 @@
     {
      "group": "vertical",
      "cell": 0,
-     "extra": [
-      "SUNRISE",
-      "HOTEL",
-      "ATTACHED BATH",
-      "24 HRS HOT WATER",
-      "CCTV",
-      "M. 99119 0307"
+     "owner": [
+      "decal_sign_hotel_led_01"
      ],
-     "scripts": "he",
      "kind": "hotel",
      "text": {
-      "latn": "Hotel Sunrise Paharganj",
-      "deva": "होटल सनराइज़ पहाड़गंज"
+      "latn": "Hotel Krishna Palace"
      },
+     "extra": [],
      "trade": "hotel_reception"
     },
     {
@@ -3730,19 +3758,15 @@
     {
      "group": "vertical",
      "cell": 2,
-     "extra": [
-      "ROOFTOP",
-      "GUEST HOUSE",
-      "FAMILY ROOMS",
-      "ROOFTOP",
-      "TRAVEL DESK",
-      "M. 97826 2684"
+     "owner": [
+      "decal_sign_hotel_led_03"
      ],
-     "scripts": "e",
      "kind": "lodge",
      "text": {
-      "latn": "Rooftop Dormitory"
+      "hi": "भोला लॉज",
+      "latn": "Bhola Lodge"
      },
+     "extra": [],
      "trade": "hotel_reception"
     },
     {
@@ -3767,20 +3791,14 @@
     {
      "group": "vertical",
      "cell": 4,
-     "extra": [
-      "RAJ",
-      "HOTEL",
-      "FAMILY ROOMS",
-      "CCTV",
-      "AC ROOMS",
-      "M. 97990 3216"
+     "owner": [
+      "decal_sign_hotel_led_02"
      ],
-     "scripts": "e",
      "kind": "hotel",
      "text": {
-      "latn": "Hotel Raj Mahal Inn",
-      "deva": "होटल राज महल इन"
+      "latn": "Hotel Moonlight"
      },
+     "extra": [],
      "trade": "hotel_reception"
     },
     {
@@ -3804,20 +3822,14 @@
     {
      "group": "vertical",
      "cell": 6,
-     "extra": [
-      "SATKAR",
-      "HOTEL",
-      "TRAVEL DESK",
-      "24 HRS HOT WATER",
-      "WIFI",
-      "M. 97154 5163"
+     "owner": [
+      "decal_sign_hotel_led_04"
      ],
-     "scripts": "eh",
      "kind": "hotel",
      "text": {
-      "latn": "Hotel Satkar",
-      "deva": "होटल सत्कार"
+      "latn": "Hotel Sunrise"
      },
+     "extra": [],
      "trade": "hotel_reception"
     },
     {
@@ -4001,10 +4013,15 @@
     {
      "group": "notice",
      "cell": 0,
-     "extra": [
-      "बिजली मिस्त्री",
-      "Electrician"
-     ]
+     "owner": [
+      "decal_poster_04",
+      "decal_poster_02"
+     ],
+     "kind": "notice",
+     "text": {
+      "latn": "Jhatpat Rider Wanted"
+     },
+     "extra": []
     },
     {
      "group": "notice",
@@ -4070,6 +4087,15 @@
       "M. 99051 8379"
      ]
     }
+   ],
+   "owner": [
+    "decal_sign_hotel_led_01",
+    "decal_sign_hotel_led_03",
+    "decal_sign_hotel_led_02",
+    "decal_sign_hotel_led_04",
+    "decal_sign_glowbox_02",
+    "decal_poster_04",
+    "decal_poster_02"
    ]
   },
   "office": {
@@ -6017,16 +6043,15 @@
     {
      "group": "fascia",
      "cell": 0,
-     "extra": [
-      "Readymade Garments • Kurtas • Jeans"
+     "owner": [
+      "decal_sign_tin_02"
      ],
-     "scripts": "e",
-     "kind": "clothing",
+     "kind": "cloth",
      "text": {
-      "latn": "Kalamkari Kothi",
-      "deva": "कलमकारी कोठी"
+      "hi": "श्री गंगा साड़ी भंडार",
+      "latn": "Shree Ganga Saree Bhandar"
      },
-     "tagline": "Rang rang ki kahani",
+     "extra": [],
      "trade": "cloth"
     },
     {
@@ -6146,28 +6171,29 @@
     {
      "group": "fascia",
      "cell": 9,
-     "extra": [],
-     "scripts": "e",
+     "owner": [
+      "decal_sign_tin_06"
+     ],
      "kind": "books",
      "text": {
-      "latn": "Kitaab Kothi Janpath",
-      "deva": "किताब कोठी जनपथ"
+      "hi": "नाटक किताब घर",
+      "latn": "Natak Kitab Ghar"
      },
-     "tagline": "Purani kitaab, nayi kahani",
+     "extra": [],
      "trade": "bookshop"
     },
     {
      "group": "fascia",
      "cell": 10,
-     "extra": [
-      "Books • Stationery",
-      "Ph. 2312 459"
+     "owner": [
+      "decal_sign_tin_04"
      ],
-     "scripts": "e",
      "kind": "books",
      "text": {
-      "latn": "Travel Guide Store"
+      "ur": "اردو کتاب گھر",
+      "latn": "Urdu Kitab Ghar"
      },
+     "extra": [],
      "trade": "bookshop"
     },
     {
@@ -6214,16 +6240,15 @@
     {
      "group": "fascia",
      "cell": 14,
-     "extra": [
-      "Estd. 1998"
+     "owner": [
+      "decal_sign_tin_01"
      ],
-     "scripts": "e",
-     "kind": "handicraft",
+     "kind": "sweets",
      "text": {
-      "latn": "Tibetan Market Ke Tabeez",
-      "deva": "तिब्बती मार्केट के तावीज़"
+      "hi": "चाँदनी मिठाई घर",
+      "latn": "Chandni Mithai Ghar"
      },
-     "tagline": "Silver, stones, bargaining"
+     "extra": []
     },
     {
      "group": "fascia",
@@ -6252,15 +6277,16 @@
     {
      "group": "fascia",
      "cell": 17,
-     "extra": [
-      "Veg Thali • Parathas • Lassi",
-      "Estd. 1973"
+     "owner": [
+      "decal_sign_tin_03"
      ],
-     "scripts": "e",
      "kind": "eatery",
      "text": {
-      "latn": "Sandwich Stall"
-     }
+      "ur": "نہاری والے چاچا",
+      "hi": "नहारी वाले चाचा",
+      "latn": "Nihari Wale Chacha"
+     },
+     "extra": []
     },
     {
      "group": "fascia",
@@ -6474,16 +6500,15 @@
     {
      "group": "glow",
      "cell": 2,
-     "extra": [
-      "GOLD • SILVER • DIAMOND",
-      "M. 97470 7530",
-      "Tibetan Market, Janpath"
+     "owner": [
+      "decal_sign_glowbox_03"
      ],
-     "scripts": "e",
      "kind": "jeweller",
      "text": {
-      "latn": "Beads and Stones Counter"
+      "hi": "हीरा मोती ज्वैलर्स",
+      "latn": "Hira Moti Jewellers"
      },
+     "extra": [],
      "trade": "jeweller"
     },
     {
@@ -6567,14 +6592,15 @@
     {
      "group": "wall",
      "cell": 0,
-     "extra": [
-      "M. 98986 0980"
+     "owner": [
+      "decal_shutter_text_02"
      ],
-     "scripts": "e",
-     "kind": "transport",
+     "kind": "notice",
      "text": {
-      "latn": "Cycle Rickshaw Tours"
-     }
+      "hi": "माल उतारना यहाँ मना है",
+      "latn": "Maal Utarna Yahan Mana Hai"
+     },
+     "extra": []
     },
     {
      "group": "wall",
@@ -6754,26 +6780,28 @@
     {
      "group": "enamel",
      "cell": 0,
-     "extra": [
-      "छोले भटूरे पराठे थाली"
+     "owner": [
+      "decal_sign_enamel_02"
      ],
-     "kind": "eatery",
+     "kind": "hakim",
      "text": {
-      "latn": "Chhole Kulche Chauraha",
-      "deva": "छोले कुलचे चौराहा"
+      "ur": "یونانی دواخانہ",
+      "latn": "Unani Dawakhana"
      },
-     "tagline": "Imli, pyaaz, kulcha"
+     "extra": []
     },
     {
      "group": "enamel",
      "cell": 1,
-     "extra": [
-      "सोना चाँदी हीरा"
+     "owner": [
+      "decal_sign_enamel_01"
      ],
      "kind": "jeweller",
      "text": {
-      "latn": "Oxidised Silver Studio"
+      "hi": "पुराना सोना चाँदी ख़रीदा जाता है",
+      "latn": "Purana Sona Chandi Kharida Jata Hai"
      },
+     "extra": [],
      "trade": "jeweller"
     },
     {
@@ -6832,14 +6860,15 @@
     {
      "group": "small",
      "cell": 2,
-     "extra": [
-      "Clinic",
-      "Ph. 2310 944"
+     "owner": [
+      "decal_sign_tin_05"
      ],
-     "kind": "clinic",
+     "kind": "repair",
      "text": {
-      "latn": "Foot Massage Parlour"
-     }
+      "hi": "चाबी बनाने वाले",
+      "latn": "Chabi Banane Wale"
+     },
+     "extra": []
     },
     {
      "group": "small",
@@ -6909,24 +6938,30 @@
     {
      "group": "notice",
      "cell": 0,
-     "extra": [
-      "कमरा खाली है",
-      "Room Available",
-      "योग कक्षा",
-      "Yoga Classes",
-      "कूलर रिपेयर",
-      "Cooler Repair"
-     ]
+     "owner": [
+      "decal_poster_01",
+      "decal_poster_04"
+     ],
+     "kind": "notice",
+     "text": {
+      "hi": "किराये के लिए कमरा खाली है",
+      "latn": "Kiraye Ke Liye Kamra Khali Hai"
+     },
+     "extra": []
     },
     {
      "group": "notice",
      "cell": 1,
-     "extra": [
-      "प्लंबर",
-      "Plumber",
-      "पीजी",
-      "PG for Boys"
-     ]
+     "owner": [
+      "decal_poster_03",
+      "decal_poster_02"
+     ],
+     "kind": "notice",
+     "text": {
+      "hi": "सेठी सेवा ट्रस्ट मुफ्त नेत्र शिविर",
+      "latn": "Sethi Seva Trust Muft Netra Shivir"
+     },
+     "extra": []
     },
     {
      "group": "notice",
@@ -6990,6 +7025,22 @@
       "M. 99799 2701"
      ]
     }
+   ],
+   "owner": [
+    "decal_sign_tin_06",
+    "decal_sign_tin_04",
+    "decal_sign_tin_02",
+    "decal_sign_tin_01",
+    "decal_sign_tin_03",
+    "decal_sign_glowbox_03",
+    "decal_sign_tin_05",
+    "decal_shutter_text_02",
+    "decal_sign_enamel_01",
+    "decal_sign_enamel_02",
+    "decal_poster_01",
+    "decal_poster_04",
+    "decal_poster_03",
+    "decal_poster_02"
    ]
   },
   "hardware": {
@@ -7007,16 +7058,14 @@
     {
      "group": "fascia",
      "cell": 0,
-     "extra": [
-      "M. 98651 5208"
+     "owner": [
+      "decal_sign_flex_gb_04"
      ],
-     "scripts": "eh",
      "kind": "hardware",
      "text": {
-      "latn": "Cromwell Fans Aur Motor",
-      "deva": "क्रॉमवेल फ़ैन्स और मोटर"
+      "latn": "Bansal Pipe and Fittings"
      },
-     "tagline": "Ghoomta hai to chalta hai",
+     "extra": [],
      "trade": "hardware"
     },
     {
@@ -7290,58 +7339,42 @@
     {
      "group": "flex",
      "cell": 0,
-     "extra": [
-      "FIXED RATE",
-      "All Types of Bearings • Sleeves • Plummer Blocks • Motors • V-Belts",
-      "M. 99551 7095",
-      "M. 97074 5152",
-      "Shradhanand Marg, Delhi"
+     "owner": [
+      "decal_sign_flex_gb_01"
      ],
-     "scripts": "e",
      "kind": "hardware",
      "text": {
-      "latn": "Dilli Drill Dhamaka",
-      "deva": "दिल्ली ड्रिल धमाका"
+      "latn": "Standard Gear and Bearing"
      },
-     "tagline": "Chhed hi chhed",
+     "extra": [],
      "trade": "hardware"
     },
     {
      "group": "flex",
      "cell": 1,
-     "extra": [
-      "IMPORTERS & STOCKISTS",
-      "FIXED RATE",
-      "All Types of Bearings • Sleeves • Plummer Blocks • Motors • V-Belts",
-      "M. 99797 4462",
-      "Ph. 2390 563",
-      "Shradhanand Marg, Delhi"
+     "owner": [
+      "decal_sign_flex_gb_02"
      ],
-     "scripts": "e",
      "kind": "hardware",
      "text": {
-      "latn": "Standard Gear and Bearing",
-      "deva": "स्टैंडर्ड गियर एंड बेयरिंग"
+      "hi": "मॉडर्न पंप हाउस",
+      "latn": "Modern Pump House"
      },
+     "extra": [],
      "trade": "hardware"
     },
     {
      "group": "flex",
      "cell": 2,
-     "extra": [
-      "IMPORTERS & STOCKISTS",
-      "BEST PRICE",
-      "All Types of Bearings • Sleeves • Plummer Blocks • Motors • V-Belts",
-      "M. 97156 4525",
-      "M. 98336 3423",
-      "Ajmeri Gate, Delhi-6"
+     "owner": [
+      "decal_sign_flex_gb_03"
      ],
-     "scripts": "eh",
      "kind": "hardware",
      "text": {
-      "latn": "Pioneer Spare Parts",
-      "deva": "पायनियर स्पेयर पार्ट्स"
+      "hi": "शिव शक्ति मशीनरी",
+      "latn": "Shiv Shakti Machinery"
      },
+     "extra": [],
      "trade": "hardware"
     },
     {
@@ -7570,24 +7603,28 @@
     {
      "group": "wall",
      "cell": 0,
-     "extra": [],
-     "scripts": "eh",
-     "kind": "transport",
+     "owner": [
+      "decal_shutter_text_01"
+     ],
+     "kind": "hardware",
      "text": {
-      "latn": "Auto Stand Ajmeri Gate",
-      "deva": "ऑटो स्टैंड अजमेरी गेट"
-     }
+      "hi": "श्री राम हार्डवेयर स्टोर",
+      "latn": "Shri Ram Hardware Store"
+     },
+     "extra": []
     },
     {
      "group": "wall",
      "cell": 1,
-     "extra": [],
-     "scripts": "eh",
-     "kind": "transport",
+     "owner": [
+      "decal_shutter_text_02"
+     ],
+     "kind": "notice",
      "text": {
-      "latn": "Delhi Gate Bus Stop",
-      "deva": "दिल्ली गेट बस स्टॉप"
-     }
+      "hi": "माल उतारना यहाँ मना है",
+      "latn": "Maal Utarna Yahan Mana Hai"
+     },
+     "extra": []
     },
     {
      "group": "wall",
@@ -7915,14 +7952,15 @@
     {
      "group": "notice",
      "cell": 0,
-     "extra": [
-      "कमरा खाली है",
-      "Room Available",
-      "पीजी",
-      "PG for Boys",
-      "कमरा खाली है",
-      "Room Available"
-     ]
+     "owner": [
+      "decal_poster_04",
+      "decal_poster_01"
+     ],
+     "kind": "notice",
+     "text": {
+      "latn": "Jhatpat Rider Wanted"
+     },
+     "extra": []
     },
     {
      "group": "notice",
@@ -7992,6 +8030,16 @@
       "M. 97565 9722"
      ]
     }
+   ],
+   "owner": [
+    "decal_sign_flex_gb_01",
+    "decal_sign_flex_gb_02",
+    "decal_sign_flex_gb_03",
+    "decal_sign_flex_gb_04",
+    "decal_shutter_text_01",
+    "decal_shutter_text_02",
+    "decal_poster_04",
+    "decal_poster_01"
    ]
   }
  }
