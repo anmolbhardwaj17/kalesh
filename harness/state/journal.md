@@ -1599,3 +1599,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-01 22:04 [P2-706] start (attempt 1): Hair from the MakeHuman packs fitted to every body, with a colour dial
 - 2026-12-01 22:23 [P2-706] failed attempt 1: Round 1 at time box: test_skin_dial_and_layers fails (mh_male_o1m sleeve_hem zero on the coarsest mesh); henna red far too saturated and it recolours the brows; ponytail spiky, boy cut stringy; far heads bald; female and kid brows not lifted; jagged skin notches at the white tee collar on every man (from P2-703); criteria 5, 6, 7, 10 not done
 - 2026-12-01 22:24 [P2-706] start (attempt 2): Hair from the MakeHuman packs fitted to every body, with a colour dial
+- 2026-12-01 23:01 [P2-761] added: Surface sets: a lighter shader variant so the busiest frame stays under 2.0 ms (type look)
