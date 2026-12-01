@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T01:02:05.225Z",
+  "updated": "2026-12-01T01:34:24.049Z",
   "phases": [
     {
       "id": "P0",
@@ -27658,14 +27658,17 @@
       "agent": "builder",
       "priority": 1,
       "kind": "bug",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [
         "Round 1 done on branch (bisect: 656c4c1be P2-289; foot_anim passes). Left to P2-733 on the same branch; both merge in one PR after the verifier."
       ],
       "created": "2026-11-28T21:37:26.360Z",
       "type": "bug",
-      "started": "2026-12-01T00:07:33.026Z"
+      "started": "2026-12-01T00:07:33.026Z",
+      "done": "2026-12-01T01:34:24.031Z",
+      "summary": "Bisect (snapshots bisect, bisect2, --only foot_anim,foot_feel,lead_anim): P2-701, P2-700 and P2-725 not the cause (87d2f0e39 and 7932bcd43 give identical failures); break is merge 656c4c1be (PR #208, P2-289 Tripo lead models), parent db34efe2c passes foot_anim and foot_feel; Danny lead_anim failed before it (since P2-072). Fixed with P2-733 on the same branch: mixamo_lead.gd pace, stride, plant_x on the ball, eased stop and turn fade. Before on 46cb9d05d: foot_feel stop 0.1717 FAIL, foot_anim walk 5.39 sprint rate 1.1627 wander 5.45 FAIL, Danny sprint 8.12 FAIL. After: stop 0.0734, sprint wander Bittu 0.79 Danny 0.75 (limit 5), walk 3.53. Palm test passes. Verifier PASS on c30760735: 3/3 scenarios, npm test ok, quick 19/19.",
+      "commit": "c30760735"
     },
     {
       "id": "P2-729",
