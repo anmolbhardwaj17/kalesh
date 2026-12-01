@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:50.778Z",
+  "updated": "2026-12-01T20:15:51.004Z",
   "phases": [
     {
       "id": "P0",
@@ -20875,7 +20875,7 @@
     },
     {
       "id": "P2-482",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Shared wear pass: grime, stains, edge wear and damp in one system every kit uses",
       "desc": "Process review 2026-11-27: wear is the lowest critic line in 38 of 64 scores and every task reinvents it. One shared wear system (shader include plus per-area recipe: soot, damp line, rain streaks, edge wear, dust at the foot) that kits, landmarks and props opt into, with the area's wear level (heavy old city, near zero Lutyens). Until it exists wear does not fail a task (FAST BUILD).",
       "accept": [
