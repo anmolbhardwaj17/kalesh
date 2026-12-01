@@ -18,6 +18,7 @@ const Rooms := preload("res://world/kits/interior_rooms.gd")
 const Layers := preload("res://world/kits/placement_layers.gd")
 const Folded := preload("res://world/kits/folded_rooms.gd")
 const ShellCut := preload("res://world/kits/shell_cut.gd")
+const Sets := preload("res://render/materials/surface_sets.gd")
 const ONLY := ["building"]
 const CELL_M := 125.0
 ## visibility range ends, measured from a cell's middle (a 125 m cell reaches about 88 m from it)
@@ -76,6 +77,8 @@ func _init(parent: Node3D, stand_ins: Dictionary) -> void:
 		lib.rooms.start()
 	if lib.surfaces != null:
 		lib.surfaces.start()
+	# (P2-744) the scanned wall sets (only with --surfaces=sets)
+	Sets.start()
 	folded_on = not "folded" in _style_off()
 	# (P2-355) the folded rooms' nets start once the city is ready (start_nets): they cost the boot about 1 s
 
@@ -444,6 +447,7 @@ func tick() -> void:
 			lib.set_rooms(false)
 	if lib != null:
 		lib.poll_nets()
+	Sets.poll()
 	if lib != null and lib.poll_surfaces():
 		if "surfaces" in _style_off():
 			lib.set_surfaces(false)
@@ -558,4 +562,5 @@ func residency() -> Dictionary:
 
 func info() -> Dictionary:
 	return {"residency": residency(), "tiles": live, "triangles": triangles, "instances": instances, "multimeshes": multimeshes, "unknownModules": unknown, "rooms": lib.rooms_info(), "surfaces": lib.surfaces_info(),
+		"surfaceSets": Sets.info(),
 		"folded": fold_stats.merged({"on": folded_on, "nets": lib.nets_info()})}

@@ -42,6 +42,8 @@ if (SCENE) {
   await S.until(() => D.state().scene === SCENE, { sim: 20, label: `the ${SCENE} scene is loaded` });
   await D.hud(false);
 } else await S.until(() => D.state().world && D.state().world.ready, { sim: 30, label: 'the city ring is attached' });
+// (P2-744, scenario city_buildings_busiest_sets) the scanned wall sets are loaded and read before anything is measured
+if (params.sets) await S.until(() => ((D.state().world.buildings || {}).surfaceSets || {}).loaded, { sim: 300, label: 'the surface sets loaded (low priority pool work: behind the boot landmark builds on a loaded machine)' });
 const next = (n, f) => {
   if (!(f > 0)) return Math.round(n * 1.5);
   if (f < 12) return Math.round(n * Math.min(3, Math.max(1.5, 15 / f)));

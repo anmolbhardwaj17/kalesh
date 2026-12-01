@@ -1,0 +1,61 @@
+{
+  "views": {
+    "car_closeup": {
+      "file": "car_closeup.png",
+      "at": "2026-12-01T14:52:37.696Z",
+      "query": "debug=1&verify=1",
+      "error": null
+    },
+    "street_eye": {
+      "file": "street_eye.png",
+      "at": "2026-12-01T14:52:51.226Z",
+      "query": "debug=1&verify=1",
+      "error": null
+    },
+    "junction": {
+      "file": "junction.png",
+      "at": "2026-12-01T14:53:04.200Z",
+      "query": "debug=1&verify=1",
+      "error": null
+    },
+    "flyover_ramp": {
+      "file": "flyover_ramp.png",
+      "at": "2026-12-01T14:53:38.175Z",
+      "query": "debug=1&verify=1",
+      "error": "settle 1 s of sim: the sim moved 0.00 s in 23 s of wall time (paused true)"
+    },
+    "hud_play": {
+      "file": "hud_play.png",
+      "at": "2026-12-01T14:53:51.232Z",
+      "query": "debug=1&verify=1",
+      "error": null
+    },
+    "busiest_40m": {
+      "file": "busiest_40m.png",
+      "at": "2026-12-01T14:54:05.334Z",
+      "query": "debug=1&verify=1",
+      "error": null
+    },
+    "landmark_tiers": {
+      "file": "landmark_tiers.png",
+      "at": "2026-12-01T14:55:14.295Z",
+      "query": "debug=1&verify=1",
+      "error": "load timed out after 60000 ms"
+    },
+    "area_blocks_30m": {
+      "file": "area_blocks_30m.png",
+      "at": "2026-12-01T14:55:46.476Z",
+      "query": "debug=1&verify=1",
+      "error": null
+    },
+    "on_foot_bazaar": {
+      "file": "on_foot_bazaar.png",
+      "at": "2026-12-01T14:55:57.606Z",
+      "query": "debug=1&verify=1",
+      "error": null
+    }
+  },
+  "commit": "ab1413fa3",
+  "gl": "Godot 4.7.2.stable Apple M2 Pro (Apple8) (metal, forward_plus)",
+  "at": "2026-12-01T14:55:58.030Z"
+}

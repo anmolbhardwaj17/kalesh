@@ -133,6 +133,8 @@
     "res://render/shaders/kit_b.gdshader": "facade_module",
     "res://render/shaders/kit_surf_b.gdshader": "facade_close",
     "res://render/shaders/kit_shell_b.gdshader": "facade_shell",
+    "res://render/shaders/kit_sets_b.gdshader": "facade_module",
+    "res://render/shaders/kit_shell_sets_b.gdshader": "facade_shell",
     "res://render/shaders/room_b.gdshader": "shop_room",
     "res://render/shaders/surface_b.gdshader": {"param": "surface_kind", "ids": {"0": "standin_matte", "1": "standin_road"}, "other": "standin_matte"},
     "res://world/infra/tunnel_lit.gdshader": {"param": "surface", "ids": {"0": "tunnel_fitting", "1": "tunnel_road", "2": "tunnel_wall", "3": "tunnel_soffit", "4": "tunnel_road", "5": "tunnel_paint"}},
