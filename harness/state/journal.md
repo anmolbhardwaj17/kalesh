@@ -1642,3 +1642,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-02 01:29 mentor message mmx54f550 handled (triage known): That is bad: flat pasted stripes, torn sleeve and body hems, a hanging chain, fabric-less shorts, white blob shoes. It is round 3 in progress, not merged; every point is now a P2-707 acceptance line and sent to the builder, with your view before and after.
 - 2026-12-02 01:41 added 7 tasks: P2-764, P2-765, P2-766, P2-767, P2-768, P2-769, P2-770
 - 2026-12-02 01:44 phase added: P2X Pilot made rich, the rest: parked during the golden street finish
+- 2026-12-02 01:44 phase P2X edited: planned false
