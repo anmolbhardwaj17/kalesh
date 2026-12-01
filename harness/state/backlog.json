@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:30.147Z",
+  "updated": "2026-12-01T20:15:30.375Z",
   "phases": [
     {
       "id": "P0",
@@ -6685,7 +6685,7 @@
     },
     {
       "id": "P2-093",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Billboards and advertising: hoardings, wall ads, banners with parody films, the story's parties and invented brands",
       "desc": "Owner 2026-11-15. Structures placed by area from the layout studies and photos: big unipole and gantry hoardings on flyovers and arterials (ITO, Ring Road, Pragati Maidan, NH-48), rooftop hoardings (Paharganj, Karol Bagh), bus shelter ad panels, Metro pillar wraps, building wraps on CP and Janpath, flex banners on poles and railings, wall-painted ads and posters in the old city; each with real material, frame, lights for night (lit from below or backlit), weathering, torn and layered flex. Content system: categories with weights per area: parody films (Bollywood style, invented titles and stars, no real actors or posters), the story's invented parties and campaigns (Sethi's 'Dilli 2040' and rivals, GAME.md respect rule: no real party, symbol, colours combination or leader), invented brands (harness/design/areas/parody_names.md), coaching centres (Laxmi Nagar), real estate, mobile plans, government notices. Story-reactive: the political boards change by act (campaign, counting day, Dilli 2040 demolition notices, then the wanted posters of Bittu, Meera and Danny in Act 4). Placeholder art procedural until the owner's images arrive; the art-director writes image cards in batches (films, parties, brands) when a card agent slot is free. Never on a road, a door, a window or a sign (clearance check P2-064). Owner 2026-11-15: building wraps. Long vinyl flex sheets hung from the terrace down about half the facade (sometimes more), mostly on big corporate and commercial buildings along or near main roads (CP outer circle, Barakhamba, ITO, Nehru Place style towers), showing big brand or sponsored ads (parody brands, same rules as the billboards). Rare on purpose: a few per stretch, never on every building, never on old city, Lutyens or heritage buildings. Real details: ropes or a steel frame at the top edge, slight sag and ripples, wind flutter, weathering and fading, a torn corner on old ones, lit by floodlights at night on some. Placement by data (building height, road class, area profile), cheap (one textured quad with a cloth shader). Ad images as owner image cards (tall 1:3 to 1:4 posters).",
       "accept": [
