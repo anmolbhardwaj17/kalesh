@@ -179,6 +179,14 @@ func _make_sheet(o: Dictionary) -> Dictionary:
 	_sheet = bodies
 	if bool(o.get("plain", false)) and str(o.get("body", "")) != "":
 		bodies.plain_grey(str(o.body))
+	# (P2-702) `bodies` [ids]: person i is bodies[i % size] (a lineup of several MakeHuman bodies), each plain grey
+	# with `plain`; `rest` true: each person stands at its body's own rest height and build 1 (not a look's)
+	var body_list: Array = o.get("bodies", [])
+	for b in body_list:
+		if not bodies.bodies.has(str(b)):
+			return {"error": "sheet: no built body %s" % b}
+		if bool(o.get("plain", false)):
+			bodies.plain_grey(str(b))
 	var data := Looks.data()
 	var rng := RandomNumberGenerator.new()
 	rng.seed = int(o.get("seed", 7))
@@ -194,8 +202,8 @@ func _make_sheet(o: Dictionary) -> Dictionary:
 		var sex := str(sexes[i % sexes.size()])
 		var body: String = bodies.bodies_of(sex)[0] if bodies.bodies_of(sex).size() > 0 else ""
 		# (P2-701) one body for the whole sheet (a MakeHuman body that the street does not draw yet)
-		if str(o.get("body", "")) != "":
-			body = str(o.body)
+		if str(o.get("body", "")) != "" or not body_list.is_empty():
+			body = str(o.body) if body_list.is_empty() else str(body_list[i % body_list.size()])
 			if not bodies.bodies.has(body):
 				return {"error": "sheet: no built body %s" % body}
 			sex = str(bodies.bodies[body].sex)
@@ -220,6 +228,9 @@ func _make_sheet(o: Dictionary) -> Dictionary:
 		# east of `at` along a row, the next row behind (north)
 		var pos := at + Vector3(float(i % cols) * spacing, 0.0, -float(i / cols) * spacing * 1.6)
 		var lift := -float(k.get("seat", 0.0)) if bool(o.get("seated", false)) else 0.0
+		if bool(o.get("rest", false)):
+			p.height = float(bodies.bodies[body].rest_height)
+			p.build = 1.0
 		bodies.place(id, pos, heading, float(p.height), float(p.build), clip, lift)
 		bodies.play(id, clip, 1.0, float(o.phase) if o.has("phase") else NAN)
 		if bool(o.get("stools", false)) and str(k.get("kind", "")) == "sit" and float(k.get("seat", 0.0)) > 0.0:
@@ -231,7 +242,16 @@ func _make_sheet(o: Dictionary) -> Dictionary:
 	bodies.relevel(cam.global_position if cam != null else at)
 	bodies.flush_looks()
 	SimClock.sim_tick.connect(_tick_sheet)
-	return {"people": out, "info": bodies.info()}
+	# (P2-702) each body's height group and the Delhi height ranges (bodies.json `group`, `heights`)
+	var bj: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://data/people/bodies.json"))
+	var groups := {}
+	var heights := {}
+	if bj is Dictionary:
+		heights = (bj as Dictionary).get("heights", {})
+		for b: Dictionary in (bj as Dictionary).get("bodies", []):
+			if b.has("group"):
+				groups[str(b.id)] = str(b.group)
+	return {"people": out, "info": bodies.info(), "groups": groups, "heights": heights}
 
 
 ## (P2-701) A plain stool under a sitter of the sheet: a 0.4 m box whose top is the clip's seat (`seat` m over the

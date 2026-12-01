@@ -23,6 +23,9 @@ uniform sampler2D bone_tex : filter_linear, repeat_disable;
 uniform sampler2D look_tex : filter_nearest, repeat_disable;
 uniform sampler2D albedo_tex : source_color, filter_linear_mipmap, repeat_enable;
 uniform vec2 bone_size = vec2(195.0, 1.0);
+// P2-702: 1 when the bone image holds a quaternion and a translation (w: the uniform scale) a bind, 2 texels, not the
+// three rows of a 3 x 4 matrix (the MakeHuman bodies)
+uniform float bone_quat = 0.0;
 uniform vec2 clip_rows[48];
 uniform float people_t = 0.0;
 uniform float paint_albedo = 0.0;
@@ -74,8 +77,27 @@ void sample_pose(float v, vec4 bi, vec4 w, out vec4 r0, out vec4 r1, out vec4 r2
 		if (w[k] <= 0.0) {
 			continue;
 		}
-		float u = (bi[k] * 3.0 + 0.5) / bone_size.x;
 		float du = 1.0 / bone_size.x;
+		if (bone_quat > 0.5) {
+			float uq = (bi[k] * 2.0 + 0.5) / bone_size.x;
+			vec4 q = normalize(textureLod(bone_tex, vec2(uq, v), 0.0));
+			vec4 tr = textureLod(bone_tex, vec2(uq + du, v), 0.0);
+			float s = tr.w;
+			float xx = q.x * q.x;
+			float yy = q.y * q.y;
+			float zz = q.z * q.z;
+			float xy = q.x * q.y;
+			float xz = q.x * q.z;
+			float yz = q.y * q.z;
+			float wx = q.w * q.x;
+			float wy = q.w * q.y;
+			float wz = q.w * q.z;
+			r0 += w[k] * vec4(s * (1.0 - 2.0 * (yy + zz)), s * 2.0 * (xy - wz), s * 2.0 * (xz + wy), tr.x);
+			r1 += w[k] * vec4(s * 2.0 * (xy + wz), s * (1.0 - 2.0 * (xx + zz)), s * 2.0 * (yz - wx), tr.y);
+			r2 += w[k] * vec4(s * 2.0 * (xz - wy), s * 2.0 * (yz + wx), s * (1.0 - 2.0 * (xx + yy)), tr.z);
+			continue;
+		}
+		float u = (bi[k] * 3.0 + 0.5) / bone_size.x;
 		r0 += w[k] * textureLod(bone_tex, vec2(u, v), 0.0);
 		r1 += w[k] * textureLod(bone_tex, vec2(u + du, v), 0.0);
 		r2 += w[k] * textureLod(bone_tex, vec2(u + 2.0 * du, v), 0.0);
