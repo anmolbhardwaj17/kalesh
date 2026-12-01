@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:16:01.009Z",
+  "updated": "2026-12-01T20:16:01.233Z",
   "phases": [
     {
       "id": "P0",
@@ -22978,7 +22978,7 @@
     },
     {
       "id": "P2-557",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Ridge and Sanjay Van forest: road edge crowns and one canopy mass per tile",
       "desc": "RP-96 review. Zone set ridge_forest (5.55 km2): full kikar and babool crowns only within 40 m of a road or track, the rest one low canopy mass mesh per tile with trunks at its edge; data beside the frame planting. Pillar 3.",
       "accept": [
