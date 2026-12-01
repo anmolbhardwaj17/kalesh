@@ -21,6 +21,8 @@ const Mixamo := preload("res://characters/mixamo.gd")
 const Retarget := preload("res://characters/tools/lead_retarget.gd")
 const Parts := preload("res://characters/crowd/crowd_parts.gd")
 const Measure := preload("res://characters/crowd/crowd_measure.gd")
+## How the poses and meshes are packed for crowd_body.gdshader (P2-702 split out of this file).
+const Pack := preload("res://characters/crowd/crowd_pack.gd")
 const P := "%GeneralSkeleton:"
 const UAL := "res://characters/rig/ual_clips.res"
 const LOCO := "res://characters/rig/loco_clips.res"
@@ -82,7 +84,14 @@ static func bake(scene: Node, clips: Dictionary, lods: Array, retarget := false,
 		table[id] = {"row": rows, "frames": frames, "fps": fps, "len": to - from, "from": from, "kind": str(c.get("kind", "stand")),
 			"tags": c.get("tags", []), "cut": c.has("from") or c.has("to"), "src": str(c.src)}
 		rows += frames + 1
-	var width := binds * 3
+	# P2-702: `quat` (a MakeHuman row) stores each bind's matrix as a rotation quaternion and its translation with the
+	# uniform scale in w (2 texels a bind, not 3: the clip files of 24 bodies fit the size budget); crowd_body.gdshader
+	# rebuilds the matrix (uniform bone_quat). The signs of a bind's quaternions follow on along a clip, so the linear
+	# filter between keys is a normalised lerp.
+	var quat := bool(opts.get("quat", false))
+	var texels := 2 if quat else 3
+	var width := binds * texels
+	var rigid_err := 0.0
 	var data := PackedFloat32Array()
 	data.resize(width * rows * 4)
 	var order := _order(sk)
@@ -104,6 +113,10 @@ static func bake(scene: Node, clips: Dictionary, lods: Array, retarget := false,
 		var e: Dictionary = table[id]
 		var a: Animation = anims[id]
 		var tracks := _tracks(a, sk)
+		var last_q: Array[Quaternion] = []
+		last_q.resize(binds)
+		last_q.fill(Quaternion.IDENTITY)
+		var first: Array[Transform3D] = []
 		var lows := PackedFloat32Array()
 		var seat := INF
 		var feet_l := PackedVector3Array()
@@ -123,9 +136,14 @@ static func bake(scene: Node, clips: Dictionary, lods: Array, retarget := false,
 			mats.resize(binds)
 			for k in binds:
 				mats[k] = root_xf * global[bind_bone[k]] * skin.get_bind_pose(k) if bind_bone[k] >= 0 else root_xf
-			_write(data, width, int(e.row) + f, mats)
-			if f == 0:
-				_write(data, width, int(e.row) + int(e.frames), mats)
+			if quat:
+				rigid_err = maxf(rigid_err, Pack.write_quat(data, width, int(e.row) + f, mats, last_q))
+				if f == 0:
+					first = mats.duplicate()
+			else:
+				Pack.write(data, width, int(e.row) + f, mats)
+				if f == 0:
+					Pack.write(data, width, int(e.row) + int(e.frames), mats)
 			lows.append(_lowest(merged, mats, foot))
 			if f == 0 and not sole_l.is_empty() and not sole_r.is_empty():
 				soles = Vector2(_lowest(merged, mats, sole_l), _lowest(merged, mats, sole_r))
@@ -143,6 +161,9 @@ static func bake(scene: Node, clips: Dictionary, lods: Array, retarget := false,
 			if lf >= 0 and rf >= 0:
 				feet_l.append((root_xf * global[lf]).origin)
 				feet_r.append((root_xf * global[rf]).origin)
+		# the loop row (the first pose again) with its signs following on from the last frame's
+		if quat and not first.is_empty():
+			Pack.write_quat(data, width, int(e.row) + int(e.frames), first, last_q)
 		# the ground of a clip is where its soles stand most of the time (the median of the lowest sole point a frame:
 		# a toe that dips at push off does not lift the whole walk)
 		lows.sort()
@@ -156,6 +177,8 @@ static func bake(scene: Node, clips: Dictionary, lods: Array, retarget := false,
 		e["seat"] = snappedf(seat - low, 0.001) if seat < INF else 0.0
 		e.erase("cut")
 		e.erase("from")
+	if quat and rigid_err > 0.002:
+		return {"ok": false, "error": "a skinning matrix is not a rotation with one scale (error %.4f): the quaternion format cannot hold it" % rigid_err}
 	var img := Image.create_from_data(width, rows, false, Image.FORMAT_RGBAF, data.to_byte_array())
 	img.convert(Image.FORMAT_RGBAH)
 	var meshes: Array[ArrayMesh] = []
@@ -168,7 +191,7 @@ static func bake(scene: Node, clips: Dictionary, lods: Array, retarget := false,
 	if bool(opts.get("parts", false)):
 		parts = Parts.add(merged, levels, sk, bind_bone, opts).parts
 	for i in levels.size():
-		meshes.append(_mesh(merged, levels[i]))
+		meshes.append(Pack.mesh(merged, levels[i], bool(opts.get("lean", false))))
 		lod_tris.append((levels[i] as PackedInt32Array).size() / 3)
 		lod_to.append(float((lods[i] as Dictionary).get("to", 100.0)))
 	# where the tailor of crowd_body.gdshader works: the arm axis' height and depth, the leg axis' distance from the
@@ -181,7 +204,8 @@ static func bake(scene: Node, clips: Dictionary, lods: Array, retarget := false,
 		axes = [arm.origin.y, arm.origin.z, absf((root_xf * sk.get_bone_global_rest(ul)).origin.x), -0.02]
 	return {"ok": true, "error": "", "meshes": meshes, "bones": img, "clips": table, "binds": binds, "axes": axes,
 		"rest_height": snappedf(float(merged.top) - float(merged.bottom), 0.001), "lod_tris": lod_tris, "lod_to": lod_to,
-		"vertices": (merged.pos as PackedVector3Array).size(), "has_uv": not (merged.uv as PackedVector2Array).is_empty(), "parts": parts}
+		"vertices": (merged.pos as PackedVector3Array).size(), "has_uv": not (merged.uv as PackedVector2Array).is_empty(), "parts": parts,
+		"bone_texels": texels, "rigid_err": rigid_err}
 
 
 ## P2-650: the library mannequin is cut into hard shells at the joints and carved into plates on the chest and back,
@@ -377,28 +401,6 @@ static func _globals(sk: Skeleton3D, order: PackedInt32Array, pose: Array) -> Ar
 	return out
 
 
-static func _write(data: PackedFloat32Array, width: int, row: int, mats: Array[Transform3D]) -> void:
-	var o := row * width * 4
-	for k in mats.size():
-		var m := mats[k]
-		var bx := m.basis.x
-		var by := m.basis.y
-		var bz := m.basis.z
-		data[o] = bx.x
-		data[o + 1] = by.x
-		data[o + 2] = bz.x
-		data[o + 3] = m.origin.x
-		data[o + 4] = bx.y
-		data[o + 5] = by.y
-		data[o + 6] = bz.y
-		data[o + 7] = m.origin.y
-		data[o + 8] = bx.z
-		data[o + 9] = by.z
-		data[o + 10] = bz.z
-		data[o + 11] = m.origin.z
-		o += 12
-
-
 ## Every surface of the model as one set of arrays, with the painter's and the skinning's inputs per vertex.
 static func _merge(mesh: Mesh, skin: Skin, sk: Skeleton3D, bind_bone: PackedInt32Array) -> Dictionary:
 	var pos := PackedVector3Array()
@@ -551,46 +553,3 @@ static func _lods(merged: Dictionary, lods: Array, cap := false) -> Array:
 
 
 ## One detail level as a mesh: only the vertices its triangles use.
-static func _mesh(merged: Dictionary, idx: PackedInt32Array) -> ArrayMesh:
-	var map := {}
-	var pos := PackedVector3Array()
-	var nrm := PackedVector3Array()
-	var uv := PackedVector2Array()
-	var rest := PackedFloat32Array()
-	var bidx := PackedByteArray()
-	var bw := PackedByteArray()
-	var ind := PackedInt32Array()
-	var src_pos: PackedVector3Array = merged.pos
-	var src_nrm: PackedVector3Array = merged.nrm
-	var src_uv: PackedVector2Array = merged.uv
-	var src_rest: PackedFloat32Array = merged.rest
-	var src_bidx: PackedByteArray = merged.bidx
-	var src_bw: PackedByteArray = merged.bw
-	for i in idx:
-		if not map.has(i):
-			map[i] = pos.size()
-			pos.append(src_pos[i])
-			nrm.append(src_nrm[i])
-			if not src_uv.is_empty():
-				uv.append(src_uv[i])
-			for k in 4:
-				rest.append(src_rest[i * 4 + k])
-				bidx.append(src_bidx[i * 4 + k])
-				bw.append(src_bw[i * 4 + k])
-		ind.append(int(map[i]))
-	var arr := []
-	arr.resize(Mesh.ARRAY_MAX)
-	arr[Mesh.ARRAY_VERTEX] = pos
-	arr[Mesh.ARRAY_NORMAL] = nrm
-	if not uv.is_empty():
-		arr[Mesh.ARRAY_TEX_UV] = uv
-	arr[Mesh.ARRAY_CUSTOM0] = rest
-	arr[Mesh.ARRAY_CUSTOM1] = bidx
-	arr[Mesh.ARRAY_CUSTOM2] = bw
-	arr[Mesh.ARRAY_INDEX] = ind
-	var flags := (Mesh.ARRAY_CUSTOM_RGBA_FLOAT << Mesh.ARRAY_FORMAT_CUSTOM0_SHIFT) \
-		| (Mesh.ARRAY_CUSTOM_RGBA8_UNORM << Mesh.ARRAY_FORMAT_CUSTOM1_SHIFT) \
-		| (Mesh.ARRAY_CUSTOM_RGBA8_UNORM << Mesh.ARRAY_FORMAT_CUSTOM2_SHIFT)
-	var mesh := ArrayMesh.new()
-	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr, [], {}, flags)
-	return mesh

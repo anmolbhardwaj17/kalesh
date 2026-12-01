@@ -23,7 +23,8 @@ var t
 func _crowd() -> Dictionary:
 	if not ResourceLoader.exists(BUILT):
 		return {}
-	return (load(BUILT) as Resource).get_meta("crowd", {})
+	# P2-702: the clips live in the body's clip file (rig/crowd/mh_male_clips.res)
+	return CrowdBodies.with_clips((load(BUILT) as Resource).get_meta("crowd", {}))
 
 
 func test_bone_map_names_every_game_engine_bone_and_every_required_profile_bone() -> void:

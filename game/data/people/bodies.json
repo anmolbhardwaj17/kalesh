@@ -1,5 +1,5 @@
 {
-  "_doc": "Crowd bodies (P2-162, the seed of the P3 crowd; game/characters/crowd/). A body is a skinned humanoid model (Godot's SkeletonProfileHumanoid bone names, the same profile as the leads) that tools/characters/crowd_build.mjs bakes into game/characters/rig/crowd/<id>.res: its mesh at three detail levels and every clip of `clips` as a texture of bone matrices, so one draw call animates every person of that body (crowd_body.gdshader). A new character model drops in as a row of `bodies`: `scene` (a built model with %GeneralSkeleton and one skinned mesh), `paint` (`look`: clothes painted from the rest pose by the looks of looks.json, the stand-in mannequins; `albedo`: the model's own texture, an owner model), `sex` (m, f: which looks may wear it) and `retarget` (true for a model that keeps another rest than the mannequin's: its limbs are aimed like a lead's). `tailor` (stand-in mannequins only): arm, chestDepth, waist and leg (shares that slim the library's athlete in the rest pose) and cloth ([top, bottom] metres a clothed part stands out). Then run the build; nothing else changes. `clips`: id -> src (`ual:<clip>` rig/ual_clips.res, `loco:<clip>` rig/loco_clips.res, `mx:<clip>` the Mixamo library by name), kind (walk, stand, sit, squat), fps (keys a second in the texture; the shader blends between keys), from and to (seconds, a cut of a long clip; the cut's end is faded into its start so it loops), tags (who may play it: looks and spots ask by tag). The build measures and stores per clip: the ground height, a walk's own speed and a sit's seat height. `lods`: triangles of each detail level and the camera distance it is drawn to (m). P2-701 (plan P2-697 step 2, the owner's MakeHuman bodies): `src` names the body's FBX in the gitignored MakeHuman delivery (assets_inbox/characters_raw/makehuman_2026-11-28/); crowd_build.mjs copies it into the gitignored game/characters/mh_src/ with an import setting that renames its 53 game_engine bones to the profile through rig/mh_bone_map.tres (scene res://characters/mh_src/<file>). `weight` (default 1): the body's share when the street draws a body for a person; 0 keeps it off the street (only the sheet and the lineup show it). `aimHands` true: the hands are laid as the mannequin's (finger direction and palm), not only the forearm aimed. `aimShoulders` true (P2-731, an A-pose body): the Mixamo clips lift the clavicles by how far Mixamo's own clavicle settles at the body's rest arm hang (mixamo.gd shoulder_lift), so the shoulders the body was modelled with do not settle twice. `parts` false: no P2-650 near parts (the MakeHuman head has its own nose and ears). A row's own `clips` are merged over the shared table for that body only; its own `lods` are ceilings of triangles per level.",
+  "_doc": "Crowd bodies (P2-162, the seed of the P3 crowd; game/characters/crowd/). A body is a skinned humanoid model (Godot's SkeletonProfileHumanoid bone names, the same profile as the leads) that tools/characters/crowd_build.mjs bakes into game/characters/rig/crowd/<id>.res: its mesh at three detail levels and every clip of `clips` as a texture of bone matrices, so one draw call animates every person of that body (crowd_body.gdshader). A new character model drops in as a row of `bodies`: `scene` (a built model with %GeneralSkeleton and one skinned mesh), `paint` (`look`: clothes painted from the rest pose by the looks of looks.json, the stand-in mannequins; `albedo`: the model's own texture, an owner model), `sex` (m, f: which looks may wear it) and `retarget` (true for a model that keeps another rest than the mannequin's: its limbs are aimed like a lead's). `tailor` (stand-in mannequins only): arm, chestDepth, waist and leg (shares that slim the library's athlete in the rest pose) and cloth ([top, bottom] metres a clothed part stands out). Then run the build; nothing else changes. `clips`: id -> src (`ual:<clip>` rig/ual_clips.res, `loco:<clip>` rig/loco_clips.res, `mx:<clip>` the Mixamo library by name), kind (walk, stand, sit, squat), fps (keys a second in the texture; the shader blends between keys), from and to (seconds, a cut of a long clip; the cut's end is faded into its start so it loops), tags (who may play it: looks and spots ask by tag). The build measures and stores per clip: the ground height, a walk's own speed and a sit's seat height. `lods`: triangles of each detail level and the camera distance it is drawn to (m). P2-701 (plan P2-697 step 2, the owner's MakeHuman bodies): `src` names the body's FBX in the gitignored MakeHuman delivery (assets_inbox/characters_raw/makehuman_2026-11-28/); crowd_build.mjs copies it into the gitignored game/characters/mh_src/ with an import setting that renames its 53 game_engine bones to the profile through rig/mh_bone_map.tres (scene res://characters/mh_src/<file>). `weight` (default 1): the body's share when the street draws a body for a person; 0 keeps it off the street (only the sheet and the lineup show it). `aimHands` true: the hands are laid as the mannequin's (finger direction and palm), not only the forearm aimed. `aimShoulders` true (P2-731, an A-pose body): the Mixamo clips lift the clavicles by how far Mixamo's own clavicle settles at the body's rest arm hang (mixamo.gd shoulder_lift), so the shoulders the body was modelled with do not settle twice. `parts` false: no P2-650 near parts (the MakeHuman head has its own nose and ears). A row's own `clips` are merged over the shared table for that body only; its own `lods` are ceilings of triangles per level. P2-702 (plan P2-697 step 3): every delivered MakeHuman body is a row (mh_<file>), and `blend` {a, b, w} (two FBX of the delivery, weight of b) makes an in-between body at build time: the rest-space vertices and the bone rests of a lerped toward b (crowd_blend.gd; all 17 share one topology and skeleton). `height` (m) scales the rest pose so the body stands that tall (teens and kids made Delhi tall). `group` names the row's Delhi height range in `heights`. `mixamo` true (every MakeHuman row but mh_male, which keeps the motion test's clips of P2-727) plays Mixamo clips only (owner 2026-11-29, one library): the shared clips whose src is mx:, plus `mhClips` (the lineup's jog and squat from Mixamo; the shared walk_a and sit_b of other libraries are left out), each at most `mhFps` keys a second for its kind (build_crowd.gd mh_clips); a row's own `clips` are merged over that. `body` (default the id) names the clip file rig/crowd/<body>_clips.res: the bone image and the clip table are baked once per body and shared by that body's outfit rows; the row's own file rig/crowd/<id>.res keeps its meshes.",
   "version": 1,
   "out": "res://characters/rig/crowd/",
   "lods": [
@@ -236,7 +236,667 @@
         }
       },
       "aimHands": true,
-      "aimShoulders": true
+      "aimShoulders": true,
+      "group": "man"
+    },
+    {
+      "id": "mh_female",
+      "src": "female.fbx",
+      "scene": "res://characters/mh_src/female.fbx",
+      "paint": "look",
+      "sex": "f",
+      "standIn": false,
+      "retarget": true,
+      "weight": 0,
+      "parts": false,
+      "lods": [
+        {
+          "tris": 26756,
+          "to": 8
+        },
+        {
+          "tris": 3500,
+          "to": 40
+        },
+        {
+          "tris": 1000,
+          "to": 135
+        }
+      ],
+      "aimHands": true,
+      "aimShoulders": true,
+      "group": "woman",
+      "mixamo": true
+    },
+    {
+      "id": "mh_kid",
+      "src": "kid.fbx",
+      "scene": "res://characters/mh_src/kid.fbx",
+      "paint": "look",
+      "sex": "f",
+      "standIn": false,
+      "retarget": true,
+      "weight": 0,
+      "parts": false,
+      "lods": [
+        {
+          "tris": 26756,
+          "to": 8
+        },
+        {
+          "tris": 3500,
+          "to": 40
+        },
+        {
+          "tris": 1000,
+          "to": 135
+        }
+      ],
+      "aimHands": true,
+      "aimShoulders": true,
+      "group": "kid",
+      "mixamo": true
+    },
+    {
+      "id": "mh_kid_boy",
+      "src": "kid_boy.fbx",
+      "scene": "res://characters/mh_src/kid_boy.fbx",
+      "paint": "look",
+      "sex": "m",
+      "standIn": false,
+      "retarget": true,
+      "weight": 0,
+      "parts": false,
+      "lods": [
+        {
+          "tris": 26756,
+          "to": 8
+        },
+        {
+          "tris": 3500,
+          "to": 40
+        },
+        {
+          "tris": 1000,
+          "to": 135
+        }
+      ],
+      "aimHands": true,
+      "aimShoulders": true,
+      "group": "kid",
+      "mixamo": true
+    },
+    {
+      "id": "mh_kid_girl",
+      "src": "kid_girl.fbx",
+      "scene": "res://characters/mh_src/kid_girl.fbx",
+      "paint": "look",
+      "sex": "f",
+      "standIn": false,
+      "retarget": true,
+      "weight": 0,
+      "parts": false,
+      "lods": [
+        {
+          "tris": 26756,
+          "to": 8
+        },
+        {
+          "tris": 3500,
+          "to": 40
+        },
+        {
+          "tris": 1000,
+          "to": 135
+        }
+      ],
+      "aimHands": true,
+      "aimShoulders": true,
+      "group": "kid",
+      "height": 1.27,
+      "mixamo": true
+    },
+    {
+      "id": "mh_teen_boy",
+      "src": "teen_boy.fbx",
+      "scene": "res://characters/mh_src/teen_boy.fbx",
+      "paint": "look",
+      "sex": "m",
+      "standIn": false,
+      "retarget": true,
+      "weight": 0,
+      "parts": false,
+      "lods": [
+        {
+          "tris": 26756,
+          "to": 8
+        },
+        {
+          "tris": 3500,
+          "to": 40
+        },
+        {
+          "tris": 1000,
+          "to": 135
+        }
+      ],
+      "aimHands": true,
+      "aimShoulders": true,
+      "group": "teen_boy",
+      "height": 1.6,
+      "mixamo": true
+    },
+    {
+      "id": "mh_teen_girl",
+      "src": "teen_girl.fbx",
+      "scene": "res://characters/mh_src/teen_girl.fbx",
+      "paint": "look",
+      "sex": "f",
+      "standIn": false,
+      "retarget": true,
+      "weight": 0,
+      "parts": false,
+      "lods": [
+        {
+          "tris": 26756,
+          "to": 8
+        },
+        {
+          "tris": 3500,
+          "to": 40
+        },
+        {
+          "tris": 1000,
+          "to": 135
+        }
+      ],
+      "aimHands": true,
+      "aimShoulders": true,
+      "group": "teen_girl",
+      "height": 1.54,
+      "mixamo": true
+    },
+    {
+      "id": "mh_male_old",
+      "src": "male_old.fbx",
+      "scene": "res://characters/mh_src/male_old.fbx",
+      "paint": "look",
+      "sex": "m",
+      "standIn": false,
+      "retarget": true,
+      "weight": 0,
+      "parts": false,
+      "lods": [
+        {
+          "tris": 26756,
+          "to": 8
+        },
+        {
+          "tris": 3500,
+          "to": 40
+        },
+        {
+          "tris": 1000,
+          "to": 135
+        }
+      ],
+      "aimHands": true,
+      "aimShoulders": true,
+      "group": "man",
+      "mixamo": true
+    },
+    {
+      "id": "mh_female_old",
+      "src": "female_old.fbx",
+      "scene": "res://characters/mh_src/female_old.fbx",
+      "paint": "look",
+      "sex": "f",
+      "standIn": false,
+      "retarget": true,
+      "weight": 0,
+      "parts": false,
+      "lods": [
+        {
+          "tris": 26756,
+          "to": 8
+        },
+        {
+          "tris": 3500,
+          "to": 40
+        },
+        {
+          "tris": 1000,
+          "to": 135
+        }
+      ],
+      "aimHands": true,
+      "aimShoulders": true,
+      "group": "woman",
+      "mixamo": true
+    },
+    {
+      "id": "mh_male_heavy",
+      "src": "male_heavy.fbx",
+      "scene": "res://characters/mh_src/male_heavy.fbx",
+      "paint": "look",
+      "sex": "m",
+      "standIn": false,
+      "retarget": true,
+      "weight": 0,
+      "parts": false,
+      "lods": [
+        {
+          "tris": 26756,
+          "to": 8
+        },
+        {
+          "tris": 3500,
+          "to": 40
+        },
+        {
+          "tris": 1000,
+          "to": 135
+        }
+      ],
+      "aimHands": true,
+      "aimShoulders": true,
+      "group": "man",
+      "mixamo": true
+    },
+    {
+      "id": "mh_female_heavy",
+      "src": "female_heavy.fbx",
+      "scene": "res://characters/mh_src/female_heavy.fbx",
+      "paint": "look",
+      "sex": "f",
+      "standIn": false,
+      "retarget": true,
+      "weight": 0,
+      "parts": false,
+      "lods": [
+        {
+          "tris": 26756,
+          "to": 8
+        },
+        {
+          "tris": 3500,
+          "to": 40
+        },
+        {
+          "tris": 1000,
+          "to": 135
+        }
+      ],
+      "aimHands": true,
+      "aimShoulders": true,
+      "group": "woman",
+      "mixamo": true
+    },
+    {
+      "id": "mh_male_thin",
+      "src": "male_thin.fbx",
+      "scene": "res://characters/mh_src/male_thin.fbx",
+      "paint": "look",
+      "sex": "m",
+      "standIn": false,
+      "retarget": true,
+      "weight": 0,
+      "parts": false,
+      "lods": [
+        {
+          "tris": 26756,
+          "to": 8
+        },
+        {
+          "tris": 3500,
+          "to": 40
+        },
+        {
+          "tris": 1000,
+          "to": 135
+        }
+      ],
+      "aimHands": true,
+      "aimShoulders": true,
+      "group": "man",
+      "mixamo": true
+    },
+    {
+      "id": "mh_female_thin",
+      "src": "female_thin.fbx",
+      "scene": "res://characters/mh_src/female_thin.fbx",
+      "paint": "look",
+      "sex": "f",
+      "standIn": false,
+      "retarget": true,
+      "weight": 0,
+      "parts": false,
+      "lods": [
+        {
+          "tris": 26756,
+          "to": 8
+        },
+        {
+          "tris": 3500,
+          "to": 40
+        },
+        {
+          "tris": 1000,
+          "to": 135
+        }
+      ],
+      "aimHands": true,
+      "aimShoulders": true,
+      "group": "woman",
+      "mixamo": true
+    },
+    {
+      "id": "mh_male_muscle",
+      "src": "male_muscle.fbx",
+      "scene": "res://characters/mh_src/male_muscle.fbx",
+      "paint": "look",
+      "sex": "m",
+      "standIn": false,
+      "retarget": true,
+      "weight": 0,
+      "parts": false,
+      "lods": [
+        {
+          "tris": 26756,
+          "to": 8
+        },
+        {
+          "tris": 3500,
+          "to": 40
+        },
+        {
+          "tris": 1000,
+          "to": 135
+        }
+      ],
+      "aimHands": true,
+      "aimShoulders": true,
+      "group": "man",
+      "mixamo": true
+    },
+    {
+      "id": "mh_female_muscle",
+      "src": "female_muscle.fbx",
+      "scene": "res://characters/mh_src/female_muscle.fbx",
+      "paint": "look",
+      "sex": "f",
+      "standIn": false,
+      "retarget": true,
+      "weight": 0,
+      "parts": false,
+      "lods": [
+        {
+          "tris": 26756,
+          "to": 8
+        },
+        {
+          "tris": 3500,
+          "to": 40
+        },
+        {
+          "tris": 1000,
+          "to": 135
+        }
+      ],
+      "aimHands": true,
+      "aimShoulders": true,
+      "group": "woman",
+      "mixamo": true
+    },
+    {
+      "id": "mh_male_middle",
+      "src": "male_middle.fbx",
+      "scene": "res://characters/mh_src/male_middle.fbx",
+      "paint": "look",
+      "sex": "m",
+      "standIn": false,
+      "retarget": true,
+      "weight": 0,
+      "parts": false,
+      "lods": [
+        {
+          "tris": 26756,
+          "to": 8
+        },
+        {
+          "tris": 3500,
+          "to": 40
+        },
+        {
+          "tris": 1000,
+          "to": 135
+        }
+      ],
+      "aimHands": true,
+      "aimShoulders": true,
+      "group": "man",
+      "mixamo": true
+    },
+    {
+      "id": "mh_female_middle",
+      "src": "female_middle.fbx",
+      "scene": "res://characters/mh_src/female_middle.fbx",
+      "paint": "look",
+      "sex": "f",
+      "standIn": false,
+      "retarget": true,
+      "weight": 0,
+      "parts": false,
+      "lods": [
+        {
+          "tris": 26756,
+          "to": 8
+        },
+        {
+          "tris": 3500,
+          "to": 40
+        },
+        {
+          "tris": 1000,
+          "to": 135
+        }
+      ],
+      "aimHands": true,
+      "aimShoulders": true,
+      "group": "woman",
+      "mixamo": true
+    },
+    {
+      "id": "mh_mix_mf25",
+      "blend": {
+        "a": "male.fbx",
+        "b": "female.fbx",
+        "w": 0.25
+      },
+      "paint": "look",
+      "sex": "m",
+      "standIn": false,
+      "retarget": true,
+      "weight": 0,
+      "parts": false,
+      "lods": [
+        {
+          "tris": 26756,
+          "to": 8
+        },
+        {
+          "tris": 3500,
+          "to": 40
+        },
+        {
+          "tris": 1000,
+          "to": 135
+        }
+      ],
+      "aimHands": true,
+      "aimShoulders": true,
+      "group": "man",
+      "mixamo": true
+    },
+    {
+      "id": "mh_mix_mf75",
+      "blend": {
+        "a": "male.fbx",
+        "b": "female.fbx",
+        "w": 0.75
+      },
+      "paint": "look",
+      "sex": "f",
+      "standIn": false,
+      "retarget": true,
+      "weight": 0,
+      "parts": false,
+      "lods": [
+        {
+          "tris": 26756,
+          "to": 8
+        },
+        {
+          "tris": 3500,
+          "to": 40
+        },
+        {
+          "tris": 1000,
+          "to": 135
+        }
+      ],
+      "aimHands": true,
+      "aimShoulders": true,
+      "group": "woman",
+      "mixamo": true
+    },
+    {
+      "id": "mh_mix_male_heavy50",
+      "blend": {
+        "a": "male.fbx",
+        "b": "male_heavy.fbx",
+        "w": 0.5
+      },
+      "paint": "look",
+      "sex": "m",
+      "standIn": false,
+      "retarget": true,
+      "weight": 0,
+      "parts": false,
+      "lods": [
+        {
+          "tris": 26756,
+          "to": 8
+        },
+        {
+          "tris": 3500,
+          "to": 40
+        },
+        {
+          "tris": 1000,
+          "to": 135
+        }
+      ],
+      "aimHands": true,
+      "aimShoulders": true,
+      "group": "man",
+      "mixamo": true
+    },
+    {
+      "id": "mh_mix_middle_heavy",
+      "blend": {
+        "a": "male_middle.fbx",
+        "b": "male_heavy.fbx",
+        "w": 0.5
+      },
+      "paint": "look",
+      "sex": "m",
+      "standIn": false,
+      "retarget": true,
+      "weight": 0,
+      "parts": false,
+      "lods": [
+        {
+          "tris": 26756,
+          "to": 8
+        },
+        {
+          "tris": 3500,
+          "to": 40
+        },
+        {
+          "tris": 1000,
+          "to": 135
+        }
+      ],
+      "aimHands": true,
+      "aimShoulders": true,
+      "group": "man",
+      "mixamo": true
+    },
+    {
+      "id": "mh_mix_old_thin_f",
+      "blend": {
+        "a": "female_old.fbx",
+        "b": "female_thin.fbx",
+        "w": 0.5
+      },
+      "paint": "look",
+      "sex": "f",
+      "standIn": false,
+      "retarget": true,
+      "weight": 0,
+      "parts": false,
+      "lods": [
+        {
+          "tris": 26756,
+          "to": 8
+        },
+        {
+          "tris": 3500,
+          "to": 40
+        },
+        {
+          "tris": 1000,
+          "to": 135
+        }
+      ],
+      "aimHands": true,
+      "aimShoulders": true,
+      "group": "woman",
+      "mixamo": true
+    },
+    {
+      "id": "mh_mix_old_thin_m",
+      "blend": {
+        "a": "male_old.fbx",
+        "b": "male_thin.fbx",
+        "w": 0.5
+      },
+      "paint": "look",
+      "sex": "m",
+      "standIn": false,
+      "retarget": true,
+      "weight": 0,
+      "parts": false,
+      "lods": [
+        {
+          "tris": 26756,
+          "to": 8
+        },
+        {
+          "tris": 3500,
+          "to": 40
+        },
+        {
+          "tris": 1000,
+          "to": 135
+        }
+      ],
+      "aimHands": true,
+      "aimShoulders": true,
+      "group": "man",
+      "mixamo": true
     }
   ],
   "clips": {
@@ -422,5 +1082,52 @@
         "talk"
       ]
     }
+  },
+  "mhClips": {
+    "jog": {
+      "src": "mx:jogging",
+      "kind": "walk",
+      "fps": 30,
+      "tags": [
+        "jog"
+      ]
+    },
+    "squat": {
+      "src": "mx:crouching_idle",
+      "kind": "squat",
+      "fps": 12,
+      "tags": [
+        "squat"
+      ]
+    }
+  },
+  "heights": {
+    "_doc": "P2-702: the Delhi height range (m) of each row group; a row's rest height must fall in it (crowd_lineup prints the table). Adults from NFHS-5 Delhi spreads (men about 1.65, women about 1.52 on average); teens and kids from the task (teen boys 1.50 to 1.70, teen girls 1.48 to 1.62, kids 1.20 to 1.40).",
+    "man": [
+      1.55,
+      1.85
+    ],
+    "woman": [
+      1.45,
+      1.7
+    ],
+    "teen_boy": [
+      1.5,
+      1.7
+    ],
+    "teen_girl": [
+      1.48,
+      1.62
+    ],
+    "kid": [
+      1.2,
+      1.4
+    ]
+  },
+  "mhFps": {
+    "walk": 24,
+    "stand": 10,
+    "sit": 10,
+    "squat": 10
   }
 }

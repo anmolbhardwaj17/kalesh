@@ -8,9 +8,12 @@ extends SceneTree
 
 const Bake := preload("res://characters/crowd/crowd_bake.gd")
 const Looks := preload("res://characters/crowd/crowd_looks.gd")
+const Blend := preload("res://characters/crowd/crowd_blend.gd")
 const DATA := "res://data/people/bodies.json"
+const MH_SRC := "res://characters/mh_src/"
 
 var _ran := false
+var _clips_done := {}
 
 
 func _process(_d: float) -> bool:
@@ -38,11 +41,32 @@ func _build() -> String:
 		var id := str(b.id)
 		if not only.is_empty() and not only.has(id):
 			continue
-		var ps := load(str(b.scene)) as PackedScene
-		if ps == null:
-			return "body %s: no scene %s" % [id, b.scene]
 		var t0 := Time.get_ticks_msec()
-		var scene := ps.instantiate()
+		var scene := _scene(b)
+		if scene == null:
+			return "body %s: no scene %s" % [id, _scene_path(b, "a")]
+		# P2-702: a blend of two delivered MakeHuman bodies and a row height (a teen or a kid made Delhi tall), made in
+		# the rest pose before the bake (crowd_blend.gd)
+		var blend: Dictionary = b.get("blend", {})
+		if not blend.is_empty() or float(b.get("height", 0.0)) > 0.0:
+			var other: Node = null
+			if not blend.is_empty():
+				var pb := load(_scene_path(b, "b")) as PackedScene
+				if pb == null:
+					scene.free()
+					return "body %s: no scene %s" % [id, _scene_path(b, "b")]
+				other = pb.instantiate()
+			var br := Blend.apply(scene, other, float(blend.get("w", 0.0)), float(b.get("height", 0.0)))
+			if other != null:
+				other.free()
+			if not br.ok:
+				scene.free()
+				return "body %s: blend: %s" % [id, br.error]
+			var worst := 0.0
+			for bone: String in br.heads:
+				worst = maxf(worst, ((br.heads[bone] as Array)[0] as Vector3).distance_to((br.heads[bone] as Array)[1]))
+			print("blend %s: %s, scale %.4f, height %.3f m (sources %s m); hand and foot heads off the sources' mean %.2f mm at most" % [id,
+				("%s + %s at %.2f" % [blend.a, blend.b, float(blend.w)]) if not blend.is_empty() else "no blend", br.scale, br.height, str(br.from), worst * 1000.0])
 		# P2-650: a body painted from looks gets the near detail (crowd_parts.gd) at the looks' eye line
 		var opts := {}
 		if str(b.get("paint", "look")) == "look" and bool(b.get("parts", true)):
@@ -51,22 +75,41 @@ func _build() -> String:
 		# P2-701: a row may add clips of its own (`clips`, merged over the shared table) and its own `lods`, whose
 		# triangles are then a ceiling per level
 		var clips: Dictionary = (data.clips as Dictionary).duplicate()
+		# P2-702: a row with `mixamo` plays the Mixamo clips only (mh_clips)
+		if bool(b.get("mixamo", false)):
+			clips = mh_clips(data, b)
 		clips.merge(b.get("clips", {}), true)
 		var lods: Array = b.get("lods", data.lods)
 		if b.has("lods"):
 			opts["cap"] = true
 		opts["hands"] = bool(b.get("aimHands", false))
 		opts["shoulders"] = bool(b.get("aimShoulders", false))
+		# P2-702: a MakeHuman row stores its poses as quaternions and its mesh lean (crowd_bake.gd opts quat and lean, packed by crowd_pack.gd)
+		if b.has("src") or b.has("blend"):
+			opts["quat"] = true
+			opts["lean"] = not bool(opts.get("parts", false))
 		var r := Bake.bake(scene, clips, lods, bool(b.get("retarget", false)), opts)
 		scene.free()
 		if not r.ok:
 			return "body %s: %s" % [id, r.error]
+		# P2-702: the clips (bone image and table) go to <body>_clips.res once per body, shared by that body's outfit rows;
+		# the row's file keeps its meshes and names the clip file
+		var body := str(b.get("body", id))
+		var clips_file := out_dir + body + "_clips.res"
+		if not _clips_done.has(body):
+			var cr := Resource.new()
+			cr.set_meta("crowd_clips", {"body": body, "bones": r.bones, "clips": r.clips, "binds": r.binds, "bone_texels": r.bone_texels,
+				"source": "Built by characters/tools/build_crowd.gd from %s" % _scene_path(b, "a")})
+			var ce := ResourceSaver.save(cr, clips_file, ResourceSaver.FLAG_COMPRESS)
+			if ce != OK:
+				return "body %s: clip save failed (%d)" % [id, ce]
+			_clips_done[body] = true
 		var res := Resource.new()
 		res.set_meta("crowd", {
-			"id": id, "meshes": r.meshes, "bones": r.bones, "clips": r.clips, "binds": r.binds, "rest_height": r.rest_height,
+			"id": id, "meshes": r.meshes, "clips_file": clips_file, "body": body, "binds": r.binds, "bone_texels": r.bone_texels, "rest_height": r.rest_height,
 			"lod_tris": r.lod_tris, "lod_to": r.lod_to, "paint": str(b.get("paint", "look")), "sex": str(b.get("sex", "m")),
 			"stand_in": bool(b.get("standIn", false)), "weight": float(b.get("weight", 1.0)), "has_uv": r.has_uv, "albedo": str(b.get("albedo", "")), "tailor": b.get("tailor", {}), "axes": r.axes,
-			"source": "Built by characters/tools/build_crowd.gd from %s" % b.scene,
+			"source": "Built by characters/tools/build_crowd.gd from %s" % _scene_path(b, "a"),
 		})
 		var e := ResourceSaver.save(res, out_dir + id + ".res", ResourceSaver.FLAG_COMPRESS)
 		if e != OK:
@@ -74,9 +117,42 @@ func _build() -> String:
 		var img: Image = r.bones
 		print("body %s: %d vertices, levels %s triangles, %d binds, bone image %d x %d, height %.3f m, %d ms" % [id, r.vertices,
 			str(r.lod_tris), r.binds, img.get_width(), img.get_height(), r.rest_height, Time.get_ticks_msec() - t0])
-		print("body %s: parts %s" % [id, str(r.get("parts", {}))])
+		print("body %s: parts %s, %d texels a bind, worst non-rigid %.5f" % [id, str(r.get("parts", {})), r.bone_texels, r.rigid_err])
 		for c: String in r.clips:
 			var k: Dictionary = r.clips[c]
 			print("clip %s/%s: %s rows %d+%d, %.2f s, ground %.3f, speed %.2f, seat %.2f, slide %.1f%%, feet %s, palm to the thigh %s deg" % [id, c, k.kind, k.row, k.frames, k.len, k.ground, k.speed, k.seat,
 				float(k.slide) * 100.0, str(k.feet), str(k.get("palm_in", []))])
 	return ""
+
+
+## The model scene of a row: its `scene`, or (a blend, P2-702) the MakeHuman FBX `a` or `b` of its `blend`.
+static func _scene_path(b: Dictionary, which: String) -> String:
+	var blend: Dictionary = b.get("blend", {})
+	if not blend.is_empty():
+		return MH_SRC + str(blend[which])
+	return str(b.get("scene", ""))
+
+
+static func _scene(b: Dictionary) -> Node:
+	var ps := load(_scene_path(b, "a")) as PackedScene
+	return ps.instantiate() if ps != null else null
+
+
+## P2-702: the clip table of a MakeHuman row: the shared clips, Mixamo only (owner 2026-11-29: one motion library; a
+## clip of another library is taken out or replaced by `mhClips`), each at most `mhFps` keys a second for its kind
+## (the shader blends between keys; it keeps one clip file a body within the size budget).
+static func mh_clips(data: Dictionary, b: Dictionary) -> Dictionary:
+	var out := {}
+	var shared: Dictionary = data.get("clips", {})
+	var mh: Dictionary = data.get("mhClips", {})
+	var cap: Dictionary = data.get("mhFps", {})
+	for id: String in shared:
+		if str((shared[id] as Dictionary).get("src", "")).begins_with("mx:"):
+			out[id] = (shared[id] as Dictionary).duplicate()
+	for id: String in mh:
+		out[id] = (mh[id] as Dictionary).duplicate()
+	for id: String in out:
+		var c: Dictionary = out[id]
+		if cap.has(str(c.get("kind", "stand"))):
+			c["fps"] = mini(int(c.get("fps", 24)), int(cap[str(c.kind)]))
+	return out

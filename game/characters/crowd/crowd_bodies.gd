@@ -73,9 +73,9 @@ static func prefetch() -> void:
 	for b: Dictionary in data.get("bodies", []):
 		if not on_street(b):
 			continue
-		var path := str(data.get("out", "res://characters/rig/crowd/")) + str(b.id) + ".res"
-		if ResourceLoader.exists(path) and ResourceLoader.load_threaded_get_status(path) == ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
-			ResourceLoader.load_threaded_request(path)
+		for path in _files_of(data, b):
+			if ResourceLoader.exists(path) and ResourceLoader.load_threaded_get_status(path) == ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
+				ResourceLoader.load_threaded_request(path)
 
 
 ## (P2-701) A row of bodies.json the street may draw: its `weight` (default 1) is over 0. A body with weight 0 (a
@@ -90,9 +90,39 @@ static func drop_prefetch() -> void:
 	if not (data is Dictionary):
 		return
 	for b: Dictionary in data.get("bodies", []):
-		var path := str(data.get("out", "res://characters/rig/crowd/")) + str(b.id) + ".res"
-		if ResourceLoader.load_threaded_get_status(path) != ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
-			ResourceLoader.load_threaded_get(path)
+		for path in _files_of(data, b):
+			if ResourceLoader.load_threaded_get_status(path) != ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
+				ResourceLoader.load_threaded_get(path)
+
+
+## (P2-702) A built row whose clips live in its body's clip file (rig/crowd/<body>_clips.res, shared by that body's
+## outfit rows): the row's data with the clip file's bone image, clip table and binds. A row built with its clips
+## inline (the stand-in mannequins) comes back as it is.
+static func with_clips(built: Dictionary) -> Dictionary:
+	var file := str(built.get("clips_file", ""))
+	if file == "" or built.has("bones"):
+		return built
+	if not ResourceLoader.exists(file):
+		return built
+	var c: Dictionary = _built(file).get_meta("crowd_clips", {})
+	if c.is_empty():
+		return built
+	var out := built.duplicate()
+	out["bones"] = c.bones
+	out["clips"] = c.clips
+	out["binds"] = c.binds
+	out["bone_texels"] = int(c.get("bone_texels", 3))
+	return out
+
+
+## The files a row loads: its own and (P2-702) its body's clip file when built.
+static func _files_of(data: Dictionary, b: Dictionary) -> Array[String]:
+	var out_dir := str(data.get("out", "res://characters/rig/crowd/"))
+	var files: Array[String] = [out_dir + str(b.id) + ".res"]
+	var clips := out_dir + str(b.get("body", b.id)) + "_clips.res"
+	if ResourceLoader.exists(clips):
+		files.append(clips)
+	return files
 
 
 ## A built body: from the prefetch when it was asked for (waits for it if it is still loading), else loaded now.
@@ -154,9 +184,9 @@ func add_next() -> bool:
 	if not ResourceLoader.exists(path):
 		error = "body %s is not built (%s): run node tools/characters/crowd_build.mjs" % [path.get_file().get_basename(), path]
 		return false
-	var built: Dictionary = _built(path).get_meta("crowd", {})
-	if built.is_empty():
-		error = "%s has no crowd data" % path
+	var built: Dictionary = with_clips(_built(path).get_meta("crowd", {}))
+	if built.is_empty() or not built.has("bones"):
+		error = "%s has no crowd data (or its clip file %s is missing)" % [path, str(built.get("clips_file", ""))]
 		return false
 	_add_body(built, _bounds)
 	return true
@@ -187,6 +217,8 @@ func _add_body(built: Dictionary, bounds: AABB) -> void:
 	mat.shader = SHADER
 	mat.set_shader_parameter("bone_tex", ImageTexture.create_from_image(img))
 	mat.set_shader_parameter("bone_size", Vector2(img.get_width(), img.get_height()))
+	# P2-702: a MakeHuman body's poses are quaternions and translations (2 texels a bind)
+	mat.set_shader_parameter("bone_quat", 1.0 if int(built.get("bone_texels", 3)) == 2 else 0.0)
 	mat.set_shader_parameter("look_tex", _look_tex)
 	mat.set_shader_parameter("paint_albedo", 1.0 if str(built.get("paint", "look")) == "albedo" else 0.0)
 	var tl: Dictionary = built.get("tailor", {})

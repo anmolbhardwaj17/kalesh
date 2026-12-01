@@ -8,6 +8,7 @@ extends RefCounted
 
 const Looks := preload("res://characters/crowd/crowd_looks.gd")
 const Bake := preload("res://characters/crowd/crowd_bake.gd")
+const CrowdBodiesScript := preload("res://characters/crowd/crowd_bodies.gd")
 const Spots := preload("res://ai/people_spots.gd")
 const Walk := preload("res://ai/people_walk.gd")
 const Scan := preload("res://ai/people_scan.gd")
@@ -424,27 +425,44 @@ func test_crowd_bodies_are_built_and_a_new_model_drops_in() -> void:
 		t.ok(ResourceLoader.exists(path), "%s is built (node tools/characters/crowd_build.mjs)" % path)
 		if not ResourceLoader.exists(path):
 			continue
-		var built: Dictionary = (load(path) as Resource).get_meta("crowd", {})
+		# P2-702: a MakeHuman row's clips live in its body's clip file
+		var built: Dictionary = CrowdBodiesScript.with_clips((load(path) as Resource).get_meta("crowd", {}))
+		t.ok(built.has("bones") and built.has("clips"), "%s: its clips are found (inline or in %s)" % [b.id, str(built.get("clips_file", "its own file"))])
+		if not built.has("clips"):
+			continue
 		t.ok((built.get("meshes", []) as Array).size() == (data.lods as Array).size(), "%s has a mesh for each detail level" % b.id)
 		var tris: PackedInt32Array = built.lod_tris
 		# P2-701: a row with its own lods (a MakeHuman body) keeps under its own ceilings
 		var near_max := int((b.lods[0] as Dictionary).tris) if b.has("lods") else 9000
 		var far_max := int((b.lods[-1] as Dictionary).tris) if b.has("lods") else 1200
 		t.ok(tris[0] <= near_max and tris[tris.size() - 1] <= far_max, "%s: the near level is under %d triangles and the far one under %d (%s)" % [b.id, near_max, far_max, str(tris)])
+		# P2-702: a `mixamo` row has the shared Mixamo clips (and mhClips) only: owner 2026-11-29, one motion library
+		var mixamo := bool(b.get("mixamo", false))
 		for c: String in data.clips:
-			t.ok((built.clips as Dictionary).has(c), "%s has the clip %s" % [b.id, c])
+			var mx := str((data.clips[c] as Dictionary).src).begins_with("mx:")
+			if mixamo and not mx:
+				t.ok(not (built.clips as Dictionary).has(c), "%s (Mixamo only) leaves out %s of another library" % [b.id, c])
+			else:
+				t.ok((built.clips as Dictionary).has(c), "%s has the clip %s" % [b.id, c])
+		if mixamo:
+			for c: String in built.clips:
+				t.ok(str((built.clips[c] as Dictionary).get("src", "mx:")).begins_with("mx:"), "%s/%s is a Mixamo clip" % [b.id, c])
 		for c: String in built.clips:
 			var k: Dictionary = built.clips[c]
 			if str(k.kind) == "walk":
 				# P2-701: a jog (tag jog) runs faster than a walk
 				var top := 5.0 if (k.tags as Array).has("jog") else 2.0
-				t.ok(float(k.speed) > 0.7 and float(k.speed) < top, "%s/%s: a walk's own speed is a walk (%.2f m/s)" % [b.id, c, k.speed])
+				# P2-702: a kid's stride is shorter: the floor goes with the body's height (0.7 m/s at 1.729 m)
+				t.ok(float(k.speed) > 0.7 * minf(1.0, float(built.rest_height) / 1.729) and float(k.speed) < top, "%s/%s: a walk's own speed is a walk (%.2f m/s)" % [b.id, c, k.speed])
 			if str(k.kind) == "sit":
-				t.ok(float(k.seat) > 0.35 and float(k.seat) < 0.6, "%s/%s: a sit's seat is chair high (%.2f m)" % [b.id, c, k.seat])
+				# P2-702: a kid's chair is lower: the range goes with the body's height (1.729 m: 0.35 to 0.6 m)
+				var hs := float(built.rest_height) / 1.729
+				t.ok(float(k.seat) > 0.35 * hs and float(k.seat) < 0.6 * hs, "%s/%s: a sit's seat is chair high (%.2f m)" % [b.id, c, k.seat])
 			if str(k.kind) == "stand":
 				t.ok(absf(float(k.ground)) < 0.1, "%s/%s: a standing clip stands near the origin's height" % [b.id, c])
 		var img: Image = built.bones
-		t.ok(img.get_width() == int(built.binds) * 3, "%s: the bone image is three texels a bind wide" % b.id)
+		var texels := int(built.get("bone_texels", 3))
+		t.ok(img.get_width() == int(built.binds) * texels, "%s: the bone image is %d texels a bind wide" % [b.id, texels])
 	# a model that keeps another rest (a lead's, as the owner's crowd models will) goes through the same bake
 	var lead := "res://characters/rig/lead_danny.scn"
 	if ResourceLoader.exists(lead):
@@ -463,7 +481,8 @@ func test_crowd_parts_on_near_levels_only() -> void:
 	var data := _json("res://data/people/bodies.json")
 	var looks := Looks.data()
 	for b: Dictionary in data.bodies:
-		if str(b.get("paint", "look")) != "look":
+		# P2-702: only bodies that carry parts (the stand-ins; a MakeHuman row has `parts` false and its own head)
+		if str(b.get("paint", "look")) != "look" or not bool(b.get("parts", true)):
 			continue
 		var scene := (load(str(b.scene)) as PackedScene).instantiate()
 		var sex := str(b.sex)
