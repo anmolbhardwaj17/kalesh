@@ -1609,3 +1609,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-01 23:46 [P2-745] start (attempt 1): Ground shader path for surface sets behind --surfaces=sets
 - 2026-12-01 23:49 [P2-762] partial: Critic: f_long 6.5 (ragged hem, now share 0), f_bob and grey, white, henna 6.94 (0.06 under 7.0); crowd_woman_a 6.94; skin_cost not judged (no quiet window) (follow-up P2-712, lane main)
 - 2026-12-01 23:50 [P2-707] start (attempt 1): Western everyday wear, set 1: shirts, tees, jeans, trousers, shorts and shoes
+- 2026-12-02 00:18 mentor message mmx51vhg4 handled (triage answer): Honest: the crowd at 5 to 15 m can read as believable people; at 1.5 m they look like a good indie game, not Watch Dogs 2. Critic scores sit near 7.0. The gap is skin and cloth detail maps, hair quality and face variety, not the bodies. The leads need the extra work, through the P2-712 authoring path.
