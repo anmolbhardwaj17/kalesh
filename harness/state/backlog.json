@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:16:04.407Z",
+  "updated": "2026-12-01T20:16:04.634Z",
   "phases": [
     {
       "id": "P0",
@@ -24505,7 +24505,7 @@
     },
     {
       "id": "P2-613",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Batch zone sheets B18 (Farmhouses): HM-07, HM-S1: blueprint places, fixed views and one delta list",
       "desc": "District prep lane (mode DISTRICT PREP LANE, owner 2026-11-27: \"it should not miss out anything. It should be a proper district planning.\"): light work only, data, photos and docs; no bake, no layers pass, no edits to game/ code or baked tiles; anything that needs a game run takes the heavy lock and stays short. Plan: harness/design/ZONE_BATCHES.md (P2-577). Batch B18 of ZONE_BATCHES.md, shared look (building sets) walled_compounds. Zones, from harness/design/map/block_sheet.json: HM-07 Shehnai Farms (reach A, farmhouse belt, wedding venue; box_km [-4.25,-4,-6.25,-6]; anchor: A lit gate with a horse and a brass band; interiors: The lawn and the stage. schedule nightlife; missions M32; also Baraat chase. Chain 3 last ride. M32 passes.) | HM-S1 Khanna's farmhouse, Amrai Lane (reach S, farmhouse belt; box_km [-3.5,-3.25,-5.75,-5.5]; anchor: A high wall with bougainvillea and two cameras; interiors: House: hall, study, pool lawn, kennels. schedule set; missions M27; also M27.). Work like P2-366 (PD-02, 24 minutes with its references ready): (1) a blueprint place per zone in harness/data/blueprints/<area>.json (format _format.json): plots, the street section of every lane against final_network.json, the anchor, sightlines, per100m props and life; (2) checkable facts per zone in the area facts file; (3) a record per zone in harness/data/zone_views.json (shape in its _format) with 6 to 8 eye views and 1 top view inside the zone's box_km; the mission sets HM-S1 get 3 or 4 views of their outside and approach only (their interiors come with their missions), and their board views <zone>_<view>_<light> at hours 15, 19 and 22 in benchmark.json; (4) one delta list for the batch: at most 6 kinds the plots want that the library lacks, with a planned source each, the rest polish rows, and every shop trade with a card id; (5) a draft plan harness/state/plan_B18.json of the batch's build tasks and its gate by the recipe in ZONE_BATCHES.md (fronts and ground per zone, the anchor per zone, one delta props round with one critic batch, dressing and life per zone, lights by the hour for the batch, one zone gate), each with 3 to 5 own acceptance lines naming its zone's fixed views, for the planner to add. Outside the pilot set today: HM-07, HM-S1 (the frame bake has roads and ground, no buildings): draw plots from the map data; they are checked again when the composite carries real buildings (the Buildings and plots beyond the pilot task named in deps). Pillar: The city opens up.",
       "accept": [
