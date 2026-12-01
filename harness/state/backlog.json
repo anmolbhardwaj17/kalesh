@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:19.913Z",
+  "updated": "2026-12-01T20:15:20.138Z",
   "phases": [
     {
       "id": "P0",
@@ -2472,7 +2472,7 @@
     },
     {
       "id": "P2-008",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Art cards: the pilot hero landmarks",
       "desc": "Cards on the dashboard with prompts and reference notes for the pilot heroes and the first signature: the Connaught Place circle blocks, India Gate, Red Fort (Lahori Gate front and walls) and Jama Masjid. Use the style anchors and technical tails of STYLE_BIBLE.md \"AI image prompts\" and \"Landmark and kit prompts\", the hero model limits of DELHI_WORLD.md section 10 (HM2), and 3 or more cited reference photos per card from the area sheets. Card ids match the registry ids so ingest replaces the stand-in. Order the batch so Anmol can make the most useful ones first. Nothing waits for these: the stand-ins of P2-007 carry the game. Pillar: the city opens up.",
       "accept": [
