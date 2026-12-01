@@ -1,5 +1,5 @@
 {
-  "_doc": "The wardrobe of the MakeHuman crowd (P2-703, plan P2-697 step 4). One row a garment of the owner's MakeHuman packs (assets_inbox/characters_raw/makehuman_2026-11-28/packs, gitignored): pack and asset (the .mhclo folder in the zip), licence and author exactly as game/data/people/mh_licences.json has them (a CC-BY row also needs its author in game/data/credits.json; tools/characters/mh_dress.mjs and its tests refuse a row missing either), slot (top, bottom, feet, over, head, hand), hides (the body regions its delete group removes from the skin under it), colour (the look channel that tints it in crowd_body.gdshader; the slot index rides in the mesh's vertex colour red, slot / 8), sex (the bodies it is made for: m, f or any) and fits (the bodies it was fitted to by the last mh_dress.mjs run, written by the tool). outfits: the garment sets mh_dress.mjs fits to every body (an outfit row of game/data/people/bodies.json per body and outfit, the body's clip file shared). A new garment: add its row and an outfit, run node tools/characters/mh_dress.mjs, then node tools/characters/crowd_build.mjs.",
+  "_doc": "The wardrobe of the MakeHuman crowd (P2-703, plan P2-697 step 4). One row a garment of the owner's MakeHuman packs (assets_inbox/characters_raw/makehuman_2026-11-28/packs, gitignored): pack and asset (the .mhclo folder in the zip), licence and author exactly as game/data/people/mh_licences.json has them (a CC-BY row also needs its author in game/data/credits.json; tools/characters/mh_dress.mjs and its tests refuse a row missing either), slot (top, bottom, feet, over, head, hand), hides (the body regions its delete group removes from the skin under it), colour (the look channel that tints it in crowd_body.gdshader; the slot index rides in the mesh's vertex colour red, slot / 8), sex (the bodies it is made for: m, f or any) and fits (the bodies it was fitted to by the last mh_dress.mjs run, written by the tool). outfits: the garment sets mh_dress.mjs fits to every body (an outfit row of game/data/people/bodies.json per body and outfit, the body's clip file shared). A new garment: add its row and an outfit, run node tools/characters/mh_dress.mjs, then node tools/characters/crowd_build.mjs. P2-707: an outfit may name its family (shirt_trousers, tee_jeans, polo_trousers, tee_shorts), the delivered bodies it fits and a near ceiling (body triangles of the near level, the face parts added on top); a garment row may be tucked (worn under the bottom's waist; shirt_office_m), and channels names the look channels that colour it (top and top2 carry the pattern: plain, stripes, checks, small print). subdiv: a low poly garment (made for a normal map the crowd never reads) is subdivided that many times right after its fit.",
   "slots": [
     "skin",
     "top",
@@ -125,6 +125,258 @@
         "teen_boy",
         "teen_girl"
       ]
+    },
+    {
+      "id": "polo_m",
+      "pack": "shirts01",
+      "asset": "namuhekam_male_polo_shirt",
+      "licence": "CC0",
+      "author": "namuhekam",
+      "slot": "top",
+      "hides": [
+        "torso",
+        "upper_arm"
+      ],
+      "colour": "top",
+      "sex": "m",
+      "channels": [
+        "top",
+        "top2"
+      ],
+      "fits": [
+        "male",
+        "male_heavy",
+        "male_middle"
+      ]
+    },
+    {
+      "id": "shirt_untucked_m",
+      "pack": "shirts02",
+      "asset": "elvs_male_shirt_untucked_bd1",
+      "licence": "CC-BY",
+      "author": "Elvaerwyn",
+      "slot": "top",
+      "hides": [
+        "torso",
+        "arm"
+      ],
+      "colour": "top",
+      "sex": "m",
+      "channels": [
+        "top",
+        "top2"
+      ],
+      "fits": [
+        "male",
+        "male_middle",
+        "male_old",
+        "male_thin"
+      ]
+    },
+    {
+      "id": "shirt_office_m",
+      "pack": "shirts02",
+      "asset": "elvs_male_shirt_tie_tucked1",
+      "licence": "CC-BY",
+      "author": "Elvaerwyn",
+      "slot": "top",
+      "hides": [
+        "torso",
+        "arm"
+      ],
+      "colour": "top",
+      "sex": "m",
+      "tucked": true,
+      "channels": [
+        "top",
+        "top2"
+      ],
+      "fits": [
+        "male",
+        "male_middle",
+        "male_old",
+        "male_thin"
+      ]
+    },
+    {
+      "id": "cargo",
+      "pack": "pants01",
+      "asset": "cortu_cargo_pants",
+      "licence": "CC0",
+      "author": "Cortu",
+      "slot": "bottom",
+      "hides": [
+        "hips",
+        "leg"
+      ],
+      "colour": "bottom",
+      "sex": "any",
+      "channels": [
+        "bottom"
+      ],
+      "fits": [
+        "male",
+        "male_heavy",
+        "male_middle"
+      ],
+      "subdiv": 2
+    },
+    {
+      "id": "jeans_straight",
+      "pack": "pants02",
+      "asset": "elvs_jeans_straight_leg",
+      "licence": "CC-BY",
+      "author": "Elvaerwyn",
+      "slot": "bottom",
+      "hides": [
+        "hips",
+        "leg"
+      ],
+      "colour": "bottom",
+      "sex": "any",
+      "channels": [
+        "bottom"
+      ],
+      "fits": [
+        "female",
+        "female_heavy",
+        "male",
+        "male_thin",
+        "teen_boy",
+        "teen_girl"
+      ]
+    },
+    {
+      "id": "trousers_m",
+      "pack": "pants02",
+      "asset": "mindfront_male_trousers_1",
+      "licence": "CC-BY",
+      "author": "Mindfront",
+      "slot": "bottom",
+      "hides": [
+        "hips",
+        "leg"
+      ],
+      "colour": "bottom",
+      "sex": "m",
+      "channels": [
+        "bottom"
+      ],
+      "fits": [
+        "male",
+        "male_middle",
+        "male_old",
+        "male_thin"
+      ]
+    },
+    {
+      "id": "shorts_trouser_m",
+      "pack": "pants03",
+      "asset": "elvs_male_trouser_short_1",
+      "licence": "CC-BY",
+      "author": "Elvaerwyn",
+      "slot": "bottom",
+      "hides": [
+        "hips",
+        "thigh"
+      ],
+      "colour": "bottom",
+      "sex": "m",
+      "channels": [
+        "bottom"
+      ],
+      "fits": [
+        "kid_boy",
+        "male",
+        "teen_boy"
+      ]
+    },
+    {
+      "id": "sneakers",
+      "pack": "shoes02",
+      "asset": "punkduck_comfortable_sneakers",
+      "licence": "CC-BY",
+      "author": "punkduck",
+      "slot": "feet",
+      "hides": [
+        "foot"
+      ],
+      "colour": "shoe",
+      "sex": "any",
+      "channels": [
+        "shoe"
+      ],
+      "fits": [
+        "female",
+        "female_heavy",
+        "male",
+        "male_thin",
+        "teen_boy",
+        "teen_girl"
+      ]
+    },
+    {
+      "id": "flipflops",
+      "pack": "shoes02",
+      "asset": "elvs_male_flip_flop_sandals1",
+      "licence": "CC-BY",
+      "author": "Elvaerwyn",
+      "slot": "feet",
+      "hides": [
+        "foot"
+      ],
+      "colour": "shoe",
+      "sex": "any",
+      "channels": [
+        "shoe"
+      ],
+      "fits": [
+        "kid_boy"
+      ]
+    },
+    {
+      "id": "sandals",
+      "pack": "shoes02",
+      "asset": "dressupdoc_sandals1",
+      "licence": "CC-BY",
+      "author": "DressUpDoc",
+      "slot": "feet",
+      "hides": [
+        "foot"
+      ],
+      "colour": "shoe",
+      "sex": "any",
+      "channels": [
+        "shoe"
+      ],
+      "fits": [
+        "male",
+        "male_heavy",
+        "male_middle",
+        "teen_boy"
+      ]
+    },
+    {
+      "id": "monk_m",
+      "pack": "shoes02",
+      "asset": "mindfront_shoes_monk_strap_male",
+      "licence": "CC-BY",
+      "author": "Mindfront",
+      "slot": "feet",
+      "hides": [
+        "foot"
+      ],
+      "colour": "shoe",
+      "sex": "m",
+      "channels": [
+        "shoe"
+      ],
+      "fits": [
+        "male",
+        "male_middle",
+        "male_old",
+        "male_thin"
+      ]
     }
   ],
   "outfits": [
@@ -135,7 +387,8 @@
         "pants_wool",
         "shoes_cloth"
       ],
-      "sex": "m"
+      "sex": "m",
+      "near": 13000
     },
     {
       "id": "o1f",
@@ -144,7 +397,133 @@
         "pants_wool",
         "shoes_cloth"
       ],
-      "sex": "f"
+      "sex": "f",
+      "near": 13000
+    },
+    {
+      "id": "o2m",
+      "family": "tee_jeans",
+      "items": [
+        "tee_crude_m",
+        "jeans_straight",
+        "sneakers"
+      ],
+      "sex": "m",
+      "bodies": [
+        "male",
+        "male_thin",
+        "teen_boy"
+      ],
+      "near": 13000,
+      "blends": false,
+      "look": "tee_jeans"
+    },
+    {
+      "id": "o3m",
+      "family": "shirt_trousers",
+      "items": [
+        "shirt_untucked_m",
+        "trousers_m",
+        "monk_m"
+      ],
+      "sex": "m",
+      "bodies": [
+        "male",
+        "male_old",
+        "male_thin",
+        "male_middle"
+      ],
+      "near": 13000,
+      "blends": false,
+      "look": "shirt_out"
+    },
+    {
+      "id": "o4m",
+      "family": "shirt_trousers",
+      "items": [
+        "shirt_office_m",
+        "trousers_m",
+        "monk_m"
+      ],
+      "sex": "m",
+      "bodies": [
+        "male",
+        "male_old",
+        "male_thin",
+        "male_middle"
+      ],
+      "near": 13000,
+      "blends": false,
+      "look": "shirt_office"
+    },
+    {
+      "id": "o5m",
+      "family": "polo_trousers",
+      "items": [
+        "polo_m",
+        "cargo",
+        "sandals"
+      ],
+      "sex": "m",
+      "bodies": [
+        "male",
+        "male_heavy",
+        "male_middle"
+      ],
+      "near": 13000,
+      "blends": false,
+      "look": "polo_trousers"
+    },
+    {
+      "id": "o6m",
+      "family": "tee_shorts",
+      "items": [
+        "tee_crude_m",
+        "shorts_trouser_m",
+        "sandals"
+      ],
+      "sex": "m",
+      "bodies": [
+        "teen_boy",
+        "male"
+      ],
+      "near": 13000,
+      "blends": false,
+      "look": "tee_shorts"
+    },
+    {
+      "id": "o7m",
+      "family": "tee_shorts",
+      "items": [
+        "tee_crude_m",
+        "shorts_trouser_m",
+        "flipflops"
+      ],
+      "sex": "m",
+      "bodies": [
+        "kid_boy"
+      ],
+      "near": 13000,
+      "blends": false,
+      "look": "tee_shorts"
+    },
+    {
+      "id": "o2f",
+      "family": "tee_jeans",
+      "items": [
+        "tee_crude_f",
+        "jeans_straight",
+        "sneakers"
+      ],
+      "sex": "f",
+      "bodies": [
+        "female",
+        "female_heavy",
+        "teen_girl"
+      ],
+      "near": 13000,
+      "blends": false,
+      "look": "top_jeans"
     }
   ]
 }

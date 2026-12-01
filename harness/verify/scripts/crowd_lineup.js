@@ -205,6 +205,20 @@ if (P.bodyset) {
 // P2-703: `dress` [outfit row ids] (bodies dressed by tools/characters/mh_dress.mjs): each alone, painted from a look
 // (seed 7), standing (idle_a), at its rest height; shots dress_close_<id>_front and _back at 1.5 m (fov 62, the whole
 // body: the hems at the waist and ankle and the collar in one frame), the camera at hip height.
+// P2-707: `dressPose` <row id> stages that dressed row's 1.5 m front view (the dress shots' camera, its family's look
+// from `dressLooks`, seed `dressSeed`, black hair in the sex's first style) and shoots nothing: the wear board views of
+// harness/look_proof/poses.json
+if (P.dressPose) {
+  const DAT = [AT[0], AT[1], AT[2] - 40];
+  const id = P.dressPose;
+  const looks = P.dressLooks && P.dressLooks[id] ? { looks: [P.dressLooks[id]] } : {};
+  const pin = { hair: [/female|girl/.test(id) ? 4 : 0], hairCol: [0] };
+  await D.setCamera({ pos: [DAT[0], 0.9, DAT[2] + (P.dressDist || 1.5)], target: [DAT[0], 0.86, DAT[2]], fov: 62 });
+  await S.frames(2);
+  const s = await D.people('sheet', { at: DAT, bodies: [id], n: 1, clips: ['idle_a'], phase: P.phase ?? 0.3, rest: true, heading: 180, seed: P.dressSeed ?? 7, ...looks, ...pin });
+  if (!s || s.error) problems.push(`dressPose ${id}: ${JSON.stringify(s)}`);
+  await S.frames(4);
+}
 if (Array.isArray(P.dress)) {
   const DAT = [AT[0], AT[1], AT[2] - 40];
   const DIST = P.dressDist || 1.5;
@@ -213,7 +227,9 @@ if (Array.isArray(P.dress)) {
     for (const [side, heading] of [['front', 180], ['back', 0]]) {
       await D.setCamera({ pos: [DAT[0], 0.9, DAT[2] + DIST], target: [DAT[0], 0.86, DAT[2]], fov: 62 });
       await S.frames(2);
-      const s = await D.people('sheet', { at: DAT, bodies: [id], n: 1, clips: ['idle_a'], phase: P.phase ?? 0.3, rest: true, heading, seed: 7 });
+      // P2-707: `dressLooks` {row id: look id} paints a family row in its family's look (wardrobe.json outfit `look`)
+      const looks = P.dressLooks && P.dressLooks[id] ? { looks: [P.dressLooks[id]] } : {};
+      const s = await D.people('sheet', { at: DAT, bodies: [id], n: 1, clips: ['idle_a'], phase: P.phase ?? 0.3, rest: true, heading, seed: P.dressSeed ?? 7, ...looks });
       if (!s || s.error) { problems.push(`dress ${id}: ${JSON.stringify(s)}`); break; }
       await S.frames(4);
       await S.shot(`dress_close_${id}_${side}`);
@@ -503,8 +519,8 @@ if (P.skinCost) {
   S.log(`SKIN COST verdict ${j.level}: ${j.message}${win.clean ? '' : ` (${win.reasons.join('; ')})`}`);
   if (j.level === 'fail') problems.push(`skin layers cost ${out.skinCost.gpuMs} ms people GPU on ${n} people (0.05 or less)`);
 }
-if (!P.keep && !P.pose && !P.facePose) await D.people('sheet', { clear: true });
-if (!P.pose && !P.facePose) await D.setCamera(null);
+if (!P.keep && !P.pose && !P.facePose && !P.dressPose) await D.people('sheet', { clear: true });
+if (!P.pose && !P.facePose && !P.dressPose) await D.setCamera(null);
 await D.hold({ release: true });
 S.log('crowd_lineup', out);
 return problems.length ? S.failed(problems.join('; '), out) : S.ok(out);

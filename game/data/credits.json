@@ -357,6 +357,69 @@
       "licence": "CC0 1.0 Universal (credited by choice)",
       "source": "http://www.makehumancommunity.org/clothesgallery.html",
       "since": "P2-706"
+    },
+    {
+      "id": "mh_cloth_elvs_male_shirt_untucked_bd1",
+      "text": "Clothes \"elvs_male_shirt_untucked_bd1\" by Elvaerwyn (MakeHuman community asset pack shirts02), changed: fitted to the bodies, textures and any logo dropped, recoloured; in game as the crowd garment shirt_untucked_m",
+      "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
+      "source": "http://www.makehumancommunity.org/node/1800",
+      "since": "P2-707"
+    },
+    {
+      "id": "mh_cloth_elvs_male_shirt_tie_tucked1",
+      "text": "Clothes \"elvs_male_shirt_tie_tucked1\" by Elvaerwyn (MakeHuman community asset pack shirts02), changed: fitted to the bodies, textures and any logo dropped, recoloured; in game as the crowd garment shirt_office_m",
+      "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
+      "source": "http://www.makehumancommunity.org/node/1799",
+      "since": "P2-707"
+    },
+    {
+      "id": "mh_cloth_elvs_jeans_straight_leg",
+      "text": "Clothes \"elvs_jeans_straight_leg\" by Elvaerwyn (MakeHuman community asset pack pants02), changed: fitted to the bodies, textures and any logo dropped, recoloured; in game as the crowd garment jeans_straight",
+      "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
+      "source": "http://www.makehumancommunity.org/node/1802",
+      "since": "P2-707"
+    },
+    {
+      "id": "mh_cloth_mindfront_male_trousers_1",
+      "text": "Clothes \"mindfront_male_trousers_1\" by Mindfront (MakeHuman community asset pack pants02), changed: fitted to the bodies, textures and any logo dropped, recoloured; in game as the crowd garment trousers_m",
+      "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
+      "source": "http://www.makehumancommunity.org/node/746",
+      "since": "P2-707"
+    },
+    {
+      "id": "mh_cloth_elvs_male_trouser_short_1",
+      "text": "Clothes \"elvs_male_trouser_short_1\" by Elvaerwyn (MakeHuman community asset pack pants03), changed: fitted to the bodies, textures and any logo dropped, recoloured; in game as the crowd garment shorts_trouser_m",
+      "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
+      "source": "http://www.makehumancommunity.org/node/1801",
+      "since": "P2-707"
+    },
+    {
+      "id": "mh_cloth_elvs_male_flip_flop_sandals1",
+      "text": "Clothes \"elvs_male_flip_flop_sandals1\" by Elvaerwyn (MakeHuman community asset pack shoes02), changed: fitted to the bodies, textures and any logo dropped, recoloured; in game as the crowd garment flipflops",
+      "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
+      "source": "http://www.makehumancommunity.org/node/1453",
+      "since": "P2-707"
+    },
+    {
+      "id": "mh_cloth_dressupdoc_sandals1",
+      "text": "Clothes \"dressupdoc_sandals1\" by DressUpDoc (MakeHuman community asset pack shoes02), changed: fitted to the bodies, textures and any logo dropped, recoloured; in game as the crowd garment sandals",
+      "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
+      "source": "http://www.makehumancommunity.org/node/2654",
+      "since": "P2-707"
+    },
+    {
+      "id": "mh_cloth_mindfront_shoes_monk_strap_male",
+      "text": "Clothes \"mindfront_shoes_monk_strap_male\" by Mindfront (MakeHuman community asset pack shoes02), changed: fitted to the bodies, textures and any logo dropped, recoloured; in game as the crowd garment monk_m",
+      "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
+      "source": "http://www.makehumancommunity.org/node/622",
+      "since": "P2-707"
+    },
+    {
+      "id": "mh_cloth_punkduck_comfortable_sneakers",
+      "text": "Clothes \"punkduck_comfortable_sneakers\" by punkduck (MakeHuman community asset pack shoes02), changed: fitted to the bodies, textures dropped, recoloured; in game as the crowd garment sneakers",
+      "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
+      "source": "http://www.makehumancommunity.org/node/438",
+      "since": "P2-707"
     }
   ]
 }

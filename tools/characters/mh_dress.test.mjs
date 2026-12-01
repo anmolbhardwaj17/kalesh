@@ -6,7 +6,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { dressedFiles, sourceFiles } from './crowd_build.mjs';
-import { checkHair, checkWardrobe, hairJob, HAIR_TRIS, outfitRows, parseArgs, upsertRows } from './mh_dress.mjs';
+import { checkHair, checkWardrobe, garmentJob, hairJob, HAIR_TRIS, outfitRows, outfitsFor, parseArgs, upsertRows } from './mh_dress.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const read = (rel) => JSON.parse(fs.readFileSync(path.join(ROOT, rel), 'utf8'));
@@ -76,7 +76,9 @@ describe('wardrobe.json', () => {
 
 describe('mh_dress flags', () => {
   it('knows its flags and refuses others', () => {
-    expect(parseArgs([])).toEqual({ bodies: [], checkOnly: false, rows: true, help: false });
+    expect(parseArgs([])).toEqual({ bodies: [], outfits: [], checkOnly: false, rows: true, help: false });
+    expect(parseArgs(['--outfits', 'o2m,o3m'])).toMatchObject({ outfits: ['o2m', 'o3m'], rows: true });
+    expect(parseArgs(['--outfits']).error).toBeTruthy();
     expect(parseArgs(['--bodies', 'male,female'])).toMatchObject({ bodies: ['male', 'female'], rows: false });
     expect(parseArgs(['--check-only']).checkOnly).toBe(true);
     expect(parseArgs(['--help']).help).toBe(true);
@@ -86,6 +88,8 @@ describe('mh_dress flags', () => {
 });
 
 describe('outfit rows', () => {
+  // the first outfits (P2-703); P2-707's families are checked below
+  const FIRST = ['o1m', 'o1f'];
   const bodies = {
     bodies: [
       { id: 'mh_male', src: 'male.fbx', scene: 'res://characters/mh_src/male.fbx', sex: 'm', weight: 0, lods: [{ tris: 26756, to: 8 }, { tris: 3500, to: 40 }] },
@@ -96,29 +100,82 @@ describe('outfit rows', () => {
   };
 
   it('one row a MakeHuman body and blend, sharing the body clip file; the blend sources dressed in its outfit', () => {
-    const { rows, pairs } = outfitRows(bodies, wardrobe);
+    const { rows, pairs } = outfitRows(bodies, wardrobe, FIRST);
     expect(rows.map((r) => r.id)).toEqual(['mh_male_o1m', 'mh_female_o1f', 'mh_mix_mf25_o1m']);
     expect(rows[0]).toMatchObject({ body: 'mh_male', outfit: 'o1m', dressed: 'male__o1m.fbx', scene: 'res://characters/mh_src/male__o1m.fbx', weight: 0 });
     expect(rows[0].src).toBeUndefined();
-    expect(rows[0].lods[0].tris).toBe(30000);
+    // P2-707: the first outfits carry the plan's near ceiling too (wardrobe.json near 13,000 plus the face parts)
+    expect(rows[0].lods[0].tris).toBe(13000);
     expect(rows[0].lods[1].tris).toBe(3500);
     expect(rows[2].blend).toEqual({ a: 'male__o1m.fbx', b: 'female__o1m.fbx', w: 0.25 });
     expect(pairs.map((p) => p.join('|')).sort()).toEqual(['female|o1f', 'female|o1m', 'male|o1m']);
   });
 
   it('a second run replaces the rows in place', () => {
-    const { rows } = outfitRows(bodies, wardrobe);
+    const { rows } = outfitRows(bodies, wardrobe, FIRST);
     const once = upsertRows(bodies, rows);
-    const twice = upsertRows(once, outfitRows(once, wardrobe).rows);
+    const twice = upsertRows(once, outfitRows(once, wardrobe, FIRST).rows);
     expect(twice.bodies.length).toBe(once.bodies.length);
     expect(once.bodies.length).toBe(bodies.bodies.length + 3);
   });
 
   it('crowd_build copies only delivered files and leaves the dressed ones to mh_dress', () => {
-    const { rows } = outfitRows(bodies, wardrobe);
+    const { rows } = outfitRows(bodies, wardrobe, FIRST);
     const all = upsertRows(bodies, rows).bodies;
     expect(sourceFiles(all).sort()).toEqual(['female.fbx', 'male.fbx']);
     expect(dressedFiles(all).sort()).toEqual(['female__o1f.fbx', 'female__o1m.fbx', 'male__o1m.fbx']);
+  });
+});
+
+// P2-707: outfit families fit the bodies they name (a blend only when both its sources are named), carry their family
+// and near ceiling into the rows, and a tucked top sits under the bottom's waist
+describe('outfit families', () => {
+  const bodies = {
+    bodies: [
+      { id: 'mh_male', src: 'male.fbx', sex: 'm', weight: 0, lods: [{ tris: 26756, to: 8 }, { tris: 3500, to: 40 }] },
+      { id: 'mh_male_heavy', src: 'male_heavy.fbx', sex: 'm', weight: 0, lods: [{ tris: 26756, to: 8 }] },
+      { id: 'mh_kid_boy', src: 'kid_boy.fbx', sex: 'm', weight: 0, lods: [{ tris: 26756, to: 8 }] },
+      { id: 'mh_mix_male_heavy50', blend: { a: 'male.fbx', b: 'male_heavy.fbx', w: 0.5 }, sex: 'm', weight: 0, lods: [{ tris: 26756, to: 8 }] },
+      { id: 'mh_mix_mf25', blend: { a: 'male.fbx', b: 'female.fbx', w: 0.25 }, sex: 'm', weight: 0 },
+    ],
+  };
+  const w = {
+    items: [
+      { id: 'shirt', slot: 'top', tucked: true }, { id: 'tee', slot: 'top' }, { id: 'pants', slot: 'bottom' }, { id: 'shoe', slot: 'feet' },
+    ],
+    outfits: [
+      { id: 'o1m', items: ['tee', 'pants', 'shoe'], sex: 'm' },
+      { id: 'oa', family: 'shirt_trousers', items: ['shirt', 'pants', 'shoe'], sex: 'm', bodies: ['male', 'male_heavy'], near: 13000 },
+      { id: 'ob', family: 'tee_shorts', items: ['tee', 'pants', 'shoe'], sex: 'm', bodies: ['kid_boy', 'male'], near: 13000 },
+    ],
+  };
+  it('an outfit with bodies fits only those, a blend only when both sources are named', () => {
+    expect(outfitsFor(w, bodies.bodies[0]).map((o) => o.id)).toEqual(['o1m', 'oa', 'ob']);
+    expect(outfitsFor(w, bodies.bodies[2]).map((o) => o.id)).toEqual(['o1m', 'ob']);
+    expect(outfitsFor(w, bodies.bodies[3]).map((o) => o.id)).toEqual(['o1m', 'oa']);
+    expect(outfitsFor(w, bodies.bodies[4]).map((o) => o.id)).toEqual(['o1m']);
+    expect(outfitsFor(w, bodies.bodies[0], ['ob']).map((o) => o.id)).toEqual(['ob']);
+    expect(outfitsFor({ ...w, outfits: w.outfits.map((o) => ({ ...o, blends: false })) }, bodies.bodies[3]).map((o) => o.id)).toEqual([]);
+  });
+  it('family rows carry the family and the near ceiling; the first outfit keeps the whole mesh', () => {
+    const { rows, pairs } = outfitRows(bodies, w, ['oa', 'ob']);
+    expect(rows.map((r) => r.id)).toEqual(['mh_male_oa', 'mh_male_ob', 'mh_male_heavy_oa', 'mh_kid_boy_ob', 'mh_mix_male_heavy50_oa']);
+    expect(rows[0]).toMatchObject({ family: 'shirt_trousers', outfit: 'oa', dressed: 'male__oa.fbx' });
+    expect(rows[0].lods[0].tris).toBe(13000);
+    expect(rows[0].lods[1].tris).toBe(3500);
+    expect(rows[4].blend).toEqual({ a: 'male__oa.fbx', b: 'male_heavy__oa.fbx', w: 0.5 });
+    expect(pairs.map((p) => p.join('|')).sort()).toEqual(['kid_boy|ob', 'male_heavy|oa', 'male|oa', 'male|ob']);
+    expect(outfitRows(bodies, w, ['o1m']).rows[0].lods[0].tris).toBe(30000);
+  });
+  it('a tucked top sits under the bottom (layers 0 and 1); an untucked outfit keeps the slot layers', () => {
+    const g = garmentJob(w, w.outfits[1], (r) => `${r.id}.mhclo`);
+    expect(g.map((x) => [x.id, x.layer])).toEqual([['shirt', 0], ['pants', 1], ['shoe', undefined]]);
+    expect(garmentJob(w, w.outfits[2], (r) => `${r.id}.mhclo`).every((x) => x.layer === undefined)).toBe(true);
+  });
+  it('wardrobe.json: 12 or more garments worn by the four families', () => {
+    const worn = new Set(wardrobe.outfits.filter((o) => o.family).flatMap((o) => o.items));
+    expect(worn.size).toBeGreaterThanOrEqual(12);
+    expect(new Set(wardrobe.outfits.map((o) => o.family).filter(Boolean))).toEqual(new Set(['shirt_trousers', 'tee_jeans', 'polo_trousers', 'tee_shorts']));
   });
 });
 

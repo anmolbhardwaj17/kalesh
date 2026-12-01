@@ -99,7 +99,7 @@ COVER_SHARE = 0.8
 COVER_M = 0.06
 # skin whose nearest garment point is this close to a hem (a garment's open edge: the collar, a sleeve end, the waist,
 # an ankle) is never taken: it shows through the opening
-HEM_KEEP_M = 0.015
+HEM_KEEP_M = 0.008
 # a skin vertex up to this far outside a garment at rest is under it too (it would show through the cloth)
 POKE_OUT_M = 0.01
 
@@ -244,14 +244,22 @@ def delete_vertices(obj, indices):
 # stays under it when the crowd's linear skinning bends a shoulder or a hip in a squat (test_mh_dress.gd).
 # A garment of an outer layer (LAYER by slot: a top over the trousers' waist, an over garment over both; the packs give
 # every garment z_depth 50) stands LAYER_M further out per layer, so two hems that overlap never share a surface.
-PUSH_M = 0.006
+# P2-707 round 2 (owner: the cloth "dont feel properly settled on body"): 6 mm puffed the shoulders; 3.5 mm (2.5 let a kid's side and a wrist poke 3.5 to 5.8 mm in a squat), and the
+# skin under the cloth sinks deeper instead (SINK_M)
+PUSH_M = 0.0035
 LAYER_M = 0.005
 LAYER = {'feet': 0, 'bottom': 0, 'top': 1, 'over': 2, 'head': 0, 'hand': 0}
 
 
+def layer_of(c):
+    # P2-707: a garment's own layer (a tucked shirt sits under the trousers' waist: layer 0, the trousers 1), else
+    # its slot's
+    return c.get('kalesh_layer', LAYER.get(c['kalesh_slot'], 0))
+
+
 def push(c, slot):
     me = c.data
-    d = PUSH_M + LAYER_M * LAYER.get(slot, 0)
+    d = PUSH_M + LAYER_M * layer_of(c)
     for v in me.vertices:
         v.co += v.normal * d
     me.update()
@@ -310,8 +318,8 @@ TUCK_HEM_M = 0.01
 
 def tuck(clothes):
     for outer in clothes:
-        lo = LAYER.get(outer['kalesh_slot'], 0)
-        inner = [c for c in clothes if LAYER.get(c['kalesh_slot'], 0) < lo]
+        lo = layer_of(outer)
+        inner = [c for c in clothes if layer_of(c) < lo]
         if not inner:
             continue
         ow = outer.matrix_world
@@ -355,8 +363,8 @@ FLARE_RINGS = 3
 def flare(clothes):
     moved = 0
     for outer in clothes:
-        lo = LAYER.get(outer['kalesh_slot'], 0)
-        inner = [c for c in clothes if LAYER.get(c['kalesh_slot'], 0) < lo]
+        lo = layer_of(outer)
+        inner = [c for c in clothes if layer_of(c) < lo]
         if not inner:
             continue
         trees = []
@@ -416,6 +424,29 @@ ON_EDGE_M = 0.0005
 VERTEX_COVER_M = 0.02
 
 
+def main_island(bm):
+    """(P2-707) The face indices of a garment's largest connected piece (its shell; the rest are detail pieces)."""
+    bm.faces.ensure_lookup_table()
+    seen = set()
+    best = set()
+    for f0 in bm.faces:
+        if f0.index in seen:
+            continue
+        part = {f0.index}
+        stack = [f0]
+        while stack:
+            f = stack.pop()
+            for e in f.edges:
+                for g in e.link_faces:
+                    if g.index not in part:
+                        part.add(g.index)
+                        stack.append(g)
+        seen |= part
+        if len(part) > len(best):
+            best = part
+    return best
+
+
 class Cloth:
     """A garment in world space for the under() test: its BVH, points, faces and each face's open (boundary) edges."""
 
@@ -435,8 +466,13 @@ class Cloth:
         bm.faces.ensure_lookup_table()
         self.open = {}
         self.hem = set()
+        main = main_island(bm)
         for e in bm.edges:
-            if e.is_boundary:
+            # P2-707: only the main shell's edges are openings; a detail piece laid on it (a jeans fly flap, a pocket,
+            # a belt loop: an island of its own) has open edges in the middle of the cloth, and the skin under them
+            # was kept as if it showed at an opening (1,872 skin vertices under the classic jeans, pokes of 10 to
+            # 32 mm at the crotch in a squat)
+            if e.is_boundary and e.link_faces[0].index in main:
                 self.hem.update(x.index for x in e.verts)
                 for f in e.link_faces:
                     self.open.setdefault(f.index, []).append((e.verts[0].index, e.verts[1].index))
@@ -471,7 +507,7 @@ class Cloth:
 # The skin left under a garment (the rings kept at the hems, and this body's own covered skin that the shared delete
 # set keeps) sinks SINK_M along its inward normal: positions only, so every body keeps one topology. Under the cloth
 # it does not show; it keeps a heavy thigh or a kid's hip from pushing through in a stride.
-SINK_M = 0.008
+SINK_M = 0.012
 # a foot keeps its shape in its shoe (sunk 8 mm, its sides stood out of the shoe's sides in a stride): only FOOT_SINK_M,
 # which keeps the instep in the shoe's mouth under it in a stride (a 3.9 mm poke on the old and thin blend, P2-737)
 SINK_SLOTS = ('top', 'bottom', 'over')
@@ -655,6 +691,22 @@ def finish_face(human, parts):
     return rows
 
 
+# P2-707: a low poly garment made for a normal map (cortu_cargo_pants: 211 vertices) is subdivided right after its fit,
+# before the hems, the push and the tuck, so every later step works on the smooth surface; its vertex groups (the
+# rigging weights) are interpolated by the modifier. The crowd reads no garment texture, so a pack's normal map detail
+# would otherwise be lost and the cloth reads as boxes.
+def subdivide(c, levels):
+    select_only([c], c)
+    if c.data.shape_keys:
+        bpy.ops.object.shape_key_remove(all=True, apply_mix=True)
+    m = c.modifiers.new('kalesh_subdiv', 'SUBSURF')
+    m.levels = levels
+    m.render_levels = levels
+    m.subdivision_type = 'CATMULL_CLARK'
+    bpy.ops.object.modifier_move_to_index(modifier=m.name, index=0)
+    bpy.ops.object.modifier_apply(modifier=m.name)
+
+
 def dress(body, outfit, extra=None, probe=False, keep=None):
     t0 = time.time()
     human, rig = recreate(body['settings'])
@@ -665,6 +717,11 @@ def dress(body, outfit, extra=None, probe=False, keep=None):
                                          set_up_rigging=True, interpolate_weights=True, import_subrig=False, import_weights=True)
         c['kalesh_slot'] = g['slot']
         c['kalesh_id'] = g['id']
+        c['kalesh_tex'] = int(g.get('tex', 0))
+        if 'layer' in g:
+            c['kalesh_layer'] = int(g['layer'])
+        if g.get('subdiv'):
+            subdivide(c, int(g['subdiv']))
         smooth_hems(c)
         push(c, g['slot'])
         clothes.append(c)
@@ -699,7 +756,8 @@ def dress(body, outfit, extra=None, probe=False, keep=None):
         for m in list(c.modifiers):
             if m.type in ('MASK', 'SUBSURF'):
                 bpy.ops.object.modifier_apply(modifier=m.name)
-        paint_slot(c, c['kalesh_slot'])
+        # round 2 (P2-707): the garment's cloth texture layer rides in the green like a hair style
+        paint_slot(c, c['kalesh_slot'], c.get('kalesh_tex', 0))
         # the garment's material slot named by its slot, one surface per garment in Godot
         c.data.materials.clear()
         mat = bpy.data.materials.get('slot_' + c['kalesh_slot']) or bpy.data.materials.new('slot_' + c['kalesh_slot'])

@@ -7,6 +7,8 @@ const Looks := preload("res://characters/crowd/crowd_looks.gd")
 
 ## the detail map of a sex on the MakeHuman UV and the tileable micro map (pores, fine creases, the sheen's variation)
 const SKIN_DETAIL := "res://characters/crowd/skin/skin_detail_%s.png"
+## P2-707 round 2: a layer a garment of wardrobe.json (tools/characters/mh_cloth.mjs)
+const CLOTH_TEX := "res://characters/crowd/skin/cloth_array.png"
 const SKIN_MICRO := "res://characters/crowd/skin/skin_micro.png"
 ## (P2-705) the brows and lash line on the MakeHuman UV and the crop they cover (tools/characters/mh_face.mjs)
 const FACE_MASK := "res://characters/crowd/skin/face_mask.png"
@@ -27,6 +29,10 @@ static func setup(mat: ShaderMaterial, built: Dictionary, id: String, rest_heigh
 	if id.begins_with("mh_") and ResourceLoader.exists(detail):
 		mat.set_shader_parameter("skin_detail", load(detail))
 		mat.set_shader_parameter("skin_uv", 1.0)
+		# P2-707 round 2: the garments' own pack maps (tools/characters/mh_cloth.mjs)
+		if ResourceLoader.exists(CLOTH_TEX):
+			mat.set_shader_parameter("cloth_tex", load(CLOTH_TEX))
+			mat.set_shader_parameter("cloth_on", 1.0)
 		if ResourceLoader.exists(SKIN_MICRO):
 			mat.set_shader_parameter("skin_micro", load(SKIN_MICRO))
 			mat.set_shader_parameter("skin_micro_on", 1.0)

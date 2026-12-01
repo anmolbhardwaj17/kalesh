@@ -81,6 +81,14 @@ const vec3 CATCH_L = vec3(-0.25, 0.22, 0.94);
 // a layer a style (tools/characters/mh_hair.mjs: rgb the strand luma, 0.5 the mean; a the card's cut).
 const float SLOT_HAIR_W = 21.0;
 uniform sampler2DArray hair_tex : source_color, filter_linear_mipmap, repeat_enable;
+// P2-707 round 2 (owner: the clothes looked like flat plastic): each garment's own pack maps (tools/characters/mh_cloth.mjs,
+// a layer a garment in wardrobe.json order): r the painted luma over its median (0.5 the median: weave, seams, folds),
+// g b the normal's x y (0.5 flat), a the painted occlusion. A garment vertex carries its layer + 1 in rest.w as
+// layer / 32 over its slot (0: none, the code folds stay). The look row's colour tints it.
+uniform sampler2DArray cloth_tex : filter_linear_mipmap, repeat_enable;
+uniform float cloth_on = 0.0;
+// how far the pack's relief bends the normal
+const float CLOTH_BEND = 0.9;
 // P2-706 round 2: the top of a MakeHuman head in its rest (crowd_bake.gd _head_top; 0 on other bodies): the scalp under
 // the hair is painted in the hair colour from it down to a hairline set by the head's size, so a far head (no hair
 // cards) is not bald and no scalp shows between near cards. Look texel 12 b, a: the brows' natural colour (a linear
@@ -419,6 +427,7 @@ void fragment() {
 	// P2-705 round 2: the face parts set their own specular and rim (the mouth's inside takes none: its glints read
 	// as a speckle in the closed lips' slit)
 	float spec = 0.35;
+	vec2 cloth_bend = vec2(0.0);
 	float rim_k = rim_gain;
 	// P2-705: the painted brow and lash line (0..1), laid over the skin after its layers
 	float brow_k = 0.0;
@@ -492,6 +501,20 @@ void fragment() {
 			} else if (slot < 3.5) {
 				c = l_shoes.rgb;
 				rough = 0.8; skin_px = false;
+			}
+			// P2-707 round 2: a garment with its pack maps: the look's colour times the painted detail and occlusion
+			// (no code folds), the pack's relief on the normal, matte cloth (no plastic sheen)
+			float cl = floor((rest.w - 10.0 - slot) * 32.0 + 0.5);
+			if (cloth_on > 0.5 && slot > 0.5 && slot < 4.5 && cl > 0.5) {
+				vec4 ct = texture(cloth_tex, vec3(UV, cl - 1.0));
+				vec3 plain = slot < 1.5 || slot > 3.5 ? top : (slot < 2.5 ? bottom : l_shoes.rgb);
+				c = plain * clamp(ct.r * 2.0, 0.5, 1.5) * mix(1.0, ct.a, 0.8);
+				cloth_bend = (ct.gb - 0.5) * 2.0 * CLOTH_BEND * (1.0 - smoothstep(4.0, 12.0, length(VERTEX)));
+				rough = slot > 2.5 && slot < 3.5 ? 0.75 : 0.93;
+				spec = 0.2;
+			}
+			// the face parts' chain below (slots 7 on); the body's and the garments' slots are done above
+			if (slot < 4.5) {
 			} else if (slot > 6.5 && slot < 7.5) {
 				// P2-705: an eye. The iris in the look's eye colour with fibres and a darker limbal ring, a lighter
 				// collarette round a daylight pupil, the white a warm off white that greys toward the corners; wet
@@ -709,6 +732,9 @@ void fragment() {
 		c = mix(c, hc * 0.8, brow_k * 0.95);
 		c = mix(c, hc * 0.35, lash_k * 0.85);
 		rough = mix(rough, 0.75, max(brow_k, lash_k));
+	}
+	if (dot(cloth_bend, cloth_bend) > 1e-6) {
+		NORMAL = skin_normal(NORMAL, VERTEX, UV, cloth_bend);
 	}
 	ALBEDO = c;
 	ROUGHNESS = rough;
