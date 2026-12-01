@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:24.724Z",
+  "updated": "2026-12-01T20:15:24.953Z",
   "phases": [
     {
       "id": "P0",
@@ -4313,7 +4313,7 @@
     },
     {
       "id": "P2-031",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Pedestrian subways: a curated set with their own look and life; car tunnels kept",
       "desc": "Anmol 2026-11-13: OSM has many underground pedestrian paths; keep car tunnels, keep some pedestrian underpasses because they bring life, and remove the confusing ones. Decide per feature from OSM (highway=footway|steps with tunnel=yes or layer<0, subway entrances): KEEP car tunnels always; KEEP pedestrian subways that serve a hero place or a busy crossing (the CP inner and outer circle subways, Palika Bazaar, ITO, India Gate and Kartavya Path, Rajiv Chowk and other metro entrances, New Delhi station), and those that join two real exits; REMOVE stubs, broken or unconnected tunnels, duplicates and ones that only make the map confusing, each as a patch with a reason. Kept subways get their own build: stair and ramp mouths at street level, a lit concrete or tiled passage with the right height and width, connection to the walk graph, and later life points (vendors, a beggar, a busker, a tea stall, posters, puddles), their own sound and light. Use real references (photos) for the CP subways and Palika Bazaar.",
       "accept": [
