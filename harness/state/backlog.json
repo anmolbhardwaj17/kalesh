@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:16:10.818Z",
+  "updated": "2026-12-01T20:16:11.056Z",
   "phases": [
     {
       "id": "P0",
@@ -27241,7 +27241,7 @@
     },
     {
       "id": "P2-711",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Face units on the crowd: blinks, smiles and talk for people near the player",
       "desc": "Plan P2-697 step 12 of 25 (decisions.md 2026-11-28 'Crowd and leads on the owner's MakeHuman bodies'). Owner 2026-11-28: 'why cant we ahve these face rigs as wellf or all npcs along with main characters'. Every delivered body carries the 52 face units of faceunits01 (CC0, ARKit style names) as shape keys. Pick 10 for the crowd: eyeBlinkLeft, eyeBlinkRight, jawOpen, mouthClose, mouthSmileLeft, mouthSmileRight, browInnerUp, browDownLeft, browDownRight, mouthFrownLeft (or the nearest names in the manifest's face_shape_keys). Bake their deltas for the face vertices of the near level into a texture per body row; crowd_body.gdshader adds them on the near level only; people.gd writes the weights into the look row only for people within 8 m: a blink every 2 to 6 s, a talk flap at talk spots, a smile now and then. Add debug.people_face(id, weights) under window.__game.debug and document it in docs/GAME_HOOKS.md. TECH.md 'Mouths and faces' said the crowd keeps the jaw only: update that line with the owner's words. Golden corridor view: zone_pd02_crowd_near and golden_pd01_people day. Pillar: The city opens up.",
       "accept": [
