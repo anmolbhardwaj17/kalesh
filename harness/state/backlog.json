@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:16:10.358Z",
+  "updated": "2026-12-01T20:16:10.584Z",
   "phases": [
     {
       "id": "P0",
@@ -26665,7 +26665,7 @@
     },
     {
       "id": "P2-694",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Light the near left ITO ramp at the owner's view",
       "desc": "From P2-690: p2673_ito_owner shows the near left ramp road still dim brown black and the ground path dark; P2-681's 'both ramps lit along their length' only partly met (the right ramp is lit in p2673_ito_ramp). Fold into P2-683 if it runs first.",
       "accept": [
