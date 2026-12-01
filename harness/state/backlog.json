@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:58.268Z",
+  "updated": "2026-12-01T20:15:58.494Z",
   "phases": [
     {
       "id": "P0",
@@ -22336,7 +22336,7 @@
     },
     {
       "id": "P2-532",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Car lane: ladder rig steering linkage, and small car cost with a body on",
       "desc": "P2-530 left over. Open the ladder rig's lower arm brackets (rig_parts.gd frame, z -0.2 to +0.2) so a tie rod can pass, call Steer.extend for the ladder and add suv_mule and the Bichhoo to test_rig_steer. Run platform_body and platform_car_cost for hatch_mule and van_mule with the body on (24 draw calls or fewer). Row cost of the small cars waits for a body pack (first import, P2-448).",
       "accept": [
