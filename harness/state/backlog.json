@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:29.716Z",
+  "updated": "2026-12-01T20:15:29.940Z",
   "phases": [
     {
       "id": "P0",
@@ -6622,7 +6622,7 @@
     },
     {
       "id": "P2-091",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Road surfaces follow-up: old city, footpaths by area, markings and edges",
       "desc": "P2-035 merged as a clear improvement at REALITY_MATCH about 7.0 (owner rule: partial merges when clearly better, gaps named). Remaining: footpath materials by area profile (pavers, stone, broken concrete, red brick with kerb detail); old city lanes (setts and concrete, real drains with depth and slabs, dirt and litter bands, corner dust, not a clean smooth ramp); lane arrows, yellow box junctions and bus lanes as a bake-placed decal layer; speed breakers with geometry and colliders; rounded and broken kerb stones and the stepped kerb on curves; the chalky jagged white edge line beside medians; retroreflective paint under headlights; check the ground_roads attach hitch on the cp_radial path (pre-warm the road material if it is first use); fix the tunnel grit hash (row of dots, t_h2 on floor(w*34)).",
       "accept": [
