@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:26.999Z",
+  "updated": "2026-12-01T20:15:27.223Z",
   "phases": [
     {
       "id": "P0",
@@ -5258,7 +5258,7 @@
     },
     {
       "id": "P2-054",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Vehicles from the owner's 20 free models: game-ready, simplified, LODs, parody, with procedural fallbacks",
       "desc": "FIDELITY_BAR.md row 15, gap 6. The player auto is three stacked boxes in every driving frame. Build the slice vehicles procedurally to the STYLE_BIBLE.md 'Vehicles' detail floor: body with panel lines and bevels, wheels with tyres and hubs, mirrors, head and tail lamps (emissive slots for night), an invented plate, an interior hint through the windscreen, shadow contact; the auto's canopy, grab bars, meter and the green and yellow paint; the CAR_PAINT palette; small dents and dust on older ones only. Each vehicle gets 2 LODs and a parked variant usable as MultiMesh by the street life task. Physics shapes and handling tunes (P1-020, P1-021) do not change: the visual mesh only. Models are later replaced through the art cards of P2-011 by id. P3-001 folds these in instead of planning its own vehicle meshes.  Owner 2026-11-15: 20 CC-BY Sketchfab models are in assets_inbox/vehicles_raw (gitignored): Eeco, Ambassador, ambulance, Indian truck, Tata truck (2M tris, one material, likely a scan: test, drop if it simplifies badly), mini truck, Honda City, Indian bus, Ertiga, Innova, two Royal Enfields (atif 1.5M tris one material vs classic_350: keep the better), Ola electric scooter, Triber, Endeavour, Alto 800, Baleno, Scorpio-N, Swift Dzire, auto rickshaw. Sizes 8k to 2M triangles, up to 78 materials. Pipeline (add @gltf-transform/cli and meshoptimizer as project devDependencies, no global installs): strip hidden parts (engine, underside, fine interior, inner tyre faces), merge materials to at most 4 with an atlas, simplify to budget (player vehicles 30k to 60k, traffic 10k to 25k, buses and trucks up to 40k), compress textures to 1K or 2K, separate wheels with axle pivots, real scale in metres, LODs and an impostor, remove brand badges and give parody names (parody_names.md). Check each against the original side by side at 2, 15 and 60 m; reject any that break, and say why. Write CREDITS (author, title, source URL, licence from each file asset.extras) for CC-BY attribution in the game credits. Use only what reads well and costs little; leave the rest out and list it. Missing types (water tanker, garbage truck, e-rickshaw, cycle rickshaw, DTC low-floor bus colours, police PCR livery) stay procedural or reuse a base model with a livery until the owner adds more.",
       "accept": [
