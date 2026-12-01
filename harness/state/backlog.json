@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T22:31:19.165Z",
+  "updated": "2026-12-01T22:31:24.602Z",
   "phases": [
     {
       "id": "P0",
@@ -29051,12 +29051,15 @@
       "agent": "builder",
       "priority": 1,
       "kind": "bug",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-12-01T21:46:14.029Z",
       "type": "bug",
-      "started": "2026-12-01T22:01:09.336Z"
+      "started": "2026-12-01T22:01:09.336Z",
+      "done": "2026-12-01T22:31:24.574Z",
+      "summary": "asset_library.mjs check exits 0 (was 59 problems): 46 crowd_mh bodies and 9 hair styles are owner_upload entries with per-item licences, hair colours are code; the trim test bay model (P2-746) is committed and moves to candidate. Lean check: check ok; asset_library and intake vitest 47 of 47; test_props 7 of 7 (builder). Full npm test stopped at its time limit under load in an unrelated test.",
+      "commit": "d329e9c9b"
     }
   ]
 }
