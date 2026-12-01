@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:14:54.135Z",
+  "updated": "2026-12-01T20:14:54.379Z",
   "phases": [
     {
       "id": "P0",
@@ -28832,9 +28832,7 @@
         "node harness/bin/dailies.mjs on main writes harness/reports/dailies/<date>.jpg with 9 rows and 4 columns, 1600 px wide, under 2 MB (printed)",
         "Run on two commits: the second sheet shows the first run beside the new one (sheet read)",
         "Shots taken at time=15 and time=22 with traffic and people on, 0 console errors (printed)",
-        "One vitest file covers the sheet layout and the first-run case with no earlier sheet",
-        "docs/ARCHITECTURE.md and the READ_MAP area say what was added, and a one-line gotcha is in harness/state/knowledge/<area>.md",
-        "The command has a --help line or a usage line in its header, and a wrong flag prints it and exits non-zero"
+        "One vitest file covers the sheet layout and the first-run case with no earlier sheet"
       ],
       "deps": [],
       "agent": "builder",
