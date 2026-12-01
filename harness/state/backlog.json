@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:16:01.698Z",
+  "updated": "2026-12-01T20:16:01.936Z",
   "phases": [
     {
       "id": "P0",
@@ -23084,7 +23084,7 @@
     },
     {
       "id": "P2-561",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Wire the owner's planting textures: broad leaf and bougainvillea cards, arjun bark, mown lawn, clipped hedge, neem bark, leaf litter",
       "desc": "Art review 2026-11-27: the owner's textures are kept but no game code uses them yet (only tex_leaf_card_neem is wired in vegetation.gd and crowns.gd). Wire each by id: broad leaf card on peepal and jamun crowns, bougainvillea card on medians and walls, arjun and neem bark on trunks (tile about 1 m, watch for a flake grid), mown lawn on India Gate and park lawns (tile about 2 m), clipped hedge on hedges, leaf litter under trees. Check each at the review's scene notes (harness/requests/assets.json) and set fit with assets.mjs.",
       "accept": [
