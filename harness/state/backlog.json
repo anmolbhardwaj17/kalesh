@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:14.681Z",
+  "updated": "2026-12-01T20:15:14.912Z",
   "phases": [
     {
       "id": "P0",
@@ -16119,9 +16119,10 @@
       "started": "2026-11-25T06:11:52.794Z",
       "partial": {
         "at": "2026-11-25T07:42:07.706Z",
-        "reason": "Round 2 of 2: zebra stripes smooth on the side view, windscreen and bonnet; nested loops remain at the A pillar and slight bends in the side glass band (shape, not mesh). All numbers pass.",
+        "reason": "Parked by the golden street finish freeze (RP-159, DEFERRED.md); legacy so it holds no golden work. Was: Round 2 of 2: zebra stripes smooth on the side view, windscreen and bonnet; nested loops remain at the A pillar and slight bends in the side glass band (shape, not mesh). All numbers pass.",
         "followup": "P2-361",
-        "lane": "cars"
+        "lane": "cars",
+        "legacy": true
       },
       "done": "2026-11-25T07:42:07.706Z",
       "commit": "fa12a36d"
