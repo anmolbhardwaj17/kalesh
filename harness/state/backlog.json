@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:56.919Z",
+  "updated": "2026-12-01T20:15:57.139Z",
   "phases": [
     {
       "id": "P0",
@@ -22106,7 +22106,7 @@
     },
     {
       "id": "P2-524",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Far city rings part 2: lift the triangle cut over 0.85 and prove the rest of P2-012",
       "desc": "P2-012 left over (time-box). Make city('lod') cheap (cache module triangle counts; two frames over 33 ms with logicMs about 30). Lift the cut over 0.85 (kit module mesh LODs via generate_lods in the libs bake, or count trees and props in the no-LOD estimate). Draw the new day and night window pattern in far_lod.gdshader once (compile, shimmer). Run city_lod_140 in a quiet window, city_lod_140_frames (C2), far_ring_compass with the auto parked (C3), far_ring_drive (C8), far_ring_cost (C9, write cost rows and perf_budgets measured), stream_200 (C4).",
       "accept": [
