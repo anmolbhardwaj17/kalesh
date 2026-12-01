@@ -8,6 +8,7 @@ extends RefCounted
 const Blend := preload("res://characters/crowd/crowd_blend.gd")
 const Pack := preload("res://characters/crowd/crowd_pack.gd")
 const CrowdBodies := preload("res://characters/crowd/crowd_bodies.gd")
+const MhSources := preload("res://tests/mh_sources.gd")
 const DATA := "res://data/people/bodies.json"
 const MH_SRC := "res://characters/mh_src/"
 ## rig/crowd may hold this many bytes: 40 MB (P2-702), 55 MB since the outfit rows (P2-703, decisions.md 2026-12-01
@@ -94,8 +95,7 @@ func test_a_row_takes_its_clips_from_its_bodys_clip_file() -> void:
 func test_the_male_and_male_heavy_blend_puts_hands_and_feet_on_the_mean() -> void:
 	var pa := MH_SRC + "male.fbx"
 	var pb := MH_SRC + "male_heavy.fbx"
-	if not ResourceLoader.exists(pa) or not ResourceLoader.exists(pb):
-		t.ok(false, "the MakeHuman sources are imported (node tools/characters/crowd_build.mjs; main checkout only)")
+	if MhSources.skip(t, [pa, pb], "test_crowd_blend male and male_heavy blend", "the MakeHuman sources are imported (node tools/characters/crowd_build.mjs; main checkout only)"):
 		return
 	var a := (load(pa) as PackedScene).instantiate()
 	var b := (load(pb) as PackedScene).instantiate()

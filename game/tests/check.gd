@@ -3,6 +3,13 @@ extends RefCounted
 
 var failures: Array[String] = []
 var checks := 0
+## (P2-741) Why the test skipped itself (an input only the main checkout has); empty when it ran. The runner prints SKIP.
+var skipped := ""
+
+
+## Marks the test skipped with a reason; the test returns right after. Never for a missing input of the main checkout.
+func skip(why: String) -> void:
+	skipped = why
 
 
 func ok(cond: bool, msg: String) -> void:
