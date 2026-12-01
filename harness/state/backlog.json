@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T23:11:55.757Z",
+  "updated": "2026-12-01T23:26:44.591Z",
   "phases": [
     {
       "id": "P0",
@@ -5418,7 +5418,7 @@
       ],
       "created": "2026-11-14T08:58:18.634Z",
       "type": "look",
-      "order": 300
+      "order": 230
     },
     {
       "id": "P2-059",
@@ -9532,7 +9532,7 @@
         "unblocked: Redefined as the golden street finish sign-off by RP-159 (owner 2026-12-02 freeze); the 25 Nov gate partial is history."
       ],
       "created": "2026-11-15T16:18:06.443Z",
-      "order": 350,
+      "order": 260,
       "type": "owner",
       "started": "2026-11-25T19:36:34.095Z",
       "partial": {
@@ -15299,7 +15299,13 @@
         "P2-479",
         "P2-710",
         "P2-769",
-        "P2-058"
+        "P2-058",
+        "P2-772",
+        "P2-773",
+        "P2-774",
+        "P2-775",
+        "P2-675",
+        "P2-754"
       ],
       "agent": "builder",
       "priority": 2,
@@ -15356,7 +15362,7 @@
       "created": "2026-11-21T16:13:59.557Z",
       "model": "opus",
       "type": "look",
-      "order": 330
+      "order": 240
     },
     {
       "id": "P2-309",
@@ -16713,7 +16719,7 @@
       "model": "opus",
       "type": "vehicle",
       "lane": "cars",
-      "order": 220
+      "order": 150
     },
     {
       "id": "P2-346",
@@ -20060,7 +20066,7 @@
       "type": "vehicle",
       "lane": "cars",
       "look": true,
-      "order": 240
+      "order": 170
     },
     {
       "id": "P2-455",
@@ -20406,7 +20412,7 @@
       "notes": [],
       "created": "2026-11-26T14:15:40.993Z",
       "type": "look",
-      "order": 270
+      "order": 160
     },
     {
       "id": "P2-467",
@@ -20837,7 +20843,7 @@
       "notes": [],
       "created": "2026-11-26T19:22:07.568Z",
       "type": "prop",
-      "order": 320
+      "order": 220
     },
     {
       "id": "P2-480",
@@ -23142,7 +23148,7 @@
       "notes": [],
       "created": "2026-11-27T11:27:36.979Z",
       "type": "look",
-      "order": 290
+      "order": 180
     },
     {
       "id": "P2-563",
@@ -23195,11 +23201,13 @@
     {
       "id": "P2-565",
       "phase": "P2",
-      "title": "Night market road nearly black in the foreground (p2435 v04): street light pools on the road",
-      "desc": "Checkpoint ee7ccae4: in p2435_v04_night the road in the foreground is near black and hard to read as a road (playability at night). Warm street light pools on the carriageway from the corridor lamps; the road luma at the player's view 0.15 or more. GOLDEN STREET FINISH FREEZE (RP-159, harness/design/GOLDEN_FINISH_PLAN.md), which wins over the text above where they differ. Golden corridor x 0.660 to 0.740 km, y 4.620 to 4.800 km plus the Chowk mouth. Finish views: the nine eye-height views of zone PD-01 (all but pd01_top) at 15:00 and 22:00 (node harness/bin/shoot.mjs --query \"time=15\" --hud off --zone PD-01 --script harness/verify/scripts/golden_pd01_views.js). Done is what a player sees on those frames; a leftover becomes a punch row (P2-308), not a partial or a new task.",
+      "title": "Night ground light in the finish views: lamp pools on the road and footpath, neutral under white lamps",
+      "desc": "Checkpoint ee7ccae4: in p2435_v04_night the road in the foreground is near black and hard to read as a road (playability at night). Warm street light pools on the carriageway from the corridor lamps; the road luma at the player's view 0.15 or more. GOLDEN STREET FINISH FREEZE (RP-159, harness/design/GOLDEN_FINISH_PLAN.md), which wins over the text above where they differ. Golden corridor x 0.660 to 0.740 km, y 4.620 to 4.800 km plus the Chowk mouth. Finish views: the nine eye-height views of zone PD-01 (all but pd01_top) at 15:00 and 22:00 (node harness/bin/shoot.mjs --query \"time=15\" --hud off --zone PD-01 --script harness/verify/scripts/golden_pd01_views.js). Done is what a player sees on those frames; a leftover becomes a punch row (P2-308), not a partial or a new task. RP-160 (owner 2026-12-02, \"night ground light\"): grows from two views to the nine finish views at 22:00. Faults (punch rows 9, 18, 25, 34, 53, 55, 75, judge 2026-12-01): the lamp at right in pd01_market_fp_n lights little of the road; the lamp in pd01_market_fp_s lights nothing on the footpath under it; the asphalt in the foreground of pd01_crossing_chowk and pd01_fortside_to_market is dark; the sandstone of pd01_chowk_mouth_w is one red-orange tone under white lamps; the median soil of pd01_fortside_to_market is lit orange and the frame reads far too warm; the owner's tin and enamel boards read dim. One system: the pools of the corridor's street lamps on the ground (fitting, colour and reach), by data and the lamp light; no new lamp kinds and no new fittings where the map has none. The landmark floods are P2-675.",
       "accept": [
-        "pd01_market_fp_s and pd01_south_drive at 22:00: road luma 0.15 or more in the foreground, the pools from real lamps (printed, shots read)",
-        "Every pool in those two views has a lit fitting above it (shots read)",
+        "The nine finish views at 22:00: road and footpath luma in the foreground 0.15 or more (printed per view; punch rows 9, 18, 25, 55 closed)",
+        "Every pool in those views has a lit fitting above it, and no fitting stands without its pool (shots read)",
+        "pd01_chowk_mouth_w and pd01_fortside_to_market at 22:00: the ground under white lamps reads neutral, not orange (mean hue of the lit ground printed beside main; punch rows 34 and 53 closed)",
+        "pd01_market_fp_n at 22:00: the owner's boards inside 30 m read lit (shot read; punch row 75 closed)",
         "golden_pd01_lights_cost printed with the load (line 0.8 ms, not a gate); 0 console errors"
       ],
       "deps": [],
@@ -23211,7 +23219,7 @@
       "notes": [],
       "created": "2026-11-27T12:57:40.073Z",
       "type": "look",
-      "order": 310
+      "order": 80
     },
     {
       "id": "P2-566",
@@ -25235,7 +25243,7 @@
       "created": "2026-11-27T20:51:15.049Z",
       "type": "look",
       "lane": "cars",
-      "order": 260
+      "order": 190
     },
     {
       "id": "P2-640",
@@ -26190,26 +26198,27 @@
     },
     {
       "id": "P2-675",
-      "phase": "P2X",
-      "title": "Landmark night light round 3: spire colour, string lights, fort wall pool gaps, gurudwara sawtooth",
-      "desc": "From P2-661: Lal Mandir spires read saturated orange beside the 2023-09-22 photos (red stone, warm white light) and lack the string lights on pillars and spire ribs; spire top spots read as egg-shaped bright patches on the lower spires; fort wall floods every 30 m leave dark gaps (go to 15 m, spill on every other); the gurudwara's fans leave dark sawtooth triangles under the upper storey and its jaali glow reads weak; ln_guru_15m shot pose sits under the forecourt. Photos in harness/design/reference/night/.",
+      "phase": "P2",
+      "title": "Night light on the Lal Mandir spires and the fort wall in the finish views",
+      "desc": "GOLDEN STREET FINISH FREEZE (RP-159 and RP-160, harness/design/GOLDEN_FINISH_PLAN.md). Pulled back from P2X by RP-160 and cut to the golden corridor: the Lal Mandir corner (owner 2026-12-02, \"the Lal Mandir corner\") at night and the fort wall wash of the forecourt. The gurudwara part (PD-02) stays parked: DEFERRED.md. Golden corridor x 0.660 to 0.740 km, y 4.620 to 4.800 km plus the Chowk mouth. Finish views: the nine eye-height views of zone PD-01 (all but pd01_top) at 22:00 (node harness/bin/shoot.mjs --query \"time=22\" --hud off --zone PD-01 --script harness/verify/scripts/golden_pd01_views.js). This task: pd01_crossing_chowk, pd01_chowk_mouth_w, pd01_stand and pd01_to_lahori at 22:00. Faults (punch rows 24, 32, 61, 47, judge 2026-12-01): the spires are a flat orange glow; the wall along the court is washed in spaced pink pools, not one even warm wash. From P2-661: the spires read saturated orange beside the 2023-09-22 photos (red stone, warm white light) and lack the string lights on pillars and spire ribs; spire top spots read as egg-shaped bright patches on the lower spires; fort wall floods every 30 m leave dark gaps (go to 15 m, spill on every other). Photos in harness/design/reference/night/ (lal_mandir_2018-02-26.jpg, fort_wall_2019-05-25.jpg and the rest). One system: the landmark floods and string lights. Runs after the Lal Mandir corner (P2-773) so the light lands on the new spires. Leftovers become punch rows (P2-308).",
       "accept": [
-        "Spire night shots beside the 2023 photos read red stone under warm white light with string lights (sheet read)",
-        "Fort wall at 40 m shows no dark gap wider than one pool (shot read)",
-        "Gurudwara front at night has no sawtooth shadow under the upper storey; landmark and golden light tests green",
-        "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
-        "The board views of the task pass the target frame comparison against the approved reference (lookproof --set P2-675, then --compare P2-675; the sheets are read)",
-        "Random walk shots of the changed zone pass the scripted checks (support, scale, flat colour, shimmer, clones)"
+        "pd01_crossing_chowk, pd01_chowk_mouth_w and pd01_stand at 22:00: the spires read as red stone under warm white light with string lights on the ribs, not a flat orange glow (sheet beside the night photos read; punch rows 24, 32, 61 closed)",
+        "pd01_to_lahori at 22:00: the fort wall along the court is one even warm wash, no dark gap wider than one pool and no pink pools (shot read; punch row 47 closed)",
+        "No egg-shaped hot spot on any spire at 22:00 in those views (shots read)",
+        "golden_pd01_lights_cost printed with the load (not a gate); landmark and golden light tests green, 0 console errors"
       ],
-      "deps": [],
+      "deps": [
+        "P2-773"
+      ],
       "agent": "builder",
-      "priority": 3,
+      "priority": 2,
       "kind": "feature",
       "status": "todo",
       "attempts": 0,
       "notes": [],
       "created": "2026-11-28T02:54:40.871Z",
-      "type": "look"
+      "type": "look",
+      "order": 100
     },
     {
       "id": "P2-676",
@@ -27247,8 +27256,8 @@
       "agent": "builder",
       "priority": 2,
       "kind": "feature",
-      "status": "todo",
-      "attempts": 0,
+      "status": "doing",
+      "attempts": 1,
       "notes": [
         "Step numbers of plan P2-697 map to ids: step n is P2-(699+n) (step 1 P2-700, step 4 dress tool P2-703, step 13 authoring path P2-712, step 22 lead path P2-721). Sources: assets_inbox/characters_raw/makehuman_2026-11-28/ (main checkout only, gitignored).",
         "From the P2-735 verifier: the stand-in crowd bodies (man_a, woman_a) at 2.2 m show a notched neckline, light facets at the chest and flat pale striped torsos (life_after_gaze_close_a/_b). The swap to MakeHuman bodies must leave none of these on the street; recheck at 2 m.",
@@ -27257,7 +27266,8 @@
       "created": "2026-11-28T14:33:16.802Z",
       "model": "opus",
       "type": "look",
-      "order": 100
+      "order": 10,
+      "started": "2026-12-01T23:15:01.633Z"
     },
     {
       "id": "P2-710",
@@ -27285,7 +27295,7 @@
       "created": "2026-11-28T14:33:16.802Z",
       "model": "opus",
       "type": "system",
-      "order": 200
+      "order": 130
     },
     {
       "id": "P2-711",
@@ -27344,7 +27354,7 @@
       "created": "2026-11-28T14:33:16.802Z",
       "model": "opus",
       "type": "look",
-      "order": 120
+      "order": 50
     },
     {
       "id": "P2-713",
@@ -27400,7 +27410,7 @@
       "created": "2026-11-28T14:33:16.803Z",
       "model": "opus",
       "type": "look",
-      "order": 140
+      "order": 70
     },
     {
       "id": "P2-715",
@@ -27427,7 +27437,7 @@
       "created": "2026-11-28T14:33:16.803Z",
       "model": "opus",
       "type": "look",
-      "order": 160
+      "order": 90
     },
     {
       "id": "P2-716",
@@ -28353,7 +28363,7 @@
       "agent": "builder",
       "priority": 2,
       "kind": "feature",
-      "status": "partial",
+      "status": "done",
       "attempts": 1,
       "notes": [
         "partial over the lane limit (--force), lane map already had P2-553, P2-554, P2-567, P2-744, P2-745"
@@ -28367,11 +28377,14 @@
         "reason": "Kept for the golden street finish (RP-159); closes when P2-747 lands, leftovers go to the punch list P2-308. Was: Test bay builder pre-score 6.31 (wear 5.5: clean plinth, light soot), reads plain beside the WD2 frame and the Delhi photo; rule docs not read line by line",
         "followup": "P2-747",
         "lane": "main",
-        "legacy": true
+        "legacy": true,
+        "closedAt": "2026-12-01T23:26:26.774Z",
+        "closeSummary": "Closed with P2-747: the trim sheet's pieces stand on the tracer front behind --surfaces=sets; the look is judged on the street frames under the freeze."
       },
       "summary": "tools/assets/trim_bake.mjs bakes a 10 row old city trim sheet in headless Blender (cornice, string course, sill, lintel, plinth, door and window frames, shutter box, coping, drain pipe) at 512 px/m (worst 0.72 percent), deterministic (same sha256 on two bakes), into lib_surface variant LIB_TRIM; a 3 m test bay in the props street. Lean check: vitest 14 of 14, test_props 7 of 7, trim_bay_shots ok with 0 console errors, material audit clean; bay shot read: plain, wear weak.",
       "done": "2026-12-01T19:37:24.918Z",
-      "commit": "6bfe50717"
+      "commit": "6bfe50717",
+      "closed": "2026-12-01T23:26:26.774Z"
     },
     {
       "id": "P2-747",
@@ -28408,7 +28421,7 @@
     },
     {
       "id": "P2-748",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Old city facade pieces 1b: five entry and wall pieces as baked library meshes",
       "desc": "Content pilot (harness/design/audits/2026-12-01_CONTENT_AUDIT.md section 8). Golden corridor only (x 0.660 to 0.740 km, y 4.620 to 4.800 km), pilot block: the market front plots M1 to M3 of blueprint chandni_chowk_main, about 60 m of frontage with its footpath, kerb and near carriageway. Everything new sits behind the switch --surfaces=sets (default off), so the street as it is stays the default until the owner has seen the A/B (rule rm_image_vs_procedural). Free sources only (owner 2026-11-15: \"this is for later, because i cant buy\"); agents run Blender headless, the owner is never asked for Blender work. A look fault is fixed in the piece or the surface set, never in the view. Each piece is built offline (the prop pipeline of tools/assets/props_build.mjs or headless Blender, /opt/homebrew/bin/blender -b -P), with a high-detail build baked to normal, AO and curvature maps, surfaces from the sets of game/assets/surfaces/ and the old city trim sheet, 3 levels, collision, and goes through tools/assets/intake.mjs into game/assets/library/<kind>/ as a candidate. A piece sheet per piece: 2 m and 15 m, day and night, standing on the street ground, beside its dated Delhi photo and the named game frame (harness/design/reference/games, local). The builder writes its own 8 line pre-score (never a pass); the checkpoint verifier records the critic score; a piece under 7.5 stays a candidate and is listed. Pieces: door bay (the owner's haveli door image in a real frame with a stone step), gate bay with a folding grille, blank bay with a plinth, corner pier, step with an otla platform. Game frame for the sheets: 05_tenderloin-footpath_wd2.jpg. GOLDEN STREET FINISH FREEZE (RP-159, harness/design/GOLDEN_FINISH_PLAN.md), which wins over the text above where they differ. Golden corridor x 0.660 to 0.740 km, y 4.620 to 4.800 km plus the Chowk mouth. Finish views: the nine eye-height views of zone PD-01 (all but pd01_top) at 15:00 and 22:00 (node harness/bin/shoot.mjs --query \"time=15\" --hud off --zone PD-01 --script harness/verify/scripts/golden_pd01_views.js). Done is what a player sees on those frames; a leftover becomes a punch row (P2-308), not a partial or a new task. Runs after the tracer (P2-747). The pieces are judged on fronts in the finish views, not on a pad.",
       "accept": [
@@ -28427,7 +28440,9 @@
       "kind": "feature",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "Parked by RP-160 (owner 2026-12-02: \"pause the facade piece tasks (P2-748 to P2-750) ... facade pieces come back only for fronts a street view actually shows\"). DEFERRED.md 'Golden street finish freeze'."
+      ],
       "created": "2026-12-01T12:25:45.259Z",
       "model": "opus",
       "type": "prop",
@@ -28435,7 +28450,7 @@
     },
     {
       "id": "P2-749",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Old city facade pieces 2a: five upper floor pieces as baked library meshes",
       "desc": "Content pilot (harness/design/audits/2026-12-01_CONTENT_AUDIT.md section 8). Golden corridor only (x 0.660 to 0.740 km, y 4.620 to 4.800 km), pilot block: the market front plots M1 to M3 of blueprint chandni_chowk_main, about 60 m of frontage with its footpath, kerb and near carriageway. Everything new sits behind the switch --surfaces=sets (default off), so the street as it is stays the default until the owner has seen the A/B (rule rm_image_vs_procedural). Free sources only (owner 2026-11-15: \"this is for later, because i cant buy\"); agents run Blender headless, the owner is never asked for Blender work. A look fault is fixed in the piece or the surface set, never in the view. Each piece is built offline (the prop pipeline of tools/assets/props_build.mjs or headless Blender, /opt/homebrew/bin/blender -b -P), with a high-detail build baked to normal, AO and curvature maps, surfaces from the sets of game/assets/surfaces/ and the old city trim sheet, 3 levels, collision, and goes through tools/assets/intake.mjs into game/assets/library/<kind>/ as a candidate. A piece sheet per piece: 2 m and 15 m, day and night, standing on the street ground, beside its dated Delhi photo and the named game frame (harness/design/reference/games, local). The builder writes its own 8 line pre-score (never a pass); the checkpoint verifier records the critic score; a piece under 7.5 stays a candidate and is listed. Pieces: window bay with wood shutters, window bay with a grille, window bay with an AC cut-out and its pipe and drip line, blank upper bay with a drain pipe, wall AC unit on brackets. Real depth: a window sits 0.12 m or more behind the wall face. Game frame for the sheets: 20_tenderloin-fronts_wd2.jpg. GOLDEN STREET FINISH FREEZE (RP-159, harness/design/GOLDEN_FINISH_PLAN.md), which wins over the text above where they differ. Golden corridor x 0.660 to 0.740 km, y 4.620 to 4.800 km plus the Chowk mouth. Finish views: the nine eye-height views of zone PD-01 (all but pd01_top) at 15:00 and 22:00 (node harness/bin/shoot.mjs --query \"time=15\" --hud off --zone PD-01 --script harness/verify/scripts/golden_pd01_views.js). Done is what a player sees on those frames; a leftover becomes a punch row (P2-308), not a partial or a new task. Runs after the tracer (P2-747); the tracer built the first window bay, so 4 are left. The pieces are judged on fronts in the finish views, not on a pad.",
       "accept": [
@@ -28454,7 +28469,9 @@
       "kind": "feature",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "Parked by RP-160 (owner 2026-12-02: \"pause the facade piece tasks (P2-748 to P2-750) ... facade pieces come back only for fronts a street view actually shows\"). DEFERRED.md 'Golden street finish freeze'."
+      ],
       "created": "2026-12-01T12:25:45.260Z",
       "model": "opus",
       "type": "prop",
@@ -28462,7 +28479,7 @@
     },
     {
       "id": "P2-750",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Old city facade pieces 2b: six balcony and roof line pieces as baked library meshes",
       "desc": "Content pilot (harness/design/audits/2026-12-01_CONTENT_AUDIT.md section 8). Golden corridor only (x 0.660 to 0.740 km, y 4.620 to 4.800 km), pilot block: the market front plots M1 to M3 of blueprint chandni_chowk_main, about 60 m of frontage with its footpath, kerb and near carriageway. Everything new sits behind the switch --surfaces=sets (default off), so the street as it is stays the default until the owner has seen the A/B (rule rm_image_vs_procedural). Free sources only (owner 2026-11-15: \"this is for later, because i cant buy\"); agents run Blender headless, the owner is never asked for Blender work. A look fault is fixed in the piece or the surface set, never in the view. Each piece is built offline (the prop pipeline of tools/assets/props_build.mjs or headless Blender, /opt/homebrew/bin/blender -b -P), with a high-detail build baked to normal, AO and curvature maps, surfaces from the sets of game/assets/surfaces/ and the old city trim sheet, 3 levels, collision, and goes through tools/assets/intake.mjs into game/assets/library/<kind>/ as a candidate. A piece sheet per piece: 2 m and 15 m, day and night, standing on the street ground, beside its dated Delhi photo and the named game frame (harness/design/reference/games, local). The builder writes its own 8 line pre-score (never a pass); the checkpoint verifier records the critic score; a piece under 7.5 stays a candidate and is listed. Pieces: balcony bay with an iron rail, simple jharokha bay, enclosed tin balcony, parapet with coping, parapet with a pipe rail, tank stand with a tank and its pipes. Game frame for the sheets: 20_little-bighorn-fronts_gta.jpg. GOLDEN STREET FINISH FREEZE (RP-159, harness/design/GOLDEN_FINISH_PLAN.md), which wins over the text above where they differ. Golden corridor x 0.660 to 0.740 km, y 4.620 to 4.800 km plus the Chowk mouth. Finish views: the nine eye-height views of zone PD-01 (all but pd01_top) at 15:00 and 22:00 (node harness/bin/shoot.mjs --query \"time=15\" --hud off --zone PD-01 --script harness/verify/scripts/golden_pd01_views.js). Done is what a player sees on those frames; a leftover becomes a punch row (P2-308), not a partial or a new task. Runs after the tracer (P2-747); the tracer built the balcony bay with an iron rail and the parapet with coping, so 4 are left. The pieces are judged on fronts in the finish views, not on a pad.",
       "accept": [
@@ -28481,7 +28498,9 @@
       "kind": "feature",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "Parked by RP-160 (owner 2026-12-02: \"pause the facade piece tasks (P2-748 to P2-750) ... facade pieces come back only for fronts a street view actually shows\"). DEFERRED.md 'Golden street finish freeze'."
+      ],
       "created": "2026-12-01T12:25:45.260Z",
       "model": "opus",
       "type": "prop",
@@ -28489,7 +28508,7 @@
     },
     {
       "id": "P2-751",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Ground kit: kerb, drain, cover and pit pieces on the footpaths of the finish views",
       "desc": "Content pilot (harness/design/audits/2026-12-01_CONTENT_AUDIT.md section 8). Golden corridor only (x 0.660 to 0.740 km, y 4.620 to 4.800 km), pilot block: the market front plots M1 to M3 of blueprint chandni_chowk_main, about 60 m of frontage with its footpath, kerb and near carriageway. Everything new sits behind the switch --surfaces=sets (default off), so the street as it is stays the default until the owner has seen the A/B (rule rm_image_vs_procedural). Free sources only (owner 2026-11-15: \"this is for later, because i cant buy\"); agents run Blender headless, the owner is never asked for Blender work. A look fault is fixed in the piece or the surface set, never in the view. Each piece is built offline (the prop pipeline of tools/assets/props_build.mjs or headless Blender, /opt/homebrew/bin/blender -b -P), with a high-detail build baked to normal, AO and curvature maps, surfaces from the sets of game/assets/surfaces/ and the old city trim sheet, 3 levels, collision, and goes through tools/assets/intake.mjs into game/assets/library/<kind>/ as a candidate. A piece sheet per piece: 2 m and 15 m, day and night, standing on the street ground, beside its dated Delhi photo and the named game frame (harness/design/reference/games, local). The builder writes its own 8 line pre-score (never a pass); the checkpoint verifier records the critic score; a piece under 7.5 stays a candidate and is listed. Pieces: kerb straight in black and yellow with a worn rounded top edge, kerb corner, kerb drop, drain channel with slab covers, a broken slab variant. Game frames for the sheets: 05_tenderloin-footpath_wd2.jpg and 05_footpath-kerb-road_gta.jpg. GOLDEN STREET FINISH FREEZE (RP-159, harness/design/GOLDEN_FINISH_PLAN.md), which wins over the text above where they differ. Golden corridor x 0.660 to 0.740 km, y 4.620 to 4.800 km plus the Chowk mouth. Finish views: the nine eye-height views of zone PD-01 (all but pd01_top) at 15:00 and 22:00 (node harness/bin/shoot.mjs --query \"time=15\" --hud off --zone PD-01 --script harness/verify/scripts/golden_pd01_views.js). Done is what a player sees on those frames; a leftover becomes a punch row (P2-308), not a partial or a new task. Merges P2-752 (round manhole cover, square utility cover, drain grate, tree pit surround, footpath edge step): 10 pieces in one run, placed on the footpaths and kerbs of plots M1 to M6 and C1 to C4, behind the switch.",
       "accept": [
@@ -28507,7 +28526,10 @@
       "kind": "feature",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "Parked by RP-160 (owner 2026-12-02: \"pause the facade piece tasks (P2-748 to P2-750) ... facade pieces come back only for fronts a street view actually shows\"). DEFERRED.md 'Golden street finish freeze'.",
+        "RP-160: no finish frame names the kerb shape, drains or covers as a fault; kerb wear is carried by the decals of P2-754 (punch row 16)."
+      ],
       "created": "2026-12-01T12:25:45.260Z",
       "model": "opus",
       "type": "prop",
@@ -28570,13 +28592,14 @@
     {
       "id": "P2-754",
       "phase": "P2",
-      "title": "Wall and ground decals by recipe on every front and footpath the finish views see inside 30 m",
-      "desc": "Content pilot (harness/design/audits/2026-12-01_CONTENT_AUDIT.md section 8). Golden corridor only (x 0.660 to 0.740 km, y 4.620 to 4.800 km), pilot block: the market front plots M1 to M3 of blueprint chandni_chowk_main, about 60 m of frontage with its footpath, kerb and near carriageway. Everything new sits behind the switch --surfaces=sets (default off), so the street as it is stays the default until the owner has seen the A/B (rule rm_image_vs_procedural). Free sources only (owner 2026-11-15: \"this is for later, because i cant buy\"); agents run Blender headless, the owner is never asked for Blender work. A look fault is fixed in the piece or the surface set, never in the view. A decal recipe table in game/data (one row per rule): a leak under a sill 0.6, soot over a shutter 0.4, a damp band at every wall base, 2 to 6 handbills per 10 m of blank bay, a crack per 20 m2 of wall. Seeded by plot id, baked by the layers pass as instanced quads (MultiMesh per 125 m cell, on the layer table so nothing is coplanar), faded out by 55 m. Only the pilot block, behind the switch. GOLDEN STREET FINISH FREEZE (RP-159, harness/design/GOLDEN_FINISH_PLAN.md), which wins over the text above where they differ. Golden corridor x 0.660 to 0.740 km, y 4.620 to 4.800 km plus the Chowk mouth. Finish views: the nine eye-height views of zone PD-01 (all but pd01_top) at 15:00 and 22:00 (node harness/bin/shoot.mjs --query \"time=15\" --hud off --zone PD-01 --script harness/verify/scripts/golden_pd01_views.js). Done is what a player sees on those frames; a leftover becomes a punch row (P2-308), not a partial or a new task. Merges P2-755 (the ground rows of the recipe: cracks, patches, covers, the wet gutter line, litter at the kerb foot, dust at wall feet). Scope: the fronts and footpaths of plots M1 to M6 and C1 to C4, behind the switch. The decal cost line moves to the end measure P2-770.",
+      "title": "Wear decals placed on the golden street: walls, footpaths, paving and road, on by default in the corridor",
+      "desc": "Content pilot (harness/design/audits/2026-12-01_CONTENT_AUDIT.md section 8). Golden corridor only (x 0.660 to 0.740 km, y 4.620 to 4.800 km), pilot block: the market front plots M1 to M3 of blueprint chandni_chowk_main, about 60 m of frontage with its footpath, kerb and near carriageway. Everything new sits behind the switch --surfaces=sets (default off), so the street as it is stays the default until the owner has seen the A/B (rule rm_image_vs_procedural). Free sources only (owner 2026-11-15: \"this is for later, because i cant buy\"); agents run Blender headless, the owner is never asked for Blender work. A look fault is fixed in the piece or the surface set, never in the view. A decal recipe table in game/data (one row per rule): a leak under a sill 0.6, soot over a shutter 0.4, a damp band at every wall base, 2 to 6 handbills per 10 m of blank bay, a crack per 20 m2 of wall. Seeded by plot id, baked by the layers pass as instanced quads (MultiMesh per 125 m cell, on the layer table so nothing is coplanar), faded out by 55 m. Only the pilot block, behind the switch. GOLDEN STREET FINISH FREEZE (RP-159, harness/design/GOLDEN_FINISH_PLAN.md), which wins over the text above where they differ. Golden corridor x 0.660 to 0.740 km, y 4.620 to 4.800 km plus the Chowk mouth. Finish views: the nine eye-height views of zone PD-01 (all but pd01_top) at 15:00 and 22:00 (node harness/bin/shoot.mjs --query \"time=15\" --hud off --zone PD-01 --script harness/verify/scripts/golden_pd01_views.js). Done is what a player sees on those frames; a leftover becomes a punch row (P2-308), not a partial or a new task. Merges P2-755 (the ground rows of the recipe: cracks, patches, covers, the wet gutter line, litter at the kerb foot, dust at wall feet). Scope: the fronts and footpaths of plots M1 to M6 and C1 to C4, behind the switch. The decal cost line moves to the end measure P2-770. RP-160 (owner 2026-12-02, \"wear decals on the street\"; on the style: \"normal maps and palette-matched scanned surfaces are allowed; the switch can be turned on where they help; the style stays stylised B\"), which wins over the text above where they differ. The decals are placed on the street, not only behind --surfaces=sets: on by default inside the corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km plus the Chowk mouth), with the old frame beside the new one in the report (the default is this task's decision, shown on a frame). They do not need the surface sets on. Faults carried (punch rows 16, 29, 36, 38, 45, 66 of the street; 70, 71, 72 of the decal sheet): clean footpath slabs and kerb in pd01_market_fp_s; spotless one-tone sandstone with no joint stains in pd01_chowk_mouth_w; hard-edged blocky white patches at the base of the red building in pd01_chowk_to_fort by day and night; spotless forecourt slabs with no litter in pd01_to_lahori; crisp fresh lane dashes in pd01_south_drive; paan reading as bright red blood (real paan is dull rust-brown splashes at corners and stair bases); cracks reading as thin black hairs or wires; a faint wide box of haze round the soot plumes; asphalt patches too black and the cement patch too clean. Fix the atlas cells of P2-753 where the fault is in the cell.",
       "accept": [
-        "Decal counts within 15 percent of the recipe on those fronts and footpaths (test prints the table)",
-        "pd01_market_fp_n, pd01_crossing_chowk and pd01_chowk_mouth_w at 15:00, switch on: every wall and ground surface inside 15 m shows at least one sign of use; leaks under sills, soot over shutters, nothing floats, nothing on a zebra, lane line or doorway (shots read)",
-        "Shimmer check: 0 flicker flags at those three views",
-        "12 draw calls or fewer added per cell (printed)"
+        "Decal counts within 15 percent of the recipe on the fronts and footpaths of plots M1 to M6 and C1 to C4 (test prints the table)",
+        "pd01_market_fp_s, pd01_chowk_mouth_w, pd01_to_lahori and pd01_south_drive at 15:00, default settings: every wall and ground surface inside 15 m shows a sign of use, the paving joints are stained and the lane dashes worn (shots read; punch rows 16, 29, 45, 66 closed)",
+        "pd01_chowk_to_fort at 15:00 and 22:00: 0 hard-edged blocky white patches (shots read; rows 36, 38 closed); a 3 m close view beside its photo shows paan as dull rust-brown, cracks as breaks in plaster, soot with no box edge (rows 70 to 72 closed)",
+        "Shimmer check: 0 flicker flags at those views; nothing floats or sits on a zebra or a doorway (shots read)",
+        "12 draw calls or fewer added per cell (printed); pd01_market_fp_s old beside new posted with the report"
       ],
       "deps": [
         "P2-744",
@@ -28592,7 +28615,7 @@
       "created": "2026-12-01T12:25:45.262Z",
       "model": "opus",
       "type": "system",
-      "order": 210
+      "order": 120
     },
     {
       "id": "P2-755",
@@ -28627,20 +28650,16 @@
     {
       "id": "P2-756",
       "phase": "P2",
-      "title": "The golden corridor assembled from the library: every front the finish views see inside 30 m",
-      "desc": "Content pilot (harness/design/audits/2026-12-01_CONTENT_AUDIT.md section 8). Golden corridor only (x 0.660 to 0.740 km, y 4.620 to 4.800 km), pilot block: the market front plots M1 to M3 of blueprint chandni_chowk_main, about 60 m of frontage with its footpath, kerb and near carriageway. Everything new sits behind the switch --surfaces=sets (default off), so the street as it is stays the default until the owner has seen the A/B (rule rm_image_vs_procedural). Free sources only (owner 2026-11-15: \"this is for later, because i cant buy\"); agents run Blender headless, the owner is never asked for Blender work. A look fault is fixed in the piece or the surface set, never in the view. The plot edges of the pilot block take the old city library family through the facade recipe (game/world/kits/kits.json shares and the blueprint): no piece placed by hand. Kerbs, drains and covers from the ground kit by the same pass. Rebuild the street layers once, at the end. Fixed views: pd01_market_fp_n and pd01_market_fp_s (GOLDEN_STREET.md section 7), close views mv_close_wall_base and mv_close_kerb. GOLDEN STREET FINISH FREEZE (RP-159, harness/design/GOLDEN_FINISH_PLAN.md), which wins over the text above where they differ. Golden corridor x 0.660 to 0.740 km, y 4.620 to 4.800 km plus the Chowk mouth. Finish views: the nine eye-height views of zone PD-01 (all but pd01_top) at 15:00 and 22:00 (node harness/bin/shoot.mjs --query \"time=15\" --hud off --zone PD-01 --script harness/verify/scripts/golden_pd01_views.js). Done is what a player sees on those frames; a leftover becomes a punch row (P2-308), not a partial or a new task. Merges the audit's S4. Assemble by data the fronts of plots M1 to M6 and C1 to C4 (not only the pilot block M1 to M3) from the pieces, the ground kit and the decals. The switch: on by default inside the corridor only if the owner said yes at the A/B (P2-766), in his words; else it stays behind --surfaces=sets and both states are shot. The cost lines move to P2-770.",
+      "title": "Fronts the finish views show: depth, use and Chandni Chowk names from the library",
+      "desc": "Content pilot (harness/design/audits/2026-12-01_CONTENT_AUDIT.md section 8). Golden corridor only (x 0.660 to 0.740 km, y 4.620 to 4.800 km), pilot block: the market front plots M1 to M3 of blueprint chandni_chowk_main, about 60 m of frontage with its footpath, kerb and near carriageway. Everything new sits behind the switch --surfaces=sets (default off), so the street as it is stays the default until the owner has seen the A/B (rule rm_image_vs_procedural). Free sources only (owner 2026-11-15: \"this is for later, because i cant buy\"); agents run Blender headless, the owner is never asked for Blender work. A look fault is fixed in the piece or the surface set, never in the view. The plot edges of the pilot block take the old city library family through the facade recipe (game/world/kits/kits.json shares and the blueprint): no piece placed by hand. Kerbs, drains and covers from the ground kit by the same pass. Rebuild the street layers once, at the end. Fixed views: pd01_market_fp_n and pd01_market_fp_s (GOLDEN_STREET.md section 7), close views mv_close_wall_base and mv_close_kerb. GOLDEN STREET FINISH FREEZE (RP-159, harness/design/GOLDEN_FINISH_PLAN.md), which wins over the text above where they differ. Golden corridor x 0.660 to 0.740 km, y 4.620 to 4.800 km plus the Chowk mouth. Finish views: the nine eye-height views of zone PD-01 (all but pd01_top) at 15:00 and 22:00 (node harness/bin/shoot.mjs --query \"time=15\" --hud off --zone PD-01 --script harness/verify/scripts/golden_pd01_views.js). Done is what a player sees on those frames; a leftover becomes a punch row (P2-308), not a partial or a new task. Merges the audit's S4. Assemble by data the fronts of plots M1 to M6 and C1 to C4 (not only the pilot block M1 to M3) from the pieces, the ground kit and the decals. The switch: on by default inside the corridor only if the owner said yes at the A/B (P2-766), in his words; else it stays behind --surfaces=sets and both states are shot. The cost lines move to P2-770. RP-160 (owner 2026-12-02: \"facade pieces come back only for fronts a street view actually shows\"), which wins over the text above where they differ. Shrunk from every front inside 30 m to the fronts the punch list names: the market fronts at the left of pd01_market_fp_n (row 4, bare brick with blank upper floors), the old fronts behind in pd01_market_fp_s (row 15, plain brick blocks, no peeling plaster or tarp awnings), the fronts at the right of pd01_crossing_chowk (row 22, uniform four-storey blocks with small boards), and the Janpath shop names on the golden fronts (row 73: they share the market kit's sign atlas with Janpath; they need Chandni Chowk names). Built from the pieces the library has today (the P2-747 tracer pieces, the facade_* kinds, the P2-746 trim sheet) and the wear decals of P2-754. If one of those fronts needs a piece the library lacks, build that one piece here from the parked lists of P2-748 to P2-750 (at most 2 pieces); the rest stay parked. The surface sets (--surfaces=sets) may be turned on for a surface where the old beside new frame shows it helps (owner 2026-12-02: \"the switch can be turned on where they help\"); the frame pair goes in the report. Row 74 (fp_n and fp_s frame the fronts from 18 to 40 m): report the nearest readable front per view; the view poses do not move in this task.",
       "accept": [
-        "Placement report with the switch on: 100 percent of the facade, kerb and cover instances on those fronts are library pieces (0 old kit modules on them)",
-        "The nine finish views at 15:00 and 22:00, switch on: every front inside 30 m has depth (frame, sill, shutter box, plinth, chhajja or balcony) and a sign of use (18 shots read, one line each)",
-        "0 look-alike fronts side by side in the nine views (clone check printed)",
-        "Boot time and video memory with the switch on printed beside off, with the load (not a gate)"
+        "Fronts of punch rows 4, 15, 22 (pd01_market_fp_n left, pd01_market_fp_s behind, pd01_crossing_chowk right) at 15:00 and 22:00: each front shows depth (frame, sill, shutter box, plinth, chhajja or balcony) and a sign of use (6 shots read, one line per front)",
+        "0 look-alike fronts side by side in those three views (clone check printed)",
+        "0 Janpath names on the golden fronts; the sign table prints Chandni Chowk names per plot (punch row 73 closed)",
+        "Placement report: plots touched, pieces used, each surface with the sets on shown old beside new; boot time and video memory printed beside main with the load (not a gate)"
       ],
       "deps": [
         "P2-747",
-        "P2-748",
-        "P2-749",
-        "P2-750",
-        "P2-751",
         "P2-754"
       ],
       "agent": "builder",
@@ -28652,7 +28671,7 @@
       "created": "2026-12-01T12:25:45.263Z",
       "model": "opus",
       "type": "area",
-      "order": 230
+      "order": 200
     },
     {
       "id": "P2-757",
@@ -28940,12 +28959,15 @@
       "agent": "orchestrator",
       "priority": 2,
       "kind": "feature",
-      "status": "todo",
+      "status": "done",
       "attempts": 0,
       "notes": [],
       "created": "2026-12-01T20:11:00.013Z",
       "type": "owner",
-      "order": 110
+      "order": 110,
+      "done": "2026-12-01T23:22:19.849Z",
+      "summary": "Owner A/B on the tracer front answered 2026-12-02 (inbox mmx5bdn47 and mmx5bdpsb, replan RP-160 and RP-161). His words: \"City lane next: Judge's top faults (Recommended): pause the facade piece tasks (P2-748 to P2-750); next the tarp stall market on the sand strip, the Lal Mandir corner, the auto stand, night ground light, wear decals on the street; facade pieces come back only for fronts a street view actually shows\" and \"Style rules: Allow both (Recommended): normal maps and palette-matched scanned surfaces are allowed; the switch can be turned on where they help; the style stays stylised B\". The tracer changed the 3 m view a little and is invisible in pd01_market_fp_n. Decision in decisions.md 2026-12-02 (RP-160); STYLE_BIBLE.md and FIDELITY_BAR.md lines updated.",
+      "commit": "ade419e6d"
     },
     {
       "id": "P2-767",
@@ -28967,7 +28989,7 @@
       "notes": [],
       "created": "2026-12-01T20:11:00.013Z",
       "type": "prop",
-      "order": 250
+      "order": 140
     },
     {
       "id": "P2-768",
@@ -28991,7 +29013,7 @@
       "notes": [],
       "created": "2026-12-01T20:11:00.013Z",
       "type": "look",
-      "order": 180
+      "order": 110
     },
     {
       "id": "P2-769",
@@ -29015,7 +29037,7 @@
       "notes": [],
       "created": "2026-12-01T20:11:00.014Z",
       "type": "vehicle",
-      "order": 280
+      "order": 210
     },
     {
       "id": "P2-770",
@@ -29039,7 +29061,7 @@
       "notes": [],
       "created": "2026-12-01T20:11:00.014Z",
       "type": "system",
-      "order": 340
+      "order": 250
     },
     {
       "id": "P2-771",
@@ -29067,6 +29089,105 @@
       "done": "2026-12-01T22:31:24.574Z",
       "summary": "asset_library.mjs check exits 0 (was 59 problems): 46 crowd_mh bodies and 9 hair styles are owner_upload entries with per-item licences, hair colours are code; the trim test bay model (P2-746) is committed and moves to candidate. Lean check: check ok; asset_library and intake vitest 47 of 47; test_props 7 of 7 (builder). Full npm test stopped at its time limit under load in an unrelated test.",
       "commit": "d329e9c9b"
+    },
+    {
+      "id": "P2-772",
+      "phase": "P2",
+      "title": "Blue-tarp stall market on the sand strip, market side of Netaji Subhash Marg (owner photo 04)",
+      "desc": "GOLDEN STREET FINISH FREEZE (RP-159 and RP-160, harness/design/GOLDEN_FINISH_PLAN.md). Owner 2026-12-02 (RP-160): \"next the tarp stall market on the sand strip\". Golden corridor x 0.660 to 0.740 km, y 4.620 to 4.800 km plus the Chowk mouth. Finish views: the nine eye-height views of zone PD-01 (all but pd01_top) at 15:00 and 22:00 (node harness/bin/shoot.mjs --query \"time=15\" --hud off --zone PD-01 --script harness/verify/scripts/golden_pd01_views.js, and time=22). This task: views pd01_market_fp_n and pd01_market_fp_s. Faults (punch rows 1, 7, 12 of GOLDEN_FINISH_PLAN.md section 9, judge 2026-12-01): bare tan sand under the trees right of the footpath in pd01_market_fp_n with one table stall on it; a bare sand forecourt in the centre of pd01_market_fp_s. Reference: owner photo 04 (harness/design/reference/owner/netaji_subhash_marg/04_streetview_2025-10_*.jpg, gitignored): stalls under blue tarps under a huge tree. Scope: one kind of object, the stall_tarp library kind, and its placement on the sand strip between the market footpath and the trees, by dressing data (harness/data/dressing.json and the rings of harness/data/plot_edges.json; the m6_flower_sellers row shows the form), never by hand in a view. Variety by data: tarp colour (mostly blue, some sun-faded, a few orange or green), frame height, table or crate base, goods on the table from the goods kinds already in the library (cartons, cloth, kiosk stock, the P2-348 cloth rack); no new goods kinds here (P2-767 owns those). A vendor at each stall by day from the street crowd's life points (no new bodies). At night most stalls are shut (tarp pulled down over the table), one or two lit by a bare bulb on a wire. The footpath keeps 1.5 m clear. Leftovers become punch rows (P2-308), not a partial. Pillar: The city opens up.",
+      "accept": [
+        "pd01_market_fp_n and pd01_market_fp_s at 15:00: 8 or more tarp stalls on the sand strip in each view (counted), bare sand under 25 percent of the strip's area in frame (printed), read beside owner photo 04 (shots read; punch rows 1 and 12 closed)",
+        "No two neighbouring stalls share tarp colour and goods (clone check printed); by day every stall has goods on its table and a vendor at it (counted per view)",
+        "The same views at 22:00: shut stalls covered, 1 or 2 open ones lit by a bulb with its wire, 0 lit stalls without a fitting (shots read; punch row 7 closed)",
+        "stall_tarp variants pass intake at 2,000 triangles or less at level 0, 0 floating legs (support check printed), and the golden_pd01_corridor_day walk passes the strip with the footpath 1.5 m clear (printed)",
+        "Respect rule (GAME.md): the named shots and the text are read for it, nothing in the area mocks a community, a faith or a class"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "doing",
+      "attempts": 1,
+      "notes": [],
+      "created": "2026-12-01T23:19:57.930Z",
+      "model": "opus",
+      "type": "area",
+      "order": 20,
+      "started": "2026-12-01T23:26:44.591Z",
+      "zones": [
+        "chandni_chowk_main"
+      ]
+    },
+    {
+      "id": "P2-773",
+      "phase": "P2",
+      "title": "Lal Mandir corner: red shikharas behind a red railing in place of the arcaded block",
+      "desc": "GOLDEN STREET FINISH FREEZE (RP-159 and RP-160, harness/design/GOLDEN_FINISH_PLAN.md). Owner 2026-12-02 (RP-160): \"the Lal Mandir corner\". Golden corridor x 0.660 to 0.740 km, y 4.620 to 4.800 km plus the Chowk mouth. Finish views: the nine eye-height views of zone PD-01 (all but pd01_top) at 15:00 and 22:00 (node harness/bin/shoot.mjs --query \"time=15\" --hud off --zone PD-01 --script harness/verify/scripts/golden_pd01_views.js, and time=22). This task: views pd01_market_fp_s, pd01_crossing_chowk and pd01_chowk_mouth_w. Faults (punch rows 11, 17, 20, 27, judge 2026-12-01): the temple corner reads as a long red arcaded block, with the spires behind it or missing and no red railing. Reference: owner photo 02 (harness/design/reference/owner/netaji_subhash_marg/02_streetview_2025-10_*.jpg, gitignored: the Jain Lal Mandir behind its red railing with the four-script road sign), harness/design/reference/night/lal_mandir_2018-02-26.jpg, and GOLDEN_STREET.md \"Buildings\" (red shikhara spires behind a red iron railing on a red-painted plinth, parking behind the railing, the Gauri Shankar temple beside it; fronts only, respect rule). Today: kit recipe jain_temple in red (P2-275, P2-298) and a map building standing on the court. Scope: one landmark's massing as the road sees it, by recipe and plot data: the spires forward and readable from the three views, the arcaded run cut to the length the photo shows, the red iron railing on its red plinth along the road front with the gate, the open parking court behind it (the map building on the court out). Keep the flower sellers outside the railing (dressing row m6_flower_sellers). Respect rule: no damage, no ads, no people on the spires. Night light on the spires is P2-675, which follows. Leftovers become punch rows. Pillar: Delhi you can feel.",
+      "accept": [
+        "pd01_market_fp_s, pd01_crossing_chowk and pd01_chowk_mouth_w at 15:00: 3 or more separate red shikharas read above the roof line and the arcaded run is no longer than in owner photo 02 (side by side sheet read; punch rows 11, 20, 27 closed)",
+        "A red iron railing on a red plinth, 1.0 to 1.4 m tall, runs the road front with gaps only at the gate (placement report printed); the court behind it is open with 2 or more parked cars or two-wheelers",
+        "The same three views at 22:00: the corner reads as spires and railing, not a block (shots read; punch row 17 closed)",
+        "golden_pd01_audit 0 problems, landmark tests green, the temple's triangle count printed beside main",
+        "The landmark stands at its registry position (north is up, -Z in the world) and its footprint matches the facts file within the stated tolerance (test)",
+        "Respect rule (GAME.md): the named shots are read for it"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-01T23:19:57.931Z",
+      "model": "opus",
+      "type": "landmark",
+      "order": 40
+    },
+    {
+      "id": "P2-774",
+      "phase": "P2",
+      "title": "The auto stand at pd01_stand: the rank in one row behind its fence, the subway board and entry shed",
+      "desc": "GOLDEN STREET FINISH FREEZE (RP-159 and RP-160, harness/design/GOLDEN_FINISH_PLAN.md). Owner 2026-12-02 (RP-160): \"the auto stand\". Golden corridor x 0.660 to 0.740 km, y 4.620 to 4.800 km plus the Chowk mouth. Finish views: the nine eye-height views of zone PD-01 (all but pd01_top) at 15:00 and 22:00 (node harness/bin/shoot.mjs --query \"time=15\" --hud off --zone PD-01 --script harness/verify/scripts/golden_pd01_views.js, and time=22). This task: view pd01_stand. Faults (punch rows 58, 60, 62, judge 2026-12-01): no auto rank and no fence at the stand; no blue subway board or entry shed; the stand empty at night. Reference: owner photo 01 (harness/design/reference/owner/netaji_subhash_marg/01_streetview_2025-10_*.jpg: south past the fort park wall with palms, lamp masts and subway signs) and GOLDEN_STREET.md section 5 (the M01 rank of 6 to 8 autos on the footpath strip, rows pd01_stand_autos_north and _south of harness/data/plot_edges.json; the pedestrian subway as an entry shed and signs with the stair down to a shut grille). Scope: the stand's dressing by data: the rank's autos nose to tail in one row along a low pipe or barricade fence, a small stand board, the blue Red Fort subway board and the entry shed at the subway entrance. The walkable subway stays parked (P3-015). The drivers in the autos come from the task 'A driver in every auto' of the people and cars lane; this task does not build bodies. Rows 57 and 59 (agave and palms behind a red wall, the brick box in front of the fort) stay punch rows. If the view pose must move to see the row, update GOLDEN_STREET.md section 7 and harness/data/benchmark.json together and keep the old frame. Pillar: The city opens up.",
+      "accept": [
+        "pd01_stand at 15:00 and 22:00: 5 or more autos of the rank in one row behind a fence (counted, body centre in frame with a clear ray); at 22:00 the rank stands under the stand lamp (shots read; punch rows 58 and 62 closed)",
+        "The blue Red Fort subway board and the entry shed with its shut grille stand at the subway entrance in pd01_stand, read beside owner photo 01 (shot read; punch row 60 closed)",
+        "golden_pd01_life still reads 6 to 8 autos at the stand, and the golden_pd01_corridor_day walk passes the stand unblocked (both printed)",
+        "Respect rule (GAME.md): the named shots and the text are read for it, nothing in the area mocks a community, a faith or a class"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-01T23:19:57.931Z",
+      "model": "opus",
+      "type": "area",
+      "order": 60
+    },
+    {
+      "id": "P2-775",
+      "phase": "P2",
+      "title": "A driver in every auto: moving autos in golden traffic and the parked autos of the stand rank",
+      "desc": "GOLDEN STREET FINISH FREEZE (RP-159 and RP-160, harness/design/GOLDEN_FINISH_PLAN.md). People and cars lane (traffic bodies, not the city dressing). Golden corridor x 0.660 to 0.740 km, y 4.620 to 4.800 km plus the Chowk mouth. Finish views: the nine eye-height views of zone PD-01 (all but pd01_top) at 15:00 and 22:00 (node harness/bin/shoot.mjs --query \"time=15\" --hud off --zone PD-01 --script harness/verify/scripts/golden_pd01_views.js, and time=22). This task: views pd01_fortside_to_market and pd01_stand. Faults (punch rows 50 and 56, judge 2026-12-01): autos drive with an empty driver seat. game/ai/traffic_bodies.gd already seats riders on two-wheelers (rider_mesh, P2-629), the e-rickshaw (P2-648) and the cycle rickshaw (Kit.seated_rider). Scope: one kind of object, the seated auto driver: a rider pose for the auto models in traffic (stand-in and delivered packs) and for the parked autos of the stand rank, most with the driver in the seat and some empty, by seed. Clothes: the v1 auto_driver colours (grey shirt and trousers) until uniforms (P2-718, parked); see decisions.md 2026-12-02 P2-708. Look at one body close with harness/verify/scripts/traffic_body_close.js. Pillar: The city opens up.",
+      "accept": [
+        "pd01_fortside_to_market and pd01_stand at 15:00 and 22:00: every moving auto has a driver in the seat with hands at the handlebar (counted per view; punch rows 50 and 56 closed)",
+        "Parked autos of the stand rank in pd01_stand: 60 to 90 percent show a seated driver (count printed)",
+        "traffic_body_close.js --params '{\"kind\":\"auto\"}': the driver sits on the seat, no part through the body, roof or handlebar (both sides shot and read)",
+        "golden_pd01_life ok by day and night; golden_pd01_vehicle_cost printed with the load beside main (not a gate)"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-01T23:19:57.931Z",
+      "model": "opus",
+      "type": "vehicle",
+      "order": 30
     }
   ]
 }

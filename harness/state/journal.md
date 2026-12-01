@@ -2015,3 +2015,29 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-02 04:02 [P2-708] start (attempt 1): Who wears what in the old city: looks.json v2 for PD-01, day and night
 - 2026-12-02 04:41 [P2-747] done: Tracer front on the three-storey block pd01_market_fp_n sees (blueprint M1 is behind that camera): four library pieces (sign frame, window bay, balcony bay with rail, parapet with coping) through intake (222 to 732 triangles, 3 levels, collision), trim sheet sills and lintels, chhajjas, an AC unit, handbills, stains and one owner board, behind --surfaces=sets. Lean check: test_tracer_front and test_surface_sets 15 of 15; asset_library check ok; on and off read at 3 m and looking up: the upper floors gain depth, a balcony and signs of use; the ground floor stays kit brick and shutters; a modest change. Left (punch): ground floor plaster, tree and stall hide the front in fp_n, dark upper floors at night, no roof clutter, unlit sign, identical window bays, shop bay pieces not built.
 - 2026-12-02 04:41 [P2-708] done: looks.json v2 with crowd_looks_v2.gd: one draw per person by area class, age band, sex, hour and season for the old city bazaar; validator refuses 7 broken cases; 1,000 day draws give 8 families with 15 to 49 colour pairs each; respect test 0 hits. Kept off the street (areaClasses.old_city live false, decisions.md) because with only Western set 1 built the old city would lose its kurtas, middle-aged and elder women and the drivers' uniform; the street draw equals main. Lean check: test_people_looks and test_people pass (orchestrator rerun); golden_pd01_people green, chowk_to_fort 43.
+- 2026-12-02 04:44 replan RP-160 from note mmx5bdn47: open
+- 2026-12-02 04:44 mentor message mmx5bdn47 handled (triage direction): Done: the city lane moves to the judge's top faults next (stall market on the sand, Lal Mandir corner, auto stand, night ground, decals); facade pieces wait until a street view needs them.
+- 2026-12-02 04:44 replan RP-161 from note mmx5bdpsb: applied: Owner allowed normal maps and palette-matched scanned surfaces (STYLE_BIBLE and FIDELITY_BAR lines to be updated by the replan planner with his words)
+- 2026-12-02 04:44 mentor message mmx5bdpsb handled (triage direction): Recorded: normal maps and palette-matched scanned surfaces are allowed (style stays stylised B); the two rule lines get updated with your words and the switch can be turned on where it helps.
+- 2026-12-02 04:45 [P2-709] start (attempt 1): The golden street crowd on the new bodies: mannequins out of PD-01
+- 2026-12-02 04:49 added 4 tasks: P2-772, P2-773, P2-774, P2-775
+- 2026-12-02 04:50 [P2-772] edited: accept
+- 2026-12-02 04:50 [P2-774] edited: accept
+- 2026-12-02 04:50 [P2-775] edited: accept
+- 2026-12-02 04:50 [P2-565] edited: title, desc+, accept
+- 2026-12-02 04:50 [P2-675] moved P2X -> P2, priority 2
+- 2026-12-02 04:50 [P2-675] edited: title, desc, accept
+- 2026-12-02 04:50 [P2-675] deps now: P2-773
+- 2026-12-02 04:51 [P2-754] edited: title, desc+, accept
+- 2026-12-02 04:51 [P2-756] deps now: P2-747, P2-754
+- 2026-12-02 04:51 [P2-756] edited: title, desc+, accept
+- 2026-12-02 04:51 [P2-748] moved P2 -> P2X, priority 2
+- 2026-12-02 04:51 [P2-749] moved P2 -> P2X, priority 2
+- 2026-12-02 04:51 [P2-750] moved P2 -> P2X, priority 2
+- 2026-12-02 04:52 [P2-751] moved P2 -> P2X, priority 2
+- 2026-12-02 04:52 [P2-766] done: Owner A/B on the tracer front answered 2026-12-02 (inbox mmx5bdn47 and mmx5bdpsb, replan RP-160 and RP-161). His words: "City lane next: Judge's top faults (Recommended): pause the facade piece tasks (P2-748 to P2-750); next the tarp stall market on the sand strip, the Lal Mandir corner, the auto stand, night ground light, wear decals on the street; facade pieces come back only for fronts a street view actually shows" and "Style rules: Allow both (Recommended): normal maps and palette-matched scanned surfaces are allowed; the switch can be turned on where they help; the style stays stylised B". The tracer changed the 3 m view a little and is invisible in pd01_market_fp_n. Decision in decisions.md 2026-12-02 (RP-160); STYLE_BIBLE.md and FIDELITY_BAR.md lines updated.
+- 2026-12-02 04:52 [P2-308] deps now: P2-765, P2-756, P2-767, P2-466, P2-562, P2-565, P2-479, P2-710, P2-769, P2-058, P2-772, P2-773, P2-774, P2-775, P2-675, P2-754
+- 2026-12-02 04:52 order set: P2-709, P2-772, P2-775, P2-773, P2-712, P2-774, P2-714, P2-565, P2-715, P2-675, P2-768, P2-754, P2-710, P2-767, P2-345, P2-466, P2-454, P2-562, P2-639, P2-756, P2-769, P2-479, P2-058, P2-308, P2-770, P2-165
+- 2026-12-02 04:55 replan RP-160 done: City lane reordered to the judge's top faults on the 18 finish frames: P2-772 tarp stall market (new), P2-775 auto drivers (new, people and cars lane), P2-773 Lal Mandir corner (new), P2-774 auto stand rank, fence and subway entry (new), P2-565 night ground light grown to all 9 views, P2-675 back from P2X cut to the spires and fort wall, P2-754 wear decals on the street and on by default; then P2-767, P2-466, P2-562, P2-756 (shrunk to the fronts the punch list names), P2-479. Parked in P2X: P2-748, P2-749, P2-750, P2-751. P2-766 done with the owner's words. STYLE_BIBLE and FIDELITY_BAR lines allow normal maps and palette-matched scans (RP-161). 37 items, 81 h (about 105 with rounds), realistic date 15 December.
+- 2026-12-02 04:56 [P2-746] partial closed: Closed with P2-747: the trim sheet's pieces stand on the tracer front behind --surfaces=sets; the look is judged on the street frames under the freeze.
+- 2026-12-02 04:56 [P2-772] start (attempt 1): Blue-tarp stall market on the sand strip, market side of Netaji Subhash Marg (owner photo 04) [zones chandni_chowk_main: layout study, blueprint and target frames ready]
