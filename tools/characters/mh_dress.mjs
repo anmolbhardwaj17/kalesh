@@ -211,6 +211,8 @@ export function garmentJob(wardrobe, o, mhcloOf) {
     // round 2: the garment's layer of the cloth texture array (tools/characters/mh_cloth.mjs: wardrobe order + 1)
     const g = { id, slot: r.slot, mhclo: mhcloOf(r), tex: wardrobe.items.indexOf(r) + 1 };
     if (r.subdiv) g.subdiv = r.subdiv;
+    // round 2: a dense pack garment (the logo tee's modelled folds, 10,281 triangles) is decimated to `tris` once
+    if (r.tris) g.tris = r.tris;
     if (tucked && r.slot === 'top') g.layer = 0;
     if (tucked && r.slot === 'bottom') g.layer = 1;
     return g;

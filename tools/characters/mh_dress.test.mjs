@@ -37,19 +37,19 @@ describe('wardrobe.json', () => {
   it('refuses a row with no licence or no author', () => {
     const noLicence = structuredClone(wardrobe);
     delete noLicence.items[0].licence;
-    expect(checkWardrobe(noLicence, licences, credits).join('\n')).toMatch(/tee_crude_m: no licence/);
+    expect(checkWardrobe(noLicence, licences, credits).join('\n')).toMatch(/tee_m: no licence/);
     const noAuthor = structuredClone(wardrobe);
     noAuthor.items[1].author = '';
-    expect(checkWardrobe(noAuthor, licences, credits).join('\n')).toMatch(/tee_crude_f: no author/);
+    expect(checkWardrobe(noAuthor, licences, credits).join('\n')).toMatch(/tee_f: no author/);
   });
 
   it('refuses a licence or author the packs do not say, and an asset not in the packs', () => {
     const w = structuredClone(wardrobe);
-    w.items[0].licence = 'CC-BY';
+    w.items[0].licence = 'CC0';
     w.items[2].author = 'Someone Else';
     w.items[3].asset = 'no_such_shoe';
     const errs = checkWardrobe(w, licences, credits).join('\n');
-    expect(errs).toMatch(/tee_crude_m: licence CC-BY, the pack says CC0/);
+    expect(errs).toMatch(/tee_m: licence CC0, the pack says CC-BY/);
     expect(errs).toMatch(/pants_wool: author Someone Else/);
     expect(errs).toMatch(/shoes01\/no_such_shoe is not in mh_licences.json/);
   });
@@ -67,7 +67,7 @@ describe('wardrobe.json', () => {
 
   it('refuses an outfit with an unknown item or two items in one slot', () => {
     const w = structuredClone(wardrobe);
-    w.outfits.push({ id: 'bad', items: ['tee_crude_m', 'tee_crude_f', 'nope'], sex: 'm' });
+    w.outfits.push({ id: 'bad', items: ['tee_m', 'tee_f', 'nope'], sex: 'm' });
     const errs = checkWardrobe(w, licences, credits).join('\n');
     expect(errs).toMatch(/outfit bad: no item nope/);
     expect(errs).toMatch(/outfit bad: two items in one slot/);

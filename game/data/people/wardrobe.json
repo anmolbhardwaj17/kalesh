@@ -1,5 +1,5 @@
 {
-  "_doc": "The wardrobe of the MakeHuman crowd (P2-703, plan P2-697 step 4). One row a garment of the owner's MakeHuman packs (assets_inbox/characters_raw/makehuman_2026-11-28/packs, gitignored): pack and asset (the .mhclo folder in the zip), licence and author exactly as game/data/people/mh_licences.json has them (a CC-BY row also needs its author in game/data/credits.json; tools/characters/mh_dress.mjs and its tests refuse a row missing either), slot (top, bottom, feet, over, head, hand), hides (the body regions its delete group removes from the skin under it), colour (the look channel that tints it in crowd_body.gdshader; the slot index rides in the mesh's vertex colour red, slot / 8), sex (the bodies it is made for: m, f or any) and fits (the bodies it was fitted to by the last mh_dress.mjs run, written by the tool). outfits: the garment sets mh_dress.mjs fits to every body (an outfit row of game/data/people/bodies.json per body and outfit, the body's clip file shared). A new garment: add its row and an outfit, run node tools/characters/mh_dress.mjs, then node tools/characters/crowd_build.mjs. P2-707: an outfit may name its family (shirt_trousers, tee_jeans, polo_trousers, tee_shorts), the delivered bodies it fits and a near ceiling (body triangles of the near level, the face parts added on top); a garment row may be tucked (worn under the bottom's waist; shirt_office_m), and channels names the look channels that colour it (top and top2 carry the pattern: plain, stripes, checks, small print). subdiv: a low poly garment (made for a normal map the crowd never reads) is subdivided that many times right after its fit.",
+  "_doc": "The wardrobe of the MakeHuman crowd (P2-703, plan P2-697 step 4). One row a garment of the owner's MakeHuman packs (assets_inbox/characters_raw/makehuman_2026-11-28/packs, gitignored): pack and asset (the .mhclo folder in the zip), licence and author exactly as game/data/people/mh_licences.json has them (a CC-BY row also needs its author in game/data/credits.json; tools/characters/mh_dress.mjs and its tests refuse a row missing either), slot (top, bottom, feet, over, head, hand), hides (the body regions its delete group removes from the skin under it), colour (the look channel that tints it in crowd_body.gdshader; the slot index rides in the mesh's vertex colour red, slot / 8), sex (the bodies it is made for: m, f or any) and fits (the bodies it was fitted to by the last mh_dress.mjs run, written by the tool). outfits: the garment sets mh_dress.mjs fits to every body (an outfit row of game/data/people/bodies.json per body and outfit, the body's clip file shared). A new garment: add its row and an outfit, run node tools/characters/mh_dress.mjs, then node tools/characters/crowd_build.mjs. P2-707: an outfit may name its family (shirt_trousers, tee_jeans, polo_trousers, tee_shorts), the delivered bodies it fits and a near ceiling (body triangles of the near level, the face parts added on top); a garment row may be tucked (worn under the bottom's waist; shirt_office_m), and channels names the look channels that colour it (top and top2 carry the pattern: plain, stripes, checks, small print). subdiv: a low poly garment (made for a normal map the crowd never reads) is subdivided that many times right after its fit. round 2 (P2-707): a row may carry tris (the garment is decimated to about that many triangles before the fit, mh_dress_blender.py decimate_part) and cloth {detail, bump, ao, erase} for tools/characters/mh_cloth.mjs: how much of the pack's painted luma (detail), normal (bump) and occlusion (ao) the crowd draws, and UV rects whose paint is erased (a maker logo). cloth.second: UV rects (x0 y0 x1 y1 from the top left) drawn in the look's second cloth colour (scarfCol: the office shirt's tie), marked in the layer's alpha (under SECOND_A).",
   "slots": [
     "skin",
     "top",
@@ -11,10 +11,10 @@
   ],
   "items": [
     {
-      "id": "tee_crude_m",
-      "pack": "shirts01",
-      "asset": "elvs_crude_t-shirt_male",
-      "licence": "CC0",
+      "id": "tee_m",
+      "pack": "shirts03",
+      "asset": "elvs_male_logo_tshirt1",
+      "licence": "CC-BY",
       "author": "Elvaerwyn",
       "slot": "top",
       "hides": [
@@ -33,14 +33,41 @@
         "male_old",
         "male_thin",
         "teen_boy"
-      ]
+      ],
+      "tris": 2600,
+      "cloth": {
+        "detail": 0.08,
+        "bump": 0,
+        "ao": 0.15,
+        "erase": [
+          [
+            0.05,
+            0.58,
+            0.42,
+            0.72
+          ],
+          [
+            0.72,
+            0.55,
+            0.9,
+            0.63
+          ],
+          [
+            0,
+            0.92,
+            0.04,
+            0.97
+          ]
+        ]
+      },
+      "_note": "P2-707 round 2: the pack tee with its folds modelled (5,245 vertices, decimated to tris before the fit); the maker logo is erased from its map (cloth.erase, UV rects x0 y0 x1 y1 from the top left)"
     },
     {
-      "id": "tee_crude_f",
+      "id": "tee_f",
       "pack": "shirts01",
-      "asset": "joepal_crude_t-shirt_female",
+      "asset": "toigo_basic_tucked_t-shirt",
       "licence": "CC0",
-      "author": "Joel Palmius",
+      "author": "MargaretToigo",
       "slot": "top",
       "hides": [
         "torso",
@@ -59,7 +86,13 @@
         "kid_girl",
         "male",
         "teen_girl"
-      ]
+      ],
+      "cloth": {
+        "detail": 0.3,
+        "bump": 0.5,
+        "ao": 0.5
+      },
+      "_note": "P2-707 round 2: the knit tee with its rib bands (replaced the crude tee, a flat white map)"
     },
     {
       "id": "pants_wool",
@@ -82,17 +115,15 @@
         "female_old",
         "female_thin",
         "kid",
-        "kid_boy",
         "kid_girl",
         "male",
-        "male_heavy",
-        "male_middle",
-        "male_muscle",
-        "male_old",
-        "male_thin",
-        "teen_boy",
         "teen_girl"
-      ]
+      ],
+      "cloth": {
+        "detail": 0.1,
+        "bump": 0,
+        "ao": 0.4
+      }
     },
     {
       "id": "shoes_cloth",
@@ -147,7 +178,12 @@
         "male",
         "male_heavy",
         "male_middle"
-      ]
+      ],
+      "cloth": {
+        "detail": 0.15,
+        "bump": 0.5,
+        "ao": 0.3
+      }
     },
     {
       "id": "shirt_untucked_m",
@@ -171,7 +207,12 @@
         "male_middle",
         "male_old",
         "male_thin"
-      ]
+      ],
+      "cloth": {
+        "detail": 0.15,
+        "bump": 0.5,
+        "ao": 0.3
+      }
     },
     {
       "id": "shirt_office_m",
@@ -196,7 +237,20 @@
         "male_middle",
         "male_old",
         "male_thin"
-      ]
+      ],
+      "cloth": {
+        "detail": 0.15,
+        "bump": 0.5,
+        "ao": 0.3,
+        "second": [
+          [
+            0.53,
+            0,
+            1,
+            0.28
+          ]
+        ]
+      }
     },
     {
       "id": "cargo",
@@ -219,7 +273,12 @@
         "male_heavy",
         "male_middle"
       ],
-      "subdiv": 2
+      "subdiv": 2,
+      "cloth": {
+        "detail": 0.1,
+        "bump": 0.4,
+        "ao": 0.2
+      }
     },
     {
       "id": "jeans_straight",
@@ -244,7 +303,12 @@
         "male_thin",
         "teen_boy",
         "teen_girl"
-      ]
+      ],
+      "cloth": {
+        "detail": 0.25,
+        "bump": 0.5,
+        "ao": 0.3
+      }
     },
     {
       "id": "trousers_m",
@@ -263,11 +327,21 @@
         "bottom"
       ],
       "fits": [
+        "female",
+        "kid_boy",
         "male",
+        "male_heavy",
         "male_middle",
+        "male_muscle",
         "male_old",
-        "male_thin"
-      ]
+        "male_thin",
+        "teen_boy"
+      ],
+      "cloth": {
+        "detail": 0.06,
+        "bump": 0.35,
+        "ao": 0.12
+      }
     },
     {
       "id": "shorts_trouser_m",
@@ -383,8 +457,8 @@
     {
       "id": "o1m",
       "items": [
-        "tee_crude_m",
-        "pants_wool",
+        "tee_m",
+        "trousers_m",
         "shoes_cloth"
       ],
       "sex": "m",
@@ -393,7 +467,7 @@
     {
       "id": "o1f",
       "items": [
-        "tee_crude_f",
+        "tee_f",
         "pants_wool",
         "shoes_cloth"
       ],
@@ -404,7 +478,7 @@
       "id": "o2m",
       "family": "tee_jeans",
       "items": [
-        "tee_crude_m",
+        "tee_m",
         "jeans_straight",
         "sneakers"
       ],
@@ -478,7 +552,7 @@
       "id": "o6m",
       "family": "tee_shorts",
       "items": [
-        "tee_crude_m",
+        "tee_m",
         "shorts_trouser_m",
         "sandals"
       ],
@@ -495,7 +569,7 @@
       "id": "o7m",
       "family": "tee_shorts",
       "items": [
-        "tee_crude_m",
+        "tee_m",
         "shorts_trouser_m",
         "flipflops"
       ],
@@ -511,7 +585,7 @@
       "id": "o2f",
       "family": "tee_jeans",
       "items": [
-        "tee_crude_f",
+        "tee_f",
         "jeans_straight",
         "sneakers"
       ],

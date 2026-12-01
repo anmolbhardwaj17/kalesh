@@ -8,6 +8,8 @@
 //   g, b  the normal's x and y (0.5 flat): the pack's normal map when it has one, else a soft one from the diffuse luma
 //      (its fine high pass), so every garment gets relief
 //   a  the occlusion the maker painted (the diffuse luma's large scale darkening under its median), 255 none
+// Round 2b: per row (wardrobe.json cloth) detail, bump and ao strengths, erase rects (a maker's logo) and second rects
+// (a tie: alpha SECOND_A, drawn in the look's scarf colour); the median is taken over the garment's UV islands only.
 // A garment's vertices carry its layer (wardrobe order + 1) in the slot colour's green (mh_dress_blender.py paint_slot);
 // 0 is no layer (the code folds). Needs the packs unzipped by tools/characters/mh_dress.mjs.
 // usage: node tools/characters/mh_cloth.mjs [--help]
@@ -21,10 +23,17 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const CACHE = path.join(ROOT, 'tools/characters/cache/clothes');
 const OUT = 'game/characters/crowd/skin/cloth_array.png';
 export const TILE = 512;
-// how much of the pack's luma contrast is kept (0 none, 1 all): a printed pattern or a coloured panel is luma too
-export const DETAIL_K = 0.55;
+// how much of the pack's luma contrast is kept (0 none, 1 all): a printed pattern or a coloured panel is luma too.
+// Round 2 (owner: the trousers read as fuzzy carpet at 0.55): a row's cloth.detail sets its own, this is the default
+export const DETAIL_K = 0.3;
 // the slope of the normal made from the luma (no normal map in the pack)
 export const BUMP_K = 2.2;
+// a row's cloth.bump (0..1) scales its normal (the pack's or the luma's); cloth.ao (0..1) the painted occlusion's depth
+export const BUMP_DEFAULT = 1;
+export const AO_DEFAULT = 0.45;
+// a row's cloth.second rects (a tie on its shirt) are drawn in the look's scarf colour: their alpha is SECOND_A (the
+// occlusion never goes this low: 1 - ao, ao 1 at most, is 0 only for a full black; it is kept at 0.1 or more)
+export const SECOND_A = 8;
 export const USAGE = 'usage: node tools/characters/mh_cloth.mjs [--help]';
 
 /** {diffuse, normal} files of a garment folder (its .mhmat `diffuseTexture`, `normalmapTexture`). */
@@ -34,6 +43,7 @@ export function mapsOf(dir) {
   const t = fs.readFileSync(path.join(dir, mat), 'utf8');
   const pick = (k) => { const m = new RegExp(`^${k}\\s+(\\S+)`, 'm').exec(t); return m && fs.existsSync(path.join(dir, m[1])) ? path.join(dir, m[1]) : null; };
   return { diffuse: pick('diffuseTexture'), normal: pick('normalmapTexture') };
+  // (a bumpTexture is a height map: toigo's tee paints its rib bands there; the luma's own normal stands in for it)
 }
 
 /** The garment folder of a wardrobe row in the cache (the pack, or its _cc0 copy). */
@@ -43,6 +53,46 @@ export function dirOf(r) {
     if (fs.existsSync(d)) return d;
   }
   return null;
+}
+
+/** The texels a garment's UV islands cover (1) in an n x n mask, from its .obj (rows top down: v 1 is row 0), grown by
+ * `grow` texels: the pack's background (unused UV space, painted any colour: mindfront's trousers are orange) is never
+ * the cloth's median. */
+export function uvMask(objText, n, grow = 2) {
+  const vt = [];
+  const mask = new Uint8Array(n * n);
+  for (const line of objText.split('\n')) {
+    if (line.startsWith('vt ')) {
+      const [, u, v] = line.trim().split(/\s+/).map(Number);
+      vt.push([u * n, (1 - v) * n]);
+    } else if (line.startsWith('f ')) {
+      const ids = line.trim().split(/\s+/).slice(1).map((t) => Number(t.split('/')[1]) - 1);
+      if (ids.some((i) => !(i >= 0))) continue;
+      for (let k = 1; k + 1 < ids.length; k++) tri(vt[ids[0]], vt[ids[k]], vt[ids[k + 1]]);
+    }
+  }
+  function tri(a, b, c) {
+    if (!a || !b || !c) return;
+    const x0 = Math.max(0, Math.floor(Math.min(a[0], b[0], c[0])) - grow);
+    const x1 = Math.min(n - 1, Math.ceil(Math.max(a[0], b[0], c[0])) + grow);
+    const y0 = Math.max(0, Math.floor(Math.min(a[1], b[1], c[1])) - grow);
+    const y1 = Math.min(n - 1, Math.ceil(Math.max(a[1], b[1], c[1])) + grow);
+    const e = (p, q, x, y) => (q[0] - p[0]) * (y - p[1]) - (q[1] - p[1]) * (x - p[0]);
+    const area = e(a, b, c[0], c[1]);
+    if (Math.abs(area) < 1e-9) return;
+    const sg = Math.sign(area);
+    const len = (p, q) => Math.hypot(q[0] - p[0], q[1] - p[1]) || 1;
+    for (let y = y0; y <= y1; y++) {
+      for (let x = x0; x <= x1; x++) {
+        const px = x + 0.5;
+        const py = y + 0.5;
+        // inside, or within `grow` texels of an edge
+        const d = Math.min(e(a, b, px, py) * sg / len(a, b), e(b, c, px, py) * sg / len(b, c), e(c, a, px, py) * sg / len(c, a));
+        if (d >= -grow) mask[y * n + x] = 1;
+      }
+    }
+  }
+  return mask;
 }
 
 function blur(src, n, rad) {
@@ -67,15 +117,38 @@ function blur(src, n, rad) {
   return out;
 }
 
-/** One layer (RGBA, n x n) from the diffuse's raw RGBA and the normal map's raw RGBA or null. */
-export function layer(dif, nrm, n) {
+/** One layer (RGBA, n x n) from the diffuse's raw RGBA and the normal map's raw RGBA or null; `opt` a wardrobe row's
+ * cloth {detail, bump, ao, erase} and `mask` its UV islands (uvMask) or null. */
+export function layer(dif, nrm, n, opt = {}, mask = null) {
+  const detailK = opt.detail ?? DETAIL_K;
+  const bumpK = opt.bump ?? BUMP_DEFAULT;
+  const aoK = opt.ao ?? AO_DEFAULT;
   const lum = new Float32Array(n * n);
   for (let i = 0; i < n * n; i++) lum[i] = (0.2126 * dif[i * 4] + 0.7152 * dif[i * 4 + 1] + 0.0722 * dif[i * 4 + 2]) / 255;
-  // the median of the painted texels: a pack's unused UV space is black or transparent
+  const paint = new Uint8Array(n * n);
+  for (let i = 0; i < n * n; i++) paint[i] = dif[i * 4 + 3] >= 128 && lum[i] > 0.015 && (!mask || mask[i] === 1) ? 1 : 0;
+  const painted = (i) => paint[i] === 1;
+  // the median of the painted texels: a pack's unused UV space is black or transparent (or outside the UV islands)
   const used = [];
-  for (let i = 0; i < n * n; i++) if (dif[i * 4 + 3] >= 128 && lum[i] > 0.015) used.push(lum[i]);
+  for (let i = 0; i < n * n; i++) if (painted(i)) used.push(lum[i]);
   used.sort((p, q) => p - q);
   const med = Math.max(used.length ? used[used.length >> 1] : 0.5, 1e-3);
+  // a maker's logo (no brand on any piece, STYLE_BIBLE): its rects take the median, so no trace is left in the
+  // detail, the normal made from the luma or the occlusion
+  const second = new Uint8Array(n * n);
+  for (const [x0, y0, x1, y1] of opt.second || []) {
+    for (let y = Math.floor(y0 * n); y < Math.ceil(y1 * n); y++) {
+      for (let x = Math.floor(x0 * n); x < Math.ceil(x1 * n); x++) if (paint[y * n + x]) second[y * n + x] = 1;
+    }
+  }
+  // the background reads as the median in the blurs, so an island's edge is not darkened or lit by it
+  for (let i = 0; i < n * n; i++) if (!paint[i]) lum[i] = med;
+  const erased = new Uint8Array(n * n);
+  for (const [x0, y0, x1, y1] of opt.erase || []) {
+    for (let y = Math.floor(y0 * n); y < Math.ceil(y1 * n); y++) {
+      for (let x = Math.floor(x0 * n); x < Math.ceil(x1 * n); x++) { lum[y * n + x] = med; erased[y * n + x] = 1; }
+    }
+  }
   const fine = blur(lum, n, 2);
   const broad = blur(lum, n, 24);
   const out = Buffer.alloc(n * n * 4);
@@ -83,15 +156,15 @@ export function layer(dif, nrm, n) {
     for (let x = 0; x < n; x++) {
       const i = y * n + x;
       // unused texels stay neutral, so the mips do not darken an island's edge
-      if (!(dif[i * 4 + 3] >= 128 && lum[i] > 0.015)) {
+      if (!painted(i)) {
         out[i * 4] = 128; out[i * 4 + 1] = 128; out[i * 4 + 2] = 128; out[i * 4 + 3] = 255;
         continue;
       }
-      const ratio = Math.min(1.45, Math.max(0.55, 1 + (lum[i] / med - 1) * DETAIL_K));
+      const ratio = Math.min(1.45, Math.max(0.55, 1 + (lum[i] / med - 1) * detailK));
       out[i * 4] = Math.max(0, Math.min(255, Math.round(ratio * 0.5 * 255)));
       let nx;
       let ny;
-      if (nrm) {
+      if (nrm && !erased[i]) {
         nx = nrm[i * 4] / 255 - 0.5;
         ny = nrm[i * 4 + 1] / 255 - 0.5;
       } else {
@@ -99,10 +172,10 @@ export function layer(dif, nrm, n) {
         nx = (h(x - 1, y) - h(x + 1, y)) * BUMP_K * 0.5;
         ny = (h(x, y + 1) - h(x, y - 1)) * BUMP_K * 0.5;
       }
-      out[i * 4 + 1] = Math.max(0, Math.min(255, Math.round((nx + 0.5) * 255)));
-      out[i * 4 + 2] = Math.max(0, Math.min(255, Math.round((ny + 0.5) * 255)));
-      const ao = Math.min(1, 0.55 + 0.45 * Math.min(1, broad[i] / med));
-      out[i * 4 + 3] = Math.round(ao * 255);
+      out[i * 4 + 1] = Math.max(0, Math.min(255, Math.round((nx * bumpK + 0.5) * 255)));
+      out[i * 4 + 2] = Math.max(0, Math.min(255, Math.round((ny * bumpK + 0.5) * 255)));
+      const ao = Math.max(0.1, Math.min(1, 1 - aoK + aoK * Math.min(1, broad[i] / med)));
+      out[i * 4 + 3] = second[i] ? SECOND_A : Math.round(ao * 255);
     }
   }
   return { data: out, median: med };
@@ -121,7 +194,9 @@ async function main() {
     if (!maps.diffuse) { console.log(`mh_cloth: failed (no diffuse map for ${r.id}; run tools/characters/mh_dress.mjs first)`); process.exit(1); }
     const dif = await sharp(maps.diffuse).ensureAlpha().resize(TILE, TILE, { fit: 'fill', kernel: 'lanczos3' }).raw().toBuffer();
     const nrm = maps.normal ? await sharp(maps.normal).ensureAlpha().resize(TILE, TILE, { fit: 'fill', kernel: 'lanczos3' }).raw().toBuffer() : null;
-    const l = layer(dif, nrm, TILE);
+    const obj = fs.readdirSync(dir).find((f) => f.endsWith('.obj'));
+    const mask = obj ? uvMask(fs.readFileSync(path.join(dir, obj), 'utf8'), TILE) : null;
+    const l = layer(dif, nrm, TILE, r.cloth || {}, mask);
     l.data.copy(all, s * TILE * TILE * 4);
     console.log(`cloth ${s + 1} ${r.id}: ${path.basename(maps.diffuse)}${maps.normal ? ` + ${path.basename(maps.normal)}` : ' (normal from the luma)'}, median luma ${l.median.toFixed(3)}`);
   }

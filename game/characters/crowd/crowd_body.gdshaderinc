@@ -508,7 +508,11 @@ void fragment() {
 			if (cloth_on > 0.5 && slot > 0.5 && slot < 4.5 && cl > 0.5) {
 				vec4 ct = texture(cloth_tex, vec3(UV, cl - 1.0));
 				vec3 plain = slot < 1.5 || slot > 3.5 ? top : (slot < 2.5 ? bottom : l_shoes.rgb);
-				c = plain * clamp(ct.r * 2.0, 0.5, 1.5) * mix(1.0, ct.a, 0.8);
+				// round 2b: a second cloth (the office shirt's tie, mh_cloth.mjs SECOND_A in the alpha) in the look's
+				// scarf colour, without the shirt's pattern
+				float second = 1.0 - smoothstep(0.04, 0.09, ct.a);
+				plain = mix(plain, l_scarf.rgb, second);
+				c = plain * clamp(ct.r * 2.0, 0.5, 1.5) * mix(1.0, mix(ct.a, 1.0, second), 0.8);
 				cloth_bend = (ct.gb - 0.5) * 2.0 * CLOTH_BEND * (1.0 - smoothstep(4.0, 12.0, length(VERTEX)));
 				rough = slot > 2.5 && slot < 3.5 ? 0.75 : 0.93;
 				spec = 0.2;

@@ -192,6 +192,7 @@
     "res://debug/shimmer_before.gdshader": "debug only: the heat shimmer pass as it was before P2-356, for the same-session cost A/B of city('heat', {variant})",
     "res://vehicles/shaders/headlight_pool.gdshader": "light, not a surface: the added glow a moving vehicle's headlamps throw on the road at night (P2-292, game/vehicles/headlight_pool.gd)",
     "res://characters/crowd/crowd_body.gdshader": "the street's people (P2-162): bodies skinned from a bone texture, clothes from the look texture",
+    "res://characters/crowd/crowd_hair.gdshader": "the street's people's hair cards (P2-706): crowd_body.gdshaderinc with CROWD_HAIR, alpha scissor, a character surface",
     "res://ai/animal.gdshader": "the street's pigeons and dogs (P2-162), stand-in meshes",
     "res://render/shaders/road_stud.gdshader": "small instanced road marker body with its retro and solar lens (P2-640, game/render/road_stud_draw.gd), not a library surface",
     "res://world/infra/power_wire.gdshader": "thin conductor ribbons of the HV lines (P2-658, game/world/infra/power_lines.gd), not a library surface",

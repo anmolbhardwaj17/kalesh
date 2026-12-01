@@ -221,19 +221,22 @@ if (P.dressPose) {
 }
 if (Array.isArray(P.dress)) {
   const DAT = [AT[0], AT[1], AT[2] - 40];
-  const DIST = P.dressDist || 1.5;
+  // P2-707 round 2b: `dressDists` [m] shoots each row at every distance: 1.5 m as dress_close_<id>_<side>, any other
+  // as dress_<d>m_<id>_<side> (the owner's view and its 3 m view)
+  const DISTS = Array.isArray(P.dressDists) ? P.dressDists : [P.dressDist || 1.5];
   out.dress = [];
-  for (const id of P.dress) {
+  for (const id of P.dress) for (const DIST of DISTS) {
+    const tag = DIST === 1.5 ? 'dress_close' : `dress_${DIST}m`;
     for (const [side, heading] of [['front', 180], ['back', 0]]) {
-      await D.setCamera({ pos: [DAT[0], 0.9, DAT[2] + DIST], target: [DAT[0], 0.86, DAT[2]], fov: 62 });
+      await D.setCamera({ pos: [DAT[0], 0.9 + Math.max(0, DIST - 1.5) * 0.2, DAT[2] + DIST], target: [DAT[0], 0.86, DAT[2]], fov: 62 });
       await S.frames(2);
       // P2-707: `dressLooks` {row id: look id} paints a family row in its family's look (wardrobe.json outfit `look`)
       const looks = P.dressLooks && P.dressLooks[id] ? { looks: [P.dressLooks[id]] } : {};
       const s = await D.people('sheet', { at: DAT, bodies: [id], n: 1, clips: ['idle_a'], phase: P.phase ?? 0.3, rest: true, heading, seed: P.dressSeed ?? 7, ...looks });
       if (!s || s.error) { problems.push(`dress ${id}: ${JSON.stringify(s)}`); break; }
       await S.frames(4);
-      await S.shot(`dress_close_${id}_${side}`);
-      if (side === 'front') out.dress.push({ id, look: s.people?.[0]?.look, height: s.people?.[0]?.height });
+      await S.shot(`${tag}_${id}_${side}`);
+      if (side === 'front' && DIST === DISTS[0]) out.dress.push({ id, look: s.people?.[0]?.look, height: s.people?.[0]?.height });
     }
   }
   S.log('DRESS', out.dress.map((d) => `${d.id} look ${d.look} ${d.height} m`).join(', '));

@@ -146,6 +146,8 @@
     {
       "id": "shirt_office",
       "sex": "m",
+      "scarfCol": ["#5a1f2b", "#1f2a44", "#2e3b2c", "#4a4a52", "#6b4a2a"],
+      "_scarfCol": "P2-707 round 2b: the office shirt's tie (wardrobe.json shirt_office_m cloth.second)",
       "weight": 9,
       "ages": [
         "adult"

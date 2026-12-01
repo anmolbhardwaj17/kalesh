@@ -257,11 +257,23 @@ def layer_of(c):
     return c.get('kalesh_layer', LAYER.get(c['kalesh_slot'], 0))
 
 
+# Round 2b (owner, again: "puffed padded shoulders"): a top stood 8.5 mm off every shoulder. On the shoulder's top (the
+# normal up past SHOULDER_UP) the push and the layer's step now fade to SHOULDER_PUSH_M: the skin under it is sunk
+# (SINK_M) instead, so the cloth rests on the shoulder. Elsewhere the layer's step stays (without it the trousers' waist
+# came through a tee's hem as a ragged line).
+SHOULDER_UP = (0.35, 0.8)
+SHOULDER_PUSH_M = 0.001
+
+
 def push(c, slot):
     me = c.data
-    d = PUSH_M + LAYER_M * layer_of(c)
+    up = (c.matrix_world.inverted().to_3x3() @ Vector((0.0, 0.0, 1.0))).normalized()
+    lo, hi = SHOULDER_UP
     for v in me.vertices:
-        v.co += v.normal * d
+        k = min(1.0, max(0.0, (v.normal.dot(up) - lo) / (hi - lo))) if slot in ('top', 'over') else 0.0
+        k = k * k * (3.0 - 2.0 * k)
+        d = PUSH_M + LAYER_M * layer_of(c)
+        v.co += v.normal * (d + (SHOULDER_PUSH_M - d) * k)
     me.update()
 
 
@@ -886,6 +898,24 @@ def main():
                 else:
                     parts.append(g)
             o['face'] = parts
+    # P2-707 round 2: a garment with `tris` (a dense pack mesh) is decimated once the same way, before every fit and probe
+    glo = {}
+
+    def lo_garments(gs):
+        out = []
+        for g in gs:
+            if g.get('tris'):
+                if g['id'] not in glo:
+                    glo[g['id']] = decimate_part(g, job['faceDir'])
+                out.append(glo[g['id']])
+            else:
+                out.append(g)
+        return out
+    for body in job['bodies']:
+        for o in body.get('outfits', []):
+            o['garments'] = lo_garments(o['garments'])
+    for probe in job.get('cover', {}).values():
+        probe['outfit']['garments'] = lo_garments(probe['outfit']['garments'])
     # pass 1: the covered skin of each outfit on every body of the delivery, intersected, kept conservative
     extra = {}
     keeps = {}
