@@ -1042,3 +1042,7 @@ Why: the packs' cards end in alpha fades that a scissor cut turned into shards, 
 ## 2026-12-01 P2-762: long open hair leaves the crowd until it is authored
 - Decision: hair f_long (punkduck_alpha7_long) takes share 0 at every age; its share goes to the braid, bun and bob (each age still sums to 1). The crowd keeps 8 styles. An authored long-hair piece comes with the P2-712 authoring path. The bob, grey, white and henna rows at 6.94 (0.06 under 7.0) go to the polish batch (P2-308).
 - Why: the critic scored f_long 6.5 with a ragged dark card hem visible at 1.5 m front and back after two finishing rounds; the pack has no clean long or ponytail asset, and another round on decimated cards would not fix the source.
+
+## 2026-12-02 Fable game dev practice audit (owner)
+- Decision: one Fable run (budget 63 to 64) audits how Kalesh is built against standard game dev practice (vertical slice, scope control, milestones, art pipeline, definition of done, task flow) and writes a refined plan to a finished golden street walk and drive teaser. Report only; Opus builders apply it after the owner reads it.
+- Why: owner 2026-12-02: "we keep on creating more taks everytime, this way nothing will be finished" and "i wan tot run fable agent to do proper analsusis of what we did, what we are doing wrong and right as per best game dev practices". Since 25 Nov 413 tasks were added and 217 finished. Teaser first: golden street walk and drive (owner pick).
