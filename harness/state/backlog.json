@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:58.042Z",
+  "updated": "2026-12-01T20:15:58.268Z",
   "phases": [
     {
       "id": "P0",
@@ -22303,7 +22303,7 @@
     },
     {
       "id": "P2-531",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Far city rings part 3: city_lod_140 frames over 33 ms, stream_200 step 1.09 ms, far ring cost rows",
       "desc": "P2-524 left over. city_lod_140 still has 4 frames over 33 ms with logicMs 22 to 29 at about 1 s intervals even with the probe sampling from the frame (watch): find what runs then (the probe's own sampling, the far ring replan, or a system step) and cut it. stream_200: the whole streaming step p99 1.09 ms against 1 ms. Run far_ring_cost and write the cost rows and perf_budgets measured. suv_street_drive p95 10.64 ms in a clean window (warn 10): the far ring adds 0.77 ms at the stop, 44 of 1329 draws. Try kit module mesh LODs (generate_lods) if the cut needs more room.",
       "accept": [
