@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:46.886Z",
+  "updated": "2026-12-01T20:15:47.102Z",
   "phases": [
     {
       "id": "P0",
@@ -19101,7 +19101,7 @@
     },
     {
       "id": "P2-428",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Red Fort finish: Chhatta Chowk goods and boards, lamp-only vault, Naubat flood source, near stone dust and saturation, morning hue, night flood saturation",
       "desc": "From P2-422 (one sandstone merged): criterion 3 not attempted (Chhatta stalls with real goods and lettered boards, the vault lit only by its bay lamps at night, the Naubat Khana face lit by a visible source); near stone saturation 0.58 to 0.66 against photos 0.30 to 0.49 (dust and desaturate the near layer); 11:00 gate hue 17.3 and 20.8 against the morning photo's 11.5 (cooler morning haze at the gate); night floods read strongly saturated orange-red (Moti Masjid sat 0.74). Critic P2-422: Naubat Khana 6.5 (light 5.5), Diwan-i-Aam 6.94.",
       "accept": [
