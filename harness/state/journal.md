@@ -1548,3 +1548,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-01 14:22 [P2-738] edited: desc, accept
 - 2026-12-01 14:22 [P2-704] start (attempt 2): Skin shader on the new bodies: a tone dial with age, tan and blush layers [approach: Round 1 used a desaturated, blurred detail map only. Round 2: keep the packs' full-frequency pore normal and roughness detail (skins01 cutoff3d_indian_female_skin normal at its native tiling) plus a tileable procedural micro normal and sheen variation for 1.5 m, age spots as a masked noise layer scaled by age, the tan line taken from the garment sleeve hem height per outfit row, and a cooler hue on t0 to t2 calibrated by hue as well as luma.]
 - 2026-12-01 15:13 [P2-738] edited: desc+, accept+
+- 2026-12-01 15:31 [P2-738] edited: desc+, accept+
