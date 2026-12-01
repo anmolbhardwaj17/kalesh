@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:48.008Z",
+  "updated": "2026-12-01T20:15:48.233Z",
   "phases": [
     {
       "id": "P0",
@@ -19651,7 +19651,7 @@
     },
     {
       "id": "P2-443",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Odd dark road patch at the Chandni Chowk west crossing near the Central Baptist Church (owner walk 2026-11-26)",
       "desc": "Owner (shot ..._34.png): 'this road patch out of nowhere on the side ... looks a little weird.' A dark asphalt polygon sticks out across the crossing with straight cut corners that follow no lane, kerb or footpath. Find what draws it (junction fill, a road decal or the ground mesh) and make the crossing surface follow its kerbs. Map locked: no road moves.",
       "accept": [
