@@ -1516,3 +1516,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-01 05:36 [P2-732] done: Tunnel strips now light the car: tunnel_lights.gd adds shadowless OmniLights on the strips over the player's bore plus a warm interior probe, and street lamps no longer light the car through the roof. Car roof luma old 0.207 day / 0.417 night (50.5 % spread), new 0.660 / 0.611 (7.6 %, limit 20 %). Scenario p2732_tunnel_car_light kept as a permanent view. Verifier PASS on 3d55a013f: scenario ok 0 console errors, typecheck and tests ok, second bore 11.5 % spread.
 - 2026-12-01 05:37 [P2-728] start (attempt 1): foot_feel, foot_anim and lead_anim fail on main: find the merge that broke them and fix
 - 2026-12-01 06:02 [P2-733] added: P2-728 round 2: foot_feel stop jerk and Danny sprint wander, then the full checks (type bug)
+- 2026-12-01 06:02 [P2-733] start (attempt 1): P2-728 round 2: foot_feel stop jerk and Danny sprint wander, then the full checks
