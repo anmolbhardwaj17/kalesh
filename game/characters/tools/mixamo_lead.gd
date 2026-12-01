@@ -142,12 +142,27 @@ static func build(root: Node, id: String, pick: Dictionary, shared: Dictionary) 
 		# (`plant` in the pick: measured in game it helps the sprints of Bittu and Meera and hurts the jog, P2-072)
 		if spec is Dictionary and bool(spec.get("plant", false)):
 			work.add_animation(StringName("_p" + g), cyc)
-			cyc = plant(k, "_p" + g, float(m.model_speed))
+			cyc = plant(k, "_p" + g, float(m.model_speed) * float(spec.get("stride", 1.0)), bool(spec.get("plant_x", false)), float(spec.get("ease", PLANT_EASE)))
 			work.add_animation(StringName("_q" + g), cyc)
 			var mp := gait_numbers(k, "_q" + g, false, true)
 			m["slide_unplanted"] = m.get("slide", 0.0)
 			m["slide"] = mp.get("slide", m.get("slide", 0.0))
 			m["planted"] = true
+		# (P2-728) `pace` in the pick: the built cycle is the library cycle played that much faster (build_locomotion.gd's
+		# source_rate), for a gait whose clips are too slow for the game's speed on this lead's legs; `stride` scales the
+		# planted foot's speed the cadence is fitted to (the game reads the whole stance, the build its middle: a
+		# calibration from foot('anim')'s foot speed over the ground speed)
+		if spec is Dictionary and float(spec.get("pace", 1.0)) != 1.0:
+			var pace := float(spec.pace)
+			cyc = retime(cyc, pace)
+			m["model_speed"] = snappedf(float(m.model_speed) * pace, 0.0001)
+			m["cycle_s"] = snappedf(cyc.length, 0.0001)
+			m["spm"] = snappedf(120.0 / cyc.length, 0.1)
+			m["source_rate"] = pace
+		if spec is Dictionary and float(spec.get("stride", 1.0)) != 1.0:
+			m["model_speed_built"] = m.model_speed
+			m["model_speed"] = snappedf(float(m.model_speed) * float(spec.stride), 0.0001)
+			m["step_m"] = snappedf(float(m.model_speed) * float(m.cycle_s) * 0.5, 0.001)
 		out.add_animation(g, cyc)
 		m["speed"] = GAIT_SPEED[g]
 		m["source"] = "mixamo:" + name
@@ -241,7 +256,8 @@ static func gait_numbers(k: Kit, clip: String, verbose := false, one_cycle := fa
 	for i in n:
 		k.pose(clip, L * i / n)
 		for side in Kit.SIDES:
-			var pts := k.sole_points(side, k.sk.get_bone_global_pose(k.legs[side][2]))
+			var fp := k.sk.get_bone_global_pose(k.legs[side][2])
+			var pts := k.sole_points(side, fp)
 			h[side].append(minf(pts[0].y, pts[1].y))
 			z[side].append((pts[0].z + pts[1].z) * 0.5)
 	var lo := 1e9
@@ -387,7 +403,7 @@ static func resample(a: Animation, t0: float, lift: float, loop: bool, keep_root
 ## foot goes straight back at `v` (skeleton m/s) from where it is mid-stance (its height as the clip has it), eased in
 ## and out over PLANT_EASE of the stance; the ankle is moved by leg IK, the foot keeping its turn. Only the leg bones'
 ## keys change.
-static func plant(k: Kit, clip: String, v: float) -> Animation:
+static func plant(k: Kit, clip: String, v: float, hold_x := false, ease := PLANT_EASE) -> Animation:
 	var a := k.lib.get_animation(clip)
 	var L := a.length
 	var n := int(round(L * FPS))
@@ -400,8 +416,9 @@ static func plant(k: Kit, clip: String, v: float) -> Animation:
 			var f := k.sk.get_bone_global_pose(k.legs[side][2])
 			var pts := k.sole_points(side, f)
 			h[side].append(minf(pts[0].y, pts[1].y))
-			gz[side].append((f * (k.ball[side] as Vector3)).z)
-			ax[side].append(f.origin.x)
+			var b := f * (k.ball[side] as Vector3)
+			gz[side].append(b.z)
+			ax[side].append(b.x)
 	var lo := 1e9
 	for side in Kit.SIDES:
 		for y in h[side]:
@@ -422,7 +439,7 @@ static func plant(k: Kit, clip: String, v: float) -> Animation:
 			var mid := (i + len / 2) % n
 			for q in len:
 				var u := (float(q) + 0.5) / len
-				var w := smoothstep(0.0, PLANT_EASE, u) * smoothstep(0.0, PLANT_EASE, 1.0 - u)
+				var w := smoothstep(0.0, ease, u) * smoothstep(0.0, ease, 1.0 - u)
 				var dt := (float(q) - len / 2.0) / n * L
 				hold[side][(i + q) % n] = [w, float(ax[side][mid]), float(gz[side][mid]) - v * dt]
 	var keys := {}
@@ -435,9 +452,10 @@ static func plant(k: Kit, clip: String, v: float) -> Animation:
 			if hold[side].has(i):
 				var hv: Array = hold[side][i]
 				var f := k.sk.get_bone_global_pose(k.legs[side][2])
-				# the ball (the contact point the game's foot contact reads) moved onto the held line, along z only
+				# the ball (the contact point the game's foot contact reads) moved onto the held line, along z, and along x
+				# too with `hold_x` (`plant_x` in the pick: a sprint's ball swings sideways as the foot turns, P2-733)
 				var ball := f * (k.ball[side] as Vector3)
-				var target := f.origin + Vector3(0.0, 0.0, float(hv[2]) - ball.z)
+				var target := f.origin + Vector3((float(hv[1]) - ball.x) if hold_x else 0.0, 0.0, float(hv[2]) - ball.z)
 				LegIK.solve(k.sk, k.legs[side], f.origin.lerp(target, float(hv[0])), f.basis.orthonormalized(), true, true)
 			for b in k.legs[side]:
 				keys[b].append(k.sk.get_bone_pose_rotation(b))
@@ -452,6 +470,20 @@ static func plant(k: Kit, clip: String, v: float) -> Animation:
 			out.track_remove_key(t, 0)
 		for i in n + 1:
 			out.rotation_track_insert_key(t, minf(float(i) / FPS, L), (keys[b][i % n] as Quaternion).normalized())
+	return out
+
+
+## `a` played `f` times faster: every key at its time over `f`, the length too.
+static func retime(a: Animation, f: float) -> Animation:
+	var out := Animation.new()
+	out.length = a.length / f
+	out.loop_mode = a.loop_mode
+	for t in a.get_track_count():
+		var ty := a.track_get_type(t)
+		var o := out.add_track(ty)
+		out.track_set_path(o, a.track_get_path(t))
+		for i in a.track_get_key_count(t):
+			out.track_insert_key(o, a.track_get_key_time(t, i) / f, a.track_get_key_value(t, i))
 	return out
 
 

@@ -63,6 +63,7 @@ const P_GAIT_RATE := &"parameters/gait_rate/scale"
 const P_CROUCH := &"parameters/crouch/blend_amount"
 const P_CROUCH_RATE := &"parameters/crouch_rate/scale"
 const P_RATE := &"parameters/rate/scale"
+const EASE := preload("res://characters/rig/xfade_ease.tres")
 
 static var _clips: AnimationLibrary
 static var _loco: AnimationLibrary
@@ -76,8 +77,8 @@ var body_scale := 1.0
 ## The built lead model's metadata (rig/lead_<id>.scn "lead"), empty on the stand-in mannequin.
 var lead_model := {}
 var _lib: AnimationLibrary
-## Cross fade into a stop or a turn: 0.09 s on the mannequin; a lead model's own moves meet its jog a little further
-## off (P2-063: the ankles stepped 0.19 m at 0.09 s), so they fade in over 0.14 s.
+## Cross fade into a stop or a turn: 0.09 s on the mannequin, 0.14 s on a lead model (P2-063: its moves meet its jog
+## further off), eased in and out by EASE (P2-733: a linear fade's end kicked the stopping ankle 0.17 m in a tick).
 var _move_fade := 0.09
 var tree: AnimationTree
 var skeleton: Skeleton3D
@@ -94,7 +95,6 @@ var phase := 0.0
 ## Cost of the last ticks (advance, bone update, body feel), microseconds.
 var us_ring := PackedInt32Array()
 var ticks := 0
-
 var _model: Node3D
 var _tr: AnimationNodeTransition
 var _input := ""
@@ -523,16 +523,16 @@ func _param(path: StringName, v: float) -> void:
 		tree.set(path, v)
 
 
-## Makes `input` the current input of the state transition (cross faded over `fade`), played at rate `r`. A
-## transition asked for while the last cross fade is still running would cut that fade short (the pose jumps: the
-## Transition node fades between two inputs only), so it is refused unless `now` (a vault, a seat: they cannot wait);
-## the caller asks again on a later tick. Answers whether `input` is the current input.
+## Makes `input` the current input of the state transition (cross faded over `fade`, a stop or a turn eased), played at
+## rate `r`. A transition asked for while the last fade runs would cut it short (the pose jumps), so it is refused unless
+## `now` (a vault, a seat: they cannot wait); the caller asks again on a later tick. Answers whether `input` is current.
 func _set_input(input: String, r: float, fade: float, restart := false, now := false) -> bool:
 	if input != _input or restart:
 		if _fade_left > 0.0 and not now:
 			return false
 		_input = input
 		_tr.xfade_time = fade
+		_tr.xfade_curve = EASE if input.begins_with("stop_") or input.begins_with("turn_") else null
 		_fade_left = fade
 		tree.set("parameters/state/transition_request", input)
 	_param(P_RATE, r)

@@ -51,12 +51,14 @@ static func stance_speed(left: PackedVector3Array, right: PackedVector3Array, dt
 ## |foot - ground| / ground (`slide`), and how far the planted ball moves over the ground for each metre the body
 ## covers while it is down (`abs`: 0 for a foot that holds, 1 for a foot dragged along). `rel_left`/`rel_right` are the balls in the body frame (body
 ## position subtracted, turned so `fwd` is the body's forward). Also the mean world speed of the stance foot over the
-## ground speed (`abs`, how much the planted foot wanders within a step, for the report).
+## ground speed (`abs`, how much the planted foot wanders within a step, for the report); `absSide` the part of it
+## across the body's path (P2-733).
 static func slide(rel_left: PackedVector3Array, rel_right: PackedVector3Array, body: PackedVector3Array, dt: float,
 		fwd: Vector3, ground_speed: float) -> Dictionary:
 	var foot := stance_speed(rel_left, rel_right, dt, fwd)
 	var st := stance(rel_left, rel_right)
 	var wander := 0.0
+	var side := 0.0
 	var n := 0
 	for i in rel_left.size() - 1:
 		if st[i] != st[i + 1] or st[i] < 0:
@@ -66,6 +68,7 @@ static func slide(rel_left: PackedVector3Array, rel_right: PackedVector3Array, b
 		var d := b - a
 		d.y = 0.0
 		wander += d.length()
+		side += absf(d.dot(fwd.cross(Vector3.UP).normalized()))
 		n += 1
 	var g := maxf(ground_speed, 1e-6)
 	return {
@@ -73,6 +76,7 @@ static func slide(rel_left: PackedVector3Array, rel_right: PackedVector3Array, b
 		"groundSpeed": ground_speed,
 		"slide": absf(foot - ground_speed) / g,
 		"abs": (wander / (n * dt)) / g if n > 0 else 0.0,
+		"absSide": (side / (n * dt)) / g if n > 0 else 0.0,
 		"pairs": n,
 		"share": float(n) / maxf(1.0, rel_left.size() - 1),
 		"switches": _switches(st),
