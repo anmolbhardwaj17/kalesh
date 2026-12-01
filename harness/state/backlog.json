@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:20.595Z",
+  "updated": "2026-12-01T20:15:20.827Z",
   "phases": [
     {
       "id": "P0",
@@ -2710,7 +2710,7 @@
     },
     {
       "id": "P2-014",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Stylised B on the streamed city, in four lights",
       "desc": "TECH.md \"Render pipeline\" and \"Performance budgets\"; STYLE_BIBLE.md \"Lighting presets\", \"Readability floor\". The signed look now runs on real tiles: wear and tint from the MultiMesh custom data, per-area haze from the profile, vertex AO baked into the tiles (a bake step), reflection probes at the hero places, and the day curve over the city in dawn, afternoon, golden and night. Night lamps and the heat shimmer never run together. Re-measure the worst case (night, a crowded bazaar lane). A look feature that adds more than 0.5 ms is measured with its --style-off token and named. This task does not change the signed look; it carries it onto the city. The stand-in scenes stay as the look regression set. Pillar: filmi, never cheap.",
       "accept": [
