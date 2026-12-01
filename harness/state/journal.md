@@ -2002,3 +2002,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-02 03:00 [P2-763] done: crowd_hair.gdshader registered in materials.json in P2-707 round 2; test_materials 10 of 10 (P2-707 merge).
 - 2026-12-02 03:01 [P2-481] start (attempt 1): Tripwire tests to warnings: file length, byte caps, rule-row and fixed crowd counts
 - 2026-12-02 03:01 [P2-480] start (attempt 1): Look acceptance template: drop the three boilerplate lines; a fix type with 3 lines
+- 2026-12-02 03:16 [P2-771] added: asset_library check red on main: 58 crowd_mh catalog kinds without library entries (type bug)

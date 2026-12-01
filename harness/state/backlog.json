@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T21:31:30.861Z",
+  "updated": "2026-12-01T21:46:14.030Z",
   "phases": [
     {
       "id": "P0",
@@ -29018,6 +29018,28 @@
       "created": "2026-12-01T20:11:00.014Z",
       "type": "system",
       "order": 340
+    },
+    {
+      "id": "P2-771",
+      "phase": "P2",
+      "title": "asset_library check red on main: 58 crowd_mh catalog kinds without library entries",
+      "desc": "Seen by the P2-753 builder on main: node harness/bin/asset_library.mjs check exits 1 on 58 crowd_mh kinds added to the reality catalog by the MakeHuman lane (P2-706, P2-762, P2-707) with no asset library entry. Give each kind its library entry (source pack, licence, spec, state) or exempt crowd parts the way the check intends, so the check is green on main again.",
+      "accept": [
+        "node harness/bin/asset_library.mjs check exits 0 on main",
+        "No real check is weakened: every crowd_mh kind has a library entry or a named exemption",
+        "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
+        "A scenario or test that fails before the fix and passes after it is named, and both outputs are in the report",
+        "If the bug was seen by eye, the original view is re-shot at the same camera and passes (kept as a permanent test view)"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "bug",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-01T21:46:14.029Z",
+      "type": "bug"
     }
   ]
 }
