@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:41.424Z",
+  "updated": "2026-12-01T20:15:41.650Z",
   "phases": [
     {
       "id": "P0",
@@ -16743,7 +16743,7 @@
     },
     {
       "id": "P2-347",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "After the golden gate: one shader body for vehicle_b and vehicle_p",
       "desc": "Car lane task: runs in .worktrees/cars, never touches golden street files before P2-165 is done. It waits for P2-165, because it changes vehicle_b.gdshader, which every traffic and parked vehicle of the golden street uses. DEFERRED.md has the row. vehicle_p.gdshader began as a copy of vehicle_b so the car lane never touched the golden street's shader; now the paint, wear, lamp and class code exists twice. Move the shared body into game/vehicles/shaders/vehicle_body.gdshaderinc (the pattern of surface_b.gdshaderinc and kit_b.gdshader) with defines for the platform parts (CUSTOM0, part mask, dents, second paint and rim, lamp states) and for the damage variant with per-instance values. vehicle_b must draw exactly as before and must gain no per-instance value. The same for the two glass shaders. Golden street corridor for the checks: x 0.660 to 0.740 km, y 4.620 to 4.800 km.",
       "accept": [
