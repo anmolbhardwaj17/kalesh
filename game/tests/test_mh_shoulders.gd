@@ -12,6 +12,7 @@ const Bake := preload("res://characters/crowd/crowd_bake.gd")
 const Measure := preload("res://characters/crowd/crowd_measure.gd")
 const Mixamo := preload("res://characters/mixamo.gd")
 const Retarget := preload("res://characters/tools/lead_retarget.gd")
+const MhSources := preload("res://tests/mh_sources.gd")
 const SCENE := "res://characters/mh_src/male.fbx"
 const BODIES := "res://data/people/bodies.json"
 ## The five poses of the task and the crowd clip that plays each (bodies.json; the motion test's Mixamo column).
@@ -40,8 +41,7 @@ func _rest_globals(sk: Skeleton3D) -> Array:
 
 
 func test_shoulders_settle_as_the_mixamo_source_in_five_poses() -> void:
-	if not ResourceLoader.exists(SCENE):
-		t.ok(false, "%s is imported (node tools/characters/crowd_build.mjs mh_male, main checkout)" % SCENE)
+	if MhSources.skip(t, [SCENE], "test_mh_shoulders five poses", "%s is imported (node tools/characters/crowd_build.mjs mh_male, main checkout)" % SCENE):
 		return
 	var r := _row()
 	var row: Dictionary = r.row

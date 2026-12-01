@@ -12,6 +12,7 @@ const Bake := preload("res://characters/crowd/crowd_bake.gd")
 const Blend := preload("res://characters/crowd/crowd_blend.gd")
 const Measure := preload("res://characters/crowd/crowd_measure.gd")
 const Build := preload("res://characters/tools/build_crowd.gd")
+const MhSources := preload("res://tests/mh_sources.gd")
 const BODIES := "res://data/people/bodies.json"
 const MH_SRC := "res://characters/mh_src/"
 const CLIPS := ["walk_b", "sit_a", "squat"]
@@ -91,13 +92,16 @@ func test_no_skin_through_the_cloth_in_walk_sit_and_squat() -> void:
 	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(BODIES))
 	var rows: Array = (data.bodies as Array).filter(func(b: Dictionary) -> bool: return b.has("outfit"))
 	t.ok(rows.size() >= 23, "%d outfit rows in bodies.json (17 bodies and 6 blends or more)" % rows.size())
+	var need := []
+	for b: Dictionary in rows:
+		need.append(_scene_of(b, "a"))
+		if not (b.get("blend", {}) as Dictionary).is_empty():
+			need.append(_scene_of(b, "b"))
+	if MhSources.skip(t, need, "test_mh_dress skin through the cloth", "the dressed MakeHuman sources are imported (node tools/characters/mh_dress.mjs then crowd_build.mjs, main checkout)"):
+		return
 	var pokes_all := 0
 	for b: Dictionary in rows:
-		var path := _scene_of(b, "a")
-		if not ResourceLoader.exists(path):
-			t.ok(false, "%s is imported (node tools/characters/mh_dress.mjs then crowd_build.mjs, main checkout)" % path)
-			return
-		var scene := (load(path) as PackedScene).instantiate()
+		var scene := (load(_scene_of(b, "a")) as PackedScene).instantiate()
 		var blend: Dictionary = b.get("blend", {})
 		if not blend.is_empty() or float(b.get("height", 0.0)) > 0.0:
 			var other: Node = null

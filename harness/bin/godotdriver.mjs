@@ -26,6 +26,7 @@ import { waitForPredicate, waitForError } from './waitpredicate.mjs';
 import { LOAD_PER_CORE_MAX } from './perfgate.mjs';
 import { ROW_RATIO_MAX, judgeCost, judgeRatio, pairStats, pairText, perfWindowConfig, readLoad, refKey, waitQuiet, windowText, windowVerdict } from './perfwindow.mjs';
 import { ROOT, config } from './lib.mjs';
+import { FENCE_AT, FENCE_TEXT, isFenceEvent, isFenceLine } from './fencewarn.mjs';
 import { loadZone } from '../../tools/plots/zone_views.mjs';
 
 export const kind = 'godot';
@@ -122,7 +123,7 @@ export async function openPage(browser, spec = {}, { width = 1280, height = 720 
 
 /** A page object with its log (shared by openPage and attachPage). */
 function newPage(browser, headless, width, height) {
-  const log = { errors: [], warnings: [], failedRequests: [], lines: [], eventErrors: [] };
+  const log = { errors: [], warnings: [], failedRequests: [], lines: [], eventErrors: [], loadWarnings: [] };
   const page = {
     kind, headless, size: [width, height], log, binary: browser?.binary, run: null, client: null, startError: null, closed: false,
     asyncErrors: [],
@@ -154,7 +155,12 @@ export function logLine(log, line) {
   const k = classifyLine(line);
   if (k === 'error') log.errors.push({ text: line.trim() });
   else if (k === 'warning' && log.warnings.length < 50) log.warnings.push(line.trim());
-  else if (!k && AT_LINE.test(line) && log.prevKind === 'error' && log.errors.length) log.errors[log.errors.length - 1].at ??= line.trim().replace(/^at:\s*/, '');
+  else if (!k && AT_LINE.test(line) && log.prevKind === 'error' && log.errors.length) {
+    const last = log.errors[log.errors.length - 1];
+    last.at ??= line.trim().replace(/^at:\s*/, '');
+    // P2-759: the Metal fence timeout (this exact text and source line only) is a load warning, judged by fencewarn.mjs
+    if (isFenceLine(last.text, last.at)) (log.loadWarnings ||= []).push(log.errors.pop());
+  }
   log.prevKind = k;
 }
 
@@ -228,7 +234,14 @@ async function closePage(page) {
   }
   page.client?.close();
   const lines = page.log.errors.map((e) => e.text).join('\n');
+  let fenceEvents = 0;
   for (const e of page.log.eventErrors) {
+    // P2-759: the fence timeout's Logger event: its engine line is already a load warning (or one is added for it)
+    if (isFenceEvent(e)) {
+      const lw = (page.log.loadWarnings ||= []);
+      if (++fenceEvents > lw.length) lw.push({ text: FENCE_TEXT, at: FENCE_AT, event: true });
+      continue;
+    }
     const msg = String(e.data?.message ?? e.message ?? JSON.stringify(e.data ?? e));
     if (!lines.includes(msg)) page.log.errors.push({ text: `error event: ${msg}${e.data?.file ? ` (${e.data.file}:${e.data.line})` : ''}` });
     else if (e.data?.function) {

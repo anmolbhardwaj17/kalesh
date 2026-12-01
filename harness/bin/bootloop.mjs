@@ -69,7 +69,7 @@ async function main() {
         }
         if (!ready.ok && ready.hung && DRV.sampleHang) sample = DRV.sampleHang(page, path.join(HANG_DIR, `bootloop-${pin.replace(/[^a-zA-Z0-9_.-]/g, '_')}-${nowISO().replace(/[:.]/g, '-')}.txt`));
         await page.close().catch(() => {});
-        const row = { pin, run: i + 1, ok: ready.ok, hung: !!ready.hung, readyMs, reason: ready.ok ? null : ready.reason, sample: sample?.file || null, mainThread: sample?.top || null, errors: log.errors.length };
+        const row = { pin, run: i + 1, ok: ready.ok, hung: !!ready.hung, readyMs, reason: ready.ok ? null : ready.reason, sample: sample?.file || null, mainThread: sample?.top || null, errors: log.errors.length, loadWarnings: log.loadWarnings?.length || 0 };
         rows.push(row);
         console.log(`  ${pin} #${i + 1}: ${ready.ok ? `ok, ready in ${(readyMs / 1000).toFixed(1)} s` : `${ready.hung ? 'HUNG' : 'FAIL'} ${ready.reason}${sample ? ` (sample ${sample.file})` : ''}`}${log.errors.length ? `, ${log.errors.length} console error(s): ${log.errors[0].text.slice(0, 160)}` : ''}`);
       }
