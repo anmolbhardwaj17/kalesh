@@ -116,7 +116,7 @@ func _build() -> String:
 		opts["hands"] = bool(b.get("aimHands", false))
 		opts["shoulders"] = bool(b.get("aimShoulders", false))
 		# P2-702: a MakeHuman row stores its poses as quaternions and its mesh lean (crowd_bake.gd opts quat and lean, packed by crowd_pack.gd)
-		if b.has("src") or b.has("blend"):
+		if b.has("src") or b.has("blend") or b.has("outfit"):
 			opts["quat"] = true
 			opts["lean"] = not bool(opts.get("parts", false))
 		var r := Bake.bake(scene, clips, lods, bool(b.get("retarget", false)), opts)
@@ -127,6 +127,14 @@ func _build() -> String:
 		# the row's file keeps its meshes and names the clip file
 		var body := str(b.get("body", id))
 		var clips_file := out_dir + body + "_clips.res"
+		# P2-703: an outfit row (mh_dress.mjs) shares its body's clip file; one already built is kept when its binds
+		# match (the dressed body has the same skeleton and skin binds), so the repo does not grow per outfit
+		if body != id and not _clips_done.has(body) and ResourceLoader.exists(clips_file):
+			var have := ResourceLoader.load(clips_file, "", ResourceLoader.CACHE_MODE_IGNORE)
+			var hm: Dictionary = have.get_meta("crowd_clips", {}) if have != null else {}
+			if int(hm.get("binds", -1)) != int(r.binds):
+				return "body %s: its body's clip file %s has %d binds, the outfit %d (rebuild %s first)" % [id, clips_file, int(hm.get("binds", -1)), r.binds, body]
+			_clips_done[body] = true
 		if not _clips_done.has(body):
 			var cr := Resource.new()
 			cr.set_meta("crowd_clips", {"body": body, "bones": r.bones, "clips": r.clips, "binds": r.binds, "bone_texels": r.bone_texels,

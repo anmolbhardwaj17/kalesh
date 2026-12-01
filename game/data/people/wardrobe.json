@@ -1,0 +1,150 @@
+{
+  "_doc": "The wardrobe of the MakeHuman crowd (P2-703, plan P2-697 step 4). One row a garment of the owner's MakeHuman packs (assets_inbox/characters_raw/makehuman_2026-11-28/packs, gitignored): pack and asset (the .mhclo folder in the zip), licence and author exactly as game/data/people/mh_licences.json has them (a CC-BY row also needs its author in game/data/credits.json; tools/characters/mh_dress.mjs and its tests refuse a row missing either), slot (top, bottom, feet, over, head, hand), hides (the body regions its delete group removes from the skin under it), colour (the look channel that tints it in crowd_body.gdshader; the slot index rides in the mesh's vertex colour red, slot / 8), sex (the bodies it is made for: m, f or any) and fits (the bodies it was fitted to by the last mh_dress.mjs run, written by the tool). outfits: the garment sets mh_dress.mjs fits to every body (an outfit row of game/data/people/bodies.json per body and outfit, the body's clip file shared). A new garment: add its row and an outfit, run node tools/characters/mh_dress.mjs, then node tools/characters/crowd_build.mjs.",
+  "slots": [
+    "skin",
+    "top",
+    "bottom",
+    "feet",
+    "over",
+    "head",
+    "hand"
+  ],
+  "items": [
+    {
+      "id": "tee_crude_m",
+      "pack": "shirts01",
+      "asset": "elvs_crude_t-shirt_male",
+      "licence": "CC0",
+      "author": "Elvaerwyn",
+      "slot": "top",
+      "hides": [
+        "torso",
+        "upper_arm"
+      ],
+      "colour": "top",
+      "sex": "m",
+      "fits": [
+        "female",
+        "kid_boy",
+        "male",
+        "male_heavy",
+        "male_middle",
+        "male_muscle",
+        "male_old",
+        "male_thin",
+        "teen_boy"
+      ]
+    },
+    {
+      "id": "tee_crude_f",
+      "pack": "shirts01",
+      "asset": "joepal_crude_t-shirt_female",
+      "licence": "CC0",
+      "author": "Joel Palmius",
+      "slot": "top",
+      "hides": [
+        "torso",
+        "upper_arm"
+      ],
+      "colour": "top",
+      "sex": "f",
+      "fits": [
+        "female",
+        "female_heavy",
+        "female_middle",
+        "female_muscle",
+        "female_old",
+        "female_thin",
+        "kid",
+        "kid_girl",
+        "male",
+        "teen_girl"
+      ]
+    },
+    {
+      "id": "pants_wool",
+      "pack": "pants01",
+      "asset": "toigo_wool_pants",
+      "licence": "CC0",
+      "author": "MargaretToigo",
+      "slot": "bottom",
+      "hides": [
+        "hips",
+        "leg"
+      ],
+      "colour": "bottom",
+      "sex": "any",
+      "fits": [
+        "female",
+        "female_heavy",
+        "female_middle",
+        "female_muscle",
+        "female_old",
+        "female_thin",
+        "kid",
+        "kid_boy",
+        "kid_girl",
+        "male",
+        "male_heavy",
+        "male_middle",
+        "male_muscle",
+        "male_old",
+        "male_thin",
+        "teen_boy",
+        "teen_girl"
+      ]
+    },
+    {
+      "id": "shoes_cloth",
+      "pack": "shoes01",
+      "asset": "toigo_mj_cloth_shoes",
+      "licence": "CC0",
+      "author": "MargaretToigo",
+      "slot": "feet",
+      "hides": [
+        "foot"
+      ],
+      "colour": "shoe",
+      "sex": "any",
+      "fits": [
+        "female",
+        "female_heavy",
+        "female_middle",
+        "female_muscle",
+        "female_old",
+        "female_thin",
+        "kid",
+        "kid_boy",
+        "kid_girl",
+        "male",
+        "male_heavy",
+        "male_middle",
+        "male_muscle",
+        "male_old",
+        "male_thin",
+        "teen_boy",
+        "teen_girl"
+      ]
+    }
+  ],
+  "outfits": [
+    {
+      "id": "o1m",
+      "items": [
+        "tee_crude_m",
+        "pants_wool",
+        "shoes_cloth"
+      ],
+      "sex": "m"
+    },
+    {
+      "id": "o1f",
+      "items": [
+        "tee_crude_f",
+        "pants_wool",
+        "shoes_cloth"
+      ],
+      "sex": "f"
+    }
+  ]
+}

@@ -145,7 +145,8 @@ void vertex() {
 	}
 	vec3 v0 = VERTEX;
 	bool hidden = false;
-	if (paint_albedo < 0.5) {
+	// a dressed MakeHuman body (rest.w 10 + its slot, P2-703) wears real garments: no tailor, no painted hem
+	if (paint_albedo < 0.5 && rest.w < 9.5) {
 		int row = int(look_row + 0.5);
 		float sleeve = texelFetch(look_tex, ivec2(0, row), 0).a;
 		float hem = texelFetch(look_tex, ivec2(1, row), 0).a;
@@ -307,7 +308,26 @@ void fragment() {
 		float fold_k = 0.09 * fold * fold;
 		c = top;
 		bool skirt_on = hem < 0.83;
-		if (region > 6.5) {
+		// P2-703: a dressed MakeHuman body (tools/characters/mh_dress.mjs): rest.w is 10 plus the vertex's wardrobe slot
+		// (game/data/people/wardrobe.json slots: 0 skin, 1 top, 2 bottom, 3 feet, 4 over, 5 head, 6 hand); each garment
+		// takes its look channel, the skin its tone; the head keeps the painted hair and face below
+		float slot = rest.w > 9.5 ? floor(rest.w - 9.5) : -1.0;
+		bool dressed = slot > -0.5;
+		if (dressed && !(slot < 0.5 && is_region(0.0))) {
+			if (slot < 0.5) {
+				c = skin;
+				rough = 0.62;
+			} else if (slot < 1.5 || (slot > 3.5 && slot < 4.5)) {
+				c = top * (1.0 - fold_k);
+			} else if (slot < 2.5) {
+				c = bottom * (1.0 - fold_k * 0.7);
+			} else if (slot < 3.5) {
+				c = l_shoes.rgb;
+				rough = 0.8;
+			} else {
+				c = l_accent.rgb;
+			}
+		} else if (region > 6.5) {
 			// the parts of crowd_parts.gd
 			float code = part_code(rest.w);
 			float t = part_share(rest.w);
@@ -418,7 +438,7 @@ void fragment() {
 		// long hair down the upper back
 		// loose long hair only (a bun or a braid is its own part, P2-650): its end rounded, not a cut block
 		float hair_do = look(9).g;
-		if (hair_do < 0.5 && l_accent.a > 0.5 && is_region(1.0) && p.z < -0.03 && p.y > l_accent.a + ax * ax * 9.0 && ax < 0.085 - (1.5 - p.y) * 0.08) {
+		if (!dressed && hair_do < 0.5 && l_accent.a > 0.5 && is_region(1.0) && p.z < -0.03 && p.y > l_accent.a + ax * ax * 9.0 && ax < 0.085 - (1.5 - p.y) * 0.08) {
 			c = hair;
 			rough = 0.7;
 		}
@@ -426,7 +446,9 @@ void fragment() {
 		// front, 3 a stole round the neck
 		float sk = l_scarf.a;
 		bool upper = is_region(1.0) || (is_region(3.0) && rest.w < 0.12);
-		if (sk > 0.5 && sk < 1.5 && upper && p.x > 0.07 && p.x < 0.19 && p.y > 1.1) {
+		if (dressed) {
+			// P2-703: a scarf is a garment of the wardrobe on a dressed body, never painted
+		} else if (sk > 0.5 && sk < 1.5 && upper && p.x > 0.07 && p.x < 0.19 && p.y > 1.1) {
 			float kk = mod(floor(p.y * 26.0) + floor((p.x + p.z) * 26.0), 2.0);
 			c = kk < 1.0 ? l_scarf.rgb : l_accent.rgb;
 			rough = 0.9;

@@ -1,0 +1,233 @@
+#!/usr/bin/env node
+// MakeHuman dress tool (P2-703, plan P2-697 step 4): fits the garments of game/data/people/wardrobe.json to every
+// MakeHuman body in headless Blender with MPFB, so one garment follows every body type.
+// usage: node tools/characters/mh_dress.mjs [--bodies a,b] [--check-only] [--no-rows] [--help]
+//   (no flags)     every body of the delivery's manifest.json: recreate it with MPFB (HumanService.create_human with the
+//                  manifest's settings, then add_builtin_rig 'game_engine', the calls the manifest's `method` names) and
+//                  print the largest vertex gap to the delivered FBX (pass at 1 mm or less); dress it in each outfit its
+//                  rows need (tools/characters/mh_dress_blender.py: ClothesService.fit_clothes_to_human through
+//                  HumanService.add_mhclo_asset, ClothesService.set_up_rigging on the game_engine rig, the delete groups
+//                  applied); write game/characters/mh_src/<body>__<outfit>.fbx (gitignored) with its import setting,
+//                  the outfit rows of game/data/people/bodies.json (one per body and blend, the body's clip file
+//                  shared) and the `fits` of wardrobe.json. Exits 1 when a body fails (no rows written then).
+//   --bodies a,b   only these delivered bodies (names without .fbx); implies --no-rows
+//   --check-only   recreate and compare only, no dressing
+//   --no-rows      dress, but leave bodies.json and wardrobe.json as they are
+// The garment packs are unzipped once into tools/characters/cache/clothes/<pack> (gitignored). Blender: env BLENDER
+// (default /opt/homebrew/bin/blender) with MPFB 2.0.18 installed as an extension. Then: node tools/characters/crowd_build.mjs.
+import { spawnSync } from 'node:child_process';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { deliveryDir, mhImport } from './crowd_build.mjs';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+export const BLENDER = process.env.BLENDER || '/opt/homebrew/bin/blender';
+const PY = path.join(ROOT, 'tools/characters/mh_dress_blender.py');
+const CACHE = path.join(ROOT, 'tools/characters/cache/clothes');
+const MH_SRC = path.join(ROOT, 'game/characters/mh_src');
+const WARDROBE = 'game/data/people/wardrobe.json';
+const BODIES = 'game/data/people/bodies.json';
+const LICENCES = 'game/data/people/mh_licences.json';
+const CREDITS = 'game/data/credits.json';
+export const USAGE = 'usage: node tools/characters/mh_dress.mjs [--bodies a,b] [--check-only] [--no-rows] [--help]';
+export const GAP_MM = 1;
+export const NEAR_TRIS = 30000;
+export const SLOTS = ['top', 'bottom', 'feet', 'over', 'head', 'hand'];
+
+const readJson = (rel, root = ROOT) => JSON.parse(fs.readFileSync(path.join(root, rel), 'utf8'));
+
+/** Parses the flags; {error} on a flag it does not know. */
+export function parseArgs(argv) {
+  const out = { bodies: [], checkOnly: false, rows: true, help: false };
+  for (let i = 0; i < argv.length; i++) {
+    const a = argv[i];
+    if (a === '--help' || a === '-h') out.help = true;
+    else if (a === '--check-only') out.checkOnly = true;
+    else if (a === '--no-rows') out.rows = false;
+    else if (a === '--bodies' && argv[i + 1] && !argv[i + 1].startsWith('--')) { out.bodies = argv[++i].split(',').filter(Boolean); out.rows = false; }
+    else return { error: `unknown or incomplete flag ${a}` };
+  }
+  return out;
+}
+
+/** The licence row [asset, licence, author, original author, source] and pack row of an asset in mh_licences.json. */
+export function licenceOf(licences, pack, asset) {
+  const p = (licences.packs || []).find((x) => x.pack === pack);
+  if (!p) return null;
+  const a = (p.assets || []).find((r) => r[0] === asset);
+  return a ? { pack: p, row: a } : null;
+}
+
+/**
+ * Checks wardrobe.json against the pack licences and credits.json: every row has an id, pack, asset, a slot of SLOTS,
+ * a licence and an author that match mh_licences.json; a CC-BY row (or one with an original author) has its author in
+ * a credits.json line; every outfit names known rows. Returns the list of problems (empty when it passes).
+ */
+export function checkWardrobe(wardrobe, licences, credits) {
+  const errs = [];
+  const ids = new Set();
+  const creditText = (credits.lines || []).map((l) => `${l.text || ''} ${l.note || ''}`).join('\n');
+  for (const r of wardrobe.items || []) {
+    const name = r.id || `(row ${r.asset || '?'})`;
+    if (!r.id) errs.push(`${name}: no id`);
+    if (ids.has(r.id)) errs.push(`${name}: id twice`);
+    ids.add(r.id);
+    if (!r.pack || !r.asset) { errs.push(`${name}: no pack or asset`); continue; }
+    if (!SLOTS.includes(r.slot)) errs.push(`${name}: slot ${r.slot} is not one of ${SLOTS.join(', ')}`);
+    if (!r.licence) errs.push(`${name}: no licence`);
+    if (!r.author) errs.push(`${name}: no author`);
+    const l = licenceOf(licences, r.pack, r.asset);
+    if (!l) { errs.push(`${name}: ${r.pack}/${r.asset} is not in mh_licences.json`); continue; }
+    if (r.licence && r.licence !== l.row[1]) errs.push(`${name}: licence ${r.licence}, the pack says ${l.row[1]}`);
+    if (r.author && r.author !== l.row[2]) errs.push(`${name}: author ${r.author}, the pack says ${l.row[2]}`);
+    if (/BY/i.test(String(r.licence || l.row[1]))) {
+      for (const who of [l.row[2], l.row[3]].filter(Boolean)) {
+        if (!creditText.includes(who)) errs.push(`${name}: CC-BY author ${who} is not in credits.json`);
+      }
+    }
+  }
+  for (const o of wardrobe.outfits || []) {
+    for (const it of o.items || []) if (!ids.has(it)) errs.push(`outfit ${o.id}: no item ${it}`);
+    const slots = (o.items || []).map((it) => (wardrobe.items || []).find((r) => r.id === it)?.slot).filter(Boolean);
+    if (new Set(slots).size !== slots.length) errs.push(`outfit ${o.id}: two items in one slot`);
+  }
+  return errs;
+}
+
+/** The outfit of a body row (its sex's; a kid row of sex f takes the f outfit). */
+export function outfitFor(wardrobe, sex) {
+  return (wardrobe.outfits || []).find((o) => o.sex === sex) || (wardrobe.outfits || [])[0];
+}
+
+const baseOf = (file) => path.basename(file, '.fbx');
+
+/**
+ * The outfit rows of bodies.json made from its plain MakeHuman rows (a `src` or a `blend`, no `outfit`): one per row,
+ * id <row>_<outfit>, `body` the plain row (its clip file is shared), the scene the dressed FBX; a blend's sources
+ * dressed in the blend's outfit. Returns {rows, pairs}: pairs the [delivered base, outfit id] the rows need.
+ */
+export function outfitRows(bodies, wardrobe) {
+  const rows = [];
+  const pairs = new Map();
+  for (const b of bodies.bodies || []) {
+    if (b.outfit || !(b.src || b.blend)) continue;
+    const o = outfitFor(wardrobe, b.sex);
+    if (!o) continue;
+    const row = { ...b, id: `${b.id}_${o.id}`, body: b.id, outfit: o.id, weight: 0 };
+    // the near level keeps the whole dressed mesh (body less the skin under the cloth, plus the garments)
+    if (Array.isArray(b.lods) && b.lods.length) row.lods = b.lods.map((l, i) => (i === 0 ? { ...l, tris: Math.max(l.tris, NEAR_TRIS) } : l));
+    if (b.src) {
+      const f = `${baseOf(b.src)}__${o.id}.fbx`;
+      delete row.src;
+      row.dressed = f;
+      row.scene = `res://characters/mh_src/${f}`;
+      pairs.set(`${baseOf(b.src)}|${o.id}`, [baseOf(b.src), o.id]);
+    } else {
+      row.blend = { ...b.blend, a: `${baseOf(b.blend.a)}__${o.id}.fbx`, b: `${baseOf(b.blend.b)}__${o.id}.fbx` };
+      for (const s of [b.blend.a, b.blend.b]) pairs.set(`${baseOf(s)}|${o.id}`, [baseOf(s), o.id]);
+    }
+    rows.push(row);
+  }
+  return { rows, pairs: [...pairs.values()] };
+}
+
+/** bodies.json with the outfit rows put in (by id: replaced in place, new ones after the plain rows). */
+export function upsertRows(bodies, rows) {
+  const list = [...(bodies.bodies || [])];
+  for (const r of rows) {
+    const i = list.findIndex((x) => x.id === r.id);
+    if (i >= 0) list[i] = r;
+    else list.push(r);
+  }
+  return { ...bodies, bodies: list };
+}
+
+function unzipPack(dir, licences, pack) {
+  const p = (licences.packs || []).find((x) => x.pack === pack);
+  if (!p) throw new Error(`pack ${pack} is not in mh_licences.json`);
+  const to = path.join(CACHE, pack);
+  if (fs.existsSync(path.join(to, 'clothes'))) return to;
+  fs.mkdirSync(to, { recursive: true });
+  const r = spawnSync('unzip', ['-oq', path.join(dir, 'packs', p.zip), '-d', to], { encoding: 'utf8' });
+  if (r.status !== 0) throw new Error(`unzip ${p.zip} failed: ${r.stderr}`);
+  return to;
+}
+
+function main() {
+  const args = parseArgs(process.argv.slice(2));
+  if (args.error) { console.log(`mh_dress: ${args.error}\n${USAGE}`); process.exit(2); }
+  if (args.help) { console.log(USAGE); process.exit(0); }
+  const t0 = Date.now();
+  const dir = deliveryDir(ROOT);
+  if (!fs.existsSync(path.join(dir, 'manifest.json'))) { console.log(`mh_dress: failed (no ${dir}/manifest.json; the MakeHuman delivery is gitignored, main checkout only)`); process.exit(1); }
+  const manifest = JSON.parse(fs.readFileSync(path.join(dir, 'manifest.json'), 'utf8'));
+  const wardrobe = readJson(WARDROBE);
+  const licences = readJson(LICENCES);
+  const credits = readJson(CREDITS);
+  const bad = checkWardrobe(wardrobe, licences, credits);
+  if (bad.length) { console.log(`mh_dress: wardrobe.json refused:\n  ${bad.join('\n  ')}`); process.exit(1); }
+  const bodies = readJson(BODIES);
+  const { rows, pairs } = outfitRows(bodies, wardrobe);
+  const files = manifest.files.filter((f) => !args.bodies.length || args.bodies.includes(baseOf(f.name)));
+  if (!files.length) { console.log(`mh_dress: no body of ${args.bodies.join(', ')} in the manifest\n${USAGE}`); process.exit(2); }
+  const item = (id) => wardrobe.items.find((r) => r.id === id);
+  fs.mkdirSync(MH_SRC, { recursive: true });
+  const job = { bodies: files.map((f) => {
+    const base = baseOf(f.name);
+    const outfits = args.checkOnly ? [] : pairs.filter((p) => p[0] === base).map(([, oid]) => {
+      const o = wardrobe.outfits.find((x) => x.id === oid);
+      return { id: oid, base: `${base}__${oid}`, out: path.join(MH_SRC, `${base}__${oid}.fbx`), garments: o.items.map((id) => {
+        const r = item(id);
+        return { id, slot: r.slot, mhclo: path.join(unzipPack(dir, licences, r.pack), 'clothes', r.asset, `${r.asset}.mhclo`) };
+      }) };
+    });
+    return { name: base, fbx: path.join(dir, f.name), settings: f.settings, outfits };
+  }) };
+  // the skin under each outfit's cloth is found on every body of the delivery (one topology for all; see the Blender half)
+  if (!args.checkOnly) {
+    job.cover = {};
+    for (const oid of new Set(pairs.map((p) => p[1]))) {
+      const o = wardrobe.outfits.find((x) => x.id === oid);
+      job.cover[oid] = { outfit: { id: oid, base: `cover__${oid}`, out: '', garments: o.items.map((id) => {
+        const r = item(id);
+        return { id, slot: r.slot, mhclo: path.join(unzipPack(dir, licences, r.pack), 'clothes', r.asset, `${r.asset}.mhclo`) };
+      }) }, bodies: manifest.files.map((f) => ({ name: baseOf(f.name), settings: f.settings })) };
+    }
+  }
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'mh_dress_'));
+  fs.writeFileSync(path.join(tmp, 'job.json'), JSON.stringify(job));
+  const r = spawnSync(BLENDER, ['-b', '-P', PY, '--', path.join(tmp, 'job.json'), path.join(tmp, 'out.json')],
+    { cwd: ROOT, encoding: 'utf8', timeout: 1800000, maxBuffer: 256 * 1024 * 1024 });
+  if (!fs.existsSync(path.join(tmp, 'out.json'))) { console.log(`mh_dress: Blender failed (exit ${r.status})\n${(r.stdout + r.stderr).slice(-3000)}`); process.exit(1); }
+  const res = JSON.parse(fs.readFileSync(path.join(tmp, 'out.json'), 'utf8'));
+  const out = res.rows;
+  for (const [oid, n] of Object.entries(res.cover || {})) console.log(`cover ${oid}: ${n} skin vertices under the cloth on 80 percent or more of the ${manifest.files.length} bodies removed (${res.coverSeconds} s for every cover pass)`);
+  fs.rmSync(tmp, { recursive: true, force: true });
+  let fails = 0;
+  let dressed = 0;
+  for (const b of out) {
+    const ok = !b.error && b.gapMm != null && b.gapMm <= GAP_MM && b.vertices[0] === b.vertices[1];
+    if (!ok) fails++;
+    const fits = (b.outfits || []).map((o) => `${o.id} ${o.vertices} v (skin ${o.skinVertices}: ${o.skinRemoved - (o.coveredRemoved || 0)} by the delete groups, ${o.coveredRemoved || 0} covered; ${o.garments.map((g) => `${g.id} ${g.vertices}`).join(', ')}) ${o.seconds} s`);
+    dressed += (b.outfits || []).length;
+    console.log(`${ok ? 'pass' : 'FAIL'} ${b.name}: recreated ${b.vertices ? b.vertices.join(' vs ') : '?'} vertices, largest gap ${b.gapMm ?? '?'} mm (mean ${b.meanGapMm ?? '?'} mm), ${b.bones} bones${fits.length ? `; ${fits.join('; ')}` : ''}${b.error ? `  ERROR ${b.error}\n${b.trace}` : ''}`);
+    for (const o of b.outfits || []) fs.writeFileSync(path.join(MH_SRC, `${o.id ? `${b.name}__${o.id}` : b.name}.fbx.import`), mhImport(`${b.name}__${o.id}.fbx`));
+  }
+  const secs = ((Date.now() - t0) / 1000).toFixed(1);
+  console.log(`mh_dress: ${out.length - fails} of ${out.length} bodies recreated within ${GAP_MM} mm; ${dressed} dressed files in ${secs} s`);
+  if (fails) process.exit(1);
+  if (args.rows && !args.checkOnly) {
+    for (const it of wardrobe.items) {
+      const used = wardrobe.outfits.filter((o) => o.items.includes(it.id)).map((o) => o.id);
+      it.fits = [...new Set(out.flatMap((b) => (b.outfits || []).filter((o) => used.includes(o.id)).map(() => b.name)))].sort();
+    }
+    fs.writeFileSync(path.join(ROOT, WARDROBE), `${JSON.stringify(wardrobe, null, 2)}\n`);
+    const next = upsertRows(bodies, rows);
+    fs.writeFileSync(path.join(ROOT, BODIES), `${JSON.stringify(next, null, 2)}\n`);
+    console.log(`mh_dress: ${rows.length} outfit rows in ${BODIES} (${rows.filter((x) => x.blend).length} blends); next: node tools/characters/crowd_build.mjs ${rows.map((x) => x.id).slice(0, 2).join(' ')} ...`);
+  }
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main();

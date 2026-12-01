@@ -33,6 +33,8 @@ const MANNEQUIN := "res://characters/rig/mannequin_m.scn"
 const CUT_FADE_S := 0.5
 ## Body regions by the bone a vertex follows most (the same table as tools/build_humanoid.gd).
 const REGIONS := {"head": 0, "torso": 1, "hips": 2, "arm": 3, "hand": 4, "leg": 5, "foot": 6}
+## P2-703: the rest w of a dressed body's vertex is SLOT_BASE plus its wardrobe slot (crowd_body.gdshader, wardrobe.json slots).
+const SLOT_BASE := 10.0
 
 
 ## The body of `scene` (an instantiated model) baked with `clips` (bodies.json `clips`) and `lods`
@@ -428,6 +430,11 @@ static func _merge(mesh: Mesh, skin: Skin, sk: Skeleton3D, bind_bone: PackedInt3
 		if p.is_empty() or b.is_empty() or n.is_empty():
 			return {"ok": false, "error": "surface %d has no vertices, normals or bone weights" % s}
 		var u: PackedVector2Array = arr[Mesh.ARRAY_TEX_UV] if arr[Mesh.ARRAY_TEX_UV] != null else PackedVector2Array()
+		# P2-703: a dressed MakeHuman body (tools/characters/mh_dress.mjs) carries each vertex's wardrobe slot in its
+		# colour's red (slot / 8 linear: 0 skin, 1 top, 2 bottom, 3 feet, ...; the import hands it over as sRGB); it rides in the rest's w as 10 + slot, which
+		# crowd_body.gdshader paints by (no arm share is needed: a dressed body is never tailored)
+		var col: PackedColorArray = arr[Mesh.ARRAY_COLOR] if arr[Mesh.ARRAY_COLOR] != null else PackedColorArray()
+		var slotted := col.size() == p.size()
 		if u.size() != p.size():
 			has_uv = false
 		var per := b.size() / p.size()
@@ -466,7 +473,10 @@ static func _merge(mesh: Mesh, skin: Skin, sk: Skeleton3D, bind_bone: PackedInt3
 			rest.append(p[v].x)
 			rest.append(p[v].y)
 			rest.append(p[v].z)
-			rest.append(clampf((absf(p[v].x) - sh) / maxf(wr - sh, 1e-3), 0.0, 1.5) if r in [REGIONS.arm, REGIONS.hand] else 0.0)
+			if slotted:
+				rest.append(SLOT_BASE + float(roundi(col[v].srgb_to_linear().r * 8.0)))
+			else:
+				rest.append(clampf((absf(p[v].x) - sh) / maxf(wr - sh, 1e-3), 0.0, 1.5) if r in [REGIONS.arm, REGIONS.hand] else 0.0)
 		if has_uv:
 			uv.append_array(u)
 		for i in ind:

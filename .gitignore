@@ -70,3 +70,5 @@ harness/design/reference/games/**/*.jp*g
 harness/design/reference/games/**/*.webp
 # P2-249: the index of those local frames (sources, why, confidence) stays local with them
 harness/design/reference/games/frames.json
+# the garment packs unzipped by tools/characters/mh_dress.mjs (P2-703)
+tools/characters/cache/
