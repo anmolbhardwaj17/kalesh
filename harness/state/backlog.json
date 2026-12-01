@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T18:19:49.132Z",
+  "updated": "2026-12-01T18:19:52.974Z",
   "phases": [
     {
       "id": "P0",
@@ -15331,7 +15331,8 @@
         "From P2-737: crude tees from the garment mesh: male tee thin vertical front fold; female tee back neckline small pointed corners at both sides; female sleeve ends slight wobble (dress_close_mh_*_back.png).",
         "From P2-738: white tee near blown on the golden-hour sheet (skin_dusk_tone_3.png).",
         "From P2-428: Red Fort carved relief (jali, carved panels, plaster band, true multifoil cusps), plaster that does not read as concrete, gate hue at 34 m (17.7 against 11.5): asset work, waits on the content pilot decision.",
-        "From P2-742 verifier: Chhatta lit floor has no pooling under each lamp; Naubat parapet is a plain grey slab; lime shows a pitted texture at 0.5 m from a pillar; cloth stacks and hanging bags are blocky at 2 m. Critic P2-742: Chhatta 6.50, Naubat 6.56 (not recorded)."
+        "From P2-742 verifier: Chhatta lit floor has no pooling under each lamp; Naubat parapet is a plain grey slab; lime shows a pitted texture at 0.5 m from a pillar; cloth stacks and hanging bags are blocky at 2 m. Critic P2-742: Chhatta 6.50, Naubat 6.56 (not recorded).",
+        "From P2-762 critic: hair_f_bob 6.94 (blunt back edge, no strands), hair_colour_grey, white, henna 6.94 (mottled marble blotches, no root fade); crowd_woman_a 6.94. Each 0.06 under 7.0."
       ],
       "created": "2026-11-21T16:13:59.557Z",
       "model": "opus",
