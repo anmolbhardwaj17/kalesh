@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:16:00.541Z",
+  "updated": "2026-12-01T20:16:00.782Z",
   "phases": [
     {
       "id": "P0",
@@ -22926,7 +22926,7 @@
     },
     {
       "id": "P2-555",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "The Yamuna outside the pilot: a rough water sheet in the channel",
       "desc": "RP-96 review; DEFERRED row 'The Yamuna outside the pilot'. Channel polygon from data/frame/osm/frame.osm.pbf through the warp, drawn as one flat water sheet with the pilot's water material north of z -5250 and south of z 1250; no frame bake, ground colliders stay. Pillar 3.",
       "accept": [
