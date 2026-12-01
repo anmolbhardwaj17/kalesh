@@ -1871,6 +1871,18 @@
         "by": "orchestrator",
         "note": "Leads are MakeHuman only (owner 2026-12-01). P2-733 stops at getting main green; no further Tripo lead tuning. P2-721 to P2-723 carry the lead_anim check onto the MakeHuman leads and retire the Tripo models."
       }
+    },
+    {
+      "id": "RP-152",
+      "msg": "mmx4lx2uu",
+      "text": "ok then lets have anither agent builder and verifer group working on map and look of the city part",
+      "at": "2026-12-01T11:21:57.868Z",
+      "status": "done",
+      "done": {
+        "at": "2026-12-01T11:21:57.868Z",
+        "by": "orchestrator",
+        "note": "Mode TWO LANES (owner 2026-12-01): MakeHuman lane in the main checkout and a city lane (map and look) in .worktrees/lane2, each one builder plus one verifier; city lane order P2-428, P2-458, P2-562, P2-479, then the P2-165 re-judge, P2-166 and the area passes"
+      }
     }
   ]
 }
