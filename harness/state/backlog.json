@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:42.784Z",
+  "updated": "2026-12-01T20:15:43.011Z",
   "phases": [
     {
       "id": "P0",
@@ -17643,7 +17643,7 @@
     },
     {
       "id": "P2-376",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "PD-07 lanes, buildings and folded rooms: Kagazi Bazaar from the gali kit, the M01 shortcut lanes at their real widths",
       "desc": "Replan RP-73. Zone PD-07, Kagazi Bazaar and Kitab Sadak (tiles -2_-17, -1_-17, 0_-17, -1_-18), area chandni_chowk_galis, blueprint place `pd07` and views from the PD-07 zone study. The lane recipe (GOLDEN_STREET.md section 10, step 2): 2 to 5 m lanes, walls close on both sides, wires overhead, the M01 shortcut drivable by auto. Reuse: the gali kit and its trade boards (P2-362), the folded rooms of P2-350 (today only the bazaar kit folds: set the fold flag for the gali kit's ground floor shops, with stand-in nets unfolded in code from the old room photo until the tex_room_chandni_chowk_galis_<trade>_net cards arrive), the ground model, the plot pass. Build the lanes at the blueprint widths against the signed roads (the map is locked: a width that disagrees with the network goes to the owner as a notice with a recommended default, and the build goes on with the signed roads), the shop-house rows of 3 to 5 floors with added floors and raised thresholds, the crossroads anchor with the Metro stair. Props and life are their own tasks. One bake at the end (merge main first). One round rule. Checks: zone_views.js zone=PD-07 in day, zone_report.mjs --zone PD-07, test:godot once; no verify --quick (checkpoint). Pillar: The city opens up, and Filmi, never cheap (the shortcut).",
       "accept": [
