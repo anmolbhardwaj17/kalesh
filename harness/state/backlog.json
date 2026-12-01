@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:26.311Z",
+  "updated": "2026-12-01T20:15:26.548Z",
   "phases": [
     {
       "id": "P0",
@@ -4978,7 +4978,7 @@
     },
     {
       "id": "P2-044",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Car-free streets look like pedestrian streets; striped bollards",
       "desc": "Follow-up of P2-042: car-free roads still draw lane lines and kerbs like car roads; give them a pedestrian street surface (paving, no lane paint). Bollards get their stripes from the parts kit. The 192 OSM gate nodes inside junctions get a prop or a reason.",
       "accept": [
