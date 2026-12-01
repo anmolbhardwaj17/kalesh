@@ -255,9 +255,35 @@ static func poll() -> bool:
 static func kit_material(m: ShaderMaterial, kit: String, shell: bool) -> void:
 	if not enabled():
 		return
+	m.set_meta("plain_shader", m.shader)
 	m.shader = load(KIT_SHELL_SHADER if shell else KIT_SHADER)
 	set_kit(m, kit)
 	register(m)
+
+
+## (P2-761, debug A/B of the variant itself: stream_layers `param` sets_variant) every registered kit material on its
+## sets variant (true, the arrays bound) or back on the shader it had before (the switch off's shader); the library
+## surfaces' sets_on follows unless `lib` is false. Answers the materials changed.
+static func use_variant(on: bool, lib := true) -> int:
+	var n := 0
+	for w: WeakRef in _mats:
+		var m: Variant = w.get_ref()
+		if not m is ShaderMaterial:
+			continue
+		var sm := m as ShaderMaterial
+		if not lib and not sm.has_meta("plain_shader"):
+			continue
+		if sm.has_meta("plain_shader"):
+			var shell := str((sm.get_meta("plain_shader") as Shader).resource_path).contains("shell")
+			sm.shader = load(KIT_SHELL_SHADER if shell else KIT_SHADER) if on else sm.get_meta("plain_shader")
+		if on and albedo != null:
+			if sm.has_meta("set_wall"):
+				sm.set_shader_parameter("set_wall", sm.get_meta("set_wall"))
+			_bind(sm)
+		else:
+			sm.set_shader_parameter("sets_on", 0.0)
+		n += 1
+	return n
 
 
 ## The kit's pair of wall sets on a sets variant material (a shell of another kit's material takes its own kit's pair).
@@ -266,6 +292,7 @@ static func set_kit(m: ShaderMaterial, kit: String) -> void:
 		return
 	var p := kit_layers(kit)
 	m.set_shader_parameter("set_wall", Vector2i(int(p[0]), int(p[1])))
+	m.set_meta("set_wall", Vector2i(int(p[0]), int(p[1])))
 
 
 ## (with the switch on) a library surface's set layer for its walls (lib_surface.gdshader set_layer), registered for the

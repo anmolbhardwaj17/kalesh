@@ -52,6 +52,10 @@ static func apply(city: Node, o: Dictionary) -> Dictionary:
 				(node as GeometryInstance3D).visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF if bool(o.fade) else GeometryInstance3D.VISIBILITY_RANGE_FADE_DISABLED
 	# {param: {name: value}, of: [names]}: sets a shader parameter on the materials of those nodes (A/B cost runs)
 	var param: Variant = o.get("param")
+	if param is Dictionary and (param as Dictionary).has("sets_variant"):
+		# (P2-761) the surface sets' variant A/B: every kit material on its sets shader or on the plain one (every tile; lib false leaves the library surfaces)
+		out["param"] = {"materials": load("res://render/materials/surface_sets.gd").use_variant(bool(param.sets_variant), bool(o.get("lib", true)))}
+		return out
 	if param is Dictionary:
 		var mats := {}
 		for n: Variant in o.get("of", []):

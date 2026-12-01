@@ -97,6 +97,13 @@ for (const p of poses) {
   if (params.traffic) await D.traffic('start', { ...params.traffic, at: [p.tp[0], p.tp[2]] });
   await D.setCamera({ pos: p.pos, target: p.target });
   await S.waitSim(2);
+  // (P2-761) a shader A/B (param.warm) draws both sides once before measuring, so no pair pays a pipeline compile
+  if (param && param.warm) {
+    for (const v of [param.off, param.on]) {
+      await D.stream('layers', { param: { [param.name]: v }, of: layers, ...(param.extra || {}) });
+      await D.perf(param.warm);
+    }
+  }
   const plain = await D.perf(1000);
   const b = D.state().world ? D.state().world.buildings : null;
   const quiet = await PW.waitQuiet();
@@ -119,7 +126,7 @@ for (const p of poses) {
         if (SHADOW) await D.stream('shadow', shown ? SHADOW.on : SHADOW.off);
         else if (HEAT) await D.city('heat', shown ? HEAT.on : HEAT.off);
         else if (LIBRARY) await D.city('materials', { detail: shown ? 1 : 0, only: 'detail' });
-        else if (param) await D.stream('layers', { param: { [param.name]: shown ? param.on : param.off }, of: layers });
+        else if (param) await D.stream('layers', { param: { [param.name]: shown ? param.on : param.off }, of: layers, ...(param.extra || {}) });
         else await D.stream('layers', shown ? { show: layers } : { hide: layers });
         await D.perf(300);
         const w = await D.perf(1500);
@@ -133,7 +140,7 @@ for (const p of poses) {
     if (SHADOW) await D.stream('shadow', SHADOW.on);
     else if (HEAT) await D.city('heat', HEAT.on);
     else if (LIBRARY) await D.city('materials', { detail: 1, only: 'detail' });
-    else if (param) await D.stream('layers', { param: { [param.name]: param.on }, of: layers });
+    else if (param) await D.stream('layers', { param: { [param.name]: param.on }, of: layers, ...(param.extra || {}) });
     else await D.stream('layers', { show: layers });
   }
   loads.push(PW.load());
