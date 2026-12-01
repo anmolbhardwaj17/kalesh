@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:30.375Z",
+  "updated": "2026-12-01T20:15:30.599Z",
   "phases": [
     {
       "id": "P0",
@@ -6715,7 +6715,7 @@
     },
     {
       "id": "P2-094",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Ground and parking follow-up: CP F band row, residential plots, lawns, asphalt wear, plots switch",
       "desc": "P2-038 merged as a clear improvement at about 7 (owner rule). Remaining: CP F band row 0 still sparse (a lane-model drive lane inside the band: place rows past it and use it as the aisle); residential plots with bare sand patches and flat green lawns, CP lawns flat colour (lawn material with mowing, wear paths, edges); asphalt wear contrast at CP still patchy at play distance; a plots-off switch (?plots=off) for A/B; plots add about 900k triangles at CP (1.3 M total), little headroom: LOD or impostor parked cars past 60 m; hook npm run plots into the bake so a rebake keeps the plot edges; raised footpath and parking kerb geometry beyond building fronts.",
       "accept": [
