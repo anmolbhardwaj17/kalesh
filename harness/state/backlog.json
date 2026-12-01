@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:51.231Z",
+  "updated": "2026-12-01T20:15:51.478Z",
   "phases": [
     {
       "id": "P0",
@@ -21197,7 +21197,7 @@
     },
     {
       "id": "P2-491",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Reel sources and the brief: tracked harness/reels folder, cuts from the plates, cover, caption, DRAFT stamp",
       "desc": "Reel lane task (lane reel, .worktrees/reel). Replan RP-109. Replaces part of P2-170 and the stamp of P2-179 (skipped 19 Nov). Pillar: 3 The city opens up. Audit R1, R2, R22, R23, R24, R25 and the cover grid note. Each reel's sources live in a tracked folder harness/reels/<id>/ (brief.json, scout.json, plan.json, edit.json, caption.txt, reports); renders stay in harness/reports/reels/<id>/. brief.json schema: subject, format (showcase, detail, process, before_after, comparison, depth, behind_scenes, feature, story, postcard), mood (day, golden, night, dark), length, the one line (three candidates and the chosen one), track id, allowed asset kinds, platforms. motion.mjs refuses an edit with no valid brief. Cuts are derived from the plate layers, never typed. motion.mjs writes the cover (subject and line inside the middle 1080 by 1440) and caption.txt with credits and a sync note (track and the start time to pick in the app). Every render before release carries a DRAFT stamp in a corner, and the dashboard live strip skips reel folders. Move the owner reel feedback file and the reports copy of the audit to harness/reels/_notes/.",
       "accept": [
