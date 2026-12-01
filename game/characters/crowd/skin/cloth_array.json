@@ -1,0 +1,125 @@
+{
+  "note": "tools/characters/mh_cloth.mjs uvFrame: m the metres a UV unit spans, up the UV direction of the garment up (u, 1 - v); a layer each, wardrobe.json order",
+  "layers": [
+    {
+      "id": "tee_m",
+      "m": 1.0279,
+      "up": [
+        0.0103,
+        -0.9999
+      ]
+    },
+    {
+      "id": "tee_f",
+      "m": 1.047,
+      "up": [
+        -0.0092,
+        -1
+      ]
+    },
+    {
+      "id": "pants_wool",
+      "m": 1.5686,
+      "up": [
+        -0.9991,
+        -0.043
+      ]
+    },
+    {
+      "id": "shoes_cloth",
+      "m": 0.3468,
+      "up": [
+        -0.3586,
+        -0.9335
+      ]
+    },
+    {
+      "id": "polo_m",
+      "m": 1.1032,
+      "up": [
+        -1,
+        -0.0033
+      ]
+    },
+    {
+      "id": "shirt_untucked_m",
+      "m": 1.0971,
+      "up": [
+        0.1403,
+        -0.9901
+      ]
+    },
+    {
+      "id": "shirt_office_m",
+      "m": 1.5423,
+      "up": [
+        -0.9993,
+        -0.0387
+      ]
+    },
+    {
+      "id": "cargo",
+      "m": 1.0561,
+      "up": [
+        -0.0166,
+        -0.9999
+      ]
+    },
+    {
+      "id": "jeans_straight",
+      "m": 1.3323,
+      "up": [
+        0.0151,
+        -0.9999
+      ]
+    },
+    {
+      "id": "trousers_m",
+      "m": 1.4908,
+      "up": [
+        0.0001,
+        -1
+      ]
+    },
+    {
+      "id": "shorts_trouser_m",
+      "m": 1.0228,
+      "up": [
+        0.0039,
+        -1
+      ]
+    },
+    {
+      "id": "sneakers",
+      "m": 0.4942,
+      "up": [
+        -0.2988,
+        -0.9543
+      ]
+    },
+    {
+      "id": "flipflops",
+      "m": 0.5426,
+      "up": [
+        0.9894,
+        -0.1449
+      ]
+    },
+    {
+      "id": "sandals",
+      "m": 0.5203,
+      "up": [
+        0.7118,
+        -0.7024
+      ]
+    },
+    {
+      "id": "monk_m",
+      "m": 0.5478,
+      "up": [
+        0.0405,
+        -0.9992
+      ]
+    }
+  ]
+}

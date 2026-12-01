@@ -346,7 +346,7 @@
     {
       "id": "shorts_trouser_m",
       "pack": "pants03",
-      "asset": "elvs_male_trouser_short_1",
+      "asset": "elvs_male_trouser_short_2",
       "licence": "CC-BY",
       "author": "Elvaerwyn",
       "slot": "bottom",
@@ -363,7 +363,8 @@
         "kid_boy",
         "male",
         "teen_boy"
-      ]
+      ],
+      "drop": 0.02
     },
     {
       "id": "sneakers",
@@ -384,6 +385,8 @@
         "female",
         "female_heavy",
         "male",
+        "male_heavy",
+        "male_middle",
         "male_thin",
         "teen_boy",
         "teen_girl"
@@ -536,7 +539,7 @@
       "items": [
         "polo_m",
         "cargo",
-        "sandals"
+        "sneakers"
       ],
       "sex": "m",
       "bodies": [
@@ -554,7 +557,7 @@
       "items": [
         "tee_m",
         "shorts_trouser_m",
-        "sandals"
+        "sneakers"
       ],
       "sex": "m",
       "bodies": [

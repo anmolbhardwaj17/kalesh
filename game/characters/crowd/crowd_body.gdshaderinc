@@ -89,6 +89,41 @@ uniform sampler2DArray cloth_tex : filter_linear_mipmap, repeat_enable;
 uniform float cloth_on = 0.0;
 // how far the pack's relief bends the normal
 const float CLOTH_BEND = 0.9;
+// P2-707 round 3 (owner on dress_close_mh_male_o6m_front: stripes "pasted flat and perfectly straight down the body"):
+// a garment's pattern lies in its own UV, so it bends with the cut and breaks at the seams. A layer each
+// (tools/characters/mh_cloth.mjs, cloth_array.json): x the metres one UV unit spans on the cloth, yz the UV direction
+// the garment's up runs in (stripes run along it).
+uniform vec4 cloth_uv[16];
+// a white cloth in sun keeps its folds: the tinted cloth's luma is held under this
+const float CLOTH_LUMA_MAX = 0.6;
+
+// a filtered square wave of period 1 (1 on half of it), grey where a period is under about two pixels
+float cloth_wave(float x) {
+	float w = max(fwidth(x), 1e-4);
+	float s = clamp((abs(fract(x) - 0.5) - 0.25) / w + 0.5, 0.0, 1.0);
+	return mix(s, 0.5, smoothstep(0.35, 0.7, w));
+}
+
+// the top's pattern on a garment (pat as the look row's: 1 stripes, 2 checks, 3 a small print), in its UV (cloth_uv)
+vec3 cloth_pattern(vec3 a, vec3 b, float pat, vec2 uv, vec4 cu) {
+	vec2 up = normalize(cu.yz + vec2(0.0, 1e-4));
+	vec2 q = uv * cu.x;
+	float along = dot(q, up);
+	float across = dot(q, vec2(up.y, -up.x));
+	if (pat > 0.5 && pat < 1.5) {
+		return mix(a, b, cloth_wave(across * 42.0) * 0.85);
+	} else if (pat > 1.5 && pat < 2.5) {
+		return mix(a, b, (cloth_wave(across * 16.0) + cloth_wave(along * 16.0)) * 0.42);
+	} else if (pat > 2.5 && pat < 3.5) {
+		vec2 g2 = vec2(across, along) * 44.0;
+		g2.x += 0.5 * step(0.5, fract(g2.y * 0.5));
+		vec2 g = fract(g2) - 0.5;
+		float fw = max(fwidth(g2.x), fwidth(g2.y));
+		float dot_k = (1.0 - smoothstep(0.16 - fw, 0.24 + fw, length(g))) * (1.0 - smoothstep(0.3, 0.7, fw));
+		return mix(a, b, dot_k * 0.55 + smoothstep(0.3, 0.7, fw) * 0.04);
+	}
+	return a;
+}
 // P2-706 round 2: the top of a MakeHuman head in its rest (crowd_bake.gd _head_top; 0 on other bodies): the scalp under
 // the hair is painted in the hair colour from it down to a hairline set by the head's size, so a far head (no hair
 // cards) is not bald and no scalp shows between near cards. Look texel 12 b, a: the brows' natural colour (a linear
@@ -507,11 +542,12 @@ void fragment() {
 			float cl = floor((rest.w - 10.0 - slot) * 32.0 + 0.5);
 			if (cloth_on > 0.5 && slot > 0.5 && slot < 4.5 && cl > 0.5) {
 				vec4 ct = texture(cloth_tex, vec3(UV, cl - 1.0));
-				vec3 plain = slot < 1.5 || slot > 3.5 ? top : (slot < 2.5 ? bottom : l_shoes.rgb);
+				vec3 plain = slot < 1.5 || slot > 3.5 ? cloth_pattern(l_top.rgb, l_top2.rgb, pat, UV, cloth_uv[clamp(int(cl) - 1, 0, 15)]) : (slot < 2.5 ? bottom : l_shoes.rgb);
 				// round 2b: a second cloth (the office shirt's tie, mh_cloth.mjs SECOND_A in the alpha) in the look's
 				// scarf colour, without the shirt's pattern
 				float second = 1.0 - smoothstep(0.04, 0.09, ct.a);
 				plain = mix(plain, l_scarf.rgb, second);
+				plain *= min(1.0, CLOTH_LUMA_MAX / max(dot(plain, vec3(0.2126, 0.7152, 0.0722)), 1e-3));
 				c = plain * clamp(ct.r * 2.0, 0.5, 1.5) * mix(1.0, mix(ct.a, 1.0, second), 0.8);
 				cloth_bend = (ct.gb - 0.5) * 2.0 * CLOTH_BEND * (1.0 - smoothstep(4.0, 12.0, length(VERTEX)));
 				rough = slot > 2.5 && slot < 3.5 ? 0.75 : 0.93;

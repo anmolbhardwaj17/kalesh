@@ -570,6 +570,18 @@ def transfer_weights(human, clothes, rig):
                 d = cl.kd.find(co)[2]
                 if best is None or d < best[0]:
                     best = (d, cl)
+        # round 3 (root cause of the tee's armpit pokes): in a fold of the cloth (the armpit, where the sleeve's
+        # underside lies on the body's side panel) the skin took the weights of one surface while the other was
+        # nearer; in a stride the sleeve swings off with the arm and the skin came 10 to 16 mm through it. Skin behind
+        # its nearest garment vertex of all (hems too) within VERTEX_COVER_M, the pair test_mh_dress.gd measures, takes
+        # that vertex's weights, so it moves with the cloth nearest it
+        near = None
+        for cl in cloths:
+            p, i, d = cl.kd.find(co)
+            if p is not None and d < VERTEX_COVER_M and (near is None or d < near[0]):
+                near = (d, cl, i, p)
+        if near is not None and (co - near[3]).dot(near[1].nrm[near[2]]) <= 0.0:
+            best = (near[0], near[1])
         if best is None:
             continue
         acc = dict(best[1].w[best[1].kd.find(co)[1]])
@@ -813,6 +825,55 @@ def dress(body, outfit, extra=None, probe=False, keep=None):
 # P2-705: a part with `tris` is decimated once, before any fitting, into a new .obj and .mhclo (each kept vertex takes the
 # reference row of the nearest source vertex), so every body wears the same topology (the blends match vertices by
 # index; a decimate after the fit picks its collapses by each body's shape).
+# P2-707 round 3 (root cause of the tee's armpit pokes and its torn hems): the collapse moved the hems' vertices and
+# thinned them (218 hem vertices of the logo tee to 149), and each kept vertex took its nearest source row unchanged, so
+# the fitted cloth sat at the source vertex, not where the decimate put it (two kept vertices on one source row fold a
+# face). Now the open edges and their first ring are kept whole (a vertex group the inverted decimate protects), and a
+# kept vertex's row takes the move from its source vertex into its offset (the .mhclo offset is in the .obj's axes and
+# units, scaled per body like every offset).
+# Round 3 (owner on dress_close_mh_male_o6m_front: a chain hangs from the shorts): a garment row's `drop` (m) takes out
+# every piece other than its shell whose farthest vertex lies more than that off the shell (a wallet chain, a hanging
+# drawstring), in the source mesh, so every body wears one topology; pockets and belt loops lie on the shell and stay.
+# Its vertices are deleted, so the nearest source row of each kept vertex stays its own (the decimate's pick).
+def drop_loose(o, dist):
+    bm = bmesh.new()
+    bm.from_mesh(o.data)
+    main = main_island(bm)
+    bm.faces.ensure_lookup_table()
+    verts = [v.co.copy() for v in o.data.vertices]
+    tree = BVHTree.FromPolygons(verts, [[v.index for v in bm.faces[i].verts] for i in main])
+    seen = set(main)
+    gone = set()
+    for f0 in bm.faces:
+        if f0.index in seen:
+            continue
+        part, stack = {f0.index}, [f0]
+        while stack:
+            f = stack.pop()
+            for e in f.edges:
+                for h in e.link_faces:
+                    if h.index not in part:
+                        part.add(h.index)
+                        stack.append(h)
+        seen |= part
+        vs = set(v.index for i in part for v in bm.faces[i].verts)
+        far = max((tree.find_nearest(verts[i])[3] or 0.0) for i in vs)
+        if far > dist:
+            gone |= vs
+    bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.index in gone], context='VERTS')
+    bm.to_mesh(o.data)
+    bm.free()
+    o.data.update()
+    print('MH_DRESS_DROP %d loose vertices off the shell taken out' % len(gone), flush=True)
+
+
+def _ref_row(line):
+    w = line.split()
+    if len(w) == 1:
+        return [int(w[0])] * 3, [1.0, 0.0, 0.0], [0.0, 0.0, 0.0]
+    return [int(x) for x in w[:3]], [float(x) for x in w[3:6]], [float(x) for x in w[6:9]]
+
+
 def decimate_part(g, out_dir):
     import os
     src = g['mhclo']
@@ -823,11 +884,30 @@ def decimate_part(g, out_dir):
     clear()
     bpy.ops.wm.obj_import(filepath=obj_path, forward_axis='NEGATIVE_Z', up_axis='Y')
     o = [x for x in bpy.data.objects if x.type == 'MESH'][0]
+    # the source rows are picked by position from the whole source mesh (a dropped piece's rows are never picked)
     orig = [v.co.copy() for v in o.data.vertices]
+    if g.get('drop'):
+        drop_loose(o, float(g['drop']) * 10.0)
     tris = sum(len(p.vertices) - 2 for p in o.data.polygons)
+    # garments only: a hair card or the teeth are all open edges
+    garment = g.get('slot') in LAYER
+    bm = bmesh.new()
+    bm.from_mesh(o.data)
+    hem = set(v.index for e in bm.edges if e.is_boundary for v in e.verts) if garment else set()
+    ring = set(hem)
+    for v in bm.verts:
+        if v.index in hem:
+            ring.update(e.other_vert(v).index for e in v.link_edges)
+    bm.free()
     mod = o.modifiers.new('decimate', 'DECIMATE')
-    mod.ratio = min(1.0, g['tris'] / float(tris))
+    mod.ratio = min(1.0, g['tris'] / float(tris)) if g.get('tris') else 1.0
     mod.use_collapse_triangulate = True
+    if ring:
+        grp = o.vertex_groups.new(name='kalesh_hem')
+        grp.add(list(ring), 1.0, 'REPLACE')
+        mod.vertex_group = grp.name
+        mod.vertex_group_factor = 1000.0
+        mod.invert_vertex_group = True
     select_only([o], o)
     bpy.ops.object.modifier_apply(modifier='decimate')
     # P2-706: a decimated hair card leaves faces of no area and loose vertices that an importer drops, so the .mhclo
@@ -864,8 +944,18 @@ def decimate_part(g, out_dir):
             f.write('f ' + ' '.join('%d/%d' % (me.loops[li].vertex_index + 1, li + 1) for li in p.loop_indices) + '\n')
     head = [('obj_file %s.obj' % base) if l.startswith('obj_file') else l for l in lines[:at]]
     head = [l for l in head if not l.startswith('material')]
+    rows = []
+    for v, i in zip(me.vertices, pick):
+        if not garment:
+            rows.append(refs[i])
+            continue
+        vs, ws, d = _ref_row(refs[i])
+        m = v.co - orig[i]
+        # Blender (x, -z, y) of the .obj's (x, y, z): the move in the .obj's axes
+        d = [d[0] + m.x, d[1] + m.z, d[2] - m.y]
+        rows.append('%d %d %d %.6f %.6f %.6f %.6f %.6f %.6f' % (vs[0], vs[1], vs[2], ws[0], ws[1], ws[2], d[0], d[1], d[2]))
     with open(os.path.join(out_dir, base + '.mhclo'), 'w') as f:
-        f.write('\n'.join(head + [lines[at]] + [refs[i] for i in pick] + lines[end:]))
+        f.write('\n'.join(head + [lines[at]] + rows + lines[end:]))
     out = dict(g)
     out['mhclo'] = os.path.join(out_dir, base + '.mhclo')
     out['tris'] = 0
@@ -904,7 +994,7 @@ def main():
     def lo_garments(gs):
         out = []
         for g in gs:
-            if g.get('tris'):
+            if g.get('tris') or g.get('drop'):
                 if g['id'] not in glo:
                     glo[g['id']] = decimate_part(g, job['faceDir'])
                 out.append(glo[g['id']])

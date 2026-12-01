@@ -46,3 +46,15 @@ describe('mh_cloth', () => {
     expect(er.data[(12 * N + 12) * 4]).toBe(128);
   });
 });
+
+describe('uvFrame (P2-707 round 3)', () => {
+  it('finds the metres a UV unit spans and the UV direction of the garment up', async () => {
+    const { uvFrame } = await import('./mh_cloth.mjs');
+    // a 2 dm x 2 dm square standing up (y), mapped to the UV square [0, 0.5]: v grows with y, so up is -v in Godot UV
+    const obj = 'v 0 0 0\nv 2 0 0\nv 2 2 0\nv 0 2 0\nvt 0 0\nvt 0.5 0\nvt 0.5 0.5\nvt 0 0.5\nf 1/1 2/2 3/3\nf 1/1 3/3 4/4\n';
+    const f = uvFrame(obj);
+    expect(f.m).toBeCloseTo(0.4, 5);
+    expect(f.up[0]).toBeCloseTo(0, 5);
+    expect(f.up[1]).toBeCloseTo(-1, 5);
+  });
+});

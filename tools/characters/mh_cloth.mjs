@@ -22,6 +22,8 @@ const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const CACHE = path.join(ROOT, 'tools/characters/cache/clothes');
 const OUT = 'game/characters/crowd/skin/cloth_array.png';
+// round 3: each layer's UV frame (uvFrame) for the shader's cloth_uv
+const FRAMES = 'game/characters/crowd/skin/cloth_array.json';
 export const TILE = 512;
 // how much of the pack's luma contrast is kept (0 none, 1 all): a printed pattern or a coloured panel is luma too.
 // Round 2 (owner: the trousers read as fuzzy carpet at 0.55): a row's cloth.detail sets its own, this is the default
@@ -93,6 +95,53 @@ export function uvMask(objText, n, grow = 2) {
     }
   }
   return mask;
+}
+
+/** (Round 3) A garment's UV frame from its .obj: {m} the metres one UV unit spans on the cloth (the .obj is in
+ * decimetres; sqrt of the 3D area over the UV area) and {up} the unit UV direction (u, 1 - v: Godot's UV) in which the
+ * garment's height rises most (the UV gradient of the .obj's y, summed over the faces by area), so a pattern laid in
+ * UV runs down the garment and bends with its cut (crowd_body.gdshaderinc cloth_pattern). */
+export function uvFrame(objText) {
+  const v = [];
+  const vt = [];
+  let area3 = 0;
+  let areaUv = 0;
+  let gx = 0;
+  let gy = 0;
+  for (const line of objText.split('\n')) {
+    if (line.startsWith('v ')) v.push(line.trim().split(/\s+/).slice(1, 4).map(Number));
+    else if (line.startsWith('vt ')) { const [, u, w] = line.trim().split(/\s+/).map(Number); vt.push([u, 1 - w]); }
+    else if (line.startsWith('f ')) {
+      const ids = line.trim().split(/\s+/).slice(1).map((t) => t.split('/').map((x) => Number(x) - 1));
+      for (let k = 1; k + 1 < ids.length; k++) {
+        const [a, b, c] = [ids[0], ids[k], ids[k + 1]];
+        const P = [v[a[0]], v[b[0]], v[c[0]]];
+        const T = [vt[a[1]], vt[b[1]], vt[c[1]]];
+        if (P.some((x) => !x) || T.some((x) => !x)) continue;
+        const e1 = P[1].map((x, i) => x - P[0][i]);
+        const e2 = P[2].map((x, i) => x - P[0][i]);
+        const cr = [e1[1] * e2[2] - e1[2] * e2[1], e1[2] * e2[0] - e1[0] * e2[2], e1[0] * e2[1] - e1[1] * e2[0]];
+        const a3 = Math.hypot(...cr) / 2;
+        const t1 = [T[1][0] - T[0][0], T[1][1] - T[0][1]];
+        const t2 = [T[2][0] - T[0][0], T[2][1] - T[0][1]];
+        const det = t1[0] * t2[1] - t1[1] * t2[0];
+        const au = Math.abs(det) / 2;
+        if (au < 1e-12 || a3 < 1e-12) continue;
+        area3 += a3;
+        areaUv += au;
+        // grad y in UV: [t1; t2] g = [dy1; dy2]
+        const dy1 = e1[1];
+        const dy2 = e2[1];
+        const g = [(dy1 * t2[1] - dy2 * t1[1]) / det, (t1[0] * dy2 - t2[0] * dy1) / det];
+        const gl = Math.hypot(g[0], g[1]) || 1;
+        gx += (g[0] / gl) * au;
+        gy += (g[1] / gl) * au;
+      }
+    }
+  }
+  const m = areaUv > 0 ? Math.sqrt(area3 / areaUv) * 0.1 : 1;
+  const l = Math.hypot(gx, gy) || 1;
+  return { m, up: [gx / l, gy / l] };
 }
 
 function blur(src, n, rad) {
@@ -187,6 +236,7 @@ async function main() {
   const w = JSON.parse(fs.readFileSync(path.join(ROOT, 'game/data/people/wardrobe.json'), 'utf8'));
   const items = w.items || [];
   const all = Buffer.alloc(TILE * TILE * 4 * items.length);
+  const frames = [];
   for (let s = 0; s < items.length; s++) {
     const r = items[s];
     const dir = dirOf(r);
@@ -197,6 +247,8 @@ async function main() {
     const obj = fs.readdirSync(dir).find((f) => f.endsWith('.obj'));
     const mask = obj ? uvMask(fs.readFileSync(path.join(dir, obj), 'utf8'), TILE) : null;
     const l = layer(dif, nrm, TILE, r.cloth || {}, mask);
+    const fr = obj ? uvFrame(fs.readFileSync(path.join(dir, obj), 'utf8')) : { m: 1, up: [0, -1] };
+    frames.push({ id: r.id, m: Number(fr.m.toFixed(4)), up: fr.up.map((x) => Number(x.toFixed(4))) });
     l.data.copy(all, s * TILE * TILE * 4);
     console.log(`cloth ${s + 1} ${r.id}: ${path.basename(maps.diffuse)}${maps.normal ? ` + ${path.basename(maps.normal)}` : ' (normal from the luma)'}, median luma ${l.median.toFixed(3)}`);
   }
@@ -205,7 +257,9 @@ async function main() {
   if (!fs.existsSync(imp) || !fs.readFileSync(imp, 'utf8').includes(`slices/vertical=${items.length}\n`)) {
     fs.writeFileSync(imp, `[remap]\n\nimporter="2d_array_texture"\ntype="CompressedTexture2DArray"\n\n[params]\n\ncompress/mode=2\ncompress/high_quality=false\ncompress/lossy_quality=0.7\ncompress/hdr_compression=1\ncompress/channel_pack=0\nmipmaps/generate=true\nmipmaps/limit=-1\nslices/horizontal=1\nslices/vertical=${items.length}\n`);
   }
-  console.log(`mh_cloth: ${items.length} garments in ${OUT} (${TILE} x ${TILE * items.length})`);
+  fs.writeFileSync(path.join(ROOT, FRAMES), `${JSON.stringify({ note: 'tools/characters/mh_cloth.mjs uvFrame: m the metres a UV unit spans, up the UV direction of the garment up (u, 1 - v); a layer each, wardrobe.json order', layers: frames }, null, 2)}\n`);
+  for (const f of frames) console.log(`cloth frame ${f.id}: ${f.m} m a UV unit, up (${f.up.join(', ')})`);
+  console.log(`mh_cloth: ${items.length} garments in ${OUT} (${TILE} x ${TILE * items.length}) and their UV frames in ${FRAMES}`);
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main();

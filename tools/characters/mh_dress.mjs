@@ -213,6 +213,8 @@ export function garmentJob(wardrobe, o, mhcloOf) {
     if (r.subdiv) g.subdiv = r.subdiv;
     // round 2: a dense pack garment (the logo tee's modelled folds, 10,281 triangles) is decimated to `tris` once
     if (r.tris) g.tris = r.tris;
+    // round 3: a garment's loose pieces hanging more than `drop` m off its shell (the shorts' wallet chain) are taken out
+    if (r.drop) g.drop = r.drop;
     if (tucked && r.slot === 'top') g.layer = 0;
     if (tucked && r.slot === 'bottom') g.layer = 1;
     return g;
