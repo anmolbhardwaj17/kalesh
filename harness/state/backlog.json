@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T04:59:12.352Z",
+  "updated": "2026-12-01T05:53:51.451Z",
   "phases": [
     {
       "id": "P0",
@@ -27908,6 +27908,30 @@
       "notes": [],
       "created": "2026-12-01T04:43:16.609Z",
       "type": "system"
+    },
+    {
+      "id": "P2-737",
+      "phase": "P2",
+      "title": "P2-703 round 2: skin through cloth on three outfit rows",
+      "desc": "Follow-up of P2-703. test_mh_dress (walk_b, sit_a, squat at 10 frames each) still has skin more than 3 mm outside the cloth on 3 of 23 outfit rows, held by a KNOWN table: mh_kid_boy_o1m 24 vertices (worst 7.0 mm, hip under the tee hem, walk), mh_female_heavy_o1f 8 (8.6 mm, crotch, walk), mh_mix_old_thin_m_o1m 1 (3.9 mm, heel in shoe). Fix them (per-row fit settings, delete groups or a local offset) without breaking the 20 clean rows, then drop the KNOWN table. Also the small notch in the tee's back hem seen in dress_close.",
+      "accept": [
+        "test_mh_dress: 0 skin vertices more than 3 mm outside the cloth on all 23 outfit rows, worst gap per row printed; KNOWN table removed",
+        "dress_close shots of the three rows front and back read at 1600 px",
+        "typecheck, npm test and verify --quick green, 0 console errors",
+        "A scenario or test that fails before the fix and passes after it is named, and both outputs are in the report",
+        "If the bug was seen by eye, the original view is re-shot at the same camera and passes (kept as a permanent test view)"
+      ],
+      "deps": [
+        "P2-703"
+      ],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "bug",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-01T05:53:51.450Z",
+      "type": "bug"
     }
   ]
 }
