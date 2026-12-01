@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:16:03.059Z",
+  "updated": "2026-12-01T20:16:03.292Z",
   "phases": [
     {
       "id": "P0",
@@ -23386,7 +23386,7 @@
     },
     {
       "id": "P2-573",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Undrawn wheel contacts on city_far_drive: probe blind spot or real holes in the rim and frame",
       "desc": "From P2-553: city_far_drive (real inputs, India Gate out into the frame) drives 2,507 of 2,508 m with 0 wrong-way, 0 falls and 0.22 percent off road, but fails on 207 to 217 wheel contacts where nothing is drawn (0.5 percent of samples); the first is on the rim about 200 m from the pilot, at (426.6, 213, 251.1), and moved to (249.5, 213.5, 131.7) when the drive started 300 m later. game/debug/drawn_surface.gd reads only tile files, so it may miss surfaces built from infra kits at runtime in the rim and frame. Prove which: shoot the first contacts from 3 m, and either teach the probe the infra kit surfaces or fill the holes. Also from P2-553: at 120 m a dark band shows past the live ring on the horizon in the frame.",
       "accept": [
