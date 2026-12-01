@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:13.534Z",
+  "updated": "2026-12-01T20:15:13.765Z",
   "phases": [
     {
       "id": "P0",
@@ -28264,10 +28264,10 @@
       "started": "2026-12-01T18:16:22.236Z",
       "partial": {
         "at": "2026-12-01T19:03:51.648Z",
-        "reason": "Switch-off lookproof compare not shown (approved set is the old Phase 0 look, needs a main baseline); city_ground_cost not judged (load 68 to 241)",
-        "followup": "P2-758",
-        "lane": "map",
-        "forced": true
+        "reason": "Kept for the golden street finish (RP-159); closes when P2-770 lands, leftovers go to the punch list P2-308. Was: Switch-off lookproof compare not shown (approved set is the old Phase 0 look, needs a main baseline); city_ground_cost not judged (load 68 to 241)",
+        "followup": "P2-770",
+        "lane": "main",
+        "legacy": true
       },
       "summary": "Worn asphalt, interlocking footway pavers and Chowk sandstone read their scanned sets behind --surfaces=sets within 45 m (road_sets_b, lib_surface set_ground, ground_cover_sets); +9 MB video, 24 MB of sets in all. Lean check: test_surface_sets 10 of 10; ground_sets and ground_sets_off ok, 0 console errors; mv_close_kerb A/B read.",
       "done": "2026-12-01T19:03:51.648Z",
