@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:16:07.874Z",
+  "updated": "2026-12-01T20:16:08.102Z",
   "phases": [
     {
       "id": "P0",
@@ -25407,7 +25407,7 @@
     },
     {
       "id": "P2-647",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Sunehri Masjid ground-floor arches read as flat black holes at 3 m",
       "desc": "Checkpoint 2026-11-28 (p2624_masjid_3m_day): the three tall ground-floor arches of the Sunehri Masjid front (P2-624) are flat black voids with no reveal depth, door or interior; a small blue sign bracket hangs off the wall. Give the arches reveal depth, doors or grilles and an inner wall as the real mosque front shows (dated online photos), and check the bracket. Respect rule: photographed and built from public ground only. Pillar: The city opens up.",
       "accept": [
