@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:54.408Z",
+  "updated": "2026-12-01T20:15:54.652Z",
   "phases": [
     {
       "id": "P0",
@@ -21573,7 +21573,7 @@
     },
     {
       "id": "P2-505",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Second reel: the Bichhoo in Chandni Chowk traffic",
       "desc": "Reel lane task (lane reel, .worktrees/reel). Replan RP-109, new. Pillar: 3 The city opens up; 2 Filmi, never cheap. A feature reel: the subject is the Bichhoo (the car lane's first platform car), not the place, so the format and the subject differ from the first reel. Bright daytime mood; a Delhi rap or Punjabi stand-in until the owner's track. Shots ride the car with the follow mode: low tracking beside it through the corridor traffic, a bumper shot, a push in then straight to a wide pulling out (the owner's example). Only the car and the street: no characters, no poster art (brief allow list). On the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km), platform cars with --platform-cars=on. The full chain with saved outputs, the gates, then the owner.",
       "accept": [
