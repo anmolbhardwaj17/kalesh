@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:15.583Z",
+  "updated": "2026-12-01T20:15:15.818Z",
   "phases": [
     {
       "id": "P0",
@@ -18954,9 +18954,10 @@
       ],
       "partial": {
         "at": "2026-11-25T20:40:32.271Z",
-        "reason": "Criterion 3 (Chhatta and Naubat items) not attempted; 11:00 hue 5.8 and 9.3 degrees off the morning photo (warm haze); critic Naubat 6.5, Diwan-i-Aam 6.94",
+        "reason": "Parked by the golden street finish freeze (RP-159, DEFERRED.md); legacy so it holds no golden work. Was: Criterion 3 (Chhatta and Naubat items) not attempted; 11:00 hue 5.8 and 9.3 degrees off the morning photo (warm haze); critic Naubat 6.5, Diwan-i-Aam 6.94",
         "followup": "P2-428",
-        "lane": "main"
+        "lane": "main",
+        "legacy": true
       },
       "summary": "One shared red sandstone for every Red Fort part (wall 5.2 and inside 5.5 hue on the built meshes, test), ground bounce on upright stone faces, night held. Owner's three views before and after beside dated photos: the bright orange pavilion now matches the wall. Verifier PASS on the partial round at d9c8017f: 13:00 and 16:00 gate within value and hue, landmark_heroes and landmark_street_haze ok, red_fort Godot tests 10/10, 0 console errors.",
       "done": "2026-11-25T20:40:32.271Z",
