@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:26.773Z",
+  "updated": "2026-12-01T20:15:26.999Z",
   "phases": [
     {
       "id": "P0",
@@ -5225,7 +5225,7 @@
     },
     {
       "id": "P2-053",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Surface shader: soft natural wear, detail normals and material sheen",
       "desc": "FIDELITY_BAR.md rows 3, 4 and 9, gap 4. OWNER_EYE.md: 'Wear is soft and natural, never blocky patches'. Today the wear mask shows blocky white blobs and pixel-check patches on kit facades. In game/render/shaders/surface_b.gdshader: (1) rebuild the wear mask from smooth noise and geometry: rain streaks under every ledge, sill and chhajja (from the trim rows and UV2 facade coordinates), soot above shutters and vents, a damp dirt band at wall bases, edge wear at corners, faded and peeling paint by area wear; no hard edges at texel scale. (2) A tiling detail normal per layer (plaster, brick, concrete, asphalt, paver, shutter) faded out by about 20 m, generated offline like the existing layers (make_textures.gd), so walls have relief at street level; this amends STYLE_BIBLE.md 'Normal maps are not used in stylised_b': update that line and add a decisions.md entry with the measured cost. (3) Roughness from the mask and per layer, fresnel sheen on glass, metal shutters and car paint, wet and oil patches with low roughness that pick up the sky and the hero reflection probes; no SSR. Wear by area stays data (wear 0.9 bazaar, 0.03 Lutyens).",
       "accept": [
