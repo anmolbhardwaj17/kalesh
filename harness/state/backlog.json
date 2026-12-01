@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:26.068Z",
+  "updated": "2026-12-01T20:15:26.311Z",
   "phases": [
     {
       "id": "P0",
@@ -4684,7 +4684,7 @@
     },
     {
       "id": "P2-040",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Pilot look audit: final look critic before the P2 gate (Watch Dogs 2 bar)",
       "desc": "Standing check (Anmol 2026-11-13: 'there would be something I am missing out ... you have to find those out'). At the end of P2, before the gate: drive and walk the whole pilot at the play camera in both lights and list everything that looks basic, unfinished, out of scale or inconsistent with the signed look (structures, ground, edges, signage, trees, water, transitions between areas), each with a shot and its place. The orchestrator turns each finding into a task. Repeat at every later phase gate that adds map or look work.  Recurring from 2026-11-14 (decisions.md 'The orchestrator judges the look for Anmol'): this audit is now the LAST of a series of look critics (verifier on Sonnet, harness/design/FIDELITY_BAR.md 'The look critic'). Critics run after every 3 to 4 finished look tasks: P2-051 after P2-010, P2-059, P2-060 and P2-061 later. Standing rule for the orchestrator: when 3 or 4 more look tasks finish after the last critic and none is queued, add the next 'Look critic N' task (task.mjs add, agent verifier, model sonnet, priority 1, deps on those tasks) with the same acceptance. Each critic and this audit answer per shot the Watch Dogs 2 bar question, read dated current photos of the same place and OWNER_EYE.md, and name the weakest FIDELITY_BAR.md row. Here: the whole pilot in all four lights, and every open blocker of the earlier critics re-checked.  Audit plan 2026-11-15 (S8): the earlier Sonnet critics P2-051, P2-059, P2-060 and P2-061 are skipped. This audit is now run by the look-judge (P2-136, exam passed in P2-139) on walk shots of every zone (P2-135) in day, dusk and night, against the target board, never on builder-picked shots; the per-shot answer is a comparison with the target frames and the last accepted state.",
       "accept": [
