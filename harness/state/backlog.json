@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:41.650Z",
+  "updated": "2026-12-01T20:15:41.873Z",
   "phases": [
     {
       "id": "P0",
@@ -17149,7 +17149,7 @@
     },
     {
       "id": "P2-361",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Loft skin: zebra stripes still loop at the A pillar and bend in the side glass band (from P2-331)",
       "desc": "P2-331 round 2 (the last round) fixed the slope steps, hard clamps and table bends: bay_zebra_side reads smooth, the windscreen and bonnet clean. Left: nested stripe loops along the A pillar and slight angular bends in the side glass band, which persist on a 358k-triangle build, so they come from the shape (the roof edge turning onto a sloped screen), not the mesh. Give the windscreen its own plan curve (the pillar base behind the screen centre) or a pillar radius table, then re-shoot the zebra views. Fold into P2-340 (the Bichhoo shell) if that is where the pillar is built anyway.",
       "accept": [
