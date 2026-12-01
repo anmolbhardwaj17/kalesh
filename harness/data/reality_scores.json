@@ -1044,42 +1044,42 @@
     {
       "id": "wall_chain",
       "task": null,
-      "date": "2026-11-18",
+      "date": "2026-12-01",
       "scorer": "judge",
       "verified": true,
-      "by": "look judge RL-01 2026-11-18",
+      "by": "look judge PD-01 2026-12-01",
       "source": {
-        "report": "harness/data/judge/RL-01/2026-11-18.json",
-        "zone": "RL-01",
-        "at": "2026-11-18T07:12:14.332Z",
-        "view": "v13",
-        "packet": "harness/reports/judge/RL-01/2026-11-18_1"
+        "report": "harness/data/judge/PD-01/2026-12-01.json",
+        "zone": "PD-01",
+        "at": "2026-12-01T21:25:54.742Z",
+        "view": "v37",
+        "packet": "harness/reports/judge/PD-01/2026-12-01_2"
       },
-      "sheet": "harness/reports/judge/RL-01/2026-11-18_1/views/v13.jpg",
+      "sheet": "harness/reports/judge/PD-01/2026-12-01_2/views/v37.jpg",
       "refs": [
         "harness/design/reference/reality/wall_chain/03.jpg",
         "harness/design/reference/reality/wall_chain/04.jpg",
         "harness/design/reference/reality/wall_chain/kit_board_06.jpg"
       ],
       "scores": {
-        "shape": 4,
+        "shape": 6,
         "size": 6,
-        "material": 4,
-        "wear": 4,
-        "detail": 4,
-        "mounting": 5,
+        "material": 5.5,
+        "wear": 4.5,
+        "detail": 5.5,
+        "mounting": 6,
         "light": 6,
-        "game": 4
+        "game": 5.5
       },
       "extra": {
-        "consistency": 5
+        "consistency": 6
       },
-      "average": 4.63,
+      "average": 5.63,
       "meets": false,
       "pass": false,
-      "notes": "Bollards are lumpy blobs with a stretched texture at 1.5 m; white plaster where wall_chain Kartavya Path 2 (2023-08-13) shows dressed red sandstone posts; chain kinks through a post top (v16).",
+      "notes": "Green mesh round the median matches photo 06; clean and flat.",
       "status": "redo",
-      "round": 2,
+      "round": 3,
       "history": [
         {
           "date": "2026-11-15",
@@ -1096,6 +1096,23 @@
             "mounting": 7,
             "light": 6,
             "game": 6
+          }
+        },
+        {
+          "date": "2026-11-18",
+          "scorer": "judge",
+          "by": "look judge RL-01 2026-11-18",
+          "average": 4.63,
+          "pass": false,
+          "scores": {
+            "shape": 4,
+            "size": 6,
+            "material": 4,
+            "wear": 4,
+            "detail": 4,
+            "mounting": 5,
+            "light": 6,
+            "game": 4
           }
         }
       ]
@@ -1261,42 +1278,42 @@
     {
       "id": "veg_bush_hedge",
       "task": null,
-      "date": "2026-11-25",
+      "date": "2026-12-01",
       "scorer": "judge",
       "verified": true,
-      "by": "look judge PD-01 2026-11-25",
+      "by": "look judge PD-01 2026-12-01",
       "source": {
-        "report": "harness/data/judge/PD-01/2026-11-25.json",
+        "report": "harness/data/judge/PD-01/2026-12-01.json",
         "zone": "PD-01",
-        "at": "2026-11-25T20:57:39.325Z",
-        "view": "v31",
-        "packet": "harness/reports/judge/PD-01/2026-11-25_1"
+        "at": "2026-12-01T21:25:54.742Z",
+        "view": "v20",
+        "packet": "harness/reports/judge/PD-01/2026-12-01_2"
       },
-      "sheet": "harness/reports/judge/PD-01/2026-11-25_1/views/v31.jpg",
+      "sheet": "harness/reports/judge/PD-01/2026-12-01_2/views/v20.jpg",
       "refs": [
         "harness/design/reference/reality/veg_bush_hedge/00.jpg",
         "harness/design/reference/reality/veg_bush_hedge/07.jpg",
         "harness/design/reference/reality/veg_bush_hedge/01.jpg"
       ],
       "scores": {
-        "shape": 6,
-        "size": 7,
-        "material": 5.5,
-        "wear": 6,
-        "detail": 5.5,
-        "mounting": 7,
-        "light": 6,
-        "game": 5.5
+        "shape": 5,
+        "size": 6,
+        "material": 5,
+        "wear": 5,
+        "detail": 5,
+        "mounting": 6,
+        "light": 5,
+        "game": 5
       },
       "extra": {
-        "consistency": 6
+        "consistency": 5.5
       },
-      "average": 6.06,
+      "average": 5.25,
       "meets": false,
       "pass": false,
-      "notes": "Rounded bush blobs in the median soil (v31), one green, no dust.",
+      "notes": "Round leaf-card clumps on the median, same blob repeated.",
       "status": "redo",
-      "round": 3,
+      "round": 4,
       "history": [
         {
           "date": "2026-11-15",
@@ -1330,6 +1347,23 @@
             "mounting": 5,
             "light": 5,
             "game": 4
+          }
+        },
+        {
+          "date": "2026-11-25",
+          "scorer": "judge",
+          "by": "look judge PD-01 2026-11-25",
+          "average": 6.06,
+          "pass": false,
+          "scores": {
+            "shape": 6,
+            "size": 7,
+            "material": 5.5,
+            "wear": 6,
+            "detail": 5.5,
+            "mounting": 7,
+            "light": 6,
+            "game": 5.5
           }
         }
       ]
@@ -1455,68 +1489,44 @@
     },
     {
       "id": "kit_shop",
-      "task": "P2-435",
-      "date": "2026-11-27",
-      "scorer": "critic",
+      "task": null,
+      "date": "2026-12-01",
+      "scorer": "judge",
       "verified": true,
-      "by": "verifier P2-435 ee7ccae",
-      "commit": "ee7ccae",
+      "by": "look judge PD-01 2026-12-01",
       "source": {
-        "report": "harness/data/critic/P2-435/2026-11-27.json",
-        "role": "verifier",
-        "task": "P2-435",
-        "commit": "ee7ccae"
+        "report": "harness/data/judge/PD-01/2026-12-01.json",
+        "zone": "PD-01",
+        "at": "2026-12-01T21:25:54.742Z",
+        "view": "v07",
+        "packet": "harness/reports/judge/PD-01/2026-12-01_2"
       },
-      "sheet": "harness/reports/judge/PD-01/2026-11-25_1/boundaries/b01_out_day.jpg",
+      "sheet": "harness/reports/judge/PD-01/2026-12-01_2/views/v07.jpg",
       "refs": [
         "harness/design/reference/reality/kit_shop/01.jpg",
         "harness/design/reference/reality/kit_shop/05.jpg",
         "harness/design/reference/reality/kit_shop/00.jpg"
       ],
       "scores": {
-        "shape": 7,
-        "size": 7,
-        "material": 6.5,
-        "wear": 6,
-        "detail": 7,
-        "mounting": 7,
-        "light": 7,
-        "game": 7
+        "shape": 6,
+        "size": 6,
+        "material": 5.5,
+        "wear": 4.5,
+        "detail": 5.5,
+        "mounting": 6.5,
+        "light": 5.5,
+        "game": 5.5
       },
-      "why": {
-        "shape": "shop bays with a first-floor sign band, side-hung vertical signs, roll shutters and AC boxes read as a Delhi market block (p2435_v04_night) but the bays are shallow flat fronts",
-        "size": "signboards and shutter height read at human scale (p2435_v04_night",
-        "material": "plaster walls plain at night with no stains and the shutters are a flat dark panel (p2435_v04_night",
-        "wear": "clean fronts, no soot, tape or torn flex; the ground floor shutters show no wear (p2435_v04_night",
-        "detail": "curtains in lit windows, coloured signboards, vertical tube signs, hanging cables across the fronts (p2435_v04_night, pd01_market_fp_n_night",
-        "mounting": "signs sit on the wall band and the vertical tubes on the pillar edge, no floating (p2435_v04_night",
-        "light": "warm lit windows and the sign emissives have a real source at night, but the road in front is near black so the street is unreadable (p2435_v04_night",
-        "game": "the market reads as open for night trade; no dated shop photo was laid beside these two shots, so the score is on the shots alone"
+      "extra": {
+        "consistency": 5.5
       },
-      "average": 6.81,
+      "average": 5.63,
       "meets": false,
       "pass": false,
-      "notes": "Average 6.8. Next: night street light on the road, shutter and wall wear",
+      "notes": "Open bays with goods racks, awnings; goods rows thin against GTA shot 01.",
       "status": "redo",
-      "round": 8,
+      "round": 9,
       "history": [
-        {
-          "date": "2026-11-25",
-          "scorer": "builder",
-          "by": "builder",
-          "average": 7.06,
-          "pass": false,
-          "scores": {
-            "shape": 7.5,
-            "size": 7,
-            "material": 7,
-            "wear": 6.5,
-            "detail": 7,
-            "mounting": 7,
-            "light": 7,
-            "game": 7.5
-          }
-        },
         {
           "date": "2026-11-25",
           "scorer": "critic",
@@ -1601,48 +1611,65 @@
             "light": 6.5,
             "game": 7
           }
+        },
+        {
+          "date": "2026-11-27",
+          "scorer": "critic",
+          "by": "verifier P2-435 ee7ccae",
+          "average": 6.81,
+          "pass": false,
+          "scores": {
+            "shape": 7,
+            "size": 7,
+            "material": 6.5,
+            "wear": 6,
+            "detail": 7,
+            "mounting": 7,
+            "light": 7,
+            "game": 7
+          }
         }
       ]
     },
     {
       "id": "kit_door",
       "task": null,
-      "date": "2026-11-25",
+      "date": "2026-12-01",
       "scorer": "judge",
       "verified": true,
-      "by": "look judge PD-01 2026-11-25",
+      "by": "look judge PD-01 2026-12-01",
       "source": {
-        "report": "harness/data/judge/PD-01/2026-11-25.json",
+        "report": "harness/data/judge/PD-01/2026-12-01.json",
         "zone": "PD-01",
-        "at": "2026-11-25T20:57:39.325Z",
-        "view": "v10",
-        "packet": "harness/reports/judge/PD-01/2026-11-25_1"
+        "at": "2026-12-01T21:25:54.742Z",
+        "view": "v01",
+        "packet": "harness/reports/judge/PD-01/2026-12-01_2"
       },
-      "sheet": "harness/reports/judge/PD-01/2026-11-25_1/views/v10.jpg",
+      "sheet": "harness/reports/judge/PD-01/2026-12-01_2/views/v01.jpg",
       "refs": [
         "harness/design/reference/reality/kit_door/01.jpg",
         "harness/design/reference/reality/kit_door/00.jpg",
         "harness/design/reference/reality/kit_door/03.jpg"
       ],
       "scores": {
-        "shape": 7,
-        "size": 7.5,
-        "material": 6.5,
-        "wear": 6,
-        "detail": 6,
-        "mounting": 4,
-        "light": 6,
-        "game": 6
+        "shape": 5,
+        "size": 6.5,
+        "material": 4,
+        "wear": 3.5,
+        "detail": 3.5,
+        "mounting": 6,
+        "light": 5,
+        "game": 4.5
       },
       "extra": {
-        "consistency": 6
+        "consistency": 5
       },
-      "average": 6.13,
+      "average": 4.75,
       "meets": false,
       "pass": false,
-      "notes": "The wooden door is well worn but an outside stair crosses in front of it (v10); glass doors elsewhere are flat panels (v13).",
+      "notes": "Flat single-colour blue and red door panels, no frame wear or hardware.",
       "status": "redo",
-      "round": 2,
+      "round": 3,
       "history": [
         {
           "date": "2026-11-15",
@@ -1659,6 +1686,23 @@
             "mounting": 7,
             "light": 7,
             "game": 7
+          }
+        },
+        {
+          "date": "2026-11-25",
+          "scorer": "judge",
+          "by": "look judge PD-01 2026-11-25",
+          "average": 6.13,
+          "pass": false,
+          "scores": {
+            "shape": 7,
+            "size": 7.5,
+            "material": 6.5,
+            "wear": 6,
+            "detail": 6,
+            "mounting": 4,
+            "light": 6,
+            "game": 6
           }
         }
       ]
@@ -1861,41 +1905,41 @@
     {
       "id": "kit_vboard",
       "task": null,
-      "date": "2026-11-25",
+      "date": "2026-12-01",
       "scorer": "judge",
       "verified": true,
-      "by": "look judge PD-01 2026-11-25",
+      "by": "look judge PD-01 2026-12-01",
       "source": {
-        "report": "harness/data/judge/PD-01/2026-11-25.json",
+        "report": "harness/data/judge/PD-01/2026-12-01.json",
         "zone": "PD-01",
-        "at": "2026-11-25T20:57:39.325Z",
-        "view": "v17",
-        "packet": "harness/reports/judge/PD-01/2026-11-25_1"
+        "at": "2026-12-01T21:25:54.742Z",
+        "view": "b01_out_day",
+        "packet": "harness/reports/judge/PD-01/2026-12-01_2"
       },
-      "sheet": "harness/reports/judge/PD-01/2026-11-25_1/views/v17.jpg",
+      "sheet": "harness/reports/judge/PD-01/2026-12-01_2/boundaries/b01_out_day.jpg",
       "refs": [
         "harness/design/reference/reality/kit_vboard/add_00.jpg",
         "harness/design/reference/reality/kit_vboard/add_01.jpg"
       ],
       "scores": {
-        "shape": 6,
-        "size": 6,
-        "material": 5,
-        "wear": 4.5,
-        "detail": 4.5,
-        "mounting": 6,
-        "light": 3,
-        "game": 4.5
+        "shape": 6.5,
+        "size": 6.5,
+        "material": 6,
+        "wear": 5,
+        "detail": 6,
+        "mounting": 6.5,
+        "light": 6.5,
+        "game": 6.5
       },
       "extra": {
-        "consistency": 4.5
+        "consistency": 6
       },
-      "average": 4.94,
+      "average": 6.19,
       "meets": false,
       "pass": false,
-      "notes": "Vertical boards lit as white cards with halos on the facade (v17); nothing like the Paharganj vertical boards in the 2024-10-28 reference, no LED border or stacked lines.",
+      "notes": "Vertical boards lit at night in b01_out_night; little wear.",
       "status": "redo",
-      "round": 2,
+      "round": 3,
       "history": [
         {
           "date": "2026-11-15",
@@ -1913,54 +1957,64 @@
             "light": 7,
             "game": 6
           }
+        },
+        {
+          "date": "2026-11-25",
+          "scorer": "judge",
+          "by": "look judge PD-01 2026-11-25",
+          "average": 4.94,
+          "pass": false,
+          "scores": {
+            "shape": 6,
+            "size": 6,
+            "material": 5,
+            "wear": 4.5,
+            "detail": 4.5,
+            "mounting": 6,
+            "light": 3,
+            "game": 4.5
+          }
         }
       ]
     },
     {
       "id": "kit_balcony",
-      "task": "P2-370",
-      "date": "2026-11-27",
-      "scorer": "critic",
+      "task": null,
+      "date": "2026-12-01",
+      "scorer": "judge",
       "verified": true,
-      "by": "verifier P2-370 2d3d609",
-      "commit": "2d3d609",
+      "by": "look judge PD-01 2026-12-01",
       "source": {
-        "report": "harness/data/critic/P2-370/2026-11-27.json",
-        "role": "verifier",
-        "task": "P2-370",
-        "commit": "2d3d609"
+        "report": "harness/data/judge/PD-01/2026-12-01.json",
+        "zone": "PD-01",
+        "at": "2026-12-01T21:25:54.742Z",
+        "view": "b02_in_day",
+        "packet": "harness/reports/judge/PD-01/2026-12-01_2"
       },
-      "sheet": "harness/reports/judge/PD-01/2026-11-25_1/boundaries/b02_in_day.jpg",
+      "sheet": "harness/reports/judge/PD-01/2026-12-01_2/boundaries/b02_in_day.jpg",
       "refs": [
         "harness/design/reference/reality/kit_balcony/03.jpg",
         "harness/design/reference/reality/kit_balcony/01.jpg"
       ],
       "scores": {
-        "shape": 7,
-        "size": 7,
-        "material": 6,
-        "wear": 5,
-        "detail": 6,
-        "mounting": 7,
-        "light": 7,
-        "game": 6.5
+        "shape": 6,
+        "size": 6.5,
+        "material": 5.5,
+        "wear": 4.5,
+        "detail": 5.5,
+        "mounting": 6.5,
+        "light": 6,
+        "game": 5.5
       },
-      "why": {
-        "shape": "slab balconies with blue and green railings and an outside stair read as Delhi walk-ups (pd02_west_fronts_day, left",
-        "size": "floor heights and rail height believable (pd02_west_fronts_day",
-        "material": "railings plain flat colour, slabs clean concrete (pd02_west_fronts_day",
-        "wear": "no rust, no washing, no cables on the slabs (pd02_west_fronts_day",
-        "detail": "rails and stairs present, no clutter on balconies (pd02_west_fronts_day",
-        "mounting": "attached to the face, none float (pd02_west_fronts_day",
-        "light": "shadows under slabs read (pd02_west_fronts_day",
-        "game": "gives the street a skyline"
+      "extra": {
+        "consistency": 5
       },
-      "average": 6.44,
+      "average": 5.75,
       "meets": false,
       "pass": false,
-      "notes": "Average 6.44. Next: clutter and washing, rust on rails",
+      "notes": "Rails and slabs read, identical rows across the facade, clean.",
       "status": "redo",
-      "round": 3,
+      "round": 4,
       "history": [
         {
           "date": "2026-11-15",
@@ -1995,47 +2049,64 @@
             "light": 6,
             "game": 5.5
           }
+        },
+        {
+          "date": "2026-11-27",
+          "scorer": "critic",
+          "by": "verifier P2-370 2d3d609",
+          "average": 6.44,
+          "pass": false,
+          "scores": {
+            "shape": 7,
+            "size": 7,
+            "material": 6,
+            "wear": 5,
+            "detail": 6,
+            "mounting": 7,
+            "light": 7,
+            "game": 6.5
+          }
         }
       ]
     },
     {
       "id": "kit_ac",
       "task": null,
-      "date": "2026-11-25",
+      "date": "2026-12-01",
       "scorer": "judge",
       "verified": true,
-      "by": "look judge PD-01 2026-11-25",
+      "by": "look judge PD-01 2026-12-01",
       "source": {
-        "report": "harness/data/judge/PD-01/2026-11-25.json",
+        "report": "harness/data/judge/PD-01/2026-12-01.json",
         "zone": "PD-01",
-        "at": "2026-11-25T20:57:39.325Z",
-        "view": "v01",
-        "packet": "harness/reports/judge/PD-01/2026-11-25_1"
+        "at": "2026-12-01T21:25:54.742Z",
+        "view": "b02_out_day",
+        "packet": "harness/reports/judge/PD-01/2026-12-01_2"
       },
-      "sheet": "harness/reports/judge/PD-01/2026-11-25_1/views/v01.jpg",
+      "sheet": "harness/reports/judge/PD-01/2026-12-01_2/boundaries/b02_out_day.jpg",
       "refs": [
         "harness/design/reference/reality/kit_ac/01.jpg",
         "harness/design/reference/reality/kit_ac/add_01.jpg"
       ],
       "scores": {
-        "shape": 6.5,
-        "size": 7,
-        "material": 5.5,
-        "wear": 4.5,
-        "detail": 5,
+        "shape": 6,
+        "size": 6.5,
+        "material": 6,
+        "wear": 5,
+        "detail": 5.5,
         "mounting": 5.5,
         "light": 6,
-        "game": 5.5
+        "game": 6
       },
       "extra": {
         "consistency": 6
       },
-      "average": 5.69,
+      "average": 5.81,
       "meets": false,
       "pass": false,
-      "notes": "Clean boxes with no drip line, pipe or rust streak below (v01, v13).",
+      "notes": "Unit on a bracket, no drip pipe or stain under it.",
       "status": "redo",
-      "round": 2,
+      "round": 3,
       "history": [
         {
           "date": "2026-11-15",
@@ -2052,6 +2123,23 @@
             "mounting": 6,
             "light": 5,
             "game": 5
+          }
+        },
+        {
+          "date": "2026-11-25",
+          "scorer": "judge",
+          "by": "look judge PD-01 2026-11-25",
+          "average": 5.69,
+          "pass": false,
+          "scores": {
+            "shape": 6.5,
+            "size": 7,
+            "material": 5.5,
+            "wear": 4.5,
+            "detail": 5,
+            "mounting": 5.5,
+            "light": 6,
+            "game": 5.5
           }
         }
       ]
@@ -4164,60 +4252,43 @@
     {
       "id": "kit_cables",
       "task": null,
-      "date": "2026-11-25",
+      "date": "2026-12-01",
       "scorer": "judge",
       "verified": true,
-      "by": "look judge PD-01 2026-11-25",
+      "by": "look judge PD-01 2026-12-01",
       "source": {
-        "report": "harness/data/judge/PD-01/2026-11-25.json",
+        "report": "harness/data/judge/PD-01/2026-12-01.json",
         "zone": "PD-01",
-        "at": "2026-11-25T20:57:39.325Z",
-        "view": "v31",
-        "packet": "harness/reports/judge/PD-01/2026-11-25_1"
+        "at": "2026-12-01T21:25:54.742Z",
+        "view": "v28",
+        "packet": "harness/reports/judge/PD-01/2026-12-01_2"
       },
-      "sheet": "harness/reports/judge/PD-01/2026-11-25_1/views/v31.jpg",
+      "sheet": "harness/reports/judge/PD-01/2026-12-01_2/views/v28.jpg",
       "refs": [
         "harness/design/reference/owner/netaji_subhash_marg/02_streetview_2025-10_161.jpg",
         "harness/design/reference/reality/electric_box/add_00.jpg",
         "harness/design/reference/reality/kit_cables/00.jpg"
       ],
       "scores": {
-        "shape": 6.5,
-        "size": 7,
+        "shape": 6,
+        "size": 6,
         "material": 6,
-        "wear": 6,
-        "detail": 6.5,
-        "mounting": 6.5,
+        "wear": 5,
+        "detail": 6,
+        "mounting": 5,
         "light": 6,
-        "game": 6.5
+        "game": 6
       },
       "extra": {
-        "consistency": 6.5
+        "consistency": 6
       },
-      "average": 6.38,
+      "average": 5.75,
       "meets": false,
       "pass": false,
-      "notes": "Wire bundles over the road sag pole to pole (v31); loops on facades read thin (v04).",
+      "notes": "Bundles sag from the pole; ends leave the frame, density below photo 02.",
       "status": "redo",
-      "round": 7,
+      "round": 8,
       "history": [
-        {
-          "date": "2026-11-19",
-          "scorer": "builder",
-          "by": "builder",
-          "average": 7.31,
-          "pass": false,
-          "scores": {
-            "shape": 7.5,
-            "size": 8,
-            "material": 7,
-            "wear": 6.5,
-            "detail": 7,
-            "mounting": 7.5,
-            "light": 7.5,
-            "game": 7.5
-          }
-        },
         {
           "date": "2026-11-20",
           "scorer": "critic",
@@ -4301,6 +4372,23 @@
             "mounting": 7.5,
             "light": 6.5,
             "game": 7.5
+          }
+        },
+        {
+          "date": "2026-11-25",
+          "scorer": "judge",
+          "by": "look judge PD-01 2026-11-25",
+          "average": 6.38,
+          "pass": false,
+          "scores": {
+            "shape": 6.5,
+            "size": 7,
+            "material": 6,
+            "wear": 6,
+            "detail": 6.5,
+            "mounting": 6.5,
+            "light": 6,
+            "game": 6.5
           }
         }
       ]
@@ -7128,224 +7216,332 @@
     {
       "id": "kit_blade",
       "task": null,
-      "date": "2026-11-25",
+      "date": "2026-12-01",
       "scorer": "judge",
       "verified": true,
-      "by": "look judge PD-01 2026-11-25",
+      "by": "look judge PD-01 2026-12-01",
       "source": {
-        "report": "harness/data/judge/PD-01/2026-11-25.json",
+        "report": "harness/data/judge/PD-01/2026-12-01.json",
         "zone": "PD-01",
-        "at": "2026-11-25T20:57:39.325Z",
-        "view": "v04",
-        "packet": "harness/reports/judge/PD-01/2026-11-25_1"
+        "at": "2026-12-01T21:25:54.742Z",
+        "view": "b01_out_day",
+        "packet": "harness/reports/judge/PD-01/2026-12-01_2"
       },
-      "sheet": "harness/reports/judge/PD-01/2026-11-25_1/views/v04.jpg",
-      "refs": [],
-      "scores": {
-        "shape": 6,
-        "size": 6,
-        "material": 5,
-        "wear": 4,
-        "detail": 4,
-        "mounting": 6,
-        "light": 3,
-        "game": 4.5
-      },
-      "extra": {
-        "consistency": 4
-      },
-      "average": 4.81,
-      "meets": false,
-      "pass": false,
-      "notes": "Vertical blades with one word of plain English text; a white oval glow pasted on the wall round them at night (v04, v17); AJMERI twice on one facade (v07).",
-      "status": "redo",
-      "round": 1,
-      "history": []
-    },
-    {
-      "id": "kit_upboards",
-      "task": null,
-      "date": "2026-11-25",
-      "scorer": "judge",
-      "verified": true,
-      "by": "look judge PD-01 2026-11-25",
-      "source": {
-        "report": "harness/data/judge/PD-01/2026-11-25.json",
-        "zone": "PD-01",
-        "at": "2026-11-25T20:57:39.325Z",
-        "view": "v15",
-        "packet": "harness/reports/judge/PD-01/2026-11-25_1"
-      },
-      "sheet": "harness/reports/judge/PD-01/2026-11-25_1/views/v15.jpg",
-      "refs": [],
-      "scores": {
-        "shape": 6,
-        "size": 6,
-        "material": 5.5,
-        "wear": 5,
-        "detail": 5,
-        "mounting": 4,
-        "light": 6,
-        "game": 5
-      },
-      "extra": {
-        "consistency": 5
-      },
-      "average": 5.31,
-      "meets": false,
-      "pass": false,
-      "notes": "Boards scattered up to the ninth floor of a tower (v15, v09), above any shop.",
-      "status": "redo",
-      "round": 1,
-      "history": []
-    },
-    {
-      "id": "kit_window",
-      "task": null,
-      "date": "2026-11-25",
-      "scorer": "judge",
-      "verified": true,
-      "by": "look judge PD-01 2026-11-25",
-      "source": {
-        "report": "harness/data/judge/PD-01/2026-11-25.json",
-        "zone": "PD-01",
-        "at": "2026-11-25T20:57:39.325Z",
-        "view": "v04",
-        "packet": "harness/reports/judge/PD-01/2026-11-25_1"
-      },
-      "sheet": "harness/reports/judge/PD-01/2026-11-25_1/views/v04.jpg",
-      "refs": [],
-      "scores": {
-        "shape": 6,
-        "size": 7,
-        "material": 5,
-        "wear": 5,
-        "detail": 4.5,
-        "mounting": 7,
-        "light": 4.5,
-        "game": 5
-      },
-      "extra": {
-        "consistency": 5
-      },
-      "average": 5.5,
-      "meets": false,
-      "pass": false,
-      "notes": "Flat interior cards of curtains and stripes, many lit the same (v04); a white lit card behind a grille (v10).",
-      "status": "redo",
-      "round": 1,
-      "history": []
-    },
-    {
-      "id": "kit_parapet",
-      "task": null,
-      "date": "2026-11-25",
-      "scorer": "judge",
-      "verified": true,
-      "by": "look judge PD-01 2026-11-25",
-      "source": {
-        "report": "harness/data/judge/PD-01/2026-11-25.json",
-        "zone": "PD-01",
-        "at": "2026-11-25T20:57:39.325Z",
-        "view": "v15",
-        "packet": "harness/reports/judge/PD-01/2026-11-25_1"
-      },
-      "sheet": "harness/reports/judge/PD-01/2026-11-25_1/views/v15.jpg",
+      "sheet": "harness/reports/judge/PD-01/2026-12-01_2/boundaries/b01_out_day.jpg",
       "refs": [],
       "scores": {
         "shape": 6.5,
-        "size": 7,
-        "material": 5.5,
+        "size": 6.5,
+        "material": 6,
         "wear": 5,
-        "detail": 5.5,
-        "mounting": 7,
+        "detail": 6,
+        "mounting": 6.5,
         "light": 6,
-        "game": 5.5
+        "game": 6.5
       },
       "extra": {
         "consistency": 6
       },
-      "average": 6,
+      "average": 6.13,
       "meets": false,
       "pass": false,
-      "notes": "Low parapets with blue rails and black tanks (v15); clean, no stains.",
+      "notes": "Vertical blades on brackets with scripts; clean.",
       "status": "redo",
-      "round": 1,
-      "history": []
+      "round": 2,
+      "history": [
+        {
+          "date": "2026-11-25",
+          "scorer": "judge",
+          "by": "look judge PD-01 2026-11-25",
+          "average": 4.81,
+          "pass": false,
+          "scores": {
+            "shape": 6,
+            "size": 6,
+            "material": 5,
+            "wear": 4,
+            "detail": 4,
+            "mounting": 6,
+            "light": 3,
+            "game": 4.5
+          }
+        }
+      ]
     },
     {
-      "id": "kit_stack",
+      "id": "kit_upboards",
       "task": null,
-      "date": "2026-11-25",
+      "date": "2026-12-01",
       "scorer": "judge",
       "verified": true,
-      "by": "look judge PD-01 2026-11-25",
+      "by": "look judge PD-01 2026-12-01",
       "source": {
-        "report": "harness/data/judge/PD-01/2026-11-25.json",
+        "report": "harness/data/judge/PD-01/2026-12-01.json",
         "zone": "PD-01",
-        "at": "2026-11-25T20:57:39.325Z",
-        "view": "v03",
-        "packet": "harness/reports/judge/PD-01/2026-11-25_1"
+        "at": "2026-12-01T21:25:54.742Z",
+        "view": "v37",
+        "packet": "harness/reports/judge/PD-01/2026-12-01_2"
       },
-      "sheet": "harness/reports/judge/PD-01/2026-11-25_1/views/v03.jpg",
+      "sheet": "harness/reports/judge/PD-01/2026-12-01_2/views/v37.jpg",
       "refs": [],
       "scores": {
         "shape": 6,
         "size": 6,
-        "material": 5.5,
+        "material": 6,
         "wear": 5,
-        "detail": 5,
-        "mounting": 5,
+        "detail": 5.5,
+        "mounting": 6.5,
         "light": 6,
+        "game": 6
+      },
+      "extra": {
+        "consistency": 6
+      },
+      "average": 5.88,
+      "meets": false,
+      "pass": false,
+      "notes": "Upper boards on the Chowk fronts, clean and even.",
+      "status": "redo",
+      "round": 2,
+      "history": [
+        {
+          "date": "2026-11-25",
+          "scorer": "judge",
+          "by": "look judge PD-01 2026-11-25",
+          "average": 5.31,
+          "pass": false,
+          "scores": {
+            "shape": 6,
+            "size": 6,
+            "material": 5.5,
+            "wear": 5,
+            "detail": 5,
+            "mounting": 4,
+            "light": 6,
+            "game": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": "kit_window",
+      "task": null,
+      "date": "2026-12-01",
+      "scorer": "judge",
+      "verified": true,
+      "by": "look judge PD-01 2026-12-01",
+      "source": {
+        "report": "harness/data/judge/PD-01/2026-12-01.json",
+        "zone": "PD-01",
+        "at": "2026-12-01T21:25:54.742Z",
+        "view": "v01",
+        "packet": "harness/reports/judge/PD-01/2026-12-01_2"
+      },
+      "sheet": "harness/reports/judge/PD-01/2026-12-01_2/views/v01.jpg",
+      "refs": [],
+      "scores": {
+        "shape": 4,
+        "size": 6,
+        "material": 4.5,
+        "wear": 3,
+        "detail": 3,
+        "mounting": 6,
+        "light": 5,
+        "game": 4
+      },
+      "extra": {
+        "consistency": 5
+      },
+      "average": 4.44,
+      "meets": false,
+      "pass": false,
+      "notes": "Plain dark holes in exposed brick, no grille, chhajja or frame; photo 03 shows grilled windows on painted plaster.",
+      "status": "redo",
+      "round": 2,
+      "history": [
+        {
+          "date": "2026-11-25",
+          "scorer": "judge",
+          "by": "look judge PD-01 2026-11-25",
+          "average": 5.5,
+          "pass": false,
+          "scores": {
+            "shape": 6,
+            "size": 7,
+            "material": 5,
+            "wear": 5,
+            "detail": 4.5,
+            "mounting": 7,
+            "light": 4.5,
+            "game": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": "kit_parapet",
+      "task": null,
+      "date": "2026-12-01",
+      "scorer": "judge",
+      "verified": true,
+      "by": "look judge PD-01 2026-12-01",
+      "source": {
+        "report": "harness/data/judge/PD-01/2026-12-01.json",
+        "zone": "PD-01",
+        "at": "2026-12-01T21:25:54.742Z",
+        "view": "v03",
+        "packet": "harness/reports/judge/PD-01/2026-12-01_2"
+      },
+      "sheet": "harness/reports/judge/PD-01/2026-12-01_2/views/v03.jpg",
+      "refs": [],
+      "scores": {
+        "shape": 5,
+        "size": 6.5,
+        "material": 5,
+        "wear": 4,
+        "detail": 4.5,
+        "mounting": 6,
+        "light": 5.5,
         "game": 5
       },
       "extra": {
         "consistency": 5
       },
-      "average": 5.44,
+      "average": 5.19,
       "meets": false,
       "pass": false,
-      "notes": "Stacked boards climbing a five storey block (v03); plain lettering.",
+      "notes": "Flat roof edges, a few rails, roofs otherwise bare.",
       "status": "redo",
-      "round": 1,
-      "history": []
+      "round": 2,
+      "history": [
+        {
+          "date": "2026-11-25",
+          "scorer": "judge",
+          "by": "look judge PD-01 2026-11-25",
+          "average": 6,
+          "pass": false,
+          "scores": {
+            "shape": 6.5,
+            "size": 7,
+            "material": 5.5,
+            "wear": 5,
+            "detail": 5.5,
+            "mounting": 7,
+            "light": 6,
+            "game": 5.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "kit_stack",
+      "task": null,
+      "date": "2026-12-01",
+      "scorer": "judge",
+      "verified": true,
+      "by": "look judge PD-01 2026-12-01",
+      "source": {
+        "report": "harness/data/judge/PD-01/2026-12-01.json",
+        "zone": "PD-01",
+        "at": "2026-12-01T21:25:54.742Z",
+        "view": "b02_out_day",
+        "packet": "harness/reports/judge/PD-01/2026-12-01_2"
+      },
+      "sheet": "harness/reports/judge/PD-01/2026-12-01_2/boundaries/b02_out_day.jpg",
+      "refs": [],
+      "scores": {
+        "shape": 6,
+        "size": 6,
+        "material": 6,
+        "wear": 5,
+        "detail": 6,
+        "mounting": 6.5,
+        "light": 6,
+        "game": 6
+      },
+      "extra": {
+        "consistency": 4.5
+      },
+      "average": 5.94,
+      "meets": false,
+      "pass": false,
+      "notes": "Stacked boards read as Indian flex, but the same board repeats across fronts.",
+      "status": "redo",
+      "round": 2,
+      "history": [
+        {
+          "date": "2026-11-25",
+          "scorer": "judge",
+          "by": "look judge PD-01 2026-11-25",
+          "average": 5.44,
+          "pass": false,
+          "scores": {
+            "shape": 6,
+            "size": 6,
+            "material": 5.5,
+            "wear": 5,
+            "detail": 5,
+            "mounting": 5,
+            "light": 6,
+            "game": 5
+          }
+        }
+      ]
     },
     {
       "id": "kit_rail",
       "task": null,
-      "date": "2026-11-25",
+      "date": "2026-12-01",
       "scorer": "judge",
       "verified": true,
-      "by": "look judge PD-01 2026-11-25",
+      "by": "look judge PD-01 2026-12-01",
       "source": {
-        "report": "harness/data/judge/PD-01/2026-11-25.json",
+        "report": "harness/data/judge/PD-01/2026-12-01.json",
         "zone": "PD-01",
-        "at": "2026-11-25T20:57:39.325Z",
-        "view": "v34",
-        "packet": "harness/reports/judge/PD-01/2026-11-25_1"
+        "at": "2026-12-01T21:25:54.742Z",
+        "view": "b02_in_day",
+        "packet": "harness/reports/judge/PD-01/2026-12-01_2"
       },
-      "sheet": "harness/reports/judge/PD-01/2026-11-25_1/views/v34.jpg",
+      "sheet": "harness/reports/judge/PD-01/2026-12-01_2/boundaries/b02_in_day.jpg",
       "refs": [],
       "scores": {
-        "shape": 7.5,
-        "size": 7.5,
-        "material": 7,
-        "wear": 7,
-        "detail": 7,
-        "mounting": 7.5,
-        "light": 7,
-        "game": 7
+        "shape": 6,
+        "size": 6.5,
+        "material": 6,
+        "wear": 4.5,
+        "detail": 6,
+        "mounting": 6.5,
+        "light": 6,
+        "game": 6
       },
       "extra": {
-        "consistency": 7
+        "consistency": 6
       },
-      "average": 7.19,
+      "average": 5.94,
       "meets": false,
       "pass": false,
-      "notes": "Rusted spear railing on a red-painted plinth (v34) matches owner photo 06 (2025-10).",
+      "notes": "Thin balcony rails read; no rust.",
       "status": "redo",
-      "round": 1,
-      "history": []
+      "round": 2,
+      "history": [
+        {
+          "date": "2026-11-25",
+          "scorer": "judge",
+          "by": "look judge PD-01 2026-11-25",
+          "average": 7.19,
+          "pass": false,
+          "scores": {
+            "shape": 7.5,
+            "size": 7.5,
+            "material": 7,
+            "wear": 7,
+            "detail": 7,
+            "mounting": 7.5,
+            "light": 7,
+            "game": 7
+          }
+        }
+      ]
     },
     {
       "id": "veh_suv_bichhoo",
@@ -8495,6 +8691,80 @@
       "meets": false,
       "pass": false,
       "notes": "fine",
+      "status": "redo",
+      "round": 1,
+      "history": []
+    },
+    {
+      "id": "kit_blank",
+      "task": null,
+      "date": "2026-12-01",
+      "scorer": "judge",
+      "verified": true,
+      "by": "look judge PD-01 2026-12-01",
+      "source": {
+        "report": "harness/data/judge/PD-01/2026-12-01.json",
+        "zone": "PD-01",
+        "at": "2026-12-01T21:25:54.742Z",
+        "view": "v13",
+        "packet": "harness/reports/judge/PD-01/2026-12-01_2"
+      },
+      "sheet": "harness/reports/judge/PD-01/2026-12-01_2/views/v13.jpg",
+      "refs": [],
+      "scores": {
+        "shape": 4,
+        "size": 6,
+        "material": 4.5,
+        "wear": 3,
+        "detail": 3,
+        "mounting": 6,
+        "light": 5,
+        "game": 4
+      },
+      "extra": {
+        "consistency": 5
+      },
+      "average": 4.44,
+      "meets": false,
+      "pass": false,
+      "notes": "Blank brick upper bays with no AC, dish, pipe or stain.",
+      "status": "redo",
+      "round": 1,
+      "history": []
+    },
+    {
+      "id": "kit_band",
+      "task": null,
+      "date": "2026-12-01",
+      "scorer": "judge",
+      "verified": true,
+      "by": "look judge PD-01 2026-12-01",
+      "source": {
+        "report": "harness/data/judge/PD-01/2026-12-01.json",
+        "zone": "PD-01",
+        "at": "2026-12-01T21:25:54.742Z",
+        "view": "v28",
+        "packet": "harness/reports/judge/PD-01/2026-12-01_2"
+      },
+      "sheet": "harness/reports/judge/PD-01/2026-12-01_2/views/v28.jpg",
+      "refs": [],
+      "scores": {
+        "shape": 5.5,
+        "size": 5,
+        "material": 5,
+        "wear": 4,
+        "detail": 4,
+        "mounting": 6.5,
+        "light": 5,
+        "game": 5
+      },
+      "extra": {
+        "consistency": 5
+      },
+      "average": 5,
+      "meets": false,
+      "pass": false,
+      "notes": "Small plain bands with tiny text; no stacked flex, phone numbers or glow.",
       "status": "redo",
       "round": 1,
       "history": []

@@ -1,0 +1,2763 @@
+{
+ "_doc": "Look judge report (P2-136; format in harness/design/BENCHMARK.md \"Look judge\"). Written only by node harness/bin/judge.mjs record from the judge's compare.json and judgement.json. zones.mjs final reads zone, at, verdict, reasons, boundaries and transitions.",
+ "zone": "PD-01",
+ "name": "Red Fort crossing, Netaji Subhash Marg",
+ "at": "2026-12-01T21:25:54.742Z",
+ "verdict": "not_final",
+ "reasons": [
+  "No view meets the final bar (D 8, C 8). All 54 fail against the target frames and the 2025-10 street photos.",
+  "Blockers in reachable views. The market side is bare sand where photo 04 has the tarp market (v01, v13, v21, v28). The Lal Mandir and its railing are replaced by an arcaded block (v31, v34). Handcarts with loaf-shaped sacks stand in identical pairs (v10, v52). The bus is a box (v05, v46). Autos drive with no driver (v46, v49). The fort-side agave, palms and red wall of photo 01 are missing (v19, v52). The road sign text is unreadable (v31). The tyre lines read as rails (v07, v28). The white base patches are blocky (v40).",
+  "Light blockers. The shikhara is a flat orange emissive (v35, v38). Dusk and night frames cast orange (v38, v48). The lawn glows green at night (v22, v23).",
+  "Later findings stand and keep the zone not final: the crowd bodies (P2-709), shop light at night (P2-435), night road pools (P2-565), fronts from the library (P2-756), wear decals (P2-754), tree crowns (P2-436), stand rank and kerb life (P2-432).",
+  "Boundary b05 fails: the forecourt beside blockout fort-set sheds and a cut gate massing. b04 passes only because both sides are equally bare.",
+  "Drive t01 fails: a kit line at the rail bridges, no marker, empty desert roads. Frame t01_f41 has the camera on the rail deck.",
+  "Missing inputs, none needed for final: the last accepted state, the owner game frames for shots 01, 02, 03, 22, 31, 32, 35, and a dated dusk photo of the street (P2-187)."
+ ],
+ "packet": "harness/reports/judge/PD-01/2026-12-01_2",
+ "build": "625429cf8f969396c6c05ae8e54b4766d598d75c",
+ "buildDirty": true,
+ "judge": {
+  ".claude/agents/look-judge.md": "a0ae5ccdbcd5861ff92f19c973e26bc4a92e1f5736fcceacf2dc0187c3461bef",
+  "digest": "b87f6d83edc4"
+ },
+ "baseline": null,
+ "judgeScope": {
+  "id": "golden",
+  "rects": [
+   {
+    "id": "corridor",
+    "x0": 1281.6,
+    "z0": -4332.8,
+    "x1": 1361.6,
+    "z1": -4152.8
+   },
+   {
+    "id": "chowkMouth",
+    "x0": 1221.6,
+    "z0": -4332.8,
+    "x1": 1333.6,
+    "z1": -4297.8
+   }
+  ]
+ },
+ "counts": {
+  "views": 54,
+  "compared": 0,
+  "closer": 0,
+  "notCloser": 0,
+  "underBar": 54,
+  "findings": 211
+ },
+ "views": [
+  {
+   "id": "v01",
+   "kind": "walk",
+   "source": "walk judge_PD-01_2026-12-01_1_s6079 w00_d2_day",
+   "light": "day",
+   "d": 2,
+   "flags": [],
+   "closer": null,
+   "same": null,
+   "compare": null,
+   "bar": false,
+   "weakest": "Bare flat tan ground fills the right half between footpath and market road with one empty pole stall; photo 04 (2025-10) has blue-tarp stalls, goods and crowd here. Market fronts behind are exposed brick with blank upper floors and small plain bands; GTA shot 01 holds far more stacked signs and wear at this distance."
+  },
+  {
+   "id": "v02",
+   "kind": "walk",
+   "source": "walk judge_PD-01_2026-12-01_1_s6079 w00_d15_day",
+   "light": "day",
+   "d": 15,
+   "flags": [],
+   "closer": null,
+   "same": null,
+   "compare": null,
+   "bar": false,
+   "weakest": "Bare sand strip under the trees and a saturated mown-stripe lawn on the fort side; photo 06 (2025-10) shows dusty soil, palms and the red median wall. Tree crowns are identical leaf-card blobs; kerb paint razor clean."
+  },
+  {
+   "id": "v03",
+   "kind": "walk",
+   "source": "walk judge_PD-01_2026-12-01_1_s6079 w00_d60_day",
+   "light": "day",
+   "d": 60,
+   "flags": [],
+   "closer": null,
+   "same": null,
+   "compare": null,
+   "bar": false,
+   "weakest": "From 60 m the market blocks are terracotta boxes with near bare roofs (two tanks, one rail) and the fort wall at left is flat plain blocks; few vehicles on the road. Far city haze holds."
+  },
+  {
+   "id": "v04",
+   "kind": "walk",
+   "source": "walk judge_PD-01_2026-12-01_1_s6079 w01_d2_night",
+   "light": "night",
+   "d": 2,
+   "flags": [],
+   "closer": null,
+   "same": null,
+   "compare": null,
+   "bar": false,
+   "weakest": "Night footpath: the carriageway near the camera has no lamp pool, the market front on the left is dark with no shop glow, one scooter on an empty road. Bollard and paving hold up; night ref p1 and WD2 shot 03 are far more lit and lived in."
+  },
+  {
+   "id": "v05",
+   "kind": "walk",
+   "source": "walk judge_PD-01_2026-12-01_1_s6079 w01_d15_night",
+   "light": "night",
+   "d": 15,
+   "flags": [
+    "repeat"
+   ],
+   "closer": null,
+   "same": null,
+   "compare": null,
+   "bar": false,
+   "weakest": "Green bus is a box: grey roof slab, black window band, no wheels or doors visible. Handcart carries two grey boulder-like sacks. Bare tan ground under the trees; one tarp stall lit by its bulb is the only life."
+  },
+  {
+   "id": "v06",
+   "kind": "walk",
+   "source": "walk judge_PD-01_2026-12-01_1_s6079 w01_d60_night",
+   "light": "night",
+   "d": 60,
+   "flags": [],
+   "closer": null,
+   "same": null,
+   "compare": null,
+   "bar": false,
+   "weakest": "Fort wall wash from 60 m is the closest thing to night photo p1, but it comes in spaced pink pools; the temple at top left is a flat solid orange cone; market roofs bare dark slabs."
+  },
+  {
+   "id": "v07",
+   "kind": "walk",
+   "source": "walk judge_PD-01_2026-12-01_1_s6079 w03_d2_day",
+   "light": "day",
+   "d": 2,
+   "flags": [],
+   "closer": null,
+   "same": null,
+   "compare": null,
+   "bar": false,
+   "weakest": "Close road view: handcart with two bread-loaf sacks, blue subway signs with tiny icons and no readable text, parallel black tyre lines on the right carriageway that read as tram rails, and spotless white kerb stones. No parked cars or two-wheelers at the market kerb that photo 03 shows."
+  },
+  {
+   "id": "v08",
+   "kind": "walk",
+   "source": "walk judge_PD-01_2026-12-01_1_s6079 w03_d15_day",
+   "light": "day",
+   "d": 15,
+   "flags": [
+    "flicker",
+    "repeat"
+   ],
+   "closer": null,
+   "same": null,
+   "compare": null,
+   "bar": false,
+   "weakest": "Camera sits inside a tree crown: two thirds of the frame is flat cut-out leaf cards. What is visible behind (handcart with loaf sacks, electric box, auto) is thin. Scripted flicker flag 0.33 percent; I could not locate the flicker in the still."
+  },
+  {
+   "id": "v09",
+   "kind": "walk",
+   "source": "walk judge_PD-01_2026-12-01_1_s6079 w03_d60_day",
+   "light": "day",
+   "d": 60,
+   "flags": [],
+   "closer": null,
+   "same": null,
+   "compare": null,
+   "bar": false,
+   "weakest": "Aerial day: fort-side lawn is a saturated striped golf green, old city blocks are uniform terracotta boxes with flat roofs, only four vehicles on the carriageway. Temple shikharas read; fort wall far right is flat."
+  },
+  {
+   "id": "v10",
+   "kind": "walk",
+   "source": "walk judge_PD-01_2026-12-01_1_s6079 w04_d2_night",
+   "light": "night",
+   "d": 2,
+   "flags": [],
+   "closer": null,
+   "same": null,
+   "compare": null,
+   "bar": false,
+   "weakest": "Night crossing: two identical handcarts side by side with the same two grey sacks, shops across shuttered and dark except one door, nobody on the crossing, foreground lit by nothing visible."
+  },
+  {
+   "id": "v11",
+   "kind": "walk",
+   "source": "walk judge_PD-01_2026-12-01_1_s6079 w04_d15_night",
+   "light": "night",
+   "d": 15,
+   "flags": [],
+   "closer": null,
+   "same": null,
+   "compare": null,
+   "bar": false,
+   "weakest": "Same two identical handcarts beside the electric box, market fronts dark, the near lamp pole has no lit head; the road is lit only by one car beam. Empty crossing."
+  },
+  {
+   "id": "v12",
+   "kind": "walk",
+   "source": "walk judge_PD-01_2026-12-01_1_s6079 w04_d60_night",
+   "light": "night",
+   "d": 60,
+   "flags": [],
+   "closer": null,
+   "same": null,
+   "compare": null,
+   "bar": false,
+   "weakest": "Aerial night: lamps in rhythm and lit windows far off hold, but the right carriageway shows dark parallel tyre lines like rails, roofs are bare slabs and the lawn has a hard green glow patch."
+  },
+  {
+   "id": "v13",
+   "kind": "walk",
+   "source": "walk judge_PD-01_2026-12-01_1_s6079 w06_d2_day",
+   "light": "day",
+   "d": 2,
+   "flags": [
+    "repeat"
+   ],
+   "closer": null,
+   "same": null,
+   "compare": null,
+   "bar": false,
+   "weakest": "No person anywhere; a wide bare sand ground in front of the market fronts; a single red barricade on the kerb closing nothing; corner building upper floor blank brick. Kerb stripes crisp."
+  },
+  {
+   "id": "v14",
+   "kind": "walk",
+   "source": "walk judge_PD-01_2026-12-01_1_s6079 w06_d15_day",
+   "light": "day",
+   "d": 15,
+   "flags": [],
+   "closer": null,
+   "same": null,
+   "compare": null,
+   "bar": false,
+   "weakest": "Junction with one car and a bare sand corner lot; zebra and lane paint even and fresh; tree crowns all one umbrella shape. Shadow of the near tree on the road is soft and reads well."
+  },
+  {
+   "id": "v15",
+   "kind": "walk",
+   "source": "walk judge_PD-01_2026-12-01_1_s6079 w06_d60_day",
+   "light": "day",
+   "d": 60,
+   "flags": [
+    "repeat"
+   ],
+   "closer": null,
+   "same": null,
+   "compare": null,
+   "bar": false,
+   "weakest": "Aerial: rows of the same crown, blocks as boxes with bare roofs, sparse traffic. Far Jama Masjid sits in haze correctly."
+  },
+  {
+   "id": "v16",
+   "kind": "walk",
+   "source": "walk judge_PD-01_2026-12-01_1_s6079 w07_d2_night",
+   "light": "night",
+   "d": 2,
+   "flags": [],
+   "closer": null,
+   "same": null,
+   "compare": null,
+   "bar": false,
+   "weakest": "Night road: lower half of the frame is dark brown asphalt with no lamp pool, crossing empty bar one cyclist; fort wall wash at left shows as separate pink blobs. The lit stall at right is the one good light source."
+  },
+  {
+   "id": "v17",
+   "kind": "walk",
+   "source": "walk judge_PD-01_2026-12-01_1_s6079 w07_d15_night",
+   "light": "night",
+   "d": 15,
+   "flags": [],
+   "closer": null,
+   "same": null,
+   "compare": null,
+   "bar": false,
+   "weakest": "Night market square: stalls along the fronts with nobody at them, one couple, shutters mostly unlit, road foreground near black. WD2 shot 03 street reads far better at night."
+  },
+  {
+   "id": "v18",
+   "kind": "walk",
+   "source": "walk judge_PD-01_2026-12-01_1_s6079 w07_d60_night",
+   "light": "night",
+   "d": 60,
+   "flags": [],
+   "closer": null,
+   "same": null,
+   "compare": null,
+   "bar": false,
+   "weakest": "Aerial night: roofs are bare dark slabs; lamp rhythm on the road holds; few windows lit."
+  },
+  {
+   "id": "v19",
+   "kind": "walk",
+   "source": "walk judge_PD-01_2026-12-01_1_s6079 w09_d2_day",
+   "light": "day",
+   "d": 2,
+   "flags": [
+    "repeat"
+   ],
+   "closer": null,
+   "same": null,
+   "compare": null,
+   "bar": false,
+   "weakest": "Fort side by day: fort wall is flat plaster with identical arch panels and no stone joints, a plain brick box stands before it, the lawn is stadium striped green; no low red wall, agave or palms of photo 01. People group at left stiff with one skin tone."
+  },
+  {
+   "id": "v20",
+   "kind": "walk",
+   "source": "walk judge_PD-01_2026-12-01_1_s6079 w09_d15_day",
+   "light": "day",
+   "d": 15,
+   "flags": [],
+   "closer": null,
+   "same": null,
+   "compare": null,
+   "bar": false,
+   "weakest": "Camera partly in a crown again (flat leaf cards at left); median shrubs are leaf-card blobs; right carriageway carries rail-like tyre lines."
+  },
+  {
+   "id": "v21",
+   "kind": "walk",
+   "source": "walk judge_PD-01_2026-12-01_1_s6079 w09_d60_day",
+   "light": "day",
+   "d": 60,
+   "flags": [
+    "repeat"
+   ],
+   "closer": null,
+   "same": null,
+   "compare": null,
+   "bar": false,
+   "weakest": "Aerial day over the market ground: a huge bare tan field with scattered people where photo 04 has the tarp market; the bus is a green box; the low brick blocks by the fort are stacked plain boxes; fort wall flat."
+  },
+  {
+   "id": "v22",
+   "kind": "walk",
+   "source": "walk judge_PD-01_2026-12-01_1_s6079 w10_d2_night",
+   "light": "night",
+   "d": 2,
+   "flags": [],
+   "closer": null,
+   "same": null,
+   "compare": null,
+   "bar": false,
+   "weakest": "Night: the lawn on the right glows saturated green as if in daylight; no lamp pool on the carriageway near the camera; kerb stripes spotless. Paving and drain channel hold up."
+  },
+  {
+   "id": "v23",
+   "kind": "walk",
+   "source": "walk judge_PD-01_2026-12-01_1_s6079 w10_d15_night",
+   "light": "night",
+   "d": 15,
+   "flags": [],
+   "closer": null,
+   "same": null,
+   "compare": null,
+   "bar": false,
+   "weakest": "Night: lawn glows green under the lamps, the overhead lamp at centre lights nothing under it, the road is lit only by the e-rickshaw headlight. Empty road."
+  },
+  {
+   "id": "v24",
+   "kind": "walk",
+   "source": "walk judge_PD-01_2026-12-01_1_s6079 w10_d60_night",
+   "light": "night",
+   "d": 60,
+   "flags": [],
+   "closer": null,
+   "same": null,
+   "compare": null,
+   "bar": false,
+   "weakest": "Aerial night: lamp pools on the forecourt are flat bright ellipses with hard edges; the temple top-left is a flat orange block; the lawn has a green glow patch. Fort wash reads."
+  },
+  {
+   "id": "v25",
+   "kind": "board",
+   "source": "board judge_PD-01_2026-12-01_2 pd01_top_day",
+   "light": 15,
+   "d": "d60",
+   "flags": [],
+   "closer": null,
+   "same": null,
+   "compare": null,
+   "bar": false,
+   "weakest": "Top-down at 320 m: haze washes the whole frame to one tan hue; the old city fabric is pale boxes. Layout of road, park and fort reads; nothing else does."
+  },
+  {
+   "id": "v26",
+   "kind": "board",
+   "source": "board judge_PD-01_2026-12-01_2 pd01_top_dusk",
+   "light": 19,
+   "d": "d60",
+   "flags": [],
+   "closer": null,
+   "same": null,
+   "compare": null,
+   "bar": false,
+   "weakest": "Top-down dusk: grey-brown murk with no dusk colour; lights are scattered dots; the market block is unreadable."
+  },
+  {
+   "id": "v27",
+   "kind": "board",
+   "source": "board judge_PD-01_2026-12-01_2 pd01_top_night",
+   "light": 22,
+   "d": "d60",
+   "flags": [],
+   "closer": null,
+   "same": null,
+   "compare": null,
+   "bar": false,
+   "weakest": "Top-down night: very dark; only lamp dots and the fort wash read; blocks are invisible."
+  },
+  {
+   "id": "v28",
+   "kind": "board",
+   "source": "board judge_PD-01_2026-12-01_2 pd01_market_fp_n_day",
+   "light": 15,
+   "d": "d15",
+   "flags": [],
+   "closer": null,
+   "same": null,
+   "compare": null,
+   "bar": false,
+   "weakest": "North along the market side: exposed brick fronts with blank upper floors (photo 03 has red-painted plaster with AC units and dishes), no parked cars, autos or motorbikes at the kerb, bare sand under the trees with one table stall (photo 04 tarp market), a loaf-sack handcart, rail-like tyre lines on the carriageway, clean kerb with no litter band."
+  },
+  {
+   "id": "v29",
+   "kind": "board",
+   "source": "board judge_PD-01_2026-12-01_2 pd01_market_fp_n_dusk",
+   "light": 19,
+   "d": "d15",
+   "flags": [],
+   "closer": null,
+   "same": null,
+   "compare": null,
+   "bar": false,
+   "weakest": "Dusk on the same view: sky to street balance is fair and lamps are on, but only one red board is lit, the kerb is empty of parked vehicles, the sand ground is bare and the man at the stall is hunched with block arms."
+  },
+  {
+   "id": "v30",
+   "kind": "board",
+   "source": "board judge_PD-01_2026-12-01_2 pd01_market_fp_n_night",
+   "light": 22,
+   "d": "d15",
+   "flags": [],
+   "closer": null,
+   "same": null,
+   "compare": null,
+   "bar": false,
+   "weakest": "Night: the tarp stall bulb lights its table correctly; everything else is weak. Lamp at right lights little road, shop fronts dim, bare sand foreground, loaf-sack cart."
+  },
+  {
+   "id": "v31",
+   "kind": "board",
+   "source": "board judge_PD-01_2026-12-01_2 pd01_market_fp_s_day",
+   "light": 15,
+   "d": "d15",
+   "flags": [],
+   "closer": null,
+   "same": null,
+   "compare": null,
+   "bar": false,
+   "weakest": "South to the temple: the temple corner is a long red arcaded block with chhatris, not the Lal Mandir shikharas behind the red railing on a red plinth (photo 02); the blue sign has tiny unreadable text where photo 02 has a big four-script board; bare sand forecourt; near woman in white has a square block torso and pinned arms."
+  },
+  {
+   "id": "v32",
+   "kind": "board",
+   "source": "board judge_PD-01_2026-12-01_2 pd01_market_fp_s_dusk",
+   "light": 19,
+   "d": "d15",
+   "flags": [],
+   "closer": null,
+   "same": null,
+   "compare": null,
+   "bar": false,
+   "weakest": "Dusk: same temple and sign faults; bare sand forecourt; lamps on; people stiff with one skin tone. White tempo and auto add life."
+  },
+  {
+   "id": "v33",
+   "kind": "board",
+   "source": "board judge_PD-01_2026-12-01_2 pd01_market_fp_s_night",
+   "light": 22,
+   "d": "d15",
+   "flags": [],
+   "closer": null,
+   "same": null,
+   "compare": null,
+   "bar": false,
+   "weakest": "Night: lamp at top left lights nothing on the footpath under it; shops far off dim; temple and sign as in day; dark empty sand."
+  },
+  {
+   "id": "v34",
+   "kind": "board",
+   "source": "board judge_PD-01_2026-12-01_2 pd01_crossing_chowk_day",
+   "light": 15,
+   "d": "d15",
+   "flags": [],
+   "closer": null,
+   "same": null,
+   "compare": null,
+   "bar": false,
+   "weakest": "Chowk view: half the frame is bare asphalt crossing; the temple is the arcaded block; right side fronts are uniform four-storey brick with small boards where photo 06 has cream and yellow plaster fronts with stacked big boards; no cycle rickshaws; crowd all one skin tone and stiff."
+  },
+  {
+   "id": "v35",
+   "kind": "board",
+   "source": "board judge_PD-01_2026-12-01_2 pd01_crossing_chowk_dusk",
+   "light": 19,
+   "d": "d15",
+   "flags": [],
+   "closer": null,
+   "same": null,
+   "compare": null,
+   "bar": false,
+   "weakest": "Dusk Chowk: the shikhara glows flat solid orange with the arcade below dark; foreground asphalt is cast brown-orange; heritage lamps and a few shops lit."
+  },
+  {
+   "id": "v36",
+   "kind": "board",
+   "source": "board judge_PD-01_2026-12-01_2 pd01_crossing_chowk_night",
+   "light": 22,
+   "d": "d15",
+   "flags": [],
+   "closer": null,
+   "same": null,
+   "compare": null,
+   "bar": false,
+   "weakest": "Night Chowk: shikhara flat orange again; foreground asphalt dark; the cycle rickshaw at right has a plain blue box seat and no canopy frame, unlike photo 07."
+  },
+  {
+   "id": "v37",
+   "kind": "board",
+   "source": "board judge_PD-01_2026-12-01_2 pd01_chowk_mouth_w_day",
+   "light": 15,
+   "d": "d15",
+   "flags": [],
+   "closer": null,
+   "same": null,
+   "compare": null,
+   "bar": false,
+   "weakest": "Inside the Chowk mouth: bollards are plain stacked drums with no carved star motif (photo 07), sandstone paving spotless and one tone, no rickshaws or urns in this stretch; fronts on the right with balconies and awnings are the best fronts of the corridor."
+  },
+  {
+   "id": "v38",
+   "kind": "board",
+   "source": "board judge_PD-01_2026-12-01_2 pd01_chowk_mouth_w_dusk",
+   "light": 19,
+   "d": "d15",
+   "flags": [
+    "cast"
+   ],
+   "closer": null,
+   "same": null,
+   "compare": null,
+   "bar": false,
+   "weakest": "Dusk: whole frame cast orange (scripted 74 percent warm), sandstone and fronts lose their own colour; shikhara a flat orange glow. Owner photo 08 keeps the stone neutral under warm lamps."
+  },
+  {
+   "id": "v39",
+   "kind": "board",
+   "source": "board judge_PD-01_2026-12-01_2 pd01_chowk_mouth_w_night",
+   "light": 22,
+   "d": "d15",
+   "flags": [],
+   "closer": null,
+   "same": null,
+   "compare": null,
+   "bar": false,
+   "weakest": "Night: shop interiors on the right are evenly lit bright boxes showing the whole inside; shikhara flat orange; runner at left a dark featureless body; sandstone floor one red-orange tone."
+  },
+  {
+   "id": "v40",
+   "kind": "board",
+   "source": "board judge_PD-01_2026-12-01_2 pd01_chowk_to_fort_day",
+   "light": 15,
+   "d": "d60",
+   "flags": [],
+   "closer": null,
+   "same": null,
+   "compare": null,
+   "bar": false,
+   "weakest": "Toward the fort: jaali screens and terracotta urns match photo 07, but the crowd fails: woman in cream with bulged square shoulders and pinned arms, smooth grey cap hair on the old man, all skin one dark grey. Blocky white patches at the base of the red building on the right."
+  },
+  {
+   "id": "v41",
+   "kind": "board",
+   "source": "board judge_PD-01_2026-12-01_2 pd01_chowk_to_fort_dusk",
+   "light": 19,
+   "d": "d60",
+   "flags": [],
+   "closer": null,
+   "same": null,
+   "compare": null,
+   "bar": false,
+   "weakest": "Dusk: the rickshaw puller is a mannequin with a faceless orange head and stick arms; a low detail face fills the near frame; same blocky white base patches on the right building."
+  },
+  {
+   "id": "v42",
+   "kind": "board",
+   "source": "board judge_PD-01_2026-12-01_2 pd01_chowk_to_fort_night",
+   "light": 22,
+   "d": "d60",
+   "flags": [],
+   "closer": null,
+   "same": null,
+   "compare": null,
+   "bar": false,
+   "weakest": "Night: the shop at left is a flat evenly lit bright box like a fridge; walk empty; blocky white patches at the right building base. Lamps and fort wash hold."
+  },
+  {
+   "id": "v43",
+   "kind": "board",
+   "source": "board judge_PD-01_2026-12-01_2 pd01_to_lahori_day",
+   "light": 15,
+   "d": "d60",
+   "flags": [],
+   "closer": null,
+   "same": null,
+   "compare": null,
+   "bar": false,
+   "weakest": "Forecourt: Delhi Police barricades and the coaching flex match the photos, but the crowd is thin (photo p2 dense), lawns with benches flank the approach where photo p2 is paved with parked cars, low plain brown sheds flank the court, the paving is spotless, and Lahori Gate reads low and flat."
+  },
+  {
+   "id": "v44",
+   "kind": "board",
+   "source": "board judge_PD-01_2026-12-01_2 pd01_to_lahori_dusk",
+   "light": 19,
+   "d": "d60",
+   "flags": [],
+   "closer": null,
+   "same": null,
+   "compare": null,
+   "bar": false,
+   "weakest": "Dusk forecourt: lamps and wall wash come on; same thin crowd, plain sheds and clean paving."
+  },
+  {
+   "id": "v45",
+   "kind": "board",
+   "source": "board judge_PD-01_2026-12-01_2 pd01_to_lahori_night",
+   "light": 22,
+   "d": "d60",
+   "flags": [],
+   "closer": null,
+   "same": null,
+   "compare": null,
+   "bar": false,
+   "weakest": "Night forecourt: wall wash comes as spaced pink pools along the wall where night photo p1 has one even orange wash; the paving pool under the mast is natural. Few people."
+  },
+  {
+   "id": "v46",
+   "kind": "board",
+   "source": "board judge_PD-01_2026-12-01_2 pd01_fortside_to_market_day",
+   "light": 15,
+   "d": "d60",
+   "flags": [],
+   "closer": null,
+   "same": null,
+   "compare": null,
+   "bar": false,
+   "weakest": "Across both carriageways: half the frame is bare asphalt with no markings or signals, the market front is hidden behind trees, the bus is a green box, and the auto at right drives with an empty driver seat."
+  },
+  {
+   "id": "v47",
+   "kind": "board",
+   "source": "board judge_PD-01_2026-12-01_2 pd01_fortside_to_market_dusk",
+   "light": 19,
+   "d": "d60",
+   "flags": [],
+   "closer": null,
+   "same": null,
+   "compare": null,
+   "bar": false,
+   "weakest": "Dusk: the white car at right has black windows with flat red patches and sits without a contact shadow; market front only faint lights through the trees."
+  },
+  {
+   "id": "v48",
+   "kind": "board",
+   "source": "board judge_PD-01_2026-12-01_2 pd01_fortside_to_market_night",
+   "light": 22,
+   "d": "d60",
+   "flags": [
+    "cast"
+   ],
+   "closer": null,
+   "same": null,
+   "compare": null,
+   "bar": false,
+   "weakest": "Night: road foreground dark brown and empty, the median lit orange (scripted 77 percent warm), market front tiny lights far off."
+  },
+  {
+   "id": "v49",
+   "kind": "board",
+   "source": "board judge_PD-01_2026-12-01_2 pd01_stand_day",
+   "light": 15,
+   "d": "d15",
+   "flags": [],
+   "closer": null,
+   "same": null,
+   "compare": null,
+   "bar": false,
+   "weakest": "Auto stand view with no stand: one moving auto with an empty driver seat, no rank, no fence; no agave, palms, billboards or subway shed of photo 01; striped lawn; plain brick box before the fort."
+  },
+  {
+   "id": "v50",
+   "kind": "board",
+   "source": "board judge_PD-01_2026-12-01_2 pd01_stand_dusk",
+   "light": 19,
+   "d": "d15",
+   "flags": [],
+   "closer": null,
+   "same": null,
+   "compare": null,
+   "bar": false,
+   "weakest": "Dusk stand view: traffic with headlights reads well, but no auto rank, and the temple at left glows flat orange."
+  },
+  {
+   "id": "v51",
+   "kind": "board",
+   "source": "board judge_PD-01_2026-12-01_2 pd01_stand_night",
+   "light": 22,
+   "d": "d15",
+   "flags": [],
+   "closer": null,
+   "same": null,
+   "compare": null,
+   "bar": false,
+   "weakest": "Night stand view: empty road, two people standing, no rank, temple flat orange glow."
+  },
+  {
+   "id": "v52",
+   "kind": "board",
+   "source": "board judge_PD-01_2026-12-01_2 pd01_south_drive_day",
+   "light": 15,
+   "d": "d15",
+   "flags": [],
+   "closer": null,
+   "same": null,
+   "compare": null,
+   "bar": false,
+   "weakest": "Driver view south: two identical handcarts with identical yellow sacks on the fort-side footpath, no red wall, agave or palms of photo 01, crisp lane dashes, nearly empty road ahead."
+  },
+  {
+   "id": "v53",
+   "kind": "board",
+   "source": "board judge_PD-01_2026-12-01_2 pd01_south_drive_dusk",
+   "light": 19,
+   "d": "d15",
+   "flags": [],
+   "closer": null,
+   "same": null,
+   "compare": null,
+   "bar": false,
+   "weakest": "Dusk driver view: tempo, scooter and car add life; the two identical handcarts remain; fort side bare."
+  },
+  {
+   "id": "v54",
+   "kind": "board",
+   "source": "board judge_PD-01_2026-12-01_2 pd01_south_drive_night",
+   "light": 22,
+   "d": "d15",
+   "flags": [],
+   "closer": null,
+   "same": null,
+   "compare": null,
+   "bar": false,
+   "weakest": "Night driver view: headlights light the road, lamps on; identical handcarts, bare fort side and an empty road ahead."
+  }
+ ],
+ "findings": [
+  {
+   "view": "v01",
+   "class": "empty",
+   "severity": "blocker",
+   "note": "Wide tan ground right of the footpath, between it and the market road, is bare flat sand with one empty pole stall; photo 04 (2025-10) shows blue-tarp stalls, clothes, steel goods on the ground and a crowd under a huge tree here.",
+   "rule": "empty"
+  },
+  {
+   "view": "v01",
+   "class": "toy_prop",
+   "severity": "blocker",
+   "note": "Stall at left is four thin poles and a plank table under a sheet with almost no goods, below the detail of the stalls in photo 04 (2025-10).",
+   "rule": "toy"
+  },
+  {
+   "view": "v01",
+   "class": "not_from_photos",
+   "severity": "later",
+   "note": "Market fronts across the road are exposed red brick; photo 03 (2025-10) shows red-painted plaster blocks with AC units and dishes.",
+   "rule": "wall_colour",
+   "task": "P2-756"
+  },
+  {
+   "view": "v01",
+   "class": "half_done",
+   "severity": "later",
+   "note": "Upper floors of the market blocks are blank brick with a few small dark windows: no grilles, balconies, AC units or dishes.",
+   "rule": "houses",
+   "task": "P2-749"
+  },
+  {
+   "view": "v01",
+   "class": "too_clean",
+   "severity": "later",
+   "note": "Black and white kerb stripes in the left foreground are razor crisp and spotless, no chips or dirt band.",
+   "rule": "paint_worn",
+   "task": "P2-754"
+  },
+  {
+   "view": "v01",
+   "class": "half_done",
+   "severity": "later",
+   "note": "Tree crowns at left are flat cut-out leaf cards, every crown the same umbrella shape.",
+   "task": "P2-436"
+  },
+  {
+   "view": "v01",
+   "class": "people",
+   "severity": "later",
+   "note": "Woman in orange crossing the ground walks with stiff straight arms; every figure has the same dark grey skin.",
+   "rule": "body",
+   "task": "P2-709"
+  },
+  {
+   "view": "v01",
+   "class": "not_from_photos",
+   "severity": "later",
+   "note": "Shop boards on the market fronts are small plain bands with tiny text, no stacked flex or glow boxes.",
+   "rule": "boards",
+   "task": "P2-071"
+  },
+  {
+   "view": "v02",
+   "class": "empty",
+   "severity": "blocker",
+   "note": "Sand strip between the two carriageways under the trees is bare flat ground with two people and one stall far off.",
+   "rule": "empty"
+  },
+  {
+   "view": "v02",
+   "class": "not_from_photos",
+   "severity": "blocker",
+   "note": "Fort side shows a saturated mown-stripe lawn and shrubs; photos 01 and 06 (2025-10) show a low red-painted wall with agave and palms, dusty soil and a long iron fence.",
+   "rule": "photo_match"
+  },
+  {
+   "view": "v02",
+   "class": "half_done",
+   "severity": "later",
+   "note": "Crowns along the road are the same leaf-card blob repeated, no neem shape.",
+   "rule": "repeat",
+   "task": "P2-436"
+  },
+  {
+   "view": "v02",
+   "class": "too_clean",
+   "severity": "later",
+   "note": "Black and white kerb on the left and red-white median kerb are evenly painted and crisp end to end.",
+   "rule": "paint_worn",
+   "task": "P2-754"
+  },
+  {
+   "view": "v02",
+   "class": "people",
+   "severity": "later",
+   "note": "Two figures bottom right: same dark grey skin, stiff block arms.",
+   "rule": "body",
+   "task": "P2-709"
+  },
+  {
+   "view": "v03",
+   "class": "half_done",
+   "severity": "later",
+   "note": "Market blocks from 60 m are flat terracotta boxes whose roofs carry two tanks and one rail; no dishes, clothes lines or stair heads.",
+   "rule": "houses",
+   "task": "P2-750"
+  },
+  {
+   "view": "v03",
+   "class": "flat_surface",
+   "severity": "gap",
+   "note": "Fort wall at the left edge reads as flat plain blocks with no bastion relief or stone variation, against board photos C4 and C5 (2025-02-15).",
+   "rule": "close_landmark"
+  },
+  {
+   "view": "v03",
+   "class": "empty",
+   "severity": "later",
+   "note": "Carriageways carry almost no vehicles from end to end.",
+   "task": "P3-025"
+  },
+  {
+   "view": "v03",
+   "class": "look_style",
+   "severity": "gap",
+   "note": "Fort-side ground is a pale golf-course lawn with looping paths and mown stripes; board photo C9 (2026-04-03) shows dry grass and scrub by the wall.",
+   "rule": "photo_match"
+  },
+  {
+   "view": "v04",
+   "class": "light_logic",
+   "severity": "later",
+   "note": "Carriageway in front of the camera is lit by no visible lamp: no pool, no lamp head near; night photo p1 (2023-05-08) and WD2 shot 03 show lit ground.",
+   "rule": "street_lights",
+   "task": "P2-565"
+  },
+  {
+   "view": "v04",
+   "class": "empty",
+   "severity": "later",
+   "note": "Market front on the left is dark, no shop glow on the footpath.",
+   "task": "P2-435"
+  },
+  {
+   "view": "v04",
+   "class": "empty",
+   "severity": "later",
+   "note": "One scooter on the whole carriageway at night.",
+   "task": "P3-025"
+  },
+  {
+   "view": "v04",
+   "class": "half_done",
+   "severity": "later",
+   "note": "Median shrubs on the right are round leaf-card blobs.",
+   "rule": "planting",
+   "task": "P2-436"
+  },
+  {
+   "view": "v05",
+   "class": "toy_prop",
+   "severity": "blocker",
+   "note": "Green bus on the right is a box: flat grey roof slab, black window band, no wheels, doors or route board visible.",
+   "rule": "toy"
+  },
+  {
+   "view": "v05",
+   "class": "toy_prop",
+   "severity": "blocker",
+   "note": "Handcart in the foreground carries two smooth grey boulder-like sacks.",
+   "rule": "toy"
+  },
+  {
+   "view": "v05",
+   "class": "empty",
+   "severity": "blocker",
+   "note": "Tan ground under the trees is bare apart from one tarp stall; photo 04 (2025-10) has a continuous stall line here.",
+   "rule": "empty"
+  },
+  {
+   "view": "v05",
+   "class": "light_logic",
+   "severity": "later",
+   "note": "Lamp pole beside the stall has no lit head; the carriageway at left is dark.",
+   "rule": "street_lights",
+   "task": "P2-565"
+  },
+  {
+   "view": "v06",
+   "class": "light_logic",
+   "severity": "blocker",
+   "note": "Temple shikhara at top left glows as a flat solid orange cone with no gradient from a floodlight.",
+   "rule": "glow_natural"
+  },
+  {
+   "view": "v06",
+   "class": "light_logic",
+   "severity": "gap",
+   "note": "Fort wall wash comes as spaced pink pools along the wall; night photo p1 (2023-05-08) shows one even orange wash.",
+   "rule": "light_source"
+  },
+  {
+   "view": "v06",
+   "class": "half_done",
+   "severity": "later",
+   "note": "Market roofs in the foreground are bare dark slabs with two tanks.",
+   "rule": "houses",
+   "task": "P2-750"
+  },
+  {
+   "view": "v07",
+   "class": "toy_prop",
+   "severity": "blocker",
+   "note": "Handcart in the middle carries two smooth beige sacks shaped like bread loaves.",
+   "rule": "toy"
+  },
+  {
+   "view": "v07",
+   "class": "not_from_photos",
+   "severity": "blocker",
+   "note": "Blue subway signs on poles are dark blue panels with tiny icons and no readable text; photo 01 (2025-10) shows blue boards with large Hindi and English SUBWAY text.",
+   "rule": "boards"
+  },
+  {
+   "view": "v07",
+   "class": "look_style",
+   "severity": "blocker",
+   "note": "Right carriageway carries long parallel black tyre lines that read as tram rails."
+  },
+  {
+   "view": "v07",
+   "class": "too_clean",
+   "severity": "later",
+   "note": "Kerb stones along the right are white and spotless, no grime band.",
+   "rule": "paint_worn",
+   "task": "P2-754"
+  },
+  {
+   "view": "v07",
+   "class": "empty",
+   "severity": "later",
+   "note": "No parked cars, autos or motorbikes at the market kerb on the left; photo 03 (2025-10) shows them all along it.",
+   "task": "P2-432"
+  },
+  {
+   "view": "v07",
+   "class": "clone_pattern",
+   "severity": "later",
+   "note": "Same red-white bollard repeated down the kerb.",
+   "rule": "repeat",
+   "task": "P2-297"
+  },
+  {
+   "view": "v07",
+   "class": "half_done",
+   "severity": "later",
+   "note": "Upper floors of the market fronts at left are blank brick with a few windows.",
+   "rule": "houses",
+   "task": "P2-749"
+  },
+  {
+   "view": "v08",
+   "class": "half_done",
+   "severity": "later",
+   "note": "Tree crown at the camera fills two thirds of the frame with flat single-shape leaf cards with hard cut edges.",
+   "task": "P2-436"
+  },
+  {
+   "view": "v08",
+   "class": "toy_prop",
+   "severity": "blocker",
+   "note": "Handcart at left with loaf-shaped sacks.",
+   "rule": "toy"
+  },
+  {
+   "view": "v09",
+   "class": "look_style",
+   "severity": "gap",
+   "note": "Fort-side ground is a saturated striped golf green from the air.",
+   "rule": "photo_match"
+  },
+  {
+   "view": "v09",
+   "class": "half_done",
+   "severity": "later",
+   "note": "Old city blocks left are uniform terracotta boxes with flat bare roofs.",
+   "rule": "houses",
+   "task": "P2-437"
+  },
+  {
+   "view": "v09",
+   "class": "empty",
+   "severity": "later",
+   "note": "Four vehicles on the whole carriageway.",
+   "task": "P3-025"
+  },
+  {
+   "view": "v10",
+   "class": "clone_pattern",
+   "severity": "blocker",
+   "note": "Two identical handcarts stand side by side, each with the same two grey sacks.",
+   "rule": "repeat"
+  },
+  {
+   "view": "v10",
+   "class": "toy_prop",
+   "severity": "blocker",
+   "note": "Cart loads are smooth grey loaf shapes with no sack texture or tie.",
+   "rule": "toy"
+  },
+  {
+   "view": "v10",
+   "class": "empty",
+   "severity": "later",
+   "note": "Shops across the crossing have shutters down and dark at night, one lit door.",
+   "task": "P2-435"
+  },
+  {
+   "view": "v10",
+   "class": "empty",
+   "severity": "later",
+   "note": "Nobody on the crossing or the footpaths.",
+   "task": "P3-028"
+  },
+  {
+   "view": "v10",
+   "class": "light_logic",
+   "severity": "later",
+   "note": "Crossing in front is dark; the only lamps are far left.",
+   "rule": "street_lights",
+   "task": "P2-565"
+  },
+  {
+   "view": "v10",
+   "class": "floating",
+   "severity": "gap",
+   "note": "A black hooked rod rises behind the near pole at top left and ends in the air with no head or fitting.",
+   "rule": "fittings"
+  },
+  {
+   "view": "v11",
+   "class": "clone_pattern",
+   "severity": "blocker",
+   "note": "The same two handcarts with identical loads beside the same green electric box.",
+   "rule": "repeat"
+  },
+  {
+   "view": "v11",
+   "class": "light_logic",
+   "severity": "later",
+   "note": "Lamp pole by the zebra has no lit head; the road is lit only by one car beam.",
+   "rule": "street_lights",
+   "task": "P2-565"
+  },
+  {
+   "view": "v11",
+   "class": "empty",
+   "severity": "later",
+   "note": "Market fronts across are dark shutters with two lit doors.",
+   "task": "P2-435"
+  },
+  {
+   "view": "v11",
+   "class": "empty",
+   "severity": "later",
+   "note": "Crossing empty at night apart from one car.",
+   "task": "P3-025"
+  },
+  {
+   "view": "v12",
+   "class": "look_style",
+   "severity": "blocker",
+   "note": "Right carriageway shows dark parallel tyre lines that read as rails from above."
+  },
+  {
+   "view": "v12",
+   "class": "light_logic",
+   "severity": "gap",
+   "note": "Lawn at left has a hard yellow-green glow patch under one lamp.",
+   "rule": "night_colour"
+  },
+  {
+   "view": "v12",
+   "class": "half_done",
+   "severity": "later",
+   "note": "Market roofs on the right are bare dark slabs.",
+   "rule": "houses",
+   "task": "P2-750"
+  },
+  {
+   "view": "v13",
+   "class": "empty",
+   "severity": "blocker",
+   "note": "No person in the whole frame; a wide bare sand ground spreads in front of the market fronts where photo 04 (2025-10) has a tarp market and crowd.",
+   "rule": "empty"
+  },
+  {
+   "view": "v13",
+   "class": "urban_logic",
+   "severity": "gap",
+   "note": "A single red plastic barricade stands alone on the kerb closing nothing.",
+   "rule": "layout"
+  },
+  {
+   "view": "v13",
+   "class": "half_done",
+   "severity": "later",
+   "note": "Corner building upper floor is blank brick with one window and a thin roof rail.",
+   "rule": "houses",
+   "task": "P2-749"
+  },
+  {
+   "view": "v13",
+   "class": "too_clean",
+   "severity": "later",
+   "note": "Kerb stripes along the left are crisp and spotless.",
+   "rule": "paint_worn",
+   "task": "P2-754"
+  },
+  {
+   "view": "v13",
+   "class": "not_from_photos",
+   "severity": "later",
+   "note": "Boards on the right front are small plain cards.",
+   "rule": "boards",
+   "task": "P2-071"
+  },
+  {
+   "view": "v14",
+   "class": "empty",
+   "severity": "blocker",
+   "note": "Junction holds one car; the corner lot is bare sand.",
+   "rule": "empty"
+  },
+  {
+   "view": "v14",
+   "class": "too_clean",
+   "severity": "later",
+   "note": "Zebra and lane paint even and fresh.",
+   "rule": "paint_worn",
+   "task": "P2-754"
+  },
+  {
+   "view": "v14",
+   "class": "urban_logic",
+   "severity": "gap",
+   "note": "Red barricade at the corner kerb with no closure.",
+   "rule": "layout"
+  },
+  {
+   "view": "v14",
+   "class": "clone_pattern",
+   "severity": "later",
+   "note": "Every crown is the same umbrella shape.",
+   "rule": "repeat",
+   "task": "P2-436"
+  },
+  {
+   "view": "v15",
+   "class": "clone_pattern",
+   "severity": "later",
+   "note": "Rows of the same crown along both sides of the road.",
+   "rule": "repeat",
+   "task": "P2-436"
+  },
+  {
+   "view": "v15",
+   "class": "half_done",
+   "severity": "later",
+   "note": "Blocks right are boxes with bare roofs.",
+   "rule": "houses",
+   "task": "P2-437"
+  },
+  {
+   "view": "v15",
+   "class": "empty",
+   "severity": "later",
+   "note": "Sparse traffic on the carriageways.",
+   "task": "P3-025"
+  },
+  {
+   "view": "v16",
+   "class": "light_logic",
+   "severity": "later",
+   "note": "Lower half of the frame is dark brown asphalt with no lamp pool.",
+   "rule": "street_lights",
+   "task": "P2-565"
+  },
+  {
+   "view": "v16",
+   "class": "empty",
+   "severity": "later",
+   "note": "Crossing empty at night apart from one cyclist.",
+   "task": "P3-025"
+  },
+  {
+   "view": "v16",
+   "class": "light_logic",
+   "severity": "gap",
+   "note": "Fort wall wash at left shows as separate pink blobs low on the wall; night photo p1 (2023-05-08) has an even wash.",
+   "rule": "light_source"
+  },
+  {
+   "view": "v17",
+   "class": "empty",
+   "severity": "later",
+   "note": "Market square with a stall line and nobody at the stalls; one couple.",
+   "task": "P3-028"
+  },
+  {
+   "view": "v17",
+   "class": "empty",
+   "severity": "later",
+   "note": "Shops mostly shuttered and unlit.",
+   "task": "P2-435"
+  },
+  {
+   "view": "v17",
+   "class": "light_logic",
+   "severity": "later",
+   "note": "Road foreground near black.",
+   "rule": "street_lights",
+   "task": "P2-565"
+  },
+  {
+   "view": "v17",
+   "class": "half_done",
+   "severity": "later",
+   "note": "Roofs carry only two tanks and a rail.",
+   "rule": "houses",
+   "task": "P2-750"
+  },
+  {
+   "view": "v18",
+   "class": "half_done",
+   "severity": "later",
+   "note": "Market roofs bare dark slabs from above.",
+   "rule": "houses",
+   "task": "P2-750"
+  },
+  {
+   "view": "v18",
+   "class": "light_logic",
+   "severity": "blocker",
+   "note": "Orange glowing block at the far left edge (the temple) is a flat emissive shape.",
+   "rule": "glow_natural"
+  },
+  {
+   "view": "v19",
+   "class": "not_from_photos",
+   "severity": "blocker",
+   "note": "Fort side has no low red-painted wall with agave and palms; photo 01 (2025-10) shows them along this walk.",
+   "rule": "photo_match"
+  },
+  {
+   "view": "v19",
+   "class": "half_done",
+   "severity": "blocker",
+   "note": "Plain brick box building at left in front of the fort: no openings, trim or roof detail.",
+   "rule": "finished"
+  },
+  {
+   "view": "v19",
+   "class": "flat_surface",
+   "severity": "gap",
+   "note": "Fort wall is flat plaster with identical arch panels, no stone joints or weathering, against board C4 to C6 (2025-02-15).",
+   "rule": "close_landmark"
+  },
+  {
+   "view": "v19",
+   "class": "look_style",
+   "severity": "gap",
+   "note": "Lawn between road and fort is stadium-striped saturated green.",
+   "rule": "photo_match"
+  },
+  {
+   "view": "v19",
+   "class": "people",
+   "severity": "later",
+   "note": "Group of three at left: one skin tone, stiff block arms.",
+   "rule": "body",
+   "task": "P2-709"
+  },
+  {
+   "view": "v20",
+   "class": "half_done",
+   "severity": "later",
+   "note": "Tree at left: crown of flat leaf cards close to the camera.",
+   "task": "P2-436"
+  },
+  {
+   "view": "v20",
+   "class": "look_style",
+   "severity": "blocker",
+   "note": "Right carriageway carries parallel rail-like tyre lines."
+  },
+  {
+   "view": "v20",
+   "class": "half_done",
+   "severity": "later",
+   "note": "Median shrubs are leaf-card blobs.",
+   "rule": "planting",
+   "task": "P2-436"
+  },
+  {
+   "view": "v21",
+   "class": "empty",
+   "severity": "blocker",
+   "note": "Market-side ground is a huge bare tan field with scattered people; photo 04 (2025-10) has the tarp market under trees here.",
+   "rule": "empty"
+  },
+  {
+   "view": "v21",
+   "class": "toy_prop",
+   "severity": "blocker",
+   "note": "Bus beside the trees is a green box with a flat roof.",
+   "rule": "toy"
+  },
+  {
+   "view": "v21",
+   "class": "half_done",
+   "severity": "blocker",
+   "note": "Low brick blocks beside the fort are stacked plain boxes.",
+   "rule": "finished"
+  },
+  {
+   "view": "v21",
+   "class": "flat_surface",
+   "severity": "gap",
+   "note": "Fort wall long flat faces with repeated arch panels.",
+   "rule": "close_landmark"
+  },
+  {
+   "view": "v22",
+   "class": "light_logic",
+   "severity": "blocker",
+   "note": "Lawn on the right glows saturated green at night as if in daylight.",
+   "rule": "night_colour"
+  },
+  {
+   "view": "v22",
+   "class": "light_logic",
+   "severity": "later",
+   "note": "No lamp pool on the carriageway near the camera; the tall pole by the footpath is dark.",
+   "rule": "street_lights",
+   "task": "P2-565"
+  },
+  {
+   "view": "v22",
+   "class": "too_clean",
+   "severity": "later",
+   "note": "Kerb stripes spotless.",
+   "rule": "paint_worn",
+   "task": "P2-754"
+  },
+  {
+   "view": "v22",
+   "class": "empty",
+   "severity": "later",
+   "note": "Road empty at night apart from a parked van.",
+   "task": "P3-025"
+  },
+  {
+   "view": "v23",
+   "class": "light_logic",
+   "severity": "blocker",
+   "note": "Lawn on the right glows bright green under the lamps.",
+   "rule": "night_colour"
+  },
+  {
+   "view": "v23",
+   "class": "light_logic",
+   "severity": "later",
+   "note": "Overhead lamp at centre lights nothing under it; the road is lit only by the e-rickshaw beam.",
+   "rule": "street_lights",
+   "task": "P2-565"
+  },
+  {
+   "view": "v23",
+   "class": "empty",
+   "severity": "later",
+   "note": "Road empty apart from one e-rickshaw.",
+   "task": "P3-025"
+  },
+  {
+   "view": "v24",
+   "class": "light_logic",
+   "severity": "gap",
+   "note": "Lamp pools on the forecourt are flat bright ellipses with hard edges.",
+   "rule": "street_lights"
+  },
+  {
+   "view": "v24",
+   "class": "light_logic",
+   "severity": "blocker",
+   "note": "Temple at top left is a flat orange glowing block.",
+   "rule": "glow_natural"
+  },
+  {
+   "view": "v24",
+   "class": "light_logic",
+   "severity": "blocker",
+   "note": "Lawn has a bright green glow patch under the lamps.",
+   "rule": "night_colour"
+  },
+  {
+   "view": "v25",
+   "class": "look_style",
+   "severity": "polish",
+   "note": "Haze washes the whole top-down frame to one tan hue; nothing has contrast.",
+   "rule": "far_haze"
+  },
+  {
+   "view": "v25",
+   "class": "half_done",
+   "severity": "later",
+   "note": "Old city fabric reads as pale boxes from 320 m.",
+   "rule": "houses",
+   "task": "P2-437"
+  },
+  {
+   "view": "v26",
+   "class": "look_style",
+   "severity": "polish",
+   "note": "Top-down dusk is grey-brown murk with no dusk colour; blocks unreadable.",
+   "rule": "dusk_life"
+  },
+  {
+   "view": "v27",
+   "class": "light_logic",
+   "severity": "polish",
+   "note": "Top-down night is so dark only lamp dots and the fort wash read.",
+   "rule": "dusk_life"
+  },
+  {
+   "view": "v28",
+   "class": "not_from_photos",
+   "severity": "later",
+   "note": "Market fronts at left are exposed brick with blank upper floors; photo 03 (2025-10) shows red-painted plaster with AC units, dishes and a welcome board.",
+   "rule": "wall_colour",
+   "task": "P2-756"
+  },
+  {
+   "view": "v28",
+   "class": "empty",
+   "severity": "later",
+   "note": "No parked cars or autos along the market kerb, no motorbikes on the footpath; photo 03 (2025-10).",
+   "task": "P2-432"
+  },
+  {
+   "view": "v28",
+   "class": "empty",
+   "severity": "blocker",
+   "note": "Ground under the trees is bare sand with one table stall; photo 04 (2025-10) shows tarp stalls with clothes and steel goods.",
+   "rule": "empty"
+  },
+  {
+   "view": "v28",
+   "class": "toy_prop",
+   "severity": "blocker",
+   "note": "Handcart at left with two loaf-shaped sacks.",
+   "rule": "toy"
+  },
+  {
+   "view": "v28",
+   "class": "look_style",
+   "severity": "blocker",
+   "note": "Near carriageway at right carries parallel tyre lines like rails."
+  },
+  {
+   "view": "v28",
+   "class": "too_clean",
+   "severity": "later",
+   "note": "Kerb and footpath clean, no litter band at the kerb foot that photo 05 (2025-10) shows.",
+   "rule": "paint_worn",
+   "task": "P2-754"
+  },
+  {
+   "view": "v28",
+   "class": "clone_pattern",
+   "severity": "later",
+   "note": "Crowns down the road are one repeated umbrella shape.",
+   "rule": "repeat",
+   "task": "P2-436"
+  },
+  {
+   "view": "v28",
+   "class": "not_from_photos",
+   "severity": "later",
+   "note": "Boards on the fronts are small plain bands.",
+   "rule": "boards",
+   "task": "P2-071"
+  },
+  {
+   "view": "v29",
+   "class": "empty",
+   "severity": "blocker",
+   "note": "Bare sand ground under the trees with one stall, as by day.",
+   "rule": "empty"
+  },
+  {
+   "view": "v29",
+   "class": "people",
+   "severity": "later",
+   "note": "Man at the stall is hunched with block arms; same dark skin on all figures.",
+   "rule": "body",
+   "task": "P2-709"
+  },
+  {
+   "view": "v29",
+   "class": "empty",
+   "severity": "later",
+   "note": "Only one red board lit; shop fronts barely glow at dusk.",
+   "task": "P2-435"
+  },
+  {
+   "view": "v29",
+   "class": "empty",
+   "severity": "later",
+   "note": "No parked vehicles at the market kerb.",
+   "task": "P2-432"
+  },
+  {
+   "view": "v29",
+   "class": "toy_prop",
+   "severity": "blocker",
+   "note": "Loaf-sack handcart at left.",
+   "rule": "toy"
+  },
+  {
+   "view": "v30",
+   "class": "light_logic",
+   "severity": "later",
+   "note": "Lamp at right lights little of the road; foreground dark.",
+   "rule": "street_lights",
+   "task": "P2-565"
+  },
+  {
+   "view": "v30",
+   "class": "empty",
+   "severity": "later",
+   "note": "Shop fronts at left dim.",
+   "task": "P2-435"
+  },
+  {
+   "view": "v30",
+   "class": "empty",
+   "severity": "blocker",
+   "note": "Bare sand foreground with one table stall.",
+   "rule": "empty"
+  },
+  {
+   "view": "v30",
+   "class": "toy_prop",
+   "severity": "blocker",
+   "note": "Loaf-sack handcart at left.",
+   "rule": "toy"
+  },
+  {
+   "view": "v31",
+   "class": "not_from_photos",
+   "severity": "blocker",
+   "note": "Temple corner is a long red arcaded block with chhatris; photo 02 (2025-10) shows the Jain Lal Mandir red shikhara spires over trees behind a red iron railing on a red-painted plinth wall with a banner arch. No railing here.",
+   "rule": "famous"
+  },
+  {
+   "view": "v31",
+   "class": "wrong_scale",
+   "severity": "blocker",
+   "note": "Blue direction sign carries tiny unreadable lines; photo 02 (2025-10) has a large four-script Netaji Subhash Marg board readable from the road.",
+   "rule": "scale"
+  },
+  {
+   "view": "v31",
+   "class": "people",
+   "severity": "later",
+   "note": "Woman in white near the camera has a square block torso and pinned arms; all skin one dark grey.",
+   "rule": "body",
+   "task": "P2-709"
+  },
+  {
+   "view": "v31",
+   "class": "empty",
+   "severity": "blocker",
+   "note": "Centre of the frame is a bare sand forecourt.",
+   "rule": "empty"
+  },
+  {
+   "view": "v31",
+   "class": "not_from_photos",
+   "severity": "later",
+   "note": "Old fronts behind are plain brick blocks; photo 05 (2025-10) shows peeling plaster and tarp awnings.",
+   "rule": "wall_colour",
+   "task": "P2-756"
+  },
+  {
+   "view": "v31",
+   "class": "too_clean",
+   "severity": "later",
+   "note": "Footpath slabs and kerb clean.",
+   "rule": "paint_worn",
+   "task": "P2-754"
+  },
+  {
+   "view": "v32",
+   "class": "not_from_photos",
+   "severity": "blocker",
+   "note": "Same arcaded block in place of the Lal Mandir with its railing (photo 02, 2025-10).",
+   "rule": "famous"
+  },
+  {
+   "view": "v32",
+   "class": "wrong_scale",
+   "severity": "blocker",
+   "note": "Direction sign text tiny and unreadable.",
+   "rule": "scale"
+  },
+  {
+   "view": "v32",
+   "class": "empty",
+   "severity": "blocker",
+   "note": "Bare dark sand forecourt across the centre.",
+   "rule": "empty"
+  },
+  {
+   "view": "v32",
+   "class": "people",
+   "severity": "later",
+   "note": "Figures at right stiff, one skin tone.",
+   "rule": "body",
+   "task": "P2-709"
+  },
+  {
+   "view": "v33",
+   "class": "light_logic",
+   "severity": "later",
+   "note": "Lamp at top left lights nothing on the footpath under it.",
+   "rule": "street_lights",
+   "task": "P2-565"
+  },
+  {
+   "view": "v33",
+   "class": "not_from_photos",
+   "severity": "blocker",
+   "note": "Arcaded block in place of the Lal Mandir and railing.",
+   "rule": "famous"
+  },
+  {
+   "view": "v33",
+   "class": "empty",
+   "severity": "later",
+   "note": "Shops far off dim.",
+   "task": "P2-435"
+  },
+  {
+   "view": "v34",
+   "class": "not_from_photos",
+   "severity": "blocker",
+   "note": "Temple at left is an arcaded colonial block with shikharas behind; photo 02 (2025-10) shows the Lal Mandir spires behind a red railing.",
+   "rule": "famous"
+  },
+  {
+   "view": "v34",
+   "class": "empty",
+   "severity": "later",
+   "note": "Half the frame is bare asphalt crossing; no cycle rickshaws, which photo 07 (2026-11-18) shows at the mouth.",
+   "task": "P2-432"
+  },
+  {
+   "view": "v34",
+   "class": "not_from_photos",
+   "severity": "later",
+   "note": "Fronts on the right are uniform four-storey brick blocks with small boards; photo 06 (2026-11-18) shows cream and yellow plaster fronts with stacked big boards.",
+   "rule": "wall_colour",
+   "task": "P2-756"
+  },
+  {
+   "view": "v34",
+   "class": "people",
+   "severity": "later",
+   "note": "Crowd at the mouth: one skin tone, stiff poses.",
+   "rule": "body",
+   "task": "P2-709"
+  },
+  {
+   "view": "v35",
+   "class": "light_logic",
+   "severity": "blocker",
+   "note": "Shikhara glows flat solid orange while the arcade below is dark; no floodlight source.",
+   "rule": "glow_natural"
+  },
+  {
+   "view": "v35",
+   "class": "light_logic",
+   "severity": "gap",
+   "note": "Foreground asphalt and fronts cast brown-orange; the stone loses its colour.",
+   "rule": "golden"
+  },
+  {
+   "view": "v35",
+   "class": "empty",
+   "severity": "later",
+   "note": "Crossing foreground empty.",
+   "task": "P2-432"
+  },
+  {
+   "view": "v36",
+   "class": "light_logic",
+   "severity": "blocker",
+   "note": "Shikhara flat orange emissive.",
+   "rule": "glow_natural"
+  },
+  {
+   "view": "v36",
+   "class": "light_logic",
+   "severity": "later",
+   "note": "Foreground asphalt dark.",
+   "rule": "street_lights",
+   "task": "P2-565"
+  },
+  {
+   "view": "v36",
+   "class": "toy_prop",
+   "severity": "gap",
+   "note": "Cycle rickshaw at right has a plain blue box seat and no canopy frame; photo 07 (2026-11-18) shows red seats and a metal canopy.",
+   "rule": "toy"
+  },
+  {
+   "view": "v37",
+   "class": "close_detail",
+   "severity": "gap",
+   "note": "Median bollards are plain stacked drums with no carved star motif; photo 07 (2026-11-18) shows octagonal carved sandstone with a star.",
+   "rule": "close_range"
+  },
+  {
+   "view": "v37",
+   "class": "too_clean",
+   "severity": "later",
+   "note": "Sandstone paving spotless and one tone, no stains or wear at the joints.",
+   "rule": "wear_soft",
+   "task": "P2-754"
+  },
+  {
+   "view": "v37",
+   "class": "empty",
+   "severity": "later",
+   "note": "No cycle rickshaws or vendors along this stretch; photo 07.",
+   "task": "P2-432"
+  },
+  {
+   "view": "v37",
+   "class": "not_from_photos",
+   "severity": "blocker",
+   "note": "Arcaded block at left in place of the Lal Mandir.",
+   "rule": "famous"
+  },
+  {
+   "view": "v37",
+   "class": "people",
+   "severity": "later",
+   "note": "Woman in yellow at left walks with stiff arms.",
+   "rule": "body",
+   "task": "P2-709"
+  },
+  {
+   "view": "v38",
+   "class": "light_logic",
+   "severity": "blocker",
+   "note": "Whole frame cast orange (scripted 74 percent warm): paving, fronts and sky edge all orange; owner photo 08 (2026-11-18) keeps the sandstone neutral.",
+   "rule": "golden"
+  },
+  {
+   "view": "v38",
+   "class": "light_logic",
+   "severity": "blocker",
+   "note": "Shikhara a flat orange glow.",
+   "rule": "glow_natural"
+  },
+  {
+   "view": "v39",
+   "class": "light_logic",
+   "severity": "blocker",
+   "note": "Shikhara a flat orange glow at night.",
+   "rule": "glow_natural"
+  },
+  {
+   "view": "v39",
+   "class": "half_done",
+   "severity": "later",
+   "note": "Shop interiors on the right are evenly lit bright boxes showing the whole inside.",
+   "task": "P2-435"
+  },
+  {
+   "view": "v39",
+   "class": "people",
+   "severity": "later",
+   "note": "Runner at left is a dark featureless body.",
+   "rule": "body",
+   "task": "P2-709"
+  },
+  {
+   "view": "v39",
+   "class": "light_logic",
+   "severity": "gap",
+   "note": "Sandstone floor one red-orange tone under white lamps.",
+   "rule": "night_colour"
+  },
+  {
+   "view": "v40",
+   "class": "people",
+   "severity": "later",
+   "note": "Woman in cream at right has bulged square shoulders and pinned arms; old man in stripes has smooth grey cap hair; all skin one dark grey.",
+   "rule": "body",
+   "task": "P2-709"
+  },
+  {
+   "view": "v40",
+   "class": "look_style",
+   "severity": "blocker",
+   "note": "Blocky white patches at the base of the red building on the right, hard edged, not soft damp or peel.",
+   "rule": "wear_soft"
+  },
+  {
+   "view": "v41",
+   "class": "people",
+   "severity": "later",
+   "note": "Rickshaw puller is a mannequin: faceless orange head, stick arms.",
+   "rule": "body",
+   "task": "P2-709"
+  },
+  {
+   "view": "v41",
+   "class": "people",
+   "severity": "later",
+   "note": "Woman close to the camera has a low detail face filling the near frame.",
+   "rule": "body",
+   "task": "P2-709"
+  },
+  {
+   "view": "v41",
+   "class": "look_style",
+   "severity": "blocker",
+   "note": "Same blocky white patches at the right building base.",
+   "rule": "wear_soft"
+  },
+  {
+   "view": "v42",
+   "class": "half_done",
+   "severity": "later",
+   "note": "Shop at left is a flat evenly lit bright box like a fridge.",
+   "task": "P2-435"
+  },
+  {
+   "view": "v42",
+   "class": "look_style",
+   "severity": "blocker",
+   "note": "Blocky white patches at the right building base.",
+   "rule": "wear_soft"
+  },
+  {
+   "view": "v42",
+   "class": "empty",
+   "severity": "later",
+   "note": "Walk to the fort empty at night.",
+   "task": "P3-028"
+  },
+  {
+   "view": "v43",
+   "class": "empty",
+   "severity": "later",
+   "note": "Forecourt crowd thin; photo p2 (2023-11-29) shows a dense crowd on the paving.",
+   "task": "P2-432"
+  },
+  {
+   "view": "v43",
+   "class": "half_done",
+   "severity": "gap",
+   "note": "Low plain brown sheds flank the court on both sides: boxes with no openings.",
+   "rule": "finished"
+  },
+  {
+   "view": "v43",
+   "class": "not_from_photos",
+   "severity": "gap",
+   "note": "Lawns with benches flank the approach; photo p2 (2023-11-29) shows paving with parked cars and scaffolds at the sides.",
+   "rule": "photo_match"
+  },
+  {
+   "view": "v43",
+   "class": "too_clean",
+   "severity": "later",
+   "note": "Paving slabs spotless; photo p2 has litter on the forecourt.",
+   "rule": "wear_soft",
+   "task": "P2-754"
+  },
+  {
+   "view": "v43",
+   "class": "close_detail",
+   "severity": "gap",
+   "note": "Lahori Gate reads low and flat at the far end; chhatris and arch carry no relief against photo p2 (2023-11-29).",
+   "rule": "close_landmark"
+  },
+  {
+   "view": "v43",
+   "class": "look_style",
+   "severity": "later",
+   "note": "Flag on the gate is a stiff card.",
+   "rule": "motion",
+   "task": "P2-058"
+  },
+  {
+   "view": "v44",
+   "class": "half_done",
+   "severity": "gap",
+   "note": "Plain brown sheds both sides.",
+   "rule": "finished"
+  },
+  {
+   "view": "v44",
+   "class": "empty",
+   "severity": "later",
+   "note": "Thin crowd at dusk.",
+   "task": "P2-432"
+  },
+  {
+   "view": "v45",
+   "class": "light_logic",
+   "severity": "gap",
+   "note": "Wall washed in spaced pink pools along its length; night photo p1 (2023-05-08) shows one even orange wash.",
+   "rule": "light_source"
+  },
+  {
+   "view": "v45",
+   "class": "empty",
+   "severity": "later",
+   "note": "Few people on the forecourt at night.",
+   "task": "P3-028"
+  },
+  {
+   "view": "v46",
+   "class": "toy_prop",
+   "severity": "blocker",
+   "note": "Bus behind the median is a green box.",
+   "rule": "toy"
+  },
+  {
+   "view": "v46",
+   "class": "people",
+   "severity": "blocker",
+   "note": "Auto at right drives with an empty driver seat."
+  },
+  {
+   "view": "v46",
+   "class": "empty",
+   "severity": "gap",
+   "note": "Half the frame is bare asphalt: no markings, crossing or signal for a junction view.",
+   "rule": "empty"
+  },
+  {
+   "view": "v46",
+   "class": "not_from_photos",
+   "severity": "later",
+   "note": "Market front hidden behind trees, barely readable.",
+   "rule": "wall_colour",
+   "task": "P2-756"
+  },
+  {
+   "view": "v47",
+   "class": "toy_prop",
+   "severity": "later",
+   "note": "White car at right has black windows with flat red patches.",
+   "rule": "toy",
+   "task": "P2-454"
+  },
+  {
+   "view": "v47",
+   "class": "floating",
+   "severity": "later",
+   "note": "White car sits with no contact shadow under it.",
+   "task": "P2-639"
+  },
+  {
+   "view": "v48",
+   "class": "light_logic",
+   "severity": "blocker",
+   "note": "Median soil lit orange, frame scripted 77 percent warm (night limit 60).",
+   "rule": "night_colour"
+  },
+  {
+   "view": "v48",
+   "class": "empty",
+   "severity": "later",
+   "note": "Road empty at night.",
+   "task": "P3-025"
+  },
+  {
+   "view": "v48",
+   "class": "light_logic",
+   "severity": "later",
+   "note": "Road foreground dark brown.",
+   "rule": "street_lights",
+   "task": "P2-565"
+  },
+  {
+   "view": "v49",
+   "class": "empty",
+   "severity": "later",
+   "note": "No auto rank and no fence at the stand.",
+   "task": "P2-432"
+  },
+  {
+   "view": "v49",
+   "class": "people",
+   "severity": "blocker",
+   "note": "Auto in the foreground moves with no driver in the seat."
+  },
+  {
+   "view": "v49",
+   "class": "not_from_photos",
+   "severity": "blocker",
+   "note": "No agave or palms behind a low red wall, no billboards on scaffolds; photo 01 (2025-10).",
+   "rule": "photo_match"
+  },
+  {
+   "view": "v49",
+   "class": "not_from_photos",
+   "severity": "later",
+   "note": "No blue SUBWAY board or subway entry shed; photo 01 (2025-10).",
+   "rule": "photo_match",
+   "task": "P3-015"
+  },
+  {
+   "view": "v49",
+   "class": "half_done",
+   "severity": "gap",
+   "note": "Plain brick box building in front of the fort.",
+   "rule": "finished"
+  },
+  {
+   "view": "v50",
+   "class": "light_logic",
+   "severity": "blocker",
+   "note": "Temple at left glows flat orange.",
+   "rule": "glow_natural"
+  },
+  {
+   "view": "v50",
+   "class": "empty",
+   "severity": "later",
+   "note": "No auto rank at the stand.",
+   "task": "P2-432"
+  },
+  {
+   "view": "v51",
+   "class": "light_logic",
+   "severity": "blocker",
+   "note": "Temple at left glows flat orange.",
+   "rule": "glow_natural"
+  },
+  {
+   "view": "v51",
+   "class": "empty",
+   "severity": "later",
+   "note": "Road and stand empty at night.",
+   "task": "P2-432"
+  },
+  {
+   "view": "v52",
+   "class": "clone_pattern",
+   "severity": "blocker",
+   "note": "Two identical handcarts with identical yellow sacks on the fort-side footpath.",
+   "rule": "repeat"
+  },
+  {
+   "view": "v52",
+   "class": "not_from_photos",
+   "severity": "blocker",
+   "note": "Fort side has no red-painted wall with agave and palms; photo 01 (2025-10).",
+   "rule": "photo_match"
+  },
+  {
+   "view": "v52",
+   "class": "empty",
+   "severity": "later",
+   "note": "Road ahead nearly empty.",
+   "task": "P3-025"
+  },
+  {
+   "view": "v52",
+   "class": "too_clean",
+   "severity": "later",
+   "note": "Lane dashes crisp and fresh.",
+   "rule": "paint_worn",
+   "task": "P2-754"
+  },
+  {
+   "view": "v53",
+   "class": "clone_pattern",
+   "severity": "blocker",
+   "note": "Same two identical handcarts.",
+   "rule": "repeat"
+  },
+  {
+   "view": "v54",
+   "class": "clone_pattern",
+   "severity": "blocker",
+   "note": "Same two identical handcarts.",
+   "rule": "repeat"
+  },
+  {
+   "view": "b01_out_day",
+   "class": "empty",
+   "severity": "later",
+   "note": "Market gali by day with no person or vehicle.",
+   "task": "P2-439"
+  },
+  {
+   "view": "b01_in_night",
+   "class": "empty",
+   "severity": "later",
+   "note": "Gali at night: all shutters down, nobody.",
+   "task": "P2-435"
+  },
+  {
+   "view": "b02_out_day",
+   "class": "clone_pattern",
+   "severity": "gap",
+   "note": "The same red and yellow wholesale board repeats on many fronts across the road.",
+   "rule": "repeat"
+  },
+  {
+   "view": "b02_out_day",
+   "class": "urban_logic",
+   "severity": "gap",
+   "note": "Single Delhi Police barricade on the sand closing nothing.",
+   "rule": "layout"
+  },
+  {
+   "view": "b02_in_day",
+   "class": "urban_logic",
+   "severity": "gap",
+   "note": "Road ends in a closed square of shutters with no gate, gali or reason.",
+   "rule": "layout"
+  },
+  {
+   "view": "b02_in_day",
+   "class": "urban_logic",
+   "severity": "later",
+   "note": "Every shutter down at midday.",
+   "task": "P2-562"
+  },
+  {
+   "view": "b03_out_day",
+   "class": "clone_pattern",
+   "severity": "gap",
+   "note": "Rows of identical flat umbrella crowns.",
+   "rule": "repeat"
+  },
+  {
+   "view": "b03_in_day",
+   "class": "empty",
+   "severity": "gap",
+   "note": "Open tan ground with nobody on it.",
+   "rule": "empty"
+  },
+  {
+   "view": "b04_out_day",
+   "class": "half_done",
+   "severity": "gap",
+   "note": "Inside the fort compound: bare paving to the wall and one box building.",
+   "rule": "finished"
+  },
+  {
+   "view": "b04_out_day",
+   "class": "look_style",
+   "severity": "gap",
+   "note": "Fort wall inside face carries a blocky low-res brick texture.",
+   "rule": "flat_colour"
+  },
+  {
+   "view": "b04_in_day",
+   "class": "half_done",
+   "severity": "gap",
+   "note": "Same bare compound, sheds far off.",
+   "rule": "finished"
+  },
+  {
+   "view": "b05_out_day",
+   "class": "half_done",
+   "severity": "gap",
+   "note": "Lahori Gate massing cut off with a sloped end; cream sheds with black hole windows.",
+   "rule": "finished"
+  },
+  {
+   "view": "b05_in_day",
+   "class": "flat_surface",
+   "severity": "gap",
+   "note": "Shed at left blotchy noise plaster; compound bare.",
+   "rule": "flat_colour"
+  },
+  {
+   "view": "t01",
+   "class": "wrong_district",
+   "severity": "gap",
+   "note": "No colonial church or college fronts on the route: the named marker is missing.",
+   "rule": "district"
+  },
+  {
+   "view": "t01_f30",
+   "class": "clone_pattern",
+   "severity": "gap",
+   "note": "Identical flat acacia crowns in rows down the median.",
+   "rule": "repeat"
+  },
+  {
+   "view": "t01_f52",
+   "class": "wrong_district",
+   "severity": "gap",
+   "note": "After the rail bridges brick blocks turn into grey concrete slabs at once: a kit line.",
+   "rule": "district"
+  },
+  {
+   "view": "t01_f65",
+   "class": "empty",
+   "severity": "gap",
+   "note": "Wide road across tan desert with no traffic.",
+   "rule": "empty"
+  },
+  {
+   "view": "t01_f79",
+   "class": "urban_logic",
+   "severity": "gap",
+   "note": "Box gantry over the road with no stairs or sign.",
+   "rule": "layout"
+  }
+ ],
+ "logic": [
+  {
+   "heading": "1. Light and shadow",
+   "ok": false,
+   "answer": "Fails. The temple shikhara is a flat orange emissive at dusk and night (v35, v36, v38, v39, v50, v51). Dusk and night frames cast orange (v38 74 percent, v48 77 percent). The lawn glows green at night (v22, v23, v24). The fort wash comes in spaced pools (v06, v45). Near lamps light no road (v04, v11, v23). Day sun shadows agree (v14, v46).",
+   "views": [
+    "v35",
+    "v38",
+    "v48",
+    "v22",
+    "v23",
+    "v45",
+    "v04",
+    "v11"
+   ]
+  },
+  {
+   "heading": "2. Gravity and support",
+   "ok": true,
+   "answer": "Holds in what I could see. Carts, bins, barricades and bollards stand on the ground. Wires sag pole to pole (v02, v28). One black rod ends in the air at top left in v10. Every other fitting has a support.",
+   "views": [
+    "v02",
+    "v07",
+    "v28",
+    "v43",
+    "v10"
+   ]
+  },
+  {
+   "heading": "3. Scale and proportion",
+   "ok": false,
+   "answer": "Fails. The blue direction sign text is tiny at road distance (v31, v32). Lahori Gate reads low against the forecourt (v43). Bollards, carts, autos and people are in range (v07, v49, v40).",
+   "views": [
+    "v31",
+    "v32",
+    "v43",
+    "v07",
+    "v49"
+   ]
+  },
+  {
+   "heading": "4. Cause and effect in wear and weather",
+   "ok": false,
+   "answer": "Fails. Kerb stripes and lane paint are crisp (v01, v13, v52). The sandstone paving is spotless (v37, v43). Blocky white patches sit at a wall base (v40, v42). Shutters are all down at midday (b02_in_day). Haze grows with distance correctly (v03, v15).",
+   "views": [
+    "v01",
+    "v37",
+    "v40",
+    "v52",
+    "b02_in_day"
+   ]
+  },
+  {
+   "heading": "5. Urban logic",
+   "ok": false,
+   "answer": "Fails. The market side is bare sand where the tarp market stands (v01, v13, v21, v28). The Lal Mandir and its railing are replaced by an arcaded block (v31, v34). Lone barricades close nothing (v13, b02_out_day). A road ends in a closed shutter square (b02_in_day). No autos queue at the stand (v49). Roofs are bare (v03, v18).",
+   "views": [
+    "v13",
+    "v28",
+    "v31",
+    "v34",
+    "v49",
+    "b02_in_day",
+    "v18"
+   ]
+  },
+  {
+   "heading": "6. Physics in motion",
+   "ok": false,
+   "answer": "Fails. Autos move with an empty driver seat (v46, v49). The fort flag is a stiff card (v43). Cars sit with no contact shadow (v47). The other traffic sits on its wheels (v50, v53).",
+   "views": [
+    "v46",
+    "v49",
+    "v43",
+    "v47",
+    "v53"
+   ]
+  }
+ ],
+ "objects": [
+  {
+   "id": "kit_blank",
+   "view": "v13",
+   "scores": {
+    "shape": 4,
+    "size": 6,
+    "material": 4.5,
+    "wear": 3,
+    "detail": 3,
+    "mounting": 6,
+    "light": 5,
+    "game": 4,
+    "consistency": 5
+   },
+   "note": "Blank brick upper bays with no AC, dish, pipe or stain.",
+   "worst": "detail",
+   "min": 3
+  },
+  {
+   "id": "kit_window",
+   "view": "v01",
+   "scores": {
+    "shape": 4,
+    "size": 6,
+    "material": 4.5,
+    "wear": 3,
+    "detail": 3,
+    "mounting": 6,
+    "light": 5,
+    "game": 4,
+    "consistency": 5
+   },
+   "note": "Plain dark holes in exposed brick, no grille, chhajja or frame; photo 03 shows grilled windows on painted plaster.",
+   "worst": "detail",
+   "min": 3
+  },
+  {
+   "id": "kit_door",
+   "view": "v01",
+   "scores": {
+    "shape": 5,
+    "size": 6.5,
+    "material": 4,
+    "wear": 3.5,
+    "detail": 3.5,
+    "mounting": 6,
+    "light": 5,
+    "game": 4.5,
+    "consistency": 5
+   },
+   "note": "Flat single-colour blue and red door panels, no frame wear or hardware.",
+   "worst": "detail",
+   "min": 3.5
+  },
+  {
+   "id": "kit_band",
+   "view": "v28",
+   "scores": {
+    "shape": 5.5,
+    "size": 5,
+    "material": 5,
+    "wear": 4,
+    "detail": 4,
+    "mounting": 6.5,
+    "light": 5,
+    "game": 5,
+    "consistency": 5
+   },
+   "note": "Small plain bands with tiny text; no stacked flex, phone numbers or glow.",
+   "worst": "detail",
+   "min": 4
+  },
+  {
+   "id": "kit_parapet",
+   "view": "v03",
+   "scores": {
+    "shape": 5,
+    "size": 6.5,
+    "material": 5,
+    "wear": 4,
+    "detail": 4.5,
+    "mounting": 6,
+    "light": 5.5,
+    "game": 5,
+    "consistency": 5
+   },
+   "note": "Flat roof edges, a few rails, roofs otherwise bare.",
+   "worst": "wear",
+   "min": 4
+  },
+  {
+   "id": "kit_balcony",
+   "view": "b02_in_day",
+   "scores": {
+    "shape": 6,
+    "size": 6.5,
+    "material": 5.5,
+    "wear": 4.5,
+    "detail": 5.5,
+    "mounting": 6.5,
+    "light": 6,
+    "game": 5.5,
+    "consistency": 5
+   },
+   "note": "Rails and slabs read, identical rows across the facade, clean.",
+   "worst": "wear",
+   "min": 4.5
+  },
+  {
+   "id": "kit_rail",
+   "view": "b02_in_day",
+   "scores": {
+    "shape": 6,
+    "size": 6.5,
+    "material": 6,
+    "wear": 4.5,
+    "detail": 6,
+    "mounting": 6.5,
+    "light": 6,
+    "game": 6,
+    "consistency": 6
+   },
+   "note": "Thin balcony rails read; no rust.",
+   "worst": "wear",
+   "min": 4.5
+  },
+  {
+   "id": "kit_shop",
+   "view": "v07",
+   "scores": {
+    "shape": 6,
+    "size": 6,
+    "material": 5.5,
+    "wear": 4.5,
+    "detail": 5.5,
+    "mounting": 6.5,
+    "light": 5.5,
+    "game": 5.5,
+    "consistency": 5.5
+   },
+   "note": "Open bays with goods racks, awnings; goods rows thin against GTA shot 01.",
+   "worst": "wear",
+   "min": 4.5
+  },
+  {
+   "id": "kit_stack",
+   "view": "b02_out_day",
+   "scores": {
+    "shape": 6,
+    "size": 6,
+    "material": 6,
+    "wear": 5,
+    "detail": 6,
+    "mounting": 6.5,
+    "light": 6,
+    "game": 6,
+    "consistency": 4.5
+   },
+   "note": "Stacked boards read as Indian flex, but the same board repeats across fronts.",
+   "worst": "consistency",
+   "min": 4.5
+  },
+  {
+   "id": "wall_chain",
+   "view": "v37",
+   "scores": {
+    "shape": 6,
+    "size": 6,
+    "material": 5.5,
+    "wear": 4.5,
+    "detail": 5.5,
+    "mounting": 6,
+    "light": 6,
+    "game": 5.5,
+    "consistency": 6
+   },
+   "note": "Green mesh round the median matches photo 06; clean and flat.",
+   "worst": "wear",
+   "min": 4.5
+  },
+  {
+   "id": "kit_ac",
+   "view": "b02_out_day",
+   "scores": {
+    "shape": 6,
+    "size": 6.5,
+    "material": 6,
+    "wear": 5,
+    "detail": 5.5,
+    "mounting": 5.5,
+    "light": 6,
+    "game": 6,
+    "consistency": 6
+   },
+   "note": "Unit on a bracket, no drip pipe or stain under it.",
+   "worst": "wear",
+   "min": 5
+  },
+  {
+   "id": "kit_blade",
+   "view": "b01_out_day",
+   "scores": {
+    "shape": 6.5,
+    "size": 6.5,
+    "material": 6,
+    "wear": 5,
+    "detail": 6,
+    "mounting": 6.5,
+    "light": 6,
+    "game": 6.5,
+    "consistency": 6
+   },
+   "note": "Vertical blades on brackets with scripts; clean.",
+   "worst": "wear",
+   "min": 5
+  },
+  {
+   "id": "kit_cables",
+   "view": "v28",
+   "scores": {
+    "shape": 6,
+    "size": 6,
+    "material": 6,
+    "wear": 5,
+    "detail": 6,
+    "mounting": 5,
+    "light": 6,
+    "game": 6,
+    "consistency": 6
+   },
+   "note": "Bundles sag from the pole; ends leave the frame, density below photo 02.",
+   "worst": "mounting",
+   "min": 5
+  },
+  {
+   "id": "kit_upboards",
+   "view": "v37",
+   "scores": {
+    "shape": 6,
+    "size": 6,
+    "material": 6,
+    "wear": 5,
+    "detail": 5.5,
+    "mounting": 6.5,
+    "light": 6,
+    "game": 6,
+    "consistency": 6
+   },
+   "note": "Upper boards on the Chowk fronts, clean and even.",
+   "worst": "wear",
+   "min": 5
+  },
+  {
+   "id": "kit_vboard",
+   "view": "b01_out_day",
+   "scores": {
+    "shape": 6.5,
+    "size": 6.5,
+    "material": 6,
+    "wear": 5,
+    "detail": 6,
+    "mounting": 6.5,
+    "light": 6.5,
+    "game": 6.5,
+    "consistency": 6
+   },
+   "note": "Vertical boards lit at night in b01_out_night; little wear.",
+   "worst": "wear",
+   "min": 5
+  },
+  {
+   "id": "veg_bush_hedge",
+   "view": "v20",
+   "scores": {
+    "shape": 5,
+    "size": 6,
+    "material": 5,
+    "wear": 5,
+    "detail": 5,
+    "mounting": 6,
+    "light": 5,
+    "game": 5,
+    "consistency": 5.5
+   },
+   "note": "Round leaf-card clumps on the median, same blob repeated.",
+   "worst": "detail",
+   "min": 5
+  }
+ ],
+ "boundaries": [
+  {
+   "id": "b01",
+   "neighbour": "PD-02",
+   "name": "Chandni Chowk, east half",
+   "shots": 4,
+   "oneLevel": true,
+   "kitChange": false,
+   "pass": true,
+   "note": "Both ways the same grey plaster old city kit with stacked boards and shop rooms, day and night; no line. Gali empty of people."
+  },
+  {
+   "id": "b02",
+   "neighbour": "PD-05",
+   "name": "Jhalar Bazaar and Kucha Zargaran",
+   "shots": 4,
+   "oneLevel": true,
+   "kitChange": false,
+   "pass": true,
+   "note": "Same kit both ways. The in view ends in a closed shutter square, the out view repeats one board across fronts. Those are faults, but not a fidelity line."
+  },
+  {
+   "id": "b03",
+   "neighbour": "PD-08",
+   "name": "Jama Masjid, steps and gates",
+   "shots": 4,
+   "oneLevel": true,
+   "kitChange": false,
+   "pass": true,
+   "note": "Both ways tan open ground, the same umbrella trees and grey boxes. Equally thin on each side. Jama Masjid not in frame."
+  },
+  {
+   "id": "b04",
+   "neighbour": "PD-10",
+   "name": "Sitara Bazaar and the Itwar Bazaar ground",
+   "shots": 4,
+   "oneLevel": true,
+   "kitChange": false,
+   "pass": true,
+   "note": "Fallback inside the fort compound. Bare paving and the blocky wall texture on both sides: one level, the bare level. Passes only because both sides are equally unfinished."
+  },
+  {
+   "id": "b05",
+   "neighbour": "PD-S1",
+   "name": "Red Fort: Lahori Gate, the covered bazaar, the ramparts",
+   "shots": 4,
+   "oneLevel": false,
+   "kitChange": false,
+   "pass": false,
+   "note": "PD-01 forecourt kerb, worn bollards and barricades in front. Beyond the line, set-side cream sheds with black hole windows and a Lahori Gate massing cut off with a sloped end. A finished level next to blockout in one view."
+  }
+ ],
+ "transitions": [
+  {
+   "id": "t01",
+   "from": "Purani Dilli",
+   "to": "Kashmere Gate",
+   "crosses": "Lothian Road under the rail bridges",
+   "other": "KG-S1",
+   "frames": 80,
+   "line": true,
+   "blend": false,
+   "marker": false,
+   "oneCity": false,
+   "pass": false,
+   "note": "Red brick bazaar blocks on tan ground until the rail bridges (f00 to f38). A camera frame on the rail deck (f41). Then grey concrete slabs at once (f44 to f79): a kit line at the bridges with no height or plot blend. No colonial church or college fronts appear. Empty multilane roads across tan desert (f61 to f69) read as no city."
+  }
+ ],
+ "missing": [
+  {
+   "what": "the last accepted state of the zone",
+   "why": "no report has made this zone final yet: every view is judged against the target and the photos only",
+   "blocksFinal": false
+  },
+  {
+   "what": "the owner's game frames for shot numbers 01, 02, 03, 22, 31, 32, 35",
+   "why": "waiting for the owner's frame: judged on the photos and the game shot",
+   "blocksFinal": false
+  },
+  {
+   "what": "a content photo of the street for dusk",
+   "why": "A dated dusk photo of Netaji Subhash Marg at the crossing (the fort side and the market front with lights coming on). Until one exists, dusk content is the day photos of the street plus the Chowk view frame; requested from the owner through P2-187.",
+   "blocksFinal": false
+  }
+ ]
+}
