@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:19.460Z",
+  "updated": "2026-12-01T20:15:19.688Z",
   "phases": [
     {
       "id": "P0",
@@ -23247,10 +23247,10 @@
       "started": "2026-11-27T14:58:42.720Z",
       "partial": {
         "at": "2026-11-27T16:00:29.981Z",
-        "reason": "city_join_drive 2 of 44 drives not clean (a frame turn path cutting its own footpath corner; one drive stuck on pilot road); boot cost only measured under load. Forced past the lane limit: the follow-up P2-573 already carries these contacts",
+        "reason": "Parked by the golden street finish freeze (RP-159, DEFERRED.md); legacy so it holds no golden work. Was: city_join_drive 2 of 44 drives not clean (a frame turn path cutting its own footpath corner; one drive stuck on pilot road); boot cost only measured under load. Forced past the lane limit: the follow-up P2-573 already carries these contacts",
         "followup": "P2-573",
         "lane": "map",
-        "forced": true
+        "legacy": true
       },
       "summary": "rimcarve.ts carves the frame road through the pilot floor, colliders and ground region at the 44 bridged ends (17 rim tiles cut, 182 m2 of pilot floor removed); a frame barrier across a pilot lane open to a vehicle it stops is never built (M1147 and 5 more sites); composite index rows carry overhangM; the join drive fixture drives both-ways lanes from the right end. city_join_drive: 42 of 44 clean (was 34 with violations); cityjoin 44 of 44 bridges at 0.000 m; composite hash repeatable 1afa089160c8bc; boot +81 ms (provisional). Checked (orchestrator): rimcarve tests 9/9, join_end shot read.",
       "done": "2026-11-27T16:00:29.981Z",
