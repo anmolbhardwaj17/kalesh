@@ -295,7 +295,9 @@ vec3 skin_of(vec3 base, vec4 lay, vec2 uv, float dist, out float rough, out vec2
 			tan_k = smoothstep(0.46, 0.46 + 0.015 / (0.24 * h) * 2.0, share);
 		}
 	}
-	return skin_albedo(base, uv, p, lay.g, lay.b, tan_k, lay.a, blush_k, sheen_k, dist, rough, bend);
+	// P2-738: the arms, hands, legs and feet keep only a share of the pore normal (skin.gdshaderinc SKIN_LIMB_BEND)
+	float limb = (is_region(3.0) || is_region(4.0) || is_region(5.0) || is_region(6.0)) ? 1.0 : 0.0;
+	return skin_albedo(base, uv, p, lay.g, lay.b, tan_k, lay.a, blush_k, sheen_k, limb, dist, rough, bend);
 }
 
 void fragment() {

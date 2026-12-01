@@ -52,6 +52,14 @@ describe('poses', () => {
     expect(j.target).toEqual([0, -1.5, -10]);
     expect(j.player).toEqual([0, 0, 14]);
   });
+  it('passes a people sheet pose through and refuses one with no camera (P2-738)', () => {
+    const q = { bodies: ['mh_male_o1m'], pos: [0, 1.5, 1.5], target: [0, 1.4, 0], skin: [[0.5, 0.15, 0, 0]] };
+    const j = jobOf({ id: 'x', pose: { sheet: q, fov: 38 } });
+    expect(j.sheet).toEqual(q);
+    expect(j.fov).toBe(38);
+    expect(j.ground).toBe(false);
+    expect(() => jobOf({ id: 'y', pose: { sheet: { bodies: ['a'] } } })).toThrow(/pose.sheet/);
+  });
   it('shares the reality match poses', () => {
     const rj = { jobs: [{ id: 'kit_door', player: [1, 2, 3], views: { d2: { pos: [0, 1, 0], target: [0, 1, 5] } } }] };
     expect(jobOf({ id: 'x', pose: { reality: { id: 'kit_door', view: 'd2' } } }, rj)).toMatchObject({ pos: [0, 1, 0], player: [1, 2, 3] });

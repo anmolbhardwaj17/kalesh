@@ -155,6 +155,13 @@ static func _uneven(cells: Array) -> bool:
 ## A still sheet of people (a look check, the reality shots): a grid of `n` people from `at`, each on the next clip
 ## of `clips` and a look drawn for it. {people: [{id, body, look, key, clip, pos, height}], info} or {cleared}.
 func _make_sheet(o: Dictionary) -> Dictionary:
+	# (P2-738) `layers` with `keep` true: the skin layers of the sheet as it stands switched off or on, nothing rebuilt
+	# (the cost probe alternates on and off on one unchanged scene)
+	if bool(o.get("keep", false)) and o.has("layers") and _sheet != null and is_instance_valid(_sheet):
+		var kept := _sheet as CrowdBodies
+		for b: String in kept.body_ids:
+			(kept.bodies[b].material as ShaderMaterial).set_shader_parameter("skin_layers", float(o.layers))
+		return {"layers": float(o.layers), "kept": true}
 	if _sheet != null and is_instance_valid(_sheet):
 		SimClock.sim_tick.disconnect(_tick_sheet)
 		_sheet.get_parent().remove_child(_sheet)

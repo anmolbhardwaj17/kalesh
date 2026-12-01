@@ -108,7 +108,8 @@ async function take(j, pos, target) {
     await D.hold({ release: true });
   } else await S.shot(j.key);
 }
-const plain = jobs.filter((j) => !j.lead && !j.ride).sort((a, b) => a.hour - b.hour);
+const plain = jobs.filter((j) => !j.lead && !j.ride && !j.sheet).sort((a, b) => a.hour - b.hour);
+const sheets = jobs.filter((j) => j.sheet);
 const rides = jobs.filter((j) => j.ride).sort((a, b) => a.hour - b.hour);
 const leads = jobs.filter((j) => j.lead);
 // camera sides round a body facing compass heading h (radians): f forward, r its right (tools/benchmark/board.mjs RIDE_DIRS)
@@ -229,7 +230,30 @@ if (leads.length) {
     done.push(j.key);
   }
 }
+// P2-738: people sheets in the course scene (the skin lineup): last, since they leave the city
+if (sheets.length) {
+  await D.setCamera(null);
+  await D.load('course');
+  await S.frames(3);
+  D.hud(false);
+  hour = null;
+  for (const j of sheets) {
+    const Q = j.sheet;
+    await atHour(j.hour);
+    await D.setCamera({ pos: Q.pos, target: Q.target, ...(j.fov ? { fov: j.fov } : {}) });
+    await D.hold({ at: D.clock().t + 1e-4 });
+    await S.until(() => D.hold().paused, { sim: 2, label: `${j.key}: hold` });
+    const r = await D.people('sheet', { at: Q.at || [-150, 0, 4], bodies: Q.bodies, n: Q.bodies.length, cols: Q.cols || Q.bodies.length, spacing: Q.spacing || 0.62, clips: [Q.clip || 'idle_a'], phase: Q.phase || 0, rest: true, heading: Q.heading ?? 180, turns: Q.turns || [], skin: Q.skin || [] });
+    if (!r || r.error) problems.push(`${j.key}: people sheet ${JSON.stringify(r)}`);
+    await S.frames(4);
+    await S.shot(j.key);
+    await D.people('sheet', { clear: true });
+    await D.hold({ release: true });
+    done.push(j.key);
+  }
+}
 await D.setCamera(null);
-const info = await D.stream('info');
+// (a sheet job left the city for the course scene: its tiles were read before that)
+const info = sheets.length ? {} : await D.stream('info');
 if (info.errors && info.errors.length) problems.push(`tile errors: ${info.errors.join('; ')}`);
 return problems.length ? S.failed(problems.join('; '), { done, ground, ...(LIFE ? { life } : {}) }) : S.ok({ done, ground, ...(LIFE ? { life } : {}) });

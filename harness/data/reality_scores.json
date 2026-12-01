@@ -5156,12 +5156,12 @@
     },
     {
       "id": "crowd_man_a",
-      "task": "P2-704",
+      "task": "P2-738",
       "date": "2026-12-01",
       "scorer": "builder",
       "verified": false,
       "by": "builder",
-      "commit": "4029102c8",
+      "commit": "a73bb7c9b",
       "sheet": "harness/reports/reality/crowd_man_a.jpg",
       "refs": [
         "harness/design/reference/reality/crowd_man_a/06.jpg",
@@ -5171,18 +5171,18 @@
         "shape": 6.5,
         "size": 7.5,
         "material": 7,
-        "wear": 6.5,
+        "wear": 7,
         "detail": 7,
         "mounting": 7,
-        "light": 6.5,
+        "light": 7,
         "game": 7
       },
-      "average": 6.88,
+      "average": 7,
       "meets": false,
       "pass": false,
-      "notes": "round 2: native pore normal and micro map, sheen, age spots, tan line at the sleeve hem, hue matched; still bald and eyeless (P2-705), dusk faces dark (P2-738)",
+      "notes": "P2-738: own cheek within 4.3 percent of every swatch, dusk faces lit (lowest cheek 0.279), no fur on the forearms; still bald and eyeless",
       "status": "redo",
-      "round": 3,
+      "round": 4,
       "history": [
         {
           "date": "2026-11-20",
@@ -5217,17 +5217,34 @@
             "light": 7,
             "game": 6.5
           }
+        },
+        {
+          "date": "2026-12-01",
+          "scorer": "builder",
+          "by": "builder",
+          "average": 6.88,
+          "pass": false,
+          "scores": {
+            "shape": 6.5,
+            "size": 7.5,
+            "material": 7,
+            "wear": 6.5,
+            "detail": 7,
+            "mounting": 7,
+            "light": 6.5,
+            "game": 7
+          }
         }
       ]
     },
     {
       "id": "crowd_woman_a",
-      "task": "P2-704",
+      "task": "P2-738",
       "date": "2026-12-01",
       "scorer": "builder",
       "verified": false,
       "by": "builder",
-      "commit": "4029102c8",
+      "commit": "a73bb7c9b",
       "sheet": "harness/reports/reality/crowd_woman_a.jpg",
       "refs": [
         "harness/design/reference/reality/crowd_woman_a/01.jpg",
@@ -5237,8 +5254,8 @@
         "shape": 6.5,
         "size": 7.5,
         "material": 7,
-        "wear": 6.5,
-        "detail": 7,
+        "wear": 7,
+        "detail": 6.5,
         "mounting": 7,
         "light": 7,
         "game": 7
@@ -5246,9 +5263,9 @@
       "average": 6.94,
       "meets": false,
       "pass": false,
-      "notes": "round 2: light tones no longer orange (hue calibrated, t1 photo replaced), pores and sheen at 1.5 m; bald, eyeless",
+      "notes": "P2-738: own cheek within 1.5 percent of every swatch, dusk faces lit, arms smooth; still bald and eyeless",
       "status": "redo",
-      "round": 3,
+      "round": 4,
       "history": [
         {
           "date": "2026-11-20",
@@ -5282,6 +5299,23 @@
             "mounting": 7,
             "light": 7,
             "game": 6.5
+          }
+        },
+        {
+          "date": "2026-12-01",
+          "scorer": "builder",
+          "by": "builder",
+          "average": 6.94,
+          "pass": false,
+          "scores": {
+            "shape": 6.5,
+            "size": 7.5,
+            "material": 7,
+            "wear": 6.5,
+            "detail": 7,
+            "mounting": 7,
+            "light": 7,
+            "game": 7
           }
         }
       ]

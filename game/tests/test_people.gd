@@ -552,6 +552,11 @@ func test_skin_dial_and_layers() -> void:
 	var w := Looks.with_skin(d, p.texels, [1.0, 0.5, 0.8, 0.2])
 	t.ok(Color(w[0].r, w[0].g, w[0].b).is_equal_approx(Color(b.r, b.g, b.b)) and is_equal_approx(w[10].g, 0.5) and is_equal_approx(w[10].b, 0.8), "a hand set skin lands in the row")
 	t.ok(CrowdSkin.skin_age("mh_male_old_o1m") == 1.0 and CrowdSkin.skin_age("mh_kid_boy") == 0.0 and CrowdSkin.skin_age("mh_male_middle") == 0.5, "skin ages by body row")
+	# (P2-738) the per sex albedo trim: read from looks.json, 1 when absent, held within 0.5 to 2
+	var ld := Looks.data()
+	var gm := CrowdSkin.sex_gain(ld, "m")
+	var gf := CrowdSkin.sex_gain(ld, "f")
+	t.ok(gm >= 0.5 and gm <= 2.0 and gf >= 0.5 and gf <= 2.0 and CrowdSkin.sex_gain({}, "m") == 1.0 and CrowdSkin.sex_gain({"skinSexGain": {"f": 9.0}}, "f") == 2.0, "skin trim by sex (m %.2f, f %.2f)" % [gm, gf])
 	# the tan line sits under the outfit row's own sleeve hem: a tee's sleeve ends part way down the arm's axis
 	var built_path := "res://characters/rig/crowd/mh_male_o1m.res"
 	if ResourceLoader.exists(built_path):

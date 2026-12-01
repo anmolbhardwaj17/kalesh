@@ -5,7 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { BLOB, HI, LO, MICRO, decodeRatio, encodeRatio, microMap } from './skin_build.mjs';
-import { calibrate, hexLin, linHex, luma, patchMedian } from './skin_tones.mjs';
+import { calibrate, hexLin, linHex, luma, patchMedian, sexTrim, srgbLuma } from './skin_tones.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const read = (rel) => JSON.parse(fs.readFileSync(path.join(ROOT, rel), 'utf8'));
@@ -78,6 +78,15 @@ describe('skin tones', () => {
     expect(al[2]).toBeLessThanOrEqual(al[1]);
     const same = calibrate([0.2, 0.1, 0.05], [0.4, 0.2, 0.1], [0.2, 0.1, 0.05]);
     expect(same[0]).toBeCloseTo(0.4, 5);
+  });
+  it('splits the per sex trim so each face lands on its swatch and their product holds (P2-738)', () => {
+    const t = sexTrim([{ sw: 0.2, male: 0.166, female: 0.232 }, { sw: 0.1, male: 0.083, female: 0.116 }]);
+    expect(t.m).toBeGreaterThan(1.1);
+    expect(t.f).toBeLessThan(0.95);
+    expect(t.m * t.f).toBeCloseTo(1, 6);
+    // the trimmed faces sit at one ratio to the swatch (the ramp then carries that common part)
+    expect((0.166 * t.m) / 0.2).toBeCloseTo((0.232 * t.f) / 0.2, 2);
+    expect(srgbLuma([0.0194, 0.0194, 0.0194])).toBeCloseTo(0.15, 2);
   });
   it('round trips hex through linear light and takes a patch median', () => {
     expect(linHex(hexLin('#8f6551'))).toBe('#8f6551');
