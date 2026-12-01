@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T03:03:00.666Z",
+  "updated": "2026-12-01T03:17:49.429Z",
   "phases": [
     {
       "id": "P0",
@@ -27811,6 +27811,27 @@
       "done": "2026-12-01T01:34:27.672Z",
       "summary": "Stop jerk fixed by an eased fade into stop and turn (humanoid_anim.gd, xfade_ease.tres); sprint wander fixed by plant_x on the ball. foot_feel, foot_anim, lead_anim 9/9 over 3 runs; palm test passes; typecheck, npm test ok, quick green (material_audit flake under load). Verifier PASS on c30760735 with Danny and Meera strips.",
       "commit": "c30760735"
+    },
+    {
+      "id": "P2-734",
+      "phase": "P2",
+      "title": "golden_pd01_people vendor call rate flakes under machine load",
+      "desc": "From the P2-702 verifier: golden_pd01_people failed once with '0.86 vendor calls a minute, want 1 to 4' at machine load 11.7, passed on a rerun with no change (load 9.9). Count the vendor call rate in sim time so load cannot change it.",
+      "accept": [
+        "golden_pd01_people vendor rate counted in sim time; flakecheck 5 of 5 with --jobs 2",
+        "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
+        "A scenario or test that fails before the fix and passes after it is named, and both outputs are in the report",
+        "If the bug was seen by eye, the original view is re-shot at the same camera and passes (kept as a permanent test view)"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 3,
+      "kind": "bug",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-01T03:17:49.428Z",
+      "type": "bug"
     }
   ]
 }

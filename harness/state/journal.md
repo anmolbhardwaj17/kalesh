@@ -1526,3 +1526,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-01 07:05 [P2-731] start (attempt 1): Mixamo on the MakeHuman body: shoulders sit too low
 - 2026-12-01 07:40 [P2-731] done: A-pose MakeHuman rest made Mixamo clavicles drop twice; aimShoulders flag (mh_male) lifts each clavicle by the median Mixamo drop (8.6 degrees) in the retarget, rest untouched. test_mh_shoulders worst before 2.57 cm / 9.16 degrees FAIL, after 0.86 cm / 3.34 degrees PASS (limits 1.5 cm / 4 degrees). Palm and bone map tests pass; npm test ok; scenario mh_shoulders kept as the owner's view. Verifier PASS on df40bf647 incl. three-quarter back shots, no hump or bulge.
 - 2026-12-01 07:41 [P2-702] start (attempt 1): The crowd body set: all 17 MakeHuman bodies plus build-time blends as crowd rows
+- 2026-12-01 08:47 [P2-734] added: golden_pd01_people vendor call rate flakes under machine load (type bug)
