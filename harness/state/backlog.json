@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:16:02.367Z",
+  "updated": "2026-12-01T20:16:02.595Z",
   "phases": [
     {
       "id": "P0",
@@ -23314,7 +23314,7 @@
     },
     {
       "id": "P2-570",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Owner car: Mercedes-Benz S-Class W222 AMG through the body intake",
       "desc": "Owner car (2026-11-27 download), converted by P2-566 into assets_inbox/vehicles_raw/owner_2026-11-27/<item>/. Import through the body intake like P2-448 to P2-451: parts map, the file's own wheels, Maroota badges over maker marks, paint as the platform paint class, traffic levels, a car file so --vehicle=<id> drives it, accel and brake course scenarios, car_ride, the row cost. Not in traffic yet. Item MB.W222.AMG: clean, 27,832 triangles (low for the player level: say so), 9 parts, 5.30 x 2.13 x 1.50 m, 4 textures at 4096 from W222_Photo_Tex (a photo atlas).",
       "accept": [
