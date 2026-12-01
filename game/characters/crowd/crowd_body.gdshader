@@ -71,6 +71,12 @@ uniform float face_on = 0.0;
 const vec2 IRIS_A = vec2(0.706, 0.295);
 const vec2 IRIS_B = vec2(0.290, 0.707);
 const float IRIS_R = 0.118;
+// P2-705 round 2: the rest w of a dressed body's teeth (crowd_bake.gd SLOT_BASE 10 + slot 9; the tongue is 10 + 10)
+const float SLOT_TEETH_W = 19.0;
+// the catchlight: the sky's reflection on the wet eye, a fixed view space direction (up, a little left and toward the
+// camera; low enough that the spot sits in the open eye, not under the lid) whose half vector picks the spot on the
+// eyeball's normals; drawn as albedo, so the scene's light sets how bright it is (no glow at night)
+const vec3 CATCH_L = vec3(-0.25, 0.22, 0.94);
 
 varying float region;
 varying vec4 rest;
@@ -163,6 +169,12 @@ void vertex() {
 	}
 	vec3 v0 = VERTEX;
 	bool hidden = false;
+	// P2-705 round 2: the teeth and tongue (dressed slots 9 and 10) sit 5 mm further back and 1.5 mm lower than the
+	// fit, deeper in the lips' shade (a crowd mouth never opens; the slit's colour is set in fragment())
+	if (rest.w > SLOT_TEETH_W - 0.5 && rest.w < SLOT_TEETH_W + 1.5) {
+		v0.z -= 0.005;
+		v0.y -= 0.0015;
+	}
 	// a dressed MakeHuman body (rest.w 10 + its slot, P2-703) wears real garments: no tailor, no painted hem
 	if (paint_albedo < 0.5 && rest.w < 9.5) {
 		int row = int(look_row + 0.5);
@@ -317,6 +329,10 @@ void fragment() {
 	vec3 c;
 	float rough = 0.88;
 	bool skin_px = false;
+	// P2-705 round 2: the face parts set their own specular and rim (the mouth's inside takes none: its glints read
+	// as a speckle in the closed lips' slit)
+	float spec = 0.35;
+	float rim_k = rim_gain;
 	// P2-705: the painted brow and lash line (0..1), laid over the skin after its layers
 	float brow_k = 0.0;
 	float lash_k = 0.0;
@@ -403,19 +419,28 @@ void fragment() {
 				c = mix(iris, white, smoothstep(0.93, 1.05, r));
 				c *= 1.0 - 0.5 * smoothstep(0.8, 0.97, r) * (1.0 - smoothstep(0.97, 1.08, r));
 				c = mix(vec3(0.008), c, smoothstep(0.27, 0.32, r));
-				rough = 0.12; skin_px = false;
+				// the wet catchlight (round 2): a soft 1 mm spot where the eyeball faces the sky's half vector
+				float hk = dot(normalize(NORMAL), normalize(VIEW + normalize(CATCH_L)));
+				c = mix(c, vec3(0.92, 0.93, 0.95), smoothstep(0.9935, 0.998, hk) * 0.85);
+				rough = 0.1; skin_px = false;
+				spec = 0.5;
 			} else if (slot > 7.5 && slot < 8.5) {
 				// the lashes' root band, dark as the hair
-				c = hair * 0.3;
+				c = hair * 0.22;
 				rough = 0.85; skin_px = false;
+				spec = 0.2; rim_k = 0.0;
 			} else if (slot > 8.5 && slot < 9.5) {
 				// in the mouth's shade: a closed mouth shows only a dark line between the lips (no face rig opens a
-				// crowd mouth; the lit mouth inside comes with the leads' face rig)
-				c = vec3(0.035, 0.03, 0.024);
-				rough = 0.35; skin_px = false;
+				// crowd mouth; the lit mouth inside comes with the leads' face rig). Round 2: the lips' slit looks onto
+				// the teeth, so they take the lips' own inner shade (the skin's tone, dark and warm): no neutral grey
+				// or glint at the slit's antialiased edge
+				c = skin * vec3(0.15, 0.1, 0.09);
+				rough = 1.0; skin_px = false;
+				spec = 0.0; rim_k = 0.0;
 			} else if (slot > 9.5 && slot < 10.5) {
-				c = vec3(0.05, 0.012, 0.012);
-				rough = 0.4; skin_px = false;
+				c = skin * vec3(0.17, 0.08, 0.07);
+				rough = 1.0; skin_px = false;
+				spec = 0.0; rim_k = 0.0;
 			} else {
 				c = l_accent.rgb;
 			}
@@ -458,8 +483,11 @@ void fragment() {
 				if (fu.x > 0.0 && fu.y > 0.0 && fu.x < 1.0 && fu.y < 1.0) {
 					vec4 fm = texture(face_mask, fu);
 					float st = look(11).a;
-					brow_k = st < 0.5 ? fm.r : (st < 1.5 ? fm.g : fm.b);
-					lash_k = fm.a;
+					// round 2: the hair strands thin out in the mask's mips (the mean of a 0.8 m texel is a third of a
+					// strand's), so the density is lifted; the slight style (r, 22,910 texels) a little more
+					float bk = st < 0.5 ? fm.r * 1.35 : (st < 1.5 ? fm.g : fm.b);
+					brow_k = smoothstep(0.02, 0.5, bk);
+					lash_k = smoothstep(0.02, 0.42, fm.a);
 				}
 			}
 			// P2-704: a MakeHuman head (skin_uv) has its own face: no painted eyes, brows or lips over it
@@ -577,17 +605,17 @@ void fragment() {
 		vec3 lay = skin_of(base, look(10), UV, length(VERTEX), rough, bend);
 		c *= lay / max(base, vec3(1e-4));
 		NORMAL = skin_normal(NORMAL, VERTEX, UV, bend);
-		// P2-705: brow hairs in the hair's colour (a little lighter than the scalp's, they are sparse), the lash line
-		// darker; both matte
+		// P2-705: brow hairs in the hair's colour (round 2: the density lifted above carries them, the colour a shade
+		// under the scalp's), the lash line darker; both matte
 		vec3 hc = look(1).rgb;
-		c = mix(c, hc * 1.1, clamp(brow_k * 1.15, 0.0, 0.92));
-		c = mix(c, hc * 0.5, clamp(lash_k * 1.1, 0.0, 0.85));
+		c = mix(c, hc * 0.9, brow_k * 0.93);
+		c = mix(c, hc * 0.35, lash_k * 0.85);
 		rough = mix(rough, 0.75, max(brow_k, lash_k));
 	}
 	ALBEDO = c;
 	ROUGHNESS = rough;
 	// skin's F0 is about 0.028 (0.35): its sheen at 1.5 m comes from the roughness variation (skin.gdshaderinc)
-	SPECULAR = 0.35;
-	RIM = rim_gain;
+	SPECULAR = spec;
+	RIM = rim_k;
 	RIM_TINT = 0.5;
 }

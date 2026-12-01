@@ -2,18 +2,18 @@
   "views": {
     "face_board_m": {
       "file": "face_board_m.png",
-      "at": "2026-12-01T11:46:38.059Z",
+      "at": "2026-12-01T13:37:34.198Z",
       "query": "debug=1&verify=1&light=afternoon",
       "error": null
     },
     "face_board_f": {
       "file": "face_board_f.png",
-      "at": "2026-12-01T11:46:49.396Z",
+      "at": "2026-12-01T13:41:05.725Z",
       "query": "debug=1&verify=1&light=afternoon",
-      "error": null
+      "error": "2 console error(s): ERROR: timeout waiting for fence"
     }
   },
-  "commit": "70c056e24",
+  "commit": "9996cbf3a",
   "gl": "Godot 4.7.2.stable Apple M2 Pro (Apple8) (metal, forward_plus)",
-  "at": "2026-12-01T11:46:50.001Z"
+  "at": "2026-12-01T13:41:15.250Z"
 }
