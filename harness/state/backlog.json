@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:19.688Z",
+  "updated": "2026-12-01T20:15:19.913Z",
   "phases": [
     {
       "id": "P0",
@@ -2269,7 +2269,7 @@
     },
     {
       "id": "P2-001",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Fold the old style switches into stylised B, and one approved reference per light",
       "desc": "After the P1 gate (decisions.md \"Style bible and signed budgets (P0-015)\", TECH.md \"Render pipeline\" last paragraph): fold game/render/styles/stylised.gd and stylised_grime.gd into stylised_b.gd, remove the --style=stylised and --style=stylised_grime switches with their lookproof sets (style_stylised_*, style_stylised_grime_* and their _vulkan copies) and the stale batch B lines in STYLE_OPTIONS.md. realistic stays as an unmaintained, documented reference. --style=none stays as the flat fast-verify look. Extend harness/bin/lookproof.mjs so --approve can hold one approved set per light (dawn, afternoon, golden, night) and --compare picks the reference by the light of the set. Approve the four existing stylised B sets as they are: this is the look Anmol already signed, not a new look. No change to how stylised B looks. Pillar: filmi, never cheap (one look, kept honest by a reference in every light).  Audit plan 2026-11-15 (S2, S9): the approved reference per light is no longer the Phase 0 stand-in street or the old stylised B sets: once the golden street passes its gate (P2-165), its frames per light become the approved lookproof references. The fold of the old style switches is unchanged.",
       "accept": [
