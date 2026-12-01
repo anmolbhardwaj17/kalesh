@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T23:22:16.266Z",
+  "updated": "2026-12-01T23:22:19.879Z",
   "phases": [
     {
       "id": "P0",
@@ -28949,12 +28949,15 @@
       "agent": "orchestrator",
       "priority": 2,
       "kind": "feature",
-      "status": "todo",
+      "status": "done",
       "attempts": 0,
       "notes": [],
       "created": "2026-12-01T20:11:00.013Z",
       "type": "owner",
-      "order": 110
+      "order": 110,
+      "done": "2026-12-01T23:22:19.849Z",
+      "summary": "Owner A/B on the tracer front answered 2026-12-02 (inbox mmx5bdn47 and mmx5bdpsb, replan RP-160 and RP-161). His words: \"City lane next: Judge's top faults (Recommended): pause the facade piece tasks (P2-748 to P2-750); next the tarp stall market on the sand strip, the Lal Mandir corner, the auto stand, night ground light, wear decals on the street; facade pieces come back only for fronts a street view actually shows\" and \"Style rules: Allow both (Recommended): normal maps and palette-matched scanned surfaces are allowed; the switch can be turned on where they help; the style stays stylised B\". The tracer changed the 3 m view a little and is invisible in pd01_market_fp_n. Decision in decisions.md 2026-12-02 (RP-160); STYLE_BIBLE.md and FIDELITY_BAR.md lines updated.",
+      "commit": "ade419e6d"
     },
     {
       "id": "P2-767",
