@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:16:07.420Z",
+  "updated": "2026-12-01T20:16:07.644Z",
   "phases": [
     {
       "id": "P0",
@@ -25303,7 +25303,7 @@
     },
     {
       "id": "P2-643",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Kashmere Gate pins: the gate and Old Delhi station landmark pins 65 to 75 m off; KG-01 archetype; Lothian Road in no zone",
       "desc": "From P2-586. Every KG grey fly place and the Kashmere Gate and Old Delhi station landmark pins sit 700 to 770 m from the real spots (an old offset of about +600 m in x; the real gate projects to x -3, z -5974 on the true-scale map). Move them to the projected real spots (tools/geo/projection.ts). KG-01 (ISBT, a bus terminal) uses the rail_land archetype: give it a transit archetype. Lothian Road south of KG-02 (about x 205, z -5690) falls in no zone: put it in KG-02 or say why not. The gate point lies where the KG-01 and KG-02 rings overlap: decide which zone owns it. Data only; a rebake only if a bake input changes, once at the end. Pillar: The city opens up.",
       "accept": [
