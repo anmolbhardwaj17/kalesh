@@ -1565,3 +1565,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-01 17:05 [P2-740] added: Content production audit: why one street has not finished, the Watch Dogs 2 gap, and a way to build the city that scales (type planner)
 - 2026-12-01 17:05 replan RP-153 from note mmx4me2ci: applied: P2-740 content production audit on Fable (budget 62 to 63); report only
 - 2026-12-01 17:05 mentor message mmx4me2ci handled (triage direction): Running it now on Fable as P2-740: an element by element look at our frames beside your Watch Dogs 2 frames, a source survey, a way to build the city from reusable assets, the numbers per block, and a one-block pilot. Report only; both lanes keep running.
+- 2026-12-01 17:05 [P2-740] start (attempt 1): Content production audit: why one street has not finished, the Watch Dogs 2 gap, and a way to build the city that scales
