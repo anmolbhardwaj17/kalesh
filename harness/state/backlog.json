@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T17:40:56.749Z",
+  "updated": "2026-12-01T18:15:46.666Z",
   "phases": [
     {
       "id": "P0",
@@ -28597,7 +28597,9 @@
       "kind": "feature",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "From P2-761: judge the surface sets cost here in a quiet window with no other Godot: city_surface_sets_variant (paired, one session), city_buildings_busiest_sets and city_buildings_busiest. Last loaded readings: busiest on 1.91 and 2.14 ms, off 1.59 and 1.74; paired variant delta 0.07 to 0.51."
+      ],
       "created": "2026-12-01T12:25:45.264Z",
       "model": "opus",
       "type": "planner"
