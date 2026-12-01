@@ -1537,3 +1537,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-01 10:28 [P2-730] partial closed: Closed by P2-735: crowd files Mixamo only, crowd cost no regression (older overrun in P2-736), close head-turn shots and busier video read. Playback life merged in PR #456.
 - 2026-12-01 10:29 [P2-703] start (attempt 1): Dress tool: MPFB fits one garment to every body in headless Blender
 - 2026-12-01 11:23 [P2-737] added: P2-703 round 2: skin through cloth on three outfit rows (type bug)
+- 2026-12-01 11:44 [P2-737] edited: desc+, accept+
