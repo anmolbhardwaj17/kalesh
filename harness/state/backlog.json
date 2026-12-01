@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:25.378Z",
+  "updated": "2026-12-01T20:15:25.608Z",
   "phases": [
     {
       "id": "P0",
@@ -4519,7 +4519,7 @@
     },
     {
       "id": "P2-037",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Vegetation and ground cover by area: trees, bushes, hedges, grass, flowers, weeds",
       "desc": "Gap found for Anmol 2026-11-13. Delhi's look depends on its trees: neem, jamun, peepal, arjun, gulmohar, amaltas, the Lutyens avenue canopies that tunnel over the roads, planted medians, roundabout gardens, lawns and hedges at India Gate and Kartavya Path, scrub on the Ridge, bare old city lanes. Tree placement from OSM where tagged and from area profiles elsewhere, never on a road or in a building; stylised B trees with wind sway; LODs and impostors for the far city.  Owner 2026-11-15: all vegetation, not only trees. Ground cover: lawns (India Gate, Central Park, roundabouts) with mowing stripes and worn paths, patchy dry grass and bare earth on verges and plots, weeds and moss in cracks, kerb joints and wall bases. Bushes and hedges: trimmed hedges (Lutyens, Kartavya Path), oleander and bougainvillea (medians, walls, spilling over compound walls), karonda and wild scrub (Ridge). Flowers: marigold and seasonal beds in parks and roundabouts, bougainvillea colour, potted plants and tulsi on balconies and doorsteps, creepers on old walls. Trees by species and area as above, with fallen leaves under them. Each with real materials (the hard material rule), wind sway, LODs and impostors, placed from OSM, the layout studies and area profiles, never on a road, footpath line or in a building; perf in budget on the M2 preset. List any leaf, bark, grass or flower images that would beat code as REQUESTS for the owner.",
       "accept": [
