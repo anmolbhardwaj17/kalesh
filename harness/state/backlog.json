@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:14.912Z",
+  "updated": "2026-12-01T20:15:15.129Z",
   "phases": [
     {
       "id": "P0",
@@ -16347,10 +16347,10 @@
       ],
       "partial": {
         "at": "2026-11-26T11:52:39.451Z",
-        "reason": "Round 2 of 2: crash depths 36.4 and 98.9 mm (ratio 2.72), health -130.7 and -307.4, dent on the contact tick, 3 km/h touch nothing, glass and lamps 0 mm, test_dents 7 of 7, damage state 180 bytes, scrape streaks along the car, replay fixture ok, 0 console errors. Not met: 16 dents 0.419 ms against 0.05; the 60 km/h nose reads as stripes at chase range, no chips; scrapes faint.",
+        "reason": "Parked by the golden street finish freeze (RP-159, DEFERRED.md); legacy so it holds no golden work. Was: Round 2 of 2: crash depths 36.4 and 98.9 mm (ratio 2.72), health -130.7 and -307.4, dent on the contact tick, 3 km/h touch nothing, glass and lamps 0 mm, test_dents 7 of 7, damage state 180 bytes, scrape streaks along the car, replay fixture ok, 0 console errors. Not met: 16 dents 0.419 ms against 0.05; the 60 km/h nose reads as stripes at chase range, no chips; scrapes faint.",
         "followup": "P2-465",
         "lane": "cars",
-        "forced": true
+        "legacy": true
       },
       "done": "2026-11-26T11:52:39.451Z",
       "commit": "e7be917d"
