@@ -37,9 +37,10 @@ var body_ids: Array[String] = []
 var capacity := 0
 var count := 0
 var error := ""
-## (P2-701) Load every body of bodies.json, also those with `weight` 0 that the street never draws (the people sheet
-## and the MakeHuman lineup set it before setup).
+## (P2-701) Load every body of bodies.json, also weight 0 ones the street never draws (the people sheet and the lineup
+## set it); (P2-737) an outfit row only when `wanted` names it (23 rows doubled each sheet's load: a call passed 60 s).
 var all_bodies := false
+var wanted: Array = []
 var time := 0.0
 ## (P2-730) clips_of leaves out clips of another library than Mixamo (owner 2026-11-29); the sheet plays by id.
 var mixamo_only := true
@@ -172,7 +173,7 @@ func setup_begin(max_people: int, bounds: AABB) -> bool:
 	_foreign = Life.foreign_clips(data)
 	_pending.clear()
 	for b: Dictionary in data.get("bodies", []):
-		if not all_bodies and not on_street(b):
+		if not on_street(b) and (not all_bodies or (b.has("outfit") and not wanted.has(str(b.id)))):
 			continue
 		_pending.append(str(data.get("out", "res://characters/rig/crowd/")) + str(b.id) + ".res")
 	for i in capacity:
@@ -210,8 +211,7 @@ func pending() -> int:
 	return _pending.size()
 
 
-## (P2-540) True when the next body's file is in memory (its prefetch done, or never asked): add_next() will not wait
-## on a loader thread.
+## (P2-540) True when the next body's file is in memory (prefetched, or never asked): add_next() will not wait for it.
 func next_ready() -> bool:
 	return _pending.is_empty() or ResourceLoader.load_threaded_get_status(_pending[0]) != ResourceLoader.THREAD_LOAD_IN_PROGRESS
 

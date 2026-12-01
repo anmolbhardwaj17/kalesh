@@ -174,6 +174,8 @@ func _make_sheet(o: Dictionary) -> Dictionary:
 	var bodies := CrowdBodies.new()
 	bodies.name = "PeopleSheet"
 	bodies.all_bodies = true
+	# (P2-737) the dressed outfit rows load only when the sheet names them
+	bodies.wanted = (o.get("bodies", []) as Array) + [str(o.get("body", ""))]
 	scene.add_child(bodies)
 	if not bodies.setup(n, AABB(at - Vector3(200, 20, 200), Vector3(400, 60, 400))):
 		var err: String = bodies.error

@@ -4,7 +4,8 @@
 ## wardrobe slot, the Mixamo clips fitted with the row's flags) in walk, sit and squat at 10 frames each. A skin vertex
 ## is covered when, at rest, a garment vertex lies within COVER_M and the skin is behind it (under its normal); in each
 ## frame the skin's height over that garment point along the point's posed normal is its gap: a gap over POKE_M is
-## skin through the cloth. Prints the worst gap of every body; passes with 0 pokes.
+## skin through the cloth. Prints the worst gap of every body; passes with 0 pokes on every row (P2-737 fixed the last
+## three, the kid boy's side under the tee, the heavy woman's crotch and a blend's instep, and dropped the KNOWN table).
 extends RefCounted
 
 const Bake := preload("res://characters/crowd/crowd_bake.gd")
@@ -17,10 +18,6 @@ const CLIPS := ["walk_b", "sit_a", "squat"]
 const FRAMES := 10
 const COVER_M := 0.02
 const POKE_M := 0.003
-## P2-703 left these three rows over the line after its tuning rounds (the kid's hip under the tee hem in a stride,
-## the heavy woman's crotch in a stride, one heel of a blend in its shoe): their pokes may not grow past the count here
-## while the follow-up fixes them (a ratchet, printed as KNOWN; every other row must have 0).
-const KNOWN := {"mh_kid_boy_o1m": 24, "mh_female_heavy_o1f": 8, "mh_mix_old_thin_m_o1m": 1}
 const SLOT_NAMES := ["skin", "top", "bottom", "feet", "over", "head", "hand"]
 
 var t
@@ -163,10 +160,6 @@ func test_no_skin_through_the_cloth_in_walk_sit_and_squat() -> void:
 		var built := str(data.out) + str(b.id) + ".res"
 		var meta: Dictionary = (load(built) as Resource).get_meta("crowd", {}) if ResourceLoader.exists(built) else {}
 		t.ok(str(meta.get("clips_file", "")).get_file() == str(b.body) + "_clips.res", "%s is built and shares %s_clips.res (%s)" % [b.id, b.body, str(meta.get("clips_file", "not built"))])
-		if KNOWN.has(str(b.id)):
-			t.ok(pokes <= int(KNOWN[b.id]), "%s: %d pokes, KNOWN %d or fewer (follow-up of P2-703)" % [b.id, pokes, int(KNOWN[b.id])])
-			print("P2-703 KNOWN %s: %d pokes over %.0f mm (worst %.1f mm), to fix" % [b.id, pokes, POKE_M * 1000.0, worst * 1000.0])
-		else:
-			pokes_all += pokes
+		pokes_all += pokes
 		print("P2-703 dress %s: %d covered skin vertices, worst gap %.1f mm (%s), %d over %.0f mm" % [b.id, pairs.size(), worst * 1000.0, worst_at, pokes, POKE_M * 1000.0])
-	t.ok(pokes_all == 0, "no skin more than %.0f mm outside the cloth in walk, sit and squat (%d pokes over %d rows, KNOWN rows apart)" % [POKE_M * 1000.0, pokes_all, rows.size() - KNOWN.size()])
+	t.ok(pokes_all == 0, "no skin more than %.0f mm outside the cloth in walk, sit and squat (%d pokes over %d rows)" % [POKE_M * 1000.0, pokes_all, rows.size()])

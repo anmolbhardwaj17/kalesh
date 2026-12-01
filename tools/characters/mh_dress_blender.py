@@ -20,6 +20,8 @@ import time
 import bmesh
 import bpy
 from mathutils.bvhtree import BVHTree
+from mathutils.geometry import intersect_point_line
+from mathutils import Vector
 from mathutils.kdtree import KDTree
 
 from bl_ext.blender_org.mpfb.services.humanservice import HumanService
@@ -169,6 +171,49 @@ def push(c, slot):
     me.update()
 
 
+# A fitted garment's level hems (the tee's bottom hem, a trouser cuff: an open loop less than HEM_LEVEL_M tall) carry
+# MPFB's fit noise: the male tee's back hem steps 5 mm up and down across the back (P2-737). HEM_SMOOTH passes move
+# each such hem vertex's height half way to the mean of its two hem neighbours', so the hem runs as an even line. Only
+# the height: smoothing whole positions cut the curved collar and cuffs into the body.
+HEM_SMOOTH = 3
+HEM_LEVEL_M = 0.03
+
+
+def smooth_hems(c):
+    me = c.data
+    nb = {}
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    for e in bm.edges:
+        if e.is_boundary:
+            a, b = e.verts[0].index, e.verts[1].index
+            nb.setdefault(a, []).append(b)
+            nb.setdefault(b, []).append(a)
+    bm.free()
+    up = c.matrix_world.inverted().to_3x3() @ Vector((0.0, 0.0, 1.0))
+    seen = set()
+    for s in nb:
+        if s in seen:
+            continue
+        loop, st = [], [s]
+        while st:
+            x = st.pop()
+            if x in seen:
+                continue
+            seen.add(x)
+            loop.append(x)
+            st += nb[x]
+        hs = [me.vertices[i].co.dot(up) for i in loop]
+        if max(hs) - min(hs) >= HEM_LEVEL_M / max(1e-9, up.length) or any(len(nb[i]) != 2 for i in loop):
+            continue
+        for _ in range(HEM_SMOOTH):
+            h = {i: me.vertices[i].co.dot(up) for i in loop}
+            for i in loop:
+                a, b = nb[i]
+                me.vertices[i].co += up * ((h[i] * 0.5 + (h[a] + h[b]) * 0.25 - h[i]) / up.length_squared)
+    me.update()
+
+
 # Where an outer garment lies over an inner one (a tee's hem over the trousers' waist), each inner vertex that is not
 # TUCK_M behind the outer surface is moved there along the outer's normal, so the inner never shows through; an inner
 # vertex whose nearest outer point is at the outer's hem (within TUCK_HEM_M) is left, so nothing dents below the hem.
@@ -211,34 +256,200 @@ def tuck(clothes):
             c.data.update()
 
 
+# Where an outer garment's hem lies on an inner one (a tee's back hem on the trousers' waistband and seat, P2-737), the
+# tuck leaves the inner alone (it would dent below the hem), so the outer stands out over it instead: each outer
+# vertex less than FLARE_M outside the inner surface (along the inner's normal, within FLARE_REACH_M) moves out to
+# FLARE_M, and the move fades over FLARE_RINGS rings of its neighbours (half each ring), so the hem drapes evenly over
+# the seat instead of cutting a ragged line through it.
+FLARE_M = 0.009
+FLARE_REACH_M = 0.03
+FLARE_RINGS = 3
+
+
+def flare(clothes):
+    moved = 0
+    for outer in clothes:
+        lo = LAYER.get(outer['kalesh_slot'], 0)
+        inner = [c for c in clothes if LAYER.get(c['kalesh_slot'], 0) < lo]
+        if not inner:
+            continue
+        trees = []
+        for c in inner:
+            cw = c.matrix_world
+            trees.append(BVHTree.FromPolygons([cw @ v.co for v in c.data.vertices], [list(p.vertices) for p in c.data.polygons]))
+        ow = outer.matrix_world
+        inv = ow.inverted()
+        me = outer.data
+        n = len(me.vertices)
+        disp = [None] * n
+        rot = ow.to_3x3()
+        for v in me.vertices:
+            co = ow @ v.co
+            best = None
+            for tree in trees:
+                hit = tree.find_nearest(co, FLARE_REACH_M)
+                if hit[0] is None:
+                    continue
+                need = FLARE_M - (co - hit[0]).dot(hit[1])
+                if need > 0 and (best is None or need > best[0]):
+                    best = (need, hit[1])
+            if best:
+                # out along the outer's own normal (the inner's, on the top of a seat, points up and lifted the hem
+                # in the middle of the back), far enough to clear the inner by FLARE_M
+                out = (rot @ v.normal).normalized()
+                disp[v.index] = out * (best[0] / max(0.5, out.dot(best[1])))
+        adj = [[] for _ in range(n)]
+        for e in me.edges:
+            a, b = e.vertices
+            adj[a].append(b)
+            adj[b].append(a)
+        for _ in range(FLARE_RINGS):
+            spread = list(disp)
+            for i in range(n):
+                for j in adj[i]:
+                    if disp[j] is not None:
+                        cand = disp[j] * 0.5
+                        if spread[i] is None or cand.length > spread[i].length:
+                            spread[i] = cand
+            disp = spread
+        for v in me.vertices:
+            if disp[v.index] is not None:
+                v.co = inv @ (ow @ v.co + disp[v.index])
+                moved += 1
+        me.update()
+    return moved
+
+
+# Skin is under a garment when its nearest garment point lies within COVER_M and the skin is behind it or less than
+# POKE_OUT_M outside it, unless that point is on the garment's open edge (a hem) with the skin off to its side by
+# UNDER_LAT_M or more and more to the side than in under it (P2-737): skin beyond an opening (the neck above the collar, an arm below a sleeve) shows, so it
+# is never moved or reweighted (sinking it dented the neck all round the collar). Skin in a fold of the cloth (the
+# crotch seam) has its nearest point on an inner edge, off to the side too, and is under it.
+UNDER_LAT_M = 0.005
+ON_EDGE_M = 0.0005
+VERTEX_COVER_M = 0.02
+
+
+class Cloth:
+    """A garment in world space for the under() test: its BVH, points, faces and each face's open (boundary) edges."""
+
+    def __init__(self, c):
+        cw = c.matrix_world
+        self.obj = c
+        self.mouth = c['kalesh_slot'] == 'feet'
+        self.pts = [cw @ v.co for v in c.data.vertices]
+        self.polys = [list(p.vertices) for p in c.data.polygons]
+        self.tree = BVHTree.FromPolygons(self.pts, self.polys)
+        self.kd = KDTree(max(1, len(self.pts)))
+        for i, p in enumerate(self.pts):
+            self.kd.insert(p, i)
+        self.kd.balance()
+        bm = bmesh.new()
+        bm.from_mesh(c.data)
+        bm.faces.ensure_lookup_table()
+        self.open = {}
+        self.hem = set()
+        for e in bm.edges:
+            if e.is_boundary:
+                self.hem.update(x.index for x in e.verts)
+                for f in e.link_faces:
+                    self.open.setdefault(f.index, []).append((e.verts[0].index, e.verts[1].index))
+        bm.free()
+        rot = cw.to_3x3()
+        self.nrm = [(rot @ v.normal).normalized() for v in c.data.vertices]
+
+    def under(self, co):
+        # in a fold (the crotch between two thighs that touch) the nearest face can belong to the far side of the fold
+        # and face the skin: the skin is still under the cloth when it is behind its nearest garment vertex (not a hem
+        # vertex, but a shoe's mouth counts: the instep in it is under the trousers' hem) within VERTEX_COVER_M, the
+        # measure test_mh_dress.gd pairs skin and cloth by
+        p, i, dist = self.kd.find(co)
+        if p is not None and dist < VERTEX_COVER_M and (i not in self.hem or self.mouth) and (co - p).dot(self.nrm[i]) <= 0.0:
+            return (p, self.nrm[i], None, dist)
+        hit = self.tree.find_nearest(co, COVER_M)
+        if hit[0] is None:
+            return None
+        off = co - hit[0]
+        d = off.dot(hit[1])
+        if d >= POKE_OUT_M:
+            return None
+        lat = (off - hit[1] * d).length
+        if lat >= max(UNDER_LAT_M, -d):
+            for a, b in self.open.get(hit[2], ()):
+                p, t = intersect_point_line(hit[0], self.pts[a], self.pts[b])
+                if 0.0 <= t <= 1.0 and (p - hit[0]).length < ON_EDGE_M:
+                    return None
+        return hit
+
+
 # The skin left under a garment (the rings kept at the hems, and this body's own covered skin that the shared delete
 # set keeps) sinks SINK_M along its inward normal: positions only, so every body keeps one topology. Under the cloth
 # it does not show; it keeps a heavy thigh or a kid's hip from pushing through in a stride.
 SINK_M = 0.008
-# a foot keeps its shape in its shoe (sunk, its sides stood out of the shoe's sides in a stride)
+# a foot keeps its shape in its shoe (sunk 8 mm, its sides stood out of the shoe's sides in a stride): only FOOT_SINK_M,
+# which keeps the instep in the shoe's mouth under it in a stride (a 3.9 mm poke on the old and thin blend, P2-737)
 SINK_SLOTS = ('top', 'bottom', 'over')
+FOOT_SINK_M = 0.005
 
 
 def sink(human, clothes):
     me = human.data
     mw = human.matrix_world
     inv = mw.inverted()
-    trees = []
-    for c in clothes:
-        if c['kalesh_slot'] not in SINK_SLOTS:
-            continue
-        cw = c.matrix_world
-        trees.append(BVHTree.FromPolygons([cw @ v.co for v in c.data.vertices], [list(p.vertices) for p in c.data.polygons]))
+    cloths = [(Cloth(c), SINK_M if c['kalesh_slot'] in SINK_SLOTS else FOOT_SINK_M) for c in clothes if c['kalesh_slot'] in SINK_SLOTS + ('feet',)]
     moved = 0
     for v in me.vertices:
         co = mw @ v.co
-        for tree in trees:
-            hit = tree.find_nearest(co, COVER_M)
-            if hit[0] is not None and (co - hit[0]).dot(hit[1]) < POKE_OUT_M:
-                v.co = inv @ (co - (mw.to_3x3() @ v.normal).normalized() * SINK_M)
+        for cl, depth in cloths:
+            if cl.under(co):
+                v.co = inv @ (co - (mw.to_3x3() @ v.normal).normalized() * depth)
                 moved += 1
                 break
     me.update()
+    return moved
+
+
+# The skin under a garment takes the bone weights of the garment over it (P2-737): those of the nearest vertex of the
+# garments it is under (the 4 largest kept, normalised), so in every pose the skin moves with its cloth and keeps the
+# gap the sink gave it (a vertex, not the face over the skin: in a fold such as the crotch the nearest face lies on one
+# leg while the seam the skin sits under follows the hips). MPFB interpolates a garment's weights from the body's nearest
+# vertices, so they differ from the skin's own a little, and in a stride a heavy thigh, a kid's hip or a heel under
+# its shoe came 4 to 9 mm through (test_mh_dress.gd). Hidden skin only (under()), so no visible skin bends differently.
+def transfer_weights(human, clothes, rig):
+    bones = {b.name for b in rig.data.bones}
+    me = human.data
+    mw = human.matrix_world
+    cloths = []
+    for c in clothes:
+        cl = Cloth(c)
+        names = {g.index: g.name for g in c.vertex_groups}
+        cl.w = [{names[g.group]: g.weight for g in v.groups if names.get(g.group) in bones and g.weight > 0} for v in c.data.vertices]
+        cloths.append(cl)
+    groups = {g.name: g for g in human.vertex_groups}
+    bone_index = {g.index: g.name for g in human.vertex_groups if g.name in bones}
+    moved = 0
+    for v in me.vertices:
+        co = mw @ v.co
+        best = None
+        for cl in cloths:
+            if cl.under(co):
+                d = cl.kd.find(co)[2]
+                if best is None or d < best[0]:
+                    best = (d, cl)
+        if best is None:
+            continue
+        acc = dict(best[1].w[best[1].kd.find(co)[1]])
+        top = sorted(((k, x) for k, x in acc.items() if x > 0), key=lambda kv: -kv[1])[:4]
+        total = sum(x for _, x in top)
+        if total <= 0:
+            continue
+        for g in [g.group for g in v.groups if g.group in bone_index]:
+            human.vertex_groups[g].remove([v.index])
+        for name, x in top:
+            g = groups.get(name) or human.vertex_groups.new(name=name)
+            groups[name] = g
+            g.add([v.index], x / total, 'REPLACE')
+        moved += 1
     return moved
 
 
@@ -252,9 +463,11 @@ def dress(body, outfit, extra=None, probe=False):
                                          set_up_rigging=True, interpolate_weights=True, import_subrig=False, import_weights=True)
         c['kalesh_slot'] = g['slot']
         c['kalesh_id'] = g['id']
+        smooth_hems(c)
         push(c, g['slot'])
         clothes.append(c)
     tuck(clothes)
+    flared = flare(clothes)
     # the body's shape keys (MPFB's macro targets) are baked into its rest so the masks can be applied
     select_only([human], human)
     if human.data.shape_keys:
@@ -264,11 +477,12 @@ def dress(body, outfit, extra=None, probe=False):
             bpy.ops.object.modifier_apply(modifier=m.name)
     if probe:
         return covered(human, clothes)
-    under = 0
+    removed = 0
     if extra:
-        under = len(extra)
+        removed = len(extra)
         delete_vertices(human, extra)
     sunk = sink(human, clothes)
+    reweighted = transfer_weights(human, clothes, rig)
     skin = len(human.data.vertices)
     paint_slot(human, 'skin')
     garments = []
@@ -313,7 +527,8 @@ def dress(body, outfit, extra=None, probe=False):
     select_only([human, rig], human)
     bpy.ops.export_scene.fbx(filepath=outfit['out'], use_selection=True, add_leaf_bones=False, bake_space_transform=False,
                              global_scale=1.0, axis_forward='-Z', axis_up='Y', use_mesh_modifiers=True, bake_anim=False)
-    return {'id': outfit['id'], 'out': outfit['out'], 'bodyVerticesBefore': before, 'skinVertices': skin, 'coveredRemoved': under, 'sunk': sunk,
+    return {'id': outfit['id'], 'out': outfit['out'], 'bodyVerticesBefore': before, 'skinVertices': skin, 'coveredRemoved': removed, 'sunk': sunk,
+            'reweighted': reweighted, 'flared': flared,
             'skinRemoved': before - skin, 'vertices': len(human.data.vertices), 'faces': len(human.data.polygons),
             'garments': garments, 'seconds': round(time.time() - t0, 2)}
 
