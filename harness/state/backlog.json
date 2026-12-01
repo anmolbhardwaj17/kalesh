@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:22.252Z",
+  "updated": "2026-12-01T20:15:22.480Z",
   "phases": [
     {
       "id": "P0",
@@ -2959,7 +2959,7 @@
     },
     {
       "id": "P2-021",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Area pass: India Gate and Kartavya Path",
       "desc": "Area build pass, one per group of pilot areas. Standing rule (decisions.md \"Every area is built from real references\"): this task works from the area sheets and reference boards named below and its verifier compares game shots with the boards and fails a generic look. Sheet: india_gate_kartavya_path. The lawns, the hexagon, the canopy, the avenue edges and the Lutyens walls, calm and clean (wear 0.1 or less). The first-sight pose of India Gate down Kartavya Path. Work through data first: tune the area profile files, the kit modules, the dressing rules and override patches; hand-place only at hero places and mission spaces. Check every mission space at player height (GAME.md \"Level design rules\"): the goal readable, two routes for every chase or getaway, the props the profile asks for near the player. Collect flaws seen only from views the player cannot reach as polish notes for P14. Pillar: the city opens up (first sight of a landmark is a moment).",
       "accept": [
