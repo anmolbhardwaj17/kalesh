@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:38.972Z",
+  "updated": "2026-12-01T20:15:39.184Z",
   "phases": [
     {
       "id": "P0",
@@ -13300,7 +13300,7 @@
     },
     {
       "id": "P2-272",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Plan checklist: area task briefs list every element of the zone plan with its reference photo; builder and verifier reports answer each row; a report missing a row is refused",
       "desc": "From owner note mmwnu2c79 (2026-11-19): \"I have to keep telling this thing again, or we have a proper system.\". New class of problem: rule ve_plan_element_match (\"Every element a zone plan names (GOLDEN_STREET.md, the area layout study and the blueprint: ground, kerbs, median, plots, fronts, props) is a row in the task's plan checklist. Before hand-in the bu...\"), class plan_match. Build the check that enforces it (a test, scenario, critic line or image check) before the instance is fixed, then set the rule row's enforced_by and status enforced.",
       "accept": [
