@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:16:04.634Z",
+  "updated": "2026-12-01T20:16:04.877Z",
   "phases": [
     {
       "id": "P0",
@@ -24533,7 +24533,7 @@
     },
     {
       "id": "P2-614",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Batch zone sheets B19 part 1 (The Ridge): RG-01, RG-03, RG-04: blueprint places, fixed views and one delta list",
       "desc": "District prep lane (mode DISTRICT PREP LANE, owner 2026-11-27: \"it should not miss out anything. It should be a proper district planning.\"): light work only, data, photos and docs; no bake, no layers pass, no edits to game/ code or baked tiles; anything that needs a game run takes the heavy lock and stays short. Plan: harness/design/ZONE_BATCHES.md (P2-577). Part 1 of 2 of batch B19 (split so each run fits the 90 minute time-box); part 2 follows and writes the batch plan. Batch B19 of ZONE_BATCHES.md, shared look (building sets) ridge_forest. Zones, from harness/design/map/block_sheet.json: RG-01 Malcha Mahal (reach A, ridge forest with a ruined lodge; box_km [-3.75,-3.5,-0.5,-0.25]; anchor: The steps where the woman sits; interiors: The lodge's halls, open ruin. schedule forest; missions M31, M44; also M31, M44. Chain 12 The ghost fares. Fog nights.) | RG-03 Purani Rangshala (reach A, ridge forest with a ruined open-air theatre; box_km [-3.75,-3.5,1.25,1.5]; anchor: The stone tiers in the trees; interiors: The stage and its back rooms, open ruin. schedule forest; missions M44; also M44 start. Chain 12 The ghost fares. Fixer night meets. A 6:10 mark.) | RG-04 Bhuli Bhatiyari ka Mahal (reach A, ridge forest with a ruined lodge; box_km [-2.75,-2.5,3,3.25]; anchor: The arched gate and its board: no entry after sunset; interiors: The lodge court, open ruin. schedule forest; missions none; also Chain 4 (a pin). Night visit. Collectible.). Work like P2-366 (PD-02, 24 minutes with its references ready): (1) a blueprint place per zone in harness/data/blueprints/<area>.json (format _format.json): plots, the street section of every lane against final_network.json, the anchor, sightlines, per100m props and life; (2) checkable facts per zone in the area facts file; (3) a record per zone in harness/data/zone_views.json (shape in its _format) with 6 to 8 eye views and 1 top view inside the zone's box_km, and their board views <zone>_<view>_<light> at hours 15, 19 and 22 in benchmark.json; (4) one delta list for the batch: at most 6 kinds the plots want that the library lacks, with a planned source each, the rest polish rows, and every shop trade with a card id; (5) the delta kinds and trades of these zones go into the batch delta list, which part 2 completes. Outside the pilot set today: RG-01, RG-03, RG-04 (the frame bake has roads and ground, no buildings): draw plots from the map data; they are checked again when the composite carries real buildings (the Buildings and plots beyond the pilot task named in deps). Pillar: The city opens up.",
       "accept": [
