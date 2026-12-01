@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:22.025Z",
+  "updated": "2026-12-01T20:15:22.252Z",
   "phases": [
     {
       "id": "P0",
@@ -2917,7 +2917,7 @@
     },
     {
       "id": "P2-020",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Area pass: Connaught Place circles, Janpath and Jantar Mantar",
       "desc": "Area build pass, one per group of pilot areas. Standing rule (decisions.md \"Every area is built from real references\"): this task works from the area sheets and reference boards named below and its verifier compares game shots with the boards and fails a generic look. Sheets: cp_inner_circle, cp_outer_circle, janpath, jantar_mantar. Mission spaces: the Connaught Place auto stand and the outer circle drop of M01; the chase of M02 through the circles and out toward Barakhamba Road with its two routes (the main road, and the service lane behind the blocks); the quiet lane near Janpath where the bag is hidden. Jantar Mantar is a protest place in the story: build the place, no protest yet. Work through data first: tune the area profile files, the kit modules, the dressing rules and override patches; hand-place only at hero places and mission spaces. Check every mission space at player height (GAME.md \"Level design rules\"): the goal readable, two routes for every chase or getaway, the props the profile asks for near the player. Collect flaws seen only from views the player cannot reach as polish notes for P14. Pillar: the city opens up, and pillar 2 (the Connaught Place chase). Owner 2026-11-15 (again): 'when are we going to add proper shop fronts and proper ads on the CP buildings and improve the CP building itself, like the ridge line top; it doesn't feel clean enough; you asked me for the top trim image and I still don't see it; we already discussed the shops here.' Must include, run together with P2-111 (Central Park) as one CP pass: the colonnade roofline and cornice with the owner's tex_trim_cp_colonnade image (and tex_wall_cp_colonnade_plaster), a clean continuous white two-storey colonnade ring with correct column rhythm, parapet and ridge line; modern brand shop fronts (CP has many modern stores: big glass fronts, backlit fascia boards with parody brands, the owner's tex_shopfront_cp_glass_frame and tex_door_cp_aluminium_glass where they fit with the interior-mapped rooms) alongside old CP shops; proper signs and ads on the facades (fascia boards, upper floor signs, a few big banners, per P2-093 rules); the Middle Circle as building backs with no pillars (owner correction in cp_outer_circle_layout.md); clean, not grimy. Side by side with dated CP photos at player height, 15 m and 60 m.",
       "accept": [
