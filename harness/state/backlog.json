@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:11:00.014Z",
+  "updated": "2026-12-01T20:14:53.637Z",
   "phases": [
     {
       "id": "P0",
@@ -85,6 +85,26 @@
       "status": "active",
       "playtest": [],
       "planned": true
+    },
+    {
+      "id": "P2X",
+      "name": "Pilot made rich, the rest: parked during the golden street finish",
+      "goal": "Parked by the golden street finish freeze (owner 2026-12-02, RP-159). Nothing here is worked until the owner signs the golden street finish (P2-165) or says to move on; then a planner REPLAN sizes what returns, group by group (harness/design/DEFERRED.md \"Golden street finish freeze\"), and P2-166 plans the map from the measured cost of one street. The goal of this work stays: Pillar 3 (the city opens up: real Delhi is the reward and first sight of a landmark is a moment) and pillar 2 (filmi, never cheap: places worth a set piece). The pilot centre looks and reads like its real places: the landmark registry and placement, the stand-in heroes (Connaught Place circle, India Gate, Red Fort), area profiles and the generator, area kits, street dressing, hero roads, LOD rings and the Blue Line viaduct, each area built from its area sheet under the respect rule. Procedural first: art cards with prompts are on the dashboard and nothing waits for art.",
+      "exit": [
+        "landmark position tests pass against real coordinates (hero 5 m and 5 degrees, signature 10 m, marker 15 m)",
+        "the side by side sheets of every pilot area and hero against its reference photos are read by the verifier and pass (silhouette, colour, density, street life), with no generic look",
+        "the area difference metric passes for every pair of pilot areas, with variety inside each area and smooth edges",
+        "perf on the pilot camera paths at 60, 140 and 200 km/h in four lights is inside the signed budgets, the night bazaar lane included",
+        "the map inspector has all four steps (issues, lanes, hero roads and outlines, areas and landmarks) and its edits reach the next bake",
+        "OSM attribution and every other source credit show in the game",
+        "art cards for the pilot heroes, area kits, vehicles, people and trees are on the dashboard",
+        "both routes of every slice mission space (main road and gali or service lane) are drivable or walkable by input-only route scenarios",
+        "the respect rule check passes on every area",
+        "verify --all is green"
+      ],
+      "milestones": [],
+      "status": "planned",
+      "playtest": []
     },
     {
       "id": "P3",
