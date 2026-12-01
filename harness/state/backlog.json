@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:46.180Z",
+  "updated": "2026-12-01T20:15:46.412Z",
   "phases": [
     {
       "id": "P0",
@@ -18902,7 +18902,7 @@
     },
     {
       "id": "P2-421",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Quit-time resource leak flakes drive_mule_course ('N resources still in use at exit'); verify keeps no log lines to name it",
       "desc": "Found by the P2-420 recheck: drive_mule_course failed twice with 'ERROR: 2 (then 1) resources still in use at exit' plus leaked ObjectDB instances at quit, then passed 11 times with no change. Every drive step passed; the leak is at quit and timing-dependent (candidates: the --scene=course swap freeing the city scene one frame after boot, engine audio streams at quit, static caches in pack_models.gd and body_pack.gd). Make godotdriver.mjs keep the last Godot log lines of a run with a console error in harness/reports/godotlog/<scenario>.log, rerun with --verbose until it names the resource, and fix the leak.",
       "accept": [
