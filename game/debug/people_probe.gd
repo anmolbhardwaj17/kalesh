@@ -239,6 +239,10 @@ func _make_sheet(o: Dictionary) -> Dictionary:
 		var skins: Array = o.get("skin", [])
 		if not skins.is_empty() and skins[i % skins.size()] is Array:
 			p.texels = Looks.with_skin(data, p.texels, skins[i % skins.size()])
+		# (P2-705) `eyes` [index, ...]: person i's eye colour set by hand (looks.json eyeColours index)
+		var eyes: Array = o.get("eyes", [])
+		if not eyes.is_empty():
+			p.texels = Looks.with_eyes(data, p.texels, int(eyes[i % eyes.size()]))
 		var id: int = bodies.add(body, p.texels)
 		var clip := str(clips[i % clips.size()])
 		var k: Dictionary = bodies.clip(body, clip)

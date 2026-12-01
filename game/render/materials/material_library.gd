@@ -279,7 +279,9 @@ const LANDMARK_LODGE := {"wear": 0.85, "age": [1.0, 0.0, 0.8, 0.65]}
 ## Round 2 (the critic: "crack lines drawn like snake marks", "stains are soft blobs"): the lime's wear 0.6 to 0.3, which
 ## halves its patches, and its hairline cracks a fifth as strong (`hairline`).
 ## (P2-428) The Chhatta Chowk's lime lit at night by the bay lamps and shop tubes under its vault, times its albedo.
-const FORT_BAZAAR_LAMPLIT := 0.24
+## (P2-742) Halved: the bay lanterns and shop tubes are real lights now (fort_chhatta_chowk.gd `lamps`); this is the
+## glow the vault and the walls above their beams keep.
+const FORT_BAZAAR_LAMPLIT := 0.12
 const FORT_LIME := {"wear": 0.3, "hairline": 0.2, "contact": 1, "age": [1.0, 0.0, 0.7, 0.35], "render": [3.0, 0.1, 1.0, 9.0]}
 const FORT_MARBLE := {"courses": [0.6, 1.2, 0.004, 0.0], "wear": 0.25, "age": [1.0, 0.0, 0.4, 0.15], "tone2": Color("#e0dfd8")}
 const FORT_RUBBLE := {"courses": [0.3, 0.55, 0.01, 0.0], "wear": 0.8, "age": [1.0, 0.0, 0.8, 0.5], "tone2": Color("#9a9894")}

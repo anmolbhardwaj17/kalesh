@@ -1475,6 +1475,45 @@
       ]
     },
     {
+      "name": "fa_chhatta_street",
+      "group": "area_pd01",
+      "size": [1920, 1080],
+      "_note": "P2-742 (shot with --query time=22 for the night set): down the Chhatta Chowk's covered street at eye height, lit by its bay lanterns and shop tubes (harness/verify/scripts/p2428_fort_finish.js, staged by the script itself).",
+      "steps": [
+        {"script": "harness/verify/scripts/p2428_fort_finish.js", "timeout": 120000, "params": {"only": ["fa_chhatta_street"], "pose": true}},
+        {"call": "hud", "args": [false]},
+        {"settle": 2},
+        {"call": "hold", "args": [{"at": 0}]},
+        {"waitFor": "window.__game.debug.clock().paused === true", "timeout": 10000}
+      ]
+    },
+    {
+      "name": "fa_chhatta_shop_2m",
+      "group": "area_pd01",
+      "size": [1920, 1080],
+      "_note": "P2-742: a shut and an open shop of the Chhatta Chowk at 2 m, the board with no tube strip over it by day, the doors and the stall lit by night (harness/verify/scripts/p2428_fort_finish.js).",
+      "steps": [
+        {"script": "harness/verify/scripts/p2428_fort_finish.js", "timeout": 120000, "params": {"only": ["fa_chhatta_shop_2m"], "pose": true}},
+        {"call": "hud", "args": [false]},
+        {"settle": 2},
+        {"call": "hold", "args": [{"at": 0}]},
+        {"waitFor": "window.__game.debug.clock().paused === true", "timeout": 10000}
+      ]
+    },
+    {
+      "name": "fa_naubat_35m",
+      "group": "area_pd01",
+      "size": [1920, 1080],
+      "_note": "P2-742: the Naubat Khana's west face at 35 m, the white parapet over its red chhajja (the critic: the white cornice read as snow) (harness/verify/scripts/p2428_fort_finish.js).",
+      "steps": [
+        {"script": "harness/verify/scripts/p2428_fort_finish.js", "timeout": 120000, "params": {"only": ["fa_naubat_35m"], "pose": true}},
+        {"call": "hud", "args": [false]},
+        {"settle": 2},
+        {"call": "hold", "args": [{"at": 0}]},
+        {"waitFor": "window.__game.debug.clock().paused === true", "timeout": 10000}
+      ]
+    },
+    {
       "name": "fn_gate_plaza",
       "group": "area_pd01",
       "size": [1920, 1080],
@@ -1627,6 +1666,8 @@
     {"name": "frame_ix_cyber_city_eye", "group": "frame_rough", "size": [1920,1080], "_note": "P2-469 rough view ix_cyber_city (Cyber City junction and underpass): 1.6 m eye 12 m behind the car on its lane at grade (harness/data/fixtures/city_rough_views.json), looking along the road: frame road, kerb and footway surfaces in look B.", "steps": [{"call": "teleport", "args": [[-6115.3,241.1,6519.7,3.034]], "timeout": 60000},{"call": "setCamera", "args": [{"pos": [-6116.6,242.2,6507.7], "target": [-6108.9,242.6,6579.3]}]},{"call": "hud", "args": [false]},{"settle": 4},{"call": "hold", "args": [{"at": 0}]},{"waitFor": "window.__game.debug.clock().paused === true", "timeout": 10000}]},
     {"name": "frame_lm_qutub_minar_eye", "group": "frame_rough", "size": [1920,1080], "_note": "P2-469 rough view lm_qutub_minar (Qutub Minar (hero landmark)): 1.6 m eye 12 m behind the car on its lane at grade (harness/data/fixtures/city_rough_views.json), looking along the road: frame road, kerb and footway surfaces in look B.", "steps": [{"call": "teleport", "args": [[-2073,251.7,6315.4,-2.908]], "timeout": 60000},{"call": "setCamera", "args": [{"pos": [-2070.2,252.8,6303.7], "target": [-2086.9,253.2,6373.8]}]},{"call": "hud", "args": [false]},{"settle": 4},{"call": "hold", "args": [{"at": 0}]},{"waitFor": "window.__game.debug.clock().paused === true", "timeout": 10000}]},
     {"name": "skin_board_t2", "group": "people_skin", "size": [1600, 900], "_note": "P2-738 skin board view (shot with --query light=afternoon): mh_male_o1m and mh_female_o1f at 1.5 m in the course scene, tone 2 of the dial (a light tone), the skin_tones sheet's camera (crowd_lineup.js skinSheet, pose: the sheet staged, nothing shot by the script); judged beside harness/design/reference/skin/tones.json's dated Delhi photos.", "steps": [{"script": "harness/verify/scripts/crowd_lineup.js", "timeout": 180000, "params": {"crowdOnly": true, "crowd": [], "skinSheet": true, "skinOnly": [2], "pose": true}}, {"call": "hud", "args": [false]}, {"settle": 1}, {"call": "hold", "args": [{"at": 0}]}, {"waitFor": "window.__game.debug.clock().paused === true", "timeout": 10000}]},
-    {"name": "skin_board_t6", "group": "people_skin", "size": [1600, 900], "_note": "P2-738 skin board view (shot with --query light=afternoon): as skin_board_t2 at tone 6 (a deep tone), where the pore normal read as fur on the forearms in P2-704 round 2.", "steps": [{"script": "harness/verify/scripts/crowd_lineup.js", "timeout": 180000, "params": {"crowdOnly": true, "crowd": [], "skinSheet": true, "skinOnly": [6], "pose": true}}, {"call": "hud", "args": [false]}, {"settle": 1}, {"call": "hold", "args": [{"at": 0}]}, {"waitFor": "window.__game.debug.clock().paused === true", "timeout": 10000}]}
+    {"name": "skin_board_t6", "group": "people_skin", "size": [1600, 900], "_note": "P2-738 skin board view (shot with --query light=afternoon): as skin_board_t2 at tone 6 (a deep tone), where the pore normal read as fur on the forearms in P2-704 round 2.", "steps": [{"script": "harness/verify/scripts/crowd_lineup.js", "timeout": 180000, "params": {"crowdOnly": true, "crowd": [], "skinSheet": true, "skinOnly": [6], "pose": true}}, {"call": "hud", "args": [false]}, {"settle": 1}, {"call": "hold", "args": [{"at": 0}]}, {"waitFor": "window.__game.debug.clock().paused === true", "timeout": 10000}]},
+    {"name": "face_board_m", "group": "people_face", "size": [1600, 900], "_note": "P2-705 face board view (shot with --query light=afternoon): mh_male_o1m at 0.8 m in the course scene, mid tone, its face parts (eyes, lashes, teeth; brows and lash line painted on the skin) square to the camera (crowd_lineup.js facePose: the sheet and camera staged, nothing shot by the script); judged beside harness/design/reference/faces/face_board.jpg (dated Delhi faces).", "steps": [{"script": "harness/verify/scripts/crowd_lineup.js", "timeout": 180000, "params": {"crowdOnly": true, "crowd": [], "facePose": "mh_male_o1m"}}, {"call": "hud", "args": [false]}, {"settle": 1}, {"call": "hold", "args": [{"at": 0}]}, {"waitFor": "window.__game.debug.clock().paused === true", "timeout": 10000}]},
+    {"name": "face_board_f", "group": "people_face", "size": [1600, 900], "_note": "P2-705 face board view (shot with --query light=afternoon): mh_female_o1f at 0.8 m in the course scene, mid tone, its face parts (eyes, lashes, teeth; brows and lash line painted on the skin) square to the camera (crowd_lineup.js facePose: the sheet and camera staged, nothing shot by the script); judged beside harness/design/reference/faces/face_board.jpg (dated Delhi faces).", "steps": [{"script": "harness/verify/scripts/crowd_lineup.js", "timeout": 180000, "params": {"crowdOnly": true, "crowd": [], "facePose": "mh_female_o1f"}}, {"call": "hud", "args": [false]}, {"settle": 1}, {"call": "hold", "args": [{"at": 0}]}, {"waitFor": "window.__game.debug.clock().paused === true", "timeout": 10000}]}
   ]
 }

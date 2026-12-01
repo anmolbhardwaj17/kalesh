@@ -1,0 +1,19 @@
+{
+  "views": {
+    "fa_chhatta_street": {
+      "file": "fa_chhatta_street.png",
+      "at": "2026-12-01T12:49:04.059Z",
+      "query": "debug=1&verify=1&time=22",
+      "error": "2 console error(s): ERROR: timeout waiting for fence"
+    },
+    "fa_chhatta_shop_2m": {
+      "file": "fa_chhatta_shop_2m.png",
+      "at": "2026-12-01T12:49:31.278Z",
+      "query": "debug=1&verify=1&time=22",
+      "error": null
+    }
+  },
+  "commit": "2958c9068",
+  "gl": "Godot 4.7.2.stable Apple M2 Pro (Apple8) (metal, forward_plus)",
+  "at": "2026-12-01T12:49:31.972Z"
+}

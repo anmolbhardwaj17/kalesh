@@ -13,6 +13,10 @@
 //   --bodies a,b   only these delivered bodies (names without .fbx); implies --no-rows
 //   --check-only   recreate and compare only, no dressing
 //   --no-rows      dress, but leave bodies.json and wardrobe.json as they are
+// P2-705: every dressed body also wears the face parts (FACE_PARTS: eyes, lashes, teeth, tongue from the MakeHuman
+// system assets, CC0, downloaded once into data/characters (pinned in data/SOURCES.json, sha256 checked) and its face
+// folders unzipped into tools/characters/cache/system); the
+// triangles they add to the near level are printed per body (FACE_TRIS or less).
 // The garment packs are unzipped once into tools/characters/cache/clothes/<pack> (gitignored). Blender: env BLENDER
 // (default /opt/homebrew/bin/blender) with MPFB 2.0.18 installed as an extension. Then: node tools/characters/crowd_build.mjs.
 import { spawnSync } from 'node:child_process';
@@ -35,6 +39,42 @@ export const USAGE = 'usage: node tools/characters/mh_dress.mjs [--bodies a,b] [
 export const GAP_MM = 1;
 export const NEAR_TRIS = 30000;
 export const SLOTS = ['top', 'bottom', 'feet', 'over', 'head', 'hand'];
+// P2-705: the face parts every dressed body wears (MakeHuman system assets, CC0, pinned in data/SOURCES.json
+// makehuman_system_assets): the near level only (crowd_bake.gd FACE_SLOT); tris: decimated to about that many; squash:
+// the share of its height off the skin a part keeps (the lash card's root band); back: m moved back into the mouth
+const SYSTEM = path.join(ROOT, 'tools/characters/cache/system');
+export const SYSTEM_URL = 'http://files.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip';
+export const SYSTEM_SHA256 = 'b542127a8e25547c7c29c19f2d1d2adb9a664c80396ecd694095dbc8028a0107';
+export const FACE_PARTS = [
+  { id: 'eyes', slot: 'eye', mhclo: 'eyes/low-poly/low-poly.mhclo' },
+  { id: 'lashes', slot: 'lash', mhclo: 'eyelashes/eyelashes01/eyelashes01.mhclo', squash: 0.15 },
+  { id: 'teeth', slot: 'teeth', mhclo: 'teeth/teeth_base/teeth_base.mhclo', tris: 360, back: 0.005 },
+  { id: 'tongue', slot: 'tongue', mhclo: 'tongue/tongue01/tongue01.mhclo', tris: 96, back: 0.005 },
+];
+// the face parts' triangles a near level may add (P2-705 acceptance)
+export const FACE_TRIS = 1500;
+
+/** The MakeHuman system assets' face folders in the cache: downloaded once (sha256 checked) and unzipped. */
+export function systemAssets() {
+  if (FACE_PARTS.every((f) => fs.existsSync(path.join(SYSTEM, f.mhclo)))) return SYSTEM;
+  fs.mkdirSync(SYSTEM, { recursive: true });
+  const zip = path.join(ROOT, 'data/characters/makehuman_system_assets_cc0.zip');
+  fs.mkdirSync(path.dirname(zip), { recursive: true });
+  if (!fs.existsSync(zip)) {
+    const r = spawnSync('curl', ['-sSL', '--max-time', '600', '-o', zip, SYSTEM_URL], { encoding: 'utf8' });
+    if (r.status !== 0) throw new Error(`download of the MakeHuman system assets failed: ${r.stderr}`);
+  }
+  const sum = spawnSync('shasum', ['-a', '256', zip], { encoding: 'utf8' }).stdout.split(/\s+/)[0];
+  if (sum !== SYSTEM_SHA256) throw new Error(`MakeHuman system assets: sha256 ${sum}, data/SOURCES.json pins ${SYSTEM_SHA256}`);
+  const r = spawnSync('unzip', ['-oq', zip, 'eyes/*', 'teeth/*', 'tongue/*', 'eyelashes/*', 'packs/*', '-d', SYSTEM], { encoding: 'utf8' });
+  if (r.status !== 0) throw new Error(`unzip of the MakeHuman system assets failed: ${r.stderr}`);
+  return SYSTEM;
+}
+
+/** The face parts of the job (absolute .mhclo paths). */
+export function faceJob(dir) {
+  return FACE_PARTS.map((f) => ({ ...f, mhclo: path.join(dir, f.mhclo) }));
+}
 
 const readJson = (rel, root = ROOT) => JSON.parse(fs.readFileSync(path.join(root, rel), 'utf8'));
 
@@ -174,11 +214,12 @@ function main() {
   if (!files.length) { console.log(`mh_dress: no body of ${args.bodies.join(', ')} in the manifest\n${USAGE}`); process.exit(2); }
   const item = (id) => wardrobe.items.find((r) => r.id === id);
   fs.mkdirSync(MH_SRC, { recursive: true });
+  const face = args.checkOnly ? [] : faceJob(systemAssets());
   const job = { bodies: files.map((f) => {
     const base = baseOf(f.name);
     const outfits = args.checkOnly ? [] : pairs.filter((p) => p[0] === base).map(([, oid]) => {
       const o = wardrobe.outfits.find((x) => x.id === oid);
-      return { id: oid, base: `${base}__${oid}`, out: path.join(MH_SRC, `${base}__${oid}.fbx`), garments: o.items.map((id) => {
+      return { id: oid, base: `${base}__${oid}`, out: path.join(MH_SRC, `${base}__${oid}.fbx`), face, garments: o.items.map((id) => {
         const r = item(id);
         return { id, slot: r.slot, mhclo: path.join(unzipPack(dir, licences, r.pack), 'clothes', r.asset, `${r.asset}.mhclo`) };
       }) };
@@ -197,6 +238,7 @@ function main() {
     }
   }
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'mh_dress_'));
+  job.faceDir = path.join(tmp, 'face');
   fs.writeFileSync(path.join(tmp, 'job.json'), JSON.stringify(job));
   const r = spawnSync(BLENDER, ['-b', '-P', PY, '--', path.join(tmp, 'job.json'), path.join(tmp, 'out.json')],
     { cwd: ROOT, encoding: 'utf8', timeout: 1800000, maxBuffer: 256 * 1024 * 1024 });
@@ -208,6 +250,11 @@ function main() {
   let fails = 0;
   let dressed = 0;
   for (const b of out) {
+    for (const o of b.outfits || []) {
+      const ft = (o.face || []).reduce((a, f) => a + f.tris, 0);
+      console.log(`face ${b.name} ${o.id}: ${(o.face || []).map((f) => `${f.id} ${f.tris} tris${f.trisBefore !== f.tris ? ` (of ${f.trisBefore})` : ''}`).join(', ')}; ${ft} added to the near level (${FACE_TRIS} or less: ${ft <= FACE_TRIS ? 'pass' : 'FAIL'})`);
+      if (ft > FACE_TRIS) b.error = b.error || `face parts ${ft} triangles over ${FACE_TRIS}`;
+    }
     const ok = !b.error && b.gapMm != null && b.gapMm <= GAP_MM && b.vertices[0] === b.vertices[1];
     if (!ok) fails++;
     const fits = (b.outfits || []).map((o) => `${o.id} ${o.vertices} v (skin ${o.skinVertices}: ${o.skinRemoved - (o.coveredRemoved || 0)} by the delete groups, ${o.coveredRemoved || 0} covered; ${o.reweighted ?? '?'} reweighted and ${o.sunk ?? '?'} sunk under the cloth, ${o.flared ?? '?'} hem vertices flared; ${o.garments.map((g) => `${g.id} ${g.vertices}`).join(', ')}) ${o.seconds} s`);

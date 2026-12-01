@@ -16,6 +16,8 @@ const Fit := preload("res://world/landmarks/recipes/red_fort_fittings.gd")
 
 ## (P2-422: a shade of the fort's one stone; it was its own brighter orange)
 static var PANEL: Color = F.RED.darkened(0.08)
+## (P2-742) The white parapet over the roof's chhajja, its coping 0.1 m over it (photo 06: about a tenth of the face)
+const PARAPET_H := 1.5
 
 
 ## Builds the gatehouse on footprint `b`; `axis_deg` the compass bearing of the passage (west to east: 90).
@@ -134,13 +136,16 @@ static func _front(m: KitMesh, len: float, y: float, floors: Array, lod: int) ->
 		var gs := (float(floors[2]) - 0.3) * 0.55
 		for i in 7:
 			var sh := F.cusped(gw, gs, gw * 0.55, 7, gw * 0.11)
-			F.arch_band(m, bw * (i + 0.5), y2 + 0.3, _head(sh, gs), _head(F.pointed(gw + 0.4, gs, gw * 0.55 + 0.3, 4), gs), 0.03, F.LIME)
+			# (P2-742: a 20 cm band read as icicles under a snow cap at 35 m; the photo 06's frames are thin white lines)
+			F.arch_band(m, bw * (i + 0.5), y2 + 0.3, _head(sh, gs), _head(F.pointed(gw + 0.16, gs, gw * 0.55 + 0.1, 4), gs), 0.03, F.LIME)
 		m.use(m.part, "matte")
 	if lod == 0:
-		# the gallery's white lime frames (the white band of the photos) and the courses between the floors
-		m.use(m.part, "plaster")
-		m.box(Vector3(len * 0.5, y2 + float(floors[2]) - 0.35, -0.08), Vector3(len, 0.7, 0.16), F.LIME, 0.0, false, false)
-		m.use(m.part, "matte")
+		# the frieze under the roof's chhajja (P2-742: it was a 0.7 m white lime band, which with the parapet over it read
+		# as a cap of snow at 35 m; the photo 06 has red stone with a row of brackets here, the white only above the eave)
+		m.box(Vector3(len * 0.5, y2 + float(floors[2]) - 0.35, -0.06), Vector3(len, 0.7, 0.12), F.RED_DARK, 0.0, false, false)
+		var nbr := int(len / 1.2)
+		for k in nbr:
+			m.box(Vector3(len * (k + 0.5) / float(nbr), y2 + float(floors[2]) - 0.42, -0.3), Vector3(0.16, 0.5, 0.36), F.RED_LIGHT.darkened(0.1), 0.0, false, false)
 	m.box(Vector3(len * 0.5, y1 - 0.15, -0.45), Vector3(len, 0.22, 0.9), F.RED_DARK, 0.0, true, false)
 	m.box(Vector3(len * 0.5, y2 - 0.15, -0.3), Vector3(len, 0.3, 0.6), F.RED_LIGHT, 0.0, true, false)
 
@@ -206,8 +211,19 @@ static func _passage(m: KitMesh, c: Vector2, thru: Vector2, across: Vector2, dep
 static func _roof(m: KitMesh, body: PackedVector2Array, top: float, lod: int) -> void:
 	var sides := F.sides(body)
 	if lod <= 1:
+		# (P2-742, the critic: "the white cornice reads as snow") the eave the photos show under the white parapet: a red
+		# chhajja about 0.9 m proud with its dark underside, a shadow line that sets the white off as a built band, and
+		# the parapet's coping and its sunk line (photo 06)
+		F.chhajja(m, body, top - 0.24, 0.55, F.RED_DARK, lod)
 		m.use(m.part, "plaster")
-		F.parapet(m, sides, top, 1.1, 0.4, F.LIME)
+		F.parapet(m, sides, top, PARAPET_H, 0.4, F.LIME)
+		F.parapet(m, F.sides(_grown(body, 0.04)), top + PARAPET_H, 0.1, 0.48, F.LIME_DIRTY.darkened(0.08))
+		if lod == 0:
+			for s: Dictionary in sides:
+				var o: Vector2 = s.o
+				var mid: Vector2 = (s.a + s.b) * 0.5 + o * 0.006
+				var d: Vector2 = (s.b - s.a) / float(s.len)
+				m.box(Vector3(mid.x, top + PARAPET_H * 0.6, mid.y), Vector3(float(s.len) - 0.1, 0.05, 0.01), F.LIME_DIRTY.darkened(0.3), atan2(-d.y, d.x), false, false)
 		m.use(m.part, "matte")
 	if lod <= 2:
 		for s: Dictionary in sides:
@@ -215,7 +231,12 @@ static func _roof(m: KitMesh, body: PackedVector2Array, top: float, lod: int) ->
 			var o: Vector2 = s.o
 			var d: Vector2 = (s.b - s.a) / float(s.len)
 			var c := a + d * 1.6 - o * 1.6
-			Parts.chhatri(m, Vector3(c.x, top + 1.1, c.y), 1.3, 4.2, maxi(lod, 1), F.RED, F.LIME, 6, true)
+			Parts.chhatri(m, Vector3(c.x, top + PARAPET_H + 0.1, c.y), 1.3, 4.2, maxi(lod, 1), F.RED, F.LIME, 6, true)
+
+
+static func _grown(p: PackedVector2Array, by: float) -> PackedVector2Array:
+	var g := Geometry2D.offset_polygon(p, by, Geometry2D.JOIN_MITER)
+	return g[0] if g.size() == 1 else p
 
 
 static func _head(shape: PackedVector2Array, spring: float) -> PackedVector2Array:
