@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:15.359Z",
+  "updated": "2026-12-01T20:15:15.583Z",
   "phases": [
     {
       "id": "P0",
@@ -17373,9 +17373,10 @@
       "started": "2026-11-27T15:09:24.217Z",
       "partial": {
         "at": "2026-11-27T15:46:03.393Z",
-        "reason": "studygate says PD-07 blueprint MISSING: a blueprint counts only when it draws (restyle ring, blocks or clear rings), which is a bake input the prep lane may not change; P2-376 adds the restyle and rebakes",
+        "reason": "Parked by the golden street finish freeze (RP-159, DEFERRED.md); legacy so it holds no golden work. Was: studygate says PD-07 blueprint MISSING: a blueprint counts only when it draws (restyle ring, blocks or clear rings), which is a bake input the prep lane may not change; P2-376 adds the restyle and rebakes",
         "followup": "P2-376",
-        "lane": "prep"
+        "lane": "prep",
+        "legacy": true
       },
       "summary": "pd07 place in the new chandni_chowk_galis blueprint: sections of the three M01 shortcut lanes (Kagazi Bazaar 8 m, Hauz Qazi chowk 6.6 m, Lal Kuan 9 m) with tiles and photos, plots, anchors, sightlines, wires, parking, 9 trades with cards (4 new room nets), delta of 6 kinds, per100m props and life; 5 facts; 8 fixed views (zone_ground 8/8) and 24 board views in 3 lights; target entry pd07_old_city_lane with 6 dated Commons photos. Checked (orchestrator): vitest 49/49, targetboard check ok, target photos read. PR 342.",
       "done": "2026-11-27T15:46:03.393Z",
