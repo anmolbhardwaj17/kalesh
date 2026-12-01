@@ -62,7 +62,7 @@ async function main() {
             }
           }
         } else bad++;
-        row.errors = log.errors.map((e) => e.text).slice(0, 3);
+        row.errors = [...log.errors, ...(log.loadWarnings || [])].map((e) => e.text).slice(0, 3); // P2-759: fence timeouts stay listed here
         row.marks = log.lines.filter((l) => /^tiles: .*streaming/.test(l.trim())).map((l) => l.trim().slice(0, 600));
         await page.close().catch(() => {});
         rows.push(row);

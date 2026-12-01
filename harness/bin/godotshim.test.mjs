@@ -145,6 +145,22 @@ describe('godot driver helpers', () => {
     expect(log.warnings).toEqual(['WARNING: ObjectDB instances leaked at exit']);
   });
 
+  it('sorts the Metal fence timeout (exact text and source line only) out of the errors, every other ERROR stays (P2-759)', () => {
+    // the lines of the mh_faces run on disk (.worktrees/verify history 2026-12-01T14-04-08-161Z-only.json), load 17.5
+    const log = { errors: [], warnings: [] };
+    const fence = ['ERROR: timeout waiting for fence', '   at: wait (drivers/metal/rendering_device_driver_metal3.cpp:54)'];
+    for (const l of [...fence, ...fence, 'ERROR: timeout waiting for fence', '   at: wait (drivers/metal/rendering_device_driver_metal3.cpp:55)',
+      'ERROR: timeout waiting for fence', 'game: next', 'ERROR: timeout waiting for fences', '   at: wait (drivers/metal/rendering_device_driver_metal3.cpp:54)',
+      'ERROR: Parameter "material" is null.', '   at: material_casts_shadows (servers/rendering/material_storage.cpp:2201)']) logLine(log, l);
+    expect(log.loadWarnings).toEqual([{ text: fence[0], at: 'wait (drivers/metal/rendering_device_driver_metal3.cpp:54)' }, { text: fence[0], at: 'wait (drivers/metal/rendering_device_driver_metal3.cpp:54)' }]);
+    expect(log.errors.map((e) => `${e.text} @ ${e.at ?? '-'}`)).toEqual([
+      'ERROR: timeout waiting for fence @ wait (drivers/metal/rendering_device_driver_metal3.cpp:55)',
+      'ERROR: timeout waiting for fence @ -',
+      'ERROR: timeout waiting for fences @ wait (drivers/metal/rendering_device_driver_metal3.cpp:54)',
+      'ERROR: Parameter "material" is null. @ material_casts_shadows (servers/rendering/material_storage.cpp:2201)',
+    ]);
+  });
+
   it('turns page params into game args', () => {
     expect(queryArgs('style=toon&lockstep=1&mute&scene=a%20b')).toEqual(['--style=toon', '--lockstep', '--mute', '--scene=a b']);
     expect(queryArgs('')).toEqual([]);

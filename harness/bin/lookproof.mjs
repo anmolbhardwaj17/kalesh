@@ -40,6 +40,8 @@ import { ROOT, R, readJSON, writeJSON, nowISO, parseArgs, git, config } from './
 import os from 'node:os';
 import { loadDriver } from './driver.mjs';
 import { bootWithRetry } from './bootretry.mjs';
+import { judgeFence, otherGodots } from './fencewarn.mjs';
+import { perfWindowConfig, readLoad } from './perfwindow.mjs';
 import { ballastPerf, ballastText } from './ballast.mjs';
 import { loadBudgets, judgeBudgets, SCENE_KINDS, DEFAULT_SCENE_KIND } from './perfbudget.mjs';
 
@@ -174,8 +176,11 @@ async function shootSet(name) {
           perf.rows[v.name] = perfRow({ perf: ctx.perf, j, loadMs, load, quality: v.quality });
         } else err = `perf: ${r.error}`;
       }
+      // P2-759: a Metal fence timeout under load is a counted load warning, at a quiet load an error (fencewarn.mjs)
+      const fence = judgeFence(log, { loads: [readLoad()], others: otherGodots(page.run?.proc?.pid), quietLoad: perfWindowConfig().quietLoad });
+      if (fence) console.log(`  ${v.name}: ${fence.line}`);
       if (log.errors.length && !err) err = `${log.errors.length} console error(s): ${log.errors[0].text}`;
-      shots.views[v.name] = { file: `${v.name}.png`, at: nowISO(), query: q, error: err, ...(bootRetry ? { bootRetry } : {}) };
+      shots.views[v.name] = { file: `${v.name}.png`, at: nowISO(), query: q, error: err, ...(bootRetry ? { bootRetry } : {}), ...(fence?.loaded ? { loadWarning: fence.line } : {}) };
       console.log(`  ${v.name}: ${err ? 'FAIL ' + err : 'ok'}${bootRetry ? ` (boot retried once: ${bootRetry.sample || 'no sample'})` : ''}${perf.rows[v.name] && args.perf ? ` (p95 ${perf.rows[v.name].frameP95?.toFixed?.(1) ?? '-'} ms, ${perf.rows[v.name].drawCalls ?? '-'} calls, ${perf.rows[v.name].verdict}; ${ballastText(ctx.perf?.gpuCost)}; capped gpu ${perf.rows[v.name].gpuP95Capped?.toFixed?.(1) ?? '-'} ms)` : ''}`);
       if (err) bad++;
       await page.close();
