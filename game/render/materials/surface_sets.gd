@@ -40,10 +40,19 @@ const KIT_WALLS := {
 ## The library kinds (lib_surface.gdshader `kind`) whose walls read a set: 0 cast concrete, 2 dressed stone (red: the
 ## ashlar), 3 plaster or painted masonry, 10 a structure's masonry by its tint (the shader picks brick, cement or plaster)
 const LIB_KINDS := [0, 2, 3, 10]
+## (P2-760) a set's palette tone where its scan's own tone is off the palette (sRGB): its albedo is drawn times the gain
+## from its mean to this tone (surface_sets.gdshaderinc set_gain). The old brick scan was matched to kits.json brick_red
+## (#8a4a3a) and read too red and saturated beside the owner's brick at 3 and 60 m: it takes the style bible's exposed
+## brick (STYLE_BIBLE.md palette, #8f5e45).
+const TONE := {BRICK: "#8f5e45"}
 
 static var _on := -1
 static var _task := -1
 static var _images: Array = []
+## (P2-760) per set: [mean albedo (linear), mean normal slope], read from each map's 1 px mip at load
+static var _stats: Array = []
+static var means: Array[Vector3] = []
+static var tilts: Array[Vector2] = []
 static var _mats: Array = []
 static var albedo: Texture2DArray = null
 static var normal: Texture2DArray = null
@@ -128,6 +137,8 @@ static func start() -> void:
 	_t0 = Time.get_ticks_msec()
 	_images = []
 	_images.resize(WALL_IDS.size() * MAPS.size())
+	_stats = []
+	_stats.resize(WALL_IDS.size() * MAPS.size())
 	_task = WorkerThreadPool.add_group_task(_load_one, _images.size(), -1, false, "surface sets")
 
 
@@ -144,11 +155,49 @@ static func _load_one(i: int) -> void:
 	if map == "normal":
 		# (renormalised per mip, then two channel compressed: the shader rebuilds z)
 		img.generate_mipmaps(true)
+		_stats[i] = last_mip(img)
 		img.compress(Image.COMPRESS_S3TC, Image.COMPRESS_SOURCE_NORMAL)
 	else:
 		img.generate_mipmaps()
+		_stats[i] = last_mip(img)
 		img.compress(Image.COMPRESS_S3TC, Image.COMPRESS_SOURCE_SRGB if map == "albedo" else Image.COMPRESS_SOURCE_GENERIC)
 	_images[i] = img
+
+
+## The 1 px mip of an RGBA8 image with mipmaps, as a colour (0..1, as stored).
+static func last_mip(img: Image) -> Color:
+	var n := img.get_mipmap_count()
+	var d := img.get_data()
+	var o := img.get_mipmap_offset(n)
+	if o + 4 > d.size():
+		return Color(0.5, 0.5, 0.5)
+	return Color8(d[o], d[o + 1], d[o + 2], d[o + 3])
+
+
+## The per set uniforms from the 1 px mips: the mean albedo in linear light (the sRGB mip as the GPU decodes it) and
+## the normal map's mean slope.
+static func _read_stats() -> void:
+	means = []
+	tilts = []
+	for si in WALL_IDS.size():
+		var a: Variant = _stats[si * MAPS.size()]
+		var n: Variant = _stats[si * MAPS.size() + 1]
+		var c: Color = (a as Color).srgb_to_linear() if a is Color else Color(0.2, 0.2, 0.2)
+		means.append(Vector3(c.r, c.g, c.b))
+		tilts.append(Vector2((n as Color).r * 2.0 - 1.0, (n as Color).g * 2.0 - 1.0) if n is Color else Vector2.ZERO)
+
+
+## The tone gain of each set (1 where its scan keeps its tone; TONE: from its mean to the palette tone, linear).
+static func gains() -> PackedVector3Array:
+	var out := PackedVector3Array()
+	for si in WALL_IDS.size():
+		var g := Vector3.ONE
+		if TONE.has(si) and si < means.size():
+			var t := Color.html(str(TONE[si])).srgb_to_linear()
+			var m: Vector3 = means[si]
+			g = Vector3(t.r / maxf(m.x, 0.002), t.g / maxf(m.y, 0.002), t.b / maxf(m.z, 0.002))
+		out.append(g)
+	return out
 
 
 ## A set's map from its file (the raw bytes: the files are kept as they are, so this works in an export too); null if
@@ -186,6 +235,7 @@ static func poll() -> bool:
 		else:
 			arrays.append(arr)
 	_images = []
+	_read_stats()
 	if arrays.has(null):
 		push_warning("surface sets: not loaded (%s)" % ", ".join(missing))
 		return false
@@ -247,6 +297,9 @@ static func _bind(m: ShaderMaterial) -> void:
 	m.set_shader_parameter("set_albedo", albedo)
 	m.set_shader_parameter("set_normal", normal)
 	m.set_shader_parameter("set_orm", orm)
+	m.set_shader_parameter("set_mean", PackedVector3Array(means))
+	m.set_shader_parameter("set_tilt", PackedVector2Array(tilts))
+	m.set_shader_parameter("set_gain", gains())
 	m.set_shader_parameter("sets_on", 1.0)
 
 

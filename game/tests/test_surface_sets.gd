@@ -62,3 +62,38 @@ func test_off_changes_nothing() -> void:
 		"off: a kit or library material is left as it is")
 	Sets.start()
 	t.ok(not Sets.info().pending and not Sets.info().loaded, "off: no set is loaded")
+
+
+## (P2-760) the per set uniforms: the 1 px mip of a map is its mean, and the old brick's tone gain takes its scan's mean
+## to the palette's exposed brick (the other sets keep their tone).
+func test_set_means_and_the_brick_gain() -> void:
+	var img := Image.create(4, 4, false, Image.FORMAT_RGBA8)
+	img.fill(Color8(200, 100, 50, 255))
+	img.generate_mipmaps()
+	var c := Sets.last_mip(img)
+	t.ok(absf(c.r - 200.0 / 255.0) < 0.01 and absf(c.b - 50.0 / 255.0) < 0.01, "the last mip is the image's mean (%s)" % c)
+	var alb := Sets.read_webp(Sets.DIR + "brick_old_exposed/albedo.webp")
+	t.ok(alb != null, "the brick albedo reads")
+	if alb == null:
+		return
+	alb.convert(Image.FORMAT_RGBA8)
+	alb.generate_mipmaps()
+	var keep: Array[Vector3] = Sets.means
+	Sets.means = []
+	for i in Sets.WALL_IDS.size():
+		var m := Sets.last_mip(alb).srgb_to_linear()
+		Sets.means.append(Vector3(m.r, m.g, m.b))
+	var g := Sets.gains()
+	Sets.means = keep
+	t.ok(g.size() == Sets.WALL_IDS.size(), "a gain per set")
+	t.ok(g[Sets.PAINTED] == Vector3.ONE and g[Sets.LIME] == Vector3.ONE, "plaster sets keep their tone")
+	var mm := Sets.last_mip(alb).srgb_to_linear()
+	var to := Color.html(str(Sets.TONE[Sets.BRICK])).srgb_to_linear()
+	var got := Vector3(mm.r, mm.g, mm.b) * g[Sets.BRICK]
+	t.ok(absf(got.x - to.r) < 0.002 and absf(got.y - to.g) < 0.002 and absf(got.z - to.b) < 0.002,
+		"the brick's mean lands on the palette tone %s (%s)" % [Sets.TONE[Sets.BRICK], got])
+	var lum := func(v: Vector3) -> float: return 0.2126 * v.x + 0.7152 * v.y + 0.0722 * v.z
+	var sat_scan := (mm.r - mm.b) / maxf(mm.r, 0.001)
+	var sat_new := (got.x - got.z) / maxf(got.x, 0.001)
+	t.ok(sat_new < sat_scan, "the brick is less saturated than its scan (%.2f < %.2f)" % [sat_new, sat_scan])
+	t.ok(lum.call(got) > 0.0, "the brick keeps a tone")

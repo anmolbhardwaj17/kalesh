@@ -1014,3 +1014,7 @@ By: builder P2-428.
 ## 2026-12-01 Lean check replaces the full verifier per task (owner)
 - Decision: code, data and tooling tasks are self-checked by the orchestrator (rerun the builder's tests and scenarios, read its shots); look tasks get one Sonnet verifier capped at 25 minutes on the acceptance scenarios, at most 6 shots and the critic score, with no full Godot suite and no verify --quick per task; one verify --quick on main every 3 or 4 merges.
 - Why: on 2026-12-01 checks took as long as the builds (P2-742 built in 63 min, checked in 65; P2-705 checks of 37 and 110 min, the second idle on a finished job for 90 min), while the verifiers' extra runs (600 Godot tests, quick, walks under load) found nothing the task's own scenarios and shots did not. Owner: "we are doing too much verification it seems", chose "Lean check".
+
+## 2026-12-01 P2-760: brick set tone and the sets' range
+- Decision: the old brick set takes the style bible brick #8f5e45 through a gain in surface_sets.gd TONE (the scan matched to kits.json brick_red read too red beside the owner's brick); scan reads stop at 50 m (then the set mean) and shells draw no relief.
+- Why: tone in the set, never in the view, and the walk-up fronts are modules.
