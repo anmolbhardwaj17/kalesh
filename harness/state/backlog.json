@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:16:13.993Z",
+  "updated": "2026-12-01T20:16:14.199Z",
   "phases": [
     {
       "id": "P0",
@@ -26815,7 +26815,8 @@
       "notes": [
         "From P2-698's quick: ledger_views failed once with 'tiles attached: not true after 30 s' (windowed), passed alone: give it the P2-696 S.tilesReady wait in this task.",
         "Paused by the owner a few minutes into attempt 1; resume from the working tree on branch task/P2-699-boot-wait",
-        "P2-725 verifier quick: enter_exit_vehicle load timeout 60 s again at machine load over 6, passed alone"
+        "P2-725 verifier quick: enter_exit_vehicle load timeout 60 s again at machine load over 6, passed alone",
+        "Parked by RP-159 while paused (owner paused it on 2026-11-28); its branch task/P2-699-boot-wait keeps the work."
       ],
       "created": "2026-11-28T14:25:17.194Z",
       "type": "bug",
