@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:16:12.618Z",
+  "updated": "2026-12-01T20:16:12.850Z",
   "phases": [
     {
       "id": "P0",
@@ -27565,7 +27565,7 @@
     },
     {
       "id": "P2-722",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "SI Meera Rana rebuilt on a MakeHuman body: own face, hair and uniform",
       "desc": "Plan P2-697 step 23 of 25 (decisions.md 2026-11-28 'Crowd and leads on the owner's MakeHuman bodies'). Uses the lead path of step 22 (game/data/people/leads.json recipe, tools/characters/lead_build.mjs). SI Meera Rana (STYLE_BIBLE.md 'Characters', GAME.md, STORY.md): khaki uniform, a plain belt and a service pistol in its holster, a braid or bun, a direct stare, Police blue #5aaeff on small accents; the invented force's badge, never a real unit. Her own face sculpt from MPFB face targets. The holster rides the hip bone; the pistol stays in it until combat code draws it. Pillar: Three lives, one city.",
       "accept": [
