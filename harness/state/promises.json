@@ -84,6 +84,16 @@
       "msg": "mmwzcw9lj",
       "added": "2026-11-27T19:12:17.871Z",
       "kept": null
+    },
+    {
+      "id": "PR-9",
+      "text": "When the orchestrator reads a character or look shot, it judges the whole frame (clothes, skin, hair, ground, light), not only the part the task names, and flags anything that looks cheap",
+      "by": [
+        "P2-707"
+      ],
+      "msg": null,
+      "added": "2026-12-01T19:07:19.941Z",
+      "kept": null
     }
   ]
 }

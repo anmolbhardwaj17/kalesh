@@ -1619,3 +1619,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-02 00:34 [P2-746] start (attempt 1): Old city trim sheet baked in headless Blender
 - 2026-12-02 00:35 replan RP-157 from note mmx52gkxc: applied: P2-707 marked owner high priority in its notes; it does not merge until the owner's view is fixed
 - 2026-12-02 00:35 mentor message mmx52gkxc handled (triage direction): Yes. P2-707 is the task running now in the MakeHuman lane, and nothing goes ahead of it. I noted it as high priority: it does not merge until your screenshot view looks right, textures and fit first, before more garments.
+- 2026-12-02 00:37 promise PR-9 added (by P2-707): When the orchestrator reads a character or look shot, it judges the whole frame (clothes, skin, hair, ground, light), not only the part the task names, and flags anything that looks cheap
