@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:45.748Z",
+  "updated": "2026-12-01T20:15:45.973Z",
   "phases": [
     {
       "id": "P0",
@@ -18010,7 +18010,7 @@
     },
     {
       "id": "P2-389",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "New to play: the M01 route at the bar, from the Red Fort stand through the Kagazi Bazaar shortcut to the Ajmeri Gate drop-off",
       "desc": "Replan RP-73, the new thing the owner plays after the first districts: the whole drive of M01 (GAME.md, milestones.json M01 steps 1 to 4) through three final zones, PD-01, PD-07 and ST-01, with traffic, people and sound, in free roam (the mission system comes in P3). Write the play script route_m01_spine: an auto from the PD-01 stand (pd01_stand), north round the crossing, into the Kagazi Bazaar lanes by the shortcut (route_m01_gali_shortcut's line), out to the Ajmeri Gate road and into the ST-01 drop-off bay, real inputs only; and its twin by the main road. Shoot player-height frames at each zone's entry and at the bay. Measure the drive time against the travel budget (harness/data/accept_templates.json travel_budget; normal leg 3 min, auto max 5). Run playcopy.mjs --verified after the merge and put the route in the dashboard notice so the owner can drive it. Checks: the two scripts once each, test:godot once; no verify --quick (checkpoint). Pillar: Filmi, never cheap (the deadline drive), and The city opens up.",
       "accept": [
