@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:42.560Z",
+  "updated": "2026-12-01T20:15:42.784Z",
   "phases": [
     {
       "id": "P0",
@@ -17616,7 +17616,7 @@
     },
     {
       "id": "P2-375",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "PD-02 zone gate: look-judge in three lights, measured cost, zone final, shown to the owner",
       "desc": "Replan RP-73. Zone PD-02. The orchestrator builds the blind packet (node harness/bin/judge.mjs for PD-02, its board views pd02_*_<light>, life on) and spawns the look-judge (exam passed) as P2-165 did for PD-01; the same bar as GOLDEN_STREET.md section 6 row 1. A blocker goes back to the task that owns it for its one fix round; everything under the bar that is not a blocker goes as rows on the district polish batch, never a new task. Measure the zone's cost in a quiet window (perfwindow.mjs) and write a row to GOLDEN_STREET.md section 11 beside PD-01: hours, builder runs, verifier runs and the frame cost, so the next districts are sized from real numbers. Then zones.mjs final PD-02, and show the zone's day, dusk and night views in the Ready for your eye feed with a notice: never wait; his notes become fix tasks. Pillar: The city opens up.",
       "accept": [
