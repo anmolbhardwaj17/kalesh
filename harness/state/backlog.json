@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:53.070Z",
+  "updated": "2026-12-01T20:15:53.300Z",
   "phases": [
     {
       "id": "P0",
@@ -21416,7 +21416,7 @@
     },
     {
       "id": "P2-499",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Reel critic agent with an exam on the rejected reels",
       "desc": "Reel lane task (lane reel, .worktrees/reel). Replan RP-109. Replaces P2-178 (skipped 19 Nov). Pillar: 2 Filmi, never cheap. Audit R6 and R25: makers never score. .claude/agents/reel-critic.md: a separate agent (Opus) that sees only the cut, a frame strip at 10 fps per shot plus every cut (so it judges motion, not stills), the brief, the preflight numbers, the owner's never list and rejection table, and the reference board; never the plan, the edit file or any maker's notes. It writes pass or fail with reasons against the owner's words to harness/reels/<id>/critic.json. Packet script harness/cine/critic_packet.mjs. Exam: the four rejected cuts must fail for the owner's reasons before its verdict counts; the exam is saved with the sha256 of its inputs and rerun when reel-critic.md changes.",
       "accept": [
