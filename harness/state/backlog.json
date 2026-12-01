@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:13.765Z",
+  "updated": "2026-12-01T20:15:13.998Z",
   "phases": [
     {
       "id": "P0",
@@ -28303,10 +28303,10 @@
       "started": "2026-12-01T19:04:11.753Z",
       "partial": {
         "at": "2026-12-01T19:37:24.918Z",
-        "reason": "Test bay builder pre-score 6.31 (wear 5.5: clean plinth, light soot), reads plain beside the WD2 frame and the Delhi photo; rule docs not read line by line",
-        "followup": "P2-758",
-        "lane": "map",
-        "forced": true
+        "reason": "Kept for the golden street finish (RP-159); closes when P2-747 lands, leftovers go to the punch list P2-308. Was: Test bay builder pre-score 6.31 (wear 5.5: clean plinth, light soot), reads plain beside the WD2 frame and the Delhi photo; rule docs not read line by line",
+        "followup": "P2-747",
+        "lane": "main",
+        "legacy": true
       },
       "summary": "tools/assets/trim_bake.mjs bakes a 10 row old city trim sheet in headless Blender (cornice, string course, sill, lintel, plinth, door and window frames, shutter box, coping, drain pipe) at 512 px/m (worst 0.72 percent), deterministic (same sha256 on two bakes), into lib_surface variant LIB_TRIM; a 3 m test bay in the props street. Lean check: vitest 14 of 14, test_props 7 of 7, trim_bay_shots ok with 0 console errors, material audit clean; bay shot read: plain, wear weak.",
       "done": "2026-12-01T19:37:24.918Z",
