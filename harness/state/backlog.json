@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:38.061Z",
+  "updated": "2026-12-01T20:15:38.283Z",
   "phases": [
     {
       "id": "P0",
@@ -13139,7 +13139,7 @@
     },
     {
       "id": "P2-266",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Rail switches: no bare rail where converging tracks drop sleepers",
       "desc": "P2-076 round 5 made sleepers their own unfinished part and drops a sleeper that would overlap one already placed (sleeper_free, 4 m grid). Where tracks converge at a switch near CP (shot harness/reports/shots/p2076_rail_sleepers.png, middle tracks) a run of rail now sits on bare ballast. Build switch sleepers the real way: long shared timbers under both tracks through the switch, cut to one plane, no overlap and no gap. Keep the infra overlap test at 0 pairs and the CP rail tile teleport cost under the P2-076 numbers.",
       "accept": [
