@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:29.940Z",
+  "updated": "2026-12-01T20:15:30.147Z",
   "phases": [
     {
       "id": "P0",
@@ -6653,7 +6653,7 @@
     },
     {
       "id": "P2-092",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Shop interiors follow-up: grazing-angle streaks, glass reflection, night exposure, mid-height windows",
       "desc": "P2-056 merged as a clear improvement at REALITY_MATCH about 7 (fidelity consistency 6). Remaining: rooms smear into horizontal streaks at grazing angles (fade to a darker wall tint when the view ray is very oblique; no blur); glass reflection too faint to read (stronger sky and street gradient, frame highlight); night rooms still glow brighter than the shell (lower night exposure, trim, bevel and grime on openings with P2-083); mid-height windows on tall buildings still flat panes; slight blur on magnified rooms at CP; the owner's redo images (14 night relights, jeweller, cloth, sweet, tea stall) dropped in when they arrive.",
       "accept": [
