@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:16:08.783Z",
+  "updated": "2026-12-01T20:16:09.022Z",
   "phases": [
     {
       "id": "P0",
@@ -26169,7 +26169,7 @@
     },
     {
       "id": "P2-675",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Landmark night light round 3: spire colour, string lights, fort wall pool gaps, gurudwara sawtooth",
       "desc": "From P2-661: Lal Mandir spires read saturated orange beside the 2023-09-22 photos (red stone, warm white light) and lack the string lights on pillars and spire ribs; spire top spots read as egg-shaped bright patches on the lower spires; fort wall floods every 30 m leave dark gaps (go to 15 m, spill on every other); the gurudwara's fans leave dark sawtooth triangles under the upper storey and its jaali glow reads weak; ln_guru_15m shot pose sits under the forecourt. Photos in harness/design/reference/night/.",
       "accept": [
