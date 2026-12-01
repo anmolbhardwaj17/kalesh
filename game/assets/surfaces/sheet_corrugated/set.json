@@ -1,0 +1,40 @@
+{
+ "id": "sheet_corrugated",
+ "name": "corrugated sheet",
+ "task": "P2-743",
+ "replaces": "galvanised sheet of sheds and awnings (metal_galvanised)",
+ "source": {
+  "library": "polyhaven",
+  "asset": "corrugated_iron_03",
+  "page": "https://polyhaven.com/a/corrugated_iron_03",
+  "licence": "CC0-1.0",
+  "licenceRecord": "polyhaven_cc0",
+  "credit": "corrugated_iron_03 by Charlotte Baglioni, Poly Haven (polyhaven.com), CC0"
+ },
+ "tile_m": 2,
+ "px": 1024,
+ "scan_m": [
+  2,
+  2
+ ],
+ "repeats": [
+  1,
+  1
+ ],
+ "px_per_m": [
+  512,
+  512
+ ],
+ "tone": {
+  "hex": "#737573",
+  "from": "game/data/materials.json metal_galvanised.surface.tone"
+ },
+ "mean_albedo": "#737573",
+ "tone_error": 0.0058,
+ "seam_error": 0.0009,
+ "maps": {
+  "albedo": "albedo.webp (sRGB, tone matched)",
+  "normal": "normal.webp (OpenGL: +X right, +Y green up; Godot convention)",
+  "orm": "orm.webp (R occlusion, G roughness, B metal; linear data)"
+ }
+}

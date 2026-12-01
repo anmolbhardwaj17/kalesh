@@ -1,0 +1,40 @@
+{
+ "id": "sandstone_red_ashlar",
+ "name": "red sandstone ashlar",
+ "task": "P2-743",
+ "replaces": "the red sandstone plinth and wall base (stone_sandstone_red)",
+ "source": {
+  "library": "polyhaven",
+  "asset": "red_sandstone_wall",
+  "page": "https://polyhaven.com/a/red_sandstone_wall",
+  "licence": "CC0-1.0",
+  "licenceRecord": "polyhaven_cc0",
+  "credit": "red_sandstone_wall by Amal Kumar, Poly Haven (polyhaven.com), CC0"
+ },
+ "tile_m": 2,
+ "px": 1024,
+ "scan_m": [
+  2,
+  2
+ ],
+ "repeats": [
+  1,
+  1
+ ],
+ "px_per_m": [
+  512,
+  512
+ ],
+ "tone": {
+  "hex": "#8f4a3d",
+  "from": "game/data/materials.json stone_sandstone_red.surface.tone"
+ },
+ "mean_albedo": "#8f4a3d",
+ "tone_error": 0.0031,
+ "seam_error": 0.0013,
+ "maps": {
+  "albedo": "albedo.webp (sRGB, tone matched)",
+  "normal": "normal.webp (OpenGL: +X right, +Y green up; Godot convention)",
+  "orm": "orm.webp (R occlusion, G roughness, B metal; linear data)"
+ }
+}

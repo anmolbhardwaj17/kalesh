@@ -1,0 +1,40 @@
+{
+ "id": "paving_sandstone_red",
+ "name": "red sandstone paving",
+ "task": "P2-743",
+ "replaces": "the red sandstone paving of the chowk and crossings (paving_sandstone_red)",
+ "source": {
+  "library": "polyhaven",
+  "asset": "red_sandstone_pavement",
+  "page": "https://polyhaven.com/a/red_sandstone_pavement",
+  "licence": "CC0-1.0",
+  "licenceRecord": "polyhaven_cc0",
+  "credit": "red_sandstone_pavement by Amal Kumar, Poly Haven (polyhaven.com), CC0"
+ },
+ "tile_m": 2,
+ "px": 1024,
+ "scan_m": [
+  2.15,
+  2.15
+ ],
+ "repeats": [
+  1,
+  1
+ ],
+ "px_per_m": [
+  476,
+  476
+ ],
+ "tone": {
+  "hex": "#8a5c4e",
+  "from": "game/data/materials.json paving_sandstone_red.surface.tone"
+ },
+ "mean_albedo": "#8a5c4e",
+ "tone_error": 0.0038,
+ "seam_error": 0.0002,
+ "maps": {
+  "albedo": "albedo.webp (sRGB, tone matched)",
+  "normal": "normal.webp (OpenGL: +X right, +Y green up; Godot convention)",
+  "orm": "orm.webp (R occlusion, G roughness, B metal; linear data)"
+ }
+}
