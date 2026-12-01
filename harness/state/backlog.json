@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T00:07:33.026Z",
+  "updated": "2026-12-01T00:32:37.872Z",
   "phases": [
     {
       "id": "P0",
@@ -27765,6 +27765,28 @@
       "done": "2026-12-01T00:06:51.230Z",
       "summary": "Tunnel strips now light the car: tunnel_lights.gd adds shadowless OmniLights on the strips over the player's bore plus a warm interior probe, and street lamps no longer light the car through the roof. Car roof luma old 0.207 day / 0.417 night (50.5 % spread), new 0.660 / 0.611 (7.6 %, limit 20 %). Scenario p2732_tunnel_car_light kept as a permanent view. Verifier PASS on 3d55a013f: scenario ok 0 console errors, typecheck and tests ok, second bore 11.5 % spread.",
       "commit": "3d55a013f"
+    },
+    {
+      "id": "P2-733",
+      "phase": "P2",
+      "title": "P2-728 round 2: foot_feel stop jerk and Danny sprint wander, then the full checks",
+      "desc": "Follow-up of P2-728 (90 minute time-box). Round 1 on branch task/P2-728-foot-anim-regression (commit on that branch): bisect named merge 656c4c1be (PR #208, P2-289, Tripo lead models) as the break for foot_anim, foot_feel and Bittu's lead_anim; Danny's lead_anim already failed before it (since P2-072). mixamo_lead.gd gained pace, stride, plant_x, ease and retime(); Bittu and Danny walk and run retuned. foot_anim now passes (walk rate 0.929 wander 3.53, jog 1.003/2.72, sprint 1.097/4.86). Left: foot_feel stop footJerkM 0.1717 (limit 0.17), from the stop clips (try the stop or run_stop pick for Bittu, or plant the stop clip); Danny sprint wander 5.04 (limit 5; try stride near 1.0 or plant_x); sprint wander varies 4.85 to 5.47 between runs on one build, so get margin. Mixamo clips only. Work on the same branch.",
+      "accept": [
+        "foot_feel, foot_anim and lead_anim pass, numbers printed against their limits, with margin on sprint wander (3 runs)",
+        "The P2-701 palm test still passes (owner's hand fix kept)",
+        "typecheck, npm test and verify --quick are green",
+        "A scenario that fails before P2-728 and passes after is named, both outputs in the report",
+        "If the bug was seen by eye, the original view is re-shot at the same camera and passes (kept as a permanent test view)"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "bug",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-01T00:32:37.871Z",
+      "type": "bug"
     }
   ]
 }
