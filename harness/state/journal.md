@@ -1607,3 +1607,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-01 23:10 [P2-762] start (attempt 1): Hair finish: tapered long-hair hem, rounded bob, silver grey, strand sheen, male skin gain on the walk
 - 2026-12-01 23:45 [P2-761] partial: Busiest frame with the switch on not shown under 2.0 ms and the paired delta not shown under 0.3 ms: every run at load 10 to 139 with two games on the GPU; lookproof and random walk not run (follow-up P2-758, lane map)
 - 2026-12-01 23:46 [P2-745] start (attempt 1): Ground shader path for surface sets behind --surfaces=sets
+- 2026-12-01 23:49 [P2-762] partial: Critic: f_long 6.5 (ragged hem, now share 0), f_bob and grey, white, henna 6.94 (0.06 under 7.0); crowd_woman_a 6.94; skin_cost not judged (no quiet window) (follow-up P2-712, lane main)
