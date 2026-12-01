@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:47.782Z",
+  "updated": "2026-12-01T20:15:48.008Z",
   "phases": [
     {
       "id": "P0",
@@ -19511,7 +19511,7 @@
     },
     {
       "id": "P2-439",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "PD-01 surroundings street life by recipe: parked kerbs, barricades only at closures, lived-in edges",
       "desc": "Look-judge PD-01 2026-11-25 (report harness/data/judge/PD-01/2026-11-25.json). Scope: PD-01's tiles 2_-19, 2_-20, 3_-19, 3_-20 outside the golden corridor (game km x 0.660 to 0.740, y 4.620 to 4.800); behind the corridor fixes. The corridor's plot and dressing recipes (harness/data/plot_edges.json rings, dressing recipes of P2-013, task #4's stand and forecourt rules) run out to the zone's other roads at the area profile's numbers. Findings carried: road and footpaths empty of parked cars, autos, two-wheelers, carts and stalls where photos 03 and 05 (2025-10) show the kerb lined (v01, v02, v05, v07, v08, v11, v16, v17, v19, v21, v22, v23); the same red plastic barricade six or more times along both kerbs and on the median walk and footpaths with no closure to guard (v01, v07, v08, v10, v14); the same green and blue bin pair down the median (v08); kerb foot, road edge and wall base clean with no litter, dust band or damp (v01, v13). People and moving traffic off the corridor are P3-028 and P3-025 and stay later. Pillar: The city opens up.",
       "accept": [
