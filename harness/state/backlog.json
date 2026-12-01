@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:48.919Z",
+  "updated": "2026-12-01T20:15:49.135Z",
   "phases": [
     {
       "id": "P0",
@@ -20172,7 +20172,7 @@
     },
     {
       "id": "P2-459",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Snapshot carries the street plots: clone or regenerate game/world/tiles/plots",
       "desc": "The P2-432 verifier found the verify snapshot at 808db283 with stale plots (game/world/tiles/plots.json and plots/*.json from 25 Nov): snapdress clones dress/ only, so forecourt cars and hoardings were missing until it ran npm run plots (182 s) by hand. snapshot.mjs must clone or regenerate the plots when they differ from the commit's inputs, the way it handles dress (snapdress provideDress).",
       "accept": [
