@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:25.840Z",
+  "updated": "2026-12-01T20:15:26.068Z",
   "phases": [
     {
       "id": "P0",
@@ -4593,7 +4593,7 @@
     },
     {
       "id": "P2-039",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Backdrop ring: the band beyond the map edge all round, so the city never shows an end",
       "desc": "Owner 2026-11-16 (a new map rule) and ROAD_RULES.md section 19; data in roads/edge.json `ring` and the edge polygon. A band beyond the playable edge, all the way round: 3 km wide, 5 km along the river, the east bund and beyond the Gurugram toll, 10 km in the climb-out wedge west of each runway. 0 to 600 m: the real blocks go on as merged low detail shells, one mesh per 250 m tile, with lit windows at night and roads painted on the ground; no collision, no props, no people. 600 m to 3 km: block massing as boxes by area type, impostor cards beyond 1.5 km, road lights as sprites, one ground colour map. The rim: a skyline ring of silhouettes on a cylinder at 3 to 5 km (the Gurugram towers, the power station chimneys, the Aravalli ridge, the river running on, and the skyline marks already decided: Akshardham, the Signature Bridge, the Ghazipur landfill at its real bearing and height, the Lotus Temple, the Chhatarpur spires, mall lights, the East Delhi roofs), closed by haze and the night glow. It is made from the real map data of the frame through the warp, so it joins the playable city with no seam, and is streamed like far tiles. This task builds the system and the ring round what is built (the pilot side: the river north and south, the Civil Lines walls, Rani Jhansi Road and Idgah hill, the Central Ridge); the far stretches come with their districts (P7-012, P8-009). It builds on the LOD rings of P2-012. The old pilot-only edge idea (a barricade at the pilot outline) is gone: the edge is the map edge of edge.json with its exits and closed arms.",
       "accept": [
