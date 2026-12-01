@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:43.011Z",
+  "updated": "2026-12-01T20:15:43.243Z",
   "phases": [
     {
       "id": "P0",
@@ -17677,7 +17677,7 @@
     },
     {
       "id": "P2-377",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "PD-07 delta props through intake, scored in one critic batch (brass pot stacks, paper bundles and the rest of the delta list)",
       "desc": "Replan RP-73. Zone PD-07, area chandni_chowk_galis. Build only the kinds of the PD-07 delta list (at most 6; the study names them, for example stacked brass and steel pots to the first floor, paper and card bundles, book stacks on a takht, a porter's handcart load) as code meshes through the asset library intake (P2-150; harness/bin/asset_library.mjs), with the prop rules: real scale, contact with the ground, wear, triangle and texel budgets of the kind. Score all of them in one critic batch (one reality.mjs critic run for the batch, not one task per prop); a kind at 7.0 or more with no line under 6 is placeable (one round rule, decisions.md 2026-11-25 P2-351), a kind under 7.0 gets its one fix round inside this task, then stays off the street as a polish row. Views: the PD-07 eye views and one close shot per kind beside its photo. No verify --quick (checkpoint). Pillar: The city opens up.",
       "accept": [
