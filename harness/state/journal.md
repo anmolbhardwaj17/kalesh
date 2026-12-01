@@ -1573,3 +1573,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-01 17:55 replan RP-154 from note mmx4o725b: applied: Content pilot approved (owner 2026-12-01 'ok sure' to running the one-block trial): 16 tasks from plan_content_pilot.json added for the city lane; P2-742 first, then the pilot; P2-458, P2-562, P2-479 after it
 - 2026-12-01 17:55 mentor message mmx4o725b handled (triage direction): Go recorded for the content trial: the 16 pilot tasks are added and the city lane runs them in order, behind a switch that is off by default.
 - 2026-12-01 17:55 added 16 tasks: P2-743, P2-744, P2-745, P2-746, P2-747, P2-748, P2-749, P2-750, P2-751, P2-752, P2-753, P2-754, P2-755, P2-756, P2-757, P2-758
+- 2026-12-01 17:59 [P2-742] start (attempt 1): Chhatta Chowk black at night, white strips over the boards and the Naubat cornice
