@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:30.827Z",
+  "updated": "2026-12-01T20:15:31.053Z",
   "phases": [
     {
       "id": "P0",
@@ -6834,7 +6834,7 @@
     },
     {
       "id": "P2-098",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Re-home the dropped places in STORY_OUTLINE.md and STORY_SEED.md; sketch side chains 13 to 15",
       "desc": "P2-090 and P2-089. The milestones.json summaries and GAME.md 'Districts and reasons to visit' now set every mission in a kept place (M12 Gaffar Market, M20 and M43 and M48 the Sethi Seva hospital beside AIIMS, M26 Hauz Khas lake, M27 Khanna's farmhouse on the Mehrauli edge of Sanjay Van, M29 the NewsTez studio on press row BSZ Marg, M33 the Sanjay Van ruins, M37 the Dhaula Kuan barricade, M39 the Laxmi Nagar market, M40 the Shakarpur den, M46 the High Court on Sher Shah Road, M47 the Laxmi Nagar lanes, M49 the Old Delhi rail yard, M53 the barricades by Raj Ghat, M58 the party office in Sadar Bazar, M61 from Vijay Chowk, M63 from the Gadodia Market roof). Bring STORY_OUTLINE.md (act places lines, the mission paragraphs and their scene lines, section 10) and STORY_SEED.md in line, keeping every beat and line that does not depend on the place. Add side chains 13 Bahar wale (Driver, AIIMS), 14 Raat ka chowkidar (Cop, Sanjay Van) and 15 Chidiyaghar (Cop, Purana Qila and the Zoo) to section 10 as GAME.md sketches them, 2 missions each, and move chains to their districts as the GAME.md table says (3 Band master to Karol Bagh, 4 the cartographer to Mehrauli, 5 Reel Pinky to Hauz Khas, 6 Jhatpat riders to Cyber City, 8 Neetu's exam to Laxmi Nagar coaching, 10 Akhada to Paharganj). Keep the stranger total near 40 (chains 1 and 4 to 3 missions). Respect rule on every change. Final map 2026-11-16 (harness/design/map/roads/FINAL_MAP.md, decisions.md): the placements in this task's first list are out of date. The record is STAGE3_PLAY.md section 3 (every mission placed by block) and MAP_DESIGN.md 'Names' (67 invented names) and decision 10: M12 at Patal Bazaar, M58 at Kagazi Bazaar and its Metro works tunnel, M63 from Katra Girdhari's roof at Meethi Baoli, M45 in Babu Colony, M22 in the Rajdhani Gymkhana ballroom, M26 from Nawab Market to Talaab Wali Gali, M27 at the farmhouse on Amrai Lane, M03's foot chase in the Kotla ruins, M02's hide-out by the stepwell, M67 down the empty Chowk at dawn. Lanes, markets, mohallas, clubs and malls use the invented names; landmarks, districts and main roads keep the real ones. Runs after the docs task P2-208.",
       "accept": [
