@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:19.227Z",
+  "updated": "2026-12-01T20:15:19.460Z",
   "phases": [
     {
       "id": "P0",
@@ -22915,10 +22915,10 @@
       "started": "2026-11-27T14:19:13.232Z",
       "partial": {
         "at": "2026-11-27T14:57:14.685Z",
-        "reason": "Perf not judged: every number taken at load 11 to 31 with five other agents running (far_ring_cost and boot cost unrun or noisy; stream_far_200 3 frames over 33 ms at load 22). Forced past the one-partial-per-lane rule because only a quiet window can close it, and the lanes are kept busy by the owner's request.",
+        "reason": "Parked by the golden street finish freeze (RP-159, DEFERRED.md); legacy so it holds no golden work. Was: Perf not judged: every number taken at load 11 to 31 with five other agents running (far_ring_cost and boot cost unrun or noisy; stream_far_200 3 frames over 33 ms at load 22). Forced past the one-partial-per-lane rule because only a quiet window can close it, and the lanes are kept busy by the owner's request.",
         "followup": "P2-621",
         "lane": "map",
-        "forced": true
+        "legacy": true
       },
       "summary": "far rings cover the whole map: tools/bake/lod on the composite (farlod:city, run after rimtiles), skyline cells loaded within 4 km, a ground skirt 3 km past the edge, a horizon floor in fog. far_ring_rough: 0 sky pixels below the horizon at ix_dhaula_kuan, t3_fork, ix_cyber_city and exit_x1 (control 407,822). Far ring peak 28.7 MB on stream_far_200 (line 60). Golden views read before, before again and after: only life and leaf shadow moved. lodHash repeatable. Checked (orchestrator, 7ef9b2d5): farlod.test 6/6, far_rough_ix_dhaula_kuan read.",
       "done": "2026-11-27T14:57:14.685Z",
