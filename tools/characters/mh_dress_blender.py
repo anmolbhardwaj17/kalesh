@@ -265,15 +265,75 @@ SHOULDER_UP = (0.35, 0.8)
 SHOULDER_PUSH_M = 0.001
 
 
-def push(c, slot):
+# P2-707 round 4 (control test, harness/reports/characters/p2-707/control_vs_game.jpg): the raw pack garments on the
+# plain body, fitted by MPFB alone, show clean cap sleeves, clean hems and boxy shirt pockets; ours showed torn sleeve
+# rolls, ragged hems and the pockets blown into round bulges (the "breasts" on o3m and o4m). Root cause: the push moved
+# each vertex along its OWN normal, so a thin detail (a pocket flap, a rolled sleeve or hem: two faces back to back)
+# grew in every direction (a 1 cm flap became a 2.7 cm pillow) and the inner face of a roll went the other way (a tear).
+# Now every vertex moves away from the body's nearest surface point (the delete groups' masks off so the skin under
+# the cloth counts): a flap, a roll and a seam move out as one piece. (An average of the nearest body vertices' normals
+# was tried first: at the armpit it took the arm's and pushed the tee into the side, 18 mm pokes on the o1m blends.)
+_OUT = {}
+_BODY_POLYS = [None]
+
+
+def body_outward(human, c):
+    """(P2-707 round 4) Each vertex of garment c: the body's smooth outward direction under it, in c's local axes."""
+    mods = [m for m in human.modifiers if m.type == 'MASK' and m.name != 'Hide helpers']
+    vis = [m.show_viewport for m in mods]
+    for m in mods:
+        m.show_viewport = False
+    dg = bpy.context.evaluated_depsgraph_get()
+    ev = human.evaluated_get(dg)
+    me = ev.to_mesh()
+    mw = human.matrix_world
+    rot = mw.to_3x3()
+    pts = [mw @ v.co for v in me.vertices]
+    _BODY_POLYS[0] = [list(p.vertices) for p in me.polygons]
+    ev.to_mesh_clear()
+    for m, s in zip(mods, vis):
+        m.show_viewport = s
+    tree = BVHTree.FromPolygons(pts, _BODY_POLYS[0])
+    cw = c.matrix_world
+    inv = cw.inverted().to_3x3()
+    out = []
+    for v in c.data.vertices:
+        co = cw @ v.co
+        hit = tree.find_nearest(co)
+        # away from the body's nearest point (outside the body by construction, the same way for both faces of a
+        # flap or a roll); the face normal there when the cloth touches the skin
+        w = (co - hit[0]) if hit[0] is not None else Vector((0.0, 0.0, 0.0))
+        if hit[0] is None or w.length < 0.001 or w.dot(hit[1]) <= 0.0:
+            w = hit[1] if hit[0] is not None else (cw.to_3x3() @ v.normal)
+        n = inv @ w
+        out.append(n.normalized() if n.length > 1e-9 else v.normal.copy())
+    _OUT[c.name] = out
+    return out
+
+
+def push(c, slot, human=None):
     me = c.data
     up = (c.matrix_world.inverted().to_3x3() @ Vector((0.0, 0.0, 1.0))).normalized()
     lo, hi = SHOULDER_UP
-    for v in me.vertices:
-        k = min(1.0, max(0.0, (v.normal.dot(up) - lo) / (hi - lo))) if slot in ('top', 'over') else 0.0
+    out = [v.normal.copy() for v in me.vertices]
+    if human is not None:
+        # the body's direction on a detail piece (a pocket, a flap: off the main shell); the shell keeps its own normal
+        # (the body's direction on the whole shell, or only where the own normal turns from it (a roll's inner face),
+        # moved the tee's underarm: 5 to 12 mm pokes on the o1m blends in a squat, test_mh_dress.gd)
+        body = body_outward(human, c)
+        bm = bmesh.new()
+        bm.from_mesh(me)
+        bm.faces.ensure_lookup_table()
+        main = main_island(bm)
+        on_shell = set(v.index for i in main for v in bm.faces[i].verts)
+        bm.free()
+        out = [b if i not in on_shell else o for i, (o, b) in enumerate(zip(out, body))]
+        _OUT[c.name] = out
+    for v, n in zip(me.vertices, out):
+        k = min(1.0, max(0.0, (n.dot(up) - lo) / (hi - lo))) if slot in ('top', 'over') else 0.0
         k = k * k * (3.0 - 2.0 * k)
         d = PUSH_M + LAYER_M * layer_of(c)
-        v.co += v.normal * (d + (SHOULDER_PUSH_M - d) * k)
+        v.co += n * (d + (SHOULDER_PUSH_M - d) * k)
     me.update()
 
 
@@ -402,7 +462,9 @@ def flare(clothes):
             if best:
                 # out along the outer's own normal (the inner's, on the top of a seat, points up and lifted the hem
                 # in the middle of the back), far enough to clear the inner by FLARE_M
-                out = (rot @ v.normal).normalized()
+                # round 4: the body's outward direction (the own normal blew a rolled hem apart, see push)
+                ob = _OUT.get(outer.name)
+                out = (rot @ (ob[v.index] if ob else v.normal)).normalized()
                 disp[v.index] = out * (best[0] / max(0.5, out.dot(best[1])))
         adj = [[] for _ in range(n)]
         for e in me.edges:
@@ -747,7 +809,7 @@ def dress(body, outfit, extra=None, probe=False, keep=None):
         if g.get('subdiv'):
             subdivide(c, int(g['subdiv']))
         smooth_hems(c)
-        push(c, g['slot'])
+        push(c, g['slot'], human)
         clothes.append(c)
     face = [] if probe else add_face(human, outfit.get('face', []))
     tuck(clothes)
@@ -835,6 +897,10 @@ def dress(body, outfit, extra=None, probe=False, keep=None):
 # every piece other than its shell whose farthest vertex lies more than that off the shell (a wallet chain, a hanging
 # drawstring), in the source mesh, so every body wears one topology; pockets and belt loops lie on the shell and stay.
 # Its vertices are deleted, so the nearest source row of each kept vertex stays its own (the decimate's pick).
+CHAIN_COPIES = 8
+CHAIN_SIZE_DM = 0.3
+
+
 def drop_loose(o, dist):
     bm = bmesh.new()
     bm.from_mesh(o.data)
@@ -844,6 +910,7 @@ def drop_loose(o, dist):
     tree = BVHTree.FromPolygons(verts, [[v.index for v in bm.faces[i].verts] for i in main])
     seen = set(main)
     gone = set()
+    pieces = []
     for f0 in bm.faces:
         if f0.index in seen:
             continue
@@ -860,6 +927,21 @@ def drop_loose(o, dist):
         far = max((tree.find_nearest(verts[i])[3] or 0.0) for i in vs)
         if far > dist:
             gone |= vs
+        pieces.append((len(part), vs))
+    # P2-707 round 4 (control: the raw shorts carry a wallet chain, 48 links of 78 faces, each within 0.4 to 2.3 cm of
+    # the shell, so the distance test left most of it): a chain is many copies of one small piece. Every piece whose
+    # face count CHAIN_COPIES or more pieces share, each under CHAIN_SIZE across, goes too (belt loops are 4 copies).
+    by = {}
+    for n, vs in pieces:
+        by.setdefault(n, []).append(vs)
+    for n, group in by.items():
+        if len(group) < CHAIN_COPIES:
+            continue
+        for vs in group:
+            lo = Vector((min(verts[i].x for i in vs), min(verts[i].y for i in vs), min(verts[i].z for i in vs)))
+            hi = Vector((max(verts[i].x for i in vs), max(verts[i].y for i in vs), max(verts[i].z for i in vs)))
+            if (hi - lo).length < CHAIN_SIZE_DM:
+                gone |= vs
     bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.index in gone], context='VERTS')
     bm.to_mesh(o.data)
     bm.free()
