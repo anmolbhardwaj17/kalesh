@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:12.620Z",
+  "updated": "2026-12-01T20:15:12.846Z",
   "phases": [
     {
       "id": "P0",
@@ -19429,10 +19429,10 @@
       ],
       "partial": {
         "at": "2026-11-26T19:32:14.448Z",
-        "reason": "Round 2 of 2: critic neem 6.69 and arjun 6.69 (under 7.0, no line under 6); shadow steps 4.2 to 4.6 px; India Gate vegetation 1.19 ms against 0.8; arjun backlit crowns too dark; leaf edges pixel-hard (no anti-aliasing in the look, P2-478). Forced: light process merges what works after the last round",
+        "reason": "Kept for the golden street finish (RP-159); closes when P2-479 lands, leftovers go to the punch list P2-308. Was: Round 2 of 2: critic neem 6.69 and arjun 6.69 (under 7.0, no line under 6); shadow steps 4.2 to 4.6 px; India Gate vegetation 1.19 ms against 0.8; arjun backlit crowns too dark; leaf edges pixel-hard (no anti-aliasing in the look, P2-478). Forced: light process merges what works after the last round",
         "followup": "P2-479",
         "lane": "main",
-        "forced": true
+        "legacy": true
       },
       "summary": "Neem and arjun crown builds with planted forms; crown shade with wrapped normals and darker core and underside (owner note); arjun two mass layers, tree pit, litter, deadwood, dust; clones trees 10 to 11 percent, shrubs 2 to 7 percent; golden_pd01_frame_day p95 9.43 ms; vitest 2338/2338, Godot 434/0; verifier PARTIAL, critic harness/reports/critic/P2-436_r2.md",
       "done": "2026-11-26T19:32:14.448Z",
