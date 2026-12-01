@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:17.408Z",
+  "updated": "2026-12-01T20:15:17.632Z",
   "phases": [
     {
       "id": "P0",
@@ -21935,10 +21935,10 @@
       "started": "2026-11-27T07:41:08.384Z",
       "partial": {
         "at": "2026-11-27T09:03:18.300Z",
-        "reason": "stream_200_pd01 still 3 frames over 33 ms; people GPU cost at the crossing chowk 0.605 to 0.612 ms on the 0.6 ms line (main 0.577)",
+        "reason": "Parked by the golden street finish freeze (RP-159, DEFERRED.md); legacy so it holds no golden work. Was: stream_200_pd01 still 3 frames over 33 ms; people GPU cost at the crossing chowk 0.605 to 0.612 ms on the 0.6 ms line (main 0.577)",
         "followup": "P2-540",
         "lane": "main",
-        "forced": true
+        "legacy": true
       },
       "summary": "Three PD-01 frame owners found with bench('split') worst: the lamp rig's tree retrim against every zone head (32 to 49 ms, now 1 to 5 ms, crown_trim.gd), the people wake in one tick (49 to 76 ms, now sliced, people_wake.gd), traffic bodies two a tick (23 to 47 ms, now one costly body a tick). stream_140_pd01: frames over 33 ms 5 to 0 (worst 61.1 to 19.5 ms); stream_200_pd01: 14 to 3 (worst 117 to 43 ms). people.gd and vegetation.gd split under 600 lines; the people tick sample counts awake ticks only. Checked (orchestrator): godot test 489/0, hooks_contract ok, golden_pd01_people ok (builder); golden_pd01_people_cost on the line (0.605 ms against 0.6, main 0.577, same spread)",
       "done": "2026-11-27T09:03:18.300Z",
