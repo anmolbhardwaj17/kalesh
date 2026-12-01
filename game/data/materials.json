@@ -107,6 +107,7 @@
     "landmark_jali": {"class": "stone", "family": "jali", "detail": "procedural", "depth": "geometry", "rough": true, "wear": ["edge", "dust", "variation"],
       "debt": {"contact": "a screen set in its arch: the arch's frame covers its edge and the sill box of parts_fill.gd jali stands at its foot; no seam grime of its own"}},
     "far_city": {"class": "stone", "family": "far_lod", "detail": "procedural", "depth": "none", "rough": false, "wear": [], "exempt": "the far city rings (P2-012, P2-524): block shells past the streamed ring (about 200 m and beyond, faded out under a live tile) and the skyline past 850 m, under the city's haze: a block's colour and its window pattern are all that read there, no surface is readable"},
+    "landmark_board": {"class": "paint", "family": "fort_board", "detail": "image", "depth": "none", "rough": true, "wear": ["variation", "stain"], "debt": {"depth": "a printed tin board: a film on its frame, no depth of its own; its rust and peel come printed in the sign atlas cell"}},
     "landmark_far": {"class": "stone", "family": "landmark_haze", "detail": "procedural", "depth": "geometry", "rough": true, "wear": ["variation"], "exempt": "a landmark's far levels (350 m and beyond) under their own haze: no surface is readable there"},
 
     "emit_lamp_head": {"class": "emitter", "family": "lamp_head", "exempt": "light emitter: a street lamp's lens"},
@@ -155,6 +156,7 @@
     "res://world/landmarks/landmark_haze_air.gdshader": "landmark_far",
     "res://world/landmarks/landmark_haze_air_far.gdshader": "landmark_far",
     "res://world/landmarks/jali.gdshader": "landmark_jali",
+    "res://world/landmarks/fort_board.gdshader": "landmark_board",
     "res://render/shaders/lamp_head.gdshader": "emit_lamp_head",
     "res://render/shaders/lamp_halo.gdshader": "emit_lamp_halo",
     "res://world/landmarks/flood_glare.gdshader": "emit_flood_glare",

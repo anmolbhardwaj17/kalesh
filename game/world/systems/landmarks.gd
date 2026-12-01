@@ -19,6 +19,10 @@ const HAZE_FAR_SHADER := preload("res://world/landmarks/landmark_haze_far.gdshad
 const HAZE_AIR_SHADER := preload("res://world/landmarks/landmark_haze_air.gdshader")
 const HAZE_AIR_FAR_SHADER := preload("res://world/landmarks/landmark_haze_air_far.gdshader")
 const JALI_SHADER := preload("res://world/landmarks/jali.gdshader")
+## (P2-428) A lettered shop board of the landmark kit and the sign atlas its cells come from (fort_chhatta_chowk.gd
+## BOARD_CELLS names the cells).
+const BOARD_SHADER := preload("res://world/landmarks/fort_board.gdshader")
+const BOARD_ATLAS := "res://world/kits/textures/market_signs.png"
 const Haze := preload("res://world/landmarks/landmark_haze.gd")
 const FloodLight := preload("res://world/landmarks/flood_light.gd")
 ## The haze ceiling of the skyline material (landmark_haze.gdshader; P2-312): past the scene fog a landmark stays a pale
@@ -89,6 +93,12 @@ func setup(tile_index: RefCounted, build := true) -> void:
 	jali.shader = JALI_SHADER
 	jali.resource_name = "jali"
 	materials["jali"] = jali
+	# (P2-428) the Chhatta Chowk's lettered shop boards: cells of the market kit's sign atlas (fort_board.gdshader)
+	var board := ShaderMaterial.new()
+	board.shader = BOARD_SHADER
+	board.resource_name = "board"
+	board.set_shader_parameter("atlas", load(BOARD_ATLAS))
+	materials["board"] = board
 	materials["lodge"] = lib.tag((materials["matte"] as Material).duplicate(), "kit_stone", lib.LANDMARK_LODGE.duplicate())
 	for recipe: String in lib.LANDMARK_PLASTER:
 		var set := materials.duplicate()

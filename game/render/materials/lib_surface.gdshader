@@ -125,6 +125,13 @@ uniform float lamplit = 0.0;
 // tops see none, and a soffit's bounce drew a flat olive band under the chhajjas with no shadow to hold it); 0 off,
 // gone at night.
 uniform float bounce = 0.0;
+// (P2-428) the dust on a monument's stone at walking range (the Red Fort's sandstone at 3 m read saturation 0.62 and
+// hue 8 in the sun against the dated photos' 0.36 and 17): its colour mixed this much toward a buff of its own
+// luminance, fading out from 22 to 55 m (the `near` band), where the haze carries the stone's colour; 0 off.
+uniform float near_dust = 0.0;
+// (P2-428) the colour of the night wash (`flood`, the fit wash) times the stone: amber by default; a warm white on the
+// Red Fort's red sandstone (its floods read saturation 0.68 against the night photos' under 0.6).
+uniform vec3 flood_tint = vec3(1.0, 0.78, 0.56);
 // (P2-371 round 2) an owner's surface image by asset id (material_library.gd `image`: the Gurdwara Sis Ganj Sahib's
 // white marble, tex_marble_white_gurudwara): its pattern over the tint, as the image over its own mean (its top mip),
 // so the vertex colour keeps the face's colour and the image adds the veins and the pink. Laid in the coursing frame
@@ -884,6 +891,10 @@ void fragment() {
 	} else {
 		col = base * (0.94 + big * 0.12);
 	}
+	if (near_dust > 0.0) {
+		float nd = near_dust * near;
+		col = mix(col, vec3(dot(col, vec3(0.2126, 0.7152, 0.0722))) * vec3(1.55, 0.98, 0.88), nd);
+	}
 	ALBEDO = lib_night(col);
 	if (bounce > 0.0 && kit_night < 0.99) {
 		EMISSION = col * kit_room_day * bounce * 0.5 * (1.0 - smoothstep(0.5, 0.85, abs(v_n.y))) * (1.0 - kit_night);
@@ -926,7 +937,7 @@ void fragment() {
 		lit = 2.0 * lit / (1.0 + lit);
 		// a little unevenness in the stone's take (dust, a cleaner block), never a band
 		float swell = 0.85 + 0.3 * texture(lib_noise, v_w.xz * 0.013 + v_w.y * 0.02).r;
-		EMISSION += col * vec3(1.0, 0.78, 0.56) * flood.x * kit_night * lit * swell * 2.2;
+		EMISSION += col * flood_tint * flood.x * kit_night * lit * swell * 2.2;
 	} else if (flood.x > 0.0 && kit_night > 0.01) {
 		// strong over the lower part of the face, falling off toward the crest as a flood's light does from below (P2-430,
 		// the judge: "one flat salmon wash with no light from below"; photo C17: the warm wash strongest low down, the top
@@ -940,7 +951,7 @@ void fragment() {
 		}
 		float swell = 0.8 + 0.4 * texture(lib_noise, v_w.xz * 0.013).r;
 		// warm white floods on red sandstone: amber, not salmon (P2-430: stone saturation under 0.6 beside photo C17)
-		EMISSION += col * vec3(1.0, 0.78, 0.56) * flood.x * kit_night * rise * face * swell;
+		EMISSION += col * flood_tint * flood.x * kit_night * rise * face * swell;
 	}
 	if (lamplit > 0.0 && kit_night > 0.01) {
 		// a lamp inside the niche: its stone lit warm (the stone's own colour and grain kept, not a flat card), unevenly

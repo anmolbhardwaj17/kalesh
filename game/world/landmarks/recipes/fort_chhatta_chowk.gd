@@ -23,10 +23,20 @@ const SHOP := Color("#3b302a")
 ## the walls at the shops), so their tone carries that shade, by day and at night.
 const IN_HIGH := Color("#bdb5a5")
 const IN_VAULT := Color("#9c968b")
-## Shop boards: painted fields and their lettering.
-const BOARDS := [[Color("#b0261f"), Color("#f3e7c8")], [Color("#e3b62c"), Color("#2a2320")], [Color("#1f4f8a"), Color("#f0ece0")], [Color("#2f6a3a"), Color("#f2e9cf")], [Color("#f0ebe0"), Color("#a3251e")]]
 const STREET_W := 7.0
 const H := 10.0
+## (P2-428, the critic: "a green board with white bars and no text") The shops' lettered boards: cells of the market
+## kit's sign atlas (game/world/kits/textures/market_signs.png, tools/kits/make_signs.mjs GROUPS fascia: 512 by 128 px
+## cells, four to a row) whose trades are the Chhatta Chowk's own (the 2025 photos: crafts, stoles, silver, beads) and
+## that name no other street: Kalamkari Kothi, Beads and Stones Counter, Oxidised Silver Studio, Bhaav Taav Bazaar,
+## Rajasthani Mirror Work, Rainbow Scarves and Stoles. Drawn with the landmark kit's "board" material (fort_board.gdshader).
+const BOARD_CELLS := [0, 5, 6, 16, 18, 19]
+const SIGN_PX := 2048.0
+const CELL := Vector2(512.0, 128.0)
+## (P2-428, the critic: "vault is lit sky blue inside a roof") The bazaar's own lamps: a brass lantern hung on a chain
+## from the crown of every rib (the 2025 photos 04 and 08: lamps down the vault), drawn lit; the lime round them is lit
+## by them and the shop tubes only (material_library.gd FORT_BAZAAR_LAMPLIT, the "bazaar" surface, no floods' wash).
+const LANTERN := Color("#6a5432")
 const GOODS := [Color("#b8322a"), Color("#d9a425"), Color("#2f6a8f"), Color("#7a2f6b"), Color("#e0d3b8"), Color("#3f7a45"), Color("#c46a2b")]
 
 
@@ -98,8 +108,10 @@ static func build(m: KitMesh, b: Dictionary, axis_deg: float, lod: int) -> Dicti
 		var a2: Vector2 = s.a - o * 0.2
 		var b2: Vector2 = s.b - o * 0.2
 		Parts.merlons(m, Vector3(a2.x, top + 0.9, a2.y), Vector3(b2.x, top + 0.9, b2.y), Vector3(o.x, 0, o.y), 0.7, 0.8, 0.3, lod, F.RED)
-	# inside: the street's walls in two tiers of arches, white lime with red frames, and the vault
-	m.use(m.part, "plaster")
+	# inside: the street's walls in two tiers of arches, white lime with red frames, and the vault (P2-428: the "bazaar"
+	# lime, lit at night only by its own lamps)
+	var lime := "bazaar" if lod == 0 else "plaster"
+	m.use(m.part, lime)
 	var bays := maxi(2, int(round(length / 4.2)))
 	var bl := length / float(bays)
 	for sx: float in [-1.0, 1.0]:
@@ -127,7 +139,7 @@ static func build(m: KitMesh, b: Dictionary, axis_deg: float, lod: int) -> Dicti
 				m.push(Transform3D(Basis.IDENTITY, Vector3(bl * 0.5, 0.35, 0)))
 				_shop(m, shop, sw2, i * 5 + (0 if sx < 0.0 else 3))
 				m.pop()
-				m.use(m.part, "plaster")
+				m.use(m.part, lime)
 			m.pop()
 		m.pop()
 	# the vault: a pointed barrel over the street from the walls' top, with a red rib at every bay
@@ -149,6 +161,16 @@ static func build(m: KitMesh, b: Dictionary, axis_deg: float, lod: int) -> Dicti
 				var z := bl * i
 				var dn := Vector3(0, -0.12, 0)
 				F._quad(m, Vector3(a.x * 0.97, y + spring + a.y * 0.97, z - 0.2) + dn, Vector3(b2.x * 0.97, y + spring + b2.y * 0.97, z - 0.2) + dn, Vector3(b2.x * 0.97, y + spring + b2.y * 0.97, z + 0.2) + dn, Vector3(a.x * 0.97, y + spring + a.y * 0.97, z + 0.2) + dn, FRAME, Vector3(-(a + b2).x, -1.0, 0))
+		# the bay lamps: a lantern on a chain from the crown of every rib but the two at the mouths
+		var crown := y + spring + STREET_W * 0.42 - 0.12
+		for i in range(1, bays):
+			var z := bl * i
+			m.use(m.part, "metal")
+			m.rod(Vector3(0, crown, z), Vector3(0, crown - 1.6, z), 0.012, 4, Fit.IRON)
+			m.box(Vector3(0, crown - 1.62, z), Vector3(0.34, 0.05, 0.34), LANTERN, 0.0, false, false)
+			m.box(Vector3(0, crown - 2.2, z), Vector3(0.3, 0.05, 0.3), LANTERN, 0.0, false, false)
+			m.use(m.part, "glow")
+			m.box(Vector3(0, crown - 1.91, z), Vector3(0.24, 0.53, 0.24), Color("#ffd9a0"), 0.0, false, false)
 	# the street's floor
 	m.use(m.part, "matte")
 	m.cap(PackedVector2Array([Vector2(-sw, 0), Vector2(sw, 0), Vector2(sw, length), Vector2(-sw, length)]), y + 0.02, F.RED_LIGHT.darkened(0.12))
@@ -174,7 +196,7 @@ static func _shop(m: KitMesh, shape: PackedVector2Array, w: float, seed: int) ->
 		if q.y > spring + 0.01:
 			head.append(q)
 	head.append(Vector2(hw, spring))
-	m.use(part, "plaster")
+	m.use(part, "bazaar")
 	m.push(Transform3D(Basis.IDENTITY, Vector3(0, 0, wall_d)))
 	m.face(head, F.LIME_DIRTY.darkened(0.06))
 	m.pop()
@@ -190,7 +212,6 @@ static func _shop(m: KitMesh, shape: PackedVector2Array, w: float, seed: int) ->
 		var nrm := Vector2(-dir.y, dir.x) * 0.035
 		F._quad(m, Vector3(p0.x - nrm.x, p0.y - nrm.y, wall_d - Fit.STEP), Vector3(p1.x - nrm.x, p1.y - nrm.y, wall_d - Fit.STEP), Vector3(p1.x + nrm.x, p1.y + nrm.y, wall_d - Fit.STEP), Vector3(p0.x + nrm.x, p0.y + nrm.y, wall_d - Fit.STEP), F.LIME_DIRTY.darkened(0.2), Vector3(0, 0, -1))
 	Fit.rect(m, -0.2, spring, 0.2, spring + 0.16, wall_d - Fit.STEP * 2.0, FRAME)
-	var board: Array = BOARDS[seed % BOARDS.size()]
 	if seed % 6 == 5:
 		# shut: two boarded leaves across the doorway and a padlocked hasp
 		m.use(part, "wood")
@@ -201,51 +222,96 @@ static func _shop(m: KitMesh, shape: PackedVector2Array, w: float, seed: int) ->
 		m.use(part, keep)
 		return
 	# the shop's room: whitewashed, a tiled floor
-	m.use(part, "plaster")
+	m.use(part, "bazaar")
 	Fit.room(m, -hw - 0.3, hw + 0.3, 0.0, spring, wall_d, deep, F.LIME_DIRTY, Color("#8d8478"), F.LIME_DIRTY.darkened(0.1), F.LIME_DIRTY.darkened(0.05))
 	# the leaves folded back against the reveals
 	m.use(part, "wood")
 	for sx: float in [-1.0, 1.0]:
 		var x := sx * (hw - Fit.STEP)
 		F._quad(m, Vector3(x, 0.02, 0.02), Vector3(x, 0.02, wall_d - 0.02), Vector3(x, spring - 0.05, wall_d - 0.02), Vector3(x, spring - 0.05, 0.02), Fit.WOOD.lightened(0.05 * sx), Vector3(-sx, 0, 0))
-	# the pegboard of goods on the back wall: rows of small things, each its own colour and size
+	# (P2-428, the critic: "stalls are coloured toy blocks") the goods of the 2025 photos: stoles and scarves hung in
+	# rows on the back wall, a rack of postcards and fridge magnets, folded cloth stacked on the counter, bags with
+	# their handles and long stoles hung from the rod along the front
 	m.use(part, "satin")
-	Fit.rect(m, -hw - 0.1, 0.5, hw + 0.1, 2.25, deep - Fit.STEP, Color("#7d6a55"))
-	for row in 4:
-		var gy := 0.62 + row * 0.42
-		var cols := 5 + (seed + row) % 2
+	Fit.rect(m, -hw - 0.1, 0.5, hw + 0.1, 2.25, deep - Fit.STEP, Color("#6d5c4a"))
+	var split := -hw + w * (0.45 + 0.1 * float(seed % 3))
+	# the stoles: each a strip hung from the top rail, two or three bands of colour and a fringe of its own shade
+	var ns := maxi(3, int((split + hw) / 0.2))
+	for k in ns:
+		var x0 := -hw + (split + hw) * float(k) / float(ns) + 0.012
+		var x1 := -hw + (split + hw) * float(k + 1) / float(ns) - 0.012
+		var top := 2.15 - 0.04 * float((seed + k) % 2)
+		var ln := 1.1 + 0.25 * float((seed * 3 + k) % 3)
+		var c0: Color = GOODS[(seed * 3 + k * 2) % GOODS.size()]
+		var c1: Color = GOODS[(seed + k * 5 + 3) % GOODS.size()]
+		var z := deep - Fit.STEP * (2.0 + float(k % 2))
+		Fit.rect(m, x0, top - ln * 0.42, x1, top, z, c0)
+		Fit.rect(m, x0, top - ln * 0.58, x1, top - ln * 0.42, z, c1)
+		Fit.rect(m, x0, top - ln, x1, top - ln * 0.58, z, c0.darkened(0.12))
+		Fit.rect(m, x0 + 0.01, top - ln - 0.05, x1 - 0.01, top - ln, z, c1.lightened(0.15))
+	# the rack: postcards and magnets in rows, each a pale card with its picture
+	var rows := 5
+	var cols := maxi(2, int((hw - split) / 0.16))
+	for row in rows:
 		for k in cols:
-			var gx := -hw + (w + 0.0) * (k + 0.5) / float(cols)
-			var col: Color = GOODS[(seed * 3 + row * 5 + k * 2) % GOODS.size()]
-			var gw := 0.16 + 0.06 * float((seed + k + row) % 3)
-			var gh := 0.2 + 0.08 * float((seed * 2 + k) % 3)
-			Fit.rect(m, gx - gw * 0.5, gy, gx + gw * 0.5, gy + gh, deep - Fit.STEP * 2.0, col.darkened(0.08 * float(k % 2)))
-	# the counter of stock across the front of the shop
+			var cx := split + 0.06 + (hw - split - 0.1) * (float(k) + 0.5) / float(cols)
+			var cy := 0.75 + row * 0.28
+			var pic: Color = GOODS[(seed * 7 + row * 3 + k) % GOODS.size()]
+			Fit.rect(m, cx - 0.06, cy, cx + 0.06, cy + 0.19, deep - Fit.STEP * 2.0, Color("#e9e2d0"))
+			Fit.rect(m, cx - 0.045, cy + 0.05, cx + 0.045, cy + 0.16, deep - Fit.STEP * 3.0, pic.lerp(Color("#5b7a96"), 0.3 * float((k + row) % 2)))
+	# the counter and the folded cloth stacked on it, a stack every 30 cm, each fold its own colour
 	m.box(Vector3(0, 0.42, 0.75), Vector3(w * 0.82, 0.84, 0.5), Color("#6b5340"), 0.0, false, false)
-	for k in 4:
-		var col: Color = GOODS[(seed + k * 3) % GOODS.size()]
-		var bx := -w * 0.32 + w * 0.21 * k
-		m.box(Vector3(bx, 0.84 + 0.07 + 0.03 * (k % 2), 0.72), Vector3(0.3, 0.14 + 0.06 * (k % 2), 0.26), col, 0.04 * (k - 1.5), false, false)
-	# bags hung on a rod along the front of the shop, under the board
+	var nst := maxi(2, int(w * 0.82 / 0.34))
+	for k in nst:
+		var bx := -w * 0.41 + w * 0.82 * (float(k) + 0.5) / float(nst)
+		var folds := 3 + (seed + k) % 4
+		for f in folds:
+			var col: Color = GOODS[(seed * 2 + k * 3 + f) % GOODS.size()]
+			m.box(Vector3(bx + 0.01 * float((f * 7 + k) % 3 - 1), 0.84 + 0.025 + 0.05 * f, 0.72), Vector3(0.28, 0.045, 0.22), col.darkened(0.06 * float(f % 2)), 0.02 * float((f + k) % 3 - 1), false, false)
+	# the rod along the front: bags with their handles, and a long stole at each end
 	m.use(part, "metal")
-	Fit.rect(m, -hw + 0.1, 1.98, hw - 0.1, 2.0, 0.46, Color("#3a3632"))
+	Fit.rect(m, -hw + 0.1, 1.8, hw - 0.1, 1.82, 0.46, Color("#3a3632"))
 	m.use(part, "satin")
-	var nb := 4 + seed % 2
+	var nb := 3 + seed % 2
 	for k in nb:
 		var col: Color = GOODS[(seed * 5 + k + 2) % GOODS.size()]
-		var bx := -hw + 0.25 + (w - 0.5) * (k + 0.5) / float(nb)
-		var bh := 0.3 + 0.06 * float((seed + k) % 3)
-		m.box(Vector3(bx, 1.84 - bh * 0.5, 0.52), Vector3(0.26, bh, 0.07), col, 0.0, false, false)
-		Fit.rect(m, bx - 0.08, 1.84, bx + 0.08, 1.99, 0.48, col.darkened(0.3))
-	# the shop's board under the fan and its tube light
+		var bx := -hw + 0.55 + (w - 1.1) * (k + 0.5) / float(nb)
+		var bh := 0.28 + 0.06 * float((seed + k) % 3)
+		var bw := 0.24 + 0.04 * float((seed + k) % 2)
+		var top := 1.62
+		m.box(Vector3(bx, top - bh * 0.5, 0.52), Vector3(bw, bh, 0.08), col, 0.0, false, false)
+		# its flap and its two handles up to the rod
+		Fit.rect(m, bx - bw * 0.5, top - 0.09, bx + bw * 0.5, top, 0.476, col.darkened(0.25))
+		for hx: float in [-1.0, 1.0]:
+			Fit.rect(m, bx + hx * bw * 0.3 - 0.012, top, bx + hx * bw * 0.3 + 0.012, 1.8, 0.5, col.darkened(0.35))
+	for sx2: float in [-1.0, 1.0]:
+		var col: Color = GOODS[(seed * 3 + int(sx2 + 1.0) * 2 + 1) % GOODS.size()]
+		var bx := sx2 * (hw - 0.3)
+		Fit.rect(m, bx - 0.1, 0.55, bx + 0.1, 1.8, 0.47, col)
+		Fit.rect(m, bx - 0.1, 0.95, bx + 0.1, 1.1, 0.466, col.lightened(0.3))
+	# the shop's lettered board under the fan (a cell of the sign atlas, BOARD_CELLS), on a dark frame, and its tube
+	var cell: int = BOARD_CELLS[seed % BOARD_CELLS.size()]
+	var u0 := float(cell % 4) * CELL.x / SIGN_PX
+	var v0 := floorf(float(cell) / 4.0) * CELL.y / SIGN_PX
+	var u1 := u0 + CELL.x / SIGN_PX
+	var v1 := v0 + CELL.y / SIGN_PX
+	var bh2 := minf(0.5, (w - 0.1) * 0.25)
+	var bz := wall_d - 0.06
 	m.use(part, "paint")
-	Fit.rect(m, -hw + 0.05, 2.04, hw - 0.05, 2.36, wall_d - 0.06, board[0])
-	Fit.rect(m, -hw * 0.75, 2.22, hw * 0.75, 2.31, wall_d - 0.064, board[1])
-	Fit.rect(m, -hw * 0.6, 2.09, hw * (0.2 + 0.1 * float(seed % 4)), 2.15, wall_d - 0.064, board[1])
+	Fit.rect(m, -hw + 0.02, 2.36 - bh2 - 0.03, hw - 0.02, 2.39, bz, Color("#2b2522"))
+	m.use(part, "board")
+	var bx0 := -hw + 0.05
+	var bx1 := hw - 0.05
+	var by0 := 2.36 - bh2
+	var by1 := 2.36
+	var zz := bz - Fit.STEP
+	var white := Color(1, 1, 1)
+	# (seen from the street, -z, the frame's +x is on the viewer's left: the print starts there)
+	m.quad_uv(Vector3(bx0, by0, zz), Vector3(bx0, by1, zz), Vector3(bx1, by1, zz), Vector3(bx1, by0, zz), Vector2(u1, v1), Vector2(u1, v0), Vector2(u0, v0), Vector2(u0, v1), white, white, white, white)
 	m.use(part, "glow")
 	F._quad(m, Vector3(-0.6, spring - 0.02, 0.75), Vector3(0.6, spring - 0.02, 0.75), Vector3(0.6, spring - 0.02, 0.8), Vector3(-0.6, spring - 0.02, 0.8), Color("#f4f6ff"), Vector3.DOWN)
 	# the tube over the board, seen from the street
-	Fit.rect(m, -hw * 0.7, 2.37, hw * 0.7, 2.4, wall_d - 0.068, Color("#eef2ff"))
+	Fit.rect(m, -hw * 0.7, 2.395, hw * 0.7, 2.425, bz - 0.008, Color("#eef2ff"))
 	m.use(part, keep)
 
 
