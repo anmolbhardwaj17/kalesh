@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T23:21:29.526Z",
+  "updated": "2026-12-01T23:21:39.380Z",
   "phases": [
     {
       "id": "P0",
@@ -28411,7 +28411,7 @@
     },
     {
       "id": "P2-748",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Old city facade pieces 1b: five entry and wall pieces as baked library meshes",
       "desc": "Content pilot (harness/design/audits/2026-12-01_CONTENT_AUDIT.md section 8). Golden corridor only (x 0.660 to 0.740 km, y 4.620 to 4.800 km), pilot block: the market front plots M1 to M3 of blueprint chandni_chowk_main, about 60 m of frontage with its footpath, kerb and near carriageway. Everything new sits behind the switch --surfaces=sets (default off), so the street as it is stays the default until the owner has seen the A/B (rule rm_image_vs_procedural). Free sources only (owner 2026-11-15: \"this is for later, because i cant buy\"); agents run Blender headless, the owner is never asked for Blender work. A look fault is fixed in the piece or the surface set, never in the view. Each piece is built offline (the prop pipeline of tools/assets/props_build.mjs or headless Blender, /opt/homebrew/bin/blender -b -P), with a high-detail build baked to normal, AO and curvature maps, surfaces from the sets of game/assets/surfaces/ and the old city trim sheet, 3 levels, collision, and goes through tools/assets/intake.mjs into game/assets/library/<kind>/ as a candidate. A piece sheet per piece: 2 m and 15 m, day and night, standing on the street ground, beside its dated Delhi photo and the named game frame (harness/design/reference/games, local). The builder writes its own 8 line pre-score (never a pass); the checkpoint verifier records the critic score; a piece under 7.5 stays a candidate and is listed. Pieces: door bay (the owner's haveli door image in a real frame with a stone step), gate bay with a folding grille, blank bay with a plinth, corner pier, step with an otla platform. Game frame for the sheets: 05_tenderloin-footpath_wd2.jpg. GOLDEN STREET FINISH FREEZE (RP-159, harness/design/GOLDEN_FINISH_PLAN.md), which wins over the text above where they differ. Golden corridor x 0.660 to 0.740 km, y 4.620 to 4.800 km plus the Chowk mouth. Finish views: the nine eye-height views of zone PD-01 (all but pd01_top) at 15:00 and 22:00 (node harness/bin/shoot.mjs --query \"time=15\" --hud off --zone PD-01 --script harness/verify/scripts/golden_pd01_views.js). Done is what a player sees on those frames; a leftover becomes a punch row (P2-308), not a partial or a new task. Runs after the tracer (P2-747). The pieces are judged on fronts in the finish views, not on a pad.",
       "accept": [
