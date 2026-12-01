@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T03:18:35.884Z",
+  "updated": "2026-12-01T03:50:02.512Z",
   "phases": [
     {
       "id": "P0",
@@ -27836,6 +27836,32 @@
       "notes": [],
       "created": "2026-12-01T03:17:49.428Z",
       "type": "bug"
+    },
+    {
+      "id": "P2-735",
+      "phase": "P2",
+      "title": "P2-730 round 2: Mixamo-only crowd files, crowd GPU cost, close head-turn shots",
+      "desc": "Follow-up of P2-730 (time-box). Rebuild the crowd files (crowd_build.mjs) without walk_a and sit_b on the stand-in bodies and without mh_male's loco, UAL and CMU motion-test clips, so no non-Mixamo clip ships (owner 2026-11-29: Mixamo only). This retires motion_compare and changes mh_shoulders, which read those clips: keep the shoulder test working on Mixamo clips. Run golden_pd01_people_cost in a quiet window for the crowd GPU cost. Shoot the head turn at 1.5 to 3 m at 1600 px, and a before and after street video from a busier view than pd01_market_fp_n.",
+      "accept": [
+        "No non-Mixamo clip in game/characters/rig/crowd (a command lists every clip name per file); rig/crowd size printed, 40 MB or less",
+        "test_mh_shoulders and scenario mh_shoulders pass on Mixamo clips only",
+        "golden_pd01_people_cost run with the machine load printed; people cost within budget",
+        "Head turn shots at 1.5 to 3 m read at 1600 px; a busier before and after street video read",
+        "typecheck, npm test and verify --quick green, 0 console errors",
+        "A scenario or play script drives the feature with real inputs only (no position or flag writes) and its shots show it working; the scenario name is in the report",
+        "Unit tests cover the pure logic (state machines, maths, data validation) and pass"
+      ],
+      "deps": [
+        "P2-730"
+      ],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-01T03:50:02.511Z",
+      "type": "system"
     }
   ]
 }
