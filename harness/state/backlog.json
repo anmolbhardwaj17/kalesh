@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:56.452Z",
+  "updated": "2026-12-01T20:15:56.692Z",
   "phases": [
     {
       "id": "P0",
@@ -21980,7 +21980,7 @@
     },
     {
       "id": "P2-519",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Bichhoo fog lamps and indicators fall with the bumper; dropped parts block other cars",
       "desc": "Follow-up of P2-337 (2026-11-27): lamp_fog_l/r and the front indicators are not mounted in bumper_f in the Bichhoo parts map, so they stay in the air when the bumper falls (mount them, rebuild the pack); fallen pieces collide only with the world, so a car drives through a dropped bumper (give them a layer cars hit). Re-measure the smoke cost in a quiet window (it changed to scene lighting after its 0.007 ms). Windscreen crack lines a little bold at 2 to 3 m (polish).",
       "accept": [
