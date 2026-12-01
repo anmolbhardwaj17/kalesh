@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:23.369Z",
+  "updated": "2026-12-01T20:15:23.597Z",
   "phases": [
     {
       "id": "P0",
@@ -3158,7 +3158,7 @@
     },
     {
       "id": "P2-026",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Pilot verification: side by side sheets against the reference photos",
       "desc": "DELHI_WORLD.md section 6 (\"Side by side\"). Build the final sheets with lookproof.mjs --sheet: each game pose beside its reference photo (same view direction, similar focal length), grouped into six combined sheets of about 1600 px so the verifier can read them all: Connaught Place with Janpath and Jantar Mantar; India Gate and Kartavya Path; ITO with Pragati Maidan; Chandni Chowk with the galis and Red Fort; Paharganj with the station and GB Road; and the heroes. The verifier reads them by eye against the rubric (silhouette, colour, density, street life) and the respect rule. Reference photos stay out of the shipped build. Cosmetic misses go to the polish list for P14; real misses become bug tasks. Pillar: the city opens up.",
       "accept": [
