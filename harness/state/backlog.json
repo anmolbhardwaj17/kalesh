@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:45.973Z",
+  "updated": "2026-12-01T20:15:46.180Z",
   "phases": [
     {
       "id": "P0",
@@ -18072,7 +18072,7 @@
     },
     {
       "id": "P2-391",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "District polish batch after the PD-02, PD-07 and ST-01 gates: the judges' non-blocker findings and the one round leftovers",
       "desc": "Replan RP-73. One batch with one verifier pass, like P2-308 for the golden street. Fault list: (a) every non-blocker finding of the PD-02, PD-07 and ST-01 look-judge reports; (b) the rows each district task left under 7.5 by the one round rule (critic lines named in its summary); (c) the polish rows of the three delta lists. Work only on the named rows, in the zone's fixed views (harness/data/zone_views.json); a row that needs a shared system change goes to the city-wide task behind P2-165 with a DEFERRED.md row. One round. No verify --quick (checkpoint). Pillar: Filmi, never cheap.",
       "accept": [
