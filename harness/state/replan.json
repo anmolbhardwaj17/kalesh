@@ -1961,7 +1961,24 @@
       "msg": "mmx549x9q",
       "text": "Rewrite the 2026-12-02 game dev practice audit cut list for the owner's target: the golden street finished as a place (real buildings and shop fronts, shops with goods, people in real clothes, cars), day and night, no teaser or capture work, no paid assets, Mac stays busy. Park everything else in DEFERRED.md rows, apply the audit's housekeeping, redefine P2-165 as the golden street finish sign-off.",
       "at": "2026-12-01T19:55:59.407Z",
-      "status": "open"
+      "status": "done",
+      "done": {
+        "at": "2026-12-01T20:19:04.063Z",
+        "by": "planner",
+        "note": "Golden street finish plan written (harness/design/GOLDEN_FINISH_PLAN.md): 36 tasks in two lanes (city 17, people and cars 16, end 3; new P2-764 to P2-770), about 100 lane hours, realistic date 16 December. Teaser, capture and reel items dropped. Pilot: tracer first (P2-747 one finished front on plot M1), owner A/B P2-766 replaces P2-757 and P2-758; P2-752 into P2-751, P2-755 into P2-754; P2-071 wires the owner's 26 sign boards. People: P2-708 and P2-709 cut to PD-01, P2-712 becomes the garment authoring path on the kurta (beards parked), P2-714 off P2-713. Cars: P2-345 and P2-454 off P2-165, P2-424 into P2-454. 239 open P2 tasks moved to phase P2X (planned false), DEFERRED.md group rows; all open partials legacy. P2-155 skipped as superseded; P2-165 redefined as the finish sign-off (todo); the 25 Nov sign-off line in decisions.md replaced.",
+        "tasks": [
+          "P2-764",
+          "P2-765",
+          "P2-766",
+          "P2-767",
+          "P2-768",
+          "P2-769",
+          "P2-770",
+          "P2-165",
+          "P2-308",
+          "P2-747"
+        ]
+      }
     }
   ]
 }
