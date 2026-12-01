@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:53.300Z",
+  "updated": "2026-12-01T20:15:53.526Z",
   "phases": [
     {
       "id": "P0",
@@ -21444,7 +21444,7 @@
     },
     {
       "id": "P2-500",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Reel release gate: preflight, then the critic, then the owner",
       "desc": "Reel lane task (lane reel, .worktrees/reel). Replan RP-109. Replaces P2-179 (skipped 19 Nov). Pillar: 3 The city opens up. Audit R1 and R25. motion.mjs release <id>: runs preflight 1 and 2, requires a critic pass newer than the render, saves both reports, renders without the DRAFT stamp, writes the three-line report (what it is, what the checks found, the weakest moment) and puts the reel (9:16 and 16:9), cover, caption and sync note in harness/reports/reels/<id>/ready/, with a Needs-you notice that links it. The two dashboard feeds (P2-140) stay parked: this is the reel's own ready list. A reel missing any chain output is labelled machinery test and cannot be released. The first five reels need the owner's yes, recorded verbatim (owner decision 15). Point the reel_owner line of harness/data/accept_templates.json at this task.",
       "accept": [
