@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:56.692Z",
+  "updated": "2026-12-01T20:15:56.919Z",
   "phases": [
     {
       "id": "P0",
@@ -22057,7 +22057,7 @@
     },
     {
       "id": "P2-522",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Bichhoo turning circle and full-lock rig clearance; chase camera lag in tight turns",
       "desc": "Follow-up of P2-342 (2026-11-27): the driven turning circle is about 1.4 m wider than the fit's geometry (likely half Ackermann calibrated on the outer wheel alone), so turning_circle_m was set to 9.6 to drive 11.22 m; fix the cause and give turning_circle_m back its real meaning. At full lock the mule rig's coil and frame rail graze the inner tyre (4.5 mm, 12 mm with the axle twisted; test_rig allows up to 5 and 15 mm for now). The chase camera lags in a tight circle and the motion shots show pitch weakly. Rerun platform_engine and platform_susp on the new chassis tune.",
       "accept": [
