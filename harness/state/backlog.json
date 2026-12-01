@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:41.200Z",
+  "updated": "2026-12-01T20:15:41.424Z",
   "phases": [
     {
       "id": "P0",
@@ -16711,7 +16711,7 @@
     },
     {
       "id": "P2-346",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "After the golden gate: traffic and parked platform cars take damage (promote on hit, four dents, parts drop)",
       "desc": "Car lane task: runs in .worktrees/cars, never touches golden street files before P2-165 is done. It waits for P2-165 (it changes traffic files the golden street uses) and for P2-318 (crash feel decides how a struck traffic car moves; this task only reads that contact). DEFERRED.md has the row. Read harness/design/VEHICLE_PLATFORM.md section 11 (\"Light enough for traffic\"). An undamaged traffic or parked car keeps the plain material and costs nothing extra. On its first hit a platform car moves to the damage variant of the platform shader, which takes 4 dents, the part bits and the scratch seed as per-instance values (10 of the 16 the engine allows; about 4,096 instances may use such a material, so only damaged cars do). A parked car leaves its MultiMesh band for this (its instance is hidden there). Traffic parts do not hang: past their hold they drop as loose pieces (the world cap of 12). At most 24 damaged cars at once; their records live in a ring of 64 keyed by traffic id or parking spot while the tile is loaded. Delivered models cannot be damaged (no part ids) and stay as they are. Measure on the golden street corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km).",
       "accept": [
