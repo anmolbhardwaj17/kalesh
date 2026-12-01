@@ -1475,6 +1475,45 @@
       ]
     },
     {
+      "name": "fa_chhatta_street",
+      "group": "area_pd01",
+      "size": [1920, 1080],
+      "_note": "P2-742 (shot with --query time=22 for the night set): down the Chhatta Chowk's covered street at eye height, lit by its bay lanterns and shop tubes (harness/verify/scripts/p2428_fort_finish.js, staged by the script itself).",
+      "steps": [
+        {"script": "harness/verify/scripts/p2428_fort_finish.js", "timeout": 120000, "params": {"only": ["fa_chhatta_street"], "pose": true}},
+        {"call": "hud", "args": [false]},
+        {"settle": 2},
+        {"call": "hold", "args": [{"at": 0}]},
+        {"waitFor": "window.__game.debug.clock().paused === true", "timeout": 10000}
+      ]
+    },
+    {
+      "name": "fa_chhatta_shop_2m",
+      "group": "area_pd01",
+      "size": [1920, 1080],
+      "_note": "P2-742: a shut and an open shop of the Chhatta Chowk at 2 m, the board with no tube strip over it by day, the doors and the stall lit by night (harness/verify/scripts/p2428_fort_finish.js).",
+      "steps": [
+        {"script": "harness/verify/scripts/p2428_fort_finish.js", "timeout": 120000, "params": {"only": ["fa_chhatta_shop_2m"], "pose": true}},
+        {"call": "hud", "args": [false]},
+        {"settle": 2},
+        {"call": "hold", "args": [{"at": 0}]},
+        {"waitFor": "window.__game.debug.clock().paused === true", "timeout": 10000}
+      ]
+    },
+    {
+      "name": "fa_naubat_35m",
+      "group": "area_pd01",
+      "size": [1920, 1080],
+      "_note": "P2-742: the Naubat Khana's west face at 35 m, the white parapet over its red chhajja (the critic: the white cornice read as snow) (harness/verify/scripts/p2428_fort_finish.js).",
+      "steps": [
+        {"script": "harness/verify/scripts/p2428_fort_finish.js", "timeout": 120000, "params": {"only": ["fa_naubat_35m"], "pose": true}},
+        {"call": "hud", "args": [false]},
+        {"settle": 2},
+        {"call": "hold", "args": [{"at": 0}]},
+        {"waitFor": "window.__game.debug.clock().paused === true", "timeout": 10000}
+      ]
+    },
+    {
       "name": "fn_gate_plaza",
       "group": "area_pd01",
       "size": [1920, 1080],

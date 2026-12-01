@@ -6,7 +6,8 @@
 // (1749.26, -4260.08). Each view: [name, camera x, z, height over the ground, target x, z, target height]. The player
 // waits 14 m behind the camera, out of frame. Shots fa_<view>_<light><tag>.
 // Use: node harness/bin/shoot.mjs --query "time=11" --hud off --script harness/verify/scripts/p2428_fort_finish.js
-//      [--params '{"only":["fa_chhatta_street"],"tag":"_before"}']
+//      [--params '{"only":["fa_chhatta_street"],"tag":"_before"}']; with "pose": true it stages the first view of
+//      `only` and leaves the camera there (look proof poses fa_*, P2-742)
 const S = window.__sim;
 const D = S.D;
 const P = window.__scriptParams || {};
@@ -24,6 +25,20 @@ const VIEWS = [
   V('fa_own30', [214, -112], 11.0, [246, -232], 4.0),
   V('fa_wide', [-370, 150], 80.0, [60, -110], 0.0),
 ];
+// (P2-742) a seeded random walk down the Chhatta Chowk (`walk`: N stops, `seed`): walkshots.mjs cannot plan inside the
+// fort (no footpath in its raster), so the covered street gets its own: stops along its axis at random spots across
+// it, each looking a random way at eye height (fa_walk<k>)
+if (P.walk) {
+  let st = (P.seed || 1) * 2654435761 % 4294967296;
+  const rnd = () => ((st = (st * 1664525 + 1013904223) % 4294967296) / 4294967296);
+  VIEWS.length = 0;
+  for (let k = 0; k < P.walk; k++) {
+    const x = -214 + rnd() * 52;
+    const z = -38 + (rnd() - 0.5) * 5;
+    const a = rnd() * Math.PI * 2;
+    VIEWS.push(V(`fa_walk${k}`, [x, z], 1.6, [x + Math.cos(a) * 10, z + Math.sin(a) * 10], 1.4 + rnd() * 2));
+  }
+}
 const only = P.only || null;
 const tag = P.tag || '';
 await S.until(() => D.state().world && D.state().world.ready, { sim: 30, label: 'the city ring is attached' });
@@ -46,11 +61,14 @@ const stage = async (name, x, z, h, tx, tz, th) => {
   await D.setCamera({ pos: [x, y + h, z], target: [tx, y + th, tz] });
   await S.waitSim(2);
   out[name] = { teleport: ok, y: Math.round(y * 10) / 10 };
+  // (P2-742) a look proof pose: stage the first view of `only` and leave the camera there (harness/look_proof/poses.json)
+  if (P.pose) return true;
   await S.shot(`${name}_${light}${tag}`);
+  return false;
 };
 for (const [name, x, z, h, tx, tz, th] of VIEWS) {
   if (only && !only.includes(name)) continue;
-  await stage(name, x, z, h, tx, tz, th);
+  if (await stage(name, x, z, h, tx, tz, th)) return S.ok({ pose: name });
 }
 await D.setCamera(null);
 const kit = await D.city('kit');

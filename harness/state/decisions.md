@@ -998,6 +998,9 @@ By: builder P2-428.
 
 - 2026-12-01: Content pilot approved. Owner: "ok sure" to running the one-block trial. Tasks P2-743 to P2-758 added from harness/reports/audit_content/plan_content_pilot.json for the city lane, after P2-742; P2-458, P2-562 and P2-479 wait behind the pilot. Everything new sits behind --surfaces=sets (default off); the two signed style lines (no normal maps, no photoreal textures) change only after the A/B verdict and the owner's word.
 
+## 2026-12-01 P2-742: Chhatta Chowk lit by real lights at night
+- Decision: a warm white spot per bay lantern (fades from 40 m) and a small omni per open shop tube (fades from 28 m); the bazaar lime's own night glow is halved to 0.12.
+- Why: the floor, goods and doors take light only from a light; the self glow alone left the bazaar near black.
 ## 2026-12-01 P2-743: surface set seam measure, tone sources, formats
 - Decision: seam error is "wrap step minus the p99 of the inside steps" (the first version, minus the mean, refused 4 sets whose scan edge falls on a joint line though the 4x wrap zoom shows no seam). Tones come from what the pilot block replaces: walls from the kits.json palette (market_red, market_red_faded on M2 and M3), ground, plinth and sheet from materials.json surface tones, the shutter from bazaar accent 0, asphalt from road_b tone; matching is a per channel gain in linear light. Maps are WebP (albedo lossy q92, normal and ORM lossless), 32 MB under game/assets/surfaces; sources stay in the gitignored data/surfaces/.
 - Why: detail from the scan, colour from the signed palette, and no false seam refusals.

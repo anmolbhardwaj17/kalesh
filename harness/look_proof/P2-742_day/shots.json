@@ -1,0 +1,19 @@
+{
+  "views": {
+    "fa_chhatta_shop_2m": {
+      "file": "fa_chhatta_shop_2m.png",
+      "at": "2026-12-01T13:15:25.325Z",
+      "query": "debug=1&verify=1&time=11",
+      "error": null
+    },
+    "fa_naubat_35m": {
+      "file": "fa_naubat_35m.png",
+      "at": "2026-12-01T13:15:45.949Z",
+      "query": "debug=1&verify=1&time=11",
+      "error": null
+    }
+  },
+  "commit": "2958c9068",
+  "gl": "Godot 4.7.2.stable Apple M2 Pro (Apple8) (metal, forward_plus)",
+  "at": "2026-12-01T13:15:46.645Z"
+}

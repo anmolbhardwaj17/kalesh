@@ -25,7 +25,9 @@ const Works := preload("res://world/landmarks/recipes/fort_workshop.gd")
 const DATA := "res://data/red_fort_interior.json"
 ## The parts of each group. (Round 2) Three landmarks (kit_build.gd INTERIOR), each in the hero rule's 8 parts: the
 ## palaces with the bazaar, the barracks and the works, each part the buildings round one place (`_parts`).
-const GROUPS := {"palace": 8, "barrack": 8, "works": 8}
+## (P2-742) The palaces share 7: their landmark's eighth part is "lamp", the Chhatta Chowk's bay lanterns and shop tubes
+## the look lights (fort_chhatta_chowk.gd), within the hero rule's 8 parts (landmark_heroes).
+const GROUPS := {"palace": 7, "barrack": 8, "works": 8}
 ## (round 2) The level 0 triangles a metre of footprint outline of each kind about costs (its faces run along its
 ## outline; measured with fort_interior_list.gd, a tenth added), so the buildings share the parts of their group before
 ## any is built, the same at every level (`_parts`).
@@ -170,7 +172,11 @@ static func build(m: KitMesh, kit: Dictionary, lm: Dictionary, lod: int) -> Dict
 		for g: String in FLOOD:
 			if n.begins_with(g):
 				flood[n] = FLOOD[g]
-	return {"heightM": 0.0, "heightPart": "the buildings inside the walls", "flood": flood}
+	var out := {"heightM": 0.0, "heightPart": "the buildings inside the walls", "flood": flood}
+	# (P2-742) the Chhatta Chowk's bay lanterns and shop tubes: the look lights the part "lamp" from them
+	if m.has_meta("lamp_list"):
+		out["lamps"] = {"lamp": m.get_meta("lamp_list")}
+	return out
 
 
 ## The part of every building ({id: part name}), the same at every level: largest first, each building joins the

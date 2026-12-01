@@ -37,6 +37,19 @@ const CELL := Vector2(512.0, 128.0)
 ## from the crown of every rib (the 2025 photos 04 and 08: lamps down the vault), drawn lit; the lime round them is lit
 ## by them and the shop tubes only (material_library.gd FORT_BAZAAR_LAMPLIT, the "bazaar" surface, no floods' wash).
 const LANTERN := Color("#6a5432")
+## (P2-742) The light of a bay lantern (a warm SpotLight down from it, its reach, half angle and strength at full
+## night) and of a shop's tube (a small OmniLight under its ceiling), both out past LAMP_FADE m from the camera. Warm
+## white, not amber: amber on the lime turned the night street one warm colour (cast 0.67 against the 0.6 limit).
+const BAY_RANGE := 11.0
+const BAY_ANGLE := 72.0
+const BAY_ENERGY := 5.0
+## (falling off as a bare lamp's light does: the floor between the lanterns and the walls far from them dimmer)
+const BAY_ATTEN := 1.4
+const BAY_COLOR := "#ffe6cc"
+const TUBE_RANGE := 3.6
+const TUBE_ENERGY := 1.4
+const TUBE_COLOR := "#f1efe8"
+const LAMP_FADE := 40.0
 const GOODS := [Color("#b8322a"), Color("#d9a425"), Color("#2f6a8f"), Color("#7a2f6b"), Color("#e0d3b8"), Color("#3f7a45"), Color("#c46a2b")]
 
 
@@ -161,16 +174,22 @@ static func build(m: KitMesh, b: Dictionary, axis_deg: float, lod: int) -> Dicti
 				var z := bl * i
 				var dn := Vector3(0, -0.12, 0)
 				F._quad(m, Vector3(a.x * 0.97, y + spring + a.y * 0.97, z - 0.2) + dn, Vector3(b2.x * 0.97, y + spring + b2.y * 0.97, z - 0.2) + dn, Vector3(b2.x * 0.97, y + spring + b2.y * 0.97, z + 0.2) + dn, Vector3(a.x * 0.97, y + spring + a.y * 0.97, z + 0.2) + dn, FRAME, Vector3(-(a + b2).x, -1.0, 0))
-		# the bay lamps: a lantern on a chain from the crown of every rib but the two at the mouths
+		# the bay lamps: a lantern on a chain from the crown of every rib but the two at the mouths, drawn in the part
+		# "lamp" so the look lights the street from each one (P2-742, the verifier on P2-428: "the floor, the stalls and
+		# the doors near black, the lamps light only themselves"): a warm SpotLight down from the lantern over the floor,
+		# the shop fronts and the doors (landmarks.gd LIT, stylised_b.gd _floodlight; the recipe's `lamps`)
 		var crown := y + spring + STREET_W * 0.42 - 0.12
+		var keep_part := m.part
 		for i in range(1, bays):
 			var z := bl * i
-			m.use(m.part, "metal")
+			m.use("lamp", "metal")
 			m.rod(Vector3(0, crown, z), Vector3(0, crown - 1.6, z), 0.012, 4, Fit.IRON)
 			m.box(Vector3(0, crown - 1.62, z), Vector3(0.34, 0.05, 0.34), LANTERN, 0.0, false, false)
 			m.box(Vector3(0, crown - 2.2, z), Vector3(0.3, 0.05, 0.3), LANTERN, 0.0, false, false)
-			m.use(m.part, "glow")
+			m.use("lamp", "glow")
 			m.box(Vector3(0, crown - 1.91, z), Vector3(0.24, 0.53, 0.24), Color("#ffd9a0"), 0.0, false, false)
+			_lamp(m, {"p": m.xf * Vector3(0, crown - 2.0, z), "at": m.xf * Vector3(0, y, z), "range": BAY_RANGE, "angle": BAY_ANGLE, "energy": BAY_ENERGY, "atten": BAY_ATTEN, "color": BAY_COLOR, "fade": LAMP_FADE})
+		m.use(keep_part, "matte")
 	# the street's floor
 	m.use(m.part, "matte")
 	m.cap(PackedVector2Array([Vector2(-sw, 0), Vector2(sw, 0), Vector2(sw, length), Vector2(-sw, length)]), y + 0.02, F.RED_LIGHT.darkened(0.12))
@@ -217,8 +236,10 @@ static func _shop(m: KitMesh, shape: PackedVector2Array, w: float, seed: int) ->
 		m.use(part, "wood")
 		Fit.rect(m, -hw, 0.0, -0.01, spring, wall_d - Fit.STEP, Fit.WOOD)
 		Fit.rect(m, 0.01, 0.0, hw, spring, wall_d - Fit.STEP, Fit.WOOD.darkened(0.08))
+		# (P2-742) the batten over the leaves' meeting edge: the 2 cm gap showed the lit street through a shut shop
+		Fit.rect(m, -0.035, 0.0, 0.035, spring, wall_d - Fit.STEP * 2.0, Fit.WOOD.darkened(0.18))
 		m.use(part, "metal")
-		Fit.rect(m, -0.06, 1.05, 0.06, 1.2, wall_d - Fit.STEP * 2.0, Color("#8a7a52"))
+		Fit.rect(m, -0.06, 1.05, 0.06, 1.2, wall_d - Fit.STEP * 3.0, Color("#8a7a52"))
 		m.use(part, keep)
 		return
 	# the shop's room: whitewashed, a tiled floor
@@ -254,13 +275,20 @@ static func _shop(m: KitMesh, shape: PackedVector2Array, w: float, seed: int) ->
 	var cols := maxi(2, int((hw - split) / 0.16))
 	for row in rows:
 		for k in cols:
-			var cx := split + 0.06 + (hw - split - 0.1) * (float(k) + 0.5) / float(cols)
-			var cy := 0.75 + row * 0.28
+			# (P2-742: a grid of one card read as a pasted tile once the night lights showed it) each card hung a little
+			# off the row, its own size, its picture its own part of the card
+			var j := (seed * 131 + row * 37 + k * 59) % 97
+			var cx := split + 0.06 + (hw - split - 0.1) * (float(k) + 0.5) / float(cols) + 0.012 * float(j % 5 - 2)
+			var cy := 0.75 + row * 0.28 + 0.01 * float(j % 7 - 3)
+			var ch := 0.17 + 0.01 * float(j % 4)
+			var cw := 0.05 + 0.006 * float(j % 3)
 			var pic: Color = GOODS[(seed * 7 + row * 3 + k) % GOODS.size()]
-			Fit.rect(m, cx - 0.06, cy, cx + 0.06, cy + 0.19, deep - Fit.STEP * 2.0, Color("#e9e2d0"))
-			Fit.rect(m, cx - 0.045, cy + 0.05, cx + 0.045, cy + 0.16, deep - Fit.STEP * 3.0, pic.lerp(Color("#5b7a96"), 0.3 * float((k + row) % 2)))
+			Fit.rect(m, cx - cw, cy, cx + cw, cy + ch, deep - Fit.STEP * 2.0, Color("#e9e2d0").darkened(0.03 * float(j % 4)))
+			var py := 0.03 + 0.01 * float(j % 5)
+			Fit.rect(m, cx - cw + 0.012, cy + py, cx + cw - 0.012, cy + ch - 0.025 - 0.008 * float(j % 3), deep - Fit.STEP * 3.0, pic.lerp(Color("#5b7a96"), 0.1 * float(j % 4)))
 	# the counter and the folded cloth stacked on it, a stack every 30 cm, each fold its own colour
-	m.box(Vector3(0, 0.42, 0.75), Vector3(w * 0.82, 0.84, 0.5), Color("#6b5340"), 0.0, false, false)
+	# (P2-742: a shade lighter, the 2025 photos' counters are pale sheesham or draped; at night it read 0.13 luma at 2 m)
+	m.box(Vector3(0, 0.42, 0.75), Vector3(w * 0.82, 0.84, 0.5), Color("#7e6450"), 0.0, false, false)
 	var nst := maxi(2, int(w * 0.82 / 0.34))
 	for k in nst:
 		var bx := -w * 0.41 + w * 0.82 * (float(k) + 0.5) / float(nst)
@@ -308,11 +336,24 @@ static func _shop(m: KitMesh, shape: PackedVector2Array, w: float, seed: int) ->
 	var white := Color(1, 1, 1)
 	# (seen from the street, -z, the frame's +x is on the viewer's left: the print starts there)
 	m.quad_uv(Vector3(bx0, by0, zz), Vector3(bx0, by1, zz), Vector3(bx1, by1, zz), Vector3(bx1, by0, zz), Vector2(u1, v1), Vector2(u1, v0), Vector2(u0, v0), Vector2(u0, v1), white, white, white, white)
+	# the shop's tube on its ceiling behind the board, and its light: the room, its goods and counter, and a pool out of
+	# the doorway onto the street's floor, set a little forward of the tube so the counter's front takes it too (P2-742;
+	# the white tube once drawn over the board read as a strip floating over every board by day, fa_chhatta_shop_2m_t11,
+	# and went)
+	m.use(part, "metal")
+	F._quad(m, Vector3(-0.66, spring - 0.005, 0.72), Vector3(0.66, spring - 0.005, 0.72), Vector3(0.66, spring - 0.005, 0.83), Vector3(-0.66, spring - 0.005, 0.83), Color("#c9c6bd"), Vector3.DOWN)
 	m.use(part, "glow")
 	F._quad(m, Vector3(-0.6, spring - 0.02, 0.75), Vector3(0.6, spring - 0.02, 0.75), Vector3(0.6, spring - 0.02, 0.8), Vector3(-0.6, spring - 0.02, 0.8), Color("#f4f6ff"), Vector3.DOWN)
-	# the tube over the board, seen from the street
-	Fit.rect(m, -hw * 0.7, 2.395, hw * 0.7, 2.425, bz - 0.008, Color("#eef2ff"))
+	_lamp(m, {"p": m.xf * Vector3(0, spring - 0.25, 0.45), "at": m.xf * Vector3(0, 0, 0.45), "range": TUBE_RANGE, "angle": 0.0, "energy": TUBE_ENERGY, "color": TUBE_COLOR, "fade": LAMP_FADE * 0.7, "omni": true})
 	m.use(part, keep)
+
+
+## Notes a light of the bazaar on the kit's meta "lamp_list" ({p, at, range, angle, energy, color, fade, omni} in the
+## landmark's frame); red_fort_interior.gd returns them as the recipe's `lamps` of the part "lamp".
+static func _lamp(m: KitMesh, l: Dictionary) -> void:
+	if not m.has_meta("lamp_list"):
+		m.set_meta("lamp_list", [])
+	(m.get_meta("lamp_list") as Array).append(l)
 
 
 static func _head(shape: PackedVector2Array, spring: float) -> PackedVector2Array:

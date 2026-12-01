@@ -1413,14 +1413,30 @@ func _floodlight(mi: MeshInstance3D) -> void:
 	holder.name = "Floodlights"
 	if mi.has_meta("lamps"):
 		for l: Dictionary in mi.get_meta("lamps"):
-			var s := SpotLight3D.new()
-			s.light_color = Color("#ffd9a8")
+			# (P2-742) a lamp may be a bare bulb or tube lighting all round it (`omni`), carry its own colour (`color`) and
+			# go out past `fade` m from the camera (the Chhatta Chowk's bay lanterns and shop tubes, many small lights)
+			var s: Light3D
+			if l.get("omni", false):
+				var o := OmniLight3D.new()
+				o.omni_range = float(l.range)
+				o.omni_attenuation = 1.2
+				o.position = Vector3(l.p)
+				s = o
+			else:
+				var sp := SpotLight3D.new()
+				sp.spot_range = float(l.range)
+				sp.spot_angle = float(l.angle)
+				sp.spot_attenuation = float(l.get("atten", 0.6))
+				sp.transform = Transform3D(Basis.looking_at(Vector3(l.at) - Vector3(l.p), Vector3.UP), Vector3(l.p))
+				s = sp
+			s.light_color = Color(str(l.get("color", "#ffd9a8")))
 			s.light_energy = float(l.energy) * light.night
-			s.spot_range = float(l.range)
-			s.spot_angle = float(l.angle)
-			s.spot_attenuation = 0.6
 			s.light_volumetric_fog_energy = 0.0
-			s.transform = Transform3D(Basis.looking_at(Vector3(l.at) - Vector3(l.p), Vector3.UP), Vector3(l.p))
+			if l.has("fade"):
+				s.light_specular = 0.3
+				s.distance_fade_enabled = true
+				s.distance_fade_begin = float(l.fade)
+				s.distance_fade_length = 12.0
 			_night_light(s, float(l.energy))
 			holder.add_child(s)
 		mi.add_child.call_deferred(holder)
