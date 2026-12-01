@@ -1698,3 +1698,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-02 01:45 [P2-755] skipped: Merged into P2-754 by the golden finish freeze (RP-159): wall and ground decals by recipe in one run.
 - 2026-12-02 01:45 [P2-757] skipped: Replaced by the owner A/B on the tracer front (P2-766) by the golden finish freeze (RP-159, audit item S3).
 - 2026-12-02 01:45 [P2-758] skipped: Replaced by the golden finish freeze (RP-159): the owner decides at the A/B (P2-766) and the sign-off (P2-165); the cost lines go to P2-770; library families 2 to 6 stay held in DEFERRED.md.
+- 2026-12-02 01:45 [P2-424] skipped: Merged into P2-454 by the golden finish freeze (RP-159): the Ambassador, ambulance and Honda City leave the sets in the same vehicle_set.json change.
