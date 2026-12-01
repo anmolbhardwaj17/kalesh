@@ -1895,6 +1895,18 @@
         "by": "orchestrator",
         "note": "P2-740 content production audit on Fable (budget 62 to 63); report only"
       }
+    },
+    {
+      "id": "RP-154",
+      "msg": "mmx4o725b",
+      "text": "ok sure",
+      "at": "2026-12-01T12:25:35.644Z",
+      "status": "done",
+      "done": {
+        "at": "2026-12-01T12:25:35.644Z",
+        "by": "orchestrator",
+        "note": "Content pilot approved (owner 2026-12-01 'ok sure' to running the one-block trial): 16 tasks from plan_content_pilot.json added for the city lane; P2-742 first, then the pilot; P2-458, P2-562, P2-479 after it"
+      }
     }
   ]
 }

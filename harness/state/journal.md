@@ -1570,3 +1570,5 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-01 17:35 [P2-741] added: MakeHuman tests fail in any checkout without the MakeHuman sources (type bug)
 - 2026-12-01 17:53 [P2-742] added: Chhatta Chowk black at night, white strips over the boards and the Naubat cornice (type look)
 - 2026-12-01 17:53 [P2-428] partial: Critic Chhatta 6.31 (light 4.5), Naubat 6.63, Diwan 6.94 after a third round; verifier: carved relief and plaster need real geometry or relief maps (content audit), not more rounds. Night darkness and two white strips go to P2-742 (follow-up P2-742, lane main)
+- 2026-12-01 17:55 replan RP-154 from note mmx4o725b: applied: Content pilot approved (owner 2026-12-01 'ok sure' to running the one-block trial): 16 tasks from plan_content_pilot.json added for the city lane; P2-742 first, then the pilot; P2-458, P2-562, P2-479 after it
+- 2026-12-01 17:55 mentor message mmx4o725b handled (triage direction): Go recorded for the content trial: the 16 pilot tasks are added and the city lane runs them in order, behind a switch that is off by default.
