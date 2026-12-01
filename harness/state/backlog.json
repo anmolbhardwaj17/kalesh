@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:31.951Z",
+  "updated": "2026-12-01T20:15:32.158Z",
   "phases": [
     {
       "id": "P0",
@@ -7588,7 +7588,7 @@
     },
     {
       "id": "P2-109",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Ask the owner: game-made night shop interiors from the day images",
       "desc": "Owner 2026-11-15 asked to be reminded. Show him a side by side of one shop: his uploaded night image vs a game-made night from the day image (darken, tube glow, warm bulb), and the dusk crossfade of both. If he agrees, drop the separate night cards and keep hand-made ones only where they line up. Ask once the art review of his night uploads is done and the shop interior follow-up runs.",
       "accept": [
