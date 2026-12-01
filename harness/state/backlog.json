@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:54.652Z",
+  "updated": "2026-12-01T20:15:54.885Z",
   "phases": [
     {
       "id": "P0",
@@ -21603,7 +21603,7 @@
     },
     {
       "id": "P2-506",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Third reel: depth, how a Delhi road is rebuilt from satellite",
       "desc": "Reel lane task (lane reel, .worktrees/reel). Replan RP-109, new. Pillar: 3 The city opens up. A depth reel (owner 2026-11-15: show the analysis, how flyovers work, the technical drawings, 'so people see depth, not just breadth'): the satellite of a measured road, the width table and the lane model drawing themselves on (still shots of kind draw), the junction or flyover lanes, then the payoff in the game. A map story, allowed citywide by the reel-ready list; the game shots keep to final ground or to the map tools' own views. Golden or night mood; a calm hip-hop stand-in. The full chain, the gates, then the owner.",
       "accept": [
