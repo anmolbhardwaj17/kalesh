@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:32.158Z",
+  "updated": "2026-12-01T20:15:32.388Z",
   "phases": [
     {
       "id": "P0",
@@ -7662,7 +7662,7 @@
     },
     {
       "id": "P2-111",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "CP Central Park: remove stray railings, real park layout",
       "desc": "Owner 2026-11-15 walking on CP Central Park: 'why here in cp park center these random barricades or boundary is there, I thought we discussed this'. Many short black railing segments stand loose across the lawn (OSM fence and wall stubs placed by the plots edge pipeline), a big blank tan box stands at the lawn edge (find what it is: Palika Bazaar entrance, the Rajiv Chowk metro exit, the amphitheatre or a stray footprint), and the park has almost no trees. The earlier owner rule (boundaries: combine small walls, no bits of wall standing alone) must hold everywhere: add a plots check that fails on any fence or wall run shorter than about 8 m, or not attached to a boundary, inside a park, lawn or plaza polygon. Build Central Park from its layout study and dated photos like India Gate (blueprint clear and restyle rings): open lawns, the real outer boundary railing with gates only where they exist, paved walks, the national flag mast (already there), the amphitheatre, fountains, Palika Bazaar entrances and the metro exits as real structures (or remove the blank box), trees round the edge and along walks per the vegetation rules (the park came out at 1 percent canopy in P2-037). Same check for other parks in the pilot.",
       "accept": [
