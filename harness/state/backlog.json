@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:18.768Z",
+  "updated": "2026-12-01T20:15:18.998Z",
   "phases": [
     {
       "id": "P0",
@@ -22425,10 +22425,10 @@
       "started": "2026-11-27T08:12:51.183Z",
       "partial": {
         "at": "2026-11-27T08:46:58.789Z",
-        "reason": "Black square in the Dzire's open boot not fixed; level 1 gap audit not touched",
+        "reason": "Parked by the golden street finish freeze (RP-159, DEFERRED.md); legacy so it holds no golden work. Was: Black square in the Dzire's open boot not fixed; level 1 gap audit not touched",
         "followup": "P2-539",
-        "lane": "cars",
-        "forced": true
+        "lane": "main",
+        "legacy": true
       },
       "summary": "Maroota parody badge (chrome oval, three gusts on opaque enamel) on the plate sheet, placed over each import's erased badge: Dzire grille and boot, Ertiga grille and tailgate; the next four imports use the same mark entries. Rig parts that hide past HIDE_M drawn as one skinned mesh: each car 10 draw calls (was 30), drawMax 30 removed. Checked (orchestrator, main merged in): platform_sedan_desire, platform_mpv_yatriga, fwd_accel, bichhoo_accel 4/4 with 0 console errors, godot test 488/0, Dzire front and Ertiga rear shots read (badge reads as a badge, no S void). Builder self score left out of reality_scores",
       "done": "2026-11-27T08:46:58.789Z",
