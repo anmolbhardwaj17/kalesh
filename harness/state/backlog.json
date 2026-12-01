@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T18:20:30.344Z",
+  "updated": "2026-12-01T19:00:02.814Z",
   "phases": [
     {
       "id": "P0",
@@ -27100,7 +27100,9 @@
         "Dressed row triangles printed: near 14,000 or less, mid 3,500 or less, far 1,000 or less; an independent critic or judge scores the set 7.0 or more, no line under 6",
         "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
         "The board views of the task pass the target frame comparison against the approved reference (lookproof --set P2-707, then --compare P2-707; the sheets are read)",
-        "Random walk shots of the changed zone pass the scripted checks (support, scale, flat colour, shimmer, clones)"
+        "Random walk shots of the changed zone pass the scripted checks (support, scale, flat colour, shimmer, clones)",
+        "Owner 2026-12-02 (screenshot dress_close_mh_mix_old_thin_m_o1m_front: 'looks so weird and dont feel poperly settled on body'): every garment draws its own pack textures (albedo detail, normal map with folds and seams, AO) with the look row colour as a tint over them, not one flat colour with code folds",
+        "No puffed or padded shoulders, no shrink-wrapped legs, clean hems at the ankle and waist: the same 1.5 m front view of that body before and after is read and shown"
       ],
       "deps": [
         "P2-706"
