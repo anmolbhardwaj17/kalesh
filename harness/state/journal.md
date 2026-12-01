@@ -1551,3 +1551,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-01 15:31 [P2-738] edited: desc+, accept+
 - 2026-12-01 15:31 [P2-706] edited: accept+
 - 2026-12-01 15:31 [P2-704] partial: Critic 6.81 on both skin objects after two rounds (under 7.0; main drag is bald, eyeless faces from P2-705 and P2-706); each cheek 15 to 20 percent off its swatch; dusk faces dark; cost probe noisy; board view not made. Rescore moved to P2-706; P2-738 runs next (follow-up P2-738, lane main)
+- 2026-12-01 15:32 [P2-738] start (attempt 1): P2-704 round 2: male cheek reading, tan line, t1 swatch, skin board view
