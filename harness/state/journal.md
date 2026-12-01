@@ -1576,3 +1576,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-01 17:59 [P2-742] start (attempt 1): Chhatta Chowk black at night, white strips over the boards and the Naubat cornice
 - 2026-12-01 18:07 mentor message mmx4omq41 handled (triage answer): The Fable content audit plan is the content pilot P2-743 to P2-758. It runs in the city lane right after P2-742, which is building now.
 - 2026-12-01 18:40 [P2-705] failed attempt 1: Teeth sliver shows through closed lips with speckle (kid_girl, male); faint female and kid brows, no eye catchlight; PD-01 seed 7 life walk fence-timeout console errors under load
+- 2026-12-01 18:40 [P2-705] start (attempt 2): Eyes, brows, lashes and teeth on the new bodies, with an eye colour dial
