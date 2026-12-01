@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:49.596Z",
+  "updated": "2026-12-01T20:15:49.839Z",
   "phases": [
     {
       "id": "P0",
@@ -20403,7 +20403,7 @@
     },
     {
       "id": "P2-467",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Bichhoo damage: scrape and chips that read at chase range, plate bends with the bumper, dent cost scenario on the new line",
       "desc": "Follow-up of partial P2-465 (round 2 notes .worktrees/cars/harness/reports/verify_notes/P2-465_round2.md, also copied to harness/reports/verify_notes/). The head-on nose now reads as bent metal. Open: the side scrape is a faint tan smear at 6 m and has no chips or bare steel at 2.6 m on silver (photo 07); nose chips need crisp bright primer and bare metal at torn edges (photos 00, 15) and the bonnet tent shades pale like paper at bay range; the number plate stays flat over the crushed bumper; platform_dent_cost still enforces 0.45 ms on 16 dents: set 0.55 for 16 and 0.30 for 4 (decisions.md 2026-11-26) and judge cost and the contact reading in one clean window. Car lane.",
       "accept": [
