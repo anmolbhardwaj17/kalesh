@@ -1985,7 +1985,27 @@
       "msg": "mmx5bdn47",
       "text": "Owner A/B on the tracer front (P2-766): reorder the city lane to the judge's top faults on the 18 finish frames: the blue-tarp stall market on the sand strip (market side of Netaji Subhash Marg), the Lal Mandir corner (shikharas and red railing in place of the arcaded block; punch rows), the auto stand rank with drivers, night ground light, wear decals placed on the street (P2-754). Pause P2-748, P2-749, P2-750 (facade pieces) and shrink P2-756 to fronts a finish view shows; close P2-766 with the owner's words.",
       "at": "2026-12-01T23:14:37.014Z",
-      "status": "open"
+      "status": "done",
+      "done": {
+        "at": "2026-12-01T23:25:32.398Z",
+        "by": "planner",
+        "note": "City lane reordered to the judge's top faults on the 18 finish frames: P2-772 tarp stall market (new), P2-775 auto drivers (new, people and cars lane), P2-773 Lal Mandir corner (new), P2-774 auto stand rank, fence and subway entry (new), P2-565 night ground light grown to all 9 views, P2-675 back from P2X cut to the spires and fort wall, P2-754 wear decals on the street and on by default; then P2-767, P2-466, P2-562, P2-756 (shrunk to the fronts the punch list names), P2-479. Parked in P2X: P2-748, P2-749, P2-750, P2-751. P2-766 done with the owner's words. STYLE_BIBLE and FIDELITY_BAR lines allow normal maps and palette-matched scans (RP-161). 37 items, 81 h (about 105 with rounds), realistic date 15 December.",
+        "tasks": [
+          "P2-772",
+          "P2-773",
+          "P2-774",
+          "P2-775",
+          "P2-565",
+          "P2-675",
+          "P2-754",
+          "P2-756",
+          "P2-766",
+          "P2-748",
+          "P2-749",
+          "P2-750",
+          "P2-751"
+        ]
+      }
     },
     {
       "id": "RP-161",
