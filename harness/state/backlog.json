@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:35.789Z",
+  "updated": "2026-12-01T20:15:36.024Z",
   "phases": [
     {
       "id": "P0",
@@ -12548,7 +12548,7 @@
     },
     {
       "id": "P2-248",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Clean-ups after the final map: districts.json rows, frame stage doc, MAP_DESIGN cut order",
       "desc": "From P2-208: drop the vasant_kunj and noida rows of harness/data/districts.json and mark the far blocks at 0.5 as replaced by the warp; fix the frame stage _doc that still says pilot tiles are copied or merged; MAP_DESIGN.md cut order (Pushta Road south first) and its done 'What comes next' item 4.",
       "accept": [
