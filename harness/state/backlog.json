@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:22.929Z",
+  "updated": "2026-12-01T20:15:23.138Z",
   "phases": [
     {
       "id": "P0",
@@ -3085,7 +3085,7 @@
     },
     {
       "id": "P2-024",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Area pass: Paharganj, the New Delhi station forecourt and GB Road",
       "desc": "Area build pass, one per group of pilot areas. Standing rule (decisions.md \"Every area is built from real references\"): this task works from the area sheets and reference boards named below and its verifier compares game shots with the boards and fails a generic look. Sheets: paharganj_station and gb_road (P2-002). The hotel and lodge strips of Paharganj, the station forecourt on the Ajmeri Gate side with its drop-off (the end of M01, and the stand of the later M07), and GB Road as hardware shops at street level with the upper floors as background only. Work through data first: tune the area profile files, the kit modules, the dressing rules and override patches; hand-place only at hero places and mission spaces. Check every mission space at player height (GAME.md \"Level design rules\"): the goal readable, two routes for every chase or getaway, the props the profile asks for near the player. Collect flaws seen only from views the player cannot reach as polish notes for P14. Pillar: the city opens up, and pillar 1 (the station is where the three lives first cross).",
       "accept": [
