@@ -2016,6 +2016,16 @@
       "_note": "P2-032: the car (staged with vehicle use car) drives through every car tunnel and underpass of the pilot (tunnel_routes.json, one route per tunnel from 70 m before a mouth to 60 m past the last, staged with teleport [x, y, z, heading], real inputs): every wheel contact within 0.05 m of the drawn surface (city watch), never under it, never stuck, and the body box never touches a wall or the ceiling (watch bodyTicks). Shot tunnel_drive_inside_eye inside the Pragati Maidan tunnel at the play camera (default look)."
     },
     {
+      "name": "p2732_tunnel_car_light",
+      "steps": [
+        {
+          "script": "harness/verify/scripts/p2732_tunnel_car_light.js",
+          "timeout": 300000
+        }
+      ],
+      "_note": "P2-732 (owner note mmx19g0q1, 2026-11-29: the tunnel lights had no effect on the car, day or night): the player's vehicle stands deep in the Pragati Maidan tunnel, chase camera, pinned at 13:00 and 22:00 (shots p2732_tunnel_day and p2732_tunnel_night, the owner's view kept as a test view). Pass: 2 or more tunnel strip lights (game/render/tunnel_lights.gd) reach the car's roof and no light over the roof reaches it through the roof, at both hours. tools/look/car_luma.mjs <output> --tunnel reads the roof luminance (day and night within 20 percent)."
+    },
+    {
       "name": "city_cp_circle_lap",
       "query": "style=none&spawn=cp_inner_circle",
       "lockstep": true,
