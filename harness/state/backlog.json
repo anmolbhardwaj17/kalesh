@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:16:09.929Z",
+  "updated": "2026-12-01T20:16:10.137Z",
   "phases": [
     {
       "id": "P0",
@@ -26536,7 +26536,7 @@
     },
     {
       "id": "P2-689",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "City at night round 3: old city galis glow from 73 m, terrace bulbs, window sill spill, PD-04 night views from a height",
       "desc": "From P2-669: from the owner's Fatehpuri 73 m view most gali floors are hidden and the view stays dark; light needs to rise out of the gaps (a glow over each gali, more sources, late food stalls open). Terrace bulb fittings at the shader's roof-pool spots; sill spill on module windows; PD-04 night board views from a height; a gali end wall can show a 15 m spill stripe from a shallow angle; rig lights cast no shadows so pools lack car shadows. References: harness/design/reference/p2669/.",
       "accept": [
