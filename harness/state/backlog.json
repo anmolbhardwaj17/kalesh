@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:49.371Z",
+  "updated": "2026-12-01T20:15:49.596Z",
   "phases": [
     {
       "id": "P0",
@@ -20339,7 +20339,7 @@
     },
     {
       "id": "P2-465",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Bichhoo dents: cost under budget and damage that reads as bent, chipped metal at chase range",
       "desc": "From the P2-336 round 2 verifier (5a4d3a4c). Met already: crash depths 36.4 and 98.9 mm, health -130.7 and -307.4, dent on the contact tick, 3 km/h touch nothing, glass and lamps 0 mm, test_dents 7 of 7, damage state 180 bytes, scrape streaks along the car, replay fixture ok. Open: (1) Cost: platform_dent_cost 16 dents 0.419 ms (pixel 0.286 of which slope 0.149, vertex 0.104) against 0.05 ms; contact reading about 12 us a tick against 5 (judged 2.7 and 16.3 us on a slow boot). Skip the pixel block outside any dent's cell (a baked mask), bake the slope term, and check why one vertex fetch costs 0.104 ms; if 0.05 ms is still out of reach for the 16-dent worst case, measure 1, 4 and 16 dents and propose a budget with numbers in decisions.md (a dented car is only the player's, and only after a crash). (2) Look: at bay_front34 and close_front34 the 60 km/h nose reads as dark and light stripes, not bent metal; hood and wing untouched; no paint chips; scrapes are pale smudges. Add chip and bare-metal flecks along creases and scrape edges, more crush on the nose parts at 60 km/h, and aim p2336_scrape_close_side and p2336_wall_close_front34 at the damage. Read beside harness/design/reference/reality/car_dents/. Car lane.",
       "accept": [
