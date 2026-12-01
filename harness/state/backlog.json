@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:52.842Z",
+  "updated": "2026-12-01T20:15:53.070Z",
   "phases": [
     {
       "id": "P0",
@@ -21390,7 +21390,7 @@
     },
     {
       "id": "P2-498",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Reel preflight 2: relevance, sticker edges, text lint, safe area, sound, world edge, sameness",
       "desc": "Reel lane task (lane reel, .worktrees/reel). Replan RP-109. Replaces P2-176 (skipped 19 Nov). Pillar: 2 Filmi, never cheap. Audit section C remaining rows, R2, R15, R16, R18, R19, R21, R26. In reelcheck.mjs: relevance against the brief's allow list (every layer and shot tagged); sticker edges (light fringe or an outline on keyed pieces over 0.5 percent of edge pixels); text lint (one line, 42 characters, at most 3 text events, no text across a cut, no shadow, no rounded box, no typed-on reveal, a banned pattern list built from the owner's rejections such as 'Real Delhi. Rebuilt.', no size under the text_styles.json minimum); safe area from text_styles.json; sound (the placeholder bed fails; under 80 percent of cuts within 1 frame of a beat fails unless one take; no ambience layer fails; loudness more than 1 LU off -14 LUFS fails); world edge and emptiness from scout (a street-level shot with 0 movers fails); sameness from harness/reels/reels_log.json (same format as the last reel; before and after over 1 in 4; a third dark reel in a row; the same place in the last four place reels; a cover within perceptual hash distance 8 of one of the last 10 covers). The ledger file gets its schema here; its slate and cadence come with the ledger task.",
       "accept": [
