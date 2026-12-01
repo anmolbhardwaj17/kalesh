@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:20.138Z",
+  "updated": "2026-12-01T20:15:20.360Z",
   "phases": [
     {
       "id": "P0",
@@ -2569,7 +2569,7 @@
     },
     {
       "id": "P2-011",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Art cards: area kit textures, sign boards, vehicles, people and trees",
       "desc": "The art pass for the pilot (STYLE_BIBLE.md \"Known gaps\" 3, 4 and 5 and \"AI image prompts\"). Cards with final prompts, style anchors and technical tails, in batches Anmol can make in one sitting, the most useful first: (1) the AI texture cards that replace the procedural PNG layers slot for slot, per area kit; (2) hand-painted sign board textures, with invented names only; (3) vehicles for the slice: the auto, the scooter, a hatchback, a sedan, the patrol car, and a DTC style bus for traffic with an invented operator name; (4) people: the three leads with their fixed looks, and at least 12 crowd variants that cover the variety rule (age, gender, clothing, build, activity) with no group defined by one costume or job; (5) trees: the avenue and street trees named in the area sheets. Nothing waits for these cards: the game runs on the procedural kits and stand-ins. Pillar: filmi, never cheap (rich and warm, never a cheap copy).",
       "accept": [

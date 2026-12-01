@@ -1747,3 +1747,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-02 01:45 [P2-567] partial (legacy): Parked by the golden street finish freeze (RP-159, DEFERRED.md); legacy so it holds no golden work. Was: city_join_drive 2 of 44 drives not clean (a frame turn path cutting its own footpath corner; one drive stuck on pilot road); boot cost only measured under load. Forced past the lane limit: the follow-up P2-573 already carries these contacts (follow-up P2-573, lane map)
 - 2026-12-02 01:45 [P2-001] moved P2 -> P2X, priority 2
 - 2026-12-02 01:45 [P2-008] moved P2 -> P2X, priority 3
+- 2026-12-02 01:45 [P2-011] moved P2 -> P2X, priority 3
