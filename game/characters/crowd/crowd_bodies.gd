@@ -10,6 +10,7 @@
 extends Node3D
 
 const Looks := preload("res://characters/crowd/crowd_looks.gd")
+const Life := preload("res://ai/people_life.gd")
 const BootPreload := preload("res://core/boot_preload.gd")
 const SHADER := preload("res://characters/crowd/crowd_body.gdshader")
 const DATA := "res://data/people/bodies.json"
@@ -26,6 +27,8 @@ const SHADOW := [true, true, false]
 ## people_t wraps here so its float keeps sub-millisecond steps; every phase offset is moved with it.
 const WRAP_S := 2048.0
 const MAX_CLIPS := 48
+## The fade of a clip change when the caller gives none (s).
+const BLEND_S := 0.35
 
 ## Body id -> {id, sex, paint, stand_in, rest_height, clips: {clip id: {index, row, frames, len, kind, tags, ground,
 ## speed, seat}}, clip_ids: [id by index], material, levels: [{mm: MultiMesh, node, people: PackedInt32Array, to}]}.
@@ -38,10 +41,18 @@ var error := ""
 ## and the MakeHuman lineup set it before setup).
 var all_bodies := false
 var time := 0.0
+## (P2-730) clips_of leaves out clips of another library than Mixamo (owner 2026-11-29); the sheet plays by id.
+var mixamo_only := true
 
 var _look_img: Image
 var _look_tex: ImageTexture
 var _look_dirty := false
+## (P2-730) The head layer, gaze_tex of the shader: per person (yaw before, yaw to, the turn's start, its seconds).
+var _gaze_img: Image
+var _gaze_tex: ImageTexture
+var _gaze_dirty := false
+## Body id -> {clip id: true} for the clips of another library than Mixamo (bodies.json src).
+var _foreign := {}
 var _free: Array[int] = []
 # per person
 var _body: Array[String] = []
@@ -156,6 +167,9 @@ func setup_begin(max_people: int, bounds: AABB) -> bool:
 		return false
 	_look_img = Image.create(Looks.ROW_W, capacity, false, Image.FORMAT_RGBAF)
 	_look_tex = ImageTexture.create_from_image(_look_img)
+	_gaze_img = Image.create(capacity, 1, false, Image.FORMAT_RGBAF)
+	_gaze_tex = ImageTexture.create_from_image(_gaze_img)
+	_foreign = Life.foreign_clips(data)
 	_pending.clear()
 	for b: Dictionary in data.get("bodies", []):
 		if not all_bodies and not on_street(b):
@@ -220,6 +234,10 @@ func _add_body(built: Dictionary, bounds: AABB) -> void:
 	# P2-702: a MakeHuman body's poses are quaternions and translations (2 texels a bind)
 	mat.set_shader_parameter("bone_quat", 1.0 if int(built.get("bone_texels", 3)) == 2 else 0.0)
 	mat.set_shader_parameter("look_tex", _look_tex)
+	mat.set_shader_parameter("gaze_tex", _gaze_tex)
+	# (P2-730) the head turns above the neck: from about the neck's base to the chin, shares of the rest height
+	var rh := float(built.get("rest_height", 1.75))
+	mat.set_shader_parameter("head_band", Vector2(rh * 0.815, rh * 0.86))
 	mat.set_shader_parameter("paint_albedo", 1.0 if str(built.get("paint", "look")) == "albedo" else 0.0)
 	var tl: Dictionary = built.get("tailor", {})
 	if not tl.is_empty():
@@ -287,6 +305,8 @@ func clips_of(body: String, kind: String, tags: Array = []) -> Array[String]:
 		var k: Dictionary = clips[c]
 		if str(k.kind) != kind:
 			continue
+		if mixamo_only and (_foreign.get(body, {}) as Dictionary).has(c):
+			continue
 		if tags.is_empty():
 			out.append(c)
 			continue
@@ -308,6 +328,8 @@ func add(body: String, texels: PackedColorArray) -> int:
 	_level[id] = -1
 	_now[id] = Color(0, 0, 0, float(id))
 	_prev[id] = Color(0, 0, 0, -1000.0)
+	_gaze_img.set_pixel(id, 0, Color(0, 0, -1000.0, 0.3))
+	_gaze_dirty = true
 	for k in mini(texels.size(), Looks.ROW_W):
 		_look_img.set_pixel(k, id, texels[k])
 	_look_dirty = true
@@ -351,9 +373,10 @@ func basis_of(body: String, heading: float, height: float, build: float) -> Basi
 	return Basis(Vector3.UP, PI - heading).scaled_local(Vector3(s * build, s, s * build))
 
 
-## Plays `clip_id` at `rate` (1: the clip's own speed), fading from what played. `phase` (0..1) starts it there; NAN
-## keeps a random phase per person the first time and carries nothing over.
-func play(id: int, clip_id: String, rate := 1.0, phase := NAN) -> void:
+## Plays `clip_id` at `rate` (1: the clip's own speed), fading from what played over `blend` s (smoothstep, the curve
+## of rig/xfade_ease.tres; P2-730: the clip before's index carries a quarter of it in its fraction). `phase` (0..1)
+## starts it there; NAN keeps a random phase per person the first time and carries nothing over.
+func play(id: int, clip_id: String, rate := 1.0, phase := NAN, blend := BLEND_S) -> void:
 	var b: Dictionary = bodies[_body[id]]
 	var k: Dictionary = (b.clips as Dictionary).get(clip_id, {})
 	if k.is_empty():
@@ -364,7 +387,7 @@ func play(id: int, clip_id: String, rate := 1.0, phase := NAN) -> void:
 	var ph := fposmod(float(id) * 0.6180339, 1.0) if is_nan(phase) else phase
 	var now := Color(float(k.index), fposmod(ph - time * cps, 1.0), cps, float(id))
 	if not first:
-		_prev[id] = Color(_now[id].r, _now[id].g, _now[id].b, time)
+		_prev[id] = Color(floorf(_now[id].r + 0.001) + clampf(blend, 0.05, 3.9) * 0.25, _now[id].g, _now[id].b, time)
 	_now[id] = now
 	_write(id)
 
@@ -380,6 +403,22 @@ func set_rate(id: int, rate: float) -> void:
 	var ph := fposmod(c.g + time * c.b, 1.0)
 	_now[id] = Color(c.r, fposmod(ph - time * cps, 1.0), cps, c.a)
 	_write(id)
+
+
+## (P2-730) Turns the head of `id` from where it is to `yaw` (radians about its up, + to its left; 0 ahead) eased.
+func gaze(id: int, yaw: float, seconds: float) -> void:
+	if id < 0 or id >= capacity:
+		return
+	var now := head_yaw(id)
+	_gaze_img.set_pixel(id, 0, Color(now, yaw, time, maxf(seconds, 0.05)))
+	_gaze_dirty = true
+
+
+## The head's turn of `id` now (radians), as the shader draws it.
+func head_yaw(id: int) -> float:
+	var g := _gaze_img.get_pixel(id, 0)
+	var k := clampf((time - g.b) / maxf(g.a, 0.01), 0.0, 1.0)
+	return lerpf(g.r, g.g, k * k * (3.0 - 2.0 * k))
 
 
 func clip_of(id: int) -> String:
@@ -413,6 +452,9 @@ func flush_looks() -> void:
 	if _look_dirty:
 		_look_tex.update(_look_img)
 		_look_dirty = false
+	if _gaze_dirty:
+		_gaze_tex.update(_gaze_img)
+		_gaze_dirty = false
 
 
 func tick(dt: float, cam: Vector3, camera: Camera3D = null) -> void:
@@ -526,6 +568,9 @@ func _wrap() -> void:
 		_now[id] = Color(c.r, fposmod(c.g + WRAP_S * c.b, 1.0), c.b, c.a)
 		var p := _prev[id]
 		_prev[id] = Color(p.r, fposmod(p.g + WRAP_S * p.b, 1.0), p.b, p.a - WRAP_S if p.a > -999.0 else p.a)
+		var g := _gaze_img.get_pixel(id, 0)
+		_gaze_img.set_pixel(id, 0, Color(g.r, g.g, g.b - WRAP_S, g.a))
+		_gaze_dirty = true
 		_write(id)
 
 

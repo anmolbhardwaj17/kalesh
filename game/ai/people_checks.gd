@@ -74,7 +74,9 @@ static func info(pp: Node, list := false) -> Dictionary:
 			var at: Vector3 = p.pos
 			rows.append({"id": id, "kind": p.kind, "pose": p.pose, "clip": p.clip, "look": p.look, "key": p.key, "sex": p.sex, "age": p.age,
 				"pos": [snappedf(at.x, 0.01), snappedf(at.y, 0.01), snappedf(at.z, 0.01)], "height": snappedf(float(p.height), 0.01),
-				"where": str(pp.stands[int(p.stand)].def.id) if str(p.kind) == "stand" else str(pp.path_defs[int(p.home)].def.id)})
+				"where": str(pp.stands[int(p.stand)].def.id) if str(p.kind) == "stand" else str(pp.path_defs[int(p.home)].def.id),
+				"heading": snappedf(float(p.get("heading", 0.0)) if str(p.kind) == "stand" else float(pp.walk.w_head[int(p.walker)]), 0.001),
+				"headYaw": snappedf(float(p.get("gz", 0.0)), 0.001), "gazeAt": str(p.get("gk", ""))})
 		out["people"] = rows
 	return out
 
