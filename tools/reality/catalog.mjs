@@ -312,6 +312,19 @@ export function buildCatalog(root, { tiles = path.join(root, 'game', 'world', 't
     for (const b of JSON.parse(fs.readFileSync(bodiesFile, 'utf8')).bodies || []) {
       add({ id: `crowd_${b.id}`, name: `Crowd person: ${b.id}${b.standIn ? ' (stand-in mannequin)' : ''}`, kind: 'character', defs: [{ file: 'game/data/people/bodies.json', line: 1, symbol: `body "${b.id}"` }, { file: 'game/characters/crowd/crowd_bodies.gd', line: 1, symbol: 'CrowdBodies' }], usage: { count: null, areas: {}, tiles: 0, runtime: 'people zones (game/ai/people.gd), looks of game/data/people/looks.json' } });
     }
+    // P2-762: the crowd's hair (game/data/people/hair.json styles, looks.json hairColours past black and brown), kind
+    // crowd_hair, so a critic's hair rows record by style and by the colours that read on their own (grey, white, henna)
+    const hairFile = G('data/people/hair.json');
+    if (fs.existsSync(hairFile)) {
+      const runtime = 'worn by the MakeHuman crowd (crowd_hair.gdshader, crowd_looks.gd hair_style and hair_colour)';
+      for (const h of JSON.parse(fs.readFileSync(hairFile, 'utf8')).styles || []) {
+        add({ id: `hair_${h.id}`, name: `Crowd hair: ${h.what.split(' (')[0]} (${h.id})`, kind: 'crowd_hair', defs: [{ file: 'game/data/people/hair.json', line: 1, symbol: `style "${h.id}"` }, { file: 'game/characters/crowd/crowd_hair.gdshader', line: 1, symbol: 'CROWD_HAIR' }], usage: { count: null, areas: {}, tiles: 0, runtime } });
+      }
+      for (const c of JSON.parse(fs.readFileSync(G('data/people/looks.json'), 'utf8')).hairColours || []) {
+        if (['black', 'dark_brown', 'brown'].includes(c.id)) continue;
+        add({ id: `hair_colour_${c.id}`, name: `Crowd hair colour: ${c.id}`, kind: 'crowd_hair', defs: [{ file: 'game/data/people/looks.json', line: 1, symbol: `hairColours "${c.id}"` }], usage: { count: null, areas: {}, tiles: 0, runtime } });
+      }
+    }
     for (const a of ['pigeon', 'street_dog']) add({ id: `animal_${a}`, name: `Street animal: ${a.replace('_', ' ')} (stand-in)`, kind: 'character', defs: [{ file: 'game/ai/street_animals.gd', line: 1, symbol: `${a === 'pigeon' ? 'pigeon' : 'dog'}_mesh` }], usage: { count: null, areas: {}, tiles: 0, runtime: 'people zones (game/ai/street_animals.gd)' } });
   }
 

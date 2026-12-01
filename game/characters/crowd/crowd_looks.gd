@@ -258,6 +258,20 @@ static func hair_style(h: Dictionary, sex: String, age: String, r: float) -> int
 	return -1
 
 
+## (P2-762) Each style's finish for the hair shader (crowd_body.gdshaderinc hair_fx): hair.json `fx` [tip, end, from,
+## curl] by style index, zeros where a style has none; 16 rows.
+static func hair_fx(h: Dictionary) -> Array[Vector4]:
+	var out: Array[Vector4] = []
+	out.resize(16)
+	out.fill(Vector4.ZERO)
+	var styles: Array = h.get("styles", [])
+	for i in mini(styles.size(), 16):
+		var f: Array = (styles[i] as Dictionary).get("fx", [])
+		if f.size() == 4:
+			out[i] = Vector4(float(f[0]), float(f[1]), float(f[2]), float(f[3]))
+	return out
+
+
 ## (P2-706) The kid style of `sex` (hair.json `kid`), -1 when none. A kid row with `use` (round 2) is worn as that
 ## style's fit on the kid's own head: its index.
 static func kid_style(h: Dictionary, sex: String) -> int:

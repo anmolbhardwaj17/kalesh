@@ -224,6 +224,7 @@ func _add_body(built: Dictionary, bounds: AABB) -> void:
 					hair_mat.set_shader_parameter(u.name, v)
 			if ResourceLoader.exists(HAIR_TEX):
 				hair_mat.set_shader_parameter("hair_tex", load(HAIR_TEX))
+			hair_mat.set_shader_parameter("hair_fx", Looks.hair_fx(Looks.hair_data()))
 	var levels := []
 	for l in meshes.size():
 		var mm := MultiMesh.new()
