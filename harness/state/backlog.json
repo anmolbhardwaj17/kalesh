@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:57.813Z",
+  "updated": "2026-12-01T20:15:58.042Z",
   "phases": [
     {
       "id": "P0",
@@ -22269,7 +22269,7 @@
     },
     {
       "id": "P2-530",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Car lane: small car rig left over: row cost, full lock end stop, steering rack and tie rods",
       "desc": "P2-527 left over. Run platform_row_cost with hatch_mule and van_mule (ratio to the mule row). Add a steering end stop so the hatch's inner tyre clears the lower arm at full lock plus full bump (today 18 vertices, 18.3 mm deep). Steering rack and tie rods on every rig kind.",
       "accept": [
