@@ -1,5 +1,7 @@
 ## Offline build of the crowd bodies (P2-162), run by tools/characters/crowd_build.mjs (never by the game):
 ##   godot --headless --path game -s res://characters/tools/build_crowd.gd [-- <body id> ...]
+##   ... -s res://characters/tools/build_crowd.gd -- --list   (P2-735: one line `crowd_file {json}` per built file of
+##   rig/crowd: its body and every clip id it carries; crowd_build.mjs --clips checks them against bodies.json)
 ## Reads game/data/people/bodies.json and bakes every body (or the ids named) with characters/crowd/crowd_bake.gd into
 ## rig/crowd/<id>.res: a Resource whose metadata "crowd" holds {meshes, bones (Image), clips, binds, rest_height,
 ## lod_tris, lod_to, paint, sex, stand_in, source}. A new character model is a row of bodies.json and one run of this
@@ -20,6 +22,14 @@ func _process(_d: float) -> bool:
 	if _ran:
 		return false
 	_ran = true
+	if OS.get_cmdline_user_args().has("--list"):
+		var le := _list()
+		if le == "":
+			print("build_crowd: ok")
+		else:
+			printerr("build_crowd: ", le)
+		quit(0 if le == "" else 1)
+		return false
 	var err := _build()
 	if err != "":
 		printerr("build_crowd: ", err)
@@ -28,6 +38,27 @@ func _process(_d: float) -> bool:
 		print("build_crowd: ok")
 		quit(0)
 	return false
+
+
+## P2-735: every built file of the crowd folder with the clip ids it carries (a row file of the old format keeps its
+## clips; a MakeHuman row names its clip file, which carries them).
+func _list() -> String:
+	var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(DATA))
+	if not (data is Dictionary):
+		return "%s does not parse" % DATA
+	var out_dir := str(data.get("out", "res://characters/rig/crowd/"))
+	var files := Array(DirAccess.get_files_at(out_dir)).filter(func(f: String) -> bool: return f.ends_with(".res"))
+	files.sort()
+	for f: String in files:
+		var r := ResourceLoader.load(out_dir + f, "", ResourceLoader.CACHE_MODE_IGNORE)
+		if r == null:
+			return "%s does not load" % f
+		var m: Dictionary = r.get_meta("crowd_clips", r.get_meta("crowd", {}))
+		var clips: Array = (m.get("clips", {}) as Dictionary).keys()
+		clips.sort()
+		print("crowd_file ", JSON.stringify({"file": f, "id": str(m.get("id", "")), "body": str(m.get("body", m.get("id", ""))),
+			"clipsFile": str(m.get("clips_file", "")).get_file(), "clips": clips}))
+	return ""
 
 
 func _build() -> String:

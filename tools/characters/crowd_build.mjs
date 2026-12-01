@@ -3,6 +3,8 @@
 // the mesh at three detail levels and every clip as a texture of bone matrices.
 //   node tools/characters/crowd_build.mjs [<body id> ...]
 //   node tools/characters/crowd_build.mjs --sheet   (P2-702: harness/reports/characters/mh_bodyset.jpg from the crowd_bodyset shots)
+//   node tools/characters/crowd_build.mjs --clips   (P2-735: every clip id of every built file of rig/crowd with its source,
+//     the folder's size; fails on a clip that is not Mixamo's (owner 2026-11-29: one motion library) or a folder over 40 MB)
 // Runs game/characters/tools/build_crowd.gd headless (bake code: game/characters/crowd/crowd_bake.gd) and writes
 // game/characters/rig/crowd/<id>.res (committed). Prints one line per body and per clip: rows, length, the ground
 // height, a walk's own speed and slide, a sit's seat height. A new character model: add its row to bodies.json, run this.
@@ -66,6 +68,35 @@ export function crowdSize(dir) {
   const clips = files.filter((f) => f.endsWith('_clips.res'));
   return { files: files.length, clipFiles: clips.length, total: files.reduce((a, f) => a + size(f), 0), clips: clips.reduce((a, f) => a + size(f), 0) };
 }
+
+// P2-735: the clip table a row bakes (as build_crowd.gd): a `mixamo` row the shared clips whose src is mx: plus
+// `mhClips`, any other row the shared table; then the row's own `clips` over it. Clip id -> src.
+export function clipSources(data, row) {
+  const out = {};
+  const shared = data.clips || {};
+  for (const [id, c] of Object.entries(shared)) if (!row.mixamo || String(c.src).startsWith('mx:')) out[id] = String(c.src);
+  if (row.mixamo) for (const [id, c] of Object.entries(data.mhClips || {})) out[id] = String(c.src);
+  for (const [id, c] of Object.entries(row.clips || {})) out[id] = String(c.src);
+  return out;
+}
+
+// P2-735: the files of `build_crowd.gd --list` (file, id, body, clipsFile, clips) against bodies.json: per file that
+// carries clips, its row, each clip's src and the ones not from Mixamo (a src that is not mx:, or a clip the table no
+// longer has, which a stale build would carry).
+export function checkClipFiles(files, data) {
+  const rows = data.bodies || [];
+  const out = [];
+  for (const f of files) {
+    if (!f.clips || !f.clips.length) continue;
+    const row = rows.find((b) => b.id === f.id) || rows.find((b) => (b.body || b.id) === f.body);
+    const srcs = row ? clipSources(data, row) : {};
+    const src = Object.fromEntries(f.clips.map((c) => [c, srcs[c] || '?']));
+    out.push({ file: f.file, row: row ? row.id : null, clips: f.clips, src, foreign: f.clips.filter((c) => !String(srcs[c] || '').startsWith('mx:')) });
+  }
+  return out;
+}
+
+export const CROWD_BUDGET_BYTES = 40e6;
 
 function godotBin() {
   return spawnSync('node', ['harness/bin/godot.mjs', 'path'], { cwd: ROOT, encoding: 'utf8' }).stdout.trim();
@@ -144,7 +175,25 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   process.exit(0);
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url) && process.argv[2] === '--clips') {
+  const r = spawnSync(godotBin(), ['--headless', '--path', 'game', '-s', 'res://characters/tools/build_crowd.gd', '--quit-after', '20000', '--', '--list'],
+    { cwd: ROOT, encoding: 'utf8', timeout: 300000, maxBuffer: 64 * 1024 * 1024 });
+  const text = `${r.stdout}\n${r.stderr}`;
+  if (r.status !== 0 || !/build_crowd: ok/.test(text)) { console.log(`crowd_build --clips: failed (exit ${r.status})\n${text.slice(-2000)}`); process.exit(1); }
+  const files = text.split('\n').filter((l) => l.startsWith('crowd_file ')).map((l) => JSON.parse(l.slice(11)));
+  const data = JSON.parse(fs.readFileSync(path.join(ROOT, 'game/data/people/bodies.json'), 'utf8'));
+  const checked = checkClipFiles(files, data);
+  let bad = 0;
+  for (const c of checked) {
+    bad += c.foreign.length;
+    console.log(`${c.file} (${c.row}) ${c.clips.length} clips: ${c.clips.map((x) => `${x}=${c.src[x]}`).join(' ')}${c.foreign.length ? `  NOT MIXAMO: ${c.foreign.join(', ')}` : ''}`);
+  }
+  const sz = crowdSize(path.join(ROOT, 'game/characters/rig/crowd'));
+  console.log(`rig/crowd: ${sz.files} files, ${checked.length} carry clips, ${bad} clips not from Mixamo; size ${(sz.total / 1e6).toFixed(2)} MB (budget ${CROWD_BUDGET_BYTES / 1e6} MB)`);
+  process.exit(bad || sz.total > CROWD_BUDGET_BYTES ? 1 : 0);
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url) && !process.argv[2]?.startsWith('--')) {
   const ids = process.argv.slice(2);
   prepareSources(ids);
   const r = spawnSync(godotBin(), ['--headless', '--path', 'game', '-s', 'res://characters/tools/build_crowd.gd', '--quit-after', '200000', ...(ids.length ? ['--', ...ids] : [])],

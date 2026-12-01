@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { MH_REL, crowdSize, deliveryDir, mhImport, sourceFiles } from './crowd_build.mjs';
+import { MH_REL, checkClipFiles, clipSources, crowdSize, deliveryDir, mhImport, sourceFiles } from './crowd_build.mjs';
 
 describe('crowd_build MakeHuman sources', () => {
   it('retargets the <file>_rig skeleton through the MakeHuman bone map and keeps the A-pose', () => {
@@ -50,5 +50,41 @@ describe('crowd_build body set', () => {
     fs.writeFileSync(path.join(tmp, 'notes.txt'), 'x');
     expect(crowdSize(tmp)).toEqual({ files: 2, clipFiles: 1, total: 800, clips: 500 });
     fs.rmSync(tmp, { recursive: true, force: true });
+  });
+});
+
+// P2-735: Mixamo is the one motion library (owner 2026-11-29): no row of bodies.json bakes a clip of another library,
+// and the --clips check names a built clip that is not Mixamo's.
+describe('crowd_build Mixamo-only clips', () => {
+  const data = JSON.parse(fs.readFileSync(path.resolve(path.dirname(new URL(import.meta.url).pathname), '../../game/data/people/bodies.json'), 'utf8'));
+
+  it('every row of bodies.json bakes Mixamo clips only', () => {
+    for (const row of data.bodies) {
+      const src = clipSources(data, row);
+      const foreign = Object.entries(src).filter(([, s]) => !s.startsWith('mx:'));
+      expect(foreign, row.id).toEqual([]);
+      expect(Object.keys(src).length, row.id).toBeGreaterThan(10);
+    }
+    expect(clipSources(data, data.bodies.find((b) => b.id === 'mh_male')).jog).toBe('mx:jogging');
+  });
+
+  it('a mixamo row drops the shared clips of other libraries; a row\'s own clips go over the table', () => {
+    const d = { clips: { w: { src: 'loco:Walk' }, i: { src: 'mx:idle' } }, mhClips: { jog: { src: 'mx:jogging' } } };
+    expect(clipSources(d, { id: 'a' })).toEqual({ w: 'loco:Walk', i: 'mx:idle' });
+    expect(clipSources(d, { id: 'b', mixamo: true })).toEqual({ i: 'mx:idle', jog: 'mx:jogging' });
+    expect(clipSources(d, { id: 'c', mixamo: true, clips: { i: { src: 'cmu:idle' } } }).i).toBe('cmu:idle');
+  });
+
+  it('names a built clip that is not Mixamo\'s, a stale clip the table lost, and finds the row of a clip file', () => {
+    const d = { clips: { walk_b: { src: 'mx:walking' }, sit_b: { src: 'ual:Sit' } }, bodies: [{ id: 'man_a' }, { id: 'mh_x', mixamo: true }] };
+    const files = [
+      { file: 'man_a.res', id: 'man_a', body: 'man_a', clips: ['sit_b', 'walk_b'] },
+      { file: 'mh_x.res', id: 'mh_x', body: 'mh_x', clipsFile: 'mh_x_clips.res', clips: [] },
+      { file: 'mh_x_clips.res', id: '', body: 'mh_x', clips: ['walk_a', 'walk_b'] },
+    ];
+    const r = checkClipFiles(files, d);
+    expect(r.map((x) => x.file)).toEqual(['man_a.res', 'mh_x_clips.res']);
+    expect(r[0].foreign).toEqual(['sit_b']);
+    expect(r[1]).toMatchObject({ row: 'mh_x', foreign: ['walk_a'], src: { walk_a: '?', walk_b: 'mx:walking' } });
   });
 });

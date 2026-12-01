@@ -1,7 +1,7 @@
 // P2-731: the MakeHuman body's shoulders under the Mixamo clips (owner 2026-11-29: "mixamo seems best but shoulders
-// feel lowered"), the permanent test view. For stand, walk, idle, talk and wave: the owner's view first (the
-// motion_compare row and camera: UAL, Mixamo, CMU on mh_male, heading 150), then the Mixamo clip alone, front and side,
-// upper body close (about 2.2 m). All at phase 0 and the same sim time, so before and after shots match frame for
+// feel lowered"), the permanent test view. For stand, walk, idle, talk and wave: the owner's view first (the row and
+// camera of the retired motion_compare, heading 150: since P2-735 three Mixamo clips of the pose, the measured one in
+// the middle, as Mixamo is the one library), then the Mixamo clip alone, front and side, upper body close (about 2.2 m). All at phase 0 and the same sim time, so before and after shots match frame for
 // frame. Input only: the sheet and the camera are debug staging like crowd_lineup; nothing moves the player.
 // Shots mh_shoulders_<pose>_orig, _front, _side. Params: poses [names] (default all).
 const S = window.__sim;
@@ -10,11 +10,11 @@ const P = window.__scriptParams || {};
 const AT = [-150, 0, 60];
 const SP = 1.5;
 const POSES = {
-  stand: ['', 'idle_c', ''],
-  walk: ['walk_a', 'walk_b', 'cmu_walk'],
-  idle: ['ual_idle', 'idle_a', 'cmu_idle'],
-  talk: ['', 'talk_a', 'cmu_talk'],
-  wave: ['', 'wave', 'cmu_wave'],
+  stand: ['idle_d', 'idle_c', 'bored'],
+  walk: ['walk_c', 'walk_b', 'walk_d'],
+  idle: ['idle_b', 'idle_a', 'idle_e'],
+  talk: ['talk_b', 'talk_a', 'phone'],
+  wave: ['', 'wave', ''],
 };
 const HOLD = 0.5;
 await D.load('course');

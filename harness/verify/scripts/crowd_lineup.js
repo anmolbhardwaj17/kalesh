@@ -10,7 +10,7 @@
 // `node tools/characters/mh_intake.mjs --sheet` draws harness/reports/characters/mh_lineup.jpg from the shots.
 // P2-701 (plan P2-697 step 2): then each built crowd body of the MakeHuman rows (param crowd, default ['mh_male'];
 // rig/crowd/<id>.res, weight 0 so only the sheet shows it) stands in a row through people('sheet', {body}) on the
-// six poses walk (walk_a), jog, stand (idle_a), sit (sit_a, on a stool), squat and wave, held at one phase. Shots
+// six poses walk (walk_b), jog, stand (idle_a), sit (sit_a, on a stool), squat and wave, held at one phase. Shots
 // crowd_<body>_poses_front and _poses_side (the row), crowd_<body>_stand_front and _stand_side and crowd_<body>_walk_side
 // at 3 m. Checks per body: the walk's slide at the planted ball of the foot under 5 percent (the bake's measure), its
 // own speed printed, both soles within 2 cm of the ground in the stand, levels within 26,756 / 3,500 / 1,000 triangles.
@@ -88,8 +88,8 @@ if (crowdOnly) {
 if (!P.keep && !crowdOnly) await D.people('lineup', { clear: true });
 // P2-701: the built crowd bodies on the six poses. The sheet is made after the camera is set (the sim is held, so
 // the detail level is chosen as the sheet is made)
-// P2-702: a Mixamo-only row (every MakeHuman row but mh_male) has no walk_a (another library): its walk is walk_b
-const posesOf = (body) => [body === 'mh_male' ? 'walk_a' : 'walk_b', 'jog', 'idle_a', 'sit_a', 'squat', 'wave'];
+// P2-702, P2-735: every row plays Mixamo clips only (owner 2026-11-29): the walk is walk_b
+const posesOf = () => ['walk_b', 'jog', 'idle_a', 'sit_a', 'squat', 'wave'];
 const CAT = [AT[0], AT[1], AT[2] - 10];
 const CSP = 1.3;
 const phase = P.phase ?? 0.3;

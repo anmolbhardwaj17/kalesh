@@ -9,11 +9,13 @@ extends RefCounted
 const Bake := preload("res://characters/crowd/crowd_bake.gd")
 const Measure := preload("res://characters/crowd/crowd_measure.gd")
 const CrowdBodies := preload("res://characters/crowd/crowd_bodies.gd")
+const BuildCrowd := preload("res://characters/tools/build_crowd.gd")
 const MAP := "res://characters/rig/mh_bone_map.tres"
 const TABLE := "res://data/people/mh_bodies.json"
 const BUILT := "res://characters/rig/crowd/mh_male.res"
 const MANNEQUIN := "res://characters/rig/mannequin_m.scn"
-const POSES := ["walk_a", "jog", "idle_a", "sit_a", "squat", "wave"]
+## P2-735: Mixamo only (owner 2026-11-29): the walk is walk_b, the jog and squat Mixamo's (bodies.json mhClips).
+const POSES := ["walk_b", "jog", "idle_a", "sit_a", "squat", "wave"]
 ## Degrees a MakeHuman palm may lie off the mannequin's on the same clip and frame (the bodies' arms differ a little).
 const PALM_TOL_DEG := 35.0
 
@@ -77,9 +79,9 @@ func test_built_body_levels_walk_and_stand() -> void:
 	var clips: Dictionary = c.clips
 	for id: String in POSES:
 		t.ok(clips.has(id), "clip %s is built" % id)
-	var walk: Dictionary = clips.get("walk_a", {})
-	t.less(float(walk.get("slide", 1.0)), 0.05, "walk_a slides %.1f%% at the planted ball (under 5)" % (float(walk.get("slide", 1.0)) * 100.0))
-	t.ok(float(walk.get("speed", 0.0)) > 1.0, "walk_a has its own speed (%.2f m/s)" % float(walk.get("speed", 0.0)))
+	var walk: Dictionary = clips.get("walk_b", {})
+	t.less(float(walk.get("slide", 1.0)), 0.05, "walk_b slides %.1f%% at the planted ball (under 5)" % (float(walk.get("slide", 1.0)) * 100.0))
+	t.ok(float(walk.get("speed", 0.0)) > 1.0, "walk_b has its own speed (%.2f m/s)" % float(walk.get("speed", 0.0)))
 	var feet: Array = (clips.get("idle_a", {}) as Dictionary).get("feet", [])
 	t.ok(feet.size() == 2 and absf(float(feet[0])) <= 0.02 and absf(float(feet[1])) <= 0.02, "both soles within 2 cm of the ground in the stand (%s m)" % str(feet))
 	t.near(float(c.rest_height), 1.729, 0.01, "rest height is the manifest's 1.729 m")
@@ -91,9 +93,11 @@ func test_hands_lie_as_the_mannequins_in_the_six_poses() -> void:
 		t.ok(false, "rig/crowd/mh_male.res is built")
 		return
 	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/people/bodies.json"))
-	var table: Dictionary = (data.clips as Dictionary).duplicate()
+	# the table the build bakes for the row (a Mixamo row: build_crowd.gd mh_clips, keys capped by mhFps)
+	var table := {}
 	for b: Dictionary in data.bodies:
 		if str(b.id) == "mh_male":
+			table = BuildCrowd.mh_clips(data, b) if bool(b.get("mixamo", false)) else (data.clips as Dictionary).duplicate()
 			table.merge(b.get("clips", {}), true)
 	var want := {}
 	for id: String in POSES:
