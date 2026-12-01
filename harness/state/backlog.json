@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:30.599Z",
+  "updated": "2026-12-01T20:15:30.827Z",
   "phases": [
     {
       "id": "P0",
@@ -6778,7 +6778,7 @@
     },
     {
       "id": "P2-096",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Vehicles follow-up: traffic spacing, wear, LODs, buses and trucks, parked models",
       "desc": "From the P2-054 check (partial, about 7.0, clearly better than main). Traffic agents overlap each other at play distance (a Baleno through an auto and a bike in Chandni Chowk): add spacing and avoidance across modes. Cars are showroom clean: light dust, dents and grime in the atlases. LOD2 and far proxies have holes and dark faces past 60 m. Compress the atlases after boot. Buses (DTC), trucks and loaders are still procedural boxes: models or a better procedural set. Wire VehicleSet.parked into the plot parking from P2-038. Paint out the Baleno grille logo and the auto plate text.",
       "accept": [
