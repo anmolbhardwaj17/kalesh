@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:16:11.056Z",
+  "updated": "2026-12-01T20:16:11.288Z",
   "phases": [
     {
       "id": "P0",
@@ -27299,7 +27299,7 @@
     },
     {
       "id": "P2-713",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Western everyday wear, set 2: tops, crop tops, dresses, skirts and mini skirts",
       "desc": "Plan P2-697 step 14 of 25 (decisions.md 2026-11-28 'Crowd and leads on the owner's MakeHuman bodies'). Owner 2026-11-28: Delhi people wear crop tops, t-shirts, mini skirts and dresses too, depending on the area. From the packs: shirts01 toigo_camisole_top and toigo_keyhole_tank_top, shirts02 punkduck_lace_up_blouse and punkduck_off-shoulder_long-sleeve_top, shirts03 punkduck_high_neck_crop_top, punkduck_sleeveless_crop_top and elvs_ruffle_sleeve_peasant_blouse_1; skirts01 frankyaye_mini_skirt_01, toigo_tiered_mini_skirt and toigo_tiered_skirt, skirts02 punkduck_jeans_skirt and elvs_gored_midi_skirt; pants02 punkduck_female_tight_jeans, pants03 punkduck_female_short_jeans; shoes02 dressupdoc_balletflat1 and elvs_flatshoe_plain1. Two dresses made with the step 13 authoring path (a midi day dress and a shirt dress). Fitted to the adult female rows and teen_girl; kid_girl gets a kid frock and leggings. Weights on in looks.json v2, more in the CP, Hauz Khas, college and Gurugram classes. No logos. Street check: golden_pd01_people day in the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km). Pillar: The city opens up.",
       "accept": [
