@@ -64,7 +64,7 @@ How a new asset is checked: its class row above for triangles and texel density,
 
 - No SSR, no SDFGI, no volumetric fog, no PCSS (measured too costly in P0; the lean path stays).
 - No hand modelling of ordinary buildings: kits, data and shaders first. Hand work only at hero places and mission spaces.
-- No photoreal textures: detail comes in the stylised B palette and finish.
+- No photoreal textures: detail comes in the stylised B palette and finish. Palette-matched scanned surfaces and normal maps are allowed (owner 2026-12-02: "normal maps and palette-matched scanned surfaces are allowed; the switch can be turned on where they help; the style stays stylised B"): a scan is graded to the palette before use, and the `--surfaces=sets` switch is turned on per surface where the old beside new frame shows it helps (on by default only by a task's decision, with that frame shown).
 - No look gain that breaks the M2 budgets. Not done means not done.
 
 ## The look critic (recurring)
