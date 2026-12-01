@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T11:13:40.802Z",
+  "updated": "2026-12-01T11:13:44.984Z",
   "phases": [
     {
       "id": "P0",
@@ -27029,7 +27029,9 @@
         "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
         "The board views of the task pass the target frame comparison against the approved reference (lookproof --set P2-706, then --compare P2-706; the sheets are read)",
         "Random walk shots of the changed zone pass the scripted checks (support, scale, flat colour, shimmer, clones)",
-        "The skin critic rescore of P2-704 (reality.mjs critic on crowd_man_a and crowd_woman_a, by the verifier) reaches 7.0 or more with no line under 6 now that faces have eyes and hair (round 2 was 6.81: shape 6.5 bald and eyeless, detail 6.5, light 6)"
+        "The skin critic rescore of P2-704 (reality.mjs critic on crowd_man_a and crowd_woman_a, by the verifier) reaches 7.0 or more with no line under 6 now that faces have eyes and hair (round 2 was 6.81: shape 6.5 bald and eyeless, detail 6.5, light 6)",
+        "skin_cost judged once in a quiet window (load 6 or under), 0.05 ms or less (P2-738 had no judged run on its snapshot)",
+        "Skin per-sex gain (looks.json skinSexGain m 1.2, f 0.86, fitted on one idle pose) checked on street poses: faces near their swatch, no tone drift"
       ],
       "deps": [
         "P2-705"
