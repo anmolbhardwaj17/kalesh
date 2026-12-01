@@ -1,6 +1,6 @@
 {
   "_doc": "Crowd looks (P2-162; game/characters/crowd/crowd_looks.gd reads this, crowd_body.gdshader paints it). Present-day Delhi everyday dress on the stand-in mannequins (decisions.md 2026-11-20): shirts and trousers, T-shirts and jeans, kurtas, kurtis with leggings, kurta sets with a dupatta. Respect rule: every look is drawn with the same care, nobody is a costume or a type; no dress here marks a faith or a community. A look is a recipe: each person draws one value from every list, so one look gives many people. Fields: sex (m, f: which bodies wear it), weight (share among the looks its spot allows), ages (adult, young, elder: elder draws grey hair and the slower walks), tags (roles a spot may ask for: shopper, office, porter, driver, vendor, guard, tourist, student), top and top2 (cloth colours; top2 is the pattern's second colour), pattern (0 plain, 1 fine stripes, 2 checks, 3 small print), collar (0 none, 1 a shirt's placket and collar, 2 a round neck that shows the throat), sleeve (where the sleeve ends along the arm, 0 shoulder to 1 wrist), hem (m in the rest pose: 1.0 tucked at the waist, 0.93 a shirt worn out, 0.75 a kurti, 0.6 a long kurta), bottom, denim (1: worn denim on the bottom), shoes, footwear (0 shoes, 1 sandals), scarf (0 none, 1 a checked gamchha on the left shoulder, 2 a dupatta over both shoulders, 3 a stole round the neck), scarfCol and accent, hairLong (m in the rest pose where long hair ends down the back, 0 short), hairDo (P2-650: how long hair is worn, 0 loose, 1 a bun at the nape, 2 a braid down the back), legs (P2-650: the bottom's cut, 0 fitted leggings, 1 straight trousers or jeans, 2 a loose salwar or pyjama gathered at the ankle), face (0 clean, 1 a moustache, 2 a short beard), height (m, the range a person is scaled to) and build (the width range, 1 the model's own). Skin tones are the palette's five (STYLE_BIBLE.md); cloth colours stay near the cloth palette, washed and sun faded rather than new. Owner models (bodies.json paint albedo) wear their own texture and take only height and build from a look.",
-  "version": 1,
+  "version": 2,
   "skinTones": ["#90726e","#7e6662","#6e554f","#583a31","#4e3732","#463a38","#44302a","#392922"],
   "_skinTones": "P2-704: the tone dial's ramp, 0 light to 1 deep, eight measured Delhi tones (harness/design/reference/skin/tones.json) as albedo (sRGB), calibrated by hue and luma so the mean of the male and female day cheeks matches its photo swatch (skin_tones scenario, round 2). A person's tone is drawn evenly over the dial; it never follows a role, a look or a class (respect rule). skinLayers: the ranges of tan and blush drawn per person (age comes from the body).",
   "skinLayers": {"tan": [0.0, 0.7], "blush": [0.15, 0.6]},
@@ -59,6 +59,761 @@
         1.57
       ],
       "eye": 1.685
+    }
+  },
+  "_v2": "P2-708 (plan P2-697 step 9): version 2, who wears what (game/characters/crowd/crowd_looks_v2.gd). One draw per person picks, by area class, hour and season: sex and age band (areas.<class>.<season>.<hour>.who), the outfit family (families, by its real share in the cell), the dressed body row (ageBands bodies inside the family's wardrobe.json outfits: row mh_<body>_<outfit>), then the family's look (looks below) gives the colours, and the v1 dials give skin tone, eye colour, hair style and colour (hairAge of the band). Head coverings, over layers, accessories and beards are drawn by their share when built. An item not built yet has weight 0 and pending <task id>: its share is real and stays in the table, so the wardrobe task that builds it only turns its weight on (families: 1). A band is drawn only when its built families cover minCover of its real share (else the street would dress elder women of the old city in tees: they come with P2-715 and P2-716); the share of a band not drawn is dropped, not given to another band. Kids are drawn only with an adult (draw group). Respect rule (GAME.md, decisions.md 2026-11-28): no family, tone, eye, hair, head covering, over layer or accessory is filtered by a role tag, a hostile kind or a faith label; a uniform comes from a job (uniforms, P2-718) and is never in the open draw. Only the old city (PD-01, PD-02) has tables, summer only; the other area classes, monsoon and winter are parked (DEFERRED.md 'Golden street finish freeze'). Shares are estimates from dated street photos of the walled city (harness/design/reference), to be refined by the look judge.",
+  "minCover": 0.15,
+  "hours": {
+    "morning": [
+      5,
+      11
+    ],
+    "afternoon": [
+      11,
+      17
+    ],
+    "evening": [
+      17,
+      21
+    ],
+    "night": [
+      21,
+      5
+    ]
+  },
+  "seasons": {
+    "summer": {
+      "months": [
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "monsoon": {
+      "months": [
+        7,
+        8,
+        9
+      ],
+      "parked": "DEFERRED.md Golden street finish freeze",
+      "as": "summer"
+    },
+    "winter": {
+      "months": [
+        10,
+        11,
+        12,
+        1,
+        2
+      ],
+      "parked": "DEFERRED.md Golden street finish freeze",
+      "as": "summer"
+    }
+  },
+  "ageBands": {
+    "kid": {
+      "hairAge": "young",
+      "withAdult": true,
+      "height": {
+        "m": [
+          1.1,
+          1.4
+        ],
+        "f": [
+          1.1,
+          1.38
+        ]
+      },
+      "bodies": {
+        "m": {
+          "kid_boy": 1
+        },
+        "f": {
+          "kid_girl": 1
+        }
+      }
+    },
+    "teen": {
+      "hairAge": "young",
+      "height": {
+        "m": [
+          1.55,
+          1.74
+        ],
+        "f": [
+          1.5,
+          1.64
+        ]
+      },
+      "bodies": {
+        "m": {
+          "teen_boy": 1
+        },
+        "f": {
+          "teen_girl": 1
+        }
+      }
+    },
+    "adult": {
+      "hairAge": "adult",
+      "bodies": {
+        "m": {
+          "male": 4,
+          "male_thin": 2,
+          "male_heavy": 1
+        },
+        "f": {
+          "female": 4,
+          "female_thin": 1,
+          "female_heavy": 1
+        }
+      }
+    },
+    "middle": {
+      "hairAge": "adult",
+      "bodies": {
+        "m": {
+          "male_middle": 3,
+          "male_heavy": 2
+        },
+        "f": {
+          "female_middle": 3,
+          "female_heavy": 2
+        }
+      }
+    },
+    "elder": {
+      "hairAge": "elder",
+      "bodies": {
+        "m": {
+          "male_old": 3,
+          "mix_old_thin_m": 1
+        },
+        "f": {
+          "female_old": 1
+        }
+      }
+    }
+  },
+  "areaClasses": {
+    "old_city": {
+      "name": "old city bazaar",
+      "live": false,
+      "_live": "P2-708 (orchestrator): v2 stays off the street until P2-709 or the first Indian wear task flips this; until then the street draws by v1 exactly as before",
+      "zones": [
+        "pd01",
+        "pd02"
+      ],
+      "_zones": "zones.json keys: PD-01 and PD-02"
+    },
+    "cp": {
+      "name": "Connaught Place",
+      "zones": [],
+      "parked": "DEFERRED.md Golden street finish freeze"
+    },
+    "campus": {
+      "name": "Hauz Khas village and the colleges",
+      "zones": [],
+      "parked": "DEFERRED.md Golden street finish freeze"
+    },
+    "offices": {
+      "name": "Gurugram offices",
+      "zones": [],
+      "parked": "DEFERRED.md Golden street finish freeze"
+    },
+    "station": {
+      "name": "railway station",
+      "zones": [],
+      "parked": "DEFERRED.md Golden street finish freeze"
+    },
+    "colony": {
+      "name": "residential colony",
+      "zones": [],
+      "parked": "DEFERRED.md Golden street finish freeze"
+    }
+  },
+  "families": [
+    {
+      "id": "shirt_trousers",
+      "sex": "m",
+      "look": "shirt_out",
+      "outfits": [
+        "o3m"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "shirt_office",
+      "sex": "m",
+      "look": "shirt_office",
+      "outfits": [
+        "o4m"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "tee_jeans",
+      "sex": "m",
+      "look": "tee_jeans",
+      "outfits": [
+        "o2m"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "polo_trousers",
+      "sex": "m",
+      "look": "polo_trousers",
+      "outfits": [
+        "o5m"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "tee_shorts",
+      "sex": "m",
+      "look": "tee_shorts",
+      "outfits": [
+        "o6m",
+        "o7m"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "tee_trousers",
+      "sex": "m",
+      "look": "tee_trousers_m",
+      "outfits": [
+        "o1m"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "top_jeans",
+      "sex": "f",
+      "look": "top_jeans",
+      "outfits": [
+        "o2f"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "tee_trousers_f",
+      "sex": "f",
+      "look": "tee_trousers_f",
+      "outfits": [
+        "o1f"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "tee_trackpants",
+      "sex": "m",
+      "look": "tee_jeans",
+      "weight": 0,
+      "pending": "P2-713"
+    },
+    {
+      "id": "kurta_pyjama",
+      "sex": "m",
+      "look": "kurta",
+      "weight": 0,
+      "pending": "P2-714"
+    },
+    {
+      "id": "pathani_suit",
+      "sex": "m",
+      "look": "kurta",
+      "weight": 0,
+      "pending": "P2-714"
+    },
+    {
+      "id": "dhoti_kurta",
+      "sex": "m",
+      "look": "kurta",
+      "weight": 0,
+      "pending": "P2-714"
+    },
+    {
+      "id": "lungi_vest",
+      "sex": "m",
+      "look": "kurta",
+      "weight": 0,
+      "pending": "P2-714"
+    },
+    {
+      "id": "salwar_kameez",
+      "sex": "f",
+      "look": "kurta_set",
+      "weight": 0,
+      "pending": "P2-715"
+    },
+    {
+      "id": "kurti_leggings",
+      "sex": "f",
+      "look": "kurti_leggings",
+      "weight": 0,
+      "pending": "P2-715"
+    },
+    {
+      "id": "kurti_jeans",
+      "sex": "f",
+      "look": "kurti_leggings",
+      "weight": 0,
+      "pending": "P2-715"
+    },
+    {
+      "id": "sari",
+      "sex": "f",
+      "look": "kurta_set",
+      "weight": 0,
+      "pending": "P2-716"
+    },
+    {
+      "id": "frock",
+      "sex": "f",
+      "look": "top_jeans",
+      "weight": 0,
+      "pending": "P2-713"
+    },
+    {
+      "id": "skirt_top",
+      "sex": "f",
+      "look": "top_jeans",
+      "weight": 0,
+      "pending": "P2-713"
+    },
+    {
+      "id": "dress",
+      "sex": "f",
+      "look": "top_jeans",
+      "weight": 0,
+      "pending": "P2-713"
+    },
+    {
+      "id": "crop_top_jeans",
+      "sex": "f",
+      "look": "top_jeans",
+      "weight": 0,
+      "pending": "P2-713"
+    },
+    {
+      "id": "shirt_trousers_f",
+      "sex": "f",
+      "look": "shirt_trousers_f",
+      "weight": 0,
+      "pending": "P2-713"
+    }
+  ],
+  "uniforms": [
+    {
+      "id": "uniform_police",
+      "job": "police",
+      "look": "guard",
+      "weight": 0,
+      "pending": "P2-718",
+      "_note": "the invented Delhi-like force's uniform (respect rule), worn by the cop job's own spawn"
+    },
+    {
+      "id": "uniform_guard",
+      "job": "guard",
+      "look": "guard",
+      "weight": 0,
+      "pending": "P2-718"
+    },
+    {
+      "id": "uniform_auto",
+      "job": "driver",
+      "look": "auto_driver",
+      "weight": 0,
+      "pending": "P2-718",
+      "_note": "the auto driver's grey uniform; v1 drew it for the driver tag, v2 waits for P2-718"
+    },
+    {
+      "id": "uniform_school",
+      "job": "school",
+      "look": "shirt_out",
+      "weight": 0,
+      "pending": "P2-718"
+    }
+  ],
+  "head": [
+    {
+      "id": "turban",
+      "sex": "m",
+      "weight": 0,
+      "pending": "P2-719"
+    },
+    {
+      "id": "cap_round",
+      "sex": "m",
+      "weight": 0,
+      "pending": "P2-719"
+    },
+    {
+      "id": "cap_baseball",
+      "sex": "m",
+      "weight": 0,
+      "pending": "P2-719"
+    },
+    {
+      "id": "gamchha_head",
+      "sex": "m",
+      "weight": 0,
+      "pending": "P2-714"
+    },
+    {
+      "id": "dupatta_head",
+      "sex": "f",
+      "with": [
+        "salwar_kameez",
+        "kurti_leggings",
+        "kurti_jeans"
+      ],
+      "weight": 0,
+      "pending": "P2-715"
+    },
+    {
+      "id": "pallu_head",
+      "sex": "f",
+      "with": [
+        "sari"
+      ],
+      "weight": 0,
+      "pending": "P2-716"
+    },
+    {
+      "id": "head_scarf",
+      "sex": "f",
+      "weight": 0,
+      "pending": "P2-719"
+    }
+  ],
+  "over": [
+    {
+      "id": "dupatta",
+      "sex": "f",
+      "with": [
+        "salwar_kameez",
+        "kurti_leggings",
+        "kurti_jeans"
+      ],
+      "weight": 0,
+      "pending": "P2-715"
+    },
+    {
+      "id": "gamchha_shoulder",
+      "sex": "m",
+      "weight": 0,
+      "pending": "P2-714"
+    },
+    {
+      "id": "abaya",
+      "sex": "f",
+      "weight": 0,
+      "pending": "P2-719"
+    },
+    {
+      "id": "shawl",
+      "sex": "f",
+      "seasons": [
+        "winter"
+      ],
+      "weight": 0,
+      "pending": "P2-717"
+    },
+    {
+      "id": "sweater",
+      "seasons": [
+        "winter"
+      ],
+      "weight": 0,
+      "pending": "P2-717"
+    },
+    {
+      "id": "jacket",
+      "seasons": [
+        "winter"
+      ],
+      "weight": 0,
+      "pending": "P2-717"
+    }
+  ],
+  "accessories": [
+    {
+      "id": "glasses",
+      "share": {
+        "kid": 0.03,
+        "teen": 0.08,
+        "adult": 0.12,
+        "middle": 0.3,
+        "elder": 0.5
+      },
+      "weight": 0,
+      "pending": "P2-719"
+    },
+    {
+      "id": "sunglasses",
+      "hours": [
+        "morning",
+        "afternoon"
+      ],
+      "share": {
+        "teen": 0.05,
+        "adult": 0.06,
+        "middle": 0.04
+      },
+      "weight": 0,
+      "pending": "P2-719"
+    },
+    {
+      "id": "phone_hand",
+      "share": {
+        "teen": 0.25,
+        "adult": 0.2,
+        "middle": 0.12,
+        "elder": 0.04
+      },
+      "weight": 0,
+      "pending": "P2-720"
+    },
+    {
+      "id": "bag_shoulder",
+      "sex": "f",
+      "share": {
+        "teen": 0.3,
+        "adult": 0.4,
+        "middle": 0.35,
+        "elder": 0.2
+      },
+      "weight": 0,
+      "pending": "P2-720"
+    },
+    {
+      "id": "carry_bag",
+      "share": {
+        "adult": 0.15,
+        "middle": 0.2,
+        "elder": 0.15
+      },
+      "weight": 0,
+      "pending": "P2-720"
+    },
+    {
+      "id": "watch",
+      "share": {
+        "adult": 0.3,
+        "middle": 0.35,
+        "elder": 0.25
+      },
+      "weight": 0,
+      "pending": "P2-720"
+    }
+  ],
+  "beards": {
+    "_note": "plan step 13; beards and moustaches on the MakeHuman crowd are parked (DEFERRED.md 'Golden street finish freeze'); the mannequins keep the look's painted face",
+    "weight": 0,
+    "pending": "P2-712",
+    "share": {
+      "teen": {
+        "clean": 0.85,
+        "moustache": 0.1,
+        "short": 0.05
+      },
+      "adult": {
+        "clean": 0.35,
+        "moustache": 0.3,
+        "short": 0.25,
+        "full": 0.1
+      },
+      "middle": {
+        "clean": 0.3,
+        "moustache": 0.4,
+        "short": 0.18,
+        "full": 0.12
+      },
+      "elder": {
+        "clean": 0.25,
+        "moustache": 0.35,
+        "short": 0.2,
+        "full": 0.2
+      }
+    }
+  },
+  "areas": {
+    "old_city": {
+      "summer": {
+        "_shares": "who: shares of sex/band in the crowd of the hour (sum 1). families: real shares by sex/band (built and pending alike). head and over: the share of people of that sex wearing each item. hourMul: a family's share times this at that hour.",
+        "who": {
+          "morning": {
+            "m/kid": 0.03,
+            "m/teen": 0.06,
+            "m/adult": 0.38,
+            "m/middle": 0.17,
+            "m/elder": 0.08,
+            "f/kid": 0.02,
+            "f/teen": 0.04,
+            "f/adult": 0.12,
+            "f/middle": 0.07,
+            "f/elder": 0.03
+          },
+          "afternoon": {
+            "m/kid": 0.03,
+            "m/teen": 0.07,
+            "m/adult": 0.34,
+            "m/middle": 0.15,
+            "m/elder": 0.06,
+            "f/kid": 0.03,
+            "f/teen": 0.05,
+            "f/adult": 0.15,
+            "f/middle": 0.09,
+            "f/elder": 0.03
+          },
+          "evening": {
+            "m/kid": 0.03,
+            "m/teen": 0.07,
+            "m/adult": 0.33,
+            "m/middle": 0.15,
+            "m/elder": 0.06,
+            "f/kid": 0.03,
+            "f/teen": 0.05,
+            "f/adult": 0.16,
+            "f/middle": 0.09,
+            "f/elder": 0.03
+          },
+          "night": {
+            "m/kid": 0,
+            "m/teen": 0.05,
+            "m/adult": 0.5,
+            "m/middle": 0.2,
+            "m/elder": 0.07,
+            "f/kid": 0,
+            "f/teen": 0.02,
+            "f/adult": 0.1,
+            "f/middle": 0.05,
+            "f/elder": 0.01
+          }
+        },
+        "families": {
+          "m/kid": {
+            "tee_shorts": 50,
+            "tee_trousers": 20,
+            "tee_trackpants": 15,
+            "kurta_pyjama": 15
+          },
+          "m/teen": {
+            "tee_jeans": 40,
+            "tee_shorts": 12,
+            "tee_trousers": 10,
+            "tee_trackpants": 18,
+            "kurta_pyjama": 10
+          },
+          "m/adult": {
+            "shirt_trousers": 34,
+            "shirt_office": 5,
+            "tee_jeans": 16,
+            "polo_trousers": 8,
+            "tee_trousers": 6,
+            "tee_shorts": 2,
+            "kurta_pyjama": 16,
+            "pathani_suit": 5,
+            "tee_trackpants": 6,
+            "lungi_vest": 2
+          },
+          "m/middle": {
+            "shirt_trousers": 42,
+            "shirt_office": 4,
+            "polo_trousers": 10,
+            "tee_trousers": 6,
+            "kurta_pyjama": 26,
+            "pathani_suit": 6,
+            "lungi_vest": 3,
+            "tee_trackpants": 3
+          },
+          "m/elder": {
+            "shirt_trousers": 38,
+            "tee_trousers": 3,
+            "kurta_pyjama": 42,
+            "dhoti_kurta": 8,
+            "pathani_suit": 6,
+            "lungi_vest": 3
+          },
+          "f/kid": {
+            "tee_trousers_f": 25,
+            "frock": 30,
+            "salwar_kameez": 25,
+            "skirt_top": 20
+          },
+          "f/teen": {
+            "top_jeans": 22,
+            "tee_trousers_f": 8,
+            "kurti_leggings": 22,
+            "salwar_kameez": 25,
+            "kurti_jeans": 8,
+            "skirt_top": 5,
+            "dress": 5,
+            "crop_top_jeans": 5
+          },
+          "f/adult": {
+            "top_jeans": 12,
+            "tee_trousers_f": 4,
+            "salwar_kameez": 38,
+            "kurti_leggings": 16,
+            "kurti_jeans": 8,
+            "sari": 14,
+            "dress": 3,
+            "crop_top_jeans": 2,
+            "shirt_trousers_f": 3
+          },
+          "f/middle": {
+            "tee_trousers_f": 2,
+            "salwar_kameez": 48,
+            "sari": 28,
+            "kurti_leggings": 14
+          },
+          "f/elder": {
+            "tee_trousers_f": 1,
+            "salwar_kameez": 44,
+            "sari": 50
+          }
+        },
+        "hourMul": {
+          "morning": {
+            "shirt_office": 1.4,
+            "tee_trackpants": 1.6
+          },
+          "evening": {
+            "shirt_office": 1.3
+          },
+          "night": {
+            "shirt_office": 0.3,
+            "tee_shorts": 1.3
+          }
+        },
+        "head": {
+          "m": {
+            "turban": 0.04,
+            "cap_round": 0.1,
+            "cap_baseball": 0.05,
+            "gamchha_head": 0.02
+          },
+          "f": {
+            "dupatta_head": 0.3,
+            "pallu_head": 0.6,
+            "head_scarf": 0.08
+          }
+        },
+        "over": {
+          "m": {
+            "gamchha_shoulder": 0.06
+          },
+          "f": {
+            "dupatta": 0.85,
+            "abaya": 0.1
+          }
+        }
+      }
     }
   },
   "looks": [
@@ -873,6 +1628,8 @@
       ]
     },
     {"id":"polo_trousers","sex":"m","weight":0,"ages":["young","adult","elder"],"tags":["shopper","vendor","office","driver"],"top":["#2c3550","#e8e6e0","#6e2f36","#3d5a4a","#8a8f96","#7fa3c4","#262629","#b99a4e","#9a6040"],"top2":["#e8e4da","#2c3550"],"pattern":[0,0,0,1],"collar":1,"sleeve":[0.3,0.36],"hem":[0.84,0.88],"bottom":["#8a7c62","#6b6a4e","#55524c","#2a2a2c","#2c3140","#a89a7a"],"shoes":["#4a3328","#2a2726","#5a4030"],"footwear":[1],"face":[0,1,1,2],"height":[1.62,1.8],"build":[0.94,1.1],"legs":1,"_note":"P2-707: the polo and trousers family (wardrobe.json o5m): weight 0, worn only by its dressed rows until the looks rules (P2-708)"},
-    {"id":"tee_shorts","sex":"m","weight":0,"ages":["young","adult"],"tags":["shopper","student","tourist"],"top":["#3a6068","#a35052","#dedad0","#c4a652","#48685a","#262629","#5c84a4","#9a6040","#7d3a36","#8a8f96"],"top2":["#e8e4da","#2a2a2e"],"pattern":[0,0,1,3],"collar":2,"sleeve":[0.3,0.36],"hem":[0.85,0.9],"bottom":["#4d6790","#8a7c62","#55524c","#5d6248","#2a2a2c"],"shoes":["#2a2a2c","#3a4a6a","#7a2f2a","#c9c9c9"],"footwear":[1],"face":[0,0,2],"height":[1.55,1.8],"build":[0.9,1.04],"legs":1,"_note":"P2-707: the tee and shorts family (wardrobe.json o6m, o7m): weight 0, worn only by its dressed rows until the looks rules (P2-708)"}
+    {"id":"tee_shorts","sex":"m","weight":0,"ages":["young","adult"],"tags":["shopper","student","tourist"],"top":["#3a6068","#a35052","#dedad0","#c4a652","#48685a","#262629","#5c84a4","#9a6040","#7d3a36","#8a8f96"],"top2":["#e8e4da","#2a2a2e"],"pattern":[0,0,1,3],"collar":2,"sleeve":[0.3,0.36],"hem":[0.85,0.9],"bottom":["#4d6790","#8a7c62","#55524c","#5d6248","#2a2a2c"],"shoes":["#2a2a2c","#3a4a6a","#7a2f2a","#c9c9c9"],"footwear":[1],"face":[0,0,2],"height":[1.55,1.8],"build":[0.9,1.04],"legs":1,"_note":"P2-707: the tee and shorts family (wardrobe.json o6m, o7m): weight 0, worn only by its dressed rows until the looks rules (P2-708)"},
+    {"id":"tee_trousers_m","sex":"m","weight":0,"ages":["young","adult","elder"],"top":["#3a6068","#dedad0","#7d3a36","#48685a","#8a8f96","#262629","#b99a4e","#5c84a4","#9a6040"],"top2":["#e8e4da"],"pattern":[0],"collar":2,"sleeve":[0.3,0.36],"hem":[0.85,0.9],"bottom":["#3b3a3c","#55524c","#4a4338","#2c3140","#6b6a5e"],"shoes":["#2a2a2c","#4a3328","#c9c9c9"],"footwear":[0,1],"face":[0,1,1,2],"height":[1.6,1.8],"build":[0.94,1.12],"legs":1,"_note":"P2-708: the o1m outfit (wardrobe.json: the pack tee and trousers) as the tee and trousers family of looks v2; weight 0 in the v1 draw"},
+    {"id":"tee_trousers_f","sex":"f","weight":0,"ages":["young","adult"],"top":["#c88a96","#dedad0","#5c84a4","#a35052","#48685c","#c4a652","#7c5a88","#e6d9de","#3e567a"],"top2":["#e8e4da"],"pattern":[0],"collar":2,"sleeve":[0.3,0.4],"hem":[0.85,0.92],"bottom":["#2a2a2e","#3a3350","#55524c","#27344d","#6b2f3a","#c9b99a"],"shoes":["#e4e0d6","#5a3a2a","#2a2726"],"footwear":[0,1],"hairLong":[1.34,1.4,1.28],"height":[1.5,1.66],"build":[0.92,1.08],"legs":1,"hairDo":[0,2,1],"_note":"P2-708: the o1f outfit (the pack tee and wool trousers) as the women's tee and trousers family of looks v2; weight 0 in the v1 draw"}
   ]
 }

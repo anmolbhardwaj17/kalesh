@@ -10,6 +10,7 @@ extends Node3D
 
 const CrowdBodies := preload("res://characters/crowd/crowd_bodies.gd")
 const Looks := preload("res://characters/crowd/crowd_looks.gd")
+const LooksV2 := preload("res://characters/crowd/crowd_looks_v2.gd")
 const Walk := preload("res://ai/people_walk.gd")
 const Scan := preload("res://ai/people_scan.gd")
 const Spots := preload("res://ai/people_spots.gd")
@@ -119,6 +120,7 @@ func setup(world: Node3D) -> void:
 		return
 	var bad := Spots.validate(d)
 	bad.append_array(Looks.validate(Looks.data()))
+	bad.append_array(LooksV2.validate(Looks.data(), LooksV2.wardrobe()))
 	if not bad.is_empty():
 		error = "; ".join(bad)
 		print("people: %s" % error)
@@ -320,14 +322,8 @@ func _draw_person(pos: Vector3, def: Dictionary) -> Dictionary:
 	var female_share := float(def.get("female_share", zone.get("female_share", 0.38)))
 	var best := {}
 	for attempt in 14:
-		var sex := sex_want if sex_want in ["m", "f"] else ("f" if _rng.randf() < female_share else "m")
-		var list := Looks.choices(looks, sex, tags)
-		if list.is_empty():
-			list = Looks.choices(looks, sex, [])
-		var rnd := PackedFloat32Array()
-		for k in 16:
-			rnd.append(_rng.randf())
-		var p := Looks.draw(looks, Looks.weighted(list, _rng.randf()), rnd)
+		# P2-708: looks v2 (who wears what by area class, hour and age) where the zone has tables, else v1 by tags
+		var p := LooksV2.street_person(looks, zone_id, DayClock.hour, sex_want, female_share, tags, _rng)
 		best = p
 		# nobody alive wears this look in these colours: taken; after a few draws, nobody within 8 m is enough
 		if int(_keys.get(str(p.key), 0)) == 0:
