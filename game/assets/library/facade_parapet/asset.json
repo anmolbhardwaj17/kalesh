@@ -1,0 +1,30 @@
+{
+  "kind": "facade_parapet",
+  "class": "hard_surface",
+  "original": "facade_parapet.glb",
+  "state": "candidate",
+  "stateReason": "passed the intake; an asset is approved only after a critic or the judge scores it in place",
+  "source": "code_model",
+  "licence": "own code (project)",
+  "sourceUrl": null,
+  "files": [
+    "game/assets/library/facade_parapet/facade_parapet.glb"
+  ],
+  "sha256": "41c16abbdfa3221ad81b93c05c42cb4613666df748aa87654b9f031ebe6ec5aa",
+  "measured": {
+    "tris": [
+      70,
+      52,
+      10
+    ],
+    "texelDensity": "procedural",
+    "materials": [
+      "plaster_painted",
+      "trim_old_city"
+    ],
+    "collision": "box",
+    "scale": 1
+  },
+  "date": "2026-12-01T22:49:47.429Z",
+  "report": "harness/reports/intake/facade_parapet.json"
+}

@@ -1,0 +1,34 @@
+{
+  "kind": "facade_balcony_bay",
+  "class": "hard_surface",
+  "original": "facade_balcony_bay.glb",
+  "state": "candidate",
+  "stateReason": "passed the intake; an asset is approved only after a critic or the judge scores it in place",
+  "source": "code_model",
+  "licence": "own code (project)",
+  "sourceUrl": null,
+  "files": [
+    "game/assets/library/facade_balcony_bay/facade_balcony_bay.glb"
+  ],
+  "sha256": "0f33619897e245bf3ed27077b5dd629e0d4e56d05bcf5707b7cefa7952167950",
+  "measured": {
+    "tris": [
+      732,
+      344,
+      22
+    ],
+    "texelDensity": "procedural",
+    "materials": [
+      "plaster_painted",
+      "wood_plank",
+      "trim_old_city",
+      "concrete_cast",
+      "plastic_moulded",
+      "metal_painted_dark"
+    ],
+    "collision": "box",
+    "scale": 1
+  },
+  "date": "2026-12-01T22:49:46.938Z",
+  "report": "harness/reports/intake/facade_balcony_bay.json"
+}

@@ -1086,3 +1086,7 @@ Why: the 65 MB budget holds 20 more rows only with the near cap the plan asked f
 ## 2026-12-02 P2-071: owner photo boards in the kit sign atlases
 - Decision: the owner's 26 photo boards go into the procedural kit sign atlases, replacing cells of the same trade or with no trade, so board_trades.json and the shader do not change; atlases holding photos are saved in full colour (about 6 MB each instead of 1.5 MB, six atlases, about 25 MB more) because the 256 colour palette bands photos; narrow boards keep their aspect inside a dark steel channel margin.
 - Why: file first: the owner's own delivered boards are the best source the street has.
+
+## 2026-12-02 P2-747: the tracer front swaps kit modules by their bake transform
+- Decision: upper bays and the parapet become library pieces while their kit pieces stay; the one shop keeps its module and room and drops its kit board for the library sign frame; the intake gets a wall bay pivot (bay foot centre, on the wall face). Behind --surfaces=sets, off by default.
+- Why: the pieces line up exactly with the bake and the switch-off path is untouched; dropping every kit piece looked emptier than off.

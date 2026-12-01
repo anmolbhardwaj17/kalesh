@@ -1,0 +1,31 @@
+{
+  "kind": "facade_sign_frame",
+  "class": "hard_surface",
+  "original": "facade_sign_frame.glb",
+  "state": "candidate",
+  "stateReason": "passed the intake; an asset is approved only after a critic or the judge scores it in place",
+  "source": "code_model",
+  "licence": "own code (project)",
+  "sourceUrl": null,
+  "files": [
+    "game/assets/library/facade_sign_frame/facade_sign_frame.glb"
+  ],
+  "sha256": "c398556aff05f68e6495ee8e1c5aecced97967cef32fa7edc80be3ebf2f857fb",
+  "measured": {
+    "tris": [
+      222,
+      134,
+      14
+    ],
+    "texelDensity": 545,
+    "materials": [
+      "print_sign",
+      "metal_painted_grey",
+      "metal_painted_dark"
+    ],
+    "collision": "box",
+    "scale": 1
+  },
+  "date": "2026-12-01T22:44:38.365Z",
+  "report": "harness/reports/intake/facade_sign_frame.json"
+}
