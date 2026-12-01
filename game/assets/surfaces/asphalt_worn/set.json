@@ -1,0 +1,40 @@
+{
+ "id": "asphalt_worn",
+ "name": "worn asphalt",
+ "task": "P2-743",
+ "replaces": "the carriageway asphalt of road_b (its tone uniform)",
+ "source": {
+  "library": "ambientcg",
+  "asset": "Asphalt020S",
+  "page": "https://ambientcg.com/a/Asphalt020S",
+  "licence": "CC0-1.0",
+  "licenceRecord": "ambientcg_cc0",
+  "credit": "Created using Asphalt020S from ambientCG.com, licensed under the Creative Commons CC0 1.0 Universal License"
+ },
+ "tile_m": 2,
+ "px": 1024,
+ "scan_m": [
+  1.85,
+  1.85
+ ],
+ "repeats": [
+  1,
+  1
+ ],
+ "px_per_m": [
+  554,
+  554
+ ],
+ "tone": {
+  "hex": "#383735",
+  "from": "game/render/shaders/road_b.gdshader uniform tone (linear)"
+ },
+ "mean_albedo": "#383735",
+ "tone_error": 0.0035,
+ "seam_error": 0.0011,
+ "maps": {
+  "albedo": "albedo.webp (sRGB, tone matched)",
+  "normal": "normal.webp (OpenGL: +X right, +Y green up; Godot convention)",
+  "orm": "orm.webp (R occlusion, G roughness, B metal; linear data)"
+ }
+}

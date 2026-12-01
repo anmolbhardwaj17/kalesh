@@ -1,0 +1,40 @@
+{
+ "id": "wood_plank_painted",
+ "name": "painted wood plank",
+ "task": "P2-743",
+ "replaces": "painted plank doors and stall boards (green_timber)",
+ "source": {
+  "library": "polyhaven",
+  "asset": "blue_painted_planks",
+  "page": "https://polyhaven.com/a/blue_painted_planks",
+  "licence": "CC0-1.0",
+  "licenceRecord": "polyhaven_cc0",
+  "credit": "blue_painted_planks by Rob Tuytel, Poly Haven (polyhaven.com), CC0"
+ },
+ "tile_m": 2,
+ "px": 1024,
+ "scan_m": [
+  1,
+  1
+ ],
+ "repeats": [
+  2,
+  2
+ ],
+ "px_per_m": [
+  512,
+  512
+ ],
+ "tone": {
+  "hex": "#4f7a52",
+  "from": "game/world/kits/kits.json palette.green_timber"
+ },
+ "mean_albedo": "#4f7a52",
+ "tone_error": 0.0032,
+ "seam_error": 0,
+ "maps": {
+  "albedo": "albedo.webp (sRGB, tone matched)",
+  "normal": "normal.webp (OpenGL: +X right, +Y green up; Godot convention)",
+  "orm": "orm.webp (R occlusion, G roughness, B metal; linear data)"
+ }
+}

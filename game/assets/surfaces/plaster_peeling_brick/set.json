@@ -1,0 +1,40 @@
+{
+ "id": "plaster_peeling_brick",
+ "name": "plaster peeling over brick",
+ "task": "P2-743",
+ "replaces": "the sun-faded, peeling market red (market_red_faded)",
+ "source": {
+  "library": "polyhaven",
+  "asset": "damaged_plaster",
+  "page": "https://polyhaven.com/a/damaged_plaster",
+  "licence": "CC0-1.0",
+  "licenceRecord": "polyhaven_cc0",
+  "credit": "damaged_plaster by Amal Kumar, Poly Haven (polyhaven.com), CC0"
+ },
+ "tile_m": 2,
+ "px": 1024,
+ "scan_m": [
+  1.85,
+  1.85
+ ],
+ "repeats": [
+  1,
+  1
+ ],
+ "px_per_m": [
+  554,
+  554
+ ],
+ "tone": {
+  "hex": "#bd7563",
+  "from": "game/world/kits/kits.json palette.market_red_faded"
+ },
+ "mean_albedo": "#bd7563",
+ "tone_error": 0.0029,
+ "seam_error": 0,
+ "maps": {
+  "albedo": "albedo.webp (sRGB, tone matched)",
+  "normal": "normal.webp (OpenGL: +X right, +Y green up; Godot convention)",
+  "orm": "orm.webp (R occlusion, G roughness, B metal; linear data)"
+ }
+}

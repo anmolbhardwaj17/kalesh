@@ -1,0 +1,187 @@
+{
+ "_doc": "Surface sets (P2-743, tools/assets/surface_sets.mjs): scanned CC0 texture sets, one folder each with albedo.webp (sRGB, mean tone matched to the kit palette tone of the kind it replaces), normal.webp (OpenGL, +Y up, Godot convention) and orm.webp (R occlusion, G roughness, B metal), 1024 px for a 2 m tile (512 px per metre), tiling. Read only behind --surfaces=sets (content pilot). Each folder's set.json has the source, licence, credit, tone and measured seam and tone errors; every downloaded file is pinned in data/SOURCES.json.",
+ "tile_m": 2,
+ "px": 1024,
+ "sets": {
+  "asphalt_worn": {
+   "name": "worn asphalt",
+   "tone": "#383735",
+   "tone_from": "game/render/shaders/road_b.gdshader uniform tone (linear)",
+   "scan_m": [
+    1.85,
+    1.85
+   ],
+   "repeats": [
+    1,
+    1
+   ],
+   "source": "ambientcg Asphalt020S",
+   "licence": "CC0-1.0"
+  },
+  "brick_old_exposed": {
+   "name": "old exposed brick",
+   "tone": "#8a4a3a",
+   "tone_from": "game/world/kits/kits.json palette.brick_red",
+   "scan_m": [
+    2,
+    2
+   ],
+   "repeats": [
+    1,
+    1
+   ],
+   "source": "polyhaven medieval_red_brick",
+   "licence": "CC0-1.0"
+  },
+  "cement_patch_render": {
+   "name": "cement patch render",
+   "tone": "#9a9a96",
+   "tone_from": "game/world/kits/kits.json palette.grey_concrete",
+   "scan_m": [
+    2,
+    2
+   ],
+   "repeats": [
+    1,
+    1
+   ],
+   "source": "polyhaven plastered_wall_05",
+   "licence": "CC0-1.0"
+  },
+  "footpath_slab_concrete": {
+   "name": "concrete footpath slab",
+   "tone": "#77746e",
+   "tone_from": "game/data/materials.json paving_footpath.surface.tone",
+   "scan_m": [
+    2,
+    2
+   ],
+   "repeats": [
+    1,
+    1
+   ],
+   "source": "ambientcg PavingStones099",
+   "licence": "CC0-1.0"
+  },
+  "lime_wash": {
+   "name": "lime wash",
+   "tone": "#d9c8a6",
+   "tone_from": "game/world/kits/kits.json palette.lime_plaster",
+   "scan_m": [
+    2,
+    2
+   ],
+   "repeats": [
+    1,
+    1
+   ],
+   "source": "polyhaven yellow_plaster",
+   "licence": "CC0-1.0"
+  },
+  "paving_sandstone_red": {
+   "name": "red sandstone paving",
+   "tone": "#8a5c4e",
+   "tone_from": "game/data/materials.json paving_sandstone_red.surface.tone",
+   "scan_m": [
+    2.15,
+    2.15
+   ],
+   "repeats": [
+    1,
+    1
+   ],
+   "source": "polyhaven red_sandstone_pavement",
+   "licence": "CC0-1.0"
+  },
+  "plaster_painted_weathered": {
+   "name": "weathered painted plaster",
+   "tone": "#b35c49",
+   "tone_from": "game/world/kits/kits.json palette.market_red",
+   "scan_m": [
+    2,
+    2
+   ],
+   "repeats": [
+    1,
+    1
+   ],
+   "source": "polyhaven red_plaster_weathered",
+   "licence": "CC0-1.0"
+  },
+  "plaster_peeling_brick": {
+   "name": "plaster peeling over brick",
+   "tone": "#bd7563",
+   "tone_from": "game/world/kits/kits.json palette.market_red_faded",
+   "scan_m": [
+    1.85,
+    1.85
+   ],
+   "repeats": [
+    1,
+    1
+   ],
+   "source": "polyhaven damaged_plaster",
+   "licence": "CC0-1.0"
+  },
+  "sandstone_red_ashlar": {
+   "name": "red sandstone ashlar",
+   "tone": "#8f4a3d",
+   "tone_from": "game/data/materials.json stone_sandstone_red.surface.tone",
+   "scan_m": [
+    2,
+    2
+   ],
+   "repeats": [
+    1,
+    1
+   ],
+   "source": "polyhaven red_sandstone_wall",
+   "licence": "CC0-1.0"
+  },
+  "sheet_corrugated": {
+   "name": "corrugated sheet",
+   "tone": "#737573",
+   "tone_from": "game/data/materials.json metal_galvanised.surface.tone",
+   "scan_m": [
+    2,
+    2
+   ],
+   "repeats": [
+    1,
+    1
+   ],
+   "source": "polyhaven corrugated_iron_03",
+   "licence": "CC0-1.0"
+  },
+  "shutter_ribbed_steel": {
+   "name": "ribbed steel shutter",
+   "tone": "#7a7d7e",
+   "tone_from": "game/world/kits/kits.json kits.bazaar.accent[0]",
+   "scan_m": [
+    2,
+    2
+   ],
+   "repeats": [
+    1,
+    1
+   ],
+   "source": "polyhaven painted_metal_shutter",
+   "licence": "CC0-1.0"
+  },
+  "wood_plank_painted": {
+   "name": "painted wood plank",
+   "tone": "#4f7a52",
+   "tone_from": "game/world/kits/kits.json palette.green_timber",
+   "scan_m": [
+    1,
+    1
+   ],
+   "repeats": [
+    2,
+    2
+   ],
+   "source": "polyhaven blue_painted_planks",
+   "licence": "CC0-1.0"
+  }
+ }
+}
