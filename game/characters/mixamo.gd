@@ -100,3 +100,89 @@ static func scale_positions(a: Animation, h: float) -> void:
 			continue
 		for k in a.track_get_key_count(t):
 			a.track_set_key_value(t, k, (a.track_get_key_value(t, k) as Vector3) * h)
+
+
+## (P2-731) The clavicle lift of an A-pose body (side -> degrees, lead_retarget.gd shoulder_lifts): how far the
+## source's own clavicle sits below its T-pose rest when its arm hangs as the body's rest arm hangs (the median over
+## every clip, shoulder_rhythm()). A clip then turns the body's shoulder from that settled place, not from the T-pose.
+static func shoulder_lift(sk: Skeleton3D) -> Dictionary:
+	var src := Retarget.source_skeleton(sk, index().get("source", {}).get("offsets", {}))
+	var rest_elev := _clav_elev(src, "Left")
+	src.free()
+	var out := {}
+	for side in ["Left", "Right"]:
+		var at := clavicle_at(Retarget.rest_arm_drop(sk, side), sk)
+		if not is_nan(at):
+			out[side] = snappedf(rest_elev - at, 0.1)
+	return out
+
+
+## (P2-731) The median elevation (degrees above level) of the source's clavicles over every clip frame (each 0.5 s,
+## both sides) whose upper arm hangs within 7.5 degrees of `drop` below level: Mixamo's shoulder rhythm (about -24
+## with the arms down to 45 degrees, -6 at a T, +40 with the arm up). NAN without samples.
+static func clavicle_at(drop: float, sk: Skeleton3D) -> float:
+	var vals := []
+	for s: Vector2 in shoulder_rhythm(sk):
+		if absf(s.x - drop) <= 7.5:
+			vals.append(s.y)
+	if vals.is_empty():
+		return NAN
+	vals.sort()
+	return float(vals[vals.size() / 2])
+
+
+static var _rhythm: Array[Vector2] = []
+
+
+## (P2-731) Every clip frame (each 0.5 s, both sides) on the source skeleton as (arm drop below level, clavicle
+## elevation), degrees; cached (the source and the profile frames are the same for every skeleton of the profile).
+static func shoulder_rhythm(sk: Skeleton3D) -> Array[Vector2]:
+	if not _rhythm.is_empty():
+		return _rhythm
+	var src := Retarget.source_skeleton(sk, index().get("source", {}).get("offsets", {}))
+	for n in names():
+		var a := clip(n)
+		if a == null:
+			continue
+		var k := 0.0
+		while k < a.length:
+			for side in ["Left", "Right"]:
+				var g := _chain(src, side, a, k)
+				var c: Vector3 = g[1].origin - g[0].origin
+				var u: Vector3 = g[2].origin - g[1].origin
+				_rhythm.append(Vector2(-rad_to_deg(asin(clampf(u.normalized().y, -1.0, 1.0))), rad_to_deg(asin(clampf(c.normalized().y, -1.0, 1.0)))))
+			k += 0.5
+	src.free()
+	return _rhythm
+
+
+## The source's clavicle elevation at rest (`a` null) in degrees.
+static func _clav_elev(src: Skeleton3D, side: String) -> float:
+	var g := _chain(src, side, null, 0.0)
+	var c: Vector3 = g[1].origin - g[0].origin
+	return rad_to_deg(asin(clampf(c.normalized().y, -1.0, 1.0)))
+
+
+## Globals of the clavicle, upper arm and lower arm of `side` with clip `a` at time `t` (rest where `a` is null or has
+## no key), from the root down their parent chain.
+static func _chain(sk: Skeleton3D, side: String, a: Animation, t: float) -> Array[Transform3D]:
+	var chain: Array[int] = []
+	var b := sk.find_bone(side + "LowerArm")
+	while b >= 0:
+		chain.push_front(b)
+		b = sk.get_bone_parent(b)
+	var g := Transform3D.IDENTITY
+	var out: Array[Transform3D] = []
+	for i in chain:
+		var rest := sk.get_bone_rest(i)
+		var name := String(sk.get_bone_name(i))
+		var q := rest.basis.get_rotation_quaternion()
+		var o := rest.origin
+		if a != null and name != "Root":
+			var rt := a.find_track(NodePath(P + name), Animation.TYPE_ROTATION_3D)
+			if rt >= 0:
+				q = a.rotation_track_interpolate(rt, t)
+		g = g * Transform3D(Basis(q), o)
+		if name in [side + "Shoulder", side + "UpperArm", side + "LowerArm"]:
+			out.append(g)
+	return out

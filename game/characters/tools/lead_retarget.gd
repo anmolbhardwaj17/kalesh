@@ -8,6 +8,8 @@
 ## becomes T_local(b) = Q(parent)^-1 * S_local(b) * Q(b): the limb points where the mannequin's does and every bone
 ## frame below it is the mannequin's again (the foot lands flat, the hand turns as authored). Clavicles, spine and
 ## neck are never aimed: aiming the clavicles 38 to 47 degrees onto the mannequin's bulged the shoulders (P2-063).
+## (P2-731) An A-pose body may lift its clavicles in the clips (shoulder_lifts, a few degrees from the source's own
+## shoulder rhythm), never by aiming them at another skeleton's.
 extends RefCounted
 
 ## Limb bones aimed at the mannequin's direction, each with the child it points at.
@@ -110,6 +112,60 @@ static func hand_frame(sk: Skeleton3D, side: String) -> Basis:
 	var n := f.cross(across).normalized()
 	var x := n.cross(f).normalized()
 	return Basis(f, n, x)
+
+
+## (P2-731) The lift of each clavicle (bone name -> Quaternion in its rest frame), `lift`: side -> degrees. A body
+## whose rest is an A-pose (MakeHuman: the upper arms 49 degrees down) was modelled with its shoulders already
+## settled as arms hang; a clip turns the clavicle from the profile's T-pose rest as the source's T-posed shoulder
+## turns, so on top of the A-pose the shoulder settled twice (the owner's "shoulders feel lowered"). The turn raises
+## the clavicle about the level line across its rest direction (positive lifts the shoulder); with the retarget's
+## T_local = Q(parent)^-1 * S * Q(b) the upper arm under it keeps its own aim. {q, deg}.
+static func shoulder_lifts(sk: Skeleton3D, lift: Dictionary) -> Dictionary:
+	var q := {}
+	var deg := {}
+	for side: String in lift:
+		var c := sk.find_bone(side + "Shoulder")
+		var u := sk.find_bone(side + "UpperArm")
+		if c < 0 or u < 0 or absf(float(lift[side])) < 0.05:
+			continue
+		var g := sk.get_bone_global_rest(c)
+		var d := (sk.get_bone_global_rest(u).origin - g.origin).normalized()
+		var axis := g.basis.orthonormalized().inverse() * d.cross(Vector3.UP).normalized()
+		q[side + "Shoulder"] = Quaternion(axis.normalized(), deg_to_rad(float(lift[side])))
+		deg[side + "Shoulder"] = snappedf(float(lift[side]), 0.1)
+	return {"q": q, "deg": deg}
+
+
+## (P2-731) The degrees the upper arm `side` of `sk` hangs below level at rest (49 on the MakeHuman male, 0 in a
+## T-pose).
+static func rest_arm_drop(sk: Skeleton3D, side: String) -> float:
+	var u := sk.find_bone(side + "UpperArm")
+	var l := sk.find_bone(side + "LowerArm")
+	if u < 0 or l < 0:
+		return 0.0
+	var d := (sk.get_bone_global_rest(l).origin - sk.get_bone_global_rest(u).origin).normalized()
+	return -rad_to_deg(asin(clampf(d.y, -1.0, 1.0)))
+
+
+## (P2-731) A skeleton with `sk`'s bones and local rest frames (the shared profile frames) and a clip library's source
+## offsets (`off`: bone -> [x, y, z] from its parent, in the source's units, data/mixamo_clips.json), scaled so its
+## hips stand as high as `sk`'s: the source skeleton at the body's size, for playing a clip raw. The caller frees it.
+static func source_skeleton(sk: Skeleton3D, off: Dictionary) -> Skeleton3D:
+	var out := Skeleton3D.new()
+	var hips: Array = off.get("Hips", [0.0, 1.0, 0.0])
+	var s := sk.get_bone_rest(sk.find_bone("Hips")).origin.y / float(hips[1])
+	for b in sk.get_bone_count():
+		out.add_bone(sk.get_bone_name(b))
+	for b in sk.get_bone_count():
+		out.set_bone_parent(b, sk.get_bone_parent(b))
+		var rest := sk.get_bone_rest(b)
+		var name := String(sk.get_bone_name(b))
+		if off.has(name):
+			var o: Array = off[name]
+			rest.origin = Vector3(float(o[0]), float(o[1]), float(o[2])) * s
+		out.set_bone_rest(b, rest)
+	out.reset_bone_poses()
+	return out
 
 
 ## A copy of `lib` with every key of the aimed bones and their children turned (see above). Bones the clip leaves at

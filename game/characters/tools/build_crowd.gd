@@ -56,6 +56,7 @@ func _build() -> String:
 		if b.has("lods"):
 			opts["cap"] = true
 		opts["hands"] = bool(b.get("aimHands", false))
+		opts["shoulders"] = bool(b.get("aimShoulders", false))
 		var r := Bake.bake(scene, clips, lods, bool(b.get("retarget", false)), opts)
 		scene.free()
 		if not r.ok:
