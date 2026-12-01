@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:14:59.096Z",
+  "updated": "2026-12-01T20:14:59.330Z",
   "phases": [
     {
       "id": "P0",
@@ -20827,14 +20827,12 @@
     {
       "id": "P2-480",
       "phase": "P2",
-      "title": "Small look fix template: 3 acceptance lines for owner fix tasks",
-      "desc": "FAST BUILD (owner 2026-11-27, process review harness/reports/process/process_review_2026-11-27.md): owner fix tasks pass on the complaint. Add a 'fix' type to harness/data/accept_templates.json with 3 lines (the fix shown at the owner's view before and after, its shots read, tests and scenarios green with 0 console errors); task.mjs add --type fix uses it; the brief digest for fix tasks drops the 'read against the rulebooks', wide shot and registry lines. Retag the open owner-walk fixes (P2-442, P2-443) to fix.",
+      "title": "Look acceptance template: drop the three boilerplate lines; a fix type with 3 lines",
+      "desc": "FAST BUILD (owner 2026-11-27, process review harness/reports/process/process_review_2026-11-27.md): owner fix tasks pass on the complaint. Add a 'fix' type to harness/data/accept_templates.json with 3 lines (the fix shown at the owner's view before and after, its shots read, tests and scenarios green with 0 console errors); task.mjs add --type fix uses it; the brief digest for fix tasks drops the 'read against the rulebooks', wide shot and registry lines. Retag the open owner-walk fixes (P2-442, P2-443) to fix. GOLDEN STREET FINISH FREEZE (RP-159), audit 2026-12-02 change 8: one of the two harness deletions kept in the freeze. Remove the owner_eye (\"read against OWNER_EYE.md ... answer each rule\"), look_target (\"pass the target frame comparison\") and look_walk (\"random walk shots\") lines from what harness/data/accept_templates.json appends (they sit on 156, 82 and 49 open tasks); the rules stay in their rulebooks. Keep the fix type of the text above.",
       "accept": [
+        "task.mjs add --type look on a scratch root prints no rulebook-read, target frame or random walk line (printed)",
         "task.mjs add --type fix makes a task with exactly the 3 fix lines (printed)",
-        "brief of a fix task has no rulebook-read, wide-shot or registry line (printed)",
-        "vitest on the touched files green, one file at a time",
-        "docs/ARCHITECTURE.md and the READ_MAP area say what was added, and a one-line gotcha is in harness/state/knowledge/<area>.md",
-        "The command has a --help line or a usage line in its header, and a wrong flag prints it and exits non-zero"
+        "accept.test.mjs and the touched vitest files green, one file at a time"
       ],
       "deps": [],
       "agent": "builder",
