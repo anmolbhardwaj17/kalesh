@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T11:35:18.803Z",
+  "updated": "2026-12-01T11:55:09.555Z",
   "phases": [
     {
       "id": "P0",
@@ -28059,13 +28059,16 @@
       "agent": "planner",
       "priority": 1,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-12-01T11:35:03.638Z",
       "model": "fable",
       "type": "planner",
-      "started": "2026-12-01T11:35:18.803Z"
+      "started": "2026-12-01T11:35:18.803Z",
+      "done": "2026-12-01T11:55:09.489Z",
+      "summary": "Content audit written: harness/design/audits/2026-12-01_CONTENT_AUDIT.md (owner summary section 0, 13 lines). Walls, fronts and ground are run-time code on noise masks (no scanned texture, no normal map, few decals), 94.6 percent of placed instances at 5.73; baked intake props reach 7.56. Daily critic work never compares with the Watch Dogs 2 frames (0 of 57). Proposed a CC0 surface library, trim sheets, baked modular pieces and decal atlases placed by data; one-block pilot of 16 tasks behind --surfaces=sets, held for the owner because it touches two signed style lines. Self-checked: doc exists, summary 13 lines, 0 em dashes, plan JSON parses.",
+      "commit": "70c056e24"
     }
   ]
 }
