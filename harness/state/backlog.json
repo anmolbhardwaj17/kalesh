@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:16:02.144Z",
+  "updated": "2026-12-01T20:16:02.367Z",
   "phases": [
     {
       "id": "P0",
@@ -23222,7 +23222,7 @@
     },
     {
       "id": "P2-567",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Whole map join: carve frame roads through the pilot ground at bridged ends, the M1147 mouth posts, boot cost of the city index",
       "desc": "P2-468 left over. At bridged lane ends a 1 to 3 m strip of pilot ground lies across the frame road (17 city_join drives with off-road contacts, 22 with undrawn contacts): rimtiles.ts carves the road through. At M1147 (1467, -5108) the frame edge layer puts two-wheeler posts across lanes that allow cars and autos: 2 of 44 join drives stick (fix the edge site or the lane access, one rule). Boot ready is 338 ms over the pilot (1885 against 2223 ms median, loaded machine): profile CityIndex.open (composite 424 KB, city infra) and loops over all tiles; bring it within 0.2 s. Frame surfaces median, planter and gore still draw the flat OTHER stand-in until P2-469.",
       "accept": [
