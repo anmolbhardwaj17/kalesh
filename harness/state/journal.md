@@ -1632,3 +1632,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-02 01:07 [P2-746] partial: Test bay builder pre-score 6.31 (wear 5.5: clean plinth, light soot), reads plain beside the WD2 frame and the Delhi photo; rule docs not read line by line (follow-up P2-758, lane map)
 - 2026-12-02 01:25 replan RP-159 from note mmx549x9q: open
 - 2026-12-02 01:25 mentor message mmx549x9q handled (triage direction): Freeze on: only finishing the golden street (buildings, shops, people, cars, day and night). A planner rewrites the cut list now and parks the rest in DEFERRED.md; I show you the list before work moves on.
+- 2026-12-02 01:26 mentor message mmx549l9e handled (triage answer): Recorded with the freeze decision (decisions.md 2026-12-02).
