@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:16.966Z",
+  "updated": "2026-12-01T20:15:17.179Z",
   "phases": [
     {
       "id": "P0",
@@ -21710,10 +21710,10 @@
       "started": "2026-11-26T22:45:03.197Z",
       "partial": {
         "at": "2026-11-27T01:06:17.538Z",
-        "reason": "Boot 4.6 s and first frame 3.0 to 3.2 s against the 3 s target; the rest is plot dressing and building prepare, parked cars and script load (P2-518)",
+        "reason": "Parked by the golden street finish freeze (RP-159, DEFERRED.md); legacy so it holds no golden work. Was: Boot 4.6 s and first frame 3.0 to 3.2 s against the 3 s target; the rest is plot dressing and building prepare, parked cars and script load (P2-518)",
         "followup": "P2-518",
         "lane": "main",
-        "forced": true
+        "legacy": true
       },
       "summary": "Kit, landmark and infra builds from a gitignored store keyed by their sources (npm run build; stale entries rebuilt and written back). Quiet: boot 8.4 to 4.6 s, city load 6.3 to 2.6 s; teleport CP 0.7 s, Pragati Maidan 0.7 to 0.9 s (was 5.1). Stored surfaces equal the built ones byte for byte; pixel diffs at the run-to-run noise floor. Checked (orchestrator, merged main): baked_libs, baked_libs_infra, hooks_contract, stream_teleport 4/4, godot test 447/0",
       "done": "2026-11-27T01:06:17.538Z",
