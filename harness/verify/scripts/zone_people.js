@@ -99,7 +99,12 @@ for (const [name, x, z, heading, h, cls] of VIEWS) {
   const v = { class: cls, inView: median(counts), walking: median(walking), samples: counts, standing: last.standing, sitting: last.sitting, hidden: last.hidden, beyond80: last.far,
     inLane: check.inLane, inGeometry: check.inGeometry, offGround: check.offGround, overlaps: check.overlaps, closest: check.closest,
     near: median(nears), nearMin: Math.min(...nears), nearSamples: nears, nearByStand: nearLast.byStand, nearByPath: nearLast.byPath, closestToEye: Math.round(closestCam * 100) / 100 };
+  // P2-709: what the people in view are drawn on: dressed MakeHuman rows only, no stand-in mannequin and no plain grey row
+  v.bodies = last.byKind || {};
+  v.gap = last.gap || 0;
   out.views[name] = v;
+  S.log(`PEOPLE ${name} bodies in view: ${JSON.stringify(v.bodies)}, of them in v1 wear v2 cannot dress yet ${v.gap}`);
+  if ((v.bodies.standIn || 0) + (v.bodies.grey || 0) > 0) problems.push(`${name}: ${v.bodies.standIn || 0} stand-in mannequins and ${v.bodies.grey || 0} grey bodies in view`);
   S.log(`PEOPLE ${name} (${cls}, ${light}): in view ${v.inView} (walking ${v.walking}, standing ${v.standing}, sitting ${v.sitting}; hidden ${v.hidden}, beyond 80 m ${v.beyond80}); in lanes ${v.inLane}, inside geometry ${v.inGeometry}, off the ground ${v.offGround}, overlaps ${v.overlaps}, closest pair ${v.closest} m`);
   S.log(`PEOPLE ${name} near ${NEAR_M} m: median ${v.near}, least ${v.nearMin} (${nears.join(' ')}); by stand ${JSON.stringify(v.nearByStand)}, by path ${JSON.stringify(v.nearByPath)}; closest person to the eye ${v.closestToEye} m`);
   if (P.groundMax !== undefined) {

@@ -199,8 +199,8 @@
   "areaClasses": {
     "old_city": {
       "name": "old city bazaar",
-      "live": false,
-      "_live": "P2-708 (orchestrator): v2 stays off the street until P2-709 or the first Indian wear task flips this; until then the street draws by v1 exactly as before",
+      "live": true,
+      "_live": "P2-709 (the street swap): v2 is on in PD-01 and PD-02. The cells v2 cannot dress yet (middle-aged and elder women, under minCover until P2-715 and P2-716) keep a v1 Indian wear look on their band's own dressed body (crowd_looks_v2.gd _gap), and the uniform job spots (the auto stand, a guard) keep the v1 uniform look on the nearest cut (dress_v1) until P2-718: nobody is dropped from the street",
       "zones": [
         "pd01",
         "pd02"

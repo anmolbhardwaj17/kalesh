@@ -534,6 +534,12 @@ void fragment() {
 		// takes its look channel, the skin its tone; the head keeps the painted hair and face below
 		float slot = rest.w > 9.5 ? floor(rest.w - 9.5) : -1.0;
 		bool dressed = slot > -0.5;
+		// P2-709: a v1 Indian wear look (a kurta or a kurti: hem under 0.83, in the mannequin's 1.75 m rest) on a dressed
+		// row keeps its length: the top's cloth runs down over the trousers to the hem, scaled to this body's height
+		// (head_band is 0.815 of it), with the kurta's shade on the trousers just under it (until P2-714, P2-715)
+		float kurta_y = hem * (head_band.x / 0.815) / 1.75;
+		bool kurta = dressed && skirt_on && slot > 1.5 && slot < 2.5 && p.y > kurta_y;
+		float under = dressed && skirt_on && slot > 1.5 && slot < 2.5 ? 1.0 - 0.22 * (1.0 - smoothstep(0.0, 0.05, kurta_y - p.y)) : 1.0;
 		if (dressed && !(slot < 0.5 && is_region(0.0))) {
 			if (slot < 0.5) {
 				c = skin;
@@ -541,7 +547,7 @@ void fragment() {
 			} else if (slot < 1.5 || (slot > 3.5 && slot < 4.5)) {
 				c = top * (1.0 - fold_k);
 			} else if (slot < 2.5) {
-				c = bottom * (1.0 - fold_k * 0.7);
+				c = kurta ? top * (1.0 - fold_k) : bottom * (1.0 - fold_k * 0.7) * under;
 			} else if (slot < 3.5) {
 				c = l_shoes.rgb;
 				rough = 0.8; skin_px = false;
@@ -551,7 +557,7 @@ void fragment() {
 			float cl = floor((rest.w - 10.0 - slot) * 32.0 + 0.5);
 			if (cloth_on > 0.5 && slot > 0.5 && slot < 4.5 && cl > 0.5) {
 				vec4 ct = texture(cloth_tex, vec3(UV, cl - 1.0));
-				vec3 plain = slot < 1.5 || slot > 3.5 ? cloth_pattern(l_top.rgb, l_top2.rgb, pat, UV, cloth_uv[clamp(int(cl) - 1, 0, 15)]) : (slot < 2.5 ? bottom : l_shoes.rgb);
+				vec3 plain = slot < 1.5 || slot > 3.5 || kurta ? cloth_pattern(l_top.rgb, l_top2.rgb, pat, UV, cloth_uv[clamp(int(cl) - 1, 0, 15)]) : (slot < 2.5 ? bottom * under : l_shoes.rgb);
 				// round 2b: a second cloth (the office shirt's tie, mh_cloth.mjs SECOND_A in the alpha) in the look's
 				// scarf colour, without the shirt's pattern
 				float second = 1.0 - smoothstep(0.04, 0.09, ct.a);

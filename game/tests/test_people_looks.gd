@@ -129,8 +129,10 @@ func test_night_and_street_bands() -> void:
 	t.ok(office < 20, "office shirts are few at night (%d of 400)" % office)
 	t.ok(V2.hour_name(d, 6.0) == "morning" and V2.hour_name(d, 15.0) == "afternoon" and V2.hour_name(d, 19.0) == "evening" and V2.hour_name(d, 22.0) == "night" and V2.hour_name(d, 2.0) == "night", "hours map to their bands")
 	t.ok(V2.area_of_zone(d, "pd01") == "old_city" and V2.area_of_zone(d, "pd02") == "old_city", "PD-01 and PD-02 are the old city")
-	# while the old city is not live the street draws v1 exactly as before v2: the same person from the same numbers
-	t.ok(not bool(d.areaClasses.old_city.get("live", false)), "the old city is not live on the street yet (P2-709 flips it)")
+	# (P2-709) the old city is live on the street; with it off the street draws v1 exactly as before v2: the same
+	# person from the same numbers
+	t.ok(bool(d.areaClasses.old_city.get("live", false)), "the old city is live on the street (P2-709)")
+	d = _live(d, false)
 	var q1 := RandomNumberGenerator.new()
 	var q2 := RandomNumberGenerator.new()
 	q1.seed = 44
@@ -159,10 +161,62 @@ func test_night_and_street_bands() -> void:
 		t.ok(V2.area_of_zone(d, zid) != "", "people zone %s has an area class" % zid)
 
 
-static func _live(d: Dictionary) -> Dictionary:
+static func _live(d: Dictionary, on := true) -> Dictionary:
 	var x: Dictionary = d.duplicate(true)
-	x.areaClasses.old_city["live"] = true
+	x.areaClasses.old_city["live"] = on
 	return x
+
+
+## (P2-709) The street swap: every old city street person wears a dressed MakeHuman row (no stand-in, no plain grey
+## row), the women keep their who share with the middle-aged and elder women in v1 Indian wear on their own band's
+## body, and a uniform job spot keeps its v1 uniform on the nearest cut.
+func test_street_swap_dresses_everyone_and_drops_nobody() -> void:
+	var d := Looks.data()
+	var rows := {}
+	for b: Dictionary in _json("res://data/people/bodies.json").bodies:
+		rows[str(b.id)] = b
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 7
+	var n := 600
+	var women := 0
+	var bands := {}
+	var gap_looks := {}
+	var bad := PackedStringArray()
+	for i in n:
+		var p := V2.street_person(d, "pd01", 15.0, "", 0.4, ["shopper"], rng)
+		var row := str(p.get("row", ""))
+		var b: Dictionary = rows.get(row, {})
+		if b.is_empty() or not b.has("outfit") or float(b.get("weight", 0.0)) <= 0.0 or bool(b.get("standIn", false)):
+			bad.append("%s on %s" % [str(p.get("look", "")), row])
+		women += 1 if str(p.sex) == "f" else 0
+		var cell := "%s/%s" % [p.sex, str(p.get("band", ""))]
+		bands[cell] = int(bands.get(cell, 0)) + 1
+		if bool(p.get("gap", false)):
+			gap_looks[str(p.look)] = int(gap_looks.get(str(p.look), 0)) + 1
+			t.ok(str(p.outfit) == "o1f" or str(p.outfit) == "o1m", "a gap person wears the plain outfit (%s)" % row)
+	print("SWAP 15:00 pd01: women %d of %d, cells %s, gap looks %s" % [women, n, str(bands), str(gap_looks)])
+	t.ok(bad.is_empty(), "every street person wears a dressed street row: %s" % str(bad.slice(0, 5)))
+	t.ok(float(women) / n > 0.3, "women keep their afternoon share (%.2f, who says 0.35)" % (float(women) / n))
+	t.ok(int(bands.get("f/middle", 0)) > n * 0.05 and int(bands.get("f/elder", 0)) > n * 0.01, "middle-aged and elder women are on the street: %s" % str(bands))
+	t.ok(gap_looks.has("kurta_set") and not gap_looks.has("top_jeans"), "the women v2 cannot dress wear v1 Indian wear: %s" % str(gap_looks))
+	# the auto stand: a driver-only spot keeps main's v1 driver looks (the grey auto driver's uniform among them), each
+	# on a dressed row, the uniform on the shirt and trousers cut
+	var drivers := 0
+	var uniform := 0
+	for i in 60:
+		var p := V2.street_person(d, "pd01", 15.0, "m", 0.0, ["driver"], rng)
+		drivers += 1 if rows.has(str(p.get("row", ""))) else 0
+		if str(p.look) == "auto_driver":
+			uniform += 1
+			t.ok(str(p.outfit) == "o3m", "the auto driver's uniform is worn on o3m (%s)" % str(p.row))
+	t.ok(drivers == 60 and uniform > 0, "a driver-only spot dresses every driver (%d of 60), %d in the uniform" % [drivers, uniform])
+	t.ok(V2.uniform_spot(d, ["driver"]) and V2.uniform_spot(d, ["guard"]) and not V2.uniform_spot(d, ["shopper", "driver"]) and not V2.uniform_spot(d, []), "only a spot of uniformed jobs alone is a uniform spot")
+	# a zone of no live area class draws v1 by tags and puts it on a dressed row of its age
+	var q := RandomNumberGenerator.new()
+	q.seed = 5
+	for i in 30:
+		var p := V2.street_person(d, "no_zone", 15.0, "", 0.4, ["shopper"], q)
+		t.ok(rows.has(str(p.get("row", ""))), "a v1 zone person wears a dressed row (%s)" % str(p.get("row", "")))
 
 
 func test_respect_no_role_hostile_or_faith_filter() -> void:
