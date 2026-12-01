@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:16:09.247Z",
+  "updated": "2026-12-01T20:16:09.475Z",
   "phases": [
     {
       "id": "P0",
@@ -26409,7 +26409,7 @@
     },
     {
       "id": "P2-684",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "E-rickshaw round 2: canopy fade and stain, wear to the auto's level, critic 7.5",
       "desc": "From P2-679: the canopy roof and valance are clean paint; the body still reads about half a level cleaner than the autos beside it; 112 triangles left in the 6,000 traffic budget, so cut elsewhere first. Builder pre-score 6.9. Also traffic_body_close.js side_l puts the camera inside a parked auto beside the lane.",
       "accept": [
