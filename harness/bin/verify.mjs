@@ -35,6 +35,7 @@ import { checkVerifyArgs, scenarioNames, milestoneIds, VERIFY_BOOLEANS } from '.
 import { loadBudgets, judgeBudgets } from './perfbudget.mjs';
 import { ballastPerf, measureBlank } from './ballast.mjs';
 import { perfWindowConfig, readLoad, refKey, waitQuiet, windowText, windowVerdict } from './perfwindow.mjs';
+import { judgeFence, otherGodots } from './fencewarn.mjs';
 
 // The usage: the comment block at the top of this file (--help prints it; a wrong flag prints it up to the "Writes" line).
 const HEADER = (() => {
@@ -217,7 +218,35 @@ function noteUnjudged(res, name, lines) {
   (report.unjudged ||= []).push(...lines.map((l) => `${name}: ${l}`));
 }
 
-async function runScenario(browser, base, sc, solo) {
+/**
+ * P2-759: the Metal fence timeout of a loaded run (fencewarn.mjs) is a counted load warning; the run (scenario or
+ * milestone) is run once more, since a frame past the timeout may draw from buffers the GPU still reads.
+ */
+function judgeRunFence(name, log, loads) {
+  const f = judgeFence(log, { loads: [...loads, readLoad()], others: otherGodots(), quietLoad: PERF_WINDOW.quietLoad });
+  if (f) console.log(`  ${name}: ${f.line}`);
+  return f;
+}
+function noteFence(name, f, rerun) {
+  if (!f?.loaded) return;
+  (report.loadWarnings ||= []).push({ name, count: f.count, load: f.load, others: f.others, rerun });
+  report.warnings.push(`${name}: ${f.line}${rerun ? ', run once more' : ''}`);
+}
+async function withFenceRerun(name, once) {
+  const first = await once();
+  const r = first.res;
+  if (!(r.ok && r.fence?.loaded)) { noteFence(name, r.fence, false); return first; }
+  noteFence(name, r.fence, true);
+  console.log(`  ${name}: run once more after the fence timeout under load`);
+  const again = await once();
+  again.res.fenceFirst = r.fence;
+  noteFence(name, again.res.fence, false);
+  return again;
+}
+
+async function runScenario(browser, base, sc, solo) { return withFenceRerun(sc.name, () => runScenarioOnce(browser, base, sc, solo)); }
+
+async function runScenarioOnce(browser, base, sc, solo) {
   const t0 = Date.now();
   let quiet = null;
   if (needsWindow(sc)) {
@@ -269,6 +298,8 @@ async function runScenario(browser, base, sc, solo) {
   }
   // Closed before the error check: a Godot run's last output lines (and error events) land in the log on close.
   await page.close();
+  const fence = judgeRunFence(sc.name, log, [loadBefore]);
+  if (fence) res.fence = { count: fence.count, load: fence.load, others: fence.others, loaded: fence.loaded, line: fence.line };
   if (ctx.problems?.length) { res.ok = false; res.errors.push(...ctx.problems.slice(0, 3)); }
   if (log.errors.length) { res.ok = false; res.errors.push(`${log.errors.length} console error(s)`); }
   // Budgets (perf_budgets.json): frame time, draw calls, triangles, GPU memory, per quality preset; load time on every page.
@@ -322,7 +353,16 @@ async function runScenarios(browser, base) {
 
 /** A milestone run: a fresh page, then its play script (harness/verify/milestones/<id>.js) with a long budget. */
 async function runMilestone(browser, base, id) {
+  const { res, log } = await withFenceRerun(id, () => runMilestoneOnce(browser, base, id));
+  absorb(log);
+  report.milestones[id] = res;
+  if (!res.ok) fail(`${CFG.milestoneWord} ${id}: ${res.reason}`);
+  console.log(`  ${CFG.milestoneWord} ${id}: ${res.ok ? 'ok' : 'FAIL ' + res.reason} (${Math.round(res.ms / 1000)} s)`);
+}
+
+async function runMilestoneOnce(browser, base, id) {
   const t0 = Date.now();
+  const loadBefore = readLoad();
   const { page, log, ready, loadMs, bootRetry } = await freshPage(browser, base, { label: id, query: typeof args.query === 'string' ? args.query : '' });
   noteBootRetry(id, bootRetry);
   const res = { ok: false, ms: 0, reason: null, shots: [], loadMs };
@@ -342,14 +382,13 @@ async function runMilestone(browser, base, id) {
     try { await runStep(ctx, { shot: `${id}_error` }); } catch { /* ignore */ }
   }
   await page.close();
+  const fence = judgeRunFence(id, log, [loadBefore]);
+  if (fence) res.fence = { count: fence.count, load: fence.load, others: fence.others, loaded: fence.loaded, line: fence.line };
   if (ctx.problems?.length) { res.ok = false; res.reason = res.reason || ctx.problems[0]; }
   res.consoleErrors = log.errors.length;
   if (log.errors.length) { res.ok = false; res.reason = res.reason || `${log.errors.length} console error(s)`; }
-  absorb(log);
   res.ms = Date.now() - t0;
-  report.milestones[id] = res;
-  if (!res.ok) fail(`${CFG.milestoneWord} ${id}: ${res.reason}`);
-  console.log(`  ${CFG.milestoneWord} ${id}: ${res.ok ? 'ok' : 'FAIL ' + res.reason} (${Math.round(res.ms / 1000)} s)`);
+  return { res, log };
 }
 
 async function main() {
@@ -459,7 +498,7 @@ function finish() {
     const hist = fs.readdirSync(PATHS.reportHistory).sort();
     for (const f of hist.slice(0, Math.max(0, hist.length - 40))) fs.unlinkSync(path.join(PATHS.reportHistory, f));
   }
-  console.log(`\nVERIFY ${mode.toUpperCase()}${REPEAT ? ` x${REPEAT}` : ''}: ${report.ok ? 'OK' : 'FAIL'}${nM ? `  ${CFG.milestoneWord}s ${okM}/${nM}` : ''}  scenarios ${Object.values(report.scenarios).filter((s) => s.ok).length}/${Object.keys(report.scenarios).length}  console errors ${report.consoleErrors.length}${report.bootRetries?.length ? `  boot retries ${report.bootRetries.length} (${report.bootRetries.map((b) => b.name).join(', ')})` : ''}`);
+  console.log(`\nVERIFY ${mode.toUpperCase()}${REPEAT ? ` x${REPEAT}` : ''}: ${report.ok ? 'OK' : 'FAIL'}${nM ? `  ${CFG.milestoneWord}s ${okM}/${nM}` : ''}  scenarios ${Object.values(report.scenarios).filter((s) => s.ok).length}/${Object.keys(report.scenarios).length}  console errors ${report.consoleErrors.length}${report.loadWarnings?.length ? `  load warnings ${report.loadWarnings.reduce((n, w) => n + w.count, 0)} (fence timeouts: ${[...new Set(report.loadWarnings.map((w) => w.name))].join(', ')})` : ''}${report.bootRetries?.length ? `  boot retries ${report.bootRetries.length} (${report.bootRetries.map((b) => b.name).join(', ')})` : ''}`);
   if (!report.ok) console.log(`reason: ${report.failReason}`);
   console.log(`report: ${path.relative(ROOT, REPORT_OUT)}   screenshots: ${path.relative(ROOT, shotsDir)}/`);
   process.exitCode = report.ok ? 0 : 1;

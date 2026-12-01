@@ -7,6 +7,8 @@ import { PATHS, R, parseArgs, config } from './lib.mjs';
 import { npmRun } from './browser.mjs';
 import { loadDriver } from './driver.mjs';
 import { bootWithRetry } from './bootretry.mjs';
+import { judgeFence, otherGodots } from './fencewarn.mjs';
+import { perfWindowConfig, readLoad } from './perfwindow.mjs';
 import { readZones, zoneLine } from './zones.mjs';
 
 const HELP = `shoot.mjs: screenshots of the game (target godot: the pinned Godot, windowed, with -- --debug --verify;
@@ -82,6 +84,7 @@ async function main() {
     if (warm.cold) warm = null;
   }
   // a hung boot (P2-216) is sampled into harness/reports/boot_hangs/ and booted once more (bootretry.mjs)
+  const loadBefore = readLoad();
   const { page, log, ready, bootRetry } = warm || await bootWithRetry(DRV, () => DRV.openPage(browser, target, { width: w, height: h, dpr: str(args.dpr) ? Number(args.dpr) : 1 }), { label: `shoot-${str(args.out) || 'shot'}` });
   const tReady = process.uptime();
   const { debugCall, runStep } = DRV;
@@ -119,6 +122,8 @@ async function main() {
     const st = await debugCall(page, 'state', [], 5000);
     const tShots = process.uptime();
     await page.close(); // a Godot run's last output lines (errors at quit) reach the log on close
+    // P2-759: a Metal fence timeout under load is a counted load warning, at a quiet load an error (fencewarn.mjs)
+    const fence = judgeFence(log, { loads: [loadBefore, readLoad()], others: otherGodots(), quietLoad: perfWindowConfig().quietLoad });
     const tEnd = process.uptime();
     const f = (x) => x.toFixed(1);
     console.log(`times: lock wait ${f(tLock)} s, ready ${f(tReady)} s (${f(tReady - tLock)} s without the lock wait), steps ${f(tSteps - tReady)} s, shots ${f(tShots - tSteps)} s, close ${f(tEnd - tShots)} s, total ${f(tEnd)} s (${warm ? `warm ${warm.warm.action}` : 'cold'})`);
@@ -127,6 +132,7 @@ async function main() {
     if (ZONE) console.log(`zone: ${ZONE}`);
     console.log(`state: ${st.ok ? JSON.stringify(st.value) : st.error}`);
     if (bootRetry) console.log(`boot retried once: ${bootRetry.reason}${bootRetry.sample ? ` (main thread sample ${bootRetry.sample}: ${bootRetry.mainThread || '?'})` : ''}`);
+    if (fence) console.log(`load warnings: ${fence.loaded ? fence.count : 0} (${fence.line})`);
     console.log(`console errors: ${log.errors.length}${log.errors.length ? '\n' + log.errors.slice(0, 10).map((e) => '  ' + e.text).join('\n') : ''}`);
     if (log.failedRequests.length) console.log(`failed requests:\n${[...new Set(log.failedRequests)].slice(0, 10).map((r) => '  ' + r).join('\n')}`);
     if (problems.length) console.log(`problems:\n${problems.map((p) => '  ' + p).join('\n')}`);
