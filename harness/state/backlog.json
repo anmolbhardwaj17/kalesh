@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:17.857Z",
+  "updated": "2026-12-01T20:15:18.091Z",
   "phases": [
     {
       "id": "P0",
@@ -22131,9 +22131,10 @@
       "started": "2026-11-27T04:19:06.086Z",
       "partial": {
         "at": "2026-11-27T06:22:43.251Z",
-        "reason": "Time-box: city_lod_140 4 frames over 33 ms (logic 22 to 29 ms), stream_200 step p99 1.09 ms over 1 ms, far_ring_cost not run",
+        "reason": "Parked by the golden street finish freeze (RP-159, DEFERRED.md); legacy so it holds no golden work. Was: Time-box: city_lod_140 4 frames over 33 ms (logic 22 to 29 ms), stream_200 step p99 1.09 ms over 1 ms, far_ring_cost not run",
         "followup": "P2-531",
-        "lane": "main"
+        "lane": "main",
+        "legacy": true
       },
       "summary": "Cut 0.85 to 0.88 with a fuller no-LOD estimate (trees, props, plot items); lod probe 0.5 ms from 10.8; far rings replan only after 60 m. far_ring_drive (1500 m real inputs), far_ring_compass day and night, city_lod_140_frames and far_ring_night_frames ok with 0 console errors; no pop seen. The west plain from a high view is past the map's tiles (P2-039). Checked (orchestrator): npm test green, hooks_contract ok; city_lod_140 and stream_200 still fail (P2-531), not in the quick set",
       "done": "2026-11-27T06:22:43.251Z",
