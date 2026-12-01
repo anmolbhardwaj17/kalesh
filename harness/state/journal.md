@@ -1577,3 +1577,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-01 18:07 mentor message mmx4omq41 handled (triage answer): The Fable content audit plan is the content pilot P2-743 to P2-758. It runs in the city lane right after P2-742, which is building now.
 - 2026-12-01 18:40 [P2-705] failed attempt 1: Teeth sliver shows through closed lips with speckle (kid_girl, male); faint female and kid brows, no eye catchlight; PD-01 seed 7 life walk fence-timeout console errors under load
 - 2026-12-01 18:40 [P2-705] start (attempt 2): Eyes, brows, lashes and teeth on the new bodies, with an eye colour dial
+- 2026-12-01 19:03 mentor message mmx4qlsiu handled (triage answer): The city builder is on P2-742, a small night fix left over from the Red Fort task P2-428. It was ordered before the pilot. The Fable content pilot P2-743 starts in that lane as soon as P2-742 merges.
