@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:33.979Z",
+  "updated": "2026-12-01T20:15:34.189Z",
   "phases": [
     {
       "id": "P0",
@@ -9542,7 +9542,7 @@
     },
     {
       "id": "P2-166",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Plan the map from the measured cost of one street",
       "desc": "System audit S3, S4, S24. Planner REPLAN after the golden street: from the measured cost per street, size the map that can reach final (on the honest page), order the next final zones, bring life systems (P3 traffic and crowds) forward where the street showed they are needed, fold in the map gameplay audit (P2-123), re-check each phase against 'can the owner play something new at its end', and update P2-001 and the held area tasks. Final map 2026-11-16 (harness/design/map/roads/FINAL_MAP.md, decisions.md): this replan also (1) plans the rest of the golden route (a gali of PD-07, ST-01, a quadrant of CP-01 with CP-05) so M01 and then M02 are playable at the bar; (2) folds the map phases into the acts: P7 and P8 hold only the ground Act 2 needs and P11 only what Act 4 needs (block_sheet.json and MAP_DESIGN.md 'Build order by act'), each folded into or interleaved with its act phase so no block is built before the mission that claims it; (3) reads the grey test results and the owner's six answers; (4) sizes the seeds P2-214, P7-009 to P7-013, P8-007 to P8-009, P11-009, P11-010 and P13-001 from the cost.",
       "accept": [
