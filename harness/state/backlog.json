@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:17.179Z",
+  "updated": "2026-12-01T20:15:17.408Z",
   "phases": [
     {
       "id": "P0",
@@ -21747,10 +21747,10 @@
       "started": "2026-11-27T06:23:58.048Z",
       "partial": {
         "at": "2026-11-27T07:43:06.354Z",
-        "reason": "Only kit textures move with the district (small saving); library prop textures (204 MB) and script-made images (about 200 MB) are not loaded by district yet",
+        "reason": "Parked by the golden street finish freeze (RP-159, DEFERRED.md); legacy so it holds no golden work. Was: Only kit textures move with the district (small saving); library prop textures (204 MB) and script-made images (about 200 MB) are not loaded by district yet",
         "followup": "P2-534",
         "lane": "main",
-        "forced": true
+        "legacy": true
       },
       "summary": "District residency set for kit textures with a margin ring (kit_residency.gd, module_library lazy bind and unbind), hook city('vram'). Video memory 846 MB at the golden street, 862 to 886 MB at India Gate (under 1.2 GB before and after). Drive golden street to Connaught Place: set tick worst 1.23 ms, 0 binds at attach; teleport 0.68 s. The drive's 40 to 100 ms logic spikes happen with the set off too (P2-517). Checked (orchestrator, main merged in): kit_residency and hooks_contract ok, godot test 488/0, stream_140_pd01 ok on its own (p95 10.9 ms, load 5.4; a run beside another lane's tests read 21 ms GPU)",
       "done": "2026-11-27T07:43:06.354Z",
