@@ -1712,3 +1712,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-02 01:45 [P2-058] moved P2 -> P2, priority 2
 - 2026-12-02 01:45 [P2-480] moved P2 -> P2, priority 2
 - 2026-12-02 01:45 [P2-165] moved P2 -> P2, priority 2
+- 2026-12-02 01:45 [P2-432] partial (legacy): Kept for the golden street finish (RP-159); closes when P2-770 lands, leftovers go to the punch list P2-308. Was: Met: 6 rank autos visible at the stand day, dusk and night; forecourt cars and two hoardings; 0 rows of 3 identical barricades in the ten views; market side stalls in south_drive. Not met: golden_pd01_vehicle_cost +0.07 to +0.09 ms over main (line +0.05), much of it the P2-444 density; lookproof compare and the walk checks not run by the verifier. (follow-up P2-770, lane main)
