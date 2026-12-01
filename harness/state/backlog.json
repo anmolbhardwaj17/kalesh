@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:27.223Z",
+  "updated": "2026-12-01T20:15:27.451Z",
   "phases": [
     {
       "id": "P0",
@@ -5291,7 +5291,7 @@
     },
     {
       "id": "P2-055",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Street life before P3: parked vehicles, autos at stands and people at life points",
       "desc": "FIDELITY_BAR.md row 2, gap 3. OWNER_EYE.md: 'Emptiness is a blocker'. No city shot today has a person or a vehicle. Before the P3 crowd and traffic systems, fill the baked life points (P2-013) with static and idle life: parked two-wheelers in rows on footpath edges, parked cars on both sides where the area profile and the access model allow, autos queued at the real auto stands, handcarts and cycle rickshaws by area, and people standing, sitting on steps and charpais, vending, waiting at bus stops, with idle loops (a vertex animation texture or the P3 rig when it exists), clothing from the cloth palette and the crowd variety rule of STYLE_BIBLE.md 'Characters'. Instanced per 125 m cell, density from the area profile, never in a lane, crossing or junction, never on car-free carriageways for cars. P3 crowds and traffic later take over the same points; this layer stays for parked and seated life.",
       "accept": [
