@@ -1580,3 +1580,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-01 19:03 mentor message mmx4qlsiu handled (triage answer): The city builder is on P2-742, a small night fix left over from the Red Fort task P2-428. It was ordered before the pilot. The Fable content pilot P2-743 starts in that lane as soon as P2-742 merges.
 - 2026-12-01 19:06 [P2-743] start (attempt 1): Surface sets: fetch and conform 12 CC0 texture sets for the old city family
 - 2026-12-01 19:13 [P2-759] added: Metal 'timeout waiting for fence' console error fails walk and look proof runs under load (type bug)
+- 2026-12-01 19:29 mentor message mmx4rjsw3 handled (triage answer): Partly. Haze, far landmark fade, exhaust, district ground and a golden street sound bed are done. Small motion (P2-058), the horizon haze (P2-688), the audio base (P3-039) and monsoon (P7-013, P11-010) are planned but not in today's two lanes. No single atmosphere pass exists yet.
