@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:23.597Z",
+  "updated": "2026-12-01T20:15:23.819Z",
   "phases": [
     {
       "id": "P0",
@@ -3193,7 +3193,7 @@
     },
     {
       "id": "P2-027",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "Pilot verification: perf on the pilot camera paths",
       "desc": "DELHI_WORLD.md section 5 (last line) and section 4. Fixed camera paths through all five area groups with the full dressing and LOD, at 60, 140 and 200 km/h, in the four lights, plus the worst case on foot (night, the crowded bazaar lane). Per system GPU and CPU readings against perf_budgets.json systems (roads and ground 1.0, generated buildings 2.0, landmarks 0.5, dressing 0.5, the look stack 3.6, night lamps or shimmer 0.8, streaming attach 1.0). The bake totals: time, tile count and bytes. Measure with the GPU ballast on a calm machine. Write the numbers to perf_budgets.json as measured pilot. This is the measurement that must pass before any scale-up (GAME.md \"Map grows in steps\"). Pillar: the city opens up and the performance target (60 fps on the M2 Pro, no struggles).",
       "accept": [
