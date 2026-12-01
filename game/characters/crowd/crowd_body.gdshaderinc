@@ -81,6 +81,58 @@ const vec3 CATCH_L = vec3(-0.25, 0.22, 0.94);
 // a layer a style (tools/characters/mh_hair.mjs: rgb the strand luma, 0.5 the mean; a the card's cut).
 const float SLOT_HAIR_W = 21.0;
 uniform sampler2DArray hair_tex : source_color, filter_linear_mipmap, repeat_enable;
+// P2-707 round 2 (owner: the clothes looked like flat plastic): each garment's own pack maps (tools/characters/mh_cloth.mjs,
+// a layer a garment in wardrobe.json order): r the painted luma over its median (0.5 the median: weave, seams, folds),
+// g b the normal's x y (0.5 flat), a the painted occlusion. A garment vertex carries its layer + 1 in rest.w as
+// layer / 32 over its slot (0: none, the code folds stay). The look row's colour tints it.
+uniform sampler2DArray cloth_tex : filter_linear_mipmap, repeat_enable;
+// P2-707 round 5 (owner: white blob shoes, cloth that lost its print and wash): the pack's own albedo, a layer a garment
+// (tools/characters/mh_cloth.mjs cloth_albedo.png); cloth_uv's w is how much of it a garment draws (its cloth.keep),
+// the look colour a subtle tint over it (CLOTH_TINT); a negative x (its metres a UV unit) marks a garment whose UV
+// takes no pattern (a tee, trousers: plain)
+uniform sampler2DArray cloth_albedo : source_color, filter_linear_mipmap, repeat_enable;
+const float CLOTH_TINT = 0.3;
+uniform float cloth_on = 0.0;
+// how far the pack's relief bends the normal
+const float CLOTH_BEND = 0.9;
+// P2-707 round 3 (owner on dress_close_mh_male_o6m_front: stripes "pasted flat and perfectly straight down the body"):
+// a garment's pattern lies in its own UV, so it bends with the cut and breaks at the seams. A layer each
+// (tools/characters/mh_cloth.mjs, cloth_array.json): x the metres one UV unit spans on the cloth, yz the UV direction
+// the garment's up runs in (stripes run along it).
+uniform vec4 cloth_uv[16];
+// a white cloth in sun keeps its folds: the tinted cloth's luma is held under this
+const float CLOTH_LUMA_MAX = 0.6;
+
+// a filtered square wave of period 1 (1 on half of it), grey where a period is under about two pixels
+float cloth_wave(float x) {
+	float w = max(fwidth(x), 1e-4);
+	float s = clamp((abs(fract(x) - 0.5) - 0.25) / w + 0.5, 0.0, 1.0);
+	return mix(s, 0.5, smoothstep(0.35, 0.7, w));
+}
+
+// the top's pattern on a garment (pat as the look row's: 1 stripes, 2 checks, 3 a small print), in its UV (cloth_uv)
+vec3 cloth_pattern(vec3 a, vec3 b, float pat, vec2 uv, vec4 cu) {
+	if (cu.x < 0.0) {
+		return a;
+	}
+	vec2 up = normalize(cu.yz + vec2(0.0, 1e-4));
+	vec2 q = uv * cu.x;
+	float along = dot(q, up);
+	float across = dot(q, vec2(up.y, -up.x));
+	if (pat > 0.5 && pat < 1.5) {
+		return mix(a, b, cloth_wave(across * 42.0) * 0.7);
+	} else if (pat > 1.5 && pat < 2.5) {
+		return mix(a, b, (cloth_wave(across * 16.0) + cloth_wave(along * 16.0)) * 0.42);
+	} else if (pat > 2.5 && pat < 3.5) {
+		vec2 g2 = vec2(across, along) * 44.0;
+		g2.x += 0.5 * step(0.5, fract(g2.y * 0.5));
+		vec2 g = fract(g2) - 0.5;
+		float fw = max(fwidth(g2.x), fwidth(g2.y));
+		float dot_k = (1.0 - smoothstep(0.16 - fw, 0.24 + fw, length(g))) * (1.0 - smoothstep(0.3, 0.7, fw));
+		return mix(a, b, dot_k * 0.55 + smoothstep(0.3, 0.7, fw) * 0.04);
+	}
+	return a;
+}
 // P2-706 round 2: the top of a MakeHuman head in its rest (crowd_bake.gd _head_top; 0 on other bodies): the scalp under
 // the hair is painted in the hair colour from it down to a hairline set by the head's size, so a far head (no hair
 // cards) is not bald and no scalp shows between near cards. Look texel 12 b, a: the brows' natural colour (a linear
@@ -419,6 +471,7 @@ void fragment() {
 	// P2-705 round 2: the face parts set their own specular and rim (the mouth's inside takes none: its glints read
 	// as a speckle in the closed lips' slit)
 	float spec = 0.35;
+	vec2 cloth_bend = vec2(0.0);
 	float rim_k = rim_gain;
 	// P2-705: the painted brow and lash line (0..1), laid over the skin after its layers
 	float brow_k = 0.0;
@@ -492,6 +545,32 @@ void fragment() {
 			} else if (slot < 3.5) {
 				c = l_shoes.rgb;
 				rough = 0.8; skin_px = false;
+			}
+			// P2-707 round 2: a garment with its pack maps: the look's colour times the painted detail and occlusion
+			// (no code folds), the pack's relief on the normal, matte cloth (no plastic sheen)
+			float cl = floor((rest.w - 10.0 - slot) * 32.0 + 0.5);
+			if (cloth_on > 0.5 && slot > 0.5 && slot < 4.5 && cl > 0.5) {
+				vec4 ct = texture(cloth_tex, vec3(UV, cl - 1.0));
+				vec3 plain = slot < 1.5 || slot > 3.5 ? cloth_pattern(l_top.rgb, l_top2.rgb, pat, UV, cloth_uv[clamp(int(cl) - 1, 0, 15)]) : (slot < 2.5 ? bottom : l_shoes.rgb);
+				// round 2b: a second cloth (the office shirt's tie, mh_cloth.mjs SECOND_A in the alpha) in the look's
+				// scarf colour, without the shirt's pattern
+				float second = 1.0 - smoothstep(0.04, 0.09, ct.a);
+				plain = mix(plain, l_scarf.rgb, second);
+				plain *= min(1.0, CLOTH_LUMA_MAX / max(dot(plain, vec3(0.2126, 0.7152, 0.0722)), 1e-3));
+				c = plain * clamp(ct.r * 2.0, 0.5, 1.5) * mix(1.0, mix(ct.a, 1.0, second), 0.8);
+				// round 5: the pack's own albedo, the look colour a subtle tint over it (its hue, not its value)
+				vec4 cu = cloth_uv[clamp(int(cl) - 1, 0, 15)];
+				if (cu.w > 0.001) {
+					vec3 pack = texture(cloth_albedo, vec3(UV, cl - 1.0)).rgb;
+					vec3 tint = mix(vec3(1.0), plain / max(max(plain.r, max(plain.g, plain.b)), 1e-3), CLOTH_TINT);
+					c = mix(c, pack * tint, cu.w);
+				}
+				cloth_bend = (ct.gb - 0.5) * 2.0 * CLOTH_BEND * (1.0 - smoothstep(4.0, 12.0, length(VERTEX)));
+				rough = slot > 2.5 && slot < 3.5 ? 0.75 : 0.93;
+				spec = 0.2;
+			}
+			// the face parts' chain below (slots 7 on); the body's and the garments' slots are done above
+			if (slot < 4.5) {
 			} else if (slot > 6.5 && slot < 7.5) {
 				// P2-705: an eye. The iris in the look's eye colour with fibres and a darker limbal ring, a lighter
 				// collarette round a daylight pupil, the white a warm off white that greys toward the corners; wet
@@ -709,6 +788,9 @@ void fragment() {
 		c = mix(c, hc * 0.8, brow_k * 0.95);
 		c = mix(c, hc * 0.35, lash_k * 0.85);
 		rough = mix(rough, 0.75, max(brow_k, lash_k));
+	}
+	if (dot(cloth_bend, cloth_bend) > 1e-6) {
+		NORMAL = skin_normal(NORMAL, VERTEX, UV, cloth_bend);
 	}
 	ALBEDO = c;
 	ROUGHNESS = rough;

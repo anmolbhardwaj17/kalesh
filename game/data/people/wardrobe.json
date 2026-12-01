@@ -1,5 +1,5 @@
 {
-  "_doc": "The wardrobe of the MakeHuman crowd (P2-703, plan P2-697 step 4). One row a garment of the owner's MakeHuman packs (assets_inbox/characters_raw/makehuman_2026-11-28/packs, gitignored): pack and asset (the .mhclo folder in the zip), licence and author exactly as game/data/people/mh_licences.json has them (a CC-BY row also needs its author in game/data/credits.json; tools/characters/mh_dress.mjs and its tests refuse a row missing either), slot (top, bottom, feet, over, head, hand), hides (the body regions its delete group removes from the skin under it), colour (the look channel that tints it in crowd_body.gdshader; the slot index rides in the mesh's vertex colour red, slot / 8), sex (the bodies it is made for: m, f or any) and fits (the bodies it was fitted to by the last mh_dress.mjs run, written by the tool). outfits: the garment sets mh_dress.mjs fits to every body (an outfit row of game/data/people/bodies.json per body and outfit, the body's clip file shared). A new garment: add its row and an outfit, run node tools/characters/mh_dress.mjs, then node tools/characters/crowd_build.mjs.",
+  "_doc": "The wardrobe of the MakeHuman crowd (P2-703, plan P2-697 step 4). One row a garment of the owner's MakeHuman packs (assets_inbox/characters_raw/makehuman_2026-11-28/packs, gitignored): pack and asset (the .mhclo folder in the zip), licence and author exactly as game/data/people/mh_licences.json has them (a CC-BY row also needs its author in game/data/credits.json; tools/characters/mh_dress.mjs and its tests refuse a row missing either), slot (top, bottom, feet, over, head, hand), hides (the body regions its delete group removes from the skin under it), colour (the look channel that tints it in crowd_body.gdshader; the slot index rides in the mesh's vertex colour red, slot / 8), sex (the bodies it is made for: m, f or any) and fits (the bodies it was fitted to by the last mh_dress.mjs run, written by the tool). outfits: the garment sets mh_dress.mjs fits to every body (an outfit row of game/data/people/bodies.json per body and outfit, the body's clip file shared). A new garment: add its row and an outfit, run node tools/characters/mh_dress.mjs, then node tools/characters/crowd_build.mjs. P2-707: an outfit may name its family (shirt_trousers, tee_jeans, polo_trousers, tee_shorts), the delivered bodies it fits and a near ceiling (body triangles of the near level, the face parts added on top); a garment row may be tucked (worn under the bottom's waist; shirt_office_m), and channels names the look channels that colour it (top and top2 carry the pattern: plain, stripes, checks, small print). subdiv: a low poly garment (made for a normal map the crowd never reads) is subdivided that many times right after its fit. round 2 (P2-707): a row may carry tris (the garment is decimated to about that many triangles before the fit, mh_dress_blender.py decimate_part) and cloth {detail, bump, ao, erase} for tools/characters/mh_cloth.mjs: how much of the pack's painted luma (detail), normal (bump) and occlusion (ao) the crowd draws, and UV rects whose paint is erased (a maker logo). cloth.second: UV rects (x0 y0 x1 y1 from the top left) drawn in the look's second cloth colour (scarfCol: the office shirt's tie), marked in the layer's alpha (under SECOND_A). round 5: raw (a tee) keeps MPFB's fit untouched (no push, flare or hem smoothing; the skin under it sinks); cloth.keep (0..1) how much of the pack's own albedo colour stays (the look colour a subtle tint over it: shoes, jeans), cloth.fabric a procedural cotton twill detail and normal for a near flat pack map (the shorts).",
   "slots": [
     "skin",
     "top",
@@ -11,10 +11,10 @@
   ],
   "items": [
     {
-      "id": "tee_crude_m",
-      "pack": "shirts01",
-      "asset": "elvs_crude_t-shirt_male",
-      "licence": "CC0",
+      "id": "tee_m",
+      "pack": "shirts03",
+      "asset": "elvs_male_logo_tshirt1",
+      "licence": "CC-BY",
       "author": "Elvaerwyn",
       "slot": "top",
       "hides": [
@@ -33,14 +33,41 @@
         "male_old",
         "male_thin",
         "teen_boy"
-      ]
+      ],
+      "cloth": {
+        "detail": 0.18,
+        "bump": 0,
+        "ao": 0.15,
+        "erase": [
+          [
+            0.05,
+            0.58,
+            0.42,
+            0.72
+          ],
+          [
+            0.72,
+            0.55,
+            0.9,
+            0.63
+          ],
+          [
+            0,
+            0.92,
+            0.04,
+            0.97
+          ]
+        ]
+      },
+      "_note": "P2-707 round 5: the pack tee whole (10,281 triangles, its rolled sleeves and hem modelled) and raw (MPFB's fit, no push or flare: the control test showed those tore it); the maker logo is erased from its map (cloth.erase, UV rects x0 y0 x1 y1 from the top left)",
+      "raw": true
     },
     {
-      "id": "tee_crude_f",
+      "id": "tee_f",
       "pack": "shirts01",
-      "asset": "joepal_crude_t-shirt_female",
+      "asset": "toigo_basic_tucked_t-shirt",
       "licence": "CC0",
-      "author": "Joel Palmius",
+      "author": "MargaretToigo",
       "slot": "top",
       "hides": [
         "torso",
@@ -59,7 +86,14 @@
         "kid_girl",
         "male",
         "teen_girl"
-      ]
+      ],
+      "cloth": {
+        "detail": 0.3,
+        "bump": 0.5,
+        "ao": 0.5
+      },
+      "_note": "P2-707 round 2: the knit tee with its rib bands (replaced the crude tee, a flat white map)",
+      "raw": true
     },
     {
       "id": "pants_wool",
@@ -82,17 +116,15 @@
         "female_old",
         "female_thin",
         "kid",
-        "kid_boy",
         "kid_girl",
         "male",
-        "male_heavy",
-        "male_middle",
-        "male_muscle",
-        "male_old",
-        "male_thin",
-        "teen_boy",
         "teen_girl"
-      ]
+      ],
+      "cloth": {
+        "detail": 0.1,
+        "bump": 0,
+        "ao": 0.4
+      }
     },
     {
       "id": "shoes_cloth",
@@ -124,27 +156,470 @@
         "male_thin",
         "teen_boy",
         "teen_girl"
-      ]
+      ],
+      "cloth": {
+        "keep": 0.8,
+        "detail": 0.25,
+        "bump": 0.6,
+        "ao": 0.3
+      }
+    },
+    {
+      "id": "polo_m",
+      "pack": "shirts01",
+      "asset": "namuhekam_male_polo_shirt",
+      "licence": "CC0",
+      "author": "namuhekam",
+      "slot": "top",
+      "hides": [
+        "torso",
+        "upper_arm"
+      ],
+      "colour": "top",
+      "sex": "m",
+      "channels": [
+        "top",
+        "top2"
+      ],
+      "fits": [
+        "male",
+        "male_heavy",
+        "male_middle"
+      ],
+      "cloth": {
+        "detail": 0.15,
+        "bump": 0.5,
+        "ao": 0.3
+      }
+    },
+    {
+      "id": "shirt_untucked_m",
+      "pack": "shirts02",
+      "asset": "elvs_male_shirt_untucked_bd1",
+      "licence": "CC-BY",
+      "author": "Elvaerwyn",
+      "slot": "top",
+      "hides": [
+        "torso",
+        "arm"
+      ],
+      "colour": "top",
+      "sex": "m",
+      "channels": [
+        "top",
+        "top2"
+      ],
+      "fits": [
+        "male",
+        "male_middle",
+        "male_old",
+        "male_thin"
+      ],
+      "cloth": {
+        "detail": 0.15,
+        "bump": 0.5,
+        "ao": 0.3
+      }
+    },
+    {
+      "id": "cargo",
+      "pack": "pants01",
+      "asset": "cortu_cargo_pants",
+      "licence": "CC0",
+      "author": "Cortu",
+      "slot": "bottom",
+      "hides": [
+        "hips",
+        "leg"
+      ],
+      "colour": "bottom",
+      "sex": "any",
+      "channels": [
+        "bottom"
+      ],
+      "fits": [
+        "male",
+        "male_heavy",
+        "male_middle"
+      ],
+      "subdiv": 2,
+      "cloth": {
+        "detail": 0.1,
+        "bump": 0.4,
+        "ao": 0.2
+      }
+    },
+    {
+      "id": "jeans_straight",
+      "pack": "pants02",
+      "asset": "elvs_jeans_straight_leg",
+      "licence": "CC-BY",
+      "author": "Elvaerwyn",
+      "slot": "bottom",
+      "hides": [
+        "hips",
+        "leg"
+      ],
+      "colour": "bottom",
+      "sex": "any",
+      "channels": [
+        "bottom"
+      ],
+      "fits": [
+        "female",
+        "female_heavy",
+        "male",
+        "male_thin",
+        "teen_boy",
+        "teen_girl"
+      ],
+      "cloth": {
+        "detail": 0.25,
+        "bump": 0.5,
+        "ao": 0.3,
+        "keep": 0.8
+      }
+    },
+    {
+      "id": "trousers_m",
+      "pack": "pants02",
+      "asset": "mindfront_male_trousers_1",
+      "licence": "CC-BY",
+      "author": "Mindfront",
+      "slot": "bottom",
+      "hides": [
+        "hips",
+        "leg"
+      ],
+      "colour": "bottom",
+      "sex": "m",
+      "channels": [
+        "bottom"
+      ],
+      "fits": [
+        "female",
+        "kid_boy",
+        "male",
+        "male_heavy",
+        "male_middle",
+        "male_muscle",
+        "male_old",
+        "male_thin",
+        "teen_boy"
+      ],
+      "cloth": {
+        "detail": 0.06,
+        "bump": 0.35,
+        "ao": 0.12
+      }
+    },
+    {
+      "id": "shorts_trouser_m",
+      "pack": "pants03",
+      "asset": "elvs_male_trouser_short_2",
+      "licence": "CC-BY",
+      "author": "Elvaerwyn",
+      "slot": "bottom",
+      "hides": [
+        "hips",
+        "thigh"
+      ],
+      "colour": "bottom",
+      "sex": "m",
+      "channels": [
+        "bottom"
+      ],
+      "fits": [
+        "kid_boy",
+        "male",
+        "teen_boy"
+      ],
+      "drop": 0.02,
+      "cloth": {
+        "detail": 0.3,
+        "bump": 0.4,
+        "ao": 0.3,
+        "fabric": 0.3
+      },
+      "_note": "P2-707 round 6: detail 0.3 and bump 0.4 (were 0.45 and 0.7): the twill read as stains"
+    },
+    {
+      "id": "sneakers",
+      "pack": "shoes02",
+      "asset": "punkduck_comfortable_sneakers",
+      "licence": "CC-BY",
+      "author": "punkduck",
+      "slot": "feet",
+      "hides": [
+        "foot"
+      ],
+      "colour": "shoe",
+      "sex": "any",
+      "channels": [
+        "shoe"
+      ],
+      "fits": [
+        "female",
+        "female_heavy",
+        "male",
+        "male_thin",
+        "teen_boy",
+        "teen_girl"
+      ],
+      "cloth": {
+        "keep": 0.9,
+        "detail": 0.3,
+        "bump": 0.6,
+        "ao": 0.2
+      }
+    },
+    {
+      "id": "flipflops",
+      "pack": "shoes02",
+      "asset": "elvs_male_flip_flop_sandals1",
+      "licence": "CC-BY",
+      "author": "Elvaerwyn",
+      "slot": "feet",
+      "hides": [
+        "foot"
+      ],
+      "colour": "shoe",
+      "sex": "any",
+      "channels": [
+        "shoe"
+      ],
+      "fits": [
+        "kid_boy"
+      ],
+      "cloth": {
+        "keep": 0.35,
+        "detail": 0.15,
+        "bump": 0.4,
+        "ao": 0.2
+      }
+    },
+    {
+      "id": "sandals",
+      "pack": "shoes02",
+      "asset": "dressupdoc_sandals1",
+      "licence": "CC-BY",
+      "author": "DressUpDoc",
+      "slot": "feet",
+      "hides": [
+        "foot"
+      ],
+      "colour": "shoe",
+      "sex": "any",
+      "channels": [
+        "shoe"
+      ],
+      "fits": [
+        "male",
+        "male_heavy",
+        "male_middle"
+      ],
+      "cloth": {
+        "keep": 0.9,
+        "detail": 0.2,
+        "bump": 0.5,
+        "ao": 0.2
+      }
+    },
+    {
+      "id": "monk_m",
+      "pack": "shoes02",
+      "asset": "mindfront_shoes_monk_strap_male",
+      "licence": "CC-BY",
+      "author": "Mindfront",
+      "slot": "feet",
+      "hides": [
+        "foot"
+      ],
+      "colour": "shoe",
+      "sex": "m",
+      "channels": [
+        "shoe"
+      ],
+      "fits": [
+        "male",
+        "male_middle",
+        "male_old",
+        "male_thin"
+      ],
+      "cloth": {
+        "keep": 0.5,
+        "detail": 0.2,
+        "bump": 0.5,
+        "ao": 0.2,
+        "erase": [
+          [
+            0.02,
+            0.59,
+            0.58,
+            0.94
+          ]
+        ]
+      },
+      "_note": "P2-707 round 6: keep 0.5 (was 0.85) and the pack's white lining (its UV rect) erased to the shoe colour: no white patch at the ankle"
     }
   ],
   "outfits": [
     {
       "id": "o1m",
       "items": [
-        "tee_crude_m",
-        "pants_wool",
+        "tee_m",
+        "trousers_m",
         "shoes_cloth"
       ],
-      "sex": "m"
+      "sex": "m",
+      "near": 20000,
+      "except": [
+        "mh_mix_old_thin_m"
+      ],
+      "_note": "P2-707 round 6 (decisions.md 2026-12-02 P2-707 round 5 budgets): the whole pack tee, near 20,000; the old and thin blend pokes through it (15 mm underarm) and wears o3m"
     },
     {
       "id": "o1f",
       "items": [
-        "tee_crude_f",
+        "tee_f",
         "pants_wool",
         "shoes_cloth"
       ],
-      "sex": "f"
+      "sex": "f",
+      "near": 13000,
+      "except": [
+        "mh_mix_old_thin_f"
+      ],
+      "_note": "P2-707 round 6: the old and thin blend pokes through the whole tee (4.6 mm underarm); set 1 has no other top for women, so it has no dressed row until one exists"
+    },
+    {
+      "id": "o2m",
+      "family": "tee_jeans",
+      "items": [
+        "tee_m",
+        "jeans_straight",
+        "sneakers"
+      ],
+      "sex": "m",
+      "bodies": [
+        "male",
+        "male_thin",
+        "teen_boy"
+      ],
+      "near": 20000,
+      "blends": false,
+      "look": "tee_jeans"
+    },
+    {
+      "id": "o3m",
+      "family": "shirt_trousers",
+      "items": [
+        "shirt_untucked_m",
+        "trousers_m",
+        "monk_m"
+      ],
+      "sex": "m",
+      "bodies": [
+        "male",
+        "male_old",
+        "male_thin",
+        "male_middle"
+      ],
+      "near": 13000,
+      "blends": [
+        "mh_mix_old_thin_m"
+      ],
+      "look": "shirt_out",
+      "_note": "P2-707 round 6: the old and thin blend (both its sources wear o3m) wears the shirt and trousers"
+    },
+    {
+      "id": "o4m",
+      "family": "shirt_trousers",
+      "items": [
+        "shirt_untucked_m",
+        "trousers_m",
+        "monk_m"
+      ],
+      "sex": "m",
+      "bodies": [
+        "male",
+        "male_old",
+        "male_thin",
+        "male_middle"
+      ],
+      "near": 13000,
+      "blends": false,
+      "look": "shirt_office",
+      "_note": "P2-707 round 5: office men wear the untucked shirt (the pack's tucked tie shirt is cropped: a midriff gap)"
+    },
+    {
+      "id": "o5m",
+      "family": "polo_trousers",
+      "items": [
+        "polo_m",
+        "cargo",
+        "sandals"
+      ],
+      "sex": "m",
+      "bodies": [
+        "male",
+        "male_heavy",
+        "male_middle"
+      ],
+      "near": 13000,
+      "blends": false,
+      "look": "polo_trousers"
+    },
+    {
+      "id": "o6m",
+      "family": "tee_shorts",
+      "items": [
+        "tee_m",
+        "shorts_trouser_m",
+        "sneakers"
+      ],
+      "sex": "m",
+      "bodies": [
+        "teen_boy",
+        "male"
+      ],
+      "near": 20000,
+      "blends": false,
+      "look": "tee_shorts"
+    },
+    {
+      "id": "o7m",
+      "family": "tee_shorts",
+      "items": [
+        "tee_m",
+        "shorts_trouser_m",
+        "flipflops"
+      ],
+      "sex": "m",
+      "bodies": [
+        "kid_boy"
+      ],
+      "near": 20000,
+      "blends": false,
+      "look": "tee_shorts"
+    },
+    {
+      "id": "o2f",
+      "family": "tee_jeans",
+      "items": [
+        "tee_f",
+        "jeans_straight",
+        "sneakers"
+      ],
+      "sex": "f",
+      "bodies": [
+        "female",
+        "female_heavy",
+        "teen_girl"
+      ],
+      "near": 13000,
+      "blends": false,
+      "look": "top_jeans"
     }
   ]
 }

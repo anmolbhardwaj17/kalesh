@@ -99,7 +99,7 @@ COVER_SHARE = 0.8
 COVER_M = 0.06
 # skin whose nearest garment point is this close to a hem (a garment's open edge: the collar, a sleeve end, the waist,
 # an ankle) is never taken: it shows through the opening
-HEM_KEEP_M = 0.015
+HEM_KEEP_M = 0.008
 # a skin vertex up to this far outside a garment at rest is under it too (it would show through the cloth)
 POKE_OUT_M = 0.01
 
@@ -244,16 +244,96 @@ def delete_vertices(obj, indices):
 # stays under it when the crowd's linear skinning bends a shoulder or a hip in a squat (test_mh_dress.gd).
 # A garment of an outer layer (LAYER by slot: a top over the trousers' waist, an over garment over both; the packs give
 # every garment z_depth 50) stands LAYER_M further out per layer, so two hems that overlap never share a surface.
-PUSH_M = 0.006
+# P2-707 round 2 (owner: the cloth "dont feel properly settled on body"): 6 mm puffed the shoulders; 3.5 mm (2.5 let a kid's side and a wrist poke 3.5 to 5.8 mm in a squat), and the
+# skin under the cloth sinks deeper instead (SINK_M)
+PUSH_M = 0.0035
 LAYER_M = 0.005
 LAYER = {'feet': 0, 'bottom': 0, 'top': 1, 'over': 2, 'head': 0, 'hand': 0}
 
 
-def push(c, slot):
+def layer_of(c):
+    # P2-707: a garment's own layer (a tucked shirt sits under the trousers' waist: layer 0, the trousers 1), else
+    # its slot's
+    return c.get('kalesh_layer', LAYER.get(c['kalesh_slot'], 0))
+
+
+# Round 2b (owner, again: "puffed padded shoulders"): a top stood 8.5 mm off every shoulder. On the shoulder's top (the
+# normal up past SHOULDER_UP) the push and the layer's step now fade to SHOULDER_PUSH_M: the skin under it is sunk
+# (SINK_M) instead, so the cloth rests on the shoulder. Elsewhere the layer's step stays (without it the trousers' waist
+# came through a tee's hem as a ragged line).
+SHOULDER_UP = (0.35, 0.8)
+SHOULDER_PUSH_M = 0.001
+
+
+# P2-707 round 4 (control test, harness/reports/characters/p2-707/control_vs_game.jpg): the raw pack garments on the
+# plain body, fitted by MPFB alone, show clean cap sleeves, clean hems and boxy shirt pockets; ours showed torn sleeve
+# rolls, ragged hems and the pockets blown into round bulges (the "breasts" on o3m and o4m). Root cause: the push moved
+# each vertex along its OWN normal, so a thin detail (a pocket flap, a rolled sleeve or hem: two faces back to back)
+# grew in every direction (a 1 cm flap became a 2.7 cm pillow) and the inner face of a roll went the other way (a tear).
+# Now every vertex moves away from the body's nearest surface point (the delete groups' masks off so the skin under
+# the cloth counts): a flap, a roll and a seam move out as one piece. (An average of the nearest body vertices' normals
+# was tried first: at the armpit it took the arm's and pushed the tee into the side, 18 mm pokes on the o1m blends.)
+_OUT = {}
+_BODY_POLYS = [None]
+
+
+def body_outward(human, c):
+    """(P2-707 round 4) Each vertex of garment c: the body's smooth outward direction under it, in c's local axes."""
+    mods = [m for m in human.modifiers if m.type == 'MASK' and m.name != 'Hide helpers']
+    vis = [m.show_viewport for m in mods]
+    for m in mods:
+        m.show_viewport = False
+    dg = bpy.context.evaluated_depsgraph_get()
+    ev = human.evaluated_get(dg)
+    me = ev.to_mesh()
+    mw = human.matrix_world
+    rot = mw.to_3x3()
+    pts = [mw @ v.co for v in me.vertices]
+    _BODY_POLYS[0] = [list(p.vertices) for p in me.polygons]
+    ev.to_mesh_clear()
+    for m, s in zip(mods, vis):
+        m.show_viewport = s
+    tree = BVHTree.FromPolygons(pts, _BODY_POLYS[0])
+    cw = c.matrix_world
+    inv = cw.inverted().to_3x3()
+    out = []
+    for v in c.data.vertices:
+        co = cw @ v.co
+        hit = tree.find_nearest(co)
+        # away from the body's nearest point (outside the body by construction, the same way for both faces of a
+        # flap or a roll); the face normal there when the cloth touches the skin
+        w = (co - hit[0]) if hit[0] is not None else Vector((0.0, 0.0, 0.0))
+        if hit[0] is None or w.length < 0.001 or w.dot(hit[1]) <= 0.0:
+            w = hit[1] if hit[0] is not None else (cw.to_3x3() @ v.normal)
+        n = inv @ w
+        out.append(n.normalized() if n.length > 1e-9 else v.normal.copy())
+    _OUT[c.name] = out
+    return out
+
+
+def push(c, slot, human=None):
     me = c.data
-    d = PUSH_M + LAYER_M * LAYER.get(slot, 0)
-    for v in me.vertices:
-        v.co += v.normal * d
+    up = (c.matrix_world.inverted().to_3x3() @ Vector((0.0, 0.0, 1.0))).normalized()
+    lo, hi = SHOULDER_UP
+    out = [v.normal.copy() for v in me.vertices]
+    if human is not None:
+        # the body's direction on a detail piece (a pocket, a flap: off the main shell); the shell keeps its own normal
+        # (the body's direction on the whole shell, or only where the own normal turns from it (a roll's inner face),
+        # moved the tee's underarm: 5 to 12 mm pokes on the o1m blends in a squat, test_mh_dress.gd)
+        body = body_outward(human, c)
+        bm = bmesh.new()
+        bm.from_mesh(me)
+        bm.faces.ensure_lookup_table()
+        main = main_island(bm)
+        on_shell = set(v.index for i in main for v in bm.faces[i].verts)
+        bm.free()
+        out = [b if i not in on_shell else o for i, (o, b) in enumerate(zip(out, body))]
+        _OUT[c.name] = out
+    for v, n in zip(me.vertices, out):
+        k = min(1.0, max(0.0, (n.dot(up) - lo) / (hi - lo))) if slot in ('top', 'over') else 0.0
+        k = k * k * (3.0 - 2.0 * k)
+        d = PUSH_M + LAYER_M * layer_of(c)
+        v.co += n * (d + (SHOULDER_PUSH_M - d) * k)
     me.update()
 
 
@@ -310,8 +390,8 @@ TUCK_HEM_M = 0.01
 
 def tuck(clothes):
     for outer in clothes:
-        lo = LAYER.get(outer['kalesh_slot'], 0)
-        inner = [c for c in clothes if LAYER.get(c['kalesh_slot'], 0) < lo]
+        lo = layer_of(outer)
+        inner = [c for c in clothes if layer_of(c) < lo]
         if not inner:
             continue
         ow = outer.matrix_world
@@ -320,10 +400,14 @@ def tuck(clothes):
         bm = bmesh.new()
         bm.from_mesh(outer.data)
         hem = set()
+        opened = {}
         for e in bm.edges:
             if e.is_boundary:
                 hem.update(x.index for x in e.verts)
+                for f in e.link_faces:
+                    opened.setdefault(f.index, []).append((e.verts[0].index, e.verts[1].index))
         bm.free()
+        raw = bool(outer.get('kalesh_raw'))
         kd = KDTree(max(1, len(hem)))
         for i in hem:
             kd.insert(pts[i], i)
@@ -334,7 +418,21 @@ def tuck(clothes):
             for v in c.data.vertices:
                 co = cw @ v.co
                 hit = tree.find_nearest(co, TUCK_REACH_M)
-                if hit[0] is None or (hem and kd.find(hit[0])[2] < TUCK_HEM_M):
+                if hit[0] is None:
+                    continue
+                if raw:
+                    # round 5: a raw outer is not flared over the inner, so the inner tucks right up to its hem; only
+                    # an inner vertex past the hem (its nearest outer point on an open edge) stays, so nothing dents
+                    # below the hem
+                    past = False
+                    for a, b in opened.get(hit[2], ()):
+                        p, t = intersect_point_line(hit[0], pts[a], pts[b])
+                        if 0.0 <= t <= 1.0 and (p - hit[0]).length < ON_EDGE_M:
+                            past = True
+                            break
+                    if past:
+                        continue
+                elif hem and kd.find(hit[0])[2] < TUCK_HEM_M:
                     continue
                 d = (co - hit[0]).dot(hit[1])
                 if d > -TUCK_M:
@@ -355,9 +453,9 @@ FLARE_RINGS = 3
 def flare(clothes):
     moved = 0
     for outer in clothes:
-        lo = LAYER.get(outer['kalesh_slot'], 0)
-        inner = [c for c in clothes if LAYER.get(c['kalesh_slot'], 0) < lo]
-        if not inner:
+        lo = layer_of(outer)
+        inner = [c for c in clothes if layer_of(c) < lo]
+        if not inner or outer.get('kalesh_raw'):
             continue
         trees = []
         for c in inner:
@@ -382,7 +480,9 @@ def flare(clothes):
             if best:
                 # out along the outer's own normal (the inner's, on the top of a seat, points up and lifted the hem
                 # in the middle of the back), far enough to clear the inner by FLARE_M
-                out = (rot @ v.normal).normalized()
+                # round 4: the body's outward direction (the own normal blew a rolled hem apart, see push)
+                ob = _OUT.get(outer.name)
+                out = (rot @ (ob[v.index] if ob else v.normal)).normalized()
                 disp[v.index] = out * (best[0] / max(0.5, out.dot(best[1])))
         adj = [[] for _ in range(n)]
         for e in me.edges:
@@ -416,6 +516,29 @@ ON_EDGE_M = 0.0005
 VERTEX_COVER_M = 0.02
 
 
+def main_island(bm):
+    """(P2-707) The face indices of a garment's largest connected piece (its shell; the rest are detail pieces)."""
+    bm.faces.ensure_lookup_table()
+    seen = set()
+    best = set()
+    for f0 in bm.faces:
+        if f0.index in seen:
+            continue
+        part = {f0.index}
+        stack = [f0]
+        while stack:
+            f = stack.pop()
+            for e in f.edges:
+                for g in e.link_faces:
+                    if g.index not in part:
+                        part.add(g.index)
+                        stack.append(g)
+        seen |= part
+        if len(part) > len(best):
+            best = part
+    return best
+
+
 class Cloth:
     """A garment in world space for the under() test: its BVH, points, faces and each face's open (boundary) edges."""
 
@@ -435,8 +558,13 @@ class Cloth:
         bm.faces.ensure_lookup_table()
         self.open = {}
         self.hem = set()
+        main = main_island(bm)
         for e in bm.edges:
-            if e.is_boundary:
+            # P2-707: only the main shell's edges are openings; a detail piece laid on it (a jeans fly flap, a pocket,
+            # a belt loop: an island of its own) has open edges in the middle of the cloth, and the skin under them
+            # was kept as if it showed at an opening (1,872 skin vertices under the classic jeans, pokes of 10 to
+            # 32 mm at the crotch in a squat)
+            if e.is_boundary and e.link_faces[0].index in main:
                 self.hem.update(x.index for x in e.verts)
                 for f in e.link_faces:
                     self.open.setdefault(f.index, []).append((e.verts[0].index, e.verts[1].index))
@@ -471,18 +599,22 @@ class Cloth:
 # The skin left under a garment (the rings kept at the hems, and this body's own covered skin that the shared delete
 # set keeps) sinks SINK_M along its inward normal: positions only, so every body keeps one topology. Under the cloth
 # it does not show; it keeps a heavy thigh or a kid's hip from pushing through in a stride.
-SINK_M = 0.008
+SINK_M = 0.012
 # a foot keeps its shape in its shoe (sunk 8 mm, its sides stood out of the shoe's sides in a stride): only FOOT_SINK_M,
 # which keeps the instep in the shoe's mouth under it in a stride (a 3.9 mm poke on the old and thin blend, P2-737)
 SINK_SLOTS = ('top', 'bottom', 'over')
 FOOT_SINK_M = 0.005
+# P2-707 round 5: under a raw garment (a tee at MPFB's own fit, no push) the skin sinks RAW_SINK_M, its only clearance.
+# 22 mm was tried and was worse (93 pokes, the underarm skin sunk through to the far side of the fold on four blends);
+# at 12 mm only the old and thin blends' underarm comes 4.6 to 15 mm through the raw tee in a stride
+RAW_SINK_M = 0.012
 
 
 def sink(human, clothes):
     me = human.data
     mw = human.matrix_world
     inv = mw.inverted()
-    cloths = [(Cloth(c), SINK_M if c['kalesh_slot'] in SINK_SLOTS else FOOT_SINK_M) for c in clothes if c['kalesh_slot'] in SINK_SLOTS + ('feet',)]
+    cloths = [(Cloth(c), (RAW_SINK_M if c.get('kalesh_raw') else SINK_M) if c['kalesh_slot'] in SINK_SLOTS else FOOT_SINK_M) for c in clothes if c['kalesh_slot'] in SINK_SLOTS + ('feet',)]
     moved = 0
     for v in me.vertices:
         co = mw @ v.co
@@ -522,6 +654,18 @@ def transfer_weights(human, clothes, rig):
                 d = cl.kd.find(co)[2]
                 if best is None or d < best[0]:
                     best = (d, cl)
+        # round 3 (root cause of the tee's armpit pokes): in a fold of the cloth (the armpit, where the sleeve's
+        # underside lies on the body's side panel) the skin took the weights of one surface while the other was
+        # nearer; in a stride the sleeve swings off with the arm and the skin came 10 to 16 mm through it. Skin behind
+        # its nearest garment vertex of all (hems too) within VERTEX_COVER_M, the pair test_mh_dress.gd measures, takes
+        # that vertex's weights, so it moves with the cloth nearest it
+        near = None
+        for cl in cloths:
+            p, i, d = cl.kd.find(co)
+            if p is not None and d < VERTEX_COVER_M and (near is None or d < near[0]):
+                near = (d, cl, i, p)
+        if near is not None and (co - near[3]).dot(near[1].nrm[near[2]]) <= 0.0:
+            best = (near[0], near[1])
         if best is None:
             continue
         acc = dict(best[1].w[best[1].kd.find(co)[1]])
@@ -655,6 +799,22 @@ def finish_face(human, parts):
     return rows
 
 
+# P2-707: a low poly garment made for a normal map (cortu_cargo_pants: 211 vertices) is subdivided right after its fit,
+# before the hems, the push and the tuck, so every later step works on the smooth surface; its vertex groups (the
+# rigging weights) are interpolated by the modifier. The crowd reads no garment texture, so a pack's normal map detail
+# would otherwise be lost and the cloth reads as boxes.
+def subdivide(c, levels):
+    select_only([c], c)
+    if c.data.shape_keys:
+        bpy.ops.object.shape_key_remove(all=True, apply_mix=True)
+    m = c.modifiers.new('kalesh_subdiv', 'SUBSURF')
+    m.levels = levels
+    m.render_levels = levels
+    m.subdivision_type = 'CATMULL_CLARK'
+    bpy.ops.object.modifier_move_to_index(modifier=m.name, index=0)
+    bpy.ops.object.modifier_apply(modifier=m.name)
+
+
 def dress(body, outfit, extra=None, probe=False, keep=None):
     t0 = time.time()
     human, rig = recreate(body['settings'])
@@ -665,8 +825,19 @@ def dress(body, outfit, extra=None, probe=False, keep=None):
                                          set_up_rigging=True, interpolate_weights=True, import_subrig=False, import_weights=True)
         c['kalesh_slot'] = g['slot']
         c['kalesh_id'] = g['id']
-        smooth_hems(c)
-        push(c, g['slot'])
+        c['kalesh_tex'] = int(g.get('tex', 0))
+        if 'layer' in g:
+            c['kalesh_layer'] = int(g['layer'])
+        if g.get('subdiv'):
+            subdivide(c, int(g['subdiv']))
+        # P2-707 round 5 (control test, harness/reports/characters/p2-707/control_pipeline_stages.jpg): a raw garment
+        # (the tees) keeps MPFB's fit untouched: no hem smoothing, no push, no flare (each tore a rolled sleeve or
+        # flared the hem); its poke clearance comes from the skin sunk under it (sink) and the inner garment tucked
+        # behind it (tuck)
+        c['kalesh_raw'] = bool(g.get('raw'))
+        if not c['kalesh_raw']:
+            smooth_hems(c)
+            push(c, g['slot'], human)
         clothes.append(c)
     face = [] if probe else add_face(human, outfit.get('face', []))
     tuck(clothes)
@@ -699,7 +870,8 @@ def dress(body, outfit, extra=None, probe=False, keep=None):
         for m in list(c.modifiers):
             if m.type in ('MASK', 'SUBSURF'):
                 bpy.ops.object.modifier_apply(modifier=m.name)
-        paint_slot(c, c['kalesh_slot'])
+        # round 2 (P2-707): the garment's cloth texture layer rides in the green like a hair style
+        paint_slot(c, c['kalesh_slot'], c.get('kalesh_tex', 0))
         # the garment's material slot named by its slot, one surface per garment in Godot
         c.data.materials.clear()
         mat = bpy.data.materials.get('slot_' + c['kalesh_slot']) or bpy.data.materials.new('slot_' + c['kalesh_slot'])
@@ -743,6 +915,75 @@ def dress(body, outfit, extra=None, probe=False, keep=None):
 # P2-705: a part with `tris` is decimated once, before any fitting, into a new .obj and .mhclo (each kept vertex takes the
 # reference row of the nearest source vertex), so every body wears the same topology (the blends match vertices by
 # index; a decimate after the fit picks its collapses by each body's shape).
+# P2-707 round 3 (root cause of the tee's armpit pokes and its torn hems): the collapse moved the hems' vertices and
+# thinned them (218 hem vertices of the logo tee to 149), and each kept vertex took its nearest source row unchanged, so
+# the fitted cloth sat at the source vertex, not where the decimate put it (two kept vertices on one source row fold a
+# face). Now the open edges and their first ring are kept whole (a vertex group the inverted decimate protects), and a
+# kept vertex's row takes the move from its source vertex into its offset (the .mhclo offset is in the .obj's axes and
+# units, scaled per body like every offset).
+# Round 3 (owner on dress_close_mh_male_o6m_front: a chain hangs from the shorts): a garment row's `drop` (m) takes out
+# every piece other than its shell whose farthest vertex lies more than that off the shell (a wallet chain, a hanging
+# drawstring), in the source mesh, so every body wears one topology; pockets and belt loops lie on the shell and stay.
+# Its vertices are deleted, so the nearest source row of each kept vertex stays its own (the decimate's pick).
+CHAIN_COPIES = 8
+CHAIN_SIZE_DM = 0.3
+
+
+def drop_loose(o, dist):
+    bm = bmesh.new()
+    bm.from_mesh(o.data)
+    main = main_island(bm)
+    bm.faces.ensure_lookup_table()
+    verts = [v.co.copy() for v in o.data.vertices]
+    tree = BVHTree.FromPolygons(verts, [[v.index for v in bm.faces[i].verts] for i in main])
+    seen = set(main)
+    gone = set()
+    pieces = []
+    for f0 in bm.faces:
+        if f0.index in seen:
+            continue
+        part, stack = {f0.index}, [f0]
+        while stack:
+            f = stack.pop()
+            for e in f.edges:
+                for h in e.link_faces:
+                    if h.index not in part:
+                        part.add(h.index)
+                        stack.append(h)
+        seen |= part
+        vs = set(v.index for i in part for v in bm.faces[i].verts)
+        far = max((tree.find_nearest(verts[i])[3] or 0.0) for i in vs)
+        if far > dist:
+            gone |= vs
+        pieces.append((len(part), vs))
+    # P2-707 round 4 (control: the raw shorts carry a wallet chain, 48 links of 78 faces, each within 0.4 to 2.3 cm of
+    # the shell, so the distance test left most of it): a chain is many copies of one small piece. Every piece whose
+    # face count CHAIN_COPIES or more pieces share, each under CHAIN_SIZE across, goes too (belt loops are 4 copies).
+    by = {}
+    for n, vs in pieces:
+        by.setdefault(n, []).append(vs)
+    for n, group in by.items():
+        if len(group) < CHAIN_COPIES:
+            continue
+        for vs in group:
+            lo = Vector((min(verts[i].x for i in vs), min(verts[i].y for i in vs), min(verts[i].z for i in vs)))
+            hi = Vector((max(verts[i].x for i in vs), max(verts[i].y for i in vs), max(verts[i].z for i in vs)))
+            if (hi - lo).length < CHAIN_SIZE_DM:
+                gone |= vs
+    bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.index in gone], context='VERTS')
+    bm.to_mesh(o.data)
+    bm.free()
+    o.data.update()
+    print('MH_DRESS_DROP %d loose vertices off the shell taken out' % len(gone), flush=True)
+
+
+def _ref_row(line):
+    w = line.split()
+    if len(w) == 1:
+        return [int(w[0])] * 3, [1.0, 0.0, 0.0], [0.0, 0.0, 0.0]
+    return [int(x) for x in w[:3]], [float(x) for x in w[3:6]], [float(x) for x in w[6:9]]
+
+
 def decimate_part(g, out_dir):
     import os
     src = g['mhclo']
@@ -753,11 +994,30 @@ def decimate_part(g, out_dir):
     clear()
     bpy.ops.wm.obj_import(filepath=obj_path, forward_axis='NEGATIVE_Z', up_axis='Y')
     o = [x for x in bpy.data.objects if x.type == 'MESH'][0]
+    # the source rows are picked by position from the whole source mesh (a dropped piece's rows are never picked)
     orig = [v.co.copy() for v in o.data.vertices]
+    if g.get('drop'):
+        drop_loose(o, float(g['drop']) * 10.0)
     tris = sum(len(p.vertices) - 2 for p in o.data.polygons)
+    # garments only: a hair card or the teeth are all open edges
+    garment = g.get('slot') in LAYER
+    bm = bmesh.new()
+    bm.from_mesh(o.data)
+    hem = set(v.index for e in bm.edges if e.is_boundary for v in e.verts) if garment else set()
+    ring = set(hem)
+    for v in bm.verts:
+        if v.index in hem:
+            ring.update(e.other_vert(v).index for e in v.link_edges)
+    bm.free()
     mod = o.modifiers.new('decimate', 'DECIMATE')
-    mod.ratio = min(1.0, g['tris'] / float(tris))
+    mod.ratio = min(1.0, g['tris'] / float(tris)) if g.get('tris') else 1.0
     mod.use_collapse_triangulate = True
+    if ring:
+        grp = o.vertex_groups.new(name='kalesh_hem')
+        grp.add(list(ring), 1.0, 'REPLACE')
+        mod.vertex_group = grp.name
+        mod.vertex_group_factor = 1000.0
+        mod.invert_vertex_group = True
     select_only([o], o)
     bpy.ops.object.modifier_apply(modifier='decimate')
     # P2-706: a decimated hair card leaves faces of no area and loose vertices that an importer drops, so the .mhclo
@@ -794,8 +1054,18 @@ def decimate_part(g, out_dir):
             f.write('f ' + ' '.join('%d/%d' % (me.loops[li].vertex_index + 1, li + 1) for li in p.loop_indices) + '\n')
     head = [('obj_file %s.obj' % base) if l.startswith('obj_file') else l for l in lines[:at]]
     head = [l for l in head if not l.startswith('material')]
+    rows = []
+    for v, i in zip(me.vertices, pick):
+        if not garment:
+            rows.append(refs[i])
+            continue
+        vs, ws, d = _ref_row(refs[i])
+        m = v.co - orig[i]
+        # Blender (x, -z, y) of the .obj's (x, y, z): the move in the .obj's axes
+        d = [d[0] + m.x, d[1] + m.z, d[2] - m.y]
+        rows.append('%d %d %d %.6f %.6f %.6f %.6f %.6f %.6f' % (vs[0], vs[1], vs[2], ws[0], ws[1], ws[2], d[0], d[1], d[2]))
     with open(os.path.join(out_dir, base + '.mhclo'), 'w') as f:
-        f.write('\n'.join(head + [lines[at]] + [refs[i] for i in pick] + lines[end:]))
+        f.write('\n'.join(head + [lines[at]] + rows + lines[end:]))
     out = dict(g)
     out['mhclo'] = os.path.join(out_dir, base + '.mhclo')
     out['tris'] = 0
@@ -828,6 +1098,24 @@ def main():
                 else:
                     parts.append(g)
             o['face'] = parts
+    # P2-707 round 2: a garment with `tris` (a dense pack mesh) is decimated once the same way, before every fit and probe
+    glo = {}
+
+    def lo_garments(gs):
+        out = []
+        for g in gs:
+            if g.get('tris') or g.get('drop'):
+                if g['id'] not in glo:
+                    glo[g['id']] = decimate_part(g, job['faceDir'])
+                out.append(glo[g['id']])
+            else:
+                out.append(g)
+        return out
+    for body in job['bodies']:
+        for o in body.get('outfits', []):
+            o['garments'] = lo_garments(o['garments'])
+    for probe in job.get('cover', {}).values():
+        probe['outfit']['garments'] = lo_garments(probe['outfit']['garments'])
     # pass 1: the covered skin of each outfit on every body of the delivery, intersected, kept conservative
     extra = {}
     keeps = {}

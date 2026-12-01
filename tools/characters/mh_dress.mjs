@@ -13,6 +13,13 @@
 //   --bodies a,b   only these delivered bodies (names without .fbx); implies --no-rows
 //   --check-only   recreate and compare only, no dressing
 //   --no-rows      dress, but leave bodies.json and wardrobe.json as they are
+//   --outfits a,b  (P2-707) only these outfits of wardrobe.json (the others' files and rows are left as they are)
+// P2-707: an outfit may name the delivered `bodies` it fits (else every body of its sex; a blend only when both its
+// sources are named), its `family` (shirt and trousers, tee and jeans, ...) and a `near` ceiling for the near level's
+// body triangles (decisions.md 2026-11-28: a dressed row's near level 14,000 with the face parts) and `blends: false`
+// (no blend row wears it: rig/crowd's 68 MB budget; a list: only those blend rows) and `except` (body rows that never
+// wear it). A garment row with
+// `tucked` sits under the bottom's waist (its layer 0, the bottom's 1; mh_dress_blender.py layer_of).
 // P2-705: every dressed body also wears the face parts (FACE_PARTS: eyes, lashes, teeth, tongue from the MakeHuman
 // system assets, CC0, downloaded once into data/characters (pinned in data/SOURCES.json, sha256 checked) and its face
 // folders unzipped into tools/characters/cache/system); the
@@ -42,7 +49,7 @@ const CREDITS = 'game/data/credits.json';
 const HAIR = 'game/data/people/hair.json';
 // the heaviest hair style's near level triangles (P2-706 acceptance)
 export const HAIR_TRIS = 4000;
-export const USAGE = 'usage: node tools/characters/mh_dress.mjs [--bodies a,b] [--check-only] [--no-rows] [--help]';
+export const USAGE = 'usage: node tools/characters/mh_dress.mjs [--bodies a,b] [--outfits a,b] [--check-only] [--no-rows] [--help]';
 export const GAP_MM = 1;
 export const NEAR_TRIS = 30000;
 export const SLOTS = ['top', 'bottom', 'feet', 'over', 'head', 'hand'];
@@ -124,13 +131,14 @@ const readJson = (rel, root = ROOT) => JSON.parse(fs.readFileSync(path.join(root
 
 /** Parses the flags; {error} on a flag it does not know. */
 export function parseArgs(argv) {
-  const out = { bodies: [], checkOnly: false, rows: true, help: false };
+  const out = { bodies: [], outfits: [], checkOnly: false, rows: true, help: false };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === '--help' || a === '-h') out.help = true;
     else if (a === '--check-only') out.checkOnly = true;
     else if (a === '--no-rows') out.rows = false;
     else if (a === '--bodies' && argv[i + 1] && !argv[i + 1].startsWith('--')) { out.bodies = argv[++i].split(',').filter(Boolean); out.rows = false; }
+    else if (a === '--outfits' && argv[i + 1] && !argv[i + 1].startsWith('--')) out.outfits = argv[++i].split(',').filter(Boolean);
     else return { error: `unknown or incomplete flag ${a}` };
   }
   return out;
@@ -185,6 +193,42 @@ export function outfitFor(wardrobe, sex) {
   return (wardrobe.outfits || []).find((o) => o.sex === sex) || (wardrobe.outfits || [])[0];
 }
 
+/**
+ * (P2-707) The outfits a plain MakeHuman row wears: every outfit of its sex whose `bodies` (delivered bases) hold its
+ * source, or both of a blend's sources; an outfit with no `bodies` fits every body of its sex. `only`: outfit ids.
+ */
+export function outfitsFor(wardrobe, b, only = []) {
+  const srcs = b.src ? [baseOf(b.src)] : b.blend ? [baseOf(b.blend.a), baseOf(b.blend.b)] : [];
+  // round 6 (decisions.md 2026-12-02 'P2-707 round 5 budgets'): `except` names the body rows that never wear an outfit
+  // (the old and thin blends poke through the whole tee); `blends` as a list lets only those blend rows wear it
+  const blendOk = (o) => !b.blend || (Array.isArray(o.blends) ? o.blends.includes(b.id) : o.blends !== false);
+  return (wardrobe.outfits || []).filter((o) => o.sex === b.sex && (!only.length || only.includes(o.id))
+    && (!Array.isArray(o.bodies) || srcs.every((s) => o.bodies.includes(s))) && blendOk(o)
+    && !(Array.isArray(o.except) && o.except.includes(b.id)));
+}
+
+/** (P2-707) The garments of an outfit for the Blender job: a `tucked` top under the bottom (layers 0 and 1). */
+export function garmentJob(wardrobe, o, mhcloOf) {
+  const item = (id) => wardrobe.items.find((r) => r.id === id);
+  const tucked = o.items.some((id) => item(id)?.tucked);
+  return o.items.map((id) => {
+    const r = item(id);
+    // round 2: the garment's layer of the cloth texture array (tools/characters/mh_cloth.mjs: wardrobe order + 1)
+    const g = { id, slot: r.slot, mhclo: mhcloOf(r), tex: wardrobe.items.indexOf(r) + 1 };
+    if (r.subdiv) g.subdiv = r.subdiv;
+    // round 2: a dense pack garment (the logo tee's modelled folds, 10,281 triangles) is decimated to `tris` once
+    if (r.tris) g.tris = r.tris;
+    // round 3: a garment's loose pieces hanging more than `drop` m off its shell (the shorts' wallet chain) are taken out
+    if (r.drop) g.drop = r.drop;
+    // round 5 (control test: the raw pack tee on the plain body is clean; our push, flare and hem smoothing tore its
+    // sleeve rolls and flared its hem): a `raw` garment keeps MPFB's fit as it is, the skin under it sinks instead
+    if (r.raw) g.raw = true;
+    if (tucked && r.slot === 'top') g.layer = 0;
+    if (tucked && r.slot === 'bottom') g.layer = 1;
+    return g;
+  });
+}
+
 const baseOf = (file) => path.basename(file, '.fbx');
 
 /**
@@ -192,16 +236,17 @@ const baseOf = (file) => path.basename(file, '.fbx');
  * id <row>_<outfit>, `body` the plain row (its clip file is shared), the scene the dressed FBX; a blend's sources
  * dressed in the blend's outfit. Returns {rows, pairs}: pairs the [delivered base, outfit id] the rows need.
  */
-export function outfitRows(bodies, wardrobe) {
+export function outfitRows(bodies, wardrobe, only = []) {
   const rows = [];
   const pairs = new Map();
   for (const b of bodies.bodies || []) {
     if (b.outfit || !(b.src || b.blend)) continue;
-    const o = outfitFor(wardrobe, b.sex);
-    if (!o) continue;
+    for (const o of outfitsFor(wardrobe, b, only)) {
     const row = { ...b, id: `${b.id}_${o.id}`, body: b.id, outfit: o.id, weight: 0 };
-    // the near level keeps the whole dressed mesh (body less the skin under the cloth, plus the garments)
-    if (Array.isArray(b.lods) && b.lods.length) row.lods = b.lods.map((l, i) => (i === 0 ? { ...l, tris: Math.max(l.tris, NEAR_TRIS) } : l));
+    if (o.family) row.family = o.family;
+    // the near level keeps the whole dressed mesh (body less the skin under the cloth, plus the garments), or (P2-707)
+    // the outfit's `near` ceiling
+    if (Array.isArray(b.lods) && b.lods.length) row.lods = b.lods.map((l, i) => (i === 0 ? { ...l, tris: o.near || Math.max(l.tris, NEAR_TRIS) } : l));
     if (b.src) {
       const f = `${baseOf(b.src)}__${o.id}.fbx`;
       delete row.src;
@@ -213,6 +258,7 @@ export function outfitRows(bodies, wardrobe) {
       for (const s of [b.blend.a, b.blend.b]) pairs.set(`${baseOf(s)}|${o.id}`, [baseOf(s), o.id]);
     }
     rows.push(row);
+    }
   }
   return { rows, pairs: [...pairs.values()] };
 }
@@ -254,10 +300,10 @@ function main() {
   const bad = [...checkWardrobe(wardrobe, licences, credits), ...checkHair(hair, licences, credits)];
   if (bad.length) { console.log(`mh_dress: wardrobe.json refused:\n  ${bad.join('\n  ')}`); process.exit(1); }
   const bodies = readJson(BODIES);
-  const { rows, pairs } = outfitRows(bodies, wardrobe);
-  const files = manifest.files.filter((f) => !args.bodies.length || args.bodies.includes(baseOf(f.name)));
+  const { rows, pairs } = outfitRows(bodies, wardrobe, args.outfits);
+  const files = manifest.files.filter((f) => (!args.bodies.length || args.bodies.includes(baseOf(f.name)))
+    && (!args.outfits.length || pairs.some((p) => p[0] === baseOf(f.name))));
   if (!files.length) { console.log(`mh_dress: no body of ${args.bodies.join(', ')} in the manifest\n${USAGE}`); process.exit(2); }
-  const item = (id) => wardrobe.items.find((r) => r.id === id);
   fs.mkdirSync(MH_SRC, { recursive: true });
   const face = args.checkOnly ? [] : faceJob(systemAssets());
   const job = { bodies: files.map((f) => {
@@ -265,10 +311,7 @@ function main() {
     const outfits = args.checkOnly ? [] : pairs.filter((p) => p[0] === base).map(([, oid]) => {
       const o = wardrobe.outfits.find((x) => x.id === oid);
       const hairOf = (h) => path.join(unzipPack(dir, licences, h.pack), 'hair', h.asset, `${h.asset}.mhclo`);
-      return { id: oid, base: `${base}__${oid}`, out: path.join(MH_SRC, `${base}__${oid}.fbx`), face: [...face, ...hairJob(hair, o.sex, hairOf)], garments: o.items.map((id) => {
-        const r = item(id);
-        return { id, slot: r.slot, mhclo: path.join(unzipPack(dir, licences, r.pack), 'clothes', r.asset, `${r.asset}.mhclo`) };
-      }) };
+      return { id: oid, base: `${base}__${oid}`, out: path.join(MH_SRC, `${base}__${oid}.fbx`), face: [...face, ...hairJob(hair, o.sex, hairOf)], garments: garmentJob(wardrobe, o, (r) => path.join(unzipPack(dir, licences, r.pack), 'clothes', r.asset, `${r.asset}.mhclo`)) };
     });
     return { name: base, fbx: path.join(dir, f.name), settings: f.settings, outfits };
   }) };
@@ -277,21 +320,21 @@ function main() {
     job.cover = {};
     for (const oid of new Set(pairs.map((p) => p[1]))) {
       const o = wardrobe.outfits.find((x) => x.id === oid);
-      job.cover[oid] = { outfit: { id: oid, base: `cover__${oid}`, out: '', garments: o.items.map((id) => {
-        const r = item(id);
-        return { id, slot: r.slot, mhclo: path.join(unzipPack(dir, licences, r.pack), 'clothes', r.asset, `${r.asset}.mhclo`) };
-      }) }, bodies: manifest.files.map((f) => ({ name: baseOf(f.name), settings: f.settings })) };
+      // P2-707: an outfit made for some bodies is probed on those (and a blend's sources) only
+      const probe = manifest.files.filter((f) => !Array.isArray(o.bodies) || o.bodies.includes(baseOf(f.name)));
+      job.cover[oid] = { outfit: { id: oid, base: `cover__${oid}`, out: '', garments: garmentJob(wardrobe, o, (r) => path.join(unzipPack(dir, licences, r.pack), 'clothes', r.asset, `${r.asset}.mhclo`)) },
+        bodies: probe.map((f) => ({ name: baseOf(f.name), settings: f.settings })) };
     }
   }
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'mh_dress_'));
   job.faceDir = path.join(tmp, 'face');
   fs.writeFileSync(path.join(tmp, 'job.json'), JSON.stringify(job));
   const r = spawnSync(BLENDER, ['-b', '-P', PY, '--', path.join(tmp, 'job.json'), path.join(tmp, 'out.json')],
-    { cwd: ROOT, encoding: 'utf8', timeout: 1800000, maxBuffer: 256 * 1024 * 1024 });
+    { cwd: ROOT, encoding: 'utf8', timeout: 5400000, maxBuffer: 256 * 1024 * 1024 });
   if (!fs.existsSync(path.join(tmp, 'out.json'))) { console.log(`mh_dress: Blender failed (exit ${r.status})\n${(r.stdout + r.stderr).slice(-3000)}`); process.exit(1); }
   const res = JSON.parse(fs.readFileSync(path.join(tmp, 'out.json'), 'utf8'));
   const out = res.rows;
-  for (const [oid, n] of Object.entries(res.cover || {})) console.log(`cover ${oid}: ${n} skin vertices under the cloth on 80 percent or more of the ${manifest.files.length} bodies removed, ${(res.kept || {})[oid] ?? 0} kept out of the delete groups as they show at an opening (${res.coverSeconds} s for every cover pass)`);
+  for (const [oid, n] of Object.entries(res.cover || {})) console.log(`cover ${oid}: ${n} skin vertices under the cloth on 80 percent or more of the ${(job.cover[oid] || {}).bodies?.length ?? manifest.files.length} bodies it fits removed, ${(res.kept || {})[oid] ?? 0} kept out of the delete groups as they show at an opening (${res.coverSeconds} s for every cover pass)`);
   fs.rmSync(tmp, { recursive: true, force: true });
   let fails = 0;
   let dressed = 0;
@@ -315,9 +358,13 @@ function main() {
   console.log(`mh_dress: ${out.length - fails} of ${out.length} bodies recreated within ${GAP_MM} mm; ${dressed} dressed files in ${secs} s`);
   if (fails) process.exit(1);
   if (args.rows && !args.checkOnly) {
+    const ran = new Set(pairs.map((p) => p[1]));
     for (const it of wardrobe.items) {
       const used = wardrobe.outfits.filter((o) => o.items.includes(it.id)).map((o) => o.id);
-      it.fits = [...new Set(out.flatMap((b) => (b.outfits || []).filter((o) => used.includes(o.id)).map(() => b.name)))].sort();
+      // P2-707: a run of some outfits leaves the fits of garments it did not dress
+      if (!used.some((u) => ran.has(u))) continue;
+      const now = out.flatMap((b) => (b.outfits || []).filter((o) => used.includes(o.id)).map(() => b.name));
+      it.fits = [...new Set([...(args.outfits.length ? it.fits || [] : []), ...now])].sort();
     }
     fs.writeFileSync(path.join(ROOT, WARDROBE), `${JSON.stringify(wardrobe, null, 2)}\n`);
     const next = upsertRows(bodies, rows);
