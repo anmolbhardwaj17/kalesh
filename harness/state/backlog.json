@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T20:15:43.243Z",
+  "updated": "2026-12-01T20:15:43.473Z",
   "phases": [
     {
       "id": "P0",
@@ -17703,7 +17703,7 @@
     },
     {
       "id": "P2-378",
-      "phase": "P2",
+      "phase": "P2X",
       "title": "PD-07 dressing, wires and parked two-wheelers by recipe, with the M01 gali shortcut and the M04 gali route kept drivable",
       "desc": "Replan RP-73. Zone PD-07. Add a pd07 ring to harness/data/dressing.json from the pd07 blueprint per100m.props (recipes, points, wires on the P2-353 pole and bay system: dense bundles over the lanes, every line 5.8 m over a lane where traffic runs and 3 m over the ground), goods spill at the shop fronts, the delta kinds that passed. Two input-only route scenarios: route_m01_gali_shortcut (an auto from the PD-01 side through the Kagazi Bazaar lanes toward Ajmeri Gate, the M01 shortcut) and route_m04_galis (a scooter out of the bazaar lanes). The dressing must never block them: a prop that does is moved, not the route. Checks: zone_report.mjs --zone PD-07, the dressing test, the two routes once; no verify --quick (checkpoint). Pillar: Filmi, never cheap (the shortcut and the getaway), and The city opens up.",
       "accept": [
