@@ -567,9 +567,12 @@
       "sex": "m",
       "near": 20000,
       "except": [
-        "mh_mix_old_thin_m"
+        "mh_mix_old_thin_m",
+        "mh_male_muscle",
+        "mh_mix_male_heavy50",
+        "mh_mix_middle_heavy"
       ],
-      "_note": "P2-707 round 6 (decisions.md 2026-12-02 P2-707 round 5 budgets): the whole pack tee, near 20,000; the old and thin blend pokes through it (15 mm underarm) and wears o3m"
+      "_note": "P2-707 round 6 (decisions.md 2026-12-02 P2-707 round 5 budgets): the whole pack tee, near 20,000; the old and thin blend pokes through it (15 mm underarm) and wears o3m. P2-778: the muscle body and the two heavy blends never wore it on the street (weight 0, read by no test or scenario): their rows retired for the rig/crowd budget, kept off a later dress run"
     },
     {
       "id": "o1f",
@@ -583,7 +586,7 @@
       "except": [
         "mh_mix_old_thin_f"
       ],
-      "_note": "P2-707 round 6: the old and thin blend pokes through the whole tee (4.6 mm underarm); set 1 has no other top for women, so it has no dressed row until one exists"
+      "_note": "P2-707 round 6: the old and thin blend pokes through the whole tee (4.6 mm underarm), so it never wears it. P2-778: that blend's row, the kid's, the muscle woman's and the 75 percent female blend's (none drawn on the street, none read by a test or scenario) retired for the rig/crowd budget; the except stays for the blend's row if it comes back"
     },
     {
       "id": "o2m",
@@ -735,11 +738,8 @@
       ],
       "near": 13000,
       "blends": false,
-      "except": [
-        "mh_male_old"
-      ],
       "look": "kurta_pyjama",
-      "_note": "P2-712 run 4: off the old male body (except) until its pale hip patch in a stride is fixed; the row stays built. The old city kurta-pyjama on the six adult male bodies, the teen and the kid boy (looks.json old_city shares kurta_pyjama to the m/teen and m/kid bands too)"
+      "_note": "P2-778: back on the old male body (P2-712 run 4 kept it off for a pale hip patch in a stride: beside each slit top the tuck measured the pyjama against the slit's side strip, so it stood at the kurta's outside; mh_dress_blender.py radial_tuck). The old city kurta-pyjama on the six adult male bodies, the teen and the kid boy (looks.json old_city shares kurta_pyjama to the m/teen and m/kid bands too)"
     },
     {
       "id": "o8f",
