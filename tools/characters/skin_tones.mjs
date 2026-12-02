@@ -136,7 +136,11 @@ async function main() {
   console.log(`SKIN worst ${Math.round(worst * 1000) / 10}% of the two faces' mean (within ${TOLERANCE * 100}: ${worst <= TOLERANCE ? 'pass' : 'FAIL'}); worst single face ${Math.round(worstFace * 1000) / 10}%`);
   // each face's own cheek against every swatch (criterion 4 of P2-738: both within 10 percent)
   console.log(`SKIN worst single face ${Math.round(worstFace * 1000) / 10}% (each face within ${TOLERANCE * 100}: ${worstFace <= TOLERANCE ? 'pass' : 'FAIL'})`);
-  if (args.includes('--calibrate')) {
+  // P2-782: the ramp is measured skin albedo (tones.json albedo rows); fitting it onto the photo cheeks drew the deep
+  // half near black (owner note mmx5o5jp1), so --calibrate runs only with --force-photo-fit
+  if (args.includes('--calibrate') && !args.includes('--force-photo-fit')) {
+    console.log('SKIN --calibrate is retired (P2-782): looks.json skinTones is the albedo of tones.json, not a fit onto photo cheeks; pass --force-photo-fit to run the old fit');
+  } else if (args.includes('--calibrate')) {
     // the per sex trims first (each face onto the swatch), then the ramp on the two faces' mean as the trims will draw it
     const tr = sexTrim(rows.map((r) => ({ sw: r.swatchLuma, male: r.male, female: r.female })));
     const gain = looks.skinSexGain || { m: 1, f: 1 };
