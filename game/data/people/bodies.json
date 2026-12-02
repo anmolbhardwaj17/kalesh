@@ -112,35 +112,6 @@
       "mixamo": true
     },
     {
-      "id": "mh_kid",
-      "src": "kid.fbx",
-      "scene": "res://characters/mh_src/kid.fbx",
-      "paint": "look",
-      "sex": "f",
-      "standIn": false,
-      "retarget": true,
-      "weight": 0,
-      "parts": false,
-      "lods": [
-        {
-          "tris": 26756,
-          "to": 8
-        },
-        {
-          "tris": 3500,
-          "to": 40
-        },
-        {
-          "tris": 1000,
-          "to": 135
-        }
-      ],
-      "aimHands": true,
-      "aimShoulders": true,
-      "group": "kid",
-      "mixamo": true
-    },
-    {
       "id": "mh_kid_boy",
       "src": "kid_boy.fbx",
       "scene": "res://characters/mh_src/kid_boy.fbx",
@@ -463,35 +434,6 @@
       "mixamo": true
     },
     {
-      "id": "mh_female_muscle",
-      "src": "female_muscle.fbx",
-      "scene": "res://characters/mh_src/female_muscle.fbx",
-      "paint": "look",
-      "sex": "f",
-      "standIn": false,
-      "retarget": true,
-      "weight": 0,
-      "parts": false,
-      "lods": [
-        {
-          "tris": 26756,
-          "to": 8
-        },
-        {
-          "tris": 3500,
-          "to": 40
-        },
-        {
-          "tris": 1000,
-          "to": 135
-        }
-      ],
-      "aimHands": true,
-      "aimShoulders": true,
-      "group": "woman",
-      "mixamo": true
-    },
-    {
       "id": "mh_male_middle",
       "src": "male_middle.fbx",
       "scene": "res://characters/mh_src/male_middle.fbx",
@@ -582,38 +524,6 @@
       "mixamo": true
     },
     {
-      "id": "mh_mix_mf75",
-      "blend": {
-        "a": "male.fbx",
-        "b": "female.fbx",
-        "w": 0.75
-      },
-      "paint": "look",
-      "sex": "f",
-      "standIn": false,
-      "retarget": true,
-      "weight": 0,
-      "parts": false,
-      "lods": [
-        {
-          "tris": 26756,
-          "to": 8
-        },
-        {
-          "tris": 3500,
-          "to": 40
-        },
-        {
-          "tris": 1000,
-          "to": 135
-        }
-      ],
-      "aimHands": true,
-      "aimShoulders": true,
-      "group": "woman",
-      "mixamo": true
-    },
-    {
       "id": "mh_mix_male_heavy50",
       "blend": {
         "a": "male.fbx",
@@ -675,38 +585,6 @@
       "aimHands": true,
       "aimShoulders": true,
       "group": "man",
-      "mixamo": true
-    },
-    {
-      "id": "mh_mix_old_thin_f",
-      "blend": {
-        "a": "female_old.fbx",
-        "b": "female_thin.fbx",
-        "w": 0.5
-      },
-      "paint": "look",
-      "sex": "f",
-      "standIn": false,
-      "retarget": true,
-      "weight": 0,
-      "parts": false,
-      "lods": [
-        {
-          "tris": 26756,
-          "to": 8
-        },
-        {
-          "tris": 3500,
-          "to": 40
-        },
-        {
-          "tris": 1000,
-          "to": 135
-        }
-      ],
-      "aimHands": true,
-      "aimShoulders": true,
-      "group": "woman",
       "mixamo": true
     },
     {
@@ -802,37 +680,6 @@
       "body": "mh_female",
       "outfit": "o1f",
       "dressed": "female__o1f.fbx"
-    },
-    {
-      "id": "mh_kid_o1f",
-      "scene": "res://characters/mh_src/kid__o1f.fbx",
-      "paint": "look",
-      "sex": "f",
-      "standIn": false,
-      "retarget": true,
-      "weight": 0,
-      "parts": false,
-      "lods": [
-        {
-          "tris": 13000,
-          "to": 8
-        },
-        {
-          "tris": 3500,
-          "to": 40
-        },
-        {
-          "tris": 1000,
-          "to": 135
-        }
-      ],
-      "aimHands": true,
-      "aimShoulders": true,
-      "group": "kid",
-      "mixamo": true,
-      "body": "mh_kid",
-      "outfit": "o1f",
-      "dressed": "kid__o1f.fbx"
     },
     {
       "id": "mh_kid_boy_o1m",
@@ -1148,68 +995,6 @@
       "dressed": "female_thin__o1f.fbx"
     },
     {
-      "id": "mh_male_muscle_o1m",
-      "scene": "res://characters/mh_src/male_muscle__o1m.fbx",
-      "paint": "look",
-      "sex": "m",
-      "standIn": false,
-      "retarget": true,
-      "weight": 0,
-      "parts": false,
-      "lods": [
-        {
-          "tris": 20000,
-          "to": 8
-        },
-        {
-          "tris": 3500,
-          "to": 40
-        },
-        {
-          "tris": 1000,
-          "to": 135
-        }
-      ],
-      "aimHands": true,
-      "aimShoulders": true,
-      "group": "man",
-      "mixamo": true,
-      "body": "mh_male_muscle",
-      "outfit": "o1m",
-      "dressed": "male_muscle__o1m.fbx"
-    },
-    {
-      "id": "mh_female_muscle_o1f",
-      "scene": "res://characters/mh_src/female_muscle__o1f.fbx",
-      "paint": "look",
-      "sex": "f",
-      "standIn": false,
-      "retarget": true,
-      "weight": 0,
-      "parts": false,
-      "lods": [
-        {
-          "tris": 13000,
-          "to": 8
-        },
-        {
-          "tris": 3500,
-          "to": 40
-        },
-        {
-          "tris": 1000,
-          "to": 135
-        }
-      ],
-      "aimHands": true,
-      "aimShoulders": true,
-      "group": "woman",
-      "mixamo": true,
-      "body": "mh_female_muscle",
-      "outfit": "o1f",
-      "dressed": "female_muscle__o1f.fbx"
-    },
-    {
       "id": "mh_male_middle_o1m",
       "scene": "res://characters/mh_src/male_middle__o1m.fbx",
       "paint": "look",
@@ -1303,108 +1088,6 @@
       "group": "man",
       "mixamo": true,
       "body": "mh_mix_mf25",
-      "outfit": "o1m"
-    },
-    {
-      "id": "mh_mix_mf75_o1f",
-      "blend": {
-        "a": "male__o1f.fbx",
-        "b": "female__o1f.fbx",
-        "w": 0.75
-      },
-      "paint": "look",
-      "sex": "f",
-      "standIn": false,
-      "retarget": true,
-      "weight": 0,
-      "parts": false,
-      "lods": [
-        {
-          "tris": 13000,
-          "to": 8
-        },
-        {
-          "tris": 3500,
-          "to": 40
-        },
-        {
-          "tris": 1000,
-          "to": 135
-        }
-      ],
-      "aimHands": true,
-      "aimShoulders": true,
-      "group": "woman",
-      "mixamo": true,
-      "body": "mh_mix_mf75",
-      "outfit": "o1f"
-    },
-    {
-      "id": "mh_mix_male_heavy50_o1m",
-      "blend": {
-        "a": "male__o1m.fbx",
-        "b": "male_heavy__o1m.fbx",
-        "w": 0.5
-      },
-      "paint": "look",
-      "sex": "m",
-      "standIn": false,
-      "retarget": true,
-      "weight": 0,
-      "parts": false,
-      "lods": [
-        {
-          "tris": 20000,
-          "to": 8
-        },
-        {
-          "tris": 3500,
-          "to": 40
-        },
-        {
-          "tris": 1000,
-          "to": 135
-        }
-      ],
-      "aimHands": true,
-      "aimShoulders": true,
-      "group": "man",
-      "mixamo": true,
-      "body": "mh_mix_male_heavy50",
-      "outfit": "o1m"
-    },
-    {
-      "id": "mh_mix_middle_heavy_o1m",
-      "blend": {
-        "a": "male_middle__o1m.fbx",
-        "b": "male_heavy__o1m.fbx",
-        "w": 0.5
-      },
-      "paint": "look",
-      "sex": "m",
-      "standIn": false,
-      "retarget": true,
-      "weight": 0,
-      "parts": false,
-      "lods": [
-        {
-          "tris": 20000,
-          "to": 8
-        },
-        {
-          "tris": 3500,
-          "to": 40
-        },
-        {
-          "tris": 1000,
-          "to": 135
-        }
-      ],
-      "aimHands": true,
-      "aimShoulders": true,
-      "group": "man",
-      "mixamo": true,
-      "body": "mh_mix_middle_heavy",
       "outfit": "o1m"
     },
     {

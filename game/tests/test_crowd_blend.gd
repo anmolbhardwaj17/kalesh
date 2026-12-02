@@ -14,8 +14,9 @@ const MH_SRC := "res://characters/mh_src/"
 ## rig/crowd may hold this many bytes: 40 MB (P2-702), 55 MB since the outfit rows (P2-703, decisions.md 2026-12-01
 ## 'rig/crowd budget'; back under 40 when the plain grey rows retire at the swap, plan P2-697 step 10), 68 MB while the
 ## pack tees are fitted whole (decisions.md 2026-12-02 'P2-707 round 5 budgets', until P2-712's authored garments), 75 MB
-## with the kurta rows of the men (P2-712) and the women (P2-777; decisions.md 2026-12-02 'P2-777 rig budget').
-const BUDGET := 75000000
+## with the kurta rows of the men (P2-712) and the women (P2-777; decisions.md 2026-12-02 'P2-777 rig budget'), 65 MB
+## again since P2-778 retired ten rows nothing draws or reads (decisions.md 2026-12-02 'P2-778 rig/crowd back to 65 MB').
+const BUDGET := 65000000
 
 var t
 
@@ -122,8 +123,10 @@ func test_every_makehuman_row_is_built_delhi_tall_and_walks_planted() -> void:
 	var heights: Dictionary = data.get("heights", {})
 	# the plain rows (P2-703's outfit rows share their body's clip file: test_mh_dress.gd)
 	var rows := (data.bodies as Array).filter(func(b: Dictionary) -> bool: return (b.has("src") or b.has("blend")) and not b.has("outfit"))
-	t.ok(rows.filter(func(b: Dictionary) -> bool: return b.has("src")).size() == 17, "17 delivered bodies are rows")
-	t.ok(rows.filter(func(b: Dictionary) -> bool: return b.has("blend")).size() >= 6, "6 or more blends are rows")
+	# P2-778: the kid and the muscle woman (no outfit row, nothing reads them) left the 17 delivered bodies' rows, the
+	# 75 percent female and the old thin female blend the blends' (decisions.md 2026-12-02 'P2-778 rig/crowd back to 65 MB')
+	t.ok(rows.filter(func(b: Dictionary) -> bool: return b.has("src")).size() == 15, "15 delivered bodies are rows")
+	t.ok(rows.filter(func(b: Dictionary) -> bool: return b.has("blend")).size() >= 4, "4 or more blends are rows")
 	var clip_files := {}
 	for b: Dictionary in rows:
 		t.ok(float(b.get("weight", 1.0)) == 0.0, "%s keeps weight 0 until the swap (step 10)" % b.id)
@@ -147,4 +150,4 @@ func test_every_makehuman_row_is_built_delhi_tall_and_walks_planted() -> void:
 		for f in dir.get_files():
 			if f.ends_with(".res"):
 				total += FileAccess.open(str(data.out) + f, FileAccess.READ).get_length()
-	t.ok(total > 0 and total <= BUDGET, "rig/crowd holds %.2f MB (75 or less)" % (total / 1e6))
+	t.ok(total > 0 and total <= BUDGET, "rig/crowd holds %.2f MB (65 or less)" % (total / 1e6))
