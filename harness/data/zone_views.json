@@ -65,8 +65,8 @@
     "in_view": { "day": [8, 20], "dusk": [10, 24], "night": [2, 8] },
     "_in_view_by_view": "pd01_south_drive looks at the stop line: counted over whole signal cycles with the red queue (decisions.md 2026-11-20)",
     "in_view_by_view": { "pd01_south_drive": { "day": [8, 26], "dusk": [10, 30] } },
-    "_whole_cycle": "P2-307 (decisions.md 2026-11-26): its median over one whole signal cycle after the 2 minute run",
-    "whole_cycle": ["pd01_market_fp_n"],
+    "_whole_cycle": "P2-307 (decisions.md 2026-11-26): its median over one whole signal cycle after the 2 minute run; P2-792: pd01_south_drive too, as decisions.md 2026-11-20 meant (its 30 s window measured the phase it landed in: medians 23 to 29 on one commit and one seed)",
+    "whole_cycle": ["pd01_market_fp_n", "pd01_south_drive"],
     "mix": { "auto": [25, 35], "two_wheeler": [30, 40], "car": [15, 25], "erick": [5, 15] },
     "_flow": "P2-444 (owner 2026-11-26, the dense Chowk and crossing): 40 to 70 a carriageway in 2 minutes, was 30 to 60",
     "flow": [40, 70],
@@ -80,14 +80,14 @@
      "pd01_crossing_chowk": "chowk", "pd01_chowk_mouth_w": "chowk", "pd01_chowk_to_fort": "chowk",
      "pd01_to_lahori": "forecourt", "pd01_stand": "stand", "pd01_south_drive": "other"
     },
-    "_ranges": "[min, max] people in view, and the least walking. P2-444 (owner 2026-11-26: the Chowk is a dense place): Chowk views 40 to 90 by day, were 30 to 70. P2-779: market views 25 to 55 by day (dusk 1.2 times: 30 to 66), were 50 and 60: the stall market of P2-772 brings its sellers, up to 3 in pd01_fortside_to_market (decisions.md 2026-12-02 P2-779)",
+    "_ranges": "[min, max] people in view, and the least walking. P2-444 (owner 2026-11-26: the Chowk is a dense place): Chowk views 40 to 90 by day, were 30 to 70. P2-779: market views 25 to 55 by day (dusk 1.2 times: 30 to 66), were 50 and 60: the stall market of P2-772 brings its sellers, up to 3 in pd01_fortside_to_market (decisions.md 2026-12-02 P2-779). P2-792: the market of P2-772 round 2 is 28 stalls, 24 sellers in pd01_fortside_to_market; the ranges count the street crowd and the stall sellers (people_checks.gd is_seller, one per open stall) are printed apart, so market views are P2-444's 25 to 50 by day again (dusk 30 to 60) (decisions.md 2026-12-03 P2-792)",
     "ranges": {
-     "day": { "market": [25, 55, 10], "chowk": [40, 90, 0], "forecourt": [30, 80, 0] },
-     "dusk": { "market": [30, 66, 12], "chowk": [48, 108, 0], "forecourt": [36, 96, 0] },
+     "day": { "market": [25, 50, 10], "chowk": [40, 90, 0], "forecourt": [30, 80, 0] },
+     "dusk": { "market": [30, 60, 12], "chowk": [48, 108, 0], "forecourt": [36, 96, 0] },
      "night": { "market": [3, 12, 0], "forecourt": [0, 10, 0] }
     }
    },
-   "row11": { "corridor": { "day": [80, 160] }, "_corridor": "P2-444; P2-779: 160, was 150 (the 7 stall sellers of P2-772 in the corridor)" },
+   "row11": { "corridor": { "day": [80, 150] }, "_corridor": "P2-444; P2-779: 160, was 150 (the 7 stall sellers of P2-772 in the corridor); P2-792: 150 again, the corridor's crowd less its stall sellers (printed apart)" },
    "row12": { "day": { "pigeon": [6, null] }, "night": { "dog": [1, 3] } },
    "row13": {
     "min_s": 55,

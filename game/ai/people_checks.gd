@@ -23,7 +23,7 @@ static func _head(p: Dictionary) -> Vector3:
 static func info(pp: Node, list := false) -> Dictionary:
 	var hour: float = DayClock.hour
 	var out := {"zone": pp.zone_id, "state": pp.state, "ready": pp.awake, "hour": hour, "light": Spots.light_name(hour), "error": pp.error,
-		"alive": pp.people.size(), "walking": 0, "standing": 0, "sitting": 0, "waiting": 0, "corridor": 0,
+		"alive": pp.people.size(), "walking": 0, "standing": 0, "sitting": 0, "waiting": 0, "corridor": 0, "sellers": 0, "corridorSellers": 0,
 		"byPose": {}, "byStand": {}, "byPath": {}, "sex": {"m": 0, "f": 0}, "age": {}, "looks": {}, "standIns": true, "byKind": {}, "byOutfit": {}}
 	if pp.bodies == null:
 		return out
@@ -56,8 +56,13 @@ static func info(pp: Node, list := false) -> Dictionary:
 		out.byOutfit[outfit] = int(out.byOutfit.get(outfit, 0)) + 1
 		keys[str(p.key)] = true
 		var at: Vector3 = p.pos
+		var sells := is_seller(pp, p)
+		if sells:
+			out.sellers += 1
 		if pp._corridor.size() >= 3 and Geometry2D.is_point_in_polygon(Vector2(at.x, at.z), pp._corridor):
 			out.corridor += 1
+			if sells:
+				out.corridorSellers += 1
 	out["distinct"] = keys.size()
 	out["clones"] = clones(pp)
 	out["want"] = wants(pp, hour)
@@ -174,10 +179,17 @@ static func _look_row(pp: Node, id: int, p: Dictionary, from: Vector3, kind: Str
 		"pos": [snappedf(at.x, 0.01), snappedf(at.y, 0.01), snappedf(at.z, 0.01)]}
 
 
-## People the camera sees by the counting rule: {count, walking, standing, sitting, reach, byStand, byPath, camera}.
+## (P2-792) True for a stall's seller (people_layout.gd _stall: a stand of one with the id stall_<n>), one per open stall
+## of the street dressing: the stall market's own people, counted apart from the street's crowd in the view ranges.
+static func is_seller(pp: Node, p: Dictionary) -> bool:
+	return str(p.kind) == "stand" and str(pp.stands[int(p.stand)].def.id).begins_with("stall_")
+
+
+## People the camera sees by the counting rule: {count, sellers, walking, standing, sitting, reach, byStand, byPath, camera}.
+## `sellers` (P2-792): of `count`, the stall sellers (is_seller), which the view ranges count apart from the crowd.
 ## `looks` (P2-768): also `looks`, a _look_row for each person counted.
 static func in_view(pp: Node, reach := 80.0, list := false, looks := false) -> Dictionary:
-	var out := {"count": 0, "walking": 0, "standing": 0, "sitting": 0, "reach": reach, "hidden": 0, "hiddenBy": {}, "hiddenAt": [], "far": 0, "byStand": {}, "byPath": {},
+	var out := {"count": 0, "sellers": 0, "walking": 0, "standing": 0, "sitting": 0, "reach": reach, "hidden": 0, "hiddenBy": {}, "hiddenAt": [], "far": 0, "byStand": {}, "byPath": {},
 		"light": Spots.light_name(DayClock.hour), "alive": pp.people.size(), "byKind": {}, "byOutfit": {}, "gap": 0, "looks": []}
 	var cam: Camera3D = pp.get_viewport().get_camera_3d()
 	if cam == null or pp.bodies == null:
@@ -211,6 +223,8 @@ static func in_view(pp: Node, reach := 80.0, list := false, looks := false) -> D
 					"hit": [snappedf(hp.x, 0.01), snappedf(hp.y, 0.01), snappedf(hp.z, 0.01)]})
 			continue
 		out.count += 1
+		if is_seller(pp, p):
+			out.sellers += 1
 		var kind := body_kind(pp, str(p.body))
 		out.byKind[kind] = int(out.byKind.get(kind, 0)) + 1
 		# P2-712 run 3: the outfit each person in view wears (the dressed row's suffix, mh_<body>_<outfit>)
