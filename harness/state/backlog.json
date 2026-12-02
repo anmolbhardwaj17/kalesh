@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-02T11:48:30.839Z",
+  "updated": "2026-12-02T12:24:51.837Z",
   "phases": [
     {
       "id": "P0",
@@ -29146,7 +29146,8 @@
       "status": "todo",
       "attempts": 0,
       "notes": [
-        "From P2-779 (2026-12-02): golden_pd01_people_cost read 0.96 ms at market_fp_n, 1.32 at crossing_chowk, 0.73 at to_lahori against the 0.6 ms budget (2026-12-01: 0.37, 0.80, 0.30), maybe shared GPU with lane2; likely cost per body from the P2-712 and P2-777 garments. Measure in the quiet window."
+        "From P2-779 (2026-12-02): golden_pd01_people_cost read 0.96 ms at market_fp_n, 1.32 at crossing_chowk, 0.73 at to_lahori against the 0.6 ms budget (2026-12-01: 0.37, 0.80, 0.30), maybe shared GPU with lane2; likely cost per body from the P2-712 and P2-777 garments. Measure in the quiet window.",
+        "From P2-345 (2026-12-02): golden_pd01_life fails its traffic tick line under load both with the Bichhoo on (2.143 ms mean, one 251 ms tick) and off (1.817 ms, worst 105 ms) against 1.0 ms; rerun on and off in the quiet window, and check the single 251 ms tick (first-use material or near body build at spawn)."
       ],
       "created": "2026-12-01T20:11:00.014Z",
       "type": "system",
