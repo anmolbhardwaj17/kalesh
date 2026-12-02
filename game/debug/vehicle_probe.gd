@@ -33,6 +33,8 @@
 ##                           between the vehicle and the camera; {on: false} stops and answers the numbers; P2-342:
 ##                           opts.ahead (m) also counts the frames where the road point that far ahead is off screen
 ##                           (aheadOffFrames, aheadWorst)
+##   bumps {on}              P2-769 (game/debug/bump_probe.gd): the player vehicle's touches with traffic and parked
+##                           vehicles each sim tick; {on: false} stops and answers {ticks, contactTicks, touches, list}
 extends Node
 
 const Course := preload("res://bench/physics/course.gd")
@@ -43,6 +45,7 @@ const FeelRoutes := preload("res://debug/feel_routes.gd")
 const RideRoutes := preload("res://debug/ride_routes.gd")
 const Vehicle := preload("res://vehicles/vehicle.gd")
 const PlatformCars := preload("res://vehicles/platform/platform_cars.gd")
+const BumpProbe := preload("res://debug/bump_probe.gd")
 const ACTIONS := ["throttle", "brake", "steer_left", "steer_right", "handbrake"]
 
 var _rec := false
@@ -110,7 +113,16 @@ func hook(a: Array) -> Dictionary:
 				return {"ok": true, "result": {"recording": true}}
 			_rec = false
 			return {"ok": true, "result": _rec_out}
-	return {"ok": false, "error": "vehicle(cmd): unknown cmd %s (info, use, run, cost, camrec)" % cmd}
+		"bumps":
+			var bp := get_node_or_null("Bumps") as BumpProbe
+			if bp == null:
+				bp = BumpProbe.new()
+				bp.name = "Bumps"
+				add_child(bp)
+			if bool(o.get("on", false)):
+				return {"ok": true, "result": bp.start(v as RigidBody3D)}
+			return {"ok": true, "result": bp.stop()}
+	return {"ok": false, "error": "vehicle(cmd): unknown cmd %s (info, use, run, cost, camrec, bumps)" % cmd}
 
 
 func info(v: Node) -> Dictionary:

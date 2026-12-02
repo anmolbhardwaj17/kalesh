@@ -82,6 +82,10 @@ uniform vec4 rim_tint : source_color = vec4(0.0);
 // The build sheet's paint finish (P2-343): 0 solid (the gloss as before), 1 metallic (a flake sheen), 2 matt.
 uniform int paint_finish = 0;
 uniform bool lamps_live = false;
+// (P2-769) a traffic car whose file gives its head lamps no light piece (one flat grey, the Desire's): the share of the
+// head lamp light every low beam piece gives at night, so the lamp reads lit; 0 keeps the light pieces alone
+// (pack_models.gd head_floor; the file's re-export, BLENDER_TASKS.md E3, ends it)
+uniform float head_floor = 0.0;
 uniform float lamp_low = -1.0;
 uniform float lamp_high = 0.0;
 uniform float lamp_brake = 0.0;
@@ -511,12 +515,18 @@ void fragment() {
 		spec = 0.8;
 		// a traffic car's head lamps by the night (an imported file's on its light pieces only, and never a brake or
 		// indicator piece)
-		emit = vec3(1.0, 0.93, 0.78) * 2.2 * kit_night * (lamp_mask ? lamp_lit(v_lin) * step(v_role, 1.5) * step(0.5, v_role) : 1.0) * (1.0 - v_dead);
+		emit = vec3(1.0, 0.93, 0.78) * 2.2 * kit_night * (lamp_mask ? max(lamp_lit(v_lin), head_floor) * step(v_role, 1.5) * step(0.5, v_role) : 1.0) * (1.0 - v_dead);
+		// (P2-769) an imported file's tail and brake piece that its parts map left in the head lamp class (the Ekko's
+		// grey reflectors behind the rear glass, role 3) glows as a tail lamp: the role says what the light is
+		emit += vec3(1.0, 0.08, 0.04) * 1.2 * kit_night * (lamp_mask ? lamp_lit(v_lin) * step(abs(v_role - 3.0), 0.5) : 0.0) * (1.0 - v_dead);
 	} else if (c == 6) {
 		rough = 0.15;
 		emit = vec3(1.0, 0.08, 0.04) * 1.2 * kit_night * (lamp_mask ? lamp_lit(v_lin) * step(abs(v_role - 3.0), 0.5) : 1.0) * (1.0 - v_dead);
 	} else if (c == 7) {
 		rough = 0.15;
+		// (P2-769) an imported file's low beam piece that its parts map left in the amber class (the Aalu's projector
+		// and strip, role 1) lights as a head lamp by night: the role says what the light is
+		emit = vec3(1.0, 0.93, 0.78) * 2.2 * kit_night * (lamp_mask ? lamp_lit(v_lin) * step(abs(v_role - 1.0), 0.5) : 0.0) * (1.0 - v_dead);
 	} else if (c == 8) {
 		rough = 0.45;
 	} else if (c == 9) {

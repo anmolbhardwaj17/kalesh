@@ -10,6 +10,7 @@ const Zone := preload("res://ai/traffic_zone.gd")
 const Signals := preload("res://ai/traffic_signals.gd")
 const Habits := preload("res://ai/traffic_habits.gd")
 const TG := preload("res://ai/traffic_geo.gd")
+const Audit := preload("res://ai/traffic_audit.gd")
 const Standins := preload("res://vehicles/vehicle_standins.gd")
 const KitGeo := preload("res://scenes/standin/geo.gd")
 const PropLib := preload("res://world/props/prop_library.gd")
@@ -476,3 +477,73 @@ func test_parked_erickshaw_draws_the_model() -> void:
 	t.ok(box.end.x <= float(dims[0]) * 0.5 + 0.01 and box.position.x >= -float(dims[0]) * 0.5 - 0.01
 		and absf(box.position.z) <= float(dims[2]) * 0.5 + 0.01 and box.end.z <= float(dims[2]) * 0.5 + 0.01,
 		"the sagging curtains and the stickers stay inside its dims (%s)" % box)
+
+
+## The traffic node as the audit reads it: the bodies, the audit and the clock.
+class AuditHost extends Node:
+	var bodies: Array = []
+	var audit: Dictionary = {}
+	var now := 0.0
+
+
+## (P2-769) The slide count (traffic_audit.gd slides): a body whose rear axle moves along its heading is not counted, one
+## pushed sideways (standing, or at a slant over 12 degrees) is, and a put down far away is not.
+func test_a_body_sliding_sideways_is_counted() -> void:
+	var host := AuditHost.new()
+	host.audit = Audit.fresh()
+	var a := _body(0, 0)
+	a["dp"] = Vector3(0, 0, 0)
+	a["hd"] = Vector3(0, 0, -1)
+	a["kind"] = "bus"
+	host.bodies = [a]
+	Audit.slides(host, 1)
+	a.dp = Vector3(0.02, 0, -1.0)
+	Audit.slides(host, 1)
+	t.ok(int(host.audit.slides) == 0, "a body driving on (1 m ahead, 2 cm across) does not slide")
+	a.dp = Vector3(0.32, 0, -1.0)
+	Audit.slides(host, 1)
+	t.ok(int(host.audit.slides) == 1 and float(host.audit.slideMaxM) >= 0.29, "a body pushed 0.3 m sideways while standing slides (%s)" % [host.audit.slideList])
+	a.dp = Vector3(0.62, 0, -2.0)
+	Audit.slides(host, 1)
+	t.ok(int(host.audit.slides) == 2, "one moving 1 m on and 0.3 m across with its body straight slides (17 degrees)")
+	a.dp = Vector3(40.0, 0, -2.0)
+	Audit.slides(host, 1)
+	t.ok(int(host.audit.slides) == 2, "a put down 40 m away is not a slide")
+	host.free()
+
+
+## (P2-769) A body beside its lane's line (lat) moves smoothly round a corner of the polyline: before, the direction
+## snapped at the corner and a body 3.3 m off the line (just after it moved over, s5150.3:1) jumped 0.1 m sideways.
+func test_a_body_off_the_line_rounds_a_corner_smoothly() -> void:
+	var c := deg_to_rad(8.0)
+	var p := {"pts": PackedVector3Array([Vector3(0, 0, 0), Vector3(0, 0, -10), Vector3(-10.0 * sin(c), 0, -10.0 - 10.0 * cos(c))]), "width": 3.3}
+	var worst := 0.0
+	var last := Vector3.INF
+	for n in 200:
+		var s := 9.0 + n * 0.01
+		var fr := TG.frame(p, s, 0.9, false)
+		var dir: Vector3 = fr[1]
+		var at: Vector3 = (fr[0] as Vector3) + Vector3(dir.z, 0.0, -dir.x).normalized() * 3.3
+		if last != Vector3.INF:
+			var mv := at - last
+			worst = maxf(worst, absf(mv.dot(Vector3(dir.z, 0.0, -dir.x).normalized())))
+		last = at
+	t.less(worst, 0.005, "3.3 m beside an 8 degree corner, no step moves the body more than 5 mm across (%.4f m)" % worst)
+	var mid := TG.frame(p, 5.0, 0.9, false)
+	t.ok((mid[1] as Vector3).distance_to(Vector3(0, 0, -1)) < 0.25 and (mid[0] as Vector3).distance_to(Vector3(0, 0, -5)) < 1e-4, "mid segment the point stays on the line (%s)" % [mid])
+
+
+## (P2-769) A long body whose middle a body has passed still limits its room by its nose: a bus standing on a bend of
+## the next lane, turned 12 degrees toward it, its middle 1 m behind (before: no room limit, a two-wheeler rode through
+## the bus's nose at 9.4 m/s on s3815, golden_pd01_life).
+func test_a_bus_nose_over_the_lane_limits_the_room() -> void:
+	var a := _body(0, 0)
+	var bus := _body(-2.9, 1.0, 6.0, 1.47)
+	var yaw := deg_to_rad(12.0)
+	bus["hd"] = Vector3(sin(yaw), 0.0, -cos(yaw))
+	var bodies := [a, bus]
+	var fr := TG.free_ahead(0, bodies, TG.grid(bodies, 24.0), 24.0)
+	t.ok(int(fr.y) == 1 and fr.x < 3.0, "the bus's nose 4.6 m ahead over the lane limits the room (%.2f m)" % fr.x)
+	var straight := _body(-3.3, 1.0, 6.0, 1.47)
+	var b2 := [a, straight]
+	t.ok(is_inf(TG.free_ahead(0, b2, TG.grid(b2, 24.0), 24.0).x), "a bus straight in the next lane does not")

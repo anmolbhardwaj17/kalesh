@@ -41,13 +41,57 @@ static func frame(p: Dictionary, s: float, hw: float, keep_left := true) -> Arra
 	var dir := Vector3.FORWARD
 	if seg >= 1e-4:
 		dir = (pts[i + 1] - pts[i]) / seg
-		at = pts[i].lerp(pts[i + 1], clampf((s - acc[i]) / seg, 0.0, 1.0))
+		var f := clampf((s - acc[i]) / seg, 0.0, 1.0)
+		at = pts[i].lerp(pts[i + 1], f)
+		dir = _smooth_dir(pts, i, dir, f)
 	var w := float(p.width)
 	if keep_left and w > 0.0 and w < NARROW_M:
 		var left := Vector3(dir.z, 0.0, -dir.x).normalized()
 		# far enough for two to pass, but the body never more than 0.15 m over the lane's edge
 		at += left * maxf(0.0, minf(w * 0.5 - hw * 0.6 - 0.1, w * 0.5 - hw + 0.15))
 	return [at, dir]
+
+
+## (P2-769) The room A has to the front corners of a long body B going its way (half length 3 m or more, headings
+## within 45 degrees), when a corner lies ahead of A's middle within A's half width and SIDE_M of its path: the scan
+## from B's middle misses a nose that a bend of the lanes puts over A's lane. INF otherwise.
+static func _nose_room(A: Dictionary, B: Dictionary, r: Vector3, af: Vector3, al: Vector3, c: float) -> float:
+	if c < 0.7 or float(B.hl) < 3.0 or B.has("still"):
+		return INF
+	var bf: Vector3 = B.get("hd", B.f)
+	var bl := Vector3(bf.z, 0.0, -bf.x)
+	var best := INF
+	for sgn: float in [-1.0, 1.0]:
+		var corner := r + bf * float(B.hl) + bl * float(B.hw) * sgn
+		var fwd := corner.dot(af)
+		# only a corner still ahead of A's front: one A's front has passed is beside it already, and stopping there
+		# would hold A for good beside a bus that stands (a stuck agent, golden_pd01_life)
+		if fwd > float(A.hl) and absf(corner.dot(al)) < float(A.hw) + SIDE_M:
+			best = minf(best, fwd - float(A.hl))
+	return best
+
+
+## (P2-769) The direction at fraction f of segment i, turned smoothly through its corners: from the bisector of the
+## corner at its start to the bisector at its end. A body stands lat metres beside the line along this direction's left,
+## so a corner of the polyline no longer moves it sideways at once (lat times the corner's angle: 0.1 m a corner for a
+## body 3.3 m off its new lane's line just after it moved over, s5150.3:1). On the line itself nothing moves.
+static func _smooth_dir(pts: PackedVector3Array, i: int, d: Vector3, f: float) -> Vector3:
+	var b0 := d
+	var b1 := d
+	for k in range(i - 1, -1, -1):
+		var e := pts[k + 1] - pts[k]
+		if e.length_squared() > 1e-8:
+			b0 = (e.normalized() + d)
+			break
+	for k in range(i + 1, pts.size() - 1):
+		var e := pts[k + 1] - pts[k]
+		if e.length_squared() > 1e-8:
+			b1 = (e.normalized() + d)
+			break
+	if b0.length_squared() < 1e-6 or b1.length_squared() < 1e-6:
+		return d
+	var m := b0.normalized().lerp(b1.normalized(), f)
+	return m.normalized() if m.length_squared() > 1e-6 else d
 
 
 ## The flat unit direction of a piece at its end (`at_end`) or its start.
@@ -108,10 +152,19 @@ static func free_ahead(i: int, bodies: Array, g: Dictionary, cell: float, shift 
 					continue
 				r.y = 0.0
 				var fwd := r.dot(af)
-				if fwd <= 0.0 or fwd > LOOK_M:
+				if fwd > LOOK_M:
 					continue
 				var bf: Vector3 = B.get("hd", B.f)
 				var c := af.dot(bf)
+				if fwd <= 0.0:
+					# (P2-769) a long body going A's way whose middle A has passed still limits the room by its front: a
+					# 12 m bus standing on a bend of the kerb lane has its nose over the next lane, and a two-wheeler
+					# that had passed its middle rode through the nose (s3815, golden_pd01_life t 46)
+					var nr := _nose_room(A, B, r, af, al, c)
+					if nr < best:
+						best = nr
+						lead = j
+					continue
 				# (P2-576) a vehicle nobody drives is in the way by its footprint alone, whichever way it faces
 				var still := B.has("still")
 				if c < -0.7 and not still:
@@ -145,6 +198,8 @@ static func free_ahead(i: int, bodies: Array, g: Dictionary, cell: float, shift 
 							room = ra + GAP_M
 				elif absf(side) < ahw + ext_side + SIDE_M:
 					room = fwd - ahl - ext_fwd - (STILL_GAP_M if still else 0.0)
+				else:
+					room = minf(room, _nose_room(A, B, r, af, al, c))
 				if room < best:
 					best = room
 					lead = j

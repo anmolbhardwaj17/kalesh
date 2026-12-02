@@ -45,6 +45,9 @@ const BUDGET := [15000, 3000, 900, 250]
 
 static var _cache := {}
 static var _mats := {}
+## (P2-769) head_floor per model id, and the share it gives (vehicle_p head_floor).
+static var _floors := {}
+const HEAD_FLOOR := 0.4
 static var _glass: ShaderMaterial = null
 
 
@@ -94,6 +97,7 @@ static func _file_marks(car_id: String, pack_id: String) -> Array:
 static func clear() -> void:
 	_cache.clear()
 	_mats.clear()
+	_floors.clear()
 
 
 ## The dictionary of a pack (pack space: the origin under the front axle) with wheels of radius tr and width tw at the
@@ -358,8 +362,42 @@ static func material(m: Dictionary, paint: Color, wear: float) -> ShaderMaterial
 	mat.set_shader_parameter("wear", wear)
 	# an imported file's lamps glow on their light pieces only (P2-341, vehicle_p lamp_mask)
 	mat.set_shader_parameter("lamp_mask", bool(m.meta.get("lampMask", false)))
+	mat.set_shader_parameter("head_floor", head_floor(m))
 	_mats[key] = mat
 	return mat
+
+
+## (P2-769) The head lamp light share of a file with no head lamp light piece: HEAD_FLOOR when the lamp mask is on and
+## none of its low beam pieces (class 5 or 7, role 1) is bright enough to glow by vehicle_p's lamp_lit (the Desire's head
+## lamps are one flat grey, #515151), else 0. Read once a model from its traffic mesh's body surface.
+static func head_floor(m: Dictionary) -> float:
+	if not bool(m.meta.get("lampMask", false)) or not (m.get("traffic") is ArrayMesh):
+		return 0.0
+	if _floors.has(m.id):
+		return _floors[m.id]
+	var mesh: ArrayMesh = m.traffic
+	var head := 0
+	var lit := 0
+	for s in mesh.get_surface_count():
+		if mesh.surface_get_name(s) != "veh_body":
+			continue
+		var arr := mesh.surface_get_arrays(s)
+		var cu: Variant = arr[Mesh.ARRAY_CUSTOM0]
+		var uv2: Variant = arr[Mesh.ARRAY_TEX_UV2]
+		var col: Variant = arr[Mesh.ARRAY_COLOR]
+		if not (cu is PackedByteArray) or uv2 == null or col == null:
+			continue
+		for v in (uv2 as PackedVector2Array).size():
+			# a low beam piece: class 5, or class 7 (vehicle_p lights a role 1 amber class piece as a head lamp too)
+			var cls := int(round(fposmod((uv2 as PackedVector2Array)[v].x, 16.0)))
+			if (cls != 5 and cls != 7) or int((cu as PackedByteArray)[v * 4 + 3]) != 1:
+				continue
+			head += 1
+			var c: Color = (col as PackedColorArray)[v].srgb_to_linear()
+			if smoothstep(0.06, 0.5, maxf(c.r, maxf(c.g, c.b))) > 0.5:
+				lit += 1
+	_floors[m.id] = HEAD_FLOOR if head > 0 and lit == 0 else 0.0
+	return _floors[m.id]
 
 
 ## The parked MultiMesh material: paint and wear per instance from INSTANCE_CUSTOM (rgb paint, a = 1 + wear).

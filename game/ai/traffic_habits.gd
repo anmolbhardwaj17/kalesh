@@ -105,7 +105,10 @@ static func slide(t: Node, a: Dictionary, i: int, dt: float) -> void:
 	var speed := float(a.speed)
 	# a new curve from where it stands (a lane change, or its place across the lane moved), or a tighter one when slow
 	if float(a.get("cu", 1.0)) >= 1.0 or absf(float(a.get("cb", INF)) - float(a.bias)) > 0.01:
-		_curve(a, 0.0)
+		# (P2-769) from the turn it has now: a lane change begun while the last curve still turned the body (a slow
+		# pull-out goes on for metres) left from slope 0, and the body snapped straight in one tick (an auto on
+		# s5150.3:1 slid 0.1 m sideways at 23 degrees, golden_pd01_life)
+		_curve(a, tan(float(a.get("yaw", 0.0))))
 	elif speed < CRAWL_V and (1.0 - float(a.cu)) * float(a.cl) > curve_length(a, absf(off)) + 0.5:
 		_curve(a, tan(float(a.get("yaw", 0.0))))
 	var step := speed * dt
@@ -113,8 +116,9 @@ static func slide(t: Node, a: Dictionary, i: int, dt: float) -> void:
 		a.yaw = 0.0 if float(a.cu) <= 0.0 and float(a.get("cm", 0.0)) == 0.0 else float(a.get("yaw", 0.0))
 		return
 	if moving and not TG.side_free(i, t.bodies, t.grid, t.CELL_M, -off, 1.0, 1.5, float(a.cu) > 0.0):
-		if float(a.cu) <= 0.0:
-			# not begun: it goes on straight beside the body and looks again
+		if float(a.cu) <= 0.0 and float(a.get("cm", 0.0)) == 0.0:
+			# not begun: it goes on straight beside the body and looks again (P2-769: a body still turned from its last
+			# curve, cm not 0, cannot go straight at once; it keeps to its curve below, as one already on it)
 			a.yaw = 0.0
 			return
 		if speed < CRAWL_V:

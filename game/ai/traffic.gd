@@ -333,6 +333,7 @@ func _tick(dt: float) -> void:
 		_dirty = true
 	if tick % OVERLAP_EVERY == 0:
 		Audit.overlaps(self, n)
+		Audit.slides(self, n)
 	if zone != null:
 		# after the agents: a source's new vehicle sees where every body stands now
 		zone.step(dt, now)
