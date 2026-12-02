@@ -23,6 +23,7 @@ const Buildings := preload("res://world/systems/buildings.gd")
 const Traffic := preload("res://ai/traffic.gd")
 const Solid := preload("res://ai/traffic_solid.gd")
 const Bodies := preload("res://ai/traffic_bodies.gd")
+const ContactShadow := preload("res://vehicles/platform/contact_shadow.gd")
 ## (P2-775) Parked autos with their driver in the seat (a stand rank: most wait in it): one auto in each run of
 ## AUTO_EMPTY_EVERY of a tile stands empty (the driver at the tea stall), which one by the tile's seed.
 const AUTO_EMPTY_EVERY := 4
@@ -506,6 +507,14 @@ func _attach_parked(tile: Dictionary, part: Dictionary) -> void:
 		bands.fill(255)
 		g["band"] = bands
 		g["origin"] = tile.origin
+	# (P2-639) the parked ones' contact shadows: one MultiMesh a tile (contact_shadow.gd, faded out past 70 m)
+	var cs := ContactShadow.parked_node(part.groups, ROW)
+	if cs != null:
+		cs.name = "CarShadow_parked_%d_%d" % [tile.key.x, tile.key.y]
+		cs.position = tile.origin
+		cs.visibility_range_end = 260.0
+		root.add_child(cs)
+		part.nodes.append(cs)
 	part["mm"] = true
 	_banded[tile.key] = part
 	_band_queue.append(tile.key)
