@@ -21,6 +21,7 @@ const ShellCut := preload("res://world/kits/shell_cut.gd")
 const Sets := preload("res://render/materials/surface_sets.gd")
 const Tracer := preload("res://world/kits/tracer_front.gd")
 const Wear := preload("res://world/kits/wear_decals.gd")
+const DoorGoods := preload("res://world/kits/door_goods.gd")
 const ONLY := ["building"]
 const CELL_M := 125.0
 ## visibility range ends, measured from a cell's middle (a 125 m cell reaches about 88 m from it)
@@ -154,7 +155,7 @@ func prepare(tile: Dictionary) -> Variant:
 	var rmesh: ArrayMesh = Folded.mesh(rooms.ok, lib.room_material) if not (rooms.ok as Array).is_empty() else null
 	return {"kits": cells.kits, "mesh": shell.mesh, "triangles": int(shell.triangles) + (rmesh.surface_get_array_index_len(0) / 3 if rmesh != null else 0),
 		"node": null, "groups": groups, "instances": cells.instances, "unknown": cells.unknown, "nodes": [], "at": 0, "rooms": rmesh,
-		"fold": rooms.stats, "tracer": cells.tracer, "wear": cells.wear}
+		"fold": rooms.stats, "tracer": cells.tracer, "wear": cells.wear, "door": cells.door}
 
 
 ## (P2-350) The folds whose opening the shell had (`cut` against each hole's area): those get rooms; a fold whose wall the
@@ -207,6 +208,7 @@ static func cells_of(tile: Dictionary, library: Library, back_faces: Array = [],
 	var trace := Tracer.on()
 	var tracer := []
 	var wear := []
+	var door := []
 	for r: String in Rooms.net_rooms():
 		net_codes[Rooms.index_of(r)] = true
 	for pi in placements.size():
@@ -310,12 +312,21 @@ static func cells_of(tile: Dictionary, library: Library, back_faces: Array = [],
 			if not swapped:
 				(outs[0][cell] as Array).append(key)
 				total += 1
+			# (P2-767) the golden corridor: every shop with a trade puts its trade's goods out (door_goods.gd)
+			var cor := part == "gf_shop" and DoorGoods.in_corridor(tile.origin.x + ox, tile.origin.z + oz)
+			var code := int(rooms.get(key, -1))
+			if cor:
+				var dg := DoorGoods.item(Tracer.xf_of(xf, b), code, kit, spill_kinds)
+				if not dg.is_empty():
+					door.append(dg)
 			for pc: Array in pieces:
 				var hy := 0 if pc[1] else roundi(xf[b + 7] * 2.0)
 				var h := bay_hash(ox, oz, hy, pc[3])
 				var on := h < float(pc[0]) and h >= float(pc[4])
-				if pc[5] != "":
-					on = h < spill_all and Rooms.spill(int(rooms.get(key, -1)), spill_kinds, h / spill_all) == pc[5]
+				if pc[5] != "" and cor:
+					on = code >= 0 and code < Rooms.ROOMS.size() and DoorGoods.pick(Rooms.ROOMS[code], spill_kinds + DoorGoods.laid(), bay_hash(ox, oz, 0, 3301)) == pc[5]
+				elif pc[5] != "":
+					on = h < spill_all and Rooms.spill(code, spill_kinds, h / spill_all) == pc[5]
 				if on:
 					(pc[2][cell] as Array).append(key)
 					total += 1
@@ -383,7 +394,7 @@ static func cells_of(tile: Dictionary, library: Library, back_faces: Array = [],
 	if not kits.has(main):
 		kits.append(main)
 	return {"groups": groups, "instances": total, "unknown": unknown_n, "tints": tints, "kit": main, "folds": folds, "kits": kits,
-		"tracer": tracer, "wear": wear}
+		"tracer": tracer, "wear": wear, "door": door}
 
 
 ## The shell UV2 with every wall tint repainted: the colour its modules took (same building, same baked tint), else the
@@ -474,6 +485,7 @@ func tick() -> void:
 		lib.poll_nets()
 	Sets.poll()
 	Wear.tick(root, _wear_wait)
+	DoorGoods.tick()
 	if lib != null and lib.poll_surfaces():
 		if "surfaces" in _style_off():
 			lib.set_surfaces(false)
@@ -521,6 +533,10 @@ func attach(tile: Dictionary, part: Variant) -> bool:
 			if tn != null:
 				part.nodes.append(tn)
 				tracer_at = tile.id
+		if not (part.get("door", []) as Array).is_empty():  # (P2-767) the library goods at the shop doors
+			var dn: Node3D = DoorGoods.place(root, str(tile.id), tile.origin, part.door)
+			if dn != null:
+				part.nodes.append(dn)
 		if not (part.get("wear", []) as Array).is_empty() or Wear.touches(tile.origin):  # (P2-754) placed in tick
 			_wear_wait.append({"tile": tile, "part": part, "tries": 0})
 	var groups: Array = part.groups
@@ -569,6 +585,8 @@ func dispose(tile: Dictionary, part: Variant) -> bool:
 		unknown -= int(part.unknown)
 	for n: Node in part.get("nodes", []):
 		if is_instance_valid(n):
+			if n.name.begins_with("door_goods_"):  # (P2-767) the census keys of its shops
+				DoorGoods.forget(n as Node3D)
 			if n.is_inside_tree():
 				n.free()
 			else:

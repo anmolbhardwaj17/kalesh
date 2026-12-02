@@ -6,7 +6,7 @@ extends RefCounted
 
 ## the share of each trade (interior_rooms.gd ROOMS order) still open at night, and already open at first light: the
 ## same numbers as SHOP_LATE and SHOP_EARLY of shop_hours.gdshaderinc
-const SHOP_LATE := [0.3, 0.8, 0.5, 0.45, 0.3, 0.0, 1.0, 0.45, 0.2, 0.65, 0.9, 0.4, 0.95, 0.4]
+const SHOP_LATE := [0.3, 0.8, 0.5, 0.45, 0.3, 0.0, 1.0, 0.45, 0.2, 0.65, 0.9, 0.4, 0.95, 0.4, 0.35]
 ## (P2-435) each kit's share of SHOP_LATE (the kit materials' shop_late): the Chowk's bazaar about half its shops open at
 ## night (owner photo 02, P2-313), the market fronts of Netaji Subhash Marg and the hardware lanes few (GOLDEN_STREET.md:
 ## "a few shop interiors glow", the Radio Market's shutters down with 1 to 3 left open)
@@ -18,17 +18,41 @@ const KIT_BOARD_LATE := {"market": 0.4}
 const SIGNS_LATE_UNTIL := 23.5
 ## the shader's salt for that pick (LAMP_SALT of shop_hours.gdshaderinc)
 const LAMP_SALT := Vector2(5.3, 29.1)
-const SHOP_EARLY := [0.0, 0.35, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.6, 0.0, 0.95, 0.0]
+const SHOP_EARLY := [0.0, 0.35, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.6, 0.0, 0.95, 0.0, 0.0]
 ## interior_rooms.gd FOLD: a shop drawn as a folded room carries its room code plus this
 const ROOM_FOLD := 32
+## (P2-767) the hour's kit_shut as the style last set the project global (stylised_b.gd): door_goods.gd tick reads it
+static var current := 0.0
 
 
-## The shader's hash12 (Dave Hoskins), in single floats as near as GDScript allows.
+## The shader's hash12 (Dave Hoskins) in the shader's own single floats. (P2-767) GDScript does `p.x * 0.1031` and the
+## last product in 64-bit floats, the GPU in 32-bit: at the golden street's 4 km coordinates the two gave different
+## hashes (the jeweller at 1292.03, -4324.57: h3 0.54 here, 0.26 in the shader), so the census called shut a shop the
+## shader drew open and lit. Every step is now rounded to a 32-bit float (`f32`) in the shader's order.
 static func hash12(p: Vector2) -> float:
-	var p3 := Vector3(fposmod(p.x * 0.1031, 1.0), fposmod(p.y * 0.1031, 1.0), fposmod(p.x * 0.1031, 1.0))
-	var d := p3.dot(Vector3(p3.y, p3.z, p3.x) + Vector3(33.33, 33.33, 33.33))
-	p3 += Vector3(d, d, d)
-	return fposmod((p3.x + p3.y) * p3.z, 1.0)
+	var px := f32(p.x)
+	var py := f32(p.y)
+	var k := f32(0.1031)
+	var s := f32(33.33)
+	var a := f32(_fract(f32(px * k)))
+	var b := f32(_fract(f32(py * k)))
+	var c := a
+	var d := f32(f32(f32(a * f32(b + s)) + f32(b * f32(c + s))) + f32(c * f32(a + s)))
+	a = f32(a + d)
+	b = f32(b + d)
+	c = f32(c + d)
+	return f32(_fract(f32(f32(a + b) * c)))
+
+
+## A value rounded to a 32-bit float (a shader float).
+static func f32(x: float) -> float:
+	var a := PackedFloat32Array([x])
+	return a[0]
+
+
+## GLSL fract: x - floor(x).
+static func _fract(x: float) -> float:
+	return x - floor(x)
 
 
 ## The shop room of a bay's custom data (its fourth float), or -1.
@@ -64,7 +88,7 @@ static func shut(o: Vector3, custom_a: float, kit_shut: float, late_k := 1.0) ->
 	var h2 := hash12(c * 0.43 + Vector2(2.9, 17.1))
 	var h3 := hash12(c * 0.29 + Vector2(23.5, 8.3))
 	var room := shop_room(custom_a)
-	var known := room >= 0 and room < 14
+	var known := room >= 0 and room < SHOP_LATE.size()
 	var day := 1.0 if h1 <= 0.04 else 0.0
 	var t0 := 0.05 + 0.85 * h2
 	if kit_shut > 1.0:

@@ -124,7 +124,7 @@ const DEFAULT_GOODS = [['थोक एवं फुटकर'], ['Wholesale & Re
  * here (the Godot test test_front_boards_name_their_rooms_trade checks the copy in board_trades.json against it). A
  * shop's front board names its room's trade, so the front groups give every trade cells of its own. */
 export const KIT_TRADES = {
-  bazaar: { cloth: 4.0, sweet: 2.0, phones: 2.0, jeweller: 2.0, chemist: 1.0, utensils: 1.0, tailor: 1.0, dryfruit: 1.0, bookshop: 0.5 },
+  bazaar: { cloth: 4.0, sweet: 2.0, phones: 2.0, jeweller: 2.0, shoes: 1.5, chemist: 1.0, utensils: 1.0, tailor: 1.0, dryfruit: 1.0, tea_stall: 0.7, bookshop: 0.5, hardware: 0.5 },
   gali: { dryfruit: 3.0, bookshop: 2.0, jeweller: 2.0, cloth: 2.0, utensils: 1.5, tea_stall: 1.0, tailor: 1.0, sweet: 1.0, hardware: 1.0 },
   hotel: { cloth: 3.0, chemist: 2.0, hotel_reception: 2.0, tailor: 1.5, tea_stall: 1.5, phones: 1.5, office: 1.0, bookshop: 0.5, jeweller: 0.5 },
   hardware: { hardware: 6.0, utensils: 1.5, tea_stall: 1.0, chemist: 0.7, office: 0.7, dryfruit: 0.5 },
@@ -139,7 +139,7 @@ export const KIT_TRADES = {
 export const TRADE_KINDS = {
   cloth: ['cloth', 'bridal', 'clothing'], sweet: ['sweets'], phones: ['electronics'], jeweller: ['jeweller'],
   chemist: ['chemist', 'pharmacy'], utensils: ['utensils'], tailor: ['tailor'], dryfruit: ['spice'], bookshop: ['books'],
-  tea_stall: ['tea'], hardware: ['hardware'], hotel_reception: ['hotel', 'lodge'], office: ['office'],
+  tea_stall: ['tea'], hardware: ['hardware'], hotel_reception: ['hotel', 'lodge'], office: ['office'], shoes: ['shoes'],
 };
 /** The shop trade a board kind names, or null. */
 export function tradeOf(kind) {

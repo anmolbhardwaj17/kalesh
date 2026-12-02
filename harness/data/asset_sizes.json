@@ -32,6 +32,8 @@
     { "match": "^bus_stop$", "height": [2.2, 3.8], "footprint": [2.5, 14] },
     { "match": "^auto_stand_board$", "height": [2.8, 4.0], "footprint": [0.6, 1.6], "note": "P2-774 round 2: a Delhi TSR (auto) stand board, a printed sheet about 0.75 by 1.0 m on a galvanised post with a tube lamp, its top 3 to 3.5 m up so it reads over the parked autos (measured 1.24 by 0.49 m, 3.42 m tall)" },
     { "match": "^stand_lamp$", "height": [3.5, 6], "footprint": [0.3, 3.2], "note": "P2-780: a stand lamp, a pole on a concrete foot with its arm and head out over the rank, about 4 to 5 m (measured 4.62 m, arm reach 2.72 m)" },
+    { "match": "^goods_showcase$", "height": [0.8, 1.1], "footprint": [0.8, 1.4], "note": "P2-767: a jeweller's glazed counter at the shop door, 1.1 by 0.5 m and 0.95 m high" },
+    { "match": "^goods_books$", "height": [0.5, 0.95], "footprint": [1.0, 1.8], "note": "P2-767: a bookseller's low table 1.2 by 0.6 m with piles of books and a tied bundle beside it (1.5 m with the bundle)" },
     { "match": "^subway_entry$", "height": [2.8, 4.5], "footprint": [3, 9], "note": "P2-774 round 2: a pedestrian subway stair mouth, its parapet walls, handrails and the lit board over it (measured 6.4 by 3.4 m, 3.72 m to the board top)" },
     { "match": "^police_booth$|^plot_guard_hut$|^plot_booth$|^plot_site_hut$|^plot_fuel_kiosk$", "height": [1.9, 3.8], "footprint": [0.9, 5] },
     { "match": "^tea_stall$|^plot_cart_", "height": [1, 3], "footprint": [1, 3.5] },

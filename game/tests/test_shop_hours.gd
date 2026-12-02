@@ -90,12 +90,13 @@ func test_an_open_shop_lights_the_pavement_in_front() -> void:
 func test_the_gdscript_hours_carry_the_shader_tables() -> void:
 	var src := FileAccess.get_file_as_string("res://render/shaders/shop_hours.gdshaderinc")
 	for pair: Array in [["SHOP_LATE", ShopHours.SHOP_LATE], ["SHOP_EARLY", ShopHours.SHOP_EARLY]]:
-		var at := src.find("const float %s[14] = {" % pair[0])
+		var n := Rooms.ROOMS.size()
+		var at := src.find("const float %s[%d] = {" % [pair[0], n])
 		t.ok(at >= 0, "%s is in the shader" % pair[0])
 		var body := src.substr(src.find("{", at) + 1, src.find("}", at) - src.find("{", at) - 1)
 		var vals := body.split(",")
-		var same := vals.size() == 14
-		for i in mini(vals.size(), 14):
+		var same := vals.size() == n and (pair[1] as Array).size() == n
+		for i in mini(vals.size(), n):
 			same = same and absf(float(vals[i].strip_edges()) - float(pair[1][i])) < 1e-6
 		t.ok(same, "%s of shop_hours.gd is the shader's" % pair[0])
 
@@ -176,3 +177,29 @@ func test_some_shut_shops_keep_their_board_lamps_until_half_past_eleven() -> voi
 			late += 1
 	t.ok(late == 0, "23:45: every shut shop's lamps are off (%d)" % late)
 	print("    kept lamp share of shut market shops at 22:00:%s, all %.2f" % [line, float(all_kept) / float(maxi(all_shut, 1))])
+
+
+## (P2-767) The shop hours of a folded shop agree with the shader. The shader hashes in 32-bit floats; the GDScript copy
+## once hashed in 64-bit and, at the golden street's 4 km coordinates, called the folded jeweller at 1292.03, -4324.57
+## shut at 22:00 while the kit shader drew it open and lit (its door goods hid in front of a lit room). The reference
+## hashes are the shader's hash12 run step by step in 32-bit floats (Math.fround, P2-767), for three folded bazaar shops
+## of the Chowk mouth; the copy must give them and the same open or shut answer, folded or not.
+func test_a_folded_shop_keeps_the_shaders_hours() -> void:
+	var src := FileAccess.get_file_as_string("res://render/shaders/surface_b.gdshaderinc")
+	t.ok(src.contains("vec3 p3 = fract(vec3(p.xyx) * 0.1031);") and src.contains("p3 += dot(p3, p3.yzx + 33.33);")
+		and src.contains("return fract((p3.x + p3.y) * p3.z);"), "the shader's hash12 is the one the reference copies")
+	# [x, z, trade, h1, h2, h3] (the shader's hashes of the shop's place)
+	var shops := [[1292.03, -4324.57, "jeweller", 0.7551, 0.2715, 0.2646], [1295.35, -4324.22, "tailor", 0.4365, 0.5469, 0.7690],
+		[1298.67, -4323.87, "chemist", 0.7498, 0.3877, 0.1758]]
+	var ks := ShopHours.kit_shut(DayCycle.at(22.0))
+	for s: Array in shops:
+		var o := Vector3(float(s[0]), 216.0, float(s[1]))
+		var c := Vector2(floor(o.x * 4.0), floor(o.z * 4.0))
+		var h := [ShopHours.hash12(c * 0.71 + Vector2(11.3, 4.7)), ShopHours.hash12(c * 0.43 + Vector2(2.9, 17.1)), ShopHours.hash12(c * 0.29 + Vector2(23.5, 8.3))]
+		var near := absf(h[0] - float(s[3])) < 2e-4 and absf(h[1] - float(s[4])) < 2e-4 and absf(h[2] - float(s[5])) < 2e-4
+		t.ok(near, "%s at %.2f, %.2f: the shader's hashes (%.4f %.4f %.4f, want %.4f %.4f %.4f)" % [s[2], s[0], s[1], h[0], h[1], h[2], s[3], s[4], s[5]])
+		var room := Rooms.index_of(str(s[2]))
+		var want := float(s[5]) >= float(ShopHours.SHOP_LATE[room]) * ShopHours.late_of("bazaar")
+		var flat := ShopHours.shut(o, Rooms.encode(0.3, room), ks, ShopHours.late_of("bazaar")) > 0.5
+		var folded := ShopHours.shut(o, Rooms.encode(0.3, room + Rooms.FOLD), ks, ShopHours.late_of("bazaar")) > 0.5
+		t.ok(flat == want and folded == want, "%s at 22:00: %s as the shader draws it, folded or not" % [s[2], "shut" if want else "open"])

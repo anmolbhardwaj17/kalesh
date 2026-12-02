@@ -20,6 +20,8 @@ uniform vec4 room_back[16];
 // each room's first net layer (-1: none) and stand-in flags (1 the day net, 2 the night net)
 uniform int net_base[16];
 uniform int net_flags[16];
+// (P2-466, look checks) --room-force=<room> draws that room's net in every folded shop (module_library.gd)
+uniform int room_force = -1;
 uniform sampler2D kit_noise : filter_linear_mipmap, repeat_enable;
 const int ROOM_N = 14;
 const int PROP = 5;
@@ -33,7 +35,7 @@ void vertex() {
 	r_h = CUSTOM0.xyz;
 	int code = int(CUSTOM0.w + 0.5);
 	r_face = code % 8;
-	r_room = clamp(code / 8, 0, 15);
+	r_room = room_force >= 0 ? room_force : clamp(code / 8, 0, 15);
 	// metres in the room: across from the left wall, up from the floor, in from the front
 	r_m = vec3(r_h.x * UV.x, (1.0 - r_h.y) * UV.y, r_h.z * UV2.x);
 	// a stand-in room's props only: the owner's net draws its room whole (until the nets load, P2-355, every room is
