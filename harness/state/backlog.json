@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-02T01:59:24.205Z",
+  "updated": "2026-12-02T02:38:02.449Z",
   "phases": [
     {
       "id": "P0",
@@ -29247,6 +29247,29 @@
       "done": "2026-12-02T01:31:40.478Z",
       "summary": "The facade kinds declare a wall pivot and have asset library entries, so test_props judges them by the intake's wall rule; the one-definition check also checks the library entry and pivot. GODOT_TEST_ONLY=test_props,test_dressing 11 of 11 (merged with P2-772).",
       "commit": "c2c1e879c"
+    },
+    {
+      "id": "P2-777",
+      "phase": "P2",
+      "title": "Women's o1f outfit draws as flat pink tee and shorts over yellow legs",
+      "desc": "Found 2026-12-02 in dress_close on main (female_heavy and teen_girl o1f, front and back): the tee and shorts are flat pink with no fabric and the lower legs flat yellow, like stand-in colours. Find which looks reach the street with o1f and fix the cloth layers or the row; a toy look on a woman is a blocker on the golden street.",
+      "accept": [
+        "dress_close o1f rows show real fabric (shots read, front and back)",
+        "golden_pd01_people at 15:00: no flat pink or yellow outfits in the nine views (read)",
+        "test_people_looks green",
+        "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
+        "A scenario or test that fails before the fix and passes after it is named, and both outputs are in the report",
+        "If the bug was seen by eye, the original view is re-shot at the same camera and passes (kept as a permanent test view)"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "bug",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-02T02:38:02.448Z",
+      "type": "bug"
     }
   ]
 }
