@@ -26,6 +26,8 @@ uniform vec4 paint : source_color = vec4(0.0);
 uniform float paint_ref = 0.4;
 uniform float wear : hint_range(0.0, 1.0) = 0.0;
 uniform bool per_instance = false;
+// (P2-308) false for a parked body (the parked mesh and the parked MultiMesh): its lamps stay off at night
+uniform bool lamps = true;
 global uniform float kit_night;
 
 varying float v_cls;
@@ -90,6 +92,7 @@ void fragment() {
 	float metal = 0.0;
 	float spec = 0.5;
 	vec3 emit = vec3(0.0);
+	float lamp_night = (per_instance || !lamps) ? 0.0 : kit_night;
 	float grain = vnoise(v_pos * 37.0) * 0.6 + vnoise(v_pos * 9.0) * 0.4;
 	if (c == 0) {
 		if (paint_c.a > 0.0) {
@@ -127,10 +130,10 @@ void fragment() {
 	} else if (c == 5) {
 		rough = 0.12;
 		spec = 0.8;
-		emit = vec3(1.0, 0.93, 0.78) * 2.2 * kit_night;
+		emit = vec3(1.0, 0.93, 0.78) * 2.2 * lamp_night;
 	} else if (c == 6) {
 		rough = 0.15;
-		emit = vec3(1.0, 0.08, 0.04) * 1.2 * kit_night;
+		emit = vec3(1.0, 0.08, 0.04) * 1.2 * lamp_night;
 	} else if (c == 7) {
 		rough = 0.15;
 	} else if (c == 8) {

@@ -64,4 +64,6 @@ try {
 } finally {
   await D.hold({ release: true });
 }
-return { ok: true, log: [JSON.stringify({ agent: { id: a.id, model: a.model, rider: a.rider }, where })] };
+// (P2-308) the crowd riders on the seats (people on): how many, their rows, where and at what level
+const riders = (await D.traffic('info')).riders || {};
+return { ok: true, log: [JSON.stringify({ agent: { id: a.id, model: a.model, rider: a.rider }, where, riders: { n: riders.riders, parked: riders.parked, draws: (riders.crowd || {}).draws, triangles: (riders.crowd || {}).triangles, loadMsMax: riders.loadMsMax, rows: riders.rows, list: (riders.list || []).slice(0, 4), error: riders.error } })] };

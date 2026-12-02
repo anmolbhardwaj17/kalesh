@@ -430,10 +430,11 @@ func test_every_auto_has_a_seated_driver() -> void:
 	t.ok(absf(r.get_center().x) < 0.02 and r.size.x < 0.74, "he sits in the middle, inside the cabin walls (%.2f m wide)" % r.size.x)
 	t.ok(r.position.z > -1.0 and r.position.z < -0.8, "his hands reach the handlebar (front %.2f m)" % r.position.z)
 	t.ok(r.end.z < 0.05, "his back is at the seat back (z %.2f)" % r.end.z)
-	# the stand-in body draws its driver in its own mesh
+	# the stand-in body draws its driver as a child mesh of its own (P2-308: a crowd rider takes his seat near)
 	var sa := {"id": 5, "k": {"body": {"standin": "auto", "rider": true}}}
 	var sm: Mesh = Bodies.mesh_for(sa, 7, "default", false, {})
-	t.ok(sm is Mesh and sm.get_aabb().end.y < 1.84, "the stand-in auto keeps its driver under its canopy")
+	t.ok(sm is Mesh and sa.get("rider") is Mesh and (sa.rider as Mesh).get_aabb().end.y < 1.84, "the stand-in auto keeps its driver under its canopy")
+	t.ok(sa.get("seat") is Vector3 and a.get("seat") is Vector3, "both autos name the seat a crowd rider takes")
 	# his clothes: the v1 auto_driver look of looks.json
 	var looks: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/people/looks.json"))
 	var drv := {}

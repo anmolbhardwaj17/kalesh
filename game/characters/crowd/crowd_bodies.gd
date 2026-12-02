@@ -45,6 +45,11 @@ var error := ""
 ## set it); (P2-737) an outfit row only when `wanted` names it (23 rows doubled each sheet's load: a call passed 60 s).
 var all_bodies := false
 var wanted: Array = []
+## (P2-308, traffic_riders.gd) `only` these rows; `own_files`: each from a fresh copy of its file (a body with hair sets
+## its materials on its meshes, so a second crowd on the cached meshes drew the first's looks); add_ms_max: slowest add.
+var only: Array = []
+var own_files := false
+var add_ms_max := 0.0
 var time := 0.0
 ## (P2-730) clips_of leaves out clips of another library than Mixamo (owner 2026-11-29); the sheet plays by id.
 var mixamo_only := true
@@ -120,7 +125,7 @@ func setup_begin(max_people: int, bounds: AABB) -> bool:
 	_foreign = Life.foreign_clips(data)
 	_pending.clear()
 	for b: Dictionary in data.get("bodies", []):
-		if not on_street(b) and (not all_bodies or (b.has("outfit") and not wanted.has(str(b.id)))):
+		if (not only.is_empty() and not only.has(str(b.id))) or not on_street(b) and (not all_bodies or (b.has("outfit") and not wanted.has(str(b.id)))):
 			continue
 		_pending.append(str(data.get("out", "res://characters/rig/crowd/")) + str(b.id) + ".res")
 	for i in capacity:
@@ -146,11 +151,14 @@ func add_next() -> bool:
 	if not ResourceLoader.exists(path):
 		error = "body %s is not built (%s): run node tools/characters/crowd_build.mjs" % [path.get_file().get_basename(), path]
 		return false
-	var built: Dictionary = with_clips(Files.built(path).get_meta("crowd", {}))
+	var t0 := Time.get_ticks_usec()
+	var res: Resource = ResourceLoader.load(path, "", ResourceLoader.CACHE_MODE_IGNORE) if own_files else Files.built(path)
+	var built: Dictionary = with_clips(res.get_meta("crowd", {}) if res != null else {})
 	if built.is_empty() or not built.has("bones"):
 		error = "%s has no crowd data (or its clip file %s is missing)" % [path, str(built.get("clips_file", ""))]
 		return false
 	_add_body(built, _bounds)
+	add_ms_max = maxf(add_ms_max, float(Time.get_ticks_usec() - t0) / 1000.0)
 	return true
 
 
@@ -160,7 +168,7 @@ func pending() -> int:
 
 ## (P2-540) True when the next body's file is in memory (prefetched, or never asked): add_next() will not wait for it.
 func next_ready() -> bool:
-	return _pending.is_empty() or ResourceLoader.load_threaded_get_status(_pending[0]) != ResourceLoader.THREAD_LOAD_IN_PROGRESS
+	return _pending.is_empty() or own_files or ResourceLoader.load_threaded_get_status(_pending[0]) != ResourceLoader.THREAD_LOAD_IN_PROGRESS
 
 
 ## (P2-540) Every level's node drawn inside `bounds` (bodies made before their zone woke take the zone's box).

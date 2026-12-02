@@ -414,6 +414,8 @@ static func material(m: Dictionary, paint: Color, wear: float, textured := true)
 	mat.set_shader_parameter("paint", paint)
 	mat.set_shader_parameter("paint_ref", float((m.get("meta", {}) as Dictionary).get("paintRef", 0.4)))
 	mat.set_shader_parameter("wear", wear)
+	# (P2-308) the parked mesh (textured false) is a parked body: no lamp glows at night
+	mat.set_shader_parameter("lamps", textured)
 	_mutex.lock()
 	_mats[key] = mat
 	_mutex.unlock()

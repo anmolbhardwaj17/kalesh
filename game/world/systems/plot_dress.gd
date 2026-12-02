@@ -52,6 +52,7 @@ const GROUND_SHADER := preload("res://world/plots/ground_cover.gdshader")
 const STYLE_B := preload("res://render/styles/stylised_b.gd")
 const RoadLook := preload("res://render/road_look.gd")
 const GroundClass := preload("res://world/plots/ground_class.gd")
+const Riders := preload("res://ai/traffic_riders.gd")
 const NOISE := "res://world/kits/textures/kit_noise.png"
 ## Visibility ranges (m): walls, pumps and vehicles; car park paint and the small props (SMALL, drawn only to NEAR_M).
 const FAR_M := 300.0
@@ -75,6 +76,8 @@ var materials := {}
 var protos := {}
 ## (P2-775) The parked auto's driver: [the delivered model's pose, the stand-in's], 3 variants each, as protos.
 var drivers := [[], []]
+## (P2-308) The parked autos' drivers are crowd riders (traffic_riders.gd) where the street has people.
+var crowd_drivers := false
 ## Parked kinds come from delivered vehicle models (P2-096); false under --vehicle-models=off (the stand-in A/B).
 var models_on := true
 var live := 0
@@ -117,6 +120,7 @@ func _init(parent: Node3D, dir: String, data: Dictionary, ground := {}) -> void:
 	materials["paint_lines"] = paint
 	PlotKit.warm()
 	models_on = not ("--vehicle-models=off" in OS.get_cmdline_user_args())
+	crowd_drivers = Riders.wanted(OS.get_cmdline_user_args())
 	# the parked models load here on the main thread, never first on a tile worker (P2-216: that hung the boot)
 	if models_on:
 		VehicleSet.warm("parked")
@@ -245,7 +249,7 @@ func prepare(tile: Dictionary) -> Variant:
 					_add_parked(groups, pk, xf)
 					var dm := _driver(veh, k, tid, autos, xf, false)
 					autos += 1 if k == "auto" else 0
-					(part.parked as Array).append([k, tile.origin.x + xf.origin.x, tile.origin.z + xf.origin.z, dm, str(pk.id)])
+					(part.parked as Array).append([k, tile.origin.x + xf.origin.x, tile.origin.z + xf.origin.z, dm, str(pk.id), float(p[4]), tile.origin.y + xf.origin.y])
 					part.vehicles += 1
 					part.models += 1
 					fitted = true
@@ -258,7 +262,7 @@ func prepare(tile: Dictionary) -> Variant:
 		_merge(veh, list[clampi(int(v * list.size()), 0, list.size() - 1)], xf)
 		var ds := _driver(veh, k, tid, autos, xf, true)
 		autos += 1 if k == "auto" else 0
-		(part.parked as Array).append([k, tile.origin.x + xf.origin.x, tile.origin.z + xf.origin.z, ds, ""])
+		(part.parked as Array).append([k, tile.origin.x + xf.origin.x, tile.origin.z + xf.origin.z, ds, "", float(p[4]), tile.origin.y + xf.origin.y])
 		part.vehicles += 1
 	_add(part, Static.mesh_of(st.far, materials), int(st.farTris), "static", FAR_M, true)
 	_add(part, Static.mesh_of(st.near, materials), int(st.nearTris), "small", NEAR_M, true)
@@ -281,6 +285,9 @@ func _driver(veh: Dictionary, kind: String, tid: String, n: int, xf: Transform3D
 	var run := n / AUTO_EMPTY_EVERY
 	if n % AUTO_EMPTY_EVERY == absi(hash([tid, run, "empty"])) % AUTO_EMPTY_EVERY:
 		return false
+	# (P2-308) where the street has people a crowd driver sits in it (traffic_riders.gd, from parked_near)
+	if crowd_drivers:
+		return true
 	var list: Array = drivers[1 if standin else 0]
 	_merge(veh, list[absi(hash([tid, n, "driver"])) % list.size()], xf)
 	return true

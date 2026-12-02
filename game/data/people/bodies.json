@@ -373,7 +373,17 @@
       "aimHands": true,
       "aimShoulders": true,
       "group": "man",
-      "mixamo": true
+      "mixamo": true,
+      "clips": {
+        "drive": {
+          "src": "mx:driving",
+          "kind": "sit",
+          "fps": 12,
+          "tags": [
+            "drive"
+          ]
+        }
+      }
     },
     {
       "id": "mh_female_thin",
@@ -460,7 +470,17 @@
       "aimHands": true,
       "aimShoulders": true,
       "group": "man",
-      "mixamo": true
+      "mixamo": true,
+      "clips": {
+        "drive": {
+          "src": "mx:driving",
+          "kind": "sit",
+          "fps": 12,
+          "tags": [
+            "drive"
+          ]
+        }
+      }
     },
     {
       "id": "mh_female_middle",
@@ -2339,10 +2359,8 @@
       "src": "mx:breathing_idle",
       "kind": "stand",
       "fps": 12,
-      "tags": [
-        "idle",
-        "wait"
-      ]
+      "tags": [],
+      "_note": "P2-308 (judge review 2 of PD-01, v40 and v31): the Mixamo breathing idle holds both arms out from the hips, stiff and straight, on every MakeHuman row (mh_shoulders_stand_orig beside idle_c); untagged, so no street pose or walker stop draws it (crowd_files.gd retag). Kept for the sheets."
     },
     "idle_e": {
       "src": "mx:happy_idle",
@@ -2375,9 +2393,8 @@
       "src": "mx:shrugging",
       "kind": "stand",
       "fps": 15,
-      "tags": [
-        "talk"
-      ]
+      "tags": [],
+      "_note": "P2-308 (judge review 2 of PD-01, v40): the Mixamo shrug looped as talk read as a block torso, the shoulders up and the arms pinned; untagged, so no street pose draws it (crowd_files.gd retag reads these tags over the built files). Kept for the sheets."
     },
     "phone": {
       "src": "mx:talking_on_phone",
