@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-02T18:42:15.724Z",
+  "updated": "2026-12-02T18:42:31.664Z",
   "phases": [
     {
       "id": "P0",
@@ -29767,12 +29767,15 @@
       "agent": "builder",
       "priority": 1,
       "kind": "bug",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-12-02T17:22:16.327Z",
       "type": "bug",
-      "started": "2026-12-02T17:23:07.976Z"
+      "started": "2026-12-02T17:23:07.976Z",
+      "done": "2026-12-02T18:42:31.632Z",
+      "summary": "Causes: P2-768 far level reuses the middle mesh, so the 1,000 far cap failed 35 rows (a row asking the middle ceiling now gets the middle cap, far never above its own middle); P2-639 added one CarShadow_parked node per tile (counted on its own); P2-639 and P2-058 shaders not registered (listed in not_world with reasons); P2-454 dropped the ambulance so currentSource fell to code_model (owner model kept through catalog variants; new test). 3 Godot suites 16/3 to 19/0; vitest 71/71. Full test:godot 664 passed, 1 load flake (test_area_kits alone 17/17); vitest 3242/3243 (pilot_timing bake over 10 min at load 19). golden_pd01_people ok (39, 45, 51 / 70, 66, 46 / 39). Orchestrator reran test_mh_wardrobe, test_plots, test_materials, test_traffic 53 of 53 and vitest plots and asset library 421 of 421. golden_pd01_empty_car staging issue to P2-790.",
+      "commit": "861823546"
     },
     {
       "id": "P2-790",
