@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-02T07:03:07.010Z",
+  "updated": "2026-12-02T07:03:11.930Z",
   "phases": [
     {
       "id": "P0",
@@ -29491,6 +29491,29 @@
       "notes": [],
       "created": "2026-12-02T07:03:07.009Z",
       "type": "bug"
+    },
+    {
+      "id": "P2-784",
+      "phase": "P2",
+      "title": "Sharper people: default upscaler FSR 2 at 0.77 instead of MetalFX, after a leaf check and a quiet cost run",
+      "desc": "From P2-782 (owner: people blurry). Face sharpness at 5 m: MetalFX 0.77 7.7 and 9.2 (m, f), FSR 2 0.77 10.5 and 12.4, FSR 2 1.0 12.4 and 15.5; by eye at 2 m FSR 2 shows the cloth weave and hair strands, MetalFX stays soft. Quiet cost from P2-478: MetalFX 0.77 8.91 ms, FSR 2 0.77 9.07 ms. Before switching game/render/anti_alias.gd DEFAULT: check FSR 2 on the corridor trees and leaves (ghosting, shimmer) in the aa_compare shots, run aa_cost_people in a quiet window, rerun test_anti_alias.",
+      "accept": [
+        "Corridor tree and leaf shots read clean under the new default (no ghost trails or shimmer, read)",
+        "Face sharpness at 5 m printed before and after; people read sharper by eye at 2 to 10 m",
+        "aa_cost_people in a quiet window within the frame budget, test_anti_alias green",
+        "Close range shots (1 to 3 m) of the changed surfaces pass the VERIFY.md rubric: bevels, wear, contact grime, no seams or floating parts (sheet read)",
+        "The owner's original complaint view is re-shot at the same camera and passes (kept as a permanent test view)",
+        "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-02T07:03:11.929Z",
+      "type": "look"
     }
   ]
 }
