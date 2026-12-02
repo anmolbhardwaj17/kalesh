@@ -9,6 +9,7 @@ const Buildings := preload("res://world/systems/buildings.gd")
 const ShopHours := preload("res://world/kits/shop_hours.gd")
 const DayCycle := preload("res://render/day_cycle.gd")
 const Rooms := preload("res://world/kits/interior_rooms.gd")
+const AssetImages := preload("res://core/asset_images.gd")
 
 var t
 var tree: SceneTree
@@ -203,3 +204,80 @@ func test_a_folded_shop_keeps_the_shaders_hours() -> void:
 		var flat := ShopHours.shut(o, Rooms.encode(0.3, room), ks, ShopHours.late_of("bazaar")) > 0.5
 		var folded := ShopHours.shut(o, Rooms.encode(0.3, room + Rooms.FOLD), ks, ShopHours.late_of("bazaar")) > 0.5
 		t.ok(flat == want and folded == want, "%s at 22:00: %s as the shader draws it, folded or not" % [s[2], "shut" if want else "open"])
+
+
+## (P2-562) A number from a shader's source: the float right after `key` (first match), or NAN.
+static func _shader_num(src: String, key: String) -> float:
+	var at := src.find(key)
+	if at < 0:
+		return NAN
+	var rest := src.substr(at + key.length(), 12).strip_edges()
+	var n := ""
+	for ch in rest:
+		if "0123456789.".contains(ch):
+			n += ch
+		else:
+			break
+	return float(n) if n != "" else NAN
+
+
+static func _luma(c: Color) -> float:
+	return 0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b
+
+
+## surface_b.gdshaderinc room_tone with its back darkening `dk` (the 0.42 of the source).
+static func _room_tone(c: Color, z: float, dk: float) -> Color:
+	var l := _luma(c)
+	var m := Color(l, l, l).lerp(c, 0.8 - 0.2 * z)
+	m = m.lerp(Color(0.55 * l + 0.03, 0.55 * l + 0.03, 0.55 * l + 0.03), 0.14 + 0.24 * z)
+	return m * (1.0 - dk * z)
+
+
+## (P2-562) the room depth check on a fixed image: a lit shop room is darker at its back than at its front, 0.7 or less
+## (back wall over the front band, display luma of what the shader draws at night), in the folded rooms (room_b.gdshader
+## reach) and in the mapped rooms of the kit and the shells (surface_b.gdshaderinc room_tone, depth 0.9 for shops). The
+## falloff numbers are read from the shaders' sources, the image is the owner's cloth shop at night.
+func test_a_lit_room_is_darker_at_the_back_than_the_front() -> void:
+	var sb := FileAccess.get_file_as_string("res://render/shaders/surface_b.gdshaderinc")
+	var rb := FileAccess.get_file_as_string("res://render/shaders/room_b.gdshader")
+	var dk := _shader_num(sb, "return c * (1.0 - ")
+	var zs := _shader_num(sb, "h.z * (win ? 0.6 : ")
+	var reach := _shader_num(rb, "float reach = 1.0 - ")
+	t.ok(not is_nan(dk) and not is_nan(zs) and not is_nan(reach), "the falloff numbers are in the shaders (%.2f, %.2f, %.2f)" % [dk, zs, reach])
+	t.ok(sb.contains("const int ROOM_N = %d;" % Rooms.ROOMS.size()) and rb.contains("const int ROOM_N = %d;" % Rooms.ROOMS.size()),
+		"both room shaders take the night image at room + %d (interior_rooms.gd ROOMS)" % Rooms.ROOMS.size())
+	var file := AssetImages.find("tex_interior_cloth_night")
+	if file == "":
+		print("    (no tex_interior_cloth_night on this machine: the falloff alone)")
+	var img: Image = Image.load_from_file(file) if file != "" else null
+	var b: Array = Rooms.BACK["cloth"]
+	# the front band (the image's outer 6 %, the opening's edge, depth about 0) and the back wall rect (depth 1)
+	var front := [0.0, 0]
+	var back := [0.0, 0]
+	if img != null and not img.is_empty():
+		img.resize(256, int(256.0 * img.get_height() / img.get_width()))
+		for y in img.get_height():
+			for x in img.get_width():
+				var u := Vector2((x + 0.5) / img.get_width(), (y + 0.5) / img.get_height())
+				var c := img.get_pixel(x, y).srgb_to_linear()
+				if u.x > b[0] and u.x < b[2] and u.y > b[1] and u.y < b[3]:
+					back[0] += _luma(c)
+					back[1] += 1
+				elif u.x < 0.06 or u.x > 0.94 or u.y < 0.06 or u.y > 0.94:
+					front[0] += _luma(c)
+					front[1] += 1
+	var lf := float(front[0]) / maxf(float(front[1]), 1.0) if int(front[1]) > 0 else 0.5
+	var lb := float(back[0]) / maxf(float(back[1]), 1.0) if int(back[1]) > 0 else 0.5
+	# what each shader draws there at night (one scale for both ends, so it cancels; display luma through the sRGB curve)
+	var g := Color(lf, lf, lf)
+	var k := Color(lb, lb, lb)
+	var sf := _luma(_room_tone(g, 0.0, dk))
+	var sbk := _luma(_room_tone(k, zs, dk))
+	var surf_ratio := pow(sbk / maxf(sf, 1e-6), 1.0 / 2.2)
+	var room_ratio := pow(lb * (1.0 - reach) / maxf(lf, 1e-6), 1.0 / 2.2)
+	var surf_lin := sbk / maxf(sf, 1e-6)
+	var room_lin := lb * (1.0 - reach) / maxf(lf, 1e-6)
+	print("    room depth on %s: image back %.3f front %.3f; surface_b back/front %.2f linear %.2f display; room_b %.2f linear %.2f display" % [
+		file.get_file() if file != "" else "flat grey", lb, lf, surf_lin, surf_ratio, room_lin, room_ratio])
+	t.ok(surf_lin <= 0.7, "a mapped shop room (surface_b) is darker at the back: %.2f of its front (0.7 or less)" % surf_lin)
+	t.ok(room_lin <= 0.7, "a folded shop room (room_b) is darker at the back: %.2f of its front (0.7 or less)" % room_lin)
