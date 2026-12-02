@@ -543,3 +543,35 @@ func test_night_flat_stand_ins_and_the_lamp_budget() -> void:
 	t.ok(StreetLamps.MAX_LIGHTS <= 16 and StreetLamps.MAX_SHEEN <= 6, "at most 16 real lights, 6 of them long")
 	t.ok(StreetLamps.POOL_RANGE <= 26.0 and StreetLamps.SHEEN_RANGE <= 36.0, "short pool lights")
 	t.ok(StreetLamps.FILL_OLD < 1.0 and StreetLamps.GLOW_OLD < 1.0, "less fill in the old city")
+
+
+## P2-058: the city's one wind on the day curve (render/wind.gd, the project global kit_wind): calm in the small hours,
+## strongest in the afternoon, smooth and wrapping round midnight; the project declares the global.
+func test_the_wind_follows_the_day() -> void:
+	var W: GDScript = load("res://render/wind.gd")
+	var night: float = W.strength(3.0)
+	var noon: float = W.strength(12.0)
+	var peak: float = W.strength(15.0)
+	var late: float = W.strength(22.0)
+	print("WIND 03:00 %.2f, 12:00 %.2f, 15:00 %.2f, 22:00 %.2f" % [night, noon, peak, late])
+	t.near(night, W.CALM, 1e-4, "the small hours are calm (%.2f)" % night)
+	t.near(peak, W.PEAK, 1e-4, "the afternoon breeze is the peak (%.2f)" % peak)
+	t.ok(night < late and late < noon and noon < peak, "the wind builds to the afternoon and eases into the night")
+	t.near(W.strength(-1.0), W.strength(23.0), 1e-5, "the curve wraps round midnight")
+	var step := 0.0
+	for k in 240:
+		step = maxf(step, absf(W.strength(k * 0.1 + 0.1) - W.strength(k * 0.1)))
+	t.ok(step < 0.03, "no jump over six minutes (largest %.3f)" % step)
+	t.ok(ProjectSettings.has_setting("shader_globals/kit_wind"), "the project declares the global kit_wind")
+
+
+## P2-058: the pigeon flocks (render/bird_flocks.gd) stay cheap and in the air: a few dozen cards in all, every flock
+## wheeling well over the heads and lamps of the street (lamps stand about 10 m) and fitting its visibility box.
+func test_the_pigeon_flocks_are_few_and_aloft() -> void:
+	var B: GDScript = load("res://render/bird_flocks.gd")
+	var birds := 0
+	for s: Dictionary in B.SITES:
+		birds += int(s.birds)
+		t.ok(float(s.height) - 3.5 - 1.5 - 0.45 * 4.0 >= 8.0, "flock %s keeps over the street's lamps (%.0f m)" % [s.id, float(s.height)])
+		t.ok((s.radius as Vector2).x <= 30.0 and (s.radius as Vector2).y <= 30.0, "flock %s wheels over its place (%s m)" % [s.id, str(s.radius)])
+	t.ok(birds <= 64, "the flocks are a few dozen birds in all (%d)" % birds)

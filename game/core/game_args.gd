@@ -9,7 +9,8 @@
 ##   --time=<0..24>       pins the day clock to that hour on the day curve (game/render/day_cycle.gd); overrides
 ##                        --light. Without either the day clock (game/core/day_clock.gd) starts at 15:00 and runs
 ##   --style-off=<a,b>    style test features to switch off for cost measuring (stylised_b: volfog, shimmer, dressing,
-##                        lights, textures, decals, ssao, ssil, glow, sunshadow; p34 = the P0-034 setup)
+##                        lights, textures, decals, ssao, ssil, glow, sunshadow, birds (P2-058 flocks), wind (P2-058: still air);
+##                        p34 = the P0-034 setup)
 ##   --scene=<id>         start in that scene (ids in SCENES). Without it the game starts in `city` (P1-024): the streamed
 ##                        pilot centre with the player in a vehicle at a spawn pin
 ##   --spawn=<pin>        the city scene's start (game/data/spawn_pins.json, game/world/spawn_pins.gd); default: the

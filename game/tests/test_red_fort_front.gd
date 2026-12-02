@@ -477,3 +477,45 @@ func test_the_moat_floods_keep_off_the_bank_and_the_revetment_is_rubble() -> voi
 	var lawn := ShaderMaterial.new()
 	var moat_m: ShaderMaterial = V.moat_material(lawn)
 	t.ok(moat_m != lawn and float(moat_m.get_shader_parameter("wild")) == 1.0, "the moat's ground is the rough grass bank, not the mown lawn")
+
+
+## P2-058 (punch row 46, "Flag on the gate is a stiff card"): the Lahori Gate's flag is its own "flag" surface at every
+## level it is drawn (one_surface keeps it, landmarks.gd gives it flag_cloth.gdshader at range too), every vertex
+## carries its place on the cloth (UV.x 0 to 1 along the fly; UV.y 0 to 1 on the front face, 2 to 3 on the back), and
+## both faces are there in equal number, so the shader flies one sheet.
+func test_the_gate_flag_is_cloth_the_wind_can_fly() -> void:
+	var lm := _baked()
+	if lm.is_empty():
+		t.ok(false, "the baked Red Fort is there")
+		return
+	var r := KitBuild.build(lm)
+	for lod in 3:
+		var cloth: Array = []
+		for part: String in (r.levels[lod].parts as Dictionary):
+			var surfs: Dictionary = r.levels[lod].parts[part]
+			if surfs.has("flag"):
+				cloth.append(surfs["flag"])
+		t.ok(cloth.size() == 1, "level %d draws one flag cloth surface (%d)" % [lod, cloth.size()])
+		if cloth.size() != 1:
+			continue
+		var uv: Variant = cloth[0][Mesh.ARRAY_TEX_UV]
+		t.ok(uv is PackedVector2Array and (uv as PackedVector2Array).size() == (cloth[0][Mesh.ARRAY_VERTEX] as PackedVector3Array).size(), "level %d: every cloth vertex has its UV" % lod)
+		if not uv is PackedVector2Array:
+			continue
+		var front := 0
+		var back := 0
+		var bad := 0
+		var fly := 0.0
+		for p: Vector2 in (uv as PackedVector2Array):
+			if p.x < -1e-4 or p.x > 1.0001:
+				bad += 1
+			fly = maxf(fly, p.x)
+			if p.y >= -1e-4 and p.y <= 1.0001:
+				front += 1
+			elif p.y >= 1.9999 and p.y <= 3.0001:
+				back += 1
+			else:
+				bad += 1
+		t.ok(bad == 0, "level %d: every cloth UV is a place on the cloth (%d off)" % [lod, bad])
+		t.ok(front > 0 and front == back, "level %d: both faces of the cloth (front %d, back %d vertices)" % [lod, front, back])
+		t.ok(fly > 0.99, "level %d: the cloth reaches its fly (UV.x %.2f)" % [lod, fly])

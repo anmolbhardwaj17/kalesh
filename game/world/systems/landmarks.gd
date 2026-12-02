@@ -22,6 +22,10 @@ const JALI_SHADER := preload("res://world/landmarks/jali.gdshader")
 ## (P2-428) A lettered shop board of the landmark kit and the sign atlas its cells come from (fort_chhatta_chowk.gd
 ## BOARD_CELLS names the cells).
 const BOARD_SHADER := preload("res://world/landmarks/fort_board.gdshader")
+## (P2-058) a flag's cloth flying in the city's one wind (red_fort_gate.gd _flag)
+const FLAG_SHADER := preload("res://world/landmarks/flag_cloth.gdshader")
+## the surfaces that keep their own material at every level (a flag flies at 150 m too)
+const OWN_FAR := ["flag"]
 const BOARD_ATLAS := "res://world/kits/textures/market_signs.png"
 const Haze := preload("res://world/landmarks/landmark_haze.gd")
 const FloodLight := preload("res://world/landmarks/flood_light.gd")
@@ -99,6 +103,10 @@ func setup(tile_index: RefCounted, build := true) -> void:
 	board.resource_name = "board"
 	board.set_shader_parameter("atlas", load(BOARD_ATLAS))
 	materials["board"] = board
+	var flag := ShaderMaterial.new()
+	flag.shader = FLAG_SHADER
+	flag.resource_name = "flag"
+	materials["flag"] = flag
 	materials["lodge"] = lib.tag((materials["matte"] as Material).duplicate(), "kit_stone", lib.LANDMARK_LODGE.duplicate())
 	for recipe: String in lib.LANDMARK_PLASTER:
 		var set := materials.duplicate()
@@ -262,7 +270,7 @@ func _attach(id: String) -> void:
 			var lib_far := (lm.kit as Dictionary).has("groups") and lod < 3
 			for k: String in keys:
 				mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, parts[part][k])
-				mesh.surface_set_material(mesh.get_surface_count() - 1, mats.get(k, mats["matte"]) if lod == 0 or k in FloodLight.OWN or lib_far else (haze if lod < 3 else haze_far))
+				mesh.surface_set_material(mesh.get_surface_count() - 1, mats.get(k, mats["matte"]) if lod == 0 or k in FloodLight.OWN or k in OWN_FAR or lib_far else (haze if lod < 3 else haze_far))
 			if (lod == 0 or lib_far) and flood.has(part):
 				# the stone only (the "matte" surfaces, and the lime and marble of the fort's buildings, P2-364, a strength
 				# per surface when the recipe gives one, {key: strength, far}): the lodges, fittings and glass keep theirs
