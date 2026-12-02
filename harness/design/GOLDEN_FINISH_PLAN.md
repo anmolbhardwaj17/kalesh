@@ -274,3 +274,4 @@ The only fault list of the freeze. Rows come from fault list 1 (P2-765), review 
 | 89 | pd01_chowk_mouth_w | day, night | The Chowk front of the Lal Mandir is still a 32 m two-storey arcade, and the small spire hides behind a tall one | P2-773 builder | punch | open |
 | 90 | pd01_crossing_chowk | day | The event gate arch at the railing opening and the big neem and palm in the temple court (blueprint M6) are missing | P2-773 builder | punch | open |
 | 91 | pd01_market_fp_s, crossing | day | The new temple railing posts and the low wing were not shot at 1.5 to 3 m | P2-773 builder | punch | open |
+| 92 | pd01_stand | day, night | The subway entry shed and board stand about 120 m from the stand camera and cannot be seen there (owner call: move the view or add a subway view) | punch | P2-774 verifier | punch | open |
