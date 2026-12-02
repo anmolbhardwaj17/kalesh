@@ -188,3 +188,66 @@ func test_platform_bichhoo_in_the_set() -> void:
 		n += int(paints[k])
 	print("  bichhoo: traffic level 0 %d triangles, %d of 400 car picks, near whites %d of %d" % [tris, n, light, n])
 	t.ok(n > 10 and float(light) / n < 0.35, "near whites %d of %d Bichhoos (its paint weights)" % [light, n])
+
+
+## P2-454: the six imported family cars are in the set by default, each a platform pack (inside 15,000 triangles at
+## traffic level 0) that replaces the delivered model it stands for (the Tribe is new); 100 spawns of each give 5 or
+## more paints (random per car from the car list); the Ambassador, the ambulance and the Honda City are in no traffic
+## or parked mix and never picked.
+func test_imported_cars_in_the_set() -> void:
+	const CARS := {"hatch_aalu": "model_veh_alto800", "hatch_balloono": "model_veh_baleno", "sedan_desire": "model_veh_dzire",
+		"mpv_yatriga": "model_veh_ertiga", "van_ekko": "model_veh_eeco", "mpv_tribe": ""}
+	const OUT := ["model_veh_ambassador", "model_veh_ambulance", "model_veh_honda_city"]
+	var gone := VehicleSet.replaced()
+	var warmed := VehicleSet.warm("parked")
+	var r := RandomNumberGenerator.new()
+	for id: String in CARS:
+		t.ok(VehicleModels.is_platform(id), "%s is a platform car (on by default)" % id)
+		var m := VehicleModels.model(id)
+		t.ok(not m.is_empty() and bool((m.get("meta", {}) as Dictionary).get("platform", false)), "vehicle_models answers %s with its pack" % id)
+		if m.is_empty():
+			continue
+		var tris := VehicleModels.triangles(m.traffic)
+		t.ok(tris > 3000 and tris <= 15000, "%s traffic level 0 %d triangles (15,000 or fewer)" % [id, tris])
+		var rep := str(CARS[id])
+		if rep != "":
+			t.ok(gone.get(rep, "") == id, "%s replaces %s" % [id, rep])
+		t.ok(id in warmed and not (rep in warmed), "warm loads %s, not the replaced model" % id)
+		var paints := {}
+		for i in 100:
+			r.seed = hash([id, i])
+			var pk := VehicleSet.pick_model(id, r)
+			paints[(pk.paint as Color).to_html(false)] = true
+		print("  %s: %d paints in 100 spawns, %d triangles, named %s" % [id, paints.size(), tris, VehicleSet.display_name(id)])
+		t.ok(paints.size() >= 5, "%s: %d paints in 100 spawns (5 or more)" % [id, paints.size()])
+	# no Ambassador, ambulance or Honda City in any mix, and none picked
+	var named := 0
+	for table: String in ["traffic", "parked"]:
+		for mode: String in (VehicleSet.data()[table] as Dictionary):
+			for kit: String in (VehicleSet.data()[table][mode] as Dictionary):
+				for id: String in (VehicleSet.data()[table][mode][kit] as Dictionary):
+					if id in OUT:
+						named += 1
+	t.ok(named == 0 and not (VehicleSet.data().models as Dictionary).has("model_veh_ambassador") and not (VehicleSet.data().models as Dictionary).has("model_veh_ambulance"), "%d Ambassador, ambulance or Honda City entries in the traffic and parked sets" % named)
+	var seen := {}
+	var picked_out := 0
+	for i in 400:
+		r.seed = i
+		for kit: String in ["", "colonnade", "lutyens", "bazaar", "gali"]:
+			var pk := VehicleSet.pick("traffic", "car", kit, r)
+			seen[str(pk.get("id", ""))] = true
+			if str(pk.get("id", "")) in OUT:
+				picked_out += 1
+		for kind: String in ["hatch", "sedan", "suv", "taxi", "van"]:
+			for kit: String in ["", "lutyens"]:
+				var pp := VehicleSet.parked_pick(kind, i * 7 + kind.length(), kit)
+				seen["parked:" + str(pp.get("id", ""))] = true
+				if str(pp.get("id", "")) in OUT:
+					picked_out += 1
+	print("  imported cars: %d Ambassador, ambulance or Honda City picks in 2,000 traffic and 4,000 parked picks" % picked_out)
+	t.ok(picked_out == 0, "%d Ambassador, ambulance or Honda City picks" % picked_out)
+	for id: String in CARS:
+		t.ok(seen.has(id) and seen.has("parked:" + id), "the car mixes and the parked mixes pick %s" % id)
+		var rep := str(CARS[id])
+		if rep != "":
+			t.ok(not seen.has(rep) and not seen.has("parked:" + rep), "the replaced %s is never picked" % rep)
