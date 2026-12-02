@@ -569,9 +569,9 @@ func info(list := false) -> Dictionary:
 	return Checks.info(self, list)
 
 
-func in_view(reach := 80.0, list := false) -> Dictionary:
+func in_view(reach := 80.0, list := false, looks := false) -> Dictionary:
 	sync_positions()
-	return Checks.in_view(self, reach, list)
+	return Checks.in_view(self, reach, list, looks)
 
 
 func check() -> Dictionary:

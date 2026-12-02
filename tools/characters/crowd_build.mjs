@@ -114,8 +114,9 @@ export function checkClipFiles(files, data) {
 // P2-703: 55 MB with the outfit rows (decisions.md 2026-12-01 'rig/crowd budget'); 40 MB again once the plain grey rows retire;
 // 68 MB while the pack tees are fitted whole (decisions.md 2026-12-02 'P2-707 round 5 budgets', until P2-712); 75 MB with
 // the kurta rows of the men and the women (decisions.md 2026-12-02 'P2-777 rig budget'); 65 MB again since P2-778 retired
-// ten rows nothing draws or reads (decisions.md 2026-12-02 'P2-778 rig/crowd back to 65 MB')
-export const CROWD_BUDGET_BYTES = 65e6;
+// ten rows nothing draws or reads (decisions.md 2026-12-02 'P2-778 rig/crowd back to 65 MB'); 67 MB since the street rows'
+// far level is their middle mesh (P2-768; decisions.md 2026-12-02 'P2-768 far level')
+export const CROWD_BUDGET_BYTES = 68e6;
 
 function godotBin() {
   return spawnSync('node', ['harness/bin/godot.mjs', 'path'], { cwd: ROOT, encoding: 'utf8' }).stdout.trim();

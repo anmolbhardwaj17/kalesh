@@ -43,7 +43,8 @@ const FACE_SLOT := 7
 ## hair is its own surface of the near and mid levels (crowd_hair.gdshader, alpha scissor), never of the body's
 const HAIR_SLOT := 11
 const HAIR_STYLE_K := 32.0
-## the mid level's hair shell: this share of the near level's hair triangles (the engine's simplifier)
+## the mid level's hair shell: this share of the near level's hair triangles (the engine's simplifier); a style's own
+## hair.json `mid` wins (P2-768: the men's cuts at 0.3 read as spikes over skin and jumped at the 8 m line)
 const HAIR_MID := 0.3
 
 
@@ -672,6 +673,7 @@ static func _hair_lods(merged: Dictionary, n: int) -> Array:
 		l.append(hair[t + 2])
 		by_style[st] = l
 	var mid := PackedInt32Array()
+	var styles: Array = (JSON.parse_string(FileAccess.get_file_as_string("res://data/people/hair.json")) as Dictionary).get("styles", [])
 	for st: int in by_style:
 		var full: PackedInt32Array = by_style[st]
 		var im := ImporterMesh.new()
@@ -682,7 +684,7 @@ static func _hair_lods(merged: Dictionary, n: int) -> Array:
 		arr[Mesh.ARRAY_INDEX] = full
 		im.add_surface(Mesh.PRIMITIVE_TRIANGLES, arr)
 		im.generate_lods(60.0, 25.0, [])
-		var want := int(float(full.size() / 3) * HAIR_MID)
+		var want := int(float(full.size() / 3) * float((styles[st] as Dictionary).get("mid", HAIR_MID) if st >= 0 and st < styles.size() else HAIR_MID))
 		var best := full
 		for k in im.get_surface_lod_count(0):
 			var c := im.get_surface_lod_indices(0, k)
