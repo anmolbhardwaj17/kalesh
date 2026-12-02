@@ -247,6 +247,10 @@ export function currentSource(e, cls, { vehicleSet = null, manifest = null } = {
     if (m && m[1] === 'parked') ids = Object.keys(vehicleSet.parked?.[m[2]]?.default || {}).filter((k) => !k.startsWith('_'));
     const hit = owner(ids.filter((k) => k.startsWith('model_')));
     if (hit) return hit;
+    // (P2-789) a delivered model taken out of the set (P2-454: the ambulance) is still the owner's file, not code: its
+    // catalog variants name it while the manifest keeps it
+    const kept = owner((e.variants || []).filter((k) => typeof k === 'string' && k.startsWith('model_')));
+    if (kept) return kept;
   }
   const code = cls === 'parametric' ? 'code_parametric' : 'code_model';
   return { source: defFiles.length ? code : 'none', licence: defFiles.length ? CODE_LICENCE : null, sourceUrl: null, files: defFiles };
