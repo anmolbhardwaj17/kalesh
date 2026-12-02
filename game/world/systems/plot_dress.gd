@@ -22,6 +22,10 @@ const VehicleModels := preload("res://vehicles/vehicle_models.gd")
 const Buildings := preload("res://world/systems/buildings.gd")
 const Traffic := preload("res://ai/traffic.gd")
 const Solid := preload("res://ai/traffic_solid.gd")
+const Bodies := preload("res://ai/traffic_bodies.gd")
+## (P2-775) Parked autos with their driver in the seat (a stand rank: most wait in it): one auto in each run of
+## AUTO_EMPTY_EVERY of a tile stands empty (the driver at the tea stall), which one by the tile's seed.
+const AUTO_EMPTY_EVERY := 4
 ## Parked model bands (P2-096): the parked mesh to NEAR_BAND_M, LOD2 to MID_BAND_M, the far proxy beyond; HYST_M of
 ## hysteresis; rebanded when the camera has moved REBAND_M (a tile a frame). Shadows (P2-292): a band casts none, a
 ## shadow-only MultiMesh of the next lower level with its rows does (close: LOD1, near: LOD2, mid: far proxy; far none).
@@ -68,6 +72,8 @@ var folder := ""
 var materials := {}
 ## Parked vehicle parts: kind -> [variant -> {material key -> [verts, normals, colours]}] (non-indexed triangles).
 var protos := {}
+## (P2-775) The parked auto's driver: [the delivered model's pose, the stand-in's], 3 variants each, as protos.
+var drivers := [[], []]
 ## Parked kinds come from delivered vehicle models (P2-096); false under --vehicle-models=off (the stand-in A/B).
 var models_on := true
 var live := 0
@@ -80,7 +86,7 @@ var model_vehicles := 0
 ## Parked spots left empty because no model fitted at its real size (live tiles).
 var parked_skipped := 0
 var _banded := {}
-var _parked := {}  # the parked vehicles drawn per live tile, {tile key: [[kind, world x, world z]]} (parked_near())
+var _parked := {}  # the parked vehicles drawn per live tile, {tile key: [[kind, world x, world z, driver]]} (parked_near())
 var _band_queue: Array = []
 var _band_from := Vector3(INF, INF, INF)
 var _band_count := [0, 0, 0, 0]
@@ -120,6 +126,11 @@ func _init(parent: Node3D, dir: String, data: Dictionary, ground := {}) -> void:
 			PlotKit.vehicle(s, kind, v)
 			list.append(_flat(s))
 		protos[kind] = list
+	for standin in 2:
+		for v in 3:
+			var s := Geo.Sink.new()
+			Bodies.auto_driver(s, v, standin == 1)
+			(drivers[standin] as Array).append(_flat(s))
 
 
 ## The ground materials of a folder with plots (ground, forecourt, pad, walkway -> ground_cover.gdshader), or {} when it
@@ -209,6 +220,7 @@ func prepare(tile: Dictionary) -> Variant:
 	var occupied := {}
 	var kit := Buildings.kit_of_tile(tile.key)
 	part.walls = int(st.walls)
+	var autos := 0
 	part.walk = (st.walk as Array).duplicate()
 	for p: Array in st.vehicles:
 		var k := str(p[0])
@@ -230,7 +242,9 @@ func prepare(tile: Dictionary) -> Variant:
 				if _clear(occupied, fp):
 					(part.solid as Array).append(Solid.parked_box(xf, _occupy(occupied, fp), dims, k))
 					_add_parked(groups, pk, xf)
-					(part.parked as Array).append([k, tile.origin.x + xf.origin.x, tile.origin.z + xf.origin.z])
+					var dm := _driver(veh, k, tid, autos, xf, false)
+					autos += 1 if k == "auto" else 0
+					(part.parked as Array).append([k, tile.origin.x + xf.origin.x, tile.origin.z + xf.origin.z, dm])
 					part.vehicles += 1
 					part.models += 1
 					fitted = true
@@ -241,7 +255,9 @@ func prepare(tile: Dictionary) -> Variant:
 		(part.solid as Array).append(Solid.parked_box(xf, _occupy(occupied, _footprint(xf, [], k)), [], k))
 		var list: Array = protos[k]
 		_merge(veh, list[clampi(int(v * list.size()), 0, list.size() - 1)], xf)
-		(part.parked as Array).append([k, tile.origin.x + xf.origin.x, tile.origin.z + xf.origin.z])
+		var ds := _driver(veh, k, tid, autos, xf, true)
+		autos += 1 if k == "auto" else 0
+		(part.parked as Array).append([k, tile.origin.x + xf.origin.x, tile.origin.z + xf.origin.z, ds])
 		part.vehicles += 1
 	_add(part, Static.mesh_of(st.far, materials), int(st.farTris), "static", FAR_M, true)
 	_add(part, Static.mesh_of(st.near, materials), int(st.nearTris), "small", NEAR_M, true)
@@ -252,6 +268,21 @@ func prepare(tile: Dictionary) -> Variant:
 	if not (st.paint as Array).is_empty():
 		_add(part, Static.mesh_of([["paint_lines", st.paint]], materials), int(st.paintTris), "paint", NEAR_M, false)
 	return part
+
+
+## (P2-775) The driver of the n-th parked auto of tile `tid` into the merged vehicle arrays, unless it is the one of its
+## run of AUTO_EMPTY_EVERY that stands empty (picked by the tile's seed); the delivered model's pose or the stand-in's
+## (a variant by the seed). True when one sits.
+func _driver(veh: Dictionary, kind: String, tid: String, n: int, xf: Transform3D, standin: bool) -> bool:
+	if kind != "auto":
+		return false
+	@warning_ignore("integer_division")
+	var run := n / AUTO_EMPTY_EVERY
+	if n % AUTO_EMPTY_EVERY == absi(hash([tid, run, "empty"])) % AUTO_EMPTY_EVERY:
+		return false
+	var list: Array = drivers[1 if standin else 0]
+	_merge(veh, list[absi(hash([tid, n, "driver"])) % list.size()], xf)
+	return true
 
 
 ## Appends one vehicle part moved by xf to the merged arrays (native transforms of whole arrays).
@@ -426,7 +457,8 @@ func dispose(_tile: Dictionary, part: Variant) -> bool:
 	return true
 
 
-## The parked vehicles drawn now within r m of (x, z), [[kind, x, z]]: the life metric counts them (P2-161).
+## The parked vehicles drawn now within r m of (x, z), [[kind, x, z, driver (P2-775: a driver sits in it)]]: the life
+## metric counts them (P2-161).
 func parked_near(x: float, z: float, r: float) -> Array:
 	var out := []
 	for key: Vector2i in _parked:

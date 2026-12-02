@@ -23,7 +23,7 @@ static func info(pp: Node, list := false) -> Dictionary:
 	var hour: float = DayClock.hour
 	var out := {"zone": pp.zone_id, "state": pp.state, "ready": pp.awake, "hour": hour, "light": Spots.light_name(hour), "error": pp.error,
 		"alive": pp.people.size(), "walking": 0, "standing": 0, "sitting": 0, "waiting": 0, "corridor": 0,
-		"byPose": {}, "byStand": {}, "byPath": {}, "sex": {"m": 0, "f": 0}, "age": {}, "looks": {}, "standIns": true}
+		"byPose": {}, "byStand": {}, "byPath": {}, "sex": {"m": 0, "f": 0}, "age": {}, "looks": {}, "standIns": true, "byKind": {}}
 	if pp.bodies == null:
 		return out
 	var keys := {}
@@ -47,6 +47,8 @@ static func info(pp: Node, list := false) -> Dictionary:
 		out.sex[str(p.sex)] = int(out.sex.get(str(p.sex), 0)) + 1
 		out.age[str(p.age)] = int(out.age.get(str(p.age), 0)) + 1
 		out.looks[str(p.look)] = int(out.looks.get(str(p.look), 0)) + 1
+		var kind := body_kind(pp, str(p.body))
+		out.byKind[kind] = int(out.byKind.get(kind, 0)) + 1
 		keys[str(p.key)] = true
 		var at: Vector3 = p.pos
 		if pp._corridor.size() >= 3 and Geometry2D.is_point_in_polygon(Vector2(at.x, at.z), pp._corridor):
@@ -72,7 +74,7 @@ static func info(pp: Node, list := false) -> Dictionary:
 		for id: int in pp.people:
 			var p: Dictionary = pp.people[id]
 			var at: Vector3 = p.pos
-			rows.append({"id": id, "kind": p.kind, "pose": p.pose, "clip": p.clip, "look": p.look, "key": p.key, "sex": p.sex, "age": p.age,
+			rows.append({"id": id, "kind": p.kind, "pose": p.pose, "clip": p.clip, "look": p.look, "body": p.body, "key": p.key, "sex": p.sex, "age": p.age,
 				"pos": [snappedf(at.x, 0.01), snappedf(at.y, 0.01), snappedf(at.z, 0.01)], "height": snappedf(float(p.height), 0.01),
 				"where": str(pp.stands[int(p.stand)].def.id) if str(p.kind) == "stand" else str(pp.path_defs[int(p.home)].def.id),
 				"heading": snappedf(float(p.get("heading", 0.0)) if str(p.kind) == "stand" else float(pp.walk.w_head[int(p.walker)]), 0.001),
@@ -82,6 +84,17 @@ static func info(pp: Node, list := false) -> Dictionary:
 
 
 ## What each stand and path wants at `hour`: {stands: n, walkers: n, total}.
+## (P2-709) What a person's body is: "standIn" (a stand-in mannequin, man_a or woman_a), "grey" (a plain MakeHuman row,
+## no outfit), "gap" (a dressed row wearing a v1 look v2 cannot dress yet) or "dressed".
+static func body_kind(pp: Node, body: String) -> String:
+	var b: Dictionary = (pp.bodies.bodies as Dictionary).get(body, {})
+	if bool(b.get("stand_in", false)):
+		return "standIn"
+	if body.begins_with("mh_") and not RegEx.create_from_string("_o\\d+[mf]$").search(body):
+		return "grey"
+	return "dressed"
+
+
 static func wants(pp: Node, hour: float) -> Dictionary:
 	var st := 0
 	for s: Dictionary in pp.stands:
@@ -129,7 +142,7 @@ static func _what(pp: Node, hit: Dictionary) -> String:
 ## People the camera sees by the counting rule: {count, walking, standing, sitting, reach, byStand, byPath, camera}.
 static func in_view(pp: Node, reach := 80.0, list := false) -> Dictionary:
 	var out := {"count": 0, "walking": 0, "standing": 0, "sitting": 0, "reach": reach, "hidden": 0, "hiddenBy": {}, "hiddenAt": [], "far": 0, "byStand": {}, "byPath": {},
-		"light": Spots.light_name(DayClock.hour), "alive": pp.people.size()}
+		"light": Spots.light_name(DayClock.hour), "alive": pp.people.size(), "byKind": {}, "gap": 0}
 	var cam: Camera3D = pp.get_viewport().get_camera_3d()
 	if cam == null or pp.bodies == null:
 		return out
@@ -162,6 +175,10 @@ static func in_view(pp: Node, reach := 80.0, list := false) -> Dictionary:
 					"hit": [snappedf(hp.x, 0.01), snappedf(hp.y, 0.01), snappedf(hp.z, 0.01)]})
 			continue
 		out.count += 1
+		var kind := body_kind(pp, str(p.body))
+		out.byKind[kind] = int(out.byKind.get(kind, 0)) + 1
+		if bool(p.get("gap", false)):
+			out.gap += 1
 		if str(p.kind) == "walk":
 			out.walking += 1
 			var path := str(pp.path_defs[int(p.home)].def.id)

@@ -37,7 +37,8 @@ static func parked(city: Node, zone_id: String, kind := "") -> Dictionary:
 		out.list = []
 		for p: Array in all:
 			if str(p[0]) == kind:
-				out.list.append([snappedf(float(p[1]), 0.01), snappedf(float(p[2]), 0.01)])
+				# (P2-775) a third field: 1 when a driver sits in it (a parked auto), 0 when not
+				out.list.append([snappedf(float(p[1]), 0.01), snappedf(float(p[2]), 0.01), 1 if p.size() > 3 and bool(p[3]) else 0])
 	var lanes: RefCounted = city.lanes
 	for name: String in rings:
 		var by := {}

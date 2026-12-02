@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-01T23:26:26.774Z",
+  "updated": "2026-12-02T01:26:57.612Z",
   "phases": [
     {
       "id": "P0",
@@ -27256,7 +27256,7 @@
       "agent": "builder",
       "priority": 2,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [
         "Step numbers of plan P2-697 map to ids: step n is P2-(699+n) (step 1 P2-700, step 4 dress tool P2-703, step 13 authoring path P2-712, step 22 lead path P2-721). Sources: assets_inbox/characters_raw/makehuman_2026-11-28/ (main checkout only, gitignored).",
@@ -27267,7 +27267,10 @@
       "model": "opus",
       "type": "look",
       "order": 10,
-      "started": "2026-12-01T23:15:01.633Z"
+      "started": "2026-12-01T23:15:01.633Z",
+      "done": "2026-12-01T23:49:22.920Z",
+      "summary": "looks v2 live on PD-01: 32 dressed MakeHuman rows walk the golden street; 0 stand-in mannequins and 0 grey bodies in all nine finish views (counts per view printed); groups v2 cannot dress yet (middle-aged and elder women, the driver uniform) keep a v1 look on a dressed body, never dropped. Lean check: Godot test_people_looks, test_people, test_crowd_blend 33 of 33 (orchestrator rerun); golden_pd01_people ok at 15:00, 19:00, 22:00 with 0 placement faults; p2709_street_walk ok, 151 m, 7 shots read; crossing day read. Leftovers as punch rows: painted kurta stand-in, bright Western mix, near black dark skin in shade, empty night crossing, dusk count 45 of 48.",
+      "commit": "a620de856"
     },
     {
       "id": "P2-710",
@@ -27343,18 +27346,21 @@
       "agent": "builder",
       "priority": 2,
       "kind": "feature",
-      "status": "todo",
-      "attempts": 0,
+      "status": "doing",
+      "attempts": 1,
       "notes": [
         "Step numbers of plan P2-697 map to ids: step n is P2-(699+n) (step 1 P2-700, step 4 dress tool P2-703, step 13 authoring path P2-712, step 22 lead path P2-721). Sources: assets_inbox/characters_raw/makehuman_2026-11-28/ (main checkout only, gitignored).",
         "Owner 2026-11-28 scope: runs right after P2-708, before the leads; its authoring path makes the leads' own pieces (gamchha, holster, maroon jacket, gold chain)",
         "From P2-762: author a clean long-hair piece (open long hair or a smooth ponytail) with this path; hair f_long is share 0 until then (critic 6.5, ragged card hem at 1.5 m).",
-        "From P2-707 round 5: author a Delhi tee with set-in sleeves and a looser fit (the elvs pack tee is a tight muscle tee) and a men's office shirt whose chest pockets read flat (the pack shirt shows pocket bulges in game, cause not found); these replace the pack pieces in the families."
+        "From P2-707 round 5: author a Delhi tee with set-in sleeves and a looser fit (the elvs pack tee is a tight muscle tee) and a men's office shirt whose chest pockets read flat (the pack shirt shows pocket bulges in game, cause not found); these replace the pack pieces in the families.",
+        "Run 1 (2026-12-02): mh_dress.mjs --author kurta_m,pyjama_m makes both garments in 57 s (kurta 6,600 tris, pyjama 2,840; round trip 0.15 and 0.10 mm); silhouette reads as kurta-pyjama in the rest render. Left, in order: lower authoring density so a dressed row stays under 14,000 near triangles (never decimate after the fit); paint maps from layout.json (weave, skirt folds, elbow wrinkles, placket, band collar, hem stitch; normal; AO) and the .mhmat, pack 'kalesh' in unzipPack, mh_cloth and mh_licences.json; fix the back centre crease, hip dimples and ragged pyjama hem bands; blend skirt bone weights across each panel so the front panel never tears in a stride; wardrobe rows kurta_m, pyjama_m and outfit o8m on the adult male rows; looks.json kurta_pyjama family on; dress run, crowd build, poke table, street shots at 5, 10 and 20 m.",
+        "Run 2 (2026-12-02): kurta-pyjama dressed on 8 o8m rows, 0 pokes, 7,952 near triangles, one command makes both. Orchestrator read of strip3 (2 to 20 m): at 10 to 20 m it reads as kurta-pyjama; at 2 to 5 m the side slits read as torn holes in the front panel, the cloth is fuzzy like knit, wide boat neck with no collar, frayed hem. Not merged. Run 3: slits that read as slits (narrow, hemmed edges, no pale skin showing through as a hole), a standing band collar and a raised placket in geometry, a crisp cotton weave (no fuzz), clean stitched hems, pyjama maps (widen the cloth layer encoding past 15 layers first), and why the PD-01 draw shows none on the market footpath."
       ],
       "created": "2026-11-28T14:33:16.802Z",
       "model": "opus",
       "type": "look",
-      "order": 50
+      "order": 50,
+      "started": "2026-12-02T00:45:59.215Z"
     },
     {
       "id": "P2-713",
@@ -29106,13 +29112,26 @@
       "agent": "builder",
       "priority": 2,
       "kind": "feature",
-      "status": "todo",
-      "attempts": 0,
-      "notes": [],
+      "status": "doing",
+      "attempts": 2,
+      "notes": [
+        "attempt 1 failed: Round 1: fp_n by day reads like photo 04, but at night the nearest shut stall is a flat blue cube mid frame and no bulb is lit (7 open stalls all lit); fp_s stalls hidden behind the e-rickshaw and railing; test_props, test_dressing, the corridor walk and the support check not run"
+      ],
       "created": "2026-12-01T23:19:57.930Z",
       "model": "opus",
       "type": "area",
-      "order": 20
+      "order": 20,
+      "started": "2026-12-02T00:09:37.490Z",
+      "zones": [
+        "chandni_chowk_main"
+      ],
+      "approaches": [
+        {
+          "attempt": 2,
+          "approach": "Round 2 on the round 1 placement: a shut stall that reads as a tarp-covered stall (draped sides, ropes, goods bundled under it), not a cube; one lit stall kind used once or twice per view with a bulb and wire; line A starts 4 m further north; fp_s stalls on the forecourt clear of the e-rickshaw row; run the tests, the corridor walk and the support check",
+          "at": "2026-12-02T00:09:37.490Z"
+        }
+      ]
     },
     {
       "id": "P2-773",
@@ -29177,13 +29196,39 @@
       "agent": "builder",
       "priority": 2,
       "kind": "feature",
-      "status": "todo",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "notes": [],
       "created": "2026-12-01T23:19:57.931Z",
       "model": "opus",
       "type": "vehicle",
-      "order": 30
+      "order": 30,
+      "started": "2026-12-01T23:50:31.267Z",
+      "done": "2026-12-02T00:45:29.175Z",
+      "summary": "Every moving auto has a seated driver posed to the cabin (23 of 23 by day, 11 of 11 by night in the zone); the stand rank shows 5 of 6 with a driver (one in each run of 4 empty by seed). Lean check: test_traffic and test_plots pass (orchestrator rerun); traffic_body_close ok both sides; street view read: reads as a driven auto at 10 m. golden_pd01_life fails the same on main (day tick 1.64 ms, night south drive median 9). Punch rows: opaque windscreen from the front, crude kit rider body, near white shirt.",
+      "commit": "d35d3781a"
+    },
+    {
+      "id": "P2-776",
+      "phase": "P2",
+      "title": "test_props red on main: P2-747 facade kinds fail one-definition and stand-on-ground checks",
+      "desc": "Found 2026-12-02: GODOT_TEST_ONLY=test_props on main fails test_every_kind_has_one_definition and test_builds_stand_on_the_ground_and_draw_library_materials for the facade_* kinds added by P2-747 (merged without running test_props). Fix in the city lane with P2-772 (same code area).",
+      "accept": [
+        "GODOT_TEST_ONLY=test_props passes on main",
+        "The facade kinds keep their tracer placement (no check weakened: wall-mounted kinds declare how they stand)",
+        "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
+        "A scenario or test that fails before the fix and passes after it is named, and both outputs are in the report",
+        "If the bug was seen by eye, the original view is re-shot at the same camera and passes (kept as a permanent test view)"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "bug",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-02T01:26:57.611Z",
+      "type": "bug"
     }
   ]
 }

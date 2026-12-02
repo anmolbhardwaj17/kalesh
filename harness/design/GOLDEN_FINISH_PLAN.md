@@ -262,3 +262,11 @@ The only fault list of the freeze. Rows come from fault list 1 (P2-765), review 
 | 77 | pd01_market_fp_n, fp_s | day | Stall feet float up to 8 cm on the strip (24 of 64 at fp_n): the bake heights and the game ground differ there | P2-772 builder | punch | open |
 | 78 | pd01_market_fp_n | night | The shut recipe stalls at the market fronts on the left still read as flat blue panels from the side | P2-772 builder | punch | open |
 | 79 | pd01_market_fp_n | day | A tea stall and a handcart narrow the market footpath to 0.2 to 0.4 m in places | P2-772 builder | punch | open |
+| 80 | all finish views | day | Middle-aged and elder women wear a painted kurta over a tee and trousers body: a tee hem ridge shows, the paint splits down each leg, no dupatta (10 to 20 percent of each view) | P2-709 builder | P2-715 | open |
+| 81 | all day views | day | Day crowd reads as bright saturated Western tees and jeans (orange, yellow, cyan), not an old Delhi mix | P2-709 builder | P2-714 | open |
+| 82 | close views | day | Darkest skin tones read near black in shade at about 3 m | P2-709 builder | punch | open |
+| 83 | pd01_crossing_chowk | night | At 22:00 the crossing reads empty: almost no people can be seen in the dark | P2-709 builder | P2-565 | open |
+| 84 | pd01_chowk_to_fort | dusk | Dusk count in pd01_chowk_to_fort is 45 against its floor of 48 | P2-709 builder | P2-768 | open |
+| 85 | pd01_stand | day, night | The delivered auto's windscreen is opaque, so from the front (autos coming head on at the stand) the driver's seat still reads empty | P2-775 builder | punch | open |
+| 86 | traffic autos (close) | day | The auto driver is the kit rider body: a flat slab torso, stick arms and an orange ball head with no face; cruder than the MakeHuman crowd | P2-775 builder | P2-768 | open |
+| 87 | traffic autos | day, night | The driver's grey shirt reads near white in sun and under the night lamps | P2-775 builder | punch | open |

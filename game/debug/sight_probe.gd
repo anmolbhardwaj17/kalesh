@@ -39,7 +39,8 @@ static func seen(city: Node, o: Dictionary) -> Dictionary:
 			if PhysicsServer3D.body_get_mode(rid) != PhysicsServer3D.BODY_MODE_STATIC:
 				continue
 			var mid := _middle(rid, int(hit.shape))
-			cands.append([_parked_kind(parked, mid), rid, int(hit.shape), mid])
+			var pk := _parked_at(parked, mid)
+			cands.append([str(pk[0]) if pk.size() > 0 else "", rid, int(hit.shape), mid, bool(pk[3]) if pk.size() > 3 else null])
 	if bool(o.get("dressing", true)) and city.dressing != null:
 		for rid: RID in city.dressing.body_rids():
 			for i in PhysicsServer3D.body_get_shape_count(rid):
@@ -69,7 +70,11 @@ static func seen(city: Node, o: Dictionary) -> Dictionary:
 			hidden += 1
 			continue
 		by[kind] = int(by.get(kind, 0)) + 1
-		list.append({"kind": kind, "pos": [snappedf(mid.x, 0.01), snappedf(mid.y, 0.01), snappedf(mid.z, 0.01)], "m": snappedf(from.distance_to(mid), 0.1)})
+		var item := {"kind": kind, "pos": [snappedf(mid.x, 0.01), snappedf(mid.y, 0.01), snappedf(mid.z, 0.01)], "m": snappedf(from.distance_to(mid), 0.1)}
+		# (P2-775) a parked auto: whether its driver sits in it
+		if c.size() > 4 and c[4] != null and kind == "auto":
+			item["driver"] = c[4]
+		list.append(item)
 	return {"ok": true, "seen": list.size(), "hidden": hidden, "byKind": by, "list": list, "reach": reach}
 
 
@@ -79,13 +84,13 @@ static func _middle(rid: RID, shape: int) -> Vector3:
 	return (xf * PhysicsServer3D.body_get_shape_transform(rid, shape)).origin
 
 
-## The plot kind of the parked vehicle whose place is nearest a box's middle (within 1.5 m), "" when none is.
-static func _parked_kind(parked: Array, mid: Vector3) -> String:
-	var best := ""
+## The parked vehicle entry ([kind, x, z, driver]) whose place is nearest a box's middle (within 1.5 m), [] when none is.
+static func _parked_at(parked: Array, mid: Vector3) -> Array:
+	var best := []
 	var d := 1.5
 	for p: Array in parked:
 		var e := Vector2(float(p[1]) - mid.x, float(p[2]) - mid.z).length()
 		if e < d:
 			d = e
-			best = str(p[0])
+			best = p
 	return best
