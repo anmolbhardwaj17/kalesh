@@ -275,3 +275,5 @@ The only fault list of the freeze. Rows come from fault list 1 (P2-765), review 
 | 90 | pd01_crossing_chowk | day | The event gate arch at the railing opening and the big neem and palm in the temple court (blueprint M6) are missing | P2-773 builder | punch | open |
 | 91 | pd01_market_fp_s, crossing | day | The new temple railing posts and the low wing were not shot at 1.5 to 3 m | P2-773 builder | punch | open |
 | 92 | pd01_stand | day, night | The subway entry shed and board stand about 120 m from the stand camera and cannot be seen there (owner call: move the view or add a subway view) | punch | P2-774 verifier | punch | open |
+| 93 | pd01_chowk_mouth_w, pd01_chowk_to_fort | night | Still too orange-brown after the white corridor lamps: the foreground is lit mostly by the warm P2-772 stall bulb on red sandstone; decide the bulb's reach or the paving's night albedo | punch | P2-565 builder | punch | open |
+| 94 | pd01_crossing_chowk, pd01_chowk_to_fort, pd01_fortside_to_market | night | The left third of the foreground stays dark (luma 0.10 to 0.13) though the whole foreground passes 0.15 | punch | P2-565 builder | punch | open |
