@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-02T01:25:29.604Z",
+  "updated": "2026-12-02T01:26:57.612Z",
   "phases": [
     {
       "id": "P0",
@@ -29207,6 +29207,28 @@
       "done": "2026-12-02T00:45:29.175Z",
       "summary": "Every moving auto has a seated driver posed to the cabin (23 of 23 by day, 11 of 11 by night in the zone); the stand rank shows 5 of 6 with a driver (one in each run of 4 empty by seed). Lean check: test_traffic and test_plots pass (orchestrator rerun); traffic_body_close ok both sides; street view read: reads as a driven auto at 10 m. golden_pd01_life fails the same on main (day tick 1.64 ms, night south drive median 9). Punch rows: opaque windscreen from the front, crude kit rider body, near white shirt.",
       "commit": "d35d3781a"
+    },
+    {
+      "id": "P2-776",
+      "phase": "P2",
+      "title": "test_props red on main: P2-747 facade kinds fail one-definition and stand-on-ground checks",
+      "desc": "Found 2026-12-02: GODOT_TEST_ONLY=test_props on main fails test_every_kind_has_one_definition and test_builds_stand_on_the_ground_and_draw_library_materials for the facade_* kinds added by P2-747 (merged without running test_props). Fix in the city lane with P2-772 (same code area).",
+      "accept": [
+        "GODOT_TEST_ONLY=test_props passes on main",
+        "The facade kinds keep their tracer placement (no check weakened: wall-mounted kinds declare how they stand)",
+        "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
+        "A scenario or test that fails before the fix and passes after it is named, and both outputs are in the report",
+        "If the bug was seen by eye, the original view is re-shot at the same camera and passes (kept as a permanent test view)"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "bug",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-02T01:26:57.611Z",
+      "type": "bug"
     }
   ]
 }
