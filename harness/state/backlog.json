@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-02T08:07:50.240Z",
+  "updated": "2026-12-02T08:10:00.954Z",
   "phases": [
     {
       "id": "P0",
@@ -29519,12 +29519,15 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-12-02T07:03:11.929Z",
       "type": "look",
-      "started": "2026-12-02T07:18:58.687Z"
+      "started": "2026-12-02T07:18:58.687Z",
+      "done": "2026-12-02T08:10:00.938Z",
+      "summary": "Default upscaler fsr2@0.77 (was metalfx@0.77): face sharpness at 5 m +36 percent (7.61 and 9.33 to 10.39 and 12.59), cloth sharper; corridor leaves crisper with no ghost trail in drive bursts; the owner's forecourt view re-shot (people_forecourt_close kept). Orchestrator reran test_anti_alias, test_style, test_people after merging main; builder quick scenarios 17 of 17, typecheck ok, build ok. Cost under load only (p50 9.60 vs 8.77 ms at load 12); quiet P2-478 numbers 9.07 vs 8.91 ms; quiet run goes to P2-770. Cost of the switch: a 1 px ring on high-contrast silhouettes at 2x zoom.",
+      "commit": "3409225dd"
     }
   ]
 }
