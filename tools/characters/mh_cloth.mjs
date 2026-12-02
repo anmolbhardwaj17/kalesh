@@ -51,12 +51,18 @@ export function mapsOf(dir) {
   if (!mat) return {};
   const t = fs.readFileSync(path.join(dir, mat), 'utf8');
   const pick = (k) => { const m = new RegExp(`^${k}\\s+(\\S+)`, 'm').exec(t); return m && fs.existsSync(path.join(dir, m[1])) ? path.join(dir, m[1]) : null; };
-  return { diffuse: pick('diffuseTexture'), normal: pick('normalmapTexture') };
+  // P2-712 run 4: an authored garment paints its own occlusion (aomapTexture, grey) from its relief
+  return { diffuse: pick('diffuseTexture'), normal: pick('normalmapTexture'), ao: pick('aomapTexture') };
   // (a bumpTexture is a height map: toigo's tee paints its rib bands there; the luma's own normal stands in for it)
 }
 
 /** The garment folder of a wardrobe row in the cache (the pack, or its _cc0 copy). */
 export function dirOf(r) {
+  // P2-712: the garments authored in this repo (mh_dress.mjs --author, pack 'kalesh') carry their own maps
+  if (r.pack === 'kalesh') {
+    const d = path.join(ROOT, 'tools/characters/authored/clothes', r.asset);
+    return fs.existsSync(d) ? d : null;
+  }
   for (const p of [r.pack, `${r.pack}_cc0`]) {
     const d = path.join(CACHE, p, 'clothes', r.asset);
     if (fs.existsSync(d)) return d;
@@ -241,9 +247,49 @@ export function albedoLayer(dif, n, opt = {}, mask = null) {
   return { data: out, mean };
 }
 
+/**
+ * (P2-712 run 3) A crisp cotton plain weave's luma factor (about 1, +-k/2) of an n x n tile, for a garment authored in
+ * metres (2 m a UV unit, 2 mm a texel at 1024): the threads are far under a texel, so what shows is the yarn's slub
+ * as thin streaks along the warp (the UV's v, the garment's up) and fainter along the weft, never round blobs (the
+ * twill's 2 texel slub read as knit fuzz on the kurta at 2 m).
+ */
+export function plainWeave(n, k) {
+  const warp = stretched(n, 1, 20, 7);
+  const weft = stretched(n, 14, 1, 8);
+  const broad = valueNoise(n, 32, 9);
+  const out = new Float32Array(n * n);
+  for (let i = 0; i < n * n; i++) out[i] = 1 + (0.55 * (warp[i] - 0.5) + 0.25 * (weft[i] - 0.5) + 0.2 * (broad[i] - 0.5)) * k * 2;
+  return out;
+}
+
+/** A seeded value noise of cells cx x cy texels (each row of cells its own random offset along the long axis). */
+function stretched(n, cx, cy, seed) {
+  const gx = Math.max(1, Math.round(n / cx));
+  const gy = Math.max(1, Math.round(n / cy));
+  const h = (x, y) => { let q = ((((x % gx) + gx) % gx) * 374761393 + (((y % gy) + gy) % gy) * 668265263 + seed * 2147483647) | 0; q = (q ^ (q >>> 13)) * 1274126177; return ((q ^ (q >>> 16)) >>> 0) / 4294967295; };
+  const out = new Float32Array(n * n);
+  for (let y = 0; y < n; y++) {
+    for (let x = 0; x < n; x++) {
+      const fx = x / cx;
+      const fy = y / cy + (cx === 1 ? h(x, 9999) : 0);
+      const gxi = cy === 1 ? x / cx + h(9999, y) : fx;
+      const x0 = Math.floor(gxi);
+      const y0 = Math.floor(fy);
+      const tx = gxi - x0;
+      const ty = fy - y0;
+      const sx = tx * tx * (3 - 2 * tx);
+      const sy = ty * ty * (3 - 2 * ty);
+      const a = h(x0, y0) + (h(x0 + 1, y0) - h(x0, y0)) * sx;
+      const b = h(x0, y0 + 1) + (h(x0 + 1, y0 + 1) - h(x0, y0 + 1)) * sx;
+      out[y * n + x] = a + (b - a) * sy;
+    }
+  }
+  return out;
+}
+
 /** One layer (RGBA, n x n) from the diffuse's raw RGBA and the normal map's raw RGBA or null; `opt` a wardrobe row's
  * cloth {detail, bump, ao, erase} and `mask` its UV islands (uvMask) or null. */
-export function layer(dif, nrm, n, opt = {}, mask = null) {
+export function layer(dif, nrm, n, opt = {}, mask = null, aoMap = null) {
   const detailK = opt.detail ?? DETAIL_K;
   const bumpK = opt.bump ?? BUMP_DEFAULT;
   const aoK = opt.ao ?? AO_DEFAULT;
@@ -274,10 +320,12 @@ export function layer(dif, nrm, n, opt = {}, mask = null) {
     }
   }
   if (opt.fabric) {
-    const f = twill(n, opt.fabric);
+    const f = opt.weave === 'plain' ? plainWeave(n, opt.fabric) : twill(n, opt.fabric);
     for (let i = 0; i < n * n; i++) if (paint[i]) lum[i] *= f[i];
   }
-  const fine = blur(lum, n, 2);
+  // P2-712 run 3: `normalBlur` (texels, default 2) softens the luma the normal is made from: an authored garment's
+  // drape is a gentle 8 bit gradient, and differences of its steps made blocky plateaus of shading at 2 m
+  const fine = blur(lum, n, opt.normalBlur ?? 2);
   const broad = blur(lum, n, 24);
   const out = Buffer.alloc(n * n * 4);
   for (let y = 0; y < n; y++) {
@@ -304,7 +352,9 @@ export function layer(dif, nrm, n, opt = {}, mask = null) {
       }
       out[i * 4 + 1] = Math.max(0, Math.min(255, Math.round((nx * bumpK + 0.5) * 255)));
       out[i * 4 + 2] = Math.max(0, Math.min(255, Math.round((ny * bumpK + 0.5) * 255)));
-      const ao = Math.max(0.1, Math.min(1, 1 - aoK + aoK * Math.min(1, broad[i] / med)));
+      // P2-712 run 4: a painted occlusion map (the folds' valleys) in place of the luma's broad darkening
+      const occ = aoMap ? aoMap[i * 4] / 255 : Math.min(1, broad[i] / med);
+      const ao = Math.max(0.1, Math.min(1, 1 - aoK + aoK * occ));
       out[i * 4 + 3] = second[i] ? SECOND_A : Math.round(ao * 255);
     }
   }
@@ -326,23 +376,27 @@ async function main() {
     if (!maps.diffuse) { console.log(`mh_cloth: failed (no diffuse map for ${r.id}; run tools/characters/mh_dress.mjs first)`); process.exit(1); }
     const dif = await sharp(maps.diffuse).ensureAlpha().resize(TILE, TILE, { fit: 'fill', kernel: 'lanczos3' }).raw().toBuffer();
     const nrm = maps.normal ? await sharp(maps.normal).ensureAlpha().resize(TILE, TILE, { fit: 'fill', kernel: 'lanczos3' }).raw().toBuffer() : null;
+    const aoMap = maps.ao ? await sharp(maps.ao).ensureAlpha().resize(TILE, TILE, { fit: 'fill', kernel: 'lanczos3' }).raw().toBuffer() : null;
     const obj = fs.readdirSync(dir).find((f) => f.endsWith('.obj'));
     const mask = obj ? uvMask(fs.readFileSync(path.join(dir, obj), 'utf8'), TILE) : null;
-    const l = layer(dif, nrm, TILE, r.cloth || {}, mask);
+    const l = layer(dif, nrm, TILE, r.cloth || {}, mask, aoMap);
     const fr = obj ? uvFrame(fs.readFileSync(path.join(dir, obj), 'utf8')) : { m: 1, up: [0, -1] };
     // round 5: keep (the pack albedo's share) and pattern (a shirt's UV suits the look's stripes and checks: rows whose
     // channels name top2; a tee or trousers stay plain)
     frames.push({ id: r.id, m: Number(fr.m.toFixed(4)), up: fr.up.map((x) => Number(x.toFixed(4))), keep: Number((r.cloth?.keep ?? 0).toFixed(3)), pattern: (r.channels || []).includes('top2') });
     l.data.copy(all, s * TILE * TILE * 4);
     albedoLayer(dif, TILE, r.cloth || {}, mask).data.copy(alb, s * TILE * TILE * 4);
-    console.log(`cloth ${s + 1} ${r.id}: ${path.basename(maps.diffuse)}${maps.normal ? ` + ${path.basename(maps.normal)}` : ' (normal from the luma)'}, median luma ${l.median.toFixed(3)}`);
+    console.log(`cloth ${s + 1} ${r.id}: ${path.basename(maps.diffuse)}${maps.normal ? ` + ${path.basename(maps.normal)}` : ' (normal from the luma)'}${maps.ao ? ` + ${path.basename(maps.ao)}` : ''}, median luma ${l.median.toFixed(3)}`);
   }
   await sharp(all, { raw: { width: TILE, height: TILE * items.length, channels: 4 } }).png({ compressionLevel: 9 }).toFile(path.join(ROOT, OUT));
   await sharp(alb, { raw: { width: TILE, height: TILE * items.length, channels: 4 } }).png({ compressionLevel: 9 }).toFile(path.join(ROOT, ALBEDO_OUT));
   for (const o of [OUT, ALBEDO_OUT]) {
     const imp = `${path.join(ROOT, o)}.import`;
-    if (!fs.existsSync(imp) || !fs.readFileSync(imp, 'utf8').includes(`slices/vertical=${items.length}\n`)) {
-      fs.writeFileSync(imp, `[remap]\n\nimporter="2d_array_texture"\ntype="CompressedTexture2DArray"\n\n[params]\n\ncompress/mode=2\ncompress/high_quality=false\ncompress/lossy_quality=0.7\ncompress/hdr_compression=1\ncompress/channel_pack=0\nmipmaps/generate=true\nmipmaps/limit=-1\nslices/horizontal=1\nslices/vertical=${items.length}\n`);
+    // P2-712 run 3: high quality (BPTC): the default S3TC kept 5 bits of a smooth garment's luma, which read as
+    // blocky 4 x 4 plateaus of shade on the authored kurta at 2 m
+    const txt = fs.existsSync(imp) ? fs.readFileSync(imp, 'utf8') : '';
+    if (!txt.includes(`slices/vertical=${items.length}\n`) || !txt.includes('compress/high_quality=true')) {
+      fs.writeFileSync(imp, `[remap]\n\nimporter="2d_array_texture"\ntype="CompressedTexture2DArray"\n\n[params]\n\ncompress/mode=2\ncompress/high_quality=true\ncompress/lossy_quality=0.7\ncompress/hdr_compression=1\ncompress/channel_pack=0\nmipmaps/generate=true\nmipmaps/limit=-1\nslices/horizontal=1\nslices/vertical=${items.length}\n`);
     }
   }
   fs.writeFileSync(path.join(ROOT, FRAMES), `${JSON.stringify({ note: 'tools/characters/mh_cloth.mjs uvFrame: m the metres a UV unit spans, up the UV direction of the garment up (u, 1 - v); a layer each, wardrobe.json order', layers: frames }, null, 2)}\n`);

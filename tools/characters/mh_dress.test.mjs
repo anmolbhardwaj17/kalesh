@@ -6,7 +6,16 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { dressedFiles, sourceFiles } from './crowd_build.mjs';
-import { checkHair, checkWardrobe, garmentJob, hairJob, HAIR_TRIS, outfitRows, outfitsFor, parseArgs, upsertRows } from './mh_dress.mjs';
+import { authorJob, checkHair, checkWardrobe, clothBase, garmentJob, hairJob, HAIR_TRIS, outfitRows, outfitsFor, parseArgs, upsertRows } from './mh_dress.mjs';
+
+describe('authorJob (P2-712)', () => {
+  it('puts both garments on the settings of their body, written under tools/characters/authored', () => {
+    const j = authorJob(['kurta_m', 'pyjama_m'], { files: [{ name: 'male.fbx', settings: { gender: 1 } }] });
+    expect(j.settings).toEqual({ gender: 1 });
+    expect(j.garments.map((g) => [g.id, g.kind, g.licence])).toEqual([['kurta_m', 'kurta', 'CC0'], ['pyjama_m', 'pyjama', 'CC0']]);
+    expect(j.garments[0].dir).toMatch(/tools\/characters\/authored\/clothes\/kalesh_kurta_long$/);
+  });
+});
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const read = (rel) => JSON.parse(fs.readFileSync(path.join(ROOT, rel), 'utf8'));
@@ -76,7 +85,10 @@ describe('wardrobe.json', () => {
 
 describe('mh_dress flags', () => {
   it('knows its flags and refuses others', () => {
-    expect(parseArgs([])).toEqual({ bodies: [], outfits: [], checkOnly: false, rows: true, help: false });
+    expect(parseArgs([])).toEqual({ bodies: [], outfits: [], checkOnly: false, rows: true, help: false, author: [] });
+    // P2-712: one command authors the kurta and the pyjama; an unknown garment is refused
+    expect(parseArgs(['--author', 'kurta_m,pyjama_m'])).toMatchObject({ author: ['kurta_m', 'pyjama_m'] });
+    expect(parseArgs(['--author', 'sari_f']).error).toMatch(/no authored garment sari_f/);
     expect(parseArgs(['--outfits', 'o2m,o3m'])).toMatchObject({ outfits: ['o2m', 'o3m'], rows: true });
     expect(parseArgs(['--outfits']).error).toBeTruthy();
     expect(parseArgs(['--bodies', 'male,female'])).toMatchObject({ bodies: ['male', 'female'], rows: false });
@@ -190,10 +202,10 @@ describe('outfit families', () => {
     expect(g.map((x) => [x.id, x.layer])).toEqual([['shirt', 0], ['pants', 1], ['shoe', undefined]]);
     expect(garmentJob(w, w.outfits[2], (r) => `${r.id}.mhclo`).every((x) => x.layer === undefined)).toBe(true);
   });
-  it('wardrobe.json: 12 or more garments worn by the four families', () => {
+  it('wardrobe.json: 12 or more garments worn by the families (P2-712: the authored kurta-pyjama the fifth)', () => {
     const worn = new Set(wardrobe.outfits.filter((o) => o.family).flatMap((o) => o.items));
     expect(worn.size).toBeGreaterThanOrEqual(12);
-    expect(new Set(wardrobe.outfits.map((o) => o.family).filter(Boolean))).toEqual(new Set(['shirt_trousers', 'tee_jeans', 'polo_trousers', 'tee_shorts']));
+    expect(new Set(wardrobe.outfits.map((o) => o.family).filter(Boolean))).toEqual(new Set(['shirt_trousers', 'tee_jeans', 'polo_trousers', 'tee_shorts', 'kurta_pyjama']));
   });
 });
 
@@ -212,5 +224,15 @@ describe('hair styles', () => {
     const hair = { styles: [{ id: 'a', sex: 'm' }, { id: 'k', sex: 'm', kid: true, use: 'a' }, { id: 'f', sex: 'f' }] };
     const job = hairJob(hair, 'm', (h) => `${h.id}.mhclo`);
     expect(job.map((j) => [j.id, j.style])).toEqual([['a', 0]]);
+  });
+
+  it('(P2-712 run 3) carries an outfit past 15 cloth layers as layer less its clothBase, and refuses one spanning more', () => {
+    const items = Array.from({ length: 17 }, (_, i) => ({ id: `g${i + 1}`, slot: i % 2 ? 'bottom' : 'top' }));
+    const w = { items, outfits: [] };
+    const o = { id: 'o', items: ['g13', 'g15', 'g16'] };
+    expect(clothBase(w, o)).toBe(1);
+    expect(garmentJob(w, o, (r) => `${r.id}.mhclo`).map((g) => g.tex)).toEqual([12, 14, 15]);
+    expect(clothBase(w, { id: 'low', items: ['g1', 'g2'] })).toBe(0);
+    expect(() => clothBase(w, { id: 'wide', items: ['g1', 'g17'] })).toThrow(/span more than 15/);
   });
 });

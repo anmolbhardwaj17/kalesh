@@ -99,7 +99,9 @@ const float CLOTH_BEND = 0.9;
 // a garment's pattern lies in its own UV, so it bends with the cut and breaks at the seams. A layer each
 // (tools/characters/mh_cloth.mjs, cloth_array.json): x the metres one UV unit spans on the cloth, yz the UV direction
 // the garment's up runs in (stripes run along it).
-uniform vec4 cloth_uv[16];
+uniform vec4 cloth_uv[32];
+// P2-712 run 3: the body's cloth layer offset (bodies.json clothBase, tools/characters/mh_dress.mjs clothBase)
+uniform float cloth_base = 0.0;
 // a white cloth in sun keeps its folds: the tinted cloth's luma is held under this
 const float CLOTH_LUMA_MAX = 0.6;
 
@@ -555,9 +557,11 @@ void fragment() {
 			// P2-707 round 2: a garment with its pack maps: the look's colour times the painted detail and occlusion
 			// (no code folds), the pack's relief on the normal, matte cloth (no plastic sheen)
 			float cl = floor((rest.w - 10.0 - slot) * 32.0 + 0.5);
+			// P2-712 run 3: an outfit whose layers run past 15 carries them less its base (bodies.json clothBase)
+			cl += cl > 0.5 ? cloth_base : 0.0;
 			if (cloth_on > 0.5 && slot > 0.5 && slot < 4.5 && cl > 0.5) {
 				vec4 ct = texture(cloth_tex, vec3(UV, cl - 1.0));
-				vec3 plain = slot < 1.5 || slot > 3.5 || kurta ? cloth_pattern(l_top.rgb, l_top2.rgb, pat, UV, cloth_uv[clamp(int(cl) - 1, 0, 15)]) : (slot < 2.5 ? bottom * under : l_shoes.rgb);
+				vec3 plain = slot < 1.5 || slot > 3.5 || kurta ? cloth_pattern(l_top.rgb, l_top2.rgb, pat, UV, cloth_uv[clamp(int(cl) - 1, 0, 31)]) : (slot < 2.5 ? bottom * under : l_shoes.rgb);
 				// round 2b: a second cloth (the office shirt's tie, mh_cloth.mjs SECOND_A in the alpha) in the look's
 				// scarf colour, without the shirt's pattern
 				float second = 1.0 - smoothstep(0.04, 0.09, ct.a);
@@ -565,7 +569,7 @@ void fragment() {
 				plain *= min(1.0, CLOTH_LUMA_MAX / max(dot(plain, vec3(0.2126, 0.7152, 0.0722)), 1e-3));
 				c = plain * clamp(ct.r * 2.0, 0.5, 1.5) * mix(1.0, mix(ct.a, 1.0, second), 0.8);
 				// round 5: the pack's own albedo, the look colour a subtle tint over it (its hue, not its value)
-				vec4 cu = cloth_uv[clamp(int(cl) - 1, 0, 15)];
+				vec4 cu = cloth_uv[clamp(int(cl) - 1, 0, 31)];
 				if (cu.w > 0.001) {
 					vec3 pack = texture(cloth_albedo, vec3(UV, cl - 1.0)).rgb;
 					vec3 tint = mix(vec3(1.0), plain / max(max(plain.r, max(plain.g, plain.b)), 1e-3), CLOTH_TINT);

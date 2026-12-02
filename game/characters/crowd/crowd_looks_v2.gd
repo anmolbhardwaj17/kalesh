@@ -23,6 +23,10 @@ const STREET_BANDS := ["teen", "adult", "middle", "elder"]
 ## painted down over the trousers to the hem (crowd_body.gdshaderinc).
 const INDIAN_HEM := 0.83
 const PLAIN_OUTFIT := {"m": "o1m", "f": "o1f"}
+## (P2-712 run 4) Indian wear that has its own garment now: a man's v1 kurta look (a long kurta with pyjama, legs 2)
+## wears the authored kurta-pyjama outfit, not the plain outfit with a painted skirt. A look with other legs (a dhoti)
+## keeps the plain path until its garment exists.
+const INDIAN_OUTFIT := {"m": "o8m"}
 ## (P2-709) A uniform look worn on the outfit nearest its cut until the uniforms (P2-718).
 const UNIFORM_OUTFIT := {"auto_driver": "o3m", "guard": "o4m"}
 ## The v1 age of a look -> the band whose bodies wear it.
@@ -87,12 +91,16 @@ static func uniform_spot(d: Dictionary, tags: Array) -> bool:
 
 ## (P2-709) A person of a v1 look `p` put on a dressed row of `band` ({} rows: p as it was): the outfit is the one the
 ## look's family wears (wardrobe.json `look`), the uniform's nearest cut, or for Indian wear and anything else the plain
-## outfit of its sex (the shader paints a kurta down to the look's hem). Adds row, body, outfit, band and gap true.
+## outfit of its sex (the shader paints a kurta down to the look's hem; a man's kurta with pyjama wears INDIAN_OUTFIT).
+## Adds row, body, outfit, band and gap true.
 static func dress_v1(d: Dictionary, wardrobe: Dictionary, p: Dictionary, band: String, r: float) -> Dictionary:
 	var sex := str(p.get("sex", "m"))
 	var lid := str(p.get("look", ""))
 	var outfit := str(UNIFORM_OUTFIT.get(lid, ""))
 	var hm: Variant = look(d, lid).get("hem", 1.0)
+	var lg: Variant = look(d, lid).get("legs", 1)
+	if outfit == "" and float(hm[1] if hm is Array else hm) < INDIAN_HEM and int(lg[0] if lg is Array else lg) == 2:
+		outfit = str(INDIAN_OUTFIT.get(sex, ""))
 	if outfit == "" and float(hm[1] if hm is Array else hm) >= INDIAN_HEM:
 		for o: Dictionary in wardrobe.get("outfits", []):
 			if str(o.get("look", "")) == lid and str(o.get("sex", sex)) == sex:

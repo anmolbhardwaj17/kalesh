@@ -2,9 +2,9 @@
 
 importer="2d_array_texture"
 type="CompressedTexture2DArray"
-uid="uid://n2nngajdh7km"
-path.s3tc="res://.godot/imported/cloth_albedo.png-7eb3a1d3f35749710ddcc9d26a3410a9.s3tc.ctexarray"
-path.etc2="res://.godot/imported/cloth_albedo.png-7eb3a1d3f35749710ddcc9d26a3410a9.etc2.ctexarray"
+uid="uid://bhoyoc6jtqsty"
+path.bptc="res://.godot/imported/cloth_albedo.png-7eb3a1d3f35749710ddcc9d26a3410a9.bptc.ctexarray"
+path.astc="res://.godot/imported/cloth_albedo.png-7eb3a1d3f35749710ddcc9d26a3410a9.astc.ctexarray"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
@@ -13,12 +13,12 @@ metadata={
 [deps]
 
 source_file="res://characters/crowd/skin/cloth_albedo.png"
-dest_files=["res://.godot/imported/cloth_albedo.png-7eb3a1d3f35749710ddcc9d26a3410a9.s3tc.ctexarray", "res://.godot/imported/cloth_albedo.png-7eb3a1d3f35749710ddcc9d26a3410a9.etc2.ctexarray"]
+dest_files=["res://.godot/imported/cloth_albedo.png-7eb3a1d3f35749710ddcc9d26a3410a9.bptc.ctexarray", "res://.godot/imported/cloth_albedo.png-7eb3a1d3f35749710ddcc9d26a3410a9.astc.ctexarray"]
 
 [params]
 
 compress/mode=2
-compress/high_quality=false
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
@@ -27,4 +27,4 @@ compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1
 slices/horizontal=1
-slices/vertical=14
+slices/vertical=16

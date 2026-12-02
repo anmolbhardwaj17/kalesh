@@ -140,6 +140,26 @@
       ],
       "keep": 0.5,
       "pattern": false
+    },
+    {
+      "id": "kurta_m",
+      "m": 0.208,
+      "up": [
+        0,
+        -1
+      ],
+      "keep": 0,
+      "pattern": false
+    },
+    {
+      "id": "pyjama_m",
+      "m": 0.1942,
+      "up": [
+        0,
+        -1
+      ],
+      "keep": 0,
+      "pattern": false
     }
   ]
 }
