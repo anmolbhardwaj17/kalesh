@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-02T20:06:41.922Z",
+  "updated": "2026-12-02T20:13:59.177Z",
   "phases": [
     {
       "id": "P0",
@@ -29214,7 +29214,8 @@
       "notes": [
         "From P2-779 (2026-12-02): golden_pd01_people_cost read 0.96 ms at market_fp_n, 1.32 at crossing_chowk, 0.73 at to_lahori against the 0.6 ms budget (2026-12-01: 0.37, 0.80, 0.30), maybe shared GPU with lane2; likely cost per body from the P2-712 and P2-777 garments. Measure in the quiet window.",
         "From P2-345 (2026-12-02): golden_pd01_life fails its traffic tick line under load both with the Bichhoo on (2.143 ms mean, one 251 ms tick) and off (1.817 ms, worst 105 ms) against 1.0 ms; rerun on and off in the quiet window, and check the single 251 ms tick (first-use material or near body build at spawn).",
-        "From P2-454: parked cost at pd01_market_fp_n about 0.745 ms (spread 0.17) at load 4 to 6.7, likely over 0.4; measure in the quiet window."
+        "From P2-454: parked cost at pd01_market_fp_n about 0.745 ms (spread 0.17) at load 4 to 6.7, likely over 0.4; measure in the quiet window.",
+        "Checkpoint 2026-12-03 01:39 on main 175c61751: typecheck ok; vitest 3243 of 3244; the one failure is pilot_timing.test.mjs reading the stored whole-bake record (760 s at load 19, limit 600 s). The record must be refreshed by one pilot bake in this quiet window."
       ],
       "created": "2026-12-01T20:11:00.014Z",
       "type": "system",
