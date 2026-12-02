@@ -19,7 +19,11 @@
 // pass it, or the queue behind it clear, within the watch), params.radiusM (200) how far from the golden street it
 // looks, params.pickS (40) how long; every body that reaches the car is timed from reaching to passing (waitS, printed
 // per kind) and a census of the traffic's two-wheelers counts any drawn with no rider (must be 0).
-// params: {seed, narrow, watchS, kinds, radiusM, pickS}.
+// P2-790: params.stage ({piece, spot: [x, z], head: [hx, hz]}) fixes the staging so runs repeat: the car goes on that
+// spot of that piece, facing head, and the pick is the first moving body of params.kinds on the piece 22 to 40 m behind
+// it (the staging without it took whichever moving auto it found first: s3815.2:2 in some runs, s3815.3:1 in others).
+// Every 5 s a body that reached the car and has not passed it logs traffic('why') (what _move_over and the slide see).
+// params: {seed, narrow, watchS, kinds, radiusM, pickS, stage}.
 const S = window.__sim;
 const D = S.D;
 const P = window.__scriptParams || {};
@@ -30,6 +34,7 @@ const KINDS = P.kinds || ['car', 'auto', 'bus'];
 const RADIUS_M = P.radiusM || 200;
 const PICK_S = P.pickS || 40;
 const TAG = P.tag || (NARROW ? 'golden_pd01_empty_car_narrow' : 'golden_pd01_empty_car');
+const STAGE = P.stage || null;
 const deg = (r) => (r * 180) / Math.PI;
 const problems = [];
 const need = (ok, text) => { if (!ok) problems.push(text); };
@@ -53,6 +58,23 @@ for (let k = 0; k < PICK_S * 2 && !pick; k++) {
   const info = await D.traffic('info');
   for (const a of info.agents) {
     if (seen.has(a.id) || a.speed < 4 || !KINDS.includes(a.kind) || (a.pos[0] === 0 && a.pos[2] === 0)) continue;
+    if (STAGE) {
+      // (P2-790) the fixed spot: a body on its piece, 22 to 40 m behind it and within 2.5 m of its line
+      if (a.piece !== STAGE.piece || Math.abs(a.yaw) > 0.01) continue;
+      const bx = STAGE.spot[0] - a.pos[0];
+      const bz = STAGE.spot[1] - a.pos[2];
+      const ahead = bx * STAGE.head[0] + bz * STAGE.head[1];
+      if (ahead < 22 || ahead > 40 || Math.abs(bx * STAGE.head[1] - bz * STAGE.head[0]) > 2.5) continue;
+      const spot = [STAGE.spot[0], a.pos[1], STAGE.spot[1]];
+      if (!info.agents.every((b) => b.id === a.id || Math.hypot(b.pos[0] - spot[0], b.pos[2] - spot[2]) > 14)) continue;
+      seen.add(a.id);
+      const bs = await D.traffic('beside', { piece: a.piece, at: spot });
+      const left = [STAGE.head[1], -STAGE.head[0]];
+      const sides = bs.beside.filter((b) => b.pos && Math.hypot(b.pos[0] - spot[0], b.pos[2] - spot[2]) < 5)
+        .map((b) => Math.sign((b.pos[0] - spot[0]) * left[0] + (b.pos[2] - spot[2]) * left[1]));
+      pick = { id: a.id, kind: a.kind, piece: a.piece, head: STAGE.head, spot, beside: bs.beside.map((b) => b.id), kerb: sides.length && sides.every((q) => q > 0) ? -1 : 1, fixed: true, aheadM: +ahead.toFixed(1) };
+      break;
+    }
     if (Math.hypot(a.pos[0] - HOME[0], a.pos[2] - HOME[2]) > RADIUS_M || Math.abs(a.yaw) > 0.01) continue;
     // (P2-629) the spot 30 m ahead and the 8 m drive stay on its piece, short of the junction (a pick past the piece's
     // end put the car on a kerb at a mouth, and a bus turned off before it reached the car)
@@ -75,6 +97,7 @@ for (let k = 0; k < PICK_S * 2 && !pick; k++) {
   }
   if (!pick) await S.waitSim(0.5);
 }
+if (!pick && STAGE) return S.failed(`no moving ${KINDS.join(', ')} 22 to 40 m behind the fixed spot on ${STAGE.piece} in ${PICK_S} s`);
 if (!pick) return S.failed(`no moving ${KINDS.join(', ')} on a lane with ${NARROW ? 'no lane' : 'a lane'} beside it within ${RADIUS_M} m in ${PICK_S} s`, { candidates });
 S.log('staging', pick);
 const [hx, hz] = pick.head;
@@ -195,7 +218,7 @@ while (D.clock().t - t0 < WATCH_S) {
     row.endSide = side;
     track.set(a.id, row);
     if (a.id === pick.id && (!row.pickT || D.clock().t - row.pickT > 5)) { row.pickT = D.clock().t; S.log('picked', { id: a.id, piece: a.piece, s: +(a.s ?? 0).toFixed(1), speed: +a.speed.toFixed(2), held: a.held, along: +along.toFixed(1), side: +side.toFixed(1) }); }
-    if (row.reached && !row.passed && (!row.logT || D.clock().t - row.logT > 5)) { row.logT = D.clock().t; S.log('reached', { id: a.id, kind: a.kind, piece: a.piece, s: +(a.s ?? 0).toFixed(1), len: +(a.len ?? 0).toFixed(1), wait: +(a.wait ?? 0).toFixed(1), from: a.from, held: a.held, speed: +a.speed.toFixed(2), along: +along.toFixed(1), side: +side.toFixed(1) }); }
+    if (row.reached && !row.passed && (!row.logT || D.clock().t - row.logT > 5)) { row.logT = D.clock().t; if (!a.from || a.speed < 0.3) S.log('why', await D.traffic('why', { id: a.id })); S.log('reached', { id: a.id, kind: a.kind, piece: a.piece, s: +(a.s ?? 0).toFixed(1), len: +(a.len ?? 0).toFixed(1), wait: +(a.wait ?? 0).toFixed(1), from: a.from, held: a.held, speed: +a.speed.toFixed(2), along: +along.toFixed(1), side: +side.toFixed(1) }); }
     if (row.reached && Math.abs(a.yaw) > 0.03 && Math.abs(along) < 15 && shots < 6 && D.clock().t - lastShotT >= 0.4) {
       shots += 1;
       lastShotT = D.clock().t;
@@ -257,6 +280,11 @@ if (KINDS.length === 1 && KINDS[0] === 'bus') {
   const bus = reached.find((r) => r.id === pick.id);
   // the bus passes the car, or the queue in front of it clears (it is the first left behind the car) within the watch
   need(bus && bus.passed, `the bus ${pick.id} reached the empty car and was still behind it after ${bus ? (WATCH_S - bus.reachT).toFixed(1) : '?'} s`);
+}
+if (STAGE) {
+  // (P2-790) at the fixed staging the body it staged on passes the car within the watch (an auto stood 50 s behind it)
+  const own = reached.find((r) => r.id === pick.id);
+  need(!own || own.passed, `the staged ${pick.kind} ${pick.id} reached the empty car and was still behind it after ${own ? (WATCH_S - own.reachT).toFixed(1) : '?'} s`);
 }
 if (NARROW) {
   need(passers.filter((r) => r.reached).length === 0, `${passers.length} bodies passed the car on a road with no lane beside it`);

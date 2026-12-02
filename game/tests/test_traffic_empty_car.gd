@@ -136,6 +136,27 @@ func test_a_scooter_stopped_behind_a_still_car_pulls_out() -> void:
 	host.free()
 
 
+## (P2-790) A two-wheeler on its curve across the lane, at 3 m/s with the empty car 3.6 m ahead in its path, whose
+## curve would clear the car: it stops behind the car first (the owner's order), and only once it has stood does the
+## car stop limiting its room. In the 2026-12-03 run (golden_pd01_empty_car) one rode past the car at 2.3 m/s.
+func test_a_body_moving_over_behind_a_still_car_stops_first() -> void:
+	var host := NarrowHost.new()
+	var me := _body(-0.6, 0.0, 0.95, 0.3)
+	me.merge({"lat": 3.9, "bias": 0.6, "from": "s1.2:0", "speed": 3.0, "k": {}}, true)
+	Habits._curve(me, 0.0)
+	host.bodies = [me, _parked(0.0, -(TG.GAP_M + TG.STILL_GAP_M + 0.95 + 2.395), 0.0)]
+	host.grid = TG.grid(host.bodies, 24.0)
+	var moving: Vector2 = Habits.room_ahead(host, me, 0)
+	t.ok(int(moving.y) == 1, "at 3 m/s on its curve the car limits its room: it stops behind it (room %.2f m, body %d)" % [moving.x, int(moving.y)])
+	me.speed = 0.0
+	var stood: Vector2 = Habits.room_ahead(host, me, 0)
+	t.ok(int(stood.y) != 1, "once it has stood, its pull-out clears the car (room %.2f m, body %d)" % [stood.x, int(stood.y)])
+	me.speed = 2.0
+	var after: Vector2 = Habits.room_ahead(host, me, 0)
+	t.ok(int(after.y) != 1, "and on its way again it goes on round it (body %d)" % int(after.y))
+	host.free()
+
+
 ## (P2-635) An e-rickshaw at 3.5 m/s behind a scooter slowing to the queue behind an empty car: with the car in its
 ## path it stops in the queue first (no look at the lane beside at speed); with no car it swings out past the scooter.
 func test_the_queue_behind_a_still_car_does_not_swing_out_at_speed() -> void:
@@ -255,6 +276,81 @@ func test_a_scooter_queued_behind_an_empty_car_takes_a_gap_the_car_behind_can_st
 		t.ok(moved == bool(run[2]), "queued %.0f s, a car at 9 m/s %.0f m behind in the lane beside: it %s" % [run[1], run[0], "moves over" if run[2] else "waits"])
 		host.free()
 
+
+
+## (P2-790) The car left 1.2 m off its lane's middle reaches 0.3 m into the lane beside (s3815.2:2 and s3815.3:2 in
+## golden_pd01_empty_car): an auto queued there behind it, with no lane to move over to (WideHost's other lane holds
+## the queue), edges over in its own lane (3 m wide) and drives past it, no box touching the car on the way. Before the
+## fix it stood behind the car for good (the auto nosed out of the other lane waited on it). A car standing in the
+## middle of its lane, which no room in the lane gets it past, does not edge over.
+func test_an_agent_edges_over_in_its_lane_past_a_car_that_reaches_into_it() -> void:
+	var host := NarrowHost.new()
+	host.rng.seed = 7
+	var me := _queued(1.32, 0.7, {"lane_change": true, "brake": 5.0, "accel": 2.0}, 6.0)
+	var car := _parked(-1.37, -(1.32 + 0.93 + TG.STILL_GAP_M + 2.395), 0.0)
+	host.bodies = [me, car]
+	var p := {"kind": "lane", "length": 200.0, "width": 3.0}
+	var dt := 1.0 / 60.0
+	var passed := false
+	var touched := 0.0
+	var stood := 0.0
+	for n in 1200:
+		host.now += dt
+		host.grid = TG.grid(host.bodies, 24.0)
+		var ra: Vector2 = Habits.room_ahead(host, me, 0)
+		Habits.step(host, me, 0, p, dt, int(ra.y), 4.0, true)
+		# the agent's own speed rule in short: on while the room past the stop gap allows, else stand
+		me.speed = minf(4.0, float(me.speed) + 2.0 * dt) if ra.x - TG.GAP_M > 0.2 else 0.0
+		me.wait = float(me.wait) + dt if float(me.speed) < 0.05 else 0.0
+		var step := float(me.speed) * dt
+		me.s = float(me.s) + step
+		Habits.slide(host, me, 0, dt)
+		me.p = Vector3(-float(me.lat), 0.0, (me.p as Vector3).z - step)
+		touched = maxf(touched, TG.box_overlap(me, car, 0.0))
+		stood += dt if float(me.speed) < 0.05 else 0.0
+		if (me.p as Vector3).z < (car.p as Vector3).z - 1.32 - 2.395 - 1.0:
+			passed = true
+			break
+	t.ok(passed, "the auto drives past the car that reaches into its lane (lat %.2f, bias %.2f, stood %.1f s)" % [me.lat, me.bias, stood])
+	t.ok(is_zero_approx(touched), "its box never touches the car's (%.3f m)" % touched)
+	t.ok(absf(float(me.bias)) <= 1.5 - 0.7 - 0.12 + 1e-4, "it stays inside its own lane (bias %.2f)" % me.bias)
+	# coming up at speed it does not edge over: it stops behind the car first (the owner's order)
+	var host2 := NarrowHost.new()
+	var coming := _queued(1.32, 0.7, {"lane_change": true}, 0.0)
+	coming.speed = 6.0
+	host2.bodies = [coming, _parked(-1.37, -12.0, 0.0)]
+	host2.grid = TG.grid(host2.bodies, 24.0)
+	Habits.step(host2, coming, 0, p, dt, 1, 6.0, true)
+	t.ok(is_zero_approx(float(coming.bias)) and not coming.has("edge"), "coming up at 6 m/s it keeps its place (bias %.2f)" % coming.bias)
+	host2.free()
+	# moving over to the lane beside (3.3 m to its right) past a car that stands 1.6 m to its right, so it reaches into
+	# that lane too (the 2026-12-03 run: from the new lane's middle the car still limited its room, and it stood on its
+	# curve for good): its place in the new lane is picked clear of the car before its curve begins
+	var wide := WideHost.new()
+	var over := _queued(1.32, 0.7, {"lane_change": true}, 6.0)
+	var right := _parked(1.6, -7.0, 0.0)
+	wide.bodies = [over, right]
+	wide.grid = TG.grid(wide.bodies, 24.0)
+	Habits._move_over(wide, over, 0)
+	var end_side := ((right.p as Vector3) - (over.p as Vector3)).dot(over.l) - (float(over.bias) - float(over.lat))
+	t.ok(str(over.piece) == "s1.2:0" and absf(end_side) >= 0.7 + 0.95 + TG.SIDE_M - 1e-3, "moving over, its place in the new lane passes the car (%.2f m off its middle, bias %.2f)" % [end_side, over.bias])
+	wide.free()
+	# a narrow lane (2.9 m) and the car turned 10 degrees on a bend (it reaches 1.35 m across): no room for SIDE_M, so
+	# the auto goes as far over as the lane allows and passes the car by its own smaller margin (still_m)
+	var tight := _queued(1.32, 0.7, {"lane_change": true}, 6.0)
+	var bent := _parked(-1.6, -9.0, 10.0)
+	var narrow := {"kind": "lane", "length": 200.0, "width": 2.9}
+	t.ok(Habits.edge_over(tight, bent, narrow), "a car turned on a bend in a narrow lane: it still edges over")
+	t.ok(absf(float(tight.bias)) <= 1.45 - 0.82 + 1e-4 and float(tight.get("still_m", 1.0)) >= Habits.CLEAR_M - 1e-4 and float(tight.get("still_m", 1.0)) < TG.SIDE_M, "as far as its lane allows (bias %.2f), passing by %.2f m" % [tight.bias, float(tight.get("still_m", -1.0))])
+	tight.p = Vector3(-float(tight.bias), 0.0, 0.0)
+	var two := [tight, bent]
+	t.ok(int(TG.free_ahead(0, two, TG.grid(two, 24.0), 24.0).y) != 1, "and from there the car is not in its way")
+	var beside_car := {"p": Vector3(-float(tight.bias), 0.0, -9.0), "f": tight.f, "l": tight.l, "hl": tight.hl, "hw": tight.hw}
+	t.near(TG.box_overlap(beside_car, bent, 0.0), 0.0, 1e-6, "level with the car its box does not touch the car's")
+	var mid := _queued(1.32, 0.7, {"lane_change": true}, 6.0)
+	t.ok(not Habits.edge_over(mid, _parked(-0.3, -9.0, 0.0), p), "a car in the middle of its lane: no edging over (the lane has no such room)")
+	t.ok(not Habits.edge_over(mid, _body(-1.37, -9.0), p), "nor round a driven body")
+	host.free()
 
 
 ## (P2-786) The grid of bodies is made every few ticks; a vehicle nobody drives that is freed in between (bench('worst')
