@@ -21,6 +21,7 @@ const HAZE_SHADER := preload("res://render/shaders/haze_b.gdshader")
 const SKY_SHADER := preload("res://render/shaders/sky_b.gdshader")
 const STREET_LAMPS := preload("res://render/street_lamps.gd")
 const TUNNEL_LIGHTS := preload("res://render/tunnel_lights.gd")
+const BIRD_FLOCKS := preload("res://render/bird_flocks.gd")
 ## The night asphalt (the dark flat twins and road_b.gdshader): roughness and F0 (metallic_specular) at full night.
 ## P2-105 (owner: "why road is too shiny like this at night?"): dry Delhi asphalt stays matte at night. The P2-075 sheen
 ## (0.38 and 0.62) read as a wet mirror under every lamp; now the road keeps about its day roughness (the night value
@@ -34,6 +35,8 @@ const NIGHT_FLAT_COOL := 0.5
 const RoadLook := preload("res://render/road_look.gd")
 const Lib := preload("res://render/materials/material_library.gd")
 const AA := preload("res://render/anti_alias.gd")
+## (P2-058) the city's one wind on the day curve
+const Wind := preload("res://render/wind.gd")
 const ShopHours := preload("res://world/kits/shop_hours.gd")
 ## A sky uniform change smaller than this (a colour channel or a number) is not worth a radiance rebuild.
 const SKY_EPS := 0.004
@@ -145,6 +148,8 @@ func light_environment(env: Environment, sync := true) -> void:
 	var clock: Node = tree.root.get_node_or_null("DayClock") if tree != null else null
 	var hour: float = float(clock.get("hour")) if clock != null else 22.0
 	RenderingServer.global_shader_parameter_set("kit_signs_late", ShopHours.signs_late(hour))
+	# (P2-058) the city's one wind on the day curve (render/wind.gd), which trees, hedges and the fort's flag sway by
+	RenderingServer.global_shader_parameter_set("kit_wind", 0.0 if off.has("wind") else Wind.strength(hour))
 	_room_light()
 	if not _lean():
 		return
@@ -446,6 +451,7 @@ func _decal(holder: Node3D, p: Vector3, y: float, n: Vector3, size: Vector2, tex
 func decorate_environment(we: WorldEnvironment) -> void:
 	_add_street_lamps(we)
 	_add_tunnel_lights(we)
+	_add_bird_flocks(we)
 	# P2-478: the look-wide anti-aliasing (game/render/anti_alias.gd; --style-off=aa-<mode> for a style test)
 	if we.is_inside_tree():
 		AA.apply(we.get_viewport(), aa_mode())
@@ -511,6 +517,18 @@ func _add_tunnel_lights(we: WorldEnvironment) -> void:
 		var t := TUNNEL_LIGHTS.new()
 		t.name = "TunnelLights"
 		parent.add_child.call_deferred(t)
+
+
+## (P2-058) the pigeons wheeling over the golden street's open places by day (game/render/bird_flocks.gd): one node per
+## scene beside the street lamps; it places nothing without a world stream. --style-off=birds leaves them out.
+func _add_bird_flocks(we: WorldEnvironment) -> void:
+	if off.has("birds") or not _lean() or we.get_parent() == null:
+		return
+	var parent := we.get_parent()
+	if parent.get_node_or_null("BirdFlocks") == null:
+		var b := BIRD_FLOCKS.new()
+		b.name = "BirdFlocks"
+		parent.add_child.call_deferred(b)
 
 
 # ---------------------------------------------------------------- materials

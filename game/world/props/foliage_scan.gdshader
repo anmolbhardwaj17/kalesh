@@ -9,6 +9,7 @@ shader_type spatial;
 render_mode blend_mix, depth_draw_opaque, cull_disabled, diffuse_burley, specular_schlick_ggx;
 
 #include "res://render/materials/material_lib.gdshaderinc"
+#include "res://render/shaders/wind.gdshaderinc"
 
 uniform sampler2D albedo_tex : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform int part = 1;
@@ -26,7 +27,8 @@ void vertex() {
 	v_l = VERTEX;
 	vec3 o = (MODEL_MATRIX * vec4(0.0, 0.0, 0.0, 1.0)).xyz;
 	float s = clamp((VERTEX.y - sway_from) / 2.0, 0.0, 1.0);
-	float gust = 0.55 + 0.45 * sin(TIME * 0.37 + o.x * 0.011 + o.z * 0.007);
+	// (P2-058) the city's one wind (render/shaders/wind.gdshaderinc): the gust and the day curve's strength
+	float gust = wind_gust(o, TIME) * wind_now();
 	float swing = sin(TIME * 0.9 + o.x * 0.3) * 0.6 + sin(TIME * 1.63 + o.z * 0.5) * 0.3;
 	vec2 wd = normalize(wind_dir);
 	mat3 inv = inverse(mat3(MODEL_MATRIX[0].xyz, MODEL_MATRIX[1].xyz, MODEL_MATRIX[2].xyz));
