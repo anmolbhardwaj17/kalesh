@@ -45,6 +45,14 @@ uniform vec3 kit_shell_colour = vec3(0.78, 0.7, 0.58);
 // sign boards (P2-048, tools/kits/make_signs.mjs): the kit's 2048 px sign atlas, its groups of cells (x, y, cell w, h in
 // atlas fractions; columns and count), and the night (project global, set by the look: glow boxes and lamps emit)
 uniform sampler2D kit_signs : source_color, filter_linear_mipmap_anisotropic;
+// (P2-756) a kit's second sign atlas for one place (game/world/kits/sign_places.json, module_library.gd): boards whose
+// world point lies in sign_place_box (x0, z0, x1, z1 world metres; an empty box: none) draw kit_signs_place, the same
+// cells and trades as kit_signs with the place's names (the golden market fronts: Chandni Chowk, not Janpath)
+uniform sampler2D kit_signs_place : source_color, filter_linear_mipmap_anisotropic;
+uniform vec4 sign_place_box = vec4(0.0);
+bool in_sign_place(vec3 p) {
+	return p.x >= sign_place_box.x && p.x <= sign_place_box.z && p.z >= sign_place_box.y && p.z <= sign_place_box.w && sign_place_box.z > sign_place_box.x;
+}
 global uniform float kit_night;
 // (P2-313) the shop hours (project global, stylised_b.gd light_environment): 0 while shops are open, rising through the
 // evening to 1 at night, and 1 at dawn before they open
@@ -102,6 +110,13 @@ int sign_pick(int e, float h) {
 	int k = int(h * float(sign_trade[e * 4]) * 0.9999);
 	return (sign_trade[e * 4 + 1 + k / 6] >> (5 * (k % 6))) & 31;
 }
+// (P2-756) a front board's cell by its bay's place along the wall (k_ord, board_trades.gd bay_ordinal): the next bay
+// takes the next cell of the trade's list, so two neighbouring shops of one trade never hang the same board
+int sign_pick_ord(int e, float ord) {
+	int n = sign_trade[e * 4];
+	int k = int(mod(ord, float(n)));
+	return (sign_trade[e * 4 + 1 + k / 6] >> (5 * (k % 6))) & 31;
+}
 // few and flat varyings (P2-010 perf: the module vertex stream is the main cost of the city): the wall colour and
 // wear in one, the part code, colour mode and the two bay hashes in another; the world position and normal are
 // rebuilt in fragment() from VERTEX and NORMAL
@@ -109,6 +124,8 @@ varying flat vec4 k_a;
 varying flat vec4 k_b;
 varying vec2 k_uv;
 varying flat float k_rough;
+// (P2-756) the bay's place along its wall plus a hash of the wall (board_trades.gd bay_ordinal): sign_pick_ord
+varying flat float k_ord;
 #endif
 
 const int L_PLASTER = 0;
@@ -557,6 +574,7 @@ void vertex() {
 		vec3 tint = t > 0.5 ? vec3(floor(t / 65536.0), mod(floor(t / 256.0), 256.0), mod(t, 256.0)) / 255.0 : kit_shell_colour;
 		k_a = vec4(tint, UV2.y);
 		k_b = vec4(0.0, 1.0, 0.0, 0.0);
+		k_ord = 0.0;
 	} else {
 		// one draw per bay (the instance's origin): accent colour and sign board cell
 		vec3 o = MODEL_MATRIX[3].xyz;
@@ -564,6 +582,13 @@ void vertex() {
 		float v2 = hash12(floor(o.xz * 4.0) * 0.23 + vec2(floor(o.y * 2.0) * 1.7, 3.1));
 		k_a = INSTANCE_CUSTOM;
 		k_b = vec4(UV2.x, UV2.y, v1, v2);
+		// (P2-756) the bay's place along its wall: its origin over the bay width (a module is a 3 m bay in its frame) on
+		// the wall's direction, plus 0 to 59 by the wall line (board_trades.gd bay_ordinal mirrors it)
+		vec2 ax = MODEL_MATRIX[0].xz;
+		float aw = max(length(ax), 1e-4);
+		vec2 al = ax / aw;
+		float wall = floor(dot(o.xz, vec2(-al.y, al.x)) * 0.5);
+		k_ord = floor(dot(o.xz, al) / (3.0 * aw) + 0.5) + floor(hash12(vec2(wall, floor(atan(al.y, al.x) * 8.0))) * 60.0);
 #ifndef KIT_SURF
 		// (P2-350) a shop drawn as a real folded room (its room code carries ROOM_FOLD, game/world/kits/folded_rooms.gd):
 		// the module's interior mapped room quad goes, the recess and its box room stand behind the opening instead
@@ -1262,7 +1287,11 @@ void fragment() {
 					// group, else one of the trade's painted board cells (same 4:1 cell as a glow box; on a flex sheet a
 					// band across its middle, the cell's edge colour above and below)
 					int te = k_room * 4 + g8;
-					if (sign_trade[te * 4] == 0 && sign_trade[k_room * 16] != 0) {
+					// (P2-756) a flex or glow group with one cell of the trade (the owner's glow box): only one bay in n + 1 along
+					// the wall keeps it (n the trade's painted board cells), the others take the painted cells, so two shops of
+					// the trade within n bays never hang the one board
+					bool single = g8 > 0 && sign_trade[te * 4] == 1 && sign_trade[k_room * 16] > 1 && mod(k_ord, float(sign_trade[k_room * 16] + 1)) > 0.5;
+					if ((sign_trade[te * 4] == 0 || single) && sign_trade[k_room * 16] != 0) {
 						te = k_room * 4;
 						if (g8 == 1) {
 							fq.y = clamp((k_uv.y - 0.165) * 1.49, 0.006, 0.994);
@@ -1270,11 +1299,11 @@ void fragment() {
 						g8 = 0;
 					}
 					if (sign_trade[te * 4] != 0) {
-						cell = sign_pick(te, k_var2);
+						cell = sign_pick_ord(te, k_ord);
 					}
 				} else if (slot == 3 && g8 == 6 && k_room >= 0 && k_room < 16 && sign_trade[(k_room * 4 + 3) * 4] != 0) {
 					// (P2-362) the blade over a shop names its trade or a business that is no shop (a clinic upstairs)
-					cell = sign_pick(k_room * 4 + 3, k_var2);
+					cell = sign_pick_ord(k_room * 4 + 3, k_ord);
 				}
 				vec4 R = SIGN_RECT[g8];
 				ivec2 G = SIGN_GRID[g8];
@@ -1283,7 +1312,7 @@ void fragment() {
 				}
 				vec2 cuv = R.xy + vec2(float(cell % G.x), float(cell / G.x)) * R.zw + fq * R.zw;
 				// (a sharper mip than the default, so a far board still shows dark letters on its ground and reads as a sign)
-				col = texture(kit_signs, cuv, -0.7).rgb;
+				col = in_sign_place(wpos) ? texture(kit_signs_place, cuv, -0.7).rgb : texture(kit_signs, cuv, -0.7).rgb;
 				if ((flags & 16) != 0) {
 					// lettering painted on a rolled-down shutter (P2-048 galis): the key is the shutter itself (the same
 					// ribbed layer and bay accent the shutter under it draws), the letters a bright paint picked per bay;
@@ -1711,7 +1740,8 @@ void fragment() {
 		ivec2 G = SIGN_GRID[s_grp];
 		int cell = s_cell >= 0 ? s_cell : int(s_hash * float(G.y) * 0.9999);
 		vec2 cuv = R.xy + vec2(float(cell % G.x), float(cell / G.x)) * R.zw + clamp(s_q, vec2(0.006), vec2(0.994)) * R.zw;
-		vec3 sc = textureGrad(kit_signs, cuv, s_dkx * s_scale * R.zw, s_dky * s_scale * R.zw).rgb;
+		vec3 sc = in_sign_place(wpos) ? textureGrad(kit_signs_place, cuv, s_dkx * s_scale * R.zw, s_dky * s_scale * R.zw).rgb
+			: textureGrad(kit_signs, cuv, s_dkx * s_scale * R.zw, s_dky * s_scale * R.zw).rgb;
 		if (s_grp == 3 || s_grp == 7 || s_grp == 5) {
 			// painted on the wall or the shutter, or paper pasted on it: white is the key
 			float mn = min(sc.r, min(sc.g, sc.b));

@@ -73,7 +73,10 @@ const RECIPES := {
 	},
 	"market": {
 		"gf_shop": ["shop", {"awning": false, "shutter": 0.1, "goods": 0, "chhajja": true}], "gf_door": ["door", {}],
-		"up_window": ["window", {"chhajja": true}], "up_blank": ["blank", {"pipe": true}], "roof_parapet": ["parapet", {}],
+		# (P2-756, punch row 4) the upper floors of Old Lajpat Rai Market (Street View 03): iron grilles on the windows and
+		# a railed balcony where the bake asks for one, not blank brick
+		"up_window": ["window", {"chhajja": true, "grille": true}], "up_balcony": ["balcony", {"railing": true}],
+		"up_blank": ["blank", {"pipe": true}], "roof_parapet": ["parapet", {}],
 	},
 	"hardware": {
 		"gf_shop": ["shop", {"awning": true, "shutter": 0.12, "goods": 0}], "gf_door": ["door", {"studs": true}],

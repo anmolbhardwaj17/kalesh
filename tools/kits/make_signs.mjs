@@ -24,7 +24,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
 import { fitLine } from './signtext.mjs';
-import { placeOwnerBoards } from './owner_boards.mjs';
+import { OWNER_BOARDS, OWNER_CELLS, placeOwnerBoards } from './owner_boards.mjs';
 
 export const SIGN_ATLAS = 2048;
 /** The sign atlas layout: cells of a group sit left to right, then down. Mirrored in kit_b (surface_b.gdshaderinc SIGN_*). */
@@ -258,7 +258,7 @@ const FLEX = [
 const GLOW = [['#f7f5ef', '#c0261e', '#1d3f8f'], ['#1d3f8f', '#ffffff', '#f2c230'], ['#c0261e', '#ffffff', '#ffffff'], ['#f7f5ef', '#2e7d32', '#1c1c1e'], ['#111111', '#f2f0ea', '#e8b923'], ['#2e7d32', '#ffffff', '#f2c230']];
 
 /** The board names of a group: shop kinds of the names file, preferred kinds first, then by weight; deterministic. */
-export function namesFor(group, names, n, seed, trades = null) {
+export function namesFor(group, names, n, seed, trades = null, want = null, state = null) {
   const list = names.names.filter((x) => !NOT_BOARDS.has(x.kind) && x.text && x.text.latn && !isOfficial(x)).map(withHi);
   const pref = PREFER[group] || [];
   const r = rngOf(seed);
@@ -267,6 +267,27 @@ export function namesFor(group, names, n, seed, trades = null) {
   const scored = list.map((x, i) => ({ x, i, s: styled(x) + (pref.includes(x.kind) ? 10 - pref.indexOf(x.kind) * 0.3 : 0) + (x.weight ?? 1) + r() * 2.5 }));
   scored.sort((a, b) => b.s - a.s || a.i - b.i);
   const out = [];
+  if (want) {
+    // (P2-756) a place atlas: each cell names the trade the kit's own atlas gives it (null: a board of no shop
+    // trade), so the kit's sign_trade table and its shops' rooms hold for both atlases; each trade's best names in turn
+    // (`state`, one per atlas: the turn of each trade runs on across the groups, and the names the kit's owner photo
+    // boards carry are left out, so a fascia and a glow box over two neighbouring shops never say the same name)
+    const at = state ? state.at : {};
+    for (let i = 0; i < n; i++) {
+      const t = want[i] ?? null;
+      let of = state?.order[t] || scored.filter((x) => (tradeOf(x.x.kind) ?? null) === t);
+      if (!of.length) throw new Error(`namesFor ${group}/${i}: the names file has no board of trade ${t}`);
+      if (state && !state.order[t]) {
+        const kept = of.filter((x) => !state.skip.has(x.x.text.latn));
+        if (kept.length) of = kept;
+        // (the trade's order is the one its first group gave, so the turn runs through every name before any repeats)
+        state.order[t] = of;
+      }
+      at[t] = (at[t] ?? -1) + 1;
+      out.push(of[at[t] % of.length].x);
+    }
+    return out;
+  }
   if (trades && FRONT_GROUPS[group] !== undefined) {
     // (P2-362) a front group's cells by trade: `tradeCells` gives each trade of the kit its count, and its best names fill
     // them (cycling when it has fewer names than cells); the cells left carry the group's other boards, unused names first
@@ -1210,19 +1231,25 @@ function wearCell(buf, W, g, cx0, cy0, spec, seed) {
 
 // ------------------------------------------------------------------ the atlas of one kit
 /** Draws the sign atlas of one kit; returns the cells for boards.json. */
-export async function signAtlas(id, kit, names, outFile, root = path.resolve(path.dirname(outFile), '../../../..')) {
-  const st = STYLE[id] || STYLE.market;
+/** `place` (P2-756) the kit whose board look, wear, scripts and address lines the boards take (game/world/kits/
+ * sign_places.json `style`); the cells, their trades and the owner boards stay the kit's own (`id`); `want` the trade
+ * of each front cell ("group/cell" -> trade or null) a place atlas keeps from the kit's own. */
+export async function signAtlas(id, kit, names, outFile, root = path.resolve(path.dirname(outFile), '../../../..'), place = id, want = null) {
+  const st = STYLE[place] || STYLE.market;
   const boards = kit.boards;
   let svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${SIGN_ATLAS}" height="${SIGN_ATLAS}"><rect width="${SIGN_ATLAS}" height="${SIGN_ATLAS}" fill="#4a4743"/>`;
   const cells = [];
   const specs = [];
+  // (P2-756) a place atlas: one turn per trade across its groups, the owner boards' names left out
+  const state = want ? { at: {}, order: {}, skip: new Set(Object.values(OWNER_CELLS[id] || {}).flatMap((l) => l.flatMap(([, ids]) => ids.map((b) => OWNER_BOARDS[b].text.latn)))) } : null;
   for (const [gi, g] of GROUPS.entries()) {
-    const list = namesFor(g.id, names, g.count, strHash(id + g.id), KIT_TRADES[id]);
+    const wg = want && g.id !== 'notice' ? Array.from({ length: g.count }, (_, i) => want[`${g.id}/${i}`] ?? null) : null;
+    const list = namesFor(g.id, names, g.count, strHash(id + g.id), KIT_TRADES[id], wg, state);
     for (let i = 0; i < g.count; i++) {
       const cx = g.x + (i % g.cols) * g.w;
       const cy = g.y + Math.floor(i / g.cols) * g.h;
       const seed = strHash(`${id}/${g.id}/${i}`);
-      const ctx = { r: rngOf(seed), st, boards, kit: id, seed };
+      const ctx = { r: rngOf(seed), st, boards, kit: place, seed };
       const n = list[i];
       const out = DRAW[g.id]([cx, cy, g.w, g.h], n, ctx, i);
       svg += out.svg;
@@ -1254,12 +1281,36 @@ export async function signAtlas(id, kit, names, outFile, root = path.resolve(pat
   return { wear: st.wear, trades: KIT_TRADES[id] || {}, cells, ...(owner.length ? { owner } : {}) };
 }
 
-/** Every kit's sign atlas (tools/kits/make_textures.mjs calls this). */
+/** (P2-756) The second sign atlases of kits for one place (game/world/kits/sign_places.json places). */
+export function signPlaces(root) {
+  const f = path.join(root, 'game/world/kits/sign_places.json');
+  return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')).places || {} : {};
+}
+
+/** The trade per board cell of an atlas's cells (the notices name none) ("group/cell" -> trade or null). */
+export function cellTrades(cells) {
+  const out = {};
+  for (const c of cells) if (c.group !== 'notice') out[`${c.group}/${c.cell}`] = c.trade || null;
+  return out;
+}
+
+/** Every kit's sign atlas (tools/kits/make_textures.mjs calls this), and (P2-756) each kit's place atlas, which must name
+ * the same trade per cell as the kit's own (the game draws both through the kit's one sign_trade table). */
 export async function allSigns(root, kits, outDir) {
   const res = {};
+  const places = signPlaces(root);
   for (const [id, kit] of Object.entries(kits)) {
     const names = JSON.parse(fs.readFileSync(path.join(root, 'game/data/names', `${kit.area}.json`), 'utf8'));
     res[id] = { area: kit.area, ...(await signAtlas(id, kit, names, path.join(outDir, `${id}_signs.png`), root)) };
+    const pl = places[id];
+    if (!pl) continue;
+    const pn = JSON.parse(fs.readFileSync(path.join(root, 'game/data/names', `${pl.area}.json`), 'utf8'));
+    const a = cellTrades(res[id].cells);
+    const alt = await signAtlas(id, kit, pn, path.join(outDir, `${id}_signs_${pl.suffix}.png`), root, pl.style || id, a);
+    const b = cellTrades(alt.cells);
+    const off = Object.keys(a).filter((k) => a[k] !== b[k]);
+    if (off.length) throw new Error(`sign place ${id}_${pl.suffix}: cells ${off.join(', ')} name another trade than the kit's own atlas`);
+    res[id].places = { [pl.suffix]: { area: pl.area, style: pl.style || id, cells: alt.cells } };
   }
   return res;
 }

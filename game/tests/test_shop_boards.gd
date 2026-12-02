@@ -109,3 +109,35 @@ static func _same(a: Dictionary, b: Dictionary) -> bool:
 		if not a.has(k) or absf(float(a[k]) - float(b[k])) > 1e-6:
 			return false
 	return true
+
+
+## P2-756: two neighbouring shops of one trade never hang the same front board. The board's cell is the bay's place along
+## its wall (board_trades.gd bay_ordinal, the kit shader's k_ord) taken round the trade's cells, so the next bay along a
+## wall takes the next cell: walls at any angle, bays of 3 m and stretched ones, a trade of 2 to 6 cells.
+func test_neighbouring_shops_of_a_trade_hang_different_boards() -> void:
+	var same := 0
+	var steps := 0
+	var bad_step := 0
+	for deg: float in [0.0, 17.0, 30.0, 45.0, 90.0, 137.0, 200.0, 271.0]:
+		for sx: float in [1.0, 0.92, 1.13]:
+			var dir := Vector3(cos(deg_to_rad(deg)), 0.0, sin(deg_to_rad(deg)))
+			var basis := Basis(dir * sx, Vector3.UP, dir.cross(Vector3.UP).normalized() * -1.0)
+			var start := Vector3(1287.3, 216.5, -4231.8) + Vector3(deg * 0.37, 0.0, sx * 11.0)
+			var prev := NAN
+			for i in 12:
+				var o := start + dir * (3.0 * sx) * float(i)
+				var ord := BoardTrades.bay_ordinal(Transform3D(basis, o))
+				if not is_nan(prev):
+					steps += 1
+					if absf(ord - prev - 1.0) > 0.001:
+						bad_step += 1
+					for n in range(2, 7):
+						if BoardTrades.pick_ord(ord, n) == BoardTrades.pick_ord(prev, n):
+							same += 1
+				prev = ord
+	t.ok(steps > 0 and bad_step == 0, "the next bay along a wall is the next place (%d of %d steps off)" % [bad_step, steps])
+	t.ok(same == 0, "neighbouring bays never take the same cell of a trade of 2 to 6 cells (%d same)" % same)
+	var src := FileAccess.get_file_as_string("res://render/shaders/surface_b.gdshaderinc")
+	t.ok("cell = sign_pick_ord(te, k_ord);" in src and "sign_pick_ord(k_room * 4 + 3, k_ord)" in src, "the kit shader picks front boards and blades by the bay's place")
+	# a flex or glow group with a single cell of the trade sends every other bay to the trade's painted cells
+	t.ok("bool single = g8 > 0 && sign_trade[te * 4] == 1" in src and "(sign_trade[te * 4] == 0 || single)" in src, "a one-cell group alternates with the painted boards along the wall")

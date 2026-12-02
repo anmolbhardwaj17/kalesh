@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { BUILDING_TYPES } from '../bake/areas/schema.ts';
 import { KEEP_WORDS, PLACE_WORDS } from './sample_walls.mjs';
-import { KIT_TRADES, TRADE_KINDS, tradeCells, tradeOf } from './make_signs.mjs';
+import { KIT_TRADES, TRADE_KINDS, cellTrades, namesFor, tradeCells, tradeOf } from './make_signs.mjs';
 import { boardTrades } from './make_textures.mjs';
 import { OWNER_BOARDS, OWNER_CELLS, ownerBoardIds } from './owner_boards.mjs';
 
@@ -134,6 +134,42 @@ describe('area kits', () => {
     }
     // the game's table is the one these cells make (make_textures.mjs boardTrades)
     expect(read('game/world/kits/textures/board_trades.json')).toEqual(JSON.parse(JSON.stringify(boardTrades(BOARDS.kits))));
+  });
+  it('gives the golden market fronts a Chandni Chowk atlas with the market kit trades (P2-756, punch row 73)', () => {
+    const places = read('game/world/kits/sign_places.json').places;
+    expect(places.market.area).toBe('chandni_chowk_main');
+    expect(places.hardware.area).toBe('chandni_chowk_main');
+    for (const kit of ['market', 'hardware']) {
+      const pk = BOARDS.kits[kit].places.cc;
+      expect(JSON.stringify(pk).toLowerCase(), kit).not.toMatch(/janpath|g\.?b\.? road/);
+      expect(cellTrades(pk.cells), kit).toEqual(cellTrades(BOARDS.kits[kit].cells));
+      // no front board repeats the name of an owner photo board of the kit, and a trade's front cells name it differently
+      const owner = new Set(pk.cells.filter((c) => c.owner).map((c) => c.text.latn));
+      const front = pk.cells.filter((c) => ['fascia', 'flex', 'glow'].includes(c.group) && !c.owner);
+      for (const c of front) expect(owner.has(c.text.latn), `${kit} ${c.group}/${c.cell} ${c.text.latn}`).toBe(false);
+      const byTrade = {};
+      for (const c of front) if (c.trade) (byTrade[c.trade] ||= []).push(c.text.latn);
+      for (const [t, l] of Object.entries(byTrade)) {
+        const names = new Set(read('game/data/names/chandni_chowk_main.json').names.filter((x) => tradeOf(x.kind) === t).map((x) => x.text.latn));
+        expect(new Set(l).size, `${kit} ${t}`).toBe(Math.min(l.length, [...names].filter((x) => !owner.has(x)).length || 1));
+      }
+    }
+    const pl = BOARDS.kits.market.places.cc;
+    expect(fs.existsSync(path.join(ROOT, 'game/world/kits/textures/market_signs_cc.png'))).toBe(true);
+    const names = new Set(read('game/data/names/chandni_chowk_main.json').names.map((n) => JSON.stringify(n.text)));
+    const named = pl.cells.filter((c) => c.group !== 'notice');
+    expect(named.length).toBeGreaterThanOrEqual(60);
+    for (const c of named) if (!c.owner) expect(names.has(JSON.stringify(c.text)), `${c.group}/${c.cell}`).toBe(true);
+    expect(JSON.stringify(pl).toLowerCase()).not.toContain('janpath');
+    // the same trade in every cell as the kit's own atlas, so the kit's rooms and sign_trade table hold for both
+    expect(cellTrades(pl.cells)).toEqual(cellTrades(BOARDS.kits.market.cells));
+    expect(places.market.box.length).toBe(4);
+  });
+  it('fills a place atlas cell by cell with the trade it is given (P2-756 namesFor want)', () => {
+    const names = { names: [{ kind: 'cloth', text: { latn: 'A' } }, { kind: 'eatery', text: { latn: 'B' } }, { kind: 'jeweller', text: { latn: 'C' } }] };
+    const out = namesFor('fascia', names, 3, 7, KIT_TRADES.market, ['jeweller', null, 'cloth']);
+    expect(out.map((x) => x.text.latn)).toEqual(['C', 'B', 'A']);
+    expect(() => namesFor('fascia', names, 1, 7, KIT_TRADES.market, ['phones'])).toThrow();
   });
   it('allots a front group one cell a trade, heaviest first, then by weight (P2-362 tradeCells)', () => {
     const nine = { a: 4, b: 2, c: 2, d: 2, e: 1, f: 1, g: 1, h: 1, i: 0.5 };
