@@ -2133,3 +2133,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-02 18:51 [P2-479] moved P2 -> P2X, priority 2
 - 2026-12-02 18:51 replan RP-164 from note mmx65lzxa: applied: No makeshift code geometry where Blender is the tool: P2-479 to P2X, P2-756 narrowed, decision recorded
 - 2026-12-02 18:51 mentor message mmx65lzxa handled (triage direction): Done: work on the Blender list is not built as a code makeshift (trees parked, the fronts' plaster and awning work dropped from P2-756; recorded in decisions.md). The list is a file, not yet on the dashboard; I can add it as parked tasks so it shows there without running.
+- 2026-12-02 18:55 mentor message mmx65sewz handled (triage answer): Top: A1 to A3 bake tool first (everything else needs it), then C1 and C2 building fronts (most of every street frame), B1 tarp stalls, E2 two-wheeler riders, F1 cloth settle for the dupatta and kurta.
