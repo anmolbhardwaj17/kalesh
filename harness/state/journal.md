@@ -2056,3 +2056,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-02 08:08 [P2-777] added: Women's o1f outfit draws as flat pink tee and shorts over yellow legs (type bug)
 - 2026-12-02 08:13 [P2-778] added: Kurta follow-up: old body hip patches, chest points, crowd rig budget (type bug)
 - 2026-12-02 08:13 [P2-712] partial: Kurta live on the men except the old body (hip patches in a stride); faint chest points at 2 m; rig/crowd 69.5 MB over its 65 MB budget. What works: one-command authoring, 0 pokes on 8 rows, collar, placket, lined slits, drape folds; Godot tests 46 of 46 after merging main, vitest 23 of 23, golden_pd01_people and dress_kurta ok. (follow-up P2-778, lane main)
+- 2026-12-02 08:14 [P2-777] start (attempt 1): Women's o1f outfit draws as flat pink tee and shorts over yellow legs
