@@ -2168,3 +2168,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-03 02:22 mentor message mmx6lr94u handled (triage answer): Not yet: the golden scenarios are still running; I will say when.
 - 2026-12-03 02:34 [P2-792] added: Golden scenarios after the punch batches: people and traffic counts off by a few, one drive contact (type bug)
 - 2026-12-03 02:35 [P2-792] start (attempt 1): Golden scenarios after the punch batches: people and traffic counts off by a few, one drive contact
+- 2026-12-03 04:52 mentor message mmx6r2vu7 handled (triage answer): Next up: merge P2-792, close P2-308, quiet cost check P2-770 (with P2-710), then your golden street sign-off P2-165. Full list in the terminal.
