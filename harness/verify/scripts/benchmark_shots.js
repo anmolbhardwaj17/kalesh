@@ -1,7 +1,7 @@
 // P2-084 benchmark board shots: every job of harness/data/benchmark_jobs.json (window.__scriptData, written by
 // node harness/bin/benchmark.mjs shoot) at its hour (the day clock pinned, the look relights live), the HUD off, the
-// player waiting behind the camera. A job is {key, hour, pos, target, fov, ground, eyeH, player, pair, lead, settle}:
-// ground poses stand the eye `eyeH` over the drawn ground (stream probe) and their target height is over that ground;
+// player waiting behind the camera. A job is {key, hour, pos, target, fov, ground, eyeH, fromY, player, pair, lead, settle}:
+// ground poses stand the eye `eyeH` over the drawn ground (stream probe, from `fromY` down when set) and their target height is over that ground;
 // a pair job takes a second shot with the camera 1 cm to the side (the flicker check: z-fighting patches flip); ride
 // jobs (the player in a chosen vehicle put at a spot, the camera round it or the game's chase camera) run after them,
 // lead jobs (on foot, dressed as a lead, staged, an upper body layer, the camera round them) last. Shots: <key>.png and
@@ -66,9 +66,11 @@ await D.hud(false);
 const problems = [];
 const done = [];
 const ground = {};
-async function groundY(x, z) {
+async function groundY(x, z, fromY) {
   try {
-    const p = await D.stream('probe', { x, z });
+    // fromY: look down from there (a judge pose's planned ground plus a margin), not from above everything, so a deck
+    // over the road is passed over (P2-308 t01_f41)
+    const p = await D.stream('probe', typeof fromY === 'number' ? { x, z, y: fromY } : { x, z });
     if (p && p.drawn) return p.drawnY;
     if (p && p.hit) return p.colliderY;
   } catch (e) { /* older probe shapes: fall back to the player height */ }
@@ -131,7 +133,7 @@ for (const j of plain) {
   let target = j.target;
   if (j.ground) {
     await S.waitSim(0.5);
-    const y = await groundY(j.pos[0], j.pos[2]);
+    const y = await groundY(j.pos[0], j.pos[2], j.fromY);
     const gy = y == null ? D.state().player.pos[1] : y;
     if (y == null) problems.push(`${j.key}: no ground under the eye`);
     ground[j.key] = Math.round(gy * 100) / 100;

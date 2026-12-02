@@ -416,9 +416,13 @@ static func _open_quad(r: Dictionary, here: Vector3, plot: String, j: int, rank:
 	return {"rule": r.id, "cell": c.id, "uv": c.uv, "mat": str(r.get("mat", "ground")), "corners": pts, "normal": Vector3.UP, "tangent": a}
 
 
-## The material of one group: "stain" and "print" on the wall atlas, "ground" on the ground atlas.
-static func material(kind: String) -> StandardMaterial3D:
+## The material of one group: "stain" and "print" on the wall atlas, "ground" on the ground atlas; "ground_soft" and
+## "ground_dark" soak in (a multiply, wear_ground.gdshader: ground_material).
+static func material(kind: String) -> Material:
 	if _mats.has(kind):
+		return _mats[kind]
+	if kind in SOAK:
+		_mats[kind] = ground_material(kind)
 		return _mats[kind]
 	var dir := GROUND_DIR if kind.begins_with("ground") else WALL_DIR
 	var m := StandardMaterial3D.new()
@@ -439,20 +443,36 @@ static func material(kind: String) -> StandardMaterial3D:
 	elif kind == "ground":
 		# (the atlas's oil and cracks were keyed for asphalt: on pale paving at full strength they read as ink)
 		m.albedo_color = Color(1.0, 1.0, 1.0, 0.82)
-	elif kind == "ground_soft":
-		# (P2-308, judge review 2 v37 v40 v05 v11 v16: oil and paint spills read as pasted black blotches, the asphalt
-		# patches as flat black cards, the wet gutter as missing slabs) a stain soaked in, not lying on top: half seen
-		# through and lifted toward the ground's own tone
-		m.albedo_color = Color(1.0, 0.96, 0.92, 0.5)
-	elif kind == "ground_dark":
-		# (a dirty brown break, half see-through: at 0.3 and 0.9 the Chowk crack read as a black scribble)
-		m.albedo_color = Color(0.58, 0.5, 0.44, 0.6)
 	# each mark fades out by its own distance (min over max: the fade runs the other way, out as it goes further)
 	var fade: Array = recipe().get("fade_m", [45.0, 55.0])
 	m.distance_fade_mode = BaseMaterial3D.DISTANCE_FADE_PIXEL_ALPHA
 	m.distance_fade_min_distance = float(fade[1])
 	m.distance_fade_max_distance = float(fade[0])
 	_mats[kind] = m
+	return m
+
+
+## (P2-308 batch 2, judge review 2 v05 v11 v16 v37 v40) The ground marks that soak in, by kind: {strength (the
+## darkness a mark keeps at its heart), tint}. ground_soft: oil, spills, asphalt patches, the wet gutter (batch 1 drew
+## them half seen through at 0.5, which still read as hard-edged black cards, and at night as unlit cards on a lit road);
+## ground_dark: a dirty brown break (at 0.3 and 0.9 alpha the Chowk crack read as a black scribble).
+const SOAK := {"ground_soft": {"strength": 0.6, "tint": Color(1.0, 0.96, 0.92)}, "ground_dark": {"strength": 0.55, "tint": Color(1.0, 0.86, 0.74)}}
+const GROUND_SHADER := preload("res://world/kits/wear_ground.gdshader")
+
+
+## A soaking ground mark's material: a multiply over the ground under it (wear_ground.gdshader), a wide soft edge, faded
+## out by the recipe's fade_m like the others.
+static func ground_material(kind: String) -> ShaderMaterial:
+	var k: Dictionary = SOAK[kind]
+	var m := ShaderMaterial.new()
+	m.shader = GROUND_SHADER
+	m.set_shader_parameter("albedo_tex", load(GROUND_DIR + "albedo.webp"))
+	m.set_shader_parameter("strength", float(k.strength))
+	var c: Color = k.tint
+	m.set_shader_parameter("tint", Vector3(c.r, c.g, c.b))
+	var fade: Array = recipe().get("fade_m", [45.0, 55.0])
+	m.set_shader_parameter("fade_near", float(fade[0]))
+	m.set_shader_parameter("fade_far", float(fade[1]))
 	return m
 
 

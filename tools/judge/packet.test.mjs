@@ -83,6 +83,9 @@ describe('poses and the drive on a synthetic raster', () => {
     const job = P.poseJob('b01_out_day', slid, 15, { fov: 60 });
     expect(job).toMatchObject({ key: 'b01_out_day', hour: 15, ground: true, pair: true, fov: 60 });
     expect(job.target[1]).toBeCloseTo(slid.target[1] - slid.camGround - slid.eyeH, 5);
+    // the ground probe starts a margin over the planned ground, so a deck over the road is passed over (P2-308 t01_f41)
+    expect(job.fromY).toBeCloseTo(slid.camGround + P.PROBE_FROM_M, 2);
+    expect(P.poseJob('t01_f00', { ...slid, camGround: undefined }, 15).fromY).toBeUndefined();
     // nowhere to stand (all buildings): null
     expect(P.poseAcross(raster(100, 100, K.BLOCK), { point: [50, 50], normal: [1, 0] }, 'out')).toBeNull();
   });

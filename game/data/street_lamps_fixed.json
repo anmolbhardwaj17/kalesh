@@ -18,6 +18,7 @@
     {"kind": "mast", "side": "east", "at_km": [0.7208, 4.705], "gain": 0.65},
     {"kind": "mast", "side": "east", "at_km": [0.7253, 4.74], "gain": 0.65, "_note": "slides off the subway shed [0.725, 4.757] if it stands there"},
     {"kind": "mast", "side": "east", "at_km": [0.727, 4.768], "_note": "P2-308 (judge review 2 v10, v11: the near carriageway black at night between the last median mast at 4.740 and the crossing mast at 4.7885, 48 m with no lamp on either side): the F1 kerb mast every 35 m, at full light (no median mast across it here); slides off the subway shed [0.725, 4.757] if it stands there"},
+    {"kind": "mast", "at_km": [0.7136, 4.757], "gain": 0.85, "_note": "P2-308 batch 2 (judge review 2 v10: the west carriageway under the camera at y 4.766 still black at night after the east kerb mast at 4.768, which lights only its own side): the D1 median masts go on one more, 17 m past 4.740 at the median's north nose (it ends about 4.761, so 4.764 found no median), one arm over each carriageway, its pool reaching the crossing mouth"},
     {"kind": "mast", "at_km": [0.707, 4.7885], "arms_deg": 0, "tip": 1.0, "gain": 1.6, "reach_m": 32, "_note": "X1 (P2-164 round 2): the crossing's twin-arm mast at its north-west corner, on the footpath before the corner building, arms north and south across the Chowk to Lahori Gate line; owner photo chandni_chowk_main/09_2026-11-18_159.jpg (current) shows it from the Chowk median, about 20 degrees north of the axis, arms spread across the view"},
     {"kind": "mast", "side": "east", "at_km": [0.7285, 4.7955], "_note": "P2-430: the forecourt mouth on the fort side kerb, between the F1 mast at 4.7575 and the north stretch"},
     {"kind": "mast", "at_km": [0.748, 4.7705], "arms_deg": 0, "tip": 0.5, "gain": 1.2, "reach_m": 28, "_note": "P2-430: a forecourt mast on the south edge of the Lahori Gate approach (plot lahori_gate_approach, y 4.767 to 4.805; photo C1 2023-11-29: a tall mast at the forecourt's south edge)"},
@@ -40,6 +41,16 @@
     {"kind": "mast", "side": "east", "at_km": [0.735, 4.892], "_note": "one spacing on north of the lattice's last point"},
     {"kind": "pole", "side": "west", "at_km": [0.7112, 4.8092]},
     {"kind": "pole", "side": "west", "at_km": [0.7194, 4.8987]}
+   ]
+  },
+  {
+   "id": "pd01_jama_lane",
+   "from": "P2-308 batch 2 (look judge PD-01 2026-12-02, b03_out_night: the lane south of the Chowk mouth toward Jama Masjid, x 0.625, y 4.47 to 4.53, unlit under its trees, the road near black). The lane is no car lane in the lane graph (the rig's lattice and a kerb pole both snap to the car road west of it), so its lamps stand on its east footpath as masts at their own points, one arm over the lane and one over the footpath; the box covers only the lane (the car road at x 0.613 keeps its lattice)",
+   "box_km": [0.6215, 4.47, 0.632, 4.535],
+   "slide_m": 6.0,
+   "lamps": [
+    {"kind": "mast", "at_km": [0.6295, 4.515], "arms_deg": 90, "tip": 0.6, "gain": 0.7, "reach_m": 22},
+    {"kind": "mast", "at_km": [0.6295, 4.483], "arms_deg": 90, "tip": 0.6, "gain": 0.7, "reach_m": 22}
    ]
   }
  ]
