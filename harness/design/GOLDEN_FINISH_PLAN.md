@@ -8,7 +8,7 @@ The cut list, the done list and the punch list of the golden street finish. Writ
 - **Not in it.** No teaser, capture, cut or reel work ("teaser when i want I'll run another agent for it"). No paid assets ("No money for now"). Other apps stay open on the Mac ("Keep them open"), so cost is measured once, at the end.
 - **The list.** 37 tasks in two lanes: city 17, people and cars 17, and 3 at the end. 11 are done (2 Dec). RP-160 (owner, 2 Dec, after the tracer A/B) turned the city lane to the judge's top faults on the 18 finish frames: the tarp stall market, the Lal Mandir corner, the auto stand, night ground light, wear decals on the street. The facade piece tasks and the ground kit are parked.
 - **Style (owner, 2 Dec).** Normal maps and palette-matched scanned surfaces are allowed; the `--surfaces=sets` switch is turned on per surface where the old beside new frame shows it helps; the style stays stylised B.
-- **Time.** About 81 lane hours of work, about 105 with second rounds; about 65 hours (about 85 with second rounds) were left on 2 Dec. Realistic date: **15 December** (range 8 to 17 December, section 5; restated 2 Dec by RP-160, was 16 December).
+- **Time.** About 81 lane hours of work, about 105 with second rounds; about 65 hours (about 85 with second rounds) were left on 2 Dec. Realistic date: **4 to 5 December** (restated 2 Dec on the measured pace: 11 finish tasks merged in about 5 hours under LEAN CHECK; was 15 December by RP-160).
 - **Everything else** (239 open tasks) is parked in phase P2X. `task.mjs next` does not hand it out while P2 is open.
 
 ## 1. Where and what is judged
