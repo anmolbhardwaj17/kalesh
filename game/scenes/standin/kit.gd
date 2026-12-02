@@ -412,7 +412,8 @@ static func ridden_scooter(s: Geo.Sink, col: Color) -> void:
 
 
 ## A seated rider in the local frame of the vehicle (faces -Z): hips at o.hips, the torso leaning forward by o.lean
-## radians, hands, knees and feet given for the right side (mirrored in x by position only, never by scale).
+## radians, hands, knees and feet given for the right side (mirrored in x by position only, never by scale); o.spine
+## (1) scales hips to neck.
 static func seated_rider(s: Geo.Sink, o: Dictionary) -> void:
 	var hips: Vector3 = o.hips
 	var lean: float = o.get("lean", 0.0)
@@ -420,8 +421,10 @@ static func seated_rider(s: Geo.Sink, o: Dictionary) -> void:
 	var bottom: Color = o.bottom
 	var skin: Color = o.skin
 	var up := Vector3(0, cos(lean), -sin(lean))
-	var chest := hips + up * 0.5
-	var neck := hips + up * 0.6
+	# (P2-775) o.spine shortens the back: a driver slumped under a low roof (an auto's is 0.9 m over its seat)
+	var spine: float = o.get("spine", 1.0)
+	var chest := hips + up * 0.5 * spine
+	var neck := hips + up * 0.6 * spine
 	for xs in [-1.0, 1.0]:
 		var m := Vector3(xs, 1, 1)
 		var knee: Vector3 = o.knee * m

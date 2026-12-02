@@ -408,6 +408,43 @@ func test_the_erickshaw_draws_its_model_and_a_seated_driver() -> void:
 	t.ok(absf(r.get_center().x) < 0.02 and r.size.x < 0.8, "the driver sits in the middle (%.2f m wide)" % r.size.x)
 
 
+## (P2-775) Every traffic auto has its driver: the delivered model (model_veh_auto_rickshaw, 1.74 m high, roof underside
+## 1.64 m, seat cushion 0.75 m from z -0.40 to 0, floor 0.25 m, cabin walls 0.38 m off the middle) carries a seated
+## driver as a child mesh inside that cabin, his head under the roof and his hands forward at the handlebar (z -0.85);
+## the stand-in auto (--vehicle-models=off) draws one in its own mesh. His clothes are the v1 auto_driver look.
+func test_every_auto_has_a_seated_driver() -> void:
+	t.ok(bool((Bodies.kind("auto").body as Dictionary).get("rider", false)), "the auto kind seats a rider")
+	var a := {"id": 5, "k": Bodies.kind("auto")}
+	var mesh: Mesh = Bodies.mesh_for(a, 7, "default", false, {})
+	t.ok(str(a.get("model", "")) == "model_veh_auto_rickshaw", "an auto draws the delivered model (%s)" % a.get("model", ""))
+	if not mesh is Mesh or str(a.get("model", "")) != "model_veh_auto_rickshaw":
+		return
+	t.ok(a.get("rider") is Mesh, "a driver sits in it")
+	if not a.get("rider") is Mesh:
+		return
+	var r: AABB = (a.rider as Mesh).get_aabb()
+	print("  auto driver box: %s" % r)
+	t.ok(r.end.y < 1.635 and r.end.y > 1.5, "his head is under the roof (top %.3f m, roof 1.64)" % r.end.y)
+	t.ok(r.position.y > 0.22, "his feet rest on the floor (lowest %.3f m, floor 0.25)" % r.position.y)
+	t.ok(absf(r.get_center().x) < 0.02 and r.size.x < 0.74, "he sits in the middle, inside the cabin walls (%.2f m wide)" % r.size.x)
+	t.ok(r.position.z > -1.0 and r.position.z < -0.8, "his hands reach the handlebar (front %.2f m)" % r.position.z)
+	t.ok(r.end.z < 0.05, "his back is at the seat back (z %.2f)" % r.end.z)
+	# the stand-in body draws its driver in its own mesh
+	var sa := {"id": 5, "k": {"body": {"standin": "auto", "rider": true}}}
+	var sm: Mesh = Bodies.mesh_for(sa, 7, "default", false, {})
+	t.ok(sm is Mesh and sm.get_aabb().end.y < 1.84, "the stand-in auto keeps its driver under its canopy")
+	# his clothes: the v1 auto_driver look of looks.json
+	var looks: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/people/looks.json"))
+	var drv := {}
+	for l: Dictionary in looks.get("looks", []):
+		if str(l.get("id", "")) == "auto_driver":
+			drv = l
+	t.ok(not drv.is_empty(), "looks.json has the auto_driver look")
+	for i in Bodies.DRIVER_TOP.size():
+		t.ok((drv.get("top", []) as Array).has("#" + (Bodies.DRIVER_TOP[i] as Color).to_html(false)), "shirt %d is the look's" % i)
+		t.ok((drv.get("bottom", []) as Array).has("#" + (Bodies.DRIVER_BOTTOM[i] as Color).to_html(false)), "trousers %d are the look's" % i)
+
+
 ## (P2-653) A parked e-rickshaw draws the same procedural model from the parked table (plot_dress.gd), not the old grey
 ## stand-in: a pick of the kind is proc_veh_erickshaw in one of the set's e-rickshaw paints with wear, its parked bands
 ## (close, near, mid, far) built, and no driver (the parked table hands out bodies only). The rolled curtains sag and

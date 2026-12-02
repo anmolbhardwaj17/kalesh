@@ -17,6 +17,12 @@ const NEAR_M := 40.0
 ## The kinds ring mode draws for each access mode (the traffic hook's start with count and radius).
 const RING_KIND := {"car": "car_any", "auto": "auto", "two_wheeler": "two_wheeler"}
 
+## (P2-775) The auto driver's clothes and skin: the v1 auto_driver look of game/data/people/looks.json (grey shirt,
+## grey or near black trousers; test_traffic checks the two stay the same).
+const DRIVER_TOP := [Color("#8e9296"), Color("#9a9c9e"), Color("#84888d")]
+const DRIVER_BOTTOM := [Color("#6f7378"), Color("#62666b"), Color("#3b3a3c")]
+const DRIVER_SKIN := [Color("#8d5a3b"), Color("#7a4e33"), Color("#9c6a48")]
+
 static var _kinds := {}
 static var _meshes := {}
 static var _early := {}
@@ -228,6 +234,10 @@ static func rider_mesh(model: String, variant: int, hl: float, hh: float) -> Mes
 	var top: Color = [Color("#b9b4a6"), Color("#6f7f8c"), Color("#8c7a5e")][variant % 3]
 	var o := {"top": top, "bottom": [Color("#3b3a36"), Color("#2c3340"), Color("#4a4640")][variant % 3], "skin": Color("#8d5a3b"), "head": Color("#1b1714")}
 	var seat := clampf(hh * 0.7, 0.72, 0.86)
+	if model.contains("auto_rickshaw"):
+		auto_driver(s, variant, false)
+		_meshes[key] = s.to_mesh(Kit.materials())
+		return _meshes[key]
 	if model.contains("erick"):
 		# (P2-648) the e-rickshaw driver (vehicle_proc_erick.gd): on the front seat (cushion top 0.875 m, its middle
 		# 0.55 m ahead of the body's), upright, hands on the grips, knees under the dash and feet on the floor
@@ -245,10 +255,32 @@ static func rider_mesh(model: String, variant: int, hl: float, hh: float) -> Mes
 	return _meshes[key]
 
 
-## The rider of a stand-in body: the puller on a cycle rickshaw's saddle, or the driver on an e-rickshaw's front seat.
+## (P2-775) The auto driver in the seat of an auto facing -Z, origin on the ground at its middle: the delivered model
+## model_veh_auto_rickshaw (`standin` false: cushion top 0.75 m from z -0.40 to 0, roof underside 1.64 m, canopy side
+## edge 1.44 m, handlebar grips at x +-0.3, y 1.06, z -0.86, floor 0.25 m; read from the GLB) or the stand-in kit's
+## auto (Kit.auto_rickshaw, the player's driven_auto pose). He hunches to the bar (lean 0.3, spine 0.85), so the
+## head clears the roof, hands on the grips, knees under the dash and feet on the floor. Clothes: the v1 auto_driver
+## look (game/data/people/looks.json: grey shirt and trousers, decisions.md 2026-12-02 P2-708) until the uniforms
+## (P2-718). Traffic autos and the parked autos of a stand (plot_dress.gd) both draw it.
+static func auto_driver(s: KitGeo.Sink, variant: int, standin: bool) -> void:
+	var o := {"top": DRIVER_TOP[variant % DRIVER_TOP.size()], "bottom": DRIVER_BOTTOM[variant % DRIVER_BOTTOM.size()],
+		"skin": DRIVER_SKIN[variant % DRIVER_SKIN.size()], "head": Color("#1b1714")}
+	if standin:
+		o.merge({"hips": Vector3(0, 0.9, -0.38), "lean": 0.06, "hands": Vector3(0.27, 1.17, -0.86),
+			"knee": Vector3(0.15, 0.98, -0.72), "foot": Vector3(0.13, 0.63, -0.86)})
+	else:
+		o.merge({"hips": Vector3(0, 0.83, -0.2), "lean": 0.3, "spine": 0.85, "hands": Vector3(0.29, 1.07, -0.85),
+			"knee": Vector3(0.17, 0.86, -0.56), "foot": Vector3(0.15, 0.31, -0.63)})
+	Kit.seated_rider(s, o)
+
+
+## The rider of a stand-in body: the puller on a cycle rickshaw's saddle, the driver of an auto, or the driver on an
+## e-rickshaw's front seat.
 static func _rider(s: KitGeo.Sink, shape: String, variant: int) -> void:
 	var top: Color = [Color("#b9b4a6"), Color("#6f7f8c"), Color("#8c7a5e")][variant % 3]
-	if shape == "cycle_rick":
+	if shape == "auto":
+		auto_driver(s, variant, true)
+	elif shape == "cycle_rick":
 		Kit.seated_rider(s, {"hips": Vector3(0, 0.98, 0.02), "lean": 0.3, "hands": Vector3(0.24, 1.07, -0.6),
 			"knee": Vector3(0.12, 0.78, -0.3), "foot": Vector3(0.12, 0.3, -0.2), "top": top,
 			"bottom": Color("#4a4640"), "skin": Color("#7a4e33"), "head": Color("#1b1714")})
