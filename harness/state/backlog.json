@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-02T06:13:14.439Z",
+  "updated": "2026-12-02T07:03:07.010Z",
   "phases": [
     {
       "id": "P0",
@@ -29469,6 +29469,28 @@
       "created": "2026-12-02T05:12:42.719Z",
       "type": "bug",
       "started": "2026-12-02T05:33:54.081Z"
+    },
+    {
+      "id": "P2-783",
+      "phase": "P2",
+      "title": "Red on main: test_mh_dress skin through the cloth after the salwar kameez (43 pokes over 51 rows)",
+      "desc": "Found 2026-12-02: GODOT_TEST_ONLY=test_mh_dress fails on main after P2-715 merged (test_no_skin_through_the_cloth_in_walk_sit_and_squat, 43 pokes over 51 rows); the orchestrator's P2-715 check did not rerun it. Find which rows poke (o9f kameez, salwar or dupatta, or rows P2-778 retired), fix the fit, never loosen the 3 mm line.",
+      "accept": [
+        "GODOT_TEST_ONLY=test_mh_dress passes in the main checkout (table printed)",
+        "The 2 m walk shots of the fixed rows read clean",
+        "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
+        "A scenario or test that fails before the fix and passes after it is named, and both outputs are in the report",
+        "If the bug was seen by eye, the original view is re-shot at the same camera and passes (kept as a permanent test view)"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "bug",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-02T07:03:07.009Z",
+      "type": "bug"
     }
   ]
 }
