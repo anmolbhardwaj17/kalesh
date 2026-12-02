@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-02T07:04:09.580Z",
+  "updated": "2026-12-02T07:18:31.069Z",
   "phases": [
     {
       "id": "P0",
@@ -29489,12 +29489,15 @@
       "agent": "builder",
       "priority": 1,
       "kind": "bug",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-12-02T07:03:07.009Z",
       "type": "bug",
-      "started": "2026-12-02T07:04:09.580Z"
+      "started": "2026-12-02T07:04:09.580Z",
+      "done": "2026-12-02T07:18:31.020Z",
+      "summary": "All 43 pokes were one neck vertex beside the kameez scoop neckline on 3 o9f rows in squat frames 5 and 6: Blender and Godot normals differ about 15 degrees at that sharp edge, so the weight transfer skipped it. transfer_weights now takes the least distance over the vertex normal and its face normals (1 mm margin); o9f re-dressed (7 rows). test_mh_dress 43 pokes before, 0 after on all 51 rows (3 mm line unchanged). Orchestrator reran test_mh_dress, test_mh_wardrobe, test_people_looks, test_crowd_blend, test_people after merging main; builder ran vitest mh_dress 19 passed, typecheck ok, 2 m walk shots clean; rig/crowd 64.61 MB.",
+      "commit": "dd2c403b4"
     },
     {
       "id": "P2-784",
