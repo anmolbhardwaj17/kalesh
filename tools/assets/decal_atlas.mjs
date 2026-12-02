@@ -7,7 +7,7 @@
 // orm.webp (R occlusion, G roughness, B metal) and atlas.json (per entry: rect in px, uv, real size in metres, px per
 // metre, class, anchor, source, licence, credit). Each cell fades to 0 at its border (no box edge) and has a gutter.
 // One contact sheet per atlas: harness/reports/surfaces/decals_<atlas>.jpg. Nothing here runs the game; the placement
-// tasks (P2-754) read the atlases behind --surfaces=sets. Logic: decal_atlas_lib.mjs; sources: decal_atlas_src.mjs.
+// tasks read the atlases (P2-754 wear_decals.gd, on by default in the golden corridor). Logic: decal_atlas_lib.mjs; sources: decal_atlas_src.mjs.
 const USAGE = `usage: node tools/assets/decal_atlas.mjs [--atlas wall|ground] [--offline] [--list]
   --atlas    build only this atlas (default: both)
   --offline  no network: use the pinned files in data/decals/ (refused when a file is missing or its sha256 changed)
@@ -129,7 +129,10 @@ async function fromCode(e, w, h, ppm, ctx) {
       const width = 0.5 * spread * (0.75 + 0.6 * v) + 0.12 * (tongue - 0.5);
       const across = L.smoothstep(width, width * 0.35, Math.abs(u - 0.5) * (1 + 0.3 * (N(x, 0, 3, 3, 2) - 0.5)));
       const rise = Math.exp(-v * (1.1 + 1.2 * (1 - tongue)));
-      const d = across * rise * (0.55 + 0.6 * N(x, y, 14, 5, 3));
+      // (P2-754, punch row 72) no haze box: the thin top of every tongue is cut off below a floor and the whole plume
+      // fades out before the cell's sides and top, so nothing faint reaches the cell's edge
+      const raw0 = across * rise * (0.55 + 0.6 * N(x, y, 14, 5, 3));
+      const d = clamp((raw0 - 0.16) / 0.84) * L.smoothstep(0.98, 0.7, v) * L.smoothstep(0.5, 0.36, Math.abs(u - 0.5));
       field[y * w + x] = d;
       put(o, y * w + x, mix([38, 32, 27], [14, 12, 10], clamp(d * 1.3)), clamp(d * 1.15) * 0.92);
       o.rough[y * w + x] = 0.95;
@@ -152,26 +155,42 @@ async function fromCode(e, w, h, ppm, ctx) {
       const i = y * w + x; const f = field[i];
       const halo = L.smoothstep(2.4, 1.2, Math.hypot(x - cx, (y - cy) * 0.9) / r0 + (N(x, y, 8, 3, 4) - 0.5)) * 0.22;
       const a = Math.max(f * (0.7 + 0.3 * N(x, y, 30, 3, 5)), halo);
-      put(o, i, f > halo ? mix([150, 40, 26], [98, 22, 16], N(x, y, 20, 3, 6)) : [112, 72, 48], a);
-      o.height[i] = f * 0.3; o.rough[i] = f > 0.3 ? 0.45 : 0.8;
+      // (P2-754, punch row 70) dull rust-brown, dried into the plaster (a fresh red read as blood on the wall): a
+      // brick-brown core, a duller brown rim and an old tea-brown halo, matt
+      put(o, i, f > halo ? mix([122, 62, 40], [88, 44, 30], N(x, y, 20, 3, 6)) : [104, 80, 58], a * 0.85);
+      o.height[i] = f * 0.15; o.rough[i] = f > 0.3 ? 0.72 : 0.85;
     }
   } else if (R.kind === 'crack') {
     // a plaster crack: a jagged main run with two or three branches, a dark core and a thin dust-light lip
     const paths = [];
+    // (P2-754) a plaster crack runs in short straight legs with sharp kinks (it follows the joints of the brick under
+    // it), never a smooth worm: the heading holds for 8 to 20 px, then turns by up to 0.7 rad round its main way
     const walk = (x, y, ang, len, wd) => {
-      const pts = [];
-      for (let t = 0; t < len; t += 2) { ang += (rnd() - 0.5) * 0.5; x += Math.cos(ang) * 2; y += Math.sin(ang) * 2; pts.push([x, y, wd * (1 - 0.75 * t / len)]); if (rnd() < 0.012 && paths.length < 5) paths.push(walk(x, y, ang + (rnd() < 0.5 ? 0.8 : -0.8), len * 0.4, wd * 0.6)); }
+      const pts = []; const way = ang; let leg = 0;
+      for (let t = 0; t < len; t += 2) {
+        if (leg <= 0) { ang = way + (rnd() - 0.5) * 1.4; leg = 8 + rnd() * 12; }
+        leg -= 2; x += Math.cos(ang) * 2; y += Math.sin(ang) * 2; pts.push([x, y, wd * (1 - 0.7 * t / len) * (0.7 + 0.6 * rnd())]);
+        if (rnd() < 0.012 && paths.length < 5) paths.push(walk(x, y, ang + (rnd() < 0.5 ? 0.8 : -0.8), len * 0.4, wd * 0.6));
+      }
       return pts;
     };
     const along = R.across ? [w * 0.1, h * (0.4 + 0.2 * rnd()), 0.15 * (rnd() - 0.5), w * 0.85] : [w * (0.4 + 0.2 * rnd()), h * 0.08, Math.PI / 2 + 0.2 * (rnd() - 0.5), h * 0.85];
-    paths.push(walk(along[0], along[1], along[2], along[3], 0.006 * ppm));
-    for (const p of paths) for (const [x, y, wd] of p) disc(field, w, h, x, y, Math.max(0.7, wd), 1, 0.8);
+    // (P2-754, punch row 71) a break in the plaster, not a hair: a wider gap that swells and pinches, plaster spalled
+    // off along it in chips (the brown-grey render under the paint shows), a shadow on the lower lip and a lit upper lip
+    paths.push(walk(along[0], along[1], along[2], along[3], 0.008 * ppm));
+    const spall = new Float32Array(w * h);
+    for (const p of paths) for (const [k, [x, y, wd]] of p.entries()) {
+      const swell = 0.6 + 0.8 * N(x, y, 3, 2, 21);
+      disc(field, w, h, x, y, Math.max(1.0, wd * swell), 1, 0.9);
+      if (k % 6 === 0 && rnd() < 0.7) disc(spall, w, h, x + (rnd() - 0.5) * wd * 3, y + (rnd() - 0.5) * wd * 3, wd * (2.0 + 3.0 * rnd()), 1, 2.0);
+    }
     const lip = new Float32Array(w * h);
-    for (const p of paths) for (const [x, y, wd] of p) disc(lip, w, h, x + 1, y + 1, Math.max(1.5, wd * 2.2), 0.5, 1.5);
+    for (const p of paths) for (const [x, y, wd] of p) disc(lip, w, h, x + 1.5, y + 2, Math.max(2, wd * 2.4), 0.6, 1.5);
     for (let i = 0; i < w * h; i++) {
-      const f = field[i]; const l = Math.max(0, lip[i] - f);
-      put(o, i, f > l ? [40, 34, 30] : [92, 84, 74], Math.max(f * 0.95, l * 0.45));
-      o.height[i] = 1 - f; o.rough[i] = 0.9;
+      const f = field[i]; const sp = spall[i] * (0.75 + 0.25 * N(i % w, Math.floor(i / w), 22, 3, 23)); const l = Math.max(0, lip[i] - f - sp);
+      const col = f > 0.5 ? [66, 56, 48] : (sp > l ? mix([156, 140, 120], [124, 110, 94], N(i % w, Math.floor(i / w), 16, 3, 24)) : [84, 72, 62]);
+      put(o, i, col, Math.max(f * 0.92, sp * 0.8, l * 0.5));
+      o.height[i] = clamp(1 - f - 0.5 * sp); o.rough[i] = 0.92;
     }
   } else if (R.kind === 'notice') {
     // a notice painted by hand on the wall: brush letters (and a lime band behind some), worn away in patches
@@ -224,7 +243,13 @@ async function fromCode(e, w, h, ppm, ctx) {
       const m = L.smoothstep(0.98, 0.9, d);
       const tx = (Math.floor(x * sc) + ox) % tile.w; const ty = (Math.floor(y * sc) + oy) % tile.h; const j = ty * tile.w + tx;
       const shade = R.shade * (0.94 + 0.12 * N(x, y, 1.5, 3, 13));
-      put(o, i, [0, 1, 2].map((k) => Math.round(clamp(tile.data[j * 3 + k] * shade, 0, 255))), m);
+      // (P2-754) dust ground in, tyre grime and a darker sealed rim, so a patch reads as old (not new tar or clean cement)
+      const dust = (R.dust ?? 0) * L.smoothstep(0.35, 0.75, N(x, y, 3, 4, 25));
+      const grime = (R.dust ?? 0) * 0.5 * L.smoothstep(0.55, 0.8, N(x, y, 7, 3, 26));
+      const rim = L.smoothstep(0.8, 0.95, d) * 0.25;
+      const base = [0, 1, 2].map((k) => tile.data[j * 3 + k] * shade);
+      const c = base.map((v, k) => (v * (1 - dust) + [150, 138, 120][k] * dust) * (1 - grime - rim) + [40, 36, 32][k] * (grime + rim));
+      put(o, i, c.map((v) => Math.round(clamp(v, 0, 255))), m);
       for (let k = 0; k < 3; k++) o.normal[i * 3 + k] = nor.data[j * 3 + k];
       o.height[i] = m; o.rough[i] = 0.85;
     }
@@ -415,7 +440,7 @@ export async function buildAtlas(name, entries, ctx) {
   await rawIn(nor, S, S, 3).webp({ lossless: true, effort: 5 }).toFile(path.join(dir, 'normal.webp'));
   await rawIn(orm, S, S, 3).webp({ lossless: true, effort: 5 }).toFile(path.join(dir, 'orm.webp'));
   const doc = {
-    _doc: `Decal atlas "${name}" (P2-753, tools/assets/decal_atlas.mjs). ${S} px square. albedo.webp: sRGB colour, alpha the coverage (every cell fades to 0 at its border, colour bled under the clear parts, ${L.PAD} px gutter). normal.webp: OpenGL tangent normal (+X right, +Y green up; Godot convention), flat outside the cells. orm.webp: R occlusion, G roughness, B metal (linear). Per entry: rect [x, y, w, h] px from the top left, uv [u0, v0, u1, v1], size_m the real size [w, h] in metres (h up the wall for wall decals, along the travel for ground strips), px_per_m, class, anchor (top: hangs from a sill, bracket or outlet; bottom: stands on a wall foot or shutter box), source, licence, credit, measures. Read only behind --surfaces=sets (content pilot; placement P2-754).`,
+    _doc: `Decal atlas "${name}" (P2-753, tools/assets/decal_atlas.mjs). ${S} px square. albedo.webp: sRGB colour, alpha the coverage (every cell fades to 0 at its border, colour bled under the clear parts, ${L.PAD} px gutter). normal.webp: OpenGL tangent normal (+X right, +Y green up; Godot convention), flat outside the cells. orm.webp: R occlusion, G roughness, B metal (linear). Per entry: rect [x, y, w, h] px from the top left, uv [u0, v0, u1, v1], size_m the real size [w, h] in metres (h up the wall for wall decals, along the travel for ground strips), px_per_m, class, anchor (top: hangs from a sill, bracket or outlet; bottom: stands on a wall foot or shutter box), source, licence, credit, measures. Placed by game/world/kits/wear_decals.gd (P2-754: on by default in the golden corridor, recipe game/data/wear_decals.json) and the tracer front (tracer_decals.gd).`,
     atlas: name, px: S, px_per_m: Math.round(fit.ppm), entries: index,
   };
   fs.writeFileSync(path.join(dir, 'atlas.json'), `${JSON.stringify(doc, null, 1)}\n`);

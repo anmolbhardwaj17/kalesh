@@ -447,6 +447,14 @@ void fragment() {
 		col *= 1.0 + ((vn(xz * 31.0) - 0.5) * 0.16 + (vn(xz * 87.0 + 5.0) - 0.5) * 0.1) * grain_near;
 		// dust settles in the joints and along the fronts
 		col = mix(col, col * 0.7 + lin(vec3(0.5, 0.44, 0.38)) * 0.12, jm * 0.85);
+		// (P2-754, punch row 29: spotless one-tone sandstone with no joint stains) the joints stain the slab edges round
+		// them: grime and spilt water wick a few centimetres into the stone, darker and browner, unevenly along the joint;
+		// some slabs carry a whole grimy film (a tea or oil soak, the shade under a stall), the rest only their edges
+		vec4 jbw = lib_pieces_f(xz, vec2(0.6, 0.6), 0.07, 0.5, gfw);
+		vec4 jbc = lib_pieces_f(xz.yx, vec2(0.6, 1.2), 0.07, 0.5, gfw.yx);
+		float jb = mix(jbc.x, jbw.x, walk) * (0.45 + 0.55 * smoothstep(0.3, 0.7, vn(xz * 3.1 + 71.0)));
+		float soak = step(0.8, h12(mix(pc.zw, pw.zw, step(0.5, walk)) + 41.0)) * smoothstep(0.35, 0.7, fb(xz * 1.3 + 43.0));
+		col = mix(col, col * lin(vec3(0.74, 0.7, 0.66)), clamp(jb * 0.6 + soak * 0.45, 0.0, 1.0));
 		rough = 0.86 - polish * 0.08;
 		// the raised shop-front walk (P2-310 round 2, owner photo 10; the critic read it clean: no grime, gum, spill or
 		// chipped edges): dust and grit driven against the lip of its step, the shops' spill along the fronts (washing
@@ -633,9 +641,11 @@ void fragment() {
 	float sr = length(sf) + (vn(xz * 41.0) - 0.5) * 0.16 + (vn(xz * 97.0) - 0.5) * 0.06;
 	spot *= 1.0 - smoothstep(0.1 - sfp, 0.24 + sfp, sr);
 	spot *= 1.0 - smoothstep(0.25, 0.5, sfp);
-	bool paan = h12(sc + 4.0) >= 0.5 && (kind == 3 || kind == 0 || kind == 9);
-	vec3 spot_col = paan ? col * lin(vec3(0.72, 0.42, 0.36)) : col * 0.62;
-	col = mix(col, spot_col, spot * (paan ? 0.85 : 0.7));
+	// (P2-754, punch row 70: red specks on the open paving read as blood) paan is a dull rust-brown dried into the stone,
+	// spat at the walls, the kerb and stair feet, not in the open: away from them a spot is gum or oil
+	bool paan = h12(sc + 4.0) >= 0.5 && (kind == 3 || kind == 0 || kind == 9) && h12(sc + 6.0) < max(kerb_band, wall_band);
+	vec3 spot_col = paan ? mix(col * 0.55, lin(vec3(0.4, 0.25, 0.18)), 0.55) : col * 0.62;
+	col = mix(col, spot_col, spot * (paan ? 0.7 : 0.7));
 	// litter collects at the kerb and the walls: small bright scraps of plastic and paper
 	float edge = max(kerb_band, wall_band * 0.8);
 	// (P2-083 fix round: axis-aligned rectangles of pure red read as debug squares) a scrap is turned its own way,
