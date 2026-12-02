@@ -3,6 +3,7 @@
 extends RefCounted
 
 const Looks := preload("res://characters/crowd/crowd_looks.gd")
+const V2 := preload("res://characters/crowd/crowd_looks_v2.gd")
 
 var t
 var tree: SceneTree
@@ -78,3 +79,51 @@ func test_hair_styles_and_colours() -> void:
 		t.ok(top > rh - 0.08 and top <= rh + 0.001, "%s: the head top %.3f m is under the rest height %.3f m" % [id, top, rh])
 		var lt: PackedInt32Array = bm.get("lod_tris", PackedInt32Array())
 		t.ok(lt.size() == 3 and lt[2] > 400, "%s: the far level keeps its shape (%s triangles)" % [id, str(lt)])
+
+
+## P2-787: a cut is worn only by the sex it reads as. hair.json `reads` marks a fitted cut that reads as the other
+## sex's on the crowd body (m_slick, elvs_grump_hair: a blunt shell over the ears and down to the nape, a woman's bob
+## at 2 to 5 m; the forecourt man of people_forecourt_close, mh_male_o3m). No style that reads as a woman's (sex or
+## `reads` f) is drawn for a man: not by the style dial at any age, not in 1,000 seeded old city street draws of men
+## (every band, day and night), and every man's style keeps its share; men are mostly short side partings (Delhi street
+## photos), the elders all of them, thinned.
+func test_no_man_draws_a_womans_cut() -> void:
+	var h := Looks.hair_data()
+	var styles: Array = h.get("styles", [])
+	var womens := {}
+	for i in styles.size():
+		var st: Dictionary = styles[i]
+		if str(st.sex) == "f" or str(st.get("reads", st.sex)) == "f":
+			womens[i] = str(st.id)
+	t.ok(womens.values().has("m_slick"), "the slicked back fit is marked as reading a woman's cut (%s)" % str(womens.values()))
+	var bad := {}
+	for age in Looks.AGES:
+		for k in 200:
+			var s := Looks.hair_style(h, "m", age, (float(k) + 0.5) / 200.0)
+			if womens.has(s):
+				bad["%s/%s" % [age, womens[s]]] = int(bad.get("%s/%s" % [age, womens[s]], 0)) + 1
+	t.ok(bad.is_empty(), "the style dial never gives a man a woman's cut (%s)" % str(bad))
+	var d := Looks.data()
+	var w := V2.wardrobe()
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 787
+	var men := 0
+	var drew := {}
+	var street := {}
+	for i in 1000:
+		var r := PackedFloat32Array()
+		for k in V2.RND:
+			r.append(rng.randf())
+		var p := V2.draw(d, w, {"area": "old_city", "hour": 15.0 if i % 2 == 0 else 22.0, "season": "summer", "sex": "m", "bands": V2.STREET_BANDS, "gaps": true}, r)
+		if p.is_empty() or str(p.sex) != "m":
+			continue
+		men += 1
+		var s := int((p.texels as PackedColorArray)[12].r)
+		var id := str(styles[s].id) if s >= 0 and s < styles.size() else "none"
+		drew[id] = int(drew.get(id, 0)) + 1
+		if womens.has(s):
+			street["%s on %s" % [id, str(p.row)]] = int(street.get("%s on %s" % [id, str(p.row)], 0)) + 1
+	print("  P2-787 men's cuts over %d old city draws: %s" % [men, str(drew)])
+	t.ok(men > 500, "the old city draws men (%d)" % men)
+	t.ok(street.is_empty(), "no male row draws a woman's cut (%s)" % str(street))
+	t.ok(float(drew.get("m_side_part", 0)) > 0.6 * float(men) and int(drew.get("m_crop", 0)) > 0, "men are mostly side partings, some crops (%s)" % str(drew))
