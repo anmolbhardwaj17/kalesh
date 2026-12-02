@@ -13,6 +13,7 @@ const KitMesh := preload("res://world/landmarks/kit_mesh.gd")
 const Parts := preload("res://world/landmarks/parts.gd")
 const Fill := preload("res://world/landmarks/parts_fill.gd")
 const Roof := preload("res://world/landmarks/recipes/jain_temple_roof.gd")
+const StringLights := preload("res://world/landmarks/string_lights.gd")
 
 ## The painted red of the walls, the plinth and the trim (sRGB; Street View 02: a brighter red than the fort's stone).
 const WALL := Color("#a8432c")
@@ -43,7 +44,9 @@ const CHAMFER_M := 0.08
 ## (P2-433 round 2, the critic on round 1: "dusk and night the roof is a dark maroon square ... nothing on it is lit")
 ## The spires' night wash from the floods at their feet on the terrace (jain_temple_roof_fittings.gd): level 0's stone
 ## (lib_surface `flood`, strongest low and falling off up the spire) and the far levels' (landmark_haze.gdshader).
-const SPIRE_FLOOD := {"matte": 0.8, "far": 0.5, "fit": 1.0}
+## (P2-675, "a flat orange glow" beside the 2023-09-22 night photos) the wash on the spires' red paint (`tint`, lib_surface
+## `flood_tint`): the photos' red (hue 4); the albedo (hue 11) under the default amber drew orange, its red clipped.
+const SPIRE_FLOOD := {"matte": 0.72, "far": 0.5, "fit": 1.0, "tint": [1.0, 0.4, 0.48]}
 ## Jain flag: red, yellow, white, green and blue bands.
 const FLAG := [Color("#c8262b"), Color("#f2c230"), Color("#f2f0ea"), Color("#2f8a3a"), Color("#1f4fa0")]
 
@@ -140,6 +143,9 @@ static func build(m: KitMesh, kit: Dictionary, lm: Dictionary, lod: int) -> Dict
 		# the spire's own plinth (the mandapa roof it rises from)
 		m.prism(_square(at, w * 0.62), ROOF_Y, ROOF_Y + 1.4, TRIM.darkened(0.05), WALL.darkened(0.1))
 		Parts.shikhara(m, Vector3(at.x, ROOF_Y + 1.4, at.y), w, h, lod, WALL)
+		# (P2-675, night photos 2023-09-22: warm white chains along every ledge and up the ribs) its string lights
+		if lod == 0:
+			StringLights.shikhara(m, Vector3(at.x, ROOF_Y + 1.4, at.y), w, h)
 		top = maxf(top, ROOF_Y + 1.4 + h)
 		if bool(sp.get("flag", false)) and lod <= 1:
 			_flag(m, Vector3(at.x, ROOF_Y + 1.4 + h * 0.9, at.y), 3.2, 1.6)
@@ -151,6 +157,28 @@ static func build(m: KitMesh, kit: Dictionary, lm: Dictionary, lod: int) -> Dict
 
 
 ## The unit vector the landmark's front faces in its frame (x east, z south) from its compass yaw; zero without one.
+## The spires as build() places them, [{c, w, h, flag}] in the landmark's frame (P2-675: the beacons placed theirs from
+## the whole plan without the front and hung in the air beside the spires); empty without a footprint.
+static func spires_of(lm: Dictionary) -> Array:
+	var kit: Dictionary = lm.kit
+	var whole := _ring(kit)
+	if whole.size() < 3:
+		return []
+	var all_sides := _sides(kit, whole)
+	var entry_k := -1
+	for k in all_sides.size():
+		var sm := float(all_sides[k].street)
+		if sm >= 0.0 and sm <= STREET_M and (entry_k < 0 or sm < float(all_sides[entry_k].street)):
+			entry_k = k
+	var ring: PackedVector2Array = _split(whole, all_sides[entry_k] if entry_k >= 0 else {}).main
+	var sides := _sides_of(ring, all_sides)
+	var entry := -1
+	for k in sides.size():
+		if entry_k >= 0 and (sides[k].a as Vector2).distance_to(all_sides[entry_k].a) < 0.5 and (sides[k].b as Vector2).distance_to(all_sides[entry_k].b) < 0.5:
+			entry = k
+	return _spire_spots(ring, sides, entry, _front_dir(lm))
+
+
 static func _front_dir(lm: Dictionary) -> Vector2:
 	if lm.get("yaw") == null:
 		return Vector2.ZERO
