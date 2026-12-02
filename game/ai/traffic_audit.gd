@@ -152,3 +152,91 @@ static func _across(mv: Vector3, hm: Vector3) -> Vector3:
 	var side := absf(mv.dot(Vector3(hm.z, 0.0, -hm.x)))
 	var deg := rad_to_deg(acos(clampf(absf(mv.dot(hm)) / m, 0.0, 1.0)))
 	return Vector3(side if side > SLIDE_M and deg > SLIDE_DEG else 0.0, m, deg)
+
+
+## (P2-790) Why agent `id` does or does not move over to the lane beside it now, read only (the hook traffic('why')):
+## its state, the body that limits its room, and for each lane beside it every test of Habits._move_over (usable, the
+## shift, the room left on that lane, side_free at the full look and at the patient look, behind_clear) and, while it
+## moves over, the slide's band test and whether its pull-out clears the body ahead. {} when no such agent.
+static func why_over(t: Node, id: int) -> Dictionary:
+	var i := -1
+	for k in (t.agents as Array).size():
+		if int(t.agents[k].id) == id:
+			i = k
+			break
+	if i < 0 or i >= (t.bodies as Array).size():
+		return {}
+	var a: Dictionary = t.agents[i]
+	var fr: Vector2 = TG.free_ahead(i, t.bodies, t.grid, t.CELL_M)
+	var out := {"id": id, "kind": a.kind, "piece": a.piece, "from": a.from, "s": snappedf(float(a.s), 0.01), "lat": snappedf(float(a.lat), 0.01),
+		"bias": snappedf(float(a.bias), 0.01), "yaw": snappedf(float(a.get("yaw", 0.0)), 0.001), "cu": snappedf(float(a.get("cu", 1.0)), 0.001),
+		"cl": snappedf(float(a.get("cl", 0.0)), 0.01), "cm": snappedf(float(a.get("cm", 0.0)), 0.001), "speed": snappedf(float(a.speed), 0.01), "wait": snappedf(float(a.wait), 0.1),
+		"lc": snappedf(float(a.lc), 0.01), "held": a.held, "indAt": a.get("ind_at", null), "ind": a.get("ind", 0),
+		"stillAhead": TG.still_ahead(i, t.bodies, TG.LOOK_M), "room": snappedf(fr.x, 0.01) if not is_inf(fr.x) else -1.0, "lead": int(fr.y)}
+	if int(fr.y) >= 0:
+		var b: Dictionary = t.bodies[int(fr.y)]
+		var r: Vector3 = (b.get("dp", b.p) as Vector3) - (a.p as Vector3)
+		out["leadBody"] = {"still": b.has("still"), "id": b.get("id", -1), "fwd": snappedf(r.dot(a.f), 0.01), "side": snappedf(r.dot(a.l), 0.01), "hl": b.hl, "hw": b.hw}
+	var rows := []
+	for sib: String in Habits.siblings(str(a.piece) if str(a.from) == "" else str(a.from)):
+		var q: Dictionary = t.lanes.piece(sib)
+		var row := {"id": sib, "lane": not q.is_empty() and str(q.get("kind", "")) == "lane"}
+		if not row.lane:
+			rows.append(row)
+			continue
+		row["usable"] = LaneRouter.usable(q, str(a.mode))
+		var at: Vector3 = a.p
+		var c: Dictionary = t.lanes.closest_on(sib, at.x, at.y, at.z, 3.0)
+		if c.is_empty():
+			row["closest"] = null
+			rows.append(row)
+			continue
+		var shift := ((c.pos as Vector3) - at).dot(a.l)
+		row["shift"] = snappedf(shift, 0.01)
+		row["left"] = snappedf(float(q.length) - float(c.t), 0.1)
+		var back := 6.0 + maxf(0.0, 10.0 - float(a.speed))
+		row["sideFree"] = TG.side_free(i, t.bodies, t.grid, t.CELL_M, shift, back, 4.0)
+		row["sideFreePatient"] = TG.side_free(i, t.bodies, t.grid, t.CELL_M, shift, 0.0, 4.0)
+		row["behindClear"] = Habits.behind_clear(t, i, shift)
+		rows.append(row)
+	out["beside"] = rows
+	if str(a.from) != "":
+		var off := float(a.lat) - float(a.bias)
+		out["slideFree"] = TG.side_free(i, t.bodies, t.grid, t.CELL_M, -off, 1.0, 1.5, float(a.get("cu", 0.0)) > 0.0)
+		var ra: Vector2 = Habits.room_ahead(t, a, i)
+		out["roomOnCurve"] = snappedf(ra.x, 0.01) if not is_inf(ra.x) else -1.0
+		out["leadOnCurve"] = _body_row(a, t.bodies, int(ra.y))
+		out["band"] = _band(a, i, t.bodies, -off, 1.0, 1.5)
+	return out
+
+
+## (P2-790) Body j as agent a sees it: {id, kind, still, speed, wait, piece, fwd, side, yaw} (null when none).
+static func _body_row(a: Dictionary, bodies: Array, j: int) -> Variant:
+	if j < 0 or j >= bodies.size():
+		return null
+	var b: Dictionary = bodies[j]
+	var r: Vector3 = (b.get("dp", b.p) as Vector3) - (a.p as Vector3)
+	return {"id": b.get("id", -1), "kind": b.get("kind", "still" if b.has("still") else "player"), "speed": snappedf(float(b.get("speed", 0.0)), 0.01),
+		"wait": snappedf(float(b.get("wait", 0.0)), 0.1), "piece": b.get("piece", ""), "from": b.get("from", ""), "fwd": snappedf(r.dot(a.f), 0.01),
+		"side": snappedf(r.dot(a.l), 0.01), "yaw": snappedf(float(b.get("yaw", 0.0)), 0.01), "free": snappedf(float(b.get("free", -1.0)), 0.01) if not is_inf(float(b.get("free", -1.0))) else -1.0}
+
+
+## (P2-790) The bodies in the band agent i still has to cross (TG.side_free's test, without its yield), as rows.
+static func _band(a: Dictionary, i: int, bodies: Array, shift: float, back: float, front: float) -> Array:
+	var rows := []
+	for j in bodies.size():
+		if j == i:
+			continue
+		var B: Dictionary = bodies[j]
+		var r: Vector3 = (B.get("dp", B.p) as Vector3) - (a.p as Vector3)
+		if absf(r.y) > 3.0:
+			continue
+		var fwd := r.dot(a.f)
+		var reach := float(a.hl) + float(B.hl)
+		if fwd < -back - reach or fwd > front + reach:
+			continue
+		var side := r.dot(a.l)
+		var clear := float(a.hw) + TG.side_reach(a, B) + TG.SIDE_M
+		if side > minf(0.0, shift) - clear and side < maxf(0.0, shift) + clear and absf(side) > clear - TG.SIDE_M * 0.5:
+			rows.append(_body_row(a, bodies, j))
+	return rows
