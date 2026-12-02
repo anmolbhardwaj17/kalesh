@@ -565,6 +565,16 @@ func _place_lights(night: float) -> void:
 			l.visible = false
 
 
+## (debug, P2-780) The heads lit now: [x, y, z, energy, range] of each visible pool light (stream('dressing', {lights})).
+func lit_heads() -> Array:
+	var out := []
+	for l in _pool:
+		if l.visible:
+			var p := l.global_position
+			out.append([snappedf(p.x, 0.01), snappedf(p.y, 0.01), snappedf(p.z, 0.01), snappedf(l.light_energy, 0.01), l.omni_range])
+	return out
+
+
 ## The static bodies of the live tiles (the street props' colliders): a probe of the tiles' own colliders leaves them out
 ## (world_stream.gd ground_at tiles_only).
 func body_rids() -> Array[RID]:

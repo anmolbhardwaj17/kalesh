@@ -163,7 +163,7 @@ export function makeCtx(inp: PlanInput) {
   };
   /** Places a vehicle of kind k at c facing (fx, fz); checks the ground and the lanes. `pinned` (a row of the area
    * study, P2-161): the lanes' own edges count, not the lamp band, and `f.walk` stays on the placed item. */
-  const vehicle = (k: string, cx: number, cz: number, fx: number, fz: number, v: number, by: string, f: Fit = {}, pinned = false): boolean => {
+  const vehicle = (k: string, cx: number, cz: number, fx: number, fz: number, v: number, by: string, f: Fit = {}, pinned = false, queue?: string): boolean => {
     const s = SIZES[k] as [number, number];
     const hu = s[0] / 2 + 0.1;
     const hv = s[1] / 2 + 0.08;
@@ -179,7 +179,7 @@ export function makeCtx(inp: PlanInput) {
     take(pts);
     addFoot(fp);
     // the local frame faces -Z: rotation.y = atan2(-fx, -fz)
-    plan.props.push({ k, x: cx, z: cz, yaw: Math.atan2(-fx, -fz), v, by, ...(pinned && f.walk ? { on: 'walk' as const } : pinned && f.bay ? { on: 'bay' as const } : {}) });
+    plan.props.push({ k, x: cx, z: cz, yaw: Math.atan2(-fx, -fz), v, by, ...(pinned && f.walk ? { on: 'walk' as const } : pinned && f.bay ? { on: 'bay' as const } : {}), ...(queue ? { queue } : {}) });
     stat(`v_${k}`);
     return true;
   };

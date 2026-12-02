@@ -1,0 +1,32 @@
+{
+  "kind": "stand_lamp",
+  "class": "hard_surface",
+  "original": "stand_lamp.glb",
+  "state": "candidate",
+  "stateReason": "passed the intake; an asset is approved only after a critic or the judge scores it in place",
+  "source": "code_model",
+  "licence": "own code (project)",
+  "sourceUrl": null,
+  "files": [
+    "game/assets/library/stand_lamp/stand_lamp.glb"
+  ],
+  "sha256": "2a2391b12f30b0fcef159ba07c013ba2d35f2c47a14fd887b51c14b70ecb7cbb",
+  "measured": {
+    "tris": [
+      834,
+      338,
+      116
+    ],
+    "texelDensity": "procedural",
+    "materials": [
+      "metal_galvanised",
+      "metal_painted",
+      "emit_lamp_head",
+      "concrete_precast"
+    ],
+    "collision": "capsule",
+    "scale": 1
+  },
+  "date": "2026-12-02T04:02:57.554Z",
+  "report": "harness/reports/intake/stand_lamp.json"
+}

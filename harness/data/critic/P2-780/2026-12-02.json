@@ -1,0 +1,41 @@
+{
+  "_doc": "Critic report (P2-260, recorded by node harness/bin/reality.mjs critic; do not edit). The scores of a verifier or critic, recorded as scorer critic in harness/data/reality_scores.json.",
+  "role": "verifier",
+  "task": "P2-780",
+  "commit": "42d9119f8",
+  "sha": "42d9119f833771c40c5be6082c5c2795f1069ae2",
+  "date": "2026-12-02",
+  "hash": "88749e364b5cf557",
+  "from": "harness/reports/critic/P2-780.md",
+  "imported": "2026-12-02T04:15:43.372Z",
+  "recorded": [
+    "stand_lamp"
+  ],
+  "skipped": [],
+  "objects": [
+    {
+      "id": "stand_lamp",
+      "scores": {
+        "shape": 7.5,
+        "size": 7.5,
+        "material": 7.5,
+        "wear": 7,
+        "detail": 7.5,
+        "mounting": 7.5,
+        "light": 7.5,
+        "game": 8
+      },
+      "why": {
+        "shape": "one pole, swan arm, a bar head each side, like the twin kerb mast on this road (pd01_standlamp_3m_night",
+        "size": "pole about 7 m, bars about 1 m, in line with the neighbouring masts (pd01_standlamp_10m_night",
+        "material": "grey steel with rust patches and a worn paint band at the foot, relief reads at 1.6 m (pd01_standlamp_foot_night",
+        "wear": "peeled paint, rust and dust streaks low on the pole, a scuffed foot box; the arm and bar heads above stay clean (pd01_standlamp_3m_day",
+        "detail": "foot box with a cable running to the ground, base plate, yellow and black band, a clamp on the pole (pd01_standlamp_foot_night, pd01_standlamp_3m_day",
+        "mounting": "base plate sits on the footpath, the pole stands clear of the fence, the cable meets the box and the ground with no float (pd01_standlamp_foot_night",
+        "light": "the heads glow and the footpath and auto roofs under them read lit in pd01_stand at 22:00 (rank luma: ground over road 2.73, roof over road 5.47); at 3 m the ground right under the heads is only a soft pool (pd01_standlamp_3m_night",
+        "game": "reads as the stand's lamp from 10 m and lights the rank so the stand reads at night (pd01_standlamp_10m_night, pd01_stand_p2780_night"
+      },
+      "note": "Average 7.5, lowest line wear 7. Next: dust and grime on the arm and bar heads, a stronger pool right under the heads"
+    }
+  ]
+}

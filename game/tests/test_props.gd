@@ -33,7 +33,7 @@ func _library() -> Dictionary:
 func test_every_kind_has_one_definition() -> void:
 	# the 30 kinds of the golden street list and the Red Fort board, a face of road_sign's build (P2-310)
 	# (P2-747) the four shop-house facade pieces; (P2-772) the stall market's five stall_tarp variants and each one shut
-	t.ok(Kinds.IDS.size() == 46, "the 30 kinds of the golden street list, the Red Fort board, the trim test bay, 4 facade pieces and 10 stall variants (%d)" % Kinds.IDS.size())
+	t.ok(Kinds.IDS.size() == 49, "the 30 kinds of the golden street list, the Red Fort board, the trim test bay, 4 facade pieces, 10 stall variants, the TSR stand board, the subway entry and the stand lamp (%d)" % Kinds.IDS.size())
 	var lib := _library()
 	t.ok(not lib.is_empty(), "the asset library reads (harness/data/asset_library.json)")
 	for id: String in Kinds.IDS:

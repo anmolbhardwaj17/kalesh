@@ -125,6 +125,8 @@ static func wall(s: Geo.Sink, q: Dictionary, kind: String, pts: PackedVector3Arr
 			Dress.canal_edge(s, pts)
 		"site_mesh", "site_sheet":
 			_hoarding(s, q, kind, pts, v)
+		"pipe_rail":
+			_pipe_rail(s, pts, v)
 		"strip":
 			_strip(s, q, pts, 2.6, true)
 		"strip_narrow":
@@ -238,6 +240,41 @@ static func _railing(s: Geo.Sink, q: Dictionary, pts: PackedVector3Array, v: flo
 		var p: Vector3 = e[0]
 		s.box("metal", iron, p + Vector3(0, 0.82, 0), Vector3(0.07, 0.95, 0.07))
 		s.ball("metal", iron, p + Vector3(0, 1.32, 0), Vector3(0.05, 0.06, 0.05), 8)
+
+
+## The low steel pipe rail of an auto rank (P2-774; GOLDEN_STREET.md section 5, the M01 stand): the Delhi Traffic
+## Police queue rail, round posts (60 mm) every 2 m set in the paving, 1.0 m tall with a cap, two rails (48 mm) at 0.45
+## and 0.92 m welded to them, painted in yellow and black bands 0.5 m long. The paint is dull and the black bands lost
+## their sheen; one post in five leans a little where an auto's bumper pushed it. Open: an eye sees the autos through it.
+static func _pipe_rail(s: Geo.Sink, pts: PackedVector3Array, v: float) -> void:
+	var yellow := Color("#c9a12a")
+	var black := Color("#25231f")
+	var rails := [0.45, 0.92]
+	var band := 0.5
+	var acc := 0.0
+	for k in range(1, pts.size()):
+		var a := pts[k - 1]
+		var b := pts[k]
+		var l := Vector2(b.x - a.x, b.z - a.z).length()
+		if l < 0.05:
+			continue
+		var n := maxi(1, roundi(l / band))
+		for i in n:
+			var pa := a.lerp(b, float(i) / n)
+			var pb := a.lerp(b, float(i + 1) / n)
+			var col := yellow if (int((acc + l * (float(i) + 0.5) / n) / band) % 2 == 0) else black
+			for y: float in rails:
+				s.rod("metal", col, pa + Vector3(0, y, 0), pb + Vector3(0, y, 0), 0.024, 8)
+		acc += l
+	var j := 0
+	for e: Array in _every(pts, 2.0):
+		var p: Vector3 = e[0]
+		var lean := Vector3.ZERO
+		if posmod(j * 7 + int(v * 13.0), 5) == 0:
+			lean = Vector3(0.05 * sin(float(j) + v * 6.0), 0, 0.05 * cos(float(j) * 1.3 + v * 4.0))
+		s.rod("metal", black if j % 2 == 0 else yellow, p + Vector3(0, -0.15, 0), p + Vector3(0, 1.0, 0) + lean, 0.03, 8)
+		s.ball("metal", black, p + Vector3(0, 1.0, 0) + lean, Vector3(0.034, 0.025, 0.034), 8)
+		j += 1
 
 
 ## A clipped hedge (dark leaves) about 0.95 m high, its top a little uneven.

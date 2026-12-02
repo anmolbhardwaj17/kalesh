@@ -8768,6 +8768,156 @@
       "status": "redo",
       "round": 1,
       "history": []
+    },
+    {
+      "id": "subway_entry",
+      "task": "P2-774",
+      "date": "2026-12-02",
+      "scorer": "critic",
+      "verified": true,
+      "by": "verifier P2-774 ac2fbb9",
+      "commit": "ac2fbb9",
+      "source": {
+        "report": "harness/data/critic/P2-774/2026-12-02.json",
+        "role": "verifier",
+        "task": "P2-774",
+        "commit": "ac2fbb9"
+      },
+      "sheet": "harness/reports/reality/subway_entry.jpg",
+      "refs": [],
+      "scores": {
+        "shape": 8,
+        "size": 7.5,
+        "material": 7.5,
+        "wear": 7,
+        "detail": 7.5,
+        "mounting": 7.5,
+        "light": 7.5,
+        "game": 7.5
+      },
+      "why": {
+        "shape": "arched teal roof, grille bars over a closed lower panel, kerb plinth, as in the owner photo of the fort subway shed (p774r2_subway_3m_day",
+        "size": "about 2.5 m high and 6 m long, a believable stair shed against the 2 m kerb mast beside it (p774r2_subway_3m_day",
+        "material": "painted tin with a soft relief, the grille reads as bars (p774r2_subway_3m_day",
+        "wear": "teal paint streaks and pitted patches low on the panel, soft not blocky, but the roof and grille bars stay clean (p774r2_subway_3m_day",
+        "detail": "blue Hindi and English board with the walking-man pictograms, tube light above it, shut grille, plinth; no litter or notices on the shed itself (p774r2_subway_3m_night",
+        "mounting": "shed sits on the plinth and the board on two posts with no float (p774r2_subway_3m_day",
+        "light": "the board tube is the source of the lit board and the glow through the grille reads as a lit stair, the shed face stays dim (p774r2_subway_3m_night",
+        "game": "unmistakably the fort subway, readable from 10 m (p774r2_subway_10m_night"
+      },
+      "average": 7.5,
+      "meets": true,
+      "pass": true,
+      "notes": "Average 7.56, lowest line wear 7. Next: a notice or sticker on the panel, a rust edge on the roof",
+      "status": "ok",
+      "round": 1,
+      "history": []
+    },
+    {
+      "id": "auto_stand_board",
+      "task": "P2-774",
+      "date": "2026-12-02",
+      "scorer": "critic",
+      "verified": true,
+      "by": "verifier P2-774 ac2fbb9",
+      "commit": "ac2fbb9",
+      "source": {
+        "report": "harness/data/critic/P2-774/2026-12-02.json",
+        "role": "verifier",
+        "task": "P2-774",
+        "commit": "ac2fbb9"
+      },
+      "sheet": "harness/reports/reality/auto_stand_board.jpg",
+      "refs": [],
+      "scores": {
+        "shape": 8,
+        "size": 7.5,
+        "material": 7.5,
+        "wear": 7,
+        "detail": 7.5,
+        "mounting": 7.5,
+        "light": 7.5,
+        "game": 7.5
+      },
+      "why": {
+        "shape": "rounded rectangle blue tin board on a round pole with a tube arm, as the TSR stand boards on the strip (p774r2_board_3m_b_day",
+        "size": "about 0.5 by 0.7 m on a 3 m pole, right for a stand board (p774r2_board_3m_b_day",
+        "material": "enamel blue with a slight sheen, the pole matte grey (p774r2_board_3m_b_day",
+        "wear": "soft scuffs on the corners and a faded lower stripe, rust drip only just there, at 3 m reads as lightly worn (p774r2_board_3m_b_day",
+        "detail": "TSR STAND heading, Hindi line, rate line, a number panel and two small stickers; the small lines are soft at 3 m (p774r2_board_3m_b_day",
+        "mounting": "bolted to the pole, the tube arm and a junction box on the pole, rests on the footpath (p774r2_board_3m_b_day",
+        "light": "the tube lights the board face and the footpath below it, board stays readable at 22:00 (p774r2_board_3m_b_night",
+        "game": "reads as the stand sign from 10 m, tells the player this is where the autos wait (p774r2_board_10m_night"
+      },
+      "average": 7.5,
+      "meets": true,
+      "pass": true,
+      "notes": "Average 7.5, lowest line wear 7. Next: a darker rust streak under the bolts, sharper small print",
+      "status": "ok",
+      "round": 1,
+      "history": []
+    },
+    {
+      "id": "stand_lamp",
+      "task": "P2-780",
+      "date": "2026-12-02",
+      "scorer": "critic",
+      "verified": true,
+      "by": "verifier P2-780 42d9119",
+      "commit": "42d9119",
+      "source": {
+        "report": "harness/data/critic/P2-780/2026-12-02.json",
+        "role": "verifier",
+        "task": "P2-780",
+        "commit": "42d9119"
+      },
+      "sheet": "harness/reports/reality/stand_lamp.jpg",
+      "refs": [],
+      "scores": {
+        "shape": 7.5,
+        "size": 7.5,
+        "material": 7.5,
+        "wear": 7,
+        "detail": 7.5,
+        "mounting": 7.5,
+        "light": 7.5,
+        "game": 8
+      },
+      "why": {
+        "shape": "one pole, swan arm, a bar head each side, like the twin kerb mast on this road (pd01_standlamp_3m_night",
+        "size": "pole about 7 m, bars about 1 m, in line with the neighbouring masts (pd01_standlamp_10m_night",
+        "material": "grey steel with rust patches and a worn paint band at the foot, relief reads at 1.6 m (pd01_standlamp_foot_night",
+        "wear": "peeled paint, rust and dust streaks low on the pole, a scuffed foot box; the arm and bar heads above stay clean (pd01_standlamp_3m_day",
+        "detail": "foot box with a cable running to the ground, base plate, yellow and black band, a clamp on the pole (pd01_standlamp_foot_night, pd01_standlamp_3m_day",
+        "mounting": "base plate sits on the footpath, the pole stands clear of the fence, the cable meets the box and the ground with no float (pd01_standlamp_foot_night",
+        "light": "the heads glow and the footpath and auto roofs under them read lit in pd01_stand at 22:00 (rank luma: ground over road 2.73, roof over road 5.47); at 3 m the ground right under the heads is only a soft pool (pd01_standlamp_3m_night",
+        "game": "reads as the stand's lamp from 10 m and lights the rank so the stand reads at night (pd01_standlamp_10m_night, pd01_stand_p2780_night"
+      },
+      "average": 7.5,
+      "meets": true,
+      "pass": true,
+      "notes": "Average 7.5, lowest line wear 7. Next: dust and grime on the arm and bar heads, a stronger pool right under the heads",
+      "status": "ok",
+      "round": 2,
+      "history": [
+        {
+          "date": "2026-12-02",
+          "scorer": "critic",
+          "by": "verifier P2-774 ac2fbb9",
+          "average": 7.06,
+          "pass": false,
+          "scores": {
+            "shape": 7.5,
+            "size": 7.5,
+            "material": 7,
+            "wear": 6.5,
+            "detail": 7,
+            "mounting": 7.5,
+            "light": 6.5,
+            "game": 7
+          }
+        }
+      ]
     }
   ]
 }
