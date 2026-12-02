@@ -22,7 +22,12 @@ static func append(bodies: Array, tree: SceneTree) -> void:
 		# the player's speed reads 0: an agent behind it eases as behind a body that stands (as before P2-576)
 		var veh := pl.has_method("foot_position")
 		var half := half_of(pl) if veh else Vector3(FOOT_HALF, 0.0, FOOT_HALF)
-		bodies.append(body(pl, half, 0.0, false))
+		var me := body(pl, half, 0.0, false)
+		# (P2-791) the car the player sits in: one moving over past it keeps its place in the new lane clear of it, as
+		# of a car nobody drives (the player may stop and get out while it is on its curve)
+		if veh:
+			me["drv"] = true
+		bodies.append(me)
 	for n: Node in tree.get_nodes_in_group("vehicles"):
 		var v := n as Node3D
 		if v == null or v == pl or not v.is_inside_tree() or not v.visible:

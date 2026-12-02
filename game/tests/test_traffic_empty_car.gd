@@ -353,6 +353,100 @@ func test_an_agent_edges_over_in_its_lane_past_a_car_that_reaches_into_it() -> v
 	host.free()
 
 
+## (P2-791) Drives agent `me` on the lane whose middle is x = lane_x (heading north) until it passes `car` or 20 s go by,
+## with the traffic's tick in short (room_ahead, step, the speed rule, slide). Its box is tested turned as drawn (hd).
+## Returns {passed, touched (deepest overlap, m), snap (the most its yaw changed in one tick, radians), stood (s)}.
+func _drive_past(host: Node, me: Dictionary, car: Dictionary, p: Dictionary, lane_x: float) -> Dictionary:
+	var dt := 1.0 / 60.0
+	var out := {"passed": false, "touched": 0.0, "snap": 0.0, "stood": 0.0}
+	var yaw0 := float(me.get("yaw", 0.0))
+	for n in 1200:
+		host.now += dt
+		host.grid = TG.grid(host.bodies, 24.0)
+		var ra: Vector2 = Habits.room_ahead(host, me, 0)
+		Habits.step(host, me, 0, p, dt, int(ra.y), 4.0, true)
+		me.speed = minf(4.0, float(me.speed) + 2.0 * dt) if ra.x - TG.GAP_M > 0.2 else 0.0
+		me.wait = float(me.wait) + dt if float(me.speed) < 0.05 else 0.0
+		var step := float(me.speed) * dt
+		me.s = float(me.s) + step
+		Habits.slide(host, me, 0, dt)
+		me.p = Vector3(lane_x - float(me.lat), 0.0, (me.p as Vector3).z - step)
+		var yaw := float(me.get("yaw", 0.0))
+		out.snap = maxf(float(out.snap), absf(yaw - yaw0))
+		yaw0 = yaw
+		# drawn as pose() draws it: turned about its rear axle
+		var hd := (me.f as Vector3).rotated(Vector3.UP, yaw)
+		var drawn := {"p": me.p, "f": me.f, "l": me.l, "hl": me.hl, "hw": me.hw, "hd": hd,
+			"dp": (me.p as Vector3) + (hd - (me.f as Vector3)) * float(me.hl) * Habits.PIVOT_K}
+		out.touched = maxf(float(out.touched), TG.box_overlap(drawn, car, 0.0))
+		out.stood = float(out.stood) + (dt if float(me.speed) < 0.05 else 0.0)
+		if (me.p as Vector3).z < (car.p as Vector3).z - float(me.hl) - float(car.hl) - 1.0:
+			out.passed = true
+			break
+	return out
+
+
+## (P2-791) golden_pd01_empty_car at its fixed staging, 2 runs of 3: auto 60 began moving over to the lane beside while
+## the player still drove the car (a driven body, so its place in the new lane was its middle), stood on its curve
+## behind the car once the player left it there (the car 1.7 m off the new lane's middle reaches into it), and stood for
+## good: its curve led into the car. Now one moving over picks its place clear of the car the player sits in, and one
+## that stands on its curve behind a vehicle nobody drives picks its place again and goes on from the turn it has.
+func test_an_agent_moving_over_when_the_player_leaves_the_car_passes_it() -> void:
+	var p_new := {"kind": "lane", "length": 200.0, "width": 2.6}
+	# the run: on its curve from the middle of s1.1:0 (x = 0) to the middle of s1.2:0 (x = 2.57), barely begun and
+	# turned 22 degrees to the right, stood 7.4 m behind the car the player left 0.86 m right of its old lane's middle
+	var host := CloseHost.new()
+	var me := _queued(1.32, 0.7, {"lane_change": true, "brake": 5.0}, 0.0)
+	me.merge({"piece": "s1.2:0", "from": "s1.1:0", "lat": 2.54, "bias": 0.0, "lc": Habits.CHANGE_REST_S, "yaw": -0.386}, true)
+	me.p = Vector3(2.57 - 2.54, 0.0, 0.0)
+	Habits._curve(me, tan(-0.386))
+	var car := _parked(0.86, -7.38, 0.0)
+	host.bodies = [me, car]
+	var run: Dictionary = _drive_past(host, me, car, p_new, 2.57)
+	t.ok(bool(run.passed), "stood on its curve behind the car left there, it passes it (lat %.2f, bias %.2f, stood %.1f s)" % [me.lat, me.bias, run.stood])
+	t.ok(is_zero_approx(float(run.touched)), "its turned box never touches the car's (%.3f m)" % run.touched)
+	t.ok(float(run.snap) < 0.05, "its body never snaps round (the most in one tick %.3f rad)" % run.snap)
+	t.ok(absf(float(me.bias)) <= 1.3 - 0.7 - 0.12 + 1e-4, "it stays inside the new lane (bias %.2f)" % me.bias)
+	host.free()
+	# the cause: moving over behind the car the player still sits in, its place in the new lane keeps clear of that car
+	var close := CloseHost.new()
+	var over := _queued(1.32, 0.7, {"lane_change": true, "brake": 5.0}, 6.0)
+	var driven := _body(0.86, -7.38, 2.395, 0.95)
+	driven["drv"] = true
+	close.bodies = [over, driven]
+	close.grid = TG.grid(close.bodies, 24.0)
+	Habits._move_over(close, over, 0)
+	var end_side := ((driven.p as Vector3) - (over.p as Vector3)).dot(over.l) - (float(over.bias) - float(over.lat))
+	t.ok(str(over.piece) == "s1.2:0" and absf(end_side) >= 0.7 + 0.95 + TG.SIDE_M - 1e-3, "behind the driven car its place in the new lane passes it (%.2f m off, bias %.2f)" % [end_side, over.bias])
+	# the player gets out: the car stands where it stood, now nobody's
+	driven.erase("drv")
+	driven["still"] = true
+	var run2: Dictionary = _drive_past(close, over, driven, p_new, 2.57)
+	t.ok(bool(run2.passed) and is_zero_approx(float(run2.touched)), "and once it is left there it passes it untouched (passed %s, %.3f m, stood %.1f s)" % [run2.passed, run2.touched, run2.stood])
+	close.free()
+	# a turn to the right is kept when its curve starts again (it was clamped to 0: the body snapped straight)
+	var turned := {"lat": 2.0, "bias": -0.3, "speed": 0.0, "hl": 1.32}
+	Habits._curve(turned, tan(-0.3))
+	t.ok(float(turned.cm) < -0.1, "a curve to the right leaves with the turn it has (cm %.3f)" % turned.cm)
+
+
+## (P2-791) Two lanes the same way 2.57 m apart, as s3815.2:2 and s3815.3:2 at the fixed staging: s1.1:0 on x = 0 and
+## s1.2:0 on x = 2.57 (to the right of a body heading north), 2.6 m wide.
+class CloseLanes extends NoLanes:
+	func piece(id: String) -> Dictionary:
+		if id in ["s1.1:0", "s1.2:0"]:
+			return {"kind": "lane", "modes": ["car", "auto", "two_wheeler"], "length": 200.0, "width": 2.6}
+		return {}
+
+	func closest_on(id: String, _x: float, _y: float, z: float, _r: float) -> Dictionary:
+		return {"pos": Vector3(2.57, 0.0, z), "t": 40.0} if id == "s1.2:0" else {}
+
+
+class CloseHost extends NarrowHost:
+	func _init() -> void:
+		lanes = CloseLanes.new()
+
+
 ## (P2-786) The grid of bodies is made every few ticks; a vehicle nobody drives that is freed in between (bench('worst')
 ## takes its cars out) left the grid naming bodies past the end of the list: free_ahead indexed out of bounds (about 50
 ## SCRIPT ERRORs an aa_cost_people run). The scans skip an index past the bodies, and the tick makes the grid again

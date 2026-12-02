@@ -75,6 +75,11 @@ static func step(t: Node, a: Dictionary, i: int, p: Dictionary, dt: float, lead:
 	# _move_over: a place changed on its curve restarted the curve where it stood, too near the car to clear it)
 	if str(a.from) == "" and lead >= 0 and float(a.wait) > BLOCKED_S and str(p.kind) == "lane":
 		edge_over(a, t.bodies[lead], p)
+	# (P2-791) moving over, it stood behind a vehicle nobody drives that reaches into the new lane: its place there was
+	# picked before the car stood (the player still drove it), so it is picked again clear of the car, and the curve
+	# goes on from the turn it has (auto 60 stood turned on s3815.3:2 for the whole watch, its curve aimed at the car)
+	elif str(a.from) != "" and lead >= 0 and a.has("stood") and str(p.kind) == "lane":
+		edge_over(a, t.bodies[lead], p)
 	if keeps and float(a.lc) <= 0.0 and float(a.wait) > BLOCKED_S and lead >= 0 and not bool(a.held) and str(a.from) == "" \
 		and str(p.kind) == "lane" and TG.still_ahead(i, t.bodies, TG.LOOK_M) \
 		and float(p.length) - float(a.s) > END_KEEP_M and float(a.s) > 4.0:
@@ -106,9 +111,10 @@ static func step(t: Node, a: Dictionary, i: int, p: Dictionary, dt: float, lead:
 ## SIDE_M and EDGE_SPARE_M, when the lane has that room; its steered curve there is judged as a pull-out (room_ahead,
 ## a.edge). A car left 1.2 m off the middle of s3815.2:2 reached 0.3 m into s3815.3:2: the agents of
 ## both lanes stood behind it, and an auto nosed out of the one lane waited for good on the queue of the other.
-## True when it edges over.
-static func edge_over(a: Dictionary, b: Dictionary, p: Dictionary) -> bool:
-	if not b.has("still"):
+## (P2-791) `driven`: the car the player sits in (`drv`) counts too (the place picked in _move_over). True when it
+## edges over.
+static func edge_over(a: Dictionary, b: Dictionary, p: Dictionary, driven := false) -> bool:
+	if not (b.has("still") or (driven and b.has("drv"))):
 		return false
 	# the car's side from where a ends up (its place, bias), not from where it stands
 	var bias := float(a.get("bias", 0.0))
@@ -224,7 +230,9 @@ static func _curve(a: Dictionary, slope: float) -> void:
 	a.cu = 0.0
 	a.cl = curve_length(a, absf(across))
 	# a turn already toward its place, no steeper than the cubic takes without going past it
-	a.cm = clampf(slope, 0.0, 2.0 * absf(across) / float(a.cl)) * signf(across) if slope * across > 0.0 else 0.0
+	# (P2-791) by its size: a turn to the right (slope and across both under 0) was clamped to 0, and the body snapped
+	# straight in one tick when its place moved on its curve
+	a.cm = clampf(absf(slope), 0.0, 2.0 * absf(across) / float(a.cl)) * signf(across) if slope * across > 0.0 else 0.0
 
 
 ## The curve at progress u (0..1): Vector2(lat, dlat/ds). A cubic Hermite from (c0, slope cm) to (cb, slope 0) over
@@ -345,8 +353,9 @@ static func steer(a: Dictionary, h: Vector3, moved: float) -> void:
 static func _move_over(t: Node, a: Dictionary, i: int) -> void:
 	var lanes: RefCounted = t.lanes
 	var at: Vector3 = a.p
-	# (P2-790) the vehicle nobody drives in its path, whatever stands between (the queue behind it)
-	var lead := TG.still_index(i, t.bodies, TG.LOOK_M)
+	# (P2-790) the vehicle nobody drives in its path, whatever stands between (the queue behind it); (P2-791) or the
+	# car the player sits in, which may be left there while this agent is on its curve
+	var lead := TG.still_index(i, t.bodies, TG.LOOK_M, true)
 	for sib: String in siblings(str(a.piece)):
 		var q: Dictionary = lanes.piece(sib)
 		if q.is_empty() or str(q.kind) != "lane" or not LaneRouter.usable(q, str(a.mode)):
@@ -379,7 +388,7 @@ static func _move_over(t: Node, a: Dictionary, i: int) -> void:
 		# (P2-790) a vehicle nobody drives it moves over to pass may reach into the new lane too: its place there keeps
 		# clear of it when the lane has the room
 		if lead >= 0 and lead < (t.bodies as Array).size():
-			edge_over(a, t.bodies[lead], q)
+			edge_over(a, t.bodies[lead], q, true)
 		a.lc = CHANGE_REST_S
 		a.wait = 0.0
 		t.audit.laneChanges += 1
