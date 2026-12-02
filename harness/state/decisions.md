@@ -1124,3 +1124,5 @@ Decision: ten rows of game/data/people/bodies.json that the street never draws (
 2026-12-02 P2-565: the PD-01 corridor lamps are one white LED colour (ffe4d0, about 5000 K) set by zone data (street_lamps_fixed.json `colour`) instead of the old city draw. Why: owner rows 34 and 53 asked for neutral ground under white lamps, and the arterial has one modern LED fitting; the old draw put sodium heads on the fortside median mast and turned the median soil orange.
 
 2026-12-02 People lane order: P2-715 (women's kameez, salwar, dupatta) runs before P2-714 (more men's pieces). Why: since P2-777 the middle-aged and older women wear the men's band-collar kurta with no dupatta, the most visible wrong thing in the crowd now; the men already have a working kurta-pyjama.
+
+2026-12-02 P2-675: the Lal Mandir spire wash is red-tinted (a part-level flood tint) rather than repainting the spires redder, so the P2-773 day look is unchanged; the warm white reading at night comes from the bulb strings and the lens glare.
