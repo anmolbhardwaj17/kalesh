@@ -456,6 +456,8 @@ void fragment() {
 		// the kerb on painted main roads; each line half drawn by the lane on its side, its edges ragged
 		if (lane && surface == 0 && paint_lvl > 0.12 && dist < 160.0 && (lane_w > 2.9 || paint_lvl > 0.7)) {
 			float fresh = smoothstep(0.75, 1.0, paint_lvl) * step(0.55, h2(vec2(floor(s / 60.0), 3.0)));
+			// (P2-754, punch row 66: crisp fresh dashes on the golden street) inside the corridor no line is fresh
+			if (in_wall) fresh = 0.0;
 			float cov = 0.0;
 			vec3 pcol = PAINT_WHITE;
 			for (int side = 0; side < 2; side++) {
@@ -493,6 +495,7 @@ void fragment() {
 			// an old line left beside a repaint now and then (the repaint a hand off)
 			if (cov > 0.0) {
 				float paint_wear = clamp(wear * 0.75 + (1.0 - paint_lvl) * 0.6, 0.0, 1.0);
+				paint_wear = in_wall ? 1.0 : paint_wear;
 				float gone;
 				vec3 col = worn_paint(pcol * (1.0 + 0.08 * (h2(vec2(floor(s / 23.0), 9.0)) - 0.5)), c, w, paint_wear, fresh, gone);
 				// off-colour repaint stretches: creamier, or a whiter fresh coat
@@ -503,6 +506,14 @@ void fragment() {
 				col = mix(col, GRIME, scuff * 0.55);
 				// where the area's paint is faded, whole stretches of line are gone (a stretch in two or three left)
 				float keep = paint_lvl > 0.6 ? 1.0 : step(h2(vec2(floor(s / 14.0), 31.0)), (paint_lvl - 0.1) * 1.4) * (0.45 + paint_lvl);
+				if (in_wall) {
+					// worn by years of wheels: each dash faded to a dusty grey-white, worn through to the asphalt in
+					// islands (chips a few centimetres across inside bigger bare patches), a stretch here and there almost gone
+					float bare = smoothstep(0.4, 0.52, n2(vec2(s * 1.3, (UV.x * lane_w) * 3.0) + 5.0) * 0.65 + n2(w * 9.0 + 3.0) * 0.35);
+					float chips = step(0.62, n2(w * 23.0 + 11.0)) * (1.0 - smoothstep(8.0, 25.0, dist));
+					keep *= (1.0 - bare) * (1.0 - chips * 0.8) * mix(1.0, 0.35, step(0.7, h2(vec2(floor(s / 22.0), 41.0))));
+					col = mix(col, mix(c * 1.4, DUST * 1.8, 0.5), 0.4 + 0.2 * n2(w * 0.8 + 4.0));
+				}
 				float a = cov * (1.0 - gone) * keep * mix(1.0, 0.55, smoothstep(60.0, 150.0, dist));
 				c = mix(c, col, a);
 				rough = mix(rough, 0.62, a);
@@ -588,6 +599,14 @@ void fragment() {
 		// tyre scuffs: dark streaks, heaviest in the wheel paths
 		float scuff = smoothstep(0.6, 0.85, n2(w * vec2(1.3, 1.3) + 3.0)) * smoothstep(0.4, 0.7, n2(w * 0.4 + 8.0));
 		col = mix(col, GRIME, scuff * (0.35 + 0.4 * wear));
+		if (in_wall) {
+			// (P2-754, punch row 66: crisp fresh dashes on the golden street) years of wheels: the paint faded to a dusty
+			// grey-white, worn through in the wheel paths and broken into islands at the ends, now and then a mark nearly gone
+			float bite = smoothstep(0.4, 0.52, n2(w * vec2(1.6, 0.8) + 7.0) * 0.65 + n2(w * 9.0 + 2.0) * 0.35);
+			gone = max(gone, max(bite, step(0.62, n2(w * 23.0 + 11.0)) * 0.8 * (1.0 - smoothstep(8.0, 25.0, dist))));
+			gone = max(gone, step(0.78, mark_id) * smoothstep(0.35, 0.55, n2(w * 2.2 + 13.0)));
+			col = mix(col, mix(under * 1.5, DUST * 1.6, 0.5), 0.35 + 0.25 * n2(w * 0.7 + 4.0));
+		}
 		float a = cov * (1.0 - gone);
 		if (a < 0.5 && dist < 80.0) {
 			discard;

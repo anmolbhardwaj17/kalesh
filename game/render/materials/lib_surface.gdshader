@@ -503,12 +503,15 @@ void fragment() {
 						float fl = lib_fbm(pa * 2.4 + 301.0) + lime_oct(pa + 31.0, vec2(0.04), fwp) * 0.12;
 						float thr = mix(0.55, 0.74, smoothstep(0.0, lime.z, hl));
 						float band = 1.0 - smoothstep(lime.z * 0.8, lime.z, hl);
-						float off = smoothstep(thr, thr + 0.012, fl) * band;
+						// (P2-754, punch rows 36 and 38: flat grey-white blocks with hard edges read as stuck-on patches by day and
+						// night) the break is soft over a finger, broken by grain, and what shows is the brown lime plaster
+						// stained by the wall's own coat and the street's grime (darker than the paint, never paler)
+						float off = smoothstep(thr, thr + 0.035, fl + (lime_oct(pa + 41.0, vec2(0.015), fwp) - 0.5) * 0.04) * band;
 						float rim = (smoothstep(thr - 0.03, thr - 0.01, fl) * band - off);
-						vec3 under = mix(vec3(0.3, 0.28, 0.24), vec3(0.15, 0.14, 0.12), smoothstep(0.3, 0.55, lib_fbm(pa * 3.7 + 307.0)));
-						under *= 1.0 + lime_oct(p + 37.0, vec2(0.02), fwp) * 0.6;
-						col = mix(col, col * 1.2 + 0.012, max(rim, 0.0) * 0.4);
-						col = mix(col, under, off * 0.9);
+						vec3 under = mix(vec3(0.2, 0.15, 0.12), vec3(0.11, 0.09, 0.08), smoothstep(0.3, 0.55, lib_fbm(pa * 3.7 + 307.0)));
+						under = mix(under, col * 0.6, 0.35) * (1.0 + lime_oct(p + 37.0, vec2(0.02), fwp) * 0.5);
+						col = mix(col, col * 0.85, max(rim, 0.0) * 0.4);
+						col = mix(col, under, off * 0.75);
 						h += -off * 0.0012 + max(rim, 0.0) * 0.0006;
 					}
 				}
