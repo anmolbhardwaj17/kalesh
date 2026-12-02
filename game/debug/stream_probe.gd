@@ -216,6 +216,9 @@ func hook(a: Array) -> Dictionary:
 			if dr == null:
 				return {"ok": false, "error": "stream(dressing): this city has no street dressing"}
 			# P2-772: {stalls: {at: [x, z], r}} lists the stalls there (kind drawn now, x, z, yaw) and whether they are shut
+			# P2-780: {lights: true} lists the pool lights lit now ([x, y, z, energy, range], dressing.gd lit_heads)
+			if o.has("lights"):
+				return {"ok": true, "result": {"lit": dr.lit_heads()}}
 			if o.has("stalls"):
 				var st: Dictionary = o.stalls
 				var at: Array = st.get("at", [0.0, 0.0])

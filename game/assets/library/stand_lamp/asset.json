@@ -10,11 +10,11 @@
   "files": [
     "game/assets/library/stand_lamp/stand_lamp.glb"
   ],
-  "sha256": "e1b51f830fc97df11d5a664515f94753deab8baf169c019c5688952bcf2d82fe",
+  "sha256": "2a2391b12f30b0fcef159ba07c013ba2d35f2c47a14fd887b51c14b70ecb7cbb",
   "measured": {
     "tris": [
-      534,
-      254,
+      834,
+      338,
       116
     ],
     "texelDensity": "procedural",
@@ -27,6 +27,6 @@
     "collision": "capsule",
     "scale": 1
   },
-  "date": "2026-12-02T03:18:34.668Z",
+  "date": "2026-12-02T04:02:57.554Z",
   "report": "harness/reports/intake/stand_lamp.json"
 }
