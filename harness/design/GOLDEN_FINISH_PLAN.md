@@ -293,3 +293,4 @@ The only fault list of the freeze. Rows come from fault list 1 (P2-765), review 
 | 108 | market fronts | day | Tarp stalls stand 1 to 2 m in front of three bookshop doors and the fp_n bookshop, covering their goods | punch | P2-767 builder | punch | open |
 | 109 | market fronts | day | goods_books needs printed covers; goods_showcase needs real bangle rings, not toy discs; both need a critic pass before they lay without DRESS_PREVIEW | punch | P2-767 builder | punch | open |
 | 110 | Chowk bazaar fronts | day | A tea stall shop (P2-466) puts nothing out at its door: door_goods.gd TRADE_GOODS and interior_rooms.gd SPILL have no tea stall kind (a bench, a kettle on a stove, a crate of glasses) | punch | P2-466 builder | punch | open |
+| 111 | b02 and shell walls | day, night | Mapped rooms behind open shell bays read smeared and soft up close (3 to 5 m); at night a lit shell room reads pale and washed | punch | P2-562 builder | punch | open |
