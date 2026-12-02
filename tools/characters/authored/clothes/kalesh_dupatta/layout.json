@@ -1,0 +1,31 @@
+{
+  "id": "dupatta_f",
+  "kind": "dupatta",
+  "mhclo": "tools/characters/authored/clothes/kalesh_dupatta/kalesh_dupatta.mhclo",
+  "vertices": 2178,
+  "tris": 4352,
+  "deleteVerts": 0,
+  "roundTripMm": 0.326,
+  "backVertices": 2178,
+  "islands": {
+    "band": {
+      "box": [
+        0.01,
+        0.01,
+        0.1049999988079071,
+        1.0036244117085098
+      ],
+      "rows": 120,
+      "cols": 9,
+      "widthM": 0.1899999976158142,
+      "lengthM": 1.9872488234170196
+    }
+  },
+  "zShoulder": 1.3327770233154297,
+  "zLow": 1.0827770233154297,
+  "zEnd": 0.7646829605102539,
+  "lengthM": 1.987,
+  "rows": 120,
+  "cols": 9,
+  "misses": 52
+}

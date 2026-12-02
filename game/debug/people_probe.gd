@@ -2,7 +2,7 @@
 ## (game/ai/people.gd) and the ambient sound (game/audio/ambience.gd) of the streamed city, and can put a still sheet
 ## of crowd people into any scene for look checks; they never move the player. A child of the debug server, made on
 ## first use.
-##   people info | view {reach} | check | sheet {at, n, cols, spacing, clips, sex, tags, looks, seed, heading, clear, restPoints (P2-762),
+##   people info | view {reach} | check | sheet {at, n, cols, spacing, clips, sex, tags, looks, seed, heading, clear, restPoints (P2-762), sway (P2-715),
 ##          body, phase, stools, plain, skin, turns} (P2-704: skin [[tone, age, tan, blush], ...] per person, turns [deg] per person; P2-701: one body for all, a fixed clip phase 0..1, a stool under each sitter,
 ##          that body in plain mid grey; P2-727: an empty clip id leaves its slot empty)
 ##          | survey {rect: [x0, z0, x1, z1], step} | lineup {at, bodies, spacing, count, dir, clear, solo, view} (P2-700, mh_lineup.gd)
@@ -16,6 +16,7 @@ const DrawnSurface := preload("res://debug/drawn_surface.gd")
 const Walk := preload("res://ai/people_walk.gd")
 const Lineup := preload("res://debug/mh_lineup.gd")
 const SkinProbe := preload("res://debug/people_skin_probe.gd")
+const Measure := preload("res://characters/crowd/crowd_measure.gd")
 ## Survey letters of the drawn ground by tile material; anything else is '.'.
 const SURVEY_MATS := {"footpath": "f", "road": "r", "kerb": "k", "ground": "g", "plot": "p", "chowk": "c", "forecourt": "o", "walkway": "a", "pad": "d", "building": "B", "median": "m"}
 
@@ -269,6 +270,10 @@ func _make_sheet(o: Dictionary) -> Dictionary:
 		out.append({"id": id, "body": body, "look": p.look, "key": p.key, "age": p.age, "clip": clip, "pos": [pos.x, pos.y, pos.z], "height": snappedf(float(p.height), 0.01),
 			"kind": str(k.get("kind", "")), "speed": float(k.get("speed", 0.0)), "slide": float(k.get("slide", 0.0)), "feet": k.get("feet", []),
 			"seat": float(k.get("seat", 0.0)), "ground": float(k.get("ground", 0.0))})
+		# (P2-715) `sway` true: the dupatta's sway at its hanging ends (its over slot's lowest 3 cm of rest points) over
+		# one cycle of the person's clip at its own rate (crowd_measure.gd sway_range, the shader's CPU twin), in cm
+		if bool(o.get("sway", false)):
+			(out[out.size() - 1] as Dictionary)["sway"] = _sway(bodies, id)
 		# (P2-762) `restPoints` [[[x, y, z], ...] per person]: those rest-space points where the person's pose draws them
 		var rp: Array = o.get("restPoints", [])
 		if not rp.is_empty():
@@ -291,6 +296,36 @@ func _make_sheet(o: Dictionary) -> Dictionary:
 			if b.has("group"):
 				groups[str(b.id)] = str(b.group)
 	return {"people": out, "info": bodies.info(), "groups": groups, "heights": heights}
+
+
+## (P2-715) The dupatta's sway at its hanging ends for person `id` of the sheet: {ends, rate, minCm, maxCm} ({} when
+## its body wears no over garment).
+func _sway(bodies: Node, id: int) -> Dictionary:
+	var body: String = bodies._body[id]
+	var b: Dictionary = bodies.bodies[body]
+	var mesh: Mesh = (b.levels[0].mm as MultiMesh).mesh
+	var arr: Array = mesh.surface_get_arrays(0)
+	var n: int = (arr[Mesh.ARRAY_VERTEX] as PackedVector3Array).size()
+	var rest := SkinProbe._floats(arr[Mesh.ARRAY_CUSTOM0], n)
+	var low := INF
+	for i in n:
+		if rest[i * 4 + 3] > 13.5 and rest[i * 4 + 3] < 14.5:
+			low = minf(low, rest[i * 4 + 1])
+	if low == INF:
+		return {}
+	var hb: Variant = (b.material as ShaderMaterial).get_shader_parameter("head_band")
+	var h: float = (hb as Vector2).x / 0.815 if hb is Vector2 else 1.6
+	var now: Color = bodies._now[id]
+	var lo := INF
+	var hi := 0.0
+	var ends := 0
+	for i in n:
+		if rest[i * 4 + 3] > 13.5 and rest[i * 4 + 3] < 14.5 and rest[i * 4 + 1] < low + 0.03:
+			var s := Measure.sway_range(Vector3(rest[i * 4], rest[i * 4 + 1], rest[i * 4 + 2]), h, now.b, 24)
+			lo = minf(lo, s)
+			hi = maxf(hi, s)
+			ends += 1
+	return {"ends": ends, "rate": snappedf(now.b, 0.001), "h": snappedf(h, 0.01), "minCm": snappedf(lo * 100.0, 0.1), "maxCm": snappedf(hi * 100.0, 0.1)}
 
 
 ## (P2-701) A plain stool under a sitter of the sheet: a 0.4 m box whose top is the clip's seat (`seat` m over the

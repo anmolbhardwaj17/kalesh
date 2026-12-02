@@ -40,7 +40,8 @@ describe('wardrobe.json', () => {
       expect(r.licence).toBeTruthy();
       expect(r.author).toBeTruthy();
     }
-    expect(new Set(wardrobe.items.map((r) => r.slot))).toEqual(new Set(['top', 'bottom', 'feet']));
+    // P2-715: the dupatta is the first over garment
+    expect(new Set(wardrobe.items.map((r) => r.slot))).toEqual(new Set(['top', 'bottom', 'feet', 'over']));
   });
 
   it('refuses a row with no licence or no author', () => {
@@ -202,10 +203,10 @@ describe('outfit families', () => {
     expect(g.map((x) => [x.id, x.layer])).toEqual([['shirt', 0], ['pants', 1], ['shoe', undefined]]);
     expect(garmentJob(w, w.outfits[2], (r) => `${r.id}.mhclo`).every((x) => x.layer === undefined)).toBe(true);
   });
-  it('wardrobe.json: 12 or more garments worn by the families (P2-712: the authored kurta-pyjama the fifth)', () => {
+  it('wardrobe.json: 12 or more garments worn by the families (P2-712: the authored kurta-pyjama the fifth; P2-715: the salwar kameez the sixth)', () => {
     const worn = new Set(wardrobe.outfits.filter((o) => o.family).flatMap((o) => o.items));
     expect(worn.size).toBeGreaterThanOrEqual(12);
-    expect(new Set(wardrobe.outfits.map((o) => o.family).filter(Boolean))).toEqual(new Set(['shirt_trousers', 'tee_jeans', 'polo_trousers', 'tee_shorts', 'kurta_pyjama']));
+    expect(new Set(wardrobe.outfits.map((o) => o.family).filter(Boolean))).toEqual(new Set(['shirt_trousers', 'tee_jeans', 'polo_trousers', 'tee_shorts', 'kurta_pyjama', 'salwar_kameez']));
   });
 });
 

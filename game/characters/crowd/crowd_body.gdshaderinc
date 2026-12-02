@@ -205,6 +205,23 @@ void sample_pose(float v, vec4 bi, vec4 w, out vec4 r0, out vec4 r1, out vec4 r2
 	}
 }
 
+// P2-715: the dupatta's sway (m, rest axes: +Z front, +Y up) at rest point `r` of a body `h` m tall walking at `rate`
+// cycles a second, at walk phase `ph`. The cloth mask: nothing at the shoulder (0.8 h), the whole swing at the hanging
+// ends (0.5 h), squared (a pendulum's ends move most); the front U swings a third as much. At a walk (rate over
+// SWAY_RATE) the ends trail out from the body (back behind, front forward: never into it) pulsing twice a stride, and
+// swing sideways with the hips once a stride: SWAY_TRAIL m plus SWAY_SIDE m either way at the ends. Standing: none.
+const float SWAY_RATE = 0.6;
+const float SWAY_TRAIL = 0.035;
+const float SWAY_SIDE = 0.018;
+vec3 dupatta_sway(vec3 r, float h, float rate, float ph) {
+	float m = clamp((0.8 * h - r.y) / (0.3 * h), 0.0, 1.0);
+	m *= m * (r.z > 0.0 ? 0.33 : 1.0);
+	float walk = smoothstep(SWAY_RATE, SWAY_RATE + 0.25, rate);
+	float a = m * walk;
+	float out_z = a * SWAY_TRAIL * (0.55 + 0.45 * sin(ph * 12.566371));
+	return vec3(a * SWAY_SIDE * sin(ph * 6.283185), 0.0, r.z > 0.0 ? out_z : -out_z);
+}
+
 void vertex() {
 	vec4 ic = INSTANCE_CUSTOM;
 	vec4 prev = COLOR;
@@ -349,6 +366,11 @@ void vertex() {
 			v0 = vec3(v0.x * cy + dz * sy, v0.y, -v0.x * sy + dz * cy + head_z);
 			NORMAL = vec3(NORMAL.x * cy + NORMAL.z * sy, NORMAL.y, -NORMAL.x * sy + NORMAL.z * cy);
 		}
+	}
+	// P2-715: a dupatta (a dressed over garment, slot 4) sways as its wearer walks, no cloth simulation (DEFERRED.md
+	// 'Cloth simulation'): dupatta_sway, its CPU twin game/characters/crowd/crowd_measure.gd dupatta_sway
+	if (rest.w > 13.5 && rest.w < 14.5) {
+		v0 += dupatta_sway(rest.xyz, head_band.x / 0.815, ic.z, fract(ic.y + people_t * ic.z));
 	}
 	vec4 p = vec4(v0, 1.0);
 	VERTEX = vec3(dot(r0, p), dot(r1, p), dot(r2, p));
@@ -546,7 +568,10 @@ void fragment() {
 			if (slot < 0.5) {
 				c = skin;
 				rough = skin_rough; skin_px = true;
-			} else if (slot < 1.5 || (slot > 3.5 && slot < 4.5)) {
+			} else if (slot > 3.5 && slot < 4.5) {
+				// P2-715: an over garment (the dupatta) in the look's scarf colour
+				c = l_scarf.rgb * (1.0 - fold_k);
+			} else if (slot < 1.5) {
 				c = top * (1.0 - fold_k);
 			} else if (slot < 2.5) {
 				c = kurta ? top * (1.0 - fold_k) : bottom * (1.0 - fold_k * 0.7) * under;
@@ -561,7 +586,7 @@ void fragment() {
 			cl += cl > 0.5 ? cloth_base : 0.0;
 			if (cloth_on > 0.5 && slot > 0.5 && slot < 4.5 && cl > 0.5) {
 				vec4 ct = texture(cloth_tex, vec3(UV, cl - 1.0));
-				vec3 plain = slot < 1.5 || slot > 3.5 || kurta ? cloth_pattern(l_top.rgb, l_top2.rgb, pat, UV, cloth_uv[clamp(int(cl) - 1, 0, 31)]) : (slot < 2.5 ? bottom * under : l_shoes.rgb);
+				vec3 plain = slot > 3.5 ? l_scarf.rgb : slot < 1.5 || kurta ? cloth_pattern(l_top.rgb, l_top2.rgb, pat, UV, cloth_uv[clamp(int(cl) - 1, 0, 31)]) : (slot < 2.5 ? bottom * under : l_shoes.rgb);
 				// round 2b: a second cloth (the office shirt's tie, mh_cloth.mjs SECOND_A in the alpha) in the look's
 				// scarf colour, without the shirt's pattern
 				float second = 1.0 - smoothstep(0.04, 0.09, ct.a);

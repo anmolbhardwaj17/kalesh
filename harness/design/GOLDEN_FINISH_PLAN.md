@@ -8,7 +8,7 @@ The cut list, the done list and the punch list of the golden street finish. Writ
 - **Not in it.** No teaser, capture, cut or reel work ("teaser when i want I'll run another agent for it"). No paid assets ("No money for now"). Other apps stay open on the Mac ("Keep them open"), so cost is measured once, at the end.
 - **The list.** 37 tasks in two lanes: city 17, people and cars 17, and 3 at the end. 11 are done (2 Dec). RP-160 (owner, 2 Dec, after the tracer A/B) turned the city lane to the judge's top faults on the 18 finish frames: the tarp stall market, the Lal Mandir corner, the auto stand, night ground light, wear decals on the street. The facade piece tasks and the ground kit are parked.
 - **Style (owner, 2 Dec).** Normal maps and palette-matched scanned surfaces are allowed; the `--surfaces=sets` switch is turned on per surface where the old beside new frame shows it helps; the style stays stylised B.
-- **Time.** About 81 lane hours of work, about 105 with second rounds; about 65 hours (about 85 with second rounds) were left on 2 Dec. Realistic date: **15 December** (range 8 to 17 December, section 5; restated 2 Dec by RP-160, was 16 December).
+- **Time.** About 81 lane hours of work, about 105 with second rounds; about 65 hours (about 85 with second rounds) were left on 2 Dec. Realistic date: **4 to 5 December** (restated 2 Dec on the measured pace: 11 finish tasks merged in about 5 hours under LEAN CHECK; was 15 December by RP-160).
 - **Everything else** (239 open tasks) is parked in phase P2X. `task.mjs next` does not hand it out while P2 is open.
 
 ## 1. Where and what is judged
@@ -277,3 +277,5 @@ The only fault list of the freeze. Rows come from fault list 1 (P2-765), review 
 | 92 | pd01_stand | day, night | The subway entry shed and board stand about 120 m from the stand camera and cannot be seen there (owner call: move the view or add a subway view) | punch | P2-774 verifier | punch | open |
 | 93 | pd01_chowk_mouth_w, pd01_chowk_to_fort | night | Still too orange-brown after the white corridor lamps: the foreground is lit mostly by the warm P2-772 stall bulb on red sandstone; decide the bulb's reach or the paving's night albedo | punch | P2-565 builder | punch | open |
 | 94 | pd01_crossing_chowk, pd01_chowk_to_fort, pd01_fortside_to_market | night | The left third of the foreground stays dark (luma 0.10 to 0.13) though the whole foreground passes 0.15 | punch | P2-565 builder | punch | open |
+| 95 | people close views | day | Women's dupatta: pleats very regular, drape stiff and symmetric; 0 to 6 dupatta points dip into the kameez or arm where a swinging arm meets it | punch | P2-715 builder | punch | open |
+| 96 | people close views | day | Kurti over leggings or jeans, churidar, palazzo and the dupatta over one shoulder or the head are not built (65 MB rig budget); those looks wear the salwar kameez | punch | P2-715 builder | punch | open |

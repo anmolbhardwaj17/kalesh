@@ -3595,7 +3595,7 @@
       "zip": null,
       "licence": "CC0",
       "assetLicences": {
-        "CC0": 2
+        "CC0": 5
       },
       "ccByAuthors": [],
       "originalAuthors": [],
@@ -3609,6 +3609,27 @@
         ],
         [
           "kalesh_pyjama_straight",
+          "CC0",
+          "Kalesh",
+          null,
+          "tools/characters/authored/clothes"
+        ],
+        [
+          "kalesh_kameez",
+          "CC0",
+          "Kalesh",
+          null,
+          "tools/characters/authored/clothes"
+        ],
+        [
+          "kalesh_salwar",
+          "CC0",
+          "Kalesh",
+          null,
+          "tools/characters/authored/clothes"
+        ],
+        [
+          "kalesh_dupatta",
           "CC0",
           "Kalesh",
           null,

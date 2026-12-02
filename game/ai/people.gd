@@ -321,9 +321,14 @@ func _draw_person(pos: Vector3, def: Dictionary) -> Dictionary:
 	var sex_want := str(def.get("sex", ""))
 	var female_share := float(def.get("female_share", zone.get("female_share", 0.38)))
 	var best := {}
+	# (P2-715) the look's draws come from the person's own generator, seeded by one number of the zone's: the clone
+	# rule's redraws took a varying count of the zone's numbers, so a change of the wardrobe (more distinct looks, fewer
+	# redraws) moved where every later walker spawned (pd01_chowk_to_fort lost 6 walkers with no change of counts)
+	var own := RandomNumberGenerator.new()
+	own.seed = _rng.randi()
 	for attempt in 14:
 		# P2-708: looks v2 (who wears what by area class, hour and age) where the zone has tables, else v1 by tags
-		var p := LooksV2.street_person(looks, zone_id, DayClock.hour, sex_want, female_share, tags, _rng)
+		var p := LooksV2.street_person(looks, zone_id, DayClock.hour, sex_want, female_share, tags, own)
 		best = p
 		# nobody alive wears this look in these colours: taken; after a few draws, nobody within 8 m is enough
 		if int(_keys.get(str(p.key), 0)) == 0:

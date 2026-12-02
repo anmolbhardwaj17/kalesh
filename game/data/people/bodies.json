@@ -2034,8 +2034,8 @@
       "dressed": "teen_boy__o8m.fbx"
     },
     {
-      "id": "mh_female_o8f",
-      "scene": "res://characters/mh_src/female__o8f.fbx",
+      "id": "mh_female_o9f",
+      "scene": "res://characters/mh_src/female__o9f.fbx",
       "paint": "look",
       "sex": "f",
       "standIn": false,
@@ -2044,7 +2044,7 @@
       "parts": false,
       "lods": [
         {
-          "tris": 13000,
+          "tris": 15000,
           "to": 8
         },
         {
@@ -2061,13 +2061,14 @@
       "group": "woman",
       "mixamo": true,
       "body": "mh_female",
-      "outfit": "o8f",
-      "clothBase": 1,
-      "dressed": "female__o8f.fbx"
+      "outfit": "o9f",
+      "family": "salwar_kameez",
+      "clothBase": 4,
+      "dressed": "female__o9f.fbx"
     },
     {
-      "id": "mh_female_old_o8f",
-      "scene": "res://characters/mh_src/female_old__o8f.fbx",
+      "id": "mh_kid_girl_o9f",
+      "scene": "res://characters/mh_src/kid_girl__o9f.fbx",
       "paint": "look",
       "sex": "f",
       "standIn": false,
@@ -2076,7 +2077,75 @@
       "parts": false,
       "lods": [
         {
-          "tris": 13000,
+          "tris": 15000,
+          "to": 8
+        },
+        {
+          "tris": 3500,
+          "to": 40
+        },
+        {
+          "tris": 1000,
+          "to": 135
+        }
+      ],
+      "aimHands": true,
+      "aimShoulders": true,
+      "group": "kid",
+      "height": 1.27,
+      "mixamo": true,
+      "body": "mh_kid_girl",
+      "outfit": "o9f",
+      "family": "salwar_kameez",
+      "clothBase": 4,
+      "dressed": "kid_girl__o9f.fbx"
+    },
+    {
+      "id": "mh_teen_girl_o9f",
+      "scene": "res://characters/mh_src/teen_girl__o9f.fbx",
+      "paint": "look",
+      "sex": "f",
+      "standIn": false,
+      "retarget": true,
+      "weight": 1,
+      "parts": false,
+      "lods": [
+        {
+          "tris": 15000,
+          "to": 8
+        },
+        {
+          "tris": 3500,
+          "to": 40
+        },
+        {
+          "tris": 1000,
+          "to": 135
+        }
+      ],
+      "aimHands": true,
+      "aimShoulders": true,
+      "group": "teen_girl",
+      "height": 1.54,
+      "mixamo": true,
+      "body": "mh_teen_girl",
+      "outfit": "o9f",
+      "family": "salwar_kameez",
+      "clothBase": 4,
+      "dressed": "teen_girl__o9f.fbx"
+    },
+    {
+      "id": "mh_female_old_o9f",
+      "scene": "res://characters/mh_src/female_old__o9f.fbx",
+      "paint": "look",
+      "sex": "f",
+      "standIn": false,
+      "retarget": true,
+      "weight": 1,
+      "parts": false,
+      "lods": [
+        {
+          "tris": 15000,
           "to": 8
         },
         {
@@ -2093,13 +2162,14 @@
       "group": "woman",
       "mixamo": true,
       "body": "mh_female_old",
-      "outfit": "o8f",
-      "clothBase": 1,
-      "dressed": "female_old__o8f.fbx"
+      "outfit": "o9f",
+      "family": "salwar_kameez",
+      "clothBase": 4,
+      "dressed": "female_old__o9f.fbx"
     },
     {
-      "id": "mh_female_heavy_o8f",
-      "scene": "res://characters/mh_src/female_heavy__o8f.fbx",
+      "id": "mh_female_heavy_o9f",
+      "scene": "res://characters/mh_src/female_heavy__o9f.fbx",
       "paint": "look",
       "sex": "f",
       "standIn": false,
@@ -2108,7 +2178,7 @@
       "parts": false,
       "lods": [
         {
-          "tris": 13000,
+          "tris": 15000,
           "to": 8
         },
         {
@@ -2125,13 +2195,14 @@
       "group": "woman",
       "mixamo": true,
       "body": "mh_female_heavy",
-      "outfit": "o8f",
-      "clothBase": 1,
-      "dressed": "female_heavy__o8f.fbx"
+      "outfit": "o9f",
+      "family": "salwar_kameez",
+      "clothBase": 4,
+      "dressed": "female_heavy__o9f.fbx"
     },
     {
-      "id": "mh_female_thin_o8f",
-      "scene": "res://characters/mh_src/female_thin__o8f.fbx",
+      "id": "mh_female_thin_o9f",
+      "scene": "res://characters/mh_src/female_thin__o9f.fbx",
       "paint": "look",
       "sex": "f",
       "standIn": false,
@@ -2140,7 +2211,7 @@
       "parts": false,
       "lods": [
         {
-          "tris": 13000,
+          "tris": 15000,
           "to": 8
         },
         {
@@ -2157,13 +2228,14 @@
       "group": "woman",
       "mixamo": true,
       "body": "mh_female_thin",
-      "outfit": "o8f",
-      "clothBase": 1,
-      "dressed": "female_thin__o8f.fbx"
+      "outfit": "o9f",
+      "family": "salwar_kameez",
+      "clothBase": 4,
+      "dressed": "female_thin__o9f.fbx"
     },
     {
-      "id": "mh_female_middle_o8f",
-      "scene": "res://characters/mh_src/female_middle__o8f.fbx",
+      "id": "mh_female_middle_o9f",
+      "scene": "res://characters/mh_src/female_middle__o9f.fbx",
       "paint": "look",
       "sex": "f",
       "standIn": false,
@@ -2172,7 +2244,7 @@
       "parts": false,
       "lods": [
         {
-          "tris": 13000,
+          "tris": 15000,
           "to": 8
         },
         {
@@ -2189,9 +2261,10 @@
       "group": "woman",
       "mixamo": true,
       "body": "mh_female_middle",
-      "outfit": "o8f",
-      "clothBase": 1,
-      "dressed": "female_middle__o8f.fbx"
+      "outfit": "o9f",
+      "family": "salwar_kameez",
+      "clothBase": 4,
+      "dressed": "female_middle__o9f.fbx"
     }
   ],
   "clips": {
