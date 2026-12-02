@@ -6,6 +6,7 @@ extends RefCounted
 
 const Scan := preload("res://ai/people_scan.gd")
 const Spots := preload("res://ai/people_spots.gd")
+const Looks := preload("res://characters/crowd/crowd_looks.gd")
 ## Two people with the same look in the same colours this close are clones side by side (m); the picker keeps them
 ## 8 m apart.
 const NEIGHBOUR_M := 3.0
@@ -75,16 +76,25 @@ static func info(pp: Node, list := false) -> Dictionary:
 			"walkAvg": pp.walk_us / maxi(1, int(pp.walk.ticks))}
 	if list:
 		var rows := []
+		var styles: Array = Looks.hair_data().get("styles", [])
 		for id: int in pp.people:
 			var p: Dictionary = pp.people[id]
 			var at: Vector3 = p.pos
-			rows.append({"id": id, "kind": p.kind, "pose": p.pose, "clip": p.clip, "look": p.look, "body": p.body, "key": p.key, "sex": p.sex, "age": p.age,
+			rows.append({"id": id, "kind": p.kind, "pose": p.pose, "clip": p.clip, "look": p.look, "body": p.body, "key": p.key, "sex": p.sex, "age": p.age, "hair": int(p.get("hair", -1)), "hairReads": _reads(styles, int(p.get("hair", -1))),
 				"pos": [snappedf(at.x, 0.01), snappedf(at.y, 0.01), snappedf(at.z, 0.01)], "height": snappedf(float(p.height), 0.01),
 				"where": str(pp.stands[int(p.stand)].def.id) if str(p.kind) == "stand" else str(pp.path_defs[int(p.home)].def.id),
 				"heading": snappedf(float(p.get("heading", 0.0)) if str(p.kind) == "stand" else float(pp.walk.w_head[int(p.walker)]), 0.001),
 				"headYaw": snappedf(float(p.get("gz", 0.0)), 0.001), "gazeAt": str(p.get("gk", ""))})
 		out["people"] = rows
 	return out
+
+
+## (P2-787) The sex hair.json style `i` reads as (its `reads`, else its sex), "" for no style.
+static func _reads(styles: Array, i: int) -> String:
+	if i < 0 or i >= styles.size():
+		return ""
+	var st: Dictionary = styles[i]
+	return str(st.get("reads", st.get("sex", "")))
 
 
 ## What each stand and path wants at `hour`: {stands: n, walkers: n, total}.
