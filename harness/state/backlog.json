@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-02T03:27:47.173Z",
+  "updated": "2026-12-02T03:27:51.362Z",
   "phases": [
     {
       "id": "P0",
@@ -29282,12 +29282,15 @@
       "agent": "builder",
       "priority": 1,
       "kind": "bug",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-12-02T02:38:02.448Z",
       "type": "bug",
-      "started": "2026-12-02T02:44:55.571Z"
+      "started": "2026-12-02T02:44:55.571Z",
+      "done": "2026-12-02T03:27:51.346Z",
+      "summary": "Cause: P2-709 sent the women v2 cannot dress yet (middle-aged and elder, 70 of 208 at 15:00) to o1f, where the shader painted a kurta down the tee and wool trousers (pink tee and shorts over yellow legs). They now wear the P2-712 authored kurta set (o8f, 5 women's bodies); o1f only for its own tee_trousers_f family; wool trousers get a twill. New test test_no_woman_wears_a_painted_kurta: painted 520 of 1200 before, 0 after. Lean check: test_people_looks, test_crowd_blend, test_frame_caps, test_mh_dress 18 of 18 after merging main (orchestrator rerun); dress_close re-shot and kept; street close_chowk read: women in kurtas over salwar or leggings, no toy look. rig/crowd budget raised to 75 MB (decisions.md; P2-778 brings it down). Red on main before and after (P2-779): golden_pd01_people ranges, intake size row.",
+      "commit": "f949e4d39"
     },
     {
       "id": "P2-778",
