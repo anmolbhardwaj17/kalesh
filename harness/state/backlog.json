@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-02T07:03:11.930Z",
+  "updated": "2026-12-02T07:03:41.379Z",
   "phases": [
     {
       "id": "P0",
@@ -29461,14 +29461,17 @@
       "agent": "builder",
       "priority": 1,
       "kind": "bug",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [
         "Owner 2026-12-02 with a shot of people_close_forecourt_day (P2-715 branch): faces and arms near black brown with no features, cloth fuzzy. Orchestrator findings: (1) harness/design/reference/skin/tones.json swatches are photo cheek values as the camera saw them in street shade: t0 luma 0.33, t1 0.26, t2 0.18, then t3 to t7 0.04 to 0.09 (near black); looks.json draws the dial evenly over 0 to 1, so most people land on t3 to t7, and _skinSexGain m 0.75 f 0.86 darkens further. A photo cheek is light times albedo times exposure, not albedo: recalibrate to albedo (Delhi skin albedo roughly sRGB luma 0.15 to 0.45, check against a measured skin albedo reference), draw the dial so the share matches dated street photos, and check faces in shade read with features. Respect rule: tone never follows role or class. (2) Blur: game/render/anti_alias.gd DEFAULT metalfx@0.77 renders 3D at 77 percent and upscales temporally (soft on thin detail and moving people); the crowd face atlas and cloth array are small. Measure metalfx@0.77 vs 0.9 vs 1.0 and fsr2 frame time on the nine views (perf judged only in a quiet window: report load), and the crowd texture sizes at 2 to 5 m; pick by the owner's eye at 2 to 10 m with the cost printed. Read close views beside dated Delhi street photos."
       ],
       "created": "2026-12-02T05:12:42.719Z",
       "type": "bug",
-      "started": "2026-12-02T05:33:54.081Z"
+      "started": "2026-12-02T05:33:54.081Z",
+      "done": "2026-12-02T07:03:41.348Z",
+      "summary": "Dark: the P2-704 ramp fitted onto photo cheeks drew the deep half at albedo L* 17 to 27 (below any measured skin), then a 0.75 male trim; skinTones are now measured skin albedo, CIE L* 66 to 30 (mean 48) from published Indian skin measurements, sex gain 1 and 1. New people_face_read check: 20 of 31 female faces under the floor before, 0 after; the owner's forecourt woman's face 0.142 to 0.472. Builder ran typecheck ok and vitest 3234 passed. Orchestrator reran test_people_looks, test_people, test_crowd_blend after merging main and read the forecourt before/after. Blur: measured (FSR 2 sharper than MetalFX at the same scale, cost about equal), default not switched yet: P2-784. test_mh_dress red on main from P2-715, not this change: P2-783.",
+      "commit": "668c71ab7"
     },
     {
       "id": "P2-783",
