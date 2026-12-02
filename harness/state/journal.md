@@ -2167,3 +2167,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-03 02:13 mentor message mmx6lf7o4 handled (triage answer): I will say when the golden scenarios finish; the new goal prompt is in the reply and in harness/state/goal_prompt.md.
 - 2026-12-03 02:22 mentor message mmx6lr94u handled (triage answer): Not yet: the golden scenarios are still running; I will say when.
 - 2026-12-03 02:34 [P2-792] added: Golden scenarios after the punch batches: people and traffic counts off by a few, one drive contact (type bug)
+- 2026-12-03 02:35 [P2-792] start (attempt 1): Golden scenarios after the punch batches: people and traffic counts off by a few, one drive contact
