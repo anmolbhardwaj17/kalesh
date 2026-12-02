@@ -37,6 +37,20 @@ func test_apply_round_trip() -> void:
 	vp.queue_free()
 
 
+## P2-784 (owner: people "so blurry"): the look's default is FSR 2 at 0.77 (sharper faces and cloth than MetalFX at the
+## same scale and cost); it runs on any driver, so it applies as itself and reads back the same, with no TAA fallback.
+func test_default_is_fsr2() -> void:
+	t.ok(AA.DEFAULT == "fsr2@0.77", "the default is fsr2@0.77 (%s)" % AA.DEFAULT)
+	var vp := SubViewport.new()
+	tree.root.add_child(vp)
+	var r: Dictionary = AA.apply(vp, AA.DEFAULT)
+	t.ok(r.kind == "fsr2" and vp.scaling_3d_mode == Viewport.SCALING_3D_MODE_FSR2, "it sets the FSR 2 scaler")
+	t.near(vp.scaling_3d_scale, 0.77, 1e-6, "at a 3D scale of 0.77")
+	t.ok(not vp.use_taa and vp.msaa_3d == Viewport.MSAA_DISABLED, "with no TAA or MSAA on top")
+	t.ok(AA.current(vp) == AA.DEFAULT, "and reads back as the default (%s)" % AA.current(vp))
+	vp.queue_free()
+
+
 ## The look runs a temporal AA (DEFAULT), whose history averages the soft Low filter's turning taps into a smooth
 ## penumbra, so the sun's filter is soft Low with the wider blur; with no AA (aa-off) the soft taps would draw dots
 ## (P2-105, P2-265), so the filter is hard and the blur 1.0. (Moved from test_style.gd: the module size rule.)
