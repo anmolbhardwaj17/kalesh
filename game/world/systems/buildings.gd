@@ -20,6 +20,7 @@ const Folded := preload("res://world/kits/folded_rooms.gd")
 const ShellCut := preload("res://world/kits/shell_cut.gd")
 const Sets := preload("res://render/materials/surface_sets.gd")
 const Tracer := preload("res://world/kits/tracer_front.gd")
+const Wear := preload("res://world/kits/wear_decals.gd")
 const ONLY := ["building"]
 const CELL_M := 125.0
 ## visibility range ends, measured from a cell's middle (a 125 m cell reaches about 88 m from it)
@@ -61,6 +62,7 @@ var folded_on := true
 ## (P2-747) the tile that holds the tracer front's pieces ("" none)
 var tracer_at := ""
 var fold_stats := {"shops": 0, "unfolded": 0, "partial": 0, "holeM2": 0.0, "cutM2": 0.0}
+var _wear_wait := []  # (P2-754) attached tiles whose wear marks wait for their ground (wear_decals.gd)
 
 
 func _init(parent: Node3D, stand_ins: Dictionary) -> void:
@@ -83,6 +85,7 @@ func _init(parent: Node3D, stand_ins: Dictionary) -> void:
 	# (P2-744) the scanned wall sets (only with --surfaces=sets)
 	Sets.start()
 	folded_on = not "folded" in _style_off()
+	Wear.setup(parent, _style_off())
 	# (P2-355) the folded rooms' nets start once the city is ready (start_nets): they cost the boot about 1 s
 
 
@@ -151,7 +154,7 @@ func prepare(tile: Dictionary) -> Variant:
 	var rmesh: ArrayMesh = Folded.mesh(rooms.ok, lib.room_material) if not (rooms.ok as Array).is_empty() else null
 	return {"kits": cells.kits, "mesh": shell.mesh, "triangles": int(shell.triangles) + (rmesh.surface_get_array_index_len(0) / 3 if rmesh != null else 0),
 		"node": null, "groups": groups, "instances": cells.instances, "unknown": cells.unknown, "nodes": [], "at": 0, "rooms": rmesh,
-		"fold": rooms.stats, "tracer": cells.tracer}
+		"fold": rooms.stats, "tracer": cells.tracer, "wear": cells.wear}
 
 
 ## (P2-350) The folds whose opening the shell had (`cut` against each hole's area): those get rooms; a fold whose wall the
@@ -203,6 +206,7 @@ static func cells_of(tile: Dictionary, library: Library, back_faces: Array = [],
 	var net_codes := {}
 	var trace := Tracer.on()
 	var tracer := []
+	var wear := []
 	for r: String in Rooms.net_rooms():
 		net_codes[Rooms.index_of(r)] = true
 	for pi in placements.size():
@@ -282,6 +286,8 @@ static func cells_of(tile: Dictionary, library: Library, back_faces: Array = [],
 			var oz := xf[b + 11]
 			var cell := (1 if ox >= CELL_M else 0) + (2 if oz >= CELL_M else 0)
 			var key := (pi << 20) | i
+			if Wear.on and Wear.in_corridor(tile.origin.x + ox, tile.origin.z + oz, Wear.off):  # (P2-754) its wear marks
+				wear.append(Wear.bay(part, Tracer.xf_of(xf, b), tile.origin))
 			if not back_alt.is_empty() and on_back_face(tile.origin.x + ox, tile.origin.z + oz, back_faces):
 				var bh := bay_hash(ox, oz, 0, 7919)
 				var which := 0 if bh < 0.4 else (1 if bh < 0.65 else 2)
@@ -377,7 +383,7 @@ static func cells_of(tile: Dictionary, library: Library, back_faces: Array = [],
 	if not kits.has(main):
 		kits.append(main)
 	return {"groups": groups, "instances": total, "unknown": unknown_n, "tints": tints, "kit": main, "folds": folds, "kits": kits,
-		"tracer": tracer}
+		"tracer": tracer, "wear": wear}
 
 
 ## The shell UV2 with every wall tint repainted: the colour its modules took (same building, same baked tint), else the
@@ -467,6 +473,7 @@ func tick() -> void:
 	if lib != null:
 		lib.poll_nets()
 	Sets.poll()
+	Wear.tick(root, _wear_wait)
 	if lib != null and lib.poll_surfaces():
 		if "surfaces" in _style_off():
 			lib.set_surfaces(false)
@@ -514,6 +521,8 @@ func attach(tile: Dictionary, part: Variant) -> bool:
 			if tn != null:
 				part.nodes.append(tn)
 				tracer_at = tile.id
+		if not (part.get("wear", []) as Array).is_empty() or Wear.touches(tile.origin):  # (P2-754) placed in tick
+			_wear_wait.append({"tile": tile, "part": part, "tries": 0})
 	var groups: Array = part.groups
 	var end := mini(int(part.at) + STEP_NODES, groups.size())
 	for gi in range(int(part.at), end):
@@ -587,4 +596,5 @@ func residency() -> Dictionary:
 func info() -> Dictionary:
 	return {"residency": residency(), "tiles": live, "triangles": triangles, "instances": instances, "multimeshes": multimeshes, "unknownModules": unknown, "rooms": lib.rooms_info(), "surfaces": lib.surfaces_info(),
 		"surfaceSets": Sets.info(), "tracer": {"on": Tracer.on(), "tile": tracer_at, "seen": Tracer.seen, "decals": Tracer.decals},
+		"wear": Wear.stats.merged({"on": Wear.on, "waiting": _wear_wait.size()}),
 		"folded": fold_stats.merged({"on": folded_on, "nets": lib.nets_info()})}

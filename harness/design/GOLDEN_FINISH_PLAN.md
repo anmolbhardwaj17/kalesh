@@ -283,3 +283,6 @@ The only fault list of the freeze. Rows come from fault list 1 (P2-765), review 
 | 98 | pd01_market_fp_n | day, night | Two neighbouring phone shops both read "Janpath Mobile Corner": the market kit uses Janpath's name set on the Chandni Chowk fronts (P2-071; P2-756 names) | punch | P2-781 builder | punch | open |
 | 99 | pd01_market_fp_n | day | A white hard-edged rectangle on the walk at the stall foot before Beads and Stones Counter (likely a shop mouth pool on a plinth) | punch | P2-781 builder | punch | open |
 | 100 | market fronts | night | kit_board_goose critic still due (builder estimate wear 5 in round 1, wear added in round 2); stall awnings hide the boards from a walker at 3 m | punch | P2-781 builder | punch | open |
+| 101 | pd01_market_fp_s, pd01_to_lahori | day | Kerb face and top still clean; the red paver footpath and the Lahori forecourt carry only light wear (rows 16 and 45 partly closed) | punch | P2-754 builder | punch | open |
+| 102 | pd01_chowk_mouth_w, pd01_south_drive | day | Oil blots read as flat dark puddles; the cement patch reads as a sticker | punch | P2-754 builder | punch | open |
+| 103 | landmark walls in the corridor | day | No wall or ground wear pass on landmark walls (no kit bays); decal meshes not yet in a city('shimmer') check | punch | P2-754 builder | punch | open |
