@@ -11,8 +11,10 @@
 ## the chassis's wheels built at a matching side count. Every level of a surface (body, glass) sits in one vertex
 ## buffer, each level an index array into it, each with fewer indices than the one before. Frame: the model's own,
 ## x right, y up from the ground at ride, z back, its origin on the ground under the body's middle.
-## Not registered in vehicle_models.gd or vehicle_set.json (the golden street gate): the car bay draws it
-## (game/scenes/carbay/carbay_row.gd). Materials: vehicle_p (the platform paint, per instance on the parked bands) and
+## Since P2-345 vehicle_models.gd `model(id)` answers a platform car id with this dictionary (on by default,
+## --platform-cars=off keeps it out) and game/data/vehicles/vehicle_set.json picks the Bichhoo (suv_bichhoo) for traffic
+## and parking; vehicle_models `material`, `painted` and `glass_of` hand a platform model to the functions here. The
+## car bay draws it too (game/scenes/carbay/carbay_row.gd). Materials: vehicle_p (the platform paint, per instance on the parked bands) and
 ## vehicle_p_glass. Cached per car id. No class_name: loaded by path.
 extends RefCounted
 
@@ -20,10 +22,15 @@ const BodyPack := preload("res://vehicles/platform/body_pack.gd")
 const PlatformCars := preload("res://vehicles/platform/platform_cars.gd")
 const Geo := preload("res://vehicles/platform/pack_geo.gd")
 const VehicleModels := preload("res://vehicles/vehicle_models.gd")
+const Baked := preload("res://world/baked/baked_libs.gd")
 const BODY_SHADER := preload("res://vehicles/shaders/vehicle_p.gdshader")
 const GLASS_SHADER := preload("res://vehicles/shaders/vehicle_p_glass.gdshader")
 
 const LOD_KEYS := VehicleModels.LOD_KEYS
+## The baked store's library of the staged platform cars and the root its code key follows (P2-345).
+const BAKE_LIB := "platform_cars"
+const BAKE_ROOT := "res://vehicles/platform/pack_models.gd"
+const BODY_DIR := "res://data/vehicles/platform/bodies/"
 ## Glass folded into the body on the mid and far bands (vehicle_models GLASS_FAR, class 2).
 const GLASS_FAR := Color(0.2, 0.24, 0.27)
 ## The pack level of each traffic level (0, 1, 2); the far proxy is the pack's `far`.
@@ -52,12 +59,36 @@ static func model(car_id: String) -> Dictionary:
 	var rep: Dictionary = t.get_meta("platform_fit")
 	var ctx := {"frontAxleZ": float(rep.hardpoints.frontAxleZ), "tyreR": float(rep.ride.tyreRadiusM),
 		"archUpF": float(rep.arch.front.centreUpM), "archUpR": float(rep.arch.rear.centreUpM)}
-	var pk := BodyPack.load_id(str(t.get_meta("body_pack")), ctx)
-	if pk.is_empty() or not pk.has("far"):
+	var tr := float(rep.ride.tyreRadiusM)
+	var tw := float(rep.ride.tyreWidthM)
+	var pack_id := str(t.get_meta("body_pack"))
+	# (P2-345) the staged arrays from the baked store when its key matches: the imported pack's read (its parts' levels,
+	# the badges, the hulls: about 250 ms for the Bichhoo) runs only when the file, the sheets or the code changed
+	var key := Baked.key_of(Baked.code_key([BAKE_ROOT]), {"car": car_id, "ctx": ctx, "tr": tr, "tw": tw, "files": _file_marks(car_id, pack_id)})
+	var staged: Variant = Baked.cached(BAKE_LIB, car_id, key, func() -> Variant:
+		var pk := BodyPack.load_id(pack_id, ctx)
+		if pk.is_empty() or not pk.has("far"):
+			return {}
+		return stage(car_id, pk, tr, tw))
+	if not (staged is Dictionary) or (staged as Dictionary).is_empty():
 		return {}
-	var m := build(car_id, pk, float(rep.ride.tyreRadiusM), float(rep.ride.tyreWidthM))
+	var m := assemble(staged)
 	_cache[car_id] = m
 	return m
+
+
+## What the staged data of a car follows besides the code: its build sheet's and body sheet's bytes and its imported
+## pack's size and change time (an 18 MB file: no md5 at boot).
+static func _file_marks(car_id: String, pack_id: String) -> Array:
+	var out := []
+	for p: String in [PlatformCars.DIR + car_id + ".json", BODY_DIR + pack_id + ".json"]:
+		out.append(FileAccess.get_md5(p) if FileAccess.file_exists(p) else "")
+	var PackImport: GDScript = load("res://vehicles/platform/pack_import.gd")
+	var glb: String = PackImport.call("path_of", pack_id)
+	if FileAccess.file_exists(glb):
+		var f := FileAccess.open(glb, FileAccess.READ)
+		out.append([f.get_length() if f != null else 0, FileAccess.get_modified_time(glb)])
+	return out
 
 
 static func clear() -> void:
@@ -68,6 +99,12 @@ static func clear() -> void:
 ## The dictionary of a pack (pack space: the origin under the front axle) with wheels of radius tr and width tw at the
 ## pack's wheelbase and tracks.
 static func build(id: String, pk: Dictionary, tr: float, tw: float) -> Dictionary:
+	return assemble(stage(id, pk, tr, tw))
+
+
+## The plain data of a pack's versions (P2-345: what the baked store keeps, so a boot skips the pack's read): the body
+## and glass vertex buffers, each level's index array, the body without wheels, the four wheels' arrays and the meta.
+static func stage(id: String, pk: Dictionary, tr: float, tw: float) -> Dictionary:
 	var n: Dictionary = pk.needs
 	var sp := BodyPack.split(pk)
 	# the body's box in pack space, and the shift to the model frame (origin under the body's middle)
@@ -83,10 +120,10 @@ static func build(id: String, pk: Dictionary, tr: float, tw: float) -> Dictionar
 		Vector3(-float(n.track_rear_m) * 0.5, tr, wb), Vector3(float(n.track_rear_m) * 0.5, tr, wb)]
 	var body := _Buf.new()
 	var glass := _Buf.new()
-	var body_idx: Array[PackedInt32Array] = []
-	var glass_idx: Array[PackedInt32Array] = []
+	var body_idx := []
+	var glass_idx := []
 	var body_only := PackedInt32Array()
-	var tris: Array[int] = []
+	var tris := []
 	for lv in 4:
 		var start := body.idx.size()
 		var parts_b: Array = [pk.far] if lv == 3 else sp.body.map(func(p: String) -> Dictionary: return _level(pk, p, PACK_LEVEL[lv]))
@@ -103,23 +140,40 @@ static func build(id: String, pk: Dictionary, tr: float, tw: float) -> Dictionar
 				glass.add(_level(pk, p, PACK_LEVEL[lv]), shift)
 		glass_idx.append(glass.idx.slice(gs) if glass.idx.size() > gs else PackedInt32Array([0, 0, 0]))
 		tris.append((body.idx.size() - start) / 3 + (glass.idx.size() - gs) / 3)
-	var traffic := _mesh(body, glass, body_idx, glass_idx, 0)
-	var parked := _mesh(body, glass, body_idx, glass_idx, 1)
-	var bo: Array[PackedInt32Array] = [body_only]
-	var go: Array[PackedInt32Array] = [glass_idx[0]]
-	var drive := _mesh(body, glass, bo, go, 0)
 	var meta := {"card": id, "kind": "car", "procedural": true, "platform": true, "pack": str(pk.id),
 		"dims": [snappedf(box.size.x, 0.001), snappedf(box.end.y, 0.001), snappedf(box.size.z, 0.001)],
 		"wheels": wheels.map(func(w: Vector3) -> Dictionary: return {"pos": [w.x, w.y, w.z + shift.z], "r": tr, "width": tw}),
 		"paintRef": float(pk.get("paint_ref", 0.4)), "lampMask": bool(pk.get("lamp_mask", false)), "parody": {"make": "Platform", "model": str(pk.id)}, "levelTris": tris,
 		"levelIndices": {"body": body_idx.map(func(x: PackedInt32Array) -> int: return x.size()), "glass": glass_idx.map(func(x: PackedInt32Array) -> int: return x.size())},
 		"vertexBuffers": {"body": body.v.size(), "glass": glass.v.size()}}
-	var out := {"id": id, "meta": meta, "atlas": null, "traffic": traffic, "parked": parked, "body": drive, "wheels": []}
+	var ws := []
 	for w: Vector3 in wheels:
+		ws.append({"arrays": _wheel_arrays(pk, tr, tw, 0, w.x < 0.0), "pos": Vector3(w.x, w.y, w.z + shift.z), "r": tr, "width": tw})
+	return {"id": id, "meta": meta, "body": body.data(), "glass": glass.data(), "bodyIdx": body_idx, "glassIdx": glass_idx,
+		"bodyOnly": body_only, "wheels": ws}
+
+
+## The model dictionary of staged data: the meshes made from its arrays (fresh, so it runs on any thread).
+static func assemble(d: Dictionary) -> Dictionary:
+	var body := _Buf.from(d.body)
+	var glass := _Buf.from(d.glass)
+	var body_idx: Array[PackedInt32Array] = []
+	var glass_idx: Array[PackedInt32Array] = []
+	for x: PackedInt32Array in d.bodyIdx:
+		body_idx.append(x)
+	for x: PackedInt32Array in d.glassIdx:
+		glass_idx.append(x)
+	var traffic := _mesh(body, glass, body_idx, glass_idx, 0)
+	var parked := _mesh(body, glass, body_idx, glass_idx, 1)
+	var bo: Array[PackedInt32Array] = [d.bodyOnly]
+	var go: Array[PackedInt32Array] = [glass_idx[0]]
+	var drive := _mesh(body, glass, bo, go, 0)
+	var out := {"id": str(d.id), "meta": d.meta, "atlas": null, "traffic": traffic, "parked": parked, "body": drive, "wheels": []}
+	for w: Dictionary in d.wheels:
 		var wm := ArrayMesh.new()
-		wm.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, _arrays_of(_wheel_arrays(pk, tr, tw, 0, w.x < 0.0)), [], {}, Mesh.ARRAY_CUSTOM_RGBA8_UNORM << Mesh.ARRAY_FORMAT_CUSTOM0_SHIFT)
+		wm.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, _arrays_of(w.arrays), [], {}, Mesh.ARRAY_CUSTOM_RGBA8_UNORM << Mesh.ARRAY_FORMAT_CUSTOM0_SHIFT)
 		wm.surface_set_name(0, "veh_body")
-		(out.wheels as Array).append({"mesh": wm, "pos": Vector3(w.x, w.y, w.z + shift.z), "r": tr, "width": tw})
+		(out.wheels as Array).append({"mesh": wm, "pos": w.pos, "r": w.r, "width": w.width})
 	out["bands"] = _bands(out, body, glass, body_idx, glass_idx)
 	return out
 
@@ -190,6 +244,18 @@ class _Buf:
 		for i: int in a.idx:
 			idx.append(base + i)
 
+	func data() -> Dictionary:
+		return {"v": v, "n": n, "c": c, "u2": u2, "cu": cu}
+
+	static func from(d: Dictionary) -> _Buf:
+		var b := _Buf.new()
+		b.v = d.v
+		b.n = d.n
+		b.c = d.c
+		b.u2 = d.u2
+		b.cu = d.cu
+		return b
+
 	func arrays() -> Array:
 		var arr := []
 		arr.resize(Mesh.ARRAY_MAX)
@@ -236,8 +302,10 @@ static func _mesh(body: _Buf, glass: _Buf, bi: Array[PackedInt32Array], gi: Arra
 ## the proxy, each of those two in one surface with the glass folded in; per instance paint and wear.
 static func _bands(m: Dictionary, body: _Buf, glass: _Buf, bi: Array[PackedInt32Array], gi: Array[PackedInt32Array]) -> Dictionary:
 	var pm := parked_material(m)
-	var close := (m.traffic as ArrayMesh).duplicate() as ArrayMesh
-	var near := (m.parked as ArrayMesh).duplicate() as ArrayMesh
+	# fresh meshes from the buffers, never duplicate(): that reads back from the renderer and waits for the main thread,
+	# and the boot warms the parked models on a thread of its own (P2-345, boot_preload.gd, P2-653)
+	var close := _mesh(body, glass, bi, gi, 0)
+	var near := _mesh(body, glass, bi, gi, 1)
 	for x: ArrayMesh in [close, near]:
 		for s in x.get_surface_count():
 			x.surface_set_material(s, glass_material() if x.surface_get_name(s) == "veh_glass" else pm)

@@ -236,7 +236,7 @@ The only fault list of the freeze. Rows come from fault list 1 (P2-765), review 
 | 51 | fortside_to_market | day | Half the frame is bare asphalt with no markings, crossing or signal | judge 2026-12-01 pd01_fortside_to_market_day | punch | open |
 | 52 | fortside_to_market | day | Market front is hidden behind trees, barely readable | judge 2026-12-01 pd01_fortside_to_market_day | punch | open |
 | 53 | fortside_to_market | night | Median soil is lit orange, the frame reads far too warm | judge 2026-12-01 pd01_fortside_to_market_night | P2-565 | open |
-| 54 | fortside_to_market | night | Road is empty | judge 2026-12-01 pd01_fortside_to_market_night | P2-345 | open |
+| 54 | fortside_to_market | night | Road is empty | judge 2026-12-01 pd01_fortside_to_market_night | P2-345 | fixed by P2-345: zone_views.js starts the zone traffic before the views (awaiting the re-judge) |
 | 55 | fortside_to_market | night | Road foreground is dark brown | judge 2026-12-01 pd01_fortside_to_market_night | P2-565 | open |
 | 56 | stand | day | Auto in the foreground moves with no driver in the seat | judge 2026-12-01 pd01_stand_day | P2-775 | open |
 | 57 | stand | day | No agave or palms behind a low red wall, no billboards on scaffolds | judge 2026-12-01 pd01_stand_day | punch | open |
@@ -247,7 +247,7 @@ The only fault list of the freeze. Rows come from fault list 1 (P2-765), review 
 | 62 | stand | night | Road and stand are empty | judge 2026-12-01 pd01_stand_night | P2-774, P2-769 | open |
 | 63 | south_drive | day | Two identical handcarts with identical yellow sacks on the fort-side footpath | judge 2026-12-01 pd01_south_drive_day | punch | open |
 | 64 | south_drive | day | Fort side has no red-painted wall with agave and palms | judge 2026-12-01 pd01_south_drive_day | punch | open |
-| 65 | south_drive | day | Road ahead is nearly empty | judge 2026-12-01 pd01_south_drive_day | P2-345 | open |
+| 65 | south_drive | day | Road ahead is nearly empty | judge 2026-12-01 pd01_south_drive_day | P2-345 | fixed by P2-345: zone_views.js starts the zone traffic before the views (awaiting the re-judge) |
 | 66 | south_drive | day | Lane dashes are crisp and fresh | judge 2026-12-01 pd01_south_drive_day | P2-754 | open |
 | 67 | south_drive | night | Same two identical handcarts on the fort-side footpath | judge 2026-12-01 pd01_south_drive_night | punch | open |
 | 68 | b05_out | day | Lahori Gate massing is cut off with a sloped end; cream sheds with black hole windows beyond the forecourt | judge 2026-12-01 b05_out_day | punch | open |
@@ -293,4 +293,6 @@ The only fault list of the freeze. Rows come from fault list 1 (P2-765), review 
 | 108 | market fronts | day | Tarp stalls stand 1 to 2 m in front of three bookshop doors and the fp_n bookshop, covering their goods | punch | P2-767 builder | punch | open |
 | 109 | market fronts | day | goods_books needs printed covers; goods_showcase needs real bangle rings, not toy discs; both need a critic pass before they lay without DRESS_PREVIEW | punch | P2-767 builder | punch | open |
 | 110 | Chowk bazaar fronts | day | A tea stall shop (P2-466) puts nothing out at its door: door_goods.gd TRADE_GOODS and interior_rooms.gd SPILL have no tea stall kind (a bench, a kettle on a stove, a crate of glasses) | punch | P2-466 builder | punch | open |
-| 111 | b02 and shell walls | day, night | Mapped rooms behind open shell bays read smeared and soft up close (3 to 5 m); at night a lit shell room reads pale and washed | punch | P2-562 builder | punch | open |
+| 111 | fortside_to_market, south_drive | day | Traffic two-wheelers carry the stand-in rider (a cylinder body, a ball head, stick arms): at 3 m in fortside_to_market it is the first thing the eye lands on. Needs a real rider (a crowd body seated on the scooter or bike) | punch | P2-345 builder | punch | open |
+| 112 | south_drive | day | The delivered Dzire (model_veh_dzire) shows black triangular shards at its rear bumper and lower boot at 5 to 10 m (P2-345 shot pd01_south_drive_suv_bichhoo_day) | punch | P2-345 builder | punch | open |
+| 113 | b02 and shell walls | day, night | Mapped rooms behind open shell bays read smeared and soft up close (3 to 5 m); at night a lit shell room reads pale and washed | punch | P2-562 builder | punch | open |
