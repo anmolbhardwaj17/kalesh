@@ -121,6 +121,8 @@ export function checkHair(hair, licences, credits) {
     if (h.licence !== l.row[1]) errs.push(`${h.id}: licence ${h.licence}, the pack says ${l.row[1]}`);
     if (h.author !== l.row[2]) errs.push(`${h.id}: author ${h.author}, the pack says ${l.row[2]}`);
     if (!['m', 'f'].includes(h.sex)) errs.push(`${h.id}: sex ${h.sex}`);
+    // P2-787: `reads`, the sex the fitted cut reads as (crowd_looks.gd hair_style wears only a style that reads as its sex)
+    if (h.reads !== undefined && !['m', 'f'].includes(h.reads)) errs.push(`${h.id}: reads ${h.reads}`);
     if (h.tris && h.tris > HAIR_TRIS) errs.push(`${h.id}: tris ${h.tris} over ${HAIR_TRIS}`);
     if (/BY/i.test(String(l.row[1]))) {
       for (const who of [l.row[2], l.row[3]].filter(Boolean)) if (!creditText.includes(who)) errs.push(`${h.id}: CC-BY author ${who} is not in credits.json`);
@@ -268,6 +270,8 @@ export function garmentJob(wardrobe, o, mhcloOf) {
     if (r.skirt) g.skirt = true;
     // P2-715: a closed shell garment (the dupatta) tucks what is under it behind its outer sheet only
     if (r.shell) g.shell = true;
+    // P2-785: a turned-down collar (the shirt): neck skin counts as under it only where the cloth lies over it
+    if (r.collar) g.collar = true;
     if (tucked && r.slot === 'top') g.layer = 0;
     if (tucked && r.slot === 'bottom') g.layer = 1;
     return g;

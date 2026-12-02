@@ -242,17 +242,19 @@ static func hair_colour(d: Dictionary, age: String, r: float) -> Array:
 
 
 ## (P2-706) The hair style a person of `sex` and `age` wears (hair.json styles, by their share of that age band; kid
-## styles never), as its index, -1 when the file has none.
+## styles never), as its index, -1 when the file has none. (P2-787) Only a style that also reads as `sex` (hair.json
+## `reads`, default its sex): a men's fit that reads as a woman's bob is never worn, whatever its share.
 static func hair_style(h: Dictionary, sex: String, age: String, r: float) -> int:
 	var styles: Array = h.get("styles", [])
+	var wears := func(st: Dictionary) -> bool: return str(st.sex) == sex and str(st.get("reads", st.sex)) == sex and not bool(st.get("kid", false))
 	var sum := 0.0
 	for st: Dictionary in styles:
-		if str(st.sex) == sex and not bool(st.get("kid", false)):
+		if wears.call(st):
 			sum += float((st.get("share", {}) as Dictionary).get(age, 0.0))
 	var acc := 0.0
 	for i in styles.size():
 		var st: Dictionary = styles[i]
-		if str(st.sex) == sex and not bool(st.get("kid", false)):
+		if wears.call(st):
 			acc += float((st.get("share", {}) as Dictionary).get(age, 0.0))
 			if sum > 0.0 and r * sum < acc:
 				return i

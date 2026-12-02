@@ -134,8 +134,16 @@ if (P.shots) {
   const open = (v, b) => !b || ((b[0] === null || v > b[0]) && (b[1] === null || v < b[1]));
   const match = (p, f) => (!f.kind || p.kind === f.kind) && (!f.pose || p.pose === f.pose) && open(p.pos[0], f.x) && open(p.pos[2], f.z);
   const targets = ((Z.zone.people || {}).close || []).map(([name, f, off]) => [name, listed.people.find((p) => match(p, f)), off]);
+  out.close = {};
   for (const [name, t, off] of targets) {
     if (!t) continue;
+    // P2-787: who each close shot shows (row, look, clip, hair.json style index), so a look fault names its row
+    const who = (p) => ({ body: p.body, look: p.look, clip: p.clip, sex: p.sex, age: p.age, hair: p.hair, hairReads: p.hairReads });
+    // and the people within 3 m of it (the forecourt man of P2-785 stands beside the target, nearer the lens)
+    const near = listed.people.filter((p) => p !== t && Math.hypot(p.pos[0] - t.pos[0], p.pos[2] - t.pos[2]) < 3).map(who);
+    out.close[name] = { ...who(t), near };
+    // P2-787: nobody in a close shot wears a cut that reads as the other sex's (hair.json `reads`)
+    for (const p of [who(t), ...near]) if (p.hairReads && p.hairReads !== p.sex) problems.push(`close ${name}: ${p.body} (${p.sex}) wears hair style ${p.hair}, a cut that reads as ${p.hairReads}`);
     // from the offset of the target (south-east for most), a little above eye height, looking at the chest
     await D.teleport([t.pos[0] + 16, 0, t.pos[2] + 16]);
     await D.setCamera({ pos: [t.pos[0] + off[0], t.pos[1] + 1.55, t.pos[2] + off[1]], target: [t.pos[0], t.pos[1] + 1.15, t.pos[2]], fov: 55 });

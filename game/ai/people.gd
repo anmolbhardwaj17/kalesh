@@ -389,7 +389,7 @@ func _add_stander(si: int, k: int) -> bool:
 	sl["static"] = walk.add_static(sl.pos.x, sl.pos.z)
 	_keys[str(p.key)] = int(_keys.get(str(p.key), 0)) + 1
 	people[id] = {"kind": "stand", "stand": si, "slot": k, "pos": sl.pos, "pose": pose, "key": p.key, "sex": p.sex, "age": p.age, "gap": bool(p.get("gap", false)),
-		"look": p.look, "height": height, "build": p.build, "body": p.body, "clip": clip, "of": sl.of, "since": ticks, "heading": float(sl.heading)}
+		"hair": int((p.texels as PackedColorArray)[12].r), "look": p.look, "height": height, "build": p.build, "body": p.body, "clip": clip, "of": sl.of, "since": ticks, "heading": float(sl.heading)}
 	life.start_cycle(self, people[id], float(sl.get("seat", 0.0)))
 	return true
 
@@ -463,7 +463,7 @@ func _add_walker(pi: int, anywhere: bool, focus: Vector3) -> bool:
 	path_defs[pi].walkers = int(path_defs[pi].walkers) + 1
 	_keys[str(p.key)] = int(_keys.get(str(p.key), 0)) + 1
 	people[id] = {"kind": "walk", "walker": w, "home": pi, "pos": walk.w_pos[w], "pose": "walk", "key": p.key, "sex": p.sex, "age": p.age, "gap": bool(p.get("gap", false)),
-		"look": p.look, "height": p.height, "build": p.build, "body": p.body, "clip": clip, "walk_clip": clip, "idle_clip": idle,
+		"hair": int((p.texels as PackedColorArray)[12].r), "look": p.look, "height": p.height, "build": p.build, "body": p.body, "clip": clip, "walk_clip": clip, "idle_clip": idle,
 		"own": own, "rate": speed / own, "lift": float(c.ground) * scale, "still": 0.0, "since": ticks,
 		"idles": two, "cruise": speed, "cruise_rate": speed / own}
 	return true

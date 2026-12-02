@@ -286,3 +286,5 @@ The only fault list of the freeze. Rows come from fault list 1 (P2-765), review 
 | 101 | pd01_market_fp_s, pd01_to_lahori | day | Kerb face and top still clean; the red paver footpath and the Lahori forecourt carry only light wear (rows 16 and 45 partly closed) | punch | P2-754 builder | punch | open |
 | 102 | pd01_chowk_mouth_w, pd01_south_drive | day | Oil blots read as flat dark puddles; the cement patch reads as a sticker | punch | P2-754 builder | punch | open |
 | 103 | landmark walls in the corridor | day | No wall or ground wear pass on landmark walls (no kit bays); decal meshes not yet in a city('shimmer') check | punch | P2-754 builder | punch | open |
+| 104 | people close views | day | Men's hair: the crop reads chunky and glossy at 2 m; no bald or receding style for older men (all elders wear a thinned side parting); brown hair reads ginger in sun; some men wear small earrings | punch | P2-787 builder | punch | open |
+| 105 | people close views | day | A dark brown patch under the collar at the neck on mh_male_o3m at 1.2 m | punch | P2-787 builder | punch | open |

@@ -88,6 +88,143 @@ static func _posed(merged: Dictionary, mats: Array[Transform3D], v: int) -> Tran
 	return Transform3D(b, o)
 
 
+## A dressed row's scene (a blend applied) merged as crowd_build bakes it: {scene (free it), sk, skin, bind_bone, root_xf, merged}.
+func _dressed(b: Dictionary) -> Dictionary:
+	var scene := (load(_scene_of(b, "a")) as PackedScene).instantiate()
+	var blend: Dictionary = b.get("blend", {})
+	if not blend.is_empty() or float(b.get("height", 0.0)) > 0.0:
+		var other: Node = null
+		if not blend.is_empty():
+			other = (load(_scene_of(b, "b")) as PackedScene).instantiate()
+		var br := Blend.apply(scene, other, float(blend.get("w", 0.0)), float(b.get("height", 0.0)))
+		if other != null:
+			other.free()
+		t.ok(bool(br.ok), "%s blends (%s)" % [b.id, str(br.get("error", ""))])
+	var sk := Bake._skeleton(scene)
+	var mi := Bake._skinned(sk)
+	var skin := mi.skin
+	var bind_bone := PackedInt32Array()
+	for k in skin.get_bind_count():
+		var bb := skin.get_bind_bone(k)
+		if skin.get_bind_name(k) != &"":
+			bb = sk.find_bone(skin.get_bind_name(k))
+		bind_bone.append(bb)
+	var root_xf := Bake._to_root(sk, scene)
+	var mesh: Mesh = mi.mesh
+	var fixed := Measure.rest_space(mesh, skin, sk, bind_bone)
+	if not fixed.is_empty():
+		mesh = fixed.mesh
+		skin = fixed.skin
+	return {"scene": scene, "sk": sk, "skin": skin, "bind_bone": bind_bone, "root_xf": root_xf, "merged": Bake._merge(mesh, skin, sk, bind_bone)}
+
+
+## P2-785: the neck sectors with no skin in the middle of the neck (NECK_LO to NECK_HI of the way from the Neck bone's
+## root up to the Head bone's, rest pose): around the axis between the two roots, NECK_SECTORS sectors, skin within
+## NECK_R_M of it. The shirt's turned-down collar left the neck deleted from the collar to the jaw at the sides and back
+## (see-through at 2.4 m, people_forecourt_close). Answers {bare: [sector], lo, hi} or {} without the bones.
+const NECK_LO := 0.45
+const NECK_HI := 0.75
+const NECK_R_M := 0.09
+const NECK_SECTORS := 8
+
+
+static func bare_neck_sectors(merged: Dictionary, sk: Skeleton3D) -> Dictionary:
+	var ni := sk.find_bone("Neck")
+	var hi := sk.find_bone("Head")
+	if ni < 0 or hi < 0:
+		return {}
+	var neck := sk.get_bone_global_rest(ni).origin
+	var head := sk.get_bone_global_rest(hi).origin
+	var lo_y := lerpf(neck.y, head.y, NECK_LO)
+	var hi_y := lerpf(neck.y, head.y, NECK_HI)
+	var axis := Vector2((neck.x + head.x) * 0.5, (neck.z + head.z) * 0.5)
+	var pos: PackedVector3Array = merged.pos
+	var rest: PackedFloat32Array = merged.rest
+	var hit := []
+	hit.resize(NECK_SECTORS)
+	hit.fill(0)
+	for v in pos.size():
+		if rest[v * 4 + 3] > Bake.SLOT_BASE + 0.5 or pos[v].y < lo_y or pos[v].y > hi_y:
+			continue
+		var off := Vector2(pos[v].x, pos[v].z) - axis
+		if off.length() > NECK_R_M:
+			continue
+		hit[int(floor(fposmod(off.angle(), TAU) / TAU * NECK_SECTORS)) % NECK_SECTORS] += 1
+	var bare := []
+	for k in NECK_SECTORS:
+		if int(hit[k]) == 0:
+			bare.append(k)
+	return {"bare": bare, "lo": lo_y, "hi": hi_y, "hit": hit}
+
+
+## P2-785: the dressed rows keep the skin at the middle of the neck: in each sector at least NECK_KEEP (a row wearing
+## a `collar` garment of wardrobe.json) or NECK_FLOOR (any row: no bare sector) of the skin vertices its undressed body
+## (the row's `body`) has there. Before the fix mh_male_o3m kept [4, 26, 30, 3, 0, 11, 10, 2] of the plain body's
+## [18, 26, 28, 18, 8, 12, 8, 8] (the shirt's collar took the sides and back of the neck). mh_female_middle_o9f keeps 3
+## of 12 at the back left (the kameez's back neck, under the braid and dupatta at 1.2 m; P2-785 FOLLOW-UP), so the floor
+## for the other rows is lower.
+const NECK_KEEP := 0.5
+const NECK_FLOOR := 0.2
+const WARDROBE := "res://data/people/wardrobe.json"
+
+
+func test_neck_skin_all_round() -> void:
+	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(BODIES))
+	var by_id := {}
+	for b: Dictionary in data.bodies:
+		by_id[str(b.id)] = b
+	var rows: Array = (data.bodies as Array).filter(func(b: Dictionary) -> bool: return b.has("outfit"))
+	var need := []
+	for b: Dictionary in rows + rows.map(func(r: Dictionary) -> Dictionary: return by_id.get(str(r.body), {})):
+		if b.is_empty():
+			continue
+		need.append(_scene_of(b, "a"))
+		if not (b.get("blend", {}) as Dictionary).is_empty():
+			need.append(_scene_of(b, "b"))
+	if MhSources.skip(t, need, "test_mh_dress neck skin", "the dressed MakeHuman sources are imported (node tools/characters/mh_dress.mjs then crowd_build.mjs, main checkout)"):
+		return
+	var wardrobe: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(WARDROBE))
+	var collars := {}
+	for it: Dictionary in wardrobe.items:
+		if bool(it.get("collar", false)):
+			collars[str(it.id)] = true
+	var collared := {}
+	for o: Dictionary in wardrobe.outfits:
+		if (o.items as Array).any(func(i: Variant) -> bool: return collars.has(str(i))):
+			collared[str(o.id)] = true
+	t.ok(collared.has("o3m") and collared.has("o4m"), "the shirt outfits o3m and o4m wear a collar garment (%s)" % str(collared.keys()))
+	var plain := {}
+	var bad := []
+	var seen := []
+	for b: Dictionary in rows:
+		var keep := NECK_KEEP if collared.has(str(b.outfit)) else NECK_FLOOR
+		var pid := str(b.body)
+		if not plain.has(pid):
+			if not by_id.has(pid):
+				bad.append("%s (no plain row %s)" % [b.id, pid])
+				continue
+			var pd := _dressed(by_id[pid])
+			plain[pid] = bare_neck_sectors(pd.merged, pd.sk)
+			(pd.scene as Node).free()
+		var d := _dressed(b)
+		var r := bare_neck_sectors(d.merged, d.sk)
+		(d.scene as Node).free()
+		var ref: Dictionary = plain[pid]
+		if r.is_empty() or ref.is_empty():
+			bad.append("%s (no Neck or Head bone)" % b.id)
+			continue
+		var thin := []
+		for k in NECK_SECTORS:
+			if float(r.hit[k]) < keep * float(ref.hit[k]):
+				thin.append(k)
+		seen.append("%s %.3f..%.3f %s of %s" % [b.id, r.lo, r.hi, str(r.hit), str(ref.hit)])
+		if not thin.is_empty():
+			bad.append("%s (sectors %s: %s of %s)" % [b.id, str(thin), str(r.hit), str(ref.hit)])
+	print("P2-785 neck (mid neck skin vertices a sector, dressed of plain): %s" % "; ".join(seen))
+	print("P2-785 neck: %d of %d outfit rows keep under %.0f percent (collar rows) or %.0f percent (the rest) of the plain neck in a sector: %s" % [bad.size(), rows.size(), NECK_KEEP * 100.0, NECK_FLOOR * 100.0, ", ".join(bad)])
+	t.ok(bad.is_empty(), "every outfit row keeps the skin all round the middle of its neck (%d rows thin: %s)" % [bad.size(), ", ".join(bad)])
+
+
 func test_no_skin_through_the_cloth_in_walk_sit_and_squat() -> void:
 	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(BODIES))
 	var rows: Array = (data.bodies as Array).filter(func(b: Dictionary) -> bool: return b.has("outfit"))
@@ -101,32 +238,13 @@ func test_no_skin_through_the_cloth_in_walk_sit_and_squat() -> void:
 		return
 	var pokes_all := 0
 	for b: Dictionary in rows:
-		var scene := (load(_scene_of(b, "a")) as PackedScene).instantiate()
-		var blend: Dictionary = b.get("blend", {})
-		if not blend.is_empty() or float(b.get("height", 0.0)) > 0.0:
-			var other: Node = null
-			if not blend.is_empty():
-				other = (load(_scene_of(b, "b")) as PackedScene).instantiate()
-			var br := Blend.apply(scene, other, float(blend.get("w", 0.0)), float(b.get("height", 0.0)))
-			if other != null:
-				other.free()
-			t.ok(bool(br.ok), "%s blends (%s)" % [b.id, str(br.get("error", ""))])
-		var sk := Bake._skeleton(scene)
-		var mi := Bake._skinned(sk)
-		var skin := mi.skin
-		var bind_bone := PackedInt32Array()
-		for k in skin.get_bind_count():
-			var bb := skin.get_bind_bone(k)
-			if skin.get_bind_name(k) != &"":
-				bb = sk.find_bone(skin.get_bind_name(k))
-			bind_bone.append(bb)
-		var root_xf := Bake._to_root(sk, scene)
-		var mesh: Mesh = mi.mesh
-		var fixed := Measure.rest_space(mesh, skin, sk, bind_bone)
-		if not fixed.is_empty():
-			mesh = fixed.mesh
-			skin = fixed.skin
-		var merged := Bake._merge(mesh, skin, sk, bind_bone)
+		var d := _dressed(b)
+		var scene: Node = d.scene
+		var sk: Skeleton3D = d.sk
+		var skin: Skin = d.skin
+		var bind_bone: PackedInt32Array = d.bind_bone
+		var root_xf: Transform3D = d.root_xf
+		var merged: Dictionary = d.merged
 		var pairs := covered(merged)
 		var clips := Build.mh_clips(data, b)
 		var want := {}
