@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-02T01:31:36.866Z",
+  "updated": "2026-12-02T01:31:40.496Z",
   "phases": [
     {
       "id": "P0",
@@ -29227,11 +29227,14 @@
       "agent": "builder",
       "priority": 1,
       "kind": "bug",
-      "status": "todo",
+      "status": "done",
       "attempts": 0,
       "notes": [],
       "created": "2026-12-02T01:26:57.611Z",
-      "type": "bug"
+      "type": "bug",
+      "done": "2026-12-02T01:31:40.478Z",
+      "summary": "The facade kinds declare a wall pivot and have asset library entries, so test_props judges them by the intake's wall rule; the one-definition check also checks the library entry and pivot. GODOT_TEST_ONLY=test_props,test_dressing 11 of 11 (merged with P2-772).",
+      "commit": "c2c1e879c"
     }
   ]
 }
