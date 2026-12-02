@@ -1,6 +1,6 @@
 # Blender tasks (saved list, not yet in the backlog)
 
-Owner 2026-12-02: "i dont want code where we are using code to make and build things as a compromise, because we have blender we can do some things ... save them, will create them when needed". Blender 5 runs headless on this Mac (/opt/homebrew/bin/blender) and the Blender MCP is connected. Each row below becomes a backlog task only when the owner asks (`task.mjs add`), so nothing here runs yet.
+Owner 2026-12-02: "i dont want code where we are using code to make and build things as a compromise, because we have blender we can do some things ... save them, will create them when needed". Blender 5 runs headless on this Mac (/opt/homebrew/bin/blender) and the Blender MCP is connected. Each row below becomes a backlog task only when the owner asks (`task.mjs add`), so nothing here runs yet. Owner 2026-12-02: none of these are built as a code makeshift meanwhile; the code version stays as it is until its Blender row runs.
 
 How every Blender task works (so the game stays data driven and checkable):
 - A script in `tools/<area>/*_blender.py` builds or bakes the asset; a node wrapper runs it headless and is the one command (as `mh_dress.mjs --author`, `trim_bake.mjs`, `vehicles/convert.mjs` do today). The MCP is for looking and trying; the committed asset always comes from the script, so it can be rebuilt.
