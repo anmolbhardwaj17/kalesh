@@ -28,7 +28,9 @@ const LIGHTS := [Vector3(-0.74, 3.6, 0.0), Vector3(0.74, 3.6, 0.0)]
 ## red sandstone of the Chowk the amber light made the night frame one warm colour (cast 0.68 at pd02_west_fronts); a
 ## 7.5 m reach keeps dark paving between posts 12 to 15 m apart (pool over midway 4 to 22 at 4 to 20 m). P2-565: a
 ## whiter LED (1.0, 0.93, 0.86): at (1.0, 0.9, 0.8) the sandstone of the Chowk mouth still read one red-orange tone.
-const LIGHT := {"energy": 1.4, "range": 7.5, "color": Color(1.0, 0.93, 0.86)}
+## P2-308 (judge review 2 v04: the globes bright white discs over barely lit paving): 2.6 over 9 m, a pool round each
+## post's foot (the posts 12 to 15 m apart still leave a darker band midway).
+const LIGHT := {"energy": 2.6, "range": 9.0, "color": Color(1.0, 0.93, 0.86)}
 const WARM := Color(1.0, 0.86, 0.64)
 ## The crook of an arm (x out from the post, y): the rise beside the post, the half circle, the drop to the lantern.
 const ARM_X0 := 0.14
