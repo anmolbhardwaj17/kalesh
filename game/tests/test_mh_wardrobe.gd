@@ -98,6 +98,12 @@ func test_family_rows_keep_the_triangle_caps() -> void:
 		var tris: PackedInt32Array = meta.get("lod_tris", PackedInt32Array())
 		var hair: PackedInt32Array = meta.get("hair_tris", PackedInt32Array())
 		print("P2-707 tris %s (%s): near %s, mid %s, far %s; hair surface (every style, one drawn a person) %s" % [b.id, b.family, tris[0] if tris.size() > 0 else -1, tris[1] if tris.size() > 1 else -1, tris[2] if tris.size() > 2 else -1, str(hair)])
+		# (P2-768, decisions 2026-12-02) a dressed street row asks its far level for the middle ceiling, so its far
+		# level is the middle mesh again (no headless men at 60 m): the far cap is then the middle one, never above mid
+		var asked: Array = b.get("lods", [])
+		var far_is_mid: bool = asked.size() > 2 and int((asked[2] as Dictionary).get("tris", 0)) > CAPS[2]
 		for i in mini(tris.size(), CAPS.size()):
 			var cap: int = WHOLE_TEE_NEAR if i == 0 and whole.has(str(b.get("outfit", ""))) else CAPS[i]
+			if i == 2 and far_is_mid:
+				cap = mini(CAPS[1], tris[1])
 			t.ok(tris[i] <= cap, "%s level %d: %d triangles, %d or less" % [b.id, i, tris[i], cap])
