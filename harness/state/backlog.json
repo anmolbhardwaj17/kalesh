@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-02T08:57:41.876Z",
+  "updated": "2026-12-02T10:02:00.240Z",
   "phases": [
     {
       "id": "P0",
@@ -29608,12 +29608,15 @@
       "agent": "builder",
       "priority": 1,
       "kind": "bug",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-12-02T08:57:07.553Z",
       "type": "bug",
-      "started": "2026-12-02T08:57:41.876Z"
+      "started": "2026-12-02T08:57:41.876Z",
+      "done": "2026-12-02T10:02:00.219Z",
+      "summary": "The forecourt man drew m_slick (elvs_grump_hair), tagged a men's style but fitted on the crowd body as a blunt shell over the ears to the nape: a bob at 2 to 5 m; 274 of 1,000 old city men drew it. hair.json gets a reads field (m_slick reads f, share 0); hair_style draws only styles that read as the person's sex; men side part 0.65/0.75/1.0 and crop 0.35/0.25/0 by age. New test_no_man_draws_a_womans_cut fails before and passes after; people_forecourt_close re-shot (m_crop) and now fails on any wrong-sex cut in a close shot. Orchestrator reran test_people_hair, test_people_looks, test_people after merging main; builder vitest 3,235 passed, typecheck ok; godot suite under load: one unrelated loft timing test over by 0.6 ms. Punch rows 104 and 105.",
+      "commit": "d0d7d0c02"
     }
   ]
 }
