@@ -56,6 +56,10 @@ static func run(city: Node, o: Dictionary) -> Dictionary:
 			goods[Vector2i(roundi(q.x * 10.0), roundi(q.z * 10.0))] = gk
 	for key: Vector2i in DoorGoods.placed:
 		goods[key] = DoorGoods.placed[key]
+	# (P2-562) {modules: true} with at and radiusM: every ground floor module near the point by id and design (what
+	# draws a shutter that the census does not count as a shop)
+	if o.get("modules", false) and at is Array and r2 > 0.0:
+		rep["modules"] = _modules(b.root as Node, lib, Vector2(float(at[0]), float(at[1])), r2)
 	for n: Node in (b.root as Node).get_children():
 		var mmi := n as MultiMeshInstance3D
 		if mmi == null or not mmi.has_meta("module") or mmi.multimesh == null:
@@ -102,3 +106,22 @@ static func run(city: Node, o: Dictionary) -> Dictionary:
 			"share": snappedf(float(opened[k]) / float(n_shops), 0.001), "openByKit": kit_open[k], "lampsKept": kept[k]})
 	rep["pool"] = bool(lib.shop_pool)
 	return {"ok": true, "result": rep}
+
+
+## (P2-562) The module counts near a point: {"<module id> <design>": n} for the instances under 6 m up from the lowest one
+## (the ground floor bays and what hangs on them).
+static func _modules(root: Node, lib: RefCounted, at: Vector2, r2: float) -> Dictionary:
+	var out := {}
+	for n: Node in root.get_children():
+		var mmi := n as MultiMeshInstance3D
+		if mmi == null or mmi.multimesh == null:
+			continue
+		var mid := str(mmi.get_meta("module", mmi.name))
+		var mm := mmi.multimesh
+		for i in mm.instance_count:
+			var p := mmi.global_transform * mm.get_instance_transform(i).origin
+			if Vector2(p.x - at.x, p.z - at.y).length_squared() > r2:
+				continue
+			var k := "%s %s" % [mid, str(lib.design_of.get(mid, "?"))]
+			out[k] = int(out.get(k, 0)) + 1
+	return out

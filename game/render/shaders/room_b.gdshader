@@ -23,7 +23,9 @@ uniform int net_flags[16];
 // (P2-466, look checks) --room-force=<room> draws that room's net in every folded shop (module_library.gd)
 uniform int room_force = -1;
 uniform sampler2D kit_noise : filter_linear_mipmap, repeat_enable;
-const int ROOM_N = 14;
+// (P2-562) interior_rooms.gd ROOMS.size(): the night image of room r is layer r + ROOM_N (P2-466 added shoes as the
+// fifteenth room and left 14 here, so every night room showed the previous room's night image; test_shop_hours.gd checks)
+const int ROOM_N = 15;
 const int PROP = 5;
 
 varying vec3 r_h;
