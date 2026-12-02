@@ -8859,47 +8859,65 @@
     },
     {
       "id": "stand_lamp",
-      "task": "P2-774",
+      "task": "P2-780",
       "date": "2026-12-02",
       "scorer": "critic",
       "verified": true,
-      "by": "verifier P2-774 ac2fbb9",
-      "commit": "ac2fbb9",
+      "by": "verifier P2-780 42d9119",
+      "commit": "42d9119",
       "source": {
-        "report": "harness/data/critic/P2-774/2026-12-02.json",
+        "report": "harness/data/critic/P2-780/2026-12-02.json",
         "role": "verifier",
-        "task": "P2-774",
-        "commit": "ac2fbb9"
+        "task": "P2-780",
+        "commit": "42d9119"
       },
       "sheet": "harness/reports/reality/stand_lamp.jpg",
       "refs": [],
       "scores": {
         "shape": 7.5,
         "size": 7.5,
-        "material": 7,
-        "wear": 6.5,
-        "detail": 7,
+        "material": 7.5,
+        "wear": 7,
+        "detail": 7.5,
         "mounting": 7.5,
-        "light": 6.5,
-        "game": 7
+        "light": 7.5,
+        "game": 8
       },
       "why": {
-        "shape": "one pole, a swan arm with a bar lamp on each side, like the twin kerb mast on this road (p774r2_lamp_3m_night",
-        "size": "pole about 7 m, bars about 1 m, in line with the neighbouring masts (p774r2_lamp_10m_night",
-        "material": "smooth grey pole and plain white bars, no relief or fitting detail, no cable or box at the foot (p774r2_lamp_3m_night",
-        "wear": "the pole and bracket are clean as new with no dust, scuffs or paint wear beside a worn board 3 m away (p774r2_lamp_3m_night",
-        "detail": "two bar heads and an arm only, no cable, no clamp or box, no foot plate (p774r2_lamp_3m_night",
-        "mounting": "stands in the ground behind the railing, the arm reaches over it, base hidden by the railing so it reads as set in the ground (p774r2_lamp_3m_night",
-        "light": "the heads glow white and bright, but the ground pool under them is faint and the autos of the rank stay dim; the glow is not what lights the footpath (p774r2_lamp_10m_night",
-        "game": "reads as a street lamp over the rank from 10 m (p774r2_lamp_10m_night"
+        "shape": "one pole, swan arm, a bar head each side, like the twin kerb mast on this road (pd01_standlamp_3m_night",
+        "size": "pole about 7 m, bars about 1 m, in line with the neighbouring masts (pd01_standlamp_10m_night",
+        "material": "grey steel with rust patches and a worn paint band at the foot, relief reads at 1.6 m (pd01_standlamp_foot_night",
+        "wear": "peeled paint, rust and dust streaks low on the pole, a scuffed foot box; the arm and bar heads above stay clean (pd01_standlamp_3m_day",
+        "detail": "foot box with a cable running to the ground, base plate, yellow and black band, a clamp on the pole (pd01_standlamp_foot_night, pd01_standlamp_3m_day",
+        "mounting": "base plate sits on the footpath, the pole stands clear of the fence, the cable meets the box and the ground with no float (pd01_standlamp_foot_night",
+        "light": "the heads glow and the footpath and auto roofs under them read lit in pd01_stand at 22:00 (rank luma: ground over road 2.73, roof over road 5.47); at 3 m the ground right under the heads is only a soft pool (pd01_standlamp_3m_night",
+        "game": "reads as the stand's lamp from 10 m and lights the rank so the stand reads at night (pd01_standlamp_10m_night, pd01_stand_p2780_night"
       },
-      "average": 7.06,
-      "meets": false,
-      "pass": false,
-      "notes": "Average 7.06, lowest line light 6.5 and wear 6.5. Next: a real pool under the heads on the footpath and the autos, a dull wear on the pole and a foot box",
-      "status": "redo",
-      "round": 1,
-      "history": []
+      "average": 7.5,
+      "meets": true,
+      "pass": true,
+      "notes": "Average 7.5, lowest line wear 7. Next: dust and grime on the arm and bar heads, a stronger pool right under the heads",
+      "status": "ok",
+      "round": 2,
+      "history": [
+        {
+          "date": "2026-12-02",
+          "scorer": "critic",
+          "by": "verifier P2-774 ac2fbb9",
+          "average": 7.06,
+          "pass": false,
+          "scores": {
+            "shape": 7.5,
+            "size": 7.5,
+            "material": 7,
+            "wear": 6.5,
+            "detail": 7,
+            "mounting": 7.5,
+            "light": 6.5,
+            "game": 7
+          }
+        }
+      ]
     }
   ]
 }
