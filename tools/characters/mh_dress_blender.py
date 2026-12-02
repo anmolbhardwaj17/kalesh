@@ -103,6 +103,28 @@ COVER_M = 0.06
 HEM_KEEP_M = 0.008
 # a skin vertex up to this far outside a garment at rest is under it too (it would show through the cloth)
 POKE_OUT_M = 0.01
+# P2-785: a shirt's turned-down collar folds over at its top, so its open edge is the collar's lower outer rim and the
+# fold line is a closed edge; the neck skin from the collar up to the jaw had its nearest cloth point on that fold,
+# behind its normal, and counted as covered (deleted on 80 percent of the bodies, and sunk and reweighted where kept):
+# a see-through gap at the jaw and neck of every o3m and o4m man at 1 to 2.5 m. For a garment with `collar`
+# (wardrobe.json), at the neck (skin above the neck bone's base less NECK_BAND_M) skin is under it only when the cloth
+# lies over it: a ray along its outward normal, from POKE_OUT_M inside, meets the garment within COVER_M. NECK['z'] is
+# set per body by dress() from the rig. Only collar garments: on every outfit the ray test also frees 60 to 180 neck
+# base vertices under tees and the kameez, whose necks were clean (they would all need a new dress and poke check).
+NECK_BAND_M = 0.04
+NECK = {'z': None}
+
+
+def bare_neck(cl, co, n):
+    """(P2-785) True when skin at `co` (world, outward normal `n`) is at the neck and no cloth of `cl` lies over it."""
+    if not cl.collar or NECK['z'] is None or n is None or co.z < NECK['z'] - NECK_BAND_M:
+        return False
+    hit = cl.tree.ray_cast(co - n * POKE_OUT_M, n, COVER_M + POKE_OUT_M)
+    return hit[0] is None
+
+
+def set_neck(rig):
+    NECK['z'] = (rig.matrix_world @ rig.data.bones['neck_01'].head_local).z if rig and 'neck_01' in rig.data.bones else None
 
 
 def covered(human, clothes):
@@ -117,8 +139,10 @@ def covered(human, clothes):
         kd.balance()
         trees.append((cl, kd))
     out = set()
+    rot = mw.to_3x3()
     for v in me.vertices:
         co = mw @ v.co
+        n = (rot @ v.normal).normalized()
         for cl, kd in trees:
             hit = cl.tree.find_nearest(co, COVER_M)
             if hit[0] is None:
@@ -128,6 +152,8 @@ def covered(human, clothes):
             if d >= POKE_OUT_M:
                 continue
             if cl.hem and kd.find(hit[0])[2] < HEM_KEEP_M:
+                continue
+            if bare_neck(cl, co, n):
                 continue
             # P2-706 round 2: skin beyond an opening (the chest in a tee's scoop collar, the arm past a sleeve end) has
             # its nearest point on the open edge and lies off to its side: it shows, so it is never taken (taken, it
@@ -192,6 +218,7 @@ def shown_deleted(human, clothes, cand):
         trees.append((cl, kd))
     out = set()
     verts = human.data.vertices
+    rot = mw.to_3x3()
     for i in cand:
         co = mw @ verts[i].co
         best = None
@@ -204,7 +231,7 @@ def shown_deleted(human, clothes, cand):
         hit, cl, kd = best
         off = co - hit[0]
         d = off.dot(hit[1])
-        if beyond_opening(cl, hit, off, d) or (cl.hem and kd.find(hit[0])[2] < HEM_KEEP_M):
+        if beyond_opening(cl, hit, off, d) or (cl.hem and kd.find(hit[0])[2] < HEM_KEEP_M) or bare_neck(cl, co, (rot @ verts[i].normal).normalized()):
             out.add(i)
     return out
 
@@ -612,6 +639,7 @@ class Cloth:
         cw = c.matrix_world
         self.obj = c
         self.mouth = c['kalesh_slot'] == 'feet'
+        self.collar = bool(c.get('kalesh_collar'))
         self.pts = [cw @ v.co for v in c.data.vertices]
         self.polys = [list(p.vertices) for p in c.data.polygons]
         self.tree = BVHTree.FromPolygons(self.pts, self.polys)
@@ -638,11 +666,14 @@ class Cloth:
         rot = cw.to_3x3()
         self.nrm = [(rot @ v.normal).normalized() for v in c.data.vertices]
 
-    def under(self, co):
+    def under(self, co, n=None):
         # in a fold (the crotch between two thighs that touch) the nearest face can belong to the far side of the fold
         # and face the skin: the skin is still under the cloth when it is behind its nearest garment vertex (not a hem
         # vertex, but a shoe's mouth counts: the instep in it is under the trousers' hem) within VERTEX_COVER_M, the
         # measure test_mh_dress.gd pairs skin and cloth by
+        # P2-785: neck skin with no cloth over it (above a turned-down collar) is never under it
+        if bare_neck(self, co, n):
+            return None
         p, i, dist = self.kd.find(co)
         if p is not None and dist < VERTEX_COVER_M and (i not in self.hem or self.mouth) and (co - p).dot(self.nrm[i]) <= 0.0:
             return (p, self.nrm[i], None, dist)
@@ -684,9 +715,10 @@ def sink(human, clothes):
     moved = 0
     for v in me.vertices:
         co = mw @ v.co
+        n = (mw.to_3x3() @ v.normal).normalized()
         for cl, depth in cloths:
-            if cl.under(co):
-                v.co = inv @ (co - (mw.to_3x3() @ v.normal).normalized() * depth)
+            if cl.under(co, n):
+                v.co = inv @ (co - n * depth)
                 moved += 1
                 break
     me.update()
@@ -719,11 +751,13 @@ def transfer_weights(human, clothes, rig):
     groups = {g.name: g for g in human.vertex_groups}
     bone_index = {g.index: g.name for g in human.vertex_groups if g.name in bones}
     moved = 0
+    rot = mw.to_3x3()
     for v in me.vertices:
         co = mw @ v.co
+        n = (rot @ v.normal).normalized()
         best = None
         for cl in cloths:
-            if cl.under(co):
+            if cl.under(co, n):
                 d = cl.kd.find(co)[2]
                 if best is None or d < best[0]:
                     best = (d, cl)
@@ -1199,6 +1233,7 @@ def outward_polys(c, rig):
 def dress(body, outfit, extra=None, probe=False, keep=None):
     t0 = time.time()
     human, rig = recreate(body['settings'])
+    set_neck(rig)
     before = len(evaluated_points(human))
     clothes = []
     for g in outfit['garments']:
@@ -1218,6 +1253,7 @@ def dress(body, outfit, extra=None, probe=False, keep=None):
         c['kalesh_raw'] = bool(g.get('raw'))
         c['kalesh_skirt'] = bool(g.get('skirt'))
         c['kalesh_shell'] = bool(g.get('shell'))
+        c['kalesh_collar'] = bool(g.get('collar'))
         if g.get('skirt'):
             # run 4: the cloth hangs from the widest point above it on every body (rehang), then the skirt's weights
             flatten_nipples(c, rig)
