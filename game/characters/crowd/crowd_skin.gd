@@ -14,6 +14,9 @@ const CLOTH_FRAMES := "res://characters/crowd/skin/cloth_array.json"
 ## P2-707 round 5: the garments' own pack albedo (tools/characters/mh_cloth.mjs), drawn by each layer's keep share
 const CLOTH_ALBEDO := "res://characters/crowd/skin/cloth_albedo.png"
 static var _cloth_uv: PackedVector4Array = PackedVector4Array()
+## P2-712 run 3: the cloth layers the shader takes (crowd_body.gdshaderinc cloth_uv). A garment's layer rides in rest.w
+## as slot + layer / 32 (15 at most); an outfit past 15 carries its layers less the row's clothBase (cloth_base)
+const CLOTH_LAYERS := 32
 const SKIN_MICRO := "res://characters/crowd/skin/skin_micro.png"
 ## (P2-705) the brows and lash line on the MakeHuman UV and the crop they cover (tools/characters/mh_face.mjs)
 const FACE_MASK := "res://characters/crowd/skin/face_mask.png"
@@ -39,6 +42,7 @@ static func setup(mat: ShaderMaterial, built: Dictionary, id: String, rest_heigh
 			mat.set_shader_parameter("cloth_tex", load(CLOTH_TEX))
 			mat.set_shader_parameter("cloth_on", 1.0)
 			mat.set_shader_parameter("cloth_uv", cloth_uv())
+			mat.set_shader_parameter("cloth_base", float(built.get("clothBase", 0)))
 			if ResourceLoader.exists(CLOTH_ALBEDO):
 				mat.set_shader_parameter("cloth_albedo", load(CLOTH_ALBEDO))
 		if ResourceLoader.exists(SKIN_MICRO):
@@ -141,19 +145,19 @@ static func face_crop() -> Vector4:
 	return Vector4(float(c[0]), float(c[1]), float(c[2]), float(c[3]))
 
 
-## (P2-707 round 3) The cloth layers' UV frames for the shader's cloth_uv (16 vec4: x the metres a UV unit spans, yz the
+## (P2-707 round 3) The cloth layers' UV frames for the shader's cloth_uv (CLOTH_LAYERS vec4: x the metres a UV unit spans, yz the
 ## UV direction of the garment's up, w the pack albedo's share; round 5), read once from cloth_array.json; a missing layer gets 1 m and v down.
 static func cloth_uv() -> PackedVector4Array:
-	if _cloth_uv.size() == 16:
+	if _cloth_uv.size() == CLOTH_LAYERS:
 		return _cloth_uv
 	var out := PackedVector4Array()
-	out.resize(16)
-	for i in 16:
+	out.resize(CLOTH_LAYERS)
+	for i in CLOTH_LAYERS:
 		out[i] = Vector4(1.0, 0.0, -1.0, 0.0)
 	var d: Variant = JSON.parse_string(FileAccess.get_file_as_string(CLOTH_FRAMES)) if FileAccess.file_exists(CLOTH_FRAMES) else null
 	if d is Dictionary:
 		var layers: Array = (d as Dictionary).get("layers", [])
-		for i in mini(layers.size(), 16):
+		for i in mini(layers.size(), CLOTH_LAYERS):
 			var l: Dictionary = layers[i]
 			var up: Array = l.get("up", [0.0, -1.0])
 			# round 5: w the pack albedo's share (keep); x negative when the garment's UV takes no pattern

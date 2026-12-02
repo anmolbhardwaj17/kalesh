@@ -36,6 +36,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { deliveryDir, mhImport } from './crowd_build.mjs';
+import { paintMaps } from './mh_author_maps.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 export const BLENDER = process.env.BLENDER || '/opt/homebrew/bin/blender';
@@ -49,7 +50,16 @@ const CREDITS = 'game/data/credits.json';
 const HAIR = 'game/data/people/hair.json';
 // the heaviest hair style's near level triangles (P2-706 acceptance)
 export const HAIR_TRIS = 4000;
-export const USAGE = 'usage: node tools/characters/mh_dress.mjs [--bodies a,b] [--outfits a,b] [--check-only] [--no-rows] [--help]';
+export const USAGE = 'usage: node tools/characters/mh_dress.mjs [--bodies a,b] [--outfits a,b] [--check-only] [--no-rows] [--author kurta_m,pyjama_m] [--help]';
+// P2-712: the garments this repo authors itself (tools/characters/mh_author_blender.py), shaped over the `on` body of
+// the delivery and written as MPFB garments into AUTHORED/clothes/<asset> (pack 'kalesh' in wardrobe.json), so the
+// dress run fits them to every body like a pack item. kind picks the shaping; the rest are its dials (m: metres a UV unit).
+export const AUTHORED = path.join(ROOT, 'tools/characters/authored');
+export const AUTHORED_PACK = 'kalesh';
+export const AUTHOR_GARMENTS = {
+  kurta_m: { kind: 'kurta', asset: 'kalesh_kurta_long', on: 'male', m: 2, hem_over_knee: 0, slit_below_hip: 0.06, flare: 0.1, skirt_rings: 9 },
+  pyjama_m: { kind: 'pyjama', asset: 'kalesh_pyjama_straight', on: 'male', m: 2, leg_radius: 0.068, hem_over_ankle: 0.035 },
+};
 export const GAP_MM = 1;
 export const NEAR_TRIS = 30000;
 export const SLOTS = ['top', 'bottom', 'feet', 'over', 'head', 'hand'];
@@ -131,7 +141,7 @@ const readJson = (rel, root = ROOT) => JSON.parse(fs.readFileSync(path.join(root
 
 /** Parses the flags; {error} on a flag it does not know. */
 export function parseArgs(argv) {
-  const out = { bodies: [], outfits: [], checkOnly: false, rows: true, help: false };
+  const out = { bodies: [], outfits: [], checkOnly: false, rows: true, help: false, author: [] };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === '--help' || a === '-h') out.help = true;
@@ -139,6 +149,11 @@ export function parseArgs(argv) {
     else if (a === '--no-rows') out.rows = false;
     else if (a === '--bodies' && argv[i + 1] && !argv[i + 1].startsWith('--')) { out.bodies = argv[++i].split(',').filter(Boolean); out.rows = false; }
     else if (a === '--outfits' && argv[i + 1] && !argv[i + 1].startsWith('--')) out.outfits = argv[++i].split(',').filter(Boolean);
+    else if (a === '--author' && argv[i + 1] && !argv[i + 1].startsWith('--')) {
+      out.author = argv[++i].split(',').filter(Boolean);
+      const bad = out.author.filter((id) => !AUTHOR_GARMENTS[id]);
+      if (bad.length) return { error: `--author: no authored garment ${bad.join(', ')} (${Object.keys(AUTHOR_GARMENTS).join(', ')})` };
+    }
     else return { error: `unknown or incomplete flag ${a}` };
   }
   return out;
@@ -208,13 +223,32 @@ export function outfitsFor(wardrobe, b, only = []) {
 }
 
 /** (P2-707) The garments of an outfit for the Blender job: a `tucked` top under the bottom (layers 0 and 1). */
+/**
+ * (P2-712 run 3) The cloth layer offset of an outfit: a garment's layer rides in rest.w as slot + layer / 32 and must
+ * stay under the next slot (15 at most), so an outfit with a layer over 15 carries each layer less this base (its
+ * row's `clothBase`, crowd_body.gdshaderinc cloth_base). Throws when its layers span more than 15.
+ */
+export function clothBase(wardrobe, o) {
+  const ts = o.items.map((id) => wardrobe.items.find((r) => r.id === id)).filter((r) => r && r.layer !== false).map((r) => wardrobe.items.indexOf(r) + 1);
+  if (!ts.length) return 0;
+  const base = Math.max(0, Math.max(...ts) - 15);
+  if (base > 0 && Math.min(...ts) <= base) throw new Error(`outfit ${o.id}: cloth layers ${ts.join(', ')} span more than 15`);
+  return base;
+}
+
 export function garmentJob(wardrobe, o, mhcloOf) {
   const item = (id) => wardrobe.items.find((r) => r.id === id);
   const tucked = o.items.some((id) => item(id)?.tucked);
   return o.items.map((id) => {
     const r = item(id);
     // round 2: the garment's layer of the cloth texture array (tools/characters/mh_cloth.mjs: wardrobe order + 1)
-    const g = { id, slot: r.slot, mhclo: mhcloOf(r), tex: wardrobe.items.indexOf(r) + 1 };
+    // P2-712 run 2: the layer rides in rest.w as slot + layer / 32 (crowd_body.gdshaderinc), so layer 16 reads as the
+    // next slot (the 16th garment, the pyjama, drew in the shoe colour); a row with `layer: false` draws no cloth layer
+    // (its look colour and the code folds). Run 3: an outfit whose layers run past 15 carries them as layer - its
+    // clothBase (the row's `clothBase`, the shader's uniform cloth_base), so any 15 consecutive layers fit
+    const base = clothBase(wardrobe, o);
+    const t = r.layer === false ? 0 : wardrobe.items.indexOf(r) + 1;
+    const g = { id, slot: r.slot, mhclo: mhcloOf(r), tex: t > 0 ? t - base : 0 };
     if (r.subdiv) g.subdiv = r.subdiv;
     // round 2: a dense pack garment (the logo tee's modelled folds, 10,281 triangles) is decimated to `tris` once
     if (r.tris) g.tris = r.tris;
@@ -223,6 +257,8 @@ export function garmentJob(wardrobe, o, mhcloOf) {
     // round 5 (control test: the raw pack tee on the plain body is clean; our push, flare and hem smoothing tore its
     // sleeve rolls and flared its hem): a `raw` garment keeps MPFB's fit as it is, the skin under it sinks instead
     if (r.raw) g.raw = true;
+    // P2-712 run 2: an authored kurta's skirt hangs from the hips as one panel front and back (mh_dress_blender.py skirt_weights)
+    if (r.skirt) g.skirt = true;
     if (tucked && r.slot === 'top') g.layer = 0;
     if (tucked && r.slot === 'bottom') g.layer = 1;
     return g;
@@ -246,6 +282,10 @@ export function outfitRows(bodies, wardrobe, only = []) {
     const prev = (bodies.bodies || []).find((r) => r.id === `${b.id}_${o.id}`);
     const row = { ...b, id: `${b.id}_${o.id}`, body: b.id, outfit: o.id, weight: prev?.weight ?? 0 };
     if (o.family) row.family = o.family;
+    // P2-712 run 3: the outfit's cloth layer offset (clothBase)
+    const cb = clothBase(wardrobe, o);
+    if (cb > 0) row.clothBase = cb;
+    else delete row.clothBase;
     // the near level keeps the whole dressed mesh (body less the skin under the cloth, plus the garments), or (P2-707)
     // the outfit's `near` ceiling
     if (Array.isArray(b.lods) && b.lods.length) row.lods = b.lods.map((l, i) => (i === 0 ? { ...l, tris: o.near || Math.max(l.tris, NEAR_TRIS) } : l));
@@ -279,6 +319,8 @@ export function upsertRows(bodies, rows) {
 function unzipPack(dir, licences, pack) {
   const p = (licences.packs || []).find((x) => x.pack === pack);
   if (!p) throw new Error(`pack ${pack} is not in mh_licences.json`);
+  // P2-712: the garments this repo authors (mh_dress.mjs --author) are committed, not zipped
+  if (pack === AUTHORED_PACK) return AUTHORED;
   const to = path.join(CACHE, pack);
   if (fs.existsSync(path.join(to, 'clothes')) || fs.existsSync(path.join(to, 'hair'))) return to;
   fs.mkdirSync(to, { recursive: true });
@@ -287,10 +329,45 @@ function unzipPack(dir, licences, pack) {
   return to;
 }
 
-function main() {
+/** (P2-712) The Blender job of --author: the garments' dials, each on the settings of its `on` body. */
+export function authorJob(ids, manifest) {
+  const on = AUTHOR_GARMENTS[ids[0]].on;
+  const f = manifest.files.find((x) => baseOf(x.name) === on);
+  if (!f) throw new Error(`no body ${on} in the manifest`);
+  if (ids.some((id) => AUTHOR_GARMENTS[id].on !== on)) throw new Error('--author: one run authors on one body');
+  return { settings: f.settings, garments: ids.map((id) => ({ id, ...AUTHOR_GARMENTS[id], name: AUTHOR_GARMENTS[id].asset,
+    dir: path.join(AUTHORED, 'clothes', AUTHOR_GARMENTS[id].asset), author: 'Kalesh', licence: 'CC0' })) };
+}
+
+async function author(args) {
+  const t0 = Date.now();
+  const dir = deliveryDir(ROOT);
+  const manifest = JSON.parse(fs.readFileSync(path.join(dir, 'manifest.json'), 'utf8'));
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'mh_author_'));
+  fs.writeFileSync(path.join(tmp, 'job.json'), JSON.stringify(authorJob(args.author, manifest)));
+  const r = spawnSync(BLENDER, ['-b', '-P', path.join(ROOT, 'tools/characters/mh_author_blender.py'), '--', path.join(tmp, 'job.json'), path.join(tmp, 'out.json')],
+    { cwd: ROOT, encoding: 'utf8', timeout: 1800000, maxBuffer: 64 * 1024 * 1024 });
+  if (!fs.existsSync(path.join(tmp, 'out.json'))) { console.log(`mh_dress: author failed (exit ${r.status})\n${(r.stdout + r.stderr).slice(-3000)}`); process.exit(1); }
+  const res = JSON.parse(fs.readFileSync(path.join(tmp, 'out.json'), 'utf8'));
+  fs.rmSync(tmp, { recursive: true, force: true });
+  for (const g of res.rows) {
+    g.mhclo = path.relative(ROOT, g.mhclo);
+    fs.writeFileSync(path.join(ROOT, path.dirname(g.mhclo), 'layout.json'), `${JSON.stringify(g, null, 2)}\n`);
+    console.log(`author ${g.id}: ${g.mhclo} ${g.vertices} v ${g.tris} tris, ${g.deleteVerts} skin vertices in its delete group, round trip on its own body ${g.roundTripMm} mm`);
+  }
+  // run 2: each garment's own maps (a diffuse of its weave, folds, placket, collar band and hem stitches) and .mhmat
+  for (const g of res.rows) {
+    const m = await paintMaps(path.join(ROOT, path.dirname(g.mhclo)), g, AUTHOR_GARMENTS[g.id]);
+    console.log(`maps ${g.id}: ${m.files.join(', ')} (${m.size} px, ${m.features.join(', ')})`);
+  }
+  console.log(`mh_dress: ${res.rows.length} garments authored in ${((Date.now() - t0) / 1000).toFixed(1)} s`);
+}
+
+async function main() {
   const args = parseArgs(process.argv.slice(2));
   if (args.error) { console.log(`mh_dress: ${args.error}\n${USAGE}`); process.exit(2); }
   if (args.help) { console.log(USAGE); process.exit(0); }
+  if (args.author.length) { await author(args); return; }
   const t0 = Date.now();
   const dir = deliveryDir(ROOT);
   if (!fs.existsSync(path.join(dir, 'manifest.json'))) { console.log(`mh_dress: failed (no ${dir}/manifest.json; the MakeHuman delivery is gitignored, main checkout only)`); process.exit(1); }

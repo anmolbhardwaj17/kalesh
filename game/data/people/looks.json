@@ -317,9 +317,11 @@
     {
       "id": "kurta_pyjama",
       "sex": "m",
-      "look": "kurta",
-      "weight": 0,
-      "pending": "P2-714"
+      "look": "kurta_pyjama",
+      "outfits": [
+        "o8m"
+      ],
+      "weight": 1
     },
     {
       "id": "pathani_suit",
@@ -734,7 +736,6 @@
           "m/elder": {
             "shirt_trousers": 38,
             "tee_trousers": 3,
-            "kurta_pyjama": 42,
             "dhoti_kurta": 8,
             "pathani_suit": 6,
             "lungi_vest": 3
@@ -1035,6 +1036,75 @@
         1.04
       ],
       "legs": 1
+    },
+    {
+      "id": "kurta_pyjama",
+      "sex": "m",
+      "weight": 0,
+      "ages": [
+        "adult",
+        "elder"
+      ],
+      "tags": [
+        "shopper",
+        "vendor"
+      ],
+      "top": [
+        "#ede8dc",
+        "#f2efe8",
+        "#d9d2bf",
+        "#c8b79a",
+        "#a9b8bf",
+        "#b9a98f",
+        "#8f9a86",
+        "#c6cfc9",
+        "#9aa6b5",
+        "#6e5a4a"
+      ],
+      "top2": [
+        "#c9c0aa"
+      ],
+      "pattern": [
+        0
+      ],
+      "collar": 1,
+      "sleeve": [
+        0.93,
+        0.97
+      ],
+      "hem": [
+        1.0,
+        1.0
+      ],
+      "bottom": [
+        "#ebe6da",
+        "#e2dccd",
+        "#d6cfbd",
+        "#c9c2b0",
+        "#6f6a62"
+      ],
+      "shoes": [
+        "#4a3328",
+        "#2f2a27"
+      ],
+      "footwear": [
+        1
+      ],
+      "face": [
+        1,
+        2,
+        0
+      ],
+      "height": [
+        1.6,
+        1.76
+      ],
+      "build": [
+        0.96,
+        1.12
+      ],
+      "legs": 2,
+      "_note": "P2-712: the colours of the authored kurta-pyjama (family kurta_pyjama, outfit o8m); weight 0 in the v1 draw. hem 1.0: the garment is real, so the v1 kurta paint on the trousers (crowd_body.gdshaderinc skirt_on) stays off; the pyjama mostly pale like the kurta, as on the walled city's streets"
     },
     {
       "id": "kurta",

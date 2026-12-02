@@ -28,6 +28,9 @@ const SILENT_DB := -55.0
 ## A one-shot's wait is its mean wait times a draw between these (keeps the count a minute inside its range).
 const WAIT_MIN := 0.68
 const WAIT_MAX := 1.58
+## A one-shot kind's first sound after a wake or a restart: this many s ahead (P2-779: restart_counting).
+const FIRST_MIN := 0.5
+const FIRST_MAX := 4.0
 
 var city: Node3D = null
 var data := {}
@@ -287,7 +290,7 @@ func _wake(zid: String, z: Dictionary) -> void:
 		layers[id] = {"player": p, "db": OFF_DB, "target": OFF_DB, "placeholder": delivered_file(id) == ""}
 	shots.clear()
 	for o: Dictionary in z.get("oneshots", []):
-		shots[str(o.id)] = {"def": o, "next": time + _rng.randf_range(0.5, 4.0), "count": 0, "times": PackedFloat32Array(), "since_reset": 0, "last": {}}
+		shots[str(o.id)] = {"def": o, "next": first_at(time, _rng), "count": 0, "times": PackedFloat32Array(), "since_reset": 0, "last": {}}
 	reset_counters()
 	print("audio: zone %s awake, %d layers, %d one-shot kinds" % [zid, layers.size(), shots.size()])
 
@@ -376,7 +379,7 @@ func _step_shots(at: Vector3, lights: Dictionary, zone_gain: float) -> void:
 		if mean == INF:
 			s.next = time + 5.0
 			continue
-		s.next = time + mean * _rng.randf_range(WAIT_MIN, WAIT_MAX)
+		s.next = next_after(time, mean, _rng)
 		if zone_gain <= 0.02:
 			continue
 		_fire(kind, s, at)
@@ -440,6 +443,27 @@ func reset_counters() -> void:
 	counted_s = 0.0
 	for kind: String in shots:
 		shots[kind].since_reset = 0
+
+
+## (P2-779) A fresh counting window as a zone's wake starts one: the counts and the silence start again and each
+## one-shot kind's next sound is drawn 0.5 to 4 s ahead, as at wake. A plain reset left each kind's wait where it stood:
+## a minute counted from an old wait's middle can hold one call of a kind that sounds 2.5 a minute (the vendor calls
+## read 0.86 to 0.88 a minute in 3 day runs of golden_pd01_people, 2.6 or 3.4 in the others). audio('events', {reset})
+## uses it; with it a 69 s window holds 2 to 4 vendor calls whatever the draws (first within 4 s, then 16 to 38 s apart).
+func restart_counting() -> void:
+	for kind: String in shots:
+		shots[kind].next = first_at(time, _rng)
+	reset_counters()
+
+
+## When a one-shot kind first sounds after a wake or a restart (s of the ambience clock). Pure (unit tested).
+static func first_at(t: float, rng: RandomNumberGenerator) -> float:
+	return t + rng.randf_range(FIRST_MIN, FIRST_MAX)
+
+
+## When a one-shot kind sounds next after sounding at t, its mean wait `mean` s. Pure (unit tested).
+static func next_after(t: float, mean: float, rng: RandomNumberGenerator) -> float:
+	return t + mean * rng.randf_range(WAIT_MIN, WAIT_MAX)
 
 
 ## The one-shot counts: {seconds (counted since the reset), kinds: {kind: {count, perMin, lastMinute, last}}}.

@@ -148,6 +148,8 @@ func _build() -> String:
 			"id": id, "meshes": r.meshes, "clips_file": clips_file, "body": body, "binds": r.binds, "bone_texels": r.bone_texels, "rest_height": r.rest_height,
 			"lod_tris": r.lod_tris, "hair_tris": r.get("hair_tris", PackedInt32Array()), "head_top": float(r.get("head_top", 0.0)), "lod_to": r.lod_to, "paint": str(b.get("paint", "look")), "sex": str(b.get("sex", "m")),
 			"stand_in": bool(b.get("standIn", false)), "weight": float(b.get("weight", 1.0)), "has_uv": r.has_uv, "albedo": str(b.get("albedo", "")), "tailor": b.get("tailor", {}), "axes": r.axes,
+			# P2-712 run 3: the outfit's cloth layer offset (bodies.json clothBase, crowd_skin.gd cloth_base)
+			"clothBase": int(b.get("clothBase", 0)),
 			"source": "Built by characters/tools/build_crowd.gd from %s" % _scene_path(b, "a"),
 		})
 		var e := ResourceSaver.save(res, out_dir + id + ".res", ResourceSaver.FLAG_COMPRESS)

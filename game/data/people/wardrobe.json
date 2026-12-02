@@ -121,10 +121,12 @@
         "teen_girl"
       ],
       "cloth": {
-        "detail": 0.1,
-        "bump": 0,
-        "ao": 0.4
-      }
+        "detail": 0.3,
+        "bump": 0.5,
+        "ao": 0.4,
+        "fabric": 0.3
+      },
+      "_note": "P2-777: the pack map is near flat (the trousers drew as smooth coloured plastic at 1.5 m): a procedural twill (fabric) and the luma's relief (bump) give it a woven face"
     },
     {
       "id": "shoes_cloth",
@@ -414,9 +416,19 @@
         "shoe"
       ],
       "fits": [
+        "female",
+        "female_heavy",
+        "female_middle",
+        "female_old",
+        "female_thin",
+        "kid_boy",
         "male",
         "male_heavy",
-        "male_middle"
+        "male_middle",
+        "male_muscle",
+        "male_old",
+        "male_thin",
+        "teen_boy"
       ],
       "cloth": {
         "keep": 0.9,
@@ -461,6 +473,87 @@
         ]
       },
       "_note": "P2-707 round 6: keep 0.5 (was 0.85) and the pack's white lining (its UV rect) erased to the shoe colour: no white patch at the ankle"
+    },
+    {
+      "id": "kurta_m",
+      "pack": "kalesh",
+      "asset": "kalesh_kurta_long",
+      "licence": "CC0",
+      "author": "Kalesh",
+      "slot": "top",
+      "hides": [
+        "torso",
+        "arm"
+      ],
+      "colour": "top",
+      "sex": "any",
+      "channels": [
+        "top"
+      ],
+      "fits": [
+        "female",
+        "female_heavy",
+        "female_middle",
+        "female_old",
+        "female_thin",
+        "kid_boy",
+        "male",
+        "male_heavy",
+        "male_middle",
+        "male_muscle",
+        "male_old",
+        "male_thin",
+        "teen_boy"
+      ],
+      "raw": true,
+      "skirt": true,
+      "cloth": {
+        "detail": 0.9,
+        "bump": 0.7,
+        "ao": 0.8,
+        "normalBlur": 6
+      },
+      "_note": "P2-712: authored in this repo (node tools/characters/mh_dress.mjs --author kurta_m,pyjama_m): a knee length kurta with side slits, a placket and a band collar; its own maps (tools/characters/mh_author_maps.mjs); the skirt hangs from the hips as one panel front and back (skirt)"
+    },
+    {
+      "id": "pyjama_m",
+      "pack": "kalesh",
+      "asset": "kalesh_pyjama_straight",
+      "licence": "CC0",
+      "author": "Kalesh",
+      "slot": "bottom",
+      "hides": [
+        "hips",
+        "leg"
+      ],
+      "colour": "bottom",
+      "sex": "any",
+      "channels": [
+        "bottom"
+      ],
+      "fits": [
+        "female",
+        "female_heavy",
+        "female_middle",
+        "female_old",
+        "female_thin",
+        "kid_boy",
+        "male",
+        "male_heavy",
+        "male_middle",
+        "male_muscle",
+        "male_old",
+        "male_thin",
+        "teen_boy"
+      ],
+      "raw": true,
+      "cloth": {
+        "detail": 0.9,
+        "bump": 0.7,
+        "ao": 0.8,
+        "normalBlur": 6
+      },
+      "_note": "P2-712: authored with the kurta by the same command; a straight pyjama with a drawstring waistband; its own maps (layer 16: outfit o8m carries clothBase 1, run 3)"
     }
   ],
   "outfits": [
@@ -620,6 +713,53 @@
       "near": 13000,
       "blends": false,
       "look": "top_jeans"
+    },
+    {
+      "id": "o8m",
+      "family": "kurta_pyjama",
+      "items": [
+        "kurta_m",
+        "pyjama_m",
+        "sandals"
+      ],
+      "sex": "m",
+      "bodies": [
+        "male",
+        "male_heavy",
+        "male_middle",
+        "male_muscle",
+        "male_old",
+        "male_thin",
+        "teen_boy",
+        "kid_boy"
+      ],
+      "near": 13000,
+      "blends": false,
+      "except": [
+        "mh_male_old"
+      ],
+      "look": "kurta_pyjama",
+      "_note": "P2-712 run 4: off the old male body (except) until its pale hip patch in a stride is fixed; the row stays built. The old city kurta-pyjama on the six adult male bodies, the teen and the kid boy (looks.json old_city shares kurta_pyjama to the m/teen and m/kid bands too)"
+    },
+    {
+      "id": "o8f",
+      "items": [
+        "kurta_m",
+        "pyjama_m",
+        "sandals"
+      ],
+      "sex": "f",
+      "bodies": [
+        "female",
+        "female_heavy",
+        "female_middle",
+        "female_old",
+        "female_thin"
+      ],
+      "near": 13000,
+      "blends": false,
+      "look": "kurta_set",
+      "_note": "P2-777: the authored kurta with its straight pyjama on the women's adult, middle-aged and elder bodies: the women's v1 Indian wear (kurta set, kurti) wears it instead of the pack tee and wool trousers with the kurta painted down them (crowd_looks_v2.gd INDIAN_OUTFIT). A stand-in for the salwar kameez of P2-715 (no dupatta, a man's band collar cut); it carries no family, so v2 still draws no salwar kameez share until P2-715"
     }
   ]
 }
