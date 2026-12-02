@@ -2148,3 +2148,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-02 21:21 [P2-788] start (attempt 1): One traffic agent stuck behind a standing bus nose after P2-769 (golden_pd01_life by day)
 - 2026-12-02 21:21 [P2-786] start (attempt 1): traffic_geo.gd:104 free_ahead out of bounds under bench('worst'): 48 to 50 SCRIPT ERRORs
 - 2026-12-02 21:22 [P2-308] deps now: P2-765, P2-756, P2-767, P2-466, P2-562, P2-565, P2-710, P2-769, P2-058, P2-772, P2-773, P2-774, P2-775, P2-675, P2-754
+- 2026-12-02 21:22 [P2-308] start (attempt 1): Golden finish punch list: review 2, then at most two batches of 15 rows [FORCED over open deps P2-710:todo: P2-710 is a cost measurement for the quiet window at the end; the look review of the street can start now. P2-479 parked for Blender (owner 2026-12-02).]
