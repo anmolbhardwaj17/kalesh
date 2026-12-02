@@ -1,0 +1,7 @@
+{
+  "_doc": "P2-756 a kit's second sign atlas for one place (punch row 73): the golden market fronts (Old Lajpat Rai Market, PD-01, Chandni Chowk) are drawn by the market kit, whose own atlas carries Janpath's names (Janpath Mobile Corner, Kitaab Kothi Janpath). Each row: the kit, the suffix of its second atlas (game/world/kits/textures/<kit>_signs_<suffix>.png, tools/kits/make_signs.mjs allSigns), the names file it takes its names from (game/data/names/<area>.json), the kit whose board look, wear, scripts and address lines it takes (`style`), and the box where the game draws it (`box`: x0, z0, x1, z1 in world metres, the golden corridor of door_goods.gd BOX): module_library.gd gives the kit's materials the atlas as kit_signs_place and the box, and the kit shader draws a board whose point lies in the box from it (surface_b.gdshaderinc in_sign_place). The cells keep the kit's own trades (the shader's sign_trade table is the kit's), so make_signs fills each cell with a name of the trade the kit's own atlas gives it.",
+  "places": {
+    "market": { "suffix": "cc", "area": "chandni_chowk_main", "style": "bazaar", "box": [1221.6, -4412.8, 1361.6, -4152.8] },
+    "hardware": { "suffix": "cc", "area": "chandni_chowk_main", "style": "bazaar", "box": [1221.6, -4412.8, 1361.6, -4152.8] }
+  }
+}

@@ -285,7 +285,10 @@ async function main() {
     groups: GROUPS,
     kits: signs,
   };
-  for (const [id, b] of Object.entries(signs)) console.log(`kit ${id}: ${id}_signs.png (${b.cells.length} boards, wear ${b.wear})`);
+  for (const [id, b] of Object.entries(signs)) {
+    console.log(`kit ${id}: ${id}_signs.png (${b.cells.length} boards, wear ${b.wear})`);
+    for (const [suf, pl] of Object.entries(b.places || {})) console.log(`kit ${id}: ${id}_signs_${suf}.png (${pl.cells.length} boards, names ${pl.area}, look ${pl.style})`);
+  }
   fs.writeFileSync(path.join(OUT, 'boards.json'), JSON.stringify(boards, null, 1) + '\n');
   fs.writeFileSync(path.join(OUT, 'board_trades.json'), JSON.stringify(boardTrades(signs)) + '\n');
 }
