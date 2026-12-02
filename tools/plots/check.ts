@@ -50,9 +50,15 @@ export class ItemIndex {
   readonly feet = new Map<string, [number, Footprint][]>();
   readonly walls = new Map<string, XZ[]>();
   readonly list: (Footprint | null)[];
+  /** The plan's items (P2-774: a queue asks its head's way out). */
+  readonly props: Prop[];
+  /** Each item's queue row id (Prop.queue, P2-774). */
+  readonly queues: (string | undefined)[];
 
   constructor(plan: Plan) {
     this.list = plan.props.map(footprintOf);
+    this.props = plan.props;
+    this.queues = plan.props.map((p) => p.queue);
     this.list.forEach((f, i) => {
       if (!f) return;
       const r = Math.hypot(f.hu, f.hv);
@@ -75,10 +81,11 @@ export class ItemIndex {
     }
   }
 
-  /** Is the point inside another item's footprint (not `self`) or within `wallPad` of a wall? */
-  blocked(x: number, z: number, self: number, pad: number, wallPad: number): boolean {
+  /** Is the point inside another item's footprint (not `self`, nor an item of the queue `queue`) or within `wallPad`
+   * of a wall? */
+  blocked(x: number, z: number, self: number, pad: number, wallPad: number, queue?: string): boolean {
     const k = `${Math.floor(x / this.cell)},${Math.floor(z / this.cell)}`;
-    for (const [i, f] of this.feet.get(k) ?? []) if (i !== self && inFoot(f, x, z, pad)) return true;
+    for (const [i, f] of this.feet.get(k) ?? []) if (i !== self && !(queue && this.queues[i] === queue) && inFoot(f, x, z, pad)) return true;
     for (let a = -1; a <= 1; a++) {
       for (let b = -1; b <= 1; b++) {
         for (const p of this.walls.get(`${Math.floor(x / this.cell) + a},${Math.floor(z / this.cell) + b}`) ?? []) {
@@ -87,6 +94,13 @@ export class ItemIndex {
       }
     }
     return false;
+  }
+
+  /** The index of an item of the queue `queue` (not `self`) whose footprint holds the point, or -1 (P2-774). */
+  queueAt(x: number, z: number, self: number, queue: string): number {
+    const k = `${Math.floor(x / this.cell)},${Math.floor(z / this.cell)}`;
+    for (const [i, f] of this.feet.get(k) ?? []) if (i !== self && this.queues[i] === queue && inFoot(f, x, z, 0)) return i;
+    return -1;
   }
 
   near(f: Footprint): [number, Footprint][] {
@@ -189,6 +203,38 @@ export function exitOf(inp: PlanInput, p: Prop, self: number, idx: ItemIndex, rf
   const dirs: XZ[] = [[f.fx, f.fz], [-f.fx, -f.fz]];
   // a stand's queue along the kerb pulls out sideways, and so does a pinned row (P2-161: a rank, a parallel row)
   if (p.by === 'stand' || p.by === 'row') dirs.push([-f.fz, f.fx], [f.fz, -f.fx]);
+  // (P2-774) a queue rank empties in order: a vehicle drives forward past the ones ahead of it (only its own queue
+  // may stand in its way, the side rail keeps it in line); when the corridor to the head is clear, it leaves as the
+  // head does
+  if (p.queue) {
+    let head = -1;
+    let clear = 0;
+    let ok = true;
+    let done = false;
+    for (let t = f.hu + 0.3; t <= f.hu + 80 && ok && !done; t += 0.5) {
+      let hit = -1;
+      for (const lat of [-f.hv * 0.5, 0, f.hv * 0.5]) {
+        const x = f.x + f.fx * t - f.fz * lat;
+        const z = f.z + f.fz * t + f.fx * lat;
+        const c = cellOf(g, x, z);
+        const k = c < 0 ? 0 : (inp.cls[c] as number);
+        if ((k !== CL_OPEN && k !== CL_WALK && k !== CL_ROAD) || idx.blocked(x, z, self, 0.05, 0.35, p.queue)) {
+          // past the last car it met the way ahead is the head's to find; before it, the queue's way is shut
+          if (!(head >= 0 && clear > 0)) ok = false;
+          done = true;
+          break;
+        }
+        const q = idx.queueAt(x, z, self, p.queue);
+        if (q >= 0) hit = q;
+      }
+      if (!ok || done) break;
+      if (hit >= 0) { head = hit; clear = 0; } else clear += 0.5;
+      // (a gap in the rank, where a lamp's foot kept a place free, is still the same queue)
+      if (clear >= 10) break;
+    }
+    // the head itself has nothing of its queue ahead, so this ends at it and asks its own way out
+    if (ok && head >= 0 && exitOf(inp, idx.props[head] as Prop, head, idx, rf)) return [f.fx, f.fz];
+  }
   for (const [dx, dz] of dirs) {
     const along = Math.abs(dx * f.fx + dz * f.fz) > 0.5;
     const half = along ? f.hu : f.hv;
@@ -319,8 +365,8 @@ export function checkPlan(inp: PlanInput, plan: Plan): Record<string, number> {
     }
     // (a band kerb is the kerb between the road and a car park, a strip's line is the building front, a canal coping
     // the water's edge (P2-021): all stand on an edge by design; a raised front walk's back points lie under its
-    // fronts' walls, P2-310)
-    if (w.k !== 'band_kerb' && w.k !== 'strip' && w.k !== 'strip_narrow' && w.k !== 'strip_chowk' && w.k !== 'canal_edge' && w.pts.some(([x, z]) => {
+    // fronts' walls, P2-310; an auto rank's queue rail stands in its lay-by beside the moving lane, P2-774)
+    if (w.k !== 'band_kerb' && w.k !== 'pipe_rail' && w.k !== 'strip' && w.k !== 'strip_narrow' && w.k !== 'strip_chowk' && w.k !== 'canal_edge' && w.pts.some(([x, z]) => {
       const k = clsAt(x, z);
       return k === CL_WALK || k === CL_ROAD || k === CL_BUILDING;
     })) out.wall_on_path = (out.wall_on_path ?? 0) + 1;

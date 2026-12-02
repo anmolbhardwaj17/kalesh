@@ -75,6 +75,9 @@ export interface Row {
   on?: 'walk' | 'bay';
   flip?: number;
   gap?: [number, number];
+  /** (P2-774) a rank that leaves in order: each vehicle's way out runs forward past the ones ahead of it in the row
+   * (a rail along its side), so the exit check passes a vehicle whose front is blocked only by its own queue. */
+  queue?: boolean;
 }
 
 export interface Roadwork {
@@ -197,6 +200,8 @@ export interface Prop {
   /** `walk`: a pinned row's vehicle that may stand on a paved walk (P2-161); `bay`: on a lay-by's road surface outside
    * every lane (P2-292); the checks let it. */
   on?: 'walk' | 'bay';
+  /** (P2-774) the id of the queue row it waits in (Row.queue): its way out runs forward past its queue. */
+  queue?: string;
   /** Half sizes of its footprint along its front and across (props that stand on the ground; vehicles use SIZES). */
   hu?: number;
   hv?: number;

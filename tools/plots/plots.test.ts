@@ -255,6 +255,18 @@ describe('pinned rows of an area study (P2-161)', () => {
     expect(none.props.filter((p) => p.k === 'auto').length).toBe(0);
   });
 
+  it('keeps a queue rank behind its side rail: each auto drives out forward past the ones ahead (P2-774)', () => {
+    const bay: Row = { ...rank, id: 'bay', a: [98, 43.05], b: [70, 43.05], count: 5, min: 4, on: 'bay' };
+    const rail = { id: 'rail', kind: 'pipe_rail', pts: [[96, 44.15], [74, 44.15]] as [number, number][], gates_m: [], gate_kind: null };
+    const queued = block('open', false, false, false, [{ ...bay, queue: true }], [rail]);
+    const autos = queued.props.filter((p) => p.k === 'auto');
+    expect(autos.length).toBeGreaterThanOrEqual(4);
+    for (const a of autos) expect(a.queue).toBe('bay');
+    expect(queued.walls.filter((w) => w.k === 'pipe_rail').length).toBe(1);
+    expect(queued.checks.wall_on_path ?? 0).toBe(0);
+    expect(queued.checks.vehicle_wall ?? 0).toBe(0);
+  });
+
   it('stands bikes side by side with their fronts to the left of the line, and cars at an angle to its right', () => {
     const plan = block('open', false, false, false, [bikes, angled]);
     const two = plan.props.filter((p) => p.k === 'scooter' || p.k === 'moto');

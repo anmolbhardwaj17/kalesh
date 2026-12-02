@@ -1,0 +1,33 @@
+{
+  "kind": "auto_stand_board",
+  "class": "hard_surface",
+  "original": "auto_stand_board.glb",
+  "state": "candidate",
+  "stateReason": "passed the intake; an asset is approved only after a critic or the judge scores it in place",
+  "source": "code_model",
+  "licence": "own code (project)",
+  "sourceUrl": null,
+  "files": [
+    "game/assets/library/auto_stand_board/auto_stand_board.glb"
+  ],
+  "sha256": "02bbf6fa64fd5a0837df8bf4c2842abd632f136c947d68ddab06f97864114cde",
+  "measured": {
+    "tris": [
+      610,
+      226,
+      24
+    ],
+    "texelDensity": 768,
+    "materials": [
+      "metal_galvanised",
+      "metal_painted",
+      "concrete_precast",
+      "print_sign",
+      "emit_lamp_head"
+    ],
+    "collision": "capsule",
+    "scale": 1
+  },
+  "date": "2026-12-02T03:18:34.094Z",
+  "report": "harness/reports/intake/auto_stand_board.json"
+}
