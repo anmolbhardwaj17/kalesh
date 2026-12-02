@@ -57,7 +57,7 @@ func hook(method: String, a: Array) -> Dictionary:
 		"info":
 			return {"ok": true, "result": people.info(bool(o.get("list", false)))}
 		"view":
-			return {"ok": true, "result": people.in_view(float(o.get("reach", 80.0)), bool(o.get("list", false)))}
+			return {"ok": true, "result": people.in_view(float(o.get("reach", 80.0)), bool(o.get("list", false)), bool(o.get("looks", false)))}
 		"check":
 			return {"ok": true, "result": people.check()}
 		"grid":

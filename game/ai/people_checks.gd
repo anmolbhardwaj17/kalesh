@@ -153,10 +153,32 @@ static func _what(pp: Node, hit: Dictionary) -> String:
 	return str((c as Node).name) if c is Node else "body"
 
 
+## (P2-768) What one person the camera sees wears and how it is drawn, for the crowd at street distance
+## (harness/verify/scripts/crowd_distance.js): distance to the eye, detail level (0 near, 1 mid, 2 far, -1 hidden),
+## the dressed row and outfit, the hair style (hair.json index, -1 none) and whether the level draws hair cards (the far
+## level paints the scalp in the hair colour instead), the body kind (dressed, grey, standIn) and the look key
+## (look/top/bottom colours, sRGB hex), position.
+static func _look_row(pp: Node, id: int, p: Dictionary, from: Vector3, kind: String, outfit: String) -> Dictionary:
+	var at: Vector3 = p.pos
+	var lv := -1
+	var cards := false
+	var b: Dictionary = (pp.bodies.bodies as Dictionary).get(str(p.body), {})
+	if id < (pp.bodies._level as PackedInt32Array).size():
+		lv = pp.bodies._level[id]
+	if lv >= 0 and not b.is_empty() and lv < (b.levels as Array).size():
+		cards = ((b.levels[lv].mm as MultiMesh).mesh as Mesh).get_surface_count() > 1
+	var parts := str(p.key).split("/")
+	return {"id": id, "d": snappedf(at.distance_to(from), 0.01), "level": lv, "row": str(p.body), "outfit": outfit, "kind": kind,
+		"hair": int(p.get("hair", -1)), "cards": cards, "look": str(p.look), "key": str(p.key), "sex": str(p.sex), "age": str(p.age),
+		"top": parts[1] if parts.size() > 2 else "", "bottom": parts[2] if parts.size() > 2 else "", "walk": str(p.kind) == "walk",
+		"pos": [snappedf(at.x, 0.01), snappedf(at.y, 0.01), snappedf(at.z, 0.01)]}
+
+
 ## People the camera sees by the counting rule: {count, walking, standing, sitting, reach, byStand, byPath, camera}.
-static func in_view(pp: Node, reach := 80.0, list := false) -> Dictionary:
+## `looks` (P2-768): also `looks`, a _look_row for each person counted.
+static func in_view(pp: Node, reach := 80.0, list := false, looks := false) -> Dictionary:
 	var out := {"count": 0, "walking": 0, "standing": 0, "sitting": 0, "reach": reach, "hidden": 0, "hiddenBy": {}, "hiddenAt": [], "far": 0, "byStand": {}, "byPath": {},
-		"light": Spots.light_name(DayClock.hour), "alive": pp.people.size(), "byKind": {}, "byOutfit": {}, "gap": 0}
+		"light": Spots.light_name(DayClock.hour), "alive": pp.people.size(), "byKind": {}, "byOutfit": {}, "gap": 0, "looks": []}
 	var cam: Camera3D = pp.get_viewport().get_camera_3d()
 	if cam == null or pp.bodies == null:
 		return out
@@ -197,6 +219,8 @@ static func in_view(pp: Node, reach := 80.0, list := false) -> Dictionary:
 		out.byOutfit[outfit] = int(out.byOutfit.get(outfit, 0)) + 1
 		if bool(p.get("gap", false)):
 			out.gap += 1
+		if looks:
+			out.looks.append(_look_row(pp, id, p, from, kind, outfit))
 		if str(p.kind) == "walk":
 			out.walking += 1
 			var path := str(pp.path_defs[int(p.home)].def.id)
