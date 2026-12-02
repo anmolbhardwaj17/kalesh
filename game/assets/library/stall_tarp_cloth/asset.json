@@ -1,0 +1,31 @@
+{
+  "kind": "stall_tarp_cloth",
+  "class": "hard_surface",
+  "original": "stall_tarp_cloth.glb",
+  "state": "candidate",
+  "stateReason": "passed the intake; an asset is approved only after a critic or the judge scores it in place",
+  "source": "code_model",
+  "licence": "own code (project)",
+  "sourceUrl": null,
+  "files": [
+    "game/assets/library/stall_tarp_cloth/stall_tarp_cloth.glb"
+  ],
+  "sha256": "4077d71855ddf317c6720668b0e644b983f6e13c1017389351ad8e8c17185da6",
+  "measured": {
+    "tris": [
+      1803,
+      508,
+      86
+    ],
+    "texelDensity": "procedural",
+    "materials": [
+      "wood_plank",
+      "plastic_moulded",
+      "concrete_precast"
+    ],
+    "collision": "box",
+    "scale": 1
+  },
+  "date": "2026-12-02T01:19:41.241Z",
+  "report": "harness/reports/intake/stall_tarp_cloth.json"
+}

@@ -21,6 +21,13 @@ const DIR := "res://world/props/kinds/"
 ## The library folder the intake (tools/assets/intake.mjs) writes.
 const LIBRARY := "res://assets/library/"
 ## The kinds in the order of the golden street list (asset_library.mjs plans PD-01).
+## (P2-776) How a kind stands, the pivot rules of the intake (tools/assets/intake_lib.mjs): on the ground at its base
+## centre (the default), or hung on a kit bay of an area kit at the bay's foot centre on the wall face (a facade piece:
+## its back on the wall, z -0.06 to 0.35, parts at most 0.6 m below the foot). A kind declares the second with
+## `const PIVOT := WALL_BAY_PIVOT`'s text; the asset library's spec.pivot of the kind says the same.
+const GROUND_PIVOT := "base centre, on the ground"
+const WALL_BAY_PIVOT := "bay foot centre, on the wall face"
+
 const IDS := [
 	"cc_bollard_octagonal", "cc_jaali_screen", "cc_planter_terracotta", "veg_planter_sapling", "cc_median_fence",
 	"veg_median_shrub", "cc_lamp_heritage", "cc_kiosk_sandstone", "bollard_striped", "road_bollard",
@@ -34,6 +41,9 @@ const IDS := [
 	"trim_test_bay",
 	# (P2-747, the tracer front) the shop-house facade pieces: sign frame, window bay, balcony bay, parapet
 	"facade_sign_frame", "facade_window_bay", "facade_balcony_bay", "facade_parapet",
+	# (P2-772) the stall market on the sand strip: five variants of stall_tarp and each one shut for the night
+	"stall_tarp_cloth", "stall_tarp_faded", "stall_tarp_orange", "stall_tarp_green", "stall_tarp_blue",
+	"stall_tarp_cloth_shut", "stall_tarp_faded_shut", "stall_tarp_orange_shut", "stall_tarp_green_shut", "stall_tarp_blue_shut",
 ]
 
 
@@ -56,6 +66,8 @@ static func info(id: String) -> Dictionary:
 		"bake": c.get("BAKE", {}), "cut": c.get("CUT", {}),
 		# (P2-746) the slots drawn from a trim sheet (TRIM_SHEET; TRIM is a paint colour in some kinds): {"sheet": <folder under res://assets/trims/>, "slots": [ids]}
 		"trim": c.get("TRIM_SHEET", {}),
+		# (P2-776) how it stands: a kind's PIVOT, the ground's base centre unless it says it hangs on a wall bay
+		"pivot": str(c.get("PIVOT", GROUND_PIVOT)),
 	}
 
 
