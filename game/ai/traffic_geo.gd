@@ -259,8 +259,9 @@ static func still_ahead(i: int, bodies: Array, look: float) -> bool:
 	return still_index(i, bodies, look) >= 0
 
 
-## (P2-790) The index of the nearest vehicle nobody drives that still_ahead finds (-1 none).
-static func still_index(i: int, bodies: Array, look: float) -> int:
+## (P2-790) The index of the nearest vehicle nobody drives that still_ahead finds (-1 none). (P2-791) `driven`: the car
+## the player sits in (`drv`) counts too.
+static func still_index(i: int, bodies: Array, look: float, driven := false) -> int:
 	var A: Dictionary = bodies[i]
 	var best := -1
 	var near := INF
@@ -270,7 +271,7 @@ static func still_index(i: int, bodies: Array, look: float) -> int:
 		var B: Dictionary = bodies[j]
 		if B.has("k"):
 			break
-		if j == i or not B.has("still"):
+		if j == i or not (B.has("still") or (driven and B.has("drv"))):
 			continue
 		var r: Vector3 = (B.p as Vector3) - (A.p as Vector3)
 		if absf(r.y) > 3.0:
