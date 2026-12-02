@@ -255,3 +255,59 @@ func test_a_scooter_queued_behind_an_empty_car_takes_a_gap_the_car_behind_can_st
 		t.ok(moved == bool(run[2]), "queued %.0f s, a car at 9 m/s %.0f m behind in the lane beside: it %s" % [run[1], run[0], "moves over" if run[2] else "waits"])
 		host.free()
 
+
+
+## (P2-786) The grid of bodies is made every few ticks; a vehicle nobody drives that is freed in between (bench('worst')
+## takes its cars out) left the grid naming bodies past the end of the list: free_ahead indexed out of bounds (about 50
+## SCRIPT ERRORs an aa_cost_people run). The scans skip an index past the bodies, and the tick makes the grid again
+## when the bodies change in number.
+func test_a_grid_made_from_more_bodies_than_there_are_is_read_safely() -> void:
+	var three := [_body(0, 0), _parked(0, -10, 0), _parked(0.5, -14, 0)]
+	var old := TG.grid(three, 24.0)
+	var two := [_body(0, 0), _parked(0, -10, 0)]
+	var fr := TG.free_ahead(0, two, old, 24.0)
+	t.near(fr.x, 10.0 - 2.0 - 2.395 - TG.STILL_GAP_M, 1e-3, "with an old grid of three, the room to the car that is still there (%.2f m)" % fr.x)
+	t.ok(int(fr.y) == 1, "and the index past the bodies is not looked at")
+	t.ok(TG.side_free(0, two, old, 24.0, 3.3, 6.0, 4.0), "the lane beside is read from the old grid too")
+	t.ok(TG.overlaps(two, 3, old, 24.0, 0.1).is_empty(), "and the overlap count asks for no body past the end")
+
+
+## A stand-in for the traffic's signals: the tick steps them.
+class NoSignals extends Node3D:
+	func step(_dt: float, _now: float) -> void:
+		pass
+
+
+func test_the_tick_makes_the_grid_again_when_a_car_nobody_drives_goes() -> void:
+	const Traffic := preload("res://ai/traffic.gd")
+	const Audit := preload("res://ai/traffic_audit.gd")
+	var traffic: Node3D = Traffic.new()
+	traffic.signals = NoSignals.new()
+	traffic.lanes = NoLanes.new()
+	traffic.audit = Audit.fresh()
+	traffic.running = true
+	traffic.opts = {"at": Vector3.ZERO}
+	tree.root.add_child(traffic)
+	var cars: Array[Node3D] = []
+	for k in 3:
+		var c := Node3D.new()
+		c.position = Vector3(3.3 * k, 0.0, -10.0 * k)
+		c.add_to_group("vehicles")
+		tree.root.add_child(c)
+		cars.append(c)
+	traffic._tick(1.0 / 60.0)
+	var n0 := (traffic.bodies as Array).size()
+	cars[2].free()
+	cars[1].free()
+	# ticks 2 and 3: not a tick the grid is made on by the clock (every GRID_EVERY = 4)
+	traffic._tick(1.0 / 60.0)
+	var past := 0
+	for key: Vector2i in traffic.grid:
+		for j: int in traffic.grid[key]:
+			if j >= (traffic.bodies as Array).size():
+				past += 1
+	t.ok(n0 >= 3 and (traffic.bodies as Array).size() == n0 - 2, "three cars nobody drives were bodies, then one (%d, %d)" % [n0, (traffic.bodies as Array).size()])
+	t.ok(past == 0, "the grid names no body past the end after two cars went (%d)" % past)
+	cars[0].free()
+	traffic.signals.free()
+	traffic.free()

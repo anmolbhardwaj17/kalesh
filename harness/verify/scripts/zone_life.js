@@ -210,7 +210,7 @@ if (SIG) {
   need(out.run.signal.stopped >= SIG.min_stopped[light], `only ${out.run.signal.stopped} vehicles stopped at the red`);
   need(countdownSeen > 0 && countdownBad === 0, `the countdown was out of step with the phase on ${countdownBad} of ${countdownSeen} samples`);
 }
-need(au.stuck === 0, `${au.stuck} agents stood so long they were taken out`);
+need(au.stuck === 0, `${au.stuck} agents stood so long they were taken out (P2-788: ${JSON.stringify(au.stuckList || [])})`);
 if (full) {
   if (SIG) {
     // (a few: with 5 to 15 percent and some 30 of them at the front of a red in this run, none at all is not expected)

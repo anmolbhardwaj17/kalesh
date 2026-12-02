@@ -21,12 +21,12 @@ const SLIDE_JUMP_M := 3.0
 
 ## A new audit: {ticks, checks, bad, badList, entries: {mode: n}, closedToCars: {kind or mode: n}, spawned: {mode: n},
 ## putDown, overlapTicks, overlapMax, overlapList, offLane, offList, laneChanges, despawned: {why: n}, popIn, popOut,
-## stuck, horns: {why: n}, kinds: {kind: n}, maxSpeed: {kind: m/s}, turns: {"path kind": n}, slides, slideMaxM,
-## slideList}.
+## stuck, stuckList (P2-788: who stood and what held it), horns: {why: n}, kinds: {kind: n}, maxSpeed: {kind: m/s},
+## turns: {"path kind": n}, slides, slideMaxM, slideList}.
 static func fresh() -> Dictionary:
 	return {"ticks": 0, "checks": 0, "bad": 0, "badList": [], "entries": {}, "closedToCars": {}, "spawned": {}, "putDown": 0,
 		"overlapTicks": 0, "overlapMax": 0.0, "overlapList": [], "offLane": 0, "offList": [], "laneChanges": 0,
-		"despawned": {}, "popIn": 0, "popOut": 0, "stuck": 0, "horns": {}, "kinds": {}, "maxSpeed": {}, "turns": {},
+		"despawned": {}, "popIn": 0, "popOut": 0, "stuck": 0, "stuckList": [], "horns": {}, "kinds": {}, "maxSpeed": {}, "turns": {},
 		"slides": 0, "slideMaxM": 0.0, "slideList": []}
 
 

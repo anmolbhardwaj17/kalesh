@@ -133,6 +133,7 @@ static func free_ahead(i: int, bodies: Array, g: Dictionary, cell: float, shift 
 	var ap: Vector3 = (A.p as Vector3) + al * shift
 	var ahl := float(A.hl)
 	var ahw := float(A.hw)
+	var nb := bodies.size()
 	var k := Vector2i(floori(ap.x / cell), floori(ap.z / cell))
 	for dx in [-1, 0, 1]:
 		for dz in [-1, 0, 1]:
@@ -143,7 +144,8 @@ static func free_ahead(i: int, bodies: Array, g: Dictionary, cell: float, shift 
 			if bucket == null:
 				continue
 			for j: int in bucket:
-				if j == i:
+				# (P2-786) a grid made from more bodies than there are now (one was taken out since): not looked at
+				if j == i or j >= nb:
 					continue
 				var B: Dictionary = bodies[j]
 				# (P2-546) another body as drawn: turned on its curve across the lane, its middle at dp facing hd
@@ -198,6 +200,11 @@ static func free_ahead(i: int, bodies: Array, g: Dictionary, cell: float, shift 
 							room = ra + GAP_M
 				elif absf(side) < ahw + ext_side + SIDE_M:
 					room = fwd - ahl - ext_fwd - (STILL_GAP_M if still else 0.0)
+					# (P2-788) a driven body beside A's front (its rear behind A's front) and clear of A's side, inside
+					# only the SIDE_M margin, is beside A, not ahead of it: driving on takes A past it. Counting it held a
+					# 12 m bus for good beside a two-wheeler that waited on the bus's own nose (s3815, golden_pd01_life)
+					if room < 0.0 and not still and absf(side) >= ahw + ext_side:
+						room = _nose_room(A, B, r, af, al, c)
 				else:
 					room = minf(room, _nose_room(A, B, r, af, al, c))
 				if room < best:
@@ -222,7 +229,7 @@ static func side_free(i: int, bodies: Array, g: Dictionary, cell: float, shift: 
 			if bucket == null:
 				continue
 			for j: int in bucket:
-				if j == i:
+				if j == i or j >= bodies.size():
 					continue
 				var B: Dictionary = bodies[j]
 				var r: Vector3 = (B.get("dp", B.p) as Vector3) - ap
@@ -304,6 +311,7 @@ static func half_on(P: Dictionary, ax: Vector3) -> float:
 ## [index, index, depth metres], found through the grid (each body against the 3 x 3 cells around it).
 static func overlaps(bodies: Array, n: int, g: Dictionary, cell: float, inset: float) -> Array:
 	var out := []
+	n = mini(n, bodies.size())
 	for i in n:
 		var A: Dictionary = bodies[i]
 		if not bool(A.vis):

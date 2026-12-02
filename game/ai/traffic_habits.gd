@@ -83,7 +83,31 @@ static func step(t: Node, a: Dictionary, i: int, p: Dictionary, dt: float, lead:
 		var focus: Vector3 = t._focus()
 		if Vector2((a.p as Vector3).x - focus.x, (a.p as Vector3).z - focus.z).length() > 60.0:
 			t.audit.stuck += 1
+			_note_stuck(t, a, lead)
 			t.lost(a, "stuck")
+
+
+## (P2-788) What an agent taken out as stuck stood behind, kept in audit.stuckList (the first 6): the run names it.
+static func _note_stuck(t: Node, a: Dictionary, lead: int) -> void:
+	var list: Array = t.audit.get("stuckList", [])
+	if list.size() >= 6:
+		return
+	var ap: Vector3 = a.p
+	var row := {"id": a.id, "kind": a.kind, "piece": a.piece, "s": snappedf(float(a.s), 0.1), "lat": snappedf(float(a.lat), 0.01),
+		"from": a.from, "yaw": snappedf(float(a.get("yaw", 0.0)), 0.01), "pos": [snappedf(ap.x, 0.1), snappedf(ap.z, 0.1)], "t": snappedf(float(t.now), 0.1)}
+	if lead >= 0 and lead < (t.bodies as Array).size():
+		var b: Dictionary = t.bodies[lead]
+		var bp: Vector3 = b.get("dp", b.p)
+		row["lead"] = {"id": b.get("id", -1), "kind": b.get("kind", "player" if not b.has("still") else "still"), "piece": b.get("piece", ""),
+			"speed": snappedf(float(b.get("speed", 0.0)), 0.01), "pos": [snappedf(bp.x, 0.1), snappedf(bp.z, 0.1)], "hl": b.hl, "free": snappedf(float(a.free), 0.01),
+			"leadFree": snappedf(float(b.get("free", INF)), 0.01), "wait": snappedf(float(b.get("wait", 0.0)), 0.1), "held": b.get("held", false)}
+		var hd: Vector3 = a.get("hd", a.f)
+		var bh: Vector3 = b.get("hd", b.f)
+		row["geo"] = {"af": [snappedf((a.f as Vector3).x, 0.001), snappedf((a.f as Vector3).z, 0.001)], "ahd": [snappedf(hd.x, 0.001), snappedf(hd.z, 0.001)],
+			"adp": [snappedf((a.get("dp", ap) as Vector3).x, 0.01), snappedf((a.get("dp", ap) as Vector3).z, 0.01)], "ap": [snappedf(ap.x, 0.01), snappedf(ap.z, 0.01)],
+			"bhd": [snappedf(bh.x, 0.001), snappedf(bh.z, 0.001)], "bp": [snappedf((b.p as Vector3).x, 0.01), snappedf((b.p as Vector3).z, 0.01)], "bdp": [snappedf(bp.x, 0.01), snappedf(bp.z, 0.01)], "ahw": a.hw, "bhw": b.hw}
+	list.append(row)
+	t.audit["stuckList"] = list
 
 
 ## Across the lane: toward its own place on a steered curve (P2-546). The sideways move is tied to the distance

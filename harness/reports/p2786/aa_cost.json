@@ -1,0 +1,1081 @@
+{
+  "mode": "only",
+  "driver": "godot",
+  "ok": true,
+  "startedAt": "2026-12-02T16:24:08.166Z",
+  "finishedAt": "2026-12-02T16:41:15.926Z",
+  "commit": "35f16d219",
+  "gl": {
+    "renderer": "Godot 4.7.2.stable Apple M2 Pro (Apple8) (metal, forward_plus)",
+    "vendor": "Apple",
+    "software": false,
+    "driver": "godot",
+    "binary": "/Applications/Godot.app/Contents/MacOS/Godot"
+  },
+  "budgets": "harness/verify/perf_budgets.json (signed)",
+  "checks": {},
+  "boot": {
+    "ok": true,
+    "ms": 17687,
+    "reason": null,
+    "shots": [
+      "harness/reports/shots/boot.png"
+    ],
+    "state": {
+      "arch": "",
+      "camera": {
+        "dir": [
+          0.0564975924789906,
+          -0.0812941789627075,
+          -0.995087563991547
+        ],
+        "fov": 70.0001602172852,
+        "override": false,
+        "pos": [
+          -359.845001220703,
+          218.030868530273,
+          -1295.31555175781
+        ]
+      },
+      "debugOverlay": false,
+      "fly": {
+        "enabled": true,
+        "ground": 0,
+        "height": 0,
+        "lastDrop": {},
+        "lastJump": {},
+        "loading": "",
+        "menu": {
+          "count": 0,
+          "names": [],
+          "open": false,
+          "outside": 0,
+          "page": 0,
+          "selected": 0
+        },
+        "on": false,
+        "phase": "",
+        "place": "",
+        "toggles": 0,
+        "world": null
+      },
+      "frame": 58,
+      "grey": null,
+      "hud": true,
+      "level": "city",
+      "light": "",
+      "lockstep": false,
+      "milestone": null,
+      "pause": {
+        "held": false,
+        "help": [
+          "Drive:   W or Up throttle   S or Down brake   A or Left left   D or Right right   Space handbrake   C camera view   V look back",
+          "On foot:   W forward   S back   A left   D right   Shift run   Ctrl walk   C crouch   Space jump",
+          "Any time:   F get in or out   L next time of day   Escape or P this menu   F3 FPS counter   F8 fly camera"
+        ],
+        "lastPick": "",
+        "note": "",
+        "open": false,
+        "picks": 0,
+        "preset": "",
+        "presets": [
+          "dawn",
+          "morning",
+          "afternoon",
+          "evening",
+          "night"
+        ]
+      },
+      "player": {
+        "grounded": true,
+        "heading": 0.0567142469705456,
+        "lead": "bittu",
+        "mode": "vehicle",
+        "model": "model_veh_auto_rickshaw",
+        "pos": [
+          -359.572998046875,
+          215.971206665039,
+          -1300.1064453125
+        ],
+        "speed": 0.0582547634840012,
+        "vehicle": "auto"
+      },
+      "quality": "medium",
+      "scene": "city",
+      "style": "stylised_b",
+      "time": {
+        "clock": "15:01",
+        "hour": 15.0161111111112,
+        "light": "clock 15.00",
+        "live": {
+          "builds": 1,
+          "hazes": 0,
+          "live": true,
+          "lutBusy": false,
+          "night": 0,
+          "nightLights": 60,
+          "nightLightsOn": 0,
+          "relightMsMax": 0,
+          "relights": 0,
+          "shimmer": true,
+          "streetLamps": {
+            "blocked": 0,
+            "bulb": 0,
+            "dead": 0,
+            "decals": 0,
+            "fill": 1,
+            "flicker": 0,
+            "glow": 0,
+            "ground": 0,
+            "high": 0,
+            "inLane": 0,
+            "junction": 0,
+            "lamps": 0,
+            "led": 0,
+            "lightM": 0,
+            "lit": 0,
+            "near": 0,
+            "sheen": 0,
+            "sodium": 0,
+            "sparse": 0,
+            "spill": 0,
+            "street": 0,
+            "wall": 0
+          },
+          "tickMsMax": 0,
+          "tickMsMaxRunning": 0,
+          "windowShare": 0
+        },
+        "lookHour": 15,
+        "pinned": false,
+        "rate": 0.00833333333333333
+      },
+      "world": {
+        "access": {
+          "barriers": 49,
+          "inside": false,
+          "last": {},
+          "on": {
+            "allowed": true,
+            "id": "s4032.3:1",
+            "mode": "auto"
+          },
+          "violations": 0
+        },
+        "bad": 0,
+        "bakeHash": "172f1d2be3b014",
+        "baked": {
+          "kits": {
+            "buildMs": 0,
+            "hit": 8,
+            "readMs": 29.5
+          },
+          "landmarks_tiles": {
+            "buildMs": 0,
+            "hit": 17,
+            "readMs": 428.4
+          },
+          "on": true,
+          "platform_cars": {
+            "buildMs": 0,
+            "hit": 7,
+            "readMs": 53.2
+          },
+          "plots_tiles": {
+            "buildMs": 0,
+            "hit": 14,
+            "readMs": 270.8
+          }
+        },
+        "beacons": {
+          "compositeHash": "116108366698f3",
+          "file": "res://data/beacons.json",
+          "force": -1,
+          "kinds": {
+            "mast": {
+              "lamps": 4,
+              "sites": 4,
+              "steady": 1
+            },
+            "pylon": {
+              "lamps": 15,
+              "sites": 15,
+              "steady": 8
+            },
+            "spire": {
+              "lamps": 3,
+              "sites": 1,
+              "steady": 0
+            },
+            "tower": {
+              "lamps": 28,
+              "sites": 12,
+              "steady": 6
+            }
+          },
+          "lit": 0,
+          "night": 0,
+          "stepUs": 0,
+          "stepUsMax": 0
+        },
+        "boot": {
+          "attachMs": {
+            "buildings:attach": 48.9,
+            "colliders:attach": 120.1,
+            "dressing:attach": 38,
+            "ground_roads:attach": 519.9,
+            "infra:attach": 0.1,
+            "lanes:attach": 12.3,
+            "plot_dress:attach": 128.2,
+            "road_studs:attach": 0.2,
+            "vegetation:attach": 15.2
+          },
+          "baked": {
+            "kits": {
+              "buildMs": 0,
+              "hit": 8,
+              "readMs": 29.5
+            },
+            "landmarks_tiles": {
+              "buildMs": 0,
+              "hit": 17,
+              "readMs": 428.4
+            },
+            "on": true,
+            "platform_cars": {
+              "buildMs": 0,
+              "hit": 7,
+              "readMs": 53.2
+            },
+            "plots_tiles": {
+              "buildMs": 0,
+              "hit": 14,
+              "readMs": 270.8
+            }
+          },
+          "bursts": [
+            {
+              "frames": 56,
+              "gapMax": [
+                2021,
+                2727
+              ],
+              "jobMsMax": 307.355,
+              "jobWorst": {
+                "systems": {
+                  "buildings": 189194,
+                  "colliders": 176,
+                  "dressing": 14960,
+                  "ground_roads": 12807,
+                  "infra": 4,
+                  "lanes": 2182,
+                  "plot_dress": 24760,
+                  "road_studs": 49107,
+                  "vegetation": 1769
+                },
+                "tile": "-2_-5"
+              },
+              "ms": 4349.818,
+              "readMs": 3567.599,
+              "reads": [
+                [
+                  "-2_-6",
+                  189,
+                  2211,
+                  303
+                ],
+                [
+                  "-2_-5",
+                  189,
+                  2214,
+                  307
+                ],
+                [
+                  "-1_-6",
+                  189,
+                  2214,
+                  295
+                ],
+                [
+                  "-1_-5",
+                  189,
+                  2214,
+                  296
+                ],
+                [
+                  "-3_-6",
+                  2214,
+                  3054,
+                  224
+                ],
+                [
+                  "-3_-5",
+                  2214,
+                  3054,
+                  221
+                ],
+                [
+                  "-2_-7",
+                  2214,
+                  3054,
+                  197
+                ],
+                [
+                  "-1_-7",
+                  2214,
+                  3054,
+                  123
+                ],
+                [
+                  "-3_-7",
+                  3054,
+                  3221,
+                  165
+                ],
+                [
+                  "-2_-4",
+                  3056,
+                  3376,
+                  227
+                ],
+                [
+                  "-1_-4",
+                  3056,
+                  3377,
+                  237
+                ],
+                [
+                  "-3_-4",
+                  3056,
+                  3377,
+                  215
+                ],
+                [
+                  "0_-6",
+                  3225,
+                  3419,
+                  182
+                ],
+                [
+                  "0_-5",
+                  3377,
+                  3563,
+                  158
+                ]
+              ],
+              "stepMax": [
+                516,
+                2727
+              ]
+            }
+          ],
+          "firstFrameMs": 5070,
+          "framesDrawn": 57,
+          "laps": {
+            "first_ring": 4503,
+            "landmarks": 0,
+            "rooms": 0,
+            "setup": 4695
+          },
+          "pipelines": {
+            "canvas": 0,
+            "draw": 0,
+            "mesh": 337,
+            "specialization": 44,
+            "surface": 229
+          },
+          "preload": {
+            "drawn": 1,
+            "endAtMs": 6630,
+            "files": 27,
+            "ms": 4122,
+            "parkedMs": 704,
+            "polls": 1,
+            "startAtMs": 2509
+          },
+          "prepareMs": {
+            "buildings": 1501.3,
+            "colliders": 6,
+            "dressing": 150.3,
+            "ground_roads": 123.8,
+            "infra": 0.2,
+            "lanes": 42.8,
+            "plot_dress": 623.6,
+            "read": 180.3,
+            "road_studs": 459.3,
+            "vegetation": 62.1
+          },
+          "readyAtMs": 15836,
+          "startedAtMs": 6632
+        },
+        "booted": true,
+        "buildings": {
+          "folded": {
+            "cutM2": 978.085476721662,
+            "holeM2": 978.085369576491,
+            "nets": {
+              "loadMs": 0,
+              "loaded": false,
+              "missing": [],
+              "pending": true,
+              "pollMs": 0,
+              "standin": [],
+              "started": true,
+              "trades": [
+                "bookshop",
+                "chemist",
+                "cloth",
+                "dryfruit",
+                "hardware",
+                "jeweller",
+                "phones",
+                "sweet",
+                "tailor",
+                "tea_stall",
+                "utensils",
+                "shoes"
+              ]
+            },
+            "on": true,
+            "partial": 0,
+            "shops": 163,
+            "unfolded": 0
+          },
+          "instances": 97802,
+          "multimeshes": 1896,
+          "residency": {
+            "aheadM": 750,
+            "common": [
+              "hotel"
+            ],
+            "frees": 0,
+            "graceS": 20,
+            "loading": [],
+            "loads": 6,
+            "mapTiles": 73,
+            "near": [],
+            "on": true,
+            "resident": [
+              "bazaar",
+              "colonnade",
+              "gali",
+              "hotel",
+              "lutyens",
+              "market",
+              "office"
+            ],
+            "scanMs": 0,
+            "syncLoads": 0,
+            "tiles": 14,
+            "worstBindMs": 0.3,
+            "worstSyncMs": 0,
+            "worstTickBindMs": 0.31,
+            "worstTickMs": 0.97
+          },
+          "rooms": {
+            "layers": 30,
+            "loadMs": 4130,
+            "loaded": true,
+            "missing": [],
+            "on": true,
+            "pending": false
+          },
+          "surfaceSets": {
+            "ground": 0,
+            "groundMaterials": [],
+            "layers": 0,
+            "loadMs": 0,
+            "loaded": false,
+            "materials": 0,
+            "mb": 0,
+            "missing": [],
+            "on": false,
+            "pending": false
+          },
+          "surfaces": {
+            "layers": 14,
+            "loadMs": 4172,
+            "loaded": true,
+            "missing": [],
+            "on": true,
+            "pending": false
+          },
+          "tiles": 14,
+          "tracer": {
+            "decals": 0,
+            "on": false,
+            "seen": [],
+            "tile": ""
+          },
+          "triangles": 14481,
+          "unknownModules": 0,
+          "wear": {
+            "byPlot": {},
+            "byRule": {},
+            "cells": 0,
+            "expected": {},
+            "maxCallsPerCell": 0,
+            "on": true,
+            "placed": 0,
+            "skipped": 0,
+            "tiles": 0,
+            "waiting": 0
+          }
+        },
+        "burst": false,
+        "cap": {
+          "bytes": 100663296,
+          "tiles": 40
+        },
+        "city": {
+          "bridges": 44,
+          "compositeHash": "116108366698f3",
+          "edges": {
+            "bakeHash": "130115d1226b21",
+            "boxes": 206,
+            "cells": 2,
+            "cellsTotal": 112,
+            "colliders": 174,
+            "error": "",
+            "file": "res://world/tiles_frame/edges.json",
+            "labels": 0,
+            "labelsLeftOut": 0,
+            "onPilotLeftOut": 11133,
+            "pending": true,
+            "setsOpen": false,
+            "sites": {
+              "arm": 13,
+              "closure": 2199,
+              "edge": 12,
+              "exit": 4,
+              "gate": 96,
+              "mouth": 1162,
+              "wall": 12
+            },
+            "strips": 79
+          },
+          "frameBake": "130115d1226b21",
+          "live": {
+            "pilot": 14
+          },
+          "pilotBake": "172f1d2be3b014",
+          "sets": {
+            "frame": 1608,
+            "framerim": 3,
+            "pilot": 314,
+            "rim": 75
+          }
+        },
+        "colliderChunks": 441,
+        "colliderTriangles": 163567,
+        "dressing": {
+          "bakeHash": "172f1d2be3b014",
+          "bandPasses": 17,
+          "bodies": 14,
+          "drawnByLod": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "drawnNodes": 0,
+          "kinds": 26,
+          "life": 6187,
+          "lifeKinds": {
+            "dog": 179,
+            "person": 2637,
+            "pigeons": 66,
+            "two_wheeler": 2033,
+            "vendor": 1272
+          },
+          "lights": 0,
+          "nearCast": 0,
+          "nearNoShadow": 0,
+          "nearNoShadowKinds": {},
+          "nodes": 417,
+          "props": 7151,
+          "stallSpots": 146,
+          "stallsShut": false,
+          "tiles": 14
+        },
+        "edges": null,
+        "errors": [],
+        "farRing": {
+          "bakeHash": "116108366698f3",
+          "bytes": 34755192,
+          "bytesPeak": 34755192,
+          "composite": true,
+          "counts": {
+            "entered": 57,
+            "hid": 14,
+            "left": 0,
+            "showed": 0
+          },
+          "edgeM": 850,
+          "floor": true,
+          "folder": "res://world/tiles_city/",
+          "shells": {
+            "bytes": 9964004,
+            "held": 57,
+            "pending": 0,
+            "shown": 48,
+            "tris": 146506
+          },
+          "skirt": {
+            "bytes": 91044,
+            "cells": 13,
+            "loaded": 7,
+            "tris": 1336
+          },
+          "sky": {
+            "bytes": 24700144,
+            "cells": 61,
+            "loaded": 52,
+            "tris": 363216
+          },
+          "skyM": 4000
+        },
+        "folder": "res://world/",
+        "grey": false,
+        "held": 14,
+        "heldBytes": 25273329,
+        "indexTiles": 2000,
+        "infra": {
+          "nodes": 0,
+          "tiles": 14,
+          "triangles": 0
+        },
+        "landmarks": {
+          "built": 17,
+          "far": 5,
+          "farSilhouettes": 5,
+          "fullDetailCap": 2,
+          "kit": 17,
+          "level0Triangles": 627040,
+          "pending": 0,
+          "placed": 249
+        },
+        "lanes": 3249,
+        "lastBurst": {
+          "frames": 1,
+          "gapMax": [
+            0,
+            0
+          ],
+          "jobMsMax": 0,
+          "jobWorst": {},
+          "ms": 28.598,
+          "readMs": 28.526,
+          "reads": [],
+          "stepMax": [
+            0,
+            0
+          ]
+        },
+        "loadMs": 9198,
+        "loaded": [
+          "-1_-4",
+          "-1_-5",
+          "-1_-6",
+          "-1_-7",
+          "-2_-4",
+          "-2_-5",
+          "-2_-6",
+          "-2_-7",
+          "-3_-4",
+          "-3_-5",
+          "-3_-6",
+          "-3_-7",
+          "0_-5",
+          "0_-6"
+        ],
+        "plots": {
+          "bands": {
+            "close": 0,
+            "far": 1762,
+            "mid": 0,
+            "near": 0,
+            "passes": 16,
+            "queue": 13,
+            "tiles": 14
+          },
+          "modelVehicles": 1762,
+          "nodes": 928,
+          "parkedSkipped": 0,
+          "tiles": 14,
+          "triangles": 447864,
+          "vehicles": 1764,
+          "walls": 780
+        },
+        "power": {
+          "beacons": 18,
+          "buildMs": 369,
+          "compositeHash": "116108366698f3",
+          "far": 250,
+          "file": "res://data/power_telecom.json",
+          "hvTowers": 223,
+          "kinds": {
+            "hv220": 188,
+            "hv400": 35,
+            "tel30": 12,
+            "tel42": 11,
+            "tel54": 4
+          },
+          "lineKm": 43.24,
+          "near": 0,
+          "roof": 0,
+          "roofNear": 0,
+          "telecom": 27,
+          "towers": 223,
+          "wirePoints": 31521
+        },
+        "queue": {
+          "attach": 0,
+          "dispose": 0,
+          "reading": 0,
+          "waiting": 0
+        },
+        "ready": true,
+        "spawn": {
+          "heading": 0.0567142846324401,
+          "lane": "s4032.3:1",
+          "name": "the auto stand on Janpath, south of Connaught Place",
+          "offM": 1.56584084033966,
+          "pin": "cp_auto_stand",
+          "pos": [
+            -359.572967529297,
+            215.992340087891,
+            -1300.10668945312
+          ]
+        },
+        "studs": {
+          "blinkForce": -1,
+          "centre": [
+            -359.8,
+            -1295.3
+          ],
+          "drawM": 230,
+          "drawn": 127,
+          "glintForce": -1,
+          "glintStuds": 42,
+          "glintUs": 0,
+          "glintUsMax": 0,
+          "glints": 0,
+          "grades": {
+            "mid": {
+              "active": 0,
+              "cracked": 38,
+              "dead": 0,
+              "missing": 86,
+              "placed": 496,
+              "sunk": 27
+            },
+            "poor": {
+              "active": 0,
+              "cracked": 0,
+              "dead": 0,
+              "missing": 0,
+              "placed": 0,
+              "sunk": 0
+            },
+            "rich": {
+              "active": 0,
+              "cracked": 0,
+              "dead": 0,
+              "missing": 0,
+              "placed": 0,
+              "sunk": 0
+            }
+          },
+          "lamps": 1,
+          "night": 0,
+          "placed": 496,
+          "processing": true,
+          "skipped": {
+            "class": 11490,
+            "dup": 24,
+            "gali": 0,
+            "marking": 97,
+            "paint": 0,
+            "slow_line": 5126
+          },
+          "tiles": 14
+        },
+        "tiles": 14,
+        "totals": {
+          "bad": 0,
+          "gone": 0,
+          "live": 14,
+          "read": 14,
+          "readMsMax": 24.818,
+          "readMsSum": 180.349
+        },
+        "triangles": 172568,
+        "vegetation": {
+          "bakeHash": "172f1d2be3b014",
+          "clearHeads": 0,
+          "dropped": 0,
+          "nodes": 768,
+          "plants": 3723,
+          "tiles": 14,
+          "trees": 1581,
+          "trimmed": 0
+        }
+      }
+    },
+    "unjudged": [
+      "load time 17687 ms is over the fail budget 10000 ms: not judged (load 32.6, limit 6)"
+    ]
+  },
+  "consoleErrors": [],
+  "warnings": [
+    "boot: load time 17687 ms is over the fail budget 10000 ms: not judged (load 32.6, limit 6)",
+    "WARNING: Target and up vectors are colinear. This is not advised as it may cause unwanted rotation around local Z axis.",
+    "WARNING: Target and up vectors are colinear. This is not advised as it may cause unwanted rotation around local Z axis.",
+    "WARNING: Target and up vectors are colinear. This is not advised as it may cause unwanted rotation around local Z axis.",
+    "WARNING: Target and up vectors are colinear. This is not advised as it may cause unwanted rotation around local Z axis.",
+    "WARNING: Target and up vectors are colinear. This is not advised as it may cause unwanted rotation around local Z axis.",
+    "WARNING: Target and up vectors are colinear. This is not advised as it may cause unwanted rotation around local Z axis.",
+    "WARNING: Target and up vectors are colinear. This is not advised as it may cause unwanted rotation around local Z axis.",
+    "WARNING: Target and up vectors are colinear. This is not advised as it may cause unwanted rotation around local Z axis.",
+    "WARNING: Target and up vectors are colinear. This is not advised as it may cause unwanted rotation around local Z axis.",
+    "WARNING: Target and up vectors are colinear. This is not advised as it may cause unwanted rotation around local Z axis.",
+    "WARNING: Target and up vectors are colinear. This is not advised as it may cause unwanted rotation around local Z axis.",
+    "WARNING: Target and up vectors are colinear. This is not advised as it may cause unwanted rotation around local Z axis.",
+    "WARNING: Target and up vectors are colinear. This is not advised as it may cause unwanted rotation around local Z axis.",
+    "WARNING: More than one material in instance export the same instance shader uniform 'dent_shift', but they do it with different indices. Only the first one (in order) will display correctly.",
+    "WARNING: More than one material in instance export the same instance shader uniform 'dent_shift', but they do it with different indices. Only the first one (in order) will display correctly.",
+    "WARNING: More than one material in instance export the same instance shader uniform 'dent_shift', but they do it with different indices. Only the first one (in order) will display correctly.",
+    "WARNING: More than one material in instance export the same instance shader uniform 'dent_shift', but they do it with different indices. Only the first one (in order) will display correctly.",
+    "WARNING: More than one material in instance export the same instance shader uniform 'dent_shift', but they do it with different indices. Only the first one (in order) will display correctly.",
+    "WARNING: More than one material in instance export the same instance shader uniform 'dent_shift', but they do it with different indices. Only the first one (in order) will display correctly.",
+    "WARNING: More than one material in instance export the same instance shader uniform 'dent_shift', but they do it with different indices. Only the first one (in order) will display correctly.",
+    "aa_cost_people: load time 10375 ms is over the fail budget 10000 ms: not judged (load 31.0, limit 6)",
+    "WARNING: Target and up vectors are colinear. This is not advised as it may cause unwanted rotation around local Z axis.",
+    "WARNING: Target and up vectors are colinear. This is not advised as it may cause unwanted rotation around local Z axis.",
+    "WARNING: Target and up vectors are colinear. This is not advised as it may cause unwanted rotation around local Z axis.",
+    "WARNING: Target and up vectors are colinear. This is not advised as it may cause unwanted rotation around local Z axis.",
+    "WARNING: Target and up vectors are colinear. This is not advised as it may cause unwanted rotation around local Z axis.",
+    "WARNING: Target and up vectors are colinear. This is not advised as it may cause unwanted rotation around local Z axis.",
+    "WARNING: Target and up vectors are colinear. This is not advised as it may cause unwanted rotation around local Z axis.",
+    "WARNING: Target and up vectors are colinear. This is not advised as it may cause unwanted rotation around local Z axis.",
+    "WARNING: Target and up vectors are colinear. This is not advised as it may cause unwanted rotation around local Z axis.",
+    "WARNING: Target and up vectors are colinear. This is not advised as it may cause unwanted rotation around local Z axis.",
+    "WARNING: Target and up vectors are colinear. This is not advised as it may cause unwanted rotation around local Z axis.",
+    "WARNING: Target and up vectors are colinear. This is not advised as it may cause unwanted rotation around local Z axis.",
+    "WARNING: Target and up vectors are colinear. This is not advised as it may cause unwanted rotation around local Z axis.",
+    "WARNING: More than one material in instance export the same instance shader uniform 'dent_shift', but they do it with different indices. Only the first one (in order) will display correctly.",
+    "WARNING: More than one material in instance export the same instance shader uniform 'dent_shift', but they do it with different indices. Only the first one (in order) will display correctly.",
+    "WARNING: More than one material in instance export the same instance shader uniform 'dent_shift', but they do it with different indices. Only the first one (in order) will display correctly.",
+    "WARNING: More than one material in instance export the same instance shader uniform 'dent_shift', but they do it with different indices. Only the first one (in order) will display correctly.",
+    "WARNING: More than one material in instance export the same instance shader uniform 'dent_shift', but they do it with different indices. Only the first one (in order) will display correctly.",
+    "WARNING: More than one material in instance export the same instance shader uniform 'dent_shift', but they do it with different indices. Only the first one (in order) will display correctly.",
+    "WARNING: More than one material in instance export the same instance shader uniform 'dent_shift', but they do it with different indices. Only the first one (in order) will display correctly."
+  ],
+  "failedRequests": [],
+  "scenarios": {
+    "aa_cost_people": {
+      "ok": true,
+      "shots": [
+        "harness/reports/shots/aa_pd01_market_fp_n_metalfx_77.png",
+        "harness/reports/shots/aa_pd01_market_fp_n_metalfx_9.png",
+        "harness/reports/shots/aa_pd01_market_fp_n_metalfx_1.0.png",
+        "harness/reports/shots/aa_pd01_market_fp_n_fsr2_77.png",
+        "harness/reports/shots/aa_pd01_market_fp_n_fsr2_1.0.png",
+        "harness/reports/shots/aa_pd01_market_fp_n_taa.png"
+      ],
+      "errors": [],
+      "loadMs": 10375,
+      "script": {
+        "ok": true,
+        "reason": null,
+        "log": [
+          "12.70 stand-ins: {\"traffic\":60,\"people\":289,\"cars\":16,\"ringCells\":103}",
+          "24.77 pd01_market_fp_n worst, metalfx@0.77 (hard shadow; switch 3520 ms): p95 15.35 ms (gpu cost p95 10.21, p50 9.82; split cpu 15.35; forced draw p95 0), 2827 calls, 1212.36 MB, load 30.15 NOT QUIET",
+          "36.73 pd01_market_fp_n worst, metalfx@0.9 (hard shadow; switch 3535 ms): p95 24.83 ms (gpu cost p95 24.83, p50 10.24; split cpu 12.88; forced draw p95 0), 2816 calls, 1232.95 MB, load 25.26 NOT QUIET",
+          "48.93 pd01_market_fp_n worst, metalfx@1.0 (hard shadow; switch 3624 ms): p95 42.78 ms (gpu cost p95 42.78, p50 11.28; split cpu 20.07; forced draw p95 0), 2813 calls, 1237.16 MB, load 22.97 NOT QUIET",
+          "61.30 pd01_market_fp_n worst, fsr2@0.77 (hard shadow; switch 3456 ms): p95 106.82 ms (gpu cost p95 106.82, p50 30.12; split cpu 16.71; forced draw p95 0), 2820 calls, 1223.66 MB, load 20.6 NOT QUIET",
+          "73.77 pd01_market_fp_n worst, fsr2@1.0 (hard shadow; switch 3780 ms): p95 36.45 ms (gpu cost p95 13.78, p50 11.8; split cpu 36.45; forced draw p95 0), 2812 calls, 1257.28 MB, load 20.27 NOT QUIET",
+          "85.65 pd01_market_fp_n worst, taa (hard shadow; switch 3289 ms): p95 84.37 ms (gpu cost p95 84.37, p50 55.41; split cpu 9.64; forced draw p95 0), 2595 calls, 1194.38 MB, load 20 NOT QUIET",
+          "86.08 aa_compare: metalfx@0.77 15.35, metalfx@0.9 24.83, metalfx@1.0 42.78, fsr2@0.77 106.82, fsr2@1.0 36.45, taa 84.37; soft ; load max 30.1, NOT CLEAN (load 30.1 over the quiet limit 6)"
+        ]
+      },
+      "summary": {
+        "modes": {
+          "metalfx@0.77": {
+            "p95TrueMs": 15.35,
+            "gpuCostP95Ms": 10.21,
+            "gpuCostP50Ms": 9.82,
+            "cpuSplitP95Ms": 15.35,
+            "forcedDrawP95Ms": 0,
+            "cpuP95Ms": 14.64,
+            "avgFps": 50.18,
+            "drawCalls": 2827,
+            "videoMB": 1212.36,
+            "load": 30.15,
+            "loads": [
+              30.15,
+              28.94,
+              26.94
+            ],
+            "clean": false,
+            "switchMs": 3520,
+            "applied": "metalfx@0.77"
+          },
+          "metalfx@0.9": {
+            "p95TrueMs": 24.83,
+            "gpuCostP95Ms": 24.83,
+            "gpuCostP50Ms": 10.24,
+            "cpuSplitP95Ms": 12.88,
+            "forcedDrawP95Ms": 0,
+            "cpuP95Ms": 12.87,
+            "avgFps": 63.13,
+            "drawCalls": 2816,
+            "videoMB": 1232.95,
+            "load": 25.26,
+            "loads": [
+              25.26,
+              25.26,
+              24.36
+            ],
+            "clean": false,
+            "switchMs": 3535,
+            "applied": "metalfx@0.9"
+          },
+          "metalfx@1.0": {
+            "p95TrueMs": 42.78,
+            "gpuCostP95Ms": 42.78,
+            "gpuCostP50Ms": 11.28,
+            "cpuSplitP95Ms": 20.07,
+            "forcedDrawP95Ms": 0,
+            "cpuP95Ms": 19.96,
+            "avgFps": 44.34,
+            "drawCalls": 2813,
+            "videoMB": 1237.16,
+            "load": 22.97,
+            "loads": [
+              22.97,
+              22.01,
+              20.57
+            ],
+            "clean": false,
+            "switchMs": 3624,
+            "applied": "metalfx@1.0"
+          },
+          "fsr2@0.77": {
+            "p95TrueMs": 106.82,
+            "gpuCostP95Ms": 106.82,
+            "gpuCostP50Ms": 30.12,
+            "cpuSplitP95Ms": 16.71,
+            "forcedDrawP95Ms": 0,
+            "cpuP95Ms": 16.55,
+            "avgFps": 43.2,
+            "drawCalls": 2820,
+            "videoMB": 1223.66,
+            "load": 20.6,
+            "loads": [
+              20.6,
+              20.6,
+              20.48
+            ],
+            "clean": false,
+            "switchMs": 3456,
+            "applied": "fsr2@0.77"
+          },
+          "fsr2@1.0": {
+            "p95TrueMs": 36.45,
+            "gpuCostP95Ms": 13.78,
+            "gpuCostP50Ms": 11.8,
+            "cpuSplitP95Ms": 36.45,
+            "forcedDrawP95Ms": 0,
+            "cpuP95Ms": 36.32,
+            "avgFps": 16.24,
+            "drawCalls": 2812,
+            "videoMB": 1257.28,
+            "load": 20.27,
+            "loads": [
+              20.2,
+              19.94,
+              20.27
+            ],
+            "clean": false,
+            "switchMs": 3780,
+            "applied": "fsr2@1.0"
+          },
+          "taa": {
+            "p95TrueMs": 84.37,
+            "gpuCostP95Ms": 84.37,
+            "gpuCostP50Ms": 55.41,
+            "cpuSplitP95Ms": 9.64,
+            "forcedDrawP95Ms": 0,
+            "cpuP95Ms": 9.61,
+            "avgFps": 64.15,
+            "drawCalls": 2595,
+            "videoMB": 1194.38,
+            "load": 20,
+            "loads": [
+              20,
+              20,
+              19.6
+            ],
+            "clean": false,
+            "switchMs": 3289,
+            "applied": "taa"
+          }
+        },
+        "soft": {},
+        "shots": {},
+        "loads": [
+          30.15,
+          28.94,
+          26.94,
+          25.26,
+          25.26,
+          24.36,
+          22.97,
+          22.01,
+          20.57,
+          20.6,
+          20.6,
+          20.48,
+          20.2,
+          19.94,
+          20.27,
+          20,
+          20,
+          19.6
+        ],
+        "stalls": [],
+        "ballastN": 756,
+        "counts": {
+          "traffic": 60,
+          "people": 289,
+          "cars": 16,
+          "ringCells": 103
+        },
+        "shadowHardSwitchMs": 255,
+        "shadowSoftSwitchMs": 270,
+        "whole": {
+          "clean": false,
+          "loadMax": 30.15,
+          "text": "load max 30.1, NOT CLEAN (load 30.1 over the quiet limit 6)"
+        }
+      },
+      "unjudged": [
+        "load time 10375 ms is over the fail budget 10000 ms: not judged (load 31.0, limit 6)"
+      ],
+      "ms": 1003683,
+      "parallel": false
+    }
+  },
+  "milestones": {},
+  "failReason": null,
+  "checksMs": 0,
+  "perfJudged": true,
+  "version": "0.0.1",
+  "unjudged": [
+    "boot: load time 17687 ms is over the fail budget 10000 ms: not judged (load 32.6, limit 6)",
+    "aa_cost_people: load time 10375 ms is over the fail budget 10000 ms: not judged (load 31.0, limit 6)"
+  ],
+  "durationMs": 1027760
+}
