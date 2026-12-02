@@ -1665,6 +1665,8 @@
     {
      "id": "strip",
      "what": "people among the parked rows between the service lane and the kerb",
+     "yield_to_stalls": true,
+     "_yield_to_stalls": "P2-779: the stall market (P2-772) replaced the parallel car row on this strip; each stall seller standing inside the ring takes one of these places by day and dusk (people_layout.gd yielded), so the zone's head count stays the P2-444 budget",
      "ring_km": [
       [
        0.6812,

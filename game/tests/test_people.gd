@@ -112,6 +112,17 @@ func test_stand_layout() -> void:
 	for a: Dictionary in line:
 		t.ok(absf((a.pos as Vector2).x) <= 0.26 and (a.pos as Vector2).y >= 0.0 and (a.pos as Vector2).y <= 12.0, "a line's people stand on it")
 
+	# (P2-779) a stand on the stall market's ground gives up a place by day and dusk for each seller inside its ring
+	var Layout := preload("res://ai/people_layout.gd")
+	var strip := {"id": "strip", "n": 7, "night": 0, "yield_to_stalls": true}
+	var sellers: Array[Vector2] = [Vector2(2, 2), Vector2(5, 3), Vector2(30, 3)]
+	var y := Layout.yielded(strip, ring, sellers, 0.1)
+	t.ok(int(y.n) == 5 and int(y.dusk) == 6 and int(y.night) == 0 and int(y.yielded) == 2, "a yielding stand loses one place a seller inside it by day and dusk (%s)" % str(y))
+	t.ok(int(strip.n) == 7, "the zone's own stand def is left as it was")
+	var keep := Layout.yielded({"id": "x", "n": 7}, ring, sellers, 0.1)
+	t.ok(int(keep.n) == 7 and not keep.has("yielded"), "a stand that does not say yield_to_stalls keeps its count")
+	var none: Array[Vector2] = [Vector2(30, 3)]
+	t.ok(int(Layout.yielded(strip, ring, none, 0.1).n) == 7, "sellers outside the ring take nothing")
 
 func _strip(length: float, half: float) -> Walk:
 	var w := Walk.new()
@@ -393,6 +404,60 @@ func test_zone_and_sound_files_are_sound() -> void:
 		if str(o.id) == "vendor":
 			t.ok(60.0 / (60.0 / float(o.perMin.day) * Ambience.WAIT_MAX) >= 1.0 and 60.0 / (60.0 / float(o.perMin.day) * Ambience.WAIT_MIN) <= 4.0, "vendor calls stay within 1 to 4 a minute by day")
 			t.ok(float(o.perMin.night) == 0.0, "no vendor calls at night")
+
+
+## (P2-779) The one-shot counts of a run: golden_pd01_people resets them (audio('events', {reset})) a while after the
+## zone woke and reads them about 69 s later. A plain reset kept each kind's wait where it stood, so the window could
+## start in a long wait's middle and hold one vendor call (0.87 a minute, want 1 to 4); restart_counting draws each
+## kind's next sound afresh as a wake does, and every window then holds the rate. Simulated with the code's own draws
+## (Ambience.first_at, next_after) over 400 seeds and a reset 0 to 60 s after the wake.
+func test_a_counting_window_holds_each_one_shot_rate() -> void:
+	var amb := _json("res://data/audio/ambience.json")
+	var window := 69.0
+	var want := {"vendor": [1.0, 4.0], "horn": [6.0, 15.0]}
+	for o: Dictionary in amb.zones.pd01.oneshots:
+		if not want.has(str(o.id)):
+			continue
+		var r: Array = want[str(o.id)]
+		var mean := Ambience.mean_wait(o, {"day": 1.0, "dusk": 0.0, "night": 0.0})
+		var old_out := 0
+		var new_out := 0
+		var worst := [INF, 0.0]
+		for seed in 400:
+			var rng := RandomNumberGenerator.new()
+			rng.seed = 7919 * seed + 162
+			var reset_at := rng.randf_range(0.0, 60.0)
+			var at := Ambience.first_at(0.0, rng)
+			while at < reset_at:
+				at = Ambience.next_after(at, mean, rng)
+			var rng2 := RandomNumberGenerator.new()
+			rng2.seed = rng.seed
+			rng2.state = rng.state
+			# a plain reset: the kind's next sound stays where its wait put it
+			var n_old := _shots_in(at, reset_at, window, mean, rng)
+			# restart_counting: the next sound drawn afresh at the reset
+			var n_new := _shots_in(Ambience.first_at(reset_at, rng2), reset_at, window, mean, rng2)
+			var pm_old := n_old * 60.0 / window
+			var pm_new := n_new * 60.0 / window
+			if pm_old < float(r[0]) or pm_old > float(r[1]):
+				old_out += 1
+			if pm_new < float(r[0]) or pm_new > float(r[1]):
+				new_out += 1
+			worst = [minf(float(worst[0]), pm_new), maxf(float(worst[1]), pm_new)]
+		print("P2-779 window %s: restart %.2f to %.2f a minute, %d of 400 out; plain reset %d of 400 out" % [o.id, worst[0], worst[1], new_out, old_out])
+		t.ok(new_out == 0, "%s: every %d s window after a restart reads %.2f to %.2f a minute, within %s (%d of 400 out; a plain reset: %d of 400 out)" % [o.id, int(window), worst[0], worst[1], str(r), new_out, old_out])
+		if str(o.id) == "vendor":
+			t.ok(old_out > 0, "vendor: a plain reset can leave a window of one call (%d of 400): the restart is what holds the rate" % old_out)
+
+
+func _shots_in(first: float, from: float, window: float, mean: float, rng: RandomNumberGenerator) -> int:
+	var n := 0
+	var at := first
+	while at < from + window:
+		if at >= from:
+			n += 1
+		at = Ambience.next_after(at, mean, rng)
+	return n
 
 
 func test_beds_cross_the_road_and_change_with_the_light() -> void:

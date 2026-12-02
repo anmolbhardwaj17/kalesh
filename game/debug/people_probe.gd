@@ -42,7 +42,7 @@ func hook(method: String, a: Array) -> Dictionary:
 				return {"ok": true, "result": amb.info()}
 			"events":
 				if bool(o.get("reset", false)):
-					amb.reset_counters()
+					amb.restart_counting()
 				return {"ok": true, "result": amb.events_info()}
 		return {"ok": false, "error": "audio(cmd): unknown cmd %s (info, events)" % cmd}
 	if method == "people" and cmd == "survey":
