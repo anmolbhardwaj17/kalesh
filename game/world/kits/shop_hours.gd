@@ -6,7 +6,7 @@ extends RefCounted
 
 ## the share of each trade (interior_rooms.gd ROOMS order) still open at night, and already open at first light: the
 ## same numbers as SHOP_LATE and SHOP_EARLY of shop_hours.gdshaderinc
-const SHOP_LATE := [0.3, 0.8, 0.5, 0.45, 0.3, 0.0, 1.0, 0.45, 0.2, 0.65, 0.9, 0.4, 0.95, 0.4]
+const SHOP_LATE := [0.3, 0.8, 0.5, 0.45, 0.3, 0.0, 1.0, 0.45, 0.2, 0.65, 0.9, 0.4, 0.95, 0.4, 0.35]
 ## (P2-435) each kit's share of SHOP_LATE (the kit materials' shop_late): the Chowk's bazaar about half its shops open at
 ## night (owner photo 02, P2-313), the market fronts of Netaji Subhash Marg and the hardware lanes few (GOLDEN_STREET.md:
 ## "a few shop interiors glow", the Radio Market's shutters down with 1 to 3 left open)
@@ -18,7 +18,7 @@ const KIT_BOARD_LATE := {"market": 0.4}
 const SIGNS_LATE_UNTIL := 23.5
 ## the shader's salt for that pick (LAMP_SALT of shop_hours.gdshaderinc)
 const LAMP_SALT := Vector2(5.3, 29.1)
-const SHOP_EARLY := [0.0, 0.35, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.6, 0.0, 0.95, 0.0]
+const SHOP_EARLY := [0.0, 0.35, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.6, 0.0, 0.95, 0.0, 0.0]
 ## interior_rooms.gd FOLD: a shop drawn as a folded room carries its room code plus this
 const ROOM_FOLD := 32
 ## (P2-767) the hour's kit_shut as the style last set the project global (stylised_b.gd): door_goods.gd tick reads it
@@ -88,7 +88,7 @@ static func shut(o: Vector3, custom_a: float, kit_shut: float, late_k := 1.0) ->
 	var h2 := hash12(c * 0.43 + Vector2(2.9, 17.1))
 	var h3 := hash12(c * 0.29 + Vector2(23.5, 8.3))
 	var room := shop_room(custom_a)
-	var known := room >= 0 and room < 14
+	var known := room >= 0 and room < SHOP_LATE.size()
 	var day := 1.0 if h1 <= 0.04 else 0.0
 	var t0 := 0.05 + 0.85 * h2
 	if kit_shut > 1.0:

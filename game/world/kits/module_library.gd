@@ -127,6 +127,10 @@ func _init(with_materials := true) -> void:
 		room_material.resource_name = "folded_rooms"
 		room_material.set_shader_parameter("room_back", Rooms.back_rects())
 		room_material.set_shader_parameter("net_base", nets.bases())
+		# (P2-466, look checks) --room-force=<room>: that room's net in every folded shop too
+		for a: String in OS.get_cmdline_user_args():
+			if a.begins_with("--room-force="):
+				room_material.set_shader_parameter("room_force", Rooms.index_of(a.get_slice("=", 1)))
 		room_material.set_shader_parameter("kit_noise", load(TEX_DIR + "kit_noise.png"))
 		# (P2-510) the kits' own images: every kit now, or by district (kit_residency.gd: the shell kit at once)
 		if eager:

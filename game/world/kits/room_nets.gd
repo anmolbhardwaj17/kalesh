@@ -188,30 +188,114 @@ static func _plain(fmt: Image.Format, side: int) -> Image:
 	return img
 
 
-## An owner's net (any square size, 3 x 3 cells) cut into the three layers of `cell` px: [back, left | right,
-## ceiling over floor]. Pure.
+## An owner's net (any square size) cut into the three layers of `cell` px: [back, left | right, ceiling over floor].
+## (P2-466) The panels are cut where the net draws them (`frame`), not on the 3 x 3 grid: the owner's nets draw the
+## middle row taller than a third (the walls 1100 to 1330 px of 3072) and some the middle column wider, so a grid cut put
+## a strip of the back wall on the ceiling and floor layers and cut the walls' tops off. Pure.
 static func cut(net: Image, cell := CELL) -> Array:
 	var c := net.get_width() / 3
 	if c < 8 or net.get_height() < c * 3:
 		return []
-	var back := net.get_region(Rect2i(c, c, c, c))
+	var f := frame(net)
+	var w := net.get_width()
+	var h := net.get_height()
+	var back := net.get_region(f)
 	back.resize(cell, cell, Image.INTERPOLATE_LANCZOS)
 	var half := cell / 2
 	var sides := Image.create(cell, cell, false, Image.FORMAT_RGBA8)
-	var left := net.get_region(Rect2i(0, c, c, c))
+	var left := net.get_region(Rect2i(0, f.position.y, f.position.x, f.size.y))
 	left.resize(half, cell, Image.INTERPOLATE_LANCZOS)
-	var right := net.get_region(Rect2i(2 * c, c, c, c))
+	var right := net.get_region(Rect2i(f.end.x, f.position.y, w - f.end.x, f.size.y))
 	right.resize(cell - half, cell, Image.INTERPOLATE_LANCZOS)
 	sides.blit_rect(left, Rect2i(0, 0, half, cell), Vector2i(0, 0))
 	sides.blit_rect(right, Rect2i(0, 0, cell - half, cell), Vector2i(half, 0))
 	var cf := Image.create(cell, cell, false, Image.FORMAT_RGBA8)
-	var ceil := net.get_region(Rect2i(c, 0, c, c))
+	var ceil := net.get_region(Rect2i(f.position.x, 0, f.size.x, f.position.y))
 	ceil.resize(cell, half, Image.INTERPOLATE_LANCZOS)
-	var floor_img := net.get_region(Rect2i(c, 2 * c, c, c))
+	var floor_img := net.get_region(Rect2i(f.position.x, f.end.y, f.size.x, h - f.end.y))
 	floor_img.resize(cell, cell - half, Image.INTERPOLATE_LANCZOS)
 	cf.blit_rect(ceil, Rect2i(0, 0, cell, half), Vector2i(0, 0))
 	cf.blit_rect(floor_img, Rect2i(0, 0, cell, cell - half), Vector2i(0, half))
 	return [back, sides, cf]
+
+
+## (P2-466) The back wall panel of a net in pixels: where the plain grey corners stop. The ceiling and floor arms give
+## its left and right edges, the side walls' arms its top and bottom. Each edge is scanned on three lines of each of its
+## two arms, from the middle out to the first run of RUN grey pixels; a reading outside 20 to 46 percent of the net from
+## its side is dropped (a line with no grey corner, a vignette) and the widest reading left wins (a grey patch inside a
+## panel, a night ceiling's dim plaster, stops a line early, never late). An edge with no reading (an exact grid net
+## with no grey corners) keeps the third. Pure.
+static func frame(net: Image) -> Rect2i:
+	var w := net.get_width()
+	var h := net.get_height()
+	var g := _corner_grey(net)
+	var x0 := -1
+	var x1 := -1
+	var y0 := -1
+	var y1 := -1
+	for k: float in [0.05, 0.12, 0.2, 0.8, 0.88, 0.95]:
+		var y := int(h * k)
+		var x := int(w * k)
+		var e := _edge(net, g, Vector2i(w / 2, y), Vector2i(-1, 0))
+		if _fits(e, w) and (x0 < 0 or e < x0):
+			x0 = e
+		e = _edge(net, g, Vector2i(w / 2, y), Vector2i(1, 0))
+		if _fits(w - e, w) and e > x1:
+			x1 = e
+		e = _edge(net, g, Vector2i(x, h / 2), Vector2i(0, -1))
+		if _fits(e, h) and (y0 < 0 or e < y0):
+			y0 = e
+		e = _edge(net, g, Vector2i(x, h / 2), Vector2i(0, 1))
+		if _fits(h - e, h) and e > y1:
+			y1 = e
+	x0 = x0 if x0 >= 0 else w / 3
+	x1 = x1 if x1 >= 0 else 2 * (w / 3)
+	y0 = y0 if y0 >= 0 else h / 3
+	y1 = y1 if y1 >= 0 else 2 * (h / 3)
+	return Rect2i(x0, y0, x1 - x0, y1 - y0)
+
+
+## grey pixels in a row that end a panel
+const RUN := 8
+
+
+## True when an edge `d` px in from its side of a net `n` px across is a panel edge (20 to 46 percent of the net).
+static func _fits(d: int, n: int) -> bool:
+	return d >= int(n * 0.2) and d <= int(n * 0.46)
+
+
+## The plain grey of the net's corners: the mean of a patch inside the top left corner cell.
+static func _corner_grey(net: Image) -> Color:
+	var c := Color(0, 0, 0, 0)
+	var n := 0
+	var s := net.get_width() / 3
+	for j in 8:
+		for i in 8:
+			c += net.get_pixel(int(s * (0.15 + 0.08 * i)), int(s * (0.15 + 0.08 * j)))
+			n += 1
+	return c / float(n)
+
+
+static func _is_grey(p: Color, g: Color) -> bool:
+	return maxf(absf(p.r - g.r), maxf(absf(p.g - g.g), absf(p.b - g.b))) < 14.0 / 255.0 \
+		and maxf(p.r, maxf(p.g, p.b)) - minf(p.r, minf(p.g, p.b)) < 8.0 / 255.0
+
+
+## From `at` along `step` to the first run of RUN grey pixels: the first pixel of the run (the panel's edge, exclusive
+## going up or right, the first panel pixel going down or left), or the image's edge.
+static func _edge(net: Image, g: Color, at: Vector2i, step: Vector2i) -> int:
+	var p := at
+	var n := 0
+	var size := Vector2i(net.get_width(), net.get_height())
+	while p.x >= 0 and p.y >= 0 and p.x < size.x and p.y < size.y:
+		n = n + 1 if _is_grey(net.get_pixelv(p), g) else 0
+		if n >= RUN:
+			var first := p - step * (RUN - 1)
+			var v := first.x if step.x != 0 else first.y
+			# going left or up the panel starts one past the run's inner end
+			return v + 1 if (step.x < 0 or step.y < 0) else v
+		p += step
+	return 0 if (step.x < 0 or step.y < 0) else (size.x if step.x != 0 else size.y)
 
 
 ## The stand-in net of a trade from its one-point room photo and back wall rect `b` (x0, y0, x1, y1 in the photo):

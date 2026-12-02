@@ -90,12 +90,13 @@ func test_an_open_shop_lights_the_pavement_in_front() -> void:
 func test_the_gdscript_hours_carry_the_shader_tables() -> void:
 	var src := FileAccess.get_file_as_string("res://render/shaders/shop_hours.gdshaderinc")
 	for pair: Array in [["SHOP_LATE", ShopHours.SHOP_LATE], ["SHOP_EARLY", ShopHours.SHOP_EARLY]]:
-		var at := src.find("const float %s[14] = {" % pair[0])
+		var n := Rooms.ROOMS.size()
+		var at := src.find("const float %s[%d] = {" % [pair[0], n])
 		t.ok(at >= 0, "%s is in the shader" % pair[0])
 		var body := src.substr(src.find("{", at) + 1, src.find("}", at) - src.find("{", at) - 1)
 		var vals := body.split(",")
-		var same := vals.size() == 14
-		for i in mini(vals.size(), 14):
+		var same := vals.size() == n and (pair[1] as Array).size() == n
+		for i in mini(vals.size(), n):
 			same = same and absf(float(vals[i].strip_edges()) - float(pair[1][i])) < 1e-6
 		t.ok(same, "%s of shop_hours.gd is the shader's" % pair[0])
 

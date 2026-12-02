@@ -13,7 +13,7 @@ const Modules := preload("res://world/kits/kit_modules.gd")
 
 ## the room images, in the order of the texture array layers (day layers 0..N-1, night layers N..2N-1)
 const ROOMS := ["bookshop", "chemist", "cloth", "dryfruit", "hardware", "home", "hotel_reception", "jeweller", "office",
-	"phones", "sweet", "tailor", "tea_stall", "utensils"]
+	"phones", "sweet", "tailor", "tea_stall", "utensils", "shoes"]
 ## a window with no room: dark glass by day, unlit at night
 const DARK := 30
 ## the back wall of each room image as (x0, y0, x1, y1) in image fractions (v down), measured on the day images; the
@@ -25,7 +25,7 @@ const BACK := {
 	"dryfruit": [0.26, 0.26, 0.73, 0.7], "hardware": [0.26, 0.27, 0.72, 0.78], "home": [0.2, 0.14, 0.82, 0.74],
 	"hotel_reception": [0.2, 0.21, 0.75, 0.69], "jeweller": [0.25, 0.25, 0.75, 0.7], "office": [0.22, 0.15, 0.75, 0.72],
 	"phones": [0.256, 0.2625, 0.75, 0.694], "sweet": [0.2, 0.24, 0.8, 0.7], "tailor": [0.24, 0.21, 0.76, 0.68],
-	"tea_stall": [0.25, 0.24, 0.76, 0.79], "utensils": [0.26, 0.21, 0.74, 0.75],
+	"tea_stall": [0.25, 0.24, 0.76, 0.79], "utensils": [0.26, 0.21, 0.74, 0.75], "shoes": [0.3, 0.165, 0.705, 0.71],
 }
 ## (P2-320) The solid things standing on each shop room's floor, up to three a room, as boxes in the room's own frame
 ## (x 0 left to 1 right, y 0 ceiling to 1 floor, z 0 the open front to 1 the back wall): [x0, x1, z0, z1, top y]; each
@@ -47,12 +47,13 @@ const PROPS := {
 ## images with lettering in them (shop names): never mirrored
 const LETTERED := ["cloth", "jeweller", "sweet"]
 ## the trades of each kit's shops and how common they are (harness/design/areas/<area>_layout.md "Ground floor"):
-## Chandni Chowk main road saris, sweets, electronics, jewellers; the galis dry fruit and spice (Khari Baoli), books (Nai
+## Chandni Chowk main road saris, sweets, electronics, jewellers, shoes, a chai counter and a few hardware and
+## electrical shops (P2-466; chandni_chowk_main_layout.md "Ground floor"); the galis dry fruit and spice (Khari Baoli), books (Nai
 ## Sarak), silver (Dariba), trims (Kinari); Paharganj clothes, chemists, tailors, cafes, travel and money change, hotel
 ## desks; GB Road hardware and machinery; Janpath clothes, brass, jewellery; Connaught Place clothes, phones, banks,
 ## booksellers, chemists, sweets; ITO offices with a chemist, phone shop or tea counter at the foot.
 const TRADES := {
-	"bazaar": {"cloth": 4.0, "sweet": 2.0, "phones": 2.0, "jeweller": 2.0, "chemist": 1.0, "utensils": 1.0, "tailor": 1.0, "dryfruit": 1.0, "bookshop": 0.5},
+	"bazaar": {"cloth": 4.0, "sweet": 2.0, "phones": 2.0, "jeweller": 2.0, "shoes": 1.5, "chemist": 1.0, "utensils": 1.0, "tailor": 1.0, "dryfruit": 1.0, "tea_stall": 0.7, "bookshop": 0.5, "hardware": 0.5},
 	"gali": {"dryfruit": 3.0, "bookshop": 2.0, "jeweller": 2.0, "cloth": 2.0, "utensils": 1.5, "tea_stall": 1.0, "tailor": 1.0, "sweet": 1.0, "hardware": 1.0},
 	"hotel": {"cloth": 3.0, "chemist": 2.0, "hotel_reception": 2.0, "tailor": 1.5, "tea_stall": 1.5, "phones": 1.5, "office": 1.0, "bookshop": 0.5, "jeweller": 0.5},
 	"hardware": {"hardware": 6.0, "utensils": 1.5, "tea_stall": 1.0, "chemist": 0.7, "office": 0.7, "dryfruit": 0.5},
@@ -79,6 +80,7 @@ const UPPER := {
 const SPILL := {
 	"hardware": ["drums", "pipes", "cartons"], "dryfruit": ["sacks"], "utensils": ["cartons"], "phones": ["cartons"],
 	"cloth": ["rack", "rack", "cartons"], "chemist": ["cartons"], "bookshop": ["cartons"], "tailor": ["rack"],
+	"shoes": ["cartons"],
 }
 ## room classes (the vertex colour green of a ROOM quad, kit_modules.gd)
 const SHOP := 0

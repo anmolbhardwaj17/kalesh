@@ -597,7 +597,7 @@ void vertex() {
 // offices, phone shops and utensil shops fit cool white LED or CFL heads, the rest warm halogen or filament bulbs; a bay
 // with no room by its draw. 1 cool, 0 warm.
 float lamp_cool(int room, float hv) {
-	if (room < 0 || room >= 14) {
+	if (room < 0 || room >= 15) {
 		return step(0.62, hv);
 	}
 	return (room == 1 || room == 4 || room == 8 || room == 9 || room == 13) ? 1.0 : 0.0;
