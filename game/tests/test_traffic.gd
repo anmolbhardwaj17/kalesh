@@ -564,3 +564,67 @@ func test_a_bus_is_not_held_by_a_two_wheeler_beside_its_front() -> void:
 	t.ok(TG.free_ahead(0, ahead, TG.grid(ahead, 24.0), 24.0).x < 2.0, "a two-wheeler in the bus's path ahead of its front still holds it")
 	var inside := [bus, _body(-1.5, -4.6, 0.93, 0.35)]
 	t.ok(TG.free_ahead(0, inside, TG.grid(inside, 24.0), 24.0).x < 0.0, "one that reaches into the bus's side still does")
+
+
+## (P2-792) Whenever _clears lets a body on its curve stop braking for the body it pulls out round, its drawn box (turned
+## about its rear axle, as pose draws it) never touches that body's on the rest of the curve. The inner front corner of
+## a body turning left is its right one, and turning sweeps it forward (by hw sin yaw), not back: read the other way, an
+## auto pulling out from behind the player's car at a 0.5 rad turn put that corner 0.3 m into the car's rear
+## (golden_pd01_corridor_day t 28.65).
+func test_a_pull_out_that_clears_never_touches_the_body() -> void:
+	var cases := 0
+	var cleared := 0
+	var worst := 0.0
+	var worst_at := ""
+	for size: Array in [[1.32, 0.7], [0.95, 0.35], [2.2, 0.9]]:
+		for across: float in [-3.3, -2.0, 2.0, 3.3]:
+			for gap: float in [0.4, 0.8, 1.2, 1.6, 2.4, 3.6]:
+				for side: float in [0.0, -0.4, 0.4]:
+					for bsize: Array in [[2.395, 0.95], [1.32, 0.7]]:
+						for v: float in [0.0, 1.5, 3.0]:
+							var me := _body(0, 0, float(size[0]), float(size[1]))
+							me.merge({"lat": across, "bias": 0.0, "from": "s1.1:0", "speed": v, "k": {}})
+							Habits._curve(me, 0.0)
+							var b := _body(side, -(gap + float(size[0]) + float(bsize[0])), float(bsize[0]), float(bsize[1]))
+							var dir := signf(-across)
+							# a body that reaches into the new lane is the lane beside's matter (side_free), not the pull-out's
+							if absf(across) - float(size[1]) < side * -dir + float(bsize[1]) + Habits.CLEAR_M:
+								continue
+							cases += 1
+							if not Habits._clears(me, b, gap, dir):
+								continue
+							cleared += 1
+							var o := _curve_touch(me, b, gap)
+							if o > worst:
+								worst = o
+								worst_at = "size %s across %.1f gap %.1f side %.1f body %s v %.1f" % [str(size), across, gap, side, str(bsize), v]
+	print("P2-792 pull-outs: %d of %d cases clear; worst overlap on a cleared curve %.3f m (%s)" % [cleared, cases, worst, worst_at])
+	t.ok(cleared > cases / 6, "some pull-outs clear (%d of %d)" % [cleared, cases])
+	t.less(worst, 0.001, "a cleared pull-out never touches the body (worst %.3f m: %s)" % [worst, worst_at])
+	# the car the player sits in reaches across the lane by its own heading (it has no yaw off a lane)
+	var car := _body(0, -6, 2.395, 0.95)
+	var yaw := deg_to_rad(8.0)
+	car.f = Vector3(sin(yaw), 0.0, -cos(yaw))
+	car["drv"] = true
+	t.near(TG.side_reach(_body(0, 0), car), 0.95 * cos(yaw) + 2.395 * sin(yaw), 1e-4, "the player's car turned 8 degrees reaches %.2f m to its side" % TG.side_reach(_body(0, 0), car))
+
+
+## The most the drawn box of `a` (on its curve from where it is, the middle travelling forward) overlaps body b over
+## the travel up to the gap plus a body length (the window _clears judges), as pose draws it.
+func _curve_touch(a: Dictionary, b: Dictionary, gap: float) -> float:
+	var hl := float(a.hl)
+	var d := hl * Habits.PIVOT_K
+	var f: Vector3 = a.f
+	var l: Vector3 = a.l
+	var lat0 := float(a.lat)
+	var worst := 0.0
+	for n in 81:
+		var x := (gap + hl) * float(n) / 80.0
+		var u := minf(1.0, float(a.cu) + x / float(a.cl))
+		var c := Habits.curve_at(a, u)
+		var y := atan(c.y)
+		var h := (f * cos(y) + l * sin(y)).normalized()
+		var axle: Vector3 = (a.p as Vector3) + f * (x - d) + l * (c.x - lat0)
+		var drawn := {"p": axle + h * d, "f": h, "hl": hl, "hw": a.hw}
+		worst = maxf(worst, TG.box_overlap(drawn, b, 0.0))
+	return worst

@@ -293,16 +293,20 @@ static func _clears(a: Dictionary, b: Dictionary, room: float, dir: float) -> bo
 	var lat0 := float(a.lat)
 	var u0 := float(a.cu)
 	var length := float(a.cl)
-	for n in 13:
-		# the middle's travel: the turned corner trails it, so look up to a body length past the gap
-		var x := (room + hl) * float(n + 1) / 13.0
+	for n in 27:
+		# the middle's travel, up to a body length past the gap (the corner reaches the gap before the middle has gone
+		# that far), from where it stands
+		var x := (room + hl) * float(n) / 26.0
 		var u := minf(1.0, u0 + x / length)
 		var c := curve_at(a, u)
 		var y := atan(absf(c.y))
 		var d := hl * PIVOT_K
-		var fwd := x + (d + hl) * cos(y) - d - hw * sin(y) - hl
+		# (P2-792) the inner front corner (its right one when it turns left) swings forward as the body turns about its
+		# rear axle (by hw sin y), not back: read the other way, an auto pulling out from 1 m behind the player's car
+		# put that corner 0.3 m into the car's rear (golden_pd01_corridor_day t 28.65)
+		var fwd := x + (d + hl) * cos(y) - d + hw * sin(y) - hl
 		var side := (c.x - lat0) * dir + (d + hl) * sin(y) - hw * cos(y)
-		if fwd >= room - 0.1:
+		if fwd >= room:
 			return side >= edge
 	return false
 
