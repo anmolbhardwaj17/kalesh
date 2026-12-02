@@ -10,11 +10,11 @@
   "files": [
     "game/assets/library/subway_entry/subway_entry.glb"
   ],
-  "sha256": "1324b715ffae4790e0810440c23007d7ed4a7ee5596e142a5a6c70e75429ef55",
+  "sha256": "cf6b1597c5ccb3586f50dbe5d7b5be2cb70acda56526e9ee94ce870b950d9603",
   "measured": {
     "tris": [
-      2952,
-      800,
+      3128,
+      860,
       212
     ],
     "texelDensity": 716,
@@ -22,11 +22,12 @@
       "concrete_precast",
       "metal_painted",
       "metal_galvanised",
-      "print_sign"
+      "print_sign",
+      "emit_lamp_head"
     ],
     "collision": "box",
     "scale": 1
   },
-  "date": "2026-12-02T02:13:34.253Z",
+  "date": "2026-12-02T03:18:34.383Z",
   "report": "harness/reports/intake/subway_entry.json"
 }

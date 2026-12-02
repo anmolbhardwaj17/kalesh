@@ -23,7 +23,12 @@ const OPTS := {
 	"metal_painted": {"wear": 0.6, "contact": 1, "age": [6.0, 0.4, 0.7, 0.65], "marks": [0.3, 0.0, 1.1, 0.0]},
 	"metal_galvanised": {"wear": 0.65, "contact": 1, "age": [4.0, 0.35, 0.6, 0.6]},
 	"print_sign": {"wear": 0.55, "fade": 0.4, "sheen": 0.8, "tone2": Color("#8d8f8c")},
+	"emit_lamp_head": {"body": Color("#e6e4dc")},
 }
+## (round 2, critic 2026-12-02: no night source) the tube batten on two arms over the board's face: lit at night, it
+## lights the board and the walk in front of the shed (dressing.gd gives the nearest heads a real light).
+const LIGHTS := [Vector3(0.0, 3.66, -1.92)]
+const LIGHT := {"energy": 1.2, "range": 8.0, "color": Color(0.95, 0.97, 1.0)}
 const COLLISION := {"shape": "box", "size": [6.2, 2.9, 2.6], "centre": [0.0, 1.45, 0.0]}
 const IMAGES := {"print_sign": "subway_entry_face.png"}
 const HX := 3.0
@@ -155,6 +160,19 @@ static func _board(m: PM, lod: int) -> void:
 	m.use("print_sign")
 	var zf := z - PF.LIFT
 	m.picture(Vector3(BW - 0.02, BY0 + 0.02, zf), Vector3(-BW + 0.02, BY0 + 0.02, zf), Vector3(-BW + 0.02, BY1 - 0.02, zf), Vector3(BW - 0.02, BY1 - 0.02, zf), Vector3.FORWARD)
+	if lod == 2:
+		return
+	# the tube light: two arms off the board's posts out over its face, a white channel, the milky tube, the flex
+	var c: Vector3 = LIGHTS[0]
+	m.use("metal_galvanised")
+	for x: float in [-0.7, 0.7]:
+		m.tube(PackedVector3Array([Vector3(x, BY1 - 0.12, z + 0.07), Vector3(x, BY1 + 0.08, z + 0.07), Vector3(x * 0.85, c.y + 0.05, c.z + 0.02)]), 0.014, 5 if lod == 0 else 3, true)
+	m.use("metal_painted", Color("#d9d7cf"))
+	m.box(Vector3(c.x - 0.64, c.y + 0.016, c.z - 0.035), Vector3(c.x + 0.64, c.y + 0.055, c.z + 0.035), e_of(lod), true)
+	m.use("emit_lamp_head")
+	m.push(Transform3D(Basis(Vector3.FORWARD, PI * 0.5), Vector3(c.x, c.y, c.z)))
+	m.lathe(PackedVector2Array([Vector2(0.0, -0.6), Vector2(0.015, -0.6), Vector2(0.015, 0.6), Vector2(0.0, 0.6)]), 8 if lod == 0 else 5, true)
+	m.pop()
 
 
 ## The shut collapsible grille at the mouth (+X): flat uprights in pairs, the scissor bars between them at level 0,
@@ -190,5 +208,8 @@ static func _grille(m: PM, lod: int) -> void:
 				m.tube(PackedVector3Array([Vector3(x + 0.022, yb, za), Vector3(x + 0.022, ya, zb)]), 0.006, 4, false)
 		# the hasp and the padlock at the meeting uprights
 		m.use("metal_galvanised")
-		m.box(Vector3(x + 0.02, 1.0, -0.06), Vector3(x + 0.05, 1.06, 0.06), 0.004)
-		m.box(Vector3(x + 0.045, 0.9, -0.03), Vector3(x + 0.08, 1.0, 0.03), 0.004)
+		m.box(Vector3(x + 0.02, 1.0, -0.08), Vector3(x + 0.05, 1.07, 0.08), 0.004)
+		# a big brass padlock (70 by 90 mm) on the hasp, its steel shackle through the hasp's eye
+		m.tube(PackedVector3Array([Vector3(x + 0.07, 0.96, -0.022), Vector3(x + 0.07, 1.045, -0.022), Vector3(x + 0.07, 1.07, 0.0), Vector3(x + 0.07, 1.045, 0.022), Vector3(x + 0.07, 0.96, 0.022)]), 0.006, 6, false)
+		m.use("metal_painted", Color("#9a7a3a"))
+		m.box(Vector3(x + 0.05, 0.86, -0.035), Vector3(x + 0.09, 0.96, 0.035), 0.006)

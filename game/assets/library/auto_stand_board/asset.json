@@ -10,21 +10,24 @@
   "files": [
     "game/assets/library/auto_stand_board/auto_stand_board.glb"
   ],
-  "sha256": "9a90e5687b451c86fc46a2d89027df003a591ddf99a3800308e823b246d2df99",
+  "sha256": "02bbf6fa64fd5a0837df8bf4c2842abd632f136c947d68ddab06f97864114cde",
   "measured": {
     "tris": [
-      354,
-      102,
+      610,
+      226,
       24
     ],
-    "texelDensity": 853,
+    "texelDensity": 768,
     "materials": [
       "metal_galvanised",
-      "print_sign"
+      "metal_painted",
+      "concrete_precast",
+      "print_sign",
+      "emit_lamp_head"
     ],
     "collision": "capsule",
     "scale": 1
   },
-  "date": "2026-12-02T02:13:20.194Z",
+  "date": "2026-12-02T03:18:34.094Z",
   "report": "harness/reports/intake/auto_stand_board.json"
 }

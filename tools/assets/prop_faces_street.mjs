@@ -14,7 +14,7 @@
 //   police_booth_face.png     1024 x 1024 the Delhi Police booth's tin board, three posters and the 112 sticker
 //   bus_stop_face.png         2048 x 1024 the shelter's name board, two ad panels and the route list
 //   billboard_flex.png        2112 x 1056 the torn flex left on the billboard: a faded jeweller's ad, 4.1 x 2.05 m
-//   auto_stand_board_face.png 512 x 768  the TSR stand board of the M01 rank (P2-774), sign_post's 0.6 x 0.9 m sheet
+//   auto_stand_board_face.png 576 x 768  the TSR stand board of the M01 rank (P2-774), 0.75 x 1.0 m
 //   subway_entry_face.png  1536 x 512   the subway shed's board, 2.16 x 0.71 m (P2-774): Delhi government, Hindi, SUBWAY
 //   mast_door.png             256 x 704   the road mast's feeder box door (P2-430 round 2), 0.144 x 0.40 m: PWD's lamp
 //                                         number stencilled, the danger mark, an electrician's sticker half torn
@@ -471,25 +471,37 @@ export function mastDoorSvg({ w = 256, h = 704 } = {}) {
 /** The TSR stand board (P2-774): the Delhi Traffic Police board of an auto rank, white on blue in a white border:
  * the rank's name in Hindi and English, the traffic police line, the 1095 helpline; a rank number stencilled on later
  * in yellow, a sticker half torn at its foot. */
-export function autoStandBoardSvg({ w = 512, h = 768 } = {}) {
+export function autoStandBoardSvg({ w = 576, h = 768 } = {}) {
   const blue = '#1d4ea3';
-  const head = fitLine('mukta_b', 'ऑटो रिक्शा स्टैंड', { x: w / 2, y: 120, maxW: 440, size: 64, attrs: `fill="${WHITE}"` }).svg;
-  const en = fitLine('anton', 'TSR STAND', { x: w / 2, y: 268, maxW: 420, size: 112, attrs: `fill="${WHITE}"` }).svg;
-  const cap = fitLine('mukta', 'क्षमता : 8 ऑटो', { x: w / 2, y: 362, maxW: 400, size: 46, attrs: `fill="${WHITE}"` }).svg;
-  const band = `<rect x="28" y="404" width="${w - 56}" height="4" fill="${WHITE}" opacity="0.85"/>`;
-  const police = fitLine('hind', 'यातायात पुलिस, दिल्ली', { x: w / 2, y: 472, maxW: 420, size: 40, attrs: `fill="${WHITE}"` }).svg
-    + fitLine('mukta_b', 'Delhi Traffic Police', { x: w / 2, y: 526, maxW: 420, size: 40, attrs: `fill="${WHITE}"` }).svg;
-  const help = `<rect x="96" y="566" width="${w - 192}" height="70" rx="10" fill="${WHITE}"/>`
-    + fitLine('oswald', 'HELPLINE 1095', { x: w / 2, y: 616, maxW: 300, size: 46, attrs: `fill="${blue}"` }).svg;
-  const stencil = fitLine('oswald', 'TSR-07', { x: 400, y: 712, maxW: 120, size: 34, attrs: 'fill="#e8c63a" opacity="0.85"' }).svg;
-  const sticker = `<g transform="rotate(5 70 700)"><rect x="24" y="672" width="118" height="56" fill="#f3efe4"/>`
-    + fitLine('hind', 'किराया', { x: 82, y: 696, maxW: 100, size: 24, attrs: 'fill="#b0201b"' }).svg
-    + fitLine('oswald', '98731 20456', { x: 82, y: 720, maxW: 108, size: 20, attrs: 'fill="#171717"' }).svg
-    + torn(24, 712, 118, 18, blue, 11) + '</g>';
+  const cx = w / 2;
+  const head = fitLine('mukta_b', 'ऑटो रिक्शा स्टैंड', { x: cx, y: 116, maxW: 500, size: 66, attrs: `fill="${WHITE}"` }).svg;
+  const en = fitLine('anton', 'TSR STAND', { x: cx, y: 262, maxW: 480, size: 118, attrs: `fill="${WHITE}"` }).svg;
+  const cap = fitLine('mukta', 'क्षमता : 8 ऑटो', { x: cx, y: 350, maxW: 440, size: 46, attrs: `fill="${WHITE}"` }).svg;
+  const band = `<rect x="28" y="388" width="${w - 56}" height="4" fill="${WHITE}" opacity="0.85"/>`;
+  const police = fitLine('hind', 'यातायात पुलिस, दिल्ली', { x: cx, y: 452, maxW: 460, size: 40, attrs: `fill="${WHITE}"` }).svg
+    + fitLine('mukta_b', 'Delhi Traffic Police', { x: cx, y: 504, maxW: 460, size: 40, attrs: `fill="${WHITE}"` }).svg;
+  const help = `<rect x="118" y="540" width="${w - 236}" height="66" rx="10" fill="${WHITE}"/>`
+    + fitLine('oswald', 'HELPLINE 1095', { x: cx, y: 588, maxW: 310, size: 44, attrs: `fill="${blue}"` }).svg;
+  // the rank number painted on by hand in yellow, its brush strokes uneven, over the corner of the border
+  const painted = `<g transform="rotate(-4 470 690)" opacity="0.9">` + fitLine('anton', 'TSR-07', { x: 470, y: 706, maxW: 150, size: 54, attrs: 'fill="#e3bf2e"' }).svg
+    + `<path d="M 404 716 q 30 6 66 0 q 30 -5 64 2" stroke="#e3bf2e" stroke-width="4" fill="none" opacity="0.7"/></g>`;
+  // two stickers pasted over the foot: a fare card half torn, a cooler repair sticker
+  const s1 = `<g transform="rotate(5 80 660)"><rect x="22" y="626" width="128" height="64" fill="#f3efe4"/>`
+    + fitLine('hind', 'किराया सूची', { x: 86, y: 652, maxW: 112, size: 24, attrs: 'fill="#b0201b"' }).svg
+    + fitLine('oswald', '98731 20456', { x: 86, y: 680, maxW: 116, size: 20, attrs: 'fill="#171717"' }).svg
+    + torn(22, 672, 128, 20, blue, 11) + '</g>';
+  const s2 = `<g transform="rotate(-8 230 700)"><rect x="170" y="668" width="112" height="56" fill="#f2d33a"/><rect x="170" y="668" width="112" height="18" fill="#c4261d"/>`
+    + fitLine('mukta_b', 'कूलर रिपेयर', { x: 226, y: 704, maxW: 100, size: 22, attrs: 'fill="#171717"' }).svg
+    + fitLine('oswald', '99901 3', { x: 226, y: 720, maxW: 90, size: 16, attrs: 'fill="#171717"' }).svg + '</g>';
+  // road dust thick on the lower third, a dried splash line and rain runs from the clamps
+  const dust = `<defs><linearGradient id="gtsd" x1="0" y1="0" x2="0" y2="1"><stop offset="0.55" stop-color="#7a6a50" stop-opacity="0"/><stop offset="1" stop-color="#6b5a40" stop-opacity="0.6"/></linearGradient></defs>`
+    + `<rect x="0" y="0" width="${w}" height="${h}" fill="url(#gtsd)"/>`
+    + `<path d="M 0 742 q 80 -16 150 -4 q 90 14 180 -6 q 120 -18 246 4 L 576 768 L 0 768 Z" fill="#5e5038" opacity="0.45"/>`
+    + `<rect x="${cx - 70}" y="200" width="3" height="120" fill="#8a7a5c" opacity="0.35"/><rect x="${cx + 64}" y="210" width="3" height="90" fill="#8a7a5c" opacity="0.3"/>`;
   return svg(w, h, `<rect width="${w}" height="${h}" fill="${blue}"/>`
     + `<rect x="12" y="12" width="${w - 24}" height="${h - 24}" rx="22" fill="none" stroke="${WHITE}" stroke-width="8"/>`
-    + head + en + cap + band + police + help + stencil + sticker
-    + scuffs([[320, 180, 70, -10], [70, 420, 60, 14], [380, 560, 50, 6]]) + grime(0, 0, w, h, 'gtsr', 0.5));
+    + head + en + cap + band + police + help + painted + s1 + s2
+    + scuffs([[360, 170, 70, -10], [70, 410, 60, 14], [420, 560, 50, 6], [250, 300, 40, -20]]) + dust + grime(0, 0, w, h, 'gtsr', 0.45));
 }
 
 /** The subway shed's board (owner photo 01, Street View of Netaji Subhash Marg, October 2025): white on blue in a
