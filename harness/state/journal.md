@@ -2165,3 +2165,5 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-03 02:05 [P2-791] done: Driven-then-parked case fixed: place pick clear of the player's car, re-pick after standing behind a car nobody drives, right turns kept in _curve. golden_pd01_empty_car 3 of 3; new test fails before (5 of 5 checks) and passes after; traffic tests 50 of 50 (orchestrator rerun); typecheck ok; main checkpoint green apart from the stale bake record (P2-770).
 - 2026-12-03 02:12 mentor message mmx6ldsts handled (triage answer): Golden street scenarios running now, then the quiet cost check (P2-770), then your golden street sign-off (P2-165) with the after-the-finish list.
 - 2026-12-03 02:13 mentor message mmx6lf7o4 handled (triage answer): I will say when the golden scenarios finish; the new goal prompt is in the reply and in harness/state/goal_prompt.md.
+- 2026-12-03 02:22 mentor message mmx6lr94u handled (triage answer): Not yet: the golden scenarios are still running; I will say when.
+- 2026-12-03 02:34 [P2-792] added: Golden scenarios after the punch batches: people and traffic counts off by a few, one drive contact (type bug)

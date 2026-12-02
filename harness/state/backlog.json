@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-02T20:36:12.972Z",
+  "updated": "2026-12-02T21:04:22.484Z",
   "phases": [
     {
       "id": "P0",
@@ -29849,6 +29849,30 @@
       "done": "2026-12-02T20:35:18.509Z",
       "summary": "Driven-then-parked case fixed: place pick clear of the player's car, re-pick after standing behind a car nobody drives, right turns kept in _curve. golden_pd01_empty_car 3 of 3; new test fails before (5 of 5 checks) and passes after; traffic tests 50 of 50 (orchestrator rerun); typecheck ok; main checkpoint green apart from the stale bake record (P2-770).",
       "commit": "175c61751"
+    },
+    {
+      "id": "P2-792",
+      "phase": "P2",
+      "title": "Golden scenarios after the punch batches: people and traffic counts off by a few, one drive contact",
+      "desc": "Run on main 53cf3128a, 2026-12-03, Blender using 10 cores (load 20 to 33, tick and perf not judged). golden_pd01_people: pd01_fortside_to_market 61 people in view (want 25 to 55), pd01_chowk_to_fort 39 (want 40 to 90). golden_pd01_life: pd01_south_drive median 27 traffic vehicles in view (want 8 to 26); tick 1.675 ms (load, P2-770). golden_pd01_corridor_day: the car touched a vehicle once at 7.2 km/h, layer 2, at (1353.08, -4452.29), t 28.65 s. First check if batch 1's seated riders are now counted as people in view (they are crowd bodies), and if the counts move by run; fix the cause or the count, never just widen a range. Then all three once green apart from load lines.",
+      "accept": [
+        "golden_pd01_people ok once (counts printed)",
+        "golden_pd01_life ok apart from the tick line under load",
+        "golden_pd01_corridor_day ok, 0 contacts",
+        "test_traffic and test_traffic_riders green",
+        "Perf: the named perf scenario (perf_budgets.json) stays inside its signed budget on a quiet machine, with the load printed",
+        "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
+        "A scenario or test that fails before the fix and passes after it is named, and both outputs are in the report"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-02T21:04:22.481Z",
+      "type": "bug"
     }
   ]
 }
