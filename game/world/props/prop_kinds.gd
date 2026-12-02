@@ -44,6 +44,8 @@ const IDS := [
 	# (P2-772) the stall market on the sand strip: five variants of stall_tarp and each one shut for the night
 	"stall_tarp_cloth", "stall_tarp_faded", "stall_tarp_orange", "stall_tarp_green", "stall_tarp_blue",
 	"stall_tarp_cloth_shut", "stall_tarp_faded_shut", "stall_tarp_orange_shut", "stall_tarp_green_shut", "stall_tarp_blue_shut",
+	# (P2-774) the auto stand: the TSR stand board (sign_post's board with its own face) and the subway entry shed
+	"auto_stand_board", "subway_entry",
 ]
 
 

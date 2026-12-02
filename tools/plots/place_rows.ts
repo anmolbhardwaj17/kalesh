@@ -178,7 +178,7 @@ export function placeRows(c: Ctx): void {
         s += NUDGE;
         continue;
       }
-      if (vehicle(kind, cx, cz, fx, fz, v, 'row', row.on === 'walk' ? { walk: true } : row.on === 'bay' ? { bay: true } : {}, true)) {
+      if (vehicle(kind, cx, cz, fx, fz, v, 'row', row.on === 'walk' ? { walk: true } : row.on === 'bay' ? { bay: true } : {}, true, row.queue ? row.id : undefined)) {
         placed++;
         s += room + g;
       } else s += NUDGE;

@@ -66,7 +66,9 @@ describe('props build (pure)', () => {
       // (P2-348) the kiosk's stock: a box front of 128 px over about 0.15 m
       'kiosk_stock.png': [0.15, 128],
       // (P2-430 round 2) the road mast's feeder box door, 0.144 m across
-      'mast_door.png': [0.144, 256] };
+      'mast_door.png': [0.144, 256],
+      // (P2-774) the TSR stand board on sign_post's sheet, and the subway shed's board, 2.16 m across
+      'auto_stand_board_face.png': [0.6, 512], 'subway_entry_face.png': [2.16, 1536] };
     for (const [name, make] of Object.entries(STREET_FACES)) {
       expect(FACES[name], name).toBe(make);
       const svg = make();

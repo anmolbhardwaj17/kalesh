@@ -1,0 +1,32 @@
+{
+  "kind": "subway_entry",
+  "class": "hard_surface",
+  "original": "subway_entry.glb",
+  "state": "candidate",
+  "stateReason": "passed the intake; an asset is approved only after a critic or the judge scores it in place",
+  "source": "code_model",
+  "licence": "own code (project)",
+  "sourceUrl": null,
+  "files": [
+    "game/assets/library/subway_entry/subway_entry.glb"
+  ],
+  "sha256": "1324b715ffae4790e0810440c23007d7ed4a7ee5596e142a5a6c70e75429ef55",
+  "measured": {
+    "tris": [
+      2952,
+      800,
+      212
+    ],
+    "texelDensity": 716,
+    "materials": [
+      "concrete_precast",
+      "metal_painted",
+      "metal_galvanised",
+      "print_sign"
+    ],
+    "collision": "box",
+    "scale": 1
+  },
+  "date": "2026-12-02T02:13:34.253Z",
+  "report": "harness/reports/intake/subway_entry.json"
+}

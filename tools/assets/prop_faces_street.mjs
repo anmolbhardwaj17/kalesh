@@ -14,6 +14,8 @@
 //   police_booth_face.png     1024 x 1024 the Delhi Police booth's tin board, three posters and the 112 sticker
 //   bus_stop_face.png         2048 x 1024 the shelter's name board, two ad panels and the route list
 //   billboard_flex.png        2112 x 1056 the torn flex left on the billboard: a faded jeweller's ad, 4.1 x 2.05 m
+//   auto_stand_board_face.png 512 x 768  the TSR stand board of the M01 rank (P2-774), sign_post's 0.6 x 0.9 m sheet
+//   subway_entry_face.png  1536 x 512   the subway shed's board, 2.16 x 0.71 m (P2-774): Delhi government, Hindi, SUBWAY
 //   mast_door.png             256 x 704   the road mast's feeder box door (P2-430 round 2), 0.144 x 0.40 m: PWD's lamp
 //                                         number stencilled, the danger mark, an electrician's sticker half torn
 import { fitLine } from '../kits/signtext.mjs';
@@ -466,10 +468,59 @@ export function mastDoorSvg({ w = 256, h = 704 } = {}) {
     + '<path d="M 36 660 q 40 -8 90 4" stroke="#e6e4da" stroke-width="4" fill="none" opacity="0.5"/>' + grime(0, 0, w, h, 'gmd', 0.55));
 }
 
+/** The TSR stand board (P2-774): the Delhi Traffic Police board of an auto rank, white on blue in a white border:
+ * the rank's name in Hindi and English, the traffic police line, the 1095 helpline; a rank number stencilled on later
+ * in yellow, a sticker half torn at its foot. */
+export function autoStandBoardSvg({ w = 512, h = 768 } = {}) {
+  const blue = '#1d4ea3';
+  const head = fitLine('mukta_b', 'ऑटो रिक्शा स्टैंड', { x: w / 2, y: 120, maxW: 440, size: 64, attrs: `fill="${WHITE}"` }).svg;
+  const en = fitLine('anton', 'TSR STAND', { x: w / 2, y: 268, maxW: 420, size: 112, attrs: `fill="${WHITE}"` }).svg;
+  const cap = fitLine('mukta', 'क्षमता : 8 ऑटो', { x: w / 2, y: 362, maxW: 400, size: 46, attrs: `fill="${WHITE}"` }).svg;
+  const band = `<rect x="28" y="404" width="${w - 56}" height="4" fill="${WHITE}" opacity="0.85"/>`;
+  const police = fitLine('hind', 'यातायात पुलिस, दिल्ली', { x: w / 2, y: 472, maxW: 420, size: 40, attrs: `fill="${WHITE}"` }).svg
+    + fitLine('mukta_b', 'Delhi Traffic Police', { x: w / 2, y: 526, maxW: 420, size: 40, attrs: `fill="${WHITE}"` }).svg;
+  const help = `<rect x="96" y="566" width="${w - 192}" height="70" rx="10" fill="${WHITE}"/>`
+    + fitLine('oswald', 'HELPLINE 1095', { x: w / 2, y: 616, maxW: 300, size: 46, attrs: `fill="${blue}"` }).svg;
+  const stencil = fitLine('oswald', 'TSR-07', { x: 400, y: 712, maxW: 120, size: 34, attrs: 'fill="#e8c63a" opacity="0.85"' }).svg;
+  const sticker = `<g transform="rotate(5 70 700)"><rect x="24" y="672" width="118" height="56" fill="#f3efe4"/>`
+    + fitLine('hind', 'किराया', { x: 82, y: 696, maxW: 100, size: 24, attrs: 'fill="#b0201b"' }).svg
+    + fitLine('oswald', '98731 20456', { x: 82, y: 720, maxW: 108, size: 20, attrs: 'fill="#171717"' }).svg
+    + torn(24, 712, 118, 18, blue, 11) + '</g>';
+  return svg(w, h, `<rect width="${w}" height="${h}" fill="${blue}"/>`
+    + `<rect x="12" y="12" width="${w - 24}" height="${h - 24}" rx="22" fill="none" stroke="${WHITE}" stroke-width="8"/>`
+    + head + en + cap + band + police + help + stencil + sticker
+    + scuffs([[320, 180, 70, -10], [70, 420, 60, 14], [380, 560, 50, 6]]) + grime(0, 0, w, h, 'gtsr', 0.5));
+}
+
+/** The subway shed's board (owner photo 01, Street View of Netaji Subhash Marg, October 2025): white on blue in a
+ * white border, "दिल्ली सरकार" small at the top, "भूमिगत पैदल पार पथ" and SUBWAY big, the stair pictogram in a white
+ * square at each end; the paint faded and dusty below. */
+export function subwayEntrySvg({ w = 1536, h = 512 } = {}) {
+  const blue = '#1f4fa8';
+  const top = fitLine('hind', 'दिल्ली सरकार', { x: w / 2, y: 74, maxW: 400, size: 44, attrs: `fill="${WHITE}"` }).svg;
+  const hi = fitLine('mukta_b', 'भूमिगत पैदल पार पथ', { x: w / 2, y: 236, maxW: 1000, size: 132, attrs: `fill="${WHITE}"` }).svg;
+  const en = fitLine('anton', 'SUBWAY', { x: w / 2, y: 430, maxW: 760, size: 170, attrs: `fill="${WHITE}"` }).svg;
+  const picto = (px, flip) => {
+    const py = 150; const ps = 220;
+    const sx = flip ? -1 : 1; const cx = px + ps / 2;
+    const X = (v) => (cx + sx * (v - ps / 2)).toFixed(1);
+    const stairs = `M ${X(18)} ${py + 96} L ${X(76)} ${py + 96} L ${X(76)} ${py + 126} L ${X(118)} ${py + 126} L ${X(118)} ${py + 156} L ${X(160)} ${py + 156} L ${X(160)} ${py + 186} L ${X(206)} ${py + 186}`;
+    const fig = `<circle cx="${X(108)}" cy="${py + 46}" r="15" fill="#151515"/>`
+      + `<path d="M ${X(106)} ${py + 62} L ${X(98)} ${py + 106} L ${X(80)} ${py + 134} M ${X(98)} ${py + 106} L ${X(120)} ${py + 126} L ${X(122)} ${py + 154} M ${X(104)} ${py + 74} L ${X(84)} ${py + 96} M ${X(104)} ${py + 74} L ${X(130)} ${py + 90}" stroke="#151515" stroke-width="11" stroke-linecap="round" fill="none"/>`;
+    return `<rect x="${px}" y="${py}" width="${ps}" height="${ps}" rx="10" fill="${WHITE}"/><path d="${stairs}" stroke="#151515" stroke-width="11" fill="none"/>` + fig;
+  };
+  return svg(w, h, `<rect width="${w}" height="${h}" fill="${blue}"/>`
+    + `<rect x="14" y="14" width="${w - 28}" height="${h - 28}" rx="18" fill="none" stroke="${WHITE}" stroke-width="9"/>`
+    + top + hi + en + picto(44, false) + picto(w - 264, true)
+    + scuffs([[300, 470, 120, -4], [1100, 120, 90, 8], [700, 300, 60, -15]]) + grime(0, 0, w, h, 'gsub', 0.5));
+}
+
 export const STREET_FACES = {
   'mast_door.png': mastDoorSvg,
   'kiosk_stock.png': kioskStockSvg,
   'sign_post_face.png': signPostSvg,
+  'auto_stand_board_face.png': autoStandBoardSvg,
+  'subway_entry_face.png': subwayEntrySvg,
   'electric_pole_posters.png': polePostersSvg,
   'electric_box_face.png': electricBoxSvg,
   'dustbin_labels.png': dustbinSvg,
