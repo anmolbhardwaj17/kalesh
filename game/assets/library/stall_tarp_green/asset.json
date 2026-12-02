@@ -1,0 +1,33 @@
+{
+  "kind": "stall_tarp_green",
+  "class": "hard_surface",
+  "original": "stall_tarp_green.glb",
+  "state": "candidate",
+  "stateReason": "passed the intake; an asset is approved only after a critic or the judge scores it in place",
+  "source": "code_model",
+  "licence": "own code (project)",
+  "sourceUrl": null,
+  "files": [
+    "game/assets/library/stall_tarp_green/stall_tarp_green.glb"
+  ],
+  "sha256": "e60218e50563962ace304c8d3996af9dd1d2b831887259b68c47940fcf7f5f37",
+  "measured": {
+    "tris": [
+      1603,
+      380,
+      86
+    ],
+    "texelDensity": 865,
+    "materials": [
+      "wood_plank",
+      "plastic_moulded",
+      "print_sign",
+      "metal_galvanised",
+      "concrete_precast"
+    ],
+    "collision": "box",
+    "scale": 1
+  },
+  "date": "2026-12-01T23:55:54.253Z",
+  "report": "harness/reports/intake/stall_tarp_green.json"
+}

@@ -53,6 +53,10 @@ const BAKE := {"lods": [0], "texel": 0.02, "scale": [3], "cage": 0.01, "ao": 0.2
 ## The bulb on the front beam, lit at night (the props street hangs a small warm light under it).
 const LIGHTS := [Vector3(-0.08, 1.86, -0.99)]
 const LIGHT := {"energy": 1.4, "range": 6.0}
+## (P2-772) Where the stallholder stands by day: behind the bed, clear of the stall's collision box (it ends 1.0 m behind
+## the middle), facing the customers (-Z, the stall's front). The crowd puts one seller at each stall here
+## (game/ai/people_layout.gd, the dressing's stall spots).
+const VENDOR := Vector3(-0.35, 0.0, 1.3)
 const COLLISION := {"shape": "box", "size": [3.0, 2.45, 2.0], "centre": [0.0, 1.22, 0.0]}
 ## The box above is closed so nobody walks through the stall, but the eye sees through it between the takht and the
 ## tarp: a sight line (the people counting rule) leaves this kind's collider out (dressing.gd sight_skip_rids, P2-299).
@@ -95,23 +99,93 @@ static func high() -> PH:
 	return _draw(PH.new(), 0) as PH
 
 
+## (P2-772) The variant being drawn: {} is this kind itself. The stall market of the sand strip (owner photo 04) draws
+## its variants from this one build (game/world/props/kinds/stall_tarp_*.gd, asset library `variantOf` stall_tarp):
+##   tarp, faded   the sheet's colour and its sun-bleached colour (blue, sun faded, orange, green)
+##   hf, hb        the front and back pole heights (the frame height)
+##   base          "takht" (the wooden bed) or "table" (planks on two stacks of crates)
+##   goods         "produce" (this kind's), "cloth" (folded stacks and jackets on hangers), "cartons" (boxed stock and
+##                 packets), "steel" (thalis, tumblers, buckets and pots), "rack" (a rail of hung kurtas over stacks)
+##   patches, bulb the patched sheet and the bulb on its flex (false: none)
+##   shut          the night state: the tarp pulled down over the front and sides to the paving and roped, no goods
+## Set only through build_variant and high_variant (reset after the build): a builder's static state, main thread.
+static var V := {}
+
+
+static func build_variant(lod: int, v: Dictionary) -> PM:
+	V = v
+	var m := _draw(PM.new(), lod)
+	V = {}
+	return m
+
+
+static func high_variant(v: Dictionary) -> PH:
+	V = v
+	var m := _draw(PH.new(), 0) as PH
+	V = {}
+	return m
+
+
+static func _hf() -> float:
+	return float(V.get("hf", HF))
+
+
+static func _hb() -> float:
+	return float(V.get("hb", HB))
+
+
+static func _tarp_col() -> Color:
+	return V.get("tarp", BLUE)
+
+
+static func _faded() -> Color:
+	return V.get("faded", BLUE_FADED)
+
+
+static func _patches() -> Array:
+	return PATCHES if bool(V.get("patches", true)) else []
+
+
+## The bulb's point on its flex under the front beam (LIGHTS of a variant that keeps it).
+static func _bulb_at() -> Vector3:
+	return Vector3(-0.08, _hf() - 0.29, -0.99)
+
+
 static func _draw(m: PM, lod: int) -> PM:
+	var shut := bool(V.get("shut", false))
 	_frame(m, lod)
-	_takht(m, lod)
+	if str(V.get("base", "takht")) == "table":
+		_table(m, lod)
+	else:
+		_takht(m, lod)
 	_tarp(m, lod)
-	if lod < 2:
-		_goods(m, lod)
+	if shut:
+		_shut(m, lod)
+	elif lod < 2:
+		match str(V.get("goods", "produce")):
+			"cloth":
+				_cloth_goods(m, lod, false)
+			"rack":
+				_cloth_goods(m, lod, true)
+			"cartons":
+				_carton_goods(m, lod)
+			"steel":
+				_steel_goods(m, lod)
+			_:
+				_goods(m, lod)
 	if lod == 0:
 		_stones(m)
-		_stool(m)
-		_bulb(m)
+		if not shut:
+			_stool(m)
+		if bool(V.get("bulb", true)) and not shut:
+			_bulb(m)
 	return m
 
 
 static func _frame(m: PM, lod: int) -> void:
 	m.use("wood_plank")
 	var sides: int = [7, 5, 3][lod]
-	for c: Vector3 in [Vector3(-HX, HF, ZF), Vector3(HX, HF, ZF), Vector3(-HX, HB, ZB), Vector3(HX, HB, ZB)]:
+	for c: Vector3 in [Vector3(-HX, _hf(), ZF), Vector3(HX, _hf(), ZF), Vector3(-HX, _hb(), ZB), Vector3(HX, _hb(), ZB)]:
 		# a bamboo pole, a little bent, set straight on the paving
 		var lean := Vector3(0.02 if c.x > 0.0 else -0.015, 0.0, 0.01)
 		# (P2-301: the top ends inside the beam; 6 cm over it, it came up through the sheet and flickered there)
@@ -124,15 +198,15 @@ static func _frame(m: PM, lod: int) -> void:
 					m.prism(sides, 0.039, 0.039, 0.0, 0.025, 0.0, true, 0.0, false)
 					m.pop()
 	var r := 0.03
-	m.tube(PackedVector3Array([Vector3(-HX - 0.15, HF, ZF - 0.04), Vector3(HX + 0.15, HF, ZF - 0.04)]), r, sides, true)
-	m.tube(PackedVector3Array([Vector3(-HX - 0.15, HB, ZB + 0.04), Vector3(HX + 0.15, HB, ZB + 0.04)]), r, sides, true)
+	m.tube(PackedVector3Array([Vector3(-HX - 0.15, _hf(), ZF - 0.04), Vector3(HX + 0.15, _hf(), ZF - 0.04)]), r, sides, true)
+	m.tube(PackedVector3Array([Vector3(-HX - 0.15, _hb(), ZB + 0.04), Vector3(HX + 0.15, _hb(), ZB + 0.04)]), r, sides, true)
 	if lod < 2:
 		for x: float in [-HX - 0.04, HX + 0.04]:
-			m.tube(PackedVector3Array([Vector3(x, HF - 0.03, ZF - 0.1), Vector3(x, HB - 0.03, ZB + 0.1)]), r, sides, true)
+			m.tube(PackedVector3Array([Vector3(x, _hf() - 0.03, ZF - 0.1), Vector3(x, _hb() - 0.03, ZB + 0.1)]), r, sides, true)
 	if lod == 0:
 		# rope lashings at the joints
 		m.use("plastic_moulded", ROPE)
-		for c: Vector3 in [Vector3(-HX, HF, ZF), Vector3(HX, HF, ZF), Vector3(-HX, HB, ZB), Vector3(HX, HB, ZB)]:
+		for c: Vector3 in [Vector3(-HX, _hf(), ZF), Vector3(HX, _hf(), ZF), Vector3(-HX, _hb(), ZB), Vector3(HX, _hb(), ZB)]:
 			m.push(Transform3D(Basis.IDENTITY, c + Vector3(0.0, -0.05, 0.0)))
 			m.prism(6, 0.052, 0.052, 0.0, 0.08, 0.0, true, 0.0, false)
 			m.pop()
@@ -152,7 +226,7 @@ static func _takht(m: PM, lod: int) -> void:
 ## sewn on, one back corner torn away; rope ties from its grommets round the front beam and its back corners roped down
 ## to stones. Two sided (plastic_moulded, cull off).
 static func _tarp(m: PM, lod: int) -> void:
-	m.use("plastic_moulded", BLUE)
+	m.use("plastic_moulded", _tarp_col())
 	var nx: int = [10, 4, 1][lod]
 	var nz: int = [6, 4, 1][lod]
 	var pts := _tarp_grid(nx, nz, lod)
@@ -163,7 +237,7 @@ static func _tarp(m: PM, lod: int) -> void:
 			var u := (float(i) + 0.5) / nx
 			var v := (float(j) + 0.5) / nz
 			var bleach := clampf(sin(PI * u) * sin(PI * v) * 1.2, 0.0, 1.0)
-			var col := BLUE.lerp(BLUE_FADED, bleach * 0.85)
+			var col := _tarp_col().lerp(_faded(), bleach * 0.85)
 			# the dried water stain in the lowest part of the sag
 			var low := clampf(1.0 - Vector2((u - 0.5) * 2.4, (v - 0.55) * 2.2).length(), 0.0, 1.0)
 			col = col.lerp(STAIN, low * 0.45)
@@ -185,7 +259,7 @@ static func _tarp(m: PM, lod: int) -> void:
 			var db := 0.3 + 0.05 * sin(float(i + 1) * 2.3)
 			var wa := Vector3(0.0, 0.0, -0.03 - 0.02 * sin(float(i) * 1.9))
 			var wb := Vector3(0.0, 0.0, -0.03 - 0.02 * sin(float(i + 1) * 1.9))
-			m.tint(BLUE.lerp(BLUE_FADED, 0.3))
+			m.tint(_tarp_col().lerp(_faded(), 0.3))
 			var a1 := a + Vector3(0.0, -da * 0.55, 0.0) + wa
 			var b1 := b + Vector3(0.0, -db * 0.55, 0.0) + wb
 			m.face([a, b, b1, a1], Vector3.FORWARD)
@@ -204,7 +278,7 @@ static func _tarp(m: PM, lod: int) -> void:
 		# from the grommet under the hem round the beam, up through the sheet behind the beam and back over the sheet
 		# to the grommet (P2-301: each run a layer step clear of the beam and the sheet)
 		var g: Vector3 = pts[0][i]
-		var bm := Vector3(g.x, HF, ZF - 0.04)
+		var bm := Vector3(g.x, _hf(), ZF - 0.04)
 		_cord(m, PackedVector3Array([g + Vector3(0.0, -0.03, -0.006), bm + Vector3(0.0, -0.045, -0.04), bm + Vector3(0.0, -0.045, 0.04), bm + Vector3(0.0, 0.02, 0.045), bm + Vector3(0.0, 0.07, 0.0), g + Vector3(0.0, 0.014, 0.0)]), 0.009)
 	for k in 2:
 		# (the back east corner is torn: its rope holds the side hem before the tear)
@@ -232,7 +306,7 @@ static func _tarp_grid(nx: int, nz: int, lod: int) -> Array:
 			var x: float = xs[i]
 			var u := float(i) / nx
 			var tu := clampf((x + HX + 0.04) / (2.0 * HX + 0.08), 0.0, 1.0)
-			var y := HF + (HB - HF) * (z - zf) / (zb - zf) + 0.045
+			var y := _hf() + (_hb() - _hf()) * (z - zf) / (zb - zf) + 0.045
 			# sag between the beams (front and back) and between the side beams, creases running to the ties
 			var s := 0.26 * sin(PI * tv) * sin(PI * tu)
 			s += 0.018 * sin(u * 31.0 + v * 7.0) * sin(PI * tv) * sin(PI * tu)
@@ -269,7 +343,7 @@ static func _torn(i: int, j: int, nx: int, nz: int, lod: int) -> bool:
 static func _patch(i: int, j: int, lod: int) -> Color:
 	if lod > 0:
 		return Color(0, 0, 0, 0)
-	for p: Array in PATCHES:
+	for p: Array in _patches():
 		var c0: Vector2i = p[0]
 		var cw: Vector2i = p[1]
 		if i >= c0.x and i < c0.x + cw.x and j >= c0.y and j < c0.y + cw.y:
@@ -308,9 +382,9 @@ static func _stool(m: PM) -> void:
 
 ## The bare bulb on its flex from the front beam, between the jackets.
 static func _bulb(m: PM) -> void:
-	var c: Vector3 = LIGHTS[0]
+	var c := _bulb_at()
 	m.use("plastic_moulded", Color("#222222"))
-	_cord(m, PackedVector3Array([Vector3(c.x, HF + 0.02, ZF - 0.04), Vector3(c.x + 0.01, c.y + 0.12, c.z)]), 0.006)
+	_cord(m, PackedVector3Array([Vector3(c.x, _hf() + 0.02, ZF - 0.04), Vector3(c.x + 0.01, c.y + 0.12, c.z)]), 0.006)
 	m.push(Transform3D(Basis.IDENTITY, c + Vector3(0.0, 0.06, 0.0)))
 	m.prism(6, 0.016, 0.016, 0.0, 0.05, 0.0, true)
 	m.pop()
@@ -365,11 +439,11 @@ static func _goods(m: PM, lod: int) -> void:
 	for st: Array in SACHETS:
 		var x: float = st[0]
 		var designs: Array = st[1]
-		var y0 := HF - 0.05
+		var y0 := _hf() - 0.05
 		m.use("plastic_moulded", ROPE)
 		# (P2-301: the string behind the pouches, clear of their turned corners, and drawn as two crossed ribbons: a thin
 		# closed tube in this kind's two sided plastic met its own back faces at every edge and flickered)
-		_cord(m, PackedVector3Array([Vector3(x, HF + 0.02, ZF - 0.055), Vector3(x, y0 - 0.14 * designs.size(), ZF - 0.055)]), 0.005)
+		_cord(m, PackedVector3Array([Vector3(x, _hf() + 0.02, ZF - 0.055), Vector3(x, y0 - 0.14 * designs.size(), ZF - 0.055)]), 0.005)
 		m.use("print_sign")
 		for j in designs.size():
 			var turn := 0.3 * sin(float(j) * 2.2 + x * 7.0)
@@ -521,3 +595,250 @@ static func _steel(m: PM) -> void:
 	m.push(Transform3D(Basis.IDENTITY, Vector3(0.78, TAKHT_Y, 0.22)))
 	m.lathe(PackedVector2Array([Vector2(0.0, 0.0), Vector2(0.05, 0.0), Vector2(0.075, 0.035), Vector2(0.08, 0.07), Vector2(0.0, 0.04)]), 8, true, 0.0, false)
 	m.pop()
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# (P2-772) The variants of the stall market on the sand strip (owner photo 04, Netaji Subhash Marg, Street View
+# 2025-10: clothes, shoes, steel and packet stalls under blue tarps, shut at night under the same sheets).
+
+const CLOTH := [Color("#b8322b"), Color("#e2c44a"), Color("#2f6f8f"), Color("#e8e1d2"), Color("#6b3d6e"), Color("#3f7d4a"), Color("#d9822b"), Color("#22303f"), Color("#c95b86"), Color("#8a6a4a")]
+const CARTON := Color("#a8845a")
+const CARTON_WHITE := Color("#d6d1c4")
+const PACKS := [Color("#c83a2c"), Color("#e7b53a"), Color("#2c5fa8"), Color("#2f8a4a"), Color("#e46a2a")]
+const HANGER := Color("#3a3a3a")
+## How far back each kurta hangs on the rail: neighbours 5.5 cm or more apart (a garment's faces lie 12 and 18 mm off
+## its middle, so a smaller step can bring one's back into the next one's front plane).
+const RACK_BACK := [0.0, 0.07, 0.01, 0.08, 0.0, 0.07, 0.015]
+
+
+## The table base: planks on two stacks of fruit crates (the crate cell of the goods atlas), top at TAKHT_Y.
+static func _table(m: PM, lod: int) -> void:
+	m.use("wood_plank")
+	m.box(Vector3(-1.3, TAKHT_Y - 0.04, -0.6), Vector3(1.3, TAKHT_Y, 0.6), 0.008 if lod == 0 else 0.0, true)
+	if lod == 2:
+		return
+	for x: float in [-0.85, 0.85]:
+		for k in 2:
+			m.push(Transform3D(Basis(Vector3.UP, 0.06 * (k * 2 - 1) + x * 0.03), Vector3(x, 0.28 * k, 0.0)))
+			_crate(m, 0.28, 0.42, 0.28, lod)
+			m.pop()
+
+
+## Folded clothes in stacks on the bed (each fold a slab a shade off its neighbour), and either jackets on hangers from
+## the front beam or (`rack`) a rail of hung kurtas across the front between the poles.
+static func _cloth_goods(m: PM, lod: int, rack: bool) -> void:
+	var seed := int(V.get("seed", 3))
+	var stacks := [[-0.9, -0.25], [-0.45, -0.3], [0.0, -0.25], [0.45, -0.3], [0.9, -0.25], [-0.7, 0.3], [-0.2, 0.3], [0.3, 0.3]]
+	if rack:
+		stacks = [[-0.8, 0.0], [-0.25, 0.05], [0.3, 0.0], [0.85, 0.05]]
+	var e := 0.012 if lod == 0 else 0.0
+	for si in stacks.size():
+		var st: Array = stacks[si]
+		var n := 3 + (si * 7 + seed) % 4
+		if lod == 1:
+			n = mini(n, 3)
+		var y := TAKHT_Y
+		for k in n:
+			var col: Color = CLOTH[(si * 3 + k * 5 + seed) % CLOTH.size()]
+			m.use("plastic_moulded", col.darkened(0.05 * (k % 2)))
+			var dx := 0.015 * sin(float(k * 3 + si))
+			var dz := 0.012 * cos(float(k * 5 + si))
+			var t := 0.05 + 0.012 * ((k + si) % 3)
+			# (the soft rounded edge on every other fold: the budget of a medium prop is 2,000 triangles)
+			m.box(Vector3(st[0] - 0.19 + dx, y, st[1] - 0.15 + dz), Vector3(st[0] + 0.19 + dx, y + t, st[1] + 0.15 + dz), e if k % 2 == 1 or k == n - 1 else 0.0)
+			y += t
+	if lod > 0:
+		return
+	var hf := _hf()
+	if rack:
+		# the rail: a galvanised pipe lashed to the front poles, the kurtas hung on it
+		m.use("metal_galvanised")
+		var ry := hf - 0.18
+		m.tube(PackedVector3Array([Vector3(-HX + 0.03, ry, ZF - 0.07), Vector3(HX - 0.03, ry, ZF - 0.07)]), 0.014, 6, true)
+		for i in 7:
+			var x := -1.15 + 0.38 * i
+			# every other one a hanger's width further back on the rail (side by side, square to the rail: turned, two
+			# neighbours cross within 4 mm of one plane and flicker)
+			_garment(m, Vector3(x, ry, ZF - 0.07 + float(RACK_BACK[i])), 0.36, 0.95, CLOTH[(i * 3 + seed) % CLOTH.size()], 0.0)
+	else:
+		# three jackets on hangers from the front beam, every other one further back (their sleeves would meet)
+		for i in 3:
+			var x := -1.0 + 0.75 * i
+			_garment(m, Vector3(x, hf - 0.02, ZF - 0.07 + 0.05 * (i % 2)), 0.46, 0.62, CLOTH[(i * 4 + seed + 1) % CLOTH.size()], 0.0)
+
+
+## A garment on its hanger under the bar at `top`: a body panel with its sleeves, front and back 1 cm apart, turned
+## `turn` on its hook (a jacket 0.6 m long, a kurta near a metre).
+static func _garment(m: PM, top: Vector3, w: float, ln: float, col: Color, turn: float) -> void:
+	var bs := Basis(Vector3.UP, turn)
+	m.use("plastic_moulded", HANGER)
+	_cord(m, PackedVector3Array([top + Vector3(0, 0.02, 0), top + Vector3(0, -0.08, 0)]), 0.006)
+	m.use("plastic_moulded", col)
+	var y0 := -0.08
+	for side: float in [-1.0, 1.0]:
+		var z := side * 0.012
+		var nrm := bs * Vector3(0, 0, side)
+		var body := [Vector3(-w * 0.5, y0 - 0.04, z), Vector3(w * 0.5, y0 - 0.04, z), Vector3(w * 0.55, y0 - ln, z), Vector3(-w * 0.55, y0 - ln, z)]
+		m.face(_turned(top, bs, body), nrm)
+		# the sleeves 6 mm out of the body's plane (P2-301: within 4 mm the two flicker where they overlap)
+		var zs := side * 0.018
+		for sx: float in [-1.0, 1.0]:
+			var sl := [Vector3(sx * w * 0.5, y0 - 0.04, zs), Vector3(sx * (w * 0.5 + 0.16), y0 - 0.12, zs), Vector3(sx * (w * 0.5 + 0.12), y0 - 0.5, zs), Vector3(sx * w * 0.5, y0 - 0.22, zs)]
+			if sx < 0.0:
+				sl.reverse()
+			m.face(_turned(top, bs, sl), nrm)
+	# the collar a shade darker
+	m.use("plastic_moulded", col.darkened(0.25))
+	m.face(_turned(top, bs, [Vector3(-0.08, y0, 0.0), Vector3(0.08, y0, 0.0), Vector3(0.06, y0 - 0.07, -0.016), Vector3(-0.06, y0 - 0.07, -0.016)]), bs * Vector3(0, 0.3, -1).normalized())
+
+
+static func _turned(top: Vector3, bs: Basis, pts: Array) -> Array:
+	var out := []
+	for p: Vector3 in pts:
+		out.append(top + bs * p)
+	return out
+
+
+## Boxed stock and packets: cartons stacked at the back of the table (brown and white, their flaps taped), a tray of
+## bright packets at the front, cartons under the table and the sachet strips on the front beam.
+static func _carton_goods(m: PM, lod: int) -> void:
+	var seed := int(V.get("seed", 5))
+	var e := 0.01 if lod == 0 else 0.0
+	var backs := [[-1.0, 0.35, 0.42, 0.3, 0.32], [-0.55, 0.35, 0.36, 0.3, 0.26], [0.05, 0.36, 0.44, 0.32, 0.3], [0.6, 0.34, 0.4, 0.3, 0.36], [1.02, 0.35, 0.36, 0.3, 0.28]]
+	for i in backs.size():
+		var b: Array = backs[i]
+		var levels := 1 + (i + seed) % 2
+		var y := TAKHT_Y
+		for k in levels:
+			m.use("plastic_moulded", CARTON if (i + k + seed) % 3 != 0 else CARTON_WHITE)
+			var hx := float(b[2]) * 0.5 - 0.03 * k
+			var hz := float(b[3]) * 0.5
+			m.box(Vector3(float(b[0]) - hx, y, float(b[1]) - hz), Vector3(float(b[0]) + hx, y + float(b[4]), float(b[1]) + hz), e)
+			if lod == 0 and k == levels - 1:
+				# the tape over the top carton (6 mm proud: within 4 mm of the lid the finish refuses it)
+				m.use("plastic_moulded", Color("#c9a86a"))
+				m.box(Vector3(float(b[0]) - 0.03, y + float(b[4]), float(b[1]) - hz - 0.006), Vector3(float(b[0]) + 0.03, y + float(b[4]) + 0.006, float(b[1]) + hz + 0.006))
+			y += float(b[4])
+	# the packets in the front rows: soap, biscuits, matchboxes, in their colours
+	var cols := 10 if lod == 0 else 5
+	for j in 2:
+		for i in cols:
+			var w := 2.3 / cols
+			var x0 := -1.15 + i * w
+			m.use("plastic_moulded", PACKS[(i * 3 + j * 2 + seed) % PACKS.size()])
+			var h := 0.06 + 0.04 * ((i + j) % 3)
+			m.box(Vector3(x0 + 0.01, TAKHT_Y, -0.55 + j * 0.2), Vector3(x0 + w - 0.01, TAKHT_Y + h, -0.4 + j * 0.2))
+	if lod > 0:
+		return
+	# two cartons of stock under the table
+	m.use("plastic_moulded", CARTON.darkened(0.1))
+	m.box(Vector3(-0.35, 0.0, -0.2), Vector3(0.15, 0.36, 0.25), e)
+	m.box(Vector3(0.2, 0.0, -0.15), Vector3(0.55, 0.3, 0.2), e)
+	# the sachet strips on the front beam, as the produce stall's
+	for st: Array in SACHETS:
+		var x: float = st[0] - 1.3
+		var designs: Array = st[1]
+		var y0 := _hf() - 0.05
+		m.use("plastic_moulded", ROPE)
+		_cord(m, PackedVector3Array([Vector3(x, _hf() + 0.02, ZF - 0.055), Vector3(x, y0 - 0.14 * designs.size(), ZF - 0.055)]), 0.005)
+		m.use("print_sign")
+		for j in designs.size():
+			_pouch(m, Vector3(x, y0 - 0.14 * j - 0.07, ZF - 0.08), 0.3 * sin(float(j) * 2.2 + x * 7.0), int(designs[(j + seed) % designs.size()]))
+
+
+## Steel ware: stacks of thalis, tumblers and katoris on the bed (the produce stall's steel), pots with their lids, and
+## a row of buckets on the paving in front, one inside the other.
+static func _steel_goods(m: PM, lod: int) -> void:
+	m.use("metal_galvanised", STEEL)
+	var sides := 8 if lod == 0 else 6
+	var plates := PackedVector2Array([Vector2(0.0, 0.0), Vector2(0.13, 0.0), Vector2(0.156, 0.022), Vector2(0.153, 0.042), Vector2(0.162, 0.062), Vector2(0.0, 0.064)])
+	for x: float in [-1.0, -0.6, 0.6]:
+		m.push(Transform3D(Basis.IDENTITY, Vector3(x, TAKHT_Y, -0.3)))
+		m.lathe(plates, sides, true, 0.0, false)
+		m.pop()
+	# the pots (patila) in a nest with their lids
+	for k in 3:
+		var r := 0.17 - 0.035 * k
+		m.push(Transform3D(Basis.IDENTITY, Vector3(-0.15 + 0.38 * k, TAKHT_Y, 0.25)))
+		m.lathe(PackedVector2Array([Vector2(0.0, 0.0), Vector2(r * 0.9, 0.0), Vector2(r, 0.04), Vector2(r, r * 1.1), Vector2(r * 0.97, r * 1.12), Vector2(r * 0.3, r * 1.25), Vector2(0.0, r * 1.25)]), sides, true, 0.0, false)
+		m.pop()
+	for k in 6:
+		m.push(Transform3D(Basis.IDENTITY, Vector3(0.0 + 0.08 * k, TAKHT_Y, -0.36 + 0.06 * (k % 2))))
+		m.lathe(PackedVector2Array([Vector2(0.0, 0.0), Vector2(0.03, 0.0), Vector2(0.037, 0.11), Vector2(0.0, 0.11)]), 6, true, 0.0, false)
+		m.pop()
+	if lod > 0:
+		return
+	m.push(Transform3D(Basis.IDENTITY, Vector3(1.0, TAKHT_Y, 0.2)))
+	m.lathe(PackedVector2Array([Vector2(0.0, 0.0), Vector2(0.05, 0.0), Vector2(0.075, 0.035), Vector2(0.08, 0.07), Vector2(0.0, 0.07)]), 8, true, 0.0, false)
+	m.pop()
+	# buckets nested in twos on the paving before the bed, a ladle and strainers hung from the front beam
+	for k in 3:
+		m.push(Transform3D(Basis.IDENTITY, Vector3(-0.8 + 0.55 * k, 0.0, -0.82)))
+		m.lathe(PackedVector2Array([Vector2(0.0, 0.0), Vector2(0.12, 0.0), Vector2(0.16, 0.3), Vector2(0.168, 0.31), Vector2(0.0, 0.31)]), 7, true, 0.0, false)
+		m.pop()
+	for i in 4:
+		var x := -0.9 + 0.55 * i
+		var top := Vector3(x, _hf() - 0.03, ZF - 0.07)
+		m.use("plastic_moulded", ROPE)
+		_cord(m, PackedVector3Array([top, top + Vector3(0, -0.22, 0)]), 0.005)
+		m.use("metal_galvanised", STEEL)
+		m.push(Transform3D(Basis(Vector3.RIGHT, PI * 0.5), top + Vector3(0, -0.36, 0.0)))
+		m.lathe(PackedVector2Array([Vector2(0.0, -0.012), Vector2(0.11, -0.012), Vector2(0.12, 0.012), Vector2(0.0, 0.012)]), 8, true, 0.0, false)
+		m.pop()
+
+
+## The night state: the tarp's front flap let down to the paving over the bed and the goods, the sides and back drawn
+## down too, the hems weighted with stones and roped round the front poles; the bed's foot shows under the hem.
+static func _shut(m: PM, lod: int) -> void:
+	var hf := _hf()
+	var hb := _hb()
+	var nx: int = [8, 4, 1][lod]
+	var ny: int = [4, 2, 1][lod]
+	var base := _tarp_col().lerp(_faded(), 0.45)
+	m.use("plastic_moulded", base)
+	# the front: from the front beam down to 6 cm over the paving, bulged out over the bed's edge, its folds vertical
+	var zf := ZF - 0.09
+	var pts := []
+	for j in ny + 1:
+		var row := []
+		var t := float(j) / ny
+		var y := lerpf(hf - 0.02, 0.06, t)
+		for i in nx + 1:
+			var x := lerpf(-HX, HX, float(i) / nx)
+			var fold := 0.035 * sin(float(i) * 2.6 + 0.7) * t if lod < 2 else 0.0
+			var belly := -0.05 * sin(PI * t) if lod < 2 else 0.0
+			row.append(Vector3(x, y, zf + fold + belly - 0.05 * t * t))
+		pts.append(row)
+	for j in ny:
+		for i in nx:
+			var shade := 0.06 * absf(sin(float(i) * 3.1 + float(j) * 1.7))
+			m.tint(base.darkened(shade).lerp(HEM, 0.5 if j == ny - 1 and lod == 0 else 0.0))
+			m.face([pts[j][i], pts[j][i + 1], pts[j + 1][i + 1], pts[j + 1][i]], Vector3.FORWARD)
+	# the sides and the back, each from its beam to the paving
+	var sz := [ZF - 0.09, ZB + 0.14]
+	var ns: int = [3, 2, 1][lod]
+	for sx: float in [-1.0, 1.0]:
+		var x := sx * (HX + 0.09)
+		var col := base.darkened(0.08)
+		m.tint(col)
+		for i in ns:
+			var za := lerpf(sz[0], sz[1], float(i) / ns)
+			var zb := lerpf(sz[0], sz[1], float(i + 1) / ns)
+			var ya := lerpf(hf, hb, float(i) / ns) - 0.02
+			var yb := lerpf(hf, hb, float(i + 1) / ns) - 0.02
+			var kick := sx * 0.03 * float(i % 2)
+			m.face([Vector3(x, 0.06, za), Vector3(x + kick, 0.06, zb), Vector3(x + kick, yb, zb), Vector3(x, ya, za)], Vector3(sx, 0, 0))
+	m.tint(base.darkened(0.12))
+	m.face([Vector3(HX + 0.09, 0.06, ZB + 0.14), Vector3(-HX - 0.09, 0.06, ZB + 0.14), Vector3(-HX - 0.09, hb - 0.02, ZB + 0.14), Vector3(HX + 0.09, hb - 0.02, ZB + 0.14)], Vector3.BACK)
+	if lod > 0:
+		return
+	# the ropes round the front poles that hold the flap down, and the stones on its hem
+	m.use("plastic_moulded", ROPE)
+	for sx: float in [-1.0, 1.0]:
+		for y: float in [0.9, 1.6]:
+			_cord(m, PackedVector3Array([Vector3(sx * (HX - 0.25), y, zf - 0.09), Vector3(sx * (HX + 0.09), y + 0.02, zf - 0.02), Vector3(sx * (HX + 0.09), y + 0.02, ZF + 0.05)]), 0.01)
+	m.use("concrete_precast")
+	for x: float in [-1.0, -0.1, 0.85]:
+		m.push(Transform3D(Basis(Vector3.UP, x * 2.0), Vector3(x, 0.0, zf - 0.2)))
+		m.box(Vector3(-0.1, 0.0, -0.08), Vector3(0.1, 0.12, 0.08), 0.015)
+		m.pop()

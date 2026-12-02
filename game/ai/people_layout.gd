@@ -45,7 +45,27 @@ static func stands(pp: Node) -> void:
 static func stands_begin(pp: Node) -> Dictionary:
 	pp.stands.clear()
 	var taken: Array[Vector2] = []
-	return {"i": 0, "j": 0, "night": float(pp.zone.get("night_share", 0.1)), "taken": taken}
+	return {"i": 0, "j": 0, "s": 0, "stalls": stall_spots(pp), "night": float(pp.zone.get("night_share", 0.1)), "taken": taken}
+
+
+## (P2-772) The sellers of the street's stalls: one spot behind each stall of the street dressing inside the zone's
+## bounds (dressing.gd vendor_spots: the stall kind's VENDOR point), facing its front. A stall shut at night has no
+## seller then; one that stays open (lit by its bulb) keeps hers. [[world point, heading, open at night]].
+static func stall_spots(pp: Node) -> Array:
+	var dressing: Variant = pp.city.get("dressing") if pp.city != null else null
+	if dressing == null or not dressing.has_method("vendor_spots"):
+		return []
+	var b: Array = pp.zone.get("bounds_km", [])
+	if b.size() != 2:
+		return []
+	var lo: Vector2 = pp.km(b[0])
+	var hi: Vector2 = pp.km(b[1])
+	var out := []
+	for v: Array in dressing.vendor_spots():
+		var p: Vector3 = v[0]
+		if p.x >= minf(lo.x, hi.x) and p.x <= maxf(lo.x, hi.x) and p.z >= minf(lo.y, hi.y) and p.z <= maxf(lo.y, hi.y):
+			out.append(v)
+	return out
 
 
 ## Lays out stands, then spots, at least one a call, until `budget_usec` is spent (0: all). True when all are laid out.
@@ -54,16 +74,20 @@ static func stands_step(pp: Node, job: Dictionary, budget_usec: int) -> bool:
 	var list: Array = pp.zone.get("stands", [])
 	var spots: Array = pp.zone.get("spots", [])
 	var first := true
-	while int(job.i) < list.size() or int(job.j) < spots.size():
+	var stalls: Array = job.get("stalls", [])
+	while int(job.i) < list.size() or int(job.j) < spots.size() or int(job.get("s", 0)) < stalls.size():
 		if not first and budget_usec > 0 and Time.get_ticks_usec() - t0 >= budget_usec:
 			return false
 		first = false
 		if int(job.i) < list.size():
 			_stand(pp, list[job.i], float(job.night), job.taken)
 			job.i = int(job.i) + 1
-		else:
+		elif int(job.j) < spots.size():
 			_spot(pp, spots[job.j])
 			job.j = int(job.j) + 1
+		else:
+			_stall(pp, stalls[job.s], int(job.s))
+			job.s = int(job.s) + 1
 	return true
 
 
@@ -111,6 +135,18 @@ static func _spot(pp: Node, s: Dictionary) -> void:
 	var when: Array = s.get("when", Spots.LIGHTS)
 	var def := {"id": s.id, "n": 1 if when.has("day") else 0, "dusk": 1 if when.has("dusk") else 0, "night": 1 if when.has("night") else 0,
 		"tags": s.get("tags", []), "sex": s.get("sex", ""), "spot": true}
+	pp.stands.append({"def": def, "slots": [slot], "night": 0.0})
+
+
+## (P2-772) A stall's seller: a spot of one standing behind the bed, by day and dusk (and at night at a stall that stays
+## open), stand id stall_<n> (people('info').byStand).
+static func _stall(pp: Node, v: Array, n: int) -> void:
+	var p: Vector3 = v[0]
+	var slot := spot_slot(pp, {"pose": "idle"}, Vector2(p.x, p.z), float(v[1]))
+	if slot.is_empty():
+		pp.skipped.slots += 1
+		return
+	var def := {"id": "stall_%d" % n, "n": 1, "dusk": 1, "night": 1 if bool(v[2]) else 0, "tags": ["vendor"], "sex": "", "spot": true}
 	pp.stands.append({"def": def, "slots": [slot], "night": 0.0})
 
 

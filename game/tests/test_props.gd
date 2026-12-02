@@ -21,7 +21,8 @@ func _asset(id: String) -> Dictionary:
 
 func test_every_kind_has_one_definition() -> void:
 	# the 30 kinds of the golden street list and the Red Fort board, a face of road_sign's build (P2-310)
-	t.ok(Kinds.IDS.size() == 32, "the 30 kinds of the golden street list, the Red Fort board and the trim test bay (%d)" % Kinds.IDS.size())
+	# (P2-747) the four shop-house facade pieces; (P2-772) the stall market's five stall_tarp variants and each one shut
+	t.ok(Kinds.IDS.size() == 46, "the 30 kinds of the golden street list, the Red Fort board, the trim test bay, 4 facade pieces and 10 stall variants (%d)" % Kinds.IDS.size())
 	for id: String in Kinds.IDS:
 		var info := Kinds.info(id)
 		t.ok(not info.is_empty(), "%s: a kind script in world/props/kinds" % id)

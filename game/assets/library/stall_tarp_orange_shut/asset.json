@@ -1,0 +1,31 @@
+{
+  "kind": "stall_tarp_orange_shut",
+  "class": "hard_surface",
+  "original": "stall_tarp_orange_shut.glb",
+  "state": "candidate",
+  "stateReason": "passed the intake; an asset is approved only after a critic or the judge scores it in place",
+  "source": "code_model",
+  "licence": "own code (project)",
+  "sourceUrl": null,
+  "files": [
+    "game/assets/library/stall_tarp_orange_shut/stall_tarp_orange_shut.glb"
+  ],
+  "sha256": "9f4a6d1caca295b851ee8a8e8ca1f1eb672a9b1aba1ec4d68e163e74e757b51b",
+  "measured": {
+    "tris": [
+      1140,
+      294,
+      94
+    ],
+    "texelDensity": "procedural",
+    "materials": [
+      "wood_plank",
+      "plastic_moulded",
+      "concrete_precast"
+    ],
+    "collision": "box",
+    "scale": 1
+  },
+  "date": "2026-12-01T23:55:55.390Z",
+  "report": "harness/reports/intake/stall_tarp_orange_shut.json"
+}
