@@ -2384,6 +2384,46 @@
         "lic": "CC BY-SA 4.0",
         "title": "Darbhanga junction.jpg"
       }
+    ],
+    "goods_books": [
+      {
+        "file": "harness/design/reference/reality/goods_books/add_00.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Daryaganj_Book_Market_in_Daryaganj,_New_Delhi_07.jpg",
+        "date": "2022-08-28",
+        "basis": "exif",
+        "author": "Pinakpani",
+        "lic": "CC BY-SA 4.0",
+        "title": "Daryaganj Book Market in Daryaganj, New Delhi 07.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/goods_books/add_01.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Daryaganj_Book_Market_in_Daryaganj,_New_Delhi_13.jpg",
+        "date": "2022-08-28",
+        "basis": "exif",
+        "author": "Pinakpani",
+        "lic": "CC BY-SA 4.0",
+        "title": "Daryaganj Book Market in Daryaganj, New Delhi 13.jpg"
+      }
+    ],
+    "goods_showcase": [
+      {
+        "file": "harness/design/reference/reality/goods_showcase/add_00.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Chatta_bazzar.JPG",
+        "date": "2012",
+        "basis": "exif",
+        "author": "Nigamoza",
+        "lic": "CC BY-SA 3.0",
+        "title": "Chatta bazzar.JPG"
+      },
+      {
+        "file": "harness/design/reference/reality/goods_showcase/add_01.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:A_bangle_seller_makes_quick_buck_during_the_%27Teej_Festival%27_at_Dilli_Haat_in_New_Delhi_on_August_07,_2005.jpg",
+        "date": "2005-08-07",
+        "basis": "exif",
+        "author": "Ministry of Culture",
+        "lic": "GODL-India",
+        "title": "A bangle seller makes quick buck during the 'Teej Festival' at Dilli Haat in New Delhi on August 07, 2005.jpg"
+      }
     ]
   }
 }

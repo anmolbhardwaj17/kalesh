@@ -8,6 +8,7 @@ extends RefCounted
 const ShopHours := preload("res://world/kits/shop_hours.gd")
 const DayCycle := preload("res://render/day_cycle.gd")
 const Rooms := preload("res://world/kits/interior_rooms.gd")
+const DoorGoods := preload("res://world/kits/door_goods.gd")
 const HOURS := [7.0, 8.0, 10.0, 12.0, 15.0, 18.0, 19.0, 20.0, 21.0, 22.0, 0.0]
 
 
@@ -42,6 +43,19 @@ static func run(city: Node, o: Dictionary) -> Dictionary:
 		kit_open.append({})
 		kept.append(0)
 	var rep := {"shops": 0, "byKit": {}, "byTrade": {}, "hours": [], "list": []}
+	# (P2-767) the goods out at each shop's door: the kit's spill pieces (kit_goods.gd) share the shop bay's transform, the
+	# library goods (door_goods.gd) stand at it; both keyed by the bay's place to the decimetre
+	var goods := {}
+	for n: Node in (b.root as Node).get_children():
+		var gm := n as MultiMeshInstance3D
+		if gm == null or not gm.has_meta("module") or gm.multimesh == null or not str(gm.get_meta("module")).contains(".goods_"):
+			continue
+		var gk := str(gm.get_meta("module")).get_slice(".goods_", 1)
+		for i in gm.multimesh.instance_count:
+			var q := gm.global_transform * gm.multimesh.get_instance_transform(i).origin
+			goods[Vector2i(roundi(q.x * 10.0), roundi(q.z * 10.0))] = gk
+	for key: Vector2i in DoorGoods.placed:
+		goods[key] = DoorGoods.placed[key]
 	for n: Node in (b.root as Node).get_children():
 		var mmi := n as MultiMeshInstance3D
 		if mmi == null or not mmi.has_meta("module") or mmi.multimesh == null:
@@ -76,7 +90,12 @@ static func run(city: Node, o: Dictionary) -> Dictionary:
 					opened[k] = int(opened[k]) + 1
 					kit_open[k][kit] = int(kit_open[k].get(kit, 0)) + 1
 			if o.get("list", false):
-				(rep.list as Array).append({"x": snappedf(p.x, 0.01), "z": snappedf(p.z, 0.01), "kit": kit, "trade": trade, "shut": row, "lampKept": lamps})
+				var ib := mmi.global_transform.basis * mm.get_instance_transform(i).basis
+				var nv := ib.z.normalized()
+				var gk: String = goods.get(Vector2i(roundi(p.x * 10.0), roundi(p.z * 10.0)), "")
+				(rep.list as Array).append({"x": snappedf(p.x, 0.01), "y": snappedf(p.y, 0.01), "z": snappedf(p.z, 0.01), "kit": kit, "trade": trade, "shut": row, "lampKept": lamps,
+					"goods": gk, "goodsTrade": DoorGoods.trade_fits(gk, trade) if gk != "" else false,
+					"out": [snappedf(nv.x, 0.01), snappedf(nv.z, 0.01)], "det": snappedf(ib.determinant(), 0.01)})
 	for k in hours.size():
 		var n_shops := maxi(int(rep.shops), 1)
 		(rep.hours as Array).append({"hour": hours[k], "kitShut": snappedf(float(shuts[k]), 0.001), "open": opened[k],

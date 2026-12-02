@@ -1,0 +1,33 @@
+{
+  "kind": "goods_showcase",
+  "class": "hard_surface",
+  "original": "goods_showcase.glb",
+  "state": "candidate",
+  "stateReason": "passed the intake; an asset is approved only after a critic or the judge scores it in place",
+  "source": "code_model",
+  "licence": "own code (project)",
+  "sourceUrl": null,
+  "files": [
+    "game/assets/library/goods_showcase/goods_showcase.glb"
+  ],
+  "sha256": "65f8c1c092c62ae7a804fc5e0c840d4fb62f446a0fa3cd8affbfefffa40c3711",
+  "measured": {
+    "tris": [
+      792,
+      116,
+      60
+    ],
+    "texelDensity": "procedural",
+    "materials": [
+      "wood_plank",
+      "plastic_moulded",
+      "metal_painted",
+      "metal_galvanised",
+      "kit_glass"
+    ],
+    "collision": "box",
+    "scale": 1
+  },
+  "date": "2026-12-02T08:26:50.052Z",
+  "report": "harness/reports/intake/goods_showcase.json"
+}

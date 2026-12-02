@@ -137,7 +137,8 @@ func light_environment(env: Environment, sync := true) -> void:
 	# round 2: from first light kit_shut is 1 plus the dawn left (2 at first light), the early trades' state, and the
 	# bazaar opens shop by shop through the morning (the time picker's dawn showed the night's late shops open)
 	# (P2-435: one copy of the rule, game/world/kits/shop_hours.gd, which the shop census reads too)
-	RenderingServer.global_shader_parameter_set("kit_shut", ShopHours.kit_shut(light))
+	ShopHours.current = ShopHours.kit_shut(light)
+	RenderingServer.global_shader_parameter_set("kit_shut", ShopHours.current)
 	# (P2-781) a share of the shut shops keep their board lamps on until 23:30 (shop_hours.gd signs_late): the day
 	# clock's hour (a --light preset pins its own hour there)
 	var tree := Engine.get_main_loop() as SceneTree
