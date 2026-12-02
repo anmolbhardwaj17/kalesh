@@ -9,11 +9,13 @@
 ##   fsr1@<s>     FSR 1 spatial upscaling (no temporal AA; for the cost table only)
 ## The temporal modes (taa, metalfx, fsr2) also turn the soft shadow filter's per pixel noise each frame, so the
 ## history averages it into a smooth penumbra (temporal() and stylised_b.gd setup_sun).
-## Chosen by measurement (harness/reports/perf/aa/, decisions.md 2026-11-27): DEFAULT below. A style test switches it
+## Chosen by measurement (harness/reports/perf/aa/, decisions.md 2026-11-27): DEFAULT below. P2-784 (owner: people
+## "so blurry"): FSR 2 at 0.77, not MetalFX 0.77: faces and cloth 30 to 40 percent sharper at 2 to 10 m (people_face_aa),
+## leaves clean still and in motion (aa_leaf_fsr2, aa_motion_fsr2), about the same cost; and it runs on any driver. A style test switches it
 ## with --style-off=aa-<mode> (game/render/styles/stylised_b.gd); bench('worst', {aa}) does it in a running game.
 extends RefCounted
 
-const DEFAULT := "metalfx@0.77"
+const DEFAULT := "fsr2@0.77"
 const SCALED := ["metalfx", "fsr2", "fsr1"]
 
 
