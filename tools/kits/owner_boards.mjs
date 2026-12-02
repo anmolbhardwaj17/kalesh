@@ -44,7 +44,8 @@ export const OWNER_BOARDS = {
  * or be null (checked by placeOwnerBoards). Each board once per kit, so no board repeats inside one atlas. */
 export const OWNER_CELLS = {
   bazaar: {
-    fascia: [[7, ['decal_sign_tin_01']], [0, ['decal_sign_tin_02']], [13, ['decal_sign_tin_04']], [14, ['decal_sign_tin_03']]],
+    // (P2-466) the bazaar's shoes, tea stall and hardware trades moved the fascia cells: sweet 5, bookshop 12, no trade 15
+    fascia: [[5, ['decal_sign_tin_01']], [0, ['decal_sign_tin_02']], [12, ['decal_sign_tin_04']], [15, ['decal_sign_tin_03']]],
     glow: [[1, ['decal_sign_glowbox_03']]],
     small: [[2, ['decal_sign_tin_05']]],
     wall: [[0, ['decal_shutter_text_02']], [3, ['decal_shutter_text_03']]],

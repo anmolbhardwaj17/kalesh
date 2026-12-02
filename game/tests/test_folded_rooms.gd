@@ -8,6 +8,7 @@ const Rooms := preload("res://world/kits/interior_rooms.gd")
 const Nets := preload("res://world/kits/room_nets.gd")
 const Folded := preload("res://world/kits/folded_rooms.gd")
 const ShellCut := preload("res://world/kits/shell_cut.gd")
+const AssetImages := preload("res://core/asset_images.gd")
 const Buildings := preload("res://world/systems/buildings.gd")
 const TileMesh := preload("res://world/systems/tile_mesh.gd")
 const TileReader := preload("res://world/streaming/tile_reader.gd")
@@ -31,6 +32,7 @@ func test_the_fold_rides_on_the_room_code() -> void:
 		"the bazaar's shops fold, other kits and the windows keep the shader rooms")
 	var nets := Rooms.net_rooms()
 	t.ok("cloth" in nets and "sweet" in nets and not "home" in nets and not "office" in nets, "the nets load the folded kits' trades: %s" % [nets])
+	t.ok("shoes" in nets and "hardware" in nets and "tea_stall" in nets, "(P2-466) the owner's shoes, hardware and tea stall nets load: %s" % [nets])
 
 
 func test_the_pinhole_puts_the_back_wall_on_its_rect() -> void:
@@ -59,6 +61,38 @@ func test_an_owner_net_is_cut_into_its_panels() -> void:
 	t.ok(_near(sides.get_pixel(10, 32), Color.GREEN) and _near(sides.get_pixel(54, 32), Color.BLUE), "left wall in the left half, right wall in the right")
 	t.ok(_near(cf.get_pixel(32, 10), Color.WHITE) and _near(cf.get_pixel(32, 54), Color.YELLOW), "ceiling over floor")
 	t.ok(Nets.cut(Image.create(10, 4, false, Image.FORMAT_RGBA8), 64).is_empty(), "a picture that is no net gives nothing")
+
+
+func test_an_off_grid_net_is_cut_where_its_panels_are() -> void:
+	# (P2-466) the owner's nets draw the middle row taller than a third: on a 300 px net the back wall 100..200 across
+	# and 90..225 down, grey corners; the cut follows the panels, not the grid
+	var net := Image.create(300, 300, false, Image.FORMAT_RGBA8)
+	net.fill(Color(0.5, 0.5, 0.5))
+	net.fill_rect(Rect2i(100, 90, 100, 135), Color.RED)
+	net.fill_rect(Rect2i(0, 90, 100, 135), Color.GREEN)
+	net.fill_rect(Rect2i(200, 90, 100, 135), Color.BLUE)
+	net.fill_rect(Rect2i(100, 0, 100, 90), Color.WHITE)
+	net.fill_rect(Rect2i(100, 225, 100, 75), Color.YELLOW)
+	var f := Nets.frame(net)
+	t.ok(f == Rect2i(100, 90, 100, 135), "the back panel is found where it is drawn (%s)" % str(f))
+	var parts := Nets.cut(net, 64)
+	var back: Image = parts[0]
+	var sides: Image = parts[1]
+	var cf: Image = parts[2]
+	t.ok(_near(back.get_pixel(2, 2), Color.RED) and _near(back.get_pixel(61, 61), Color.RED), "the back layer is all back wall to its corners")
+	t.ok(_near(sides.get_pixel(2, 1), Color.GREEN) and _near(sides.get_pixel(61, 62), Color.BLUE), "the side walls keep their tops and feet")
+	t.ok(_near(cf.get_pixel(32, 30), Color.WHITE) and _near(cf.get_pixel(32, 33), Color.YELLOW), "no back wall strip on the ceiling or the floor")
+	# the owner's real nets: every edge found off the grid's thirds where the corners are grey
+	for trade: String in ["shoes", "hardware", "tea_stall"]:
+		for sfx: String in ["", "_night"]:
+			var file := AssetImages.find("tex_room_%s_net%s" % [trade, sfx])
+			if file == "":
+				continue
+			var img := Image.load_from_file(file)
+			img.convert(Image.FORMAT_RGBA8)
+			var r := Nets.frame(img)
+			var w := img.get_width()
+			t.ok(r.position.x > w / 5 and r.end.x < w - w / 5 and r.size.y > w / 3 + w / 40, "%s%s: the back panel %s (the walls taller than a third)" % [trade, sfx, str(r)])
 
 
 func test_the_stand_in_net_unfolds_the_photo() -> void:

@@ -7,7 +7,7 @@
 // The goods out front go in with the shutter, and (round 2) the shop's own front boards and their light on the
 // pavement go dark with it (surface_b.gdshaderinc board_dark, sign_pool.gdshader). One copy for the kit shaders and the
 // sign pools: the includer declares `global uniform float kit_shut` and `hash12` first.
-const float SHOP_LATE[14] = { 0.3, 0.8, 0.5, 0.45, 0.3, 0.0, 1.0, 0.45, 0.2, 0.65, 0.9, 0.4, 0.95, 0.4 };
+const float SHOP_LATE[15] = { 0.3, 0.8, 0.5, 0.45, 0.3, 0.0, 1.0, 0.45, 0.2, 0.65, 0.9, 0.4, 0.95, 0.4, 0.35 };
 // (P2-435) the kit's share of SHOP_LATE (shop_hours.gd KIT_LATE, set per kit material): the Chowk's bazaar keeps about
 // half its shops lit at night (owner photo 02), the market fronts of Netaji Subhash Marg few (GOLDEN_STREET.md: "a few
 // shop interiors glow", the Radio Market's shutters down with 1 to 3 left open)
@@ -15,7 +15,7 @@ uniform float shop_late = 1.0;
 // (round 2) the share of each trade already open at dawn (kit_shut over 1, stylised_b.gd light_environment): the tea
 // stalls and the halwais' morning fry, a chemist now and then, the hotel desks; the bazaar itself opens through the
 // morning (owner's time picker P2-319: at dawn round 1 showed the phone and cloth shops open as at night)
-const float SHOP_EARLY[14] = { 0.0, 0.35, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.6, 0.0, 0.95, 0.0 };
+const float SHOP_EARLY[15] = { 0.0, 0.35, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.6, 0.0, 0.95, 0.0, 0.0 };
 
 // (P2-350) a shop drawn as a real folded room carries its room code plus ROOM_FOLD (interior_rooms.gd FOLD)
 const int ROOM_FOLD = 32;
@@ -32,7 +32,7 @@ float shop_shut(vec3 o, float custom_a) {
 	float h2 = hash12(c * 0.43 + vec2(2.9, 17.1));
 	float h3 = hash12(c * 0.29 + vec2(23.5, 8.3));
 	int room = shop_room(custom_a);
-	bool known = room >= 0 && room < 14;
+	bool known = room >= 0 && room < 15;
 	float day = step(h1, 0.04);
 	float t0 = 0.05 + 0.85 * h2;
 	if (kit_shut > 1.0) {
@@ -50,7 +50,7 @@ float shop_shut(vec3 o, float custom_a) {
 // P2-313 round 1, shop_gali_night_d2). Homes (5) and bays with no room keep their light.
 bool board_dark(vec3 o, float custom_a) {
 	int room = shop_room(custom_a);
-	return room >= 0 && room < 14 && room != 5 && shop_shut(o, custom_a) > 0.5;
+	return room >= 0 && room < 15 && room != 5 && shop_shut(o, custom_a) > 0.5;
 }
 
 // (P2-781, owner call 2026-12-02 "P2-781 board lamps after closing") a shut shop's board lamps (a board lit by its own

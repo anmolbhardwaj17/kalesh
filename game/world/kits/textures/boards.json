@@ -1060,11 +1060,14 @@
     "sweet": 2,
     "phones": 2,
     "jeweller": 2,
+    "shoes": 1.5,
     "chemist": 1,
     "utensils": 1,
     "tailor": 1,
     "dryfruit": 1,
-    "bookshop": 0.5
+    "tea_stall": 0.7,
+    "bookshop": 0.5,
+    "hardware": 0.5
    },
    "cells": [
     {
@@ -1129,20 +1132,6 @@
      "cell": 4,
      "extra": [],
      "scripts": "he",
-     "kind": "jeweller",
-     "text": {
-      "latn": "Pannalal Silver House",
-      "deva": "पन्नालाल सिल्वर हाउस"
-     },
-     "trade": "jeweller"
-    },
-    {
-     "group": "fascia",
-     "cell": 5,
-     "extra": [
-      "Mobiles • Electronics • Repairs"
-     ],
-     "scripts": "e",
      "kind": "electronics",
      "text": {
       "latn": "Shyam Mobile Point",
@@ -1152,22 +1141,7 @@
     },
     {
      "group": "fascia",
-     "cell": 6,
-     "extra": [
-      "Mobiles • Electronics • Repairs",
-      "M. 99853 8144"
-     ],
-     "scripts": "e",
-     "kind": "electronics",
-     "text": {
-      "latn": "Bhagirath Mobile Accessories",
-      "deva": "भागीरथ मोबाइल एक्सेसरीज़"
-     },
-     "trade": "phones"
-    },
-    {
-     "group": "fascia",
-     "cell": 7,
+     "cell": 5,
      "owner": [
       "decal_sign_tin_01"
      ],
@@ -1181,26 +1155,26 @@
     },
     {
      "group": "fascia",
-     "cell": 8,
+     "cell": 6,
      "extra": [
-      "Estd. 1969"
+      "Footwear",
+      "M. 99853 8144"
      ],
-     "scripts": "he",
-     "kind": "sweets",
+     "scripts": "e",
+     "kind": "shoes",
      "text": {
-      "latn": "Daulat Ki Dawat Corner",
-      "deva": "दौलत की दावत कॉर्नर"
+      "latn": "Juti Mahal",
+      "deva": "जूती महल"
      },
-     "tagline": "Jhaag hi jhaag",
-     "trade": "sweet"
+     "trade": "shoes"
     },
     {
      "group": "fascia",
-     "cell": 9,
+     "cell": 7,
      "extra": [
       "Chemists & Druggists"
      ],
-     "scripts": "e",
+     "scripts": "he",
      "kind": "chemist",
      "text": {
       "latn": "Chowk Chemists",
@@ -1210,12 +1184,11 @@
     },
     {
      "group": "fascia",
-     "cell": 10,
+     "cell": 8,
      "extra": [
-      "मसाले • मेवा • चाय पत्ती",
-      "M. 99961 1884"
+      "Estd. 1969"
      ],
-     "scripts": "h",
+     "scripts": "he",
      "kind": "spice",
      "text": {
       "latn": "Dilli Dry Fruit Darbar",
@@ -1226,12 +1199,11 @@
     },
     {
      "group": "fascia",
-     "cell": 11,
+     "cell": 9,
      "extra": [
-      "Ladies & Gents Tailors",
-      "Estd. 1919"
+      "स्था. 1902"
      ],
-     "scripts": "e",
+     "scripts": "u",
      "kind": "tailor",
      "text": {
       "latn": "Ali Tailors",
@@ -1241,10 +1213,10 @@
     },
     {
      "group": "fascia",
-     "cell": 12,
+     "cell": 10,
      "extra": [
       "बर्तन • स्टील • पीतल",
-      "स्था. 1927"
+      "M. 99961 1884"
      ],
      "scripts": "h",
      "kind": "utensils",
@@ -1256,7 +1228,22 @@
     },
     {
      "group": "fascia",
-     "cell": 13,
+     "cell": 11,
+     "extra": [
+      "चाय • लस्सी • नाश्ता",
+      "स्था. 1919"
+     ],
+     "scripts": "h",
+     "kind": "tea",
+     "text": {
+      "latn": "Nukkad Ki Chai",
+      "deva": "नुक्कड़ की चाय"
+     },
+     "trade": "tea_stall"
+    },
+    {
+     "group": "fascia",
+     "cell": 12,
      "owner": [
       "decal_sign_tin_04"
      ],
@@ -1270,7 +1257,37 @@
     },
     {
      "group": "fascia",
+     "cell": 13,
+     "extra": [
+      "मोटर • पंप • बेयरिंग",
+      "M. 97458 3563"
+     ],
+     "scripts": "h",
+     "kind": "hardware",
+     "text": {
+      "latn": "Taala Chaabi Hardware",
+      "deva": "ताला चाबी हार्डवेयर"
+     },
+     "trade": "hardware"
+    },
+    {
+     "group": "fascia",
      "cell": 14,
+     "extra": [
+      "स्था. 1953"
+     ],
+     "scripts": "he",
+     "kind": "sweets",
+     "text": {
+      "latn": "Daulat Ki Dawat Corner",
+      "deva": "दौलत की दावत कॉर्नर"
+     },
+     "tagline": "Jhaag hi jhaag",
+     "trade": "sweet"
+    },
+    {
+     "group": "fascia",
+     "cell": 15,
      "owner": [
       "decal_sign_tin_03"
      ],
@@ -1284,11 +1301,12 @@
     },
     {
      "group": "fascia",
-     "cell": 15,
+     "cell": 16,
      "extra": [
-      "Estd. 1981"
+      "मिठाई • नमकीन • घेवर",
+      "स्था. 1971"
      ],
-     "scripts": "he",
+     "scripts": "h",
      "kind": "sweets",
      "text": {
       "latn": "Ghanta Ghar Halwai",
@@ -1296,20 +1314,6 @@
      },
      "tagline": "Jalebi ka asli ghar",
      "trade": "sweet"
-    },
-    {
-     "group": "fascia",
-     "cell": 16,
-     "extra": [
-      "छोले भटूरे • पराठे • थाली",
-      "स्था. 1971"
-     ],
-     "scripts": "h",
-     "kind": "eatery",
-     "text": {
-      "latn": "Kachori Sabzi Wale",
-      "deva": "कचौड़ी सब्ज़ी वाले"
-     }
     },
     {
      "group": "fascia",
@@ -1321,9 +1325,8 @@
      "scripts": "h",
      "kind": "eatery",
      "text": {
-      "latn": "Shahi Biryani Point",
-      "deva": "शाही बिरयानी पॉइंट",
-      "arab": "شاہی بریانی پوائنٹ"
+      "latn": "Kachori Sabzi Wale",
+      "deva": "कचौड़ी सब्ज़ी वाले"
      }
     },
     {
@@ -1335,8 +1338,9 @@
      "scripts": "he",
      "kind": "eatery",
      "text": {
-      "latn": "Lassi Wala Gopal",
-      "deva": "लस्सी वाला गोपाल"
+      "latn": "Shahi Biryani Point",
+      "deva": "शाही बिरयानी पॉइंट",
+      "arab": "شاہی بریانی پوائنٹ"
      }
     },
     {
@@ -1349,9 +1353,8 @@
      "scripts": "h",
      "kind": "eatery",
      "text": {
-      "latn": "Nihari Kulcha House",
-      "deva": "नहारी कुलचा हाउस",
-      "arab": "نہاری کلچہ ہاؤس"
+      "latn": "Lassi Wala Gopal",
+      "deva": "लस्सी वाला गोपाल"
      }
     },
     {
@@ -1438,12 +1441,31 @@
      "extra": [
       "विश्वसनीय प्रतिष्ठान",
       "सही दाम",
-      "दवाइयाँ • सर्जिकल",
+      "जूते",
       "M. 98463 9331",
       "M. 99786 8517",
       "Near Town Hall, Delhi-6"
      ],
      "scripts": "he",
+     "kind": "shoes",
+     "text": {
+      "latn": "Juti Mahal",
+      "deva": "जूती महल"
+     },
+     "trade": "shoes"
+    },
+    {
+     "group": "flex",
+     "cell": 5,
+     "extra": [
+      "विश्वसनीय प्रतिष्ठान",
+      "सही दाम",
+      "दवाइयाँ • सर्जिकल",
+      "M. 99072 3505",
+      "Ph. 2354 941",
+      "Main Road Chandni Chowk"
+     ],
+     "scripts": "h",
      "kind": "pharmacy",
      "text": {
       "latn": "Sewa Medicos",
@@ -1453,16 +1475,16 @@
     },
     {
      "group": "flex",
-     "cell": 5,
+     "cell": 6,
      "extra": [
       "विश्वसनीय प्रतिष्ठान",
       "सही दाम",
       "मसाले • मेवा • चाय पत्ती",
-      "M. 99072 3505",
-      "Ph. 2354 941",
+      "M. 98452 1750",
+      "M. 99071 5467",
       "Main Road Chandni Chowk"
      ],
-     "scripts": "h",
+     "scripts": "he",
      "kind": "spice",
      "text": {
       "latn": "Meva Mandi Mahal",
@@ -1473,41 +1495,22 @@
     },
     {
      "group": "flex",
-     "cell": 6,
+     "cell": 7,
      "extra": [
-      "DEALS IN",
+      "AUTHORISED DEALERS",
       "WHOLE SALE",
       "Ladies & Gents Tailors",
-      "M. 98452 1750",
-      "M. 99071 5467",
-      "Main Road Chandni Chowk"
+      "M. 99966 0700",
+      "Ph. 2332 348",
+      "Near Town Hall, Delhi-6"
      ],
-     "scripts": "e",
+     "scripts": "u",
      "kind": "tailor",
      "text": {
       "latn": "Ali Tailors",
       "arab": "علی ٹیلرز"
      },
      "trade": "tailor"
-    },
-    {
-     "group": "flex",
-     "cell": 7,
-     "extra": [
-      "AUTHORISED DEALERS",
-      "WHOLE SALE",
-      "Steel Utensils • Brass • Crockery",
-      "M. 99660 7000",
-      "Ph. 2323 489",
-      "Near Town Hall, Delhi-6"
-     ],
-     "scripts": "e",
-     "kind": "utensils",
-     "text": {
-      "latn": "Purani Dilli Crockery House",
-      "deva": "पुरानी दिल्ली क्रॉकरी हाउस"
-     },
-     "trade": "utensils"
     },
     {
      "group": "glow",
@@ -1573,9 +1576,24 @@
      "group": "glow",
      "cell": 4,
      "extra": [
-      "MEDICINES • SURGICALS",
+      "FOOTWEAR",
       "M. 99861 6440",
       "Chandni Chowk, Delhi-6"
+     ],
+     "scripts": "eh",
+     "kind": "shoes",
+     "text": {
+      "latn": "Juti Mahal",
+      "deva": "जूती महल"
+     },
+     "trade": "shoes"
+    },
+    {
+     "group": "glow",
+     "cell": 5,
+     "extra": [
+      "Ph. 2384 377",
+      "Near Town Hall, Delhi-6"
      ],
      "scripts": "eh",
      "kind": "pharmacy",
@@ -1587,13 +1605,12 @@
     },
     {
      "group": "glow",
-     "cell": 5,
+     "cell": 6,
      "extra": [
-      "SPICES • DRY FRUITS • TEA",
-      "Ph. 2328 437",
-      "Near Town Hall, Delhi-6"
+      "मसाले • मेवा • चाय पत्ती",
+      "M. 97528 9712"
      ],
-     "scripts": "e",
+     "scripts": "h",
      "kind": "spice",
      "text": {
       "latn": "Kesar Elaichi Traders",
@@ -1603,10 +1620,10 @@
     },
     {
      "group": "glow",
-     "cell": 6,
+     "cell": 7,
      "extra": [
       "सिलाई",
-      "M. 97528 9712"
+      "Ph. 2359 037"
      ],
      "scripts": "h",
      "kind": "tailor",
@@ -1615,21 +1632,6 @@
       "deva": "मास्टरजी टेलर्स"
      },
      "trade": "tailor"
-    },
-    {
-     "group": "glow",
-     "cell": 7,
-     "extra": [
-      "बर्तन • स्टील • पीतल",
-      "Ph. 2359 037"
-     ],
-     "scripts": "h",
-     "kind": "utensils",
-     "text": {
-      "latn": "Bansal Bartan Bhandar",
-      "deva": "बंसल बर्तन भंडार"
-     },
-     "trade": "utensils"
     },
     {
      "group": "wall",
@@ -6260,7 +6262,8 @@
       "latn": "Jootiyan Jaipur Wali",
       "deva": "जूतियाँ जयपुर वाली"
      },
-     "tagline": "Nagra, kolhapuri, kamaal"
+     "tagline": "Nagra, kolhapuri, kamaal",
+     "trade": "shoes"
     },
     {
      "group": "fascia",

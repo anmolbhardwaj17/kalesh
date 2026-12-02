@@ -849,6 +849,38 @@
     "deva": "मास्टरजी टेलर्स"
    },
    "weight": 1
+  },
+  {
+   "kind": "shoes",
+   "text": {
+    "latn": "Juti Mahal",
+    "deva": "जूती महल"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "shoes",
+   "text": {
+    "latn": "Naya Joota Ghar",
+    "deva": "नया जूता घर"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "hardware",
+   "text": {
+    "latn": "Taala Chaabi Hardware",
+    "deva": "ताला चाबी हार्डवेयर"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "hardware",
+   "text": {
+    "latn": "Pench Purza Hardware",
+    "deva": "पेंच पुर्ज़ा हार्डवेयर"
+   },
+   "weight": 1
   }
  ]
 }
