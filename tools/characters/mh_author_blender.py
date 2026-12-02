@@ -199,6 +199,88 @@ def hem_band(bm, loop, up=None, closed=True):
     return faces
 
 
+def hull2(pts):
+    """The 2D convex hull (counter clockwise) of [(x, y)] points (monotone chain)."""
+    pts = sorted(set(pts))
+    if len(pts) < 3:
+        return pts
+    def cross(o, a, b):
+        return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0])
+    lo, hi = [], []
+    for p in pts:
+        while len(lo) >= 2 and cross(lo[-2], lo[-1], p) <= 0:
+            lo.pop()
+        lo.append(p)
+    for p in reversed(pts):
+        while len(hi) >= 2 and cross(hi[-2], hi[-1], p) <= 0:
+            hi.pop()
+        hi.append(p)
+    return lo[:-1] + hi[:-1]
+
+
+def hull_radius(hull, d):
+    """The distance from the origin to the hull (containing the origin) along the unit 2D direction d (0 if missed)."""
+    best = 0.0
+    n = len(hull)
+    for i in range(n):
+        a, b = hull[i], hull[(i + 1) % n]
+        e = (b[0] - a[0], b[1] - a[1])
+        den = d[0] * e[1] - d[1] * e[0]
+        if abs(den) < 1e-12:
+            continue
+        t = (a[0] * e[1] - a[1] * e[0]) / den
+        s = (a[0] * d[1] - a[1] * d[0]) / den
+        if t > 0 and -1e-6 <= s <= 1 + 1e-6:
+            best = max(best, t)
+    return best
+
+
+def convex_slabs(verts, centre, slab=0.02, add=0.0):
+    """Run 2 (the back centre crease and the hip dimples of run 1): cloth bridges the hollows of the body (the
+    gluteal cleft, the sacral dimples, the inside of the ankle), so every vertex of `verts` is pushed out to the 2D
+    convex hull of its z slab (`slab` m, about `centre` (x, y)) plus `add` m, never pulled in."""
+    by = {}
+    for v in verts:
+        by.setdefault(int(math.floor(v.co.z / slab)), []).append(v)
+    moved = 0
+    for k, vs in by.items():
+        ring = [w for kk in (k - 1, k, k + 1) for w in by.get(kk, [])]
+        c = centre((k + 0.5) * slab) if callable(centre) else centre
+        h = hull2([(w.co.x - c[0], w.co.y - c[1]) for w in ring])
+        if len(h) < 3:
+            continue
+        for v in vs:
+            dx, dy = v.co.x - c[0], v.co.y - c[1]
+            r = math.hypot(dx, dy)
+            if r < 1e-6:
+                continue
+            want = hull_radius(h, (dx / r, dy / r)) + add
+            if want > r:
+                v.co.x, v.co.y = c[0] + dx / r * want, c[1] + dy / r * want
+                moved += 1
+    return moved
+
+
+def even_hem(loop, centre, up_z=True):
+    """Run 2 (the ragged pyjama hems of run 1): an open hem loop made level (its mean z) and round: each vertex at its
+    slab hull's radius about `centre`, its radius then averaged with its neighbours twice."""
+    z = sum(v.co.z for v in loop) / len(loop)
+    h = hull2([(v.co.x - centre[0], v.co.y - centre[1]) for v in loop])
+    n = len(loop)
+    rs = []
+    for v in loop:
+        dx, dy = v.co.x - centre[0], v.co.y - centre[1]
+        r = math.hypot(dx, dy) or 1e-6
+        rs.append((dx / r, dy / r, max(r, hull_radius(h, (dx / r, dy / r)) if len(h) >= 3 else r)))
+    rad = [x[2] for x in rs]
+    for _ in range(2):
+        rad = [(rad[(i - 1) % n] + 2 * rad[i] + rad[(i + 1) % n]) / 4 for i in range(n)]
+    for v, (ux, uy, _), r in zip(loop, rs, rad):
+        v.co.x, v.co.y = centre[0] + ux * r, centre[1] + uy * r
+        if up_z:
+            v.co.z = z
+
+
 def orient_like_body(bm, src, nrm):
     """Makes the faces consistent and pointing away from the body (as the body's own normals at the region vertices)."""
     bmesh.ops.recalc_face_normals(bm, faces=list(bm.faces))
@@ -315,6 +397,7 @@ def kurta(human, rig, pts, dom, g):
                 rr = max(d.length, r + 0.004)
                 d.normalize()
                 v.co.x, v.co.y = d.x * rr, axis_y + d.y * rr
+    convex_slabs([v for v in bm.verts if v[src] >= 0 and dom[v[src]] in TORSO and v.co.z < z_chest], (0.0, axis_y), add=0.002)
     bm.normal_update()
     # the skirt: rings lofted from the hip edge to the hem, a little A-line, never inside the legs' envelope plus ease
     loops = boundary_loops(bm)
@@ -376,7 +459,13 @@ def kurta(human, rig, pts, dom, g):
     for loop in loops:
         zc = sum(v.co.z for v in loop) / len(loop)
         closed = loop[0] in [x for e in loop[-1].link_edges for x in e.verts]
-        hem_band(bm, loop, None, closed)
+        # run 2: the skirt hem (the slits make it one open walk) is level and its band turns straight up
+        skirt_hem = zc < z_cut - 0.05
+        if skirt_hem:
+            z = sum(v.co.z for v in loop) / len(loop)
+            for v in loop:
+                v.co.z = z
+        hem_band(bm, loop, [Vector((0, 0, 1))] * len(loop) if skirt_hem else None, closed)
         hems += 1
     info = {'zCut': z_cut, 'zHem': z_hem, 'slitTop': slit_top, 'zChest': z_chest, 'hems': hems}
     return bm, src, info
@@ -421,11 +510,18 @@ def pyjama(human, rig, pts, dom, g):
         v.co = p
     orient_like_body(bm, src, g['_nrm'])
     settle(bm, g['_body'], int(g.get('smooth', 6)), float(g.get('clear_m', 0.010)), keep_z=None)
+    # run 2: below the knee each leg is its slab's convex hull (the ankle's hollows bridged), the hem level and round
+    for s in ('l', 'r'):
+        vs = [v for v in bm.verts if v.co.z < knee and (v.co.x > 0) == (s == 'l')]
+        if vs:
+            convex_slabs(vs, lambda z, s=s: tuple(axis_at(s, z).xy))
     hems = 0
     for loop in boundary_loops(bm):
         zc = sum(v.co.z for v in loop) / len(loop)
         if zc < knee:
-            hem_band(bm, loop, None, True)
+            a = axis_at('l' if sum(v.co.x for v in loop) > 0 else 'r', zc)
+            even_hem(loop, (a.x, a.y))
+            hem_band(bm, loop, [Vector((0, 0, 1))] * len(loop), True)
             hems += 1
     info = {'zWaist': waist, 'zHem': ankle_z, 'hems': hems, 'legRadius': straight}
     return bm, src, info

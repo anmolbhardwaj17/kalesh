@@ -1,10 +1,10 @@
 {
   "id": "pyjama_m",
   "kind": "pyjama",
-  "mhclo": "/Users/apple/Desktop/code/kalesh/tools/characters/authored/clothes/kalesh_pyjama_straight/kalesh_pyjama_straight.mhclo",
+  "mhclo": "tools/characters/authored/clothes/kalesh_pyjama_straight/kalesh_pyjama_straight.mhclo",
   "vertices": 1464,
   "tris": 2840,
-  "deleteVerts": 1116,
+  "deleteVerts": 1122,
   "roundTripMm": 0.103,
   "backVertices": 1464,
   "islands": {
@@ -12,10 +12,10 @@
       "box": [
         0.01,
         0.01,
-        0.40519768964752323,
-        0.4511938823759556
+        0.40633369071839126,
+        0.4487776516377926
       ],
-      "rad": 0.09505886492489315,
+      "rad": 0.09533211290983581,
       "top": -0.9852807521820068,
       "axis": [
         0,
@@ -32,10 +32,10 @@
       "box": [
         0.51,
         0.01,
-        0.9243497104280467,
-        0.45119039550423623
+        0.9255600730134909,
+        0.448859086483717
       ],
-      "rad": 0.09472214725589244,
+      "rad": 0.0949988414110133,
       "top": -0.9852807521820068,
       "axis": [
         0,

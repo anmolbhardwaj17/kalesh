@@ -414,9 +414,14 @@
         "shoe"
       ],
       "fits": [
+        "kid_boy",
         "male",
         "male_heavy",
-        "male_middle"
+        "male_middle",
+        "male_muscle",
+        "male_old",
+        "male_thin",
+        "teen_boy"
       ],
       "cloth": {
         "keep": 0.9,
@@ -461,6 +466,78 @@
         ]
       },
       "_note": "P2-707 round 6: keep 0.5 (was 0.85) and the pack's white lining (its UV rect) erased to the shoe colour: no white patch at the ankle"
+    },
+    {
+      "id": "kurta_m",
+      "pack": "kalesh",
+      "asset": "kalesh_kurta_long",
+      "licence": "CC0",
+      "author": "Kalesh",
+      "slot": "top",
+      "hides": [
+        "torso",
+        "arm"
+      ],
+      "colour": "top",
+      "sex": "m",
+      "channels": [
+        "top"
+      ],
+      "fits": [
+        "kid_boy",
+        "male",
+        "male_heavy",
+        "male_middle",
+        "male_muscle",
+        "male_old",
+        "male_thin",
+        "teen_boy"
+      ],
+      "raw": true,
+      "skirt": true,
+      "cloth": {
+        "detail": 0.9,
+        "bump": 0.8,
+        "ao": 0.5,
+        "fabric": 0.12
+      },
+      "_note": "P2-712: authored in this repo (node tools/characters/mh_dress.mjs --author kurta_m,pyjama_m): a knee length kurta with side slits, a placket and a band collar; its own maps (tools/characters/mh_author_maps.mjs); the skirt hangs from the hips as one panel front and back (skirt)"
+    },
+    {
+      "id": "pyjama_m",
+      "pack": "kalesh",
+      "asset": "kalesh_pyjama_straight",
+      "licence": "CC0",
+      "author": "Kalesh",
+      "slot": "bottom",
+      "hides": [
+        "hips",
+        "leg"
+      ],
+      "colour": "bottom",
+      "sex": "m",
+      "channels": [
+        "bottom"
+      ],
+      "fits": [
+        "kid_boy",
+        "male",
+        "male_heavy",
+        "male_middle",
+        "male_muscle",
+        "male_old",
+        "male_thin",
+        "teen_boy"
+      ],
+      "raw": true,
+      "cloth": {
+        "detail": 0.9,
+        "bump": 0.8,
+        "ao": 0.5,
+        "fabric": 0.12
+      },
+      "_note": "P2-712: authored with the kurta by the same command; a straight pyjama with a drawstring waistband",
+      "layer": false
     }
   ],
   "outfits": [
@@ -620,6 +697,30 @@
       "near": 13000,
       "blends": false,
       "look": "top_jeans"
+    },
+    {
+      "id": "o8m",
+      "family": "kurta_pyjama",
+      "items": [
+        "kurta_m",
+        "pyjama_m",
+        "sandals"
+      ],
+      "sex": "m",
+      "bodies": [
+        "male",
+        "male_heavy",
+        "male_middle",
+        "male_muscle",
+        "male_old",
+        "male_thin",
+        "teen_boy",
+        "kid_boy"
+      ],
+      "near": 13000,
+      "blends": false,
+      "look": "kurta_pyjama",
+      "_note": "P2-712: the old city kurta-pyjama on the six adult male bodies, the teen and the kid boy (looks.json old_city shares kurta_pyjama to the m/teen and m/kid bands too)"
     }
   ]
 }

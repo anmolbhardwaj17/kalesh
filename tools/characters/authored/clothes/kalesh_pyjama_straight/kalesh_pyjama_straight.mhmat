@@ -1,0 +1,5 @@
+# P2-712 authored garment (tools/characters/mh_author_maps.mjs), CC0
+name kalesh_pyjama_straight
+diffuseColor 1.0 1.0 1.0
+shininess 0.1
+diffuseTexture kalesh_pyjama_straight_diffuse.png

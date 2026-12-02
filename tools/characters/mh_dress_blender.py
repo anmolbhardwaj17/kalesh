@@ -815,6 +815,56 @@ def subdivide(c, levels):
     bpy.ops.object.modifier_apply(modifier=m.name)
 
 
+# P2-712 run 2: an authored kurta's skirt (below the hip cut) hangs from the hips as one panel front and one back: MPFB
+# interpolates each vertex's weights from the body under it, so the front panel's left half rode the left thigh and its
+# right half the right thigh and tore down the middle in a stride. Each skirt vertex takes pelvis (1 - s) and the thighs
+# s, split across the panel by a smooth ramp in x (the body's middle half and half), s growing to the hem; the back
+# panel follows the legs less than the front, so the side slits open in the stride. Over SKIRT_BLEND_M above the cut the
+# fitted weights blend into these.
+SKIRT_BLEND_M = 0.08
+
+
+def skirt_weights(c, rig):
+    mw = c.matrix_world
+    bones = rig.data.bones
+    hip = rig.matrix_world @ bones['thigh_l'].head_local
+    hip_r = rig.matrix_world @ bones['thigh_r'].head_local
+    cx = (hip.x + hip_r.x) / 2
+    half = max(0.06, abs(hip.x - hip_r.x) / 2)
+    z_cut = (hip.z + hip_r.z) / 2 - 0.04
+    pts = [mw @ v.co for v in c.data.vertices]
+    z_hem = min(p.z for p in pts)
+    cy = sum(p.y for p in pts if p.z < z_cut) / max(1, sum(1 for p in pts if p.z < z_cut))
+    names = {g.index: g.name for g in c.vertex_groups}
+    groups = {g.name: g for g in c.vertex_groups}
+    for n in ('pelvis', 'thigh_l', 'thigh_r'):
+        if n not in groups:
+            groups[n] = c.vertex_groups.new(name=n)
+    bone_names = {b.name for b in bones}
+    done = 0
+    for v, p in zip(c.data.vertices, pts):
+        if p.z > z_cut + SKIRT_BLEND_M:
+            continue
+        t = max(0.0, min(1.0, (z_cut - p.z) / max(1e-3, z_cut - z_hem)))
+        s = 0.15 + 0.6 * t
+        if p.y > cy:
+            s *= 0.85
+        x = max(-1.0, min(1.0, (p.x - cx) / (1.6 * half)))
+        fl = 0.5 + 0.5 * math.sin(x * math.pi / 2)
+        want = {'pelvis': 1 - s, 'thigh_l': s * fl, 'thigh_r': s * (1 - fl)}
+        k = 1.0 if p.z <= z_cut else 1.0 - (p.z - z_cut) / SKIRT_BLEND_M
+        old = {names[g.group]: g.weight for g in v.groups if names.get(g.group) in bone_names}
+        tot = sum(old.values()) or 1.0
+        mix = {n: (1 - k) * old.get(n, 0.0) / tot + k * want.get(n, 0.0) for n in set(old) | set(want)}
+        for n in old:
+            groups[n].remove([v.index])
+        for n, w in mix.items():
+            if w > 1e-4:
+                groups[n].add([v.index], w, 'REPLACE')
+        done += 1
+    return done
+
+
 def dress(body, outfit, extra=None, probe=False, keep=None):
     t0 = time.time()
     human, rig = recreate(body['settings'])
@@ -835,6 +885,8 @@ def dress(body, outfit, extra=None, probe=False, keep=None):
         # flared the hem); its poke clearance comes from the skin sunk under it (sink) and the inner garment tucked
         # behind it (tuck)
         c['kalesh_raw'] = bool(g.get('raw'))
+        if g.get('skirt'):
+            skirt_weights(c, rig)
         if not c['kalesh_raw']:
             smooth_hems(c)
             push(c, g['slot'], human)

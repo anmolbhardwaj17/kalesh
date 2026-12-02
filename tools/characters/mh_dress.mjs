@@ -36,6 +36,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { deliveryDir, mhImport } from './crowd_build.mjs';
+import { paintMaps } from './mh_author_maps.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 export const BLENDER = process.env.BLENDER || '/opt/homebrew/bin/blender';
@@ -54,6 +55,7 @@ export const USAGE = 'usage: node tools/characters/mh_dress.mjs [--bodies a,b] [
 // the delivery and written as MPFB garments into AUTHORED/clothes/<asset> (pack 'kalesh' in wardrobe.json), so the
 // dress run fits them to every body like a pack item. kind picks the shaping; the rest are its dials (m: metres a UV unit).
 export const AUTHORED = path.join(ROOT, 'tools/characters/authored');
+export const AUTHORED_PACK = 'kalesh';
 export const AUTHOR_GARMENTS = {
   kurta_m: { kind: 'kurta', asset: 'kalesh_kurta_long', on: 'male', m: 2, hem_over_knee: 0, slit_below_hip: 0.06, flare: 0.1, skirt_rings: 9 },
   pyjama_m: { kind: 'pyjama', asset: 'kalesh_pyjama_straight', on: 'male', m: 2, leg_radius: 0.068, hem_over_ankle: 0.035 },
@@ -227,7 +229,10 @@ export function garmentJob(wardrobe, o, mhcloOf) {
   return o.items.map((id) => {
     const r = item(id);
     // round 2: the garment's layer of the cloth texture array (tools/characters/mh_cloth.mjs: wardrobe order + 1)
-    const g = { id, slot: r.slot, mhclo: mhcloOf(r), tex: wardrobe.items.indexOf(r) + 1 };
+    // P2-712 run 2: the layer rides in rest.w as slot + layer / 32 (crowd_body.gdshaderinc), so layer 16 reads as the
+    // next slot (the 16th garment, the pyjama, drew in the shoe colour); a row with `layer: false` draws no cloth layer
+    // (its look colour and the code folds) until the encoding holds more (FOLLOW-UP of P2-712)
+    const g = { id, slot: r.slot, mhclo: mhcloOf(r), tex: r.layer === false ? 0 : wardrobe.items.indexOf(r) + 1 };
     if (r.subdiv) g.subdiv = r.subdiv;
     // round 2: a dense pack garment (the logo tee's modelled folds, 10,281 triangles) is decimated to `tris` once
     if (r.tris) g.tris = r.tris;
@@ -236,6 +241,8 @@ export function garmentJob(wardrobe, o, mhcloOf) {
     // round 5 (control test: the raw pack tee on the plain body is clean; our push, flare and hem smoothing tore its
     // sleeve rolls and flared its hem): a `raw` garment keeps MPFB's fit as it is, the skin under it sinks instead
     if (r.raw) g.raw = true;
+    // P2-712 run 2: an authored kurta's skirt hangs from the hips as one panel front and back (mh_dress_blender.py skirt_weights)
+    if (r.skirt) g.skirt = true;
     if (tucked && r.slot === 'top') g.layer = 0;
     if (tucked && r.slot === 'bottom') g.layer = 1;
     return g;
@@ -292,6 +299,8 @@ export function upsertRows(bodies, rows) {
 function unzipPack(dir, licences, pack) {
   const p = (licences.packs || []).find((x) => x.pack === pack);
   if (!p) throw new Error(`pack ${pack} is not in mh_licences.json`);
+  // P2-712: the garments this repo authors (mh_dress.mjs --author) are committed, not zipped
+  if (pack === AUTHORED_PACK) return AUTHORED;
   const to = path.join(CACHE, pack);
   if (fs.existsSync(path.join(to, 'clothes')) || fs.existsSync(path.join(to, 'hair'))) return to;
   fs.mkdirSync(to, { recursive: true });
@@ -310,7 +319,7 @@ export function authorJob(ids, manifest) {
     dir: path.join(AUTHORED, 'clothes', AUTHOR_GARMENTS[id].asset), author: 'Kalesh', licence: 'CC0' })) };
 }
 
-function author(args) {
+async function author(args) {
   const t0 = Date.now();
   const dir = deliveryDir(ROOT);
   const manifest = JSON.parse(fs.readFileSync(path.join(dir, 'manifest.json'), 'utf8'));
@@ -322,17 +331,23 @@ function author(args) {
   const res = JSON.parse(fs.readFileSync(path.join(tmp, 'out.json'), 'utf8'));
   fs.rmSync(tmp, { recursive: true, force: true });
   for (const g of res.rows) {
-    fs.writeFileSync(path.join(path.dirname(g.mhclo), 'layout.json'), `${JSON.stringify(g, null, 2)}\n`);
-    console.log(`author ${g.id}: ${path.relative(ROOT, g.mhclo)} ${g.vertices} v ${g.tris} tris, ${g.deleteVerts} skin vertices in its delete group, round trip on its own body ${g.roundTripMm} mm`);
+    g.mhclo = path.relative(ROOT, g.mhclo);
+    fs.writeFileSync(path.join(ROOT, path.dirname(g.mhclo), 'layout.json'), `${JSON.stringify(g, null, 2)}\n`);
+    console.log(`author ${g.id}: ${g.mhclo} ${g.vertices} v ${g.tris} tris, ${g.deleteVerts} skin vertices in its delete group, round trip on its own body ${g.roundTripMm} mm`);
+  }
+  // run 2: each garment's own maps (a diffuse of its weave, folds, placket, collar band and hem stitches) and .mhmat
+  for (const g of res.rows) {
+    const m = await paintMaps(path.join(ROOT, path.dirname(g.mhclo)), g, AUTHOR_GARMENTS[g.id]);
+    console.log(`maps ${g.id}: ${m.files.join(', ')} (${m.size} px, ${m.features.join(', ')})`);
   }
   console.log(`mh_dress: ${res.rows.length} garments authored in ${((Date.now() - t0) / 1000).toFixed(1)} s`);
 }
 
-function main() {
+async function main() {
   const args = parseArgs(process.argv.slice(2));
   if (args.error) { console.log(`mh_dress: ${args.error}\n${USAGE}`); process.exit(2); }
   if (args.help) { console.log(USAGE); process.exit(0); }
-  if (args.author.length) { author(args); return; }
+  if (args.author.length) { await author(args); return; }
   const t0 = Date.now();
   const dir = deliveryDir(ROOT);
   if (!fs.existsSync(path.join(dir, 'manifest.json'))) { console.log(`mh_dress: failed (no ${dir}/manifest.json; the MakeHuman delivery is gitignored, main checkout only)`); process.exit(1); }

@@ -1,0 +1,5 @@
+# P2-712 authored garment (tools/characters/mh_author_maps.mjs), CC0
+name kalesh_kurta_long
+diffuseColor 1.0 1.0 1.0
+shininess 0.1
+diffuseTexture kalesh_kurta_long_diffuse.png

@@ -57,6 +57,11 @@ export function mapsOf(dir) {
 
 /** The garment folder of a wardrobe row in the cache (the pack, or its _cc0 copy). */
 export function dirOf(r) {
+  // P2-712: the garments authored in this repo (mh_dress.mjs --author, pack 'kalesh') carry their own maps
+  if (r.pack === 'kalesh') {
+    const d = path.join(ROOT, 'tools/characters/authored/clothes', r.asset);
+    return fs.existsSync(d) ? d : null;
+  }
   for (const p of [r.pack, `${r.pack}_cc0`]) {
     const d = path.join(CACHE, p, 'clothes', r.asset);
     if (fs.existsSync(d)) return d;

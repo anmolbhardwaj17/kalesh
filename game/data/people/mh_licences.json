@@ -2,8 +2,8 @@
   "_doc": "The MakeHuman asset packs the owner delivered with the bodies (P2-700, from packs_licences.json; the zips stay in the gitignored delivery folder). licence is the pack-level result: CC-BY when any asset is CC-BY. assets rows: [asset, licence, author, original author, source]. Every CC-BY asset the game uses puts its author (and original author) in game/data/credits.json; skins \"with genitals\" are never used (decisions.md 2026-11-28).",
   "source": "assets_inbox/characters_raw/makehuman_2026-11-28/packs_licences.json",
   "counts": {
-    "packs": 29,
-    "cc0": 15,
+    "packs": 30,
+    "cc0": 16,
     "ccBy": 14,
     "creditNames": 24
   },
@@ -3589,6 +3589,33 @@
           "http://www.makehumancommunity.org/node/1596"
         ]
       ]
+    },
+    {
+      "pack": "kalesh",
+      "zip": null,
+      "licence": "CC0",
+      "assetLicences": {
+        "CC0": 2
+      },
+      "ccByAuthors": [],
+      "originalAuthors": [],
+      "assets": [
+        [
+          "kalesh_kurta_long",
+          "CC0",
+          "Kalesh",
+          null,
+          "tools/characters/authored/clothes"
+        ],
+        [
+          "kalesh_pyjama_straight",
+          "CC0",
+          "Kalesh",
+          null,
+          "tools/characters/authored/clothes"
+        ]
+      ],
+      "_note": "P2-712: garments authored in this repo (mh_dress.mjs --author), committed under tools/characters/authored"
     }
   ]
 }

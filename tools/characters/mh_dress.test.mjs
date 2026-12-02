@@ -202,10 +202,10 @@ describe('outfit families', () => {
     expect(g.map((x) => [x.id, x.layer])).toEqual([['shirt', 0], ['pants', 1], ['shoe', undefined]]);
     expect(garmentJob(w, w.outfits[2], (r) => `${r.id}.mhclo`).every((x) => x.layer === undefined)).toBe(true);
   });
-  it('wardrobe.json: 12 or more garments worn by the four families', () => {
+  it('wardrobe.json: 12 or more garments worn by the families (P2-712: the authored kurta-pyjama the fifth)', () => {
     const worn = new Set(wardrobe.outfits.filter((o) => o.family).flatMap((o) => o.items));
     expect(worn.size).toBeGreaterThanOrEqual(12);
-    expect(new Set(wardrobe.outfits.map((o) => o.family).filter(Boolean))).toEqual(new Set(['shirt_trousers', 'tee_jeans', 'polo_trousers', 'tee_shorts']));
+    expect(new Set(wardrobe.outfits.map((o) => o.family).filter(Boolean))).toEqual(new Set(['shirt_trousers', 'tee_jeans', 'polo_trousers', 'tee_shorts', 'kurta_pyjama']));
   });
 });
 
