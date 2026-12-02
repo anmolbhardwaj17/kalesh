@@ -55,7 +55,9 @@ describe('vehicle set', () => {
     const kept = new Set(MODELS.filter((m) => m.status !== 'reject').map((m) => m.card));
     // the procedural heavy vehicles (game/vehicles/vehicle_proc.gd, P2-096) have no file
     const PROC = ['proc_veh_dtc_bus', 'proc_veh_truck', 'proc_veh_loader', 'proc_veh_erickshaw'];
-    for (const id of Object.keys(SET.models)) expect(kept.has(id) || PROC.includes(id), id).toBe(true);
+    // a platform car (P2-345) is its build sheet, game/data/vehicles/platform/cars/<id>.json
+    const platform = (id) => fs.existsSync(new URL(`../../game/data/vehicles/platform/cars/${id}.json`, import.meta.url));
+    for (const id of Object.keys(SET.models)) expect(kept.has(id) || PROC.includes(id) || platform(id), id).toBe(true);
     for (const table of ['traffic', 'parked'])
       for (const mode of Object.values(SET[table])) for (const mix of Object.values(mode)) for (const id of Object.keys(mix).filter((k) => !k.startsWith("_"))) expect(SET.models[id], id).toBeTruthy();
   });

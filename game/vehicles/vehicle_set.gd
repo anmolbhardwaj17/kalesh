@@ -35,8 +35,9 @@ static func pick(table: String, mode: String, kit: String, rng: RandomNumberGene
 	var mix_paints := str(mix.get("_paints", ""))
 	var weights: Array = []
 	var total := 0.0
+	var gone := replaced()
 	for id: String in mix:
-		if id.begins_with("_") or id in skip or VehicleModels.model(id).is_empty():
+		if id.begins_with("_") or id in skip or gone.has(id) or VehicleModels.model(id).is_empty():
 			continue
 		ids.append(id)
 		weights.append(float(mix[id]))
@@ -62,11 +63,42 @@ static func pick_model(id: String, rng: RandomNumberGenerator, paints_name := ""
 	var d := data()
 	var info: Dictionary = (d.models as Dictionary).get(id, {})
 	var paints: Array = (d.get("paints", {}) as Dictionary).get(paints_name if paints_name != "" else str(info.get("paints", "own")), [])
-	var paint := Color(str(paints[rng.randi_range(0, paints.size() - 1)])) if paints.size() > 0 else Color(0, 0, 0, 0)
+	var paint := Color(0, 0, 0, 0)
+	var pw: Array = info.get("paint_weights", [])
+	if paints.size() > 0 and paints_name == "" and pw.size() == paints.size():
+		# a model's own weights over its list (P2-345: the Bichhoo's, fewer near whites)
+		paint = Color(str(paints[_weighted(pw, rng.randf())]))
+	elif paints.size() > 0:
+		paint = Color(str(paints[rng.randi_range(0, paints.size() - 1)]))
 	var wr: Array = info.get("wear", [0.0, 0.0])
 	# wear in a few steps, so the material cache stays small
 	var wear := snappedf(rng.randf_range(float(wr[0]), float(wr[1])), 0.25)
 	return {"id": id, "model": m, "paint": paint, "wear": wear}
+
+
+## The index a draw u in [0, 1) lands on over weights w.
+static func _weighted(w: Array, u: float) -> int:
+	var total := 0.0
+	for x: Variant in w:
+		total += float(x)
+	var r := u * total
+	for i in w.size():
+		r -= float(w[i])
+		if r < 0.0:
+			return i
+	return w.size() - 1
+
+
+## The model ids a loaded model `replaces` (P2-345: the platform Bichhoo over the delivered model_veh_scorpio_n): never
+## picked or warmed while their replacement loads; with it off (--platform-cars=off) the old set is back.
+static func replaced() -> Dictionary:
+	var out := {}
+	var models: Dictionary = data().get("models", {})
+	for id: String in models:
+		var r := str((models[id] as Dictionary).get("replaces", ""))
+		if r != "" and not VehicleModels.model(id).is_empty():
+			out[r] = id
+	return out
 
 
 ## The painted mesh of a pick: "traffic" (LOD0 with wheels, mesh LODs down to the far proxy) or "parked" (LOD1 base).
@@ -110,7 +142,10 @@ static func warm(table := "parked") -> Array:
 				if not id.begins_with("_"):
 					ids[id] = true
 	var out := []
+	var gone := replaced()
 	for id: String in ids:
+		if gone.has(id):
+			continue
 		var m := VehicleModels.model(id)
 		if not m.is_empty():
 			VehicleModels.parked_bands(m)

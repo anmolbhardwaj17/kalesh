@@ -121,13 +121,70 @@ func test_traffic_footprint_overlap() -> void:
 func test_warm_loads_every_parked_model_on_this_thread() -> void:
 	var ids := VehicleSet.warm("parked")
 	var want := {}
+	var gone := VehicleSet.replaced()
 	for kind: String in (VehicleSet.data().parked as Dictionary):
 		for kit: String in (VehicleSet.data().parked[kind] as Dictionary):
 			for id: String in (VehicleSet.data().parked[kind][kit] as Dictionary):
-				if not id.begins_with("_") and not VehicleModels.model(id).is_empty():
+				if not id.begins_with("_") and not gone.has(id) and not VehicleModels.model(id).is_empty():
 					want[id] = true
 	t.ok(ids.size() == want.size(), "warm loaded %d of the %d delivered parked models" % [ids.size(), want.size()])
 	for id: String in ids:
 		var t0 := Time.get_ticks_usec()
 		var m := VehicleModels.model(id)
 		t.ok(not m.is_empty() and Time.get_ticks_usec() - t0 < 5000, "%s is cached after warm" % id)
+
+
+## P2-345: the platform Bichhoo is in the set by default. vehicle_models answers its id with the pack dictionary
+## (pack_models.gd), the traffic level 0 inside 15,000 triangles (decisions 2026-11-26), two surfaces; its materials
+## and glass are the platform ones (vehicle_p); it replaces the delivered model_veh_scorpio_n (never picked or
+## warmed), is picked by the car mixes and the parked suv mix with its own paint weights, and is warmed.
+func test_platform_bichhoo_in_the_set() -> void:
+	const ID := "suv_bichhoo"
+	t.ok(VehicleModels.is_platform(ID), "suv_bichhoo is a platform car (on by default)")
+	t.ok(not VehicleModels.is_platform("model_veh_alto800"), "a delivered id is not a platform car")
+	var m := VehicleModels.model(ID)
+	t.ok(not m.is_empty(), "vehicle_models answers suv_bichhoo")
+	if m.is_empty():
+		return
+	t.ok(bool(m.meta.platform), "the dictionary is the platform pack's")
+	var tris := VehicleModels.triangles(m.traffic)
+	t.ok(tris > 3000 and tris <= 15000, "traffic level 0 %d triangles (15,000 or fewer)" % tris)
+	t.ok((m.traffic as ArrayMesh).get_surface_count() == 2, "body and glass only")
+	var dims: Array = m.meta.dims
+	t.ok(float(dims[2]) > 4.2 and float(dims[2]) < 4.8 and float(dims[0]) > 1.7 and float(dims[0]) < 2.3, "the body's own size %s (w, h, l)" % [dims])
+	var mat := VehicleModels.material(m, Color("#1d1f22"), 0.25)
+	t.ok(mat.shader.resource_path.ends_with("vehicle_p.gdshader"), "the body material is the platform paint (%s)" % mat.shader.resource_path)
+	t.ok(VehicleModels.glass_of(m).shader.resource_path.ends_with("vehicle_p_glass.gdshader"), "the glass is the platform glass")
+	t.ok(VehicleModels.glass_of({}).shader.resource_path.ends_with("vehicle_glass.gdshader"), "a delivered model keeps the shared glass")
+	var pm := VehicleModels.painted(m, "traffic", Color("#5d6166"), 0.25)
+	t.ok(pm.get_surface_count() == 2 and pm.surface_get_material(0) is ShaderMaterial, "a painted traffic mesh")
+	var bands := VehicleModels.parked_bands(m)
+	t.ok(bands.has("close") and bands.has("far") and (bands.far as ArrayMesh).get_surface_count() == 1, "parked bands close to far, far one surface")
+	# (round 2) the staged arrays come back from the baked store the same: a second cold model reads them
+	var PM: GDScript = load("res://vehicles/platform/pack_models.gd")
+	PM.clear()
+	var m2: Dictionary = PM.model(ID)
+	t.ok(str(m2.meta.levelTris) == str(m.meta.levelTris) and str(m2.meta.vertexBuffers) == str(m.meta.vertexBuffers) and VehicleModels.triangles(m2.traffic) == tris and (m2.wheels as Array).size() == (m.wheels as Array).size(), "the Bichhoo from the baked store matches its build (%s)" % [m2.meta.levelTris])
+	t.ok(VehicleSet.display_name(ID) == "Mahabali Bichhoo", "named %s" % VehicleSet.display_name(ID))
+	var gone := VehicleSet.replaced()
+	t.ok(gone.get("model_veh_scorpio_n", "") == ID, "it replaces the delivered model_veh_scorpio_n")
+	t.ok(ID in VehicleSet.warm("parked") and not ("model_veh_scorpio_n" in VehicleSet.warm("parked")), "warm loads the Bichhoo, not the replaced model")
+	var r := RandomNumberGenerator.new()
+	var seen := {}
+	var paints := {}
+	for i in 400:
+		r.seed = i
+		var pk := VehicleSet.pick("traffic", "car", "", r)
+		seen[pk.id] = true
+		if pk.id == ID:
+			paints[(pk.paint as Color).to_html(false)] = int(paints.get((pk.paint as Color).to_html(false), 0)) + 1
+		var pp := VehicleSet.parked_pick("suv", i)
+		seen["parked:" + str(pp.id)] = true
+	t.ok(seen.has(ID) and seen.has("parked:" + ID), "the car mix and the parked suv mix pick it")
+	t.ok(not seen.has("model_veh_scorpio_n") and not seen.has("parked:model_veh_scorpio_n"), "the replaced model is never picked")
+	var light := int(paints.get("eeeeec", 0)) + int(paints.get("e9e8e2", 0))
+	var n := 0
+	for k: String in paints:
+		n += int(paints[k])
+	print("  bichhoo: traffic level 0 %d triangles, %d of 400 car picks, near whites %d of %d" % [tris, n, light, n])
+	t.ok(n > 10 and float(light) / n < 0.35, "near whites %d of %d Bichhoos (its paint weights)" % [light, n])

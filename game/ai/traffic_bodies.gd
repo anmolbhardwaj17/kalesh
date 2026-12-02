@@ -78,7 +78,7 @@ static func mesh_for(a: Dictionary, seed: int, kit: String, parked: bool, used: 
 		var src: ArrayMesh = (pk.model as Dictionary).traffic
 		var mats: Array[Material] = []
 		for s in src.get_surface_count():
-			mats.append(VehicleModels.glass() if src.surface_get_name(s) == "veh_glass" else VehicleModels.material(pk.model, pk.paint, float(pk.wear), true))
+			mats.append(VehicleModels.glass_of(pk.model) if src.surface_get_name(s) == "veh_glass" else VehicleModels.material(pk.model, pk.paint, float(pk.wear), true))
 		a.mats = mats
 		a.pool = Pool.quad(float(a.hl), float(a.hw) < 0.5)
 		# (P2-629) a delivered two-wheeler model has no rider of its own: one sits on it, a child of the body
@@ -89,7 +89,7 @@ static func mesh_for(a: Dictionary, seed: int, kit: String, parked: bool, used: 
 		if (m.get("wheels", []) as Array).size() >= 2 and m.get("body") is ArrayMesh and m.body != src:
 			var body_mats: Array[Material] = []
 			for s in (m.body as ArrayMesh).get_surface_count():
-				body_mats.append(VehicleModels.glass() if (m.body as ArrayMesh).surface_get_name(s) == "veh_glass" else VehicleModels.material(m, pk.paint, float(pk.wear), true))
+				body_mats.append(VehicleModels.glass_of(m) if (m.body as ArrayMesh).surface_get_name(s) == "veh_glass" else VehicleModels.material(m, pk.paint, float(pk.wear), true))
 			a.near = {"body": m.body, "mats": body_mats, "wheels": m.wheels, "wheel_mat": VehicleModels.material(m, pk.paint, float(pk.wear), true)}
 		return src
 	var shape := str(body.get("standin", body.get("set", "car")))

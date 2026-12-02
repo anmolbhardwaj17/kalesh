@@ -234,7 +234,7 @@ A platform car answers the same model dictionary as `vehicle_models.gd model(id)
 
 Budgets that hold: the vehicles line is 0.4 ms of GPU time, a physics car costs 0.0375 ms of script per tick or less (16 cars inside the 0.6 ms line), city draw calls warn at 2,500.
 
-Kept out of the golden street until its gate: platform cars are picked for traffic and parking only with the game argument `--platform-cars=on`. Task P2-345 makes that the default after P2-165 and measures the cost on the street.
+Platform cars in traffic and parking (P2-345, 2 Dec, under the golden street finish freeze): on by default. `vehicle_models.gd model(id)` answers a platform car id with the pack dictionary; `vehicle_set.json` names the Bichhoo (`suv_bichhoo`) in the car mixes and the parked suv mix, where it `replaces` the delivered `model_veh_scorpio_n` (that id is never picked or warmed while the Bichhoo loads). The game argument `--platform-cars=off` gives the old set back (the A/B). The cost is measured on the golden street (`golden_pd01_vehicle_cost_traffic`, `golden_pd01_vehicle_cost_parked`).
 
 ## 10. How a car is judged
 
