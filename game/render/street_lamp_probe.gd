@@ -79,7 +79,8 @@ static func pools(rig: Node) -> Array:
 		var drop := maxf(h.y - pool[i].z, 0.5)
 		var p := Vector3(h.x, pool[i].z, h.z) + Vector3(a.x, 0.0, a.z) * (drop / maxf(-a.y, 0.2))
 		out.append([[snappedf(h.x, 0.01), snappedf(h.y, 0.01), snappedf(h.z, 0.01)], [snappedf(p.x, 0.01), snappedf(p.y, 0.01), snappedf(p.z, 0.01)],
-			1 if i in fixed else 0, 1 if light_of.has(i) else 0, 1 if seen(rig, p) else 0, 1 if i >= d0 and i < d1 else 0])
+			1 if i in fixed else 0, 1 if light_of.has(i) else 0, 1 if seen(rig, p) else 0, 1 if i >= d0 and i < d1 else 0,
+			(rig.get("_col") as Array)[i].to_html(false)])
 	return out
 
 

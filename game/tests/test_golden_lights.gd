@@ -249,3 +249,24 @@ static func _mirrored(root: Node) -> PackedStringArray:
 			out.append("%s %s" % [c.get_class(), c.name])
 		stack.append_array(c.get_children())
 	return out
+
+
+## P2-565: the golden street's lamps are one white LED fitting (street_lamps_fixed.json `colour`): both of its zones name
+## a neutral white (blue over red 0.75 or more), zone_colour answers it inside the box and nothing outside, and a zone
+## with no colour keeps the area's draw (transparent).
+func test_golden_street_lamps_are_white() -> void:
+	var Place: GDScript = load("res://render/street_lamp_place.gd")
+	var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(Place.FIXED_PATH))
+	if not (data is Dictionary):
+		t.ok(false, "the fixed lamps file parses")
+		return
+	var zones: Array = Place.zones_from(data, Vector2(621.6, 467.2))
+	for z: Dictionary in zones:
+		if z.id == "pd01" or z.id == "pd01_north":
+			var c: Color = z.colour
+			t.ok(c.a > 0.0 and c.b / c.r >= 0.75, "%s names a white lamp colour (%s)" % [z.id, c.to_html(false)])
+	var inside: Color = Place.zone_colour(zones, Vector3(1325.0, 216.0, -4240.0))
+	t.ok(inside.a > 0.0 and inside.b / inside.r >= 0.75, "the corridor's lamps are white at its median (%s)" % inside.to_html(false))
+	t.ok(Place.zone_colour(zones, Vector3(0.0, 0.0, 0.0)).a == 0.0, "outside the zones no colour is forced")
+	var none: Array = Place.zones_from({"zones": [{"id": "x", "box_km": [0, 0, 1, 1], "lamps": []}]}, Vector2.ZERO)
+	t.ok(Place.zone_colour(none, Vector3(500.0, 0.0, -500.0)).a == 0.0, "a zone with no colour keeps the area's draw")
