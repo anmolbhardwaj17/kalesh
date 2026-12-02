@@ -389,6 +389,50 @@ func test_sign_atlas_layout_matches_the_shader_and_pieces() -> void:
 		t.ok(ResourceLoader.exists(Library.TEX_DIR + kit + "_signs.png"), "kit %s has its sign atlas" % kit)
 
 
+## (P2-781) The gooseneck board lamps of the market fronts (kit piece board_goose): two lamps, their bulbs lit at night
+## (F_LAMP) over a lamp-lit board face (F_LIT); the lamps keep in front of the board and under the floor above (the
+## upper bays' boards from about 3.6 m); the piece takes its share out of the plain board's range only.
+func test_board_goose_lamps_light_their_board_and_clear_the_floor_above() -> void:
+	var Pieces := preload("res://world/kits/kit_pieces.gd")
+	var m: M = Modules.sink("board_goose", {}, "market")
+	var bulbs := 0
+	var lit := 0
+	var above := 0
+	var bad := []
+	for i in m.v.size():
+		var p: Vector3 = m.v[i]
+		var col: Color = m.c[i]
+		var code := int(m.uv2[i].x)
+		var flags := int(round(col.b * 255.0))
+		if code == M.BOARD and flags == Pieces.F_LAMP:
+			bulbs += 1
+		if code == M.BOARD and flags == Pieces.F_LIT:
+			lit += 1
+		if p.y > 3.335:
+			above += 1
+			if p.z < 0.34 or p.y > 3.55 or absf(p.x) > 1.5:
+				bad.append(p)
+	t.ok(bulbs >= 2 * 4, "the two lamp heads have bulb faces (%d vertices)" % bulbs)
+	t.ok(lit >= 4, "the board under them is lamp lit (%d vertices)" % lit)
+	t.ok(above > 0 and bad.is_empty(), "the lamps over the board stay in front of it and under 3.55 m (%d above, bad %s)" % [above, str(bad.slice(0, 3))])
+	# (round 2) its wear has a cause: a rusted clamp, a dusty shade top, a taped flex
+	var cols := {}
+	for i in m.v.size():
+		cols[m.c[i].to_html(false)] = true
+	for want: Color in [Pieces.RUST, Pieces.DUST, Pieces.FLEX, Pieces.TAPE, Pieces.SHADE_INSIDE]:
+		t.ok(cols.has(want.to_html(false)), "the lamp carries its %s part" % want.to_html(false))
+	var keys := Modules.PIECES.keys()
+	t.ok(keys.find("board_goose") == keys.find("board") + 1, "board_goose follows board in the front slot, so other front pieces keep their bays")
+	var lib := _lib()
+	var sum := 0.0
+	for piece: String in Modules.PIECES:
+		if str(Modules.PIECES[piece].get("slot", "")) == "front":
+			sum += lib.share("market", piece)
+	t.ok(lib.share("market", "board_goose") > 0.0 and sum <= 1.0001, "the market kit carries goosenecks and its front shares add up to at most 1 (%.2f)" % sum)
+	var src := FileAccess.get_file_as_string("res://render/shaders/surface_b.gdshaderinc")
+	t.ok(src.contains("float lamp_cool(int room, float hv)"), "the shader colours the lamps by the shop's trade")
+
+
 static func _num(v: float) -> String:
 	var s := "%.5f" % v
 	while s.ends_with("0") and not s.ends_with(".0"):

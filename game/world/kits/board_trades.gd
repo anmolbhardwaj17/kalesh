@@ -16,7 +16,7 @@ const PATH := "res://world/kits/textures/board_trades.json"
 ## G_GLOW 2), then the blade's small boards
 const GROUPS := ["fascia", "flex", "glow", "small"]
 ## the front board pieces and their table group
-const FRONT := {"board": 0, "board_tilt": 0, "board_lamp": 0, "flex": 1, "glow": 2}
+const FRONT := {"board": 0, "board_goose": 0, "board_tilt": 0, "board_lamp": 0, "flex": 1, "glow": 2}
 ## the blade: its table group
 const BLADE := 3
 ## room slots of the table (the shader's room arrays are 16 long)

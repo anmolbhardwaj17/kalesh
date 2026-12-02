@@ -25,7 +25,7 @@ const CELL_M := 125.0
 ## visibility range ends, measured from a cell's middle (a 125 m cell reaches about 88 m from it)
 const MODULE_RANGE_M := 200.0
 const PIECE_RANGE_M := 120.0
-const SMALL := ["board", "ac", "rail", "vsign", "tank", "board_tilt", "board_lamp", "flex", "glow", "vboard", "band", "stack", "enamel", "small", "notice", "wallsign", "upflex", "upboards", "blade", "shutpaint", "cables", "wallboards", "overboard", "goods_drums", "goods_pipes", "goods_cartons", "goods_sacks", "goods_rack", "grille_fold", "grille_door"]
+const SMALL := ["board", "ac", "rail", "vsign", "tank", "board_tilt", "board_lamp", "board_goose", "flex", "glow", "vboard", "band", "stack", "enamel", "small", "notice", "wallsign", "upflex", "upboards", "blade", "shutpaint", "cables", "wallboards", "overboard", "goods_drums", "goods_pipes", "goods_cartons", "goods_sacks", "goods_rack", "grille_fold", "grille_door"]
 const STEP_NODES := 40
 ## What a colonnade bay becomes on a back face, by share: plain rear wall 40%, service door 25%, small back shop 35%.
 const BACK_PARTS := ["gf_plain", "gf_door", "gf_shop"]

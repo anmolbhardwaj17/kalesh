@@ -291,6 +291,8 @@ func material(kit: String, shell := false, surf := false) -> ShaderMaterial:
 	s.set_shader_parameter("kit_brick_tile", brick_tile(k))
 	# (P2-435) the share of its shops a kit keeps open at night (shop_hours.gd KIT_LATE: the market fronts fewer)
 	s.set_shader_parameter("shop_late", ShopHours.late_of(kit))
+	# (P2-781) the share of its shut shops whose board lamps stay on until 23:30 (shop_hours.gd KIT_BOARD_LATE)
+	s.set_shader_parameter("board_late", ShopHours.board_late_of(kit))
 	return s
 
 

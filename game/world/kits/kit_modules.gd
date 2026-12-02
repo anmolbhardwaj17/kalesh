@@ -90,6 +90,9 @@ const RECIPES := {
 ## pier and over-window boards, a vertical board and one sill piece at once (the stacked fronts of the photos).
 const PIECES := {
 	"board": {"from": ["gf_shop", "gf_colonnade", "gf_arcade"], "share": "board", "column": false, "slot": "front"},
+	# (P2-781) a painted board with two gooseneck lamps over it: listed right after "board", so a kit that gives it a
+	# share takes it out of the plain board's range and every other front piece keeps its bays
+	"board_goose": {"from": ["gf_shop", "gf_colonnade", "gf_arcade"], "share": "board_goose", "column": false, "slot": "front"},
 	"board_tilt": {"from": ["gf_shop", "gf_colonnade", "gf_arcade"], "share": "board_tilt", "column": false, "slot": "front"},
 	"board_lamp": {"from": ["gf_shop", "gf_colonnade", "gf_arcade"], "share": "board_lamp", "column": false, "slot": "front"},
 	"flex": {"from": ["gf_shop", "gf_colonnade", "gf_arcade"], "share": "flex", "column": false, "slot": "front"},
@@ -196,6 +199,7 @@ static func sink(design: String, o: Dictionary, kit: String) -> M:
 		"board": P._board(m, kit)
 		"board_tilt": P._board(m, kit, {"tilt": -3.4, "bend": 0.1})
 		"board_lamp": P._board(m, kit, {"lamp": true, "tilt": 0.7})
+		"board_goose": P._board(m, kit, {"goose": true})
 		"flex": P._flex(m, kit)
 		"glow": P._glow(m, kit)
 		"vboard": P._vboard(m, 0.25, 2.45, 1.42, 0.15, 0.75)

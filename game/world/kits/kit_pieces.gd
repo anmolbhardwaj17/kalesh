@@ -33,6 +33,15 @@ const F_TUBE := 32
 const F_GLASS := 64
 const UV1 := Rect2(0, 0, 1, 1)
 const STEEL := Color(0.16, 0.16, 0.17)
+## (P2-781) the gooseneck lamp's wear and parts: a rusted clamp, a dusty shade top, its dark green enamel and yellowed
+## white inside, the black flex and its grey tape
+const RUST := Color(0.34, 0.19, 0.1)
+const RUST_DARK := Color(0.24, 0.13, 0.07)
+const DUST := Color(0.36, 0.34, 0.3)
+const SHADE_ENAMEL := Color(0.09, 0.15, 0.11)
+const SHADE_INSIDE := Color(0.78, 0.74, 0.62)
+const FLEX := Color(0.05, 0.05, 0.05)
+const TAPE := Color(0.34, 0.34, 0.32)
 
 
 static func _sign(m: M, grp: int, slot := 0, flags := 0) -> void:
@@ -86,6 +95,11 @@ static func _board(m: M, kit: String, o := {}) -> void:
 		flags = F_LIT
 		for x in [x0 + 0.55, x1 - 0.55]:
 			_lamp(m, x, y1 + 0.32, 0.62)
+	elif o.get("goose", false):
+		# (P2-781) two gooseneck lamps over the board, aimed back down at its face (the shader lights a pool under each)
+		flags = F_LIT
+		for x in [x0 + 0.55, x1 - 0.55]:
+			goose(m, x, y1, z, x0 - 0.045 if x < 0.0 else x1 + 0.045, y0)
 	_sign(m, G_FASCIA, 0, flags)
 	_face(m, x0, y0, x1, y1, z, tilt, float(o.get("bend", 0.0)))
 
@@ -111,6 +125,86 @@ static func _lamp(m: M, x: float, y: float, reach: float) -> void:
 	_sign(m, 0, 0, F_LAMP)
 	var b := c.y - h + 0.005
 	m.quad(Vector3(c.x - r1 * 0.8, b, c.z - r1 * 0.8), Vector3(c.x + r1 * 0.8, b, c.z - r1 * 0.8), Vector3(c.x + r1 * 0.8, b, c.z + r1 * 0.8), Vector3(c.x - r1 * 0.8, b, c.z + r1 * 0.8))
+
+
+## (P2-781) A gooseneck board lamp, as Delhi shops fix them over a painted board (Main Bazar, Paharganj, 2017-10-18;
+## Old Delhi shop row, 2011-09-21: harness/design/reference/night/): a clamp bolted to the front of the board's top
+## frame, a bent steel tube that rises a hand's width, runs out past the board's face and curls down, and a round shade at
+## its end aimed back down at the board. It keeps in front of the board's plane and under the floor above (the upper
+## bays' boards stand within 0.36 m of the wall from about 3.6 m up). The bulb face inside the shade lights at night
+## (F_LAMP; warm or cool white by the shop's trade, dark while the shop is shut: surface_b.gdshaderinc). `y1` the board's
+## top, `bz` its face depth; module frame metres. Its wear has a cause (round 2): the clamp rusted brown where the rain
+## sits on it, dust on the shade's upper side and its inside a yellowed white enamel, and the lamp's flex taped along
+## the board's top edge and down its end (`edge_x`) to the wall above the shop's chhajja (`y0` the board's foot).
+static func goose(m: M, x: float, y1: float, bz: float, edge_x: float, y0: float) -> void:
+	# the clamp on the frame's top edge and its bolt head, rusted
+	m.paint(M.IRON, M.OWN, RUST)
+	m.bevel_box(Vector3(x - 0.04, y1 - 0.09, bz - 0.005), Vector3(x + 0.04, y1 + 0.03, bz + 0.03), 0.006)
+	m.paint(M.IRON, M.OWN, RUST_DARK)
+	m.box(Vector3(x - 0.012, y1 - 0.05, bz + 0.03), Vector3(x + 0.012, y1 - 0.026, bz + 0.04), false, true)
+	# the flex: from the clamp along the board's top edge to its end, down the end and back to the wall, taped on
+	var cy := y1 + 0.008
+	var cz := bz - 0.03
+	var side := signf(edge_x - x)
+	var run := [Vector3(x + side * 0.04, cy, cz), Vector3(edge_x, cy, cz), Vector3(edge_x, y0 + 0.03, cz), Vector3(edge_x, y0 + 0.03, 0.05)]
+	m.paint(M.IRON, M.OWN, FLEX)
+	for i in run.size() - 1:
+		var d := ((run[i + 1] as Vector3) - (run[i] as Vector3)).normalized() * 0.005
+		m.bar(run[i] - d, run[i + 1] + d, 0.012)
+	m.paint(M.IRON, M.OWN, TAPE)
+	for tp: Vector3 in [run[0].lerp(run[1], 0.5), run[1] + Vector3(0, -0.06, 0), run[1].lerp(run[2], 0.55), run[2] + Vector3(0, 0, -0.06)]:
+		m.box(tp - Vector3(0.016, 0.016, 0.016), tp + Vector3(0.016, 0.016, 0.016), true, true)
+	m.paint(M.IRON, M.OWN, STEEL)
+	# the neck: a bent tube (z out, y up), each length run a little into the next so no bend opens
+	var pts := [Vector2(bz + 0.015, y1 + 0.02), Vector2(bz + 0.05, y1 + 0.12), Vector2(bz + 0.14, y1 + 0.19),
+		Vector2(bz + 0.27, y1 + 0.21), Vector2(bz + 0.38, y1 + 0.17), Vector2(bz + 0.44, y1 + 0.1)]
+	for i in pts.size() - 1:
+		var a := Vector3(x, pts[i].y, pts[i].x)
+		var b := Vector3(x, pts[i + 1].y, pts[i + 1].x)
+		var d := (b - a).normalized() * 0.008
+		m.bar(a - d, b + d, 0.02)
+	# the shade: a round cone from the neck's end, its axis aimed at the board's upper middle
+	var tip := Vector3(x, pts[-1].y, pts[-1].x)
+	var aim := (Vector3(x, y1 - 0.3, bz) - tip).normalized()
+	var e1 := aim.cross(Vector3.RIGHT).normalized()
+	var e2 := aim.cross(e1).normalized()
+	var top := tip - aim * 0.01
+	var mouth := tip + aim * 0.13
+	var r0 := 0.03
+	var r1 := 0.075
+	var sides := 10
+	var ring0 := []
+	var ring1 := []
+	for i in sides:
+		var ang := TAU * float(i) / float(sides)
+		var dv := e1 * cos(ang) + e2 * sin(ang)
+		ring0.append(top + dv * r0)
+		ring1.append(mouth + dv * r1)
+	var axis_mid := (top + mouth) * 0.5
+	for i in sides:
+		var j := (i + 1) % sides
+		var qc: Vector3 = ((ring0[i] as Vector3) + (ring0[j] as Vector3) + (ring1[i] as Vector3) + (ring1[j] as Vector3)) * 0.25
+		var outn := (qc - axis_mid).normalized()
+		# the enamel outside, dust settled on its upper side; the inside a yellowed white reflector
+		m.paint(M.IRON, M.OWN, DUST if outn.y > 0.25 else SHADE_ENAMEL)
+		m.outq(ring0[i], ring0[j], ring1[j], ring1[i], axis_mid)
+		m.paint(M.IRON, M.OWN, SHADE_INSIDE)
+		m.outq(ring0[i], ring0[j], ring1[j], ring1[i], qc + (qc - axis_mid) * 2.0)
+		# a rolled rim round the mouth
+		m.paint(M.IRON, M.OWN, SHADE_ENAMEL)
+		m.outq(ring1[i], ring1[j], ring1[j] + aim * 0.012, ring1[i] + aim * 0.012, mouth - aim * 0.2)
+	# the cap at the narrow end
+	var back := top - aim * 0.1
+	for i in range(0, sides, 2):
+		m.outq(top, ring0[i], ring0[(i + 1) % sides], ring0[(i + 2) % sides], back)
+	# the bulb face, a little up inside the mouth
+	_sign(m, 0, 0, F_LAMP)
+	var bulb := []
+	for i in sides:
+		bulb.append(mouth - aim * 0.03 + ((ring1[i] as Vector3) - mouth) * 0.82)
+	var bc := mouth - aim * 0.03
+	for i in range(0, sides, 2):
+		m.outq(bc, bulb[i], bulb[(i + 1) % sides], bulb[(i + 2) % sides], bc - aim * 0.2)
 
 
 ## A printed flex banner stretched on a steel pipe frame over the shop, taller than a painted board (GB Road machine
