@@ -129,6 +129,8 @@ static func build(lm: Dictionary) -> Dictionary:
 			out["litFaces"] = m.get_meta("lit_faces", [])
 			# (P2-661) the piers that hold a fit wash's light back (flood_light.gd note_occluder)
 			out["occluders"] = m.get_meta("occluders", [])
+			# (P2-675) its string lights' bulbs (string_lights.gd note_run)
+			out["bulbs"] = m.get_meta("bulbs", PackedVector3Array())
 			out.topM = m.top
 	out["ms"] = (Time.get_ticks_usec() - t0) / 1000.0
 	return out

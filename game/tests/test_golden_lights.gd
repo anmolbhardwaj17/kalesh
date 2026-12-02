@@ -270,3 +270,70 @@ func test_golden_street_lamps_are_white() -> void:
 	t.ok(Place.zone_colour(zones, Vector3(0.0, 0.0, 0.0)).a == 0.0, "outside the zones no colour is forced")
 	var none: Array = Place.zones_from({"zones": [{"id": "x", "box_km": [0, 0, 1, 1], "lamps": []}]}, Vector2.ZERO)
 	t.ok(Place.zone_colour(none, Vector3(500.0, 0.0, -500.0)).a == 0.0, "a zone with no colour keeps the area's draw")
+
+
+## P2-675 (punch rows 24, 32, 61, 47; the judge 2026-12-01 and the night photos lal_mandir_2023-09-22 and
+## fort_wall_2019-05-25): the baked Lal Mandir's spires carry string lights (over 1,000 bulbs, every one within 0.3 m of
+## a spire's outline, none under the terrace), a flood on each of the four sides of every spire, a red wash (its tint's
+## green under half its red) and the top spots' soft cone (36 degrees or wider); the beacons' lamps sit on the spires'
+## tips (within 1 m of a spire's axis); the fort wall's floods stand 15 m apart, its ground spill on every other one.
+func test_lal_mandir_string_lights_and_spire_floods() -> void:
+	var KitBuild: GDScript = load("res://world/landmarks/kit_build.gd")
+	var JT: GDScript = load("res://world/landmarks/recipes/jain_temple.gd")
+	var Fit: GDScript = load("res://world/landmarks/recipes/jain_temple_roof_fittings.gd")
+	var Beacons: GDScript = load("res://render/beacons.gd")
+	var RF: GDScript = load("res://world/landmarks/recipes/red_fort.gd")
+	var lm: Dictionary = {}
+	var doc: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://world/tiles/landmarks.json"))
+	if doc is Dictionary:
+		for l: Dictionary in doc.landmarks:
+			if str(l.id) == "sri_digambar_lal_jain_temple_way_265824666":
+				lm = l
+	t.ok(not lm.is_empty(), "the Lal Mandir is in the baked landmark file")
+	if lm.is_empty():
+		return
+	var spires: Array = JT.spires_of(lm)
+	t.ok(spires.size() == 3, "three spires (%d)" % spires.size())
+	var r: Dictionary = KitBuild.build(lm)
+	var bulbs: PackedVector3Array = r.get("bulbs", PackedVector3Array())
+	var off := 0
+	for p in bulbs:
+		var best := INF
+		for sp: Dictionary in spires:
+			var c: Vector2 = sp.c
+			var hw := float(sp.w) * 0.5 * 1.05 + 0.1
+			# the square round the spire at its widest (the ledges stand out to hw); a bulb is off when it is outside
+			# every spire's square, or under the spire's foot
+			var d := maxf(absf(p.x - c.x), absf(p.z - c.y)) - hw
+			if p.y >= JT.ROOF_Y + 1.3:
+				best = minf(best, d)
+		if best > 0.3:
+			off += 1
+	t.ok(bulbs.size() > 1000 and off == 0, "string lights on the spires: %d bulbs, %d off a spire's outline" % [bulbs.size(), off])
+	var sides := 0
+	for sp: Dictionary in spires:
+		var seen := {}
+		for f: Array in r.fittings:
+			var lens: Vector3 = f[0]
+			var aim: Vector3 = f[1]
+			if aim.y < 0.2:
+				continue
+			var d := Vector2(lens.x, lens.z) - (sp.c as Vector2)
+			if d.length() > float(sp.w) * 0.62 + 2.0:
+				continue
+			seen[Vector2i(roundi(d.normalized().x), roundi(d.normalized().y))] = true
+		sides += mini(seen.size(), 4)
+	t.ok(sides == 12, "every spire washed from all four sides (%d of 12)" % sides)
+	var tint: Array = JT.SPIRE_FLOOD.get("tint", [1.0, 1.0, 1.0])
+	t.ok(float(tint[1]) < 0.5 * float(tint[0]), "the spires' wash reads red, not orange: tint %s" % [tint])
+	t.ok(Fit.TOP_EDGE_DEG >= 36.0, "the top spots' cone is soft (%.0f degrees): no egg-shaped patch" % Fit.TOP_EDGE_DEG)
+	var tips: PackedVector3Array = Beacons.spire_tips(lm)
+	var o := Vector3(float(lm.pos[0]), float(lm.pos[1]), float(lm.pos[2]))
+	var on := 0
+	for p in tips:
+		for sp: Dictionary in spires:
+			if Vector2(p.x - o.x, p.z - o.z).distance_to(sp.c) < 1.0:
+				on += 1
+				break
+	t.ok(tips.size() == 3 and on == 3, "the beacons sit on the spires' tips (%d of %d)" % [on, tips.size()])
+	t.ok(RF.FLOOD_EVERY_M <= 15.0, "the fort wall's floods stand %.0f m apart (15 at most)" % RF.FLOOD_EVERY_M)

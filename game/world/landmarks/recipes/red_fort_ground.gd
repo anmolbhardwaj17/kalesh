@@ -156,7 +156,10 @@ static func wall_floods(m: KitMesh, a: Vector3, b: Vector3, h: float, out2: Vect
 		var p := a.lerp(b, t)
 		var foot := p + o * (out_foot + 1.4)
 		var reach := float(reach_at.call(foot)) if reach_at.is_valid() else 1.0
-		wall_flood(m, foot, p + o * (out_foot * 0.5) + Vector3.UP * minf(7.0, h * 0.4), spill if reach > 0.0 else 0.0, maxf(reach, 0.1))
+		# (P2-675) the ground spill on every other flood: the pools keep their old 2 x `every` rhythm on the ground
+		var odd := int(walked.get("flood_k", 0)) % 2 == 1
+		walked["flood_k"] = int(walked.get("flood_k", 0)) + 1
+		wall_flood(m, foot, p + o * (out_foot * 0.5) + Vector3.UP * minf(7.0, h * 0.4), spill if reach > 0.0 and not odd else 0.0, maxf(reach, 0.1), WALL_THROW)
 		next += every
 	walked["flood"] = next
 
@@ -166,9 +169,12 @@ static func wall_floods(m: KitMesh, a: Vector3, b: Vector3, h: float, out2: Vect
 ## on the ground, `target` the point of the face it aims at. Leaves the part on its material.
 ## (P2-661) The beam's edge of a wall flood (degrees off its axis): a wide wall washer.
 const WALL_EDGE_DEG := 60.0
+## (P2-675) a wall flood's throw in the fit wash: twice as many at half the spacing, each a little weaker, the mean
+## along the face about as before and the gaps between them filled
+const WALL_THROW := 1.2
 
 
-static func wall_flood(m: KitMesh, foot: Vector3, target: Vector3, spill := 1.0, reach := 1.0) -> void:
+static func wall_flood(m: KitMesh, foot: Vector3, target: Vector3, spill := 1.0, reach := 1.0, throw := 1.0) -> void:
 	var keep := m.part
 	var mat := m.mat
 	m.use(keep, "matte")
@@ -182,7 +188,7 @@ static func wall_flood(m: KitMesh, foot: Vector3, target: Vector3, spill := 1.0,
 	Gate._q(m, Vector3(-0.19, -0.12, -0.055), Vector3(0.19, -0.12, -0.055), Vector3(0.19, 0.12, -0.055), Vector3(-0.19, 0.12, -0.055), Vector3(0, 0, -1), LENS)
 	# (P2-441) its glare and spill (flood_light.gd)
 	# (P2-661) a wall washer's wide beam (the fit wash: its fan up the face)
-	FloodLight.note_fitting(m, m.xf * Vector3(0, 0, -0.055), (m.xf.basis * Vector3(0, 0, -1)).normalized(), 0, Vector2(target.x - foot.x, target.z - foot.z).length(), spill, reach, 1.0, WALL_EDGE_DEG)
+	FloodLight.note_fitting(m, m.xf * Vector3(0, 0, -0.055), (m.xf.basis * Vector3(0, 0, -1)).normalized(), 0, Vector2(target.x - foot.x, target.z - foot.z).length(), spill, reach, throw, WALL_EDGE_DEG)
 	m.pop()
 	m.use(keep, mat)
 

@@ -15,6 +15,7 @@
 extends RefCounted
 
 const GLARE_SHADER := preload("res://world/landmarks/flood_glare.gdshader")
+const StringLights := preload("res://world/landmarks/string_lights.gd")
 ## The surface keys a landmark part keeps at every level (landmarks.gd: the rest draw in the skyline haze past level 0).
 const OWN := ["glow", "niche"]
 ## A lamp-lit niche's stone lit warm at full night, times its albedo (lib_surface `lamplit`).
@@ -118,6 +119,9 @@ const FIT_MAX := 64
 ## part mesh's box, `verts` its stone's vertices, `fittings` the landmark's (note_fitting), all in the landmark's frame.
 static func flood_opts(opts: Dictionary, strength: float, box: AABB, fl: Variant, fittings: Array, verts := PackedVector3Array(), occluders := []) -> void:
 	var d: Dictionary = fl if fl is Dictionary else {}
+	# (P2-675) a part's own wash colour ({tint: [r, g, b]}; lib_surface `flood_tint`): the material's otherwise
+	if d.has("tint"):
+		opts["flood_tint"] = d["tint"]
 	opts["flood"] = [strength, snappedf(box.position.y, 0.01), snappedf(box.end.y, 0.01), float(d.get("out", 0.0))]
 	if float(d.get("fit", 0.0)) > 0.0:
 		var lamps := lamps_for(fittings, box, verts)
@@ -248,6 +252,7 @@ static func attach(root: Node3D, r: Dictionary) -> void:
 	var fittings: Array = r.get("fittings", [])
 	if fittings.is_empty():
 		return
+	var bulbs := StringLights.attach(root, r)
 	var mm := MultiMesh.new()
 	mm.transform_format = MultiMesh.TRANSFORM_3D
 	mm.use_custom_data = true
@@ -275,6 +280,7 @@ static func attach(root: Node3D, r: Dictionary) -> void:
 	mi.add_to_group("night_light_extras")
 	root.add_child(mi)
 	night.glare = mi
+	night.bulbs = bulbs
 	root.add_child(night)
 
 
@@ -374,6 +380,8 @@ static func faces(r: Dictionary) -> Array:
 class Night extends Node:
 	var spills: Array = []
 	var glare: MultiMeshInstance3D = null
+	## (P2-675) the landmark's string lights (string_lights.gd), or null
+	var bulbs: MultiMeshInstance3D = null
 	var _t := 1.0
 	var _night := -1.0
 	## the debug A/B (stream('lamps', {extras: false})): off hides them whatever the night
@@ -392,6 +400,8 @@ class Night extends Node:
 		_night = n
 		if glare != null:
 			glare.visible = n > 0.02
+		if bulbs != null:
+			bulbs.visible = n > 0.02
 		for d: Decal in spills:
 			d.visible = n > 0.02
 			d.emission_energy = float(d.get_meta("e", SPILL_E)) * n

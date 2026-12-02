@@ -37,7 +37,11 @@ const CORNER_DEG := 25.0
 ## (P2-364: 2.6 on the darker stone; divided by the stone's lift so the night reads as before; P2-422: and by how much
 ## redder it was made)
 const FLOOD := 2.6 / Gate.LIFT / Gate.RED_UP
-const FLOOD_EVERY_M := 30.0
+## (P2-675, the judge 2026-12-01: "spaced pink pools, not one even warm wash"; photo fort_wall_2019-05-25) every 15 m,
+## the ground spill on every other one (red_fort_ground.gd wall_floods), a warmer light (WALL_TINT, hue toward the
+## photo's 19 from the pink 350 the warm white drew at 150 m)
+const FLOOD_EVERY_M := 15.0
+const WALL_TINT := [1.0, 0.64, 0.34]
 
 
 static func build(m: KitMesh, kit: Dictionary, lm: Dictionary, lod: int) -> Dictionary:
@@ -136,7 +140,7 @@ static func build(m: KitMesh, kit: Dictionary, lm: Dictionary, lod: int) -> Dict
 	# fittings: a fan of light up the face from each, falling off between them and toward the crest
 	var flood := {}
 	for k in SECTORS:
-		flood["wall%d" % k] = {"matte": FLOOD, "course": FLOOD, "wash": FLOOD, "far": FLOOD, "out": 1.0, "fit": 1.0}
+		flood["wall%d" % k] = {"matte": FLOOD, "course": FLOOD, "wash": FLOOD, "far": FLOOD, "out": 1.0, "fit": 1.0, "tint": WALL_TINT}
 	# (P2-440) the registry's height is the wall's from its old footing: under the silted moat's bed lies the rest of
 	# what stands under the ground outside (registry extent wall_sunk_m less moat_depth_m)
 	var moat: Variant = kit.get("moat")
