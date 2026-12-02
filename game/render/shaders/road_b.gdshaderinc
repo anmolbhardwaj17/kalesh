@@ -348,8 +348,15 @@ void fragment() {
 					vec2 ctr = (cid + 0.5) * 10.0 + (vec2(h2(cid + 41.0), h2(cid + 43.0)) - 0.5) * room;
 					vec4 d = decal(tex_marks, r, rot(w - ctr, turn), sz, rot(dpx, turn), rot(dpy, turn));
 					float a = smoothstep(0.1, 0.55, d.a);
-					vec3 dc = (k == 2 || k == 5) ? d.rgb * 0.75 : min(d.rgb / ASPHALT_MEAN, vec3(1.35)) * tone * (k == 3 || k == 4 ? 0.8 : 0.92);
-					c = mix(c, dc, a * (k == 11 ? 0.5 : 0.9));
+					// (P2-308 batch 2, judge review 2 v11: a patch repair read as a dark rounded card, the oil as pasted
+					// black blotches) a repair and a stain soak into the asphalt: a wide soft edge broken by the grain, the
+					// repair a shade off the road, the oil a darkening of it, not a paint of the sheet's own black
+					bool soak = k == 2 || k == 3 || k == 4 || k == 5;
+					if (soak) {
+						a = smoothstep(0.04, 0.9, d.a) * (0.65 + 0.35 * n2(w * 2.3 + float(k) * 7.0));
+					}
+					vec3 dc = (k == 2 || k == 5) ? c * mix(vec3(1.0), min(d.rgb / ASPHALT_MEAN, vec3(1.0)), 0.55) : min(d.rgb / ASPHALT_MEAN, vec3(1.35)) * tone * 0.92;
+					c = mix(c, dc, a * (k == 11 ? 0.5 : (soak ? 0.75 : 0.9)));
 					oil = (k == 2 || k == 5) ? a : 0.0;
 					patchy = (k == 3 || k == 4) ? a : 0.0;
 					// a patch repair sits a few millimetres proud, a crack is a groove, gravel lies on top
