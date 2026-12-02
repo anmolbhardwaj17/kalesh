@@ -439,6 +439,11 @@ static func material(kind: String) -> StandardMaterial3D:
 	elif kind == "ground":
 		# (the atlas's oil and cracks were keyed for asphalt: on pale paving at full strength they read as ink)
 		m.albedo_color = Color(1.0, 1.0, 1.0, 0.82)
+	elif kind == "ground_soft":
+		# (P2-308, judge review 2 v37 v40 v05 v11 v16: oil and paint spills read as pasted black blotches, the asphalt
+		# patches as flat black cards, the wet gutter as missing slabs) a stain soaked in, not lying on top: half seen
+		# through and lifted toward the ground's own tone
+		m.albedo_color = Color(1.0, 0.96, 0.92, 0.5)
 	elif kind == "ground_dark":
 		# (a dirty brown break, half see-through: at 0.3 and 0.9 the Chowk crack read as a black scribble)
 		m.albedo_color = Color(0.58, 0.5, 0.44, 0.6)

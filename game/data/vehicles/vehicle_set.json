@@ -52,7 +52,7 @@
     "van": {"default": {"model_veh_eeco": 1, "van_ekko": 1}},
     "auto": {"default": {"model_veh_auto_rickshaw": 1}},
     "scooter": {"default": {"model_veh_ola_scooter": 1}},
-    "moto": {"default": {"model_veh_royal_enfield_b": 1}},
+    "moto": {"default": {"model_veh_royal_enfield_b": 1, "model_veh_ola_scooter": 1.5, "_p2308": "judge review 2 v28 v21: rows of the one red motorbike (its paint is its own texture, it cannot be repainted); a parked two-wheeler row is mostly scooters in many paints with a motorbike among them"}},
     "erick": {"default": {"proc_veh_erickshaw": 1}}
   }
 }

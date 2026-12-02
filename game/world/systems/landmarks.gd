@@ -140,6 +140,7 @@ func setup(tile_index: RefCounted, build := true) -> void:
 	haze_far.render_priority = 1
 	# (P2-364) the buildings inside the fort: its stone, the barracks' lime and rubble, the palaces' marble
 	if _recipe_mats.has("red_fort"):
+		preload("res://world/landmarks/fort_stone.gd").blocks(_recipe_mats["red_fort"]["matte"])
 		_recipe_mats["red_fort_interior"] = lib.fort_interior(_recipe_mats["red_fort"], materials["matte"])
 	# (P2-430) the washed string course and the lamp-lit niche of every set (flood_light.gd; P2-371 the recipes' extra surfaces first)
 	FloodLight.materials(materials, _recipe_mats)

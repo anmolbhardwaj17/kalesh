@@ -92,6 +92,17 @@ describe('walk: stops and poses', () => {
     expect(w.jumps).toBeGreaterThan(0);
     expect(w.stops.length).toBeGreaterThanOrEqual(2);
   });
+  it('poses: a stop on a road edge against a shed, all 16 headings blocked, steps aside and finds a clear 2 m view (P2-308)', () => {
+    const shed = [wall(104, 60, 104, 140, 6), wall(104, 60, 130, 60, 6), wall(130, 60, 130, 140, 6), wall(104, 140, 130, 140, 6), quad('building', 104, 60, 130, 140, 6)];
+    const r = rasterize({ tiles: [{ origin: [0, 0, 0], meshes: [quad('lawn', 0, 0, 200, 200), quad('road', 96, 0, 104, 200), ...shed] }], rect: { x0: 0, z0: 0, x1: 200, z1: 200 } });
+    const stop = { i: 3, x: 103.6, z: 100, y: 0, cls: 'road', walkHeading: 0, shotHeading: Math.PI / 2 };
+    const p = posesOf(r, stop, { seed: 4 })[0];
+    expect(p.tries).toBeGreaterThan(16);
+    expect(p.blocked).toBe(0);
+    expect(p.cam[0]).toBeLessThan(104);
+    // the stops that find a clear heading in their first 16 keep their poses (the extra draws are their own stream)
+    expect(posesOf(r, stop, { seed: 1 })[0]).toMatchObject({ blocked: 0, tries: 3 });
+  });
   it('poses: three distances, the camera back along the heading, never inside a block; the line of sight avoids a wall', () => {
     const r = world();
     const stop = { i: 0, x: 50, z: 100, y: 0, cls: 'footpath', walkHeading: Math.PI / 2, shotHeading: Math.PI / 2 };

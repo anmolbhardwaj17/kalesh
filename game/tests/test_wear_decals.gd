@@ -1,7 +1,7 @@
 ## The wear decals of the golden street (P2-754, game/world/kits/wear_decals.gd, recipe game/data/wear_decals.json): the
 ## counts follow the recipe within 15 percent on a front like plots M1 to M6 and C1 to C4 (the table is printed), the
 ## wall marks stand a layer step off the skin and never on a shop's opening, the ground marks lie on the ground and
-## stop at the kerb, a plot's marks come back the same, and a cell draws at most 4 groups (12 allowed).
+## stop at the kerb, a plot's marks come back the same, and a cell draws at most 5 groups (12 allowed).
 extends RefCounted
 
 const Wear := preload("res://world/kits/wear_decals.gd")
@@ -132,7 +132,7 @@ func test_a_plot_keeps_its_marks() -> void:
 	t.ok(differ, "another plot's marks differ")
 
 
-func test_at_most_four_draws_a_cell() -> void:
+func test_at_most_five_draws_a_cell() -> void:
 	var p := _plan_all()
 	var cells := {}
 	for k: String in Wear.groups(p.quads):
@@ -142,7 +142,8 @@ func test_at_most_four_draws_a_cell() -> void:
 	for k: String in cells:
 		most = maxi(most, int(cells[k]))
 	print("    wear decal draw calls: at most %d a 125 m cell (%d cells)" % [most, cells.size()])
-	t.ok(most <= 4 and most > 0, "at most 4 draw calls a cell, 12 allowed (%d)" % most)
+	# (P2-308) five kinds now (stain, print, ground, ground_soft, ground_dark): at most one draw each
+	t.ok(most <= 5 and most > 0, "at most 5 draw calls a cell, 12 allowed (%d)" % most)
 
 
 func test_the_corridor_and_the_plots() -> void:
@@ -186,3 +187,16 @@ func test_open_ground_follows_the_recipe_and_keeps_off_the_road() -> void:
 	t.ok(on_road == 0 and (p.quads as Array).size() > 50, "%d open marks, no walking-ground mark in the carriageway (%d)" % [(p.quads as Array).size(), on_road])
 	t.ok(int(p.counts.get("lane_oil", 0)) > 0, "the carriageway carries its oil (%d)" % int(p.counts.get("lane_oil", 0)))
 	Wear.off = keep
+
+
+## P2-308 (judge review 2 v37 v40 v05 v11 v16): the spills, oil, asphalt patches and the wet gutter are soaked in (the
+## half seen through ground_soft kind), not pasted black blotches, cards or missing slabs; the spills are fewer.
+func test_spills_patches_and_gutter_are_soaked_in() -> void:
+	var soft := Wear.material("ground_soft")
+	t.ok(soft.albedo_color.a <= 0.55 and soft.albedo_color.a > 0.3, "ground_soft is half seen through (%s)" % soft.albedo_color.a)
+	var by := {}
+	for r: Dictionary in Wear.recipe().rules:
+		by[str(r.id)] = r
+	for id: String in ["fp_spill", "open_spill", "road_patch", "road_oil", "lane_oil", "wet_gutter"]:
+		t.ok(by.has(id) and str(by[id].get("mat", "")) == "ground_soft", "%s soaks in (ground_soft)" % id)
+	t.ok(float(by.fp_spill.rate) <= 0.03 and float(by.open_spill.rate) <= 0.03, "a spill every 33 m2 or more, not every 17 m2")

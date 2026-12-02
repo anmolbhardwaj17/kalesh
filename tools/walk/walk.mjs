@@ -15,6 +15,9 @@ export const POSES = {
   60: { eyeH: 22, ahead: 0, tH: 0.5, range: 160 },
 };
 export const DISTANCES = [2, 15, 60];
+/** Headings a pose tries (posesOf), and the cap when all of the first TRIES are blocked. */
+export const TRIES = 16;
+export const TRIES_MORE = 48;
 /** Vertical field of view of every walk shot (degrees) and the frame's aspect. */
 export const FOV = 60;
 export const ASPECT = 16 / 9;
@@ -295,15 +298,28 @@ export function playerSpot(r, cx, cz, h) {
 export function posesOf(r, stop, { seed = 1, trees = [] } = {}) {
   const near = trees.filter((t) => Math.hypot(t.x - stop.x, t.z - stop.z) < 70);
   const rand = rng((Number(seed) * 7919 + stop.i * 104729) >>> 0);
+  // the extra headings draw from their own stream, so the other distances' poses stay as they were
+  const more = rng((Number(seed) * 15485863 + stop.i * 104729 + 1) >>> 0);
   const sy = stop.y ?? 0;
   const out = [];
   for (const d of DISTANCES) {
     const P = POSES[d];
     let best = null;
-    for (let k = 0; k < 16; k++) {
-      const h = k === 0 ? stop.shotHeading : stop.shotHeading + (rand() - 0.5) * 2 * Math.PI;
+    // 16 seeded headings; when every one of them is blocked, 32 more (P2-308: judge review 2 v13, a 2 m camera 2 cells
+    // into a subway shed whose 16 tries were all blocked, the frame 80 percent black). The first 16 are unchanged.
+    for (let k = 0; k < TRIES_MORE; k++) {
+      const h = k === 0 ? stop.shotHeading : stop.shotHeading + ((k < TRIES ? rand() : more()) - 0.5) * 2 * Math.PI;
       const [fx, fz] = fwd(h);
-      const cx = stop.x - fx * d, cz = stop.z - fz * d;
+      // the extra tries also step the stop up to 3 m aside onto open ground (a stop on a road's edge against a shed:
+      // every heading's sight line grazes the shed)
+      let ox = stop.x, oz = stop.z;
+      if (k >= TRIES) {
+        ox += (more() - 0.5) * 6;
+        oz += (more() - 0.5) * 6;
+        const ks = classAt(r, ox, oz);
+        if (!(ks === K.OPEN || ks === K.WALK || ks === K.ROAD)) continue;
+      }
+      const cx = ox - fx * d, cz = oz - fz * d;
       const k0 = classAt(r, cx, cz);
       const okCam = k0 === K.OPEN || k0 === K.WALK || k0 === K.ROAD || (d > 2 && k0 === K.WATER);
       if (!okCam) continue;
@@ -312,7 +328,7 @@ export function posesOf(r, stop, { seed = 1, trees = [] } = {}) {
       const dc = cellAt(r.grid, cx, cz);
       // a deck over the camera (or within 1 m under it): the camera would stand under a flyover or inside its deck
       if (r.deck && dc >= 0 && Number.isFinite(r.deck[dc]) && r.deck[dc] > cam[1] - 1) continue;
-      const tgt = [stop.x + fx * P.ahead, sy + P.tH, stop.z + fz * P.ahead];
+      const tgt = [ox + fx * P.ahead, sy + P.tH, oz + fz * P.ahead];
       const blocked = sightBlocked(r, cam, tgt) + treeBlocked(near, cam, tgt);
       const player = playerSpot(r, cx, cz, h);
       // nowhere to put the player out of the frame: the vehicle would stand in the shot (or round the camera)
@@ -320,6 +336,7 @@ export function posesOf(r, stop, { seed = 1, trees = [] } = {}) {
       const cand = { d, heading: round3(h), cam: cam.map(round2), target: tgt.map(round2), camGround: round2(cg), eyeH: P.eyeH, player, blocked, tries: k + 1 };
       if (!best || blocked < best.blocked) best = cand;
       if (blocked === 0) break;
+      if (k === TRIES - 1 && !best) break;
     }
     // no allowed camera spot at all: stand at the stop and look along the walk
     if (!best) {
