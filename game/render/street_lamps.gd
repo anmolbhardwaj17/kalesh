@@ -445,7 +445,9 @@ func _pick() -> void:
 		if _heads[i].y > roof_y:
 			continue
 		var to: Vector3 = _heads[i] - c
-		if d > BEHIND_M and to.dot(fwd) < -0.3 * d:
+		# a head well behind the camera is left to its decal, unless its own reach (a crossing's mast) lights the road
+		# under the camera (P2-308: judge review 2 v10, the crossing's mast 22 m behind and the near carriageway black)
+		if d > maxf(BEHIND_M, 0.85 * float(_reach.get(i, 0.0))) and to.dot(fwd) < -0.3 * d:
 			continue
 		lit.append(o)
 		# its range by its place: a pole ahead whose streak on the road the camera can see reaches further

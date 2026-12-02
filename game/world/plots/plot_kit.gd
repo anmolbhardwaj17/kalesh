@@ -392,7 +392,9 @@ static func prop(s: Geo.Sink, q: Dictionary, k: String, v: float) -> void:
 			_hut(s, Color("#2f5f9e"), 1.25, 2.2, v)
 		"stand_sign":
 			s.rod("metal", Color("#575a5c"), Vector3.ZERO, Vector3(0, 2.5, 0), 0.04, 8)
-			s.box("paint", Color("#f2c230"), Vector3(0, 2.2, 0), Vector3(1.0, 0.55, 0.05))
+			# painted face to the road, a bare galvanised back (P2-308 judge review 2 v31: a blank yellow back at 3 m)
+			s.box("paint", Color("#f2c230"), Vector3(0, 2.2, -0.02), Vector3(1.0, 0.55, 0.01))
+			s.box("metal", Color("#8d8f8c"), Vector3(0, 2.2, 0.005), Vector3(0.98, 0.53, 0.04))
 			s.box("paint", Color("#1c1c1e"), Vector3(0, 2.2, -0.03), Vector3(0.86, 0.14, 0.01))
 		"barricade":
 			_barricade(s, v)
