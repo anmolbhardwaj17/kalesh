@@ -59,6 +59,13 @@ export const AUTHORED_PACK = 'kalesh';
 export const AUTHOR_GARMENTS = {
   kurta_m: { kind: 'kurta', asset: 'kalesh_kurta_long', on: 'male', m: 2, hem_over_knee: 0, slit_below_hip: 0.06, flare: 0.1, skirt_rings: 9 },
   pyjama_m: { kind: 'pyjama', asset: 'kalesh_pyjama_straight', on: 'male', m: 2, leg_radius: 0.068, hem_over_ankle: 0.035 },
+  // P2-715: the women's salwar kameez with its dupatta, authored on the female body in one run (the dupatta lies on the
+  // kameez authored before it): a knee length kameez with a round scoop neck (no collar, no placket), slits from the
+  // hip, three quarter sleeves; a loose salwar gathered into a cuff over the ankle; a dupatta over both shoulders
+  kameez_f: { kind: 'kurta', asset: 'kalesh_kameez', on: 'female', m: 2, collar: false, placket: false, neck_tilt: 0.75, neck_over_base: 0.005,
+    hem_over_knee: -0.03, slit_below_hip: 0.02, flare: 0.12, skirt_rings: 9, cuff_above_wrist: 0.1, ease_lowerarm: 0.016, ease_upperarm: 0.014 },
+  salwar_f: { kind: 'pyjama', asset: 'kalesh_salwar', on: 'female', m: 2, leg_radius: 0.088, cuff: 0.056, gather: 0.13, hem_over_ankle: 0.045, thigh_ease: 0.006 },
+  dupatta_f: { kind: 'dupatta', asset: 'kalesh_dupatta', on: 'female', m: 2, shoulder_share: 0.66, u_drop: 0.25, end_over_hip: -0.05 },
 };
 export const GAP_MM = 1;
 export const NEAR_TRIS = 30000;
@@ -259,6 +266,8 @@ export function garmentJob(wardrobe, o, mhcloOf) {
     if (r.raw) g.raw = true;
     // P2-712 run 2: an authored kurta's skirt hangs from the hips as one panel front and back (mh_dress_blender.py skirt_weights)
     if (r.skirt) g.skirt = true;
+    // P2-715: a closed shell garment (the dupatta) tucks what is under it behind its outer sheet only
+    if (r.shell) g.shell = true;
     if (tucked && r.slot === 'top') g.layer = 0;
     if (tucked && r.slot === 'bottom') g.layer = 1;
     return g;

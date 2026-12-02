@@ -108,14 +108,19 @@ function kurtaLuma(L, H, mask, n, lay) {
           h += 0.0012 * waist * near * Math.sin(((z + Math.abs(d) * 0.7) / 0.06) * 2 * Math.PI);
         }
         // the band collar: a 3 cm band at the neck edge (the top edge where it is the neckline), stitched at its foot
-        if (zTop > lay.zChest + 0.1) {
+        // P2-715: a kameez (no collar) has a narrow neck facing instead, stitched 1 cm in from the edge
+        if (zTop > lay.zChest + 0.1 && !lay.collarH) {
+          const dz = zTop - z;
+          if (dz < 0.012) l *= 0.97;
+          l *= stitch(dz - 0.01, arc);
+        } else if (zTop > lay.zChest + 0.1) {
           const dz = zTop - z;
           if (dz < 0.03) l *= 0.95;
           l *= stitch(dz - 0.028, arc);
         }
         // the placket: 3.2 cm wide from the neckline 26 cm down, stitched round, three buttons
         const da = arc - arcFront;
-        if (z > zNeckFront - 0.26 && z < zNeckFront + 0.02) {
+        if (lay.placketRows !== 0 && z > zNeckFront - 0.26 && z < zNeckFront + 0.02) {
           if (Math.abs(da) < 0.016) l *= 0.965;
           l *= stitch(Math.abs(da) - 0.014, z);
           for (const bz of [0.05, 0.12, 0.19]) {
@@ -124,7 +129,7 @@ function kurtaLuma(L, H, mask, n, lay) {
             else if (r < 0.0068) l *= 1.08;
           }
         }
-        if (Math.abs(z - (zNeckFront - 0.26)) < 0.0012 && Math.abs(da) < 0.014) l *= stitch(0, da);
+        if (lay.placketRows !== 0 && Math.abs(z - (zNeckFront - 0.26)) < 0.0012 && Math.abs(da) < 0.014) l *= stitch(0, da);
         // the side seams down to the slits, the slits' turned edges and a bar tack at each slit top
         for (const sa of sides) {
           const d = arc - sa;
@@ -214,6 +219,36 @@ function pyjamaLuma(L, H, mask, n, lay) {
   }
 }
 
+/** (P2-715) The luma of a dupatta's band: a light weave, a border down both long edges and across each end (a
+ * brighter woven band with a stitch line inside it), soft lengthwise folds (the band is a folded length of cloth). */
+function dupattaLuma(L, H, mask, n, lay) {
+  const m = lay.m;
+  const s = lay.islands.band;
+  const W = s.widthM;
+  const len = s.lengthM;
+  const along = folds(41, 0.6);
+  for (let y = 0; y < n; y++) {
+    for (let x = Math.floor(s.box[0] * n); x < Math.ceil(s.box[2] * n); x++) {
+      const i = y * n + x;
+      if (!mask[i]) continue;
+      const u = Math.max(0, Math.min(W, (x / n - s.box[0]) * m));
+      const v = Math.max(0, Math.min(len, (y / n - s.box[1]) * m));
+      const e = Math.min(u, W - u);
+      const end = Math.min(v, len - v);
+      let l = BASE;
+      // lengthwise folds: 4 to 5 across the band, drifting along it
+      const fu = Math.sin((u / W) * Math.PI * 9 + 1.3 * along(v));
+      l *= 1 + 0.06 * fu;
+      // the border: 2.6 cm down each long edge and 6 cm across each end, a brighter woven band with a stitch inside
+      const bd = Math.min(e - 0.026, end - 0.06);
+      if (bd < 0) l *= 1.16 * (1 + 0.04 * Math.sin(v * 2 * Math.PI / 0.008));
+      l *= stitch(e - 0.03, v) * stitch(end - 0.064, u);
+      L[i] = l;
+      H[i] = 0.0018 * fu + (bd < 0 ? 0.0004 : 0);
+    }
+  }
+}
+
 /** Box blur (radius r texels) of a field inside `mask` (outside texels take no part). */
 function maskBlur(src, mask, n, r) {
   const tmp = new Float32Array(n * n);
@@ -284,10 +319,13 @@ export async function paintMaps(dir, lay, dials) {
   const L = new Float32Array(n * n).fill(BASE);
   const H = new Float32Array(n * n);
   const l2 = { ...lay, m: dials.m || 2 };
-  const features = lay.kind === 'kurta'
+  const features = lay.kind === 'dupatta' ? ['lengthwise folds', 'woven border down both edges and across the ends', 'border stitches']
+    : lay.kind === 'kurta' && !lay.collarH ? ['drape folds', 'skirt folds', 'elbow creases', 'neck facing', 'side seams and slit edges', 'hem and cuff stitches']
+    : lay.kind === 'kurta'
     ? ['drape folds', 'skirt folds', 'elbow creases', 'placket and 3 buttons', 'band collar', 'side seams and slit edges', 'hem and cuff stitches']
     : ['drape folds', 'knee and ankle creases', 'drawstring waistband gathers', 'hem stitches'];
   if (lay.kind === 'kurta') kurtaLuma(L, H, mask, n, l2);
+  else if (lay.kind === 'dupatta') dupattaLuma(L, H, mask, n, l2);
   else pyjamaLuma(L, H, mask, n, l2);
   // the stitches sink 0.3 mm into the relief (their luma dips 22 percent)
   for (let i = 0; i < n * n; i++) if (mask[i]) H[i] += Math.min(0, L[i] / BASE - 1) * 0.0014;

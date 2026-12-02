@@ -1,0 +1,7 @@
+# P2-712 authored garment (tools/characters/mh_author_maps.mjs), CC0
+name kalesh_salwar
+diffuseColor 1.0 1.0 1.0
+shininess 0.1
+diffuseTexture kalesh_salwar_diffuse.png
+normalmapTexture kalesh_salwar_normal.png
+aomapTexture kalesh_salwar_ao.png

@@ -646,7 +646,8 @@ def kurta(human, rig, pts, dom, g):
     cut(bm, Vector((0, 0, z_cut)), Vector((0, 0, -1)))
     # the neckline: lower at the front (-Y) than at the back. Run 3 (orchestrator at 2 m: a wide boat neck): the plane
     # at the neck's base, so the opening is the neck's own round and the band collar stands on it
-    cut(bm, Vector((0, neck.y, neck.z + float(g.get('neck_over_base', 0.0)))), Vector((0, -0.3, 1)).normalized())
+    # P2-715: a kameez's neckline is a woman's round scoop (neck_tilt: how much lower the front runs than the back)
+    cut(bm, Vector((0, neck.y, neck.z + float(g.get('neck_over_base', 0.0)))), Vector((0, -float(g.get('neck_tilt', 0.3)), 1)).normalized())
     for s in ('l', 'r'):
         el, wr = bone(rig, 'lowerarm_' + s), bone(rig, 'hand_' + s)
         d = (wr - el).normalized()
@@ -658,9 +659,9 @@ def kurta(human, rig, pts, dom, g):
     # ease: the sleeves loose (a kurta's), the yoke close; the torso under the chest hangs straight from the chest
     def amount(b, co):
         if b.startswith('lowerarm'):
-            return 0.022
+            return float(g.get('ease_lowerarm', 0.022))
         if b.startswith('upperarm'):
-            return 0.018
+            return float(g.get('ease_upperarm', 0.018))
         if b.startswith('clavicle') or b == 'neck_01':
             return 0.006
         # run 3: the chest stands further off, so the smoothing takes the pecs and nipples out of the cloth
@@ -785,7 +786,12 @@ def kurta(human, rig, pts, dom, g):
     # nipples to the belly): below the chest line the torso hangs again from the farthest cloth above it
     hang_down([v for v in bm.verts if v[src] >= 0 and dom[v[src]] in TORSO], (0.0, axis_y), z_chest + 0.02, z_cut)
     # run 3: the standing band collar on the neck's opening (its top edge then gets a hem band like every opening)
-    info_collar = collar(bm, src, g)
+    # P2-715: a kameez has no collar (its neckline is a hemmed scoop) and no placket
+    if g.get('collar', True):
+        info_collar = collar(bm, src, g)
+    else:
+        neck_loop = max(boundary_loops(bm), key=lambda l: sum(v.co.z for v in l) / len(l))
+        info_collar = {'zNeckFront': min(neck_loop, key=lambda v: v.co.y).co.z, 'collarH': 0, 'collarVerts': 0}
     # the hem bands: the skirt hem and slits, the cuffs and the collar's top
     loops = boundary_loops(bm)
     hems = 0
@@ -819,7 +825,7 @@ def kurta(human, rig, pts, dom, g):
         hems += 1
         opens.append([len(loop), bool(closed), round(zc, 3)])
     # run 3: the raised placket with its buttons (geometry, not paint)
-    info_placket = placket(bm, src, info_collar['zNeckFront'], g)
+    info_placket = placket(bm, src, info_collar['zNeckFront'], g) if g.get('placket', True) else {'placketRows': 0, 'buttons': 0}
     info = {'zCut': z_cut, 'zHem': z_hem, 'slitTop': slit_top, 'zChest': z_chest, 'hems': hems, 'openings': opens, 'lining': lined, **info_collar, **info_placket}
     return bm, src, info
 
@@ -846,7 +852,7 @@ def pyjama(human, rig, pts, dom, g):
     moves = []
     for v in bm.verts:
         b = dom[v[src]] if 0 <= v[src] < len(dom) else ''
-        e = 0.012 if b in ('pelvis', 'spine_01') else 0.014
+        e = 0.012 if b in ('pelvis', 'spine_01') else 0.014 + float(g.get('thigh_ease', 0.0))
         p = v.co + v.normal * e
         if v.co.z < knee + 0.12:
             s = 'l' if v.co.x > 0 else 'r'
@@ -855,6 +861,13 @@ def pyjama(human, rig, pts, dom, g):
             # the straight leg: below the knee no narrower than the leg radius (blended in over 12 cm above the knee)
             w = min(1.0, max(0.0, (knee + 0.12 - v.co.z) / 0.12))
             want = d.length * (1 - w) + max(d.length, straight) * w
+            # P2-715: a salwar balloons below the knee (loose) and is gathered into a cuff over the ankle bone (cuff
+            # over the last gather m): the radius eases from loose to cuff, never under the leg itself
+            if g.get('cuff'):
+                k = min(1.0, max(0.0, (v.co.z - ankle_z) / float(g.get('gather', 0.12))))
+                k = k * k * (3 - 2 * k)
+                r_want = float(g['cuff']) + (straight - float(g['cuff'])) * k
+                want = d.length * (1 - w) + max(d.length, r_want) * w
             if d.length > 1e-6:
                 d.normalize()
                 p = Vector((a.x + d.x * want, a.y + d.y * want, p.z))
@@ -880,8 +893,179 @@ def pyjama(human, rig, pts, dom, g):
     return bm, src, info
 
 
+# ------------------------------------------------------------------------------------------------------------- dupatta
+# P2-715: a dupatta worn over both shoulders: a folded band across the front of the chest in a U (its lowest point
+# under the bust), over each shoulder near the neck and down the back to the hips. It is laid on the kameez authored
+# before it in the same job (g['_under']: the kameez's vertices and triangles), never on the skin: every grid vertex is
+# cast from outside along its band's outward direction onto the kameez and stands DUPATTA_CLEAR_M off it; down the back
+# it hangs from the farthest point above it (the shoulder blades, then the hips), not into the small of the back. The
+# band is a closed thin shell (DUPATTA_THICK_M), so its edges read as cloth from the side.
+DUPATTA_CLEAR_M = 0.007
+DUPATTA_THICK_M = 0.0025
+
+
+def catmull(ps, t):
+    """A point at t (0..1) on the Catmull-Rom curve through the points ps (Vectors)."""
+    n = len(ps) - 1
+    x = min(n - 1e-6, max(0.0, t * n))
+    i = int(x)
+    u = x - i
+    p0, p1, p2, p3 = ps[max(0, i - 1)], ps[i], ps[min(n, i + 1)], ps[min(n, i + 2)]
+    return 0.5 * ((2 * p1) + (-p0 + p2) * u + (2 * p0 - 5 * p1 + 4 * p2 - p3) * u * u + (-p0 + 3 * p1 - 3 * p2 + p3) * u * u * u)
+
+
+def dupatta(human, rig, pts, dom, g):
+    from mathutils.bvhtree import BVHTree
+    uv, uf = g['_under']
+    tree = BVHTree.FromPolygons(uv, uf)
+    neck = bone(rig, 'neck_01')
+    sh = bone(rig, 'upperarm_l')
+    hip = bone(rig, 'thigh_l')
+    chest = bone(rig, 'spine_03')
+    ay = sum(v.y for v in uv) / len(uv)
+    xs = abs(sh.x) * float(g.get('shoulder_share', 0.55))
+    # the top of the shoulder at xs: cast down onto the kameez
+    top = tree.ray_cast(Vector((xs, ay, neck.z + 0.4)), Vector((0, 0, -1)), 1.0)
+    z_sh = top[0].z if top[0] is not None else neck.z - 0.02
+    z_low = z_sh - float(g.get('u_drop', 0.2))
+    z_end = hip.z + float(g.get('end_over_hip', 0.0))
+    fy, by = ay - 0.15, ay + 0.15
+    # the centre line from the left end (down the back) over the left shoulder, across the front and back down the
+    # right: (x, y, z, out direction, half width)
+    def side(sg):
+        return [
+            (sg * (xs + 0.025), by, z_end, (0, 1, 0), 0.095),
+            (sg * (xs + 0.012), by, (z_end + z_sh) / 2, (0, 1, 0), 0.075),
+            (sg * xs, by - 0.04, z_sh - 0.11, (0, 1, 0.35), 0.05),
+            (sg * xs, ay + 0.03, z_sh - 0.005, (0, 0.25, 1), 0.035),
+            (sg * xs, ay - 0.06, z_sh - 0.035, (0, -0.6, 1), 0.035),
+            (sg * xs * 0.95, fy, z_sh - 0.12, (0.15, -1, 0.3), 0.038),
+            (sg * xs * 0.62, fy, z_low + 0.05, (0.25, -1, 0), 0.042),
+        ]
+    left = side(1.0)
+    right = side(-1.0)
+    ctrl = left + [(0.0, fy, z_low, (0, -1, 0), 0.045)] + list(reversed(right))
+    P = [Vector(c[:3]) for c in ctrl]
+    O = [Vector(c[3]).normalized() for c in ctrl]
+    W = [Vector((c[4], 0, 0)) for c in ctrl]
+    rows = int(g.get('rows', 120))
+    cols = int(g.get('cols', 9))
+    cen, outs, hws = [], [], []
+    for r in range(rows + 1):
+        t = r / rows
+        cen.append(catmull(P, t))
+        o = catmull(O, t)
+        outs.append(o.normalized())
+        hws.append(catmull(W, t).x)
+    bm = bmesh.new()
+    src = bm.verts.layers.int.new('src')
+    grid = []
+    prev_w = None
+    misses = 0
+    for r in range(rows + 1):
+        tan = (cen[min(rows, r + 1)] - cen[max(0, r - 1)]).normalized()
+        o = outs[r]
+        w = o.cross(tan)
+        if w.length < 1e-6:
+            w = prev_w or Vector((1, 0, 0))
+        w.normalize()
+        if prev_w is not None and w.dot(prev_w) < 0:
+            w = -w
+        prev_w = w
+        row = []
+        for k in range(cols):
+            s = (k / (cols - 1) * 2 - 1) * hws[r]
+            q = cen[r] + w * s
+            hit = tree.ray_cast(q + o * 0.35, -o, 0.8)
+            # a hit far from the band's own line (a sleeve, the other side) is not where it lies
+            if hit[0] is not None and (hit[0] - q).length > 0.16:
+                hit = (None,)
+            if hit[0] is None:
+                misses += 1
+                near = tree.find_nearest(q)
+                p = near[0] + near[1] * DUPATTA_CLEAR_M if near[0] is not None else q
+                print('MH_AUTHOR dupatta miss row %d col %d at %s' % (r, k, tuple(round(c, 3) for c in q)), flush=True)
+            else:
+                n = hit[1] if hit[1].dot(o) > 0 else -hit[1]
+                p = hit[0] + n * DUPATTA_CLEAR_M
+            v = bm.verts.new(p)
+            v[src] = -1
+            row.append(v)
+        grid.append(row)
+    # down the back the cloth hangs from the farthest point above it (each column, from the shoulder blade down)
+    for half in (range(0, rows // 2), range(rows, rows // 2, -1)):
+        idx = list(half)
+        best = {}
+        order = sorted(idx, key=lambda r: -cen[r].z)
+        for r in order:
+            if outs[r].y < 0.8 or cen[r].z > z_sh - 0.1:
+                continue
+            for k in range(cols):
+                v = grid[r][k]
+                if k in best and v.co.y < best[k]:
+                    v.co.y = best[k]
+                best[k] = max(best.get(k, -9), v.co.y)
+    faces = []
+    for r in range(rows):
+        for k in range(cols - 1):
+            faces.append(bm.faces.new((grid[r][k], grid[r][k + 1], grid[r + 1][k + 1], grid[r + 1][k])))
+    bm.normal_update()
+    # the faces point out (along each row's out direction)
+    flip = sum(1 for r in range(rows) for f in faces[r * (cols - 1):(r + 1) * (cols - 1)] if f.normal.dot(outs[r]) < 0)
+    if flip > len(faces) / 2:
+        for f in faces:
+            f.normal_flip()
+    # a light relax of the inside of the band (the casts' steps at the shoulder), the clearance kept
+    for _ in range(4):
+        moves = []
+        for r in range(1, rows):
+            for k in range(1, cols - 1):
+                v = grid[r][k]
+                c = (grid[r - 1][k].co + grid[r + 1][k].co + grid[r][k - 1].co + grid[r][k + 1].co) / 4
+                moves.append((v, v.co.lerp(c, 0.5)))
+        for v, c in moves:
+            v.co = c
+        for row in grid:
+            for v in row:
+                hit = tree.find_nearest(v.co)
+                if hit[0] is not None:
+                    h = (v.co - hit[0]).dot(hit[1])
+                    if h < DUPATTA_CLEAR_M:
+                        v.co += hit[1] * (DUPATTA_CLEAR_M - h)
+    bm.normal_update()
+    length = sum((cen[r + 1] - cen[r]).length for r in range(rows))
+    # keep the grid's uv (u across, v along) for the layout before the shell doubles it
+    for r, row in enumerate(grid):
+        for k, v in enumerate(row):
+            v[src] = -10000 - (r * cols + k)
+    # the shell: an inner sheet DUPATTA_THICK_M under the outer one (each vertex along its own smooth normal) and the
+    # side and end walls (bmesh solidify blew a sharp fold up into spikes)
+    bm.normal_update()
+    inner = [[None] * cols for _ in range(rows + 1)]
+    for r in range(rows + 1):
+        for k in range(cols):
+            v = grid[r][k]
+            w2 = bm.verts.new(v.co - v.normal * DUPATTA_THICK_M)
+            w2[src] = v[src]
+            inner[r][k] = w2
+    for r in range(rows):
+        for k in range(cols - 1):
+            bm.faces.new((inner[r][k + 1], inner[r][k], inner[r + 1][k], inner[r + 1][k + 1]))
+    for k0 in (0, cols - 1):
+        for r in range(rows):
+            f = bm.faces.new((grid[r][k0], grid[r + 1][k0], inner[r + 1][k0], inner[r][k0]))
+    for r0 in (0, rows):
+        for k in range(cols - 1):
+            bm.faces.new((grid[r0][k], grid[r0][k + 1], inner[r0][k + 1], inner[r0][k]))
+    bmesh.ops.recalc_face_normals(bm, faces=list(bm.faces))
+    bm.normal_update()
+    g['_grid'] = (rows, cols, hws, length)
+    info = {'zShoulder': z_sh, 'zLow': z_low, 'zEnd': z_end, 'lengthM': round(length, 3), 'rows': rows, 'cols': cols, 'misses': misses}
+    return bm, src, info
+
+
 # --------------------------------------------------------------------------------------------------------------- the UV
-def uv_layout(bm, rig, kind, m):
+def uv_layout(bm, rig, kind, m, *g_grid):
     """Cylinder islands, one metre scale (m a UV unit) for all: a kurta's body around the vertical axis and each sleeve
     around its arm; a pyjama's legs around each leg's axis. Returns the islands {name: [u0, v0, u1, v1]}."""
     uv = bm.loops.layers.uv.new('UVMap')
@@ -917,6 +1101,18 @@ def uv_layout(bm, rig, kind, m):
         islands[name] = {'box': [u0, v0, u0 + umax, v0 + vmax], 'rad': rad, 'top': top, 'axis': list(axis), 'centre': list(centre)}
         return umax, vmax
     up = Vector((0, 0, 1))
+    if kind == 'dupatta':
+        # P2-715: one island, u across the band, v along it (the grid's codes in src, the shell's inner face too)
+        rows, cols, hws, length = g_grid[0]
+        src = bm.verts.layers.int.get('src')
+        wmax = max(hws) * 2
+        for f in bm.faces:
+            for l in f.loops:
+                c = -10000 - l.vert[src]
+                r, k = divmod(max(0, c), cols)
+                l[uv].uv = (0.01 + (k / (cols - 1)) * wmax / m, 1.0 - (0.01 + (r / rows) * length / m))
+        islands['band'] = {'box': [0.01, 0.01, 0.01 + wmax / m, 0.01 + length / m], 'rows': rows, 'cols': cols, 'widthM': wmax, 'lengthM': length}
+        return islands
     if kind == 'kurta':
         arm = {f: ('l' if f.calc_center_median().x > 0 else 'r') for f in bm.faces}
         sh = {s: bone(rig, 'upperarm_' + s) for s in ('l', 'r')}
@@ -985,6 +1181,7 @@ def main():
     with open(argv[0]) as f:
         job = json.load(f)
     rows = []
+    under = None
     for g in job['garments']:
         human, rig = make_body(job['settings'])
         pts, nrm = rest_points(human)
@@ -993,13 +1190,22 @@ def main():
         g['_body'] = body_tree(human, pts, dom)
         if g['kind'] == 'kurta':
             g['_body_soft'] = smooth_body_tree(human, pts, dom)
-        bm, src, info = (kurta if g['kind'] == 'kurta' else pyjama)(human, rig, pts, dom, g)
-        islands = uv_layout(bm, rig, g['kind'], float(g.get('m', 2.0)))
+        if g['kind'] == 'dupatta':
+            if under is None:
+                raise SystemExit('a dupatta is authored after the kameez it lies on, in the same run')
+            g['_under'] = under
+        bm, src, info = {'kurta': kurta, 'pyjama': pyjama, 'dupatta': dupatta}[g['kind']](human, rig, pts, dom, g)
+        islands = uv_layout(bm, rig, g['kind'], float(g.get('m', 2.0)), *([g['_grid']] if '_grid' in g else []))
         dg_name, dg_n = delete_group(human, bm, src, pts, float(g.get('delete_depth', 0.05)))
         bmesh.ops.delete(bm, geom=[v for v in bm.verts if not v.link_faces], context='VERTS')
         # MPFB wants one face size: the cuts leave triangles and n-gons, so the garment is all triangles
         bmesh.ops.triangulate(bm, faces=list(bm.faces), quad_method='BEAUTY', ngon_method='BEAUTY')
         bm.normal_update()
+        if g['kind'] == 'kurta':
+            # P2-715: the kameez's surface, for a dupatta authored after it in this run
+            bm.verts.ensure_lookup_table()
+            bm.verts.index_update()
+            under = ([v.co.copy() for v in bm.verts], [[v.index for v in f.verts] for f in bm.faces])
         tris = sum(len(f.verts) - 2 for f in bm.faces)
         verts = len(bm.verts)
         ob = to_object(bm, g['name'])

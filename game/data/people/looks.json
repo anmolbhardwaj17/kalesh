@@ -348,8 +348,11 @@
       "id": "salwar_kameez",
       "sex": "f",
       "look": "kurta_set",
-      "weight": 0,
-      "pending": "P2-715"
+      "outfits": [
+        "o9f"
+      ],
+      "weight": 1,
+      "_note": "P2-715: the salwar kameez with its dupatta over both shoulders (wardrobe.json o9f); the dupatta over one shoulder or over the head is a later variant"
     },
     {
       "id": "kurti_leggings",

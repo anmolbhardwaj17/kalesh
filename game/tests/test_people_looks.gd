@@ -24,6 +24,9 @@ static func _json(path: String) -> Dictionary:
 	return d if d is Dictionary else {}
 
 
+## (P2-715) The women's Indian wear families of looks.json v2.
+const INDIAN_FAMILIES := ["salwar_kameez", "kurti_leggings", "kurti_jeans", "sari"]
+
 func _rnd(rng: RandomNumberGenerator) -> PackedFloat32Array:
 	var r := PackedFloat32Array()
 	for k in V2.RND:
@@ -67,6 +70,7 @@ func test_old_city_day_draws_print_shares_and_vary_colour() -> void:
 	var rows := {}
 	var tops := {}
 	var fcell := {}
+	var findian := {}
 	for i in DRAWS:
 		var p := V2.draw(d, w, {"area": "old_city", "hour": 15.0, "season": "summer"}, _rnd(rng))
 		t.ok(not p.is_empty(), "an old city person is drawn at 15:00")
@@ -78,6 +82,8 @@ func test_old_city_day_draws_print_shares_and_vary_colour() -> void:
 		sexes[p.sex] = int(sexes.get(p.sex, 0)) + 1
 		if str(p.sex) == "f":
 			fcell[p.band] = int(fcell.get(p.band, 0)) + 1
+			if f in INDIAN_FAMILIES:
+				findian[p.band] = int(findian.get(p.band, 0)) + 1
 		var px: PackedColorArray = p.texels
 		var top := px[2].linear_to_srgb().to_html(false)
 		var bottom := px[4].linear_to_srgb().to_html(false)
@@ -109,8 +115,35 @@ func test_old_city_day_draws_print_shares_and_vary_colour() -> void:
 		if V2.built(c):
 			t.ok(fam.has(str(c.id)), "built family %s is drawn by day" % c.id)
 	t.ok(hair.size() >= 12, "hair varies: %d style and colour kinds" % hair.size())
-	# middle-aged and elder women wait for the salwar kameez and the sari (their built cover is under minCover)
-	t.ok(int(fcell.get("middle", 0)) == 0 and int(fcell.get("elder", 0)) == 0, "no middle-aged or elder woman in Western set 1 (%s)" % str(fcell))
+	# (P2-715) middle-aged and elder women are drawn by v2 now, in the salwar kameez (their built cover passed minCover)
+	t.ok(int(fcell.get("middle", 0)) > 0 and int(fcell.get("elder", 0)) > 0, "middle-aged and elder women are drawn by v2 (%s)" % str(fcell))
+	t.ok(int(findian.get("middle", 0)) + int(findian.get("elder", 0)) >= 0.9 * (int(fcell.get("middle", 0)) + int(fcell.get("elder", 0))), "nine in ten middle-aged and elder women wear Indian wear (%s of %s)" % [str(findian), str(fcell)])
+	# (P2-715) the women's Indian wear share of the draw beside the real share of the old city's day table (the dated
+	# street photos' estimate, looks.json areas.old_city): within 10 points
+	var tb := V2.tables(d, "old_city", "summer")
+	var who_f := 0.0
+	var real := 0.0
+	for cell: String in (tb.who.afternoon as Dictionary):
+		if not cell.begins_with("f/") or cell == "f/kid":
+			continue
+		var fs: Dictionary = tb.families.get(cell, {})
+		var tot := 0.0
+		var ind := 0.0
+		for k: String in fs:
+			tot += float(fs[k])
+			ind += float(fs[k]) if k in INDIAN_FAMILIES else 0.0
+		who_f += float(tb.who.afternoon[cell])
+		real += float(tb.who.afternoon[cell]) * (ind / tot if tot > 0.0 else 0.0)
+	real /= maxf(who_f, 1e-6)
+	var women := 0
+	var ind_n := 0
+	for b: String in fcell:
+		if b != "kid":
+			women += int(fcell[b])
+			ind_n += int(findian.get(b, 0))
+	var share := float(ind_n) / maxf(1.0, float(women))
+	print("INDIAN WEAR women 15:00: drawn %.1f%% (%d of %d), real share of the table %.1f%%" % [share * 100.0, ind_n, women, real * 100.0])
+	t.ok(absf(share - real) <= 0.10, "women's Indian wear share %.2f within 10 points of the table's %.2f" % [share, real])
 
 
 func test_night_and_street_bands() -> void:
@@ -194,14 +227,15 @@ func test_street_swap_dresses_everyone_and_drops_nobody() -> void:
 		if bool(p.get("gap", false)):
 			gap_looks[str(p.look)] = int(gap_looks.get(str(p.look), 0)) + 1
 			# P2-712 run 4: a man's v1 kurta wears the authored kurta-pyjama (o8m)
-			# P2-777: a woman's v1 kurta set or kurti wears the authored kurta and pyjama on her own body (o8f)
-			var want := "o8m" if str(p.sex) == "m" and str(p.look) == "kurta" else ("o8f" if str(p.sex) == "f" else "o1m")
+			# P2-777: a woman's v1 kurta set or kurti wears the authored kurta and pyjama on her own body (o9f)
+			var want := "o8m" if str(p.sex) == "m" and str(p.look) == "kurta" else ("o9f" if str(p.sex) == "f" else "o1m")
 			t.ok(str(p.outfit) == want, "a gap person wears %s (%s on %s)" % [want, str(p.look), row])
 	print("SWAP 15:00 pd01: women %d of %d, cells %s, gap looks %s" % [women, n, str(bands), str(gap_looks)])
 	t.ok(bad.is_empty(), "every street person wears a dressed street row: %s" % str(bad.slice(0, 5)))
 	t.ok(float(women) / n > 0.3, "women keep their afternoon share (%.2f, who says 0.35)" % (float(women) / n))
 	t.ok(int(bands.get("f/middle", 0)) > n * 0.05 and int(bands.get("f/elder", 0)) > n * 0.01, "middle-aged and elder women are on the street: %s" % str(bands))
-	t.ok(gap_looks.has("kurta_set") and not gap_looks.has("top_jeans"), "the women v2 cannot dress wear v1 Indian wear: %s" % str(gap_looks))
+	# (P2-715) the salwar kameez covers the middle-aged and elder women: no woman's cell is a gap now
+	t.ok(not gap_looks.has("top_jeans") and not gap_looks.has("kurta_set"), "no woman is a gap person since the salwar kameez: %s" % str(gap_looks))
 	# the auto stand: a driver-only spot keeps main's v1 driver looks (the grey auto driver's uniform among them), each
 	# on a dressed row, the uniform on the shirt and trousers cut
 	var drivers := 0
@@ -224,7 +258,7 @@ func test_street_swap_dresses_everyone_and_drops_nobody() -> void:
 
 ## (P2-777) No woman on the street wears the painted kurta: a v1 Indian wear look (hem under INDIAN_HEM) on the plain
 ## o1f tee and wool trousers drew a flat tee and shorts over bare coloured legs (dress_close, owner: a toy). Every
-## woman in a kurta set or kurti, on the golden street at 15:00 and in a v1 zone, wears the authored kurta (o8f) on a
+## woman in a kurta set or kurti, on the golden street at 15:00 and in a v1 zone, wears the authored kurta (o9f) on a
 ## built street row of her own band's body.
 func test_no_woman_wears_a_painted_kurta() -> void:
 	var d := Looks.data()
@@ -251,7 +285,7 @@ func test_no_woman_wears_a_painted_kurta() -> void:
 				continue
 			kurtas += 1
 			var b: Dictionary = rows.get(str(p.get("row", "")), {})
-			if str(p.get("outfit", "")) != "o8f" or b.is_empty() or float(b.get("weight", 0.0)) <= 0.0:
+			if str(p.get("outfit", "")) != "o9f" or b.is_empty() or float(b.get("weight", 0.0)) <= 0.0:
 				painted.append("%s %s on %s" % [zone, str(p.look), str(p.get("row", ""))])
 	print("KURTA 15:00 women %d, in Indian wear %d, on o1f %d, painted %d %s" % [women, kurtas, o1f, painted.size(), str(painted.slice(0, 4))])
 	t.ok(kurtas > 50, "women in a kurta set or kurti are drawn (%d)" % kurtas)
@@ -345,3 +379,22 @@ static func _words(v: Variant, at: String, words: Array, hits: PackedStringArray
 			_words(v[i], "%s[%d]" % [at, i], words, hits)
 	elif v is String and words.has((v as String).to_lower()):
 		hits.append("%s = %s" % [at, v])
+
+
+## (P2-715) The dupatta's sway (crowd_measure.gd dupatta_sway, the shader's CPU twin): still at the shoulder and when
+## standing, 2 to 6 cm of travel at the hanging ends at a walk, never into the body (the back's ends move back).
+func test_dupatta_sway() -> void:
+	const M := preload("res://characters/crowd/crowd_measure.gd")
+	var h := 1.6
+	var end := Vector3(0.1, 0.5 * h, -0.12)
+	var walk := M.sway_range(end, h, 0.9)
+	print("DUPATTA sway: ends %.1f cm at a walk (rate 0.9), shoulder %.2f cm, standing %.2f cm, front U %.1f cm" % [walk * 100.0,
+		M.sway_range(Vector3(0.1, 0.8 * h, -0.05), h, 0.9) * 100.0, M.sway_range(end, h, 0.2) * 100.0, M.sway_range(Vector3(0.0, 0.7 * h, 0.12), h, 0.9) * 100.0])
+	t.ok(walk >= 0.02 and walk <= 0.06, "the ends travel 2 to 6 cm at a walk (%.3f m)" % walk)
+	t.ok(M.sway_range(Vector3(0.1, 0.8 * h, -0.05), h, 0.9) < 0.001, "still at the shoulder")
+	t.ok(M.sway_range(end, h, 0.2) < 0.001, "still when standing")
+	var into := 0
+	for i in 24:
+		if M.dupatta_sway(end, h, 0.9, float(i) / 24.0).z > 0.0:
+			into += 1
+	t.ok(into == 0, "the back's ends never move into the body (%d phases)" % into)

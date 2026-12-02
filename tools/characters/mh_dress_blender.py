@@ -398,7 +398,7 @@ def tuck(clothes, rig=None):
         ow = outer.matrix_world
         pts = [ow @ v.co for v in outer.data.vertices]
         # P2-712 run 4: a lined skirt's lining faces the body; the inner garment tucks behind its outside only
-        keep_f = outward_polys(outer, rig) if rig else list(range(len(outer.data.polygons)))
+        keep_f = outward_polys(outer, rig) if rig or outer.get('kalesh_shell') else list(range(len(outer.data.polygons)))
         tree = BVHTree.FromPolygons(pts, [list(outer.data.polygons[k].vertices) for k in keep_f])
         bm = bmesh.new()
         bm.from_mesh(outer.data)
@@ -1091,10 +1091,69 @@ def rehang(c, rig):
     return moved
 
 
+# P2-715 (tools/characters/mh_dupatta_probe.py: 13 to 29 dupatta vertices 4 to 9 mm behind the kameez on the bodies it
+# was not authored on, at the U's lower edge on the bust, the ends' outer edges over the hips and the shoulder): after
+# the tuck, every outer sheet vertex of a shell garment (the dupatta) that stands less than SHELL_LIFT_M outside the
+# outward faces of the garments under it (outward_polys) moves out along that face's normal to SHELL_LIFT_M, and its
+# inner sheet twin (the same index plus half) with it, so the shell keeps its thickness.
+SHELL_LIFT_M = 0.003
+
+
+def lift_shell(clothes, rig):
+    moved = 0
+    for c in clothes:
+        if not c.get('kalesh_shell'):
+            continue
+        under = [o for o in clothes if o is not c and layer_of(o) < layer_of(c)]
+        if not under:
+            continue
+        # the outward faces only: a face whose normal points away from the body's axis (pelvis to neck) at a point
+        # 15 cm under it (a hem band, a lining or a collar's inside faces the body and never counts)
+        neck = rig.matrix_world @ rig.data.bones['neck_01'].head_local
+        pelvis = rig.matrix_world @ rig.data.bones['pelvis'].head_local
+        pts, polys = [], []
+        for o in under:
+            ow = o.matrix_world
+            rot = ow.to_3x3()
+            base = len(pts)
+            pts += [ow @ v.co for v in o.data.vertices]
+            for p in o.data.polygons:
+                ctr = ow @ p.center
+                t = max(0.0, min(1.0, (ctr.z - 0.15 - pelvis.z) / max(1e-6, neck.z - pelvis.z)))
+                a = pelvis.lerp(neck, t)
+                a.z = min(a.z, ctr.z - 0.15)
+                if (rot @ p.normal).normalized().dot((ctr - a).normalized()) > 0.0:
+                    polys.append([base + i for i in p.vertices])
+        tree = BVHTree.FromPolygons(pts, polys)
+        cw = c.matrix_world
+        inv = cw.inverted()
+        half = len(c.data.vertices) // 2
+        for i in range(half):
+            co = cw @ c.data.vertices[i].co
+            hit = tree.find_nearest(co, 0.03)
+            if hit[0] is None:
+                continue
+            d = (co - hit[0]).dot(hit[1])
+            if d < SHELL_LIFT_M:
+                step = hit[1] * (SHELL_LIFT_M - d)
+                c.data.vertices[i].co = inv @ (co + step)
+                j = i + half
+                c.data.vertices[j].co = inv @ (cw @ c.data.vertices[j].co + step)
+                moved += 1
+        c.data.update()
+    return moved
+
+
 def outward_polys(c, rig):
     """(P2-712 run 4) The faces of a lined skirt garment less its lining and turned edges (a face below the hip cut
     whose normal does not point out from the body's axis): the tuck pushes an inner garment behind the outside of the
     cloth only, and the pyjama under the hem is never pulled up into its edge."""
+    # P2-715: a closed shell garment (the dupatta: an outer sheet, then an inner sheet DUPATTA_THICK_M under it, in the
+    # authored vertex order) tucks an inner garment behind its outer sheet only: the inner sheet faces the body, and a
+    # tuck against it pushed the kameez out through the dupatta
+    if c.get('kalesh_shell'):
+        half = len(c.data.vertices) // 2
+        return [p.index for p in c.data.polygons if max(p.vertices) < half]
     if not c.get('kalesh_skirt'):
         return list(range(len(c.data.polygons)))
     mw = c.matrix_world
@@ -1138,6 +1197,7 @@ def dress(body, outfit, extra=None, probe=False, keep=None):
         # behind it (tuck)
         c['kalesh_raw'] = bool(g.get('raw'))
         c['kalesh_skirt'] = bool(g.get('skirt'))
+        c['kalesh_shell'] = bool(g.get('shell'))
         if g.get('skirt'):
             # run 4: the cloth hangs from the widest point above it on every body (rehang), then the skirt's weights
             flatten_nipples(c, rig)
@@ -1149,6 +1209,7 @@ def dress(body, outfit, extra=None, probe=False, keep=None):
         clothes.append(c)
     face = [] if probe else add_face(human, outfit.get('face', []))
     tuck(clothes, rig)
+    lifted = lift_shell(clothes, rig)
     flared = flare(clothes)
     # the body's shape keys (MPFB's macro targets) are baked into its rest so the masks can be applied
     select_only([human], human)
@@ -1215,7 +1276,7 @@ def dress(body, outfit, extra=None, probe=False, keep=None):
     bpy.ops.export_scene.fbx(filepath=outfit['out'], use_selection=True, add_leaf_bones=False, bake_space_transform=False,
                              global_scale=1.0, axis_forward='-Z', axis_up='Y', use_mesh_modifiers=True, bake_anim=False)
     return {'id': outfit['id'], 'out': outfit['out'], 'bodyVerticesBefore': before, 'skinVertices': skin, 'coveredRemoved': removed, 'sunk': sunk,
-            'reweighted': reweighted, 'flared': flared,
+            'reweighted': reweighted, 'flared': flared, 'lifted': lifted,
             'skinRemoved': before - skin, 'vertices': len(human.data.vertices), 'faces': len(human.data.polygons),
             'garments': garments, 'face': face_rows, 'seconds': round(time.time() - t0, 2)}
 

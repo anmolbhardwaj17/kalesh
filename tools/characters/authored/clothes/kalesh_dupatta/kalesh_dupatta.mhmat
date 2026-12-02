@@ -1,0 +1,7 @@
+# P2-712 authored garment (tools/characters/mh_author_maps.mjs), CC0
+name kalesh_dupatta
+diffuseColor 1.0 1.0 1.0
+shininess 0.1
+diffuseTexture kalesh_dupatta_diffuse.png
+normalmapTexture kalesh_dupatta_normal.png
+aomapTexture kalesh_dupatta_ao.png
