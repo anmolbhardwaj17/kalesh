@@ -160,6 +160,36 @@
       ],
       "keep": 0,
       "pattern": false
+    },
+    {
+      "id": "kameez_f",
+      "m": 0.2089,
+      "up": [
+        0,
+        -1
+      ],
+      "keep": 0,
+      "pattern": false
+    },
+    {
+      "id": "salwar_f",
+      "m": 0.1957,
+      "up": [
+        0,
+        -1
+      ],
+      "keep": 0,
+      "pattern": false
+    },
+    {
+      "id": "dupatta_f",
+      "m": 0.1521,
+      "up": [
+        -0.9995,
+        -0.0304
+      ],
+      "keep": 0,
+      "pattern": false
     }
   ]
 }

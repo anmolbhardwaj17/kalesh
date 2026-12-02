@@ -28,7 +28,9 @@ const PLAIN_OUTFIT := {"m": "o1m", "f": "o1f"}
 ## keeps the plain path until its garment exists. (P2-777) A woman's v1 Indian wear look (a kurta set with salwar,
 ## legs 2, or a kurti over leggings, legs 0) wears the same authored kurta and pyjama fitted to the women's bodies (o8f):
 ## the plain o1f tee and wool trousers with the kurta painted down them read as a pink tee and shorts over yellow legs.
-const INDIAN_OUTFIT := {"m": "o8m", "f": "o8f"}
+## (P2-715) The women wear the salwar kameez with its dupatta (o9f, the women's own cut) instead of the man's kurta (o8f,
+## retired); a kurti look wears it too until the kurti over leggings or jeans is built.
+const INDIAN_OUTFIT := {"m": "o8m", "f": "o9f"}
 ## (P2-777) The legs of a v1 Indian look that INDIAN_OUTFIT dresses, by sex: a man's dhoti (legs 1) waits for its garment.
 const INDIAN_LEGS := {"m": [2], "f": [0, 2]}
 ## (P2-709) A uniform look worn on the outfit nearest its cut until the uniforms (P2-718).

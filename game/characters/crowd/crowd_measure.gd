@@ -159,3 +159,31 @@ static func shoulder(sk: Skeleton3D, global: Array, side: String) -> Dictionary:
 	return {"clav": clav, "elev": rad_to_deg(asin(clampf(clav.y, -1.0, 1.0))), "upper": ((global[ids[2]] as Transform3D).origin - u).normalized(),
 		"rise": u.y - c.y, "neck": (global[ids[3]] as Transform3D).origin.y - u.y, "hips": u.y - (global[ids[4]] as Transform3D).origin.y}
 
+
+
+## (P2-715) The CPU twin of crowd_body.gdshaderinc dupatta_sway (same constants): the sway (m, rest axes) of a dupatta's
+## rest point `r` on a body `h` m tall walking at `rate` cycles a second, at walk phase `ph`.
+const SWAY_RATE := 0.6
+const SWAY_TRAIL := 0.035
+const SWAY_SIDE := 0.018
+
+
+static func dupatta_sway(r: Vector3, h: float, rate: float, ph: float) -> Vector3:
+	var m := clampf((0.8 * h - r.y) / (0.3 * h), 0.0, 1.0)
+	m *= m * (0.33 if r.z > 0.0 else 1.0)
+	var walk := smoothstep(SWAY_RATE, SWAY_RATE + 0.25, rate)
+	var a := m * walk
+	var out_z := a * SWAY_TRAIL * (0.55 + 0.45 * sin(ph * TAU * 2.0))
+	return Vector3(a * SWAY_SIDE * sin(ph * TAU), 0.0, out_z if r.z > 0.0 else -out_z)
+
+
+## (P2-715) How far the point `r` travels over one walk cycle (the largest distance between two of `steps` phases, m).
+static func sway_range(r: Vector3, h: float, rate: float, steps: int = 48) -> float:
+	var ps: Array[Vector3] = []
+	for i in steps:
+		ps.append(dupatta_sway(r, h, rate, float(i) / float(steps)))
+	var best := 0.0
+	for a in ps:
+		for b in ps:
+			best = maxf(best, a.distance_to(b))
+	return best

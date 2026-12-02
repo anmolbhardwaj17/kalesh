@@ -234,14 +234,22 @@ if (Array.isArray(P.dress)) {
       await S.frames(2);
       // P2-707: `dressLooks` {row id: look id} paints a family row in its family's look (wardrobe.json outfit `look`)
       const looks = P.dressLooks && P.dressLooks[id] ? { looks: [P.dressLooks[id]] } : {};
-      const s = await D.people('sheet', { at: DAT, bodies: [id], n: 1, clips: [P.dressClip || 'idle_a'], phase: P.phase ?? 0.3, rest: true, heading, seed: P.dressSeed ?? 7, ...looks });
+      // P2-715: `dressSway` true asks the sheet for the dupatta's sway at its hanging ends (people_probe.gd _sway)
+      const s = await D.people('sheet', { at: DAT, bodies: [id], n: 1, clips: [P.dressClip || 'idle_a'], phase: P.phase ?? 0.3, rest: true, heading, seed: P.dressSeed ?? 7, ...looks, ...(P.dressSway ? { sway: true } : {}) });
       if (!s || s.error) { problems.push(`dress ${id}: ${JSON.stringify(s)}`); break; }
       await S.frames(4);
       await S.shot(`${tag}_${id}_${side}`);
-      if (side === 'front' && DIST === DISTS[0]) out.dress.push({ id, look: s.people?.[0]?.look, height: s.people?.[0]?.height });
+      if (side === 'front' && DIST === DISTS[0]) {
+        const sw = s.people?.[0]?.sway;
+        out.dress.push({ id, look: s.people?.[0]?.look, height: s.people?.[0]?.height, ...(sw ? { sway: sw } : {}) });
+        if (P.dressSway) {
+          if (!sw || !sw.ends) problems.push(`dress ${id}: no dupatta sway read (${JSON.stringify(sw)})`);
+          else if (sw.minCm < 2 || sw.maxCm > 6) problems.push(`dress ${id}: dupatta sway at its ends ${sw.minCm} to ${sw.maxCm} cm (2 to 6)`);
+        }
+      }
     }
   }
-  S.log('DRESS', out.dress.map((d) => `${d.id} look ${d.look} ${d.height} m`).join(', '));
+  S.log('DRESS', out.dress.map((d) => `${d.id} look ${d.look} ${d.height} m${d.sway ? ` dupatta sway at ${d.sway.ends} end points ${d.sway.minCm} to ${d.sway.maxCm} cm (rate ${d.sway.rate})` : ''}`).join(', '));
 }
 // P2-704: the skin (game/characters/skin.gdshaderinc). `skinSheet` true: for each of the eight tones of the dial
 // (game/data/people/looks.json skinTones, measured in harness/design/reference/skin/tones.json) mh_male_o1m and

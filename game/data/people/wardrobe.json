@@ -422,13 +422,15 @@
         "female_old",
         "female_thin",
         "kid_boy",
+        "kid_girl",
         "male",
         "male_heavy",
         "male_middle",
         "male_muscle",
         "male_old",
         "male_thin",
-        "teen_boy"
+        "teen_boy",
+        "teen_girl"
       ],
       "cloth": {
         "keep": 0.9,
@@ -554,6 +556,107 @@
         "normalBlur": 6
       },
       "_note": "P2-712: authored with the kurta by the same command; a straight pyjama with a drawstring waistband; its own maps (layer 16: outfit o8m carries clothBase 1, run 3)"
+    },
+    {
+      "id": "kameez_f",
+      "pack": "kalesh",
+      "asset": "kalesh_kameez",
+      "licence": "CC0",
+      "author": "Kalesh",
+      "slot": "top",
+      "hides": [
+        "torso",
+        "upper_arm"
+      ],
+      "colour": "top",
+      "sex": "f",
+      "channels": [
+        "top"
+      ],
+      "raw": true,
+      "skirt": true,
+      "fits": [
+        "female",
+        "female_heavy",
+        "female_middle",
+        "female_old",
+        "female_thin",
+        "kid_girl",
+        "teen_girl"
+      ],
+      "cloth": {
+        "detail": 0.9,
+        "bump": 0.7,
+        "ao": 0.8,
+        "normalBlur": 6
+      },
+      "_note": "P2-715: the women's kameez (authored, mh_dress.mjs --author kameez_f): knee length, a round scoop neck with a stitched facing (no collar, no placket), side slits from the hip, three quarter sleeves"
+    },
+    {
+      "id": "salwar_f",
+      "pack": "kalesh",
+      "asset": "kalesh_salwar",
+      "licence": "CC0",
+      "author": "Kalesh",
+      "slot": "bottom",
+      "hides": [
+        "hips",
+        "leg"
+      ],
+      "colour": "bottom",
+      "sex": "f",
+      "channels": [
+        "bottom"
+      ],
+      "raw": true,
+      "fits": [
+        "female",
+        "female_heavy",
+        "female_middle",
+        "female_old",
+        "female_thin",
+        "kid_girl",
+        "teen_girl"
+      ],
+      "cloth": {
+        "detail": 0.9,
+        "bump": 0.7,
+        "ao": 0.8,
+        "normalBlur": 6
+      },
+      "_note": "P2-715: the loose salwar, ballooning below the knee and gathered into a cuff over the ankle"
+    },
+    {
+      "id": "dupatta_f",
+      "pack": "kalesh",
+      "asset": "kalesh_dupatta",
+      "licence": "CC0",
+      "author": "Kalesh",
+      "slot": "over",
+      "hides": [],
+      "colour": "scarf",
+      "sex": "f",
+      "channels": [
+        "scarf"
+      ],
+      "raw": true,
+      "fits": [
+        "female",
+        "female_heavy",
+        "female_middle",
+        "female_old",
+        "female_thin",
+        "kid_girl",
+        "teen_girl"
+      ],
+      "cloth": {
+        "detail": 0.9,
+        "bump": 0.6,
+        "ao": 0.6,
+        "normalBlur": 4
+      },
+      "_note": "P2-715: the dupatta over both shoulders (a folded band across the front of the chest in a U, the ends down the back to the hips), laid on the kameez; the shader sways its hanging ends (crowd_body.gdshaderinc dupatta sway)",
+      "shell": true
     }
   ],
   "outfits": [
@@ -742,10 +845,12 @@
       "_note": "P2-778: back on the old male body (P2-712 run 4 kept it off for a pale hip patch in a stride: beside each slit top the tuck measured the pyjama against the slit's side strip, so it stood at the kurta's outside; mh_dress_blender.py radial_tuck). The old city kurta-pyjama on the six adult male bodies, the teen and the kid boy (looks.json old_city shares kurta_pyjama to the m/teen and m/kid bands too)"
     },
     {
-      "id": "o8f",
+      "id": "o9f",
+      "family": "salwar_kameez",
       "items": [
-        "kurta_m",
-        "pyjama_m",
+        "kameez_f",
+        "salwar_f",
+        "dupatta_f",
         "sandals"
       ],
       "sex": "f",
@@ -754,12 +859,14 @@
         "female_heavy",
         "female_middle",
         "female_old",
-        "female_thin"
+        "female_thin",
+        "teen_girl",
+        "kid_girl"
       ],
-      "near": 13000,
+      "near": 15000,
       "blends": false,
       "look": "kurta_set",
-      "_note": "P2-777: the authored kurta with its straight pyjama on the women's adult, middle-aged and elder bodies: the women's v1 Indian wear (kurta set, kurti) wears it instead of the pack tee and wool trousers with the kurta painted down them (crowd_looks_v2.gd INDIAN_OUTFIT). A stand-in for the salwar kameez of P2-715 (no dupatta, a man's band collar cut); it carries no family, so v2 still draws no salwar kameez share until P2-715"
+      "_note": "P2-715: the salwar kameez with its dupatta over both shoulders on the women's adult, middle-aged and elder bodies, the teen and the kid girl. Replaces o8f (the man's band-collar kurta and pyjama the women wore since P2-777), retired with its rows for the rig/crowd budget"
     }
   ]
 }
