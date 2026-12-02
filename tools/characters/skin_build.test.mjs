@@ -70,6 +70,15 @@ describe('skin tones', () => {
     for (let i = 1; i < l.length; i++) expect(l[i]).toBeLessThan(l[i - 1] * 1.1);
     expect(l[0] / l[7]).toBeGreaterThan(5);
   });
+  it('draws measured skin albedo, not a photo cheek: the ramp is the albedo rows, inside real skin (P2-782)', () => {
+    expect(looks.skinTones).toEqual(tones.tones.map((t) => t.albedo.hex));
+    // CIE L* 30 to 66 is linear luma about 0.06 to 0.36: no tone under the darkest measured skin, none near black
+    for (const h of looks.skinTones) {
+      expect(luma(hexLin(h))).toBeGreaterThan(0.055);
+      expect(luma(hexLin(h))).toBeLessThan(0.4);
+    }
+    expect(looks.skinSexGain).toEqual({ m: 1, f: 1 });
+  });
   it('calibrates hue as well as luma, never purple', () => {
     const sw = hexLin('#b28071');
     const got = hexLin('#c66f56');

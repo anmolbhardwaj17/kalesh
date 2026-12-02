@@ -467,6 +467,73 @@ if (P.hairSheet || P.hairCols || P.hairGroup) {
   }
   S.log('HAIR', JSON.stringify(out.hair));
 }
+// P2-782: the face read (owner note mmx5o5jp1: "why people are do dark in game, plus so blurry"). `faceRead` true:
+// mh_male_o1m and mh_female_o1f side by side (idle_a, sim held, no tan or blush), for each anti-aliasing mode of
+// `faceAA` (game/render/anti_alias.gd modes through bench('worst', {aa}); [null] keeps the look's own), each light
+// (`sun`: the faces toward +Z and the afternoon sun; `shade`: the faces north, the sun behind them, sky light only),
+// each camera distance of `faceDists` (m, default [2, 5]) and each tone of `faceTones` (dial index 0 to 7): one shot
+// face_<aa>_<light>_<d>m_tone_<i>, with the projected cheeks, face middle and chest point of each body logged as
+// FACE READ. tools/characters/face_read.mjs reads the lit cheek's sRGB luma and the sharpness of a face and a cloth crop.
+if (P.faceRead) {
+  const VW = 1600, VH = 900;
+  const FAT = [AT[0], AT[1], AT[2] - 56];
+  const pair = ['mh_male_o1m', 'mh_female_o1f'];
+  const GAP = 0.62;
+  const FOV = P.faceFov || 38;
+  const TURNS = [-20, 0];
+  const probe = await D.people('sheet', { at: FAT, bodies: pair, n: 2, clips: ['idle_a'], phase: 0, rest: true });
+  const hs = pair.map((b) => probe.info?.bodies?.[b]?.restHeight || 1.7);
+  const proj = (cam, w) => {
+    const f = [cam[1][0] - cam[0][0], cam[1][1] - cam[0][1], cam[1][2] - cam[0][2]];
+    const n = Math.hypot(...f); f[0] /= n; f[1] /= n; f[2] /= n;
+    let r = [-f[2], 0, f[0]];
+    const rn = Math.hypot(...r); r = r.map((v) => v / rn);
+    const u = [r[1] * f[2] - r[2] * f[1], r[2] * f[0] - r[0] * f[2], r[0] * f[1] - r[1] * f[0]];
+    const d = [w[0] - cam[0][0], w[1] - cam[0][1], w[2] - cam[0][2]];
+    const z = d[0] * f[0] + d[1] * f[1] + d[2] * f[2];
+    const t = Math.tan((FOV * Math.PI) / 360);
+    return [Math.round(VW / 2 + ((d[0] * r[0] + d[1] * r[1] + d[2] * r[2]) / (z * t) * VH) / 2), Math.round(VH / 2 - ((d[0] * u[0] + d[1] * u[1] + d[2] * u[2]) / (z * t) * VH) / 2)];
+  };
+  const reads = [];
+  const modes = P.faceAA || [null];
+  for (const aa of modes) {
+    const aaTag = aa ? aa.replace(/[@.]/g, '') : 'look';
+    if (aa) {
+      const b = await D.bench('worst', { on: true, at: [FAT[0], FAT[2]], aa });
+      S.log(`FACE AA ${aa}: ${JSON.stringify(b && b.aa)}`);
+    }
+    for (const [light, head] of [['sun', 180], ['shade', 0]]) {
+      if (P.faceLights && !P.faceLights.includes(light)) continue;
+      const fx = Math.sin((head * Math.PI) / 180), fz = -Math.cos((head * Math.PI) / 180);
+      for (const dist of P.faceDists || [2, 5]) {
+        for (const i of P.faceTones || [0, 1, 2, 3, 4, 5, 6, 7]) {
+          const restPoints = hs.map((h) => [-1, 1].map((sd) => [sd * 0.045, h * 0.92 - 0.045, 0.08]));
+          const ask = { at: FAT, cols: 2, spacing: GAP, heading: head, bodies: pair, n: 2, clips: ['idle_a'], phase: 0, rest: true, turns: TURNS, skin: [[i / 7, 0.15, 0, 0]], restPoints };
+          const s = await D.people('sheet', ask);
+          if (!s || s.error || !Array.isArray(s.people)) { problems.push(`face read sheet: ${JSON.stringify(s)}`); break; }
+          const c = [0, 1, 2].map((k) => (s.people[0].pos[k] + s.people[1].pos[k]) / 2);
+          const fy = c[1] + (hs[0] + hs[1]) / 2 * 0.935 - 0.06;
+          const cam = [[c[0] + fx * dist, fy, c[2] + fz * dist], [c[0], fy - 0.05, c[2]]];
+          await D.setCamera({ pos: cam[0], target: cam[1], fov: FOV });
+          // temporal modes gather their history over still frames (the sim is held)
+          await S.frames(aa || P.faceFrames ? (P.faceFrames || 24) : 8);
+          const name = `face_${aaTag}_${light}_${dist}m_tone_${i}`;
+          await S.shot(name);
+          const people = s.people.map((pp, k) => {
+            const cheeks = Array.isArray(pp.points) && pp.points.length === 2 ? pp.points.map((w) => proj(cam, w)) : [];
+            const chest = proj(cam, [pp.pos[0] + fx * 0.11, pp.pos[1] + hs[k] * 0.74, pp.pos[2] + fz * 0.11]);
+            const px = (0.16 / dist) / (2 * Math.tan((FOV * Math.PI) / 360)) * VH;
+            return { body: pp.body, cheeks, chest, facePx: Math.round(px) };
+          });
+          reads.push({ name, aa: aa || 'look', light, dist, i, people });
+        }
+      }
+    }
+  }
+  if (modes.some(Boolean)) await D.bench('worst', { on: false });
+  S.log('FACE READ', JSON.stringify({ viewport: [VW, VH], fov: FOV, reads }));
+  out.faceRead = { shots: reads.length };
+}
 if (P.skinCost) {
   const n = P.skinCost === true ? 60 : P.skinCost;
   const CAT2 = [AT[0], AT[1], AT[2] - 70];

@@ -11,7 +11,13 @@
     683
    ],
    "r": 10,
-   "sex": "f"
+   "sex": "f",
+   "albedo": {
+    "L": 66,
+    "a": 8,
+    "b": 19,
+    "hex": "#bb9a7f"
+   }
   },
   {
    "id": "t1",
@@ -23,7 +29,13 @@
     570
    ],
    "r": 12,
-   "sex": "m"
+   "sex": "m",
+   "albedo": {
+    "L": 60.9,
+    "a": 8.43,
+    "b": 18.71,
+    "hex": "#ad8d72"
+   }
   },
   {
    "id": "t2",
@@ -35,7 +47,13 @@
     218
    ],
    "r": 9,
-   "sex": "m"
+   "sex": "m",
+   "albedo": {
+    "L": 55.7,
+    "a": 8.86,
+    "b": 18.43,
+    "hex": "#a07f66"
+   }
   },
   {
    "id": "t3",
@@ -47,7 +65,13 @@
     1087
    ],
    "r": 14,
-   "sex": "m"
+   "sex": "m",
+   "albedo": {
+    "L": 50.6,
+    "a": 9.29,
+    "b": 18.14,
+    "hex": "#92725a"
+   }
   },
   {
    "id": "t4",
@@ -59,7 +83,13 @@
     413
    ],
    "r": 9,
-   "sex": "m"
+   "sex": "m",
+   "albedo": {
+    "L": 45.4,
+    "a": 9.71,
+    "b": 17.86,
+    "hex": "#85654e"
+   }
   },
   {
    "id": "t5",
@@ -71,7 +101,13 @@
     161
    ],
    "r": 8,
-   "sex": "m"
+   "sex": "m",
+   "albedo": {
+    "L": 40.3,
+    "a": 10.14,
+    "b": 17.57,
+    "hex": "#785843"
+   }
   },
   {
    "id": "t6",
@@ -83,7 +119,13 @@
     336
    ],
    "r": 8,
-   "sex": "m"
+   "sex": "m",
+   "albedo": {
+    "L": 35.1,
+    "a": 10.57,
+    "b": 17.29,
+    "hex": "#6b4c38"
+   }
   },
   {
    "id": "t7",
@@ -95,15 +137,21 @@
     798
    ],
    "r": 12,
-   "sex": "m"
+   "sex": "m",
+   "albedo": {
+    "L": 30,
+    "a": 11,
+    "b": 17,
+    "hex": "#5f402d"
+   }
   }
  ],
  "photos": {
   "p03.jpg": {
-   "title": "20191205 Dw\u00f3ch m\u0119\u017cczyzn na bazarze w Starym Delhi 0533 6706.jpg",
+   "title": "20191205 Dwóch mężczyzn na bazarze w Starym Delhi 0533 6706.jpg",
    "date": "2019-12-05",
    "url": "https://commons.wikimedia.org/wiki/File:20191205_Dw%C3%B3ch_m%C4%99%C5%BCczyzn_na_bazarze_w_Starym_Delhi_0533_6706.jpg",
-   "author": "Jakub Ha\u0142un",
+   "author": "Jakub Hałun",
    "lic": "CC BY-SA 4.0",
    "size": [
     1920,
@@ -112,10 +160,10 @@
    "wb": null
   },
   "p02.jpg": {
-   "title": "20191203 Stragany z wod\u0105 na ulicy w Delhi 0652 6450 DxO.jpg",
+   "title": "20191203 Stragany z wodą na ulicy w Delhi 0652 6450 DxO.jpg",
    "date": "2019-12-03",
    "url": "https://commons.wikimedia.org/wiki/File:20191203_Stragany_z_wod%C4%85_na_ulicy_w_Delhi_0652_6450_DxO.jpg",
-   "author": "Jakub Ha\u0142un",
+   "author": "Jakub Hałun",
    "lic": "CC BY-SA 4.0",
    "size": [
     1920,
@@ -127,7 +175,7 @@
    "title": "20191205 Sprzedawca betelu w Delhi 0507 6690.jpg",
    "date": "2019-12-05",
    "url": "https://commons.wikimedia.org/wiki/File:20191205_Sprzedawca_betelu_w_Delhi_0507_6690.jpg",
-   "author": "Jakub Ha\u0142un",
+   "author": "Jakub Hałun",
    "lic": "CC BY-SA 4.0",
    "size": [
     1920,
@@ -136,10 +184,10 @@
    "wb": null
   },
   "p07.jpg": {
-   "title": "20191205 M\u0119\u017cczy\u017ani na ulicy Starego Delhi 0626 6738.jpg",
+   "title": "20191205 Mężczyźni na ulicy Starego Delhi 0626 6738.jpg",
    "date": "2019-12-05",
    "url": "https://commons.wikimedia.org/wiki/File:20191205_M%C4%99%C5%BCczy%C5%BAni_na_ulicy_Starego_Delhi_0626_6738.jpg",
-   "author": "Jakub Ha\u0142un",
+   "author": "Jakub Hałun",
    "lic": "CC BY-SA 4.0",
    "size": [
     1920,
@@ -148,10 +196,10 @@
    "wb": null
   },
   "p06.jpg": {
-   "title": "20191205 M\u0119\u017cczyzna na w\u00f3zku w Delhi 0652 6750.jpg",
+   "title": "20191205 Mężczyzna na wózku w Delhi 0652 6750.jpg",
    "date": "2019-12-05",
    "url": "https://commons.wikimedia.org/wiki/File:20191205_M%C4%99%C5%BCczyzna_na_w%C3%B3zku_w_Delhi_0652_6750.jpg",
-   "author": "Jakub Ha\u0142un",
+   "author": "Jakub Hałun",
    "lic": "CC BY-SA 4.0",
    "size": [
     1920,
@@ -160,10 +208,10 @@
    "wb": null
   },
   "p31.jpg": {
-   "title": "20191205 Grupa uczni\u00f3w przed Grobowcem Humajuna w Delhi 1100 6798.jpg",
+   "title": "20191205 Grupa uczniów przed Grobowcem Humajuna w Delhi 1100 6798.jpg",
    "date": "2019-12-05",
    "url": "https://commons.wikimedia.org/wiki/File:20191205_Grupa_uczni%C3%B3w_przed_Grobowcem_Humajuna_w_Delhi_1100_6798.jpg",
-   "author": "Jakub Ha\u0142un",
+   "author": "Jakub Hałun",
    "lic": "CC BY-SA 4.0",
    "size": [
     1920,
@@ -171,5 +219,6 @@
    ],
    "wb": null
   }
- }
+ },
+ "_albedo": "P2-782 (owner note mmx5o5jp1, 2026-12-02: \"why people are do dark in game\"): each tone's skin albedo, the colour the game draws (looks.json skinTones). The swatch (hex) is the lit cheek as a street camera saw it (light times albedo times exposure), not an albedo: fitting the game's sunlit cheek onto it (P2-704) put t3 to t7 at albedo luma 0.025 to 0.05 (CIE L* 17 to 27), under any measured human skin. The albedo is CIE L*a*b* (D65) from colorimetry of Indian skin: malar (cheek) clusters L* 34.7, 51.7 and 62.7 (n=368, SkinColorCatch, PMC11614129), Delhi upper arm L* 25.0 to 51.6, mean 38.7 (DSM II, J Indian Acad Forensic Med 46(1) 2024), and the X-Rite ColorChecker skin patches (light skin L* 66, dark skin L* 38). The dial runs L* 66 (t0) to 30 (t7) evenly, a* 8 to 11, b* 19 to 17; drawn evenly over 0 to 1 its mean is L* 48. Respect rule kept: the full real range (t0 over t7 linear luma 5.7), no tone tied to a role, a look or a class. The swatch stays the photo reference for the sheet."
 }
