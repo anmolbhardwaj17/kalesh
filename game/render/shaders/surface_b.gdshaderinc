@@ -570,7 +570,11 @@ void vertex() {
 		// (P2-313 round 2) a shop's front board (a board part, not a vertical one) goes dark at night while its shop is
 		// shut (shop_hours.gdshaderinc board_dark): +16 on the colour mode tells the fragment
 		if (kit_night > 0.001 && UV2.x > 9.9 && UV2.x < 10.5 && int(COLOR.r * 255.0 + 0.5) != 4 && board_dark(o, INSTANCE_CUSTOM.a)) {
-			k_b.y += 16.0;
+			// (P2-781) a board lit by its own lamps (flags 4 lit, 8 lamp head) may keep them on after the shutter
+			bool lamp = (int(COLOR.b * 255.0 + 0.5) & 12) != 0;
+			if (!(lamp && lamp_kept(o))) {
+				k_b.y += 16.0;
+			}
 		}
 #endif
 	}
@@ -587,6 +591,16 @@ void vertex() {
 	}
 #endif
 #endif
+}
+
+// (P2-781) A shop's board lamps burn warm or cool white by its trade (interior_rooms.gd ROOMS): chemists, hardware,
+// offices, phone shops and utensil shops fit cool white LED or CFL heads, the rest warm halogen or filament bulbs; a bay
+// with no room by its draw. 1 cool, 0 warm.
+float lamp_cool(int room, float hv) {
+	if (room < 0 || room >= 14) {
+		return step(0.62, hv);
+	}
+	return (room == 1 || room == 4 || room == 8 || room == 9 || room == 13) ? 1.0 : 0.0;
 }
 
 void fragment() {
@@ -1162,9 +1176,9 @@ void fragment() {
 				emit = vec3(1.0, 0.78, 0.52) * (0.8 + 4.2 * core) * kit_night;
 				rough = 0.25;
 			} else if ((flags & 8) != 0) {
-				// the lamp head: a warm bulb under a dark shade, on at night only
+				// the lamp head: a bulb under a dark shade, on at night only (P2-781: warm or cool by the shop's trade)
 				col = vec3(0.05, 0.045, 0.04);
-				emit = vec3(1.0, 0.72, 0.42) * 7.0 * kit_night * (k_dark ? 0.0 : 1.0);
+				emit = mix(vec3(1.0, 0.72, 0.42), vec3(0.82, 0.9, 1.0), lamp_cool(k_room, k_var2)) * 7.0 * kit_night * (k_dark ? 0.0 : 1.0);
 				rough = 0.4;
 			} else if ((flags & 32) != 0) {
 				// a shop's tube light: milky white by day, a cool white light at night (P2-103: brightest down the middle
@@ -1277,6 +1291,15 @@ void fragment() {
 					// lit from above by its bracket lamp or tube light at night: bright under the lamps, falling off down
 					// (exposure safe: a white flex sheet under its tubes stays a lit sheet with its print, never a white slab)
 					emit = min(col * 0.72 * (1.0 - 0.62 * clamp(k_uv.y, 0.0, 1.0)), vec3(0.5)) * kit_night * (1.0 - 0.45 * smoothstep(30.0, 85.0, length(VERTEX)));
+					if (grp == 0) {
+						// (P2-781) a painted board under its two lamps (kit_pieces.gd board lamps and goosenecks, a fifth of the
+						// width in from each end): a pool of light under each, softer between and at the ends, in the lamps'
+						// colour (warm or cool by the trade)
+						float lu = clamp(k_uv.x, 0.0, 1.0);
+						float lobes = exp(-pow((lu - 0.205) / 0.24, 2.0)) + exp(-pow((lu - 0.795) / 0.24, 2.0));
+						vec3 lt = mix(vec3(1.0, 0.9, 0.76), vec3(0.88, 0.95, 1.06), lamp_cool(k_room, k_var2));
+						emit = min(emit * (0.42 + 0.95 * min(lobes, 1.15)) * lt, vec3(0.62));
+					}
 				}
 				if (k_dark) {
 					emit = vec3(0.0);

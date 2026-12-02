@@ -138,6 +138,12 @@ func light_environment(env: Environment, sync := true) -> void:
 	# bazaar opens shop by shop through the morning (the time picker's dawn showed the night's late shops open)
 	# (P2-435: one copy of the rule, game/world/kits/shop_hours.gd, which the shop census reads too)
 	RenderingServer.global_shader_parameter_set("kit_shut", ShopHours.kit_shut(light))
+	# (P2-781) a share of the shut shops keep their board lamps on until 23:30 (shop_hours.gd signs_late): the day
+	# clock's hour (a --light preset pins its own hour there)
+	var tree := Engine.get_main_loop() as SceneTree
+	var clock: Node = tree.root.get_node_or_null("DayClock") if tree != null else null
+	var hour: float = float(clock.get("hour")) if clock != null else 22.0
+	RenderingServer.global_shader_parameter_set("kit_signs_late", ShopHours.signs_late(hour))
 	_room_light()
 	if not _lean():
 		return

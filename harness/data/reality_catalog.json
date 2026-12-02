@@ -3,13 +3,13 @@
   "generated": "2026-12-01",
   "bakeHash": "172f1d2be3b014",
   "tiles": 389,
-  "count": 323,
+  "count": 324,
   "kinds": {
     "street_prop": 45,
     "plot_edge": 14,
     "vehicle": 25,
     "kit_module": 13,
-    "sign": 21,
+    "sign": 22,
     "kit_piece": 12,
     "goods": 5,
     "infra": 76,
@@ -3441,6 +3441,45 @@
         "on": "gf_shop"
       },
       "visibility": 252,
+      "sweep": false,
+      "refs": []
+    },
+    {
+      "status": "present",
+      "variants": [
+        "market"
+      ],
+      "id": "kit_board_goose",
+      "name": "Board goose (kit piece)",
+      "kind": "sign",
+      "defs": [
+        {
+          "file": "game/world/kits/kit_modules.gd",
+          "line": 202,
+          "symbol": "sink \"board_goose\""
+        }
+      ],
+      "usage": {
+        "count": 102,
+        "estimated": true,
+        "areas": {
+          "outside_areas": 69,
+          "chandni_chowk_galis": 17,
+          "paharganj_station": 6,
+          "chandni_chowk_main": 5,
+          "gb_road_ajmeri_gate": 4,
+          "janpath": 1,
+          "red_fort_surroundings": 0,
+          "cp_outer_circle": 0,
+          "jantar_mantar": 0
+        },
+        "tiles": 0,
+        "shares": {
+          "market": 0.28
+        },
+        "on": "gf_shop"
+      },
+      "visibility": 10,
       "sweep": false,
       "refs": []
     },

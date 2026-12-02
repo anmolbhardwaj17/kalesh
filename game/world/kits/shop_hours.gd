@@ -11,6 +11,13 @@ const SHOP_LATE := [0.3, 0.8, 0.5, 0.45, 0.3, 0.0, 1.0, 0.45, 0.2, 0.65, 0.9, 0.
 ## night (owner photo 02, P2-313), the market fronts of Netaji Subhash Marg and the hardware lanes few (GOLDEN_STREET.md:
 ## "a few shop interiors glow", the Radio Market's shutters down with 1 to 3 left open)
 const KIT_LATE := {"market": 0.5, "hardware": 0.5}
+## (P2-781, owner call 2026-12-02 "P2-781 board lamps after closing") each kit's share of its shut shops that keep their
+## board lamps on until SIGNS_LATE_UNTIL (the kit materials' board_late; shop_hours.gdshaderinc lamp_kept), picked by the
+## shop's place, never its trade: the golden market fronts about four in ten
+const KIT_BOARD_LATE := {"market": 0.4}
+const SIGNS_LATE_UNTIL := 23.5
+## the shader's salt for that pick (LAMP_SALT of shop_hours.gdshaderinc)
+const LAMP_SALT := Vector2(5.3, 29.1)
 const SHOP_EARLY := [0.0, 0.35, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.6, 0.0, 0.95, 0.0]
 ## interior_rooms.gd FOLD: a shop drawn as a folded room carries its room code plus this
 const ROOM_FOLD := 32
@@ -33,6 +40,22 @@ static func shop_room(custom_a: float) -> int:
 ## How far down a shop's shutter is (0 open, 1 shut) at the global kit_shut, as shop_shut() of the shader.
 static func late_of(kit: String) -> float:
 	return float(KIT_LATE.get(kit, 1.0))
+
+
+static func board_late_of(kit: String) -> float:
+	return float(KIT_BOARD_LATE.get(kit, 0.0))
+
+
+## The project global kit_signs_late at an hour: 1 from noon until SIGNS_LATE_UNTIL (the kept board lamps burn), else 0.
+static func signs_late(hour: float) -> float:
+	var h := fposmod(hour, 24.0)
+	return 1.0 if h >= 12.0 and h < SIGNS_LATE_UNTIL else 0.0
+
+
+## Does a shut shop at `o` keep its board lamps on (lamp_kept of the shader)?
+static func lamp_kept(o: Vector3, board_late: float, signs: float) -> bool:
+	var c := Vector2(floor(o.x * 4.0), floor(o.z * 4.0))
+	return signs > 0.5 and hash12(c * 0.37 + LAMP_SALT) < board_late
 
 
 static func shut(o: Vector3, custom_a: float, kit_shut: float, late_k := 1.0) -> float:
