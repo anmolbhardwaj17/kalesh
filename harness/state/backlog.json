@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-02T03:14:20.773Z",
+  "updated": "2026-12-02T03:27:47.173Z",
   "phases": [
     {
       "id": "P0",
@@ -29311,6 +29311,28 @@
       "attempts": 0,
       "notes": [],
       "created": "2026-12-02T02:43:12.939Z",
+      "type": "bug"
+    },
+    {
+      "id": "P2-779",
+      "phase": "P2",
+      "title": "Red on main: golden_pd01_people counts and vendor calls, intake size row of stall_tarp_cloth",
+      "desc": "Found 2026-12-02 by the P2-777 builder, red on main with or without its change: golden_pd01_people fortside_to_market 51 to 52 people in view (want 50 or less), alive 152 (want 150 or less), vendor calls 0.87 a minute (want 1 to 4); vitest intake.test.mjs 'size rows' fails for stall_tarp_cloth (from P2-772).",
+      "accept": [
+        "golden_pd01_people ok at 15:00 (printed)",
+        "vitest intake.test.mjs passes",
+        "No range widened without a reason in decisions.md",
+        "A scenario or test that fails before the fix and passes after it is named, and both outputs are in the report",
+        "If the bug was seen by eye, the original view is re-shot at the same camera and passes (kept as a permanent test view)"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "bug",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-02T03:27:47.172Z",
       "type": "bug"
     }
   ]
