@@ -46,6 +46,8 @@ const IDS := [
 	"stall_tarp_cloth_shut", "stall_tarp_faded_shut", "stall_tarp_orange_shut", "stall_tarp_green_shut", "stall_tarp_blue_shut",
 	# (P2-774) the auto stand: the TSR stand board (sign_post's board with its own face) and the subway entry shed
 	"auto_stand_board", "subway_entry", "stand_lamp",
+	# (P2-767) the goods at the open shop doors by trade: the jeweller's showcase and the bookseller's table
+	"goods_showcase", "goods_books",
 ]
 
 

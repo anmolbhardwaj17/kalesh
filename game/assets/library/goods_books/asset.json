@@ -1,0 +1,31 @@
+{
+  "kind": "goods_books",
+  "class": "hard_surface",
+  "original": "goods_books.glb",
+  "state": "candidate",
+  "stateReason": "passed the intake; an asset is approved only after a critic or the judge scores it in place",
+  "source": "code_model",
+  "licence": "own code (project)",
+  "sourceUrl": null,
+  "files": [
+    "game/assets/library/goods_books/goods_books.glb"
+  ],
+  "sha256": "35b53db76ee4d9f45b41310930d39a29317260cfad7b5ce518fe03c7facabde8",
+  "measured": {
+    "tris": [
+      950,
+      170,
+      60
+    ],
+    "texelDensity": "procedural",
+    "materials": [
+      "wood_plank",
+      "plastic_moulded",
+      "metal_painted"
+    ],
+    "collision": "box",
+    "scale": 1
+  },
+  "date": "2026-12-02T08:24:23.744Z",
+  "report": "harness/reports/intake/goods_books.json"
+}
