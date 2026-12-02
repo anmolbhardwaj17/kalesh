@@ -23,7 +23,7 @@ static func info(pp: Node, list := false) -> Dictionary:
 	var hour: float = DayClock.hour
 	var out := {"zone": pp.zone_id, "state": pp.state, "ready": pp.awake, "hour": hour, "light": Spots.light_name(hour), "error": pp.error,
 		"alive": pp.people.size(), "walking": 0, "standing": 0, "sitting": 0, "waiting": 0, "corridor": 0,
-		"byPose": {}, "byStand": {}, "byPath": {}, "sex": {"m": 0, "f": 0}, "age": {}, "looks": {}, "standIns": true, "byKind": {}}
+		"byPose": {}, "byStand": {}, "byPath": {}, "sex": {"m": 0, "f": 0}, "age": {}, "looks": {}, "standIns": true, "byKind": {}, "byOutfit": {}}
 	if pp.bodies == null:
 		return out
 	var keys := {}
@@ -49,6 +49,10 @@ static func info(pp: Node, list := false) -> Dictionary:
 		out.looks[str(p.look)] = int(out.looks.get(str(p.look), 0)) + 1
 		var kind := body_kind(pp, str(p.body))
 		out.byKind[kind] = int(out.byKind.get(kind, 0)) + 1
+		# P2-712 run 3: the outfit each person wears (the dressed row's suffix, mh_<body>_<outfit>)
+		var row := str(p.body)
+		var outfit := row.substr(row.rfind("_") + 1) if row.begins_with("mh_") else "standIn"
+		out.byOutfit[outfit] = int(out.byOutfit.get(outfit, 0)) + 1
 		keys[str(p.key)] = true
 		var at: Vector3 = p.pos
 		if pp._corridor.size() >= 3 and Geometry2D.is_point_in_polygon(Vector2(at.x, at.z), pp._corridor):
@@ -142,7 +146,7 @@ static func _what(pp: Node, hit: Dictionary) -> String:
 ## People the camera sees by the counting rule: {count, walking, standing, sitting, reach, byStand, byPath, camera}.
 static func in_view(pp: Node, reach := 80.0, list := false) -> Dictionary:
 	var out := {"count": 0, "walking": 0, "standing": 0, "sitting": 0, "reach": reach, "hidden": 0, "hiddenBy": {}, "hiddenAt": [], "far": 0, "byStand": {}, "byPath": {},
-		"light": Spots.light_name(DayClock.hour), "alive": pp.people.size(), "byKind": {}, "gap": 0}
+		"light": Spots.light_name(DayClock.hour), "alive": pp.people.size(), "byKind": {}, "byOutfit": {}, "gap": 0}
 	var cam: Camera3D = pp.get_viewport().get_camera_3d()
 	if cam == null or pp.bodies == null:
 		return out
@@ -177,6 +181,10 @@ static func in_view(pp: Node, reach := 80.0, list := false) -> Dictionary:
 		out.count += 1
 		var kind := body_kind(pp, str(p.body))
 		out.byKind[kind] = int(out.byKind.get(kind, 0)) + 1
+		# P2-712 run 3: the outfit each person in view wears (the dressed row's suffix, mh_<body>_<outfit>)
+		var row := str(p.body)
+		var outfit := row.substr(row.rfind("_") + 1) if row.begins_with("mh_") else "standIn"
+		out.byOutfit[outfit] = int(out.byOutfit.get(outfit, 0)) + 1
 		if bool(p.get("gap", false)):
 			out.gap += 1
 		if str(p.kind) == "walk":

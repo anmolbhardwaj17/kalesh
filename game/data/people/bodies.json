@@ -2115,6 +2115,7 @@
       "body": "mh_male",
       "outfit": "o8m",
       "family": "kurta_pyjama",
+      "clothBase": 1,
       "dressed": "male__o8m.fbx"
     },
     {
@@ -2147,6 +2148,7 @@
       "body": "mh_male_old",
       "outfit": "o8m",
       "family": "kurta_pyjama",
+      "clothBase": 1,
       "dressed": "male_old__o8m.fbx"
     },
     {
@@ -2179,6 +2181,7 @@
       "body": "mh_male_heavy",
       "outfit": "o8m",
       "family": "kurta_pyjama",
+      "clothBase": 1,
       "dressed": "male_heavy__o8m.fbx"
     },
     {
@@ -2211,6 +2214,7 @@
       "body": "mh_male_thin",
       "outfit": "o8m",
       "family": "kurta_pyjama",
+      "clothBase": 1,
       "dressed": "male_thin__o8m.fbx"
     },
     {
@@ -2243,6 +2247,7 @@
       "body": "mh_male_muscle",
       "outfit": "o8m",
       "family": "kurta_pyjama",
+      "clothBase": 1,
       "dressed": "male_muscle__o8m.fbx"
     },
     {
@@ -2275,6 +2280,7 @@
       "body": "mh_male_middle",
       "outfit": "o8m",
       "family": "kurta_pyjama",
+      "clothBase": 1,
       "dressed": "male_middle__o8m.fbx"
     },
     {
@@ -2307,6 +2313,7 @@
       "body": "mh_kid_boy",
       "outfit": "o8m",
       "family": "kurta_pyjama",
+      "clothBase": 1,
       "dressed": "kid_boy__o8m.fbx"
     },
     {
@@ -2340,6 +2347,7 @@
       "body": "mh_teen_boy",
       "outfit": "o8m",
       "family": "kurta_pyjama",
+      "clothBase": 1,
       "dressed": "teen_boy__o8m.fbx"
     }
   ],

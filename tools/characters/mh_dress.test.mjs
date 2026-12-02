@@ -6,7 +6,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { dressedFiles, sourceFiles } from './crowd_build.mjs';
-import { authorJob, checkHair, checkWardrobe, garmentJob, hairJob, HAIR_TRIS, outfitRows, outfitsFor, parseArgs, upsertRows } from './mh_dress.mjs';
+import { authorJob, checkHair, checkWardrobe, clothBase, garmentJob, hairJob, HAIR_TRIS, outfitRows, outfitsFor, parseArgs, upsertRows } from './mh_dress.mjs';
 
 describe('authorJob (P2-712)', () => {
   it('puts both garments on the settings of their body, written under tools/characters/authored', () => {
@@ -224,5 +224,15 @@ describe('hair styles', () => {
     const hair = { styles: [{ id: 'a', sex: 'm' }, { id: 'k', sex: 'm', kid: true, use: 'a' }, { id: 'f', sex: 'f' }] };
     const job = hairJob(hair, 'm', (h) => `${h.id}.mhclo`);
     expect(job.map((j) => [j.id, j.style])).toEqual([['a', 0]]);
+  });
+
+  it('(P2-712 run 3) carries an outfit past 15 cloth layers as layer less its clothBase, and refuses one spanning more', () => {
+    const items = Array.from({ length: 17 }, (_, i) => ({ id: `g${i + 1}`, slot: i % 2 ? 'bottom' : 'top' }));
+    const w = { items, outfits: [] };
+    const o = { id: 'o', items: ['g13', 'g15', 'g16'] };
+    expect(clothBase(w, o)).toBe(1);
+    expect(garmentJob(w, o, (r) => `${r.id}.mhclo`).map((g) => g.tex)).toEqual([12, 14, 15]);
+    expect(clothBase(w, { id: 'low', items: ['g1', 'g2'] })).toBe(0);
+    expect(() => clothBase(w, { id: 'wide', items: ['g1', 'g17'] })).toThrow(/span more than 15/);
   });
 });

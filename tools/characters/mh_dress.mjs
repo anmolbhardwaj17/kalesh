@@ -223,6 +223,19 @@ export function outfitsFor(wardrobe, b, only = []) {
 }
 
 /** (P2-707) The garments of an outfit for the Blender job: a `tucked` top under the bottom (layers 0 and 1). */
+/**
+ * (P2-712 run 3) The cloth layer offset of an outfit: a garment's layer rides in rest.w as slot + layer / 32 and must
+ * stay under the next slot (15 at most), so an outfit with a layer over 15 carries each layer less this base (its
+ * row's `clothBase`, crowd_body.gdshaderinc cloth_base). Throws when its layers span more than 15.
+ */
+export function clothBase(wardrobe, o) {
+  const ts = o.items.map((id) => wardrobe.items.find((r) => r.id === id)).filter((r) => r && r.layer !== false).map((r) => wardrobe.items.indexOf(r) + 1);
+  if (!ts.length) return 0;
+  const base = Math.max(0, Math.max(...ts) - 15);
+  if (base > 0 && Math.min(...ts) <= base) throw new Error(`outfit ${o.id}: cloth layers ${ts.join(', ')} span more than 15`);
+  return base;
+}
+
 export function garmentJob(wardrobe, o, mhcloOf) {
   const item = (id) => wardrobe.items.find((r) => r.id === id);
   const tucked = o.items.some((id) => item(id)?.tucked);
@@ -231,8 +244,11 @@ export function garmentJob(wardrobe, o, mhcloOf) {
     // round 2: the garment's layer of the cloth texture array (tools/characters/mh_cloth.mjs: wardrobe order + 1)
     // P2-712 run 2: the layer rides in rest.w as slot + layer / 32 (crowd_body.gdshaderinc), so layer 16 reads as the
     // next slot (the 16th garment, the pyjama, drew in the shoe colour); a row with `layer: false` draws no cloth layer
-    // (its look colour and the code folds) until the encoding holds more (FOLLOW-UP of P2-712)
-    const g = { id, slot: r.slot, mhclo: mhcloOf(r), tex: r.layer === false ? 0 : wardrobe.items.indexOf(r) + 1 };
+    // (its look colour and the code folds). Run 3: an outfit whose layers run past 15 carries them as layer - its
+    // clothBase (the row's `clothBase`, the shader's uniform cloth_base), so any 15 consecutive layers fit
+    const base = clothBase(wardrobe, o);
+    const t = r.layer === false ? 0 : wardrobe.items.indexOf(r) + 1;
+    const g = { id, slot: r.slot, mhclo: mhcloOf(r), tex: t > 0 ? t - base : 0 };
     if (r.subdiv) g.subdiv = r.subdiv;
     // round 2: a dense pack garment (the logo tee's modelled folds, 10,281 triangles) is decimated to `tris` once
     if (r.tris) g.tris = r.tris;
@@ -266,6 +282,10 @@ export function outfitRows(bodies, wardrobe, only = []) {
     const prev = (bodies.bodies || []).find((r) => r.id === `${b.id}_${o.id}`);
     const row = { ...b, id: `${b.id}_${o.id}`, body: b.id, outfit: o.id, weight: prev?.weight ?? 0 };
     if (o.family) row.family = o.family;
+    // P2-712 run 3: the outfit's cloth layer offset (clothBase)
+    const cb = clothBase(wardrobe, o);
+    if (cb > 0) row.clothBase = cb;
+    else delete row.clothBase;
     // the near level keeps the whole dressed mesh (body less the skin under the cloth, plus the garments), or (P2-707)
     // the outfit's `near` ceiling
     if (Array.isArray(b.lods) && b.lods.length) row.lods = b.lods.map((l, i) => (i === 0 ? { ...l, tris: o.near || Math.max(l.tris, NEAR_TRIS) } : l));

@@ -3,8 +3,8 @@
 importer="2d_array_texture"
 type="CompressedTexture2DArray"
 uid="uid://cf4fki41x5lqr"
-path.s3tc="res://.godot/imported/cloth_array.png-cd479af4e078c29948fa35636e7f8e1d.s3tc.ctexarray"
-path.etc2="res://.godot/imported/cloth_array.png-cd479af4e078c29948fa35636e7f8e1d.etc2.ctexarray"
+path.bptc="res://.godot/imported/cloth_array.png-cd479af4e078c29948fa35636e7f8e1d.bptc.ctexarray"
+path.astc="res://.godot/imported/cloth_array.png-cd479af4e078c29948fa35636e7f8e1d.astc.ctexarray"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
@@ -13,12 +13,12 @@ metadata={
 [deps]
 
 source_file="res://characters/crowd/skin/cloth_array.png"
-dest_files=["res://.godot/imported/cloth_array.png-cd479af4e078c29948fa35636e7f8e1d.s3tc.ctexarray", "res://.godot/imported/cloth_array.png-cd479af4e078c29948fa35636e7f8e1d.etc2.ctexarray"]
+dest_files=["res://.godot/imported/cloth_array.png-cd479af4e078c29948fa35636e7f8e1d.bptc.ctexarray", "res://.godot/imported/cloth_array.png-cd479af4e078c29948fa35636e7f8e1d.astc.ctexarray"]
 
 [params]
 
 compress/mode=2
-compress/high_quality=false
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

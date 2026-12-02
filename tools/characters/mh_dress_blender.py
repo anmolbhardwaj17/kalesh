@@ -822,6 +822,8 @@ def subdivide(c, levels):
 # panel follows the legs less than the front, so the side slits open in the stride. Over SKIRT_BLEND_M above the cut the
 # fitted weights blend into these.
 SKIRT_BLEND_M = 0.08
+SKIRT_FOLLOW = 0.95
+SKIRT_RAMP = 1.0
 
 
 def skirt_weights(c, rig):
@@ -834,7 +836,6 @@ def skirt_weights(c, rig):
     z_cut = (hip.z + hip_r.z) / 2 - 0.04
     pts = [mw @ v.co for v in c.data.vertices]
     z_hem = min(p.z for p in pts)
-    cy = sum(p.y for p in pts if p.z < z_cut) / max(1, sum(1 for p in pts if p.z < z_cut))
     names = {g.index: g.name for g in c.vertex_groups}
     groups = {g.name: g for g in c.vertex_groups}
     for n in ('pelvis', 'thigh_l', 'thigh_r'):
@@ -846,10 +847,13 @@ def skirt_weights(c, rig):
         if p.z > z_cut + SKIRT_BLEND_M:
             continue
         t = max(0.0, min(1.0, (z_cut - p.z) / max(1e-3, z_cut - z_hem)))
-        s = 0.15 + 0.6 * t
-        if p.y > cy:
-            s *= 0.85
-        x = max(-1.0, min(1.0, (p.x - cx) / (1.6 * half)))
+        # run 3 (orchestrator at 2 m: pale holes in the front and back panels): the thigh that swings into a panel
+        # came through it (the panel followed it by 0.75 at most, 6 cm short of a 25 degree stride against 3.5 cm of
+        # ease). Each panel now follows the thigh under it by SKIRT_FOLLOW at the hem, the back as the front, and the
+        # ramp across the middle is narrower, so the knee stays inside the cloth
+        # (the rear thigh's back came through the back panel a hand under the hip: the follow is high from the top)
+        s = 0.55 + (SKIRT_FOLLOW - 0.55) * min(1.0, t / 0.3)
+        x = max(-1.0, min(1.0, (p.x - cx) / (SKIRT_RAMP * half)))
         fl = 0.5 + 0.5 * math.sin(x * math.pi / 2)
         want = {'pelvis': 1 - s, 'thigh_l': s * fl, 'thigh_r': s * (1 - fl)}
         k = 1.0 if p.z <= z_cut else 1.0 - (p.z - z_cut) / SKIRT_BLEND_M

@@ -497,9 +497,9 @@
       "skirt": true,
       "cloth": {
         "detail": 0.9,
-        "bump": 0.8,
-        "ao": 0.5,
-        "fabric": 0.12
+        "bump": 0.6,
+        "ao": 0.3,
+        "normalBlur": 6
       },
       "_note": "P2-712: authored in this repo (node tools/characters/mh_dress.mjs --author kurta_m,pyjama_m): a knee length kurta with side slits, a placket and a band collar; its own maps (tools/characters/mh_author_maps.mjs); the skirt hangs from the hips as one panel front and back (skirt)"
     },
@@ -532,12 +532,11 @@
       "raw": true,
       "cloth": {
         "detail": 0.9,
-        "bump": 0.8,
-        "ao": 0.5,
-        "fabric": 0.12
+        "bump": 0.6,
+        "ao": 0.3,
+        "normalBlur": 6
       },
-      "_note": "P2-712: authored with the kurta by the same command; a straight pyjama with a drawstring waistband",
-      "layer": false
+      "_note": "P2-712: authored with the kurta by the same command; a straight pyjama with a drawstring waistband; its own maps (layer 16: outfit o8m carries clothBase 1, run 3)"
     }
   ],
   "outfits": [

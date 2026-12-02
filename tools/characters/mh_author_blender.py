@@ -28,7 +28,7 @@ ARM = ('upperarm_l', 'lowerarm_l', 'upperarm_r', 'lowerarm_r')
 LEG = ('pelvis', 'thigh_l', 'calf_l', 'thigh_r', 'calf_r')
 # the band turned in at an opening (m up from its edge, m in from the face): the hem reads as cloth with a thickness
 HEM_BAND_M = 0.03
-HEM_IN_M = 0.003
+HEM_IN_M = 0.004
 
 
 def macro(settings):
@@ -179,9 +179,13 @@ def hem_band(bm, loop, up=None, closed=True):
     nrms = [v.normal.copy() for v in loop]
     ups = up or [into_surface(v) for v in loop]
     inner0, inner1 = [], []
+    src = bm.verts.layers.int.get('src')
     for v, u, nrm in zip(loop, ups, nrms):
         inner0.append(bm.verts.new(v.co - nrm * HEM_IN_M))
         inner1.append(bm.verts.new(v.co - nrm * HEM_IN_M + u * HEM_BAND_M))
+        if src is not None:
+            inner0[-1][src] = -1
+            inner1[-1][src] = -1
     faces = []
     for i in range(n if closed else n - 1):
         j = (i + 1) % n
@@ -300,6 +304,26 @@ def ease_out(bm, src, dom, amount):
         v.co += d
 
 
+def fill_dips(bm, verts, iters):
+    """Run 3 (orchestrator at 2 m: the nipples and pecs read through the kurta): cloth spans a body's bumps, so a vertex
+    whose neighbours stand further out (a dip around a bump) moves out to their mean; a vertex is never pulled in, open
+    edges stay."""
+    vs = [v for v in verts if not v.is_boundary and v.link_edges]
+    for _ in range(iters):
+        bm.normal_update()
+        moves = []
+        for v in vs:
+            c = Vector((0, 0, 0))
+            for e in v.link_edges:
+                c += e.other_vert(v).co
+            c /= len(v.link_edges)
+            if (c - v.co).dot(v.normal) > 0:
+                moves.append((v, c))
+        for v, c in moves:
+            v.co = v.co.lerp(c, 0.7)
+    bm.normal_update()
+
+
 def body_tree(human, pts, dom):
     """A BVH of the body's skin faces (no helper, no hand or head), for the clearance check of a garment."""
     from mathutils.bvhtree import BVHTree
@@ -338,6 +362,125 @@ def settle(bm, tree, iters, clear, keep_z=None):
 
 
 # ---------------------------------------------------------------------------------------------------------------- kurta
+# Run 3 (orchestrator at 2 m: a wide boat neck with no collar, a placket only painted): the band collar stands
+# COLLAR_H_M on the neck's opening, leaning COLLAR_IN_M in to hug the neck, lower at the front (COLLAR_FRONT of its
+# height within about 13 degrees of the front middle, where its two ends meet over the placket). The placket is a strip
+# PLACKET_W_M wide and PLACKET_L_M long down the front middle, PLACKET_RISE_M proud of the kurta with its side walls sunk
+# PLACKET_SINK_M into it (no gap shows when the body bends), with BUTTONS round buttons (BUTTON_R_M) on it.
+COLLAR_H_M = 0.032
+COLLAR_IN_M = 0.004
+COLLAR_FRONT = 0.45
+PLACKET_W_M = 0.032
+PLACKET_L_M = 0.24
+PLACKET_RISE_M = 0.0028
+PLACKET_SINK_M = 0.002
+BUTTONS = (0.045, 0.115, 0.185)
+BUTTON_R_M = 0.0048
+# a body index for the detail pieces (placket, buttons): not a body vertex, and its open edges are not openings
+DETAIL_SRC = -2
+
+
+def collar(bm, src, g):
+    """A band collar standing on the highest open loop (the neck's opening), faced outward. Returns {zNeckFront,
+    collarH, collarVerts}."""
+    loops = boundary_loops(bm)
+    neck = max(loops, key=lambda l: sum(v.co.z for v in l) / len(l))
+    n = len(neck)
+    cx = sum(v.co.x for v in neck) / n
+    cy = sum(v.co.y for v in neck) / n
+    h0 = float(g.get('collar_h', COLLAR_H_M))
+    front = min(neck, key=lambda v: v.co.y)
+    tops = []
+    for v in neck:
+        a = math.atan2(v.co.x - cx, -(v.co.y - cy))
+        h = h0 * (1 - COLLAR_FRONT * math.exp(-(a / 0.22) ** 2))
+        d = Vector((cx - v.co.x, cy - v.co.y, 0))
+        d = d.normalized() if d.length > 1e-6 else Vector((0, 0, 0))
+        t = bm.verts.new(v.co + Vector((0, 0, h)) + d * COLLAR_IN_M)
+        t[src] = -1
+        tops.append(t)
+    closed = neck[0] in [x for e in neck[-1].link_edges for x in e.verts]
+    for i in range(n if closed else n - 1):
+        j = (i + 1) % n
+        try:
+            f = bm.faces.new((neck[i], neck[j], tops[j], tops[i]))
+        except ValueError:
+            continue
+        f.normal_update()
+        c = f.calc_center_median()
+        if f.normal.dot(Vector((c.x - cx, c.y - cy, 0))) < 0:
+            f.normal_flip()
+    bm.normal_update()
+    return {'zNeckFront': front.co.z, 'collarH': h0, 'collarVerts': n}
+
+
+def placket(bm, src, z_front, g):
+    """The raised placket and its buttons down the front middle from the neckline, laid on the kurta's front surface
+    by rays from the front. Returns {placketTris}."""
+    from mathutils.bvhtree import BVHTree
+    tree = BVHTree.FromBMesh(bm)
+    w = PLACKET_W_M / 2
+    rows = 10
+    z0 = z_front - 0.006
+
+    def hit(x, z):
+        loc, nrm, _, _ = tree.ray_cast(Vector((x, -1.0, z)), Vector((0, 1, 0)))
+        if loc is None:
+            return None, None
+        return loc, (nrm if nrm.y < 0 else -nrm)
+
+    def vert(co):
+        v = bm.verts.new(co)
+        v[src] = DETAIL_SRC
+        return v
+    grid = []
+    for k in range(rows + 1):
+        z = z0 - PLACKET_L_M * k / rows
+        row = []
+        for x, rise in ((-w, -PLACKET_SINK_M), (-w, PLACKET_RISE_M), (0.0, PLACKET_RISE_M + 0.0004), (w, PLACKET_RISE_M), (w, -PLACKET_SINK_M)):
+            p, nr = hit(x, z)
+            if p is None:
+                row = None
+                break
+            row.append(vert(p + nr * rise))
+        if row is None:
+            break
+        grid.append(row)
+
+    def face(vs, out):
+        f = bm.faces.new(vs)
+        f.normal_update()
+        if f.normal.dot(out) < 0:
+            f.normal_flip()
+    for a, b in zip(grid, grid[1:]):
+        for i in range(4):
+            out = Vector((-1, 0, 0)) if i == 0 else (Vector((1, 0, 0)) if i == 3 else Vector((0, -1, 0)))
+            face((a[i], a[i + 1], b[i + 1], b[i]), out)
+    if len(grid) >= 2:
+        face(tuple(grid[0]), Vector((0, 0, 1)))
+        face(tuple(grid[-1]), Vector((0, 0, -1)))
+    # the buttons: a disc on the placket, its side sunk into it
+    for bz in BUTTONS:
+        p, nr = hit(0.0, z0 - bz)
+        if p is None:
+            continue
+        ax = nr.cross(Vector((0, 0, 1))).normalized()
+        ay = nr.cross(ax).normalized()
+        top, foot = [], []
+        for k in range(8):
+            a = 2 * math.pi * k / 8
+            r = ax * math.cos(a) + ay * math.sin(a)
+            top.append(vert(p + nr * (PLACKET_RISE_M + 0.0022) + r * BUTTON_R_M))
+            foot.append(vert(p + nr * (PLACKET_RISE_M - 0.001) + r * (BUTTON_R_M + 0.0004)))
+        face(tuple(top), nr)
+        for k in range(8):
+            j = (k + 1) % 8
+            c = (top[k].co + top[j].co) / 2 - p
+            face((foot[k], foot[j], top[j], top[k]), c - nr * c.dot(nr))
+    bm.normal_update()
+    return {'placketRows': len(grid), 'buttons': len(BUTTONS)}
+
+
 def kurta(human, rig, pts, dom, g):
     hip = bone(rig, 'thigh_l')
     knee = bone(rig, 'calf_l')
@@ -348,8 +491,9 @@ def kurta(human, rig, pts, dom, g):
     keep = {i for i, b in enumerate(dom) if b in TORSO + ARM and pts[i].z > z_cut - 0.05}
     bm, src = region_mesh(human, pts, keep)
     cut(bm, Vector((0, 0, z_cut)), Vector((0, 0, -1)))
-    # the neckline: lower at the front (-Y) than at the back
-    cut(bm, Vector((0, neck.y, neck.z - 0.035)), Vector((0, -0.45, 1)).normalized())
+    # the neckline: lower at the front (-Y) than at the back. Run 3 (orchestrator at 2 m: a wide boat neck): the plane
+    # at the neck's base, so the opening is the neck's own round and the band collar stands on it
+    cut(bm, Vector((0, neck.y, neck.z + float(g.get('neck_over_base', 0.0)))), Vector((0, -0.3, 1)).normalized())
     for s in ('l', 'r'):
         el, wr = bone(rig, 'lowerarm_' + s), bone(rig, 'hand_' + s)
         d = (wr - el).normalized()
@@ -366,7 +510,8 @@ def kurta(human, rig, pts, dom, g):
             return 0.018
         if b.startswith('clavicle') or b == 'neck_01':
             return 0.006
-        return 0.012 if co.z > z_chest else 0.016
+        # run 3: the chest stands further off, so the smoothing takes the pecs and nipples out of the cloth
+        return 0.016 if co.z > z_chest else 0.016
     ease_out(bm, src, dom, amount)
     # hang: below the chest a torso vertex stands as far from the body's axis as the farthest torso vertex above it (up
     # to the chest) in its direction, plus the hang ease, so the cloth falls from the chest and the belly, not into the waist
@@ -398,6 +543,8 @@ def kurta(human, rig, pts, dom, g):
                 d.normalize()
                 v.co.x, v.co.y = d.x * rr, axis_y + d.y * rr
     convex_slabs([v for v in bm.verts if v[src] >= 0 and dom[v[src]] in TORSO and v.co.z < z_chest], (0.0, axis_y), add=0.002)
+    # run 3: the chest too (the sternum's hollow and the crease under the pecs bridged), below the shoulders' slope
+    convex_slabs([v for v in bm.verts if v[src] >= 0 and dom[v[src]] in TORSO and z_chest <= v.co.z < neck.z - 0.07], (0.0, axis_y), add=0.0)
     bm.normal_update()
     # the skirt: rings lofted from the hip edge to the hem, a little A-line, never inside the legs' envelope plus ease
     loops = boundary_loops(bm)
@@ -411,6 +558,24 @@ def kurta(human, rig, pts, dom, g):
     # the slit columns: the loop vertices nearest the body's sides (+X and -X)
     s_a = min(range(n), key=lambda i: abs(math.atan2(hip_loop[i].co.y - axis_y, hip_loop[i].co.x)))
     s_b = min(range(n), key=lambda i: abs(abs(math.atan2(hip_loop[i].co.y - axis_y, hip_loop[i].co.x)) - math.pi))
+    # run 3 (a pleat at the back centre's hem): the hip cut doubles back in the gluteal cleft, so two walk neighbours
+    # there pointed one way and their rings folded. The ring directions are the walk's angles made monotonic and
+    # eased with their neighbours; the radii are eased the same way
+    angs = [math.atan2(v.co.y - axis_y, v.co.x) for v in hip_loop]
+    un = [angs[0]]
+    for a in angs[1:]:
+        d = (a - un[-1] + math.pi) % (2 * math.pi) - math.pi
+        un.append(un[-1] + d)
+    sgn = 1.0 if un[-1] - un[0] + ((angs[0] - angs[-1] + math.pi) % (2 * math.pi) - math.pi) >= 0 else -1.0
+    mono = [un[0]]
+    for a in un[1:]:
+        mono.append(a if (a - mono[-1]) * sgn > 1e-3 else mono[-1] + sgn * 1e-3)
+    for _ in range(3):
+        mono = [mono[0]] + [(mono[i - 1] + 2 * mono[i] + mono[i + 1]) / 4 for i in range(1, n - 1)] + [mono[-1]]
+    dirs = [Vector((math.cos(a), math.sin(a), 0)) for a in mono]
+    r0s = [math.hypot(v.co.x, v.co.y - axis_y) for v in hip_loop]
+    for _ in range(3):
+        r0s = [max(r0s[i], (r0s[i - 1] + 2 * r0s[i] + r0s[(i + 1) % n]) / 4) for i in range(n)]
     prev = list(hip_loop)
     prev_split = {}
     skirt_faces = []
@@ -423,14 +588,16 @@ def kurta(human, rig, pts, dom, g):
             b = ang(p)
             env[b] = max(env[b], math.hypot(p.x, p.y - axis_y))
         ring = []
-        gap = float(g.get('slit_gap', 0.006)) * (0.5 + t)
-        for v in hip_loop:
-            d = Vector((v.co.x, v.co.y - axis_y, 0))
-            r0 = d.length
-            d.normalize()
-            b = ang(v.co)
+        # run 3: a narrow slit (it read as a torn hole at 1.2 to 1.8 cm): its two hemmed edges stand 2 to 4 mm apart
+        gap = float(g.get('slit_gap', 0.0015)) * (0.8 + t)
+        for i0, v in enumerate(hip_loop):
+            d = dirs[i0].copy()
+            r0 = r0s[i0]
+            b = ang(Vector((d.x, axis_y + d.y, 0)))
             r = max(r0 * (1 + flare * t), env[b] + 0.035, env[(b + 1) % bins] + 0.035, env[(b - 1) % bins] + 0.035)
-            ring.append(bm.verts.new((d.x * r, axis_y + d.y * r, z)))
+            nv = bm.verts.new((d.x * r, axis_y + d.y * r, z))
+            nv[src] = -1
+            ring.append(nv)
         split = {}
         if z < slit_top - 1e-4:
             for s in (s_a, s_b):
@@ -438,6 +605,7 @@ def kurta(human, rig, pts, dom, g):
                 # the panel left of the column keeps the ring vertex, the right one the twin: each moves toward its own
                 lft, rgt = ring[(s - 1) % n].co, ring[(s + 1) % n].co
                 twin = bm.verts.new(v.co + (rgt - v.co).normalized() * gap)
+                twin[src] = -1
                 v.co = v.co + (lft - v.co).normalized() * gap
                 split[s] = twin
         for i in range(n):
@@ -453,21 +621,39 @@ def kurta(human, rig, pts, dom, g):
         prev, prev_split = ring, split
     orient_like_body(bm, src, g['_nrm'])
     settle(bm, g['_body'], int(g.get('smooth', 12)), float(g.get('clear_m', 0.010)), keep_z=None)
-    # the hem bands: the skirt hem, the cuffs and the neck (the neck gets a band collar standing up instead)
+    fill_dips(bm, [v for v in bm.verts if v.co.z > z_cut], 30)
+    # run 3: the standing band collar on the neck's opening (its top edge then gets a hem band like every opening)
+    info_collar = collar(bm, src, g)
+    # the hem bands: the skirt hem and slits, the cuffs and the collar's top
     loops = boundary_loops(bm)
     hems = 0
+    opens = []
     for loop in loops:
         zc = sum(v.co.z for v in loop) / len(loop)
         closed = loop[0] in [x for e in loop[-1].link_edges for x in e.verts]
         # run 2: the skirt hem (the slits make it one open walk) is level and its band turns straight up
         skirt_hem = zc < z_cut - 0.05
+        ups = None
         if skirt_hem:
-            z = sum(v.co.z for v in loop) / len(loop)
+            # run 3 (orchestrator at 2 m: the slits read as torn holes): the skirt's walk runs along the hem and up and
+            # down each slit; run 2 levelled the whole walk to its mean z, which pulled the slit edges down into the
+            # hem. Only the hem's own vertices are levelled (at the hem's z) and turn their band straight up; a slit
+            # edge keeps its height and turns its band in across the panel, so each slit is a narrow hemmed opening
+            low = [v for v in loop if v.co.z < z_hem + 0.02]
+            z = sum(v.co.z for v in low) / max(1, len(low))
+            ups = []
             for v in loop:
-                v.co.z = z
-        hem_band(bm, loop, [Vector((0, 0, 1))] * len(loop) if skirt_hem else None, closed)
+                if v.co.z < z_hem + 0.02:
+                    v.co.z = z
+            # each band turns along its own surface (a band turned straight up poked out where the A-line skirt
+            # narrows above the hem: pale notches along it)
+            ups = [into_surface(v) for v in loop]
+        hem_band(bm, loop, ups, closed)
         hems += 1
-    info = {'zCut': z_cut, 'zHem': z_hem, 'slitTop': slit_top, 'zChest': z_chest, 'hems': hems}
+        opens.append([len(loop), bool(closed), round(zc, 3)])
+    # run 3: the raised placket with its buttons (geometry, not paint)
+    info_placket = placket(bm, src, info_collar['zNeckFront'], g)
+    info = {'zCut': z_cut, 'zHem': z_hem, 'slitTop': slit_top, 'zChest': z_chest, 'hems': hems, 'openings': opens, **info_collar, **info_placket}
     return bm, src, info
 
 
@@ -614,7 +800,8 @@ def to_object(bm, name):
 def delete_group(human, bm, src, pts, depth):
     """A vertex group on the body of the skin well inside the garment: the region's own body vertices whose distance to
     the garment's open edges is over `depth` (m). The cover pass of mh_dress.mjs finds the rest on every body."""
-    edge = [v.co.copy() for loop in boundary_loops(bm) for v in loop]
+    # run 3: the placket's and buttons' open edges are not openings of the garment
+    edge = [v.co.copy() for loop in boundary_loops(bm) if all(v[src] != DETAIL_SRC for v in loop) for v in loop]
     from mathutils.kdtree import KDTree
     kd = KDTree(max(1, len(edge)))
     for i, c in enumerate(edge):
