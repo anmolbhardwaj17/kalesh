@@ -388,7 +388,7 @@ TUCK_REACH_M = 0.04
 TUCK_HEM_M = 0.01
 
 
-def tuck(clothes):
+def tuck(clothes, rig=None):
     for outer in clothes:
         lo = layer_of(outer)
         inner = [c for c in clothes if layer_of(c) < lo]
@@ -396,7 +396,9 @@ def tuck(clothes):
             continue
         ow = outer.matrix_world
         pts = [ow @ v.co for v in outer.data.vertices]
-        tree = BVHTree.FromPolygons(pts, [list(p.vertices) for p in outer.data.polygons])
+        # P2-712 run 4: a lined skirt's lining faces the body; the inner garment tucks behind its outside only
+        keep_f = outward_polys(outer, rig) if rig else list(range(len(outer.data.polygons)))
+        tree = BVHTree.FromPolygons(pts, [list(outer.data.polygons[k].vertices) for k in keep_f])
         bm = bmesh.new()
         bm.from_mesh(outer.data)
         hem = set()
@@ -408,6 +410,9 @@ def tuck(clothes):
                     opened.setdefault(f.index, []).append((e.verts[0].index, e.verts[1].index))
         bm.free()
         raw = bool(outer.get('kalesh_raw'))
+        # P2-712 run 4: 8 and 12 mm behind a lined skirt were tried for the old body's pale patches at the hip cut: they
+        # grew (the tuck is not their cause), so the tuck stays TUCK_M
+        tm = TUCK_M
         kd = KDTree(max(1, len(hem)))
         for i in hem:
             kd.insert(pts[i], i)
@@ -425,7 +430,7 @@ def tuck(clothes):
                     # an inner vertex past the hem (its nearest outer point on an open edge) stays, so nothing dents
                     # below the hem
                     past = False
-                    for a, b in opened.get(hit[2], ()):
+                    for a, b in opened.get(keep_f[hit[2]], ()):
                         p, t = intersect_point_line(hit[0], pts[a], pts[b])
                         if 0.0 <= t <= 1.0 and (p - hit[0]).length < ON_EDGE_M:
                             past = True
@@ -435,8 +440,8 @@ def tuck(clothes):
                 elif hem and kd.find(hit[0])[2] < TUCK_HEM_M:
                     continue
                 d = (co - hit[0]).dot(hit[1])
-                if d > -TUCK_M:
-                    v.co = inv @ (co - hit[1] * (d + TUCK_M))
+                if d > -tm:
+                    v.co = inv @ (co - hit[1] * (d + tm))
             c.data.update()
 
 
@@ -869,6 +874,130 @@ def skirt_weights(c, rig):
     return done
 
 
+# P2-712 run 4 (orchestrator at 2 m: the heavy body's back had a wide horizontal bulge at the hip cut, like a belt roll):
+# the kurta is authored on the male body, where its torso hangs straight from the chest. MPFB fits each vertex to the
+# skin under it, so on a heavy body the waist's roll of fat pushed the cloth out and the hips under it let it fall back
+# in: a roll with a crease under it, and a pleat down the back where the skirt followed the deeper gluteal cleft. Cloth
+# hangs from the widest point above it: below the chest each column of the garment (HANG_BINS directions about the
+# body's axis, HANG_SLICE_M slices) stands at least as far out as the farthest cloth above it in that direction. The
+# move of a slice is the same for every vertex in it (the lining and the turned edges move with their face), eased
+# over the neighbouring directions; the sleeves (arm weighted vertices) are left as they are.
+HANG_BINS = 72
+HANG_SLICE_M = 0.01
+PEAK_BAND_M = 0.14
+PEAK_M = 0.0015
+
+
+def rehang(c, rig):
+    if c.data.shape_keys:
+        select_only([c], c)
+        bpy.ops.object.shape_key_remove(all=True, apply_mix=True)
+    mw = c.matrix_world
+    inv = mw.inverted()
+    bones = rig.data.bones
+    hl = rig.matrix_world @ bones['thigh_l'].head_local
+    hr = rig.matrix_world @ bones['thigh_r'].head_local
+    z_chest = (rig.matrix_world @ bones['spine_03'].head_local).z + 0.12
+    names = {g.index: g.name for g in c.vertex_groups}
+    pts = [mw @ v.co for v in c.data.vertices]
+    arm = []
+    for v in c.data.vertices:
+        ws = {names.get(g.group, ''): g.weight for g in v.groups}
+        a = sum(w for k, w in ws.items() if k.startswith(('upperarm', 'lowerarm', 'hand')))
+        arm.append(a > 0.5 * max(1e-6, sum(ws.values())))
+    torso = [i for i, p in enumerate(pts) if p.z < z_chest and not arm[i]]
+    if not torso:
+        return 0
+    cx = (hl.x + hr.x) / 2
+    mid = [pts[i].y for i in torso if pts[i].z > (hl.z + hr.z) / 2 - 0.04]
+    cy = sum(mid) / max(1, len(mid))
+
+    def cell(p):
+        a = math.atan2(p.y - cy, p.x - cx)
+        return int(((a + math.pi) / (2 * math.pi)) * HANG_BINS) % HANG_BINS, int(math.floor((z_chest - p.z) / HANG_SLICE_M))
+    rad = {i: math.hypot(pts[i].x - cx, pts[i].y - cy) for i in torso}
+    cells = {i: cell(pts[i]) for i in torso}
+    rmax = {}
+    for i in torso:
+        k = cells[i]
+        rmax[k] = max(rmax.get(k, 0.0), rad[i])
+    # the nipples: a point peak (a few vertices of the skin's dense nipple) under the chest line hung a cone of cloth
+    # with a V crease under it. In the top PEAK_BAND_M a vertex more than PEAK_M past the median of its neighbouring
+    # cells (7 directions, 3 slices) is taken back to it first
+    clipped = 0
+    for i in torso:
+        b, k = cells[i]
+        if k * HANG_SLICE_M > PEAK_BAND_M:
+            continue
+        near = sorted(rmax[(bb % HANG_BINS, kk)] for bb in range(b - 3, b + 4) for kk in (k - 1, k, k + 1) if (bb % HANG_BINS, kk) in rmax)
+        ref = near[len(near) // 2] + PEAK_M
+        if rad[i] > ref:
+            p = pts[i]
+            u = Vector((p.x - cx, p.y - cy, 0.0)).normalized()
+            pts[i] = Vector((cx + u.x * ref, cy + u.y * ref, p.z))
+            c.data.vertices[i].co = inv @ pts[i]
+            rad[i] = ref
+            clipped += 1
+    rmax = {}
+    for i in torso:
+        k = cells[i]
+        rmax[k] = max(rmax.get(k, 0.0), rad[i])
+    depth = max(k[1] for k in rmax) + 1
+    delta = {}
+    for b in range(HANG_BINS):
+        env = 0.0
+        for k in range(depth):
+            r = rmax.get((b, k))
+            if r is None:
+                continue
+            env = max(env, r)
+            delta[(b, k)] = env - r
+    moved = 0
+    for i in torso:
+        b, k = cells[i]
+        # eased over the neighbouring directions and slices (a slice's own step read as a line across the back)
+        ds = [delta[(bb % HANG_BINS, kk)] for bb in (b - 1, b, b + 1) for kk in (k - 1, k, k + 1) if (bb % HANG_BINS, kk) in delta]
+        d = (delta.get((b, k), 0.0) * 3 + sum(ds)) / (3 + len(ds))
+        if d < 5e-4:
+            continue
+        p = pts[i]
+        u = Vector((p.x - cx, p.y - cy, 0.0))
+        if u.length < 1e-6:
+            continue
+        u.normalize()
+        pts[i] = p + u * d
+        c.data.vertices[i].co = inv @ pts[i]
+        moved += 1
+    c.data.update()
+    return moved
+
+
+def outward_polys(c, rig):
+    """(P2-712 run 4) The faces of a lined skirt garment less its lining and turned edges (a face below the hip cut
+    whose normal does not point out from the body's axis): the tuck pushes an inner garment behind the outside of the
+    cloth only, and the pyjama under the hem is never pulled up into its edge."""
+    if not c.get('kalesh_skirt'):
+        return list(range(len(c.data.polygons)))
+    mw = c.matrix_world
+    rot = mw.to_3x3()
+    bones = rig.data.bones
+    hl = rig.matrix_world @ bones['thigh_l'].head_local
+    hr = rig.matrix_world @ bones['thigh_r'].head_local
+    z_cut = (hl.z + hr.z) / 2 - 0.04 + 0.01
+    cx, cy = (hl.x + hr.x) / 2, (hl.y + hr.y) / 2
+    out = []
+    for p in c.data.polygons:
+        ctr = mw @ p.center
+        n = (rot @ p.normal).normalized()
+        u = Vector((ctr.x - cx, ctr.y - cy, 0.0))
+        # the lining (in) and the hem's turned strip (down) below the hip cut; the skirt's outside, and the slits' side
+        # strips, stay (without the slit sides the pyjama at an old body's hip came through beside each slit top)
+        if ctr.z < z_cut and u.length > 1e-6 and (n.dot(u.normalized()) < -0.05 or n.z < -0.6):
+            continue
+        out.append(p.index)
+    return out
+
+
 def dress(body, outfit, extra=None, probe=False, keep=None):
     t0 = time.time()
     human, rig = recreate(body['settings'])
@@ -889,14 +1018,17 @@ def dress(body, outfit, extra=None, probe=False, keep=None):
         # flared the hem); its poke clearance comes from the skin sunk under it (sink) and the inner garment tucked
         # behind it (tuck)
         c['kalesh_raw'] = bool(g.get('raw'))
+        c['kalesh_skirt'] = bool(g.get('skirt'))
         if g.get('skirt'):
+            # run 4: the cloth hangs from the widest point above it on every body (rehang), then the skirt's weights
+            rehang(c, rig)
             skirt_weights(c, rig)
         if not c['kalesh_raw']:
             smooth_hems(c)
             push(c, g['slot'], human)
         clothes.append(c)
     face = [] if probe else add_face(human, outfit.get('face', []))
-    tuck(clothes)
+    tuck(clothes, rig)
     flared = flare(clothes)
     # the body's shape keys (MPFB's macro targets) are baked into its rest so the masks can be applied
     select_only([human], human)

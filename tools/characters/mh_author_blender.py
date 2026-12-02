@@ -332,6 +332,159 @@ def body_tree(human, pts, dom):
     return BVHTree.FromPolygons(pts, polys)
 
 
+def smooth_body_tree(human, pts, dom, iters=8):
+    """Run 4 (orchestrator at 2 m: nipple dimples on the kurta's front): the clearance a settle lifts the cloth to was
+    measured from the skin itself, so the cloth stood 10 mm off each nipple's tip and showed it as a small peak with a
+    crease round it. Cloth spans the chest's small bumps: the torso's skin (TORSO bones) is smoothed `iters` times
+    (Laplacian, half a step) before the tree is built; the arms and legs keep their own skin. A convex torso shrinks
+    about 2 mm, inside the 10 mm clearance."""
+    from mathutils.bvhtree import BVHTree
+    skin = {i for i, b in enumerate(dom) if b and not b.startswith('hand') and b != 'head'}
+    soft = {i for i in skin if dom[i] in TORSO}
+    adj = {i: [] for i in soft}
+    for e in human.data.edges:
+        a, b = e.vertices
+        if a in adj and b in skin:
+            adj[a].append(b)
+        if b in adj and a in skin:
+            adj[b].append(a)
+    sp = [p.copy() for p in pts]
+    for _ in range(iters):
+        new = {}
+        for i, ns in adj.items():
+            if ns:
+                c = Vector((0, 0, 0))
+                for j in ns:
+                    c += sp[j]
+                new[i] = sp[i].lerp(c / len(ns), 0.5)
+        for i, c in new.items():
+            sp[i] = c
+    polys = [list(p.vertices) for p in human.data.polygons if all(i in skin for i in p.vertices)]
+    return BVHTree.FromPolygons(sp, polys)
+
+
+# Run 4 (orchestrator at 2 m: pale fragments along the slit edges and at the hem corners): the skirt was one sided
+# (the crowd body culls back faces) and its hem bands covered only 3 cm inside each edge, so where the stride opened a
+# slit, or a corner turned, the eye looked through the cloth's inside at the pyjama. The skirt now has a lining: every
+# skirt face doubled LINING_IN_M inside, facing the body, joined to the outer face by a turned edge strip along the hem
+# and both sides of each slit (the cloth's thickness, facing out of the opening). Its vertices carry DETAIL_SRC so its
+# open top (inside, at the hip cut) is not an opening of the garment.
+LINING_IN_M = 0.004
+
+
+def lining(bm, faces, walk, closed, ups):
+    """Doubles `faces` LINING_IN_M inside (reversed, facing the body) and joins the open `walk` (the skirt's hem and
+    slits) to its twin by a strip facing out of the opening (-`ups`). Returns (lining faces, strip faces)."""
+    src = bm.verts.layers.int.get('src')
+    bm.normal_update()
+    fs = [f for f in faces if f.is_valid]
+    twin = {}
+    for f in fs:
+        for v in f.verts:
+            if v not in twin:
+                nv = bm.verts.new(v.co - v.normal * LINING_IN_M)
+                nv[src] = DETAIL_SRC
+                twin[v] = nv
+    inner = []
+    for f in fs:
+        try:
+            inner.append(bm.faces.new([twin[v] for v in reversed(list(f.verts))]))
+        except ValueError:
+            pass
+    strip = []
+    n = len(walk)
+    for i in range(n if closed else n - 1):
+        j = (i + 1) % n
+        a, b = walk[i], walk[j]
+        if a not in twin or b not in twin:
+            continue
+        try:
+            q = bm.faces.new((a, b, twin[b], twin[a]))
+        except ValueError:
+            continue
+        q.normal_update()
+        if q.normal.dot(-(ups[i] + ups[j])) < 0:
+            q.normal_flip()
+        strip.append(q)
+    bm.normal_update()
+    return inner, strip
+
+
+def hang_down(verts, centre, z_top, z_low, bins=72, slice_m=0.01):
+    """Cloth hangs from the widest point above it: each vertex of `verts` between z_low and z_top stands at least as
+    far from `centre` (x, y) as the farthest of `verts` above it (up to z_top) in its direction (`bins` directions,
+    `slice_m` slices; the move eased over the neighbouring directions). Returns the vertices moved."""
+    cx, cy = centre
+    vs = [v for v in verts if z_low <= v.co.z <= z_top]
+    cell = lambda co: (int(((math.atan2(co.y - cy, co.x - cx) + math.pi) / (2 * math.pi)) * bins) % bins, int(math.floor((z_top - co.z) / slice_m)))
+    rmax = {}
+    for v in vs:
+        k = cell(v.co)
+        rmax[k] = max(rmax.get(k, 0.0), math.hypot(v.co.x - cx, v.co.y - cy))
+    if not rmax:
+        return 0
+    # a point peak (the nipples' dense skin) is taken back to the median of its neighbouring cells first, so the
+    # cloth does not hang a cone from it (mh_dress_blender.py rehang does the same on every body)
+    for v in vs:
+        b, k = cell(v.co)
+        if k * slice_m > 0.14:
+            continue
+        near = sorted(rmax[(bb % bins, kk)] for bb in range(b - 3, b + 4) for kk in (k - 1, k, k + 1) if (bb % bins, kk) in rmax)
+        ref = near[len(near) // 2] + 0.0015
+        u = Vector((v.co.x - cx, v.co.y - cy, 0.0))
+        if u.length > ref:
+            u.normalize()
+            v.co.x, v.co.y = cx + u.x * ref, cy + u.y * ref
+    rmax = {}
+    for v in vs:
+        k = cell(v.co)
+        rmax[k] = max(rmax.get(k, 0.0), math.hypot(v.co.x - cx, v.co.y - cy))
+    depth = max(k[1] for k in rmax) + 1
+    delta = {}
+    for b in range(bins):
+        env = 0.0
+        for k in range(depth):
+            r = rmax.get((b, k))
+            if r is None:
+                continue
+            env = max(env, r)
+            delta[(b, k)] = env - r
+    moved = 0
+    for v in vs:
+        b, k = cell(v.co)
+        ds = [delta[(bb % bins, k)] for bb in (b - 1, b, b + 1) if (bb % bins, k) in delta]
+        d = (delta.get((b, k), 0.0) * 2 + sum(ds)) / (2 + len(ds))
+        u = Vector((v.co.x - cx, v.co.y - cy, 0.0))
+        if d < 5e-4 or u.length < 1e-6:
+            continue
+        v.co += u.normalized() * d
+        moved += 1
+    return moved
+
+
+def relax(bm, verts, iters, tree, clear):
+    """Laplacian smoothing (half a step, open edges held) of `verts` only, then each lifted to `clear` m off the skin
+    of `tree` where it came closer."""
+    vs = [v for v in verts if not v.is_boundary and v.link_edges]
+    for _ in range(iters):
+        new = {}
+        for v in vs:
+            c = Vector((0, 0, 0))
+            for e in v.link_edges:
+                c += e.other_vert(v).co
+            new[v] = v.co.lerp(c / len(v.link_edges), 0.5)
+        for v, c in new.items():
+            v.co = c
+    for v in vs:
+        hit = tree.find_nearest(v.co)
+        if hit[0] is not None:
+            h = (v.co - hit[0]).dot(hit[1])
+            if h < clear:
+                v.co += hit[1] * (clear - h)
+    bm.normal_update()
+    return len(vs)
+
+
 def settle(bm, tree, iters, clear, keep_z=None):
     """Cloth does not show the muscles under it: the garment is smoothed (Laplacian, open edges held) and then every
     vertex is lifted to `clear` m off the skin along the skin's normal where it came closer, twice."""
@@ -620,14 +773,24 @@ def kurta(human, rig, pts, dom, g):
             skirt_faces.append(bm.faces.new((pa, pb, b2, a)))
         prev, prev_split = ring, split
     orient_like_body(bm, src, g['_nrm'])
-    settle(bm, g['_body'], int(g.get('smooth', 12)), float(g.get('clear_m', 0.010)), keep_z=None)
+    # run 4: the clearance from the torso's smoothed skin (no nipples, no navel), see smooth_body_tree
+    settle(bm, g.get('_body_soft') or g['_body'], int(g.get('smooth', 12)), float(g.get('clear_m', 0.010)), keep_z=None)
+    # run 4 (orchestrator at 2 m: nipple dimples on the front): the hang starts at the chest line, which runs through
+    # the nipples, so they stood 6 mm proud of the cloth round them. The chest's band (8 cm either side of the line,
+    # the front and sides) is relaxed both ways, then lifted back to the clearance off the smoothed skin
+    relax(bm, [v for v in bm.verts if v[src] >= 0 and dom[v[src]] in TORSO and abs(v.co.z - z_chest) < 0.08 and v.co.y < axis_y + 0.02],
+          20, g.get('_body_soft') or g['_body'], float(g.get('clear_m', 0.010)))
     fill_dips(bm, [v for v in bm.verts if v.co.z > z_cut], 30)
+    # run 4: the settle's smoothing let the cloth back into the crease under the pecs (7 mm under the line from the
+    # nipples to the belly): below the chest line the torso hangs again from the farthest cloth above it
+    hang_down([v for v in bm.verts if v[src] >= 0 and dom[v[src]] in TORSO], (0.0, axis_y), z_chest + 0.02, z_cut)
     # run 3: the standing band collar on the neck's opening (its top edge then gets a hem band like every opening)
     info_collar = collar(bm, src, g)
     # the hem bands: the skirt hem and slits, the cuffs and the collar's top
     loops = boundary_loops(bm)
     hems = 0
     opens = []
+    lined = [0, 0]
     for loop in loops:
         zc = sum(v.co.z for v in loop) / len(loop)
         closed = loop[0] in [x for e in loop[-1].link_edges for x in e.verts]
@@ -648,12 +811,16 @@ def kurta(human, rig, pts, dom, g):
             # each band turns along its own surface (a band turned straight up poked out where the A-line skirt
             # narrows above the hem: pale notches along it)
             ups = [into_surface(v) for v in loop]
-        hem_band(bm, loop, ups, closed)
+            # run 4: the skirt is lined (see lining); the strip at its hem and slits is the turned edge
+            lin, strip = lining(bm, skirt_faces, loop, closed, ups)
+            lined = [len(lin), len(strip)]
+        else:
+            hem_band(bm, loop, ups, closed)
         hems += 1
         opens.append([len(loop), bool(closed), round(zc, 3)])
     # run 3: the raised placket with its buttons (geometry, not paint)
     info_placket = placket(bm, src, info_collar['zNeckFront'], g)
-    info = {'zCut': z_cut, 'zHem': z_hem, 'slitTop': slit_top, 'zChest': z_chest, 'hems': hems, 'openings': opens, **info_collar, **info_placket}
+    info = {'zCut': z_cut, 'zHem': z_hem, 'slitTop': slit_top, 'zChest': z_chest, 'hems': hems, 'openings': opens, 'lining': lined, **info_collar, **info_placket}
     return bm, src, info
 
 
@@ -824,6 +991,8 @@ def main():
         g['_nrm'] = nrm
         dom = dominant(human)
         g['_body'] = body_tree(human, pts, dom)
+        if g['kind'] == 'kurta':
+            g['_body_soft'] = smooth_body_tree(human, pts, dom)
         bm, src, info = (kurta if g['kind'] == 'kurta' else pyjama)(human, rig, pts, dom, g)
         islands = uv_layout(bm, rig, g['kind'], float(g.get('m', 2.0)))
         dg_name, dg_n = delete_group(human, bm, src, pts, float(g.get('delete_depth', 0.05)))

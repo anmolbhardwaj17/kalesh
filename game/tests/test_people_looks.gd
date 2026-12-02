@@ -193,7 +193,9 @@ func test_street_swap_dresses_everyone_and_drops_nobody() -> void:
 		bands[cell] = int(bands.get(cell, 0)) + 1
 		if bool(p.get("gap", false)):
 			gap_looks[str(p.look)] = int(gap_looks.get(str(p.look), 0)) + 1
-			t.ok(str(p.outfit) == "o1f" or str(p.outfit) == "o1m", "a gap person wears the plain outfit (%s)" % row)
+			# P2-712 run 4: a man's v1 kurta wears the authored kurta-pyjama (o8m)
+			var want := "o8m" if str(p.sex) == "m" and str(p.look) == "kurta" else ("o1f" if str(p.sex) == "f" else "o1m")
+			t.ok(str(p.outfit) == want, "a gap person wears %s (%s on %s)" % [want, str(p.look), row])
 	print("SWAP 15:00 pd01: women %d of %d, cells %s, gap looks %s" % [women, n, str(bands), str(gap_looks)])
 	t.ok(bad.is_empty(), "every street person wears a dressed street row: %s" % str(bad.slice(0, 5)))
 	t.ok(float(women) / n > 0.3, "women keep their afternoon share (%.2f, who says 0.35)" % (float(women) / n))

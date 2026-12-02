@@ -5,6 +5,13 @@
 // with its buttons, the band collar, the side slits' stitched edges and the hem stitches. tools/characters/mh_cloth.mjs
 // turns it into the cloth array layer (its luma gives the normal and the occlusion; wardrobe.json cloth.fabric lays the
 // cotton weave over it).
+// Run 4 (orchestrator at 2 m: the cloth smooth like plastic, almost no folds): the luma's own normal was a few
+// percent of a slope. Each garment now carries a relief height field (m) painted with the luma: soft drape folds on the
+// skirt (deeper toward the hem), drag folds at the waist's sides, crosswise creases at the elbows and the cuffs'
+// bunching, the pyjama's knee break, ankle bunching and waistband gathers; the stitches sunk a little. From it a normal
+// map (OpenGL, like the luma normal of mh_cloth.mjs) and an occlusion map (the valleys of the folds darker), named in
+// the .mhmat as normalmapTexture and aomapTexture. Every fold runs a whole number of times round its island, so the
+// seam of a cylinder island does not show.
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
@@ -22,6 +29,14 @@ function folds(seed, period) {
   const ph = [0, 1, 2, 3].map((k) => ((Math.sin(seed * 12.9898 + k * 78.233) * 43758.5453) % 1 + 1) % 1 * Math.PI * 2);
   return (x) => (Math.sin((x / period) * 2 * Math.PI + ph[0]) * 0.5 + Math.sin((x / (period * 0.61)) * 2 * Math.PI + ph[1]) * 0.3
     + Math.sin((x / (period * 1.7)) * 2 * Math.PI + ph[2]) * 0.2);
+}
+
+// seeded folds that repeat a whole number of times round a circumference `circ` (m), about `period` m apart
+function ring(seed, period, circ) {
+  const ph = [0, 1, 2].map((k) => ((Math.sin(seed * 12.9898 + k * 78.233) * 43758.5453) % 1 + 1) % 1 * Math.PI * 2);
+  const k = [1, 0.61, 1.7].map((f) => Math.max(1, Math.round(circ / (period * f))));
+  const a = [0.5, 0.3, 0.2];
+  return (x, w = 0) => a.reduce((acc, ai, i) => acc + ai * Math.sin((x / circ) * 2 * Math.PI * k[i] + ph[i] + w * (i + 1)), 0);
 }
 
 /** The column extents (rows) of the mask inside box [x0, x1): {top[x], bot[x]} (-1 when empty). */
@@ -43,7 +58,7 @@ function extents(mask, n, box) {
 }
 
 /** The luma (0..1) of every texel of a kurta's layout. */
-function kurtaLuma(L, mask, n, lay) {
+function kurtaLuma(L, H, mask, n, lay) {
   const m = lay.m;
   const isl = lay.islands;
   const body = isl.body;
@@ -53,6 +68,10 @@ function kurtaLuma(L, mask, n, lay) {
   const drape = folds(2, 0.19);
   const ex = extents(mask, n, body.box);
   const arcFront = Math.PI * rad;
+  const circ = 2 * Math.PI * rad;
+  const skirtH = ring(11, 0.12, circ);
+  const fineH = ring(12, 0.05, circ);
+  const chestH = ring(13, 0.17, circ);
   const sides = [0.5 * Math.PI * rad, 1.5 * Math.PI * rad];
   // the neckline's front: the lowest top edge near the front middle
   let neckFront = -1;
@@ -75,7 +94,19 @@ function kurtaLuma(L, mask, n, lay) {
         // drape: soft vertical folds falling from the chest, deeper on the skirt toward the hem
         const t = Math.max(0, Math.min(1, (lay.zCut - z) / (lay.zCut - lay.zHem)));
         const up = smooth(lay.zChest, lay.zCut, z);
-        l *= 1 + 0.035 * up * drape(arc) + (z < lay.zCut ? 0.11 * (0.35 + 0.65 * t) * fold(arc + 0.02 * Math.sin(z * 9)) : 0);
+        l *= 1 + 0.02 * up * drape(arc) + (z < lay.zCut ? 0.05 * (0.35 + 0.65 * t) * fold(arc + 0.02 * Math.sin(z * 9)) : 0);
+        // run 4: the relief. The skirt's folds fall from the hip cut, 2 mm deep there and 7 mm at the hem, a finer
+        // set riding on them; below the chest a soft drape of 1.5 mm; at the waist's sides drag folds run down and in
+        // toward the hips (diagonal, 1.2 mm; run 4's 2.5 mm and the back's ripples read as a ribbed band)
+        let h = 0;
+        if (z < lay.zCut) h += (0.002 + 0.005 * t) * skirtH(arc, z * 3) + 0.0012 * t * fineH(arc, z * 7);
+        h += 0.0015 * up * chestH(arc, z * 2) * (z < lay.zCut ? 1 - t : 1);
+        const waist = Math.exp(-(((z - (lay.zCut + 0.06)) / 0.07) ** 2));
+        for (const sa of sides) {
+          const d = arc - sa;
+          const near = Math.exp(-((d / 0.09) ** 2));
+          h += 0.0012 * waist * near * Math.sin(((z + Math.abs(d) * 0.7) / 0.06) * 2 * Math.PI);
+        }
         // the band collar: a 3 cm band at the neck edge (the top edge where it is the neckline), stitched at its foot
         if (zTop > lay.zChest + 0.1) {
           const dz = zTop - z;
@@ -105,6 +136,7 @@ function kurtaLuma(L, mask, n, lay) {
         const dh = z - zBot;
         if (z < lay.zCut && dh < 0.028) l *= 0.96;
         if (z < lay.zCut) l *= stitch(dh - 0.02, arc);
+        H[i] = h;
       } else {
         for (const key of ['sleeve_l', 'sleeve_r']) {
           const s = isl[key];
@@ -116,8 +148,15 @@ function kurtaLuma(L, mask, n, lay) {
           // the elbow: soft crosswise creases 22 to 34 cm down the sleeve, strongest on its inner side
           const e = smooth(0.2, 0.26, along) * (1 - smooth(0.32, 0.38, along));
           const inner = 0.6 + 0.4 * Math.cos((around / (2 * Math.PI * s.rad)) * 2 * Math.PI);
-          l *= 1 - 0.09 * e * inner * Math.max(0, Math.sin(along * 2 * Math.PI / 0.028 + 2 * Math.sin(around * 30)));
-          l *= 1 + 0.03 * folds(3, 0.07)(around + along * 0.3);
+          const crease = Math.max(0, Math.sin(along * 2 * Math.PI / 0.028 + 2 * Math.sin(around * 30)));
+          l *= 1 - 0.05 * e * inner * crease;
+          l *= 1 + 0.02 * folds(3, 0.07)(around + along * 0.3);
+          // run 4: the relief: the elbow's crosswise creases (1.2 mm on the inner side), soft folds along the sleeve
+          // and the cuff's bunching 4 to 14 cm above the end
+          const sc = 2 * Math.PI * s.rad;
+          const bunch = smooth(end - 0.16, end - 0.1, along) * (1 - smooth(end - 0.05, end - 0.03, along));
+          H[i] = -0.0012 * e * inner * crease + 0.0015 * ring(key === 'sleeve_l' ? 21 : 22, 0.06, sc)(around, along * 4)
+            + 0.0012 * bunch * Math.sin(along * 2 * Math.PI / 0.03 + 1.5 * Math.sin((around / sc) * 2 * Math.PI * 3));
           // the cuff: the turned band and its stitch 2 cm from the end
           if (end - along < 0.028) l *= 0.96;
           l *= stitch(end - along - 0.02, around);
@@ -130,13 +169,15 @@ function kurtaLuma(L, mask, n, lay) {
 }
 
 /** The luma of every texel of a pyjama's layout. */
-function pyjamaLuma(L, mask, n, lay) {
+function pyjamaLuma(L, H, mask, n, lay) {
   const m = lay.m;
   for (const key of ['leg_l', 'leg_r']) {
     const s = lay.islands[key];
     const ex = extents(mask, n, s.box);
     const zmax = -s.top;
     const drape = folds(key === 'leg_l' ? 4 : 5, 0.09);
+    const lc = 2 * Math.PI * s.rad;
+    const legH = ring(key === 'leg_l' ? 31 : 32, 0.08, lc);
     for (let y = 0; y < n; y++) {
       for (let x = Math.floor(s.box[0] * n); x < Math.ceil(s.box[2] * n); x++) {
         const i = y * n + x;
@@ -162,9 +203,72 @@ function pyjamaLuma(L, mask, n, lay) {
         if (z - zBot < 0.03) l *= 0.96;
         l *= stitch(z - zBot - 0.025, arc);
         L[i] = l;
+        // run 4: the relief: long soft folds down the leg (2 mm), the ankle's bunching (1.5 mm), the knee's break
+        // (1.2 mm) and the waistband's gathers (1.2 mm)
+        H[i] = 0.002 * legH(arc, z * 2)
+          + 0.0015 * ank * Math.sin(z * 2 * Math.PI / 0.045 + 3 * Math.sin(arc * 20))
+          + 0.0012 * knee * Math.sin(z * 2 * Math.PI / 0.03 + 2 * Math.sin(arc * 25))
+          + 0.0012 * g * Math.sin(arc * 2 * Math.PI / 0.014 + Math.sin(arc * 41));
       }
     }
   }
+}
+
+/** Box blur (radius r texels) of a field inside `mask` (outside texels take no part). */
+function maskBlur(src, mask, n, r) {
+  const tmp = new Float32Array(n * n);
+  const out = new Float32Array(n * n);
+  for (let y = 0; y < n; y++) {
+    for (let x = 0; x < n; x++) {
+      let s = 0;
+      let c = 0;
+      for (let k = -r; k <= r; k++) { const xx = x + k; if (xx >= 0 && xx < n && mask[y * n + xx]) { s += src[y * n + xx]; c++; } }
+      tmp[y * n + x] = c ? s / c : 0;
+    }
+  }
+  for (let y = 0; y < n; y++) {
+    for (let x = 0; x < n; x++) {
+      let s = 0;
+      let c = 0;
+      for (let k = -r; k <= r; k++) { const yy = y + k; if (yy >= 0 && yy < n && mask[yy * n + x]) { s += tmp[yy * n + x]; c++; } }
+      out[y * n + x] = c ? s / c : 0;
+    }
+  }
+  return out;
+}
+
+/**
+ * (Run 4) The normal map (RGBA, OpenGL: x = -dH/du, y = +dH/drow, the slope in m per m) and the occlusion map (grey: a
+ * fold's valley under its 2.5 cm surroundings darker, 1 mm deep about 0.88) of a relief field H (m) on an n x n layout
+ * whose UV unit spans m metres. Texels outside the mask are flat and white.
+ */
+export function reliefMaps(H, mask, n, m) {
+  const texel = m / n;
+  const at = (x, y, i) => { const j = Math.min(n - 1, Math.max(0, y)) * n + Math.min(n - 1, Math.max(0, x)); return mask[j] ? H[j] : H[i]; };
+  const normal = Buffer.alloc(n * n * 4);
+  const ao = Buffer.alloc(n * n * 4);
+  const around = maskBlur(H, mask, n, Math.max(2, Math.round(0.025 / texel)));
+  for (let y = 0; y < n; y++) {
+    for (let x = 0; x < n; x++) {
+      const i = y * n + x;
+      let nx = 0;
+      let ny = 0;
+      let a = 1;
+      if (mask[i]) {
+        nx = Math.max(-0.48, Math.min(0.48, -(at(x + 1, y, i) - at(x - 1, y, i)) / (2 * texel)));
+        ny = Math.max(-0.48, Math.min(0.48, (at(x, y + 1, i) - at(x, y - 1, i)) / (2 * texel)));
+        a = Math.max(0.45, 1 - Math.max(0, around[i] - H[i]) * 120);
+      }
+      const nz = Math.sqrt(Math.max(0, 1 - nx * nx - ny * ny));
+      normal[i * 4] = Math.round((nx + 0.5) * 255);
+      normal[i * 4 + 1] = Math.round((ny + 0.5) * 255);
+      normal[i * 4 + 2] = Math.round((nz * 0.5 + 0.5) * 255);
+      normal[i * 4 + 3] = 255;
+      const g = Math.round(a * 255);
+      ao[i * 4] = g; ao[i * 4 + 1] = g; ao[i * 4 + 2] = g; ao[i * 4 + 3] = 255;
+    }
+  }
+  return { normal, ao };
 }
 
 /**
@@ -178,12 +282,16 @@ export async function paintMaps(dir, lay, dials) {
   const objText = fs.readFileSync(path.join(dir, `${asset}.obj`), 'utf8');
   const mask = uvMask(objText, n, 3);
   const L = new Float32Array(n * n).fill(BASE);
+  const H = new Float32Array(n * n);
   const l2 = { ...lay, m: dials.m || 2 };
   const features = lay.kind === 'kurta'
     ? ['drape folds', 'skirt folds', 'elbow creases', 'placket and 3 buttons', 'band collar', 'side seams and slit edges', 'hem and cuff stitches']
     : ['drape folds', 'knee and ankle creases', 'drawstring waistband gathers', 'hem stitches'];
-  if (lay.kind === 'kurta') kurtaLuma(L, mask, n, l2);
-  else pyjamaLuma(L, mask, n, l2);
+  if (lay.kind === 'kurta') kurtaLuma(L, H, mask, n, l2);
+  else pyjamaLuma(L, H, mask, n, l2);
+  // the stitches sink 0.3 mm into the relief (their luma dips 22 percent)
+  for (let i = 0; i < n * n; i++) if (mask[i]) H[i] += Math.min(0, L[i] / BASE - 1) * 0.0014;
+  const { normal, ao } = reliefMaps(H, mask, n, l2.m);
   const px = Buffer.alloc(n * n * 4);
   for (let i = 0; i < n * n; i++) {
     const g = mask[i] ? Math.max(0, Math.min(255, Math.round(L[i] * 255))) : 0;
@@ -191,6 +299,12 @@ export async function paintMaps(dir, lay, dials) {
   }
   const diffuse = `${asset}_diffuse.png`;
   await sharp(px, { raw: { width: n, height: n, channels: 4 } }).png({ compressionLevel: 9 }).toFile(path.join(dir, diffuse));
-  fs.writeFileSync(path.join(dir, `${asset}.mhmat`), `# P2-712 authored garment (tools/characters/mh_author_maps.mjs), CC0\nname ${asset}\ndiffuseColor 1.0 1.0 1.0\nshininess 0.1\ndiffuseTexture ${diffuse}\n`);
-  return { files: [diffuse, `${asset}.mhmat`], size: n, features };
+  const nrmFile = `${asset}_normal.png`;
+  const aoFile = `${asset}_ao.png`;
+  await sharp(normal, { raw: { width: n, height: n, channels: 4 } }).png({ compressionLevel: 9 }).toFile(path.join(dir, nrmFile));
+  await sharp(ao, { raw: { width: n, height: n, channels: 4 } }).png({ compressionLevel: 9 }).toFile(path.join(dir, aoFile));
+  fs.writeFileSync(path.join(dir, `${asset}.mhmat`), `# P2-712 authored garment (tools/characters/mh_author_maps.mjs), CC0\nname ${asset}\ndiffuseColor 1.0 1.0 1.0\nshininess 0.1\ndiffuseTexture ${diffuse}\nnormalmapTexture ${nrmFile}\naomapTexture ${aoFile}\n`);
+  let hmax = 0;
+  for (let i = 0; i < n * n; i++) if (mask[i]) hmax = Math.max(hmax, Math.abs(H[i]));
+  return { files: [diffuse, nrmFile, aoFile, `${asset}.mhmat`], size: n, features, reliefMm: Number((hmax * 1000).toFixed(1)) };
 }

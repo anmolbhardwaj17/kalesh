@@ -51,7 +51,8 @@ export function mapsOf(dir) {
   if (!mat) return {};
   const t = fs.readFileSync(path.join(dir, mat), 'utf8');
   const pick = (k) => { const m = new RegExp(`^${k}\\s+(\\S+)`, 'm').exec(t); return m && fs.existsSync(path.join(dir, m[1])) ? path.join(dir, m[1]) : null; };
-  return { diffuse: pick('diffuseTexture'), normal: pick('normalmapTexture') };
+  // P2-712 run 4: an authored garment paints its own occlusion (aomapTexture, grey) from its relief
+  return { diffuse: pick('diffuseTexture'), normal: pick('normalmapTexture'), ao: pick('aomapTexture') };
   // (a bumpTexture is a height map: toigo's tee paints its rib bands there; the luma's own normal stands in for it)
 }
 
@@ -288,7 +289,7 @@ function stretched(n, cx, cy, seed) {
 
 /** One layer (RGBA, n x n) from the diffuse's raw RGBA and the normal map's raw RGBA or null; `opt` a wardrobe row's
  * cloth {detail, bump, ao, erase} and `mask` its UV islands (uvMask) or null. */
-export function layer(dif, nrm, n, opt = {}, mask = null) {
+export function layer(dif, nrm, n, opt = {}, mask = null, aoMap = null) {
   const detailK = opt.detail ?? DETAIL_K;
   const bumpK = opt.bump ?? BUMP_DEFAULT;
   const aoK = opt.ao ?? AO_DEFAULT;
@@ -351,7 +352,9 @@ export function layer(dif, nrm, n, opt = {}, mask = null) {
       }
       out[i * 4 + 1] = Math.max(0, Math.min(255, Math.round((nx * bumpK + 0.5) * 255)));
       out[i * 4 + 2] = Math.max(0, Math.min(255, Math.round((ny * bumpK + 0.5) * 255)));
-      const ao = Math.max(0.1, Math.min(1, 1 - aoK + aoK * Math.min(1, broad[i] / med)));
+      // P2-712 run 4: a painted occlusion map (the folds' valleys) in place of the luma's broad darkening
+      const occ = aoMap ? aoMap[i * 4] / 255 : Math.min(1, broad[i] / med);
+      const ao = Math.max(0.1, Math.min(1, 1 - aoK + aoK * occ));
       out[i * 4 + 3] = second[i] ? SECOND_A : Math.round(ao * 255);
     }
   }
@@ -373,16 +376,17 @@ async function main() {
     if (!maps.diffuse) { console.log(`mh_cloth: failed (no diffuse map for ${r.id}; run tools/characters/mh_dress.mjs first)`); process.exit(1); }
     const dif = await sharp(maps.diffuse).ensureAlpha().resize(TILE, TILE, { fit: 'fill', kernel: 'lanczos3' }).raw().toBuffer();
     const nrm = maps.normal ? await sharp(maps.normal).ensureAlpha().resize(TILE, TILE, { fit: 'fill', kernel: 'lanczos3' }).raw().toBuffer() : null;
+    const aoMap = maps.ao ? await sharp(maps.ao).ensureAlpha().resize(TILE, TILE, { fit: 'fill', kernel: 'lanczos3' }).raw().toBuffer() : null;
     const obj = fs.readdirSync(dir).find((f) => f.endsWith('.obj'));
     const mask = obj ? uvMask(fs.readFileSync(path.join(dir, obj), 'utf8'), TILE) : null;
-    const l = layer(dif, nrm, TILE, r.cloth || {}, mask);
+    const l = layer(dif, nrm, TILE, r.cloth || {}, mask, aoMap);
     const fr = obj ? uvFrame(fs.readFileSync(path.join(dir, obj), 'utf8')) : { m: 1, up: [0, -1] };
     // round 5: keep (the pack albedo's share) and pattern (a shirt's UV suits the look's stripes and checks: rows whose
     // channels name top2; a tee or trousers stay plain)
     frames.push({ id: r.id, m: Number(fr.m.toFixed(4)), up: fr.up.map((x) => Number(x.toFixed(4))), keep: Number((r.cloth?.keep ?? 0).toFixed(3)), pattern: (r.channels || []).includes('top2') });
     l.data.copy(all, s * TILE * TILE * 4);
     albedoLayer(dif, TILE, r.cloth || {}, mask).data.copy(alb, s * TILE * TILE * 4);
-    console.log(`cloth ${s + 1} ${r.id}: ${path.basename(maps.diffuse)}${maps.normal ? ` + ${path.basename(maps.normal)}` : ' (normal from the luma)'}, median luma ${l.median.toFixed(3)}`);
+    console.log(`cloth ${s + 1} ${r.id}: ${path.basename(maps.diffuse)}${maps.normal ? ` + ${path.basename(maps.normal)}` : ' (normal from the luma)'}${maps.ao ? ` + ${path.basename(maps.ao)}` : ''}, median luma ${l.median.toFixed(3)}`);
   }
   await sharp(all, { raw: { width: TILE, height: TILE * items.length, channels: 4 } }).png({ compressionLevel: 9 }).toFile(path.join(ROOT, OUT));
   await sharp(alb, { raw: { width: TILE, height: TILE * items.length, channels: 4 } }).png({ compressionLevel: 9 }).toFile(path.join(ROOT, ALBEDO_OUT));

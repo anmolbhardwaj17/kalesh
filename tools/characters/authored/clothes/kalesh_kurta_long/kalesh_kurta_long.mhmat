@@ -3,3 +3,5 @@ name kalesh_kurta_long
 diffuseColor 1.0 1.0 1.0
 shininess 0.1
 diffuseTexture kalesh_kurta_long_diffuse.png
+normalmapTexture kalesh_kurta_long_normal.png
+aomapTexture kalesh_kurta_long_ao.png
