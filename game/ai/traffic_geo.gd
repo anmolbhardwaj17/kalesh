@@ -198,7 +198,9 @@ static func free_ahead(i: int, bodies: Array, g: Dictionary, cell: float, shift 
 						var b_first := rb <= 0.0 and ra > 0.0
 						if b_first or (not a_first and (rb < ra or (is_equal_approx(rb, ra) and j < i))):
 							room = ra + GAP_M
-				elif absf(side) < ahw + ext_side + SIDE_M:
+				# (P2-790) an agent edging round a vehicle nobody drives with too little lane for SIDE_M passes it by its
+				# own margin (a.still_m, at least traffic_habits CLEAR_M)
+				elif absf(side) < ahw + ext_side + (float(A.get("still_m", SIDE_M)) if still else SIDE_M):
 					room = fwd - ahl - ext_fwd - (STILL_GAP_M if still else 0.0)
 					# (P2-788) a driven body beside A's front (its rear behind A's front) and clear of A's side, inside
 					# only the SIDE_M margin, is beside A, not ahead of it: driving on takes A past it. Counting it held a
@@ -254,7 +256,14 @@ static func side_free(i: int, bodies: Array, g: Dictionary, cell: float, shift: 
 ## footprint within SIDE_M of i's), whatever stands between them: the queue behind an empty car. Those bodies are the
 ## player's, appended after the agents (traffic_player.gd), so the walk from the end stops at the first agent (`k`).
 static func still_ahead(i: int, bodies: Array, look: float) -> bool:
+	return still_index(i, bodies, look) >= 0
+
+
+## (P2-790) The index of the nearest vehicle nobody drives that still_ahead finds (-1 none).
+static func still_index(i: int, bodies: Array, look: float) -> int:
 	var A: Dictionary = bodies[i]
+	var best := -1
+	var near := INF
 	var af: Vector3 = A.f
 	var al: Vector3 = A.l
 	for j in range(bodies.size() - 1, -1, -1):
@@ -267,9 +276,10 @@ static func still_ahead(i: int, bodies: Array, look: float) -> bool:
 		if absf(r.y) > 3.0:
 			continue
 		var fwd := r.dot(af)
-		if fwd > 0.0 and fwd <= look and absf(r.dot(al)) < float(A.hw) + side_reach(A, B) + SIDE_M:
-			return true
-	return false
+		if fwd > 0.0 and fwd <= look and absf(r.dot(al)) < float(A.hw) + side_reach(A, B) + SIDE_M and fwd < near:
+			near = fwd
+			best = j
+	return best
 
 
 ## How far body B's footprint reaches to either side of its middle across A's heading: a turned agent by its turn off

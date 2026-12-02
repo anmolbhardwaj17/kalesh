@@ -202,9 +202,17 @@ export function poseAcross(r, site, dir = 'out', B = BOUNDARY) {
   return best;
 }
 
+/** How far over the pose's planned ground (the walk raster's surface) the shot's ground probe starts looking down: a
+ * deck over the road (a rail bridge, a flyover) higher than this is passed over, so the eye stands on the road under it
+ * (P2-308: judge review 2 t01_f41, the drive frame probed onto the rail deck 6.6 m over the road and shot across the
+ * tracks). */
+export const PROBE_FROM_M = 2.5;
+
 /** The shot job of a pose (harness/verify/scripts/benchmark_shots.js), like walk.mjs jobOf with its own fov and settle. */
 export function poseJob(key, pose, hour, { fov = 60, settle = 2.5, pair = true } = {}) {
-  return { key, hour, ground: true, eyeH: pose.eyeH, pos: [pose.cam[0], 0, pose.cam[2]], target: [pose.target[0], r2(pose.target[1] - pose.camGround - pose.eyeH), pose.target[2]], player: pose.player, pair, fov, settle };
+  const job = { key, hour, ground: true, eyeH: pose.eyeH, pos: [pose.cam[0], 0, pose.cam[2]], target: [pose.target[0], r2(pose.target[1] - pose.camGround - pose.eyeH), pose.target[2]], player: pose.player, pair, fov, settle };
+  if (Number.isFinite(pose.camGround)) job.fromY = r2(pose.camGround + PROBE_FROM_M);
+  return job;
 }
 
 // ---------- edge fallbacks (P2-429) ----------

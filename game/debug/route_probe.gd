@@ -7,6 +7,7 @@
 ##             car true (P2-576): the contact of the player's vehicle, driven or left standing, and where it stands;
 ##             P2-372 world: true adds the side contacts with walls and street props, world {contacts, depthM, what})
 ##           | beside {piece, at}  (P2-576: the loaded lane pieces beside a piece that traffic could move over to)
+##           | why {id}  (P2-790: why agent id does or does not move over to the lane beside it now; read only)
 ##           | seen {reach, kinds, ring_km, parked, dressing}  (P2-432: what the camera sees, game/debug/sight_probe.gd)
 ##   gps set {to: [x, y, z] or [x, z]} | clear | info | plan {from: [x, y, z], to: [x, y, z], mode, heading}
 extends Node
@@ -15,6 +16,7 @@ const LifeProbe := preload("res://debug/life_probe.gd")
 const SightProbe := preload("res://debug/sight_probe.gd")
 const Solid := preload("res://ai/traffic_solid.gd")
 const Habits := preload("res://ai/traffic_habits.gd")
+const Audit := preload("res://ai/traffic_audit.gd")
 
 
 func hook(method: String, a: Array) -> Dictionary:
@@ -56,10 +58,13 @@ func hook(method: String, a: Array) -> Dictionary:
 					var c: Dictionary = {} if near_at == null else city.lanes.closest_on(id, near_at.x, near_at.y, near_at.z)
 					rows.append({"id": id, "pos": null if c.is_empty() else [c.pos.x, c.pos.y, c.pos.z]})
 				return {"ok": true, "result": {"piece": str(o.get("piece", "")), "beside": rows}}
+			# (P2-790) why an agent does or does not move over to the lane beside it now (traffic_audit.gd why_over)
+			"why":
+				return {"ok": true, "result": Audit.why_over(city.traffic, int(o.get("id", -1)))}
 			# (P2-432) the parked vehicles and street props the camera sees, each by a clear ray to its own box
 			"seen":
 				return {"ok": true, "result": SightProbe.seen(city, o)}
-		return {"ok": false, "error": "traffic(cmd): unknown cmd %s (start, stop, info, stats, signals, life, view, solid, beside, seen)" % cmd}
+		return {"ok": false, "error": "traffic(cmd): unknown cmd %s (start, stop, info, stats, signals, life, view, solid, beside, why, seen)" % cmd}
 	match cmd:
 		"set":
 			var to: Variant = _vec(o.get("to"))

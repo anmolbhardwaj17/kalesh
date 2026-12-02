@@ -192,8 +192,13 @@ func test_open_ground_follows_the_recipe_and_keeps_off_the_road() -> void:
 ## P2-308 (judge review 2 v37 v40 v05 v11 v16): the spills, oil, asphalt patches and the wet gutter are soaked in (the
 ## half seen through ground_soft kind), not pasted black blotches, cards or missing slabs; the spills are fewer.
 func test_spills_patches_and_gutter_are_soaked_in() -> void:
-	var soft := Wear.material("ground_soft")
-	t.ok(soft.albedo_color.a <= 0.55 and soft.albedo_color.a > 0.3, "ground_soft is half seen through (%s)" % soft.albedo_color.a)
+	# (batch 2) soaked in: a multiply over the ground with a soft edge, never an alpha card with its own tone
+	var soft: Material = Wear.material("ground_soft")
+	t.ok(soft is ShaderMaterial and (soft as ShaderMaterial).shader.code.contains("blend_mul"), "ground_soft multiplies the ground under it")
+	var sk := float((soft as ShaderMaterial).get_shader_parameter("strength")) if soft is ShaderMaterial else 1.0
+	t.ok(sk > 0.3 and sk <= 0.7, "ground_soft keeps part of its darkness (%s)" % sk)
+	t.ok(Wear.material("ground_dark") is ShaderMaterial, "a crack soaks in too")
+	t.ok(Wear.material("ground") is StandardMaterial3D, "litter and dust stay as drawn")
 	var by := {}
 	for r: Dictionary in Wear.recipe().rules:
 		by[str(r.id)] = r

@@ -41,6 +41,14 @@ const PULL_REACT_S := 0.3
 const PULL_ROOM_M := 1.0
 ## (P2-629) How far back it looks for a body coming up in the lane beside, metres.
 const PULL_LOOK_M := 40.0
+## (P2-790) Metres to spare past SIDE_M when an agent edges over in its own lane round a vehicle nobody drives.
+const EDGE_SPARE_M := 0.05
+## (P2-790) Within this bumper gap of a vehicle nobody drives in its path, an agent on its curve across the lane that
+## has not stood since it began (a.stood) stops behind it first, as one in its lane does (the owner's order, P2-576):
+## a two-wheeler moving over behind the empty car rode past it at 2.3 m/s. Metres.
+const STOP_FIRST_M := 8.0
+## (P2-790) Under this speed (m/s) an agent counts as stood behind a vehicle nobody drives.
+const STOOD_V := 0.3
 
 
 ## One tick of an agent's habits. `lead` is the body that limits its room (-1 none), `cruise` the speed it would
@@ -62,6 +70,11 @@ static func step(t: Node, a: Dictionary, i: int, p: Dictionary, dt: float, lead:
 	# (P2-629) a kind that keeps its lane (the bus) still goes round a vehicle nobody drives when it stands behind it,
 	# or it queued behind the empty car for ever
 	var keeps := not bool(k.get("lane_change", true))
+	# (P2-790) a vehicle nobody drives that reaches only partly into its lane: it stops behind it first (the owner's
+	# order, P2-576), then edges over in its own lane to pass it (one moving over picks its place in the new lane so in
+	# _move_over: a place changed on its curve restarted the curve where it stood, too near the car to clear it)
+	if str(a.from) == "" and lead >= 0 and float(a.wait) > BLOCKED_S and str(p.kind) == "lane":
+		edge_over(a, t.bodies[lead], p)
 	if keeps and float(a.lc) <= 0.0 and float(a.wait) > BLOCKED_S and lead >= 0 and not bool(a.held) and str(a.from) == "" \
 		and str(p.kind) == "lane" and TG.still_ahead(i, t.bodies, TG.LOOK_M) \
 		and float(p.length) - float(a.s) > END_KEEP_M and float(a.s) > 4.0:
@@ -85,6 +98,38 @@ static func step(t: Node, a: Dictionary, i: int, p: Dictionary, dt: float, lead:
 			t.audit.stuck += 1
 			_note_stuck(t, a, lead)
 			t.lost(a, "stuck")
+
+
+## (P2-790) Agent a's lead b is a vehicle nobody drives that reaches into a's band only partly (the player left it
+## off its lane's middle, toward this lane): a, stood behind it BLOCKED_S (step), moves its place across its lane
+## (bias; in _move_over, its place in the new lane before its curve begins) away from it, far enough that from there it passes it by
+## SIDE_M and EDGE_SPARE_M, when the lane has that room; its steered curve there is judged as a pull-out (room_ahead,
+## a.edge). A car left 1.2 m off the middle of s3815.2:2 reached 0.3 m into s3815.3:2: the agents of
+## both lanes stood behind it, and an auto nosed out of the one lane waited for good on the queue of the other.
+## True when it edges over.
+static func edge_over(a: Dictionary, b: Dictionary, p: Dictionary) -> bool:
+	if not b.has("still"):
+		return false
+	# the car's side from where a ends up (its place, bias), not from where it stands
+	var bias := float(a.get("bias", 0.0))
+	var side := ((b.p as Vector3) - (a.p as Vector3)).dot(a.l) - (bias - float(a.get("lat", 0.0)))
+	var need := float(a.hw) + TG.side_reach(a, b) + TG.SIDE_M + EDGE_SPARE_M
+	if absf(side) < 0.05 or absf(side) >= need:
+		return false
+	var want := bias - signf(side) * (need - absf(side))
+	var room := maxf(0.0, float(p.get("width", 0.0)) * 0.5 - float(a.hw) - 0.12)
+	if absf(want) > room:
+		# too little lane for SIDE_M: as far over as the lane allows, when that passes the car by CLEAR_M (a car on a
+		# bend of s3815 is turned against the lanes and reaches 1.3 m across them); it passes by that margin (still_m)
+		want = -signf(side) * room
+		var past := absf(side - (want - bias))
+		if signf(side - (want - bias)) != signf(side) or past < float(a.hw) + TG.side_reach(a, b) + CLEAR_M:
+			return false
+		a.still_m = maxf(CLEAR_M, past - float(a.hw) - TG.side_reach(a, b) - EDGE_SPARE_M)
+	if absf(want - bias) > 0.01:
+		a.bias = want
+	a.edge = true
+	return true
 
 
 ## (P2-788) What an agent taken out as stuck stood behind, kept in audit.stuckList (the first 6): the run names it.
@@ -124,6 +169,9 @@ static func slide(t: Node, a: Dictionary, i: int, dt: float) -> void:
 		a.lat = a.bias
 		a.from = ""
 		a.yaw = 0.0
+		a.erase("edge")
+		a.erase("stood")
+		a.erase("still_m")
 		return
 	var moving := str(a.from) != ""
 	var speed := float(a.speed)
@@ -163,6 +211,9 @@ static func slide(t: Node, a: Dictionary, i: int, dt: float) -> void:
 		a.lat = a.bias
 		a.from = ""
 		a.yaw = 0.0
+		a.erase("edge")
+		a.erase("stood")
+		a.erase("still_m")
 
 
 ## Starts a curve from where the agent is (its lat) to its place (bias), leaving at slope `slope` (dlat/ds).
@@ -202,7 +253,12 @@ static func curve_length(a: Dictionary, across: float) -> float:
 ## front corner past that body's side before the corner reaches it; until then it brakes for it as before.
 static func room_ahead(t: Node, a: Dictionary, i: int) -> Vector2:
 	var fr: Vector2 = TG.free_ahead(i, t.bodies, t.grid, t.CELL_M)
-	if str(a.from) == "" or int(fr.y) < 0 or float(a.get("cu", 1.0)) >= 1.0:
+	# (P2-790) stood behind a vehicle nobody drives in its path: kept until its curve across the lane ends (slide)
+	var lead_still := int(fr.y) >= 0 and (t.bodies[int(fr.y)] as Dictionary).has("still")
+	if lead_still and float(a.speed) < STOOD_V:
+		a.stood = true
+	# (P2-790) an agent edging over in its own lane round a vehicle nobody drives (a.edge) is judged the same way
+	if (str(a.from) == "" and not a.has("edge")) or int(fr.y) < 0 or float(a.get("cu", 1.0)) >= 1.0:
 		return fr
 	var aim := float(a.bias) - float(a.lat)
 	var fr2: Vector2 = TG.free_ahead(i, t.bodies, t.grid, t.CELL_M, aim)
@@ -210,6 +266,9 @@ static func room_ahead(t: Node, a: Dictionary, i: int) -> Vector2:
 	# (P2-635) the real bumper gap: behind a still body the scan's room is STILL_GAP_M short of it (a scooter judged
 	# from that room stood behind an empty car for the whole watch)
 	var gap := fr.x + (TG.STILL_GAP_M if b.has("still") else 0.0)
+	# (P2-790) near a vehicle nobody drives it stops behind it first, however its curve would clear it
+	if lead_still and gap < STOP_FIRST_M and not a.has("stood"):
+		return fr
 	if int(fr2.y) == int(fr.y) or not _clears(a, b, gap, signf(aim)):
 		return fr
 	return fr2
@@ -286,6 +345,8 @@ static func steer(a: Dictionary, h: Vector3, moved: float) -> void:
 static func _move_over(t: Node, a: Dictionary, i: int) -> void:
 	var lanes: RefCounted = t.lanes
 	var at: Vector3 = a.p
+	# (P2-790) the vehicle nobody drives in its path, whatever stands between (the queue behind it)
+	var lead := TG.still_index(i, t.bodies, TG.LOOK_M)
 	for sib: String in siblings(str(a.piece)):
 		var q: Dictionary = lanes.piece(sib)
 		if q.is_empty() or str(q.kind) != "lane" or not LaneRouter.usable(q, str(a.mode)):
@@ -315,6 +376,10 @@ static func _move_over(t: Node, a: Dictionary, i: int) -> void:
 		a.cu = 1.0
 		var room := maxf(0.0, float(q.width) * 0.5 - float(a.hw) - 0.12)
 		a.bias = clampf(float(a.bias), -room, room)
+		# (P2-790) a vehicle nobody drives it moves over to pass may reach into the new lane too: its place there keeps
+		# clear of it when the lane has the room
+		if lead >= 0 and lead < (t.bodies as Array).size():
+			edge_over(a, t.bodies[lead], q)
 		a.lc = CHANGE_REST_S
 		a.wait = 0.0
 		t.audit.laneChanges += 1

@@ -59,7 +59,13 @@ func test_golden_street_lamps_follow_the_blueprint() -> void:
 		else:
 			masts.append(snappedf(km.y, 0.0001))
 	masts.sort()
-	t.ok(masts == [4.635, 4.67, 4.705, 4.74], "4 median masts at the blueprint's y (%s)" % [masts])
+	# the blueprint's D1 four, then (P2-308 batch 2, judge review 2 v10) one more at the median's north nose: the west
+	# carriageway between 4.740 and the crossing was black at night
+	var want := [4.635, 4.67, 4.705, 4.74, 4.757]
+	var same := masts.size() == want.size()
+	for i in mini(masts.size(), want.size()):
+		same = same and absf(float(masts[i]) - float(want[i])) < 0.0002
+	t.ok(same, "5 median masts: the blueprint's 4 and the north nose (%s)" % [masts])
 	t.ok(corner == 1, "1 crossing mast (X1) (%d)" % corner)
 	t.ok(kerb >= 4 and kerb <= 6, "the fort side's kerb masts, every 35 m less the auto rank, and the forecourt mouth (%d)" % kerb)
 	t.ok(forecourt >= 4, "the forecourt has its masts (photos C1 2023-11-29, C2 2024-11-06) (%d)" % forecourt)
