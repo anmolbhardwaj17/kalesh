@@ -18,6 +18,7 @@ const RING = P.ring || [];
 const out = {};
 // the colour and goods of each day kind (stall_tarp.gd variants); a shut kind is its day kind's
 const LOOK = { stall_tarp: 'blue/produce', stall_tarp_cloth: 'blue/cloth', stall_tarp_faded: 'faded/cartons', stall_tarp_orange: 'orange/steel', stall_tarp_green: 'green/rack', stall_tarp_blue: 'blue/rack' };
+// (round 2) the stall drawn open and lit at night: only the kind whose script keeps its bulb (stall_tarp.gd LIGHTS)
 const dayOf = (k) => String(k).replace(/_shut$/, '');
 const inRing = (x, z) => {
   let c = false;
@@ -83,7 +84,7 @@ for (const v of VIEWS) {
   const th = tv * (16 / 9);
   const res = await D.stream('dressing', { stalls: { at: [p[0], p[2]], r: 70 } });
   const all = (res && res.stalls) || [];
-  const stalls = all.map((s) => ({ kind: s[0], x: s[1], z: s[2], heading: s[3] }));
+  const stalls = all.map((s) => ({ kind: s[0], x: s[1], z: s[2], heading: s[3], y: s[4] }));
   // in the frame: the stall's middle 1.2 m up inside the frustum
   const gy = p[1] - 1.7;
   const inFrame = stalls.filter((s) => {
@@ -125,9 +126,42 @@ for (const v of VIEWS) {
       if (!stalls.some((s) => hitsStall(p, d, s, gy, t))) bare += 1;
     }
   }
+  // the support check (round 2): each in-frame stall's four pole feet (local x +-1.45, z +-0.95) against the ground a ray
+  // straight down meets there (people('probe') column, the first hit that is not a dressing body). The poles and legs
+  // reach 1.8 cm under the stall's base (stall_tarp.gd FOOT): a foot floats where the ground is more than 3 cm under the
+  // base (a gap under the leg's end); one where the ground is more than 10 cm over the base is sunk past its bed;
+  // `camber` counts the feet whose ground is more than 3 cm off the base (met by the buried leg)
+  let feet = 0;
+  let floating = 0;
+  let sunk = 0;
+  let camber = 0;
+  let worst = 0;
+  if (P.support !== false) {
+    for (const s of inFrame) {
+      if (typeof s.y !== 'number') continue;
+      const h = s.heading;
+      const bx = [Math.cos(h), Math.sin(h)];
+      const bz = [-Math.sin(h), Math.cos(h)];
+      for (const [lx, lz] of [[-1.45, -0.95], [1.45, -0.95], [-1.45, 0.95], [1.45, 0.95]]) {
+        const fx = s.x + bx[0] * lx + bz[0] * lz;
+        const fz = s.z + bx[1] * lx + bz[1] * lz;
+        let q = null;
+        try { q = await D.people('probe', { at: [fx, fz], y: s.y }); } catch (e) { q = null; }
+        const col = (q && q.column) || [];
+        const g = col.find((c) => !String(c[1]).startsWith('dress:'));
+        if (!g) continue;
+        feet += 1;
+        const d = s.y - g[0];
+        if (Math.abs(d) > Math.abs(worst)) worst = d;
+        if (d > 0.03) camber += 1;
+        if (d > 0.03) floating += 1;
+        if (d < -0.1) sunk += 1;
+      }
+    }
+  }
   const shut = inFrame.filter((s) => /_shut$/.test(s.kind)).length;
   const lit = inFrame.filter((s) => s.kind === 'stall_tarp').length;
-  const row = { inFrame: inFrame.length, byKind, neighbours: pairs.length, clones, strip: onStrip, bare, barePct: onStrip ? Math.round((1000 * bare) / onStrip) / 10 : null, shut, open: inFrame.length - shut, lit, drawnShut: !!(res && res.shut) };
+  const row = { feet, floating, sunk, camber, worstFootM: Math.round(worst * 1000) / 1000, inFrame: inFrame.length, byKind, neighbours: pairs.length, clones, strip: onStrip, bare, barePct: onStrip ? Math.round((1000 * bare) / onStrip) / 10 : null, shut, open: inFrame.length - shut, lit, drawnShut: !!(res && res.shut) };
   let people = null;
   try { people = await D.people('info'); } catch (e) { people = null; }
   if (people && people.byStand) {
@@ -138,7 +172,7 @@ for (const v of VIEWS) {
     row.peopleState = people.state;
   }
   out[v] = row;
-  S.log(`STALLS ${v}: ${row.inFrame} in frame ${JSON.stringify(byKind)}; neighbour pairs ${row.neighbours}, clones ${clones}; strip rays ${onStrip}, bare ${bare} (${row.barePct} percent); shut ${shut}, open ${row.open}, lit (bulb kind) ${lit}${row.sellers !== undefined ? `; stall sellers standing ${row.sellers} of ${row.sellerStands} stall stands (people ${row.peopleState})` : ''}`);
+  S.log(`STALLS ${v}: ${row.inFrame} in frame ${JSON.stringify(byKind)}; neighbour pairs ${row.neighbours}, clones ${clones}; strip rays ${onStrip}, bare ${bare} (${row.barePct} percent); shut ${shut}, open ${row.open}, lit (bulb kind) ${lit}; support: ${feet} feet probed, ${floating} floating, ${sunk} sunk, ${camber} on a camber (met by the buried foot), worst ${row.worstFootM} m${row.sellers !== undefined ? `; stall sellers standing ${row.sellers} of ${row.sellerStands} stall stands (people ${row.peopleState})` : ''}`);
 }
 await D.setCamera(null);
 return S.ok(out);

@@ -27,6 +27,7 @@ extends RefCounted
 const PM := preload("res://world/props/prop_mesh.gd")
 const PH := preload("res://world/props/prop_high.gd")
 const PP := preload("res://world/props/prop_parts.gd")
+const SHUT := preload("res://world/props/stall_shut.gd")
 const SOURCE := "code_model"
 const LOD_M := [35.0, 100.0, 250.0]
 const SHADOW := [true, true, false]
@@ -50,9 +51,11 @@ const UV_PACKS := Rect2(0.5, 0.5, 0.5, 0.5)
 ## the tarp, the cloth goods and the ropes (plastic_moulded, two sided: one baked normal cannot light both faces of the
 ## sheet, and the cloth stays clean) are skipped.
 const BAKE := {"lods": [0], "texel": 0.02, "scale": [3], "cage": 0.01, "ao": 0.25, "height": 0.004, "crease": 40, "ground": true, "skip": ["plastic_moulded", "print_sign"]}
-## The bulb on the front beam, lit at night (the props street hangs a small warm light under it).
-const LIGHTS := [Vector3(-0.08, 1.86, -0.99)]
-const LIGHT := {"energy": 1.4, "range": 6.0}
+## The bulb on its flex under the front beam, lit at night (the street hangs a small warm light under it). P2-772
+## round 2: 0.42 m under the beam (2.15 m), below the hem of the sheet's front flap (0.3 m), so it shows from the street
+## and its pool falls on the goods.
+const LIGHTS := [Vector3(-0.08, 1.73, -0.9)]
+const LIGHT := {"energy": 2.2, "range": 6.5}
 ## (P2-772) Where the stallholder stands by day: behind the bed, clear of the stall's collision box (it ends 1.0 m behind
 ## the middle), facing the customers (-Z, the stall's front). The crowd puts one seller at each stall here
 ## (game/ai/people_layout.gd, the dressing's stall spots).
@@ -77,6 +80,9 @@ const TIES := [1, 3, 7, 9]
 const STONE_AT := [Vector3(-2.05, 0.0, 1.7), Vector3(2.0, 0.0, 1.75)]
 const ROPE := Color("#b9a57a")
 const TAKHT_Y := 0.6
+## How far the poles and legs reach under the stall's base (P2-772 r2): a little into the paving, so a small camber
+## shows no gap under a foot; 1.8 cm keeps the base on the ground (test_props: within 2 cm).
+const FOOT := 0.018
 ## The produce on the takht: [kind uv, centre x, z, half x, half z, height, crate (0 none, 1 crate), tilt to the front].
 const HEAPS := [
 	[UV_KINNOW, -0.95, -0.3, 0.24, 0.16, 0.2, 1, 0.16],
@@ -148,7 +154,7 @@ static func _patches() -> Array:
 
 ## The bulb's point on its flex under the front beam (LIGHTS of a variant that keeps it).
 static func _bulb_at() -> Vector3:
-	return Vector3(-0.08, _hf() - 0.29, -0.99)
+	return Vector3(-0.08, _hf() - 0.42, -0.9)
 
 
 static func _draw(m: PM, lod: int) -> PM:
@@ -189,7 +195,8 @@ static func _frame(m: PM, lod: int) -> void:
 		# a bamboo pole, a little bent, set straight on the paving
 		var lean := Vector3(0.02 if c.x > 0.0 else -0.015, 0.0, 0.01)
 		# (P2-301: the top ends inside the beam; 6 cm over it, it came up through the sheet and flickered there)
-		m.tube(PackedVector3Array([Vector3(c.x, 0.0, c.z), Vector3(c.x, c.y * 0.5, c.z) + lean, Vector3(c.x, c.y, c.z)]), 0.035, sides, true)
+		# (P2-772 r2: its foot FOOT into the paving)
+		m.tube(PackedVector3Array([Vector3(c.x, -FOOT, c.z), Vector3(c.x, c.y * 0.5, c.z) + lean, Vector3(c.x, c.y, c.z)]), 0.035, sides, true)
 		if lod == 0:
 			# the nodes of the bamboo
 			for y: float in [0.7, 1.55]:
@@ -218,7 +225,7 @@ static func _takht(m: PM, lod: int) -> void:
 	if lod == 2:
 		return
 	for c: Vector2 in [Vector2(-1.22, -0.57), Vector2(1.22, -0.57), Vector2(-1.22, 0.57), Vector2(1.22, 0.57)]:
-		m.box(Vector3(c.x - 0.045, 0.0, c.y - 0.045), Vector3(c.x + 0.045, TAKHT_Y - 0.06, c.y + 0.045), 0.006 if lod == 0 else 0.0)
+		m.box(Vector3(c.x - 0.045, -FOOT, c.y - 0.045), Vector3(c.x + 0.045, TAKHT_Y - 0.06, c.y + 0.045), 0.006 if lod == 0 else 0.0)
 
 
 ## The tarp: a grid over the beams, sagging between them with creases toward its ties, hanging 0.3 m over the front;
@@ -364,11 +371,11 @@ static func _stones(m: PM) -> void:
 	m.use("concrete_precast")
 	for sx: float in [-1.0, 1.0]:
 		m.push(Transform3D(Basis(Vector3.UP, 0.4 * sx), Vector3(sx * HX + 0.11 * sx, 0.0, ZF - 0.02)))
-		m.box(Vector3(-0.09, 0.0, -0.07), Vector3(0.09, 0.11, 0.07), 0.015)
+		m.box(Vector3(-0.09, -FOOT, -0.07), Vector3(0.09, 0.11, 0.07), 0.015)
 		m.pop()
 	for k in 2:
 		m.push(Transform3D(Basis(Vector3.UP, 0.7 + k), STONE_AT[k]))
-		m.box(Vector3(-0.12, 0.0, -0.09), Vector3(0.12, 0.13, 0.09), 0.02)
+		m.box(Vector3(-0.12, -FOOT, -0.09), Vector3(0.12, 0.13, 0.09), 0.02)
 		m.pop()
 
 
@@ -380,17 +387,23 @@ static func _stool(m: PM) -> void:
 	m.pop()
 
 
-## The bare bulb on its flex from the front beam, between the jackets.
+## The bare bulb on its flex from the front beam, between the jackets; the flex runs along the beam to the west front
+## pole and down it to the paving (where the seller hooks it to the line), taped to the bamboo at the lashings.
 static func _bulb(m: PM) -> void:
 	var c := _bulb_at()
+	var hf := _hf()
 	m.use("plastic_moulded", Color("#222222"))
-	_cord(m, PackedVector3Array([Vector3(c.x, _hf() + 0.02, ZF - 0.04), Vector3(c.x + 0.01, c.y + 0.12, c.z)]), 0.006)
+	var b := Vector3(c.x, hf - 0.045, ZF - 0.04)
+	_cord(m, PackedVector3Array([b, c + Vector3(0.0, 0.14, -0.02), c + Vector3(0.0, 0.09, 0.0)]), 0.007)
+	# along the beam's underside (a layer step under it) to the pole, then down the pole's front to the paving
+	var px := -HX
+	_cord(m, PackedVector3Array([b, Vector3(-0.7, hf - 0.06, ZF - 0.04), Vector3(px + 0.06, hf - 0.045, ZF - 0.04), Vector3(px + 0.01, hf - 0.12, ZF - 0.045), Vector3(px + 0.005, 1.2, ZF - 0.046), Vector3(px + 0.004, 0.25, ZF - 0.047), Vector3(px - 0.1, 0.01, ZF - 0.15)]), 0.007)
 	m.push(Transform3D(Basis.IDENTITY, c + Vector3(0.0, 0.06, 0.0)))
-	m.prism(6, 0.016, 0.016, 0.0, 0.05, 0.0, true)
+	m.prism(6, 0.017, 0.017, 0.0, 0.05, 0.0, true)
 	m.pop()
 	m.use("emit_lamp_head")
 	m.push(Transform3D(Basis.IDENTITY, c))
-	m.lathe(PackedVector2Array([Vector2(0.0, -0.035), Vector2(0.025, -0.02), Vector2(0.03, 0.005), Vector2(0.014, 0.04), Vector2(0.014, 0.06)]), 8, true)
+	m.lathe(PackedVector2Array([Vector2(0.0, -0.04), Vector2(0.028, -0.025), Vector2(0.034, 0.005), Vector2(0.016, 0.04), Vector2(0.016, 0.06)]), 8, true)
 	m.pop()
 
 
@@ -619,8 +632,9 @@ static func _table(m: PM, lod: int) -> void:
 		return
 	for x: float in [-0.85, 0.85]:
 		for k in 2:
-			m.push(Transform3D(Basis(Vector3.UP, 0.06 * (k * 2 - 1) + x * 0.03), Vector3(x, 0.28 * k, 0.0)))
-			_crate(m, 0.28, 0.42, 0.28, lod)
+			# (the lower crate's foot FOOT into the paving: it meets the ground on a camber)
+			m.push(Transform3D(Basis(Vector3.UP, 0.06 * (k * 2 - 1) + x * 0.03), Vector3(x, -FOOT if k == 0 else 0.28, 0.0)))
+			_crate(m, 0.28, 0.42, 0.28 + FOOT if k == 0 else 0.28, lod)
 			m.pop()
 
 
@@ -787,58 +801,19 @@ static func _steel_goods(m: PM, lod: int) -> void:
 		m.pop()
 
 
-## The night state: the tarp's front flap let down to the paving over the bed and the goods, the sides and back drawn
-## down too, the hems weighted with stones and roped round the front poles; the bed's foot shows under the hem.
+## The night state (P2-772 round 2): the sheets let down and roped over the frame and the bed (stall_shut.gd), and two
+## crates of stock stacked outside the hanging side, a board over the top one.
 static func _shut(m: PM, lod: int) -> void:
-	var hf := _hf()
-	var hb := _hb()
-	var nx: int = [8, 4, 1][lod]
-	var ny: int = [4, 2, 1][lod]
-	var base := _tarp_col().lerp(_faded(), 0.45)
-	m.use("plastic_moulded", base)
-	# the front: from the front beam down to 6 cm over the paving, bulged out over the bed's edge, its folds vertical
-	var zf := ZF - 0.09
-	var pts := []
-	for j in ny + 1:
-		var row := []
-		var t := float(j) / ny
-		var y := lerpf(hf - 0.02, 0.06, t)
-		for i in nx + 1:
-			var x := lerpf(-HX, HX, float(i) / nx)
-			var fold := 0.035 * sin(float(i) * 2.6 + 0.7) * t if lod < 2 else 0.0
-			var belly := -0.05 * sin(PI * t) if lod < 2 else 0.0
-			row.append(Vector3(x, y, zf + fold + belly - 0.05 * t * t))
-		pts.append(row)
-	for j in ny:
-		for i in nx:
-			var shade := 0.06 * absf(sin(float(i) * 3.1 + float(j) * 1.7))
-			m.tint(base.darkened(shade).lerp(HEM, 0.5 if j == ny - 1 and lod == 0 else 0.0))
-			m.face([pts[j][i], pts[j][i + 1], pts[j + 1][i + 1], pts[j + 1][i]], Vector3.FORWARD)
-	# the sides and the back, each from its beam to the paving
-	var sz := [ZF - 0.09, ZB + 0.14]
-	var ns: int = [3, 2, 1][lod]
-	for sx: float in [-1.0, 1.0]:
-		var x := sx * (HX + 0.09)
-		var col := base.darkened(0.08)
-		m.tint(col)
-		for i in ns:
-			var za := lerpf(sz[0], sz[1], float(i) / ns)
-			var zb := lerpf(sz[0], sz[1], float(i + 1) / ns)
-			var ya := lerpf(hf, hb, float(i) / ns) - 0.02
-			var yb := lerpf(hf, hb, float(i + 1) / ns) - 0.02
-			var kick := sx * 0.03 * float(i % 2)
-			m.face([Vector3(x, 0.06, za), Vector3(x + kick, 0.06, zb), Vector3(x + kick, yb, zb), Vector3(x, ya, za)], Vector3(sx, 0, 0))
-	m.tint(base.darkened(0.12))
-	m.face([Vector3(HX + 0.09, 0.06, ZB + 0.14), Vector3(-HX - 0.09, 0.06, ZB + 0.14), Vector3(-HX - 0.09, hb - 0.02, ZB + 0.14), Vector3(HX + 0.09, hb - 0.02, ZB + 0.14)], Vector3.BACK)
-	if lod > 0:
+	var patch: Variant = (PATCHES[0][2] as Color) if bool(V.get("patches", true)) else null
+	var roll := SHUT.draw(m, lod, {"hx": HX, "zf": ZF, "zb": ZB, "hf": _hf(), "hb": _hb(), "bed": TAKHT_Y, "tarp": _tarp_col(), "faded": _faded(), "seed": int(V.get("seed", 1)), "patch": patch})
+	if lod == 2:
 		return
-	# the ropes round the front poles that hold the flap down, and the stones on its hem
-	m.use("plastic_moulded", ROPE)
-	for sx: float in [-1.0, 1.0]:
-		for y: float in [0.9, 1.6]:
-			_cord(m, PackedVector3Array([Vector3(sx * (HX - 0.25), y, zf - 0.09), Vector3(sx * (HX + 0.09), y + 0.02, zf - 0.02), Vector3(sx * (HX + 0.09), y + 0.02, ZF + 0.05)]), 0.01)
-	m.use("concrete_precast")
-	for x: float in [-1.0, -0.1, 0.85]:
-		m.push(Transform3D(Basis(Vector3.UP, x * 2.0), Vector3(x, 0.0, zf - 0.2)))
-		m.box(Vector3(-0.1, 0.0, -0.08), Vector3(0.1, 0.12, 0.08), 0.015)
+	var x := -roll * (HX + 0.42)
+	for k in 2:
+		m.push(Transform3D(Basis(Vector3.UP, 0.08 * float(k * 2 - 1)), Vector3(x + 0.02 * float(k), -FOOT if k == 0 else 0.28, -0.3)))
+		_crate(m, 0.28, 0.2, 0.28 + FOOT if k == 0 else 0.28, lod)
 		m.pop()
+	m.use("wood_plank")
+	m.push(Transform3D(Basis(Vector3.UP, 0.12), Vector3(x + 0.02, 0.566, -0.3)))
+	m.box(Vector3(-0.3, 0.0, -0.22), Vector3(0.3, 0.02, 0.22), 0.004)
+	m.pop()

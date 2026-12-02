@@ -10,10 +10,10 @@
   "files": [
     "game/assets/library/stall_tarp_blue/stall_tarp_blue.glb"
   ],
-  "sha256": "80335fe4bb71414448b2d88c75e8c86b52c9d44845ef39baf341246b9ca9feba",
+  "sha256": "bb56e0903f72c3d44f4434f3d3d086cb71d984c480c328866f2fde51cb1f7129",
   "measured": {
     "tris": [
-      1675,
+      1515,
       388,
       86
     ],
@@ -27,6 +27,6 @@
     "collision": "box",
     "scale": 1
   },
-  "date": "2026-12-01T23:55:54.533Z",
+  "date": "2026-12-02T01:19:42.477Z",
   "report": "harness/reports/intake/stall_tarp_blue.json"
 }

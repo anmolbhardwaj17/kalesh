@@ -464,7 +464,7 @@ func vendor_spots() -> Array:
 	return out
 
 
-## (P2-772) The stalls (kinds stall_tarp*) of the live tiles within `r` m of `at` (x, z): [[kind drawn now, x, z, yaw]];
+## (P2-772) The stalls (kinds stall_tarp*) of the live tiles within `r` m of `at` (x, z): [[kind drawn now, x, z, yaw, y]];
 ## a kind with a NIGHT kind names that one while the stalls are shut (debug, stream('dressing', {stalls})).
 func stalls_near(at: Vector2, r: float) -> Array:
 	var out := []
@@ -481,7 +481,7 @@ func stalls_near(at: Vector2, r: float) -> Array:
 				var z := o.z + rows[i * 12 + 11]
 				if Vector2(x, z).distance_to(at) <= r:
 					var drawn := str(Kinds.script_of(k).get_script_constant_map().get("NIGHT", k)) if _shut and night_of.has(k) else k
-					out.append([drawn, x, z, atan2(-rows[i * 12 + 2], rows[i * 12 + 10])])
+					out.append([drawn, x, z, atan2(-rows[i * 12 + 2], rows[i * 12 + 10]), o.y + rows[i * 12 + 7]])
 	return out
 
 

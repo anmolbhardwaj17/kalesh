@@ -10,7 +10,7 @@
   "files": [
     "game/assets/library/stall_tarp_orange/stall_tarp_orange.glb"
   ],
-  "sha256": "feaa5f475bbe0829ee4139e603c96f8bb4050b6c680c3f78c0d06222c3c53c9f",
+  "sha256": "c9681a0b10c3835ec7654eab391ccf616c6b8f3f410b93687ef03d86041483eb",
   "measured": {
     "tris": [
       1883,
@@ -27,6 +27,6 @@
     "collision": "box",
     "scale": 1
   },
-  "date": "2026-12-01T23:55:53.966Z",
+  "date": "2026-12-02T01:19:41.860Z",
   "report": "harness/reports/intake/stall_tarp_orange.json"
 }

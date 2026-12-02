@@ -19,10 +19,23 @@ func _asset(id: String) -> Dictionary:
 	return j if j is Dictionary else {}
 
 
+## (P2-776) The asset library's entries of the kinds (harness/data/asset_library.json, beside the game folder), by id.
+func _library() -> Dictionary:
+	var j: Variant = JSON.parse_string(FileAccess.get_file_as_string(ProjectSettings.globalize_path("res://").path_join("../harness/data/asset_library.json")))
+	var out := {}
+	if j is Dictionary:
+		for k: Variant in (j as Dictionary).get("kinds", []):
+			if k is Dictionary:
+				out[str(k.get("id", ""))] = k
+	return out
+
+
 func test_every_kind_has_one_definition() -> void:
 	# the 30 kinds of the golden street list and the Red Fort board, a face of road_sign's build (P2-310)
 	# (P2-747) the four shop-house facade pieces; (P2-772) the stall market's five stall_tarp variants and each one shut
 	t.ok(Kinds.IDS.size() == 46, "the 30 kinds of the golden street list, the Red Fort board, the trim test bay, 4 facade pieces and 10 stall variants (%d)" % Kinds.IDS.size())
+	var lib := _library()
+	t.ok(not lib.is_empty(), "the asset library reads (harness/data/asset_library.json)")
 	for id: String in Kinds.IDS:
 		var info := Kinds.info(id)
 		t.ok(not info.is_empty(), "%s: a kind script in world/props/kinds" % id)
@@ -33,6 +46,15 @@ func test_every_kind_has_one_definition() -> void:
 		t.ok(ok, "%s: three levels, each ending further out (%s)" % [id, ends])
 		t.ok((info.shadow as Array).size() == ends.size(), "%s: a shadow setting per level" % id)
 		t.ok(ResourceLoader.exists(Kinds.model_path(id)), "%s: the intake's model is in the library" % id)
+		# (P2-776) one id once in the list, one entry in the asset library (the intake judges a model against it), and
+		# the way it stands said the same in both: the kind's PIVOT and the entry's spec.pivot
+		t.ok(Kinds.IDS.count(id) == 1, "%s: listed once in prop_kinds.gd IDS (%d)" % [id, Kinds.IDS.count(id)])
+		var entry: Dictionary = lib.get(id, {})
+		t.ok(not entry.is_empty(), "%s: an entry in harness/data/asset_library.json" % id)
+		# (a parametric entry is fitted to its data, no free pivot: its bay pieces stand by the builder's own rule)
+		if str(entry.get("class", "")) != "parametric":
+			var want := str((entry.get("spec", {}) as Dictionary).get("pivot", Kinds.GROUND_PIVOT))
+			t.ok(want == str(info.pivot), "%s: the library's spec.pivot (%s) is the kind's PIVOT (%s)" % [id, want, info.pivot])
 
 
 func test_builds_are_the_models_the_intake_took_in() -> void:
@@ -59,11 +81,20 @@ func test_builds_stand_on_the_ground_and_draw_library_materials() -> void:
 			continue
 		var b: RefCounted = Kinds.script_of(id).call("build", 0)
 		var box: AABB = b.call("bounds")
-		t.ok(absf(box.position.y) < 0.02, "%s: the base on the ground (y %.3f)" % [id, box.position.y])
 		var c := box.get_center()
 		# (the intake's rule: within a tenth of the footprint, at least 5 cm)
 		var tol := maxf(0.05, maxf(box.size.x, box.size.z) * 0.1)
-		t.ok(absf(c.x) < tol and absf(c.z) < tol, "%s: the pivot at the base centre (%.3f, %.3f)" % [id, c.x, c.z])
+		var pivot := str(info.pivot)
+		t.ok(pivot == Kinds.GROUND_PIVOT or pivot == Kinds.WALL_BAY_PIVOT, "%s: it stands on the ground or hangs on a wall bay (PIVOT %s)" % [id, pivot])
+		if pivot == Kinds.WALL_BAY_PIVOT:
+			# (P2-776) a facade piece hangs on a kit bay (tools/assets/intake_lib.mjs WALL_BAY_PIVOT): the bay's foot
+			# centre on the wall face, its back on the wall, no part more than 0.6 m below the foot
+			t.ok(absf(c.x) < tol, "%s: the pivot at the bay's foot centre (x %.3f)" % [id, c.x])
+			t.ok(box.end.z >= -0.06 and box.end.z <= 0.35, "%s: the back on the wall face (z %.3f, -0.06 to 0.35)" % [id, box.end.z])
+			t.ok(box.position.y >= -0.6, "%s: hangs at most 0.6 m below the bay's foot (y %.3f)" % [id, box.position.y])
+		else:
+			t.ok(absf(box.position.y) < 0.02, "%s: the base on the ground (y %.3f)" % [id, box.position.y])
+			t.ok(absf(c.x) < tol and absf(c.z) < tol, "%s: the pivot at the base centre (%.3f, %.3f)" % [id, c.x, c.z])
 		for mid: String in (b.call("ids") as PackedStringArray):
 			t.ok(Lib.has(mid), "%s: slot %s is a library material" % [id, mid])
 		# softened edges: a hard surface kind has faces at angles other than the box faces (chamfers, bevels, turned

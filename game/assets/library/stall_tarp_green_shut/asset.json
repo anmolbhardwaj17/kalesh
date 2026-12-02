@@ -10,14 +10,14 @@
   "files": [
     "game/assets/library/stall_tarp_green_shut/stall_tarp_green_shut.glb"
   ],
-  "sha256": "5b6d2661de053ac73f2d7acc58c54a450cbbc961e03678894ae82f8d4f672d7c",
+  "sha256": "fee9101feec459cf98943a15ee42c262eae4cea7006e01107da127cf61e24e7f",
   "measured": {
     "tris": [
-      1068,
-      286,
+      1646,
+      400,
       94
     ],
-    "texelDensity": 865,
+    "texelDensity": 899,
     "materials": [
       "wood_plank",
       "plastic_moulded",
@@ -27,6 +27,6 @@
     "collision": "box",
     "scale": 1
   },
-  "date": "2026-12-01T23:55:55.671Z",
+  "date": "2026-12-02T01:19:43.686Z",
   "report": "harness/reports/intake/stall_tarp_green_shut.json"
 }

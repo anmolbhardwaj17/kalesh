@@ -10,22 +10,23 @@
   "files": [
     "game/assets/library/stall_tarp_cloth_shut/stall_tarp_cloth_shut.glb"
   ],
-  "sha256": "866acc5f14aa9102056b10a0dfdadf35e9b52fe5477364e473cf02b726ae7ede",
+  "sha256": "05c48b03ef693471e1b24c8229dd45e9bf4d2aebb957567402101da48cc80334",
   "measured": {
     "tris": [
-      1140,
-      294,
+      1718,
+      408,
       94
     ],
-    "texelDensity": "procedural",
+    "texelDensity": 988,
     "materials": [
       "wood_plank",
       "plastic_moulded",
-      "concrete_precast"
+      "concrete_precast",
+      "print_sign"
     ],
     "collision": "box",
     "scale": 1
   },
-  "date": "2026-12-01T23:57:27.928Z",
+  "date": "2026-12-02T01:19:42.759Z",
   "report": "harness/reports/intake/stall_tarp_cloth_shut.json"
 }

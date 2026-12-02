@@ -10,22 +10,23 @@
   "files": [
     "game/assets/library/stall_tarp_blue_shut/stall_tarp_blue_shut.glb"
   ],
-  "sha256": "85421f327c93d5d7041a90597e657a451c92f14d3661ceb25843d9bd9cecea08",
+  "sha256": "bdd61669a3e64f1a456164e3987da5163eefc2d3e9e3018b359e528d7a98bf15",
   "measured": {
     "tris": [
-      1140,
-      294,
+      1718,
+      408,
       94
     ],
-    "texelDensity": "procedural",
+    "texelDensity": 988,
     "materials": [
       "wood_plank",
       "plastic_moulded",
-      "concrete_precast"
+      "concrete_precast",
+      "print_sign"
     ],
     "collision": "box",
     "scale": 1
   },
-  "date": "2026-12-01T23:55:55.962Z",
+  "date": "2026-12-02T01:19:43.976Z",
   "report": "harness/reports/intake/stall_tarp_blue_shut.json"
 }

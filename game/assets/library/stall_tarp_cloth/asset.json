@@ -10,7 +10,7 @@
   "files": [
     "game/assets/library/stall_tarp_cloth/stall_tarp_cloth.glb"
   ],
-  "sha256": "878fe93e9465e42f761a7128c304e1ad6abb66dccc04da43fa51748f317713e6",
+  "sha256": "4077d71855ddf317c6720668b0e644b983f6e13c1017389351ad8e8c17185da6",
   "measured": {
     "tris": [
       1803,
@@ -26,6 +26,6 @@
     "collision": "box",
     "scale": 1
   },
-  "date": "2026-12-01T23:57:27.627Z",
+  "date": "2026-12-02T01:19:41.241Z",
   "report": "harness/reports/intake/stall_tarp_cloth.json"
 }

@@ -10,22 +10,23 @@
   "files": [
     "game/assets/library/stall_tarp_orange_shut/stall_tarp_orange_shut.glb"
   ],
-  "sha256": "9f4a6d1caca295b851ee8a8e8ca1f1eb672a9b1aba1ec4d68e163e74e757b51b",
+  "sha256": "1124cf435f18fceee3d41b5357330f5a474e422e6d1ab1edf7f6c228502640b7",
   "measured": {
     "tris": [
-      1140,
-      294,
+      1718,
+      408,
       94
     ],
-    "texelDensity": "procedural",
+    "texelDensity": 988,
     "materials": [
       "wood_plank",
       "plastic_moulded",
-      "concrete_precast"
+      "concrete_precast",
+      "print_sign"
     ],
     "collision": "box",
     "scale": 1
   },
-  "date": "2026-12-01T23:55:55.390Z",
+  "date": "2026-12-02T01:19:43.383Z",
   "report": "harness/reports/intake/stall_tarp_orange_shut.json"
 }

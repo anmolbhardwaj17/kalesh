@@ -10,6 +10,10 @@ extends RefCounted
 const PM := preload("res://world/props/prop_mesh.gd")
 const T := preload("res://world/props/facade_trim.gd")
 const SOURCE := "code_model"
+## (P2-776) How it stands: it hangs on a kit bay, its pivot the bay's foot centre on the wall face (prop_kinds.gd
+## WALL_BAY_PIVOT, the intake's rule tools/assets/intake_lib.mjs WALL_BAY_PIVOT; asset_library.json spec.pivot), not on
+## the ground.
+const PIVOT := "bay foot centre, on the wall face"
 const LOD_M := [30.0, 80.0, 200.0]
 const SHADOW := [true, true, false]
 const TRIM_SHEET := {"sheet": "old_city", "slots": ["trim_old_city"]}
