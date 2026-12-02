@@ -294,10 +294,18 @@ func _bind_now(kit: String) -> void:
 	worst_bind_ms = maxf(worst_bind_ms, (Time.get_ticks_usec() - t0) / 1000.0)
 
 
-## The kit's image files: tiles (a texture array), atlas, signs.
+## The kit's image files: tiles (a texture array), atlas, signs, and (P2-756) the signs of its place copy
+## (module_library.gd sign_places: <kit>_signs_<suffix>.png, bound as "signs_<suffix>").
 func paths(kit: String) -> PackedStringArray:
 	var d := TEX_DIR
-	return PackedStringArray([d + kit + "_tiles.png", d + kit + "_atlas.png", d + kit + "_signs.png"])
+	var out := PackedStringArray([d + kit + "_tiles.png", d + kit + "_atlas.png", d + kit + "_signs.png"])
+	var lib: RefCounted = _lib_ref.get_ref() if _lib_ref != null else null
+	var sp: Variant = lib.get("sign_places") if lib != null else null
+	if sp is Dictionary and (sp as Dictionary).has(kit):
+		var p := d + kit + "_signs_" + str(sp[kit]) + ".png"
+		if ResourceLoader.exists(p):
+			out.append(p)
+	return out
 
 
 ## Clears the worst times (a measured window starts: city('vram', {reset: true})).

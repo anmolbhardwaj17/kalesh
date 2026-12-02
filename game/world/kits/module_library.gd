@@ -41,6 +41,10 @@ const SHOP_MOUTH_POOL := [1.6, 0.45, 2.8, 0.03]
 const DOOR_LIGHT := Color(1.0, 0.8, 0.58)  # a door's bulkhead lamp: a warm white bulb behind frosted glass
 const KITS_PATH := "res://world/kits/kits.json"
 const TEX_DIR := "res://world/kits/textures/"
+## (P2-756) a kit's second sign atlas for one place (sign_places.json, tools/kits/make_signs.mjs allSigns): the kit's
+## materials take <kit>_signs_<suffix>.png as kit_signs_place and the place's box, and the kit shader draws a board inside
+## the box from it (surface_b.gdshaderinc in_sign_place). Its cells name the same trades as the kit's own atlas.
+const SIGN_PLACES_PATH := "res://world/kits/sign_places.json"
 ## tools/bake/areas/facade.ts PARTS, in its order
 const PARTS := ["gf_shop", "gf_door", "gf_plain", "gf_colonnade", "gf_arcade", "gf_gate", "up_window", "up_balcony", "up_jharokha", "up_blank", "up_strip", "up_glass", "roof_parapet"]
 ## the kit whose layers the far shells use (a middle wear, plain plaster)
@@ -86,6 +90,9 @@ var room_material: ShaderMaterial = null
 ## (P2-362) the trade each front board cell of the kits' sign atlases names (board_trades.gd): the shader's sign_trade
 ## tables and the shop trades a kit can give (interior_rooms.gd assign)
 var boards: BoardTrades = null
+## (P2-756) kit -> place suffix of its second sign atlas (sign_places.json); kit -> its box (x0, z0, x1, z1 world m)
+var sign_places := {}
+var place_boxes := {}
 ## palette words the bake tints walls with: [[r, g, b, sum]] in kits.json `palette` order, and their names
 var _words := []
 var _word_names := []
@@ -115,6 +122,7 @@ func _init(with_materials := true) -> void:
 			# (P2-095) the kit's own wall image on its far shells, as on its modules
 			sm.set_shader_parameter("kit_wall_close", int(Surf.WALLS.get(kit, -1)))
 			shell_materials[kit] = sm
+	_load_sign_places()
 	_build()
 	_build_walls()
 	if with_materials:
@@ -135,8 +143,11 @@ func _init(with_materials := true) -> void:
 		# (P2-510) the kits' own images: every kit now, or by district (kit_residency.gd: the shell kit at once)
 		if eager:
 			for kit: String in data.kits:
-				bind_kit(kit, {"tiles": load(TEX_DIR + kit + "_tiles.png"), "atlas": load(TEX_DIR + kit + "_atlas.png"),
-					"signs": load(TEX_DIR + kit + "_signs.png")})
+				var tex := {"tiles": load(TEX_DIR + kit + "_tiles.png"), "atlas": load(TEX_DIR + kit + "_atlas.png"),
+					"signs": load(TEX_DIR + kit + "_signs.png")}
+				if sign_places.has(kit) and ResourceLoader.exists(place_signs_path(kit)):
+					tex["signs_" + str(sign_places[kit])] = load(place_signs_path(kit))
+				bind_kit(kit, tex)
 		else:
 			residency = Residency.new(self, PackedStringArray([SHELL_KIT]))
 
@@ -150,6 +161,12 @@ func bind_kit(kit: String, tex: Dictionary) -> void:
 				(m as ShaderMaterial).set_shader_parameter("kit_" + k, tex.get(k))
 	if shell_materials.get(kit) is ShaderMaterial:
 		(shell_materials[kit] as ShaderMaterial).set_shader_parameter("kit_signs", tex.get("signs"))
+	# (P2-756) the kit's place atlas (the kit's own signs while the file is missing)
+	if sign_places.has(kit):
+		var ps: Variant = tex.get("signs_" + str(sign_places[kit]), tex.get("signs"))
+		for m: Variant in [materials.get(kit), surf_materials.get(kit), shell_materials.get(kit)]:
+			if m is ShaderMaterial:
+				(m as ShaderMaterial).set_shader_parameter("kit_signs_place", ps)
 	if kit == SHELL_KIT:
 		var shells: Array = shell_materials.values()
 		if shell_material != null:
@@ -161,10 +178,37 @@ func bind_kit(kit: String, tex: Dictionary) -> void:
 			shell_material.set_shader_parameter("kit_signs", tex.get("signs"))
 
 
+## (P2-756) The kits with a place sign atlas (sign_places.json): their suffix and box, and the box on their materials.
+func _load_sign_places() -> void:
+	var f := FileAccess.open(SIGN_PLACES_PATH, FileAccess.READ)
+	var d: Variant = JSON.parse_string(f.get_as_text()) if f != null else null
+	if not d is Dictionary:
+		return
+	var places: Dictionary = (d as Dictionary).get("places", {})
+	for kit: String in places:
+		var pl: Dictionary = places[kit]
+		var b: Array = pl.get("box", [])
+		if not data.kits.has(kit) or b.size() != 4:
+			continue
+		sign_places[kit] = str(pl.get("suffix", ""))
+		place_boxes[kit] = Vector4(float(b[0]), float(b[1]), float(b[2]), float(b[3]))
+		for m: Variant in [materials.get(kit), surf_materials.get(kit), shell_materials.get(kit)]:
+			if m is ShaderMaterial:
+				(m as ShaderMaterial).set_shader_parameter("sign_place_box", place_boxes[kit])
+
+
+## (P2-756) The image file of a kit's place sign atlas ("" for a kit without one).
+func place_signs_path(kit: String) -> String:
+	return TEX_DIR + kit + "_signs_" + str(sign_places[kit]) + ".png" if sign_places.has(kit) else ""
+
+
 ## (P2-510) Takes a kit's images off its materials (the last reference: the engine frees them). Never the shell kit.
 func unbind_kit(kit: String) -> void:
 	if kit == SHELL_KIT:
 		return
+	for m: Variant in [materials.get(kit), surf_materials.get(kit), shell_materials.get(kit)]:
+		if m is ShaderMaterial:
+			(m as ShaderMaterial).set_shader_parameter("kit_signs_place", null)
 	for m: Variant in [materials.get(kit), surf_materials.get(kit)]:
 		if m is ShaderMaterial:
 			for k: String in ["tiles", "atlas", "signs"]:

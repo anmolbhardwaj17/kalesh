@@ -110,3 +110,31 @@ static func bits(mask: int) -> Array:
 		if (mask >> b) & 1 and out.size() < MAX_CELLS:
 			out.append(b)
 	return out
+
+
+## (P2-756) A bay's place along its wall, as the kit shader computes it (surface_b.gdshaderinc vertex, k_ord): the bay
+## origin over the bay width (a module is a 3 m bay in its frame, scaled by its transform) on the wall's direction,
+## plus 0 to 59 by the wall line. The front board of a shop takes the cell `pick_ord(ord, n)` of its trade's n cells,
+## so the next bay along a wall takes the next cell: two neighbouring shops of one trade never hang the same board.
+static func bay_ordinal(xf: Transform3D) -> float:
+	var ax := Vector2(xf.basis.x.x, xf.basis.x.z)
+	var aw := maxf(ax.length(), 1e-4)
+	var al := ax / aw
+	var o := Vector2(xf.origin.x, xf.origin.z)
+	var wall := floorf(o.dot(Vector2(-al.y, al.x)) * 0.5)
+	return floorf(o.dot(al) / (3.0 * aw) + 0.5) + floorf(_hash12(Vector2(wall, floorf(atan2(al.y, al.x) * 8.0))) * 60.0)
+
+
+## (P2-756) The index into a trade's n cells of a board at bay ordinal `ord` (the shader's sign_pick_ord).
+static func pick_ord(ord: float, n: int) -> int:
+	return int(fposmod(ord, float(n))) if n > 0 else -1
+
+
+## The shader's hash12 (surface_b.gdshaderinc), for bay_ordinal.
+static func _hash12(p: Vector2) -> float:
+	var p3 := Vector3(p.x, p.y, p.x) * 0.1031
+	p3 = Vector3(p3.x - floorf(p3.x), p3.y - floorf(p3.y), p3.z - floorf(p3.z))
+	var d := p3.dot(Vector3(p3.y, p3.z, p3.x) + Vector3(33.33, 33.33, 33.33))
+	p3 += Vector3(d, d, d)
+	var v := (p3.x + p3.y) * p3.z
+	return v - floorf(v)

@@ -7044,7 +7044,1016 @@
     "decal_poster_04",
     "decal_poster_03",
     "decal_poster_02"
-   ]
+   ],
+   "places": {
+    "cc": {
+     "area": "chandni_chowk_main",
+     "style": "bazaar",
+     "cells": [
+      {
+       "group": "fascia",
+       "cell": 0,
+       "owner": [
+        "decal_sign_tin_02"
+       ],
+       "kind": "cloth",
+       "text": {
+        "hi": "श्री गंगा साड़ी भंडार",
+        "latn": "Shree Ganga Saree Bhandar"
+       },
+       "extra": [],
+       "trade": "cloth"
+      },
+      {
+       "group": "fascia",
+       "cell": 1,
+       "extra": [
+        "Near Town Hall, Delhi-6"
+       ],
+       "scripts": "he",
+       "kind": "cloth",
+       "text": {
+        "latn": "Banarasi Silk Emporium",
+        "deva": "बनारसी सिल्क एम्पोरियम"
+       },
+       "trade": "cloth"
+      },
+      {
+       "group": "fascia",
+       "cell": 2,
+       "extra": [
+        "साड़ी • सूट • दुपट्टा",
+        "M. 99756 6147"
+       ],
+       "scripts": "h",
+       "kind": "cloth",
+       "text": {
+        "latn": "Mehra Dupatta House",
+        "deva": "मेहरा दुपट्टा हाउस"
+       },
+       "trade": "cloth"
+      },
+      {
+       "group": "fascia",
+       "cell": 3,
+       "extra": [
+        "M. 97077 2562"
+       ],
+       "scripts": "he",
+       "kind": "cloth",
+       "text": {
+        "latn": "Lal Chand Textiles",
+        "deva": "लाल चंद टेक्सटाइल्स"
+       },
+       "trade": "cloth"
+      },
+      {
+       "group": "fascia",
+       "cell": 4,
+       "extra": [
+        "सोना • चाँदी • हीरा",
+        "स्था. 1948"
+       ],
+       "scripts": "h",
+       "kind": "jeweller",
+       "text": {
+        "latn": "Pannalal Silver House",
+        "deva": "पन्नालाल सिल्वर हाउस"
+       },
+       "trade": "jeweller"
+      },
+      {
+       "group": "fascia",
+       "cell": 5,
+       "extra": [
+        "सोना • चाँदी • हीरा",
+        "स्था. 1901"
+       ],
+       "scripts": "h",
+       "kind": "jeweller",
+       "text": {
+        "latn": "Sone Ki Dukaan Jewellers",
+        "deva": "सोने की दुकान ज्वेलर्स"
+       },
+       "trade": "jeweller"
+      },
+      {
+       "group": "fascia",
+       "cell": 6,
+       "extra": [
+        "सोना • चाँदी • हीरा"
+       ],
+       "scripts": "h",
+       "kind": "jeweller",
+       "text": {
+        "latn": "Chandi Mahal Jewels",
+        "deva": "चांदी महल ज्वेल्स"
+       },
+       "tagline": "Shuddhta ki guarantee",
+       "trade": "jeweller"
+      },
+      {
+       "group": "fascia",
+       "cell": 7,
+       "extra": [
+        "M. 99449 3267"
+       ],
+       "scripts": "eh",
+       "kind": "utensils",
+       "text": {
+        "latn": "Shiv Shakti Steel Bartan",
+        "deva": "शिव शक्ति स्टील बर्तन"
+       },
+       "trade": "utensils"
+      },
+      {
+       "group": "fascia",
+       "cell": 8,
+       "extra": [
+        "बर्तन • स्टील • पीतल",
+        "Ph. 2343 033"
+       ],
+       "scripts": "h",
+       "kind": "utensils",
+       "text": {
+        "latn": "Bansal Bartan Bhandar",
+        "deva": "बंसल बर्तन भंडार"
+       },
+       "trade": "utensils"
+      },
+      {
+       "group": "fascia",
+       "cell": 9,
+       "owner": [
+        "decal_sign_tin_06"
+       ],
+       "kind": "books",
+       "text": {
+        "hi": "नाटक किताब घर",
+        "latn": "Natak Kitab Ghar"
+       },
+       "extra": [],
+       "trade": "bookshop"
+      },
+      {
+       "group": "fascia",
+       "cell": 10,
+       "owner": [
+        "decal_sign_tin_04"
+       ],
+       "kind": "books",
+       "text": {
+        "ur": "اردو کتاب گھر",
+        "latn": "Urdu Kitab Ghar"
+       },
+       "extra": [],
+       "trade": "bookshop"
+      },
+      {
+       "group": "fascia",
+       "cell": 11,
+       "extra": [
+        "Mobiles • Electronics • Repairs"
+       ],
+       "scripts": "e",
+       "kind": "electronics",
+       "text": {
+        "latn": "Shyam Mobile Point",
+        "deva": "श्याम मोबाइल पॉइंट"
+       },
+       "trade": "phones"
+      },
+      {
+       "group": "fascia",
+       "cell": 12,
+       "extra": [
+        "Ladies & Gents Tailors"
+       ],
+       "scripts": "e",
+       "kind": "tailor",
+       "text": {
+        "latn": "Ali Tailors",
+        "arab": "علی ٹیلرز"
+       },
+       "trade": "tailor"
+      },
+      {
+       "group": "fascia",
+       "cell": 13,
+       "extra": [
+        "चाय • लस्सी • नाश्ता"
+       ],
+       "scripts": "h",
+       "kind": "tea",
+       "text": {
+        "latn": "Nukkad Ki Chai",
+        "deva": "नुक्कड़ की चाय"
+       },
+       "trade": "tea_stall"
+      },
+      {
+       "group": "fascia",
+       "cell": 14,
+       "owner": [
+        "decal_sign_tin_01"
+       ],
+       "kind": "sweets",
+       "text": {
+        "hi": "चाँदनी मिठाई घर",
+        "latn": "Chandni Mithai Ghar"
+       },
+       "extra": []
+      },
+      {
+       "group": "fascia",
+       "cell": 15,
+       "extra": [
+        "जूते",
+        "स्था. 1915"
+       ],
+       "scripts": "h",
+       "kind": "shoes",
+       "text": {
+        "latn": "Naya Joota Ghar",
+        "deva": "नया जूता घर"
+       },
+       "trade": "shoes"
+      },
+      {
+       "group": "fascia",
+       "cell": 16,
+       "extra": [],
+       "scripts": "he",
+       "kind": "eatery",
+       "text": {
+        "latn": "Lassi Wala Gopal",
+        "deva": "लस्सी वाला गोपाल"
+       }
+      },
+      {
+       "group": "fascia",
+       "cell": 17,
+       "owner": [
+        "decal_sign_tin_03"
+       ],
+       "kind": "eatery",
+       "text": {
+        "ur": "نہاری والے چاچا",
+        "hi": "नहारी वाले चाचा",
+        "latn": "Nihari Wale Chacha"
+       },
+       "extra": []
+      },
+      {
+       "group": "fascia",
+       "cell": 18,
+       "extra": [
+        "छोले भटूरे • पराठे • थाली",
+        "स्था. 1929"
+       ],
+       "scripts": "h",
+       "kind": "eatery",
+       "text": {
+        "latn": "Old Delhi Chaat Corner",
+        "deva": "ओल्ड दिल्ली चाट कॉर्नर"
+       }
+      },
+      {
+       "group": "fascia",
+       "cell": 19,
+       "extra": [
+        "साड़ी • सूट • दुपट्टा",
+        "स्था. 1898"
+       ],
+       "scripts": "h",
+       "kind": "cloth",
+       "text": {
+        "latn": "Naya Rang Fabrics",
+        "deva": "नया रंग फैब्रिक्स"
+       },
+       "trade": "cloth"
+      },
+      {
+       "group": "flex",
+       "cell": 0,
+       "extra": [
+        "विश्वसनीय प्रतिष्ठान",
+        "थोक रेट",
+        "लहंगा • शेरवानी • चुनरी",
+        "M. 98423 0219",
+        "Ph. 2315 091",
+        "Main Road Chandni Chowk"
+       ],
+       "scripts": "h",
+       "kind": "bridal",
+       "text": {
+        "latn": "Shagun Bridal Wear",
+        "deva": "शगुन ब्राइडल वियर"
+       },
+       "trade": "cloth"
+      },
+      {
+       "group": "flex",
+       "cell": 1,
+       "extra": [
+        "थोक एवं फुटकर विक्रेता",
+        "नया माल",
+        "लहंगा • शेरवानी • चुनरी",
+        "M. 99275 8518",
+        "M. 97966 5074",
+        "Main Road Chandni Chowk"
+       ],
+       "scripts": "he",
+       "kind": "bridal",
+       "text": {
+        "latn": "Rani Rang Lehenga Centre",
+        "deva": "रानी रंग लहंगा सेंटर"
+       },
+       "trade": "cloth"
+      },
+      {
+       "group": "flex",
+       "cell": 2,
+       "extra": [
+        "WHOLE SALE",
+        "Gold • Silver • Diamond",
+        "M. 99767 7309",
+        "Ph. 2364 950",
+        "Main Road Chandni Chowk"
+       ],
+       "scripts": "e",
+       "kind": "jeweller",
+       "text": {
+        "latn": "Dariba Sona Sansaar",
+        "deva": "दरीबा सोना संसार"
+       },
+       "tagline": "Bharosa 24 carat",
+       "trade": "jeweller"
+      },
+      {
+       "group": "flex",
+       "cell": 3,
+       "extra": [
+        "DEALS IN",
+        "WHOLE SALE",
+        "Steel Utensils • Brass • Crockery",
+        "M. 99178 5514",
+        "M. 97106 0115",
+        "Chandni Chowk, Delhi-6"
+       ],
+       "scripts": "e",
+       "kind": "utensils",
+       "text": {
+        "latn": "Purani Dilli Crockery House",
+        "deva": "पुरानी दिल्ली क्रॉकरी हाउस"
+       },
+       "trade": "utensils"
+      },
+      {
+       "group": "flex",
+       "cell": 4,
+       "extra": [
+        "100% GENUINE",
+        "Books • Stationery",
+        "M. 97562 2176",
+        "Ph. 2385 736",
+        "Near Town Hall, Delhi-6"
+       ],
+       "scripts": "eh",
+       "kind": "books",
+       "text": {
+        "latn": "Bharat Bazaar Books",
+        "deva": "भारत बाज़ार बुक्स"
+       },
+       "tagline": "Nayi purani sab kitaabein",
+       "trade": "bookshop"
+      },
+      {
+       "group": "flex",
+       "cell": 5,
+       "extra": [
+        "DEALS IN",
+        "FIXED RATE",
+        "Mobiles • Electronics • Repairs",
+        "M. 98106 1931",
+        "M. 98606 5181",
+        "Near Town Hall, Delhi-6"
+       ],
+       "scripts": "e",
+       "kind": "electronics",
+       "text": {
+        "latn": "New Sanchar Mobile House",
+        "deva": "न्यू संचार मोबाइल हाउस"
+       },
+       "trade": "phones"
+      },
+      {
+       "group": "flex",
+       "cell": 6,
+       "extra": [
+        "विश्वसनीय प्रतिष्ठान",
+        "थोक रेट",
+        "सिलाई",
+        "M. 99947 9497",
+        "Ph. 2338 296",
+        "Near Town Hall, Delhi-6"
+       ],
+       "scripts": "h",
+       "kind": "tailor",
+       "text": {
+        "latn": "Masterji Tailors",
+        "deva": "मास्टरजी टेलर्स"
+       },
+       "trade": "tailor"
+      },
+      {
+       "group": "flex",
+       "cell": 7,
+       "extra": [
+        "DEALS IN",
+        "WHOLE SALE",
+        "Tea • Coffee • Snacks",
+        "M. 99522 5610",
+        "M. 97040 9056",
+        "Chandni Chowk, Delhi-6"
+       ],
+       "scripts": "eh",
+       "kind": "tea",
+       "text": {
+        "latn": "Kulhad Chai Stall",
+        "deva": "कुल्हड़ चाय स्टॉल"
+       },
+       "trade": "tea_stall"
+      },
+      {
+       "group": "glow",
+       "cell": 0,
+       "extra": [
+        "LEHENGAS • SHERWANIS • BRIDAL WEAR",
+        "Ph. 2370 211",
+        "Chandni Chowk, Delhi-6"
+       ],
+       "scripts": "he",
+       "kind": "bridal",
+       "text": {
+        "latn": "Dulhan Lehenga Ghar",
+        "deva": "दुल्हन लहंगा घर"
+       },
+       "trade": "cloth"
+      },
+      {
+       "group": "glow",
+       "cell": 1,
+       "extra": [
+        "लहंगा • शेरवानी • चुनरी",
+        "M. 99442 9924"
+       ],
+       "scripts": "h",
+       "kind": "bridal",
+       "text": {
+        "latn": "Lehenga Lok",
+        "deva": "लहंगा लोक"
+       },
+       "tagline": "Dulhan ka sapna",
+       "trade": "cloth"
+      },
+      {
+       "group": "glow",
+       "cell": 2,
+       "owner": [
+        "decal_sign_glowbox_03"
+       ],
+       "kind": "jeweller",
+       "text": {
+        "hi": "हीरा मोती ज्वैलर्स",
+        "latn": "Hira Moti Jewellers"
+       },
+       "extra": [],
+       "trade": "jeweller"
+      },
+      {
+       "group": "glow",
+       "cell": 3,
+       "extra": [
+        "M. 99111 9691",
+        "Near Town Hall, Delhi-6"
+       ],
+       "scripts": "eh",
+       "kind": "utensils",
+       "text": {
+        "latn": "Shiv Shakti Steel Bartan",
+        "deva": "शिव शक्ति स्टील बर्तन"
+       },
+       "trade": "utensils"
+      },
+      {
+       "group": "glow",
+       "cell": 4,
+       "extra": [
+        "BOOKS • STATIONERY",
+        "M. 98776 6105",
+        "Main Road Chandni Chowk"
+       ],
+       "scripts": "e",
+       "kind": "books",
+       "text": {
+        "latn": "Naya Daur Stationers",
+        "deva": "नया दौर स्टेशनर्स"
+       },
+       "trade": "bookshop"
+      },
+      {
+       "group": "glow",
+       "cell": 5,
+       "extra": [
+        "MOBILES • ELECTRONICS • REPAIRS",
+        "M. 98380 4493",
+        "Near Town Hall, Delhi-6"
+       ],
+       "scripts": "eh",
+       "kind": "electronics",
+       "text": {
+        "latn": "Bhagirath Mobile Accessories",
+        "deva": "भागीरथ मोबाइल एक्सेसरीज़"
+       },
+       "trade": "phones"
+      },
+      {
+       "group": "glow",
+       "cell": 6,
+       "extra": [
+        "LADIES & GENTS TAILORS",
+        "M. 98471 8008",
+        "Near Town Hall, Delhi-6"
+       ],
+       "scripts": "e",
+       "kind": "tailor",
+       "text": {
+        "latn": "Ali Tailors",
+        "arab": "علی ٹیلرز"
+       },
+       "trade": "tailor"
+      },
+      {
+       "group": "glow",
+       "cell": 7,
+       "extra": [
+        "चाय • लस्सी • नाश्ता",
+        "Ph. 2396 041"
+       ],
+       "scripts": "h",
+       "kind": "tea",
+       "text": {
+        "latn": "Nukkad Ki Chai",
+        "deva": "नुक्कड़ की चाय"
+       },
+       "trade": "tea_stall"
+      },
+      {
+       "group": "wall",
+       "cell": 0,
+       "owner": [
+        "decal_shutter_text_02"
+       ],
+       "kind": "notice",
+       "text": {
+        "hi": "माल उतारना यहाँ मना है",
+        "latn": "Maal Utarna Yahan Mana Hai"
+       },
+       "extra": []
+      },
+      {
+       "group": "wall",
+       "cell": 1,
+       "extra": [
+        "ऊपर",
+        "M. 99367 6689"
+       ],
+       "scripts": "h",
+       "kind": "eatery",
+       "text": {
+        "latn": "Nihari Kulcha House",
+        "deva": "नहारी कुलचा हाउस",
+        "arab": "نہاری کلچہ ہاؤس"
+       }
+      },
+      {
+       "group": "wall",
+       "cell": 2,
+       "extra": [
+        "M. 98655 1212"
+       ],
+       "scripts": "h",
+       "kind": "eatery",
+       "text": {
+        "latn": "Shahi Biryani Point",
+        "deva": "शाही बिरयानी पॉइंट",
+        "arab": "شاہی بریانی پوائنٹ"
+       }
+      },
+      {
+       "group": "wall",
+       "cell": 3,
+       "extra": [
+        "M. 97694 3979"
+       ],
+       "scripts": "h",
+       "kind": "transport",
+       "text": {
+        "latn": "Metro Gate Number One",
+        "deva": "मेट्रो गेट नंबर एक"
+       }
+      },
+      {
+       "group": "vertical",
+       "cell": 0,
+       "extra": [
+        "CHANDNI",
+        "GUEST HOUSE",
+        "ATTACHED BATH",
+        "FAMILY ROOMS",
+        "LIFT",
+        "M. 99706 2278"
+       ],
+       "scripts": "he",
+       "kind": "lodge",
+       "text": {
+        "latn": "Chandni Guest Lodge",
+        "deva": "चाँदनी गेस्ट लॉज"
+       },
+       "trade": "hotel_reception"
+      },
+      {
+       "group": "vertical",
+       "cell": 1,
+       "extra": [
+        "GULAB",
+        "HOTEL",
+        "FAMILY ROOMS",
+        "24 HRS HOT WATER",
+        "TRAVEL DESK",
+        "M. 97537 8083"
+       ],
+       "scripts": "eh",
+       "kind": "hotel",
+       "text": {
+        "latn": "Hotel Gulab Bhawan",
+        "deva": "होटल गुलाब भवन"
+       },
+       "trade": "hotel_reception"
+      },
+      {
+       "group": "vertical",
+       "cell": 2,
+       "extra": [
+        "SHANTI",
+        "HOTEL",
+        "TRAVEL DESK",
+        "FAMILY ROOMS",
+        "CCTV",
+        "M. 97859 5810"
+       ],
+       "scripts": "he",
+       "kind": "hotel",
+       "text": {
+        "latn": "Hotel Shanti Palace",
+        "deva": "होटल शांति पैलेस"
+       },
+       "trade": "hotel_reception"
+      },
+      {
+       "group": "vertical",
+       "cell": 3,
+       "extra": [
+        "गुप्ताएंड",
+        "कार्यालय",
+        "M. 99988 5898"
+       ],
+       "scripts": "h",
+       "kind": "office",
+       "text": {
+        "latn": "Gupta and Sons Traders",
+        "deva": "गुप्ता एंड सन्स ट्रेडर्स"
+       },
+       "trade": "office"
+      },
+      {
+       "group": "vertical",
+       "cell": 4,
+       "extra": [
+        "JAIN",
+        "OFFICE",
+        "M. 98672 4152"
+       ],
+       "scripts": "h",
+       "kind": "office",
+       "text": {
+        "latn": "Jain Brothers Commission Agents",
+        "deva": "जैन ब्रदर्स कमीशन एजेंट्स"
+       },
+       "trade": "office"
+      },
+      {
+       "group": "vertical",
+       "cell": 5,
+       "extra": [
+        "दिल्लीकपड़ा",
+        "कार्यालय",
+        "M. 98290 6739"
+       ],
+       "scripts": "h",
+       "kind": "office",
+       "text": {
+        "latn": "Delhi Kapda Vyapar Mandal",
+        "deva": "दिल्ली कपड़ा व्यापार मंडल"
+       },
+       "trade": "office"
+      },
+      {
+       "group": "vertical",
+       "cell": 6,
+       "extra": [
+        "CHANDNI",
+        "OFFICE",
+        "M. 97073 3399"
+       ],
+       "scripts": "e",
+       "kind": "office",
+       "text": {
+        "latn": "Chandni Chowk Traders Association",
+        "deva": "चाँदनी चौक ट्रेडर्स एसोसिएशन"
+       },
+       "trade": "office"
+      },
+      {
+       "group": "vertical",
+       "cell": 7,
+       "extra": [
+        "चाँदनीचौक",
+        "माल ढुलाई",
+        "बस बुकिंग",
+        "M. 97893 1383"
+       ],
+       "scripts": "h",
+       "kind": "transport",
+       "text": {
+        "latn": "Chandni Chowk Cycle Rickshaw Stand",
+        "deva": "चाँदनी चौक साइकिल रिक्शा स्टैंड"
+       }
+      },
+      {
+       "group": "enamel",
+       "cell": 0,
+       "owner": [
+        "decal_sign_enamel_02"
+       ],
+       "kind": "hakim",
+       "text": {
+        "ur": "یونانی دواخانہ",
+        "latn": "Unani Dawakhana"
+       },
+       "extra": []
+      },
+      {
+       "group": "enamel",
+       "cell": 1,
+       "owner": [
+        "decal_sign_enamel_01"
+       ],
+       "kind": "jeweller",
+       "text": {
+        "hi": "पुराना सोना चाँदी ख़रीदा जाता है",
+        "latn": "Purana Sona Chandi Kharida Jata Hai"
+       },
+       "extra": [],
+       "trade": "jeweller"
+      },
+      {
+       "group": "enamel",
+       "cell": 2,
+       "extra": [
+        "सोना चाँदी हीरा"
+       ],
+       "kind": "jeweller",
+       "text": {
+        "latn": "Sone Ki Dukaan Jewellers",
+        "deva": "सोने की दुकान ज्वेलर्स"
+       },
+       "trade": "jeweller"
+      },
+      {
+       "group": "enamel",
+       "cell": 3,
+       "extra": [
+        "चाय लस्सी नाश्ता"
+       ],
+       "kind": "tea",
+       "text": {
+        "latn": "Kulhad Chai Stall",
+        "deva": "कुल्हड़ चाय स्टॉल"
+       },
+       "trade": "tea_stall"
+      },
+      {
+       "group": "small",
+       "cell": 0,
+       "extra": [
+        "सिलाई",
+        "Ph. 2300 565"
+       ],
+       "kind": "tailor",
+       "text": {
+        "latn": "Masterji Tailors",
+        "deva": "मास्टरजी टेलर्स"
+       },
+       "trade": "tailor"
+      },
+      {
+       "group": "small",
+       "cell": 1,
+       "extra": [
+        "दवाइयाँ",
+        "Ph. 2341 928"
+       ],
+       "kind": "pharmacy",
+       "text": {
+        "latn": "Sewa Medicos",
+        "deva": "सेवा मेडिकोज़"
+       },
+       "trade": "chemist"
+      },
+      {
+       "group": "small",
+       "cell": 2,
+       "owner": [
+        "decal_sign_tin_05"
+       ],
+       "kind": "repair",
+       "text": {
+        "hi": "चाबी बनाने वाले",
+        "latn": "Chabi Banane Wale"
+       },
+       "extra": []
+      },
+      {
+       "group": "small",
+       "cell": 3,
+       "extra": [
+        "Ladies & Gents Tailors",
+        "Ph. 2304 060"
+       ],
+       "kind": "tailor",
+       "text": {
+        "latn": "Ali Tailors",
+        "arab": "علی ٹیلرز"
+       },
+       "trade": "tailor"
+      },
+      {
+       "group": "small",
+       "cell": 4,
+       "extra": [
+        "Goods Transport",
+        "Ph. 2308 717"
+       ],
+       "kind": "transport",
+       "text": {
+        "latn": "Ghar Tak Tempo Service",
+        "deva": "घर तक टेम्पो सर्विस"
+       }
+      },
+      {
+       "group": "small",
+       "cell": 5,
+       "extra": [
+        "Printing",
+        "Ph. 2311 596"
+       ],
+       "kind": "printing",
+       "text": {
+        "latn": "Shabnam Card Printers",
+        "deva": "शबनम कार्ड प्रिंटर्स"
+       }
+      },
+      {
+       "group": "small",
+       "cell": 6,
+       "extra": [
+        "छपाई",
+        "Ph. 2340 395"
+       ],
+       "kind": "printing",
+       "text": {
+        "latn": "Wedding Card Gali",
+        "deva": "वेडिंग कार्ड गली"
+       }
+      },
+      {
+       "group": "small",
+       "cell": 7,
+       "extra": [
+        "लहंगा",
+        "Ph. 2370 409"
+       ],
+       "kind": "bridal",
+       "text": {
+        "latn": "Jhalar Bazaar Gota House",
+        "deva": "झालर बाज़ार गोटा हाउस"
+       },
+       "tagline": "Shaadi ka poora saaz",
+       "trade": "cloth"
+      },
+      {
+       "group": "notice",
+       "cell": 0,
+       "owner": [
+        "decal_poster_01",
+        "decal_poster_04"
+       ],
+       "kind": "notice",
+       "text": {
+        "hi": "किराये के लिए कमरा खाली है",
+        "latn": "Kiraye Ke Liye Kamra Khali Hai"
+       },
+       "extra": []
+      },
+      {
+       "group": "notice",
+       "cell": 1,
+       "owner": [
+        "decal_poster_03",
+        "decal_poster_02"
+       ],
+       "kind": "notice",
+       "text": {
+        "hi": "सेठी सेवा ट्रस्ट मुफ्त नेत्र शिविर",
+        "latn": "Sethi Seva Trust Muft Netra Shivir"
+       },
+       "extra": []
+      },
+      {
+       "group": "notice",
+       "cell": 2,
+       "extra": [
+        "पीजी",
+        "PG for Boys",
+        "कूलर रिपेयर",
+        "Cooler Repair",
+        "प्लंबर",
+        "Plumber"
+       ]
+      },
+      {
+       "group": "notice",
+       "cell": 3,
+       "extra": [
+        "सिलाई सीखें",
+        "Stitching Classes",
+        "प्लंबर",
+        "Plumber"
+       ]
+      },
+      {
+       "group": "notice",
+       "cell": 4,
+       "extra": [
+        "ट्यूशन",
+        "Tuition Classes",
+        "पीजी",
+        "PG for Boys"
+       ]
+      },
+      {
+       "group": "notice",
+       "cell": 5,
+       "extra": [
+        "योग कक्षा",
+        "Yoga Classes",
+        "सिलाई सीखें",
+        "Stitching Classes"
+       ]
+      },
+      {
+       "group": "notice",
+       "cell": 6,
+       "extra": [
+        "किराये के लिए",
+        "TO LET",
+        "M. 97836 2986"
+       ]
+      },
+      {
+       "group": "notice",
+       "cell": 7,
+       "extra": [
+        "दुकान खाली है",
+        "SHOP FOR RENT",
+        "M. 99799 2701"
+       ]
+      }
+     ]
+    }
+   }
   },
   "hardware": {
    "area": "gb_road_ajmeri_gate",
@@ -8043,7 +9052,972 @@
     "decal_shutter_text_02",
     "decal_poster_04",
     "decal_poster_01"
-   ]
+   ],
+   "places": {
+    "cc": {
+     "area": "chandni_chowk_main",
+     "style": "bazaar",
+     "cells": [
+      {
+       "group": "fascia",
+       "cell": 0,
+       "owner": [
+        "decal_sign_flex_gb_04"
+       ],
+       "kind": "hardware",
+       "text": {
+        "latn": "Bansal Pipe and Fittings"
+       },
+       "extra": [],
+       "trade": "hardware"
+      },
+      {
+       "group": "fascia",
+       "cell": 1,
+       "extra": [],
+       "scripts": "eh",
+       "kind": "hardware",
+       "text": {
+        "latn": "Taala Chaabi Hardware",
+        "deva": "ताला चाबी हार्डवेयर"
+       },
+       "trade": "hardware"
+      },
+      {
+       "group": "fascia",
+       "cell": 2,
+       "extra": [
+        "मोटर • पंप • बेयरिंग",
+        "स्था. 1935"
+       ],
+       "scripts": "h",
+       "kind": "hardware",
+       "text": {
+        "latn": "Pench Purza Hardware",
+        "deva": "पेंच पुर्ज़ा हार्डवेयर"
+       },
+       "trade": "hardware"
+      },
+      {
+       "group": "fascia",
+       "cell": 3,
+       "extra": [
+        "मोटर • पंप • बेयरिंग",
+        "Ph. 2315 615"
+       ],
+       "scripts": "h",
+       "kind": "hardware",
+       "text": {
+        "latn": "Taala Chaabi Hardware",
+        "deva": "ताला चाबी हार्डवेयर"
+       },
+       "trade": "hardware"
+      },
+      {
+       "group": "fascia",
+       "cell": 4,
+       "extra": [
+        "मोटर • पंप • बेयरिंग",
+        "स्था. 1921"
+       ],
+       "scripts": "h",
+       "kind": "hardware",
+       "text": {
+        "latn": "Pench Purza Hardware",
+        "deva": "पेंच पुर्ज़ा हार्डवेयर"
+       },
+       "trade": "hardware"
+      },
+      {
+       "group": "fascia",
+       "cell": 5,
+       "extra": [],
+       "scripts": "he",
+       "kind": "hardware",
+       "text": {
+        "latn": "Taala Chaabi Hardware",
+        "deva": "ताला चाबी हार्डवेयर"
+       },
+       "trade": "hardware"
+      },
+      {
+       "group": "fascia",
+       "cell": 6,
+       "extra": [
+        "मोटर • पंप • बेयरिंग",
+        "स्था. 1923"
+       ],
+       "scripts": "h",
+       "kind": "hardware",
+       "text": {
+        "latn": "Pench Purza Hardware",
+        "deva": "पेंच पुर्ज़ा हार्डवेयर"
+       },
+       "trade": "hardware"
+      },
+      {
+       "group": "fascia",
+       "cell": 7,
+       "extra": [
+        "मोटर • पंप • बेयरिंग",
+        "Ph. 2360 436"
+       ],
+       "scripts": "h",
+       "kind": "hardware",
+       "text": {
+        "latn": "Taala Chaabi Hardware",
+        "deva": "ताला चाबी हार्डवेयर"
+       },
+       "trade": "hardware"
+      },
+      {
+       "group": "fascia",
+       "cell": 8,
+       "extra": [
+        "Estd. 1943"
+       ],
+       "scripts": "he",
+       "kind": "utensils",
+       "text": {
+        "latn": "Bansal Bartan Bhandar",
+        "deva": "बंसल बर्तन भंडार"
+       },
+       "trade": "utensils"
+      },
+      {
+       "group": "fascia",
+       "cell": 9,
+       "extra": [
+        "Estd. 1956"
+       ],
+       "scripts": "he",
+       "kind": "utensils",
+       "text": {
+        "latn": "Purani Dilli Crockery House",
+        "deva": "पुरानी दिल्ली क्रॉकरी हाउस"
+       },
+       "trade": "utensils"
+      },
+      {
+       "group": "fascia",
+       "cell": 10,
+       "extra": [
+        "चाय • लस्सी • नाश्ता"
+       ],
+       "scripts": "h",
+       "kind": "tea",
+       "text": {
+        "latn": "Kulhad Chai Stall",
+        "deva": "कुल्हड़ चाय स्टॉल"
+       },
+       "trade": "tea_stall"
+      },
+      {
+       "group": "fascia",
+       "cell": 11,
+       "extra": [
+        "दवाइयाँ",
+        "Ph. 2348 370"
+       ],
+       "scripts": "h",
+       "kind": "chemist",
+       "text": {
+        "latn": "Chowk Chemists",
+        "deva": "चौक केमिस्ट्स"
+       },
+       "trade": "chemist"
+      },
+      {
+       "group": "fascia",
+       "cell": 12,
+       "extra": [],
+       "scripts": "eh",
+       "kind": "office",
+       "text": {
+        "latn": "Chandni Chowk Traders Association",
+        "deva": "चाँदनी चौक ट्रेडर्स एसोसिएशन"
+       },
+       "trade": "office"
+      },
+      {
+       "group": "fascia",
+       "cell": 13,
+       "extra": [
+        "मसाले • मेवा • चाय पत्ती",
+        "स्था. 1942"
+       ],
+       "scripts": "h",
+       "kind": "spice",
+       "text": {
+        "latn": "Dilli Dry Fruit Darbar",
+        "deva": "दिल्ली ड्राई फ्रूट दरबार"
+       },
+       "tagline": "Kaju badam, seedha khet se",
+       "trade": "dryfruit"
+      },
+      {
+       "group": "fascia",
+       "cell": 14,
+       "extra": [
+        "छोले भटूरे • पराठे • थाली"
+       ],
+       "scripts": "h",
+       "kind": "eatery",
+       "text": {
+        "latn": "Makhani Mahal Lassi Wala",
+        "deva": "मखनी महल लस्सी वाला"
+       },
+       "tagline": "Malai maar ke"
+      },
+      {
+       "group": "fascia",
+       "cell": 15,
+       "extra": [
+        "छोले भटूरे • पराठे • थाली"
+       ],
+       "scripts": "h",
+       "kind": "eatery",
+       "text": {
+        "latn": "Old Delhi Chaat Corner",
+        "deva": "ओल्ड दिल्ली चाट कॉर्नर"
+       }
+      },
+      {
+       "group": "fascia",
+       "cell": 16,
+       "extra": [
+        "Veg Thali • Parathas • Lassi"
+       ],
+       "scripts": "e",
+       "kind": "eatery",
+       "text": {
+        "latn": "Bade Miyan Kebab Corner",
+        "arab": "بڑے میاں کباب کارنر"
+       }
+      },
+      {
+       "group": "fascia",
+       "cell": 17,
+       "extra": [
+        "Veg Thali • Parathas • Lassi"
+       ],
+       "scripts": "he",
+       "kind": "eatery",
+       "text": {
+        "latn": "Lassi Wala Gopal",
+        "deva": "लस्सी वाला गोपाल"
+       }
+      },
+      {
+       "group": "fascia",
+       "cell": 18,
+       "extra": [
+        "मोटर • पंप • बेयरिंग",
+        "स्था. 1899"
+       ],
+       "scripts": "h",
+       "kind": "hardware",
+       "text": {
+        "latn": "Pench Purza Hardware",
+        "deva": "पेंच पुर्ज़ा हार्डवेयर"
+       },
+       "trade": "hardware"
+      },
+      {
+       "group": "fascia",
+       "cell": 19,
+       "extra": [],
+       "scripts": "he",
+       "kind": "hardware",
+       "text": {
+        "latn": "Taala Chaabi Hardware",
+        "deva": "ताला चाबी हार्डवेयर"
+       },
+       "trade": "hardware"
+      },
+      {
+       "group": "flex",
+       "cell": 0,
+       "owner": [
+        "decal_sign_flex_gb_01"
+       ],
+       "kind": "hardware",
+       "text": {
+        "latn": "Standard Gear and Bearing"
+       },
+       "extra": [],
+       "trade": "hardware"
+      },
+      {
+       "group": "flex",
+       "cell": 1,
+       "owner": [
+        "decal_sign_flex_gb_02"
+       ],
+       "kind": "hardware",
+       "text": {
+        "hi": "मॉडर्न पंप हाउस",
+        "latn": "Modern Pump House"
+       },
+       "extra": [],
+       "trade": "hardware"
+      },
+      {
+       "group": "flex",
+       "cell": 2,
+       "owner": [
+        "decal_sign_flex_gb_03"
+       ],
+       "kind": "hardware",
+       "text": {
+        "hi": "शिव शक्ति मशीनरी",
+        "latn": "Shiv Shakti Machinery"
+       },
+       "extra": [],
+       "trade": "hardware"
+      },
+      {
+       "group": "flex",
+       "cell": 3,
+       "extra": [
+        "हमारे यहाँ उपलब्ध",
+        "सही दाम",
+        "बर्तन • स्टील • पीतल",
+        "M. 99026 1484",
+        "M. 99926 3871",
+        "Near Town Hall, Delhi-6"
+       ],
+       "scripts": "he",
+       "kind": "utensils",
+       "text": {
+        "latn": "Shiv Shakti Steel Bartan",
+        "deva": "शिव शक्ति स्टील बर्तन"
+       },
+       "trade": "utensils"
+      },
+      {
+       "group": "flex",
+       "cell": 4,
+       "extra": [
+        "थोक एवं फुटकर विक्रेता",
+        "सही दाम",
+        "चाय • लस्सी • नाश्ता",
+        "M. 99282 9994",
+        "M. 97809 1315",
+        "Near Town Hall, Delhi-6"
+       ],
+       "scripts": "he",
+       "kind": "tea",
+       "text": {
+        "latn": "Nukkad Ki Chai",
+        "deva": "नुक्कड़ की चाय"
+       },
+       "trade": "tea_stall"
+      },
+      {
+       "group": "flex",
+       "cell": 5,
+       "extra": [
+        "हमारे यहाँ उपलब्ध",
+        "सही दाम",
+        "दवाइयाँ • सर्जिकल",
+        "M. 99649 1820",
+        "M. 99997 0261",
+        "Chandni Chowk, Delhi-6"
+       ],
+       "scripts": "h",
+       "kind": "pharmacy",
+       "text": {
+        "latn": "Sewa Medicos",
+        "deva": "सेवा मेडिकोज़"
+       },
+       "trade": "chemist"
+      },
+      {
+       "group": "flex",
+       "cell": 6,
+       "extra": [
+        "थोक एवं फुटकर विक्रेता",
+        "थोक रेट",
+        "कार्यालय",
+        "M. 98387 6868",
+        "M. 98421 3918",
+        "Chandni Chowk, Delhi-6"
+       ],
+       "scripts": "h",
+       "kind": "office",
+       "text": {
+        "latn": "Delhi Kapda Vyapar Mandal",
+        "deva": "दिल्ली कपड़ा व्यापार मंडल"
+       },
+       "trade": "office"
+      },
+      {
+       "group": "flex",
+       "cell": 7,
+       "extra": [
+        "विश्वसनीय प्रतिष्ठान",
+        "सही दाम",
+        "मसाले • मेवा • चाय पत्ती",
+        "M. 98500 0486",
+        "M. 97131 9813",
+        "Near Town Hall, Delhi-6"
+       ],
+       "scripts": "h",
+       "kind": "spice",
+       "text": {
+        "latn": "Sukha Mewa Ghar",
+        "deva": "सूखा मेवा घर"
+       },
+       "trade": "dryfruit"
+      },
+      {
+       "group": "glow",
+       "cell": 0,
+       "extra": [
+        "मोटर • पंप • बेयरिंग",
+        "Ph. 2301 454"
+       ],
+       "scripts": "h",
+       "kind": "hardware",
+       "text": {
+        "latn": "Taala Chaabi Hardware",
+        "deva": "ताला चाबी हार्डवेयर"
+       },
+       "trade": "hardware"
+      },
+      {
+       "group": "glow",
+       "cell": 1,
+       "extra": [
+        "ALL TYPES OF BEARINGS • SLEEVES • PLUMMER BLOCKS",
+        "M. 97620 1898",
+        "Main Road Chandni Chowk"
+       ],
+       "scripts": "he",
+       "kind": "hardware",
+       "text": {
+        "latn": "Pench Purza Hardware",
+        "deva": "पेंच पुर्ज़ा हार्डवेयर"
+       },
+       "trade": "hardware"
+      },
+      {
+       "group": "glow",
+       "cell": 2,
+       "extra": [
+        "मोटर • पंप • बेयरिंग",
+        "M. 98839 7871"
+       ],
+       "scripts": "h",
+       "kind": "hardware",
+       "text": {
+        "latn": "Taala Chaabi Hardware",
+        "deva": "ताला चाबी हार्डवेयर"
+       },
+       "trade": "hardware"
+      },
+      {
+       "group": "glow",
+       "cell": 3,
+       "extra": [
+        "बर्तन • स्टील • पीतल",
+        "M. 98155 6809"
+       ],
+       "scripts": "h",
+       "kind": "utensils",
+       "text": {
+        "latn": "Bansal Bartan Bhandar",
+        "deva": "बंसल बर्तन भंडार"
+       },
+       "trade": "utensils"
+      },
+      {
+       "group": "glow",
+       "cell": 4,
+       "extra": [
+        "चाय • लस्सी • नाश्ता",
+        "M. 99663 1033"
+       ],
+       "scripts": "h",
+       "kind": "tea",
+       "text": {
+        "latn": "Kulhad Chai Stall",
+        "deva": "कुल्हड़ चाय स्टॉल"
+       },
+       "trade": "tea_stall"
+      },
+      {
+       "group": "glow",
+       "cell": 5,
+       "extra": [
+        "दवाइयाँ • सर्जिकल",
+        "Ph. 2386 073"
+       ],
+       "scripts": "h",
+       "kind": "pharmacy",
+       "text": {
+        "latn": "Janta Medical Store",
+        "deva": "जनता मेडिकल स्टोर"
+       },
+       "trade": "chemist"
+      },
+      {
+       "group": "glow",
+       "cell": 6,
+       "extra": [
+        "M. 99240 0123",
+        "Main Road Chandni Chowk"
+       ],
+       "scripts": "eh",
+       "kind": "office",
+       "text": {
+        "latn": "Gupta and Sons Traders",
+        "deva": "गुप्ता एंड सन्स ट्रेडर्स"
+       },
+       "trade": "office"
+      },
+      {
+       "group": "glow",
+       "cell": 7,
+       "extra": [
+        "मसाले • मेवा • चाय पत्ती",
+        "Ph. 2378 336"
+       ],
+       "scripts": "h",
+       "kind": "spice",
+       "text": {
+        "latn": "Kesar Elaichi Traders",
+        "deva": "केसर इलायची ट्रेडर्स"
+       },
+       "trade": "dryfruit"
+      },
+      {
+       "group": "wall",
+       "cell": 0,
+       "owner": [
+        "decal_shutter_text_01"
+       ],
+       "kind": "hardware",
+       "text": {
+        "hi": "श्री राम हार्डवेयर स्टोर",
+        "latn": "Shri Ram Hardware Store"
+       },
+       "extra": []
+      },
+      {
+       "group": "wall",
+       "cell": 1,
+       "owner": [
+        "decal_shutter_text_02"
+       ],
+       "kind": "notice",
+       "text": {
+        "hi": "माल उतारना यहाँ मना है",
+        "latn": "Maal Utarna Yahan Mana Hai"
+       },
+       "extra": []
+      },
+      {
+       "group": "wall",
+       "cell": 2,
+       "extra": [
+        "गली में",
+        "M. 97435 4432"
+       ],
+       "scripts": "h",
+       "kind": "eatery",
+       "text": {
+        "latn": "Shahi Biryani Point",
+        "deva": "शाही बिरयानी पॉइंट",
+        "arab": "شاہی بریانی پوائنٹ"
+       }
+      },
+      {
+       "group": "wall",
+       "cell": 3,
+       "extra": [
+        "गली में",
+        "M. 98490 5663"
+       ],
+       "scripts": "h",
+       "kind": "transport",
+       "text": {
+        "latn": "Ghar Tak Tempo Service",
+        "deva": "घर तक टेम्पो सर्विस"
+       }
+      },
+      {
+       "group": "vertical",
+       "cell": 0,
+       "extra": [
+        "AGRAWAL",
+        "DHARAMSHALA",
+        "LIFT",
+        "AC ROOMS",
+        "24 HRS HOT WATER",
+        "M. 97961 2497"
+       ],
+       "scripts": "h",
+       "kind": "dharamshala",
+       "text": {
+        "latn": "Agrawal Dharamshala",
+        "deva": "अग्रवाल धर्मशाला"
+       }
+      },
+      {
+       "group": "vertical",
+       "cell": 1,
+       "extra": [
+        "मोबाइलरिपेयर",
+        "मरम्मत",
+        "M. 98784 8351"
+       ],
+       "scripts": "h",
+       "kind": "repair",
+       "text": {
+        "latn": "Mobile Repair Centre",
+        "deva": "मोबाइल रिपेयर सेंटर"
+       }
+      },
+      {
+       "group": "vertical",
+       "cell": 2,
+       "extra": [
+        "MEHFIL",
+        "ATTAR",
+        "PERFUMES",
+        "M. 99949 6537"
+       ],
+       "scripts": "e",
+       "kind": "attar",
+       "text": {
+        "latn": "Mehfil Attar House",
+        "arab": "محفل عطر ہاؤس"
+       }
+      },
+      {
+       "group": "vertical",
+       "cell": 3,
+       "extra": [
+        "JAIN",
+        "OFFICE",
+        "M. 97471 3593"
+       ],
+       "scripts": "e",
+       "kind": "office",
+       "text": {
+        "latn": "Jain Brothers Commission Agents",
+        "deva": "जैन ब्रदर्स कमीशन एजेंट्स"
+       },
+       "trade": "office"
+      },
+      {
+       "group": "vertical",
+       "cell": 4,
+       "extra": [
+        "CHANDNI",
+        "OFFICE",
+        "M. 99286 9219"
+       ],
+       "scripts": "h",
+       "kind": "office",
+       "text": {
+        "latn": "Chandni Chowk Traders Association",
+        "deva": "चाँदनी चौक ट्रेडर्स एसोसिएशन"
+       },
+       "trade": "office"
+      },
+      {
+       "group": "vertical",
+       "cell": 5,
+       "extra": [
+        "दिल्लीकपड़ा",
+        "कार्यालय",
+        "M. 97472 2895"
+       ],
+       "scripts": "h",
+       "kind": "office",
+       "text": {
+        "latn": "Delhi Kapda Vyapar Mandal",
+        "deva": "दिल्ली कपड़ा व्यापार मंडल"
+       },
+       "trade": "office"
+      },
+      {
+       "group": "vertical",
+       "cell": 6,
+       "extra": [
+        "GUPTA",
+        "OFFICE",
+        "M. 98116 8355"
+       ],
+       "scripts": "he",
+       "kind": "office",
+       "text": {
+        "latn": "Gupta and Sons Traders",
+        "deva": "गुप्ता एंड सन्स ट्रेडर्स"
+       },
+       "trade": "office"
+      },
+      {
+       "group": "vertical",
+       "cell": 7,
+       "extra": [
+        "घड़ीमरम्मत",
+        "मरम्मत",
+        "M. 98866 7472"
+       ],
+       "scripts": "h",
+       "kind": "repair",
+       "text": {
+        "latn": "Watch Repair Mistri",
+        "deva": "घड़ी मरम्मत मिस्त्री"
+       }
+      },
+      {
+       "group": "enamel",
+       "cell": 0,
+       "extra": [
+        "मोटर पंप बेयरिंग पाइप"
+       ],
+       "kind": "hardware",
+       "text": {
+        "latn": "Pench Purza Hardware",
+        "deva": "पेंच पुर्ज़ा हार्डवेयर"
+       },
+       "trade": "hardware"
+      },
+      {
+       "group": "enamel",
+       "cell": 1,
+       "extra": [
+        "मोटर पंप बेयरिंग पाइप"
+       ],
+       "kind": "hardware",
+       "text": {
+        "latn": "Taala Chaabi Hardware",
+        "deva": "ताला चाबी हार्डवेयर"
+       },
+       "trade": "hardware"
+      },
+      {
+       "group": "enamel",
+       "cell": 2,
+       "extra": [
+        "मोटर पंप बेयरिंग पाइप"
+       ],
+       "kind": "hardware",
+       "text": {
+        "latn": "Pench Purza Hardware",
+        "deva": "पेंच पुर्ज़ा हार्डवेयर"
+       },
+       "trade": "hardware"
+      },
+      {
+       "group": "enamel",
+       "cell": 3,
+       "extra": [
+        "मोटर पंप बेयरिंग पाइप"
+       ],
+       "kind": "hardware",
+       "text": {
+        "latn": "Taala Chaabi Hardware",
+        "deva": "ताला चाबी हार्डवेयर"
+       },
+       "trade": "hardware"
+      },
+      {
+       "group": "small",
+       "cell": 0,
+       "extra": [
+        "Veg Thali",
+        "Ph. 2320 517"
+       ],
+       "kind": "eatery",
+       "text": {
+        "latn": "Dahi Bhalla Bhandar",
+        "deva": "दही भल्ला भंडार"
+       }
+      },
+      {
+       "group": "small",
+       "cell": 1,
+       "extra": [
+        "माल ढुलाई",
+        "Ph. 2349 604"
+       ],
+       "kind": "transport",
+       "text": {
+        "latn": "Chandni Chowk Cycle Rickshaw Stand",
+        "deva": "चाँदनी चौक साइकिल रिक्शा स्टैंड"
+       }
+      },
+      {
+       "group": "small",
+       "cell": 2,
+       "extra": [
+        "माल ढुलाई",
+        "Ph. 2383 689"
+       ],
+       "kind": "transport",
+       "text": {
+        "latn": "Metro Gate Number One",
+        "deva": "मेट्रो गेट नंबर एक"
+       }
+      },
+      {
+       "group": "small",
+       "cell": 3,
+       "extra": [
+        "छपाई",
+        "Ph. 2358 625"
+       ],
+       "kind": "printing",
+       "text": {
+        "latn": "Shabnam Card Printers",
+        "deva": "शबनम कार्ड प्रिंटर्स"
+       }
+      },
+      {
+       "group": "small",
+       "cell": 4,
+       "extra": [
+        "Clinic",
+        "Ph. 2367 316"
+       ],
+       "kind": "clinic",
+       "text": {
+        "latn": "Unani Dawakhana",
+        "arab": "یونانی دواخانہ"
+       }
+      },
+      {
+       "group": "small",
+       "cell": 5,
+       "extra": [
+        "Coaching",
+        "Ph. 2372 357"
+       ],
+       "kind": "coaching",
+       "text": {
+        "latn": "Bright Future Typing Institute",
+        "deva": "ब्राइट फ्यूचर टाइपिंग इंस्टीट्यूट"
+       }
+      },
+      {
+       "group": "small",
+       "cell": 6,
+       "extra": [
+        "दवाइयाँ",
+        "Ph. 2373 092"
+       ],
+       "kind": "chemist",
+       "text": {
+        "latn": "Chowk Chemists",
+        "deva": "चौक केमिस्ट्स"
+       },
+       "trade": "chemist"
+      },
+      {
+       "group": "small",
+       "cell": 7,
+       "extra": [
+        "डॉक्टर",
+        "Ph. 2318 133"
+       ],
+       "kind": "clinic",
+       "text": {
+        "latn": "Shri Dhanvantri Clinic",
+        "deva": "श्री धन्वंतरी क्लिनिक"
+       }
+      },
+      {
+       "group": "notice",
+       "cell": 0,
+       "owner": [
+        "decal_poster_04",
+        "decal_poster_01"
+       ],
+       "kind": "notice",
+       "text": {
+        "latn": "Jhatpat Rider Wanted"
+       },
+       "extra": []
+      },
+      {
+       "group": "notice",
+       "cell": 1,
+       "extra": [
+        "बिजली मिस्त्री",
+        "Electrician",
+        "पीजी",
+        "PG for Boys",
+        "कमरा खाली है",
+        "Room Available"
+       ]
+      },
+      {
+       "group": "notice",
+       "cell": 2,
+       "extra": [
+        "नौकरी",
+        "Job Vacancy",
+        "कूलर रिपेयर",
+        "Cooler Repair"
+       ]
+      },
+      {
+       "group": "notice",
+       "cell": 3,
+       "extra": [
+        "सिलाई सीखें",
+        "Stitching Classes",
+        "प्लंबर",
+        "Plumber",
+        "पीजी",
+        "PG for Boys"
+       ]
+      },
+      {
+       "group": "notice",
+       "cell": 4,
+       "extra": [
+        "ट्यूशन",
+        "Tuition Classes",
+        "नौकरी",
+        "Job Vacancy"
+       ]
+      },
+      {
+       "group": "notice",
+       "cell": 5,
+       "extra": [
+        "प्लंबर",
+        "Plumber"
+       ]
+      },
+      {
+       "group": "notice",
+       "cell": 6,
+       "extra": [
+        "किराये के लिए",
+        "TO LET",
+        "M. 98404 8526"
+       ]
+      },
+      {
+       "group": "notice",
+       "cell": 7,
+       "extra": [
+        "दुकान खाली है",
+        "SHOP FOR RENT",
+        "M. 97565 9722"
+       ]
+      }
+     ]
+    }
+   }
   }
  }
 }

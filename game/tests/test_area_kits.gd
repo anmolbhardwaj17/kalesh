@@ -368,6 +368,50 @@ func test_sign_boards_take_names_only_from_the_kit_names_file() -> void:
 		t.ok(named >= 60 and missing == 0, "kit %s: all %d named boards carry a name of %s (%d not)" % [kit, named, area, missing])
 
 
+## P2-756 (punch row 73): the golden market fronts are the market kit's, whose atlas carries Janpath's names; the
+## market materials carry a second atlas (sign_places.json) that the kit shader draws inside the golden corridor box,
+## every name of it from chandni_chowk_main and the same trade in every board cell as the kit's own.
+func test_golden_market_fronts_take_chandni_chowk_names() -> void:
+	var lib := _lib()
+	t.ok(str(lib.sign_places.get("market", "")) == "cc", "the market kit has a place atlas (cc)")
+	var box: Vector4 = lib.place_boxes.get("market", Vector4.ZERO)
+	# the golden corridor (door_goods.gd BOX) and a point of Old Lajpat Rai Market's front (M2) inside it
+	t.ok(box.z > box.x and box.w > box.y and 1290.0 >= box.x and 1290.0 <= box.z and -4370.0 >= box.y and -4370.0 <= box.w, "the place box %s holds the golden market fronts" % box)
+	for m: ShaderMaterial in [lib.materials["market"], lib.surf_materials["market"], lib.shell_materials["market"]]:
+		var cc: Variant = m.get_shader_parameter("kit_signs_place")
+		t.ok((m.get_shader_parameter("sign_place_box") as Vector4).is_equal_approx(box), "%s carries the place box" % m.resource_name)
+		t.ok(cc is Texture2D and cc != m.get_shader_parameter("kit_signs") and str((cc as Texture2D).resource_path).ends_with("market_signs_cc.png"), "%s draws market_signs_cc.png in the box (%s)" % [m.resource_name, str(cc)])
+	# (the golden trade rows are the hardware kit's: GB Road's names there too, so it takes the same place)
+	var hw: ShaderMaterial = lib.materials["hardware"]
+	t.ok((hw.get_shader_parameter("sign_place_box") as Vector4).is_equal_approx(box) and str((hw.get_shader_parameter("kit_signs_place") as Texture2D).resource_path).ends_with("hardware_signs_cc.png"), "the hardware kit draws hardware_signs_cc.png in the same box")
+	var bz: ShaderMaterial = lib.materials["bazaar"]
+	t.ok(lib.place_signs_path("bazaar") == "" and (bz.get_shader_parameter("sign_place_box") == null or (bz.get_shader_parameter("sign_place_box") as Vector4) == Vector4.ZERO), "a kit without a place atlas has no box")
+	var boards: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(Library.TEX_DIR + "boards.json"))
+	var place: Dictionary = (boards.kits.market as Dictionary).get("places", {}).get("cc", {})
+	var names: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/names/chandni_chowk_main.json"))
+	var known := {}
+	for n: Dictionary in names.names:
+		known[JSON.stringify(n.text, "", true)] = true
+	var named := 0
+	var missing := 0
+	var janpath := 0
+	var trade_off := 0
+	var own_cells: Array = boards.kits.market.cells
+	for c: Dictionary in place.get("cells", []):
+		if str(c.group) == "notice":
+			continue
+		named += 1
+		if "janpath" in JSON.stringify(c.get("text", {})).to_lower() or "janpath" in JSON.stringify(c.get("extra", [])).to_lower():
+			janpath += 1
+		if not c.has("owner") and not known.has(JSON.stringify(c.text, "", true)):
+			missing += 1
+		for o: Dictionary in own_cells:
+			if str(o.group) == str(c.group) and int(o.cell) == int(c.cell) and str(o.get("trade", "")) != str(c.get("trade", "")):
+				trade_off += 1
+	t.ok(named >= 60 and missing == 0 and janpath == 0, "the cc atlas: %d named boards, %d not from chandni_chowk_main, %d say Janpath" % [named, missing, janpath])
+	t.ok(trade_off == 0, "the cc atlas names the kit's own trade in every cell (%d off)" % trade_off)
+
+
 ## P2-048: the sign atlas layout the generator wrote (boards.json groups) is the one the kit shader reads (SIGN_RECT and
 ## SIGN_GRID in surface_b.gdshaderinc) and the pieces paint (kit_pieces.gd G_*), and every kit has its sign atlas.
 func test_sign_atlas_layout_matches_the_shader_and_pieces() -> void:

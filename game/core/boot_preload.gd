@@ -49,6 +49,12 @@ static func paths_for(dir: String) -> PackedStringArray:
 	for kit: String in ((kits as Dictionary).get("kits", {}) if kits is Dictionary else {}):
 		for part: String in ["_tiles.png", "_atlas.png", "_signs.png"]:
 			out.append(KIT_TEX + kit + part)
+	# (P2-756) the kits' place sign atlases (world/kits/sign_places.json)
+	var places: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://world/kits/sign_places.json")) if FileAccess.file_exists("res://world/kits/sign_places.json") else null
+	if places is Dictionary:
+		var pl: Dictionary = (places as Dictionary).get("places", {})
+		for kit: String in pl:
+			out.append(KIT_TEX + kit + "_signs_" + str((pl[kit] as Dictionary).get("suffix", "")) + ".png")
 	out.append(KIT_TEX + "kit_noise.png")
 	return PackedStringArray(Array(out).filter(func(p: String) -> bool: return ResourceLoader.exists(p)))
 

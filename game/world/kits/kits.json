@@ -103,7 +103,7 @@
         "case": "title",
         "plain": false
       },
-      "shares": {"board": 0.25, "stair": 0.2, "tank": 0.25, "roof_rail": 0.5, "ac": 0.3, "board_tilt": 0.12, "board_lamp": 0.12, "flex": 0.18, "glow": 0.3, "vboard": 0.35, "band": 0.3, "stack": 0.7, "enamel": 0.3, "small": 0.35, "notice": 0.55, "wallsign": 0.4, "upflex": 0.1, "upboards": 0.45, "blade": 0.55, "shutpaint": 0, "cables": 0.85, "wallboards": 0.5, "overboard": 0.4, "goods_drums": 0, "goods_pipes": 0, "goods_cartons": 0.2, "goods_sacks": 0.12, "goods_rack": 0.42},
+      "shares": {"board": 0.25, "stair": 0.2, "tank": 0.25, "roof_rail": 0.5, "ac": 0.3, "board_tilt": 0.12, "board_lamp": 0.12, "flex": 0.18, "glow": 0.3, "vboard": 0.45, "band": 0.3, "stack": 0.7, "enamel": 0.3, "small": 0.35, "notice": 0.55, "wallsign": 0.4, "upflex": 0.3, "upboards": 0.6, "blade": 0.55, "shutpaint": 0, "cables": 0.85, "wallboards": 0.5, "overboard": 0.4, "goods_drums": 0, "goods_pipes": 0, "goods_cartons": 0.2, "goods_sacks": 0.12, "goods_rack": 0.42},
       "tex": {
         "render": {"patch": 0.7, "crack": 0.45, "tone": 0.1},
         "brick": {"w": 46, "h": 14, "mortar": "#b8ab94", "c": ["#8b5e45", "#7d4f39", "#96664b", "#6f4632"]},
@@ -430,7 +430,7 @@
       "facade": ["cream", "white_render", "painted_red", "painted_yellow", "teal", "ochre", "faded_blue"],
       "accent": ["#c0392b", "#f2c230", "#2c3e70", "#3a7d44", "#d35400", "#7a4a8c", "#1f6f8b"],
       "boards": {"bg": ["#2c3e70", "#c0392b", "#f2f0ea", "#1c1c1e", "#2e8b57", "#e67e22"], "fg": "auto", "scripts": ["latn", "deva"], "case": "upper", "plain": false},
-      "shares": {"board": 0.07, "board_goose": 0.28, "stair": 0, "tank": 0.15, "roof_rail": 0.2, "ac": 0.2, "board_tilt": 0.1, "board_lamp": 0.05, "flex": 0.25, "glow": 0.25, "vboard": 0.15, "band": 0.35, "stack": 0.3, "enamel": 0.05, "small": 0.35, "notice": 0.25, "wallsign": 0.1, "upflex": 0.05, "upboards": 0.3, "blade": 0.4, "shutpaint": 0.3, "cables": 0.5, "wallboards": 0.3, "overboard": 0.3, "goods_drums": 0, "goods_pipes": 0, "goods_cartons": 0.1, "goods_sacks": 0, "goods_rack": 0.001},
+      "shares": {"board": 0.07, "board_goose": 0.28, "stair": 0, "tank": 0.15, "roof_rail": 0.2, "ac": 0.3, "board_tilt": 0.1, "board_lamp": 0.05, "flex": 0.25, "glow": 0.25, "vboard": 0.3, "band": 0.35, "stack": 0.3, "enamel": 0.05, "small": 0.35, "notice": 0.25, "wallsign": 0.1, "upflex": 0.05, "upboards": 0.45, "blade": 0.4, "shutpaint": 0.3, "cables": 0.5, "wallboards": 0.3, "overboard": 0.3, "goods_drums": 0, "goods_pipes": 0, "goods_cartons": 0.1, "goods_sacks": 0, "goods_rack": 0.001},
       "tex": {
         "render": {"patch": 0.35, "crack": 0.2, "tone": 0.06},
         "brick": {"w": 60, "h": 20, "mortar": "#cbbfa8", "c": ["#8f5e45", "#a06a4e"]},
