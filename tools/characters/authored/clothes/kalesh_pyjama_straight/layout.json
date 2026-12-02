@@ -1,0 +1,56 @@
+{
+  "id": "pyjama_m",
+  "kind": "pyjama",
+  "mhclo": "/Users/apple/Desktop/code/kalesh/tools/characters/authored/clothes/kalesh_pyjama_straight/kalesh_pyjama_straight.mhclo",
+  "vertices": 1464,
+  "tris": 2840,
+  "deleteVerts": 1116,
+  "roundTripMm": 0.103,
+  "backVertices": 1464,
+  "islands": {
+    "leg_l": {
+      "box": [
+        0.01,
+        0.01,
+        0.40519768964752323,
+        0.4511938823759556
+      ],
+      "rad": 0.09505886492489315,
+      "top": -0.9852807521820068,
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "centre": [
+        0.10853513330221176,
+        0.007237439509481192,
+        0
+      ]
+    },
+    "leg_r": {
+      "box": [
+        0.51,
+        0.01,
+        0.9243497104280467,
+        0.45119039550423623
+      ],
+      "rad": 0.09472214725589244,
+      "top": -0.9852807521820068,
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "centre": [
+        -0.10853513330221176,
+        0.007237439509481192,
+        0
+      ]
+    }
+  },
+  "zWaist": 0.9799035501480102,
+  "zHem": 0.10649769365787506,
+  "hems": 2,
+  "legRadius": 0.068
+}

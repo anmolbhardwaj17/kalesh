@@ -6,7 +6,16 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { dressedFiles, sourceFiles } from './crowd_build.mjs';
-import { checkHair, checkWardrobe, garmentJob, hairJob, HAIR_TRIS, outfitRows, outfitsFor, parseArgs, upsertRows } from './mh_dress.mjs';
+import { authorJob, checkHair, checkWardrobe, garmentJob, hairJob, HAIR_TRIS, outfitRows, outfitsFor, parseArgs, upsertRows } from './mh_dress.mjs';
+
+describe('authorJob (P2-712)', () => {
+  it('puts both garments on the settings of their body, written under tools/characters/authored', () => {
+    const j = authorJob(['kurta_m', 'pyjama_m'], { files: [{ name: 'male.fbx', settings: { gender: 1 } }] });
+    expect(j.settings).toEqual({ gender: 1 });
+    expect(j.garments.map((g) => [g.id, g.kind, g.licence])).toEqual([['kurta_m', 'kurta', 'CC0'], ['pyjama_m', 'pyjama', 'CC0']]);
+    expect(j.garments[0].dir).toMatch(/tools\/characters\/authored\/clothes\/kalesh_kurta_long$/);
+  });
+});
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const read = (rel) => JSON.parse(fs.readFileSync(path.join(ROOT, rel), 'utf8'));
@@ -76,7 +85,10 @@ describe('wardrobe.json', () => {
 
 describe('mh_dress flags', () => {
   it('knows its flags and refuses others', () => {
-    expect(parseArgs([])).toEqual({ bodies: [], outfits: [], checkOnly: false, rows: true, help: false });
+    expect(parseArgs([])).toEqual({ bodies: [], outfits: [], checkOnly: false, rows: true, help: false, author: [] });
+    // P2-712: one command authors the kurta and the pyjama; an unknown garment is refused
+    expect(parseArgs(['--author', 'kurta_m,pyjama_m'])).toMatchObject({ author: ['kurta_m', 'pyjama_m'] });
+    expect(parseArgs(['--author', 'sari_f']).error).toMatch(/no authored garment sari_f/);
     expect(parseArgs(['--outfits', 'o2m,o3m'])).toMatchObject({ outfits: ['o2m', 'o3m'], rows: true });
     expect(parseArgs(['--outfits']).error).toBeTruthy();
     expect(parseArgs(['--bodies', 'male,female'])).toMatchObject({ bodies: ['male', 'female'], rows: false });
