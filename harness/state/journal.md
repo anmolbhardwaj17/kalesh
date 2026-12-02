@@ -2078,3 +2078,5 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-02 10:36 [P2-781] start (attempt 1): Shop board lamps on the market fronts: gooseneck and tube lights so the owner's boards read at night
 - 2026-12-02 10:38 mentor message mmx5o0ozr handled (triage answer): Two lanes on the golden street finish: women's own clothes (P2-715) and lamps for the shop boards (P2-781).
 - 2026-12-02 10:39 mentor message mmx5o1y61 handled (triage answer): 17 tasks plus P2-781 left on the finish list, 94 open punch rows; realistic finish date still about 15 December.
+- 2026-12-02 10:40 replan RP-162 from note mmx5o3at8: applied: Golden finish date restated from 15 December to 4 to 5 December on today's measured pace
+- 2026-12-02 10:40 mentor message mmx5o3at8 handled (triage direction): No. At today's pace (11 finish tasks merged in about 5 hours) the 18 left take about a day of running, plus the punch batches; realistic finish 4 to 5 December if the loop keeps running. The 15 December date was set before the lean check and is too cautious; I will restate it in the plan.
