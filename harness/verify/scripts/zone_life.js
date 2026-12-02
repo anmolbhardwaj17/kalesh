@@ -179,13 +179,16 @@ const closed = au.closedToCars || {};
 const motorInChowk = Object.entries(closed).filter(([k]) => !(CAR_FREE ? CAR_FREE.allow : []).includes(k)).reduce((s, [, n]) => s + n, 0);
 const turns = Object.entries(au.turns || {}).filter(([k]) => !(R9.no_turns && R9.no_turns.except && k.endsWith(` ${R9.no_turns.except}`)));
 out.run = {
-  alive: end.count, overlapTicks: d('overlapTicks'), overlapMaxM: au.overlapMax, offLane: d('offLane'), badAccess: d('bad'), laneChanges: d('laneChanges'),
+  alive: end.count, overlapTicks: au.overlapTicks || 0, overlapTicksWindow: d('overlapTicks'), overlapMaxM: au.overlapMax, slides: d('slides'), slideMaxM: au.slideMaxM ?? 0, offLane: d('offLane'), badAccess: d('bad'), laneChanges: d('laneChanges'),
   closedToCars: closed, turnsAtCrossing: au.turns, cycleRickKmh: Math.round((au.maxSpeed[CAR_FREE ? CAR_FREE.slow : 'cycle_rick'] || 0) * 36) / 10, stuck: au.stuck, popIn: au.popIn, popOut: au.popOut,
   despawned: au.despawned, horns: au.horns, bodiesMade: au.bodies,
   signal: { stopped: sig.stopped - sig0.stopped, crept: sig.crept - sig0.crept, jumped: sig.jumped - sig0.jumped, early: sig.early - sig0.early, ranRed: sig.ranRed, changes: sig.changes - sig0.changes, byKind: sig.byKind },
   countdown: { samples: countdownSeen, wrong: countdownBad },
 };
-need(out.run.overlapTicks === 0, `bodies inside each other on ${out.run.overlapTicks} checks (deepest ${au.overlapMax} m; ${JSON.stringify(au.overlapList)})`);
+need(out.run.overlapTicks === 0, `bodies inside each other on ${out.run.overlapTicks} checks since the zone started (P2-769; ${out.run.overlapTicksWindow} in the 2 minute run; deepest ${au.overlapMax} m; ${JSON.stringify(au.overlapList)})`);
+// P2-769: a body's rear axle moving sideways to the way it faces (traffic_audit.gd slides)
+need(out.run.slides === 0, `${out.run.slides} bodies slid sideways (deepest ${au.slideMaxM} m between two checks: ${JSON.stringify(au.slideWorst || null)}; first ${JSON.stringify((au.slideList || []).slice(0, 4))})`);
+S.log(`overlaps ${out.run.overlapTicks} since the zone started, ${out.run.overlapTicksWindow} in the run (deepest ${au.overlapMax} m${au.overlapMax > 0 ? ': ' + JSON.stringify(au.overlapList) : ''}), sideways slides ${out.run.slides} (deepest ${au.slideMaxM ?? 0} m)`);
 need(out.run.offLane === 0, `${out.run.offLane} checks found a body off its lane (${JSON.stringify(au.offList)})`);
 need(out.run.badAccess === 0, `${out.run.badAccess} agent ticks on a piece the mode may not use (${JSON.stringify(au.badList)})`);
 need(motorInChowk === 0, `motor vehicles entered car-free pieces: ${JSON.stringify(closed)}`);

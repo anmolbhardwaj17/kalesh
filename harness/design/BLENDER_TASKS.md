@@ -59,6 +59,7 @@ Priority by how close and how often the player sees them.
 | E1 | proc_veh_erickshaw, proc_veh_dtc_bus, proc_veh_truck, proc_veh_loader (code built) | Code boxes; read as toys at 3 m | Model each from dated photos in Blender, or a CC0 base, then the same import path as the packs (convert.mjs) |
 | E2 | Two-wheeler riders in traffic (stand-in kit bodies, punch row) | Blocky stand-ins | MakeHuman crowd bodies seated on the bike in Blender, posed and exported as a rider set |
 | E3 | Imported car packs: Dzire rear bumper shards, Bichhoo wavy tailgate, night headlamp blobs | Faults come from our import and simplify step, not the models | Fix in convert_blender.py: weld before decimate, protect thin parts, bake lamp glass; not a remodel |
+| E4 | model_veh_auto_rickshaw, model_veh_ola_scooter, model_veh_royal_enfield_b (P2-769: every vertex one class, no lamp pieces) | At night the autos and two-wheelers drive with no head or tail lamp; code lamp geometry would be the compromise | Split each file's head lamp, tail lamp and indicators into their own materials in Blender (from the texture's lamp cells), re-export through the vehicle build so they get classes 5, 6 and 7; then take them off NO_LAMP_FILES in game/tests/test_vehicle_models.gd |
 
 ## F. People (MakeHuman path already runs in Blender)
 

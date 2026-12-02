@@ -64,10 +64,17 @@ const half = async (id, act) => {
   else if (row.level === 'warn') warns.push(text);
   else if (row.level === 'not_judged') notJudged.push(`${text}: not judged (${win.reasons.join('; ')})`);
 };
+// P2-769: the player's car touches no traffic and no parked vehicle on the drive (game/debug/bump_probe.gd: contacts
+// with the vehicles layer, counted each sim tick)
+await D.vehicle('bumps', { on: true });
 await half('drive', async () => {
   const r = await S.drive(DRIVE, { kmh: P.kmh ?? 20, label: 'Netaji Subhash Marg south into the Chowk mouth' });
   return { lengthM: r.length != null ? Math.round(r.length) : null, maxOffM: r.maxOffM ?? null };
 });
+const bumps = await D.vehicle('bumps', { on: false });
+out.bumps = bumps;
+S.log(`drive_${light}: ${bumps.touches} collisions with traffic or parked vehicles over ${bumps.ticks} ticks (${bumps.contactTicks} ticks in contact)${bumps.touches ? ' ' + JSON.stringify(bumps.list) : ''}`);
+if (bumps.touches > 0) problems.push(`the car touched traffic or parked vehicles ${bumps.touches} times on the drive: ${JSON.stringify(bumps.list).slice(0, 400)}`);
 await S.shot(`golden_pd01_corridor_drive_${light}`);
 // out of the car: F, held until the player stands
 D.input('enter_exit', 1);

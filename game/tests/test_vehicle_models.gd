@@ -6,6 +6,7 @@ extends RefCounted
 
 const VehicleModels := preload("res://vehicles/vehicle_models.gd")
 const VehicleSet := preload("res://vehicles/vehicle_set.gd")
+const PackModels := preload("res://vehicles/platform/pack_models.gd")
 const Vehicle := preload("res://vehicles/vehicle.gd")
 const Tune := preload("res://vehicles/vehicle_tune.gd")
 
@@ -251,3 +252,63 @@ func test_imported_cars_in_the_set() -> void:
 		var rep := str(CARS[id])
 		if rep != "":
 			t.ok(not seen.has(rep) and not seen.has("parked:" + rep), "the replaced %s is never picked" % rep)
+
+
+## (P2-769) Every vehicle the traffic drives lights its head and tail lamps at night: its traffic mesh has head lamp
+## (class 5) and tail lamp (class 6) vertices, and a pack car whose lamps glow only on their light pieces (lamp_mask)
+## has a low beam (role 1) among the head lamp's and a tail and brake (role 3) among the tail lamp's (vehicle_p).
+## The delivered files whose every vertex is one class (no lamp pieces to light): a Blender re-export with the lamps as
+## their own materials, not code geometry (owner 2026-12-02, harness/design/BLENDER_TASKS.md).
+const NO_LAMP_FILES := ["model_veh_auto_rickshaw", "model_veh_ola_scooter", "model_veh_royal_enfield_b"]
+
+
+func test_every_traffic_model_has_head_and_tail_lamps() -> void:
+	var ids := {}
+	for mode: String in (VehicleSet.data().traffic as Dictionary):
+		for kit: String in (VehicleSet.data().traffic[mode] as Dictionary):
+			for id: String in (VehicleSet.data().traffic[mode][kit] as Dictionary):
+				ids[id] = true
+	ids["proc_veh_erickshaw"] = true
+	var gone := VehicleSet.replaced()
+	var n := 0
+	for id: String in ids:
+		if gone.has(id):
+			continue
+		var m := VehicleModels.model(id)
+		if m.is_empty():
+			continue
+		n += 1
+		var mask := bool((m.get("meta", {}) as Dictionary).get("lampMask", false))
+		var mesh: ArrayMesh = m.traffic
+		var head := 0
+		var tail := 0
+		for s in mesh.get_surface_count():
+			var arr := mesh.surface_get_arrays(s)
+			var uv2: PackedVector2Array = arr[Mesh.ARRAY_TEX_UV2] if arr[Mesh.ARRAY_TEX_UV2] != null else PackedVector2Array()
+			var cu: Variant = arr[Mesh.ARRAY_CUSTOM0]
+			var roles: PackedByteArray = cu if cu is PackedByteArray else PackedByteArray()
+			for v in uv2.size():
+				var c := int(round(fposmod(uv2[v].x, 16.0)))
+				var role := int(roles[v * 4 + 3]) if roles.size() >= (v + 1) * 4 else 0
+				# (vehicle_p: under the lamp mask a class 5 piece of role 3 glows as a tail lamp too)
+				# (and a class 7 piece of role 1 lights as a head lamp)
+				if (c == 5 and (not mask or role == 1)) or (c == 7 and mask and role == 1):
+					head += 1
+				elif (c == 6 and (not mask or role == 3)) or (c == 5 and mask and role == 3):
+					tail += 1
+		print("  %s: %d head lamp and %d tail lamp vertices%s" % [id, head, tail, " (lamp mask)" if mask else ""])
+		if id in NO_LAMP_FILES:
+			t.ok(head == 0 and tail == 0, "%s: still no lamp pieces in its file (re-export with lamp materials, BLENDER_TASKS.md; take it off NO_LAMP_FILES then)" % id)
+			continue
+		t.ok(head > 0 and tail > 0, "%s lights head lamps (%d vertices) and tail lamps (%d) at night" % [id, head, tail])
+		if mask:
+			# a file whose head lamp pieces are all too dark for the lamp mask gets the floor (pack_models head_floor)
+			var fl := PackModels.head_floor(m)
+			print("    %s head_floor %.2f" % [id, fl])
+			if id == "sedan_desire":
+				t.ok(fl > 0.0, "sedan_desire's flat grey head lamps get a head floor (%.2f)" % fl)
+			if id == "hatch_aalu":
+				t.ok(fl == 0.0, "hatch_aalu's role 1 projector pieces (amber class) light without the floor (%.2f)" % fl)
+			if id == "hatch_balloono":
+				t.ok(fl == 0.0, "hatch_balloono's lit projector pieces keep the mask alone (%.2f)" % fl)
+	t.ok(n >= 8, "%d traffic models checked" % n)
