@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-02T08:32:44.700Z",
+  "updated": "2026-12-02T08:57:07.554Z",
   "phases": [
     {
       "id": "P0",
@@ -29586,6 +29586,29 @@
       "attempts": 0,
       "notes": [],
       "created": "2026-12-02T08:10:08.865Z",
+      "type": "bug"
+    },
+    {
+      "id": "P2-787",
+      "phase": "P2",
+      "title": "Men drawn with a woman's bob haircut (forecourt man, row mh_male_o3m)",
+      "desc": "Seen 2026-12-02 in people_forecourt_close: the man in the striped shirt wears a bob-like hair style that reads as a woman's. Check which hair styles the men's draw can pick (hair.json, looks.json v2 by sex and age) against dated Delhi street photos and fix the table.",
+      "accept": [
+        "people_forecourt_close: the man's hair reads as a man's haircut (read)",
+        "A test: no male row draws a style marked women-only",
+        "test_people_looks green",
+        "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
+        "A scenario or test that fails before the fix and passes after it is named, and both outputs are in the report",
+        "If the bug was seen by eye, the original view is re-shot at the same camera and passes (kept as a permanent test view)"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "bug",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-02T08:57:07.553Z",
       "type": "bug"
     }
   ]
