@@ -23,6 +23,9 @@ const VehicleProc := preload("res://vehicles/vehicle_proc.gd")
 ## file, P2-096, is 0.7 MB in DXT1 or 1.4 MB in DXT5).
 const ATLAS_PX := 1024
 const LOD_KEYS := {"lod1": 0.035, "lod2": 0.078, "far": 0.195}
+## The platform cars' build sheets and their model dictionaries (P2-345).
+const PLATFORM_DIR := "res://data/vehicles/platform/cars/"
+const PACK_MODELS := "res://vehicles/platform/pack_models.gd"
 
 static var _cache := {}
 static var _mats := {}
@@ -31,6 +34,7 @@ static var _mutex := Mutex.new()
 static var _loading := {}
 static var _manifest := {}
 static var _manifest_read := false
+static var _packs: GDScript = null
 
 
 ## The model of an asset id (cached), or {} when it is not delivered.
@@ -60,11 +64,45 @@ static func model(id: String) -> Dictionary:
 	# the delivered models (--vehicle-models=off keeps every stand-in for the A/B)
 	if file == "" and VehicleProc.is_proc(id) and not ("--vehicle-models=off" in OS.get_cmdline_user_args()):
 		m = VehicleProc.model(id)
+	# a platform car (a build sheet with a body pack, game/vehicles/platform/pack_models.gd, P2-345) answers the same
+	# dictionary by default; --platform-cars=off (or the models off) keeps it out, the set then picks the rest
+	if file == "" and m.is_empty() and is_platform(id):
+		m = _pack_models().model(id)
 	_mutex.lock()
 	_cache[id] = m
 	_mutex.unlock()
 	lm.unlock()
 	return m
+
+
+## True when `id` is a platform car's build sheet (game/data/vehicles/platform/cars/<id>.json) and platform cars are
+## on: the default since P2-345; the user arg `--platform-cars=off` (or `--vehicle-models=off`) gives the old set back.
+static func is_platform(id: String) -> bool:
+	var args := OS.get_cmdline_user_args()
+	if "--platform-cars=off" in args or "--vehicle-models=off" in args:
+		return false
+	return id != "" and id.is_valid_filename() and FileAccess.file_exists(PLATFORM_DIR + id + ".json")
+
+
+## pack_models.gd by path at first use (it preloads this script for the LOD keys).
+static func _pack_models() -> GDScript:
+	if _packs == null:
+		_packs = load(PACK_MODELS)
+	return _packs
+
+
+## The glass material of a model: a platform car's own (vehicle_p_glass), else the shared one.
+static func glass_of(m: Dictionary) -> ShaderMaterial:
+	if _is_pack(m):
+		_mutex.lock()
+		var g: ShaderMaterial = _pack_models().glass_material()
+		_mutex.unlock()
+		return g
+	return glass()
+
+
+static func _is_pack(m: Dictionary) -> bool:
+	return bool((m.get("meta", {}) as Dictionary).get("platform", false))
 
 
 ## The .glb of a model id from the manifest, or "". The user arg `--vehicle-models=off` answers "" for every id (the
@@ -355,6 +393,11 @@ static func _remap(base: Array, lookup: Dictionary, la: Array) -> PackedInt32Arr
 ## `textured` false draws vertex colour only: LOD1 and below collapse across uv seams, so the parked mesh (LOD1 at its
 ## base, seen near) never samples the atlas.
 static func material(m: Dictionary, paint: Color, wear: float, textured := true) -> ShaderMaterial:
+	if _is_pack(m):
+		_mutex.lock()
+		var pm: ShaderMaterial = _pack_models().material(m, paint, wear)
+		_mutex.unlock()
+		return pm
 	var key := "%s|%s|%.2f|%s" % [m.get("id", ""), paint.to_html(), wear, textured]
 	_mutex.lock()
 	var hit: Variant = _mats.get(key)
@@ -391,6 +434,11 @@ static func glass() -> ShaderMaterial:
 
 ## A mesh with its surface materials set for a paint and wear (a copy that shares the vertex buffers' arrays; cached).
 static func painted(m: Dictionary, which: String, paint: Color, wear: float) -> ArrayMesh:
+	if _is_pack(m):
+		_mutex.lock()
+		var pmesh: ArrayMesh = _pack_models().painted(m, which, paint, wear)
+		_mutex.unlock()
+		return pmesh
 	var key := "%s|%s|%s|%.2f" % [m.get("id", ""), which, paint.to_html(), wear]
 	_mutex.lock()
 	var hit: Variant = _mats.get(key)
@@ -512,4 +560,6 @@ static func clear() -> void:
 	_mats.clear()
 	_manifest = {}
 	_manifest_read = false
+	if _packs != null:
+		_packs.clear()
 	_mutex.unlock()

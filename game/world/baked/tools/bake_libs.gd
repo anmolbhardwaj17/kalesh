@@ -80,6 +80,16 @@ func run(o: Dictionary) -> String:
 	if wanted(o.only, "kits") and not o.check:
 		Library.new(false)
 		_line("kits", t0)
+	# (P2-345) the platform cars of the vehicle set: their staged arrays (pack_models.gd), so the boot's parked warm
+	# never reads an imported pack
+	if wanted(o.only, "platform_cars") and not o.check:
+		var tp := Time.get_ticks_msec()
+		var VM: GDScript = load("res://vehicles/vehicle_models.gd")
+		var VS: GDScript = load("res://vehicles/vehicle_set.gd")
+		for id: String in (VS.call("data").get("models", {}) as Dictionary):
+			if bool(VM.call("is_platform", id)) and wanted(o.only, "platform_cars", id):
+				load("res://vehicles/platform/pack_models.gd").call("model", id)
+		_line("platform_cars", tp)
 	var index: TileIndex = TileIndex.open(o.tiles)
 	if index.error != "":
 		print("bake_libs: no tile folder at %s (%s): landmarks and infra left as they are" % [o.tiles, index.error])

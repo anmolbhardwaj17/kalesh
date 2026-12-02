@@ -33,6 +33,8 @@
 ##   --traffic=<on|off>   zone traffic (game/ai/traffic.gd, P2-161): `on` starts a traffic zone by itself when the player comes
 ##                        near (the default outside --verify and --grey), `off` never (the default under --verify: the
 ##                        harness starts a zone when a scenario asks). Read by the traffic node, like --vehicle-models
+##   --platform-cars=off  the platform cars (the Bichhoo, P2-345) out of traffic and parking: the old vehicle set (the A/B);
+##                        on by default. Read by game/vehicles/vehicle_models.gd is_platform, like --vehicle-models=off
 ##   --grey               the grey drivable test (P2-191): the city scene streams the frame tile set (`npm run bake --
 ##                        frame`, game/world/tiles_frame/) with one flat grey road and one flat grey ground material, no
 ##                        style, kits, props, plots, vegetation or landmarks; the start is the default spawn pin (the

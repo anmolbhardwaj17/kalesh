@@ -1,5 +1,5 @@
 {
-  "_doc": "The game's vehicle set (P2-054, game/vehicles/vehicle_set.gd). models: each delivered model by asset id (tools/vehicles/build.mjs makes them from the owner's files; tools/vehicles/models.json lists which were kept and why the rest were left out), with its kind, the invented make and model players read (never a real brand), its paint list and wear range (dust, grime, streaks and dents in vehicle_b.gdshader; P2-096: every street vehicle has some, older kinds more). traffic: per traffic mode, per area kit (game/world/kits/kits.json kit ids; 'default' for the rest), the weighted mix. parked: the same for parked placement (P2-096: a mix may set `_paints`, a paint list over its models', the white taxis; P2-653: the e-rickshaws park as proc_veh_erickshaw, no driver). Ids proc_veh_* are the procedural heavy vehicles (game/vehicles/vehicle_proc.gd, P2-096: DTC style bus, goods truck, loader), always there unless the models are off. A model id that is not delivered is skipped; a mode with none left keeps the procedural stand-in. paints: named lists of hex colours (STYLE_BIBLE.md 'Vehicles': CAR_PAINT, mostly white, silver, grey, one black, a dark red, a dark blue).",
+  "_doc": "The game's vehicle set (P2-054, game/vehicles/vehicle_set.gd). models: each delivered model by asset id (tools/vehicles/build.mjs makes them from the owner's files; tools/vehicles/models.json lists which were kept and why the rest were left out), with its kind, the invented make and model players read (never a real brand), its paint list and wear range (dust, grime, streaks and dents in vehicle_b.gdshader; P2-096: every street vehicle has some, older kinds more). traffic: per traffic mode, per area kit (game/world/kits/kits.json kit ids; 'default' for the rest), the weighted mix. parked: the same for parked placement (P2-096: a mix may set `_paints`, a paint list over its models', the white taxis; P2-653: the e-rickshaws park as proc_veh_erickshaw, no driver). Ids proc_veh_* are the procedural heavy vehicles (game/vehicles/vehicle_proc.gd, P2-096: DTC style bus, goods truck, loader), always there unless the models are off. A model id that is not delivered is skipped; a mode with none left keeps the procedural stand-in. A model may name `replaces` (P2-345: a platform car over the delivered model it stands for; P2-454: the six imported family cars over the Alto, Baleno, Dzire, Ertiga and Eeco files): while it loads, the replaced id is never picked or warmed. P2-454 (P2-424 folded in, owner 2026-11-25): the Ambassador and the ambulance left the set and the Honda City is in none; their files and credits are kept. paints: named lists of hex colours (STYLE_BIBLE.md 'Vehicles': CAR_PAINT, mostly white, silver, grey, one black, a dark red, a dark blue).",
   "paints": {
     "car": ["#eeeeec", "#eeeeec", "#e9e8e2", "#c9cbcd", "#c9cbcd", "#8d9095", "#5d6166", "#1d1f22", "#7a1f1f", "#1f3d6b"],
     "suv": ["#eeeeec", "#e9e8e2", "#1d1f22", "#5d6166", "#c9cbcd", "#3a4a3c"],
@@ -19,10 +19,15 @@
     "model_veh_innova": {"kind": "mpv", "make": "Tayoyo", "name": "Nayova", "paints": "car", "wear": [0.15, 0.6]},
     "model_veh_eeco": {"kind": "van", "make": "Maroota", "name": "Ekko", "paints": "car", "wear": [0.3, 0.85]},
     "model_veh_scorpio_n": {"kind": "suv", "make": "Mahabali", "name": "Bichhoo-N", "paints": "suv", "wear": [0.1, 0.5]},
-    "model_veh_ambassador": {"kind": "sedan", "make": "Rajpath Motors", "name": "Embassy", "paints": "own", "wear": [0.3, 0.8]},
+    "suv_bichhoo": {"kind": "suv", "make": "Mahabali", "name": "Bichhoo", "paints": "suv", "paint_weights": [0.6, 0.6, 1.3, 1.3, 0.8, 1.2], "wear": [0.0, 0.5], "replaces": "model_veh_scorpio_n", "_note": "P2-345: the platform car suv_bichhoo (game/data/vehicles/platform/cars/suv_bichhoo.json, the imported pack of P2-344 with the finish of P2-341; vehicle_models.gd answers it through pack_models.gd). On by default; it replaces the delivered model_veh_scorpio_n in every mix (that id's weight counts as 0 while the Bichhoo is on; the critic passed the Bichhoo at 7.25 with no line under 6, P2-460). --platform-cars=off gives the old set back. paint_weights: one weight per colour of its paint list (the sheet's P2-460 weights)."},
+    "hatch_aalu": {"kind": "hatch", "make": "Maroota", "name": "Aalu 800", "paints": "car", "wear": [0.2, 0.75], "replaces": "model_veh_alto800", "_note": "P2-454: a platform car (game/data/vehicles/platform/cars/<id>.json, its imported pack of P2-448 to P2-453), on by default; it replaces the delivered model it stands for in every mix (that id's weight counts as 0 while the platform car loads; files and credits kept). Paint random per car from its list. --platform-cars=off gives the old set back."},
+    "hatch_balloono": {"kind": "hatch", "make": "Maroota", "name": "Balloono", "paints": "car", "wear": [0.1, 0.45], "replaces": "model_veh_baleno"},
+    "sedan_desire": {"kind": "sedan", "make": "Maroota", "name": "Swish Desire", "paints": "car", "wear": [0.15, 0.6], "replaces": "model_veh_dzire"},
+    "mpv_yatriga": {"kind": "mpv", "make": "Maroota", "name": "Yatriga", "paints": "car", "wear": [0.1, 0.5], "replaces": "model_veh_ertiga"},
+    "van_ekko": {"kind": "van", "make": "Maroota", "name": "Ekko", "paints": "car", "wear": [0.3, 0.85], "replaces": "model_veh_eeco"},
+    "mpv_tribe": {"kind": "mpv", "make": "Raunak", "name": "Tribal", "paints": "car", "wear": [0.1, 0.5], "_name": "P2-454: the body sheet calls it the Raunak Tribe (P2-446); Tribe is one letter from the real model name, which the parody check (tools/vehicles/vehicles.test.mjs) refuses, so the set names it Tribal, the parody name of the rejected delivered file (tools/vehicles/models.json triber)"},
     "model_veh_ola_scooter": {"kind": "scooter", "make": "Ullu", "name": "E-Zip", "paints": "car", "wear": [0.1, 0.5]},
     "model_veh_royal_enfield_b": {"kind": "moto", "make": "Shahi", "name": "Thumper 350", "paints": "own", "wear": [0.2, 0.6]},
-    "model_veh_ambulance": {"kind": "ambulance", "make": "Zor", "name": "Sevak Care", "paints": "own", "wear": [0.15, 0.45]},
     "proc_veh_dtc_bus": {"kind": "bus", "make": "Rajdhani", "name": "Nagar 12", "paints": "bus", "wear": [0.4, 0.9]},
     "proc_veh_truck": {"kind": "truck", "make": "Bhim", "name": "Haulmaster 1109", "paints": "truck", "wear": [0.5, 1.0]},
     "proc_veh_loader": {"kind": "loader", "make": "Chhotu", "name": "Loader 1T", "paints": "loader", "wear": [0.3, 0.8]},
@@ -30,21 +35,21 @@
   },
   "traffic": {
     "car": {
-      "default": {"model_veh_alto800": 3, "model_veh_dzire": 3, "model_veh_baleno": 2, "model_veh_ertiga": 1, "model_veh_innova": 1, "model_veh_scorpio_n": 1, "model_veh_eeco": 1, "proc_veh_dtc_bus": 0.8, "proc_veh_loader": 0.8, "proc_veh_truck": 0.4},
-      "colonnade": {"model_veh_dzire": 3, "model_veh_baleno": 3, "model_veh_alto800": 2, "model_veh_innova": 2, "model_veh_scorpio_n": 1, "model_veh_ertiga": 1, "proc_veh_dtc_bus": 1, "proc_veh_loader": 0.4},
-      "lutyens": {"model_veh_ambassador": 2, "model_veh_innova": 3, "model_veh_dzire": 2, "model_veh_scorpio_n": 1, "proc_veh_dtc_bus": 0.8},
-      "bazaar": {"model_veh_alto800": 3, "model_veh_eeco": 2, "model_veh_dzire": 1, "proc_veh_loader": 0.8, "proc_veh_truck": 0.3},
-      "gali": {"model_veh_alto800": 2, "model_veh_eeco": 2, "proc_veh_loader": 0.6}
+      "default": {"model_veh_alto800": 3, "hatch_aalu": 3, "model_veh_dzire": 3, "sedan_desire": 3, "model_veh_baleno": 2, "hatch_balloono": 2, "model_veh_ertiga": 1, "mpv_yatriga": 1, "mpv_tribe": 0.8, "model_veh_innova": 1, "model_veh_scorpio_n": 1, "suv_bichhoo": 1.5, "model_veh_eeco": 1, "van_ekko": 1, "proc_veh_dtc_bus": 0.8, "proc_veh_loader": 0.8, "proc_veh_truck": 0.4},
+      "colonnade": {"model_veh_dzire": 3, "sedan_desire": 3, "model_veh_baleno": 3, "hatch_balloono": 3, "model_veh_alto800": 2, "hatch_aalu": 2, "model_veh_innova": 2, "model_veh_scorpio_n": 1, "suv_bichhoo": 1.5, "model_veh_ertiga": 1, "mpv_yatriga": 1, "mpv_tribe": 0.8, "proc_veh_dtc_bus": 1, "proc_veh_loader": 0.4},
+      "lutyens": {"model_veh_innova": 3, "model_veh_dzire": 2, "sedan_desire": 4, "model_veh_scorpio_n": 1, "suv_bichhoo": 1.5, "proc_veh_dtc_bus": 0.8},
+      "bazaar": {"model_veh_alto800": 3, "hatch_aalu": 3, "model_veh_eeco": 2, "van_ekko": 2, "model_veh_dzire": 1, "sedan_desire": 1, "mpv_tribe": 0.5, "suv_bichhoo": 1, "proc_veh_loader": 0.8, "proc_veh_truck": 0.3},
+      "gali": {"model_veh_alto800": 2, "hatch_aalu": 2, "model_veh_eeco": 2, "van_ekko": 2, "proc_veh_loader": 0.6}
     },
     "auto": {"default": {"model_veh_auto_rickshaw": 1}},
     "two_wheeler": {"default": {"model_veh_ola_scooter": 2, "model_veh_royal_enfield_b": 1}}
   },
   "parked": {
-    "hatch": {"default": {"model_veh_alto800": 3, "model_veh_baleno": 2}},
-    "sedan": {"default": {"model_veh_dzire": 3}, "lutyens": {"model_veh_ambassador": 2, "model_veh_dzire": 1}},
-    "suv": {"default": {"model_veh_scorpio_n": 2, "model_veh_innova": 2, "model_veh_ertiga": 1}},
-    "taxi": {"default": {"model_veh_dzire": 3, "model_veh_ertiga": 1, "_paints": "taxi"}},
-    "van": {"default": {"model_veh_eeco": 1}},
+    "hatch": {"default": {"model_veh_alto800": 3, "hatch_aalu": 3, "model_veh_baleno": 2, "hatch_balloono": 2}},
+    "sedan": {"default": {"model_veh_dzire": 3, "sedan_desire": 3}},
+    "suv": {"default": {"model_veh_scorpio_n": 2, "suv_bichhoo": 2, "model_veh_innova": 2, "model_veh_ertiga": 1, "mpv_yatriga": 1, "mpv_tribe": 1}},
+    "taxi": {"default": {"model_veh_dzire": 3, "sedan_desire": 3, "model_veh_ertiga": 1, "mpv_yatriga": 1, "_paints": "taxi"}},
+    "van": {"default": {"model_veh_eeco": 1, "van_ekko": 1}},
     "auto": {"default": {"model_veh_auto_rickshaw": 1}},
     "scooter": {"default": {"model_veh_ola_scooter": 1}},
     "moto": {"default": {"model_veh_royal_enfield_b": 1}},

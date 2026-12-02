@@ -244,7 +244,7 @@ func prepare(tile: Dictionary) -> Variant:
 					_add_parked(groups, pk, xf)
 					var dm := _driver(veh, k, tid, autos, xf, false)
 					autos += 1 if k == "auto" else 0
-					(part.parked as Array).append([k, tile.origin.x + xf.origin.x, tile.origin.z + xf.origin.z, dm])
+					(part.parked as Array).append([k, tile.origin.x + xf.origin.x, tile.origin.z + xf.origin.z, dm, str(pk.id)])
 					part.vehicles += 1
 					part.models += 1
 					fitted = true
@@ -257,7 +257,7 @@ func prepare(tile: Dictionary) -> Variant:
 		_merge(veh, list[clampi(int(v * list.size()), 0, list.size() - 1)], xf)
 		var ds := _driver(veh, k, tid, autos, xf, true)
 		autos += 1 if k == "auto" else 0
-		(part.parked as Array).append([k, tile.origin.x + xf.origin.x, tile.origin.z + xf.origin.z, ds])
+		(part.parked as Array).append([k, tile.origin.x + xf.origin.x, tile.origin.z + xf.origin.z, ds, ""])
 		part.vehicles += 1
 	_add(part, Static.mesh_of(st.far, materials), int(st.farTris), "static", FAR_M, true)
 	_add(part, Static.mesh_of(st.near, materials), int(st.nearTris), "small", NEAR_M, true)
@@ -457,8 +457,8 @@ func dispose(_tile: Dictionary, part: Variant) -> bool:
 	return true
 
 
-## The parked vehicles drawn now within r m of (x, z), [[kind, x, z, driver (P2-775: a driver sits in it)]]: the life
-## metric counts them (P2-161).
+## The parked vehicles drawn now within r m of (x, z), [[kind, x, z, driver (P2-775: a driver sits in it), model id (P2-454:
+## the vehicle set id drawn, "" for a stand-in)]]: the life metric counts them (P2-161).
 func parked_near(x: float, z: float, r: float) -> Array:
 	var out := []
 	for key: Vector2i in _parked:

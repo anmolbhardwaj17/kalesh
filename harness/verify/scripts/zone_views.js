@@ -8,6 +8,10 @@
 // camera there, no shot: a look proof pose, lookproof.mjs --perf), regions (P2-565: a directory; after each shot the
 // material probe draws the same camera flat by world normal to <regions>/<view>_<light>.png, the region view
 // tools/look/grade_regions.mjs and tools/look/ground_luma.mjs read).
+// traffic (P2-345; GOLDEN_FINISH_PLAN.md faults 54 and 65, "the road is empty": --verify keeps traffic off, a player's
+// game runs it): a zone whose life record names a traffic zone starts it (seed 7) and lets it run `settle` s (30) before
+// the first view, so the views show the street's moving traffic as a player sees it; {traffic: false} keeps the road
+// empty, {traffic: {seed, settle}} sets them.
 // Use: node harness/bin/shoot.mjs --query "time=15" --hud off --zone PD-01 --script harness/verify/scripts/zone_views.js --params '{"zone":"PD-01"}'
 const S = window.__sim;
 const D = S.D;
@@ -21,6 +25,20 @@ await S.until(() => D.state().world && D.state().world.ready, { sim: 30, label: 
 const hour = D.state().time ? D.state().time.hour : 15;
 const light = hour >= 5.5 && hour < 17 ? 'day' : hour >= 17 && hour < 19.5 ? 'dusk' : 'night';
 const out = { zone: Z.id, light, hour };
+const TZ = (Z.zone.life || {}).traffic_zone || null;
+// (a caller that runs the zone's traffic already, p2780_stand.js and the like, keeps its own run)
+const running = TZ ? ((await D.traffic('stats')) || {}).zone : null;
+if (TZ && P.traffic !== false && !pose && !(running && running.id === TZ)) {
+  const TP = typeof P.traffic === 'object' && P.traffic ? P.traffic : {};
+  const [vx, vz] = [VIEWS[0][1], VIEWS[0][2]];
+  await D.teleport([vx, 0, vz]);
+  await S.until(() => D.state().world.ready && D.state().world.queue.attach === 0 && D.state().world.queue.reading === 0, { sim: 40, label: 'tiles attached for the traffic' });
+  const st = await D.traffic('start', { zone: TZ, seed: TP.seed ?? 7 });
+  if (!st.zone || st.zone.id !== TZ) return S.failed(`zone_views.js: the traffic zone ${TZ} did not start (${JSON.stringify(st.zone)})`);
+  await S.waitSim(TP.settle ?? 30);
+  out.traffic = { zone: TZ, models: (await D.traffic('info')).models || null };
+  S.log(`TRAFFIC ${TZ}: started, settled ${TP.settle ?? 30} s; models ${JSON.stringify(out.traffic.models)}`);
+}
 // P2-370: the paved street's ground check (zone_views.json `ground`): a 40 x 24 grid of rays through the held frame
 // onto the ground plane at the view's ground height, kept within 80 m and within half_m of the street's line, and the
 // drawn tile surface there (city('surface'); hidden samples count too, so the check is the stricter one)
