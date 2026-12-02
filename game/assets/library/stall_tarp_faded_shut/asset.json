@@ -1,0 +1,32 @@
+{
+  "kind": "stall_tarp_faded_shut",
+  "class": "hard_surface",
+  "original": "stall_tarp_faded_shut.glb",
+  "state": "candidate",
+  "stateReason": "passed the intake; an asset is approved only after a critic or the judge scores it in place",
+  "source": "code_model",
+  "licence": "own code (project)",
+  "sourceUrl": null,
+  "files": [
+    "game/assets/library/stall_tarp_faded_shut/stall_tarp_faded_shut.glb"
+  ],
+  "sha256": "59d89fc56f9b2df8e0b578c2b51d8177d962a2d3e6891ffa2be56c16d20afa53",
+  "measured": {
+    "tris": [
+      1646,
+      400,
+      94
+    ],
+    "texelDensity": 899,
+    "materials": [
+      "wood_plank",
+      "plastic_moulded",
+      "print_sign",
+      "concrete_precast"
+    ],
+    "collision": "box",
+    "scale": 1
+  },
+  "date": "2026-12-02T01:19:43.068Z",
+  "report": "harness/reports/intake/stall_tarp_faded_shut.json"
+}

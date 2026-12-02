@@ -215,6 +215,11 @@ func hook(a: Array) -> Dictionary:
 			var dr: Variant = city.get("dressing")
 			if dr == null:
 				return {"ok": false, "error": "stream(dressing): this city has no street dressing"}
+			# P2-772: {stalls: {at: [x, z], r}} lists the stalls there (kind drawn now, x, z, yaw) and whether they are shut
+			if o.has("stalls"):
+				var st: Dictionary = o.stalls
+				var at: Array = st.get("at", [0.0, 0.0])
+				return {"ok": true, "result": {"shut": dr.stalls_shut(), "spots": dr.vendor_spots().size(), "stalls": dr.stalls_near(Vector2(float(at[0]), float(at[1])), float(st.get("r", 60.0)))}}
 			return {"ok": true, "result": dr.set_shadow_rule(str(o.get("shadowRule", "near")))}
 		"lamps":
 			var lamps: Node = null

@@ -1,0 +1,32 @@
+{
+  "kind": "stall_tarp_blue",
+  "class": "hard_surface",
+  "original": "stall_tarp_blue.glb",
+  "state": "candidate",
+  "stateReason": "passed the intake; an asset is approved only after a critic or the judge scores it in place",
+  "source": "code_model",
+  "licence": "own code (project)",
+  "sourceUrl": null,
+  "files": [
+    "game/assets/library/stall_tarp_blue/stall_tarp_blue.glb"
+  ],
+  "sha256": "bb56e0903f72c3d44f4434f3d3d086cb71d984c480c328866f2fde51cb1f7129",
+  "measured": {
+    "tris": [
+      1515,
+      388,
+      86
+    ],
+    "texelDensity": "procedural",
+    "materials": [
+      "wood_plank",
+      "plastic_moulded",
+      "metal_galvanised",
+      "concrete_precast"
+    ],
+    "collision": "box",
+    "scale": 1
+  },
+  "date": "2026-12-02T01:19:42.477Z",
+  "report": "harness/reports/intake/stall_tarp_blue.json"
+}

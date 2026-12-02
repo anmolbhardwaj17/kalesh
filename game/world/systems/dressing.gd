@@ -62,6 +62,14 @@ var bake_hash := ""
 var kinds := {}
 ## kind -> its LIGHTS (local head points) and LIGHT spec from the kind script.
 var lights_of := {}
+## (P2-772) kind -> the prop_library kind() of its NIGHT kind (a stall drawn shut by night: the same levels, the tarp
+## pulled down), and kind -> the VENDOR point of a stall (local, where its seller stands by day).
+var night_of := {}
+var vendor_of := {}
+## Night state of the swapped kinds: true from night 0.5 (about 19:05) to the morning's 0.5 (about 5:30).
+var _shut := false
+## tile key -> the stall spots of its props: [[world point, heading (rad, 0 north, clockwise), open at night]].
+var _vendors := {}
 var live := 0
 var props := 0
 var life := 0
@@ -104,6 +112,12 @@ func _init(parent: Node3D, dir: String, data: Dictionary) -> void:
 			see_through[k] = true
 		if c.has("LIGHTS"):
 			lights_of[k] = {"at": c.LIGHTS, "spec": c.get("LIGHT", {"energy": 2.0, "range": 9.0})}
+		if c.has("NIGHT"):
+			var nk := PropLib.kind(str(c.NIGHT))
+			if not nk.is_empty() and (nk.lods as Array).size() == (kd.lods as Array).size():
+				night_of[k] = nk
+		if c.has("VENDOR"):
+			vendor_of[k] = c.VENDOR
 
 
 ## The folder's dress.json, or {} when it has none (a bake without the recipe pass).
@@ -117,7 +131,7 @@ static func load_index(dir: String) -> Dictionary:
 
 func prepare(tile: Dictionary) -> Variant:
 	var tid := "%d_%d" % [tile.key.x, tile.key.y]
-	var part := {"groups": [], "banded": [], "props": 0, "life": 0, "nodes": [], "next": 0, "shapes": [], "heads": [], "lifeKinds": {}}
+	var part := {"groups": [], "banded": [], "props": 0, "life": 0, "nodes": [], "next": 0, "shapes": [], "heads": [], "lifeKinds": {}, "vendors": []}
 	if not tiles.has(tid):
 		return part
 	var path := folder + "dress/%s.json" % tid
@@ -142,6 +156,9 @@ func prepare(tile: Dictionary) -> Variant:
 			var spec: Dictionary = lights_of[k].spec
 			for local: Vector3 in lights_of[k].at:
 				part.heads.append([tile.origin + xf * (local + Vector3(0, -0.12, 0)), float(spec.get("range", 9.0)), float(spec.get("energy", 2.0)), spec.get("color", WARM)])
+		if vendor_of.has(k):
+			var f := xf.basis * Vector3(0, 0, -1)
+			part.vendors.append([tile.origin + xf * (vendor_of[k] as Vector3), atan2(f.x, -f.z), not night_of.has(k)])
 		part.props += 1
 	for k: String in by:
 		var kd: Dictionary = kinds[k]
@@ -182,7 +199,7 @@ func prepare(tile: Dictionary) -> Variant:
 		for lod in (kd.lods as Array).size():
 			var mm := MultiMesh.new()
 			mm.transform_format = MultiMesh.TRANSFORM_3D
-			mm.mesh = kd.lods[lod]
+			mm.mesh = night_of[k].lods[lod] if _shut and night_of.has(k) else kd.lods[lod]
 			mm.instance_count = xfs.size()
 			mm.buffer = buf
 			mm.visible_instance_count = 0
@@ -250,6 +267,7 @@ func attach(tile: Dictionary, part: Variant) -> bool:
 		if cam != null:
 			_band_part(part, cam.global_position)
 	_heads[tile.key] = part.heads
+	_vendors[tile.key] = part.vendors
 	live += 1
 	props += int(part.props)
 	life += int(part.life)
@@ -323,6 +341,7 @@ func dispose(tile: Dictionary, part: Variant) -> bool:
 	part.banded = []
 	part.shapes = []
 	_heads.erase(tile.key)
+	_vendors.erase(tile.key)
 	_banded.erase(tile.key)
 	return true
 
@@ -340,6 +359,9 @@ func tick() -> void:
 	if absf(night - _night) > 0.01:
 		_night = night
 		PropLib.set_night(night)
+	if (night >= 0.5) != _shut:
+		_shut = night >= 0.5
+		_swap_night()
 	_place_lights(night)
 
 
@@ -422,6 +444,50 @@ func _band_part(part: Dictionary, cam: Vector3) -> void:
 			var mi: Variant = (g.mis as Array)[lod]
 			if mi != null and is_instance_valid(mi):
 				(mi as MultiMeshInstance3D).multimesh = mm if n > 0 else null
+
+
+## (P2-772) Draws every live stall of a kind with a NIGHT kind shut (night) or open (day): the same rows, the other
+## kind's level meshes.
+func _swap_night() -> void:
+	for key: Variant in _banded:
+		for g: Dictionary in (_banded[key] as Dictionary).groups:
+			var k := str(g.kind)
+			if night_of.has(k):
+				(g.mm as MultiMesh).mesh = (night_of[k] if _shut else kinds[k]).lods[int(g.lod)]
+
+
+## (P2-772) The stall spots of the live tiles, for the crowd (people_layout.gd): [[world point, heading, open at night]].
+func vendor_spots() -> Array:
+	var out := []
+	for key: Variant in _vendors:
+		out.append_array(_vendors[key])
+	return out
+
+
+## (P2-772) The stalls (kinds stall_tarp*) of the live tiles within `r` m of `at` (x, z): [[kind drawn now, x, z, yaw, y]];
+## a kind with a NIGHT kind names that one while the stalls are shut (debug, stream('dressing', {stalls})).
+func stalls_near(at: Vector2, r: float) -> Array:
+	var out := []
+	for key: Variant in _banded:
+		var part: Dictionary = _banded[key]
+		var o: Vector3 = part.origin
+		for g: Dictionary in part.banded:
+			var k := str(g.kind)
+			if not k.begins_with("stall_tarp"):
+				continue
+			var rows: PackedFloat32Array = g.rows
+			for i in rows.size() / 12:
+				var x := o.x + rows[i * 12 + 3]
+				var z := o.z + rows[i * 12 + 11]
+				if Vector2(x, z).distance_to(at) <= r:
+					var drawn := str(Kinds.script_of(k).get_script_constant_map().get("NIGHT", k)) if _shut and night_of.has(k) else k
+					out.append([drawn, x, z, atan2(-rows[i * 12 + 2], rows[i * 12 + 10]), o.y + rows[i * 12 + 7]])
+	return out
+
+
+## Whether the stalls are drawn shut (night).
+func stalls_shut() -> bool:
+	return _shut
 
 
 ## A record's transform: [kind, x, y, z, yaw, scale] turned and scaled; a hung bay (P2-353, its eighth field the chord
@@ -536,7 +602,7 @@ func info() -> Dictionary:
 					drawn_nodes += 1
 	var shade := near_shadow()
 	return {"tiles": live, "props": props, "life": life, "lifeKinds": _life_kinds, "nodes": nodes, "drawnNodes": drawn_nodes, "bodies": bodies, "kinds": kinds.size(), "lights": lit, "bakeHash": bake_hash, "drawnByLod": drawn, "bandPasses": _band_passes,
-		"nearCast": shade.cast, "nearNoShadow": shade.none, "nearNoShadowKinds": shade.kinds}
+		"nearCast": shade.cast, "nearNoShadow": shade.none, "nearNoShadowKinds": shade.kinds, "stallsShut": _shut, "stallSpots": vendor_spots().size()}
 
 
 ## Whether a kind's level casts the sun's shadow. Rule lk_prop_near_shadow: the nearest level of every kind casts,
