@@ -66,7 +66,9 @@ uniform vec4 room_prop[48];
 uniform vec4 room_prop_top[16];
 uniform int room_force = -1;
 uniform float kit_rooms_on = 0.0;
-const int ROOM_N = 14;
+// (P2-562) interior_rooms.gd ROOMS.size(): the night image of room r is layer r + ROOM_N (P2-466 added shoes as the
+// fifteenth room and left 14 here, so every night room showed the previous room's night image; test_shop_hours.gd checks)
+const int ROOM_N = 15;
 // the street's light for the rooms and the glass (P2-056 attempt 2, stylised_b.gd light_environment, linear): the fill
 // light of the street (ambient and sky, its colour and level follow the time of day) and the sky low and high
 global uniform vec3 kit_room_day;
@@ -520,6 +522,27 @@ float part_rough(vec4 a, vec4 b, vec4 c, bool vert) {
 const float SHUT_TOP = 2.33;
 const float SHUT_FOOT = 0.18;
 #include "res://render/shaders/shop_hours.gdshaderinc"
+
+// (P2-562) the far shells' ground floor bays (no module stands there: the backs and sides of the blocks, the walls past
+// the modules' reach) keep the shop hours too: a bay of `bay_u` (the facade UV across, one per bay) on the wall of tint
+// `tint` is open by day but for one in five (a godown, a shop shut that day), closes through the evening at its own point
+// as the shops do (shop_shut), a few stay open at night (the share of a shop with no trade, by the kit's shop_late) and
+// open again through the morning. The drum the shutter rolls into fills the band above SHELL_DRUM.
+const float SHELL_DRUM = 0.69;
+bool shell_bay_open(float bay_u, vec3 tint) {
+	vec2 c = vec2(floor(bay_u) * 1.37 + 0.5, dot(tint, vec3(29.0, 47.0, 13.0)));
+	float h1 = hash12(c * 0.71 + vec2(11.3, 4.7));
+	float h2 = hash12(c * 0.43 + vec2(2.9, 17.1));
+	float h3 = hash12(c * 0.29 + vec2(23.5, 8.3));
+	if (h1 < 0.2) {
+		return false;
+	}
+	float t0 = 0.05 + 0.85 * h2;
+	if (kit_shut > 1.0) {
+		return smoothstep(t0, t0 + 0.05, kit_shut - 1.0) < 0.5;
+	}
+	return step(0.2 * shop_late, h3) * smoothstep(t0, t0 + 0.05, kit_shut) < 0.5;
+}
 #include "res://render/shaders/goods_b.gdshaderinc"
 #endif
 
@@ -737,8 +760,48 @@ void fragment() {
 					emit = mix(emit, wday, dayw);
 					srgb = mix(srgb, vec3(0.1), dayw);
 				}
+			} else if (k_uv.y < 1.0 && fu > 0.12 && fu < 0.88 && fv > 0.04 && fv < 0.78 && shell_bay_open(k_uv.x, k_tint) && fv < SHELL_DRUM
+				&& kit_rooms_on > 0.5 && length(VERTEX) < 140.0) {
+				// (P2-562) a shell's ground floor bay open by the shop hours (shell_bay_open): the shutter rolled up into its
+				// drum (the band above) and the shop room behind the opening, by day in the street's light, at night lit by
+				// its own tubes (look-judge PD-01 b02_in_day: every shutter of a shell wall was down at midday)
+				code = 11;
+				mode = 0;
+				// (a nominal bay and floor for the room box: the sizes from the screen derivatives step in 2 x 2 pixel blocks at a
+				// slant and the room broke into jagged streaks along the wall)
+				float ow = 0.76 * 3.0;
+				float oh = (SHELL_DRUM - 0.04) * 3.3;
+				vec3 rsz = vec3(ow, oh, min(4.2, 1.6 * ow));
+				vec2 fq = vec2((fu - 0.12) / 0.76 * ow, (SHELL_DRUM - fv) * 3.3);
+				if (u_back) {
+					fq.x = ow - fq.x;
+				}
+				vec3 vd = normalize(wpos - CAMERA_POSITION_WORLD);
+				vec3 hh = room_hit(fq, vec3(dot(vd, tng), -vd.y, -dot(vd, wnrm)), rsz);
+				float sh = hash12(vec2(floor(k_uv.x) * 2.3 + 1.1, dot(k_tint, vec3(41.0, 23.0, 7.0))));
+				if (sh > 0.5) {
+					hh.x = 1.0 - hh.x;
+				}
+				// a shop trade by the bay's draw (interior_rooms.gd ROOMS without home 5, hotel desk 6 and office 8)
+				int pick = int(fract(sh * 13.7) * 11.999);
+				int sroom = pick < 5 ? pick : (pick == 5 ? 7 : pick + 3);
+				// (the image's texel rate on the opening, the opening 0.76 of the bay's UV across and its share of the floor up,
+				// by the faster axis: at a slant along the wall the slower one left the side walls in streaks)
+				float lod = log2(max(max(length(vec2(s_dkx.x, s_dky.x)) / 0.76, length(vec2(s_dkx.y, s_dky.y)) / (SHELL_DRUM - 0.04)) * 1024.0, 1e-6)) + 0.5 * hh.z
+					+ 3.0 * (1.0 - smoothstep(0.12, 0.45, dot(-vd, wnrm)));
+				// (seen along the wall the room's side wall runs out to streaks: a glancing look takes a soft room instead)
+				vec2 riu = room_uv(hh, room_back[sroom]);
+				float snt = smoothstep(0.25, 0.65, kit_night);
+				vec3 sday = snt < 0.999 ? room_tone(room_tex(sroom, riu, lod), hh.z) : vec3(0.0);
+				vec3 sngt = snt > 0.001 ? room_tone(room_tex(sroom + ROOM_N, riu, lod), 0.0) : vec3(0.0);
+				sngt = mix(sngt, vec3(luma(sngt)), 0.3) * vec3(0.93, 1.0, 1.12);
+				// (at night the tubes at the front: it falls off toward the back as the folded rooms do, room_b.gdshader reach)
+				emit = mix(sday * (kit_room_day * 1.3 + vec3(0.012, 0.013, 0.014)), sngt * 0.5 * (1.0 - 0.65 * smoothstep(0.0, 1.0, hh.z)), snt);
+				srgb = vec3(0.04);
 			} else if (k_uv.y < 1.0 && fu > 0.12 && fu < 0.88 && fv > 0.04 && fv < 0.78) {
-				// a closed rolling shutter: bare galvanised grey, or painted in one of the kit's accents (by bay)
+				// a closed rolling shutter: bare galvanised grey, or painted in one of the kit's accents (by bay); (P2-562) an
+				// open bay keeps only its drum, the image's housing band
+				bool drum = shell_bay_open(k_uv.x, k_tint) && kit_rooms_on > 0.5 && length(VERTEX) < 140.0;
 				code = 4;
 				float hs0 = hash12(vec2(floor(k_uv.x) * 1.7 + 3.0, dot(k_tint, vec3(37.0, 59.0, 11.0))));
 				// (the paints Delhi shutters carry: grey blue, dull green, brown, cream; never a bright accent)
@@ -749,9 +812,9 @@ void fragment() {
 				// (P2-095) the owner's ribbed shutter image over the whole shutter (its housing band at the top, the
 				// bottom rail and lock at the foot), in the bay's paint, so a far street matches the close shutters
 				float su0 = (fu - 0.12) / 0.76;
-				sh_uv = vec2(u_back ? 1.0 - su0 : su0, 0.97 * (1.0 - (fv - 0.04) / 0.74) + 0.015);
-				sh_dx = vec2(s_dkx.x / 0.76, s_dkx.y * 1.31);
-				sh_dy = vec2(s_dky.x / 0.76, s_dky.y * 1.31);
+				sh_uv = vec2(u_back ? 1.0 - su0 : su0, drum ? 0.015 + 0.08 * (0.78 - fv) / (0.78 - SHELL_DRUM) : 0.97 * (1.0 - (fv - 0.04) / 0.74) + 0.015);
+				sh_dx = vec2(s_dkx.x / 0.76, s_dkx.y * (drum ? 0.08 / (0.78 - SHELL_DRUM) : 1.31));
+				sh_dy = vec2(s_dky.x / 0.76, s_dky.y * (drum ? 0.08 / (0.78 - SHELL_DRUM) : 1.31));
 				sh_h = hs0;
 				sh_acc = hs0 < 0.45 ? vec3(0.5, 0.51, 0.5) : sacc;
 			} else {
@@ -1353,7 +1416,9 @@ void fragment() {
 			// most lit) and its use (an office, its room or a glass strip, dark late)
 			bool office = room == 8 || wide;
 			float flr = hash12(vec2(floor(MODEL_MATRIX[3].y / 2.9 + 0.5) * 1.73, bld * 31.0) + 2.9);
-			float lit_share = win ? window_share(bld, flr, office ? 0.45 : 1.0) : 0.88;
+			// (P2-562) an open shop at night is always lit from inside (its shutter is down when it is closed): 0.88 left one
+			// open shop in eight dark behind an open front
+			float lit_share = win ? window_share(bld, flr, office ? 0.45 : 1.0) : 1.01;
 			bool lit = k_var2 < lit_share;
 			float nt = smoothstep(0.25, 0.65, kit_night);
 			sk = 3;
