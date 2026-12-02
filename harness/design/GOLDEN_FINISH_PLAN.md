@@ -270,3 +270,7 @@ The only fault list of the freeze. Rows come from fault list 1 (P2-765), review 
 | 85 | pd01_stand | day, night | The delivered auto's windscreen is opaque, so from the front (autos coming head on at the stand) the driver's seat still reads empty | P2-775 builder | punch | open |
 | 86 | traffic autos (close) | day | The auto driver is the kit rider body: a flat slab torso, stick arms and an orange ball head with no face; cruder than the MakeHuman crowd | P2-775 builder | P2-768 | open |
 | 87 | traffic autos | day, night | The driver's grey shirt reads near white in sun and under the night lamps | P2-775 builder | punch | open |
+| 88 | pd01_market_fp_s | day, night | The Lal Mandir spires sit about 75 degrees right of this camera's heading, so the view shows the railing, court and low wing but no spires (owner call: move the view or accept it) | P2-773 builder | punch | open |
+| 89 | pd01_chowk_mouth_w | day, night | The Chowk front of the Lal Mandir is still a 32 m two-storey arcade, and the small spire hides behind a tall one | P2-773 builder | punch | open |
+| 90 | pd01_crossing_chowk | day | The event gate arch at the railing opening and the big neem and palm in the temple court (blueprint M6) are missing | P2-773 builder | punch | open |
+| 91 | pd01_market_fp_s, crossing | day | The new temple railing posts and the low wing were not shot at 1.5 to 3 m | P2-773 builder | punch | open |

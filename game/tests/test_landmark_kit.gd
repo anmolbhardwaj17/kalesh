@@ -294,17 +294,18 @@ func test_the_lal_mandir_roof_is_a_terrace_with_a_parapet_and_fittings() -> void
 					var up := absf(n.normalized().y) > 0.9
 					var y := (p0.y + p1.y + p2.y) / 3.0
 					var col := cols[idx[i]]
-					if y > 9.9 and col.is_equal_approx(TempleRoof.TANK):
+					if y > 5.3 and col.is_equal_approx(TempleRoof.TANK):
 						dark += 1
 					if not up:
 						continue
-					if absf(y - 9.95) < 0.02:
+					# (P2-773) the temple's terrace at 9.95 m and its one storey wing's at 5.35 m
+					if absf(y - 9.95) < 0.02 or absf(y - 5.35) < 0.02:
 						terrace += area
-					if absf(y - 10.6) < 0.02:
+					if absf(y - 10.6) < 0.02 or absf(y - 6.2) < 0.02:
 						at_top += area
 					if y > 9.9 and part == "screens":
 						sky_boards += 1
-		t.ok(terrace >= plan * 0.6, "lal_mandir level %d: the terrace at 9.95 m covers %.0f m2 of the 1,200 m2 plan (60 percent at least)" % [lod, terrace])
+		t.ok(terrace >= plan * 0.6, "lal_mandir level %d: the terraces at 9.95 m and 5.35 m cover %.0f m2 of the 1,200 m2 plan (60 percent at least)" % [lod, terrace])
 		t.ok(at_top <= plan * 0.15, "lal_mandir level %d: at the parapet's top only the coping and the pedestals (%.0f m2, 15 percent at most), no slab" % [lod, at_top])
 		t.ok(dark > 0, "lal_mandir level %d: the black roof tanks stand on the terrace (%d dark triangles over it)" % [lod, dark])
 		t.ok(sky_boards == 0, "lal_mandir level %d: no board, plaque, door or jali faces the sky over the terrace (%d triangles)" % [lod, sky_boards])
@@ -355,17 +356,18 @@ func test_the_lal_mandir_roof_is_lit_and_worn() -> void:
 					var area := n.length() * 0.5
 					var y := (p0.y + p1.y + p2.y) / 3.0
 					var col := (cols[idx[i]] + cols[idx[i + 1]] + cols[idx[i + 2]]) / 3.0
-					if y > 9.951 and y < 9.975:
+					if (y > 9.951 and y < 9.975) or (y > 5.351 and y < 5.375):
 						if col.get_luminance() < terrace.get_luminance() * 0.85:
 							darker += area
 						elif col.get_luminance() > terrace.get_luminance() * 1.1:
 							lighter += area
-					if absf(y - 10.6) < 0.01 and col.is_equal_approx(TempleRoof.COPING):
+					if (absf(y - 10.6) < 0.01 or absf(y - 6.2) < 0.01) and col.is_equal_approx(TempleRoof.COPING):
 						coping += area
 		t.ok(darker >= 60.0, "lal_mandir level %d: %.0f m2 of the terrace marked darker than its wash (damp, spouts, bays; 60 at least)" % [lod, darker])
-		# (the pale cores and mid rings of the sun's patches: their rims fade into the terrace and are not counted)
-		t.ok(lighter >= 12.0, "lal_mandir level %d: %.0f m2 bleached lighter by the sun (12 at least)" % [lod, lighter])
-		# the coping all round: 140 m of parapet at 0.45 m
+		# (the pale cores and mid rings of the sun's patches: their rims fade into the terrace and are not counted; P2-773:
+		# the temple's terrace is now mostly the spires' plinths and floods, the open roof is the wing's, so 6 at least)
+		t.ok(lighter >= 6.0, "lal_mandir level %d: %.0f m2 bleached lighter by the sun (6 at least)" % [lod, lighter])
+		# the coping all round: 140 m of parapet at 0.45 m (P2-773: the temple's and its wing's together)
 		t.ok(coping >= 140.0 * 0.4, "lal_mandir level %d: the coping is a band %.0f m2 (0.4 m all round at least)" % [lod, coping])
 
 
@@ -407,3 +409,64 @@ func test_the_sis_ganj_lamps_are_its_own_fittings() -> void:
 		if at.y > p.y + 1.5 and p.distance_to(at) < float(l.range) * 0.8:
 			up += 1
 	t.ok(up == lamps.size(), "every lamp aims up at what it lights, within its reach (%d of %d)" % [up, lamps.size()])
+
+
+## P2-773 (punch rows 11, 17, 20, 27: "a long red arcaded block, the spires behind it"): the baked Lal Mandir builds on
+## its own footprint (north up: its entrance on the Chowk to the north, -Z), the temple proper two storeys behind that
+## entrance and a one storey wing behind it toward the south, three spires over the temple that the road front sees
+## apart (their spread across the road's line of sight over 8 m), and its level 0 plan within 2 m of the footprint (the
+## gate's steps); the triangles of each level printed for the report.
+func test_the_lal_mandir_stands_on_its_footprint_with_spires_over_a_low_wing() -> void:
+	var lm: Dictionary = {}
+	var txt := FileAccess.get_file_as_string("res://world/tiles/landmarks.json")
+	var doc: Variant = JSON.parse_string(txt)
+	if doc is Dictionary:
+		for l: Dictionary in doc.landmarks:
+			if str(l.id) == "sri_digambar_lal_jain_temple_way_265824666":
+				lm = l
+	t.ok(not lm.is_empty(), "the Lal Mandir is in the baked landmark file")
+	if lm.is_empty():
+		return
+	t.ok(absf(float(lm.pos[0]) - 1274.1) < 1.0 and absf(float(lm.pos[2]) + 4280.8) < 1.0, "the Lal Mandir stands at its baked place (%.1f, %.1f)" % [lm.pos[0], lm.pos[2]])
+	var fp: Array = lm.kit.footprint
+	var lo := Vector2(INF, INF)
+	var hi := Vector2(-INF, -INF)
+	for p: Array in fp:
+		lo = Vector2(minf(lo.x, float(p[0])), minf(lo.y, float(p[1])))
+		hi = Vector2(maxf(hi.x, float(p[0])), maxf(hi.y, float(p[1])))
+	var r := KitBuild.build(lm)
+	var blo := Vector2(INF, INF)
+	var bhi := Vector2(-INF, -INF)
+	var wing_top := 0.0
+	var south_top := -INF
+	for part: String in r.levels[0].parts:
+		for k: String in r.levels[0].parts[part]:
+			for v: Vector3 in (r.levels[0].parts[part][k] as Array)[Mesh.ARRAY_VERTEX]:
+				if v.y < 1.0:
+					blo = Vector2(minf(blo.x, v.x), minf(blo.y, v.z))
+					bhi = Vector2(maxf(bhi.x, v.x), maxf(bhi.y, v.z))
+				if v.z > hi.y - 1.5 and part == "temple":
+					south_top = maxf(south_top, v.y)
+	t.ok(blo.x > lo.x - 2.0 and blo.y > lo.y - 2.0 and bhi.x < hi.x + 2.0 and bhi.y < hi.y + 2.0, "level 0 plan (%.1f, %.1f) to (%.1f, %.1f) within 2 m of the footprint (%.1f, %.1f) to (%.1f, %.1f)" % [blo.x, blo.y, bhi.x, bhi.y, lo.x, lo.y, hi.x, hi.y])
+	t.ok(south_top < 7.0, "the south wing is one storey: its south wall's top %.2f m (under 7)" % south_top)
+	t.ok(float(r.heightM) > 24.0, "the spires rise to %.1f m" % r.heightM)
+	var tris := []
+	for lv: Dictionary in r.levels:
+		tris.append(int(lv.triangles))
+	print("  lal_mandir triangles by level: %s" % [tris])
+	# the spires: three, all over the north (entrance) half, spread across the road's view (east to west sight lines)
+	var spots: Array = []
+	for part: String in r.levels[0].parts:
+		if part != "shikhara":
+			continue
+		for k: String in r.levels[0].parts[part]:
+			for v: Vector3 in (r.levels[0].parts[part][k] as Array)[Mesh.ARRAY_VERTEX]:
+				if v.y > 18.0:
+					spots.append(v)
+	var zlo := INF
+	var zhi := -INF
+	for v: Vector3 in spots:
+		zlo = minf(zlo, v.z)
+		zhi = maxf(zhi, v.z)
+	t.ok(not spots.is_empty() and zhi - zlo > 8.0 and zhi < (lo.y + hi.y) * 0.5 + 2.0, "the tall spires stand apart along the road front (%.1f m of spread over 18 m) over the temple's north half (to z %.1f)" % [zhi - zlo, zhi])
+	wing_top = south_top
