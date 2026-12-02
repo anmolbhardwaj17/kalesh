@@ -162,7 +162,8 @@ func test_crowd_bodies_and_animals_made_a_part_a_call() -> void:
 	tree.root.add_child(parts)
 	t.ok(parts.setup_begin(16, box) and parts.pending() == (all.body_ids as Array).size() and (parts.body_ids as Array).is_empty(), "begin makes no body yet (%d pending)" % parts.pending())
 	var calls := 0
-	while parts.pending() > 0 and calls < 10:
+	# (P2-777) a guard, not a count: the street loads 45 rows since the swap and the women's kurta rows
+	while parts.pending() > 0 and calls < 200:
 		t.ok(parts.next_ready() and parts.add_next(), "a body a call")
 		calls += 1
 	t.ok(parts.body_ids == all.body_ids and parts.capacity == 16, "the same bodies (%s)" % [parts.body_ids])

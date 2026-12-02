@@ -194,7 +194,8 @@ func test_street_swap_dresses_everyone_and_drops_nobody() -> void:
 		if bool(p.get("gap", false)):
 			gap_looks[str(p.look)] = int(gap_looks.get(str(p.look), 0)) + 1
 			# P2-712 run 4: a man's v1 kurta wears the authored kurta-pyjama (o8m)
-			var want := "o8m" if str(p.sex) == "m" and str(p.look) == "kurta" else ("o1f" if str(p.sex) == "f" else "o1m")
+			# P2-777: a woman's v1 kurta set or kurti wears the authored kurta and pyjama on her own body (o8f)
+			var want := "o8m" if str(p.sex) == "m" and str(p.look) == "kurta" else ("o8f" if str(p.sex) == "f" else "o1m")
 			t.ok(str(p.outfit) == want, "a gap person wears %s (%s on %s)" % [want, str(p.look), row])
 	print("SWAP 15:00 pd01: women %d of %d, cells %s, gap looks %s" % [women, n, str(bands), str(gap_looks)])
 	t.ok(bad.is_empty(), "every street person wears a dressed street row: %s" % str(bad.slice(0, 5)))
@@ -219,6 +220,42 @@ func test_street_swap_dresses_everyone_and_drops_nobody() -> void:
 	for i in 30:
 		var p := V2.street_person(d, "no_zone", 15.0, "", 0.4, ["shopper"], q)
 		t.ok(rows.has(str(p.get("row", ""))), "a v1 zone person wears a dressed row (%s)" % str(p.get("row", "")))
+
+
+## (P2-777) No woman on the street wears the painted kurta: a v1 Indian wear look (hem under INDIAN_HEM) on the plain
+## o1f tee and wool trousers drew a flat tee and shorts over bare coloured legs (dress_close, owner: a toy). Every
+## woman in a kurta set or kurti, on the golden street at 15:00 and in a v1 zone, wears the authored kurta (o8f) on a
+## built street row of her own band's body.
+func test_no_woman_wears_a_painted_kurta() -> void:
+	var d := Looks.data()
+	var rows := {}
+	for b: Dictionary in _json("res://data/people/bodies.json").bodies:
+		rows[str(b.id)] = b
+	var hem_of := func(lid: String) -> float:
+		var hm: Variant = V2.look(d, lid).get("hem", 1.0)
+		return float(hm[1] if hm is Array else hm)
+	var painted := PackedStringArray()
+	var kurtas := 0
+	var o1f := 0
+	var women := 0
+	for zone: String in ["pd01", "pd02", "no_zone"]:
+		var rng := RandomNumberGenerator.new()
+		rng.seed = 11
+		for i in 400:
+			var p := V2.street_person(d, zone, 15.0, "f", 1.0, ["shopper"], rng)
+			if p.is_empty() or str(p.get("sex", "")) != "f":
+				continue
+			women += 1
+			o1f += 1 if str(p.get("outfit", "")) == "o1f" else 0
+			if hem_of.call(str(p.get("look", ""))) >= V2.INDIAN_HEM:
+				continue
+			kurtas += 1
+			var b: Dictionary = rows.get(str(p.get("row", "")), {})
+			if str(p.get("outfit", "")) != "o8f" or b.is_empty() or float(b.get("weight", 0.0)) <= 0.0:
+				painted.append("%s %s on %s" % [zone, str(p.look), str(p.get("row", ""))])
+	print("KURTA 15:00 women %d, in Indian wear %d, on o1f %d, painted %d %s" % [women, kurtas, o1f, painted.size(), str(painted.slice(0, 4))])
+	t.ok(kurtas > 50, "women in a kurta set or kurti are drawn (%d)" % kurtas)
+	t.ok(painted.is_empty(), "no woman wears a kurta painted on the tee and trousers: %d (%s)" % [painted.size(), str(painted.slice(0, 4))])
 
 
 func test_respect_no_role_hostile_or_faith_filter() -> void:

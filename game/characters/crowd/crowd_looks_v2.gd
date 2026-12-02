@@ -25,8 +25,12 @@ const INDIAN_HEM := 0.83
 const PLAIN_OUTFIT := {"m": "o1m", "f": "o1f"}
 ## (P2-712 run 4) Indian wear that has its own garment now: a man's v1 kurta look (a long kurta with pyjama, legs 2)
 ## wears the authored kurta-pyjama outfit, not the plain outfit with a painted skirt. A look with other legs (a dhoti)
-## keeps the plain path until its garment exists.
-const INDIAN_OUTFIT := {"m": "o8m"}
+## keeps the plain path until its garment exists. (P2-777) A woman's v1 Indian wear look (a kurta set with salwar,
+## legs 2, or a kurti over leggings, legs 0) wears the same authored kurta and pyjama fitted to the women's bodies (o8f):
+## the plain o1f tee and wool trousers with the kurta painted down them read as a pink tee and shorts over yellow legs.
+const INDIAN_OUTFIT := {"m": "o8m", "f": "o8f"}
+## (P2-777) The legs of a v1 Indian look that INDIAN_OUTFIT dresses, by sex: a man's dhoti (legs 1) waits for its garment.
+const INDIAN_LEGS := {"m": [2], "f": [0, 2]}
 ## (P2-709) A uniform look worn on the outfit nearest its cut until the uniforms (P2-718).
 const UNIFORM_OUTFIT := {"auto_driver": "o3m", "guard": "o4m"}
 ## The v1 age of a look -> the band whose bodies wear it.
@@ -99,7 +103,7 @@ static func dress_v1(d: Dictionary, wardrobe: Dictionary, p: Dictionary, band: S
 	var outfit := str(UNIFORM_OUTFIT.get(lid, ""))
 	var hm: Variant = look(d, lid).get("hem", 1.0)
 	var lg: Variant = look(d, lid).get("legs", 1)
-	if outfit == "" and float(hm[1] if hm is Array else hm) < INDIAN_HEM and int(lg[0] if lg is Array else lg) == 2:
+	if outfit == "" and float(hm[1] if hm is Array else hm) < INDIAN_HEM and (INDIAN_LEGS.get(sex, []) as Array).has(int(lg[0] if lg is Array else lg)):
 		outfit = str(INDIAN_OUTFIT.get(sex, ""))
 	if outfit == "" and float(hm[1] if hm is Array else hm) >= INDIAN_HEM:
 		for o: Dictionary in wardrobe.get("outfits", []):
