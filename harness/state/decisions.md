@@ -1159,3 +1159,5 @@ Decision: the traffic audit counts a slide when a body's drawn middle and its dr
 
 ## 2026-12-02 P2-788 a body beside your front is passed, not followed
 Decision: the traffic's footprint scan (traffic_geo.gd free_ahead) no longer counts a driven body as ahead when its rear is behind the scanning body's front and it is clear of that body's side, inside only the 0.3 m SIDE_M margin; only a long body's nose (P2-769 _nose_room) still limits the room. Why: a 12 m bus on the s3815 bend waited for good on a two-wheeler beside its front, which itself waited on the bus's nose: a mutual wait that took the bus out as stuck in every day run since P2-769. Driving on takes a body past one beside it; the overlap audit stays the guard (0 overlaps in the runs).
+
+2026-12-02 Main checkpoint runs the tests too. Five tests went red on main today (P2-789) because each lean merge reran only its own suites and the checkpoint ran `verify --quick --no-checks`, which skips npm test. From now on the checkpoint every 3 or 4 merges is `verify --quick` with checks (typecheck and the full npm test), on main in .worktrees/verify2, under the heavy lock.
