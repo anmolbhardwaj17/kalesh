@@ -2129,3 +2129,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-02 18:45 mentor message mmx65fgvc handled (triage answer): Blender is already in the pipeline (garments, MakeHuman intake, car import, trim bake), driven by script, not by hand. It helps most where it bakes or simulates: normal and AO maps from high detail meshes, one-off cloth drape for the dupatta and kurta, clean UVs. It does not by itself make a better car than a good source model; the car faults today are finish, not modelling.
 - 2026-12-02 18:49 replan RP-163 from note mmx65iz3j: applied: Blender task list saved in harness/design/BLENDER_TASKS.md; tasks created only when the owner asks
 - 2026-12-02 18:49 mentor message mmx65iz3j handled (triage direction): Saved as harness/design/BLENDER_TASKS.md (about 40 rows in 7 groups) with a DEFERRED row; none created in the backlog until you say.
+- 2026-12-02 18:50 [P2-479] moved P2 -> P2, priority 2
