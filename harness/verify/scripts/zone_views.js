@@ -5,7 +5,9 @@
 // The player waits 14 m behind the camera, out of frame. The script only checks the ring is attached and prints each
 // view's pose as the camera holds it; the shots are judged by eye against the zone's study and target board.
 // params: zone (the zone id, required), only ([view names]), pose (true: stage the one view of `only` and leave the
-// camera there, no shot: a look proof pose, lookproof.mjs --perf).
+// camera there, no shot: a look proof pose, lookproof.mjs --perf), regions (P2-565: a directory; after each shot the
+// material probe draws the same camera flat by world normal to <regions>/<view>_<light>.png, the region view
+// tools/look/grade_regions.mjs and tools/look/ground_luma.mjs read).
 // Use: node harness/bin/shoot.mjs --query "time=15" --hud off --zone PD-01 --script harness/verify/scripts/zone_views.js --params '{"zone":"PD-01"}'
 const S = window.__sim;
 const D = S.D;
@@ -107,6 +109,10 @@ for (const [name, x, z, heading, h] of VIEWS) {
   S.log(`VIEW ${name}: data ${x}, ${z}, heading ${heading}, ${h} m; held ${JSON.stringify(out[name].held)}; ground y ${out[name].y}`);
   if (pose) return S.ok(out);
   await S.shot(`${name}_${light}`);
+  if (P.regions) {
+    const r = await D.city('materials', { regionsPng: `${P.regions}/${name}_${light}.png`, rangeM: 6000 });
+    out[name].regions = r && r.ok !== false ? (r.result || r).regionsPng : r;
+  }
   if (G && heading >= 0) {
     out[name].ground = await groundOf(y);
     const g = out[name].ground;

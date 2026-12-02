@@ -26,8 +26,9 @@ const BAKE := {"lods": [0], "texel": 0.012, "scale": [3], "cage": 0.012, "ao": 0
 const LIGHTS := [Vector3(-0.74, 3.6, 0.0), Vector3(0.74, 3.6, 0.0)]
 ## P2-374: a warm white (the globes are LED behind milky glass, night_p1 2024-03-12), not the stall bulbs' amber: on the
 ## red sandstone of the Chowk the amber light made the night frame one warm colour (cast 0.68 at pd02_west_fronts); a
-## 7.5 m reach keeps dark paving between posts 12 to 15 m apart (pool over midway 4 to 22 at 4 to 20 m).
-const LIGHT := {"energy": 1.4, "range": 7.5, "color": Color(1.0, 0.9, 0.8)}
+## 7.5 m reach keeps dark paving between posts 12 to 15 m apart (pool over midway 4 to 22 at 4 to 20 m). P2-565: a
+## whiter LED (1.0, 0.93, 0.86): at (1.0, 0.9, 0.8) the sandstone of the Chowk mouth still read one red-orange tone.
+const LIGHT := {"energy": 1.4, "range": 7.5, "color": Color(1.0, 0.93, 0.86)}
 const WARM := Color(1.0, 0.86, 0.64)
 ## The crook of an arm (x out from the post, y): the rise beside the post, the half circle, the drop to the lantern.
 const ARM_X0 := 0.14

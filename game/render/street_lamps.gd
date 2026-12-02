@@ -30,6 +30,8 @@ const CONE_SHADER := preload("res://render/shaders/lamp_cone.gdshader")
 ## Colours (sRGB, street_lamp_meshes.gd): warm white LED at about 4000 K and 3500 K, sodium, a warm bulb.
 const LED_4000 := Meshes.LED_4000
 const LED_3500 := Meshes.LED_3500
+## The street glow's colour outside a zone with its own lamp colour (street_lamp_place.gd zone_colour, P2-565)
+const GLOW_COLOUR := Color(1.0, 0.815, 0.645)
 const SODIUM := Meshes.SODIUM
 const BULB := Meshes.BULB
 ## The old city (street_lamp_place.gd OLD_CITY): its poles are mostly warm white LED with a few sodium heads left, its
@@ -219,7 +221,7 @@ func _ready() -> void:
 		_lights.append(s)
 	_street_glow = SpotLight3D.new()
 	_street_glow.name = "StreetGlow"
-	_street_glow.light_color = LED_4000.lerp(LED_3500, 0.5)
+	_street_glow.light_color = GLOW_COLOUR
 	_street_glow.spot_range = 34.0
 	_street_glow.spot_angle = 74.0
 	# P2-105: a softer falloff to the sides (0.6 lit the road round the player as one even bright pool)
@@ -537,6 +539,9 @@ func _pick() -> void:
 		var zone := Place.in_zone(_zones, c)
 		var floor := ZONE_GLOW_FLOOR if zone else 0.5
 		_street_glow.light_energy = float(tune.glow) * (ZONE_GLOW if zone else 1.0) * night * clampf(near / 4.0, floor, 1.0) * lerpf(1.0, float(tune.glowOld), _canyon)
+		# (P2-565) in a zone whose lamps have their own colour the glow over the camera is their light, not the area's
+		var zc := Place.zone_colour(_zones, c) if zone else Color(0, 0, 0, 0)
+		_street_glow.light_color = Color(zc.r, zc.g, zc.b) if zc.a > 0.0 else GLOW_COLOUR
 		_street_glow.global_transform = Meshes.glow_frame(cam.global_transform, GLOW_H)
 	stats.glow = snappedf(_street_glow.light_energy, 0.01) if _street_glow.visible else 0.0
 	stats.fill = snappedf(_fill_now(), 0.01)

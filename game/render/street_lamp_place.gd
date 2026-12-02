@@ -285,8 +285,20 @@ static func zones_from(data: Dictionary, off: Vector2) -> Array:
 			var a: Array = l.at_km
 			var w := _km(Vector2(float(a[0]), float(a[1])), off)
 			lamps.append({"kind": str(l.kind), "at": Vector3(w.x, 0.0, w.y), "side": str(l.get("side", "east")), "arms": float(l.get("arms_deg", NAN)), "tip": float(l.get("tip", MAST_TIP)), "gain": float(l.get("gain", 1.0)), "reach": float(l.get("reach_m", 0.0)), "kerb": l.has("side")})
-		out.append({"id": str(z.id), "rect": Rect2(Vector2(minf(p0.x, p1.x), minf(p0.y, p1.y)), (p1 - p0).abs()), "slide": float(z.get("slide_m", 6.0)), "lamps": lamps})
+		# (P2-565) a zone's `colour` (sRGB hex): the light of its own lamps (one white LED fitting along the street), not the
+		# area's draw; transparent when the zone keeps the area's colours
+		var col := Color.html(str(z.colour)) if z.has("colour") and Color.html_is_valid(str(z.colour)) else Color(0, 0, 0, 0)
+		out.append({"id": str(z.id), "rect": Rect2(Vector2(minf(p0.x, p1.x), minf(p0.y, p1.y)), (p1 - p0).abs()), "slide": float(z.get("slide_m", 6.0)), "lamps": lamps, "colour": col})
 	return out
+
+
+## (P2-565) The colour of the zone lamps at `p`: the first zone holding it that names a `colour`, else transparent. Pure.
+static func zone_colour(zones: Array, p: Vector3) -> Color:
+	for z: Dictionary in zones:
+		var c: Color = z.get("colour", Color(0, 0, 0, 0))
+		if c.a > 0.0 and (z.rect as Rect2).has_point(Vector2(p.x, p.z)):
+			return c
+	return Color(0, 0, 0, 0)
 
 
 static func _km(km: Vector2, off: Vector2) -> Vector2:
