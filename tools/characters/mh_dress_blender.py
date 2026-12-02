@@ -19,6 +19,7 @@ import time
 
 import bmesh
 import bpy
+import numpy as np
 from mathutils.bvhtree import BVHTree
 from mathutils.geometry import intersect_point_line
 from mathutils import Vector
@@ -443,6 +444,53 @@ def tuck(clothes, rig=None):
                 if d > -tm:
                     v.co = inv @ (co - hit[1] * (d + tm))
             c.data.update()
+        if outer.get('kalesh_skirt') and rig is not None:
+            for c in inner:
+                radial_tuck(outer, c, rig, tree)
+
+
+# P2-778 (P2-712 run 4 left the old body off the kurta: pale patches at the hip cut beside each slit top in a stride):
+# the tuck moves an inner vertex behind the NEAREST outside face along that face's normal, and beside a slit top the
+# nearest face is the slit's side strip (facing sideways), so a pyjama vertex the eye sees at or through the kurta's
+# outside counted as tucked: 36 pyjama vertices of the old body stood less than 1 mm inside the kurta at rest (14 on
+# the middle-aged body, 9 to 20 on the women), 10 mm through it in a stride (tools/characters/mh_kurta_probe.py). In
+# the hip band (RADIAL_BAND_M under the hip cut to RADIAL_UP_M over it) each inner vertex now also stands
+# RADIAL_TUCK_M inside the kurta's outside on the horizontal ray from the body's axis through it (the line the eye
+# meets it on from the side): past the lining (LINING_IN_M 4 mm) so the two never fight. A ray through an open slit
+# meets no outside face and leaves the vertex as it is.
+RADIAL_TUCK_M = 0.007
+RADIAL_BAND_M = 0.15
+RADIAL_UP_M = 0.12
+
+
+def radial_tuck(outer, c, rig, tree):
+    bones = rig.data.bones
+    hl = rig.matrix_world @ bones['thigh_l'].head_local
+    hr = rig.matrix_world @ bones['thigh_r'].head_local
+    cx, cy = (hl.x + hr.x) / 2, (hl.y + hr.y) / 2
+    z_cut = (hl.z + hr.z) / 2 - 0.04
+    cw = c.matrix_world
+    inv = cw.inverted()
+    moved = 0
+    for v in c.data.vertices:
+        co = cw @ v.co
+        if not (z_cut - RADIAL_BAND_M <= co.z <= z_cut + RADIAL_UP_M):
+            continue
+        u = Vector((co.x - cx, co.y - cy, 0.0))
+        r = u.length
+        if r < 0.02:
+            continue
+        u.normalize()
+        hit = tree.ray_cast(Vector((cx, cy, co.z)) + u * 1.0, -u, 1.0)
+        if hit[0] is None:
+            continue
+        rk = Vector((hit[0].x - cx, hit[0].y - cy, 0.0)).length
+        if r > rk - RADIAL_TUCK_M:
+            v.co = inv @ (co - u * (r - (rk - RADIAL_TUCK_M)))
+            moved += 1
+    c.data.update()
+    c['kalesh_radial_tucked'] = moved
+    return moved
 
 
 # Where an outer garment's hem lies on an inner one (a tee's back hem on the trousers' waistband and seat, P2-737), the
@@ -874,6 +922,77 @@ def skirt_weights(c, rig):
     return done
 
 
+# P2-778 (orchestrator at 2 m on P2-712: chest points still faint on the male): the kurta is authored over the body's
+# own mesh, so it carries the body's dense nipple rings (some 50 vertices in a 2.4 cm square each side), and MPFB fits
+# each to the skin's nipple: a pinch with a dimple beside it that reads as a nipple at 2 m. rehang's peak clip (a radial
+# median over 5 degree cells) and a Taubin smooth of the chest (24 passes: 2.6 to 1.8 mm out of an 8 mm ring) both left
+# the pinch, as the rings are too dense for either to reach. Each side's nipple is now found as the front shell's
+# densest spot (NIPPLE_DENSE_M) over the chest (CHEST_X off the middle, CHEST_Z about the chest line), and the disc
+# within NIPPLE_IN_M of it is laid on the quadratic surface y(x, z) fitted to the shell from there out to NIPPLE_OUT_M
+# (the pec or the bust round it), eased over NIPPLE_EASE_M. Blender renders of the male: tools/characters/mh_kurta_probe.py.
+CHEST_X = (0.03, 0.17)
+CHEST_Z = (-0.11, 0.09)
+NIPPLE_IN_M = 0.02
+NIPPLE_OUT_M = 0.055
+NIPPLE_EASE_M = 0.02
+NIPPLE_DENSE_M = 0.006
+
+
+def flatten_nipples(c, rig):
+    mw = c.matrix_world
+    inv = mw.inverted()
+    bones = rig.data.bones
+    hl = rig.matrix_world @ bones['thigh_l'].head_local
+    hr = rig.matrix_world @ bones['thigh_r'].head_local
+    cx = (hl.x + hr.x) / 2
+    z_chest = (rig.matrix_world @ bones['spine_03'].head_local).z + 0.12
+    me = c.data
+    pts = [mw @ v.co for v in me.vertices]
+    cy = sum(p.y for p in pts) / max(1, len(pts))
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    main = main_island(bm)
+    bm.faces.ensure_lookup_table()
+    shell = set(v.index for i in main for v in bm.faces[i].verts)
+    bm.free()
+    front = [i for i in shell if pts[i].y < cy and CHEST_Z[0] < pts[i].z - z_chest < CHEST_Z[1] and CHEST_X[0] < abs(pts[i].x - cx) < CHEST_X[1]]
+    if not front:
+        return 0
+    kd = KDTree(len(front))
+    for n, i in enumerate(front):
+        kd.insert(pts[i], n)
+    kd.balance()
+    done = 0
+    for side in (1, -1):
+        mine = [n for n, i in enumerate(front) if side * (pts[i].x - cx) > 0]
+        if not mine:
+            continue
+        # the nipple: the densest spot of the shell's front (the body's nipple rings, copied into the garment)
+        dens = {n: len(kd.find_range(pts[front[n]], NIPPLE_DENSE_M)) for n in mine}
+        n0 = max(mine, key=lambda n: dens[n])
+        if dens[n0] < 8:
+            continue
+        o = pts[front[n0]]
+        ring = [(front[n], d) for (_, n, d) in kd.find_range(o, NIPPLE_OUT_M) if d >= NIPPLE_IN_M]
+        if len(ring) < 8:
+            continue
+        dx = np.array([pts[i].x - o.x for i, _ in ring])
+        dz = np.array([pts[i].z - o.z for i, _ in ring])
+        A = np.stack([np.ones_like(dx), dx, dz, dx * dx, dx * dz, dz * dz], axis=1)
+        coef = np.linalg.lstsq(A, np.array([pts[i].y for i, _ in ring]), rcond=None)[0]
+        for (_, n, d) in kd.find_range(o, NIPPLE_IN_M + NIPPLE_EASE_M):
+            i = front[n]
+            p = pts[i]
+            x, z = p.x - o.x, p.z - o.z
+            want = coef[0] + coef[1] * x + coef[2] * z + coef[3] * x * x + coef[4] * x * z + coef[5] * z * z
+            t = max(0.0, min(1.0, (NIPPLE_IN_M + NIPPLE_EASE_M - d) / NIPPLE_EASE_M))
+            t = t * t * (3.0 - 2.0 * t)
+            me.vertices[i].co = inv @ Vector((p.x, p.y + (want - p.y) * t, p.z))
+            done += 1
+    me.update()
+    return done
+
+
 # P2-712 run 4 (orchestrator at 2 m: the heavy body's back had a wide horizontal bulge at the hip cut, like a belt roll):
 # the kurta is authored on the male body, where its torso hangs straight from the chest. MPFB fits each vertex to the
 # skin under it, so on a heavy body the waist's roll of fat pushed the cloth out and the hips under it let it fall back
@@ -1021,6 +1140,7 @@ def dress(body, outfit, extra=None, probe=False, keep=None):
         c['kalesh_skirt'] = bool(g.get('skirt'))
         if g.get('skirt'):
             # run 4: the cloth hangs from the widest point above it on every body (rehang), then the skirt's weights
+            flatten_nipples(c, rig)
             rehang(c, rig)
             skirt_weights(c, rig)
         if not c['kalesh_raw']:
