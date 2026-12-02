@@ -2054,6 +2054,18 @@
         "by": "orchestrator",
         "note": "No makeshift code geometry where Blender is the tool: P2-479 to P2X, P2-756 narrowed, decision recorded"
       }
+    },
+    {
+      "id": "RP-165",
+      "msg": "mmx6r63q5",
+      "text": "what are surface sets?Ok we can work on people and hariework along with surface sets in a second agent",
+      "at": "2026-12-02T23:24:43.021Z",
+      "status": "done",
+      "done": {
+        "at": "2026-12-02T23:24:43.021Z",
+        "by": "orchestrator",
+        "note": "Mode SECOND AGENT FOR PEOPLE, HAIR AND SURFACE SETS on in project rules and decisions.md"
+      }
     }
   ]
 }

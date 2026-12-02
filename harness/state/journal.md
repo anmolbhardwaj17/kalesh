@@ -2169,3 +2169,5 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-03 02:34 [P2-792] added: Golden scenarios after the punch batches: people and traffic counts off by a few, one drive contact (type bug)
 - 2026-12-03 02:35 [P2-792] start (attempt 1): Golden scenarios after the punch batches: people and traffic counts off by a few, one drive contact
 - 2026-12-03 04:52 mentor message mmx6r2vu7 handled (triage answer): Next up: merge P2-792, close P2-308, quiet cost check P2-770 (with P2-710), then your golden street sign-off P2-165. Full list in the terminal.
+- 2026-12-03 04:54 replan RP-165 from note mmx6r63q5: applied: Mode SECOND AGENT FOR PEOPLE, HAIR AND SURFACE SETS on in project rules and decisions.md
+- 2026-12-03 04:54 mentor message mmx6r63q5 handled (triage direction): Surface sets: real material sets (brick, plaster, stone with relief maps) for walls and ground on the market front, behind a switch, now too costly. A second agent will run hair, then Indian wear, then surface sets, starting after P2-792 merges.
