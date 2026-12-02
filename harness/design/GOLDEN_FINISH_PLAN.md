@@ -263,3 +263,6 @@ The only fault list of the freeze. Rows come from fault list 1 (P2-765), review 
 | 78 | close views | day | Darkest skin tones read near black in shade at about 3 m | P2-709 builder | punch | open |
 | 79 | pd01_crossing_chowk | night | At 22:00 the crossing reads empty: almost no people can be seen in the dark | P2-709 builder | P2-565 | open |
 | 80 | pd01_chowk_to_fort | dusk | Dusk count in pd01_chowk_to_fort is 45 against its floor of 48 | P2-709 builder | P2-768 | open |
+| 81 | pd01_stand | day, night | The delivered auto's windscreen is opaque, so from the front (autos coming head on at the stand) the driver's seat still reads empty | P2-775 builder | punch | open |
+| 82 | traffic autos (close) | day | The auto driver is the kit rider body: a flat slab torso, stick arms and an orange ball head with no face; cruder than the MakeHuman crowd | P2-775 builder | P2-768 | open |
+| 83 | traffic autos | day, night | The driver's grey shirt reads near white in sun and under the night lamps | P2-775 builder | punch | open |
