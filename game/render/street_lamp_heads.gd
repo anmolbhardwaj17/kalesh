@@ -81,6 +81,11 @@ static func fill(rig: Node, feet: Array, walls: Array, masts := [], fixed_from :
 static func add_head(rig: Node, i: int, foot: Vector3, head: Vector3, aim: Vector3, wall: bool, e: float, rng: float, pool: Vector3, sound := false) -> void:
 	var old: bool = Place.old_at(rig._old_boxes, foot)
 	var col := Meshes.lamp_colour(old, wall, Meshes.lamp_hash(foot))
+	# (P2-565) a zone's own lamps take its colour (street_lamps_fixed.json `colour`): one white LED fitting, no sodium draw
+	if i in rig._fixed:
+		var zc := Place.zone_colour(rig._zones, foot)
+		if zc.a > 0.0:
+			col = Color(zc.r, zc.g, zc.b)
 	if old:
 		e *= rig.OLD_GAIN
 	rig.stats[{Meshes.SODIUM: "sodium", Meshes.BULB: "bulb"}.get(col, "led")] += 1

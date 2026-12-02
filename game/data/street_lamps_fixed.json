@@ -6,6 +6,8 @@
    "from": "harness/data/blueprints/chandni_chowk_main.json golden D1 (4 twin-arm masts on the median centre at y 4.635, 4.670, 4.705, 4.740) and F1 (the fort side footpath, every 35 m, offset from the median masts) and X1 (the crossing's mast at its north-west corner); P2-430 (look judge PD-01 2026-11-25): the fort side poles are twin-arm masts on the kerb opposite the median masts (owner Street View 01, 2025-10), a kerb mast at the forecourt mouth, the forecourt's masts along both edges of the Lahori Gate approach (photos C1 2023-11-29 and C2 2024-11-06), and the box runs to y 4.600 (the lattice pole at y 4.612 stood 6 m from the F1 mast)",
    "box_km": [0.675, 4.6, 0.735, 4.79],
    "slide_m": 8.0,
+   "colour": "ffe4d0",
+   "_colour": "P2-565 (owner punch rows 34 and 53: the sandstone and the median soil lit one orange tone under white lamps): Netaji Subhash Marg's masts carry one white LED fitting (about 5000 K), so the zone's lamps take this colour, not the old city's draw (a sodium head in 8, half 3500 K); the street glow over the camera takes it inside the box too (street_lamp_place.gd zone_colour)",
    "lamps": [
     {"kind": "mast", "at_km": [0.6973, 4.635]},
     {"kind": "mast", "at_km": [0.7026, 4.67]},
@@ -30,6 +32,7 @@
    "from": "P2-430 (look judge PD-01 2026-11-25, views v37 to v39: pd01_south_drive): Netaji Subhash Marg north of the crossing, as the lattice placed it (its points kept), the fort side's poles made twin-arm masts on the kerb, the west kerb keeps the rig's single-arm poles",
    "box_km": [0.705, 4.79, 0.74, 4.93],
    "slide_m": 8.0,
+   "colour": "ffe4d0",
    "lamps": [
     {"kind": "mast", "side": "east", "at_km": [0.7333, 4.8622]},
     {"kind": "mast", "side": "east", "at_km": [0.7312, 4.8323]},
