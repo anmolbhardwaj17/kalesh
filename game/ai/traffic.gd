@@ -31,6 +31,7 @@ const Audit := preload("res://ai/traffic_audit.gd")
 const Solid := preload("res://ai/traffic_solid.gd")
 const PlayerBodies := preload("res://ai/traffic_player.gd")
 const Indicators := preload("res://ai/traffic_indicators.gd")
+const Riders := preload("res://ai/traffic_riders.gd")
 const Buildings := preload("res://world/systems/buildings.gd")
 
 ## The bumper to bumper gap kept to a body ahead when stopped, metres, and the time gap added at speed, seconds.
@@ -64,6 +65,8 @@ var opts := {}
 ## The live zone (traffic_zone.gd), null in ring mode.
 var zone: RefCounted = null
 var signals: Node3D = null
+## (P2-308) The crowd riders on the seats near the camera (traffic_riders.gd), when the street has people.
+var riders: Node3D = null
 ## Zones start by themselves near the player (--traffic=on; the default outside --verify).
 var auto := false
 ## Delivered vehicle models in use by asset id: count of agents (info().models).
@@ -94,6 +97,10 @@ func setup(lanes_system: RefCounted, world: Node = null) -> void:
 	add_child(signals)
 	signals.aspect_changed.connect(func(id: String, group: String, aspect: int) -> void: Habits.on_aspect(self, id, group, aspect))
 	var args := OS.get_cmdline_user_args()
+	if world != null and Riders.wanted(args):
+		riders = Riders.new()
+		riders.city = world
+		add_child(riders)
 	auto = world != null and ("--traffic=on" in args or (not "--traffic=off" in args and not "--verify" in args and not "--grey" in args))
 
 
@@ -142,6 +149,8 @@ func start(o: Dictionary) -> Dictionary:
 
 func stop() -> void:
 	running = false
+	if riders != null:
+		riders.clear()
 	zone = null
 	for a in agents:
 		if is_instance_valid(a.node):
@@ -252,7 +261,7 @@ func info(with_agents := true) -> Dictionary:
 				"s": a.get("s", 0.0), "len": p.get("length", 0.0), "wait": a.get("wait", 0.0), "from": a.get("from", ""),
 				"rider": is_instance_valid(a.node) and bool((a.node as Node).get_meta("rider", false))})
 	return {"on": running, "auto": auto, "count": agents.size(), "agents": list, "audit": audit, "models": models_used, "overlaps": overlaps(),
-		"zone": zone.info(now) if zone != null else null, "signals": signals.info(), "indicators": Indicators.info(self),
+		"zone": zone.info(now) if zone != null else null, "signals": signals.info(), "indicators": Indicators.info(self), "riders": riders.info() if riders != null else {},
 		"cost": {"tickMs": snappedf(float(_cost.us) / maxf(1.0, float(_cost.n)) / 1000.0, 0.001), "tickMsMax": snappedf(float(_cost.max) / 1000.0, 0.001), "ticks": _cost.n}}
 
 
@@ -278,6 +287,8 @@ func _tick(dt: float) -> void:
 	if auto:
 		_auto(dt)
 	if not running:
+		if riders != null:
+			riders.sync([], dt, get_viewport().get_camera_3d())
 		return
 	var t0 := Time.get_ticks_usec()
 	audit.ticks += 1
@@ -343,6 +354,8 @@ func _tick(dt: float) -> void:
 	if zone != null:
 		# after the agents: a source's new vehicle sees where every body stands now
 		zone.step(dt, now)
+	if riders != null:
+		riders.sync(agents, dt, get_viewport().get_camera_3d())
 	var us := float(Time.get_ticks_usec() - t0)
 	if now - float(audit.get("t0", now)) > WARM_S:
 		_cost.us = float(_cost.us) + us

@@ -5,6 +5,8 @@ extends RefCounted
 const BootPreload := preload("res://core/boot_preload.gd")
 const DATA := "res://data/people/bodies.json"
 
+static var _tags := {}
+
 
 ## (P2-517) Starts loading every built body on the engine's loader threads (at the world's start), so the first zone
 ## that wakes takes them ready: loading them on the wake's tick took about 60 ms in one frame as a car came into PD-01.
@@ -55,7 +57,7 @@ static func with_clips(built: Dictionary) -> Dictionary:
 		return built
 	var out := built.duplicate()
 	out["bones"] = c.bones
-	out["clips"] = c.clips
+	out["clips"] = retag(c.clips)
 	out["binds"] = c.binds
 	out["bone_texels"] = int(c.get("bone_texels", 3))
 	return out
@@ -78,3 +80,25 @@ static func built(path: String) -> Resource:
 		if r != null:
 			return r
 	return load(path)
+
+
+## (P2-308) The clips of a built file with the tags of today's shared tables (bodies.json `clips` and `mhClips`): a tag
+## taken off a clip there (talk_b, the Mixamo shrug, judge review 2 of PD-01: looped as talk it read as a block torso
+## with the shoulders up and the arms pinned) takes it out of the street's draws without a rebuild of every clip file.
+static func retag(clips: Dictionary) -> Dictionary:
+	if _tags.is_empty():
+		var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(DATA)) if FileAccess.file_exists(DATA) else null
+		if data is Dictionary:
+			for table: Variant in [(data as Dictionary).get("clips", {}), (data as Dictionary).get("mhClips", {})]:
+				for id: String in (table as Dictionary):
+					_tags[id] = ((table as Dictionary)[id] as Dictionary).get("tags", [])
+		_tags["_read"] = true
+	var out := {}
+	for id: String in clips:
+		var k: Dictionary = clips[id]
+		if _tags.has(id) and str(k.get("tags", [])) != str(_tags[id]):
+			k = k.duplicate()
+			k["tags"] = (_tags[id] as Array).duplicate()
+		out[id] = k
+	return out
+

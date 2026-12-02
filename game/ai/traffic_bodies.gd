@@ -87,6 +87,8 @@ static func mesh_for(a: Dictionary, seed: int, kit: String, parked: bool, used: 
 		# (P2-629) a delivered two-wheeler model has no rider of its own: one sits on it, a child of the body
 		if bool(body.get("rider", false)):
 			a.rider = rider_mesh(str(pk.id), id % 3, float(a.hl), float(a.get("hh", 1.1)))
+			a.seat = seat_of(str(pk.id), float(a.hl), float(a.get("hh", 1.1)))
+			a.lean = lean_of(str(pk.id))
 		# (P2-546) near the camera the body without wheels and the model's own wheels, so the front ones steer
 		var m: Dictionary = pk.model
 		if (m.get("wheels", []) as Array).size() >= 2 and m.get("body") is ArrayMesh and m.body != src:
@@ -97,7 +99,17 @@ static func mesh_for(a: Dictionary, seed: int, kit: String, parked: bool, used: 
 		return src
 	var shape := str(body.get("standin", body.get("set", "car")))
 	var variant := id % 3
-	var key := "%s|%d|%s" % [shape, variant, str(body.get("rider", false))]
+	# (P2-308) a stand-in's rider is a child of its own (as a delivered model's), so a crowd rider can take its seat
+	if bool(body.get("rider", false)):
+		var rk := "standin_rider|%s|%d" % [shape, variant]
+		if not _meshes.has(rk):
+			var rs := KitGeo.Sink.new()
+			_rider(rs, shape, variant)
+			_meshes[rk] = rs.to_mesh(Kit.materials())
+		a.rider = _meshes[rk]
+		a.seat = seat_of("standin_" + shape, 0.0, 0.0)
+		a.lean = lean_of("standin_" + shape)
+	var key := "%s|%d" % [shape, variant]
 	if _meshes.has(key):
 		return _meshes[key]
 	var sink := KitGeo.Sink.new()
@@ -109,8 +121,6 @@ static func mesh_for(a: Dictionary, seed: int, kit: String, parked: bool, used: 
 				Kit.scooter(sink, Kit.CAR_PAINT[(variant * 3) % Kit.CAR_PAINT.size()], true)
 			_:
 				Kit.car(sink, [Color("#eeeeec"), Color("#8a1f1f"), Color("#1f3d6b")][variant], "hatch", true)
-	if bool(body.get("rider", false)):
-		_rider(sink, shape, variant)
 	_meshes[key] = sink.to_mesh(Kit.materials())
 	return _meshes[key]
 
@@ -144,7 +154,13 @@ static func dress(m: MeshInstance3D, a: Dictionary) -> void:
 		r.visibility_range_end = m.visibility_range_end
 		m.add_child(r)
 	m.set_meta("rider", a.get("rider") is Mesh or bool(((a.k as Dictionary).get("body", {}) as Dictionary).get("rider", false)))
+	# (P2-308) where a crowd rider sits (traffic_riders.gd): the cushion top and the hips along the body
+	if a.get("seat") is Vector3:
+		m.set_meta("seat", a.seat)
+		m.set_meta("seat_lean", float(a.get("lean", 0.0)))
 	a.erase("rider")
+	a.erase("seat")
+	a.erase("lean")
 	a.erase("mats")
 	a.erase("pool")
 	a.erase("near")
@@ -261,6 +277,37 @@ static func rider_mesh(model: String, variant: int, hl: float, hh: float) -> Mes
 	Kit.seated_rider(s, o)
 	_meshes[key] = s.to_mesh(Kit.materials())
 	return _meshes[key]
+
+
+## (P2-308) The seat of a rider of model `model` (a delivered or procedural model id, or "standin_<shape>"; hl, hh the
+## model's half length and height): Vector3(0, the cushion top, the hips along the body) in the body's frame (faces
+## -Z, origin on the ground at its middle), from the kit riders' poses below (their hip joint about 7 cm over the
+## cushion).
+static func seat_of(model: String, hl: float, hh: float) -> Vector3:
+	var seat := clampf(hh * 0.7, 0.72, 0.86)
+	if model == "standin_auto":
+		return Vector3(0, 0.83, -0.38)
+	if model == "standin_cycle_rick":
+		return Vector3(0, 0.91, 0.02)
+	if model.begins_with("standin_"):
+		return Vector3(0, 0.93, -0.02)
+	if model.contains("auto_rickshaw"):
+		return Vector3(0, 0.75, -0.2)
+	if model.contains("erick"):
+		return Vector3(0, 0.875, -0.52)
+	if model.contains("scooter"):
+		return Vector3(0, seat - 0.07, hl * 0.18)
+	return Vector3(0, seat - 0.07, hl * 0.12)
+
+
+## (P2-308) How far a rider of `model` leans forward from the hips (radians): a cycle rickshaw's puller over its bar,
+## a motorcycle's rider to the grips; upright on a scooter, an auto and an e-rickshaw.
+static func lean_of(model: String) -> float:
+	if model == "standin_cycle_rick":
+		return 0.3
+	if model.begins_with("standin_") or model.contains("auto_rickshaw") or model.contains("erick") or model.contains("scooter"):
+		return 0.0
+	return 0.15
 
 
 ## (P2-775) The auto driver in the seat of an auto facing -Z, origin on the ground at its middle: the delivered model

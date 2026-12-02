@@ -452,6 +452,8 @@ void fragment() {
 	float metal = 0.0;
 	float spec = 0.5;
 	vec3 emit = vec3(0.0);
+	// (P2-308) a parked body (the parked MultiMesh) keeps its lamps off at night
+	float lamp_night = per_instance ? 0.0 : kit_night;
 	// the grain is under a pixel past about 20 m: its mean there (two noise lookups fewer for the parked bands)
 	float near_g = 1.0 - smoothstep(12.0, 20.0, dist);
 	float grain = 0.5;
@@ -515,18 +517,18 @@ void fragment() {
 		spec = 0.8;
 		// a traffic car's head lamps by the night (an imported file's on its light pieces only, and never a brake or
 		// indicator piece)
-		emit = vec3(1.0, 0.93, 0.78) * 2.2 * kit_night * (lamp_mask ? max(lamp_lit(v_lin), head_floor) * step(v_role, 1.5) * step(0.5, v_role) : 1.0) * (1.0 - v_dead);
+		emit = vec3(1.0, 0.93, 0.78) * 2.2 * lamp_night * (lamp_mask ? max(lamp_lit(v_lin), head_floor) * step(v_role, 1.5) * step(0.5, v_role) : 1.0) * (1.0 - v_dead);
 		// (P2-769) an imported file's tail and brake piece that its parts map left in the head lamp class (the Ekko's
 		// grey reflectors behind the rear glass, role 3) glows as a tail lamp: the role says what the light is
-		emit += vec3(1.0, 0.08, 0.04) * 1.2 * kit_night * (lamp_mask ? lamp_lit(v_lin) * step(abs(v_role - 3.0), 0.5) : 0.0) * (1.0 - v_dead);
+		emit += vec3(1.0, 0.08, 0.04) * 1.2 * lamp_night * (lamp_mask ? lamp_lit(v_lin) * step(abs(v_role - 3.0), 0.5) : 0.0) * (1.0 - v_dead);
 	} else if (c == 6) {
 		rough = 0.15;
-		emit = vec3(1.0, 0.08, 0.04) * 1.2 * kit_night * (lamp_mask ? lamp_lit(v_lin) * step(abs(v_role - 3.0), 0.5) : 1.0) * (1.0 - v_dead);
+		emit = vec3(1.0, 0.08, 0.04) * 1.2 * lamp_night * (lamp_mask ? lamp_lit(v_lin) * step(abs(v_role - 3.0), 0.5) : 1.0) * (1.0 - v_dead);
 	} else if (c == 7) {
 		rough = 0.15;
 		// (P2-769) an imported file's low beam piece that its parts map left in the amber class (the Aalu's projector
 		// and strip, role 1) lights as a head lamp by night: the role says what the light is
-		emit = vec3(1.0, 0.93, 0.78) * 2.2 * kit_night * (lamp_mask ? lamp_lit(v_lin) * step(abs(v_role - 1.0), 0.5) : 0.0) * (1.0 - v_dead);
+		emit = vec3(1.0, 0.93, 0.78) * 2.2 * lamp_night * (lamp_mask ? lamp_lit(v_lin) * step(abs(v_role - 1.0), 0.5) : 0.0) * (1.0 - v_dead);
 	} else if (c == 8) {
 		rough = 0.45;
 	} else if (c == 9) {
