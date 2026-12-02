@@ -268,6 +268,8 @@ export function garmentJob(wardrobe, o, mhcloOf) {
     if (r.skirt) g.skirt = true;
     // P2-715: a closed shell garment (the dupatta) tucks what is under it behind its outer sheet only
     if (r.shell) g.shell = true;
+    // P2-785: a turned-down collar (the shirt): neck skin counts as under it only where the cloth lies over it
+    if (r.collar) g.collar = true;
     if (tucked && r.slot === 'top') g.layer = 0;
     if (tucked && r.slot === 'bottom') g.layer = 1;
     return g;

@@ -203,6 +203,11 @@ describe('outfit families', () => {
     expect(g.map((x) => [x.id, x.layer])).toEqual([['shirt', 0], ['pants', 1], ['shoe', undefined]]);
     expect(garmentJob(w, w.outfits[2], (r) => `${r.id}.mhclo`).every((x) => x.layer === undefined)).toBe(true);
   });
+  it('P2-785: a collar garment carries collar to the Blender job (the neck above a turned-down collar is kept); the real shirt has it', () => {
+    const w2 = { ...w, items: w.items.map((r) => (r.id === 'shirt' ? { ...r, collar: true } : r)) };
+    expect(garmentJob(w2, w2.outfits[1], (r) => `${r.id}.mhclo`).map((x) => [x.id, x.collar])).toEqual([['shirt', true], ['pants', undefined], ['shoe', undefined]]);
+    expect(wardrobe.items.filter((r) => r.collar).map((r) => r.id)).toEqual(['shirt_untucked_m']);
+  });
   it('wardrobe.json: 12 or more garments worn by the families (P2-712: the authored kurta-pyjama the fifth; P2-715: the salwar kameez the sixth)', () => {
     const worn = new Set(wardrobe.outfits.filter((o) => o.family).flatMap((o) => o.items));
     expect(worn.size).toBeGreaterThanOrEqual(12);
