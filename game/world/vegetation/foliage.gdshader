@@ -12,6 +12,8 @@
 shader_type spatial;
 render_mode blend_mix, depth_draw_opaque, cull_disabled, diffuse_burley, specular_schlick_ggx;
 
+#include "res://render/shaders/wind.gdshaderinc"
+
 uniform sampler2D leaf_tex : source_color, filter_linear_mipmap_anisotropic, repeat_disable;
 uniform sampler2D noise_tex : filter_linear_mipmap, repeat_enable;
 // (P2-436) the bark image (asset tex_bark_neem, about 1 m of trunk per tile; vegetation.gd sets it when delivered):
@@ -165,7 +167,8 @@ void vertex() {
 	float s = CUSTOM0.a;
 	float ph = INSTANCE_CUSTOM.z * 6.2832;
 	vec3 wpos = (MODEL_MATRIX * vec4(0.0, 0.0, 0.0, 1.0)).xyz;
-	float gust = 0.55 + 0.45 * sin(TIME * 0.37 + wpos.x * 0.011 + wpos.z * 0.007);
+	// (P2-058) the city's one wind (render/shaders/wind.gdshaderinc): the gust and the day curve's strength
+	float gust = wind_gust(wpos, TIME) * wind_now();
 	float swing = sin(TIME * 0.9 + ph) * 0.6 + sin(TIME * 1.63 + ph * 1.7) * 0.3;
 	vec2 wd = normalize(wind_dir);
 	mat3 inv = inverse(mat3(MODEL_MATRIX[0].xyz, MODEL_MATRIX[1].xyz, MODEL_MATRIX[2].xyz));

@@ -166,7 +166,8 @@ static func one_surface(surfs: Dictionary) -> Dictionary:
 	for k: String in keys:
 		var a: Array = surfs[k]
 		# (the lamp-lit niches keep theirs too: lit at night at every level, P2-430)
-		if k == "glow" or k == "niche":
+		# (P2-058: a flag's cloth too, its UV flies it in flag_cloth.gdshader)
+		if k == "glow" or k == "niche" or k == "flag":
 			out[k] = a
 			continue
 		var base := v.size()

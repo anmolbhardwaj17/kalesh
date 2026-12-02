@@ -379,21 +379,26 @@ static func _leaves(m: KitMesh, w: float, h: float, z0: float, lod: int) -> void
 	m.use(keep)
 
 
-## The national flag on its mast (round 1: "accept a static flag only if it reads as cloth"): the cloth flies from the
-## mast in soft folds that grow toward the fly and sag a little, its three bands and the chakra on both faces. `c` the
-## mast's foot, `h` its height, `w` the flag's length; `yaw` turns the fly.
+## The national flag on its mast (round 1: "accept a static flag only if it reads as cloth"; P2-058, punch row 46 "Flag
+## on the gate is a stiff card"): the cloth is drawn flat with its sag in the "flag" material (flag_cloth.gdshader),
+## which flies it in the city's one wind, folds running from the hoist to the fly. Its three bands and the chakra on
+## both faces carry their place on the cloth in UV (x along the fly, y up; the back face y plus 2) so the shader moves
+## both faces and the chakra as one sheet. `c` the mast's foot, `h` its height, `w` the flag's length; `yaw` turns the fly.
 static func _flag(m: KitMesh, c: Vector3, h: float, w: float, lod: int, yaw := 0.0) -> void:
 	m.cyl(c, maxf(0.08, h * 0.006), h, Parts.seg(lod, 8), Color("#d9d6cf"), 0.6)
 	if lod >= 3:
 		return
 	var fh := w * 2.0 / 3.0
 	var cols := [Color("#f08a2c"), Color("#eeebe3"), Color("#1d7a1a")]
-	var nx := 10 if lod <= 1 else 4
+	# (the folds need about 12 columns a wave to read as cloth near)
+	var nx := 16 if lod <= 1 else 8
+	var keep_mat := m.mat
+	m.use(m.part, "flag")
 	m.push(Transform3D(Basis(Vector3.UP, yaw), c + Vector3(0, h - fh, 0)))
 	var at := func(u: float, v: float) -> Vector3:
-		# along the fly: the fold's swing grows from the hoist, the cloth sags toward the fly
-		var x := 0.1 + u * w * 0.97
-		return Vector3(x, v * fh - 0.35 * u * u * fh * (1.0 - v * 0.4), sin(u * TAU * 1.6 + 0.4) * 0.32 * u)
+		# along the fly; the cloth sags a little toward the fly (the shader adds the folds)
+		return Vector3(0.1 + u * w * 0.97, v * fh - 0.35 * u * u * fh * (1.0 - v * 0.4), 0.0)
+	var back := Vector2(0.0, 2.0)
 	for k in 3:
 		var v0 := (2 - k) / 3.0
 		var v1 := (3 - k) / 3.0
@@ -404,28 +409,39 @@ static func _flag(m: KitMesh, c: Vector3, h: float, w: float, lod: int, yaw := 0
 			var b: Vector3 = at.call(u1, v0)
 			var cc: Vector3 = at.call(u1, v1)
 			var d: Vector3 = at.call(u0, v1)
-			# a fold turned from the light is a shade darker (the cloth's own shading on a static flag)
-			var col: Color = (cols[k] as Color).darkened(0.12 * (0.5 + 0.5 * cos(u0 * TAU * 1.6 + 0.4)) * u0)
-			m.quad(a, b, cc, d, col)
-			m.quad(b, a, d, cc, col)
+			var col: Color = cols[k]
+			var ua := Vector2(u0, v0)
+			var ub := Vector2(u1, v0)
+			var uc := Vector2(u1, v1)
+			var ud := Vector2(u0, v1)
+			m.quad_uv(a, b, cc, d, ua, ub, uc, ud, col, col, col, col)
+			m.quad_uv(b, a, d, cc, ub + back, ua + back, ud + back, uc + back, col, col, col, col)
 	if lod == 0:
 		var mid: Vector3 = at.call(0.5, 0.5)
 		var nb: Vector3 = (at.call(0.53, 0.5) - at.call(0.47, 0.5)).normalized()
 		var navy := Color("#1f3a8a")
+		# a point's place on the cloth (the inverse of `at`), for the chakra's UV
+		var uv_of := func(p: Vector3, off: Vector2) -> Vector2:
+			var u := clampf((p.x - 0.1) / (w * 0.97), 0.0, 1.0)
+			var v := (p.y / fh + 0.35 * u * u) / (1.0 + 0.14 * u * u)
+			return Vector2(u, v) + off
 		for side: float in [-1.0, 1.0]:
 			var nrm := Vector3(-nb.z, 0, nb.x) * side
+			var off := Vector2.ZERO if side > 0.0 else back
 			var ring := []
 			for k in 16:
 				var an := TAU * k / 16.0
 				ring.append(mid + nb * cos(an) * fh * 0.13 + Vector3(0, sin(an) * fh * 0.13, 0) + nrm * 0.012)
+			var cm: Vector3 = mid + nrm * 0.012
 			for k in 16:
 				var p0: Vector3 = ring[k]
 				var p1: Vector3 = ring[(k + 1) % 16]
 				if (p0 - mid).cross(p1 - mid).dot(nrm) >= 0.0:
-					m.tri(mid + nrm * 0.012, p0, p1, navy)
+					m.tri_uv(cm, p0, p1, uv_of.call(cm, off), uv_of.call(p0, off), uv_of.call(p1, off), navy)
 				else:
-					m.tri(mid + nrm * 0.012, p1, p0, navy)
+					m.tri_uv(cm, p1, p0, uv_of.call(cm, off), uv_of.call(p1, off), uv_of.call(p0, off), navy)
 	m.pop()
+	m.use(m.part, keep_mat)
 
 
 ## The gallery over the face between the towers: an arcade of seven white-edged arches under a marble eave, seven
