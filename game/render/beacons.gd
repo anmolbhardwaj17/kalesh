@@ -149,18 +149,9 @@ func add_site(kind: String, at: PackedVector3Array, steady: bool, phase: float) 
 ## build: the footprint ring, its sides, the entrance side nearest a street, _spire_spots), its frame at the record's pos.
 static func spire_tips(lm: Dictionary) -> PackedVector3Array:
 	var out := PackedVector3Array()
-	var kit: Dictionary = lm.kit
-	var ring: PackedVector2Array = JainTemple._ring(kit)
-	if ring.size() < 3:
-		return out
-	var sides: Array = JainTemple._sides(kit, ring)
-	var entry := -1
-	for k in sides.size():
-		var sm := float(sides[k].street)
-		if sm >= 0.0 and sm <= JainTemple.STREET_M and (entry < 0 or sm < float(sides[entry].street)):
-			entry = k
 	var o := Vector3(float(lm.pos[0]), float(lm.pos[1]), float(lm.pos[2]))
-	for sp: Dictionary in JainTemple._spire_spots(ring, sides, entry):
+	# (P2-675) the spots build() uses (the temple proper and its front, P2-773), not the whole plan's
+	for sp: Dictionary in JainTemple.spires_of(lm):
 		var at: Vector2 = sp.c
 		out.append(o + Vector3(at.x, JainTemple.ROOF_Y + 1.4 + float(sp.h) * SPIRE_TIP + SPIRE_LAMP_M, at.y))
 	return out

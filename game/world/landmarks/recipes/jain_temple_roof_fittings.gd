@@ -247,8 +247,13 @@ static func _tanks(m: KitMesh, at: Vector2, along: Vector2, inward: Vector2, y0:
 ## aimed high (TOP_AT of the spire's height) whose throw carries its light to the top (dated night photos: the
 ## shikharas lit to the kalash from every side).
 const TOP_AT := 0.78
-const TOP_EDGE_DEG := 24.0
+## (P2-675: a 24 degree spot's sharp rim drew an egg-shaped bright patch on the small spire) a wider, softer cone
+const TOP_EDGE_DEG := 36.0
 const TOP_THROW := 0.6
+## (P2-675) the closest a spire's flood stands to its plinth (m, the block's half and a hand)
+const PLINTH_GAP := 0.45
+## (P2-675) a flood on the plinth grazes its face (about a sixth of the light a flood 1.3 m out puts on it): its throw
+const PLINTH_THROW := 2.5
 
 
 static func _floods(m: KitMesh, ring: PackedVector2Array, y0: float, spires: Array, inward: Vector2, along: Vector2, lod: int, out: Dictionary) -> void:
@@ -264,17 +269,29 @@ static func _floods(m: KitMesh, ring: PackedVector2Array, y0: float, spires: Arr
 			dirs.append(inward)
 		dirs.append_array([along, -along])
 		var first := true
+		# (P2-675: the spires' sides toward the parapet and toward each other had no flood, so the stand's view saw a dark
+		# face) all four sides; a side with no room 1.3 m out takes its flood closer, down to PLINTH_GAP off the plinth
+		if float(sp.h) <= 12.0:
+			dirs.append(inward)
 		for dir: Vector2 in dirs:
-			var f: Vector2 = (sp.c as Vector2) + dir * (hw + 1.3)
-			if not Geom.fits(ring, discs, f, 0.5, 1.0):
-				continue
-			(out.keep_out as Array).append([f, 1.0])
-			discs.append([f, 1.0])
+			var f := Vector2.INF
+			for off: float in [1.3, 0.9, PLINTH_GAP]:
+				var q: Vector2 = (sp.c as Vector2) + dir * (hw + off)
+				if Geom.fits(ring, discs, q, 0.35, 0.25 if off < 1.3 else 1.0):
+					f = q
+					break
+			# (none: the housing on the spire's own plinth, at its outer edge, its light grazing up the face, PLINTH_THROW)
+			var on_plinth := f == Vector2.INF
+			if on_plinth:
+				f = (sp.c as Vector2) + dir * (hw - 0.3)
+			else:
+				(out.keep_out as Array).append([f, 0.7])
+				discs.append([f, 0.7])
 			if lod != 0:
 				continue
-			var foot := Vector3(f.x, y0, f.y)
+			var foot := Vector3(f.x, y0 + (1.05 - 0.28 if on_plinth else 0.0), f.y)
 			var target := Vector3(sp.c.x, y0 + 1.05 + float(sp.h) * 0.3, sp.c.y)
-			_flood(m, foot, target, 0.6 if first else 0.0)
+			_flood(m, foot, target, 0.0 if on_plinth else (0.6 if first else 0.0), PLINTH_THROW if on_plinth else 1.0, 0.0, not on_plinth)
 			# the spot for the top, on the same block beside the flood: its throw (strength) the light the near flood
 			# gives at its face carried to the top's distance (lib_surface: 36 / (36 + d^2))
 			var side := Vector3(dir.y, 0.0, -dir.x) * 0.2
