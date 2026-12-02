@@ -30,6 +30,12 @@ const PLINTH_H := 1.2
 const EAVE_Y := 5.4
 const ROOF_Y := 9.6
 const PARAPET_Y := 10.6
+## (P2-773) The temple proper: this deep behind its entrance side (m); a plan deeper by WING_MIN_M or more keeps the rest
+## as a one storey wing, its terrace at WING_ROOF_Y (the trim band over it) and its parapet to WING_PARAPET_Y.
+const MAIN_DEPTH_M := 20.0
+const WING_MIN_M := 6.0
+const WING_ROOF_Y := 5.0
+const WING_PARAPET_Y := 6.2
 ## A side faces a street when the street lies within this many metres of it.
 const STREET_M := 45.0
 ## The chamfer cut off every corner of the massing at the near level (m).
@@ -42,51 +48,85 @@ const SPIRE_FLOOD := {"matte": 0.8, "far": 0.5, "fit": 1.0}
 const FLAG := [Color("#c8262b"), Color("#f2c230"), Color("#f2f0ea"), Color("#2f8a3a"), Color("#1f4fa0")]
 
 
-static func build(m: KitMesh, kit: Dictionary, _lm: Dictionary, lod: int) -> Dictionary:
-	var ring := _ring(kit)
+static func build(m: KitMesh, kit: Dictionary, lm: Dictionary, lod: int) -> Dictionary:
+	var whole := _ring(kit)
 	m.use("temple")
-	if ring.size() < 3:
+	if whole.size() < 3:
 		return {"heightM": 0.0, "heightPart": "no footprint"}
+	var all_sides := _sides(kit, whole)
+	# the entrance: the street side nearest a street, at its middle
+	var entry_k := -1
+	for k in all_sides.size():
+		var sm := float(all_sides[k].street)
+		if sm >= 0.0 and sm <= STREET_M and (entry_k < 0 or sm < float(all_sides[entry_k].street)):
+			entry_k = k
+	# (P2-773, punch rows 11, 17, 20, 27: "a long red arcaded block, the spires behind it") the temple proper, two storeys
+	# with its arcade and the spires, stands MAIN_DEPTH_M deep behind the entrance side; the rest of the plan is a one
+	# storey wing (the compound's service rooms) that the court and the road see over to the spires (Street View 02)
+	var split := _split(whole, all_sides[entry_k] if entry_k >= 0 else {})
+	var ring: PackedVector2Array = split.main
+	var wing: PackedVector2Array = split.wing
+	var sides := _sides_of(ring, all_sides)
+	var entry := -1
+	for k in sides.size():
+		if entry_k >= 0 and (sides[k].a as Vector2).distance_to(all_sides[entry_k].a) < 0.5 and (sides[k].b as Vector2).distance_to(all_sides[entry_k].b) < 0.5:
+			entry = k
 	var roof := WALL.darkened(0.25)
 	# (P2-433) the roof is a terrace inside a parapet with its fittings (jain_temple_roof.gd), never a slab capped at the
 	# parapet's top: the trim band caps the terrace, the parapet and its pedestals stand on it
 	if lod >= 3:
 		m.prism(ring, -0.3, PARAPET_Y, WALL, roof, false)
+		if wing.size() >= 3:
+			m.prism(wing, -0.3, WING_PARAPET_Y, WALL, roof, false)
 	elif lod >= 1:
-		m.prism(ring, -0.3, PLINTH_H, PLINTH, Color(0, 0, 0, 0), false)
-		m.prism(ring, PLINTH_H, EAVE_Y, WALL, Color(0, 0, 0, 0), false)
-		m.prism(ring, EAVE_Y, ROOF_Y, WALL, Color(0, 0, 0, 0), false)
-		m.prism(ring, ROOF_Y, ROOF_Y + 0.35, TRIM, Roof.TERRACE, false)
+		for r: PackedVector2Array in [ring, wing]:
+			if r.size() < 3:
+				continue
+			var top_y := ROOF_Y if r == ring else WING_ROOF_Y
+			m.prism(r, -0.3, PLINTH_H, PLINTH, Color(0, 0, 0, 0), false)
+			m.prism(r, PLINTH_H, minf(EAVE_Y, top_y), WALL, Color(0, 0, 0, 0), false)
+			if top_y > EAVE_Y:
+				m.prism(r, EAVE_Y, top_y, WALL, Color(0, 0, 0, 0), false)
+			m.prism(r, top_y, top_y + 0.35, TRIM, Roof.TERRACE, false)
 	else:
 		# up close every long edge is softened (P2-275, no razor edges): the corners cut by a chamfer, the plinth a hand
 		# proud of the walls with a bevelled top, the parapet's top bevelled; boxes (brackets, sills, the portal) chamfered
 		m.soft = true
-		var cr := _chamfer(ring, CHAMFER_M)
-		var pr := Geometry2D.offset_polygon(ring, 0.12)
-		_soft_prism(m, _chamfer(pr[0] if pr.size() == 1 else ring, CHAMFER_M), -0.3, PLINTH_H, PLINTH, PLINTH.lightened(0.08), 0.05)
-		m.prism(cr, PLINTH_H, PLINTH_H + 0.18, TRIM, Color(0, 0, 0, 0), false)
-		m.prism(cr, PLINTH_H + 0.18, EAVE_Y, WALL, Color(0, 0, 0, 0), false)
-		m.prism(cr, EAVE_Y, ROOF_Y, WALL, Color(0, 0, 0, 0), false)
-		m.prism(cr, ROOF_Y, ROOF_Y + 0.35, TRIM, Roof.TERRACE, false)
-	_colliders(m, ring)
-	var sides := _sides(kit, ring)
-	# the entrance: the street side nearest a street, at its middle
-	var entry := -1
-	for k in sides.size():
-		var sm := float(sides[k].street)
-		if sm >= 0.0 and sm <= STREET_M and (entry < 0 or sm < float(sides[entry].street)):
-			entry = k
+		for r: PackedVector2Array in [ring, wing]:
+			if r.size() < 3:
+				continue
+			var top_y := ROOF_Y if r == ring else WING_ROOF_Y
+			var cr := _chamfer(r, CHAMFER_M)
+			var pr := Geometry2D.offset_polygon(r, 0.12)
+			_soft_prism(m, _chamfer(pr[0] if pr.size() == 1 else r, CHAMFER_M), -0.3, PLINTH_H, PLINTH, PLINTH.lightened(0.08), 0.05)
+			m.prism(cr, PLINTH_H, PLINTH_H + 0.18, TRIM, Color(0, 0, 0, 0), false)
+			m.prism(cr, PLINTH_H + 0.18, minf(EAVE_Y, top_y), WALL, Color(0, 0, 0, 0), false)
+			if top_y > EAVE_Y:
+				m.prism(cr, EAVE_Y, top_y, WALL, Color(0, 0, 0, 0), false)
+			m.prism(cr, top_y, top_y + 0.35, TRIM, Roof.TERRACE, false)
+	_colliders(m, ring, PARAPET_Y)
+	if wing.size() >= 3:
+		_colliders(m, wing, WING_PARAPET_Y)
+	var wing_sides := _sides_of(wing, all_sides) if wing.size() >= 3 else []
 	if lod <= 1:
 		for k in sides.size():
 			var s: Dictionary = sides[k]
 			_side(m, s, lod, float(s.street) >= 0.0 and float(s.street) <= STREET_M, k == entry)
-	# the shikharas over the sanctum: two tall spires and a smaller one between, set back from the entrance front
-	var spires := _spire_spots(ring, sides, entry)
+		for s: Dictionary in wing_sides:
+			if float(s.street) >= 0.0 and float(s.street) <= STREET_M:
+				_wing_side(m, s, lod)
+	# the shikharas over the sanctum (Street View 02): two tall spires side by side along the road front and a smaller
+	# one before them, so the road, the crossing and the Chowk mouth each see three separate spires
+	var spires := _spire_spots(ring, sides, entry, _front_dir(lm))
 	# the terrace, the parapet, its wear and the roof fittings with their lamps; the corner chhatris on their pedestals
 	var lamps := []
 	if lod <= 2:
 		var roof_r := Roof.build(m, ring, _chamfer(ring, CHAMFER_M) if lod == 0 else ring, ROOF_Y + 0.35, PARAPET_Y, WALL, TRIM, lod, spires, sides[entry] if entry >= 0 else {}, sides)
 		lamps = roof_r.lamps
+		if wing.size() >= 3:
+			# the wing's own terrace and parapet (its stair room and tanks; no chhatris, no spires)
+			var wing_r := Roof.build(m, wing, _chamfer(wing, CHAMFER_M) if lod == 0 else wing, WING_ROOF_Y + 0.35, WING_PARAPET_Y, WALL, TRIM, lod, [], {}, wing_sides)
+			lamps.append_array(wing_r.lamps)
 		m.use("temple")
 		for c: Vector2 in roof_r.corners:
 			Parts.chhatri(m, Vector3(c.x, PARAPET_Y, c.y), 1.3, 3.4, maxi(lod, 1), WALL, TRIM, 4, false)
@@ -107,6 +147,70 @@ static func build(m: KitMesh, kit: Dictionary, _lm: Dictionary, lod: int) -> Dic
 	var out := {"heightM": top, "heightPart": "the kalash of the tallest shikhara", "flood": {"shikhara": SPIRE_FLOOD}}
 	if not lamps.is_empty():
 		out["lamps"] = {"roof_lamp": lamps}
+	return out
+
+
+## The unit vector the landmark's front faces in its frame (x east, z south) from its compass yaw; zero without one.
+static func _front_dir(lm: Dictionary) -> Vector2:
+	if lm.get("yaw") == null:
+		return Vector2.ZERO
+	var r := deg_to_rad(float(lm.yaw))
+	return Vector2(sin(r), -cos(r))
+
+
+## The plan split behind the entrance side: {main: the ring within MAIN_DEPTH_M of that side, wing: the rest (empty
+## when the plan is not deep enough for a wing of WING_MIN_M)}.
+static func _split(ring: PackedVector2Array, entry: Dictionary) -> Dictionary:
+	if entry.is_empty():
+		return {"main": ring, "wing": PackedVector2Array()}
+	var inward := -(entry.n as Vector2)
+	var e0 := INF
+	var e1 := -INF
+	for q in ring:
+		e0 = minf(e0, q.dot(inward))
+		e1 = maxf(e1, q.dot(inward))
+	if e1 - e0 < MAIN_DEPTH_M + WING_MIN_M:
+		return {"main": ring, "wing": PackedVector2Array()}
+	var along := Vector2(-inward.y, inward.x)
+	var cut := e0 + MAIN_DEPTH_M
+	var big := 500.0
+	var half := PackedVector2Array([along * -big + inward * (e0 - 1.0), along * big + inward * (e0 - 1.0), along * big + inward * cut, along * -big + inward * cut])
+	var mains := Geometry2D.intersect_polygons(ring, half)
+	var wings := Geometry2D.clip_polygons(ring, half)
+	if mains.size() != 1 or wings.size() != 1:
+		return {"main": ring, "wing": PackedVector2Array()}
+	return {"main": _same_turn(mains[0], ring), "wing": _same_turn(wings[0], ring)}
+
+
+## A ring turned the same way round as `like` (the Geometry2D results may come back the other way).
+static func _same_turn(r: PackedVector2Array, like: PackedVector2Array) -> PackedVector2Array:
+	if (KitMesh._area(r) < 0.0) == (KitMesh._area(like) < 0.0):
+		return r
+	var out := r.duplicate()
+	out.reverse()
+	return out
+
+
+## The sides of a part of the plan (4 m or more): each takes the street distance of the side of the whole plan it lies
+## on; a side that lies on none (the cut between the temple and its wing) is a party wall.
+static func _sides_of(ring: PackedVector2Array, whole: Array) -> Array:
+	var out := []
+	for k in ring.size():
+		var a := ring[k]
+		var b := ring[(k + 1) % ring.size()]
+		if a.distance_to(b) < 4.0:
+			continue
+		var street := -1.0
+		for s: Dictionary in whole:
+			var sa: Vector2 = s.a
+			var sb: Vector2 = s.b
+			if Geometry2D.get_closest_point_to_segment(a, sa, sb).distance_to(a) < 0.3 and Geometry2D.get_closest_point_to_segment(b, sa, sb).distance_to(b) < 0.3:
+				street = float(s.street)
+				# keep the whole side's ends where this part runs the whole side (the entrance is matched by them)
+				if a.distance_to(sa) < 0.3 and b.distance_to(sb) < 0.3:
+					a = sa
+					b = sb
+		out.append(_side_of(ring, a, b, street))
 	return out
 
 
@@ -287,18 +391,43 @@ static func _side(m: KitMesh, s: Dictionary, lod: int, street: bool, entry: bool
 	m.pop()
 
 
+## A street side of the one storey wing (P2-773): the plinth and bands of the temple, small jali windows every
+## WING_BAY_M (no arcade, no jharokhas, no door: the way in is the temple's gate), a thin drip moulding over them.
+const WING_BAY_M := 4.6
+static func _wing_side(m: KitMesh, s: Dictionary, lod: int) -> void:
+	var n: Vector2 = s.n
+	var len: float = s.len
+	var mid := ((s.a as Vector2) + (s.b as Vector2)) * 0.5
+	m.push(Transform3D(Basis(Vector3.UP, atan2(n.x, n.y)), Vector3(mid.x, 0.0, mid.y)))
+	# the drip moulding: a thin band 0.25 m out under the trim
+	m.box(Vector3(0.0, WING_ROOF_Y - 0.55, 0.12), Vector3(len - 0.4, 0.14, 0.24), TRIM.darkened(0.05), 0.0, false, false)
+	var bays := maxi(1, int(len / WING_BAY_M))
+	var bw := len / bays
+	for i in bays:
+		var x := -len * 0.5 + (i + 0.5) * bw
+		m.push(Transform3D(Basis(Vector3.UP, PI), Vector3(x, PLINTH_H + 0.9, 0.0)))
+		Parts.blind_arch(m, 0.0, 0.0, 1.0, 1.3, 0.45, lod, LINE, Parts.SHADOW, 0.05)
+		m.use("screens")
+		Fill.jali(m, 1.0, 1.3, 0.45, 0.0, lod, LINE, int(_h(x * 0.41 + len) * 4.0))
+		m.use("temple")
+		m.pop()
+	if lod == 0:
+		_wear(m, len, bays, bw, -5, WING_ROOF_Y)
+	m.pop()
+
+
 ## The wear of a street side (P2-298; the critic read "no soot, damp or fading on a 2.5 m wall"), each from its cause:
 ## rain runs hanging from the chhajja down the piers between the arches, sun-faded patches on the upper storey, rising
 ## damp and splash at the plinth's foot. Blobs on the faces (Fill.blob), their rims the face's own colour; the side's
 ## frame has +z out of the wall, so each is drawn turned to face it.
-static func _wear(m: KitMesh, len: float, bays: int, bw: float, gate: int) -> void:
+static func _wear(m: KitMesh, len: float, bays: int, bw: float, gate: int, roof_y := ROOF_Y) -> void:
 	for i in range(0, bays + 1):
 		var x := -len * 0.5 + i * bw
 		var h := _h(x * 1.7 + len)
 		if i > 0 and i < bays and i != gate and i != gate + 1:
 			# a run from the eave down the pier: darker where the water ran, longest under a leaking spout
 			_blob(m, Vector2(x + (h - 0.5) * 0.3, EAVE_Y - 0.85), 0.3 + 0.12 * h, 0.55, BLOB_Z, WALL.darkened(0.34 + 0.12 * h).lerp(Color("#3a2a24"), 0.15), WALL, h, 2.2 + 1.2 * h)
-		if i < bays and h > 0.35:
+		if i < bays and h > 0.35 and roof_y > EAVE_Y:
 			# the sun-faded paint of the upper storey, between the jharokhas
 			var fx := -len * 0.5 + (i + 0.5) * bw + (h - 0.5) * bw * 0.8
 			var frx := minf(0.9 + 0.5 * h, (len * 0.5 - absf(fx)) / 1.4)
@@ -348,27 +477,53 @@ static func _h(x: float) -> float:
 	return fposmod(sin(x * 12.9898 + 4.1) * 43758.5453, 1.0)
 
 
-## Two tall shikharas and a smaller one between them, a third of the way in from the entrance side, along it.
-static func _spire_spots(ring: PackedVector2Array, sides: Array, entry: int) -> Array:
+## The spires (P2-773, Street View 02 from the road: two tall red shikharas side by side over the trees and a smaller
+## one before them, between). With a front direction `front` (the landmark's yaw) across the entrance side, the two
+## tall ones stand in a row parallel to that front, SPIRE_BACK_M behind it, and the small one SPIRE_FRONT_M behind it
+## midway; without one (or a front along the entrance), a row along the entrance side a third of the way in.
+const SPIRE_BACK_M := 12.0
+const SPIRE_FRONT_M := 5.5
+static func _spire_spots(ring: PackedVector2Array, sides: Array, entry: int, front := Vector2.ZERO) -> Array:
 	var c := Vector2.ZERO
 	for q in ring:
 		c += q
 	c /= float(ring.size())
 	var along := Vector2(1, 0)
 	var inward := Vector2(0, 1)
+	var specs := [[-5.5, 0.0, 6.4, 15.0, true], [5.5, 0.0, 6.4, 15.0, false], [0.0, 2.5, 4.2, 9.5, false]]
 	if entry >= 0:
 		var s: Dictionary = sides[entry]
 		along = ((s.b as Vector2) - (s.a as Vector2)).normalized()
 		inward = -(s.n as Vector2)
 		var smid := ((s.a as Vector2) + (s.b as Vector2)) * 0.5
+		if front != Vector2.ZERO and absf(front.dot(inward)) < 0.5:
+			# the row runs into the plan from the entrance, parallel to the front; `along` turned toward the front
+			if along.dot(front) < 0.0:
+				along = -along
+			var e0 := INF
+			var e1 := -INF
+			var f1 := -INF
+			for q in ring:
+				e0 = minf(e0, q.dot(inward))
+				e1 = maxf(e1, q.dot(inward))
+				f1 = maxf(f1, q.dot(along))
+			var depth := e1 - e0
+			var out := []
+			for spec in [[0.3, SPIRE_BACK_M, 6.4, 15.0, true], [0.775, SPIRE_BACK_M, 6.4, 15.0, false], [0.5375, SPIRE_FRONT_M, 4.2, 9.5, false]]:
+				var at: Vector2 = inward * (e0 + depth * float(spec[0])) + along * (f1 - float(spec[1]))
+				if _clear(ring, at) < float(spec[2]) * 0.45:
+					continue
+				out.append({"c": at, "w": float(spec[2]), "h": float(spec[3]), "flag": bool(spec[4])})
+			if out.size() == 3:
+				return out
 		# a third of the depth from the entrance side toward the middle
 		c = smid + inward * maxf(7.0, (c - smid).dot(inward) * 0.7)
 	var out := []
-	for spec in [[-5.5, 6.4, 15.0, true], [5.5, 6.4, 15.0, false], [0.0, 4.2, 9.5, false]]:
-		var at: Vector2 = c + along * float(spec[0]) + (inward * 2.5 if float(spec[0]) == 0.0 else Vector2.ZERO)
-		if _clear(ring, at) < float(spec[1]) * 0.45:
+	for spec in specs:
+		var at: Vector2 = c + along * float(spec[0]) + inward * float(spec[1])
+		if _clear(ring, at) < float(spec[2]) * 0.45:
 			continue
-		out.append({"c": at, "w": float(spec[1]), "h": float(spec[2]), "flag": bool(spec[3])})
+		out.append({"c": at, "w": float(spec[2]), "h": float(spec[3]), "flag": bool(spec[4])})
 	return out
 
 
@@ -400,8 +555,8 @@ static func _flag(m: KitMesh, c: Vector3, pole: float, w: float) -> void:
 		m.quad(b, a, d, cc, FLAG[k])
 
 
-## Collision: the plan in convex pieces to the parapet.
-static func _colliders(m: KitMesh, ring: PackedVector2Array) -> void:
+## Collision: the plan in convex pieces to the parapet's top.
+static func _colliders(m: KitMesh, ring: PackedVector2Array, top: float) -> void:
 	if not m.collide:
 		return
 	var pieces := Geometry2D.decompose_polygon_in_convex(ring)
@@ -411,5 +566,5 @@ static func _colliders(m: KitMesh, ring: PackedVector2Array) -> void:
 		var pts := PackedVector3Array()
 		for q in piece:
 			pts.append(m.xf * Vector3(q.x, -0.3, q.y))
-			pts.append(m.xf * Vector3(q.x, PARAPET_Y, q.y))
+			pts.append(m.xf * Vector3(q.x, top, q.y))
 		m.colliders.append({"kind": "hull", "points": pts})

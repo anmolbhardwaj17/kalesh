@@ -151,10 +151,15 @@ static func _every(pts: PackedVector3Array, step: float) -> Array:
 	return out
 
 
+## The Lal Mandir railing's plinth and the top of its bars over the ground (m): the iron 1.3 m over the plinth.
+const TEMPLE_PLINTH_H := 0.45
+const TEMPLE_TOP_H := 1.75
+
+
 ## An iron railing on a red-painted masonry plinth (P2-275, golden street). `fort_fence`: the edge of the Lal Qila
 ## ground on Netaji Subhash Marg (Street View 06, October 2025), a brown iron bar fence about 1.9 m over a low red
 ## plinth, square iron posts every 2.7 m. `temple_railing`: the Jain Lal Mandir's front (Street View 02), a red iron
-## railing on a knee-high red plinth with red square piers every 3 m. `bars` is plot_kit.gd's Quads of the fence_bars
+## railing on a knee-low red plinth, square iron posts every 3 m and red masonry piers at the ends of each run. `bars` is plot_kit.gd's Quads of the fence_bars
 ## shader (UV.x metres along, UV.y 0 to 1 up).
 ## P2-298 (critic: "flat red with block seams, no dust at its foot, bars plain with no finials"): the plinth is one
 ## swept piece along the whole line (sweep.gd: mitred, no box ends or steps), its faces darkening smoothly toward the
@@ -167,8 +172,11 @@ static func plinth_railing(s: Geo.Sink, bars: RefCounted, kind: String, pts: Pac
 	var plinth := Color("#9c4530").lerp(Color("#8a3f2c"), v) if temple else Color("#8a4a3b").lerp(Color("#7e4436"), v)
 	var cope := plinth.lightened(0.1).lerp(Color("#a89a8a"), 0.12)
 	var iron := Color("#7a2f22") if temple else Color("#4a3426").lerp(Color("#55392a"), v)
-	var ph := 0.85 if temple else 0.42
-	var top := 2.15 if temple else 1.95
+	# (P2-773, Street View 02: the Lal Mandir's railing is red iron bars about 1.3 m over a knee-low red plinth, thick
+	# square iron posts every 3 m, masonry piers only at the gate; the old 0.85 m plinth with a pier every 3 m read
+	# as a brick wall) the plinth 0.45 m, the bars to 1.75 m
+	var ph := TEMPLE_PLINTH_H if temple else 0.42
+	var top := TEMPLE_TOP_H if temple else 1.95
 	var hw := 0.17 if temple else 0.15
 	# the plinth: up its left face, a small chamfer, across the top, down the right face; darker toward the foot
 	var sec := PackedVector2Array([Vector2(-hw, -0.25), Vector2(-hw, 0.0), Vector2(-hw, 0.17), Vector2(-hw, ph - 0.02),
@@ -203,12 +211,18 @@ static func plinth_railing(s: Geo.Sink, bars: RefCounted, kind: String, pts: Pac
 	Sweep.sweep(s, "metal", iron, pts, PackedVector2Array([Vector2(-0.025, top - 0.08), Vector2(-0.025, top - 0.03), Vector2(0.025, top - 0.03),
 		Vector2(0.025, top - 0.08), Vector2(-0.025, top - 0.08)]), PackedFloat32Array([1.0, 1.0, 1.0, 1.0, 1.0]), true, 0.04)
 	var every := 3.0 if temple else 2.7
+	var ends := [pts[0], pts[pts.size() - 1]]
 	for p: Vector3 in _every(pts, every):
 		var yaw := _yaw_at(pts, p)
-		if temple:
-			# a red square pier through the railing with a lighter cap
-			s.box("matte", plinth.lightened(0.05), p + Vector3(0, (top + 0.1) * 0.5 - 0.1, 0), Vector3(0.42, top + 0.1, 0.42), yaw)
-			s.box("matte", cope, p + Vector3(0, top + 0.05, 0), Vector3(0.5, 0.1, 0.5), yaw)
+		if temple and (p.is_equal_approx(ends[0]) or p.is_equal_approx(ends[1])):
+			# a red masonry pier at each end of a run (the gate's jambs and the corners) with a lighter cap
+			s.box("matte", plinth.lightened(0.05), p + Vector3(0, (top + 0.3) * 0.5 - 0.1, 0), Vector3(0.45, top + 0.3, 0.45), yaw)
+			s.box("matte", cope, p + Vector3(0, top + 0.25, 0), Vector3(0.53, 0.1, 0.53), yaw)
+		elif temple:
+			# a thick square iron post in the railing's red, a flat cap over the bars' tips
+			s.box("metal", iron.darkened(0.06), p + Vector3(0, (ph + top) * 0.5 + 0.1, 0), Vector3(0.11, top - ph + 0.2, 0.11), yaw)
+			s.box("metal", iron.darkened(0.12), p + Vector3(0, top + 0.215, 0), Vector3(0.14, 0.03, 0.14), yaw)
+			s.box("metal", iron.darkened(0.2), p + Vector3(0, ph + 0.08, 0), Vector3(0.15, 0.02, 0.15), yaw)
 		else:
 			s.box("metal", iron.darkened(0.1), p + Vector3(0, (ph + top) * 0.5 + 0.05, 0), Vector3(0.08, top - ph + 0.1, 0.08), yaw)
 			# its cap and ball finial over the bars' tips, and a flange on the coping
