@@ -54,6 +54,12 @@ describe('library from the real catalog', () => {
     expect(committed.kinds.filter((k) => k.origin === 'catalog').length).toBe(CATALOG.entries.length);
     expect(validateLibrary(committed, { catalog: CATALOG, materialIds: MATS })).toEqual([]);
   });
+  it('a delivered model taken out of the vehicle set stays an owner upload, never code (P2-789: the ambulance after P2-454)', () => {
+    expect(Object.values(VSET.models || {}).some((v) => v.kind === 'ambulance')).toBe(false);
+    const amb = lib.kinds.find((k) => k.id === 'traffic_ambulance');
+    expect(amb.source).toBe('owner_upload');
+    expect(amb.files).toEqual(['public/assets/models/model_veh_ambulance.glb']);
+  });
   it('a builder score is never verified and never a pass (P2-137); only judge, critic or owner scores are verified', () => {
     const scored = lib.kinds.filter((k) => k.score);
     expect(scored.length).toBeGreaterThan(30);

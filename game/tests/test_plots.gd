@@ -195,12 +195,18 @@ func test_parked_kinds_draw_delivered_models_as_banded_multimeshes() -> void:
 		pass
 	var mm := 0
 	var shadows := []
+	var contact: Array[MultiMeshInstance3D] = []
 	for n: Node in root.get_children():
 		if n is MultiMeshInstance3D:
+			# (P2-639) one contact shadow MultiMesh a tile under the parked models, beside their band nodes
+			if String(n.name).begins_with("CarShadow_parked_"):
+				contact.append(n as MultiMeshInstance3D)
+				continue
 			mm += 1
 			t.ok(String(n.name).begins_with("Plots_parked_"), "%s is a parked model node" % n.name)
 			shadows.append((n as GeometryInstance3D).cast_shadow)
 	t.ok(mm == (part.groups as Dictionary).size() * 7, "four band nodes and three shadow proxies per model (%d)" % mm)
+	t.ok(contact.size() == 1 and contact[0].multimesh.instance_count == 2 and contact[0].cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_OFF, "one contact shadow node for the tile, a row per model vehicle, casting nothing (P2-639) (%d nodes)" % contact.size())
 	t.ok(shadows.slice(0, 7) == [0, 0, 0, 0, 3, 3, 3], "the bands cast no shadow, their lower-level proxies only cast (%s)" % str(shadows.slice(0, 7)))
 	# the proxy holds the close band's rows (a camera at the first sedan bands it close)
 	var g0: Dictionary = part.groups[part.groups.keys()[0]]
