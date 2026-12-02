@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-02T08:57:07.554Z",
+  "updated": "2026-12-02T08:57:12.214Z",
   "phases": [
     {
       "id": "P0",
@@ -29558,12 +29558,15 @@
       "agent": "builder",
       "priority": 1,
       "kind": "bug",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-12-02T08:10:05.218Z",
       "type": "bug",
-      "started": "2026-12-02T08:11:24.722Z"
+      "started": "2026-12-02T08:11:24.722Z",
+      "done": "2026-12-02T08:57:12.198Z",
+      "summary": "The gap was deleted skin: the shirt's turned-down collar fold is a closed edge, so the cover pass counted the neck as covered up to the jaw and deleted it on all o3m and o4m rows. A garment marked collar now counts neck skin covered only where a ray along the skin normal meets the cloth (244 neck vertices back on male o3m). New test test_neck_skin_all_round fails before and passes after; test_mh_dress, test_people_looks, test_crowd_blend rerun by the orchestrator after merging main; builder verify --quick 19 of 19 with typecheck and npm test ok; the owner's forecourt view re-shot, gap gone.",
+      "commit": "935444881"
     },
     {
       "id": "P2-786",
