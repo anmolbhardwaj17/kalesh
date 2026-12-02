@@ -1122,3 +1122,5 @@ Decision: ten rows of game/data/people/bodies.json that the street never draws (
 2026-12-02 P2-780: keep the pd01_stand pose (it sees all 8 rank autos day and night; a new pose would ripple through about ten scripts and views); add a third stand lamp by the rank's head instead, because the 3 autos nearest the camera stood 10 m or more from the mid lamp.
 
 2026-12-02 P2-565: the PD-01 corridor lamps are one white LED colour (ffe4d0, about 5000 K) set by zone data (street_lamps_fixed.json `colour`) instead of the old city draw. Why: owner rows 34 and 53 asked for neutral ground under white lamps, and the arterial has one modern LED fitting; the old draw put sodium heads on the fortside median mast and turned the median soil orange.
+
+2026-12-02 People lane order: P2-715 (women's kameez, salwar, dupatta) runs before P2-714 (more men's pieces). Why: since P2-777 the middle-aged and older women wear the men's band-collar kurta with no dupatta, the most visible wrong thing in the crowd now; the men already have a working kurta-pyjama.
