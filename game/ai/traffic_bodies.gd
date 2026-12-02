@@ -11,6 +11,7 @@ const Standins := preload("res://vehicles/vehicle_standins.gd")
 const VehicleSet := preload("res://vehicles/vehicle_set.gd")
 const VehicleModels := preload("res://vehicles/vehicle_models.gd")
 const Pool := preload("res://vehicles/headlight_pool.gd")
+const ContactShadow := preload("res://vehicles/platform/contact_shadow.gd")
 const DATA := "res://data/traffic/kinds.json"
 ## (P2-546) Under this many metres from the camera a delivered body draws its own wheels, so the front ones steer.
 const NEAR_M := 40.0
@@ -70,6 +71,8 @@ static func mesh_for(a: Dictionary, seed: int, kit: String, parked: bool, used: 
 			a.hw = float(dims[0]) * 0.5
 			a.hl = float(dims[2]) * 0.5
 			a.hh = float(dims[1])
+		# (P2-639) its contact shadow's box and hubs (dress() hangs it on the body)
+		a.shadow = ContactShadow.fit(pk.model)
 		if parked:
 			return VehicleSet.mesh(pk, "parked")
 		# (P2-540) the model's own mesh, shared by every body of the model, with the paint as surface overrides and the
@@ -129,6 +132,10 @@ static func dress(m: MeshInstance3D, a: Dictionary) -> void:
 		m.add_child(p)
 	if a.get("near") is Dictionary:
 		_near(m, a.near)
+	# (P2-639) the contact shadow under a delivered body: it sits on the road, day and night
+	var cs := ContactShadow.body_shadow(a.get("shadow", []))
+	if cs != null:
+		m.add_child(cs)
 	# (P2-629) who rides it: the rider of a delivered model as a child, a stand-in's in its own mesh
 	if a.get("rider") is Mesh:
 		var r := MeshInstance3D.new()
@@ -141,6 +148,7 @@ static func dress(m: MeshInstance3D, a: Dictionary) -> void:
 	a.erase("mats")
 	a.erase("pool")
 	a.erase("near")
+	a.erase("shadow")
 
 
 ## (P2-546) The near look of a body: the merged mesh (wheels in it) only from NEAR_M on, and under NEAR_M the body
