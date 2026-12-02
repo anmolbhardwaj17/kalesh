@@ -2099,3 +2099,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-02 13:40 [P2-785] added: People up close: dark gap at the jaw and neck on the forecourt man (type bug)
 - 2026-12-02 13:40 [P2-786] added: traffic_geo.gd:104 free_ahead out of bounds under bench('worst'): 48 to 50 SCRIPT ERRORs (type bug)
 - 2026-12-02 13:41 [P2-785] start (attempt 1): People up close: dark gap at the jaw and neck on the forecourt man
+- 2026-12-02 13:41 [P2-767] start (attempt 1): Goods at the open shop doors of the finish views, by the shop's trade
