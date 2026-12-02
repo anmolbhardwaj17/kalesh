@@ -136,3 +136,43 @@ func test_the_fronts_open_by_day_and_few_at_night_on_the_market() -> void:
 	t.ok(FileAccess.get_file_as_string("res://render/shaders/shop_hours.gdshaderinc").contains("* shop_late"),
 		"the shader scales the late share by the kit's shop_late")
 	print("    open share by hour:" + line)
+
+
+## (P2-781, owner call 2026-12-02 "P2-781 board lamps after closing") about four in ten shut shops on the market fronts keep
+## their board lamps on until 23:30, picked by place, never by trade; the rest go dark with the shutter; both copies agree.
+func test_some_shut_shops_keep_their_board_lamps_until_half_past_eleven() -> void:
+	var src := FileAccess.get_file_as_string("res://render/shaders/shop_hours.gdshaderinc")
+	var salt := "const vec2 LAMP_SALT = vec2(%.1f, %.1f);" % [ShopHours.LAMP_SALT.x, ShopHours.LAMP_SALT.y]
+	t.ok(src.contains(salt) and src.contains("floor(o.xz * 4.0) * 0.37 + LAMP_SALT) < board_late"), "the shader picks the kept lamps as shop_hours.gd does (%s)" % salt)
+	var lib: Library = Buildings.library()
+	t.ok(absf(float(lib.material("market").get_shader_parameter("board_late")) - 0.4) < 1e-6
+		and float(lib.material("bazaar").get_shader_parameter("board_late")) == 0.0, "the market fronts keep 0.4 of their lamps, other kits none")
+	t.ok(ShopHours.signs_late(22.0) == 1.0 and ShopHours.signs_late(23.4) == 1.0 and ShopHours.signs_late(23.6) == 0.0
+		and ShopHours.signs_late(1.0) == 0.0, "the kept lamps burn until 23:30, not after")
+	var ks := ShopHours.kit_shut(DayCycle.at(22.0))
+	var trades := ["cloth", "jeweller", "utensils", "phones", "bookshop", "tailor"]
+	var line := ""
+	var all_shut := 0
+	var all_kept := 0
+	for tr: String in trades:
+		var room := Rooms.index_of(tr)
+		var shut := 0
+		var kept := 0
+		for i in 2000:
+			var o := Vector3(1300.0 + 0.75 * float(i % 400), 216.0, -4300.0 + 7.0 * float(i / 400))
+			if ShopHours.shut(o, Rooms.encode(0.5, room), ks, ShopHours.late_of("market")) >= 0.5:
+				shut += 1
+				if ShopHours.lamp_kept(o, ShopHours.board_late_of("market"), ShopHours.signs_late(22.0)):
+					kept += 1
+		var share := float(kept) / float(maxi(shut, 1))
+		line += " %s %.2f" % [tr, share]
+		t.ok(share > 0.28 and share < 0.52, "22:00 %s: about four in ten shut shops keep their lamps (%.2f)" % [tr, share])
+		all_shut += shut
+		all_kept += kept
+	var late := 0
+	for i in 2000:
+		var o := Vector3(1300.0 + 0.75 * float(i % 400), 216.0, -4300.0 + 7.0 * float(i / 400))
+		if ShopHours.lamp_kept(o, ShopHours.board_late_of("market"), ShopHours.signs_late(23.75)):
+			late += 1
+	t.ok(late == 0, "23:45: every shut shop's lamps are off (%d)" % late)
+	print("    kept lamp share of shut market shops at 22:00:%s, all %.2f" % [line, float(all_kept) / float(maxi(all_shut, 1))])

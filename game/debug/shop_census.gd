@@ -11,8 +11,9 @@ const Rooms := preload("res://world/kits/interior_rooms.gd")
 const HOURS := [7.0, 8.0, 10.0, 12.0, 15.0, 18.0, 19.0, 20.0, 21.0, 22.0, 0.0]
 
 
-## {shops, byKit: {kit: n}, byTrade: {trade: n}, hours: [{hour, kitShut, open, share, openByKit}], list (with `list`: per shop
-## {x, z, kit, trade, shut: [per hour]})}
+## {shops, byKit: {kit: n}, byTrade: {trade: n}, hours: [{hour, kitShut, open, share, openByKit, lampsKept (P2-781: shut
+## shops whose board lamps, if their board has any, stay on)}], list (with `list`: per shop {x, z, kit, trade, shut: [per
+## hour], lampKept: [per hour]})}
 static func run(city: Node, o: Dictionary) -> Dictionary:
 	var b: RefCounted = city.get("buildings")
 	if b == null or b.get("root") == null:
@@ -35,8 +36,11 @@ static func run(city: Node, o: Dictionary) -> Dictionary:
 	opened.fill(0)
 	# per hour, kit -> open fronts
 	var kit_open := []
+	# (P2-781) per hour, shut shops whose board lamps stay on (shop_hours.gd lamp_kept)
+	var kept := []
 	for k in hours.size():
 		kit_open.append({})
+		kept.append(0)
 	var rep := {"shops": 0, "byKit": {}, "byTrade": {}, "hours": [], "list": []}
 	for n: Node in (b.root as Node).get_children():
 		var mmi := n as MultiMeshInstance3D
@@ -60,17 +64,22 @@ static func run(city: Node, o: Dictionary) -> Dictionary:
 			rep.byKit[kit] = int(rep.byKit.get(kit, 0)) + 1
 			rep.byTrade[trade] = int(rep.byTrade.get(trade, 0)) + 1
 			var row := []
+			var lamps := []
 			for k in hours.size():
 				var s := ShopHours.shut(p, ca, float(shuts[k]), ShopHours.late_of(kit))
 				row.append(snappedf(s, 0.01))
+				var lit := s >= 0.5 and ShopHours.lamp_kept(p, ShopHours.board_late_of(kit), ShopHours.signs_late(float(hours[k])))
+				lamps.append(lit)
+				if lit:
+					kept[k] = int(kept[k]) + 1
 				if s < 0.5:
 					opened[k] = int(opened[k]) + 1
 					kit_open[k][kit] = int(kit_open[k].get(kit, 0)) + 1
 			if o.get("list", false):
-				(rep.list as Array).append({"x": snappedf(p.x, 0.01), "z": snappedf(p.z, 0.01), "kit": kit, "trade": trade, "shut": row})
+				(rep.list as Array).append({"x": snappedf(p.x, 0.01), "z": snappedf(p.z, 0.01), "kit": kit, "trade": trade, "shut": row, "lampKept": lamps})
 	for k in hours.size():
 		var n_shops := maxi(int(rep.shops), 1)
 		(rep.hours as Array).append({"hour": hours[k], "kitShut": snappedf(float(shuts[k]), 0.001), "open": opened[k],
-			"share": snappedf(float(opened[k]) / float(n_shops), 0.001), "openByKit": kit_open[k]})
+			"share": snappedf(float(opened[k]) / float(n_shops), 0.001), "openByKit": kit_open[k], "lampsKept": kept[k]})
 	rep["pool"] = bool(lib.shop_pool)
 	return {"ok": true, "result": rep}

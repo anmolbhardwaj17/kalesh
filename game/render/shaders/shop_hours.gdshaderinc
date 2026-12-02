@@ -45,10 +45,22 @@ float shop_shut(vec3 o, float custom_a) {
 	return max(day, night);
 }
 
-// (round 2) a shop's front board (kit_modules.gd PIECES board_lamp, flex, glow: slot front, ground floor bays only) is
+// (round 2) a shop's front board (kit_modules.gd PIECES board_lamp, board_goose, flex, glow: slot front, ground floor bays only) is
 // dark at night while its shop is shut: a lit board and its pool over a shut shutter had no shop behind them (verifier
 // P2-313 round 1, shop_gali_night_d2). Homes (5) and bays with no room keep their light.
 bool board_dark(vec3 o, float custom_a) {
 	int room = shop_room(custom_a);
 	return room >= 0 && room < 14 && room != 5 && shop_shut(o, custom_a) > 0.5;
+}
+
+// (P2-781, owner call 2026-12-02 "P2-781 board lamps after closing") a shut shop's board lamps (a board lit by its own
+// lamps or tubes: board_lamp, board_goose, flex) stay on for a share of the shops until 23:30, picked by the shop's
+// place alone (never its trade): `board_late` per kit material (shop_hours.gd KIT_BOARD_LATE, the market fronts 0.4),
+// the project global kit_signs_late 1 from noon to 23:30 (shop_hours.gd signs_late). Glow boxes and the shop's own
+// lights still go dark with the shutter.
+global uniform float kit_signs_late;
+uniform float board_late = 0.0;
+const vec2 LAMP_SALT = vec2(5.3, 29.1);
+bool lamp_kept(vec3 o) {
+	return kit_signs_late > 0.5 && hash12(floor(o.xz * 4.0) * 0.37 + LAMP_SALT) < board_late;
 }
