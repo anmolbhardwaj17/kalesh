@@ -2030,6 +2030,18 @@
         "by": "orchestrator",
         "note": "Golden finish date restated from 15 December to 4 to 5 December on today's measured pace"
       }
+    },
+    {
+      "id": "RP-163",
+      "msg": "mmx65iz3j",
+      "text": "ok then create a list of blender taks which are needed in game because i dont want code where we are using code to make and build things a s a compromise, becasue we have blender we can do some things, i need priper takss list for that, also blender mcp is also connected so game can use those whe...",
+      "at": "2026-12-02T13:19:22.642Z",
+      "status": "done",
+      "done": {
+        "at": "2026-12-02T13:19:22.642Z",
+        "by": "orchestrator",
+        "note": "Blender task list saved in harness/design/BLENDER_TASKS.md; tasks created only when the owner asks"
+      }
     }
   ]
 }
