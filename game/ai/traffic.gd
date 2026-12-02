@@ -72,6 +72,10 @@ var rng := RandomNumberGenerator.new()
 var by_piece := {}
 var bodies: Array = []
 var grid := {}
+## (P2-786) How many bodies the grid was made from: when the player's bodies change in number between two grids (a
+## vehicle nobody drives freed or hidden: bench('worst') takes its cars out), the grid is made again at once, or its
+## indices would run past the bodies (free_ahead out of bounds, about 50 SCRIPT ERRORs an aa_cost_people run).
+var _grid_n := -1
 var now := 0.0
 var _next_id := 0
 var _acc := 0.0
@@ -152,6 +156,7 @@ func stop() -> void:
 	by_piece.clear()
 	bodies.resize(0)
 	grid.clear()
+	_grid_n = -1
 	_dirty = true
 
 
@@ -279,15 +284,16 @@ func _tick(dt: float) -> void:
 	var focus := _focus()
 	var n := agents.size()
 	# the grid and the agents by piece are made again every few ticks, and at once when an agent came or went
-	var fresh := _dirty or int(audit.ticks) % GRID_EVERY == 0
-	_dirty = false
 	bodies.resize(0)
 	bodies.append_array(agents)
 	# the player is a body too (traffic waits behind the player's vehicle or for a person on the road), and so is a
 	# vehicle nobody drives (P2-576: the car the player left in a lane); they are never stepped here
 	PlayerBodies.append(bodies, get_tree())
+	var fresh := _dirty or int(audit.ticks) % GRID_EVERY == 0 or bodies.size() != _grid_n
+	_dirty = false
 	if fresh:
 		grid = TG.grid(bodies, CELL_M)
+		_grid_n = bodies.size()
 		by_piece.clear()
 		for i in n:
 			var pid := str(agents[i].piece)

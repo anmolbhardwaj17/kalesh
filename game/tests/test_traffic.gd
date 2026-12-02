@@ -547,3 +547,19 @@ func test_a_bus_nose_over_the_lane_limits_the_room() -> void:
 	var straight := _body(-3.3, 1.0, 6.0, 1.47)
 	var b2 := [a, straight]
 	t.ok(is_inf(TG.free_ahead(0, b2, TG.grid(b2, 24.0), 24.0).x), "a bus straight in the next lane does not")
+
+
+## (P2-788) A 12 m bus with a two-wheeler beside its front, 0.15 m clear of its side (inside the SIDE_M margin): before
+## the fix the bus read it as ahead (room -2.4 m) and waited for good while the two-wheeler waited on the bus's nose
+## (P2-769); the bus was taken out as stuck on s3815 (golden_pd01_life). A body beside the front is passed, not followed.
+func test_a_bus_is_not_held_by_a_two_wheeler_beside_its_front() -> void:
+	var bus := _body(0, 0, 6.0, 1.3)
+	var bike := _body(-1.8, -4.6, 0.93, 0.35)
+	var bodies := [bus, bike]
+	var fb := TG.free_ahead(0, bodies, TG.grid(bodies, 24.0), 24.0)
+	t.ok(is_inf(fb.x), "the bus is not held by the two-wheeler beside its front (room %.2f m, body %d)" % [fb.x, int(fb.y)])
+	t.ok(TG.box_overlap(bus, bike, 0.0) == 0.0, "and the two do not touch")
+	var ahead := [bus, _body(-1.0, -8.5, 0.93, 0.35)]
+	t.ok(TG.free_ahead(0, ahead, TG.grid(ahead, 24.0), 24.0).x < 2.0, "a two-wheeler in the bus's path ahead of its front still holds it")
+	var inside := [bus, _body(-1.5, -4.6, 0.93, 0.35)]
+	t.ok(TG.free_ahead(0, inside, TG.grid(inside, 24.0), 24.0).x < 0.0, "one that reaches into the bus's side still does")
