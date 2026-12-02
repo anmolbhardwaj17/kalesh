@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-02T15:01:49.281Z",
+  "updated": "2026-12-02T15:48:53.267Z",
   "phases": [
     {
       "id": "P0",
@@ -29695,6 +29695,29 @@
       "done": "2026-12-02T10:02:00.219Z",
       "summary": "The forecourt man drew m_slick (elvs_grump_hair), tagged a men's style but fitted on the crowd body as a blunt shell over the ears to the nape: a bob at 2 to 5 m; 274 of 1,000 old city men drew it. hair.json gets a reads field (m_slick reads f, share 0); hair_style draws only styles that read as the person's sex; men side part 0.65/0.75/1.0 and crop 0.35/0.25/0 by age. New test_no_man_draws_a_womans_cut fails before and passes after; people_forecourt_close re-shot (m_crop) and now fails on any wrong-sex cut in a close shot. Orchestrator reran test_people_hair, test_people_looks, test_people after merging main; builder vitest 3,235 passed, typecheck ok; godot suite under load: one unrelated loft timing test over by 0.6 ms. Punch rows 104 and 105.",
       "commit": "d0d7d0c02"
+    },
+    {
+      "id": "P2-788",
+      "phase": "P2",
+      "title": "One traffic agent stuck behind a standing bus nose after P2-769 (golden_pd01_life by day)",
+      "desc": "From partial P2-769 (2026-12-02): since the _nose_room rule (a long body going the same way limits the room by its front corners), every day run of golden_pd01_life takes 1 agent out as stuck ('1 agents stood so long they were taken out'; 0 before). Likely an agent waiting behind the 12 m bus standing at the s3815 stand on a bend. Find the agent, then let it move over or give way, or let the bus at the stand pull to the kerb; keep 0 overlaps and 0 slides.",
+      "accept": [
+        "golden_pd01_life by day x3: 0 agents taken out as stuck, 0 overlaps from the zone start, 0 slides (printed)",
+        "A test covers the case",
+        "test_traffic green",
+        "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
+        "A scenario or test that fails before the fix and passes after it is named, and both outputs are in the report",
+        "If the bug was seen by eye, the original view is re-shot at the same camera and passes (kept as a permanent test view)"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "bug",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-02T15:48:53.266Z",
+      "type": "bug"
     }
   ]
 }
