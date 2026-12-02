@@ -567,6 +567,19 @@ def flare(clothes):
 UNDER_LAT_M = 0.005
 ON_EDGE_M = 0.0005
 VERTEX_COVER_M = 0.02
+# P2-783: skin level with its nearest garment vertex (behind it, or less than VERTEX_EVEN_M in front, by level()) takes
+# that vertex's weights too. A neck vertex beside the kameez's scoop neckline lip (0.1 to 0.4 mm behind it in the game,
+# 2.0 mm in front of it by Blender's vertex normal) kept its own weights while the lip took 7 percent of the upper arm:
+# in a squat it rose 4.5 mm over the lip (test_mh_dress.gd, 43 pokes on the o9f rows)
+VERTEX_EVEN_M = 0.001
+
+
+def level(cl, i, off):
+    """(P2-783) How far skin at `off` from garment vertex i stands in front of it: the least over the vertex's normal and
+    its faces' normals. On a sharp lip (a hem band's turned edge) the game's normal is one face's or a blend of them,
+    which can differ 15 degrees from Blender's vertex normal (the neck vertex stood 2.0 mm in front here, 0.1 mm behind in
+    the game); the least of them is at most the game's, so the skin test_mh_dress.gd pairs with a vertex is reweighted."""
+    return min(off.dot(n) for n in cl.fn[i])
 
 
 def main_island(bm):
@@ -695,6 +708,13 @@ def transfer_weights(human, clothes, rig):
         cl = Cloth(c)
         names = {g.index: g.name for g in c.vertex_groups}
         cl.w = [{names[g.group]: g.weight for g in v.groups if names.get(g.group) in bones and g.weight > 0} for v in c.data.vertices]
+        # P2-783: each vertex's own normal and the normals of its faces (the game may keep any of them, or a blend)
+        rot = c.matrix_world.to_3x3()
+        cl.fn = [[n] for n in cl.nrm]
+        for p in c.data.polygons:
+            fn = (rot @ p.normal).normalized()
+            for k in p.vertices:
+                cl.fn[k].append(fn)
         cloths.append(cl)
     groups = {g.name: g for g in human.vertex_groups}
     bone_index = {g.index: g.name for g in human.vertex_groups if g.name in bones}
@@ -717,7 +737,7 @@ def transfer_weights(human, clothes, rig):
             p, i, d = cl.kd.find(co)
             if p is not None and d < VERTEX_COVER_M and (near is None or d < near[0]):
                 near = (d, cl, i, p)
-        if near is not None and (co - near[3]).dot(near[1].nrm[near[2]]) <= 0.0:
+        if near is not None and level(near[1], near[2], co - near[3]) <= VERTEX_EVEN_M:
             best = (near[0], near[1])
         if best is None:
             continue
