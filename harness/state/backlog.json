@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-02T03:44:30.266Z",
+  "updated": "2026-12-02T03:44:34.457Z",
   "phases": [
     {
       "id": "P0",
@@ -29334,12 +29334,15 @@
       "agent": "builder",
       "priority": 1,
       "kind": "bug",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-12-02T03:27:47.172Z",
       "type": "bug",
-      "started": "2026-12-02T03:28:21.980Z"
+      "started": "2026-12-02T03:28:21.980Z",
+      "done": "2026-12-02T03:44:34.441Z",
+      "summary": "Causes found and fixed: P2-772 stall sellers added people at fortside_to_market (sellers now laid before the stand, the strip stand yields a place per seller; market day range 25 to 55 and corridor 80 to 160 widened for the denser street, reason in decisions.md); vendor calls low because the events reset kept each sound's wait (reset now restarts it; new test, 0 of 400 windows out of range); intake size row now covers the stall_tarp variants and the 4 facade kinds. Lean check: test_people 29 of 29, vitest intake 16 of 16 (orchestrator rerun); builder ran golden_pd01_people 2 of 2 ok, 0 console errors. People GPU cost over budget noted on P2-770.",
+      "commit": "893df19bc"
     }
   ]
 }
