@@ -2238,3 +2238,5 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-03 17:12 mentor message mmx7hiswa handled (triage answer): Two builders: kurta and pyjama round 2 (people) and the two failing Godot tests (street). Ground wear round 2 is next. Details in the terminal.
 - 2026-12-03 17:13 replan RP-167 from note mmx7hjsrw: applied: Full npm test before every merge; look builders self-score against the critic's list and the photo before reporting; wear from CC0 scans and decals, not shader noise (decisions.md 2026-12-03)
 - 2026-12-03 17:13 mentor message mmx7hjsrw handled (triage direction): Fair. Most rounds failed because builders faked dust and wear with shader noise and judged loosely, and I broke main 3 times by merging on partial tests. Changes applied now; details in the terminal.
+- 2026-12-03 17:18 replan RP-168 from note mmx7hq4h3: open
+- 2026-12-03 17:18 mentor message mmx7hq4h3 handled (triage direction): Fable analysis running now: how studios build cities (Watch Dogs 2 first), our pipeline beside it, why the past audits did not fix it, and a plan. No new look work starts until you have read it.
