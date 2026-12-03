@@ -200,9 +200,11 @@ describe('maker classes (P2-949)', () => {
     expect(deriveState(scored, MATS).reasons.join()).toMatch(/code_model blockout .* never approved/);
     expect(withState(scored, MATS).state).toBe('candidate');
     expect(kindProblems(withState(scored, MATS), { materialIds: MATS })).toEqual([]);
-    // the same score on a blender_bake intake approves it: the rule is the maker, not the score
+    // the same score on a blender_bake intake with its look-dev record (P2-950) approves it: the rule is the maker, not the score
+    const lookdev = { sheet: 'harness/reports/lookdev/road_bollard__bake/2026-12-03.jpg', date: '2026-12-03', lights: { rig: 'calibrated', ids: ['noon', 'shade', 'dusk', 'lamp'] }, reader: 'harness/reports/lookdev/road_bollard__bake/reader.json', lock: { ok: true, bar: 'common', rows: 0, blocking: 0, checked: '2026-12-03' } };
     const baked = { ...recordIntake({ kinds: [structuredClone(BOLLARD)] }, 'road_bollard', { ...rec, source: 'blender_bake', licence: MADE_LICENCE, blockout: undefined }), score: verifiedPass };
-    expect(deriveState(baked, MATS).state).toBe('approved');
+    expect(deriveState({ ...baked, lookdev }, MATS).state).toBe('approved');
+    expect(deriveState(baked, MATS).reasons.join()).toMatch(/no look-dev record/);
     // a hand-written approved code_model record or a stored approved state is refused by the validator
     expect(kindProblems({ ...withState(scored, MATS), intake: { ...rec, state: 'approved' } }, { materialIds: MATS }).join()).toMatch(/code_model is blockout only and can never be approved/);
     expect(kindProblems({ ...withState(scored, MATS), state: 'approved' }, { materialIds: MATS }).join()).toMatch(/state approved but the evidence gives candidate/);
@@ -280,10 +282,12 @@ describe.skipIf(!haveGodot)('intake.mjs through Godot on a scratch root', () => 
     expect(readJ(path.join(out, 'asset.json'))).toMatchObject({ kind: 'road_bollard', state: 'candidate', licence: 'CC0-1.0' });
     const k = readJ(path.join(root, 'harness', 'data', 'asset_library.json')).kinds.find((x) => x.id === 'road_bollard');
     expect(k.intake).toMatchObject({ state: 'candidate', source: 'cc0_library' });
-    // the library is still valid, and the kind's own state is not lifted by the intake (approved only when judged in place)
+    // the library is still valid; the kind's own state is not lifted by the intake (approved only when judged in place),
+    // and a new model loses "approved before look-dev" (P2-950): it waits at candidate for its look-dev sheet
     const chk = spawnSync(process.execPath, [path.join(REPO, 'harness', 'bin', 'asset_library.mjs'), 'check'], { env: { ...process.env, HARNESS_ROOT: root, HARNESS_STATE: 'local' }, encoding: 'utf8' });
     expect(chk.stdout).toMatch(/\nok\n?$/);
-    expect(k.state).toBe(BOLLARD.state);
+    expect(k.state).toBe('candidate');
+    expect(k.stateReason.join()).toMatch(/no look-dev record/);
   });
   it('refuses an over-budget mesh, a wrong scale, a missing LOD and a missing licence, each with its reason', async () => {
     const cases = [

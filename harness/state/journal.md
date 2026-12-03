@@ -2780,3 +2780,14 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-03 23:08 [P2-999] done: Page tests: every async hook gets PAGE_HOOK_MS 120 s (vitest's 10 s default also covered afterAll; browser.close took 8.9 s at load 64), browser and server close capped at 20 s then killed, a dashboard that never answers now fails; shared setup in pagetest.mjs. Timing tests gated on load (idle limit, x3 busy): pilot bake 600/1800 s, test_loft 150/450 ms, worker safety spin 4/12 s. Verified: full vitest 3429 under another lane's heavy lock, a broken page still fails, Godot 683/683.
 - 2026-12-03 23:08 [P2-951] start (attempt 1): District style catalogue: 171 zones to 9 kit families (N9)
 - 2026-12-03 23:18 [P2-1000] partial: Wear now measured from the dated photos and colour and fade match them (barricade red sat 0.61 vs 0.61, bollard cap 0.44 vs 0.45; blotch gone; iron wheels), but the reader still blocks all three at 3 m as clean (bollard body, barricade scuffs, handcart paint); each 3 m row answered in its reader.json (follow-up P2-1001, lane blender)
+- 2026-12-03 23:18 [P2-1001] start (attempt 1): Wear round 2 on the three proof props: dust veil, tyre scuffs, bollard fade to the photo hue (one round, then road props)
+- 2026-12-03 23:20 [P2-1002] added: Photo boards and size sheets for kit families K7 glass tower and mall, K8 self built brick, K9 heritage wall and ruin (type planner)
+- 2026-12-03 23:20 [P2-1002] tagged: lane world, look auto
+- 2026-12-03 23:20 order set: P2-956, P2-957, P2-475, P2-943, P2-942, P2-958, P2-975, P2-952, P2-953, P2-954, P2-955, P2-1002, P2-213
+- 2026-12-03 23:23 [P2-950] done: Look-dev lock: a kind turns approved only with lookdev {sheet, date, lights, reader, lock}, written by intake.mjs lookdev after checkReader passes; the 24 approved before look-dev are listed and tied to their model sha256 (a new model drops to candidate); lk_lookdev_before_placing, ve_lookdev_reader and ve_lookdev_blocks_lock enforced; gitignore exception for harness/reports/lookdev. Verified: 13 lock tests, 590 related, rules validate, the P2-830 handcart and bollard lists LOCK BLOCKED, full npm test green (vitest 3448, Godot 679).
+- 2026-12-03 23:24 [P2-829] start (attempt 1): Frame line measure: GPU and CPU ms at the CP trial views and three golden views, with the load
+- 2026-12-03 23:58 [P2-1003] added: Shared test bake cache: one checkout's new key deletes another checkout's bake in use (type tooling)
+- 2026-12-03 23:58 [P2-1003] tagged: lane world, look auto
+- 2026-12-04 00:01 [P2-1004] added: Baked props drawn in the game: the prop library draws a baked glb's own textures, and the intake judges them (type system)
+- 2026-12-04 00:01 [P2-1004] tagged: lane blender, look auto
+- 2026-12-04 00:01 order set: P2-1004, P2-828
