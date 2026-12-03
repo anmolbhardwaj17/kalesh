@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-03T15:18:33.178Z",
+  "updated": "2026-12-03T15:25:44.729Z",
   "phases": [
     {
       "id": "P0",
@@ -35726,6 +35726,29 @@
       "created": "2026-12-03T14:44:24.402Z",
       "type": "tooling",
       "lane": "blender"
+    },
+    {
+      "id": "P2-998",
+      "phase": "P2",
+      "title": "material_audit red on main: CP footpath kerb near detail 0.0102 under 0.011",
+      "desc": "Main checkpoint 2026-12-03 (after P2-944, P2-945, P2-826, merged in verify2 at c949bd2c8): material_audit fails twice in a row, also in the P2-825 builder's rerun: mv_footpath_cp flat road_kerb [road_b.gdshader] (kerb at -361,216,-1374.6), near detail 0.0102 under 0.011 over 171 blocks. The merges since the last green were tooling only, so find the change that moved it (git log on road_b.gdshader, the kerb mesh and the CP footpath since the last green material_audit). Fix inside the plan's rules: the detail comes from a baked or scanned kerb surface, never new shader noise; or, if the CP trial ground task already replaces this kerb, fix it there and note it. ITO flyover drive failed once under load 81 and passed on rerun: a noted load flake, not this task.",
+      "accept": [
+        "verify --only material_audit passes on the fix branch, numbers printed",
+        "no new noise in road_b.gdshader (tripwire or grep shown)",
+        "the CP footpath close shot read before and after",
+        "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
+        "A scenario or test that fails before the fix and passes after it is named, and both outputs are in the report",
+        "If the bug was seen by eye, the original view is re-shot at the same camera and passes (kept as a permanent test view)"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "bug",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-03T15:25:44.727Z",
+      "type": "bug"
     }
   ]
 }

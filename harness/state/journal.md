@@ -2746,3 +2746,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-03 20:41 [P2-831] start (attempt 1): Light calibration on the stage, behind a switch (--light-cal=on): grey ball mid grey in sun, a real step in shade
 - 2026-12-03 20:47 [P2-949] done: Intake maker classes sourced_model, blender_model, blender_bake; code_model only with --blockout and never approved; CC-BY passes only with its page and a credits line; intake.mjs counts prints the count by maker class. Verified: 68 tests, a real bollard bake recorded as blender_bake, full npm test green. 21 legacy code kinds go back to candidate (decision recorded).
 - 2026-12-03 20:48 [P2-830] start (attempt 1): Bevel and weld pass (A3), and the proof sheet: handcart, bollard_striped and barricade_water_red old beside new in four lights
+- 2026-12-03 20:55 [P2-998] added: material_audit red on main: CP footpath kerb near detail 0.0102 under 0.011 (type bug)
