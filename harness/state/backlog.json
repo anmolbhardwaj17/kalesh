@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-03T17:32:39.009Z",
+  "updated": "2026-12-03T17:33:11.749Z",
   "phases": [
     {
       "id": "P0",
@@ -35853,7 +35853,9 @@
       "kind": "feature",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "From P2-950: approving a prop now needs intake.mjs lookdev <kind> --sheet <file> --lights calibrated, which runs the reader check first. A look-dev record is not yet tied to a model version (a sheet drawn before a later model change still counts) and --lights is typed by hand; both are small follow-ups for the CP trial lane."
+      ],
       "created": "2026-12-03T17:32:27.386Z",
       "type": "prop",
       "lane": "blender",
