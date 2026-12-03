@@ -1,0 +1,1692 @@
+{
+ "_doc": "The common road set (P2-957, flow audit 2026-12-03 C.6 W1): the 14 street kinds on every Delhi road, by road class of the lane model (tools/bake/roads/model.ts CLASS_DEFAULTS; a vitest fails when a class has no row), with spacing in metres and the dated photo each rule comes from. Read by the placement layers pass on the frame tiles (W7, P2-964) through tools/bake/areas/roadset.ts roadSetFor(doc, cls, {link, divided, family}); checks checkRoadSet. kinds: per kind its code kind (game/world/props/kinds/, placed as blockout only while state is blockout), the Blender lane task that makes it, state and asset (the swap to the made model is this one row: state made, asset the library id), photos. photos: Commons file pages used as measuring references only (decisions 2026-12-04 P2-834), never shipped; delhi false marks a stand-in. classes: per road class an entry for each of the 14 kinds. Modes: line (every_m metres along the road on side, off_kerb_m from the kerb into the footpath; negative is on the carriageway side), run (a continuous line on share of the length, reach_m from a junction when near is junction), point (count at each place `at`: junction_arm, junction_corner, crossing or road_end, on share of those places; with: only where the other road is one of these classes), follow (on the poles of the kind `of`, bundles), none (why). Sides: both, alternate (both, staggered), one (the left side, the kerb of left-hand traffic), median, median_or_alternate (median on a divided road, else alternate), kerb_both. only: divided means none on a road with no median (no carriageway pair). basis: photo (read from the photo), practice (IRC, CPWD or Delhi practice), estimate (to measure later). make_order: the order the Blender lane makes the tasks in (delta M2). link: a slip road keeps only these kinds. families: the zone family (harness/data/areas/families.json K1 to K9) adjusts a kind; an adjustment replaces the class entry, never turns a none on unless it lists the class in classes (then it applies to those classes only).",
+ "version": 1,
+ "kinds": {
+  "lamp": {
+   "name": "Street lamp",
+   "code_kind": "lamp_street_pole",
+   "blender_task": "P2-842",
+   "photos": [
+    "barakhamba_2022",
+    "mathura_road_2014",
+    "knowledge_park_2021"
+   ],
+   "desc": "A steel mast with one arm at the kerb or twin arms on a median, 9 to 12 m.",
+   "state": "blockout",
+   "asset": null
+  },
+  "electric_pole": {
+   "name": "Electric pole",
+   "code_kind": "electric_pole",
+   "blender_task": "P2-837",
+   "photos": [
+    "old_delhi_bazaar_02_2026",
+    "old_delhi_2017"
+   ],
+   "desc": "The overhead LT pole of colonies and the old city, 8 to 9 m, cross arms and insulators. Absent where the supply is underground.",
+   "state": "blockout",
+   "asset": null
+  },
+  "cables": {
+   "name": "Cables",
+   "code_kind": "kit_cables",
+   "blender_task": "P2-840",
+   "photos": [
+    "old_delhi_2017",
+    "old_delhi_bazaar_06_2026"
+   ],
+   "desc": "Bundles that sag pole to pole along the road, and the drops to the fronts.",
+   "state": "blockout",
+   "asset": null
+  },
+  "electric_box": {
+   "name": "Feeder pillar box",
+   "code_kind": "electric_box",
+   "blender_task": "P2-840",
+   "photos": [
+    "old_delhi_bazaar_02_2026",
+    "old_delhi_bazaar_06_2026"
+   ],
+   "desc": "The steel LT feeder pillar on its plinth at the back of the footpath.",
+   "state": "blockout",
+   "asset": null
+  },
+  "bollard": {
+   "name": "Bollard",
+   "code_kind": "road_bollard",
+   "blender_task": "P2-835",
+   "photos": [
+    "roads_nd_10_2019",
+    "kartavya_2022"
+   ],
+   "desc": "Steel or stone posts that keep cars off a footpath end, a corner or a walk.",
+   "state": "blockout",
+   "asset": null
+  },
+  "cone": {
+   "name": "Traffic cone",
+   "code_kind": "traffic_cone",
+   "blender_task": "P2-835",
+   "photos": [
+    "traffic_cones_2026"
+   ],
+   "desc": "The Delhi Traffic Police PVC cone, only where it has a reason: a lane closure at a checkpoint.",
+   "state": "blockout",
+   "asset": null
+  },
+  "barricade": {
+   "name": "Police barricade",
+   "code_kind": "plot_barricade",
+   "blender_task": "P2-835",
+   "photos": [
+    "police_barricades_2020",
+    "kartavya_2022"
+   ],
+   "desc": "The yellow Delhi Police steel barricade, parked at the kerb of a main junction or across a lane at a checkpoint.",
+   "state": "blockout",
+   "asset": null
+  },
+  "signal": {
+   "name": "Traffic signal",
+   "code_kind": "traffic_signal",
+   "blender_task": "P2-852",
+   "photos": [
+    "barakhamba_2022"
+   ],
+   "desc": "The signal pole at each arm of a signalled junction, at the kerb, and on the median of a divided road.",
+   "state": "blockout",
+   "asset": null
+  },
+  "sign_post": {
+   "name": "Sign post",
+   "code_kind": "sign_post",
+   "blender_task": "P2-852",
+   "photos": [
+    "lal_qila_cc_2024"
+   ],
+   "desc": "A small sheet on one pole: no parking, speed, subway pointer, school.",
+   "state": "blockout",
+   "asset": null
+  },
+  "road_sign": {
+   "name": "Road name board",
+   "code_kind": "road_sign",
+   "blender_task": "P2-852",
+   "photos": [
+    "bhairon_marg_2014",
+    "haily_road_2017",
+    "roads_nd_03_2019"
+   ],
+   "desc": "The NDMC or MCD road name board on two posts, pointed end towards the road it names, at the corner of a junction.",
+   "state": "blockout",
+   "asset": null
+  },
+  "bus_stop": {
+   "name": "Bus stop",
+   "code_kind": "bus_stop",
+   "blender_task": "P2-846",
+   "photos": [
+    "mathura_road_2014",
+    "roads_nd_01_2019"
+   ],
+   "desc": "The DTC shelter on the footpath of a bus road.",
+   "state": "blockout",
+   "asset": null
+  },
+  "bin": {
+   "name": "Street bin",
+   "code_kind": "dustbin_street",
+   "blender_task": "P2-848",
+   "photos": [
+    "purana_qila_bin_2015",
+    "roads_nd_01_2019"
+   ],
+   "desc": "The green and blue Swachh Bharat bin pair at the kerb side of the footpath.",
+   "state": "blockout",
+   "asset": null
+  },
+  "railing": {
+   "name": "Kerb guard railing",
+   "code_kind": "wall_railing",
+   "blender_task": "P2-867",
+   "photos": [
+    "mathura_road_2014"
+   ],
+   "desc": "Steel pedestrian guard railing along the kerb on main roads near junctions and bus stops (the plinth wall railing of compounds belongs to the K5 wall kit, not here). The code kind is a plinth wall railing: it stands in for form until P2-867 makes the kerb rail.",
+   "state": "blockout",
+   "asset": null
+  },
+  "median_fence": {
+   "name": "Median fence",
+   "code_kind": "cc_median_fence",
+   "blender_task": "P2-867",
+   "photos": [
+    "bhairon_marg_2014"
+   ],
+   "desc": "The green mesh or grill fence on a planted median of a divided road.",
+   "state": "blockout",
+   "asset": null
+  }
+ },
+ "photos": {
+  "barakhamba_2022": {
+   "url": "https://commons.wikimedia.org/wiki/File:Barakhamba_Road_in_New_Delhi_07.jpg",
+   "title": "Barakhamba Road in New Delhi 07.jpg",
+   "date": "2022-08-30",
+   "basis": "exif",
+   "author": "Pinakpani",
+   "lic": "CC BY-SA 4.0",
+   "place": "Barakhamba Road, New Delhi (divided primary road)",
+   "delhi": true,
+   "shows": [
+    "signal",
+    "lamp"
+   ],
+   "file": "harness/design/reference/reality/traffic_signal/add_00.jpg"
+  },
+  "bhairon_marg_2014": {
+   "url": "https://commons.wikimedia.org/wiki/File:Signage_-_Bhairon_Marg_-_New_Delhi_2014-05-06_0870.JPG",
+   "title": "Signage - Bhairon Marg - New Delhi 2014-05-06 0870.JPG",
+   "date": "2014-05-06",
+   "basis": "exif",
+   "author": "Biswarup Ganguly",
+   "lic": "CC BY 3.0",
+   "place": "Bhairon Marg, New Delhi",
+   "delhi": true,
+   "shows": [
+    "road_sign",
+    "median_fence",
+    "lamp"
+   ]
+  },
+  "haily_road_2017": {
+   "url": "https://commons.wikimedia.org/wiki/File:Haily_Road_crossing,_New_Delhi.jpg",
+   "title": "Haily Road crossing, New Delhi.jpg",
+   "date": "2017-09-05",
+   "basis": "exif",
+   "author": "Pinakpani",
+   "lic": "CC BY-SA 4.0",
+   "place": "Hailey Road and KG Marg crossing, New Delhi",
+   "delhi": true,
+   "shows": [
+    "road_sign",
+    "lamp"
+   ]
+  },
+  "roads_nd_01_2019": {
+   "url": "https://commons.wikimedia.org/wiki/File:Roads_in_New_Delhi_01.jpg",
+   "title": "Roads in New Delhi 01.jpg",
+   "date": "2019-01-09",
+   "basis": "exif",
+   "author": "Pinakpani",
+   "lic": "CC BY-SA 4.0",
+   "place": "a footpath of a main road, New Delhi",
+   "delhi": true,
+   "shows": [
+    "bus_stop",
+    "bin"
+   ]
+  },
+  "roads_nd_03_2019": {
+   "url": "https://commons.wikimedia.org/wiki/File:Roads_in_New_Delhi_03.jpg",
+   "title": "Roads in New Delhi 03.jpg",
+   "date": "2019-01-09",
+   "basis": "exif",
+   "author": "Pinakpani",
+   "lic": "CC BY-SA 4.0",
+   "place": "Amrita Shergil Marg, New Delhi",
+   "delhi": true,
+   "shows": [
+    "road_sign"
+   ]
+  },
+  "roads_nd_10_2019": {
+   "url": "https://commons.wikimedia.org/wiki/File:Roads_in_New_Delhi_10.jpg",
+   "title": "Roads in New Delhi 10.jpg",
+   "date": "2019-01-09",
+   "basis": "exif",
+   "author": "Pinakpani",
+   "lic": "CC BY-SA 4.0",
+   "place": "a footpath by the College of Art, Tilak Marg, New Delhi",
+   "delhi": true,
+   "shows": [
+    "bollard",
+    "road_sign"
+   ]
+  },
+  "kartavya_2022": {
+   "url": "https://commons.wikimedia.org/wiki/File:Kartavya_Path_in_the_evening_in_New_Delhi_08.jpg",
+   "title": "Kartavya Path in the evening in New Delhi 08.jpg",
+   "date": "2022-09-12",
+   "basis": "exif",
+   "author": "Pinakpani",
+   "lic": "CC BY-SA 4.0",
+   "place": "Kartavya Path, New Delhi",
+   "delhi": true,
+   "shows": [
+    "bollard",
+    "barricade",
+    "lamp",
+    "road_sign"
+   ]
+  },
+  "knowledge_park_2021": {
+   "url": "https://commons.wikimedia.org/wiki/File:Knowledge_Park_3_night_view.jpg",
+   "title": "Knowledge Park 3 night view.jpg",
+   "date": "2021-03-05",
+   "basis": "stated",
+   "author": "Derivator2017",
+   "lic": "CC BY 4.0",
+   "place": "Knowledge Park III, Greater Noida (NCR), an institutional road at night",
+   "delhi": true,
+   "shows": [
+    "lamp",
+    "electric_pole"
+   ]
+  },
+  "old_delhi_bazaar_02_2026": {
+   "url": "https://commons.wikimedia.org/wiki/File:02_-_Old_Delhi_Bazaar.jpg",
+   "title": "02 - Old Delhi Bazaar.jpg",
+   "date": "2026-02-07",
+   "basis": "exif",
+   "author": "Misa.stefanovic.07",
+   "lic": "CC BY-SA 4.0",
+   "place": "a bazaar street of Old Delhi",
+   "delhi": true,
+   "shows": [
+    "electric_pole",
+    "cables",
+    "electric_box"
+   ],
+   "file": "harness/design/reference/reality/electric_box/add_01.jpg"
+  },
+  "old_delhi_bazaar_06_2026": {
+   "url": "https://commons.wikimedia.org/wiki/File:06_-_Old_Delhi_Bazaar.jpg",
+   "title": "06 - Old Delhi Bazaar.jpg",
+   "date": "2026-02-07",
+   "basis": "exif",
+   "author": "Misa.stefanovic.07",
+   "lic": "CC BY-SA 4.0",
+   "place": "a bazaar street of Old Delhi",
+   "delhi": true,
+   "shows": [
+    "electric_box",
+    "cables"
+   ],
+   "file": "harness/design/reference/reality/electric_box/add_00.jpg"
+  },
+  "old_delhi_2017": {
+   "url": "https://commons.wikimedia.org/wiki/File:Old_delhi.jpg",
+   "title": "Old delhi.jpg",
+   "date": "2017-06-19",
+   "basis": "exif",
+   "author": "Amandeep singh jaryal",
+   "lic": "CC BY-SA 4.0",
+   "place": "a lane of Old Delhi",
+   "delhi": true,
+   "shows": [
+    "cables",
+    "electric_pole"
+   ],
+   "file": "harness/design/reference/reality/kit_cables/00.jpg"
+  },
+  "police_barricades_2020": {
+   "url": "https://commons.wikimedia.org/wiki/File:Graffiti_on_police_barricades_no_nrc_caa_road_blocked_for_protesters_who_have_been_sitting_for_over_three_weeks_in_background_New_Delhi_7_Jan_2020.jpg",
+   "title": "Graffiti on police barricades ... New Delhi 7 Jan 2020.jpg",
+   "date": "2020-01-07",
+   "basis": "exif",
+   "author": "DiplomatTesterMan",
+   "lic": "CC BY-SA 4.0",
+   "place": "a main road closed by Delhi Police barricades, New Delhi",
+   "delhi": true,
+   "shows": [
+    "barricade"
+   ],
+   "file": "harness/design/reference/reality/plot_barricade/00.jpg"
+  },
+  "mathura_road_2014": {
+   "url": "https://commons.wikimedia.org/wiki/File:Bus_Shelter_-_National_Stadium_-_Mathura_Road_-_New_Delhi_2014-05-13_2741.JPG",
+   "title": "Bus Shelter - National Stadium - Mathura Road - New Delhi 2014-05-13 2741.JPG",
+   "date": "2014-05-13",
+   "basis": "exif",
+   "author": "Biswarup Ganguly",
+   "lic": "CC BY 3.0",
+   "place": "Mathura Road at National Stadium, New Delhi (trunk road)",
+   "delhi": true,
+   "shows": [
+    "bus_stop",
+    "railing",
+    "lamp"
+   ],
+   "file": "harness/design/reference/reality/bus_stop/05.jpg"
+  },
+  "purana_qila_bin_2015": {
+   "url": "https://commons.wikimedia.org/wiki/File:Delhi_Purana_Kila_-_bin_(29318137037).jpg",
+   "title": "Delhi Purana Kila - bin (29318137037).jpg",
+   "date": "2015-11-07",
+   "basis": "exif",
+   "author": "juggadery",
+   "lic": "CC BY-SA 2.0",
+   "place": "Purana Qila, New Delhi",
+   "delhi": true,
+   "shows": [
+    "bin"
+   ],
+   "file": "harness/design/reference/reality/dustbin_street/add_01.jpg"
+  },
+  "lal_qila_cc_2024": {
+   "url": "https://commons.wikimedia.org/wiki/File:Lal_qila_from_chandni_chowk.jpg",
+   "title": "Lal qila from chandni chowk.jpg",
+   "date": "2024-11-06",
+   "basis": "exif",
+   "author": "Krishnav25",
+   "lic": "CC0",
+   "place": "Chandni Chowk towards Lal Qila, Old Delhi (the subway pointer sign post)",
+   "delhi": true,
+   "shows": [
+    "sign_post"
+   ],
+   "file": "harness/design/target/PD-01/day_p1_lal-qila-from-chandni-chowk.jpg"
+  },
+  "traffic_cones_2026": {
+   "url": "https://commons.wikimedia.org/wiki/File:Traffic_Cones.jpg",
+   "title": "Traffic Cones.jpg",
+   "date": "2026-09-12",
+   "basis": "exif",
+   "author": "Eunosfire986",
+   "lic": "CC0",
+   "place": "not stated (not Delhi): the form of a PVC cone only; no dated Delhi or NCR cone photo under CC0, CC BY or CC BY-SA was found on Commons (2026-12-04 searches)",
+   "delhi": false,
+   "shows": [
+    "cone"
+   ],
+   "file": "harness/design/reference/reality/traffic_cone/01.jpg"
+  }
+ },
+ "classes": {
+  "motorway": {
+   "why": "Expressways and the grade separated corridors (DND, Barapullah): lamps on the median, no footpath, nothing for walkers.",
+   "kinds": {
+    "lamp": {
+     "mode": "line",
+     "every_m": 40,
+     "side": "median_or_alternate",
+     "off_kerb_m": 0.6,
+     "basis": "practice",
+     "photo": "barakhamba_2022",
+     "why": "IRC and CPWD street lighting practice: spacing about 3 to 3.5 times the mounting height (9 m on minor roads, 10 to 12 m on main roads); twin-arm 12 m masts on the median"
+    },
+    "electric_pole": {
+     "mode": "none",
+     "why": "supply underground or on its own line away from an expressway"
+    },
+    "cables": {
+     "mode": "none",
+     "why": "no poles"
+    },
+    "electric_box": {
+     "mode": "none",
+     "why": "no footpath"
+    },
+    "bollard": {
+     "mode": "none",
+     "why": "no footpath ends"
+    },
+    "cone": {
+     "mode": "none",
+     "why": "no checkpoints on an expressway at the common level"
+    },
+    "barricade": {
+     "mode": "none",
+     "why": "no junctions at grade"
+    },
+    "signal": {
+     "mode": "none",
+     "why": "grade separated: no signals"
+    },
+    "sign_post": {
+     "mode": "line",
+     "every_m": 500,
+     "side": "one",
+     "off_kerb_m": 0.8,
+     "basis": "estimate",
+     "photo": "lal_qila_cc_2024",
+     "why": "speed and lane signs at the verge"
+    },
+    "road_sign": {
+     "mode": "point",
+     "at": "junction_arm",
+     "count": 1,
+     "share": 1,
+     "basis": "practice",
+     "photo": "haily_road_2017",
+     "why": "one direction board before each exit"
+    },
+    "bus_stop": {
+     "mode": "none",
+     "why": "no buses stop on an expressway"
+    },
+    "bin": {
+     "mode": "none",
+     "why": "no footpath"
+    },
+    "railing": {
+     "mode": "none",
+     "why": "the crash barrier is a road mesh part, not a road set kind"
+    },
+    "median_fence": {
+     "mode": "run",
+     "share": 0.9,
+     "side": "median",
+     "basis": "estimate",
+     "photo": "bhairon_marg_2014",
+     "why": "a fence on most of the median to stop walkers crossing",
+     "only": "divided"
+    }
+   }
+  },
+  "trunk": {
+   "why": "Ring Road, Mathura Road, the radial highways: busy, divided, DTC routes, Delhi Police at the big junctions.",
+   "kinds": {
+    "lamp": {
+     "mode": "line",
+     "every_m": 35,
+     "side": "median_or_alternate",
+     "off_kerb_m": 0.6,
+     "basis": "practice",
+     "photo": "barakhamba_2022",
+     "why": "IRC and CPWD street lighting practice: spacing about 3 to 3.5 times the mounting height (9 m on minor roads, 10 to 12 m on main roads); twin-arm masts on the median of a divided road (Barakhamba Road)"
+    },
+    "electric_pole": {
+     "mode": "none",
+     "why": "supply underground on the arterial roads (no overhead lines on Barakhamba Road or Mathura Road in the photos)"
+    },
+    "cables": {
+     "mode": "none",
+     "why": "no poles"
+    },
+    "electric_box": {
+     "mode": "line",
+     "every_m": 250,
+     "side": "one",
+     "off_kerb_m": 3,
+     "basis": "estimate",
+     "photo": "old_delhi_bazaar_02_2026",
+     "why": "feeder pillars at the back of the footpath for the underground supply"
+    },
+    "bollard": {
+     "mode": "point",
+     "at": "junction_corner",
+     "count": 4,
+     "share": 1,
+     "basis": "photo",
+     "photo": "roads_nd_10_2019",
+     "why": "a short row where each footpath ends at a corner or crossing (Tilak Marg photo: 3 to 5 posts)"
+    },
+    "cone": {
+     "mode": "point",
+     "at": "junction_arm",
+     "count": 3,
+     "share": 0.05,
+     "basis": "estimate",
+     "photo": "traffic_cones_2026",
+     "why": "a lane closure at a police checkpoint on about one arm in 20"
+    },
+    "barricade": {
+     "mode": "point",
+     "at": "junction_arm",
+     "count": 2,
+     "share": 0.15,
+     "basis": "photo",
+     "photo": "police_barricades_2020",
+     "why": "Delhi Police barricades parked at the kerb of about one arm in 7 of the big junctions"
+    },
+    "signal": {
+     "mode": "point",
+     "at": "junction_arm",
+     "count": 1,
+     "share": 1,
+     "basis": "photo",
+     "photo": "barakhamba_2022",
+     "why": "one pole per arm at the kerb, one more on the median of a divided road",
+     "with": [
+      "trunk",
+      "primary",
+      "secondary"
+     ]
+    },
+    "sign_post": {
+     "mode": "line",
+     "every_m": 200,
+     "side": "alternate",
+     "off_kerb_m": 0.5,
+     "basis": "estimate",
+     "photo": "lal_qila_cc_2024",
+     "why": "no parking, speed and subway signs along the kerb"
+    },
+    "road_sign": {
+     "mode": "point",
+     "at": "junction_arm",
+     "count": 1,
+     "share": 1,
+     "basis": "photo",
+     "photo": "bhairon_marg_2014",
+     "why": "a road name board at the corner of each arm of a named road"
+    },
+    "bus_stop": {
+     "mode": "line",
+     "every_m": 500,
+     "side": "alternate",
+     "off_kerb_m": 2,
+     "basis": "practice",
+     "photo": "mathura_road_2014",
+     "why": "DTC stops about 500 m apart on a bus road, staggered across the road"
+    },
+    "bin": {
+     "mode": "line",
+     "every_m": 100,
+     "side": "alternate",
+     "off_kerb_m": 0.6,
+     "basis": "estimate",
+     "photo": "purana_qila_bin_2015",
+     "why": "a bin pair at the kerb side of the footpath"
+    },
+    "railing": {
+     "mode": "run",
+     "share": 0.25,
+     "side": "kerb_both",
+     "basis": "photo",
+     "photo": "mathura_road_2014",
+     "why": "kerb guard railing for 30 m each side of a junction and along a bus stop",
+     "near": "junction",
+     "reach_m": 30
+    },
+    "median_fence": {
+     "mode": "run",
+     "share": 0.8,
+     "side": "median",
+     "basis": "photo",
+     "photo": "bhairon_marg_2014",
+     "why": "a green mesh fence on most of a planted median",
+     "only": "divided"
+    }
+   }
+  },
+  "primary": {
+   "why": "The main arterial roads (Barakhamba Road, KG Marg): divided or wide, lamps, signals, DTC routes.",
+   "kinds": {
+    "lamp": {
+     "mode": "line",
+     "every_m": 35,
+     "side": "median_or_alternate",
+     "off_kerb_m": 0.6,
+     "basis": "practice",
+     "photo": "barakhamba_2022",
+     "why": "IRC and CPWD street lighting practice: spacing about 3 to 3.5 times the mounting height (9 m on minor roads, 10 to 12 m on main roads)"
+    },
+    "electric_pole": {
+     "mode": "none",
+     "why": "supply underground on the arterial roads"
+    },
+    "cables": {
+     "mode": "none",
+     "why": "no poles"
+    },
+    "electric_box": {
+     "mode": "line",
+     "every_m": 250,
+     "side": "one",
+     "off_kerb_m": 3,
+     "basis": "estimate",
+     "photo": "old_delhi_bazaar_02_2026",
+     "why": "feeder pillars at the back of the footpath"
+    },
+    "bollard": {
+     "mode": "point",
+     "at": "junction_corner",
+     "count": 4,
+     "share": 1,
+     "basis": "photo",
+     "photo": "roads_nd_10_2019",
+     "why": "a short row where each footpath ends"
+    },
+    "cone": {
+     "mode": "point",
+     "at": "junction_arm",
+     "count": 3,
+     "share": 0.05,
+     "basis": "estimate",
+     "photo": "traffic_cones_2026",
+     "why": "a checkpoint lane closure on about one arm in 20"
+    },
+    "barricade": {
+     "mode": "point",
+     "at": "junction_arm",
+     "count": 2,
+     "share": 0.15,
+     "basis": "photo",
+     "photo": "police_barricades_2020",
+     "why": "barricades parked at the kerb of about one arm in 7"
+    },
+    "signal": {
+     "mode": "point",
+     "at": "junction_arm",
+     "count": 1,
+     "share": 1,
+     "basis": "photo",
+     "photo": "barakhamba_2022",
+     "why": "one pole per arm at the kerb, one more on the median of a divided road",
+     "with": [
+      "trunk",
+      "primary",
+      "secondary"
+     ]
+    },
+    "sign_post": {
+     "mode": "line",
+     "every_m": 200,
+     "side": "alternate",
+     "off_kerb_m": 0.5,
+     "basis": "estimate",
+     "photo": "lal_qila_cc_2024",
+     "why": "no parking, speed and subway signs"
+    },
+    "road_sign": {
+     "mode": "point",
+     "at": "junction_arm",
+     "count": 1,
+     "share": 1,
+     "basis": "photo",
+     "photo": "haily_road_2017",
+     "why": "a road name board at the corner of each arm"
+    },
+    "bus_stop": {
+     "mode": "line",
+     "every_m": 500,
+     "side": "alternate",
+     "off_kerb_m": 2,
+     "basis": "practice",
+     "photo": "mathura_road_2014",
+     "why": "DTC stops about 500 m apart"
+    },
+    "bin": {
+     "mode": "line",
+     "every_m": 80,
+     "side": "alternate",
+     "off_kerb_m": 0.6,
+     "basis": "estimate",
+     "photo": "purana_qila_bin_2015",
+     "why": "a bin pair at the kerb side of the footpath"
+    },
+    "railing": {
+     "mode": "run",
+     "share": 0.2,
+     "side": "kerb_both",
+     "basis": "photo",
+     "photo": "mathura_road_2014",
+     "why": "kerb guard railing near junctions and bus stops",
+     "near": "junction",
+     "reach_m": 30
+    },
+    "median_fence": {
+     "mode": "run",
+     "share": 0.7,
+     "side": "median",
+     "basis": "photo",
+     "photo": "bhairon_marg_2014",
+     "why": "a mesh fence on the planted median",
+     "only": "divided"
+    }
+   }
+  },
+  "secondary": {
+   "why": "The district main roads: often divided, signals at the main crossings, DTC routes; overhead poles where the colony behind has them.",
+   "kinds": {
+    "lamp": {
+     "mode": "line",
+     "every_m": 35,
+     "side": "median_or_alternate",
+     "off_kerb_m": 0.6,
+     "basis": "practice",
+     "photo": "haily_road_2017",
+     "why": "IRC and CPWD street lighting practice: spacing about 3 to 3.5 times the mounting height (9 m on minor roads, 10 to 12 m on main roads)"
+    },
+    "electric_pole": {
+     "mode": "line",
+     "every_m": 45,
+     "side": "one",
+     "off_kerb_m": 0.4,
+     "basis": "practice",
+     "photo": "knowledge_park_2021",
+     "why": "LT spans of 40 to 50 m along one side where the line is overhead"
+    },
+    "cables": {
+     "mode": "follow",
+     "of": "electric_pole",
+     "bundles": 2,
+     "basis": "photo",
+     "photo": "old_delhi_2017",
+     "why": "two bundles pole to pole on a main road"
+    },
+    "electric_box": {
+     "mode": "line",
+     "every_m": 200,
+     "side": "one",
+     "off_kerb_m": 3,
+     "basis": "estimate",
+     "photo": "old_delhi_bazaar_02_2026",
+     "why": "feeder pillars at the back of the footpath"
+    },
+    "bollard": {
+     "mode": "point",
+     "at": "junction_corner",
+     "count": 3,
+     "share": 1,
+     "basis": "photo",
+     "photo": "roads_nd_10_2019",
+     "why": "a short row where each footpath ends"
+    },
+    "cone": {
+     "mode": "point",
+     "at": "junction_arm",
+     "count": 2,
+     "share": 0.03,
+     "basis": "estimate",
+     "photo": "traffic_cones_2026",
+     "why": "a rare checkpoint"
+    },
+    "barricade": {
+     "mode": "point",
+     "at": "junction_arm",
+     "count": 2,
+     "share": 0.1,
+     "basis": "photo",
+     "photo": "police_barricades_2020",
+     "why": "barricades at the kerb of about one arm in 10"
+    },
+    "signal": {
+     "mode": "point",
+     "at": "junction_arm",
+     "count": 1,
+     "share": 1,
+     "basis": "photo",
+     "photo": "barakhamba_2022",
+     "why": "signals where it meets a road of its class or above",
+     "with": [
+      "trunk",
+      "primary",
+      "secondary"
+     ]
+    },
+    "sign_post": {
+     "mode": "line",
+     "every_m": 250,
+     "side": "alternate",
+     "off_kerb_m": 0.5,
+     "basis": "estimate",
+     "photo": "lal_qila_cc_2024",
+     "why": "no parking and speed signs"
+    },
+    "road_sign": {
+     "mode": "point",
+     "at": "junction_arm",
+     "count": 1,
+     "share": 1,
+     "basis": "photo",
+     "photo": "roads_nd_03_2019",
+     "why": "a road name board at the corner of each arm"
+    },
+    "bus_stop": {
+     "mode": "line",
+     "every_m": 600,
+     "side": "alternate",
+     "off_kerb_m": 2,
+     "basis": "practice",
+     "photo": "roads_nd_01_2019",
+     "why": "DTC stops 500 to 700 m apart"
+    },
+    "bin": {
+     "mode": "line",
+     "every_m": 80,
+     "side": "alternate",
+     "off_kerb_m": 0.6,
+     "basis": "estimate",
+     "photo": "purana_qila_bin_2015",
+     "why": "a bin pair at the kerb side"
+    },
+    "railing": {
+     "mode": "run",
+     "share": 0.1,
+     "side": "kerb_both",
+     "basis": "photo",
+     "photo": "mathura_road_2014",
+     "why": "kerb guard railing at the busiest junctions",
+     "near": "junction",
+     "reach_m": 20
+    },
+    "median_fence": {
+     "mode": "run",
+     "share": 0.5,
+     "side": "median",
+     "basis": "photo",
+     "photo": "bhairon_marg_2014",
+     "why": "a fence on half of a planted median",
+     "only": "divided"
+    }
+   }
+  },
+  "tertiary": {
+   "why": "Colony main roads and market approaches: lamps on one side, overhead poles, a few bus routes.",
+   "kinds": {
+    "lamp": {
+     "mode": "line",
+     "every_m": 35,
+     "side": "one",
+     "off_kerb_m": 0.5,
+     "basis": "practice",
+     "photo": "knowledge_park_2021",
+     "why": "IRC and CPWD street lighting practice: spacing about 3 to 3.5 times the mounting height (9 m on minor roads, 10 to 12 m on main roads)"
+    },
+    "electric_pole": {
+     "mode": "line",
+     "every_m": 40,
+     "side": "one",
+     "off_kerb_m": 0.4,
+     "basis": "practice",
+     "photo": "old_delhi_bazaar_02_2026",
+     "why": "LT spans of about 40 m"
+    },
+    "cables": {
+     "mode": "follow",
+     "of": "electric_pole",
+     "bundles": 2,
+     "basis": "photo",
+     "photo": "old_delhi_2017",
+     "why": "two bundles pole to pole"
+    },
+    "electric_box": {
+     "mode": "line",
+     "every_m": 200,
+     "side": "one",
+     "off_kerb_m": 2.5,
+     "basis": "estimate",
+     "photo": "old_delhi_bazaar_02_2026",
+     "why": "feeder pillars at the back of the footpath or the wall"
+    },
+    "bollard": {
+     "mode": "point",
+     "at": "junction_corner",
+     "count": 2,
+     "share": 0.5,
+     "basis": "estimate",
+     "photo": "roads_nd_10_2019",
+     "why": "posts at half of the footpath ends"
+    },
+    "cone": {
+     "mode": "none",
+     "why": "no checkpoints at the common level"
+    },
+    "barricade": {
+     "mode": "point",
+     "at": "junction_arm",
+     "count": 1,
+     "share": 0.05,
+     "basis": "estimate",
+     "photo": "police_barricades_2020",
+     "why": "one barricade left at the kerb of about one arm in 20"
+    },
+    "signal": {
+     "mode": "point",
+     "at": "junction_arm",
+     "count": 1,
+     "share": 1,
+     "basis": "practice",
+     "photo": "barakhamba_2022",
+     "why": "signals only where it meets a main road",
+     "with": [
+      "trunk",
+      "primary",
+      "secondary"
+     ]
+    },
+    "sign_post": {
+     "mode": "line",
+     "every_m": 300,
+     "side": "one",
+     "off_kerb_m": 0.5,
+     "basis": "estimate",
+     "photo": "lal_qila_cc_2024",
+     "why": "speed breaker and school signs"
+    },
+    "road_sign": {
+     "mode": "point",
+     "at": "junction_arm",
+     "count": 1,
+     "share": 1,
+     "basis": "photo",
+     "photo": "roads_nd_03_2019",
+     "why": "a road name board at the corner of each arm"
+    },
+    "bus_stop": {
+     "mode": "line",
+     "every_m": 800,
+     "side": "alternate",
+     "off_kerb_m": 2,
+     "basis": "estimate",
+     "photo": "roads_nd_01_2019",
+     "why": "some colony main roads carry a DTC route"
+    },
+    "bin": {
+     "mode": "line",
+     "every_m": 100,
+     "side": "alternate",
+     "off_kerb_m": 0.5,
+     "basis": "estimate",
+     "photo": "purana_qila_bin_2015",
+     "why": "a bin pair at the kerb side"
+    },
+    "railing": {
+     "mode": "none",
+     "why": "no guard railing on a colony road"
+    },
+    "median_fence": {
+     "mode": "run",
+     "share": 0.3,
+     "side": "median",
+     "basis": "estimate",
+     "photo": "bhairon_marg_2014",
+     "why": "a fence on a third of a median where it has one",
+     "only": "divided"
+    }
+   }
+  },
+  "unclassified": {
+   "why": "Minor through roads: poles and lamps on one side, little else.",
+   "kinds": {
+    "lamp": {
+     "mode": "line",
+     "every_m": 40,
+     "side": "one",
+     "off_kerb_m": 0.4,
+     "basis": "practice",
+     "photo": "knowledge_park_2021",
+     "why": "IRC and CPWD street lighting practice: spacing about 3 to 3.5 times the mounting height (9 m on minor roads, 10 to 12 m on main roads)"
+    },
+    "electric_pole": {
+     "mode": "line",
+     "every_m": 35,
+     "side": "one",
+     "off_kerb_m": 0.4,
+     "basis": "practice",
+     "photo": "old_delhi_bazaar_02_2026",
+     "why": "LT spans of 30 to 40 m"
+    },
+    "cables": {
+     "mode": "follow",
+     "of": "electric_pole",
+     "bundles": 2,
+     "basis": "photo",
+     "photo": "old_delhi_2017",
+     "why": "two bundles pole to pole"
+    },
+    "electric_box": {
+     "mode": "line",
+     "every_m": 150,
+     "side": "one",
+     "off_kerb_m": 0.3,
+     "basis": "estimate",
+     "photo": "old_delhi_bazaar_02_2026",
+     "why": "a feeder pillar against the wall"
+    },
+    "bollard": {
+     "mode": "none",
+     "why": "no footpath ends to guard"
+    },
+    "cone": {
+     "mode": "none",
+     "why": "no checkpoints"
+    },
+    "barricade": {
+     "mode": "none",
+     "why": "no police at a minor road"
+    },
+    "signal": {
+     "mode": "none",
+     "why": "not signalled"
+    },
+    "sign_post": {
+     "mode": "none",
+     "why": "no signs at the common level"
+    },
+    "road_sign": {
+     "mode": "point",
+     "at": "junction_arm",
+     "count": 1,
+     "share": 0.5,
+     "basis": "estimate",
+     "photo": "roads_nd_03_2019",
+     "why": "a board at half of the junction arms"
+    },
+    "bus_stop": {
+     "mode": "none",
+     "why": "no bus route"
+    },
+    "bin": {
+     "mode": "line",
+     "every_m": 150,
+     "side": "one",
+     "off_kerb_m": 0.4,
+     "basis": "estimate",
+     "photo": "purana_qila_bin_2015",
+     "why": "a bin pair at the edge"
+    },
+    "railing": {
+     "mode": "none",
+     "why": "no guard railing"
+    },
+    "median_fence": {
+     "mode": "none",
+     "why": "no median"
+    }
+   }
+  },
+  "residential": {
+   "why": "Colony streets: overhead poles with cables, a lamp on one side, a feeder pillar on the block, block name boards.",
+   "kinds": {
+    "lamp": {
+     "mode": "line",
+     "every_m": 40,
+     "side": "one",
+     "off_kerb_m": 0.4,
+     "basis": "practice",
+     "photo": "knowledge_park_2021",
+     "why": "IRC and CPWD street lighting practice: spacing about 3 to 3.5 times the mounting height (9 m on minor roads, 10 to 12 m on main roads)"
+    },
+    "electric_pole": {
+     "mode": "line",
+     "every_m": 35,
+     "side": "one",
+     "off_kerb_m": 0.4,
+     "basis": "practice",
+     "photo": "old_delhi_bazaar_02_2026",
+     "why": "LT spans of 30 to 40 m"
+    },
+    "cables": {
+     "mode": "follow",
+     "of": "electric_pole",
+     "bundles": 3,
+     "basis": "photo",
+     "photo": "old_delhi_2017",
+     "why": "three bundles: power, cable TV and internet"
+    },
+    "electric_box": {
+     "mode": "line",
+     "every_m": 150,
+     "side": "one",
+     "off_kerb_m": 0.3,
+     "basis": "estimate",
+     "photo": "old_delhi_bazaar_02_2026",
+     "why": "a feeder pillar against a boundary wall"
+    },
+    "bollard": {
+     "mode": "none",
+     "why": "no footpath ends to guard"
+    },
+    "cone": {
+     "mode": "none",
+     "why": "no checkpoints"
+    },
+    "barricade": {
+     "mode": "none",
+     "why": "colony gates belong to the K5 wall kit, not the road set"
+    },
+    "signal": {
+     "mode": "none",
+     "why": "not signalled"
+    },
+    "sign_post": {
+     "mode": "none",
+     "why": "no signs at the common level"
+    },
+    "road_sign": {
+     "mode": "point",
+     "at": "junction_arm",
+     "count": 1,
+     "share": 0.5,
+     "basis": "estimate",
+     "photo": "roads_nd_03_2019",
+     "why": "block name boards at half of the arms"
+    },
+    "bus_stop": {
+     "mode": "none",
+     "why": "no bus route"
+    },
+    "bin": {
+     "mode": "line",
+     "every_m": 150,
+     "side": "one",
+     "off_kerb_m": 0.4,
+     "basis": "estimate",
+     "photo": "purana_qila_bin_2015",
+     "why": "a bin pair at the edge"
+    },
+    "railing": {
+     "mode": "none",
+     "why": "no guard railing"
+    },
+    "median_fence": {
+     "mode": "none",
+     "why": "no median"
+    }
+   }
+  },
+  "living_street": {
+   "why": "Galis and shared lanes: poles and cables close together, a lamp on a wall bracket every few houses.",
+   "kinds": {
+    "lamp": {
+     "mode": "line",
+     "every_m": 30,
+     "side": "one",
+     "off_kerb_m": 0.2,
+     "basis": "estimate",
+     "photo": "knowledge_park_2021",
+     "why": "short spans in a narrow lane"
+    },
+    "electric_pole": {
+     "mode": "line",
+     "every_m": 25,
+     "side": "one",
+     "off_kerb_m": 0.2,
+     "basis": "photo",
+     "photo": "old_delhi_bazaar_02_2026",
+     "why": "poles close together in the old city lanes"
+    },
+    "cables": {
+     "mode": "follow",
+     "of": "electric_pole",
+     "bundles": 4,
+     "basis": "photo",
+     "photo": "old_delhi_2017",
+     "why": "the old city tangle: four bundles and the drops"
+    },
+    "electric_box": {
+     "mode": "line",
+     "every_m": 100,
+     "side": "one",
+     "off_kerb_m": 0.2,
+     "basis": "photo",
+     "photo": "old_delhi_bazaar_06_2026",
+     "why": "a feeder pillar against a front"
+    },
+    "bollard": {
+     "mode": "point",
+     "at": "road_end",
+     "count": 3,
+     "share": 0.3,
+     "basis": "estimate",
+     "photo": "roads_nd_10_2019",
+     "why": "posts where a lane is shut to cars"
+    },
+    "cone": {
+     "mode": "none",
+     "why": "no checkpoints"
+    },
+    "barricade": {
+     "mode": "none",
+     "why": "no police"
+    },
+    "signal": {
+     "mode": "none",
+     "why": "not signalled"
+    },
+    "sign_post": {
+     "mode": "none",
+     "why": "no signs"
+    },
+    "road_sign": {
+     "mode": "none",
+     "why": "no boards in a gali"
+    },
+    "bus_stop": {
+     "mode": "none",
+     "why": "no bus route"
+    },
+    "bin": {
+     "mode": "line",
+     "every_m": 60,
+     "side": "one",
+     "off_kerb_m": 0.2,
+     "basis": "estimate",
+     "photo": "purana_qila_bin_2015",
+     "why": "a bin pair every few fronts"
+    },
+    "railing": {
+     "mode": "none",
+     "why": "no room"
+    },
+    "median_fence": {
+     "mode": "none",
+     "why": "no median"
+    }
+   }
+  },
+  "service": {
+   "why": "Service lanes, parking aisles and driveways: a lamp now and then, nothing for traffic.",
+   "kinds": {
+    "lamp": {
+     "mode": "line",
+     "every_m": 50,
+     "side": "one",
+     "off_kerb_m": 0.4,
+     "basis": "estimate",
+     "photo": "knowledge_park_2021",
+     "why": "a lamp on long spans"
+    },
+    "electric_pole": {
+     "mode": "line",
+     "every_m": 40,
+     "side": "one",
+     "off_kerb_m": 0.4,
+     "basis": "estimate",
+     "photo": "old_delhi_bazaar_02_2026",
+     "why": "poles where a service lane runs behind houses"
+    },
+    "cables": {
+     "mode": "follow",
+     "of": "electric_pole",
+     "bundles": 2,
+     "basis": "photo",
+     "photo": "old_delhi_2017",
+     "why": "two bundles pole to pole"
+    },
+    "electric_box": {
+     "mode": "none",
+     "why": "the feeder pillars stand on the road in front"
+    },
+    "bollard": {
+     "mode": "point",
+     "at": "road_end",
+     "count": 3,
+     "share": 0.2,
+     "basis": "estimate",
+     "photo": "roads_nd_10_2019",
+     "why": "posts where a lane is shut to cars"
+    },
+    "cone": {
+     "mode": "none",
+     "why": "no checkpoints"
+    },
+    "barricade": {
+     "mode": "none",
+     "why": "no police"
+    },
+    "signal": {
+     "mode": "none",
+     "why": "not signalled"
+    },
+    "sign_post": {
+     "mode": "none",
+     "why": "no signs"
+    },
+    "road_sign": {
+     "mode": "none",
+     "why": "no boards"
+    },
+    "bus_stop": {
+     "mode": "none",
+     "why": "no bus route"
+    },
+    "bin": {
+     "mode": "none",
+     "why": "the bins stand on the road in front"
+    },
+    "railing": {
+     "mode": "none",
+     "why": "no guard railing"
+    },
+    "median_fence": {
+     "mode": "none",
+     "why": "no median"
+    }
+   }
+  },
+  "pedestrian": {
+   "why": "Walks, plazas and market lanes shut to cars: bollards at the ends, heritage lamps, bins.",
+   "kinds": {
+    "lamp": {
+     "mode": "line",
+     "every_m": 25,
+     "side": "both",
+     "off_kerb_m": 0.5,
+     "basis": "photo",
+     "photo": "kartavya_2022",
+     "why": "lamps close together on a walk (Kartavya Path)"
+    },
+    "electric_pole": {
+     "mode": "none",
+     "why": "a walk has its supply underground"
+    },
+    "cables": {
+     "mode": "none",
+     "why": "no poles"
+    },
+    "electric_box": {
+     "mode": "line",
+     "every_m": 150,
+     "side": "one",
+     "off_kerb_m": 0.3,
+     "basis": "estimate",
+     "photo": "old_delhi_bazaar_02_2026",
+     "why": "a feeder pillar at the edge"
+    },
+    "bollard": {
+     "mode": "point",
+     "at": "road_end",
+     "count": 5,
+     "share": 1,
+     "basis": "photo",
+     "photo": "kartavya_2022",
+     "why": "a row of posts where the walk meets a road"
+    },
+    "cone": {
+     "mode": "none",
+     "why": "no traffic"
+    },
+    "barricade": {
+     "mode": "point",
+     "at": "road_end",
+     "count": 2,
+     "share": 0.2,
+     "basis": "photo",
+     "photo": "kartavya_2022",
+     "why": "barricades left at a fifth of the walk ends"
+    },
+    "signal": {
+     "mode": "none",
+     "why": "no traffic"
+    },
+    "sign_post": {
+     "mode": "line",
+     "every_m": 150,
+     "side": "one",
+     "off_kerb_m": 0.5,
+     "basis": "estimate",
+     "photo": "lal_qila_cc_2024",
+     "why": "pointers and notices"
+    },
+    "road_sign": {
+     "mode": "point",
+     "at": "road_end",
+     "count": 1,
+     "share": 0.5,
+     "basis": "photo",
+     "photo": "kartavya_2022",
+     "why": "a name board at half of the walk ends"
+    },
+    "bus_stop": {
+     "mode": "none",
+     "why": "no bus route"
+    },
+    "bin": {
+     "mode": "line",
+     "every_m": 40,
+     "side": "alternate",
+     "off_kerb_m": 0.5,
+     "basis": "estimate",
+     "photo": "purana_qila_bin_2015",
+     "why": "bins close together where people walk"
+    },
+    "railing": {
+     "mode": "none",
+     "why": "no traffic to guard against"
+    },
+    "median_fence": {
+     "mode": "none",
+     "why": "no median"
+    }
+   }
+  },
+  "road": {
+   "why": "A road with no class in the data: treated as a residential street.",
+   "kinds": {
+    "lamp": {
+     "mode": "line",
+     "every_m": 40,
+     "side": "one",
+     "off_kerb_m": 0.4,
+     "basis": "practice",
+     "photo": "knowledge_park_2021",
+     "why": "IRC and CPWD street lighting practice: spacing about 3 to 3.5 times the mounting height (9 m on minor roads, 10 to 12 m on main roads)"
+    },
+    "electric_pole": {
+     "mode": "line",
+     "every_m": 35,
+     "side": "one",
+     "off_kerb_m": 0.4,
+     "basis": "practice",
+     "photo": "old_delhi_bazaar_02_2026",
+     "why": "LT spans of 30 to 40 m"
+    },
+    "cables": {
+     "mode": "follow",
+     "of": "electric_pole",
+     "bundles": 3,
+     "basis": "photo",
+     "photo": "old_delhi_2017",
+     "why": "three bundles: power, cable TV and internet"
+    },
+    "electric_box": {
+     "mode": "line",
+     "every_m": 150,
+     "side": "one",
+     "off_kerb_m": 0.3,
+     "basis": "estimate",
+     "photo": "old_delhi_bazaar_02_2026",
+     "why": "a feeder pillar against a boundary wall"
+    },
+    "bollard": {
+     "mode": "none",
+     "why": "no footpath ends to guard"
+    },
+    "cone": {
+     "mode": "none",
+     "why": "no checkpoints"
+    },
+    "barricade": {
+     "mode": "none",
+     "why": "colony gates belong to the K5 wall kit, not the road set"
+    },
+    "signal": {
+     "mode": "none",
+     "why": "not signalled"
+    },
+    "sign_post": {
+     "mode": "none",
+     "why": "no signs at the common level"
+    },
+    "road_sign": {
+     "mode": "point",
+     "at": "junction_arm",
+     "count": 1,
+     "share": 0.5,
+     "basis": "estimate",
+     "photo": "roads_nd_03_2019",
+     "why": "block name boards at half of the arms"
+    },
+    "bus_stop": {
+     "mode": "none",
+     "why": "no bus route"
+    },
+    "bin": {
+     "mode": "line",
+     "every_m": 150,
+     "side": "one",
+     "off_kerb_m": 0.4,
+     "basis": "estimate",
+     "photo": "purana_qila_bin_2015",
+     "why": "a bin pair at the edge"
+    },
+    "railing": {
+     "mode": "none",
+     "why": "no guard railing"
+    },
+    "median_fence": {
+     "mode": "none",
+     "why": "no median"
+    }
+   }
+  }
+ },
+ "make_order": {
+  "tasks": [
+   "P2-842",
+   "P2-837",
+   "P2-840",
+   "P2-852",
+   "P2-848",
+   "P2-835",
+   "P2-867",
+   "P2-846"
+  ],
+  "why": "the order of the Blender lane (delta M2) by reach: lamps stand on all 11 classes; poles, then the cables and boxes that hang on them, on 7 to 9; road name boards and bins on 9; bollards on 7; median fences on the 5 divided classes; bus stops on 4 (main roads only)"
+ },
+ "link": {
+  "keep": [
+   "lamp",
+   "signal",
+   "sign_post",
+   "road_sign",
+   "barricade",
+   "cone"
+  ],
+  "why": "a slip road has lamps, its signal and signs at its ends, and a checkpoint now and then; no footpath kinds and no poles"
+ },
+ "families": {
+  "K1": {
+   "why": "Old city shop houses: poles on both sides close together, the cable tangle, more bins and pillars, no room for a bus stop (Old Delhi Bazaar 2026, Old delhi 2017).",
+   "electric_pole": {
+    "mode": "line",
+    "every_m": 25,
+    "side": "alternate",
+    "off_kerb_m": 0.3,
+    "basis": "photo",
+    "photo": "old_delhi_bazaar_02_2026",
+    "why": "poles about every second or third front, both sides",
+    "classes": [
+     "secondary",
+     "tertiary",
+     "unclassified",
+     "residential",
+     "living_street",
+     "service",
+     "road"
+    ]
+   },
+   "cables": {
+    "mode": "follow",
+    "of": "electric_pole",
+    "bundles": 4,
+    "basis": "photo",
+    "photo": "old_delhi_2017",
+    "why": "four bundles and the drops to the fronts",
+    "classes": [
+     "secondary",
+     "tertiary",
+     "unclassified",
+     "residential",
+     "living_street",
+     "service",
+     "road"
+    ]
+   },
+   "electric_box": {
+    "mode": "line",
+    "every_m": 80,
+    "side": "one",
+    "off_kerb_m": 0.3,
+    "basis": "photo",
+    "photo": "old_delhi_bazaar_06_2026",
+    "why": "a feeder pillar every few fronts"
+   },
+   "bin": {
+    "mode": "line",
+    "every_m": 40,
+    "side": "alternate",
+    "off_kerb_m": 0.4,
+    "basis": "estimate",
+    "photo": "purana_qila_bin_2015",
+    "why": "bins close together in a market"
+   },
+   "bus_stop": {
+    "mode": "none",
+    "why": "no room on an old city street"
+   }
+  },
+  "K3": {
+   "why": "Office slabs (ITO, Nehru Place): planned, supply underground.",
+   "electric_pole": {
+    "mode": "none",
+    "why": "supply underground"
+   }
+  },
+  "K5": {
+   "why": "Lutyens bungalows and compounds: NDMC roads, supply underground, wide verges.",
+   "electric_pole": {
+    "mode": "none",
+    "why": "supply underground in the NDMC area"
+   },
+   "bin": {
+    "mode": "line",
+    "every_m": 120,
+    "side": "alternate",
+    "off_kerb_m": 0.6,
+    "basis": "estimate",
+    "photo": "purana_qila_bin_2015",
+    "why": "bins further apart on the quiet avenues"
+   }
+  },
+  "K6": {
+   "why": "The colonial colonnade (Connaught Place): supply underground, bins and bollards close together.",
+   "electric_pole": {
+    "mode": "none",
+    "why": "supply underground in Connaught Place"
+   },
+   "bin": {
+    "mode": "line",
+    "every_m": 40,
+    "side": "alternate",
+    "off_kerb_m": 0.6,
+    "basis": "estimate",
+    "photo": "purana_qila_bin_2015",
+    "why": "bins close together in a shopping place"
+   }
+  },
+  "K7": {
+   "why": "Glass towers and malls (Cyber City): planned, supply underground.",
+   "electric_pole": {
+    "mode": "none",
+    "why": "supply underground"
+   }
+  },
+  "K8": {
+   "why": "Self built brick (urban villages, unauthorised colonies): poles close together, the tangle.",
+   "electric_pole": {
+    "mode": "line",
+    "every_m": 30,
+    "side": "one",
+    "off_kerb_m": 0.3,
+    "basis": "estimate",
+    "photo": "old_delhi_bazaar_02_2026",
+    "why": "poles every 30 m"
+   },
+   "cables": {
+    "mode": "follow",
+    "of": "electric_pole",
+    "bundles": 4,
+    "basis": "photo",
+    "photo": "old_delhi_2017",
+    "why": "four bundles and the drops"
+   }
+  }
+ }
+}
