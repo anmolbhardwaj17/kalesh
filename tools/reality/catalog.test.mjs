@@ -1,6 +1,6 @@
 // P2-069: the reality catalog parsers, the usage counter, the shot poses and the registry scan.
 import { describe, it, expect } from 'vitest';
-import { matchArms, dictKeys, funcLine, inRing, usageCounter, visibility, PLANNED, ktlHeader } from './catalog.mjs';
+import { matchArms, dictKeys, funcLine, inRing, usageCounter, visibility, PLANNED, ktlHeader, hairWorn } from './catalog.mjs';
 import { views, yawFacing } from './jobs.mjs';
 import { definitions, wordsOf, duplicates } from './dupes.mjs';
 
@@ -115,5 +115,14 @@ describe('registry scan', () => {
     const d = duplicates([{ file: 'a.gd', src: 'func _bench():\n' }, { file: 'b.gd', src: '\t\t"bench":\n' }, { file: 'c.gd', src: 'func tank():\n' }]);
     expect(Object.keys(d)).toEqual(['bench']);
     expect(d.bench.map((x) => x.file)).toEqual(['a.gd', 'b.gd']);
+  });
+});
+
+describe('crowd hair rows', () => {
+  it('lists a hair style only when someone wears it', () => {
+    expect(hairWorn({ id: 'f_bob', share: { young: 0.3, adult: 0.2, elder: 0 } })).toBe(true);
+    expect(hairWorn({ id: 'f_kid', kid: true, share: {} })).toBe(true);
+    expect(hairWorn({ id: 'f_long', share: { young: 0, adult: 0, elder: 0 } })).toBe(false);
+    expect(hairWorn({ id: 'x' })).toBe(false);
   });
 });

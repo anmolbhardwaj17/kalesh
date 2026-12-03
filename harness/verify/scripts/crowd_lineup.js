@@ -287,6 +287,8 @@ if (P.skinSheet) {
   // the standing clip (idle_a: no root drift, so the projected cheek points land on the face) turns mh_male_o1m's
   // head to his right: his body is turned back so both faces meet the camera and the sun alike (round 1 read his
   // cheek on the nose's side)
+  // P2-762 round 3: both faces wear black hair in their sex's first style (a drawn grey on the young man read as an
+  // elder beside the tone swatch)
   const CLIP = P.skinClip || 'idle_a';
   const TURNS = P.skinTurns || [-20, 0];
   out.skin = { tones: [], viewport: [VW, VH] };
@@ -310,7 +312,7 @@ if (P.skinSheet) {
     // P2-762: the two cheek points in each body's rest, answered where the pose draws them (people_skin_probe.gd), so
     // the read follows the head in a walk (walk_c bobs and leans it; the rest point read the cheek off the face)
     const restPoints = hs.map((h) => [-1, 1].map((sd) => [sd * 0.045, h * 0.92 - 0.045, 0.08]));
-    const s = await D.people('sheet', { ...sheetAt, bodies: pair, n: 2, clips: [CLIP], phase: P.skinPhase ?? 0, rest: true, turns: TURNS, skin: [[tone, 0.15, 0, 0]], restPoints });
+    const s = await D.people('sheet', { ...sheetAt, bodies: pair, n: 2, clips: [CLIP], phase: P.skinPhase ?? 0, rest: true, turns: TURNS, skin: [[tone, 0.15, 0, 0]], restPoints, hair: [0, 4], hairCol: [0] });
     if (!s || s.error) { problems.push(`skin sheet: ${JSON.stringify(s)}`); break; }
     await S.frames(4);
     if (P.pose) break;

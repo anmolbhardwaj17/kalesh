@@ -28,7 +28,7 @@
     "#5e5a57"
   ],
   "hairColours": [
-    {"id": "black", "col": "#15110f", "share": {"young": 0.62, "adult": 0.55, "elder": 0.12}},
+    {"id": "black", "col": "#1c1714", "share": {"young": 0.62, "adult": 0.55, "elder": 0.12}},
     {"id": "dark_brown", "col": "#2b1d15", "share": {"young": 0.25, "adult": 0.25, "elder": 0.06}},
     {"id": "brown", "col": "#4a3122", "share": {"young": 0.1, "adult": 0.07, "elder": 0.02}},
     {"id": "grey", "col": "#727679", "share": {"young": 0.01, "adult": 0.1, "elder": 0.35}},
@@ -36,7 +36,7 @@
     {"id": "henna", "col": "#5c3b29", "dyed": true, "share": {"young": 0.02, "adult": 0.02, "elder": 0.15}}
   ],
   "hairThinElder": 0.2,
-  "_hairColours": "P2-762: grey #727679 and white #abafb2 are a cool silver (round 2 read khaki or olive in the warm sun). P2-706: the hair colour dial by age band (crowd_looks.gd hair_colour): black most, grey and white with age, henna red for some elders (a henna rinse over grey, mostly women in life; drawn evenly here, never by role, look or tone). Kids draw as young. Round 2: henna is a dull orange brown to rust (a rinse over grey reads so in dated Delhi photos, never tomato red; round 2 measured it at 1.5 m in the afternoon sun at sRGB (171, 103, 63) from #6e4630, so it went down to #5c3b29, and white to #b3aea4 as #cbc6bc clipped to 255), and a `dyed` colour never reaches the brows: they keep the natural colour for the age (grey for an elder, black else; look texel 12 b).",
+  "_hairColours": "P2-762 round 3: black is #1c1714 (was #15110f, linear 0.0075: no strand or sheen read on it at day, critic \"dark mass at day\"; real black hair photographs about sRGB 25 to 35 in its mids). P2-762: grey #727679 and white #abafb2 are a cool silver (round 2 read khaki or olive in the warm sun). P2-706: the hair colour dial by age band (crowd_looks.gd hair_colour): black most, grey and white with age, henna red for some elders (a henna rinse over grey, mostly women in life; drawn evenly here, never by role, look or tone). Kids draw as young. Round 2: henna is a dull orange brown to rust (a rinse over grey reads so in dated Delhi photos, never tomato red; round 2 measured it at 1.5 m in the afternoon sun at sRGB (171, 103, 63) from #6e4630, so it went down to #5c3b29, and white to #b3aea4 as #cbc6bc clipped to 255), and a `dyed` colour never reaches the brows: they keep the natural colour for the age (grey for an elder, black else; look texel 12 b).",
   "hairline": {
     "m": {
       "front": [
