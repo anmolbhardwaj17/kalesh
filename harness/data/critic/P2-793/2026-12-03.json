@@ -1,0 +1,316 @@
+{
+  "_doc": "Critic report (P2-260, recorded by node harness/bin/reality.mjs critic; do not edit). The scores of a verifier or critic, recorded as scorer critic in harness/data/reality_scores.json.",
+  "role": "verifier",
+  "task": "P2-793",
+  "commit": "85fe73fd8",
+  "sha": "85fe73fd8733df5b07e06cc1904451383bbe2547",
+  "date": "2026-12-03",
+  "hash": "9c970330baf4b4fc",
+  "from": "harness/reports/critic/P2-793.json",
+  "imported": "2026-12-03T10:28:14.942Z",
+  "recorded": [
+    "hair_m_side_part",
+    "hair_m_crop",
+    "hair_m_kid",
+    "hair_f_braid",
+    "hair_f_bun",
+    "hair_f_bob",
+    "hair_f_kid",
+    "hair_colour_grey",
+    "hair_colour_white",
+    "hair_colour_henna",
+    "crowd_man_a",
+    "crowd_woman_a"
+  ],
+  "skipped": [],
+  "objects": [
+    {
+      "id": "hair_m_side_part",
+      "scores": {
+        "shape": 7,
+        "size": 7.5,
+        "material": 6.5,
+        "wear": 6.5,
+        "detail": 6.5,
+        "mounting": 7,
+        "light": 7,
+        "game": 7.5
+      },
+      "why": {
+        "material": "still a glossy black cap at 1.5 m, some strand striation at the back only (hair_close_front 1, back 1)",
+        "wear": "no flyaway strands or dust, clean cut edge",
+        "detail": "hairline hard-edged, no loose strand geometry",
+        "shape": "silhouette right for the style at 1.5 m",
+        "size": "volume and crown height right for the head",
+        "mounting": "sits on the skull, no gap",
+        "light": "highlight and dusk sheen read (hair_dusk)",
+        "game": "reads as a Delhi crowd cut from walking range"
+      },
+      "note": "P2-793 rescore beside P2-762; hair_close_front/back/colours/dusk and neck_street read"
+    },
+    {
+      "id": "hair_m_crop",
+      "scores": {
+        "shape": 7.5,
+        "size": 7.5,
+        "material": 7,
+        "wear": 6.5,
+        "detail": 7,
+        "mounting": 7,
+        "light": 7,
+        "game": 7.5
+      },
+      "why": {
+        "wear": "back locks are clean shards, no flyaways",
+        "shape": "silhouette right for the style at 1.5 m",
+        "size": "volume and crown height right for the head",
+        "material": "reads as hair, some sheen",
+        "detail": "strand and card detail at 1.5 m",
+        "mounting": "sits on the skull, no gap",
+        "light": "highlight and dusk sheen read (hair_dusk)",
+        "game": "reads as a Delhi crowd cut from walking range"
+      },
+      "note": "P2-793 rescore beside P2-762; hair_close_front/back/colours/dusk and neck_street read"
+    },
+    {
+      "id": "hair_m_kid",
+      "scores": {
+        "shape": 7,
+        "size": 7,
+        "material": 6.5,
+        "wear": 6.5,
+        "detail": 6.5,
+        "mounting": 7,
+        "light": 7,
+        "game": 7.5
+      },
+      "why": {
+        "material": "glossy cap, little strand read",
+        "wear": "no flyaways",
+        "detail": "hard hairline, smooth crown",
+        "shape": "silhouette right for the style at 1.5 m",
+        "size": "volume and crown height right for the head",
+        "mounting": "sits on the skull, no gap",
+        "light": "highlight and dusk sheen read (hair_dusk)",
+        "game": "reads as a Delhi crowd cut from walking range"
+      },
+      "note": "P2-793 rescore beside P2-762; hair_close_front/back/colours/dusk and neck_street read"
+    },
+    {
+      "id": "hair_f_braid",
+      "scores": {
+        "shape": 7.5,
+        "size": 7.5,
+        "material": 6.5,
+        "wear": 6.5,
+        "detail": 7,
+        "mounting": 7,
+        "light": 7,
+        "game": 7.5
+      },
+      "why": {
+        "material": "crown is a glossy wet shell (hair_close_back 4, 9)",
+        "wear": "no loose strands on the braid",
+        "shape": "silhouette right for the style at 1.5 m",
+        "size": "volume and crown height right for the head",
+        "detail": "strand and card detail at 1.5 m",
+        "mounting": "sits on the skull, no gap",
+        "light": "highlight and dusk sheen read (hair_dusk)",
+        "game": "reads as a Delhi crowd cut from walking range"
+      },
+      "note": "P2-793 rescore beside P2-762; hair_close_front/back/colours/dusk and neck_street read"
+    },
+    {
+      "id": "hair_f_bun",
+      "scores": {
+        "shape": 7,
+        "size": 7,
+        "material": 6.5,
+        "wear": 6.5,
+        "detail": 6.5,
+        "mounting": 6.5,
+        "light": 7,
+        "game": 7
+      },
+      "why": {
+        "material": "bun still a smooth glossy ball (hair_close_back 5)",
+        "wear": "no flyaways, no wear",
+        "detail": "smooth ball with a dimple only",
+        "mounting": "bun reads stuck on the back of the head",
+        "shape": "silhouette right for the style at 1.5 m",
+        "size": "volume and crown height right for the head",
+        "light": "highlight and dusk sheen read (hair_dusk)",
+        "game": "reads as a Delhi crowd cut from walking range"
+      },
+      "note": "P2-793 rescore beside P2-762; hair_close_front/back/colours/dusk and neck_street read"
+    },
+    {
+      "id": "hair_f_bob",
+      "scores": {
+        "shape": 7,
+        "size": 7,
+        "material": 7,
+        "wear": 6.5,
+        "detail": 6.5,
+        "mounting": 7,
+        "light": 7,
+        "game": 7
+      },
+      "why": {
+        "wear": "perfectly clean edge, no flyaways",
+        "detail": "back rounder with strand lines but front still a shell with one highlight",
+        "shape": "silhouette right for the style at 1.5 m",
+        "size": "volume and crown height right for the head",
+        "material": "reads as hair, some sheen",
+        "mounting": "sits on the skull, no gap",
+        "light": "highlight and dusk sheen read (hair_dusk)",
+        "game": "reads as a Delhi crowd cut from walking range"
+      },
+      "note": "P2-793 rescore beside P2-762; hair_close_front/back/colours/dusk and neck_street read"
+    },
+    {
+      "id": "hair_f_kid",
+      "scores": {
+        "shape": 7,
+        "size": 7,
+        "material": 6.5,
+        "wear": 6.5,
+        "detail": 7,
+        "mounting": 7,
+        "light": 7,
+        "game": 7.5
+      },
+      "why": {
+        "material": "crown gloss shell",
+        "wear": "no flyaways",
+        "shape": "silhouette right for the style at 1.5 m",
+        "size": "volume and crown height right for the head",
+        "detail": "strand and card detail at 1.5 m",
+        "mounting": "sits on the skull, no gap",
+        "light": "highlight and dusk sheen read (hair_dusk)",
+        "game": "reads as a Delhi crowd cut from walking range"
+      },
+      "note": "P2-793 rescore beside P2-762; hair_close_front/back/colours/dusk and neck_street read"
+    },
+    {
+      "id": "hair_colour_grey",
+      "scores": {
+        "shape": 7,
+        "size": 7.5,
+        "material": 7,
+        "wear": 6.5,
+        "detail": 7,
+        "mounting": 7,
+        "light": 7,
+        "game": 7.5
+      },
+      "why": {
+        "wear": "clean, no dust or flyaways",
+        "shape": "silhouette right for the style at 1.5 m",
+        "size": "volume and crown height right for the head",
+        "material": "reads as hair, some sheen",
+        "detail": "strand and card detail at 1.5 m",
+        "mounting": "sits on the skull, no gap",
+        "light": "highlight and dusk sheen read (hair_dusk)",
+        "game": "reads as a Delhi crowd cut from walking range"
+      },
+      "note": "P2-793 rescore beside P2-762; hair_close_front/back/colours/dusk and neck_street read"
+    },
+    {
+      "id": "hair_colour_white",
+      "scores": {
+        "shape": 7,
+        "size": 7.5,
+        "material": 7,
+        "wear": 6.5,
+        "detail": 7,
+        "mounting": 7,
+        "light": 7,
+        "game": 7
+      },
+      "why": {
+        "wear": "wave smoother, still no flyaways",
+        "shape": "silhouette right for the style at 1.5 m",
+        "size": "volume and crown height right for the head",
+        "material": "reads as hair, some sheen",
+        "detail": "strand and card detail at 1.5 m",
+        "mounting": "sits on the skull, no gap",
+        "light": "highlight and dusk sheen read (hair_dusk)",
+        "game": "reads as a Delhi crowd cut from walking range"
+      },
+      "note": "P2-793 rescore beside P2-762; hair_close_front/back/colours/dusk and neck_street read"
+    },
+    {
+      "id": "hair_colour_henna",
+      "scores": {
+        "shape": 7,
+        "size": 7.5,
+        "material": 7,
+        "wear": 6.5,
+        "detail": 7,
+        "mounting": 7,
+        "light": 7,
+        "game": 7
+      },
+      "why": {
+        "wear": "clean, no flyaways",
+        "shape": "silhouette right for the style at 1.5 m",
+        "size": "volume and crown height right for the head",
+        "material": "reads as hair, some sheen",
+        "detail": "strand and card detail at 1.5 m",
+        "mounting": "sits on the skull, no gap",
+        "light": "highlight and dusk sheen read (hair_dusk)",
+        "game": "reads as a Delhi crowd cut from walking range"
+      },
+      "note": "P2-793 rescore beside P2-762; hair_close_front/back/colours/dusk and neck_street read"
+    },
+    {
+      "id": "crowd_man_a",
+      "scores": {
+        "shape": 7,
+        "size": 7.5,
+        "material": 6.5,
+        "wear": 6.5,
+        "detail": 7,
+        "mounting": 7,
+        "light": 7,
+        "game": 7.5
+      },
+      "why": {
+        "material": "skin stipple and glossy hair cap at 1.5 m",
+        "wear": "neck crease patches gone (neck_street) but no sweat or dust; grey elder in hair_close_front 3 still has dark blotches on cheeks and neck",
+        "shape": "silhouette right for the style at 1.5 m",
+        "size": "volume and crown height right for the head",
+        "detail": "strand and card detail at 1.5 m",
+        "mounting": "sits on the skull, no gap",
+        "light": "highlight and dusk sheen read (hair_dusk)",
+        "game": "reads as a Delhi crowd cut from walking range"
+      },
+      "note": "P2-793 rescore beside P2-762; hair_close_front/back/colours/dusk and neck_street read"
+    },
+    {
+      "id": "crowd_woman_a",
+      "scores": {
+        "shape": 7,
+        "size": 7.5,
+        "material": 6.5,
+        "wear": 6.5,
+        "detail": 7,
+        "mounting": 7,
+        "light": 7,
+        "game": 7.5
+      },
+      "why": {
+        "material": "glossy hair cap, skin stipple",
+        "wear": "clean, no flyaways",
+        "shape": "silhouette right for the style at 1.5 m",
+        "size": "volume and crown height right for the head",
+        "detail": "strand and card detail at 1.5 m",
+        "mounting": "sits on the skull, no gap",
+        "light": "highlight and dusk sheen read (hair_dusk)",
+        "game": "reads as a Delhi crowd cut from walking range"
+      },
+      "note": "P2-793 rescore beside P2-762; hair_close_front/back/colours/dusk and neck_street read"
+    }
+  ]
+}
