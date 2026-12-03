@@ -12,6 +12,7 @@ extends Node
 const FlyCamera := preload("res://camera/fly_camera.gd")
 const FlyHud := preload("res://ui/fly_hud.gd")
 const FlyPlaces := preload("res://world/fly_places.gd")
+const LightCal := preload("res://render/light_cal.gd")
 ## How far ahead of the camera the streaming focus may sit when looking out level.
 const FOCUS_AHEAD_M := 400.0
 const MAX_HEIGHT_M := 2000.0
@@ -283,9 +284,11 @@ func _haze(dt: float) -> void:
 			camera.environment = null
 			return
 		camera.environment = env.duplicate()
-		_env_base_fog = env.fog_density
+		# the style's own street density (P2-833: the world Environment's may be thinned for the camera's height)
+		_env_base_fog = float(env.get_meta("fog_base", env.fog_density))
 	if camera.environment != null and _env_base_fog >= 0.0:
-		camera.environment.fog_density = _env_base_fog * haze_scale(height)
+		# under the light calibration the air's height haze (light_cal.gd haze_factor) where it is thinner (P2-833)
+		camera.environment.fog_density = _env_base_fog * minf(haze_scale(height), LightCal.haze_now_factor(height))
 
 
 ## Where the streaming focus sits: the ground point the camera looks at (under it in the top view), at most

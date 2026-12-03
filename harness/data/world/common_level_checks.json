@@ -1,0 +1,4 @@
+{
+ "_doc": "District answers of the common level check (flow audit 2026-12-03 C.2; written by the W14 district checks: fly, drive, three 10 m views, day and evening). One record per district id: {date, by, sheet (the check sheet path), lines: {\"<line 1 to 12>\": {status: yes|part|no|na, note}}}. harness/bin/worldstatus.mjs reads it: lines 8 (evening), 9 (air) and 11 (holds at speed) have no data test and take the answer as it is; a data line takes the lower of its data status and the answer (a check can find a fault the data misses, never pass what the data shows missing). Empty until the first district check.",
+ "districts": {}
+}

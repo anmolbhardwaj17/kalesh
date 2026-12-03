@@ -48,6 +48,15 @@ extends Resource
 @export var fog_sky_affect := 0.4
 @export var fog_height := 6.0
 @export var fog_height_density := 0.0
+## The haze's light level (Environment.fog_light_energy): 1 in every preset; the light calibration raises it by day
+## (P2-833) so the haze is lit like the street under its lower exposure.
+@export var fog_energy := 1.0
+## Two tone fill (P2-833, light calibration only): the sky's ground half in the radiance map (the fill and matte
+## reflections, not the drawn sky) mixed toward this sunlit ground colour (sRGB) by ground_bounce (0 none).
+@export var ground_bounce := 0.0
+@export var ground_bounce_color := Color(0.66, 0.58, 0.47)
+## and its sky half mixed toward the pale horizon by sky_haze (0 none): the fill from above is the hazy sky's.
+@export var sky_haze := 0.0
 
 ## Grade (a 3D LUT after the tonemap): tint offsets added to shadows and highlights (linear 0..1 units), and saturation.
 @export var shadow_tint := Vector3(-0.01, 0.0, 0.015)

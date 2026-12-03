@@ -167,6 +167,7 @@ func light_environment(env: Environment, sync := true) -> void:
 	var dawn := _dawn_weight()
 	env.adjustment_contrast = preset.contrast + 0.08 * dawn
 	env.fog_density = light.fog_density * (1.0 - 0.15 * dawn)
+	env.set_meta("fog_base", env.fog_density)
 
 
 ## The street's light for the kit rooms and glass (P2-056 attempt 2; project globals kit_room_day, kit_sky_low,
@@ -212,6 +213,10 @@ func _sky_b(env: Environment) -> void:
 	_sky_param(sm, "cloud_shade", light.cloud_shade)
 	_sky_param(sm, "city_glow", light.city_glow)
 	_sky_param(sm, "city_glow_color", light.city_glow_color)
+	# two tone fill (P2-833, light calibration only: 0 otherwise): the radiance map's ground half toward the sunlit ground
+	_sky_param(sm, "ground_bounce", light.ground_bounce)
+	_sky_param(sm, "ground_bounce_color", light.ground_bounce_color)
+	_sky_param(sm, "sky_haze", light.sky_haze)
 
 
 ## Dark grey stand-ins of the streamed city (the road, joints, parking, bollards) are a neutral, slightly dusty grey

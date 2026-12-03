@@ -21,6 +21,7 @@ extends RefCounted
 const DayCycle := preload("res://render/day_cycle.gd")
 const DayClockScript := preload("res://core/day_clock.gd")
 const LightCal := preload("res://render/light_cal.gd")
+const HeightHaze := preload("res://render/height_haze.gd")
 const STYLES := ["stylised", "stylised_grime", "stylised_b", "realistic"]
 const LIGHTS := ["dawn", "afternoon", "golden", "night"]
 const DEFAULT_LIGHT := "afternoon"
@@ -49,6 +50,8 @@ var tick_ms_max_running := 0.0
 var _last_relight_ms := -1000000
 ## The DirectionalLight3D nodes the style set up (the scene's sun): set again on every live relight.
 var _suns: Array = []
+## The height haze under the light calibration (P2-833): the world Environment's fog thins with the camera's height.
+var _haze: RefCounted = null
 
 
 func _init(tree: SceneTree, id: String, light: String, time := "", off := "") -> void:
@@ -75,6 +78,7 @@ func _init(tree: SceneTree, id: String, light: String, time := "", off := "") ->
 	_build(lp)
 	tree.node_added.connect(_on_node_added)
 	tree.process_frame.connect(_tick)
+	_haze = HeightHaze.new(tree)
 	print("style: %s, light %s%s" % [style_id, light_id, (", off " + off) if off != "" else ""])
 
 
@@ -126,6 +130,8 @@ func _tick() -> void:
 		var clock := _clock()
 		if clock != null and not clock.pinned:
 			tick_ms_max_running = maxf(tick_ms_max_running, ms)
+	if _haze != null and style.get("_env") != null:
+		_haze.step(style.get("_env"))
 
 
 ## Moves the loaded scene's look to the day clock's hour in place, when the clock moved RELIGHT_STEP or more and (while
