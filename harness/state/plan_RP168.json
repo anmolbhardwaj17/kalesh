@@ -1,0 +1,2113 @@
+{
+ "_doc": "RP-168 replan (2026-12-03). The new asset method is tried in Connaught Place, not on the golden street; the Blender list runs as its own lane; the people lane goes on with the crowd judged at 3 and 10 m. add-json reads `tasks`; `rules`, `lanes`, `order` and `table` are for people. Ids: the add-json output maps #n to P2 ids (see decisions.md 2026-12-03 RP-168 entry). Added 2026-12-03 as P2-822 to P2-881 (#n is P2-(821+n)); the tasks block is kept for the record and must not be re-added.",
+ "owner": [
+  "\"Bro but a lot of work is already done, i dont wanna restart man, if we plan to do this, do it in a different area and if it looks good, then we can bring it to handni chwok becasue of this verification and all its too sloe building right now\"",
+  "\"connaught place\" (the trial area)",
+  "\"also we have to start that blender list on parallel, because if we are doing anything th big game dont do then its a problem man, later on quality will not match\"",
+  "\"also now make a tasks list based on this in order for atleats next 50 taks so we can work on those then also it should be in a way that blockers also keeps on getting removed and other taks which ere made becasue of code based things and will be replace,remove them now those tasks are not needed we need to be effcient in this man\"",
+  "Crowd: \"3 m and 10 m\" (leads at 1.5 m). Sources: \"CC0 and CC-BY\". Mac: \"Keep them open\"."
+ ],
+ "rules": [
+  "Light checks (RP-168, owner 2026-12-03): no critic score gate; the look-dev or street sheet is read by the orchestrator and shown to the owner; one Sonnet look only when the change touches a shared system the golden street also uses.",
+  "Trial and Blender work stays outside the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km plus the Chowk mouth) until the owner says yes on the side by side (P2-861, P2-863). The light calibration is a switch, default off.",
+  "Every asset is made through the Blender path and seen on the look-dev stage in four lights before it is placed. No shader noise for wear, stains, dust or folds. Base colours from measurement or scans, inside 30 to 240 sRGB.",
+  "Sources: CC0 or CC-BY only (owner 2026-12-03: \"CC0 and CC-BY\"), each with a licence row in the asset library; a CC-BY source gets its line in game/data/credits.json. No paid assets, no paid AI generation.",
+  "Crowd people are judged at 3 and 10 m; the three leads at 1.5 m. Bench 1.5 m cells are for information.",
+  "One task fits one 90 minute builder run; what is left becomes the next task in the same lane, not a longer run."
+ ],
+ "lanes": {
+  "cp-trial": ".worktrees/lane2 (the street lane), one builder plus one verifier; tasks name \"Lane: cp-trial\".",
+  "blender": ".worktrees/blender, one builder at a time; tasks name \"Lane: blender\". Owns A1 to A3 first; the CP trial uses its outputs.",
+  "people": "main checkout (MakeHuman sources); P2-804 (running), then the new P2-824, P2-832, P2-838, then P2-805, P2-806, P2-807, P2-808, P2-714, P2-809, P2-810, P2-710."
+ },
+ "table": [
+  {
+   "id": "P2-822",
+   "n": "#1",
+   "lane": "trial",
+   "title": "CP trial area: box, fixed views and the before sheet (day, evening, night, air)",
+   "deps": "-",
+   "days": 0.5
+  },
+  {
+   "id": "P2-823",
+   "n": "#2",
+   "lane": "blender",
+   "title": "Blender bake tool (A1): high to low bake of normal, occlusion, curvature and position maps, proven on bollard_striped",
+   "deps": "-",
+   "days": 1
+  },
+  {
+   "id": "P2-824",
+   "n": "#3",
+   "lane": "people",
+   "title": "People cost now: rig/crowd and the crowd frame cost measured at pd01_crossing_chowk, the levers named",
+   "deps": "P2-804",
+   "days": 0.5
+  },
+  {
+   "id": "P2-825",
+   "n": "#4",
+   "lane": "trial",
+   "title": "Look-dev stage: a neutral scene and one command that draws an asset sheet in four lights",
+   "deps": "-",
+   "days": 1
+  },
+  {
+   "id": "P2-826",
+   "n": "#5",
+   "lane": "blender",
+   "title": "Wear from baked maps (A2): edge wear, dirt in grooves and a foot gradient from scanned grunge, three wear states",
+   "deps": "P2-823",
+   "days": 1
+  },
+  {
+   "id": "P2-827",
+   "n": "#6",
+   "lane": "trial",
+   "title": "Base colour range check in the intake: refuse under 30 or over 240 sRGB, with an exceptions list",
+   "deps": "P2-825",
+   "days": 0.5
+  },
+  {
+   "id": "P2-828",
+   "n": "#7",
+   "lane": "blender",
+   "title": "CC-BY credit lines: every CC-BY asset has its line in credits.json, a test refuses one without it",
+   "deps": "-",
+   "days": 0.5
+  },
+  {
+   "id": "P2-829",
+   "n": "#8",
+   "lane": "trial",
+   "title": "Frame line measure: GPU and CPU ms at the CP trial views and three golden views, with the load",
+   "deps": "P2-822",
+   "days": 0.5
+  },
+  {
+   "id": "P2-830",
+   "n": "#9",
+   "lane": "blender",
+   "title": "Bevel and weld pass (A3), and the proof sheet: handcart, bollard_striped and barricade_water_red old beside new in four lights",
+   "deps": "P2-826, P2-825",
+   "days": 1
+  },
+  {
+   "id": "P2-831",
+   "n": "#10",
+   "lane": "trial",
+   "title": "Light calibration on the stage, behind a switch (--light-cal=on): grey ball mid grey in sun, a real step in shade",
+   "deps": "P2-825",
+   "days": 1
+  },
+  {
+   "id": "P2-832",
+   "n": "#11",
+   "lane": "people",
+   "title": "Cloth settle in Blender (F1, F2): one frozen settle per garment, proven on the long kurta",
+   "deps": "P2-804",
+   "days": 1
+  },
+  {
+   "id": "P2-833",
+   "n": "#12",
+   "lane": "trial",
+   "title": "Two tone ambient and height haze under the calibrated light switch",
+   "deps": "P2-831",
+   "days": 0.5
+  },
+  {
+   "id": "P2-834",
+   "n": "#13",
+   "lane": "trial",
+   "title": "CP kit references: dated photos and a dimension sheet for column, colonnade bay, shop front, window bay, cornice and parapet",
+   "deps": "P2-822",
+   "days": 0.5
+  },
+  {
+   "id": "P2-835",
+   "n": "#14",
+   "lane": "blender",
+   "title": "Street bollards and barricades (B6 part 1): road_bollard, traffic_cone and plot_barricade through the Blender path",
+   "deps": "P2-830",
+   "days": 0.75
+  },
+  {
+   "id": "P2-836",
+   "n": "#15",
+   "lane": "trial",
+   "title": "CP kit 1: Tuscan column and colonnade bay (column with base and capital, beam, walk ceiling, floor strip)",
+   "deps": "P2-830, P2-834, P2-827",
+   "days": 1
+  },
+  {
+   "id": "P2-837",
+   "n": "#16",
+   "lane": "blender",
+   "title": "Electric pole (B5 part 1): tapered pole with crossarms, insulators and a transformer through the Blender path",
+   "deps": "P2-830",
+   "days": 1
+  },
+  {
+   "id": "P2-838",
+   "n": "#17",
+   "lane": "people",
+   "title": "People on the look-dev stage: the five bench people in four lights, judged at 3 and 10 m",
+   "deps": "P2-825, P2-804",
+   "days": 0.5
+  },
+  {
+   "id": "P2-839",
+   "n": "#18",
+   "lane": "trial",
+   "title": "CP kit 2: shop fronts under the colonnade, an open glazed front with its board band and a shut shutter front",
+   "deps": "P2-836",
+   "days": 1
+  },
+  {
+   "id": "P2-840",
+   "n": "#19",
+   "lane": "blender",
+   "title": "Cables and boxes (B5 part 2): cable bundles that sag, ties, junction boxes and electric_box through the Blender path",
+   "deps": "P2-837",
+   "days": 0.75
+  },
+  {
+   "id": "P2-841",
+   "n": "#20",
+   "lane": "trial",
+   "title": "CP kit 3: upper window bay with tall sash windows, pilasters and the first floor band",
+   "deps": "P2-836",
+   "days": 0.75
+  },
+  {
+   "id": "P2-842",
+   "n": "#21",
+   "lane": "blender",
+   "title": "Street lamps (B8 part 1): lamp_street_pole and cc_lamp_heritage, plus the CP colonnade lamp, through the Blender path",
+   "deps": "P2-830",
+   "days": 1
+  },
+  {
+   "id": "P2-843",
+   "n": "#22",
+   "lane": "trial",
+   "title": "CP kit 4: cornice, parapet with balusters and the block end piece",
+   "deps": "P2-841",
+   "days": 0.75
+  },
+  {
+   "id": "P2-844",
+   "n": "#23",
+   "lane": "blender",
+   "title": "Trees part 1 (G1): neem grown in Blender with the owner's bark and leaf images, card levels for distance",
+   "deps": "P2-830",
+   "days": 1
+  },
+  {
+   "id": "P2-845",
+   "n": "#24",
+   "lane": "trial",
+   "title": "CP trial front: 40 m of the Inner Circle face assembled from the CP kit, by day and evening",
+   "deps": "P2-839, P2-843",
+   "days": 1
+  },
+  {
+   "id": "P2-846",
+   "n": "#25",
+   "lane": "blender",
+   "title": "Bus stop (B7 part 1) through the Blender path",
+   "deps": "P2-830",
+   "days": 0.75
+  },
+  {
+   "id": "P2-847",
+   "n": "#26",
+   "lane": "trial",
+   "title": "Contact sets: a ground stain, a soft contact shadow and a wall foot band that travel with each asset",
+   "deps": "P2-830",
+   "days": 0.75
+  },
+  {
+   "id": "P2-848",
+   "n": "#27",
+   "lane": "blender",
+   "title": "Bin and police booth (B7 part 2): dustbin_street and police_booth through the Blender path",
+   "deps": "P2-830",
+   "days": 0.75
+  },
+  {
+   "id": "P2-849",
+   "n": "#28",
+   "lane": "trial",
+   "title": "CP trial ground: colonnade walk, footpath, kerb and the parking band edge from scanned sets with baked wear",
+   "deps": "P2-845",
+   "days": 1
+  },
+  {
+   "id": "P2-850",
+   "n": "#29",
+   "lane": "blender",
+   "title": "Parked two-wheelers (B8): a sourced CC0 or CC-BY scooter and motorcycle through the Blender path, three wear states",
+   "deps": "P2-830, P2-828",
+   "days": 1
+  },
+  {
+   "id": "P2-851",
+   "n": "#30",
+   "lane": "trial",
+   "title": "Roof kit for the trial block: black water tanks, stair head, AC units, dishes, washing line and clutter",
+   "deps": "P2-830, P2-845",
+   "days": 1
+  },
+  {
+   "id": "P2-852",
+   "n": "#31",
+   "lane": "blender",
+   "title": "Signal and signs (B8, B4): traffic_signal, sign_post and road_sign through the Blender path",
+   "deps": "P2-830",
+   "days": 0.75
+  },
+  {
+   "id": "P2-853",
+   "n": "#32",
+   "lane": "trial",
+   "title": "Roof surfaces and the air view: scanned roof sets with a per building tint on the trial block",
+   "deps": "P2-851, P2-833",
+   "days": 0.5
+  },
+  {
+   "id": "P2-854",
+   "n": "#33",
+   "lane": "blender",
+   "title": "Trees part 2 (G1): arjun and the CP rain tree with card levels",
+   "deps": "P2-844",
+   "days": 1
+  },
+  {
+   "id": "P2-855",
+   "n": "#34",
+   "lane": "trial",
+   "title": "Evening in the trial: lit shops under the colonnade, colonnade lamps on, sky in the glass by day",
+   "deps": "P2-845, P2-831",
+   "days": 1
+  },
+  {
+   "id": "P2-856",
+   "n": "#35",
+   "lane": "blender",
+   "title": "Carts (B2): tea_stall and the handcart variants through the Blender path",
+   "deps": "P2-830",
+   "days": 0.75
+  },
+  {
+   "id": "P2-857",
+   "n": "#36",
+   "lane": "trial",
+   "title": "CP trial dressing: Blender street furniture and trees placed by recipe, each with its contact set",
+   "deps": "P2-835, P2-842, P2-846, P2-848, P2-844, P2-847, P2-849",
+   "days": 0.5
+  },
+  {
+   "id": "P2-858",
+   "n": "#37",
+   "lane": "blender",
+   "title": "Stall tarp (B1 part 1): one stall_tarp with its cloth settled over the frame and goods, frozen",
+   "deps": "P2-830",
+   "days": 1
+  },
+  {
+   "id": "P2-859",
+   "n": "#38",
+   "lane": "trial",
+   "title": "CP trial life: parked cars in the band, a traffic zone on the Inner Circle arc and walkers under the colonnade",
+   "deps": "P2-857",
+   "days": 1
+  },
+  {
+   "id": "P2-860",
+   "n": "#39",
+   "lane": "blender",
+   "title": "Stall tarp (B1 part 2): the colour variants and the shut versions from the settled tarp",
+   "deps": "P2-858",
+   "days": 1
+  },
+  {
+   "id": "P2-861",
+   "n": "#40",
+   "lane": "trial",
+   "title": "Owner side by side: the CP trial street beside the golden street at 15:00, 19:30 and 22:00, plus the air views and the look-dev sheets",
+   "deps": "P2-857, P2-855, P2-853, P2-859",
+   "days": 0.5
+  },
+  {
+   "id": "P2-862",
+   "n": "#41",
+   "lane": "blender",
+   "title": "Old city front pieces (C1 part 1): window bay with chhajja and iron grille, and the shutter box",
+   "deps": "P2-836",
+   "days": 1
+  },
+  {
+   "id": "P2-863",
+   "n": "#42",
+   "lane": "trial",
+   "title": "Plan the move to Chandni Chowk: what the owner approved on the CP trial goes to the golden street",
+   "deps": "P2-861",
+   "days": 0.25
+  },
+  {
+   "id": "P2-864",
+   "n": "#43",
+   "lane": "blender",
+   "title": "Old city front pieces (C1 part 2): balcony with cast railing and the parapet with water stains",
+   "deps": "P2-862",
+   "days": 1
+  },
+  {
+   "id": "P2-865",
+   "n": "#44",
+   "lane": "blender",
+   "title": "Shop front parts (C2): rolling shutter with dents and paint layers, cloth and tin awnings with sag, board frames with rust",
+   "deps": "P2-862",
+   "days": 1
+  },
+  {
+   "id": "P2-866",
+   "n": "#45",
+   "lane": "blender",
+   "title": "Plaster and brick relief (C3): baked plaster edge and brick relief tiles on the trim sheet",
+   "deps": "P2-830",
+   "days": 0.75
+  },
+  {
+   "id": "P2-867",
+   "n": "#46",
+   "lane": "blender",
+   "title": "Railings and fences (B8): wall_railing and cc_median_fence through the Blender path",
+   "deps": "P2-830",
+   "days": 0.75
+  },
+  {
+   "id": "P2-868",
+   "n": "#47",
+   "lane": "blender",
+   "title": "Boards and the subway entry (B4): subway_entry, auto_stand_board and stand_lamp through the Blender path",
+   "deps": "P2-830",
+   "days": 0.75
+  },
+  {
+   "id": "P2-869",
+   "n": "#48",
+   "lane": "blender",
+   "title": "Night lamps on the imported auto, scooter and Royal Enfield (E4): lamp pieces split into their own materials",
+   "deps": "-",
+   "days": 0.75
+  },
+  {
+   "id": "P2-870",
+   "n": "#49",
+   "lane": "blender",
+   "title": "Imported car fixes in the converter (E3): weld before decimate, protect thin parts, bake lamp glass",
+   "deps": "-",
+   "days": 1
+  },
+  {
+   "id": "P2-871",
+   "n": "#50",
+   "lane": "blender",
+   "title": "E-rickshaw (E1 part 1): a modelled or sourced e-rickshaw through the vehicle import, replacing proc_veh_erickshaw",
+   "deps": "P2-830",
+   "days": 1
+  },
+  {
+   "id": "P2-872",
+   "n": "#51",
+   "lane": "blender",
+   "title": "DTC bus (E1 part 2): modelled or sourced, replacing proc_veh_dtc_bus",
+   "deps": "P2-871",
+   "days": 1
+  },
+  {
+   "id": "P2-873",
+   "n": "#52",
+   "lane": "blender",
+   "title": "Two-wheeler riders (E2): MakeHuman crowd bodies seated on the bike, posed and exported as a rider set",
+   "deps": "P2-850",
+   "days": 1
+  },
+  {
+   "id": "P2-874",
+   "n": "#53",
+   "lane": "blender",
+   "title": "Plants (B9): median shrub and planter sapling from CC0 or CC-BY scans with card levels",
+   "deps": "P2-844",
+   "days": 0.75
+  },
+  {
+   "id": "P2-875",
+   "n": "#54",
+   "lane": "blender",
+   "title": "Truck and loader (E1 part 3): modelled or sourced, replacing proc_veh_truck and proc_veh_loader",
+   "deps": "P2-872",
+   "days": 1
+  },
+  {
+   "id": "P2-876",
+   "n": "#55",
+   "lane": "blender",
+   "title": "Goods (B3): bangle stacks and books with printed covers, bent spines and tied bundles",
+   "deps": "P2-830",
+   "days": 0.75
+  },
+  {
+   "id": "P2-877",
+   "n": "#56",
+   "lane": "blender",
+   "title": "Carved and cast pieces (B8): cc_jaali_screen carved and baked, cc_planter_terracotta, billboard_scaffold and plot_bench",
+   "deps": "P2-830",
+   "days": 1
+  },
+  {
+   "id": "P2-878",
+   "n": "#57",
+   "lane": "blender",
+   "title": "Lal Mandir spires (D1): spire tiers with carved bands and the kalash, baked",
+   "deps": "P2-830",
+   "days": 1
+  },
+  {
+   "id": "P2-879",
+   "n": "#58",
+   "lane": "blender",
+   "title": "Red Fort gate pieces (D2 part 1): Lahori Gate arch and its weathered merlons, baked",
+   "deps": "P2-830",
+   "days": 1
+  },
+  {
+   "id": "P2-880",
+   "n": "#59",
+   "lane": "blender",
+   "title": "Red Fort fittings (D2 part 2): jharokha and lattice pieces with carved depth, baked",
+   "deps": "P2-830",
+   "days": 1
+  },
+  {
+   "id": "P2-881",
+   "n": "#60",
+   "lane": "blender",
+   "title": "Fort buildings arch and column kit (D3): carved capitals and inlay baked to albedo and normal",
+   "deps": "P2-830",
+   "days": 1
+  }
+ ],
+ "tasks": [
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "title": "CP trial area: box, fixed views and the before sheet (day, evening, night, air)",
+   "type": "tooling",
+   "desc": "RP-168. Lane: cp-trial (.worktrees/lane2, the street lane). Owner 2026-12-03: \"connaught place\" (the trial area), \"if we plan to do this, do it in a different area and if it looks good, then we can bring it to handni chwok\". Trial area: Connaught Place, the Inner Circle face of the inner block at the fixed view cp01_colonnade (zone CP-01; map km box x -1.140 to -1.040, y 2.200 to 2.310; circle centre -0.953, 2.205; camera world -470.4, -1788.8). The Inner Circle has no raised median (cp_inner_circle_layout.md section 6): the trial street is the colonnade, its walk, the footpath, the parking band with its kerbed tree islands and the Inner Circle carriageway. Write harness/data/trial/cp_trial.json: the box, the inner block's letter from the study, the 40 m arc of the front (radius about 146 m, centred on the bearing of cp01_colonnade), and five fixed views: cp_trial_front_3m, cp_trial_front_10m, cp_trial_walk (under the colonnade, 1.6 m), cp_trial_band (from the parking band), cp_trial_air70 (70 m up, looking at the block and its roof). Outside the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km plus the Chowk mouth): nothing here changes a golden view. Pillar: The city opens up.",
+   "accept": [
+    "harness/data/trial/cp_trial.json holds the box, the arc and the five views; a vitest checks every view stands inside the box and the arc is 35 to 45 m long",
+    "Before sheet harness/reports/trial/cp/before.jpg: the five views at 15:00, 19:30 and 22:00 (air view by day), plus cp01_colonnade, hud off (sheet read)",
+    "The CP target frames of target_board.json (CP-01 entry) beside the sheet; a fault list of 5 to 10 rows, each a visible thing against a dated photo",
+    "shoot command in the report; npm test green; ARCHITECTURE line or knowledge/look.md line for the trial file; --help not needed (data only)"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "title": "Blender bake tool (A1): high to low bake of normal, occlusion, curvature and position maps, proven on bollard_striped",
+   "type": "tooling",
+   "deps": [],
+   "desc": "RP-168. Lane: blender (.worktrees/blender, one builder at a time). Owner 2026-12-03: \"also we have to start that blender list on parallel, because if we are doing anything th big game dont do then its a problem man, later on quality will not match\". BLENDER_TASKS.md row A1, unparked. Script tools/assets/bake_blender.py plus node wrapper tools/assets/blender_bake.mjs (headless /opt/homebrew/bin/blender): take a detailed mesh (modifiers or a CC0 or CC-BY scan) and the game mesh, unwrap the game mesh, bake normal, occlusion, curvature and position to 512 px per metre, write a glb the props intake reads. The MCP is for looking only; the committed asset always comes from the script. Works in .worktrees/blender. Sources: CC0 or CC-BY only (owner 2026-12-03: \"CC0 and CC-BY\"), each with a licence row in the asset library; a CC-BY source gets its line in game/data/credits.json. No paid assets, no paid AI generation. Outside the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km plus the Chowk mouth): nothing here changes a golden view. Pillar: The city opens up.",
+   "accept": [
+    "node tools/assets/blender_bake.mjs bollard_striped writes the glb and four maps; props intake green on it (report pasted)",
+    "Vitest unit tests cover the wrapper: argument check, missing Blender, a bad mesh refused with a clear message; --help prints the usage and a wrong flag exits non-zero",
+    "A 3 m shot of the baked bollard beside the code one shows relief the code mesh lacks (shot read)",
+    "docs/ARCHITECTURE.md and knowledge/assets.md say what the tool does and its one gotcha"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "title": "People cost now: rig/crowd and the crowd frame cost measured at pd01_crossing_chowk, the levers named",
+   "type": "system",
+   "deps": [
+    "P2-804"
+   ],
+   "desc": "RP-168. Lane: people (main checkout). Known blocker named by the owner's 2026-12-03 list: the rig/crowd budget (P2-804 line 3, people cost 0.75 to 2.07 ms against 0.6 in the analysis). Golden corridor x 0.660 to 0.740 km, y 4.620 to 4.800 km; view pd01_crossing_chowk and pd01_market_fp_n. Measure only, change nothing: rig/crowd memory, near triangles per dressed row, crowd GPU and CPU ms by day and evening, with the machine load (other apps stay open, owner 2026-12-03: \"Keep them open\"). Name the first three levers (level of detail, draw call merge, far impostors) with their expected gain, so P2-805 to P2-810 know their line. Pillar: The city opens up.",
+   "accept": [
+    "rig/crowd MB, near triangles per dressed row and crowd ms at the two views, day and 19:30, printed with the load (perf scenario named, perf_budgets.json row quoted)",
+    "A table of three levers with expected gain and cost in hours goes into knowledge/people.md",
+    "If rig/crowd is over 65 MB, a lever task is added to the people lane before P2-809 (id in the report)",
+    "npm test green on the branch; 0 console errors in the runs"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "title": "Look-dev stage: a neutral scene and one command that draws an asset sheet in four lights",
+   "type": "tooling",
+   "deps": [],
+   "desc": "RP-168. Lane: cp-trial (.worktrees/lane2, the street lane). Analysis section 4.3 T1 and task 1 (harness/design/audits/2026-12-03_CITY_PIPELINE_ANALYSIS.md). Scene --scene=lookdev and node tools/look/lookdev.mjs <asset id> [--photo <file>] [--compare <old id>]. Mid grey floor plus a strip of real street ground; four fixed lights taken from the game's own day cycle: 12:00 sun, open shade, 18:30, 22:00 under one street lamp; grey ball, chrome ball, a 24 patch colour chart and a 1.75 m figure. Four angles at 3 m and one at 10 m. The dated Delhi photo sits on the sheet. Used by every asset of the Blender lane, the CP kit and the people lane. No street work. Outside the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km plus the Chowk mouth): nothing here changes a golden view. Pillar: The city opens up.",
+   "accept": [
+    "node tools/look/lookdev.mjs handcart writes harness/reports/lookdev/handcart/<date>.jpg: 4 lights by 5 cells, balls, chart, figure, photo (sheet read)",
+    "Before sheets for handcart, bollard_striped and barricade_water_red as they are today",
+    "Vitest unit tests for the sheet layout and argument check; --help prints usage and a wrong flag exits non-zero",
+    "docs/ARCHITECTURE.md and the READ_MAP look section name the tool; one gotcha line in knowledge/look.md"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "title": "Wear from baked maps (A2): edge wear, dirt in grooves and a foot gradient from scanned grunge, three wear states",
+   "type": "tooling",
+   "deps": [
+    "#2"
+   ],
+   "desc": "RP-168. Lane: blender (.worktrees/blender, one builder at a time). Owner 2026-12-03: \"also we have to start that blender list on parallel, because if we are doing anything th big game dont do then its a problem man, later on quality will not match\". BLENDER_TASKS.md row A2. In the Blender path: masks from the baked curvature, occlusion and position maps, coloured by CC0 or CC-BY scanned grunge (ambientCG, Poly Haven), never a noise function; three states new, used, old; area class picks the state (heavy in the old city, lighter in CP). Proven on bollard_striped and handcart. Sources: CC0 or CC-BY only (owner 2026-12-03: \"CC0 and CC-BY\"), each with a licence row in the asset library; a CC-BY source gets its line in game/data/credits.json. No paid assets, no paid AI generation. Outside the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km plus the Chowk mouth): nothing here changes a golden view. Pillar: The city opens up.",
+   "accept": [
+    "blender_bake.mjs <kind> --wear new|used|old writes three albedo and roughness sets for bollard_striped and handcart; intake green",
+    "A grep of the new scripts finds no noise node or noise function in the wear masks (unit test asserts it)",
+    "A 3 m shot of each state of both kinds: wear sits on edges, in grooves and at the foot, never as blocky patches (shots read)",
+    "Vitest tests for the state switch; knowledge/assets.md gotcha line"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "title": "Base colour range check in the intake: refuse under 30 or over 240 sRGB, with an exceptions list",
+   "type": "tooling",
+   "deps": [
+    "#4"
+   ],
+   "desc": "RP-168. Lane: cp-trial (.worktrees/lane2, the street lane). Analysis task 1 line 2 and section 2.3 (the skin and fort stone were tuned to a lit pixel). tools/assets/intake.mjs prints each material's base colour range and refuses a new asset outside 30 to 240 sRGB unless it is on harness/data/base_colour_exceptions.json (with a reason). Existing assets are reported, not refused. Rule: base colours come from measurement or scans, never tuned to fix a lit pixel. Outside the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km plus the Chowk mouth): nothing here changes a golden view. Pillar: The city opens up.",
+   "accept": [
+    "intake.mjs prints min and max base colour per material; a test asset at 20 sRGB is refused, one on the exceptions list passes (vitest)",
+    "A report of the current library: count and ids outside the range, written to harness/reports/lookdev/base_colour_audit.json",
+    "--help line updated; knowledge/assets.md line; npm test green"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "title": "CC-BY credit lines: every CC-BY asset has its line in credits.json, a test refuses one without it",
+   "type": "tooling",
+   "deps": [],
+   "desc": "RP-168. Lane: blender (.worktrees/blender, one builder at a time). Known blocker: the owner allowed CC-BY sources (2026-12-03: \"CC0 and CC-BY\"), which need a credit line. The credits screen itself stays P2-028 (menus); this task makes the data right from the first CC-BY asset. A vitest walks the asset library and game/data/credits.json: an entry with licence CC-BY and no credit line fails. Outside the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km plus the Chowk mouth): nothing here changes a golden view. Pillar: The city opens up.",
+   "accept": [
+    "Vitest: a library entry with a CC-BY licence and no credits.json line fails with its id; CC0 entries pass",
+    "credits.json _doc says CC-BY lines are required (P2-028 reads the file for the screen)",
+    "npm test green; knowledge/assets.md line"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "title": "Frame line measure: GPU and CPU ms at the CP trial views and three golden views, with the load",
+   "type": "system",
+   "deps": [
+    "#1"
+   ],
+   "desc": "RP-168. Lane: cp-trial (.worktrees/lane2, the street lane). Known blocker (analysis section 4.9 last paragraph): the 12 ms graphics line is already exceeded (9 to 11.2 ms GPU, 5 to 5.8 ms CPU). Measure only: GPU and CPU ms, draw calls and triangles at cp_trial_front_10m, cp_trial_air70, pd01_chowk_mouth_w, pd01_market_fp_n and pd01_crossing_chowk, by day and 19:30, with the machine load printed (apps stay open, owner 2026-12-03). The numbers say what the CP kit may spend. A line change is the owner's call; this only measures. Outside the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km plus the Chowk mouth): nothing here changes a golden view. Pillar: The city opens up.",
+   "accept": [
+    "A table of GPU ms, CPU ms, draw calls and triangles per view and hour, with the load, in harness/reports/perf/frame_line_2026-12.json (perf scenario named)",
+    "The CP trial share: ms left for the kit, roofs and contact sets at cp_trial_front_10m, printed",
+    "npm test green; 0 console errors in the runs"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "title": "Bevel and weld pass (A3), and the proof sheet: handcart, bollard_striped and barricade_water_red old beside new in four lights",
+   "type": "tooling",
+   "deps": [
+    "#5",
+    "#4"
+   ],
+   "desc": "RP-168. Lane: blender (.worktrees/blender, one builder at a time). Owner 2026-12-03: \"also we have to start that blender list on parallel, because if we are doing anything th big game dont do then its a problem man, later on quality will not match\". BLENDER_TASKS.md row A3 and analysis task 3 (the proof the owner sees first). Bevel 2 to 6 mm on hard edges, weighted normals, merge by distance before export. Then the three known assets through the whole path (bake, wear, bevel) and on the look-dev stage. This task finishes the Blender asset path every later asset uses. Sources: CC0 or CC-BY only (owner 2026-12-03: \"CC0 and CC-BY\"), each with a licence row in the asset library; a CC-BY source gets its line in game/data/credits.json. No paid assets, no paid AI generation. Light checks (RP-168, owner 2026-12-03): no critic score gate; the look-dev or street sheet is read by the orchestrator and shown to the owner; one Sonnet look only when the change touches a shared system the golden street also uses. Outside the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km plus the Chowk mouth): nothing here changes a golden view. Pillar: The city opens up.",
+   "accept": [
+    "One command per asset rebuilds handcart, bollard_striped and barricade_water_red through the whole path; intake green, triangles inside spec",
+    "Look-dev sheets old beside new for the three, beside their dated photos; no razor edge at 3 m (sheets read)",
+    "Builder hours per asset printed: the first measured Blender rate, written to knowledge/assets.md",
+    "Light check: no judge or critic score gate; the sheet path is in the report, read by the orchestrator and put in front of the owner (dashboard notice); vitest tests for the bevel options green"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "title": "Light calibration on the stage, behind a switch (--light-cal=on): grey ball mid grey in sun, a real step in shade",
+   "type": "system",
+   "deps": [
+    "#4"
+   ],
+   "desc": "RP-168. Lane: cp-trial (.worktrees/lane2, the street lane). Analysis section 4.3 T1b and task 2. Calibrate sun, sky fill and exposure of stylised_b on the look-dev stage's grey ball and chart against the dated Delhi photos. Applied only behind a switch: game arg --light-cal=on and a debug hook; default off, so the golden street does not change under the people lane. The CP trial shots and the side by side run with it on. No asset colour changes. Outside the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km plus the Chowk mouth): nothing here changes a golden view. Pillar: The city opens up.",
+   "accept": [
+    "With --light-cal=on the grey ball sunlit side reads sRGB 110 to 130 at 12:00 and the shade side a clear step darker; the sun to shade ratio is printed beside the photos' ratio",
+    "The chart neutral and skin patches printed beside their published values in open shade, with the tonemap offset",
+    "With the switch off, pd01_chowk_mouth_w at 15:00 and 22:00 differs from main by mean 0.5 sRGB or less (golden unchanged, numbers printed)",
+    "cp_trial_front_10m before beside after, day and night (shots read); test:godot for the switch green"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "title": "Cloth settle in Blender (F1, F2): one frozen settle per garment, proven on the long kurta",
+   "type": "tooling",
+   "deps": [
+    "P2-804"
+   ],
+   "desc": "RP-168. Lane: people (main checkout). BLENDER_TASKS.md rows F1 and F2 stay in the people lane (owner 2026-12-03 Blender list order). Main checkout (the MakeHuman sources are gitignored there). Extend the P2-712 authoring path (tools/characters/mh_author_blender.py): a cloth sim run once over the body in an A pose and a walk key, frozen to the garment shape, with fold normals baked. Proven on kalesh_kurta_long. Used by P2-805 (dupatta) and P2-808 (creases). Folds from the settle, not from shader noise. Crowd judged at 3 and 10 m (owner 2026-12-03). Pillar: The city opens up.",
+   "accept": [
+    "One command settles kalesh_kurta_long and bakes its fold normal; mh_dress fit: 0 skin vertices more than 3 mm outside the cloth in the walk (table printed)",
+    "People bench p1 at 3 and 10 m, day and night: folds at waist and elbows read, no belt roll (sheet read); 1.5 m cells for information only",
+    "test_mh_dress green; knowledge/people.md line; vitest for the wrapper"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "title": "Two tone ambient and height haze under the calibrated light switch",
+   "type": "system",
+   "deps": [
+    "#10"
+   ],
+   "desc": "RP-168. Lane: cp-trial (.worktrees/lane2, the street lane). Analysis section 4.4 items 3 and 4. Sky colour from above, ground colour from below; haze thick near the ground and thin above with a slightly cooler far tint (fog height falloff, today fog_height_density 0.0). Both only under --light-cal=on. Outside the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km plus the Chowk mouth): nothing here changes a golden view. Pillar: The city opens up.",
+   "accept": [
+    "cp_trial_air70 by day before beside after: blocks past 300 m keep their shape (shots read; luma contrast past 300 m printed)",
+    "cp_trial_walk at 15:00: the colonnade ceiling and the underside of the cornice warm up, shade no longer one flat grey (shots read)",
+    "Switch off: pd01_chowk_mouth_w unchanged (mean diff 0.5 sRGB or less, printed); test:godot green"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "title": "CP kit references: dated photos and a dimension sheet for column, colonnade bay, shop front, window bay, cornice and parapet",
+   "type": "content",
+   "deps": [
+    "#1"
+   ],
+   "desc": "RP-168. Lane: cp-trial (.worktrees/lane2, the street lane). Owner 2026-12-03: \"connaught place\" (the trial area), \"if we plan to do this, do it in a different area and if it looks good, then we can bring it to handni chwok\". The white two storey Georgian colonnade of the inner and middle circles. Build on what exists: game/world/landmarks/recipes/cp_circle.gd (bay 4.0 m, ground 5.4 m, walk 4.5 m, 11.5 m in all, CREAM #c9c1ae), harness/design/areas/cp_inner_circle.md and its board (C1 to C17), cp_inner_circle_layout.md, the CP-01 target frames. Find dated CC0 or CC-BY photos online (never ask the owner). Write harness/design/areas/cp_kit_sheet.md: per piece the photo ids, measured sizes, materials (lime plaster whitewash, stone floor, glazed shop fronts, cast iron) and their measured base colours. Outside the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km plus the Chowk mouth): nothing here changes a golden view. Pillar: The city opens up.",
+   "accept": [
+    "cp_kit_sheet.md lists 6 pieces, each with 2 or more dated photos (licence and date), sizes in metres and a measured base colour inside 30 to 240 sRGB",
+    "The sizes agree with cp_circle.gd and the study within 10 percent, or the sheet says which is wrong and why",
+    "The photos are in the reality refs with a place (refs file named)"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "title": "Street bollards and barricades (B6 part 1): road_bollard, traffic_cone and plot_barricade through the Blender path",
+   "type": "prop",
+   "deps": [
+    "#9"
+   ],
+   "desc": "RP-168. Lane: blender (.worktrees/blender, one builder at a time). Owner 2026-12-03: \"also we have to start that blender list on parallel, because if we are doing anything th big game dont do then its a problem man, later on quality will not match\". BLENDER_TASKS.md row(s) B6. Kinds: road_bollard, traffic_cone, plot_barricade. Scuffed, dented, faded plastic and painted steel; these repeat across Delhi. Made through the Blender asset path of P2-830 (bevelled high model, baked normal, occlusion, curvature and position maps, wear from those maps with scanned grunge, three wear states new, used, old) and the existing intake; the old code kind stays as the fallback until the owner approves the new one. No shader noise for wear. Sources: CC0 or CC-BY only (owner 2026-12-03: \"CC0 and CC-BY\"), each with a licence row in the asset library; a CC-BY source gets its line in game/data/credits.json. No paid assets, no paid AI generation. Light checks (RP-168, owner 2026-12-03): no critic score gate; the look-dev or street sheet is read by the orchestrator and shown to the owner; one Sonnet look only when the change touches a shared system the golden street also uses. Placement: the new kind goes into the asset library as the approved variant; it lands on the CP trial street by its recipe (task P2-857) and on the golden street only after the owner's yes on the side by side (P2-861, then P2-863). Outside the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km plus the Chowk mouth): nothing here changes a golden view. Pillar: The city opens up.",
+   "accept": [
+    "One command rebuilds each kind from its script (tools/assets/*_blender.py through its node wrapper); intake green: triangles and texel density inside the kind's spec, library entry with source and licence (intake report pasted)",
+    "Look-dev sheet per kind (tools/look/lookdev.mjs): four lights, 3 m angles and the 10 m view, old code kind beside the new one and the dated Delhi photo; close shots at 1 to 3 m show bevels, baked wear with a cause, no flat colour, standing on the ground at real scale",
+    "Light check: no judge or critic score gate; the sheet path is in the report, read by the orchestrator and put in front of the owner (dashboard notice); builder hours per kind printed; the kind's own test (vitest props or test:godot, named) green"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "title": "CP kit 1: Tuscan column and colonnade bay (column with base and capital, beam, walk ceiling, floor strip)",
+   "type": "prop",
+   "deps": [
+    "#9",
+    "#13",
+    "#6"
+   ],
+   "desc": "RP-168. Lane: cp-trial (.worktrees/lane2, the street lane). Owner 2026-12-03: \"connaught place\" (the trial area), \"if we plan to do this, do it in a different area and if it looks good, then we can bring it to handni chwok\". Trial area: Connaught Place, the Inner Circle face of the inner block at the fixed view cp01_colonnade (zone CP-01; map km box x -1.140 to -1.040, y 2.200 to 2.310; circle centre -0.953, 2.205; camera world -470.4, -1788.8). First pieces of the CP facade kit, made through the Blender asset path (P2-830) on scanned plaster and stone (game/assets/surfaces sets on for these pieces), from cp_kit_sheet.md. Kit pieces go into kits.json as the CP kit; the cp_circle code ring stays as fallback outside the trial arc. Sources: CC0 or CC-BY only (owner 2026-12-03: \"CC0 and CC-BY\"), each with a licence row in the asset library; a CC-BY source gets its line in game/data/credits.json. No paid assets, no paid AI generation. Light checks (RP-168, owner 2026-12-03): no critic score gate; the look-dev or street sheet is read by the orchestrator and shown to the owner; one Sonnet look only when the change touches a shared system the golden street also uses. Outside the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km plus the Chowk mouth): nothing here changes a golden view. Pillar: The city opens up.",
+   "accept": [
+    "Look-dev sheets of the column and the bay beside dated CP photos, in four lights (sheets read)",
+    "Intake green: triangles and texel density inside the kit spec, library entry with source and licence; one shared definition in kits.json",
+    "Builder hours per piece printed",
+    "Light check: no judge or critic score gate; the sheet path is in the report, read by the orchestrator and put in front of the owner (dashboard notice); test_area_kits (test:godot) green"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "title": "Electric pole (B5 part 1): tapered pole with crossarms, insulators and a transformer through the Blender path",
+   "type": "prop",
+   "deps": [
+    "#9"
+   ],
+   "desc": "RP-168. Lane: blender (.worktrees/blender, one builder at a time). Owner 2026-12-03: \"also we have to start that blender list on parallel, because if we are doing anything th big game dont do then its a problem man, later on quality will not match\". BLENDER_TASKS.md row(s) B5. Kinds: electric_pole. Tapered concrete or steel poles with crossarms, insulators and a pole transformer, rust and dust baked. Made through the Blender asset path of P2-830 (bevelled high model, baked normal, occlusion, curvature and position maps, wear from those maps with scanned grunge, three wear states new, used, old) and the existing intake; the old code kind stays as the fallback until the owner approves the new one. No shader noise for wear. Sources: CC0 or CC-BY only (owner 2026-12-03: \"CC0 and CC-BY\"), each with a licence row in the asset library; a CC-BY source gets its line in game/data/credits.json. No paid assets, no paid AI generation. Light checks (RP-168, owner 2026-12-03): no critic score gate; the look-dev or street sheet is read by the orchestrator and shown to the owner; one Sonnet look only when the change touches a shared system the golden street also uses. Placement: the new kind goes into the asset library as the approved variant; it lands on the CP trial street by its recipe (task P2-857) and on the golden street only after the owner's yes on the side by side (P2-861, then P2-863). Outside the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km plus the Chowk mouth): nothing here changes a golden view. Pillar: The city opens up.",
+   "accept": [
+    "One command rebuilds each kind from its script (tools/assets/*_blender.py through its node wrapper); intake green: triangles and texel density inside the kind's spec, library entry with source and licence (intake report pasted)",
+    "Look-dev sheet per kind (tools/look/lookdev.mjs): four lights, 3 m angles and the 10 m view, old code kind beside the new one and the dated Delhi photo; close shots at 1 to 3 m show bevels, baked wear with a cause, no flat colour, standing on the ground at real scale",
+    "Light check: no judge or critic score gate; the sheet path is in the report, read by the orchestrator and put in front of the owner (dashboard notice); builder hours per kind printed; the kind's own test (vitest props or test:godot, named) green"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "title": "People on the look-dev stage: the five bench people in four lights, judged at 3 and 10 m",
+   "type": "tooling",
+   "deps": [
+    "#4",
+    "P2-804"
+   ],
+   "desc": "RP-168. Lane: people (main checkout). Analysis task 6 line 1. Add a person sample kind to tools/look/lookdev.mjs (as bench.mjs stages people('sheet')) so each of the five people bench rows (harness/data/benches/people.json) is seen alone in the four lights beside its photo. Crowd judged at 3 and 10 m; 1.5 m cells for information (owner 2026-12-03: \"3 m and 10 m\"). This is the sheet P2-805 to P2-809 read. Pillar: The city opens up.",
+   "accept": [
+    "node tools/look/lookdev.mjs --people p1..p5 writes one sheet per person: 4 lights, 3 m and 10 m cells, photo beside (sheets read)",
+    "Vitest for the people kind; --help updated",
+    "The sheet path is named in P2-805 to P2-809 notes (task.mjs note)"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "title": "CP kit 2: shop fronts under the colonnade, an open glazed front with its board band and a shut shutter front",
+   "type": "prop",
+   "deps": [
+    "#15"
+   ],
+   "desc": "RP-168. Lane: cp-trial (.worktrees/lane2, the street lane). Owner 2026-12-03: \"connaught place\" (the trial area), \"if we plan to do this, do it in a different area and if it looks good, then we can bring it to handni chwok\". Trial area: Connaught Place, the Inner Circle face of the inner block at the fixed view cp01_colonnade (zone CP-01; map km box x -1.140 to -1.040, y 2.200 to 2.310; circle centre -0.953, 2.205; camera world -470.4, -1788.8). Shop fronts set back under the colonnade (cp_circle.gd SHOP #2f3a40 is the code stand-in): glazed front with a frame, the board band above it (the owner's board images where they fit), a rolling shutter with dents and paint layers. Through the Blender path. Sources: CC0 or CC-BY only (owner 2026-12-03: \"CC0 and CC-BY\"), each with a licence row in the asset library; a CC-BY source gets its line in game/data/credits.json. No paid assets, no paid AI generation. Light checks (RP-168, owner 2026-12-03): no critic score gate; the look-dev or street sheet is read by the orchestrator and shown to the owner; one Sonnet look only when the change touches a shared system the golden street also uses. Outside the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km plus the Chowk mouth): nothing here changes a golden view. Pillar: The city opens up.",
+   "accept": [
+    "Look-dev sheets of both fronts beside dated CP photos, in four lights; the glass reads dark by day with the room image behind (sheets read)",
+    "Intake green, library entry with licence; one definition in kits.json",
+    "Light check: no judge or critic score gate; the sheet path is in the report, read by the orchestrator and put in front of the owner (dashboard notice); builder hours printed; test_area_kits green"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "title": "Cables and boxes (B5 part 2): cable bundles that sag, ties, junction boxes and electric_box through the Blender path",
+   "type": "prop",
+   "deps": [
+    "#16"
+   ],
+   "desc": "RP-168. Lane: blender (.worktrees/blender, one builder at a time). Owner 2026-12-03: \"also we have to start that blender list on parallel, because if we are doing anything th big game dont do then its a problem man, later on quality will not match\". BLENDER_TASKS.md row(s) B5. Kinds: kit_cables, electric_box. Cable bundles as sagging curves with ties and junction boxes; the box with a rusted door and stickers. Made through the Blender asset path of P2-830 (bevelled high model, baked normal, occlusion, curvature and position maps, wear from those maps with scanned grunge, three wear states new, used, old) and the existing intake; the old code kind stays as the fallback until the owner approves the new one. No shader noise for wear. Sources: CC0 or CC-BY only (owner 2026-12-03: \"CC0 and CC-BY\"), each with a licence row in the asset library; a CC-BY source gets its line in game/data/credits.json. No paid assets, no paid AI generation. Light checks (RP-168, owner 2026-12-03): no critic score gate; the look-dev or street sheet is read by the orchestrator and shown to the owner; one Sonnet look only when the change touches a shared system the golden street also uses. Placement: the new kind goes into the asset library as the approved variant; it lands on the CP trial street by its recipe (task P2-857) and on the golden street only after the owner's yes on the side by side (P2-861, then P2-863). Outside the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km plus the Chowk mouth): nothing here changes a golden view. Pillar: The city opens up.",
+   "accept": [
+    "One command rebuilds each kind from its script (tools/assets/*_blender.py through its node wrapper); intake green: triangles and texel density inside the kind's spec, library entry with source and licence (intake report pasted)",
+    "Look-dev sheet per kind (tools/look/lookdev.mjs): four lights, 3 m angles and the 10 m view, old code kind beside the new one and the dated Delhi photo; close shots at 1 to 3 m show bevels, baked wear with a cause, no flat colour, standing on the ground at real scale",
+    "Light check: no judge or critic score gate; the sheet path is in the report, read by the orchestrator and put in front of the owner (dashboard notice); builder hours per kind printed; the kind's own test (vitest props or test:godot, named) green"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "title": "CP kit 3: upper window bay with tall sash windows, pilasters and the first floor band",
+   "type": "prop",
+   "deps": [
+    "#15"
+   ],
+   "desc": "RP-168. Lane: cp-trial (.worktrees/lane2, the street lane). Owner 2026-12-03: \"connaught place\" (the trial area), \"if we plan to do this, do it in a different area and if it looks good, then we can bring it to handni chwok\". Trial area: Connaught Place, the Inner Circle face of the inner block at the fixed view cp01_colonnade (zone CP-01; map km box x -1.140 to -1.040, y 2.200 to 2.310; circle centre -0.953, 2.205; camera world -470.4, -1788.8). Upper storey of the colonnade block: tall windows with frames proud of the wall, pilasters, the band between floors; windows reflect a fixed sky by day (analysis 4.4 item 5) and show the room image at night. Through the Blender path. Sources: CC0 or CC-BY only (owner 2026-12-03: \"CC0 and CC-BY\"), each with a licence row in the asset library; a CC-BY source gets its line in game/data/credits.json. No paid assets, no paid AI generation. Light checks (RP-168, owner 2026-12-03): no critic score gate; the look-dev or street sheet is read by the orchestrator and shown to the owner; one Sonnet look only when the change touches a shared system the golden street also uses. Outside the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km plus the Chowk mouth): nothing here changes a golden view. Pillar: The city opens up.",
+   "accept": [
+    "Look-dev sheet beside dated CP photos, four lights; frames stand 5 cm or more proud of the wall (sheet read)",
+    "Intake green, library entry; one definition in kits.json",
+    "Light check: no judge or critic score gate; the sheet path is in the report, read by the orchestrator and put in front of the owner (dashboard notice); builder hours printed; test_area_kits green"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "title": "Street lamps (B8 part 1): lamp_street_pole and cc_lamp_heritage, plus the CP colonnade lamp, through the Blender path",
+   "type": "prop",
+   "deps": [
+    "#9"
+   ],
+   "desc": "RP-168. Lane: blender (.worktrees/blender, one builder at a time). Owner 2026-12-03: \"also we have to start that blender list on parallel, because if we are doing anything th big game dont do then its a problem man, later on quality will not match\". BLENDER_TASKS.md row(s) B8. Kinds: lamp_street_pole, cc_lamp_heritage, cp_colonnade_lamp (new). Cast iron detail on the heritage lamp, a real street lamp head with its glass; a night state with the lamp lit. Made through the Blender asset path of P2-830 (bevelled high model, baked normal, occlusion, curvature and position maps, wear from those maps with scanned grunge, three wear states new, used, old) and the existing intake; the old code kind stays as the fallback until the owner approves the new one. No shader noise for wear. Sources: CC0 or CC-BY only (owner 2026-12-03: \"CC0 and CC-BY\"), each with a licence row in the asset library; a CC-BY source gets its line in game/data/credits.json. No paid assets, no paid AI generation. Light checks (RP-168, owner 2026-12-03): no critic score gate; the look-dev or street sheet is read by the orchestrator and shown to the owner; one Sonnet look only when the change touches a shared system the golden street also uses. Placement: the new kind goes into the asset library as the approved variant; it lands on the CP trial street by its recipe (task P2-857) and on the golden street only after the owner's yes on the side by side (P2-861, then P2-863). Outside the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km plus the Chowk mouth): nothing here changes a golden view. Pillar: The city opens up.",
+   "accept": [
+    "One command rebuilds each kind from its script (tools/assets/*_blender.py through its node wrapper); intake green: triangles and texel density inside the kind's spec, library entry with source and licence (intake report pasted)",
+    "Look-dev sheet per kind (tools/look/lookdev.mjs): four lights, 3 m angles and the 10 m view, old code kind beside the new one and the dated Delhi photo; close shots at 1 to 3 m show bevels, baked wear with a cause, no flat colour, standing on the ground at real scale",
+    "The lamp heads light the stage at 22:00 without a hard ring (sheet read)",
+    "Light check: no judge or critic score gate; the sheet path is in the report, read by the orchestrator and put in front of the owner (dashboard notice); builder hours per kind printed; the kind's own test (vitest props or test:godot, named) green"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "title": "CP kit 4: cornice, parapet with balusters and the block end piece",
+   "type": "prop",
+   "deps": [
+    "#20"
+   ],
+   "desc": "RP-168. Lane: cp-trial (.worktrees/lane2, the street lane). Owner 2026-12-03: \"connaught place\" (the trial area), \"if we plan to do this, do it in a different area and if it looks good, then we can bring it to handni chwok\". Trial area: Connaught Place, the Inner Circle face of the inner block at the fixed view cp01_colonnade (zone CP-01; map km box x -1.140 to -1.040, y 2.200 to 2.310; circle centre -0.953, 2.205; camera world -470.4, -1788.8). The roofline: a cornice that throws a shadow, a parapet with water stains baked from the model, and the block end at the radial road (study row 12: real ends are taller pavilions with pediments and the block letter). Through the Blender path. Sources: CC0 or CC-BY only (owner 2026-12-03: \"CC0 and CC-BY\"), each with a licence row in the asset library; a CC-BY source gets its line in game/data/credits.json. No paid assets, no paid AI generation. Light checks (RP-168, owner 2026-12-03): no critic score gate; the look-dev or street sheet is read by the orchestrator and shown to the owner; one Sonnet look only when the change touches a shared system the golden street also uses. Outside the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km plus the Chowk mouth): nothing here changes a golden view. Pillar: The city opens up.",
+   "accept": [
+    "Look-dev sheets beside dated CP photos, four lights; the cornice shadow reads at 12:00 (sheet read)",
+    "Intake green, library entry; one definition in kits.json",
+    "Light check: no judge or critic score gate; the sheet path is in the report, read by the orchestrator and put in front of the owner (dashboard notice); builder hours printed; test_area_kits green"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "title": "Trees part 1 (G1): neem grown in Blender with the owner's bark and leaf images, card levels for distance",
+   "type": "prop",
+   "deps": [
+    "#9"
+   ],
+   "desc": "RP-168. Lane: blender (.worktrees/blender, one builder at a time). Owner 2026-12-03: \"also we have to start that blender list on parallel, because if we are doing anything th big game dont do then its a problem man, later on quality will not match\". BLENDER_TASKS.md row(s) G1. Kinds: tree_neem (replaces the code tree). Geometry nodes or a CC0 or CC-BY tree kit, the owner's bark and leaf images, wind sway data kept, card levels baked for 30 m and beyond. Made through the Blender asset path of P2-830 (bevelled high model, baked normal, occlusion, curvature and position maps, wear from those maps with scanned grunge, three wear states new, used, old) and the existing intake; the old code kind stays as the fallback until the owner approves the new one. No shader noise for wear. Sources: CC0 or CC-BY only (owner 2026-12-03: \"CC0 and CC-BY\"), each with a licence row in the asset library; a CC-BY source gets its line in game/data/credits.json. No paid assets, no paid AI generation. Light checks (RP-168, owner 2026-12-03): no critic score gate; the look-dev or street sheet is read by the orchestrator and shown to the owner; one Sonnet look only when the change touches a shared system the golden street also uses. Placement: the new kind goes into the asset library as the approved variant; it lands on the CP trial street by its recipe (task P2-857) and on the golden street only after the owner's yes on the side by side (P2-861, then P2-863). Outside the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km plus the Chowk mouth): nothing here changes a golden view. Pillar: The city opens up.",
+   "accept": [
+    "One command rebuilds each kind from its script (tools/assets/*_blender.py through its node wrapper); intake green: triangles and texel density inside the kind's spec, library entry with source and licence (intake report pasted)",
+    "Look-dev sheet per kind (tools/look/lookdev.mjs): four lights, 3 m angles and the 10 m view, old code kind beside the new one and the dated Delhi photo; close shots at 1 to 3 m show bevels, baked wear with a cause, no flat colour, standing on the ground at real scale",
+    "Level 0 and the card level side by side at 10 and 30 m; no pop at the switch (sheet read)",
+    "Light check: no judge or critic score gate; the sheet path is in the report, read by the orchestrator and put in front of the owner (dashboard notice); builder hours per kind printed; the kind's own test (vitest props or test:godot, named) green"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "title": "CP trial front: 40 m of the Inner Circle face assembled from the CP kit, by day and evening",
+   "type": "system",
+   "deps": [
+    "#18",
+    "#22"
+   ],
+   "desc": "RP-168. Lane: cp-trial (.worktrees/lane2, the street lane). Owner 2026-12-03: \"connaught place\" (the trial area), \"if we plan to do this, do it in a different area and if it looks good, then we can bring it to handni chwok\". Trial area: Connaught Place, the Inner Circle face of the inner block at the fixed view cp01_colonnade (zone CP-01; map km box x -1.140 to -1.040, y 2.200 to 2.310; circle centre -0.953, 2.205; camera world -470.4, -1788.8). Analysis task 5 line 2, on CP. The kit recipe lays the CP pieces along the 40 m arc of cp_trial.json; the cp_circle code colonnade is off on that arc only (switch --cp-trial=on, default on; off brings the code ring back). Wall scanned sets on for the kit. Placement only: no new piece is made here. Light checks (RP-168, owner 2026-12-03): no critic score gate; the look-dev or street sheet is read by the orchestrator and shown to the owner; one Sonnet look only when the change touches a shared system the golden street also uses. Outside the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km plus the Chowk mouth): nothing here changes a golden view. Pillar: The city opens up.",
+   "accept": [
+    "cp_trial_front_3m, cp_trial_front_10m and cp_trial_walk at 15:00 and 19:30, before beside after (sheet harness/reports/trial/cp/front.jpg read)",
+    "No gap or overlap where the kit meets the code ring at both arc ends (3 m shots read; a test:godot check of the joint width under 2 cm)",
+    "Frame cost at cp_trial_front_10m beside the P2-829 numbers, with the load (printed, not a gate)",
+    "Light check: no judge or critic score gate; the sheet path is in the report, read by the orchestrator and put in front of the owner (dashboard notice); test_area_kits and the CP landmark test green"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "title": "Bus stop (B7 part 1) through the Blender path",
+   "type": "prop",
+   "deps": [
+    "#9"
+   ],
+   "desc": "RP-168. Lane: blender (.worktrees/blender, one builder at a time). Owner 2026-12-03: \"also we have to start that blender list on parallel, because if we are doing anything th big game dont do then its a problem man, later on quality will not match\". BLENDER_TASKS.md row(s) B7. Kinds: bus_stop. Real panel seams, glass, posters, grime at the base; the DTC shelter of Delhi. Made through the Blender asset path of P2-830 (bevelled high model, baked normal, occlusion, curvature and position maps, wear from those maps with scanned grunge, three wear states new, used, old) and the existing intake; the old code kind stays as the fallback until the owner approves the new one. No shader noise for wear. Sources: CC0 or CC-BY only (owner 2026-12-03: \"CC0 and CC-BY\"), each with a licence row in the asset library; a CC-BY source gets its line in game/data/credits.json. No paid assets, no paid AI generation. Light checks (RP-168, owner 2026-12-03): no critic score gate; the look-dev or street sheet is read by the orchestrator and shown to the owner; one Sonnet look only when the change touches a shared system the golden street also uses. Placement: the new kind goes into the asset library as the approved variant; it lands on the CP trial street by its recipe (task P2-857) and on the golden street only after the owner's yes on the side by side (P2-861, then P2-863). Outside the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km plus the Chowk mouth): nothing here changes a golden view. Pillar: The city opens up.",
+   "accept": [
+    "One command rebuilds each kind from its script (tools/assets/*_blender.py through its node wrapper); intake green: triangles and texel density inside the kind's spec, library entry with source and licence (intake report pasted)",
+    "Look-dev sheet per kind (tools/look/lookdev.mjs): four lights, 3 m angles and the 10 m view, old code kind beside the new one and the dated Delhi photo; close shots at 1 to 3 m show bevels, baked wear with a cause, no flat colour, standing on the ground at real scale",
+    "Light check: no judge or critic score gate; the sheet path is in the report, read by the orchestrator and put in front of the owner (dashboard notice); builder hours per kind printed; the kind's own test (vitest props or test:godot, named) green"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "title": "Contact sets: a ground stain, a soft contact shadow and a wall foot band that travel with each asset",
+   "type": "system",
+   "deps": [
+    "#9"
+   ],
+   "desc": "RP-168. Lane: cp-trial (.worktrees/lane2, the street lane). Analysis section 4.1 and task 4. A contact block in each asset's library data (stain decal from CC0 or CC-BY scans, a soft contact shadow, for wall pieces a damp foot band), placed with every instance by the existing wear decal layer (game/data/wear_decals.json path). Proven on the three proof assets of P2-830 at 5 spots in the CP trial box (not in the golden corridor). Light checks (RP-168, owner 2026-12-03): no critic score gate; the look-dev or street sheet is read by the orchestrator and shown to the owner; one Sonnet look only when the change touches a shared system the golden street also uses. Outside the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km plus the Chowk mouth): nothing here changes a golden view. Pillar: The city opens up.",
+   "accept": [
+    "The three proof assets carry a contact block; placed at 5 spots in the trial box (positions printed)",
+    "3 m shots day and night, before beside after: no hard edged blot, no repeat inside 10 m (shots read)",
+    "Decal cost at cp_trial_front_10m printed with the load; the decal tests (test:godot test_decals) green"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "title": "Bin and police booth (B7 part 2): dustbin_street and police_booth through the Blender path",
+   "type": "prop",
+   "deps": [
+    "#9"
+   ],
+   "desc": "RP-168. Lane: blender (.worktrees/blender, one builder at a time). Owner 2026-12-03: \"also we have to start that blender list on parallel, because if we are doing anything th big game dont do then its a problem man, later on quality will not match\". BLENDER_TASKS.md row(s) B7. Kinds: dustbin_street, police_booth. Dented bins with litter at the foot from the contact set, the booth with panel seams and grime. Made through the Blender asset path of P2-830 (bevelled high model, baked normal, occlusion, curvature and position maps, wear from those maps with scanned grunge, three wear states new, used, old) and the existing intake; the old code kind stays as the fallback until the owner approves the new one. No shader noise for wear. Sources: CC0 or CC-BY only (owner 2026-12-03: \"CC0 and CC-BY\"), each with a licence row in the asset library; a CC-BY source gets its line in game/data/credits.json. No paid assets, no paid AI generation. Light checks (RP-168, owner 2026-12-03): no critic score gate; the look-dev or street sheet is read by the orchestrator and shown to the owner; one Sonnet look only when the change touches a shared system the golden street also uses. Placement: the new kind goes into the asset library as the approved variant; it lands on the CP trial street by its recipe (task P2-857) and on the golden street only after the owner's yes on the side by side (P2-861, then P2-863). Outside the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km plus the Chowk mouth): nothing here changes a golden view. Pillar: The city opens up.",
+   "accept": [
+    "One command rebuilds each kind from its script (tools/assets/*_blender.py through its node wrapper); intake green: triangles and texel density inside the kind's spec, library entry with source and licence (intake report pasted)",
+    "Look-dev sheet per kind (tools/look/lookdev.mjs): four lights, 3 m angles and the 10 m view, old code kind beside the new one and the dated Delhi photo; close shots at 1 to 3 m show bevels, baked wear with a cause, no flat colour, standing on the ground at real scale",
+    "Light check: no judge or critic score gate; the sheet path is in the report, read by the orchestrator and put in front of the owner (dashboard notice); builder hours per kind printed; the kind's own test (vitest props or test:godot, named) green"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "title": "CP trial ground: colonnade walk, footpath, kerb and the parking band edge from scanned sets with baked wear",
+   "type": "system",
+   "deps": [
+    "#24"
+   ],
+   "desc": "RP-168. Lane: cp-trial (.worktrees/lane2, the street lane). Trial area: Connaught Place, the Inner Circle face of the inner block at the fixed view cp01_colonnade (zone CP-01; map km box x -1.140 to -1.040, y 2.200 to 2.310; circle centre -0.953, 2.205; camera world -470.4, -1788.8). The ground of the trial street only: stone walk under the colonnade, the footpath with its tactile line and bollards (study section 6), the kerb, the asphalt bays and the kerbed tree islands of the band. Scanned surface sets (P2-744, P2-745 shader paths) and the ground pieces made through the Blender path; wear from scans, not shader noise. This is the trial of what the held ground tasks P2-797 to P2-802 would do. Light checks (RP-168, owner 2026-12-03): no critic score gate; the look-dev or street sheet is read by the orchestrator and shown to the owner; one Sonnet look only when the change touches a shared system the golden street also uses. Outside the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km plus the Chowk mouth): nothing here changes a golden view. Pillar: The city opens up.",
+   "accept": [
+    "cp_trial_walk and cp_trial_band at 15:00 and 19:30, before beside after, beside the CP photos (sheet read)",
+    "Close shots at 1 to 3 m of walk, kerb and band: relief and wear with a cause, no sticker look (shots read)",
+    "Ground cost at cp_trial_band printed with the load; test:godot surfaces tests green"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "title": "Parked two-wheelers (B8): a sourced CC0 or CC-BY scooter and motorcycle through the Blender path, three wear states",
+   "type": "prop",
+   "deps": [
+    "#9",
+    "#7"
+   ],
+   "desc": "RP-168. Lane: blender (.worktrees/blender, one builder at a time). Owner 2026-12-03: \"also we have to start that blender list on parallel, because if we are doing anything th big game dont do then its a problem man, later on quality will not match\". BLENDER_TASKS.md row(s) B8. Kinds: parked_moto. Source first (a CC0 or CC-BY model), then the bake and wear; the side stand on the ground, mirrors and number plate. Made through the Blender asset path of P2-830 (bevelled high model, baked normal, occlusion, curvature and position maps, wear from those maps with scanned grunge, three wear states new, used, old) and the existing intake; the old code kind stays as the fallback until the owner approves the new one. No shader noise for wear. Sources: CC0 or CC-BY only (owner 2026-12-03: \"CC0 and CC-BY\"), each with a licence row in the asset library; a CC-BY source gets its line in game/data/credits.json. No paid assets, no paid AI generation. Light checks (RP-168, owner 2026-12-03): no critic score gate; the look-dev or street sheet is read by the orchestrator and shown to the owner; one Sonnet look only when the change touches a shared system the golden street also uses. Placement: the new kind goes into the asset library as the approved variant; it lands on the CP trial street by its recipe (task P2-857) and on the golden street only after the owner's yes on the side by side (P2-861, then P2-863). Outside the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km plus the Chowk mouth): nothing here changes a golden view. Pillar: The city opens up.",
+   "accept": [
+    "One command rebuilds each kind from its script (tools/assets/*_blender.py through its node wrapper); intake green: triangles and texel density inside the kind's spec, library entry with source and licence (intake report pasted)",
+    "Look-dev sheet per kind (tools/look/lookdev.mjs): four lights, 3 m angles and the 10 m view, old code kind beside the new one and the dated Delhi photo; close shots at 1 to 3 m show bevels, baked wear with a cause, no flat colour, standing on the ground at real scale",
+    "Light check: no judge or critic score gate; the sheet path is in the report, read by the orchestrator and put in front of the owner (dashboard notice); builder hours per kind printed; the kind's own test (vitest props or test:godot, named) green"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "title": "Roof kit for the trial block: black water tanks, stair head, AC units, dishes, washing line and clutter",
+   "type": "prop",
+   "deps": [
+    "#9",
+    "#24"
+   ],
+   "desc": "RP-168. Lane: cp-trial (.worktrees/lane2, the street lane). Analysis section 4.5 item 1. Pieces through the Blender path (source CC0 or CC-BY tanks and dishes first), placed by a roof recipe on the trial block's roof (from cp_trial.json) with cheap far levels. Sources: CC0 or CC-BY only (owner 2026-12-03: \"CC0 and CC-BY\"), each with a licence row in the asset library; a CC-BY source gets its line in game/data/credits.json. No paid assets, no paid AI generation. Light checks (RP-168, owner 2026-12-03): no critic score gate; the look-dev or street sheet is read by the orchestrator and shown to the owner; one Sonnet look only when the change touches a shared system the golden street also uses. Outside the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km plus the Chowk mouth): nothing here changes a golden view. Pillar: The city opens up.",
+   "accept": [
+    "Look-dev sheet of the roof pieces in four lights (sheet read); intake green, library entries with licences",
+    "cp_trial_air70 by day before beside after: the roof reads busy, nothing floats (shots read; piece count printed)",
+    "Light check: no judge or critic score gate; the sheet path is in the report, read by the orchestrator and put in front of the owner (dashboard notice); builder hours printed; roof recipe test (vitest or test:godot, named) green"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "title": "Signal and signs (B8, B4): traffic_signal, sign_post and road_sign through the Blender path",
+   "type": "prop",
+   "deps": [
+    "#9"
+   ],
+   "desc": "RP-168. Lane: blender (.worktrees/blender, one builder at a time). Owner 2026-12-03: \"also we have to start that blender list on parallel, because if we are doing anything th big game dont do then its a problem man, later on quality will not match\". BLENDER_TASKS.md row(s) B4 and B8. Kinds: traffic_signal, sign_post, road_sign. Folded sheet edges, rivets, bracket clamps, baked rust and dust. Made through the Blender asset path of P2-830 (bevelled high model, baked normal, occlusion, curvature and position maps, wear from those maps with scanned grunge, three wear states new, used, old) and the existing intake; the old code kind stays as the fallback until the owner approves the new one. No shader noise for wear. Sources: CC0 or CC-BY only (owner 2026-12-03: \"CC0 and CC-BY\"), each with a licence row in the asset library; a CC-BY source gets its line in game/data/credits.json. No paid assets, no paid AI generation. Light checks (RP-168, owner 2026-12-03): no critic score gate; the look-dev or street sheet is read by the orchestrator and shown to the owner; one Sonnet look only when the change touches a shared system the golden street also uses. Placement: the new kind goes into the asset library as the approved variant; it lands on the CP trial street by its recipe (task P2-857) and on the golden street only after the owner's yes on the side by side (P2-861, then P2-863). Outside the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km plus the Chowk mouth): nothing here changes a golden view. Pillar: The city opens up.",
+   "accept": [
+    "One command rebuilds each kind from its script (tools/assets/*_blender.py through its node wrapper); intake green: triangles and texel density inside the kind's spec, library entry with source and licence (intake report pasted)",
+    "Look-dev sheet per kind (tools/look/lookdev.mjs): four lights, 3 m angles and the 10 m view, old code kind beside the new one and the dated Delhi photo; close shots at 1 to 3 m show bevels, baked wear with a cause, no flat colour, standing on the ground at real scale",
+    "Light check: no judge or critic score gate; the sheet path is in the report, read by the orchestrator and put in front of the owner (dashboard notice); builder hours per kind printed; the kind's own test (vitest props or test:godot, named) green"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "title": "Roof surfaces and the air view: scanned roof sets with a per building tint on the trial block",
+   "type": "system",
+   "deps": [
+    "#30",
+    "#12"
+   ],
+   "desc": "RP-168. Lane: cp-trial (.worktrees/lane2, the street lane). Analysis section 4.5 items 2 and 3. Three scanned roof sets (stained cement, tile, tin) with a per building tint and stain on the trial block and its neighbours in the box. Air view with --light-cal=on. Light checks (RP-168, owner 2026-12-03): no critic score gate; the look-dev or street sheet is read by the orchestrator and shown to the owner; one Sonnet look only when the change touches a shared system the golden street also uses. Outside the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km plus the Chowk mouth): nothing here changes a golden view. Pillar: The city opens up.",
+   "accept": [
+    "cp_trial_air70 by day and 19:30 before beside after (shots read)",
+    "Roof set ids and licences in the library; cost at cp_trial_air70 printed with the load",
+    "test:godot surfaces tests green"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "title": "Trees part 2 (G1): arjun and the CP rain tree with card levels",
+   "type": "prop",
+   "deps": [
+    "#23"
+   ],
+   "desc": "RP-168. Lane: blender (.worktrees/blender, one builder at a time). Owner 2026-12-03: \"also we have to start that blender list on parallel, because if we are doing anything th big game dont do then its a problem man, later on quality will not match\". BLENDER_TASKS.md row(s) G1. Kinds: tree_arjun, tree_rain. The rain trees of the CP parking band (study section 5) and the corridor arjun, same method as the neem. Made through the Blender asset path of P2-830 (bevelled high model, baked normal, occlusion, curvature and position maps, wear from those maps with scanned grunge, three wear states new, used, old) and the existing intake; the old code kind stays as the fallback until the owner approves the new one. No shader noise for wear. Sources: CC0 or CC-BY only (owner 2026-12-03: \"CC0 and CC-BY\"), each with a licence row in the asset library; a CC-BY source gets its line in game/data/credits.json. No paid assets, no paid AI generation. Light checks (RP-168, owner 2026-12-03): no critic score gate; the look-dev or street sheet is read by the orchestrator and shown to the owner; one Sonnet look only when the change touches a shared system the golden street also uses. Placement: the new kind goes into the asset library as the approved variant; it lands on the CP trial street by its recipe (task P2-857) and on the golden street only after the owner's yes on the side by side (P2-861, then P2-863). Outside the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km plus the Chowk mouth): nothing here changes a golden view. Pillar: The city opens up.",
+   "accept": [
+    "One command rebuilds each kind from its script (tools/assets/*_blender.py through its node wrapper); intake green: triangles and texel density inside the kind's spec, library entry with source and licence (intake report pasted)",
+    "Look-dev sheet per kind (tools/look/lookdev.mjs): four lights, 3 m angles and the 10 m view, old code kind beside the new one and the dated Delhi photo; close shots at 1 to 3 m show bevels, baked wear with a cause, no flat colour, standing on the ground at real scale",
+    "Light check: no judge or critic score gate; the sheet path is in the report, read by the orchestrator and put in front of the owner (dashboard notice); builder hours per kind printed; the kind's own test (vitest props or test:godot, named) green"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "title": "Evening in the trial: lit shops under the colonnade, colonnade lamps on, sky in the glass by day",
+   "type": "system",
+   "deps": [
+    "#24",
+    "#10"
+   ],
+   "desc": "RP-168. Lane: cp-trial (.worktrees/lane2, the street lane). Analysis section 4.4 items 5 and 7. Shop fronts lit from inside at 19:30 by share, board bands glow, light spills onto the walk, the colonnade lamps (P2-842) light their pools, window glass reflects a fixed sky by day. Night is judged at the lit evening 19:30 and at 22:00 (analysis 4.9 item 4). Light checks (RP-168, owner 2026-12-03): no critic score gate; the look-dev or street sheet is read by the orchestrator and shown to the owner; one Sonnet look only when the change touches a shared system the golden street also uses. Outside the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km plus the Chowk mouth): nothing here changes a golden view. Pillar: The city opens up.",
+   "accept": [
+    "cp_trial_front_10m and cp_trial_walk at 19:30 and 22:00, before beside after (sheet read)",
+    "Share of lit shop fronts at 19:30 printed (target 70 to 90 percent from the night photos)",
+    "Cost at cp_trial_front_10m at 19:30 printed with the load; test:godot green"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "title": "Carts (B2): tea_stall and the handcart variants through the Blender path",
+   "type": "prop",
+   "deps": [
+    "#9"
+   ],
+   "desc": "RP-168. Lane: blender (.worktrees/blender, one builder at a time). Owner 2026-12-03: \"also we have to start that blender list on parallel, because if we are doing anything th big game dont do then its a problem man, later on quality will not match\". BLENDER_TASKS.md row(s) B2. Kinds: tea_stall, handcart variants. Modelled planks and wheels with bevels, baked grain, worn grips, soot at the stove. Made through the Blender asset path of P2-830 (bevelled high model, baked normal, occlusion, curvature and position maps, wear from those maps with scanned grunge, three wear states new, used, old) and the existing intake; the old code kind stays as the fallback until the owner approves the new one. No shader noise for wear. Sources: CC0 or CC-BY only (owner 2026-12-03: \"CC0 and CC-BY\"), each with a licence row in the asset library; a CC-BY source gets its line in game/data/credits.json. No paid assets, no paid AI generation. Light checks (RP-168, owner 2026-12-03): no critic score gate; the look-dev or street sheet is read by the orchestrator and shown to the owner; one Sonnet look only when the change touches a shared system the golden street also uses. Placement: the new kind goes into the asset library as the approved variant; it lands on the CP trial street by its recipe (task P2-857) and on the golden street only after the owner's yes on the side by side (P2-861, then P2-863). Outside the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km plus the Chowk mouth): nothing here changes a golden view. Pillar: The city opens up.",
+   "accept": [
+    "One command rebuilds each kind from its script (tools/assets/*_blender.py through its node wrapper); intake green: triangles and texel density inside the kind's spec, library entry with source and licence (intake report pasted)",
+    "Look-dev sheet per kind (tools/look/lookdev.mjs): four lights, 3 m angles and the 10 m view, old code kind beside the new one and the dated Delhi photo; close shots at 1 to 3 m show bevels, baked wear with a cause, no flat colour, standing on the ground at real scale",
+    "Light check: no judge or critic score gate; the sheet path is in the report, read by the orchestrator and put in front of the owner (dashboard notice); builder hours per kind printed; the kind's own test (vitest props or test:godot, named) green"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "title": "CP trial dressing: Blender street furniture and trees placed by recipe, each with its contact set",
+   "type": "system",
+   "deps": [
+    "#14",
+    "#21",
+    "#25",
+    "#27",
+    "#23",
+    "#26",
+    "#28"
+   ],
+   "desc": "RP-168. Lane: cp-trial (.worktrees/lane2, the street lane). Trial area: Connaught Place, the Inner Circle face of the inner block at the fixed view cp01_colonnade (zone CP-01; map km box x -1.140 to -1.040, y 2.200 to 2.310; circle centre -0.953, 2.205; camera world -470.4, -1788.8). The street furniture recipe of the trial box uses the new kinds (bollards, barricades, lamps, bus stop, bin, police booth, neem) with their contact sets; rain trees and two-wheelers join when P2-854 and P2-850 are done (a later rerun of the recipe, no new task). Light checks (RP-168, owner 2026-12-03): no critic score gate; the look-dev or street sheet is read by the orchestrator and shown to the owner; one Sonnet look only when the change touches a shared system the golden street also uses. Outside the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km plus the Chowk mouth): nothing here changes a golden view. Pillar: The city opens up.",
+   "accept": [
+    "The five trial views at 15:00 and 19:30 before beside after (sheet read); counts per kind printed",
+    "No new kind sits in the golden corridor (a vitest over the placement output)",
+    "Cost at cp_trial_front_10m printed with the load; the dressing tests green"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "title": "Stall tarp (B1 part 1): one stall_tarp with its cloth settled over the frame and goods, frozen",
+   "type": "prop",
+   "deps": [
+    "#9"
+   ],
+   "desc": "RP-168. Lane: blender (.worktrees/blender, one builder at a time). Owner 2026-12-03: \"also we have to start that blender list on parallel, because if we are doing anything th big game dont do then its a problem man, later on quality will not match\". BLENDER_TASKS.md row(s) B1. Kinds: stall_tarp. Cloth sim of the tarp over the frame once, frozen; ropes as curves; baked folds and sag. Made through the Blender asset path of P2-830 (bevelled high model, baked normal, occlusion, curvature and position maps, wear from those maps with scanned grunge, three wear states new, used, old) and the existing intake; the old code kind stays as the fallback until the owner approves the new one. No shader noise for wear. Sources: CC0 or CC-BY only (owner 2026-12-03: \"CC0 and CC-BY\"), each with a licence row in the asset library; a CC-BY source gets its line in game/data/credits.json. No paid assets, no paid AI generation. Light checks (RP-168, owner 2026-12-03): no critic score gate; the look-dev or street sheet is read by the orchestrator and shown to the owner; one Sonnet look only when the change touches a shared system the golden street also uses. Placement: the new kind goes into the asset library as the approved variant; it lands on the CP trial street by its recipe (task P2-857) and on the golden street only after the owner's yes on the side by side (P2-861, then P2-863). Outside the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km plus the Chowk mouth): nothing here changes a golden view. Pillar: The city opens up.",
+   "accept": [
+    "One command rebuilds each kind from its script (tools/assets/*_blender.py through its node wrapper); intake green: triangles and texel density inside the kind's spec, library entry with source and licence (intake report pasted)",
+    "Look-dev sheet per kind (tools/look/lookdev.mjs): four lights, 3 m angles and the 10 m view, old code kind beside the new one and the dated Delhi photo; close shots at 1 to 3 m show bevels, baked wear with a cause, no flat colour, standing on the ground at real scale",
+    "Light check: no judge or critic score gate; the sheet path is in the report, read by the orchestrator and put in front of the owner (dashboard notice); builder hours per kind printed; the kind's own test (vitest props or test:godot, named) green"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "title": "CP trial life: parked cars in the band, a traffic zone on the Inner Circle arc and walkers under the colonnade",
+   "type": "system",
+   "deps": [
+    "#36"
+   ],
+   "desc": "RP-168. Lane: cp-trial (.worktrees/lane2, the street lane). Trial area: Connaught Place, the Inner Circle face of the inner block at the fixed view cp01_colonnade (zone CP-01; map km box x -1.140 to -1.040, y 2.200 to 2.310; circle centre -0.953, 2.205; camera world -470.4, -1788.8). So the side by side compares like with like. Reuse the zone system (game/data/traffic/zones.json, game/ai/traffic_zone.gd) for a cp_trial zone on the Inner Circle arc; parked cars in the band bays; crowd walkers under the colonnade from the existing people (crowd judged at 3 and 10 m). No new system. Outside the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km plus the Chowk mouth): nothing here changes a golden view. Pillar: The city opens up.",
+   "accept": [
+    "cp_trial_band and cp_trial_walk by day: 10 to 30 walkers and 5 to 20 moving vehicles in view (counts printed)",
+    "A scenario golden-style for the zone (cp_trial_life) green twice; 0 console errors",
+    "Cost at cp_trial_front_10m printed with the load"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "title": "Stall tarp (B1 part 2): the colour variants and the shut versions from the settled tarp",
+   "type": "prop",
+   "deps": [
+    "#37"
+   ],
+   "desc": "RP-168. Lane: blender (.worktrees/blender, one builder at a time). Owner 2026-12-03: \"also we have to start that blender list on parallel, because if we are doing anything th big game dont do then its a problem man, later on quality will not match\". BLENDER_TASKS.md row(s) B1. Kinds: stall_tarp_blue, _cloth, _faded, _green, _orange and their _shut. Variants from the settled tarp of P2-858: colour from scanned fabric, the shut versions with the sheet tied down. Made through the Blender asset path of P2-830 (bevelled high model, baked normal, occlusion, curvature and position maps, wear from those maps with scanned grunge, three wear states new, used, old) and the existing intake; the old code kind stays as the fallback until the owner approves the new one. No shader noise for wear. Sources: CC0 or CC-BY only (owner 2026-12-03: \"CC0 and CC-BY\"), each with a licence row in the asset library; a CC-BY source gets its line in game/data/credits.json. No paid assets, no paid AI generation. Light checks (RP-168, owner 2026-12-03): no critic score gate; the look-dev or street sheet is read by the orchestrator and shown to the owner; one Sonnet look only when the change touches a shared system the golden street also uses. Placement: the new kind goes into the asset library as the approved variant; it lands on the CP trial street by its recipe (task P2-857) and on the golden street only after the owner's yes on the side by side (P2-861, then P2-863). Outside the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km plus the Chowk mouth): nothing here changes a golden view. Pillar: The city opens up.",
+   "accept": [
+    "One command rebuilds each kind from its script (tools/assets/*_blender.py through its node wrapper); intake green: triangles and texel density inside the kind's spec, library entry with source and licence (intake report pasted)",
+    "Look-dev sheet per kind (tools/look/lookdev.mjs): four lights, 3 m angles and the 10 m view, old code kind beside the new one and the dated Delhi photo; close shots at 1 to 3 m show bevels, baked wear with a cause, no flat colour, standing on the ground at real scale",
+    "Light check: no judge or critic score gate; the sheet path is in the report, read by the orchestrator and put in front of the owner (dashboard notice); builder hours per kind printed; the kind's own test (vitest props or test:godot, named) green"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "title": "Owner side by side: the CP trial street beside the golden street at 15:00, 19:30 and 22:00, plus the air views and the look-dev sheets",
+   "type": "owner",
+   "deps": [
+    "#36",
+    "#34",
+    "#32",
+    "#38"
+   ],
+   "desc": "RP-168. Lane: cp-trial (.worktrees/lane2, the street lane). Owner 2026-12-03: \"connaught place\" (the trial area), \"if we plan to do this, do it in a different area and if it looks good, then we can bring it to handni chwok\". The owner judges the method. One sheet: cp_trial_front_10m, cp_trial_walk and cp_trial_band beside pd01_chowk_mouth_w, pd01_market_fp_n and pd01_crossing_chowk at the same hours, cp_trial_air70 beside air_chowk_w, and the proof sheets of P2-830. Dashboard notice with the path; the orchestrator shows it in the terminal and records his words verbatim (inbox). Nothing waits: the Blender lane keeps going. Outside the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km plus the Chowk mouth): nothing here changes a golden view. Pillar: The city opens up.",
+   "accept": [
+    "harness/reports/trial/cp/side_by_side.jpg with 4 rows by 3 hours plus the air pair (sheet read); kept as a progress shot (keepshot.mjs)",
+    "A dashboard notice names the path; the owner's words are recorded with task.mjs inbox-add, or \"not answered yet\" noted on the task",
+    "The CP trial hours, pieces and builder hours per piece summed in the report (the measured rate for the map)"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "title": "Old city front pieces (C1 part 1): window bay with chhajja and iron grille, and the shutter box",
+   "type": "prop",
+   "deps": [
+    "#15"
+   ],
+   "desc": "RP-168. Lane: blender (.worktrees/blender, one builder at a time). Owner 2026-12-03: \"also we have to start that blender list on parallel, because if we are doing anything th big game dont do then its a problem man, later on quality will not match\". BLENDER_TASKS.md row(s) C1. Kinds: facade_window_bay, facade_shutter_box (new). In step with the CP kit: the same path on the old city trim sheet and scanned plaster and brick. Made and judged on the stage now; placed on the golden street only after the owner's yes (P2-863). Made through the Blender asset path of P2-830 (bevelled high model, baked normal, occlusion, curvature and position maps, wear from those maps with scanned grunge, three wear states new, used, old) and the existing intake; the old code kind stays as the fallback until the owner approves the new one. No shader noise for wear. Sources: CC0 or CC-BY only (owner 2026-12-03: \"CC0 and CC-BY\"), each with a licence row in the asset library; a CC-BY source gets its line in game/data/credits.json. No paid assets, no paid AI generation. Light checks (RP-168, owner 2026-12-03): no critic score gate; the look-dev or street sheet is read by the orchestrator and shown to the owner; one Sonnet look only when the change touches a shared system the golden street also uses. Placement: the new kind goes into the asset library as the approved variant; it lands on the CP trial street by its recipe (task P2-857) and on the golden street only after the owner's yes on the side by side (P2-861, then P2-863). Outside the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km plus the Chowk mouth): nothing here changes a golden view. Pillar: The city opens up.",
+   "accept": [
+    "One command rebuilds each kind from its script (tools/assets/*_blender.py through its node wrapper); intake green: triangles and texel density inside the kind's spec, library entry with source and licence (intake report pasted)",
+    "Look-dev sheet per kind (tools/look/lookdev.mjs): four lights, 3 m angles and the 10 m view, old code kind beside the new one and the dated Delhi photo; close shots at 1 to 3 m show bevels, baked wear with a cause, no flat colour, standing on the ground at real scale",
+    "Light check: no judge or critic score gate; the sheet path is in the report, read by the orchestrator and put in front of the owner (dashboard notice); builder hours per kind printed; the kind's own test (vitest props or test:godot, named) green"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "planner",
+   "priority": 2,
+   "kind": "feature",
+   "title": "Plan the move to Chandni Chowk: what the owner approved on the CP trial goes to the golden street",
+   "type": "planner",
+   "deps": [
+    "#40"
+   ],
+   "desc": "RP-168. Lane: cp-trial (.worktrees/lane2, the street lane). Owner 2026-12-03: \"connaught place\" (the trial area), \"if we plan to do this, do it in a different area and if it looks good, then we can bring it to handni chwok\". Runs after the side by side. If the owner says yes (his words recorded), write the tasks that bring the approved method to the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km plus the Chowk mouth): ground (the held P2-797 to P2-802 and P2-751 rewritten or skipped), the old city kit from the C rows, the Blender furniture swapped in by recipe, the light switch made default. If he says no or gives a list, write the fix tasks on the trial instead. Lifts the hold on P2-797 to P2-802, P2-751 and P2-799. Pillar: The city opens up.",
+   "accept": [
+    "Tasks added with add-json and ordered; the held ground tasks are rewritten, skipped with a reason, or released (deps removed)",
+    "decisions.md entry quotes the owner's words on the side by side",
+    "DEFERRED.md row of RP-168 updated (held items released or kept)"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "title": "Old city front pieces (C1 part 2): balcony with cast railing and the parapet with water stains",
+   "type": "prop",
+   "deps": [
+    "#41"
+   ],
+   "desc": "RP-168. Lane: blender (.worktrees/blender, one builder at a time). Owner 2026-12-03: \"also we have to start that blender list on parallel, because if we are doing anything th big game dont do then its a problem man, later on quality will not match\". BLENDER_TASKS.md row(s) C1. Kinds: facade_balcony_bay, facade_parapet. Same path; placed on the golden street only after the owner's yes (P2-863). Made through the Blender asset path of P2-830 (bevelled high model, baked normal, occlusion, curvature and position maps, wear from those maps with scanned grunge, three wear states new, used, old) and the existing intake; the old code kind stays as the fallback until the owner approves the new one. No shader noise for wear. Sources: CC0 or CC-BY only (owner 2026-12-03: \"CC0 and CC-BY\"), each with a licence row in the asset library; a CC-BY source gets its line in game/data/credits.json. No paid assets, no paid AI generation. Light checks (RP-168, owner 2026-12-03): no critic score gate; the look-dev or street sheet is read by the orchestrator and shown to the owner; one Sonnet look only when the change touches a shared system the golden street also uses. Placement: the new kind goes into the asset library as the approved variant; it lands on the CP trial street by its recipe (task P2-857) and on the golden street only after the owner's yes on the side by side (P2-861, then P2-863). Outside the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km plus the Chowk mouth): nothing here changes a golden view. Pillar: The city opens up.",
+   "accept": [
+    "One command rebuilds each kind from its script (tools/assets/*_blender.py through its node wrapper); intake green: triangles and texel density inside the kind's spec, library entry with source and licence (intake report pasted)",
+    "Look-dev sheet per kind (tools/look/lookdev.mjs): four lights, 3 m angles and the 10 m view, old code kind beside the new one and the dated Delhi photo; close shots at 1 to 3 m show bevels, baked wear with a cause, no flat colour, standing on the ground at real scale",
+    "Light check: no judge or critic score gate; the sheet path is in the report, read by the orchestrator and put in front of the owner (dashboard notice); builder hours per kind printed; the kind's own test (vitest props or test:godot, named) green"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "title": "Shop front parts (C2): rolling shutter with dents and paint layers, cloth and tin awnings with sag, board frames with rust",
+   "type": "prop",
+   "deps": [
+    "#41"
+   ],
+   "desc": "RP-168. Lane: blender (.worktrees/blender, one builder at a time). Owner 2026-12-03: \"also we have to start that blender list on parallel, because if we are doing anything th big game dont do then its a problem man, later on quality will not match\". BLENDER_TASKS.md row(s) C2. Kinds: kit_shopfront shutter, awning_cloth, awning_tin, board_frame. Replaces the code boxes of kit_modules.gd / kit_shopfront.gd for these parts once approved. Made through the Blender asset path of P2-830 (bevelled high model, baked normal, occlusion, curvature and position maps, wear from those maps with scanned grunge, three wear states new, used, old) and the existing intake; the old code kind stays as the fallback until the owner approves the new one. No shader noise for wear. Sources: CC0 or CC-BY only (owner 2026-12-03: \"CC0 and CC-BY\"), each with a licence row in the asset library; a CC-BY source gets its line in game/data/credits.json. No paid assets, no paid AI generation. Light checks (RP-168, owner 2026-12-03): no critic score gate; the look-dev or street sheet is read by the orchestrator and shown to the owner; one Sonnet look only when the change touches a shared system the golden street also uses. Placement: the new kind goes into the asset library as the approved variant; it lands on the CP trial street by its recipe (task P2-857) and on the golden street only after the owner's yes on the side by side (P2-861, then P2-863). Outside the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km plus the Chowk mouth): nothing here changes a golden view. Pillar: The city opens up.",
+   "accept": [
+    "One command rebuilds each kind from its script (tools/assets/*_blender.py through its node wrapper); intake green: triangles and texel density inside the kind's spec, library entry with source and licence (intake report pasted)",
+    "Look-dev sheet per kind (tools/look/lookdev.mjs): four lights, 3 m angles and the 10 m view, old code kind beside the new one and the dated Delhi photo; close shots at 1 to 3 m show bevels, baked wear with a cause, no flat colour, standing on the ground at real scale",
+    "Light check: no judge or critic score gate; the sheet path is in the report, read by the orchestrator and put in front of the owner (dashboard notice); builder hours per kind printed; the kind's own test (vitest props or test:godot, named) green"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "title": "Plaster and brick relief (C3): baked plaster edge and brick relief tiles on the trim sheet",
+   "type": "prop",
+   "deps": [
+    "#9"
+   ],
+   "desc": "RP-168. Lane: blender (.worktrees/blender, one builder at a time). Owner 2026-12-03: \"also we have to start that blender list on parallel, because if we are doing anything th big game dont do then its a problem man, later on quality will not match\". BLENDER_TASKS.md row(s) C3. Kinds: trim sheet tiles (extends trim_bake.mjs). A broken plaster edge with brick behind, baked to normal and occlusion on the old city trim sheet. Made through the Blender asset path of P2-830 (bevelled high model, baked normal, occlusion, curvature and position maps, wear from those maps with scanned grunge, three wear states new, used, old) and the existing intake; the old code kind stays as the fallback until the owner approves the new one. No shader noise for wear. Sources: CC0 or CC-BY only (owner 2026-12-03: \"CC0 and CC-BY\"), each with a licence row in the asset library; a CC-BY source gets its line in game/data/credits.json. No paid assets, no paid AI generation. Light checks (RP-168, owner 2026-12-03): no critic score gate; the look-dev or street sheet is read by the orchestrator and shown to the owner; one Sonnet look only when the change touches a shared system the golden street also uses. Placement: the new kind goes into the asset library as the approved variant; it lands on the CP trial street by its recipe (task P2-857) and on the golden street only after the owner's yes on the side by side (P2-861, then P2-863). Outside the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km plus the Chowk mouth): nothing here changes a golden view. Pillar: The city opens up.",
+   "accept": [
+    "One command rebuilds each kind from its script (tools/assets/*_blender.py through its node wrapper); intake green: triangles and texel density inside the kind's spec, library entry with source and licence (intake report pasted)",
+    "Look-dev sheet per kind (tools/look/lookdev.mjs): four lights, 3 m angles and the 10 m view, old code kind beside the new one and the dated Delhi photo; close shots at 1 to 3 m show bevels, baked wear with a cause, no flat colour, standing on the ground at real scale",
+    "Light check: no judge or critic score gate; the sheet path is in the report, read by the orchestrator and put in front of the owner (dashboard notice); builder hours per kind printed; the kind's own test (vitest props or test:godot, named) green"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "title": "Railings and fences (B8): wall_railing and cc_median_fence through the Blender path",
+   "type": "prop",
+   "deps": [
+    "#9"
+   ],
+   "desc": "RP-168. Lane: blender (.worktrees/blender, one builder at a time). Owner 2026-12-03: \"also we have to start that blender list on parallel, because if we are doing anything th big game dont do then its a problem man, later on quality will not match\". BLENDER_TASKS.md row(s) B8. Kinds: wall_railing, cc_median_fence. Cast and welded iron with chipped paint, bent bars, rust at the feet. Made through the Blender asset path of P2-830 (bevelled high model, baked normal, occlusion, curvature and position maps, wear from those maps with scanned grunge, three wear states new, used, old) and the existing intake; the old code kind stays as the fallback until the owner approves the new one. No shader noise for wear. Sources: CC0 or CC-BY only (owner 2026-12-03: \"CC0 and CC-BY\"), each with a licence row in the asset library; a CC-BY source gets its line in game/data/credits.json. No paid assets, no paid AI generation. Light checks (RP-168, owner 2026-12-03): no critic score gate; the look-dev or street sheet is read by the orchestrator and shown to the owner; one Sonnet look only when the change touches a shared system the golden street also uses. Placement: the new kind goes into the asset library as the approved variant; it lands on the CP trial street by its recipe (task P2-857) and on the golden street only after the owner's yes on the side by side (P2-861, then P2-863). Outside the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km plus the Chowk mouth): nothing here changes a golden view. Pillar: The city opens up.",
+   "accept": [
+    "One command rebuilds each kind from its script (tools/assets/*_blender.py through its node wrapper); intake green: triangles and texel density inside the kind's spec, library entry with source and licence (intake report pasted)",
+    "Look-dev sheet per kind (tools/look/lookdev.mjs): four lights, 3 m angles and the 10 m view, old code kind beside the new one and the dated Delhi photo; close shots at 1 to 3 m show bevels, baked wear with a cause, no flat colour, standing on the ground at real scale",
+    "Light check: no judge or critic score gate; the sheet path is in the report, read by the orchestrator and put in front of the owner (dashboard notice); builder hours per kind printed; the kind's own test (vitest props or test:godot, named) green"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "title": "Boards and the subway entry (B4): subway_entry, auto_stand_board and stand_lamp through the Blender path",
+   "type": "prop",
+   "deps": [
+    "#9"
+   ],
+   "desc": "RP-168. Lane: blender (.worktrees/blender, one builder at a time). Owner 2026-12-03: \"also we have to start that blender list on parallel, because if we are doing anything th big game dont do then its a problem man, later on quality will not match\". BLENDER_TASKS.md row(s) B4. Kinds: subway_entry, auto_stand_board, stand_lamp. Folded sheet edges, rivets, clamps, baked rust; the owner's board images where they fit. Made through the Blender asset path of P2-830 (bevelled high model, baked normal, occlusion, curvature and position maps, wear from those maps with scanned grunge, three wear states new, used, old) and the existing intake; the old code kind stays as the fallback until the owner approves the new one. No shader noise for wear. Sources: CC0 or CC-BY only (owner 2026-12-03: \"CC0 and CC-BY\"), each with a licence row in the asset library; a CC-BY source gets its line in game/data/credits.json. No paid assets, no paid AI generation. Light checks (RP-168, owner 2026-12-03): no critic score gate; the look-dev or street sheet is read by the orchestrator and shown to the owner; one Sonnet look only when the change touches a shared system the golden street also uses. Placement: the new kind goes into the asset library as the approved variant; it lands on the CP trial street by its recipe (task P2-857) and on the golden street only after the owner's yes on the side by side (P2-861, then P2-863). Outside the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km plus the Chowk mouth): nothing here changes a golden view. Pillar: The city opens up.",
+   "accept": [
+    "One command rebuilds each kind from its script (tools/assets/*_blender.py through its node wrapper); intake green: triangles and texel density inside the kind's spec, library entry with source and licence (intake report pasted)",
+    "Look-dev sheet per kind (tools/look/lookdev.mjs): four lights, 3 m angles and the 10 m view, old code kind beside the new one and the dated Delhi photo; close shots at 1 to 3 m show bevels, baked wear with a cause, no flat colour, standing on the ground at real scale",
+    "Light check: no judge or critic score gate; the sheet path is in the report, read by the orchestrator and put in front of the owner (dashboard notice); builder hours per kind printed; the kind's own test (vitest props or test:godot, named) green"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "title": "Night lamps on the imported auto, scooter and Royal Enfield (E4): lamp pieces split into their own materials",
+   "type": "vehicle",
+   "deps": [],
+   "desc": "RP-168. Lane: blender (.worktrees/blender, one builder at a time). Owner 2026-12-03: \"also we have to start that blender list on parallel, because if we are doing anything th big game dont do then its a problem man, later on quality will not match\". BLENDER_TASKS.md row E4 (P2-769: every vertex one class, no lamp pieces). In convert_blender.py split each file's head lamp, tail lamp and indicators from the texture's lamp cells into their own materials, re-export through the vehicle build so they get classes 5, 6 and 7; take them off NO_LAMP_FILES in game/tests/test_vehicle_models.gd. A vehicle import fix, not a remodel; it shows on the golden street at night. Sources: CC0 or CC-BY only (owner 2026-12-03: \"CC0 and CC-BY\"), each with a licence row in the asset library; a CC-BY source gets its line in game/data/credits.json. No paid assets, no paid AI generation. Pillar: The city opens up.",
+   "accept": [
+    "model_veh_auto_rickshaw, model_veh_ola_scooter and model_veh_royal_enfield_b have lamp classes 5, 6 and 7 (test_vehicle_models green with them off NO_LAMP_FILES)",
+    "A 22:00 shot of each at 5 m with lamps lit, beside the day shot (shots read)",
+    "Vehicle build command in the report; npm test green"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "title": "Imported car fixes in the converter (E3): weld before decimate, protect thin parts, bake lamp glass",
+   "type": "vehicle",
+   "deps": [],
+   "desc": "RP-168. Lane: blender (.worktrees/blender, one builder at a time). Owner 2026-12-03: \"also we have to start that blender list on parallel, because if we are doing anything th big game dont do then its a problem man, later on quality will not match\". BLENDER_TASKS.md row E3: Dzire rear bumper shards, Bichhoo wavy tailgate, night headlamp blobs come from our import and simplify step. Fix in tools/vehicles/convert_blender.py; rebuild the affected cars. Pillar: The city opens up.",
+   "accept": [
+    "The Dzire bumper and the tailgate fault at 3 m before beside after (shots read)",
+    "Headlamp glass at 22:00 reads as glass, not a blob (shot read)",
+    "Vehicle tests (test_vehicle_models and the import vitest) green; triangles per car printed beside before"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "title": "E-rickshaw (E1 part 1): a modelled or sourced e-rickshaw through the vehicle import, replacing proc_veh_erickshaw",
+   "type": "vehicle",
+   "deps": [
+    "#9"
+   ],
+   "desc": "RP-168. Lane: blender (.worktrees/blender, one builder at a time). Owner 2026-12-03: \"also we have to start that blender list on parallel, because if we are doing anything th big game dont do then its a problem man, later on quality will not match\". BLENDER_TASKS.md row E1. Model from dated photos in Blender or a CC0 or CC-BY base, bake and wear as P2-830, then the vehicle import path (convert.mjs). The code body stays as fallback until approved. Sources: CC0 or CC-BY only (owner 2026-12-03: \"CC0 and CC-BY\"), each with a licence row in the asset library; a CC-BY source gets its line in game/data/credits.json. No paid assets, no paid AI generation. Light checks (RP-168, owner 2026-12-03): no critic score gate; the look-dev or street sheet is read by the orchestrator and shown to the owner; one Sonnet look only when the change touches a shared system the golden street also uses. Pillar: The city opens up.",
+   "accept": [
+    "Look-dev sheet in four lights beside a dated photo, old beside new (sheet read); lamps lit at 22:00",
+    "Vehicle tests green; triangles and draw calls inside the vehicle spec (printed)",
+    "Light check: no judge or critic score gate; the sheet path is in the report, read by the orchestrator and put in front of the owner (dashboard notice); builder hours printed"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "title": "DTC bus (E1 part 2): modelled or sourced, replacing proc_veh_dtc_bus",
+   "type": "vehicle",
+   "deps": [
+    "#50"
+   ],
+   "desc": "RP-168. Lane: blender (.worktrees/blender, one builder at a time). Owner 2026-12-03: \"also we have to start that blender list on parallel, because if we are doing anything th big game dont do then its a problem man, later on quality will not match\". BLENDER_TASKS.md row E1. Same method as P2-871. Sources: CC0 or CC-BY only (owner 2026-12-03: \"CC0 and CC-BY\"), each with a licence row in the asset library; a CC-BY source gets its line in game/data/credits.json. No paid assets, no paid AI generation. Light checks (RP-168, owner 2026-12-03): no critic score gate; the look-dev or street sheet is read by the orchestrator and shown to the owner; one Sonnet look only when the change touches a shared system the golden street also uses. Pillar: The city opens up.",
+   "accept": [
+    "Look-dev sheet in four lights beside a dated DTC photo, old beside new (sheet read)",
+    "Vehicle tests green; triangles and draw calls inside spec (printed)",
+    "Light check: no judge or critic score gate; the sheet path is in the report, read by the orchestrator and put in front of the owner (dashboard notice); builder hours printed"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "title": "Two-wheeler riders (E2): MakeHuman crowd bodies seated on the bike, posed and exported as a rider set",
+   "type": "vehicle",
+   "deps": [
+    "#29"
+   ],
+   "desc": "RP-168. Lane: blender (.worktrees/blender, one builder at a time). Owner 2026-12-03: \"also we have to start that blender list on parallel, because if we are doing anything th big game dont do then its a problem man, later on quality will not match\". BLENDER_TASKS.md row E2 (punch row: blocky stand-in riders). Bodies from the people lane's current rows, posed in Blender on the scooter and motorcycle of P2-850, exported as a rider set the traffic uses. Riders judged at 3 and 10 m. Pillar: The city opens up.",
+   "accept": [
+    "Rider set of 4 or more bodies; hands on the grips, feet on the pegs or ground at a stop (3 m shots read)",
+    "Traffic uses the set behind a switch; vehicle and people tests green",
+    "Cost of 20 riders in view printed with the load"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "title": "Plants (B9): median shrub and planter sapling from CC0 or CC-BY scans with card levels",
+   "type": "prop",
+   "deps": [
+    "#23"
+   ],
+   "desc": "RP-168. Lane: blender (.worktrees/blender, one builder at a time). Owner 2026-12-03: \"also we have to start that blender list on parallel, because if we are doing anything th big game dont do then its a problem man, later on quality will not match\". BLENDER_TASKS.md row(s) B9. Kinds: veg_median_shrub, veg_planter_sapling. Plant meshes from scans or geometry nodes with card levels baked for distance. Made through the Blender asset path of P2-830 (bevelled high model, baked normal, occlusion, curvature and position maps, wear from those maps with scanned grunge, three wear states new, used, old) and the existing intake; the old code kind stays as the fallback until the owner approves the new one. No shader noise for wear. Sources: CC0 or CC-BY only (owner 2026-12-03: \"CC0 and CC-BY\"), each with a licence row in the asset library; a CC-BY source gets its line in game/data/credits.json. No paid assets, no paid AI generation. Light checks (RP-168, owner 2026-12-03): no critic score gate; the look-dev or street sheet is read by the orchestrator and shown to the owner; one Sonnet look only when the change touches a shared system the golden street also uses. Placement: the new kind goes into the asset library as the approved variant; it lands on the CP trial street by its recipe (task P2-857) and on the golden street only after the owner's yes on the side by side (P2-861, then P2-863). Outside the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km plus the Chowk mouth): nothing here changes a golden view. Pillar: The city opens up.",
+   "accept": [
+    "One command rebuilds each kind from its script (tools/assets/*_blender.py through its node wrapper); intake green: triangles and texel density inside the kind's spec, library entry with source and licence (intake report pasted)",
+    "Look-dev sheet per kind (tools/look/lookdev.mjs): four lights, 3 m angles and the 10 m view, old code kind beside the new one and the dated Delhi photo; close shots at 1 to 3 m show bevels, baked wear with a cause, no flat colour, standing on the ground at real scale",
+    "Light check: no judge or critic score gate; the sheet path is in the report, read by the orchestrator and put in front of the owner (dashboard notice); builder hours per kind printed; the kind's own test (vitest props or test:godot, named) green"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 3,
+   "kind": "feature",
+   "title": "Truck and loader (E1 part 3): modelled or sourced, replacing proc_veh_truck and proc_veh_loader",
+   "type": "vehicle",
+   "deps": [
+    "#51"
+   ],
+   "desc": "RP-168. Lane: blender (.worktrees/blender, one builder at a time). Owner 2026-12-03: \"also we have to start that blender list on parallel, because if we are doing anything th big game dont do then its a problem man, later on quality will not match\". BLENDER_TASKS.md row E1. Same method as P2-871. Sources: CC0 or CC-BY only (owner 2026-12-03: \"CC0 and CC-BY\"), each with a licence row in the asset library; a CC-BY source gets its line in game/data/credits.json. No paid assets, no paid AI generation. Light checks (RP-168, owner 2026-12-03): no critic score gate; the look-dev or street sheet is read by the orchestrator and shown to the owner; one Sonnet look only when the change touches a shared system the golden street also uses. Pillar: The city opens up.",
+   "accept": [
+    "Look-dev sheets in four lights beside dated photos, old beside new (sheets read)",
+    "Vehicle tests green; triangles and draw calls inside spec (printed)",
+    "Light check: no judge or critic score gate; the sheet path is in the report, read by the orchestrator and put in front of the owner (dashboard notice); builder hours printed"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 3,
+   "kind": "feature",
+   "title": "Goods (B3): bangle stacks and books with printed covers, bent spines and tied bundles",
+   "type": "prop",
+   "deps": [
+    "#9"
+   ],
+   "desc": "RP-168. Lane: blender (.worktrees/blender, one builder at a time). Owner 2026-12-03: \"also we have to start that blender list on parallel, because if we are doing anything th big game dont do then its a problem man, later on quality will not match\". BLENDER_TASKS.md row(s) B3. Kinds: goods_showcase, goods_books. Real bangle rings and stacks; books with printed covers. Made through the Blender asset path of P2-830 (bevelled high model, baked normal, occlusion, curvature and position maps, wear from those maps with scanned grunge, three wear states new, used, old) and the existing intake; the old code kind stays as the fallback until the owner approves the new one. No shader noise for wear. Sources: CC0 or CC-BY only (owner 2026-12-03: \"CC0 and CC-BY\"), each with a licence row in the asset library; a CC-BY source gets its line in game/data/credits.json. No paid assets, no paid AI generation. Light checks (RP-168, owner 2026-12-03): no critic score gate; the look-dev or street sheet is read by the orchestrator and shown to the owner; one Sonnet look only when the change touches a shared system the golden street also uses. Placement: the new kind goes into the asset library as the approved variant; it lands on the CP trial street by its recipe (task P2-857) and on the golden street only after the owner's yes on the side by side (P2-861, then P2-863). Outside the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km plus the Chowk mouth): nothing here changes a golden view. Pillar: The city opens up.",
+   "accept": [
+    "One command rebuilds each kind from its script (tools/assets/*_blender.py through its node wrapper); intake green: triangles and texel density inside the kind's spec, library entry with source and licence (intake report pasted)",
+    "Look-dev sheet per kind (tools/look/lookdev.mjs): four lights, 3 m angles and the 10 m view, old code kind beside the new one and the dated Delhi photo; close shots at 1 to 3 m show bevels, baked wear with a cause, no flat colour, standing on the ground at real scale",
+    "Light check: no judge or critic score gate; the sheet path is in the report, read by the orchestrator and put in front of the owner (dashboard notice); builder hours per kind printed; the kind's own test (vitest props or test:godot, named) green"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 3,
+   "kind": "feature",
+   "title": "Carved and cast pieces (B8): cc_jaali_screen carved and baked, cc_planter_terracotta, billboard_scaffold and plot_bench",
+   "type": "prop",
+   "deps": [
+    "#9"
+   ],
+   "desc": "RP-168. Lane: blender (.worktrees/blender, one builder at a time). Owner 2026-12-03: \"also we have to start that blender list on parallel, because if we are doing anything th big game dont do then its a problem man, later on quality will not match\". BLENDER_TASKS.md row(s) B8. Kinds: cc_jaali_screen, cc_planter_terracotta, billboard_scaffold, plot_bench. Carved jaali baked to normal; scaffold tied with real clamps. Made through the Blender asset path of P2-830 (bevelled high model, baked normal, occlusion, curvature and position maps, wear from those maps with scanned grunge, three wear states new, used, old) and the existing intake; the old code kind stays as the fallback until the owner approves the new one. No shader noise for wear. Sources: CC0 or CC-BY only (owner 2026-12-03: \"CC0 and CC-BY\"), each with a licence row in the asset library; a CC-BY source gets its line in game/data/credits.json. No paid assets, no paid AI generation. Light checks (RP-168, owner 2026-12-03): no critic score gate; the look-dev or street sheet is read by the orchestrator and shown to the owner; one Sonnet look only when the change touches a shared system the golden street also uses. Placement: the new kind goes into the asset library as the approved variant; it lands on the CP trial street by its recipe (task P2-857) and on the golden street only after the owner's yes on the side by side (P2-861, then P2-863). Outside the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km plus the Chowk mouth): nothing here changes a golden view. Pillar: The city opens up.",
+   "accept": [
+    "One command rebuilds each kind from its script (tools/assets/*_blender.py through its node wrapper); intake green: triangles and texel density inside the kind's spec, library entry with source and licence (intake report pasted)",
+    "Look-dev sheet per kind (tools/look/lookdev.mjs): four lights, 3 m angles and the 10 m view, old code kind beside the new one and the dated Delhi photo; close shots at 1 to 3 m show bevels, baked wear with a cause, no flat colour, standing on the ground at real scale",
+    "Light check: no judge or critic score gate; the sheet path is in the report, read by the orchestrator and put in front of the owner (dashboard notice); builder hours per kind printed; the kind's own test (vitest props or test:godot, named) green"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 4,
+   "kind": "feature",
+   "title": "Lal Mandir spires (D1): spire tiers with carved bands and the kalash, baked",
+   "type": "prop",
+   "deps": [
+    "#9"
+   ],
+   "desc": "RP-168. Lane: blender (.worktrees/blender, one builder at a time). Owner 2026-12-03: \"also we have to start that blender list on parallel, because if we are doing anything th big game dont do then its a problem man, later on quality will not match\". BLENDER_TASKS.md row D1. Recipe jain_temple (game/world/landmarks/recipes/). Pieces modelled from dated photos, baked and worn through the path of P2-830, exported as kit pieces the recipe places; the code pieces stay as fallback until the owner approves. Placed in the golden corridor only after P2-863. Sources: CC0 or CC-BY only (owner 2026-12-03: \"CC0 and CC-BY\"), each with a licence row in the asset library; a CC-BY source gets its line in game/data/credits.json. No paid assets, no paid AI generation. Light checks (RP-168, owner 2026-12-03): no critic score gate; the look-dev or street sheet is read by the orchestrator and shown to the owner; one Sonnet look only when the change touches a shared system the golden street also uses. Pillar: The city opens up.",
+   "accept": [
+    "Look-dev sheets of the pieces in four lights beside dated photos, old beside new (sheets read)",
+    "Intake green; triangles inside the landmark spec (printed)",
+    "Light check: no judge or critic score gate; the sheet path is in the report, read by the orchestrator and put in front of the owner (dashboard notice); the landmark test (test:godot, named) green; builder hours printed"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 4,
+   "kind": "feature",
+   "title": "Red Fort gate pieces (D2 part 1): Lahori Gate arch and its weathered merlons, baked",
+   "type": "prop",
+   "deps": [
+    "#9"
+   ],
+   "desc": "RP-168. Lane: blender (.worktrees/blender, one builder at a time). Owner 2026-12-03: \"also we have to start that blender list on parallel, because if we are doing anything th big game dont do then its a problem man, later on quality will not match\". BLENDER_TASKS.md row D2. Recipe red_fort (game/world/landmarks/recipes/). Pieces modelled from dated photos, baked and worn through the path of P2-830, exported as kit pieces the recipe places; the code pieces stay as fallback until the owner approves. Placed in the golden corridor only after P2-863. Sources: CC0 or CC-BY only (owner 2026-12-03: \"CC0 and CC-BY\"), each with a licence row in the asset library; a CC-BY source gets its line in game/data/credits.json. No paid assets, no paid AI generation. Light checks (RP-168, owner 2026-12-03): no critic score gate; the look-dev or street sheet is read by the orchestrator and shown to the owner; one Sonnet look only when the change touches a shared system the golden street also uses. Pillar: The city opens up.",
+   "accept": [
+    "Look-dev sheets of the pieces in four lights beside dated photos, old beside new (sheets read)",
+    "Intake green; triangles inside the landmark spec (printed)",
+    "Light check: no judge or critic score gate; the sheet path is in the report, read by the orchestrator and put in front of the owner (dashboard notice); the landmark test (test:godot, named) green; builder hours printed"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 4,
+   "kind": "feature",
+   "title": "Red Fort fittings (D2 part 2): jharokha and lattice pieces with carved depth, baked",
+   "type": "prop",
+   "deps": [
+    "#9"
+   ],
+   "desc": "RP-168. Lane: blender (.worktrees/blender, one builder at a time). Owner 2026-12-03: \"also we have to start that blender list on parallel, because if we are doing anything th big game dont do then its a problem man, later on quality will not match\". BLENDER_TASKS.md row D2. Recipe red_fort (game/world/landmarks/recipes/). Pieces modelled from dated photos, baked and worn through the path of P2-830, exported as kit pieces the recipe places; the code pieces stay as fallback until the owner approves. Placed in the golden corridor only after P2-863. Sources: CC0 or CC-BY only (owner 2026-12-03: \"CC0 and CC-BY\"), each with a licence row in the asset library; a CC-BY source gets its line in game/data/credits.json. No paid assets, no paid AI generation. Light checks (RP-168, owner 2026-12-03): no critic score gate; the look-dev or street sheet is read by the orchestrator and shown to the owner; one Sonnet look only when the change touches a shared system the golden street also uses. Pillar: The city opens up.",
+   "accept": [
+    "Look-dev sheets of the pieces in four lights beside dated photos, old beside new (sheets read)",
+    "Intake green; triangles inside the landmark spec (printed)",
+    "Light check: no judge or critic score gate; the sheet path is in the report, read by the orchestrator and put in front of the owner (dashboard notice); the landmark test (test:godot, named) green; builder hours printed"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 4,
+   "kind": "feature",
+   "title": "Fort buildings arch and column kit (D3): carved capitals and inlay baked to albedo and normal",
+   "type": "prop",
+   "deps": [
+    "#9"
+   ],
+   "desc": "RP-168. Lane: blender (.worktrees/blender, one builder at a time). Owner 2026-12-03: \"also we have to start that blender list on parallel, because if we are doing anything th big game dont do then its a problem man, later on quality will not match\". BLENDER_TASKS.md row D3. Recipe fort_naubat_khana, fort_chhatta_chowk, fort_diwan_i_aam, fort_marble_palace (game/world/landmarks/recipes/). Pieces modelled from dated photos, baked and worn through the path of P2-830, exported as kit pieces the recipe places; the code pieces stay as fallback until the owner approves. Placed in the golden corridor only after P2-863. Sources: CC0 or CC-BY only (owner 2026-12-03: \"CC0 and CC-BY\"), each with a licence row in the asset library; a CC-BY source gets its line in game/data/credits.json. No paid assets, no paid AI generation. Light checks (RP-168, owner 2026-12-03): no critic score gate; the look-dev or street sheet is read by the orchestrator and shown to the owner; one Sonnet look only when the change touches a shared system the golden street also uses. Pillar: The city opens up.",
+   "accept": [
+    "Look-dev sheets of the pieces in four lights beside dated photos, old beside new (sheets read)",
+    "Intake green; triangles inside the landmark spec (printed)",
+    "Light check: no judge or critic score gate; the sheet path is in the report, read by the orchestrator and put in front of the owner (dashboard notice); the landmark test (test:godot, named) green; builder hours printed"
+   ]
+  }
+ ],
+ "order": [
+  {
+   "pos": 1,
+   "id": "P2-819",
+   "lane": "bugs",
+   "title": "Two Godot tests fail on main (blocker)",
+   "deps": "-",
+   "days": 0.5
+  },
+  {
+   "pos": 2,
+   "id": "P2-818",
+   "lane": "bugs",
+   "title": "golden_pd01_life console errors at exit (blocker)",
+   "deps": "-",
+   "days": 0.5
+  },
+  {
+   "pos": 3,
+   "id": "P2-822",
+   "lane": "trial",
+   "title": "CP trial area: box, fixed views and the before sheet (day, evening, night, air)",
+   "deps": "-",
+   "days": 0.5
+  },
+  {
+   "pos": 4,
+   "id": "P2-823",
+   "lane": "blender",
+   "title": "Blender bake tool (A1): high to low bake of normal, occlusion, curvature and position maps, proven on bollard_striped",
+   "deps": "-",
+   "days": 1
+  },
+  {
+   "pos": 5,
+   "id": "P2-804",
+   "lane": "people",
+   "title": "Kurta and pyjama round 2 (running)",
+   "deps": "P2-803",
+   "days": 1
+  },
+  {
+   "pos": 6,
+   "id": "P2-824",
+   "lane": "people",
+   "title": "People cost now: rig/crowd and the crowd frame cost measured at pd01_crossing_chowk, the levers named",
+   "deps": "P2-804",
+   "days": 0.5
+  },
+  {
+   "pos": 7,
+   "id": "P2-825",
+   "lane": "trial",
+   "title": "Look-dev stage: a neutral scene and one command that draws an asset sheet in four lights",
+   "deps": "-",
+   "days": 1
+  },
+  {
+   "pos": 8,
+   "id": "P2-826",
+   "lane": "blender",
+   "title": "Wear from baked maps (A2): edge wear, dirt in grooves and a foot gradient from scanned grunge, three wear states",
+   "deps": "P2-823",
+   "days": 1
+  },
+  {
+   "pos": 9,
+   "id": "P2-827",
+   "lane": "trial",
+   "title": "Base colour range check in the intake: refuse under 30 or over 240 sRGB, with an exceptions list",
+   "deps": "P2-825",
+   "days": 0.5
+  },
+  {
+   "pos": 10,
+   "id": "P2-828",
+   "lane": "blender",
+   "title": "CC-BY credit lines: every CC-BY asset has its line in credits.json, a test refuses one without it",
+   "deps": "-",
+   "days": 0.5
+  },
+  {
+   "pos": 11,
+   "id": "P2-829",
+   "lane": "trial",
+   "title": "Frame line measure: GPU and CPU ms at the CP trial views and three golden views, with the load",
+   "deps": "P2-822",
+   "days": 0.5
+  },
+  {
+   "pos": 12,
+   "id": "P2-830",
+   "lane": "blender",
+   "title": "Bevel and weld pass (A3), and the proof sheet: handcart, bollard_striped and barricade_water_red old beside new in four lights",
+   "deps": "P2-826, P2-825",
+   "days": 1
+  },
+  {
+   "pos": 13,
+   "id": "P2-831",
+   "lane": "trial",
+   "title": "Light calibration on the stage, behind a switch (--light-cal=on): grey ball mid grey in sun, a real step in shade",
+   "deps": "P2-825",
+   "days": 1
+  },
+  {
+   "pos": 14,
+   "id": "P2-832",
+   "lane": "people",
+   "title": "Cloth settle in Blender (F1, F2): one frozen settle per garment, proven on the long kurta",
+   "deps": "P2-804",
+   "days": 1
+  },
+  {
+   "pos": 15,
+   "id": "P2-833",
+   "lane": "trial",
+   "title": "Two tone ambient and height haze under the calibrated light switch",
+   "deps": "P2-831",
+   "days": 0.5
+  },
+  {
+   "pos": 16,
+   "id": "P2-834",
+   "lane": "trial",
+   "title": "CP kit references: dated photos and a dimension sheet for column, colonnade bay, shop front, window bay, cornice and parapet",
+   "deps": "P2-822",
+   "days": 0.5
+  },
+  {
+   "pos": 17,
+   "id": "P2-835",
+   "lane": "blender",
+   "title": "Street bollards and barricades (B6 part 1): road_bollard, traffic_cone and plot_barricade through the Blender path",
+   "deps": "P2-830",
+   "days": 0.75
+  },
+  {
+   "pos": 18,
+   "id": "P2-836",
+   "lane": "trial",
+   "title": "CP kit 1: Tuscan column and colonnade bay (column with base and capital, beam, walk ceiling, floor strip)",
+   "deps": "P2-830, P2-834, P2-827",
+   "days": 1
+  },
+  {
+   "pos": 19,
+   "id": "P2-837",
+   "lane": "blender",
+   "title": "Electric pole (B5 part 1): tapered pole with crossarms, insulators and a transformer through the Blender path",
+   "deps": "P2-830",
+   "days": 1
+  },
+  {
+   "pos": 20,
+   "id": "P2-838",
+   "lane": "people",
+   "title": "People on the look-dev stage: the five bench people in four lights, judged at 3 and 10 m",
+   "deps": "P2-825, P2-804",
+   "days": 0.5
+  },
+  {
+   "pos": 21,
+   "id": "P2-805",
+   "lane": "people",
+   "title": "Women's wear round 2: dupatta and kurti, churidar, palazzo",
+   "deps": "P2-803, P2-832",
+   "days": 1.5
+  },
+  {
+   "pos": 22,
+   "id": "P2-839",
+   "lane": "trial",
+   "title": "CP kit 2: shop fronts under the colonnade, an open glazed front with its board band and a shut shutter front",
+   "deps": "P2-836",
+   "days": 1
+  },
+  {
+   "pos": 23,
+   "id": "P2-840",
+   "lane": "blender",
+   "title": "Cables and boxes (B5 part 2): cable bundles that sag, ties, junction boxes and electric_box through the Blender path",
+   "deps": "P2-837",
+   "days": 0.75
+  },
+  {
+   "pos": 24,
+   "id": "P2-806",
+   "lane": "people",
+   "title": "Skin, neck and face at 3 and 10 m",
+   "deps": "P2-803",
+   "days": 1
+  },
+  {
+   "pos": 25,
+   "id": "P2-841",
+   "lane": "trial",
+   "title": "CP kit 3: upper window bay with tall sash windows, pilasters and the first floor band",
+   "deps": "P2-836",
+   "days": 0.75
+  },
+  {
+   "pos": 26,
+   "id": "P2-842",
+   "lane": "blender",
+   "title": "Street lamps (B8 part 1): lamp_street_pole and cc_lamp_heritage, plus the CP colonnade lamp, through the Blender path",
+   "deps": "P2-830",
+   "days": 1
+  },
+  {
+   "pos": 27,
+   "id": "P2-807",
+   "lane": "people",
+   "title": "Bodies and poses: arms that swing",
+   "deps": "P2-803",
+   "days": 1
+  },
+  {
+   "pos": 28,
+   "id": "P2-843",
+   "lane": "trial",
+   "title": "CP kit 4: cornice, parapet with balusters and the block end piece",
+   "deps": "P2-841",
+   "days": 0.75
+  },
+  {
+   "pos": 29,
+   "id": "P2-844",
+   "lane": "blender",
+   "title": "Trees part 1 (G1): neem grown in Blender with the owner's bark and leaf images, card levels for distance",
+   "deps": "P2-830",
+   "days": 1
+  },
+  {
+   "pos": 30,
+   "id": "P2-808",
+   "lane": "people",
+   "title": "Dust, wear and creases on clothes",
+   "deps": "P2-804, P2-805, P2-832",
+   "days": 1
+  },
+  {
+   "pos": 31,
+   "id": "P2-845",
+   "lane": "trial",
+   "title": "CP trial front: 40 m of the Inner Circle face assembled from the CP kit, by day and evening",
+   "deps": "P2-839, P2-843",
+   "days": 1
+  },
+  {
+   "pos": 32,
+   "id": "P2-846",
+   "lane": "blender",
+   "title": "Bus stop (B7 part 1) through the Blender path",
+   "deps": "P2-830",
+   "days": 0.75
+  },
+  {
+   "pos": 33,
+   "id": "P2-714",
+   "lane": "people",
+   "title": "Men's Indian wear part 2",
+   "deps": "P2-712, P2-803, P2-804",
+   "days": 1
+  },
+  {
+   "pos": 34,
+   "id": "P2-847",
+   "lane": "trial",
+   "title": "Contact sets: a ground stain, a soft contact shadow and a wall foot band that travel with each asset",
+   "deps": "P2-830",
+   "days": 0.75
+  },
+  {
+   "pos": 35,
+   "id": "P2-848",
+   "lane": "blender",
+   "title": "Bin and police booth (B7 part 2): dustbin_street and police_booth through the Blender path",
+   "deps": "P2-830",
+   "days": 0.75
+  },
+  {
+   "pos": 36,
+   "id": "P2-849",
+   "lane": "trial",
+   "title": "CP trial ground: colonnade walk, footpath, kerb and the parking band edge from scanned sets with baked wear",
+   "deps": "P2-845",
+   "days": 1
+  },
+  {
+   "pos": 37,
+   "id": "P2-850",
+   "lane": "blender",
+   "title": "Parked two-wheelers (B8): a sourced CC0 or CC-BY scooter and motorcycle through the Blender path, three wear states",
+   "deps": "P2-830, P2-828",
+   "days": 1
+  },
+  {
+   "pos": 38,
+   "id": "P2-851",
+   "lane": "trial",
+   "title": "Roof kit for the trial block: black water tanks, stair head, AC units, dishes, washing line and clutter",
+   "deps": "P2-830, P2-845",
+   "days": 1
+  },
+  {
+   "pos": 39,
+   "id": "P2-809",
+   "lane": "people",
+   "title": "People bench to the bar",
+   "deps": "P2-793, P2-804, P2-714, P2-805 to P2-808, P2-838, P2-824",
+   "days": 1
+  },
+  {
+   "pos": 40,
+   "id": "P2-852",
+   "lane": "blender",
+   "title": "Signal and signs (B8, B4): traffic_signal, sign_post and road_sign through the Blender path",
+   "deps": "P2-830",
+   "days": 0.75
+  },
+  {
+   "pos": 41,
+   "id": "P2-853",
+   "lane": "trial",
+   "title": "Roof surfaces and the air view: scanned roof sets with a per building tint on the trial block",
+   "deps": "P2-851, P2-833",
+   "days": 0.5
+  },
+  {
+   "pos": 42,
+   "id": "P2-854",
+   "lane": "blender",
+   "title": "Trees part 2 (G1): arjun and the CP rain tree with card levels",
+   "deps": "P2-844",
+   "days": 1
+  },
+  {
+   "pos": 43,
+   "id": "P2-855",
+   "lane": "trial",
+   "title": "Evening in the trial: lit shops under the colonnade, colonnade lamps on, sky in the glass by day",
+   "deps": "P2-845, P2-831",
+   "days": 1
+  },
+  {
+   "pos": 44,
+   "id": "P2-856",
+   "lane": "blender",
+   "title": "Carts (B2): tea_stall and the handcart variants through the Blender path",
+   "deps": "P2-830",
+   "days": 0.75
+  },
+  {
+   "pos": 45,
+   "id": "P2-810",
+   "lane": "people",
+   "title": "People rollout in the 18 frames",
+   "deps": "P2-809",
+   "days": 1
+  },
+  {
+   "pos": 46,
+   "id": "P2-857",
+   "lane": "trial",
+   "title": "CP trial dressing: Blender street furniture and trees placed by recipe, each with its contact set",
+   "deps": "P2-835, P2-842, P2-846, P2-848, P2-844, P2-847, P2-849",
+   "days": 0.5
+  },
+  {
+   "pos": 47,
+   "id": "P2-858",
+   "lane": "blender",
+   "title": "Stall tarp (B1 part 1): one stall_tarp with its cloth settled over the frame and goods, frozen",
+   "deps": "P2-830",
+   "days": 1
+  },
+  {
+   "pos": 48,
+   "id": "P2-859",
+   "lane": "trial",
+   "title": "CP trial life: parked cars in the band, a traffic zone on the Inner Circle arc and walkers under the colonnade",
+   "deps": "P2-857",
+   "days": 1
+  },
+  {
+   "pos": 49,
+   "id": "P2-860",
+   "lane": "blender",
+   "title": "Stall tarp (B1 part 2): the colour variants and the shut versions from the settled tarp",
+   "deps": "P2-858",
+   "days": 1
+  },
+  {
+   "pos": 50,
+   "id": "P2-861",
+   "lane": "trial",
+   "title": "Owner side by side: the CP trial street beside the golden street at 15:00, 19:30 and 22:00, plus the air views and the look-dev sheets",
+   "deps": "P2-857, P2-855, P2-853, P2-859",
+   "days": 0.5
+  },
+  {
+   "pos": 51,
+   "id": "P2-862",
+   "lane": "blender",
+   "title": "Old city front pieces (C1 part 1): window bay with chhajja and iron grille, and the shutter box",
+   "deps": "P2-836",
+   "days": 1
+  },
+  {
+   "pos": 52,
+   "id": "P2-863",
+   "lane": "trial",
+   "title": "Plan the move to Chandni Chowk: what the owner approved on the CP trial goes to the golden street",
+   "deps": "P2-861",
+   "days": 0.25
+  },
+  {
+   "pos": 53,
+   "id": "P2-864",
+   "lane": "blender",
+   "title": "Old city front pieces (C1 part 2): balcony with cast railing and the parapet with water stains",
+   "deps": "P2-862",
+   "days": 1
+  },
+  {
+   "pos": 54,
+   "id": "P2-865",
+   "lane": "blender",
+   "title": "Shop front parts (C2): rolling shutter with dents and paint layers, cloth and tin awnings with sag, board frames with rust",
+   "deps": "P2-862",
+   "days": 1
+  },
+  {
+   "pos": 55,
+   "id": "P2-866",
+   "lane": "blender",
+   "title": "Plaster and brick relief (C3): baked plaster edge and brick relief tiles on the trim sheet",
+   "deps": "P2-830",
+   "days": 0.75
+  },
+  {
+   "pos": 56,
+   "id": "P2-867",
+   "lane": "blender",
+   "title": "Railings and fences (B8): wall_railing and cc_median_fence through the Blender path",
+   "deps": "P2-830",
+   "days": 0.75
+  },
+  {
+   "pos": 57,
+   "id": "P2-868",
+   "lane": "blender",
+   "title": "Boards and the subway entry (B4): subway_entry, auto_stand_board and stand_lamp through the Blender path",
+   "deps": "P2-830",
+   "days": 0.75
+  },
+  {
+   "pos": 58,
+   "id": "P2-869",
+   "lane": "blender",
+   "title": "Night lamps on the imported auto, scooter and Royal Enfield (E4): lamp pieces split into their own materials",
+   "deps": "-",
+   "days": 0.75
+  },
+  {
+   "pos": 59,
+   "id": "P2-870",
+   "lane": "blender",
+   "title": "Imported car fixes in the converter (E3): weld before decimate, protect thin parts, bake lamp glass",
+   "deps": "-",
+   "days": 1
+  },
+  {
+   "pos": 60,
+   "id": "P2-871",
+   "lane": "blender",
+   "title": "E-rickshaw (E1 part 1): a modelled or sourced e-rickshaw through the vehicle import, replacing proc_veh_erickshaw",
+   "deps": "P2-830",
+   "days": 1
+  },
+  {
+   "pos": 61,
+   "id": "P2-872",
+   "lane": "blender",
+   "title": "DTC bus (E1 part 2): modelled or sourced, replacing proc_veh_dtc_bus",
+   "deps": "P2-871",
+   "days": 1
+  },
+  {
+   "pos": 62,
+   "id": "P2-873",
+   "lane": "blender",
+   "title": "Two-wheeler riders (E2): MakeHuman crowd bodies seated on the bike, posed and exported as a rider set",
+   "deps": "P2-850",
+   "days": 1
+  },
+  {
+   "pos": 63,
+   "id": "P2-874",
+   "lane": "blender",
+   "title": "Plants (B9): median shrub and planter sapling from CC0 or CC-BY scans with card levels",
+   "deps": "P2-844",
+   "days": 0.75
+  },
+  {
+   "pos": 64,
+   "id": "P2-710",
+   "lane": "people",
+   "title": "People cost on the new bodies",
+   "deps": "P2-709, P2-768, P2-810",
+   "days": 0.5
+  },
+  {
+   "pos": 65,
+   "id": "P2-875",
+   "lane": "blender",
+   "title": "Truck and loader (E1 part 3): modelled or sourced, replacing proc_veh_truck and proc_veh_loader",
+   "deps": "P2-872",
+   "days": 1
+  },
+  {
+   "pos": 66,
+   "id": "P2-876",
+   "lane": "blender",
+   "title": "Goods (B3): bangle stacks and books with printed covers, bent spines and tied bundles",
+   "deps": "P2-830",
+   "days": 0.75
+  },
+  {
+   "pos": 67,
+   "id": "P2-877",
+   "lane": "blender",
+   "title": "Carved and cast pieces (B8): cc_jaali_screen carved and baked, cc_planter_terracotta, billboard_scaffold and plot_bench",
+   "deps": "P2-830",
+   "days": 1
+  },
+  {
+   "pos": 68,
+   "id": "P2-878",
+   "lane": "blender",
+   "title": "Lal Mandir spires (D1): spire tiers with carved bands and the kalash, baked",
+   "deps": "P2-830",
+   "days": 1
+  },
+  {
+   "pos": 69,
+   "id": "P2-879",
+   "lane": "blender",
+   "title": "Red Fort gate pieces (D2 part 1): Lahori Gate arch and its weathered merlons, baked",
+   "deps": "P2-830",
+   "days": 1
+  },
+  {
+   "pos": 70,
+   "id": "P2-880",
+   "lane": "blender",
+   "title": "Red Fort fittings (D2 part 2): jharokha and lattice pieces with carved depth, baked",
+   "deps": "P2-830",
+   "days": 1
+  },
+  {
+   "pos": 71,
+   "id": "P2-881",
+   "lane": "blender",
+   "title": "Fort buildings arch and column kit (D3): carved capitals and inlay baked to albedo and normal",
+   "deps": "P2-830",
+   "days": 1
+  }
+ ]
+}

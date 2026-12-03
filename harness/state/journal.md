@@ -2251,3 +2251,203 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-03 17:43 replan RP-171 from note mmx7in03o: applied: RP-168 replan widened: 50 ordered tasks with blocker removal, prune code-built look tasks
 - 2026-12-03 17:43 mentor message mmx7in03o handled (triage direction): The planner now writes the next 50 tasks in order across the three lanes, blockers first, and skips the code-built look tasks the new pipeline replaces. I will show you the list.
 - 2026-12-03 17:46 mentor message mmx7ip81a handled (triage answer): Saved: six rules in OWNER_EYE.md and rules.json (every look brief now carries them), the mode line in the project rules, decisions.md, and my own memory. Pushed to main.
+- 2026-12-03 17:48 added 60 tasks: P2-822, P2-823, P2-824, P2-825, P2-826, P2-827, P2-828, P2-829, P2-830, P2-831, P2-832, P2-833, P2-834, P2-835, P2-836, P2-837, P2-838, P2-839, P2-840, P2-841, P2-842, P2-843, P2-844, P2-845, P2-846, P2-847, P2-848, P2-849, P2-850, P2-851, P2-852, P2-853, P2-854, P2-855, P2-856, P2-857, P2-858, P2-859, P2-860, P2-861, P2-862, P2-863, P2-864, P2-865, P2-866, P2-867, P2-868, P2-869, P2-870, P2-871, P2-872, P2-873, P2-874, P2-875, P2-876, P2-877, P2-878, P2-879, P2-880, P2-881
+- 2026-12-03 17:49 added 60 tasks: P2-882, P2-883, P2-884, P2-885, P2-886, P2-887, P2-888, P2-889, P2-890, P2-891, P2-892, P2-893, P2-894, P2-895, P2-896, P2-897, P2-898, P2-899, P2-900, P2-901, P2-902, P2-903, P2-904, P2-905, P2-906, P2-907, P2-908, P2-909, P2-910, P2-911, P2-912, P2-913, P2-914, P2-915, P2-916, P2-917, P2-918, P2-919, P2-920, P2-921, P2-922, P2-923, P2-924, P2-925, P2-926, P2-927, P2-928, P2-929, P2-930, P2-931, P2-932, P2-933, P2-934, P2-935, P2-936, P2-937, P2-938, P2-939, P2-940, P2-941
+- 2026-12-03 17:49 [P2-882] skipped: Duplicate of P2-822: the RP-168 plan was added twice by mistake (the planner read the checkout copy of the backlog, not the live state). Work is P2-822.
+- 2026-12-03 17:49 [P2-883] skipped: Duplicate of P2-823: the RP-168 plan was added twice by mistake (the planner read the checkout copy of the backlog, not the live state). Work is P2-823.
+- 2026-12-03 17:49 [P2-884] skipped: Duplicate of P2-824: the RP-168 plan was added twice by mistake (the planner read the checkout copy of the backlog, not the live state). Work is P2-824.
+- 2026-12-03 17:50 [P2-885] skipped: Duplicate of P2-825: the RP-168 plan was added twice by mistake (the planner read the checkout copy of the backlog, not the live state). Work is P2-825.
+- 2026-12-03 17:50 [P2-886] skipped: Duplicate of P2-826: the RP-168 plan was added twice by mistake (the planner read the checkout copy of the backlog, not the live state). Work is P2-826.
+- 2026-12-03 17:50 [P2-887] skipped: Duplicate of P2-827: the RP-168 plan was added twice by mistake (the planner read the checkout copy of the backlog, not the live state). Work is P2-827.
+- 2026-12-03 17:50 [P2-888] skipped: Duplicate of P2-828: the RP-168 plan was added twice by mistake (the planner read the checkout copy of the backlog, not the live state). Work is P2-828.
+- 2026-12-03 17:50 [P2-889] skipped: Duplicate of P2-829: the RP-168 plan was added twice by mistake (the planner read the checkout copy of the backlog, not the live state). Work is P2-829.
+- 2026-12-03 17:50 [P2-890] skipped: Duplicate of P2-830: the RP-168 plan was added twice by mistake (the planner read the checkout copy of the backlog, not the live state). Work is P2-830.
+- 2026-12-03 17:50 [P2-891] skipped: Duplicate of P2-831: the RP-168 plan was added twice by mistake (the planner read the checkout copy of the backlog, not the live state). Work is P2-831.
+- 2026-12-03 17:50 [P2-892] skipped: Duplicate of P2-832: the RP-168 plan was added twice by mistake (the planner read the checkout copy of the backlog, not the live state). Work is P2-832.
+- 2026-12-03 17:50 [P2-893] skipped: Duplicate of P2-833: the RP-168 plan was added twice by mistake (the planner read the checkout copy of the backlog, not the live state). Work is P2-833.
+- 2026-12-03 17:50 [P2-894] skipped: Duplicate of P2-834: the RP-168 plan was added twice by mistake (the planner read the checkout copy of the backlog, not the live state). Work is P2-834.
+- 2026-12-03 17:50 [P2-895] skipped: Duplicate of P2-835: the RP-168 plan was added twice by mistake (the planner read the checkout copy of the backlog, not the live state). Work is P2-835.
+- 2026-12-03 17:50 [P2-896] skipped: Duplicate of P2-836: the RP-168 plan was added twice by mistake (the planner read the checkout copy of the backlog, not the live state). Work is P2-836.
+- 2026-12-03 17:50 [P2-897] skipped: Duplicate of P2-837: the RP-168 plan was added twice by mistake (the planner read the checkout copy of the backlog, not the live state). Work is P2-837.
+- 2026-12-03 17:50 [P2-898] skipped: Duplicate of P2-838: the RP-168 plan was added twice by mistake (the planner read the checkout copy of the backlog, not the live state). Work is P2-838.
+- 2026-12-03 17:50 [P2-899] skipped: Duplicate of P2-839: the RP-168 plan was added twice by mistake (the planner read the checkout copy of the backlog, not the live state). Work is P2-839.
+- 2026-12-03 17:50 [P2-900] skipped: Duplicate of P2-840: the RP-168 plan was added twice by mistake (the planner read the checkout copy of the backlog, not the live state). Work is P2-840.
+- 2026-12-03 17:51 [P2-901] skipped: Duplicate of P2-841: the RP-168 plan was added twice by mistake (the planner read the checkout copy of the backlog, not the live state). Work is P2-841.
+- 2026-12-03 17:51 [P2-902] skipped: Duplicate of P2-842: the RP-168 plan was added twice by mistake (the planner read the checkout copy of the backlog, not the live state). Work is P2-842.
+- 2026-12-03 17:51 [P2-903] skipped: Duplicate of P2-843: the RP-168 plan was added twice by mistake (the planner read the checkout copy of the backlog, not the live state). Work is P2-843.
+- 2026-12-03 17:51 [P2-904] skipped: Duplicate of P2-844: the RP-168 plan was added twice by mistake (the planner read the checkout copy of the backlog, not the live state). Work is P2-844.
+- 2026-12-03 17:51 [P2-905] skipped: Duplicate of P2-845: the RP-168 plan was added twice by mistake (the planner read the checkout copy of the backlog, not the live state). Work is P2-845.
+- 2026-12-03 17:51 [P2-906] skipped: Duplicate of P2-846: the RP-168 plan was added twice by mistake (the planner read the checkout copy of the backlog, not the live state). Work is P2-846.
+- 2026-12-03 17:51 [P2-907] skipped: Duplicate of P2-847: the RP-168 plan was added twice by mistake (the planner read the checkout copy of the backlog, not the live state). Work is P2-847.
+- 2026-12-03 17:51 [P2-908] skipped: Duplicate of P2-848: the RP-168 plan was added twice by mistake (the planner read the checkout copy of the backlog, not the live state). Work is P2-848.
+- 2026-12-03 17:51 [P2-909] skipped: Duplicate of P2-849: the RP-168 plan was added twice by mistake (the planner read the checkout copy of the backlog, not the live state). Work is P2-849.
+- 2026-12-03 17:51 [P2-910] skipped: Duplicate of P2-850: the RP-168 plan was added twice by mistake (the planner read the checkout copy of the backlog, not the live state). Work is P2-850.
+- 2026-12-03 17:51 [P2-911] skipped: Duplicate of P2-851: the RP-168 plan was added twice by mistake (the planner read the checkout copy of the backlog, not the live state). Work is P2-851.
+- 2026-12-03 17:51 [P2-912] skipped: Duplicate of P2-852: the RP-168 plan was added twice by mistake (the planner read the checkout copy of the backlog, not the live state). Work is P2-852.
+- 2026-12-03 17:51 [P2-913] skipped: Duplicate of P2-853: the RP-168 plan was added twice by mistake (the planner read the checkout copy of the backlog, not the live state). Work is P2-853.
+- 2026-12-03 17:51 [P2-914] skipped: Duplicate of P2-854: the RP-168 plan was added twice by mistake (the planner read the checkout copy of the backlog, not the live state). Work is P2-854.
+- 2026-12-03 17:51 [P2-915] skipped: Duplicate of P2-855: the RP-168 plan was added twice by mistake (the planner read the checkout copy of the backlog, not the live state). Work is P2-855.
+- 2026-12-03 17:51 [P2-916] skipped: Duplicate of P2-856: the RP-168 plan was added twice by mistake (the planner read the checkout copy of the backlog, not the live state). Work is P2-856.
+- 2026-12-03 17:52 [P2-917] skipped: Duplicate of P2-857: the RP-168 plan was added twice by mistake (the planner read the checkout copy of the backlog, not the live state). Work is P2-857.
+- 2026-12-03 17:52 [P2-918] skipped: Duplicate of P2-858: the RP-168 plan was added twice by mistake (the planner read the checkout copy of the backlog, not the live state). Work is P2-858.
+- 2026-12-03 17:52 [P2-919] skipped: Duplicate of P2-859: the RP-168 plan was added twice by mistake (the planner read the checkout copy of the backlog, not the live state). Work is P2-859.
+- 2026-12-03 17:53 [P2-920] skipped: Duplicate of P2-860: the RP-168 plan was added twice by mistake (the planner read the checkout copy of the backlog, not the live state). Work is P2-860.
+- 2026-12-03 17:53 [P2-921] skipped: Duplicate of P2-861: the RP-168 plan was added twice by mistake (the planner read the checkout copy of the backlog, not the live state). Work is P2-861.
+- 2026-12-03 17:53 [P2-922] skipped: Duplicate of P2-862: the RP-168 plan was added twice by mistake (the planner read the checkout copy of the backlog, not the live state). Work is P2-862.
+- 2026-12-03 17:53 [P2-923] skipped: Duplicate of P2-863: the RP-168 plan was added twice by mistake (the planner read the checkout copy of the backlog, not the live state). Work is P2-863.
+- 2026-12-03 17:53 [P2-924] skipped: Duplicate of P2-864: the RP-168 plan was added twice by mistake (the planner read the checkout copy of the backlog, not the live state). Work is P2-864.
+- 2026-12-03 17:53 [P2-925] skipped: Duplicate of P2-865: the RP-168 plan was added twice by mistake (the planner read the checkout copy of the backlog, not the live state). Work is P2-865.
+- 2026-12-03 17:53 [P2-926] skipped: Duplicate of P2-866: the RP-168 plan was added twice by mistake (the planner read the checkout copy of the backlog, not the live state). Work is P2-866.
+- 2026-12-03 17:53 [P2-927] skipped: Duplicate of P2-867: the RP-168 plan was added twice by mistake (the planner read the checkout copy of the backlog, not the live state). Work is P2-867.
+- 2026-12-03 17:53 [P2-928] skipped: Duplicate of P2-868: the RP-168 plan was added twice by mistake (the planner read the checkout copy of the backlog, not the live state). Work is P2-868.
+- 2026-12-03 17:53 [P2-929] skipped: Duplicate of P2-869: the RP-168 plan was added twice by mistake (the planner read the checkout copy of the backlog, not the live state). Work is P2-869.
+- 2026-12-03 17:54 [P2-930] skipped: Duplicate of P2-870: the RP-168 plan was added twice by mistake (the planner read the checkout copy of the backlog, not the live state). Work is P2-870.
+- 2026-12-03 17:54 [P2-931] skipped: Duplicate of P2-871: the RP-168 plan was added twice by mistake (the planner read the checkout copy of the backlog, not the live state). Work is P2-871.
+- 2026-12-03 17:54 [P2-932] skipped: Duplicate of P2-872: the RP-168 plan was added twice by mistake (the planner read the checkout copy of the backlog, not the live state). Work is P2-872.
+- 2026-12-03 17:54 [P2-933] skipped: Duplicate of P2-873: the RP-168 plan was added twice by mistake (the planner read the checkout copy of the backlog, not the live state). Work is P2-873.
+- 2026-12-03 17:54 [P2-934] skipped: Duplicate of P2-874: the RP-168 plan was added twice by mistake (the planner read the checkout copy of the backlog, not the live state). Work is P2-874.
+- 2026-12-03 17:54 [P2-935] skipped: Duplicate of P2-875: the RP-168 plan was added twice by mistake (the planner read the checkout copy of the backlog, not the live state). Work is P2-875.
+- 2026-12-03 17:54 [P2-936] skipped: Duplicate of P2-876: the RP-168 plan was added twice by mistake (the planner read the checkout copy of the backlog, not the live state). Work is P2-876.
+- 2026-12-03 17:54 [P2-937] skipped: Duplicate of P2-877: the RP-168 plan was added twice by mistake (the planner read the checkout copy of the backlog, not the live state). Work is P2-877.
+- 2026-12-03 17:54 [P2-938] skipped: Duplicate of P2-878: the RP-168 plan was added twice by mistake (the planner read the checkout copy of the backlog, not the live state). Work is P2-878.
+- 2026-12-03 17:54 [P2-939] skipped: Duplicate of P2-879: the RP-168 plan was added twice by mistake (the planner read the checkout copy of the backlog, not the live state). Work is P2-879.
+- 2026-12-03 17:54 [P2-940] skipped: Duplicate of P2-880: the RP-168 plan was added twice by mistake (the planner read the checkout copy of the backlog, not the live state). Work is P2-880.
+- 2026-12-03 17:54 [P2-941] skipped: Duplicate of P2-881: the RP-168 plan was added twice by mistake (the planner read the checkout copy of the backlog, not the live state). Work is P2-881.
+- 2026-12-03 17:54 [P2-822] tagged: lane auto, look false
+- 2026-12-03 17:54 [P2-823] tagged: lane auto, look false
+- 2026-12-03 17:55 [P2-824] tagged: lane auto, look false
+- 2026-12-03 17:55 [P2-825] tagged: lane auto, look false
+- 2026-12-03 17:55 [P2-826] tagged: lane auto, look false
+- 2026-12-03 17:55 [P2-827] tagged: lane auto, look false
+- 2026-12-03 17:55 [P2-828] tagged: lane auto, look false
+- 2026-12-03 17:55 [P2-829] tagged: lane auto, look false
+- 2026-12-03 17:55 [P2-830] tagged: lane auto, look false
+- 2026-12-03 17:55 [P2-831] tagged: lane auto, look false
+- 2026-12-03 17:55 [P2-832] tagged: lane auto, look false
+- 2026-12-03 17:55 [P2-833] tagged: lane auto, look false
+- 2026-12-03 17:55 [P2-834] tagged: lane auto, look false
+- 2026-12-03 17:55 [P2-835] edited: desc, accept
+- 2026-12-03 17:55 [P2-835] tagged: lane auto, look false
+- 2026-12-03 17:55 [P2-836] edited: desc, accept
+- 2026-12-03 17:55 [P2-836] tagged: lane auto, look false
+- 2026-12-03 17:56 [P2-837] edited: desc, accept
+- 2026-12-03 17:56 [P2-837] tagged: lane auto, look false
+- 2026-12-03 17:56 [P2-838] tagged: lane auto, look false
+- 2026-12-03 17:56 [P2-839] tagged: lane auto, look false
+- 2026-12-03 17:56 [P2-840] edited: desc, accept
+- 2026-12-03 17:56 [P2-840] tagged: lane auto, look false
+- 2026-12-03 17:56 [P2-841] tagged: lane auto, look false
+- 2026-12-03 17:56 [P2-842] edited: desc, accept
+- 2026-12-03 17:56 [P2-842] tagged: lane auto, look false
+- 2026-12-03 17:56 [P2-843] tagged: lane auto, look false
+- 2026-12-03 17:56 [P2-844] edited: desc, accept
+- 2026-12-03 17:56 [P2-844] tagged: lane auto, look false
+- 2026-12-03 17:56 [P2-845] edited: desc, accept
+- 2026-12-03 17:56 [P2-845] tagged: lane auto, look false
+- 2026-12-03 17:56 [P2-846] edited: desc, accept
+- 2026-12-03 17:57 [P2-846] tagged: lane auto, look false
+- 2026-12-03 17:57 [P2-847] edited: desc, accept
+- 2026-12-03 17:57 [P2-847] tagged: lane auto, look false
+- 2026-12-03 17:57 [P2-848] edited: desc, accept
+- 2026-12-03 17:57 [P2-848] tagged: lane auto, look false
+- 2026-12-03 17:57 [P2-849] tagged: lane auto, look false
+- 2026-12-03 17:57 [P2-850] edited: desc, accept
+- 2026-12-03 17:57 [P2-850] tagged: lane auto, look false
+- 2026-12-03 17:57 [P2-851] tagged: lane auto, look false
+- 2026-12-03 17:57 [P2-852] edited: desc, accept
+- 2026-12-03 17:57 [P2-852] tagged: lane auto, look false
+- 2026-12-03 17:57 [P2-853] tagged: lane auto, look false
+- 2026-12-03 17:57 [P2-854] edited: desc, accept
+- 2026-12-03 17:57 [P2-854] tagged: lane auto, look false
+- 2026-12-03 17:57 [P2-855] edited: desc, accept
+- 2026-12-03 17:58 [P2-855] tagged: lane auto, look false
+- 2026-12-03 17:58 [P2-856] edited: desc, accept
+- 2026-12-03 17:58 [P2-856] tagged: lane auto, look false
+- 2026-12-03 17:58 [P2-857] edited: desc, accept
+- 2026-12-03 17:58 [P2-857] tagged: lane auto, look false
+- 2026-12-03 17:58 [P2-858] edited: desc, accept
+- 2026-12-03 17:58 [P2-858] tagged: lane auto, look false
+- 2026-12-03 17:58 [P2-859] tagged: lane auto, look false
+- 2026-12-03 17:58 [P2-860] edited: desc, accept
+- 2026-12-03 17:58 [P2-860] tagged: lane auto, look false
+- 2026-12-03 17:58 [P2-861] edited: desc, accept
+- 2026-12-03 17:58 [P2-861] tagged: lane auto, look false
+- 2026-12-03 17:58 [P2-862] edited: desc, accept
+- 2026-12-03 17:58 [P2-862] tagged: lane auto, look false
+- 2026-12-03 17:58 [P2-863] tagged: lane auto, look false
+- 2026-12-03 17:59 [P2-864] edited: desc, accept
+- 2026-12-03 17:59 [P2-864] tagged: lane auto, look false
+- 2026-12-03 17:59 [P2-865] edited: desc, accept
+- 2026-12-03 17:59 [P2-865] tagged: lane auto, look false
+- 2026-12-03 17:59 [P2-866] edited: desc, accept
+- 2026-12-03 17:59 [P2-866] tagged: lane auto, look false
+- 2026-12-03 17:59 [P2-867] edited: desc, accept
+- 2026-12-03 17:59 [P2-867] tagged: lane auto, look false
+- 2026-12-03 17:59 [P2-868] edited: desc, accept
+- 2026-12-03 17:59 [P2-868] tagged: lane auto, look false
+- 2026-12-03 17:59 [P2-869] tagged: lane auto, look false
+- 2026-12-03 17:59 [P2-870] tagged: lane auto, look false
+- 2026-12-03 17:59 [P2-871] edited: desc, accept
+- 2026-12-03 17:59 [P2-871] tagged: lane auto, look false
+- 2026-12-03 17:59 [P2-872] edited: desc, accept
+- 2026-12-03 17:59 [P2-872] tagged: lane auto, look false
+- 2026-12-03 18:00 [P2-873] edited: desc, accept
+- 2026-12-03 18:00 [P2-873] tagged: lane auto, look false
+- 2026-12-03 18:00 [P2-874] edited: desc, accept
+- 2026-12-03 18:00 [P2-874] tagged: lane auto, look false
+- 2026-12-03 18:00 [P2-875] edited: desc, accept
+- 2026-12-03 18:00 [P2-875] tagged: lane auto, look false
+- 2026-12-03 18:00 [P2-876] edited: desc, accept
+- 2026-12-03 18:00 [P2-876] tagged: lane auto, look false
+- 2026-12-03 18:00 [P2-877] edited: desc, accept
+- 2026-12-03 18:00 [P2-877] tagged: lane auto, look false
+- 2026-12-03 18:00 [P2-878] edited: desc, accept
+- 2026-12-03 18:00 [P2-878] tagged: lane auto, look false
+- 2026-12-03 18:00 [P2-879] edited: desc, accept
+- 2026-12-03 18:00 [P2-879] tagged: lane auto, look false
+- 2026-12-03 18:01 [P2-880] edited: desc, accept
+- 2026-12-03 18:01 [P2-880] tagged: lane auto, look false
+- 2026-12-03 18:01 [P2-881] edited: desc, accept
+- 2026-12-03 18:01 [P2-881] tagged: lane auto, look false
+- 2026-12-03 18:01 [P2-036] skipped: Replaced by the asset pipeline (RP-168, owner 2026-12-03: 'other taks which ere made becasue of code based things and will be replace,remove them now'): street furniture and signage are made in the Blender lane (P2-835 onward).
+- 2026-12-03 18:01 [P2-037] skipped: Replaced by the asset pipeline (RP-168, owner 2026-12-03: 'other taks which ere made becasue of code based things and will be replace,remove them now'): partial whose follow-up P2-102 is code vegetation; trees and plants come from the Blender lane (P2-844, P2-854, P2-874).
+- 2026-12-03 18:01 [P2-053] skipped: Replaced by the asset pipeline (RP-168, owner 2026-12-03: 'other taks which ere made becasue of code based things and will be replace,remove them now'): shader noise wear; wear is baked from the model with scanned grunge (P2-826).
+- 2026-12-03 18:01 [P2-102] skipped: Replaced by the asset pipeline (RP-168, owner 2026-12-03: 'other taks which ere made becasue of code based things and will be replace,remove them now'): code vegetation round; trees and plants from the Blender lane (P2-844, P2-854, P2-874).
+- 2026-12-03 18:01 [P2-271] skipped: Replaced by the asset pipeline (RP-168, owner 2026-12-03: 'other taks which ere made becasue of code based things and will be replace,remove them now'): plot_bench is a Blender row (P2-877).
+- 2026-12-03 18:01 [P2-377] skipped: Replaced by the asset pipeline (RP-168, owner 2026-12-03: 'other taks which ere made becasue of code based things and will be replace,remove them now'): PD-07 code props; district props come from the Blender path when PD-07 is built.
+- 2026-12-03 18:01 [P2-384] skipped: Replaced by the asset pipeline (RP-168, owner 2026-12-03: 'other taks which ere made becasue of code based things and will be replace,remove them now'): ST-01 code props; district props come from the Blender path when ST-01 is built.
+- 2026-12-03 18:01 [P2-436] skipped: Replaced by the asset pipeline (RP-168, owner 2026-12-03: 'other taks which ere made becasue of code based things and will be replace,remove them now'): partial on code corridor trees; follow-up P2-479 skipped too; trees by the Blender lane (P2-844, P2-854).
+- 2026-12-03 18:02 [P2-479] skipped: Replaced by the asset pipeline (RP-168, owner 2026-12-03: 'other taks which ere made becasue of code based things and will be replace,remove them now'): code neem and arjun; Blender G1 trees with the owner's bark and leaves (P2-844, P2-854).
+- 2026-12-03 18:02 [P2-482] skipped: Replaced by the asset pipeline (RP-168, owner 2026-12-03: 'other taks which ere made becasue of code based things and will be replace,remove them now'): shader wear system; wear baked per asset (P2-826) plus contact sets (P2-847).
+- 2026-12-03 18:02 [P2-684] skipped: Replaced by the asset pipeline (RP-168, owner 2026-12-03: 'other taks which ere made becasue of code based things and will be replace,remove them now'): code e-rickshaw wear round; the e-rickshaw is modelled or sourced (P2-871).
+- 2026-12-03 18:02 [P2-748] skipped: Replaced by the asset pipeline (RP-168, owner 2026-12-03: 'other taks which ere made becasue of code based things and will be replace,remove them now'): code-built old city facade pieces; Blender C rows (P2-862, P2-864, P2-865, P2-866).
+- 2026-12-03 18:02 [P2-749] skipped: Replaced by the asset pipeline (RP-168, owner 2026-12-03: 'other taks which ere made becasue of code based things and will be replace,remove them now'): code-built old city facade pieces; Blender C rows (P2-862, P2-864, P2-865, P2-866).
+- 2026-12-03 18:02 [P2-750] skipped: Replaced by the asset pipeline (RP-168, owner 2026-12-03: 'other taks which ere made becasue of code based things and will be replace,remove them now'): code-built old city facade pieces; Blender C rows (P2-862, P2-864, P2-865, P2-866).
+- 2026-12-03 18:02 [P2-774] skipped: Replaced by the asset pipeline (RP-168, owner 2026-12-03: 'other taks which ere made becasue of code based things and will be replace,remove them now'): partial on the code auto stand props (rank fence, subway board, entry shed); Blender rows P2-835 and P2-868.
+- 2026-12-03 18:02 [P2-811] skipped: Replaced by the asset pipeline (RP-168, owner 2026-12-03: 'other taks which ere made becasue of code based things and will be replace,remove them now'): the buildings and shop fronts element is replaced by the CP kit (P2-836 onward), the Blender C rows and the move to Chandni Chowk (P2-863).
+- 2026-12-03 18:02 [P2-814] skipped: Replaced by the asset pipeline (RP-168, owner 2026-12-03: 'other taks which ere made becasue of code based things and will be replace,remove them now'): the trees element is replaced by Blender G1 (P2-844, P2-854) and the move to Chandni Chowk (P2-863).
+- 2026-12-03 18:02 [P2-751] deps now: P2-745, P2-795, P2-796, P2-863
+- 2026-12-03 18:02 [P2-797] deps now: P2-796, P2-863
+- 2026-12-03 18:02 [P2-798] deps now: P2-796, P2-863
+- 2026-12-03 18:03 [P2-799] deps now: P2-796, P2-863
+- 2026-12-03 18:03 [P2-800] deps now: P2-797, P2-863
+- 2026-12-03 18:03 [P2-801] deps now: P2-797, P2-798, P2-799, P2-800, P2-751, P2-863
+- 2026-12-03 18:03 [P2-802] deps now: P2-801, P2-751, P2-863
+- 2026-12-03 18:03 [P2-804] edited: accept
+- 2026-12-03 18:03 [P2-805] edited: accept
+- 2026-12-03 18:03 [P2-806] edited: accept
+- 2026-12-03 18:03 [P2-807] edited: accept
+- 2026-12-03 18:03 [P2-808] edited: accept
+- 2026-12-03 18:03 [P2-809] edited: accept
+- 2026-12-03 18:04 [P2-810] edited: accept
+- 2026-12-03 18:04 [P2-714] edited: accept
+- 2026-12-03 18:04 [P2-805] deps now: P2-803, P2-832
+- 2026-12-03 18:04 [P2-808] deps now: P2-804, P2-805, P2-832
+- 2026-12-03 18:04 [P2-809] deps now: P2-793, P2-804, P2-714, P2-805, P2-806, P2-807, P2-808, P2-838, P2-824
+- 2026-12-03 18:04 order set: P2-819, P2-818, P2-822, P2-823, P2-804, P2-824, P2-825, P2-826, P2-827, P2-828, P2-829, P2-830, P2-831, P2-832, P2-833, P2-834, P2-835, P2-836, P2-837, P2-838, P2-805, P2-839, P2-840, P2-806, P2-841, P2-842, P2-807, P2-843, P2-844, P2-808, P2-845, P2-846, P2-714, P2-847, P2-848, P2-849, P2-850, P2-851, P2-809, P2-852, P2-853, P2-854, P2-855, P2-856, P2-810, P2-857, P2-858, P2-859, P2-860, P2-861, P2-862, P2-863, P2-864, P2-865, P2-866, P2-867, P2-868, P2-869, P2-870, P2-871, P2-872, P2-873, P2-874, P2-710
+- 2026-12-03 18:04 replan RP-168 done: Trial area Connaught Place CP-01 (owner: 'connaught place'), Inner Circle face at cp01_colonnade, box x -1.140 to -1.040, y 2.200 to 2.310 km. Three lanes: cp-trial (lane2), blender (.worktrees/blender), people (main). 60 tasks P2-822 to P2-881 in order with blockers first; P2-882 to P2-941 skipped as a duplicate add. Light checks rule (no critic gate) on trial and Blender tasks; light calibration is a switch, default off. Ground element P2-751, P2-797 to P2-802 held on P2-863. 17 code-built look tasks skipped as replaced by the asset pipeline (DEFERRED.md). People tasks judged at 3 and 10 m. Plan and ordered table: harness/state/plan_RP168.json.
+- 2026-12-03 18:07 [P2-823] start (attempt 1): Blender bake tool (A1): high to low bake of normal, occlusion, curvature and position maps, proven on bollard_striped
+- 2026-12-03 18:21 mentor message mmx7jrk3d handled (triage answer): Yes: 60 ordered tasks across the three lanes in harness/state/plan_RP168.json; the first 50 are in the terminal.
+- 2026-12-03 18:22 [P2-819] done: Riders load only when due; surface sets load collected at city exit and before quit; tests bind kits and set aside static sets. Full npm test green (vitest 3268, Godot 669, 0 errors). PR merged.
+- 2026-12-03 18:22 [P2-942] added: golden_pd01_life unstable on main: a cycle rickshaw stood until taken out at s5614.2:1, and pd01_market_fp_n median 7 vehicles (want 8 to 20) (type bug)
+- 2026-12-03 18:22 [P2-804] partial: Critic round 2: crowd_man_a 6.5 at 3 and 10 m (bar 7.5), wear 5, detail 6; forearm blocker gone; rig/crowd 67.25 MB (P2-824) (follow-up P2-809, lane main)
