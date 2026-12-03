@@ -123,6 +123,11 @@ def wear_material(bpy, name, maps, scans, bounds, st, mk, channel):
     edge_scan = g.scan(scans["edge"]["image"], scans["edge"]["tile_m"])
     streak_scan = g.scan(scans["streak"]["image"], scans["streak"]["tile_m"])
     dust_col = g.scan(scans["dust"]["image"], scans["dust"]["tile_m"])
+    # (P2-1000) the scan keeps its breakup, the photo gives its colour: the scan's mean is divided out and the ground
+    # dust measured beside the prop in its dated photo put in (blender_wear.mjs WEAR_CALIBRATION, wear_photo.mjs)
+    tint = st.get("dust_tint")
+    if tint:
+        dust_col = g.mix(dust_col, list(tint) + [1.0], 1.0, blend="MULTIPLY")
 
     gain = float(st.get("curv_gain", 6.0))
     convex = g.math("MULTIPLY", g.math("SUBTRACT", curv, 0.5), gain, clamp=True)

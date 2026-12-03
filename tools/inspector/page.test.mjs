@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { launch } from '../../harness/bin/browser.mjs';
+import { openBrowser, PAGE_HOOK_MS, setupClock, teardown } from '../../harness/bin/pagetest.mjs';
 import { launchGame, freePort } from '../../harness/bin/godotclient.mjs';
 import { parseArgs } from '../bake/cli.ts';
 import { bake, offlineNet, ROOT } from '../bake/main.ts';
@@ -22,6 +22,8 @@ let skip = '';
 const REPORT = path.join(ROOT, 'harness', 'reports', 'map');
 let dataDir = REPORT;
 let browser = null;
+let pids = [];
+const clock = setupClock(import.meta.filename);
 let issuesFile = null;
 let server = null;
 let tmp = '';
@@ -43,13 +45,13 @@ async function ensureData() {
 
 beforeAll(async () => {
   try {
-    await ensureData();
+    await clock.step('data', () => ensureData());
   } catch (e) {
     skip = `no bake report (harness/reports/map) and an offline pilot bake could not make one (${String(e.message).split('\n')[0]})`;
     return;
   }
   try {
-    ({ browser } = await launch());
+    ({ browser, pids } = await clock.step('browser', () => openBrowser()));
   } catch (e) {
     skip = `no Chromium with WebGL (${String(e.message).split('\n')[0]})`;
     return;
@@ -62,21 +64,20 @@ beforeAll(async () => {
   fs.copyFileSync(path.join(ROOT, 'harness', 'data', 'access.json'), accessFile);
   // gamePort: a port nothing listens on, so "Open in game" has no game to find
   const closedPort = await freePort();
-  server = await startInspector({ dataDir, overridesDir: overrides, inboxFile: inbox, accessFile, gamePort: closedPort, date: '2026-11-12' });
+  server = await clock.step('server', () => startInspector({ dataDir, overridesDir: overrides, inboxFile: inbox, accessFile, gamePort: closedPort, date: '2026-11-12' }));
   page = await browser.newPage({ viewport: { width: 1600, height: 900 } });
   page.on('console', (m) => { if (m.type() === 'error') consoleErrors.push(m.text()); });
   page.on('pageerror', (e) => consoleErrors.push(`pageerror: ${e.message}`));
   page.on('request', (r) => { const u = new URL(r.url()); if (!['data:', 'blob:', 'about:'].includes(u.protocol)) hosts.add(u.hostname); });
-  await page.goto(server.url);
-  await page.waitForFunction(() => window.__inspector?.state().ready, null, { timeout: 60000 });
-  await page.waitForFunction(() => !window.__inspector.state().flying);
-}, 120000);
+  await clock.step('page', async () => {
+    await page.goto(server.url);
+    await page.waitForFunction(() => window.__inspector?.state().ready, null, { timeout: 60000 });
+    await page.waitForFunction(() => !window.__inspector.state().flying);
+  });
+  clock.ready();
+}, 2 * PAGE_HOOK_MS); // the page's own waits keep their 60 s limits; the rest is starting things (and, with no report, an offline bake)
 
-afterAll(async () => {
-  await browser?.close();
-  await server?.close();
-  if (tmp) fs.rmSync(tmp, { recursive: true, force: true });
-});
+afterAll(async () => clock.report(await teardown({ browser, pids, servers: [server], dirs: [tmp] })), PAGE_HOOK_MS);
 
 const run = (name, fn, timeout) => it(name, async (ctx) => { if (skip) return ctx.skip(skip); await fn(); }, timeout);
 const hook = (fn, arg) => page.evaluate(fn, arg);

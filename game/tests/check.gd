@@ -89,3 +89,31 @@ static func _alive(pid: int) -> bool:
 	if OS.get_name() == "Windows":
 		return true
 	return OS.execute("ps", ["-p", str(pid)]) == 0
+
+
+## (P2-999) The machine load, for wall clock limits in tests: {load, cores, busy, line}. Busy is the rule of the bake
+## timing test (tools/testkit/sharedbake.mjs busy): the 1 minute load over half the cores. A test keeps its strict
+## limit when the machine is quiet and multiplies it by BUSY_FACTOR when busy, and prints `line` either way. Read from
+## /proc/loadavg (Linux) or `sysctl -n vm.loadavg` (macOS); elsewhere, or when the read fails, the machine counts idle.
+const BUSY_FACTOR := 3.0
+
+
+static func machine_load() -> Dictionary:
+	var cores := OS.get_processor_count()
+	var text := ""
+	if FileAccess.file_exists("/proc/loadavg"):
+		text = FileAccess.get_file_as_string("/proc/loadavg")
+	elif OS.get_name() == "macOS":
+		var out: Array = []
+		if OS.execute("sysctl", ["-n", "vm.loadavg"], out) == 0 and not out.is_empty():
+			text = str(out[0]).replace("{", "").replace("}", "")
+	var parts := text.strip_edges().split(" ", false)
+	var l := float(parts[0]) if not parts.is_empty() and parts[0].is_valid_float() else -1.0
+	var busy := l > cores / 2.0
+	var shown := "load %.1f on %d cores" % [l, cores] if l >= 0.0 else "load unknown on %d cores" % cores
+	return {"load": l, "cores": cores, "busy": busy, "line": "%s, %s" % [shown, "busy: limit x%.0f" % BUSY_FACTOR if busy else "idle: strict limit"]}
+
+
+## A wall clock limit for this machine now: `idle_limit` when quiet, times BUSY_FACTOR when busy.
+static func load_limit(idle_limit: float, m: Dictionary) -> float:
+	return idle_limit * (BUSY_FACTOR if bool(m.busy) else 1.0)
