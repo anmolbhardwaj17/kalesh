@@ -1,0 +1,35 @@
+{
+  "kind": "cp_column",
+  "class": "hard_surface",
+  "original": "cp_column.glb",
+  "state": "candidate",
+  "stateReason": "passed the intake; an asset is approved only after a critic or the judge scores it in place",
+  "source": "blender_model",
+  "licence": "own work (project)",
+  "sourceUrl": null,
+  "files": [
+    "game/assets/library/cp_column/cp_column_baked.glb",
+    "game/assets/library/cp_column/cp_column_albedo_new.webp",
+    "game/assets/library/cp_column/cp_column_roughness_new.webp",
+    "game/assets/library/cp_column/cp_column_albedo_used.webp",
+    "game/assets/library/cp_column/cp_column_roughness_used.webp",
+    "game/assets/library/cp_column/cp_column_albedo_old.webp",
+    "game/assets/library/cp_column/cp_column_roughness_old.webp"
+  ],
+  "sha256": "0ccaefb77c3c0528867e6aa94cc0759d8c2b06553adbdb8802cdd85b7f123ec7",
+  "measured": {
+    "tris": [
+      1814,
+      662,
+      70
+    ],
+    "texelDensity": 394,
+    "materials": [
+      "kit_limewash"
+    ],
+    "collision": "convex",
+    "scale": 1
+  },
+  "date": "2026-12-03T22:37:25.066Z",
+  "report": "harness/reports/intake/cp_column.json"
+}
