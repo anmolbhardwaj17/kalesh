@@ -1,7 +1,7 @@
 {
  "_doc": "The real-input drive of the far route (P2-553, tools/fixtures/gen_far_routes.mjs): its first part from India Gate out of the pilot across the outline into the frame, by car with the timed drives' driver (harness/verify/scripts/grey_timed_drives.js, world city). Scenario city_far_drive.",
  "world": "city",
- "compositeHash": "1afa089160c8bc",
+ "compositeHash": "116108366698f3",
  "group": "city_far",
  "timeScale": 2,
  "speedsKmh": {

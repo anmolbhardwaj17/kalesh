@@ -83,6 +83,7 @@ const SUITES := [
 	"res://tests/test_wear_decals.gd",
 	"res://tests/test_baked_libs.gd",
 	"res://tests/test_plot_dress_static.gd",
+	"res://tests/test_masses.gd",
 	"res://tests/test_kit_residency.gd",
 	"res://tests/test_shop_rooms.gd",
 	"res://tests/test_shop_boards.gd",
