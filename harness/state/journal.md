@@ -2265,3 +2265,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-03 17:50 [P2-891] skipped: Duplicate of P2-831: the RP-168 plan was added twice by mistake (the planner read the checkout copy of the backlog, not the live state). Work is P2-831.
 - 2026-12-03 17:50 [P2-892] skipped: Duplicate of P2-832: the RP-168 plan was added twice by mistake (the planner read the checkout copy of the backlog, not the live state). Work is P2-832.
 - 2026-12-03 17:50 [P2-893] skipped: Duplicate of P2-833: the RP-168 plan was added twice by mistake (the planner read the checkout copy of the backlog, not the live state). Work is P2-833.
+- 2026-12-03 17:50 [P2-894] skipped: Duplicate of P2-834: the RP-168 plan was added twice by mistake (the planner read the checkout copy of the backlog, not the live state). Work is P2-834.
