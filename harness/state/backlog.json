@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-03T12:31:37.339Z",
+  "updated": "2026-12-03T12:31:41.534Z",
   "phases": [
     {
       "id": "P0",
@@ -7432,12 +7432,13 @@
       "agent": "builder",
       "priority": 1,
       "kind": "mentor",
-      "status": "todo",
+      "status": "skipped",
       "attempts": 0,
       "notes": [
         "Held behind the golden street gate P2-165 (system audit S3, AUDIT_PLAN.md): no finishing work outside the golden street until it passes; if this place is the golden street, the golden street tasks absorb its part. Area tasks also need the start gate of P2-147 (study, blueprint, target frames).",
         "Held (owner 2026-11-16): not to be run as written. P2-133 pulls its complaints into the ledger; P2-166 rewrites it as zone tasks or closes it with a reason.",
-        "From P2-159 walk shots: clone 20 and repeat 21 flags come from one mesh per plant species; mesh variants needed."
+        "From P2-159 walk shots: clone 20 and repeat 21 flags come from one mesh per plant species; mesh variants needed.",
+        "skipped: Replaced by the asset pipeline (RP-168, owner 2026-12-03: 'other taks which ere made becasue of code based things and will be replace,remove them now'): code vegetation round; trees and plants from the Blender lane (P2-844, P2-854, P2-874)."
       ],
       "created": "2026-11-15T07:39:42.749Z",
       "order": 1030,
