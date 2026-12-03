@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-03T12:26:47.071Z",
+  "updated": "2026-12-03T12:26:50.953Z",
   "phases": [
     {
       "id": "P0",
@@ -31293,7 +31293,7 @@
       "accept": [
         "cp_trial_front_3m, cp_trial_front_10m and cp_trial_walk at 15:00 and 19:30, before beside after (sheet harness/reports/trial/cp/front.jpg read)",
         "No gap or overlap where the kit meets the code ring at both arc ends (3 m shots read; a test:godot check of the joint width under 2 cm)",
-        "Frame cost at cp_trial_front_10m beside the #8 numbers, with the load (printed, not a gate)",
+        "Frame cost at cp_trial_front_10m beside the P2-829 numbers, with the load (printed, not a gate)",
         "Light check: no judge or critic score gate; the sheet path is in the report, read by the orchestrator and put in front of the owner (dashboard notice); test_area_kits and the CP landmark test green",
         "A scenario or play script drives the feature with real inputs only (no position or flag writes) and its shots show it working; the scenario name is in the report",
         "Any new debug hook is under window.__game.debug and documented in docs/GAME_HOOKS.md; the game logs no console error",
