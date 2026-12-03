@@ -2789,3 +2789,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-03 23:58 [P2-1003] added: Shared test bake cache: one checkout's new key deletes another checkout's bake in use (type tooling)
 - 2026-12-03 23:58 [P2-1003] tagged: lane world, look auto
 - 2026-12-04 00:01 [P2-1004] added: Baked props drawn in the game: the prop library draws a baked glb's own textures, and the intake judges them (type system)
+- 2026-12-04 00:01 [P2-1004] tagged: lane blender, look auto
