@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-03T12:34:00.103Z",
+  "updated": "2026-12-03T12:34:05.111Z",
   "phases": [
     {
       "id": "P0",
@@ -27526,7 +27526,7 @@
         "3 pieces fitted to the adult male rows and teen_boy: 0 vertices more than 3 mm outside the cloth in walk (printed)",
         "pd01_crossing_chowk and pd01_chowk_mouth_w at 15:00: the pieces read as cloth at 5 to 20 m in the crowd (shots read)",
         "Old city draws by day give Indian wear to the share of men the dated photos show (photo count and draw share printed, within 10 points)",
-        "On the people bench by day and night an independent judge or critic scores each piece 7.5 or more, no line under 6, with close range shots at 1.5 and 3 m read beside the photo",
+        "On the people bench by day and night at 3 and 10 m an independent judge or critic scores each piece 7.5 or more, no line under 6, beside the photo; 1.5 m cells for information (owner 2026-12-03)",
         "The complaint view of punch row 81 (a bright Western day crowd) is re-shot at the same camera in pd01_crossing_chowk",
         "test_mh_dress (test:godot) and golden_pd01_people green, 0 console errors"
       ],
