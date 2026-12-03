@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-03T09:00:40.256Z",
+  "updated": "2026-12-03T09:00:49.318Z",
   "phases": [
     {
       "id": "P0",
@@ -9547,7 +9547,7 @@
         "unblocked: Redefined as the golden street finish sign-off by RP-159 (owner 2026-12-02 freeze); the 25 Nov gate partial is history."
       ],
       "created": "2026-11-15T16:18:06.443Z",
-      "order": 260,
+      "order": 290,
       "type": "owner",
       "started": "2026-11-25T19:36:34.095Z",
       "partial": {
@@ -27398,7 +27398,7 @@
       "created": "2026-11-28T14:33:16.802Z",
       "model": "opus",
       "type": "system",
-      "order": 130
+      "order": 270
     },
     {
       "id": "P2-711",
@@ -27531,7 +27531,7 @@
       "created": "2026-11-28T14:33:16.803Z",
       "model": "opus",
       "type": "look",
-      "order": 70
+      "order": 80
     },
     {
       "id": "P2-715",
@@ -28662,7 +28662,7 @@
       "created": "2026-12-01T12:25:45.260Z",
       "model": "opus",
       "type": "prop",
-      "order": 190
+      "order": 130
     },
     {
       "id": "P2-752",
@@ -29274,7 +29274,7 @@
       ],
       "created": "2026-12-01T20:11:00.014Z",
       "type": "system",
-      "order": 250,
+      "order": 280,
       "started": "2026-12-03T08:51:23.989Z"
     },
     {
@@ -29958,7 +29958,8 @@
       "attempts": 0,
       "notes": [],
       "created": "2026-12-03T08:49:01.729Z",
-      "type": "system"
+      "type": "system",
+      "order": 10
     },
     {
       "id": "P2-794",
@@ -29981,7 +29982,8 @@
       "attempts": 0,
       "notes": [],
       "created": "2026-12-03T08:58:04.971Z",
-      "type": "tooling"
+      "type": "tooling",
+      "order": 20
     },
     {
       "id": "P2-795",
@@ -30005,7 +30007,8 @@
       "attempts": 0,
       "notes": [],
       "created": "2026-12-03T08:58:04.972Z",
-      "type": "look"
+      "type": "look",
+      "order": 30
     },
     {
       "id": "P2-796",
@@ -30028,7 +30031,8 @@
       "attempts": 0,
       "notes": [],
       "created": "2026-12-03T08:58:04.973Z",
-      "type": "look"
+      "type": "look",
+      "order": 50
     },
     {
       "id": "P2-797",
@@ -30052,7 +30056,8 @@
       "attempts": 0,
       "notes": [],
       "created": "2026-12-03T08:58:04.973Z",
-      "type": "look"
+      "type": "look",
+      "order": 70
     },
     {
       "id": "P2-798",
@@ -30075,7 +30080,8 @@
       "attempts": 0,
       "notes": [],
       "created": "2026-12-03T08:58:04.973Z",
-      "type": "look"
+      "type": "look",
+      "order": 90
     },
     {
       "id": "P2-799",
@@ -30099,7 +30105,8 @@
       "attempts": 0,
       "notes": [],
       "created": "2026-12-03T08:58:04.973Z",
-      "type": "prop"
+      "type": "prop",
+      "order": 110
     },
     {
       "id": "P2-800",
@@ -30124,7 +30131,8 @@
       "attempts": 0,
       "notes": [],
       "created": "2026-12-03T08:58:04.974Z",
-      "type": "look"
+      "type": "look",
+      "order": 150
     },
     {
       "id": "P2-801",
@@ -30153,7 +30161,8 @@
       "attempts": 0,
       "notes": [],
       "created": "2026-12-03T08:58:04.974Z",
-      "type": "look"
+      "type": "look",
+      "order": 170
     },
     {
       "id": "P2-802",
@@ -30179,7 +30188,8 @@
       "attempts": 0,
       "notes": [],
       "created": "2026-12-03T08:58:04.975Z",
-      "type": "look"
+      "type": "look",
+      "order": 190
     },
     {
       "id": "P2-803",
@@ -30203,7 +30213,8 @@
       "attempts": 0,
       "notes": [],
       "created": "2026-12-03T08:58:04.975Z",
-      "type": "look"
+      "type": "look",
+      "order": 40
     },
     {
       "id": "P2-804",
@@ -30228,7 +30239,8 @@
       "attempts": 0,
       "notes": [],
       "created": "2026-12-03T08:58:04.975Z",
-      "type": "look"
+      "type": "look",
+      "order": 60
     },
     {
       "id": "P2-805",
@@ -30253,7 +30265,8 @@
       "attempts": 0,
       "notes": [],
       "created": "2026-12-03T08:58:04.975Z",
-      "type": "look"
+      "type": "look",
+      "order": 100
     },
     {
       "id": "P2-806",
@@ -30278,7 +30291,8 @@
       "attempts": 0,
       "notes": [],
       "created": "2026-12-03T08:58:04.975Z",
-      "type": "look"
+      "type": "look",
+      "order": 120
     },
     {
       "id": "P2-807",
@@ -30302,7 +30316,8 @@
       "attempts": 0,
       "notes": [],
       "created": "2026-12-03T08:58:04.975Z",
-      "type": "look"
+      "type": "look",
+      "order": 140
     },
     {
       "id": "P2-808",
@@ -30328,7 +30343,8 @@
       "attempts": 0,
       "notes": [],
       "created": "2026-12-03T08:58:04.975Z",
-      "type": "look"
+      "type": "look",
+      "order": 160
     },
     {
       "id": "P2-809",
@@ -30359,7 +30375,8 @@
       "attempts": 0,
       "notes": [],
       "created": "2026-12-03T08:58:04.976Z",
-      "type": "look"
+      "type": "look",
+      "order": 180
     },
     {
       "id": "P2-810",
@@ -30385,7 +30402,8 @@
       "attempts": 0,
       "notes": [],
       "created": "2026-12-03T08:58:04.976Z",
-      "type": "look"
+      "type": "look",
+      "order": 200
     },
     {
       "id": "P2-811",
@@ -30408,7 +30426,8 @@
       "attempts": 0,
       "notes": [],
       "created": "2026-12-03T08:58:04.976Z",
-      "type": "planner"
+      "type": "planner",
+      "order": 210
     },
     {
       "id": "P2-812",
@@ -30431,7 +30450,8 @@
       "attempts": 0,
       "notes": [],
       "created": "2026-12-03T08:58:04.976Z",
-      "type": "planner"
+      "type": "planner",
+      "order": 230
     },
     {
       "id": "P2-813",
@@ -30454,7 +30474,8 @@
       "attempts": 0,
       "notes": [],
       "created": "2026-12-03T08:58:04.976Z",
-      "type": "planner"
+      "type": "planner",
+      "order": 240
     },
     {
       "id": "P2-814",
@@ -30477,7 +30498,8 @@
       "attempts": 0,
       "notes": [],
       "created": "2026-12-03T08:58:04.976Z",
-      "type": "planner"
+      "type": "planner",
+      "order": 250
     },
     {
       "id": "P2-815",
@@ -30500,7 +30522,8 @@
       "attempts": 0,
       "notes": [],
       "created": "2026-12-03T08:58:04.976Z",
-      "type": "planner"
+      "type": "planner",
+      "order": 260
     },
     {
       "id": "P2-816",
@@ -30523,7 +30546,8 @@
       "attempts": 0,
       "notes": [],
       "created": "2026-12-03T08:58:04.977Z",
-      "type": "planner"
+      "type": "planner",
+      "order": 220
     }
   ]
 }
