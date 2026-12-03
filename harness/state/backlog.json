@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-03T23:05:16.532Z",
+  "updated": "2026-12-03T23:09:27.454Z",
   "phases": [
     {
       "id": "P0",
@@ -36070,7 +36070,9 @@
       "kind": "feature",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "Also run stream_far_200 in the same quiet window (from P2-1009: masses build cost fixed to 0.07 to 0.27 ms per step; P2-475's hitches were draw-bound GPU contention at load 8.7 to 15, never judged quiet). A quiet window needs the orchestrator to hold new lane starts for about 30 minutes at a lane boundary."
+      ],
       "created": "2026-12-03T19:27:42.084Z",
       "type": "tooling",
       "lane": "cp-trial",
