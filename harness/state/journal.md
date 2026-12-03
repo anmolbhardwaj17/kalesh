@@ -2456,3 +2456,18 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-03 18:31 replan RP-172 from note mmx7kc99c: open
 - 2026-12-03 18:31 mentor message mmx7kc99c handled (triage direction): Fable audit running: is the new flow enforced or only written, honest ETAs, and a world-first order (whole map at a good common level soon, area details later) checked against how studios sequence an open world.
 - 2026-12-03 18:37 [P2-823] done: Blender bake tool: one command bakes normal, occlusion, curvature, position and albedo onto the game mesh and writes a glb the intake judges; proven on bollard_striped (420k onto 272 tris, 43 s). vitest 13 of 13; full npm test green (3281 and 673). PR merged.
+- 2026-12-03 19:04 mentor message mmx7lj67t handled (triage answer): Answered in the terminal; recorded for the RP-172 replan.
+- 2026-12-03 19:04 mentor message mmx7lj9kx handled (triage answer): Answered in the terminal; recorded for the RP-172 replan.
+- 2026-12-03 19:04 mentor message mmx7ljcah handled (triage answer): Answered in the terminal; recorded for the RP-172 replan.
+- 2026-12-03 19:04 mentor message mmx7ljesr handled (triage answer): Answered in the terminal; recorded for the RP-172 replan.
+- 2026-12-03 19:05 [P2-943] added: rig/crowd under 65 MB: move the weight 0 bench rows and their clip files out of the street folder (type system)
+- 2026-12-03 19:08 replan RP-173 from note mmx7lm0l8: applied: Mode FOUR PHASE WORLD PLAN in project rules and decisions.md
+- 2026-12-03 19:08 mentor message mmx7lm0l8 handled (triage direction): Plan finalized as the one mode in the project rules (four phases, two bars, efficient machine checks). Phase 1 starts as soon as the planner orders the tasks.
+- 2026-12-03 19:08 replan RP-174 from note mmx7lnote: applied: Mode FOUR PHASE WORLD PLAN in project rules and decisions.md
+- 2026-12-03 19:08 mentor message mmx7lnote handled (triage direction): Plan finalized as the one mode in the project rules (four phases, two bars, efficient machine checks). Phase 1 starts as soon as the planner orders the tasks.
+- 2026-12-03 19:08 replan RP-175 from note mmx7lnri6: applied: Mode FOUR PHASE WORLD PLAN in project rules and decisions.md
+- 2026-12-03 19:08 mentor message mmx7lnri6 handled (triage direction): Plan finalized as the one mode in the project rules (four phases, two bars, efficient machine checks). Phase 1 starts as soon as the planner orders the tasks.
+- 2026-12-03 19:09 replan RP-176 from note mmx7lpify: applied: Family kit reference and size sheets moved into Phase 1 and 2 (planner told)
+- 2026-12-03 19:09 mentor message mmx7lpify handled (triage direction): Blender already runs now, in parallel (bake tool merged today). Only the big building kits come later because they need the bake path, look-dev and the CP proof; their photo and size sheets move up to start now.
+- 2026-12-03 19:10 mentor message mmx7lqwqm handled (triage answer): Honest estimate: about 5 to 7 lane days of the last two weeks went into look polish on code-built things the new pipeline replaces; the systems built in that time are kept. Details in the terminal.
+- 2026-12-03 19:11 mentor message mmx7ls82i handled (triage answer): Yes, the direction now matches how open worlds are built; four risks named in the terminal, and the first proof sheet around 6 Dec is the test.
