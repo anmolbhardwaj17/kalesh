@@ -12,8 +12,9 @@ import { fileURLToPath } from 'node:url';
 import { planTriage, landing, triageRequired, unknownAckFlags, closeReplan, nextReplanId, KINDS, TRIAGE_FROM, classTasks } from './triage.mjs';
 import { queueOrder, whenWorked, computeNext, ordinal } from './queue.mjs';
 import { checkLedger, coverage, repeats, LEDGER_CLASSES } from '../../tools/benchmark/ledger.mjs';
+import { openBrowser, PAGE_HOOK_MS, setupClock, startDashboard, teardown } from './pagetest.mjs';
 
-vi.setConfig({ testTimeout: 30000 });
+vi.setConfig({ testTimeout: 30000, hookTimeout: PAGE_HOOK_MS });
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const TASK = path.join(HERE, 'task.mjs');
 const REAL = path.resolve(HERE, '..', 'data');
@@ -280,13 +281,12 @@ describe('task.mjs inbox-ack --triage (scratch root)', () => {
 });
 
 describe('dashboard Messages view: each note shows its triage kind and where it landed', () => {
-  let proc = null, browser = null, url = '', skip = '', root;
+  let proc = null, browser = null, pids = [], url = '', skip = '', root;
+  const clock = setupClock(import.meta.filename);
   const file = (...p) => path.join(root, 'harness', ...p);
   const run = (...a) => spawnSync(process.execPath, [TASK, ...a], { env: { ...process.env, HARNESS_ROOT: root, HARNESS_STATE: 'local' }, encoding: 'utf8' });
   beforeAll(async () => {
-    const { launch } = await import('./browser.mjs');
-    const { freePort } = await import('./godotclient.mjs');
-    try { ({ browser } = await launch()); } catch (e) { skip = `no Chromium (${String(e.message).split('\n')[0]})`; return; }
+    try { ({ browser, pids } = await clock.step('browser', () => openBrowser())); } catch (e) { skip = `no Chromium (${String(e.message).split('\n')[0]})`; return; }
     root = fs.mkdtempSync(path.join(os.tmpdir(), 'triagedash-'));
     for (const d of ['state', 'data', 'reports', 'requests']) fs.mkdirSync(file(d), { recursive: true });
     fs.writeFileSync(file('kit.config.json'), JSON.stringify({ game: 'T', owner: 'Anmol' }));
@@ -312,16 +312,10 @@ describe('dashboard Messages view: each note shows its triage kind and where it 
     fs.cpSync(path.join(HERE, '..', 'dashboard'), file('dashboard'), { recursive: true });
     const header = path.join(HERE, '..', '..', 'public', 'assets', 'keyart', 'dash_header.jpg');
     if (fs.existsSync(header)) { fs.mkdirSync(path.join(root, 'public', 'assets', 'keyart'), { recursive: true }); fs.copyFileSync(header, path.join(root, 'public', 'assets', 'keyart', 'dash_header.jpg')); }
-    const port = await freePort();
-    url = `http://localhost:${port}`;
-    proc = (await import('node:child_process')).spawn(process.execPath, [path.join(HERE, 'dashboard.mjs')], { env: { ...process.env, HARNESS_ROOT: root, HARNESS_STATE: 'local', HARNESS_DASHBOARD_PORT: String(port) }, stdio: 'ignore' });
-    for (let n = 0; n < 50; n++) {
-      try { if ((await fetch(`${url}/api/ping`)).ok) return; } catch { /* not up yet */ }
-      await new Promise((r) => setTimeout(r, 200));
-    }
-    skip = 'the dashboard did not start';
-  }, 60000);
-  afterAll(async () => { await browser?.close(); proc?.kill(); if (root) fs.rmSync(root, { recursive: true, force: true }); });
+    ({ proc, url } = await clock.step('server', () => startDashboard({ HARNESS_ROOT: root, HARNESS_STATE: 'local' })));
+    clock.ready();
+  }, PAGE_HOOK_MS);
+  afterAll(async () => clock.report(await teardown({ browser, pids, procs: [proc], dirs: [root] })), PAGE_HOOK_MS);
 
   it('the six landings read right, with no console error; the waiting note has none', async (ctx) => {
     if (skip) return ctx.skip(skip);

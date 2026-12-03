@@ -6,6 +6,7 @@ extends RefCounted
 const Curve2 := preload("res://vehicles/platform/body/loft_curve.gd")
 const Profile := preload("res://vehicles/platform/body/loft_profile.gd")
 const Loft := preload("res://vehicles/platform/body/loft.gd")
+const Check := preload("res://tests/check.gd")
 
 var t
 var tree: SceneTree
@@ -124,8 +125,11 @@ func test_test_saloon_levels() -> void:
 	t.ok(r.ok, "the test saloon builds (%s)" % [r.errors])
 	if not r.ok:
 		return
-	print("    loft test_saloon: all levels built in %.1f ms" % r.ms)
-	t.less(float(r.ms), 150.0, "all levels build in under 150 ms (%.1f)" % r.ms)
+	# (P2-999) strict 150 ms on a quiet machine, wider under load (Check.machine_load, the bake timing rule)
+	var m := Check.machine_load()
+	var limit := Check.load_limit(150.0, m)
+	print("    loft test_saloon: all levels built in %.1f ms of %.0f (%s)" % [r.ms, limit, m.line])
+	t.less(float(r.ms), limit, "all levels build in under %.0f ms (%.1f; %s)" % [limit, r.ms, m.line])
 	t.ok(is_same(Loft.load_id("test_saloon"), r), "a second load is the cached build")
 	var want := [[14000, 18000], [4000, 5000], [1400, 2000], [400, 600]]
 	for k in 4:

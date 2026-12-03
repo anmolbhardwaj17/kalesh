@@ -4,10 +4,8 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { spawn } from 'node:child_process';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { launch } from './browser.mjs';
-import { freePort } from './godotclient.mjs';
+import { openBrowser, PAGE_HOOK_MS, setupClock, startDashboard, teardown } from './pagetest.mjs';
 import { GATE_NAMES, mapHealth } from './maphealth.mjs';
 
 const health = {
@@ -82,28 +80,21 @@ describe('map health summary', () => {
 describe('dashboard Map health tab', () => {
   let proc = null;
   let browser = null;
+  let pids = [];
   let url = '';
   let skip = '';
+  const clock = setupClock(import.meta.filename);
   beforeAll(async () => {
     try {
-      ({ browser } = await launch());
+      ({ browser, pids } = await clock.step('browser', () => openBrowser()));
     } catch (e) {
       skip = `no Chromium (${String(e.message).split('\n')[0]})`;
       return;
     }
-    const port = await freePort();
-    url = `http://localhost:${port}`;
-    proc = spawn(process.execPath, [path.resolve(import.meta.dirname, 'dashboard.mjs')], { env: { ...process.env, HARNESS_DASHBOARD_PORT: String(port), HARNESS_MAP_HEALTH: file }, stdio: 'ignore' });
-    for (let n = 0; n < 50; n++) {
-      try { if ((await fetch(`${url}/api/ping`)).ok) return; } catch { /* not up yet */ }
-      await new Promise((r) => setTimeout(r, 200));
-    }
-    skip = 'the dashboard did not start';
-  }, 30000);
-  afterAll(async () => {
-    await browser?.close();
-    proc?.kill();
-  });
+    ({ proc, url } = await clock.step('server', () => startDashboard({ HARNESS_MAP_HEALTH: file })));
+    clock.ready();
+  }, PAGE_HOOK_MS);
+  afterAll(async () => clock.report(await teardown({ browser, pids, procs: [proc] })), PAGE_HOOK_MS);
 
   it('shows the same counts as health.json and links to the inspector', async (ctx) => {
     if (skip) return ctx.skip(skip);

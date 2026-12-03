@@ -4,13 +4,12 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { spawn, spawnSync } from 'node:child_process';
+import { spawnSync } from 'node:child_process';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { loadStages, stageState, stagePanels, stageTasks } from './stages.mjs';
-import { launch } from './browser.mjs';
-import { freePort } from './godotclient.mjs';
+import { openBrowser, PAGE_HOOK_MS, setupClock, startDashboard, teardown } from './pagetest.mjs';
 
-vi.setConfig({ testTimeout: 30000 });
+vi.setConfig({ testTimeout: 30000, hookTimeout: PAGE_HOOK_MS });
 const HERE = import.meta.dirname;
 const TASK = path.join(HERE, 'task.mjs');
 const REAL_STAGES = path.resolve(HERE, '..', 'data', 'stages.json');
@@ -146,24 +145,19 @@ describe('task.mjs stages and stagesignoff', () => {
 });
 
 describe('dashboard: the grey panel leaves Overview after the final map sign-off', () => {
-  let proc = null, browser = null, url = '', skip = '', s;
+  let proc = null, browser = null, pids = [], url = '', skip = '', s;
+  const clock = setupClock(import.meta.filename);
   const write = (tasks, state) => {
     fs.writeFileSync(s.file('state', 'backlog.json'), JSON.stringify({ phases: [{ id: 'P2', name: 'P2', goal: '', exit: [], milestones: [], status: 'active', planned: true, playtest: [] }], tasks: tasks.map((x) => ({ phase: 'P2', desc: '', accept: [], deps: [], agent: 'builder', priority: 3, kind: 'feature', attempts: 0, notes: [], ...x })) }));
     fs.writeFileSync(s.file('state', 'state.json'), JSON.stringify(state));
   };
   beforeAll(async () => {
-    try { ({ browser } = await launch()); } catch (e) { skip = `no Chromium (${String(e.message).split('\n')[0]})`; return; }
+    try { ({ browser, pids } = await clock.step('browser', () => openBrowser())); } catch (e) { skip = `no Chromium (${String(e.message).split('\n')[0]})`; return; }
     s = scratch([grey, golden], [t('G1', 'done'), t('G2', 'todo'), t('S1', 'todo')]);
-    const port = await freePort();
-    url = `http://localhost:${port}`;
-    proc = spawn(process.execPath, [path.join(HERE, 'dashboard.mjs')], { env: { ...process.env, HARNESS_ROOT: s.root, HARNESS_STATE: 'local', HARNESS_DASHBOARD_PORT: String(port) }, stdio: 'ignore' });
-    for (let n = 0; n < 50; n++) {
-      try { if ((await fetch(`${url}/api/ping`)).ok) return; } catch { /* not up yet */ }
-      await new Promise((r) => setTimeout(r, 200));
-    }
-    skip = 'the dashboard did not start';
-  }, 30000);
-  afterAll(async () => { await browser?.close(); proc?.kill(); if (s) fs.rmSync(s.root, { recursive: true, force: true }); });
+    ({ proc, url } = await clock.step('server', () => startDashboard({ HARNESS_ROOT: s.root, HARNESS_STATE: 'local' })));
+    clock.ready();
+  }, PAGE_HOOK_MS);
+  afterAll(async () => clock.report(await teardown({ browser, pids, procs: [proc], dirs: [s?.root] })), PAGE_HOOK_MS);
 
   it('one grey task open: the panel shows on Overview and Map health; all done and signed: Overview has no grey panel, Map health has the one line', async (ctx) => {
     if (skip) return ctx.skip(skip);
