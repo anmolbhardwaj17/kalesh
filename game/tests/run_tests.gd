@@ -95,6 +95,7 @@ const SUITES := [
 	"res://tests/test_fps_counter.gd",
 	"res://tests/test_fly.gd",
 	"res://tests/test_time_presets.gd",
+	"res://tests/test_light_cal.gd",
 	"res://tests/test_grey.gd",
 	"res://tests/test_cine_path.gd",
 	"res://tests/test_cine_shot.gd",

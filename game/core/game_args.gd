@@ -36,6 +36,9 @@
 ##                        harness starts a zone when a scenario asks). Read by the traffic node, like --vehicle-models
 ##   --platform-cars=off  the platform cars (the Bichhoo, P2-345) out of traffic and parking: the old vehicle set (the A/B);
 ##                        on by default. Read by game/vehicles/vehicle_models.gd is_platform, like --vehicle-models=off
+##   --light-cal=on       the light calibration (P2-831, game/render/light_cal.gd, game/data/light_cal.json): gains on the
+##                        day curve's sun, sky fill and exposure set on the look-dev stage's grey ball and chart; off
+##                        (the default, any other value) the light is the curve as it stands
 ##   --asset=<id>[,<id>]  the look-dev stage's asset (P2-825, --scene=lookdev): an asset library prop kind; a second id
 ##                        is the --compare asset, drawn on its own stage beside the first
 ##   --grey               the grey drivable test (P2-191): the city scene streams the frame tile set (`npm run bake --
@@ -54,6 +57,7 @@ const BOOT_PRELOAD := "res://core/boot_preload.gd"
 const BOOT_PROFILE := "res://core/boot_profile.gd"
 ## The look with no --style arg: the signed stylised B (STYLE_BIBLE.md). --style=NO_STYLE keeps the flat stand-in look.
 const DEFAULT_STYLE := "stylised_b"
+const LightCal := preload("res://render/light_cal.gd")
 const NO_STYLE := "none"
 ## Scene ids the game can load (debug load(id) and --scene=<id>).
 const SCENES := {
@@ -117,6 +121,8 @@ var grey := false
 var world_ready := true
 ## The look-dev stage's asset ids (--asset, P2-825), comma separated, or "".
 var asset := ""
+## The light calibration switch (--light-cal, P2-831): "on" turns it on, anything else leaves it off.
+var light_cal := ""
 ## Args that were not understood (reported in debug state, never an error).
 var unknown: Array[String] = []
 var _style_runner: RefCounted = null
@@ -126,10 +132,10 @@ var _style_runner: RefCounted = null
 static func parse(args: PackedStringArray) -> Dictionary:
 	var out := {
 		"debug": false, "debug_port": DEFAULT_DEBUG_PORT, "verify": false, "quality": "medium", "style": "", "light": "", "time": "", "style_off": "",
-		"scene": "", "arch": "", "tiles": "", "spawn": "", "lead": "", "vehicle": "", "fps": "", "asset": "", "lockstep": false, "mute": false, "grey": false, "unknown": [] as Array[String],
+		"scene": "", "arch": "", "tiles": "", "spawn": "", "lead": "", "vehicle": "", "fps": "", "asset": "", "light_cal": "", "lockstep": false, "mute": false, "grey": false, "unknown": [] as Array[String],
 	}
 	var flags := ["debug", "verify", "lockstep", "mute", "grey"]
-	var values := ["debug-port", "quality", "style", "light", "time", "style-off", "scene", "arch", "tiles", "spawn", "lead", "vehicle", "fps", "asset"]
+	var values := ["debug-port", "quality", "style", "light", "time", "style-off", "scene", "arch", "tiles", "spawn", "lead", "vehicle", "fps", "asset", "light-cal"]
 	var i := 0
 	while i < args.size():
 		var a: String = args[i]
@@ -325,11 +331,34 @@ func apply(p: Dictionary) -> void:
 	lead = p.get("lead", "")
 	vehicle = p.get("vehicle", "")
 	asset = p.get("asset", "")
+	light_cal = p.get("light_cal", "")
+	LightCal.set_state(light_cal_on(light_cal))
 	fps = p.fps
 	lockstep = p.lockstep
 	mute = p.mute
 	grey = p.get("grey", false)
 	unknown = p.unknown
+
+
+## Whether a --light-cal value turns the light calibration on (only "on" does).
+static func light_cal_on(value: String) -> bool:
+	return value == "on"
+
+
+## Switches the light calibration (the debug hook timeOfDay({lightCal}), P2-831): on or off, with gains over the
+## data's for a tuning sweep, then draws the loaded scene's look again at once.
+func set_light_cal(enabled: bool, gains := {}) -> void:
+	LightCal.set_state(enabled, gains)
+	light_cal = "on" if enabled else "off"
+	if _style_runner != null:
+		_style_runner.relight_now()
+
+
+## The light calibration for the debug state (state().time.lightCal): the switch, the gains and the sun drawn now.
+func light_cal_state() -> Dictionary:
+	var out := LightCal.info()
+	out["sun"] = _style_runner.sun_now() if _style_runner != null else []
+	return out
 
 
 ## The bench name of --arch=<name>[:setup] ("" without --arch).

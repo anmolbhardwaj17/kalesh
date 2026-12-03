@@ -7,6 +7,7 @@
 extends RefCounted
 
 const DIR := "res://render/styles/"
+const LightCal := preload("res://render/light_cal.gd")
 ## [hour, light preset id] in order; the first and last hours wrap round midnight.
 const KEYS := [[0.0, "night"], [4.6, "night"], [6.3, "dawn"], [15.0, "afternoon"], [17.75, "golden"], [19.0, "dusk"],
 	[20.5, "night"], [24.0, "night"]]
@@ -30,8 +31,14 @@ static func key(id: String) -> Resource:
 	return _cache[id]
 
 
-## The light preset for an hour of the day (wrapped into 0..24).
+## The light preset for an hour of the day (wrapped into 0..24), calibrated when the light calibration is on
+## (P2-831, light_cal.gd: --light-cal=on; off it is the curve itself).
 static func at(hour: float) -> Resource:
+	return LightCal.apply(_at(hour))
+
+
+## The day curve's preset at an hour, as the keys give it (no calibration).
+static func _at(hour: float) -> Resource:
 	var h := fposmod(hour, 24.0)
 	for i in KEYS.size() - 1:
 		var a: Array = KEYS[i]

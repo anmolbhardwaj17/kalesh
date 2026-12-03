@@ -1,0 +1,11 @@
+{
+  "_doc": "The light calibration (P2-831, RP-168, analysis 2026-12-03 section 4.3 T1b): gains on the day curve's sun, sky fill and exposure (game/render/day_cycle.gd through game/render/light_cal.gd), set on the look-dev stage's grey ball, floor and chart against the dated Delhi photos below, so a mid grey card reads mid grey in the 12:00 sun and a believable step darker in shade. Applied only behind the switch: game arg --light-cal=on, or the day clock hook timeOfDay({lightCal: true}); off by default, so the golden street does not change. `gains`: sun times sun_energy, fill times ambient_energy, exposure times exposure, sky times sky_energy (the dome, about 1 / exposure so the afternoon sky stays a hazy pale blue; it feeds the fill's sky share too); each eased in by the day share (1 - night), so the night presets keep their own numbers. No asset colour changes. `targets`: ballSunSrgb is the grey ball's sunlit side at 12:00 (sRGB, an 18 percent card read near mid grey); shadeRatio the sun to shade band the photos give (linear luminance). `photos`: dated Delhi photos with one box on a surface in sun and one on the same surface in shade (fractions of the frame, x0, y0, x1, y1); tools/look/light_cal.mjs prints their ratio beside the game's. `stageAsset` and `stageAssetMinX`: the asset the readout stands on the stage and its box's west edge (m), which places the refs (light_cal_lib.mjs refsOf).",
+  "gains": {"sun": 1.0, "fill": 2.0, "exposure": 0.205, "sky": 4.0, "sun_white": 0.8, "fill_neutral": 0.6},
+  "targets": {"ballSunSrgb": [110, 130], "shadeRatio": [3.0, 6.6]},
+  "stageAsset": "bollard_striped",
+  "stageAssetMinX": -0.2,
+  "photos": [
+    {"id": "pd01_plaster", "file": "harness/design/target/PD-01/day_p3_chandni-chowk-fronts.jpg", "date": "PD-01 target board, day", "what": "white plaster, sunlit front beside the shaded side face of the same tower", "sun": [0.656, 0.293, 0.781, 0.375], "shade": [0.733, 0.170, 0.746, 0.252]},
+    {"id": "cp02_asphalt", "file": "harness/design/target/CP-02/day_p2_outer-circle-crossing.jpg", "date": "2022-11-19 14:42", "what": "asphalt in sun beside the cast shadow of an auto", "sun": [0.62, 0.59, 0.72, 0.65], "shade": [0.40, 0.545, 0.54, 0.57]}
+  ]
+}

@@ -15,16 +15,17 @@ One game run (shoot.mjs, the heavy lock), then the sheet:
   --size w,h           the asset's width and height in metres for the framing (default: game/data/props_street.json)
   --date <YYYY-MM-DD>  the sheet's date (default: today)
   --out <file.jpg>     the sheet path (default above)
+  --light-cal          the light calibration on (game arg --light-cal=on, P2-831): the sheet says light rig: calibrated
   --sheet-only         no game run: draw the sheet again from the shots already taken
   --help               this text`;
 
 const VALUE_FLAGS = ['photo', 'compare', 'size', 'date', 'out'];
-const BOOL_FLAGS = ['sheet-only', 'help'];
+const BOOL_FLAGS = ['sheet-only', 'help', 'light-cal'];
 const ID_RE = /^[a-z0-9_]+$/;
 
 // argv (after the script) -> {ok: true, id, photo, compare, size, date, out, sheetOnly, help} or {ok: false, error}
 export function parseLookdevArgs(argv) {
-  const o = { ok: true, id: null, photo: null, compare: null, size: null, date: null, out: null, sheetOnly: false, help: false };
+  const o = { ok: true, id: null, photo: null, compare: null, size: null, date: null, out: null, sheetOnly: false, help: false, lightCal: false };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a.startsWith('--')) {
@@ -32,7 +33,7 @@ export function parseLookdevArgs(argv) {
       const key = eq >= 0 ? a.slice(2, eq) : a.slice(2);
       if (BOOL_FLAGS.includes(key)) {
         if (eq >= 0) return { ok: false, error: `--${key} takes no value` };
-        if (key === 'help') o.help = true; else o.sheetOnly = true;
+        if (key === 'help') o.help = true; else if (key === 'light-cal') o.lightCal = true; else o.sheetOnly = true;
       } else if (VALUE_FLAGS.includes(key)) {
         const v = eq >= 0 ? a.slice(eq + 1) : argv[++i];
         if (v === undefined || v === '' || (eq < 0 && v.startsWith('--'))) return { ok: false, error: `--${key} needs a value` };
