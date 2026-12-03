@@ -1235,3 +1235,8 @@ Owner: "bro i want to run fable agent one more time for audit of this new flow w
 - Lanes: the tool does not know cp-trial, blender, world or people yet, so the lane lists live in harness/state/plan_RP168.json block rp172.lanes and the global `order` interleaves them; P2-944 adds the lanes and applies the tags. Until then the orchestrator hands out each lane's next task from that block.
 - New to play by the end of the world pass: the route cp_to_laxmi_nagar (P2-990), an input only drive from the CP Outer Circle over the ITO bridge to Laxmi Nagar with buildings on every block and traffic and walkers round the player; and the fly menu of P2-474.
 - 52 tasks is over the usual 35 per plan: this applies a signed delta, and 12 of them are the per district checks.
+
+## 2026-12-03 P2-826 baked wear states
+- Wear is baked per asset in three states (new, used, old) from its own curvature, occlusion and position maps, broken up by CC0 ambientCG scans (SurfaceImperfections015, SurfaceImperfections003, Ground054), never a procedural texture. Why: OWNER_EYE "How assets are made" and the owner's "later on quality will not match".
+- The area class picks the state from the area profile's own `wear` number (under 0.3 new, under 0.6 used, else old): CP inner and outer circle new, ITO used, Chandni Chowk old. Why: the profiles already carry a surveyed wear number per area, so no second table to keep in step.
+- handcart's high source is its own game mesh welded, bevelled 4 mm and subdivided: no CC0 or CC-BY thela model exists (Poly Haven and ambientCG searched 2026-12-03) and a bake needs a high that matches the game mesh.
