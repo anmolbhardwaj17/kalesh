@@ -14,6 +14,11 @@ func test_the_switch_parses() -> void:
 	t.ok(not Sets.wanted(PackedStringArray([])), "no arg: off")
 	t.ok(not Sets.wanted(PackedStringArray(["--surfaces=off", "--light=afternoon"])), "--surfaces=off: off")
 	t.ok(not Sets.wanted(PackedStringArray(["--style-off=surfaces"])), "--style-off=surfaces is another switch")
+	# (P2-796) the ground sets are on by default; --surfaces=off turns every set off, --surfaces=ground the ground only
+	t.ok(Sets.mode_of(PackedStringArray([])) == 1 and Sets.mode_of(PackedStringArray(["--time=15"])) == 1, "no arg: the ground sets")
+	t.ok(Sets.mode_of(PackedStringArray(["--surfaces=ground"])) == 1, "--surfaces=ground: the ground sets")
+	t.ok(Sets.mode_of(PackedStringArray(["--surfaces=off"])) == 0, "--surfaces=off: no set")
+	t.ok(Sets.mode_of(PackedStringArray(["--surfaces=sets"])) == 2, "--surfaces=sets: walls and ground")
 
 
 func test_the_index_holds_every_wall_set_with_its_maps() -> void:
@@ -51,8 +56,17 @@ func test_library_kinds_pick_their_set() -> void:
 
 
 func test_off_changes_nothing() -> void:
-	# (the test run has no --surfaces arg)
-	t.ok(not Sets.enabled(), "the switch is off without the arg")
+	# (the test run has no --surfaces arg: the ground sets, P2-796; off is forced here and the mode put back after)
+	t.ok(Sets.mode() == 1 and Sets.enabled() and not Sets.walls(), "no arg: the ground sets, no wall reads them")
+	var m0 := ShaderMaterial.new()
+	var sh0 := Shader.new()
+	m0.shader = sh0
+	Sets.kit_material(m0, "bazaar", false)
+	Sets.lib_material(m0, 3, Color("#b35c49"))
+	t.ok(m0.shader == sh0 and m0.get_shader_parameter("set_wall") == null and m0.get_shader_parameter("set_layer") == null,
+		"ground only: a kit or a plastered library wall is left as it is")
+	Sets.force(0)
+	t.ok(not Sets.enabled(), "forced off")
 	var m := ShaderMaterial.new()
 	var sh := Shader.new()
 	m.shader = sh
@@ -62,6 +76,7 @@ func test_off_changes_nothing() -> void:
 		"off: a kit or library material is left as it is")
 	Sets.start()
 	t.ok(not Sets.info().pending and not Sets.info().loaded, "off: no set is loaded")
+	Sets.force(-1)
 
 
 ## (P2-760) the per set uniforms: the 1 px mip of a map is its mean, and the old brick's tone gain takes its scan's mean
@@ -129,9 +144,16 @@ func test_ground_off_changes_nothing() -> void:
 	var m := ShaderMaterial.new()
 	var sh := Shader.new()
 	m.shader = sh
+	# (P2-796: the ground sets are the default; --surfaces=off is forced here, then the mode is read again)
+	Sets.force(0)
 	Sets.ground_material(m, false)
 	Sets.ground_material(m, true)
 	t.ok(m.shader == sh and not m.has_meta("sets_group"), "off: a road or ground material is left as it is")
+	Sets.force(-1)
+	var g := ShaderMaterial.new()
+	g.shader = Shader.new()
+	Sets.ground_material(g, false)
+	t.ok(str(g.get_meta("sets_group", "")) == "ground" and g.shader.resource_path.ends_with("road_sets_b.gdshader"), "default: a road material is on its sets variant")
 	for pair: Array in [["res://render/shaders/road_b.gdshader", "res://render/shaders/road_sets_b.gdshader", "road_b.gdshaderinc"],
 			["res://world/plots/ground_cover.gdshader", "res://world/plots/ground_cover_sets.gdshader", "ground_cover.gdshaderinc"]]:
 		var off := FileAccess.get_file_as_string(pair[0])
