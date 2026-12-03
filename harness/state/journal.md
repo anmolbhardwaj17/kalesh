@@ -2781,3 +2781,18 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-03 23:08 [P2-951] start (attempt 1): District style catalogue: 171 zones to 9 kit families (N9)
 - 2026-12-03 23:18 [P2-1000] partial: Wear now measured from the dated photos and colour and fade match them (barricade red sat 0.61 vs 0.61, bollard cap 0.44 vs 0.45; blotch gone; iron wheels), but the reader still blocks all three at 3 m as clean (bollard body, barricade scuffs, handcart paint); each 3 m row answered in its reader.json (follow-up P2-1001, lane blender)
 - 2026-12-03 23:18 [P2-1001] start (attempt 1): Wear round 2 on the three proof props: dust veil, tyre scuffs, bollard fade to the photo hue (one round, then road props)
+- 2026-12-03 23:20 [P2-1002] added: Photo boards and size sheets for kit families K7 glass tower and mall, K8 self built brick, K9 heritage wall and ruin (type planner)
+- 2026-12-03 23:20 [P2-1002] tagged: lane world, look auto
+- 2026-12-03 23:20 order set: P2-956, P2-957, P2-475, P2-943, P2-942, P2-958, P2-975, P2-952, P2-953, P2-954, P2-955, P2-1002, P2-213
+- 2026-12-03 23:23 [P2-950] done: Look-dev lock: a kind turns approved only with lookdev {sheet, date, lights, reader, lock}, written by intake.mjs lookdev after checkReader passes; the 24 approved before look-dev are listed and tied to their model sha256 (a new model drops to candidate); lk_lookdev_before_placing, ve_lookdev_reader and ve_lookdev_blocks_lock enforced; gitignore exception for harness/reports/lookdev. Verified: 13 lock tests, 590 related, rules validate, the P2-830 handcart and bollard lists LOCK BLOCKED, full npm test green (vitest 3448, Godot 679).
+- 2026-12-03 23:24 [P2-829] start (attempt 1): Frame line measure: GPU and CPU ms at the CP trial views and three golden views, with the load
+- 2026-12-03 23:58 [P2-1003] added: Shared test bake cache: one checkout's new key deletes another checkout's bake in use (type tooling)
+- 2026-12-03 23:58 [P2-1003] tagged: lane world, look auto
+- 2026-12-04 00:01 [P2-1004] added: Baked props drawn in the game: the prop library draws a baked glb's own textures, and the intake judges them (type system)
+- 2026-12-04 00:01 [P2-1004] tagged: lane blender, look auto
+- 2026-12-04 00:01 order set: P2-1004, P2-828
+- 2026-12-04 00:21 [P2-1001] partial: One wear round as planned: tape and bollard hue rows gone, but the reader still finds the barricade body, bollard white body and handcart clean at 3 m, and the intake refuses the bakes because the game draws a baked glb's paint slots from the white library tone; both go to P2-1004 (draw baked props, then redraw the sheets) (follow-up P2-1004, lane blender)
+- 2026-12-04 00:21 [P2-1004] start (attempt 1): Baked props drawn in the game: the prop library draws a baked glb's own textures, and the intake judges them
+- 2026-12-04 00:26 [P2-1005] added: material_audit: 'the boot's landmark builds stood still at 17 for 60 s of sim' under load (type tooling)
+- 2026-12-04 00:26 [P2-1005] tagged: lane world, look auto
+- 2026-12-04 00:30 [P2-951] done: Style catalogue: harness/data/areas/families.json maps all 171 zones (134 built up to K1 to K9, 37 open) with 8 pieces, colours in 30 to 240 sRGB and a roof type per family, 28 reasoned zone overrides; one sheet per family in harness/design/families/; families.mjs prints counts and hectares (K5 1211 ha, K4 923, K3 854, K1 398, K8 393, K9 259, K2 225, K7 124, K6 82). Verified: 8 family tests, --check current, vitest 3446 plus the 5 bake files 44/44 alone (the earlier failures were the shared cache race, P2-1003); no game file changed.

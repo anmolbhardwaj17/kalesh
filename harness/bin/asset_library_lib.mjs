@@ -7,9 +7,11 @@
 //   placeholder  below its spec (not measured yet, or a measured number over budget) or below the judge (a failing
 //                score), or no source yet. Never "because it is made in code".
 //   candidate    passes its spec; no passing score from the independent judge yet.
-//   approved     passes its spec and holds a passing score that is verified (independent judge, P2-137). Until P2-137
-//                lands every score is unverified, so nothing is approved.
+//   approved     passes its spec and holds a passing score that is verified (independent judge, P2-137), and (P2-950)
+//                carries a look-dev record whose reader check holds, or is one of the 24 kinds approved before look-dev
+//                with the same model (tools/assets/lookdev_lock_lib.mjs).
 import { countedPass, meetsBar, scorerOf, counts, VIEW_CLASSES, barOf } from '../../tools/reality/scores.mjs';
+import { lookdevHolds, lookdevProblems, BEFORE_LOOKDEV_TEXT } from '../../tools/assets/lookdev_lock_lib.mjs';
 
 // (P2-949, enforcement E2, owner 2026-12-03 "real model or scan first, a script only when none fits; code only places")
 // three maker classes say how a model was made: sourced_model (a CC0 or CC-BY model with its page, a CC-BY one with
@@ -341,7 +343,15 @@ export function deriveState(kind0, materialIds = null) {
   // (P2-949) a code_model blockout never reaches approved, whatever its score: approval needs a sourced_model, a
   // blender_model or a blender_bake through the intake
   if (isBlockout(kind0)) return { state: 'candidate', reasons: ['code_model blockout (P2-949): never approved; approval needs a sourced_model, blender_model or blender_bake through the intake'] };
-  if (s && s.pass && s.verified) return { state: 'approved', reasons: [`passes its spec and the judge (${s.average} by ${s.scorer})`] };
+  if (s && s.pass && s.verified) {
+    // (P2-950) approved needs the look-dev record whose reader check holds; the kinds approved before the lock keep it
+    // while their model is the same (tools/assets/lookdev_lock_lib.mjs)
+    const judged = `passes its spec and the judge (${s.average} by ${s.scorer})`;
+    const ld = lookdevHolds(kind0);
+    if (ld.ok) return { state: 'approved', reasons: [judged, `look-dev ${kind0.lookdev.date}, reader lock ok (bar ${kind0.lookdev.lock.bar})`] };
+    if (ld.legacy) return { state: 'approved', reasons: [judged, `${BEFORE_LOOKDEV_TEXT} (P2-950): record a sheet when the model changes`] };
+    return { state: 'candidate', reasons: [`${judged}, but ${kind0.lookdev ? 'its look-dev record: ' : ''}${ld.reasons.join('; ')} (P2-950: node tools/assets/intake.mjs lookdev ${kind0.id} --sheet <file> --lights <rig>)`] };
+  }
   return { state: 'candidate', reasons: [s ? `passes its spec; its passing score is not verified yet (independent judge, P2-137)` : 'passes its spec; not judged yet'] };
 }
 
@@ -377,6 +387,7 @@ export function entryFromCatalog(e, { scores = new Map(), vehicleSet = null, man
   if (prev) {
     if (prev.view) k.view = prev.view; // the view class (road or walkup) is set by hand and survives a sync
     k.measured = prev.measured ?? null;
+    if (prev.lookdev) k.lookdev = prev.lookdev; // P2-950: the look-dev record (intake.mjs lookdev) survives a sync
     if (prev.intake) k.intake = prev.intake; // P2-150: the last passing intake (tools/assets/intake.mjs) survives a sync
     if (prev.plan) k.plan = prev.plan; // P2-154: the planned source of a set kind (asset_plan_lib.mjs) survives a sync
     if (prev.variantOf) k.variantOf = prev.variantOf; // P2-310: a print variant of a passed board (dress_input.mjs placeable) survives a sync
@@ -476,6 +487,8 @@ export function kindProblems(k, { materialIds = null } = {}) {
     if (k.intake.source === 'code_model' && k.intake.state === 'approved') at('intake source code_model is blockout only and can never be approved (P2-949)');
     if (k.intake.blockout && k.intake.source !== 'code_model' && k.intake.source !== 'code_parametric') at(`a blockout intake record must be code, got ${k.intake.source}`);
   }
+  // P2-950: a look-dev record is whole, its sheet is the kind's and its reader lock holds (written by intake.mjs lookdev)
+  if (k.lookdev !== undefined) for (const why of lookdevProblems(k.lookdev, k.id)) at(`look-dev record: ${why}`);
   if (STATES.includes(k.state)) {
     const d = deriveState(k, materialIds);
     if (d.state !== k.state) at(`state ${k.state} but the evidence gives ${d.state} (${d.reasons.join('; ')})`);

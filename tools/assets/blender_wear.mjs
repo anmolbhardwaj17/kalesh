@@ -9,6 +9,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { unsafeEntries } from './surface_sets_lib.mjs';
+import { gainTo, hexToLin } from './wear_photo.mjs';
 
 export const WEAR_ORDER = ['new', 'used', 'old'];
 
@@ -34,24 +35,35 @@ export const WEAR_STATES = {
 const SV03 = 'harness/design/reference/owner/netaji_subhash_marg/03_streetview_2025-10_162.jpg';
 const SV05 = 'harness/design/reference/owner/netaji_subhash_marg/05_streetview_2025-10_164.jpg';
 export const WEAR_PHOTO_SAMPLES = [
-  { id: 'barricade_left_sv03', kind: 'barricade_water_red', photo: SV03, date: '2025-10', crop: [0.4, 0.5, 0.75, 0.78], kit: '#c4372a',
-    boxes: { paint: [[0.23, 0.55, 0.42, 0.64], 'red'], foot: [[0.225, 0.66, 0.43, 0.715], 'redish'], dust: [[0.05, 0.5, 0.2, 0.6], 'any'] },
+  { id: 'barricade_left_sv03', kind: 'barricade_water_red', photo: SV03, date: '2025-10', crop: [0.4, 0.5, 0.75, 0.78], kit: '#c4372a', tape: '#e8e4da',
+    span: [0.27, 0.71, 1.15],
+    boxes: { paint: [[0.23, 0.55, 0.42, 0.64], 'red'], foot: [[0.225, 0.66, 0.43, 0.715], 'redish'], dust: [[0.05, 0.5, 0.2, 0.6], 'any'],
+      body: [[0.23, 0.4, 0.42, 0.5], 'red'], base: [[0.23, 0.55, 0.42, 0.64], 'red'], rubber: [[0.225, 0.54, 0.43, 0.7], 'rubber'], tape: [[0.255, 0.355, 0.42, 0.385], 'light'] },
     measured: { paint: '#c35a4d', foot: '#ad5c4c', dust: '#9d8874' } },
   { id: 'barricade_right_sv03', kind: 'barricade_water_red', photo: SV03, date: '2025-10', crop: [0.4, 0.5, 0.75, 0.78], kit: '#c4372a',
     boxes: { paint: [[0.82, 0.36, 0.92, 0.42], 'red'], foot: [[0.815, 0.45, 0.925, 0.5], 'redish'], dust: [[0.05, 0.5, 0.2, 0.6], 'any'] },
     measured: { paint: '#cf5e50', foot: '#cc6756', dust: '#9d8874' } },
   { id: 'bollard_a_sv03', kind: 'bollard_striped', photo: SV03, date: '2025-10', crop: [0, 0.5, 0.35, 0.75], kit: '#a3322a',
-    boxes: { cap: [[0.29, 0.42, 0.335, 0.455], 'red'], paint: [[0.295, 0.53, 0.33, 0.6], 'light'], foot: [[0.295, 0.62, 0.33, 0.665], 'any'], dust: [[0.05, 0.72, 0.35, 0.78], 'any'] },
+    span: [0.408, 0.66, 0.75],
+    boxes: { cap: [[0.29, 0.42, 0.335, 0.455], 'red'], paint: [[0.295, 0.53, 0.33, 0.6], 'light'], foot: [[0.295, 0.62, 0.33, 0.665], 'any'], dust: [[0.05, 0.72, 0.35, 0.78], 'any'],
+      clean: [[0.295, 0.527, 0.33, 0.545], 'light'], grime: [[0.295, 0.598, 0.33, 0.614], 'any'] },
     measured: { cap: '#89524b', paint: '#b9b0a8', foot: '#8b7c6a', dust: '#755e48' } },
   { id: 'bollard_b_sv03', kind: 'bollard_striped', photo: SV03, date: '2025-10', crop: [0, 0.5, 0.35, 0.75], kit: '#a3322a',
-    boxes: { cap: [[0.48, 0.395, 0.51, 0.43], 'red'], paint: [[0.48, 0.5, 0.505, 0.58], 'light'], foot: [[0.48, 0.595, 0.505, 0.62], 'any'], dust: [[0.05, 0.72, 0.35, 0.78], 'any'] },
+    span: [0.389, 0.62, 0.75],
+    boxes: { cap: [[0.48, 0.395, 0.51, 0.43], 'red'], paint: [[0.48, 0.5, 0.505, 0.58], 'light'], foot: [[0.48, 0.595, 0.505, 0.62], 'any'], dust: [[0.05, 0.72, 0.35, 0.78], 'any'],
+      clean: [[0.48, 0.497, 0.505, 0.515], 'light'], grime: [[0.48, 0.563, 0.505, 0.579], 'any'] },
     measured: { cap: '#965852', paint: '#b9b1a8', foot: '#8d7f6d', dust: '#755e48' } },
   { id: 'bollard_c_sv03', kind: 'bollard_striped', photo: SV03, date: '2025-10', crop: [0, 0.5, 0.35, 0.75],
-    boxes: { paint: [[0.065, 0.58, 0.095, 0.66], 'light'], foot: [[0.065, 0.685, 0.095, 0.715], 'any'], dust: [[0.05, 0.72, 0.35, 0.78], 'any'] },
+    span: [0.456, 0.715, 0.75],
+    boxes: { paint: [[0.065, 0.58, 0.095, 0.66], 'light'], foot: [[0.065, 0.685, 0.095, 0.715], 'any'], dust: [[0.05, 0.72, 0.35, 0.78], 'any'],
+      clean: [[0.065, 0.578, 0.095, 0.596], 'light'], grime: [[0.065, 0.652, 0.095, 0.668], 'any'] },
     measured: { paint: '#b4aaa3', foot: '#90826e', dust: '#755e48' } },
   { id: 'bollard_d_sv05', kind: 'bollard_striped', photo: SV05, date: '2025-10', crop: [0.45, 0.55, 0.85, 0.78],
     boxes: { paint: [[0.358, 0.53, 0.38, 0.62], 'light'], foot: [[0.358, 0.62, 0.38, 0.66], 'any'], dust: [[0.1, 0.55, 0.6, 0.7], 'any'] },
     measured: { paint: '#9e948b', foot: '#9a9089', dust: '#a1988e' } },
+  // (P2-1001) the green thelas parked in Old Delhi Bazaar 22: the beams' dark green paint, chipped and dusty
+  { id: 'handcart_green_add02', kind: 'handcart', photo: 'harness/design/reference/reality/handcart/add_02.jpg', date: '2026-02-07', crop: [0, 0, 1, 1], kit: '#2f6040',
+    boxes: { paint: [[0.35, 0.7, 0.69, 0.86], 'green'] } },
   { id: 'handcart_wheel_add00', kind: 'handcart', photo: 'harness/design/reference/reality/handcart/add_00.jpg', date: '2026-02-07', crop: [0, 0, 1, 1],
     boxes: { paint: [[0.22, 0.43, 0.38, 0.47], 'dark'], foot: [[0.25, 0.62, 0.36, 0.7], 'any'], dust: [[0.05, 0.75, 0.45, 0.9], 'any'], rim: [[0.7, 0.7, 0.82, 0.86], 'dark'] },
     measured: { paint: '#413834', foot: '#48403c', dust: '#9f9c99', rim: '#282627' } },
@@ -68,16 +80,29 @@ export const WEAR_PHOTO_SAMPLES = [
 export const WEAR_CALIBRATION = {
   // Street View 03, the left barrier: foot cover 0.37 (the right one 0.09); the dust band 0.14 m of 1.15 m. Fade: the
   // tank's saturation is 0.61 against the kit's 0.79 (fadeFrom 0.38), but the chips and grime desaturate too: the
-  // baked albedo (wear_photo.mjs --albedo, red pixels) read new 0.76 at fade 0, used 0.57 at 0.144, old 0.45 at 0.32,
-  // so the photo's 0.61 on the bake is fade 0.10
-  barricade_water_red: { photo: 'barricade_left_sv03', foot_strength: 0.37, dust: '#9d8874', fade: 0.1, foot_m: 0.19, sat: 0.61 },
+  // baked albedo (wear_photo.mjs --albedo, red pixels) read new 0.76 at fade 0, used 0.57 at 0.144, old 0.45 at 0.32.
+  // (P2-1001) The fade is read on the upper bars (box body, saturation 0.66: fade 0.08 on that line), and the base's
+  // lower saturation (0.61) is the dust veil: base cover 0.19 at 0.30 m, body 0.00 at 0.68 m (veilLine: 0.34 at the
+  // ground, -0.50 a metre). The tape (box tape, #d1c0bb) is the kit's #e8e4da under an even veil of 0.41, no chips, no
+  // fade. Tyre rubber (box rubber, v under 90 and not red) is 0.002 of the base from 0.03 to 0.44 m, #4f3c35: Street
+  // View shows almost none at this distance, so the scuff layer stays as measured.
+  barricade_water_red: { photo: 'barricade_left_sv03', foot_strength: 0.37, dust: '#9d8874', fade: 0.08, foot_m: 0.19, sat: 0.66,
+    veil0: 0.341, veil_k: -0.501, tape: { veil: 0.41 }, scuff: { share: 0.002, lo: 0.03, hi: 0.44, col: '#4f3c35' } },
   // Street View 03, bollards a, b, c: foot cover 0.74, 0.71, 0.65 (median 0.71; Street View 05's d is 0.08, a newer
-  // pair); the grey band 0.12 m of 0.75 m. Fade: the red caps' saturation is 0.45 against the kit's 0.74 (fadeFrom
-  // 0.65), and the baked albedo's red read new 0.77 at fade 0, used 0.51 at 0.293, old 0.33 at 0.65: 0.45 is fade 0.41
-  bollard_striped: { photo: 'bollard_a_sv03', foot_strength: 0.71, dust: '#755e48', fade: 0.41, foot_m: 0.16, sat: 0.45 },
+  // pair); the grey band 0.12 m of 0.75 m. (P2-1001) No more fade toward light (it read pink): the old paint is the
+  // photo's own colour (gains, wear_photo.mjs gainTo `abs`): the red cap #89524b over the bake's base red #a12d25 and the
+  // white body's cleanest point (box clean at 0.37 m: #bfb8b0, #bbb2ab, #bbb1ab, median #bbb2ab) over the base white
+  // #dcdad3. Below that the grime veil (box grime at 0.16 m: 0.45, 0.35, 0.32, median 0.35; 0 at 0.37 m): veilLine
+  // 0.62 at the ground, -1.67 a metre, the lower body greying down into the foot band.
+  bollard_striped: { photo: 'bollard_a_sv03', foot_strength: 0.71, dust: '#755e48', fade: 0, foot_m: 0.16, sat: 0.45,
+    veil0: 0.617, veil_k: -1.667,
+    paint: { red: { base: '#a12d25', photo: '#89524b', mode: 'abs' }, light: { base: '#dcdad3', photo: '#bbb2ab', mode: 'abs' } } },
   // Old Delhi Bazaar 03 (2026-02-07), the big wheel: its foot is as dark as its top (cover 0.04): heavy dark iron rims,
-  // the dust only a veil; the bare iron under the paint is the rim's own rust brown (P2-997)
-  handcart: { photo: 'handcart_wheel_add00', foot_strength: 0.04, dust: '#9f9c99', foot_m: 0.45 },
+  // the dust only a veil; the bare iron under the paint is the rim's own rust brown (P2-997). (P2-1001) The green paint
+  // from the thelas parked in Old Delhi Bazaar 22 (2026-02-07, box paint, green pixels): #3a544c, saturation 0.31
+  // against the kit's 0.51; a sunlit photo, so only its hue and saturation go on the base green #2a5e3c (gainTo `hue`)
+  handcart: { photo: 'handcart_wheel_add00', foot_strength: 0.04, dust: '#9f9c99', foot_m: 0.45,
+    paint: { green: { base: '#2a5e3c', photo: '#3a544c', mode: 'hue', sample: 'handcart_green_add02' } } },
 };
 /** The ground dust of a kind without a photo sample: the road beside the Street View 03 barrier. */
 export const DEFAULT_DUST = '#9d8874';
@@ -86,18 +111,29 @@ export const WEAR_LADDER = {
   foot_strength: { new: 0.4, used: 0.7 },
   fade: { new: 0, used: 0.45 },
   foot_m: { new: 0.25, used: 0.55 },
+  // (P2-1001) the photo paint (tint 1 lands on the photo colour) and the veil open like the foot dust
+  tint: { new: 0, used: 0.45 },
+  veil0: { new: 0.4, used: 0.7 },
+  veil_k: { new: 0.4, used: 0.7 },
 };
+
+/** The per channel gains of a kind's photo paint ({red|green|light: [r, g, b]}, wear_photo.mjs gainTo). Pure. */
+export function paintGains(cal) {
+  return Object.fromEntries(Object.entries(cal?.paint || {}).map(([cls, p]) => [cls, gainTo(hexToLin(p.base), hexToLin(p.photo), p.mode)]));
+}
 
 /** The three states of a kind: WEAR_STATES with the kind's photo calibration on old and the ladder below it. Pure. */
 export function kindStates(kind) {
   const cal = WEAR_CALIBRATION[kind] || {};
+  const gains = paintGains(cal);
   const out = {};
   for (const st of WEAR_ORDER) {
     const s = { ...WEAR_STATES[st], dust: cal.dust || DEFAULT_DUST };
-    for (const [k, lad] of Object.entries(WEAR_LADDER)) {
-      if (typeof cal[k] !== 'number') continue;
-      s[k] = st === 'old' ? cal[k] : Math.round(cal[k] * lad[st] * 1000) / 1000;
-    }
+    const lad = (v, k = 'foot_strength') => (st === 'old' ? v : Math.round(v * WEAR_LADDER[k][st] * 1000) / 1000);
+    if (Object.keys(gains).length) { s.gains = gains; s.tint = lad(1, 'tint'); }
+    for (const k of Object.keys(WEAR_LADDER)) if (k !== 'tint' && typeof cal[k] === 'number') s[k] = lad(cal[k], k);
+    if (cal.tape) s.tape = { veil: lad(cal.tape.veil) };
+    if (cal.scuff) s.scuff = { ...cal.scuff, share: lad(cal.scuff.share) };
     out[st] = s;
   }
   return out;
@@ -268,12 +304,40 @@ export function dustTint(dustHex, scanMean) {
   return d.map((v, i) => Math.round((v / Math.max(1e-4, scanMean[i])) * 1e4) / 1e4);
 }
 
-/** The wear part of a Blender job: the kind's states (kindStates), each with its dust tint when the scan mean is known. */
-export function wearJob({ kind, states, scans, materials, py, dustMean = null }) {
+/**
+ * (P2-1001) The raw grey levels of a mask scan (an Opacity map, read as data): its mean and the level above which a
+ * given share of its pixels lies (the cut that leaves a measured share of tyre scuffs).
+ */
+export async function scanStats(file) {
+  const { default: sharp } = await import('sharp');
+  const { data, info } = await sharp(file).removeAlpha().resize({ width: 1024 }).raw().toBuffer({ resolveWithObject: true });
+  const v = [];
+  for (let i = 0; i < data.length; i += info.channels) v.push(data[i] / 255);
+  return statsOf(v);
+}
+/** Mean and upper quantile of a list of levels. Pure. */
+export function statsOf(levels) {
+  const v = [...levels].sort((a, b) => a - b);
+  const mean = v.reduce((a, b) => a + b, 0) / Math.max(1, v.length);
+  return { mean: Math.round(mean * 1e4) / 1e4, above: (share) => v[Math.min(v.length - 1, Math.max(0, Math.floor((1 - share) * v.length)))] };
+}
+
+/**
+ * The wear part of a Blender job: the kind's states (kindStates), each with its dust tint when the scan mean is known,
+ * the streak scan's mean (the veil's breakup keeps its measured mean) and the scuff cut from the chip scan.
+ */
+export function wearJob({ kind, states, scans, materials, py, dustMean = null, streak = null, edge = null }) {
   const ks = kindStates(kind);
+  const one = (s) => {
+    const o = { ...ks[s] };
+    if (dustMean) o.dust_tint = dustTint(o.dust, dustMean);
+    if (streak) o.streak_mean = streak.mean;
+    if (o.scuff) o.scuff = { ...o.scuff, thr: edge ? Math.round(edge.above(o.scuff.share) * 1e4) / 1e4 : 1 };
+    return o;
+  };
   return {
     py, order: states, samples: 4,
-    states: Object.fromEntries(states.map((s) => [s, dustMean ? { ...ks[s], dust_tint: dustTint(ks[s].dust, dustMean) } : ks[s]])),
+    states: Object.fromEntries(states.map((s) => [s, one(s)])),
     scans: Object.fromEntries(Object.entries(scans).map(([r, s]) => [r, { file: s.file, tile_m: s.tile_m }])),
     materials: wearMaterials(kind, materials),
   };

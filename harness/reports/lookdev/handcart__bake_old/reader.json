@@ -1,0 +1,45 @@
+{
+ "asset": "handcart__bake_old",
+ "sheet": "2026-12-03.jpg",
+ "maker": "builder P2-1001",
+ "reader": "reader P2-1001 look-dev reader (round 2)",
+ "model": "sonnet",
+ "batch": [
+  "barricade_water_red__bake_old",
+  "bollard_striped__bake_old",
+  "handcart__bake_old"
+ ],
+ "bar": "hero",
+ "minutes": 11,
+ "photo": "photo 2026-02-07, Misa.stefanovic.07, CC BY-SA 4.0",
+ "rows": [
+  {
+   "differs": "Type: the photo carts are dark blue and green steel bin carts with big spoked wheels. The bake is a flat green bed with tan planks, yellow handle ends and two sacks, so a different cart style. Plausible Delhi flat thela, but not the photo cart.",
+   "notice": 3,
+   "earlier": "earlier 3 m type row: the same (no green thela photo found, calibration needs one)"
+  },
+  {
+   "differs": "Wear: paint and planks look new, tidy and evenly green. No dust, rust or mud on the frame; wheels are dark iron. I see no change from round 1, so the paint fade is the old table value. The photo carts are scuffed and dirty.",
+   "notice": 3,
+   "earlier": "earlier 3 m wear row: the same (rust and mud stay with P2-997)"
+  },
+  {
+   "differs": "Shape: thin front leg, thin spokes, pillow sacks with a stub, clean hard frame edges. A little toy-like up close.",
+   "notice": 3,
+   "earlier": "earlier 3 m shape row: the same (kit mesh, on the asset list)"
+  },
+  {
+   "differs": "Colour at 10 m: the mid green with yellow handle ends is still brighter than the dusty street palette, but in the far cell it reads as a dark cart with little pop.",
+   "notice": 0,
+   "earlier": "earlier 10 m colour row: gone or too small to notice at 10 m"
+  },
+  {
+   "differs": "Scale and contact: 2.7 x 0.9 m beside the 1.75 m figure is right, wheels and leg touch the pavers with shadows, nothing floats.",
+   "notice": 0
+  },
+  {
+   "differs": "New against old: almost the same cart; the old is a little browner and darker. No difference a player would notice at 10 m.",
+   "notice": 0
+  }
+ ]
+}

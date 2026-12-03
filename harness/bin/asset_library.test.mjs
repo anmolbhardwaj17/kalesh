@@ -32,6 +32,8 @@ function codeProp(extra = {}) {
   }, MATS);
 }
 const verifiedPass = { average: 8.4, pass: true, scorer: 'judge (P2-137)', date: '2026-11-20', verified: true };
+// P2-950: approved also needs the look-dev record whose reader check holds (tools/assets/lookdev_lock_lib.mjs)
+const lookdev = { sheet: 'harness/reports/lookdev/test_bollard/2026-12-03.jpg', date: '2026-12-03', lights: { rig: 'calibrated', ids: ['noon', 'shade', 'dusk', 'lamp'] }, reader: 'harness/reports/lookdev/test_bollard/reader.json', lock: { ok: true, bar: 'common', rows: 0, blocking: 0, checked: '2026-12-03' } };
 
 describe('library from the real catalog', () => {
   const lib = buildLibrary(CATALOG, { scores: SCORES, vehicleSet: VSET, manifest: MANIFEST, materialIds: MATS });
@@ -152,8 +154,10 @@ describe('the MakeHuman crowd (P2-771)', () => {
 describe('state rule', () => {
   it('a code-built kind that passes its spec is a candidate, and approved with a verified passing score', () => {
     expect(codeProp().state).toBe('candidate');
-    expect(codeProp({ score: verifiedPass }).state).toBe('approved');
-    expect(kindProblems(codeProp({ score: verifiedPass }), { materialIds: MATS })).toEqual([]);
+    expect(codeProp({ score: verifiedPass, lookdev }).state).toBe('approved');
+    expect(kindProblems(codeProp({ score: verifiedPass, lookdev }), { materialIds: MATS })).toEqual([]);
+    // P2-950: without its look-dev record the judge pass leaves it a candidate
+    expect(codeProp({ score: verifiedPass }).state).toBe('candidate');
   });
   it('an unverified passing score keeps it a candidate; a failing score of any scorer makes it a placeholder', () => {
     expect(codeProp({ score: { ...verifiedPass, verified: false, scorer: 'builder (self score)' } }).state).toBe('candidate');
@@ -169,7 +173,7 @@ describe('state rule', () => {
     expect(scoreOf({ ...rec('builder', 9), scorer: undefined })).toMatchObject({ scorer: 'builder', verified: false, pass: false });
     const j = scoreOf(rec('judge', 9));
     expect(j).toMatchObject({ scorer: 'judge', verified: true, pass: true });
-    expect(codeProp({ score: j }).state).toBe('approved');
+    expect(codeProp({ score: j, lookdev }).state).toBe('approved');
     expect(codeProp({ score: scoreOf(rec('judge', 5)) }).state).toBe('placeholder');
   });
   it('unmeasured, over budget, too few LODs, low texel density, unknown or too many materials, no collision: placeholder', () => {
