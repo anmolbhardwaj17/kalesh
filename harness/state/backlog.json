@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-03T13:47:56.904Z",
+  "updated": "2026-12-03T13:48:00.440Z",
   "phases": [
     {
       "id": "P0",
@@ -20786,15 +20786,13 @@
     {
       "id": "P2-475",
       "phase": "P2X",
-      "title": "Plain building masses on the frame: frontage boxes by the district zone's building set",
-      "desc": "Replan RP-96, after the roads and ground pass (owner 2026-11-26: \"We don't have to build anything there\"; plain masses come after the roads, only if cheap). On the frame-only tiles, cut lots along road frontage with the area generator's infill (tools/bake/areas/infill.ts) in a rough mode (frontage lots wherever the zone's set builds, since there are no footprints outside the pilot and no new source download in this task), and give each lot a plain shell (tools/bake/areas/shellgen.ts) with the height, depth and wall colour of the zone's building set (district bible in harness/data/districts.json, zone map sets). Shells only: the facade UV for the window shader, one collider per shell, no modules, no plots, no dressing. Open ground, ridge_forest, water and landmark zones stay empty. One frame bake at the end; the pilot set is not rebaked. Pillar 3.",
+      "title": "Plain building masses on every frame tile, by the zone's family",
+      "desc": "RP-172 rescope (flow audit 2026-12-03 C.6). Lane: world (main checkout). Scope: the 1,608 frame tiles with no buildings. Masses only: footprint, height by family (families.json from P2-951), a flat roof. No kit pieces yet; they come with the map-scale recipe P2-959 and the family kits. Cut lots along road frontage with the area generator's infill (tools/bake/areas/infill.ts) in a rough mode, a plain shell per lot (tools/bake/areas/shellgen.ts). The earlier REVIEW note (frame bake hash, edges, far meshes, planting overlap, shell layers, video memory) still applies. Never edits the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km, plus the Chowk mouth) before P2-863. Pillar: The city opens up.",
       "accept": [
-        "Shell counts per district printed; 0 shells over a road, footpath, kerb or lane triangle and 0 in an open ground, forest or water zone (overlap test)",
-        "Tile bytes 1.5 MB average and 4 MB worst or less (printed); frame bake twice the same hash; game/world/tiles.hash unchanged",
-        "Frame p95 10.0 ms or less at join_vikas_marg, ix_cyber_city, lm_kashmere_gate, ix_nizamuddin, t3_fork and lm_qutub_minar (fail 12.0); stream_far_200 0 frames over 33 ms",
-        "An independent critic scores 'reads as that district from the road' on the six eye-level shots: 6.0 or more average, no view under 5",
-        "maphealth and the bake gates report no new problem against the last report (the two summaries are pasted)",
-        "One coordinate system: a known place lands at its projected position, north is up and -Z, nothing is mirrored (coordinate test green)"
+        "The frame index reports buildings on every tile whose zone is built up (count printed; today 0 on the 1,608 frame tiles)",
+        "Three air views at 70 m (Laxmi Nagar, Cyber City, Hauz Khas), before beside after: a skyline in each",
+        "stream_far_200 green; frame cost printed with the load (not a gate)",
+        "The world status sheet (P2-956) shows the column filled"
       ],
       "deps": [
         "P2-951"
