@@ -9,7 +9,9 @@ import { describe, it, expect } from 'vitest';
 import {
   WEAR_ORDER, WEAR_STATES, WEAR_SCANS, WEAR_KINDS, DEFAULT_MATERIAL, wearStateFor, areaWearState, parseWear, wearMaterials,
   materialTones, noiseHits, ensureScans, wearJob, scanPinKey, WEAR_CURV_M,
+  WEAR_PHOTO_SAMPLES, WEAR_CALIBRATION, WEAR_LADDER, DEFAULT_DUST, kindStates, dustTint,
 } from './blender_wear.mjs';
+import { coverFrom, fadeFrom, hexToLin } from './wear_photo.mjs';
 import { planRun, inspectLow } from './blender_bake.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -89,7 +91,10 @@ describe('wear materials and job', () => {
     const j = wearJob({ kind: 'bollard_striped', states: ['new', 'old'], scans, materials: ['kit_paint'], py: '/x/wear_blender.py' });
     expect(j.order).toEqual(['new', 'old']);
     expect(Object.keys(j.states)).toEqual(['new', 'old']);
-    expect(j.states.old).toEqual(WEAR_STATES.old);
+    expect(j.states.old).toEqual(kindStates('bollard_striped').old);
+    expect(j.states.old.dust_tint).toBeUndefined();
+    const t = wearJob({ kind: 'barricade_water_red', states: ['old'], scans, materials: [], py: '/x', dustMean: hexToLin('#9d8874') });
+    expect(t.states.old.dust_tint).toEqual([1, 1, 1]);
     expect(Object.keys(j.scans).sort()).toEqual(['dust', 'edge', 'streak']);
     expect(j.scans.edge).toEqual({ file: '/d/SurfaceImperfections015.png', tile_m: 0.5 });
     expect(j.materials.kit_paint.bare).toBe('#a8a296');
@@ -104,6 +109,61 @@ describe('wear materials and job', () => {
     const r = inspectLow(fs.readFileSync(path.join(ROOT, 'game', 'assets', 'library', 'handcart', 'handcart.glb')));
     expect(r.ok).toBe(true);
     expect(r.materials).toEqual(['wood_plank', 'metal_painted', 'metal_painted_dark', 'plastic_moulded']);
+  });
+});
+
+describe('wear strengths from the photos (P2-1000)', () => {
+  const sample = (id) => WEAR_PHOTO_SAMPLES.find((x) => x.id === id);
+
+  it('every calibrated kind names its photo sample, and the sample its dated photo, boxes and measured colours', () => {
+    for (const [kind, cal] of Object.entries(WEAR_CALIBRATION)) {
+      const s = sample(cal.photo);
+      expect(s, kind).toBeTruthy();
+      expect(s.kind).toBe(kind);
+      expect(s.date).toMatch(/^20\d\d-\d\d/);
+      for (const k of ['paint', 'foot', 'dust']) {
+        expect(s.boxes[k][0]).toHaveLength(4);
+        expect(s.measured[k]).toMatch(/^#[0-9a-f]{6}$/);
+      }
+      expect(cal.dust).toBe(s.measured.dust);
+    }
+  });
+
+  it('the old foot strength is the cover solved from the measured colours (the dustiest sample of the kind)', () => {
+    for (const cal of Object.values(WEAR_CALIBRATION)) {
+      const m = sample(cal.photo).measured;
+      expect(coverFrom(hexToLin(m.paint), hexToLin(m.foot), hexToLin(m.dust))).toBeCloseTo(cal.foot_strength, 1);
+    }
+    // the bollard and the barrier fade from their red caps and tanks
+    expect(fadeFrom('#a3322a', hexToLin(sample('bollard_a_sv03').measured.cap))).toBeCloseTo(0.65, 2);
+    // the bake's own chips and grime take part of the fade: the calibrated fade is under the photo's, never over
+    for (const cal of Object.values(WEAR_CALIBRATION)) if (cal.fade != null) expect(cal.sat).toBeGreaterThan(0.3);
+    expect(WEAR_CALIBRATION.bollard_striped.fade).toBeLessThan(0.65);
+    expect(WEAR_CALIBRATION.barricade_water_red.fade).toBeLessThan(0.38);
+    expect(fadeFrom('#c4372a', hexToLin(sample('barricade_left_sv03').measured.paint))).toBeCloseTo(0.38, 2);
+  });
+
+  it('the states of a kind: old from its photo, new and used on the ladder below, every one rising', () => {
+    for (const kind of [...Object.keys(WEAR_CALIBRATION), 'no_such_kind']) {
+      const st = kindStates(kind);
+      for (const k of ['foot_strength', 'foot_m', 'dirt_strength', 'edge']) {
+        expect(st.new[k], `${kind} ${k}`).toBeLessThan(st.used[k]);
+        expect(st.used[k], `${kind} ${k}`).toBeLessThan(st.old[k]);
+      }
+      expect(st.new.fade).toBeLessThanOrEqual(st.used.fade);
+      expect(st.used.fade).toBeLessThan(st.old.fade);
+    }
+    expect(kindStates('barricade_water_red').old.foot_strength).toBe(0.37);
+    expect(kindStates('barricade_water_red').used.foot_strength).toBeCloseTo(0.37 * WEAR_LADDER.foot_strength.used, 3);
+    expect(kindStates('no_such_kind').old.dust).toBe(DEFAULT_DUST);
+    expect(kindStates('no_such_kind').old.foot_strength).toBe(WEAR_STATES.old.foot_strength);
+  });
+
+  it('the dust tint divides the scan mean out and puts the photo dust in', () => {
+    expect(dustTint('#9d8874', hexToLin('#9d8874'))).toEqual([1, 1, 1]);
+    const t = dustTint('#808080', [0.5, 0.25, 0.1]);
+    expect(t[0]).toBeCloseTo(0.2158 / 0.5, 3);
+    expect(t[2]).toBeGreaterThan(t[0]);
   });
 });
 
