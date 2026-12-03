@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-03T17:33:11.749Z",
+  "updated": "2026-12-03T17:38:24.239Z",
   "phases": [
     {
       "id": "P0",
@@ -35797,7 +35797,7 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [
         "Raised to priority 1 (2026-12-03): the same setup timeouts (zones.test.mjs and tools/inspector/page.test.mjs) stopped the main verify --quick before any scenario ran. Add zones.test.mjs to the list.",
@@ -35806,7 +35806,10 @@
       "created": "2026-12-03T15:54:13.837Z",
       "type": "tooling",
       "lane": "world",
-      "started": "2026-12-03T16:58:28.190Z"
+      "started": "2026-12-03T16:58:28.190Z",
+      "done": "2026-12-03T17:38:24.209Z",
+      "summary": "Page tests: every async hook gets PAGE_HOOK_MS 120 s (vitest's 10 s default also covered afterAll; browser.close took 8.9 s at load 64), browser and server close capped at 20 s then killed, a dashboard that never answers now fails; shared setup in pagetest.mjs. Timing tests gated on load (idle limit, x3 busy): pilot bake 600/1800 s, test_loft 150/450 ms, worker safety spin 4/12 s. Verified: full vitest 3429 under another lane's heavy lock, a broken page still fails, Godot 683/683.",
+      "commit": "cf6017e9d"
     },
     {
       "id": "P2-1000",
