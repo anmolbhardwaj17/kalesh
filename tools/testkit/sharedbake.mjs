@@ -13,8 +13,12 @@
 // The cache key is a hash of everything the bake reads: the bake code (tools/bake, tools/geo, this folder, test files
 // left out so a test edit keeps the cache), harness/data (districts, overrides, hero roads, the gate list; the
 // milestones file and the score and state files of lib.mjs TREE_SKIP are not bake inputs), the pins of the pilot
-// source files, and the node version. Any change to one of them gives a new folder and the old folder is deleted.
-// The cache lives in node_modules/.cache/kalesh-bake (gitignored; about 400 MB). To force a fresh bake: delete that folder.
+// source files, and the node version. Any change to one of them gives a new folder.
+// The cache lives in node_modules/.cache/kalesh-bake (gitignored; about 740 MB a key). node_modules is shared by symlink
+// between the checkouts, so the folder holds several checkouts' keys at once: bakecache.mjs (P2-1003) says which key
+// folders may go (never one with a live lease, a fresh slot lock or a recent read; then replaced, old or over the cap,
+// least recently used first) and `node tools/testkit/bakecache.mjs` lists them. To force a fresh bake: delete the folder
+// of your key (status names it) while no test runs.
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -24,11 +28,11 @@ import { parseArgs } from '../bake/cli.ts';
 import { stagePlan } from '../bake/layout/stages.ts';
 import { bake, offlineNet } from '../bake/main.ts';
 import { TREE_SKIP } from '../../harness/bin/lib.mjs';
+import { STALE_LOCK_MS, cacheLine, releaseKey, touchKey, trimCache } from './bakecache.mjs';
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 export const CACHE = path.join(ROOT, 'node_modules', '.cache', 'kalesh-bake');
 const TODAY = '2026-11-12';
-const STALE_LOCK_MS = 30 * 60 * 1000;
 
 const sha = (text) => crypto.createHash('sha256').update(text).digest('hex');
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -111,9 +115,48 @@ const inProcess = new Map();
  */
 export function memo(name, extra, produce) {
   const key = bakeKey();
+  useKey(key);
   const id = `${key}/${name}/${extra}`;
   if (!inProcess.has(id)) inProcess.set(id, once(key, name, extra, produce));
   return inProcess.get(id);
+}
+
+const leased = new Set();
+// one exit hook per process, not per test file (vitest evaluates this module again for each file in a worker)
+const held = (globalThis.__kaleshBakeLeases ??= { keys: new Set(), hooked: false });
+/**
+ * P2-1003: this process reads `key`: its lease (gone on exit), the last use time and this checkout's last key, so no
+ * other checkout's run deletes the folder under it. The first read of a key in a test file trims the cache.
+ */
+function useKey(key) {
+  try {
+    touchKey(CACHE, key, ROOT);
+  } catch {
+    return; // the cache folder is not writable: no lease, no trim
+  }
+  held.keys.add(`${CACHE}\0${key}`);
+  if (!held.hooked) {
+    held.hooked = true;
+    process.once('exit', () => {
+      for (const k of held.keys) releaseKey(...k.split('\0'));
+    });
+  }
+  if (leased.has(key)) return;
+  leased.add(key);
+  trimNow(key, '');
+}
+
+/** Trim the cache keeping `key`; one line in the test log when something went, a slot was built or KALESH_BAKE_CACHE_LOG is set. */
+function trimNow(key, built) {
+  let r;
+  try {
+    r = trimCache(CACHE, { keep: key });
+  } catch (e) {
+    console.log(`sharedbake: trim failed (${e.message})`);
+    return;
+  }
+  if (r.skipped) return;
+  if (built || r.removed.length || r.overCap || process.env.KALESH_BAKE_CACHE_LOG) console.log(`${cacheLine(key, ROOT, r)}${built ? `; built ${built}` : ''}`);
 }
 
 async function once(key, name, extra, produce) {
@@ -151,8 +194,6 @@ async function once(key, name, extra, produce) {
       }
     }, 30000);
     try {
-      // a new key: the folders of older keys go
-      for (const old of fs.readdirSync(CACHE)) if (old !== key) fs.rmSync(path.join(CACHE, old), { recursive: true, force: true });
       fs.rmSync(dir, { recursive: true, force: true });
       fs.mkdirSync(dir, { recursive: true });
       const load0 = os.loadavg()[0];
@@ -161,6 +202,7 @@ async function once(key, name, extra, produce) {
       const measured = { wallMs: Date.now() - t0, loadStart: Math.round(load0 * 10) / 10, loadEnd: Math.round(os.loadavg()[0] * 10) / 10, cpus: os.cpus().length };
       fs.writeFileSync(`${doneFile}.tmp`, JSON.stringify({ ...value, measured }));
       fs.renameSync(`${doneFile}.tmp`, doneFile);
+      trimNow(key, `${slot} in ${Math.round(measured.wallMs / 1000)} s`);
     } finally {
       if (name !== 'full') restoreStage(base);
       clearInterval(beat);
