@@ -2449,3 +2449,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-03 18:07 [P2-823] start (attempt 1): Blender bake tool (A1): high to low bake of normal, occlusion, curvature and position maps, proven on bollard_striped
 - 2026-12-03 18:21 mentor message mmx7jrk3d handled (triage answer): Yes: 60 ordered tasks across the three lanes in harness/state/plan_RP168.json; the first 50 are in the terminal.
 - 2026-12-03 18:22 [P2-819] done: Riders load only when due; surface sets load collected at city exit and before quit; tests bind kits and set aside static sets. Full npm test green (vitest 3268, Godot 669, 0 errors). PR merged.
+- 2026-12-03 18:22 [P2-942] added: golden_pd01_life unstable on main: a cycle rickshaw stood until taken out at s5614.2:1, and pd01_market_fp_n median 7 vehicles (want 8 to 20) (type bug)
