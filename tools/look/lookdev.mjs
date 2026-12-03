@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync, execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { USAGE, parseLookdevArgs, posesFor, sheetLayout, photoFor, sizeFor, shotName, xmlEscape, VIEWS } from './lookdev_lib.mjs';
+import { USAGE, parseLookdevArgs, posesFor, sheetLayout, photoFor, sizeFor, shotName, xmlEscape, VIEWS, kindOf, bakeOf } from './lookdev_lib.mjs';
 
 const ROOT = process.env.HARNESS_ROOT ? path.resolve(process.env.HARNESS_ROOT) : path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const R = (...p) => path.join(ROOT, ...p);
@@ -20,12 +20,14 @@ if (!opt.ok) { console.error(`lookdev: ${opt.error}\n\n${USAGE}`); process.exit(
 const LD = readJson(R('game', 'data', 'lookdev.json'));
 const kindFile = (id) => R('game', 'world', 'props', 'kinds', `${id}.gd`);
 for (const id of [opt.id, opt.compare].filter(Boolean)) {
-  if (!fs.existsSync(kindFile(id))) { console.error(`lookdev: "${id}" is not an asset library prop kind (no game/world/props/kinds/${id}.gd)`); process.exit(2); }
+  if (!fs.existsSync(kindFile(kindOf(id)))) { console.error(`lookdev: "${id}" is not an asset library prop kind (no game/world/props/kinds/${kindOf(id)}.gd)`); process.exit(2); }
+  const bk = bakeOf(id);
+  if (bk && !fs.existsSync(R('harness', 'reports', 'blender_bake', bk.kind, `${bk.kind}.glb`))) { console.error(`lookdev: no bake of ${bk.kind} (run node tools/assets/blender_bake.mjs ${bk.kind} --wear)`); process.exit(2); }
 }
 const props = readJson(R('game', 'data', 'props_street.json'));
 const top = Number(LD.stage.strip.top);
 const ids = [opt.id, opt.compare].filter(Boolean);
-const assets = ids.map((id, k) => ({ id, size: sizeFor(id, props, id === opt.id ? opt.size : null), poses: posesFor(sizeFor(id, props, id === opt.id ? opt.size : null), [k * Number(LD.compareStep), top, 0]) }));
+const assets = ids.map((id, k) => ({ id, size: sizeFor(kindOf(id), props, id === opt.id ? opt.size : null), poses: posesFor(sizeFor(kindOf(id), props, id === opt.id ? opt.size : null), [k * Number(LD.compareStep), top, 0]) }));
 const lights = LD.lights.map((l) => ({ id: l.id, label: l.label, hour: Number(l.hour), shade: !!l.shade }));
 const date = opt.date || new Date().toISOString().slice(0, 10);
 const out = opt.out ? path.resolve(opt.out) : R('harness', 'reports', 'lookdev', opt.id, `${date}.jpg`);
@@ -65,7 +67,7 @@ for (const lb of L.labels) {
   const lines = [text(10, 28, row.light.label.split(' ')[0], 20, '#fff', 'bold'), text(10, 50, row.light.label.split(' ').slice(1).join(' '), 15, '#cfd2d6')];
   if (assets.length > 1) {
     const isNew = row.asset.id === opt.id;
-    lines.push(text(10, 78, isNew ? 'new' : 'old', 13, isNew ? '#9fe09f' : '#f0b070', 'bold'), text(10, 96, row.asset.id.slice(0, 20), 12, isNew ? '#9fe09f' : '#f0b070'));
+    lines.push(text(10, 78, isNew ? 'new' : 'old', 13, isNew ? '#9fe09f' : '#f0b070', 'bold'), text(10, 96, kindOf(row.asset.id).slice(0, 20), 12, isNew ? '#9fe09f' : '#f0b070'), text(10, 112, bakeOf(row.asset.id) ? `Blender bake${bakeOf(row.asset.id).state ? `, ${bakeOf(row.asset.id).state}` : ''}` : 'library model', 11, '#aeb2b8'));
   }
   comp.push({ input: svg(lb.w, lb.h, lines.join('')), left: lb.x, top: lb.y });
 }
@@ -73,7 +75,9 @@ for (const cp of L.captions) comp.push({ input: svg(cp.w, cp.h, text(6, 17, asse
 
 // the header: title lines on the left, the photo on the right
 const refs = fs.existsSync(R('harness', 'data', 'reality_refs.json')) ? readJson(R('harness', 'data', 'reality_refs.json')) : null;
-const photo = opt.photo ? { file: opt.photo, date: 'given', author: '', lic: '' } : photoFor(opt.id, refs);
+// (P2-830) a given photo keeps the date of the reference it is (a gitignored photo read from the main checkout)
+const known = photoFor(kindOf(opt.id), refs);
+const photo = opt.photo ? (known && path.basename(known.file) === path.basename(opt.photo) ? { ...known, file: opt.photo } : { file: opt.photo, date: 'given', author: '', lic: '' }) : known;
 const H = L.header;
 const photoBox = { w: 560, h: H.h - 40 };
 let photoLine = 'no dated photo for this id (--photo <file>)';

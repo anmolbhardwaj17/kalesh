@@ -28,6 +28,8 @@ Every builder brief for a look task, every verifier and every look audit reads t
 - Crowd people are judged at 3 m and 10 m; only the three lead characters at 1.5 m.
 - A new making method is proven in the Connaught Place trial first and comes to the golden street only after the owner likes it side by side. Work already done on the golden street is not restarted.
 - Match how Watch Dogs 2 and GTA V are made (kits, look-dev, baked wear, rule placement, dressing and lighting passes, life and roofs for the air view). Skipping a step they take is a fault, because the quality will not match later.
+- Source ladder, search record first: before an asset is modelled, three libraries are searched (for example Poly Haven, ambientCG, Sketchfab CC0 or CC-BY), and the report names what was found, used or why not. A sourced model or scan beats a scripted one whenever one fits.
+- Mesh rule: the game mesh is rebuilt in Blender or sourced unless the kind is a lathe or a plain box, never taken from the GDScript kind. Noise in a recipe only for relief under 5 mm (pits, grain, waviness); where wear sits comes from the baked curvature, occlusion and position maps, and its colour from scans.
 
 ## Detail and wear
 - Delhi houses have balcony grilles and railings, roof parapets with railings, gate and window grilles, and outside stairs.
