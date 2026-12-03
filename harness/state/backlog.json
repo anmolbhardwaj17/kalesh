@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-03T12:32:45.368Z",
+  "updated": "2026-12-03T12:32:49.439Z",
   "phases": [
     {
       "id": "P0",
@@ -30106,7 +30106,8 @@
       "attempts": 1,
       "notes": [
         "attempt 1 failed: Critic round 1: wear 4 to 5 (needs 7). Flat hard-edged dark blot at g1 1.5 m night (sticker look) and pale ellipse spots on the kerb strip; no grey dust packed in joints or at the kerb foot (g1, g2, g4); no paan; little litter; g3 wheel paths, patches and oil too faint; g5 spotless. Round 2 builds on branch task/P2-797-ground-wear (497f3ae1f). Report harness/reports/critic/P2-797.md in lane2.",
-        "Round 2 rule (owner 2026-12-03, decisions.md 'Fewer failed rounds'): dust, stains, paan, oil and litter from free CC0 scans and decals (ambientCG, Poly Haven, Commons; licence noted), not shader noise; self-score each sample against the photo the way harness/reports/critic/P2-797.md does and report only at wear 7 or with the line that could not be reached."
+        "Round 2 rule (owner 2026-12-03, decisions.md 'Fewer failed rounds'): dust, stains, paan, oil and litter from free CC0 scans and decals (ambientCG, Poly Haven, Commons; licence noted), not shader noise; self-score each sample against the photo the way harness/reports/critic/P2-797.md does and report only at wear 7 or with the line that could not be reached.",
+        "Held (RP-168): waits for the owner's yes on the CP trial side by side (P2-861) and the plan P2-863, which rewrites, releases or skips it. Not skipped."
       ],
       "created": "2026-12-03T08:58:04.973Z",
       "type": "look",
