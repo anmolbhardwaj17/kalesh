@@ -1,0 +1,540 @@
+# The Blender half of the high to low bake tool (P2-823, BLENDER_TASKS.md A1; tools/assets/blender_bake.mjs runs it):
+#   blender -b --factory-startup -P tools/assets/bake_blender.py -- <job.json>
+# Takes the game model of a kind (the intake's glb: <kind>_LOD0.. meshes, the collision empties, the front marker) and
+# a detailed source of the same object: a CC0 or CC-BY scan or sculpt (job.high, any mesh Blender imports) or a recipe
+# (job.recipe, tools/assets/bake_recipes/<kind>.py: builds the high mesh in Blender from the kind's profile plus
+# scripted relief). It then:
+#   1. gives every LOD a new first UV map `bake` (the old one is kept second, `source_uv`): Smart UV Project, then all
+#      LODs packed into one atlas, LOD1 and LOD2 at a half and a quarter of LOD0's density;
+#   2. picks the atlas size so LOD0 carries at least job.ppm pixels a metre (512, FIDELITY_BAR);
+#   3. bakes, Cycles on the CPU with a fixed seed and sample count:
+#        normal     tangent space, OpenGL (+Y), from the high mesh (selected to active)
+#        occlusion  AO of the high mesh and the ground it stands on, within job.ao_m
+#        curvature  0.5 flat, over 0.5 convex (an arris, a seam), under 0.5 concave (a pit, a groove), from the high
+#        position   the low surface's position in the model's bounds (0..1 per axis, Blender X, Y, Z = glTF X, -Z, Y)
+#        albedo     the colour: the high's material for a scan, the game mesh's own paint for a recipe
+#   4. writes <out>/<kind>.glb (the game mesh with the baked albedo, normal and occlusion in its materials, which keep
+#      their library names) and the five PNGs, then <out>/done.json. A refusal writes {"error": "..."} instead.
+# The collision shapes (OMI_physics_body) do not survive Blender's glTF round trip; the node wrapper copies them back
+# from the source glb by node name.
+import bpy
+import bmesh
+import json
+import math
+import os
+import sys
+import importlib.util
+
+import numpy as np
+
+ARGS = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+JOB = json.load(open(ARGS[0])) if ARGS else {}
+OUT = JOB.get("out", "")
+
+
+def done(payload):
+    with open(os.path.join(OUT, "done.json"), "w") as f:
+        json.dump(payload, f, indent=1)
+
+
+class Refuse(Exception):
+    pass
+
+
+def op_kwargs(op, **kw):
+    """Only the keyword arguments the operator has in this Blender version."""
+    names = {p.identifier for p in op.get_rna_type().properties}
+    return {k: v for k, v in kw.items() if k in names}
+
+
+def lod_of(name):
+    n = name.lower()
+    for k in range(6):
+        if n.endswith("_lod%d" % k):
+            return k
+    if n == "far" or n.endswith("_far"):
+        return 9
+    return None
+
+
+def import_any(path):
+    ext = os.path.splitext(path)[1].lower()
+    before = set(bpy.data.objects)
+    if ext in (".glb", ".gltf"):
+        bpy.ops.import_scene.gltf(filepath=path)
+    elif ext == ".obj":
+        bpy.ops.wm.obj_import(filepath=path, forward_axis="NEGATIVE_Z", up_axis="Y")
+    elif ext == ".fbx":
+        bpy.ops.import_scene.fbx(filepath=path)
+    elif ext == ".ply":
+        bpy.ops.wm.ply_import(filepath=path, forward_axis="NEGATIVE_Z", up_axis="Y")
+    elif ext == ".stl":
+        bpy.ops.wm.stl_import(filepath=path, forward_axis="NEGATIVE_Z", up_axis="Y")
+    else:
+        raise Refuse("%s: the bake takes a .glb, .gltf, .obj, .fbx, .ply or .stl high mesh" % os.path.basename(path))
+    return [o for o in bpy.data.objects if o not in before]
+
+
+def ray_visible(ob, on):
+    for attr in ("visible_camera", "visible_diffuse", "visible_glossy", "visible_transmission",
+                 "visible_volume_scatter", "visible_shadow"):
+        if hasattr(ob, attr):
+            setattr(ob, attr, on)
+
+
+def select_only(objs, active=None):
+    bpy.ops.object.select_all(action="DESELECT")
+    for o in objs:
+        o.select_set(True)
+    if active is not None:
+        bpy.context.view_layer.objects.active = active
+
+
+def area_of(ob):
+    me = ob.data
+    mw = ob.matrix_world
+    return sum(p.area for p in me.polygons) * abs(mw.determinant()) ** (2.0 / 3.0)
+
+
+def uv_area(me, layer):
+    uv = me.uv_layers[layer].data
+    a = 0.0
+    for p in me.polygons:
+        pts = [uv[i].uv for i in p.loop_indices]
+        for k in range(1, len(pts) - 1):
+            u = pts[k] - pts[0]
+            v = pts[k + 1] - pts[0]
+            a += 0.5 * abs(u.x * v.y - u.y * v.x)
+    return a
+
+
+def new_uv_first(me):
+    """Makes the first UV map `bake` (the unwrap overwrites it) and keeps a copy of its old content as `source_uv`.
+    (Removing a UV map and adding new ones crashes Cycles 5.0's mesh sync at bake time; renaming does not.)"""
+    if len(me.uv_layers):
+        src = me.uv_layers[0]
+        old = np.empty(len(src.data) * 2, dtype=np.float32)
+        src.data.foreach_get("uv", old)
+        src.name = "bake"
+        keep = me.uv_layers.new(name="source_uv")
+        keep.data.foreach_set("uv", old)
+        bake = me.uv_layers["bake"]
+    else:
+        bake = me.uv_layers.new(name="bake")
+    me.uv_layers.active = bake
+    bake.active_render = True
+
+
+def unwrap(lods, margin):
+    """Smart UV Project of every LOD into its own 0..1, then LOD1+ scaled down, then one pack of all of them."""
+    for ob in lods:
+        new_uv_first(ob.data)
+        select_only([ob], ob)
+        bpy.ops.object.mode_set(mode="EDIT")
+        bpy.ops.mesh.select_all(action="SELECT")
+        bpy.ops.uv.smart_project(**op_kwargs(bpy.ops.uv.smart_project, angle_limit=math.radians(60), island_margin=margin,
+                                              area_weight=0.0, correct_aspect=True, scale_to_bounds=False))
+        bpy.ops.object.mode_set(mode="OBJECT")
+    # islands of every LOD at a common world scale first (smart project scales each object on its own)
+    base = None
+    for ob in lods:
+        me = ob.data
+        a3 = area_of(ob)
+        a2 = uv_area(me, "bake")
+        if a2 <= 0 or a3 <= 0:
+            raise Refuse("%s: the unwrap gave no UV area (a mesh with no faces?)" % ob.name)
+        s = math.sqrt(a3 / a2)
+        lv = lod_of(ob.name) or 0
+        # LOD1 at half, LOD2 and farther at a quarter of LOD0's density
+        s *= [1.0, 0.5, 0.25][min(lv, 2)]
+        base = base or s
+        uv = np.empty(len(me.uv_layers["bake"].data) * 2, dtype=np.float32)
+        me.uv_layers["bake"].data.foreach_get("uv", uv)
+        me.uv_layers["bake"].data.foreach_set("uv", uv * (s / base))
+
+
+def pack(lods, margin):
+    select_only(lods, lods[0])
+    bpy.ops.object.mode_set(mode="EDIT")
+    bpy.ops.mesh.select_all(action="SELECT")
+    bpy.ops.uv.select_all(action="SELECT")
+    bpy.ops.uv.pack_islands(**op_kwargs(bpy.ops.uv.pack_islands, udim_source="CLOSEST_UDIM", rotate=True, scale=True,
+                                        margin_method="FRACTION", margin=margin, shape_method="CONCAVE"))
+    bpy.ops.object.mode_set(mode="OBJECT")
+
+
+def pack_to_density(lods, lod0s, ppm, gap_px):
+    """Packs the atlas for the smallest power of two side (256 to 4096) that gives LOD0 `ppm` px a metre with islands
+    `gap_px` pixels apart at that side (a gap in pixels, not a fraction: many small islands at a fixed fraction waste
+    most of a big atlas). Returns (size, world area, LOD0 UV area)."""
+    a3 = sum(area_of(o) for o in lod0s)
+    size = 256
+    while True:
+        pack(lods, gap_px / size)
+        a2 = sum(uv_area(o.data, "bake") for o in lod0s)
+        if ppm * math.sqrt(a3 / a2) <= size or size >= 4096:
+            return size, a3, a2
+        size *= 2
+
+
+def set_cycles(sc, samples):
+    sc.render.engine = "CYCLES"
+    sc.cycles.device = "CPU"
+    sc.cycles.samples = samples
+    sc.cycles.seed = 0
+    sc.cycles.use_denoising = False
+    sc.cycles.use_adaptive_sampling = False
+    sc.render.threads_mode = "FIXED"
+    sc.render.threads = int(JOB.get("threads", 8))
+
+
+def node(nt, kind, loc=(0, 0)):
+    n = nt.nodes.new(kind)
+    n.location = loc
+    return n
+
+
+def output_of(nt):
+    out = next((n for n in nt.nodes if n.type == "OUTPUT_MATERIAL"), None)
+    return out or node(nt, "ShaderNodeOutputMaterial", (600, 0))
+
+
+def emission_material(name, build):
+    """A material whose surface is an emission of `build(nt)`'s colour socket (the EMIT bakes)."""
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    nt = m.node_tree
+    for n in list(nt.nodes):
+        nt.nodes.remove(n)
+    em = node(nt, "ShaderNodeEmission", (300, 0))
+    nt.links.new(build(nt), em.inputs["Color"])
+    nt.links.new(em.outputs["Emission"], output_of(nt).inputs["Surface"])
+    return m
+
+
+def curvature_socket(nt, dist):
+    """0.5 + (convex - concave): convex from the AO looking inside the surface, concave from the AO outside."""
+    inside = node(nt, "ShaderNodeAmbientOcclusion", (-600, 100))
+    inside.inside = True
+    inside.only_local = True
+    inside.samples = 16
+    inside.inputs["Distance"].default_value = dist
+    outside = node(nt, "ShaderNodeAmbientOcclusion", (-600, -100))
+    outside.only_local = True
+    outside.samples = 16
+    outside.inputs["Distance"].default_value = dist
+    # (1 - ao_in) - (1 - ao_out) = ao_out - ao_in
+    sub = node(nt, "ShaderNodeMath", (-350, 0))
+    sub.operation = "SUBTRACT"
+    nt.links.new(outside.outputs["AO"], sub.inputs[0])
+    nt.links.new(inside.outputs["AO"], sub.inputs[1])
+    mul = node(nt, "ShaderNodeMath", (-200, 0))
+    mul.operation = "MULTIPLY_ADD"
+    mul.use_clamp = True
+    nt.links.new(sub.outputs[0], mul.inputs[0])
+    mul.inputs[1].default_value = float(JOB.get("curv_gain", 4.0))
+    mul.inputs[2].default_value = 0.5
+    return mul.outputs[0]
+
+
+def position_socket(nt, lo, hi):
+    geo = node(nt, "ShaderNodeNewGeometry", (-600, 0))
+    m = node(nt, "ShaderNodeMapping", (-400, 0))
+    m.vector_type = "POINT"
+    span = [max(1e-6, hi[k] - lo[k]) for k in range(3)]
+    m.inputs["Location"].default_value = [-lo[k] / span[k] for k in range(3)]
+    m.inputs["Scale"].default_value = [1.0 / span[k] for k in range(3)]
+    nt.links.new(geo.outputs["Position"], m.inputs["Vector"])
+    return m.outputs["Vector"]
+
+
+def colour_attribute_material(name, attr):
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    nt = m.node_tree
+    bsdf = next(n for n in nt.nodes if n.type == "BSDF_PRINCIPLED")
+    if attr:
+        ca = node(nt, "ShaderNodeVertexColor", (-400, 0))
+        ca.layer_name = attr
+        nt.links.new(ca.outputs["Color"], bsdf.inputs["Base Color"])
+    return m
+
+
+def with_target(mat, img, uv="bake"):
+    """Adds the bake target image node (active) to a material, on the `bake` UV map."""
+    nt = mat.node_tree
+    t = node(nt, "ShaderNodeTexImage", (-800, 400))
+    t.image = img
+    uvn = node(nt, "ShaderNodeUVMap", (-1000, 400))
+    uvn.uv_map = uv
+    nt.links.new(uvn.outputs["UV"], t.inputs["Vector"])
+    for n in nt.nodes:
+        n.select = False
+    t.select = True
+    nt.nodes.active = t
+    return t
+
+
+def swap_materials(objs, make):
+    """Replaces every slot of objs with make(original) (keeping a map to put them back)."""
+    saved = {}
+    cache = {}
+    for ob in objs:
+        saved[ob.name] = [s.material for s in ob.material_slots]
+        for s in ob.material_slots:
+            key = s.material.name if s.material else ""
+            if key not in cache:
+                cache[key] = make(s.material)
+            s.material = cache[key]
+    return saved
+
+
+def restore_materials(objs, saved):
+    for ob in objs:
+        for s, m in zip(ob.material_slots, saved[ob.name]):
+            s.material = m
+
+
+def bbox(objs):
+    lo = [1e9] * 3
+    hi = [-1e9] * 3
+    for ob in objs:
+        for v in ob.data.vertices:
+            w = ob.matrix_world @ v.co
+            for k in range(3):
+                lo[k] = min(lo[k], w[k])
+                hi[k] = max(hi[k], w[k])
+    return lo, hi
+
+
+def save_png(img, path, depth="8"):
+    sc = bpy.context.scene
+    s = sc.render.image_settings
+    s.file_format = "PNG"
+    s.color_mode = "RGBA" if img.name == "albedo" else "RGB"
+    s.color_depth = depth
+    if img.colorspace_settings.name == "Non-Color":
+        # raw values: no view transform on the way out
+        sc.view_settings.view_transform = "Standard"
+        sc.view_settings.look = "None"
+        sc.view_settings.exposure = 0.0
+        sc.view_settings.gamma = 1.0
+        sc.display_settings.display_device = "sRGB"
+        img.save_render(path, scene=sc)
+    else:
+        img.filepath_raw = path
+        img.file_format = "PNG"
+        img.save()
+
+
+def main():
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    sc = bpy.context.scene
+    set_cycles(sc, int(JOB.get("samples", 32)))
+    world = bpy.data.worlds.new("w")
+    sc.world = world
+    world.light_settings.distance = float(JOB.get("ao_m", 0.1))
+    if world.node_tree is None:
+        world.use_nodes = True
+    bg = next(n for n in world.node_tree.nodes if n.type == "BACKGROUND")
+    bg.inputs["Color"].default_value = (1, 1, 1, 1)
+
+    kind = JOB["kind"]
+    imported = import_any(JOB["low"])
+    meshes = [o for o in imported if o.type == "MESH"]
+    lods = [o for o in meshes if lod_of(o.name) is not None]
+    if not lods:
+        lods = [o for o in meshes if not (o.name.endswith("-colonly") or o.name.endswith("-convcolonly"))]
+    if not lods:
+        raise Refuse("%s has no visible mesh to bake onto" % os.path.basename(JOB["low"]))
+    for o in lods:
+        if len(o.data.polygons) == 0:
+            raise Refuse("%s has no faces" % o.name)
+    lods.sort(key=lambda o: lod_of(o.name) or 0)
+    lod0s = [o for o in lods if (lod_of(o.name) or 0) == 0]
+    colour_attr = lod0s[0].data.color_attributes[0].name if len(lod0s[0].data.color_attributes) else None
+
+    # the high mesh
+    if JOB.get("high"):
+        highs = [o for o in import_any(JOB["high"]) if o.type == "MESH"]
+        if not highs:
+            raise Refuse("%s has no mesh" % os.path.basename(JOB["high"]))
+        albedo_from = "high"
+    elif JOB.get("recipe"):
+        spec = importlib.util.spec_from_file_location("recipe", JOB["recipe"])
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        highs = [mod.build(bpy, np, lod0s)]
+        albedo_from = "low"
+    else:
+        raise Refuse("no high source: pass --high <scan or sculpt> or add tools/assets/bake_recipes/%s.py" % kind)
+    high_tris = sum(len(o.data.loop_triangles) if o.data.loop_triangles else len(o.data.polygons) for o in highs)
+    for o in highs:
+        o.data.calc_loop_triangles()
+    high_tris = sum(len(o.data.loop_triangles) for o in highs)
+    low_tris = sum(len(o.data.polygons) for o in lod0s)
+    if high_tris <= low_tris:
+        raise Refuse("the high mesh (%d triangles) is no denser than the game mesh (%d): nothing to bake" % (high_tris, low_tris))
+
+    # the ground the prop stands on (AO only; never a bake source)
+    gm = bpy.data.meshes.new("ground")
+    gm.from_pydata([(-3, -3, 0), (3, -3, 0), (3, 3, 0), (-3, 3, 0)], [], [(0, 1, 2, 3)])
+    ground = bpy.data.objects.new("bake_ground", gm)
+    if JOB.get("ground", True):
+        sc.collection.objects.link(ground)
+
+    margin_px = int(JOB.get("margin_px", 4))
+    unwrap(lods, 0.004)
+    ppm = float(JOB.get("ppm", 512))
+    # islands 8 px apart: bilinear reads and the first mips at an island's edge never reach a neighbour island
+    size, a3, a2 = pack_to_density(lods, lod0s, ppm, float(JOB.get("gap_px", 8)))
+    texel = size * math.sqrt(a2 / a3)
+
+    lo, hi = bbox(lods)
+    cage = float(JOB.get("cage_m", 0.02))
+    ray = float(JOB.get("ray_m", 0.04))
+
+    def bake_into(img, typ, from_high, mat_make=None, pass_filter=None, low_mat_make=None):
+        first = True
+        for ob in lods:
+            saved_low = None
+            if low_mat_make is not None:
+                saved_low = swap_materials([ob], low_mat_make)
+            mats = {s.material for s in ob.material_slots if s.material}
+            temp = []
+            for m in mats:
+                temp.append((m, with_target(m, img)))
+            saved_high = swap_materials(highs, mat_make) if (from_high and mat_make) else None
+            if from_high:
+                select_only(highs + [ob], ob)
+            else:
+                select_only([ob], ob)
+            # (a bake of the game mesh's own surface needs it seen by the camera rays)
+            ray_visible(ob, not from_high)
+            kw = dict(type=typ, use_selected_to_active=from_high, margin=margin_px, use_clear=first,
+                      target="IMAGE_TEXTURES", uv_layer="bake")
+            if from_high:
+                kw.update(cage_extrusion=cage, max_ray_distance=ray)
+            if typ == "NORMAL":
+                kw.update(normal_space="TANGENT", normal_r="POS_X", normal_g="POS_Y", normal_b="POS_Z")
+            if pass_filter:
+                kw["pass_filter"] = pass_filter
+            kw = op_kwargs(bpy.ops.object.bake, **kw)
+            if "margin_type" in {p.identifier for p in bpy.ops.object.bake.get_rna_type().properties}:
+                kw["margin_type"] = "EXTEND"
+            bpy.ops.object.bake(**kw)
+            first = False
+            for m, t in temp:
+                m.node_tree.nodes.remove(t)
+            if saved_high:
+                restore_materials(highs, saved_high)
+            if saved_low:
+                restore_materials([ob], saved_low)
+
+    # the game mesh hides from every ray while the high is baked onto it (its own AO and shadows would darken the maps)
+    for ob in lods:
+        ray_visible(ob, False)
+    for ob in imported:
+        if ob not in lods and ob.type == "MESH":
+            ob.hide_render = True
+
+    def image(name, colour=False):
+        img = bpy.data.images.new(name, size, size, alpha=(name == "albedo"), float_buffer=not colour)
+        img.colorspace_settings.name = "sRGB" if colour else "Non-Color"
+        return img
+
+    maps = {}
+    img_n = image("normal")
+    bake_into(img_n, "NORMAL", True)
+    maps["normal"] = img_n
+    img_ao = image("occlusion")
+    bake_into(img_ao, "AO", True)
+    maps["occlusion"] = img_ao
+    img_c = image("curvature")
+    curv_mat = emission_material("bake_curvature", lambda nt: curvature_socket(nt, float(JOB.get("curv_m", 0.004))))
+    bake_into(img_c, "EMIT", True, mat_make=lambda m: curv_mat)
+    maps["curvature"] = img_c
+    img_p = image("position")
+    pos_mat = emission_material("bake_position", lambda nt: position_socket(nt, lo, hi))
+    bake_into(img_p, "EMIT", False, low_mat_make=lambda m: pos_mat)
+    maps["position"] = img_p
+    img_a = image("albedo", colour=True)
+    if albedo_from == "high":
+        bake_into(img_a, "DIFFUSE", True, pass_filter={"COLOR"})
+    else:
+        col_mat = colour_attribute_material("bake_albedo", colour_attr)
+        bake_into(img_a, "DIFFUSE", False, pass_filter={"COLOR"}, low_mat_make=lambda m: col_mat)
+    maps["albedo"] = img_a
+
+    files = {}
+    for name, img in maps.items():
+        p = os.path.join(OUT, "%s_%s.png" % (kind, name))
+        save_png(img, p, "16" if name == "position" else "8")
+        files[name] = p
+    # reload the saved files into the materials, so the exporter embeds the PNG bytes as written
+    disk = {name: bpy.data.images.load(p) for name, p in files.items()}
+    for name in ("normal", "occlusion", "curvature", "position"):
+        disk[name].colorspace_settings.name = "Non-Color"
+
+    # the export materials: library names kept, the baked maps on the `bake` UV
+    for m in {s.material for ob in lods for s in ob.material_slots if s.material}:
+        nt = m.node_tree
+        for n in list(nt.nodes):
+            nt.nodes.remove(n)
+        out = node(nt, "ShaderNodeOutputMaterial", (600, 0))
+        bsdf = node(nt, "ShaderNodeBsdfPrincipled", (300, 0))
+        nt.links.new(bsdf.outputs["BSDF"], out.inputs["Surface"])
+        bsdf.inputs["Roughness"].default_value = 0.8
+        bsdf.inputs["Metallic"].default_value = 0.0
+        uvn = node(nt, "ShaderNodeUVMap", (-700, 0))
+        uvn.uv_map = "bake"
+        ta = node(nt, "ShaderNodeTexImage", (-300, 300))
+        ta.image = disk["albedo"]
+        nt.links.new(uvn.outputs["UV"], ta.inputs["Vector"])
+        nt.links.new(ta.outputs["Color"], bsdf.inputs["Base Color"])
+        tn = node(nt, "ShaderNodeTexImage", (-300, -100))
+        tn.image = disk["normal"]
+        nt.links.new(uvn.outputs["UV"], tn.inputs["Vector"])
+        nm = node(nt, "ShaderNodeNormalMap", (0, -100))
+        nm.uv_map = "bake"
+        nt.links.new(tn.outputs["Color"], nm.inputs["Color"])
+        nt.links.new(nm.outputs["Normal"], bsdf.inputs["Normal"])
+        # occlusion through the exporter's settings group (glTF occlusionTexture)
+        grp = bpy.data.node_groups.get("glTF Material Output")
+        if grp is None:
+            grp = bpy.data.node_groups.new("glTF Material Output", "ShaderNodeTree")
+            grp.interface.new_socket("Occlusion", in_out="INPUT", socket_type="NodeSocketFloat")
+        g = node(nt, "ShaderNodeGroup", (300, -400))
+        g.node_tree = grp
+        to = node(nt, "ShaderNodeTexImage", (-300, -400))
+        to.image = disk["occlusion"]
+        nt.links.new(uvn.outputs["UV"], to.inputs["Vector"])
+        sep = node(nt, "ShaderNodeSeparateColor", (0, -400))
+        nt.links.new(to.outputs["Color"], sep.inputs["Color"])
+        nt.links.new(sep.outputs["Red"], g.inputs["Occlusion"])
+
+    # export: the game mesh and its empties (collision body and shape, front marker), never the high or the ground
+    for o in highs:
+        bpy.data.objects.remove(o, do_unlink=True)
+    if ground.name in sc.collection.objects:
+        sc.collection.objects.unlink(ground)
+    glb = os.path.join(OUT, "%s.glb" % kind)
+    select_only([o for o in imported if o.name in bpy.data.objects])
+    bpy.ops.export_scene.gltf(**op_kwargs(
+        bpy.ops.export_scene.gltf, filepath=glb, export_format="GLB", use_selection=True, export_yup=True,
+        export_apply=False, export_texcoords=True, export_normals=True, export_tangents=True,
+        export_vertex_color="NONE", export_image_format="AUTO", export_materials="EXPORT", export_extras=False,
+        export_animations=False, export_lights=False, export_cameras=False))
+
+    done({
+        "kind": kind, "glb": glb, "maps": files, "size": size, "texel": round(texel, 1), "ppm": ppm,
+        "worldArea": round(a3, 5), "uvFraction": round(a2, 4), "highTris": high_tris, "lowTris": low_tris,
+        "lods": [o.name for o in lods], "albedoFrom": albedo_from, "bounds": {"min": lo, "max": hi},
+        "blender": bpy.app.version_string, "samples": sc.cycles.samples,
+    })
+
+
+try:
+    main()
+except Refuse as e:
+    done({"error": str(e)})

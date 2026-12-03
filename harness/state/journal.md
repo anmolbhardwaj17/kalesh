@@ -2451,3 +2451,13 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-03 18:22 [P2-819] done: Riders load only when due; surface sets load collected at city exit and before quit; tests bind kits and set aside static sets. Full npm test green (vitest 3268, Godot 669, 0 errors). PR merged.
 - 2026-12-03 18:22 [P2-942] added: golden_pd01_life unstable on main: a cycle rickshaw stood until taken out at s5614.2:1, and pd01_market_fp_n median 7 vehicles (want 8 to 20) (type bug)
 - 2026-12-03 18:22 [P2-804] partial: Critic round 2: crowd_man_a 6.5 at 3 and 10 m (bar 7.5), wear 5, detail 6; forearm blocker gone; rig/crowd 67.25 MB (P2-824) (follow-up P2-809, lane main)
+- 2026-12-03 18:26 [P2-822] start (attempt 1): CP trial area: box, fixed views and the before sheet (day, evening, night, air)
+- 2026-12-03 18:26 [P2-824] start (attempt 1): People cost now: rig/crowd and the crowd frame cost measured at pd01_crossing_chowk, the levers named
+- 2026-12-03 18:31 replan RP-172 from note mmx7kc99c: open
+- 2026-12-03 18:31 mentor message mmx7kc99c handled (triage direction): Fable audit running: is the new flow enforced or only written, honest ETAs, and a world-first order (whole map at a good common level soon, area details later) checked against how studios sequence an open world.
+- 2026-12-03 18:37 [P2-823] done: Blender bake tool: one command bakes normal, occlusion, curvature, position and albedo onto the game mesh and writes a glb the intake judges; proven on bollard_striped (420k onto 272 tris, 43 s). vitest 13 of 13; full npm test green (3281 and 673). PR merged.
+- 2026-12-03 19:04 mentor message mmx7lj67t handled (triage answer): Answered in the terminal; recorded for the RP-172 replan.
+- 2026-12-03 19:04 mentor message mmx7lj9kx handled (triage answer): Answered in the terminal; recorded for the RP-172 replan.
+- 2026-12-03 19:04 mentor message mmx7ljcah handled (triage answer): Answered in the terminal; recorded for the RP-172 replan.
+- 2026-12-03 19:04 mentor message mmx7ljesr handled (triage answer): Answered in the terminal; recorded for the RP-172 replan.
+- 2026-12-03 19:05 [P2-943] added: rig/crowd under 65 MB: move the weight 0 bench rows and their clip files out of the street folder (type system)
