@@ -2428,3 +2428,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-03 18:02 [P2-814] skipped: Replaced by the asset pipeline (RP-168, owner 2026-12-03: 'other taks which ere made becasue of code based things and will be replace,remove them now'): the trees element is replaced by Blender G1 (P2-844, P2-854) and the move to Chandni Chowk (P2-863).
 - 2026-12-03 18:02 [P2-751] deps now: P2-745, P2-795, P2-796, P2-863
 - 2026-12-03 18:02 [P2-797] deps now: P2-796, P2-863
+- 2026-12-03 18:02 [P2-798] deps now: P2-796, P2-863

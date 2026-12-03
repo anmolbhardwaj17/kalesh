@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-03T12:32:49.439Z",
+  "updated": "2026-12-03T12:32:53.058Z",
   "phases": [
     {
       "id": "P0",
@@ -30126,7 +30126,8 @@
         "The road markings test (test:godot or vitest, named) checks every marking lies on its lane, within 0.1 m of the road surface"
       ],
       "deps": [
-        "P2-796"
+        "P2-796",
+        "P2-863"
       ],
       "agent": "builder",
       "priority": 2,
