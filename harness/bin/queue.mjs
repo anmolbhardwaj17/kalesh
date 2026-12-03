@@ -21,28 +21,54 @@ export function queueOrder(b, lane = null) {
   // The follow-up of an open partial goes first among tasks of its priority (P2-129: clear the debt before new work).
   const bugFirst = (t) => (t.kind === 'bug' ? 0 : 1);
   const debtFirst = (t) => (isCountedFollowup(b, t) ? 0 : 1);
-  eligible.sort((x, y) => (phaseIndex(b, x.phase) - phaseIndex(b, y.phase)) || ((x.priority ?? 3) - (y.priority ?? 3)) || (debtFirst(x) - debtFirst(y)) || (bugFirst(x) - bugFirst(y)) || ((x.order ?? 1e9) - (y.order ?? 1e9)) || x.id.localeCompare(y.id));
+  // P2-944: inside one lane (--lane) the planner's explicit order goes before bug-first: a lane list (plan_RP168.json
+  // rp172.lanes) is an ordered plan, and a bug the planner put at its tail must not jump it. Priority still goes first, so a
+  // priority 1 bug (triage broken) still leads; tasks with no order keep bug-first among themselves.
+  const ord = (t) => t.order ?? 1e9;
+  eligible.sort((x, y) => (phaseIndex(b, x.phase) - phaseIndex(b, y.phase)) || ((x.priority ?? 3) - (y.priority ?? 3)) || (debtFirst(x) - debtFirst(y))
+    || (lane ? (ord(x) - ord(y)) || (bugFirst(x) - bugFirst(y)) : (bugFirst(x) - bugFirst(y)) || (ord(x) - ord(y))) || x.id.localeCompare(y.id));
   return { ap, apIdx, eligible, held };
 }
 
 /**
  * The next thing to do. Sentinels in order: RESUME (a task is in progress), REPLAN (P2-134: open direction items from the
- * owner's notes; the main lane only, at a task boundary), PHASE_NEEDS_PLANNING, a task, PHASE_GATE, STUCK, ALL_PHASES_DONE.
+ * owner's notes; the main or world lane only, at a task boundary), PHASE_NEEDS_PLANNING, a task, PHASE_GATE, STUCK, ALL_PHASES_DONE.
  */
 export function computeNext(b, lane = null, { replan = [] } = {}) {
   const doing = b.tasks.find((t) => t.status === 'doing' && (!lane || laneOf(t) === lane));
   if (doing) return { sentinel: 'RESUME', task: doing };
-  if (replan.length && (!lane || lane === 'main')) return { sentinel: 'REPLAN', items: replan };
+  // REPLAN goes to the main checkout's lane: main, or world since RP-172 (P2-944).
+  if (replan.length && (!lane || lane === 'main' || lane === 'world')) return { sentinel: 'REPLAN', items: replan };
   const { ap, apIdx, eligible, held } = queueOrder(b, lane);
   if (!ap) return { sentinel: 'ALL_PHASES_DONE' };
   // A phase is planned once the planner marks it (task.mjs planned <P>); carry-over tasks moved into a later phase do not count as its plan.
   if (ap.planned === false) return { sentinel: 'PHASE_NEEDS_PLANNING', phase: ap };
   if (eligible.length) return { sentinel: null, task: eligible[0], held };
+  // P2-944: a lane whose open tasks all wait (on deps in another lane, or held by a partial) is not a stuck phase: it prints
+  // LANE_WAITING with its first waiting task, so a lane builder is not sent to the planner.
+  if (lane) { const w = laneWaiting(b, lane, apIdx); if (w) return { sentinel: 'LANE_WAITING', lane, ...w, held }; }
   const phaseTasks = b.tasks.filter((t) => t.phase === ap.id && t.status !== 'skipped'); // skipped tasks (moved elsewhere) do not count as a plan
   if (phaseTasks.length === 0) return { sentinel: 'PHASE_NEEDS_PLANNING', phase: ap };
   const open = b.tasks.filter((t) => phaseIndex(b, t.phase) <= apIdx && t.status !== 'done' && t.status !== 'skipped');
   if (open.length === 0) return { sentinel: 'PHASE_GATE', phase: ap };
   return { sentinel: 'STUCK', phase: ap, open, held };
+}
+
+/**
+ * The waiting tasks of one lane (P2-944): open (todo or blocked) tasks of the active phase and earlier, in the order `next`
+ * would hand them out, with why each waits. Null when the lane has none. `first` is the one the lane takes next.
+ */
+export function laneWaiting(b, lane, apIdx = phaseIndex(b, activePhase(b)?.id)) {
+  const open = b.tasks.filter((t) => ['todo', 'blocked'].includes(t.status) && phaseIndex(b, t.phase) <= apIdx && laneOf(t) === lane);
+  if (!open.length) return null;
+  open.sort((x, y) => (phaseIndex(b, x.phase) - phaseIndex(b, y.phase)) || ((x.priority ?? 3) - (y.priority ?? 3)) || ((x.order ?? 1e9) - (y.order ?? 1e9)) || x.id.localeCompare(y.id));
+  const why = (t) => {
+    if (t.status === 'blocked') return 'blocked';
+    const deps = (t.deps || []).filter((d) => !DEP_OK.has(b.tasks.find((x) => x.id === d)?.status));
+    return deps.length ? `after ${deps.join(', ')}` : (holdReason(b, t) || 'waiting');
+  };
+  const waiting = open.map((t) => ({ t, why: why(t) }));
+  return { first: waiting[0], waiting };
 }
 
 /** When a task will be worked, in owner words: "being built now", "next in the queue", "4th in the queue", "after P2-140",
