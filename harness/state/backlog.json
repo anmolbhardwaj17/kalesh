@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-03T10:48:30.391Z",
+  "updated": "2026-12-03T10:53:06.609Z",
   "phases": [
     {
       "id": "P0",
@@ -30682,6 +30682,26 @@
       "done": "2026-12-03T10:43:03.659Z",
       "summary": "Bench fixtures point at a tracked dated photo; bench.test.mjs 16 of 16 in a snapshot without owner photos.",
       "commit": "89fb7fb7c"
+    },
+    {
+      "id": "P2-821",
+      "phase": "P2",
+      "title": "Checkpoint red: asset_library.test.mjs still expects the hair rows P2-762 dropped (hair_m_slick, 58 crowd kinds)",
+      "desc": "verify --quick on main 7a512f525 (2026-12-03): P2-762 removed hair_f_long and hair_m_slick from the reality catalog (styles no one wears); asset_library.test.mjs wants 58 crowd kinds and checks hair_m_slick. Update the test to the catalog as it is (56, a worn style).",
+      "accept": [
+        "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
+        "A scenario or test that fails before the fix and passes after it is named, and both outputs are in the report",
+        "If the bug was seen by eye, the original view is re-shot at the same camera and passes (kept as a permanent test view)"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-03T10:53:06.609Z",
+      "type": "bug"
     }
   ]
 }

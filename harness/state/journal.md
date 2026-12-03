@@ -2226,3 +2226,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-03 16:13 [P2-820] done: Bench fixtures point at a tracked dated photo; bench.test.mjs 16 of 16 in a snapshot without owner photos.
 - 2026-12-03 16:18 [P2-803] done: people.json: 5 Delhi people on real crowd rows beside dated Commons photos, standing and walking, 1.5, 3, 10 m by day and night; fault lists in ELEMENT_FINISH_PLAN.md 6; 20 punch rows attached (13 samples, 7 rollout). Independent before score: crowd_man_a 5.75, crowd_woman_a 5.38, every wear line 3.5 (spotless satin cloth, night light flat). bench vitest 19 of 19.
 - 2026-12-03 16:18 [P2-804] start (attempt 1): Kurta and pyjama to the bar on the people bench (P2-712 run 4: hip roll, chest points, slit edges, folds, crowd rig budget)
+- 2026-12-03 16:23 [P2-821] added: Checkpoint red: asset_library.test.mjs still expects the hair rows P2-762 dropped (hair_m_slick, 58 crowd kinds) (type bug)
