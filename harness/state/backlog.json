@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-03T13:48:00.440Z",
+  "updated": "2026-12-03T13:48:04.213Z",
   "phases": [
     {
       "id": "P0",
@@ -20804,7 +20804,8 @@
       "attempts": 0,
       "notes": [
         "REVIEW 2026-11-27 (Fable): (1) the frame bake changes the hash: rebuild edges.json, far meshes (shells need the new blocks), planting, the frame store and route fixtures, hashes printed. (2) Rerun planting with shells as buildings: 0 trees or hedges inside a shell (overlap test). (3) Shells use the common shell layers: 0 sync kit loads on stream_far_200, video memory under 1,200 MB at the six views. (4) If lots and shells do not fit one 90 minute run, split: lots as data with a test, then shells and the bake.",
-        "P2-577: real footprints outside the pilot come from P2-579 to P2-581 (after P2-213); the plain masses here are the stand-in until then."
+        "P2-577: real footprints outside the pilot come from P2-579 to P2-581 (after P2-213); the plain masses here are the stand-in until then.",
+        "RP-172: deps P2-474 (fly menu) and P2-375 (PD-02 zone gate) removed: masses do not need either; air views come from the teleport hooks. Added dep P2-951 (families)."
       ],
       "created": "2026-11-26T16:46:11.375Z",
       "model": "opus",
