@@ -2593,3 +2593,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-03 19:24 [P2-826] start (attempt 1): Wear from baked maps (A2): edge wear, dirt in grooves and a foot gradient from scanned grunge, three wear states
 - 2026-12-03 19:24 [P2-825] start (attempt 1): Look-dev stage: a neutral scene and one command that draws an asset sheet in four lights
 - 2026-12-03 19:50 mentor message mmx7n5xvf handled (triage answer): Answered in the terminal: the four phase world plan, three lanes running now (P2-944 lanes, P2-826 baked wear, P2-825 look-dev stage).
+- 2026-12-03 19:51 [P2-944] done: next --lane for cp-trial, blender, world, people; plan order before bug-first inside a lane; LANE_WAITING; lane_tag_rp172.mjs tags the 140 rp172 tasks. Verified: lanes_rp172 and partials tests 16/16, typecheck green, full npm test green (19 min).
