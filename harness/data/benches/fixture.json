@@ -1,0 +1,45 @@
+{
+  "_doc": "P2-794: the test bench of tools/look/bench.mjs (node tools/look/bench.mjs fixture). Two samples, one of each kind, inside the golden corridor. A sample: id (lower case letters and digits), kind (place: at [x, z] world metres and heading, the compass degrees the camera looks along; person: also row, a crowd row of game/data/people/bodies.json, with look, clip, hair, stood at `at` facing the camera), h (the target's height over the ground, place 1.0, person 1.2), photo {file, date, source}, faults (the rows of the before sheet against the photo). punch: the element's punch rows (ELEMENT_FINISH_PLAN.md section 4). The element benches are their own files beside this one.",
+  "element": "fixture",
+  "title": "Bench tool fixture: Chowk sandstone and one crowd man",
+  "punch": [],
+  "samples": [
+    {
+      "id": "s1",
+      "kind": "place",
+      "name": "Chowk sandstone, middle of the Chowk looking west",
+      "at": [
+        1300.0,
+        -4305.0
+      ],
+      "heading": 274,
+      "h": 0.3,
+      "photo": {
+        "file": "harness/design/reference/owner/chandni_chowk_main/07_2026-11-18_157.jpg",
+        "date": "2026-11-18",
+        "source": "owner photo (Anmol), harness/design/reference/owner/OWNER_PHOTOS.md"
+      },
+      "faults": []
+    },
+    {
+      "id": "s2",
+      "kind": "person",
+      "name": "mh_male_o3m in shirt_out on the Chowk paving under a cc_lamp_heritage post",
+      "at": [
+        1302.0,
+        -4305.2
+      ],
+      "heading": 274,
+      "h": 1.2,
+      "row": "mh_male_o3m",
+      "look": "shirt_out",
+      "clip": "idle_e",
+      "photo": {
+        "file": "harness/design/reference/faces/f01.jpg",
+        "date": "2019-12-05",
+        "source": "https://commons.wikimedia.org/wiki/File:20191205_Grupa_dzieci_i_doros%C5%82ych_na_ulicy_Delhi_0746_6774.jpg"
+      },
+      "faults": []
+    }
+  ]
+}
