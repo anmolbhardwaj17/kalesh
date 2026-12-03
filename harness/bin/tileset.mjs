@@ -226,51 +226,69 @@ function provideCompositeLod(dest, source, compositeHash) {
 export const VEG_DIR = 'veg';
 export const VEG_REBAKE = 'npm run vegetation:frame';
 
-/** Does `from`'s frame planting match the frame bake `frameBake`, with every tile file its index lists there? {ok, status: 'ok' | 'missing' | 'stale', tiles, reason}. */
-export function checkVeg(from, frameBake) {
-  const dir = path.join(from, SETS.frame.dir, VEG_DIR);
+// P2-1009: the frame masses (game/world/tiles_frame/masses/, P2-475: the grey building blockout of the frame tiles,
+// `node tools/bake/areas/masses.mjs`, gitignored) travel the same way: index.json carries the frame bake, masses.gd drops
+// masses of another bake with a warning, and a rerun of the pass changes them without a frame rebake (a kept set).
+export const MASSES_DIR = 'masses';
+export const MASSES_REBAKE = 'node tools/bake/areas/masses.mjs';
+/** The per-tile layers of the frame set that copy on their own: folder, rebuild command, what the line calls it, what is missing without it. */
+export const FRAME_LAYERS = {
+  veg: { dir: VEG_DIR, rebake: VEG_REBAKE, label: 'frame planting', what: 'frame planting', without: 'the frame tiles have no verges or trees' },
+  masses: { dir: MASSES_DIR, rebake: MASSES_REBAKE, label: 'frame masses', what: 'frame masses', without: 'the frame tiles have no buildings' },
+};
+
+/** Does `from`'s frame layer (default the planting) match the frame bake `frameBake`, with every tile file its index lists there? {ok, status: 'ok' | 'missing' | 'stale', tiles, reason}. */
+export function checkVeg(from, frameBake, layer = FRAME_LAYERS.veg) {
+  const dir = path.join(from, SETS.frame.dir, layer.dir);
   const idx = readJson(path.join(dir, 'index.json'));
-  if (!idx || typeof idx.tiles !== 'object' || idx.tiles === null) return { ok: false, status: 'missing', tiles: 0, reason: `no frame planting in ${dir}; ${VEG_REBAKE}` };
+  if (!idx || typeof idx.tiles !== 'object' || idx.tiles === null) return { ok: false, status: 'missing', tiles: 0, reason: `no ${layer.what} in ${dir}; ${layer.rebake}` };
   const ids = Object.keys(idx.tiles);
-  if (idx.bakeHash !== frameBake) return { ok: false, status: 'stale', tiles: ids.length, reason: `the frame planting in ${dir} is of frame bake ${idx.bakeHash}, the frame set is ${frameBake}; ${VEG_REBAKE}` };
+  if (idx.bakeHash !== frameBake) return { ok: false, status: 'stale', tiles: ids.length, reason: `the ${layer.what} in ${dir} is of frame bake ${idx.bakeHash}, the frame set is ${frameBake}; ${layer.rebake}` };
   const gone = ids.find((id) => !fs.existsSync(path.join(dir, `${id}.json`)));
-  if (gone !== undefined) return { ok: false, status: 'stale', tiles: ids.length, reason: `the frame planting in ${dir} lacks tile ${gone}.json; ${VEG_REBAKE}` };
+  if (gone !== undefined) return { ok: false, status: 'stale', tiles: ids.length, reason: `the ${layer.what} in ${dir} lacks tile ${gone}.json; ${layer.rebake}` };
   return { ok: true, status: 'ok', tiles: ids.length, reason: `${ids.length} tiles, frame bake ${frameBake}` };
 }
 
 /**
- * Gives `dest` the frame planting of `source` when it is of the frame bake dest carries (provideTiles of the frame set
- * comes first). Never a stop: without it the frame tiles are bare. {ok, status: 'none' | 'kept' | 'copied' | 'missing' |
- * 'stale', tiles, reason}; 'missing' and 'stale' name `npm run vegetation:frame` and are printed as a warning (vegLine).
+ * Gives `dest` the frame layer (default the planting) of `source` when it is of the frame bake dest carries (provideTiles
+ * of the frame set comes first). Never a stop: without it the frame tiles are bare. {ok, status: 'none' | 'kept' |
+ * 'copied' | 'missing' | 'stale', tiles, reason}; 'missing' and 'stale' name the rebuild and are printed as a warning
+ * (vegLine).
  */
-export function provideVeg(dest, source = ROOT) {
+export function provideVeg(dest, source = ROOT, layer = FRAME_LAYERS.veg) {
   const bake = haveTiles(dest, SETS.frame)?.bakeHash;
-  if (!bake) return { ok: true, status: 'none', tiles: 0, reason: 'no frame set here: no frame planting expected' };
-  const here = checkVeg(dest, bake);
+  if (!bake) return { ok: true, status: 'none', tiles: 0, reason: `no frame set here: no ${layer.what} expected` };
+  const here = checkVeg(dest, bake, layer);
   const same = path.resolve(source) === path.resolve(dest);
   if (same) return { ...here, status: here.ok ? 'kept' : here.status };
-  const src = checkVeg(source, bake);
+  const src = checkVeg(source, bake, layer);
   if (!src.ok) {
     // a good copy already in dest survives a source that has none or another bake
-    if (here.ok) return { ...here, status: 'kept', reason: `${here.reason} (the source's planting: ${src.reason})` };
+    if (here.ok) return { ...here, status: 'kept', reason: `${here.reason} (the source's ${layer.what}: ${src.reason})` };
     return here.status === 'stale' ? here : src;
   }
-  const idx = (d) => { try { return fs.readFileSync(path.join(d, SETS.frame.dir, VEG_DIR, 'index.json'), 'utf8'); } catch { return null; } };
+  const idx = (d) => { try { return fs.readFileSync(path.join(d, SETS.frame.dir, layer.dir, 'index.json'), 'utf8'); } catch { return null; } };
   if (here.ok && idx(source) === idx(dest)) return { ...here, status: 'kept' };
-  const target = path.join(dest, SETS.frame.dir, VEG_DIR);
+  const target = path.join(dest, SETS.frame.dir, layer.dir);
   fs.rmSync(target, { recursive: true, force: true });
-  cloneDir(path.join(source, SETS.frame.dir, VEG_DIR), target);
-  const after = checkVeg(dest, bake);
+  cloneDir(path.join(source, SETS.frame.dir, layer.dir), target);
+  const after = checkVeg(dest, bake, layer);
   if (!after.ok) return { ...after, reason: `after the copy: ${after.reason}` };
   return { ...src, status: 'copied' };
 }
 
-/** The line a copy or snapshot prints for a provideVeg result: 'frame planting: copied (<n> tiles)', or a warning naming the rebuild. */
-export function vegLine(r) {
+/** P2-1009: the frame masses of `source` for `dest`, as provideVeg does the planting. */
+export function provideMasses(dest, source = ROOT) { return provideVeg(dest, source, FRAME_LAYERS.masses); }
+
+/** The line a copy or snapshot prints for a provideVeg (or provideMasses) result: '<label>: copied (<n> tiles)', or a warning naming the rebuild. */
+export function vegLine(r, layer = FRAME_LAYERS.veg) {
   if (r.status === 'none') return null;
-  if (r.status === 'copied' || r.status === 'kept') return `frame planting: ${r.status} (${r.tiles} tiles)`;
-  return `frame planting: WARNING ${r.status}: ${r.reason}  <-- the frame tiles have no verges or trees`;
+  if (r.status === 'copied' || r.status === 'kept') return `${layer.label}: ${r.status} (${r.tiles} tiles)`;
+  return `${layer.label}: WARNING ${r.status}: ${r.reason}  <-- ${layer.without}`;
 }
+
+/** P2-1009: the line for a provideMasses result. */
+export function massesLine(r) { return vegLine(r, FRAME_LAYERS.masses); }
 
 /** The baked libraries' store (P2-509, gitignored): entries are read only under their sources' key, so a copy may share it. */
 export const BAKED_DIR = path.join('game', 'world', 'baked', 'lib');

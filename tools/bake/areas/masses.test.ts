@@ -8,7 +8,7 @@ import type { P2 } from '../geom.ts';
 import type { FamiliesDoc, Family, FamilyId } from './families.ts';
 import { infillLots } from './infill.ts';
 import type { Lot } from './infill.ts';
-import { INTERIOR, MASSES, convexOverlap, interiorLots, mainAngle, massDepth, massOfLot, massView, tileRecord } from './masses.ts';
+import { INTERIOR, MASSES, convexOverlap, interiorLots, mainAngle, massDepth, massOfLot, massSolids, massView, tileRecord } from './masses.ts';
 import { F_DECK, F_ROAD, FlagRaster, RingIndex } from './space.ts';
 
 const doc = families as unknown as FamiliesDoc;
@@ -101,6 +101,16 @@ describe('frame masses: one mass per lot', () => {
     const rec = tileRecord(m ? [m] : [], { x: -100, y: 5, z: 50 });
     expect(rec.m[0]?.slice(0, 1)).toEqual([1]);
     expect(rec.m[0]?.slice(4, 6)).toEqual([100, -50]);
+  });
+
+  it('gives the far ring each mass its own grey, not the stand-in cream (P2-1009)', () => {
+    const rec = [1, 0, 20, 0.43, 0, 0, 10, 0, 10, 6, 0, 6];
+    const s = massSolids([rec, [1, 0, 4, 0.36, 20, 0, 30, 0, 30, 6, 20, 6]], { x: 0, y: 0, z: 0 });
+    expect(s.code.length).toBe((s.pos.length / 3) * 2);
+    expect(s.code[0]).toBe(0x6e6e6e);
+    expect(s.code[20 * 2]).toBe(0x5c5c5c);
+    const tall = massSolids([rec, [1, 0, 4, 0.36, 20, 0, 30, 0, 30, 6, 20, 6]], { x: 0, y: 0, z: 0 }, 18);
+    expect(tall.code.length).toBe(20 * 2);
   });
 });
 
