@@ -5,16 +5,26 @@
 // harness/reports/intake/<kind>.json (the Props page shows it). A pass copies the model to
 // game/assets/library/<kind>/<kind>.glb with asset.json (state candidate) and records `intake` on the kind in
 // harness/data/asset_library.json; a fail prints each reason and exits 1. An asset becomes approved only after a critic
-// or the judge scores it in place (asset library state rule, P2-137).
+// or the judge scores it in place (asset library state rule, P2-137). P2-949: the source is the maker class (sourced_model,
+// blender_model, blender_bake); code_model comes in only with --blockout and is never approved; `counts` prints the
+// kinds by maker class.
 const USAGE = `usage: node tools/assets/intake.mjs <model.glb|.gltf|.fbx> --kind <library kind id> --licence <licence>
-         [--source cc0_library|ai_3d|owner_upload|code_model] [--url <source page>] [--author "..."]
-         [--map slot=library_material,...] [--dry] [--json]
+         [--source sourced_model|blender_model|blender_bake|cc0_library|ai_3d|owner_upload|code_model] [--blockout]
+         [--url <source page>] [--author "..."] [--map slot=library_material,...] [--dry] [--json]
+       node tools/assets/intake.mjs counts [--json]
   --kind     the asset library kind (node harness/bin/asset_library.mjs list); parametric kinds are never imported
-  --licence  CC0-1.0, CC-BY-4.0, "owner, <tool> commercial use", ...; CC0-1.0 implies --source cc0_library
-  --url      the source page (needed for cc0_library and ai_3d)
+  --licence  CC0-1.0, CC-BY-4.0, "own work (project)", "owner, <tool> commercial use", ...; CC0-1.0 implies
+             --source cc0_library, CC-BY-4.0 implies sourced_model; a CC-BY model needs its page (--url) and a line
+             in game/data/credits.json whose source names that page
+  --source   the maker class (P2-949): sourced_model (CC0 or CC-BY with its page), blender_model (built in Blender),
+             blender_bake (Blender detail baked onto a code mesh); a .glb stamped by blender_bake.mjs names its own
+  --blockout take a code_model in as a blockout: code is blockout only and never becomes approved
+  --url      the source page (needed for sourced_model, cc0_library, ai_3d and any CC-BY licence)
   --map      material slot names that are not library ids: "Stone=stone_sandstone_red,Metal=metal_painted"
   --dry      judge and write the report, but copy nothing and leave the library alone
   --json     print the report as JSON
+  counts     the kinds of the asset library by maker class (the intake's source when a model passed it, else the
+             kind's source) and the blockout count: the number the world status sheet reads
   exit 0 pass, 1 refused (each reason printed), 2 usage`;
 import fs from 'node:fs';
 import os from 'node:os';
@@ -25,11 +35,11 @@ import { fileURLToPath } from 'node:url';
 import { ROOT, parseArgs, checkCliArgs } from '../../harness/bin/lib.mjs';
 import { resolveGodot } from '../../harness/bin/godot.mjs';
 import { formatLibrary } from '../../harness/bin/asset_library_lib.mjs';
-import { judgeIntake, parseMap, intakeRecord, recordIntake } from './intake_lib.mjs';
+import { judgeIntake, parseMap, intakeRecord, recordIntake, glbMakerStamp, makerCounts } from './intake_lib.mjs';
 
 // real path: Godot warns on a case mismatch when the shell's cwd spells the folder differently
 const HERE = fs.realpathSync.native(path.dirname(fileURLToPath(import.meta.url)));
-const FLAGS = ['kind', 'licence', 'source', 'url', 'author', 'map', 'dry', 'json'];
+const FLAGS = ['kind', 'licence', 'source', 'url', 'author', 'map', 'dry', 'json', 'blockout'];
 const readJ = (f, d) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return d; } };
 const rel = (f) => (path.resolve(f).startsWith(ROOT + path.sep) ? path.relative(ROOT, path.resolve(f)) : path.resolve(f));
 
@@ -37,6 +47,7 @@ export const FILES = {
   library: path.join(ROOT, 'harness', 'data', 'asset_library.json'),
   sizes: path.join(ROOT, 'harness', 'data', 'asset_sizes.json'),
   materials: path.join(ROOT, 'game', 'data', 'materials.json'),
+  credits: path.join(ROOT, 'game', 'data', 'credits.json'),
   reports: path.join(ROOT, 'harness', 'reports', 'intake'),
   assets: path.join(ROOT, 'game', 'assets', 'library'),
 };
@@ -63,9 +74,27 @@ export async function measureModel(file, outGlb = '') {
 
 function out(msg) { console.log(msg); }
 
+/** The counts by maker class as text lines (P2-949). */
+export function countsText(c) {
+  const lines = [`maker classes over ${c.total} kinds (${rel(FILES.library)}; the intake's source when a model passed it, else the kind's source)`];
+  for (const [m, n] of Object.entries(c.byMaker)) lines.push(`  ${m.padEnd(16)} ${n}`);
+  lines.push(`  ${'new makers'.padEnd(16)} ${c.new} (sourced_model, blender_model, blender_bake)`);
+  lines.push(`  ${'blockout'.padEnd(16)} ${c.blockout} (code_model taken in with --blockout, never approved)`);
+  return lines.join('\n');
+}
+
 export async function main(argv) {
-  const args = parseArgs(argv, { booleans: ['dry', 'json'] });
+  const args = parseArgs(argv, { booleans: ['dry', 'json', 'blockout'] });
   const file = args._[0];
+  if (file === 'counts') {
+    const chk = checkCliArgs({ ...args, _: args._.slice(1) }, ['json'], USAGE);
+    if (chk.exit !== null) { out(chk.text); return chk.exit; }
+    const lib = readJ(FILES.library, null);
+    if (!lib) { out(`no asset library at ${rel(FILES.library)}`); return 1; }
+    const c = makerCounts(lib);
+    out(args.json ? JSON.stringify(c, null, 2) : countsText(c));
+    return 0;
+  }
   const chk = checkCliArgs({ ...args, _: args._.slice(1) }, FLAGS, USAGE);
   if (chk.exit !== null) { out(chk.text); return chk.exit; }
   if (!file) { out(`no model file\n\n${USAGE}`); return 2; }
@@ -82,7 +111,10 @@ export async function main(argv) {
   if (!kind) { out(`${args.kind} is not in the asset library: add it with node harness/bin/asset_library.mjs add ${args.kind} --class <class>`); return 1; }
   const materialIds = new Set(Object.keys(readJ(FILES.materials, { materials: {} }).materials || {}));
   const sizes = readJ(FILES.sizes, null);
-  const meta = { licence: args.licence === true ? '' : args.licence, source: args.source === true ? null : args.source, url: args.url === true ? null : args.url, author: args.author === true ? null : args.author };
+  // (P2-949) a .glb stamped by blender_bake.mjs or a Blender build script names its maker class when --source is not given
+  const stamped = ext === '.glb' && (!args.source || args.source === true) ? glbMakerStamp(fs.readFileSync(file)) : null;
+  const meta = { licence: args.licence === true ? '' : args.licence, source: args.source === true || !args.source ? stamped : args.source, url: args.url === true ? null : args.url, author: args.author === true ? null : args.author, blockout: !!args.blockout };
+  const credits = readJ(FILES.credits, { lines: [] });
 
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'kalesh-intake-out-'));
   const converted = ext === '.glb' ? '' : path.join(tmp, `${kind.id}.glb`);
@@ -94,7 +126,7 @@ export async function main(argv) {
     out(`refused: Godot could not import ${file}: ${e.message}`);
     return 1;
   }
-  const verdict = judgeIntake(kind, measure, { meta, map, materialIds, sizes });
+  const verdict = judgeIntake(kind, measure, { meta, map, materialIds, sizes, credits });
   const sha256 = crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex');
   const date = new Date().toISOString();
   const reportFile = path.join(FILES.reports, `${kind.id}.json`);
@@ -107,7 +139,7 @@ export async function main(argv) {
     const metaFile = path.join(dir, 'asset.json');
     const rec = intakeRecord({ verdict, meta, files: [rel(glb)], sha256, date, report: rel(reportFile) });
     fs.writeFileSync(metaFile, `${JSON.stringify({ kind: kind.id, class: kind.class, original: path.basename(file), ...rec }, null, 2)}\n`);
-    recordIntake(lib, kind.id, { ...rec, files: [rel(glb), rel(metaFile)] });
+    recordIntake(lib, kind.id, { ...rec, files: [rel(glb), rel(metaFile)] }, { materialIds });
     lib.count = lib.kinds.length;
     fs.writeFileSync(FILES.library, formatLibrary(lib));
     wrote = [rel(glb), rel(metaFile), rel(FILES.library)];
@@ -118,7 +150,7 @@ export async function main(argv) {
     kind: kind.id, class: kind.class, file: rel(file), sha256, date, engine: measure.engine || null, ok: verdict.ok,
     state: verdict.ok ? (args.dry ? 'would be candidate (dry run)' : 'candidate') : 'refused',
     reasons: verdict.reasons, warnings: verdict.warnings, checks: verdict.checks, measured: verdict.measured, summary: verdict.summary,
-    licence: meta.licence || null, source: verdict.source, sourceUrl: meta.url || null, dry: !!args.dry, wrote,
+    licence: meta.licence || null, source: verdict.source, sourceUrl: meta.url || null, blockout: verdict.blockout, credit: verdict.credit, dry: !!args.dry, wrote,
   };
   fs.mkdirSync(FILES.reports, { recursive: true });
   fs.writeFileSync(reportFile, `${JSON.stringify(report, null, 2)}\n`);

@@ -6,7 +6,9 @@
 // texel density, material slots mapped to library materials, collision, real-world size against the kind's range
 // (harness/data/asset_sizes.json), pivot (base centre on the ground) and axes (+Y up, no mirroring, front -Z when a
 // `front` marker is present). Vehicle kinds get the parts spec of P2-115 when it lands (`VEHICLE_RULES`).
-import { CLASSES, COLLISIONS, specCheck } from '../../harness/bin/asset_library_lib.mjs';
+// P2-949: the licence row also judges the maker class (sourced_model, blender_model, blender_bake; code_model only as
+// a blockout) and asks a CC-BY model for its game/data/credits.json line.
+import { CLASSES, COLLISIONS, SOURCES, SOURCED_LICENCES, MADE_LICENCE, MAKER_CLASSES, specCheck, withState } from '../../harness/bin/asset_library_lib.mjs';
 
 /** (P2-747) the pivot of a facade piece that hangs on a kit bay (asset_library spec.pivot): the bay's foot centre on the wall face. */
 export const WALL_BAY_PIVOT = 'bay foot centre, on the wall face';
@@ -106,20 +108,76 @@ export const VEHICLE_RULES = null;
 const within = (v, [a, b]) => v >= a && v <= b;
 const fmt = (n) => (Math.round(n * 1000) / 1000).toString();
 
-/** Licence and source rules. Returns {source, problems}. */
-export function licenceCheck(kind, { licence, source, url }) {
+/** Is a licence CC-BY (attribution needed)? CC-BY-SA, -NC and -ND are not taken (owner 2026-12-03: CC0 and CC-BY). */
+export const isCcBy = (lic) => /^CC[- ]?BY[- ]?4\.0$/i.test(String(lic || '').trim());
+
+const normUrl = (u) => String(u || '').trim().replace(/[?#].*$/, '').replace(/\/+$/, '').toLowerCase();
+
+/** The credits line (game/data/credits.json `lines`) that names this source page in its `source` (one or more pages,
+ * comma separated), or null. Pure. */
+export function creditFor(url, credits) {
+  const want = normUrl(url);
+  if (!want) return null;
+  for (const line of credits?.lines || []) {
+    const pages = String(line.source || '').split(/[,\s]+/).map(normUrl).filter(Boolean);
+    if (pages.includes(want)) return line;
+  }
+  return null;
+}
+
+/** The maker class a .glb says it was made by: `asset.extras.kalesh_maker`, stamped by tools/assets/blender_bake.mjs
+ * (and by the Blender build scripts), or null. Reads only the JSON chunk. Pure. */
+export function glbMakerStamp(buf) {
+  try {
+    const b = Buffer.isBuffer(buf) ? buf : Buffer.from(buf);
+    if (b.length < 20 || b.toString('ascii', 0, 4) !== 'glTF' || b.toString('ascii', 16, 20) !== 'JSON') return null;
+    const json = JSON.parse(b.toString('utf8', 20, 20 + b.readUInt32LE(12)));
+    const m = json?.asset?.extras?.kalesh_maker;
+    return SOURCES.includes(m) ? m : null;
+  } catch { return null; }
+}
+
+/**
+ * Licence and source rules. `meta` {licence, source, url, author, blockout}; `credits` game/data/credits.json (its
+ * `lines`), needed for a CC-BY licence. Returns {source, problems, credit} (credit: the id of the CC-BY line).
+ * Without --source: CC0-1.0 means cc0_library (as before P2-949), CC-BY-4.0 means sourced_model.
+ */
+export function licenceCheck(kind, { licence, source, url, blockout = false }, { credits = null } = {}) {
   const p = [];
   const lic = licence ? String(licence).trim() : '';
-  const src = source || (lic === 'CC0-1.0' ? 'cc0_library' : null);
+  const src = source || (lic === 'CC0-1.0' ? 'cc0_library' : isCcBy(lic) ? 'sourced_model' : null);
+  const makers = CLASSES[kind.class]?.makers || [];
+  const hasUrl = /^https?:\/\//.test(String(url || ''));
   if (!lic) p.push('no licence recorded: pass --licence (CC0-1.0, CC-BY-4.0, "owner, <tool> commercial use", ...)');
-  if (!src) p.push(`no source: pass --source (${CLASSES[kind.class]?.makers.join(', ')})`);
-  else if (!CLASSES[kind.class]?.makers.includes(src)) p.push(`source ${src} is not allowed for class ${kind.class} (allowed: ${CLASSES[kind.class]?.makers.join(', ')})`);
+  if (!src) p.push(`no source: pass --source (${makers.join(', ')})`);
+  else if (!SOURCES.includes(src)) p.push(`unknown source ${src} (${SOURCES.filter((x) => x !== 'none').join(', ')})`);
+  else if (!makers.includes(src)) p.push(`source ${src} is not allowed for class ${kind.class} (allowed: ${makers.join(', ')})`);
   if (src === 'cc0_library') {
     if (lic && lic !== 'CC0-1.0') p.push(`a CC0 library mesh needs licence CC0-1.0, got "${lic}"`);
-    if (!/^https?:\/\//.test(String(url || ''))) p.push('a CC0 library mesh needs its source page: pass --url https://...');
+    if (!hasUrl) p.push('a CC0 library mesh needs its source page: pass --url https://...');
+  }
+  if (src === 'sourced_model') {
+    if (lic && !SOURCED_LICENCES.includes(lic)) p.push(`a sourced model needs licence ${SOURCED_LICENCES.join(' or ')} (owner 2026-12-03: CC0 and CC-BY only), got "${lic}"`);
+    if (!hasUrl) p.push('a sourced model needs its source page: pass --url https://...');
+  }
+  if ((src === 'blender_model' || src === 'blender_bake') && lic && lic !== MADE_LICENCE && !SOURCED_LICENCES.includes(lic)) {
+    p.push(`a ${src} carries "${MADE_LICENCE}" (made by the project) or the licence of its sourced part (${SOURCED_LICENCES.join(' or ')}), got "${lic}"`);
+  }
+  if ((src === 'blender_model' || src === 'blender_bake') && SOURCED_LICENCES.includes(lic) && !hasUrl) p.push(`a ${src} from a sourced part needs the part's page: pass --url https://...`);
+  // (P2-949) code is blockout only: it comes in only when the caller says so, and never becomes approved
+  if (src === 'code_model' && !blockout) p.push(`code_model is blockout only (owner 2026-12-03): pass --blockout to take it in as a blockout, or bring a ${MAKER_CLASSES.join(', ')}`);
+  if (blockout && src && src !== 'code_model' && src !== 'code_parametric') p.push(`--blockout is for code models only, the source is ${src}`);
+  let credit = null;
+  if (isCcBy(lic)) {
+    if (!hasUrl) p.push('a CC-BY model needs its source page: pass --url https://...');
+    else {
+      const line = creditFor(url, credits);
+      if (!line) p.push(`a CC-BY model needs its credits line: add a line to game/data/credits.json whose source names ${url}`);
+      else credit = line.id || null;
+    }
   }
   if (src === 'ai_3d' && !url) p.push('an AI 3D mesh needs the approved picture or the tool page: pass --url');
-  return { source: src, problems: p };
+  return { source: src, problems: p, credit };
 }
 
 /**
@@ -128,7 +186,7 @@ export function licenceCheck(kind, { licence, source, url }) {
  * harness/data/asset_sizes.json. Returns {ok, reasons, warnings, checks: [{check, ok, value, limit, why}], measured,
  * summary, source}. A reason starts with its check name.
  */
-export function judgeIntake(kind, measure, { meta = {}, map = {}, materialIds = null, sizes = null } = {}) {
+export function judgeIntake(kind, measure, { meta = {}, map = {}, materialIds = null, sizes = null, credits = null } = {}) {
   const checks = [];
   const warnings = [];
   const row = (check, ok, value, limit, why = []) => checks.push({ check, ok, value, limit, why });
@@ -141,8 +199,8 @@ export function judgeIntake(kind, measure, { meta = {}, map = {}, materialIds = 
   }
   if (kind.class === 'parametric') warnings.push(`parametric: judged as its bay module of ${spec.bay.lengthM} m; the game lays the bays along the kind's data`);
   const s = summarize(measure);
-  const lic = licenceCheck(kind, meta);
-  row('licence', lic.problems.length === 0, { licence: meta.licence || null, source: lic.source, url: meta.url || null }, 'licence recorded; source allowed for the class', lic.problems);
+  const lic = licenceCheck(kind, meta, { credits });
+  row('licence', lic.problems.length === 0, { licence: meta.licence || null, source: lic.source, url: meta.url || null, ...(lic.credit ? { credit: lic.credit } : {}), ...(meta.blockout ? { blockout: true } : {}) }, 'licence recorded; source allowed for the class; CC-BY with its credits line; code only as blockout', lic.problems);
 
   // triangles and LODs
   const want = Array.isArray(spec.tris) ? spec.tris : [];
@@ -245,30 +303,37 @@ export function judgeIntake(kind, measure, { meta = {}, map = {}, materialIds = 
   // the library's own spec rule must agree (the same numbers move the kind's state later)
   const lib = specCheck({ spec, measured }, materialIds);
   if (checks.every((c) => c.ok) && !lib.ok) row('library_spec', false, lib.problems, 'asset_library_lib specCheck', lib.problems);
-  return finish(kind, checks, warnings, measured, s, lic.source);
+  if (lic.source === 'code_model' && meta.blockout) warnings.push('blockout: a code model stands in until its sourced, Blender-built or Blender-baked model passes (P2-949); it is never approved');
+  return finish(kind, checks, warnings, measured, s, lic.source, { blockout: lic.source === 'code_model' && !!meta.blockout, credit: lic.credit });
 }
 
-function finish(kind, checks, warnings, measured, summary, source) {
+function finish(kind, checks, warnings, measured, summary, source, extra = {}) {
   const reasons = checks.filter((c) => !c.ok).flatMap((c) => c.why.map((w) => `${c.check}: ${w}`));
-  return { kind: kind.id, class: kind.class, ok: reasons.length === 0, reasons, warnings, checks, measured, summary, source };
+  return { kind: kind.id, class: kind.class, ok: reasons.length === 0, reasons, warnings, checks, measured, summary, source, blockout: !!extra.blockout, credit: extra.credit || null };
 }
 
 /** The intake record kept on the kind in the asset library after a pass (state candidate until judged in place). */
 export function intakeRecord({ verdict, meta, files, sha256, date, report }) {
   return {
     state: 'candidate',
-    stateReason: 'passed the intake; an asset is approved only after a critic or the judge scores it in place',
+    stateReason: verdict.blockout
+      ? 'code_model blockout (P2-949): stands in until a sourced, Blender-built or Blender-baked model passes; never approved'
+      : 'passed the intake; an asset is approved only after a critic or the judge scores it in place',
     source: verdict.source, licence: meta.licence, sourceUrl: meta.url || null, ...(meta.author ? { author: meta.author } : {}),
+    ...(verdict.blockout ? { blockout: true } : {}), ...(verdict.credit ? { credit: verdict.credit } : {}),
     files, sha256, measured: verdict.measured, date, report,
   };
 }
 
-/** Puts the intake record on the kind (refuses an unknown kind). Pure: returns the changed kind. */
-export function recordIntake(lib, id, rec) {
+/** Puts the intake record on the kind (refuses an unknown kind) and derives its state again from the evidence
+ * (P2-949: a code_model blockout record takes an approved kind back to candidate at once, not at the next sync).
+ * Pure: returns the changed kind. */
+export function recordIntake(lib, id, rec, { materialIds = null } = {}) {
   const i = (lib.kinds || []).findIndex((k) => k.id === id);
   if (i < 0) throw new Error(`${id} is not in the asset library`);
-  lib.kinds[i] = { ...lib.kinds[i], intake: rec };
+  lib.kinds[i] = withState({ ...lib.kinds[i], intake: rec }, materialIds);
   return lib.kinds[i];
 }
 
 export { COLLISIONS };
+export { makerCounts, makerOf, isBlockout } from '../../harness/bin/asset_library_lib.mjs';
