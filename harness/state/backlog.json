@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-03T12:33:32.927Z",
+  "updated": "2026-12-03T12:33:37.266Z",
   "phases": [
     {
       "id": "P0",
@@ -30329,8 +30329,8 @@
       "title": "Women's Indian wear round 2 on the people bench: dupatta drape and the kurti, churidar and palazzo",
       "desc": "ELEMENT FINISH (RP-166, element P1 People). Golden corridor x 0.660 to 0.740 km, y 4.620 to 4.800 km plus the Chowk mouth; judged on people bench samples p3 and p4 and the view pd01_chowk_mouth_w. Lane: people (main checkout). Scope: women's Indian garments only, made with the P2-712 authoring path. Punch rows 80 (middle-aged and elder women wear a painted kurta over a tee body: a tee hem ridge shows), 95 (dupatta pleats too regular, the drape stiff and symmetric, dupatta points dip into the kameez) and 96 (the kurti over leggings or jeans, the churidar, the palazzo and the dupatta over one shoulder or the head are not built). P2-715 built the salwar kameez; this is its round 2. Pillar: The city opens up.",
       "accept": [
-        "Bench samples p3 and p4 by day and night: an independent judge or critic scores the garments 7.5 or more, no line under 6",
-        "Close range shots at 1.5 and 3 m: the dupatta hangs unevenly off one shoulder with 0 points inside the kameez; no tee hem ridge under a kurta (rows 80, 95; counts printed)",
+        "Bench samples p3 and p4 by day and night at 3 and 10 m: an independent judge or critic scores the garments 7.5 or more, no line under 6; 1.5 m cells for information (owner 2026-12-03)",
+        "Shots at 3 m: the dupatta hangs unevenly off one shoulder with 0 points inside the kameez; no tee hem ridge under a kurta (rows 80, 95; counts printed); the drape from the cloth settle of P2-832",
         "The kurti, churidar and palazzo are fitted to the adult female rows: 0 skin vertices more than 3 mm outside the cloth in the walk (table printed) and the looks give them a share in the corridor (shares printed from 1,000 draws)",
         "test_mh_dress and golden_pd01_people green, rig/crowd within its budget (printed)",
         "The owner's original complaint view is re-shot at the same camera and passes (kept as a permanent test view)",
