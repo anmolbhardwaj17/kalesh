@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-03T12:29:57.906Z",
+  "updated": "2026-12-03T12:30:01.865Z",
   "phases": [
     {
       "id": "P0",
@@ -31974,7 +31974,7 @@
       "id": "P2-873",
       "phase": "P2",
       "title": "Two-wheeler riders (E2): MakeHuman crowd bodies seated on the bike, posed and exported as a rider set",
-      "desc": "RP-168. Lane: blender (.worktrees/blender, one builder at a time). Owner 2026-12-03: \"also we have to start that blender list on parallel, because if we are doing anything th big game dont do then its a problem man, later on quality will not match\". BLENDER_TASKS.md row E2 (punch row: blocky stand-in riders). Bodies from the people lane's current rows, posed in Blender on the scooter and motorcycle of #29, exported as a rider set the traffic uses. Riders judged at 3 and 10 m. Pillar: The city opens up.",
+      "desc": "RP-168. Lane: blender (.worktrees/blender, one builder at a time). Owner 2026-12-03: \"also we have to start that blender list on parallel, because if we are doing anything th big game dont do then its a problem man, later on quality will not match\". BLENDER_TASKS.md row E2 (punch row: blocky stand-in riders). Bodies from the people lane's current rows, posed in Blender on the scooter and motorcycle of P2-850, exported as a rider set the traffic uses. Riders judged at 3 and 10 m. Pillar: The city opens up.",
       "accept": [
         "Rider set of 4 or more bodies; hands on the grips, feet on the pegs or ground at a stop (3 m shots read)",
         "Traffic uses the set behind a switch; vehicle and people tests green",
