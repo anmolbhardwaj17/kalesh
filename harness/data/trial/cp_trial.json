@@ -190,6 +190,20 @@
       ],
       "ref": "harness/data/zone_views.json CP-01 cp01_colonnade (heading 192, 1.7 m; the target 40 m on at eye height plus 0.5, as zone_views.js and the benchmark pose)",
       "what": "the CP-01 fixed view the trial is centred on"
+    },
+    {
+      "name": "cp_trial_handcart_3m",
+      "eye": [
+        -460.6,
+        -1796.2
+      ],
+      "h": 1.7,
+      "target": [
+        -461.9,
+        -1798.9,
+        0.5
+      ],
+      "what": "(P2-1007) 3 m from the handcart the dressing stands on the footpath outside the parking band (world -461.9, -1798.9, r 144.2, bearing 294.2, the tile -2_-8 dress record), on foot from the footpath side at three quarters: a Blender-made prop (bakedProps) at walk-up range"
     }
   ],
   "hours": [
@@ -202,7 +216,8 @@
         "cp_trial_walk",
         "cp_trial_band",
         "cp_trial_air70",
-        "cp01_colonnade"
+        "cp01_colonnade",
+        "cp_trial_handcart_3m"
       ]
     },
     {
@@ -224,11 +239,17 @@
         "cp_trial_front_10m",
         "cp_trial_walk",
         "cp_trial_band",
-        "cp01_colonnade"
+        "cp01_colonnade",
+        "cp_trial_handcart_3m"
       ]
     }
   ],
   "query": "traffic=on&people=on",
+  "bakedProps": [
+    "handcart",
+    "barricade_water_red"
+  ],
+  "_bakedProps": "(P2-1004, P2-1007) kinds whose Blender-made model the trial draws before approval (game arg --props-baked): the handcart and the water barricades the dressing places in the box",
   "target": {
     "board": "harness/data/target_board.json",
     "entry": "cp01_inner_circle_park"
