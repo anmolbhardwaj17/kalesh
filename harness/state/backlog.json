@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-03T12:31:28.599Z",
+  "updated": "2026-12-03T12:31:33.035Z",
   "phases": [
     {
       "id": "P0",
@@ -4534,12 +4534,13 @@
       "agent": "builder",
       "priority": 1,
       "kind": "mentor",
-      "status": "partial",
+      "status": "skipped",
       "attempts": 1,
       "notes": [
         "Anmol 2026-11-14, quality bar: peak quality, match the real road from photos (add what is missing, remove what is wrong), and never empty. Acceptance adds: (1) side by side of a reference photo and the game at the play camera for at least 3 spots per hero road, read by a verifier; (2) an emptiness check: walking or driving the stretch, no 40 m of frontage without something real (shop, wall, tree, parked vehicle, sign, vendor, furniture) and props per 100 m within the area profile; (3) the look audit (P2-040) lists anything that feels empty as a blocker.",
         "Watch Dogs 2 bar (FIDELITY_BAR.md row 11): today Lutyens and the CP radial sides are open sand. Lawns, hedges, median planting and roundabout gardens are part of this task (ground cover, not only trees); impostors past about 150 m with P2-012; wind sway comes from P2-058's shared wind function. Cost about 0.3 ms with impostors (printed).",
-        "Median planting (oleander, bougainvillea, grass, small trees) coordinates with P2-079."
+        "Median planting (oleander, bougainvillea, grass, small trees) coordinates with P2-079.",
+        "skipped: Replaced by the asset pipeline (RP-168, owner 2026-12-03: 'other taks which ere made becasue of code based things and will be replace,remove them now'): partial whose follow-up P2-102 is code vegetation; trees and plants come from the Blender lane (P2-844, P2-854, P2-874)."
       ],
       "created": "2026-11-13T11:54:41.171Z",
       "started": "2026-11-15T07:39:42.794Z",
