@@ -64,7 +64,8 @@ func test_builds_are_the_models_the_intake_took_in() -> void:
 			continue
 		var s := Kinds.script_of(id)
 		var a := _asset(id)
-		var want: Array = (a.get("measured", {}) as Dictionary).get("tris", [])
+		# (P2-1004) a kind with a Blender-made model keeps its code model's record as `code` (the bake's low)
+		var want: Array = ((a.get("code", a) as Dictionary).get("measured", {}) as Dictionary).get("tris", [])
 		var got := []
 		for lod in (info.lod_m as Array).size():
 			got.append(int((s.call("build", lod) as RefCounted).call("tris")))
@@ -143,6 +144,9 @@ func test_baked_and_cut_kinds_draw_their_maps() -> void:
 		if k.is_empty():
 			t.ok(false, "%s: the model is in the library" % id)
 			continue
+		# (P2-1004) a Blender-made model draws its own baked maps instead (test_blender_made_kinds_draw_their_own_maps)
+		if bool(k.get("own", false)):
+			continue
 		for lod: int in bake.get("lods", []):
 			baked += 1
 			var mesh: Mesh = k.lods[lod]
@@ -173,6 +177,85 @@ func test_baked_and_cut_kinds_draw_their_maps() -> void:
 			t.ok(found, "%s: the panel draws its cut map" % id)
 	t.ok(baked >= 3, "the baked kinds' levels (%d)" % baked)
 	t.ok(Lib.variant("LIB_BAKE").code.replace("#define LIB_BAKE\n#define LIB_BASIS\n", "") == Lib.SURFACE.code, "the bake variant is the library shader with its layer defined")
+
+
+## (P2-1004) A kind whose intake took in a Blender-made model (<kind>_baked.glb, asset.json source blender_bake or
+## blender_model) draws it with its own baked maps (prop_baked.gdshader): every textured slot of every level, its wear
+## states beside it, tagged with the slot's library id; the code model's record stays as `code`.
+func test_blender_made_kinds_draw_their_own_maps() -> void:
+	var own := 0
+	for id: String in Kinds.IDS:
+		if not ResourceLoader.exists(Kinds.baked_path(id)):
+			continue
+		own += 1
+		var a := _asset(id)
+		t.ok(str(a.get("source", "")) in ["blender_bake", "blender_model"], "%s: the baked model came through the intake as a Blender maker (%s)" % [id, a.get("source", "")])
+		t.ok(a.has("code"), "%s: asset.json keeps the code model's record" % id)
+		var k := PropLib.kind(id, true)
+		t.ok(bool(k.get("own", false)) and (k.lods as Array).size() == 3, "%s: drawn from its baked model, three levels" % id)
+		if k.is_empty():
+			continue
+		for lod in (k.lods as Array).size():
+			var mesh: Mesh = k.lods[lod]
+			for sf in mesh.get_surface_count():
+				var m := mesh.surface_get_material(sf) as ShaderMaterial
+				t.ok(m != null and m.shader == PropLib.OWN_SHADER, "%s: level %d surface %d draws its own baked material" % [id, lod, sf])
+				if m == null:
+					continue
+				t.ok(m.get_shader_parameter("albedo_new") is Texture2D and m.get_shader_parameter("albedo_old") is Texture2D, "%s: level %d surface %d has its wear albedos" % [id, lod, sf])
+				t.ok(int(m.get_shader_parameter("states")) == 3 and bool(m.get_shader_parameter("has_rough")), "%s: three wear states with roughness" % id)
+				t.ok(bool(m.get_shader_parameter("has_normal")), "%s: level %d surface %d has its baked normal" % [id, lod, sf])
+				t.ok(Lib.entry(str(Lib.describe(m).get("id", ""))).size() > 0, "%s: level %d surface %d is tagged with a library id" % [id, lod, sf])
+	# (round 2: the handcart at the 2048 px cap is under its texel spec, so the intake refused it)
+	t.ok(own >= 2, "the Blender-made kinds in the library (%d: bollard_striped, barricade_water_red)" % own)
+	# the wear state of a prop is fixed by its place, and the street holds every state near the shares
+	t.ok(PropLib.wear_state(Vector3(12.3, 0.0, -40.1)) == PropLib.wear_state(Vector3(12.3, 0.0, -40.1)), "the same place gives the same wear state")
+	var counts := [0, 0, 0]
+	for i in 3000:
+		counts[PropLib.wear_state(Vector3(float(i % 97) * 1.7, 0.0, float(i / 97) * 2.3))] += 1
+	for s in 3:
+		var share := float(counts[s]) / 3000.0
+		t.ok(absf(share - float(PropLib.WEAR_SHARE[s])) < 0.05, "wear state %s share %.3f near %.2f" % [PropLib.WEAR_STATES[s], share, PropLib.WEAR_SHARE[s]])
+	t.ok(is_equal_approx(PropLib.wear_custom(2).r, 1.0) and is_equal_approx(PropLib.wear_custom(1).r, 0.5) and PropLib.wear_custom(0).r == 0.0, "the custom data picks the state (red 0, 0.5, 1)")
+
+
+## (P2-1004 round 2) The street draws a Blender-made model only once the kind is approved (game/data/props_baked.json)
+## or asked for (--props-baked): a blocked kind with a baked glb places its code model; the look-dev stage's wear item
+## and a request place the bake.
+func test_a_blocked_kind_with_a_bake_places_the_code_model() -> void:
+	var id := "barricade_water_red"
+	t.ok(ResourceLoader.exists(Kinds.baked_path(id)), "%s has a baked model beside the code model" % id)
+	PropLib.set_baked_request(PackedStringArray())
+	t.ok(not PropLib.baked_allowed(id), "%s is not approved, so the street does not draw its bake" % id)
+	var k := PropLib.kind(id)
+	t.ok(not bool(k.get("own", true)), "the street's %s is the code model" % id)
+	var codes := 0
+	for mesh: Mesh in k.lods:
+		for sf in mesh.get_surface_count():
+			var m := mesh.surface_get_material(sf) as ShaderMaterial
+			if m != null and m.shader != PropLib.OWN_SHADER:
+				codes += 1
+	t.ok(codes > 0 and k.lods.size() == 3, "its levels draw the library's code materials (%d surfaces)" % codes)
+	var root := Node3D.new()
+	tree.root.add_child(root)
+	var props := Placer.place(root, [{"id": id, "xf": Transform3D.IDENTITY}, {"id": id, "xf": Transform3D(Basis.IDENTITY, Vector3(3, 0, 0)), "wear": "old"}])
+	var mmis: Array[MultiMeshInstance3D] = []
+	for c: Node in props.get_children():
+		if c is MultiMeshInstance3D:
+			mmis.append(c as MultiMeshInstance3D)
+	t.ok(mmis.size() == 6, "two groups of three levels (%d)" % mmis.size())
+	var plain: MultiMeshInstance3D = mmis[0] if mmis.size() == 6 else null
+	var asked: MultiMeshInstance3D = mmis[3] if mmis.size() == 6 else null
+	t.ok(plain != null and not plain.multimesh.use_custom_data and (plain.multimesh.mesh.surface_get_material(0) as ShaderMaterial).shader != PropLib.OWN_SHADER, "a placed %s with no request draws the code model" % id)
+	t.ok(asked != null and asked.multimesh.use_custom_data, "the look-dev stage's wear item carries its state (%s)" % (asked.name if asked != null else "none"))
+	if asked != null:
+		var am := asked.multimesh.mesh.surface_get_material(0) as ShaderMaterial
+		t.ok(am != null and am.shader == PropLib.OWN_SHADER, "the look-dev stage's wear item draws the bake (%s)" % (am.resource_name if am != null else "null"))
+		# (the headless test renderer keeps no MultiMesh custom data, so the state itself is shown by the look-dev sheet)
+	root.free()
+	PropLib.set_baked_request(PackedStringArray([id]))
+	t.ok(bool(PropLib.kind(id).get("own", false)), "--props-baked=%s draws the bake in the street (the CP trial's request)" % id)
+	PropLib.set_baked_request(PackedStringArray())
 
 
 ## P2-301, WORLD_LOGIC.md "Coplanar layers": no level of a kind has two faces within a layer step (4 mm) in one plane

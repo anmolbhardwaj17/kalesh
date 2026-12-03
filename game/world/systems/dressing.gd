@@ -170,8 +170,11 @@ func prepare(tile: Dictionary) -> Variant:
 			if not cell_of.has(c):
 				cell_of[c] = []
 			(cell_of[c] as Array).append(xf)
+		# (P2-1004) a Blender-made kind's rows carry its wear state as custom data (16 floats a row, else 12)
+		var own := bool(kd.get("own", false))
+		var stride := 16 if own else 12
 		var buf := PackedFloat32Array()
-		buf.resize(xfs.size() * 12)
+		buf.resize(xfs.size() * stride)
 		var cells := PackedFloat32Array()  # per cell (CELL_F): start, count, min x, min z, max x, max z, mean y, min y, max y
 		var i := 0
 		for c: Vector2i in cell_of:
@@ -184,7 +187,10 @@ func prepare(tile: Dictionary) -> Variant:
 			var start := i
 			for xf: Transform3D in list:
 				var b := xf.basis
-				var o := i * 12
+				var o := i * stride
+				if own:
+					var wc := PropLib.wear_custom(PropLib.wear_state(tile.origin + xf.origin))
+					buf[o + 12] = wc.r; buf[o + 13] = wc.g; buf[o + 14] = wc.b; buf[o + 15] = wc.a
 				buf[o] = b.x.x; buf[o + 1] = b.y.x; buf[o + 2] = b.z.x; buf[o + 3] = xf.origin.x
 				buf[o + 4] = b.x.y; buf[o + 5] = b.y.y; buf[o + 6] = b.z.y; buf[o + 7] = xf.origin.y
 				buf[o + 8] = b.x.z; buf[o + 9] = b.y.z; buf[o + 10] = b.z.z; buf[o + 11] = xf.origin.z
@@ -199,6 +205,7 @@ func prepare(tile: Dictionary) -> Variant:
 		for lod in (kd.lods as Array).size():
 			var mm := MultiMesh.new()
 			mm.transform_format = MultiMesh.TRANSFORM_3D
+			mm.use_custom_data = own
 			mm.mesh = night_of[k].lods[lod] if _shut and night_of.has(k) else kd.lods[lod]
 			mm.instance_count = xfs.size()
 			mm.buffer = buf
@@ -216,7 +223,7 @@ func prepare(tile: Dictionary) -> Variant:
 		var ends := PackedFloat32Array(kd.lod_m)
 		for e in ends.size():
 			ends[e] = minf(ends[e] * (LEVEL_SCALE if e < ends.size() - 1 else 1.0), FAR_CAP_M)
-		part.banded.append({"kind": k, "mms": mms, "rows": buf, "cells": cells, "band": bands, "ends": ends, "reach": reach})
+		part.banded.append({"kind": k, "stride": stride, "mms": mms, "rows": buf, "cells": cells, "band": bands, "ends": ends, "reach": reach})
 	for l: Array in rec.get("life", []):
 		part.life += 1
 		var lk := str(l[0])
@@ -421,24 +428,25 @@ func _band_part(part: Dictionary, cam: Vector3) -> void:
 			continue
 		g.band = bands
 		var rows: PackedFloat32Array = g.rows
+		var stride := int(g.get("stride", 12))
 		for lod in (g.mms as Array).size():
 			var buf := PackedFloat32Array()
 			var sel := PackedInt32Array()
 			for k in bands.size():
 				if bands[k] == lod:
 					var o := k * CELL_F
-					var a := int(cells[o]) * 12
-					buf.append_array(rows.slice(a, a + int(cells[o + 1]) * 12))
+					var a := int(cells[o]) * stride
+					buf.append_array(rows.slice(a, a + int(cells[o + 1]) * stride))
 					sel.append(k)
 			var mm: MultiMesh = g.mms[lod]
-			var n := buf.size() / 12
+			var n := buf.size() / stride
 			mm.visible_instance_count = 0
 			if n > 0:
 				# the box the level is culled by: only its drawn cells (P2-296). The engine's own box spans every row
 				# of the buffer, the unused ones too (zero rows at the tile origin), so a level kept every tile's
 				# node in the view and its shadow pass: about a third of the dressing's draw calls at the Chowk mouth
 				mm.custom_aabb = drawn_box(cells, sel, g.reach)
-				buf.resize(mm.instance_count * 12)
+				buf.resize(mm.instance_count * stride)
 				mm.buffer = buf
 			mm.visible_instance_count = n
 			var mi: Variant = (g.mis as Array)[lod]
@@ -476,12 +484,13 @@ func stalls_near(at: Vector2, r: float) -> Array:
 			if not k.begins_with("stall_tarp"):
 				continue
 			var rows: PackedFloat32Array = g.rows
-			for i in rows.size() / 12:
-				var x := o.x + rows[i * 12 + 3]
-				var z := o.z + rows[i * 12 + 11]
+			var sd := int(g.get("stride", 12))
+			for i in rows.size() / sd:
+				var x := o.x + rows[i * sd + 3]
+				var z := o.z + rows[i * sd + 11]
 				if Vector2(x, z).distance_to(at) <= r:
 					var drawn := str(Kinds.script_of(k).get_script_constant_map().get("NIGHT", k)) if _shut and night_of.has(k) else k
-					out.append([drawn, x, z, atan2(-rows[i * 12 + 2], rows[i * 12 + 10]), o.y + rows[i * 12 + 7]])
+					out.append([drawn, x, z, atan2(-rows[i * sd + 2], rows[i * sd + 10]), o.y + rows[i * sd + 7]])
 	return out
 
 

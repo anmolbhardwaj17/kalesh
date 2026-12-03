@@ -57,7 +57,9 @@ import { ROOT, parseArgs, checkCliArgs } from '../../harness/bin/lib.mjs';
 import { resolveGodot } from '../../harness/bin/godot.mjs';
 import { formatLibrary } from '../../harness/bin/asset_library_lib.mjs';
 import { judgeIntake, parseMap, intakeRecord, recordIntake, glbMakerStamp, makerCounts } from './intake_lib.mjs';
-import { rangeLine, exceptionsProblems } from './base_colour_lib.mjs';
+import { rangeLine, exceptionsProblems, textureRange, OWN_MAKERS } from './base_colour_lib.mjs';
+import { capGlbImages } from './atlas_fill.mjs';
+import { finishMap } from './atlas_fill.mjs';
 import { auditLibrary, auditText } from './base_colour_audit.mjs';
 import { recordLookdev } from './lookdev_lock.mjs';
 import { lookdevStatus, statusText } from './lookdev_lock_lib.mjs';
@@ -103,6 +105,55 @@ export async function measureModel(file, outGlb = '') {
   } finally {
     fs.rmSync(proj, { recursive: true, force: true });
   }
+}
+
+// (P2-1004) The wear states of a Blender bake (blender_bake.mjs --wear): maps beside the glb, copied into the library
+// beside the baked model as WebP of at most WEAR_SIDE px a side (the game picks a state per instance).
+export const WEAR_STATES = ['new', 'used', 'old'];
+const WEAR_SIDE = 2048;
+const JUDGE_SIDE = 256;
+
+/** The wear maps beside a baked glb: [{state, albedo, roughness}] for every state whose albedo is there. */
+export function wearMaps(glb, kindId) {
+  const dir = path.dirname(path.resolve(glb));
+  return WEAR_STATES.map((state) => ({ state, albedo: path.join(dir, `${kindId}_albedo_${state}.png`), roughness: path.join(dir, `${kindId}_roughness_${state}.png`) }))
+    .filter((w) => fs.existsSync(w.albedo)).map((w) => ({ ...w, roughness: fs.existsSync(w.roughness) ? w.roughness : null }));
+}
+
+/** The base colour rows of the wear states (each albedo judged where the bake's own albedo is opaque: on the model). */
+export async function wearRanges(glb, kindId) {
+  const maps = wearMaps(glb, kindId);
+  if (!maps.length) return [];
+  const { default: sharp } = await import('sharp');
+  const px = async (f) => (await sharp(f).ensureAlpha().resize(JUDGE_SIDE, JUDGE_SIDE, { kernel: 'nearest' }).raw().toBuffer());
+  const base = path.join(path.dirname(path.resolve(glb)), `${kindId}_albedo.png`);
+  const mask = fs.existsSync(base) ? await px(base) : null;
+  const rows = [];
+  for (const w of maps) {
+    const r = textureRange(`wear ${w.state}`, await px(w.albedo), mask);
+    if (r) rows.push(r);
+  }
+  return rows;
+}
+
+/** Copies the wear maps into the library folder `dir` (WebP, at most WEAR_SIDE a side, the empty atlas filled from
+ * the islands around it so far mips show no black seams; atlas_fill.mjs). Returns the written files. */
+async function copyWear(maps, dir, kindId, glb) {
+  const { default: sharp } = await import('sharp');
+  const base = path.join(path.dirname(path.resolve(glb)), `${kindId}_albedo.png`);
+  const mask = fs.existsSync(base) ? base : null;
+  const wrote = [];
+  for (const w of maps) {
+    for (const [part, src] of [['albedo', w.albedo], ['roughness', w.roughness]]) {
+      if (!src) continue;
+      const f = path.join(dir, `${kindId}_${part}_${w.state}.webp`);
+      const { data, info } = await finishMap(src, mask, WEAR_SIDE);
+      const img = sharp(data, { raw: info });
+      await (part === 'albedo' ? img.removeAlpha().webp({ quality: 92 }) : img.greyscale().webp({ quality: 92 })).toFile(f);
+      wrote.push(f);
+    }
+  }
+  return wrote;
 }
 
 function out(msg) { console.log(msg); }
@@ -195,17 +246,28 @@ export async function main(argv) {
   const credits = readJ(FILES.credits, { lines: [] });
 
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'kalesh-intake-out-'));
-  const converted = ext === '.glb' ? '' : path.join(tmp, `${kind.id}.glb`);
+  let converted = ext === '.glb' ? '' : path.join(tmp, `${kind.id}.glb`);
+  // (P2-1004) a Blender-made glb enters with its embedded maps at most WEAR_SIDE a side and its empty atlas filled
+  if (OWN_MAKERS.includes(meta.source) && ext === '.glb') {
+    const before = fs.statSync(file).size;
+    const capped = await capGlbImages(fs.readFileSync(file), WEAR_SIDE);
+    converted = path.join(tmp, `${kind.id}.glb`);
+    fs.writeFileSync(converted, capped.buf);
+    out(`maps     ${capped.images.map((i) => `${i.name} ${i.from.join('x')} to ${i.to.join('x')}`).join(', ')}; glb ${(before / 1e6).toFixed(2)} MB to ${(capped.buf.length / 1e6).toFixed(2)} MB`);
+  }
   let measure;
   try {
-    measure = await measureModel(file, converted);
+    measure = ext === '.glb' && converted ? await measureModel(converted) : await measureModel(file, converted);
   } catch (e) {
     fs.rmSync(tmp, { recursive: true, force: true });
     out(`refused: Godot could not import ${file}: ${e.message}`);
     return 1;
   }
   const colour = colourInputs();
-  const verdict = judgeIntake(kind, measure, { meta, map, materialIds, sizes, credits, materials: colour.materials, exceptions: colour.exceptions });
+  // (P2-1004) a Blender-made model is taken in beside the code model with its wear maps, judged on its baked textures
+  const own = OWN_MAKERS.includes(meta.source) && ext === '.glb';
+  const wear = own ? await wearRanges(file, kind.id) : [];
+  const verdict = judgeIntake(kind, measure, { meta, map, materialIds, sizes, credits, materials: colour.materials, exceptions: colour.exceptions, wearRanges: wear });
   for (const p of colour.problems) verdict.warnings.push(`base colour exceptions: ${p}`);
   const sha256 = crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex');
   const date = new Date().toISOString();
@@ -214,15 +276,20 @@ export async function main(argv) {
   if (verdict.ok && !args.dry) {
     const dir = path.join(FILES.assets, kind.id);
     fs.mkdirSync(dir, { recursive: true });
-    const glb = path.join(dir, `${kind.id}.glb`);
-    fs.copyFileSync(converted || file, glb);
+    const glb = path.join(dir, own ? `${kind.id}_baked.glb` : `${kind.id}.glb`);
     const metaFile = path.join(dir, 'asset.json');
-    const rec = intakeRecord({ verdict, meta, files: [rel(glb)], sha256, date, report: rel(reportFile) });
-    fs.writeFileSync(metaFile, `${JSON.stringify({ kind: kind.id, class: kind.class, original: path.basename(file), ...rec }, null, 2)}\n`);
-    recordIntake(lib, kind.id, { ...rec, files: [rel(glb), rel(metaFile)] }, { materialIds });
+    // (P2-1004) the code model's record stays as `code`: it is still the bake's low and the tests' build
+    const prev = readJ(metaFile, null);
+    const code = own ? (prev?.code || (prev && !OWN_MAKERS.includes(prev.source) ? { source: prev.source, files: prev.files, sha256: prev.sha256, measured: prev.measured, date: prev.date } : null)) : null;
+    fs.copyFileSync(converted || file, glb);
+    const extra = own ? await copyWear(wearMaps(file, kind.id), dir, kind.id, file) : [];
+    const files = [glb, ...extra].map(rel);
+    const rec = intakeRecord({ verdict, meta, files, sha256, date, report: rel(reportFile) });
+    fs.writeFileSync(metaFile, `${JSON.stringify({ kind: kind.id, class: kind.class, original: path.basename(file), ...rec, ...(code ? { code } : {}) }, null, 2)}\n`);
+    recordIntake(lib, kind.id, { ...rec, files: [...files, rel(metaFile)] }, { materialIds });
     lib.count = lib.kinds.length;
     fs.writeFileSync(FILES.library, formatLibrary(lib));
-    wrote = [rel(glb), rel(metaFile), rel(FILES.library)];
+    wrote = [...files, rel(metaFile), rel(FILES.library)];
   }
   fs.rmSync(tmp, { recursive: true, force: true });
   const report = {

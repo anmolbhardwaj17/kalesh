@@ -80,6 +80,18 @@ static func model_path(id: String) -> String:
 	return "%s%s/%s.glb" % [LIBRARY, id, id]
 
 
+## (P2-1004) The Blender-made model the intake took in beside the code model (a blender_bake or blender_model glb that
+## draws its own baked material; prop_library.gd prefers it). The code model stays the bake's low and the tests' build.
+static func baked_path(id: String) -> String:
+	return "%s%s/%s_baked.glb" % [LIBRARY, id, id]
+
+
+## (P2-1004) A wear state's map of a Blender-made model ("albedo" or "roughness"; state new, used or old), as the
+## intake wrote it beside the baked model.
+static func wear_path(id: String, part: String, state: String) -> String:
+	return "%s%s/%s_%s_%s.webp" % [LIBRARY, id, id, part, state]
+
+
 ## A baked map of a kind's level ("n" or "m"), or its cut map (`lod` -1, part "cut").
 static func map_path(id: String, lod: int, part: String) -> String:
 	if lod < 0:

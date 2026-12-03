@@ -134,8 +134,10 @@ export const xmlEscape = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&a
 
 // (P2-830) The library kind of an asset id: a Blender bake id <kind>__bake[_<state>] names its kind.
 export const BAKE_RE = /^([a-z0-9_]+?)__bake(?:_(new|used|old))?$/;
+// (P2-1004) <kind>__wear_<new|used|old>: the library's Blender-made model of the kind, drawn in that wear state.
+export const WEAR_RE = /^([a-z0-9_]+?)__wear_(new|used|old)$/;
 export function kindOf(id) {
-  const m = BAKE_RE.exec(String(id));
+  const m = BAKE_RE.exec(String(id)) || WEAR_RE.exec(String(id));
   return m ? m[1] : String(id);
 }
 export function bakeOf(id) {
