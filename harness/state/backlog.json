@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-03T19:27:56.578Z",
+  "updated": "2026-12-03T19:28:04.850Z",
   "phases": [
     {
       "id": "P0",
@@ -31057,7 +31057,7 @@
       "agent": "builder",
       "priority": 2,
       "kind": "feature",
-      "status": "doing",
+      "status": "partial",
       "attempts": 1,
       "notes": [],
       "created": "2026-12-03T12:18:34.298Z",
@@ -31065,7 +31065,16 @@
       "look": false,
       "order": 150,
       "lane": "cp-trial",
-      "started": "2026-12-03T17:54:31.622Z"
+      "started": "2026-12-03T17:54:31.622Z",
+      "partial": {
+        "at": "2026-12-03T19:28:04.825Z",
+        "reason": "Every row measured over the quiet load limit (5.3 to 28) with three lanes running; the GPU ballast swings up to 70 percent with load, so the owner's line call waits for the quiet remeasure",
+        "followup": "P2-1006",
+        "lane": "cp-trial"
+      },
+      "summary": "frameline.mjs and four frame_line scenarios write GPU p95, game CPU p95, calls, triangles and load per view and hour; CP front at 19:30 5.26 ms GPU, 1030 calls (6.74 ms and 2470 calls left under 12 ms and 3,500), golden views 11 to 15 ms; light-cal cost within noise. Verified: frameline tests, npm test green on the branch (vitest 3468, Godot 679), 0 console errors.",
+      "done": "2026-12-03T19:28:04.825Z",
+      "commit": "66d36ea6c"
     },
     {
       "id": "P2-830",

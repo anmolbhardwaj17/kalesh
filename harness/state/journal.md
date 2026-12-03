@@ -2800,3 +2800,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-04 00:37 mentor message mmx7xfup2 handled (triage answer): Answered in the terminal: today's plan per lane in plain words (world: cache fix, status sheet, road set, grey blockout, traffic; Blender: baked props in game, then road props; CP trial: frame cost, then the CP colonnade kit).
 - 2026-12-04 00:57 [P2-1006] added: Frame line remeasure in a quiet window (load 4 or less), before the owner's line call (type tooling)
 - 2026-12-04 00:57 [P2-1006] tagged: lane cp-trial, look auto
+- 2026-12-04 00:58 [P2-829] partial: Every row measured over the quiet load limit (5.3 to 28) with three lanes running; the GPU ballast swings up to 70 percent with load, so the owner's line call waits for the quiet remeasure (follow-up P2-1006, lane cp-trial)
