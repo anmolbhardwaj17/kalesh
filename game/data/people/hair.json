@@ -11,7 +11,7 @@
     {"id": "f_braid", "pack": "hair01", "asset": "elvs_french_braid_variation", "licence": "CC0", "author": "Elvaerwyn", "sex": "f", "what": "long single braid", "tris": 3600, "share": {"young": 0.45, "adult": 0.4, "elder": 0.3}},
     {"id": "f_bun", "pack": "hair01", "asset": "rehmanpolanski_hair_bun_brown", "licence": "CC0", "author": "RehmanPolanski", "sex": "f", "what": "low bun", "tris": 3600, "share": {"young": 0.25, "adult": 0.4, "elder": 0.7}},
     {"id": "f_long", "pack": "hair03", "asset": "punkduck_alpha7_long", "licence": "CC-BY", "author": "punkduck", "sex": "f", "fx": [1.0, 0.0, 1.0, 0.0], "what": "long hair worn open, share 0 since P2-762 (ragged card hem at 1.5 m, critic 6.5; an authored long-hair piece comes with P2-712) (round 2: in place of the ponytail; the packs' ponytails are spiky cards, culturalibre_hair_13, or a half up topknot, culturalibre_hair_11)", "share": {"young": 0.0, "adult": 0.0, "elder": 0.0}},
-    {"id": "f_bob", "pack": "hair01", "asset": "toigo_blunt_bob", "licence": "CC0", "author": "MargaretToigo", "sex": "f", "fx": [0.8, 1.0, 0.62, 0.25], "what": "shoulder bob", "share": {"young": 0.3, "adult": 0.2, "elder": 0.0}},
+    {"id": "f_bob", "pack": "hair01", "asset": "toigo_blunt_bob", "licence": "CC0", "author": "MargaretToigo", "sex": "f", "fx": [0.8, 1.0, 0.62, 0.32], "what": "shoulder bob", "share": {"young": 0.3, "adult": 0.2, "elder": 0.0}},
     {"id": "f_kid", "pack": "hair01", "asset": "elvs_double_mh_braid", "licence": "CC0", "author": "Elvaerwyn", "sex": "f", "what": "a girl's two plaits", "kid": true, "tris": 3600, "share": {}}
   ]
 }

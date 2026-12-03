@@ -265,6 +265,16 @@ void vertex() {
 		v0.x *= 1.0 - ce;
 		v0.z = head_z + (v0.z - head_z) * (1.0 - ce);
 		v0.y += ce * 0.12;
+		// P2-793: the back of the style swells out over the back of the skull between the crown and the curl, so a
+		// bob reads as a rounded mass from behind, not a flat shell (critic: "back is still a smooth shell")
+		float back = smoothstep(0.0, 0.05, head_z - v0.z);
+		float mid = sin(3.14159 * clamp(UV.y / max(hfx.z + 0.15, 0.3), 0.0, 1.0));
+		v0.z -= back * mid * hfx.w * 0.05;
+		// and its lower part comes in toward the neck at the sides, so the outline from behind is a rounded U, not a
+		// square box with a blunt flat hem (from the temples, 10 cm under the crown, to the hem, 20 cm under it: at most
+		// 0.6 x curl narrower)
+		float low = smoothstep(head_top - 0.1, head_top - 0.21, v0.y);
+		v0.x *= 1.0 - low * back * hfx.w * 0.6;
 	}
 #endif
 	// P2-705 round 2: the teeth and tongue (dressed slots 9 and 10) sit 5 mm further back and 1.5 mm lower than the
@@ -384,6 +394,9 @@ void vertex() {
 	// a screen derivative is flat a triangle, both draw the light in facets): from the crown out and down, posed
 	vec3 sd = v0 - vec3(0.0, head_top - 0.03, head_z - 0.03);
 	sd.y = min(sd.y, 0.0) - 0.06;
+	// P2-793: on the crown the radial direction runs out (straight down, across the normal), and the sheen drew one
+	// highlight dot there: the crown's strands lie back from the brow
+	sd.z -= 0.035;
 	sd = normalize(sd);
 	BINORMAL = normalize(vec3(dot(r0.xyz, sd), dot(r1.xyz, sd), dot(r2.xyz, sd)));
 	TANGENT = normalize(cross(BINORMAL, NORMAL));
@@ -409,8 +422,13 @@ vec3 skin_of(vec3 base, vec4 lay, vec2 uv, float dist, out float rough, out vec2
 	float tan_k = 0.0;
 	float blush_k = 0.0;
 	float sheen_k = 0.0;
+	// P2-793: the tan of the face and neck fades down the neck onto the chest by height, the same on both sides of the
+	// head and torso regions' border: the border follows triangles (a region is a per vertex value), so the 35 percent
+	// tan stopping at it drew angular dark patches on the neck and the chest in a scoop neck (critic: crowd_man_a "dark
+	// crease patches on neck and chest that look like stains")
+	float neck_tan = smoothstep(h * 0.75, h * 0.845, p.y);
 	if (is_region(0.0)) {
-		tan_k = 1.0;
+		tan_k = neck_tan;
 		float eye = h * 0.92;
 		float ax = abs(p.x);
 		float front = smoothstep(0.02, 0.06, p.z);
@@ -425,6 +443,8 @@ vec3 skin_of(vec3 base, vec4 lay, vec2 uv, float dist, out float rough, out vec2
 		sheen_k = max(brow, nose) * front;
 	} else if (is_region(4.0)) {
 		tan_k = 1.0;
+	} else if (is_region(1.0) || is_region(2.0)) {
+		tan_k = neck_tan;
 	} else if (is_region(3.0)) {
 		if (rest.w > 9.5 && skin_sleeve.y < -0.1) {
 			float along = dot(vec2(abs(p.x), p.y), skin_sleeve.xy);
@@ -463,6 +483,10 @@ void fragment() {
 	float fine = clamp((t.r - band) * 2.0 + 1.0, 0.0, 2.0);
 	float skf = clamp((fine - 0.2) * 0.95, 0.0, 1.35);
 	float a = t.a * mix(1.0, sk, tip) - 0.22 * tip * tip - end * (1.15 - 0.8 * skf);
+	// P2-793: flyaways. Where the view grazes the outer cards (the outline of the head) the gaps between the strands
+	// open, so the outline breaks into loose strands, not a moulded cap's clean edge (critic: "no flyaways")
+	float edge = smoothstep(0.82, 0.98, 1.0 - abs(dot(NORMAL, VIEW)));
+	a -= edge * (1.25 - skf) * 0.42;
 	float fw = max(fwidth(a), 1e-3);
 	a = clamp((a - 0.5 - thin) / fw * 0.5 + 0.5, 0.0, 1.0);
 	vec3 hc = look(1).rgb;
@@ -482,8 +506,12 @@ void fragment() {
 	// slight value variation from card to card and along the length (one colour pot reads as a moulded shell); a
 	// light colour keeps it smaller (a broad patch on white reads as dirt)
 	float vary = 1.0 + (0.07 * sin(UV.x * 41.0 + UV.y * 5.0) + 0.04 * sin(UV.x * 113.0 - UV.y * 17.0)) * (1.0 - 0.6 * light_k);
-	float lo = mix(0.5, 0.5, light_k);
-	float hi = mix(1.45, 1.18, light_k);
+	// P2-793: white keeps less of the strands' contrast than grey (its map's strands read as a ripple, critic: "white
+	// is slightly wavy, a ripple pattern"); grey keeps its salt and pepper
+	float white_k = smoothstep(0.26, 0.4, hl);
+	sc = mix(sc, 0.5 + (sc - 0.5) * 0.55, white_k);
+	float lo = mix(0.5, 0.74, white_k);
+	float hi = mix(1.45, mix(1.18, 1.1, white_k), light_k);
 	vec3 base = hc;
 	// a dyed colour (henna, texel 12 b its wearer's natural luma, set apart from the drawn one) grows out at the
 	// root: the first stretch of each card keeps the natural colour (critic: "no root fade", "no roots")
@@ -501,6 +529,14 @@ void fragment() {
 	// TANGENT; the strand direction is set in vertex(), smooth over the head), so the light lies on the hair as a soft
 	// band, the sheen of oiled Delhi hair, not the flat matte of round 2; kept low so the sky does not paint it blue
 	vec3 along = normalize(BINORMAL - NORMAL * dot(BINORMAL, NORMAL) + vec3(0.0, 1e-4, 0.0));
+	// P2-793: the strands' own normals. Each strand is a round fibre and each clump of them is turned a little from
+	// its neighbour, so the sheen breaks into strands and clumps, not one smooth band and a dot on a moulded cap
+	// (critic: black hair "a smooth moulded helmet", "one root gloss band"): the normal tilts across the strands by
+	// the strand map over its mip (a bright strand one way, a gap the other) and by the map's broad bands (the
+	// clumps). Both values are already read above: no texture fetch is added, a few ALU per hair pixel.
+	vec3 across = normalize(cross(along, NORMAL));
+	float tilt = (fine - 1.0) * 0.55 + (band - 0.5) * 0.6 + 0.12 * sin(UV.x * 57.0 + UV.y * 9.0);
+	NORMAL = normalize(NORMAL + across * tilt * (1.0 - 0.5 * light_k));
 	BINORMAL = along;
 	TANGENT = normalize(cross(along, NORMAL));
 	ANISOTROPY = 0.5;
@@ -511,6 +547,8 @@ void fragment() {
 	// the thinning tips catch less of it (round 1 lit the long hem in the low sun like bleached ends); a light colour
 	// takes a little more (its albedo outweighs the sky's blue in it; critic: grey and white "flat at day")
 	SPECULAR = mix(0.22, 0.32, light_k) * (1.0 - 0.7 * max(tip, end));
+	// P2-793: the gloss lies on the strands, not between them (the gaps are matte): dark hair's sheen in streaks
+	SPECULAR *= mix(mix(0.3, 1.15, smoothstep(0.55, 1.45, fine)), 1.0, light_k);
 	// round 3: the strands' edge (critic: "dark mass at day", "hair still dark at day"): where the view grazes the
 	// hair, a pixel holds the lit sides of many strands and the light they scatter forward, so the outline reads
 	// lighter than the mass (a sheen lobe, as on cloth; it scales with the light that reaches it, none at night)
