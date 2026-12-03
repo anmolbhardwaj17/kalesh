@@ -2235,7 +2235,28 @@
       "msg": "mmx7kc99c",
       "text": "Apply the Fable flow audit and world plan (harness/design/audits/2026-12-03_FLOW_AUDIT_AND_WORLD_PLAN.md): enforcement fixes and the world-first task order (owner 2026-12-03)",
       "at": "2026-12-03T13:01:04.137Z",
-      "status": "open"
+      "status": "done",
+      "done": {
+        "at": "2026-12-03T13:52:35.379Z",
+        "by": "planner",
+        "note": "Flow audit A.5 and C.6 applied with the owner's answers (FOUR PHASE WORLD PLAN, c7eb83a79). Added P2-944 to P2-995: enforcement E1 to E7 (E8 applied by the orchestrator), style catalogue, status sheet, road set data, family kit boards, Blender pieces and test fronts for K1 to K5, traffic and people rings, roofs, light and air, cost pass, 12 district checks, refinement plan. Blender lane runs with no gap: A2 and A3, then road props with one family piece after every two. Unparked 21 whole map tasks from P2X into P2 (world lane). Held behind P2-863: six people look rounds and eleven golden street pieces. Skipped as merged: P2-859 into P2-958, P3-025 into P2-958 and P2-961. Lane lists in harness/state/plan_RP168.json rp172.lanes; P2-944 tags them.",
+        "tasks": [
+          "P2-944",
+          "P2-945",
+          "P2-946",
+          "P2-947",
+          "P2-948",
+          "P2-949",
+          "P2-950",
+          "P2-951",
+          "P2-956",
+          "P2-957",
+          "P2-958",
+          "P2-959",
+          "P2-475",
+          "P2-213"
+        ]
+      }
     },
     {
       "id": "RP-173",
