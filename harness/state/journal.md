@@ -2502,3 +2502,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-03 19:14 [P2-981] tagged: lane auto, look false
 - 2026-12-03 19:14 [P2-982] tagged: lane auto, look false
 - 2026-12-03 19:14 mentor message mmx7lwny7 handled (triage answer): Will tell you in the terminal the moment the planner and the P2-824 merge are both done.
+- 2026-12-03 19:15 [P2-859] skipped: RP-172 G1: merged into P2-958 (traffic ring 1); the CP trial's traffic and walkers come from the ring system (P2-958, P2-960), not a third hand made zone
