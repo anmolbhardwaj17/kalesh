@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Agents now (owner 2026-11-14): who is working, one line each, shown on the dashboard overview page.
-//   node harness/bin/agents.mjs set <name> --lane <main|map|cars|prep|lane2|verify|verify2> --role <builder|verifier|helper> --task <id> --what "<one line>"
+//   node harness/bin/agents.mjs set <name> --lane <main|map|cars|prep|lane2|verify|verify2|cp-trial|blender|world|people> --role <builder|verifier|helper> --task <id> --what "<one line>"
 //   node harness/bin/agents.mjs clear <name>
 //   node harness/bin/agents.mjs list
 //   node harness/bin/agents.mjs where          (the one agents file every checkout and the dashboard use)
@@ -12,7 +12,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { PATHS, ROOT, nowISO } from './lib.mjs';
 
-export const LANES = ['main', 'map', 'cars', 'prep', 'lane2', 'verify', 'verify2'];
+export const LANES = ['main', 'map', 'cars', 'prep', 'lane2', 'verify', 'verify2', 'cp-trial', 'blender', 'world', 'people']; // P2-944: the RP-172 lanes
 const OPTS = ['lane', 'role', 'task', 'what'];
 export const ROLES = ['builder', 'verifier', 'helper'];
 

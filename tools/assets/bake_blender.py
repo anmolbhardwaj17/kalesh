@@ -27,6 +27,9 @@ import importlib.util
 
 import numpy as np
 
+# the recipes and wear_blender.py load through importlib: no __pycache__ beside them (the tracked one changed on every run)
+sys.dont_write_bytecode = True
+
 ARGS = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 JOB = json.load(open(ARGS[0])) if ARGS else {}
 OUT = JOB.get("out", "")
@@ -168,12 +171,18 @@ def pack_to_density(lods, lod0s, ppm, gap_px):
     `gap_px` pixels apart at that side (a gap in pixels, not a fraction: many small islands at a fixed fraction waste
     most of a big atlas). Returns (size, world area, LOD0 UV area)."""
     a3 = sum(area_of(o) for o in lod0s)
+    # start at the side LOD0 needs at 60 percent fill: a prop of many small parts (a handcart's spokes) packed at 256 px
+    # with an 8 px gap is all margin, and the packer then scales every island to nothing (P2-826)
     size = 256
+    while size < 4096 and size < ppm * math.sqrt(a3 / 0.6):
+        size *= 2
     while True:
         pack(lods, gap_px / size)
         a2 = sum(uv_area(o.data, "bake") for o in lod0s)
-        if ppm * math.sqrt(a3 / a2) <= size or size >= 4096:
+        if a2 > 0 and (ppm * math.sqrt(a3 / a2) <= size or size >= 4096):
             return size, a3, a2
+        if size >= 4096:
+            raise Refuse("the atlas packs LOD0 to no area even at 4096 px (too many islands for the gap)")
         size *= 2
 
 
@@ -248,15 +257,33 @@ def position_socket(nt, lo, hi):
     return m.outputs["Vector"]
 
 
-def colour_attribute_material(name, attr):
+def srgb_to_linear(c):
+    return c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4
+
+
+def colour_attribute_material(name, attr, tint=None):
+    """The game mesh's paint: its vertex colour times the library surface's tone (job.tints, the kind's OPTS "tone",
+    sRGB 0..1), so a plank left white in the vertex colours bakes wood brown, not white."""
     m = bpy.data.materials.new(name)
     m.use_nodes = True
     nt = m.node_tree
     bsdf = next(n for n in nt.nodes if n.type == "BSDF_PRINCIPLED")
+    lin = [srgb_to_linear(float(c)) for c in tint[:3]] + [1.0] if tint else None
     if attr:
         ca = node(nt, "ShaderNodeVertexColor", (-400, 0))
         ca.layer_name = attr
-        nt.links.new(ca.outputs["Color"], bsdf.inputs["Base Color"])
+        col = ca.outputs["Color"]
+        if lin:
+            mul = node(nt, "ShaderNodeMix", (-200, 0))
+            mul.data_type = "RGBA"
+            mul.blend_type = "MULTIPLY"
+            mul.inputs[0].default_value = 1.0
+            nt.links.new(col, mul.inputs[6])
+            mul.inputs[7].default_value = lin
+            col = mul.outputs[2]
+        nt.links.new(col, bsdf.inputs["Base Color"])
+    elif lin:
+        bsdf.inputs["Base Color"].default_value = lin
     return m
 
 
@@ -368,7 +395,10 @@ def main():
         albedo_from = "low"
     else:
         raise Refuse("no high source: pass --high <scan or sculpt> or add tools/assets/bake_recipes/%s.py" % kind)
-    high_tris = sum(len(o.data.loop_triangles) if o.data.loop_triangles else len(o.data.polygons) for o in highs)
+    for o in highs:
+        # a high with no material slot would bake the EMIT maps (curvature) black: the swap needs a slot to swap
+        if not o.material_slots:
+            o.data.materials.append(bpy.data.materials.new("high_plain"))
     for o in highs:
         o.data.calc_loop_triangles()
     high_tris = sum(len(o.data.loop_triangles) for o in highs)
@@ -462,8 +492,10 @@ def main():
     if albedo_from == "high":
         bake_into(img_a, "DIFFUSE", True, pass_filter={"COLOR"})
     else:
-        col_mat = colour_attribute_material("bake_albedo", colour_attr)
-        bake_into(img_a, "DIFFUSE", False, pass_filter={"COLOR"}, low_mat_make=lambda m: col_mat)
+        tints = JOB.get("tints") or {}
+        bake_into(img_a, "DIFFUSE", False, pass_filter={"COLOR"},
+                  low_mat_make=lambda m: colour_attribute_material("bake_albedo_%s" % (m.name if m else ""), colour_attr,
+                                                                   tints.get(m.name if m else "")))
     maps["albedo"] = img_a
 
     files = {}
@@ -475,6 +507,13 @@ def main():
     disk = {name: bpy.data.images.load(p) for name, p in files.items()}
     for name in ("normal", "occlusion", "curvature", "position"):
         disk[name].colorspace_settings.name = "Non-Color"
+    # the wear states (P2-826, tools/assets/wear_blender.py): albedo and roughness per state from these maps
+    wear_files = None
+    if JOB.get("wear"):
+        wspec = importlib.util.spec_from_file_location("wear_blender", JOB["wear"]["py"])
+        wmod = importlib.util.module_from_spec(wspec)
+        wspec.loader.exec_module(wmod)
+        wear_files = wmod.bake_wear(bpy, JOB, lods, disk, (lo[2], hi[2]), size, bake_into, save_png, OUT, kind)
 
     # the export materials: library names kept, the baked maps on the `bake` UV
     for m in {s.material for ob in lods for s in ob.material_slots if s.material}:
@@ -530,7 +569,7 @@ def main():
         "kind": kind, "glb": glb, "maps": files, "size": size, "texel": round(texel, 1), "ppm": ppm,
         "worldArea": round(a3, 5), "uvFraction": round(a2, 4), "highTris": high_tris, "lowTris": low_tris,
         "lods": [o.name for o in lods], "albedoFrom": albedo_from, "bounds": {"min": lo, "max": hi},
-        "blender": bpy.app.version_string, "samples": sc.cycles.samples,
+        "blender": bpy.app.version_string, "samples": sc.cycles.samples, "wear": wear_files,
     })
 
 

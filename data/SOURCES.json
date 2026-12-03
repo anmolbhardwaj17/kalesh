@@ -1399,6 +1399,39 @@
       "licenceUrl": "harness/requests/assets.json",
       "credit": "Kalesh owner delivery (request decal_poster_01)",
       "note": "P2-753 decal atlases: a copy of the owner's public/assets/decals/decal_poster_01.webp"
+    },
+    "wear_SurfaceImperfections015": {
+      "file": "data/wear/ambientcg/SurfaceImperfections015/SurfaceImperfections015_2K-PNG.zip",
+      "bytes": 70564483,
+      "sha256": "ed70ba49c8ee0fe6851cb52c2e6dc7a1347c176eb71041a8b950bc542b542b9b",
+      "date": "2026-12-03",
+      "url": "https://ambientcg.com/get?file=SurfaceImperfections015_2K-PNG.zip",
+      "licence": "CC0 1.0",
+      "licenceUrl": "https://docs.ambientcg.com/license/",
+      "credit": "Created using SurfaceImperfections015 from ambientCG.com, licensed under the Creative Commons CC0 1.0 Universal License",
+      "note": "P2-826 baked wear: the Opacity map of SurfaceImperfections015 (https://ambientcg.com/a/SurfaceImperfections015), blotchy grunge: the outline of chips along an arris; tools/assets/blender_wear.mjs"
+    },
+    "wear_SurfaceImperfections003": {
+      "file": "data/wear/ambientcg/SurfaceImperfections003/SurfaceImperfections003_2K-PNG.zip",
+      "bytes": 48152638,
+      "sha256": "8a87f16b20b8a86c5d4d9fcfefc200b762d61935f96451642466a07abd744b15",
+      "date": "2026-12-03",
+      "url": "https://ambientcg.com/get?file=SurfaceImperfections003_2K-PNG.zip",
+      "licence": "CC0 1.0",
+      "licenceUrl": "https://docs.ambientcg.com/license/",
+      "credit": "Created using SurfaceImperfections003 from ambientCG.com, licensed under the Creative Commons CC0 1.0 Universal License",
+      "note": "P2-826 baked wear: the Opacity map of SurfaceImperfections003 (https://ambientcg.com/a/SurfaceImperfections003), vertical streaky grime: dirt in grooves and dust rising from the foot; tools/assets/blender_wear.mjs"
+    },
+    "wear_Ground054": {
+      "file": "data/wear/ambientcg/Ground054/Ground054_2K-PNG.zip",
+      "bytes": 69311747,
+      "sha256": "9d400b304ff2c9b18cf1a9abddfd98d33dba7a7beb5f76acca4da81f37476032",
+      "date": "2026-12-03",
+      "url": "https://ambientcg.com/get?file=Ground054_2K-PNG.zip",
+      "licence": "CC0 1.0",
+      "licenceUrl": "https://docs.ambientcg.com/license/",
+      "credit": "Created using Ground054 from ambientCG.com, licensed under the Creative Commons CC0 1.0 Universal License",
+      "note": "P2-826 baked wear: the Color map of Ground054 (https://ambientcg.com/a/Ground054), dry tan ground: the colour of Delhi footpath dust and grime; tools/assets/blender_wear.mjs"
     }
   },
   "unreachable": {}

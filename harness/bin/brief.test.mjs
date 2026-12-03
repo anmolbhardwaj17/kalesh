@@ -154,7 +154,7 @@ describe('helpers', () => {
     expect(b.off).toEqual(['LANE 2', 'MAP LANE']);
     expect(b.roleLines).toEqual(['LOW USAGE MODE, builder: only named scenarios.']);
     expect(modeLines(md, 'verifier').roleLines).toEqual(['LOW USAGE MODE, verifier: six images.']);
-    expect(modeLines('no modes here', 'builder')).toEqual({ on: [], off: [], roleLines: [] });
+    expect(modeLines('no modes here', 'builder')).toEqual({ on: [], off: [], roleLines: [], labelLines: [] });
   });
   it('areaOf: --area and the area field win, keywords move system work, the type decides the rest', () => {
     const heads = headingsOf(fs.readFileSync(path.join(ROOT, 'docs', 'READ_MAP.md'), 'utf8'));
@@ -286,6 +286,21 @@ describe('task.mjs brief and briefcheck.mjs on a scratch copy', () => {
     expect(stale.status).toBe(2);
     expect(stale.stderr).toMatch(/the rules changed since this brief was made/);
     expect(hook({ tool_name: 'Agent', tool_input: { subagent_type: 'builder', prompt: next.stdout } }).status).toBe(0);
+  });
+  it('P2-945: the CLI brief of a tooling task carries the pipeline line and the in-force mode block, never an OFF mode', () => {
+    fs.writeFileSync(path.join(root, 'CLAUDE.md'), ['# T', '## Modes (switchable)', '- **NEW PLAN: ON (Anmol: "go").** x', '  - **Lanes.** world in the main checkout.',
+      '  - **Checks, efficient by design.** machine checks first.', '- **OLD PLAN: OFF since today.** y', '  - **Lanes.** old lanes.', '## Next'].join('\n'));
+    for (const role of ['builder', 'verifier']) {
+      const r = run('brief', 'P2-903', '--role', role);
+      expect(r.status, r.stderr).toBe(0);
+      expect(r.stdout).toMatch(/How assets are made \(owner 2026-12-03\)/);
+      const modes = r.stdout.split('## Modes')[1];
+      expect(modes).toContain('In force: NEW PLAN');
+      expect(modes).toContain('- NEW PLAN, Lanes: world in the main checkout.');
+      expect(modes).toContain('- NEW PLAN, Checks, efficient by design: machine checks first.');
+      expect(modes).not.toMatch(/OLD PLAN|old lanes|OFF/);
+    }
+    cp('CLAUDE.md');
   });
   it('briefcheck by hand: --prompt and --agent, a wrong flag prints the usage and exits 2', () => {
     const p = path.join(root, 'p.txt');
