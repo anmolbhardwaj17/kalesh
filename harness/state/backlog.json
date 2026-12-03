@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-03T12:32:24.993Z",
+  "updated": "2026-12-03T12:32:28.914Z",
   "phases": [
     {
       "id": "P0",
@@ -30492,10 +30492,11 @@
       "agent": "planner",
       "priority": 2,
       "kind": "feature",
-      "status": "todo",
+      "status": "skipped",
       "attempts": 0,
       "notes": [
-        "Cost from P2-770: street frames p95 12.9 to 14.6 ms, GPU bound; draw calls 2,546 to 3,079 at street eye (fp_n drew 1,620 on 2026-11-27); wall sets on 2.05 to 2.21 ms against 2.0. The buildings element's cost line must cut draw calls."
+        "Cost from P2-770: street frames p95 12.9 to 14.6 ms, GPU bound; draw calls 2,546 to 3,079 at street eye (fp_n drew 1,620 on 2026-11-27); wall sets on 2.05 to 2.21 ms against 2.0. The buildings element's cost line must cut draw calls.",
+        "skipped: Replaced by the asset pipeline (RP-168, owner 2026-12-03: 'other taks which ere made becasue of code based things and will be replace,remove them now'): the buildings and shop fronts element is replaced by the CP kit (P2-836 onward), the Blender C rows and the move to Chandni Chowk (P2-863)."
       ],
       "created": "2026-12-03T08:58:04.976Z",
       "type": "planner",
