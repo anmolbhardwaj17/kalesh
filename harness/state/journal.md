@@ -2240,3 +2240,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-03 17:13 mentor message mmx7hjsrw handled (triage direction): Fair. Most rounds failed because builders faked dust and wear with shader noise and judged loosely, and I broke main 3 times by merging on partial tests. Changes applied now; details in the terminal.
 - 2026-12-03 17:18 replan RP-168 from note mmx7hq4h3: open
 - 2026-12-03 17:18 mentor message mmx7hq4h3 handled (triage direction): Fable analysis running now: how studios build cities (Watch Dogs 2 first), our pipeline beside it, why the past audits did not fix it, and a plan. No new look work starts until you have read it.
+- 2026-12-03 17:39 mentor message mmx7ihar9 handled (triage answer): Recorded; the replan applies it.
