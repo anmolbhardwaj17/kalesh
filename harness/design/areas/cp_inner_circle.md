@@ -2,6 +2,8 @@
 
 Status: draft from reference research, P0-035 (2026-11-11). Id `cp_inner_circle`. Internal reference only, never shipped. Board: `harness/design/areas/cp_inner_circle_board.jpg`.
 
+**Kit sizes and colours (P2-834, 2026-12-04):** `cp_kit_sheet.md` measures the six colonnade pieces from dated photos. It replaces the column and bay numbers below where they differ: a column every 2.3 m (the 4 to 5 m bay is a shop of two intervals), columns 4.3 m under a 0.9 m beam, whitewash #c8c3be (white, not cream), stone floor #918b7a.
+
 **Evidence note.** Board tiles 1 to 24 plus the 11 photos already cited in harness/data/hero_roads/cp_inner_circle.json (reuse those for exact widths). Many CP photos on Commons are night shots; day shots are fewer.
 
 Where a line says 'about', the number was read from the photos by scale cues (a car is about 1.7 m wide, a person about 1.7 m tall) and is not surveyed. Lines are read from the board photos except where the evidence note says the area is thin; those lines also use general knowledge and must be rechecked with street imagery. Confidence per area is in DELHI_WORLD.md section 2a.
