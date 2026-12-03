@@ -8,6 +8,10 @@
 // harness/reports/bench/<element>/runs/<date>_<label>/ (meta.json), so --draw redraws without the game.
 // Kinds: place (a point in the corridor and the heading the camera looks along) and person (a crowd row stood still by
 // people('sheet') on the Chowk paving under a corridor lamp); a vehicle kind comes with the vehicles element.
+// P2-803: a person with `walk` (a walk clip of bodies.json) is shot twice, standing (`clip`) and in the walk: its walk
+// row is the sample id plus `w` on the sheet and in the frames (shotRows). `skin` [tone 0 light..1 deep, age (-1 the
+// body's), tan, blush] sets the person's skin by hand (people('sheet') skin); `seed` the look's draw (default 7), so two
+// people of one look get their own colours.
 import { spawnSync, execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -49,6 +53,7 @@ export function benchProblems(b, element, { root = null } = {}) {
   if (!b || typeof b !== 'object') return ['the bench is not a JSON object'];
   if (b.element !== element) p.push(`element is ${JSON.stringify(b.element)}, the file name says ${element}`);
   if (b.punch !== undefined && !(Array.isArray(b.punch) && b.punch.every((r) => typeof r === 'string'))) p.push('punch must be a list of punch row ids (strings)');
+  if (b.rollout !== undefined && !(Array.isArray(b.rollout) && b.rollout.every((r) => typeof r === 'string'))) p.push('rollout must be a list of punch row ids (strings)');
   if (!Array.isArray(b.samples) || b.samples.length < 1 || b.samples.length > 6) { p.push('samples must be a list of 1 to 6 samples (an element bench has 4 or 5)'); return p; }
   const ids = new Set();
   for (const [i, s] of b.samples.entries()) {
@@ -70,28 +75,48 @@ export function benchProblems(b, element, { root = null } = {}) {
     if (!num(s.heading) || s.heading < 0 || s.heading >= 360) p.push(`${at}: heading must be compass degrees 0 to 360 (the way the camera looks)`);
     if (s.h !== undefined && (!num(s.h) || Math.abs(EYE - s.h) > DISTS[0] * (1 - TOL))) p.push(`${at}: h (target height over the ground) must leave the ${DISTS[0]} m shot reachable from a ${EYE} m eye (${(EYE - DISTS[0] * (1 - TOL)).toFixed(2)} to ${(EYE + DISTS[0] * (1 - TOL)).toFixed(2)})`);
     if (s.kind === 'person' && (typeof s.row !== 'string' || !s.row)) p.push(`${at}: a person names its crowd row (row)`);
+    if (s.seed !== undefined && !Number.isInteger(s.seed)) p.push(`${at}: seed must be a whole number (the look's draw)`);
+    if (s.walk !== undefined && (s.kind !== 'person' || typeof s.walk !== 'string' || !s.walk)) p.push(`${at}: walk must be a walk clip id of a person`);
+    if (s.skin !== undefined && !(Array.isArray(s.skin) && s.skin.length === 4 && s.skin.every(num) && s.skin[0] >= 0 && s.skin[0] <= 1)) p.push(`${at}: skin must be [tone 0..1, age (-1 the body's), tan, blush]`);
     if (s.faults !== undefined && !(Array.isArray(s.faults) && s.faults.every((r) => typeof r === 'string'))) p.push(`${at}: faults must be a list of strings`);
     if (s.punch !== undefined && !(Array.isArray(s.punch) && s.punch.every((r) => typeof r === 'string'))) p.push(`${at}: punch must be a list of punch row ids (strings)`);
   }
+  if (Array.isArray(b.samples)) for (const s of b.samples) if (s && s.walk && ids.has(`${s.id}w`)) p.push(`sample ${s.id}: its walk row ${s.id}w is another sample's id`);
   const pa = punchAttach(b);
   if (pa.unknown.length) p.push(`punch rows on a sample but not in the bench's punch list: ${pa.unknown.join(', ')}`);
   if (pa.twice.length) p.push(`punch rows on two samples: ${pa.twice.join(', ')}`);
+  if (pa.rolloutUnknown.length) p.push(`rollout rows not in the bench's punch list: ${pa.rolloutUnknown.join(', ')}`);
+  if (pa.rolloutAndSample.length) p.push(`punch rows both on a sample and on the rollout: ${pa.rolloutAndSample.join(', ')}`);
   return p;
 }
 
 /** P2-795: the element's punch rows against the samples' own `punch` lists (each row on exactly one sample).
- *  Returns {rows, attached, open (rows on no sample), unknown (on a sample, not in the list), twice}. */
+ *  P2-803: or on the bench's `rollout` list (a row of the crowd as a whole: counts, budgets, drivers), not on a sample.
+ *  Returns {rows, attached, rollout, open (rows on no sample and not on the rollout), unknown (on a sample, not in the
+ *  list), twice, rolloutUnknown, rolloutAndSample}. */
 export function punchAttach(b) {
   const rows = Array.isArray(b?.punch) ? b.punch.filter((r) => typeof r === 'string') : [];
+  const roll = Array.isArray(b?.rollout) ? b.rollout.filter((r) => typeof r === 'string') : [];
   const on = new Map();
   for (const s of Array.isArray(b?.samples) ? b.samples : []) for (const r of Array.isArray(s?.punch) ? s.punch : []) on.set(r, [...(on.get(r) || []), s.id]);
   return {
     rows: rows.length,
     attached: rows.filter((r) => (on.get(r) || []).length === 1).length,
-    open: rows.filter((r) => !on.has(r)),
+    rollout: rows.filter((r) => roll.includes(r) && !on.has(r)).length,
+    open: rows.filter((r) => !on.has(r) && !roll.includes(r)),
+    rolloutUnknown: roll.filter((r) => !rows.includes(r)),
+    rolloutAndSample: roll.filter((r) => on.has(r)),
     unknown: [...on.keys()].filter((r) => !rows.includes(r)),
     twice: [...on.entries()].filter(([, ids]) => ids.length > 1).map(([r, ids]) => `${r} (${ids.join(', ')})`),
   };
+}
+
+/** P2-803: the rows the bench shoots and draws: each sample, and after a person with `walk` its walk row (id + `w`,
+ *  clip the walk, name + ", in the walk", the same photo, `pose` stand or walk). */
+export function shotRows(b) {
+  return (b.samples || []).flatMap((s) => (s.kind === 'person' && s.walk
+    ? [{ ...s, pose: 'stand' }, { ...s, id: `${s.id}w`, clip: s.walk, pose: 'walk', name: `${s.name || s.id}, in the walk` }]
+    : [s]));
 }
 
 /** Reads and checks harness/data/benches/<element>.json; throws BenchError (exit 2) on a wrong element or bench. */
@@ -218,7 +243,7 @@ export async function main(argv = process.argv.slice(2)) {
   let bench;
   try { bench = readBench(ROOT, element); } catch (e) { if (e instanceof BenchError) { console.log(e.message); return 2; } throw e; }
   const pa = punchAttach(bench);
-  if (pa.rows) console.log(`bench: punch rows ${pa.rows}, attached to one sample each ${pa.attached}${pa.open.length ? `, on no sample: ${pa.open.join(', ')}` : ''}`);
+  if (pa.rows) console.log(`bench: punch rows ${pa.rows}, attached to one sample each ${pa.attached}${pa.rollout ? `, to the rollout ${pa.rollout}` : ''}${pa.open.length ? `, on no sample: ${pa.open.join(', ')}` : ''}`);
   for (const s of bench.samples) if (!(s.at[0] >= CORRIDOR.x[0] && s.at[0] <= CORRIDOR.x[1] && s.at[1] >= CORRIDOR.z[0] && s.at[1] <= CORRIDOR.z[1])) console.log(`bench: note: ${s.id} at ${s.at.join(', ')} is outside the golden corridor (x ${CORRIDOR.x.join(' to ')}, z ${CORRIDOR.z.join(' to ')})`);
   const now = new Date();
   const date = args.date ? String(args.date) : localDate(now);
@@ -237,7 +262,7 @@ export async function main(argv = process.argv.slice(2)) {
     meta = { element, label, date, sha, at: now.toISOString(), samples: bench.samples.map((s) => s.id), lights: {}, recs: [] };
     fs.rmSync(runDir, { recursive: true, force: true });
     fs.mkdirSync(runDir, { recursive: true });
-    const samples = bench.samples.map(({ photo, faults, name, ...s }) => s);
+    const samples = shotRows(bench).map(({ photo, faults, name, punch, walk, ...s }) => s);
     for (const [i, { light, time }] of LIGHTS.entries()) {
       const params = { element, light, time, dists: DISTS, samples };
       const cmd = ['harness/bin/shoot.mjs', ...(i === 0 && args.build ? ['--build'] : []), '--query', `time=${time}&traffic=off&people=off`, '--hud', 'off', '--zone', 'PD-01', '--script', SCRIPT, '--scriptTimeout', '900000', '--params', JSON.stringify(params)];
@@ -260,19 +285,20 @@ export async function main(argv = process.argv.slice(2)) {
       meta.recs.push(...recs);
       meta.lights[light] = { time, consoleErrors: errors, script: scriptOk ? 'ok' : 'fail', frames: kept, seconds: Math.round((Date.now() - tl) / 1000) };
       for (const rec of recs) console.log(`  shot ${rec.shot}: camera to target ${rec.camDist.toFixed(3)} m (want ${rec.dist}, ${((Math.abs(rec.camDist - rec.dist) / rec.dist) * 100).toFixed(1)} % off), clock ${hhmm(rec.hour)}`);
-      console.log(`bench: ${light}: ${kept} of ${bench.samples.length * DISTS.length} frames kept, ${meta.lights[light].seconds} s`);
+      console.log(`bench: ${light}: ${kept} of ${samples.length * DISTS.length} frames kept, ${meta.lights[light].seconds} s`);
     }
     meta.seconds = Math.round((Date.now() - t0) / 1000);
     meta.load = { start: loads[0], max: Math.max(...loads), end: loads[loads.length - 1] };
     fs.writeFileSync(path.join(runDir, 'meta.json'), `${JSON.stringify(meta, null, 2)}\n`);
   }
-  const p = checkRecs(bench, meta.recs);
+  const rows = { ...bench, samples: shotRows(bench) };
+  const p = checkRecs(rows, meta.recs);
   if (p.length) { failed = true; console.log(`bench: shot checks:\n${p.map((x) => `  ${x}`).join('\n')}`); }
   else console.log(`bench: shot checks: ${meta.recs.length} shots, every distance within ${TOL * 100} % and every clock at 15:00 (day) or 22:00 (night)`);
   const file = path.join(DIR, `${date}_${label}.jpg`);
-  const s = await drawSheet({ root: ROOT, bench, frames: runDir, recs: meta.recs, file, head: `bench ${element}  ${label}  ${date}  ${meta.sha}  (photo, then 1.5, 3, 10 m at 15:00, then at 22:00; eye 1.6 m)` });
+  const s = await drawSheet({ root: ROOT, bench: rows, frames: runDir, recs: meta.recs, file, head: `bench ${element}  ${label}  ${date}  ${meta.sha}  (photo, then 1.5, 3, 10 m at 15:00, then at 22:00; eye 1.6 m)` });
   if (s.missing.length) { failed = true; console.log(`bench: missing (grey tiles): ${s.missing.join(', ')}`); }
-  console.log(`sheet: ${path.relative(ROOT, s.file)} ${s.width}x${s.height}, ${bench.samples.length} rows x ${columns().length} cells, ${(s.bytes / 1024 / 1024).toFixed(2)} MB${s.bytes < 2 * 1024 * 1024 ? '' : ' (over 2 MB)'}`);
+  console.log(`sheet: ${path.relative(ROOT, s.file)} ${s.width}x${s.height}, ${rows.samples.length} rows x ${columns().length} cells, ${(s.bytes / 1024 / 1024).toFixed(2)} MB${s.bytes < 2 * 1024 * 1024 ? '' : ' (over 2 MB)'}`);
   if (s.bytes >= 2 * 1024 * 1024) failed = true;
   if (meta.seconds !== undefined) console.log(`time: ${meta.seconds} s (${(meta.seconds / 60).toFixed(1)} min) for ${bench.samples.length} samples, both lights; machine load start ${meta.load.start}, max ${meta.load.max}, end ${meta.load.end}`);
   return failed ? 1 : 0;

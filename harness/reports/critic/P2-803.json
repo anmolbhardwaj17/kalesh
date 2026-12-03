@@ -1,0 +1,177 @@
+{
+ "_skeleton": "P2-803 before score of the people bench: the task's verifier fills every null with a score 0 to 10 and a why under 8, sets commit to the snapshot it read, then records it with node harness/bin/reality.mjs critic harness/reports/critic/P2-803.json (person_* rows are kept in the report and skipped as scores; crowd_man_a and crowd_woman_a are recorded). Sheet: harness/reports/bench/people/2026-12-03_before.jpg; frames: harness/reports/bench/people/runs/2026-12-03_before/. No builder score.",
+ "role": "verifier",
+ "task": "P2-803",
+ "commit": "9c0bf4cd3",
+ "date": "2026-12-03",
+ "objects": [
+  {
+   "id": "person_p1",
+   "scores": {
+    "shape": 6.5,
+    "size": 7.5,
+    "material": 5.5,
+    "wear": 3.5,
+    "detail": 5.5,
+    "mounting": 6,
+    "light": 5,
+    "game": 6.5
+   },
+   "why": {
+    "shape": "kurta silhouette and fall are right, but the swinging hand is a stiff claw and the far arm pinned (walk row)",
+    "size": "1.7 m man, reads right beside the rim of the paving",
+    "material": "pale mint satin sheen, photo is matt creased cotton; hair a smooth cap",
+    "wear": "spotless at 3 m: no dust on pyjama hem or sandals, no creases; photo is dusty and creased",
+    "detail": "no vest or second layer as in the photo; no hair strands; pale rim at jaw and collar",
+    "mounting": "feet and shadow fine by day at 3 m; at night no shadow under the feet, pasted on the paving",
+    "light": "night kurta near day brightness with no lit side to the lamp; day shading flat",
+    "game": "reads as a young Delhi man at 10 m and 3 m; fine at range, faults show at 1.5 m"
+   },
+   "note": "Young man in kurta and pyjama (mh_male_o8m, kurta_pyjama), the deepest skin tone; photo 2026-02-07 harness/design/reference/people/p1_2026-02-07_old_delhi_fatehpuri.jpg; read rows p1 and p1w of the before sheet (standing and in the walk) at 1.5, 3, 10 m by day and night; the fault list is ELEMENT_FINISH_PLAN.md section 6"
+  },
+  {
+   "id": "person_p2",
+   "scores": {
+    "shape": 6.5,
+    "size": 7.5,
+    "material": 5,
+    "wear": 3.5,
+    "detail": 5.5,
+    "mounting": 6,
+    "light": 4.5,
+    "game": 6.5
+   },
+   "why": {
+    "shape": "shirt shape fine; upper arms bulge, both arms pinned; no receding hairline style",
+    "size": "right height and build",
+    "material": "glossy pale blue like plastic, pocket flaps and buttons glow; photo is matt white cotton",
+    "wear": "clean and new, no sweat, no dust at cuffs and shoes",
+    "detail": "grey helmet with hard hairline, dark wedge at the throat under the collar",
+    "mounting": "grounded by day; night as bright as day, no falloff from the lamp",
+    "light": "shirt near white at night, face turns orange; no lit side",
+    "game": "reads as a middle-aged Delhi man; the hair and neck are seen at 1.5 m"
+   },
+   "note": "Middle-aged man in shirt and trousers (mh_male_middle_o3m, shirt_out), grey hair; photo 2017-06-28 harness/design/reference/people/p2_2017-06-28_cycle_rickshaw_old_delhi.jpg; read rows p2 and p2w of the before sheet (standing and in the walk) at 1.5, 3, 10 m by day and night; the fault list is ELEMENT_FINISH_PLAN.md section 6"
+  },
+  {
+   "id": "person_p3",
+   "scores": {
+    "shape": 5.5,
+    "size": 7.5,
+    "material": 5,
+    "wear": 3.5,
+    "detail": 5,
+    "mounting": 6,
+    "light": 4.5,
+    "game": 6
+   },
+   "why": {
+    "shape": "dupatta is a stiff regular orange V collar, does not hang from the shoulders; hem a stiff tent",
+    "size": "right size, a little stout in the kameez",
+    "material": "flat hot pink with a sheen, no print or border; photo is faded printed cotton",
+    "wear": "spotless kameez, salwar and sandals; no dust at the hem",
+    "detail": "no print, border or fold shadow; teeth row visible as ragged yellow dashes in the walk row; bob with a fringe",
+    "mounting": "feet fine by day; at night no shadow at the feet",
+    "light": "pink and orange keep day brightness at 22:00 and the pale skin goes grey beige",
+    "game": "a woman in salwar kameez reads at 3 and 10 m; the dupatta and flat colour break it close up"
+   },
+   "note": "Woman in salwar kameez with dupatta (mh_female_o9f, kurta_set), the lightest skin tone; photo 2021-09-16 harness/design/reference/people/p3_2021-09-16_chandni_chowk_woman.jpg; read rows p3 and p3w of the before sheet (standing and in the walk) at 1.5, 3, 10 m by day and night; the fault list is ELEMENT_FINISH_PLAN.md section 6"
+  },
+  {
+   "id": "person_p4",
+   "scores": {
+    "shape": 5.5,
+    "size": 7.5,
+    "material": 4.5,
+    "wear": 3.5,
+    "detail": 5,
+    "mounting": 6,
+    "light": 4.5,
+    "game": 6
+   },
+   "why": {
+    "shape": "kameez is a straight tube with no waist; dupatta the same orange V as p3; churidar not built",
+    "size": "right height for an elder",
+    "material": "flat mid blue with a sheen; mottled dark blotches on throat and chest read as dirt, not aged skin",
+    "wear": "spotless new cloth, no faded or mended elder clothes",
+    "detail": "grey bun not visible from the front, scraped cap with ridges",
+    "mounting": "grounded by day; no shadow at the feet at night",
+    "light": "blue as bright at 22:00 as by day, face ashen",
+    "game": "reads as an elder woman at 3 m but the neck at 1.5 m looks diseased"
+   },
+   "note": "Older woman in kurta and salwar for churidar (mh_female_old_o9f, kurta_set), grey hair in a bun; photo 2015-02-07 harness/design/reference/people/p4_2015-02-07_new_delhi_polling.jpg; read rows p4 and p4w of the before sheet (standing and in the walk) at 1.5, 3, 10 m by day and night; the fault list is ELEMENT_FINISH_PLAN.md section 6"
+  },
+  {
+   "id": "person_p5",
+   "scores": {
+    "shape": 6.5,
+    "size": 7.5,
+    "material": 5.5,
+    "wear": 3.5,
+    "detail": 5.5,
+    "mounting": 6,
+    "light": 5,
+    "game": 7
+   },
+   "why": {
+    "shape": "tee and jeans shape fine; thick rolled sleeve cuffs and a stiff claw in the walk",
+    "size": "right size",
+    "material": "saturated orange tee and new royal blue jeans, photo is white hoodie and faded jeans",
+    "wear": "new and clean, no fade at the knees, no dust on shoes",
+    "detail": "chunky glossy hair clumps; fuzzy frayed tee hem line",
+    "mounting": "grounded by day; no foot shadow at night",
+    "light": "orange keeps its day brightness at night with a bright neckline rim",
+    "game": "reads clearly as a Western dressed young man in Delhi"
+   },
+   "note": "Young man in Western wear, tee and jeans (mh_male_o2m, tee_jeans); photo 2019-12-03 harness/design/reference/people/p5_2019-12-03_water_stalls_delhi.jpg; read rows p5 and p5w of the before sheet (standing and in the walk) at 1.5, 3, 10 m by day and night; the fault list is ELEMENT_FINISH_PLAN.md section 6"
+  },
+  {
+   "id": "crowd_man_a",
+   "scores": {
+    "shape": 6.5,
+    "size": 7.5,
+    "material": 5.5,
+    "wear": 3.5,
+    "detail": 5.5,
+    "mounting": 6.0,
+    "light": 5.0,
+    "game": 6.5
+   },
+   "why": {
+    "shape": "mean of p1/p2/p5 before scores: see person_ rows",
+    "size": "mean of p1/p2/p5 before scores: see person_ rows",
+    "material": "mean of p1/p2/p5 before scores: flat satin colour, no dust or sweat, night light without a lit side, close faults at 1.5 m",
+    "wear": "mean of p1/p2/p5 before scores: flat satin colour, no dust or sweat, night light without a lit side, close faults at 1.5 m",
+    "detail": "mean of p1/p2/p5 before scores: see person_ rows",
+    "mounting": "mean of p1/p2/p5 before scores: see person_ rows",
+    "light": "mean of p1/p2/p5 before scores: flat satin colour, no dust or sweat, night light without a lit side, close faults at 1.5 m",
+    "game": "mean of p1/p2/p5 before scores: see person_ rows"
+   },
+   "note": "the mean of person_p1, person_p2 and person_p5 (a known reality kind: recorded as a score)"
+  },
+  {
+   "id": "crowd_woman_a",
+   "scores": {
+    "shape": 5.5,
+    "size": 7.5,
+    "material": 5.0,
+    "wear": 3.5,
+    "detail": 5.0,
+    "mounting": 6.0,
+    "light": 4.5,
+    "game": 6.0
+   },
+   "why": {
+    "shape": "mean of p3/p4 before scores: see person_ rows",
+    "size": "mean of p3/p4 before scores: see person_ rows",
+    "material": "mean of p3/p4 before scores: flat satin colour, no dust or sweat, night light without a lit side, close faults at 1.5 m",
+    "wear": "mean of p3/p4 before scores: flat satin colour, no dust or sweat, night light without a lit side, close faults at 1.5 m",
+    "detail": "mean of p3/p4 before scores: see person_ rows",
+    "mounting": "mean of p3/p4 before scores: see person_ rows",
+    "light": "mean of p3/p4 before scores: flat satin colour, no dust or sweat, night light without a lit side, close faults at 1.5 m",
+    "game": "mean of p3/p4 before scores: see person_ rows"
+   },
+   "note": "the mean of person_p3 and person_p4 (a known reality kind: recorded as a score)"
+  }
+ ]
+}

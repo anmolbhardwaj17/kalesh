@@ -5419,17 +5419,17 @@
     },
     {
       "id": "crowd_man_a",
-      "task": "P2-762",
+      "task": "P2-803",
       "date": "2026-12-03",
       "scorer": "critic",
       "verified": true,
-      "by": "verifier P2-762 e8e9958",
-      "commit": "e8e9958",
+      "by": "verifier P2-803 9c0bf4c",
+      "commit": "9c0bf4c",
       "source": {
-        "report": "harness/data/critic/P2-762/2026-12-03.json",
+        "report": "harness/data/critic/P2-803/2026-12-03.json",
         "role": "verifier",
-        "task": "P2-762",
-        "commit": "e8e9958"
+        "task": "P2-803",
+        "commit": "9c0bf4c"
       },
       "sheet": "harness/reports/reality/crowd_man_a.jpg",
       "refs": [
@@ -5437,83 +5437,32 @@
         "harness/design/reference/reality/crowd_man_a/08.jpg"
       ],
       "scores": {
-        "shape": 7,
+        "shape": 6.5,
         "size": 7.5,
-        "material": 6.5,
-        "wear": 6,
-        "detail": 6.5,
-        "mounting": 7,
-        "light": 6.5,
-        "game": 7.5
+        "material": 5.5,
+        "wear": 3.5,
+        "detail": 5.5,
+        "mounting": 6,
+        "light": 5,
+        "game": 6.5
       },
       "why": {
-        "shape": "proportions fine, head and neck ok (skin_tones_street)",
-        "size": "1.7 m scale ok",
-        "material": "skin reads slightly waxy, with dark crease patches on neck and chest under the shirt that look like stains",
-        "wear": "no wear",
-        "detail": "pores visible at 1.5 m but mid-skin is smooth, ears plain",
-        "mounting": "shirt and neck sit right",
-        "light": "faces dark in hair_close sheet shadow side, lightest tones pale beside their swatches (skin_tones_street rows 1 and 2)",
-        "game": "readable man"
+        "shape": "mean of p1/p2/p5 before scores: see person_ rows",
+        "size": "mean of p1/p2/p5 before scores: see person_ rows",
+        "material": "mean of p1/p2/p5 before scores: flat satin colour, no dust or sweat, night light without a lit side, close faults at 1.5 m",
+        "wear": "mean of p1/p2/p5 before scores: flat satin colour, no dust or sweat, night light without a lit side, close faults at 1.5 m",
+        "detail": "mean of p1/p2/p5 before scores: see person_ rows",
+        "mounting": "mean of p1/p2/p5 before scores: see person_ rows",
+        "light": "mean of p1/p2/p5 before scores: flat satin colour, no dust or sweat, night light without a lit side, close faults at 1.5 m",
+        "game": "mean of p1/p2/p5 before scores: see person_ rows"
       },
-      "average": 6.81,
+      "average": 5.75,
       "meets": false,
       "pass": false,
-      "notes": "shape: proportions fine, head and neck ok (skin_tones_street); size: 1.7 m scale ok; material: skin reads slightly waxy, with dark crease patches on neck and chest under the shirt that look like stains; wear: no wear; detail: pores visible at 1.5 m but mid-skin is smooth, ears plain; mounting: shirt and neck sit right; light: faces dark in hair_close sheet shadow side, lightest tones pale beside their swatches (skin_tones_street rows 1 and 2); game: readable man",
+      "notes": "the mean of person_p1, person_p2 and person_p5 (a known reality kind: recorded as a score)",
       "status": "redo",
-      "round": 7,
+      "round": 10,
       "history": [
-        {
-          "date": "2026-11-20",
-          "scorer": "builder",
-          "by": "builder",
-          "average": 5.63,
-          "pass": false,
-          "scores": {
-            "shape": 5,
-            "size": 8,
-            "material": 4,
-            "wear": 5,
-            "detail": 5,
-            "mounting": 8,
-            "light": 6,
-            "game": 4
-          }
-        },
-        {
-          "date": "2026-11-28",
-          "scorer": "critic",
-          "by": "verifier P2-650 a64eb22",
-          "average": 6.19,
-          "pass": false,
-          "scores": {
-            "shape": 6,
-            "size": 7,
-            "material": 5.5,
-            "wear": 4.5,
-            "detail": 6,
-            "mounting": 7,
-            "light": 7,
-            "game": 6.5
-          }
-        },
-        {
-          "date": "2026-12-01",
-          "scorer": "builder",
-          "by": "builder",
-          "average": 6.88,
-          "pass": false,
-          "scores": {
-            "shape": 6.5,
-            "size": 7.5,
-            "material": 7,
-            "wear": 6.5,
-            "detail": 7,
-            "mounting": 7,
-            "light": 6.5,
-            "game": 7
-          }
-        },
         {
           "date": "2026-12-01",
           "scorer": "builder",
@@ -5564,22 +5513,73 @@
             "light": 6.5,
             "game": 7
           }
+        },
+        {
+          "date": "2026-12-03",
+          "scorer": "critic",
+          "by": "verifier P2-762 e8e9958",
+          "average": 6.81,
+          "pass": false,
+          "scores": {
+            "shape": 7,
+            "size": 7.5,
+            "material": 6.5,
+            "wear": 6,
+            "detail": 6.5,
+            "mounting": 7,
+            "light": 6.5,
+            "game": 7.5
+          }
+        },
+        {
+          "date": "2026-12-03",
+          "scorer": "builder",
+          "by": "builder",
+          "average": 6.88,
+          "pass": false,
+          "scores": {
+            "shape": 7,
+            "size": 7.5,
+            "material": 7,
+            "wear": 6,
+            "detail": 6.5,
+            "mounting": 7,
+            "light": 6.5,
+            "game": 7.5
+          }
+        },
+        {
+          "date": "2026-12-03",
+          "scorer": "critic",
+          "by": "verifier P2-793 85fe73f",
+          "average": 7,
+          "pass": false,
+          "scores": {
+            "shape": 7,
+            "size": 7.5,
+            "material": 6.5,
+            "wear": 6.5,
+            "detail": 7,
+            "mounting": 7,
+            "light": 7,
+            "game": 7.5
+          }
         }
       ]
     },
     {
       "id": "crowd_woman_a",
-      "task": "P2-762",
+      "task": "P2-803",
       "date": "2026-12-03",
       "scorer": "critic",
       "verified": true,
-      "by": "verifier P2-762 e8e9958",
-      "commit": "e8e9958",
+      "by": "verifier P2-803 9c0bf4c",
+      "commit": "9c0bf4c",
       "source": {
-        "report": "harness/data/critic/P2-762/2026-12-03.json",
+        "report": "harness/data/critic/P2-803/2026-12-03.json",
         "role": "verifier",
-        "task": "P2-762",
-        "commit": "e8e9958"
+        "task": "P2-803",
+        "commit": "9c0bf4c"
       },
       "sheet": "harness/reports/reality/crowd_woman_a.jpg",
       "refs": [
@@ -5587,66 +5587,32 @@
         "harness/design/reference/reality/crowd_woman_a/05.jpg"
       ],
       "scores": {
-        "shape": 7,
+        "shape": 5.5,
         "size": 7.5,
-        "material": 6.5,
-        "wear": 6,
-        "detail": 6.5,
-        "mounting": 7,
-        "light": 6.5,
-        "game": 7.5
+        "material": 5,
+        "wear": 3.5,
+        "detail": 5,
+        "mounting": 6,
+        "light": 4.5,
+        "game": 6
       },
       "why": {
-        "shape": "good proportions, hair framed (skin_tones_street)",
-        "size": "ok",
-        "material": "skin slightly waxy and even, pink and orange tops flat",
-        "wear": "no wear",
-        "detail": "hair a flat shell, face fine detail ok",
-        "mounting": "sits right",
-        "light": "face shaded unevenly under the bob; paler tones washed",
-        "game": "readable woman"
+        "shape": "mean of p3/p4 before scores: see person_ rows",
+        "size": "mean of p3/p4 before scores: see person_ rows",
+        "material": "mean of p3/p4 before scores: flat satin colour, no dust or sweat, night light without a lit side, close faults at 1.5 m",
+        "wear": "mean of p3/p4 before scores: flat satin colour, no dust or sweat, night light without a lit side, close faults at 1.5 m",
+        "detail": "mean of p3/p4 before scores: see person_ rows",
+        "mounting": "mean of p3/p4 before scores: see person_ rows",
+        "light": "mean of p3/p4 before scores: flat satin colour, no dust or sweat, night light without a lit side, close faults at 1.5 m",
+        "game": "mean of p3/p4 before scores: see person_ rows"
       },
-      "average": 6.81,
+      "average": 5.38,
       "meets": false,
       "pass": false,
-      "notes": "shape: good proportions, hair framed (skin_tones_street); size: ok; material: skin slightly waxy and even, pink and orange tops flat; wear: no wear; detail: hair a flat shell, face fine detail ok; mounting: sits right; light: face shaded unevenly under the bob; paler tones washed; game: readable woman",
+      "notes": "the mean of person_p3 and person_p4 (a known reality kind: recorded as a score)",
       "status": "redo",
-      "round": 7,
+      "round": 9,
       "history": [
-        {
-          "date": "2026-11-20",
-          "scorer": "builder",
-          "by": "builder",
-          "average": 5.63,
-          "pass": false,
-          "scores": {
-            "shape": 5,
-            "size": 8,
-            "material": 4,
-            "wear": 5,
-            "detail": 5,
-            "mounting": 8,
-            "light": 6,
-            "game": 4
-          }
-        },
-        {
-          "date": "2026-11-28",
-          "scorer": "critic",
-          "by": "verifier P2-650 a64eb22",
-          "average": 6.13,
-          "pass": false,
-          "scores": {
-            "shape": 6,
-            "size": 7,
-            "material": 5.5,
-            "wear": 4.5,
-            "detail": 5.5,
-            "mounting": 7,
-            "light": 7,
-            "game": 6.5
-          }
-        },
         {
           "date": "2026-12-01",
           "scorer": "builder",
@@ -5713,6 +5679,40 @@
             "mounting": 6.5,
             "light": 6.5,
             "game": 7
+          }
+        },
+        {
+          "date": "2026-12-03",
+          "scorer": "critic",
+          "by": "verifier P2-762 e8e9958",
+          "average": 6.81,
+          "pass": false,
+          "scores": {
+            "shape": 7,
+            "size": 7.5,
+            "material": 6.5,
+            "wear": 6,
+            "detail": 6.5,
+            "mounting": 7,
+            "light": 6.5,
+            "game": 7.5
+          }
+        },
+        {
+          "date": "2026-12-03",
+          "scorer": "critic",
+          "by": "verifier P2-793 85fe73f",
+          "average": 7,
+          "pass": false,
+          "scores": {
+            "shape": 7,
+            "size": 7.5,
+            "material": 6.5,
+            "wear": 6.5,
+            "detail": 7,
+            "mounting": 7,
+            "light": 7,
+            "game": 7.5
           }
         }
       ]
@@ -8429,17 +8429,17 @@
     },
     {
       "id": "hair_m_side_part",
-      "task": "P2-762",
+      "task": "P2-793",
       "date": "2026-12-03",
       "scorer": "critic",
       "verified": true,
-      "by": "verifier P2-762 e8e9958",
-      "commit": "e8e9958",
+      "by": "verifier P2-793 85fe73f",
+      "commit": "85fe73f",
       "source": {
-        "report": "harness/data/critic/P2-762/2026-12-03.json",
+        "report": "harness/data/critic/P2-793/2026-12-03.json",
         "role": "verifier",
-        "task": "P2-762",
-        "commit": "e8e9958"
+        "task": "P2-793",
+        "commit": "85fe73f"
       },
       "sheet": "harness/reports/reality/hair_m_side_part.jpg",
       "refs": [],
@@ -8447,28 +8447,28 @@
         "shape": 7,
         "size": 7.5,
         "material": 6.5,
-        "wear": 6,
+        "wear": 6.5,
         "detail": 6.5,
         "mounting": 7,
-        "light": 6.5,
-        "game": 7
+        "light": 7,
+        "game": 7.5
       },
       "why": {
-        "shape": "cap follows the skull with a parting, but reads as a smooth moulded helmet (hair_close_front 1)",
-        "size": "about 15 cm of crown rise, right for a short cut",
-        "material": "flat glossy black with no visible strands at 1.5 m, plastic",
-        "wear": "no flyaways or oil/dust, edge is a clean cut line",
-        "detail": "a few card ridges only; hairline hard-edged on the forehead",
+        "shape": "silhouette right for the style at 1.5 m",
+        "size": "volume and crown height right for the head",
+        "material": "still a glossy black cap at 1.5 m, some strand striation at the back only (hair_close_front 1, back 1)",
+        "wear": "no flyaway strands or dust, clean cut edge",
+        "detail": "hairline hard-edged, no loose strand geometry",
         "mounting": "sits on the skull, no gap",
-        "light": "one root gloss band, no rim from the low sun",
-        "game": "reads as a short Delhi cut from walking range"
+        "light": "highlight and dusk sheen read (hair_dusk)",
+        "game": "reads as a Delhi crowd cut from walking range"
       },
-      "average": 6.75,
+      "average": 6.94,
       "meets": false,
       "pass": false,
-      "notes": "shape: cap follows the skull with a parting, but reads as a smooth moulded helmet (hair_close_front 1); size: about 15 cm of crown rise, right for a short cut; material: flat glossy black with no visible strands at 1.5 m, plastic; wear: no flyaways or oil/dust, edge is a clean cut line; detail: a few card ridges only; hairline hard-edged on the forehead; mounting: sits on the skull, no gap; light: one root gloss band, no rim from the low sun; game: reads as a short Delhi cut from walking range",
+      "notes": "P2-793 rescore beside P2-762; hair_close_front/back/colours/dusk and neck_street read",
       "status": "redo",
-      "round": 2,
+      "round": 4,
       "history": [
         {
           "date": "2026-12-01",
@@ -8486,51 +8486,85 @@
             "light": 7,
             "game": 7.5
           }
+        },
+        {
+          "date": "2026-12-03",
+          "scorer": "critic",
+          "by": "verifier P2-762 e8e9958",
+          "average": 6.75,
+          "pass": false,
+          "scores": {
+            "shape": 7,
+            "size": 7.5,
+            "material": 6.5,
+            "wear": 6,
+            "detail": 6.5,
+            "mounting": 7,
+            "light": 6.5,
+            "game": 7
+          }
+        },
+        {
+          "date": "2026-12-03",
+          "scorer": "builder",
+          "by": "builder",
+          "average": 7,
+          "pass": false,
+          "scores": {
+            "shape": 7,
+            "size": 7.5,
+            "material": 7,
+            "wear": 6.5,
+            "detail": 7,
+            "mounting": 7,
+            "light": 7,
+            "game": 7
+          }
         }
       ]
     },
     {
       "id": "hair_m_crop",
-      "task": "P2-762",
+      "task": "P2-793",
       "date": "2026-12-03",
       "scorer": "critic",
       "verified": true,
-      "by": "verifier P2-762 e8e9958",
-      "commit": "e8e9958",
+      "by": "verifier P2-793 85fe73f",
+      "commit": "85fe73f",
       "source": {
-        "report": "harness/data/critic/P2-762/2026-12-03.json",
+        "report": "harness/data/critic/P2-793/2026-12-03.json",
         "role": "verifier",
-        "task": "P2-762",
-        "commit": "e8e9958"
+        "task": "P2-793",
+        "commit": "85fe73f"
       },
       "sheet": "harness/reports/reality/hair_m_crop.jpg",
       "refs": [],
       "scores": {
-        "shape": 7,
+        "shape": 7.5,
         "size": 7.5,
-        "material": 6.5,
-        "wear": 6,
+        "material": 7,
+        "wear": 6.5,
         "detail": 7,
         "mounting": 7,
         "light": 7,
-        "game": 7
+        "game": 7.5
       },
       "why": {
-        "shape": "layered crop, fringe locks read as hair (hair_close_front 2)",
-        "size": "right volume",
-        "material": "black strands clump into glossy shard locks at the back, back view a wet-looking cluster",
-        "wear": "no wear or dust",
-        "detail": "chunky locks at the front give real detail",
-        "mounting": "sits on scalp",
-        "light": "dusk sheen reads (hair_dusk bottom right)",
-        "game": "good for the crowd"
+        "shape": "silhouette right for the style at 1.5 m",
+        "size": "volume and crown height right for the head",
+        "material": "reads as hair, some sheen",
+        "wear": "back locks are clean shards, no flyaways",
+        "detail": "strand and card detail at 1.5 m",
+        "mounting": "sits on the skull, no gap",
+        "light": "highlight and dusk sheen read (hair_dusk)",
+        "game": "reads as a Delhi crowd cut from walking range"
       },
-      "average": 6.88,
+      "average": 7.13,
       "meets": false,
       "pass": false,
-      "notes": "shape: layered crop, fringe locks read as hair (hair_close_front 2); size: right volume; material: black strands clump into glossy shard locks at the back, back view a wet-looking cluster; wear: no wear or dust; detail: chunky locks at the front give real detail; mounting: sits on scalp; light: dusk sheen reads (hair_dusk bottom right); game: good for the crowd",
+      "notes": "P2-793 rescore beside P2-762; hair_close_front/back/colours/dusk and neck_street read",
       "status": "redo",
-      "round": 2,
+      "round": 3,
       "history": [
         {
           "date": "2026-12-01",
@@ -8547,6 +8581,23 @@
             "mounting": 7.5,
             "light": 7,
             "game": 7.5
+          }
+        },
+        {
+          "date": "2026-12-03",
+          "scorer": "critic",
+          "by": "verifier P2-762 e8e9958",
+          "average": 6.88,
+          "pass": false,
+          "scores": {
+            "shape": 7,
+            "size": 7.5,
+            "material": 6.5,
+            "wear": 6,
+            "detail": 7,
+            "mounting": 7,
+            "light": 7,
+            "game": 7
           }
         }
       ]
@@ -8597,46 +8648,46 @@
     },
     {
       "id": "hair_m_kid",
-      "task": "P2-762",
+      "task": "P2-793",
       "date": "2026-12-03",
       "scorer": "critic",
       "verified": true,
-      "by": "verifier P2-762 e8e9958",
-      "commit": "e8e9958",
+      "by": "verifier P2-793 85fe73f",
+      "commit": "85fe73f",
       "source": {
-        "report": "harness/data/critic/P2-762/2026-12-03.json",
+        "report": "harness/data/critic/P2-793/2026-12-03.json",
         "role": "verifier",
-        "task": "P2-762",
-        "commit": "e8e9958"
+        "task": "P2-793",
+        "commit": "85fe73f"
       },
       "sheet": "harness/reports/reality/hair_m_kid.jpg",
       "refs": [],
       "scores": {
-        "shape": 6.5,
+        "shape": 7,
         "size": 7,
         "material": 6.5,
-        "wear": 6,
-        "detail": 6,
+        "wear": 6.5,
+        "detail": 6.5,
         "mounting": 7,
-        "light": 6.5,
-        "game": 7
+        "light": 7,
+        "game": 7.5
       },
       "why": {
-        "shape": "smooth rounded cap, almost a helmet (hair_close_front 3 row 2)",
-        "size": "right for a child head",
-        "material": "plain glossy black, no strand",
-        "wear": "none",
-        "detail": "little detail, hard hairline",
-        "mounting": "sits right",
-        "light": "flat gloss",
-        "game": "readable as a boy"
+        "shape": "silhouette right for the style at 1.5 m",
+        "size": "volume and crown height right for the head",
+        "material": "glossy cap, little strand read",
+        "wear": "no flyaways",
+        "detail": "hard hairline, smooth crown",
+        "mounting": "sits on the skull, no gap",
+        "light": "highlight and dusk sheen read (hair_dusk)",
+        "game": "reads as a Delhi crowd cut from walking range"
       },
-      "average": 6.56,
+      "average": 6.88,
       "meets": false,
       "pass": false,
-      "notes": "shape: smooth rounded cap, almost a helmet (hair_close_front 3 row 2); size: right for a child head; material: plain glossy black, no strand; wear: none; detail: little detail, hard hairline; mounting: sits right; light: flat gloss; game: readable as a boy",
+      "notes": "P2-793 rescore beside P2-762; hair_close_front/back/colours/dusk and neck_street read",
       "status": "redo",
-      "round": 2,
+      "round": 4,
       "history": [
         {
           "date": "2026-12-01",
@@ -8654,51 +8705,85 @@
             "light": 7,
             "game": 7.5
           }
+        },
+        {
+          "date": "2026-12-03",
+          "scorer": "critic",
+          "by": "verifier P2-762 e8e9958",
+          "average": 6.56,
+          "pass": false,
+          "scores": {
+            "shape": 6.5,
+            "size": 7,
+            "material": 6.5,
+            "wear": 6,
+            "detail": 6,
+            "mounting": 7,
+            "light": 6.5,
+            "game": 7
+          }
+        },
+        {
+          "date": "2026-12-03",
+          "scorer": "builder",
+          "by": "builder",
+          "average": 6.81,
+          "pass": false,
+          "scores": {
+            "shape": 6.5,
+            "size": 7,
+            "material": 7,
+            "wear": 6.5,
+            "detail": 6.5,
+            "mounting": 7,
+            "light": 7,
+            "game": 7
+          }
         }
       ]
     },
     {
       "id": "hair_f_braid",
-      "task": "P2-762",
+      "task": "P2-793",
       "date": "2026-12-03",
       "scorer": "critic",
       "verified": true,
-      "by": "verifier P2-762 e8e9958",
-      "commit": "e8e9958",
+      "by": "verifier P2-793 85fe73f",
+      "commit": "85fe73f",
       "source": {
-        "report": "harness/data/critic/P2-762/2026-12-03.json",
+        "report": "harness/data/critic/P2-793/2026-12-03.json",
         "role": "verifier",
-        "task": "P2-762",
-        "commit": "e8e9958"
+        "task": "P2-793",
+        "commit": "85fe73f"
       },
       "sheet": "harness/reports/reality/hair_f_braid.jpg",
       "refs": [],
       "scores": {
         "shape": 7.5,
         "size": 7.5,
-        "material": 7,
-        "wear": 6,
+        "material": 6.5,
+        "wear": 6.5,
         "detail": 7,
         "mounting": 7,
         "light": 7,
         "game": 7.5
       },
       "why": {
-        "shape": "plait now tapers and swings from the nape, good in both views (hair_close_back 4)",
-        "size": "plait length about right",
-        "material": "braid segments catch the sun; top is smooth shell",
-        "wear": "no flyaways",
-        "detail": "plait detail is strong, crown a smooth cap",
-        "mounting": "hangs from the head",
-        "light": "sheen on the plait reads",
-        "game": "very Delhi, clear at a glance"
+        "shape": "silhouette right for the style at 1.5 m",
+        "size": "volume and crown height right for the head",
+        "material": "crown is a glossy wet shell (hair_close_back 4, 9)",
+        "wear": "no loose strands on the braid",
+        "detail": "strand and card detail at 1.5 m",
+        "mounting": "sits on the skull, no gap",
+        "light": "highlight and dusk sheen read (hair_dusk)",
+        "game": "reads as a Delhi crowd cut from walking range"
       },
       "average": 7.06,
       "meets": false,
       "pass": false,
-      "notes": "shape: plait now tapers and swings from the nape, good in both views (hair_close_back 4); size: plait length about right; material: braid segments catch the sun; top is smooth shell; wear: no flyaways; detail: plait detail is strong, crown a smooth cap; mounting: hangs from the head; light: sheen on the plait reads; game: very Delhi, clear at a glance",
+      "notes": "P2-793 rescore beside P2-762; hair_close_front/back/colours/dusk and neck_street read",
       "status": "redo",
-      "round": 2,
+      "round": 3,
       "history": [
         {
           "date": "2026-12-01",
@@ -8716,22 +8801,39 @@
             "light": 7.5,
             "game": 7.5
           }
+        },
+        {
+          "date": "2026-12-03",
+          "scorer": "critic",
+          "by": "verifier P2-762 e8e9958",
+          "average": 7.06,
+          "pass": false,
+          "scores": {
+            "shape": 7.5,
+            "size": 7.5,
+            "material": 7,
+            "wear": 6,
+            "detail": 7,
+            "mounting": 7,
+            "light": 7,
+            "game": 7.5
+          }
         }
       ]
     },
     {
       "id": "hair_f_bun",
-      "task": "P2-762",
+      "task": "P2-793",
       "date": "2026-12-03",
       "scorer": "critic",
       "verified": true,
-      "by": "verifier P2-762 e8e9958",
-      "commit": "e8e9958",
+      "by": "verifier P2-793 85fe73f",
+      "commit": "85fe73f",
       "source": {
-        "report": "harness/data/critic/P2-762/2026-12-03.json",
+        "report": "harness/data/critic/P2-793/2026-12-03.json",
         "role": "verifier",
-        "task": "P2-762",
-        "commit": "e8e9958"
+        "task": "P2-793",
+        "commit": "85fe73f"
       },
       "sheet": "harness/reports/reality/hair_f_bun.jpg",
       "refs": [],
@@ -8739,28 +8841,28 @@
         "shape": 7,
         "size": 7,
         "material": 6.5,
-        "wear": 6,
+        "wear": 6.5,
         "detail": 6.5,
         "mounting": 6.5,
         "light": 7,
         "game": 7
       },
       "why": {
-        "shape": "topknot bun reads (hair_close_back 5)",
-        "size": "bun size ok",
-        "material": "bun is a smooth ball with one highlight, plastic",
-        "wear": "no stray strands",
-        "detail": "little strand, the bun has no wrap lines",
-        "mounting": "bun sits against the head with a slight seam",
-        "light": "gloss ok",
-        "game": "reads as a bun"
+        "shape": "silhouette right for the style at 1.5 m",
+        "size": "volume and crown height right for the head",
+        "material": "bun still a smooth glossy ball (hair_close_back 5)",
+        "wear": "no flyaways, no wear",
+        "detail": "smooth ball with a dimple only",
+        "mounting": "bun reads stuck on the back of the head",
+        "light": "highlight and dusk sheen read (hair_dusk)",
+        "game": "reads as a Delhi crowd cut from walking range"
       },
-      "average": 6.69,
+      "average": 6.75,
       "meets": false,
       "pass": false,
-      "notes": "shape: topknot bun reads (hair_close_back 5); size: bun size ok; material: bun is a smooth ball with one highlight, plastic; wear: no stray strands; detail: little strand, the bun has no wrap lines; mounting: bun sits against the head with a slight seam; light: gloss ok; game: reads as a bun",
+      "notes": "P2-793 rescore beside P2-762; hair_close_front/back/colours/dusk and neck_street read",
       "status": "redo",
-      "round": 2,
+      "round": 4,
       "history": [
         {
           "date": "2026-12-01",
@@ -8777,6 +8879,40 @@
             "mounting": 7.5,
             "light": 7,
             "game": 7.5
+          }
+        },
+        {
+          "date": "2026-12-03",
+          "scorer": "critic",
+          "by": "verifier P2-762 e8e9958",
+          "average": 6.69,
+          "pass": false,
+          "scores": {
+            "shape": 7,
+            "size": 7,
+            "material": 6.5,
+            "wear": 6,
+            "detail": 6.5,
+            "mounting": 6.5,
+            "light": 7,
+            "game": 7
+          }
+        },
+        {
+          "date": "2026-12-03",
+          "scorer": "builder",
+          "by": "builder",
+          "average": 6.81,
+          "pass": false,
+          "scores": {
+            "shape": 7,
+            "size": 7,
+            "material": 7,
+            "wear": 6.5,
+            "detail": 6.5,
+            "mounting": 6.5,
+            "light": 7,
+            "game": 7
           }
         }
       ]
@@ -8827,46 +8963,46 @@
     },
     {
       "id": "hair_f_bob",
-      "task": "P2-762",
+      "task": "P2-793",
       "date": "2026-12-03",
       "scorer": "critic",
       "verified": true,
-      "by": "verifier P2-762 e8e9958",
-      "commit": "e8e9958",
+      "by": "verifier P2-793 85fe73f",
+      "commit": "85fe73f",
       "source": {
-        "report": "harness/data/critic/P2-762/2026-12-03.json",
+        "report": "harness/data/critic/P2-793/2026-12-03.json",
         "role": "verifier",
-        "task": "P2-762",
-        "commit": "e8e9958"
+        "task": "P2-793",
+        "commit": "85fe73f"
       },
       "sheet": "harness/reports/reality/hair_f_bob.jpg",
       "refs": [],
       "scores": {
-        "shape": 6.5,
+        "shape": 7,
         "size": 7,
-        "material": 6.5,
-        "wear": 6,
-        "detail": 6,
+        "material": 7,
+        "wear": 6.5,
+        "detail": 6.5,
         "mounting": 7,
-        "light": 6.5,
+        "light": 7,
         "game": 7
       },
       "why": {
-        "shape": "back is still a smooth shell at 1.5 m, helmet-like (hair_close_back 6, 7), builder admits it",
-        "size": "right length",
-        "material": "one smooth black mass with a single highlight dot",
-        "wear": "no strands at the cut edge",
-        "detail": "no strand lines on the back",
-        "mounting": "sits on the head and neck",
-        "light": "flat",
-        "game": "reads as a bob"
+        "shape": "silhouette right for the style at 1.5 m",
+        "size": "volume and crown height right for the head",
+        "material": "reads as hair, some sheen",
+        "wear": "perfectly clean edge, no flyaways",
+        "detail": "back rounder with strand lines but front still a shell with one highlight",
+        "mounting": "sits on the skull, no gap",
+        "light": "highlight and dusk sheen read (hair_dusk)",
+        "game": "reads as a Delhi crowd cut from walking range"
       },
-      "average": 6.56,
+      "average": 6.88,
       "meets": false,
       "pass": false,
-      "notes": "shape: back is still a smooth shell at 1.5 m, helmet-like (hair_close_back 6, 7), builder admits it; size: right length; material: one smooth black mass with a single highlight dot; wear: no strands at the cut edge; detail: no strand lines on the back; mounting: sits on the head and neck; light: flat; game: reads as a bob",
+      "notes": "P2-793 rescore beside P2-762; hair_close_front/back/colours/dusk and neck_street read",
       "status": "redo",
-      "round": 3,
+      "round": 5,
       "history": [
         {
           "date": "2026-12-01",
@@ -8901,51 +9037,85 @@
             "light": 7,
             "game": 7
           }
+        },
+        {
+          "date": "2026-12-03",
+          "scorer": "critic",
+          "by": "verifier P2-762 e8e9958",
+          "average": 6.56,
+          "pass": false,
+          "scores": {
+            "shape": 6.5,
+            "size": 7,
+            "material": 6.5,
+            "wear": 6,
+            "detail": 6,
+            "mounting": 7,
+            "light": 6.5,
+            "game": 7
+          }
+        },
+        {
+          "date": "2026-12-03",
+          "scorer": "builder",
+          "by": "builder",
+          "average": 6.88,
+          "pass": false,
+          "scores": {
+            "shape": 7,
+            "size": 7,
+            "material": 7,
+            "wear": 6.5,
+            "detail": 6.5,
+            "mounting": 7,
+            "light": 7,
+            "game": 7
+          }
         }
       ]
     },
     {
       "id": "hair_f_kid",
-      "task": "P2-762",
+      "task": "P2-793",
       "date": "2026-12-03",
       "scorer": "critic",
       "verified": true,
-      "by": "verifier P2-762 e8e9958",
-      "commit": "e8e9958",
+      "by": "verifier P2-793 85fe73f",
+      "commit": "85fe73f",
       "source": {
-        "report": "harness/data/critic/P2-762/2026-12-03.json",
+        "report": "harness/data/critic/P2-793/2026-12-03.json",
         "role": "verifier",
-        "task": "P2-762",
-        "commit": "e8e9958"
+        "task": "P2-793",
+        "commit": "85fe73f"
       },
       "sheet": "harness/reports/reality/hair_f_kid.jpg",
       "refs": [],
       "scores": {
         "shape": 7,
         "size": 7,
-        "material": 7,
-        "wear": 6,
+        "material": 6.5,
+        "wear": 6.5,
         "detail": 7,
         "mounting": 7,
         "light": 7,
         "game": 7.5
       },
       "why": {
-        "shape": "twin plaits and swept fringe (hair_close_back 9)",
-        "size": "child size ok",
-        "material": "plaits have sheen",
-        "wear": "no wear",
-        "detail": "plait detail good",
-        "mounting": "hang from the head",
-        "light": "ok",
-        "game": "reads clearly"
+        "shape": "silhouette right for the style at 1.5 m",
+        "size": "volume and crown height right for the head",
+        "material": "crown gloss shell",
+        "wear": "no flyaways",
+        "detail": "strand and card detail at 1.5 m",
+        "mounting": "sits on the skull, no gap",
+        "light": "highlight and dusk sheen read (hair_dusk)",
+        "game": "reads as a Delhi crowd cut from walking range"
       },
       "average": 6.94,
       "meets": false,
       "pass": false,
-      "notes": "shape: twin plaits and swept fringe (hair_close_back 9); size: child size ok; material: plaits have sheen; wear: no wear; detail: plait detail good; mounting: hang from the head; light: ok; game: reads clearly",
+      "notes": "P2-793 rescore beside P2-762; hair_close_front/back/colours/dusk and neck_street read",
       "status": "redo",
-      "round": 2,
+      "round": 3,
       "history": [
         {
           "date": "2026-12-01",
@@ -8963,22 +9133,39 @@
             "light": 7,
             "game": 7.5
           }
+        },
+        {
+          "date": "2026-12-03",
+          "scorer": "critic",
+          "by": "verifier P2-762 e8e9958",
+          "average": 6.94,
+          "pass": false,
+          "scores": {
+            "shape": 7,
+            "size": 7,
+            "material": 7,
+            "wear": 6,
+            "detail": 7,
+            "mounting": 7,
+            "light": 7,
+            "game": 7.5
+          }
         }
       ]
     },
     {
       "id": "hair_colour_grey",
-      "task": "P2-762",
+      "task": "P2-793",
       "date": "2026-12-03",
       "scorer": "critic",
       "verified": true,
-      "by": "verifier P2-762 e8e9958",
-      "commit": "e8e9958",
+      "by": "verifier P2-793 85fe73f",
+      "commit": "85fe73f",
       "source": {
-        "report": "harness/data/critic/P2-762/2026-12-03.json",
+        "report": "harness/data/critic/P2-793/2026-12-03.json",
         "role": "verifier",
-        "task": "P2-762",
-        "commit": "e8e9958"
+        "task": "P2-793",
+        "commit": "85fe73f"
       },
       "sheet": "harness/reports/reality/hair_colour_grey.jpg",
       "refs": [],
@@ -8993,21 +9180,21 @@
         "game": 7.5
       },
       "why": {
-        "shape": "same cut, now silver",
-        "size": "n/a size same",
-        "material": "cool silver, strands at the back (hair_close_back 3); no longer khaki",
-        "wear": "a little dusty look is right for an elder",
-        "detail": "strand texture reads on the crown",
-        "mounting": "sits well",
-        "light": "sunlit sheen ok",
-        "game": "reads as an elder"
+        "shape": "silhouette right for the style at 1.5 m",
+        "size": "volume and crown height right for the head",
+        "material": "reads as hair, some sheen",
+        "wear": "clean, no dust or flyaways",
+        "detail": "strand and card detail at 1.5 m",
+        "mounting": "sits on the skull, no gap",
+        "light": "highlight and dusk sheen read (hair_dusk)",
+        "game": "reads as a Delhi crowd cut from walking range"
       },
       "average": 7.06,
       "meets": false,
       "pass": false,
-      "notes": "shape: same cut, now silver; size: n/a size same; material: cool silver, strands at the back (hair_close_back 3); no longer khaki; wear: a little dusty look is right for an elder; detail: strand texture reads on the crown; mounting: sits well; light: sunlit sheen ok; game: reads as an elder",
+      "notes": "P2-793 rescore beside P2-762; hair_close_front/back/colours/dusk and neck_street read",
       "status": "redo",
-      "round": 3,
+      "round": 4,
       "history": [
         {
           "date": "2026-12-01",
@@ -9041,52 +9228,69 @@
             "mounting": 7.5,
             "light": 7,
             "game": 7
+          }
+        },
+        {
+          "date": "2026-12-03",
+          "scorer": "critic",
+          "by": "verifier P2-762 e8e9958",
+          "average": 7.06,
+          "pass": false,
+          "scores": {
+            "shape": 7,
+            "size": 7.5,
+            "material": 7,
+            "wear": 6.5,
+            "detail": 7,
+            "mounting": 7,
+            "light": 7,
+            "game": 7.5
           }
         }
       ]
     },
     {
       "id": "hair_colour_white",
-      "task": "P2-762",
+      "task": "P2-793",
       "date": "2026-12-03",
       "scorer": "critic",
       "verified": true,
-      "by": "verifier P2-762 e8e9958",
-      "commit": "e8e9958",
+      "by": "verifier P2-793 85fe73f",
+      "commit": "85fe73f",
       "source": {
-        "report": "harness/data/critic/P2-762/2026-12-03.json",
+        "report": "harness/data/critic/P2-793/2026-12-03.json",
         "role": "verifier",
-        "task": "P2-762",
-        "commit": "e8e9958"
+        "task": "P2-793",
+        "commit": "85fe73f"
       },
       "sheet": "harness/reports/reality/hair_colour_white.jpg",
       "refs": [],
       "scores": {
         "shape": 7,
         "size": 7.5,
-        "material": 6.5,
+        "material": 7,
         "wear": 6.5,
-        "detail": 6.5,
+        "detail": 7,
         "mounting": 7,
         "light": 7,
         "game": 7
       },
       "why": {
-        "shape": "same cut",
-        "size": "same",
-        "material": "white is slightly wavy, looks like a ripple pattern (hair_colours bottom middle)",
-        "wear": "near-clean, no yellowing",
-        "detail": "ripple clumps rather than strands",
-        "mounting": "sits well",
-        "light": "bright but not blown",
-        "game": "reads as white hair"
+        "shape": "silhouette right for the style at 1.5 m",
+        "size": "volume and crown height right for the head",
+        "material": "reads as hair, some sheen",
+        "wear": "wave smoother, still no flyaways",
+        "detail": "strand and card detail at 1.5 m",
+        "mounting": "sits on the skull, no gap",
+        "light": "highlight and dusk sheen read (hair_dusk)",
+        "game": "reads as a Delhi crowd cut from walking range"
       },
-      "average": 6.88,
+      "average": 7,
       "meets": false,
       "pass": false,
-      "notes": "shape: same cut; size: same; material: white is slightly wavy, looks like a ripple pattern (hair_colours bottom middle); wear: near-clean, no yellowing; detail: ripple clumps rather than strands; mounting: sits well; light: bright but not blown; game: reads as white hair",
+      "notes": "P2-793 rescore beside P2-762; hair_close_front/back/colours/dusk and neck_street read",
       "status": "redo",
-      "round": 3,
+      "round": 5,
       "history": [
         {
           "date": "2026-12-01",
@@ -9121,22 +9325,56 @@
             "light": 7,
             "game": 7
           }
+        },
+        {
+          "date": "2026-12-03",
+          "scorer": "critic",
+          "by": "verifier P2-762 e8e9958",
+          "average": 6.88,
+          "pass": false,
+          "scores": {
+            "shape": 7,
+            "size": 7.5,
+            "material": 6.5,
+            "wear": 6.5,
+            "detail": 6.5,
+            "mounting": 7,
+            "light": 7,
+            "game": 7
+          }
+        },
+        {
+          "date": "2026-12-03",
+          "scorer": "builder",
+          "by": "builder",
+          "average": 7.06,
+          "pass": false,
+          "scores": {
+            "shape": 7,
+            "size": 7.5,
+            "material": 7,
+            "wear": 6.5,
+            "detail": 7,
+            "mounting": 7,
+            "light": 7,
+            "game": 7.5
+          }
         }
       ]
     },
     {
       "id": "hair_colour_henna",
-      "task": "P2-762",
+      "task": "P2-793",
       "date": "2026-12-03",
       "scorer": "critic",
       "verified": true,
-      "by": "verifier P2-762 e8e9958",
-      "commit": "e8e9958",
+      "by": "verifier P2-793 85fe73f",
+      "commit": "85fe73f",
       "source": {
-        "report": "harness/data/critic/P2-762/2026-12-03.json",
+        "report": "harness/data/critic/P2-793/2026-12-03.json",
         "role": "verifier",
-        "task": "P2-762",
-        "commit": "e8e9958"
+        "task": "P2-793",
+        "commit": "85fe73f"
       },
       "sheet": "harness/reports/reality/hair_colour_henna.jpg",
       "refs": [],
@@ -9145,27 +9383,27 @@
         "size": 7.5,
         "material": 7,
         "wear": 6.5,
-        "detail": 6.5,
+        "detail": 7,
         "mounting": 7,
         "light": 7,
         "game": 7
       },
       "why": {
-        "shape": "same cut",
-        "size": "same",
-        "material": "orange-brown with darker roots (hair_colours bottom right), a smooth cap",
-        "wear": "no fade at the tips",
-        "detail": "smooth, few strands",
-        "mounting": "sits well",
-        "light": "warm sheen ok",
-        "game": "reads as henna"
+        "shape": "silhouette right for the style at 1.5 m",
+        "size": "volume and crown height right for the head",
+        "material": "reads as hair, some sheen",
+        "wear": "clean, no flyaways",
+        "detail": "strand and card detail at 1.5 m",
+        "mounting": "sits on the skull, no gap",
+        "light": "highlight and dusk sheen read (hair_dusk)",
+        "game": "reads as a Delhi crowd cut from walking range"
       },
-      "average": 6.94,
+      "average": 7,
       "meets": false,
       "pass": false,
-      "notes": "shape: same cut; size: same; material: orange-brown with darker roots (hair_colours bottom right), a smooth cap; wear: no fade at the tips; detail: smooth, few strands; mounting: sits well; light: warm sheen ok; game: reads as henna",
+      "notes": "P2-793 rescore beside P2-762; hair_close_front/back/colours/dusk and neck_street read",
       "status": "redo",
-      "round": 3,
+      "round": 4,
       "history": [
         {
           "date": "2026-12-01",
@@ -9197,6 +9435,23 @@
             "wear": 7,
             "detail": 7,
             "mounting": 7.5,
+            "light": 7,
+            "game": 7
+          }
+        },
+        {
+          "date": "2026-12-03",
+          "scorer": "critic",
+          "by": "verifier P2-762 e8e9958",
+          "average": 6.94,
+          "pass": false,
+          "scores": {
+            "shape": 7,
+            "size": 7.5,
+            "material": 7,
+            "wear": 6.5,
+            "detail": 6.5,
+            "mounting": 7,
             "light": 7,
             "game": 7
           }

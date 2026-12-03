@@ -9,15 +9,15 @@
       "kind": "place",
       "name": "Chowk sandstone along a front",
       "at": [
-        1290.0,
-        -4302.0
+        1290,
+        -4302
       ],
       "heading": 274,
       "h": 0.4,
       "photo": {
-        "file": "harness/design/reference/owner/chandni_chowk_main/03_centre_line_planters_bollards.jpg",
-        "date": "2026-11-18",
-        "source": "owner photo (Anmol), harness/design/reference/owner/OWNER_PHOTOS.md"
+        "file": "harness/design/target/PD-01/day_p2_lahori-gate-forecourt.jpg",
+        "date": "2023-11-29",
+        "source": "https://commons.wikimedia.org/wiki/File:PXL_20231129_074104045.LONG_EXPOSURE-01.COVER_Red_Fort_Lal_Qila,_Chandni_Chowk,_New_Delhi,_Delhi,_110006_01.jpg"
       },
       "faults": []
     },
@@ -26,15 +26,15 @@
       "kind": "place",
       "name": "Chowk mouth, the sandstone meets the crossing",
       "at": [
-        1322.0,
-        -4304.0
+        1322,
+        -4304
       ],
       "heading": 94,
       "h": 0.4,
       "photo": {
-        "file": "harness/design/reference/owner/chandni_chowk_main/06_2026-11-18_156.jpg",
-        "date": "2026-11-18",
-        "source": "owner photo (Anmol), harness/design/reference/owner/OWNER_PHOTOS.md"
+        "file": "harness/design/target/PD-01/day_p2_lahori-gate-forecourt.jpg",
+        "date": "2023-11-29",
+        "source": "https://commons.wikimedia.org/wiki/File:PXL_20231129_074104045.LONG_EXPOSURE-01.COVER_Red_Fort_Lal_Qila,_Chandni_Chowk,_New_Delhi,_Delhi,_110006_01.jpg"
       },
       "faults": []
     },
@@ -43,7 +43,7 @@
       "kind": "place",
       "name": "Lahori forecourt flags",
       "at": [
-        1380.0,
+        1380,
         -4307.8
       ],
       "heading": 84,
@@ -61,7 +61,7 @@
       "name": "Fort side grey tile walk",
       "at": [
         1337.8,
-        -4200.0
+        -4200
       ],
       "heading": 0,
       "h": 0.4,
@@ -77,7 +77,7 @@
       "kind": "person",
       "name": "mh_male_o3m in shirt_out under a cc_lamp_heritage post",
       "at": [
-        1302.0,
+        1302,
         -4305.2
       ],
       "heading": 274,

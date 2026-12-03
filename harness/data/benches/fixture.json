@@ -9,15 +9,15 @@
       "kind": "place",
       "name": "Chowk sandstone, middle of the Chowk looking west",
       "at": [
-        1300.0,
-        -4305.0
+        1300,
+        -4305
       ],
       "heading": 274,
       "h": 0.3,
       "photo": {
-        "file": "harness/design/reference/owner/chandni_chowk_main/07_2026-11-18_157.jpg",
-        "date": "2026-11-18",
-        "source": "owner photo (Anmol), harness/design/reference/owner/OWNER_PHOTOS.md"
+        "file": "harness/design/target/PD-01/day_p2_lahori-gate-forecourt.jpg",
+        "date": "2023-11-29",
+        "source": "https://commons.wikimedia.org/wiki/File:PXL_20231129_074104045.LONG_EXPOSURE-01.COVER_Red_Fort_Lal_Qila,_Chandni_Chowk,_New_Delhi,_Delhi,_110006_01.jpg"
       },
       "faults": []
     },
@@ -26,7 +26,7 @@
       "kind": "person",
       "name": "mh_male_o3m in shirt_out on the Chowk paving under a cc_lamp_heritage post",
       "at": [
-        1302.0,
+        1302,
         -4305.2
       ],
       "heading": 274,

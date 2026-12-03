@@ -1,0 +1,246 @@
+{
+  "_doc": "P2-803: the people bench of element P1 People (harness/design/ELEMENT_FINISH_PLAN.md sections 3.3 and 6). Five crowd people as the corridor draws them (looks v2, old_city: the family row of bodies.json and the look its family wears, looks.json families), each stood still on the Chowk paving under a cc_lamp_heritage post (the fixture spot of P2-794) and shot standing (`clip`) and in the walk (`walk`, the row id plus w), each beside a dated Delhi street photo of a matching person. `skin` [tone 0 light..1 deep, age (-1 the body's), tan, blush]: p3 carries the lightest tone of the dial (0) and p1 the deepest (1); the tone dial is drawn evenly on the street and never follows a look (respect rule). `hair` (hair.json style index) and `hairCol` (looks.json hairColours index) pin the hair the street draws for that age. Shoot: node tools/look/bench.mjs people --label before|after. `punch`: the 20 people rows of section 4; each on one sample (`punch` of the sample) or on `rollout` (a row of the crowd as a whole: counts, budget, drivers, checked at the rollout P2-810). `faults`: the before list against the photo (section 6).",
+  "element": "people",
+  "title": "People bench: five Delhi people of the golden street crowd",
+  "punch": [
+    "14",
+    "23",
+    "31",
+    "35",
+    "37",
+    "40",
+    "44",
+    "48",
+    "80",
+    "81",
+    "82",
+    "84",
+    "86",
+    "87",
+    "95",
+    "96",
+    "104",
+    "105",
+    "106",
+    "120"
+  ],
+  "rollout": [
+    "23",
+    "40",
+    "44",
+    "48",
+    "84",
+    "86",
+    "106"
+  ],
+  "samples": [
+    {
+      "kind": "person",
+      "at": [
+        1302,
+        -4305.2
+      ],
+      "heading": 274,
+      "h": 1.2,
+      "phase": 0.3,
+      "id": "p1",
+      "name": "Young man in kurta and pyjama (mh_male_o8m, kurta_pyjama), the deepest skin tone",
+      "row": "mh_male_o8m",
+      "look": "kurta_pyjama",
+      "clip": "idle_c",
+      "walk": "walk_b",
+      "hair": 0,
+      "hairCol": 0,
+      "skin": [
+        1,
+        -1,
+        0.3,
+        0.3
+      ],
+      "photo": {
+        "file": "harness/design/reference/people/p1_2026-02-07_old_delhi_fatehpuri.jpg",
+        "date": "2026-02-07",
+        "source": "https://commons.wikimedia.org/wiki/File:27_-_Old_Delhi.jpg (Misa.stefanovic.07, CC BY-SA 4.0): the man in a white kurta and pyjama with a dark vest walking past the Fatehpuri corner, left of centre"
+      },
+      "punch": [
+        "35",
+        "82",
+        "120"
+      ],
+      "faults": [
+        "Day light, 1.5 and 3 m at 15:00: the kurta is a pale mint satin with a soft sheen and almost no fold shadow; the photo's kurta is matt white cotton with creases at the elbows, the waist and down the front",
+        "Dust and stains, 1.5 and 3 m day: kurta, pyjama and sandals are spotless; the photo's pyjama is greyed with street dust at the ankles and the kurta front is creased and worn; no sweat, no dust on the feet",
+        "Night light, 1.5, 3 and 10 m at 22:00: the kurta keeps near its day brightness, a pale even mint with no lit side toward the lamp and no shadow under the feet, so the figure reads pasted on the paving (row 35: the body itself is not featureless here)",
+        "Walk, 1.5 m day: the swinging hand is a stiff claw held out from the hip and the far arm hangs pinned to the side; the shoulders drop steeply into the sleeves (row 120)",
+        "Skin, 1.5 and 3 m day: the deepest tone keeps its features in sun (row 82 holds here; the bench has no shade cell, read it in the street frames at the rollout), but a bright pale rim runs along the jaw where it meets the collar",
+        "No vest, shawl or second layer: the photo's man wears a dark vest over the kurta; hair is a smooth black cap with no strands at 1.5 m"
+      ]
+    },
+    {
+      "kind": "person",
+      "at": [
+        1302,
+        -4305.2
+      ],
+      "heading": 274,
+      "h": 1.2,
+      "phase": 0.3,
+      "id": "p2",
+      "name": "Middle-aged man in shirt and trousers (mh_male_middle_o3m, shirt_out), grey hair",
+      "row": "mh_male_middle_o3m",
+      "look": "shirt_out",
+      "clip": "idle_c",
+      "walk": "walk_b",
+      "hair": 0,
+      "hairCol": 3,
+      "skin": [
+        0.55,
+        -1,
+        0.3,
+        0.3
+      ],
+      "photo": {
+        "file": "harness/design/reference/people/p2_2017-06-28_cycle_rickshaw_old_delhi.jpg",
+        "date": "2017-06-28",
+        "source": "https://commons.wikimedia.org/wiki/File:View_from_a_cycle_rickshaw_in_old_Delhi.jpg (Prayag10, CC BY-SA 4.0): the older man in a white shirt and trousers with receding hair, centre right"
+      },
+      "punch": [
+        "87",
+        "104",
+        "105"
+      ],
+      "faults": [
+        "Day light, 1.5 and 3 m at 15:00: the shirt is a glossy pale blue like plastic, the pocket flaps glow white at their edges and the buttons are bright white dots; the photo's shirt is matt white cotton, creased at the elbows and the waist (row 87)",
+        "Night light, 1.5 and 3 m at 22:00: the shirt reads near white, as bright as by day, with no falloff from the lamp; the face turns orange (row 87)",
+        "Dust and stains, 1.5 and 3 m day: shirt, trousers and shoes are clean and new; no sweat at the back or the armpits, no dust on the trouser cuffs or the shoes as on a market street",
+        "Hair, 1.5 m day and night: a full grey helmet swept back with a hard hairline across the forehead; the photo's man has thin receding hair; no bald or receding style exists (row 104)",
+        "Neck, 1.5 m day and night: a dark brown wedge shows at the throat under the open collar, with a bright orange rim along the jaw line (row 105)",
+        "Face, 1.5 m day: harsh dark creases round the eyes and the nose on a flat orange brown skin; the upper arms bulge out of the shirt and both arms hang pinned"
+      ]
+    },
+    {
+      "kind": "person",
+      "at": [
+        1302,
+        -4305.2
+      ],
+      "heading": 274,
+      "h": 1.2,
+      "phase": 0.3,
+      "id": "p3",
+      "name": "Woman in salwar kameez with dupatta (mh_female_o9f, kurta_set), the lightest skin tone",
+      "row": "mh_female_o9f",
+      "look": "kurta_set",
+      "clip": "idle_c",
+      "walk": "walk_f",
+      "hair": 4,
+      "hairCol": 0,
+      "skin": [
+        0,
+        -1,
+        0.3,
+        0.3
+      ],
+      "photo": {
+        "file": "harness/design/reference/people/p3_2021-09-16_chandni_chowk_woman.jpg",
+        "date": "2021-09-16",
+        "source": "https://commons.wikimedia.org/wiki/File:A_indian_woman_on_Chandy_chowk-_Old_Delhi_2021.jpg (Karinm257, CC BY-SA 4.0): a woman in a printed kurta and salwar with her dupatta over the head, selling datun on Chandni Chowk"
+      },
+      "punch": [
+        "14",
+        "31",
+        "95"
+      ],
+      "faults": [
+        "Dupatta, 1.5 and 3 m day: a stiff orange V of very regular ribbed pleats round the neck like a collar; it does not hang from the shoulders or fall behind, and nothing moves in the walk; the photo's dupatta lies soft over the head and shoulders (row 95; over the head is row 96)",
+        "Day light, 1.5 and 3 m at 15:00: the kameez is one flat saturated hot pink with a sheen and no print, border or fold shadow; the photo's kurta is a faded printed cotton with darker folds",
+        "Night light, 1.5 and 3 m at 22:00: the pink and the orange keep their day brightness with no lamp side; the lightest skin tone turns grey beige and ashen",
+        "Dust and stains, 1.5 and 3 m day: kameez, salwar and sandals are spotless; no dust at the salwar hem or on the feet, no wear on the dupatta edge",
+        "Walk, 1.5 and 3 m day: both arms hang straight and pinned to the sides with flat hands (row 31); the kameez hem flares out stiff like a tent with no swing (row 14)",
+        "Skin and hair, 1.5 m day: the lightest tone (0) reads olive tan rather than light, with a bright rim along the jaw; the braid style reads from the front as a short black bob with a fringe over one eye"
+      ]
+    },
+    {
+      "kind": "person",
+      "at": [
+        1302,
+        -4305.2
+      ],
+      "heading": 274,
+      "h": 1.2,
+      "phase": 0.3,
+      "id": "p4",
+      "name": "Older woman in kurta and salwar for churidar (mh_female_old_o9f, kurta_set), grey hair in a bun",
+      "row": "mh_female_old_o9f",
+      "look": "kurta_set",
+      "clip": "idle_c",
+      "walk": "walk_f",
+      "hair": 5,
+      "hairCol": 3,
+      "skin": [
+        0.35,
+        -1,
+        0.3,
+        0.3
+      ],
+      "photo": {
+        "file": "harness/design/reference/people/p4_2015-02-07_new_delhi_polling.jpg",
+        "date": "2015-02-07",
+        "source": "https://commons.wikimedia.org/wiki/File:An_elderly_woman_being_carried_at_a_polling_booth_to_cast_her_vote_for_the_Delhi_Assembly_Election,_in_New_Delhi_on_February_07,_2015.jpg (Election Commission of India, GODL-India): an elderly woman in a white kurta and salwar with a stole, a cane and grey hair under her dupatta"
+      },
+      "punch": [
+        "37",
+        "80",
+        "96"
+      ],
+      "faults": [
+        "Churidar, 3 m day: she wears the loose cream salwar of the o9f garment; the churidar, the kurti and the dupatta over one shoulder or over the head are not built (row 96); the photo's elder wears white with a stole",
+        "Neck and skin, 1.5 m day and night: the aged skin layer paints dark mottled blotches over the throat and the upper chest that read as dirt or bruises, not as an old woman's skin (row 37 skin)",
+        "Hair, 1.5 m day and night: the grey hair is a tight smooth cap scraped back with ridges; the bun does not show from the front and no loose strands frame the face",
+        "Day light and night light, 1.5 and 3 m: the kameez is one flat mid blue with a sheen, as bright under the 22:00 lamp as by day, with no lit side and no shadow at the feet; the face goes grey and ashen at night; the dupatta is the same orange pleated V as p3's (one dupatta colour)",
+        "Dust and stains, 1.5 and 3 m day: a spotless new kameez and salwar; no dust at the hem, no washed out, faded or mended cloth as an elder's everyday clothes have",
+        "Body, 1.5 m day: the kameez is a straight tube from shoulder to knee with no waist or side slits (no tee hem ridge now: row 80 holds for this row); the arms hang pinned in the walk"
+      ],
+      "seed": 23
+    },
+    {
+      "kind": "person",
+      "at": [
+        1302,
+        -4305.2
+      ],
+      "heading": 274,
+      "h": 1.2,
+      "phase": 0.3,
+      "id": "p5",
+      "name": "Young man in Western wear, tee and jeans (mh_male_o2m, tee_jeans)",
+      "row": "mh_male_o2m",
+      "look": "tee_jeans",
+      "clip": "idle_c",
+      "walk": "walk_b",
+      "hair": 1,
+      "hairCol": 0,
+      "skin": [
+        0.75,
+        -1,
+        0.3,
+        0.3
+      ],
+      "photo": {
+        "file": "harness/design/reference/people/p5_2019-12-03_water_stalls_delhi.jpg",
+        "date": "2019-12-03",
+        "source": "https://commons.wikimedia.org/wiki/File:20191203_Stragany_z_wod%C4%85_na_ulicy_w_Delhi_0652_6450_DxO.jpg (Jakub Hałun, CC BY-SA 4.0): the young man in a white hoodie and jeans at the water trolleys"
+      },
+      "punch": [
+        "81"
+      ],
+      "faults": [
+        "Day light, 1.5 and 3 m at 15:00: the tee is a bright saturated orange and the jeans a new royal blue; the day crowd reads as bright Western wear (row 81); the photo's young man wears a white hoodie and faded pale jeans",
+        "Night light, 1.5 and 3 m at 22:00: the orange keeps its day brightness under the lamp with no lit side, and a bright orange rim runs round the neckline",
+        "Dust and stains, 1.5 and 3 m day: tee, jeans and shoes are new and clean; no fading at the jeans knees, no dust on the shoes or the jeans hem",
+        "Hair, 1.5 m day: the crop reads as chunky glossy black clumps standing off the head (row 104)",
+        "Close range, 1.5 m day: the sleeve cuffs are thick rolled rings, the tee hem a fuzzy frayed line at the hip, and the swinging hand in the walk a stiff claw"
+      ]
+    }
+  ]
+}

@@ -93,6 +93,13 @@ export const QUERIES = {
   kit_cables: { cats: ['Chandni Chowk', 'Old Delhi'], q: ['Old Delhi wires', 'tangled wires Delhi', 'electric wires Chandni Chowk'], must: 'wire|cable|electric' },
   stall_tarp: { cats: ['Street vendors in Delhi', 'Sarojini Nagar Market'], q: ['street stall tarpaulin Delhi', 'roadside clothes stall Delhi', 'pavement vendor Delhi'], must: 'stall|vendor|market|bazaar|hawker' },
   traffic_cone: { cats: ['Traffic cones in India', 'Traffic cones'], q: ['traffic cone Delhi', 'traffic cone India road'], must: 'cone' },
+  // P2-803: the people bench (harness/data/benches/people.json): one dated Delhi street photo per sample. Search only:
+  // the kept photos go to harness/design/reference/people/ (people.json there), not to the reality catalog
+  bench_people_kurta: { cats: ['Kurta', 'People of Old Delhi'], q: ['kurta pyjama Delhi street', 'man white kurta Chandni Chowk', 'Jama Masjid men kurta street'], must: 'delhi|chandni|chowk|jama' },
+  bench_people_shirt: { cats: ['People of Delhi'], q: ['middle aged man shirt Delhi market', 'shopkeeper Delhi street', 'man Chandni Chowk market'], must: 'delhi|chandni|chowk' },
+  bench_people_salwar: { cats: ['Salwar kameez', 'Women of Delhi'], q: ['salwar kameez Delhi', 'woman dupatta Delhi market', 'women shopping Chandni Chowk', 'Sarojini Nagar women'], must: 'delhi|chandni|chowk|sarojini|lajpat' },
+  bench_people_elder_woman: { cats: ['Elderly women of India', 'Old women in India'], q: ['old woman Delhi street', 'elderly woman Old Delhi', 'old lady Delhi market'], must: 'delhi|chandni|chowk' },
+  bench_people_western: { cats: ['People of Delhi'], q: ['young woman jeans Delhi', 'college students Delhi street', 'young people Connaught Place', 'girl jeans Delhi market'], must: 'delhi|connaught|sarojini|chandni' },
 };
 
 const strip = (s) => String(s || '').replace(/<[^>]*>/g, '').replace(/&[a-z#0-9]+;/g, ' ').replace(/\s+/g, ' ').trim();
