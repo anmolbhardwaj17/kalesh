@@ -8,6 +8,10 @@
 // `front` marker is present). Vehicle kinds get the parts spec of P2-115 when it lands (`VEHICLE_RULES`).
 // P2-949: the licence row also judges the maker class (sourced_model, blender_model, blender_bake; code_model only as
 // a blockout) and asks a CC-BY model for its game/data/credits.json line.
+// P2-827: the base_colour row judges each slot's drawn base colour against 30 to 240 sRGB (tools/assets/base_colour_lib.mjs):
+// a new asset outside it is refused unless harness/data/base_colour_exceptions.json lists it with a reason; an existing
+// asset or a code blockout is reported only.
+import { measureRanges, judgeBaseColour, colourMode } from './base_colour_lib.mjs';
 import { CLASSES, COLLISIONS, SOURCES, SOURCED_LICENCES, MADE_LICENCE, MAKER_CLASSES, specCheck, withState } from '../../harness/bin/asset_library_lib.mjs';
 
 /** (P2-747) the pivot of a facade piece that hangs on a kit bay (asset_library spec.pivot): the bay's foot centre on the wall face. */
@@ -186,7 +190,7 @@ export function licenceCheck(kind, { licence, source, url, blockout = false }, {
  * harness/data/asset_sizes.json. Returns {ok, reasons, warnings, checks: [{check, ok, value, limit, why}], measured,
  * summary, source}. A reason starts with its check name.
  */
-export function judgeIntake(kind, measure, { meta = {}, map = {}, materialIds = null, sizes = null, credits = null } = {}) {
+export function judgeIntake(kind, measure, { meta = {}, map = {}, materialIds = null, sizes = null, credits = null, materials = null, exceptions = [] } = {}) {
   const checks = [];
   const warnings = [];
   const row = (check, ok, value, limit, why = []) => checks.push({ check, ok, value, limit, why });
@@ -293,6 +297,14 @@ export function judgeIntake(kind, measure, { meta = {}, map = {}, materialIds = 
   if (!s.front) warnings.push('axes: no `front` marker node, so front -Z is not checked (add an empty named front)');
   row('axes', aWhy.length === 0, { mirrored: s.mirrored, front: s.front }, spec.axes, aWhy);
 
+  // (P2-827) base colour per slot, as the game draws it; `materials` is game/data/materials.json `materials`
+  const ranges = measureRanges(measure, { map, materials: materials || {} });
+  const mode = colourMode(kind, { source: lic.source, blockout: !!meta.blockout });
+  const bc = judgeBaseColour(kind.id, ranges, { exceptions, mode });
+  if (!ranges.length) warnings.push('base colour: not measured (the measurement has no colour per surface)');
+  for (const n of bc.notes) warnings.push(`base colour: ${n}`);
+  row('base_colour', bc.ok, ranges, '30 to 240 sRGB (metal: 30 and up); exceptions in harness/data/base_colour_exceptions.json', bc.problems);
+
   if (kind.class === 'vehicle') {
     if (VEHICLE_RULES) row('vehicle_parts', true, null, 'P2-115', []);
     else warnings.push('vehicle: the parts spec (P2-115) has not landed, so wheels, doors and pivots are not checked');
@@ -300,11 +312,12 @@ export function judgeIntake(kind, measure, { meta = {}, map = {}, materialIds = 
   if (kind.class === 'hero_character') warnings.push('character: the skeleton and skin are not checked by the intake');
 
   const measured = { tris: s.tris, texelDensity: s.texelDensity, materials: ids, collision: bodyCollision ? spec.collision : col, scale: 1 };
+  const baseColour = ranges.filter((r) => r.from !== 'exempt').map((r) => ({ slot: r.slot, min: r.min, max: r.max, low: r.low, high: r.high }));
   // the library's own spec rule must agree (the same numbers move the kind's state later)
   const lib = specCheck({ spec, measured }, materialIds);
   if (checks.every((c) => c.ok) && !lib.ok) row('library_spec', false, lib.problems, 'asset_library_lib specCheck', lib.problems);
   if (lic.source === 'code_model' && meta.blockout) warnings.push('blockout: a code model stands in until its sourced, Blender-built or Blender-baked model passes (P2-949); it is never approved');
-  return finish(kind, checks, warnings, measured, s, lic.source, { blockout: lic.source === 'code_model' && !!meta.blockout, credit: lic.credit });
+  return { ...finish(kind, checks, warnings, measured, s, lic.source, { blockout: lic.source === 'code_model' && !!meta.blockout, credit: lic.credit }), baseColour };
 }
 
 function finish(kind, checks, warnings, measured, summary, source, extra = {}) {
