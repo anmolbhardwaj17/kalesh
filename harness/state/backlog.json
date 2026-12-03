@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-03T21:26:56.649Z",
+  "updated": "2026-12-03T21:34:30.215Z",
   "phases": [
     {
       "id": "P0",
@@ -36080,6 +36080,29 @@
       "type": "prop",
       "lane": "blender",
       "started": "2026-12-03T20:01:22.796Z"
+    },
+    {
+      "id": "P2-1008",
+      "phase": "P2",
+      "title": "test:godot suite limit follows the load (420 s quiet, three times when busy)",
+      "desc": "The whole Godot suite has a fixed 420 s limit (harness/bin/godot.mjs runGodot test). With three lanes on the machine it timed out after 663 passes and 0 failures on P2-834, P2-1007 and P2-946, blocking every merge. Use the P2-999 rule: busy when the 1 minute load is over half the cores, then three times the limit; KALESH_GODOT_TEST_MS overrides; the limit and the load are printed. P2-1005 keeps the deeper fix (GPU-busy detection).",
+      "accept": [
+        "the limit line printed with the load at the start of test:godot",
+        "a run under three-lane load finishes all suites (passes and failures counted)",
+        "a quiet run keeps 420 s",
+        "Unit tests (vitest) cover the logic including the refusal and edge cases; a test that touches harness state runs on a scratch HARNESS_ROOT copy (HARNESS_STATE=local), never on the real state",
+        "docs/ARCHITECTURE.md and the READ_MAP area say what was added, and a one-line gotcha is in harness/state/knowledge/<area>.md",
+        "The command has a --help line or a usage line in its header, and a wrong flag prints it and exits non-zero"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "bug",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-03T21:34:30.214Z",
+      "type": "tooling"
     }
   ]
 }
