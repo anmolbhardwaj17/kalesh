@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-03T08:59:50.646Z",
+  "updated": "2026-12-03T08:59:54.636Z",
   "phases": [
     {
       "id": "P0",
@@ -28962,7 +28962,9 @@
       "kind": "feature",
       "status": "partial",
       "attempts": 1,
-      "notes": [],
+      "notes": [
+        "RP-166: buildings element (planned by P2-811). Not run before the buildings bench; the lighter variant is taken up only if the buildings rollout's cost line is over budget. Replaces the 2026-12-03 plan to run it in the second agent."
+      ],
       "created": "2026-12-01T17:31:27.481Z",
       "type": "look",
       "started": "2026-12-01T17:32:51.708Z",
