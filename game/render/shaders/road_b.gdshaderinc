@@ -33,6 +33,11 @@ uniform float lib_layers = 1.0;
 #endif
 
 const vec3 ASPHALT_MEAN = vec3(0.1242, 0.1037, 0.0837);
+// (P2-796, ground bench g2 and g3 at 15:00: the carriageway read warm olive brown, sRGB 107 94 74, where the Street View
+// frames of Netaji Subhash Marg (October 2025) read a cool dusty grey, 113 105 91 to 126 123 117) the asphalt's albedo
+// leans cool and paler (the scanned set darkens it near: 97 90 84 at 3 m with 1.08 1.21 1.56): the binder is grey
+// with dust, never brown
+const vec3 ASPHALT_COOL = vec3(1.32, 1.46, 1.72);
 const vec4 MK_RECT[13] = {
 	vec4(0.033, 0.016, 0.949, 0.100), vec4(0.033, 0.105, 0.969, 0.211), vec4(0.627, 0.219, 0.826, 0.416),
 	vec4(0.016, 0.227, 0.348, 0.400), vec4(0.387, 0.229, 0.600, 0.404), vec4(0.879, 0.260, 0.979, 0.377),
@@ -171,7 +176,7 @@ vec3 asphalt(vec2 w, float near, float wear, float keep, out float grain) {
 	vec3 c = tone * (0.82 + 0.3 * fbm(w * 0.07)) * (0.95 + 0.1 * n2(w * 1.3));
 	// older, greyer, more open asphalt where the area is worn; fresher, blacker strips here and there
 	float fresh = smoothstep(0.62, 0.7, fbm(w * 0.021 + 3.0)) * (1.0 - wear);
-	c = mix(c, c * vec3(1.18, 1.16, 1.12), wear * 0.5 * smoothstep(0.3, 0.7, fbm(w * 0.045 + 11.0)));
+	c = mix(c, c * vec3(1.15, 1.16, 1.18), wear * 0.5 * smoothstep(0.3, 0.7, fbm(w * 0.045 + 11.0)));
 	c *= 1.0 - 0.25 * fresh;
 	if (use_asphalt > 0.5 && keep > 0.0) {
 		vec3 det = notile(w / 4.0, 1.0) / ASPHALT_MEAN;
@@ -189,14 +194,15 @@ vec3 asphalt(vec2 w, float near, float wear, float keep, out float grain) {
 	} else {
 		grain = 0.0;
 	}
-	return c;
+	return c * ASPHALT_COOL;
 }
 
 // worn paint over road colour `under`: the paint's tone fades, chips through, carries grit and tyre dirt
 vec3 worn_paint(vec3 paint, vec3 under, vec2 w, float wear, float fresh, out float gone) {
 	float n = n2(w * vec2(3.1, 2.9)) * 0.45 + n2(w * 11.0) * 0.35 + n2(w * 29.0) * 0.2;
 	float t = 0.86 - 0.2 * wear * (1.0 - fresh);
-	gone = smoothstep(t, t + 0.03, n + 0.12 * fbm(w * 0.15));
+	// (P2-796, g2: the edge line broke into hard-edged white splash blobs) worn through over a few centimetres, not cut
+	gone = smoothstep(t - 0.04, t + 0.07, n + 0.12 * fbm(w * 0.15));
 	float fade = clamp(0.12 + 0.45 * wear * (1.0 - 0.6 * fresh) + 0.3 * (fbm(w * 0.37 + 2.0) - 0.5), 0.0, 0.85);
 	vec3 c = mix(paint, mix(under * 1.4, DUST, 0.45), fade);
 	float dirt = smoothstep(0.45, 0.85, n2(w * vec2(4.0, 3.7) + 9.0));
@@ -355,7 +361,7 @@ void fragment() {
 					if (soak) {
 						a = smoothstep(0.04, 0.9, d.a) * (0.65 + 0.35 * n2(w * 2.3 + float(k) * 7.0));
 					}
-					vec3 dc = (k == 2 || k == 5) ? c * mix(vec3(1.0), min(d.rgb / ASPHALT_MEAN, vec3(1.0)), 0.55) : min(d.rgb / ASPHALT_MEAN, vec3(1.35)) * tone * 0.92;
+					vec3 dc = (k == 2 || k == 5) ? c * mix(vec3(1.0), min(d.rgb / ASPHALT_MEAN, vec3(1.0)), 0.55) : min(d.rgb / ASPHALT_MEAN, vec3(1.35)) * tone * 0.92 * ASPHALT_COOL;
 					c = mix(c, dc, a * (k == 11 ? 0.5 : (soak ? 0.75 : 0.9)));
 					oil = (k == 2 || k == 5) ? a : 0.0;
 					patchy = (k == 3 || k == 4) ? a : 0.0;
