@@ -2229,6 +2229,13 @@
         "by": "orchestrator",
         "note": "RP-168 replan widened: 50 ordered tasks with blocker removal, prune code-built look tasks"
       }
+    },
+    {
+      "id": "RP-172",
+      "msg": "mmx7kc99c",
+      "text": "Apply the Fable flow audit and world plan (harness/design/audits/2026-12-03_FLOW_AUDIT_AND_WORLD_PLAN.md): enforcement fixes and the world-first task order (owner 2026-12-03)",
+      "at": "2026-12-03T13:01:04.137Z",
+      "status": "open"
     }
   ]
 }

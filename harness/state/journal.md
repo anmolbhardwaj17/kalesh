@@ -2453,3 +2453,5 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-03 18:22 [P2-804] partial: Critic round 2: crowd_man_a 6.5 at 3 and 10 m (bar 7.5), wear 5, detail 6; forearm blocker gone; rig/crowd 67.25 MB (P2-824) (follow-up P2-809, lane main)
 - 2026-12-03 18:26 [P2-822] start (attempt 1): CP trial area: box, fixed views and the before sheet (day, evening, night, air)
 - 2026-12-03 18:26 [P2-824] start (attempt 1): People cost now: rig/crowd and the crowd frame cost measured at pd01_crossing_chowk, the levers named
+- 2026-12-03 18:31 replan RP-172 from note mmx7kc99c: open
+- 2026-12-03 18:31 mentor message mmx7kc99c handled (triage direction): Fable audit running: is the new flow enforced or only written, honest ETAs, and a world-first order (whole map at a good common level soon, area details later) checked against how studios sequence an open world.
