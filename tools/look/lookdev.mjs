@@ -77,7 +77,9 @@ for (const cp of L.captions) comp.push({ input: svg(cp.w, cp.h, text(6, 17, asse
 const refs = fs.existsSync(R('harness', 'data', 'reality_refs.json')) ? readJson(R('harness', 'data', 'reality_refs.json')) : null;
 // (P2-830) a given photo keeps the date of the reference it is (a gitignored photo read from the main checkout)
 const known = photoFor(kindOf(opt.id), refs);
-const photo = opt.photo ? (known && path.basename(known.file) === path.basename(opt.photo) ? { ...known, file: opt.photo } : { file: opt.photo, date: 'given', author: '', lic: '' }) : known;
+// (P2-1001) any of the kind's dated references, not only its first: a given photo keeps its own date and author
+const named = opt.photo ? (((refs && refs.refs && refs.refs[kindOf(opt.id)]) || []).find((r) => r && r.file && r.date && path.basename(r.file) === path.basename(opt.photo)) || null) : null;
+const photo = opt.photo ? (named ? { ...named, file: opt.photo } : { file: opt.photo, date: 'given', author: '', lic: '' }) : known;
 const H = L.header;
 const photoBox = { w: 560, h: H.h - 40 };
 let photoLine = 'no dated photo for this id (--photo <file>)';
