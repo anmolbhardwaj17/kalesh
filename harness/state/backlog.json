@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-03T08:59:54.636Z",
+  "updated": "2026-12-03T08:59:58.428Z",
   "phases": [
     {
       "id": "P0",
@@ -19442,7 +19442,8 @@
       "attempts": 1,
       "notes": [
         "From P2-370: a few bays per PD-02 front draw as closed painted shutters at 15:00 (pd02c_n2_close, pd02c_n2_along) and fronts facing the church forecourt are all shutters.",
-        "partial over the lane limit (--force), lane main already had P2-012, P2-165, P2-364, P2-432, P2-436, P2-509, P2-510, P2-517"
+        "partial over the lane limit (--force), lane main already had P2-012, P2-165, P2-364, P2-432, P2-436, P2-509, P2-510, P2-517",
+        "RP-166: buildings element (planned by P2-811): shop fronts by the hour are judged on the buildings bench by day and night."
       ],
       "created": "2026-11-25T21:08:48.166Z",
       "model": "opus",
