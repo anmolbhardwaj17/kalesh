@@ -2498,3 +2498,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-03 19:14 [P2-977] tagged: lane auto, look false
 - 2026-12-03 19:14 [P2-978] tagged: lane auto, look false
 - 2026-12-03 19:14 [P2-979] tagged: lane auto, look false
+- 2026-12-03 19:14 [P2-980] tagged: lane auto, look false
