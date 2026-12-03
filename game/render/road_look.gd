@@ -65,7 +65,8 @@ func material(name: String, tone: Color) -> ShaderMaterial:
 	var m := ShaderMaterial.new()
 	m.shader = SHADER
 	# (P2-745) --surfaces=sets: the asphalt reads the scanned ground set (the sets variant; off: nothing changes)
-	if SURFACES[name] <= 2 or SURFACES[name] == 4:
+	# (P2-998) and the kerb its cast concrete's grain from the cement render scan (road_b.gdshaderinc kerb branch)
+	if SURFACES[name] <= 2 or SURFACES[name] == 4 or SURFACES[name] == 5:
 		SurfaceSets.ground_material(m, false)
 	m.resource_name = "road_%s" % name
 	m.set_shader_parameter("surface", SURFACES[name])
