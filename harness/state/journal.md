@@ -2463,3 +2463,5 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-03 19:05 [P2-943] added: rig/crowd under 65 MB: move the weight 0 bench rows and their clip files out of the street folder (type system)
 - 2026-12-03 19:08 replan RP-173 from note mmx7lm0l8: applied: Mode FOUR PHASE WORLD PLAN in project rules and decisions.md
 - 2026-12-03 19:08 mentor message mmx7lm0l8 handled (triage direction): Plan finalized as the one mode in the project rules (four phases, two bars, efficient machine checks). Phase 1 starts as soon as the planner orders the tasks.
+- 2026-12-03 19:08 replan RP-174 from note mmx7lnote: applied: Mode FOUR PHASE WORLD PLAN in project rules and decisions.md
+- 2026-12-03 19:08 mentor message mmx7lnote handled (triage direction): Plan finalized as the one mode in the project rules (four phases, two bars, efficient machine checks). Phase 1 starts as soon as the planner orders the tasks.
