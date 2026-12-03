@@ -2749,3 +2749,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-03 20:55 [P2-998] added: material_audit red on main: CP footpath kerb near detail 0.0102 under 0.011 (type bug)
 - 2026-12-03 20:55 [P2-998] tagged: lane cp-trial, look auto
 - 2026-12-03 20:58 [P2-946] done: Independent look-dev reader: rules ve_lookdev_reader and ve_lookdev_blocks_lock, VERIFY.md section, lookdevread.mjs check (reader.json beside the sheet, no score, 15 min cap, 3 m hero and 10 m common blocking). Verified: 56 tests, rules validate, vitest part of npm test green; Godot part timed out twice under load 40 with two timing tests in code this task does not touch.
+- 2026-12-03 20:59 [P2-947] start (attempt 1): Two tripwires: frozen code prop kinds and a noise ceiling in the look shaders (enforcement E3)
