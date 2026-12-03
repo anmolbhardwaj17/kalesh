@@ -7,4 +7,3 @@ harness/state/decisions_archive.md merge=union
 harness/state/inbox.jsonl merge=union
 harness/state/inbox_acks.jsonl merge=union
 harness/state/knowledge/*.md merge=union
-harness/state/decisions.md merge=union
