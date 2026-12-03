@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-03T12:28:10.361Z",
+  "updated": "2026-12-03T12:28:13.926Z",
   "phases": [
     {
       "id": "P0",
@@ -31588,7 +31588,7 @@
       "id": "P2-857",
       "phase": "P2",
       "title": "CP trial dressing: Blender street furniture and trees placed by recipe, each with its contact set",
-      "desc": "RP-168. Lane: cp-trial (.worktrees/lane2, the street lane). Trial area: Connaught Place, the Inner Circle face of the inner block at the fixed view cp01_colonnade (zone CP-01; map km box x -1.140 to -1.040, y 2.200 to 2.310; circle centre -0.953, 2.205; camera world -470.4, -1788.8). The street furniture recipe of the trial box uses the new kinds (bollards, barricades, lamps, bus stop, bin, police booth, neem) with their contact sets; rain trees and two-wheelers join when #33 and #29 are done (a later rerun of the recipe, no new task). Light checks (RP-168, owner 2026-12-03): no critic score gate; the look-dev or street sheet is read by the orchestrator and shown to the owner; one Sonnet look only when the change touches a shared system the golden street also uses. Outside the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km plus the Chowk mouth): nothing here changes a golden view. Pillar: The city opens up.",
+      "desc": "RP-168. Lane: cp-trial (.worktrees/lane2, the street lane). Trial area: Connaught Place, the Inner Circle face of the inner block at the fixed view cp01_colonnade (zone CP-01; map km box x -1.140 to -1.040, y 2.200 to 2.310; circle centre -0.953, 2.205; camera world -470.4, -1788.8). The street furniture recipe of the trial box uses the new kinds (bollards, barricades, lamps, bus stop, bin, police booth, neem) with their contact sets; rain trees and two-wheelers join when P2-854 and P2-850 are done (a later rerun of the recipe, no new task). Light checks (RP-168, owner 2026-12-03): no critic score gate; the look-dev or street sheet is read by the orchestrator and shown to the owner; one Sonnet look only when the change touches a shared system the golden street also uses. Outside the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km plus the Chowk mouth): nothing here changes a golden view. Pillar: The city opens up.",
       "accept": [
         "The five trial views at 15:00 and 19:30 before beside after (sheet read); counts per kind printed",
         "No new kind sits in the golden corridor (a vitest over the placement output)",
