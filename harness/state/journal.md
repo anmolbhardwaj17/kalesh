@@ -2177,3 +2177,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-03 06:07 [P2-762] start (attempt 2): Hair finish: tapered long-hair hem, rounded bob, silver grey, strand sheen, male skin gain on the walk
 - 2026-12-03 14:17 mentor message mmx7b8u7u handled (triage answer): Pending list grouped in the terminal: night, traffic, people, fronts and signs, temple and fort side, ground wear. Sign-off question still open.
 - 2026-12-03 14:19 [P2-793] added: Hair round 2: strand breakup on black hair, rounded bob back, white hair wave, neck stain on crowd_man_a (type system)
+- 2026-12-03 14:19 [P2-762] partial: Critic 2026-12-03: hair rows 6.56 to 7.06 (braid and grey pass), crowd_man_a and crowd_woman_a 6.81; black hair a glossy cap at 1.5 m, bob back a shell, white wavy; criterion 3 needs restating after P2-782 (follow-up P2-793, lane main)
