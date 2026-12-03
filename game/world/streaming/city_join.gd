@@ -3,10 +3,12 @@
 ## outline (lanes.gd prefix, add_bridges); the frame set's edge layer (exits, closed arms, closures, map edge) is
 ## built off the boot path for the tiles off the pilot (game/world/systems/city_edges.gd). Traffic and people keep to
 ## the pilot set in this pass (traffic_ring.gd puts no agent down on a frame piece; the people zones are pilot zones).
+## The frame tiles' plain building masses (P2-475, game/world/systems/masses.gd) stream as one more system.
 extends RefCounted
 
 const CityIndex := preload("res://world/streaming/city_index.gd")
 const CityEdges := preload("res://world/systems/city_edges.gd")
+const Masses := preload("res://world/systems/masses.gd")
 
 
 ## Sets up the joins on a city whose systems exist (before its first tile is read). Nothing for a one-set index.
@@ -23,6 +25,14 @@ static func attach(city: Node3D) -> void:
 	edges.start(city, CityIndex.FRAME_DIR, index.frame_bake_hash)
 	city.add_child(edges)
 	city.set_meta("city_edges", edges)
+	# (P2-475) the frame tiles' plain building masses (masses.gd); `--style-off=masses` leaves them out
+	var ga: Node = (Engine.get_main_loop() as SceneTree).root.get_node_or_null("GameArgs")
+	var off := str(ga.get("style_off")) if ga != null else ""
+	if not bool(city.get("grey")) and not "masses" in off.split(","):
+		var masses: RefCounted = Masses.new(city)
+		if masses.setup(index.sets, index.frame_bake_hash):
+			city.core.register(masses)
+			city.set_meta("masses", masses)
 
 
 ## What state().world.city reports: tiles by set, the hashes, the bridges and the edge layer; null for one set.
@@ -40,5 +50,6 @@ static func info(city: Node3D) -> Variant:
 		var s := str(index.sets.get(Vector2i(int(p[0]), int(p[1])), ""))
 		live[s] = int(live.get(s, 0)) + 1
 	var edges: Variant = city.get_meta("city_edges", null)
-	return {"sets": by, "live": live, "compositeHash": index.composite_hash, "pilotBake": index.bake_hash, "frameBake": index.frame_bake_hash,
+	var masses: Variant = city.get_meta("masses") if city.has_meta("masses") else null  # a null default still errors
+	return {"masses": (masses as RefCounted).call("info") if masses != null else null, "sets": by, "live": live, "compositeHash": index.composite_hash, "pilotBake": index.bake_hash, "frameBake": index.frame_bake_hash,
 		"bridges": index.bridges.size(), "edges": (edges as Node).call("info") if edges != null and is_instance_valid(edges) else null}
