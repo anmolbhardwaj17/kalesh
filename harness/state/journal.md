@@ -2755,3 +2755,5 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-03 21:24 [P2-999] added: Page tests time out in setup under three-lane load (dashboard and inspector) (type tooling)
 - 2026-12-03 21:24 [P2-999] tagged: lane world, look auto
 - 2026-12-03 21:29 [P2-947] done: Two failing tripwires in lookguard.mjs and lookguard.test.mjs: a new file in game/world/props/kinds needs a blockout_kinds.json row with a reason (51 listed); noise calls in lib_surface 150, crowd_body 10, road_b 181, wear_ground 0, vehicle_b 15 held by noise_ceiling.json, a rise needs a noise_exceptions.json row with a reason. lk_wear_built_into_the_asset and lk_blender_makes_code_places now enforced. Verified: 49 tests, rules validate, full vitest (2 setup timeouts under load passed on rerun), Godot 679/679.
+- 2026-12-03 21:30 [P2-948] start (attempt 1): Source ladder and mesh rule written into OWNER_EYE.md and BLENDER_TASKS.md (enforcement E6)
+- 2026-12-03 21:36 [P2-999] moved P2 -> P2, priority 1
