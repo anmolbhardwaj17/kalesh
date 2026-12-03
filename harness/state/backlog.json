@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-03T09:00:10.247Z",
+  "updated": "2026-12-03T09:00:14.149Z",
   "phases": [
     {
       "id": "P0",
@@ -29209,7 +29209,8 @@
       "attempts": 2,
       "notes": [
         "attempt 1 failed: Round 1: lamps fixed on Desire, Bichhoo, Ekko (test); night life 0 overlaps 0 slides; corridor drives 0 collisions; not met: day life 1 to 2 lane-change slides at s5150.2 to .3 (two fixes did not hold), the s3815 bus side gap (bus drawn 2.94 m wide vs kind half 1.3) not fixed, Aalu head lamps dim, night views nearly empty of moving traffic",
-        "partial over the lane limit (--force), lane main already had P2-712"
+        "partial over the lane limit (--force), lane main already had P2-712",
+        "RP-166: vehicles element (planned by P2-816)."
       ],
       "created": "2026-12-01T20:11:00.014Z",
       "type": "vehicle",
