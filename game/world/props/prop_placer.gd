@@ -19,26 +19,36 @@ static func place(parent: Node3D, items: Array, name := "Props", prefix := "prop
 	root.name = name
 	parent.add_child(root)
 	var by := {}
+	var wear_of := {}
 	for it: Dictionary in items:
-		var id := str(it.id)
+		# (P2-1004) an item with a `wear` state (new, used, old) asks for the kind's Blender-made model in that state
+		# (the look-dev stage); else the street's choice (prop_library.gd baked_allowed) and a state by its place
+		var w := PropLib.WEAR_STATES.find(str(it.get("wear", "")))
+		var id := str(it.id) + ("|baked" if w >= 0 else "")
 		if not by.has(id):
 			by[id] = []
+			wear_of[id] = []
 		(by[id] as Array).append(it.xf)
-	for id: String in by:
-		var k := PropLib.kind(id)
+		(wear_of[id] as Array).append(w if w >= 0 else PropLib.wear_state((it.xf as Transform3D).origin))
+	for key: String in by:
+		var id := key.trim_suffix("|baked")
+		var k := PropLib.kind(id, key.ends_with("|baked"))
 		if k.is_empty():
 			continue
-		var xfs: Array = by[id]
+		var xfs: Array = by[key]
 		var lods: Array = k.lods
 		var ends: Array = k.lod_m
 		var shadow: Array = k.shadow
 		for lod in lods.size():
 			var mm := MultiMesh.new()
 			mm.transform_format = MultiMesh.TRANSFORM_3D
+			mm.use_custom_data = bool(k.get("own", false))
 			mm.mesh = lods[lod]
 			mm.instance_count = xfs.size()
 			for i in xfs.size():
 				mm.set_instance_transform(i, xfs[i])
+				if mm.use_custom_data:
+					mm.set_instance_custom_data(i, PropLib.wear_custom(int(wear_of[key][i])))
 			var mmi := MultiMeshInstance3D.new()
 			mmi.name = "%s_%s_lod%d" % [prefix, id, lod]
 			mmi.multimesh = mm

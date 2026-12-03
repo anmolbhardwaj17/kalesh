@@ -203,6 +203,23 @@ export function wearMaterials(kind, materialNames) {
   return Object.fromEntries(materialNames.map((m) => [m, { ...DEFAULT_MATERIAL, ...(k[m] || {}) }]));
 }
 
+/**
+ * (P2-1004) The tone the game draws a slot with when the kind's OPTS names none: the materials.json surface tone of a
+ * slot that is not tinted by the vertex colour (use_color 0: the game draws the tone, so the bake must too; a bollard's
+ * bare concrete foot baked white without it). Tinted slots (use_color) carry their colour in the vertex colours.
+ * `materials` materials.json `materials`; `names` the glb's slot names. sRGB 0..1.
+ */
+export function libraryTones(materials, names) {
+  const out = {};
+  for (const n of names || []) {
+    const s = materials?.[n]?.surface;
+    if (!s?.tone || Number(s.use_color || 0) > 0) continue;
+    const h = String(s.tone).replace('#', '');
+    out[n] = [0, 2, 4].map((i) => Math.round((parseInt(h.slice(i, i + 2), 16) / 255) * 1e4) / 1e4);
+  }
+  return out;
+}
+
 /** The library surface tones of a kind's game script (OPTS "<material>": {"tone": Color("#rrggbb")}), sRGB 0..1. */
 export function materialTones(gd) {
   const out = {};

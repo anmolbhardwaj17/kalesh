@@ -16,6 +16,11 @@ their published values with the offset the tonemap adds. Shots: harness/reports/
   --read-only      no game run: read the shots already taken (the last run's poses in harness/reports/lightcal/poses.json)
   --help           this text`;
 
+/** The air mixes (P2-833, light_cal.gd AIR_MIXES) a --sweep set may carry beside the gains. */
+export const AIR_MIX_KEYS = ['sky_share', 'bounce', 'sky_haze', 'fog_cool', 'haze_floor'];
+/** Every key a --sweep set may carry (light_cal.gd KEYS, MIXES, AIR_MIXES, AIR_GAINS). */
+export const SWEEP_KEYS = ['sun', 'fill', 'exposure', 'sky', 'sun_white', 'fill_neutral', ...AIR_MIX_KEYS, 'fog_energy', 'haze_scale_m'];
+
 // argv (after the script) -> {ok, sweep, readOnly, help} or {ok: false, error}
 export function parseLightCalArgs(argv) {
   const o = { ok: true, sweep: [], readOnly: false, help: false };
@@ -28,10 +33,10 @@ export function parseLightCalArgs(argv) {
       if (!v) return { ok: false, error: '--sweep needs a JSON list' };
       let s;
       try { s = JSON.parse(v); } catch { return { ok: false, error: '--sweep is not JSON' }; }
-      const badGain = (g) => ['sun', 'fill', 'exposure', 'sky'].some((k) => g[k] !== undefined && !(Number(g[k]) > 0));
-      const badMix = (g) => ['sun_white', 'fill_neutral'].some((k) => g[k] !== undefined && !(Number(g[k]) >= 0 && Number(g[k]) <= 1));
+      const badGain = (g) => ['sun', 'fill', 'exposure', 'sky', 'fog_energy', 'haze_scale_m'].some((k) => g[k] !== undefined && !(Number(g[k]) > 0));
+      const badMix = (g) => ['sun_white', 'fill_neutral', ...AIR_MIX_KEYS].some((k) => g[k] !== undefined && !(Number(g[k]) >= 0 && Number(g[k]) <= 1));
       if (!Array.isArray(s) || s.some((g) => !g || typeof g.label !== 'string' || !/^[a-z0-9_]+$/.test(g.label) || badGain(g) || badMix(g))) {
-        return { ok: false, error: '--sweep: each set is {label (a to z, 0 to 9, _), sun, fill, exposure, sky (numbers above 0), sun_white, fill_neutral (0 to 1)}' };
+        return { ok: false, error: '--sweep: each set is {label (a to z, 0 to 9, _), sun, fill, exposure, sky (numbers above 0), sun_white, fill_neutral (0 to 1), and the P2-833 air keys}' };
       }
       o.sweep = s;
     } else return { ok: false, error: `unknown flag ${a}` };

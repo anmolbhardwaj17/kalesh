@@ -155,10 +155,17 @@ func _stage(id: String, o: Vector3, st: Dictionary) -> Dictionary:
 			model.transform = xf
 			root.add_child(model)
 	else:
-		var known := Kinds.script_of(id) != null
+		# (P2-1004) `<kind>__wear_<state>`: a library kind whose model is Blender-made, drawn in that wear state
+		var kid := id
+		var wear := ""
+		var w := id.find("__wear_")
+		if w > 0:
+			kid = id.substr(0, w)
+			wear = id.substr(w + "__wear_".length())
+		var known := Kinds.script_of(kid) != null
 		if not known:
-			push_warning("lookdev: '%s' is not an asset library prop kind (game/world/props/kinds/)" % id)
-		root = Placer.place(self, [{"id": id, "xf": xf}] if known else [], "Asset_%s" % id, "asset")
+			push_warning("lookdev: '%s' is not an asset library prop kind (game/world/props/kinds/)" % kid)
+		root = Placer.place(self, [{"id": kid, "xf": xf, "wear": wear}] if known else [], "Asset_%s" % id, "asset")
 	var box := _aabb(root)
 	if box.size == Vector3.ZERO:
 		box = AABB(o + Vector3(-0.5, top, -0.5), Vector3(1.0, 1.0, 1.0))
