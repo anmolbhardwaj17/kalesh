@@ -2458,3 +2458,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-03 18:37 [P2-823] done: Blender bake tool: one command bakes normal, occlusion, curvature, position and albedo onto the game mesh and writes a glb the intake judges; proven on bollard_striped (420k onto 272 tris, 43 s). vitest 13 of 13; full npm test green (3281 and 673). PR merged.
 - 2026-12-03 19:04 mentor message mmx7lj67t handled (triage answer): Answered in the terminal; recorded for the RP-172 replan.
 - 2026-12-03 19:04 mentor message mmx7lj9kx handled (triage answer): Answered in the terminal; recorded for the RP-172 replan.
+- 2026-12-03 19:04 mentor message mmx7ljcah handled (triage answer): Answered in the terminal; recorded for the RP-172 replan.
