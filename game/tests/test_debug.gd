@@ -57,6 +57,10 @@ func test_city_scene_and_spawn_arg() -> void:
 	var lv := GameArgs.parse(PackedStringArray(["--lead=meera", "--vehicle", "car"]))
 	t.ok(lv.lead == "meera" and lv.vehicle == "car" and lv.unknown.is_empty(), "--lead=<id> and --vehicle <kind> (%s)" % [lv])
 	t.ok(GameArgs.parse(PackedStringArray()).lead == "", "no --lead by default")
+	# P2-825: the look-dev stage's asset ids
+	var la := GameArgs.parse(PackedStringArray(["--scene=lookdev", "--asset=handcart,bollard_striped"]))
+	t.ok(la.scene == "lookdev" and la.asset == "handcart,bollard_striped" and la.unknown.is_empty(), "--asset=<id>,<id> (%s)" % [la])
+	t.ok(GameArgs.parse(PackedStringArray()).asset == "", "no --asset by default")
 	t.ok(Leads.pick("") == Leads.DEFAULT and Leads.DEFAULT == "bittu", "no --lead plays Bittu")
 	t.ok(Leads.pick("meera") == "meera" and Leads.pick("Danny") == "danny", "a lead by id, any case")
 	t.ok(Leads.pick("raju") == Leads.DEFAULT, "an unknown lead plays the default")

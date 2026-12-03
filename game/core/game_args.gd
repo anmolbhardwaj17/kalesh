@@ -36,6 +36,8 @@
 ##                        harness starts a zone when a scenario asks). Read by the traffic node, like --vehicle-models
 ##   --platform-cars=off  the platform cars (the Bichhoo, P2-345) out of traffic and parking: the old vehicle set (the A/B);
 ##                        on by default. Read by game/vehicles/vehicle_models.gd is_platform, like --vehicle-models=off
+##   --asset=<id>[,<id>]  the look-dev stage's asset (P2-825, --scene=lookdev): an asset library prop kind; a second id
+##                        is the --compare asset, drawn on its own stage beside the first
 ##   --grey               the grey drivable test (P2-191): the city scene streams the frame tile set (`npm run bake --
 ##                        frame`, game/world/tiles_frame/) with one flat grey road and one flat grey ground material, no
 ##                        style, kits, props, plots, vegetation or landmarks; the start is the default spawn pin (the
@@ -65,6 +67,8 @@ const SCENES := {
 	"props": "res://scenes/props/props_street.tscn",
 	# P2-326: the car bay (a platform car judged on a pad with a pit, its fixed views; debug hook car)
 	"carbay": "res://scenes/carbay/carbay.tscn",
+	# P2-825: the look-dev stage (one asset in four fixed lights; tools/look/lookdev.mjs)
+	"lookdev": "res://scenes/lookdev/lookdev.tscn",
 }
 
 ## The scene that streams the city without a --tiles arg, and the tile set it takes then: the composite city (P2-468,
@@ -111,6 +115,8 @@ var grey := false
 ## False from the start of a --tiles load until the ring round the player is attached with its colliders (the debug
 ## `ready` waits for it); true with no tiles, and when the tiles could not load.
 var world_ready := true
+## The look-dev stage's asset ids (--asset, P2-825), comma separated, or "".
+var asset := ""
 ## Args that were not understood (reported in debug state, never an error).
 var unknown: Array[String] = []
 var _style_runner: RefCounted = null
@@ -120,10 +126,10 @@ var _style_runner: RefCounted = null
 static func parse(args: PackedStringArray) -> Dictionary:
 	var out := {
 		"debug": false, "debug_port": DEFAULT_DEBUG_PORT, "verify": false, "quality": "medium", "style": "", "light": "", "time": "", "style_off": "",
-		"scene": "", "arch": "", "tiles": "", "spawn": "", "lead": "", "vehicle": "", "fps": "", "lockstep": false, "mute": false, "grey": false, "unknown": [] as Array[String],
+		"scene": "", "arch": "", "tiles": "", "spawn": "", "lead": "", "vehicle": "", "fps": "", "asset": "", "lockstep": false, "mute": false, "grey": false, "unknown": [] as Array[String],
 	}
 	var flags := ["debug", "verify", "lockstep", "mute", "grey"]
-	var values := ["debug-port", "quality", "style", "light", "time", "style-off", "scene", "arch", "tiles", "spawn", "lead", "vehicle", "fps"]
+	var values := ["debug-port", "quality", "style", "light", "time", "style-off", "scene", "arch", "tiles", "spawn", "lead", "vehicle", "fps", "asset"]
 	var i := 0
 	while i < args.size():
 		var a: String = args[i]
@@ -318,6 +324,7 @@ func apply(p: Dictionary) -> void:
 	spawn = p.spawn
 	lead = p.get("lead", "")
 	vehicle = p.get("vehicle", "")
+	asset = p.get("asset", "")
 	fps = p.fps
 	lockstep = p.lockstep
 	mute = p.mute
