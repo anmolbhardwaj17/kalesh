@@ -13,6 +13,7 @@
 #        curvature  0.5 flat, over 0.5 convex (an arris, a seam), under 0.5 concave (a pit, a groove), from the high
 #        position   the low surface's position in the model's bounds (0..1 per axis, Blender X, Y, Z = glTF X, -Z, Y)
 #        albedo     the colour: the high's material for a scan, the game mesh's own paint for a recipe
+#   (P2-830) before 1., with job.bevel: the bevel and weld pass on the game mesh (bevel_blender.py)
 #   4. writes <out>/<kind>.glb (the game mesh with the baked albedo, normal and occlusion in its materials, which keep
 #      their library names) and the five PNGs, then <out>/done.json. A refusal writes {"error": "..."} instead.
 # The collision shapes (OMI_physics_body) do not survive Blender's glTF round trip; the node wrapper copies them back
@@ -273,6 +274,13 @@ def colour_attribute_material(name, attr, tint=None):
         ca = node(nt, "ShaderNodeVertexColor", (-400, 0))
         ca.layer_name = attr
         col = ca.outputs["Color"]
+        # (P2-830) the game's vertex colours are sRGB values (Color("#c4372a") in the kind scripts) that the Godot glTF
+        # export writes as they are; Blender reads COLOR_0 as linear, so the albedo baked one gamma too light (the red
+        # barrier came out salmon, 223 126 111 for 196 55 42). Back to linear before the bake.
+        gam = node(nt, "ShaderNodeGamma", (-300, 0))
+        gam.inputs["Gamma"].default_value = 2.2
+        nt.links.new(col, gam.inputs["Color"])
+        col = gam.outputs["Color"]
         if lin:
             mul = node(nt, "ShaderNodeMix", (-200, 0))
             mul.data_type = "RGBA"
@@ -395,6 +403,14 @@ def main():
         albedo_from = "low"
     else:
         raise Refuse("no high source: pass --high <scan or sculpt> or add tools/assets/bake_recipes/%s.py" % kind)
+    # the bevel and weld pass (P2-830, bevel_blender.py) on the game mesh, after the high is built from it and before
+    # the bake UV: the maps are baked onto the mesh that ships
+    bevel_info = None
+    if JOB.get("bevel"):
+        bspec = importlib.util.spec_from_file_location("bevel_blender", JOB["bevel"]["py"])
+        bmod = importlib.util.module_from_spec(bspec)
+        bspec.loader.exec_module(bmod)
+        bevel_info = bmod.bevel_pass(bpy, np, lods, JOB["bevel"])
     for o in highs:
         # a high with no material slot would bake the EMIT maps (curvature) black: the swap needs a slot to swap
         if not o.material_slots:
@@ -402,7 +418,9 @@ def main():
     for o in highs:
         o.data.calc_loop_triangles()
     high_tris = sum(len(o.data.loop_triangles) for o in highs)
-    low_tris = sum(len(o.data.polygons) for o in lod0s)
+    for o in lod0s:
+        o.data.calc_loop_triangles()
+    low_tris = sum(len(o.data.loop_triangles) for o in lod0s)
     if high_tris <= low_tris:
         raise Refuse("the high mesh (%d triangles) is no denser than the game mesh (%d): nothing to bake" % (high_tris, low_tris))
 
@@ -569,7 +587,7 @@ def main():
         "kind": kind, "glb": glb, "maps": files, "size": size, "texel": round(texel, 1), "ppm": ppm,
         "worldArea": round(a3, 5), "uvFraction": round(a2, 4), "highTris": high_tris, "lowTris": low_tris,
         "lods": [o.name for o in lods], "albedoFrom": albedo_from, "bounds": {"min": lo, "max": hi},
-        "blender": bpy.app.version_string, "samples": sc.cycles.samples, "wear": wear_files,
+        "blender": bpy.app.version_string, "samples": sc.cycles.samples, "wear": wear_files, "bevel": bevel_info,
     })
 
 
