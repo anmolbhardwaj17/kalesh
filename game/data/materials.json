@@ -128,6 +128,7 @@
   "shaders": {
     "res://render/materials/lib_surface.gdshader": {"meta": "lib_id"},
     "res://render/materials/lib_print.gdshader": "print_sign",
+    "res://world/props/prop_baked.gdshader": {"meta": "lib_id"},
     "res://world/props/foliage_scan.gdshader": "foliage_scan",
     "res://render/shaders/road_b.gdshader": {"param": "surface", "ids": {"0": "road_asphalt", "1": "road_parking", "2": "road_gore", "3": "road_joint", "4": "road_marking", "5": "road_kerb", "6": "road_median_top"}},
     "res://world/plots/ground_cover.gdshader": {"param": "surface", "ids": {"0": "ground_open", "1": "ground_forecourt", "2": "ground_footway", "3": "ground_chowk"}},

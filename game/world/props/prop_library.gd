@@ -26,16 +26,24 @@ static var _heads: Array[ShaderMaterial] = []
 static var _night := 0.0
 
 
-## A library kind: {id, lods: [Mesh], lod_m: [far end per level], shadow: [bool], shape: Shape3D or null,
+## A library kind: {id, own (P2-1004: a Blender-made model drawn with its own baked maps, the wear state per instance
+## in the MultiMesh custom data, wear_custom), lods: [Mesh], lod_m: [far end per level], shadow: [bool], shape: Shape3D or null,
 ## shape_xf: Transform3D, aabb: AABB of level 0}; {} when the kind has no model yet (the intake has not passed it).
-static func kind(id: String) -> Dictionary:
-	if _kinds.has(id):
-		return _kinds[id]
+## `baked` true: the kind's Blender-made model when it has one, approved or not (the look-dev stage asks for it).
+static func kind(id: String, baked := false) -> Dictionary:
+	# (P2-1004) a Blender-made model the intake took in beside the code model draws its own baked material, in the
+	# street only once approved (game/data/props_baked.json) or asked for (--props-baked, the look-dev stage)
+	var own := ResourceLoader.exists(Kinds.baked_path(id)) and (baked or baked_allowed(id))
+	var key := "%s|baked" % id if own else id
+	if _kinds.has(key):
+		return _kinds[key]
 	var info := Kinds.info(id)
 	var path := Kinds.model_path(id)
+	if own:
+		path = Kinds.baked_path(id)
 	if info.is_empty() or not ResourceLoader.exists(path):
 		push_warning("prop library: %s has no model (run node tools/assets/props_build.mjs or the intake)" % id)
-		_kinds[id] = {}
+		_kinds[key] = {}
 		return {}
 	var scene := load(path) as PackedScene
 	var root := scene.instantiate()
@@ -47,7 +55,10 @@ static func kind(id: String) -> Dictionary:
 		if mi == null:
 			break
 		var mesh: Mesh = mi.mesh
-		_dress(mesh, info.opts, id, lod, info)
+		if own:
+			_dress_own(mesh, id)
+		else:
+			_dress(mesh, info.opts, id, lod, info)
 		lods.append(mesh)
 	for cs: Node in root.find_children("*", "CollisionShape3D", true, false):
 		shape = (cs as CollisionShape3D).shape
@@ -55,9 +66,127 @@ static func kind(id: String) -> Dictionary:
 		break
 	var box := (lods[0] as Mesh).get_aabb() if not lods.is_empty() else AABB()
 	root.free()
-	var out := {"id": id, "lods": lods, "lod_m": (info.lod_m as Array).slice(0, lods.size()), "shadow": info.shadow, "shape": shape, "shape_xf": shape_xf, "aabb": box}
-	_kinds[id] = out
+	var out := {"id": id, "own": own, "lods": lods, "lod_m": (info.lod_m as Array).slice(0, lods.size()), "shadow": info.shadow, "shape": shape, "shape_xf": shape_xf, "aabb": box}
+	_kinds[key] = out
 	return out
+
+
+const BAKED_LIST := "res://data/props_baked.json"
+const GameArgs := preload("res://core/game_args.gd")
+static var _allowed: Variant = null
+
+
+## (P2-1004) Whether the street draws a kind's Blender-made model: listed in game/data/props_baked.json (approved
+## kinds only, the vitest guard), or named by the game arg --props-baked=<kind,kind|all> (the CP trial's request).
+static func baked_allowed(id: String) -> bool:
+	if _allowed == null:
+		var list := {}
+		var d: Variant = JSON.parse_string(FileAccess.get_file_as_string(BAKED_LIST)) if FileAccess.file_exists(BAKED_LIST) else null
+		if d is Dictionary:
+			for k: Variant in (d as Dictionary).get("street", []):
+				list[str(k)] = true
+		var arg := str(GameArgs.parse(OS.get_cmdline_user_args()).get("props_baked", ""))
+		for k: String in arg.split(",", false):
+			list[k.strip_edges()] = true
+		_allowed = list
+	return (_allowed as Dictionary).has(id) or (_allowed as Dictionary).has("all")
+
+
+## (P2-1004) Sets the asked-for kinds directly (tests; "" back to the file and the game arg).
+static func set_baked_request(ids: PackedStringArray) -> void:
+	_allowed = null
+	if ids.is_empty():
+		return
+	baked_allowed("")
+	for k in ids:
+		(_allowed as Dictionary)[k] = true
+
+
+## (P2-1004) The wear states of a Blender-made prop, as the bake writes them (blender_bake.mjs --wear).
+const WEAR_STATES := ["new", "used", "old"]
+## How often each state stands in the street (Delhi footpath props are mostly used or old; a new one is rare).
+const WEAR_SHARE := [0.2, 0.45, 0.35]
+const OWN_SHADER := preload("res://world/props/prop_baked.gdshader")
+static var _own_cache := {}
+
+
+## (P2-1004) The wear state (index into WEAR_STATES) a prop at `at` stands in: fixed by its place (a reload, another
+## tile order or another camera gives the same state), WEAR_SHARE of each over many props.
+static func wear_state(at: Vector3) -> int:
+	var h := hash(Vector3i(roundi(at.x * 10.0), roundi(at.y * 10.0), roundi(at.z * 10.0)))
+	var u := float(absi(h) % 10007) / 10007.0
+	var acc := 0.0
+	for i in WEAR_SHARE.size():
+		acc += float(WEAR_SHARE[i])
+		if u < acc:
+			return i
+	return WEAR_SHARE.size() - 1
+
+
+## (P2-1004) The MultiMesh custom data that picks a wear state in prop_baked.gdshader (red 0, 0.5, 1).
+static func wear_custom(state: int) -> Color:
+	return Color(clampf(float(state) * 0.5, 0.0, 1.0), 0.0, 0.0, 0.0)
+
+
+## (P2-1004) Gives every surface of a Blender-made model's level its own baked material: the slot's albedo, normal and
+## occlusion as imported, the wear states' albedo and roughness from beside the model. A slot with no baked albedo (an
+## emitter) keeps the library's material for its id.
+static func _dress_own(mesh: Mesh, kind_id: String) -> void:
+	for k in mesh.get_surface_count():
+		var src := mesh.surface_get_material(k)
+		var id := src.resource_name if src != null else ""
+		if id == "" and mesh is ArrayMesh:
+			id = (mesh as ArrayMesh).surface_get_name(k)
+		var m: Material = null
+		if src is BaseMaterial3D and (src as BaseMaterial3D).albedo_texture != null and not id.begins_with("emit_"):
+			m = own_material(kind_id, id, src as BaseMaterial3D)
+		else:
+			m = material(id, {}, src)
+		if m != null:
+			mesh.surface_set_material(k, m)
+
+
+## (P2-1004) A Blender-made slot's material (shared per kind and slot): prop_baked.gdshader with the imported maps and
+## the wear states found beside the model (none: the model's own albedo is the one state). Tagged with the slot's
+## library id, so the material audit and the probes know what it draws.
+static func own_material(kind_id: String, id: String, src: BaseMaterial3D) -> ShaderMaterial:
+	var key := "%s|%s" % [kind_id, id]
+	if _own_cache.has(key):
+		return _own_cache[key]
+	var m := ShaderMaterial.new()
+	m.shader = OWN_SHADER
+	m.resource_name = "prop_own_%s" % id
+	var albedo: Array[Texture2D] = []
+	var rough: Array[Texture2D] = []
+	for st: String in WEAR_STATES:
+		var pa := Kinds.wear_path(kind_id, "albedo", st)
+		if not ResourceLoader.exists(pa):
+			break
+		albedo.append(load(pa) as Texture2D)
+		var pr := Kinds.wear_path(kind_id, "roughness", st)
+		rough.append(load(pr) as Texture2D if ResourceLoader.exists(pr) else null)
+	if albedo.is_empty():
+		albedo.append(src.albedo_texture)
+		rough.append(null)
+	var has_rough := not rough.has(null)
+	for i in WEAR_STATES.size():
+		var j := mini(i, albedo.size() - 1)
+		m.set_shader_parameter("albedo_%s" % WEAR_STATES[i], albedo[j])
+		if has_rough:
+			m.set_shader_parameter("rough_%s" % WEAR_STATES[i], rough[j])
+	m.set_shader_parameter("states", albedo.size())
+	m.set_shader_parameter("has_rough", has_rough)
+	m.set_shader_parameter("rough_base", src.roughness)
+	m.set_shader_parameter("metal", src.metallic)
+	m.set_shader_parameter("has_normal", src.normal_enabled and src.normal_texture != null)
+	if src.normal_texture != null:
+		m.set_shader_parameter("normal_tex", src.normal_texture)
+	m.set_shader_parameter("has_ao", src.ao_enabled and src.ao_texture != null)
+	if src.ao_texture != null:
+		m.set_shader_parameter("ao_tex", src.ao_texture)
+	Lib.tag(m, id)
+	_own_cache[key] = m
+	return m
 
 
 ## Lights or darkens every lamp lens of the props (0 day, 1 night), as the street lamps do.
