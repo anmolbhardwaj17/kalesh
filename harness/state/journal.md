@@ -2826,3 +2826,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-04 03:47 [P2-1009] added: Blockout follow-up: stream_far_200 in a quiet window, masses tone to mid grey, masses in the play copy (type map)
 - 2026-12-04 03:47 [P2-1009] tagged: lane world, look auto
 - 2026-12-04 03:47 [P2-828] start (attempt 1): CC-BY credit lines: every CC-BY asset has its line in credits.json, a test refuses one without it
+- 2026-12-04 04:00 mentor message mmx84o9oo handled (triage answer): Not in the current play copy yet; building a play copy from the blockout commit with the masses layer now and checking it shows them.
