@@ -1,0 +1,45 @@
+{
+ "asset": "handcart__wear_old",
+ "sheet": "2026-12-03.jpg",
+ "maker": "builder P2-1007",
+ "reader": "reader P2-1007 look-dev reader (round 3)",
+ "model": "sonnet",
+ "batch": [
+  "barricade_water_red__wear_old",
+  "bollard_striped__wear_old",
+  "handcart__wear_old"
+ ],
+ "bar": "hero",
+ "minutes": 10,
+ "photo": "photo 2026-02-07, Misa.stefanovic.07, CC BY-SA 4.0",
+ "rows": [
+  {
+   "differs": "Type: the photo carts are dark blue and green steel bin carts with big spoked wheels. The bake is a flat green bed with tan planks, yellow handle ends and two sacks, a different cart style (plausible Delhi flat thela, not the photo cart). Kit shape, asset list.",
+   "notice": 3,
+   "earlier": "earlier 3 m type row: the same (kit shape, asset list)"
+  },
+  {
+   "differs": "Wear: paint and planks still look new and evenly green in sun, shade and dusk. No dust, rust or mud on the frame, no scuffs on the bed. The photo carts are scuffed and dirty. Rows are drawn in the old wear state, so no change from round 2; the old model is a little darker and browner and reads more used.",
+   "notice": 3,
+   "earlier": "earlier 3 m wear row: the same (rust and mud stay with P2-997)"
+  },
+  {
+   "differs": "Spokes and leg: thin front leg, thin spokes, pillow sacks with a stub, clean hard frame edges, a little toy-like up close. Kit shape, asset list.",
+   "notice": 3,
+   "earlier": "earlier 3 m shape row: the same (kit shape, asset list)"
+  },
+  {
+   "differs": "Colour at 10 m: green bed with yellow handle ends reads as a small dark cart with little pop; close to the old model.",
+   "notice": 0,
+   "earlier": "earlier 10 m colour row: gone (too small to notice at 10 m)"
+  },
+  {
+   "differs": "Scale and contact: 2.7 x 0.9 m beside the 1.75 m figure is right, wheels and leg touch the pavers with shadows, nothing floats.",
+   "notice": 0
+  },
+  {
+   "differs": "New against old: almost the same cart at 3 m and 10 m, in every light row.",
+   "notice": 0
+  }
+ ]
+}

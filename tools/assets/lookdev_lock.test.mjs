@@ -145,7 +145,7 @@ describe('the file side and the CLI on a scratch root', () => {
   it('recheckLookdev names a record whose reader list is gone or now blocks', () => {
     const l = lib();
     l.kinds.find((k) => k.id === 'road_bollard').lookdev = RECORD;
-    expect(recheckLookdev(l, root)).toEqual([]);
+    expect(recheckLookdev(l, root).filter((m) => m.includes('road_bollard'))).toEqual([]); // only the test kind: real records come and go
     fs.writeFileSync(path.join(folder(), 'reader.json'), JSON.stringify(readerDoc({ rows: [{ differs: 'reads white, the photo is yellow', notice: 10 }] })));
     expect(recheckLookdev(l, root).join()).toMatch(/now blocks the lock \(1 row\(s\) at the common bar\)/);
     fs.rmSync(path.join(folder(), '2026-12-03.jpg'));
@@ -164,7 +164,7 @@ describe('the file side and the CLI on a scratch root', () => {
     expect(ok.status, ok.stdout).toBe(0);
     expect(ok.stdout).toMatch(/LOOK-DEV road_bollard: .* state approved/);
     expect(lib().kinds.find((k) => k.id === 'road_bollard')).toMatchObject({ state: 'approved', lookdev: { sheet: SHEET, lights: { rig: 'calibrated' } } });
-    expect(run('lookdev').stdout).toMatch(/approved with look-dev\s+1 \(road_bollard\)/);
+    expect(run('lookdev').stdout).toMatch(/approved with look-dev\s+\d+ \([^)]*road_bollard/);
     const bad = run('lookdev', 'road_bollard', '--sheet', 'x.jpg', '--light', 'calibrated');
     expect(bad.status).toBe(2);
     expect(bad.stdout).toMatch(/unknown --light[\s\S]*usage: node tools\/assets\/intake.mjs[\s\S]*lookdev <kind> --sheet/);
