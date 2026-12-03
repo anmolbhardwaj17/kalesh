@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-03T08:51:23.989Z",
+  "updated": "2026-12-03T08:58:04.977Z",
   "phases": [
     {
       "id": "P0",
@@ -29917,6 +29917,571 @@
       "notes": [],
       "created": "2026-12-03T08:49:01.729Z",
       "type": "system"
+    },
+    {
+      "id": "P2-794",
+      "phase": "P2",
+      "title": "Element bench tool: 4 or 5 samples at 1.5, 3 and 10 m by day and night beside a dated photo",
+      "desc": "ELEMENT FINISH (RP-166, harness/design/ELEMENT_FINISH_PLAN.md section 3). Golden corridor x 0.660 to 0.740 km, y 4.620 to 4.800 km plus the Chowk mouth; this task shoots only bench poses inside it. Lane: city (.worktrees/lane2). Owner 2026-12-03: \"test on 4-5 building first and then put it in game, same for people\". Build one tool every element uses: `node tools/look/bench.mjs <element> [--label before|after] [--draw]` reads `harness/data/benches/<element>.json` (samples with an id, a kind, a dated Delhi photo with its date and source, and the element's punch rows) and writes `harness/reports/bench/<element>/<date>_<label>.jpg`. Sample kinds: `place` (a point in the corridor and the heading the camera looks from: ground patches, fronts, trees, landmark edges) and `person` (a crowd row and look stood still through people('sheet'), as crowd_lineup.js and p787_hair_sheet.js stage it; a vehicle kind comes with the vehicles element). Each sample is shot at 1.5, 3 and 10 m at eye height 1.6 m, at time=15 and time=22, hud off, sim held, traffic and crowd off except the samples (one shoot.mjs run per light through a new harness/verify/scripts/element_bench.js). A person sample is shot under the corridor lamp type at night, standing on the Chowk paving or under the same lamp in the course scene. The sheet: one row per sample, the photo first (date and source printed under it), then 1.5, 3, 10 m day and 1.5, 3, 10 m night; 1600 px wide, under 2 MB. Reuse dailies.mjs (sheet drawing with sharp), golden_pd01_close.js (corridor poses) and reality.mjs refs (photos). Ship a 2 sample fixture bench for the test; the element benches are their own tasks. If the crowd rows are missing in the worktree, prove the person kind with the kit reference figure and say so; the people bench task proves it on the real rows in the main checkout. Pillar: The city opens up (real Delhi is the reward).",
+      "accept": [
+        "`node tools/look/bench.mjs fixture` writes a sheet of 2 rows by 7 cells (photo, then 1.5, 3, 10 m by day, then 1.5, 3, 10 m by night); each shot's camera to target distance is within 10 percent of 1.5, 3 or 10 m (printed per shot)",
+        "Day cells are shot at 15:00 and night cells at 22:00 (the clock of each shot printed); the sheet is 1600 px wide and under 2 MB (size printed), and the sheet is read",
+        "A wrong element name, a sample with no photo date or source, or an unknown kind is refused with exit 2; unit tests (vitest) cover the bench file schema, the refusals and the sheet layout",
+        "A 5 sample bench (both lights) runs in 15 minutes or less at machine load under 60 (time and load printed)",
+        "docs/ARCHITECTURE.md and the READ_MAP area say what was added, and a one-line gotcha is in harness/state/knowledge/<area>.md",
+        "The command has a --help line or a usage line in its header, and a wrong flag prints it and exits non-zero"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-03T08:58:04.971Z",
+      "type": "tooling"
+    },
+    {
+      "id": "P2-795",
+      "phase": "P2",
+      "title": "Ground bench: five ground patches of the golden street beside dated photos, the before sheet and fault list",
+      "desc": "ELEMENT FINISH (RP-166, ELEMENT_FINISH_PLAN.md, element 1 Pavement and ground). Golden corridor x 0.660 to 0.740 km, y 4.620 to 4.800 km plus the Chowk mouth. Lane: city. Scope: ground only. Write harness/data/benches/ground.json with five samples at their real places: g1 the red paver market footpath (near pd01_market_fp_n), g2 the market kerb, gutter and near carriageway edge, g3 the asphalt carriageway with lane dashes and patches (near pd01_south_drive), g4 the Chandni Chowk sandstone paving with joints and a median bollard (near pd01_chowk_mouth_w), g5 the Lahori Gate forecourt flags (near pd01_to_lahori). Each gets a dated Delhi photo of the same surface: the owner's photos (harness/design/reference/owner/OWNER_PHOTOS.md, gitignored, 2025-10 and 2026-11), the Street View frames pd01_day_sv1 to sv6 (2025-10), pd01_day_p1 (2024-11-06), or a dated Commons photo found with reality.mjs refs-find. Shoot the before sheet with tools/look/bench.mjs ground --label before. Then write the fault list per sample against its photo in ELEMENT_FINISH_PLAN.md section 5 (Ground bench): at most 6 rows each, every row a visible thing at a named distance and light. The ground punch rows of section 4 attach to their sample. No game code changes. Pillar: The city opens up.",
+      "accept": [
+        "harness/data/benches/ground.json holds 5 samples, each with a dated Delhi photo (date and source printed); the before sheet harness/reports/bench/ground/<date>_before.jpg exists with close range shots at 1.5 and 3 m and 10 m by day and night, and it is read",
+        "ELEMENT_FINISH_PLAN.md section 5 has a fault list for each of the 5 samples, 3 to 6 rows each, every row a visible thing with its distance and light; the owner's original complaint of 3 Dec (day and night light, dust and stains) is checked on every sample",
+        "Every ground punch row of section 4 is attached to one sample (count printed: rows attached equals rows mapped to ground)",
+        "An independent judge or critic (the task's verifier, reality.mjs critic) records a before score of the 8 lines for each sample; no builder score",
+        "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)"
+      ],
+      "deps": [
+        "P2-794"
+      ],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-03T08:58:04.972Z",
+      "type": "look"
+    },
+    {
+      "id": "P2-796",
+      "phase": "P2",
+      "title": "Ground surfaces by day on the bench: paver, kerb, asphalt, sandstone and flags read as their photos",
+      "desc": "ELEMENT FINISH (RP-166, element 1 Pavement and ground). Golden corridor x 0.660 to 0.740 km, y 4.620 to 4.800 km plus the Chowk mouth; judged on the ground bench (harness/data/benches/ground.json, samples g1 to g5) and the view pd01_market_fp_n. Lane: city. Scope: the ground surface materials only (tone, joints, relief, grain; wear is the next task). Source ladder: file first. The ground path of the surface sets (P2-745, switch --surfaces=sets) is turned on per surface where the bench shows it helps (owner 2 Dec: normal maps and palette-matched scans allowed, style stays stylised B); turning one on by default is this task's call, with the bench beside it. Punch row 3 (tyre lines like rails on the near carriageway). The fault list of each sample in ELEMENT_FINISH_PLAN.md section 5 is the work list. One round; what is left goes to the bench to the bar task. Pillar: The city opens up.",
+      "accept": [
+        "Ground bench by day after this task: for each of g1 to g5 an independent judge or critic scores shape, material and detail 7 or more and no line under 6, beside its photo (sheet read)",
+        "Close range shots at 1.5 m show joints, chamfers and grain on all 5 samples; at 10 m no tile repeat is visible across the frame (sheet read, repeat named if seen)",
+        "Row 3: the rail-like tyre lines are gone in g3 and in pd01_market_fp_n at 15:00 (the complaint view re-shot at the same camera, before and after)",
+        "The materials suite (test:godot test_materials) is green and the bench runs with 0 console errors"
+      ],
+      "deps": [
+        "P2-795"
+      ],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-03T08:58:04.973Z",
+      "type": "look"
+    },
+    {
+      "id": "P2-797",
+      "phase": "P2",
+      "title": "Ground wear and dirt on the bench: dust in the joints, paan, oil, patches, litter and kerb wear",
+      "desc": "ELEMENT FINISH (RP-166, element 1 Pavement and ground). Golden corridor x 0.660 to 0.740 km, y 4.620 to 4.800 km plus the Chowk mouth; judged on the ground bench (g1 to g5). Lane: city. Owner 2026-12-03: \"proper duat stains\". Scope: wear and dirt on the ground only (wall wear is the buildings element). Builds on the decal placement of P2-754 and the atlases of P2-753; fix the decals in the atlas or the placement, never in a view. Punch rows 16, 29, 45, 66, 70, 72 (asphalt and cement patches; the soot part goes to buildings), 99, 101, 102, 123 (stains; the covers are the ground kit task). What the photos show: grey dust packed in joints and at the kerb foot, dull rust-brown paan splashes at corners and steps, soft oil shadows under parked places, worn paint at the lane dashes, a few scraps of litter at the kerb. Pillar: The city opens up.",
+      "accept": [
+        "Each ground sample by day and by night: an independent judge or critic scores wear 7 or more, no line under 6, beside its photo (bench sheet read)",
+        "Close range shots at 1.5 and 3 m: no hard-edged blotch, no blood-red paan, no flat black oil or patch, no white rectangle at a stall foot (rows 70, 72, 99, 102); the same stain does not repeat within 10 m (sheet read)",
+        "Row 66: the lane dashes of g3 show broken edges and dust at 3 m by day, as the dated photo does",
+        "Decal cost at the busiest bench pose is 0.3 ms or less over the before run (both printed with the machine load); the decal tests (test:godot test_decals or its named suite) are green",
+        "The owner's original complaint view is re-shot at the same camera and passes (kept as a permanent test view)"
+      ],
+      "deps": [
+        "P2-796"
+      ],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-03T08:58:04.973Z",
+      "type": "look"
+    },
+    {
+      "id": "P2-798",
+      "phase": "P2",
+      "title": "Road markings at the Chowk crossing: zebra, stop lines and worn edge lines on the bench and in pd01_fortside_to_market",
+      "desc": "ELEMENT FINISH (RP-166, element 1 Pavement and ground). Golden corridor x 0.660 to 0.740 km, y 4.620 to 4.800 km plus the Chowk mouth; judged on bench sample g3 and the views pd01_fortside_to_market and pd01_crossing_chowk. Lane: city. Scope: paint on the road only (the signal head is the signs element). Punch row 51 (half the frame is bare asphalt with no markings or crossing). The markings follow the road map's lanes (the map is locked: no road moves); paint is worn and dusty like the dated photo, not crisp. Pillar: The city opens up.",
+      "accept": [
+        "pd01_fortside_to_market and pd01_crossing_chowk at 15:00 show a zebra crossing and a stop line at the Chowk crossing and edge lines on Netaji Subhash Marg (shots read, before and after: the complaint view of row 51 re-shot)",
+        "Close range shots at 1.5 and 3 m of the zebra: paint worn at the wheel paths, dust over it; an independent judge or critic scores the markings 7 or more, no line under 6",
+        "At 22:00 the markings read under the lamp pools in both views (shots read)",
+        "The road markings test (test:godot or vitest, named) checks every marking lies on its lane, within 0.1 m of the road surface"
+      ],
+      "deps": [
+        "P2-796"
+      ],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-03T08:58:04.973Z",
+      "type": "look"
+    },
+    {
+      "id": "P2-799",
+      "phase": "P2",
+      "title": "Bollards, fences and barricades of the golden street: carved Chowk bollards, fences that end at a reason, barricades that close something",
+      "desc": "ELEMENT FINISH (RP-166, element 1 Pavement and ground: what stands fixed in the ground). Golden corridor x 0.660 to 0.740 km, y 4.620 to 4.800 km plus the Chowk mouth; judged on bench sample g4 (a median bollard) and the views pd01_chowk_mouth_w and the walk views v04, v17, v19 of punch row 127. Lane: city. Scope: bollards, fences and barricades only. Punch rows 28 (median bollards are plain stacked drums with no carved star: owner photos 03 and 05 show carved red stone bollards) and 127 (bollards inside a fenced planting bed, barricades on the median closing nothing, the iron fence ending mid-walk). Source ladder: a baked library mesh from the owner's photos, run-time code last. World logic (WORLD_LOGIC.md): every fence ends at a wall, a gate or a kerb; a barricade closes a lane or an opening. Pillar: The city opens up.",
+      "accept": [
+        "The Chowk median bollard at close range shots of 1.5 and 3 m shows the carved star and red stone as owner photos 03 and 05; an independent judge or critic scores it 7.5 or more, no line under 6, wear 7 or more",
+        "Row 127 views re-shot at the same camera: 0 bollards inside a fenced bed, 0 barricades that close nothing, 0 fence ends in open walk (count printed by the placement check, shots read)",
+        "The bollard mesh passes intake: level 0 under 1,500 triangles, sits on the ground within 2 cm (intake report)",
+        "The placement test (vitest or test:godot, named) fails on a fence end in open walk and passes on the fixed data",
+        "The prop stands on the ground at real scale against the kit reference figure, nothing floating or sunk"
+      ],
+      "deps": [
+        "P2-796"
+      ],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-03T08:58:04.973Z",
+      "type": "prop"
+    },
+    {
+      "id": "P2-800",
+      "phase": "P2",
+      "title": "Ground under night light on the bench: neutral paving under white lamps, joints readable in the pools",
+      "desc": "ELEMENT FINISH (RP-166, element 1 Pavement and ground, its night). Golden corridor x 0.660 to 0.740 km, y 4.620 to 4.800 km plus the Chowk mouth; judged on the ground bench at 22:00 and the views pd01_chowk_mouth_w and pd01_chowk_to_fort at 22:00. Lane: city. Scope: how the ground answers night light (albedo, roughness, the lamp's colour on it); the lamps themselves and their pools are the lights at night element. Punch row 34 (the sandstone floor is one red-orange tone under white lamps). Owner 2026-12-03: \"proper dayand night light\". Pillar: The city opens up.",
+      "accept": [
+        "Ground bench at 22:00: each sample's lit ground inside a lamp pool has a mean chroma within 0.04 of the lamp's own white (tools/look/ground_luma.mjs or night_checks.mjs, numbers printed) and joints read at 3 m (sheet read)",
+        "Row 34: pd01_chowk_mouth_w at 22:00 shows the sandstone in at least two tones, red where the photo is red and grey-cream at the joints (the complaint view re-shot, before and after)",
+        "An independent judge or critic scores the light line 7 or more for every sample at night, no line under 6",
+        "The night checks named in the report pass, and the day bench does not change by more than 3 of 255 in mean (compare printed)",
+        "Close range shots (1 to 3 m) of the changed surfaces pass the VERIFY.md rubric: bevels, wear, contact grime, no seams or floating parts (sheet read)",
+        "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)"
+      ],
+      "deps": [
+        "P2-797"
+      ],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-03T08:58:04.974Z",
+      "type": "look"
+    },
+    {
+      "id": "P2-801",
+      "phase": "P2",
+      "title": "Ground bench to the bar: the five samples side by side with their photos, one fix round",
+      "desc": "ELEMENT FINISH (RP-166, element 1 Pavement and ground, bench close). Golden corridor x 0.660 to 0.740 km, y 4.620 to 4.800 km plus the Chowk mouth; judged on the ground bench only. Lane: city. The verifier reads the after sheet beside the before sheet and the photos and scores every sample; the builder fixes what is under the bar in one round (no new system). The orchestrator puts the sheet in front of the owner the same day (dashboard notice with the sheet path); his words are recorded when they come and become rows of the rollout. The rollout starts when this task passes; it does not wait for his answer (project rule: never wait). Pillar: The city opens up.",
+      "accept": [
+        "Every ground sample by day and by night: an independent judge or critic scores 7.5 or more, no line under 6, wear 7 or more (critic record per sample)",
+        "Close range shots at 1.5 and 3 m and the 10 m shot of each sample read beside its dated photo: the reader names what differs, and nothing on the fault lists of section 5 is still open (each row fixed with its before and after cell, or cut with a reason)",
+        "The after sheet harness/reports/bench/ground/<date>_after.jpg is kept as a progress shot (keepshot.mjs) and its path is in the owner notice",
+        "ELEMENT_FINISH_PLAN.md section 5 records the scores, the sheet path and the owner's words or \"not answered yet\"",
+        "The owner's original complaint view is re-shot at the same camera and passes (kept as a permanent test view)",
+        "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)"
+      ],
+      "deps": [
+        "P2-797",
+        "P2-798",
+        "P2-799",
+        "P2-800",
+        "P2-751"
+      ],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-03T08:58:04.974Z",
+      "type": "look"
+    },
+    {
+      "id": "P2-802",
+      "phase": "P2",
+      "title": "Ground rollout: the finished ground on every footpath, kerb, carriageway and paving of the corridor",
+      "desc": "ELEMENT FINISH (RP-166, element 1 Pavement and ground, rollout and street check). Golden corridor x 0.660 to 0.740 km, y 4.620 to 4.800 km plus the Chowk mouth; judged on the nine finish views of PD-01 (harness/data/zone_views.json, all but pd01_top) by day (15:00) and night (22:00): 18 frames. Lane: city. Put what the bench finished on every ground surface of the corridor (data and placement, the switches on by default where the bench chose them), then read the 18 frames. Ground rows of ELEMENT_FINISH_PLAN.md section 4 close here (fixed, same view before and after) or are cut with a reason. The owner's notes on the bench become rows worked in this round. When this passes the ground element is finished and the street lane starts the buildings element. Pillar: The city opens up.",
+      "accept": [
+        "The 18 frames read before and after: every ground row of section 4 is fixed (before and after cell) or cut with a reason; an independent judge or critic scores the ground in 4 views (market_fp_n, chowk_mouth_w, south_drive, to_lahori) by day and night 7.5 or more, no line under 6",
+        "walkshots.mjs PD-01 --scope golden --stations 12: the ground checks (flat colour, clones, shimmer) pass on every stop; close range shots at 1.5 and 3 m at three stops are read",
+        "golden_pd01_frame_day and _night: the p95 of the busiest view printed with the machine load against the main run before the rollout (a rise over 0.5 ms names its first lever)",
+        "The golden scenarios golden_pd01_corridor_day and _night stay ok, 0 console errors; ELEMENT_FINISH_PLAN.md marks the ground element finished with the frame sheet path and the owner's words or \"moved on, not signed\"",
+        "The owner's original complaint view is re-shot at the same camera and passes (kept as a permanent test view)",
+        "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)"
+      ],
+      "deps": [
+        "P2-801",
+        "P2-751"
+      ],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-03T08:58:04.975Z",
+      "type": "look"
+    },
+    {
+      "id": "P2-803",
+      "phase": "P2",
+      "title": "People bench: five Delhi people beside dated photos, the before sheet and fault list",
+      "desc": "ELEMENT FINISH (RP-166, ELEMENT_FINISH_PLAN.md, element P1 People). Golden corridor x 0.660 to 0.740 km, y 4.620 to 4.800 km plus the Chowk mouth: the people judged are the crowd rows the corridor draws. Lane: people (main checkout: the MakeHuman sources are gitignored there). Write harness/data/benches/people.json with five samples (kind person): p1 a young man in kurta and pyjama, p2 a middle-aged man in shirt and trousers with receding hair, p3 a woman in salwar kameez with dupatta, p4 an older woman in kurta and churidar with grey hair in a bun, p5 a young person in Western wear (jeans and a kurti or a tee). Between them they carry the darkest and the lightest skin tones of the corridor's mix. Each gets a dated Delhi street photo of a matching person (Commons via reality.mjs refs-find, or harness/design/reference/faces; date and source kept; no owner photos asked for). Shoot the before sheet with tools/look/bench.mjs people --label before (each at 1.5, 3 and 10 m, 15:00 and 22:00, standing and in the walk). Write the fault list per sample in ELEMENT_FINISH_PLAN.md section 6 (People bench) and attach the people punch rows. No game code changes. Pillar: The city opens up (its people).",
+      "accept": [
+        "harness/data/benches/people.json holds 5 samples on real crowd rows and looks, each with a dated photo (date and source printed); the before sheet harness/reports/bench/people/<date>_before.jpg has close range shots at 1.5 and 3 m and 10 m by day and night, and it is read",
+        "ELEMENT_FINISH_PLAN.md section 6 has a fault list for each sample, 3 to 6 rows each; the owner's original complaint of 3 Dec (day and night light, dust and stains) is checked on every sample",
+        "Every people punch row of section 4 is attached to a sample or to the rollout (count printed)",
+        "An independent judge or critic (the task's verifier, reality.mjs critic) records a before score for each sample; no builder score",
+        "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)"
+      ],
+      "deps": [
+        "P2-794"
+      ],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-03T08:58:04.975Z",
+      "type": "look"
+    },
+    {
+      "id": "P2-804",
+      "phase": "P2",
+      "title": "Kurta and pyjama to the bar on the people bench (P2-712 run 4: hip roll, chest points, slit edges, folds, crowd rig budget)",
+      "desc": "ELEMENT FINISH (RP-166, element P1 People). Follow-up of partial P2-712 (its notes list run 4: (a) the hip cut that reads like a belt roll, (b) nipple dimples on the front, (c) pale fragments along the slit edges and hem corners, (d) cloth smooth like plastic: soft drape folds at the waist, elbows and skirt in the normal and AO maps; rig/crowd 69.7 MB over its 65 MB budget). Golden corridor x 0.660 to 0.740 km, y 4.620 to 4.800 km plus the Chowk mouth; judged on people bench sample p1 and the view pd01_market_fp_n. Lane: people (main checkout). Scope: the long kurta and the straight pyjama only. Source ladder: the garment carries its own maps. When this passes, P2-712 is marked done. Pillar: The city opens up.",
+      "accept": [
+        "Bench sample p1 by day and night: an independent judge or critic scores the kurta and pyjama 7.5 or more, no line under 6 (sheet beside the photo read)",
+        "Close range shots at 1.5 and 3 m: no belt roll at the hip, no chest points, no pale fragments at the slits and hem, folds at the waist and elbows (each named on the sheet); 0 skin vertices more than 3 mm outside the cloth in the walk (table printed)",
+        "rig/crowd at 65 MB or less (printed); near triangles 14,000 or less per dressed row (printed)",
+        "test_mh_dress and golden_pd01_people green, 0 console errors",
+        "The owner's original complaint view is re-shot at the same camera and passes (kept as a permanent test view)",
+        "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)"
+      ],
+      "deps": [
+        "P2-803"
+      ],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-03T08:58:04.975Z",
+      "type": "look"
+    },
+    {
+      "id": "P2-805",
+      "phase": "P2",
+      "title": "Women's Indian wear round 2 on the people bench: dupatta drape and the kurti, churidar and palazzo",
+      "desc": "ELEMENT FINISH (RP-166, element P1 People). Golden corridor x 0.660 to 0.740 km, y 4.620 to 4.800 km plus the Chowk mouth; judged on people bench samples p3 and p4 and the view pd01_chowk_mouth_w. Lane: people (main checkout). Scope: women's Indian garments only, made with the P2-712 authoring path. Punch rows 80 (middle-aged and elder women wear a painted kurta over a tee body: a tee hem ridge shows), 95 (dupatta pleats too regular, the drape stiff and symmetric, dupatta points dip into the kameez) and 96 (the kurti over leggings or jeans, the churidar, the palazzo and the dupatta over one shoulder or the head are not built). P2-715 built the salwar kameez; this is its round 2. Pillar: The city opens up.",
+      "accept": [
+        "Bench samples p3 and p4 by day and night: an independent judge or critic scores the garments 7.5 or more, no line under 6",
+        "Close range shots at 1.5 and 3 m: the dupatta hangs unevenly off one shoulder with 0 points inside the kameez; no tee hem ridge under a kurta (rows 80, 95; counts printed)",
+        "The kurti, churidar and palazzo are fitted to the adult female rows: 0 skin vertices more than 3 mm outside the cloth in the walk (table printed) and the looks give them a share in the corridor (shares printed from 1,000 draws)",
+        "test_mh_dress and golden_pd01_people green, rig/crowd within its budget (printed)",
+        "The owner's original complaint view is re-shot at the same camera and passes (kept as a permanent test view)",
+        "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)"
+      ],
+      "deps": [
+        "P2-803"
+      ],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-03T08:58:04.975Z",
+      "type": "look"
+    },
+    {
+      "id": "P2-806",
+      "phase": "P2",
+      "title": "Skin, neck and face of the people bench at 1.5 to 3 m by day and under the night lamps",
+      "desc": "ELEMENT FINISH (RP-166, element P1 People). Golden corridor x 0.660 to 0.740 km, y 4.620 to 4.800 km plus the Chowk mouth; judged on all five people bench samples and the view pd01_chowk_mouth_w at 22:00. Lane: people (main checkout). Scope: skin shading and the face and neck read only (hair is P2-793, cloth is the garment tasks). Punch rows 82 (the darkest skin tones read near black in shade at about 3 m), 105 (a dark brown patch under the collar at the neck at 1.2 m), 35 (a runner at night is a dark featureless body) and the skin part of 37 (all skin one tone). Builds on P2-782's skin basis. Pillar: The city opens up.",
+      "accept": [
+        "Each bench sample by day and night: an independent judge or critic scores the skin and face 7.5 or more, no line under 6",
+        "The darkest tone at 3 m in shade reads as brown skin: its mean luma 0.12 or more with the cheek and nose shape visible (skin_tones.mjs numbers printed, sheet read)",
+        "Close range shots at 1.2 to 1.5 m: no dark patch at the neck or collar on any row of the bench; at 22:00 under the corridor lamp the face and hands read (rows 35, 105; sheet read)",
+        "skin_tones_street and mh_hair stay ok, 0 console errors",
+        "The owner's original complaint view is re-shot at the same camera and passes (kept as a permanent test view)",
+        "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)"
+      ],
+      "deps": [
+        "P2-803"
+      ],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-03T08:58:04.975Z",
+      "type": "look"
+    },
+    {
+      "id": "P2-807",
+      "phase": "P2",
+      "title": "Bodies and poses of the people bench: no square torso, no bulged shoulders, arms that swing",
+      "desc": "ELEMENT FINISH (RP-166, element P1 People). Golden corridor x 0.660 to 0.740 km, y 4.620 to 4.800 km plus the Chowk mouth; judged on the people bench in the walk and the stand and the views pd01_market_fp_s and pd01_chowk_to_fort. Lane: people (main checkout). Scope: the body shape under the cloth and the street clips only. Punch rows 14 (a woman in white with a square torso and pinned arms), 31 (a woman in yellow walks with stiff arms), 37 (bulged square shoulders) and 120 (a walker with bulged block shoulders and pinned arms; a walker with both arms held stiffly out). Fix in the body, the weights or the clip, never in a view. Pillar: The city opens up.",
+      "accept": [
+        "Bench samples in the walk at 3 and 10 m by day: an independent judge or critic scores shape 7.5 or more, no line under 6",
+        "Close range shots at 1.5 and 3 m: no square torso and no bulged shoulder on any of the 5 samples; arm swing in the walk 15 to 35 degrees at the shoulder (printed per sample)",
+        "Rows 14, 31, 37, 120: the complaint views re-shot at the same camera, before and after, 0 pinned or stiff-out arms in the frame",
+        "crowd_lineup slide under 5 percent per row and golden_pd01_people ok, 0 console errors",
+        "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)"
+      ],
+      "deps": [
+        "P2-803"
+      ],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-03T08:58:04.975Z",
+      "type": "look"
+    },
+    {
+      "id": "P2-808",
+      "phase": "P2",
+      "title": "Dust, wear and creases on people's clothes: dusty hems, faded colour, creases at elbows and waist",
+      "desc": "ELEMENT FINISH (RP-166, element P1 People). Owner 2026-12-03: \"proper duat stains ... same for people\". Golden corridor x 0.660 to 0.740 km, y 4.620 to 4.800 km plus the Chowk mouth; judged on all five people bench samples and the view pd01_market_fp_n. Lane: people (main checkout). Scope: a wear layer on every garment the corridor draws: dust at the hem and cuffs and on the shoes, colour faded on the shoulders, sweat darkening at the back and underarms on some rows, creases at the elbows, the waist and behind the knees; per row variation so no two look alike. Source ladder: the garment's own maps first (baked AO and wear masks), a shader term last. Pillar: The city opens up.",
+      "accept": [
+        "Each bench sample by day and night: an independent judge or critic scores wear 7 or more, no line under 6, beside its photo",
+        "Close range shots at 1.5 and 3 m: dust at the hem and shoes and creases at the elbows read on all 5 samples; no two samples carry the same wear pattern (sheet read)",
+        "At 10 m the wear does not read as dirt blotches (sheet read); the people cost at pd01_market_fp_n rises 0.1 ms or less (printed with the machine load)",
+        "test_mh_dress green, 0 console errors",
+        "The owner's original complaint view is re-shot at the same camera and passes (kept as a permanent test view)",
+        "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)"
+      ],
+      "deps": [
+        "P2-804",
+        "P2-805"
+      ],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-03T08:58:04.975Z",
+      "type": "look"
+    },
+    {
+      "id": "P2-809",
+      "phase": "P2",
+      "title": "People bench to the bar: the five samples side by side with their photos, one fix round",
+      "desc": "ELEMENT FINISH (RP-166, element P1 People, bench close). Golden corridor x 0.660 to 0.740 km, y 4.620 to 4.800 km plus the Chowk mouth; judged on the people bench only. Lane: people (main checkout). The verifier reads the after sheet beside the before sheet and the photos and scores every sample; the builder fixes what is under the bar in one round (no new system). The orchestrator puts the sheet in front of the owner the same day (dashboard notice); his words become rows of the rollout. The rollout starts when this passes; it does not wait for his answer. Pillar: The city opens up.",
+      "accept": [
+        "Every people sample by day and night: an independent judge or critic scores 7.5 or more, no line under 6, wear 7 or more; hair rows 7.0 or more (critic record per sample)",
+        "Close range shots at 1.5 and 3 m and the 10 m shot of each sample read beside its dated photo; nothing on the fault lists of section 6 is still open (fixed with its before and after cell, or cut with a reason)",
+        "The after sheet is kept as a progress shot (keepshot.mjs) and its path is in the owner notice",
+        "ELEMENT_FINISH_PLAN.md section 6 records the scores, the sheet path and the owner's words or \"not answered yet\"",
+        "The owner's original complaint view is re-shot at the same camera and passes (kept as a permanent test view)",
+        "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)"
+      ],
+      "deps": [
+        "P2-793",
+        "P2-804",
+        "P2-714",
+        "P2-805",
+        "P2-806",
+        "P2-807",
+        "P2-808"
+      ],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-03T08:58:04.976Z",
+      "type": "look"
+    },
+    {
+      "id": "P2-810",
+      "phase": "P2",
+      "title": "People rollout: the corridor crowd on the finished people, by day and night in the 18 frames",
+      "desc": "ELEMENT FINISH (RP-166, element P1 People, rollout and street check). Golden corridor x 0.660 to 0.740 km, y 4.620 to 4.800 km plus the Chowk mouth; judged on the nine finish views of PD-01 by day (15:00) and night (22:00), with life on. Lane: people (main checkout). Put what the bench finished into the corridor's draw (looks.json shares, rows, levels), then read the 18 frames. People rows of ELEMENT_FINISH_PLAN.md section 4 close here: 23 (one skin tone, stiff poses at the mouth), 40, 44, 48 (empty or thin walk and forecourt), 81 (a bright Western day crowd, not an old Delhi mix), 84 (dusk count 45 against 48), 86 and 87 (the auto driver's body and shirt), 106 (rig/crowd memory). When this passes the people element is finished and this lane starts the vehicles element. Pillar: The city opens up.",
+      "accept": [
+        "The 18 frames read before and after: every people row of section 4 is fixed (before and after cell) or cut with a reason; an independent judge or critic scores the people in 4 views by day and night 7.5 or more, no line under 6",
+        "Old Delhi mix by day: the share of Indian wear among men and women within 10 points of the dated photos' count (photo count and draw share printed from 1,000 draws); 0 look-alike pairs within 5 m in the 9 views",
+        "golden_pd01_people and golden_pd01_life by day, dusk and night ok, with the counts inside their floors; 0 console errors",
+        "rig/crowd within its budget (printed); ELEMENT_FINISH_PLAN.md marks the people element finished with the frame sheet path and the owner's words or \"moved on, not signed\"",
+        "Close range shots (1 to 3 m) of the changed surfaces pass the VERIFY.md rubric: bevels, wear, contact grime, no seams or floating parts (sheet read)",
+        "The owner's original complaint view is re-shot at the same camera and passes (kept as a permanent test view)",
+        "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)"
+      ],
+      "deps": [
+        "P2-809"
+      ],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-03T08:58:04.976Z",
+      "type": "look"
+    },
+    {
+      "id": "P2-811",
+      "phase": "P2",
+      "title": "Plan the buildings and shop fronts element: bench of 5 fronts, finish tasks and rollout (street lane, after the ground)",
+      "desc": "ELEMENT FINISH (RP-166, element 2 Shop fronts and buildings). Placeholder: the planner (REPLAN) writes this element's bench and rollout tasks when the ground rollout is done, from what the ground element taught (hours, the bench tool, what the critic caught). Golden corridor x 0.660 to 0.740 km, y 4.620 to 4.800 km plus the Chowk mouth. Bench: 5 fronts (for example plot M1 the tracer front, a market front of M2 to M5, a Chowk front of C1 to C4, the b02 shell, a fort side shed) at 1.5, 3 and 10 m by day and night beside dated photos (owner photo 03, Street View frames). Rows of ELEMENT_FINISH_PLAN.md section 4 it owns: 1, 2, 4, 7, 8, 10, 12, 15, 19, 22, 33, 36, 38, 39, 63, 67, 71, 74, 76, 78, 79, 107, 108, 109, 110, 113, 115, 118, 130 (and the soot part of 72). Folds: P2-744 (wall surface sets path), P2-760 and P2-761 (its cost: measured once at this element's rollout, no more shader rounds before the look), P2-435 (shop fronts by the hour), and the parked facade pieces P2-748, P2-749, P2-750 as candidates when a bench front needs them. Pillar: The city opens up.",
+      "accept": [
+        "Bench and rollout tasks for this element are added with task.mjs add-json, each with a type, a Pillar line, deps and 3 to 5 own acceptance lines; accept_check.mjs prints 0 offenders for them",
+        "Every row listed here is attached to one of the new tasks (the mapping in ELEMENT_FINISH_PLAN.md section 4 updated; count printed)",
+        "P2-744, P2-760, P2-761 and P2-435 each carry a note naming the task that closes them, and the rollout task is added to the deps of P2-770, P2-165 and the next element's planning task, so the next element starts only when this one is finished",
+        "decisions.md has the dated entry for the element's plan; plain English, no em dashes (grep count 0)"
+      ],
+      "deps": [
+        "P2-802"
+      ],
+      "agent": "planner",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-03T08:58:04.976Z",
+      "type": "planner"
+    },
+    {
+      "id": "P2-812",
+      "phase": "P2",
+      "title": "Plan the signs element: bench of 5 boards and signs, finish tasks and rollout (street lane, after buildings)",
+      "desc": "ELEMENT FINISH (RP-166, element 3 Signs). Placeholder for the planner (REPLAN) when the buildings element is done. Golden corridor x 0.660 to 0.740 km, y 4.620 to 4.800 km plus the Chowk mouth. Bench: 5 signs (an owner board on a front, a painted text board, a direction sign, a poster on a wall, the crossing's signal head) at 1.5, 3 and 10 m by day and night beside dated photos. Rows of ELEMENT_FINISH_PLAN.md section 4 it owns: 5, 13, 73, 75, 97, 98, 100, 125. Builds on P2-071 (the owner's boards) and P2-781 (board lamps). Pillar: The city opens up.",
+      "accept": [
+        "Bench and rollout tasks for this element are added with task.mjs add-json, each with a type, a Pillar line, deps and 3 to 5 own acceptance lines; accept_check.mjs prints 0 offenders for them",
+        "Every row listed here is attached to one of the new tasks (mapping updated, count printed)",
+        "The rollout task is added to the deps of P2-770, P2-165 and the next element's planning task, so the next element starts only when this one is finished",
+        "decisions.md has the dated entry; plain English, no em dashes (grep count 0)"
+      ],
+      "deps": [
+        "P2-811"
+      ],
+      "agent": "planner",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-03T08:58:04.976Z",
+      "type": "planner"
+    },
+    {
+      "id": "P2-813",
+      "phase": "P2",
+      "title": "Plan the lights at night element: bench of 5 lamps and their pools, finish tasks and rollout (street lane, after signs)",
+      "desc": "ELEMENT FINISH (RP-166, element 4 Lights at night). Placeholder for the planner (REPLAN) when the signs element is done. Golden corridor x 0.660 to 0.740 km, y 4.620 to 4.800 km plus the Chowk mouth. Bench: 5 light sources (a twin-arm median mast, a fort side pole, the crossing mast, a shop's light spill, a stall bulb) at 1.5, 3 and 10 m by night, and by day for the fitting itself, beside dated night photos (owner photo 02, pd01_night_p1). Rows of ELEMENT_FINISH_PLAN.md section 4 it owns: 9, 18, 25, 53, 55, 83, 93, 94, 122. Builds on P2-565 (pools) and P2-781. Pillar: The city opens up.",
+      "accept": [
+        "Bench and rollout tasks for this element are added with task.mjs add-json, each with a type, a Pillar line, deps and 3 to 5 own acceptance lines; accept_check.mjs prints 0 offenders for them",
+        "Every row listed here is attached to one of the new tasks (mapping updated, count printed)",
+        "The rollout task is added to the deps of P2-770, P2-165 and the next element's planning task, so the next element starts only when this one is finished",
+        "decisions.md has the dated entry; plain English, no em dashes (grep count 0)"
+      ],
+      "deps": [
+        "P2-812"
+      ],
+      "agent": "planner",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-03T08:58:04.976Z",
+      "type": "planner"
+    },
+    {
+      "id": "P2-814",
+      "phase": "P2",
+      "title": "Plan the trees and planting element: bench of 5 trees and beds, finish tasks and rollout (street lane, after lights)",
+      "desc": "ELEMENT FINISH (RP-166, element 5 Trees and planting). Placeholder for the planner (REPLAN) when the lights at night element is done. Golden corridor x 0.660 to 0.740 km, y 4.620 to 4.800 km plus the Chowk mouth. Bench: 5 samples (a neem, an arjun, a median acacia, a median shrub bed, a temple court palm) at 1.5, 3 and 10 m by day and night beside dated photos. Rows of ELEMENT_FINISH_PLAN.md section 4 it owns: 6, 52, 69, 134 (the shrub part; the stall part goes to buildings). Folds: P2-479 (corridor neem and arjun with the owner's bark and leaf images, parked in P2X: moved back by this plan's tasks) and partial P2-436 (corridor trees). Pillar: The city opens up.",
+      "accept": [
+        "Bench and rollout tasks for this element are added with task.mjs add-json, each with a type, a Pillar line, deps and 3 to 5 own acceptance lines; accept_check.mjs prints 0 offenders for them",
+        "Every row listed here is attached to one of the new tasks (mapping updated, count printed); P2-479 is moved back to P2 or skipped with a reason, and P2-436 carries a note naming the task that closes it",
+        "The rollout task is added to the deps of P2-770, P2-165 and the next element's planning task, so the next element starts only when this one is finished",
+        "decisions.md has the dated entry; plain English, no em dashes (grep count 0)"
+      ],
+      "deps": [
+        "P2-813"
+      ],
+      "agent": "planner",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-03T08:58:04.976Z",
+      "type": "planner"
+    },
+    {
+      "id": "P2-815",
+      "phase": "P2",
+      "title": "Plan the landmark edges element: Lal Mandir corner, fort side and Lahori forecourt, the auto stand (street lane, last)",
+      "desc": "ELEMENT FINISH (RP-166, element 6 Landmark edges, the set piece, last in the street lane). Placeholder for the planner (REPLAN) when the trees element is done. Golden corridor x 0.660 to 0.740 km, y 4.620 to 4.800 km plus the Chowk mouth. Bench: 5 samples (the Lal Mandir railing and spires, its Chowk front, the fort side red wall with agave and palms, the Lahori Gate forecourt edge, the auto stand rank with the subway board) at 1.5, 3 and 10 m by day and night beside dated photos (owner photos 01 and 05, pd01_day_p1, pd01_day_p2). Rows of ELEMENT_FINISH_PLAN.md section 4 it owns: 11, 17, 20, 24, 27, 32, 41, 42, 43, 46, 47, 57, 58, 59, 60, 61, 62, 64, 68, 88, 89, 90, 91, 92, 103, 131, 132. Folds: partials P2-432 (corridor life at the stand and forecourt) and P2-774 (the auto stand). Pillar: The city opens up (first sight of a landmark is a moment).",
+      "accept": [
+        "Bench and rollout tasks for this element are added with task.mjs add-json, each with a type, a Pillar line, deps and 3 to 5 own acceptance lines; accept_check.mjs prints 0 offenders for them",
+        "Every row listed here is attached to one of the new tasks (mapping updated, count printed); P2-432 and P2-774 each carry a note naming the task that closes them",
+        "The rollout task is added to the deps of P2-770 and P2-165 (this is the last element of its lane)",
+        "decisions.md has the dated entry; plain English, no em dashes (grep count 0)"
+      ],
+      "deps": [
+        "P2-814"
+      ],
+      "agent": "planner",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-03T08:58:04.976Z",
+      "type": "planner"
+    },
+    {
+      "id": "P2-816",
+      "phase": "P2",
+      "title": "Plan the vehicles element: bench of 5 vehicles, finish tasks and rollout (people lane, after people)",
+      "desc": "ELEMENT FINISH (RP-166, element P2 Vehicles). Placeholder for the planner (REPLAN) when the people rollout is done. Golden corridor x 0.660 to 0.740 km, y 4.620 to 4.800 km plus the Chowk mouth. Bench: 5 vehicles (an auto with its driver, a cycle rickshaw, a platform car such as the Bichhoo, an imported family car, a DTC bus or a scooter with its rider) at 1.5, 3 and 10 m by day and night beside dated photos; the bench tool gains a vehicle kind (traffic_body_close.js staging). Rows of ELEMENT_FINISH_PLAN.md section 4 it owns: 21, 26, 30, 49, 50, 56, 85, 111, 112, 114, 116, 117, 133. Folds: partial P2-769 (cars day and night) and partial P2-790 (the empty car staging). Pillar: The city opens up.",
+      "accept": [
+        "Bench and rollout tasks for this element are added with task.mjs add-json, each with a type, a Pillar line, deps and 3 to 5 own acceptance lines; accept_check.mjs prints 0 offenders for them",
+        "Every row listed here is attached to one of the new tasks (mapping updated, count printed); P2-769 and P2-790 each carry a note naming the task that closes them",
+        "The rollout task is added to the deps of P2-770 and P2-165 (this is the last element of its lane)",
+        "decisions.md has the dated entry; plain English, no em dashes (grep count 0)"
+      ],
+      "deps": [
+        "P2-810"
+      ],
+      "agent": "planner",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-03T08:58:04.977Z",
+      "type": "planner"
     }
   ]
 }
