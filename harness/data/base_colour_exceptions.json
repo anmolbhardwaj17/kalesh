@@ -1,0 +1,4 @@
+{
+  "_doc": "Base colour exceptions (P2-827, tools/assets/intake.mjs, tools/assets/base_colour_lib.mjs). A new asset whose material slot draws a base colour outside 30 to 240 sRGB is refused by the intake unless it is listed here. One entry per kind and slot: kind (asset library id), slot (the material slot, its library id, or * for every slot), reason (why the measured colour really is outside: a measured black rubber, a fresh white paint from a scan; never 'it looked right in the street'), by (task id) and date. An entry without a reason is not honoured. Base colours come from measurement or scans, never tuned to fix a lit pixel.",
+  "exceptions": []
+}

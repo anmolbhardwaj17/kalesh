@@ -33,7 +33,7 @@ export function cylinder({ r = 0.1, h = 0.9, n = 16, y0 = 0, x0 = 0, z0 = 0 } = 
 }
 
 /**
- * A .glb from mesh nodes [{name, geo: cylinder(...), material}], materials [{name, png?: Buffer}] and optional extra
+ * A .glb from mesh nodes [{name, geo: cylinder(...), material}], materials [{name, png?: Buffer, color?: linear rgb}] and optional extra
  * empty nodes [{name, translation}] (markers). `scale` puts a uniform or per-axis scale on every mesh node.
  */
 export function buildGlb({ nodes, materials, markers = [], scale = null, copyright = null }) {
@@ -66,7 +66,7 @@ export function buildGlb({ nodes, materials, markers = [], scale = null, copyrig
   const images = [];
   const textures = [];
   const mats = materials.map((m) => {
-    const out = { name: m.name, pbrMetallicRoughness: { baseColorFactor: [0.6, 0.6, 0.6, 1], metallicFactor: 0, roughnessFactor: 0.8 } };
+    const out = { name: m.name, pbrMetallicRoughness: { baseColorFactor: m.color ? [...m.color, 1] : [0.6, 0.6, 0.6, 1], metallicFactor: 0, roughnessFactor: 0.8 } };
     if (m.png) {
       images.push({ bufferView: push(m.png), mimeType: 'image/png' });
       textures.push({ source: images.length - 1 });
@@ -104,11 +104,12 @@ export async function greyPng(w = 512, h = 512) {
 /**
  * The bollard test model. Options make it fail one rule each: `lod0` sides (16 = 64 triangles; 101 or more is over the
  * small prop budget of 400), `lods` (3 levels; 1 = a missing LOD), `scale` (100 = authored in centimetres), `material`
- * (a name not in the material library), `collision` (false: none), `texture` (false: procedural, no texture).
+ * (a name not in the material library), `collision` (false: none), `texture` (false: procedural, no texture), `color`
+ * (P2-827: the base colour factor, linear rgb; a slot that is no library surface, like print_sign, draws it).
  */
-export async function bollardGlb({ lod0 = 16, lods = 3, scale = null, material = 'concrete_precast', collision = true, texture = true, height = 0.9 } = {}) {
+export async function bollardGlb({ lod0 = 16, lods = 3, scale = null, material = 'concrete_precast', collision = true, texture = true, height = 0.9, color = null } = {}) {
   const sides = [lod0, 10, 6].slice(0, lods);
   const nodes = sides.map((n, i) => ({ name: `bollard_LOD${i}`, geo: cylinder({ r: 0.1, h: height, n }), material }));
   if (collision) nodes.push({ name: 'bollard-colonly', geo: cylinder({ r: 0.1, h: height, n: 6 }), material });
-  return buildGlb({ nodes, materials: [{ name: material, png: texture ? await greyPng(512, 512) : null }], markers: [{ name: 'front', translation: [0, 0.5, -0.1] }], scale });
+  return buildGlb({ nodes, materials: [{ name: material, png: texture ? await greyPng(512, 512) : null, color }], markers: [{ name: 'front', translation: [0, 0.5, -0.1] }], scale });
 }
