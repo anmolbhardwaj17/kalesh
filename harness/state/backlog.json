@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-03T13:48:34.651Z",
+  "updated": "2026-12-03T13:48:38.150Z",
   "phases": [
     {
       "id": "P0",
@@ -31030,7 +31030,9 @@
       "kind": "feature",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "RP-172 M1 and owner 2026-12-03 (\"but why blender work is later cant we startit on the side if its gonna help everywhere\"): A2 (P2-826) and A3 (P2-830) run as one Blender builder run right after A1, with no gap. Light calibration P2-831 moves up in the cp-trial lane to right after P2-825; it is not a hard dep so the Blender lane never waits."
+      ],
       "created": "2026-12-03T12:18:34.298Z",
       "type": "tooling",
       "look": false,
