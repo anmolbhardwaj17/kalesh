@@ -2506,3 +2506,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-03 19:15 [P2-861] deps now: P2-857, P2-855, P2-853, P2-958
 - 2026-12-03 19:15 [P3-025] skipped: RP-172: replaced by P2-958 (traffic ring 1) and P2-961 (traffic ring 2), cut smaller and pulled into P2
 - 2026-12-03 19:15 [P3-026] deps now: P2-961
+- 2026-12-03 19:15 [P3-031] deps now: P3-018, P3-028, P3-030, P3-016, P2-961
