@@ -1178,3 +1178,4 @@
 {"id":"mmx7ihjc9","ts":"2026-12-03T12:09:20.403Z","reply":"Recorded; the replan applies it.","tasks":[],"triage":{"kind":"answer"},"noPromise":"carried by RP-168 replan"}
 {"id":"mmx7ihmrr","ts":"2026-12-03T12:09:24.742Z","reply":"Recorded; the replan applies it.","tasks":[],"triage":{"kind":"answer"},"noPromise":"carried by RP-168 replan"}
 {"id":"mmx7ikkir","ts":"2026-12-03T12:11:27.291Z","reply":"Trial area set to Connaught Place; the planner is told now.","tasks":[],"triage":{"kind":"direction","replan":"RP-169"},"noPromise":"planner applies it in RP-168"}
+{"id":"mmx7il6xi","ts":"2026-12-03T12:12:14.333Z","reply":"Yes: a third lane runs the Blender list in parallel, bake path first, then street props, fronts, vehicles, trees and landmarks. The planner is writing it into the plan.","tasks":[],"triage":{"kind":"direction","replan":"RP-170"},"noPromise":"mode line carries it"}
