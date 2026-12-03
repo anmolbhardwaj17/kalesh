@@ -1,0 +1,207 @@
+{
+  "_doc": "Critic report (P2-260, recorded by node harness/bin/reality.mjs critic; do not edit). The scores of a verifier or critic, recorded as scorer critic in harness/data/reality_scores.json.",
+  "role": "verifier",
+  "task": "P2-795",
+  "commit": "df49850ab",
+  "sha": "df49850abfd7a8b15fe0ce14b5965da1862dbeb4",
+  "date": "2026-12-03",
+  "hash": "6ad3871a3fd4d631",
+  "from": "harness/reports/critic/P2-795.md",
+  "imported": "2026-12-03T10:25:22.737Z",
+  "recorded": [
+    "road_kerb",
+    "road_surface_arterial"
+  ],
+  "skipped": [
+    {
+      "id": "ground_g1",
+      "why": "not a known object kind (reality catalog, scores or asset library)"
+    },
+    {
+      "id": "ground_g2",
+      "why": "not a known object kind (reality catalog, scores or asset library)"
+    },
+    {
+      "id": "ground_g3",
+      "why": "not a known object kind (reality catalog, scores or asset library)"
+    },
+    {
+      "id": "ground_g4",
+      "why": "not a known object kind (reality catalog, scores or asset library)"
+    },
+    {
+      "id": "ground_g5",
+      "why": "not a known object kind (reality catalog, scores or asset library)"
+    }
+  ],
+  "objects": [
+    {
+      "id": "ground_g1",
+      "scores": {
+        "shape": 6,
+        "size": 7,
+        "material": 5,
+        "wear": 3,
+        "detail": 4,
+        "mounting": 6,
+        "light": 4,
+        "game": 5
+      },
+      "why": {
+        "shape": "running bond reads, but strip seam is dead straight with no edging",
+        "size": "paver 1.5 m view reads right size",
+        "material": "saturated brick red, photo walk is pale dust grey",
+        "wear": "no dust, no broken pavers, leaves are flat cards, blot sticker",
+        "detail": "joints fine but no grit, no litter, no kerb-foot debris",
+        "mounting": "lies flat on the footpath, no edge stone",
+        "light": "one flat warm orange at night, no lamp pool; tree shade keeps same red",
+        "game": "readable and walkable, cleanly lit but cartoon clean"
+      },
+      "note": "red paver market footpath, Street View 03 (2025-10)"
+    },
+    {
+      "id": "ground_g2",
+      "scores": {
+        "shape": 6,
+        "size": 7,
+        "material": 5,
+        "wear": 3,
+        "detail": 4,
+        "mounting": 6,
+        "light": 4,
+        "game": 5
+      },
+      "why": {
+        "shape": "kerb blocks and bollards read, edge line breaks into blobs",
+        "size": "kerb height and bollard size plausible",
+        "material": "asphalt warm olive, kerb black and white clean",
+        "wear": "kerb has no grime or chips, no gutter drift, tyre streaks like rails",
+        "detail": "paint splash blobs, no dust at foot, confetti specks",
+        "mounting": "bollards sit on kerb top, no dirt ring",
+        "light": "kerb white stays bright at night, no lamp falloff",
+        "game": "reads as a market kerb at a glance"
+      },
+      "note": "market kerb and gutter, Street View 05 (2025-10)"
+    },
+    {
+      "id": "road_kerb",
+      "scores": {
+        "shape": 6,
+        "size": 7,
+        "material": 5,
+        "wear": 3,
+        "detail": 4,
+        "mounting": 6,
+        "light": 4,
+        "game": 5
+      },
+      "why": {
+        "shape": "blocks and bollards read, edge line breaks into blobs",
+        "size": "kerb height and bollard size plausible",
+        "material": "asphalt warm olive, kerb black and white clean",
+        "wear": "kerb has no grime or chips, no gutter drift, tyre streaks like rails",
+        "detail": "paint splash blobs, no dust at foot, confetti specks",
+        "mounting": "bollards sit on kerb top, no dirt ring",
+        "light": "kerb white stays bright at night, no lamp falloff",
+        "game": "reads as a market kerb at a glance"
+      },
+      "note": "the g2 scores"
+    },
+    {
+      "id": "ground_g3",
+      "scores": {
+        "shape": 6,
+        "size": 7,
+        "material": 5,
+        "wear": 3,
+        "detail": 4,
+        "mounting": 7,
+        "light": 4,
+        "game": 5
+      },
+      "why": {
+        "shape": "carriageway geometry fine, dashes short and thin",
+        "size": "lane width and dash size plausible",
+        "material": "pebble speckle like gravel, warm olive instead of cool grey",
+        "wear": "no wheel paths, cracks or patches that read, patch is a sticker",
+        "detail": "no crossing or stop line, dashes cleanly cut, 1.5 m is a speckle field",
+        "mounting": "flat on the road, joins kerb",
+        "light": "near black at 1.5 m night, flat brown at 3 and 10 m, no pool under masts",
+        "game": "readable road, path clear"
+      },
+      "note": "asphalt with dashes and patches, Street View 01 (2025-10)"
+    },
+    {
+      "id": "road_surface_arterial",
+      "scores": {
+        "shape": 6,
+        "size": 7,
+        "material": 5,
+        "wear": 3,
+        "detail": 4,
+        "mounting": 7,
+        "light": 4,
+        "game": 5
+      },
+      "why": {
+        "shape": "carriageway geometry fine, dashes short and thin",
+        "size": "lane width and dash size plausible",
+        "material": "pebble speckle like gravel, warm olive instead of cool grey",
+        "wear": "no wheel paths, cracks or patches that read, patch is a sticker",
+        "detail": "no crossing or stop line, dashes cleanly cut, 1.5 m is a speckle field",
+        "mounting": "flat on the road, joins kerb",
+        "light": "near black at 1.5 m night, flat brown at 3 and 10 m, no pool under masts",
+        "game": "readable road, path clear"
+      },
+      "note": "the g3 scores"
+    },
+    {
+      "id": "ground_g4",
+      "scores": {
+        "shape": 6,
+        "size": 7,
+        "material": 5,
+        "wear": 3,
+        "detail": 4,
+        "mounting": 6,
+        "light": 4,
+        "game": 5
+      },
+      "why": {
+        "shape": "slabs and joints read, bollards are stacked drums, lawn where photo has planters",
+        "size": "slab size about right",
+        "material": "blotchy camouflage noise, uniform pink tan, no grey dust film",
+        "wear": "spotless joints, no chips, dark oval blot and round spots are stickers",
+        "detail": "no bedding or grain, kerb face streaky like wood, flat paper bits",
+        "mounting": "slab edge meets lawn with a plain kerb",
+        "light": "one flat mauve brown at night, no lamp pool or shop spill",
+        "game": "looks like Chowk in shape, not in dirt"
+      },
+      "note": "Chowk sandstone, owner photo 157 (2026-11-18)"
+    },
+    {
+      "id": "ground_g5",
+      "scores": {
+        "shape": 6,
+        "size": 7,
+        "material": 5,
+        "wear": 3,
+        "detail": 4,
+        "mounting": 6,
+        "light": 4,
+        "game": 5
+      },
+      "why": {
+        "shape": "flags on a regular grid, bands clean stripes",
+        "size": "flag size fine, court scale fine",
+        "material": "blotchy noise, pink tan, photo is worn pale grey",
+        "wear": "spotless, no litter, no wear on the red bands, one sticker blot",
+        "detail": "joints barely there, no chips or relaid patches",
+        "mounting": "flat court, no edge detail",
+        "light": "dull dark brown at 1.5 m night, flat warm orange at 10 m",
+        "game": "big clean court reads, no life on it"
+      },
+      "note": "Lahori forecourt flags, Commons 2023-11-29"
+    }
+  ]
+}
