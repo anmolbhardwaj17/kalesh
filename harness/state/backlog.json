@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-03T09:00:18.347Z",
+  "updated": "2026-12-03T09:00:22.113Z",
   "phases": [
     {
       "id": "P0",
@@ -20911,7 +20911,8 @@
       "status": "todo",
       "attempts": 0,
       "notes": [
-        "Owner 2026-12-02: no makeshift code-built work where Blender is the tool; the corridor trees wait for BLENDER_TASKS.md G1 (trees grown in Blender with the owner's bark and leaf images)."
+        "Owner 2026-12-02: no makeshift code-built work where Blender is the tool; the corridor trees wait for BLENDER_TASKS.md G1 (trees grown in Blender with the owner's bark and leaf images).",
+        "RP-166: trees element. P2-814 (plan the trees element) moves this back to P2 or skips it with a reason."
       ],
       "created": "2026-11-26T19:22:07.568Z",
       "type": "prop",
