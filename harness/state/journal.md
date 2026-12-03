@@ -2528,3 +2528,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-03 19:17 [P2-475] deps now: P2-951
 - 2026-12-03 19:18 [P2-475] edited: title, desc, accept
 - 2026-12-03 19:18 [P2-558] deps now: P2-476
+- 2026-12-03 19:18 [P2-213] moved P2X -> P2, priority 2

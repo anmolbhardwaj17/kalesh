@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-03T13:48:07.987Z",
+  "updated": "2026-12-03T13:48:16.119Z",
   "phases": [
     {
       "id": "P0",
@@ -11121,7 +11121,7 @@
     },
     {
       "id": "P2-213",
-      "phase": "P2X",
+      "phase": "P2",
       "title": "The game's bake reads the final road map: the frame stage becomes the map, tiers and closures from data, the old layout rule retired",
       "desc": "Map audit M1 and M4 (reach tiers as data, checked by the bake), STAGE4 'It is not thrown away', and the lesson of the stitch (every road check runs on final_network.json). Core system task (map bake pipeline). (1) The frame stage of the grey test becomes the stage the city scene streams: the pilot's lane model inside, the final network outside, one ground, with real road materials in place of flat grey. (2) Tiers as bake data: each piece's status and access from final_network.json decide what can be driven; every backdrop lane is shut at its mouth by the closure of `closures` (plain stand-in objects until the closure kit exists); a set is shut by a wall or a gate the mission system can open; closed decks are never drivable; parking aisles and driveways inside compounds are not built. The bake fails on a usable road that leads into backdrop with no closure, and on a bare stub. (3) The old layout is retired: the half distance and 8 km rules, the far block frames and corridor joins of harness/data/districts.json, the vasant_kunj block and outline, and the far gates of R-STITCH go. Placement is the warp (roads/warp.json), tested by the landmark position tests at warp positions. The world origin and the tile grid of the pilot do not move. (4) One command runs the stitch and its checks again when the pilot's 2D graph changes (roads_stitch.mjs, roads_times.mjs, roads_check_places.mjs), and fails loudly when a baked id that final_network.json names is gone. (5) The 19 checks of the grey test run as tests of this stage, and the walkable blocks of the block data are checked by the bake.  From P2-238 (GREY_ROOT_CAUSE.md, 2026-11-17): rewrite as ONE bake for the whole map: the pilot's 2D graph goes into the frame stage and no tile is written by two bakes (as written, this task keeps the join). Acceptance to add: 0 merged tiles; bed|ground seam class 0; groundYield 0; A01 and A02 eye view with no step; S017 and S018 on rail the one bake builds, both ways; a height diff of the pilot against the signed bake and the pilot re-shot and judged; bake twice same hash with the bake time printed. About a working day, about 16 min a bake. Fable. After the owner's grey drive.",
       "accept": [
@@ -11139,7 +11139,7 @@
         "P2-210"
       ],
       "agent": "builder",
-      "priority": 1,
+      "priority": 2,
       "kind": "feature",
       "status": "todo",
       "attempts": 0,
