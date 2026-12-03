@@ -2765,3 +2765,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-03 22:01 order set: P2-951, P2-956, P2-957, P2-475, P2-943, P2-942, P2-958, P2-952, P2-953, P2-954, P2-955, P2-213, P2-959, P2-960, P2-961, P2-692, P2-579, P2-580, P2-039, P2-476, P2-558, P2-555, P2-557, P2-556, P2-474, P2-964, P2-962, P2-963, P2-965, P2-975, P2-818, P2-832, P2-838, P2-805
 - 2026-12-03 22:01 replan RP-177 from note mmx7rucff: applied: World lane order set whole world first (decisions.md 2026-12-03)
 - 2026-12-03 22:01 mentor message mmx7rucff handled (triage direction): World lane reordered whole world first, like a big open world team: catalogue, status sheet, road set, grey blockout, traffic and people rings, far ring, roofs, light, cost; people looks after.
+- 2026-12-03 22:01 mentor message mmx7rvf0c handled (triage answer): Same request as the order note: decided and applied in the world lane order (decisions.md 2026-12-03).
