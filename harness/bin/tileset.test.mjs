@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
-import { checkSet, expectedTiles, provideTiles, provideComposite, provideLod, provideBaked, provideVeg, vegLine, BAKED_DIR, checkComposite, staleFixtures, writeExpected, TILES_DIR, HASH_FILE, SETS, COMPOSITE_DIR } from './tileset.mjs';
+import { checkSet, expectedTiles, provideTiles, provideComposite, provideLod, provideBaked, provideVeg, vegLine, provideMasses, massesLine, BAKED_DIR, checkComposite, staleFixtures, writeExpected, TILES_DIR, HASH_FILE, SETS, COMPOSITE_DIR } from './tileset.mjs';
 import { playArgs, frameState, frameRecord, choiceArgs, PLAY_CHOICES, cityBootOk, compositeTiles } from './playcopy.mjs';
 import { treeHash } from './lib.mjs';
 
@@ -338,6 +338,32 @@ describe('the frame planting of a copy or snapshot (P2-645)', () => {
     expect(vegLine(provideVeg(dest, main))).toBeNull();
     frameBake(main, 'f1');
     expect(provideVeg(main, main)).toMatchObject({ status: 'kept', tiles: 3 });
+  });
+});
+
+describe('the frame masses of a copy or snapshot (P2-1009)', () => {
+  const FRAME = path.join('game', 'world', 'tiles_frame');
+  const frameBake = (root, hash) => put(root, `${FRAME}/index.json`, JSON.stringify({ stage: 'frame', bakeHash: hash, bytes: { total: 0 }, tiles: [] }));
+  const mass = (root, hash, ids = ['0_0', '1_0']) => {
+    fs.rmSync(path.join(root, FRAME, 'masses'), { recursive: true, force: true });
+    for (const id of ids) put(root, `${FRAME}/masses/${id}.json`, '{"m":[]}');
+    put(root, `${FRAME}/masses/index.json`, JSON.stringify({ version: 1, bakeHash: hash, tiles: Object.fromEntries(ids.map((i) => [i, 3])) }));
+  };
+
+  it('copies masses of the frame bake, refreshes them after a rerun on a kept set, and warns on another bake', () => {
+    frameBake(main, 'f1'); frameBake(dest, 'f1'); mass(main, 'f1');
+    expect(massesLine(provideMasses(dest, main))).toBe('frame masses: copied (2 tiles)');
+    expect(fs.readdirSync(path.join(dest, FRAME, 'masses')).sort()).toEqual(['0_0.json', '1_0.json', 'index.json']);
+    expect(massesLine(provideMasses(dest, main))).toBe('frame masses: kept (2 tiles)');
+    // a rerun of the masses pass on the same frame bake reaches a dest whose frame set is kept
+    mass(main, 'f1', ['0_0', '1_0', '2_0']);
+    expect(provideMasses(dest, main)).toMatchObject({ status: 'copied', tiles: 3 });
+    // the planting is left alone
+    expect(fs.existsSync(path.join(dest, FRAME, 'veg'))).toBe(false);
+    mass(main, 'f0'); mass(dest, 'f0');
+    const r = provideMasses(dest, main);
+    expect(r).toMatchObject({ ok: false, status: 'stale' });
+    expect(massesLine(r)).toMatch(/^frame masses: WARNING stale: .*node tools\/bake\/areas\/masses\.mjs.*no buildings/);
   });
 });
 

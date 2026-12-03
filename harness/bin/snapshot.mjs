@@ -15,7 +15,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execSync, spawnSync } from 'node:child_process';
 import { ROOT, R } from './lib.mjs';
-import { provideTiles, provideComposite, provideLod, provideVeg, vegLine, SETS } from './tileset.mjs';
+import { provideTiles, provideComposite, provideLod, provideVeg, vegLine, provideMasses, massesLine, SETS } from './tileset.mjs';
 import { provideInputs } from './snapinputs.mjs';
 import { provideDress } from './snapdress.mjs';
 
@@ -54,6 +54,9 @@ if (frameSet.status !== 'none') console.log(`frame tiles: ${frameSet.status} (${
 // P2-645: the frame planting (tiles_frame/veg/, `npm run vegetation:frame`) when it is of the frame bake the snapshot carries; else a warning.
 const vl = vegLine(provideVeg(WT, ROOT));
 if (vl) console.log(vl);
+// P2-1009: the frame masses (tiles_frame/masses/, the grey building blockout) the same way; a kept frame set has none of a rerun
+const ml = massesLine(provideMasses(WT, ROOT));
+if (ml) console.log(ml);
 const comp = frameSet.ok ? provideComposite(WT, ROOT) : { status: 'none', reason: 'no frame set' };
 console.log(`composite city: ${comp.status} (${comp.reason})`);
 for (const set of [SETS.pilot, SETS.frame]) {
