@@ -13,6 +13,9 @@ coverage/
 harness/reports/*
 !harness/reports/.gitkeep
 !harness/reports/accept_review/
+# P2-950: look-dev sheets and their reader lists are evidence the asset library points at (top-level reports stay out)
+!harness/reports/lookdev/
+harness/reports/lookdev/*.*
 # raw uploads from the owner (processed copies live in public/assets/ and are committed)
 assets_inbox/*
 !assets_inbox/.gitkeep
