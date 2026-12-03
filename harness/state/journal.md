@@ -2834,3 +2834,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-04 04:43 [P2-1010] added: CP kit 1 round 2: walk floor grey stone flags, ceiling panels, beam moulding, wear from the CP photos (type prop)
 - 2026-12-04 04:43 [P2-1010] tagged: lane cp-trial, look auto
 - 2026-12-04 04:57 mentor message mmx86q8ux handled (triage answer): Yes, close it: the bakes run their own hidden Blender (blender -b, /opt/homebrew/bin/blender); the open window is only used by the optional Blender connector for library search.
+- 2026-12-04 05:05 [P2-1009] partial: stream_far_200 not rerun in a quiet window (load 16 to 116 the whole run); the masses build cost is fixed and the P2-475 hitches were GPU contention, so the quiet rerun joins the frame line remeasure (follow-up P2-1006, lane world)
