@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-03T09:57:59.911Z",
+  "updated": "2026-12-03T09:58:03.414Z",
   "phases": [
     {
       "id": "P0",
@@ -30547,7 +30547,9 @@
       "kind": "feature",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "Cost from P2-770: vehicles 0.48 to 0.91 ms against 0.4; parked two-wheeler rows 0.77 ms at fp_n (far LOD first); traffic tick mean 1.198 ms against 1.0."
+      ],
       "created": "2026-12-03T08:58:04.977Z",
       "type": "planner",
       "order": 220
