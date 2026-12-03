@@ -2734,3 +2734,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-03 20:01 [P2-810] tagged: lane people, look auto
 - 2026-12-03 20:01 [P2-710] tagged: lane people, look auto
 - 2026-12-03 20:01 [P2-945] start (attempt 1): Brief digest carries the asset pipeline to every task that makes or places a look asset (enforcement E1)
+- 2026-12-03 20:06 [P2-996] added: Map briefs carry the asset pipeline; rules rows follow the new score line (E1 follow-up) (type tooling)
