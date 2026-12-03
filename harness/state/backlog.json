@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-03T09:00:06.112Z",
+  "updated": "2026-12-03T09:00:10.247Z",
   "phases": [
     {
       "id": "P0",
@@ -29389,7 +29389,8 @@
       "status": "partial",
       "attempts": 2,
       "notes": [
-        "attempt 1 failed: Round 1: rank of 8 behind the pipe rail reads right by day; critic subway_entry 7.44 and auto_stand_board 7.13 (REDO, under 7.5), so a clean plots run leaves both out; no stand lamp pool over the rank at 22:00 (row 62 open)"
+        "attempt 1 failed: Round 1: rank of 8 behind the pipe rail reads right by day; critic subway_entry 7.44 and auto_stand_board 7.13 (REDO, under 7.5), so a clean plots run leaves both out; no stand lamp pool over the rank at 22:00 (row 62 open)",
+        "RP-166: landmark edges element (planned by P2-815): the auto stand bench sample."
       ],
       "created": "2026-12-01T23:19:57.931Z",
       "model": "opus",
