@@ -40,7 +40,7 @@ describe('intake judgement (pure)', () => {
     expect(v.reasons).toEqual([]);
     expect(v.ok).toBe(true);
     expect(v.source).toBe('cc0_library');
-    expect(v.checks.map((c) => c.check)).toEqual(['licence', 'lods', 'triangles', 'texel', 'materials', 'collision', 'scale', 'pivot', 'axes']);
+    expect(v.checks.map((c) => c.check)).toEqual(['licence', 'lods', 'triangles', 'texel', 'materials', 'collision', 'scale', 'pivot', 'axes', 'base_colour']);
     expect(specCheck({ spec: BOLLARD.spec, measured: v.measured }, MATS).ok).toBe(true);
   });
   it('refuses an over-budget mesh (small prop LOD0 budget 400)', () => {

@@ -7,11 +7,14 @@
 // harness/data/asset_library.json; a fail prints each reason and exits 1. An asset becomes approved only after a critic
 // or the judge scores it in place (asset library state rule, P2-137). P2-949: the source is the maker class (sourced_model,
 // blender_model, blender_bake); code_model comes in only with --blockout and is never approved; `counts` prints the
-// kinds by maker class.
+// kinds by maker class. P2-827: each material slot's base colour range is printed and judged (30 to 240 sRGB,
+// tools/assets/base_colour_lib.mjs; a new asset outside it is refused unless harness/data/base_colour_exceptions.json
+// lists it with a reason); `audit` measures the whole library and writes harness/reports/lookdev/base_colour_audit.json.
 const USAGE = `usage: node tools/assets/intake.mjs <model.glb|.gltf|.fbx> --kind <library kind id> --licence <licence>
          [--source sourced_model|blender_model|blender_bake|cc0_library|ai_3d|owner_upload|code_model] [--blockout]
          [--url <source page>] [--author "..."] [--map slot=library_material,...] [--dry] [--json]
        node tools/assets/intake.mjs counts [--json]
+       node tools/assets/intake.mjs audit [--json]
   --kind     the asset library kind (node harness/bin/asset_library.mjs list); parametric kinds are never imported
   --licence  CC0-1.0, CC-BY-4.0, "own work (project)", "owner, <tool> commercial use", ...; CC0-1.0 implies
              --source cc0_library, CC-BY-4.0 implies sourced_model; a CC-BY model needs its page (--url) and a line
@@ -25,6 +28,12 @@ const USAGE = `usage: node tools/assets/intake.mjs <model.glb|.gltf|.fbx> --kind
   --json     print the report as JSON
   counts     the kinds of the asset library by maker class (the intake's source when a model passed it, else the
              kind's source) and the blockout count: the number the world status sheet reads
+  audit      the base colour of every model in game/assets/library and every library material tone against 30 to
+             240 sRGB (P2-827): count and ids outside, written to harness/reports/lookdev/base_colour_audit.json;
+             existing assets are reported, never refused
+  base colour: every run prints each material slot's min and max base colour (sRGB levels; a texture judged on its
+             1st to 99th percentile, metal on the low end only); a new asset outside 30 to 240 is refused unless
+             harness/data/base_colour_exceptions.json lists its kind and slot with a reason
   exit 0 pass, 1 refused (each reason printed), 2 usage`;
 import fs from 'node:fs';
 import os from 'node:os';
@@ -36,6 +45,8 @@ import { ROOT, parseArgs, checkCliArgs } from '../../harness/bin/lib.mjs';
 import { resolveGodot } from '../../harness/bin/godot.mjs';
 import { formatLibrary } from '../../harness/bin/asset_library_lib.mjs';
 import { judgeIntake, parseMap, intakeRecord, recordIntake, glbMakerStamp, makerCounts } from './intake_lib.mjs';
+import { rangeLine, exceptionsProblems } from './base_colour_lib.mjs';
+import { auditLibrary, auditText } from './base_colour_audit.mjs';
 
 // real path: Godot warns on a case mismatch when the shell's cwd spells the folder differently
 const HERE = fs.realpathSync.native(path.dirname(fileURLToPath(import.meta.url)));
@@ -50,7 +61,15 @@ export const FILES = {
   credits: path.join(ROOT, 'game', 'data', 'credits.json'),
   reports: path.join(ROOT, 'harness', 'reports', 'intake'),
   assets: path.join(ROOT, 'game', 'assets', 'library'),
+  exceptions: path.join(ROOT, 'harness', 'data', 'base_colour_exceptions.json'),
+  audit: path.join(ROOT, 'harness', 'reports', 'lookdev', 'base_colour_audit.json'),
 };
+
+/** (P2-827) What the base colour row needs: materials.json `materials` and the exceptions (with the file's own problems). */
+export function colourInputs() {
+  const file = readJ(FILES.exceptions, null);
+  return { materials: readJ(FILES.materials, { materials: {} }).materials || {}, exceptions: Array.isArray(file?.exceptions) ? file.exceptions : [], problems: exceptionsProblems(file) };
+}
 
 /** Measures a model through Godot (headless, an empty scratch project so no game autoload runs). With `outGlb` it also
  * writes the model as .glb. Returns the measurement; throws with a plain message when Godot cannot read it. */
@@ -95,6 +114,17 @@ export async function main(argv) {
     out(args.json ? JSON.stringify(c, null, 2) : countsText(c));
     return 0;
   }
+  if (file === 'audit') {
+    const chk = checkCliArgs({ ...args, _: args._.slice(1) }, ['json'], USAGE);
+    if (chk.exit !== null) { out(chk.text); return chk.exit; }
+    const lib = readJ(FILES.library, null);
+    if (!lib) { out(`no asset library at ${rel(FILES.library)}`); return 1; }
+    const rep = await auditLibrary({ lib, dir: FILES.assets, measure: (f) => measureModel(f), ...colourInputs(), rel });
+    fs.mkdirSync(path.dirname(FILES.audit), { recursive: true });
+    fs.writeFileSync(FILES.audit, `${JSON.stringify(rep, null, 2)}\n`);
+    out(args.json ? JSON.stringify(rep, null, 2) : `${auditText(rep)}\nwrote ${rel(FILES.audit)}`);
+    return 0;
+  }
   const chk = checkCliArgs({ ...args, _: args._.slice(1) }, FLAGS, USAGE);
   if (chk.exit !== null) { out(chk.text); return chk.exit; }
   if (!file) { out(`no model file\n\n${USAGE}`); return 2; }
@@ -126,7 +156,9 @@ export async function main(argv) {
     out(`refused: Godot could not import ${file}: ${e.message}`);
     return 1;
   }
-  const verdict = judgeIntake(kind, measure, { meta, map, materialIds, sizes, credits });
+  const colour = colourInputs();
+  const verdict = judgeIntake(kind, measure, { meta, map, materialIds, sizes, credits, materials: colour.materials, exceptions: colour.exceptions });
+  for (const p of colour.problems) verdict.warnings.push(`base colour exceptions: ${p}`);
   const sha256 = crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex');
   const date = new Date().toISOString();
   const reportFile = path.join(FILES.reports, `${kind.id}.json`);
@@ -151,12 +183,17 @@ export async function main(argv) {
     state: verdict.ok ? (args.dry ? 'would be candidate (dry run)' : 'candidate') : 'refused',
     reasons: verdict.reasons, warnings: verdict.warnings, checks: verdict.checks, measured: verdict.measured, summary: verdict.summary,
     licence: meta.licence || null, source: verdict.source, sourceUrl: meta.url || null, blockout: verdict.blockout, credit: verdict.credit, dry: !!args.dry, wrote,
+    baseColour: verdict.baseColour || [],
   };
   fs.mkdirSync(FILES.reports, { recursive: true });
   fs.writeFileSync(reportFile, `${JSON.stringify(report, null, 2)}\n`);
   if (args.json) out(JSON.stringify(report, null, 2));
   else {
-    for (const c of verdict.checks) out(`${c.ok ? 'ok  ' : 'FAIL'} ${c.check.padEnd(10)} ${JSON.stringify(c.value)}${c.why.length ? `\n       ${c.why.join('\n       ')}` : ''}`);
+    for (const c of verdict.checks) {
+      // (P2-827) the base colour row prints one line per material slot instead of its raw value
+      const value = c.check === 'base_colour' ? `${c.value.length} slot(s)${c.value.map((r) => `\n       ${rangeLine(r)}`).join('')}` : JSON.stringify(c.value);
+      out(`${c.ok ? 'ok  ' : 'FAIL'} ${c.check.padEnd(10)} ${value}${c.why.length ? `\n       ${c.why.join('\n       ')}` : ''}`);
+    }
     for (const w of verdict.warnings) out(`note ${w}`);
     out(verdict.ok ? `PASS ${kind.id}: ${args.dry ? 'dry run, nothing copied' : `candidate, wrote ${wrote.join(', ')}`}; report ${rel(reportFile)}` : `REFUSED ${kind.id}: ${verdict.reasons.length} reason(s); report ${rel(reportFile)}`);
   }

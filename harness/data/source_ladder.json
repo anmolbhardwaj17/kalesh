@@ -1,0 +1,24 @@
+{
+  "_doc": "E6 (P2-948): the source ladder and mesh rule. Every open asset task (assetTypes) of the lanes below carries both lines in its description or acceptance, and the docs carry them in the named section. A line counts when every key is in the text (case and spacing ignored). An exemption needs a reason; one for a task that is gone or closed is printed as stale. Check: node harness/bin/sourceladder.mjs (exit 1 when a task or doc misses a line). Owner rule: harness/design/OWNER_EYE.md \"How assets are made\".",
+  "lines": {
+    "search": {
+      "text": "Search record: three libraries searched (for example Poly Haven, ambientCG, Sketchfab CC0 or CC-BY), what was found, used or why not, in the report",
+      "keys": ["search record", "three libraries", "why not"]
+    },
+    "mesh": {
+      "text": "The game mesh is rebuilt in Blender or sourced unless the kind is a lathe or a plain box; noise in a recipe only for relief under 5 mm; where wear sits comes from the baked curvature, occlusion and position maps",
+      "keys": ["rebuilt in blender or sourced", "lathe or a plain box", "under 5 mm", "baked"]
+    }
+  },
+  "lanes": ["blender"],
+  "assetTypes": ["prop", "vehicle", "landmark", "area"],
+  "docs": [
+    { "file": "harness/design/OWNER_EYE.md", "section": "## How assets are made" },
+    { "file": "harness/design/BLENDER_TASKS.md", "section": null }
+  ],
+  "exempt": {
+    "P2-869": "Splits the lamp pieces of already imported vehicle models into their own materials; no new mesh is searched for or built.",
+    "P2-870": "Fixes in the vehicle converter (weld, thin parts, lamp glass) for models already sourced; converter tooling, no new mesh.",
+    "P2-873": "Rider set posed from the MakeHuman crowd bodies, the people lane's signed source; nothing to search for and no scripted mesh."
+  }
+}
