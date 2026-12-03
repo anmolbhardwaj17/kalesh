@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-03T13:52:13.772Z",
+  "updated": "2026-12-03T13:52:17.348Z",
   "phases": [
     {
       "id": "P0",
@@ -4622,7 +4622,7 @@
         "Watch Dogs 2 bar (FIDELITY_BAR.md row 10): the sky gets clouds and a sun disc in P2-052; the world edge must sit under that sky and the warm haze with no seam in any of the four lights."
       ],
       "created": "2026-11-13T11:54:41.171Z",
-      "order": 30,
+      "order": 890,
       "type": "area"
     },
     {
@@ -11150,7 +11150,7 @@
       ],
       "created": "2026-11-16T04:28:11.636Z",
       "model": "opus",
-      "order": 800,
+      "order": 630,
       "type": "map"
     },
     {
@@ -20781,7 +20781,7 @@
       "model": "opus",
       "type": "map",
       "lane": "map",
-      "order": 70
+      "order": 850
     },
     {
       "id": "P2-475",
@@ -20810,7 +20810,8 @@
       "created": "2026-11-26T16:46:11.375Z",
       "model": "opus",
       "type": "map",
-      "lane": "map"
+      "lane": "map",
+      "order": 580
     },
     {
       "id": "P2-476",
@@ -20837,7 +20838,8 @@
       "created": "2026-11-26T16:46:11.375Z",
       "model": "opus",
       "type": "landmark",
-      "lane": "map"
+      "lane": "map",
+      "order": 770
     },
     {
       "id": "P2-477",
@@ -23059,7 +23061,8 @@
       "notes": [],
       "created": "2026-11-27T10:27:14.178Z",
       "type": "look",
-      "lane": "map"
+      "lane": "map",
+      "order": 790
     },
     {
       "id": "P2-556",
@@ -23085,7 +23088,8 @@
       "notes": [],
       "created": "2026-11-27T10:27:17.723Z",
       "type": "look",
-      "lane": "map"
+      "lane": "map",
+      "order": 830
     },
     {
       "id": "P2-557",
@@ -23113,7 +23117,8 @@
       "notes": [],
       "created": "2026-11-27T10:27:28.713Z",
       "type": "look",
-      "lane": "map"
+      "lane": "map",
+      "order": 810
     },
     {
       "id": "P2-558",
@@ -23139,7 +23144,8 @@
       "notes": [],
       "created": "2026-11-27T10:27:53.162Z",
       "type": "landmark",
-      "lane": "map"
+      "lane": "map",
+      "order": 870
     },
     {
       "id": "P2-559",
@@ -23166,7 +23172,8 @@
       "notes": [],
       "created": "2026-11-27T10:28:06.272Z",
       "type": "map",
-      "lane": "map"
+      "lane": "map",
+      "order": 1260
     },
     {
       "id": "P2-560",
@@ -23537,7 +23544,8 @@
         "From P2-567: the composite index rows had no overhangM, so drawn_surface.gd looked for faces only in their own tile (frame strips hang up to 182 m over neighbours); rows now carry it, the likely cause of these undrawn contacts: rerun city_far_drive first. Also left by P2-567: city_join_drive 43 of 44 done, 42 clean: (a) s77.1>f:jf4865.2 has 73 off-road contacts where the frame's own turn path at a right-turn junction cuts its footpath corner (a frame bake fix); (b) f:s4841.3>s2596.3 stuck at 98 then 114 of 166 m on pilot road in rim tile 0_3 (cause not proven, possibly pilot traffic). Save each drive's result and worst step to a file."
       ],
       "created": "2026-11-27T14:18:36.355Z",
-      "type": "system"
+      "type": "system",
+      "order": 1270
     },
     {
       "id": "P2-574",
@@ -23702,7 +23710,8 @@
       "notes": [],
       "created": "2026-11-27T14:55:29.547Z",
       "type": "map",
-      "look": false
+      "look": false,
+      "order": 690
     },
     {
       "id": "P2-580",
@@ -23726,7 +23735,8 @@
       "notes": [],
       "created": "2026-11-27T14:55:29.549Z",
       "type": "map",
-      "look": false
+      "look": false,
+      "order": 750
     },
     {
       "id": "P2-581",
@@ -23750,7 +23760,8 @@
       "notes": [],
       "created": "2026-11-27T14:55:29.550Z",
       "type": "map",
-      "look": false
+      "look": false,
+      "order": 1280
     },
     {
       "id": "P2-582",
@@ -24861,7 +24872,8 @@
         "From P2-667: platform_row_cost_suv_rangeela ratio 1.54 (line 1.35) at load 6.4, not judged; recheck quiet."
       ],
       "created": "2026-11-27T14:56:57.915Z",
-      "type": "system"
+      "type": "system",
+      "order": 1290
     },
     {
       "id": "P2-622",
@@ -25178,7 +25190,8 @@
       "attempts": 0,
       "notes": [],
       "created": "2026-11-27T18:38:33.410Z",
-      "type": "map"
+      "type": "map",
+      "order": 1340
     },
     {
       "id": "P2-634",
@@ -25457,7 +25470,8 @@
       ],
       "created": "2026-11-27T21:32:19.462Z",
       "type": "map",
-      "lane": "map"
+      "lane": "map",
+      "order": 1300
     },
     {
       "id": "P2-644",
@@ -25981,7 +25995,8 @@
       "notes": [],
       "created": "2026-11-28T00:24:01.465Z",
       "type": "map",
-      "lane": "map"
+      "lane": "map",
+      "order": 1310
     },
     {
       "id": "P2-663",
@@ -26598,7 +26613,8 @@
       "notes": [],
       "created": "2026-11-28T04:43:37.311Z",
       "type": "look",
-      "lane": "map"
+      "lane": "map",
+      "order": 1320
     },
     {
       "id": "P2-686",
@@ -26674,7 +26690,8 @@
       "attempts": 0,
       "notes": [],
       "created": "2026-11-28T04:56:09.044Z",
-      "type": "look"
+      "type": "look",
+      "order": 1330
     },
     {
       "id": "P2-689",
@@ -26777,7 +26794,8 @@
       "created": "2026-11-28T06:37:52.885Z",
       "type": "bug",
       "lane": "map",
-      "started": "2026-11-28T06:39:10.550Z"
+      "started": "2026-11-28T06:39:10.550Z",
+      "order": 730
     },
     {
       "id": "P2-693",
@@ -27412,7 +27430,7 @@
       "created": "2026-11-28T14:33:16.802Z",
       "model": "opus",
       "type": "system",
-      "order": 640
+      "order": 1410
     },
     {
       "id": "P2-711",
@@ -27547,7 +27565,7 @@
       "created": "2026-11-28T14:33:16.803Z",
       "model": "opus",
       "type": "look",
-      "order": 330
+      "order": 1370
     },
     {
       "id": "P2-715",
@@ -30360,7 +30378,7 @@
       "notes": [],
       "created": "2026-12-03T08:58:04.975Z",
       "type": "look",
-      "order": 210
+      "order": 490
     },
     {
       "id": "P2-806",
@@ -30390,7 +30408,7 @@
       ],
       "created": "2026-12-03T08:58:04.975Z",
       "type": "look",
-      "order": 240
+      "order": 1350
     },
     {
       "id": "P2-807",
@@ -30419,7 +30437,7 @@
       ],
       "created": "2026-12-03T08:58:04.975Z",
       "type": "look",
-      "order": 270
+      "order": 1360
     },
     {
       "id": "P2-808",
@@ -30450,7 +30468,7 @@
       ],
       "created": "2026-12-03T08:58:04.975Z",
       "type": "look",
-      "order": 300
+      "order": 1380
     },
     {
       "id": "P2-809",
@@ -30489,7 +30507,7 @@
       ],
       "created": "2026-12-03T08:58:04.976Z",
       "type": "look",
-      "order": 390
+      "order": 1390
     },
     {
       "id": "P2-810",
@@ -30519,7 +30537,7 @@
       ],
       "created": "2026-12-03T08:58:04.976Z",
       "type": "look",
-      "order": 450
+      "order": 1400
     },
     {
       "id": "P2-811",
@@ -30727,7 +30745,7 @@
       "notes": [],
       "created": "2026-12-03T09:58:07.527Z",
       "type": "bug",
-      "order": 20
+      "order": 280
     },
     {
       "id": "P2-819",
@@ -30880,7 +30898,7 @@
       "created": "2026-12-03T12:18:34.296Z",
       "type": "system",
       "look": false,
-      "order": 60,
+      "order": 10,
       "started": "2026-12-03T12:56:52.768Z",
       "done": "2026-12-03T13:48:19.859Z",
       "summary": "People cost measured (loaded): crowd GPU 1.2 to 2.3 ms against 0.6, rig/crowd 67.25 MB, near triangles median 10,830 (11 rows over 14,000); three levers with gains in knowledge/people.md; lever task P2-943. Full npm test green. PR merged.",
@@ -30907,7 +30925,7 @@
       "created": "2026-12-03T12:18:34.296Z",
       "type": "tooling",
       "look": false,
-      "order": 70
+      "order": 30
     },
     {
       "id": "P2-826",
@@ -30935,7 +30953,7 @@
       "created": "2026-12-03T12:18:34.298Z",
       "type": "tooling",
       "look": false,
-      "order": 80
+      "order": 20
     },
     {
       "id": "P2-827",
@@ -30983,7 +31001,7 @@
       "created": "2026-12-03T12:18:34.298Z",
       "type": "tooling",
       "look": false,
-      "order": 100
+      "order": 110
     },
     {
       "id": "P2-829",
@@ -31008,7 +31026,7 @@
       "created": "2026-12-03T12:18:34.298Z",
       "type": "system",
       "look": false,
-      "order": 110
+      "order": 150
     },
     {
       "id": "P2-830",
@@ -31037,7 +31055,7 @@
       "created": "2026-12-03T12:18:34.298Z",
       "type": "tooling",
       "look": false,
-      "order": 120
+      "order": 50
     },
     {
       "id": "P2-831",
@@ -31065,7 +31083,7 @@
       "created": "2026-12-03T12:18:34.299Z",
       "type": "system",
       "look": false,
-      "order": 130
+      "order": 60
     },
     {
       "id": "P2-832",
@@ -31089,7 +31107,7 @@
       "created": "2026-12-03T12:18:34.299Z",
       "type": "tooling",
       "look": false,
-      "order": 140
+      "order": 430
     },
     {
       "id": "P2-833",
@@ -31116,7 +31134,7 @@
       "created": "2026-12-03T12:18:34.299Z",
       "type": "system",
       "look": false,
-      "order": 150
+      "order": 180
     },
     {
       "id": "P2-834",
@@ -31143,7 +31161,7 @@
       "created": "2026-12-03T12:18:34.299Z",
       "type": "content",
       "look": false,
-      "order": 160
+      "order": 210
     },
     {
       "id": "P2-835",
@@ -31169,7 +31187,7 @@
       "created": "2026-12-03T12:18:34.299Z",
       "type": "prop",
       "look": false,
-      "order": 170
+      "order": 410
     },
     {
       "id": "P2-836",
@@ -31200,7 +31218,7 @@
       "created": "2026-12-03T12:18:34.300Z",
       "type": "prop",
       "look": false,
-      "order": 180
+      "order": 240
     },
     {
       "id": "P2-837",
@@ -31226,7 +31244,7 @@
       "created": "2026-12-03T12:18:34.300Z",
       "type": "prop",
       "look": false,
-      "order": 190
+      "order": 170
     },
     {
       "id": "P2-838",
@@ -31252,7 +31270,7 @@
       "created": "2026-12-03T12:18:34.300Z",
       "type": "tooling",
       "look": false,
-      "order": 200
+      "order": 460
     },
     {
       "id": "P2-839",
@@ -31280,7 +31298,7 @@
       "created": "2026-12-03T12:18:34.300Z",
       "type": "prop",
       "look": false,
-      "order": 220
+      "order": 270
     },
     {
       "id": "P2-840",
@@ -31334,7 +31352,7 @@
       "created": "2026-12-03T12:18:34.300Z",
       "type": "prop",
       "look": false,
-      "order": 250
+      "order": 300
     },
     {
       "id": "P2-842",
@@ -31361,7 +31379,7 @@
       "created": "2026-12-03T12:18:34.301Z",
       "type": "prop",
       "look": false,
-      "order": 260
+      "order": 140
     },
     {
       "id": "P2-843",
@@ -31389,7 +31407,7 @@
       "created": "2026-12-03T12:18:34.301Z",
       "type": "prop",
       "look": false,
-      "order": 280
+      "order": 330
     },
     {
       "id": "P2-844",
@@ -31416,7 +31434,7 @@
       "created": "2026-12-03T12:18:34.301Z",
       "type": "prop",
       "look": false,
-      "order": 290
+      "order": 530
     },
     {
       "id": "P2-845",
@@ -31445,7 +31463,7 @@
       "created": "2026-12-03T12:18:34.302Z",
       "type": "system",
       "look": false,
-      "order": 310
+      "order": 360
     },
     {
       "id": "P2-846",
@@ -31498,7 +31516,7 @@
       "created": "2026-12-03T12:18:34.302Z",
       "type": "system",
       "look": false,
-      "order": 340
+      "order": 390
     },
     {
       "id": "P2-848",
@@ -31551,7 +31569,7 @@
       "created": "2026-12-03T12:18:34.302Z",
       "type": "system",
       "look": false,
-      "order": 360
+      "order": 420
     },
     {
       "id": "P2-850",
@@ -31578,7 +31596,7 @@
       "created": "2026-12-03T12:18:34.302Z",
       "type": "prop",
       "look": false,
-      "order": 370
+      "order": 500
     },
     {
       "id": "P2-851",
@@ -31607,7 +31625,7 @@
       "created": "2026-12-03T12:18:34.302Z",
       "type": "prop",
       "look": false,
-      "order": 380
+      "order": 450
     },
     {
       "id": "P2-852",
@@ -31633,7 +31651,7 @@
       "created": "2026-12-03T12:18:34.303Z",
       "type": "prop",
       "look": false,
-      "order": 400
+      "order": 260
     },
     {
       "id": "P2-853",
@@ -31661,7 +31679,7 @@
       "created": "2026-12-03T12:18:34.303Z",
       "type": "system",
       "look": false,
-      "order": 410
+      "order": 480
     },
     {
       "id": "P2-854",
@@ -31687,7 +31705,7 @@
       "created": "2026-12-03T12:18:34.303Z",
       "type": "prop",
       "look": false,
-      "order": 420
+      "order": 590
     },
     {
       "id": "P2-855",
@@ -31715,7 +31733,7 @@
       "created": "2026-12-03T12:18:34.303Z",
       "type": "system",
       "look": false,
-      "order": 430
+      "order": 510
     },
     {
       "id": "P2-856",
@@ -31744,7 +31762,7 @@
       "created": "2026-12-03T12:18:34.303Z",
       "type": "prop",
       "look": false,
-      "order": 440
+      "order": 940
     },
     {
       "id": "P2-857",
@@ -31776,7 +31794,7 @@
       "created": "2026-12-03T12:18:34.303Z",
       "type": "system",
       "look": false,
-      "order": 460
+      "order": 540
     },
     {
       "id": "P2-858",
@@ -31805,7 +31823,7 @@
       "created": "2026-12-03T12:18:34.303Z",
       "type": "prop",
       "look": false,
-      "order": 470
+      "order": 960
     },
     {
       "id": "P2-859",
@@ -31861,7 +31879,7 @@
       "created": "2026-12-03T12:18:34.303Z",
       "type": "prop",
       "look": false,
-      "order": 490
+      "order": 980
     },
     {
       "id": "P2-861",
@@ -31889,7 +31907,7 @@
       "created": "2026-12-03T12:18:34.304Z",
       "type": "owner",
       "look": false,
-      "order": 500
+      "order": 570
     },
     {
       "id": "P2-862",
@@ -31915,7 +31933,7 @@
       "created": "2026-12-03T12:18:34.304Z",
       "type": "prop",
       "look": false,
-      "order": 510
+      "order": 290
     },
     {
       "id": "P2-863",
@@ -31940,7 +31958,7 @@
       "created": "2026-12-03T12:18:34.304Z",
       "type": "planner",
       "look": false,
-      "order": 520
+      "order": 600
     },
     {
       "id": "P2-864",
@@ -31966,7 +31984,7 @@
       "created": "2026-12-03T12:18:34.304Z",
       "type": "prop",
       "look": false,
-      "order": 530
+      "order": 640
     },
     {
       "id": "P2-865",
@@ -31992,7 +32010,7 @@
       "created": "2026-12-03T12:18:34.304Z",
       "type": "prop",
       "look": false,
-      "order": 540
+      "order": 680
     },
     {
       "id": "P2-866",
@@ -32018,7 +32036,7 @@
       "created": "2026-12-03T12:18:34.305Z",
       "type": "prop",
       "look": false,
-      "order": 550
+      "order": 700
     },
     {
       "id": "P2-867",
@@ -32044,7 +32062,7 @@
       "created": "2026-12-03T12:18:34.305Z",
       "type": "prop",
       "look": false,
-      "order": 560
+      "order": 440
     },
     {
       "id": "P2-868",
@@ -32073,7 +32091,7 @@
       "created": "2026-12-03T12:18:34.305Z",
       "type": "prop",
       "look": false,
-      "order": 570
+      "order": 1000
     },
     {
       "id": "P2-869",
@@ -32097,7 +32115,7 @@
       "created": "2026-12-03T12:18:34.305Z",
       "type": "vehicle",
       "look": false,
-      "order": 580
+      "order": 780
     },
     {
       "id": "P2-870",
@@ -32120,7 +32138,7 @@
       "created": "2026-12-03T12:18:34.305Z",
       "type": "vehicle",
       "look": false,
-      "order": 590
+      "order": 740
     },
     {
       "id": "P2-871",
@@ -32148,7 +32166,7 @@
       "created": "2026-12-03T12:18:34.305Z",
       "type": "vehicle",
       "look": false,
-      "order": 600
+      "order": 820
     },
     {
       "id": "P2-872",
@@ -32176,7 +32194,7 @@
       "created": "2026-12-03T12:18:34.305Z",
       "type": "vehicle",
       "look": false,
-      "order": 610
+      "order": 860
     },
     {
       "id": "P2-873",
@@ -32207,7 +32225,7 @@
       "created": "2026-12-03T12:18:34.306Z",
       "type": "vehicle",
       "look": false,
-      "order": 620
+      "order": 1020
     },
     {
       "id": "P2-874",
@@ -32233,7 +32251,7 @@
       "created": "2026-12-03T12:18:34.306Z",
       "type": "prop",
       "look": false,
-      "order": 630
+      "order": 620
     },
     {
       "id": "P2-875",
@@ -32260,7 +32278,8 @@
       "notes": [],
       "created": "2026-12-03T12:18:34.306Z",
       "type": "vehicle",
-      "look": false
+      "look": false,
+      "order": 920
     },
     {
       "id": "P2-876",
@@ -32288,7 +32307,8 @@
       ],
       "created": "2026-12-03T12:18:34.306Z",
       "type": "prop",
-      "look": false
+      "look": false,
+      "order": 1040
     },
     {
       "id": "P2-877",
@@ -32316,7 +32336,8 @@
       ],
       "created": "2026-12-03T12:18:34.306Z",
       "type": "prop",
-      "look": false
+      "look": false,
+      "order": 1060
     },
     {
       "id": "P2-878",
@@ -32346,7 +32367,8 @@
       ],
       "created": "2026-12-03T12:18:34.306Z",
       "type": "prop",
-      "look": false
+      "look": false,
+      "order": 1080
     },
     {
       "id": "P2-879",
@@ -32376,7 +32398,8 @@
       ],
       "created": "2026-12-03T12:18:34.306Z",
       "type": "prop",
-      "look": false
+      "look": false,
+      "order": 1100
     },
     {
       "id": "P2-880",
@@ -32406,7 +32429,8 @@
       ],
       "created": "2026-12-03T12:18:34.307Z",
       "type": "prop",
-      "look": false
+      "look": false,
+      "order": 1120
     },
     {
       "id": "P2-881",
@@ -32436,7 +32460,8 @@
       ],
       "created": "2026-12-03T12:18:34.307Z",
       "type": "prop",
-      "look": false
+      "look": false,
+      "order": 1140
     },
     {
       "id": "P2-882",
@@ -33976,7 +34001,8 @@
       "attempts": 0,
       "notes": [],
       "created": "2026-12-03T12:52:33.090Z",
-      "type": "bug"
+      "type": "bug",
+      "order": 250
     },
     {
       "id": "P2-943",
@@ -33999,7 +34025,8 @@
       "attempts": 0,
       "notes": [],
       "created": "2026-12-03T13:35:37.089Z",
-      "type": "system"
+      "type": "system",
+      "order": 220
     },
     {
       "id": "P2-944",
@@ -34021,7 +34048,8 @@
       "attempts": 0,
       "notes": [],
       "created": "2026-12-03T13:42:29.892Z",
-      "type": "tooling"
+      "type": "tooling",
+      "order": 40
     },
     {
       "id": "P2-945",
@@ -34045,7 +34073,8 @@
       "attempts": 0,
       "notes": [],
       "created": "2026-12-03T13:42:29.893Z",
-      "type": "tooling"
+      "type": "tooling",
+      "order": 70
     },
     {
       "id": "P2-946",
@@ -34069,7 +34098,8 @@
       "notes": [],
       "created": "2026-12-03T13:42:29.894Z",
       "type": "tooling",
-      "look": false
+      "look": false,
+      "order": 100
     },
     {
       "id": "P2-947",
@@ -34093,7 +34123,8 @@
       "notes": [],
       "created": "2026-12-03T13:42:29.894Z",
       "type": "tooling",
-      "look": false
+      "look": false,
+      "order": 130
     },
     {
       "id": "P2-948",
@@ -34116,7 +34147,8 @@
       "attempts": 0,
       "notes": [],
       "created": "2026-12-03T13:42:29.894Z",
-      "type": "tooling"
+      "type": "tooling",
+      "order": 160
     },
     {
       "id": "P2-949",
@@ -34139,7 +34171,8 @@
       "attempts": 0,
       "notes": [],
       "created": "2026-12-03T13:42:29.894Z",
-      "type": "tooling"
+      "type": "tooling",
+      "order": 80
     },
     {
       "id": "P2-950",
@@ -34164,7 +34197,8 @@
       "notes": [],
       "created": "2026-12-03T13:42:29.895Z",
       "type": "tooling",
-      "look": false
+      "look": false,
+      "order": 120
     },
     {
       "id": "P2-951",
@@ -34187,7 +34221,8 @@
       "attempts": 0,
       "notes": [],
       "created": "2026-12-03T13:42:29.895Z",
-      "type": "content"
+      "type": "content",
+      "order": 190
     },
     {
       "id": "P2-952",
@@ -34212,7 +34247,8 @@
       "attempts": 0,
       "notes": [],
       "created": "2026-12-03T13:42:29.895Z",
-      "type": "content"
+      "type": "content",
+      "order": 310
     },
     {
       "id": "P2-953",
@@ -34238,7 +34274,8 @@
       "notes": [],
       "created": "2026-12-03T13:42:29.895Z",
       "type": "content",
-      "look": false
+      "look": false,
+      "order": 340
     },
     {
       "id": "P2-954",
@@ -34263,7 +34300,8 @@
       "attempts": 0,
       "notes": [],
       "created": "2026-12-03T13:42:29.895Z",
-      "type": "content"
+      "type": "content",
+      "order": 370
     },
     {
       "id": "P2-955",
@@ -34288,7 +34326,8 @@
       "attempts": 0,
       "notes": [],
       "created": "2026-12-03T13:42:29.895Z",
-      "type": "content"
+      "type": "content",
+      "order": 400
     },
     {
       "id": "P2-956",
@@ -34309,7 +34348,8 @@
       "attempts": 0,
       "notes": [],
       "created": "2026-12-03T13:42:29.896Z",
-      "type": "tooling"
+      "type": "tooling",
+      "order": 520
     },
     {
       "id": "P2-957",
@@ -34330,7 +34370,8 @@
       "attempts": 0,
       "notes": [],
       "created": "2026-12-03T13:42:29.896Z",
-      "type": "tooling"
+      "type": "tooling",
+      "order": 550
     },
     {
       "id": "P2-958",
@@ -34356,7 +34397,8 @@
       "attempts": 0,
       "notes": [],
       "created": "2026-12-03T13:42:29.896Z",
-      "type": "system"
+      "type": "system",
+      "order": 610
     },
     {
       "id": "P2-959",
@@ -34383,7 +34425,8 @@
       "notes": [],
       "created": "2026-12-03T13:42:29.897Z",
       "type": "system",
-      "look": false
+      "look": false,
+      "order": 650
     },
     {
       "id": "P2-960",
@@ -34409,7 +34452,8 @@
       "attempts": 0,
       "notes": [],
       "created": "2026-12-03T13:42:29.897Z",
-      "type": "system"
+      "type": "system",
+      "order": 670
     },
     {
       "id": "P2-961",
@@ -34435,7 +34479,8 @@
       "notes": [],
       "created": "2026-12-03T13:42:29.897Z",
       "type": "system",
-      "look": false
+      "look": false,
+      "order": 710
     },
     {
       "id": "P2-962",
@@ -34463,7 +34508,8 @@
       "notes": [],
       "created": "2026-12-03T13:42:29.897Z",
       "type": "system",
-      "look": false
+      "look": false,
+      "order": 1030
     },
     {
       "id": "P2-963",
@@ -34490,7 +34536,8 @@
       "notes": [],
       "created": "2026-12-03T13:42:29.897Z",
       "type": "system",
-      "look": false
+      "look": false,
+      "order": 1050
     },
     {
       "id": "P2-964",
@@ -34524,7 +34571,8 @@
       "attempts": 0,
       "notes": [],
       "created": "2026-12-03T13:42:29.897Z",
-      "type": "system"
+      "type": "system",
+      "order": 1010
     },
     {
       "id": "P2-965",
@@ -34554,7 +34602,8 @@
       "notes": [],
       "created": "2026-12-03T13:42:29.898Z",
       "type": "system",
-      "look": false
+      "look": false,
+      "order": 1070
     },
     {
       "id": "P2-966",
@@ -34581,7 +34630,8 @@
       "notes": [],
       "created": "2026-12-03T13:42:29.898Z",
       "type": "prop",
-      "look": false
+      "look": false,
+      "order": 200
     },
     {
       "id": "P2-967",
@@ -34608,7 +34658,8 @@
       "notes": [],
       "created": "2026-12-03T13:42:29.898Z",
       "type": "prop",
-      "look": false
+      "look": false,
+      "order": 380
     },
     {
       "id": "P2-968",
@@ -34635,7 +34686,8 @@
       "notes": [],
       "created": "2026-12-03T13:42:29.898Z",
       "type": "prop",
-      "look": false
+      "look": false,
+      "order": 470
     },
     {
       "id": "P2-969",
@@ -34661,7 +34713,8 @@
       "notes": [],
       "created": "2026-12-03T13:42:29.899Z",
       "type": "prop",
-      "look": false
+      "look": false,
+      "order": 560
     },
     {
       "id": "P2-970",
@@ -34687,7 +34740,8 @@
       "notes": [],
       "created": "2026-12-03T13:42:29.899Z",
       "type": "prop",
-      "look": false
+      "look": false,
+      "order": 660
     },
     {
       "id": "P2-971",
@@ -34713,7 +34767,8 @@
       "notes": [],
       "created": "2026-12-03T13:42:29.899Z",
       "type": "prop",
-      "look": false
+      "look": false,
+      "order": 720
     },
     {
       "id": "P2-972",
@@ -34739,7 +34794,8 @@
       "notes": [],
       "created": "2026-12-03T13:42:29.899Z",
       "type": "prop",
-      "look": false
+      "look": false,
+      "order": 760
     },
     {
       "id": "P2-973",
@@ -34765,7 +34821,8 @@
       "notes": [],
       "created": "2026-12-03T13:42:29.899Z",
       "type": "prop",
-      "look": false
+      "look": false,
+      "order": 800
     },
     {
       "id": "P2-974",
@@ -34791,7 +34848,8 @@
       "notes": [],
       "created": "2026-12-03T13:42:29.899Z",
       "type": "prop",
-      "look": false
+      "look": false,
+      "order": 840
     },
     {
       "id": "P2-975",
@@ -34816,7 +34874,8 @@
       "attempts": 0,
       "notes": [],
       "created": "2026-12-03T13:42:29.899Z",
-      "type": "content"
+      "type": "content",
+      "order": 910
     },
     {
       "id": "P2-976",
@@ -34843,7 +34902,8 @@
       "notes": [],
       "created": "2026-12-03T13:42:29.899Z",
       "type": "prop",
-      "look": false
+      "look": false,
+      "order": 880
     },
     {
       "id": "P2-977",
@@ -34869,7 +34929,8 @@
       "notes": [],
       "created": "2026-12-03T13:42:29.900Z",
       "type": "prop",
-      "look": false
+      "look": false,
+      "order": 900
     },
     {
       "id": "P2-978",
@@ -34897,7 +34958,8 @@
       "notes": [],
       "created": "2026-12-03T13:42:29.900Z",
       "type": "system",
-      "look": false
+      "look": false,
+      "order": 950
     },
     {
       "id": "P2-979",
@@ -34928,7 +34990,8 @@
       "notes": [],
       "created": "2026-12-03T13:42:29.900Z",
       "type": "system",
-      "look": false
+      "look": false,
+      "order": 930
     },
     {
       "id": "P2-980",
@@ -34956,7 +35019,8 @@
       "notes": [],
       "created": "2026-12-03T13:42:29.900Z",
       "type": "system",
-      "look": false
+      "look": false,
+      "order": 970
     },
     {
       "id": "P2-981",
@@ -34984,7 +35048,8 @@
       "notes": [],
       "created": "2026-12-03T13:42:29.900Z",
       "type": "system",
-      "look": false
+      "look": false,
+      "order": 990
     },
     {
       "id": "P2-982",
@@ -35012,7 +35077,8 @@
       "notes": [],
       "created": "2026-12-03T13:42:29.900Z",
       "type": "system",
-      "look": false
+      "look": false,
+      "order": 1090
     },
     {
       "id": "P2-983",
@@ -35045,7 +35111,8 @@
       "attempts": 0,
       "notes": [],
       "created": "2026-12-03T13:42:29.900Z",
-      "type": "audit"
+      "type": "audit",
+      "order": 1110
     },
     {
       "id": "P2-984",
@@ -35078,7 +35145,8 @@
       "attempts": 0,
       "notes": [],
       "created": "2026-12-03T13:42:29.900Z",
-      "type": "audit"
+      "type": "audit",
+      "order": 1130
     },
     {
       "id": "P2-985",
@@ -35111,7 +35179,8 @@
       "attempts": 0,
       "notes": [],
       "created": "2026-12-03T13:42:29.901Z",
-      "type": "audit"
+      "type": "audit",
+      "order": 1150
     },
     {
       "id": "P2-986",
@@ -35144,7 +35213,8 @@
       "attempts": 0,
       "notes": [],
       "created": "2026-12-03T13:42:29.901Z",
-      "type": "audit"
+      "type": "audit",
+      "order": 1160
     },
     {
       "id": "P2-987",
@@ -35177,7 +35247,8 @@
       "attempts": 0,
       "notes": [],
       "created": "2026-12-03T13:42:29.901Z",
-      "type": "audit"
+      "type": "audit",
+      "order": 1170
     },
     {
       "id": "P2-988",
@@ -35211,7 +35282,8 @@
       "attempts": 0,
       "notes": [],
       "created": "2026-12-03T13:42:29.901Z",
-      "type": "audit"
+      "type": "audit",
+      "order": 1180
     },
     {
       "id": "P2-989",
@@ -35244,7 +35316,8 @@
       "attempts": 0,
       "notes": [],
       "created": "2026-12-03T13:42:29.901Z",
-      "type": "audit"
+      "type": "audit",
+      "order": 1190
     },
     {
       "id": "P2-990",
@@ -35278,7 +35351,8 @@
       "attempts": 0,
       "notes": [],
       "created": "2026-12-03T13:42:29.901Z",
-      "type": "audit"
+      "type": "audit",
+      "order": 1200
     },
     {
       "id": "P2-991",
@@ -35311,7 +35385,8 @@
       "attempts": 0,
       "notes": [],
       "created": "2026-12-03T13:42:29.901Z",
-      "type": "audit"
+      "type": "audit",
+      "order": 1210
     },
     {
       "id": "P2-992",
@@ -35344,7 +35419,8 @@
       "attempts": 0,
       "notes": [],
       "created": "2026-12-03T13:42:29.901Z",
-      "type": "audit"
+      "type": "audit",
+      "order": 1220
     },
     {
       "id": "P2-993",
@@ -35377,7 +35453,8 @@
       "attempts": 0,
       "notes": [],
       "created": "2026-12-03T13:42:29.901Z",
-      "type": "audit"
+      "type": "audit",
+      "order": 1230
     },
     {
       "id": "P2-994",
@@ -35410,7 +35487,8 @@
       "attempts": 0,
       "notes": [],
       "created": "2026-12-03T13:42:29.902Z",
-      "type": "audit"
+      "type": "audit",
+      "order": 1240
     },
     {
       "id": "P2-995",
@@ -35446,7 +35524,8 @@
       "attempts": 0,
       "notes": [],
       "created": "2026-12-03T13:42:29.902Z",
-      "type": "planner"
+      "type": "planner",
+      "order": 1250
     }
   ]
 }
