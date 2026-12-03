@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-03T13:48:19.876Z",
+  "updated": "2026-12-03T13:48:23.462Z",
   "phases": [
     {
       "id": "P0",
@@ -20751,7 +20751,7 @@
     },
     {
       "id": "P2-474",
-      "phase": "P2X",
+      "phase": "P2",
       "title": "New to play: fly every district in normal play (fly menu with the 260 places, map_rough_fly)",
       "desc": "Replan RP-96 step 7 of 7, the pass's new-to-play item: `npm run play` lets the owner drive or fly from Rafiq's stand to the Ridge, the airport, Mehrauli and Cyber City on real roads with paint, kerbs, planted verges, trees and the real ground. Build: (1) the grey test's place list (game/data/grey_fly_places.json) in normal play's fly menu, so every district is one key away; (2) scenario map_rough_fly: fly at 120 m over the 12 districts with one shot each; (3) scenario map_rough_drive: input only, the grey test's end-to-end route Kashmere Gate to Cyber City by car in the stylised look; (4) the precision check of P2-200 again at exit X1 (10.6 km out) and the airport fence (8,678 m on x): if view jitter there is over 2 mm or a parked car drifts, P7-002 (floating origin) or P2-247 (recentre) comes forward as the next task; else P7-002 stays before the far art (decisions.md 2026-11-26); (5) the map inspector shows which set each tile comes from. Pillar 3. REVIEW 2026-11-27 (Fable): the drive and the precision check moved to their own task. Shots from 120 m need the far meshes (P2-554).",
       "accept": [
@@ -20770,7 +20770,7 @@
         "P2-476"
       ],
       "agent": "builder",
-      "priority": 1,
+      "priority": 2,
       "kind": "feature",
       "status": "todo",
       "attempts": 0,
