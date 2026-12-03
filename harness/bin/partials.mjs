@@ -5,7 +5,7 @@
 // record `t.partial = { at, reason, followup, lane, legacy?, forced? }`; `task.mjs done <id>` closes it (closedAt).
 // - A partial counts as satisfied for dependencies (its code is merged and its follow-up usually depends on it), never for
 //   gates: the phase gate, gate --final and phase-done fail while it is open.
-// - One counted partial per lane (main, map, reel, cars, prep). While a lane has one, `next` holds new look, area and prop work of that
+// - One counted partial per lane (main, map, reel, cars, prep, cp-trial, blender, world, people). While a lane has one, `next` holds new look, area and prop work of that
 //   lane; the partial's follow-up and non-look tasks still go out. A follow-up that is itself merged partial continues the
 //   chain and does not count twice.
 // - Legacy partials (the 13 of the 2026-11-15 audit, decision "Audit plan") show as debt and gate the phase, but do not
@@ -16,7 +16,10 @@ export const PARTIAL = 'partial';
 // an explicit `lane: cars` (task.mjs tag), so a partial in one lane never holds look work of another.
 // `prep` (P2-578, DISTRICT PREP LANE 2026-11-27): the zone studies of harness/design/ZONE_BATCHES.md (district references,
 // batch zone sheets, the PD-07, ST-01 and CP-05 studies), run by a light agent beside the builders. Explicit only, like cars.
-export const LANES = ['main', 'map', 'reel', 'cars', 'prep'];
+// `cp-trial`, `blender`, `world`, `people` (P2-944, RP-172, flow audit E7): the lanes the work now runs in, listed in
+// harness/state/plan_RP168.json rp172.lanes (cp-trial in .worktrees/lane2, blender in .worktrees/blender, world in the main
+// checkout, people held behind P2-863). Explicit only, like cars: harness/bin/lane_tag_rp172.mjs prints their tag commands.
+export const LANES = ['main', 'map', 'reel', 'cars', 'prep', 'cp-trial', 'blender', 'world', 'people'];
 // The open tasks the prep lane owns (P2-578): titles of P2-577's prep tasks, plus the three named studies. Used to print the
 // tag commands and by the tests; laneOf never reads it (an untagged prep task still infers main).
 export const PREP_TITLE_RE = /^(District reference|Batch zone sheets)\b/;
