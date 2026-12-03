@@ -1,0 +1,45 @@
+{
+ "asset": "barricade_water_red__bake_old",
+ "sheet": "2026-12-03.jpg",
+ "maker": "builder P2-1001",
+ "reader": "reader P2-1001 look-dev reader (round 2)",
+ "model": "sonnet",
+ "batch": [
+  "barricade_water_red__bake_old",
+  "bollard_striped__bake_old",
+  "handcart__bake_old"
+ ],
+ "bar": "hero",
+ "minutes": 11,
+ "photo": "photo 2025-10, Google Street View, sent by the owner, owner reference, local only",
+ "rows": [
+  {
+   "differs": "Wear overall: still reads clean at 3 m in sun and shade. Red is even and smooth from top to foot; I see no body-wide dust veil, no tyre scuffs and no road grime above the foot. The photo barricade is dusty and scuffed over the whole lower half. The old model is darker and rougher and reads more used than the new one.",
+   "notice": 3,
+   "earlier": "earlier 3 m wear row (too clean): the same, at most a little better at the foot"
+  },
+  {
+   "differs": "White tape strips: now read as even white bands across the posts, one height, no patchy stains. Closer to the photo bands than round 1. Still a little bright and flat against the dusty plastic.",
+   "notice": 0,
+   "earlier": "earlier 3 m tape row (patchy, stains): gone at 3 m"
+  },
+  {
+   "differs": "Shape: slim posts and a wavy curtain foot, against the photo moulding with fewer fatter posts and a plain rounded foot. A different barricade model.",
+   "notice": 3,
+   "earlier": "earlier 3 m shape row: the same (kit shape, on the asset list)"
+  },
+  {
+   "differs": "Chevron relief and the square plate are weak and look pasted on at 3 m.",
+   "notice": 3,
+   "earlier": "earlier 3 m chevron row: the same (kit relief, on the asset list)"
+  },
+  {
+   "differs": "Colour, scale and ground contact: orange-red holds from 12:00 to 22:00, 1.04 x 1.15 m against the 1.75 m figure is right, it sits on the pavers with a clear shadow, nothing floats.",
+   "notice": 0
+  },
+  {
+   "differs": "New against old: the new is brighter and cleaner, the old is nearer the photo on wear. At 10 m both read as a red barrier, no difference a player would notice.",
+   "notice": 0
+  }
+ ]
+}
