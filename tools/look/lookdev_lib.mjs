@@ -1,0 +1,128 @@
+// P2-825: the pure parts of the look-dev stage tool (tools/look/lookdev.mjs): the argument check, the camera poses
+// of the five cells, the sheet layout and the photo pick. No game, no files written; unit tested in lookdev.test.mjs.
+
+export const USAGE = `node tools/look/lookdev.mjs <asset id> [options]
+
+Draws an asset library prop on the look-dev stage (scene lookdev, game/scenes/lookdev/) in the four fixed lights of
+game/data/lookdev.json (12:00 sun, 12:00 open shade, 18:30 dusk, 22:00 under one street lamp), five cells each (four
+angles at 3 m: front, three quarter east, three quarter west, back three quarter; one at 10 m), with the grey ball,
+the chrome ball, the 24 patch chart and the 1.75 m figure on the stage, and the dated Delhi photo on the sheet.
+One game run (shoot.mjs, the heavy lock), then the sheet:
+  harness/reports/lookdev/<id>/<date>.jpg   (1600 px wide; raw shots in harness/reports/shots/lookdev_<id>_*.png)
+
+  --photo <file>       the photo on the sheet (default: the first dated photo of the id in harness/data/reality_refs.json)
+  --compare <old id>   draw a second asset on its own stage in the same run; its rows sit under the new one's
+  --size w,h           the asset's width and height in metres for the framing (default: game/data/props_street.json)
+  --date <YYYY-MM-DD>  the sheet's date (default: today)
+  --out <file.jpg>     the sheet path (default above)
+  --sheet-only         no game run: draw the sheet again from the shots already taken
+  --help               this text`;
+
+const VALUE_FLAGS = ['photo', 'compare', 'size', 'date', 'out'];
+const BOOL_FLAGS = ['sheet-only', 'help'];
+const ID_RE = /^[a-z0-9_]+$/;
+
+// argv (after the script) -> {ok: true, id, photo, compare, size, date, out, sheetOnly, help} or {ok: false, error}
+export function parseLookdevArgs(argv) {
+  const o = { ok: true, id: null, photo: null, compare: null, size: null, date: null, out: null, sheetOnly: false, help: false };
+  for (let i = 0; i < argv.length; i++) {
+    const a = argv[i];
+    if (a.startsWith('--')) {
+      const eq = a.indexOf('=');
+      const key = eq >= 0 ? a.slice(2, eq) : a.slice(2);
+      if (BOOL_FLAGS.includes(key)) {
+        if (eq >= 0) return { ok: false, error: `--${key} takes no value` };
+        if (key === 'help') o.help = true; else o.sheetOnly = true;
+      } else if (VALUE_FLAGS.includes(key)) {
+        const v = eq >= 0 ? a.slice(eq + 1) : argv[++i];
+        if (v === undefined || v === '' || (eq < 0 && v.startsWith('--'))) return { ok: false, error: `--${key} needs a value` };
+        o[key] = v;
+      } else return { ok: false, error: `unknown flag ${a}` };
+    } else if (o.id === null) o.id = a;
+    else return { ok: false, error: `one asset id only (got ${o.id} and ${a})` };
+  }
+  if (o.help) return o;
+  if (!o.id) return { ok: false, error: 'an asset id is needed' };
+  for (const [k, v] of [['asset id', o.id], ['--compare', o.compare]]) if (v !== null && !ID_RE.test(v)) return { ok: false, error: `${k} "${v}" is not an id (a to z, 0 to 9, _)` };
+  if (o.compare === o.id) return { ok: false, error: '--compare names the same asset' };
+  if (o.size !== null) {
+    const s = o.size.split(',').map(Number);
+    if (s.length !== 2 || s.some((x) => !(x > 0) || x > 60)) return { ok: false, error: `--size "${o.size}" is not w,h in metres` };
+    o.size = s;
+  }
+  if (o.date !== null && !/^\d{4}-\d{2}-\d{2}$/.test(o.date)) return { ok: false, error: `--date "${o.date}" is not YYYY-MM-DD` };
+  if (o.out !== null && !/\.jpe?g$/i.test(o.out)) return { ok: false, error: '--out must be a .jpg' };
+  return o;
+}
+
+// The vertical field of view of every cell (degrees): wide enough at 3 m for a cart, its refs and the figure.
+export const FOV = 60;
+export const NEAR_M = 3;
+export const FAR_M = 10;
+// The five cells: [id, label, azimuth from the front (degrees, + toward east), near or far].
+export const VIEWS = [
+  ['front', 'front', 0, 'near'],
+  ['q3e', '3/4 east', 40, 'near'],
+  ['q3w', '3/4 west', -40, 'near'],
+  ['back', 'back 3/4', 150, 'near'],
+  ['far', 'far', 25, 'far'],
+];
+
+// The camera poses of the five cells for an asset `size` [w, h] (m) standing at `origin` [x, y, z] (y: the strip top).
+// The near distance is 3 m from the asset's middle, or more when the asset would not fit the frame; the far 10 m, or
+// three times the near.
+export function posesFor(size, origin = [0, 0.15, 0]) {
+  const [w, h] = size;
+  const t = Math.tan((FOV * Math.PI) / 360);
+  const near = Math.max(NEAR_M, (h * 1.25) / (2 * t), w * 1.0);
+  const far = Math.max(FAR_M, near * 3);
+  const ty = origin[1] + Math.min(Math.max(h * 0.45, 0.35), 2.0);
+  return VIEWS.map(([id, label, az, kind]) => {
+    const d = kind === 'near' ? near : far;
+    const a = (az * Math.PI) / 180;
+    const eye = kind === 'near' ? Math.max(1.6, ty + 0.4) : Math.max(1.7, ty + 0.6);
+    const r = (x) => Math.round(x * 1000) / 1000;
+    return {
+      id, label: `${label} ${Math.round(d * 10) / 10} m`, distM: r(d),
+      pos: [r(origin[0] + Math.sin(a) * d), r(origin[1] + eye), r(origin[2] + Math.cos(a) * d)],
+      target: [r(origin[0]), r(ty), r(origin[2])],
+      fov: FOV,
+    };
+  });
+}
+
+// The sheet: rows of lights (and, with --compare, the old asset's row under each), five cells each, a label column
+// on the left, a header with the title and the photo. All in pixels, `width` wide.
+export function sheetLayout({ rows, cols = 5, width = 1600, aspect = 16 / 9, labelW = 150, gap = 4, headerH = 300, captionH = 24 }) {
+  if (!(rows > 0) || !(cols > 0)) throw new Error('sheetLayout: rows and cols must be positive');
+  const cellW = Math.floor((width - labelW - gap * (cols + 1)) / cols);
+  const cellH = Math.round(cellW / aspect);
+  const top = headerH + captionH;
+  const cells = [];
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) cells.push({ row: r, col: c, x: labelW + gap + c * (cellW + gap), y: top + gap + r * (cellH + gap), w: cellW, h: cellH });
+  }
+  const height = top + gap + rows * (cellH + gap);
+  const labels = Array.from({ length: rows }, (_, r) => ({ row: r, x: 0, y: top + gap + r * (cellH + gap), w: labelW, h: cellH }));
+  const captions = Array.from({ length: cols }, (_, c) => ({ col: c, x: labelW + gap + c * (cellW + gap), y: headerH, w: cellW, h: captionH }));
+  return { width, height, cellW, cellH, cells, labels, captions, header: { x: 0, y: 0, w: width, h: headerH } };
+}
+
+// The photo for the sheet: the first dated reference of the id ({file, date, author, lic, title, crop}) or null.
+export function photoFor(id, refs) {
+  const list = (refs && refs.refs && refs.refs[id]) || [];
+  return list.find((r) => r && r.file && r.date) || null;
+}
+
+// The asset's [w, h] for the framing: --size, else its row in props_street.json, else 1 by 1 m.
+export function sizeFor(id, propsStreet, override = null) {
+  if (override) return override;
+  const it = ((propsStreet && propsStreet.items) || []).find((x) => x.id === id);
+  if (it && Array.isArray(it.size) && it.size.length === 2) return it.size.map(Number);
+  return [1, 1];
+}
+
+// Shot names of one run: lookdev_<asset>_<light>_<view>.
+export const shotName = (asset, light, view) => `lookdev_${asset}_${light}_${view}`;
+
+export const xmlEscape = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' }[c]));
