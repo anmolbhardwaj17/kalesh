@@ -2465,3 +2465,5 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-03 19:08 mentor message mmx7lm0l8 handled (triage direction): Plan finalized as the one mode in the project rules (four phases, two bars, efficient machine checks). Phase 1 starts as soon as the planner orders the tasks.
 - 2026-12-03 19:08 replan RP-174 from note mmx7lnote: applied: Mode FOUR PHASE WORLD PLAN in project rules and decisions.md
 - 2026-12-03 19:08 mentor message mmx7lnote handled (triage direction): Plan finalized as the one mode in the project rules (four phases, two bars, efficient machine checks). Phase 1 starts as soon as the planner orders the tasks.
+- 2026-12-03 19:08 replan RP-175 from note mmx7lnri6: applied: Mode FOUR PHASE WORLD PLAN in project rules and decisions.md
+- 2026-12-03 19:08 mentor message mmx7lnri6 handled (triage direction): Plan finalized as the one mode in the project rules (four phases, two bars, efficient machine checks). Phase 1 starts as soon as the planner orders the tasks.
