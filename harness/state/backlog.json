@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-03T09:01:20.214Z",
+  "updated": "2026-12-03T09:01:55.209Z",
   "phases": [
     {
       "id": "P0",
@@ -29241,7 +29241,7 @@
       "id": "P2-770",
       "phase": "P2",
       "title": "Golden street cost measured once: the nine finish views and the walk and drive route, by day and night",
-      "desc": "GOLDEN STREET FINISH FREEZE (RP-159, harness/design/GOLDEN_FINISH_PLAN.md, audit 2026-12-02 changes 10 and 13). Golden corridor x 0.660 to 0.740 km, y 4.620 to 4.800 km plus the Chowk mouth. Owner 2026-12-02 on the Mac: 'Keep them open'. So the cost is measured once, at the end, in the quietest window the day gives, and reported with the sign-off; it is not a gate. Folds P2-458 (corridor vehicle cost), P2-533 (suv_street_drive p95) and the cost lines left open by P2-744, P2-745, P2-760 and P2-761 (surface sets on and off). A line over budget names its first lever; the fix is the first work after the sign-off unless the owner says otherwise. Pillar: The city opens up.  ELEMENT FINISH (RP-166, harness/design/ELEMENT_FINISH_PLAN.md): runs after the last element of both lanes (each element's planning task adds its rollout here). Each element's rollout prints its own cost line with the load; this task is still the one quiet measure for the sign-off.  RP-166 (2026-12-03): this run was already going when the element plan replaced the finish plan. Its numbers are the baseline before the elements; the after measure is P2-817.",
+      "desc": "GOLDEN STREET FINISH FREEZE (RP-159, harness/design/GOLDEN_FINISH_PLAN.md, audit 2026-12-02 changes 10 and 13). Golden corridor x 0.660 to 0.740 km, y 4.620 to 4.800 km plus the Chowk mouth. Owner 2026-12-02 on the Mac: 'Keep them open'. So the cost is measured once, at the end, in the quietest window the day gives, and reported with the sign-off; it is not a gate. Folds P2-458 (corridor vehicle cost), P2-533 (suv_street_drive p95) and the cost lines left open by P2-744, P2-745, P2-760 and P2-761 (surface sets on and off). A line over budget names its first lever; the fix is the first work after the sign-off unless the owner says otherwise. Pillar: The city opens up.   RP-166 (2026-12-03): this run was already going when the element plan replaced the finish plan. Its numbers are the baseline before the elements; the after measure is P2-817.",
       "accept": [
         "golden_pd01_frame_day and golden_pd01_frame_night: p95 per view printed with the machine load (signed lines 10.0 ms warn, 12.0 fail)",
         "golden_pd01_corridor_day and golden_pd01_corridor_night: walk and drive p95 printed with the load",
