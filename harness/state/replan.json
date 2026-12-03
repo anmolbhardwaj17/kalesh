@@ -2236,6 +2236,18 @@
       "text": "Apply the Fable flow audit and world plan (harness/design/audits/2026-12-03_FLOW_AUDIT_AND_WORLD_PLAN.md): enforcement fixes and the world-first task order (owner 2026-12-03)",
       "at": "2026-12-03T13:01:04.137Z",
       "status": "open"
+    },
+    {
+      "id": "RP-173",
+      "msg": "mmx7lm0l8",
+      "text": "also i wanna know is this the proper way to go? because we discussed cp to be done but is that a good way , becasue now i see things have chnaged, whats the next plan man tell in pahses properly, also i hope ruels for this new flow will be made properly so system follows onces finalized",
+      "at": "2026-12-03T13:38:24.442Z",
+      "status": "done",
+      "done": {
+        "at": "2026-12-03T13:38:24.442Z",
+        "by": "orchestrator",
+        "note": "Mode FOUR PHASE WORLD PLAN in project rules and decisions.md"
+      }
     }
   ]
 }
