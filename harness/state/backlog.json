@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-03T12:32:57.025Z",
+  "updated": "2026-12-03T12:33:00.997Z",
   "phases": [
     {
       "id": "P0",
@@ -30154,7 +30154,8 @@
         "The prop stands on the ground at real scale against the kit reference figure, nothing floating or sunk"
       ],
       "deps": [
-        "P2-796"
+        "P2-796",
+        "P2-863"
       ],
       "agent": "builder",
       "priority": 2,
