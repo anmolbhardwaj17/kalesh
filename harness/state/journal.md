@@ -2460,3 +2460,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-03 19:04 mentor message mmx7lj9kx handled (triage answer): Answered in the terminal; recorded for the RP-172 replan.
 - 2026-12-03 19:04 mentor message mmx7ljcah handled (triage answer): Answered in the terminal; recorded for the RP-172 replan.
 - 2026-12-03 19:04 mentor message mmx7ljesr handled (triage answer): Answered in the terminal; recorded for the RP-172 replan.
+- 2026-12-03 19:05 [P2-943] added: rig/crowd under 65 MB: move the weight 0 bench rows and their clip files out of the street folder (type system)
