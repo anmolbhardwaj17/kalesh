@@ -2596,3 +2596,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-03 19:51 [P2-944] done: next --lane for cp-trial, blender, world, people; plan order before bug-first inside a lane; LANE_WAITING; lane_tag_rp172.mjs tags the 140 rp172 tasks. Verified: lanes_rp172 and partials tests 16/16, typecheck green, full npm test green (19 min).
 - 2026-12-03 19:51 [P2-945] tagged: lane world, look auto
 - 2026-12-03 19:51 [P2-946] tagged: lane world, look false
+- 2026-12-03 19:51 [P2-947] tagged: lane world, look false
