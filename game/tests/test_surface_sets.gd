@@ -178,6 +178,22 @@ func test_ground_off_changes_nothing() -> void:
 		t.ok(uniforms.has("sets_on") and uniforms.has("set_albedo"), "%s has the sets uniforms (it compiled)" % pair[1].get_file())
 
 
+## (P2-998) the kerb reads the cement render scan by default: its road look material is on the sets variant (the plain
+## road_b kerb read 0.0102 near detail at the CP footpath view, under the audit's flat line 0.0105, once its neighbours
+## read the ground scans), and the road body reads layer CEMENT in the kerb branch; --surfaces=off keeps road_b.
+func test_the_kerb_reads_the_cement_scan() -> void:
+	var RoadLook: GDScript = load("res://render/road_look.gd")
+	Sets.force(-1)
+	var k: ShaderMaterial = RoadLook.new(false).material("kerb", Color(0.6, 0.6, 0.6))
+	t.ok(k.get_shader_parameter("surface") == 5 and k.shader.resource_path.ends_with("road_sets_b.gdshader"), "default: the kerb is on road_sets_b (%s)" % k.shader.resource_path)
+	Sets.force(0)
+	var off: ShaderMaterial = RoadLook.new(false).material("kerb", Color(0.6, 0.6, 0.6))
+	t.ok(off.shader.resource_path.ends_with("road_b.gdshader"), "off: the kerb keeps road_b")
+	Sets.force(-1)
+	var road := FileAccess.get_file_as_string("res://render/shaders/road_b.gdshaderinc")
+	t.ok(road.contains("ss_read(%d, kq," % Sets.CEMENT), "the kerb reads layer CEMENT in its own frame")
+
+
 ## (P2-745) a Texture2DArray takes layers of one format only: every set's map compresses to the same format as the
 ## first wall set's (a ground scan that compressed otherwise left the arrays unmade: "All images must share the same
 ## format").

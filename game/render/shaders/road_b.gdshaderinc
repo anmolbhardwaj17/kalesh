@@ -735,6 +735,25 @@ void fragment() {
 		float hole = chips(sp + 9.1, 0.014, 0.07, fp);
 		base *= 1.0 + (pore * 0.32 + sand * 0.2) * near;
 		base *= 1.0 - 0.45 * hole;
+		// (P2-998: the CP footpath view read the kerb at 0.0102 near detail against the flat line 0.0105, its grain all
+		// procedural) the cast concrete's own face from the scanned cement render set (surface_sets.gd CEMENT, layer 4)
+		// within 30 m: its light as a ratio to its mean, lifted 1.6 times, each stone its own patch of the scan; the
+		// paint coat takes it at 0.6 (the pores show through the enamel). The variant without sets keeps the procedural.
+		vec3 k_scan = vec3(1.0);
+#ifdef SURF_SETS
+		vec2 kq = vec2(sp.x, face ? -v_w.y : sp.y);
+		vec2 kqdx = dFdx(kq);
+		vec2 kqdy = dFdy(kq);
+		if (sets_on > 0.5 && dist < 30.0) {
+			vec3 k_alb = vec3(1.0);
+			vec3 k_nts = vec3(0.0, 0.0, 1.0);
+			vec3 k_orm = vec3(1.0);
+			ss_read(4, kq, kqdx, kqdy, 0.0, fract(stone * 0.618), false, k_alb, k_nts, k_orm);
+			vec3 kr = max(1.0 + (ss_coat(vec3(1.0), k_alb, 4, 0.25) - 1.0) * 1.6, vec3(0.3));
+			k_scan = mix(vec3(1.0), kr, 1.0 - smoothstep(18.0, 30.0, dist));
+		}
+#endif
+		base *= k_scan;
 		if (painted) {
 			// (P2-083 fix round, the ITO median and the tunnel: a stone either black or light with a step at the joint read
 			// as crisp, stair-stepped bands.) The paint's edge is a brushed line: it wanders a centimetre or two along the
@@ -760,6 +779,7 @@ void fragment() {
 			// dust and grit caught in it (they carry the detail on the black stones, where tone alone cannot)
 			pc *= 1.0 + (pore * 0.2 + sand * 0.1 + (n2(vec2(ks * 9.0, sp.y * 140.0)) - 0.5) * 0.14) * near;
 			pc *= 1.0 - 0.3 * hole;
+			pc *= mix(vec3(1.0), k_scan, 0.6);
 			float fleck = chips(sp + 31.7, 0.012, 0.1 + 0.12 * wear, fp);
 			pc = mix(pc, DUST * 0.9, fleck * 0.55);
 			c = mix(pc, base * 0.9, chip);

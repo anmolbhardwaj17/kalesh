@@ -113,3 +113,23 @@ describe('lookdev command line', () => {
     expect(r.stderr).toMatch(/not an asset library prop kind/);
   });
 });
+
+// P2-830: a Blender bake id and the light calibration switch.
+describe('lookdev bake ids', async () => {
+  const { kindOf, bakeOf } = await import('./lookdev_lib.mjs');
+  it('a bake id names its kind and wear state', () => {
+    expect(kindOf('handcart__bake_used')).toBe('handcart');
+    expect(kindOf('barricade_water_red__bake')).toBe('barricade_water_red');
+    expect(kindOf('handcart')).toBe('handcart');
+    expect(bakeOf('bollard_striped__bake_old')).toEqual({ kind: 'bollard_striped', state: 'old' });
+    expect(bakeOf('handcart__bake')).toEqual({ kind: 'handcart', state: '' });
+    expect(bakeOf('handcart__bake_shiny')).toBe(null);
+    expect(bakeOf('handcart')).toBe(null);
+  });
+  it('a bake id parses with --light-cal', () => {
+    const o = parseLookdevArgs(['handcart__bake_used', '--compare', 'handcart', '--light-cal']);
+    expect(o.ok).toBe(true);
+    expect(o.lightCal).toBe(true);
+    expect(o.id).toBe('handcart__bake_used');
+  });
+});

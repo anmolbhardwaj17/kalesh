@@ -17,6 +17,10 @@ One game run (shoot.mjs, the heavy lock), then the sheet:
   --out <file.jpg>     the sheet path (default above)
   --light-cal          the light calibration on (game arg --light-cal=on, P2-831): the sheet says light rig: calibrated
   --sheet-only         no game run: draw the sheet again from the shots already taken
+
+A Blender bake (P2-830, tools/assets/blender_bake.mjs) is the id <kind>__bake (the baked glb's own maps) or
+<kind>__bake_<new|used|old> (with a wear state), drawn from harness/reports/blender_bake/<kind>/; old beside new:
+  node tools/look/lookdev.mjs handcart__bake_used --compare handcart --light-cal
   --help               this text`;
 
 const VALUE_FLAGS = ['photo', 'compare', 'size', 'date', 'out'];
@@ -127,3 +131,14 @@ export function sizeFor(id, propsStreet, override = null) {
 export const shotName = (asset, light, view) => `lookdev_${asset}_${light}_${view}`;
 
 export const xmlEscape = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' }[c]));
+
+// (P2-830) The library kind of an asset id: a Blender bake id <kind>__bake[_<state>] names its kind.
+export const BAKE_RE = /^([a-z0-9_]+?)__bake(?:_(new|used|old))?$/;
+export function kindOf(id) {
+  const m = BAKE_RE.exec(String(id));
+  return m ? m[1] : String(id);
+}
+export function bakeOf(id) {
+  const m = BAKE_RE.exec(String(id));
+  return m ? { kind: m[1], state: m[2] || '' } : null;
+}

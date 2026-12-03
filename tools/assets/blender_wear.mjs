@@ -67,6 +67,11 @@ export const WEAR_KINDS = {
     metal_painted_dark: { bare: '#8e8b85', rough: 0.7, bare_rough: 0.45 },
     plastic_moulded: { bare: '#b9b4aa', rough: 0.6, bare_rough: 0.75 },
   },
+  // (P2-830) roto-moulded plastic does not chip to another colour: a scuff is the same red, sun-faded and dulled
+  barricade_water_red: {
+    plastic_moulded: { bare: '#c98a7e', rough: 0.6, bare_rough: 0.78 },
+    print_sign: { bare: '#d8d2c6', rough: 0.5, bare_rough: 0.8 },
+  },
 };
 
 /**
@@ -74,7 +79,7 @@ export const WEAR_KINDS = {
  * far as the curvature does: a 4 mm reach on a handcart's 4 mm arris is a 1 px line at 3 m, while a thela's green
  * paint is chipped back a centimetre or two along every arris (Street View 04 of Netaji Subhash Marg, 2025-10).
  */
-export const WEAR_CURV_M = { handcart: 0.015 };
+export const WEAR_CURV_M = { handcart: 0.015, barricade_water_red: 0.012 };
 
 /** The material table of a kind for the Blender job: every material of the glb gets an entry. */
 export function wearMaterials(kind, materialNames) {
