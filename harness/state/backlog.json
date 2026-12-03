@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-02T23:40:06.423Z",
+  "updated": "2026-12-03T00:05:10.738Z",
   "phases": [
     {
       "id": "P0",
@@ -15275,7 +15275,8 @@
       "attempts": 1,
       "notes": [
         "From P2-163 (harness/reports/render_ab/golden_baseline.json): day views clean at load 5, worst p95 10.19 ms, median 8.35, 314 to about 1,600 draw calls; dusk worst 13.19 and night worst 15.95 ms NOT JUDGED (load spiked to 13.7 and 40.6 from the car import). Corridor drive and walk 8.1 to 9.6 ms by day and night. Before tuning: rerun golden_pd01_frame_dusk and _night in a quiet window (pause the car lane for that run). If night stays over 12 ms it is a blocker for the judge: fix it here. Over-line sub-lines: people GPU cost at pd01_crossing_chowk dusk 0.916 ms against 0.6; golden_pd01_vehicle_cost 0.75 against 0.4 and city_dressing_busiest 0.624 against 0.5 (both not judged); props_street_cost 0.152 ok.",
-        "From P2-792: golden_pd01_people_dusk pd01_market_fp_n 26 crowd plus 22 sellers, floor 30 (sellers now counted apart). Balance pass line."
+        "From P2-792: golden_pd01_people_dusk pd01_market_fp_n 26 crowd plus 22 sellers, floor 30 (sellers now counted apart). Balance pass line.",
+        "From P2-792 round 3: golden_pd01_people pd01_market_fp_n median 26 against floor 25 by day (first sample 23 each run); keep medians clear of floors."
       ],
       "created": "2026-11-21T16:13:59.556Z",
       "model": "opus",
