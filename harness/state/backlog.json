@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-03T13:45:54.263Z",
+  "updated": "2026-12-03T13:45:57.857Z",
   "phases": [
     {
       "id": "P0",
@@ -30487,7 +30487,8 @@
       "attempts": 0,
       "notes": [
         "From P2-793 critic (2026-12-03): hair rows 6.75 to 7.13, crowd_man_a and crowd_woman_a 7.00, every wear line 6.5. Left: flyaway strand cards on side_part, kid, bob, f_kid; break the root gloss on braid and f_kid crowns; strand texture on the bun; soften the hairline; dark blotches on an elder's cheeks and neck (hair_close_front 3).",
-        "From P2-804 round 2 critic (crowd_man_a 6.5, 3 and 10 m): hem and sandal dust must read at 3 m (raise contrast and height), crease and sweat lines at waist and seat; waist and back folds must hold at 3 m; a hatched dotted relief patch at the hip side and lower back at 1.5 m (check kurta normal and AO maps); weave or print variation; night contact shadow under the feet; the photo's vest or second layer; stiff hands and far arm."
+        "From P2-804 round 2 critic (crowd_man_a 6.5, 3 and 10 m): hem and sandal dust must read at 3 m (raise contrast and height), crease and sweat lines at waist and seat; waist and back folds must hold at 3 m; a hatched dotted relief patch at the hip side and lower back at 1.5 m (check kurta normal and AO maps); weave or print variation; night contact shadow under the feet; the photo's vest or second layer; stiff hands and far arm.",
+        "RP-172 held (owner 2026-12-03: \"Pause people looks (Recommended)\"): people look rounds pause behind the golden street refinement (P2-863); people stay as they look today. Lane people (paused)."
       ],
       "created": "2026-12-03T08:58:04.976Z",
       "type": "look",
