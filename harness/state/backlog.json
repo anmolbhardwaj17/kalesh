@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-03T17:50:43.137Z",
+  "updated": "2026-12-03T17:50:46.757Z",
   "phases": [
     {
       "id": "P0",
@@ -11151,7 +11151,7 @@
       ],
       "created": "2026-11-16T04:28:11.636Z",
       "model": "opus",
-      "order": 120,
+      "order": 130,
       "type": "map",
       "lane": "world"
     },
@@ -20813,7 +20813,7 @@
       "model": "opus",
       "type": "map",
       "lane": "world",
-      "order": 40
+      "order": 30
     },
     {
       "id": "P2-476",
@@ -34099,7 +34099,7 @@
       "notes": [],
       "created": "2026-12-03T12:52:33.090Z",
       "type": "bug",
-      "order": 60,
+      "order": 50,
       "lane": "world"
     },
     {
@@ -34124,7 +34124,7 @@
       "notes": [],
       "created": "2026-12-03T13:35:37.089Z",
       "type": "system",
-      "order": 50,
+      "order": 40,
       "lane": "world"
     },
     {
@@ -34487,7 +34487,7 @@
       "notes": [],
       "created": "2026-12-03T13:42:29.896Z",
       "type": "tooling",
-      "order": 20,
+      "order": 10,
       "lane": "world"
     },
     {
@@ -34510,7 +34510,7 @@
       "notes": [],
       "created": "2026-12-03T13:42:29.896Z",
       "type": "tooling",
-      "order": 30,
+      "order": 20,
       "lane": "world"
     },
     {
@@ -34538,7 +34538,7 @@
       "notes": [],
       "created": "2026-12-03T13:42:29.896Z",
       "type": "system",
-      "order": 70,
+      "order": 60,
       "lane": "world"
     },
     {
@@ -35032,7 +35032,7 @@
       "notes": [],
       "created": "2026-12-03T13:42:29.899Z",
       "type": "content",
-      "order": 300,
+      "order": 70,
       "lane": "world"
     },
     {
@@ -35897,7 +35897,8 @@
       "notes": [],
       "created": "2026-12-03T17:50:32.692Z",
       "type": "planner",
-      "lane": "world"
+      "lane": "world",
+      "order": 120
     }
   ]
 }

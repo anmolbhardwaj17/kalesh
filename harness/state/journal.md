@@ -2783,3 +2783,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-03 23:18 [P2-1001] start (attempt 1): Wear round 2 on the three proof props: dust veil, tyre scuffs, bollard fade to the photo hue (one round, then road props)
 - 2026-12-03 23:20 [P2-1002] added: Photo boards and size sheets for kit families K7 glass tower and mall, K8 self built brick, K9 heritage wall and ruin (type planner)
 - 2026-12-03 23:20 [P2-1002] tagged: lane world, look auto
+- 2026-12-03 23:20 order set: P2-956, P2-957, P2-475, P2-943, P2-942, P2-958, P2-975, P2-952, P2-953, P2-954, P2-955, P2-1002, P2-213
