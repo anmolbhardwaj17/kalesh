@@ -5,7 +5,8 @@
 //   family         harness/data/zones.json districtZones (the block's zone) -> harness/data/areas/families.json zones
 //   buildings      game/world/tiles_city/index.json (the set of each of the 2,000 world tiles) and the `buildings`,
 //                  `lanes` and `materials` of that set's own index (tiles/ for pilot and rim, tiles_frame/ for frame
-//                  and framerim): P2-475's masses move it
+//                  and framerim), plus the plain masses of game/world/tiles_frame/masses/index.json on a frame tile
+//                  (P2-475, while their bake hash is the frame set's)
 //   props          tiles/dress/<id>.json and tiles/plots/<id>.json (and the same folders under tiles_frame/ once a frame
 //                  dressing exists), kinds judged by the asset library's maker class and look-dev lock
 //   roof modules   game/data/layers/tiles/<id>.json (the placed facade and roof modules of a tile)
@@ -308,9 +309,14 @@ export async function loadInputs(root) {
   const fm = Object.fromEntries(frame.tiles.map((t) => [t.id, t]));
   const tiles = {};
   const list = city.tiles.length ? city.tiles : frame.tiles.map((t) => ({ id: t.id, set: pm[t.id] ? 'pilot' : 'frame' }));
+  // (P2-475) the frame's plain masses (tools/bake/areas/masses.mjs, next to the frame set) count as buildings of a
+  // frame tile while they stand on this frame bake
+  const masses = J('game', 'world', 'tiles_frame', 'masses', 'index.json');
+  const massCount = masses && masses.bakeHash === frame.bakeHash ? masses.tiles || {} : {};
   for (const t of list) {
-    const src = t.set === 'pilot' || t.set === 'rim' ? pm[t.id] : fm[t.id];
-    tiles[t.id] = { set: t.set, buildings: src?.buildings || 0, lanes: src?.lanes || 0, materials: src?.materials || [] };
+    const fromFrame = !(t.set === 'pilot' || t.set === 'rim');
+    const src = fromFrame ? fm[t.id] : pm[t.id];
+    tiles[t.id] = { set: t.set, buildings: (src?.buildings || 0) + (fromFrame ? massCount[t.id] || 0 : 0), masses: fromFrame ? massCount[t.id] || 0 : 0, lanes: src?.lanes || 0, materials: src?.materials || [] };
   }
   const props = {};
   const fromPilot = (id) => ['pilot', 'rim'].includes(tiles[id]?.set);

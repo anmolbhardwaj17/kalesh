@@ -82,11 +82,11 @@ describe('road set checks', () => {
 
   it('finds a class without a row, a missing kind, a bad task, an unknown code kind and a bad licence', () => {
     const d = doc();
-    delete (d.classes.residential.kinds as Partial<Record<RoadSetKind, Placement>>).bin;
+    delete (d.classes.residential!.kinds as Partial<Record<RoadSetKind, Placement>>).bin;
     d.kinds.lamp.blender_task = 'P2-999' as RoadSetDoc['kinds']['lamp']['blender_task'];
     d.kinds.cone.code_kind = 'nothing';
     d.make_order.tasks = ['P2-842'];
-    d.photos.p.lic = 'All rights reserved' as RoadSetDoc['photos']['p']['lic'];
+    d.photos.p!.lic = 'All rights reserved' as RoadSetDoc['photos']['p']['lic'];
     const out = checkRoadSet(d, { ...opts, classes: [...opts.classes, 'tertiary'] });
     expect(out).toContain('class tertiary: no row');
     expect(out).toContain('class residential: no entry for bin');
@@ -98,9 +98,9 @@ describe('road set checks', () => {
 
   it('finds bad numbers, a placement with no photo or basis, and a follow of a kind the class lacks', () => {
     const d = doc();
-    d.classes.primary.kinds.lamp = { mode: 'line', every_m: 0, side: 'both', off_kerb_m: 0.5, basis: 'practice', photo: 'p' };
-    d.classes.primary.kinds.bin = { mode: 'line', every_m: 80, side: 'both', off_kerb_m: 0.5 };
-    d.classes.primary.kinds.cables = { mode: 'follow', of: 'electric_pole', bundles: 2, basis: 'photo', photo: 'p' };
+    d.classes.primary!.kinds.lamp = { mode: 'line', every_m: 0, side: 'both', off_kerb_m: 0.5, basis: 'practice', photo: 'p' };
+    d.classes.primary!.kinds.bin = { mode: 'line', every_m: 80, side: 'both', off_kerb_m: 0.5 };
+    d.classes.primary!.kinds.cables = { mode: 'follow', of: 'electric_pole', bundles: 2, basis: 'photo', photo: 'p' };
     const out = checkRoadSet(d, opts);
     expect(out.some((s) => s.startsWith('class primary lamp: every_m 0'))).toBe(true);
     expect(out).toContain('class primary bin: no basis');
