@@ -2455,3 +2455,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-03 18:26 [P2-824] start (attempt 1): People cost now: rig/crowd and the crowd frame cost measured at pd01_crossing_chowk, the levers named
 - 2026-12-03 18:31 replan RP-172 from note mmx7kc99c: open
 - 2026-12-03 18:31 mentor message mmx7kc99c handled (triage direction): Fable audit running: is the new flow enforced or only written, honest ETAs, and a world-first order (whole map at a good common level soon, area details later) checked against how studios sequence an open world.
+- 2026-12-03 18:37 [P2-823] done: Blender bake tool: one command bakes normal, occlusion, curvature, position and albedo onto the game mesh and writes a glb the intake judges; proven on bollard_striped (420k onto 272 tris, 43 s). vitest 13 of 13; full npm test green (3281 and 673). PR merged.
