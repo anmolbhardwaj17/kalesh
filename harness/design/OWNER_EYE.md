@@ -21,6 +21,14 @@ Every builder brief for a look task, every verifier and every look audit reads t
 - Wall colours come from the area photos. Bright colours only where the photos show them; in the old city, colour is on goods and signs, walls are dusty.
 - Famous places keep their own style (the Pragati Maidan tunnel wall art, India Gate, CP whitewash colonnades). A generic version fails.
 
+## How assets are made (owner 2026-12-03)
+- Every new or changed asset passes the look-dev stage before it is placed: fixed lights (noon sun, open shade, dusk, night under one lamp), a grey ball, a colour chart, a scale figure and its dated photo beside; base colour within 30 to 240 sRGB. Colour is never tuned to one street frame.
+- Wear, dirt, rust and stains come with the asset: baked from its own shape in Blender with CC0 or CC-BY scans and decals, plus a contact set (ground stain, contact shadow, wall foot band) placed with every instance. Never shader noise added in the street.
+- Things that repeat across Delhi (street props, shop fronts, facade pieces, vehicles, trees) are modelled in Blender through the bake path; code only places them by rules and checks them once in place.
+- Crowd people are judged at 3 m and 10 m; only the three lead characters at 1.5 m.
+- A new making method is proven in the Connaught Place trial first and comes to the golden street only after the owner likes it side by side. Work already done on the golden street is not restarted.
+- Match how Watch Dogs 2 and GTA V are made (kits, look-dev, baked wear, rule placement, dressing and lighting passes, life and roofs for the air view). Skipping a step they take is a fault, because the quality will not match later.
+
 ## Detail and wear
 - Delhi houses have balcony grilles and railings, roof parapets with railings, gate and window grilles, and outside stairs.
 - Scripts per board follow the place and trade: Hindi only, English only, Urdu only, or two together where real boards do (old city Hindi, near Jama Masjid Urdu, GB Road and Paharganj mostly English, CP English); never all three by default (2026-11-14).
