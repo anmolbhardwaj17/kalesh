@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-03T13:47:53.076Z",
+  "updated": "2026-12-03T13:47:56.904Z",
   "phases": [
     {
       "id": "P0",
@@ -20797,8 +20797,7 @@
         "One coordinate system: a known place lands at its projected position, north is up and -Z, nothing is mirrored (coordinate test green)"
       ],
       "deps": [
-        "P2-474",
-        "P2-375"
+        "P2-951"
       ],
       "agent": "builder",
       "priority": 3,
