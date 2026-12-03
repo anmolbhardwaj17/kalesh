@@ -456,7 +456,9 @@ static func material(kind: String) -> Material:
 ## darkness a mark keeps at its heart), tint}. ground_soft: oil, spills, asphalt patches, the wet gutter (batch 1 drew
 ## them half seen through at 0.5, which still read as hard-edged black cards, and at night as unlit cards on a lit road);
 ## ground_dark: a dirty brown break (at 0.3 and 0.9 alpha the Chowk crack read as a black scribble).
-const SOAK := {"ground_soft": {"strength": 0.6, "tint": Color(1.0, 0.96, 0.92)}, "ground_dark": {"strength": 0.55, "tint": Color(1.0, 0.86, 0.74)}}
+## (P2-797, ground bench g1 at 1.5 m by night: the oil and spills kept a crisp edge, an eased alpha three mips down is
+## under 2 cm of a 461 px/m cell) blur: the mip bias of the eased edge; 4.5 is about 5 cm, the cracks keep a narrow one.
+const SOAK := {"ground_soft": {"strength": 0.5, "tint": Color(1.0, 0.96, 0.92), "blur": 4.5}, "ground_dark": {"strength": 0.55, "tint": Color(1.0, 0.86, 0.74), "blur": 3.0}}
 const GROUND_SHADER := preload("res://world/kits/wear_ground.gdshader")
 
 
@@ -468,6 +470,7 @@ static func ground_material(kind: String) -> ShaderMaterial:
 	m.shader = GROUND_SHADER
 	m.set_shader_parameter("albedo_tex", load(GROUND_DIR + "albedo.webp"))
 	m.set_shader_parameter("strength", float(k.strength))
+	m.set_shader_parameter("edge_blur", float(k.get("blur", 3.0)))
 	var c: Color = k.tint
 	m.set_shader_parameter("tint", Vector3(c.r, c.g, c.b))
 	var fade: Array = recipe().get("fade_m", [45.0, 55.0])

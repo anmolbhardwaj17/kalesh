@@ -964,10 +964,24 @@ void fragment() {
 		vec3 nts = vec3(0.0, 0.0, 1.0);
 		vec3 orm = vec3(1.0);
 		ss_read(set_ground, p, vec2(ss_qdx.x, -ss_qdx.y), vec2(ss_qdy.x, -ss_qdy.y), smoothstep(0.45, 0.55, lib_vn(p * 0.21 + 5.0)), 0.0, true, alb, nts, orm);
-		col = mix(col, ss_coat(col, alb, set_ground, 0.5), ss_g);
+		vec3 ss_c = ss_coat(col, alb, set_ground, 0.5);
+		// (P2-797, ground bench g1 and g4: the scan's joints were clean dark lines on the pavers and pale cream mortar on
+		// the sandstone, where the photos show grey street dust packed into them) a joint or pit is where the scan's light
+		// falls well off the tone it lies on (dark grooves, or the Chowk's pale mortar): grey dust fills it
+		float ss_r = dot(ss_c, vec3(0.2126, 0.7152, 0.0722)) / max(dot(col, vec3(0.2126, 0.7152, 0.0722)), 1e-4);
+		float ss_jt = max(smoothstep(0.8, 0.5, ss_r), smoothstep(1.1, 1.3, ss_r));
+		ss_c = mix(ss_c, vec3(dot(col, vec3(0.2126, 0.7152, 0.0722))) * vec3(0.98, 0.96, 0.92) * 1.12, ss_jt * (0.4 + 0.3 * wear));
+		col = mix(col, ss_c, ss_g);
 		ss_n = ss_perturb_ground(n, nts, ss_g);
 		h *= 1.0 - 0.7 * ss_g;
 		ss_on = true;
+	}
+	// (P2-797) a ground set's paving top carries a film of the road's grey dust in patches a metre or two across, at
+	// every distance (the market walk of Street View 03 reads pale dust grey in sun, not brick red)
+	if (sets_on > 0.5 && set_ground >= 0 && top) {
+		float dpat = smoothstep(0.3, 0.75, lib_fbm(p * 0.17 + 51.0) + (lib_vn(p * 1.7 + 5.0) - 0.5) * 0.2);
+		vec3 dg = vec3(dot(col, vec3(0.2126, 0.7152, 0.0722))) * vec3(1.02, 1.0, 0.95) * 1.05;
+		col = mix(col, dg, (0.22 + 0.35 * dpat) * (0.5 + 0.5 * wear));
 	}
 #ifdef LIB_TRIM
 	// the sheet's colour under the library's wear passes (their shade over the plain tone, held near 1)

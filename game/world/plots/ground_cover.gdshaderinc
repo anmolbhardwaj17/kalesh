@@ -223,6 +223,8 @@ void fragment() {
 	vec2 ss_dx = dFdx(xz);
 	vec2 ss_dy = dFdy(xz);
 	float ss_near = sets_on > 0.5 ? 1.0 - smoothstep(30.0, 45.0, dist) : 0.0;
+	// (P2-797) the scan's joints and pits: where its light falls well under the even tone it was laid on
+	float ss_j = 0.0;
 #endif
 	float near = 1.0 - smoothstep(60.0, 160.0, dist);
 	int code = 0;
@@ -308,7 +310,9 @@ void fragment() {
 		if (ss_near > 0.0 && surface == 2 && code != 6) {
 			ss_f = ss_near;
 			vec3 even = mix(lin(vec3(0.55, 0.54, 0.51)), lin(vec3(0.565, 0.465, 0.43)), band) * (0.88 + mid * 0.24);
-			col = mix(col, gc_set(7, xz, ss_dx, ss_dy, even, 0.5, ss_nts, ss_orm), ss_f);
+			vec3 sc7 = gc_set(7, xz, ss_dx, ss_dy, even, 0.5, ss_nts, ss_orm);
+			ss_j = smoothstep(0.8, 0.5, luma(sc7) / max(luma(even), 1e-4));
+			col = mix(col, sc7, ss_f);
 			jm *= 1.0 - ss_f;
 		}
 #endif
@@ -438,7 +442,11 @@ void fragment() {
 			ss_f = ss_near;
 			vec3 cc_even = mix(lin(vec3(0.62, 0.55, 0.52)), lin(vec3(0.6, 0.56, 0.54)) * (0.94 + mid * 0.1), polish * 0.4);
 			vec3 even = mix(cc_even, mix(red_a, red_b, 0.5), walk);
-			col = mix(col, gc_set(8, xz, ss_dx, ss_dy, even, 0.5, ss_nts, ss_orm), ss_f);
+			vec3 sc8 = gc_set(8, xz, ss_dx, ss_dy, even, 0.5, ss_nts, ss_orm);
+			// (the Chowk scan's joints are a pale cream mortar, its pits dark: dust greys both)
+			float r8 = luma(sc8) / max(luma(even), 1e-4);
+			ss_j = max(smoothstep(0.8, 0.5, r8), smoothstep(1.1, 1.3, r8));
+			col = mix(col, sc8, ss_f);
 			jm *= 1.0 - ss_f;
 		}
 #endif
@@ -510,10 +518,22 @@ void fragment() {
 		vec4 t = layer(xz, 3.0, L_CONCRETE);
 		col *= 0.86 + t.r * 0.28;
 		jm = pf.x;
-		col = mix(col, col * 0.62, jm * 0.8);
+		// (P2-797: the photo's joints are barely seen, packed with dust; the dust pass below greys them)
+		col = mix(col, col * 0.62, jm * 0.55);
 		// worn soft patches
 		float worn = smoothstep(0.6, 0.75, fb(xz * 0.11 + 4.0));
 		col = mix(col, col * lin(vec3(0.95, 0.93, 0.9)) + lin(vec3(0.5, 0.45, 0.4)) * 0.06, worn * 0.5);
+		// (P2-797, ground bench g5, punch row 45: spotless flags where the photo's court is worn, patched and chipped) a
+		// flag relaid now and then in a newer, greyer stone; corners chipped with dust in the breaks; the red courses
+		// scuffed paler where feet and wheels cross them
+		float relaid = step(0.95, h12(pf.zw + 71.0)) * fade;
+		col = mix(col, lin(vec3(0.56, 0.54, 0.505)) * (0.9 + 0.2 * fb(xz * 2.0 + 9.0)), relaid * 0.6);
+		vec4 pfb = lib_pieces_f(xz, vec2(0.9, 0.6), 0.05, 0.5, gfw);
+		float chip = pfb.x * (1.0 - pf.x) * smoothstep(0.6, 0.74, vn(xz * 6.0 + 29.0)) * fade;
+		col = mix(col, col * 0.7 + lin(vec3(0.52, 0.5, 0.47)) * 0.14, chip * 0.75);
+		jm = max(jm, chip * 0.5);
+		float scuff = frame * smoothstep(0.45, 0.7, fb(xz * 0.4 + 83.0));
+		col = mix(col, lin(vec3(0.6, 0.57, 0.54)), scuff * 0.35);
 	} else if (kind == 8) {
 		// a pump forecourt: cast concrete slabs with dark oil stains
 		col = flagged(xz, vec2(4.0, 4.0), lin(vec3(0.6, 0.59, 0.56)), lin(vec3(0.55, 0.54, 0.52)), lin(vec3(0.3, 0.3, 0.29)), 2.4, gfw, jm);
@@ -593,6 +613,21 @@ void fragment() {
 		jm *= 1.0 - lot;
 		rough = mix(rough, 0.86 - oil * 0.25, lot);
 	}
+	// (P2-797, ground bench g1, g4, g5; owner 2026-12-03 "proper duat stains": clean joints and faces where the dated
+	// photos show grey dust packed in every joint and a pale film over the walk) the road's grey dust in the joints (the
+	// scan's occlusion finds them within 45 m, the drawn joints past it) and a soft film in patches a metre or two across,
+	// heavier in the old city; grey, never brown, so the red pavers and the sandstone read dusted, not repainted
+	if (kind == 2 || kind == 9 || kind == 10) {
+		float crev = jm;
+#ifdef SURF_SETS
+		crev = max(crev, max(ss_j, smoothstep(0.92, 0.62, ss_orm.r)) * ss_f);
+#endif
+		vec3 dgrey = lin(vec3(0.56, 0.545, 0.515)) * (0.92 + 0.16 * fb(xz * 3.0 + 17.0));
+		float dz = 0.5 + 0.5 * wear;
+		col = mix(col, dgrey * 0.8, clamp(crev, 0.0, 1.0) * 0.65 * dz);
+		float patchy = smoothstep(0.3, 0.75, fb(xz * 0.17 + 51.0) + (vn(xz * 1.7 + 5.0) - 0.5) * 0.2);
+		col = mix(col, dgrey * (0.92 + 0.12 * mid), (0.18 + 0.32 * patchy) * dz * (1.0 - lot));
+	}
 	// dirt in bands: at the kerb (a dusty grey-brown line, thicker in places), at the foot of the walls
 	float kerb_band = 1.0 - smoothstep(0.25, 0.9 + mid * 0.8, road_d + (n1 - 0.5) * 0.35);
 	// a street paved from wall to wall has no kerb: its own faces read 0 to the road edge
@@ -653,11 +688,16 @@ void fragment() {
 	spot *= 1.0 - smoothstep(0.25, 0.5, sfp);
 	// (P2-754, punch row 70: red specks on the open paving read as blood) paan is a dull rust-brown dried into the stone,
 	// spat at the walls, the kerb and stair feet, not in the open: away from them a spot is gum or oil
-	bool paan = h12(sc + 4.0) >= 0.5 && (kind == 3 || kind == 0 || kind == 9) && h12(sc + 6.0) < max(kerb_band, wall_band);
+	// (P2-797: the market footway too, at the kerb and the shop steps)
+	bool paan = h12(sc + 4.0) >= 0.5 && (kind == 3 || kind == 0 || kind == 9 || kind == 2) && h12(sc + 6.0) < max(kerb_band, wall_band);
 	vec3 spot_col = paan ? mix(col * 0.55, lin(vec3(0.4, 0.25, 0.18)), 0.55) : col * 0.62;
 	col = mix(col, spot_col, spot * (paan ? 0.7 : 0.7));
 	// litter collects at the kerb and the walls: small bright scraps of plastic and paper
 	float edge = max(kerb_band, wall_band * 0.8);
+	// (P2-797, g5: the photo's forecourt and the Chowk carry white paper scraps out in the open, not only at the edges)
+	if (kind == 9 || kind == 10) {
+		edge = max(edge, 0.22);
+	}
 	// (P2-083 fix round: axis-aligned rectangles of pure red read as debug squares) a scrap is turned its own way,
 	// crumpled at the edge and soft over a pixel or two, dusty, its colour faded in the sun
 	vec2 lc = floor(xz / 0.31);

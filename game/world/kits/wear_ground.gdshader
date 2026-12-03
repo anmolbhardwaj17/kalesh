@@ -15,7 +15,7 @@ uniform vec3 tint = vec3(1.0);
 uniform float edge_lo = 0.06;
 uniform float edge_hi = 0.95;
 // mip bias of the edge's alpha (2.5: about six texels of the cell eased)
-uniform float edge_blur = 2.5;
+uniform float edge_blur = 3.0;
 // the ground tone the atlas marks were keyed against: a mark this bright darkens nothing
 uniform float ground_mid = 0.42;
 // faded out over this band of distance (m), as the alpha marks were
@@ -35,7 +35,10 @@ void fragment() {
 	float soft_a = texture(albedo_tex, UV, edge_blur).a;
 	float lum = dot(t.rgb, vec3(0.299, 0.587, 0.114));
 	float dark = 1.0 - clamp(lum / ground_mid, 0.0, 1.0);
-	float a = smoothstep(edge_lo, edge_hi, min(soft_a, t.a + 0.25)) * mix(0.55, 1.0, dark);
+	// (P2-797, ground bench g1 at 1.5 m: the cap of the sharp alpha plus 0.25 left a step of about 0.4 at the cut line,
+	// so an oil spill on the pavers read as a hard-edged black blot) the eased alpha carries the edge; the sharp one
+	// only trims it a little
+	float a = smoothstep(edge_lo, edge_hi, soft_a * mix(0.85, 1.0, t.a)) * mix(0.55, 1.0, dark);
 	a *= strength * (1.0 - smoothstep(fade_near, fade_far, cam_d));
 	// a darkening of the ground in the mark's tone, its own hue mostly dropped (a cool black card read blue at night)
 	vec3 m = clamp(mix(vec3(lum), t.rgb, 0.3) * tint / ground_mid, vec3(0.0), vec3(1.0));

@@ -310,6 +310,34 @@ void fragment() {
 			track = smoothstep(0.42, 0.12, abs(abs(x) - 0.82)) * (0.55 + 0.45 * n2(vec2(s * 0.25, 1.0 + step(0.0, x))));
 			c *= 1.0 - 0.2 * track * (0.6 + 0.4 * wear);
 		}
+		// (P2-797, ground bench g3, punch rows 72 and 102: no wheel paths, cracks or seams read on the corridor's
+		// carriageway and its patches were flat blots) Netaji Subhash Marg after years of buses: the wheel paths darker
+		// and smoother, hairline cracks wandering along them, some sealed in a band of black bitumen a few centimetres
+		// wide, and trench repairs in newer, darker asphalt with a sealed seam round a ragged edge
+		if (lane && surface == 0 && in_wall && dist < 60.0) {
+			vec2 cfw = fwidth(w);
+			float cq = max(cfw.x, cfw.y);
+			c *= 1.0 - 0.12 * track;
+			float cn = abs(n2(w * 1.1 + 23.0) - 0.5);
+			float reach = smoothstep(0.4, 0.56, n2(w * 0.07 + 41.0)) * (0.45 + 0.55 * track);
+			float crack = (1.0 - smoothstep(0.0, 0.013 + cq * 0.6, cn)) * reach * (1.0 - smoothstep(0.04, 0.1, cq));
+			float sealed = (1.0 - smoothstep(0.018, 0.03 + cq * 0.6, cn)) * reach * step(0.55, n2(w * 0.031 + 7.0));
+			c = mix(c, GRIME * 1.3, sealed * 0.55);
+			c = mix(c, c * 0.4, crack * 0.75);
+			float x0 = UV.x * lane_w;
+			float pid = floor(s / 9.0);
+			float ph = h2(vec2(pid, 5.0 + cl * 3.0 + cr * 7.0));
+			if (ph > 0.55) {
+				vec2 pc = vec2(pid * 9.0 + 2.0 + 5.0 * h2(vec2(pid, 6.0)), 0.6 + (lane_w - 1.2) * h2(vec2(pid, 8.0)));
+				vec2 ph2 = vec2(0.5 + 0.9 * h2(vec2(pid, 9.0)), 0.35 + 0.5 * h2(vec2(pid, 10.0)));
+				vec2 q = abs(vec2(s, x0) - pc) - ph2;
+				float psd = length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - 0.06 + 0.04 * (n2(w * 6.0 + 2.0) - 0.5) + 0.02 * (n2(w * 23.0) - 0.5);
+				float inside = 1.0 - smoothstep(-cq, cq, psd);
+				float seam = (1.0 - smoothstep(0.015, 0.035 + cq, abs(psd))) * (1.0 - smoothstep(0.03, 0.08, cq));
+				c = mix(c, c * vec3(0.8, 0.81, 0.84), inside * (0.7 + 0.25 * n2(w * 2.3 + 6.0)));
+				c = mix(c, GRIME * 1.2, seam * 0.6);
+			}
+		}
 		// the aggregate stands 1 to 2 mm proud of the binder, less where tyres have polished it
 		hgt = grain * 0.0034 * (1.0 - 0.5 * track);
 		// edges: the kerb side of an edge lane (code 3) or of a gali (code 0)
@@ -487,8 +515,11 @@ void fragment() {
 				float d = side == 0 ? dl : dr;
 				float sd = float(side) * 17.0;
 				float rag = 0.012 * (n2(vec2(s * 2.7, 3.0 + sd)) - 0.5) + 0.008 * (n2(vec2(s * 23.0, 5.0 + sd)) - 0.5) + 0.02 * (h2(vec2(floor(s / 9.0), 7.0)) - 0.5);
+				// (P2-797, punch row 66: the dashes of g3 cleanly cut where the dated photo's are worn through at their
+				// edges) inside the corridor a line's edge is broken: bitten in by a few centimetres in places
+				if (in_wall) rag += 0.026 * (n2(w * 7.0 + 3.0 + sd) - 0.5) - 0.02 * smoothstep(0.55, 0.75, n2(w * 3.1 + 9.0 + sd));
 				if (code > 0.5 && code < 1.5) {
-					float hw = 0.06 + rag;
+					float hw = (in_wall ? 0.075 : 0.06) + rag;
 					float on = step(fract((s + 0.05 * (n2(vec2(d * 30.0, s)) - 0.5)) / 7.5), 0.4);
 					cov = max(cov, on * smoothstep(hw + aa, hw - aa, d));
 				} else if (code > 1.5 && code < 2.5) {
@@ -537,7 +568,7 @@ void fragment() {
 					float bare = smoothstep(0.5, 0.62, n2(vec2(s * 1.3, (UV.x * lane_w) * 3.0) + 5.0) * 0.65 + n2(w * 9.0 + 3.0) * 0.35);
 					float chips = step(0.62, n2(w * 23.0 + 11.0)) * (1.0 - smoothstep(8.0, 25.0, dist));
 					keep *= (1.0 - bare) * (1.0 - chips * 0.8) * mix(1.0, 0.35, step(0.7, h2(vec2(floor(s / 22.0), 41.0))));
-					col = mix(col, mix(c * 1.4, DUST * 1.8, 0.5), 0.22 + 0.14 * n2(w * 0.8 + 4.0));
+					col = mix(col, mix(c * 1.4, DUST * 1.8, 0.5), 0.3 + 0.18 * n2(w * 0.8 + 4.0));
 				}
 				float a = cov * (1.0 - gone) * keep * mix(1.0, 0.55, smoothstep(60.0, 150.0, dist));
 				c = mix(c, col, a);
@@ -767,6 +798,17 @@ void fragment() {
 			c = mix(base, base * 0.7, chip * 0.6);
 		}
 		c *= 1.0 - 0.5 * joint;
+		// (P2-797, ground bench g2, punch row 101: clean kerb blocks with bright white tops where Street View 05's kerb is
+		// grimy, its white gone grey) inside the corridor a grey film of street dust over the paint, road splash dark low
+		// on the face, dust lying on the top
+		if (in_wall) {
+			float kfilm = 0.25 + 0.25 * fbm(vec2(ks * 0.5, v_w.y * 3.0 + 1.0));
+			c = mix(c, mix(DUST * 1.1, c, 0.4), kfilm * 0.6);
+			float splk = face ? 1.0 - smoothstep(0.0, 0.1 + 0.08 * fbm(vec2(ks * 0.7, 3.0)), hk) : 0.0;
+			c = mix(c, DUST * 0.55, splk * 0.55);
+			float topd = face ? 0.0 : (0.3 + 0.4 * fbm(w * 1.7 + 5.0));
+			c = mix(c, DUST * 1.2, topd * 0.45);
+		}
 		// a median wall (P2-159, harness/data/median_walls.json: the bake raises the median of a named street to a wall,
 		// and only a tall kerb face inside a wall box is painted as one): over a kerb course at its foot (the area's kerb paint, as above) a rendered
 		// wall painted red, the Netaji Subhash Marg divider of Street View 06 (October 2025). The paint fades pink and

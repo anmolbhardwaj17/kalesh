@@ -205,3 +205,5 @@ func test_spills_patches_and_gutter_are_soaked_in() -> void:
 	for id: String in ["fp_spill", "open_spill", "road_patch", "road_oil", "lane_oil", "wet_gutter"]:
 		t.ok(by.has(id) and str(by[id].get("mat", "")) == "ground_soft", "%s soaks in (ground_soft)" % id)
 	t.ok(float(by.fp_spill.rate) <= 0.03 and float(by.open_spill.rate) <= 0.03, "a spill every 33 m2 or more, not every 17 m2")
+	# (P2-797, ground bench g2, punch row 101) the kerb foot carries grey dust drifts along it, not a clean gutter
+	t.ok(by.has("kerb_dust") and str(by.kerb_dust.zone) == "kerb_foot" and bool(by.kerb_dust.get("along", false)), "dust drifts lie along the kerb foot")
