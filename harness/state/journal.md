@@ -2778,3 +2778,6 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-03 23:02 [P2-1001] tagged: lane blender, look auto
 - 2026-12-03 23:02 order set: P2-1001, P2-828
 - 2026-12-03 23:08 [P2-999] done: Page tests: every async hook gets PAGE_HOOK_MS 120 s (vitest's 10 s default also covered afterAll; browser.close took 8.9 s at load 64), browser and server close capped at 20 s then killed, a dashboard that never answers now fails; shared setup in pagetest.mjs. Timing tests gated on load (idle limit, x3 busy): pilot bake 600/1800 s, test_loft 150/450 ms, worker safety spin 4/12 s. Verified: full vitest 3429 under another lane's heavy lock, a broken page still fails, Godot 683/683.
+- 2026-12-03 23:08 [P2-951] start (attempt 1): District style catalogue: 171 zones to 9 kit families (N9)
+- 2026-12-03 23:18 [P2-1000] partial: Wear now measured from the dated photos and colour and fade match them (barricade red sat 0.61 vs 0.61, bollard cap 0.44 vs 0.45; blotch gone; iron wheels), but the reader still blocks all three at 3 m as clean (bollard body, barricade scuffs, handcart paint); each 3 m row answered in its reader.json (follow-up P2-1001, lane blender)
+- 2026-12-03 23:18 [P2-1001] start (attempt 1): Wear round 2 on the three proof props: dust veil, tyre scuffs, bollard fade to the photo hue (one round, then road props)
