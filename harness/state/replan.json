@@ -2305,6 +2305,18 @@
         "by": "orchestrator",
         "note": "Family kit reference and size sheets moved into Phase 1 and 2 (planner told)"
       }
+    },
+    {
+      "id": "RP-177",
+      "msg": "mmx7rucff",
+      "text": "do whats the best order to work and how a team on watch dogs 2 level might work",
+      "at": "2026-12-03T16:31:49.662Z",
+      "status": "done",
+      "done": {
+        "at": "2026-12-03T16:31:49.662Z",
+        "by": "orchestrator",
+        "note": "World lane order set whole world first (decisions.md 2026-12-03)"
+      }
     }
   ]
 }
