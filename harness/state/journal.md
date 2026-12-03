@@ -2753,3 +2753,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-03 21:19 [P2-831] done: Light calibration behind --light-cal (default off): fill 2.0, exposure 0.205, sky 4.0, sun_white 0.8; grey ball sunlit 128 at noon, shade a 3 stop step, floor sun to shade 4.0 beside the photos 4.43; chart in sun within 10 of published; switch off leaves pd01_chowk_mouth_w within 0.02 sRGB. One fix round for the slate 15:00 sky. Verified: light_cal tests, scenario light_cal_stage, CP before and after sheet read, vitest 3372 plus 4 load timeouts green on rerun, Godot 675/675.
 - 2026-12-03 21:20 [P2-998] start (attempt 1): material_audit red on main: CP footpath kerb near detail 0.0102 under 0.011
 - 2026-12-03 21:24 [P2-999] added: Page tests time out in setup under three-lane load (dashboard and inspector) (type tooling)
+- 2026-12-03 21:24 [P2-999] tagged: lane world, look auto
