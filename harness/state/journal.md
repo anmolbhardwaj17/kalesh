@@ -2409,3 +2409,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-03 18:01 [P2-880] tagged: lane auto, look false
 - 2026-12-03 18:01 [P2-881] edited: desc, accept
 - 2026-12-03 18:01 [P2-881] tagged: lane auto, look false
+- 2026-12-03 18:01 [P2-036] skipped: Replaced by the asset pipeline (RP-168, owner 2026-12-03: 'other taks which ere made becasue of code based things and will be replace,remove them now'): street furniture and signage are made in the Blender lane (P2-835 onward).
