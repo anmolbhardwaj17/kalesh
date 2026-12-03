@@ -2232,3 +2232,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-03 16:32 [P2-797] start (attempt 1): Ground wear and dirt on the bench: dust in the joints, paan, oil, patches, litter and kerb wear
 - 2026-12-03 16:49 [P2-819] moved P2 -> P2, priority 1
 - 2026-12-03 17:06 [P2-797] failed attempt 1: Critic round 1: wear 4 to 5 (needs 7). Flat hard-edged dark blot at g1 1.5 m night (sticker look) and pale ellipse spots on the kerb strip; no grey dust packed in joints or at the kerb foot (g1, g2, g4); no paan; little litter; g3 wheel paths, patches and oil too faint; g5 spotless. Round 2 builds on branch task/P2-797-ground-wear (497f3ae1f). Report harness/reports/critic/P2-797.md in lane2.
+- 2026-12-03 17:07 [P2-819] start (attempt 1): Two Godot tests fail on main: test_streaming build_and_dispose (no far meshes) and test_area_kits golden_market_fronts (resource_path on Nil)
