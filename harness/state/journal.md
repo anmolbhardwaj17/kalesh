@@ -2529,3 +2529,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-03 19:18 [P2-475] edited: title, desc, accept
 - 2026-12-03 19:18 [P2-558] deps now: P2-476
 - 2026-12-03 19:18 [P2-213] moved P2X -> P2, priority 2
+- 2026-12-03 19:18 [P2-824] done: People cost measured (loaded): crowd GPU 1.2 to 2.3 ms against 0.6, rig/crowd 67.25 MB, near triangles median 10,830 (11 rows over 14,000); three levers with gains in knowledge/people.md; lever task P2-943. Full npm test green. PR merged.
