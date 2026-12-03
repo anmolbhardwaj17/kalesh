@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-03T13:50:12.553Z",
+  "updated": "2026-12-03T13:50:16.203Z",
   "phases": [
     {
       "id": "P0",
@@ -31208,7 +31208,9 @@
       "accept": [
         "One command rebuilds each kind from its script (tools/assets/*_blender.py through its node wrapper); intake green: triangles and texel density inside the kind's spec, library entry with source and licence (intake report pasted)",
         "Look-dev sheet per kind (tools/look/lookdev.mjs): four lights, 3 m angles and the 10 m view, old code kind beside the new one and the dated Delhi photo; close shots at 1 to 3 m show bevels, baked wear with a cause, no flat colour, standing on the ground at real scale",
-        "Light check: no judge or critic score gate; the sheet path is in the report, read by the orchestrator and put in front of the owner (dashboard notice); builder hours per kind printed; the kind's own test (vitest props or test:godot, named) green"
+        "Light check: no judge or critic score gate; the sheet path is in the report, read by the orchestrator and put in front of the owner (dashboard notice); builder hours per kind printed; the kind's own test (vitest props or test:godot, named) green",
+        "Search record: three libraries searched (for example Poly Haven, ambientCG, Sketchfab CC0 or CC-BY), what was found, used or why not, in the report",
+        "The game mesh is rebuilt in Blender or sourced unless the kind is a lathe or a plain box; noise in a recipe only for relief under 5 mm; where wear sits comes from the baked curvature, occlusion and position maps"
       ],
       "deps": [
         "P2-830"
