@@ -212,3 +212,46 @@ In order (map decision 3). After the first three, M01 is playable start to finis
 ## 11. The cost (filled by P2-165)
 
 Hours, builder runs and usage spent on the street, from the journal: written here when the gate passes.
+
+### 11a. Frame cost, measured once (P2-770, 2026-12-03)
+
+Main 6c2ebae0b in the verify2 snapshot, M2 Pro, other apps open (owner 2026-12-02: "Keep them open"), window parked off screen as every harness run. Each line is the quietest clean run of three (14:22 to 15:20 IST); "load" is the highest 1 minute load inside that window (quiet limit 6). Not a gate: a line over budget names its first lever, and the fix is the first work after the sign-off. Reports: `harness/reports/p2770_perf.json`, `p2770_perf_rerun.json`, `p2770_perf_rerun2.json`, `p2770_life.json` (the snapshot's, not committed).
+
+**How to read the frame p95.** `golden_pd01_frame.js` takes the larger of the cpu p95 and the GPU cost (ballast method). The cpu p95 holds the harness's forced draw, which waits on the GPU: `worst_case_frame` split the same street views (load 1.9 to 2.3) into game CPU p95 4.97 ms at pd01_market_fp_n and 5.81 ms at pd01_crossing_chowk (sim 2.1 to 2.8, render 1.9 to 2.1, physics 0.45, process 0.7) against forcedDraw 10.6 and 11.0 ms. So the street is GPU bound: the GPU cost column is what the frame costs, and the p95 column is what the signed line reads.
+
+Fixed views, life on (`golden_pd01_frame_day` and `_night`, signed lines 10.0 ms warn, 12.0 fail, draw calls warn 2,500 fail 3,500):
+
+| View | Day p95 ms | Day GPU ms | Day calls | Day load | Night p95 ms | Night GPU ms | Night calls | Night load |
+|---|---|---|---|---|---|---|---|---|
+| pd01_top | 8.35 | 5.49 | 772 | 5.9 | 12.21 | 5.71 | 714 | 3.2 |
+| pd01_market_fp_n | 14.62 | 10.61 | 3069 | 5.3 | 12.91 | 10.42 | 2856 | 3.1 |
+| pd01_market_fp_s | 12.99 | 10.14 | 3012 | 4.5 | 12.3 | 11.01 | 2844 | 3.8 |
+| pd01_crossing_chowk | 13.6 | 10.79 | 2875 | 4.1 | 11.93 | 9.19 | 2852 | 3.6 |
+| pd01_chowk_mouth_w | 12.79 | 10.37 | 2675 | 4.0 | 11.72 | 9.61 | 2695 | 3.1 |
+| pd01_chowk_to_fort | 13.44 | 11.22 | 2546 | 3.6 | 10.71 | 8.75 | 2287 | 3.5 |
+| pd01_to_lahori | 11.57 | 6.17 | 2005 | 3.6 | 9.9 | 6.39 | 1953 | 3.5 |
+| pd01_fortside_to_market | 13.86 | 10.59 | 3079 | 3.3 | 12.62 | 10.03 | 3051 | 3.4 |
+| pd01_stand | 13.04 | 9.09 | 2948 | 3.7 | 11.89 | 9.68 | 2682 | 3.4 |
+| pd01_south_drive | 13.42 | 8.97 | 2910 | 3.6 | 11.18 | 8.32 | 2657 | 2.9 |
+| **worst / median** | **14.62 / 13.42** | 11.22 | 3079 | 5.9 | **12.91 / 11.93** | 11.01 | 3051 | 3.8 |
+
+The same views at load 5.1 to 6.0 (the first run, still inside the quiet limit) read 15.5 to 21.8 ms by day: below load 6 the cpu p95 still swings 30 to 50 percent with the load, so compare these lines only at load 4 or less.
+
+Every line:
+
+| Line | Number | Budget | Load | Verdict | First lever |
+|---|---|---|---|---|---|
+| Frame p95, day (10 views) | worst 14.62 ms (pd01_market_fp_n), median 13.42; GPU 5.5 to 11.2 | 10.0 warn, 12.0 fail | 3.3 to 5.9 | over fail at 8 of 10 views, warn at pd01_to_lahori | GPU bound (split above): cut the people's GPU cost first (row "People" below, 1.4 to 2.1 ms in the market and crossing views), then the draw calls (2,875 to 3,079 at street eye, over the 2,500 warn; the same market view drew 1,620 on 2026-11-27, P2-508) |
+| Frame p95, night (10 views) | worst 12.91 ms (pd01_market_fp_n), median 11.93; GPU 5.7 to 11.0 | 10.0 warn, 12.0 fail | 2.9 to 3.8 | over fail at 4 views, warn at 5 | as by day; pd01_top night reads 12.21 cpu for 5.71 GPU and 714 calls (by day 8.35): split that view's CPU (bench split) before anything else there |
+| Corridor drive, day | p95 14.47 ms (interval p95 13.51, max 29.69), 91.9 fps, 3,128 calls, 0 collisions | 10.0 / 12.0 | 2.9 | over fail | as the day views (GPU and draw calls) |
+| Corridor walk, day | p95 14.46 ms (interval 12.90, max 25.49), 87.2 fps, 3,117 calls | 10.0 / 12.0 | 2.8 | over fail | as the day views |
+| Corridor drive, night | p95 13.15 ms (interval 11.69, max 25.68), 100.4 fps, 2,961 calls, 0 collisions | 10.0 / 12.0 | 5.9 | over fail | as the day views |
+| Corridor walk, night | p95 13.13 ms (interval 11.57, max 24.80), 97.1 fps, 3,057 calls | 10.0 / 12.0 | 4.6 | over fail | as the day views |
+| People GPU (golden_pd01_people_cost) | market_fp_n 1.406 ms, crossing_chowk 2.065, to_lahori 0.752 (pairs within 0.08; 48, 75 and 40 in view; 53, 59, 32 draws; 338k, 377k, 112k triangles; 252 alive) | 0.6 ms | 2.8 | over at all 3 (2.3 to 3.4 times) | cost per body in view (about 27 us): the garment and hair surfaces of P2-712, P2-777 and P2-762 (draws and triangles per body); first a nearer LOD switch and fewer surfaces per body at mid range |
+| People sim tick p95 | market_fp_n 1,021 us, crossing 781, to_lahori 738 (walking 336 to 374 us) | 1,000 us | 2.8 | 2 percent over at one view | the non-walking part of the tick (about 650 us of 1,021): profile it before tuning |
+| Vehicles all (golden_pd01_vehicle_cost) | market_fp_n 0.912 ms, stand 0.541, fortside_to_market 0.483 (spread 0.13 to 0.23) | 0.4 ms | 2.7 to 5.6 | over at all 3 | the parked layer at market_fp_n (row below): 0.768 of the 0.912 |
+| Vehicles parked only (golden_pd01_vehicle_cost_parked) | market_fp_n 0.768 ms (spread 0.12; P2-454 read 0.745), stand 0.368, fortside_to_market 0.358 | 0.4 ms (P2-454 line) | 3.6 to 4.0 | over at market_fp_n | the market side's parked two-wheeler rows (18 to 30 per 100 m): a cheaper far LOD or one merged row mesh beyond about 20 m |
+| Buildings, wall sets off (city_buildings_busiest) | busiest_40m 1.615 ms, chandni_street 1.874 (spread 0.07 to 0.16) | 2.0 ms | 4.3 to 5.3 | ok | none |
+| Buildings, wall sets on (city_buildings_busiest_sets) | busiest_40m 2.049 ms, chandni_street 2.211 (spread 0.08 to 0.11) | 2.0 ms | 4.3 to 5.8 | over by 0.05 and 0.21 | the sets add 0.34 to 0.43 ms: fold the scanned set materials to the base wall beyond the near ring |
+| Traffic tick (golden_pd01_life, day, seed 7) | mean 1.198 ms, max 2.557 over 10,819 ticks, 126 agents (no long tick this run; P2-345 saw one of 251 ms under load) | 1.0 ms (ai line) | 2.4 to 3.0 | over by 20 percent | the per-agent tick (about 9.5 us an agent): profile game/ai/traffic.gd's step before cutting agents |
+| Pilot whole bake (tools/bake/report/pilot_timing.test.mjs, the shared test bake) | 225.7 s (repair 86.0, terrain 41.8, mesh 35.0, tiles 27.8, elevation 20.3, lanes 11.4 s); steps graph 0.9, rules 1.03, lanes 9.0, elevation 8.6, mesh 11.0, terrain 8.3, areas 11.1 s | whole 600 s; steps under their pilotStepMs limits | 2.2 to 2.4 (idle) | ok, test passed; the stored record (760 s at load 19) is replaced | none |
