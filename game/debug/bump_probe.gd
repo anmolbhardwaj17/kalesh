@@ -76,6 +76,11 @@ func _step(_dt: float) -> void:
 		var p := st.get_contact_collider_position(i)
 		var row := {"t": snappedf(get_node("/root/SimClock").t, 0.01), "pos": [snappedf(p.x, 0.01), snappedf(p.y, 0.01), snappedf(p.z, 0.01)],
 			"kmh": snappedf(st.linear_velocity.length() * 3.6, 0.1), "other": key, "layer": layer, "ticks": 1}
+		# (P2-792) who the other is: a parked tile's static boxes, or the traffic agent whose kinematic box it is (kind,
+		# speed, middle, yaw, lane change), and where the player's car stood
+		row["by"] = _who(rid)
+		var me := _v.global_transform
+		row["car"] = {"pos": [snappedf(me.origin.x, 0.01), snappedf(me.origin.z, 0.01)], "yaw": snappedf(rad_to_deg(atan2(-me.basis.z.x, me.basis.z.z)), 0.1)}
 		if (_out.list as Array).size() < 20:
 			(_out.list as Array).append(row)
 			_live[key] = [(_out.list as Array).size() - 1, _tick]
@@ -83,3 +88,23 @@ func _step(_dt: float) -> void:
 			_live[key] = [-1, _tick]
 	if hit:
 		_out.contactTicks += 1
+
+
+## (P2-792) The other body of a touch: {what: parked} for a tile's static boxes, else the traffic agent whose kinematic
+## box it is {what: moving, id, kind, speed (km/h), pos [x, z], yaw, lc (its lane change), held}, or {what: unknown}.
+func _who(rid: RID) -> Dictionary:
+	if PhysicsServer3D.body_get_mode(rid) == PhysicsServer3D.BODY_MODE_STATIC:
+		return {"what": "parked"}
+	var city := get_tree().get_first_node_in_group("world_stream")
+	var traffic: Node = city.get("traffic") if city != null else null
+	if traffic == null:
+		return {"what": "unknown"}
+	for a: Dictionary in traffic.agents:
+		var n: Variant = a.get("node")
+		if not is_instance_valid(n) or not (n as Node).has_meta("solid"):
+			continue
+		if ((n as Node).get_meta("solid") as Dictionary).body == rid:
+			var p: Vector3 = a.p
+			return {"what": "moving", "id": a.id, "kind": a.kind, "speed": snappedf(float(a.speed) * 3.6, 0.1), "pos": [snappedf(p.x, 0.01), snappedf(p.z, 0.01)],
+				"yaw": snappedf(float(a.get("yaw", 0.0)), 0.1), "lc": snappedf(float(a.get("lc", 0.0)), 0.01), "held": bool(a.get("held", false)), "piece": str(a.piece)}
+	return {"what": "unknown"}

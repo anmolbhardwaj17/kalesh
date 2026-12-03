@@ -284,9 +284,11 @@ static func still_index(i: int, bodies: Array, look: float, driven := false) -> 
 
 
 ## How far body B's footprint reaches to either side of its middle across A's heading: a turned agent by its turn off
-## its lane (P2-546), a vehicle nobody drives (`still`, P2-576) by its own heading against A's, whichever way it faces.
+## its lane (P2-546), a vehicle nobody drives (`still`, P2-576) by its own heading against A's, whichever way it faces;
+## (P2-792) so is the car the player sits in (`drv`): it has no yaw off a lane, and turned 4 degrees off it the car's
+## rear corner reached 0.17 m past its half width.
 static func side_reach(A: Dictionary, B: Dictionary) -> float:
-	if B.has("still"):
+	if B.has("still") or B.has("drv"):
 		var ca := absf((A.f as Vector3).dot(B.f))
 		return float(B.hw) * ca + float(B.hl) * sqrt(maxf(0.0, 1.0 - ca * ca))
 	return float(B.hw) + float(B.hl) * absf(sin(float(B.get("yaw", 0.0))))

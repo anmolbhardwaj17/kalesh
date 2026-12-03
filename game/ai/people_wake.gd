@@ -203,6 +203,11 @@ static func fill(pp: Node, until: int) -> bool:
 			return false
 	var night := float(pp.zone.get("night_share", 0.1))
 	var defs: Array = pp.path_defs
+	# (P2-792) the walkers draw from a sequence of their own: every stander and stall seller before them took a varying
+	# count of the zone's numbers, so a stall row added to the dressing (P2-772 round 2: 7 sellers became 28) moved where
+	# every walker of the zone spawned (pd01_chowk_to_fort 46 to 37 people in view with no change of its own counts)
+	if int(pp._fill_pi) == 0:
+		pp._rng.seed = hash(str(pp.zone_id) + ":walkers") + int(pp.zone.get("seed", 1))
 	while int(pp._fill_pi) < defs.size():
 		var pi := int(pp._fill_pi)
 		var pd: Dictionary = defs[pi]
