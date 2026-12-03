@@ -5419,17 +5419,17 @@
     },
     {
       "id": "crowd_man_a",
-      "task": "P2-793",
+      "task": "P2-803",
       "date": "2026-12-03",
       "scorer": "critic",
       "verified": true,
-      "by": "verifier P2-793 85fe73f",
-      "commit": "85fe73f",
+      "by": "verifier P2-803 9c0bf4c",
+      "commit": "9c0bf4c",
       "source": {
-        "report": "harness/data/critic/P2-793/2026-12-03.json",
+        "report": "harness/data/critic/P2-803/2026-12-03.json",
         "role": "verifier",
-        "task": "P2-793",
-        "commit": "85fe73f"
+        "task": "P2-803",
+        "commit": "9c0bf4c"
       },
       "sheet": "harness/reports/reality/crowd_man_a.jpg",
       "refs": [
@@ -5437,49 +5437,32 @@
         "harness/design/reference/reality/crowd_man_a/08.jpg"
       ],
       "scores": {
-        "shape": 7,
+        "shape": 6.5,
         "size": 7.5,
-        "material": 6.5,
-        "wear": 6.5,
-        "detail": 7,
-        "mounting": 7,
-        "light": 7,
-        "game": 7.5
+        "material": 5.5,
+        "wear": 3.5,
+        "detail": 5.5,
+        "mounting": 6,
+        "light": 5,
+        "game": 6.5
       },
       "why": {
-        "shape": "silhouette right for the style at 1.5 m",
-        "size": "volume and crown height right for the head",
-        "material": "skin stipple and glossy hair cap at 1.5 m",
-        "wear": "neck crease patches gone (neck_street) but no sweat or dust; grey elder in hair_close_front 3 still has dark blotches on cheeks and neck",
-        "detail": "strand and card detail at 1.5 m",
-        "mounting": "sits on the skull, no gap",
-        "light": "highlight and dusk sheen read (hair_dusk)",
-        "game": "reads as a Delhi crowd cut from walking range"
+        "shape": "mean of p1/p2/p5 before scores: see person_ rows",
+        "size": "mean of p1/p2/p5 before scores: see person_ rows",
+        "material": "mean of p1/p2/p5 before scores: flat satin colour, no dust or sweat, night light without a lit side, close faults at 1.5 m",
+        "wear": "mean of p1/p2/p5 before scores: flat satin colour, no dust or sweat, night light without a lit side, close faults at 1.5 m",
+        "detail": "mean of p1/p2/p5 before scores: see person_ rows",
+        "mounting": "mean of p1/p2/p5 before scores: see person_ rows",
+        "light": "mean of p1/p2/p5 before scores: flat satin colour, no dust or sweat, night light without a lit side, close faults at 1.5 m",
+        "game": "mean of p1/p2/p5 before scores: see person_ rows"
       },
-      "average": 7,
+      "average": 5.75,
       "meets": false,
       "pass": false,
-      "notes": "P2-793 rescore beside P2-762; hair_close_front/back/colours/dusk and neck_street read",
+      "notes": "the mean of person_p1, person_p2 and person_p5 (a known reality kind: recorded as a score)",
       "status": "redo",
-      "round": 9,
+      "round": 10,
       "history": [
-        {
-          "date": "2026-12-01",
-          "scorer": "builder",
-          "by": "builder",
-          "average": 6.88,
-          "pass": false,
-          "scores": {
-            "shape": 6.5,
-            "size": 7.5,
-            "material": 7,
-            "wear": 6.5,
-            "detail": 7,
-            "mounting": 7,
-            "light": 6.5,
-            "game": 7
-          }
-        },
         {
           "date": "2026-12-01",
           "scorer": "builder",
@@ -5564,22 +5547,39 @@
             "light": 6.5,
             "game": 7.5
           }
+        },
+        {
+          "date": "2026-12-03",
+          "scorer": "critic",
+          "by": "verifier P2-793 85fe73f",
+          "average": 7,
+          "pass": false,
+          "scores": {
+            "shape": 7,
+            "size": 7.5,
+            "material": 6.5,
+            "wear": 6.5,
+            "detail": 7,
+            "mounting": 7,
+            "light": 7,
+            "game": 7.5
+          }
         }
       ]
     },
     {
       "id": "crowd_woman_a",
-      "task": "P2-793",
+      "task": "P2-803",
       "date": "2026-12-03",
       "scorer": "critic",
       "verified": true,
-      "by": "verifier P2-793 85fe73f",
-      "commit": "85fe73f",
+      "by": "verifier P2-803 9c0bf4c",
+      "commit": "9c0bf4c",
       "source": {
-        "report": "harness/data/critic/P2-793/2026-12-03.json",
+        "report": "harness/data/critic/P2-803/2026-12-03.json",
         "role": "verifier",
-        "task": "P2-793",
-        "commit": "85fe73f"
+        "task": "P2-803",
+        "commit": "9c0bf4c"
       },
       "sheet": "harness/reports/reality/crowd_woman_a.jpg",
       "refs": [
@@ -5587,49 +5587,32 @@
         "harness/design/reference/reality/crowd_woman_a/05.jpg"
       ],
       "scores": {
-        "shape": 7,
+        "shape": 5.5,
         "size": 7.5,
-        "material": 6.5,
-        "wear": 6.5,
-        "detail": 7,
-        "mounting": 7,
-        "light": 7,
-        "game": 7.5
+        "material": 5,
+        "wear": 3.5,
+        "detail": 5,
+        "mounting": 6,
+        "light": 4.5,
+        "game": 6
       },
       "why": {
-        "shape": "silhouette right for the style at 1.5 m",
-        "size": "volume and crown height right for the head",
-        "material": "glossy hair cap, skin stipple",
-        "wear": "clean, no flyaways",
-        "detail": "strand and card detail at 1.5 m",
-        "mounting": "sits on the skull, no gap",
-        "light": "highlight and dusk sheen read (hair_dusk)",
-        "game": "reads as a Delhi crowd cut from walking range"
+        "shape": "mean of p3/p4 before scores: see person_ rows",
+        "size": "mean of p3/p4 before scores: see person_ rows",
+        "material": "mean of p3/p4 before scores: flat satin colour, no dust or sweat, night light without a lit side, close faults at 1.5 m",
+        "wear": "mean of p3/p4 before scores: flat satin colour, no dust or sweat, night light without a lit side, close faults at 1.5 m",
+        "detail": "mean of p3/p4 before scores: see person_ rows",
+        "mounting": "mean of p3/p4 before scores: see person_ rows",
+        "light": "mean of p3/p4 before scores: flat satin colour, no dust or sweat, night light without a lit side, close faults at 1.5 m",
+        "game": "mean of p3/p4 before scores: see person_ rows"
       },
-      "average": 7,
+      "average": 5.38,
       "meets": false,
       "pass": false,
-      "notes": "P2-793 rescore beside P2-762; hair_close_front/back/colours/dusk and neck_street read",
+      "notes": "the mean of person_p3 and person_p4 (a known reality kind: recorded as a score)",
       "status": "redo",
-      "round": 8,
+      "round": 9,
       "history": [
-        {
-          "date": "2026-11-28",
-          "scorer": "critic",
-          "by": "verifier P2-650 a64eb22",
-          "average": 6.13,
-          "pass": false,
-          "scores": {
-            "shape": 6,
-            "size": 7,
-            "material": 5.5,
-            "wear": 4.5,
-            "detail": 5.5,
-            "mounting": 7,
-            "light": 7,
-            "game": 6.5
-          }
-        },
         {
           "date": "2026-12-01",
           "scorer": "builder",
@@ -5712,6 +5695,23 @@
             "detail": 6.5,
             "mounting": 7,
             "light": 6.5,
+            "game": 7.5
+          }
+        },
+        {
+          "date": "2026-12-03",
+          "scorer": "critic",
+          "by": "verifier P2-793 85fe73f",
+          "average": 7,
+          "pass": false,
+          "scores": {
+            "shape": 7,
+            "size": 7.5,
+            "material": 6.5,
+            "wear": 6.5,
+            "detail": 7,
+            "mounting": 7,
+            "light": 7,
             "game": 7.5
           }
         }
