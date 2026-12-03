@@ -54,7 +54,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { ROOT, parseArgs, checkCliArgs } from '../../harness/bin/lib.mjs';
-import { parseWear, materialTones, ensureScans, wearJob, scanMeanLin, WEAR_CURV_M } from './blender_wear.mjs';
+import { parseWear, materialTones, ensureScans, wearJob, scanMeanLin, scanStats, WEAR_CURV_M } from './blender_wear.mjs';
 import { MADE_LICENCE } from '../../harness/bin/asset_library_lib.mjs';
 import { parseBevel, bevelJob, bevelLine } from './blender_bevel.mjs';
 
@@ -303,7 +303,7 @@ export async function bake(job) {
     if (job.wear?.length) {
       scans = await ensureScans({ root: ROOT, offline: false });
       const mats = (check.materials || []);
-      wear = wearJob({ kind: job.kind, states: job.wear, scans, materials: mats, py: WEAR_PY, dustMean: await scanMeanLin(scans.dust.file) });
+      wear = wearJob({ kind: job.kind, states: job.wear, scans, materials: mats, py: WEAR_PY, dustMean: await scanMeanLin(scans.dust.file), streak: await scanStats(scans.streak.file), edge: await scanStats(scans.edge.file) });
     }
     const bevel = bevelJob({ mm: job.bevel ?? null, tris: kindTris(job.kind), py: BEVEL_PY });
     fs.writeFileSync(jobFile, JSON.stringify({ kind: job.kind, low: job.low, high: job.high, recipe: job.recipe, out: job.out, ppm: job.ppm, samples: job.samples, tints, wear, bevel, ...(WEAR_CURV_M[job.kind] ? { curv_m: WEAR_CURV_M[job.kind] } : {}) }));

@@ -9,9 +9,9 @@ import { describe, it, expect } from 'vitest';
 import {
   WEAR_ORDER, WEAR_STATES, WEAR_SCANS, WEAR_KINDS, DEFAULT_MATERIAL, wearStateFor, areaWearState, parseWear, wearMaterials,
   materialTones, noiseHits, ensureScans, wearJob, scanPinKey, WEAR_CURV_M,
-  WEAR_PHOTO_SAMPLES, WEAR_CALIBRATION, WEAR_LADDER, DEFAULT_DUST, kindStates, dustTint,
+  WEAR_PHOTO_SAMPLES, WEAR_CALIBRATION, WEAR_LADDER, DEFAULT_DUST, kindStates, dustTint, paintGains, statsOf,
 } from './blender_wear.mjs';
-import { coverFrom, fadeFrom, hexToLin } from './wear_photo.mjs';
+import { coverFrom, fadeFrom, hexToLin, linToHex, veilLine } from './wear_photo.mjs';
 import { planRun, inspectLow } from './blender_bake.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -138,7 +138,7 @@ describe('wear strengths from the photos (P2-1000)', () => {
     expect(fadeFrom('#a3322a', hexToLin(sample('bollard_a_sv03').measured.cap))).toBeCloseTo(0.65, 2);
     // the bake's own chips and grime take part of the fade: the calibrated fade is under the photo's, never over
     for (const cal of Object.values(WEAR_CALIBRATION)) if (cal.fade != null) expect(cal.sat).toBeGreaterThan(0.3);
-    expect(WEAR_CALIBRATION.bollard_striped.fade).toBeLessThan(0.65);
+    expect(WEAR_CALIBRATION.bollard_striped.fade).toBe(0);
     expect(WEAR_CALIBRATION.barricade_water_red.fade).toBeLessThan(0.38);
     expect(fadeFrom('#c4372a', hexToLin(sample('barricade_left_sv03').measured.paint))).toBeCloseTo(0.38, 2);
   });
@@ -151,7 +151,9 @@ describe('wear strengths from the photos (P2-1000)', () => {
         expect(st.used[k], `${kind} ${k}`).toBeLessThan(st.old[k]);
       }
       expect(st.new.fade).toBeLessThanOrEqual(st.used.fade);
-      expect(st.used.fade).toBeLessThan(st.old.fade);
+      // (P2-1001) the paint ages by its photo colour (tint) or, without one, by the fade
+      const age = (x) => (x.tint ?? 0) + x.fade;
+      expect(age(st.used)).toBeLessThan(age(st.old));
     }
     expect(kindStates('barricade_water_red').old.foot_strength).toBe(0.37);
     expect(kindStates('barricade_water_red').used.foot_strength).toBeCloseTo(0.37 * WEAR_LADDER.foot_strength.used, 3);
@@ -164,6 +166,67 @@ describe('wear strengths from the photos (P2-1000)', () => {
     const t = dustTint('#808080', [0.5, 0.25, 0.1]);
     expect(t[0]).toBeCloseTo(0.2158 / 0.5, 3);
     expect(t[2]).toBeGreaterThan(t[0]);
+  });
+});
+
+describe('wear round 2 from the photos (P2-1001)', () => {
+  const sample = (id) => WEAR_PHOTO_SAMPLES.find((x) => x.id === id);
+
+  it('the bollard paint lands on the photo cap and the cleanest white; no fade toward light (it read pink)', () => {
+    const g = paintGains(WEAR_CALIBRATION.bollard_striped);
+    const at = (base, k) => linToHex(hexToLin(base).map((v, i) => v * g[k][i]));
+    expect(at('#a12d25', 'red')).toBe('#89524b');
+    expect(at('#dcdad3', 'light')).toBe('#bbb2ab');
+    expect(kindStates('bollard_striped').old.fade).toBe(0);
+    expect(kindStates('bollard_striped').old.tint).toBe(1);
+    expect(kindStates('bollard_striped').new.tint).toBe(0);
+  });
+
+  it('the bollard veil: grey at 0.16 m as bollards a, b and c, clean at 0.37 m', () => {
+    const covers = ['bollard_a_sv03', 'bollard_b_sv03', 'bollard_c_sv03'].map((id) => {
+      const m = sample(id); return m.span && m.boxes.clean && m.boxes.grime;
+    });
+    expect(covers.every(Boolean)).toBe(true);
+    const o = kindStates('bollard_striped').old;
+    const v = veilLine(0.16, 0.35, 0.37, 0);
+    expect(o.veil0).toBeCloseTo(v.veil0, 2);
+    expect(o.veil_k).toBeCloseTo(v.veil_k, 2);
+    expect(o.veil0 + o.veil_k * 0.37).toBeCloseTo(0, 2);
+    // the veil rises from new to used to old at every height under the clean line
+    const st = kindStates('bollard_striped');
+    for (const h of [0, 0.1, 0.2]) {
+      const c = (x) => x.veil0 + x.veil_k * h;
+      expect(c(st.new)).toBeLessThan(c(st.used));
+      expect(c(st.used)).toBeLessThan(c(st.old));
+    }
+  });
+
+  it('the barrier: a base veil, the tape its own even film with no fade, scuffs at the measured share', () => {
+    const o = kindStates('barricade_water_red').old;
+    expect(o.veil0 + o.veil_k * 0.301).toBeCloseTo(0.19, 2);
+    expect(o.veil0 + o.veil_k * 0.68).toBeCloseTo(0, 2);
+    expect(o.tape.veil).toBe(0.41);
+    expect(o.scuff.share).toBe(0.002);
+    expect(o.fade).toBeLessThan(WEAR_CALIBRATION.barricade_water_red.fade + 1e-9);
+    expect(sample('barricade_left_sv03').boxes.rubber[1]).toBe('rubber');
+  });
+
+  it('the thela green: the photo hue at the base luminance, from the dated Old Delhi Bazaar 22 photo', () => {
+    const p = WEAR_CALIBRATION.handcart.paint.green;
+    expect(sample(p.sample).date).toMatch(/^2026-/);
+    expect(p.mode).toBe('hue');
+    expect(Object.keys(kindStates('handcart').old.gains)).toEqual(['green']);
+  });
+
+  it('the job carries the streak mean and the scuff cut that leaves the share', () => {
+    const levels = Array.from({ length: 1000 }, (_, i) => i / 999);
+    const st = statsOf(levels);
+    expect(st.mean).toBeCloseTo(0.5, 3);
+    expect(st.above(0.1)).toBeCloseTo(0.9, 2);
+    const scans = Object.fromEntries(Object.keys(WEAR_SCANS).map((r) => [r, { file: `/x/${r}.png`, tile_m: 0.5 }]));
+    const j = wearJob({ kind: 'barricade_water_red', states: ['old'], scans, materials: [], py: '/x', streak: st, edge: st });
+    expect(j.states.old.streak_mean).toBeCloseTo(0.5, 3);
+    expect(j.states.old.scuff.thr).toBeCloseTo(0.998, 2);
   });
 });
 

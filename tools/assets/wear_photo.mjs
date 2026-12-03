@@ -35,22 +35,55 @@ export function keep(mode, r, g, b) {
   if (mode === 'redish') return red && s > 0.12;
   if (mode === 'light') return v > 120 && s < 0.25;
   if (mode === 'dark') return v < 120;
+  // (P2-1001) green paint (a thela) and tyre rubber on red plastic: much darker than the paint and not red
+  if (mode === 'green') return h > 80 && h < 200 && s > 0.2 && v > 30;
+  if (mode === 'rubber') return v < 90 && !(red && s > 0.45);
   return true;
 }
 
 /** The mean linear colour of the kept pixels of a box ([x0, y0, x1, y1], fractions) of raw RGB data. Pure. */
 export function boxMean({ data, width, height, channels = 3 }, box, mode = 'any') {
   const [x0, y0, x1, y1] = box;
-  const s = [0, 0, 0]; let n = 0;
+  const s = [0, 0, 0]; let n = 0; let all = 0;
   for (let y = Math.round(y0 * height); y < Math.round(y1 * height); y++) {
     for (let x = Math.round(x0 * width); x < Math.round(x1 * width); x++) {
       const i = (y * width + x) * channels;
+      all++;
       if (!keep(mode, data[i], data[i + 1], data[i + 2])) continue;
       for (let c = 0; c < 3; c++) s[c] += srgbToLin(data[i + c] / 255);
       n++;
     }
   }
-  return { n, lin: n ? s.map((v) => v / n) : null };
+  return { n, share: all ? n / all : 0, lin: n ? s.map((v) => v / n) : null };
+}
+
+/**
+ * (P2-1001) The height in metres of a box's centre on a prop of height_m whose top and foot sit at crop y fractions
+ * top and foot (the sample's `span`). Pure.
+ */
+export function boxHeight(box, span) {
+  const [top, foot, h] = span;
+  return Math.round(((foot - (box[1] + box[3]) / 2) / (foot - top)) * h * 1000) / 1000;
+}
+
+/**
+ * (P2-1001) The dust veil as a straight line over height: cover c0 at the ground rising (or falling) k per metre, from
+ * two measured covers at two heights; clamped at 0 above the clean height. Pure.
+ */
+export function veilLine(h1, c1, h2, c2) {
+  const k = (c2 - c1) / (h2 - h1);
+  return { veil0: Math.round((c1 - k * h1) * 1000) / 1000, veil_k: Math.round(k * 1000) / 1000 };
+}
+
+/**
+ * (P2-1001) The gain (linear, per channel) that takes a baked base colour to the photo's paint: `abs` lands on the
+ * photo colour; `hue` keeps the base's own luminance and takes only the photo's hue and saturation (a sunlit photo,
+ * whose brightness is the sun's, not the paint's). Pure.
+ */
+export function gainTo(baseLin, photoLin, mode = 'abs') {
+  const lum = (c) => 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+  const k = mode === 'hue' ? lum(baseLin) / Math.max(1e-6, lum(photoLin)) : 1;
+  return photoLin.map((v, i) => Math.round(((v * k) / Math.max(1e-6, baseLin[i])) * 1e4) / 1e4);
 }
 
 /**
@@ -94,7 +127,7 @@ export async function measure(samples, root) {
     const boxes = {};
     for (const [name, [box, mode]] of Object.entries(s.boxes)) {
       const m = boxMean(img, box, mode);
-      boxes[name] = { n: m.n, lin: m.lin, hex: m.lin ? linToHex(m.lin) : null };
+      boxes[name] = { n: m.n, share: Math.round(m.share * 1000) / 1000, lin: m.lin, hex: m.lin ? linToHex(m.lin) : null, h: s.span ? boxHeight(box, s.span) : null };
     }
     out.push({ ...s, measured: boxes });
   }
@@ -130,6 +163,15 @@ async function main(argv) {
     // the fade is read on the coloured paint: the cap when the body is white (a bollard), else the body
     const col = (b.cap || b.paint)?.lin;
     if (col && r.kit) solved += `, fade ${fadeFrom(r.kit, col).toFixed(2)} (kit ${r.kit}, sat ${satOf(hexToLin(r.kit)).toFixed(2)} -> photo ${satOf(col).toFixed(2)})`;
+    // (P2-1001) the veil: the dust cover of each grime box over the clean paint (or the kit colour), at its height
+    const clean = b.clean?.lin || (r.kit ? hexToLin(r.kit) : null);
+    for (const [k, v] of Object.entries(b)) {
+      if (!/^(grime|body|base)/.test(k) || !v.lin || !clean || !b.dust?.lin) continue;
+      solved += `, ${k} veil ${coverFrom(clean, v.lin, b.dust.lin).toFixed(2)}${v.h != null ? ` at ${v.h} m` : ''}`;
+    }
+    if (b.clean?.h != null) solved += `, clean at ${b.clean.h} m`;
+    if (b.rubber) solved += `, rubber share ${b.rubber.share} (${b.rubber.hex})`;
+    if (b.tape?.lin && r.tape) solved += `, tape veil ${coverFrom(hexToLin(r.tape), b.tape.lin, b.dust.lin).toFixed(2)}, sat ${satOf(b.tape.lin).toFixed(2)}`;
     console.log(`${r.id} [${r.photo}]: ${line}${solved}`);
   }
   return 0;

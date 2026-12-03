@@ -78,12 +78,13 @@ class Graph:
         self.nt.links.new(uv, t.inputs["Vector"])
         return t.outputs["Color"]
 
-    def scan(self, img, tile_m):
-        """A scan box projected in object space, one tile every tile_m metres."""
+    def scan(self, img, tile_m, stretch=1.0):
+        """A scan box projected in object space, one tile every tile_m metres (stretch: that many times longer along
+        the two horizontal axes, for marks that run sideways like a tyre's rub)."""
         tc = self.node("ShaderNodeTexCoord")
         mp = self.node("ShaderNodeMapping")
         mp.vector_type = "POINT"
-        mp.inputs["Scale"].default_value = [1.0 / tile_m] * 3
+        mp.inputs["Scale"].default_value = [1.0 / (tile_m * stretch), 1.0 / (tile_m * stretch), 1.0 / tile_m]
         self.nt.links.new(tc.outputs["Object"], mp.inputs["Vector"])
         t = self.node("ShaderNodeTexImage")
         t.image = img
@@ -129,6 +130,24 @@ def wear_material(bpy, name, maps, scans, bounds, st, mk, channel):
     if tint:
         dust_col = g.mix(dust_col, list(tint) + [1.0], 1.0, blend="MULTIPLY")
 
+    # (P2-1001) the base colour's class from its own hue: red paint, green paint and white (paint or tape), each a
+    # 0..1 weight, so a measured photo colour lands on its own paint and leaves the rest (a thela's yellow sleeves)
+    hsv = g.node("ShaderNodeSeparateColor")
+    hsv.mode = "HSV"
+    nt.links.new(alb, hsv.inputs["Color"])
+    hue, sat, val = hsv.outputs[0], hsv.outputs[1], hsv.outputs[2]
+    w_red = g.math("MULTIPLY", g.math("MULTIPLY", g.math("SUBTRACT", 0.08, g.math("MINIMUM", hue, g.math("SUBTRACT", 1.0, hue))), 30.0, clamp=True),
+                   g.math("MULTIPLY", g.math("SUBTRACT", sat, 0.3), 5.0, clamp=True))
+    w_green = g.math("MULTIPLY", g.math("MULTIPLY", g.math("SUBTRACT", 0.12, g.math("ABSOLUTE", g.math("SUBTRACT", hue, 0.39))), 20.0, clamp=True),
+                     g.math("MULTIPLY", g.math("SUBTRACT", sat, 0.2), 5.0, clamp=True))
+    w_light = g.math("MULTIPLY", g.math("MULTIPLY", g.math("SUBTRACT", 0.25, sat), 8.0, clamp=True),
+                     g.math("MULTIPLY", g.math("SUBTRACT", val, 0.5), 5.0, clamp=True))
+    weights = {"red": w_red, "green": w_green, "light": w_light}
+    gains = st.get("gains") or {}
+    tint = float(st.get("tint", 0.0))
+    tape = st.get("tape")
+    w_tape = w_light if tape else 0.0
+
     gain = float(st.get("curv_gain", 6.0))
     convex = g.math("MULTIPLY", g.math("SUBTRACT", curv, 0.5), gain, clamp=True)
     concave = g.math("MULTIPLY", g.math("SUBTRACT", 0.5, curv), gain, clamp=True)
@@ -141,24 +160,67 @@ def wear_material(bpy, name, maps, scans, bounds, st, mk, channel):
     m_edge = g.math("MULTIPLY", shape, gate)
     m_dirt = mask(g, cavity, st["dirt"], streak_scan, st.get("breakup", 0.9), st.get("contrast", 4.0))
     m_foot = mask(g, foot, st["foot"], streak_scan, st.get("breakup", 0.9), st.get("contrast", 4.0))
+    if tape:
+        # (P2-1001) the reflective tape is its own sheet: it does not chip with the moulding
+        m_edge = g.math("MULTIPLY", m_edge, g.math("SUBTRACT", 1.0, w_tape))
+    # (P2-1001) the dust veil: a film over the whole body, its cover a straight line over height measured on the photo
+    # (veil0 at the ground, veil_k a metre), broken up by the streak scan around its own mean so the mean stays measured
+    m_veil = 0.0
+    if float(st.get("veil0", 0.0)) > 0:
+        line = g.math("MULTIPLY_ADD", height, float(st.get("veil_k", 0.0)), float(st["veil0"]), clamp=True)
+        brk = g.math("DIVIDE", streak_scan, max(1e-3, float(st.get("streak_mean", 0.5))))
+        m_veil = g.math("MULTIPLY", line, brk, clamp=True)
+        if tape:
+            # the tape's film is even (a flat sheet, no grooves to hold more), at its own measured cover
+            m_veil = g.mixf(m_veil, float(tape.get("veil", 0.0)), w_tape)
+    # (P2-1001) tyre scuffs: the chip scan stretched sideways, cut at the quantile that leaves the measured share, in
+    # the bumper band measured on the photo
+    m_scuff = 0.0
+    sc = st.get("scuff")
+    if sc and float(sc.get("share", 0)) > 0:
+        rub = g.scan(scans["edge"]["image"], scans["edge"]["tile_m"], float(sc.get("stretch", 4.0)))
+        band = g.math("MULTIPLY", g.math("MULTIPLY", g.math("SUBTRACT", height, float(sc["lo"])), 20.0, clamp=True),
+                      g.math("MULTIPLY", g.math("SUBTRACT", float(sc["hi"]), height), 20.0, clamp=True))
+        m_scuff = g.math("MULTIPLY", band, g.math("MULTIPLY", g.math("SUBTRACT", rub, float(sc["thr"])), 12.0, clamp=True))
 
     if channel == "albedo":
         col = alb
+        # (P2-1001) the photo's paint: a per channel gain from the baked base to the measured photo colour, on the
+        # weight of its own class, opened by the state's tint (old 1)
+        covered = 0.0
+        if tint > 0 and gains:
+            gcol = [1.0, 1.0, 1.0, 1.0]
+            for cls, gv in gains.items():
+                gcol = g.mix(gcol, list(gv) + [1.0], g.math("MULTIPLY", weights[cls], tint))
+                covered = weights[cls] if covered == 0.0 else g.math("MAXIMUM", covered, weights[cls])
+            col = g.mix(col, gcol, 1.0, blend="MULTIPLY")
         fade = float(st.get("fade", 0.0))
         if fade > 0:
             hs = g.node("ShaderNodeHueSaturation")
             hs.inputs["Saturation"].default_value = 1.0 - 0.6 * fade
             hs.inputs["Value"].default_value = 1.0 + 0.2 * fade
             nt.links.new(col, hs.inputs["Color"])
+            # the fade stays off what a photo colour already set, and off the tape (it does not sun-fade like paint)
+            off = covered if not tape else (w_tape if covered == 0.0 else g.math("MAXIMUM", covered, w_tape))
+            g.feed(hs.inputs["Fac"], g.math("SUBTRACT", 1.0, off) if off != 0.0 else 1.0)
             col = hs.outputs["Color"]
+        if m_veil != 0.0:
+            col = g.mix(col, dust_col, m_veil)
         col = g.mix(col, _hex_lin(mk.get("bare", "#9a958c")), m_edge)
         grime = g.mix(dust_col, [float(st.get("grime", 0.45))] * 3 + [1.0], 1.0, blend="MULTIPLY")
         col = g.mix(col, grime, g.math("MULTIPLY", m_dirt, float(st.get("dirt_strength", 0.85))))
         col = g.mix(col, dust_col, g.math("MULTIPLY", m_foot, float(st.get("foot_strength", 0.8))))
+        if m_scuff != 0.0:
+            col = g.mix(col, _hex_lin(sc["col"]), m_scuff)
         out = col
     else:
         r = g.mixf(float(mk.get("rough", 0.8)), float(mk.get("bare_rough", 0.85)), m_edge)
         r = g.mixf(r, 0.95, g.math("MAXIMUM", m_dirt, m_foot))
+        if m_veil != 0.0:
+            r = g.mixf(r, 0.95, m_veil)
+        if m_scuff != 0.0:
+            # rubber smeared on plastic is a little glossier than the dust round it
+            r = g.mixf(r, 0.7, m_scuff)
         out = r
     em = g.node("ShaderNodeEmission")
     g.feed(em.inputs["Color"], out)
