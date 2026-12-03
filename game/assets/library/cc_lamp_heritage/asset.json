@@ -4,20 +4,26 @@
   "original": "cc_lamp_heritage.glb",
   "state": "candidate",
   "stateReason": "passed the intake; an asset is approved only after a critic or the judge scores it in place",
-  "source": "code_model",
-  "licence": "own code (project)",
+  "source": "blender_model",
+  "licence": "own work (project)",
   "sourceUrl": null,
   "files": [
-    "game/assets/library/cc_lamp_heritage/cc_lamp_heritage.glb"
+    "game/assets/library/cc_lamp_heritage/cc_lamp_heritage_baked.glb",
+    "game/assets/library/cc_lamp_heritage/cc_lamp_heritage_albedo_new.webp",
+    "game/assets/library/cc_lamp_heritage/cc_lamp_heritage_roughness_new.webp",
+    "game/assets/library/cc_lamp_heritage/cc_lamp_heritage_albedo_used.webp",
+    "game/assets/library/cc_lamp_heritage/cc_lamp_heritage_roughness_used.webp",
+    "game/assets/library/cc_lamp_heritage/cc_lamp_heritage_albedo_old.webp",
+    "game/assets/library/cc_lamp_heritage/cc_lamp_heritage_roughness_old.webp"
   ],
-  "sha256": "4c98dea3b6fc54ff9fef4beaf4aaa39b3cf6597e4f75a0b794f03b04f6d5a2f1",
+  "sha256": "4490ad61f98b99604d71e62ecd8c56d9632d4ff67b30d5330608cac0efb651fb",
   "measured": {
     "tris": [
-      1830,
-      485,
-      124
+      1866,
+      488,
+      120
     ],
-    "texelDensity": "procedural",
+    "texelDensity": 618,
     "materials": [
       "metal_painted_dark",
       "emit_lamp_head"
@@ -25,6 +31,28 @@
     "collision": "capsule",
     "scale": 1
   },
-  "date": "2026-11-19T14:23:51.620Z",
-  "report": "harness/reports/intake/cc_lamp_heritage.json"
+  "date": "2026-12-03T23:35:52.319Z",
+  "report": "harness/reports/intake/cc_lamp_heritage.json",
+  "code": {
+    "source": "code_model",
+    "files": [
+      "game/assets/library/cc_lamp_heritage/cc_lamp_heritage.glb"
+    ],
+    "sha256": "4c98dea3b6fc54ff9fef4beaf4aaa39b3cf6597e4f75a0b794f03b04f6d5a2f1",
+    "measured": {
+      "tris": [
+        1830,
+        485,
+        124
+      ],
+      "texelDensity": "procedural",
+      "materials": [
+        "metal_painted_dark",
+        "emit_lamp_head"
+      ],
+      "collision": "capsule",
+      "scale": 1
+    },
+    "date": "2026-11-19T14:23:51.620Z"
+  }
 }

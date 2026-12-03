@@ -4,28 +4,56 @@
   "original": "lamp_street_pole.glb",
   "state": "candidate",
   "stateReason": "passed the intake; an asset is approved only after a critic or the judge scores it in place",
-  "source": "code_model",
-  "licence": "own code (project)",
+  "source": "blender_model",
+  "licence": "own work (project)",
   "sourceUrl": null,
   "files": [
-    "game/assets/library/lamp_street_pole/lamp_street_pole.glb"
+    "game/assets/library/lamp_street_pole/lamp_street_pole_baked.glb",
+    "game/assets/library/lamp_street_pole/lamp_street_pole_albedo_new.webp",
+    "game/assets/library/lamp_street_pole/lamp_street_pole_roughness_new.webp",
+    "game/assets/library/lamp_street_pole/lamp_street_pole_albedo_used.webp",
+    "game/assets/library/lamp_street_pole/lamp_street_pole_roughness_used.webp",
+    "game/assets/library/lamp_street_pole/lamp_street_pole_albedo_old.webp",
+    "game/assets/library/lamp_street_pole/lamp_street_pole_roughness_old.webp"
   ],
-  "sha256": "aac60f77eed2af2f4cc8324d5cdb292540cfa632baaee82bc8e2b85528e68c3c",
+  "sha256": "f1932db17690712d83ee73b5bd6e4fc908bfa8c6227650dc10c7640eb1913e2d",
   "measured": {
     "tris": [
-      440,
-      114,
+      568,
+      172,
       28
     ],
-    "texelDensity": 1769,
+    "texelDensity": 532,
     "materials": [
       "metal_galvanised",
-      "print_sign",
       "emit_lamp_head"
     ],
     "collision": "capsule",
     "scale": 1
   },
-  "date": "2026-11-26T03:58:42.230Z",
-  "report": "harness/reports/intake/lamp_street_pole.json"
+  "date": "2026-12-03T23:46:19.278Z",
+  "report": "harness/reports/intake/lamp_street_pole.json",
+  "code": {
+    "source": "code_model",
+    "files": [
+      "game/assets/library/lamp_street_pole/lamp_street_pole.glb"
+    ],
+    "sha256": "aac60f77eed2af2f4cc8324d5cdb292540cfa632baaee82bc8e2b85528e68c3c",
+    "measured": {
+      "tris": [
+        440,
+        114,
+        28
+      ],
+      "texelDensity": 1769,
+      "materials": [
+        "metal_galvanised",
+        "print_sign",
+        "emit_lamp_head"
+      ],
+      "collision": "capsule",
+      "scale": 1
+    },
+    "date": "2026-11-26T03:58:42.230Z"
+  }
 }
