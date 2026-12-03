@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-03T13:49:29.184Z",
+  "updated": "2026-12-03T13:49:32.747Z",
   "phases": [
     {
       "id": "P0",
@@ -23063,7 +23063,7 @@
     },
     {
       "id": "P2-556",
-      "phase": "P2X",
+      "phase": "P2",
       "title": "Edge layer in the stylised look: walls, gates, booms and barricades from the material library",
       "desc": "RP-96 review. grey_edges.gd draws flat grey boxes; give its 12 materials library surfaces (plastered wall, painted steel gate, red and white boom, yellow police barricade), frame and rim sites only. Pillar 3.",
       "accept": [
