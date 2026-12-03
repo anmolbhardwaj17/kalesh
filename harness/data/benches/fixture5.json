@@ -1,0 +1,96 @@
+{
+  "_doc": "P2-794: the 5 sample timing bench of tools/look/bench.mjs (acceptance 4: a 5 sample bench, both lights, in 15 minutes or less). Ground poses of golden_pd01_close.js and one crowd man; same schema as fixture.json. Not an element bench: those are their own files.",
+  "element": "fixture5",
+  "title": "Bench tool timing: four ground poses of PD-01 and one crowd man",
+  "punch": [],
+  "samples": [
+    {
+      "id": "g1",
+      "kind": "place",
+      "name": "Chowk sandstone along a front",
+      "at": [
+        1290.0,
+        -4302.0
+      ],
+      "heading": 274,
+      "h": 0.4,
+      "photo": {
+        "file": "harness/design/reference/owner/chandni_chowk_main/03_centre_line_planters_bollards.jpg",
+        "date": "2026-11-18",
+        "source": "owner photo (Anmol), harness/design/reference/owner/OWNER_PHOTOS.md"
+      },
+      "faults": []
+    },
+    {
+      "id": "g2",
+      "kind": "place",
+      "name": "Chowk mouth, the sandstone meets the crossing",
+      "at": [
+        1322.0,
+        -4304.0
+      ],
+      "heading": 94,
+      "h": 0.4,
+      "photo": {
+        "file": "harness/design/reference/owner/chandni_chowk_main/06_2026-11-18_156.jpg",
+        "date": "2026-11-18",
+        "source": "owner photo (Anmol), harness/design/reference/owner/OWNER_PHOTOS.md"
+      },
+      "faults": []
+    },
+    {
+      "id": "g3",
+      "kind": "place",
+      "name": "Lahori forecourt flags",
+      "at": [
+        1380.0,
+        -4307.8
+      ],
+      "heading": 84,
+      "h": 0.4,
+      "photo": {
+        "file": "harness/design/target/PD-01/day_p2_lahori-gate-forecourt.jpg",
+        "date": "2023-11-29",
+        "source": "https://commons.wikimedia.org/wiki/File:PXL_20231129_074104045.LONG_EXPOSURE-01.COVER_Red_Fort_Lal_Qila,_Chandni_Chowk,_New_Delhi,_Delhi,_110006_01.jpg"
+      },
+      "faults": []
+    },
+    {
+      "id": "g4",
+      "kind": "place",
+      "name": "Fort side grey tile walk",
+      "at": [
+        1337.8,
+        -4200.0
+      ],
+      "heading": 0,
+      "h": 0.4,
+      "photo": {
+        "file": "harness/design/target/PD-01/day_p1_lal-qila-from-chandni-chowk.jpg",
+        "date": "2024-11-06",
+        "source": "https://commons.wikimedia.org/wiki/File:Lal_qila_from_chandni_chowk.jpg"
+      },
+      "faults": []
+    },
+    {
+      "id": "p1",
+      "kind": "person",
+      "name": "mh_male_o3m in shirt_out under a cc_lamp_heritage post",
+      "at": [
+        1302.0,
+        -4305.2
+      ],
+      "heading": 274,
+      "h": 1.2,
+      "row": "mh_male_o3m",
+      "look": "shirt_out",
+      "clip": "idle_e",
+      "photo": {
+        "file": "harness/design/reference/faces/f01.jpg",
+        "date": "2019-12-05",
+        "source": "https://commons.wikimedia.org/wiki/File:20191205_Grupa_dzieci_i_doros%C5%82ych_na_ulicy_Delhi_0746_6774.jpg"
+      },
+      "faults": []
+    }
+  ]
+}
