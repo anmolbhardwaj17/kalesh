@@ -21,6 +21,7 @@ const Lib := preload("res://render/materials/material_library.gd")
 const PM := preload("res://world/props/prop_mesh.gd")
 const Refs := preload("res://scenes/lookdev/lookdev_refs.gd")
 const LightCal := preload("res://render/light_cal.gd")
+const Baked := preload("res://scenes/lookdev/lookdev_baked.gd")
 const DATA := "res://data/lookdev.json"
 ## The asset with no --asset arg.
 const DEFAULT_ASSET := "handcart"
@@ -141,10 +142,23 @@ func _stage(id: String, o: Vector3, st: Dictionary) -> Dictionary:
 	var sp: Dictionary = st.strip
 	var top := float(sp.top)
 	_strip(o, sp)
-	var known := Kinds.script_of(id) != null
-	if not known:
-		push_warning("lookdev: '%s' is not an asset library prop kind (game/world/props/kinds/)" % id)
-	var root := Placer.place(self, [{"id": id, "xf": Transform3D(Basis(Vector3.UP, PI), o + Vector3(0.0, top, 0.0))}] if known else [], "Asset_%s" % id, "asset")
+	var xf := Transform3D(Basis(Vector3.UP, PI), o + Vector3(0.0, top, 0.0))
+	var bake := Baked.parse(id)
+	var root: Node3D
+	if not bake.is_empty():
+		# (P2-830) a Blender bake of a kind, from its bake folder
+		root = Node3D.new()
+		root.name = "Asset_%s" % id
+		add_child(root)
+		var model := Baked.load_node(str(bake.kind), str(bake.state))
+		if model != null:
+			model.transform = xf
+			root.add_child(model)
+	else:
+		var known := Kinds.script_of(id) != null
+		if not known:
+			push_warning("lookdev: '%s' is not an asset library prop kind (game/world/props/kinds/)" % id)
+		root = Placer.place(self, [{"id": id, "xf": xf}] if known else [], "Asset_%s" % id, "asset")
 	var box := _aabb(root)
 	if box.size == Vector3.ZERO:
 		box = AABB(o + Vector3(-0.5, top, -0.5), Vector3(1.0, 1.0, 1.0))

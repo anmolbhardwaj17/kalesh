@@ -16,26 +16,32 @@ BEVEL_ANGLE_DEG = 30.0
 
 
 def build(bpy, np, lod0s):
+    return rounded(bpy, lod0s, "handcart_high", WELD_M, BEVEL_M, BEVEL_SEGMENTS, BEVEL_ANGLE_DEG)
+
+
+def rounded(bpy, lod0s, name, weld_m, bevel_m, segments, angle_deg):
+    """The game mesh welded, every arris over `angle_deg` rounded by `bevel_m` in `segments`, then one simple
+    subdivision for density (barricade_water_red.py uses it too)."""
     import bmesh
     import math
 
     src = lod0s[0]
     bm = bmesh.new()
     bm.from_mesh(src.data)
-    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=WELD_M)
-    me = bpy.data.meshes.new("handcart_high_base")
+    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=weld_m)
+    me = bpy.data.meshes.new(name + "_base")
     bm.to_mesh(me)
     bm.free()
     for p in me.polygons:
         p.use_smooth = True
-    ob = bpy.data.objects.new("handcart_high", me)
+    ob = bpy.data.objects.new(name, me)
     bpy.context.scene.collection.objects.link(ob)
     ob.matrix_world = src.matrix_world.copy()
     bev = ob.modifiers.new("bevel", "BEVEL")
-    bev.width = BEVEL_M
-    bev.segments = BEVEL_SEGMENTS
+    bev.width = bevel_m
+    bev.segments = segments
     bev.limit_method = "ANGLE"
-    bev.angle_limit = math.radians(BEVEL_ANGLE_DEG)
+    bev.angle_limit = math.radians(angle_deg)
     bev.harden_normals = False
     if hasattr(bev, "clamp_overlap"):
         bev.clamp_overlap = True

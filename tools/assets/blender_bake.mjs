@@ -25,7 +25,8 @@
 // stamped blender_model, or exported by Blender with no stamp) is blender_model; bake.json `source` and `maker` carry it
 // and the baked glb is stamped asset.extras.kalesh_maker, so the intake takes it in under that class.
 const USAGE = `usage: node tools/assets/blender_bake.mjs <kind> [--low <game.glb>] [--high <mesh> --licence <CC0-1.0|CC-BY-4.0> --url <page> [--author "..."]]
-         [--recipe <file.py>] [--out <dir>] [--ppm 512] [--samples 32] [--wear [new,used,old|all]] [--preview] [--no-intake] [--json]
+         [--recipe <file.py>] [--out <dir>] [--ppm 512] [--samples 32] [--wear [new,used,old|all]] [--bevel <mm>|off]
+         [--preview] [--no-intake] [--json] [--lookdev <new|used|old> [--light-cal] [--photo <file>]]
   <kind>       an asset library kind with a model (game/assets/library/<kind>/<kind>.glb)
   --low        the game mesh to bake onto (default the kind's library model)
   --high       a detailed mesh (.glb .gltf .obj .fbx .ply .stl); without it the kind's recipe builds one
@@ -36,8 +37,14 @@ const USAGE = `usage: node tools/assets/blender_bake.mjs <kind> [--low <game.glb
   --samples    Cycles samples per bake (default 32; fixed seed, the same job bakes the same maps)
   --wear       also bake the wear states (all three when bare): <kind>_albedo_<state>.png, <kind>_roughness_<state>.png;
                the scans (CC0, ambientCG) download once into data/wear/ and are pinned in data/SOURCES.json
+  --bevel      the bevel and weld pass on the game mesh before the bake (P2-830, blender_bevel.mjs): merge by distance,
+               a one segment chamfer of 2 to 6 mm on LOD0's hard edges inside the kind's triangle budget, weighted
+               normals on every level; default on at the kind's width (handcart 4, barricade_water_red 6, else 3 mm)
   --preview    also render the baked model beside the game mesh at 3 m and 1.5 m (preview_3m.png, preview_1m5.png),
                and with --wear each state at 3 m side by side (wear_3m.png)
+  --lookdev    after a green bake, the look-dev sheet old beside new in that wear state (tools/look/lookdev.mjs
+               <kind>__bake_<state> --compare <kind>; --light-cal and --photo pass through), and the asset's time:
+               the whole path in one command (P2-830)
   --no-intake  skip the intake judgement
   env BLENDER  the Blender binary (default /opt/homebrew/bin/blender)
   exit 0 baked (and intake green), 1 refused or failed (the reason printed), 2 usage`;
@@ -49,13 +56,15 @@ import { fileURLToPath } from 'node:url';
 import { ROOT, parseArgs, checkCliArgs } from '../../harness/bin/lib.mjs';
 import { parseWear, materialTones, ensureScans, wearJob, WEAR_CURV_M } from './blender_wear.mjs';
 import { MADE_LICENCE } from '../../harness/bin/asset_library_lib.mjs';
+import { parseBevel, bevelJob, bevelLine } from './blender_bevel.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const PY = path.join(HERE, 'bake_blender.py');
 const PREVIEW_PY = path.join(HERE, 'bake_preview_blender.py');
 const WEAR_PY = path.join(HERE, 'wear_blender.py');
 const WEAR_PREVIEW_PY = path.join(HERE, 'wear_preview_blender.py');
-const FLAGS = ['low', 'high', 'recipe', 'licence', 'url', 'author', 'out', 'ppm', 'samples', 'wear', 'preview', 'intake', 'json'];
+const FLAGS = ['low', 'high', 'recipe', 'licence', 'url', 'author', 'out', 'ppm', 'samples', 'wear', 'bevel', 'lookdev', 'light-cal', 'photo', 'preview', 'intake', 'json'];
+const BEVEL_PY = path.join(HERE, 'bevel_blender.py');
 /** Licences a high source may carry (owner 2026-12-03: "CC0 and CC-BY"). */
 export const HIGH_LICENCES = ['CC0-1.0', 'CC-BY-4.0'];
 export const HIGH_EXTS = ['.glb', '.gltf', '.obj', '.fbx', '.ply', '.stl'];
@@ -179,14 +188,14 @@ export function stampMaker(json, source) {
 const readLowJson = (f) => { try { return readGlb(fs.readFileSync(f)).json; } catch { return null; } };
 
 export function planRun(argv, { exists = fs.existsSync, env = process.env, readLow = readLowJson } = {}) {
-  const args = parseArgs(argv, { booleans: ['preview', 'json', 'no-intake'] });
+  const args = parseArgs(argv, { booleans: ['preview', 'json', 'no-intake', 'light-cal'] });
   const noIntake = !!args['no-intake'];
   delete args['no-intake'];
   const kind = args._[0];
   const chk = checkCliArgs({ ...args, _: args._.slice(1) }, FLAGS, USAGE);
   if (chk.exit !== null) return { exit: chk.exit, text: chk.text };
   if (!kind || !/^[a-z0-9_]+$/.test(kind)) return { exit: 2, text: `${kind ? `bad kind id "${kind}"` : 'no kind'}\n\n${USAGE}` };
-  for (const k of ['low', 'high', 'recipe', 'licence', 'url', 'author', 'out', 'ppm', 'samples']) {
+  for (const k of ['low', 'high', 'recipe', 'licence', 'url', 'author', 'out', 'ppm', 'samples', 'bevel', 'lookdev', 'photo']) {
     if (args[k] === true) return { exit: 2, text: `--${k} needs a value\n\n${USAGE}` };
   }
   const num = (v, d, lo, hi, name) => {
@@ -195,10 +204,13 @@ export function planRun(argv, { exists = fs.existsSync, env = process.env, readL
     if (!Number.isFinite(n) || n < lo || n > hi) throw new Error(`--${name} must be a number from ${lo} to ${hi}, got ${v}`);
     return n;
   };
-  let ppm; let samples; let wear;
+  let ppm; let samples; let wear; let bevel;
   try {
     ppm = num(args.ppm, 512, 64, 4096, 'ppm'); samples = Math.round(num(args.samples, 32, 1, 4096, 'samples'));
     wear = parseWear(args.wear);
+    bevel = parseBevel(args.bevel, kind);
+    if (args.lookdev != null && !['new', 'used', 'old'].includes(args.lookdev)) throw new Error(`--lookdev takes new, used or old, got ${args.lookdev}`);
+    if (args.lookdev != null && !wear.includes(args.lookdev)) wear = parseWear([...wear, args.lookdev].join(','));
   } catch (e) { return { exit: 2, text: `${e.message}\n\n${USAGE}` }; }
   const blender = blenderPath(env);
   if (!exists(blender)) return { exit: 1, text: `no Blender at ${blender}: install Blender 4.2 or newer, or set BLENDER to its binary` };
@@ -218,7 +230,7 @@ export function planRun(argv, { exists = fs.existsSync, env = process.env, readL
   const out = path.resolve(args.out || path.join(ROOT, 'harness', 'reports', 'blender_bake', kind));
   return {
     job: {
-      kind, low, high, recipe, out, ppm, samples, blender, wear, preview: !!args.preview, intake: !noIntake, json: !!args.json,
+      kind, low, high, recipe, out, ppm, samples, blender, wear, bevel, lookdev: args.lookdev || null, lightCal: !!args['light-cal'], photo: args.photo || null, preview: !!args.preview, intake: !noIntake, json: !!args.json,
       source: bakeSource({ high, licence: args.licence, url: args.url, author: args.author, lowJson: readLow(low) }),
     },
   };
@@ -253,6 +265,22 @@ async function wearSheet(files, names, out) {
   await sharp({ create: { width: w, height: h, channels: 3, background: '#ffffff' } }).composite(comp).png().toFile(out);
 }
 
+/** The look-dev command of a bake (P2-830): the bake in its wear state beside the kind's library model. */
+export function lookdevArgs(job) {
+  const a = ['tools/look/lookdev.mjs', `${job.kind}__bake_${job.lookdev}`, '--compare', job.kind];
+  if (job.lightCal) a.push('--light-cal');
+  if (job.photo) a.push('--photo', path.resolve(job.photo));
+  return a;
+}
+
+/** The kind's triangle budget per level (harness/data/asset_library.json spec.tris), or null. */
+export function kindTris(kind, file = path.join(ROOT, 'harness', 'data', 'asset_library.json')) {
+  try {
+    const k = JSON.parse(fs.readFileSync(file, 'utf8')).kinds.find((x) => x.id === kind);
+    return Array.isArray(k?.spec?.tris) ? k.spec.tris : null;
+  } catch { return null; }
+}
+
 function runBlender(blender, script, jobFile, timeout = 900000) {
   const r = spawnSync(blender, ['-b', '--factory-startup', '-P', script, '--', jobFile], { encoding: 'utf8', maxBuffer: 64 << 20, timeout });
   return { status: r.status, log: `${r.stdout || ''}${r.stderr || ''}`, timedOut: r.error?.code === 'ETIMEDOUT' };
@@ -277,7 +305,8 @@ export async function bake(job) {
       const mats = (check.materials || []);
       wear = wearJob({ kind: job.kind, states: job.wear, scans, materials: mats, py: WEAR_PY });
     }
-    fs.writeFileSync(jobFile, JSON.stringify({ kind: job.kind, low: job.low, high: job.high, recipe: job.recipe, out: job.out, ppm: job.ppm, samples: job.samples, tints, wear, ...(WEAR_CURV_M[job.kind] ? { curv_m: WEAR_CURV_M[job.kind] } : {}) }));
+    const bevel = bevelJob({ mm: job.bevel ?? null, tris: kindTris(job.kind), py: BEVEL_PY });
+    fs.writeFileSync(jobFile, JSON.stringify({ kind: job.kind, low: job.low, high: job.high, recipe: job.recipe, out: job.out, ppm: job.ppm, samples: job.samples, tints, wear, bevel, ...(WEAR_CURV_M[job.kind] ? { curv_m: WEAR_CURV_M[job.kind] } : {}) }));
     const r = runBlender(job.blender, PY, jobFile);
     const doneFile = path.join(job.out, 'done.json');
     if (!fs.existsSync(doneFile)) return { ok: false, text: `Blender failed (exit ${r.status}${r.timedOut ? ', timed out' : ''}):\n${r.log.slice(-2500)}` };
@@ -298,7 +327,7 @@ export async function bake(job) {
       glb: rel(done.glb), maps: Object.fromEntries(Object.entries(done.maps).map(([k, v]) => [k, rel(v)])),
       size: done.size, texel: done.texel, ppm: done.ppm, worldArea: done.worldArea, uvFraction: done.uvFraction,
       highTris: done.highTris, lowTris: done.lowTris, lods: done.lods, albedoFrom: done.albedoFrom, bounds: done.bounds,
-      physicsNodes: copied, blender: done.blender, samples: done.samples, intake: null, preview: null,
+      physicsNodes: copied, blender: done.blender, samples: done.samples, bevel: done.bevel || null, intake: null, preview: null,
       wear: done.wear ? {
         states: Object.fromEntries(Object.entries(done.wear).map(([st, f]) => [st, { albedo: rel(f.albedo), roughness: rel(f.roughness) }])),
         sources: Object.values(scans).map((s) => ({ asset: s.asset, map: s.map, licence: s.licence, page: s.page, url: s.url })),
@@ -307,6 +336,7 @@ export async function bake(job) {
     };
     say.push(`maker ${job.source.source} (${job.source.detail} on a ${job.source.base}; licence ${job.source.licence})`);
     say.push(`baked ${job.kind}: ${done.size} px atlas, ${done.texel} px/m on LOD0, high ${done.highTris} triangles onto ${done.lowTris}, ${result.seconds} s`);
+    say.push(`  ${bevelLine(done.bevel)}`);
     for (const [k, v] of Object.entries(result.maps)) say.push(`  ${k.padEnd(10)} ${v}`);
     say.push(`  glb        ${result.glb} (collision nodes carried: ${copied})`);
     if (result.wear) for (const [st, f] of Object.entries(result.wear.states)) say.push(`  wear ${st.padEnd(5)} ${f.albedo}, ${f.roughness}`);
@@ -353,9 +383,18 @@ export async function bake(job) {
 export async function main(argv) {
   const plan = planRun(argv);
   if (plan.exit != null) { console.log(plan.text); return plan.exit; }
+  const t0 = Date.now();
   const r = await bake(plan.job);
   console.log(plan.job.json && r.result ? JSON.stringify(r.result, null, 2) : r.text);
-  return r.ok ? 0 : 1;
+  if (!r.ok || !plan.job.lookdev) return r.ok ? 0 : 1;
+  const tl = Date.now();
+  const la = lookdevArgs(plan.job);
+  console.log(`look-dev: node ${la.join(' ')}`);
+  const l = spawnSync(process.execPath, la, { cwd: ROOT, encoding: 'utf8', maxBuffer: 64 << 20, timeout: 900000 });
+  console.log(`${l.stdout || ''}${l.stderr || ''}`.trim().split('\n').filter((x) => /^(lookdev|console errors|  )/.test(x)).join('\n'));
+  const bs = Math.round((tl - t0) / 1000); const ls = Math.round((Date.now() - tl) / 1000);
+  console.log(`asset path ${plan.job.kind}: bake ${bs} s + look-dev ${ls} s = ${((bs + ls) / 60).toFixed(1)} min machine time`);
+  return l.status === 0 ? 0 : 1;
 }
 
 if (process.argv[1] && fs.realpathSync.native(path.resolve(process.argv[1])) === fs.realpathSync.native(fileURLToPath(import.meta.url))) {
