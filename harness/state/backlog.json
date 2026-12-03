@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-03T10:54:26.778Z",
+  "updated": "2026-12-03T11:01:23.523Z",
   "phases": [
     {
       "id": "P0",
@@ -30176,7 +30176,9 @@
       "kind": "feature",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "From P2-796 critic (2026-12-03, by day): g1 6/7/6/3/5/6/4/5, g2 6/7/6/4/5/6/4/6, g3 6/7/6/3/6/7/4/6, g4 6/7/7/3/7/5/4/6, g5 6/7/6/3/5/6/4/5 (shape, size, material, wear, detail, mounting, light, game). Left: asphalt (g3) and flags (g5) toward cool pale grey, g1 pavers dustier toward the photo's pale walk; g4 kerb-face UV stretch (wood-grain streaks) and orange disc blobs on the lawn; g5 faint joints and a regular grid at 10 m; g1 straight seam to the grey slabs; register ground_g1 to g5 in the reality catalog so the critic records them (P2-795 and P2-796 scores could not record)."
+      ],
       "created": "2026-12-03T08:58:04.974Z",
       "type": "look",
       "order": 170
