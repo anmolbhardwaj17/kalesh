@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-03T16:31:23.709Z",
+  "updated": "2026-12-03T16:34:48.407Z",
   "phases": [
     {
       "id": "P0",
@@ -35758,13 +35758,16 @@
       "agent": "builder",
       "priority": 1,
       "kind": "bug",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-12-03T15:25:44.727Z",
       "type": "bug",
       "lane": "cp-trial",
-      "started": "2026-12-03T15:50:04.894Z"
+      "started": "2026-12-03T15:50:04.894Z",
+      "done": "2026-12-03T16:34:48.386Z",
+      "summary": "CP kerb reads the cement render scan under surface sets (road_look.gd to road_sets_b, one albedo read per stone in road_b.gdshaderinc): material_audit mv_footpath_cp near detail 0.0102 to 0.0140, passing twice; cause was P2-796 making ground sets the default while the kerb stayed on plain road_b. No new noise (road_b 181/181). Verified: test_the_kerb_reads_the_cement_scan fails before and passes after, close shots read, full npm test green (vitest 3390, Godot 676).",
+      "commit": "8df8106c1"
     },
     {
       "id": "P2-999",
