@@ -12,6 +12,7 @@ import { judgeIntake } from './intake_lib.mjs';
 import { RANGE, CHECK_FROM, lumaLevel, toLinear, hexRgb, texturePixels, slotRange, measureRanges, rangeProblems, judgeBaseColour, colourMode, exceptionFor, exceptionsProblems, materialToneRows, rangeLine } from './base_colour_lib.mjs';
 import { auditLibrary, auditText } from './base_colour_audit.mjs';
 import { bollardGlb } from './intake_fixtures.mjs';
+import { copyToScratch } from './scratch_root.mjs';
 
 const HERE = import.meta.dirname;
 const REPO = path.resolve(HERE, '..', '..');
@@ -161,10 +162,7 @@ describe.skipIf(!haveGodot)('intake.mjs base colour through Godot on a scratch r
   beforeAll(() => {
     root = fs.mkdtempSync(path.join(os.tmpdir(), 'kalesh-bc-root-'));
     dir = fs.mkdtempSync(path.join(os.tmpdir(), 'kalesh-bc-models-'));
-    for (const f of ['harness/data/asset_library.json', 'harness/data/asset_sizes.json', 'game/data/materials.json', 'harness/kit.config.json']) {
-      fs.mkdirSync(path.dirname(path.join(root, f)), { recursive: true });
-      fs.copyFileSync(path.join(REPO, f), path.join(root, f));
-    }
+    copyToScratch(REPO, root, ['harness/data/asset_library.json', 'harness/data/asset_sizes.json', 'game/data/materials.json', 'harness/kit.config.json']); // P2-1007: also the look-dev files the library points at
   });
   afterAll(() => {
     fs.rmSync(root, { recursive: true, force: true });

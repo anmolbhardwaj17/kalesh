@@ -10,6 +10,7 @@ import { spawnSync } from 'node:child_process';
 import { describe, expect, it, vi } from 'vitest';
 import { CODE_LICENCE, makeSpec, withState, addKind, buildLibrary, validateLibrary } from './asset_library_lib.mjs';
 import { planProblems, setProblems, recordProblems, unlicensed, currentUnlicensed, applyPlans, CODE_SOURCES } from './asset_plan_lib.mjs';
+import { copyToScratch } from '../../tools/assets/scratch_root.mjs';
 
 vi.setConfig({ testTimeout: 60000 });
 const HERE = import.meta.dirname;
@@ -135,10 +136,7 @@ describe('plan refusals', () => {
 describe('asset_library.mjs plan, plans, check and sheet on a scratch root', () => {
   function scratch() {
     const root = fs.mkdtempSync(path.join(os.tmpdir(), 'assetplan-'));
-    for (const rel of ['harness/data/asset_library.json', 'harness/data/reality_catalog.json', 'harness/data/licence_records.json', 'harness/data/licences/polyhaven_license.txt', 'harness/data/licences/owner_card_vehicles.txt', 'harness/data/licences/cc0_1_0_legalcode.txt', 'harness/data/licences/ambientcg_license.txt', 'harness/requests/assets.json', 'game/data/materials.json', 'harness/design/reference/reality/traffic_signal/add_00.jpg']) {
-      fs.mkdirSync(path.dirname(path.join(root, rel)), { recursive: true });
-      fs.copyFileSync(path.join(REPO, rel), path.join(root, rel));
-    }
+    copyToScratch(REPO, root, ['harness/data/asset_library.json', 'harness/data/reality_catalog.json', 'harness/data/licence_records.json', 'harness/data/licences/polyhaven_license.txt', 'harness/data/licences/owner_card_vehicles.txt', 'harness/data/licences/cc0_1_0_legalcode.txt', 'harness/data/licences/ambientcg_license.txt', 'harness/requests/assets.json', 'game/data/materials.json', 'harness/design/reference/reality/traffic_signal/add_00.jpg']); // P2-1007: also the look-dev files the library points at
     fs.mkdirSync(path.join(root, 'harness', 'state'), { recursive: true });
     return root;
   }
