@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-03T09:57:56.020Z",
+  "updated": "2026-12-03T09:57:59.911Z",
   "phases": [
     {
       "id": "P0",
@@ -30425,7 +30425,9 @@
       "kind": "feature",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "Cost from P2-770: street frames p95 12.9 to 14.6 ms, GPU bound; draw calls 2,546 to 3,079 at street eye (fp_n drew 1,620 on 2026-11-27); wall sets on 2.05 to 2.21 ms against 2.0. The buildings element's cost line must cut draw calls."
+      ],
       "created": "2026-12-03T08:58:04.976Z",
       "type": "planner",
       "order": 210
