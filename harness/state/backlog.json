@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-03T12:29:41.595Z",
+  "updated": "2026-12-03T12:29:45.389Z",
   "phases": [
     {
       "id": "P0",
@@ -31924,7 +31924,7 @@
       "id": "P2-871",
       "phase": "P2",
       "title": "E-rickshaw (E1 part 1): a modelled or sourced e-rickshaw through the vehicle import, replacing proc_veh_erickshaw",
-      "desc": "RP-168. Lane: blender (.worktrees/blender, one builder at a time). Owner 2026-12-03: \"also we have to start that blender list on parallel, because if we are doing anything th big game dont do then its a problem man, later on quality will not match\". BLENDER_TASKS.md row E1. Model from dated photos in Blender or a CC0 or CC-BY base, bake and wear as #9, then the vehicle import path (convert.mjs). The code body stays as fallback until approved. Sources: CC0 or CC-BY only (owner 2026-12-03: \"CC0 and CC-BY\"), each with a licence row in the asset library; a CC-BY source gets its line in game/data/credits.json. No paid assets, no paid AI generation. Light checks (RP-168, owner 2026-12-03): no critic score gate; the look-dev or street sheet is read by the orchestrator and shown to the owner; one Sonnet look only when the change touches a shared system the golden street also uses. Pillar: The city opens up.",
+      "desc": "RP-168. Lane: blender (.worktrees/blender, one builder at a time). Owner 2026-12-03: \"also we have to start that blender list on parallel, because if we are doing anything th big game dont do then its a problem man, later on quality will not match\". BLENDER_TASKS.md row E1. Model from dated photos in Blender or a CC0 or CC-BY base, bake and wear as P2-830, then the vehicle import path (convert.mjs). The code body stays as fallback until approved. Sources: CC0 or CC-BY only (owner 2026-12-03: \"CC0 and CC-BY\"), each with a licence row in the asset library; a CC-BY source gets its line in game/data/credits.json. No paid assets, no paid AI generation. Light checks (RP-168, owner 2026-12-03): no critic score gate; the look-dev or street sheet is read by the orchestrator and shown to the owner; one Sonnet look only when the change touches a shared system the golden street also uses. Pillar: The city opens up.",
       "accept": [
         "Look-dev sheet in four lights beside a dated photo, old beside new (sheet read); lamps lit at 22:00",
         "Vehicle tests green; triangles and draw calls inside the vehicle spec (printed)",
