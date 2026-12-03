@@ -2107,6 +2107,18 @@
           "P2-793"
         ]
       }
+    },
+    {
+      "id": "RP-167",
+      "msg": "mmx7hjsrw",
+      "text": "becasue we planned a way to work on system which can progress much fadter but i dont see it happening, we are too slow in building and still amke erroes, whats the point of verifuer if it still fails,",
+      "at": "2026-12-03T11:43:01.593Z",
+      "status": "done",
+      "done": {
+        "at": "2026-12-03T11:43:01.593Z",
+        "by": "orchestrator",
+        "note": "Full npm test before every merge; look builders self-score against the critic's list and the photo before reporting; wear from CC0 scans and decals, not shader noise (decisions.md 2026-12-03)"
+      }
     }
   ]
 }
