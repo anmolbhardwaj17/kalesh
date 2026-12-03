@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-03T08:58:53.451Z",
+  "updated": "2026-12-03T08:58:57.146Z",
   "phases": [
     {
       "id": "P0",
@@ -29903,7 +29903,7 @@
       "id": "P2-793",
       "phase": "P2",
       "title": "Hair round 2: strand breakup on black hair, rounded bob back, white hair wave, neck stain on crowd_man_a",
-      "desc": "Follow-up of partial P2-762 (critic 2026-12-03: hair rows 6.56 to 7.06, crowd_man_a and crowd_woman_a 6.81, every row's wear line at 6). Black hair reads as a moulded glossy cap at 1.5 m on m_side_part, m_kid, f_bob, f_bun: strand normal or luma breakup and a few flyaway strands in the hair shader or asset, not a flat root gloss. Round the bob's back (still a shell with one highlight dot). Smooth the white hair's wave. Remove the dark crease patches on crowd_man_a's neck and chest. Restate P2-762 criterion 3 to the P2-782 skin basis (male against female cheeks within 10 percent in walk_c) and make skin_tones.mjs stop failing against the retired swatches. f_long stays off until P2-712. Second agent queue (owner 2026-12-03).",
+      "desc": "Follow-up of partial P2-762 (critic 2026-12-03: hair rows 6.56 to 7.06, crowd_man_a and crowd_woman_a 6.81, every row's wear line at 6). Black hair reads as a moulded glossy cap at 1.5 m on m_side_part, m_kid, f_bob, f_bun: strand normal or luma breakup and a few flyaway strands in the hair shader or asset, not a flat root gloss. Round the bob's back (still a shell with one highlight dot). Smooth the white hair's wave. Remove the dark crease patches on crowd_man_a's neck and chest. Restate P2-762 criterion 3 to the P2-782 skin basis (male against female cheeks within 10 percent in walk_c) and make skin_tones.mjs stop failing against the retired swatches. f_long stays off until P2-712. Second agent queue (owner 2026-12-03).  ELEMENT FINISH (RP-166, element P1 People): first task of the people lane; it runs before the bench tool exists, on the hair sheets (p787_hair_sheet.js) and the street. Its rows are re-read on the people bench in P2-809. Closes partials P2-706 and P2-762 when it passes. Lane: people (main checkout).",
       "accept": [
         "Hair rows rescored by an independent critic: every row 7.0 or more, no line under 6",
         "crowd_man_a and crowd_woman_a 7.0 or more",
