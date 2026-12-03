@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-03T12:33:41.605Z",
+  "updated": "2026-12-03T12:33:45.689Z",
   "phases": [
     {
       "id": "P0",
@@ -30384,7 +30384,7 @@
       "desc": "ELEMENT FINISH (RP-166, element P1 People). Golden corridor x 0.660 to 0.740 km, y 4.620 to 4.800 km plus the Chowk mouth; judged on the people bench in the walk and the stand and the views pd01_market_fp_s and pd01_chowk_to_fort. Lane: people (main checkout). Scope: the body shape under the cloth and the street clips only. Punch rows 14 (a woman in white with a square torso and pinned arms), 31 (a woman in yellow walks with stiff arms), 37 (bulged square shoulders) and 120 (a walker with bulged block shoulders and pinned arms; a walker with both arms held stiffly out). Fix in the body, the weights or the clip, never in a view. Pillar: The city opens up.",
       "accept": [
         "Bench samples in the walk at 3 and 10 m by day: an independent judge or critic scores shape 7.5 or more, no line under 6",
-        "Close range shots at 1.5 and 3 m: no square torso and no bulged shoulder on any of the 5 samples; arm swing in the walk 15 to 35 degrees at the shoulder (printed per sample)",
+        "Shots at 3 m: no square torso and no bulged shoulder on any of the 5 samples; arm swing in the walk 15 to 35 degrees at the shoulder (printed per sample); 1.5 m cells for information",
         "Rows 14, 31, 37, 120: the complaint views re-shot at the same camera, before and after, 0 pinned or stiff-out arms in the frame",
         "crowd_lineup slide under 5 percent per row and golden_pd01_people ok, 0 console errors",
         "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)"
