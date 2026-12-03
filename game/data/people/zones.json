@@ -2233,6 +2233,50 @@
       "driver"
      ],
      "sex": "m"
+    },
+    {
+     "id": "chowk_e",
+     "what": "P2-792: people on the open paving of the Chowk's south half in its last 22 m before the mouth, between the walk past the kiosk counters and the median bed (the owner 2026-11-26: 'Chandni Chowk is supposed to be a dense place'): pd01_chowk_to_fort looks down this stretch to the crossing and saw nobody standing in it, 37 to 42 people in view against the Chowk floor 40. By day and dusk only (the Chowk is shut at night)",
+     "ring_km": [
+      [
+       0.666,
+       4.7758
+      ],
+      [
+       0.688,
+       4.7758
+      ],
+      [
+       0.688,
+       4.778
+      ],
+      [
+       0.666,
+       4.778
+      ]
+     ],
+     "n": 8,
+     "night": 0,
+     "groups": [
+      1,
+      2,
+      2,
+      3
+     ],
+     "poses": {
+      "idle": 3,
+      "phone": 2,
+      "wait": 1
+     },
+     "face_km": [
+      0.677,
+      4.771
+     ],
+     "tags": [
+      "shopper",
+      "tourist",
+      "student"
+     ]
     }
    ],
    "spots": [
