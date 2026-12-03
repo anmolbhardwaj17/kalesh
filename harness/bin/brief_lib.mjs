@@ -69,6 +69,10 @@ export function validateDigest(reg, dg) {
     if (!(l.rules?.length) && !(l.src?.length)) errs.push(`${at}: needs rules (the registry rows it merges) or src (where the standing rule comes from)`);
     for (const id of l.rules || []) { if (!ids.has(id)) errs.push(`${at}: rule ${id} is not in rules.json`); merged.add(id); }
   }
+  if (dg.modes !== undefined) {
+    const lb = dg.modes?.labels;
+    if (!(Array.isArray(lb) && lb.every((x) => typeof x === 'string' && /^[A-Za-z]+$/.test(x)))) errs.push('modes.labels must be a list of single words (the mode sub-bullet labels the brief prints)');
+  }
   const outSeen = new Set();
   for (const [why, list] of Object.entries(dg.out || {})) {
     if (!Array.isArray(list)) { errs.push(`out "${why}" must be a list of rule ids`); continue; }
@@ -204,14 +208,20 @@ export function knowledgeLines(text, t, max = 6) {
   return related(String(text || '').split('\n').filter((l) => /^- /.test(l)), t, max).map((l) => cut(l, 400));
 }
 
-/** The modes of the project rules ("## Modes" bullets): { on: [names], off: [names], roleLines: [text] } for a role. */
-export function modeLines(claudeMd, role) {
+/**
+ * The modes of the project rules ("## Modes" bullets) for a role: { on: [names], off: [names], roleLines: [text], labelLines: [text] }.
+ * roleLines: the `  - Builder: ...` sub-bullets of modes that are on. labelLines (P2-945): the `  - **Lanes.** ...` sub-bullets of
+ * modes that are on whose label's first word is in `labels` (brief_digest.json `modes.labels`, case does not matter), in file
+ * order, as `<mode>, <Label>: <text>`. Sub-bullets of a mode marked OFF are never returned.
+ */
+export function modeLines(claudeMd, role, labels = []) {
   const ls = String(claudeMd || '').split('\n');
   const i = ls.findIndex((l) => /^## Modes\b/.test(l));
-  const out = { on: [], off: [], roleLines: [] };
+  const out = { on: [], off: [], roleLines: [], labelLines: [] };
   if (i < 0) return out;
   let cur = null;
   const R = role.charAt(0).toUpperCase() + role.slice(1);
+  const want = new Set((labels || []).map((x) => String(x).toLowerCase()));
   for (let j = i + 1; j < ls.length && !/^## /.test(ls[j]); j++) {
     const l = ls[j];
     const m = /^- \*\*(.+?)\*\*/.exec(l);
@@ -225,8 +235,15 @@ export function modeLines(claudeMd, role) {
       cur = off ? null : name;
       continue;
     }
+    if (!cur) continue;
     const sub = new RegExp(`^\\s+- ${R}:\\s*(.+)$`).exec(l);
-    if (sub && cur) out.roleLines.push(`${cur}, ${role}: ${sub[1].trim()}`);
+    if (sub) { out.roleLines.push(`${cur}, ${role}: ${sub[1].trim()}`); continue; }
+    const lab = /^\s+- \*\*(.+?)\*\*\s*(.*)$/.exec(l);
+    if (lab && want.size) {
+      const label = lab[1].trim().replace(/[.:]$/, '');
+      const first = label.split(/[\s,.:]+/)[0].toLowerCase();
+      if (want.has(first) && lab[2].trim()) out.labelLines.push(`${cur}, ${label}: ${lab[2].trim()}`);
+    }
   }
   return out;
 }
@@ -301,11 +318,14 @@ export function buildBrief(ctx, t, taskText, opts = {}) {
   if (kn.length) for (const l of kn) out.push(l); else out.push('- none matched: read the file.');
   out.push('');
 
-  const md = modeLines(ctx.claudeMd, role);
+  // P2-945 (E8): the modes in force and their lanes, bars and checks lines (brief_digest.json modes.labels); a mode marked
+  // OFF is history and is never printed, only counted.
+  const md = modeLines(ctx.claudeMd, role, ctx.dg?.modes?.labels || []);
   out.push('## Modes (project rules "Modes", read only)');
-  out.push(`On: ${md.on.join('; ') || '-'}`);
-  out.push(`Off: ${md.off.join('; ') || '-'}`);
-  for (const l of md.roleLines) out.push(l);
+  out.push(`In force: ${md.on.join('; ') || '-'}`);
+  for (const l of md.labelLines) out.push(`- ${l}`);
+  for (const l of md.roleLines) out.push(`- ${l}`);
+  if (md.off.length) out.push(`(${md.off.length} older mode lines are history, not in force and not printed.)`);
   out.push('');
 
   if (opts.report) out.push('## Previous verifier report', String(opts.report).trimEnd(), '');
