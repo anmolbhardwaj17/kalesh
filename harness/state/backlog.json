@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-03T12:33:28.970Z",
+  "updated": "2026-12-03T12:33:32.927Z",
   "phases": [
     {
       "id": "P0",
@@ -30299,8 +30299,8 @@
       "title": "Kurta and pyjama to the bar on the people bench (P2-712 run 4: hip roll, chest points, slit edges, folds, crowd rig budget)",
       "desc": "ELEMENT FINISH (RP-166, element P1 People). Follow-up of partial P2-712 (its notes list run 4: (a) the hip cut that reads like a belt roll, (b) nipple dimples on the front, (c) pale fragments along the slit edges and hem corners, (d) cloth smooth like plastic: soft drape folds at the waist, elbows and skirt in the normal and AO maps; rig/crowd 69.7 MB over its 65 MB budget). Golden corridor x 0.660 to 0.740 km, y 4.620 to 4.800 km plus the Chowk mouth; judged on people bench sample p1 and the view pd01_market_fp_n. Lane: people (main checkout). Scope: the long kurta and the straight pyjama only. Source ladder: the garment carries its own maps. When this passes, P2-712 is marked done. Pillar: The city opens up.",
       "accept": [
-        "Bench sample p1 by day and night: an independent judge or critic scores the kurta and pyjama 7.5 or more, no line under 6 (sheet beside the photo read)",
-        "Close range shots at 1.5 and 3 m: no belt roll at the hip, no chest points, no pale fragments at the slits and hem, folds at the waist and elbows (each named on the sheet); 0 skin vertices more than 3 mm outside the cloth in the walk (table printed)",
+        "Bench sample p1 by day and night at 3 and 10 m: an independent judge or critic scores the kurta and pyjama 7.5 or more, no line under 6 (sheet beside the photo read); the 1.5 m cells are for information, not the bar (owner 2026-12-03: '3 m and 10 m')",
+        "Shots at 3 m: no belt roll at the hip, no chest points, no pale fragments at the slits and hem, folds at the waist and elbows (each named on the sheet); 0 skin vertices more than 3 mm outside the cloth in the walk (table printed)",
         "rig/crowd at 65 MB or less (printed); near triangles 14,000 or less per dressed row (printed)",
         "test_mh_dress and golden_pd01_people green, 0 console errors",
         "The owner's original complaint view is re-shot at the same camera and passes (kept as a permanent test view)",
