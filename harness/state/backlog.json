@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-03T17:54:31.622Z",
+  "updated": "2026-12-03T18:28:05.289Z",
   "phases": [
     {
       "id": "P0",
@@ -35903,6 +35903,28 @@
       "type": "planner",
       "lane": "world",
       "order": 120
+    },
+    {
+      "id": "P2-1003",
+      "phase": "P2",
+      "title": "Shared test bake cache: one checkout's new key deletes another checkout's bake in use",
+      "desc": "tools/testkit/sharedbake.mjs: on a new cache key it deletes every other key folder in node_modules/.cache/kalesh-bake ('a new key: the folders of older keys go'). node_modules is shared by symlink between the main checkout, .worktrees/blender and .worktrees/verify2 (lane2 links its packages too), and each branch has its own key, so two npm test runs at once delete each other's bake mid-read. Seen 2026-12-03: the P2-951 branch run failed 12 bake tests with ENOENT under node_modules/.cache/kalesh-bake/<key>/full/... while verify2 ran pilot_areas on main; the main quick check had pilot_areas time out at 509 s at the same time. Fix: only remove key folders with no lock and not used for some hours (an LRU with a size cap), or one cache folder per checkout; keep the lock and stale rule per key. Do not lose the cache reuse that makes bake tests fast.",
+      "accept": [
+        "two npm test runs from two checkouts with different keys at once both pass the bake test files (shown, keys printed)",
+        "a key folder in use is never deleted; old idle keys are still trimmed (unit test)",
+        "the cache size stays under its cap (printed)",
+        "docs/ARCHITECTURE.md and the READ_MAP area say what was added, and a one-line gotcha is in harness/state/knowledge/<area>.md",
+        "The command has a --help line or a usage line in its header, and a wrong flag prints it and exits non-zero"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "bug",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-03T18:28:05.288Z",
+      "type": "tooling"
     }
   ]
 }
