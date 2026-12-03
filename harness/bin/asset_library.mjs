@@ -22,7 +22,8 @@ const USAGE = `usage: node harness/bin/asset_library.mjs <command> [flags]
   table                            the source table: who makes each class
   check                            validate (exit 1 on a problem) and print the counts; plans, sets and licence
                                    records too (no planned source without a licence record); look-dev records read
-                                   again (P2-950: the sheet is there and its reader.json still passes)
+                                   again (P2-950: the sheet is there and its reader.json still passes); every CC-BY
+                                   asset has its game/data/credits.json line (P2-828, tools/assets/credits_lib.mjs)
   classes: parametric, hard_surface, organic, landmark, vehicle, hero_character
   sources: code_parametric, code_model (blockout only, P2-949), cc0_library, ai_3d, owner_upload, sourced_model, blender_model, blender_bake, none
   states:  placeholder (below its spec or the judge), candidate (passes its spec), approved (spec, a verified passing score
@@ -172,6 +173,9 @@ async function main(argv) {
       // P2-950: each look-dev record's sheet is there and the reader's list beside it still passes at its bar
       const { recheckLookdev } = await import('../../tools/assets/lookdev_lock.mjs');
       probs.push(...recheckLookdev(lib, ROOT));
+      // P2-828: every CC-BY asset (library kind, intake record, library folder, people item) has its credits.json line
+      const { creditProblems, loadCreditInputs, formatCreditProblem } = await import('../../tools/assets/credits_lib.mjs');
+      probs.push(...creditProblems({ ...loadCreditInputs(ROOT), library: lib }).map(formatCreditProblem));
       for (const set of Object.keys(lib.sets || {})) {
         const bad = unlicensed(lib, set, { records: records.map });
         const cur = currentUnlicensed(lib, set);
