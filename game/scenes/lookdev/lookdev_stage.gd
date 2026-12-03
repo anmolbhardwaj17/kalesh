@@ -9,8 +9,9 @@
 ## hook timeOfDay sets the hour); the shadow-only roof `lookdevshade_roof` (hidden but for the open shade light, shown
 ## by the stream layers hook) takes the sun off the stage and leaves the sky; the lamp is lit by the clock's night
 ## share each frame, as the props street lights its lamps.
-## Light calibration seam (P2-831): the stage draws whatever the day curve gives at each hour. Calibrated light moves
-## the curve (sun, sky fill, exposure), so this file stays as it is; `rig` in the data names the light on the sheet.
+## Light calibration (P2-831, game/render/light_cal.gd): the stage draws whatever the day curve gives at each hour; the
+## calibration (--light-cal=on) moves the curve itself (sun, sky fill, exposure), and the stage reports its rig as
+## `calibrated` then (the data's `rig`, `day_cycle`, otherwise).
 extends Node3D
 
 const Placer := preload("res://world/props/prop_placer.gd")
@@ -19,6 +20,7 @@ const PropLib := preload("res://world/props/prop_library.gd")
 const Lib := preload("res://render/materials/material_library.gd")
 const PM := preload("res://world/props/prop_mesh.gd")
 const Refs := preload("res://scenes/lookdev/lookdev_refs.gd")
+const LightCal := preload("res://render/light_cal.gd")
 const DATA := "res://data/lookdev.json"
 ## The asset with no --asset arg.
 const DEFAULT_ASSET := "handcart"
@@ -40,7 +42,8 @@ func _ready() -> void:
 	var st: Dictionary = d.stage
 	_environment()
 	_floor(st, ids().size(), float(d.compareStep))
-	stats = {"rig": str(d.get("rig", "day_cycle")), "assets": []}
+	# (P2-831) the light calibration on (--light-cal=on): the sheet's rig is `calibrated`
+	stats = {"rig": "calibrated" if LightCal.on else str(d.get("rig", "day_cycle")), "assets": []}
 	var k := 0
 	for id: String in ids():
 		var at := Vector3(float(k) * float(d.compareStep), 0.0, 0.0)

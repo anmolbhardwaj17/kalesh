@@ -11,11 +11,12 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 
-const USAGE = `usage: node harness/bin/trial.mjs --trial <id> --label <name> [--build] [--draw]
+const USAGE = `usage: node harness/bin/trial.mjs --trial <id> --label <name> [--build] [--draw] [--light-cal]
   --trial cp      the trial file harness/data/trial/<id>_trial.json
   --label before  the run's name: frames in harness/reports/trial/<id>/runs/<label>/, sheet harness/reports/trial/<id>/<label>.jpg
   --build         pass --build to the shoot (the Godot import of this checkout)
   --draw          no game: draw the sheet again from the frames already kept under that label
+  --light-cal     the light calibration on (game arg --light-cal=on, P2-831; the CP trial shots run with it)
 Prints the shoot command, the console errors and the sheet's size.`;
 
 /** World metres of a km point: x = km x * 1000 + offset x, z = -(km y * 1000) + offset z. */
@@ -136,8 +137,8 @@ export async function drawSheet({ root, trial, dir, file, title, targets, qualit
 async function main() {
   const ROOT = process.env.HARNESS_ROOT ? path.resolve(process.env.HARNESS_ROOT) : path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
   const { parseArgs, checkCliArgs } = await import('./lib.mjs');
-  const args = parseArgs(process.argv.slice(2), { booleans: ['build', 'draw', 'help'] });
-  const chk = checkCliArgs(args, ['trial', 'label', 'build', 'draw', 'help'], USAGE);
+  const args = parseArgs(process.argv.slice(2), { booleans: ['build', 'draw', 'help', 'light-cal'] });
+  const chk = checkCliArgs(args, ['trial', 'label', 'build', 'draw', 'help', 'light-cal'], USAGE);
   if (chk.exit !== null) { console.log(chk.text); process.exit(chk.exit); }
   if (typeof args.trial !== 'string' || typeof args.label !== 'string' || !/^[a-z0-9_-]+$/i.test(args.label)) { console.log(`--trial and --label are needed\n\n${USAGE}`); process.exit(2); }
   const tf = path.join(ROOT, `harness/data/trial/${args.trial}_trial.json`);
@@ -150,7 +151,7 @@ async function main() {
   if (!args.draw) {
     fs.mkdirSync(dir, { recursive: true });
     const t0 = Date.now();
-    const cmd = ['harness/bin/shoot.mjs', ...(args.build ? ['--build'] : []), '--query', `time=${trial.hours[0].hour}${trial.query ? `&${trial.query}` : ''}`, '--hud', 'off', '--zone', trial.zone, '--script', 'harness/verify/scripts/trial_views.js', '--params', JSON.stringify(shootParams(trial))];
+    const cmd = ['harness/bin/shoot.mjs', ...(args.build ? ['--build'] : []), '--query', `time=${trial.hours[0].hour}${trial.query ? `&${trial.query}` : ''}${args['light-cal'] ? '&light-cal=on' : ''}`, '--hud', 'off', '--zone', trial.zone, '--script', 'harness/verify/scripts/trial_views.js', '--params', JSON.stringify(shootParams(trial))];
     console.log(`trial: node ${cmd.map((c) => (/[\s{"&]/.test(c) ? `'${c}'` : c)).join(' ')}`);
     const r = spawnSync('node', cmd, { cwd: ROOT, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
     const out = `${r.stdout || ''}${r.stderr || ''}`;

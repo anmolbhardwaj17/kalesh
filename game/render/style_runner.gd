@@ -20,6 +20,7 @@ extends RefCounted
 
 const DayCycle := preload("res://render/day_cycle.gd")
 const DayClockScript := preload("res://core/day_clock.gd")
+const LightCal := preload("res://render/light_cal.gd")
 const STYLES := ["stylised", "stylised_grime", "stylised_b", "realistic"]
 const LIGHTS := ["dawn", "afternoon", "golden", "night"]
 const DEFAULT_LIGHT := "afternoon"
@@ -67,7 +68,7 @@ func _init(tree: SceneTree, id: String, light: String, time := "", off := "") ->
 	hour = start.hour
 	var lp: Resource
 	if light != "" and not (time != "" and time.is_valid_float()):
-		lp = load(DIR + "light_" + light_id + ".tres")
+		lp = LightCal.apply(load(DIR + "light_" + light_id + ".tres"))
 	else:
 		lp = DayCycle.at(hour)
 		light_id = ("time %.2f" if start.pinned else "clock %.2f") % hour
@@ -156,6 +157,34 @@ func relight_to_clock() -> bool:
 	relights += 1
 	relight_ms_max = maxf(relight_ms_max, (Time.get_ticks_usec() - t0) / 1000.0)
 	return true
+
+
+## Draws the loaded scene's look again at the hour it is lit for (the light calibration switched, P2-831: the debug
+## hook timeOfDay({lightCal})): a style that relights moves in place, at once, with the exact grade; another one is
+## built again for the next scene load. Returns true when it relit.
+func relight_now() -> bool:
+	if style == null:
+		return false
+	if not style.has_method("can_relight") or not style.can_relight():
+		_build(DayCycle.at(hour))
+		return false
+	style.relight(DayCycle.at(hour), true)
+	var keep: Array = []
+	for s in _suns:
+		if is_instance_valid(s) and (s as Node).is_inside_tree():
+			style.setup_sun(s)
+			keep.append(s)
+	_suns = keep
+	relights += 1
+	return true
+
+
+## The sun of the light drawn now: [compass azimuth, elevation] in degrees ([] with no style).
+func sun_now() -> Array:
+	if style == null or style.get("light") == null:
+		return []
+	var l: Resource = style.get("light")
+	return [snappedf(float(l.sun_azimuth_deg), 0.01), snappedf(float(l.sun_elevation_deg), 0.01)]
 
 
 ## The live relight numbers for the debug state (state().time.live).
