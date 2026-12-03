@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-03T09:02:15.601Z",
+  "updated": "2026-12-03T09:02:19.561Z",
   "phases": [
     {
       "id": "P0",
@@ -30524,7 +30524,7 @@
       "accept": [
         "Bench and rollout tasks for this element are added with task.mjs add-json, each with a type, a Pillar line, deps and 3 to 5 own acceptance lines; accept_check.mjs prints 0 offenders for them",
         "Every row listed here is attached to one of the new tasks (mapping updated, count printed); P2-769 and P2-790 each carry a note naming the task that closes them",
-        "The rollout task is added to the deps of P2-770 and P2-165 (this is the last element of its lane)",
+        "The rollout task is added to the deps of P2-817 and P2-165 (this is the last element of its lane)",
         "decisions.md has the dated entry; plain English, no em dashes (grep count 0)"
       ],
       "deps": [
