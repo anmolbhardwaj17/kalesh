@@ -21,6 +21,9 @@
 // at 512 px a metre on LOD0 (--ppm), then judges the glb with the asset intake (tools/assets/intake.mjs measureModel
 // and judgeIntake, never copied into the library: a baked model goes in only through the intake command).
 // The committed asset always comes from this script; the Blender MCP is only for looking.
+// The maker class (P2-949): Blender detail on a code mesh is blender_bake, a bake onto a mesh built in Blender (its glb
+// stamped blender_model, or exported by Blender with no stamp) is blender_model; bake.json `source` and `maker` carry it
+// and the baked glb is stamped asset.extras.kalesh_maker, so the intake takes it in under that class.
 const USAGE = `usage: node tools/assets/blender_bake.mjs <kind> [--low <game.glb>] [--high <mesh> --licence <CC0-1.0|CC-BY-4.0> --url <page> [--author "..."]]
          [--recipe <file.py>] [--out <dir>] [--ppm 512] [--samples 32] [--wear [new,used,old|all]] [--preview] [--no-intake] [--json]
   <kind>       an asset library kind with a model (game/assets/library/<kind>/<kind>.glb)
@@ -45,6 +48,7 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { ROOT, parseArgs, checkCliArgs } from '../../harness/bin/lib.mjs';
 import { parseWear, materialTones, ensureScans, wearJob, WEAR_CURV_M } from './blender_wear.mjs';
+import { MADE_LICENCE } from '../../harness/bin/asset_library_lib.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const PY = path.join(HERE, 'bake_blender.py');
@@ -147,10 +151,34 @@ export function carryPhysics(src, dst) {
 }
 
 /**
+ * The maker class and licence of a bake (P2-949). `lowJson` is the game mesh's glTF JSON (null when unread): a mesh
+ * stamped blender_model, or exported by Blender with no stamp, makes a blender_model; anything else (the Godot export
+ * of a code kind, or a glb stamped blender_bake) a blender_bake. A recipe is the project's own work; a scan or sculpt
+ * keeps its licence and page. Pure.
+ */
+export function bakeSource({ high = null, licence = null, url = null, author = null, lowJson = null } = {}) {
+  const stamp = lowJson?.asset?.extras?.kalesh_maker || null;
+  const blenderMesh = stamp === 'blender_model' || (!stamp && /blender/i.test(String(lowJson?.asset?.generator || '')));
+  const source = blenderMesh ? 'blender_model' : 'blender_bake';
+  const base = blenderMesh ? 'mesh built in Blender' : 'code mesh';
+  return high
+    ? { source, licence, url, author: author || null, base, detail: 'scan or sculpt' }
+    : { source, licence: MADE_LICENCE, url: null, author: null, base, detail: 'recipe' };
+}
+
+/** Stamps the maker class into a glTF JSON (asset.extras.kalesh_maker), so the intake reads how it was made. */
+export function stampMaker(json, source) {
+  json.asset = { ...(json.asset || {}), extras: { ...(json.asset?.extras || {}), kalesh_maker: source } };
+  return json;
+}
+
+/**
  * The argument check of a run, before anything is read or baked. Returns {exit, text} to stop, or {job} with the
  * resolved paths. `exists` and `env` are injectable for the tests.
  */
-export function planRun(argv, { exists = fs.existsSync, env = process.env } = {}) {
+const readLowJson = (f) => { try { return readGlb(fs.readFileSync(f)).json; } catch { return null; } };
+
+export function planRun(argv, { exists = fs.existsSync, env = process.env, readLow = readLowJson } = {}) {
   const args = parseArgs(argv, { booleans: ['preview', 'json', 'no-intake'] });
   const noIntake = !!args['no-intake'];
   delete args['no-intake'];
@@ -191,7 +219,7 @@ export function planRun(argv, { exists = fs.existsSync, env = process.env } = {}
   return {
     job: {
       kind, low, high, recipe, out, ppm, samples, blender, wear, preview: !!args.preview, intake: !noIntake, json: !!args.json,
-      source: high ? { licence: args.licence, url: args.url, author: args.author || null } : { licence: 'own code (project)', source: 'code_model' },
+      source: bakeSource({ high, licence: args.licence, url: args.url, author: args.author, lowJson: readLow(low) }),
     },
   };
 }
@@ -260,10 +288,12 @@ export async function bake(job) {
     const src = readGlb(fs.readFileSync(job.low));
     const out = readGlb(fs.readFileSync(done.glb));
     const copied = carryPhysics(src.json, out.json);
+    stampMaker(out.json, job.source.source);
     fs.writeFileSync(done.glb, writeGlb(out.json, out.bin));
     const result = {
       _doc: 'High to low bake (P2-823, tools/assets/blender_bake.mjs). size: atlas px; texel: px a metre over LOD0; uvFraction: LOD0 share of the atlas.',
       kind: job.kind, date: new Date().toISOString(), seconds: Math.round((Date.now() - t0) / 1000),
+      maker: job.source.source,
       low: rel(job.low), high: job.high ? rel(job.high) : null, recipe: job.recipe ? rel(job.recipe) : null, source: job.source,
       glb: rel(done.glb), maps: Object.fromEntries(Object.entries(done.maps).map(([k, v]) => [k, rel(v)])),
       size: done.size, texel: done.texel, ppm: done.ppm, worldArea: done.worldArea, uvFraction: done.uvFraction,
@@ -275,6 +305,7 @@ export async function bake(job) {
         preview: null,
       } : null,
     };
+    say.push(`maker ${job.source.source} (${job.source.detail} on a ${job.source.base}; licence ${job.source.licence})`);
     say.push(`baked ${job.kind}: ${done.size} px atlas, ${done.texel} px/m on LOD0, high ${done.highTris} triangles onto ${done.lowTris}, ${result.seconds} s`);
     for (const [k, v] of Object.entries(result.maps)) say.push(`  ${k.padEnd(10)} ${v}`);
     say.push(`  glb        ${result.glb} (collision nodes carried: ${copied})`);
