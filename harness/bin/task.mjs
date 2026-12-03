@@ -28,6 +28,7 @@ const HELP = `Harness task CLI
                                     PHASE_NEEDS_PLANNING <P>   active phase has no tasks, or its planned flag is false: spawn planner
                                     PHASE_GATE <P>             all tasks done: run the phase gate
                                     STUCK <P>                  only blocked/waiting tasks remain
+                                    LANE_WAITING <lane>        --lane: the lane has open tasks, none ready (first held named)
                                     ALL_PHASES_DONE            run: task.mjs gate --final
                                   A wrong flag or lane prints this block and exits 2
   show <id>                       Full task JSON
@@ -369,6 +370,7 @@ switch (cmd) {
     else if (nx.sentinel === 'REPLAN') print(`REPLAN ${nx.items.map((i) => i.id).join(',')}\nOwner notes triaged as direction (P2-134), taken at this task boundary:\n${nx.items.map((i) => `  ${i.id} [note ${i.msg}, ${String(i.at).slice(0, 10)}] ${i.text}`).join('\n')}\n-> Spawn the planner with REPLAN and these items; it closes each with: task.mjs replan done <id> --note "what the plan changed" [--tasks ids]`);
     else if (nx.sentinel === 'PHASE_NEEDS_PLANNING') print(`PHASE_NEEDS_PLANNING ${nx.phase.id}\nPhase: ${nx.phase.name}\nGoal: ${nx.phase.goal}\nExit: ${(nx.phase.exit || []).join(' | ')}\nMilestones: ${(nx.phase.milestones || []).join(', ') || '-'}\n-> Spawn the planner agent for this phase.`);
     else if (nx.sentinel === 'PHASE_GATE') print(`PHASE_GATE ${nx.phase.id}\nAll tasks of ${nx.phase.id} are done. Run: node harness/bin/verify.mjs --all, then node harness/bin/task.mjs gate ${nx.phase.id}\nAfter a failed gate whose fix touches no shared code: node harness/bin/gateretry.mjs ${nx.phase.id} (--dry shows if it applies), then task.mjs gate ${nx.phase.id}`);
+    else if (nx.sentinel === 'LANE_WAITING') print(`LANE_WAITING ${nx.lane}\nNothing ready in lane ${nx.lane}: ${nx.waiting.length} open task${nx.waiting.length === 1 ? '' : 's'}, none ready. First held: ${nx.first.t.id} (${nx.first.why})\n${nx.waiting.slice(0, 5).map((w) => `  ${w.t.id} [${w.t.status}] ${w.t.title} (${w.why})`).join('\n')}${nx.waiting.length > 5 ? `\n  ... ${nx.waiting.length - 5} more` : ''}\n-> The lane waits; no replan needed. Its builder takes another lane or stops.`);
     else if (nx.sentinel === 'STUCK') print(`STUCK ${nx.phase.id}\nOnly blocked, waiting or partial tasks remain:\n${nx.open.map((t) => `  ${t.id} [${t.status}] ${t.title} deps: ${(t.deps || []).join(',') || '-'}${t.status === PARTIAL ? ` follow-up: ${t.partial?.followup || '?'}` : ''}`).join('\n')}\n-> Re-plan: add tasks that unblock these, or unblock with a new approach. A partial closes with task.mjs done <id> once its follow-up brought it to the bar. Never wait for the owner (except Phase 0 interviews).${heldNote}`);
     else if (nx.sentinel === 'ALL_PHASES_DONE') print('ALL_PHASES_DONE\nRun: node harness/bin/verify.mjs --all, then node harness/bin/task.mjs gate --final');
     else print(fmtTask(nx.task, b) + heldNote);
