@@ -143,6 +143,16 @@ City perf paths (P1-026): `city_path_<path>_<kmh>` for the paths cp_radial (Janp
 4b. Views have a `group` in `poses.json` (none is `look`, the stand-in look views). A set shoots one group: `--group <name>`, else `city` for a set named `city_*` and `look` for any other. The `city` group (P1-026) has 6 views in the streamed city (Connaught Place street eye, the ITO junction, the ITO flyover ramp, a gali on foot, the India Gate lawns, the busiest 40 m): `lookproof --set city_afternoon --perf --scene-kind city --query light=afternoon` and `city_golden` with `light=golden`. The `city_systems` group is the ablation set for the per system table (`stream layers` hides the buildings or the roads and ground): `--set city_systems --group city_systems --perf --scene-kind city --query light=afternoon`. `node harness/bin/citybase.mjs` prints the table and writes `perf_budgets.json` `measured.city_base`.
 5. `--sheet a,b,c` puts sets side by side with their worst frame time: the Phase 0 style comparison and any before and after.
 
+## Look-dev reader (P2-946, enforcement E5)
+
+Every look-dev sheet is read by someone who did not make it before its asset is locked (owner 2026-12-03; rules ve_lookdev_reader and ve_lookdev_blocks_lock).
+
+1. **Who and how long.** One Sonnet reader takes a batch of up to three sheets and never reads a sheet its own builder or lane made (the look task's verifier, or a reader the orchestrator starts per batch). It stops at 15 minutes and hands in what it has read.
+2. **What it writes.** A difference list against the dated photo, from the sheet's 3 m and 10 m views: one row per thing that differs, each with the farthest distance a player would notice it (10, 3, or 0 for not at all). No score.
+3. **Where it goes.** The list sits beside the sheet: `harness/reports/lookdev/<asset>/reader.json` next to `harness/reports/lookdev/<asset>/sheet.<png|jpg|webp>` (format in the header of `harness/bin/lookdevread.mjs`).
+4. **What blocks the lock.** On a hero street (the golden street, the CP circle, a mission place) a row a player would notice at 3 m blocks the lock; on the common level a row a player would notice at 10 m blocks it. Every other row goes on the asset's own list for its next pass, never a second round.
+5. **The check.** `node harness/bin/lookdevread.mjs check <asset> [--bar hero|common]` reads the list in seconds: it refuses a missing sheet or list, a reader who is the maker, a reader not on Sonnet, a batch over three, a score, a missing photo or a bad row, and prints LOCK OK or LOCK BLOCKED with the blocking rows and the asset list. `lookdevread.mjs batches` splits the unread sheets into reader batches of three.
+
 ## Final gate
 
 `task.mjs gate --final` prints `ALL GATES PASSED` only when every phase is done, no task is open or blocked, the style is signed off, and the latest `verify --all` is ok, newer than the last source commit, with every counted milestone passing and no console errors.

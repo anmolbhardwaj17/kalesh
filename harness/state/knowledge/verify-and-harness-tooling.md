@@ -57,6 +57,7 @@ One line per gotcha. Detail behind a short line: `harness/state/knowledge_archiv
 - Judge edges (P2-429): the walk raster draws a site landmark's whole footprint (the Red Fort compound, forecourt included) as one block, so poses there need `openSites`; zone tile ids are block tiles plus the index offset, never game tile ids (`unbakedTiles` maps them before saying 'not baked').
 - Complaint ledger (P2-133): an owner look complaint goes through `ledger.mjs add`; `ledger.mjs coverage` exits 1 on an untriaged note. Keep complaint views few and exact (each re-shoots in quick).
 - Asset intake (P2-150): `tools/assets/intake.mjs` judges the model Godot loads: name LODs `<part>_LOD<n>`, colliders `-colonly`, materials by materials.json id, a `front` empty at -Z.
+- Look-dev reader (P2-946): `reader.json` `notice` is the farthest distance a player notices a row (10, 3 or 0, numbers not strings); 10 blocks every bar, 3 only `hero`; any key with score or rating is refused. The look verifier digest is 6133 of 6144 bytes after its line: a new look rule merges into a line.
 - Target board (P2-143): a sign stores the frame's sha256; re-saving a frame unsigns it. Commit target_board.json after the owner signs.
 
 ## Map, mesh and world probes

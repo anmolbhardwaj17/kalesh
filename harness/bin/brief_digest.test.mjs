@@ -44,11 +44,18 @@ describe('P2-945: the pipeline line reaches every brief that makes or places a l
   }
   it('the score line has no score gate and no wear recipe; it reaches the prop brief and not the tooling one', () => {
     const prop = brief(FIX.prop, 'builder').text;
-    expect(prop).toMatch(/no score gate on trial, Blender and world tasks: a reader lists what differs/);
+    expect(prop).toMatch(/no score gate on trial, Blender and world tasks\. Look-dev sheets: one Sonnet reader/);
     expect(prop).not.toMatch(/7\.5 for every prop kind/);
     expect(prop).not.toMatch(/keep a wear recipe/);
-    expect(prop).toMatch(/a builder self score never passes/);
+    expect(prop).toMatch(/Builder self scores \(reality\.mjs score --by builder\) are a record; only critic, judge or owner scores count/);
     expect(brief(FIX.tooling, 'builder').text).not.toMatch(/no score gate on trial/);
+  });
+  it('P2-946 (E5): the verifier brief of a prop task names the reader, the 15 minute cap, the path beside the sheet and what blocks the lock', () => {
+    const v = brief(FIX.prop, 'verifier').text;
+    expect(v).toMatch(/one Sonnet reader per up to 3, never their maker, 15 min/);
+    expect(v).toContain('harness/reports/lookdev/<asset>/reader.json');
+    expect(v).toMatch(/notices at 3 m \(hero street\) or 10 m \(common\) blocks the lock, the rest goes on the asset list/);
+    expect(v).toMatch(/no score/);
   });
   it('edge: types that make no look asset (map, reel, bug, mission) do not carry the pipeline line', () => {
     for (const ty of ['map', 'reel', 'bug', 'mission']) expect(digestEntries(ctx.reg, ctx.dg, ty, 'builder').lines.map((l) => l.id), ty).not.toContain('lk_pipeline');
