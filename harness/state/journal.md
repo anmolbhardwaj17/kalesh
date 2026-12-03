@@ -2475,3 +2475,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-03 19:12 added 52 tasks: P2-944, P2-945, P2-946, P2-947, P2-948, P2-949, P2-950, P2-951, P2-952, P2-953, P2-954, P2-955, P2-956, P2-957, P2-958, P2-959, P2-960, P2-961, P2-962, P2-963, P2-964, P2-965, P2-966, P2-967, P2-968, P2-969, P2-970, P2-971, P2-972, P2-973, P2-974, P2-975, P2-976, P2-977, P2-978, P2-979, P2-980, P2-981, P2-982, P2-983, P2-984, P2-985, P2-986, P2-987, P2-988, P2-989, P2-990, P2-991, P2-992, P2-993, P2-994, P2-995
 - 2026-12-03 19:12 [P2-822] done: CP trial file (box, block A arc at r 166 m, five views), trial.mjs before sheet tool, 10 faults against dated photos. trial.test 9 of 9; full npm test green. PR merged.
 - 2026-12-03 19:12 [P2-946] tagged: lane auto, look false
+- 2026-12-03 19:12 [P2-947] tagged: lane auto, look false
