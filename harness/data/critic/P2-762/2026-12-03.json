@@ -1,0 +1,316 @@
+{
+  "_doc": "Critic report (P2-260, recorded by node harness/bin/reality.mjs critic; do not edit). The scores of a verifier or critic, recorded as scorer critic in harness/data/reality_scores.json.",
+  "role": "verifier",
+  "task": "P2-762",
+  "commit": "e8e9958e1",
+  "sha": "e8e9958e1355755676a380ebb4dfdef54a1abaec",
+  "date": "2026-12-03",
+  "hash": "5765877a65a30ec8",
+  "from": "harness/reports/critic/P2-762.json",
+  "imported": "2026-12-03T08:48:33.440Z",
+  "recorded": [
+    "hair_m_side_part",
+    "hair_m_crop",
+    "hair_m_kid",
+    "hair_f_braid",
+    "hair_f_bun",
+    "hair_f_bob",
+    "hair_f_kid",
+    "hair_colour_grey",
+    "hair_colour_white",
+    "hair_colour_henna",
+    "crowd_man_a",
+    "crowd_woman_a"
+  ],
+  "skipped": [],
+  "objects": [
+    {
+      "id": "hair_m_side_part",
+      "scores": {
+        "shape": 7,
+        "size": 7.5,
+        "material": 6.5,
+        "wear": 6,
+        "detail": 6.5,
+        "mounting": 7,
+        "light": 6.5,
+        "game": 7
+      },
+      "why": {
+        "shape": "cap follows the skull with a parting, but reads as a smooth moulded helmet (hair_close_front 1)",
+        "size": "about 15 cm of crown rise, right for a short cut",
+        "material": "flat glossy black with no visible strands at 1.5 m, plastic",
+        "wear": "no flyaways or oil/dust, edge is a clean cut line",
+        "detail": "a few card ridges only; hairline hard-edged on the forehead",
+        "mounting": "sits on the skull, no gap",
+        "light": "one root gloss band, no rim from the low sun",
+        "game": "reads as a short Delhi cut from walking range"
+      },
+      "note": ""
+    },
+    {
+      "id": "hair_m_crop",
+      "scores": {
+        "shape": 7,
+        "size": 7.5,
+        "material": 6.5,
+        "wear": 6,
+        "detail": 7,
+        "mounting": 7,
+        "light": 7,
+        "game": 7
+      },
+      "why": {
+        "shape": "layered crop, fringe locks read as hair (hair_close_front 2)",
+        "size": "right volume",
+        "material": "black strands clump into glossy shard locks at the back, back view a wet-looking cluster",
+        "wear": "no wear or dust",
+        "detail": "chunky locks at the front give real detail",
+        "mounting": "sits on scalp",
+        "light": "dusk sheen reads (hair_dusk bottom right)",
+        "game": "good for the crowd"
+      },
+      "note": ""
+    },
+    {
+      "id": "hair_m_kid",
+      "scores": {
+        "shape": 6.5,
+        "size": 7,
+        "material": 6.5,
+        "wear": 6,
+        "detail": 6,
+        "mounting": 7,
+        "light": 6.5,
+        "game": 7
+      },
+      "why": {
+        "shape": "smooth rounded cap, almost a helmet (hair_close_front 3 row 2)",
+        "size": "right for a child head",
+        "material": "plain glossy black, no strand",
+        "wear": "none",
+        "detail": "little detail, hard hairline",
+        "mounting": "sits right",
+        "light": "flat gloss",
+        "game": "readable as a boy"
+      },
+      "note": ""
+    },
+    {
+      "id": "hair_f_braid",
+      "scores": {
+        "shape": 7.5,
+        "size": 7.5,
+        "material": 7,
+        "wear": 6,
+        "detail": 7,
+        "mounting": 7,
+        "light": 7,
+        "game": 7.5
+      },
+      "why": {
+        "shape": "plait now tapers and swings from the nape, good in both views (hair_close_back 4)",
+        "size": "plait length about right",
+        "material": "braid segments catch the sun; top is smooth shell",
+        "wear": "no flyaways",
+        "detail": "plait detail is strong, crown a smooth cap",
+        "mounting": "hangs from the head",
+        "light": "sheen on the plait reads",
+        "game": "very Delhi, clear at a glance"
+      },
+      "note": ""
+    },
+    {
+      "id": "hair_f_bun",
+      "scores": {
+        "shape": 7,
+        "size": 7,
+        "material": 6.5,
+        "wear": 6,
+        "detail": 6.5,
+        "mounting": 6.5,
+        "light": 7,
+        "game": 7
+      },
+      "why": {
+        "shape": "topknot bun reads (hair_close_back 5)",
+        "size": "bun size ok",
+        "material": "bun is a smooth ball with one highlight, plastic",
+        "wear": "no stray strands",
+        "detail": "little strand, the bun has no wrap lines",
+        "mounting": "bun sits against the head with a slight seam",
+        "light": "gloss ok",
+        "game": "reads as a bun"
+      },
+      "note": ""
+    },
+    {
+      "id": "hair_f_bob",
+      "scores": {
+        "shape": 6.5,
+        "size": 7,
+        "material": 6.5,
+        "wear": 6,
+        "detail": 6,
+        "mounting": 7,
+        "light": 6.5,
+        "game": 7
+      },
+      "why": {
+        "shape": "back is still a smooth shell at 1.5 m, helmet-like (hair_close_back 6, 7), builder admits it",
+        "size": "right length",
+        "material": "one smooth black mass with a single highlight dot",
+        "wear": "no strands at the cut edge",
+        "detail": "no strand lines on the back",
+        "mounting": "sits on the head and neck",
+        "light": "flat",
+        "game": "reads as a bob"
+      },
+      "note": ""
+    },
+    {
+      "id": "hair_f_kid",
+      "scores": {
+        "shape": 7,
+        "size": 7,
+        "material": 7,
+        "wear": 6,
+        "detail": 7,
+        "mounting": 7,
+        "light": 7,
+        "game": 7.5
+      },
+      "why": {
+        "shape": "twin plaits and swept fringe (hair_close_back 9)",
+        "size": "child size ok",
+        "material": "plaits have sheen",
+        "wear": "no wear",
+        "detail": "plait detail good",
+        "mounting": "hang from the head",
+        "light": "ok",
+        "game": "reads clearly"
+      },
+      "note": ""
+    },
+    {
+      "id": "hair_colour_grey",
+      "scores": {
+        "shape": 7,
+        "size": 7.5,
+        "material": 7,
+        "wear": 6.5,
+        "detail": 7,
+        "mounting": 7,
+        "light": 7,
+        "game": 7.5
+      },
+      "why": {
+        "shape": "same cut, now silver",
+        "size": "n/a size same",
+        "material": "cool silver, strands at the back (hair_close_back 3); no longer khaki",
+        "wear": "a little dusty look is right for an elder",
+        "detail": "strand texture reads on the crown",
+        "mounting": "sits well",
+        "light": "sunlit sheen ok",
+        "game": "reads as an elder"
+      },
+      "note": ""
+    },
+    {
+      "id": "hair_colour_white",
+      "scores": {
+        "shape": 7,
+        "size": 7.5,
+        "material": 6.5,
+        "wear": 6.5,
+        "detail": 6.5,
+        "mounting": 7,
+        "light": 7,
+        "game": 7
+      },
+      "why": {
+        "shape": "same cut",
+        "size": "same",
+        "material": "white is slightly wavy, looks like a ripple pattern (hair_colours bottom middle)",
+        "wear": "near-clean, no yellowing",
+        "detail": "ripple clumps rather than strands",
+        "mounting": "sits well",
+        "light": "bright but not blown",
+        "game": "reads as white hair"
+      },
+      "note": ""
+    },
+    {
+      "id": "hair_colour_henna",
+      "scores": {
+        "shape": 7,
+        "size": 7.5,
+        "material": 7,
+        "wear": 6.5,
+        "detail": 6.5,
+        "mounting": 7,
+        "light": 7,
+        "game": 7
+      },
+      "why": {
+        "shape": "same cut",
+        "size": "same",
+        "material": "orange-brown with darker roots (hair_colours bottom right), a smooth cap",
+        "wear": "no fade at the tips",
+        "detail": "smooth, few strands",
+        "mounting": "sits well",
+        "light": "warm sheen ok",
+        "game": "reads as henna"
+      },
+      "note": ""
+    },
+    {
+      "id": "crowd_man_a",
+      "scores": {
+        "shape": 7,
+        "size": 7.5,
+        "material": 6.5,
+        "wear": 6,
+        "detail": 6.5,
+        "mounting": 7,
+        "light": 6.5,
+        "game": 7.5
+      },
+      "why": {
+        "shape": "proportions fine, head and neck ok (skin_tones_street)",
+        "size": "1.7 m scale ok",
+        "material": "skin reads slightly waxy, with dark crease patches on neck and chest under the shirt that look like stains",
+        "wear": "no wear",
+        "detail": "pores visible at 1.5 m but mid-skin is smooth, ears plain",
+        "mounting": "shirt and neck sit right",
+        "light": "faces dark in hair_close sheet shadow side, lightest tones pale beside their swatches (skin_tones_street rows 1 and 2)",
+        "game": "readable man"
+      },
+      "note": ""
+    },
+    {
+      "id": "crowd_woman_a",
+      "scores": {
+        "shape": 7,
+        "size": 7.5,
+        "material": 6.5,
+        "wear": 6,
+        "detail": 6.5,
+        "mounting": 7,
+        "light": 6.5,
+        "game": 7.5
+      },
+      "why": {
+        "shape": "good proportions, hair framed (skin_tones_street)",
+        "size": "ok",
+        "material": "skin slightly waxy and even, pink and orange tops flat",
+        "wear": "no wear",
+        "detail": "hair a flat shell, face fine detail ok",
+        "mounting": "sits right",
+        "light": "face shaded unevenly under the bob; paler tones washed",
+        "game": "readable woman"
+      },
+      "note": ""
+    }
+  ]
+}
