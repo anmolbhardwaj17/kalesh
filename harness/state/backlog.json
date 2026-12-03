@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-03T08:59:58.428Z",
+  "updated": "2026-12-03T09:00:02.230Z",
   "phases": [
     {
       "id": "P0",
@@ -19488,7 +19488,8 @@
         "attempt 1 failed: Round 1: arjun crown 6.13 (thin, sky gaps, pale cards); asset_plan test red; shadow steps 4.2-4.6 px; India Gate vegetation 1.09 ms and crossing_chowk 13.6 ms not judged clean; notes harness/reports/verify_notes/P2-436_round1.md",
         "Round 2 paused by the owner mid run: WIP commit b08c86e7 on task/P2-436-corridor-trees (pushed). Resume from it; it was in its final npm test.",
         "Owner note 2026-11-26 (mmwxvtlqo): crowns have no proper shade (flat lit cards, no dark core or underside), hard pixel leaf edges, dotted ground shade; shot harness/reports/verify_notes/owner/P2-436_owner_trees_2026-11-26.png. Verifier checks it.",
-        "partial over the lane limit (--force), lane main already had P2-165, P2-364, P2-432"
+        "partial over the lane limit (--force), lane main already had P2-165, P2-364, P2-432",
+        "RP-166: trees element (planned by P2-814)."
       ],
       "created": "2026-11-25T21:08:48.166Z",
       "model": "opus",
