@@ -1177,3 +1177,4 @@
 {"id":"mmx7ihfjp","ts":"2026-12-03T12:09:16.080Z","reply":"Recorded; the replan applies it.","tasks":[],"triage":{"kind":"answer"},"noPromise":"carried by RP-168 replan"}
 {"id":"mmx7ihjc9","ts":"2026-12-03T12:09:20.403Z","reply":"Recorded; the replan applies it.","tasks":[],"triage":{"kind":"answer"},"noPromise":"carried by RP-168 replan"}
 {"id":"mmx7ihmrr","ts":"2026-12-03T12:09:24.742Z","reply":"Recorded; the replan applies it.","tasks":[],"triage":{"kind":"answer"},"noPromise":"carried by RP-168 replan"}
+{"id":"mmx7ikkir","ts":"2026-12-03T12:11:27.291Z","reply":"Trial area set to Connaught Place; the planner is told now.","tasks":[],"triage":{"kind":"direction","replan":"RP-169"},"noPromise":"planner applies it in RP-168"}

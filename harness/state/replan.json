@@ -2126,6 +2126,18 @@
       "text": "Hold new look work until the Fable city pipeline analysis (harness/design/audits/2026-12-03_CITY_PIPELINE_ANALYSIS.md) is read by the owner; then replan the golden street and the asset pipeline from it (standalone assets with built-in wear, checked in a light rig, placed by rules, one check in place; Watch Dogs 2 bar; aerial life).",
       "at": "2026-12-03T11:48:29.505Z",
       "status": "open"
+    },
+    {
+      "id": "RP-169",
+      "msg": "mmx7ikkir",
+      "text": "connaught place",
+      "at": "2026-12-03T12:11:27.289Z",
+      "status": "done",
+      "done": {
+        "at": "2026-12-03T12:11:27.289Z",
+        "by": "orchestrator",
+        "note": "RP-168 trial area: Connaught Place (owner 2026-12-03)"
+      }
     }
   ]
 }
