@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-03T14:55:00.542Z",
+  "updated": "2026-12-03T14:58:44.871Z",
   "phases": [
     {
       "id": "P0",
@@ -34290,7 +34290,9 @@
       "kind": "feature",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "From P2-946: call checkReader (lookdevread.mjs) before an asset turns approved, which makes ve_lookdev_reader and ve_lookdev_blocks_lock enforced. harness/reports is gitignored, so add a gitignore exception for harness/reports/lookdev/ or move reader.json and the sheets."
+      ],
       "created": "2026-12-03T13:42:29.895Z",
       "type": "tooling",
       "look": false,
