@@ -6,6 +6,7 @@
 //  place  {at: [x, z] world metres, heading (compass deg the camera looks along), h (target height over the ground, 1.0)}:
 //         the camera stands back from the point along the heading and looks at it (golden_pd01_close.js frame).
 //  person {at, heading, h (1.2), row (a crowd row of bodies.json), look, clip ('idle_e'), hair, hairCol, phase (0.3),
+//         turn (P2-804: degrees the person turns from facing the camera, 180 shows the back),
 //         rest, skin}: the row stands still at `at` facing the camera through people('sheet') (as p787_hair_sheet.js stages
 //         it, made after the camera is set so its level of detail is the distance's), the street crowd off.
 // The player is put `back` m (the far distance + 6) behind the target along the heading, out of every frame.
@@ -56,7 +57,7 @@ for (const s of P.samples || []) {
     await D.setCamera({ pos, target, fov: s.fov || 50 });
     await S.frames(2);
     if (s.kind === 'person') {
-      const o = { at: [x, gy, z], bodies: [s.row], n: 1, clips: [s.clip || 'idle_e'], phase: s.phase ?? 0.3, heading: (s.heading + 180) % 360, seed: s.seed ?? 7 };
+      const o = { at: [x, gy, z], bodies: [s.row], n: 1, clips: [s.clip || 'idle_e'], phase: s.phase ?? 0.3, heading: (s.heading + 180 + (s.turn || 0)) % 360, seed: s.seed ?? 7 };
       if (s.look) o.looks = [s.look];
       if (typeof s.hair === 'number') { o.hair = [s.hair]; o.hairCol = [s.hairCol || 0]; }
       if (s.rest) o.rest = true;

@@ -39,6 +39,17 @@ function ring(seed, period, circ) {
   return (x, w = 0) => a.reduce((acc, ai, i) => acc + ai * Math.sin((x / circ) * 2 * Math.PI * k[i] + ph[i] + w * (i + 1)), 0);
 }
 
+// P2-804: soft value noise (0..1) on a `cell` m grid, smoothed between cells: the mottle of street dust and wear
+function hash2(i, j, seed) { return ((Math.sin(i * 127.1 + j * 311.7 + seed * 74.7) * 43758.5453) % 1 + 1) % 1; }
+export function mottle(x, y, cell, seed = 0) {
+  const fx = x / cell; const fy = y / cell;
+  const i = Math.floor(fx); const j = Math.floor(fy);
+  const u = fx - i; const v = fy - j;
+  const su = u * u * (3 - 2 * u); const sv = v * v * (3 - 2 * v);
+  const a = hash2(i, j, seed); const b = hash2(i + 1, j, seed); const c = hash2(i, j + 1, seed); const d = hash2(i + 1, j + 1, seed);
+  return a + (b - a) * su + (c - a) * sv + (a - b - c + d) * su * sv;
+}
+
 /** The column extents (rows) of the mask inside box [x0, x1): {top[x], bot[x]} (-1 when empty). */
 function extents(mask, n, box) {
   const x0 = Math.floor(box[0] * n);
@@ -99,7 +110,10 @@ function kurtaLuma(L, H, mask, n, lay) {
         // set riding on them; below the chest a soft drape of 1.5 mm; at the waist's sides drag folds run down and in
         // toward the hips (diagonal, 1.2 mm; run 4's 2.5 mm and the back's ripples read as a ribbed band)
         let h = 0;
-        if (z < lay.zCut) h += (0.002 + 0.005 * t) * skirtH(arc, z * 3) + 0.0012 * t * fineH(arc, z * 7);
+        // P2-804: the skirt's folds grow in over the 5 cm under the hip cut (they started at 2 mm right at the cut: a step
+        // in the relief that drew a bright ridge round the hips, part of the 'belt roll' at 2 m)
+        const grow = 1 - smooth(lay.zCut - 0.05, lay.zCut, z);
+        if (z < lay.zCut) h += grow * ((0.002 + 0.005 * t) * skirtH(arc, z * 3) + 0.0012 * t * fineH(arc, z * 7));
         h += 0.0015 * up * chestH(arc, z * 2) * (z < lay.zCut ? 1 - t : 1);
         const waist = Math.exp(-(((z - (lay.zCut + 0.06)) / 0.07) ** 2));
         for (const sa of sides) {
@@ -107,6 +121,35 @@ function kurtaLuma(L, H, mask, n, lay) {
           const near = Math.exp(-((d / 0.09) ** 2));
           h += 0.0012 * waist * near * Math.sin(((z + Math.abs(d) * 0.7) / 0.06) * 2 * Math.PI);
         }
+        // P2-804 (critic on bench p1: 'matt creased cotton in the photo, a satin with almost no fold shadow here'): a
+        // worn cotton kurta's own folds. Drag folds from each armpit falling down and in across the chest and the
+        // belly (3 mm, broken along their length so no two run alike), the loose cloth's soft sag over the waist front
+        // and back (2.5 mm, diagonal pairs that break up, never one ring: run 4's ring read as a belt roll) and a
+        // few long creases down the front panel from the placket's foot (1.5 mm). Every term fades out at the hip cut.
+        const above = smooth(lay.zCut - 0.01, lay.zCut + 0.05, z);
+        const body2 = smooth(lay.zCut, lay.zCut + 0.12, z) * (1 - smooth(lay.zChest - 0.04, lay.zChest + 0.06, z));
+        // the break-ups run a whole number of times round (th the angle round the body), so the back seam does not show
+        const th = (arc / circ) * 2 * Math.PI;
+        for (const [k, sa] of sides.entries()) {
+          const d = arc - sa;
+          const fan = Math.exp(-((d / 0.12) ** 2));
+          // diagonal: a fold's line runs down and toward the front and back middles from the side; each fold (q's
+          // whole part) its own depth from a hash, some none, so three or four read a side and never a regular chevron
+          const q = (z * 0.8 + Math.sqrt(d * d + 0.03 * 0.03) * 0.9) / 0.1; // a soft |d|: no sharp crease along the side seam
+          const qi = Math.floor(q);
+          const qf = smooth(0, 1, q - qi);
+          const depth = (a) => Math.max(0, hash2(a, k, 11) * 1.6 - 0.6);
+          h += 0.003 * body2 * fan * (depth(qi) * (1 - qf) + depth(qi + 1) * qf) * Math.sin(q * 2 * Math.PI);
+        }
+        // the loose cloth's soft sag over the waist: a few broken wrinkles round the body, deepest at the front
+        const sag = Math.exp(-(((z - (lay.zCut + 0.1)) / 0.08) ** 2)) * above;
+        const breakB = Math.max(0, Math.sin(th * 3 + 0.7) * Math.sin(th * 1 + z * 9 + 0.4));
+        h += 0.0018 * sag * breakB * Math.sin(((z + 0.05 * Math.sin(th * 2)) / 0.06) * 2 * Math.PI);
+        const frontC = Math.exp(-(((arc - arcFront) / 0.12) ** 2)) * above * (1 - smooth(zNeckFront - 0.3, zNeckFront - 0.24, z));
+        const fq = (arc - arcFront) / 0.05 + 0.3 * Math.sin(z * 13);
+        const fqi = Math.floor(fq);
+        const fdepth = (a) => Math.max(0, hash2(a, 7, 13) * 1.8 - 0.8);
+        h += 0.0013 * frontC * (fdepth(fqi) * (1 - smooth(0, 1, fq - fqi)) + fdepth(fqi + 1) * smooth(0, 1, fq - fqi)) * Math.sin(fq * 2 * Math.PI);
         // the band collar: a 3 cm band at the neck edge (the top edge where it is the neckline), stitched at its foot
         // P2-715: a kameez (no collar) has a narrow neck facing instead, stitched 1 cm in from the edge
         if (zTop > lay.zChest + 0.1 && !lay.collarH) {
@@ -141,6 +184,13 @@ function kurtaLuma(L, H, mask, n, lay) {
         const dh = z - zBot;
         if (z < lay.zCut && dh < 0.028) l *= 0.96;
         if (z < lay.zCut) l *= stitch(dh - 0.02, arc);
+        // P2-804 wear with a cause (critic: 'spotless at 3 m; the photo is dusty and creased'): street dust settled on
+        // the skirt's lowest 12 cm (mottled, never a band), a day's grime on the collar band's top edge, and a faint
+        // dull patch where the hands wipe the front below the waist
+        if (z < lay.zCut) l *= 1 - 0.07 * (1 - smooth(0.0, 0.12, dh)) * (0.45 + 0.55 * mottle(arc, z, 0.035, 3));
+        if (zTop > lay.zChest + 0.1 && zTop - z < 0.012) l *= 1 - 0.06 * (0.5 + 0.5 * mottle(arc, z, 0.02, 4));
+        const wipe = Math.exp(-(((arc - arcFront) / 0.1) ** 2) - (((z - (lay.zCut - 0.05)) / 0.08) ** 2));
+        l *= 1 - 0.04 * wipe * mottle(arc, z, 0.04, 5);
         H[i] = h;
       } else {
         for (const key of ['sleeve_l', 'sleeve_r']) {
@@ -159,12 +209,21 @@ function kurtaLuma(L, H, mask, n, lay) {
           // run 4: the relief: the elbow's crosswise creases (1.2 mm on the inner side), soft folds along the sleeve
           // and the cuff's bunching 4 to 14 cm above the end
           const sc = 2 * Math.PI * s.rad;
+          // P2-804: each cuff ring its own depth (a hash, smoothly blended ring to ring), so the bunching breaks
+          const cuffR = (q, sd) => { const qi = Math.floor(q); const f = smooth(0, 1, q - qi); const d = (a) => Math.max(0, hash2(a, sd, 19) * 1.5 - 0.4); return d(qi) * (1 - f) + d(qi + 1) * f; };
           const bunch = smooth(end - 0.16, end - 0.1, along) * (1 - smooth(end - 0.05, end - 0.03, along));
           H[i] = -0.0012 * e * inner * crease + 0.0015 * ring(key === 'sleeve_l' ? 21 : 22, 0.06, sc)(around, along * 4)
-            + 0.0012 * bunch * Math.sin(along * 2 * Math.PI / 0.03 + 1.5 * Math.sin((around / sc) * 2 * Math.PI * 3));
+            + 0.0012 * bunch * cuffR(along / 0.03, key === 'sleeve_l' ? 5 : 6)
+              * Math.sin(along * 2 * Math.PI / 0.03 + 1.5 * Math.sin((around / sc) * 2 * Math.PI * 3));
+          // P2-804: the elbow's creases deeper (2.8 mm on the inner side, the photo's creased elbows) and twist folds
+          // spiralling down the forearm (1.5 mm), a whole number of times round the sleeve
+          const twist = smooth(0.3, 0.36, along) * (1 - smooth(end - 0.14, end - 0.1, along));
+          H[i] += -0.0016 * e * inner * crease + 0.0015 * twist * Math.sin((around / sc) * 2 * Math.PI * 2 + along * 2 * Math.PI / 0.11);
           // the cuff: the turned band and its stitch 2 cm from the end
           if (end - along < 0.028) l *= 0.96;
           l *= stitch(end - along - 0.02, around);
+          // P2-804: the cuff's edge greyed by the wrists (3 cm, mottled)
+          l *= 1 - 0.06 * (1 - smooth(0.0, 0.03, end - along)) * (0.5 + 0.5 * mottle(around, along, 0.015, 6));
         }
       }
       L[i] = l;
@@ -194,10 +253,19 @@ function pyjamaLuma(L, H, mask, n, lay) {
         let l = BASE;
         // drape: loose vertical folds, the ankle's soft bunching and the knee's break
         l *= 1 + 0.05 * drape(arc);
+        // P2-804 (the bench at 3 m: the even rings read as printed stripes round the shin): each ring its own depth
+        // (a hash, some none) and it fades round the leg (lp, a whole number of times round), so the bunching breaks
+        const lth = (arc / lc) * 2 * Math.PI;
+        const lp = 0.35 + 0.65 * Math.max(0, Math.sin(lth + (key === 'leg_l' ? 0.4 : 2.1)) * 0.6 + Math.sin(lth * 2 + z * 7) * 0.4);
+        const ringAt = (q, seed) => { const qi = Math.floor(q); const f = smooth(0, 1, q - qi); const d = (a) => Math.max(0, hash2(a, seed, 17) * 1.5 - 0.5); return (d(qi) * (1 - f) + d(qi + 1) * f) * lp; };
+        const ankQ = z / 0.045 + (3 * Math.sin(lth * 3)) / (2 * Math.PI);
+        const kneeQ = z / 0.03 + (2 * Math.sin(lth * 4)) / (2 * Math.PI);
+        const ankR = ringAt(ankQ, key === 'leg_l' ? 1 : 2);
+        const kneeR = ringAt(kneeQ, key === 'leg_l' ? 3 : 4);
         const ank = 1 - smooth(zBot + 0.04, zBot + 0.18, z);
-        l *= 1 - 0.07 * ank * Math.max(0, Math.sin(z * 2 * Math.PI / 0.045 + 3 * Math.sin(arc * 20)));
+        l *= 1 - 0.04 * ank * ankR * Math.max(0, Math.sin(ankQ * 2 * Math.PI));
         const knee = Math.exp(-(((z - 0.5) / 0.05) ** 2));
-        l *= 1 - 0.05 * knee * Math.max(0, Math.sin(z * 2 * Math.PI / 0.03 + 2 * Math.sin(arc * 25)));
+        l *= 1 - 0.03 * knee * kneeR * Math.max(0, Math.sin(kneeQ * 2 * Math.PI));
         // the drawstring waistband: a 3.5 cm channel, its stitch, and the gathers it pulls 8 cm down
         const dz = zTop - z;
         if (dz < 0.035) l *= 0.94;
@@ -207,12 +275,18 @@ function pyjamaLuma(L, H, mask, n, lay) {
         // the hem band and its stitch
         if (z - zBot < 0.03) l *= 0.96;
         l *= stitch(z - zBot - 0.025, arc);
+        // P2-804 (critic: 'the photo's pyjama is greyed with street dust at the ankles'): dust kicked up by the feet,
+        // heaviest at the hem and fading out 18 cm up, mottled in splashes; a faint grey at the knee where it creases
+        const dust = 1 - smooth(0.0, 0.18, z - zBot);
+        l *= 1 - 0.13 * dust * (0.35 + 0.65 * mottle(arc, z, 0.03, key === 'leg_l' ? 7 : 8));
+        l *= 1 - 0.03 * knee * mottle(arc, z, 0.05, 9);
         L[i] = l;
         // run 4: the relief: long soft folds down the leg (2 mm), the ankle's bunching (1.5 mm), the knee's break
         // (1.2 mm) and the waistband's gathers (1.2 mm)
-        H[i] = 0.002 * legH(arc, z * 2)
-          + 0.0015 * ank * Math.sin(z * 2 * Math.PI / 0.045 + 3 * Math.sin(arc * 20))
-          + 0.0012 * knee * Math.sin(z * 2 * Math.PI / 0.03 + 2 * Math.sin(arc * 25))
+        // P2-804: the leg's long folds 3 mm and the ankle's bunching 2.5 mm (a loose cotton pyjama, not a tube)
+        H[i] = 0.003 * legH(arc, z * 2)
+          + 0.0025 * ank * ankR * Math.sin(ankQ * 2 * Math.PI)
+          + 0.0012 * knee * kneeR * Math.sin(kneeQ * 2 * Math.PI)
           + 0.0012 * g * Math.sin(arc * 2 * Math.PI / 0.014 + Math.sin(arc * 41));
       }
     }

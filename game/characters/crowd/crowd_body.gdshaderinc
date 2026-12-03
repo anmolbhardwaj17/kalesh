@@ -667,7 +667,10 @@ void fragment() {
 				// scarf colour, without the shirt's pattern
 				float second = 1.0 - smoothstep(0.04, 0.09, ct.a);
 				plain = mix(plain, l_scarf.rgb, second);
-				plain *= min(1.0, CLOTH_LUMA_MAX / max(dot(plain, vec3(0.2126, 0.7152, 0.0722)), 1e-3));
+				// P2-804 (critic on bench p1 at 22:00: the white kurta near its day brightness, the brightest thing in the
+				// street): the cap falls with the night's cloth_gain (0.8 day, 0.5 night: 0.6 by day, 0.3 at night), so
+				// only a pale cloth is held down; a dark or mid cloth is under it either way
+				plain *= min(1.0, CLOTH_LUMA_MAX * pow(cloth_gain / 0.8, 1.5) / max(dot(plain, vec3(0.2126, 0.7152, 0.0722)), 1e-3));
 				c = plain * clamp(ct.r * 2.0, 0.5, 1.5) * mix(1.0, mix(ct.a, 1.0, second), 0.8);
 				// round 5: the pack's own albedo, the look colour a subtle tint over it (its hue, not its value)
 				vec4 cu = cloth_uv[clamp(int(cl) - 1, 0, 31)];
@@ -679,6 +682,9 @@ void fragment() {
 				cloth_bend = (ct.gb - 0.5) * 2.0 * CLOTH_BEND * (1.0 - smoothstep(4.0, 12.0, length(VERTEX)));
 				rough = slot > 2.5 && slot < 3.5 ? 0.75 : 0.93;
 				spec = 0.2;
+				// P2-804 (critic on bench p1: 'a pale mint satin with a soft sheen'): the body's rim (rim_gain) on a
+				// mapped garment drew that sheen round its edges; cotton keeps a faint one (no extra per pixel cost)
+				rim_k = slot < 2.5 ? rim_gain * 0.3 : rim_k;
 			}
 			// the face parts' chain below (slots 7 on); the body's and the garments' slots are done above
 			if (slot < 4.5) {

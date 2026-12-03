@@ -47,6 +47,7 @@
       "name": "Young man in kurta and pyjama (mh_male_o8m, kurta_pyjama), the deepest skin tone",
       "row": "mh_male_o8m",
       "look": "kurta_pyjama",
+      "seed": 36,
       "clip": "idle_c",
       "walk": "walk_b",
       "hair": 0,
