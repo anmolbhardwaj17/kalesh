@@ -61,6 +61,11 @@ export interface InfillInput {
   onRoad: (ring: readonly P2[]) => number;
   /** Block metres to the world tile (the seed). */
   tileOf: (x: number, z: number) => { tx: number; tz: number };
+  /**
+   * (P2-475) The rough mode of the frame's grey masses: a lot's front is drawn from the view's frontage up to
+   * `maxFrontM` (not 12 m) and its depth from `depthM(view)` (the family's depth), not from the front's length.
+   */
+  rough?: { maxFrontM: number; depthM: (view: ProfileView) => [number, number] };
 }
 
 export interface InfillResult {
@@ -218,7 +223,7 @@ function walkEdges(input: InfillInput, cut: boolean): InfillResult {
         stats.holeM += span;
         const t = input.tileOf(first.x, first.z);
         const r = rngFor(t.tx, t.tz, `run/${Math.round(first.x * 2)}_${Math.round(first.z * 2)}`, 'lots');
-        const want = r.range(view.frontage[0], Math.max(view.frontage[0], Math.min(view.frontage[1], 12)));
+        const want = r.range(view.frontage[0], Math.max(view.frontage[0], Math.min(view.frontage[1], input.rough ? input.rough.maxFrontM : 12)));
         const count = Math.max(1, Math.round(span / want));
         for (let k = 0; k < count; k++) {
           // the lot's own stations: its front is the chord between them, so a row follows a curved street
@@ -235,7 +240,8 @@ function walkEdges(input: InfillInput, cut: boolean): InfillResult {
             nz = -nz;
           }
           const setback = r.range(view.setback[0], view.setback[1]);
-          const want = Math.max(INFILL.minDepthM, Math.min(INFILL.maxDepthM, w * r.range(1.1, 2.0)));
+          const dr = input.rough?.depthM(view);
+          const want = dr ? Math.max(INFILL.minDepthM, r.range(dr[0], dr[1])) : Math.max(INFILL.minDepthM, Math.min(INFILL.maxDepthM, w * r.range(1.1, 2.0)));
           // the deepest lot that fits: rows 1 m apart from the front; a front that does not fit is tried again 1.5 m
           // shorter at both ends
           let ring: P2[] | null = null;

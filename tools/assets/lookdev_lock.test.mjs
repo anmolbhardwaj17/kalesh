@@ -9,8 +9,9 @@ import crypto from 'node:crypto';
 import { spawnSync } from 'node:child_process';
 import { describe, expect, it, beforeEach, afterEach } from 'vitest';
 import { deriveState, withState, kindProblems, entryFromCatalog } from '../../harness/bin/asset_library_lib.mjs';
-import { lookdevProblems, lookdevHolds, lookdevStatus, statusText, folderKind, APPROVED_BEFORE_LOOKDEV, FIXED_LIGHTS, BEFORE_LOOKDEV_TEXT } from './lookdev_lock_lib.mjs';
+import { lookdevProblems, lookdevHolds, lookdevStatus, statusText, folderKind, lookdevFiles, APPROVED_BEFORE_LOOKDEV, FIXED_LIGHTS, BEFORE_LOOKDEV_TEXT } from './lookdev_lock_lib.mjs';
 import { recordLookdev, recheckLookdev } from './lookdev_lock.mjs';
+import { copyToScratch } from './scratch_root.mjs';
 
 const HERE = import.meta.dirname;
 const REPO = path.resolve(HERE, '..', '..');
@@ -109,10 +110,7 @@ describe('the file side and the CLI on a scratch root', () => {
   const realHash = crypto.createHash('sha256').update(fs.readFileSync(path.join(REPO, 'harness', 'data', 'asset_library.json'))).digest('hex');
   beforeEach(() => {
     root = fs.mkdtempSync(path.join(os.tmpdir(), 'kalesh-lookdev-lock-'));
-    for (const f of ['harness/data/asset_library.json', 'game/data/materials.json', 'harness/kit.config.json']) {
-      fs.mkdirSync(path.dirname(path.join(root, f)), { recursive: true });
-      fs.copyFileSync(path.join(REPO, f), path.join(root, f));
-    }
+    copyToScratch(REPO, root, ['harness/data/asset_library.json', 'game/data/materials.json', 'harness/kit.config.json']); // P2-1007: also the look-dev files the library points at
     // the scratch library: road_bollard with a new model and a judge pass, so it waits for its look-dev sheet
     const l = lib();
     const i = l.kinds.findIndex((k) => k.id === 'road_bollard');
@@ -145,11 +143,22 @@ describe('the file side and the CLI on a scratch root', () => {
   it('recheckLookdev names a record whose reader list is gone or now blocks', () => {
     const l = lib();
     l.kinds.find((k) => k.id === 'road_bollard').lookdev = RECORD;
-    expect(recheckLookdev(l, root)).toEqual([]);
+    expect(recheckLookdev(l, root).filter((m) => m.includes('road_bollard'))).toEqual([]); // only the test kind: real records come and go
     fs.writeFileSync(path.join(folder(), 'reader.json'), JSON.stringify(readerDoc({ rows: [{ differs: 'reads white, the photo is yellow', notice: 10 }] })));
     expect(recheckLookdev(l, root).join()).toMatch(/now blocks the lock \(1 row\(s\) at the common bar\)/);
     fs.rmSync(path.join(folder(), '2026-12-03.jpg'));
     expect(recheckLookdev(l, root).join()).toMatch(/look-dev sheet .* is missing/);
+  });
+  it('copyToScratch carries the files of every real look-dev record, and a sheet gone from the scratch is still named (P2-1007)', () => {
+    const real = LIB.kinds.filter((k) => k.lookdev);
+    const files = lookdevFiles(LIB);
+    expect(files.length).toBe(2 * new Set(real.map((k) => k.lookdev.sheet)).size);
+    for (const f of files) expect(fs.existsSync(path.join(root, f)), f).toBe(true);
+    const own = (l) => recheckLookdev(l, root).filter((m) => real.some((k) => m.startsWith(`${k.id}:`)));
+    expect(own(lib())).toEqual([]);
+    if (!real.length) return;
+    fs.rmSync(path.join(root, real[0].lookdev.sheet));
+    expect(own(lib()).join()).toMatch(new RegExp(`${real[0].id}: look-dev sheet .* is missing`));
   });
   it('intake.mjs lookdev: lists the standing, records a kind, refuses a blocked one, prints the usage on a wrong flag', () => {
     const st = run('lookdev');
@@ -164,7 +173,7 @@ describe('the file side and the CLI on a scratch root', () => {
     expect(ok.status, ok.stdout).toBe(0);
     expect(ok.stdout).toMatch(/LOOK-DEV road_bollard: .* state approved/);
     expect(lib().kinds.find((k) => k.id === 'road_bollard')).toMatchObject({ state: 'approved', lookdev: { sheet: SHEET, lights: { rig: 'calibrated' } } });
-    expect(run('lookdev').stdout).toMatch(/approved with look-dev\s+1 \(road_bollard\)/);
+    expect(run('lookdev').stdout).toMatch(/approved with look-dev\s+\d+ \([^)]*road_bollard/);
     const bad = run('lookdev', 'road_bollard', '--sheet', 'x.jpg', '--light', 'calibrated');
     expect(bad.status).toBe(2);
     expect(bad.stdout).toMatch(/unknown --light[\s\S]*usage: node tools\/assets\/intake.mjs[\s\S]*lookdev <kind> --sheet/);

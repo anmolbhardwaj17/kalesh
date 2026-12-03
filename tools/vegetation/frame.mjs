@@ -1,7 +1,8 @@
 // Planted verges, medians and roundabouts of the frame tiles (P2-472): the driver of tools/vegetation/frameplan.ts.
 // Reads the frame set (game/world/tiles_frame/: KTL1 tiles, index.json, landmarks.json), the composite city index
 // (game/world/tiles_city/index.json: which squares are frame only), the frame road graph (data/frame/graph_repaired.json:
-// the road class by the nearest centre line) and the district zone map (harness/data/areas/zone_map.json), and writes
+// the road class by the nearest centre line), the district zone map (harness/data/areas/zone_map.json) and the plain
+// building masses (game/world/tiles_frame/masses/, P2-475: buildings, so run tools/bake/areas/masses.mjs first), and writes
 // the planting next to the tiles, so it travels with the set and is never committed (review 2026-11-27):
 //   game/world/tiles_frame/veg/index.json   the bush table, the frame bake hash, the tiles with planting;
 //   game/world/tiles_frame/veg/<id>.json    per tile: t = [] (trees come with the next task), b = bushes and hedges
@@ -245,6 +246,16 @@ export async function buildFrameVegetation(opts = {}) {
   }
   log(`${osmAll.length} OSM trees in the frame box through the warp`);
   const allTrees = [];
+  // (P2-475) the masses of the frame tiles (tools/bake/areas/masses.mjs; run it before this pass), world rings by tile
+  const massDir = path.join(o.tiles, 'masses');
+  const massIndex = fs.existsSync(path.join(massDir, 'index.json')) ? readJson(path.join(massDir, 'index.json')) : null;
+  if (massIndex && massIndex.bakeHash !== index.bakeHash) throw new Error(`the masses were made on frame bake ${massIndex.bakeHash}, the frame set is ${index.bakeHash} (node tools/bake/areas/masses.mjs)`);
+  const massRings = (id) => {
+    if (!massIndex?.tiles?.[id]) return [];
+    const [mx, mz] = id.split('_').map(Number);
+    return readJson(path.join(massDir, `${id}.json`)).m.map((m) => [0, 1, 2, 3].map((k) => [m[4 + 2 * k] + mx * SIZE, m[5 + 2 * k] + mz * SIZE]));
+  };
+  log(`${massIndex ? Object.values(massIndex.tiles).reduce((a, n) => a + n, 0) : 0} plain building masses read as buildings`);
 
   // a few rows of parsed tiles kept (the tiles are walked row by row)
   const cache = new Map();
@@ -321,6 +332,14 @@ export async function buildFrameVegetation(opts = {}) {
             });
           }
         }
+      }
+    }
+    // (P2-475) the frame's plain building masses stand as buildings: no tree or bush inside one, none against its wall
+    for (let dz = -1; dz <= 1; dz++) for (let dx = -1; dx <= 1; dx++) {
+      for (const ring of massRings(`${tx + dx}_${tz + dz}`)) {
+        const [a, b, c, d] = ring;
+        scanTriangle(g, a[0], 0, a[1], b[0], 0, b[1], c[0], 0, c[1], (cell) => { cls[cell] = F_BUILDING; height[cell] = NaN; });
+        scanTriangle(g, a[0], 0, a[1], c[0], 0, c[1], d[0], 0, d[1], (cell) => { cls[cell] = F_BUILDING; height[cell] = NaN; });
       }
     }
     const fieldOf = (fn) => { const d = distanceField(g, fn); for (let c = 0; c < N; c++) d[c] = Math.max(0, d[c] - RES / 2); return d; };

@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-03T22:02:04.102Z",
+  "updated": "2026-12-03T23:09:44.348Z",
   "phases": [
     {
       "id": "P0",
@@ -20802,7 +20802,7 @@
       "agent": "builder",
       "priority": 2,
       "kind": "feature",
-      "status": "doing",
+      "status": "partial",
       "attempts": 1,
       "notes": [
         "REVIEW 2026-11-27 (Fable): (1) the frame bake changes the hash: rebuild edges.json, far meshes (shells need the new blocks), planting, the frame store and route fixtures, hashes printed. (2) Rerun planting with shells as buildings: 0 trees or hedges inside a shell (overlap test). (3) Shells use the common shell layers: 0 sync kit loads on stream_far_200, video memory under 1,200 MB at the six views. (4) If lots and shells do not fit one 90 minute run, split: lots as data with a test, then shells and the bake.",
@@ -20814,7 +20814,16 @@
       "type": "map",
       "lane": "world",
       "order": 30,
-      "started": "2026-12-03T21:02:51.779Z"
+      "started": "2026-12-03T21:02:51.779Z",
+      "partial": {
+        "at": "2026-12-03T22:44:23.504Z",
+        "reason": "stream_far_200 failed only on frame time (p95 63 ms, 1,674 frames over 33 ms) at load 10 to 14.7, not judged in a quiet window; masses read cream at midday; the masses layer is generated and must reach every play copy and snapshot",
+        "followup": "P2-1009",
+        "lane": "world"
+      },
+      "summary": "Grey blockout masses: masses.mjs puts 121,367 masses on 943 frame tiles by zone family (infill rough mode, flat roof, a post-bake layer game/world/tiles_frame/masses/, hash ce01ee95ea8666c6 twice), game system masses.gd, far ring with masses (33 MB), planting rerun with 0 plants in a mass; world status tiles with buildings 346 to 1,289 of 2,000, blocks with buildings 37 to 76. Air views before and after at Laxmi Nagar, Cyber City and Hauz Khas read. Verified: masses tests 10/10, test_masses 4/4, typecheck clean, vitest 3530, Godot 693; play copy b164031f6 boots with 944 masses tiles and 0 errors.",
+      "done": "2026-12-03T22:44:23.504Z",
+      "commit": "b164031f6"
     },
     {
       "id": "P2-476",
@@ -31027,8 +31036,8 @@
       "agent": "builder",
       "priority": 2,
       "kind": "feature",
-      "status": "todo",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "notes": [
         "From P2-823: the props intake allows only CC0 for library meshes (licenceCheck); a CC-BY high source passes the bake but the intake refuses it. Add a cc_by_library maker plus a credits.json check.",
         "From P2-949: Blender build scripts that export whole meshes should stamp asset.extras.kalesh_maker = blender_model; run asset_library.mjs sync once so the classes and sources header is current.",
@@ -31039,7 +31048,11 @@
       "type": "tooling",
       "look": false,
       "order": 20,
-      "lane": "blender"
+      "lane": "blender",
+      "started": "2026-12-03T22:17:47.335Z",
+      "done": "2026-12-03T23:05:16.491Z",
+      "summary": "CC-BY credits check (credits_lib.mjs): a library kind, intake record, asset.json or hair and wardrobe item with a CC-BY licence and no credits.json line is named by id; asset_library.mjs check runs it; credits.json _doc says the line is required (P2-028 screen reads it); one library sync refreshed the P2-949 classes header. Verified: 8 credits tests (0 problems on the real files), npm test green on the branch (vitest 3528, Godot 689), typecheck clean after merging main.",
+      "commit": "46644de24"
     },
     {
       "id": "P2-829",
@@ -31283,8 +31296,8 @@
       "agent": "builder",
       "priority": 2,
       "kind": "feature",
-      "status": "todo",
-      "attempts": 0,
+      "status": "doing",
+      "attempts": 1,
       "notes": [
         "From P2-834 (harness/design/areas/cp_kit_sheet.md): columns every 2.3 m (code 4.0 draws half), column 4.3 m plus a 0.9 m beam (code 5.4 m), ceiling about 4.6 m, upper floor one 1.65 x 1.5 m window per 2.3 m over a 0.65 m pierced panel, sign board 0.45 m (code 0.8), upper storey 22 percent too tall in code, whitewash #c8c3be (CREAM is 2.7x too saturated), walk 48 levels too bright. The block-end pavilion is not measured (photos cp_kit_33, cp_kit_03)."
       ],
@@ -31292,7 +31305,8 @@
       "type": "prop",
       "look": false,
       "order": 30,
-      "lane": "cp-trial"
+      "lane": "cp-trial",
+      "started": "2026-12-03T22:02:36.738Z"
     },
     {
       "id": "P2-837",
@@ -31452,14 +31466,15 @@
       "agent": "builder",
       "priority": 2,
       "kind": "feature",
-      "status": "todo",
-      "attempts": 0,
+      "status": "doing",
+      "attempts": 1,
       "notes": [],
       "created": "2026-12-03T12:18:34.301Z",
       "type": "prop",
       "look": false,
       "order": 140,
-      "lane": "blender"
+      "lane": "blender",
+      "started": "2026-12-03T23:09:44.348Z"
     },
     {
       "id": "P2-843",
@@ -36056,7 +36071,9 @@
       "kind": "feature",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "Also run stream_far_200 in the same quiet window (from P2-1009: masses build cost fixed to 0.07 to 0.27 ms per step; P2-475's hitches were draw-bound GPU contention at load 8.7 to 15, never judged quiet). A quiet window needs the orchestrator to hold new lane starts for about 30 minutes at a lane boundary."
+      ],
       "created": "2026-12-03T19:27:42.084Z",
       "type": "tooling",
       "lane": "cp-trial",
@@ -36079,13 +36096,16 @@
       "agent": "builder",
       "priority": 2,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-12-03T19:32:17.901Z",
       "type": "prop",
       "lane": "blender",
-      "started": "2026-12-03T20:01:22.796Z"
+      "started": "2026-12-03T20:01:22.796Z",
+      "done": "2026-12-03T22:12:50.967Z",
+      "summary": "Handcart unwrap fits 505.3 px/m in 2048 (intake PASS); baked handcart at 3 m on the CP footpath matches its Blender preview; three sheets redrawn with the bake per wear state and read by a Sonnet reader: no blocking row at the common bar, 3 m wear rows kept for the hero refinement; bollard_striped and barricade_water_red approved at the common bar and listed in props_baked.json (city-wide bakes), handcart locked but waits for a judge pass; scratch roots copy look-dev files (copyToScratch). Verified: vitest 3510, Godot 688 plus test_props 9/9 after the example kind changed.",
+      "commit": "988701e10"
     },
     {
       "id": "P2-1008",
@@ -36113,6 +36133,31 @@
       "done": "2026-12-03T21:42:07.714Z",
       "summary": "godot.mjs test: suite limit 420 s quiet, x3 when the 1 minute load is over half the cores, KALESH_GODOT_TEST_MS overrides; the limit line prints first. Verified: godot.mjs vitest 31/31, a run at load 19.8 printed 'suite limit 1260 s ... busy: limit x3' and passed.",
       "commit": "5e559a348"
+    },
+    {
+      "id": "P2-1009",
+      "phase": "P2",
+      "title": "Blockout follow-up: stream_far_200 in a quiet window, masses tone to mid grey, masses in the play copy",
+      "desc": "From P2-475 (partial): 121,367 masses on 943 frame tiles (tiles with buildings 346 to 1,289 of 2,000). stream_far_200 failed only on frame time (p95 63 ms, 1,674 frames over 33 ms) at load 10 to 14.7; memory, video (1,174 of 1,200 MB), draw calls and console errors were in budget. Rerun it in a quiet window and fix the hitches if they are real (masses system build cost per tile). Masses read cream at midday, not mid grey: set their tone. The masses layer game/world/tiles_frame/masses/ is generated and not committed: make sure the play copy and snapshots carry it (playcopy.mjs, snapinputs.mjs). Cyber City is thin because the final road map has few roads there; frontage lots can reach into park zones.",
+      "accept": [
+        "stream_far_200 green in a quiet window (load printed) or the hitch cause fixed and shown",
+        "masses read mid grey in the three air views (shots read)",
+        "a fresh play copy and a verify snapshot show the masses (shot)",
+        "Perf: the named perf scenario (perf_budgets.json) stays inside its signed budget on a quiet machine, with the load printed",
+        "A before and after render of a fixed site under harness/reports/ (map, inspector or arch) is read, and kept with keepshot.mjs when it moves the map forward",
+        "The long grey drive scenarios run once, at the end, on the final bake; fixes in between are checked with the bake gates and the spot drives (grey_spot), and a failed long run reruns only that scenario, once"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "doing",
+      "attempts": 1,
+      "notes": [],
+      "created": "2026-12-03T22:17:27.091Z",
+      "type": "map",
+      "lane": "world",
+      "started": "2026-12-03T22:46:12.260Z"
     }
   ]
 }

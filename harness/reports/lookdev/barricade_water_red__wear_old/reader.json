@@ -1,0 +1,45 @@
+{
+ "asset": "barricade_water_red__wear_old",
+ "sheet": "2026-12-03.jpg",
+ "maker": "builder P2-1007",
+ "reader": "reader P2-1007 look-dev reader (round 3)",
+ "model": "sonnet",
+ "batch": [
+  "barricade_water_red__wear_old",
+  "bollard_striped__wear_old",
+  "handcart__wear_old"
+ ],
+ "bar": "hero",
+ "minutes": 10,
+ "photo": "photo 2025-10, Google Street View, sent by the owner, owner reference, local only",
+ "rows": [
+  {
+   "differs": "Wear overall: red is even and smooth top to foot in sun, shade and dusk. No body-wide dust veil, no tyre scuffs, no road grime above the foot. The photo barricade is dusty and scuffed over the lower half. The old model is darker and rougher and reads more used. Old wear state, so no change from round 2.",
+   "notice": 3,
+   "earlier": "earlier 3 m wear row (too clean): the same"
+  },
+  {
+   "differs": "White tape strips read as even white bands across the posts at one height, no patchy stains, close to the photo bands; a little bright and flat.",
+   "notice": 0,
+   "earlier": "earlier 3 m tape row (patchy, stains): gone"
+  },
+  {
+   "differs": "Bars: slim posts and a wavy curtain foot, against the photo moulding with fewer, fatter posts and a plain rounded foot. A different barricade model. Kit shape, asset list.",
+   "notice": 3,
+   "earlier": "earlier 3 m shape row: the same (kit shape, asset list)"
+  },
+  {
+   "differs": "Chevrons: the relief and the square plate are weak and look pasted on at 3 m. Kit shape, asset list.",
+   "notice": 3,
+   "earlier": "earlier 3 m chevron row: the same (kit shape, asset list)"
+  },
+  {
+   "differs": "Colour, scale and ground contact: orange-red holds from 12:00 to 22:00, 1.04 x 1.15 m against the 1.75 m figure is right, sits on the pavers with a clear shadow, nothing floats.",
+   "notice": 0
+  },
+  {
+   "differs": "New against old: the new is brighter and cleaner, the old nearer the photo on wear. At 10 m both read as a red barrier.",
+   "notice": 0
+  }
+ ]
+}

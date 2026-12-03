@@ -4864,18 +4864,12 @@
     },
     {
       "id": "handcart",
-      "task": "P2-352",
-      "date": "2026-11-25",
-      "scorer": "critic",
-      "verified": true,
-      "by": "verifier P2-352 4eb0797",
-      "commit": "4eb0797",
-      "source": {
-        "report": "harness/data/critic/P2-352/2026-11-25.json",
-        "role": "verifier",
-        "task": "P2-352",
-        "commit": "4eb0797"
-      },
+      "task": "P2-1007",
+      "date": "2026-12-03",
+      "scorer": "builder",
+      "verified": false,
+      "by": "builder P2-1007",
+      "commit": "e087cdce7",
       "sheet": "harness/reports/reality/handcart.jpg",
       "refs": [
         "harness/design/reference/reality/handcart/add_00.jpg",
@@ -4885,32 +4879,21 @@
         "harness/design/reference/owner/netaji_subhash_marg/04_streetview_2025-10_163.jpg"
       ],
       "scores": {
-        "shape": 7.5,
-        "size": 7.5,
-        "material": 7,
-        "wear": 6.5,
-        "detail": 6.5,
-        "mounting": 7,
+        "shape": 6,
+        "size": 8,
+        "material": 6,
+        "wear": 5,
+        "detail": 6,
+        "mounting": 8,
         "light": 7,
-        "game": 7.5
+        "game": 7
       },
-      "view": "walkup",
-      "why": {
-        "shape": "green plank bed, spoked iron wheel, raised handles with yellow wraps, two sacks, a flat cart like ref handcart/add_00 but lighter (p352_cart_1m, p352_cart_3m",
-        "size": "bed about 2.8 m long and hip high, wheel about 0.9 m, a little long next to the photo's cart (p352_cart_1m",
-        "material": "chipped green paint and rusty iron read, no sheen difference between wood and metal (p352_cart_1m",
-        "wear": "paint is chipped but the bed has no stains, grease or dirt at the wheel (p352_cart_1m",
-        "detail": "spokes and hubs read; the sacks are two plain tan lumps with no tie, no rope or load strap (p352_cart_1m, p352_cart_3m",
-        "mounting": "wheel and back leg on the paving with a shadow, handles up, a street tree trunk stands behind it (p352_cart_1m",
-        "light": "sun shadow right, dark under the bed (p352_cart_1m",
-        "game": "right trade for Old Delhi, a cart a player can walk round, tucked at the kerb with the bikes (p352_cart_3m"
-      },
-      "average": 7.06,
+      "average": 6.63,
       "meets": false,
       "pass": false,
-      "notes": "Average 7.1. Next: lumpier sacks with a tie, stains on the bed, dust on the wheel",
+      "notes": "Blender bake at 505 px/m (2048 atlas) on the CP footpath at 3 m: bevelled planks, seams on the sacks, wheel and leg on the pavers with a sun shadow; new state there is clean paint, old state shows worn paint and handles; no rust or mud on the iron; thela type differs from the dated blue bin cart photo",
       "status": "redo",
-      "round": 2,
+      "round": 3,
       "history": [
         {
           "date": "2026-11-19",
@@ -4961,6 +4944,23 @@
             "mounting": 7,
             "light": 7,
             "game": 7
+          }
+        },
+        {
+          "date": "2026-11-25",
+          "scorer": "critic",
+          "by": "verifier P2-352 4eb0797",
+          "average": 7.06,
+          "pass": false,
+          "scores": {
+            "shape": 7.5,
+            "size": 7.5,
+            "material": 7,
+            "wear": 6.5,
+            "detail": 6.5,
+            "mounting": 7,
+            "light": 7,
+            "game": 7.5
           }
         }
       ]

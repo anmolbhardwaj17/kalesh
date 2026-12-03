@@ -1,4 +1,7 @@
 {
   "_doc": "Blender-made prop models the street draws (P2-1004; game/world/props/prop_library.gd). A kind whose intake took in a Blender bake or model (game/assets/library/<kind>/<kind>_baked.glb) draws it in the street only when it is listed here, and a kind is listed only once its asset library state is approved (the P2-950 look-dev lock: a sheet, a reader with no blocking row); tools/assets/baked_props.test.mjs refuses any other. Until then the street keeps the code model. The look-dev stage (<kind>__wear_<state>) and the game arg --props-baked=<kind,kind|all> (the CP trial) draw a bake on request.",
-  "street": []
+  "street": [
+    "bollard_striped",
+    "barricade_water_red"
+  ]
 }

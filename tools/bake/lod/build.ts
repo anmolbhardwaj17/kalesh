@@ -15,6 +15,7 @@ import { fileURLToPath } from 'node:url';
 import { decodeT1 } from '../tile/codec.ts';
 import { BLOCK_MATERIALS, KIND_NONE, Blocks, GROUND_KINDS, Ground, Grid, SHELL_SPEC, SKIRT_M, SKY_SPEC, encodeKFL1, farMesh, skirtMesh, skirtSquares } from './farlod.ts';
 import type { FarMesh } from './farlod.ts';
+import { MASSES, massSolids } from '../areas/masses.ts';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 const SKY_CELL = 1000;
@@ -28,6 +29,8 @@ interface TileMeshes {
   origin: [number, number, number];
   ground: { pos: Float32Array; idx: Uint32Array; kind: number }[];
   blocks: { pos: Float32Array; idx: Uint32Array; code: Float32Array | null }[];
+  /** (P2-475) the tile's tall plain masses, for the skyline only (its blocks carry every mass for the shells ring) */
+  tall?: { pos: Float32Array; idx: Uint32Array; code: Float32Array | null };
 }
 
 function readTile(file: string): TileMeshes {
@@ -62,6 +65,26 @@ function main(): void {
   const t0 = Date.now();
   const tiles = [...index.tiles].sort((a, b) => a.z - b.z || a.x - b.x).map((t) => readTile(path.join(base, t.file)));
   const size = index.size;
+  // (P2-475) the composite city's frame tiles carry their plain building masses (tools/bake/areas/masses.mjs) as blocks
+  if (composite) {
+    const mdir = path.join(base, 'tiles_frame', 'masses');
+    const mi = fs.existsSync(path.join(mdir, 'index.json')) ? (JSON.parse(fs.readFileSync(path.join(mdir, 'index.json'), 'utf8')) as { bakeHash: string; tiles: Record<string, number> }) : null;
+    const frameBake = (index as unknown as { frame?: { bakeHash?: string } }).frame?.bakeHash;
+    const sets = new Map((index.tiles as unknown as { id: string; set?: string }[]).map((t) => [t.id, t.set]));
+    let n = 0;
+    if (mi && mi.bakeHash === frameBake) {
+      for (const t of tiles) {
+        if (sets.get(t.key) !== 'frame' || !mi.tiles[t.key]) continue;
+        const rec = JSON.parse(fs.readFileSync(path.join(mdir, `${t.key}.json`), 'utf8')) as { m: number[][] };
+        const s = massSolids(rec.m, { x: t.tx * size, y: t.origin[1], z: t.tz * size });
+        t.blocks.push({ pos: s.pos, idx: s.idx, code: null });
+        const tall = massSolids(rec.m, { x: t.tx * size, y: t.origin[1], z: t.tz * size }, MASSES.skylineMinM);
+        t.tall = { pos: tall.pos, idx: tall.idx, code: null };
+        n += rec.m.length;
+      }
+      console.log(`far rings: ${n} plain building masses of the frame tiles as blocks (P2-475)`);
+    } else if (mi) console.warn(`far rings: the masses are of frame bake ${mi.bakeHash}, the city of ${frameBake}: left out (node tools/bake/areas/masses.mjs)`);
+  }
   // the world ground grid over every tile (whole 1 km cells, so the skyline's ground is inside it too)
   const cx0 = Math.floor(Math.min(...tiles.map((t) => t.tx * size)) / SKY_CELL), cx1 = Math.floor(Math.max(...tiles.map((t) => (t.tx + 1) * size - 1)) / SKY_CELL);
   const cz0 = Math.floor(Math.min(...tiles.map((t) => t.tz * size)) / SKY_CELL), cz1 = Math.floor(Math.max(...tiles.map((t) => (t.tz + 1) * size - 1)) / SKY_CELL);
@@ -126,7 +149,11 @@ function main(): void {
     const margin = 64;
     const b = new Blocks(new Grid(x0 - margin, z0 - margin, SKY_SPEC.blockM, (SKY_CELL + 2 * margin) / SKY_SPEC.blockM, (SKY_CELL + 2 * margin) / SKY_SPEC.blockM));
     // a block of the margin belongs to the cell of its tile only: blocks of tiles in other cells are not added
-    for (const t of list) addBlocks(b, t);
+    // (P2-475) the masses of a frame tile reach the skyline only when tall: the low rows are its shells ring's
+    for (const t of list) {
+      if (!t.tall) addBlocks(b, t);
+      else addBlocks(b, { ...t, blocks: [...t.blocks.slice(0, -1), t.tall] });
+    }
     const origin: [number, number, number] = [x0, Math.min(...list.map((t) => t.origin[1])), z0];
     // the ground of a skyline cell only where its tiles are (a cell at the map's edge has no ground past it)
     const m: FarMesh = farMesh(b, ground, SKY_SPEC, origin, [x0, z0, x0 + SKY_CELL, z0 + SKY_CELL], 3.0);
