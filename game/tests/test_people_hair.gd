@@ -68,7 +68,7 @@ func test_hair_styles_and_colours() -> void:
 	t.ok(fx.size() == 16 and (fi.f_long as Vector4).x > 0.5 and (fi.f_bob as Vector4).y > 0.5 and (fi.f_bob as Vector4).w > 0.1 and (fi.m_crop as Vector4) == Vector4.ZERO, "hair finish per style (%s)" % str(fi))
 	var grey_c := Color.html("#727679").srgb_to_linear()
 	var brown_c := Color.html("#4a3122").srgb_to_linear()
-	t.ok(Looks.kid_hair(d, grey_c).is_equal_approx(Color.html("#15110f").srgb_to_linear()) and Looks.kid_hair(d, brown_c).is_equal_approx(brown_c), "a kid's hair is never grey (black instead), a young colour stays")
+	t.ok(Looks.kid_hair(d, grey_c).is_equal_approx(Color.html("#1c1714").srgb_to_linear()) and Looks.kid_hair(d, brown_c).is_equal_approx(brown_c), "a kid's hair is never grey (black instead), a young colour stays")
 	for id in ["mh_male_o1m", "mh_female_o1f", "mh_kid_boy_o1m"]:
 		var path := "res://characters/rig/crowd/%s.res" % id
 		if not ResourceLoader.exists(path):

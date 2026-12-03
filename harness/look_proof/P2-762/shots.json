@@ -2,18 +2,18 @@
   "views": {
     "face_board_m": {
       "file": "face_board_m.png",
-      "at": "2026-12-01T18:09:53.162Z",
-      "query": "debug=1&verify=1",
+      "at": "2026-12-03T00:52:11.133Z",
+      "query": "debug=1&verify=1&light=afternoon",
       "error": null
     },
     "face_board_f": {
       "file": "face_board_f.png",
-      "at": "2026-12-01T18:10:05.261Z",
-      "query": "debug=1&verify=1",
+      "at": "2026-12-03T00:52:26.808Z",
+      "query": "debug=1&verify=1&light=afternoon",
       "error": null
     }
   },
-  "commit": "a612feb63",
+  "commit": "2b5c96894",
   "gl": "Godot 4.7.2.stable Apple M2 Pro (Apple8) (metal, forward_plus)",
-  "at": "2026-12-01T18:10:05.649Z"
+  "at": "2026-12-03T00:52:27.642Z"
 }

@@ -456,13 +456,42 @@ void fragment() {
 	float tip = (1.0 - smoothstep(0.42 + 0.2 * clump, 1.0, t.a)) * fx.x;
 	float end = smoothstep(fx.z + 0.1 * clump, 0.97, UV.y) * fx.y;
 	float sk = clamp((strand - 0.2) * 0.95, 0.0, 1.35);
-	float a = t.a * mix(1.0, sk, tip) - 0.22 * tip * tip - end * (1.1 - 0.75 * sk);
+	// round 3: the strands over their own blurred mip (the map's broad painted bands taken out): a card's end is cut
+	// strand by strand by these, so the bob's hem breaks into fine ends instead of a smooth blunt edge (critic:
+	// "smooth blunt edge, no strands") and no band of the map leaves a clump standing
+	float band = textureLod(hair_tex, vec3(UV, style), 5.0).r;
+	float fine = clamp((t.r - band) * 2.0 + 1.0, 0.0, 2.0);
+	float skf = clamp((fine - 0.2) * 0.95, 0.0, 1.35);
+	float a = t.a * mix(1.0, sk, tip) - 0.22 * tip * tip - end * (1.15 - 0.8 * skf);
 	float fw = max(fwidth(a), 1e-3);
 	a = clamp((a - 0.5 - thin) / fw * 0.5 + 0.5, 0.0, 1.0);
 	vec3 hc = look(1).rgb;
-	// slight value variation from card to card and along the length (one colour pot reads as a moulded shell)
-	float vary = 1.0 + 0.07 * sin(UV.x * 41.0 + UV.y * 5.0) + 0.04 * sin(UV.x * 113.0 - UV.y * 17.0);
-	ALBEDO = hc * mix(0.62, 1.32, smoothstep(0.2, 1.8, strand)) * vary;
+	float hl = dot(hc, vec3(0.2126, 0.7152, 0.0722));
+	// P2-762 round 3: how light the colour is (grey 0.18, white 0.42 linear; black, brown and henna about 0). The pack
+	// maps carry broad painted bands of light and dark across the strands; on black hair they read as sheen, on grey
+	// and white they read as marble blotches (critic: "marble blotches on the side", "bluish blotches read dirty"), so
+	// a light colour takes only the strands (the map over its own blurred mip) and its value comes from the strands
+	// themselves: salt and pepper, a share of strands still dark, more of them in grey than in white
+	float light_k = smoothstep(0.08, 0.2, hl);
+	// the strands themselves (the map over its blurred mip) carry the detail: on dark hair beside the map's bands
+	// (they read as sheen there), on a light colour alone, with a darker low end, so its darker strands read as the
+	// pepper of salt and pepper hair, strand by strand along the map's own strands (a mip of it is its mean: no
+	// shimmer far off) (critic: the bob "smooth blunt edge, no strands")
+	float sv = mix(mix(strand, fine, 0.5), fine, light_k);
+	float sc = mix(smoothstep(0.2, 1.8, sv), smoothstep(0.55, 1.45, sv), light_k);
+	// slight value variation from card to card and along the length (one colour pot reads as a moulded shell); a
+	// light colour keeps it smaller (a broad patch on white reads as dirt)
+	float vary = 1.0 + (0.07 * sin(UV.x * 41.0 + UV.y * 5.0) + 0.04 * sin(UV.x * 113.0 - UV.y * 17.0)) * (1.0 - 0.6 * light_k);
+	float lo = mix(0.5, 0.5, light_k);
+	float hi = mix(1.45, 1.18, light_k);
+	vec3 base = hc;
+	// a dyed colour (henna, texel 12 b its wearer's natural luma, set apart from the drawn one) grows out at the
+	// root: the first stretch of each card keeps the natural colour (critic: "no root fade", "no roots")
+	float nat = look(12).b;
+	float dyed = look(12).a > 0.5 ? smoothstep(0.015, 0.035, abs(nat - hl)) : 0.0;
+	float root = (1.0 - smoothstep(0.03, 0.09 + 0.03 * clump, UV.y)) * dyed;
+	base = mix(base, vec3(nat) * vec3(0.98, 1.0, 1.03), root);
+	ALBEDO = base * mix(lo, hi, sc) * vary;
 	ALPHA = a;
 	ALPHA_SCISSOR_THRESHOLD = 0.5;
 	if (!FRONT_FACING) {
@@ -475,9 +504,18 @@ void fragment() {
 	BINORMAL = along;
 	TANGENT = normalize(cross(along, NORMAL));
 	ANISOTROPY = 0.5;
-	ROUGHNESS = mix(0.46, 0.64, smoothstep(0.6, 1.4, strand));
-	// the thinning tips catch less of it (round 1 lit the long hem in the low sun like bleached ends)
-	SPECULAR = 0.22 * (1.0 - 0.7 * max(tip, end));
+	// round 3: oil at the roots (Delhi hair is oiled: the first stretch of a card is a little glossier than its
+	// lengths), a wear the critic missed ("clean, no oil or dust")
+	float oil = 1.0 - smoothstep(0.0, 0.35, UV.y);
+	ROUGHNESS = mix(0.46, 0.64, smoothstep(0.6, 1.4, strand)) - 0.08 * oil;
+	// the thinning tips catch less of it (round 1 lit the long hem in the low sun like bleached ends); a light colour
+	// takes a little more (its albedo outweighs the sky's blue in it; critic: grey and white "flat at day")
+	SPECULAR = mix(0.22, 0.32, light_k) * (1.0 - 0.7 * max(tip, end));
+	// round 3: the strands' edge (critic: "dark mass at day", "hair still dark at day"): where the view grazes the
+	// hair, a pixel holds the lit sides of many strands and the light they scatter forward, so the outline reads
+	// lighter than the mass (a sheen lobe, as on cloth; it scales with the light that reaches it, none at night)
+	float graze = 1.0 - abs(dot(NORMAL, VIEW));
+	ALBEDO *= 1.0 + 0.8 * graze * graze * graze * (1.0 - light_k);
 	if (!FRONT_FACING) {
 		// the inside of the hair (a card's back face, toward the neck) sits in its own shade: no sky sheen on it
 		SPECULAR = 0.1;

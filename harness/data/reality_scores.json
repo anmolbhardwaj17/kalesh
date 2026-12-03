@@ -8633,46 +8633,48 @@
     {
       "id": "hair_f_bob",
       "task": "P2-762",
-      "date": "2026-12-01",
-      "scorer": "critic",
-      "verified": true,
-      "by": "verifier P2-762 6f943de",
-      "commit": "6f943de",
-      "source": {
-        "report": "harness/data/critic/P2-762/2026-12-01.json",
-        "role": "verifier",
-        "task": "P2-762",
-        "commit": "6f943de"
-      },
+      "date": "2026-12-03",
+      "scorer": "builder",
+      "verified": false,
+      "by": "builder",
+      "commit": "2b5c96894",
       "sheet": "harness/reports/reality/hair_f_bob.jpg",
       "refs": [],
       "scores": {
         "shape": 7,
         "size": 7.5,
         "material": 7,
-        "wear": 6,
-        "detail": 6.5,
+        "wear": 6.5,
+        "detail": 7,
         "mounting": 7.5,
         "light": 7,
         "game": 7
       },
-      "why": {
-        "shape": "back now rounded, reads as a bob not a helmet (back r2c4",
-        "size": "ok",
-        "material": "ok",
-        "wear": "clean",
-        "detail": "smooth blunt edge, no strands",
-        "mounting": "ok",
-        "light": "ok",
-        "game": "ok"
-      },
-      "average": 6.94,
+      "average": 7.06,
       "meets": false,
       "pass": false,
-      "notes": "fixed, still smooth",
+      "notes": "round 3: strand high pass on the blunt end and the mass; still a fairly smooth dark shell from behind",
       "status": "redo",
-      "round": 1,
-      "history": []
+      "round": 2,
+      "history": [
+        {
+          "date": "2026-12-01",
+          "scorer": "critic",
+          "by": "verifier P2-762 6f943de",
+          "average": 6.94,
+          "pass": false,
+          "scores": {
+            "shape": 7,
+            "size": 7.5,
+            "material": 7,
+            "wear": 6,
+            "detail": 6.5,
+            "mounting": 7.5,
+            "light": 7,
+            "game": 7
+          }
+        }
+      ]
     },
     {
       "id": "hair_f_kid",
@@ -8721,134 +8723,140 @@
     {
       "id": "hair_colour_grey",
       "task": "P2-762",
-      "date": "2026-12-01",
-      "scorer": "critic",
-      "verified": true,
-      "by": "verifier P2-762 6f943de",
-      "commit": "6f943de",
-      "source": {
-        "report": "harness/data/critic/P2-762/2026-12-01.json",
-        "role": "verifier",
-        "task": "P2-762",
-        "commit": "6f943de"
-      },
+      "date": "2026-12-03",
+      "scorer": "builder",
+      "verified": false,
+      "by": "builder",
+      "commit": "2b5c96894",
       "sheet": "harness/reports/reality/hair_colour_grey.jpg",
       "refs": [],
       "scores": {
         "shape": 6.5,
         "size": 7.5,
         "material": 7.5,
-        "wear": 6.5,
-        "detail": 6.5,
+        "wear": 7,
+        "detail": 7,
         "mounting": 7.5,
-        "light": 6.5,
+        "light": 7,
         "game": 7
       },
-      "why": {
-        "shape": "same short shell, only the colour says elder",
-        "size": "ok",
-        "material": "now a cool silver, no olive (hair_colours c4, male_old",
-        "wear": "patchy mottle reads as age but a little marbled",
-        "detail": "marble blotches on the side",
-        "mounting": "ok",
-        "light": "flat at day",
-        "game": "grey by age present"
-      },
-      "average": 6.94,
+      "average": 7.13,
       "meets": false,
       "pass": false,
-      "notes": "colour fix landed",
+      "notes": "round 3: marble bands gone, strands with darker pepper strands",
       "status": "redo",
-      "round": 1,
-      "history": []
+      "round": 2,
+      "history": [
+        {
+          "date": "2026-12-01",
+          "scorer": "critic",
+          "by": "verifier P2-762 6f943de",
+          "average": 6.94,
+          "pass": false,
+          "scores": {
+            "shape": 6.5,
+            "size": 7.5,
+            "material": 7.5,
+            "wear": 6.5,
+            "detail": 6.5,
+            "mounting": 7.5,
+            "light": 6.5,
+            "game": 7
+          }
+        }
+      ]
     },
     {
       "id": "hair_colour_white",
       "task": "P2-762",
-      "date": "2026-12-01",
-      "scorer": "critic",
-      "verified": true,
-      "by": "verifier P2-762 6f943de",
-      "commit": "6f943de",
-      "source": {
-        "report": "harness/data/critic/P2-762/2026-12-01.json",
-        "role": "verifier",
-        "task": "P2-762",
-        "commit": "6f943de"
-      },
+      "date": "2026-12-03",
+      "scorer": "builder",
+      "verified": false,
+      "by": "builder",
+      "commit": "2b5c96894",
       "sheet": "harness/reports/reality/hair_colour_white.jpg",
       "refs": [],
       "scores": {
         "shape": 6.5,
         "size": 7.5,
         "material": 7.5,
-        "wear": 6.5,
-        "detail": 6.5,
+        "wear": 7,
+        "detail": 7,
         "mounting": 7.5,
-        "light": 6.5,
+        "light": 7,
         "game": 7
       },
-      "why": {
-        "shape": "same shell",
-        "size": "ok",
-        "material": "bright cool white, no yellow (c5",
-        "wear": "bluish blotches read slightly dirty",
-        "detail": "mottle",
-        "mounting": "ok",
-        "light": "flat",
-        "game": "rare but real"
-      },
-      "average": 6.94,
+      "average": 7.13,
       "meets": false,
       "pass": false,
-      "notes": "fine",
+      "notes": "round 3: no bluish blotches, strand texture, a little wavy at 1.5 m",
       "status": "redo",
-      "round": 1,
-      "history": []
+      "round": 2,
+      "history": [
+        {
+          "date": "2026-12-01",
+          "scorer": "critic",
+          "by": "verifier P2-762 6f943de",
+          "average": 6.94,
+          "pass": false,
+          "scores": {
+            "shape": 6.5,
+            "size": 7.5,
+            "material": 7.5,
+            "wear": 6.5,
+            "detail": 6.5,
+            "mounting": 7.5,
+            "light": 6.5,
+            "game": 7
+          }
+        }
+      ]
     },
     {
       "id": "hair_colour_henna",
       "task": "P2-762",
-      "date": "2026-12-01",
-      "scorer": "critic",
-      "verified": true,
-      "by": "verifier P2-762 6f943de",
-      "commit": "6f943de",
-      "source": {
-        "report": "harness/data/critic/P2-762/2026-12-01.json",
-        "role": "verifier",
-        "task": "P2-762",
-        "commit": "6f943de"
-      },
+      "date": "2026-12-03",
+      "scorer": "builder",
+      "verified": false,
+      "by": "builder",
+      "commit": "2b5c96894",
       "sheet": "harness/reports/reality/hair_colour_henna.jpg",
       "refs": [],
       "scores": {
         "shape": 6.5,
         "size": 7.5,
         "material": 7,
-        "wear": 6.5,
-        "detail": 6.5,
+        "wear": 7,
+        "detail": 7,
         "mounting": 7.5,
         "light": 7,
         "game": 7
       },
-      "why": {
-        "shape": "same shell, rust reads as henna (c3, c6",
-        "size": "ok",
-        "material": "rust with a little sheen",
-        "wear": "no root fade",
-        "detail": "no roots",
-        "mounting": "ok",
-        "light": "takes warm light",
-        "game": "Delhi elders use henna"
-      },
-      "average": 6.94,
+      "average": 7.06,
       "meets": false,
       "pass": false,
-      "notes": "fine",
+      "notes": "round 3: root grow-out in the natural colour, hard to see on short cuts",
       "status": "redo",
-      "round": 1,
-      "history": []
+      "round": 2,
+      "history": [
+        {
+          "date": "2026-12-01",
+          "scorer": "critic",
+          "by": "verifier P2-762 6f943de",
+          "average": 6.94,
+          "pass": false,
+          "scores": {
+            "shape": 6.5,
+            "size": 7.5,
+            "material": 7,
+            "wear": 6.5,
+            "detail": 6.5,
+            "mounting": 7.5,
+            "light": 7,
+            "game": 7
+          }
+        }
+      ]
     },
     {
       "id": "kit_blank",

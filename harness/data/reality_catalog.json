@@ -10379,34 +10379,6 @@
     {
       "status": "present",
       "variants": [],
-      "id": "hair_m_slick",
-      "name": "Crowd hair: slicked back (m_slick)",
-      "kind": "crowd_hair",
-      "defs": [
-        {
-          "file": "game/data/people/hair.json",
-          "line": 1,
-          "symbol": "style \"m_slick\""
-        },
-        {
-          "file": "game/characters/crowd/crowd_hair.gdshader",
-          "line": 1,
-          "symbol": "CROWD_HAIR"
-        }
-      ],
-      "usage": {
-        "count": null,
-        "areas": {},
-        "tiles": 0,
-        "runtime": "worn by the MakeHuman crowd (crowd_hair.gdshader, crowd_looks.gd hair_style and hair_colour)"
-      },
-      "visibility": 0,
-      "sweep": false,
-      "refs": []
-    },
-    {
-      "status": "present",
-      "variants": [],
       "id": "hair_m_kid",
       "name": "Crowd hair: a boy's short side parting (m_kid)",
       "kind": "crowd_hair",
@@ -10471,34 +10443,6 @@
           "file": "game/data/people/hair.json",
           "line": 1,
           "symbol": "style \"f_bun\""
-        },
-        {
-          "file": "game/characters/crowd/crowd_hair.gdshader",
-          "line": 1,
-          "symbol": "CROWD_HAIR"
-        }
-      ],
-      "usage": {
-        "count": null,
-        "areas": {},
-        "tiles": 0,
-        "runtime": "worn by the MakeHuman crowd (crowd_hair.gdshader, crowd_looks.gd hair_style and hair_colour)"
-      },
-      "visibility": 0,
-      "sweep": false,
-      "refs": []
-    },
-    {
-      "status": "present",
-      "variants": [],
-      "id": "hair_f_long",
-      "name": "Crowd hair: long hair worn open (f_long)",
-      "kind": "crowd_hair",
-      "defs": [
-        {
-          "file": "game/data/people/hair.json",
-          "line": 1,
-          "symbol": "style \"f_long\""
         },
         {
           "file": "game/characters/crowd/crowd_hair.gdshader",

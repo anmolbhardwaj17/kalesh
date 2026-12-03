@@ -114,6 +114,9 @@ const read = (f) => fs.readFileSync(f, 'utf8');
 const readJ = (f, d = null) => { try { return JSON.parse(read(f)); } catch { return d; } };
 
 /** Names people read (ids with underscores to words). */
+// P2-762 round 3: a hair.json style someone wears: a kid's style, or a share over 0 at some age. A style at share 0
+// everywhere (f_long and m_slick wait for an authored piece, decisions.md 2026-12-01, P2-787) is not a visible object.
+export const hairWorn = (h) => Boolean(h.kid) || Object.values(h.share || {}).some((v) => Number(v) > 0);
 export const pretty = (s) => s.replace(/^(plot|kit|infra|veg|lm|veh|lamp)_/, '').replace(/_/g, ' ').replace(/^./, (c) => c.toUpperCase());
 
 // Which base bays a kit piece goes on (buildings.gd shares, P2-048), to estimate its count from the placements.
@@ -318,6 +321,7 @@ export function buildCatalog(root, { tiles = path.join(root, 'game', 'world', 't
     if (fs.existsSync(hairFile)) {
       const runtime = 'worn by the MakeHuman crowd (crowd_hair.gdshader, crowd_looks.gd hair_style and hair_colour)';
       for (const h of JSON.parse(fs.readFileSync(hairFile, 'utf8')).styles || []) {
+        if (!hairWorn(h)) continue;
         add({ id: `hair_${h.id}`, name: `Crowd hair: ${h.what.split(' (')[0]} (${h.id})`, kind: 'crowd_hair', defs: [{ file: 'game/data/people/hair.json', line: 1, symbol: `style "${h.id}"` }, { file: 'game/characters/crowd/crowd_hair.gdshader', line: 1, symbol: 'CROWD_HAIR' }], usage: { count: null, areas: {}, tiles: 0, runtime } });
       }
       for (const c of JSON.parse(fs.readFileSync(G('data/people/looks.json'), 'utf8')).hairColours || []) {

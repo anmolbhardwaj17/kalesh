@@ -238,7 +238,7 @@ static func hair_colour(d: Dictionary, age: String, r: float) -> Array:
 		acc += float(((list[i] as Dictionary).get("share", {}) as Dictionary).get(band, 0.0))
 		if r * sum < acc:
 			return [i, Color.html(str(list[i].col)).srgb_to_linear()]
-	return [-1, Color.html("#15110f").srgb_to_linear()] if list.is_empty() else [list.size() - 1, Color.html(str(list[-1].col)).srgb_to_linear()]
+	return [-1, Color.html("#1c1714").srgb_to_linear()] if list.is_empty() else [list.size() - 1, Color.html(str(list[-1].col)).srgb_to_linear()]
 
 
 ## (P2-706) The hair style a person of `sex` and `age` wears (hair.json styles, by their share of that age band; kid
@@ -311,7 +311,7 @@ static func brow_luma(d: Dictionary, age: String, i: int) -> float:
 ## person wears (share 0.05 or more) and not dyed, else the black row.
 static func kid_hair(d: Dictionary, c: Color) -> Color:
 	var list: Array = d.get("hairColours", [])
-	var black := Color.html("#15110f").srgb_to_linear()
+	var black := Color.html("#1c1714").srgb_to_linear()
 	for r: Dictionary in list:
 		var rc := Color.html(str(r.col)).srgb_to_linear()
 		if str(r.get("id", "")) == "black":
