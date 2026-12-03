@@ -1236,6 +1236,10 @@ Owner: "bro i want to run fable agent one more time for audit of this new flow w
 - New to play by the end of the world pass: the route cp_to_laxmi_nagar (P2-990), an input only drive from the CP Outer Circle over the ITO bridge to Laxmi Nagar with buildings on every block and traffic and walkers round the player; and the fly menu of P2-474.
 - 52 tasks is over the usual 35 per plan: this applies a signed delta, and 12 of them are the per district checks.
 
+## 2026-12-03 P2-826 baked wear states
+- Wear is baked per asset in three states (new, used, old) from its own curvature, occlusion and position maps, broken up by CC0 ambientCG scans (SurfaceImperfections015, SurfaceImperfections003, Ground054), never a procedural texture. Why: OWNER_EYE "How assets are made" and the owner's "later on quality will not match".
+- The area class picks the state from the area profile's own `wear` number (under 0.3 new, under 0.6 used, else old): CP inner and outer circle new, ITO used, Chandni Chowk old. Why: the profiles already carry a surveyed wear number per area, so no second table to keep in step.
+- handcart's high source is its own game mesh welded, bevelled 4 mm and subdivided: no CC0 or CC-BY thela model exists (Poly Haven and ambientCG searched 2026-12-03) and a bake needs a high that matches the game mesh.
 ## 2026-12-03 P2-944: the RP-172 lanes in the task tool
 - Lanes cp-trial, blender, world and people join partials.mjs LANES (and agents.mjs). Tag only, never read from a title, like cars and prep. `harness/bin/lane_tag_rp172.mjs` prints the tag lines from plan_RP168.json rp172.lanes; the orchestrator runs them (or `--run`) after the merge. Why: one loop, and agents never write state.
 - Inside one lane (`next --lane`), the planner's `order` goes before bug-first. Why: P2-573 and P2-621 are kind bug at the world lane's tail (moved from P2X at priority 2) and would jump P2-945 onward; a lane list is an ordered plan the owner signed. Priority still sorts first, so a priority 1 bug still leads; plain `next` keeps bug-first.

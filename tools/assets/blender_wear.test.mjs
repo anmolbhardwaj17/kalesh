@@ -1,0 +1,155 @@
+// Baked wear states (P2-826): the state switch (flag, area class), the state table, the kind materials, the scan
+// pins and the tripwire that keeps procedural noise out of the wear scripts. No Blender run here (a bake with three
+// states takes one to three minutes; the proof of a run is node tools/assets/blender_bake.mjs <kind> --wear --preview).
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { describe, it, expect } from 'vitest';
+import {
+  WEAR_ORDER, WEAR_STATES, WEAR_SCANS, WEAR_KINDS, DEFAULT_MATERIAL, wearStateFor, areaWearState, parseWear, wearMaterials,
+  materialTones, noiseHits, ensureScans, wearJob, scanPinKey, WEAR_CURV_M,
+} from './blender_wear.mjs';
+import { planRun, inspectLow } from './blender_bake.mjs';
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(HERE, '..', '..');
+const yes = () => true;
+const WEAR_SCRIPTS = ['wear_blender.py', 'wear_preview_blender.py', 'bake_recipes/handcart.py'].map((f) => path.join(HERE, f));
+
+describe('wear state switch', () => {
+  it('--wear bare or all bakes every state in order; a list keeps the order new, used, old', () => {
+    expect(WEAR_ORDER).toEqual(['new', 'used', 'old']);
+    expect(parseWear(true)).toEqual(['new', 'used', 'old']);
+    expect(parseWear('all')).toEqual(['new', 'used', 'old']);
+    expect(parseWear('old')).toEqual(['old']);
+    expect(parseWear('old,new')).toEqual(['new', 'old']);
+    expect(parseWear(undefined)).toEqual([]);
+    expect(() => parseWear('rusty')).toThrow(/--wear takes new, used, old/);
+    expect(() => parseWear('')).toThrow(/--wear takes/);
+  });
+
+  it('blender_bake.mjs carries the states into the job and refuses a wrong one with the usage', () => {
+    expect(planRun(['bollard_striped', '--wear'], { exists: yes }).job.wear).toEqual(['new', 'used', 'old']);
+    expect(planRun(['bollard_striped', '--wear', 'used', '--preview'], { exists: yes }).job.wear).toEqual(['used']);
+    expect(planRun(['bollard_striped'], { exists: yes }).job.wear).toEqual([]);
+    const bad = planRun(['bollard_striped', '--wear', 'shiny'], { exists: yes });
+    expect(bad.exit).toBe(2);
+    expect(bad.text).toMatch(/--wear takes .*\n\nusage:/);
+  });
+
+  it('the area wear number picks the state: CP light, the old city heavy', () => {
+    expect(wearStateFor(0)).toBe('new');
+    expect(wearStateFor(0.29)).toBe('new');
+    expect(wearStateFor(0.3)).toBe('used');
+    expect(wearStateFor(0.59)).toBe('used');
+    expect(wearStateFor(0.6)).toBe('old');
+    expect(wearStateFor(1)).toBe('old');
+    expect(() => wearStateFor(1.5)).toThrow(/0 to 1/);
+    expect(() => wearStateFor('x')).toThrow(/0 to 1/);
+    expect(areaWearState('cp_inner_circle', ROOT)).toBe('new');
+    expect(areaWearState('cp_outer_circle', ROOT)).toBe('new');
+    expect(areaWearState('ito', ROOT)).toBe('used');
+    expect(areaWearState('chandni_chowk_main', ROOT)).toBe('old');
+    expect(areaWearState('chandni_chowk_galis', ROOT)).toBe('old');
+    expect(() => areaWearState('nowhere', ROOT)).toThrow(/no area profile nowhere/);
+    expect(() => areaWearState('../x', ROOT)).toThrow(/no area profile/);
+  });
+
+  it('every mask reaches further from new to used to old', () => {
+    for (const k of ['edge', 'dirt', 'foot', 'foot_m', 'dirt_strength', 'foot_strength']) {
+      expect(WEAR_STATES.new[k]).toBeLessThan(WEAR_STATES.used[k]);
+      expect(WEAR_STATES.used[k]).toBeLessThan(WEAR_STATES.old[k]);
+    }
+    for (const st of WEAR_ORDER) for (const k of ['edge', 'dirt', 'foot']) expect(WEAR_STATES[st][k]).toBeGreaterThan(0);
+    expect(WEAR_STATES.new.chip).toBeGreaterThan(WEAR_STATES.used.chip);
+    expect(WEAR_STATES.used.chip).toBeGreaterThan(WEAR_STATES.old.chip);
+  });
+});
+
+describe('wear materials and job', () => {
+  it('the proven kinds name a bare colour for each of their library materials; others get the default', () => {
+    expect(Object.keys(WEAR_KINDS.bollard_striped).sort()).toEqual(['concrete_precast', 'kit_paint']);
+    expect(Object.keys(WEAR_KINDS.handcart).sort()).toEqual(['metal_painted', 'metal_painted_dark', 'plastic_moulded', 'wood_plank']);
+    const m = wearMaterials('handcart', ['wood_plank', 'mystery']);
+    expect(m.wood_plank.bare).toBe('#a1978a');
+    expect(m.mystery).toEqual(DEFAULT_MATERIAL);
+    for (const k of Object.values(WEAR_KINDS)) for (const v of Object.values(k)) expect(v.bare).toMatch(/^#[0-9a-f]{6}$/);
+  });
+
+  it('reads the surface tones of a kind script (the albedo bake multiplies them in)', () => {
+    const t = materialTones(fs.readFileSync(path.join(ROOT, 'game', 'world', 'props', 'kinds', 'handcart.gd'), 'utf8'));
+    expect(Object.keys(t).sort()).toEqual(['metal_painted_dark', 'wood_plank']);
+    expect(t.wood_plank).toEqual([0.498, 0.4157, 0.3137]);
+    expect(materialTones('const OPTS := {"a": {"wear": 1}}')).toEqual({});
+  });
+
+  it('the job carries the states, the scans with their tile size and the material table', () => {
+    const scans = Object.fromEntries(Object.entries(WEAR_SCANS).map(([r, s]) => [r, { file: `/d/${s.asset}.png`, tile_m: s.tile_m, asset: s.asset }]));
+    const j = wearJob({ kind: 'bollard_striped', states: ['new', 'old'], scans, materials: ['kit_paint'], py: '/x/wear_blender.py' });
+    expect(j.order).toEqual(['new', 'old']);
+    expect(Object.keys(j.states)).toEqual(['new', 'old']);
+    expect(j.states.old).toEqual(WEAR_STATES.old);
+    expect(Object.keys(j.scans).sort()).toEqual(['dust', 'edge', 'streak']);
+    expect(j.scans.edge).toEqual({ file: '/d/SurfaceImperfections015.png', tile_m: 0.5 });
+    expect(j.materials.kit_paint.bare).toBe('#a8a296');
+  });
+
+  it('the curvature reach of a kind is a few millimetres to a few centimetres', () => {
+    for (const v of Object.values(WEAR_CURV_M)) { expect(v).toBeGreaterThanOrEqual(0.002); expect(v).toBeLessThanOrEqual(0.05); }
+    expect(WEAR_CURV_M.handcart).toBe(0.015);
+  });
+
+  it('inspectLow lists the library materials of the game mesh', () => {
+    const r = inspectLow(fs.readFileSync(path.join(ROOT, 'game', 'assets', 'library', 'handcart', 'handcart.glb')));
+    expect(r.ok).toBe(true);
+    expect(r.materials).toEqual(['wood_plank', 'metal_painted', 'metal_painted_dark', 'plastic_moulded']);
+  });
+});
+
+describe('scans: CC0 from ambientCG, pinned', () => {
+  it('every scan is an ambientCG asset with a map and a real size', () => {
+    for (const s of Object.values(WEAR_SCANS)) {
+      expect(s.asset).toMatch(/^[A-Za-z]+\d+[A-Z]?$/);
+      expect(['Opacity', 'Color', 'Roughness', 'AmbientOcclusion']).toContain(s.map);
+      expect(s.tile_m).toBeGreaterThan(0.1);
+      expect(s.tile_m).toBeLessThan(2);
+    }
+    const lic = JSON.parse(fs.readFileSync(path.join(ROOT, 'harness', 'data', 'licence_records.json'), 'utf8'));
+    expect(JSON.stringify(lic)).toMatch(/ambientcg_cc0/);
+  });
+
+  it('offline with no pinned file says what to do', async () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'wear-scan-'));
+    fs.mkdirSync(path.join(root, 'data'));
+    fs.writeFileSync(path.join(root, 'data', 'SOURCES.json'), JSON.stringify({ files: {} }));
+    await expect(ensureScans({ root, offline: true })).rejects.toThrow(/missing or changed \(pinned as wear_SurfaceImperfections015\): run once online/);
+    fs.rmSync(root, { recursive: true, force: true });
+  });
+
+  it('a download that differs from its pin is refused', async () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'wear-scan-'));
+    fs.mkdirSync(path.join(root, 'data'));
+    const key = scanPinKey('SurfaceImperfections015');
+    fs.writeFileSync(path.join(root, 'data', 'SOURCES.json'), JSON.stringify({ files: { [key]: { sha256: 'abc' } } }));
+    const fake = async () => ({ ok: true, arrayBuffer: async () => new Uint8Array([1, 2, 3]).buffer });
+    await expect(ensureScans({ root, offline: false, fetch: fake })).rejects.toThrow(/differs from its pin/);
+    fs.rmSync(root, { recursive: true, force: true });
+  });
+});
+
+describe('no procedural noise in the wear masks (OWNER_EYE "How assets are made")', () => {
+  it('the tripwire catches the usual words', () => {
+    for (const t of ['n = nt.nodes.new("ShaderNodeTexNoise")', 'ShaderNodeTexMusgrave', 'ShaderNodeTexVoronoi', 'v = vnoise(np, p)', 'def fbm(', 'ShaderNodeTexWhiteNoise', 'np.random.rand(4)', 'ShaderNodeTexWave']) {
+      expect(noiseHits(t).length, t).toBe(1);
+    }
+    expect(noiseHits('t = self.node("ShaderNodeTexImage")')).toEqual([]);
+  });
+
+  it('the wear scripts and the handcart recipe have none, and the masks read only images and baked maps', () => {
+    for (const f of WEAR_SCRIPTS) expect(noiseHits(fs.readFileSync(f, 'utf8')), path.basename(f)).toEqual([]);
+    const py = fs.readFileSync(path.join(HERE, 'wear_blender.py'), 'utf8');
+    const tex = [...py.matchAll(/ShaderNodeTex[A-Za-z]+/g)].map((m) => m[0]);
+    expect(new Set(tex)).toEqual(new Set(['ShaderNodeTexImage', 'ShaderNodeTexCoord']));
+  });
+});
