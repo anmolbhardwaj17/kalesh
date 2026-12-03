@@ -4,12 +4,18 @@
 ## Prints one line "INTAKE_JSON {...}" or "INTAKE_FAIL <why>". With out.glb (an FBX upload) it also writes the model as
 ## a binary glTF. Per mesh node: name, triangles, the transform's determinant (negative = mirrored), the bounds in model
 ## space, and per surface the material name, world area, UV area and the albedo texture size. Collision shapes, markers
-## and every other node are listed by name. Not part of the game.
+## and every other node are listed by name. P2-827: per surface also its base colour as Godot imported it (`colour`:
+## the albedo colour in sRGB 0 to 1, metallic, whether the vertex colour is albedo, the 64 commonest vertex colours with
+## their counts, and the albedo texture shrunk to at most 64 px a side as sRGB hex with alpha); tools/assets/base_colour_lib.mjs
+## judges it. Not part of the game.
 extends SceneTree
 
 var _meshes: Array = []
 var _shapes: Array = []
 var _markers: Array = []
+var _tex_cache := {}
+const TEX_SIDE := 64
+const VC_KEEP := 64
 
 
 func _initialize() -> void:
@@ -147,10 +153,63 @@ func _add_mesh(name: String, xf: Transform3D, surfaces: Array) -> void:
 				var t2 := (mat as BaseMaterial3D).albedo_texture
 				if t2 != null:
 					tex = [t2.get_width(), t2.get_height()]
-		surf_out.append({"material": mat_name, "tris": tris, "worldArea": world_area, "uvArea": uv_area, "hasUv": uvs.size() == verts.size(), "tex": tex})
+		var vcols: PackedColorArray = PackedColorArray()
+		if arrays[Mesh.ARRAY_COLOR] != null:
+			vcols = arrays[Mesh.ARRAY_COLOR]
+		surf_out.append({"material": mat_name, "tris": tris, "worldArea": world_area, "uvArea": uv_area, "hasUv": uvs.size() == verts.size(), "tex": tex, "colour": _colour(mat, vcols)})
 	if tris_all == 0:
 		return
 	_meshes.append({"name": name, "tris": tris_all, "det": xf.basis.determinant(), "min": _v(lo), "max": _v(hi), "surfaces": surf_out})
+
+
+## (P2-827) A surface's base colour as Godot holds it: albedo colour (sRGB), metallic, vertex colour as albedo, the
+## commonest vertex colours ([rrggbb as int, count], at most VC_KEEP) and the albedo texture's pixels (sRGB hex with alpha).
+func _colour(mat: Material, vcols: PackedColorArray) -> Dictionary:
+	var out := {"albedo": [1.0, 1.0, 1.0], "metallic": 0.0, "vcAlbedo": false, "vc": [], "vcCount": vcols.size(), "tex": "", "texSide": []}
+	if mat is BaseMaterial3D:
+		var bm := mat as BaseMaterial3D
+		out["albedo"] = [snappedf(bm.albedo_color.r, 0.0001), snappedf(bm.albedo_color.g, 0.0001), snappedf(bm.albedo_color.b, 0.0001)]
+		out["metallic"] = snappedf(bm.metallic, 0.001)
+		out["vcAlbedo"] = bm.vertex_color_use_as_albedo
+		if bm.albedo_texture != null:
+			var px := _tex_pixels(bm.albedo_texture)
+			out["tex"] = px[0]
+			out["texSide"] = px[1]
+	var counts := {}
+	for c in vcols:
+		var k := (clampi(roundi(c.r * 255.0), 0, 255) << 16) | (clampi(roundi(c.g * 255.0), 0, 255) << 8) | clampi(roundi(c.b * 255.0), 0, 255)
+		counts[k] = int(counts.get(k, 0)) + 1
+	var keys := counts.keys()
+	keys.sort_custom(func(a, b): return int(counts[a]) > int(counts[b]))
+	var vc: Array = []
+	for k in keys.slice(0, VC_KEEP):
+		vc.append([k, counts[k]])
+	out["vc"] = vc
+	return out
+
+
+## The albedo texture's pixels as one hex string (rrggbbaa, sRGB; the judge skips cut-out pixels by alpha), shrunk
+## to at most TEX_SIDE a side (cached per texture).
+func _tex_pixels(t: Texture2D) -> Array:
+	var id := t.get_instance_id()
+	if _tex_cache.has(id):
+		return _tex_cache[id]
+	var img := t.get_image()
+	if img == null:
+		_tex_cache[id] = ["", []]
+		return _tex_cache[id]
+	img = img.duplicate()
+	if img.is_compressed():
+		img.decompress()
+	img.convert(Image.FORMAT_RGBA8)
+	var w := img.get_width()
+	var h := img.get_height()
+	var f := float(TEX_SIDE) / float(maxi(w, h))
+	if f < 1.0:
+		img.resize(maxi(1, roundi(w * f)), maxi(1, roundi(h * f)), Image.INTERPOLATE_BILINEAR)
+	var hex := img.get_data().hex_encode()
+	_tex_cache[id] = [hex, [img.get_width(), img.get_height()]]
+	return _tex_cache[id]
 
 
 func _v(v: Vector3) -> Array:
