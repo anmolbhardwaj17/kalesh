@@ -9699,6 +9699,100 @@
           }
         }
       ]
+    },
+    {
+      "id": "cp_column",
+      "task": "P2-836",
+      "date": "2026-12-03",
+      "scorer": "builder",
+      "verified": false,
+      "by": "builder P2-836",
+      "commit": "3806d011c",
+      "sheet": "harness/reports/reality/cp_column.jpg",
+      "refs": [
+        "harness/design/reference/reality/cp_column/cp_kit_27.jpg",
+        "harness/design/reference/reality/cp_column/cp_kit_04.jpg",
+        "harness/design/reference/reality/cp_column/cp_kit_28.jpg",
+        "harness/design/reference/reality/cp_column/cp_kit_29.jpg"
+      ],
+      "scores": {
+        "shape": 7,
+        "size": 8,
+        "material": 6,
+        "wear": 5,
+        "detail": 6,
+        "mounting": 7,
+        "light": 7,
+        "game": 6
+      },
+      "average": 6.5,
+      "meets": false,
+      "pass": false,
+      "notes": "Look-dev stage, calibrated light, beside cp_kit_29 and cp_kit_28: Tuscan profile and 4.3 m scale right against the 1.75 m figure; plaster relief and plinth knocks read at 2.5 m; cleaner than the photos (no grey grime on the plinth, no posters), texel 394 px/m under the 512 bar",
+      "status": "redo",
+      "round": 1,
+      "history": []
+    },
+    {
+      "id": "cp_colonnade_bay",
+      "task": "P2-836",
+      "date": "2026-12-03",
+      "scorer": "builder",
+      "verified": false,
+      "by": "builder P2-836",
+      "commit": "3806d011c",
+      "sheet": "harness/reports/reality/cp_colonnade_bay.jpg",
+      "refs": [
+        "harness/design/reference/reality/cp_colonnade_bay/cp_kit_04.jpg",
+        "harness/design/reference/reality/cp_colonnade_bay/cp_kit_27.jpg",
+        "harness/design/reference/reality/cp_colonnade_bay/cp_kit_26.jpg",
+        "harness/design/reference/reality/cp_colonnade_bay/cp_kit_25.jpg"
+      ],
+      "scores": {
+        "shape": 6,
+        "size": 7,
+        "material": 5,
+        "wear": 4,
+        "detail": 5,
+        "mounting": 7,
+        "light": 6,
+        "game": 5
+      },
+      "average": 5.63,
+      "meets": false,
+      "pass": false,
+      "notes": "Assembled interval on the look-dev stage (cp_colonnade_bay__kitrun_new), calibrated light, beside cp_kit_27: beam sits on the abaci, cross beams and ceiling read; plain and clean overhead, no ceiling lamp, no shop wall yet (P2-839), ceiling too light in shade vs the photo",
+      "status": "redo",
+      "round": 1,
+      "history": []
+    },
+    {
+      "id": "cp_walk_strip",
+      "task": "P2-836",
+      "date": "2026-12-03",
+      "scorer": "builder",
+      "verified": false,
+      "by": "builder P2-836",
+      "commit": "3806d011c",
+      "sheet": "harness/reports/reality/cp_walk_strip.jpg",
+      "refs": [],
+      "scores": {
+        "shape": 7,
+        "size": 7,
+        "material": 6,
+        "wear": 5,
+        "detail": 6,
+        "mounting": 7,
+        "light": 6,
+        "game": 6
+      },
+      "average": 6.25,
+      "meets": false,
+      "pass": false,
+      "notes": "Stone flags with pale bands under the plinths on the look-dev stage beside cp_kit_27: grid and band rhythm right, a little warm in sun, every interval repeats the same eight flag shades",
+      "status": "redo",
+      "round": 1,
+      "history": []
     }
   ]
 }

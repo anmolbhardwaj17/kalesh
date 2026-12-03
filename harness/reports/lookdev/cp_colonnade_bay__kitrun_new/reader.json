@@ -1,0 +1,23 @@
+{
+ "asset": "cp_colonnade_bay__kitrun_new",
+ "sheet": "2026-12-03.jpg",
+ "maker": "P2-836 builder",
+ "reader": "P2-836 look-dev reader",
+ "model": "sonnet",
+ "batch": ["cp_column__bake_used", "cp_colonnade_bay__kitrun_new"],
+ "bar": "hero",
+ "minutes": 13,
+ "photo": "photo 2021-03-09, Sumita Roy Dutta, CC BY-SA 4.0 (cp_kit_27)",
+ "rows": [
+  {"differs": "Shop wall behind the colonnade is absent: no shop fronts, grilles, fascia or red carpet beside the walk. The bay has open air on the far side.", "notice": 0, "note": "later kit piece (P2-839)"},
+  {"differs": "Floor colour: the walk strip is a warm tan or sand, brighter than the grey stone of the photo (measured #918b7a, grey with a green cast) and clearly lighter than the dark grey pavers around it. It reads as a sandy tile mat laid on the street from the far 21 m cell and at 22:00 it glows under the lamp.", "notice": 10},
+  {"differs": "Floor pattern: big cross shaped joint lines in a coarse grid (about 3 m cells) instead of the long narrow flags (0.9 x 1.8 m) with fine pale bands in the photo. Looks like a tile mat. The floor has no wear, dust, chips or wet marks.", "notice": 3},
+  {"differs": "Ceiling: one flat tan slab with no beams showing as recessed panels and no round ceiling lamps. The photo ceiling has a beam grid and lamps; the bake ceiling reads as a plain board and is browner than the whitewash.", "notice": 3},
+  {"differs": "Beam: a plain square box with no ledge or cornice moulding, a sharp cut end that overhangs past the last column. From the back 3/4 and 21 m views it reads as a loose plank resting on the columns. Expected for a single bay without the upper storey, but the end face and the hard edges are visible up close.", "notice": 3},
+  {"differs": "Wear: columns, beam and ceiling are clean, with no stains, chipped plinths, posters or grime, while the photo colonnade is dirty and worn. Reads as a new build at 3 m.", "notice": 3},
+  {"differs": "Column to beam join: the column capital ends in a small block under the ceiling; at 7 m front the capital and the beam do not blend, there is a visible square lump. Small.", "notice": 3},
+  {"differs": "Rhythm and scale: four columns over three intervals at about 2.3 m, columns 4.3 m, walk about 3.5 m deep, matches the photo's rhythm. The 1.75 m figure reads correctly under the ceiling.", "notice": 0},
+  {"differs": "Column colour: whitewash with a warm cream cast, close to the photo in golden light. Fine.", "notice": 0},
+  {"differs": "Contact: plinths sit on the strip and the strip sits on the pavers with shadows; nothing floats. The hard straight edge of the strip against the stage floor is a stage artefact.", "notice": 0}
+ ]
+}

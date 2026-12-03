@@ -553,6 +553,25 @@
       }
     }
   },
+  "pieces": {
+    "_doc": "Piece kits (P2-836, RP-168 CP trial): an area kit made of Blender pieces (asset library kinds with a baked model, game/world/props/kinds/<kind>.gd) laid by one interval, instead of the procedural modules of `kits`. Interval frame: x along the face (the interval's centre 0), +Y up from the walk, -Z out from the shop face toward the road, 1 unit = 1 m, never mirrored; `at` is a piece's pivot in that frame, `each` says where it goes (interval: once per interval; end: once per interval at its -x end, plus one closing piece at the +x end of a run). `planned` lists the pieces still to come with their task. Sizes from the kit sheet (`sheet`), never from the code ring.",
+    "cp": {
+      "name": "Connaught Place colonnade (CP trial)",
+      "sheet": "harness/design/areas/cp_kit_sheet.md",
+      "area_kit": "colonnade",
+      "trial": {"zone": "CP-01", "view": "cp01_colonnade", "box_km": [-1.14, 2.2, -1.04, 2.31]},
+      "fallback": "game/world/landmarks/recipes/cp_circle.gd draws the ring outside the trial arc",
+      "interval_m": 2.3,
+      "walk_m": 3.5,
+      "ground_storey_m": 5.3,
+      "pieces": {
+        "column": {"kind": "cp_column", "each": "end", "at": [-1.15, 0.0, -3.5], "top_m": 4.3, "task": "P2-836"},
+        "bay": {"kind": "cp_colonnade_bay", "each": "interval", "at": [0.0, 4.1, 0.0], "beam_m": [4.3, 5.3], "ceiling_m": 4.95, "task": "P2-836"},
+        "walk": {"kind": "cp_walk_strip", "each": "interval", "at": [0.0, 0.0, -2.05], "past_axis_m": 0.6, "task": "P2-836"}
+      },
+      "planned": {"shop_front": "P2-839", "window_bay": "P2-841", "cornice": "P2-843", "parapet": "P2-843", "block_end": "P2-843", "front_40m": "P2-845"}
+    }
+  },
   "palette": {
     "white_render": "#ece8dc",
     "cream": "#e8dcc0",

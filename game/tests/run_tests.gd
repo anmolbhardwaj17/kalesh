@@ -78,6 +78,7 @@ const SUITES := [
 	"res://tests/test_plots.gd",
 	"res://tests/test_asset_images.gd",
 	"res://tests/test_area_kits.gd",
+	"res://tests/test_piece_kits.gd",
 	"res://tests/test_surface_sets.gd",
 	"res://tests/test_tracer_front.gd",
 	"res://tests/test_wear_decals.gd",
