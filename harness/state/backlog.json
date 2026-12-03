@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-03T20:00:45.242Z",
+  "updated": "2026-12-03T20:00:50.522Z",
   "phases": [
     {
       "id": "P0",
@@ -35971,7 +35971,7 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "doing",
+      "status": "partial",
       "attempts": 1,
       "notes": [
         "From the P2-1001 reader: barricade body dust and scuffs, bollard clean white body and no chips, handcart wear still read clean at 3 m on the look-dev sheets. First check whether the stage draws the baked wear at all (this task); redraw the three sheets with --light-cal once bakes draw their own textures, and say whether the wear rows remain."
@@ -35980,7 +35980,16 @@
       "type": "system",
       "lane": "blender",
       "order": 10,
-      "started": "2026-12-03T18:51:30.900Z"
+      "started": "2026-12-03T18:51:30.900Z",
+      "partial": {
+        "at": "2026-12-03T20:00:50.502Z",
+        "reason": "Baked props draw in the game and the intake judges the baked texture, but the handcart refuses on texel at the 2048 cap (412 px/m against 512), the close 3 m CP footpath shot was not taken (about 25 m only), and the three sheets are not yet redrawn",
+        "followup": "P2-1007",
+        "lane": "blender"
+      },
+      "summary": "prop_baked.gdshader draws a baked glb's own maps with the wear state per instance; the street draws a bake only for kinds in game/data/props_baked.json (approved only, empty today: the golden street keeps the code look, tested); --props-baked and the look-dev __wear_<state> id draw it on request; maps capped at 2048 and atlas filled (barricade dark texels 94 to 0); bollard_striped and barricade_water_red pass the intake on their baked texture. Verified: vitest 3500 (one count check made data driven), Godot 684 plus test_loft 126 ms alone (a load flake noted on P2-1005).",
+      "done": "2026-12-03T20:00:50.502Z",
+      "commit": "0541f9c32"
     },
     {
       "id": "P2-1005",
