@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-03T18:28:14.928Z",
+  "updated": "2026-12-03T18:31:14.474Z",
   "phases": [
     {
       "id": "P0",
@@ -35926,6 +35926,29 @@
       "created": "2026-12-03T18:28:05.288Z",
       "type": "tooling",
       "lane": "world"
+    },
+    {
+      "id": "P2-1004",
+      "phase": "P2",
+      "title": "Baked props drawn in the game: the prop library draws a baked glb's own textures, and the intake judges them",
+      "desc": "From P2-1001: a Blender bake (blender_bake.mjs) exports a glb whose albedo, roughness and normal are baked textures with no vertex colours, but the prop library draws paint slots as library tone times vertex colour, so a placed bake draws white, and the intake's base colour check reads the white library tone (brightest 255) and refuses all three proof props. Every Blender road prop and kit piece goes through this path, so it lands before them. Make the library draw a baked glb's own material (albedo, roughness, normal, the wear state picked per instance) in the street and on the look-dev stage, judged by the intake on the baked texture (1st to 99th percentile, cut-outs skipped). Code and code_model kinds keep the tone path.",
+      "accept": [
+        "handcart, bollard_striped and barricade_water_red bakes pass the intake, base colour read from their baked textures (numbers printed)",
+        "one baked prop placed on the CP trial footpath and on the look-dev stage draws its baked texture, shots read beside the Blender preview",
+        "material_audit and test:godot green; no new shader noise (lookguard)",
+        "A scenario or play script drives the feature with real inputs only (no position or flag writes) and its shots show it working; the scenario name is in the report",
+        "Any new debug hook is under window.__game.debug and documented in docs/GAME_HOOKS.md; the game logs no console error",
+        "Unit tests cover the pure logic (state machines, maths, data validation) and pass"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-03T18:31:14.473Z",
+      "type": "system"
     }
   ]
 }
