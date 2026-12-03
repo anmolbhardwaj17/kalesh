@@ -2792,3 +2792,17 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-04 00:01 [P2-1004] tagged: lane blender, look auto
 - 2026-12-04 00:01 order set: P2-1004, P2-828
 - 2026-12-04 00:21 [P2-1001] partial: One wear round as planned: tape and bollard hue rows gone, but the reader still finds the barricade body, bollard white body and handcart clean at 3 m, and the intake refuses the bakes because the game draws a baked glb's paint slots from the white library tone; both go to P2-1004 (draw baked props, then redraw the sheets) (follow-up P2-1004, lane blender)
+- 2026-12-04 00:21 [P2-1004] start (attempt 1): Baked props drawn in the game: the prop library draws a baked glb's own textures, and the intake judges them
+- 2026-12-04 00:26 [P2-1005] added: material_audit: 'the boot's landmark builds stood still at 17 for 60 s of sim' under load (type tooling)
+- 2026-12-04 00:26 [P2-1005] tagged: lane world, look auto
+- 2026-12-04 00:30 [P2-951] done: Style catalogue: harness/data/areas/families.json maps all 171 zones (134 built up to K1 to K9, 37 open) with 8 pieces, colours in 30 to 240 sRGB and a roof type per family, 28 reasoned zone overrides; one sheet per family in harness/design/families/; families.mjs prints counts and hectares (K5 1211 ha, K4 923, K3 854, K1 398, K8 393, K9 259, K2 225, K7 124, K6 82). Verified: 8 family tests, --check current, vitest 3446 plus the 5 bake files 44/44 alone (the earlier failures were the shared cache race, P2-1003); no game file changed.
+- 2026-12-04 00:30 [P2-1003] start (attempt 1): Shared test bake cache: one checkout's new key deletes another checkout's bake in use
+- 2026-12-04 00:37 mentor message mmx7xfup2 handled (triage answer): Answered in the terminal: today's plan per lane in plain words (world: cache fix, status sheet, road set, grey blockout, traffic; Blender: baked props in game, then road props; CP trial: frame cost, then the CP colonnade kit).
+- 2026-12-04 00:57 [P2-1006] added: Frame line remeasure in a quiet window (load 4 or less), before the owner's line call (type tooling)
+- 2026-12-04 00:57 [P2-1006] tagged: lane cp-trial, look auto
+- 2026-12-04 00:58 [P2-829] partial: Every row measured over the quiet load limit (5.3 to 28) with three lanes running; the GPU ballast swings up to 70 percent with load, so the owner's line call waits for the quiet remeasure (follow-up P2-1006, lane cp-trial)
+- 2026-12-04 00:58 order set: P2-833, P2-834, P2-836, P2-1006
+- 2026-12-04 00:58 [P2-833] start (attempt 1): Two tone ambient and height haze under the calibrated light switch
+- 2026-12-04 01:02 [P2-1007] added: Proof props finish: handcart atlas share for 512 px/m in 2048, a close baked prop on the CP footpath, the three sheets redrawn and read (type prop)
+- 2026-12-04 01:02 [P2-1007] tagged: lane blender, look auto
+- 2026-12-04 01:04 [P2-1003] done: Shared test bake cache: a new key no longer deletes other keys; each key has leases (live pid), a last-use stamp and per-checkout last key; trim only removes keys with no live lease, no fresh lock and no read for 30 min (replaced), 3 days old, or LRU over the 4 GB cap; bakecache.mjs status|trim. Verified: two checkouts with different keys ran the bake tests at once with 9 min overlap, 102/102 each, no ENOENT; 8 cache tests; full npm test green (vitest 3486, Godot 683).
