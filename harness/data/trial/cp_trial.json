@@ -1,0 +1,333 @@
+{
+  "_doc": "The CP trial area (P2-822, RP-168; owner 2026-12-03: \"connaught place\", \"if we plan to do this, do it in a different area and if it looks good, then we can bring it to handni chwok\"). The Inner Circle face of inner block A at the fixed view cp01_colonnade (zone CP-01): the colonnade, its walk, the forecourt and parking band in front and the Inner Circle carriageway (no raised median: cp_inner_circle_layout.md section 6). Outside the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km): nothing here changes a golden view. World metres from km: x = km x * 1000 + offset[0], z = -(km y * 1000) + offset[1] (east +X, north -Z). Bearings are compass degrees (0 north, 90 east) about the cp_circle landmark origin, the point the recipe game/world/landmarks/recipes/cp_circle.gd builds its ring sectors round. Shoot and sheet: node harness/bin/trial.mjs --trial cp --label <name>; test harness/bin/trial.test.mjs. Pillar: The city opens up.",
+  "id": "cp",
+  "task": "P2-822",
+  "zone": "CP-01",
+  "area": "cp_inner_circle",
+  "offset": [
+    621.6,
+    467.2
+  ],
+  "box_km": {
+    "x": [
+      -1.14,
+      -1.04
+    ],
+    "y": [
+      2.2,
+      2.31
+    ]
+  },
+  "centre": {
+    "world": [
+      -330.4,
+      -1739.7
+    ],
+    "km": [
+      -0.952,
+      2.207
+    ],
+    "_note": "The cp_circle landmark origin (game/world/tiles/landmarks.json pos -330.398, 214.064, -1739.677, the OSM centroid of Central Park, edit lm_0001). The study's fitted circle centre km -0.953, 2.205 (blueprint cp_inner_circle.json cp01.corridor) lies 2.1 m from it; the Inner Circle centre line probes at r 125 to 126 m round it in game (bearings 250 to 310)."
+  },
+  "block": {
+    "letter": "A",
+    "plot": "A",
+    "side": "west",
+    "what": "inner block A (layout study section 2, pin [13]): shops, restaurants, cafes and a bank behind the colonnade, fast food chains at the corners (KFC, McDonald's, Starbucks, Keventer's), Dhoomimal Gallery, the post office, PNB and ICICI; offices, bars and restaurants on the first floor; rooftop bars, tanks, AC plant and sheds on the roof",
+    "sector": {
+      "r0": 166,
+      "r1": 229,
+      "a0": 247.3,
+      "a1": 296.4,
+      "base": 1.3
+    },
+    "source": "game/world/tiles/landmarks.json cp_circle kit.sectors (the bake's cpSectors, tools/bake/landmarks/kit.ts, from the OSM building parts)",
+    "neighbours": "the radial gap to block B from bearing 296.4 to 308.1; the outer block across the Middle Circle (r 246 to 295, bearings 275.1 to 298.4)"
+  },
+  "arc": {
+    "r_m": 166,
+    "bearing_deg": 289.33,
+    "a0": 282.43,
+    "a1": 296.24,
+    "length_m": 40,
+    "ends_world": [
+      [
+        -492.5,
+        -1775.4
+      ],
+      [
+        -479.3,
+        -1813.1
+      ]
+    ],
+    "mid_world": [
+      -487.0,
+      -1794.6
+    ],
+    "_note": "40 m of the colonnade face of block A, centred on the bearing of the eye of cp01_colonnade (289.33 deg, 148.4 m out). The face stands at r 166 m in game, not the study's 146 m: the bake builds the blocks from the OSM building parts (the signed, locked map), so the trial puts its kit where the game's face is. The north end lies 0.2 deg (0.6 m) inside the block's corner at 296.4."
+  },
+  "section": {
+    "_doc": "The street across the arc in game, outward from the circle centre (city('surface') probes every metre at bearings 270 to 300, 2026-12-03, HEAD 7c7546bcb): radius bands in m and the drawn material. The colonnade walk and the shop line come from the recipe (WALK_M 4.5).",
+    "carriageway": [
+      120,
+      132,
+      "road"
+    ],
+    "planter": [
+      132,
+      133.5,
+      "planting"
+    ],
+    "parking_strip": [
+      133.5,
+      138.5,
+      "parking"
+    ],
+    "footpath": [
+      138.5,
+      145,
+      "footpath"
+    ],
+    "service_lane": [
+      146,
+      151,
+      "road"
+    ],
+    "forecourt": [
+      151,
+      166,
+      "forecourt"
+    ],
+    "colonnade_walk": [
+      166,
+      170.5,
+      "landmark walk"
+    ],
+    "shop_line": 170.5
+  },
+  "views": [
+    {
+      "name": "cp_trial_front_3m",
+      "eye": [
+        -484.2,
+        -1793.6
+      ],
+      "h": 1.7,
+      "target": [
+        -494.8,
+        -1784.8,
+        2.2
+      ],
+      "what": "3 m in front of the colonnade (r 163), on foot, at the shopfronts just south of the arc's middle"
+    },
+    {
+      "name": "cp_trial_front_10m",
+      "eye": [
+        -477.6,
+        -1791.3
+      ],
+      "h": 1.7,
+      "target": [
+        -487.0,
+        -1794.6,
+        5.0
+      ],
+      "what": "10 m in front of the colonnade (r 156), the whole two storey face over the arc's middle"
+    },
+    {
+      "name": "cp_trial_walk",
+      "eye": [
+        -483.0,
+        -1810.3
+      ],
+      "h": 1.6,
+      "target": [
+        -495.9,
+        -1769.9,
+        1.9
+      ],
+      "what": "under the colonnade (r 168.2, the middle of the walk) near the arc's north end, looking south along the walk"
+    },
+    {
+      "name": "cp_trial_band",
+      "eye": [
+        -470.1,
+        -1765.2
+      ],
+      "h": 1.7,
+      "target": [
+        -485.0,
+        -1800.1,
+        2.5
+      ],
+      "what": "from the footpath of the parking band (r 142) south of the arc, the band, the lane and the face at an angle"
+    },
+    {
+      "name": "cp_trial_air70",
+      "eye": [
+        -441.7,
+        -1778.7
+      ],
+      "h": 70,
+      "target": [
+        -516.3,
+        -1804.9,
+        11.5
+      ],
+      "what": "70 m up over the Inner Circle (r 118) looking out at block A and its roof (target r 197 at parapet height)"
+    },
+    {
+      "name": "cp01_colonnade",
+      "eye": [
+        -470.4,
+        -1788.8
+      ],
+      "h": 1.7,
+      "target": [
+        -478.7,
+        -1749.7,
+        2.2
+      ],
+      "ref": "harness/data/zone_views.json CP-01 cp01_colonnade (heading 192, 1.7 m; the target 40 m on at eye height plus 0.5, as zone_views.js and the benchmark pose)",
+      "what": "the CP-01 fixed view the trial is centred on"
+    }
+  ],
+  "hours": [
+    {
+      "label": "1500",
+      "hour": 15,
+      "views": [
+        "cp_trial_front_3m",
+        "cp_trial_front_10m",
+        "cp_trial_walk",
+        "cp_trial_band",
+        "cp_trial_air70",
+        "cp01_colonnade"
+      ]
+    },
+    {
+      "label": "1930",
+      "hour": 19.5,
+      "views": [
+        "cp_trial_front_3m",
+        "cp_trial_front_10m",
+        "cp_trial_walk",
+        "cp_trial_band",
+        "cp01_colonnade"
+      ]
+    },
+    {
+      "label": "2200",
+      "hour": 22,
+      "views": [
+        "cp_trial_front_3m",
+        "cp_trial_front_10m",
+        "cp_trial_walk",
+        "cp_trial_band",
+        "cp01_colonnade"
+      ]
+    }
+  ],
+  "query": "traffic=on&people=on",
+  "target": {
+    "board": "harness/data/target_board.json",
+    "entry": "cp01_inner_circle_park"
+  },
+  "before": {
+    "sheet": "harness/reports/trial/cp/before.jpg",
+    "shoot": "node harness/bin/trial.mjs --trial cp --label before",
+    "faults": [
+      {
+        "id": "f01",
+        "kind": "shopfronts",
+        "game": "Every bay behind the columns is one flat dark slate wall: no glass, no door, no lit interior, no shutter.",
+        "views": "cp_trial_front_3m, cp_trial_front_10m, cp_trial_walk (all hours)",
+        "photo": "cp01_day_p1",
+        "date": "2019-03-14",
+        "photo_shows": "full height glass fronts behind the columns with goods and boards in them"
+      },
+      {
+        "id": "f02",
+        "kind": "signs",
+        "game": "No fascia board or lit letters on any bay: only a red and a black paint band along the arcade wall.",
+        "views": "cp_trial_front_3m, cp_trial_front_10m, cp01_colonnade",
+        "photo": "cp01_night_p2",
+        "date": "2026-09-09",
+        "photo_shows": "one dark fascia per bay with lit channel letters (BIBA, Chaayos, PUMA) and an old painted board (Minsen and Co)"
+      },
+      {
+        "id": "f03",
+        "kind": "night_light",
+        "game": "At 22:00 the arcade is near black: no ceiling downlights, no glow from the shops; only the street lamps light the band.",
+        "views": "cp_trial_walk, cp_trial_front_3m, cp01_colonnade at 1930 and 2200",
+        "photo": "cp01_night_p2",
+        "date": "2026-09-09",
+        "photo_shows": "a warm lit corridor: lit fronts and lights in the arcade ceiling, bright enough to read every sign"
+      },
+      {
+        "id": "f04",
+        "kind": "upper_storey",
+        "game": "The first floor is a plain cream wall with small dark rectangular holes: no frames, no shutters, no window AC, no lit window, no board on the parapet.",
+        "views": "cp_trial_front_10m, cp_trial_band, cp01_colonnade",
+        "photo": "cp01_night_p1",
+        "date": "2019-09-01",
+        "photo_shows": "tall framed windows lit from inside, boards on the cornice and the parapet of the block"
+      },
+      {
+        "id": "f05",
+        "kind": "columns",
+        "game": "The columns are plain grey white shafts with a thin cap, no base and no plinth, standing straight on the band's pavers; they read as poles, not a Tuscan order.",
+        "views": "cp_trial_front_3m, cp_trial_walk",
+        "photo": "cp01_day_p1",
+        "date": "2019-03-14",
+        "photo_shows": "white Tuscan columns with a moulded base and capital under a deep entablature, grime at the foot"
+      },
+      {
+        "id": "f06",
+        "kind": "arcade_floor_ceiling",
+        "game": "Under the colonnade the walk is a flat dark grey with no flags or joints, the band's pavers run past the column line with no step, and the ceiling is a brown mottled stone texture.",
+        "views": "cp_trial_walk, cp_trial_front_3m",
+        "photo": "cp01_night_p2",
+        "date": "2026-09-09",
+        "photo_shows": "grey stone flags with pale joint bands on the walk and a white painted ceiling over it"
+      },
+      {
+        "id": "f07",
+        "kind": "trees_railing",
+        "game": "No tree anywhere along the band or the footpath and no green railing: the band is open paving and asphalt to the kerb.",
+        "views": "cp_trial_band, cp01_colonnade, cp_trial_air70",
+        "photo": "cp01_day_p1",
+        "date": "2019-03-14",
+        "photo_shows": "big trees over the footpath, a green railing on a low plinth along it, cars at the kerb under the canopy"
+      },
+      {
+        "id": "f08",
+        "kind": "people",
+        "game": "Not one person on the walk, the band or the footpath at any hour.",
+        "views": "all eye views at 1500, 1930 and 2200 (traffic=on, people=on)",
+        "photo": "cp01_dusk_p1",
+        "date": "2021-03-06",
+        "photo_shows": "groups walking the park edge path at 17:56; the corridor photo of 2026-09-09 has shoppers under the arcade too"
+      },
+      {
+        "id": "f09",
+        "kind": "roof",
+        "game": "The roof of block A is one flat beige slab with no tanks, AC plant, sheds, rooftop bar or parapet detail; two plain tan boxes stand at its north end over the radial gap.",
+        "views": "cp_trial_air70",
+        "photo": "cp01_night_p1",
+        "date": "2019-09-01",
+        "photo_shows": "the corner block's roof line busy with a raised pavilion, lit boards and rooftop structures over the parapet"
+      },
+      {
+        "id": "f10",
+        "kind": "air_haze",
+        "game": "From 70 m up the whole frame is washed beige: block edges past about 300 m melt into the haze and the roofs have no contrast.",
+        "views": "cp_trial_air70",
+        "photo": "cp01_day_p2",
+        "date": "2020-03-21",
+        "photo_shows": "a clear afternoon over the circle: trees, kerbs and the far colonnade crisp at 16:39"
+      }
+    ],
+    "_note": "The before sheet of 2026-12-03 (HEAD 7c7546bcb): 16 frames, 0 console errors. One row per fault: what the game shows in the named views, against a dated photo of the target board entry cp01_inner_circle_park (frame id and date)."
+  }
+}
