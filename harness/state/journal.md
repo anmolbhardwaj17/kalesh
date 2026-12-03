@@ -2832,3 +2832,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-04 04:35 [P2-828] done: CC-BY credits check (credits_lib.mjs): a library kind, intake record, asset.json or hair and wardrobe item with a CC-BY licence and no credits.json line is named by id; asset_library.mjs check runs it; credits.json _doc says the line is required (P2-028 screen reads it); one library sync refreshed the P2-949 classes header. Verified: 8 credits tests (0 problems on the real files), npm test green on the branch (vitest 3528, Godot 689), typecheck clean after merging main.
 - 2026-12-04 04:39 [P2-842] start (attempt 1): Street lamps (B8 part 1): lamp_street_pole and cc_lamp_heritage, plus the CP colonnade lamp, through the Blender path
 - 2026-12-04 04:43 [P2-1010] added: CP kit 1 round 2: walk floor grey stone flags, ceiling panels, beam moulding, wear from the CP photos (type prop)
+- 2026-12-04 04:43 [P2-1010] tagged: lane cp-trial, look auto
