@@ -34,7 +34,7 @@ const shotsDir = R('harness', 'reports', 'shots');
 const t0 = Date.now();
 if (!opt.sheetOnly) {
   // (--query, not --args: shoot.mjs reads a value that starts with -- as a flag of its own)
-  const args = ['harness/bin/shoot.mjs', '--query', `scene=lookdev&asset=${ids.join(',')}&time=12`, '--hud', 'off', '--wait', '100',
+  const args = ['harness/bin/shoot.mjs', '--query', `scene=lookdev&asset=${ids.join(',')}&time=12${opt.lightCal ? '&light-cal=on' : ''}`, '--hud', 'off', '--wait', '100',
     '--script', 'harness/verify/scripts/lookdev.js', '--scriptTimeout', '420000', '--params', JSON.stringify({ assets, lights }), '--out', `lookdev_${opt.id}_end`];
   console.log(`lookdev: one game run for ${ids.join(' and ')} (${lights.length} lights x ${VIEWS.length} cells)`);
   const r = spawnSync(process.execPath, args, { cwd: ROOT, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, timeout: 600000 });
@@ -96,7 +96,7 @@ try { sha = execFileSync('git', ['-C', ROOT, 'rev-parse', '--short', 'HEAD'], { 
 const sizes = assets.map((a) => `${a.id} framed as ${a.size[0]} x ${a.size[1]} m`).join('; ');
 const head = [
   text(16, 40, `${opt.id}${opt.compare ? `  (new)  beside  ${opt.compare}  (old)` : ''}`, 30, '#fff', 'bold'),
-  text(16, 72, `look-dev stage, ${date}, git ${sha}, light rig: ${LD.rig}`, 17, '#cfd2d6'),
+  text(16, 72, `look-dev stage, ${date}, git ${sha}, light rig: ${opt.lightCal ? 'calibrated' : LD.rig}`, 17, '#cfd2d6'),
   text(16, 100, 'grey floor 18 percent, street strip (footpath pavers, kerb), grey ball, chrome ball, 24 patch chart, figure 1.75 m', 15, '#aeb2b8'),
   text(16, 124, 'rows: the game\'s own day cycle at 12:00, 12:00 in open shade (sun off), 18:30, 22:00 under one street lamp', 15, '#aeb2b8'),
   text(16, 148, `cells: four angles at 3 m (more when the asset is bigger), one at 10 m; ${sizes}`, 15, '#aeb2b8'),

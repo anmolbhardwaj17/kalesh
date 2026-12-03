@@ -244,12 +244,18 @@ func _call(method: String, a: Array) -> Dictionary:
 		"timeOfDay":
 			var t = a[0] if a.size() > 0 and a[0] != null else {}
 			if not (t is Dictionary):
-				return _fail("timeOfDay(opts): opts must be an object {hour, rate, pin, reload}")
+				return _fail("timeOfDay(opts): opts must be an object {hour, rate, pin, reload, lightCal}")
 			for k in ["hour", "rate"]:
 				if t.has(k) and t[k] != null and not (t[k] is float or t[k] is int):
 					return _fail("timeOfDay(opts): %s must be a number" % k)
 			if t.has("rate") and t.rate != null and float(t.rate) < 0.0:
 				return _fail("timeOfDay(opts): rate must be >= 0 (game hours per sim second)")
+			# P2-831: the light calibration switch (true or false), or gains {sun, fill, exposure} for a tuning sweep
+			if t.has("lightCal") and t.lightCal != null:
+				if not (t.lightCal is bool or t.lightCal is Dictionary):
+					return _fail("timeOfDay(opts): lightCal must be true, false or {sun, fill, exposure}")
+				_args().set_light_cal(t.lightCal is Dictionary or bool(t.lightCal), t.lightCal if t.lightCal is Dictionary else {})
+				_events().emit_event("time:lightcal", _args().light_cal_state())
 			var before: Dictionary = _day().state()
 			_day().set_time(t)
 			if before.hour != _day().hour or before.rate != _day().rate or before.pinned != _day().pinned:
@@ -369,6 +375,7 @@ func time_state() -> Dictionary:
 	out["lookHour"] = look.hour
 	out["light"] = look.light
 	out["live"] = look.get("live")
+	out["lightCal"] = _args().light_cal_state()
 	return out
 
 
