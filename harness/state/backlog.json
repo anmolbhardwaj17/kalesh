@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-03T15:29:35.380Z",
+  "updated": "2026-12-03T15:38:05.043Z",
   "phases": [
     {
       "id": "P0",
@@ -35703,7 +35703,9 @@
       "kind": "feature",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "From P2-947: the crowd_body folds of P2-804 are sin-wave patterns, not noise calls, so lookguard does not count them; a sin-pattern ceiling is one more line for the city-wide check."
+      ],
       "created": "2026-12-03T14:36:56.669Z",
       "type": "tooling",
       "lane": "world"
