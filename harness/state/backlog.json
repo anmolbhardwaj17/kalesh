@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-03T12:37:35.447Z",
+  "updated": "2026-12-03T12:52:28.566Z",
   "phases": [
     {
       "id": "P0",
@@ -30719,7 +30719,7 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [
         "Checkpoint 2026-12-03 on main 1a462e26d: these 2 are the only failures (godot 671 passed, 2 failed; vitest 3268 of 3268). They keep every verify --quick red: priority 1, next builder slot."
@@ -30727,7 +30727,10 @@
       "created": "2026-12-03T10:25:45.422Z",
       "type": "bug",
       "started": "2026-12-03T11:37:07.784Z",
-      "order": 10
+      "order": 10,
+      "done": "2026-12-03T12:52:28.528Z",
+      "summary": "Riders load only when due; surface sets load collected at city exit and before quit; tests bind kits and set aside static sets. Full npm test green (vitest 3268, Godot 669, 0 errors). PR merged.",
+      "commit": "ae15746c6"
     },
     {
       "id": "P2-820",
