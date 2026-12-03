@@ -50,7 +50,7 @@ const CREDITS = 'game/data/credits.json';
 const HAIR = 'game/data/people/hair.json';
 // the heaviest hair style's near level triangles (P2-706 acceptance)
 export const HAIR_TRIS = 4000;
-export const USAGE = 'usage: node tools/characters/mh_dress.mjs [--bodies a,b] [--outfits a,b] [--check-only] [--no-rows] [--author kurta_m,pyjama_m] [--help]';
+export const USAGE = 'usage: node tools/characters/mh_dress.mjs [--bodies a,b] [--outfits a,b] [--check-only] [--no-rows] [--author kurta_m,pyjama_m] [--maps kurta_m,pyjama_m] [--help]';
 // P2-712: the garments this repo authors itself (tools/characters/mh_author_blender.py), shaped over the `on` body of
 // the delivery and written as MPFB garments into AUTHORED/clothes/<asset> (pack 'kalesh' in wardrobe.json), so the
 // dress run fits them to every body like a pack item. kind picks the shaping; the rest are its dials (m: metres a UV unit).
@@ -150,7 +150,7 @@ const readJson = (rel, root = ROOT) => JSON.parse(fs.readFileSync(path.join(root
 
 /** Parses the flags; {error} on a flag it does not know. */
 export function parseArgs(argv) {
-  const out = { bodies: [], outfits: [], checkOnly: false, rows: true, help: false, author: [] };
+  const out = { bodies: [], outfits: [], checkOnly: false, rows: true, help: false, author: [], maps: [] };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === '--help' || a === '-h') out.help = true;
@@ -162,6 +162,12 @@ export function parseArgs(argv) {
       out.author = argv[++i].split(',').filter(Boolean);
       const bad = out.author.filter((id) => !AUTHOR_GARMENTS[id]);
       if (bad.length) return { error: `--author: no authored garment ${bad.join(', ')} (${Object.keys(AUTHOR_GARMENTS).join(', ')})` };
+    }
+    // P2-804: repaint an authored garment's maps from its layout.json (no Blender, the shape unchanged)
+    else if (a === '--maps' && argv[i + 1] && !argv[i + 1].startsWith('--')) {
+      out.maps = argv[++i].split(',').filter(Boolean);
+      const bad = out.maps.filter((id) => !AUTHOR_GARMENTS[id]);
+      if (bad.length) return { error: `--maps: no authored garment ${bad.join(', ')} (${Object.keys(AUTHOR_GARMENTS).join(', ')})` };
     }
     else return { error: `unknown or incomplete flag ${a}` };
   }
@@ -381,6 +387,14 @@ async function main() {
   if (args.error) { console.log(`mh_dress: ${args.error}\n${USAGE}`); process.exit(2); }
   if (args.help) { console.log(USAGE); process.exit(0); }
   if (args.author.length) { await author(args); return; }
+  if (args.maps.length) {
+    for (const id of args.maps) {
+      const dir = path.join(AUTHORED, 'clothes', AUTHOR_GARMENTS[id].asset);
+      const m = await paintMaps(dir, JSON.parse(fs.readFileSync(path.join(dir, 'layout.json'), 'utf8')), AUTHOR_GARMENTS[id]);
+      console.log(`maps ${id}: ${m.files.join(', ')} (${m.size} px, relief ${m.reliefMm} mm, ${m.features.join(', ')})`);
+    }
+    return;
+  }
   const t0 = Date.now();
   const dir = deliveryDir(ROOT);
   if (!fs.existsSync(path.join(dir, 'manifest.json'))) { console.log(`mh_dress: failed (no ${dir}/manifest.json; the MakeHuman delivery is gitignored, main checkout only)`); process.exit(1); }

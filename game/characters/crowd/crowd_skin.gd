@@ -13,6 +13,8 @@ const CLOTH_TEX := "res://characters/crowd/skin/cloth_array.png"
 const CLOTH_FRAMES := "res://characters/crowd/skin/cloth_array.json"
 ## P2-707 round 5: the garments' own pack albedo (tools/characters/mh_cloth.mjs), drawn by each layer's keep share
 const CLOTH_ALBEDO := "res://characters/crowd/skin/cloth_albedo.png"
+## P2-804 round 2: the street dust on the hems and shoes (CC0 ambientCG Surface Imperfections 015, game/data/credits.json)
+const CLOTH_DUST := "res://characters/crowd/skin/cloth_dust.png"
 static var _cloth_uv: PackedVector4Array = PackedVector4Array()
 ## P2-712 run 3: the cloth layers the shader takes (crowd_body.gdshaderinc cloth_uv). A garment's layer rides in rest.w
 ## as slot + layer / 32 (15 at most); an outfit past 15 carries its layers less the row's clothBase (cloth_base)
@@ -45,6 +47,8 @@ static func setup(mat: ShaderMaterial, built: Dictionary, id: String, rest_heigh
 			mat.set_shader_parameter("cloth_base", float(built.get("clothBase", 0)))
 			if ResourceLoader.exists(CLOTH_ALBEDO):
 				mat.set_shader_parameter("cloth_albedo", load(CLOTH_ALBEDO))
+			if ResourceLoader.exists(CLOTH_DUST):
+				mat.set_shader_parameter("cloth_dust", load(CLOTH_DUST))
 		if ResourceLoader.exists(SKIN_MICRO):
 			mat.set_shader_parameter("skin_micro", load(SKIN_MICRO))
 			mat.set_shader_parameter("skin_micro_on", 1.0)

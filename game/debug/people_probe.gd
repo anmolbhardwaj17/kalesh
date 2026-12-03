@@ -17,6 +17,7 @@ const Walk := preload("res://ai/people_walk.gd")
 const Lineup := preload("res://debug/mh_lineup.gd")
 const SkinProbe := preload("res://debug/people_skin_probe.gd")
 const Measure := preload("res://characters/crowd/crowd_measure.gd")
+const Spots := preload("res://ai/people_spots.gd")
 ## Survey letters of the drawn ground by tile material; anything else is '.'.
 const SURVEY_MATS := {"footpath": "f", "road": "r", "kerb": "k", "ground": "g", "plot": "p", "chowk": "c", "forecourt": "o", "walkway": "a", "pad": "d", "building": "B", "median": "m"}
 
@@ -282,6 +283,9 @@ func _make_sheet(o: Dictionary) -> Dictionary:
 	if o.has("layers"):
 		for b: String in bodies.body_ids:
 			(bodies.bodies[b].material as ShaderMaterial).set_shader_parameter("skin_layers", float(o.layers))
+	# (P2-804) the hour's light on the sheet's bodies as the street gives it (people.gd _step: the night cloth and rim
+	# gains); with the crowd off nothing else sets it, and a night sheet drew its cloth at day brightness
+	bodies.set_night(float(Spots.light_weights(DayClock.hour).night))
 	var cam := get_viewport().get_camera_3d()
 	bodies.relevel(cam.global_position if cam != null else at)
 	bodies.flush_looks()
