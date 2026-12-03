@@ -2467,3 +2467,5 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-03 19:08 mentor message mmx7lnote handled (triage direction): Plan finalized as the one mode in the project rules (four phases, two bars, efficient machine checks). Phase 1 starts as soon as the planner orders the tasks.
 - 2026-12-03 19:08 replan RP-175 from note mmx7lnri6: applied: Mode FOUR PHASE WORLD PLAN in project rules and decisions.md
 - 2026-12-03 19:08 mentor message mmx7lnri6 handled (triage direction): Plan finalized as the one mode in the project rules (four phases, two bars, efficient machine checks). Phase 1 starts as soon as the planner orders the tasks.
+- 2026-12-03 19:09 replan RP-176 from note mmx7lpify: applied: Family kit reference and size sheets moved into Phase 1 and 2 (planner told)
+- 2026-12-03 19:09 mentor message mmx7lpify handled (triage direction): Blender already runs now, in parallel (bake tool merged today). Only the big building kits come later because they need the bake path, look-dev and the CP proof; their photo and size sheets move up to start now.
