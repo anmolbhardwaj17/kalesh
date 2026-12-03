@@ -86,9 +86,11 @@ describe('cp_trial.json', () => {
 describe('trial sheet layout', () => {
   it('puts one row per view and one column per hour, then the target bands', () => {
     const L = sheetLayout(T.views.map((v) => v.name), T.hours, { day: [{}, {}, {}, {}], dusk: [{}, {}, {}], night: [{}, {}, {}, {}] });
-    expect(L.rows).toHaveLength(6);
+    expect(L.rows).toHaveLength(T.views.length);
     expect(L.rows[0].tiles).toHaveLength(3);
     expect(L.rows.find((r) => r.view === 'cp_trial_air70').tiles.map((t) => t.shot)).toEqual([true, false, false]);
+    // (P2-1007) the 3 m view of the baked handcart on the footpath, by day and by night only
+    expect(L.rows.find((r) => r.view === 'cp_trial_handcart_3m').tiles.map((t) => t.shot)).toEqual([true, false, true]);
     expect(L.bands.map((b) => b.light)).toEqual(['day', 'dusk', 'night']);
     expect(L.width).toBe(1600);
     expect(L.height).toBeGreaterThan(L.targetsTop);

@@ -11,6 +11,7 @@ import { findGodot } from '../../harness/bin/godot.mjs';
 import { specCheck, kindProblems, withState, deriveState, MADE_LICENCE } from '../../harness/bin/asset_library_lib.mjs';
 import { judgeIntake, summarize, collisionOfName, lodOfName, parseMap, sizeRangeFor, licenceCheck, intakeRecord, recordIntake, creditFor, isCcBy, makerCounts, makerOf, isBlockout } from './intake_lib.mjs';
 import { bollardGlb } from './intake_fixtures.mjs';
+import { copyToScratch } from './scratch_root.mjs';
 
 const HERE = import.meta.dirname;
 const REPO = path.resolve(HERE, '..', '..');
@@ -257,10 +258,7 @@ describe.skipIf(!haveGodot)('intake.mjs through Godot on a scratch root', () => 
     root = fs.mkdtempSync(path.join(os.tmpdir(), 'kalesh-intake-root-'));
     dir = fs.mkdtempSync(path.join(os.tmpdir(), 'kalesh-intake-models-'));
     // P2-154: asset_library.mjs check also reads the licence records, their saved pages and the cards
-    for (const f of ['harness/data/asset_library.json', 'harness/data/asset_sizes.json', 'game/data/materials.json', 'harness/kit.config.json', 'harness/data/licence_records.json', 'harness/data/licences/polyhaven_license.txt', 'harness/data/licences/cc0_1_0_legalcode.txt', 'harness/data/licences/owner_card_vehicles.txt', 'harness/data/licences/ambientcg_license.txt', 'harness/requests/assets.json']) {
-      fs.mkdirSync(path.dirname(path.join(root, f)), { recursive: true });
-      fs.copyFileSync(path.join(REPO, f), path.join(root, f));
-    }
+    copyToScratch(REPO, root, ['harness/data/asset_library.json', 'harness/data/asset_sizes.json', 'game/data/materials.json', 'harness/kit.config.json', 'harness/data/licence_records.json', 'harness/data/licences/polyhaven_license.txt', 'harness/data/licences/cc0_1_0_legalcode.txt', 'harness/data/licences/owner_card_vehicles.txt', 'harness/data/licences/ambientcg_license.txt', 'harness/requests/assets.json']); // P2-1007: also the look-dev files the library points at
   });
   afterAll(() => {
     fs.rmSync(root, { recursive: true, force: true });

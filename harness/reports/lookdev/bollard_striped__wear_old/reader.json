@@ -1,0 +1,41 @@
+{
+ "asset": "bollard_striped__wear_old",
+ "sheet": "2026-12-03.jpg",
+ "maker": "builder P2-1007",
+ "reader": "reader P2-1007 look-dev reader (round 3)",
+ "model": "sonnet",
+ "batch": [
+  "barricade_water_red__wear_old",
+  "bollard_striped__wear_old",
+  "handcart__wear_old"
+ ],
+ "bar": "hero",
+ "minutes": 10,
+ "photo": "photo 2025-10, Google Street View, sent by the owner, owner reference, local only",
+ "rows": [
+  {
+   "differs": "Cap and band hue: dull brick red, close to the photo. Reads right in sun, shade, dusk and under the lamp.",
+   "notice": 0,
+   "earlier": "earlier 3 m pink-red row: gone"
+  },
+  {
+   "differs": "Body wear: the upper body is still a clean pale white with crisp band and cap and a single clean grey foot step. The photo posts are grey with dirt and stains up the whole body. Reads as freshly painted at 3 m; the pale body is a little brighter than the photo posts at 10 m too. Old wear state, so no change from round 2.",
+   "notice": 3,
+   "earlier": "earlier 3 m wear row (fresh paint) and the 10 m white-body row: the same"
+  },
+  {
+   "differs": "No chips in the concrete, no cracked foot, no mortar or dirt ring at the base.",
+   "notice": 3,
+   "earlier": "earlier 3 m chips and base mortar row: the same (open, road props task)"
+  },
+  {
+   "differs": "Shape and scale: slim post with a domed cap, knee to hip against the 1.75 m figure, sits flat on the pavers with a soft shadow, nothing floats. The photo post is a little thicker.",
+   "notice": 0,
+   "earlier": "earlier 3 m contact-ring row: the same (small shadow only, no dirt ring; covered by the base mortar row)"
+  },
+  {
+   "differs": "New against old: the new reads clearer and cleaner, the old is browner and nearer the photo dirt but muddy at night.",
+   "notice": 0
+  }
+ ]
+}
