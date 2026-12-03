@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-03T09:02:31.700Z",
+  "updated": "2026-12-03T09:03:04.049Z",
   "phases": [
     {
       "id": "P0",
@@ -30160,7 +30160,7 @@
       "id": "P2-802",
       "phase": "P2",
       "title": "Ground rollout: the finished ground on every footpath, kerb, carriageway and paving of the corridor",
-      "desc": "ELEMENT FINISH (RP-166, element 1 Pavement and ground, rollout and street check). Golden corridor x 0.660 to 0.740 km, y 4.620 to 4.800 km plus the Chowk mouth; judged on the nine finish views of PD-01 (harness/data/zone_views.json, all but pd01_top) by day (15:00) and night (22:00): 18 frames. Lane: city. Put what the bench finished on every ground surface of the corridor (data and placement, the switches on by default where the bench chose them), then read the 18 frames. Ground rows of ELEMENT_FINISH_PLAN.md section 4 close here (fixed, same view before and after) or are cut with a reason. The owner's notes on the bench become rows worked in this round. When this passes the ground element is finished and the street lane starts the buildings element. Pillar: The city opens up.",
+      "desc": "ELEMENT FINISH (RP-166, element 1 Pavement and ground, rollout and street check). Golden corridor x 0.660 to 0.740 km, y 4.620 to 4.800 km plus the Chowk mouth; judged on the nine finish views of PD-01 (harness/data/zone_views.json, all but pd01_top) by day (15:00) and night (22:00): 18 frames. Lane: city. Put what the bench finished on every ground surface of the corridor (data and placement, the switches on by default where the bench chose them), then read the 18 frames. Ground rows of ELEMENT_FINISH_PLAN.md section 4 close here (fixed, same view before and after) or are cut with a reason. The owner's notes on the bench become rows worked in this round. When this passes the ground element is finished and the street lane starts the buildings element. Pillar: The city opens up.  Also punch row 77 (stall feet float up to 8 cm on the strip: the bake heights and the game ground differ there): the ground under every stall and cart sits within 2 cm.",
       "accept": [
         "The 18 frames read before and after: every ground row of section 4 is fixed (before and after cell) or cut with a reason; an independent judge or critic scores the ground in 4 views (market_fp_n, chowk_mouth_w, south_drive, to_lahori) by day and night 7.5 or more, no line under 6",
         "walkshots.mjs PD-01 --scope golden --stations 12: the ground checks (flat colour, clones, shimmer) pass on every stop; close range shots at 1.5 and 3 m at three stops are read",
