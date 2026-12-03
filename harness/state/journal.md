@@ -2792,3 +2792,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-04 00:01 [P2-1004] tagged: lane blender, look auto
 - 2026-12-04 00:01 order set: P2-1004, P2-828
 - 2026-12-04 00:21 [P2-1001] partial: One wear round as planned: tape and bollard hue rows gone, but the reader still finds the barricade body, bollard white body and handcart clean at 3 m, and the intake refuses the bakes because the game draws a baked glb's paint slots from the white library tone; both go to P2-1004 (draw baked props, then redraw the sheets) (follow-up P2-1004, lane blender)
+- 2026-12-04 00:21 [P2-1004] start (attempt 1): Baked props drawn in the game: the prop library draws a baked glb's own textures, and the intake judges them

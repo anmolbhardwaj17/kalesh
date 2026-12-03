@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-03T18:51:01.065Z",
+  "updated": "2026-12-03T18:51:30.900Z",
   "phases": [
     {
       "id": "P0",
@@ -35953,15 +35953,16 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "todo",
-      "attempts": 0,
+      "status": "doing",
+      "attempts": 1,
       "notes": [
         "From the P2-1001 reader: barricade body dust and scuffs, bollard clean white body and no chips, handcart wear still read clean at 3 m on the look-dev sheets. First check whether the stage draws the baked wear at all (this task); redraw the three sheets with --light-cal once bakes draw their own textures, and say whether the wear rows remain."
       ],
       "created": "2026-12-03T18:31:14.473Z",
       "type": "system",
       "lane": "blender",
-      "order": 10
+      "order": 10,
+      "started": "2026-12-03T18:51:30.900Z"
     }
   ]
 }
