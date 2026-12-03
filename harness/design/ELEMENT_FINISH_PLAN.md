@@ -1,5 +1,7 @@
 # Element finish plan for the golden street (RP-166, 2026-12-03)
 
+> **Note (RP-168, later on 2026-12-03).** The new asset method (look-dev stage, Blender path with baked wear, contact sets, a CP facade kit) is tried first in a trial area at Connaught Place (CP-01, the Inner Circle face at cp01_colonnade), not on the golden street. Owner: "do it in a different area and if it looks good, then we can bring it to handni chwok" and "connaught place". The people element (P1) goes on here, with the crowd judged at 3 and 10 m and leads at 1.5 m. The ground element tasks P2-751 and P2-797 to P2-802 are held until the owner's yes on the CP side by side (P2-861, then P2-863). P2-811 (buildings) and P2-814 (trees) were skipped: the CP kit, the Blender C rows and G1 replace them. Plan and ordered list: `harness/state/plan_RP168.json`; decision: decisions.md 2026-12-03 "RP-168 plan".
+
 This plan replaces the cut list of `GOLDEN_FINISH_PLAN.md` (sections 4 and 5) as the way the golden street gets finished. That file keeps the target (section 1), the done list for the street frame (section 2), the rule for owner notes (section 6) and the punch list (section 9, the 135 rows mapped below). Decision: `harness/state/decisions.md` "2026-12-03 Element by element finish (RP-166)". Modes: GOLDEN STREET FINISH FREEZE and LEAN CHECK stay on; two lanes, one builder plus one verifier each.
 
 ## 0. In one minute

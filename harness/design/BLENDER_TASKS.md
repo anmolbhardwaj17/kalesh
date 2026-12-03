@@ -1,4 +1,6 @@
-# Blender tasks (saved list, not yet in the backlog)
+# Blender tasks (in the backlog since RP-168, 2026-12-03)
+
+> **Now running (RP-168).** Owner 2026-12-03: "also we have to start that blender list on parallel, because if we are doing anything th big game dont do then its a problem man, later on quality will not match". The Blender lane (`.worktrees/blender`, one builder at a time) runs these rows as tasks P2-823 (A1), P2-826 (A2), P2-830 (A3 and the proof sheet), then the B rows, C rows, E, G and D (ordered list in `harness/state/plan_RP168.json`). F rows stay in the people lane (P2-832 cloth settle). D4 stays parked until the golden sign-off. Two lines below changed: assets are judged on the look-dev stage under the light checks rule (sheet read by the orchestrator, the owner's look, the asset's own tests; no critic 7.5 gate), and sources are CC0 or CC-BY (owner 2026-12-03). New assets reach the golden street only after the owner's yes on the CP side by side (P2-861, P2-863). The intro paragraph below is the 2 Dec text.
 
 Owner 2026-12-02: "i dont want code where we are using code to make and build things as a compromise, because we have blender we can do some things ... save them, will create them when needed". Blender 5 runs headless on this Mac (/opt/homebrew/bin/blender) and the Blender MCP is connected. Each row below becomes a backlog task only when the owner asks (`task.mjs add`), so nothing here runs yet. Owner 2026-12-02: none of these are built as a code makeshift meanwhile; the code version stays as it is until its Blender row runs.
 
