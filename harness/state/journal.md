@@ -2806,3 +2806,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-04 01:02 [P2-1007] added: Proof props finish: handcart atlas share for 512 px/m in 2048, a close baked prop on the CP footpath, the three sheets redrawn and read (type prop)
 - 2026-12-04 01:02 [P2-1007] tagged: lane blender, look auto
 - 2026-12-04 01:04 [P2-1003] done: Shared test bake cache: a new key no longer deletes other keys; each key has leases (live pid), a last-use stamp and per-checkout last key; trim only removes keys with no live lease, no fresh lock and no read for 30 min (replaced), 3 days old, or LRU over the 4 GB cap; bakecache.mjs status|trim. Verified: two checkouts with different keys ran the bake tests at once with 9 min overlap, 102/102 each, no ENOENT; 8 cache tests; full npm test green (vitest 3486, Godot 683).
+- 2026-12-04 01:04 [P2-956] start (attempt 1): World status sheet: 82 blocks against the 12 common level lines (N10)
