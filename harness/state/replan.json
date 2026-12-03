@@ -2066,6 +2066,47 @@
         "by": "orchestrator",
         "note": "Mode SECOND AGENT FOR PEOPLE, HAIR AND SURFACE SETS on in project rules and decisions.md"
       }
+    },
+    {
+      "id": "RP-166",
+      "msg": "mmx7be9jy",
+      "text": "Replace the golden street finish plan with element-by-element finishing (owner 2026-12-03): pick one element class (pavement and ground, shop fronts and buildings, people, vehicles, lights at night, signs, trees); for each, a bench of 4 or 5 samples (e.g. 4 to 5 buildings, 4 to 5 people) finished to the bar by day and night with wear, dust and stains, judged side by side with Delhi photos, signed off, then rolled out to the golden street; the next element starts only when the previous one is finished. Fold the 130 after-the-finish rows into these elements. P2-793 and the Indian wear tasks belong to the people element.",
+      "at": "2026-12-03T08:50:35.623Z",
+      "status": "done",
+      "done": {
+        "at": "2026-12-03T09:04:29.755Z",
+        "by": "planner",
+        "note": "Golden street finish replaced by element by element finishing (harness/design/ELEMENT_FINISH_PLAN.md): street lane pavement and ground, buildings, signs, lights at night, trees, landmark edges; people lane people, then vehicles. Each element: a bench of 4 or 5 samples at 1.5, 3 and 10 m by day and night beside dated photos, finish tasks judged on the bench, bench to the bar, owner look (non-blocking), rollout, 18 frame check. All 135 punch rows mapped (126 open). Ground and people fully tasked; later elements are planner tasks. P2-751 back from P2X into ground; P2-712 run 4 is P2-804; P2-714 and P2-793 re-pointed to the people bench; surface sets partials noted to ground (P2-745) and buildings (P2-744, P2-760, P2-761); P2-770 is the baseline, P2-817 the after measure; P2-165 the final gate.",
+        "tasks": [
+          "P2-794",
+          "P2-795",
+          "P2-796",
+          "P2-797",
+          "P2-798",
+          "P2-799",
+          "P2-800",
+          "P2-801",
+          "P2-802",
+          "P2-803",
+          "P2-804",
+          "P2-805",
+          "P2-806",
+          "P2-807",
+          "P2-808",
+          "P2-809",
+          "P2-810",
+          "P2-811",
+          "P2-812",
+          "P2-813",
+          "P2-814",
+          "P2-815",
+          "P2-816",
+          "P2-817",
+          "P2-751",
+          "P2-714",
+          "P2-793"
+        ]
+      }
     }
   ]
 }

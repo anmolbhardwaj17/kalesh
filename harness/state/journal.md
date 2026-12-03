@@ -2178,3 +2178,36 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-03 14:17 mentor message mmx7b8u7u handled (triage answer): Pending list grouped in the terminal: night, traffic, people, fronts and signs, temple and fort side, ground wear. Sign-off question still open.
 - 2026-12-03 14:19 [P2-793] added: Hair round 2: strand breakup on black hair, rounded bob back, white hair wave, neck stain on crowd_man_a (type system)
 - 2026-12-03 14:19 [P2-762] partial: Critic 2026-12-03: hair rows 6.56 to 7.06 (braid and grey pass), crowd_man_a and crowd_woman_a 6.81; black hair a glossy cap at 1.5 m, bob back a shell, white wavy; criterion 3 needs restating after P2-782 (follow-up P2-793, lane main)
+- 2026-12-03 14:20 replan RP-166 from note mmx7be9jy: open
+- 2026-12-03 14:20 mentor message mmx7be9jy handled (triage direction): Yes. We spread thin: 130 small faults fixed one view at a time. New plan: one element at a time, finished on a test bench of 4 or 5 samples by day and night, then put in the street. Planner writes it now; you see it before builders start.
+- 2026-12-03 14:21 [P2-770] start (attempt 1): Golden street cost measured once: the nine finish views and the walk and drive route, by day and night
+- 2026-12-03 14:28 added 23 tasks: P2-794, P2-795, P2-796, P2-797, P2-798, P2-799, P2-800, P2-801, P2-802, P2-803, P2-804, P2-805, P2-806, P2-807, P2-808, P2-809, P2-810, P2-811, P2-812, P2-813, P2-814, P2-815, P2-816
+- 2026-12-03 14:28 [P2-751] moved P2X -> P2, priority 2
+- 2026-12-03 14:28 [P2-751] deps now: P2-745, P2-795, P2-796
+- 2026-12-03 14:28 [P2-751] edited: title, desc+, accept
+- 2026-12-03 14:28 [P2-714] deps now: P2-712, P2-803, P2-804
+- 2026-12-03 14:28 [P2-714] edited: desc+, accept+
+- 2026-12-03 14:28 [P2-793] edited: desc+
+- 2026-12-03 14:29 [P2-710] deps now: P2-709, P2-768, P2-810
+- 2026-12-03 14:29 [P2-710] edited: desc+
+- 2026-12-03 14:29 [P2-770] deps now: P2-308, P2-802, P2-810, P2-811, P2-812, P2-813, P2-814, P2-815, P2-816, P2-710
+- 2026-12-03 14:29 [P2-770] edited: desc+
+- 2026-12-03 14:29 [P2-165] deps now: P2-161, P2-162, P2-164, P2-139, P2-265, P2-292, P2-307, P2-163, P2-301, P2-310, P2-311, P2-312, P2-313, P2-314, P2-316, P2-320, P2-321, P2-308, P2-770, P2-802, P2-810, P2-811, P2-812, P2-813, P2-814, P2-815, P2-816
+- 2026-12-03 14:29 [P2-165] edited: desc+
+- 2026-12-03 14:30 [P2-751] edited: accept+
+- 2026-12-03 14:30 [P2-714] edited: accept+
+- 2026-12-03 14:30 order set: P2-793, P2-794, P2-795, P2-803, P2-796, P2-804, P2-797, P2-714, P2-798, P2-805, P2-799, P2-806, P2-751, P2-807, P2-800, P2-808, P2-801, P2-809, P2-802, P2-810, P2-811, P2-816, P2-812, P2-813, P2-814, P2-815, P2-710, P2-770, P2-165
+- 2026-12-03 14:31 [P2-770] deps now: P2-308
+- 2026-12-03 14:31 added 1 tasks: P2-817
+- 2026-12-03 14:31 [P2-770] edited: desc+
+- 2026-12-03 14:31 [P2-770] edited: desc
+- 2026-12-03 14:31 [P2-811] edited: accept
+- 2026-12-03 14:32 [P2-812] edited: accept
+- 2026-12-03 14:32 [P2-813] edited: accept
+- 2026-12-03 14:32 [P2-814] edited: accept
+- 2026-12-03 14:32 [P2-815] edited: accept
+- 2026-12-03 14:32 [P2-816] edited: accept
+- 2026-12-03 14:32 [P2-165] deps now: P2-161, P2-162, P2-164, P2-139, P2-265, P2-292, P2-307, P2-163, P2-301, P2-310, P2-311, P2-312, P2-313, P2-314, P2-316, P2-320, P2-321, P2-308, P2-770, P2-802, P2-810, P2-811, P2-812, P2-813, P2-814, P2-815, P2-816, P2-817
+- 2026-12-03 14:32 order set: P2-793, P2-794, P2-795, P2-803, P2-796, P2-804, P2-797, P2-714, P2-798, P2-805, P2-799, P2-806, P2-751, P2-807, P2-800, P2-808, P2-801, P2-809, P2-802, P2-810, P2-811, P2-816, P2-812, P2-813, P2-814, P2-815, P2-710, P2-817, P2-165
+- 2026-12-03 14:33 [P2-802] edited: desc+
+- 2026-12-03 14:34 replan RP-166 done: Golden street finish replaced by element by element finishing (harness/design/ELEMENT_FINISH_PLAN.md): street lane pavement and ground, buildings, signs, lights at night, trees, landmark edges; people lane people, then vehicles. Each element: a bench of 4 or 5 samples at 1.5, 3 and 10 m by day and night beside dated photos, finish tasks judged on the bench, bench to the bar, owner look (non-blocking), rollout, 18 frame check. All 135 punch rows mapped (126 open). Ground and people fully tasked; later elements are planner tasks. P2-751 back from P2X into ground; P2-712 run 4 is P2-804; P2-714 and P2-793 re-pointed to the people bench; surface sets partials noted to ground (P2-745) and buildings (P2-744, P2-760, P2-761); P2-770 is the baseline, P2-817 the after measure; P2-165 the final gate.
