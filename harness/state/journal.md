@@ -2229,3 +2229,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-03 16:23 [P2-821] added: Checkpoint red: asset_library.test.mjs still expects the hair rows P2-762 dropped (hair_m_slick, 58 crowd kinds) (type bug)
 - 2026-12-03 16:24 [P2-821] done: Catalog count 322, asset library resynced without the two dropped hair rows, test on a worn style; vitest 47 of 47.
 - 2026-12-03 16:31 [P2-796] partial: Critic: material 6 and detail 5 to 6 on g1, g2, g3, g5 (7 on g4 only); g5 grid at 10 m; g4 kerb UV stretch. Element plan: leftovers go to the bench-to-bar task P2-801 (follow-up P2-801, lane main)
+- 2026-12-03 16:32 [P2-797] start (attempt 1): Ground wear and dirt on the bench: dust in the joints, paan, oil, patches, litter and kerb wear
