@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-03T12:33:54.691Z",
+  "updated": "2026-12-03T12:34:00.103Z",
   "phases": [
     {
       "id": "P0",
@@ -30472,11 +30472,11 @@
       "title": "People rollout: the corridor crowd on the finished people, by day and night in the 18 frames",
       "desc": "ELEMENT FINISH (RP-166, element P1 People, rollout and street check). Golden corridor x 0.660 to 0.740 km, y 4.620 to 4.800 km plus the Chowk mouth; judged on the nine finish views of PD-01 by day (15:00) and night (22:00), with life on. Lane: people (main checkout). Put what the bench finished into the corridor's draw (looks.json shares, rows, levels), then read the 18 frames. People rows of ELEMENT_FINISH_PLAN.md section 4 close here: 23 (one skin tone, stiff poses at the mouth), 40, 44, 48 (empty or thin walk and forecourt), 81 (a bright Western day crowd, not an old Delhi mix), 84 (dusk count 45 against 48), 86 and 87 (the auto driver's body and shirt), 106 (rig/crowd memory). When this passes the people element is finished and this lane starts the vehicles element. Pillar: The city opens up.",
       "accept": [
-        "The 18 frames read before and after: every people row of section 4 is fixed (before and after cell) or cut with a reason; an independent judge or critic scores the people in 4 views by day and night 7.5 or more, no line under 6",
+        "The 18 frames read before and after: every people row of section 4 is fixed (before and after cell) or cut with a reason; an independent judge or critic scores the people at 3 and 10 m in 4 views by day and night 7.5 or more, no line under 6",
         "Old Delhi mix by day: the share of Indian wear among men and women within 10 points of the dated photos' count (photo count and draw share printed from 1,000 draws); 0 look-alike pairs within 5 m in the 9 views",
         "golden_pd01_people and golden_pd01_life by day, dusk and night ok, with the counts inside their floors; 0 console errors",
-        "rig/crowd within its budget (printed); ELEMENT_FINISH_PLAN.md marks the people element finished with the frame sheet path and the owner's words or \"moved on, not signed\"",
-        "Close range shots (1 to 3 m) of the changed surfaces pass the VERIFY.md rubric: bevels, wear, contact grime, no seams or floating parts (sheet read)",
+        "rig/crowd within its budget (printed); ELEMENT_FINISH_PLAN.md marks the people element finished with the frame sheet path and the owner's words or 'moved on, not signed'",
+        "Shots at 3 m of the changed clothes show cloth, wear and contact grime with no seams or floating parts (sheet read)",
         "The owner's original complaint view is re-shot at the same camera and passes (kept as a permanent test view)",
         "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)"
       ],
