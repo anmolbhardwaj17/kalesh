@@ -2184,3 +2184,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-03 14:28 added 23 tasks: P2-794, P2-795, P2-796, P2-797, P2-798, P2-799, P2-800, P2-801, P2-802, P2-803, P2-804, P2-805, P2-806, P2-807, P2-808, P2-809, P2-810, P2-811, P2-812, P2-813, P2-814, P2-815, P2-816
 - 2026-12-03 14:28 [P2-751] moved P2X -> P2, priority 2
 - 2026-12-03 14:28 [P2-751] deps now: P2-745, P2-795, P2-796
+- 2026-12-03 14:28 [P2-751] edited: title, desc+, accept
