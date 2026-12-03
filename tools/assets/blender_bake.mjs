@@ -54,7 +54,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { ROOT, parseArgs, checkCliArgs } from '../../harness/bin/lib.mjs';
-import { parseWear, materialTones, ensureScans, wearJob, scanMeanLin, scanStats, WEAR_CURV_M } from './blender_wear.mjs';
+import { parseWear, materialTones, libraryTones, ensureScans, wearJob, scanMeanLin, scanStats, WEAR_CURV_M } from './blender_wear.mjs';
 import { MADE_LICENCE } from '../../harness/bin/asset_library_lib.mjs';
 import { parseBevel, bevelJob, bevelLine } from './blender_bevel.mjs';
 
@@ -298,7 +298,9 @@ export async function bake(job) {
   try {
     for (const f of fs.readdirSync(job.out)) if (/\.(png|glb)$|^done\.json$/.test(f)) fs.rmSync(path.join(job.out, f));
     const gd = path.join(ROOT, 'game', 'world', 'props', 'kinds', `${job.kind}.gd`);
-    const tints = fs.existsSync(gd) ? materialTones(fs.readFileSync(gd, 'utf8')) : {};
+    // (P2-1004) the kind's OPTS tones over the library tones of its untinted slots (what the game draws)
+    const libMats = JSON.parse(fs.readFileSync(path.join(ROOT, 'game', 'data', 'materials.json'), 'utf8')).materials || {};
+    const tints = { ...libraryTones(libMats, check.materials || []), ...(fs.existsSync(gd) ? materialTones(fs.readFileSync(gd, 'utf8')) : {}) };
     let wear = null; let scans = null;
     if (job.wear?.length) {
       scans = await ensureScans({ root: ROOT, offline: false });

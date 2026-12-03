@@ -36,6 +36,8 @@
 ##                        harness starts a zone when a scenario asks). Read by the traffic node, like --vehicle-models
 ##   --platform-cars=off  the platform cars (the Bichhoo, P2-345) out of traffic and parking: the old vehicle set (the A/B);
 ##                        on by default. Read by game/vehicles/vehicle_models.gd is_platform, like --vehicle-models=off
+##   --props-baked=<ids>  (P2-1004) the street draws these kinds' Blender-made models (comma separated, or all) before
+##                        they are approved (game/data/props_baked.json lists the approved ones); the CP trial asks
 ##   --light-cal=on       the light calibration (P2-831, game/render/light_cal.gd, game/data/light_cal.json): gains on the
 ##                        day curve's sun, sky fill and exposure set on the look-dev stage's grey ball and chart; off
 ##                        (the default, any other value) the light is the curve as it stands
@@ -132,10 +134,10 @@ var _style_runner: RefCounted = null
 static func parse(args: PackedStringArray) -> Dictionary:
 	var out := {
 		"debug": false, "debug_port": DEFAULT_DEBUG_PORT, "verify": false, "quality": "medium", "style": "", "light": "", "time": "", "style_off": "",
-		"scene": "", "arch": "", "tiles": "", "spawn": "", "lead": "", "vehicle": "", "fps": "", "asset": "", "light_cal": "", "lockstep": false, "mute": false, "grey": false, "unknown": [] as Array[String],
+		"scene": "", "arch": "", "tiles": "", "spawn": "", "lead": "", "vehicle": "", "fps": "", "asset": "", "light_cal": "", "props_baked": "", "lockstep": false, "mute": false, "grey": false, "unknown": [] as Array[String],
 	}
 	var flags := ["debug", "verify", "lockstep", "mute", "grey"]
-	var values := ["debug-port", "quality", "style", "light", "time", "style-off", "scene", "arch", "tiles", "spawn", "lead", "vehicle", "fps", "asset", "light-cal"]
+	var values := ["debug-port", "quality", "style", "light", "time", "style-off", "scene", "arch", "tiles", "spawn", "lead", "vehicle", "fps", "asset", "light-cal", "props-baked"]
 	var i := 0
 	while i < args.size():
 		var a: String = args[i]

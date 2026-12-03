@@ -4,20 +4,26 @@
   "original": "bollard_striped.glb",
   "state": "candidate",
   "stateReason": "passed the intake; an asset is approved only after a critic or the judge scores it in place",
-  "source": "code_model",
-  "licence": "own code (project)",
+  "source": "blender_bake",
+  "licence": "own work (project)",
   "sourceUrl": null,
   "files": [
-    "game/assets/library/bollard_striped/bollard_striped.glb"
+    "game/assets/library/bollard_striped/bollard_striped_baked.glb",
+    "game/assets/library/bollard_striped/bollard_striped_albedo_new.webp",
+    "game/assets/library/bollard_striped/bollard_striped_roughness_new.webp",
+    "game/assets/library/bollard_striped/bollard_striped_albedo_used.webp",
+    "game/assets/library/bollard_striped/bollard_striped_roughness_used.webp",
+    "game/assets/library/bollard_striped/bollard_striped_albedo_old.webp",
+    "game/assets/library/bollard_striped/bollard_striped_roughness_old.webp"
   ],
-  "sha256": "661b039af06ddce074325dda1839eb8e22f89d7ea70b2acf06ff07590e30306d",
+  "sha256": "e864e0e06ab1daa21461e4a465946f320df7414fa1af9d27c9f48845375cf9b3",
   "measured": {
     "tris": [
       272,
       130,
       30
     ],
-    "texelDensity": "procedural",
+    "texelDensity": 1067,
     "materials": [
       "concrete_precast",
       "kit_paint"
@@ -25,6 +31,28 @@
     "collision": "capsule",
     "scale": 1
   },
-  "date": "2026-11-18T22:51:39.501Z",
-  "report": "harness/reports/intake/bollard_striped.json"
+  "date": "2026-12-03T19:11:53.572Z",
+  "report": "harness/reports/intake/bollard_striped.json",
+  "code": {
+    "source": "code_model",
+    "files": [
+      "game/assets/library/bollard_striped/bollard_striped.glb"
+    ],
+    "sha256": "661b039af06ddce074325dda1839eb8e22f89d7ea70b2acf06ff07590e30306d",
+    "measured": {
+      "tris": [
+        272,
+        130,
+        30
+      ],
+      "texelDensity": "procedural",
+      "materials": [
+        "concrete_precast",
+        "kit_paint"
+      ],
+      "collision": "capsule",
+      "scale": 1
+    },
+    "date": "2026-11-18T22:51:39.501Z"
+  }
 }

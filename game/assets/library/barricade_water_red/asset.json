@@ -4,20 +4,26 @@
   "original": "barricade_water_red.glb",
   "state": "candidate",
   "stateReason": "passed the intake; an asset is approved only after a critic or the judge scores it in place",
-  "source": "code_model",
-  "licence": "own code (project)",
+  "source": "blender_bake",
+  "licence": "own work (project)",
   "sourceUrl": null,
   "files": [
-    "game/assets/library/barricade_water_red/barricade_water_red.glb"
+    "game/assets/library/barricade_water_red/barricade_water_red_baked.glb",
+    "game/assets/library/barricade_water_red/barricade_water_red_albedo_new.webp",
+    "game/assets/library/barricade_water_red/barricade_water_red_roughness_new.webp",
+    "game/assets/library/barricade_water_red/barricade_water_red_albedo_used.webp",
+    "game/assets/library/barricade_water_red/barricade_water_red_roughness_used.webp",
+    "game/assets/library/barricade_water_red/barricade_water_red_albedo_old.webp",
+    "game/assets/library/barricade_water_red/barricade_water_red_roughness_old.webp"
   ],
-  "sha256": "01602a46333b740bd8443e543efbf0c26900af7f56fb223bd3939579e677473c",
+  "sha256": "fefce480d18351732531e254c9599e7ea419323e26e69dce22ff8c59e9649859",
   "measured": {
     "tris": [
       1370,
       338,
       44
     ],
-    "texelDensity": 2678,
+    "texelDensity": 668,
     "materials": [
       "plastic_moulded",
       "print_sign"
@@ -25,6 +31,28 @@
     "collision": "box",
     "scale": 1
   },
-  "date": "2026-11-24T02:37:49.050Z",
-  "report": "harness/reports/intake/barricade_water_red.json"
+  "date": "2026-12-03T19:11:55.995Z",
+  "report": "harness/reports/intake/barricade_water_red.json",
+  "code": {
+    "source": "code_model",
+    "files": [
+      "game/assets/library/barricade_water_red/barricade_water_red.glb"
+    ],
+    "sha256": "01602a46333b740bd8443e543efbf0c26900af7f56fb223bd3939579e677473c",
+    "measured": {
+      "tris": [
+        1370,
+        338,
+        44
+      ],
+      "texelDensity": 2678,
+      "materials": [
+        "plastic_moulded",
+        "print_sign"
+      ],
+      "collision": "box",
+      "scale": 1
+    },
+    "date": "2026-11-24T02:37:49.050Z"
+  }
 }

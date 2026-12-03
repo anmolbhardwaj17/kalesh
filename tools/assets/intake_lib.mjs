@@ -11,7 +11,7 @@
 // P2-827: the base_colour row judges each slot's drawn base colour against 30 to 240 sRGB (tools/assets/base_colour_lib.mjs):
 // a new asset outside it is refused unless harness/data/base_colour_exceptions.json lists it with a reason; an existing
 // asset or a code blockout is reported only.
-import { measureRanges, judgeBaseColour, colourMode } from './base_colour_lib.mjs';
+import { measureRanges, judgeBaseColour, colourMode, OWN_MAKERS } from './base_colour_lib.mjs';
 import { CLASSES, COLLISIONS, SOURCES, SOURCED_LICENCES, MADE_LICENCE, MAKER_CLASSES, specCheck, withState } from '../../harness/bin/asset_library_lib.mjs';
 
 /** (P2-747) the pivot of a facade piece that hangs on a kit bay (asset_library spec.pivot): the bay's foot centre on the wall face. */
@@ -190,7 +190,7 @@ export function licenceCheck(kind, { licence, source, url, blockout = false }, {
  * harness/data/asset_sizes.json. Returns {ok, reasons, warnings, checks: [{check, ok, value, limit, why}], measured,
  * summary, source}. A reason starts with its check name.
  */
-export function judgeIntake(kind, measure, { meta = {}, map = {}, materialIds = null, sizes = null, credits = null, materials = null, exceptions = [] } = {}) {
+export function judgeIntake(kind, measure, { meta = {}, map = {}, materialIds = null, sizes = null, credits = null, materials = null, exceptions = [], wearRanges = [] } = {}) {
   const checks = [];
   const warnings = [];
   const row = (check, ok, value, limit, why = []) => checks.push({ check, ok, value, limit, why });
@@ -298,7 +298,10 @@ export function judgeIntake(kind, measure, { meta = {}, map = {}, materialIds = 
   row('axes', aWhy.length === 0, { mirrored: s.mirrored, front: s.front }, spec.axes, aWhy);
 
   // (P2-827) base colour per slot, as the game draws it; `materials` is game/data/materials.json `materials`
-  const ranges = measureRanges(measure, { map, materials: materials || {} });
+  // (P2-1004) a Blender-made model draws its own baked maps: its slots and its wear states (`wearRanges`, measured from
+  // the maps beside the model by intake.mjs) are judged on the baked textures
+  const own = OWN_MAKERS.includes(lic.source);
+  const ranges = [...measureRanges(measure, { map, materials: materials || {}, own }), ...(own ? wearRanges || [] : [])];
   const mode = colourMode(kind, { source: lic.source, blockout: !!meta.blockout });
   const bc = judgeBaseColour(kind.id, ranges, { exceptions, mode });
   if (!ranges.length) warnings.push('base colour: not measured (the measurement has no colour per surface)');

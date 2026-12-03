@@ -20,6 +20,9 @@
 // and a code blockout are reported, never refused.
 
 export const RANGE = [30, 240];
+/** (P2-1004) Maker classes whose model draws its own baked material in the game (prop_library.gd `own`), so a slot is
+ * judged on its baked albedo texture, never on the library tone. */
+export const OWN_MAKERS = ['blender_bake', 'blender_model'];
 /** Intake records dated before this are existing assets: taken in again with the same source they are reported only. */
 export const CHECK_FROM = '2026-12-03T00:00:00.000Z';
 const BARE_METAL = 5;
@@ -118,8 +121,10 @@ export function slotRange(slot, id, surfaces, entry = null) {
   };
 }
 
-/** Every slot's range from an intake.gd measurement. `map` {slot: library id}; `materials` materials.json `materials`. */
-export function measureRanges(measure, { map = {}, materials = {} } = {}) {
+/** Every slot's range from an intake.gd measurement. `map` {slot: library id}; `materials` materials.json `materials`;
+ * `own` (P2-1004): the model draws its own material (OWN_MAKERS), so a slot carrying an albedo texture is judged on that
+ * texture (`from: 'baked'`; emitters and glass stay exempt). */
+export function measureRanges(measure, { map = {}, materials = {}, own = false } = {}) {
   const bySlot = new Map();
   for (const mesh of measure?.meshes || []) {
     if (/-(conv)?col(only)?$|^UCX_|^COL_|_(col|collision)$/i.test(mesh.name)) continue;
@@ -131,10 +136,30 @@ export function measureRanges(measure, { map = {}, materials = {} } = {}) {
   const out = [];
   for (const [slot, surfs] of bySlot) {
     const id = map[slot] || slot;
-    const r = slotRange(slot, id, surfs, materials?.[id] || null);
+    const entry = materials?.[id] || null;
+    const baked = own && surfs.some((x) => x.colour?.tex) && !entry?.exempt && entry?.class !== 'glass' && !/^emit_/.test(id);
+    const r = slotRange(slot, id, surfs, baked ? null : entry);
+    if (r && baked) r.from = 'baked';
     if (r) out.push(r);
   }
   return out;
+}
+
+/**
+ * (P2-1004) The range of one baked texture as the game draws it (a wear state's albedo): `rgba` raw sRGB bytes (4 a
+ * pixel), `mask` the alpha bytes of the same size that say which pixels lie on the model (the bake's own albedo: the
+ * atlas space no island covers is transparent there), or null to keep every opaque pixel. Cut-out pixels (alpha under
+ * half in the mask or the texture) are skipped. Returns a range row like slotRange's (`from: 'baked'`, texture), or null.
+ */
+export function textureRange(slot, rgba, mask = null) {
+  const lv = [];
+  for (let i = 0; i + 3 < rgba.length; i += 4) {
+    if ((mask ? mask[i + 3] : rgba[i + 3]) < 128) continue;
+    lv.push(lumaLevel(toLinear([rgba[i] / 255, rgba[i + 1] / 255, rgba[i + 2] / 255])));
+  }
+  if (!lv.length) return null;
+  lv.sort((a, b) => a - b);
+  return { slot, id: slot, from: 'baked', min: r1(lv[0]), max: r1(lv[lv.length - 1]), low: r1(percentile(lv, 1)), high: r1(percentile(lv, 99)), metal: false, texture: true, samples: lv.length };
 }
 
 /** What is wrong with a range, as plain lines (empty when inside). */
@@ -203,7 +228,7 @@ export function judgeBaseColour(kindId, ranges, { exceptions = [], mode = { refu
 export function rangeLine(r) {
   if (r.from === 'exempt') return `${r.slot.padEnd(20)} not judged (${r.why})`;
   const judged = r.low !== r.min || r.high !== r.max ? ` (judged ${r.low} to ${r.high}${r.texture ? ', 1st to 99th percentile' : ''})` : '';
-  return `${r.slot.padEnd(20)} ${r.min} to ${r.max} sRGB${judged}${r.from === 'tone' ? ' from the library tone' : ''}${r.metal ? ', metal: low end only' : ''}`;
+  return `${r.slot.padEnd(20)} ${r.min} to ${r.max} sRGB${judged}${r.from === 'tone' ? ' from the library tone' : ''}${r.from === 'baked' ? ' from the baked texture' : ''}${r.metal ? ', metal: low end only' : ''}`;
 }
 
 /**
