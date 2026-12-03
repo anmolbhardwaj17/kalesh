@@ -1,7 +1,7 @@
 {
  "role": "verifier",
  "task": "P2-804",
- "commit": "c7ef63826",
+ "commit": "2ae686b6e",
  "date": "2026-12-03",
  "objects": [
   {
@@ -9,48 +9,48 @@
    "scores": {
     "shape": 7,
     "size": 7.5,
-    "material": 6,
-    "wear": 4,
+    "material": 6.5,
+    "wear": 5,
     "detail": 6,
     "mounting": 6.5,
     "light": 6.5,
     "game": 7
    },
    "why": {
-    "shape": "kurta fall and hem clean, no hip roll, no chest points; hands still stiff, far arm pinned",
-    "size": "1.7 m man, right beside the paving",
-    "material": "now matt-ish white cotton like the photo, fine weave; still a soft satin sheen on the shoulder by day and no printed cloth detail",
-    "wear": "still spotless: no dust on the pyjama hem, sandals or kurta, no sweat or crease lines beyond the soft folds; photo is dusty (hem dust in the task did not read at 1.5 m)",
-    "detail": "waist and elbow folds are weak (smooth back, faint waist); the forearm shows bright ladder-like pale patches at the sleeve that read as glitch not cloth; no vest or second layer as in the photo",
-    "mounting": "feet and shadow fine; night shadow under feet still weak",
-    "light": "night kurta now dimmer with a lit side to the lamp and a shaded hem; day shading still flat",
-    "game": "reads as a young Delhi man in white kurta at 10 m, 3 m and 1.5 m; forearm patches show at 1.5 m"
+    "shape": "3 m and 10 m: kurta fall, hem and straight pyjama clean, no hip roll, no chest points; hands and the far arm still stiff",
+    "size": "1.7 m man beside paving and kiosk, right scale",
+    "material": "matt white cotton with a fine weave, shoulder satin sheen lower than round 1; still no printed or woven cloth detail like the photo",
+    "wear": "hem and sandal dust barely reads at 3 m (kf_d3_night: hem faintly grey, sandals clean); the photo is dusty, no sweat or crease lines",
+    "detail": "forearm ladder gone; waist drape and back folds now read at 1.5 m by day (kb) but fade at 3 m; a hatched dotted relief patch at the hip side and lower back shows at 1.5 m (ksw, kb); no vest or second layer as in the photo",
+    "mounting": "feet and shadow fine by day; night shadow under feet still weak",
+    "light": "day shading still fairly flat; night lit side to the lamp reads",
+    "game": "reads as a young Delhi man in white kurta at 10 m and 3 m, day and night; hip patch noticeable at 1.5 m"
    },
-   "note": "after score of P2-804 on bench p1 and p1w; sheet harness/reports/bench/people/2026-12-03_after.jpg, frames harness/reports/bench/p804/runs/2026-12-03_after/ (kf, ksw, kb d1p5 day, kf d3 night); the builder changed the seed so p1 wears white like the photo and fixed the bench night light"
+   "note": "round 2 after score of p1 (sheet harness/reports/bench/p804/2026-12-03_after.jpg, frames kf, ksw, kb d1p5 day, kf d3 night); judged at 3 m and 10 m, 1.5 m for information; forearm ladder of round 1 is gone"
   },
   {
    "id": "crowd_man_a",
    "scores": {
     "shape": 7,
     "size": 7.5,
-    "material": 6,
-    "wear": 4,
+    "material": 6.5,
+    "wear": 5,
     "detail": 6,
     "mounting": 6.5,
     "light": 6.5,
     "game": 7
    },
    "why": {
-    "shape": "p1 after score only (p2 and p5 untouched): kurta fall and hem clean, no hip roll, no chest points; hands still stiff, far arm pinned",
-    "size": "p1 after score only (p2 and p5 untouched): 1.7 m man, right beside the paving",
-    "material": "p1 after score only (p2 and p5 untouched): now matt-ish white cotton like the photo, fine weave; still a soft satin sheen on the shoulder by day and no printed cloth detail",
-    "wear": "p1 after score only (p2 and p5 untouched): still spotless: no dust on the pyjama hem, sandals or kurta, no sweat or crease lines beyond the soft folds; photo is dusty (hem dust in the task did not read at 1.5 m)",
-    "detail": "p1 after score only (p2 and p5 untouched): waist and elbow folds are weak (smooth back, faint waist); the forearm shows bright ladder-like pale patches at the sleeve that read as glitch not cloth; no vest or second layer as in the photo",
-    "mounting": "p1 after score only (p2 and p5 untouched): feet and shadow fine; night shadow under feet still weak",
-    "light": "p1 after score only (p2 and p5 untouched): night kurta now dimmer with a lit side to the lamp and a shaded hem; day shading still flat",
-    "game": "p1 after score only (p2 and p5 untouched): reads as a young Delhi man in white kurta at 10 m, 3 m and 1.5 m; forearm patches show at 1.5 m"
+    "shape": "p1 after score only: 3 m and 10 m: kurta fall, hem and straight pyjama clean, no hip roll, no chest points; hands and the far arm still stiff",
+    "size": "p1 after score only: 1.7 m man beside paving and kiosk, right scale",
+    "material": "p1 after score only: matt white cotton with a fine weave, shoulder satin sheen lower than round 1; still no printed or woven cloth detail like the photo",
+    "wear": "p1 after score only: hem and sandal dust barely reads at 3 m (kf_d3_night: hem faintly grey, sandals clean); the photo is dusty, no sweat or crease lines",
+    "detail": "p1 after score only: forearm ladder gone; waist drape and back folds now read at 1.5 m by day (kb) but fade at 3 m; a hatched dotted relief patch at the hip side and lower back shows at 1.5 m (ksw, kb); no vest or second layer as in the photo",
+    "mounting": "p1 after score only: feet and shadow fine by day; night shadow under feet still weak",
+    "light": "p1 after score only: day shading still fairly flat; night lit side to the lamp reads",
+    "game": "p1 after score only: reads as a young Delhi man in white kurta at 10 m and 3 m, day and night; hip patch noticeable at 1.5 m"
    },
-   "note": "the kurta and pyjama after score of person_p1 stands for the kind (a known reality kind)"
+   "note": "the kurta and pyjama after score of person_p1 stands for the kind; round 2 after score of p1 (sheet harness/reports/bench/p804/2026-12-03_after.jpg, frames kf, ksw, kb d1p5 day, kf d3 night); judged at 3 m and 10 m, 1.5 m for information; forearm ladder of round 1 is gone"
   }
  ]
 }
