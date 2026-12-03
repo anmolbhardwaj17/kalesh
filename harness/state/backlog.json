@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-03T13:49:57.869Z",
+  "updated": "2026-12-03T13:50:01.395Z",
   "phases": [
     {
       "id": "P0",
@@ -26578,7 +26578,7 @@
     },
     {
       "id": "P2-685",
-      "phase": "P2X",
+      "phase": "P2",
       "title": "Open ground at eye level: grass tufts and kans clumps as instanced cards on the Yamuna bank and open verges",
       "desc": "From P2-678: the Yamuna bank reads as a flat tan field at eye level (p2658_hv_yamuna_day, p2658_bank_near_day); shader-drawn tufts read as stamped starbursts cut square at their cells, so tufts need real crossed-card instances scattered round the camera and stood on the ground, masked by the cover image and ground class. The pilot cover image hides the district ground class on the bank (class 3, sand and silt). An unmerged shader attempt (ground class at half strength, dry grass patches, trodden paths, pebbles) is saved as git stash 'P2-678 ground_cover attempt (not merged)' (sha 3bafb90a); check it on other open verges before reuse. Add a zone or walk start covering the bank (pilot tile 11_-3) so walk shots and board views reach it.",
       "accept": [
