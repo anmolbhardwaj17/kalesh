@@ -2817,3 +2817,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-04 02:14 [P2-957] start (attempt 1): Common road set as data: the 14 kinds on every Delhi road, by road class (W1)
 - 2026-12-04 02:32 [P2-475] start (attempt 1): Plain building masses on every frame tile, by the zone's family
 - 2026-12-04 03:04 [P2-1008] added: test:godot suite limit follows the load (420 s quiet, three times when busy) (type tooling)
+- 2026-12-04 03:12 [P2-1008] start (attempt 1): test:godot suite limit follows the load (420 s quiet, three times when busy)
