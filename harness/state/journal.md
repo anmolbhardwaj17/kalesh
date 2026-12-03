@@ -2827,3 +2827,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-04 03:47 [P2-1009] tagged: lane world, look auto
 - 2026-12-04 03:47 [P2-828] start (attempt 1): CC-BY credit lines: every CC-BY asset has its line in credits.json, a test refuses one without it
 - 2026-12-04 04:00 mentor message mmx84o9oo handled (triage answer): Not in the current play copy yet; building a play copy from the blockout commit with the masses layer now and checking it shows them.
+- 2026-12-04 04:14 [P2-475] partial: stream_far_200 failed only on frame time (p95 63 ms, 1,674 frames over 33 ms) at load 10 to 14.7, not judged in a quiet window; masses read cream at midday; the masses layer is generated and must reach every play copy and snapshot (follow-up P2-1009, lane world)
