@@ -2219,3 +2219,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-03 15:43 [P2-795] start (attempt 1): Ground bench: five ground patches of the golden street beside dated photos, the before sheet and fault list
 - 2026-12-03 15:55 [P2-819] added: Two Godot tests fail on main: test_streaming build_and_dispose (no far meshes) and test_area_kits golden_market_fronts (resource_path on Nil) (type bug)
 - 2026-12-03 15:55 [P2-795] done: ground.json: 5 patches (market pavers, kerb and gutter, asphalt, Chowk sandstone, Lahori flags) beside dated photos; before sheet read; fault lists 6/6/5/6/5 rows in ELEMENT_FINISH_PLAN.md 5; 16 ground punch rows attached. Independent before score: every sample about 5.0, wear 3, light 4, detail 4 (the owner's complaint). bench vitest 16 of 16.
+- 2026-12-03 15:56 [P2-796] start (attempt 1): Ground surfaces by day on the bench: paver, kerb, asphalt, sandstone and flags read as their photos
