@@ -25,6 +25,84 @@ export const WEAR_STATES = {
   old: { edge: 0.75, chip: 0.23, dirt: 0.85, foot: 0.9, foot_m: 0.45, fade: 0.28, curv_gain: 10, breakup: 1.0, contrast: 3.5, grime: 0.4, dirt_strength: 0.9, foot_strength: 0.85 },
 };
 
+/**
+ * The photo samples (P2-1000): where in each kind's dated photo the clean paint, the dusty foot band and the ground
+ * dust beside it are (boxes as fractions of the reality_refs.json crop, with the pixel filter of wear_photo.mjs), and
+ * what node tools/assets/wear_photo.mjs --root <main checkout> measured there on 2026-12-03 (sRGB hex of the mean
+ * linear colour). The owner photos are local only (gitignored, in the main checkout).
+ */
+const SV03 = 'harness/design/reference/owner/netaji_subhash_marg/03_streetview_2025-10_162.jpg';
+const SV05 = 'harness/design/reference/owner/netaji_subhash_marg/05_streetview_2025-10_164.jpg';
+export const WEAR_PHOTO_SAMPLES = [
+  { id: 'barricade_left_sv03', kind: 'barricade_water_red', photo: SV03, date: '2025-10', crop: [0.4, 0.5, 0.75, 0.78], kit: '#c4372a',
+    boxes: { paint: [[0.23, 0.55, 0.42, 0.64], 'red'], foot: [[0.225, 0.66, 0.43, 0.715], 'redish'], dust: [[0.05, 0.5, 0.2, 0.6], 'any'] },
+    measured: { paint: '#c35a4d', foot: '#ad5c4c', dust: '#9d8874' } },
+  { id: 'barricade_right_sv03', kind: 'barricade_water_red', photo: SV03, date: '2025-10', crop: [0.4, 0.5, 0.75, 0.78], kit: '#c4372a',
+    boxes: { paint: [[0.82, 0.36, 0.92, 0.42], 'red'], foot: [[0.815, 0.45, 0.925, 0.5], 'redish'], dust: [[0.05, 0.5, 0.2, 0.6], 'any'] },
+    measured: { paint: '#cf5e50', foot: '#cc6756', dust: '#9d8874' } },
+  { id: 'bollard_a_sv03', kind: 'bollard_striped', photo: SV03, date: '2025-10', crop: [0, 0.5, 0.35, 0.75], kit: '#a3322a',
+    boxes: { cap: [[0.29, 0.42, 0.335, 0.455], 'red'], paint: [[0.295, 0.53, 0.33, 0.6], 'light'], foot: [[0.295, 0.62, 0.33, 0.665], 'any'], dust: [[0.05, 0.72, 0.35, 0.78], 'any'] },
+    measured: { cap: '#89524b', paint: '#b9b0a8', foot: '#8b7c6a', dust: '#755e48' } },
+  { id: 'bollard_b_sv03', kind: 'bollard_striped', photo: SV03, date: '2025-10', crop: [0, 0.5, 0.35, 0.75], kit: '#a3322a',
+    boxes: { cap: [[0.48, 0.395, 0.51, 0.43], 'red'], paint: [[0.48, 0.5, 0.505, 0.58], 'light'], foot: [[0.48, 0.595, 0.505, 0.62], 'any'], dust: [[0.05, 0.72, 0.35, 0.78], 'any'] },
+    measured: { cap: '#965852', paint: '#b9b1a8', foot: '#8d7f6d', dust: '#755e48' } },
+  { id: 'bollard_c_sv03', kind: 'bollard_striped', photo: SV03, date: '2025-10', crop: [0, 0.5, 0.35, 0.75],
+    boxes: { paint: [[0.065, 0.58, 0.095, 0.66], 'light'], foot: [[0.065, 0.685, 0.095, 0.715], 'any'], dust: [[0.05, 0.72, 0.35, 0.78], 'any'] },
+    measured: { paint: '#b4aaa3', foot: '#90826e', dust: '#755e48' } },
+  { id: 'bollard_d_sv05', kind: 'bollard_striped', photo: SV05, date: '2025-10', crop: [0.45, 0.55, 0.85, 0.78],
+    boxes: { paint: [[0.358, 0.53, 0.38, 0.62], 'light'], foot: [[0.358, 0.62, 0.38, 0.66], 'any'], dust: [[0.1, 0.55, 0.6, 0.7], 'any'] },
+    measured: { paint: '#9e948b', foot: '#9a9089', dust: '#a1988e' } },
+  { id: 'handcart_wheel_add00', kind: 'handcart', photo: 'harness/design/reference/reality/handcart/add_00.jpg', date: '2026-02-07', crop: [0, 0, 1, 1],
+    boxes: { paint: [[0.22, 0.43, 0.38, 0.47], 'dark'], foot: [[0.25, 0.62, 0.36, 0.7], 'any'], dust: [[0.05, 0.75, 0.45, 0.9], 'any'], rim: [[0.7, 0.7, 0.82, 0.86], 'dark'] },
+    measured: { paint: '#413834', foot: '#48403c', dust: '#9f9c99', rim: '#282627' } },
+];
+
+/**
+ * The old state of each proven kind, solved from its photo samples by wear_photo.mjs (P2-1000; the owner's "old city"
+ * photos are the old state): foot_strength, the share of the ground dust over the paint in the foot band
+ * (coverFrom(paint, foot, dust) of the dustiest sample); dust, that ground's colour (it replaces the tan of the
+ * Ground054 scan, which baked a pale orange blotch on red); fade, the paint's sun fade (fadeFrom(kit, cap or paint));
+ * foot_m, the dust band's height over 0.75 (the mask is full to 0.61 and gone at 0.9 of foot_m), measured in the photo
+ * against the prop's own height. new and used keep the same fractions of old as before (WEAR_LADDER).
+ */
+export const WEAR_CALIBRATION = {
+  // Street View 03, the left barrier: foot cover 0.37 (the right one 0.09); the dust band 0.14 m of 1.15 m. Fade: the
+  // tank's saturation is 0.61 against the kit's 0.79 (fadeFrom 0.38), but the chips and grime desaturate too: the
+  // baked albedo (wear_photo.mjs --albedo, red pixels) read new 0.76 at fade 0, used 0.57 at 0.144, old 0.45 at 0.32,
+  // so the photo's 0.61 on the bake is fade 0.10
+  barricade_water_red: { photo: 'barricade_left_sv03', foot_strength: 0.37, dust: '#9d8874', fade: 0.1, foot_m: 0.19, sat: 0.61 },
+  // Street View 03, bollards a, b, c: foot cover 0.74, 0.71, 0.65 (median 0.71; Street View 05's d is 0.08, a newer
+  // pair); the grey band 0.12 m of 0.75 m. Fade: the red caps' saturation is 0.45 against the kit's 0.74 (fadeFrom
+  // 0.65), and the baked albedo's red read new 0.77 at fade 0, used 0.51 at 0.293, old 0.33 at 0.65: 0.45 is fade 0.41
+  bollard_striped: { photo: 'bollard_a_sv03', foot_strength: 0.71, dust: '#755e48', fade: 0.41, foot_m: 0.16, sat: 0.45 },
+  // Old Delhi Bazaar 03 (2026-02-07), the big wheel: its foot is as dark as its top (cover 0.04): heavy dark iron rims,
+  // the dust only a veil; the bare iron under the paint is the rim's own rust brown (P2-997)
+  handcart: { photo: 'handcart_wheel_add00', foot_strength: 0.04, dust: '#9f9c99', foot_m: 0.45 },
+};
+/** The ground dust of a kind without a photo sample: the road beside the Street View 03 barrier. */
+export const DEFAULT_DUST = '#9d8874';
+/** new and used as fractions of a kind's calibrated old (the ratios of the P2-826 table: 0.35, 0.6 of 0.85 and so on). */
+export const WEAR_LADDER = {
+  foot_strength: { new: 0.4, used: 0.7 },
+  fade: { new: 0, used: 0.45 },
+  foot_m: { new: 0.25, used: 0.55 },
+};
+
+/** The three states of a kind: WEAR_STATES with the kind's photo calibration on old and the ladder below it. Pure. */
+export function kindStates(kind) {
+  const cal = WEAR_CALIBRATION[kind] || {};
+  const out = {};
+  for (const st of WEAR_ORDER) {
+    const s = { ...WEAR_STATES[st], dust: cal.dust || DEFAULT_DUST };
+    for (const [k, lad] of Object.entries(WEAR_LADDER)) {
+      if (typeof cal[k] !== 'number') continue;
+      s[k] = st === 'old' ? cal[k] : Math.round(cal[k] * lad[st] * 1000) / 1000;
+    }
+    out[st] = s;
+  }
+  return out;
+}
+
 /** The state an area wear number (0 to 1, harness/data/areas/profiles/<id>.json `wear`) picks. */
 export function wearStateFor(wear) {
   const w = Number(wear);
@@ -64,12 +142,14 @@ export const WEAR_KINDS = {
   handcart: {
     metal_painted: { bare: '#7d6a52', rough: 0.6, bare_rough: 0.85 },
     wood_plank: { bare: '#a1978a', rough: 0.85, bare_rough: 0.9 },
-    metal_painted_dark: { bare: '#8e8b85', rough: 0.7, bare_rough: 0.45 },
+    // (P2-1000, P2-997) worn iron goes to rust, not to bright steel: the rim of the Old Delhi Bazaar 03 wheel, #413834
+    metal_painted_dark: { bare: '#413834', rough: 0.7, bare_rough: 0.85 },
     plastic_moulded: { bare: '#b9b4aa', rough: 0.6, bare_rough: 0.75 },
   },
   // (P2-830) roto-moulded plastic does not chip to another colour: a scuff is the same red, sun-faded and dulled
   barricade_water_red: {
-    plastic_moulded: { bare: '#c98a7e', rough: 0.6, bare_rough: 0.78 },
+    // (P2-1000) a scuff on through-coloured plastic is the photo's own sun-dulled red (Street View 03 tank, #c35a4d), not pink
+    plastic_moulded: { bare: '#c35a4d', rough: 0.6, bare_rough: 0.78 },
     print_sign: { bare: '#d8d2c6', rough: 0.5, bare_rough: 0.8 },
   },
 };
@@ -170,11 +250,30 @@ export async function ensureScans(ctx) {
   return out;
 }
 
-/** The wear part of a Blender job. */
-export function wearJob({ kind, states, scans, materials, py }) {
+/** The mean linear colour of a scan image (the dust scan's, so its tint can be divided out). */
+export async function scanMeanLin(file) {
+  const { default: sharp } = await import('sharp');
+  const { data, info } = await sharp(file).removeAlpha().resize({ width: 256 }).raw().toBuffer({ resolveWithObject: true });
+  const s = [0, 0, 0];
+  const lin = (v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+  for (let i = 0; i < data.length; i += info.channels) for (let c = 0; c < 3; c++) s[c] += lin(data[i + c] / 255);
+  const n = data.length / info.channels;
+  return s.map((v) => v / n);
+}
+
+/** The gain that takes the dust scan's mean colour to the photo's dust (linear, per channel). Pure. */
+export function dustTint(dustHex, scanMean) {
+  const lin = (v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+  const d = [0, 2, 4].map((i) => lin(parseInt(dustHex.slice(1 + i, 3 + i), 16) / 255));
+  return d.map((v, i) => Math.round((v / Math.max(1e-4, scanMean[i])) * 1e4) / 1e4);
+}
+
+/** The wear part of a Blender job: the kind's states (kindStates), each with its dust tint when the scan mean is known. */
+export function wearJob({ kind, states, scans, materials, py, dustMean = null }) {
+  const ks = kindStates(kind);
   return {
     py, order: states, samples: 4,
-    states: Object.fromEntries(states.map((s) => [s, WEAR_STATES[s]])),
+    states: Object.fromEntries(states.map((s) => [s, dustMean ? { ...ks[s], dust_tint: dustTint(ks[s].dust, dustMean) } : ks[s]])),
     scans: Object.fromEntries(Object.entries(scans).map(([r, s]) => [r, { file: s.file, tile_m: s.tile_m }])),
     materials: wearMaterials(kind, materials),
   };
