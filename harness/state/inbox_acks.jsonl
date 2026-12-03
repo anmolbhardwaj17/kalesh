@@ -1208,3 +1208,4 @@
 {"id":"mmx84o9oo","ts":"2026-12-03T22:30:13.015Z","reply":"Not in the current play copy yet; building a play copy from the blockout commit with the masses layer now and checking it shows them.","tasks":[],"triage":{"kind":"answer"}}
 {"id":"mmx86q8ux","ts":"2026-12-03T23:27:44.383Z","reply":"Yes, close it: the bakes run their own hidden Blender (blender -b, /opt/homebrew/bin/blender); the open window is only used by the optional Blender connector for library search.","tasks":[],"triage":{"kind":"answer"}}
 {"id":"mmx87edpr","ts":"2026-12-03T23:46:28.678Z","reply":"Repeated in the terminal: yes, close the Blender window; bakes run their own hidden Blender.","tasks":[],"triage":{"kind":"answer"}}
+{"id":"mmx87mivm","ts":"2026-12-03T23:52:48.922Z","reply":"Answered in the terminal: three lanes is the four phase plan signed 2026-12-03 (world, Blender, CP trial); offered to drop to two if he prefers.","tasks":[],"triage":{"kind":"answer"}}

@@ -2841,3 +2841,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-04 05:16 mentor message mmx87edpr handled (triage answer): Repeated in the terminal: yes, close the Blender window; bakes run their own hidden Blender.
 - 2026-12-04 05:17 [P2-1011] added: Street lamps part 2: the CP colonnade lamp through the Blender path, and measured foot wear for both lamps (type prop)
 - 2026-12-04 05:17 [P2-1011] tagged: lane blender, look auto
+- 2026-12-04 05:22 mentor message mmx87mivm handled (triage answer): Answered in the terminal: three lanes is the four phase plan signed 2026-12-03 (world, Blender, CP trial); offered to drop to two if he prefers.
