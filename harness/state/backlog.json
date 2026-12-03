@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-03T13:48:30.959Z",
+  "updated": "2026-12-03T13:48:34.651Z",
   "phases": [
     {
       "id": "P0",
@@ -31018,7 +31018,8 @@
         "One command per asset rebuilds handcart, bollard_striped and barricade_water_red through the whole path; intake green, triangles inside spec",
         "Look-dev sheets old beside new for the three, beside their dated photos; no razor edge at 3 m (sheets read)",
         "Builder hours per asset printed: the first measured Blender rate, written to knowledge/assets.md",
-        "Light check: no judge or critic score gate; the sheet path is in the report, read by the orchestrator and put in front of the owner (dashboard notice); vitest tests for the bevel options green"
+        "Light check: no judge or critic score gate; the sheet path is in the report, read by the orchestrator and put in front of the owner (dashboard notice); vitest tests for the bevel options green",
+        "The proof sheet the owner sees is drawn with --light-cal=on: if P2-831 is merged when the sheet is drawn, with the switch on; if not, the bevel and weld pass merges and the sheet is redrawn with the switch on (one command) before it goes to the owner"
       ],
       "deps": [
         "P2-826",
