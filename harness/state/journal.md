@@ -2722,3 +2722,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-03 20:00 [P2-849] tagged: lane cp-trial, look false
 - 2026-12-03 20:00 [P2-851] tagged: lane cp-trial, look false
 - 2026-12-03 20:00 [P2-853] tagged: lane cp-trial, look false
+- 2026-12-03 20:00 [P2-855] tagged: lane cp-trial, look false
