@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-03T08:59:05.019Z",
+  "updated": "2026-12-03T08:59:09.041Z",
   "phases": [
     {
       "id": "P0",
@@ -29223,7 +29223,16 @@
         "One table in GOLDEN_STREET.md section 11 with every number, its load and, for a line over budget, its first lever"
       ],
       "deps": [
-        "P2-308"
+        "P2-308",
+        "P2-802",
+        "P2-810",
+        "P2-811",
+        "P2-812",
+        "P2-813",
+        "P2-814",
+        "P2-815",
+        "P2-816",
+        "P2-710"
       ],
       "agent": "builder",
       "priority": 2,
