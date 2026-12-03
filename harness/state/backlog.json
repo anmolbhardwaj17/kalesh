@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-03T09:57:51.647Z",
+  "updated": "2026-12-03T09:57:56.020Z",
   "phases": [
     {
       "id": "P0",
@@ -30208,7 +30208,9 @@
       "kind": "feature",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "Cost from P2-770 (quiet 2026-12-03): people GPU 1.41 ms market_fp_n, 2.07 crossing_chowk, 0.75 to_lahori against 0.6 ms; first lever garment and hair surfaces per body and a nearer LOD. The people element's cost line must bring this under budget."
+      ],
       "created": "2026-12-03T08:58:04.975Z",
       "type": "look",
       "order": 40
