@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-03T16:24:58.821Z",
+  "updated": "2026-12-03T16:30:32.344Z",
   "phases": [
     {
       "id": "P0",
@@ -35785,7 +35785,8 @@
       "status": "todo",
       "attempts": 0,
       "notes": [
-        "Raised to priority 1 (2026-12-03): the same setup timeouts (zones.test.mjs and tools/inspector/page.test.mjs) stopped the main verify --quick before any scenario ran. Add zones.test.mjs to the list."
+        "Raised to priority 1 (2026-12-03): the same setup timeouts (zones.test.mjs and tools/inspector/page.test.mjs) stopped the main verify --quick before any scenario ran. Add zones.test.mjs to the list.",
+        "Also: tools/bake/report/pilot_timing.test.mjs asserts the whole pilot bake under pilotFullMin (600 s) even under load; the P2-948 run (load about 40, no bake change) took 602.8 s and failed. Gate the total on load too, or measure with the load and scale."
       ],
       "created": "2026-12-03T15:54:13.837Z",
       "type": "tooling",
