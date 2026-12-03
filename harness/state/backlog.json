@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-03T00:05:10.738Z",
+  "updated": "2026-12-03T00:35:16.859Z",
   "phases": [
     {
       "id": "P0",
@@ -29870,7 +29870,7 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [
         "Round 1: people ok (plot pass in main was stale, rerun npm run plots), life ok apart from tick under load, corridor touch still open: auto starts moving over round the player car while it pulls away (traffic_player.gd speed 0, side_reach ignores drv heading). Round 2 on that.",
@@ -29878,7 +29878,10 @@
       ],
       "created": "2026-12-02T21:04:22.481Z",
       "type": "bug",
-      "started": "2026-12-02T21:05:06.038Z"
+      "started": "2026-12-02T21:05:06.038Z",
+      "done": "2026-12-03T00:35:16.834Z",
+      "summary": "People: main's plot pass was stale (rerun), sellers counted apart, Chowk stand chowk_e on the open paving before the mouth; south drive counted over a whole signal cycle; pull-out clearance reads the inner front corner forward (new test fails before, passes after). verify2 at f450c9d54: golden_pd01_people ok, golden_pd01_corridor_day ok (0 contacts), golden_pd01_life fails only on tick 1.486 ms under load (P2-770). Godot traffic and people tests 72 of 72; typecheck ok.",
+      "commit": "f450c9d54"
     }
   ]
 }
