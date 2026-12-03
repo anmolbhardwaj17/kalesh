@@ -23,7 +23,7 @@ const USAGE = `usage: node harness/bin/asset_library.mjs <command> [flags]
   check                            validate (exit 1 on a problem) and print the counts; plans, sets and licence
                                    records too (no planned source without a licence record)
   classes: parametric, hard_surface, organic, landmark, vehicle, hero_character
-  sources: code_parametric, code_model, cc0_library, ai_3d, owner_upload, none
+  sources: code_parametric, code_model (blockout only, P2-949), cc0_library, ai_3d, owner_upload, sourced_model, blender_model, blender_bake, none
   states:  placeholder (below its spec or the judge), candidate (passes its spec), approved (spec and a verified passing score)`;
 import fs from 'node:fs';
 import path from 'node:path';

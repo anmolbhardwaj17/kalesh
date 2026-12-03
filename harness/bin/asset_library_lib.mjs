@@ -11,10 +11,23 @@
 //                lands every score is unverified, so nothing is approved.
 import { countedPass, meetsBar, scorerOf, counts, VIEW_CLASSES, barOf } from '../../tools/reality/scores.mjs';
 
-export const SOURCES = ['code_parametric', 'code_model', 'cc0_library', 'ai_3d', 'owner_upload', 'none'];
+// (P2-949, enforcement E2, owner 2026-12-03 "real model or scan first, a script only when none fits; code only places")
+// three maker classes say how a model was made: sourced_model (a CC0 or CC-BY model with its page, a CC-BY one with
+// its game/data/credits.json line), blender_model (the mesh built in Blender) and blender_bake (Blender detail baked
+// onto a code mesh). code_model is blockout only from now on: a new code_model intake needs --blockout and a blockout
+// kind never derives approved. cc0_library stays for the CC0 meshes taken in before P2-949.
+export const MAKER_CLASSES = ['sourced_model', 'blender_model', 'blender_bake'];
+export const SOURCES = ['code_parametric', 'code_model', 'cc0_library', 'ai_3d', 'owner_upload', ...MAKER_CLASSES, 'none'];
+/** The licence of a model the project made itself in Blender (a recipe or a hand-built mesh). */
+export const MADE_LICENCE = 'own work (project)';
+/** Licences a sourced model may carry (owner 2026-12-03: "CC0 and CC-BY"); CC-BY needs its credits line. */
+export const SOURCED_LICENCES = ['CC0-1.0', 'CC-BY-4.0'];
 export const SOURCE_TEXT = {
   code_parametric: 'agent code, parametric from data (roads, kerbs, walls, shells)',
-  code_model: 'agent code, scripted modelling with real detail (bevels, UVs, library materials, LODs, collision)',
+  code_model: 'agent code, scripted modelling: blockout only since 2026-12-03 (P2-949), never approved',
+  sourced_model: 'a CC0 or CC-BY model with its page (CC-BY with its game/data/credits.json line)',
+  blender_model: 'a mesh built in Blender (project recipe or a sourced part)',
+  blender_bake: 'Blender detail (recipe or scan) baked onto a code mesh',
   cc0_library: 'CC0 mesh library',
   ai_3d: 'AI image-to-3D from an approved picture',
   owner_upload: 'owner upload',
@@ -31,31 +44,31 @@ export const CLASSES = {
     label: 'Parametric shapes',
     examples: 'roads, kerbs, medians, markings, walls and fences, building shells and facade modules, bridges, flyovers, tunnels, tracks, ground cuts',
     who: 'Agent code from the data (parametric).',
-    makers: ['code_parametric', 'code_model'],
+    makers: ['code_parametric', 'code_model', 'blender_model', 'blender_bake'],
   },
   hard_surface: {
     label: 'Simple hard-surface props',
     examples: 'lamps, lanterns, pillars, railings, bollards, signs, stalls, carts, barriers, bins, huts, goods, AC units',
-    who: 'Agent code first (scripted modelling to the bar); a CC0 mesh or AI image-to-3D only where code cannot reach the bar.',
-    makers: ['code_model', 'cc0_library', 'ai_3d'],
+    who: 'A sourced model (CC0 or CC-BY) first, else a mesh built or detail baked in Blender; agent code only as blockout (P2-949).',
+    makers: ['sourced_model', 'blender_model', 'blender_bake', 'cc0_library', 'ai_3d', 'code_model'],
   },
   organic: {
     label: 'Organic and complex',
     examples: 'trees, shrubs, people in crowds, animals',
     who: 'CC0 library or AI image-to-3D from an approved picture; agent code only when its spec and the judge pass it. The owner\'s MakeHuman bodies and packs for the crowd (decisions.md 2026-11-28, P2-700) are owner uploads, each with its licence.',
-    makers: ['cc0_library', 'ai_3d', 'code_model', 'owner_upload'],
+    makers: ['sourced_model', 'cc0_library', 'ai_3d', 'blender_model', 'blender_bake', 'code_model', 'owner_upload'],
   },
   landmark: {
     label: 'Landmarks',
     examples: 'India Gate, Red Fort, Jama Masjid, CP circle',
-    who: 'Agent code recipes from dated reference photos; AI image-to-3D for ornament from an approved picture.',
-    makers: ['code_model', 'ai_3d', 'cc0_library'],
+    who: 'Built in Blender from dated reference photos (or Blender detail on a code mesh); AI image-to-3D for ornament from an approved picture; agent code only as blockout (P2-949).',
+    makers: ['blender_model', 'blender_bake', 'sourced_model', 'ai_3d', 'cc0_library', 'code_model'],
   },
   vehicle: {
     label: 'Vehicles',
     examples: 'cars, autos, scooters, buses, trucks',
     who: 'Owner uploads (agents cannot make them well); a CC0 mesh if one passes; code stand-ins until then.',
-    makers: ['owner_upload', 'cc0_library', 'ai_3d', 'code_model'],
+    makers: ['owner_upload', 'sourced_model', 'blender_model', 'blender_bake', 'cc0_library', 'ai_3d', 'code_model'],
   },
   hero_character: {
     label: 'Player and hero characters',
@@ -288,6 +301,30 @@ export function specCheck(kind, materialIds = null) {
   return { ok: p.length === 0, problems: p };
 }
 
+/** The maker class of a kind: the source of its last passing intake when it has one, else the kind's source. */
+export function makerOf(kind) {
+  return kind?.intake?.source || kind?.source || 'none';
+}
+
+/** A code_model blockout (P2-949): an intake record marked blockout, or an intake made in code_model after the rule
+ * (the record carries blockout: true). The code kinds taken in before 2026-12-03 have no flag and keep their state
+ * until their next intake (decisions.md 2026-12-03). */
+export function isBlockout(kind) {
+  return !!kind?.intake?.blockout && kind.intake.source === 'code_model';
+}
+
+/** Counts of the kinds by maker class (makerOf), with the blockout count: the number the world status sheet reads. */
+export function makerCounts(lib) {
+  const by = Object.fromEntries(SOURCES.map((s) => [s, 0]));
+  let blockout = 0;
+  for (const k of lib?.kinds || []) {
+    const m = makerOf(k);
+    by[m] = (by[m] || 0) + 1;
+    if (isBlockout(k)) blockout++;
+  }
+  return { total: (lib?.kinds || []).length, byMaker: by, blockout, new: MAKER_CLASSES.reduce((a, m) => a + (by[m] || 0), 0) };
+}
+
 /** The state the evidence allows, with its reasons. The source never decides it on its own. */
 export function deriveState(kind0, materialIds = null) {
   const why = [];
@@ -301,6 +338,9 @@ export function deriveState(kind0, materialIds = null) {
   // a score below the bar of any scorer holds a kind back; a self score that meets it does not lift it (P2-137)
   if (s && (typeof s.meets === 'boolean' ? !s.meets : s.pass === false)) why.push(`below the judge: ${s.average} by ${s.scorer}${s.verified ? '' : ' (unverified)'}`);
   if (why.length) return { state: 'placeholder', reasons: why };
+  // (P2-949) a code_model blockout never reaches approved, whatever its score: approval needs a sourced_model, a
+  // blender_model or a blender_bake through the intake
+  if (isBlockout(kind0)) return { state: 'candidate', reasons: ['code_model blockout (P2-949): never approved; approval needs a sourced_model, blender_model or blender_bake through the intake'] };
   if (s && s.pass && s.verified) return { state: 'approved', reasons: [`passes its spec and the judge (${s.average} by ${s.scorer})`] };
   return { state: 'candidate', reasons: [s ? `passes its spec; its passing score is not verified yet (independent judge, P2-137)` : 'passes its spec; not judged yet'] };
 }
@@ -385,13 +425,18 @@ export function kindProblems(k, { materialIds = null } = {}) {
     if (k.licence !== 'CC0-1.0') at('a CC0 library mesh needs licence CC0-1.0');
     if (!/^https?:\/\//.test(String(k.sourceUrl || ''))) at('a CC0 library mesh needs its source URL');
   }
+  if (k.source === 'sourced_model') {
+    if (!SOURCED_LICENCES.includes(k.licence)) at(`a sourced model needs licence ${SOURCED_LICENCES.join(' or ')}, got ${k.licence || 'none'}`);
+    if (!/^https?:\/\//.test(String(k.sourceUrl || ''))) at('a sourced model needs its source page as sourceUrl');
+  }
+  if ((k.source === 'blender_model' || k.source === 'blender_bake') && !k.licence) at(`a ${k.source} needs its licence ("${MADE_LICENCE}", or the sourced part's)`);
   if (k.source === 'ai_3d') {
     if (!k.licence) at('an AI 3D mesh needs the licence of the tool output');
     if (!k.sourceUrl) at('an AI 3D mesh needs the approved picture or the tool page as sourceUrl');
   }
   // P2-771: an owner upload of an organic kind (the MakeHuman crowd) carries its licence: the packs mix CC0 and CC-BY
   if (k.source === 'owner_upload' && k.class === 'organic' && !k.licence) at('an owner upload of an organic kind needs its licence (the packs mix CC0 and CC-BY)');
-  if (['code_parametric', 'code_model', 'owner_upload', 'cc0_library', 'ai_3d'].includes(k.source) && !(k.files || []).length) at(`source ${k.source} needs its files`);
+  if (['code_parametric', 'code_model', 'owner_upload', 'cc0_library', 'ai_3d', ...MAKER_CLASSES].includes(k.source) && !(k.files || []).length) at(`source ${k.source} needs its files`);
   if ((k.source === 'code_parametric' || k.source === 'code_model') && k.licence !== CODE_LICENCE) at(`code needs licence "${CODE_LICENCE}"`);
   const s = k.spec;
   if (!s || typeof s !== 'object') at('no spec');
@@ -425,6 +470,11 @@ export function kindProblems(k, { materialIds = null } = {}) {
     if (!['candidate', 'approved'].includes(k.intake.state)) at(`intake state ${k.intake.state}: an intake record is candidate or approved`);
     if (!k.intake.licence) at('intake record with no licence');
     if (!(k.intake.files || []).length) at('intake record with no files');
+    // P2-949: the intake's maker class is a known source the class allows; a code model is blockout, never approved
+    if (k.intake.source && !SOURCES.includes(k.intake.source)) at(`intake source ${k.intake.source} (${SOURCES.join(', ')})`);
+    else if (k.intake.source && cls && !cls.makers.includes(k.intake.source)) at(`intake source ${k.intake.source} is not allowed for class ${k.class}`);
+    if (k.intake.source === 'code_model' && k.intake.state === 'approved') at('intake source code_model is blockout only and can never be approved (P2-949)');
+    if (k.intake.blockout && k.intake.source !== 'code_model' && k.intake.source !== 'code_parametric') at(`a blockout intake record must be code, got ${k.intake.source}`);
   }
   if (STATES.includes(k.state)) {
     const d = deriveState(k, materialIds);

@@ -107,7 +107,9 @@ export async function main(argv) {
   for (const row of rows) {
     const kind = lib.kinds.find((k) => k.id === row.id);
     console.log(`\n== ${row.id}: levels ${row.tris.join(' / ')} triangles`);
-    const code = await intake([row.file, '--kind', row.id, '--licence', LICENCES[row.id] || LICENCE, '--source', sourceFor(kind), ...(args.dry ? ['--dry'] : [])]);
+    // (P2-949) a code model is blockout only: it comes in with --blockout and is never approved
+    const src = sourceFor(kind);
+    const code = await intake([row.file, '--kind', row.id, '--licence', LICENCES[row.id] || LICENCE, '--source', src, ...(src === 'code_model' ? ['--blockout'] : []), ...(args.dry ? ['--dry'] : [])]);
     if (code !== 0) refused++;
     else if (!args.dry) {
       const dir = path.join(ROOT, 'game', 'assets', 'library', row.id);

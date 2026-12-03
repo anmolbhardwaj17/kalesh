@@ -7,7 +7,9 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { describe, it, expect } from 'vitest';
-import { planRun, inspectLow, readGlb, writeGlb, carryPhysics, bake, blenderPath, HIGH_LICENCES } from './blender_bake.mjs';
+import { planRun, inspectLow, readGlb, writeGlb, carryPhysics, bake, blenderPath, HIGH_LICENCES, bakeSource, stampMaker } from './blender_bake.mjs';
+import { glbMakerStamp } from './intake_lib.mjs';
+import { MADE_LICENCE } from '../../harness/bin/asset_library_lib.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '..', '..');
@@ -73,7 +75,28 @@ describe('blender_bake arguments', () => {
     const ok = planRun([...base, '--licence', 'CC-BY-4.0', '--url', 'https://sketchfab.com/x', '--author', 'Someone'], { exists: yes });
     expect(ok.job.high).toBe('/x/scan.glb');
     expect(ok.job.recipe).toBe(null);
-    expect(ok.job.source).toEqual({ licence: 'CC-BY-4.0', url: 'https://sketchfab.com/x', author: 'Someone' });
+    expect(ok.job.source).toEqual({ source: 'blender_bake', licence: 'CC-BY-4.0', url: 'https://sketchfab.com/x', author: 'Someone', base: 'code mesh', detail: 'scan or sculpt' });
+  });
+
+  it('P2-949: a recipe bake onto a code mesh is blender_bake, onto a mesh built in Blender blender_model, and the glb says so', () => {
+    // the library bollard is Godot's export of the code kind: a recipe bake onto it is blender_bake, the project's own work
+    const r = planRun(['bollard_striped', '--no-intake'], { exists: yes });
+    expect(r.job.source).toEqual({ source: 'blender_bake', licence: MADE_LICENCE, url: null, author: null, base: 'code mesh', detail: 'recipe' });
+    const godot = { asset: { generator: 'Godot Engine v4.7.2.stable', version: '2.0' } };
+    const blender = { asset: { generator: 'Khronos glTF Blender I/O v5.0.21', version: '2.0' } };
+    expect(bakeSource({ lowJson: godot }).source).toBe('blender_bake');
+    expect(bakeSource({ lowJson: blender })).toMatchObject({ source: 'blender_model', base: 'mesh built in Blender', licence: MADE_LICENCE });
+    expect(bakeSource({ lowJson: null }).source).toBe('blender_bake');
+    // a re-bake of a baked glb (Blender wrote it) keeps the class its stamp names
+    expect(bakeSource({ lowJson: stampMaker(structuredClone(blender), 'blender_bake') }).source).toBe('blender_bake');
+    expect(bakeSource({ lowJson: stampMaker(structuredClone(godot), 'blender_model') }).source).toBe('blender_model');
+    expect(planRun(['bollard_striped', '--no-intake'], { exists: yes, readLow: () => blender }).job.source.source).toBe('blender_model');
+    // the stamp survives the glb writer and the intake reads it as the default --source
+    const json = stampMaker({ asset: { version: '2.0' }, nodes: [] }, 'blender_bake');
+    expect(json.asset.extras.kalesh_maker).toBe('blender_bake');
+    expect(glbMakerStamp(writeGlb(json, null))).toBe('blender_bake');
+    expect(glbMakerStamp(writeGlb({ asset: { version: '2.0', extras: { kalesh_maker: 'made_up' } } }, null))).toBe(null);
+    expect(glbMakerStamp(Buffer.from('not a glb at all, no magic'))).toBe(null);
   });
 
   it('defaults: the library model, the kind recipe, the reports folder, 512 px a metre', () => {
