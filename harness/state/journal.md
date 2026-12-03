@@ -2248,3 +2248,5 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-03 17:41 mentor message mmx7ikkir handled (triage direction): Trial area set to Connaught Place; the planner is told now.
 - 2026-12-03 17:42 replan RP-170 from note mmx7il6xi: applied: Mode THREE LANES (CP trial, Blender, people) in project rules and decisions.md
 - 2026-12-03 17:42 mentor message mmx7il6xi handled (triage direction): Yes: a third lane runs the Blender list in parallel, bake path first, then street props, fronts, vehicles, trees and landmarks. The planner is writing it into the plan.
+- 2026-12-03 17:43 replan RP-171 from note mmx7in03o: applied: RP-168 replan widened: 50 ordered tasks with blocker removal, prune code-built look tasks
+- 2026-12-03 17:43 mentor message mmx7in03o handled (triage direction): The planner now writes the next 50 tasks in order across the three lanes, blockers first, and skips the code-built look tasks the new pipeline replaces. I will show you the list.

@@ -2150,6 +2150,18 @@
         "by": "orchestrator",
         "note": "Mode THREE LANES (CP trial, Blender, people) in project rules and decisions.md"
       }
+    },
+    {
+      "id": "RP-171",
+      "msg": "mmx7in03o",
+      "text": "also now make a tasks list based on this in order for atleats next 50 taks so we can work on those then also it should be in a way that blockers also keeps on getting removed and other taks which ere made becasue of code based things and will be replace,remove them now those tasks are not needed ...",
+      "at": "2026-12-03T12:13:35.094Z",
+      "status": "done",
+      "done": {
+        "at": "2026-12-03T12:13:35.094Z",
+        "by": "orchestrator",
+        "note": "RP-168 replan widened: 50 ordered tasks with blocker removal, prune code-built look tasks"
+      }
     }
   ]
 }
