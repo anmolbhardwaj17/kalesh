@@ -2505,3 +2505,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-03 19:15 [P2-859] skipped: RP-172 G1: merged into P2-958 (traffic ring 1); the CP trial's traffic and walkers come from the ring system (P2-958, P2-960), not a third hand made zone
 - 2026-12-03 19:15 [P2-861] deps now: P2-857, P2-855, P2-853, P2-958
 - 2026-12-03 19:15 [P3-025] skipped: RP-172: replaced by P2-958 (traffic ring 1) and P2-961 (traffic ring 2), cut smaller and pulled into P2
+- 2026-12-03 19:15 [P3-026] deps now: P2-961
