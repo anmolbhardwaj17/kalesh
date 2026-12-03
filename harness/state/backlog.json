@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-03T12:52:55.393Z",
+  "updated": "2026-12-03T12:56:40.564Z",
   "phases": [
     {
       "id": "P0",
@@ -30950,7 +30950,9 @@
       "kind": "feature",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "From P2-823: the props intake allows only CC0 for library meshes (licenceCheck); a CC-BY high source passes the bake but the intake refuses it. Add a cc_by_library maker plus a credits.json check."
+      ],
       "created": "2026-12-03T12:18:34.298Z",
       "type": "tooling",
       "look": false,
