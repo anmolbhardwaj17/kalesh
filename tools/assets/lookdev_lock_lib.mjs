@@ -57,6 +57,19 @@ const SHEET = /^harness\/reports\/lookdev\/([a-z0-9][a-z0-9_.-]*)\/[^/]+\.(png|j
 export const folderKind = (folder) => String(folder || '').split('__')[0];
 /** The folder of a sheet path, or null when the path is not a sheet under harness/reports/lookdev/<folder>/. */
 export const sheetFolder = (sheet) => SHEET.exec(String(sheet || ''))?.[1] ?? null;
+/** The files the library's look-dev records point at (each sheet and the reader.json beside it), repo-relative and
+ * sorted: what a scratch copy of the library needs beside it (tools/assets/scratch_root.mjs). */
+export function lookdevFiles(lib) {
+  const out = new Set();
+  for (const k of lib?.kinds || []) {
+    const rec = k.lookdev;
+    const folder = sheetFolder(rec?.sheet);
+    if (!folder) continue;
+    out.add(rec.sheet);
+    out.add(`harness/reports/lookdev/${folder}/reader.json`);
+  }
+  return [...out].sort();
+}
 
 /** Problems of one look-dev record for kind `kindId` (empty when it is whole and its lock holds). */
 export function lookdevProblems(rec, kindId, { lights = FIXED_LIGHTS } = {}) {

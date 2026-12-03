@@ -4,9 +4,11 @@
 # a detailed source of the same object: a CC0 or CC-BY scan or sculpt (job.high, any mesh Blender imports) or a recipe
 # (job.recipe, tools/assets/bake_recipes/<kind>.py: builds the high mesh in Blender from the kind's profile plus
 # scripted relief). It then:
-#   1. gives every LOD a new first UV map `bake` (the old one is kept second, `source_uv`): Smart UV Project, then all
-#      LODs packed into one atlas, LOD1 and LOD2 at a half and a quarter of LOD0's density;
-#   2. picks the atlas size so LOD0 carries at least job.ppm pixels a metre (512, FIDELITY_BAR);
+#   1. gives every LOD a new first UV map `bake` (the old one is kept second, `source_uv`): Smart UV Project, thin
+#      islands hinged to a neighbour and ring islands cut into arcs (P2-1007), then all LODs packed into one atlas,
+#      LOD1 and LOD2 at LOD_DENSITY of LOD0's density;
+#   2. picks the atlas size so LOD0 carries at least job.ppm pixels a metre (512, FIDELITY_BAR), at most job.max_size
+#      (2048, the game's map cap: the intake caps every map there, so a bigger bake only loses texels downscaled);
 #   3. bakes, Cycles on the CPU with a fixed seed and sample count:
 #        normal     tangent space, OpenGL (+Y), from the high mesh (selected to active)
 #        occlusion  AO of the high mesh and the ground it stands on, within job.ao_m
@@ -129,17 +131,158 @@ def new_uv_first(me):
     bake.active_render = True
 
 
+# Texel density of each level against LOD0 (P2-1007). A prop's LOD1 draws from 15 m and LOD2 from 40 m (prop_kinds.gd
+# LOD_M): at 1920 px across a 70 degree view the screen shows about 90 and 35 px a metre there, so a quarter (128) and
+# an eighth (64) of LOD0's 512 cover them, and the atlas they free goes to LOD0 (the handcart reached 412 px/m at
+# 2048 with a half and a quarter).
+LOD_DENSITY = [1.0, 0.25, 0.125]
+# An island under THIN_M across (a plank's edge, a rail's side, a beam's face) is hinged to its biggest neighbour island
+# along its long side and unfolds flat beside it; standing alone, a 2 cm sliver is 10 px wide with a gap of 6 px on
+# every side, and the handcart's 900 of them left the atlas half empty (P2-1007).
+THIN_M = 0.08
+# An island that fills under HOLLOW_FILL of its bounding box (a wheel's side ring) is cut into HOLLOW_PARTS arcs: the
+# packer never puts an island inside a ring's hole.
+HOLLOW_FILL = 0.4
+HOLLOW_PARTS = 8
+
+
+def _islands_by(bm, joined):
+    """Face groups of a bmesh: faces in one group when `joined(edge, face_a, face_b)` holds for a shared edge."""
+    n = len(bm.faces)
+    par = list(range(n))
+
+    def find(i):
+        while par[i] != i:
+            par[i] = par[par[i]]
+            i = par[i]
+        return i
+    for e in bm.edges:
+        lf = e.link_faces
+        if len(lf) == 2 and joined(e, lf[0], lf[1]):
+            par[find(lf[0].index)] = find(lf[1].index)
+    groups = {}
+    for f in bm.faces:
+        groups.setdefault(find(f.index), []).append(f)
+    return groups, find
+
+
+def join_thin(ob, thin_m):
+    """Re-unwraps the smart project islands of `ob` (angle based, then islands at one scale) with every thin island
+    hinged to its largest neighbour island along its long side: a tree of hinges, so each unfolds flat beside its
+    face with no stretch. Returns the number of hinges."""
+    me = ob.data
+    select_only([ob], ob)
+    bpy.ops.object.mode_set(mode="EDIT")
+    bpy.ops.mesh.select_all(action="SELECT")
+    bpy.ops.uv.select_all(action="SELECT")
+    bpy.ops.uv.seams_from_islands(mark_seams=True)
+    bpy.ops.object.mode_set(mode="OBJECT")
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    bm.faces.ensure_lookup_table()
+    s = abs(ob.matrix_world.determinant()) ** (1.0 / 3.0)
+    isl, find = _islands_by(bm, lambda e, a, b: not e.seam)
+    area = {k: sum(f.calc_area() for f in fs) * s * s for k, fs in isl.items()}
+    tree = {k: k for k in isl}
+
+    def root(k):
+        while tree[k] != k:
+            k = tree[k]
+        return k
+    hinges = 0
+    for k in sorted(isl, key=lambda k: area[k]):
+        bound = {}
+        for f in isl[k]:
+            for e in f.edges:
+                if e.seam and len(e.link_faces) == 2:
+                    g = e.link_faces[0] if e.link_faces[1] is f else e.link_faces[1]
+                    if g is not f:
+                        bound.setdefault(find(g.index), []).append(e)
+        if not bound:
+            continue
+        L = max(e.calc_length() for es in bound.values() for e in es) * s
+        width = area[k] / L if L > 0 else 0
+        if L <= 0 or width >= thin_m or width * 3 > L:
+            continue
+        cands = [(area[j], j) for j, es in bound.items()
+                 if max(e.calc_length() for e in es) * s >= 0.5 * L and root(j) != root(k)]
+        if not cands:
+            continue
+        j = max(cands)[1]
+        for e in bound[j]:
+            e.seam = False
+        tree[root(k)] = root(j)
+        hinges += 1
+    bm.to_mesh(me)
+    bm.free()
+    bpy.ops.object.mode_set(mode="EDIT")
+    bpy.ops.mesh.select_all(action="SELECT")
+    bpy.ops.uv.unwrap(**op_kwargs(bpy.ops.uv.unwrap, method="ANGLE_BASED", margin=0.002))
+    bpy.ops.uv.select_all(action="SELECT")
+    bpy.ops.uv.average_islands_scale()
+    bpy.ops.object.mode_set(mode="OBJECT")
+    return hinges
+
+
+def split_hollow(ob, fill_max, parts):
+    """Cuts every UV island of `ob` that fills under `fill_max` of its bounding box into `parts` arcs by angle round
+    its centre (each arc moved off the others, so the packer takes them as islands that nest). Returns the count."""
+    me = ob.data
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    uv = bm.loops.layers.uv["bake"]
+
+    def same_uv(e, a, b):
+        ua = {l.vert.index: l[uv].uv for l in a.loops}
+        ub = {l.vert.index: l[uv].uv for l in b.loops}
+        return all((ua[v.index] - ub[v.index]).length < 1e-6 for v in e.verts)
+    groups, _ = _islands_by(bm, same_uv)
+    cut = 0
+    for faces in groups.values():
+        if len(faces) < parts * 2:
+            continue
+        us = [l[uv].uv.copy() for f in faces for l in f.loops]
+        x0, x1 = min(p.x for p in us), max(p.x for p in us)
+        y0, y1 = min(p.y for p in us), max(p.y for p in us)
+        box = (x1 - x0) * (y1 - y0)
+        a2 = 0.0
+        for f in faces:
+            pts = [l[uv].uv for l in f.loops]
+            for k in range(1, len(pts) - 1):
+                u = pts[k] - pts[0]
+                v = pts[k + 1] - pts[0]
+                a2 += 0.5 * abs(u.x * v.y - u.y * v.x)
+        if box <= 0 or a2 / box >= fill_max:
+            continue
+        cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+        cut += 1
+        for f in faces:
+            mx = sum(l[uv].uv.x for l in f.loops) / len(f.loops)
+            my = sum(l[uv].uv.y for l in f.loops) / len(f.loops)
+            k = int((math.atan2(my - cy, mx - cx) + math.pi) / (2 * math.pi) * parts) % parts
+            for l in f.loops:
+                l[uv].uv.x += 10.0 * (k + parts * cut)
+    bm.to_mesh(me)
+    bm.free()
+    return cut
+
+
 def unwrap(lods, margin):
-    """Smart UV Project of every LOD into its own 0..1, then LOD1+ scaled down, then one pack of all of them."""
+    """Smart UV Project of every LOD into its own 0..1, thin islands hinged and ring islands cut, then LOD1+ scaled
+    down to LOD_DENSITY (the pack puts all of them in one atlas). Returns [{lod, hinges, rings}] per level."""
+    info = []
     for ob in lods:
         new_uv_first(ob.data)
         select_only([ob], ob)
         bpy.ops.object.mode_set(mode="EDIT")
         bpy.ops.mesh.select_all(action="SELECT")
-        bpy.ops.uv.smart_project(**op_kwargs(bpy.ops.uv.smart_project, angle_limit=math.radians(60), island_margin=margin,
+        bpy.ops.uv.smart_project(**op_kwargs(bpy.ops.uv.smart_project, angle_limit=math.radians(70), island_margin=margin,
                                               area_weight=0.0, correct_aspect=True, scale_to_bounds=False))
         bpy.ops.object.mode_set(mode="OBJECT")
-    # islands of every LOD at a common world scale first (smart project scales each object on its own)
+        hinges = join_thin(ob, float(JOB.get("thin_m", THIN_M)))
+        arcs = split_hollow(ob, HOLLOW_FILL, HOLLOW_PARTS)
+        info.append({"lod": lod_of(ob.name) or 0, "hinges": hinges, "rings": arcs})
+    # islands of every LOD at a common world scale first (each unwrap scales each object on its own)
     base = None
     for ob in lods:
         me = ob.data
@@ -149,12 +292,12 @@ def unwrap(lods, margin):
             raise Refuse("%s: the unwrap gave no UV area (a mesh with no faces?)" % ob.name)
         s = math.sqrt(a3 / a2)
         lv = lod_of(ob.name) or 0
-        # LOD1 at half, LOD2 and farther at a quarter of LOD0's density
-        s *= [1.0, 0.5, 0.25][min(lv, 2)]
+        s *= LOD_DENSITY[min(lv, len(LOD_DENSITY) - 1)]
         base = base or s
         uv = np.empty(len(me.uv_layers["bake"].data) * 2, dtype=np.float32)
         me.uv_layers["bake"].data.foreach_get("uv", uv)
         me.uv_layers["bake"].data.foreach_set("uv", uv * (s / base))
+    return info
 
 
 def pack(lods, margin):
@@ -162,28 +305,29 @@ def pack(lods, margin):
     bpy.ops.object.mode_set(mode="EDIT")
     bpy.ops.mesh.select_all(action="SELECT")
     bpy.ops.uv.select_all(action="SELECT")
-    bpy.ops.uv.pack_islands(**op_kwargs(bpy.ops.uv.pack_islands, udim_source="CLOSEST_UDIM", rotate=True, scale=True,
-                                        margin_method="FRACTION", margin=margin, shape_method="CONCAVE"))
+    bpy.ops.uv.pack_islands(**op_kwargs(bpy.ops.uv.pack_islands, udim_source="CLOSEST_UDIM", rotate=True, rotate_method="ANY",
+                                        scale=True, margin_method="FRACTION", margin=margin, shape_method="CONCAVE"))
     bpy.ops.object.mode_set(mode="OBJECT")
 
 
-def pack_to_density(lods, lod0s, ppm, gap_px):
-    """Packs the atlas for the smallest power of two side (256 to 4096) that gives LOD0 `ppm` px a metre with islands
-    `gap_px` pixels apart at that side (a gap in pixels, not a fraction: many small islands at a fixed fraction waste
-    most of a big atlas). Returns (size, world area, LOD0 UV area)."""
+def pack_to_density(lods, lod0s, ppm, gap_px, max_size=2048):
+    """Packs the atlas for the smallest power of two side (256 to `max_size`) that gives LOD0 `ppm` px a metre with
+    islands `gap_px` pixels apart at that side (a gap in pixels, not a fraction: many small islands at a fixed fraction
+    waste most of a big atlas); at `max_size` it keeps what that side gives (the intake judges it). Returns (size,
+    world area, LOD0 UV area)."""
     a3 = sum(area_of(o) for o in lod0s)
     # start at the side LOD0 needs at 60 percent fill: a prop of many small parts (a handcart's spokes) packed at 256 px
     # with an 8 px gap is all margin, and the packer then scales every island to nothing (P2-826)
     size = 256
-    while size < 4096 and size < ppm * math.sqrt(a3 / 0.6):
+    while size < max_size and size < ppm * math.sqrt(a3 / 0.6):
         size *= 2
     while True:
         pack(lods, gap_px / size)
         a2 = sum(uv_area(o.data, "bake") for o in lod0s)
-        if a2 > 0 and (ppm * math.sqrt(a3 / a2) <= size or size >= 4096):
+        if a2 > 0 and (ppm * math.sqrt(a3 / a2) <= size or size >= max_size):
             return size, a3, a2
-        if size >= 4096:
-            raise Refuse("the atlas packs LOD0 to no area even at 4096 px (too many islands for the gap)")
+        if size >= max_size:
+            raise Refuse("the atlas packs LOD0 to no area even at %d px (too many islands for the gap)" % max_size)
         size *= 2
 
 
@@ -432,10 +576,12 @@ def main():
         sc.collection.objects.link(ground)
 
     margin_px = int(JOB.get("margin_px", 4))
-    unwrap(lods, 0.004)
+    unwrap_info = unwrap(lods, 0.004)
     ppm = float(JOB.get("ppm", 512))
-    # islands 8 px apart: bilinear reads and the first mips at an island's edge never reach a neighbour island
-    size, a3, a2 = pack_to_density(lods, lod0s, ppm, float(JOB.get("gap_px", 8)))
+    # islands 6 px apart at the shipped side (the bake margin of 4 px never reaches a neighbour island; bilinear reads
+    # and the first two mips stay on the island, the empty atlas is filled from the islands, atlas_fill.mjs). Until
+    # P2-1007 the gap was 8 px at a 4096 bake, which the 2048 cap halved to 4.
+    size, a3, a2 = pack_to_density(lods, lod0s, ppm, float(JOB.get("gap_px", 6)), int(JOB.get("max_size", 2048)))
     texel = size * math.sqrt(a2 / a3)
 
     lo, hi = bbox(lods)
@@ -588,6 +734,7 @@ def main():
         "worldArea": round(a3, 5), "uvFraction": round(a2, 4), "highTris": high_tris, "lowTris": low_tris,
         "lods": [o.name for o in lods], "albedoFrom": albedo_from, "bounds": {"min": lo, "max": hi},
         "blender": bpy.app.version_string, "samples": sc.cycles.samples, "wear": wear_files, "bevel": bevel_info,
+        "unwrap": unwrap_info, "lodDensity": LOD_DENSITY,
     })
 
 

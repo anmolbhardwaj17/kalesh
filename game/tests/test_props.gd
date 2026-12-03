@@ -223,7 +223,7 @@ func test_blender_made_kinds_draw_their_own_maps() -> void:
 ## or asked for (--props-baked): a blocked kind with a baked glb places its code model; the look-dev stage's wear item
 ## and a request place the bake.
 func test_a_blocked_kind_with_a_bake_places_the_code_model() -> void:
-	var id := "barricade_water_red"
+	var id := "handcart" # a kind with a bake that is not approved (barricade and bollard are, P2-1007)
 	t.ok(ResourceLoader.exists(Kinds.baked_path(id)), "%s has a baked model beside the code model" % id)
 	PropLib.set_baked_request(PackedStringArray())
 	t.ok(not PropLib.baked_allowed(id), "%s is not approved, so the street does not draw its bake" % id)

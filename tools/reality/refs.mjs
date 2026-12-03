@@ -93,6 +93,10 @@ export const QUERIES = {
   kit_cables: { cats: ['Chandni Chowk', 'Old Delhi'], q: ['Old Delhi wires', 'tangled wires Delhi', 'electric wires Chandni Chowk'], must: 'wire|cable|electric' },
   stall_tarp: { cats: ['Street vendors in Delhi', 'Sarojini Nagar Market'], q: ['street stall tarpaulin Delhi', 'roadside clothes stall Delhi', 'pavement vendor Delhi'], must: 'stall|vendor|market|bazaar|hawker' },
   traffic_cone: { cats: ['Traffic cones in India', 'Traffic cones'], q: ['traffic cone Delhi', 'traffic cone India road'], must: 'cone' },
+  // P2-834: the CP colonnade kit (harness/design/areas/cp_kit_sheet.md): one search pool, kept per piece with
+  // `refs-pick cp_column 3,7 --from cp_kit` (cp_column, cp_colonnade_bay, cp_shop_front, cp_window_bay, cp_cornice,
+  // cp_parapet)
+  cp_kit: { cats: ['Connaught Place, New Delhi', 'New normal days in Connaught Place, New Delhi during COVID-19 pandemic in Delhi'], q: ['Connaught Place colonnade', 'Connaught Place columns', 'Connaught Place block building', 'Connaught Place inner circle', 'Connaught Place corridor shops'], must: 'connaught|rajiv chowk' },
   // P2-803: the people bench (harness/data/benches/people.json): one dated Delhi street photo per sample. Search only:
   // the kept photos go to harness/design/reference/people/ (people.json there), not to the reality catalog
   bench_people_kurta: { cats: ['Kurta', 'People of Old Delhi'], q: ['kurta pyjama Delhi street', 'man white kurta Chandni Chowk', 'Jama Masjid men kurta street'], must: 'delhi|chandni|chowk|jama' },

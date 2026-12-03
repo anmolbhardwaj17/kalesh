@@ -380,7 +380,14 @@ async function main(argv) {
     // The timeout is the safety net if the runner dies before quit(). --quit-after counts frames, and a headless loop
     // runs thousands a second while a test waits for engine frames (test_sim_clock.gd), so it is set far out. The cap is 7 minutes: the suite passed 3 minutes on a loaded machine once the car replay tests joined (P2-325). The run
     // only counts with the runner's own summary line: an engine that quits early must not read as a pass.
-    const r = runGodot(g.path, ['--headless', '--path', project, '-s', 'res://tests/run_tests.gd', '--quit-after', '50000000'], { timeoutMs: 420000 });
+    // P2-1008: with three lanes on the machine the suite ran past 7 minutes after 663 passes and 0 failures, so the cap
+    // follows the load like the P2-999 timing tests: busy (1 minute load over half the cores) gives three times the
+    // quiet cap; KALESH_GODOT_TEST_MS overrides both.
+    const load = os.loadavg()[0];
+    const busy = load > os.cpus().length / 2;
+    const capMs = Number(process.env.KALESH_GODOT_TEST_MS) || (busy ? 3 : 1) * 420000;
+    console.log(`godot test: suite limit ${Math.round(capMs / 1000)} s (load ${load.toFixed(1)} on ${os.cpus().length} cores, ${busy ? 'busy: limit x3' : 'quiet'})`);
+    const r = runGodot(g.path, ['--headless', '--path', project, '-s', 'res://tests/run_tests.gd', '--quit-after', '50000000'], { timeoutMs: capMs });
     if (!/^godot tests: \d+ passed, 0 failed$/m.test(r.out) && r.status === 0 && !r.timedOut) {
       console.log('godot test: FAIL (the runner never printed its summary line: it quit before every test ran)');
       return 1;
