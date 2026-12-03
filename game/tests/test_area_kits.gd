@@ -373,6 +373,10 @@ func test_sign_boards_take_names_only_from_the_kit_names_file() -> void:
 ## every name of it from chandni_chowk_main and the same trade in every board cell as the kit's own.
 func test_golden_market_fronts_take_chandni_chowk_names() -> void:
 	var lib := _lib()
+	# (P2-819) after a streamed city (test_streaming) the shared library is the lazy one, and the city's leaving freed its
+	# district kits: bind the two golden kits as a tile of the corridor does (kit_residency.gd paths takes the cc atlas)
+	if lib.residency != null:
+		lib.residency.ensure(["market", "hardware"])
 	t.ok(str(lib.sign_places.get("market", "")) == "cc", "the market kit has a place atlas (cc)")
 	var box: Vector4 = lib.place_boxes.get("market", Vector4.ZERO)
 	# the golden corridor (door_goods.gd BOX) and a point of Old Lajpat Rai Market's front (M2) inside it

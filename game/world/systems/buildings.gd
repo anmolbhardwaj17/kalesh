@@ -85,6 +85,10 @@ func _init(parent: Node3D, stand_ins: Dictionary) -> void:
 		lib.surfaces.start()
 	# (P2-744) the scanned wall sets (only with --surfaces=sets)
 	Sets.start()
+	# (P2-819) the sets' pool task is static: one the city's poll never collected (a city gone before its loads were made
+	# into arrays, the test run's quit) was "Pages in use ... WorkerThreadPool::Group" at exit; a next city starts it again
+	if parent != null and not parent.tree_exiting.is_connected(Sets.finish):
+		parent.tree_exiting.connect(Sets.finish)
 	folded_on = not "folded" in _style_off()
 	Wear.setup(parent, _style_off())
 	# (P2-355) the folded rooms' nets start once the city is ready (start_nets): they cost the boot about 1 s

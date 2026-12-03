@@ -36,6 +36,8 @@ var parked := {}
 var city: Node = null
 var _ready_rows := false
 var _ticks := 0
+## (P2-819) the syncs that found no rider due yet (the parked autos are looked at every PARKED_EVERY of them)
+var _idle_calls := 0
 ## The traffic's agents of the last sync (a held frame seats from them).
 var _agents: Array = []
 
@@ -86,6 +88,10 @@ func sync(agents: Array, dt: float, camera: Camera3D) -> void:
 	if error != "":
 		return
 	if not _ready_rows:
+		# (P2-819) the rows start loading only once a rider is due: a seated agent or a parked auto's driver near the
+		# camera. Traffic that is off still syncs every tick, and an idle city kept four loaded rows past its dispose.
+		if crowd == null and not _rider_due(agents, camera):
+			return
 		_ready_rows = _load_step()
 		if not _ready_rows:
 			return
@@ -120,6 +126,26 @@ func sync(agents: Array, dt: float, camera: Camera3D) -> void:
 	if _ticks % 45 == 1:
 		crowd.set_night(float(Spots.light_weights(DayClock.hour).night))
 	crowd.tick(dt, cam, camera)
+
+
+## (P2-819) True when a rider would sit now: an agent with a seat in view, or (every PARKED_EVERY calls) a parked auto
+## with a driver within NEAR_M of the camera.
+func _rider_due(agents: Array, camera: Camera3D) -> bool:
+	for a: Dictionary in agents:
+		var node: Variant = a.get("node")
+		if is_instance_valid(node) and (node as Node3D).visible and (node as Node).has_meta("seat"):
+			return true
+	_idle_calls += 1
+	if camera == null or _idle_calls % PARKED_EVERY != 1:
+		return false
+	var plots: Variant = city.get("plots") if is_instance_valid(city) else null
+	if plots == null or not (plots as Object).has_method("parked_near"):
+		return false
+	var cam := camera.global_position
+	for p: Array in plots.parked_near(cam.x, cam.z, NEAR_M):
+		if p.size() >= 7 and str(p[0]) == "auto" and bool(p[3]):
+			return true
+	return false
 
 
 ## A person on the seat of body node `n` (agent `a`): its row and look drawn from the agent's id, so a body keeps its

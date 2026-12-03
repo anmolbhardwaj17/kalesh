@@ -258,6 +258,11 @@ static func read_webp(path: String) -> Image:
 static func poll() -> bool:
 	if _task < 0 or not WorkerThreadPool.is_group_task_completed(_task):
 		return false
+	return _collect()
+
+
+## Main thread: waits for the pool task and makes its images into the arrays (bound to the registered materials).
+static func _collect() -> bool:
 	WorkerThreadPool.wait_for_group_task_completion(_task)
 	_task = -1
 	var arrays := []
@@ -410,7 +415,7 @@ static func info() -> Dictionary:
 
 
 ## Waits for the pool task (teardown).
+## (P2-819) The load is collected, not dropped: another city may still wait for these arrays (start runs once).
 static func finish() -> void:
 	if _task >= 0:
-		WorkerThreadPool.wait_for_group_task_completion(_task)
-		_task = -1
+		_collect()
