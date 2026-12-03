@@ -91,6 +91,9 @@ uniform sampler2DArray cloth_tex : filter_linear_mipmap, repeat_enable;
 // the look colour a subtle tint over it (CLOTH_TINT); a negative x (its metres a UV unit) marks a garment whose UV
 // takes no pattern (a tee, trousers: plain)
 uniform sampler2DArray cloth_albedo : source_color, filter_linear_mipmap, repeat_enable;
+// P2-804 round 2: a CC0 dust scan (ambientCG Surface Imperfections 015, its opacity: crowd_skin.gd CLOTH_DUST) laid
+// round the body in the rest pose: where the street's dust settles on the hems and shoes (white when unset: even dust)
+uniform sampler2D cloth_dust : hint_default_white, filter_linear_mipmap, repeat_enable;
 const float CLOTH_TINT = 0.3;
 uniform float cloth_on = 0.0;
 // how far the pack's relief bends the normal
@@ -680,11 +683,31 @@ void fragment() {
 					c = mix(c, pack * tint, cu.w);
 				}
 				cloth_bend = (ct.gb - 0.5) * 2.0 * CLOTH_BEND * (1.0 - smoothstep(4.0, 12.0, length(VERTEX)));
-				rough = slot > 2.5 && slot < 3.5 ? 0.75 : 0.93;
-				spec = 0.2;
+				rough = slot > 2.5 && slot < 3.5 ? 0.75 : 0.95;
+				// P2-804 round 2 (critic: 'still a soft satin sheen on the shoulder by day'): cotton's specular lower
+				// (0.2 drew a broad grazing lobe on the sun side of the shoulder) and a fainter rim
+				spec = slot < 2.5 ? 0.1 : 0.2;
 				// P2-804 (critic on bench p1: 'a pale mint satin with a soft sheen'): the body's rim (rim_gain) on a
 				// mapped garment drew that sheen round its edges; cotton keeps a faint one (no extra per pixel cost)
-				rim_k = slot < 2.5 ? rim_gain * 0.3 : rim_k;
+				rim_k = slot < 2.5 ? rim_gain * 0.15 : rim_k;
+			}
+			// P2-804 round 2 (critic: 'spotless: no dust on the pyjama hem, sandals or kurta; the photo is dusty'): the
+			// street's dust where the feet kick it up, by height in the rest pose (scaled to this body): a shoe all over
+			// (most at the sole), a bottom's lowest 22 cm, a long top's (a kurta's) lowest 14 cm above the knee. The
+			// dust's own colour (a dry tan grey, by the cloth gain so it dims at night), laid by the dust scan (cloth_dust,
+			// three times round the body, 45 cm a repeat up it) so it settles in real patches and specks. Ordinary shirts
+			// end far above it; one fetch per garment pixel
+			if (slot > 0.5 && slot < 3.5) {
+				float yn = p.y * 1.75 * 0.815 / head_band.x;
+				float dk = slot < 1.5 ? 1.0 - smoothstep(0.44, 0.62, yn) : (slot < 2.5 ? 1.0 - smoothstep(0.06, 0.32, yn) : 1.0 - 0.45 * smoothstep(0.0, 0.1, yn));
+				float ang = atan(p.x, p.z + 0.005);
+				float sp = texture(cloth_dust, vec2(ang / 6.2831853 * 3.0, p.y / 0.45)).r;
+				dk = clamp(dk * (0.25 + 1.6 * sp), 0.0, 1.0);
+				vec3 dust = vec3(0.41, 0.35, 0.27) * (cloth_gain / 0.8);
+				// a thin film: on dark cloth it reads at half the cover (a black trouser's hem greyed, not turned khaki)
+				float film = mix(0.5, 1.0, smoothstep(0.08, 0.4, dot(c, vec3(0.2126, 0.7152, 0.0722))));
+				c = mix(c, dust * mix(0.8, 1.1, sp), 0.72 * dk * film);
+				rough = mix(rough, 1.0, dk);
 			}
 			// the face parts' chain below (slots 7 on); the body's and the garments' slots are done above
 			if (slot < 4.5) {

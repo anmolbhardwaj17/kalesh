@@ -420,6 +420,13 @@
       "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
       "source": "http://www.makehumancommunity.org/node/438",
       "since": "P2-707"
+    },
+    {
+      "id": "acg_surface_imperfections_015",
+      "text": "Dust mask \"Surface Imperfections 015\" from ambientCG.com (its opacity map, cut to 256 px grey); in game as the street dust on the crowd's hems and shoes (game/characters/crowd/skin/cloth_dust.png). Created using Surface Imperfections 015 from ambientCG.com, licensed under the Creative Commons CC0 1.0 Universal License",
+      "licence": "CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/)",
+      "source": "https://ambientcg.com/a/SurfaceImperfections015",
+      "since": "P2-804"
     }
   ]
 }
