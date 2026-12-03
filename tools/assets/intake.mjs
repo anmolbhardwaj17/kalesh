@@ -10,11 +10,17 @@
 // kinds by maker class. P2-827: each material slot's base colour range is printed and judged (30 to 240 sRGB,
 // tools/assets/base_colour_lib.mjs; a new asset outside it is refused unless harness/data/base_colour_exceptions.json
 // lists it with a reason); `audit` measures the whole library and writes harness/reports/lookdev/base_colour_audit.json.
+// P2-950: a kind turns approved only with a look-dev record (lookdev {sheet, date, lights, reader}) whose reader check
+// holds; `lookdev <kind> --sheet <file> --lights <rig>` records it (tools/assets/lookdev_lock.mjs), `lookdev` alone
+// lists the kinds approved before look-dev (tools/assets/lookdev_lock_lib.mjs).
 const USAGE = `usage: node tools/assets/intake.mjs <model.glb|.gltf|.fbx> --kind <library kind id> --licence <licence>
          [--source sourced_model|blender_model|blender_bake|cc0_library|ai_3d|owner_upload|code_model] [--blockout]
          [--url <source page>] [--author "..."] [--map slot=library_material,...] [--dry] [--json]
        node tools/assets/intake.mjs counts [--json]
        node tools/assets/intake.mjs audit [--json]
+       node tools/assets/intake.mjs lookdev [--json]
+       node tools/assets/intake.mjs lookdev <kind> --sheet <sheet image> --lights calibrated|day_cycle
+         [--bar hero|common] [--date YYYY-MM-DD] [--dry] [--json]
   --kind     the asset library kind (node harness/bin/asset_library.mjs list); parametric kinds are never imported
   --licence  CC0-1.0, CC-BY-4.0, "own work (project)", "owner, <tool> commercial use", ...; CC0-1.0 implies
              --source cc0_library, CC-BY-4.0 implies sourced_model; a CC-BY model needs its page (--url) and a line
@@ -31,6 +37,12 @@ const USAGE = `usage: node tools/assets/intake.mjs <model.glb|.gltf|.fbx> --kind
   audit      the base colour of every model in game/assets/library and every library material tone against 30 to
              240 sRGB (P2-827): count and ids outside, written to harness/reports/lookdev/base_colour_audit.json;
              existing assets are reported, never refused
+  lookdev    (P2-950) a kind turns approved (spec and a verified judge pass) only with a look-dev record: the sheet
+             harness/reports/lookdev/<kind or kind__variant>/<date>.jpg (tools/look/lookdev.mjs), its date, the light
+             rig it was drawn in (--lights) and the Sonnet reader's reader.json beside it, which must pass
+             harness/bin/lookdevread.mjs check at its bar (--bar overrides); refused or blocked, nothing is written.
+             With no kind: the counts, the kinds approved before look-dev (kept while their model is the same) and the
+             kinds the judge passed that wait for a sheet
   base colour: every run prints each material slot's min and max base colour (sRGB levels; a texture judged on its
              1st to 99th percentile, metal on the low end only); a new asset outside 30 to 240 is refused unless
              harness/data/base_colour_exceptions.json lists its kind and slot with a reason
@@ -47,6 +59,8 @@ import { formatLibrary } from '../../harness/bin/asset_library_lib.mjs';
 import { judgeIntake, parseMap, intakeRecord, recordIntake, glbMakerStamp, makerCounts } from './intake_lib.mjs';
 import { rangeLine, exceptionsProblems } from './base_colour_lib.mjs';
 import { auditLibrary, auditText } from './base_colour_audit.mjs';
+import { recordLookdev } from './lookdev_lock.mjs';
+import { lookdevStatus, statusText } from './lookdev_lock_lib.mjs';
 
 // real path: Godot warns on a case mismatch when the shell's cwd spells the folder differently
 const HERE = fs.realpathSync.native(path.dirname(fileURLToPath(import.meta.url)));
@@ -102,16 +116,50 @@ export function countsText(c) {
   return lines.join('\n');
 }
 
+/** (P2-950) `lookdev`: the look-dev standing of the library, or one kind's look-dev record (refused when the sheet, the
+ * light rig or the reader's list do not hold). */
+function lookdevCmd(args) {
+  const kindId = args._[1];
+  const chk = checkCliArgs({ ...args, _: args._.slice(2) }, kindId ? ['sheet', 'lights', 'bar', 'date', 'dry', 'json'] : ['json'], USAGE);
+  if (chk.exit !== null) { out(chk.text); return chk.exit; }
+  const lib = readJ(FILES.library, null);
+  if (!lib) { out(`no asset library at ${rel(FILES.library)}`); return 1; }
+  if (!kindId) {
+    const s = lookdevStatus(lib);
+    out(args.json ? JSON.stringify(s, null, 2) : statusText(s));
+    return s.refused.length ? 1 : 0;
+  }
+  const str = (v) => (v === undefined || v === true ? undefined : String(v));
+  if (!str(args.sheet) || !str(args.lights)) { out(`lookdev <kind> needs --sheet and --lights\n\n${USAGE}`); return 2; }
+  const materialIds = new Set(Object.keys(readJ(FILES.materials, { materials: {} }).materials || {}));
+  const r = recordLookdev(lib, kindId, { root: ROOT, sheet: str(args.sheet), rig: str(args.lights), bar: str(args.bar), date: str(args.date), materialIds });
+  if (args.json) out(JSON.stringify({ kind: kindId, ok: r.ok, refused: r.refused, blocking: r.blocking, warnings: r.warnings, record: r.record, state: r.kind?.state ?? null, dry: !!args.dry }, null, 2));
+  else {
+    for (const w of r.warnings) out(`note ${w}`);
+    if (r.refused.length) out(`REFUSED ${kindId} look-dev:\n${r.refused.map((x) => `  - ${x}`).join('\n')}`);
+    else if (!r.ok) out(`LOCK BLOCKED ${kindId} (bar ${r.bar}): ${r.blocking.length} reader row(s) a player notices\n${r.blocking.map((b) => `  - [${b.notice} m] ${b.differs}`).join('\n')}`);
+  }
+  if (!r.ok) return 1;
+  if (!args.dry) {
+    const i = lib.kinds.findIndex((k) => k.id === kindId);
+    lib.kinds[i] = r.kind;
+    fs.writeFileSync(FILES.library, formatLibrary(lib));
+  }
+  if (!args.json) out(`LOOK-DEV ${kindId}: ${r.record.sheet} (${r.record.date}, ${r.record.lights.rig}), reader lock ok at bar ${r.record.lock.bar}, ${r.record.lock.rows} row(s) for the next pass; state ${r.kind.state}${args.dry ? ' (dry run, nothing written)' : `; wrote ${rel(FILES.library)}`}`);
+  return 0;
+}
+
 export async function main(argv) {
   const args = parseArgs(argv, { booleans: ['dry', 'json', 'blockout'] });
   const file = args._[0];
+  if (file === 'lookdev') return lookdevCmd(args);
   if (file === 'counts') {
     const chk = checkCliArgs({ ...args, _: args._.slice(1) }, ['json'], USAGE);
     if (chk.exit !== null) { out(chk.text); return chk.exit; }
     const lib = readJ(FILES.library, null);
     if (!lib) { out(`no asset library at ${rel(FILES.library)}`); return 1; }
     const c = makerCounts(lib);
-    out(args.json ? JSON.stringify(c, null, 2) : countsText(c));
+    out(args.json ? JSON.stringify(c, null, 2) : `${countsText(c)}\n  ${'look-dev'.padEnd(16)} ${lookdevStatus(lib).before.length} approved before look-dev (P2-950: intake.mjs lookdev)`);
     return 0;
   }
   if (file === 'audit') {

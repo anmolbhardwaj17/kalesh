@@ -21,10 +21,12 @@ const USAGE = `usage: node harness/bin/asset_library.mjs <command> [flags]
   show <id>                        one kind as JSON
   table                            the source table: who makes each class
   check                            validate (exit 1 on a problem) and print the counts; plans, sets and licence
-                                   records too (no planned source without a licence record)
+                                   records too (no planned source without a licence record); look-dev records read
+                                   again (P2-950: the sheet is there and its reader.json still passes)
   classes: parametric, hard_surface, organic, landmark, vehicle, hero_character
   sources: code_parametric, code_model (blockout only, P2-949), cc0_library, ai_3d, owner_upload, sourced_model, blender_model, blender_bake, none
-  states:  placeholder (below its spec or the judge), candidate (passes its spec), approved (spec and a verified passing score)`;
+  states:  placeholder (below its spec or the judge), candidate (passes its spec), approved (spec, a verified passing score
+           and a look-dev record, P2-950: node tools/assets/intake.mjs lookdev)`;
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -167,6 +169,9 @@ async function main(argv) {
       if (warns.length) console.log(`${warns.length} warnings (first 5):\n${warns.slice(0, 5).join('\n')}`);
       const records = loadRecords();
       probs.push(...planCheck(lib, records));
+      // P2-950: each look-dev record's sheet is there and the reader's list beside it still passes at its bar
+      const { recheckLookdev } = await import('../../tools/assets/lookdev_lock.mjs');
+      probs.push(...recheckLookdev(lib, ROOT));
       for (const set of Object.keys(lib.sets || {})) {
         const bad = unlicensed(lib, set, { records: records.map });
         const cur = currentUnlicensed(lib, set);
