@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-03T08:59:43.268Z",
+  "updated": "2026-12-03T08:59:46.995Z",
   "phases": [
     {
       "id": "P0",
@@ -28406,7 +28406,8 @@
       "status": "partial",
       "attempts": 1,
       "notes": [
-        "partial over the lane limit (--force), lane map already had P2-553, P2-554, P2-567"
+        "partial over the lane limit (--force), lane map already had P2-553, P2-554, P2-567",
+        "RP-166: buildings element (planned by P2-811). The wall path is judged on the buildings bench; its cost closes at that element's rollout and P2-770."
       ],
       "created": "2026-12-01T12:25:45.257Z",
       "model": "opus",
