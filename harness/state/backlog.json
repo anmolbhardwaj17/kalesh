@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-03T13:35:37.089Z",
+  "updated": "2026-12-03T13:42:29.902Z",
   "phases": [
     {
       "id": "P0",
@@ -33874,6 +33874,1428 @@
       "notes": [],
       "created": "2026-12-03T13:35:37.089Z",
       "type": "system"
+    },
+    {
+      "id": "P2-944",
+      "phase": "P2",
+      "title": "Lanes in the task tool: cp-trial, blender, world and people (enforcement E7)",
+      "desc": "RP-172. Lane: world (main checkout). Source: harness/design/audits/2026-12-03_FLOW_AUDIT_AND_WORLD_PLAN.md A.5 E7. Scope: harness/bin/partials.mjs LANES, task.mjs next and tag, their tests; the lane tags of the open tasks. Today the tool knows main, map, reel, cars and prep, so task.mjs next --lane cannot hand out the three running lanes. Add cp-trial, blender, world and people; then tag every open task of RP-168 and RP-172 from the lane lists in harness/state/plan_RP168.json block rp172.lanes (task.mjs tag <id> --lane <lane>, one loop). Efficient by design (owner 2026-12-03: \"I hope they are made in a way that its effienct also, not slow us down\"): machine checks that run in seconds; no verify --quick in this task. Pillar: The city opens up.",
+      "accept": [
+        "task.mjs next --lane blender, --lane cp-trial and --lane world each print the first open task of that lane in plan_RP168.json rp172.lanes (three outputs pasted); --lane people prints the first held people task or nothing ready",
+        "Every open task listed in rp172.lanes carries its lane (a one line node check prints 0 untagged); partials keep the lane they were opened in",
+        "The lane test (vitest) covers the four new lanes and a wrong lane still exits 2; it runs in under 5 s",
+        "docs/ARCHITECTURE.md and the READ_MAP area say what was added, and a one-line gotcha is in harness/state/knowledge/<area>.md",
+        "The command has a --help line or a usage line in its header, and a wrong flag prints it and exits non-zero"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-03T13:42:29.892Z",
+      "type": "tooling"
+    },
+    {
+      "id": "P2-945",
+      "phase": "P2",
+      "title": "Brief digest carries the asset pipeline to every task that makes or places a look asset (enforcement E1)",
+      "desc": "RP-172. Lane: world (main checkout). Source: harness/design/audits/2026-12-03_FLOW_AUDIT_AND_WORLD_PLAN.md A.5 E1, plus the brief line of E8 (the Modes block was rewritten by the orchestrator in commit c7eb83a79, FOUR PHASE WORLD PLAN). Scope: harness/data/brief_digest.json, the mode lines the brief prints, and their test. No game code. Today the lk_pipeline line reaches only look, prop and vehicle briefs, and the prop digest still says \"score 7.5, keep a wear recipe\" and \"keep a procedural placeholder\". Efficient by design (owner 2026-12-03: \"I hope they are made in a way that its effienct also, not slow us down\"): machine checks that run in seconds; no verify --quick in this task.",
+      "accept": [
+        "task.mjs brief P2-826 and P2-845 (builder and verifier roles) print the lk_pipeline line; the tooling, system and content types are in its for list",
+        "The score line reads \"no score gate on trial, Blender and world tasks: a reader lists what differs\"; the placeholder line reads \"code shapes are blockout only\"; the digest stays under its byte cap (printed)",
+        "The brief prints the FOUR PHASE WORLD PLAN block's lanes, bars and checks lines and no mode line marked OFF",
+        "The digest test covers one tooling, one system and one prop brief and runs in under 5 s",
+        "Unit tests (vitest) cover the logic including the refusal and edge cases; a test that touches harness state runs on a scratch HARNESS_ROOT copy (HARNESS_STATE=local), never on the real state",
+        "docs/ARCHITECTURE.md and the READ_MAP area say what was added, and a one-line gotcha is in harness/state/knowledge/<area>.md",
+        "The command has a --help line or a usage line in its header, and a wrong flag prints it and exits non-zero"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-03T13:42:29.893Z",
+      "type": "tooling"
+    },
+    {
+      "id": "P2-946",
+      "phase": "P2",
+      "title": "An independent reader for look-dev sheets: one Sonnet reader per three sheets, 15 minutes, no score (enforcement E5)",
+      "desc": "RP-172. Lane: world (main checkout). Source: harness/design/audits/2026-12-03_FLOW_AUDIT_AND_WORLD_PLAN.md A.5 E5. Scope: a rules.json row, the verifier brief line in brief_digest.json and harness/design/VERIFY.md. No code. Today the maker draws the sheet and the lane's own manager passes it. Efficient by design (owner 2026-12-03: \"I hope they are made in a way that its effienct also, not slow us down\"): machine checks that run in seconds; no verify --quick in this task.",
+      "accept": [
+        "Rule row: every batch of up to three look-dev sheets is read by one Sonnet reader who did not make them, capped at 15 minutes, writing a difference list against the photo at 3 and 10 m, no score; rules.mjs validate green",
+        "A row \"a player would notice at 3 m\" (hero streets) or \"at 10 m\" (common level) blocks the lock; the rest goes on the asset's own list (written in VERIFY.md and the verifier brief)",
+        "The reader's list sits beside the sheet in harness/reports/lookdev/<asset>/ (path pattern in the rule and in task.mjs brief --role verifier P2-835)",
+        "Unit tests (vitest) cover the logic including the refusal and edge cases; a test that touches harness state runs on a scratch HARNESS_ROOT copy (HARNESS_STATE=local), never on the real state",
+        "docs/ARCHITECTURE.md and the READ_MAP area say what was added, and a one-line gotcha is in harness/state/knowledge/<area>.md",
+        "The command has a --help line or a usage line in its header, and a wrong flag prints it and exits non-zero"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-03T13:42:29.894Z",
+      "type": "tooling"
+    },
+    {
+      "id": "P2-947",
+      "phase": "P2",
+      "title": "Two tripwires: frozen code prop kinds and a noise ceiling in the look shaders (enforcement E3)",
+      "desc": "RP-172. Lane: world (main checkout). Source: harness/design/audits/2026-12-03_FLOW_AUDIT_AND_WORLD_PLAN.md A.5 E3. Scope: one vitest file and two small data files. No game code. Today no test fails when a new kind script is added to game/world/props/kinds/ (51 there), and nothing guards noise added to the five look shaders (P2-804 round 2 added folds to crowd_body the day the rule was written). Efficient by design (owner 2026-12-03: \"I hope they are made in a way that its effienct also, not slow us down\"): machine checks that run in seconds; no verify --quick in this task.",
+      "accept": [
+        "A new file in game/world/props/kinds/ fails the test unless it is listed in blockout_kinds.json with a reason (shown by a temp file in the test)",
+        "The count of noise calls in lib_surface, crowd_body, road_b, wear_ground and vehicle_b is held in a ceiling file; a higher count fails unless the line is in the exceptions file with a reason; the count may fall",
+        "rules.json: lk_wear_built_into_the_asset and lk_blender_makes_code_places name this test in enforced_by and turn to enforced; rules.mjs validate green; the test runs in under 5 s",
+        "Unit tests (vitest) cover the logic including the refusal and edge cases; a test that touches harness state runs on a scratch HARNESS_ROOT copy (HARNESS_STATE=local), never on the real state",
+        "docs/ARCHITECTURE.md and the READ_MAP area say what was added, and a one-line gotcha is in harness/state/knowledge/<area>.md",
+        "The command has a --help line or a usage line in its header, and a wrong flag prints it and exits non-zero"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-03T13:42:29.894Z",
+      "type": "tooling"
+    },
+    {
+      "id": "P2-948",
+      "phase": "P2",
+      "title": "Source ladder and mesh rule written into OWNER_EYE.md and BLENDER_TASKS.md (enforcement E6)",
+      "desc": "RP-172. Lane: world (main checkout). Source: harness/design/audits/2026-12-03_FLOW_AUDIT_AND_WORLD_PLAN.md A.5 E6. The planner already added the two lines to every open Blender and kit task in RP-172 (task.mjs edit). This task writes them into the docs builders and verifiers read first. Docs only, no game run. Efficient by design (owner 2026-12-03: \"I hope they are made in a way that its effienct also, not slow us down\"): machine checks that run in seconds; no verify --quick in this task.",
+      "accept": [
+        "OWNER_EYE.md \"How assets are made\" carries: the search record line (three libraries, found, used or why not) and the mesh line (rebuilt in Blender or sourced unless a lathe or plain box; noise only for relief under 5 mm; wear placed by baked maps)",
+        "BLENDER_TASKS.md header carries the same two lines",
+        "A node one liner over the live backlog prints 0 open blender lane tasks without both lines",
+        "Unit tests (vitest) cover the logic including the refusal and edge cases; a test that touches harness state runs on a scratch HARNESS_ROOT copy (HARNESS_STATE=local), never on the real state",
+        "docs/ARCHITECTURE.md and the READ_MAP area say what was added, and a one-line gotcha is in harness/state/knowledge/<area>.md",
+        "The command has a --help line or a usage line in its header, and a wrong flag prints it and exits non-zero"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-03T13:42:29.894Z",
+      "type": "tooling"
+    },
+    {
+      "id": "P2-949",
+      "phase": "P2",
+      "title": "Intake maker classes sourced_model, blender_model and blender_bake; code_model is blockout only (enforcement E2)",
+      "desc": "RP-172. Lane: blender (.worktrees/blender). Source: harness/design/audits/2026-12-03_FLOW_AUDIT_AND_WORLD_PLAN.md A.5 E2. Scope: tools/assets/intake_lib.mjs, intake.mjs, blender_bake.mjs, library_import.mjs and their tests. Today blender_bake.mjs labels a recipe bake source code_model, so the library cannot tell new from old, and a CC-BY model cannot enter the library (P2-850 needs it). Efficient by design (owner 2026-12-03: \"I hope they are made in a way that its effienct also, not slow us down\"): machine checks that run in seconds; no verify --quick in this task.",
+      "accept": [
+        "A CC-BY model with its page and a credits.json line passes the intake; without the line it is refused (vitest, under 5 s)",
+        "A recipe bake is recorded as blender_bake and a mesh built in Blender as blender_model, in bake.json and the library entry",
+        "code_model is accepted only with --blockout and can never reach the state approved (vitest)",
+        "One command prints the count by maker class (the number the world status sheet reads)",
+        "docs/ARCHITECTURE.md and the READ_MAP area say what was added, and a one-line gotcha is in harness/state/knowledge/<area>.md",
+        "The command has a --help line or a usage line in its header, and a wrong flag prints it and exits non-zero"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-03T13:42:29.894Z",
+      "type": "tooling"
+    },
+    {
+      "id": "P2-950",
+      "phase": "P2",
+      "title": "Look-dev lock: the intake refuses \"approved\" without a look-dev record (enforcement E4)",
+      "desc": "RP-172. Lane: cp-trial (.worktrees/lane2). Source: harness/design/audits/2026-12-03_FLOW_AUDIT_AND_WORLD_PLAN.md A.5 E4, right behind P2-827 in the same intake. Scope: the library entry and the intake. Efficient by design (owner 2026-12-03: \"I hope they are made in a way that its effienct also, not slow us down\"): machine checks that run in seconds; no verify --quick in this task.",
+      "accept": [
+        "A library entry carries lookdev {sheet, date, lights, reader}; the intake refuses the state approved without it (vitest, under 5 s)",
+        "Existing approved entries are listed as \"approved before look-dev\", not refused (count printed; today 24)",
+        "lk_lookdev_before_placing turns to enforced with this check; rules.mjs validate green",
+        "docs/ARCHITECTURE.md and the READ_MAP area say what was added, and a one-line gotcha is in harness/state/knowledge/<area>.md",
+        "The command has a --help line or a usage line in its header, and a wrong flag prints it and exits non-zero"
+      ],
+      "deps": [
+        "P2-827"
+      ],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-03T13:42:29.895Z",
+      "type": "tooling"
+    },
+    {
+      "id": "P2-951",
+      "phase": "P2",
+      "title": "District style catalogue: 171 zones to 9 kit families (N9)",
+      "desc": "RP-172. Lane: world (main checkout). Light: data and docs only, no game run, no heavy lock. Source: harness/design/audits/2026-12-03_FLOW_AUDIT_AND_WORLD_PLAN.md C.4 and C.6 N9. Scope: harness/data/areas/families.json and one sheet per family under harness/design/families/. K1 old city shop house, K2 mixed and commercial midrise, K3 office slab, K4 government flats, K5 compound wall gate and bungalow, K6 colonial colonnade (the CP kit), K7 glass tower and mall, K8 self built brick, K9 heritage wall and ruin; 37 open land zones get \"open\". This is the common level choice; each family splits into exact local sub-kits in its area refinement (owner 2026-12-03 asked \"why only 9 kit families\"; answered: 9 for the common level, sub-kits per area later).",
+      "accept": [
+        "Every built up zone of harness/data/zones.json districtZones has exactly one family; the count per family K1 to K9 and open is printed",
+        "families.json carries per family its 8 piece list, colours and roof type (the dated photo boards are the K1 to K4 board tasks)",
+        "A vitest checks that every districtZones set maps to a family or to \"open\" (under 5 s)",
+        "Every written file parses (JSON.parse or the schema check) and every line has an id, a speaker and a place in a named scene",
+        "Every voice line and effect the text needs is registered with assets.mjs (voice or sfx request) so nothing waits for audio",
+        "Respect rule (GAME.md): the lines are read for it, and the text is plain direct English or natural Hinglish with no em dashes"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-03T13:42:29.895Z",
+      "type": "content"
+    },
+    {
+      "id": "P2-952",
+      "phase": "P2",
+      "title": "Family kit K2 mixed and commercial midrise: dated photo board and size sheet",
+      "desc": "RP-172. Lane: world (main checkout). Light: data, no game run (owner 2026-12-03: \"but why blender work is later cant we startit on the side if its gonna help everywhere\"; the boards start as soon as N9 assigns the families). Source: harness/design/audits/2026-12-03_FLOW_AUDIT_AND_WORLD_PLAN.md C.4. Building sets: commercial_midrise, mixed_midrise, hotel_strip, government_colony_market, hospital_campus. The board feeds the family's Blender pieces. Test front site later: a Daryaganj block (PD/Z-DARYA).",
+      "accept": [
+        "At least 8 dated Delhi photos of mixed and commercial midrise with licence and source page in harness/design/families/K2.md",
+        "A size sheet: bay width, floor height, opening sizes, parapet, plinth, in metres, each with its source photo or measure",
+        "The 8 piece list (ground floor shop bay, ground floor plain bay, upper window bay, balcony bay, corner, parapet, roof room, gate or entry) with which pieces repeat most, so the first Blender piece is the most used one",
+        "Every written file parses (JSON.parse or the schema check) and every line has an id, a speaker and a place in a named scene",
+        "Every voice line and effect the text needs is registered with assets.mjs (voice or sfx request) so nothing waits for audio",
+        "Respect rule (GAME.md): the lines are read for it, and the text is plain direct English or natural Hinglish with no em dashes"
+      ],
+      "deps": [
+        "P2-951"
+      ],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-03T13:42:29.895Z",
+      "type": "content"
+    },
+    {
+      "id": "P2-953",
+      "phase": "P2",
+      "title": "Family kit K1 old city shop house: dated photo board and size sheet",
+      "desc": "RP-172. Lane: world (main checkout). Light: data, no game run (owner 2026-12-03: \"but why blender work is later cant we startit on the side if its gonna help everywhere\"; the boards start as soon as N9 assigns the families). Source: harness/design/audits/2026-12-03_FLOW_AUDIT_AND_WORLD_PLAN.md C.4. Building sets: old_city_bazaar, old_city_lanes. The board feeds the family's Blender pieces. Test front site later: an old city block outside the golden corridor (Sitara Bazaar PD-10 or the Z-SOUTH lanes).",
+      "accept": [
+        "At least 8 dated Delhi photos of old city shop house with licence and source page in harness/design/families/K1.md",
+        "A size sheet: bay width, floor height, opening sizes, parapet, plinth, in metres, each with its source photo or measure",
+        "The 8 piece list (ground floor shop bay, ground floor plain bay, upper window bay, balcony bay, corner, parapet, roof room, gate or entry) with which pieces repeat most, so the first Blender piece is the most used one",
+        "Every written file parses (JSON.parse or the schema check) and every line has an id, a speaker and a place in a named scene",
+        "Every voice line and effect the text needs is registered with assets.mjs (voice or sfx request) so nothing waits for audio",
+        "Respect rule (GAME.md): the lines are read for it, and the text is plain direct English or natural Hinglish with no em dashes"
+      ],
+      "deps": [
+        "P2-951"
+      ],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-03T13:42:29.895Z",
+      "type": "content"
+    },
+    {
+      "id": "P2-954",
+      "phase": "P2",
+      "title": "Family kit K3 office slab: dated photo board and size sheet",
+      "desc": "RP-172. Lane: world (main checkout). Light: data, no game run (owner 2026-12-03: \"but why blender work is later cant we startit on the side if its gonna help everywhere\"; the boards start as soon as N9 assigns the families). Source: harness/design/audits/2026-12-03_FLOW_AUDIT_AND_WORLD_PLAN.md C.4. Building sets: institutional_offices, central_vista_offices, transit. The board feeds the family's Blender pieces. Test front site later: ITO crossing (IT-01).",
+      "accept": [
+        "At least 8 dated Delhi photos of office slab with licence and source page in harness/design/families/K3.md",
+        "A size sheet: bay width, floor height, opening sizes, parapet, plinth, in metres, each with its source photo or measure",
+        "The 8 piece list (ground floor shop bay, ground floor plain bay, upper window bay, balcony bay, corner, parapet, roof room, gate or entry) with which pieces repeat most, so the first Blender piece is the most used one",
+        "Every written file parses (JSON.parse or the schema check) and every line has an id, a speaker and a place in a named scene",
+        "Every voice line and effect the text needs is registered with assets.mjs (voice or sfx request) so nothing waits for audio",
+        "Respect rule (GAME.md): the lines are read for it, and the text is plain direct English or natural Hinglish with no em dashes"
+      ],
+      "deps": [
+        "P2-951"
+      ],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-03T13:42:29.895Z",
+      "type": "content"
+    },
+    {
+      "id": "P2-955",
+      "phase": "P2",
+      "title": "Family kit K4 government flats and quarters: dated photo board and size sheet",
+      "desc": "RP-172. Lane: world (main checkout). Light: data, no game run (owner 2026-12-03: \"but why blender work is later cant we startit on the side if its gonna help everywhere\"; the boards start as soon as N9 assigns the families). Source: harness/design/audits/2026-12-03_FLOW_AUDIT_AND_WORLD_PLAN.md C.4. Building sets: government_quarters. The board feeds the family's Blender pieces. Test front site later: Kidwai Nagar government flats (SS/Z-KID).",
+      "accept": [
+        "At least 8 dated Delhi photos of government flats and quarters with licence and source page in harness/design/families/K4.md",
+        "A size sheet: bay width, floor height, opening sizes, parapet, plinth, in metres, each with its source photo or measure",
+        "The 8 piece list (ground floor shop bay, ground floor plain bay, upper window bay, balcony bay, corner, parapet, roof room, gate or entry) with which pieces repeat most, so the first Blender piece is the most used one",
+        "Every written file parses (JSON.parse or the schema check) and every line has an id, a speaker and a place in a named scene",
+        "Every voice line and effect the text needs is registered with assets.mjs (voice or sfx request) so nothing waits for audio",
+        "Respect rule (GAME.md): the lines are read for it, and the text is plain direct English or natural Hinglish with no em dashes"
+      ],
+      "deps": [
+        "P2-951"
+      ],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-03T13:42:29.895Z",
+      "type": "content"
+    },
+    {
+      "id": "P2-956",
+      "phase": "P2",
+      "title": "World status sheet: 82 blocks against the 12 common level lines (N10)",
+      "desc": "RP-172. Lane: world (main checkout). Light: data, no game run. Source: harness/design/audits/2026-12-03_FLOW_AUDIT_AND_WORLD_PLAN.md C.2 and C.6 N10. Built from data (tile indexes, the asset library by maker class, zones.json, families.json), not typed. This is the owner's list per area. One row per block, one column per common level line, plus its family and its refinement list (what is generic today, what becomes exact later). Shown on the dashboard. Prints the four step-end numbers of C.8: assets locked on the look-dev stage, code kinds inside 30 m of the fixed views, tiles with buildings, districts at common level.",
+      "accept": [
+        "One command writes harness/reports/world/status.json and .md for all 82 blocks (count printed; tiles with buildings today about 392 of 2,000)",
+        "It prints the four step-end numbers in one line",
+        "The dashboard shows the sheet (one view, read from the file); a vitest builds it from a fixture in under 5 s",
+        "docs/ARCHITECTURE.md and the READ_MAP area say what was added, and a one-line gotcha is in harness/state/knowledge/<area>.md"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-03T13:42:29.896Z",
+      "type": "tooling"
+    },
+    {
+      "id": "P2-957",
+      "phase": "P2",
+      "title": "Common road set as data: the 14 kinds on every Delhi road, by road class (W1)",
+      "desc": "RP-172. Lane: world (main checkout). Light: data, no game run. Source: harness/design/audits/2026-12-03_FLOW_AUDIT_AND_WORLD_PLAN.md C.6 W1. Lamp, pole, cables, box, bollard, cone, barricade, signal, sign post, road sign, bus stop, bin, railing, median fence: which road class gets which, at what spacing, from dated Delhi photos. W7 reads it.",
+      "accept": [
+        "harness/data/road_set.json: 14 kinds by road class with spacing in metres and the photo each comes from",
+        "Each kind names its Blender lane task (P2-842, P2-837, P2-840, P2-852, P2-846, P2-848, P2-835, P2-867) or its code kind as blockout",
+        "A vitest checks every road class of the lane model has a row (under 5 s)",
+        "docs/ARCHITECTURE.md and the READ_MAP area say what was added, and a one-line gotcha is in harness/state/knowledge/<area>.md"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-03T13:42:29.896Z",
+      "type": "tooling"
+    },
+    {
+      "id": "P2-958",
+      "phase": "P2",
+      "title": "Traffic ring 1: lane followers round the player on the lane model, density by road class (W8)",
+      "desc": "RP-172. Lane: world (main checkout). Source: harness/design/audits/2026-12-03_FLOW_AUDIT_AND_WORLD_PLAN.md C.6 W8; replaces P3-025 (with W9) and takes the place of P2-859 (CP trial life, merged here). Scope: game/ai only, on the existing traffic core. Outside the two golden zones. Behind --traffic-ring=on until the cost pass W13. Never edits the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km, plus the Chowk mouth) before P2-863: golden views unchanged.",
+      "accept": [
+        "At the CP arc and at one frame main road: 5 to 20 moving vehicles in view by day (counts printed)",
+        "Agents appear and leave out of the player's sight; none stands in a junction for 60 s (scenario, twice)",
+        "Cost printed at both sites with the load; the golden zones are unchanged (golden_pd01_life green)",
+        "P2-861's side by side uses this for the trial street (switch and view named)",
+        "A scenario or play script drives the feature with real inputs only (no position or flag writes) and its shots show it working; the scenario name is in the report",
+        "Any new debug hook is under window.__game.debug and documented in docs/GAME_HOOKS.md; the game logs no console error",
+        "Unit tests cover the pure logic (state machines, maths, data validation) and pass"
+      ],
+      "deps": [
+        "P2-824"
+      ],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-03T13:42:29.896Z",
+      "type": "system"
+    },
+    {
+      "id": "P2-959",
+      "phase": "P2",
+      "title": "Kit recipe at map scale: the family of a zone picks the pieces on every building edge (W2)",
+      "desc": "RP-172. Lane: world (main checkout). Source: harness/design/audits/2026-12-03_FLOW_AUDIT_AND_WORLD_PLAN.md C.6 W2. The recipe that lays pieces on building edges reads families.json; code pieces stand in as blockout for a family whose kit is not made; the swap to a Blender kit is one data row. Never edits the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km, plus the Chowk mouth) before P2-863: golden views unchanged.",
+      "accept": [
+        "Every built up frame tile lays pieces by its zone family (count of tiles by family printed)",
+        "Swapping one family from blockout to its kit is one row in families.json (shown on K2 with the first piece once it exists, else a fixture)",
+        "stream_far_200 green; frame cost printed with the load (not a gate)",
+        "A scenario or play script drives the feature with real inputs only (no position or flag writes) and its shots show it working; the scenario name is in the report",
+        "Any new debug hook is under window.__game.debug and documented in docs/GAME_HOOKS.md; the game logs no console error",
+        "Unit tests cover the pure logic (state machines, maths, data validation) and pass"
+      ],
+      "deps": [
+        "P2-951",
+        "P2-475"
+      ],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-03T13:42:29.897Z",
+      "type": "system"
+    },
+    {
+      "id": "P2-960",
+      "phase": "P2",
+      "title": "People ring: walkers on footpaths by area class round the player (W10)",
+      "desc": "RP-172. Lane: world (main checkout). Source: harness/design/audits/2026-12-03_FLOW_AUDIT_AND_WORLD_PLAN.md C.6 W10. Uses the cost levers P2-824 named (knowledge/people.md). Judged at 10 m. Behind --people-ring=on until W13. Never edits the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km, plus the Chowk mouth) before P2-863: golden views unchanged.",
+      "accept": [
+        "At the CP arc and one Laxmi Nagar market footpath: walkers in view by day inside the area class range (counts printed), fewer at 22:00",
+        "No walker on a carriageway or inside a building in 120 s (scenario counts 0)",
+        "Cost printed with the load; golden_pd01_life green",
+        "A scenario or play script drives the feature with real inputs only (no position or flag writes) and its shots show it working; the scenario name is in the report",
+        "Any new debug hook is under window.__game.debug and documented in docs/GAME_HOOKS.md; the game logs no console error",
+        "Unit tests cover the pure logic (state machines, maths, data validation) and pass"
+      ],
+      "deps": [
+        "P2-824",
+        "P2-958"
+      ],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-03T13:42:29.897Z",
+      "type": "system"
+    },
+    {
+      "id": "P2-961",
+      "phase": "P2",
+      "title": "Traffic ring 2: signals on main roads outside the zones, parked rows by rule, far cars as two lights (W9)",
+      "desc": "RP-172. Lane: world (main checkout). Source: harness/design/audits/2026-12-03_FLOW_AUDIT_AND_WORLD_PLAN.md C.6 W9; with W8 replaces P3-025. Never edits the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km, plus the Chowk mouth) before P2-863: golden views unchanged.",
+      "accept": [
+        "Signals cycle on main road junctions inside the ring (one junction phase log printed); vehicles stop on red (scenario)",
+        "Parked rows by rule on two frame streets (count per 100 m printed)",
+        "Far cars past the ring drawn as two lights at night (one shot at 22:00); cost printed with the load",
+        "A scenario or play script drives the feature with real inputs only (no position or flag writes) and its shots show it working; the scenario name is in the report",
+        "Any new debug hook is under window.__game.debug and documented in docs/GAME_HOOKS.md; the game logs no console error",
+        "Unit tests cover the pure logic (state machines, maths, data validation) and pass"
+      ],
+      "deps": [
+        "P2-958"
+      ],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-03T13:42:29.897Z",
+      "type": "system"
+    },
+    {
+      "id": "P2-962",
+      "phase": "P2",
+      "title": "Roofs by rule on every building of the map, with far versions (W11)",
+      "desc": "RP-172. Lane: world (main checkout). Source: harness/design/audits/2026-12-03_FLOW_AUDIT_AND_WORLD_PLAN.md C.6 W11 and G2: the roof kit and roof surfaces of P2-851 and P2-853 are made for the whole map and proven on the CP trial block; this lays them everywhere. Never edits the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km, plus the Chowk mouth) before P2-863: golden views unchanged.",
+      "accept": [
+        "Every building on the frame carries roof clutter by rule and one of three roof surfaces (counts printed)",
+        "Air views at 70 m over Laxmi Nagar, Karol Bagh and Hauz Khas, before beside after: no flat single tone roof",
+        "stream_far_200 green; cost printed with the load",
+        "A scenario or play script drives the feature with real inputs only (no position or flag writes) and its shots show it working; the scenario name is in the report",
+        "Any new debug hook is under window.__game.debug and documented in docs/GAME_HOOKS.md; the game logs no console error",
+        "Unit tests cover the pure logic (state machines, maths, data validation) and pass"
+      ],
+      "deps": [
+        "P2-851",
+        "P2-853",
+        "P2-475"
+      ],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-03T13:42:29.897Z",
+      "type": "system"
+    },
+    {
+      "id": "P2-963",
+      "phase": "P2",
+      "title": "Light and air on the whole map: sky visibility per tile, evening windows by share, far lights (W12)",
+      "desc": "RP-172. Lane: world (main checkout). Source: harness/design/audits/2026-12-03_FLOW_AUDIT_AND_WORLD_PLAN.md C.6 W12. Builds on the calibrated light switch (P2-831, P2-833) shown at the side by side P2-861; if the owner has not said yes, it stays behind the switch. Never edits the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km, plus the Chowk mouth) before P2-863: golden views unchanged.",
+      "accept": [
+        "Sky visibility baked per frame tile (tiles covered printed); dark lanes between buildings in two 10 m views",
+        "Evening windows lit by share per family at 19:30 (share printed per district)",
+        "Far points of light and haze with height in one air view at 19:30; cost printed with the load",
+        "A scenario or play script drives the feature with real inputs only (no position or flag writes) and its shots show it working; the scenario name is in the report",
+        "Any new debug hook is under window.__game.debug and documented in docs/GAME_HOOKS.md; the game logs no console error",
+        "Unit tests cover the pure logic (state machines, maths, data validation) and pass"
+      ],
+      "deps": [
+        "P2-833",
+        "P2-861"
+      ],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-03T13:42:29.897Z",
+      "type": "system"
+    },
+    {
+      "id": "P2-964",
+      "phase": "P2",
+      "title": "Road set by road class on the frame tiles: the placement layers pass on the frame (W7)",
+      "desc": "RP-172. Lane: world (main checkout). Source: harness/design/audits/2026-12-03_FLOW_AUDIT_AND_WORLD_PLAN.md C.6 W7; unparks DEFERRED \"Frame tiles without the placement layers pass\". Reads road_set.json (W1); the Blender road kinds are placed, code kinds only as blockout. One bake at the end. Never edits the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km, plus the Chowk mouth) before P2-863: golden views unchanged.",
+      "accept": [
+        "Placement layers written for every frame tile (count printed, hashes printed)",
+        "Three car views at 1.4 m on a main road, a colony road and a market road: the road class set stands by rule (kinds counted)",
+        "stream_far_200 green; cost printed with the load",
+        "A scenario or play script drives the feature with real inputs only (no position or flag writes) and its shots show it working; the scenario name is in the report",
+        "Any new debug hook is under window.__game.debug and documented in docs/GAME_HOOKS.md; the game logs no console error",
+        "Unit tests cover the pure logic (state machines, maths, data validation) and pass"
+      ],
+      "deps": [
+        "P2-957",
+        "P2-475",
+        "P2-835",
+        "P2-837",
+        "P2-840",
+        "P2-842",
+        "P2-846",
+        "P2-848",
+        "P2-852",
+        "P2-867"
+      ],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-03T13:42:29.897Z",
+      "type": "system"
+    },
+    {
+      "id": "P2-965",
+      "phase": "P2",
+      "title": "Cost pass for the common level: fly and 200 km/h with buildings, traffic and people on (W13)",
+      "desc": "RP-172. Lane: world (main checkout). Source: harness/design/audits/2026-12-03_FLOW_AUDIT_AND_WORLD_PLAN.md C.6 W13 and C.7 item 6 (the frame line is looked at again here, with numbers). In a quiet window. Sets what the common level can afford; the ring switches go on by default if the budget holds.",
+      "accept": [
+        "Fly over the map and a 200 km/h drive with --traffic-ring and --people-ring on: frame ms p50 and p95 printed with the load",
+        "Video memory at the six views printed; nothing pops inside 150 m in the drive (scenario count 0)",
+        "A decision line for the ring switches and the frame line, with the numbers, in decisions.md",
+        "A scenario or play script drives the feature with real inputs only (no position or flag writes) and its shots show it working; the scenario name is in the report",
+        "Any new debug hook is under window.__game.debug and documented in docs/GAME_HOOKS.md; the game logs no console error",
+        "Unit tests cover the pure logic (state machines, maths, data validation) and pass"
+      ],
+      "deps": [
+        "P2-959",
+        "P2-958",
+        "P2-960",
+        "P2-964",
+        "P2-962"
+      ],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-03T13:42:29.898Z",
+      "type": "system"
+    },
+    {
+      "id": "P2-966",
+      "phase": "P2",
+      "title": "Family kit K2 midrise, pieces 1: upper window bay with chhajja (the most repeated piece)",
+      "desc": "RP-172. Lane: blender (.worktrees/blender). Owner 2026-12-03: \"but why blender work is later cant we startit on the side if its gonna help everywhere\". Source: harness/design/audits/2026-12-03_FLOW_AUDIT_AND_WORLD_PLAN.md C.4. Pieces from the family board (harness/design/families/K2.md) through the Blender path, common level bar (10 m from a car, on foot and from the air). Sub-kits come with each area's refinement.",
+      "accept": [
+        "One command rebuilds upper window bay with chhajja (the most repeated piece) from its script or sourced model; intake green with the maker class blender_model or sourced_model (intake report pasted); builder hours per piece printed",
+        "Search record: three libraries searched (for example Poly Haven, ambientCG, Sketchfab CC0 or CC-BY), what was found, used or why not, in the report",
+        "The game mesh is rebuilt in Blender or sourced unless the kind is a lathe or a plain box; noise in a recipe only for relief under 5 mm; where wear sits comes from the baked curvature, occlusion and position maps",
+        "Look-dev sheet per piece (tools/look/lookdev.mjs, four lights, 3 m and 10 m, the dated Delhi photo beside it) read by one Sonnet reader per batch of up to three sheets who did not make them, capped at 15 minutes: a difference list in harness/reports/lookdev/<asset>/, no score; a row a player would notice at 10 m blocks the lock",
+        "A close shot (1 to 3 m) beside a reference photo shows real material, wear and contact with the ground; material_audit passes (no flat colour)",
+        "The prop stands on the ground at real scale against the kit reference figure, nothing floating or sunk"
+      ],
+      "deps": [
+        "P2-830",
+        "P2-952"
+      ],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-03T13:42:29.898Z",
+      "type": "prop"
+    },
+    {
+      "id": "P2-967",
+      "phase": "P2",
+      "title": "Family kit K3 office slab, pieces 1: office window bay (the most repeated piece)",
+      "desc": "RP-172. Lane: blender (.worktrees/blender). Owner 2026-12-03: \"but why blender work is later cant we startit on the side if its gonna help everywhere\". Source: harness/design/audits/2026-12-03_FLOW_AUDIT_AND_WORLD_PLAN.md C.4. Pieces from the family board (harness/design/families/K3.md) through the Blender path, common level bar (10 m from a car, on foot and from the air). Sub-kits come with each area's refinement.",
+      "accept": [
+        "One command rebuilds office window bay (the most repeated piece) from its script or sourced model; intake green with the maker class blender_model or sourced_model (intake report pasted); builder hours per piece printed",
+        "Search record: three libraries searched (for example Poly Haven, ambientCG, Sketchfab CC0 or CC-BY), what was found, used or why not, in the report",
+        "The game mesh is rebuilt in Blender or sourced unless the kind is a lathe or a plain box; noise in a recipe only for relief under 5 mm; where wear sits comes from the baked curvature, occlusion and position maps",
+        "Look-dev sheet per piece (tools/look/lookdev.mjs, four lights, 3 m and 10 m, the dated Delhi photo beside it) read by one Sonnet reader per batch of up to three sheets who did not make them, capped at 15 minutes: a difference list in harness/reports/lookdev/<asset>/, no score; a row a player would notice at 10 m blocks the lock",
+        "A close shot (1 to 3 m) beside a reference photo shows real material, wear and contact with the ground; material_audit passes (no flat colour)",
+        "The prop stands on the ground at real scale against the kit reference figure, nothing floating or sunk"
+      ],
+      "deps": [
+        "P2-830",
+        "P2-954"
+      ],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-03T13:42:29.898Z",
+      "type": "prop"
+    },
+    {
+      "id": "P2-968",
+      "phase": "P2",
+      "title": "Family kit K4 government flats, pieces 1: flat window and balcony bay (the most repeated piece)",
+      "desc": "RP-172. Lane: blender (.worktrees/blender). Owner 2026-12-03: \"but why blender work is later cant we startit on the side if its gonna help everywhere\". Source: harness/design/audits/2026-12-03_FLOW_AUDIT_AND_WORLD_PLAN.md C.4. Pieces from the family board (harness/design/families/K4.md) through the Blender path, common level bar (10 m from a car, on foot and from the air). Sub-kits come with each area's refinement.",
+      "accept": [
+        "One command rebuilds flat window and balcony bay (the most repeated piece) from its script or sourced model; intake green with the maker class blender_model or sourced_model (intake report pasted); builder hours per piece printed",
+        "Search record: three libraries searched (for example Poly Haven, ambientCG, Sketchfab CC0 or CC-BY), what was found, used or why not, in the report",
+        "The game mesh is rebuilt in Blender or sourced unless the kind is a lathe or a plain box; noise in a recipe only for relief under 5 mm; where wear sits comes from the baked curvature, occlusion and position maps",
+        "Look-dev sheet per piece (tools/look/lookdev.mjs, four lights, 3 m and 10 m, the dated Delhi photo beside it) read by one Sonnet reader per batch of up to three sheets who did not make them, capped at 15 minutes: a difference list in harness/reports/lookdev/<asset>/, no score; a row a player would notice at 10 m blocks the lock",
+        "A close shot (1 to 3 m) beside a reference photo shows real material, wear and contact with the ground; material_audit passes (no flat colour)",
+        "The prop stands on the ground at real scale against the kit reference figure, nothing floating or sunk"
+      ],
+      "deps": [
+        "P2-830",
+        "P2-955"
+      ],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-03T13:42:29.898Z",
+      "type": "prop"
+    },
+    {
+      "id": "P2-969",
+      "phase": "P2",
+      "title": "Family kit K2 midrise, pieces 2: ground floor shop bay and plain bay",
+      "desc": "RP-172. Lane: blender (.worktrees/blender). Owner 2026-12-03: \"but why blender work is later cant we startit on the side if its gonna help everywhere\". Source: harness/design/audits/2026-12-03_FLOW_AUDIT_AND_WORLD_PLAN.md C.4. Pieces from the family board (harness/design/families/K2.md) through the Blender path, common level bar (10 m from a car, on foot and from the air). Sub-kits come with each area's refinement.",
+      "accept": [
+        "One command rebuilds ground floor shop bay and plain bay from its script or sourced model; intake green with the maker class blender_model or sourced_model (intake report pasted); builder hours per piece printed",
+        "Search record: three libraries searched (for example Poly Haven, ambientCG, Sketchfab CC0 or CC-BY), what was found, used or why not, in the report",
+        "The game mesh is rebuilt in Blender or sourced unless the kind is a lathe or a plain box; noise in a recipe only for relief under 5 mm; where wear sits comes from the baked curvature, occlusion and position maps",
+        "Look-dev sheet per piece (tools/look/lookdev.mjs, four lights, 3 m and 10 m, the dated Delhi photo beside it) read by one Sonnet reader per batch of up to three sheets who did not make them, capped at 15 minutes: a difference list in harness/reports/lookdev/<asset>/, no score; a row a player would notice at 10 m blocks the lock",
+        "A close shot (1 to 3 m) beside a reference photo shows real material, wear and contact with the ground; material_audit passes (no flat colour)",
+        "The prop stands on the ground at real scale against the kit reference figure, nothing floating or sunk"
+      ],
+      "deps": [
+        "P2-966"
+      ],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-03T13:42:29.899Z",
+      "type": "prop"
+    },
+    {
+      "id": "P2-970",
+      "phase": "P2",
+      "title": "Family kit K2 midrise, pieces 3: corner, parapet, roof room and entry",
+      "desc": "RP-172. Lane: blender (.worktrees/blender). Owner 2026-12-03: \"but why blender work is later cant we startit on the side if its gonna help everywhere\". Source: harness/design/audits/2026-12-03_FLOW_AUDIT_AND_WORLD_PLAN.md C.4. Pieces from the family board (harness/design/families/K2.md) through the Blender path, common level bar (10 m from a car, on foot and from the air). Sub-kits come with each area's refinement.",
+      "accept": [
+        "One command rebuilds corner, parapet, roof room and entry from its script or sourced model; intake green with the maker class blender_model or sourced_model (intake report pasted); builder hours per piece printed",
+        "Search record: three libraries searched (for example Poly Haven, ambientCG, Sketchfab CC0 or CC-BY), what was found, used or why not, in the report",
+        "The game mesh is rebuilt in Blender or sourced unless the kind is a lathe or a plain box; noise in a recipe only for relief under 5 mm; where wear sits comes from the baked curvature, occlusion and position maps",
+        "Look-dev sheet per piece (tools/look/lookdev.mjs, four lights, 3 m and 10 m, the dated Delhi photo beside it) read by one Sonnet reader per batch of up to three sheets who did not make them, capped at 15 minutes: a difference list in harness/reports/lookdev/<asset>/, no score; a row a player would notice at 10 m blocks the lock",
+        "A close shot (1 to 3 m) beside a reference photo shows real material, wear and contact with the ground; material_audit passes (no flat colour)",
+        "The prop stands on the ground at real scale against the kit reference figure, nothing floating or sunk"
+      ],
+      "deps": [
+        "P2-969"
+      ],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-03T13:42:29.899Z",
+      "type": "prop"
+    },
+    {
+      "id": "P2-971",
+      "phase": "P2",
+      "title": "Family kit K3 office slab, pieces 2: ground floor bay and entry",
+      "desc": "RP-172. Lane: blender (.worktrees/blender). Owner 2026-12-03: \"but why blender work is later cant we startit on the side if its gonna help everywhere\". Source: harness/design/audits/2026-12-03_FLOW_AUDIT_AND_WORLD_PLAN.md C.4. Pieces from the family board (harness/design/families/K3.md) through the Blender path, common level bar (10 m from a car, on foot and from the air). Sub-kits come with each area's refinement.",
+      "accept": [
+        "One command rebuilds ground floor bay and entry from its script or sourced model; intake green with the maker class blender_model or sourced_model (intake report pasted); builder hours per piece printed",
+        "Search record: three libraries searched (for example Poly Haven, ambientCG, Sketchfab CC0 or CC-BY), what was found, used or why not, in the report",
+        "The game mesh is rebuilt in Blender or sourced unless the kind is a lathe or a plain box; noise in a recipe only for relief under 5 mm; where wear sits comes from the baked curvature, occlusion and position maps",
+        "Look-dev sheet per piece (tools/look/lookdev.mjs, four lights, 3 m and 10 m, the dated Delhi photo beside it) read by one Sonnet reader per batch of up to three sheets who did not make them, capped at 15 minutes: a difference list in harness/reports/lookdev/<asset>/, no score; a row a player would notice at 10 m blocks the lock",
+        "A close shot (1 to 3 m) beside a reference photo shows real material, wear and contact with the ground; material_audit passes (no flat colour)",
+        "The prop stands on the ground at real scale against the kit reference figure, nothing floating or sunk"
+      ],
+      "deps": [
+        "P2-967"
+      ],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-03T13:42:29.899Z",
+      "type": "prop"
+    },
+    {
+      "id": "P2-972",
+      "phase": "P2",
+      "title": "Family kit K3 office slab, pieces 3: corner, parapet and roof room",
+      "desc": "RP-172. Lane: blender (.worktrees/blender). Owner 2026-12-03: \"but why blender work is later cant we startit on the side if its gonna help everywhere\". Source: harness/design/audits/2026-12-03_FLOW_AUDIT_AND_WORLD_PLAN.md C.4. Pieces from the family board (harness/design/families/K3.md) through the Blender path, common level bar (10 m from a car, on foot and from the air). Sub-kits come with each area's refinement.",
+      "accept": [
+        "One command rebuilds corner, parapet and roof room from its script or sourced model; intake green with the maker class blender_model or sourced_model (intake report pasted); builder hours per piece printed",
+        "Search record: three libraries searched (for example Poly Haven, ambientCG, Sketchfab CC0 or CC-BY), what was found, used or why not, in the report",
+        "The game mesh is rebuilt in Blender or sourced unless the kind is a lathe or a plain box; noise in a recipe only for relief under 5 mm; where wear sits comes from the baked curvature, occlusion and position maps",
+        "Look-dev sheet per piece (tools/look/lookdev.mjs, four lights, 3 m and 10 m, the dated Delhi photo beside it) read by one Sonnet reader per batch of up to three sheets who did not make them, capped at 15 minutes: a difference list in harness/reports/lookdev/<asset>/, no score; a row a player would notice at 10 m blocks the lock",
+        "A close shot (1 to 3 m) beside a reference photo shows real material, wear and contact with the ground; material_audit passes (no flat colour)",
+        "The prop stands on the ground at real scale against the kit reference figure, nothing floating or sunk"
+      ],
+      "deps": [
+        "P2-971"
+      ],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-03T13:42:29.899Z",
+      "type": "prop"
+    },
+    {
+      "id": "P2-973",
+      "phase": "P2",
+      "title": "Family kit K4 government flats, pieces 2: stair core and ground floor bay",
+      "desc": "RP-172. Lane: blender (.worktrees/blender). Owner 2026-12-03: \"but why blender work is later cant we startit on the side if its gonna help everywhere\". Source: harness/design/audits/2026-12-03_FLOW_AUDIT_AND_WORLD_PLAN.md C.4. Pieces from the family board (harness/design/families/K4.md) through the Blender path, common level bar (10 m from a car, on foot and from the air). Sub-kits come with each area's refinement.",
+      "accept": [
+        "One command rebuilds stair core and ground floor bay from its script or sourced model; intake green with the maker class blender_model or sourced_model (intake report pasted); builder hours per piece printed",
+        "Search record: three libraries searched (for example Poly Haven, ambientCG, Sketchfab CC0 or CC-BY), what was found, used or why not, in the report",
+        "The game mesh is rebuilt in Blender or sourced unless the kind is a lathe or a plain box; noise in a recipe only for relief under 5 mm; where wear sits comes from the baked curvature, occlusion and position maps",
+        "Look-dev sheet per piece (tools/look/lookdev.mjs, four lights, 3 m and 10 m, the dated Delhi photo beside it) read by one Sonnet reader per batch of up to three sheets who did not make them, capped at 15 minutes: a difference list in harness/reports/lookdev/<asset>/, no score; a row a player would notice at 10 m blocks the lock",
+        "A close shot (1 to 3 m) beside a reference photo shows real material, wear and contact with the ground; material_audit passes (no flat colour)",
+        "The prop stands on the ground at real scale against the kit reference figure, nothing floating or sunk"
+      ],
+      "deps": [
+        "P2-968"
+      ],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-03T13:42:29.899Z",
+      "type": "prop"
+    },
+    {
+      "id": "P2-974",
+      "phase": "P2",
+      "title": "Family kit K4 government flats, pieces 3: corner, parapet, roof tank stand and gate",
+      "desc": "RP-172. Lane: blender (.worktrees/blender). Owner 2026-12-03: \"but why blender work is later cant we startit on the side if its gonna help everywhere\". Source: harness/design/audits/2026-12-03_FLOW_AUDIT_AND_WORLD_PLAN.md C.4. Pieces from the family board (harness/design/families/K4.md) through the Blender path, common level bar (10 m from a car, on foot and from the air). Sub-kits come with each area's refinement.",
+      "accept": [
+        "One command rebuilds corner, parapet, roof tank stand and gate from its script or sourced model; intake green with the maker class blender_model or sourced_model (intake report pasted); builder hours per piece printed",
+        "Search record: three libraries searched (for example Poly Haven, ambientCG, Sketchfab CC0 or CC-BY), what was found, used or why not, in the report",
+        "The game mesh is rebuilt in Blender or sourced unless the kind is a lathe or a plain box; noise in a recipe only for relief under 5 mm; where wear sits comes from the baked curvature, occlusion and position maps",
+        "Look-dev sheet per piece (tools/look/lookdev.mjs, four lights, 3 m and 10 m, the dated Delhi photo beside it) read by one Sonnet reader per batch of up to three sheets who did not make them, capped at 15 minutes: a difference list in harness/reports/lookdev/<asset>/, no score; a row a player would notice at 10 m blocks the lock",
+        "A close shot (1 to 3 m) beside a reference photo shows real material, wear and contact with the ground; material_audit passes (no flat colour)",
+        "The prop stands on the ground at real scale against the kit reference figure, nothing floating or sunk"
+      ],
+      "deps": [
+        "P2-973"
+      ],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-03T13:42:29.899Z",
+      "type": "prop"
+    },
+    {
+      "id": "P2-975",
+      "phase": "P2",
+      "title": "Family kit K5 compound wall, gate and bungalow: dated photo board and size sheet",
+      "desc": "RP-172. Lane: world (main checkout). Light: data, no game run. Source: harness/design/audits/2026-12-03_FLOW_AUDIT_AND_WORLD_PLAN.md C.4. Building sets lutyens_government, lutyens_bungalow, princely_houses, walled_compounds, ceremonial_avenue. Mostly walls, gates and trees.",
+      "accept": [
+        "At least 8 dated Delhi photos with licence and source page in harness/design/families/K5.md",
+        "A size sheet in metres (wall height, gate width, pier size, coping, bungalow eave and plinth) with sources",
+        "The piece list with the most repeated piece first",
+        "Every written file parses (JSON.parse or the schema check) and every line has an id, a speaker and a place in a named scene",
+        "Every voice line and effect the text needs is registered with assets.mjs (voice or sfx request) so nothing waits for audio",
+        "Respect rule (GAME.md): the lines are read for it, and the text is plain direct English or natural Hinglish with no em dashes"
+      ],
+      "deps": [
+        "P2-951"
+      ],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-03T13:42:29.899Z",
+      "type": "content"
+    },
+    {
+      "id": "P2-976",
+      "phase": "P2",
+      "title": "Family kit K5 wall and gate, pieces 1: compound wall run with piers and coping, and a gate",
+      "desc": "RP-172. Lane: blender (.worktrees/blender). Owner 2026-12-03: \"but why blender work is later cant we startit on the side if its gonna help everywhere\". Source: harness/design/audits/2026-12-03_FLOW_AUDIT_AND_WORLD_PLAN.md C.4. Pieces from the family board (harness/design/families/K5.md) through the Blender path, common level bar (10 m from a car, on foot and from the air). Sub-kits come with each area's refinement.",
+      "accept": [
+        "One command rebuilds compound wall run with piers and coping, and a gate from its script or sourced model; intake green with the maker class blender_model or sourced_model (intake report pasted); builder hours per piece printed",
+        "Search record: three libraries searched (for example Poly Haven, ambientCG, Sketchfab CC0 or CC-BY), what was found, used or why not, in the report",
+        "The game mesh is rebuilt in Blender or sourced unless the kind is a lathe or a plain box; noise in a recipe only for relief under 5 mm; where wear sits comes from the baked curvature, occlusion and position maps",
+        "Look-dev sheet per piece (tools/look/lookdev.mjs, four lights, 3 m and 10 m, the dated Delhi photo beside it) read by one Sonnet reader per batch of up to three sheets who did not make them, capped at 15 minutes: a difference list in harness/reports/lookdev/<asset>/, no score; a row a player would notice at 10 m blocks the lock",
+        "A close shot (1 to 3 m) beside a reference photo shows real material, wear and contact with the ground; material_audit passes (no flat colour)",
+        "The prop stands on the ground at real scale against the kit reference figure, nothing floating or sunk"
+      ],
+      "deps": [
+        "P2-830",
+        "P2-975"
+      ],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-03T13:42:29.899Z",
+      "type": "prop"
+    },
+    {
+      "id": "P2-977",
+      "phase": "P2",
+      "title": "Family kit K5 wall and gate, pieces 2: bungalow front bay, verandah and corner",
+      "desc": "RP-172. Lane: blender (.worktrees/blender). Owner 2026-12-03: \"but why blender work is later cant we startit on the side if its gonna help everywhere\". Source: harness/design/audits/2026-12-03_FLOW_AUDIT_AND_WORLD_PLAN.md C.4. Pieces from the family board (harness/design/families/K5.md) through the Blender path, common level bar (10 m from a car, on foot and from the air). Sub-kits come with each area's refinement.",
+      "accept": [
+        "One command rebuilds bungalow front bay, verandah and corner from its script or sourced model; intake green with the maker class blender_model or sourced_model (intake report pasted); builder hours per piece printed",
+        "Search record: three libraries searched (for example Poly Haven, ambientCG, Sketchfab CC0 or CC-BY), what was found, used or why not, in the report",
+        "The game mesh is rebuilt in Blender or sourced unless the kind is a lathe or a plain box; noise in a recipe only for relief under 5 mm; where wear sits comes from the baked curvature, occlusion and position maps",
+        "Look-dev sheet per piece (tools/look/lookdev.mjs, four lights, 3 m and 10 m, the dated Delhi photo beside it) read by one Sonnet reader per batch of up to three sheets who did not make them, capped at 15 minutes: a difference list in harness/reports/lookdev/<asset>/, no score; a row a player would notice at 10 m blocks the lock",
+        "A close shot (1 to 3 m) beside a reference photo shows real material, wear and contact with the ground; material_audit passes (no flat colour)",
+        "The prop stands on the ground at real scale against the kit reference figure, nothing floating or sunk"
+      ],
+      "deps": [
+        "P2-976"
+      ],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-03T13:42:29.900Z",
+      "type": "prop"
+    },
+    {
+      "id": "P2-978",
+      "phase": "P2",
+      "title": "Family kit K2 test front: 40 m of midrise at a Daryaganj block (PD/Z-DARYA), by day and evening",
+      "desc": "RP-172. Lane: world (main checkout). Source: harness/design/audits/2026-12-03_FLOW_AUDIT_AND_WORLD_PLAN.md C.6 W3 to W6 (test front step). Assembled by the map-scale recipe (W2) from the family's pieces; outside the golden corridor. Never edits the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km, plus the Chowk mouth) before P2-863: golden views unchanged.",
+      "accept": [
+        "Views at a Daryaganj block (PD/Z-DARYA): car 1.4 m, on foot 10 m, air 70 m, at 15:00 and 19:30, before beside after (paths printed)",
+        "Code pieces inside 30 m of the view: count printed, falls to 0 for this family",
+        "The view sheet read by one Sonnet reader per batch of up to three sheets who did not make them, capped at 15 minutes: a difference list in harness/reports/lookdev/<asset>/, no score; a row a player would notice at 10 m blocks the lock",
+        "Cost printed with the load; stream_far_200 green",
+        "A scenario or play script drives the feature with real inputs only (no position or flag writes) and its shots show it working; the scenario name is in the report",
+        "Any new debug hook is under window.__game.debug and documented in docs/GAME_HOOKS.md; the game logs no console error",
+        "Unit tests cover the pure logic (state machines, maths, data validation) and pass"
+      ],
+      "deps": [
+        "P2-970",
+        "P2-959"
+      ],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-03T13:42:29.900Z",
+      "type": "system"
+    },
+    {
+      "id": "P2-979",
+      "phase": "P2",
+      "title": "Family kit K1 test front: 40 m of old city shop house at Sitara Bazaar (PD-10) or the Z-SOUTH lanes, by day and evening",
+      "desc": "RP-172. Lane: world (main checkout). Source: harness/design/audits/2026-12-03_FLOW_AUDIT_AND_WORLD_PLAN.md C.6 W3 to W6 (test front step). Assembled by the map-scale recipe (W2) from the family's pieces; outside the golden corridor. Never edits the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km, plus the Chowk mouth) before P2-863: golden views unchanged.",
+      "accept": [
+        "Views at Sitara Bazaar (PD-10) or the Z-SOUTH lanes: car 1.4 m, on foot 10 m, air 70 m, at 15:00 and 19:30, before beside after (paths printed)",
+        "Code pieces inside 30 m of the view: count printed, falls to 0 for this family",
+        "The view sheet read by one Sonnet reader per batch of up to three sheets who did not make them, capped at 15 minutes: a difference list in harness/reports/lookdev/<asset>/, no score; a row a player would notice at 10 m blocks the lock",
+        "Cost printed with the load; stream_far_200 green",
+        "A scenario or play script drives the feature with real inputs only (no position or flag writes) and its shots show it working; the scenario name is in the report",
+        "Any new debug hook is under window.__game.debug and documented in docs/GAME_HOOKS.md; the game logs no console error",
+        "Unit tests cover the pure logic (state machines, maths, data validation) and pass"
+      ],
+      "deps": [
+        "P2-864",
+        "P2-865",
+        "P2-866",
+        "P2-953",
+        "P2-959"
+      ],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-03T13:42:29.900Z",
+      "type": "system"
+    },
+    {
+      "id": "P2-980",
+      "phase": "P2",
+      "title": "Family kit K3 test front: 40 m of office slab at the ITO crossing (IT-01), by day and evening",
+      "desc": "RP-172. Lane: world (main checkout). Source: harness/design/audits/2026-12-03_FLOW_AUDIT_AND_WORLD_PLAN.md C.6 W3 to W6 (test front step). Assembled by the map-scale recipe (W2) from the family's pieces; outside the golden corridor. Never edits the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km, plus the Chowk mouth) before P2-863: golden views unchanged.",
+      "accept": [
+        "Views at the ITO crossing (IT-01): car 1.4 m, on foot 10 m, air 70 m, at 15:00 and 19:30, before beside after (paths printed)",
+        "Code pieces inside 30 m of the view: count printed, falls to 0 for this family",
+        "The view sheet read by one Sonnet reader per batch of up to three sheets who did not make them, capped at 15 minutes: a difference list in harness/reports/lookdev/<asset>/, no score; a row a player would notice at 10 m blocks the lock",
+        "Cost printed with the load; stream_far_200 green",
+        "A scenario or play script drives the feature with real inputs only (no position or flag writes) and its shots show it working; the scenario name is in the report",
+        "Any new debug hook is under window.__game.debug and documented in docs/GAME_HOOKS.md; the game logs no console error",
+        "Unit tests cover the pure logic (state machines, maths, data validation) and pass"
+      ],
+      "deps": [
+        "P2-972",
+        "P2-959"
+      ],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-03T13:42:29.900Z",
+      "type": "system"
+    },
+    {
+      "id": "P2-981",
+      "phase": "P2",
+      "title": "Family kit K4 test front: 40 m of government flats at Kidwai Nagar (SS/Z-KID), by day and evening",
+      "desc": "RP-172. Lane: world (main checkout). Source: harness/design/audits/2026-12-03_FLOW_AUDIT_AND_WORLD_PLAN.md C.6 W3 to W6 (test front step). Assembled by the map-scale recipe (W2) from the family's pieces; outside the golden corridor. Never edits the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km, plus the Chowk mouth) before P2-863: golden views unchanged.",
+      "accept": [
+        "Views at Kidwai Nagar (SS/Z-KID): car 1.4 m, on foot 10 m, air 70 m, at 15:00 and 19:30, before beside after (paths printed)",
+        "Code pieces inside 30 m of the view: count printed, falls to 0 for this family",
+        "The view sheet read by one Sonnet reader per batch of up to three sheets who did not make them, capped at 15 minutes: a difference list in harness/reports/lookdev/<asset>/, no score; a row a player would notice at 10 m blocks the lock",
+        "Cost printed with the load; stream_far_200 green",
+        "A scenario or play script drives the feature with real inputs only (no position or flag writes) and its shots show it working; the scenario name is in the report",
+        "Any new debug hook is under window.__game.debug and documented in docs/GAME_HOOKS.md; the game logs no console error",
+        "Unit tests cover the pure logic (state machines, maths, data validation) and pass"
+      ],
+      "deps": [
+        "P2-974",
+        "P2-959"
+      ],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-03T13:42:29.900Z",
+      "type": "system"
+    },
+    {
+      "id": "P2-982",
+      "phase": "P2",
+      "title": "Family kit K5 test front: 40 m of wall, gate and bungalow at a Lutyens bungalow road (RL/Z-BUNG), by day and evening",
+      "desc": "RP-172. Lane: world (main checkout). Source: harness/design/audits/2026-12-03_FLOW_AUDIT_AND_WORLD_PLAN.md C.6 W3 to W6 (test front step). Assembled by the map-scale recipe (W2) from the family's pieces; outside the golden corridor. Never edits the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km, plus the Chowk mouth) before P2-863: golden views unchanged.",
+      "accept": [
+        "Views at a Lutyens bungalow road (RL/Z-BUNG): car 1.4 m, on foot 10 m, air 70 m, at 15:00 and 19:30, before beside after (paths printed)",
+        "Code pieces inside 30 m of the view: count printed, falls to 0 for this family",
+        "The view sheet read by one Sonnet reader per batch of up to three sheets who did not make them, capped at 15 minutes: a difference list in harness/reports/lookdev/<asset>/, no score; a row a player would notice at 10 m blocks the lock",
+        "Cost printed with the load; stream_far_200 green",
+        "A scenario or play script drives the feature with real inputs only (no position or flag writes) and its shots show it working; the scenario name is in the report",
+        "Any new debug hook is under window.__game.debug and documented in docs/GAME_HOOKS.md; the game logs no console error",
+        "Unit tests cover the pure logic (state machines, maths, data validation) and pass"
+      ],
+      "deps": [
+        "P2-977",
+        "P2-959"
+      ],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-03T13:42:29.900Z",
+      "type": "system"
+    },
+    {
+      "id": "P2-983",
+      "phase": "P2",
+      "title": "Common level check: district PD (Old Delhi (outside the golden corridor)) against the 12 lines (W14)",
+      "desc": "RP-172. Lane: world (main checkout). Source: harness/design/audits/2026-12-03_FLOW_AUDIT_AND_WORLD_PLAN.md C.2 and C.6 W14. Fly, drive, three 10 m views, day and evening; the 12 common level lines answered yes or no with the shot that shows it; one sheet for the owner. A no goes to the district's refinement list on the status sheet (N10), not to a new task, unless a player sees a blocker. Never edits the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km, plus the Chowk mouth) before P2-863: golden views unchanged.",
+      "accept": [
+        "District PD: air 70 m, car 1.4 m on its main road, three on-foot 10 m views, at 15:00 and 19:30 (paths printed)",
+        "The 12 lines of C.2 answered with the shot for each; the count of yes printed and written to the status sheet",
+        "Frame ms in the drive printed with the load",
+        "The report lists every frame, zone or object read with a pass or fail and the evidence (shot path or number); the reader is not the builder of the work",
+        "Every finding that is not a polish item becomes a task through task.mjs add with a type and acceptance, and polish items are collected into one task"
+      ],
+      "deps": [
+        "P2-964",
+        "P2-961",
+        "P2-960",
+        "P2-962",
+        "P2-963",
+        "P2-965",
+        "P2-979",
+        "P2-978",
+        "P2-980",
+        "P2-981"
+      ],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-03T13:42:29.900Z",
+      "type": "audit"
+    },
+    {
+      "id": "P2-984",
+      "phase": "P2",
+      "title": "Common level check: district ST (Paharganj and GB Road) against the 12 lines (W14)",
+      "desc": "RP-172. Lane: world (main checkout). Source: harness/design/audits/2026-12-03_FLOW_AUDIT_AND_WORLD_PLAN.md C.2 and C.6 W14. Fly, drive, three 10 m views, day and evening; the 12 common level lines answered yes or no with the shot that shows it; one sheet for the owner. A no goes to the district's refinement list on the status sheet (N10), not to a new task, unless a player sees a blocker. Never edits the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km, plus the Chowk mouth) before P2-863: golden views unchanged.",
+      "accept": [
+        "District ST: air 70 m, car 1.4 m on its main road, three on-foot 10 m views, at 15:00 and 19:30 (paths printed)",
+        "The 12 lines of C.2 answered with the shot for each; the count of yes printed and written to the status sheet",
+        "Frame ms in the drive printed with the load",
+        "The report lists every frame, zone or object read with a pass or fail and the evidence (shot path or number); the reader is not the builder of the work",
+        "Every finding that is not a polish item becomes a task through task.mjs add with a type and acceptance, and polish items are collected into one task"
+      ],
+      "deps": [
+        "P2-964",
+        "P2-961",
+        "P2-960",
+        "P2-962",
+        "P2-963",
+        "P2-965",
+        "P2-979",
+        "P2-978",
+        "P2-980",
+        "P2-981"
+      ],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-03T13:42:29.900Z",
+      "type": "audit"
+    },
+    {
+      "id": "P2-985",
+      "phase": "P2",
+      "title": "Common level check: district KG (Kashmere Gate) against the 12 lines (W14)",
+      "desc": "RP-172. Lane: world (main checkout). Source: harness/design/audits/2026-12-03_FLOW_AUDIT_AND_WORLD_PLAN.md C.2 and C.6 W14. Fly, drive, three 10 m views, day and evening; the 12 common level lines answered yes or no with the shot that shows it; one sheet for the owner. A no goes to the district's refinement list on the status sheet (N10), not to a new task, unless a player sees a blocker. Never edits the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km, plus the Chowk mouth) before P2-863: golden views unchanged.",
+      "accept": [
+        "District KG: air 70 m, car 1.4 m on its main road, three on-foot 10 m views, at 15:00 and 19:30 (paths printed)",
+        "The 12 lines of C.2 answered with the shot for each; the count of yes printed and written to the status sheet",
+        "Frame ms in the drive printed with the load",
+        "The report lists every frame, zone or object read with a pass or fail and the evidence (shot path or number); the reader is not the builder of the work",
+        "Every finding that is not a polish item becomes a task through task.mjs add with a type and acceptance, and polish items are collected into one task"
+      ],
+      "deps": [
+        "P2-964",
+        "P2-961",
+        "P2-960",
+        "P2-962",
+        "P2-963",
+        "P2-965",
+        "P2-979",
+        "P2-978",
+        "P2-980",
+        "P2-981"
+      ],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-03T13:42:29.901Z",
+      "type": "audit"
+    },
+    {
+      "id": "P2-986",
+      "phase": "P2",
+      "title": "Common level check: district CP (Connaught Place) against the 12 lines (W14)",
+      "desc": "RP-172. Lane: world (main checkout). Source: harness/design/audits/2026-12-03_FLOW_AUDIT_AND_WORLD_PLAN.md C.2 and C.6 W14. Fly, drive, three 10 m views, day and evening; the 12 common level lines answered yes or no with the shot that shows it; one sheet for the owner. A no goes to the district's refinement list on the status sheet (N10), not to a new task, unless a player sees a blocker. Never edits the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km, plus the Chowk mouth) before P2-863: golden views unchanged.",
+      "accept": [
+        "District CP: air 70 m, car 1.4 m on its main road, three on-foot 10 m views, at 15:00 and 19:30 (paths printed)",
+        "The 12 lines of C.2 answered with the shot for each; the count of yes printed and written to the status sheet",
+        "Frame ms in the drive printed with the load",
+        "The report lists every frame, zone or object read with a pass or fail and the evidence (shot path or number); the reader is not the builder of the work",
+        "Every finding that is not a polish item becomes a task through task.mjs add with a type and acceptance, and polish items are collected into one task"
+      ],
+      "deps": [
+        "P2-964",
+        "P2-961",
+        "P2-960",
+        "P2-962",
+        "P2-963",
+        "P2-965",
+        "P2-979",
+        "P2-978",
+        "P2-980",
+        "P2-981"
+      ],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-03T13:42:29.901Z",
+      "type": "audit"
+    },
+    {
+      "id": "P2-987",
+      "phase": "P2",
+      "title": "Common level check: district IT (ITO) against the 12 lines (W14)",
+      "desc": "RP-172. Lane: world (main checkout). Source: harness/design/audits/2026-12-03_FLOW_AUDIT_AND_WORLD_PLAN.md C.2 and C.6 W14. Fly, drive, three 10 m views, day and evening; the 12 common level lines answered yes or no with the shot that shows it; one sheet for the owner. A no goes to the district's refinement list on the status sheet (N10), not to a new task, unless a player sees a blocker. Never edits the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km, plus the Chowk mouth) before P2-863: golden views unchanged.",
+      "accept": [
+        "District IT: air 70 m, car 1.4 m on its main road, three on-foot 10 m views, at 15:00 and 19:30 (paths printed)",
+        "The 12 lines of C.2 answered with the shot for each; the count of yes printed and written to the status sheet",
+        "Frame ms in the drive printed with the load",
+        "The report lists every frame, zone or object read with a pass or fail and the evidence (shot path or number); the reader is not the builder of the work",
+        "Every finding that is not a polish item becomes a task through task.mjs add with a type and acceptance, and polish items are collected into one task"
+      ],
+      "deps": [
+        "P2-964",
+        "P2-961",
+        "P2-960",
+        "P2-962",
+        "P2-963",
+        "P2-965",
+        "P2-979",
+        "P2-978",
+        "P2-980",
+        "P2-981"
+      ],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-03T13:42:29.901Z",
+      "type": "audit"
+    },
+    {
+      "id": "P2-988",
+      "phase": "P2",
+      "title": "Common level check: district RL (Raisina and Lutyens) against the 12 lines (W14)",
+      "desc": "RP-172. Lane: world (main checkout). Source: harness/design/audits/2026-12-03_FLOW_AUDIT_AND_WORLD_PLAN.md C.2 and C.6 W14. Fly, drive, three 10 m views, day and evening; the 12 common level lines answered yes or no with the shot that shows it; one sheet for the owner. A no goes to the district's refinement list on the status sheet (N10), not to a new task, unless a player sees a blocker. Never edits the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km, plus the Chowk mouth) before P2-863: golden views unchanged.",
+      "accept": [
+        "District RL: air 70 m, car 1.4 m on its main road, three on-foot 10 m views, at 15:00 and 19:30 (paths printed)",
+        "The 12 lines of C.2 answered with the shot for each; the count of yes printed and written to the status sheet",
+        "Frame ms in the drive printed with the load",
+        "The report lists every frame, zone or object read with a pass or fail and the evidence (shot path or number); the reader is not the builder of the work",
+        "Every finding that is not a polish item becomes a task through task.mjs add with a type and acceptance, and polish items are collected into one task"
+      ],
+      "deps": [
+        "P2-964",
+        "P2-961",
+        "P2-960",
+        "P2-962",
+        "P2-963",
+        "P2-965",
+        "P2-979",
+        "P2-978",
+        "P2-980",
+        "P2-981",
+        "P2-982"
+      ],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-03T13:42:29.901Z",
+      "type": "audit"
+    },
+    {
+      "id": "P2-989",
+      "phase": "P2",
+      "title": "Common level check: district RG (Karol Bagh and the Ridge) against the 12 lines (W14)",
+      "desc": "RP-172. Lane: world (main checkout). Source: harness/design/audits/2026-12-03_FLOW_AUDIT_AND_WORLD_PLAN.md C.2 and C.6 W14. Fly, drive, three 10 m views, day and evening; the 12 common level lines answered yes or no with the shot that shows it; one sheet for the owner. A no goes to the district's refinement list on the status sheet (N10), not to a new task, unless a player sees a blocker. Never edits the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km, plus the Chowk mouth) before P2-863: golden views unchanged.",
+      "accept": [
+        "District RG: air 70 m, car 1.4 m on its main road, three on-foot 10 m views, at 15:00 and 19:30 (paths printed)",
+        "The 12 lines of C.2 answered with the shot for each; the count of yes printed and written to the status sheet",
+        "Frame ms in the drive printed with the load",
+        "The report lists every frame, zone or object read with a pass or fail and the evidence (shot path or number); the reader is not the builder of the work",
+        "Every finding that is not a polish item becomes a task through task.mjs add with a type and acceptance, and polish items are collected into one task"
+      ],
+      "deps": [
+        "P2-964",
+        "P2-961",
+        "P2-960",
+        "P2-962",
+        "P2-963",
+        "P2-965",
+        "P2-979",
+        "P2-978",
+        "P2-980",
+        "P2-981"
+      ],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-03T13:42:29.901Z",
+      "type": "audit"
+    },
+    {
+      "id": "P2-990",
+      "phase": "P2",
+      "title": "Common level check: district JP (Jamna paar and Laxmi Nagar) against the 12 lines (W14)",
+      "desc": "RP-172. Lane: world (main checkout). Source: harness/design/audits/2026-12-03_FLOW_AUDIT_AND_WORLD_PLAN.md C.2 and C.6 W14. Fly, drive, three 10 m views, day and evening; the 12 common level lines answered yes or no with the shot that shows it; one sheet for the owner. A no goes to the district's refinement list on the status sheet (N10), not to a new task, unless a player sees a blocker. Never edits the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km, plus the Chowk mouth) before P2-863: golden views unchanged.",
+      "accept": [
+        "District JP: air 70 m, car 1.4 m on its main road, three on-foot 10 m views, at 15:00 and 19:30 (paths printed)",
+        "The 12 lines of C.2 answered with the shot for each; the count of yes printed and written to the status sheet",
+        "New to play: route cp_to_laxmi_nagar, an input only drive from the CP Outer Circle over the ITO bridge to Laxmi Nagar market with buildings on every block, traffic and walkers round the player (scenario green, three shots on the way)",
+        "Frame ms in the drive printed with the load",
+        "The report lists every frame, zone or object read with a pass or fail and the evidence (shot path or number); the reader is not the builder of the work",
+        "Every finding that is not a polish item becomes a task through task.mjs add with a type and acceptance, and polish items are collected into one task"
+      ],
+      "deps": [
+        "P2-964",
+        "P2-961",
+        "P2-960",
+        "P2-962",
+        "P2-963",
+        "P2-965",
+        "P2-979",
+        "P2-978",
+        "P2-980",
+        "P2-981"
+      ],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-03T13:42:29.901Z",
+      "type": "audit"
+    },
+    {
+      "id": "P2-991",
+      "phase": "P2",
+      "title": "Common level check: district SS (the south spine) against the 12 lines (W14)",
+      "desc": "RP-172. Lane: world (main checkout). Source: harness/design/audits/2026-12-03_FLOW_AUDIT_AND_WORLD_PLAN.md C.2 and C.6 W14. Fly, drive, three 10 m views, day and evening; the 12 common level lines answered yes or no with the shot that shows it; one sheet for the owner. A no goes to the district's refinement list on the status sheet (N10), not to a new task, unless a player sees a blocker. Never edits the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km, plus the Chowk mouth) before P2-863: golden views unchanged.",
+      "accept": [
+        "District SS: air 70 m, car 1.4 m on its main road, three on-foot 10 m views, at 15:00 and 19:30 (paths printed)",
+        "The 12 lines of C.2 answered with the shot for each; the count of yes printed and written to the status sheet",
+        "Frame ms in the drive printed with the load",
+        "The report lists every frame, zone or object read with a pass or fail and the evidence (shot path or number); the reader is not the builder of the work",
+        "Every finding that is not a polish item becomes a task through task.mjs add with a type and acceptance, and polish items are collected into one task"
+      ],
+      "deps": [
+        "P2-964",
+        "P2-961",
+        "P2-960",
+        "P2-962",
+        "P2-963",
+        "P2-965",
+        "P2-979",
+        "P2-978",
+        "P2-980",
+        "P2-981"
+      ],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-03T13:42:29.901Z",
+      "type": "audit"
+    },
+    {
+      "id": "P2-992",
+      "phase": "P2",
+      "title": "Common level check: district HM (Hauz Khas and Mehrauli) against the 12 lines (W14)",
+      "desc": "RP-172. Lane: world (main checkout). Source: harness/design/audits/2026-12-03_FLOW_AUDIT_AND_WORLD_PLAN.md C.2 and C.6 W14. Fly, drive, three 10 m views, day and evening; the 12 common level lines answered yes or no with the shot that shows it; one sheet for the owner. A no goes to the district's refinement list on the status sheet (N10), not to a new task, unless a player sees a blocker. Never edits the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km, plus the Chowk mouth) before P2-863: golden views unchanged.",
+      "accept": [
+        "District HM: air 70 m, car 1.4 m on its main road, three on-foot 10 m views, at 15:00 and 19:30 (paths printed)",
+        "The 12 lines of C.2 answered with the shot for each; the count of yes printed and written to the status sheet",
+        "Frame ms in the drive printed with the load",
+        "The report lists every frame, zone or object read with a pass or fail and the evidence (shot path or number); the reader is not the builder of the work",
+        "Every finding that is not a polish item becomes a task through task.mjs add with a type and acceptance, and polish items are collected into one task"
+      ],
+      "deps": [
+        "P2-964",
+        "P2-961",
+        "P2-960",
+        "P2-962",
+        "P2-963",
+        "P2-965",
+        "P2-979",
+        "P2-978",
+        "P2-980",
+        "P2-981"
+      ],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-03T13:42:29.901Z",
+      "type": "audit"
+    },
+    {
+      "id": "P2-993",
+      "phase": "P2",
+      "title": "Common level check: district AR (the airport road) against the 12 lines (W14)",
+      "desc": "RP-172. Lane: world (main checkout). Source: harness/design/audits/2026-12-03_FLOW_AUDIT_AND_WORLD_PLAN.md C.2 and C.6 W14. Fly, drive, three 10 m views, day and evening; the 12 common level lines answered yes or no with the shot that shows it; one sheet for the owner. A no goes to the district's refinement list on the status sheet (N10), not to a new task, unless a player sees a blocker. Never edits the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km, plus the Chowk mouth) before P2-863: golden views unchanged.",
+      "accept": [
+        "District AR: air 70 m, car 1.4 m on its main road, three on-foot 10 m views, at 15:00 and 19:30 (paths printed)",
+        "The 12 lines of C.2 answered with the shot for each; the count of yes printed and written to the status sheet",
+        "Frame ms in the drive printed with the load",
+        "The report lists every frame, zone or object read with a pass or fail and the evidence (shot path or number); the reader is not the builder of the work",
+        "Every finding that is not a polish item becomes a task through task.mjs add with a type and acceptance, and polish items are collected into one task"
+      ],
+      "deps": [
+        "P2-964",
+        "P2-961",
+        "P2-960",
+        "P2-962",
+        "P2-963",
+        "P2-965",
+        "P2-979",
+        "P2-978",
+        "P2-980",
+        "P2-981"
+      ],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-03T13:42:29.901Z",
+      "type": "audit"
+    },
+    {
+      "id": "P2-994",
+      "phase": "P2",
+      "title": "Common level check: district GG (Gurugram) against the 12 lines (W14)",
+      "desc": "RP-172. Lane: world (main checkout). Source: harness/design/audits/2026-12-03_FLOW_AUDIT_AND_WORLD_PLAN.md C.2 and C.6 W14. Fly, drive, three 10 m views, day and evening; the 12 common level lines answered yes or no with the shot that shows it; one sheet for the owner. A no goes to the district's refinement list on the status sheet (N10), not to a new task, unless a player sees a blocker. Never edits the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km, plus the Chowk mouth) before P2-863: golden views unchanged.",
+      "accept": [
+        "District GG: air 70 m, car 1.4 m on its main road, three on-foot 10 m views, at 15:00 and 19:30 (paths printed)",
+        "The 12 lines of C.2 answered with the shot for each; the count of yes printed and written to the status sheet",
+        "Frame ms in the drive printed with the load",
+        "The report lists every frame, zone or object read with a pass or fail and the evidence (shot path or number); the reader is not the builder of the work",
+        "Every finding that is not a polish item becomes a task through task.mjs add with a type and acceptance, and polish items are collected into one task"
+      ],
+      "deps": [
+        "P2-964",
+        "P2-961",
+        "P2-960",
+        "P2-962",
+        "P2-963",
+        "P2-965",
+        "P2-979",
+        "P2-978",
+        "P2-980",
+        "P2-981"
+      ],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-03T13:42:29.902Z",
+      "type": "audit"
+    },
+    {
+      "id": "P2-995",
+      "phase": "P2",
+      "title": "Plan the refinement order from the measured rates: golden street first, then mission order (W15)",
+      "desc": "RP-172. Lane: world (main checkout). Source: harness/design/audits/2026-12-03_FLOW_AUDIT_AND_WORLD_PLAN.md C.3 and C.6 W15. From the measured hours per piece and per district, order the area refinement passes (zone study, exact style sub-kit of at most 6 pieces, signs, anchors, hand dressing, life by data, lighting by hour, owner check, mission needs). People looks resume here.",
+      "accept": [
+        "A dated refinement order for all 12 districts with hours from the measured rates in decisions.md",
+        "Tasks for the first two refinement passes added with add-json (ids printed)",
+        "The status sheet shows the planned pass per block",
+        "Every task added or edited carries a type, a Pillar line in its desc, deps and at least 3 acceptance lines (accept_check.mjs prints 0 offenders)",
+        "The plan is checked against the GAME.md pillars and harness/design/DEFERRED.md, and a task that serves no pillar is cut or folded in"
+      ],
+      "deps": [
+        "P2-983",
+        "P2-984",
+        "P2-985",
+        "P2-986",
+        "P2-987",
+        "P2-988",
+        "P2-989",
+        "P2-990",
+        "P2-991",
+        "P2-992",
+        "P2-993",
+        "P2-994",
+        "P2-863"
+      ],
+      "agent": "planner",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-03T13:42:29.902Z",
+      "type": "planner"
     }
   ]
 }
