@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>World status: every block against the common level</title>
+<style>
+  :root {
+    --ink: #0a0a0a; --night: #111111; --asphalt: #1a1a1a; --line: #232323; --line-2: #2e2e2e; --mute: #8a8a8a; --dim: #5c5c5c;
+    --bone: #ededed; --white: #fafafa; --ok: #7ee2a8; --bad: #ff6a5a; --warn: #f2a33a; --chk: #8fb4ff;
+    --sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', system-ui, sans-serif;
+    --mono: ui-monospace, 'SF Mono', Menlo, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--ink); color: var(--bone); font-family: var(--sans); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+  header { position: sticky; top: 0; z-index: 3; background: rgba(10,10,10,.96); border-bottom: 1px solid var(--line); padding: 14px 24px; }
+  h1 { font-size: 19px; font-weight: 600; margin: 0 0 2px; color: var(--white); }
+  h2 { font-size: 15px; font-weight: 600; color: var(--white); margin: 26px 0 8px; }
+  .sub { color: var(--mute); font-size: 12.5px; }
+  main { padding: 18px 24px 80px; max-width: 1600px; margin: 0 auto; }
+  .row { display: flex; flex-wrap: wrap; gap: 12px; }
+  .stat { background: var(--night); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; min-width: 200px; flex: 1; }
+  .stat b { display: block; font-size: 22px; color: var(--white); font-weight: 600; font-family: var(--mono); }
+  .stat span { color: var(--mute); font-size: 12.5px; }
+  .wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; }
+  table { border-collapse: collapse; width: 100%; font-size: 12.8px; }
+  th, td { padding: 5px 8px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  th { color: var(--mute); font-weight: 500; position: sticky; top: 0; background: var(--night); white-space: nowrap; }
+  th.n, td.n { text-align: center; width: 44px; }
+  tr.blk { cursor: pointer; } tr.blk:hover td { background: #161616; }
+  tr.open td { background: #151515; }
+  tr.blk, tr.open { scroll-margin-top: 96px; }
+  .m { display: inline-block; min-width: 34px; text-align: center; border-radius: 5px; font-size: 11.5px; font-family: var(--mono); padding: 0 4px; }
+  .m.yes { background: rgba(126,226,168,.16); color: var(--ok); } .m.part { background: rgba(242,163,58,.14); color: var(--warn); }
+  .m.no { background: rgba(255,106,90,.13); color: var(--bad); } .m.check { background: rgba(143,180,255,.12); color: var(--chk); }
+  .m.na { color: var(--dim); }
+  .detail { padding: 8px 4px 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .detail ol { margin: 0; padding-left: 20px; } .detail li { margin: 1px 0; }
+  .detail ul { margin: 0; padding-left: 18px; }
+  .why { color: var(--mute); }
+  .tools { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 6px 0 10px; }
+  select, input { font: inherit; font-size: 13px; color: var(--bone); background: var(--asphalt); border: 1px solid var(--line-2); border-radius: 7px; padding: 4px 8px; }
+  .lines { columns: 2; font-size: 12.8px; color: var(--bone); margin: 0; padding-left: 28px; } .lines li { break-inside: avoid; }
+  .empty { padding: 30px; border: 1px dashed var(--line-2); border-radius: 10px; color: var(--mute); }
+  code { font-family: var(--mono); font-size: 12px; color: var(--white); }
+  @media (max-width: 800px) { .detail { grid-template-columns: 1fr; } .lines { columns: 1; } main, header { padding-left: 16px; padding-right: 16px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>World status</h1>
+  <div class="sub" id="sub">Every block of the map against the 12 common level lines. Built from data by <code>node harness/bin/worldstatus.mjs</code>.</div>
+</header>
+<main id="main"><div class="empty">Loading.</div></main>
+<script>
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const MARK = { yes: 'yes', part: 'part', no: 'no', check: 'chk', na: 'n/a' };
+let S = null;
+const openRows = new Set();
+
+function mark(st, why) { return `<span class="m ${st}" title="${esc(why || '')}">${MARK[st] || st}</span>`; }
+
+function render() {
+  const s = S.sheet;
+  const n = s.numbers;
+  const dist = document.getElementById('fDist')?.value || '';
+  const q = (document.getElementById('fText')?.value || '').toLowerCase();
+  const rows = s.blocks.filter((b) => (!dist || b.district === dist) && (!q || `${b.id} ${b.name} ${b.family}`.toLowerCase().includes(q)));
+  const L = s.lines;
+  const stat = (v, label) => `<div class="stat"><b>${v}</b><span>${label}</span></div>`;
+  const head = `<div class="row">${stat(n.lockedAssets, 'assets locked on the look-dev stage')}${stat(n.codeKindsNearViews, 'code kinds inside 30 m of the fixed views')}${stat(`${n.tilesWithBuildings} / ${n.tilesTotal}`, 'tiles with buildings')}${stat(`${n.districtsCommon} / ${n.districtsTotal}`, 'districts at common level')}</div>`;
+  const lines = `<h2>The 12 lines</h2><ol class="lines">${L.map((l) => `<li><b>${esc(l.short)}</b>: ${esc(l.text)}${l.data ? '' : ' <span class="why">(judged check only, W14)</span>'}</li>`).join('')}</ol>
+    <p class="sub">Marks: ${['yes', 'part', 'no', 'check', 'na'].map((k) => mark(k)).join(' ')} . chk needs the district check; n/a does not apply and counts as met. Hover a mark for its reason; click a block for its reasons and refinement list.</p>`;
+  const dt = `<h2>Districts</h2><div class="wrap"><table><tr><th>District</th><th>Blocks</th><th>At common level</th><th>With buildings</th>${L.map((l) => `<th class="n" title="${esc(l.text)}">${l.n}</th>`).join('')}</tr>
+    ${s.districts.map((d) => `<tr><td>${esc(d.id)} ${esc(d.name)}</td><td>${d.blocks}</td><td>${d.common ? mark('yes') : `${d.blocksCommon} of ${d.blocks}`}</td><td>${d.built}</td>${L.map((l) => `<td class="n">${d.lines[l.n]}</td>`).join('')}</tr>`).join('')}</table></div>`;
+  const opts = `<option value="">All districts</option>${s.districts.map((d) => `<option value="${esc(d.id)}"${d.id === dist ? ' selected' : ''}>${esc(d.id)} ${esc(d.name)}</option>`).join('')}`;
+  const bt = `<h2>Blocks (${rows.length} of ${s.blocks.length})</h2>
+    <div class="tools"><select id="fDist">${opts}</select><input id="fText" placeholder="Filter by id, name or family" value="${esc(q)}"></div>
+    <div class="wrap"><table><tr><th>Block</th><th>Name</th><th>Family</th><th>Built</th>${L.map((l) => `<th class="n" title="${esc(l.text)}">${l.n}</th>`).join('')}<th>Met</th></tr>
+    ${rows.map((b) => {
+      const open = openRows.has(b.id);
+      const main = `<tr class="blk${open ? ' open' : ''}" data-id="${esc(b.id)}"><td>${esc(b.id)}</td><td>${esc(b.name)}</td><td>${esc(b.family || '-')}</td><td>${Math.round(b.builtShare * 100)}%</td>${L.map((l) => `<td class="n">${mark(b.lines[l.n].status, b.lines[l.n].why)}</td>`).join('')}<td>${b.met} / ${L.length}</td></tr>`;
+      if (!open) return main;
+      const why = `<ol>${L.map((l) => `<li>${mark(b.lines[l.n].status)} <b>${esc(l.short)}</b> <span class="why">${esc(b.lines[l.n].why)}</span></li>`).join('')}</ol>`;
+      const ref = `<div><b>Family</b> ${esc(b.family || '-')} ${esc(b.familyName || '')}${b.kit ? `, kit ${esc(b.kit)}` : ''}<br><br><b>Generic today</b><ul>${b.refinement.generic.map((g) => `<li>${esc(g)}</li>`).join('')}</ul><br><b>Exact later</b><ul>${b.refinement.exact.map((g) => `<li>${esc(g)}</li>`).join('')}</ul></div>`;
+      return `${main}<tr class="open"><td colspan="${L.length + 5}"><div class="detail"><div>${why}</div>${ref}</div></td></tr>`;
+    }).join('')}</table></div>`;
+  document.getElementById('main').innerHTML = head + dt + bt + lines;
+  document.getElementById('sub').innerHTML = `Every block of the map against the 12 common level lines. Built ${esc(S.sheet.generated || '')} (${S.ageMin} min ago) from data by <code>node harness/bin/worldstatus.mjs</code>; rerun it after a bake, a dressing pass, a traffic or people change or an asset lock.`;
+  document.getElementById('fDist').onchange = render;
+  const ft = document.getElementById('fText');
+  ft.oninput = () => { const pos = ft.selectionStart; render(); const f = document.getElementById('fText'); f.focus(); f.setSelectionRange(pos, pos); };
+  for (const tr of document.querySelectorAll('tr.blk')) tr.onclick = () => { const id = tr.dataset.id; openRows.has(id) ? openRows.delete(id) : openRows.add(id); render(); };
+}
+
+fetch('/api/world').then((r) => r.json()).then((d) => {
+  if (!d.ok) { document.getElementById('main').innerHTML = `<div class="empty">${esc(d.why)}</div>`; return; }
+  S = d;
+  render();
+}).catch((e) => { document.getElementById('main').innerHTML = `<div class="empty">Could not read the sheet: ${esc(e.message)}</div>`; });
+</script>
+</body>
+</html>
