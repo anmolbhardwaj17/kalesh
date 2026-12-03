@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-03T12:32:36.910Z",
+  "updated": "2026-12-03T12:32:41.044Z",
   "phases": [
     {
       "id": "P0",
@@ -28676,7 +28676,8 @@
       "attempts": 0,
       "notes": [
         "Parked by RP-160 (owner 2026-12-02: \"pause the facade piece tasks (P2-748 to P2-750) ... facade pieces come back only for fronts a street view actually shows\"). DEFERRED.md 'Golden street finish freeze'.",
-        "RP-160: no finish frame names the kerb shape, drains or covers as a fault; kerb wear is carried by the decals of P2-754 (punch row 16)."
+        "RP-160: no finish frame names the kerb shape, drains or covers as a fault; kerb wear is carried by the decals of P2-754 (punch row 16).",
+        "Held (RP-168): waits for the owner's yes on the CP trial side by side (P2-861) and the plan P2-863, which rewrites, releases or skips it. Not skipped."
       ],
       "created": "2026-12-01T12:25:45.260Z",
       "model": "opus",
