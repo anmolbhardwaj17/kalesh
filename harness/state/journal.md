@@ -2762,3 +2762,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-03 21:54 order set: P2-1000, P2-828
 - 2026-12-03 21:56 mentor message mmx7roisf handled (triage answer): Answered in the terminal: same four phase world plan; today's merges, what is running in each lane, and the first proof sheet result.
 - 2026-12-03 21:59 mentor message mmx7rsh09 handled (triage answer): Answered in the terminal: world lane starts the world work with the style catalogue P2-951 right after P2-948 and P2-999; grey blockout and traffic about 6 to 7 Dec at current order; offered to move them ahead of the people and kit board tasks.
+- 2026-12-03 22:01 order set: P2-951, P2-956, P2-957, P2-475, P2-943, P2-942, P2-958, P2-952, P2-953, P2-954, P2-955, P2-213, P2-959, P2-960, P2-961, P2-692, P2-579, P2-580, P2-039, P2-476, P2-558, P2-555, P2-557, P2-556, P2-474, P2-964, P2-962, P2-963, P2-965, P2-975, P2-818, P2-832, P2-838, P2-805

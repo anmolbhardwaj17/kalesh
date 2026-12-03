@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-03T16:30:32.344Z",
+  "updated": "2026-12-03T16:31:23.709Z",
   "phases": [
     {
       "id": "P0",
@@ -4622,7 +4622,7 @@
         "Watch Dogs 2 bar (FIDELITY_BAR.md row 10): the sky gets clouds and a sun disc in P2-052; the world edge must sit under that sky and the warm haze with no seam in any of the four lights."
       ],
       "created": "2026-11-13T11:54:41.171Z",
-      "order": 890,
+      "order": 190,
       "type": "area",
       "lane": "world"
     },
@@ -11151,7 +11151,7 @@
       ],
       "created": "2026-11-16T04:28:11.636Z",
       "model": "opus",
-      "order": 630,
+      "order": 120,
       "type": "map",
       "lane": "world"
     },
@@ -20783,7 +20783,7 @@
       "model": "opus",
       "type": "map",
       "lane": "world",
-      "order": 850
+      "order": 250
     },
     {
       "id": "P2-475",
@@ -20813,7 +20813,7 @@
       "model": "opus",
       "type": "map",
       "lane": "world",
-      "order": 580
+      "order": 40
     },
     {
       "id": "P2-476",
@@ -20841,7 +20841,7 @@
       "model": "opus",
       "type": "landmark",
       "lane": "world",
-      "order": 770
+      "order": 200
     },
     {
       "id": "P2-477",
@@ -23064,7 +23064,7 @@
       "created": "2026-11-27T10:27:14.178Z",
       "type": "look",
       "lane": "world",
-      "order": 790
+      "order": 220
     },
     {
       "id": "P2-556",
@@ -23091,7 +23091,7 @@
       "created": "2026-11-27T10:27:17.723Z",
       "type": "look",
       "lane": "world",
-      "order": 830
+      "order": 240
     },
     {
       "id": "P2-557",
@@ -23120,7 +23120,7 @@
       "created": "2026-11-27T10:27:28.713Z",
       "type": "look",
       "lane": "world",
-      "order": 810
+      "order": 230
     },
     {
       "id": "P2-558",
@@ -23147,7 +23147,7 @@
       "created": "2026-11-27T10:27:53.162Z",
       "type": "landmark",
       "lane": "world",
-      "order": 870
+      "order": 210
     },
     {
       "id": "P2-559",
@@ -23714,7 +23714,7 @@
       "created": "2026-11-27T14:55:29.547Z",
       "type": "map",
       "look": false,
-      "order": 690,
+      "order": 170,
       "lane": "world"
     },
     {
@@ -23740,7 +23740,7 @@
       "created": "2026-11-27T14:55:29.549Z",
       "type": "map",
       "look": false,
-      "order": 750,
+      "order": 180,
       "lane": "world"
     },
     {
@@ -26804,7 +26804,7 @@
       "type": "bug",
       "lane": "world",
       "started": "2026-11-28T06:39:10.550Z",
-      "order": 730
+      "order": 160
     },
     {
       "id": "P2-693",
@@ -30389,7 +30389,7 @@
       "notes": [],
       "created": "2026-12-03T08:58:04.975Z",
       "type": "look",
-      "order": 490,
+      "order": 340,
       "lane": "world"
     },
     {
@@ -30762,7 +30762,7 @@
       "notes": [],
       "created": "2026-12-03T09:58:07.527Z",
       "type": "bug",
-      "order": 280,
+      "order": 310,
       "lane": "world"
     },
     {
@@ -31147,7 +31147,7 @@
       "created": "2026-12-03T12:18:34.299Z",
       "type": "tooling",
       "look": false,
-      "order": 430,
+      "order": 320,
       "lane": "world"
     },
     {
@@ -31316,7 +31316,7 @@
       "created": "2026-12-03T12:18:34.300Z",
       "type": "tooling",
       "look": false,
-      "order": 460,
+      "order": 330,
       "lane": "world"
     },
     {
@@ -34091,7 +34091,7 @@
       "notes": [],
       "created": "2026-12-03T12:52:33.090Z",
       "type": "bug",
-      "order": 250,
+      "order": 60,
       "lane": "world"
     },
     {
@@ -34116,7 +34116,7 @@
       "notes": [],
       "created": "2026-12-03T13:35:37.089Z",
       "type": "system",
-      "order": 220,
+      "order": 50,
       "lane": "world"
     },
     {
@@ -34342,7 +34342,7 @@
       "notes": [],
       "created": "2026-12-03T13:42:29.895Z",
       "type": "content",
-      "order": 190,
+      "order": 10,
       "lane": "world"
     },
     {
@@ -34369,7 +34369,7 @@
       "notes": [],
       "created": "2026-12-03T13:42:29.895Z",
       "type": "content",
-      "order": 310,
+      "order": 80,
       "lane": "world"
     },
     {
@@ -34397,7 +34397,7 @@
       "created": "2026-12-03T13:42:29.895Z",
       "type": "content",
       "look": false,
-      "order": 340,
+      "order": 90,
       "lane": "world"
     },
     {
@@ -34424,7 +34424,7 @@
       "notes": [],
       "created": "2026-12-03T13:42:29.895Z",
       "type": "content",
-      "order": 370,
+      "order": 100,
       "lane": "world"
     },
     {
@@ -34451,7 +34451,7 @@
       "notes": [],
       "created": "2026-12-03T13:42:29.895Z",
       "type": "content",
-      "order": 400,
+      "order": 110,
       "lane": "world"
     },
     {
@@ -34474,7 +34474,7 @@
       "notes": [],
       "created": "2026-12-03T13:42:29.896Z",
       "type": "tooling",
-      "order": 520,
+      "order": 20,
       "lane": "world"
     },
     {
@@ -34497,7 +34497,7 @@
       "notes": [],
       "created": "2026-12-03T13:42:29.896Z",
       "type": "tooling",
-      "order": 550,
+      "order": 30,
       "lane": "world"
     },
     {
@@ -34525,7 +34525,7 @@
       "notes": [],
       "created": "2026-12-03T13:42:29.896Z",
       "type": "system",
-      "order": 610,
+      "order": 70,
       "lane": "world"
     },
     {
@@ -34554,7 +34554,7 @@
       "created": "2026-12-03T13:42:29.897Z",
       "type": "system",
       "look": false,
-      "order": 650,
+      "order": 130,
       "lane": "world"
     },
     {
@@ -34582,7 +34582,7 @@
       "notes": [],
       "created": "2026-12-03T13:42:29.897Z",
       "type": "system",
-      "order": 670,
+      "order": 140,
       "lane": "world"
     },
     {
@@ -34610,7 +34610,7 @@
       "created": "2026-12-03T13:42:29.897Z",
       "type": "system",
       "look": false,
-      "order": 710,
+      "order": 150,
       "lane": "world"
     },
     {
@@ -34640,7 +34640,7 @@
       "created": "2026-12-03T13:42:29.897Z",
       "type": "system",
       "look": false,
-      "order": 1030,
+      "order": 270,
       "lane": "world"
     },
     {
@@ -34669,7 +34669,7 @@
       "created": "2026-12-03T13:42:29.897Z",
       "type": "system",
       "look": false,
-      "order": 1050,
+      "order": 280,
       "lane": "world"
     },
     {
@@ -34705,7 +34705,7 @@
       "notes": [],
       "created": "2026-12-03T13:42:29.897Z",
       "type": "system",
-      "order": 1010,
+      "order": 260,
       "lane": "world"
     },
     {
@@ -34737,7 +34737,7 @@
       "created": "2026-12-03T13:42:29.898Z",
       "type": "system",
       "look": false,
-      "order": 1070,
+      "order": 290,
       "lane": "world"
     },
     {
@@ -35019,7 +35019,7 @@
       "notes": [],
       "created": "2026-12-03T13:42:29.899Z",
       "type": "content",
-      "order": 910,
+      "order": 300,
       "lane": "world"
     },
     {
