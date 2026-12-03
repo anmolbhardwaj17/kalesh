@@ -6,17 +6,17 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import crypto from 'node:crypto';
-import { spawn, spawnSync } from 'node:child_process';
+import { spawnSync } from 'node:child_process';
 import {
   tierOf, zonesFromBlocks, syncZones, checkZones, examStatus, newestReport, finalRefusal, blendRefusal, markFinal, markBlockout, zoneStates,
   zoneCounts, zoneLine, zonesView, readBlocks, dashboardZones, JUDGE_AGENT_REL, checkDistrictZones, districtZonesFromMap,
 } from './zones.mjs';
 import { validateStoryboard } from './reel_lib.mjs';
 import { copyZones } from './playcopy.mjs';
-import { launch } from './browser.mjs';
+import { openBrowser, PAGE_HOOK_MS, setupClock, startDashboard, teardown } from './pagetest.mjs';
 import { freePort } from './godotclient.mjs';
 
-vi.setConfig({ testTimeout: 30000 });
+vi.setConfig({ testTimeout: 30000, hookTimeout: PAGE_HOOK_MS });
 const HERE = import.meta.dirname;
 const ZONES_CLI = path.join(HERE, 'zones.mjs');
 
@@ -330,10 +330,11 @@ describe('readers: reels and the play copy', () => {
 });
 
 describe('dashboard: the Map health map colours final and blockout zones', () => {
-  let proc = null, browser = null, url = '', skip = '', root = '';
+  let proc = null, browser = null, pids = [], url = '', skip = '', root = '';
+  const clock = setupClock(import.meta.filename);
   const file = (...p) => path.join(root, 'harness', ...p);
   beforeAll(async () => {
-    try { ({ browser } = await launch()); } catch (e) { skip = `no Chromium (${String(e.message).split('\n')[0]})`; return; }
+    try { ({ browser, pids } = await clock.step('browser', () => openBrowser())); } catch (e) { skip = `no Chromium (${String(e.message).split('\n')[0]})`; return; }
     root = fs.mkdtempSync(path.join(os.tmpdir(), 'zones-ui-'));
     for (const d of ['state', 'data', 'reports', 'requests', 'dashboard', 'design/map/roads']) fs.mkdirSync(file(d), { recursive: true });
     fs.writeFileSync(file('kit.config.json'), JSON.stringify({ game: 'T', owner: 'Anmol' }));
@@ -347,16 +348,10 @@ describe('dashboard: the Map health map colours final and blockout zones', () =>
     fs.cpSync(path.join(HERE, '..', 'dashboard'), file('dashboard'), { recursive: true });
     const header = path.join(HERE, '..', '..', 'public', 'assets', 'keyart', 'dash_header.jpg'); // a 404 would be a console error
     if (fs.existsSync(header)) { fs.mkdirSync(path.join(root, 'public', 'assets', 'keyart'), { recursive: true }); fs.copyFileSync(header, path.join(root, 'public', 'assets', 'keyart', 'dash_header.jpg')); }
-    const port = await freePort();
-    url = `http://localhost:${port}`;
-    proc = spawn(process.execPath, [path.join(HERE, 'dashboard.mjs')], { env: { ...process.env, HARNESS_ROOT: root, HARNESS_STATE: 'local', HARNESS_DASHBOARD_PORT: String(port) }, stdio: 'ignore' });
-    for (let n = 0; n < 50; n++) {
-      try { if ((await fetch(`${url}/api/ping`)).ok) return; } catch { /* not up yet */ }
-      await new Promise((r) => setTimeout(r, 200));
-    }
-    skip = 'the dashboard did not start';
-  }, 30000);
-  afterAll(async () => { await browser?.close(); proc?.kill(); if (root) fs.rmSync(root, { recursive: true, force: true }); });
+    ({ proc, url } = await clock.step('server', () => startDashboard({ HARNESS_ROOT: root, HARNESS_STATE: 'local' })));
+    clock.ready();
+  }, PAGE_HOOK_MS);
+  afterAll(async () => clock.report(await teardown({ browser, pids, procs: [proc], dirs: [root] })), PAGE_HOOK_MS);
 
   it('one final zone in green, two blockout in grey, with the count in the heading', async (ctx) => {
     if (skip) return ctx.skip(skip);

@@ -773,6 +773,8 @@
     "colliderToDrawnSurfaceM": 0.05,
     "centrePairBearingDeg": 0.5,
     "pilotFullMin": 10,
+    "pilotFullBusyFactor": 3,
+    "pilotFullBusyFactor_doc": "P2-999: when the machine was busy during the shared test bake (load over half the cores), tools/bake/report/pilot_timing.test.mjs allows the whole bake pilotFullMin times this (a build is 2 to 3 times slower under load); idle it stays pilotFullMin.",
     "pilotStepMs": {
       "graph": 20000,
       "rules": 3000,

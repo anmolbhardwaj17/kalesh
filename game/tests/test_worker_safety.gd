@@ -30,12 +30,15 @@ var t
 var tree: SceneTree
 
 
-## Runs `job` on a worker while the main thread spins without a renderer call. True when it finished within SPIN_MS.
+## Runs `job` on a worker while the main thread spins without a renderer call. True when it finished within SPIN_MS
+## (times Check.BUSY_FACTOR when the machine is busy, P2-999: the landmark kits took over 4 s at load 40; a job that
+## waits on the renderer never finishes during the spin, so the wider limit only costs the probe test time).
 ## A job that waits on the main thread is then let go (frames flush the renderer), so the suite never hangs.
 func _off_main(job: Callable) -> bool:
+	var spin := int(Check.load_limit(SPIN_MS, Check.machine_load()))
 	var id := WorkerThreadPool.add_task(job, false, "worker safety probe")
 	var t0 := Time.get_ticks_msec()
-	while not WorkerThreadPool.is_task_completed(id) and Time.get_ticks_msec() - t0 < SPIN_MS:
+	while not WorkerThreadPool.is_task_completed(id) and Time.get_ticks_msec() - t0 < spin:
 		OS.delay_usec(500)
 	var done := WorkerThreadPool.is_task_completed(id)
 	while not WorkerThreadPool.is_task_completed(id):
@@ -143,10 +146,14 @@ func test_plot_dress_prepares_on_a_worker() -> void:
 
 func test_landmark_kits_build_on_a_worker() -> void:
 	var out := {}
+	var m := Check.machine_load()
+	var t0 := Time.get_ticks_msec()
 	var done: bool = await _off_main(func() -> void:
 		for lm: Dictionary in LandmarkCases.cases():
 			out[lm.id] = KitBuild.build(lm))
-	t.ok(done and out.size() == LandmarkCases.cases().size(), "every landmark recipe builds on a worker without the main thread")
+	var ms := Time.get_ticks_msec() - t0
+	print("    worker safety: landmark kits built in %d ms of %d (%s)" % [ms, int(Check.load_limit(SPIN_MS, m)), m.line])
+	t.ok(done and out.size() == LandmarkCases.cases().size(), "every landmark recipe builds on a worker without the main thread (%d ms; %s)" % [ms, m.line])
 
 
 ## (P2-509) The baked store on a worker: a landmark entry written, then read back (ResourceLoader.load of the stored
