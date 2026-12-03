@@ -1,5 +1,7 @@
 # Golden street finish plan (freeze of 2026-12-02, city lane replanned 2026-12-02 by RP-160)
 
+**Replaced as the working plan on 3 Dec by `harness/design/ELEMENT_FINISH_PLAN.md` (RP-166).** The owner: "are we building in a wrong way ... test on 4-5 building first and then put it in game, same for people". The street is now finished one element at a time (pavement and ground, shop fronts and buildings, signs, lights at night, trees, landmark edges; people, then vehicles), each on a bench of 4 or 5 samples by day and night beside dated photos before it is rolled out. Sections 4, 5 and 8 below are history. Sections 1, 2 and 6 still hold. Every row of the punch list (section 9) is mapped to an element in ELEMENT_FINISH_PLAN.md section 4.
+
 The cut list, the done list and the punch list of the golden street finish. Written by the planner for replan RP-159 from the game dev practice audit (`harness/design/audits/2026-12-02_GAMEDEV_PRACTICE_AUDIT.md`, sections 2 and 3), rewritten for the owner's target. Mode: GOLDEN STREET FINISH FREEZE (project rules "Modes"). Decisions: `harness/state/decisions.md` "2026-12-02 Golden street finish plan (RP-159)" and "2026-12-02 City lane to the judge's top faults; normal maps and scans allowed (RP-160, RP-161)". Parked work: `harness/design/DEFERRED.md` "Golden street finish freeze".
 
 ## 0. In one minute
