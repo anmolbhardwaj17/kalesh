@@ -2066,6 +2066,13 @@
         "by": "orchestrator",
         "note": "Mode SECOND AGENT FOR PEOPLE, HAIR AND SURFACE SETS on in project rules and decisions.md"
       }
+    },
+    {
+      "id": "RP-166",
+      "msg": "mmx7be9jy",
+      "text": "Replace the golden street finish plan with element-by-element finishing (owner 2026-12-03): pick one element class (pavement and ground, shop fronts and buildings, people, vehicles, lights at night, signs, trees); for each, a bench of 4 or 5 samples (e.g. 4 to 5 buildings, 4 to 5 people) finished to the bar by day and night with wear, dust and stains, judged side by side with Delhi photos, signed off, then rolled out to the golden street; the next element starts only when the previous one is finished. Fold the 130 after-the-finish rows into these elements. P2-793 and the Indian wear tasks belong to the people element.",
+      "at": "2026-12-03T08:50:35.623Z",
+      "status": "open"
     }
   ]
 }

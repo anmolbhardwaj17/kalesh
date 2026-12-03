@@ -2178,3 +2178,5 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-03 14:17 mentor message mmx7b8u7u handled (triage answer): Pending list grouped in the terminal: night, traffic, people, fronts and signs, temple and fort side, ground wear. Sign-off question still open.
 - 2026-12-03 14:19 [P2-793] added: Hair round 2: strand breakup on black hair, rounded bob back, white hair wave, neck stain on crowd_man_a (type system)
 - 2026-12-03 14:19 [P2-762] partial: Critic 2026-12-03: hair rows 6.56 to 7.06 (braid and grey pass), crowd_man_a and crowd_woman_a 6.81; black hair a glossy cap at 1.5 m, bob back a shell, white wavy; criterion 3 needs restating after P2-782 (follow-up P2-793, lane main)
+- 2026-12-03 14:20 replan RP-166 from note mmx7be9jy: open
+- 2026-12-03 14:20 mentor message mmx7be9jy handled (triage direction): Yes. We spread thin: 130 small faults fixed one view at a time. New plan: one element at a time, finished on a test bench of 4 or 5 samples by day and night, then put in the street. Planner writes it now; you see it before builders start.
