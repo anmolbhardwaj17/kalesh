@@ -250,8 +250,83 @@ Total: 126 open rows mapped plus 9 closed = 135 rows.
 
 Filled by P2-795 (samples, photos, before fault lists) and P2-801 (scores, after sheet, the owner's words).
 
+Bench: `harness/data/benches/ground.json` (places probed with `city('surface')` on the bake of 2026-12-03; each sample names the `game/data/materials.json` entries its ground draws with). Before sheet: `harness/reports/bench/ground/2026-12-03_before.jpg` (`node tools/look/bench.mjs ground --label before`, main a8fea2bcd, 30 shots, every distance within 10 %, 0 console errors, 58 s, load 2.9 to 3.5; the frames are kept in `runs/2026-12-03_before/`, so `--draw` redraws it).
+
 | Sample | Place | Photo (date, source) | Faults before | Score before | Score after |
 |---|---|---|---|---|---|
+| g1 red paver market footpath | [1310.3, -4200.0] heading 10, the walk along the northbound kerb (pd01_market_fp_n) | 2025-10, Street View 03, 803 Netaji Subhash Marg (Old Lajpat Rai Market) | 6 rows, 5.1 | critic due (5.6) | |
+| g2 market kerb, gutter, near carriageway | [1312.9, -4206.0] heading 210, from the northbound kerb lane back at the kerb (pd01_market_fp_n) | 2025-10, Street View 05, 15 Netaji Subhash Marg | 6 rows, 5.2 | critic due (5.6) | |
+| g3 asphalt with dashes and patches | [1349.6, -4385.0] heading 357, the east carriageway up the drive (pd01_south_drive) | 2025-10, Street View 01, 32 Netaji Subhash Marg | 5 rows, 5.3 | critic due (5.6) | |
+| g4 Chowk sandstone with a median bollard | [1303.0, -4308.4] heading 290, the paving north of the planted median (pd01_chowk_mouth_w) | 2026-11-18, owner photo 157 (`chandni_chowk_main/07`) | 6 rows, 5.4 | critic due (5.6) | |
+| g5 Lahori forecourt flags | [1380.0, -4307.8] heading 84, toward the gate (pd01_to_lahori) | 2023-11-29, Commons PXL_20231129_074104045 (pd01_day_p2) | 5 rows, 5.5 | critic due (5.6) | |
+
+**The owner's complaint of 3 Dec on every sample** ("proper day and night light, proper dust stains"): each list below has a day light row, a night light row and a dust or stains row, tagged at the start of the row. All five fail it today: by day every surface keeps one clean saturated tone (warm olive for the asphalt, brick red, pink tan) where the photos show dust grey; at night every surface is one flat warm tone with no lamp pool; dust is missing everywhere and the stains that exist are hard-edged stickers.
+
+**Punch rows of section 4 attached:** 16 of 16 ground rows, each on one sample (`ground.json` `punch`; the tool prints `punch rows 16, attached to one sample each 16`): g1 16, 77, 99, 123; g2 3, 101, 127; g3 51, 66, 72, 102; g4 28, 29, 34, 70; g5 45. Row 101 (kerb face and paver wear) sits on g2 and its paver half is read on g1's dust row; row 70 (paan decals read as blood) has no paan decal in g4's frames and is checked at the Chowk shop corners.
+
+### 5.1 g1 red paver market footpath (photo: the market walk is pale dust grey, broken at the edges)
+
+1. Day light, 3 and 10 m at 15:00: the pavers keep one saturated brick red in sun and in tree shade; the photo's market walk is a pale dust grey in sun.
+2. Dust, 1.5 and 3 m day: a clean running bond with no dust film, no grey grit in the joints and no broken, sunk or missing paver (rows 16, 101).
+3. Stains, 1.5 m night and 3 m day: a hard-edged dark brown blot sits on the pavers like a pasted sticker, and the same blot shape repeats down the walk (row 123).
+4. 1.5 and 3 m day: dry leaves are flat brown cards with no thickness or shadow; no wrappers or plastic litter at the kerb foot as in the photo.
+5. 3 and 10 m day: the paver strip meets the grey strip in a dead straight seam with no edging stone, step or dust drift; no grime or oil round the tarp stall's feet (rows 77, 99).
+6. Night light, 10 m at 22:00: the walk is washed one flat warm orange end to end, no pool under the lamp and no darker gap between lamps.
+
+### 5.2 g2 market kerb, gutter and near carriageway (photo: grimy black and white kerb, litter at its foot)
+
+1. Dust, 1.5 and 3 m day: the black and white kerb blocks are clean, with crisp paint edges and bright white tops; the photo's kerb is grimy and chipped, its white gone grey, with dust and litter piled at its foot (row 101).
+2. 1.5 m day and night: the edge line along the gutter breaks into white splash blobs with hard edges, like spilt paint, not a worn line.
+3. 1.5 m day: no gutter: the asphalt runs straight into the kerb face with no dust drift, sand strip or damp line at the foot.
+4. Day light, 3 and 10 m at 15:00: the carriageway reads warm olive brown in full sun; the photo's is a cool dusty grey. At 10 m two dark tyre streaks per lane run dead straight like rails (row 3).
+5. 3 m day: the striped bollards stand evenly spaced on the kerb top with clean feet: no dirt ring, chipped paint or lean (row 127).
+6. Night light and stains, 1.5 and 3 m at 22:00: blue and orange confetti specks on the asphalt read as coloured dots, not litter; the kerb white stays near its day value with no falloff from the lamp.
+
+### 5.3 g3 asphalt carriageway (photo: cool grey, smooth, long worn dashes)
+
+1. 1.5 m day: the asphalt is an even field of bright pebble speckles, like gravel, with no polished wheel paths, cracks, joints or patches; the photo's is smooth and darker in the wheel paths.
+2. Day light and dust, 3 and 10 m at 15:00: the road reads warm olive brown; the photo's is cool grey with a pale dust film along the kerb and the median foot.
+3. 3 and 10 m day: the lane dashes are short, thin and cleanly cut; the photo's are long, wide and worn through to the asphalt (row 66). No crossing, arrow or stop line anywhere in 40 m (row 51).
+4. Stains, 10 m day and night: a patch is a flat dark blot with a hard edge, like a sticker, with no raised edge or sealed seam (rows 72, 102).
+5. Night light, 1.5 m at 22:00: the carriageway is near black (no lamp reaches the bench point); at 3 and 10 m it is one flat brown with no pool under the median masts.
+
+### 5.4 g4 Chandni Chowk sandstone (photo: grey pink worn paving, carved star bollards among planters)
+
+1. Day light, 1.5 m at 15:00: the slab faces carry a soft blotchy noise like camouflage or granite, not sandstone's fine grain and bedding; every slab is the same pink tan, the photo's paving is grey pink under a dust film.
+2. Dust and stains, 1.5 and 3 m day: the joints are thin clean dark lines; no grit, dirt or dark stain in the joints, no chipped slab corner (row 29). No paan stain in these frames: check the paan decals at the shop corners (row 70).
+3. 3 and 10 m day: the median bollards are plain stacked drums at 3 m and only the nearest at 10 m shows a star; the photo's carry a carved star on every face, and stand on sandstone among planters where the game has a lawn (row 28).
+4. 3 m day and night: a hard-edged dark oval blot on the median grass and small round dark spots on the paving at 10 m read as stickers; pink paper bits lie dead flat.
+5. 1.5 m day: the median kerb face carries a stretched streaky texture like wood grain.
+6. Night light, 3 and 10 m at 22:00: the paving is one flat mauve brown, no pool under the heritage lamp and no shop light spill on it (row 34).
+
+### 5.5 g5 Lahori Gate forecourt flags (photo: worn pale grey court, paper litter, dust)
+
+1. Day light, 1.5 m at 15:00: the flags carry the same soft blotchy noise as the Chowk, all one size on a regular grid; the photo's forecourt is a worn pale grey with joints barely seen.
+2. Dust, 1.5 and 3 m day: the flags are spotless: no dust film, no white paper litter (the photo has both), no chipped corner or relaid patch (row 45).
+3. 3 and 10 m day: the red pink bands cross the court as clean stripes of one width with no wear where feet and wheels cross them.
+4. Stains, 10 m day and night: one small hard-edged brown blot at the left reads as a sticker.
+5. Night light, 1.5 and 3 m at 22:00: the floor is a dull dark brown with no lamp pool; at 10 m the whole court is one flat warm orange pink.
+
+### 5.6 Before score: the critic's report (the task's verifier fills it; no builder score)
+
+The verifier reads the before sheet `harness/reports/bench/ground/2026-12-03_before.jpg` beside the photos (the frames at full size are in `runs/2026-12-03_before/`, `<sample>_<d1p5|d3|d10>_<day|night>.png`), scores each sample on the 8 lines with a why under 8, writes the "Score before" column above (the average, then the lowest line) and records the report with `node harness/bin/reality.mjs critic <file>`. Only kinds the reality registry knows are recorded as scores: g2 adds a `road_kerb` row and g3 a `road_surface_arterial` row with the sample's scores; g1, g4 and g5 are ground surfaces of the material library (`paving_footpath`, `paving_sandstone_red`, `paving_stone_flags`) with no reality kind, so their rows are kept in the report file (harness/data/critic/P2-795/) and skipped as scores. Skeleton:
+
+```
+role: verifier
+task: P2-795
+commit: <the snapshot commit>
+date: <today>
+
+| id | shape | size | material | wear | detail | mounting | light | game | why |
+|---|---|---|---|---|---|---|---|---|---|
+| ground_g1 | | | | | | | | | red paver market footpath, Street View 03 (2025-10) |
+| ground_g2 | | | | | | | | | market kerb and gutter, Street View 05 (2025-10) |
+| road_kerb | | | | | | | | | the g2 scores |
+| ground_g3 | | | | | | | | | asphalt with dashes and patches, Street View 01 (2025-10) |
+| road_surface_arterial | | | | | | | | | the g3 scores |
+| ground_g4 | | | | | | | | | Chowk sandstone, owner photo 157 (2026-11-18) |
+| ground_g5 | | | | | | | | | Lahori forecourt flags, Commons 2023-11-29 |
+```
 
 Owner look: not shown yet.
 
