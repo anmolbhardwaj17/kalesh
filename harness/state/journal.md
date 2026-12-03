@@ -2737,3 +2737,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-03 20:06 [P2-996] added: Map briefs carry the asset pipeline; rules rows follow the new score line (E1 follow-up) (type tooling)
 - 2026-12-03 20:07 [P2-996] tagged: lane world, look auto
 - 2026-12-03 20:14 [P2-997] added: Baked wear: rust on iron parts and per-instance wear state in the placer (A2 follow-up) (type tooling)
+- 2026-12-03 20:14 [P2-997] tagged: lane blender, look auto
