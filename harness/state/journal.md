@@ -2833,3 +2833,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-04 04:39 [P2-842] start (attempt 1): Street lamps (B8 part 1): lamp_street_pole and cc_lamp_heritage, plus the CP colonnade lamp, through the Blender path
 - 2026-12-04 04:43 [P2-1010] added: CP kit 1 round 2: walk floor grey stone flags, ceiling panels, beam moulding, wear from the CP photos (type prop)
 - 2026-12-04 04:43 [P2-1010] tagged: lane cp-trial, look auto
+- 2026-12-04 04:57 mentor message mmx86q8ux handled (triage answer): Yes, close it: the bakes run their own hidden Blender (blender -b, /opt/homebrew/bin/blender); the open window is only used by the optional Blender connector for library search.
