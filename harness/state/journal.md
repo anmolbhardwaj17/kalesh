@@ -2809,3 +2809,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-04 01:04 [P2-956] start (attempt 1): World status sheet: 82 blocks against the 12 common level lines (N10)
 - 2026-12-04 01:30 [P2-1004] partial: Baked props draw in the game and the intake judges the baked texture, but the handcart refuses on texel at the 2048 cap (412 px/m against 512), the close 3 m CP footpath shot was not taken (about 25 m only), and the three sheets are not yet redrawn (follow-up P2-1007, lane blender)
 - 2026-12-04 01:31 [P2-1007] start (attempt 1): Proof props finish: handcart atlas share for 512 px/m in 2048, a close baked prop on the CP footpath, the three sheets redrawn and read
+- 2026-12-04 01:51 mentor message mmx802n4u handled (triage answer): Answered in the terminal: the three lanes' current tasks and what merged since the last update.
