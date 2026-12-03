@@ -2223,3 +2223,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-03 15:58 [P2-793] partial: Critic: 6 of 10 hair rows 6.75 to 6.94 (under 7.0), no line under 6.5; crowd_man_a and crowd_woman_a 7.00 (follow-up P2-809, lane main)
 - 2026-12-03 15:59 [P2-803] start (attempt 1): People bench: five Delhi people beside dated photos, the before sheet and fault list
 - 2026-12-03 16:11 [P2-820] added: Checkpoint red: bench.test.mjs sheet layout needs a gitignored owner photo in the fixture (type bug)
+- 2026-12-03 16:13 [P2-820] done: Bench fixtures point at a tracked dated photo; bench.test.mjs 16 of 16 in a snapshot without owner photos.
