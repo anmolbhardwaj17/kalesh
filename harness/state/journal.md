@@ -2738,3 +2738,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-03 20:07 [P2-996] tagged: lane world, look auto
 - 2026-12-03 20:14 [P2-997] added: Baked wear: rust on iron parts and per-instance wear state in the placer (A2 follow-up) (type tooling)
 - 2026-12-03 20:14 [P2-997] tagged: lane blender, look auto
+- 2026-12-03 20:16 [P2-945] done: lk_pipeline line now in tooling, system, content and planner briefs; score line says no score gate, a reader lists what differs; placeholder line says code shapes are blockout only; briefs print only the mode in force with its lanes, bars and checks lines. Verified: brief tests 66/66, briefs printed for P2-826, P2-845, P2-835, full npm test green.
