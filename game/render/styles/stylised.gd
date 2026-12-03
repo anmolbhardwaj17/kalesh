@@ -88,7 +88,10 @@ func light_environment(env: Environment, sync := true) -> void:
 	env.ambient_light_energy = light.ambient_energy
 	env.tonemap_exposure = light.exposure * preset.exposure_scale
 	env.fog_light_color = light.fog_color
+	env.fog_light_energy = light.fog_energy
 	env.fog_density = light.fog_density
+	# the density this light gives at street level (P2-833): the height haze scales from it (style_runner.gd, fly mode)
+	env.set_meta("fog_base", env.fog_density)
 	env.fog_sun_scatter = light.fog_sun_scatter
 	env.fog_aerial_perspective = light.fog_aerial
 	env.fog_sky_affect = light.fog_sky_affect

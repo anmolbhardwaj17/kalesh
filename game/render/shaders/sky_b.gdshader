@@ -30,6 +30,14 @@ uniform vec3 city_glow_color = vec3(1.0, 0.55, 0.3);
 uniform vec3 dome_color = vec3(0.62, 0.5, 0.38);
 uniform float dome_gain = 0.15;
 uniform vec2 cloud_offset = vec2(0.0);
+// (P2-833) two tone fill under the light calibration: in the radiance map only (the fill and matte reflections, never
+// the drawn sky) the ground half takes the colour of the sunlit ground, so faces that look down warm up; 0 = off (the
+// default, and what stylised_b.gd sets with the switch off: both branches below are skipped, the sky is main's exactly)
+uniform float ground_bounce = 0.0;
+uniform vec3 ground_bounce_color : source_color = vec3(0.4, 0.3, 0.19);
+// and the sky half toward the pale horizon by sky_haze: the fill from above is the hazy sky's, not the drawn blue top
+// (a shaded floor read navy under it); 0 = off
+uniform float sky_haze = 0.0;
 
 float h12(vec2 p) {
 	vec3 p3 = fract(vec3(p.xyx) * 0.1031);
@@ -62,9 +70,15 @@ void sky() {
 	if (d.y >= 0.0) {
 		float c = 1.0 - v_angle / (PI * 0.5);
 		col = mix(sky_horizon, sky_top, clamp(1.0 - pow(1.0 - c, 1.0 / sky_curve), 0.0, 1.0));
+		if (AT_CUBEMAP_PASS && sky_haze > 0.0) {
+			col = mix(col, sky_horizon, sky_haze);
+		}
 	} else {
 		float c = (v_angle - PI * 0.5) / (PI * 0.5);
 		col = mix(ground_horizon, ground_bottom, clamp(1.0 - pow(1.0 - c, 50.0), 0.0, 1.0));
+		if (AT_CUBEMAP_PASS && ground_bounce > 0.0) {
+			col = mix(col, ground_bounce_color, ground_bounce);
+		}
 	}
 	col *= energy;
 	vec3 sun_col = LIGHT0_ENABLED ? LIGHT0_COLOR : vec3(1.0);

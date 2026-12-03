@@ -8,7 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { USAGE, parseLightCalArgs, refsOf, patchCentres, project, lumaLinear, toSrgb, ratioOf, photoRatio, patchLine, PATCHES, inBand } from './light_cal_lib.mjs';
+import { USAGE, parseLightCalArgs, refsOf, patchCentres, project, lumaLinear, toSrgb, ratioOf, photoRatio, patchLine, PATCHES, inBand, SWEEP_KEYS } from './light_cal_lib.mjs';
 
 const ROOT = process.env.HARNESS_ROOT ? path.resolve(process.env.HARNESS_ROOT) : path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const R = (...p) => path.join(ROOT, ...p);
@@ -23,7 +23,7 @@ const LD = readJson(R('game', 'data', 'lookdev.json'));
 const CAL = readJson(R('game', 'data', 'light_cal.json'));
 const ASSET = CAL.stageAsset || 'bollard_striped';
 const refs = refsOf(LD.stage, Number(CAL.stageAssetMinX ?? -0.2));
-const sets = [{ label: 'off', cal: false }, { label: 'on', cal: true }, ...opt.sweep.map((g) => ({ label: g.label, cal: Object.fromEntries(['sun', 'fill', 'exposure', 'sky', 'sun_white', 'fill_neutral'].filter((k) => g[k] !== undefined).map((k) => [k, Number(g[k])])) }))];
+const sets = [{ label: 'off', cal: false }, { label: 'on', cal: true }, ...opt.sweep.map((g) => ({ label: g.label, cal: Object.fromEntries(SWEEP_KEYS.filter((k) => g[k] !== undefined).map((k) => [k, Number(g[k])])) }))];
 const shots = R('harness', 'reports', 'shots');
 const outDir = R('harness', 'reports', 'lightcal');
 fs.mkdirSync(outDir, { recursive: true });
