@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-03T13:49:13.856Z",
+  "updated": "2026-12-03T13:49:17.899Z",
   "phases": [
     {
       "id": "P0",
@@ -26754,7 +26754,7 @@
     },
     {
       "id": "P2-692",
-      "phase": "P2X",
+      "phase": "P2",
       "title": "Far ring missing in the whole-map world: city_lod_140 and far_ring_cost fail",
       "desc": "From P2-690: city_lod_140 and far_ring_cost fail twice with 'no far ring in this world: bake it with node tools/bake/lod/build.ts' although game/world/tiles_city/lod/ exists; world_stream's FarRing node reports null (harness/verify/scripts/city_lod_140.js:20, game/world/world_stream.gd:497). Not checked on the main checkout, so it may be the snapshot's inputs (tileset provideComposite).",
       "accept": [
