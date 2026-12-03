@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-03T08:58:49.750Z",
+  "updated": "2026-12-03T08:58:53.451Z",
   "phases": [
     {
       "id": "P0",
@@ -27491,11 +27491,12 @@
       "id": "P2-714",
       "phase": "P2",
       "title": "Indian wear for men, part 2: short kurta, kurta over jeans and churidar",
-      "desc": "Plan P2-697 step 15 of 25 (decisions.md 2026-11-28 'Crowd and leads on the owner's MakeHuman bodies'). Made with the step 13 authoring path (no pack has them): long kurta (knee length, side slits, a placket), short kurta, straight pyjama, churidar with gathers at the ankle, a Nehru jacket over the kurta. Fitted to the adult male rows, teen_boy and kid_boy. The slits must open in the stride with no leg through the cloth. Colours and prints from the look row (white, cream, pastel, small print). Weights on in looks.json v2 (more in the old city, at evening and on elders). Street check: golden_pd01_people day in the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km). Pillar: The city opens up. GOLDEN STREET FINISH FREEZE (RP-159, harness/design/GOLDEN_FINISH_PLAN.md), which wins over the text above where they differ. Golden corridor x 0.660 to 0.740 km, y 4.620 to 4.800 km plus the Chowk mouth. Finish views: the nine eye-height views of zone PD-01 (all but pd01_top) at 15:00 and 22:00 (node harness/bin/shoot.mjs --query \"time=15\" --hud off --zone PD-01 --script harness/verify/scripts/golden_pd01_views.js). Done is what a player sees on those frames; a leftover becomes a punch row (P2-308), not a partial or a new task. Cut: the long kurta and pyjama moved to P2-712 (the authoring path's proof); the Nehru jacket is parked. Uses P2-712's path; no longer waits for P2-713.",
+      "desc": "Plan P2-697 step 15 of 25 (decisions.md 2026-11-28 'Crowd and leads on the owner's MakeHuman bodies'). Made with the step 13 authoring path (no pack has them): long kurta (knee length, side slits, a placket), short kurta, straight pyjama, churidar with gathers at the ankle, a Nehru jacket over the kurta. Fitted to the adult male rows, teen_boy and kid_boy. The slits must open in the stride with no leg through the cloth. Colours and prints from the look row (white, cream, pastel, small print). Weights on in looks.json v2 (more in the old city, at evening and on elders). Street check: golden_pd01_people day in the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km). Pillar: The city opens up. GOLDEN STREET FINISH FREEZE (RP-159, harness/design/GOLDEN_FINISH_PLAN.md), which wins over the text above where they differ. Golden corridor x 0.660 to 0.740 km, y 4.620 to 4.800 km plus the Chowk mouth. Finish views: the nine eye-height views of zone PD-01 (all but pd01_top) at 15:00 and 22:00 (node harness/bin/shoot.mjs --query \"time=15\" --hud off --zone PD-01 --script harness/verify/scripts/golden_pd01_views.js). Done is what a player sees on those frames; a leftover becomes a punch row (P2-308), not a partial or a new task. Cut: the long kurta and pyjama moved to P2-712 (the authoring path's proof); the Nehru jacket is parked. Uses P2-712's path; no longer waits for P2-713.  ELEMENT FINISH (RP-166, element P1 People): judged first on the people bench (harness/data/benches/people.json, sample p2 and a second man wearing each piece) at 1.5, 3 and 10 m by day and night beside dated photos, then in pd01_crossing_chowk and pd01_chowk_mouth_w. The Nehru jacket stays parked. Lane: people (main checkout).",
       "accept": [
         "3 pieces fitted to the adult male rows and teen_boy: 0 vertices more than 3 mm outside the cloth in walk (printed)",
         "pd01_crossing_chowk and pd01_chowk_mouth_w at 15:00: the pieces read as cloth at 5 to 20 m in the crowd (shots read)",
-        "Old city draws by day give Indian wear to the share of men the dated photos show (photo count and draw share printed, within 10 points)"
+        "Old city draws by day give Indian wear to the share of men the dated photos show (photo count and draw share printed, within 10 points)",
+        "On the people bench by day and night an independent judge or critic scores each piece 7.5 or more, no line under 6, with close range shots at 1.5 and 3 m read beside the photo"
       ],
       "deps": [
         "P2-712",
