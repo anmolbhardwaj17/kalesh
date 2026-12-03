@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-03T19:34:44.662Z",
+  "updated": "2026-12-03T20:00:45.242Z",
   "phases": [
     {
       "id": "P0",
@@ -36001,7 +36001,9 @@
       "kind": "bug",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "Also: the P2-999 idle or busy gate reads only the CPU load (busy when load is over half the cores), so a machine where other lanes run the game on the GPU counts as idle: test_loft took 204.9 ms at load 5.3 'idle' (limit 150) during P2-1004's run and 126.4 ms alone. Count running Godot game processes (or the heavy lock holders) as busy too."
+      ],
       "created": "2026-12-03T18:56:55.107Z",
       "type": "tooling",
       "lane": "world"
