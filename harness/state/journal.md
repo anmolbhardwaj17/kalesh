@@ -2476,3 +2476,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-03 19:12 [P2-822] done: CP trial file (box, block A arc at r 166 m, five views), trial.mjs before sheet tool, 10 faults against dated photos. trial.test 9 of 9; full npm test green. PR merged.
 - 2026-12-03 19:12 [P2-946] tagged: lane auto, look false
 - 2026-12-03 19:12 [P2-947] tagged: lane auto, look false
+- 2026-12-03 19:13 [P2-950] tagged: lane auto, look false
