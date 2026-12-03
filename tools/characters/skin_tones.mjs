@@ -9,7 +9,10 @@
 //   mh_male_o1m's head to his right, so round 1 read his cheek on the nose's side). Then it draws
 //   harness/reports/characters/skin_tones.jpg: per tone the photo's cheek crop, the swatch, the male and female faces
 //   at 1.5 m by day and (with --dusk dir, the skin_tones_dusk shots skin_dusk_tone_<i>) at golden hour.
-//   P2-738: each face's own cheek is judged too (male and female within 10 percent of every swatch), --calibrate also
+//   P2-793: the judged line is SKIN PAIR, the P2-782 basis: per tone the male and the female lit cheek within 10
+//   percent of their mean (one tone draws the same on both sexes; exit 1 when not). The swatch offsets below are the
+//   retired basis (the ramp is measured albedo since P2-782), printed for reference only.
+//   P2-738 (retired by P2-782): each face's own cheek against every swatch; --calibrate also
 //   fits looks.json skinSexGain (the per sex trim, sexTrim), and a skin_tones_dusk run in the same report (its
 //   SKIN DUSK TONES line, the faces turned to the low sun) prints each face's lit cheek sRGB luma (0.15 or more).
 //   --calibrate rewrites looks.json skinTones so each tone's day cheek (both faces' mean) moves onto its swatch in hue as
@@ -88,6 +91,20 @@ export function sexTrim(rows) {
   return { m: m / k, f: f / k };
 }
 
+/** The P2-782 skin basis (P2-793): the ramp is measured albedo, so a tone is no longer judged against its photo
+ *  swatch (light times albedo times exposure); what is judged is that one tone draws the same on both sexes: per tone
+ *  the male and the female lit cheek (linear luma) within `tol` of their mean. `rows` [{i, male, female}]; answers
+ *  {rows: [{i, gapPct}], worstPct, pass}. */
+export function pairCheck(rows, tol = TOLERANCE) {
+  const out = rows.map((r) => {
+    const mean = (r.male + r.female) / 2;
+    const gap = mean > 0 ? Math.abs(r.male - r.female) / mean : 1;
+    return { i: r.i, gapPct: Math.round(gap * 1000) / 10 };
+  });
+  const worstPct = out.reduce((w, r) => Math.max(w, r.gapPct), 0);
+  return { rows: out, worstPct, pass: out.length > 0 && worstPct <= tol * 100 };
+}
+
 /** The sRGB luma (0..1) of a linear colour: what the shot shows (the readability floor, 0.15 at dusk and night). */
 export const srgbLuma = (c) => luma(c.map(toSrgb));
 
@@ -133,9 +150,12 @@ async function main() {
   for (const r of rows) console.log(`SKIN ${r.id} | ${r.swatch} | ${r.swatchLuma} | ${r.male} | ${r.female} | ${r.offPct.join(', ')} | ${r.meanPct} | ${r.rg.join(', ')} | ${r.albedo}`);
   // one albedo serves every body: the two faces' mean is held to the swatch; each face's own offset is printed too (the
   // male head of idle_a hangs a little forward, so his cheek takes less sun than hers)
-  console.log(`SKIN worst ${Math.round(worst * 1000) / 10}% of the two faces' mean (within ${TOLERANCE * 100}: ${worst <= TOLERANCE ? 'pass' : 'FAIL'}); worst single face ${Math.round(worstFace * 1000) / 10}%`);
-  // each face's own cheek against every swatch (criterion 4 of P2-738: both within 10 percent)
-  console.log(`SKIN worst single face ${Math.round(worstFace * 1000) / 10}% (each face within ${TOLERANCE * 100}: ${worstFace <= TOLERANCE ? 'pass' : 'FAIL'})`);
+  // P2-793: the swatch offsets are the retired basis (P2-782: the ramp is measured albedo, not a fit onto the photo
+  // cheeks), printed for reference and never judged; the judged line is the pair (male against female, same tone)
+  console.log(`SKIN swatch offsets (retired basis, P2-782, info only): worst ${Math.round(worst * 1000) / 10}% of the two faces' mean, worst single face ${Math.round(worstFace * 1000) / 10}%`);
+  const pc = pairCheck(rows);
+  console.log(`SKIN PAIR (P2-782 basis${tag ? `, ${tag} pose` : ''}) male against female lit cheek per tone: ${pc.rows.map((r) => `t${r.i} ${r.gapPct}%`).join(', ')}; worst ${pc.worstPct}% (within ${TOLERANCE * 100}: ${pc.pass ? 'pass' : 'FAIL'})`);
+  if (!pc.pass) process.exitCode = 1;
   // P2-782: the ramp is measured skin albedo (tones.json albedo rows); fitting it onto the photo cheeks drew the deep
   // half near black (owner note mmx5o5jp1), so --calibrate runs only with --force-photo-fit
   if (args.includes('--calibrate') && !args.includes('--force-photo-fit')) {
