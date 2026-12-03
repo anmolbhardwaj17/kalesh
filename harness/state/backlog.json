@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-03T13:49:46.837Z",
+  "updated": "2026-12-03T13:49:50.494Z",
   "phases": [
     {
       "id": "P0",
@@ -24831,7 +24831,7 @@
     },
     {
       "id": "P2-621",
-      "phase": "P2X",
+      "phase": "P2",
       "title": "Quiet window perf for the whole map: stream_far_200, far_ring_cost_dk, boot cost and the perf scenario",
       "desc": "From P2-554 (and P2-553): every perf number of the far rings was taken at load 11 to 31 with five other agents on the machine, so none is judged. At load 22.3, stream_far_200 had 3 frames over 33 ms (worst 58 ms at t=125, one 27 ms streaming step) and streaming p99 0.94 ms against the 0.85 line; P2-553 at load 4.6 had 0 and 0.62. Run in a quiet window (no other game on the GPU, load printed): stream_far_200, far_ring_cost_dk (line 0.8 ms), bootcost --specs '|style-off=farcity' --runs 3 (ready within 0.1 s of before), the signed perf scenario. If a number fails, find whether P2-554 caused it (the far ring's style-off A/B) and fix. Polish from P2-554: the horizon line between sky and floor is sharp; the skirt is lighter than the edge ground at exit X1 with a straight seam.",
       "accept": [
