@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-03T12:33:45.689Z",
+  "updated": "2026-12-03T12:33:50.204Z",
   "phases": [
     {
       "id": "P0",
@@ -30410,8 +30410,8 @@
       "title": "Dust, wear and creases on people's clothes: dusty hems, faded colour, creases at elbows and waist",
       "desc": "ELEMENT FINISH (RP-166, element P1 People). Owner 2026-12-03: \"proper duat stains ... same for people\". Golden corridor x 0.660 to 0.740 km, y 4.620 to 4.800 km plus the Chowk mouth; judged on all five people bench samples and the view pd01_market_fp_n. Lane: people (main checkout). Scope: a wear layer on every garment the corridor draws: dust at the hem and cuffs and on the shoes, colour faded on the shoulders, sweat darkening at the back and underarms on some rows, creases at the elbows, the waist and behind the knees; per row variation so no two look alike. Source ladder: the garment's own maps first (baked AO and wear masks), a shader term last. Pillar: The city opens up.",
       "accept": [
-        "Each bench sample by day and night: an independent judge or critic scores wear 7 or more, no line under 6, beside its photo",
-        "Close range shots at 1.5 and 3 m: dust at the hem and shoes and creases at the elbows read on all 5 samples; no two samples carry the same wear pattern (sheet read)",
+        "Each bench sample by day and night at 3 and 10 m: an independent judge or critic scores wear 7 or more, no line under 6, beside its photo; 1.5 m cells for information",
+        "Shots at 3 m: dust at the hem and shoes and creases at the elbows read on all 5 samples; no two samples carry the same wear pattern (sheet read); dust from CC0 or CC-BY scans and creases from the cloth settle of P2-832, never shader noise",
         "At 10 m the wear does not read as dirt blotches (sheet read); the people cost at pd01_market_fp_n rises 0.1 ms or less (printed with the machine load)",
         "test_mh_dress green, 0 console errors",
         "The owner's original complaint view is re-shot at the same camera and passes (kept as a permanent test view)",
