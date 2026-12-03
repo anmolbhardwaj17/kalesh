@@ -2782,3 +2782,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-03 23:18 [P2-1000] partial: Wear now measured from the dated photos and colour and fade match them (barricade red sat 0.61 vs 0.61, bollard cap 0.44 vs 0.45; blotch gone; iron wheels), but the reader still blocks all three at 3 m as clean (bollard body, barricade scuffs, handcart paint); each 3 m row answered in its reader.json (follow-up P2-1001, lane blender)
 - 2026-12-03 23:18 [P2-1001] start (attempt 1): Wear round 2 on the three proof props: dust veil, tyre scuffs, bollard fade to the photo hue (one round, then road props)
 - 2026-12-03 23:20 [P2-1002] added: Photo boards and size sheets for kit families K7 glass tower and mall, K8 self built brick, K9 heritage wall and ruin (type planner)
+- 2026-12-03 23:20 [P2-1002] tagged: lane world, look auto
