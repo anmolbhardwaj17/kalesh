@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-03T13:48:38.150Z",
+  "updated": "2026-12-03T13:48:41.993Z",
   "phases": [
     {
       "id": "P0",
@@ -30929,7 +30929,8 @@
       "status": "todo",
       "attempts": 0,
       "notes": [
-        "From P2-823: the game does not draw baked maps yet: the library surface must read UV0 albedo, normal and occlusion (the bake atlas is UV0, the old map kept as source_uv); replace the bollard model through the intake. Smart UV Project cuts round props into many islands (1024 atlas at 980 px/m); a cylinder-aware unwrap would halve it."
+        "From P2-823: the game does not draw baked maps yet: the library surface must read UV0 albedo, normal and occlusion (the bake atlas is UV0, the old map kept as source_uv); replace the bollard model through the intake. Smart UV Project cuts round props into many islands (1024 atlas at 980 px/m); a cylinder-aware unwrap would halve it.",
+        "RP-172: runs with P2-830 as one Blender builder run (A2 and A3 at once, owner 2026-12-03)."
       ],
       "created": "2026-12-03T12:18:34.298Z",
       "type": "tooling",
