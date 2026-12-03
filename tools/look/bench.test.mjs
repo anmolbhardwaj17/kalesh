@@ -7,7 +7,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
-import { benchProblems, punchAttach, readBench, BenchError, columns, sheetLayout, drawSheet, checkRecs, parseBenchLog, frameName, shotName, shortSource, DISTS, LIGHTS } from './bench.mjs';
+import { benchProblems, punchAttach, shotRows, readBench, BenchError, columns, sheetLayout, drawSheet, checkRecs, parseBenchLog, frameName, shotName, shortSource, DISTS, LIGHTS } from './bench.mjs';
 
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const TOOL = path.join(REPO, 'tools/look/bench.mjs');
@@ -55,6 +55,47 @@ describe('bench file schema', () => {
     expect(g.samples).toHaveLength(5);
     expect(punchAttach(g)).toMatchObject({ rows: 16, attached: 16, open: [], unknown: [], twice: [] });
     for (const s of g.samples) expect(s.faults.length).toBeGreaterThanOrEqual(3);
+  });
+  it('the people bench (P2-803) carries 5 persons, each standing and in the walk, and its 20 rows on a sample or the rollout', () => {
+    const g = JSON.parse(fs.readFileSync(path.join(REPO, 'harness/data/benches/people.json'), 'utf8'));
+    expect(benchProblems(g, 'people', { root: REPO })).toEqual([]);
+    expect(g.samples.map((x) => x.kind)).toEqual(['person', 'person', 'person', 'person', 'person']);
+    expect(punchAttach(g)).toMatchObject({ rows: 20, open: [], unknown: [], twice: [], rolloutUnknown: [], rolloutAndSample: [] });
+    expect(punchAttach(g).attached + punchAttach(g).rollout).toBe(20);
+    expect(shotRows(g)).toHaveLength(10);
+    const tones = g.samples.map((x) => x.skin[0]);
+    expect(Math.min(...tones)).toBe(0);
+    expect(Math.max(...tones)).toBe(1);
+    for (const x of g.samples) expect(x.faults.length).toBeGreaterThanOrEqual(3);
+    for (const x of g.samples) expect(x.faults.length).toBeLessThanOrEqual(6);
+  });
+  it('a person with a walk clip is two rows, standing then in the walk; walk and skin are checked', () => {
+    const b = fixture();
+    b.samples[1].walk = 'walk_b';
+    b.samples[1].skin = [1, -1, 0.3, 0.2];
+    expect(benchProblems(b, 'fixture')).toEqual([]);
+    const r = shotRows(b);
+    expect(r.map((x) => [x.id, x.clip, x.pose])).toEqual([['s1', undefined, undefined], ['s2', 'idle_e', 'stand'], ['s2w', 'walk_b', 'walk']]);
+    expect(r[2].photo).toEqual(b.samples[1].photo);
+    expect(r[2].name).toMatch(/in the walk$/);
+    const c = fixture();
+    c.samples[0].walk = 'walk_b';
+    c.samples[1].skin = [2, -1, 0, 0];
+    const p = benchProblems(c, 'fixture');
+    expect(p).toContain('sample 1 (s1): walk must be a walk clip id of a person');
+    expect(p).toContain('sample 2 (s2): skin must be [tone 0..1, age (-1 the body\'s), tan, blush]');
+    const d = fixture();
+    d.samples[0].id = 's2w';
+    d.samples[1].walk = 'walk_b';
+    expect(benchProblems(d, 'fixture')).toContain('sample s2: its walk row s2w is another sample\'s id');
+  });
+  it('a rollout row is attached without a sample; a row on both or not in the list is named', () => {
+    const b = { ...fixture(), punch: ['1', '2', '3'], rollout: ['2', '3', '7'] };
+    b.samples[0].punch = ['1', '3'];
+    expect(punchAttach(b)).toMatchObject({ rows: 3, attached: 2, rollout: 1, open: [], rolloutUnknown: ['7'], rolloutAndSample: ['3'] });
+    const p = benchProblems(b, 'fixture');
+    expect(p).toContain('rollout rows not in the bench\'s punch list: 7');
+    expect(p).toContain('punch rows both on a sample and on the rollout: 3');
   });
   it('names a punch row on two samples, on none, or not in the list', () => {
     const b = { ...fixture(), punch: ['1', '2', '3'] };

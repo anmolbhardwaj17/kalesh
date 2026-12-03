@@ -332,10 +332,86 @@ Owner look: not shown yet.
 
 ## 6. People bench
 
-Filled by P2-803 and P2-809.
+Filled by P2-803 (samples, photos, before fault lists) and P2-809 (scores, after sheet, the owner's words).
+
+Bench: `harness/data/benches/people.json`. Five crowd people as the corridor draws them (looks v2 is live in the old_city area class: each family's dressed row of `bodies.json` and the look its family wears), stood one at a time on the Chowk paving at [1302.0, -4305.2] facing the camera (heading 274, under a cc_lamp_heritage post), each shot standing (`idle_c`) and in the walk (`walk_b` men, `walk_f` women; the walk row is the sample id plus `w`), so the sheet has 10 rows. The skin tone dial runs 0 (light) to 1 (deep): p3 carries 0 and p1 carries 1, the corridor's lightest and darkest (the street draws the dial evenly and never by look: respect rule). Before sheet: `harness/reports/bench/people/2026-12-03_before.jpg` (`node tools/look/bench.mjs people --label before`, 60 shots, every distance within 10 %, 0 console errors; frames in `runs/2026-12-03_before/`, so `--draw` redraws it). Photos: `harness/design/reference/people/` (Commons, found with `reality.mjs refs-find bench_people_*`; dated, with author and licence in the bench).
 
 | Sample | Row and look | Photo (date, source) | Faults before | Score before | Score after |
 |---|---|---|---|---|---|
+| p1 young man in kurta and pyjama | `mh_male_o8m`, look `kurta_pyjama`, hair 0 colour 0, skin tone 1; stand `idle_c`, walk `walk_b` (row p1w) | 2026-02-07, Commons 27_-_Old_Delhi.jpg | 6 rows | critic due | |
+| p2 middle-aged man in shirt and trousers | `mh_male_middle_o3m`, look `shirt_out`, hair 0 colour 3, skin tone 0.55; stand `idle_c`, walk `walk_b` (row p2w) | 2017-06-28, Commons View_from_a_cycle_rickshaw_in_old_Delhi.jpg | 6 rows | critic due | |
+| p3 woman in salwar kameez with dupatta | `mh_female_o9f`, look `kurta_set`, hair 4 colour 0, skin tone 0; stand `idle_c`, walk `walk_f` (row p3w) | 2021-09-16, Commons A_indian_woman_on_Chandy_chowk-_Old_Delhi_2021.jpg | 6 rows | critic due | |
+| p4 older woman in kurta for churidar | `mh_female_old_o9f`, look `kurta_set`, hair 5 colour 3, skin tone 0.35; stand `idle_c`, walk `walk_f` (row p4w) | 2015-02-07, Commons An_elderly_woman_being_carried_at_a_polling_booth_to_cast_her_vote_for_the_Delhi_Assembly_Election,_in_New_Delhi_on_February_07,_2015.jpg | 6 rows | critic due | |
+| p5 young man in Western wear | `mh_male_o2m`, look `tee_jeans`, hair 1 colour 0, skin tone 0.75; stand `idle_c`, walk `walk_b` (row p5w) | 2019-12-03, Commons 20191203_Stragany_z_wod%C4%85_na_ulicy_w_Delhi_0652_6450_DxO.jpg | 5 rows | critic due | |
+
+**The owner's complaint of 3 Dec on every sample** ("proper day and night light, proper dust stains, same for people"): each list has a day light row, a night light row and a dust and stains row. All five fail it today. By day every garment is one clean saturated tone with a soft sheen and almost no fold shadow, where the photos show matt, faded, creased cotton. At 22:00 every garment keeps near its day brightness with no lit side toward the lamp and no shadow at the feet, so the figures read pasted on the paving; the lightest and the elder's skin turn grey. Dust, sweat and wear are missing on every sample: no dust at a hem, a cuff or a foot, nothing faded or mended.
+
+**Punch rows of section 4 attached:** 20 of 20 people rows, 13 on one sample each and 7 on the rollout (`people.json` `punch` and `rollout`; the tool prints `punch rows 20, attached to one sample each 13, to the rollout 7`): p1 35, 82, 120; p2 87, 104, 105; p3 14, 31, 95; p4 37, 80, 96; p5 81; the rollout (P2-810, rows of the crowd as a whole) 23 (one skin tone and stiff poses across the crowd), 40, 44, 48 and 84 (counts), 86 (the auto driver body, with the vehicles element) and 106 (the rig/crowd memory budget). Row 87 (a driver's grey shirt near white in sun and at night) is read on p2's shirt, the same cloth; row 82 (the darkest tone near black in shade) holds in sun on p1 and is read again in the street frames at the rollout, since the bench has no shade cell; row 80 (the painted kurta over a tee body) holds for the o9f rows now and is checked on p4.
+
+### 6.1 p1 young man in kurta and pyjama, deepest skin tone (photo: a white cotton kurta and pyjama under a dark vest, creased and dusty)
+
+1. Day light, 1.5 and 3 m at 15:00: the kurta is a pale mint satin with a soft sheen and almost no fold shadow; the photo's kurta is matt white cotton with creases at the elbows, the waist and down the front.
+2. Dust and stains, 1.5 and 3 m day: kurta, pyjama and sandals are spotless; the photo's pyjama is greyed with street dust at the ankles and the kurta front is creased and worn; no sweat, no dust on the feet.
+3. Night light, 1.5, 3 and 10 m at 22:00: the kurta keeps near its day brightness, a pale even mint with no lit side toward the lamp and no shadow under the feet, so the figure reads pasted on the paving (row 35: the body itself is not featureless here).
+4. Walk, 1.5 m day: the swinging hand is a stiff claw held out from the hip and the far arm hangs pinned to the side; the shoulders drop steeply into the sleeves (row 120).
+5. Skin, 1.5 and 3 m day: the deepest tone keeps its features in sun (row 82 holds here; the bench has no shade cell, read it in the street frames at the rollout), but a bright pale rim runs along the jaw where it meets the collar.
+6. No vest, shawl or second layer: the photo's man wears a dark vest over the kurta; hair is a smooth black cap with no strands at 1.5 m.
+
+### 6.2 p2 middle-aged man in shirt and trousers, grey hair (photo: a matt white shirt, thin receding hair)
+
+1. Day light, 1.5 and 3 m at 15:00: the shirt is a glossy pale blue like plastic, the pocket flaps glow white at their edges and the buttons are bright white dots; the photo's shirt is matt white cotton, creased at the elbows and the waist (row 87).
+2. Night light, 1.5 and 3 m at 22:00: the shirt reads near white, as bright as by day, with no falloff from the lamp; the face turns orange (row 87).
+3. Dust and stains, 1.5 and 3 m day: shirt, trousers and shoes are clean and new; no sweat at the back or the armpits, no dust on the trouser cuffs or the shoes as on a market street.
+4. Hair, 1.5 m day and night: a full grey helmet swept back with a hard hairline across the forehead; the photo's man has thin receding hair; no bald or receding style exists (row 104).
+5. Neck, 1.5 m day and night: a dark brown wedge shows at the throat under the open collar, with a bright orange rim along the jaw line (row 105).
+6. Face, 1.5 m day: harsh dark creases round the eyes and the nose on a flat orange brown skin; the upper arms bulge out of the shirt and both arms hang pinned.
+
+### 6.3 p3 woman in salwar kameez with dupatta, lightest skin tone (photo: a faded printed kurta, the dupatta soft over the head)
+
+1. Dupatta, 1.5 and 3 m day: a stiff orange V of very regular ribbed pleats round the neck like a collar; it does not hang from the shoulders or fall behind, and nothing moves in the walk; the photo's dupatta lies soft over the head and shoulders (row 95; over the head is row 96).
+2. Day light, 1.5 and 3 m at 15:00: the kameez is one flat saturated hot pink with a sheen and no print, border or fold shadow; the photo's kurta is a faded printed cotton with darker folds.
+3. Night light, 1.5 and 3 m at 22:00: the pink and the orange keep their day brightness with no lamp side; the lightest skin tone turns grey beige and ashen.
+4. Dust and stains, 1.5 and 3 m day: kameez, salwar and sandals are spotless; no dust at the salwar hem or on the feet, no wear on the dupatta edge.
+5. Walk, 1.5 and 3 m day: both arms hang straight and pinned to the sides with flat hands (row 31); the kameez hem flares out stiff like a tent with no swing (row 14).
+6. Skin and hair, 1.5 m day: the lightest tone (0) reads olive tan rather than light, with a bright rim along the jaw; the braid style reads from the front as a short black bob with a fringe over one eye.
+
+### 6.4 p4 older woman in kurta for churidar, grey hair in a bun (photo: white kurta and salwar, a stole, a cane)
+
+1. Churidar, 3 m day: she wears the loose cream salwar of the o9f garment; the churidar, the kurti and the dupatta over one shoulder or over the head are not built (row 96); the photo's elder wears white with a stole.
+2. Neck and skin, 1.5 m day and night: the aged skin layer paints dark mottled blotches over the throat and the upper chest that read as dirt or bruises, not as an old woman's skin (row 37 skin).
+3. Hair, 1.5 m day and night: the grey hair is a tight smooth cap scraped back with ridges; the bun does not show from the front and no loose strands frame the face.
+4. Day light and night light, 1.5 and 3 m: the kameez is one flat mid blue with a sheen, as bright under the 22:00 lamp as by day, with no lit side and no shadow at the feet; the face goes grey and ashen at night; the dupatta is the same orange pleated V as p3's (one dupatta colour).
+5. Dust and stains, 1.5 and 3 m day: a spotless new kameez and salwar; no dust at the hem, no washed out, faded or mended cloth as an elder's everyday clothes have.
+6. Body, 1.5 m day: the kameez is a straight tube from shoulder to knee with no waist or side slits (no tee hem ridge now: row 80 holds for this row); the arms hang pinned in the walk.
+
+### 6.5 p5 young man in Western wear, tee and jeans (photo: a white hoodie and faded pale jeans)
+
+1. Day light, 1.5 and 3 m at 15:00: the tee is a bright saturated orange and the jeans a new royal blue; the day crowd reads as bright Western wear (row 81); the photo's young man wears a white hoodie and faded pale jeans.
+2. Night light, 1.5 and 3 m at 22:00: the orange keeps its day brightness under the lamp with no lit side, and a bright orange rim runs round the neckline.
+3. Dust and stains, 1.5 and 3 m day: tee, jeans and shoes are new and clean; no fading at the jeans knees, no dust on the shoes or the jeans hem.
+4. Hair, 1.5 m day: the crop reads as chunky glossy black clumps standing off the head (row 104).
+5. Close range, 1.5 m day: the sleeve cuffs are thick rolled rings, the tee hem a fuzzy frayed line at the hip, and the swinging hand in the walk a stiff claw.
+
+### 6.6 Before score: the critic's report (the task's verifier fills it; no builder score)
+
+The verifier reads the before sheet `harness/reports/bench/people/2026-12-03_before.jpg` beside the photos (the frames at full size are in `runs/2026-12-03_before/`, `<sample>_<d1p5|d3|d10>_<day|night>.png`, the walk rows as `<sample>w_...`), scores each sample on the 8 lines with a why under 8 (standing and walk rows together), writes the "Score before" column above (the average, then the lowest line) and records the report with `node harness/bin/reality.mjs critic <file>`. Only kinds the reality registry knows are recorded as scores: `crowd_man_a` takes the mean of p1, p2 and p5 and `crowd_woman_a` the mean of p3 and p4; the five sample rows are kept in the report file (harness/data/critic/P2-803/) and skipped as scores. Skeleton (`harness/reports/critic/P2-803.json` holds the same rows as JSON):
+
+```
+role: verifier
+task: P2-803
+commit: <the snapshot commit>
+date: <today>
+
+| id | shape | size | material | wear | detail | mounting | light | game | why |
+|---|---|---|---|---|---|---|---|---|---|
+| person_p1 | | | | | | | | | young man in kurta and pyjama, deepest tone; Commons 27 - Old Delhi (2026-02-07) |
+| person_p2 | | | | | | | | | middle-aged man in shirt and trousers; Commons View from a cycle rickshaw in old Delhi (2017-06-28) |
+| person_p3 | | | | | | | | | woman in salwar kameez with dupatta, lightest tone; Commons A indian woman on Chandy chowk (2021-09-16) |
+| person_p4 | | | | | | | | | older woman, grey bun; Commons elderly woman at a New Delhi polling booth (2015-02-07) |
+| person_p5 | | | | | | | | | young man in tee and jeans; Commons 20191203 water stalls in Delhi (2019-12-03) |
+| crowd_man_a | | | | | | | | | the mean of p1, p2, p5 |
+| crowd_woman_a | | | | | | | | | the mean of p3, p4 |
+```
 
 Owner look: not shown yet.
 
