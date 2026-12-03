@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-03T12:28:36.815Z",
+  "updated": "2026-12-03T12:28:40.630Z",
   "phases": [
     {
       "id": "P0",
@@ -31690,7 +31690,7 @@
       "id": "P2-861",
       "phase": "P2",
       "title": "Owner side by side: the CP trial street beside the golden street at 15:00, 19:30 and 22:00, plus the air views and the look-dev sheets",
-      "desc": "RP-168. Lane: cp-trial (.worktrees/lane2, the street lane). Owner 2026-12-03: \"connaught place\" (the trial area), \"if we plan to do this, do it in a different area and if it looks good, then we can bring it to handni chwok\". The owner judges the method. One sheet: cp_trial_front_10m, cp_trial_walk and cp_trial_band beside pd01_chowk_mouth_w, pd01_market_fp_n and pd01_crossing_chowk at the same hours, cp_trial_air70 beside air_chowk_w, and the proof sheets of #9. Dashboard notice with the path; the orchestrator shows it in the terminal and records his words verbatim (inbox). Nothing waits: the Blender lane keeps going. Outside the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km plus the Chowk mouth): nothing here changes a golden view. Pillar: The city opens up.",
+      "desc": "RP-168. Lane: cp-trial (.worktrees/lane2, the street lane). Owner 2026-12-03: \"connaught place\" (the trial area), \"if we plan to do this, do it in a different area and if it looks good, then we can bring it to handni chwok\". The owner judges the method. One sheet: cp_trial_front_10m, cp_trial_walk and cp_trial_band beside pd01_chowk_mouth_w, pd01_market_fp_n and pd01_crossing_chowk at the same hours, cp_trial_air70 beside air_chowk_w, and the proof sheets of P2-830. Dashboard notice with the path; the orchestrator shows it in the terminal and records his words verbatim (inbox). Nothing waits: the Blender lane keeps going. Outside the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km plus the Chowk mouth): nothing here changes a golden view. Pillar: The city opens up.",
       "accept": [
         "harness/reports/trial/cp/side_by_side.jpg with 4 rows by 3 hours plus the air pair (sheet read); kept as a progress shot (keepshot.mjs)",
         "A dashboard notice names the path; the owner's words are recorded with task.mjs inbox-add, or \"not answered yet\" noted on the task",
