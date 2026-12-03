@@ -14,11 +14,18 @@
 //   <kind>_position.png    16 bit, the surface's place in the model's bounds (glTF x, -z, y in r, g, b)
 //   <kind>_albedo.png      the colour (the scan's material, or the game mesh's own paint for a recipe)
 //   bake.json              the numbers: atlas size, texel density, triangles, bounds, the intake verdict
+// and with --wear (P2-826, tools/assets/blender_wear.mjs and wear_blender.py) per wear state new, used or old:
+//   <kind>_albedo_<state>.png and <kind>_roughness_<state>.png, edge wear, dirt in grooves and a foot band from the
+//   baked curvature, occlusion and position maps broken up by CC0 scans, and with --preview wear_3m.png, the states
+//   side by side at 3 m.
 // at 512 px a metre on LOD0 (--ppm), then judges the glb with the asset intake (tools/assets/intake.mjs measureModel
 // and judgeIntake, never copied into the library: a baked model goes in only through the intake command).
 // The committed asset always comes from this script; the Blender MCP is only for looking.
+// The maker class (P2-949): Blender detail on a code mesh is blender_bake, a bake onto a mesh built in Blender (its glb
+// stamped blender_model, or exported by Blender with no stamp) is blender_model; bake.json `source` and `maker` carry it
+// and the baked glb is stamped asset.extras.kalesh_maker, so the intake takes it in under that class.
 const USAGE = `usage: node tools/assets/blender_bake.mjs <kind> [--low <game.glb>] [--high <mesh> --licence <CC0-1.0|CC-BY-4.0> --url <page> [--author "..."]]
-         [--recipe <file.py>] [--out <dir>] [--ppm 512] [--samples 32] [--preview] [--no-intake] [--json]
+         [--recipe <file.py>] [--out <dir>] [--ppm 512] [--samples 32] [--wear [new,used,old|all]] [--preview] [--no-intake] [--json]
   <kind>       an asset library kind with a model (game/assets/library/<kind>/<kind>.glb)
   --low        the game mesh to bake onto (default the kind's library model)
   --high       a detailed mesh (.glb .gltf .obj .fbx .ply .stl); without it the kind's recipe builds one
@@ -27,7 +34,10 @@ const USAGE = `usage: node tools/assets/blender_bake.mjs <kind> [--low <game.glb
   --out        output folder (default harness/reports/blender_bake/<kind>/)
   --ppm        texel density of LOD0 in px a metre (default 512)
   --samples    Cycles samples per bake (default 32; fixed seed, the same job bakes the same maps)
-  --preview    also render the baked model beside the game mesh at 3 m and 1.5 m (preview_3m.png, preview_1m5.png)
+  --wear       also bake the wear states (all three when bare): <kind>_albedo_<state>.png, <kind>_roughness_<state>.png;
+               the scans (CC0, ambientCG) download once into data/wear/ and are pinned in data/SOURCES.json
+  --preview    also render the baked model beside the game mesh at 3 m and 1.5 m (preview_3m.png, preview_1m5.png),
+               and with --wear each state at 3 m side by side (wear_3m.png)
   --no-intake  skip the intake judgement
   env BLENDER  the Blender binary (default /opt/homebrew/bin/blender)
   exit 0 baked (and intake green), 1 refused or failed (the reason printed), 2 usage`;
@@ -37,11 +47,15 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { ROOT, parseArgs, checkCliArgs } from '../../harness/bin/lib.mjs';
+import { parseWear, materialTones, ensureScans, wearJob, WEAR_CURV_M } from './blender_wear.mjs';
+import { MADE_LICENCE } from '../../harness/bin/asset_library_lib.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const PY = path.join(HERE, 'bake_blender.py');
 const PREVIEW_PY = path.join(HERE, 'bake_preview_blender.py');
-const FLAGS = ['low', 'high', 'recipe', 'licence', 'url', 'author', 'out', 'ppm', 'samples', 'preview', 'intake', 'json'];
+const WEAR_PY = path.join(HERE, 'wear_blender.py');
+const WEAR_PREVIEW_PY = path.join(HERE, 'wear_preview_blender.py');
+const FLAGS = ['low', 'high', 'recipe', 'licence', 'url', 'author', 'out', 'ppm', 'samples', 'wear', 'preview', 'intake', 'json'];
 /** Licences a high source may carry (owner 2026-12-03: "CC0 and CC-BY"). */
 export const HIGH_LICENCES = ['CC0-1.0', 'CC-BY-4.0'];
 export const HIGH_EXTS = ['.glb', '.gltf', '.obj', '.fbx', '.ply', '.stl'];
@@ -85,7 +99,7 @@ const lodOf = (name) => { const m = /_lod(\d+)$/i.exec(String(name || '')); retu
 
 /**
  * Checks a game mesh before Blender opens it: a binary glTF with at least one visible mesh node, every mesh with
- * triangles and positions. Returns {ok, reasons, lods: [{name, lod, tris}]}. Pure.
+ * triangles and positions. Returns {ok, reasons, lods: [{name, lod, tris}], materials: [names]}. Pure.
  */
 export function inspectLow(buf) {
   let g;
@@ -110,7 +124,7 @@ export function inspectLow(buf) {
   }
   if (!lods.length) reasons.push('no visible mesh to bake onto');
   else if (lods.some((l) => l.lod != null) && !lods.some((l) => l.lod === 0)) reasons.push('LOD meshes but no <name>_LOD0');
-  return { ok: reasons.length === 0, reasons, lods };
+  return { ok: reasons.length === 0, reasons, lods, materials: (json.materials || []).map((m) => m.name || '') };
 }
 
 /** Copies the OMI physics extensions (collision bodies and shapes) of the source glb onto the nodes of the same name
@@ -137,10 +151,34 @@ export function carryPhysics(src, dst) {
 }
 
 /**
+ * The maker class and licence of a bake (P2-949). `lowJson` is the game mesh's glTF JSON (null when unread): a mesh
+ * stamped blender_model, or exported by Blender with no stamp, makes a blender_model; anything else (the Godot export
+ * of a code kind, or a glb stamped blender_bake) a blender_bake. A recipe is the project's own work; a scan or sculpt
+ * keeps its licence and page. Pure.
+ */
+export function bakeSource({ high = null, licence = null, url = null, author = null, lowJson = null } = {}) {
+  const stamp = lowJson?.asset?.extras?.kalesh_maker || null;
+  const blenderMesh = stamp === 'blender_model' || (!stamp && /blender/i.test(String(lowJson?.asset?.generator || '')));
+  const source = blenderMesh ? 'blender_model' : 'blender_bake';
+  const base = blenderMesh ? 'mesh built in Blender' : 'code mesh';
+  return high
+    ? { source, licence, url, author: author || null, base, detail: 'scan or sculpt' }
+    : { source, licence: MADE_LICENCE, url: null, author: null, base, detail: 'recipe' };
+}
+
+/** Stamps the maker class into a glTF JSON (asset.extras.kalesh_maker), so the intake reads how it was made. */
+export function stampMaker(json, source) {
+  json.asset = { ...(json.asset || {}), extras: { ...(json.asset?.extras || {}), kalesh_maker: source } };
+  return json;
+}
+
+/**
  * The argument check of a run, before anything is read or baked. Returns {exit, text} to stop, or {job} with the
  * resolved paths. `exists` and `env` are injectable for the tests.
  */
-export function planRun(argv, { exists = fs.existsSync, env = process.env } = {}) {
+const readLowJson = (f) => { try { return readGlb(fs.readFileSync(f)).json; } catch { return null; } };
+
+export function planRun(argv, { exists = fs.existsSync, env = process.env, readLow = readLowJson } = {}) {
   const args = parseArgs(argv, { booleans: ['preview', 'json', 'no-intake'] });
   const noIntake = !!args['no-intake'];
   delete args['no-intake'];
@@ -157,8 +195,11 @@ export function planRun(argv, { exists = fs.existsSync, env = process.env } = {}
     if (!Number.isFinite(n) || n < lo || n > hi) throw new Error(`--${name} must be a number from ${lo} to ${hi}, got ${v}`);
     return n;
   };
-  let ppm; let samples;
-  try { ppm = num(args.ppm, 512, 64, 4096, 'ppm'); samples = Math.round(num(args.samples, 32, 1, 4096, 'samples')); } catch (e) { return { exit: 2, text: e.message }; }
+  let ppm; let samples; let wear;
+  try {
+    ppm = num(args.ppm, 512, 64, 4096, 'ppm'); samples = Math.round(num(args.samples, 32, 1, 4096, 'samples'));
+    wear = parseWear(args.wear);
+  } catch (e) { return { exit: 2, text: `${e.message}\n\n${USAGE}` }; }
   const blender = blenderPath(env);
   if (!exists(blender)) return { exit: 1, text: `no Blender at ${blender}: install Blender 4.2 or newer, or set BLENDER to its binary` };
   const low = path.resolve(args.low || path.join(ROOT, 'game', 'assets', 'library', kind, `${kind}.glb`));
@@ -177,8 +218,8 @@ export function planRun(argv, { exists = fs.existsSync, env = process.env } = {}
   const out = path.resolve(args.out || path.join(ROOT, 'harness', 'reports', 'blender_bake', kind));
   return {
     job: {
-      kind, low, high, recipe, out, ppm, samples, blender, preview: !!args.preview, intake: !noIntake, json: !!args.json,
-      source: high ? { licence: args.licence, url: args.url, author: args.author || null } : { licence: 'own code (project)', source: 'code_model' },
+      kind, low, high, recipe, out, ppm, samples, blender, wear, preview: !!args.preview, intake: !noIntake, json: !!args.json,
+      source: bakeSource({ high, licence: args.licence, url: args.url, author: args.author, lowJson: readLow(low) }),
     },
   };
 }
@@ -192,6 +233,24 @@ async function label(file, [left, right]) {
   const svg = `<svg width="${width}" height="${height}" xmlns="http://www.w3.org/2000/svg"><style>text{font:600 30px sans-serif;fill:#fff;stroke:#000;stroke-width:1px}</style>`
     + `<text x="${width * 0.25}" y="${height - 30}" text-anchor="middle">${esc(left)}</text><text x="${width * 0.75}" y="${height - 30}" text-anchor="middle">${esc(right)}</text></svg>`;
   fs.writeFileSync(file, await img.composite([{ input: Buffer.from(svg) }]).png().toBuffer());
+}
+
+/** Puts the state renders side by side, each named under it, into one sheet. */
+async function wearSheet(files, names, out) {
+  const { default: sharp } = await import('sharp');
+  const tiles = [];
+  for (const [i, f] of files.entries()) {
+    const img = sharp(fs.readFileSync(f)).resize({ width: 800 });
+    const buf = await img.png().toBuffer();
+    const { width, height } = await sharp(buf).metadata();
+    const svg = `<svg width="${width}" height="${height}" xmlns="http://www.w3.org/2000/svg"><style>text{font:600 26px sans-serif;fill:#fff;stroke:#000;stroke-width:1px}</style><text x="${width / 2}" y="${height - 22}" text-anchor="middle">${names[i].replace(/[<>&]/g, '')}</text></svg>`;
+    tiles.push({ buf: await sharp(buf).composite([{ input: Buffer.from(svg) }]).png().toBuffer(), width, height });
+  }
+  const w = tiles.reduce((a, t) => a + t.width + 8, -8);
+  const h = Math.max(...tiles.map((t) => t.height));
+  let x = 0;
+  const comp = tiles.map((t) => { const c = { input: t.buf, left: x, top: 0 }; x += t.width + 8; return c; });
+  await sharp({ create: { width: w, height: h, channels: 3, background: '#ffffff' } }).composite(comp).png().toFile(out);
 }
 
 function runBlender(blender, script, jobFile, timeout = 900000) {
@@ -210,7 +269,15 @@ export async function bake(job) {
   const t0 = Date.now();
   try {
     for (const f of fs.readdirSync(job.out)) if (/\.(png|glb)$|^done\.json$/.test(f)) fs.rmSync(path.join(job.out, f));
-    fs.writeFileSync(jobFile, JSON.stringify({ kind: job.kind, low: job.low, high: job.high, recipe: job.recipe, out: job.out, ppm: job.ppm, samples: job.samples }));
+    const gd = path.join(ROOT, 'game', 'world', 'props', 'kinds', `${job.kind}.gd`);
+    const tints = fs.existsSync(gd) ? materialTones(fs.readFileSync(gd, 'utf8')) : {};
+    let wear = null; let scans = null;
+    if (job.wear?.length) {
+      scans = await ensureScans({ root: ROOT, offline: false });
+      const mats = (check.materials || []);
+      wear = wearJob({ kind: job.kind, states: job.wear, scans, materials: mats, py: WEAR_PY });
+    }
+    fs.writeFileSync(jobFile, JSON.stringify({ kind: job.kind, low: job.low, high: job.high, recipe: job.recipe, out: job.out, ppm: job.ppm, samples: job.samples, tints, wear, ...(WEAR_CURV_M[job.kind] ? { curv_m: WEAR_CURV_M[job.kind] } : {}) }));
     const r = runBlender(job.blender, PY, jobFile);
     const doneFile = path.join(job.out, 'done.json');
     if (!fs.existsSync(doneFile)) return { ok: false, text: `Blender failed (exit ${r.status}${r.timedOut ? ', timed out' : ''}):\n${r.log.slice(-2500)}` };
@@ -221,19 +288,29 @@ export async function bake(job) {
     const src = readGlb(fs.readFileSync(job.low));
     const out = readGlb(fs.readFileSync(done.glb));
     const copied = carryPhysics(src.json, out.json);
+    stampMaker(out.json, job.source.source);
     fs.writeFileSync(done.glb, writeGlb(out.json, out.bin));
     const result = {
       _doc: 'High to low bake (P2-823, tools/assets/blender_bake.mjs). size: atlas px; texel: px a metre over LOD0; uvFraction: LOD0 share of the atlas.',
       kind: job.kind, date: new Date().toISOString(), seconds: Math.round((Date.now() - t0) / 1000),
+      maker: job.source.source,
       low: rel(job.low), high: job.high ? rel(job.high) : null, recipe: job.recipe ? rel(job.recipe) : null, source: job.source,
       glb: rel(done.glb), maps: Object.fromEntries(Object.entries(done.maps).map(([k, v]) => [k, rel(v)])),
       size: done.size, texel: done.texel, ppm: done.ppm, worldArea: done.worldArea, uvFraction: done.uvFraction,
       highTris: done.highTris, lowTris: done.lowTris, lods: done.lods, albedoFrom: done.albedoFrom, bounds: done.bounds,
       physicsNodes: copied, blender: done.blender, samples: done.samples, intake: null, preview: null,
+      wear: done.wear ? {
+        states: Object.fromEntries(Object.entries(done.wear).map(([st, f]) => [st, { albedo: rel(f.albedo), roughness: rel(f.roughness) }])),
+        sources: Object.values(scans).map((s) => ({ asset: s.asset, map: s.map, licence: s.licence, page: s.page, url: s.url })),
+        preview: null,
+      } : null,
     };
+    say.push(`maker ${job.source.source} (${job.source.detail} on a ${job.source.base}; licence ${job.source.licence})`);
     say.push(`baked ${job.kind}: ${done.size} px atlas, ${done.texel} px/m on LOD0, high ${done.highTris} triangles onto ${done.lowTris}, ${result.seconds} s`);
     for (const [k, v] of Object.entries(result.maps)) say.push(`  ${k.padEnd(10)} ${v}`);
     say.push(`  glb        ${result.glb} (collision nodes carried: ${copied})`);
+    if (result.wear) for (const [st, f] of Object.entries(result.wear.states)) say.push(`  wear ${st.padEnd(5)} ${f.albedo}, ${f.roughness}`);
+    if (job.wear?.length && !result.wear) return { ok: false, text: `${say.join('\n')}\nrefused: the wear states were asked for and Blender wrote none` };
     let ok = true;
     if (job.intake) {
       const { intakeVerdict } = await import('./blender_bake_intake.mjs');
@@ -252,6 +329,18 @@ export async function bake(job) {
       result.preview = shots.map(rel);
       say.push(shots.length ? `preview ${shots.map(rel).join(', ')}` : `preview failed (exit ${p.status}):\n${p.log.slice(-1500)}`);
       if (!shots.length) ok = false;
+      if (result.wear) {
+        fs.writeFileSync(jobFile, JSON.stringify({ kind: job.kind, baked: done.glb, out: job.out, states: done.wear, normal: done.maps.normal }));
+        const w = runBlender(job.blender, WEAR_PREVIEW_PY, jobFile);
+        const parts = Object.keys(done.wear).map((st) => path.join(job.out, `wear_${st}_3m.png`));
+        if (parts.every((f) => fs.existsSync(f))) {
+          const sheet = path.join(job.out, 'wear_3m.png');
+          await wearSheet(parts, Object.keys(done.wear).map((st) => `${job.kind}: ${st} (3 m)`), sheet);
+          for (const f of parts) fs.rmSync(f);
+          result.wear.preview = rel(sheet);
+          say.push(`wear preview ${rel(sheet)}`);
+        } else { say.push(`wear preview failed (exit ${w.status}):\n${w.log.slice(-1500)}`); ok = false; }
+      }
     }
     fs.writeFileSync(path.join(job.out, 'bake.json'), `${JSON.stringify(result, null, 2)}\n`);
     say.push(`report ${rel(path.join(job.out, 'bake.json'))}`);

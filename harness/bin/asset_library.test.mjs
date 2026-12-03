@@ -101,10 +101,13 @@ describe('library from the real catalog', () => {
 });
 
 describe('source table', () => {
-  it('agent code first for parametric and simple kinds, CC0 or AI 3D first for organic, owner only for vehicles and hero characters', () => {
+  it('agent code first only for parametric kinds; a sourced or Blender model before code everywhere else (P2-949); owner only for vehicles and hero characters', () => {
     expect(CLASSES.parametric.makers[0]).toBe('code_parametric');
-    expect(CLASSES.hard_surface.makers[0]).toBe('code_model');
-    expect(CLASSES.organic.makers.slice(0, 2)).toEqual(['cc0_library', 'ai_3d']);
+    expect(CLASSES.hard_surface.makers.slice(0, 3)).toEqual(['sourced_model', 'blender_model', 'blender_bake']);
+    expect(CLASSES.hard_surface.makers.at(-1)).toBe('code_model');
+    expect(CLASSES.organic.makers.slice(0, 3)).toEqual(['sourced_model', 'cc0_library', 'ai_3d']);
+    expect(CLASSES.landmark.makers.at(-1)).toBe('code_model');
+    expect(CLASSES.vehicle.makers.slice(0, 2)).toEqual(['owner_upload', 'sourced_model']);
     expect(CLASSES.vehicle.makers[0]).toBe('owner_upload');
     expect(CLASSES.hero_character.makers[0]).toBe('owner_upload');
     // organic takes the owner's MakeHuman crowd too (decisions.md 2026-11-28, P2-771), last in its list
@@ -364,7 +367,7 @@ describe('asset_library.mjs on a scratch root', () => {
     expect(r.out).toMatch(/add needs an id/);
     r = run(root, 'table');
     expect(r.code).toBe(0);
-    expect(r.out).toMatch(/hard_surface\s+Agent code first/);
+    expect(r.out).toMatch(/hard_surface\s+A sourced model \(CC0 or CC-BY\) first/);
   });
 });
 

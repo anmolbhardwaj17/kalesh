@@ -1,0 +1,200 @@
+# Baked wear of a prop (P2-826, BLENDER_TASKS.md A2; tools/assets/bake_blender.py calls bake_wear after its maps when
+# the job carries "wear", set by tools/assets/blender_bake.mjs --wear new|used|old).
+# Three masks, each from a baked map of the prop's own shape and broken up by a CC0 scan (ambientCG), never by a
+# procedural texture:
+#   edge  convex curvature (an arris, a rim, a seam) gated by the chip scan: paint chipped back to what is under it
+#   dirt  occlusion and concave curvature (grooves, joints, under the deck): grime, the dust scan darkened
+#   foot  height above the ground from the baked position map: dust and splash up from the footpath
+# The scans are box projected in the prop's own object space at a fixed size a tile in metres, so the breakup keeps
+# its real scale on every island and never stops at a UV seam. Per state (new, used, old) the masks open further
+# (job.wear.states). Writes <out>/<kind>_albedo_<state>.png (sRGB) and <kind>_roughness_<state>.png (linear) on the
+# same `bake` UV atlas as the other maps.
+import os
+
+
+def _srgb_lin(c):
+    return c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4
+
+
+def _hex_lin(h):
+    h = h.lstrip("#")
+    return [_srgb_lin(int(h[i:i + 2], 16) / 255.0) for i in (0, 2, 4)] + [1.0]
+
+
+class Graph:
+    """A small builder over a material node tree: sockets or plain numbers in, sockets out."""
+
+    def __init__(self, nt):
+        self.nt = nt
+        self.x = -1600
+
+    def node(self, kind):
+        n = self.nt.nodes.new(kind)
+        n.location = (self.x, 0)
+        self.x += 40
+        return n
+
+    def feed(self, sock, v):
+        if isinstance(v, (int, float)):
+            sock.default_value = float(v)
+        elif isinstance(v, (list, tuple)):
+            sock.default_value = list(v)
+        else:
+            self.nt.links.new(v, sock)
+
+    def math(self, op, a, b=0.0, c=None, clamp=False):
+        n = self.node("ShaderNodeMath")
+        n.operation = op
+        n.use_clamp = clamp
+        self.feed(n.inputs[0], a)
+        self.feed(n.inputs[1], b)
+        if c is not None:
+            self.feed(n.inputs[2], c)
+        return n.outputs[0]
+
+    def mix(self, a, b, fac, blend="MIX"):
+        n = self.node("ShaderNodeMix")
+        n.data_type = "RGBA"
+        n.blend_type = blend
+        n.clamp_factor = True
+        self.feed(n.inputs[0], fac)
+        self.feed(n.inputs[6], a)
+        self.feed(n.inputs[7], b)
+        return n.outputs[2]
+
+    def mixf(self, a, b, fac):
+        n = self.node("ShaderNodeMix")
+        n.data_type = "FLOAT"
+        n.clamp_factor = True
+        self.feed(n.inputs[0], fac)
+        self.feed(n.inputs[2], a)
+        self.feed(n.inputs[3], b)
+        return n.outputs[0]
+
+    def baked(self, img, uv):
+        t = self.node("ShaderNodeTexImage")
+        t.image = img
+        t.interpolation = "Linear"
+        self.nt.links.new(uv, t.inputs["Vector"])
+        return t.outputs["Color"]
+
+    def scan(self, img, tile_m):
+        """A scan box projected in object space, one tile every tile_m metres."""
+        tc = self.node("ShaderNodeTexCoord")
+        mp = self.node("ShaderNodeMapping")
+        mp.vector_type = "POINT"
+        mp.inputs["Scale"].default_value = [1.0 / tile_m] * 3
+        self.nt.links.new(tc.outputs["Object"], mp.inputs["Vector"])
+        t = self.node("ShaderNodeTexImage")
+        t.image = img
+        t.projection = "BOX"
+        t.projection_blend = 0.3
+        t.extension = "REPEAT"
+        self.nt.links.new(mp.outputs["Vector"], t.inputs["Vector"])
+        return t.outputs["Color"]
+
+
+def mask(g, base, amount, grunge, breakup, contrast):
+    """clamp((base - (1 - amount) + (grunge - 0.5) * breakup) * contrast): the shape decides where, the scan decides
+    the outline, the state's amount how far it reaches."""
+    s = g.math("SUBTRACT", base, 1.0 - amount)
+    s = g.math("MULTIPLY_ADD", g.math("SUBTRACT", grunge, 0.5), breakup, s)
+    return g.math("MULTIPLY", s, contrast, clamp=True)
+
+
+def wear_material(bpy, name, maps, scans, bounds, st, mk, channel):
+    """The emission material of one state and one channel (albedo or roughness) of one library material."""
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    nt = m.node_tree
+    for n in list(nt.nodes):
+        nt.nodes.remove(n)
+    g = Graph(nt)
+    uvn = g.node("ShaderNodeUVMap")
+    uvn.uv_map = "bake"
+    uv = uvn.outputs["UV"]
+    alb = g.baked(maps["albedo"], uv)
+    curv = g.baked(maps["curvature"], uv)
+    occ = g.baked(maps["occlusion"], uv)
+    sep = g.node("ShaderNodeSeparateColor")
+    nt.links.new(g.baked(maps["position"], uv), sep.inputs["Color"])
+    lo_z, hi_z = bounds
+    height = g.math("MULTIPLY_ADD", sep.outputs["Blue"], max(1e-6, hi_z - lo_z), lo_z)
+    edge_scan = g.scan(scans["edge"]["image"], scans["edge"]["tile_m"])
+    streak_scan = g.scan(scans["streak"]["image"], scans["streak"]["tile_m"])
+    dust_col = g.scan(scans["dust"]["image"], scans["dust"]["tile_m"])
+
+    gain = float(st.get("curv_gain", 6.0))
+    convex = g.math("MULTIPLY", g.math("SUBTRACT", curv, 0.5), gain, clamp=True)
+    concave = g.math("MULTIPLY", g.math("SUBTRACT", 0.5, curv), gain, clamp=True)
+    cavity = g.math("MAXIMUM", g.math("MULTIPLY", g.math("SUBTRACT", 1.0, occ), float(st.get("ao_gain", 1.6))), concave)
+    foot = g.math("SUBTRACT", 1.0, g.math("DIVIDE", height, float(st["foot_m"])), clamp=True)
+    # chips: the shape says which arrises can chip, the scan gate says where along them; the state's chip level is the
+    # scan value above which paint is gone (a high level keeps a few flakes, a low one bares most of an arris)
+    shape = g.math("MULTIPLY", g.math("SUBTRACT", convex, 1.0 - st["edge"]), st.get("contrast", 4.0), clamp=True)
+    gate = g.math("MULTIPLY", g.math("SUBTRACT", edge_scan, float(st.get("chip", 0.37))), 12.0, clamp=True)
+    m_edge = g.math("MULTIPLY", shape, gate)
+    m_dirt = mask(g, cavity, st["dirt"], streak_scan, st.get("breakup", 0.9), st.get("contrast", 4.0))
+    m_foot = mask(g, foot, st["foot"], streak_scan, st.get("breakup", 0.9), st.get("contrast", 4.0))
+
+    if channel == "albedo":
+        col = alb
+        fade = float(st.get("fade", 0.0))
+        if fade > 0:
+            hs = g.node("ShaderNodeHueSaturation")
+            hs.inputs["Saturation"].default_value = 1.0 - 0.6 * fade
+            hs.inputs["Value"].default_value = 1.0 + 0.2 * fade
+            nt.links.new(col, hs.inputs["Color"])
+            col = hs.outputs["Color"]
+        col = g.mix(col, _hex_lin(mk.get("bare", "#9a958c")), m_edge)
+        grime = g.mix(dust_col, [float(st.get("grime", 0.45))] * 3 + [1.0], 1.0, blend="MULTIPLY")
+        col = g.mix(col, grime, g.math("MULTIPLY", m_dirt, float(st.get("dirt_strength", 0.85))))
+        col = g.mix(col, dust_col, g.math("MULTIPLY", m_foot, float(st.get("foot_strength", 0.8))))
+        out = col
+    else:
+        r = g.mixf(float(mk.get("rough", 0.8)), float(mk.get("bare_rough", 0.85)), m_edge)
+        r = g.mixf(r, 0.95, g.math("MAXIMUM", m_dirt, m_foot))
+        out = r
+    em = g.node("ShaderNodeEmission")
+    g.feed(em.inputs["Color"], out)
+    o = g.node("ShaderNodeOutputMaterial")
+    nt.links.new(em.outputs["Emission"], o.inputs["Surface"])
+    return m
+
+
+def bake_wear(bpy, job, lods, disk, bounds, size, bake_into, save_png, out, kind):
+    """Bakes every state of job["wear"] onto the atlas; returns {state: {albedo, roughness}} file paths."""
+    wear = job["wear"]
+    scans = {}
+    for role, s in wear["scans"].items():
+        img = bpy.data.images.load(s["file"])
+        img.colorspace_settings.name = "sRGB" if role == "dust" else "Non-Color"
+        scans[role] = {"image": img, "tile_m": float(s["tile_m"])}
+    sc = bpy.context.scene
+    keep_samples = sc.cycles.samples
+    sc.cycles.samples = int(wear.get("samples", 4))
+    files = {}
+    kinds = wear.get("materials", {})
+    for state in wear["order"]:
+        st = wear["states"][state]
+        files[state] = {}
+        for channel in ("albedo", "roughness"):
+            colour = channel == "albedo"
+            img = bpy.data.images.new("%s_%s" % (channel, state), size, size, alpha=False, float_buffer=not colour)
+            img.colorspace_settings.name = "sRGB" if colour else "Non-Color"
+            cache = {}
+
+            def make(m, st=st, channel=channel, state=state, cache=cache):
+                key = m.name if m else ""
+                if key not in cache:
+                    cache[key] = wear_material(bpy, "wear_%s_%s_%s" % (state, channel, key), disk, scans, bounds, st,
+                                               kinds.get(key, {}), channel)
+                return cache[key]
+
+            bake_into(img, "EMIT", False, low_mat_make=make)
+            # the save names the image by its file: albedo keeps RGB (no alpha), roughness raw values
+            p = os.path.join(out, "%s_%s_%s.png" % (kind, channel, state))
+            save_png(img, p, "8")
+            files[state][channel] = p
+    sc.cycles.samples = keep_samples
+    return files

@@ -8,8 +8,8 @@ import crypto from 'node:crypto';
 import { spawnSync } from 'node:child_process';
 import { describe, expect, it, beforeAll, afterAll } from 'vitest';
 import { findGodot } from '../../harness/bin/godot.mjs';
-import { specCheck, kindProblems, withState } from '../../harness/bin/asset_library_lib.mjs';
-import { judgeIntake, summarize, collisionOfName, lodOfName, parseMap, sizeRangeFor, licenceCheck, intakeRecord, recordIntake } from './intake_lib.mjs';
+import { specCheck, kindProblems, withState, deriveState, MADE_LICENCE } from '../../harness/bin/asset_library_lib.mjs';
+import { judgeIntake, summarize, collisionOfName, lodOfName, parseMap, sizeRangeFor, licenceCheck, intakeRecord, recordIntake, creditFor, isCcBy, makerCounts, makerOf, isBlockout } from './intake_lib.mjs';
 import { bollardGlb } from './intake_fixtures.mjs';
 
 const HERE = import.meta.dirname;
@@ -31,7 +31,7 @@ function meas({ lods = [64, 40, 24], h = 0.9, scale = 1, material = 'concrete_pr
     shapes: [], markers: front ? [{ name: 'front', pos: front }] : [],
   };
 }
-const judge = (m, o = {}) => judgeIntake(o.kind || BOLLARD, m, { meta: o.meta ?? CC0, map: o.map || {}, materialIds: MATS, sizes: SIZES });
+const judge = (m, o = {}) => judgeIntake(o.kind || BOLLARD, m, { meta: o.meta ?? CC0, map: o.map || {}, materialIds: MATS, sizes: SIZES, credits: o.credits ?? null });
 const failed = (v) => v.checks.filter((c) => !c.ok).map((c) => c.check);
 
 describe('intake judgement (pure)', () => {
@@ -138,6 +138,108 @@ describe('intake judgement (pure)', () => {
   });
 });
 
+// P2-949 (enforcement E2): the maker classes, the CC-BY credits line and code as blockout only. Pure, well under 5 s.
+describe('maker classes (P2-949)', () => {
+  const PAGE = 'https://sketchfab.com/3d-models/street-bollard-0123';
+  const CREDITS = { lines: [{ id: 'prop_bollard', text: 'Bollard by Someone', licence: 'CC BY 4.0', source: `${PAGE}, https://example.org/other` }] };
+  const CCBY = { licence: 'CC-BY-4.0', url: PAGE, author: 'Someone' };
+  const verifiedPass = { average: 9, bar: 7.5, pass: true, meets: true, scorer: 'critic', verified: true };
+
+  it('a CC-BY model with its page and a credits.json line passes as sourced_model; without the line it is refused', () => {
+    const v = judge(meas(), { meta: CCBY, credits: CREDITS });
+    expect(v.reasons).toEqual([]);
+    expect(v.ok).toBe(true);
+    expect(v.source).toBe('sourced_model');
+    expect(v.credit).toBe('prop_bollard');
+    // the page with a trailing slash still finds its line
+    expect(creditFor(`${PAGE}/`, CREDITS)?.id).toBe('prop_bollard');
+    const none = judge(meas(), { meta: CCBY, credits: { lines: [] } });
+    expect(none.ok).toBe(false);
+    expect(none.reasons.join()).toMatch(/licence: a CC-BY model needs its credits line: add a line to game\/data\/credits.json whose source names https:\/\/sketchfab.com/);
+    expect(judge(meas(), { meta: CCBY }).ok).toBe(false); // no credits file read: refused
+    expect(judge(meas(), { meta: { licence: 'CC-BY-4.0' }, credits: CREDITS }).reasons.join()).toMatch(/needs its source page/);
+    // CC-BY-SA and NC are not taken; a CC-BY high baked in Blender needs its line too
+    expect(isCcBy('CC-BY-SA-4.0')).toBe(false);
+    expect(judge(meas(), { meta: { licence: 'CC-BY-SA-4.0', source: 'sourced_model', url: PAGE }, credits: CREDITS }).reasons.join()).toMatch(/sourced model needs licence CC0-1.0 or CC-BY-4.0/);
+    expect(licenceCheck(BOLLARD, { licence: 'CC-BY-4.0', source: 'blender_bake', url: 'https://example.org/scan' }, { credits: CREDITS }).problems.join()).toMatch(/needs its credits line/);
+  });
+
+  it('a recipe bake is blender_bake and a Blender mesh blender_model, both the project\'s own work, in the verdict and the library record', () => {
+    for (const source of ['blender_bake', 'blender_model']) {
+      const meta = { licence: MADE_LICENCE, source };
+      const v = judge(meas(), { meta });
+      expect(v.reasons).toEqual([]);
+      expect(v.source).toBe(source);
+      const rec = intakeRecord({ verdict: v, meta, files: ['game/assets/library/road_bollard/road_bollard.glb'], sha256: 'x', date: '2026-12-03', report: 'r.json' });
+      const k = recordIntake({ kinds: [structuredClone(BOLLARD)] }, 'road_bollard', rec);
+      expect(k.intake).toMatchObject({ source, licence: MADE_LICENCE, state: 'candidate' });
+      expect(makerOf(k)).toBe(source);
+      expect(kindProblems(withState(k, MATS), { materialIds: MATS })).toEqual([]);
+    }
+    expect(licenceCheck(BOLLARD, { licence: 'mine', source: 'blender_model' }).problems.join()).toMatch(/carries "own work \(project\)"/);
+    // a hero character never takes a Blender bake (owner or AI 3D only)
+    expect(licenceCheck({ class: 'hero_character' }, { licence: MADE_LICENCE, source: 'blender_bake' }).problems.join()).toMatch(/not allowed for class hero_character/);
+  });
+
+  it('code_model comes in only with --blockout and never reaches approved', () => {
+    const code = { licence: 'own code (project)', source: 'code_model' };
+    const refused = judge(meas(), { meta: code });
+    expect(refused.ok).toBe(false);
+    expect(refused.reasons.join()).toMatch(/code_model is blockout only .*pass --blockout/);
+    const v = judge(meas(), { meta: { ...code, blockout: true } });
+    expect(v.ok).toBe(true);
+    expect(v.blockout).toBe(true);
+    expect(judge(meas(), { meta: { ...CC0, blockout: true } }).reasons.join()).toMatch(/--blockout is for code models only/);
+    const rec = intakeRecord({ verdict: v, meta: { ...code, blockout: true }, files: ['f.glb'], sha256: 'x', date: '2026-12-03', report: 'r.json' });
+    expect(rec).toMatchObject({ source: 'code_model', blockout: true, state: 'candidate' });
+    const k = recordIntake({ kinds: [structuredClone(BOLLARD)] }, 'road_bollard', rec);
+    expect(isBlockout(k)).toBe(true);
+    // a verified passing score from the critic still leaves it a candidate
+    const scored = { ...k, score: verifiedPass };
+    expect(deriveState(scored, MATS).state).toBe('candidate');
+    expect(deriveState(scored, MATS).reasons.join()).toMatch(/code_model blockout .* never approved/);
+    expect(withState(scored, MATS).state).toBe('candidate');
+    expect(kindProblems(withState(scored, MATS), { materialIds: MATS })).toEqual([]);
+    // the same score on a blender_bake intake approves it: the rule is the maker, not the score
+    const baked = { ...recordIntake({ kinds: [structuredClone(BOLLARD)] }, 'road_bollard', { ...rec, source: 'blender_bake', licence: MADE_LICENCE, blockout: undefined }), score: verifiedPass };
+    expect(deriveState(baked, MATS).state).toBe('approved');
+    // a hand-written approved code_model record or a stored approved state is refused by the validator
+    expect(kindProblems({ ...withState(scored, MATS), intake: { ...rec, state: 'approved' } }, { materialIds: MATS }).join()).toMatch(/code_model is blockout only and can never be approved/);
+    expect(kindProblems({ ...withState(scored, MATS), state: 'approved' }, { materialIds: MATS }).join()).toMatch(/state approved but the evidence gives candidate/);
+  });
+
+  it('counts the kinds by maker class, the intake\'s source first', () => {
+    const lib = { kinds: [
+      { id: 'a', source: 'code_model' },
+      { id: 'b', source: 'code_model', intake: { source: 'blender_bake' } },
+      { id: 'c', source: 'none', intake: { source: 'sourced_model' } },
+      { id: 'd', source: 'code_model', intake: { source: 'code_model', blockout: true } },
+      { id: 'e', source: 'code_parametric' },
+    ] };
+    const c = makerCounts(lib);
+    expect(c.total).toBe(5);
+    expect(c.byMaker).toMatchObject({ code_model: 2, blender_bake: 1, sourced_model: 1, blender_model: 0, code_parametric: 1 });
+    expect(c.blockout).toBe(1);
+    expect(c.new).toBe(2);
+    // the real library: every kind counted once
+    const real = makerCounts(LIB);
+    expect(Object.values(real.byMaker).reduce((a, n) => a + n, 0)).toBe(LIB.kinds.length);
+  });
+
+  it('intake.mjs counts prints the count by maker class; a wrong flag prints the usage and exits 2', () => {
+    const r = spawnSync(process.execPath, [CLI, 'counts', '--json'], { encoding: 'utf8' });
+    expect(r.status).toBe(0);
+    const c = JSON.parse(r.stdout);
+    expect(c.total).toBe(LIB.kinds.length);
+    expect(Object.keys(c.byMaker)).toEqual(expect.arrayContaining(['sourced_model', 'blender_model', 'blender_bake', 'code_model']));
+    const text = spawnSync(process.execPath, [CLI, 'counts'], { encoding: 'utf8' });
+    expect(text.stdout).toMatch(/maker classes over \d+ kinds[\s\S]*blender_bake\s+\d+[\s\S]*blockout\s+\d+/);
+    const bad = spawnSync(process.execPath, [CLI, 'counts', '--jsn'], { encoding: 'utf8' });
+    expect(bad.status).toBe(2);
+    expect(bad.stdout).toMatch(/unknown --jsn[\s\S]*usage: node tools\/assets\/intake.mjs/);
+  });
+});
+
 const haveGodot = !!findGodot().path;
 
 describe.skipIf(!haveGodot)('intake.mjs through Godot on a scratch root', () => {
@@ -211,6 +313,31 @@ describe.skipIf(!haveGodot)('intake.mjs through Godot on a scratch root', () => 
     expect(d.intake.reports).toBeGreaterThanOrEqual(1);
     expect(d.intake.refused).toBeGreaterThanOrEqual(1);
     expect(d.intake.candidates).toBeGreaterThanOrEqual(1);
+  });
+  it('P2-949: a CC-BY model passes with its credits.json line and is refused without it; code_model needs --blockout', async () => {
+    const page = 'https://sketchfab.com/3d-models/test-bollard-p2949';
+    const credits = path.join(root, 'game', 'data', 'credits.json');
+    fs.mkdirSync(path.dirname(credits), { recursive: true });
+    fs.writeFileSync(credits, JSON.stringify({ lines: [] }));
+    const f = await model('ccby.glb');
+    const no = run(f, '--kind', 'road_bollard', '--licence', 'CC-BY-4.0', '--url', page, '--dry');
+    expect(no.status, no.stdout).toBe(1);
+    expect(report('road_bollard').reasons.join()).toMatch(/needs its credits line/);
+    fs.writeFileSync(credits, JSON.stringify({ lines: [{ id: 'test_bollard', text: 'Bollard by Someone', licence: 'CC BY 4.0', source: page }] }));
+    const yes = run(f, '--kind', 'road_bollard', '--licence', 'CC-BY-4.0', '--url', page, '--dry');
+    expect(yes.status, yes.stdout).toBe(0);
+    expect(report('road_bollard')).toMatchObject({ ok: true, source: 'sourced_model', credit: 'test_bollard' });
+    const code = run(f, '--kind', 'road_bollard', '--licence', 'own code (project)', '--source', 'code_model', '--dry');
+    expect(code.status).toBe(1);
+    expect(code.stdout).toMatch(/code_model is blockout only/);
+    const block = run(f, '--kind', 'road_bollard', '--licence', 'own code (project)', '--source', 'code_model', '--blockout');
+    expect(block.status, block.stdout).toBe(0);
+    const k = readJ(path.join(root, 'harness', 'data', 'asset_library.json')).kinds.find((x) => x.id === 'road_bollard');
+    expect(k.intake).toMatchObject({ source: 'code_model', blockout: true, state: 'candidate' });
+    // the kind was approved by a critic score; a blockout record takes it back to candidate at once
+    expect(k.state).toBe('candidate');
+    const chk = spawnSync(process.execPath, [path.join(REPO, 'harness', 'bin', 'asset_library.mjs'), 'check'], { env: { ...process.env, HARNESS_ROOT: root, HARNESS_STATE: 'local' }, encoding: 'utf8' });
+    expect(chk.stdout).toMatch(/\nok\n?$/);
   });
   it('a wrong flag prints the usage and exits 2; --help exits 0; an unknown kind or a missing file is refused', async () => {
     const f = await model('b2.glb');

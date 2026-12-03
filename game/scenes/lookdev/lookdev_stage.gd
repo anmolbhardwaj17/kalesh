@@ -1,0 +1,240 @@
+## The look-dev stage (P2-825, OWNER_EYE.md "How assets are made"): one asset library prop on a neutral stage, lit by
+## the game's own day cycle, so every asset is judged in the same four lights before it is placed. Loaded with
+## --scene=lookdev --asset=<id>[,<old id>] (game/core/game_args.gd); tools/look/lookdev.mjs runs it and draws the sheet,
+## harness/verify/scripts/lookdev.js shoots it. Data: game/data/lookdev.json (the lights, the stage sizes).
+## Per asset one stage, `compareStep` m apart along x: a mid grey floor (18 percent card), a strip of real street ground
+## (library footpath pavers raised on the grey, a concrete kerb on the road side), the asset at the origin facing south
+## (+Z), the grey and chrome balls and the 24 patch chart west of it, the 1.75 m figure east of it, one road lamp mast
+## behind on the west. The light: the style runner restyles the Environment and the Sun from the day clock (the debug
+## hook timeOfDay sets the hour); the shadow-only roof `lookdevshade_roof` (hidden but for the open shade light, shown
+## by the stream layers hook) takes the sun off the stage and leaves the sky; the lamp is lit by the clock's night
+## share each frame, as the props street lights its lamps.
+## Light calibration seam (P2-831): the stage draws whatever the day curve gives at each hour. Calibrated light moves
+## the curve (sun, sky fill, exposure), so this file stays as it is; `rig` in the data names the light on the sheet.
+extends Node3D
+
+const Placer := preload("res://world/props/prop_placer.gd")
+const Kinds := preload("res://world/props/prop_kinds.gd")
+const PropLib := preload("res://world/props/prop_library.gd")
+const Lib := preload("res://render/materials/material_library.gd")
+const PM := preload("res://world/props/prop_mesh.gd")
+const Refs := preload("res://scenes/lookdev/lookdev_refs.gd")
+const DATA := "res://data/lookdev.json"
+## The asset with no --asset arg.
+const DEFAULT_ASSET := "handcart"
+## The least distance (m) from the asset's middle to the inner edge of the refs' and the figure's gap.
+const REF_MIN_X := 1.35
+
+## What was built, for the log and the tests: {assets: [{id, at, aabb}], rig}.
+var stats := {}
+var _lamps: Array[SpotLight3D] = []
+var _lamp_energy := 0.0
+var _night := -1.0
+
+
+func _ready() -> void:
+	var d: Variant = JSON.parse_string(FileAccess.get_file_as_string(DATA))
+	if not (d is Dictionary):
+		push_warning("lookdev: %s does not parse" % DATA)
+		return
+	var st: Dictionary = d.stage
+	_environment()
+	_floor(st, ids().size(), float(d.compareStep))
+	stats = {"rig": str(d.get("rig", "day_cycle")), "assets": []}
+	var k := 0
+	for id: String in ids():
+		var at := Vector3(float(k) * float(d.compareStep), 0.0, 0.0)
+		(stats.assets as Array).append(_stage(id, at, st))
+		k += 1
+	_shade_roof(st.shadeRoof, ids().size(), float(d.compareStep))
+	for a: Dictionary in stats.assets:
+		print("lookdev: %s at x %.0f, size %s (rig %s)" % [a.id, a.at[0], a.size, stats.rig])
+
+
+## The asset ids from --asset (comma separated), else DEFAULT_ASSET.
+static func ids() -> Array[String]:
+	var out: Array[String] = []
+	var tree := Engine.get_main_loop() as SceneTree
+	var args: Node = tree.root.get_node_or_null("GameArgs") if tree != null else null
+	var raw := str(args.get("asset")) if args != null else ""
+	for s in raw.split(",", false):
+		if s.strip_edges() != "":
+			out.append(s.strip_edges())
+	if out.is_empty():
+		out.append(DEFAULT_ASSET)
+	return out
+
+
+func _process(_dt: float) -> void:
+	var clock := get_node_or_null("/root/DayClock")
+	var h: float = float(clock.get("hour")) if clock != null else 12.0
+	var night := clampf(maxf(inverse_lerp(18.4, 19.8, h), inverse_lerp(6.2, 4.8, h)), 0.0, 1.0)
+	if absf(night - _night) < 0.001:
+		return
+	_night = night
+	PropLib.set_night(night)
+	for l in _lamps:
+		l.light_energy = _lamp_energy * night
+		l.visible = night > 0.01
+
+
+# ------------------------------------------------------------------ the place
+
+
+func _environment() -> void:
+	var env := Environment.new()
+	var sky := Sky.new()
+	sky.sky_material = ProceduralSkyMaterial.new()
+	env.background_mode = Environment.BG_SKY
+	env.sky = sky
+	env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
+	env.reflected_light_source = Environment.REFLECTION_SOURCE_SKY
+	var we := WorldEnvironment.new()
+	we.name = "Environment"
+	we.environment = env
+	add_child(we)
+	var sun := DirectionalLight3D.new()
+	sun.name = "Sun"
+	sun.rotation = Vector3(deg_to_rad(-58), deg_to_rad(-35), 0)
+	sun.shadow_enabled = true
+	sun.directional_shadow_max_distance = 120.0
+	add_child(sun)
+	var cam := Camera3D.new()
+	cam.name = "Camera"
+	cam.fov = 50.0
+	cam.near = 0.05
+	cam.far = 1500.0
+	cam.position = Vector3(0.0, 1.6, 3.0)
+	add_child(cam)
+	cam.look_at(Vector3(0.0, 0.6, 0.0))
+	cam.current = true
+
+
+## The mid grey floor under every stage, one flat collider under all of it.
+func _floor(st: Dictionary, n: int, step: float) -> void:
+	var half := float(st.floorHalf)
+	var g := float(st.floorSrgb) / 255.0
+	var plane := PlaneMesh.new()
+	plane.size = Vector2(half * 2.0 + step * float(n - 1), half * 2.0)
+	var mi := MeshInstance3D.new()
+	mi.name = "lookdev_floor"
+	mi.mesh = plane
+	mi.material_override = Refs.matte(Color(g, g, g), 0.92)
+	mi.position = Vector3(step * float(n - 1) * 0.5, 0.0, 0.0)
+	add_child(mi)
+	var body := StaticBody3D.new()
+	body.name = "FloorBody"
+	var cs := CollisionShape3D.new()
+	var bx := BoxShape3D.new()
+	bx.size = Vector3(plane.size.x, 0.4, plane.size.y)
+	cs.shape = bx
+	cs.position = Vector3(mi.position.x, -0.2, 0.0)
+	body.add_child(cs)
+	add_child(body)
+
+
+## One stage at `o`: the street strip, the asset on it, the references and the lamp. Returns {id, at, size, aabb}.
+func _stage(id: String, o: Vector3, st: Dictionary) -> Dictionary:
+	var sp: Dictionary = st.strip
+	var top := float(sp.top)
+	_strip(o, sp)
+	var known := Kinds.script_of(id) != null
+	if not known:
+		push_warning("lookdev: '%s' is not an asset library prop kind (game/world/props/kinds/)" % id)
+	var root := Placer.place(self, [{"id": id, "xf": Transform3D(Basis(Vector3.UP, PI), o + Vector3(0.0, top, 0.0))}] if known else [], "Asset_%s" % id, "asset")
+	var box := _aabb(root)
+	if box.size == Vector3.ZERO:
+		box = AABB(o + Vector3(-0.5, top, -0.5), Vector3(1.0, 1.0, 1.0))
+	var gap := float(st.refGap)
+	# (at least REF_MIN_X out from the middle: nearer, a small asset's refs and figure stand in the 3 m cameras' path)
+	var west := minf(box.position.x, o.x - REF_MIN_X) - gap
+	var east := maxf(box.end.x, o.x + REF_MIN_X) + gap
+	# the balls and the chart west of the asset, the figure east, both a little behind its middle (`refZ`): in the
+	# front, back and 10 m cells, in the background of the three quarter cells, never between a 3 m camera and the asset
+	var rz := o.z + float(st.refZ)
+	var balls := Refs.balls(float(st.ballD), float(st.ballY), int(st.floorSrgb))
+	balls.position = Vector3(west - 0.2, top, rz)
+	add_child(balls)
+	var chart := Refs.chart(float(st.ballY))
+	chart.position = Vector3(west - 0.8, top, rz)
+	add_child(chart)
+	var fig := Refs.figure(float(st.figureM), deg_to_rad(200.0))
+	fig.position = Vector3(east + 0.3, top, rz)
+	add_child(fig)
+	_lamp(st.lamp, Vector3(minf(o.x + float(st.lamp.at[0]), west - 1.0), top, o.z + float(st.lamp.at[1])))
+	var size := box.size
+	return {"id": id, "at": [o.x, o.y, o.z], "size": [snappedf(size.x, 0.01), snappedf(size.y, 0.01), snappedf(size.z, 0.01)],
+		"aabb": [box.position.x, box.position.y, box.position.z, box.end.x, box.end.y, box.end.z]}
+
+
+## The street strip: library footpath pavers raised `top` on the grey, a concrete kerb along its road (south) edge.
+func _strip(o: Vector3, sp: Dictionary) -> void:
+	var top := float(sp.top)
+	var x: Array = sp.x
+	var z: Array = sp.z
+	var kz: Array = sp.kerbZ
+	var m := PM.new()
+	m.use(str(sp.surface))
+	m.box(o + Vector3(float(x[0]), -0.1, float(z[0])), o + Vector3(float(x[1]), top, float(z[1])), 0.0)
+	m.use(str(sp.kerb))
+	m.box(o + Vector3(float(x[0]), -0.1, float(kz[0])), o + Vector3(float(x[1]), top, float(kz[1])), 0.02)
+	var mesh := m.mesh()
+	for k in mesh.get_surface_count():
+		var sid := mesh.surface_get_name(k)
+		if Lib.entry(sid).has("surface"):
+			mesh.surface_set_material(k, Lib.surface(sid))
+		else:
+			mesh.surface_set_material(k, Refs.matte(Color(0.55, 0.55, 0.53)))
+	var mi := MeshInstance3D.new()
+	mi.name = "lookdev_strip"
+	mi.mesh = mesh
+	add_child(mi)
+
+
+## The road mast (a library lamp kind) and one SpotLight under the head named by `head`, lit by the night share.
+func _lamp(lp: Dictionary, at: Vector3) -> void:
+	var id := str(lp.id)
+	Placer.place(self, [{"id": id, "xf": Transform3D(Basis.IDENTITY, at)}], "Lamp", "lamp")
+	var c := Kinds.script_of(id).get_script_constant_map() if Kinds.script_of(id) != null else {}
+	var heads: Array = c.get("LIGHTS", [Vector3(0.0, 6.0, 0.0)])
+	var local: Vector3 = heads[clampi(int(lp.get("head", 0)), 0, heads.size() - 1)]
+	var col: Array = lp.colour
+	var l := SpotLight3D.new()
+	l.name = "LookdevLamp"
+	l.light_color = Color(float(col[0]), float(col[1]), float(col[2]))
+	l.spot_range = float(lp.range)
+	l.spot_angle = float(lp.angle)
+	l.spot_attenuation = 1.0
+	l.shadow_enabled = true
+	l.visible = false
+	# pointing straight down from just under the lens
+	l.transform = Transform3D(Basis(Vector3.RIGHT, -PI * 0.5), at + local + Vector3(0.0, -0.12, 0.0))
+	_lamp_energy = float(lp.energy)
+	add_child(l)
+	_lamps.append(l)
+
+
+## A shadow-only roof over every stage (never drawn in a camera): hidden, shown for the open shade light.
+func _shade_roof(r: Dictionary, n: int, step: float) -> void:
+	var half := float(r.half)
+	var b := BoxMesh.new()
+	b.size = Vector3(half * 2.0 + step * float(n - 1), 0.2, half * 2.0)
+	var mi := MeshInstance3D.new()
+	mi.name = "lookdevshade_roof"
+	mi.mesh = b
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+	mi.position = Vector3(step * float(n - 1) * 0.5, float(r.y), float(r.z))
+	mi.visible = false
+	add_child(mi)
+
+
+## The world box round every drawn level under `root` ({} size when nothing was drawn).
+static func _aabb(root: Node) -> AABB:
+	var out := AABB()
+	var first := true
+	for n: Node in root.find_children("*", "GeometryInstance3D", true, false):
+		var g := n as GeometryInstance3D
+		var b := g.global_transform * g.get_aabb()
+		out = b if first else out.merge(b)
+		first = false
+	return out
