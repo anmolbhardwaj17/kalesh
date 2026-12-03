@@ -512,7 +512,7 @@
       "skirt": true,
       "cloth": {
         "detail": 0.9,
-        "bump": 0.7,
+        "bump": 1.0,
         "ao": 0.8,
         "normalBlur": 6
       },
@@ -552,7 +552,7 @@
       "raw": true,
       "cloth": {
         "detail": 0.9,
-        "bump": 0.7,
+        "bump": 1.0,
         "ao": 0.8,
         "normalBlur": 6
       },

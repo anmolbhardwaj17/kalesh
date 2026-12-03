@@ -1,5 +1,6 @@
 {
   "_doc": "P2-803: the people bench of element P1 People (harness/design/ELEMENT_FINISH_PLAN.md sections 3.3 and 6). Five crowd people as the corridor draws them (looks v2, old_city: the family row of bodies.json and the look its family wears, looks.json families), each stood still on the Chowk paving under a cc_lamp_heritage post (the fixture spot of P2-794) and shot standing (`clip`) and in the walk (`walk`, the row id plus w), each beside a dated Delhi street photo of a matching person. `skin` [tone 0 light..1 deep, age (-1 the body's), tan, blush]: p3 carries the lightest tone of the dial (0) and p1 the deepest (1); the tone dial is drawn evenly on the street and never follows a look (respect rule). `hair` (hair.json style index) and `hairCol` (looks.json hairColours index) pin the hair the street draws for that age. Shoot: node tools/look/bench.mjs people --label before|after. `punch`: the 20 people rows of section 4; each on one sample (`punch` of the sample) or on `rollout` (a row of the crowd as a whole: counts, budget, drivers, checked at the rollout P2-810). `faults`: the before list against the photo (section 6).",
+  "_bar": "RP-168 (owner 2026-12-03: \"3 m and 10 m\"): crowd people are judged at 3 and 10 m; the 1.5 m cells stay on the sheet for information, not as the bar. The three leads are judged at 1.5 m.",
   "element": "people",
   "title": "People bench: five Delhi people of the golden street crowd",
   "punch": [
@@ -47,6 +48,7 @@
       "name": "Young man in kurta and pyjama (mh_male_o8m, kurta_pyjama), the deepest skin tone",
       "row": "mh_male_o8m",
       "look": "kurta_pyjama",
+      "seed": 36,
       "clip": "idle_c",
       "walk": "walk_b",
       "hair": 0,

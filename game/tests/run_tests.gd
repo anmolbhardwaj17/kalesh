@@ -184,6 +184,9 @@ func _run_all() -> void:
 		print("WARN godot tripwires: %d (warnings, not failures; see the WARN tripwire lines)" % tripped.size())
 		_log_tripwires(tripped)
 	print("godot tests: %d passed, %d failed" % [passed, failed])
+	# (P2-819) a Buildings made under a holder never in the tree (test_streaming, test_worker_safety) has no tree_exiting
+	# to wait for the static surface sets load: collect it, or the quit prints "Pages in use ... WorkerThreadPool::Group"
+	preload("res://render/materials/surface_sets.gd").finish()
 	quit(1 if failed > 0 or passed == 0 else 0)
 
 

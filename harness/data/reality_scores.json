@@ -5419,17 +5419,17 @@
     },
     {
       "id": "crowd_man_a",
-      "task": "P2-803",
+      "task": "P2-804",
       "date": "2026-12-03",
       "scorer": "critic",
       "verified": true,
-      "by": "verifier P2-803 9c0bf4c",
-      "commit": "9c0bf4c",
+      "by": "verifier P2-804 2ae686b",
+      "commit": "2ae686b",
       "source": {
-        "report": "harness/data/critic/P2-803/2026-12-03.json",
+        "report": "harness/data/critic/P2-804/2026-12-03_2.json",
         "role": "verifier",
-        "task": "P2-803",
-        "commit": "9c0bf4c"
+        "task": "P2-804",
+        "commit": "2ae686b"
       },
       "sheet": "harness/reports/reality/crowd_man_a.jpg",
       "refs": [
@@ -5437,83 +5437,32 @@
         "harness/design/reference/reality/crowd_man_a/08.jpg"
       ],
       "scores": {
-        "shape": 6.5,
+        "shape": 7,
         "size": 7.5,
-        "material": 5.5,
-        "wear": 3.5,
-        "detail": 5.5,
-        "mounting": 6,
-        "light": 5,
-        "game": 6.5
+        "material": 6.5,
+        "wear": 5,
+        "detail": 6,
+        "mounting": 6.5,
+        "light": 6.5,
+        "game": 7
       },
       "why": {
-        "shape": "mean of p1/p2/p5 before scores: see person_ rows",
-        "size": "mean of p1/p2/p5 before scores: see person_ rows",
-        "material": "mean of p1/p2/p5 before scores: flat satin colour, no dust or sweat, night light without a lit side, close faults at 1.5 m",
-        "wear": "mean of p1/p2/p5 before scores: flat satin colour, no dust or sweat, night light without a lit side, close faults at 1.5 m",
-        "detail": "mean of p1/p2/p5 before scores: see person_ rows",
-        "mounting": "mean of p1/p2/p5 before scores: see person_ rows",
-        "light": "mean of p1/p2/p5 before scores: flat satin colour, no dust or sweat, night light without a lit side, close faults at 1.5 m",
-        "game": "mean of p1/p2/p5 before scores: see person_ rows"
+        "shape": "p1 after score only: 3 m and 10 m: kurta fall, hem and straight pyjama clean, no hip roll, no chest points; hands and the far arm still stiff",
+        "size": "p1 after score only: 1.7 m man beside paving and kiosk, right scale",
+        "material": "p1 after score only: matt white cotton with a fine weave, shoulder satin sheen lower than round 1; still no printed or woven cloth detail like the photo",
+        "wear": "p1 after score only: hem and sandal dust barely reads at 3 m (kf_d3_night: hem faintly grey, sandals clean); the photo is dusty, no sweat or crease lines",
+        "detail": "p1 after score only: forearm ladder gone; waist drape and back folds now read at 1.5 m by day (kb) but fade at 3 m; a hatched dotted relief patch at the hip side and lower back shows at 1.5 m (ksw, kb); no vest or second layer as in the photo",
+        "mounting": "p1 after score only: feet and shadow fine by day; night shadow under feet still weak",
+        "light": "p1 after score only: day shading still fairly flat; night lit side to the lamp reads",
+        "game": "p1 after score only: reads as a young Delhi man in white kurta at 10 m and 3 m, day and night; hip patch noticeable at 1.5 m"
       },
-      "average": 5.75,
+      "average": 6.5,
       "meets": false,
       "pass": false,
-      "notes": "the mean of person_p1, person_p2 and person_p5 (a known reality kind: recorded as a score)",
+      "notes": "the kurta and pyjama after score of person_p1 stands for the kind; round 2 after score of p1 (sheet harness/reports/bench/p804/2026-12-03_after.jpg, frames kf, ksw, kb d1p5 day, kf d3 night); judged at 3 m and 10 m, 1.5 m for information; forearm ladder of round 1 is gone",
       "status": "redo",
-      "round": 10,
+      "round": 13,
       "history": [
-        {
-          "date": "2026-12-01",
-          "scorer": "builder",
-          "by": "builder",
-          "average": 7,
-          "pass": false,
-          "scores": {
-            "shape": 6.5,
-            "size": 7.5,
-            "material": 7,
-            "wear": 7,
-            "detail": 7,
-            "mounting": 7,
-            "light": 7,
-            "game": 7
-          }
-        },
-        {
-          "date": "2026-12-01",
-          "scorer": "critic",
-          "by": "verifier P2-706 1b9c807",
-          "average": 7,
-          "pass": false,
-          "scores": {
-            "shape": 7.5,
-            "size": 7.5,
-            "material": 6.5,
-            "wear": 6.5,
-            "detail": 7,
-            "mounting": 7.5,
-            "light": 6.5,
-            "game": 7
-          }
-        },
-        {
-          "date": "2026-12-01",
-          "scorer": "critic",
-          "by": "verifier P2-762 6f943de",
-          "average": 7.06,
-          "pass": false,
-          "scores": {
-            "shape": 7.5,
-            "size": 7.5,
-            "material": 7,
-            "wear": 6.5,
-            "detail": 7,
-            "mounting": 7.5,
-            "light": 6.5,
-            "game": 7
-          }
-        },
         {
           "date": "2026-12-03",
           "scorer": "critic",
@@ -5563,6 +5512,57 @@
             "mounting": 7,
             "light": 7,
             "game": 7.5
+          }
+        },
+        {
+          "date": "2026-12-03",
+          "scorer": "critic",
+          "by": "verifier P2-803 9c0bf4c",
+          "average": 5.75,
+          "pass": false,
+          "scores": {
+            "shape": 6.5,
+            "size": 7.5,
+            "material": 5.5,
+            "wear": 3.5,
+            "detail": 5.5,
+            "mounting": 6,
+            "light": 5,
+            "game": 6.5
+          }
+        },
+        {
+          "date": "2026-12-03",
+          "scorer": "critic",
+          "by": "verifier P2-804 c7ef638",
+          "average": 6.31,
+          "pass": false,
+          "scores": {
+            "shape": 7,
+            "size": 7.5,
+            "material": 6,
+            "wear": 4,
+            "detail": 6,
+            "mounting": 6.5,
+            "light": 6.5,
+            "game": 7
+          }
+        },
+        {
+          "date": "2026-12-03",
+          "scorer": "builder",
+          "by": "builder",
+          "average": 6.63,
+          "pass": false,
+          "scores": {
+            "shape": 7,
+            "size": 7.5,
+            "material": 6.5,
+            "wear": 5.5,
+            "detail": 6.5,
+            "mounting": 6.5,
+            "light": 6.5,
+            "game": 7
           }
         }
       ]

@@ -74,8 +74,18 @@ func test_off_changes_nothing() -> void:
 	Sets.lib_material(m, 3, Color("#b35c49"))
 	t.ok(m.shader == sh and m.get_shader_parameter("set_wall") == null and m.get_shader_parameter("set_layer") == null,
 		"off: a kit or library material is left as it is")
+	# (P2-819) the sets are static and the ground is on by default (P2-796): a streamed city of an earlier test
+	# (test_streaming) loaded them, so they are put aside for the off check and given back after
+	Sets.finish()
+	var keep := [Sets.albedo, Sets.normal, Sets.orm]
+	Sets.albedo = null
+	Sets.normal = null
+	Sets.orm = null
 	Sets.start()
-	t.ok(not Sets.info().pending and not Sets.info().loaded, "off: no set is loaded")
+	t.ok(not Sets.info().pending and not Sets.info().loaded, "off: no set is loaded (an earlier city had %s)" % ("them" if keep[0] != null else "none"))
+	Sets.albedo = keep[0]
+	Sets.normal = keep[1]
+	Sets.orm = keep[2]
 	Sets.force(-1)
 
 

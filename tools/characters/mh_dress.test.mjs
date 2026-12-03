@@ -86,7 +86,9 @@ describe('wardrobe.json', () => {
 
 describe('mh_dress flags', () => {
   it('knows its flags and refuses others', () => {
-    expect(parseArgs([])).toEqual({ bodies: [], outfits: [], checkOnly: false, rows: true, help: false, author: [] });
+    expect(parseArgs([])).toEqual({ bodies: [], outfits: [], checkOnly: false, rows: true, help: false, author: [], maps: [] });
+    expect(parseArgs(['--maps', 'kurta_m'])).toMatchObject({ maps: ['kurta_m'] });
+    expect(parseArgs(['--maps', 'sari_f']).error).toMatch(/no authored garment sari_f/);
     // P2-712: one command authors the kurta and the pyjama; an unknown garment is refused
     expect(parseArgs(['--author', 'kurta_m,pyjama_m'])).toMatchObject({ author: ['kurta_m', 'pyjama_m'] });
     expect(parseArgs(['--author', 'sari_f']).error).toMatch(/no authored garment sari_f/);
