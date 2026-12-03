@@ -2758,3 +2758,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-03 21:30 [P2-948] start (attempt 1): Source ladder and mesh rule written into OWNER_EYE.md and BLENDER_TASKS.md (enforcement E6)
 - 2026-12-03 21:36 [P2-999] moved P2 -> P2, priority 1
 - 2026-12-03 21:54 [P2-1000] added: Wear strength from the photos, plus the reader's rows on handcart, bollard and barricade (A2/A3 follow-up) (type prop)
+- 2026-12-03 21:54 [P2-1000] tagged: lane blender, look auto
