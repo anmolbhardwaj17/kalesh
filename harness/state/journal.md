@@ -2215,3 +2215,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-03 15:28 [P2-818] added: golden_pd01_life logs 2 console errors at exit: a SceneForwardClusteredShaderRD shader and a material shader RID never freed (type bug)
 - 2026-12-03 15:28 [P2-793] start (attempt 1): Hair round 2: strand breakup on black hair, rounded bob back, white hair wave, neck stain on crowd_man_a
 - 2026-12-03 15:28 [P2-794] start (attempt 1): Element bench tool: 4 or 5 samples at 1.5, 3 and 10 m by day and night beside a dated photo
+- 2026-12-03 15:42 [P2-794] done: tools/look/bench.mjs with element_bench.js and benches/<element>.json: one row per sample, dated photo then 1.5, 3, 10 m at 15:00 and 22:00. Orchestrator rerun: vitest 14 of 14, wrong element exits 2, fixture bench 12 shots all distances within 10 percent and clocks right, 63 s; fixture5 sheet read (5 samples 60 s).
