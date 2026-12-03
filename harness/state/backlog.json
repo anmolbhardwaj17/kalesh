@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-03T21:42:03.611Z",
+  "updated": "2026-12-03T21:42:07.740Z",
   "phases": [
     {
       "id": "P0",
@@ -36098,12 +36098,15 @@
       "agent": "builder",
       "priority": 1,
       "kind": "bug",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-12-03T21:34:30.214Z",
       "type": "tooling",
-      "started": "2026-12-03T21:42:03.611Z"
+      "started": "2026-12-03T21:42:03.611Z",
+      "done": "2026-12-03T21:42:07.714Z",
+      "summary": "godot.mjs test: suite limit 420 s quiet, x3 when the 1 minute load is over half the cores, KALESH_GODOT_TEST_MS overrides; the limit line prints first. Verified: godot.mjs vitest 31/31, a run at load 19.8 printed 'suite limit 1260 s ... busy: limit x3' and passed.",
+      "commit": "5e559a348"
     }
   ]
 }

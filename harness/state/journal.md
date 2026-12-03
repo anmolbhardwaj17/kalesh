@@ -2818,3 +2818,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-04 02:32 [P2-475] start (attempt 1): Plain building masses on every frame tile, by the zone's family
 - 2026-12-04 03:04 [P2-1008] added: test:godot suite limit follows the load (420 s quiet, three times when busy) (type tooling)
 - 2026-12-04 03:12 [P2-1008] start (attempt 1): test:godot suite limit follows the load (420 s quiet, three times when busy)
+- 2026-12-04 03:12 [P2-1008] done: godot.mjs test: suite limit 420 s quiet, x3 when the 1 minute load is over half the cores, KALESH_GODOT_TEST_MS overrides; the limit line prints first. Verified: godot.mjs vitest 31/31, a run at load 19.8 printed 'suite limit 1260 s ... busy: limit x3' and passed.
