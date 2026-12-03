@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-03T11:19:00.828Z",
+  "updated": "2026-12-03T11:19:05.422Z",
   "phases": [
     {
       "id": "P0",
@@ -30672,7 +30672,9 @@
       "kind": "feature",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "Checkpoint 2026-12-03 on main 1a462e26d: these 2 are the only failures (godot 671 passed, 2 failed; vitest 3268 of 3268). They keep every verify --quick red: priority 1, next builder slot."
+      ],
       "created": "2026-12-03T10:25:45.422Z",
       "type": "bug"
     },
