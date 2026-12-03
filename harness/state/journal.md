@@ -2221,3 +2221,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-03 15:55 [P2-795] done: ground.json: 5 patches (market pavers, kerb and gutter, asphalt, Chowk sandstone, Lahori flags) beside dated photos; before sheet read; fault lists 6/6/5/6/5 rows in ELEMENT_FINISH_PLAN.md 5; 16 ground punch rows attached. Independent before score: every sample about 5.0, wear 3, light 4, detail 4 (the owner's complaint). bench vitest 16 of 16.
 - 2026-12-03 15:56 [P2-796] start (attempt 1): Ground surfaces by day on the bench: paver, kerb, asphalt, sandstone and flags read as their photos
 - 2026-12-03 15:58 [P2-793] partial: Critic: 6 of 10 hair rows 6.75 to 6.94 (under 7.0), no line under 6.5; crowd_man_a and crowd_woman_a 7.00 (follow-up P2-809, lane main)
+- 2026-12-03 15:59 [P2-803] start (attempt 1): People bench: five Delhi people beside dated photos, the before sheet and fault list
