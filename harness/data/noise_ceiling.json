@@ -1,0 +1,43 @@
+{
+  "_about": "Noise ceiling of the five look shaders (P2-947, rule lk_wear_built_into_the_asset): the noise calls of each shader and every file it #includes, counted by harness/bin/lookguard_lib.mjs. A count may fall (lookguard.mjs lower holds the gain); a count over its ceiling fails harness/bin/lookguard.test.mjs unless each new line is in noise_exceptions.json with a reason. Never raise a ceiling by hand. files: the per-file counts at the last write, for the failure message only. Check: node harness/bin/lookguard.mjs noise",
+  "set": "2026-12-03",
+  "noise_fns": [],
+  "shaders": {
+    "lib_surface": {
+      "file": "game/render/materials/lib_surface.gdshader",
+      "ceiling": 150,
+      "files": {
+        "game/render/materials/lib_surface.gdshader": 144,
+        "game/render/materials/material_lib.gdshaderinc": 6
+      }
+    },
+    "crowd_body": {
+      "file": "game/characters/crowd/crowd_body.gdshader",
+      "ceiling": 10,
+      "files": {
+        "game/characters/skin.gdshaderinc": 10
+      }
+    },
+    "road_b": {
+      "file": "game/render/shaders/road_b.gdshader",
+      "ceiling": 181,
+      "files": {
+        "game/render/materials/material_lib.gdshaderinc": 6,
+        "game/render/shaders/road_b.gdshaderinc": 175
+      },
+      "note": "P2-998 (CP kerb near detail in road_b) is open in the cp-trial lane: its fix must not add noise, this count is its ceiling"
+    },
+    "wear_ground": {
+      "file": "game/world/kits/wear_ground.gdshader",
+      "ceiling": 0,
+      "files": {}
+    },
+    "vehicle_b": {
+      "file": "game/vehicles/shaders/vehicle_b.gdshader",
+      "ceiling": 15,
+      "files": {
+        "game/vehicles/shaders/vehicle_b.gdshader": 15
+      }
+    }
+  }
+}

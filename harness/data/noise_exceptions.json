@@ -1,0 +1,4 @@
+{
+  "_about": "Noise calls allowed over the ceiling of harness/data/noise_ceiling.json (P2-947): one row per source line, { file, line (the trimmed text of the line), reason, task }. An excepted line is not counted. A row needs a reason; a row whose line is gone is reported as stale.",
+  "exceptions": []
+}
