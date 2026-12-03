@@ -7,7 +7,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
-import { benchProblems, readBench, BenchError, columns, sheetLayout, drawSheet, checkRecs, parseBenchLog, frameName, shotName, shortSource, DISTS, LIGHTS } from './bench.mjs';
+import { benchProblems, punchAttach, readBench, BenchError, columns, sheetLayout, drawSheet, checkRecs, parseBenchLog, frameName, shotName, shortSource, DISTS, LIGHTS } from './bench.mjs';
 
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const TOOL = path.join(REPO, 'tools/look/bench.mjs');
@@ -48,6 +48,22 @@ describe('bench file schema', () => {
     expect(p.some((x) => /id repeated/.test(x))).toBe(true);
     expect(p.some((x) => /names its crowd row/.test(x))).toBe(true);
     expect(p.some((x) => /h \(target height/.test(x))).toBe(true);
+  });
+  it('the ground bench (P2-795) carries 5 samples and every punch row on exactly one sample', () => {
+    const g = JSON.parse(fs.readFileSync(path.join(REPO, 'harness/data/benches/ground.json'), 'utf8'));
+    expect(benchProblems(g, 'ground')).toEqual([]);
+    expect(g.samples).toHaveLength(5);
+    expect(punchAttach(g)).toMatchObject({ rows: 16, attached: 16, open: [], unknown: [], twice: [] });
+    for (const s of g.samples) expect(s.faults.length).toBeGreaterThanOrEqual(3);
+  });
+  it('names a punch row on two samples, on none, or not in the list', () => {
+    const b = { ...fixture(), punch: ['1', '2', '3'] };
+    b.samples[0].punch = ['1', '9'];
+    b.samples[1].punch = ['1'];
+    expect(punchAttach(b)).toMatchObject({ rows: 3, attached: 0, open: ['2', '3'], unknown: ['9'], twice: ['1 (s1, s2)'] });
+    const p = benchProblems(b, 'fixture');
+    expect(p).toContain('punch rows on a sample but not in the bench\'s punch list: 9');
+    expect(p).toContain('punch rows on two samples: 1 (s1, s2)');
   });
   it('wants 1 to 6 samples, a place [x, z] and a compass heading', () => {
     expect(benchProblems({ element: 'e', samples: [] }, 'e')).toEqual(['samples must be a list of 1 to 6 samples (an element bench has 4 or 5)']);

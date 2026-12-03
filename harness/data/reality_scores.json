@@ -56,33 +56,70 @@
       "meets": true
     },
     {
-      "task": "P2-035",
-      "date": "2026-11-15",
-      "by": "builder (self score)",
-      "sheet": "harness/reports/roads/reality_sites.jpg",
-      "ab": "harness/reports/roads/ab_images.jpg",
       "id": "road_surface_arterial",
+      "task": "P2-795",
+      "date": "2026-12-03",
+      "scorer": "critic",
+      "verified": true,
+      "by": "verifier P2-795 df49850",
+      "commit": "df49850",
+      "source": {
+        "report": "harness/data/critic/P2-795/2026-12-03.json",
+        "role": "verifier",
+        "task": "P2-795",
+        "commit": "df49850"
+      },
+      "sheet": "harness/reports/roads/reality_sites.jpg",
       "refs": [
         "harness/design/areas/ito_board.jpg",
         "harness/design/areas/janpath_board.jpg",
         "harness/design/areas/cp_outer_circle_board.jpg"
       ],
       "scores": {
-        "shape": 8,
-        "size": 8,
-        "material": 7,
-        "wear": 7,
-        "detail": 7,
-        "mounting": 8,
-        "light": 7,
-        "game": 7
+        "shape": 6,
+        "size": 7,
+        "material": 5,
+        "wear": 3,
+        "detail": 4,
+        "mounting": 7,
+        "light": 4,
+        "game": 5
       },
-      "average": 7.4,
+      "why": {
+        "shape": "carriageway geometry fine, dashes short and thin",
+        "size": "lane width and dash size plausible",
+        "material": "pebble speckle like gravel, warm olive instead of cool grey",
+        "wear": "no wheel paths, cracks or patches that read, patch is a sticker",
+        "detail": "no crossing or stop line, dashes cleanly cut, 1.5 m is a speckle field",
+        "mounting": "flat on the road, joins kerb",
+        "light": "near black at 1.5 m night, flat brown at 3 and 10 m, no pool under masts",
+        "game": "readable road, path clear"
+      },
+      "average": 5.13,
+      "meets": false,
       "pass": false,
-      "notes": "Owner asphalt with anti-tiling and a macro layer, tyre lanes, patches, oil, cracks, damp patches, manholes, kerb gratings, worn dashed, centre and edge lines with repaint stretches, dust band at the kerbs. Below the bar: no lane arrows, bus lanes or yellow boxes; no corner dust at junction kerbs (junction faces have no kerb distance); the photos' asphalt is a lighter grey in sun.",
-      "scorer": "builder",
-      "verified": false,
-      "meets": false
+      "notes": "the g3 scores",
+      "status": "redo",
+      "round": 2,
+      "history": [
+        {
+          "date": "2026-11-15",
+          "scorer": "builder",
+          "by": "builder (self score)",
+          "average": 7.4,
+          "pass": false,
+          "scores": {
+            "shape": 8,
+            "size": 8,
+            "material": 7,
+            "wear": 7,
+            "detail": 7,
+            "mounting": 8,
+            "light": 7,
+            "game": 7
+          }
+        }
+      ]
     },
     {
       "task": "P2-035",
@@ -2500,31 +2537,65 @@
     },
     {
       "id": "road_kerb",
-      "task": "P2-083",
-      "date": "2026-11-18",
-      "by": "builder",
-      "commit": "84d99d18",
+      "task": "P2-795",
+      "date": "2026-12-03",
+      "scorer": "critic",
+      "verified": true,
+      "by": "verifier P2-795 df49850",
+      "commit": "df49850",
+      "source": {
+        "report": "harness/data/critic/P2-795/2026-12-03.json",
+        "role": "verifier",
+        "task": "P2-795",
+        "commit": "df49850"
+      },
       "sheet": "harness/reports/reality/road_kerb.jpg",
       "refs": [],
       "scores": {
         "shape": 6,
-        "size": 6,
-        "material": 6,
-        "wear": 6,
-        "detail": 6,
-        "mounting": 8,
-        "light": 7,
-        "game": 6
+        "size": 7,
+        "material": 5,
+        "wear": 3,
+        "detail": 4,
+        "mounting": 6,
+        "light": 4,
+        "game": 5
       },
-      "average": 6.38,
+      "why": {
+        "shape": "blocks and bollards read, edge line breaks into blobs",
+        "size": "kerb height and bollard size plausible",
+        "material": "asphalt warm olive, kerb black and white clean",
+        "wear": "kerb has no grime or chips, no gutter drift, tyre streaks like rails",
+        "detail": "paint splash blobs, no dust at foot, confetti specks",
+        "mounting": "bollards sit on kerb top, no dirt ring",
+        "light": "kerb white stays bright at night, no lamp falloff",
+        "game": "reads as a market kerb at a glance"
+      },
+      "average": 5,
+      "meets": false,
       "pass": false,
-      "notes": "P2-083 step 2 Opus: kerb bump now from a coarser height read (no speckle, kerb_cp_d2 0); painted median kerb chips read square and the arris steps in pixels at 2 m",
+      "notes": "the g2 scores",
       "status": "redo",
-      "round": 1,
-      "history": [],
-      "scorer": "builder",
-      "verified": false,
-      "meets": false
+      "round": 2,
+      "history": [
+        {
+          "date": "2026-11-18",
+          "scorer": "builder",
+          "by": "builder",
+          "average": 6.38,
+          "pass": false,
+          "scores": {
+            "shape": 6,
+            "size": 6,
+            "material": 6,
+            "wear": 6,
+            "detail": 6,
+            "mounting": 8,
+            "light": 7,
+            "game": 6
+          }
+        }
+      ]
     },
     {
       "id": "road_median",

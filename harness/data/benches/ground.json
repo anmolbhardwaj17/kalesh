@@ -1,0 +1,191 @@
+{
+  "_doc": "P2-795: the ground bench of element 1 Pavement and ground (harness/design/ELEMENT_FINISH_PLAN.md sections 3.3 and 5). Five samples of the golden street's ground at their real places, each beside a dated Delhi photo of the same surface. Shoot: node tools/look/bench.mjs ground --label before|after. A sample's `materials` names the game/data/materials.json entries its ground draws with (probe city('surface') of 2026-12-03); `punch` the rows of ELEMENT_FINISH_PLAN.md section 4 it carries (every ground row on exactly one sample); `faults` the before list against its photo (section 5). Places probed on the bake of 2026-12-03: the market footpath x 1309.5 to 1311 at z -4200, its kerb at x 1311.5 with the northbound carriageway east of it, the east carriageway of the south drive x 1346.5 to 1352.5 at z -4385, the Chowk paving north of its planted median at z -4309, the forecourt from x 1349 east at z -4307.8.",
+  "element": "ground",
+  "title": "Ground bench: the golden street's five ground surfaces",
+  "punch": [
+    "3",
+    "16",
+    "28",
+    "29",
+    "34",
+    "45",
+    "51",
+    "66",
+    "70",
+    "72",
+    "77",
+    "99",
+    "101",
+    "102",
+    "123",
+    "127"
+  ],
+  "samples": [
+    {
+      "id": "g1",
+      "kind": "place",
+      "name": "Red paver market footpath along the northbound kerb, looking north (pd01_market_fp_n)",
+      "at": [
+        1310.3,
+        -4200
+      ],
+      "heading": 10,
+      "h": 0.3,
+      "materials": [
+        "ground_footway",
+        "paving_footpath"
+      ],
+      "photo": {
+        "file": "harness/design/reference/owner/netaji_subhash_marg/03_streetview_2025-10_162.jpg",
+        "date": "2025-10",
+        "source": "Google Street View, 803 Netaji Subhash Marg, Old Lajpat Rai Market (owner capture, OWNER_PHOTOS.md sv3)"
+      },
+      "punch": [
+        "16",
+        "77",
+        "99",
+        "123"
+      ],
+      "faults": [
+        "Day light, 3 and 10 m at 15:00: the pavers keep one saturated brick red in sun and in tree shade; the photo's market walk is a pale dust grey in sun",
+        "Dust, 1.5 and 3 m day: a clean running bond with no dust film, no grey grit in the joints and no broken, sunk or missing paver (rows 16, 101)",
+        "Stains, 1.5 m night and 3 m day: a hard-edged dark brown blot sits on the pavers like a pasted sticker, and the same blot shape repeats down the walk (row 123)",
+        "1.5 and 3 m day: dry leaves are flat brown cards with no thickness or shadow; no wrappers or plastic litter at the kerb foot as in the photo",
+        "3 and 10 m day: the paver strip meets the grey strip in a dead straight seam with no edging stone, step or dust drift; no grime or oil round the tarp stall's feet (rows 77, 99)",
+        "Night light, 10 m at 22:00: the walk is washed one flat warm orange end to end, no pool under the lamp and no darker gap between lamps"
+      ]
+    },
+    {
+      "id": "g2",
+      "kind": "place",
+      "name": "Market kerb, gutter and the near carriageway edge, from the northbound lane like Street View 05 (pd01_market_fp_n)",
+      "at": [
+        1312.9,
+        -4206
+      ],
+      "heading": 210,
+      "h": 0.3,
+      "materials": [
+        "road_kerb",
+        "road_asphalt",
+        "road_marking",
+        "paving_footpath"
+      ],
+      "photo": {
+        "file": "harness/design/reference/owner/netaji_subhash_marg/05_streetview_2025-10_164.jpg",
+        "date": "2025-10",
+        "source": "Google Street View, 15 Netaji Subhash Marg, the market kerb (owner capture, OWNER_PHOTOS.md sv5)"
+      },
+      "punch": [
+        "3",
+        "101",
+        "127"
+      ],
+      "faults": [
+        "Dust, 1.5 and 3 m day: the black and white kerb blocks are clean, with crisp paint edges and bright white tops; the photo's kerb is grimy and chipped, its white gone grey, with dust and litter piled at its foot (row 101)",
+        "1.5 m day and night: the edge line along the gutter breaks into white splash blobs with hard edges, like spilt paint, not a worn line",
+        "1.5 m day: no gutter: the asphalt runs straight into the kerb face with no dust drift, sand strip or damp line at the foot",
+        "Day light, 3 and 10 m at 15:00: the carriageway reads warm olive brown in full sun; the photo's is a cool dusty grey. At 10 m two dark tyre streaks per lane run dead straight like rails (row 3)",
+        "3 m day: the striped bollards stand evenly spaced on the kerb top with clean feet: no dirt ring, chipped paint or lean (row 127)",
+        "Night light and stains, 1.5 and 3 m at 22:00: blue and orange confetti specks on the asphalt read as coloured dots, not litter; the kerb white stays near its day value with no falloff from the lamp"
+      ]
+    },
+    {
+      "id": "g3",
+      "kind": "place",
+      "name": "Asphalt carriageway with lane dashes and patches, looking north up the drive (pd01_south_drive)",
+      "at": [
+        1349.6,
+        -4385
+      ],
+      "heading": 357,
+      "h": 0.3,
+      "materials": [
+        "road_asphalt",
+        "road_marking"
+      ],
+      "photo": {
+        "file": "harness/design/reference/owner/netaji_subhash_marg/01_streetview_2025-10_160.jpg",
+        "date": "2025-10",
+        "source": "Google Street View, 32 Netaji Subhash Marg, the drive past the fort park wall (owner capture, OWNER_PHOTOS.md sv1)"
+      },
+      "punch": [
+        "51",
+        "66",
+        "72",
+        "102"
+      ],
+      "faults": [
+        "1.5 m day: the asphalt is an even field of bright pebble speckles, like gravel, with no polished wheel paths, cracks, joints or patches; the photo's is smooth and darker in the wheel paths",
+        "Day light and dust, 3 and 10 m at 15:00: the road reads warm olive brown; the photo's is cool grey with a pale dust film along the kerb and the median foot",
+        "3 and 10 m day: the lane dashes are short, thin and cleanly cut; the photo's are long, wide and worn through to the asphalt (row 66). No crossing, arrow or stop line anywhere in 40 m (row 51)",
+        "Stains, 10 m day and night: a patch is a flat dark blot with a hard edge, like a sticker, with no raised edge or sealed seam (rows 72, 102)",
+        "Night light, 1.5 m at 22:00: the carriageway is near black (no lamp reaches the bench point); at 3 and 10 m it is one flat brown with no pool under the median masts"
+      ]
+    },
+    {
+      "id": "g4",
+      "kind": "place",
+      "name": "Chandni Chowk sandstone paving with its joints, toward the median bollards (pd01_chowk_mouth_w)",
+      "at": [
+        1303,
+        -4308.4
+      ],
+      "heading": 290,
+      "h": 0.3,
+      "materials": [
+        "ground_chowk",
+        "paving_sandstone_red"
+      ],
+      "photo": {
+        "file": "harness/design/reference/owner/chandni_chowk_main/07_2026-11-18_157.jpg",
+        "date": "2026-11-18",
+        "source": "owner photo (Anmol) 157, Chandni Chowk at street level, OWNER_PHOTOS.md"
+      },
+      "punch": [
+        "28",
+        "29",
+        "34",
+        "70"
+      ],
+      "faults": [
+        "Day light, 1.5 m at 15:00: the slab faces carry a soft blotchy noise like camouflage or granite, not sandstone's fine grain and bedding; every slab is the same pink tan, the photo's paving is grey pink under a dust film",
+        "Dust and stains, 1.5 and 3 m day: the joints are thin clean dark lines; no grit, dirt or dark stain in the joints, no chipped slab corner (row 29). No paan stain in these frames: check the paan decals at the shop corners (row 70)",
+        "3 and 10 m day: the median bollards are plain stacked drums at 3 m and only the nearest at 10 m shows a star; the photo's carry a carved star on every face, and stand on sandstone among planters where the game has a lawn (row 28)",
+        "3 m day and night: a hard-edged dark oval blot on the median grass and small round dark spots on the paving at 10 m read as stickers; pink paper bits lie dead flat",
+        "1.5 m day: the median kerb face carries a stretched streaky texture like wood grain",
+        "Night light, 3 and 10 m at 22:00: the paving is one flat mauve brown, no pool under the heritage lamp and no shop light spill on it (row 34)"
+      ]
+    },
+    {
+      "id": "g5",
+      "kind": "place",
+      "name": "Lahori Gate forecourt flags, looking east to the gate (pd01_to_lahori)",
+      "at": [
+        1380,
+        -4307.8
+      ],
+      "heading": 84,
+      "h": 0.3,
+      "materials": [
+        "ground_forecourt",
+        "paving_stone_flags"
+      ],
+      "photo": {
+        "file": "harness/design/target/PD-01/day_p2_lahori-gate-forecourt.jpg",
+        "date": "2023-11-29",
+        "source": "https://commons.wikimedia.org/wiki/File:PXL_20231129_074104045.LONG_EXPOSURE-01.COVER_Red_Fort_Lal_Qila,_Chandni_Chowk,_New_Delhi,_Delhi,_110006_01.jpg"
+      },
+      "punch": [
+        "45"
+      ],
+      "faults": [
+        "Day light, 1.5 m at 15:00: the flags carry the same soft blotchy noise as the Chowk, all one size on a regular grid; the photo's forecourt is a worn pale grey with joints barely seen",
+        "Dust, 1.5 and 3 m day: the flags are spotless: no dust film, no white paper litter (the photo has both), no chipped corner or relaid patch (row 45)",
+        "3 and 10 m day: the red pink bands cross the court as clean stripes of one width with no wear where feet and wheels cross them",
+        "Stains, 10 m day and night: one small hard-edged brown blot at the left reads as a sticker",
+        "Night light, 1.5 and 3 m at 22:00: the floor is a dull dark brown with no lamp pool; at 10 m the whole court is one flat warm orange pink"
+      ]
+    }
+  ]
+}

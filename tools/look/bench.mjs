@@ -71,8 +71,27 @@ export function benchProblems(b, element, { root = null } = {}) {
     if (s.h !== undefined && (!num(s.h) || Math.abs(EYE - s.h) > DISTS[0] * (1 - TOL))) p.push(`${at}: h (target height over the ground) must leave the ${DISTS[0]} m shot reachable from a ${EYE} m eye (${(EYE - DISTS[0] * (1 - TOL)).toFixed(2)} to ${(EYE + DISTS[0] * (1 - TOL)).toFixed(2)})`);
     if (s.kind === 'person' && (typeof s.row !== 'string' || !s.row)) p.push(`${at}: a person names its crowd row (row)`);
     if (s.faults !== undefined && !(Array.isArray(s.faults) && s.faults.every((r) => typeof r === 'string'))) p.push(`${at}: faults must be a list of strings`);
+    if (s.punch !== undefined && !(Array.isArray(s.punch) && s.punch.every((r) => typeof r === 'string'))) p.push(`${at}: punch must be a list of punch row ids (strings)`);
   }
+  const pa = punchAttach(b);
+  if (pa.unknown.length) p.push(`punch rows on a sample but not in the bench's punch list: ${pa.unknown.join(', ')}`);
+  if (pa.twice.length) p.push(`punch rows on two samples: ${pa.twice.join(', ')}`);
   return p;
+}
+
+/** P2-795: the element's punch rows against the samples' own `punch` lists (each row on exactly one sample).
+ *  Returns {rows, attached, open (rows on no sample), unknown (on a sample, not in the list), twice}. */
+export function punchAttach(b) {
+  const rows = Array.isArray(b?.punch) ? b.punch.filter((r) => typeof r === 'string') : [];
+  const on = new Map();
+  for (const s of Array.isArray(b?.samples) ? b.samples : []) for (const r of Array.isArray(s?.punch) ? s.punch : []) on.set(r, [...(on.get(r) || []), s.id]);
+  return {
+    rows: rows.length,
+    attached: rows.filter((r) => (on.get(r) || []).length === 1).length,
+    open: rows.filter((r) => !on.has(r)),
+    unknown: [...on.keys()].filter((r) => !rows.includes(r)),
+    twice: [...on.entries()].filter(([, ids]) => ids.length > 1).map(([r, ids]) => `${r} (${ids.join(', ')})`),
+  };
 }
 
 /** Reads and checks harness/data/benches/<element>.json; throws BenchError (exit 2) on a wrong element or bench. */
@@ -198,6 +217,8 @@ export async function main(argv = process.argv.slice(2)) {
   if (args.date !== undefined && !/^\d{4}-\d{2}-\d{2}$/.test(String(args.date))) { console.log(`--date must be YYYY-MM-DD\n\n${USAGE}`); return 2; }
   let bench;
   try { bench = readBench(ROOT, element); } catch (e) { if (e instanceof BenchError) { console.log(e.message); return 2; } throw e; }
+  const pa = punchAttach(bench);
+  if (pa.rows) console.log(`bench: punch rows ${pa.rows}, attached to one sample each ${pa.attached}${pa.open.length ? `, on no sample: ${pa.open.join(', ')}` : ''}`);
   for (const s of bench.samples) if (!(s.at[0] >= CORRIDOR.x[0] && s.at[0] <= CORRIDOR.x[1] && s.at[1] >= CORRIDOR.z[0] && s.at[1] <= CORRIDOR.z[1])) console.log(`bench: note: ${s.id} at ${s.at.join(', ')} is outside the golden corridor (x ${CORRIDOR.x.join(' to ')}, z ${CORRIDOR.z.join(' to ')})`);
   const now = new Date();
   const date = args.date ? String(args.date) : localDate(now);
