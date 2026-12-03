@@ -2803,3 +2803,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-04 00:58 [P2-829] partial: Every row measured over the quiet load limit (5.3 to 28) with three lanes running; the GPU ballast swings up to 70 percent with load, so the owner's line call waits for the quiet remeasure (follow-up P2-1006, lane cp-trial)
 - 2026-12-04 00:58 order set: P2-833, P2-834, P2-836, P2-1006
 - 2026-12-04 00:58 [P2-833] start (attempt 1): Two tone ambient and height haze under the calibrated light switch
+- 2026-12-04 01:02 [P2-1007] added: Proof props finish: handcart atlas share for 512 px/m in 2048, a close baked prop on the CP footpath, the three sheets redrawn and read (type prop)
