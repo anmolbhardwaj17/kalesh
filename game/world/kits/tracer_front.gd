@@ -52,7 +52,7 @@ static var decals := 0
 ## True with the switch on (read once per run).
 static func on() -> bool:
 	if _on < 0:
-		_on = 1 if Sets.enabled() else 0
+		_on = 1 if Sets.walls() else 0
 	return _on == 1
 
 

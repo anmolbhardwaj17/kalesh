@@ -119,7 +119,7 @@ describe('the MakeHuman crowd (P2-771)', () => {
   const lib = buildLibrary(CATALOG, { scores: SCORES, vehicleSet: VSET, manifest: MANIFEST, materialIds: MATS });
   const mhKinds = CATALOG.entries.filter((e) => /^crowd_mh_/.test(e.id) || e.kind === 'crowd_hair');
   it('every crowd_mh body and crowd hair kind of the catalog has an entry: organic, with its source, licence and files', () => {
-    expect(mhKinds.length).toBeGreaterThanOrEqual(58);
+    expect(mhKinds.length).toBeGreaterThanOrEqual(56); // P2-762 dropped hair_f_long and hair_m_slick (no one wears them)
     for (const e of mhKinds) {
       const k = lib.kinds.find((x) => x.id === e.id);
       expect(k, e.id).toBeTruthy();
@@ -133,8 +133,8 @@ describe('the MakeHuman crowd (P2-771)', () => {
     expect(k('crowd_mh_male_o1m')).toMatchObject({ source: 'owner_upload', sourceUrl: 'http://www.makehumancommunity.org/', spec: { budget: 'crowd_member' } });
     expect(k('crowd_mh_male_o1m').licence).toMatch(/CC0-1.0 MakeHuman base mesh.*CC-BY.*credits\.json/);
     expect(k('crowd_mh_male_o1m').files).toContain('game/data/people/wardrobe.json');
-    expect(k('hair_m_slick')).toMatchObject({ source: 'owner_upload', spec: { budget: 'crowd_hair', collision: 'none' } });
-    expect(k('hair_m_slick').licence).toMatch(/hair\.json licence and author/);
+    expect(k('hair_m_crop')).toMatchObject({ source: 'owner_upload', spec: { budget: 'crowd_hair', collision: 'none' } });
+    expect(k('hair_m_crop').licence).toMatch(/hair\.json licence and author/);
     expect(k('hair_colour_grey')).toMatchObject({ source: 'code_model', licence: CODE_LICENCE, files: ['game/data/people/looks.json'] });
     // not measured yet: placeholder until a measure and the judge, never lifted by the source
     expect(k('crowd_mh_male_o1m').state).toBe('placeholder');

@@ -25,7 +25,6 @@ const PP := preload("res://world/props/prop_parts.gd")
 const SOURCE := "code_parametric"
 const BAY_M := 8.0
 const LOD_M := [40.0, 120.0, 260.0]
-const SHADOW := [true, false, false]
 const OPTS := {
 	"plastic_moulded": {"wear": 0.6, "contact": 0, "age": [5.0, 0.0, 0.2, 0.8]},
 	"metal_galvanised": {"wear": 0.9, "contact": 0, "age": [5.0, 0.0, 0.9, 0.75]},
@@ -36,6 +35,10 @@ const BAKE := {"lods": [0], "texel": 0.012, "scale": [3], "cage": 0.007, "ao": 0
 ## How the props street hangs a bay: between two of these poles, at this height on them, on their road face.
 const SPAN := {"pole": "electric_pole", "y": 7.85, "z": -0.08}
 const TOP := 1.55
+## (P2-796, punch row 3) no level casts the sun's shadow: a strand 4 to 8 mm thick at 6 to 8 m has no umbra under the
+## sun's half degree disc (its shadow is a faint blur a hand wide), but the shadow map drew each bundle as a hard black
+## line, so the bundles along the street lay down the carriageway as dark parallel rails.
+const SHADOW := [false, false, false]
 ## The bundles: [strands, strand radius, sag, swing z, start offset (y, z), end offset (y, z), lay (m a turn), tint].
 const BUNDLES := [
 	[4, 0.0075, 0.62, 0.0, Vector2(0.0, 0.0), Vector2(0.0, 0.0), 0.42, Color("#1e1e1d")],

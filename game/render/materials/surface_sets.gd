@@ -1,6 +1,9 @@
 ## The scanned surface sets on walls (P2-744, content pilot; the sets are P2-743's, game/assets/surfaces/<id>/, index
-## surfaces.json). Behind the switch `--surfaces=sets` (default off: no file is read and every material and shader is the
-## one the street had before, so the A/B is the switch alone).
+## surfaces.json). The switch `--surfaces=`: `sets` the wall sets and the ground sets, `ground` (the default since P2-796:
+## the ground bench read the asphalt's grain, the footway's interlocking lay and the Chowk sandstone's bedding from the
+## scans better than from the procedural) the ground sets only, `off` none (no file is read and every material and shader
+## is the one the street had before P2-745, so the A/B is the switch alone). The arrays always hold all 9 layers (the
+## shaders name the ground layers 6 to 8), so `ground` loads the wall scans too but no wall reads them.
 ## With the switch on, the wall sets (WALL_IDS) load on the worker pool, three maps each (albedo sRGB, normal as a
 ## normal map, the packed occlusion, roughness and metal map as linear data), 1024 px a 2 m tile with mipmaps, VRAM
 ## compressed (S3TC: about 2.8 MB a set), and become three Texture2DArrays, one layer per set in WALL_IDS order. The
@@ -79,19 +82,41 @@ static var missing: Array = []
 static var _t0 := 0
 
 
-## True with `--surfaces=sets` in the user args.
-static func wanted(args: PackedStringArray) -> bool:
+## The switch of `args`: 0 off (`--surfaces=off`), 1 the ground sets only (no arg, the default since P2-796, or
+## `--surfaces=ground`), 2 the wall and ground sets (`--surfaces=sets`).
+static func mode_of(args: PackedStringArray) -> int:
 	for a: String in args:
 		if a.begins_with(ARG):
-			return a.get_slice("=", 1) == "sets"
-	return false
+			var v := a.get_slice("=", 1)
+			return 2 if v == "sets" else (1 if v == "ground" else 0)
+	return 1
 
 
-## The switch of this run (read once).
-static func enabled() -> bool:
+## True with `--surfaces=sets` in the user args (the wall sets).
+static func wanted(args: PackedStringArray) -> bool:
+	return mode_of(args) == 2
+
+
+## The switch of this run (read once), or a test's `force`.
+static func mode() -> int:
 	if _on < 0:
-		_on = 1 if wanted(OS.get_cmdline_user_args()) else 0
-	return _on == 1
+		_on = mode_of(OS.get_cmdline_user_args())
+	return _on
+
+
+## (tests) the switch as if the run had that mode: 0 off, 1 ground, 2 walls and ground.
+static func force(m: int) -> void:
+	_on = m
+
+
+## True when any set loads (the ground sets by default).
+static func enabled() -> bool:
+	return mode() >= 1
+
+
+## True when the walls read the sets (`--surfaces=sets`).
+static func walls() -> bool:
+	return mode() == 2
 
 
 ## The layer pair [main, patches] of a kit's plastered walls.
@@ -270,7 +295,7 @@ static func poll() -> bool:
 ## (with the switch on) an area kit material's sets variant: the module or shell shader with SURF_SETS and the kit's
 ## pair of wall sets; registered for the arrays. Off: the material is left as it is.
 static func kit_material(m: ShaderMaterial, kit: String, shell: bool) -> void:
-	if not enabled():
+	if not walls():
 		return
 	m.set_meta("plain_shader", m.shader)
 	m.set_meta("sets_shader", KIT_SHELL_SHADER if shell else KIT_SHADER)
@@ -322,7 +347,7 @@ static func use_variant(on: bool, lib := true, group := "") -> int:
 
 ## The kit's pair of wall sets on a sets variant material (a shell of another kit's material takes its own kit's pair).
 static func set_kit(m: ShaderMaterial, kit: String) -> void:
-	if not enabled():
+	if not walls():
 		return
 	var p := kit_layers(kit)
 	m.set_shader_parameter("set_wall", Vector2i(int(p[0]), int(p[1])))
@@ -335,7 +360,7 @@ static func set_kit(m: ShaderMaterial, kit: String) -> void:
 static func lib_material(m: ShaderMaterial, kind: int, tone: Color, id := "") -> void:
 	if not enabled():
 		return
-	var l := lib_layer(kind, tone)
+	var l := lib_layer(kind, tone) if walls() else -1
 	var g := int(GROUND_LIB.get(id, -1))
 	if l == -1 and g == -1:
 		return
@@ -380,7 +405,7 @@ static func info() -> Dictionary:
 			ground += 1
 			var sm := m as ShaderMaterial
 			names.append("%s %s %s" % [sm.resource_name, str(sm.shader.resource_path).get_file() if sm.shader != null else "-", sm.get_shader_parameter("sets_on")])
-	return {"on": enabled(), "loaded": albedo != null, "pending": _task >= 0, "layers": IDS.size() if albedo != null else 0, "ground": ground, "groundMaterials": names,
+	return {"on": enabled(), "walls": walls(), "mode": ["off", "ground", "sets"][mode()], "loaded": albedo != null, "pending": _task >= 0, "layers": IDS.size() if albedo != null else 0, "ground": ground, "groundMaterials": names,
 		"loadMs": load_ms, "mb": snappedf(bytes / 1048576.0, 0.01), "missing": missing, "materials": _mats.size()}
 
 

@@ -96,8 +96,10 @@ vec3 flagged(vec2 p, vec2 size, vec3 a, vec3 b, vec3 jcol, float grain_tile, vec
 	jm = fl.x;
 	float pf = lib_piece_fade(size, fw);
 	vec3 c = mix(a, b, mix(0.5 + (fb(p * 0.9 / size.x + 3.0) - 0.5) * 0.8, fl.y, pf));
-	vec4 t = layer(p, grain_tile, L_CONCRETE);
-	c *= 0.82 + t.r * 0.36;
+	// (P2-796, ground bench g5: the concrete layer at a 2.4 to 3 m tile read as soft camouflage blotches across the flags)
+	// the stone's grain at a third of the tile and a light hand; the flags' own tones carry the variation
+	vec4 t = layer(p, grain_tile * 0.33, L_CONCRETE);
+	c *= 0.91 + t.r * 0.18;
 	return mix(c, jcol, fl.x * 0.8);
 }
 
@@ -114,9 +116,11 @@ vec3 paver_col(vec2 p, float red, float near, vec2 fw, out float jm) {
 	jm = pv.x;
 	float pf = lib_piece_fade(vec2(0.22, 0.11), fw);
 	vec3 grey = mix(lin(vec3(0.6, 0.59, 0.56)), lin(vec3(0.5, 0.49, 0.47)), pv.y);
-	vec3 rd = mix(lin(vec3(0.6, 0.45, 0.4)), lin(vec3(0.52, 0.37, 0.33)), pv.y);
+	// (P2-796, ground bench g1: one saturated brick red where Street View 03 of the market walk reads a dusty grey-red) the
+	// red pavers faded and dusted toward the grey ones
+	vec3 rd = mix(lin(vec3(0.6, 0.5, 0.46)), lin(vec3(0.53, 0.43, 0.4)), pv.y);
 	vec3 c = mix(grey, rd, red);
-	vec3 even = mix(lin(vec3(0.55, 0.54, 0.51)), lin(vec3(0.56, 0.41, 0.36)), red);
+	vec3 even = mix(lin(vec3(0.55, 0.54, 0.51)), lin(vec3(0.565, 0.465, 0.43)), red);
 	c = mix(even, c, near * pf);
 	// where the stones blur together the eye still reads an uneven lay: a soft mottle a few stones across (mipped noise)
 	c *= 1.0 + ((fb(p * 2.3 + 5.0) - 0.5) * 0.1 + (fb(p * 0.6 + 9.0) - 0.5) * 0.12) * (1.0 - pf);
@@ -303,7 +307,7 @@ void fragment() {
 		// the footway's interlocking pavers from the scan (not a court's or the cement tiles' lay), on the even tone
 		if (ss_near > 0.0 && surface == 2 && code != 6) {
 			ss_f = ss_near;
-			vec3 even = mix(lin(vec3(0.55, 0.54, 0.51)), lin(vec3(0.56, 0.41, 0.36)), band) * (0.88 + mid * 0.24);
+			vec3 even = mix(lin(vec3(0.55, 0.54, 0.51)), lin(vec3(0.565, 0.465, 0.43)), band) * (0.88 + mid * 0.24);
 			col = mix(col, gc_set(7, xz, ss_dx, ss_dy, even, 0.5, ss_nts, ss_orm), ss_f);
 			jm *= 1.0 - ss_f;
 		}
@@ -414,13 +418,15 @@ void fragment() {
 		float pfw = lib_piece_fade(vec2(0.6, 0.6), gfw);
 		float pfc = lib_piece_fade(vec2(0.6, 1.2), gfw);
 		// each slab its own stone within one quarry's range, a pale one now and then (their mean once a slab is small)
-		vec3 red_a = lin(vec3(0.66, 0.5, 0.46));
-		vec3 red_b = lin(vec3(0.61, 0.46, 0.42));
-		vec3 pale = lin(vec3(0.7, 0.6, 0.56));
+		// (P2-796, ground bench g4: one pink tan, sRGB 203 152 115 at 1.5 m, where owner photo 157 reads grey pink under a
+		// dust film) the quarry's range greyer and a little darker
+		vec3 red_a = lin(vec3(0.63, 0.53, 0.5));
+		vec3 red_b = lin(vec3(0.58, 0.49, 0.46));
+		vec3 pale = lin(vec3(0.68, 0.62, 0.59));
 		vec3 cw = mix(mix(red_a, red_b, h12(pw.zw + 3.0)), pale, step(0.86, h12(pw.zw + 9.0)) * 0.35);
 		cw = mix(mix(red_a, red_b, 0.5), cw, pfw);
-		vec3 cc = mix(mix(lin(vec3(0.67, 0.56, 0.52)), lin(vec3(0.62, 0.51, 0.48)), h12(pc.zw + 5.0)), pale, step(0.84, h12(pc.zw + 11.0)) * 0.3);
-		cc = mix(lin(vec3(0.645, 0.535, 0.5)), cc, pfc);
+		vec3 cc = mix(mix(lin(vec3(0.64, 0.57, 0.54)), lin(vec3(0.6, 0.53, 0.5)), h12(pc.zw + 5.0)), pale, step(0.84, h12(pc.zw + 11.0)) * 0.3);
+		cc = mix(lin(vec3(0.62, 0.55, 0.52)), cc, pfc);
 		// wheel and foot wear: a grey-pink polish in soft lanes along the street, never a straight stripe
 		float polish = smoothstep(0.35, 0.75, fb(xz * vec2(0.05, 0.35) + 13.0)) * (1.0 - walk);
 		cc = mix(cc, lin(vec3(0.6, 0.56, 0.54)) * (0.94 + mid * 0.1), polish * 0.4);
@@ -430,15 +436,16 @@ void fragment() {
 		// the red sandstone paving from the scan on the two lays' even tones (the slabs and joints are the scan's)
 		if (ss_near > 0.0) {
 			ss_f = ss_near;
-			vec3 cc_even = mix(lin(vec3(0.645, 0.535, 0.5)), lin(vec3(0.6, 0.56, 0.54)) * (0.94 + mid * 0.1), polish * 0.4);
+			vec3 cc_even = mix(lin(vec3(0.62, 0.55, 0.52)), lin(vec3(0.6, 0.56, 0.54)) * (0.94 + mid * 0.1), polish * 0.4);
 			vec3 even = mix(cc_even, mix(red_a, red_b, 0.5), walk);
 			col = mix(col, gc_set(8, xz, ss_dx, ss_dy, even, 0.5, ss_nts, ss_orm), ss_f);
 			jm *= 1.0 - ss_f;
 		}
 #endif
 		// the stone's own grain: small pale and dark flecks, a soft mottle a slab or two across
-		vec4 t = layer(xz, 3.0, L_CONCRETE);
-		col *= 0.88 + t.r * 0.24;
+		// (P2-796, g4: the concrete layer at a 3 m tile read as camouflage or granite blotches) a finer, lighter grain
+		vec4 t = layer(xz, 1.0, L_CONCRETE);
+		col *= 0.93 + t.r * 0.14;
 		col *= 1.0 + (fb(xz * 0.8 + 3.0) - 0.5) * 0.1;
 		// (round 2, the close audit read the Chowk cover on open ground at 1.5 to 3 m as one tone: near detail 0.007 to
 		// 0.009 against 0.011) the sandstone's own grain within a few metres: fine pale and dark grains a few mm across,

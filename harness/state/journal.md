@@ -2225,3 +2225,29 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-03 16:11 [P2-820] added: Checkpoint red: bench.test.mjs sheet layout needs a gitignored owner photo in the fixture (type bug)
 - 2026-12-03 16:13 [P2-820] done: Bench fixtures point at a tracked dated photo; bench.test.mjs 16 of 16 in a snapshot without owner photos.
 - 2026-12-03 16:18 [P2-803] done: people.json: 5 Delhi people on real crowd rows beside dated Commons photos, standing and walking, 1.5, 3, 10 m by day and night; fault lists in ELEMENT_FINISH_PLAN.md 6; 20 punch rows attached (13 samples, 7 rollout). Independent before score: crowd_man_a 5.75, crowd_woman_a 5.38, every wear line 3.5 (spotless satin cloth, night light flat). bench vitest 19 of 19.
+- 2026-12-03 16:18 [P2-804] start (attempt 1): Kurta and pyjama to the bar on the people bench (P2-712 run 4: hip roll, chest points, slit edges, folds, crowd rig budget)
+- 2026-12-03 16:23 [P2-821] added: Checkpoint red: asset_library.test.mjs still expects the hair rows P2-762 dropped (hair_m_slick, 58 crowd kinds) (type bug)
+- 2026-12-03 16:24 [P2-821] done: Catalog count 322, asset library resynced without the two dropped hair rows, test on a worn style; vitest 47 of 47.
+- 2026-12-03 16:31 [P2-796] partial: Critic: material 6 and detail 5 to 6 on g1, g2, g3, g5 (7 on g4 only); g5 grid at 10 m; g4 kerb UV stretch. Element plan: leftovers go to the bench-to-bar task P2-801 (follow-up P2-801, lane main)
+- 2026-12-03 16:32 [P2-797] start (attempt 1): Ground wear and dirt on the bench: dust in the joints, paan, oil, patches, litter and kerb wear
+- 2026-12-03 16:49 [P2-819] moved P2 -> P2, priority 1
+- 2026-12-03 17:06 [P2-797] failed attempt 1: Critic round 1: wear 4 to 5 (needs 7). Flat hard-edged dark blot at g1 1.5 m night (sticker look) and pale ellipse spots on the kerb strip; no grey dust packed in joints or at the kerb foot (g1, g2, g4); no paan; little litter; g3 wheel paths, patches and oil too faint; g5 spotless. Round 2 builds on branch task/P2-797-ground-wear (497f3ae1f). Report harness/reports/critic/P2-797.md in lane2.
+- 2026-12-03 17:07 [P2-819] start (attempt 1): Two Godot tests fail on main: test_streaming build_and_dispose (no far meshes) and test_area_kits golden_market_fronts (resource_path on Nil)
+- 2026-12-03 17:07 [P2-804] failed attempt 1: Critic round 1: crowd_man_a 6.31 (5.75 before), wear 4. Blocker: bright hard-edged ladder-like pale patches on the forearm at 1.5 m front and side (kf_d1p5_day, ksw_d1p5_day): the pale-fragment fault moved to the sleeve. Folds at waist, elbows and back too faint in day light; satin sheen at the shoulder; hem and sandal dust does not read. Round 2 on branch task/P2-804-kurta-pyjama; report harness/reports/critic/P2-804.json.
+- 2026-12-03 17:07 [P2-804] start (attempt 2): Kurta and pyjama to the bar on the people bench (P2-712 run 4: hip roll, chest points, slit edges, folds, crowd rig budget)
+- 2026-12-03 17:12 mentor message mmx7hiswa handled (triage answer): Two builders: kurta and pyjama round 2 (people) and the two failing Godot tests (street). Ground wear round 2 is next. Details in the terminal.
+- 2026-12-03 17:13 replan RP-167 from note mmx7hjsrw: applied: Full npm test before every merge; look builders self-score against the critic's list and the photo before reporting; wear from CC0 scans and decals, not shader noise (decisions.md 2026-12-03)
+- 2026-12-03 17:13 mentor message mmx7hjsrw handled (triage direction): Fair. Most rounds failed because builders faked dust and wear with shader noise and judged loosely, and I broke main 3 times by merging on partial tests. Changes applied now; details in the terminal.
+- 2026-12-03 17:18 replan RP-168 from note mmx7hq4h3: open
+- 2026-12-03 17:18 mentor message mmx7hq4h3 handled (triage direction): Fable analysis running now: how studios build cities (Watch Dogs 2 first), our pipeline beside it, why the past audits did not fix it, and a plan. No new look work starts until you have read it.
+- 2026-12-03 17:39 mentor message mmx7ihar9 handled (triage answer): Recorded; the replan applies it.
+- 2026-12-03 17:39 mentor message mmx7ihfjp handled (triage answer): Recorded; the replan applies it.
+- 2026-12-03 17:39 mentor message mmx7ihjc9 handled (triage answer): Recorded; the replan applies it.
+- 2026-12-03 17:39 mentor message mmx7ihmrr handled (triage answer): Recorded; the replan applies it.
+- 2026-12-03 17:41 replan RP-169 from note mmx7ikkir: applied: RP-168 trial area: Connaught Place (owner 2026-12-03)
+- 2026-12-03 17:41 mentor message mmx7ikkir handled (triage direction): Trial area set to Connaught Place; the planner is told now.
+- 2026-12-03 17:42 replan RP-170 from note mmx7il6xi: applied: Mode THREE LANES (CP trial, Blender, people) in project rules and decisions.md
+- 2026-12-03 17:42 mentor message mmx7il6xi handled (triage direction): Yes: a third lane runs the Blender list in parallel, bake path first, then street props, fronts, vehicles, trees and landmarks. The planner is writing it into the plan.
+- 2026-12-03 17:43 replan RP-171 from note mmx7in03o: applied: RP-168 replan widened: 50 ordered tasks with blocker removal, prune code-built look tasks
+- 2026-12-03 17:43 mentor message mmx7in03o handled (triage direction): The planner now writes the next 50 tasks in order across the three lanes, blockers first, and skips the code-built look tasks the new pipeline replaces. I will show you the list.
+- 2026-12-03 17:46 mentor message mmx7ip81a handled (triage answer): Saved: six rules in OWNER_EYE.md and rules.json (every look brief now carries them), the mode line in the project rules, decisions.md, and my own memory. Pushed to main.

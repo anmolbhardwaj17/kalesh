@@ -2107,6 +2107,61 @@
           "P2-793"
         ]
       }
+    },
+    {
+      "id": "RP-167",
+      "msg": "mmx7hjsrw",
+      "text": "becasue we planned a way to work on system which can progress much fadter but i dont see it happening, we are too slow in building and still amke erroes, whats the point of verifuer if it still fails,",
+      "at": "2026-12-03T11:43:01.593Z",
+      "status": "done",
+      "done": {
+        "at": "2026-12-03T11:43:01.593Z",
+        "by": "orchestrator",
+        "note": "Full npm test before every merge; look builders self-score against the critic's list and the photo before reporting; wear from CC0 scans and decals, not shader noise (decisions.md 2026-12-03)"
+      }
+    },
+    {
+      "id": "RP-168",
+      "msg": "mmx7hq4h3",
+      "text": "Hold new look work until the Fable city pipeline analysis (harness/design/audits/2026-12-03_CITY_PIPELINE_ANALYSIS.md) is read by the owner; then replan the golden street and the asset pipeline from it (standalone assets with built-in wear, checked in a light rig, placed by rules, one check in place; Watch Dogs 2 bar; aerial life).",
+      "at": "2026-12-03T11:48:29.505Z",
+      "status": "open"
+    },
+    {
+      "id": "RP-169",
+      "msg": "mmx7ikkir",
+      "text": "connaught place",
+      "at": "2026-12-03T12:11:27.289Z",
+      "status": "done",
+      "done": {
+        "at": "2026-12-03T12:11:27.289Z",
+        "by": "orchestrator",
+        "note": "RP-168 trial area: Connaught Place (owner 2026-12-03)"
+      }
+    },
+    {
+      "id": "RP-170",
+      "msg": "mmx7il6xi",
+      "text": "also we have to start that blender list on parallel, because if we are doing anything th big game dont do then its a problem man, later on quality will not match",
+      "at": "2026-12-03T12:12:14.330Z",
+      "status": "done",
+      "done": {
+        "at": "2026-12-03T12:12:14.330Z",
+        "by": "orchestrator",
+        "note": "Mode THREE LANES (CP trial, Blender, people) in project rules and decisions.md"
+      }
+    },
+    {
+      "id": "RP-171",
+      "msg": "mmx7in03o",
+      "text": "also now make a tasks list based on this in order for atleats next 50 taks so we can work on those then also it should be in a way that blockers also keeps on getting removed and other taks which ere made becasue of code based things and will be replace,remove them now those tasks are not needed ...",
+      "at": "2026-12-03T12:13:35.094Z",
+      "status": "done",
+      "done": {
+        "at": "2026-12-03T12:13:35.094Z",
+        "by": "orchestrator",
+        "note": "RP-168 replan widened: 50 ordered tasks with blocker removal, prune code-built look tasks"
+      }
     }
   ]
 }

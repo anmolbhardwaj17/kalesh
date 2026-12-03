@@ -371,7 +371,10 @@ void fragment() {
 			float d2 = lib_hash(pc.zw + 41.0);
 			// (a monument's blocks differ by a few percent only: a tone per block read as a patchwork, P2-083 step 2)
 			col = mix(base, base2, coursed ? 0.5 + (pc.y - 0.5) * 0.35 * pf : mix(0.5, pc.y, pf));
-			col *= 0.9 + (lib_vn(p * 7.0) - 0.5) * 0.16 * near + (mid - 0.5) * 0.14;
+			// (P2-796, ground bench g5: the 7 per metre noise read as a soft camouflage blotch over the forecourt flags at
+			// 1.5 m) a laid floor of dressed stone (not coursed) takes a finer, lighter grain: sand grains, not clouds
+			float gstone = (kd == 2 && !coursed) ? (lib_vn(p * 7.0) - 0.5) * 0.06 + (lib_vn(p * 29.0 + 3.0) - 0.5) * 0.1 : (lib_vn(p * 7.0) - 0.5) * 0.16;
+			col *= 0.9 + gstone * near + (mid - 0.5) * 0.14;
 			if (kd == 2) {
 				col *= 0.94 + 0.12 * lib_fbm(vec2(p.x * 0.8, p.y * 6.0) + mix(4.5, pc.y * 9.0, pf));
 			}
