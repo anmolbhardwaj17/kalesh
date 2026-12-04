@@ -15,6 +15,8 @@ const GAP_M := 1.6
 const STILL_GAP_M := 2.0
 ## A body farther ahead than this is not looked at, metres.
 const LOOK_M := 24.0
+## (P2-1013) Headings closer than this cosine (about 14 degrees) are one way, never a meeting of paths (free_ahead merge).
+const MERGE_C := 0.97
 ## Lanes narrower than this are shared by both directions: a body keeps left in them.
 const NARROW_M := 4.0
 
@@ -121,8 +123,12 @@ static func grid(bodies: Array, cell: float) -> Dictionary:
 ## and index -1 when none. A body is in the way when its footprint reaches within SIDE_M of i's path. Where the
 ## paths cross (headings over about 45 degrees apart), the one with farther to go to the crossing gives way and stops
 ## before the other's path; the nearer one goes on. Bodies coming the other way pass by (keep left does the rest).
-## `shift` scans from that many metres to i's left (P2-546: where a body moving over is headed).
-static func free_ahead(i: int, bodies: Array, g: Dictionary, cell: float, shift := 0.0) -> Vector2:
+## `shift` scans from that many metres to i's left (P2-546: where a body moving over is headed). (P2-1013) `merge`
+## (the live ring, whose junctions have no signals): two bodies going nearly the same way (under 45 degrees apart,
+## over MERGE_DEG) whose paths meet, one of them on a junction path, also give way by the crossing rule (the
+## nearer goes first), each body's own width counted along the shallow cut; before it two such paths met side by
+## side (a bus and a two-wheeler 0.5 m inside each other on the frame, an auto and a two-wheeler 0.85 m at CP).
+static func free_ahead(i: int, bodies: Array, g: Dictionary, cell: float, shift := 0.0, merge := false) -> Vector2:
 	var A: Dictionary = bodies[i]
 	if not bool(A.vis):
 		return Vector2(INF, -1.0)
@@ -179,7 +185,10 @@ static func free_ahead(i: int, bodies: Array, g: Dictionary, cell: float, shift 
 				var ext_fwd := bhl * ca + bhw * sa
 				var side := r.dot(al)
 				var room := INF
-				if ca < 0.7 and not still:
+				# (P2-1013) a shallow meeting of two paths (merge): judged as a crossing while the bodies are apart
+				var shallow := merge and not still and c >= 0.7 and c < MERGE_C and absf(side) >= ahw + ext_side + SIDE_M \
+					and (bool(A.get("jx", false)) or bool(B.get("jx", false)))
+				if (ca < 0.7 or shallow) and not still:
 					# crossing paths: distances along each heading to where the centre lines meet
 					var den := af.x * bf.z - af.z * bf.x
 					if absf(den) < 1e-4:
@@ -189,9 +198,16 @@ static func free_ahead(i: int, bodies: Array, g: Dictionary, cell: float, shift 
 					# room before A's front reaches B's path, and before B's front reaches A's path
 					var ra := ta - ahl - (bhw / maxf(sa, 0.3)) - SIDE_M
 					var rb := tb - bhl - (ahw / maxf(sa, 0.3)) - SIDE_M
+					# a shallow cut: each body's corner reaches the other's path its own half width / tan earlier, and
+					# the one past the meeting holds its path until its tail is clear of the other's band
+					var past := -bhl - ahw - SIDE_M
+					if shallow:
+						ra -= ahw * ca / maxf(sa, 0.3)
+						rb -= bhw * ca / maxf(sa, 0.3)
+						past = -bhl - (ahw + bhw) * ca / maxf(sa, 0.3) - SIDE_M
 					if absf(side) < ahw + ext_side + SIDE_M:
 						room = fwd - ahl - ext_fwd
-					elif ta > 0.0 and ta < 20.0 and tb > -bhl - ahw - SIDE_M and tb < 20.0:
+					elif ta > 0.0 and ta < 20.0 and tb > past and tb < 20.0:
 						# both headed for the crossing: whoever is farther from it (in its own room) gives way;
 						# one already over the line goes on
 						var a_first := ra <= 0.0 and rb > 0.0

@@ -22,12 +22,12 @@ const SLIDE_JUMP_M := 3.0
 ## A new audit: {ticks, checks, bad, badList, entries: {mode: n}, closedToCars: {kind or mode: n}, spawned: {mode: n},
 ## putDown, overlapTicks, overlapMax, overlapList, offLane, offList, laneChanges, despawned: {why: n}, popIn, popOut,
 ## stuck, stuckList (P2-788: who stood and what held it), horns: {why: n}, kinds: {kind: n}, maxSpeed: {kind: m/s},
-## turns: {"path kind": n}, slides, slideMaxM, slideList}.
+## turns: {"path kind": n}, slides, slideMaxM, slideList, jxSameWay, jxSameWayMax (P2-1013)}.
 static func fresh() -> Dictionary:
 	return {"ticks": 0, "checks": 0, "bad": 0, "badList": [], "entries": {}, "closedToCars": {}, "spawned": {}, "putDown": 0,
 		"overlapTicks": 0, "overlapMax": 0.0, "overlapList": [], "offLane": 0, "offList": [], "laneChanges": 0,
 		"despawned": {}, "popIn": 0, "popOut": 0, "stuck": 0, "stuckList": [], "horns": {}, "kinds": {}, "maxSpeed": {}, "turns": {},
-		"slides": 0, "slideMaxM": 0.0, "slideList": []}
+		"slides": 0, "slideMaxM": 0.0, "slideList": [], "jxSameWay": 0, "jxSameWayMax": 0.0}
 
 
 ## The checks of an agent on its piece: the piece is one its mode may use (apart from the chooser), now and then that
@@ -84,6 +84,19 @@ static func overlaps(t: Node, n: int) -> void:
 	audit.overlapTicks += 1
 	for h: Array in hits:
 		audit.overlapMax = maxf(float(audit.overlapMax), float(h[2]))
+		# (P2-1013) two bodies going the same way (headings under 120 degrees apart) over 0.1 m inside each other (boxes
+		# shrunk 0.1 m a side) with one of them on a junction path where there is no signal (the rings have none): by check
+		var A0: Dictionary = t.bodies[int(h[0])]
+		var B0: Dictionary = t.bodies[int(h[1])]
+		if t.zone == null and float(h[2]) > 0.1 and (bool(A0.get("jx", false)) or bool(B0.get("jx", false))) and (A0.get("hd", A0.f) as Vector3).dot(B0.get("hd", B0.f)) > -0.5:
+			audit.jxSameWay = int(audit.get("jxSameWay", 0)) + 1
+			audit.jxSameWayMax = maxf(float(audit.get("jxSameWayMax", 0.0)), snappedf(float(h[2]), 0.01))
+			var jl: Array = audit.get("jxList", [])
+			if jl.size() < 6:
+				jl.append({"a": A0.get("kind", "player"), "b": B0.get("kind", "player"), "m": snappedf(float(h[2]), 0.01), "pieces": [A0.get("piece", ""), B0.get("piece", "")],
+					"v": [snappedf(float(A0.get("speed", 0.0)), 0.1), snappedf(float(B0.get("speed", 0.0)), 0.1)], "still": [A0.has("still"), B0.has("still")],
+					"at": [_xz(A0.get("dp", A0.p)), _xz(B0.get("dp", B0.p))], "head": [_xz(A0.get("hd", A0.f)), _xz(B0.get("hd", B0.f))], "t": snappedf(float(t.now), 0.1)})
+				audit["jxList"] = jl
 		if (audit.overlapList as Array).size() < 10:
 			var A: Dictionary = t.bodies[int(h[0])]
 			var B: Dictionary = t.bodies[int(h[1])]

@@ -305,7 +305,7 @@ func _tick(dt: float) -> void:
 	bodies.append_array(agents)
 	# the player is a body too (traffic waits behind the player's vehicle or for a person on the road), and so is a
 	# vehicle nobody drives (P2-576: the car the player left in a lane); they are never stepped here
-	PlayerBodies.append(bodies, get_tree())
+	PlayerBodies.append(bodies, get_tree(), opts.has("live"))
 	var fresh := _dirty or int(audit.ticks) % GRID_EVERY == 0 or bodies.size() != _grid_n
 	_dirty = false
 	if fresh:
@@ -404,10 +404,14 @@ func _think(a: Dictionary, i: int, dt: float, focus: Vector3) -> bool:
 	a["lead_v"] = lead_v
 	a["free"] = minf(free, hold + GAP_M)
 	a["cruise"] = cruise
-	if zone == null:
-		return Live.looked(self, a, focus) if opts.has("live") else not Ring.stuck(self, a, focus)
-	a["far"] = Vector2((a.p as Vector3).x - focus.x, (a.p as Vector3).z - focus.z).length() > FAR_M
-	Audit.agent(self, a, p)
+	if zone == null and not opts.has("live"):
+		return not Ring.stuck(self, a, focus)
+	# (P2-1013) the live ring: its own far flag and stuck watch, then the zone's habits (moving over past a body that stands)
+	if zone == null and not Live.looked(self, a, focus):
+		return false
+	if zone != null:
+		a["far"] = Vector2((a.p as Vector3).x - focus.x, (a.p as Vector3).z - focus.z).length() > FAR_M
+		Audit.agent(self, a, p)
 	Habits.step(self, a, i, p, dt, int(fr.y), cruise, float(a.free) - GAP_M < maxf(2.0, cruise * HEADWAY_S + 2.0))
 	Indicators.think(self, a, p)
 	return not a.has("dead")
@@ -445,6 +449,7 @@ func _move(a: Dictionary, i: int, dt: float) -> void:
 	a.free = free - step + float(a.get("lead_v", 0.0)) * dt
 	if zone != null:
 		zone.count(a, s0)
+	if zone != null or opts.has("live"):
 		Habits.slide(self, a, i, dt)
 	while float(a.s) > float(p.length):
 		var nx := str(a.nxt) if str(a.nxt) != "" and not lanes.piece(str(a.nxt)).is_empty() else choose_next(a, p)
@@ -579,6 +584,7 @@ func place(a: Dictionary, p: Dictionary) -> void:
 	a.f = flat
 	a.l = left
 	a.vis = true
+	a["jx"] = str(p.kind) == "path"
 	(a.node as Node3D).global_transform = Habits.pose(a, dir, pos)
 	Solid.put(a.node, bool(a.far))
 

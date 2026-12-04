@@ -1354,3 +1354,7 @@ Decision: the intake writes a Blender-made model as `<kind>_baked.glb` next to t
 ## 2026-12-04 P2-958 traffic ring 1 (W8)
 - The live ring is a third run mode of the one traffic node (traffic_live.gd), not a second traffic system: one agent list, so it yields to a zone near the player (--traffic=on) and keeps out of both zone circles (pd01, pd02). Why: two lists would need two scans of each other's bodies; the golden zones stay unchanged.
 - Density is vehicles per km of lane piece by road class within 190 m, capped at 56 (ring.json); put down only outside the camera's view or past 150 m (the zone's own popIn line), taken out only out of sight past 240 m. Why: measured in view at CP and the Ring Road; 300 m spread 36 agents too thin (1 in view).
+
+## 2026-12-04 P2-1013 traffic ring 1 round 2
+- The live ring reuses the zone habits (moving over, edging round a still body, indicators) instead of a ring-only pass rule: one behaviour for every traffic, already tested on the golden street. The zones are untouched: the new rules (the player's standing car as a still body, shallow path meetings giving way) run only with the live ring, so golden_pd01 keeps its behaviour.
+- The frame site moved to a new pin (frame_ring_road_isbt, Ring Road trunk mid-block) instead of moving kashmere_gate_isbt, which the grey drive and its routes start from.

@@ -26,6 +26,8 @@ const STAND_V := 0.3
 const GAP_M := 1.6
 ## How many pieces ahead a turn is checked for a dead end (next_of).
 const DEPTH := 4
+## (P2-1013) A vehicle nobody drives this near a piece's start blocks that way on (next_of), metres.
+const BLOCK_M := 20.0
 
 static var _cfg := {}
 
@@ -319,18 +321,21 @@ static func info(t: Node) -> Dictionary:
 
 ## The piece an agent takes after p (traffic.gd choose_next in the live ring): one its mode may use that does not run
 ## into a dead end within DEPTH pieces (a piece of a tile not loaded counts as a way on), straight ahead three times as
-## likely as a turn. "" when there is none.
+## likely as a turn. (P2-1013) A way whose first BLOCK_M (past a junction path, on the lane it leads into) holds a
+## vehicle nobody drives, the player's parked car among them, is taken only when no other is open: a junction path
+## leaves no room to go round it (a two-wheeler stood 91 s on one behind the player's car in P2-958). "" when none.
 static func next_of(t: Node, a: Dictionary, p: Dictionary) -> String:
 	var mode := str(a.mode)
 	var e := TG.dir(p.pts, true)
 	var ids: Array = []
 	var weights: Array = []
 	var total := 0.0
+	var stills := _stills(t)
 	for n: Variant in p.next:
 		var q: Dictionary = t.lanes.piece(str(n))
 		if q.is_empty() or not LaneRouter.usable(q, mode) or (q.pts as PackedVector3Array).size() < 2 or not _goes_on(t, q, mode, DEPTH):
 			continue
-		var w := 3.0 if e.dot(TG.dir(q.pts, false)) > 0.9 else 1.0
+		var w := (3.0 if e.dot(TG.dir(q.pts, false)) > 0.9 else 1.0) * (0.001 if _blocked(t, q, stills) else 1.0)
 		ids.append(str(n))
 		weights.append(w)
 		total += w
@@ -342,6 +347,31 @@ static func next_of(t: Node, a: Dictionary, p: Dictionary) -> String:
 		if r <= 0.0:
 			return ids[j]
 	return ids[ids.size() - 1]
+
+
+## The vehicles nobody drives among the traffic's bodies (traffic_player.gd appends them after the agents).
+static func _stills(t: Node) -> Array:
+	var out := []
+	for j in range((t.bodies as Array).size() - 1, -1, -1):
+		var b: Dictionary = t.bodies[j]
+		if b.has("k"):
+			break
+		if b.has("still"):
+			out.append(b)
+	return out
+
+
+## True when a vehicle nobody drives stands across piece q within BLOCK_M of its start or, q being a junction path, on
+## the first BLOCK_M of a lane it leads into.
+static func _blocked(t: Node, q: Dictionary, stills: Array) -> bool:
+	for b: Dictionary in stills:
+		var bp: Vector3 = b.p
+		for id: Variant in [q.id] + ((q.next as Array) if str(q.kind) == "path" else []):
+			var c: Dictionary = t.lanes.closest_on(str(id), bp.x, bp.y, bp.z, 3.0)
+			var r: Dictionary = t.lanes.piece(str(id))
+			if not c.is_empty() and float(c.t) < BLOCK_M and float(c.d) < float(r.get("width", 3.0)) * 0.5 + float(b.hw):
+				return true
+	return false
 
 
 ## True when a vehicle of `mode` on piece q has a way on for `depth` more pieces (an unloaded piece counts as one).

@@ -9,6 +9,9 @@
 // junction path for 60 s (live.junctionMaxS); no agent on a piece its mode may not use; no body inside one going its
 // way by over 0.3 m (opposite ways brushing at a junction mouth is reported). Printed: the ring's target and alive
 // count, put down by road class and on frame pieces, the traffic tick ms and the frame (perf) with the machine load. Shots <shot>_a mid watch and <shot>_b at the end.
+// (P2-1013) The live ring moves over past a body that stands (the player's parked car counts as one nobody drives) and
+// gives way where two junction paths meet at a shallow angle; printed: laneChanges, jxSameWay (same-way overlaps on
+// unsignalled junction paths, checks; must be 0) and jxSameWayMax.
 // params: {pin, shot, settle (s, 35), watch (s, 90), reach (m, 120)}
 const S = window.__sim;
 const D = S.D;
@@ -52,6 +55,7 @@ const row = {
   target: live.target, alive: live.alive, pieces: live.pieces, byClass: live.byClass, putDown: au.putDown, despawned: au.despawned,
   popIn: au.popIn, popOut: au.popOut, heldAtEnd: live.held, junctionMaxS: live.junctionMaxS, junctionAt: live.junctionAt, junctionWhy: live.junctionWhy, under: live.under, frame: live.frame,
   bad: au.bad, overlapMax: au.overlapMax, overlapTicks: au.overlapTicks, overlapList: (au.overlapList || []).slice(0, 4), kinds: au.kinds,
+  jxSameWay: au.jxSameWay, jxSameWayMax: au.jxSameWayMax, jxList: au.jxList || [], laneChanges: au.laneChanges, stuckList: (au.stuckList || []).slice(0, 2),
   cost: { tickMs: info.cost.tickMs, tickMsMax: info.cost.tickMsMax, frameP50: perf?.frameMs?.p50, frameP95: perf?.frameMs?.p95, drawCalls: perf?.drawCalls, load: [load0?.avg1, load1?.avg1], cores: load1?.cores },
 };
 S.log('traffic ring', row);
@@ -66,5 +70,8 @@ if (au.bad !== 0) problems.push(`${au.bad} agent ticks on pieces their mode may 
 // junction path's mouth is the lane geometry's (reported, the lane model's follow-up)
 const sameWay = (au.overlapList || []).filter((o) => o.m > 0.3 && o.head && (o.head[0][0] * o.head[1][0] + o.head[0][1] * o.head[1][1]) > -0.5);
 if (sameWay.length) problems.push(`bodies going the same way inside each other by ${Math.max(...sameWay.map((o) => o.m))} m (${sameWay[0].a} and ${sameWay[0].b} on ${sameWay[0].piece})`);
+// (P2-1013) no two bodies going the same way inside each other (over 0.1 m, boxes shrunk 0.1 m a side) where one of
+// them is on a junction path with no signal (the live ring has none): counted by the traffic's audit every check
+if (au.jxSameWay !== 0) problems.push(`same-way overlaps on unsignalled junction paths: ${au.jxSameWay} checks, worst ${au.jxSameWayMax} m`);
 if (problems.length) return S.failed(problems.join('; '));
 return S.ok(row);
