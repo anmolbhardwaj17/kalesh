@@ -2956,3 +2956,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-04 22:15 [P2-1023] start (attempt 1): Backdrop band at night with road light sprites, then the six edge views and the ring cost proved
 - 2026-12-04 22:33 replan RP-181 from note mmx98dbs5: applied: Owner pause 2026-12-04: no builder starts; P2-1023 WIP parked on its branch
 - 2026-12-04 22:33 mentor message mmx98dbs5 handled (triage direction): Paused. P2-1023 stopped and parked as WIP on its branch; the play copy has main (everything merged up to P2-1021). No builder runs until you say go.
+- 2026-12-04 22:33 mentor message mmx98f4ui handled (triage answer): Goal prompt written to harness/design/GOAL_PROMPT.md and pushed to GitHub; copy the box into /goal next time.
