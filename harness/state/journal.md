@@ -2842,3 +2842,5 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-04 05:17 [P2-1011] added: Street lamps part 2: the CP colonnade lamp through the Blender path, and measured foot wear for both lamps (type prop)
 - 2026-12-04 05:17 [P2-1011] tagged: lane blender, look auto
 - 2026-12-04 05:22 mentor message mmx87mivm handled (triage answer): Answered in the terminal: three lanes is the four phase plan signed 2026-12-03 (world, Blender, CP trial); offered to drop to two if he prefers.
+- 2026-12-04 05:31 replan RP-178 from note mmx87wnw8: applied: Mode ONE BUILDER AT A TIME (USAGE LIMIT) on: CP trial builder stopped and P2-1010 parked as WIP; one builder at a time, world lane first then Blender road props, until Anmol says to add more (CLAUDE.md Modes, decisions.md 2026-12-04)
+- 2026-12-04 05:31 mentor message mmx87wnw8 handled (triage direction): Done: one builder at a time until you say to add more. The CP trial was the least important, so it is paused; the world lane keeps the builder, then the Blender props.
