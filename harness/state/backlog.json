@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-04T07:36:16.159Z",
+  "updated": "2026-12-04T07:36:24.292Z",
   "phases": [
     {
       "id": "P0",
@@ -36032,9 +36032,9 @@
         "closedAt": "2026-12-04T07:36:16.159Z",
         "closeSummary": "All three boards in: K8 (13 photos) and K9 (21 photos) in PR #576, K7 (20 photos) in PR #577 via P2-1018. Size sheets and piece lists per family, families.json updated, families.mjs --check current, full npm test green on each branch."
       },
-      "summary": "K8 and K9 boards in harness/design/families/K8.md (13 photos) and K9.md (21 photos), dated Delhi, licence and source listed; size sheets 14 and 12 rows; piece lists; families.json K8 sizes from the board, K9 kiosk row; colours left open for look-dev. Verified: families.mjs --check current, files parse, no em dashes, full npm test green (vitest 3562, Godot ok). Merged PR #576.",
-      "done": "2026-12-04T07:04:44.731Z",
-      "commit": "f11c2a877",
+      "summary": "All three boards in: K8 (13 photos) and K9 (21 photos) in PR #576, K7 (20 photos) in PR #577 via P2-1018. Size sheets and piece lists per family, families.json updated, families.mjs --check current, full npm test green on each branch.",
+      "done": "2026-12-04T07:36:24.276Z",
+      "commit": "b8c583a66",
       "closed": "2026-12-04T07:36:16.159Z"
     },
     {
