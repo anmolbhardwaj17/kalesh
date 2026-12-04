@@ -2949,3 +2949,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-04 19:52 [P2-1030] skipped: Duplicate of P2-1031 (the owner's report triaged as broken); its cause and acceptance are a note on P2-1031.
 - 2026-12-04 19:52 [P2-1031] tagged: lane world, look false
 - 2026-12-04 20:09 mentor message mmx93akbe handled (triage answer): Agreed, it is wrong. Sent to the running P2-1021 builder: the lotus must read as the lotus or come out of the rim; the black wedge rim and the floating pillars get fixed or traced, re-shot at your view.
+- 2026-12-04 21:36 mentor message mmx96ei5h handled (triage answer): One more builder run on the floating far towers before the merge; the view past the edge must be clean too.
