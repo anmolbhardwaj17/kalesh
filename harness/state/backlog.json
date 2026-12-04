@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-04T11:39:57.031Z",
+  "updated": "2026-12-04T11:40:00.911Z",
   "phases": [
     {
       "id": "P0",
@@ -36716,7 +36716,9 @@
       "kind": "bug",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "From P2-621 (2026-12-04): a teleport to connaught_place timed out at 30 s in 1 of 4 plain boots (0 of 3 with the far city off), and city_lod_140 never got its start ring once (start and far ring not ready after 30 s of sim). Likely the same stall: reproduce with bootcost --runs 6 and city_lod_140; pass needs 0 timeouts in 6 boots and city_lod_140 passing its start."
+      ],
       "created": "2026-12-04T10:18:16.502Z",
       "type": "bug",
       "lane": "world",
