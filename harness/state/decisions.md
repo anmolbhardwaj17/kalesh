@@ -1371,3 +1371,8 @@ Decision: the intake writes a Blender-made model as `<kind>_baked.glb` next to t
 
 ## 2026-12-04 P2-954: K3 ground storey 4.5 m, not 4.8 m
 - Measured on the K3 board (RBI gate, Udyog Bhawan square on): office slab ground storeys run 4.0 to 5.0 m. K3 frame masses come out a little lower at the next masses run (P2-475).
+
+## 2026-12-04 P2-1002: K8 and K9 sizes from the boards
+- K8 ground storey 3.1 to 3.4 m: K8-09 shows a 3.0 m storey over a 0.6 m plinth; in K8-01 the first slab is 3.4 to 3.9 m over the lane. k8_shop_room height 3.2 to 3.8 m, width 2.4 to 3.5 m; k8_lane_door height 2.1 to 2.6 m (the steel gates in K8-01). K8 parapet stays 0.8 m (only one roof measured).
+- K9: no size changes (all measured sizes sit inside the rows). k9_ticket_kiosk becomes a security cabin with barricades or an office door in the old wall, 2.5 to 6 m wide, 2.5 to 4 m high (K9-07 shows a cabin, not a ticket booth).
+- K8 and K9 colours unchanged: no photo in calibrated light; left for the look-dev stage.

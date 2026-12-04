@@ -41,7 +41,7 @@ describe('district style catalogue on disk', () => {
   it('a family board has at least 8 dated photos with licence and Commons page, kept per piece in reality_refs (P2-975)', () => {
     const refs = read('harness/data/reality_refs.json').refs;
     const boards = FAMILY_IDS.filter((k) => doc.families[k].board);
-    for (const k of ['K1', 'K2', 'K3', 'K4', 'K5']) expect(boards).toContain(k);
+    for (const k of ['K1', 'K2', 'K3', 'K4', 'K5', 'K8', 'K9']) expect(boards).toContain(k);
     for (const k of boards) {
       const text = fs.readFileSync(doc.families[k].board, 'utf8');
       // photo rows: | K5-01 | 2022-08-16 | CC BY-SA 4.0 | author | what | https://commons.wikimedia.org/wiki/File:... |
