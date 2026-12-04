@@ -209,7 +209,8 @@ func setup(dir: String, build_landmarks := true) -> bool:
 		var legacy := "farcity" in off.split(",")
 		if index.composite_hash != "" and not legacy:
 			# (P2-1019) `--style-off=band` leaves the backdrop band's ground out (the band's cost A/B)
-			far = FarRing.attach(self, FarRing.CITY_DIR, index.composite_hash, core, false, "band" in off.split(","))
+			# (P2-1020) `--style-off=bandblocks` leaves the band's shells, massing and cards out (their cost A/B)
+			far = FarRing.attach(self, FarRing.CITY_DIR, index.composite_hash, core, false, "band" in off.split(","), "bandblocks" in off.split(","))
 		if far == null:
 			FarRing.attach(self, dir, index.bake_hash, core, legacy)
 	StreamCore.BootProfile.part("far")

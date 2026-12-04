@@ -330,6 +330,18 @@ export function farMesh(blocks: Blocks, ground: Ground, spec: LevelSpec, origin:
     // a long rectangle takes ground points along its edges every ground cell, so it follows the land
     groundStrip(m, ground, xa, xb, za, zb, spec.followM, rgb, P);
   }
+  blockMesh(m, blocks, (x, z) => ground.at(x, z), spec, origin, minTallM);
+  return m;
+}
+
+/**
+ * (P2-1020) The building blocks of a Blocks grid added to `m`: height and colour keys, then tops and the walls down to
+ * a lower neighbour or the ground (`groundAt`, world metres). farMesh's blocks, and the backdrop band's (bandblocks.ts).
+ */
+export function blockMesh(m: FarMesh, blocks: Blocks, groundAt: (x: number, z: number) => number, spec: LevelSpec, origin: V3, minTallM = 2.0): void {
+  const [ox, oy, oz] = origin;
+  const P = (x: number, y: number, z: number): V3 => [x - ox, y - oy, z - oz];
+  const ground = { at: groundAt };
   // blocks: height and colour keys, then tops and the walls down to a lower neighbour or the ground
   const g = blocks.grid;
   const step = spec.stepM;
@@ -393,7 +405,6 @@ export function farMesh(blocks: Blocks, ground: Ground, spec: LevelSpec, origin:
       }
     }
   }
-  return m;
 }
 
 /** The kind most of a level ground cell's world cells have (a road wins a tie, so roads stay joined). */

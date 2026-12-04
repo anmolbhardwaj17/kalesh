@@ -19,10 +19,14 @@ import { MASSES, massSolids } from '../areas/masses.ts';
 import { loadWarp } from '../frame/warp.ts';
 import type { WarpFile } from '../frame/warp.ts';
 import { readRingAreas } from '../sources/ringareas.ts';
-import { CLASS_NAMES, CLASS_WATER, ClassGrid, classOfAreas, extendedGameToReal, ringParts, warpFold } from './ring.ts';
+import { CLASS_NAMES, CLASS_SAND, CLASS_WATER, ClassGrid, classOfAreas, extendedGameToReal, ringParts, warpFold } from './ring.ts';
 import type { EdgeRing } from './ring.ts';
 import { bandCells, bandMesh, boundarySegments, classSample, coverage, drawnClass, riverJoin, toKm, toWorld } from './band.ts';
 import type { BandInput, Frame } from './band.ts';
+import { readRingBridges, readRingBuildings } from '../sources/ringbuildings.ts';
+import { AREA_TYPES, AREA_TYPE_NAMES, BAND_SPEC, CARD_KM, MASS_END_KM, MASS_SPEC, SHELL_KM, TypeGrid, bandBlockMesh, blockCoverage, bridgeDecks, cardMesh, deckMesh, extendedRealToGame, massBlocks, massCells, placeFootprints, shellBlocks } from './bandblocks.ts';
+import type { Deck } from './bandblocks.ts';
+import { bucketRgb, colourBucket, emptyMesh } from './farlod.ts';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 const SKY_CELL = 1000;
@@ -116,6 +120,8 @@ function main(): void {
   fs.mkdirSync(path.join(out, 'shells'), { recursive: true });
   fs.mkdirSync(path.join(out, 'sky'), { recursive: true });
   fs.mkdirSync(path.join(out, 'skirt'), { recursive: true });
+  fs.mkdirSync(path.join(out, 'band'), { recursive: true });
+  fs.mkdirSync(path.join(out, 'mass'), { recursive: true });
   const files: [string, Uint8Array][] = [];
   const write = (rel: string, bytes: Uint8Array): void => {
     fs.writeFileSync(path.join(out, rel), bytes);
@@ -214,6 +220,11 @@ function main(): void {
   };
   // (P2-1019) the composite city: the backdrop band of edge.json with its ground class map; the pilot keeps P2-554's skirt
   let band: Record<string, unknown> | null = null;
+  // (P2-1020) the band's blocks: shells per 250 m tile, massing per 1 km cell, one file of impostor cards
+  const bandShells: Record<string, { bytes: number; tris: number; origin: number[]; cell: string }> = {};
+  const bandMass: Record<string, { bytes: number; tris: number; origin: number[] }> = {};
+  let bandCards: { bytes: number; tris: number; origin: number[]; cards: number } | null = null;
+  let bandBlocks: Record<string, unknown> | null = null;
   const offset = (index as unknown as { offset?: [number, number] }).offset;
   if (composite && offset) {
     const tb = Date.now();
@@ -298,6 +309,102 @@ function main(): void {
     const fold = warpFold(ext, past);
     const counts: Record<string, number> = {};
     for (const g of bc.cells.values()) for (const v of g) if (v) counts[CLASS_NAMES[v] as string] = (counts[CLASS_NAMES[v] as string] ?? 0) + 1;
+    // (P2-1020) the band's blocks from the OSM footprints, through the warp's inverse (held shift past its data)
+    {
+      const tk = Date.now();
+      const r2g = extendedRealToGame((p) => warp.realToGame(p), ext);
+      const { buildings } = readRingBuildings(ROOT);
+      // the area types over the areas' real box, 25 m, the big areas first (a smaller one inside wins)
+      const tg = new TypeGrid(rx0, ry0, RC, Math.ceil((rx1 - rx0) / RC), Math.ceil((ry1 - ry0) / RC));
+      const boxArea = (a: { box: number[] }): number => ((a.box[2] as number) - (a.box[0] as number)) * ((a.box[3] as number) - (a.box[1] as number));
+      for (const a of [...areas].filter((q) => q.type).sort((p, q) => boxArea(q) - boxArea(p))) tg.fill(a.rings, a.type);
+      const bbIn = { frame, parts, polygon: edgeDoc.polygon, map: mapKeys, size, cell: SKY_CELL, groundY: skirtY };
+      const fps = placeFootprints(bbIn, buildings.map((bd) => {
+        const c = bd.ring[0] as [number, number];
+        return { ring: bd.ring, tags: bd.tags, type: tg.at(c) };
+      }), r2g, (p) => warp.realToGame(p));
+      const shells2 = shellBlocks(bbIn, fps);
+      // (section 19.6) the river bridges past the edge as deck masses, in the shell tile or massing cell of their middle
+      const decks = bridgeDecks(bbIn, readRingBridges(ROOT), r2g, (p) => { const c = cg.at(p); return c === CLASS_WATER || c === CLASS_SAND; });
+      const deckRgb = bucketRgb(colourBucket(0x737373));
+      const deckAt = (unit: number): Map<string, Deck[]> => {
+        const mp = new Map<string, Deck[]>();
+        for (const d of decks) {
+          if ((unit === size) !== (d.zone === 'shell')) continue;
+          const k = `${Math.floor((d.a[0] + d.b[0]) / 2 / unit)}_${Math.floor((d.a[1] + d.b[1]) / 2 / unit)}`;
+          if (!mp.has(k)) mp.set(k, []);
+          (mp.get(k) as Deck[]).push(d);
+        }
+        return mp;
+      };
+      const shellDecks = deckAt(size), massDecks = deckAt(SKY_CELL);
+      let sTris = 0, sBytes = 0;
+      for (const k of [...new Set([...shells2.keys(), ...shellDecks.keys()])].sort()) {
+        const [tx, tz] = k.split('_').map(Number) as [number, number];
+        const bl = shells2.get(k);
+        const origin: [number, number, number] = [tx * size, Math.round(skirtY((tx + 0.5) * size, (tz + 0.5) * size)), tz * size];
+        const m = bl ? bandBlockMesh(bl, skirtY, BAND_SPEC, origin) : emptyMesh();
+        for (const d of shellDecks.get(k) ?? []) deckMesh(m, d, skirtY, origin, deckRgb);
+        if (m.idx.length === 0) continue;
+        const bytes = encodeKFL1(m, origin);
+        write(`band/${k}.kfl`, bytes);
+        bandShells[k] = { bytes: bytes.length, tris: m.idx.length / 3, origin, cell: `${Math.floor((tx * size) / SKY_CELL)}_${Math.floor((tz * size) / SKY_CELL)}` };
+        sTris += m.idx.length / 3; sBytes += bytes.length;
+      }
+      const mc = massCells(bbIn, fps);
+      let mTris = 0, mBytes = 0;
+      const cards = emptyMesh();
+      let nCards = 0;
+      // the cards' origin: the middle of the band's cells, the lowest skirt cell origin
+      const keys = [...new Set([...mc.cells.keys(), ...massDecks.keys()])].sort();
+      const cxs = keys.map((k) => Number(k.split('_')[0])), czs = keys.map((k) => Number(k.split('_')[1]));
+      const cOrigin: [number, number, number] = [Math.round(((Math.min(...cxs) + Math.max(...cxs) + 1) * SKY_CELL) / 2), Math.min(...Object.values(skirt).map((q) => q.origin[1] as number)), Math.round(((Math.min(...czs) + Math.max(...czs) + 1) * SKY_CELL) / 2)];
+      for (const k of keys) {
+        const [cx, cz] = k.split('_').map(Number) as [number, number];
+        const mb = massBlocks(bbIn, mc, k, 'mass');
+        if (mb || massDecks.has(k)) {
+          const origin: [number, number, number] = [cx * SKY_CELL, Math.round(skirtY((cx + 0.5) * SKY_CELL, (cz + 0.5) * SKY_CELL)), cz * SKY_CELL];
+          const m = mb ? bandBlockMesh(mb, skirtY, MASS_SPEC, origin) : emptyMesh();
+          for (const d of massDecks.get(k) ?? []) deckMesh(m, d, skirtY, origin, deckRgb);
+          if (m.idx.length > 0) {
+            const bytes = encodeKFL1(m, origin);
+            write(`mass/${k}.kfl`, bytes);
+            bandMass[k] = { bytes: bytes.length, tris: m.idx.length / 3, origin };
+            mTris += m.idx.length / 3; mBytes += bytes.length;
+          }
+        }
+        const cb = massBlocks(bbIn, mc, k, 'card');
+        if (cb) nCards += cardMesh(cards, cb, skirtY, cOrigin);
+      }
+      if (cards.idx.length > 0) {
+        const bytes = encodeKFL1(cards, cOrigin);
+        write('band_cards.kfl', bytes);
+        bandCards = { bytes: bytes.length, tris: cards.idx.length / 3, origin: cOrigin, cards: nCards };
+      }
+      const cov2 = blockCoverage(bbIn, fps, shells2, mc, parts.map((q) => q.name));
+      const from: Record<string, number> = { height: 0, levels: 0, type: 0 };
+      const types: Record<string, { n: number; m2: number }> = {};
+      const zones: Record<string, { n: number; m2: number }> = {};
+      for (const f of fps) {
+        from[f.from] = (from[f.from] ?? 0) + 1;
+        const t = (types[f.type] = types[f.type] ?? { n: 0, m2: 0 });
+        t.n++; t.m2 += f.areaM2;
+        const z = (zones[f.zone] = zones[f.zone] ?? { n: 0, m2: 0 });
+        z.n++; z.m2 += f.areaM2;
+      }
+      for (const v of [...Object.values(types), ...Object.values(zones)]) v.m2 = Math.round(v.m2);
+      bandBlocks = {
+        _doc: 'P2-1020: the backdrop band blocks (tools/bake/lod/bandblocks.ts): the OSM footprints of the band through the warp, 0 to shellKm past the edge as shells per 250 m tile (band/), shellKm to cardKm as massing per 1 km cell (mass/), cardKm to massEndKm as impostor cards (band_cards.kfl); coverage of the footprint area per band part; the area type height table (a footprint with no height or levels takes it).',
+        shellKm: SHELL_KM, cardKm: CARD_KM, massEndKm: MASS_END_KM, footprintsRead: buildings.length, footprints: fps.length, heightFrom: from, zones, types,
+        areaTypes: AREA_TYPES, coverage: cov2, bridges: { segments: decks.length, shell: decks.filter((d) => d.zone === 'shell').length, lengthM: Math.round(decks.reduce((a, d) => a + Math.hypot(d.b[0] - d.a[0], d.b[1] - d.a[1]), 0)) },
+        totals: { shellTiles: Object.keys(bandShells).length, shellTris: sTris, shellBytes: sBytes, massCells: Object.keys(bandMass).length, massTris: mTris, massBytes: mBytes, cards: nCards, cardTris: bandCards?.tris ?? 0, cardBytes: bandCards?.bytes ?? 0 },
+      };
+      console.log(`band blocks: ${buildings.length} OSM footprints read, ${fps.length} in the band (shell ${zones.shell?.n ?? 0}, mass ${zones.mass?.n ?? 0}, card ${zones.card?.n ?? 0}); height from tag ${from.height}, levels ${from.levels}, area type ${from.type}`);
+      console.log(`band blocks: area type heights: ${AREA_TYPE_NAMES.map((t) => `${t} ${(AREA_TYPES[t] as { h: number }).h} m (${types[t]?.n ?? 0} footprints)`).join(', ')}`);
+      for (const c of cov2) console.log(`band blocks coverage: ${c.part}: shells ${c.shellPct}% of ${c.shellM2} m2 (0 to ${SHELL_KM * 1000} m), mass or card ${c.massPct}% of ${c.massM2} m2 (${SHELL_KM * 1000} m to ${MASS_END_KM} km)`);
+      console.log(`band blocks: river bridges past the edge: ${decks.length} deck segments, ${Math.round(decks.reduce((a, d) => a + Math.hypot(d.b[0] - d.a[0], d.b[1] - d.a[1]), 0))} m`);
+      console.log(`band blocks: ${Object.keys(bandShells).length} shell tiles ${sTris} triangles ${(sBytes / 1048576).toFixed(1)} MB; ${Object.keys(bandMass).length} mass cells ${mTris} triangles ${(mBytes / 1048576).toFixed(1)} MB; ${nCards} cards ${bandCards?.tris ?? 0} triangles ${((bandCards?.bytes ?? 0) / 1048576).toFixed(1)} MB; ${((Date.now() - tk) / 1000).toFixed(1)} s`);
+    }
     band = {
       _doc: 'P2-1019: the backdrop band of edge.json ring (tools/bake/lod/band.ts, ring.ts): per part the ring area, the share of it a skirt cell or a map tile covers and the worst corner past the outer rim; the class at 500 fixed points against OSM; the river along the map edge (metres of boundary); the warp past its data (held shift along rays from India Gate) and its smallest Jacobian determinant.',
       areas: areas.length, classCells50m: counts, coverage: cov, classSample: cls, river,
@@ -337,6 +444,10 @@ function main(): void {
     sky,
     skirt,
     band,
+    bandShells,
+    bandMass,
+    bandCards,
+    bandBlocks,
   };
   fs.writeFileSync(path.join(out, 'index.json'), JSON.stringify(doc) + '\n');
   console.log(`far rings: ${Object.keys(shells).length} shell tiles, ${shellTris} triangles, ${(shellBytes / 1048576).toFixed(1)} MB; ${Object.keys(sky).length} skyline cells, ${skyTris} triangles, ${(skyBytes / 1048576).toFixed(1)} MB; ${Object.keys(skirt).length} skirt cells, ${skirtTris} triangles, ${(skirtBytes / 1048576).toFixed(1)} MB; lodHash ${lodHash}; ${((Date.now() - t0) / 1000).toFixed(1)} s`);

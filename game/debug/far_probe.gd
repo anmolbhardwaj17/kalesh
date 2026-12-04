@@ -20,12 +20,17 @@
 ##                      draws the same in both), "b" keeps that frame and sets it white, "read" compares the two and
 ##                      puts the environment back. A pixel that changed is background (sky); {below, rows, horizonY,
 ##                      width, height, worstColumn} counts those under the horizon line (the projection of a level
-##                      look), one pixel of slack for the anti-aliased line.
+##                      look), one pixel of slack for the anti-aliased line. (P2-1020) An optional "c" between "b" and
+##                      "read" takes the white frame and sets black again: a pixel that differs between the two black
+##                      frames is motion (foliage in the wind), left out of `below` and counted in `moved`, and a lone pixel
+##                      with no background pixel beside it is capture noise, counted in `lone`.
 ##   {edgeluma: [[xi, yi, zi, xo, yo, zo], ...], r: 4}  (P2-1019) the ground's tone across the map edge: each pair of
 ##                      world points (just inside and just outside the edge) projected into the last frame, the mean
 ##                      Rec. 709 luma (0 to 1 of the sRGB bytes) of a (2r + 1) square round each, pairs with a point
 ##                      off screen or behind the camera left out: {pairs, used, inside, outside, step (the means'
 ##                      difference), medianPairStep, size}.
+##   {bandview: true}   (P2-1020) the backdrop band blocks in the camera's view: {band, mass, cards, tris, draws} (the
+##                      triangles and draws of the band shells, massing cells and cards whose boxes meet the frustum).
 ##   {watch: true, everyS: 1, radius}  samples itself every everyS of sim from the game's own frame (no hook round
 ##                      trip per sample: a call a second during city_lod_140's recording landed a frame over 33 ms);
 ##                      {watch: false} stops and answers {samples: [{t, drawn, noLod, noLodBase, cut, cutBase, tiles,
@@ -57,6 +62,10 @@ static func run(city: Node, o: Dictionary) -> Dictionary:
 		return _skyhole(city, str(o.skyhole))
 	if o.has("edgeluma"):
 		return _edge_luma(city, o.edgeluma as Array, int(o.get("r", 4)))
+	if o.has("bandview"):
+		if far == null:
+			return {"ok": false, "error": "city(lod, bandview): no far ring in this world"}
+		return {"ok": true, "result": far.call("band_in_view")}
 	var folder: String = city.index.layers
 	if _cal.get("folder", "") != folder:
 		_cal = {"folder": folder, "counts": _counts(folder)}
@@ -257,10 +266,23 @@ static func _skyhole(city: Node, step: String) -> Dictionary:
 			_hole.a = vp.get_texture().get_image()
 			env.background_color = Color.WHITE
 			return {"ok": true, "result": {"step": "b"}}
+		"c":
+			# (P2-1020) a third frame, black again: a pixel that changed between the two black frames (foliage in the
+			# wind, a car going by) is motion, not the background, and "read" leaves it out
+			if not _hole.has("a"):
+				return {"ok": false, "error": "city(lod, skyhole): call a and b first"}
+			_hole.b = vp.get_texture().get_image()
+			env.background_color = Color.BLACK
+			return {"ok": true, "result": {"step": "c"}}
 		"read":
 			if not _hole.has("a"):
 				return {"ok": false, "error": "city(lod, skyhole): call a and b first"}
+			var a2: Image = null
 			var b := vp.get_texture().get_image()
+			if _hole.has("b"):
+				a2 = b
+				b = _hole.b
+				a2.convert(Image.FORMAT_RGBA8)
 			var a: Image = _hole.a
 			var saved: Dictionary = _hole.saved
 			for k: String in saved:
@@ -283,14 +305,32 @@ static func _skyhole(city: Node, step: String) -> Dictionary:
 			cols.resize(w)
 			var da := a.get_data()
 			var db := b.get_data()
+			var dc := a2.get_data() if a2 != null else PackedByteArray()
+			var moved := 0
 			var bpp := da.size() / (a.get_width() * a.get_height())
+			var mask := PackedByteArray()
+			mask.resize(w * h)
 			for y in range(y0, h):
-				var row := 0
 				for x in w:
 					var i := (y * a.get_width() + x) * bpp
 					if int(db[i]) - int(da[i]) + int(db[i + 1]) - int(da[i + 1]) + int(db[i + 2]) - int(da[i + 2]) > 192:
-						row += 1
-						cols[x] += 1
+						if not dc.is_empty() and absi(int(dc[i]) - int(da[i])) + absi(int(dc[i + 1]) - int(da[i + 1])) + absi(int(dc[i + 2]) - int(da[i + 2])) > 96:
+							moved += 1
+							continue
+						mask[y * w + x] = 1
+			# (P2-1020) with the third frame, a lone pixel (no neighbour of the background beside it) is noise of the
+			# capture (a shadow flicker, the anti-aliasing): a hole is two pixels side by side or more; counted in `lone`
+			var lone := 0
+			for y in range(y0, h):
+				var row := 0
+				for x in w:
+					if mask[y * w + x] == 0:
+						continue
+					if not dc.is_empty() and not ((x > 0 and mask[y * w + x - 1] == 1) or (x + 1 < w and mask[y * w + x + 1] == 1) or (y > y0 and mask[(y - 1) * w + x] == 1) or (y + 1 < h and mask[(y + 1) * w + x] == 1)):
+						lone += 1
+						continue
+					row += 1
+					cols[x] += 1
 				if row > 0:
 					rows[y] = row
 				below += row
@@ -298,7 +338,7 @@ static func _skyhole(city: Node, step: String) -> Dictionary:
 			for x in w:
 				if cols[x] > cols[worst]:
 					worst = x
-			return {"ok": true, "result": {"below": below, "rows": rows.size(), "firstRow": rows.keys().min() if not rows.is_empty() else -1,
+			return {"ok": true, "result": {"below": below, "moved": moved, "lone": lone, "rows": rows.size(), "firstRow": rows.keys().min() if not rows.is_empty() else -1,
 				"horizonY": snappedf(hy, 0.1), "width": w, "height": h, "worstColumn": [worst, cols[worst] if w > 0 else 0],
 				"camera": [snappedf(cam.global_position.x, 0.1), snappedf(cam.global_position.y, 0.1), snappedf(cam.global_position.z, 0.1)], "far": cam.far}}
 	return {"ok": false, "error": "city(lod, skyhole): step a, b or read"}
