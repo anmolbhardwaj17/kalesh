@@ -2857,3 +2857,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-04 06:56 [P2-1014] tagged: lane world, look auto
 - 2026-12-04 06:56 [P2-1013] start (attempt 1): Traffic ring 1 round 2: frame main road site, pass a parked car, no same-way overlaps on unsignalled junctions
 - 2026-12-04 07:39 [P2-1015] added: Traffic ring round 3: the frame bus and car overlap, and each ring site green twice (type system)
+- 2026-12-04 07:39 [P2-1015] tagged: lane world, look auto
