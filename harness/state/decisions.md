@@ -1383,3 +1383,7 @@ Decision: the intake writes a Blender-made model as `<kind>_baked.glb` next to t
 
 ## 2026-12-04 World lane order after the kit boards
 - Roofs (P2-962) and light and air (P2-963) depend on CP trial tasks (P2-851, P2-853, P2-861), and the CP trial lane is paused under ONE BUILDER AT A TIME; the people ring (P2-960) waits on the P2-958 traffic partial chain. So the world lane takes far view next: P2-692 (far ring missing in the whole-map world), then P2-039 (backdrop ring). Roofs and light wait for the CP trial lane; the traffic chain (P2-1016) comes before the people ring.
+
+## 2026-12-04 P2-692: far ring scenarios boot the composite city; verify checks the far meshes before boot
+- city_lod_140 (and its frames and night runs), far_ring_compass (day and night), far_ring_drive and far_ring_cost drop tiles=full. All far ring scenarios, far_ring_rough and far_ring_cost_dk included, carry needs farRing, which verify.mjs checks with tileset.mjs farRingInputs before boot: a missing or stale far mesh set fails as a named input with the command that makes it. Why: tiles=full is the pilot alone, which has no far meshes since P2-554, so both scenarios failed on main and in every snapshot. far_probe.gd reads composite tile counts from the pilot or frame index row.
+- city_lod_140 on the composite is GPU-bound (about 1.73M triangles, far ring about 640k) and sits on its pilot-era lines (p95 9.6 to 10.2 ms against 10; cut 0.849 to 0.850 against 0.85). The signed budget is not changed here; the whole-map GPU cost goes to P2-621.

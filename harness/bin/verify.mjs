@@ -27,6 +27,7 @@ import { execSync, spawnSync } from 'node:child_process';
 import { PATHS, ROOT, R, readJSON, writeJSON, nowISO, parseArgs, git, treeHash, TREE_RULE, powerInfo, config } from './lib.mjs';
 import { npmRun } from './browser.mjs';
 import { loadDriver } from './driver.mjs';
+import { farRingInputs } from './tileset.mjs';
 import { bootWithRetry } from './bootretry.mjs';
 import { pickQuick, describePick, changedScenarioNames, useCommitFiles } from './quickset.mjs';
 import { quickJobs, writeQuickJobs } from './ledger.mjs';
@@ -333,8 +334,20 @@ async function runScenarios(browser, base) {
   if (onlyPats && !list.length) fail(`--only matched no scenario: ${onlyPats.join(',')}`);
   if (REPEAT) list = repeatList(list, REPEAT); // perf and solo scenarios too (P1-040), still one at a time
   const hints = readJSON(TIMINGS_FILE, {});
-  const { perf, pool, after } = orderOf(list);
   const done = new Map();
+  // P2-692: a scenario that needs the far ring (`needs: ["farRing"]`) checks the files of the world its query boots
+  // first (tileset.mjs farRingInputs): a missing or stale far mesh set is a named input failure, before any lock or boot
+  const noLog = () => ({ errors: [], warnings: [], failedRequests: [] });
+  for (const sc of list) {
+    if (!(sc.needs || []).includes('farRing')) continue;
+    const far = farRingInputs(ROOT, sc.query);
+    console.log(`  inputs ${sc.name}: ${far.ok ? 'ok' : 'FAIL'}, ${far.reason}`);
+    if (far.ok) continue;
+    const res = { ok: false, shots: [], errors: [`inputs: no far ring in this world: ${far.reason}`], inputs: { farRing: far }, ms: 0 };
+    done.set(sc.name, { res, log: noLog() });
+    fail(`scenario ${sc.name}: ${res.errors[0]}`);
+  }
+  const { perf, pool, after } = orderOf(list.filter((sc) => !done.has(sc.name)));
   if (perf.length) console.log(`  perf first, alone (${perf.length}): ${perf.map((s) => s.name).join(' ')}`);
   // P2-513: a cost measure holds every heavy lock slot, so no other heavy check shares the machine while it measures
   const alone = perf.length ? await (await import('./heavylock.mjs')).exclusive(`verify perf ${perf.map((s) => s.name).join(',').slice(0, 60)}`) : null;
@@ -348,7 +361,7 @@ async function runScenarios(browser, base) {
   await Promise.all(Array.from({ length: jobs }, worker));
   for (const sc of after) done.set(sc.name, await runScenario(browser, base, sc, true));
   for (const sc of list) { const d = done.get(sc.name); if (!d) continue; absorb(d.log); report.scenarios[sc.name] = d.res; }
-  if (!REPEAT) try { const t = { ...hints }; for (const [n, d] of done) t[n] = d.res.ms; writeJSON(TIMINGS_FILE, t); } catch { /* optional */ }
+  if (!REPEAT) try { const t = { ...hints }; for (const [n, d] of done) if (!d.res.inputs) t[n] = d.res.ms; writeJSON(TIMINGS_FILE, t); } catch { /* optional */ }
 }
 
 /** A milestone run: a fresh page, then its play script (harness/verify/milestones/<id>.js) with a long budget. */

@@ -12,10 +12,10 @@ await S.until(() => D.state().world && D.state().world.ready, { sim: 30, label: 
 // the player's vehicle stands on a lane about 120 m east, out of the views' foreground
 await D.teleport([at[0] + (P.playerDx ?? 120), eye, at[1]]);
 await S.until(() => D.state().world.ready, { sim: 30, label: 'the ring at the lawns' });
+if (!D.state().world.farRing) return S.failed("no far ring in this world: verify checks the inputs first (needs farRing, tileset.mjs farRingInputs); the game log line 'far ring:' says why");
 // the far ring reads its cells on workers: wait until every shell cell it holds is attached
 await S.until(() => { const f = D.state().world.farRing; return f && f.shells.pending === 0 && f.sky.loaded === f.sky.cells; }, { sim: 20, label: 'the far ring is attached' });
 const far0 = D.state().world.farRing;
-if (!far0) return S.failed('no far ring: bake it with node tools/bake/lod/build.ts');
 const names = ['n', 'ne', 'e', 'se', 's', 'sw', 'w', 'nw'];
 const out = [];
 for (let i = 0; i < 8; i++) {

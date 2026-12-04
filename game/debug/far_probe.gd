@@ -29,6 +29,9 @@ extends RefCounted
 
 const WorldFrame := preload("res://geo/world_frame.gd")
 const VEG_INDEX := "res://data/vegetation/index.json"
+## (P2-692) the composite city's index and the frame bake's folder (tile_index.gd FOLDERS city and grey)
+const COMPOSITE_INDEX := "res://world/tiles_city/index.json"
+const FRAME_DIR := "res://world/tiles_frame/"
 
 ## {per: {module, veg, dress, plots}, counts: {veg, dress, plots: {tile id: items}}, folder}
 static var _cal := {}
@@ -67,8 +70,14 @@ static func run(city: Node, o: Dictionary) -> Dictionary:
 		if WorldFrame.tile_distance(key, focus.x, focus.z) > radius:
 			continue
 		tiles += 1
-		mesh_tris += int(t.get("triangles", 0))
-		placements += int(t.get("placements", 0))
+		# (P2-692) a composite city row carries no mesh numbers: the row of the same tile in the set it comes from has
+		# them (pilot and rim tiles: the pilot's, a rim tile's clipped frame part left out, so still a floor; frame and
+		# framerim tiles: the frame bake's)
+		var from_frame := str(t.get("set", "")) in ["frame", "framerim"]
+		var rows: Dictionary = counts.frame_rows if from_frame else counts.rows
+		var row: Dictionary = t if t.has("triangles") else rows.get(str(t.id), {})
+		mesh_tris += int(row.get("triangles", 0))
+		placements += int(row.get("placements", 0))
 		for k: String in items:
 			items[k] += int((counts[k] as Dictionary).get(str(t.id), 0))
 	var base := mesh_tris + roundi(placements * float(per.module))
@@ -84,7 +93,11 @@ static func run(city: Node, o: Dictionary) -> Dictionary:
 
 ## Item counts per tile id of the three streamed item kinds, from their index files (read once a session).
 static func _counts(folder: String) -> Dictionary:
-	var out := {"veg": {}, "dress": {}, "plots": {}}
+	var out := {"veg": {}, "dress": {}, "plots": {}, "rows": _rows(folder + "index.json"), "frame_rows": {}}
+	# (P2-692) the tile rows (triangles, placements) of the sets the composite city's tiles come from: its index lists
+	# them without these numbers (city_index.gd), its layers folder is the pilot's, its frame tiles are the frame bake's
+	if folder != FRAME_DIR and FileAccess.file_exists(COMPOSITE_INDEX):
+		out.frame_rows = _rows(FRAME_DIR + "index.json")
 	var veg: Variant = _json(VEG_INDEX)
 	if veg is Dictionary:
 		out.veg = (veg as Dictionary).get("tiles", {})
@@ -96,6 +109,17 @@ static func _counts(folder: String) -> Dictionary:
 	var plots: Variant = _json(folder + "plots.json")
 	if plots is Dictionary:
 		out.plots = (plots as Dictionary).get("tiles", {})
+	return out
+
+
+## A tile index's rows by tile id ({} when the file is missing).
+static func _rows(path: String) -> Dictionary:
+	var out := {}
+	var idx: Variant = _json(path)
+	if idx is Dictionary:
+		for r: Variant in (idx as Dictionary).get("tiles", []):
+			if r is Dictionary:
+				out[str((r as Dictionary).get("id", ""))] = r
 	return out
 
 

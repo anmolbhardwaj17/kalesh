@@ -24,6 +24,7 @@ for (const id of ids) {
   const lane = p.lane && Array.isArray(p.lane.at) ? p.lane : null;
   await (lane ? D.teleport([lane.at[0], lane.at[1] + 0.5, lane.at[2], lane.heading]) : D.teleport([p.x, 0, p.z]));
   await S.until(() => D.state().world.ready, { sim: 30, label: `${id}: the ring` });
+  if (!D.state().world.farRing) return S.failed("no far ring in this world: verify checks the inputs first (needs farRing, tileset.mjs farRingInputs); the game log line 'far ring:' says why");
   await S.until(() => { const f = D.state().world.farRing; return f && f.shells.pending === 0 && f.sky.loaded === f.sky.cells && f.skirt.loaded === f.skirt.cells; }, { sim: 30, label: `${id}: the far ring is attached` });
   const pos = D.state().player.pos;
   let dx = p.x - MID[0], dz = p.z - MID[1];
