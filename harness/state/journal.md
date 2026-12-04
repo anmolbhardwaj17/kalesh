@@ -2888,3 +2888,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-04 13:06 [P2-1002] done: All three boards in: K8 (13 photos) and K9 (21 photos) in PR #576, K7 (20 photos) in PR #577 via P2-1018. Size sheets and piece lists per family, families.json updated, families.mjs --check current, full npm test green on each branch.
 - 2026-12-04 13:07 [P2-692] start (attempt 1): Far ring missing in the whole-map world: city_lod_140 and far_ring_cost fail
 - 2026-12-04 13:41 [P2-692] partial: city_lod_140 p95 sits on its pilot-era 10 ms line on the composite city (9.6 to 10.2 ms quiet; triangle cut 0.847 to 0.850 against 0.85); GPU-bound, needs a whole-map GPU cost cut or the owner's line (follow-up P2-621, lane world)
+- 2026-12-04 13:46 [P2-1019] added: Backdrop band ground: the ring past the map edge with a ground class map and the river running on (type map)
