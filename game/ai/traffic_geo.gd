@@ -21,6 +21,34 @@ const MERGE_C := 0.97
 const NARROW_M := 4.0
 
 
+## (P2-1015) True when a ring body (no zone) keeps left on piece p (frame keep_left): a narrow lane with no piece of
+## its own kind beside it (`.n±1` of its strip, loaded), a gali shared by both ways; a junction path as the piece it leads
+## into. The 3.5 m lanes of a main road were kept left too: a body moving over measured its shift from a kept-left
+## place to the new lane's middle and was kept left again there, a 1 to 1.2 m sideways jump into a bus beside it
+## (traffic_ring_frame). Kept on the piece (kl) once worked out; `lanes` is the lane system (piece(id)).
+static func keeps_left(lanes: RefCounted, p: Dictionary) -> bool:
+	if p.has("kl"):
+		return bool(p.kl)
+	var w := float(p.get("width", 0.0))
+	var keep := w > 0.0 and w < NARROW_M
+	if keep and str(p.get("kind", "")) == "path":
+		var nx: Array = p.get("next", [])
+		var q: Dictionary = lanes.piece(str(nx[0])) if not nx.is_empty() else {}
+		keep = q.is_empty() or (str(q.get("kind", "")) != "path" and keeps_left(lanes, q))
+	elif keep:
+		var id := str(p.get("id", ""))
+		var colon := id.rfind(":")
+		var dot := id.rfind(".", colon)
+		var n := id.substr(dot + 1, colon - dot - 1) if colon > 0 and dot >= 0 else ""
+		if n.is_valid_int():
+			for by: int in [1, -1]:
+				var q: Dictionary = lanes.piece("%s.%d%s" % [id.substr(0, dot), int(n) + by, id.substr(colon)])
+				if not q.is_empty() and str(q.get("kind", "")) == str(p.get("kind", "")):
+					keep = false
+	p["kl"] = keep
+	return keep
+
+
 ## [position, direction] at distance s along a piece. `keep_left` (the ring's agents): kept left in a narrow lane
 ## (shared by both directions) by enough that two bodies of half width hw coming the other way pass.
 static func frame(p: Dictionary, s: float, hw: float, keep_left := true) -> Array:
@@ -57,19 +85,23 @@ static func frame(p: Dictionary, s: float, hw: float, keep_left := true) -> Arra
 ## (P2-769) The room A has to the front corners of a long body B going its way (half length 3 m or more, headings
 ## within 45 degrees), when a corner lies ahead of A's middle within A's half width and SIDE_M of its path: the scan
 ## from B's middle misses a nose that a bend of the lanes puts over A's lane. INF otherwise.
-static func _nose_room(A: Dictionary, B: Dictionary, r: Vector3, af: Vector3, al: Vector3, c: float) -> float:
+## (P2-1015) `sides` (the live ring): every point of B's long sides counts, not only its nose: a two-wheeler or an
+## e-rickshaw on a path that meets a standing bus's side at 20 degrees drove into its middle (traffic_ring_frame).
+static func _nose_room(A: Dictionary, B: Dictionary, r: Vector3, af: Vector3, al: Vector3, c: float, sides := false) -> float:
 	if c < 0.7 or float(B.hl) < 3.0 or B.has("still"):
 		return INF
 	var bf: Vector3 = B.get("hd", B.f)
 	var bl := Vector3(bf.z, 0.0, -bf.x)
 	var best := INF
-	for sgn: float in [-1.0, 1.0]:
-		var corner := r + bf * float(B.hl) + bl * float(B.hw) * sgn
-		var fwd := corner.dot(af)
-		# only a corner still ahead of A's front: one A's front has passed is beside it already, and stopping there
-		# would hold A for good beside a bus that stands (a stuck agent, golden_pd01_life)
-		if fwd > float(A.hl) and absf(corner.dot(al)) < float(A.hw) + SIDE_M:
-			best = minf(best, fwd - float(A.hl))
+	for n in (9 if sides else 1):
+		var along := 1.0 - 0.25 * float(n)
+		for sgn: float in [-1.0, 1.0]:
+			var corner := r + bf * float(B.hl) * along + bl * float(B.hw) * sgn
+			var fwd := corner.dot(af)
+			# only a corner still ahead of A's front: one A's front has passed is beside it already, and stopping there
+			# would hold A for good beside a bus that stands (a stuck agent, golden_pd01_life)
+			if fwd > float(A.hl) and absf(corner.dot(al)) < float(A.hw) + SIDE_M:
+				best = minf(best, fwd - float(A.hl))
 	return best
 
 
@@ -168,7 +200,7 @@ static func free_ahead(i: int, bodies: Array, g: Dictionary, cell: float, shift 
 					# (P2-769) a long body going A's way whose middle A has passed still limits the room by its front: a
 					# 12 m bus standing on a bend of the kerb lane has its nose over the next lane, and a two-wheeler
 					# that had passed its middle rode through the nose (s3815, golden_pd01_life t 46)
-					var nr := _nose_room(A, B, r, af, al, c)
+					var nr := _nose_room(A, B, r, af, al, c, merge)
 					if nr < best:
 						best = nr
 						lead = j
@@ -224,7 +256,7 @@ static func free_ahead(i: int, bodies: Array, g: Dictionary, cell: float, shift 
 					if room < 0.0 and not still and absf(side) >= ahw + ext_side:
 						room = _nose_room(A, B, r, af, al, c)
 				else:
-					room = minf(room, _nose_room(A, B, r, af, al, c))
+					room = minf(room, _nose_room(A, B, r, af, al, c, merge))
 				if room < best:
 					best = room
 					lead = j

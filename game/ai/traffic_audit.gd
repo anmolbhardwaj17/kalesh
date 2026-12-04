@@ -107,7 +107,9 @@ static func overlaps(t: Node, n: int) -> void:
 				"pieces": [A.get("piece", ""), B.get("piece", "")], "lat": [snappedf(float(A.get("lat", 0.0)), 0.01), snappedf(float(B.get("lat", 0.0)), 0.01)],
 				"hw": [snappedf(float(A.get("hw", 0.0)), 0.01), snappedf(float(B.get("hw", 0.0)), 0.01)], "gapM": snappedf(((B.get("dp", B.p) as Vector3) - (A.get("dp", A.p) as Vector3)).length(), 0.01),
 				"at": [_xz(A.get("dp", A.p)), _xz(B.get("dp", B.p))], "head": [_xz(A.get("hd", A.f)), _xz(B.get("hd", B.f))], "hl": [snappedf(float(A.hl), 0.01), snappedf(float(B.hl), 0.01)],
-				"s": [snappedf(float(A.get("s", 0.0)), 0.1), snappedf(float(B.get("s", 0.0)), 0.1)]})
+				"s": [snappedf(float(A.get("s", 0.0)), 0.1), snappedf(float(B.get("s", 0.0)), 0.1)],
+				"id": [A.get("id", -1), B.get("id", -1)], "from": [A.get("from", ""), B.get("from", "")], "bias": [snappedf(float(A.get("bias", 0.0)), 0.01), snappedf(float(B.get("bias", 0.0)), 0.01)],
+				"edge": [A.has("edge"), B.has("edge")]})
 
 
 static func _xz(v: Variant) -> Array:

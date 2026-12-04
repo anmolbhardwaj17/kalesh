@@ -29,6 +29,14 @@ const DEPTH := 4
 ## (P2-1013) A vehicle nobody drives this near a piece's start blocks that way on (next_of), metres.
 const BLOCK_M := 20.0
 
+## (P2-1015) A body this long (half length, metres: a bus) stands on its piece by its axles (chord).
+const LONG_HL := 3.0
+## (P2-1015) Two bodies whose pieces lead into one piece are judged at the join within this way left, metres.
+const MERGE_LOOK_M := 30.0
+## (P2-1015) The chord a long body stands on spans this share of its length (its axles, about): on both bumpers it cut
+## inside a turn into the path beside (a bus 0.19 m into a car on jf4853, 65 s held), by its middle its tail swung out.
+const CHORD_K := 0.5
+
 static var _cfg := {}
 
 
@@ -423,7 +431,7 @@ static func _refresh(t: Node, ls: Dictionary, c: Dictionary, focus: Vector3) -> 
 
 ## The new agent's spot on piece p is free: no body inside its footprint lengthened by the following gap and its speed.
 static func _free(t: Node, a: Dictionary, p: Dictionary) -> bool:
-	var fr := TG.frame(p, float(a.s), float(a.hw))
+	var fr := TG.frame(p, float(a.s), float(a.hw), TG.keeps_left(t.lanes, p))
 	var f: Vector3 = fr[1]
 	f.y = 0.0
 	f = f.normalized() if f.length_squared() > 1e-6 else Vector3.FORWARD
@@ -444,3 +452,76 @@ static func _sweep(t: Node) -> void:
 			keep.append(a)
 	t.agents = keep
 	t._dirty = true
+
+
+## (P2-1015) The room agent i has where its piece and another's lead into one piece (two junction paths, or a path
+## and the lane it joins, into one lane): the one whose front has more way left to that piece gives way, as if the other were
+## ahead of it in the lane it enters (the nearer goes on; equal, the lower index). The footprint scan saw two bodies
+## on paths that join at under 14 degrees as side by side until they touched (traffic_ring_cp: an auto and a two-wheeler
+## 0.83 m inside each other where jxn10685759184.2:0 joins s1123.1:0). INF when none.
+static func merge_room(t: Node, a: Dictionary, i: int, p: Dictionary) -> float:
+	var left := float(p.length) - float(a.s)
+	var into := _into(a, p)
+	if into == "" or left > MERGE_LOOK_M:
+		return INF
+	var best := INF
+	var ap: Vector3 = a.p
+	var agents: Array = t.agents
+	for j in agents.size():
+		var b: Dictionary = agents[j]
+		if j == i or str(b.piece) == str(a.piece) or str(b.piece) == "" or b.has("dead") or not bool(b.get("vis", false)):
+			continue
+		if ((b.p as Vector3) - ap).length_squared() > 4.0 * MERGE_LOOK_M * MERGE_LOOK_M:
+			continue
+		var q: Dictionary = t.lanes.piece(str(b.piece))
+		if q.is_empty() or _into(b, q) != into:
+			continue
+		# by the front bumpers: the footprint scan holds a body behind a long one's nose (traffic_geo _nose_room), so a
+		# car whose middle was nearer the join than a bus's waited on the bus's nose while the bus waited on it (65 s)
+		var bl := float(q.length) - float(b.s)
+		var fa := left - float(a.hl)
+		var fb := bl - float(b.hl)
+		if fb < fa or (is_equal_approx(fb, fa) and j < i):
+			best = minf(best, left - bl - float(a.hl) - float(b.hl))
+	return best
+
+
+## The piece agent a goes into after p: its chosen next, else p's only next ("" when not known yet).
+static func _into(a: Dictionary, p: Dictionary) -> String:
+	if str(a.get("nxt", "")) != "":
+		return str(a.nxt)
+	var nx: Array = p.get("next", [])
+	return str(nx[0]) if nx.size() == 1 else ""
+
+
+## (P2-1015) [position, direction] of a long body (half length LONG_HL or more) on piece p: two points CHORD_K of its
+## half length behind and ahead of its middle on the line it drives (its axles, about; the rear on the piece it came
+## from, a.pv when that leads into p, or straight back past the start; the front straight on past the end), its middle
+## half way between: on a turn it cuts a little inside as a bus's rear wheels do. Placed by its middle on the
+## turn's tangent, a 12 m bus turning off the Ring Road swung its tail 2.6 m into the lane beside (traffic_ring_ito,
+## a car 0.51 m inside it).
+static func chord(t: Node, a: Dictionary, p: Dictionary) -> Array:
+	var s := float(a.s)
+	var hl := float(a.hl)
+	var hw := float(a.hw)
+	var rear := _along(t, a, p, s - hl * CHORD_K, hw)
+	var front := _along(t, a, p, s + hl * CHORD_K, hw)
+	var d := front - rear
+	if Vector2(d.x, d.z).length_squared() < 1e-4:
+		return TG.frame(p, s, hw, TG.keeps_left(t.lanes, p))
+	return [(rear + front) * 0.5, d.normalized()]
+
+
+static func _along(t: Node, a: Dictionary, p: Dictionary, s: float, hw: float) -> Vector3:
+	var length := float(p.length)
+	if s < 0.0:
+		var pv: Dictionary = t.lanes.piece(str(a.get("pv", "")))
+		# only the piece that leads into this one (one moved over to the lane beside came from another lane's)
+		if not pv.is_empty() and float(pv.length) + s >= 0.0 and str(p.get("id", "")) in (pv.get("next", []) as Array):
+			return TG.frame(pv, float(pv.length) + s, hw, TG.keeps_left(t.lanes, pv))[0]
+		var f0 := TG.frame(p, 0.0, hw, TG.keeps_left(t.lanes, p))
+		return (f0[0] as Vector3) + (f0[1] as Vector3) * s
+	if s > length:
+		var f1 := TG.frame(p, length, hw, TG.keeps_left(t.lanes, p))
+		return (f1[0] as Vector3) + (f1[1] as Vector3) * (s - length)
+	return TG.frame(p, s, hw, TG.keeps_left(t.lanes, p))[0]

@@ -100,3 +100,85 @@ func test_paths_meeting_at_a_shallow_angle_give_way() -> void:
 	t.ok(is_inf(TG.free_ahead(0, lanes, TG.grid(lanes, 24.0), 24.0, 0.0, true).x), "nor is it between two lanes, off the junctions")
 	var side := [_going(0, 0, 0, true), _going(3.4, -4, 0, true)]
 	t.ok(is_inf(TG.free_ahead(0, side, TG.grid(side, 24.0), 24.0, 0.0, true).x), "two paths side by side going one way never meet")
+
+
+## (P2-1015) A ring body keeps left only in a narrow lane with no lane of its way beside it (a gali); on a road of
+## several 3.5 m lanes it rides its lane's middle (a body moving over was kept left in both lanes and jumped 1 m
+## sideways into a bus), and a junction path keeps left as the piece it leads into.
+func test_only_a_lane_alone_keeps_left() -> void:
+	var lanes := _Lanes.new()
+	for n in [1, 2, 3]:
+		lanes.add("f:s9.%d:0" % n, "lane", 3.5, ["f:j9.%d:0" % n])
+		lanes.add("f:j9.%d:0" % n, "path", 3.5, ["f:s8.%d:0" % n])
+		lanes.add("f:s8.%d:0" % n, "lane", 3.5, [])
+	lanes.add("f:s7.1:0", "lane", 3.0, ["f:j7.0:0"])
+	lanes.add("f:j7.0:0", "path", 3.0, ["f:s6.1:0"])
+	lanes.add("f:j7.1:0", "path", 3.0, ["f:s6.1:0"])
+	lanes.add("f:s6.1:0", "lane", 3.0, [])
+	lanes.add("f:s5.1:0", "lane", 4.5, [])
+	for n in [1, 2, 3]:
+		t.ok(not TG.keeps_left(lanes, lanes.piece("f:s9.%d:0" % n)), "lane %d of three rides its middle" % n)
+		t.ok(not TG.keeps_left(lanes, lanes.piece("f:j9.%d:0" % n)), "and so does the junction path out of it")
+	t.ok(TG.keeps_left(lanes, lanes.piece("f:s7.1:0")), "a narrow lane alone keeps left (a gali)")
+	t.ok(TG.keeps_left(lanes, lanes.piece("f:j7.0:0")) and TG.keeps_left(lanes, lanes.piece("f:j7.1:0")), "a junction path into a gali keeps left, whatever paths share its junction")
+	t.ok(not TG.keeps_left(lanes, lanes.piece("f:s5.1:0")), "a lane 4 m wide or more never keeps left")
+	var p: Dictionary = lanes.piece("f:s9.2:0")
+	var mid: Vector3 = TG.frame(p, 5.0, 0.88, TG.keeps_left(lanes, p))[0]
+	t.ok(mid.distance_to(Vector3(0.0, 0.0, -5.0)) < 1e-3, "a car on the middle lane stands on the lane's line (%s)" % mid)
+
+
+## (P2-1015) Where two pieces lead into one, the body with more way left to the join gives way (room as if the other
+## were ahead of it in the lane it enters); one going into another lane is not looked at.
+func test_the_farther_body_gives_way_where_two_paths_join() -> void:
+	var host := _Host.new()
+	host.lanes.add("jA", "path", 3.5, ["L"])
+	host.lanes.add("jB", "path", 3.5, ["L"])
+	host.lanes.add("jC", "path", 3.5, ["M"])
+	host.agents = [_agent("jA", 15.0, Vector3(-1, 0, -15)), _agent("jB", 17.0, Vector3(1, 0, -17)), _agent("jC", 18.0, Vector3(4, 0, -18))]
+	var ra := Live.merge_room(host, host.agents[0], 0, host.lanes.piece("jA"))
+	t.ok(is_equal_approx(ra, 5.0 - 3.0 - 2.0), "the one 5 m from the join keeps behind the one 3 m from it (room %.2f)" % ra)
+	t.ok(is_inf(Live.merge_room(host, host.agents[1], 1, host.lanes.piece("jB"))), "the nearer one goes on")
+	t.ok(is_inf(Live.merge_room(host, host.agents[2], 2, host.lanes.piece("jC"))), "a path into another lane is no join")
+	var bus := _agent("jA", 12.0, Vector3(-1, 0, -12))
+	bus.hl = 6.0
+	host.agents = [bus, _agent("jB", 13.0, Vector3(1, 0, -13))]
+	t.ok(is_inf(Live.merge_room(host, bus, 0, host.lanes.piece("jA"))) and Live.merge_room(host, host.agents[1], 1, host.lanes.piece("jB")) < 0.0,
+		"a bus whose nose is nearer the join goes first, though its middle is farther")
+	host.free()
+
+
+## (P2-1015) A long body on a turn stands with both axles on its line: its middle cuts a little inside the turn and its
+## tail swings out less than by its middle on the tangent.
+func test_a_long_body_stands_on_its_line_by_both_bumpers() -> void:
+	var host := _Host.new()
+	host.lanes.add("turn", "path", 5.0, [])
+	var p: Dictionary = host.lanes.piece("turn")
+	p.pts = PackedVector3Array([Vector3.ZERO, Vector3(0, 0, -10), Vector3(-10, 0, -10)])
+	p.length = 20.0
+	var bus := _agent("turn", 10.0, Vector3.ZERO)
+	bus.hl = 6.0
+	bus.hw = 1.47
+	var fr := Live.chord(host, bus, p)
+	t.ok((fr[0] as Vector3).distance_to(Vector3(-1.5, 0, -8.5)) < 1e-3, "at the corner its middle is half way between its axles on the line (%s)" % fr[0])
+	var d: Vector3 = fr[1]
+	t.ok(d.distance_to(Vector3(-1, 0, -1).normalized()) < 1e-3, "it faces from its rear axle on the line to its front one (%s)" % d)
+	host.free()
+
+
+func _agent(piece: String, s: float, at: Vector3) -> Dictionary:
+	return {"piece": piece, "s": s, "p": at, "hl": 1.0, "hw": 0.5, "vis": true, "nxt": ""}
+
+
+class _Host extends Node:
+	var agents: Array = []
+	var lanes := _Lanes.new()
+
+
+class _Lanes extends RefCounted:
+	var by := {}
+
+	func add(id: String, kind: String, width: float, next: Array) -> void:
+		by[id] = {"id": id, "kind": kind, "width": width, "next": next, "length": 20.0, "pts": PackedVector3Array([Vector3.ZERO, Vector3(0.0, 0.0, -20.0)])}
+
+	func piece(id: String) -> Dictionary:
+		return by.get(id, {})
