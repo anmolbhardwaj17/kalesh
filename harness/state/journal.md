@@ -2931,3 +2931,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-04 17:16 [P2-621] partial: Quiet: stream_far_200 streaming p99 0.862 to 0.903 against 0.85 (P2-1026); far city boot +0.2 to 0.66 s (P2-1027); city_lod_140 failed before its window (start ring stall, noted on P2-1025; its lines are the owner's call, notice N55). Optional reruns not done. (follow-up P2-1026, lane world)
 - 2026-12-04 17:16 [P2-1019] start (attempt 1): Backdrop band ground: the ring past the map edge with a ground class map and the river running on
 - 2026-12-04 18:06 [P2-1019] partial: Acceptance 2 half met: the river join (0 m gap at exit_x4 and Yamuna south) cannot be measured until the inside channel exists (P2-555); every other line met (follow-up P2-555, lane world)
+- 2026-12-04 18:07 [P2-1020] start (attempt 1): Backdrop band blocks: the real blocks past the edge as grey shells to 600 m and massing to 3 km
