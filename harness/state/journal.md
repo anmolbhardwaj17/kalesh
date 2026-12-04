@@ -2881,3 +2881,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-04 12:07 [P2-1017] tagged: lane world, look false
 - 2026-12-04 12:21 [P2-1018] added: Family kit K7 glass tower and mall: dated photo board and size sheet (type planner)
 - 2026-12-04 12:21 [P2-1018] tagged: lane world, look false
+- 2026-12-04 12:34 [P2-1002] partial: K7 glass tower and mall board not started inside the 90 minute box; clean scope split, K8 and K9 complete (follow-up P2-1018, lane world)
