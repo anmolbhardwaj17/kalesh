@@ -5,7 +5,9 @@
 extends RefCounted
 
 const RoomImages := preload("res://world/kits/interior_images.gd")
-const DIR := "user://test_room_image_cache/"
+const Check := preload("res://tests/check.gd")
+## this run's own folder (P2-537: a test never names a shared user folder)
+var cache_dir: String = Check.tmp_dir("room_image_cache")
 ## two delivered images of the surface set (kit_surfaces.gd), one with alpha (the folding grille)
 const IDS := ["tex_step_stone_worn", "decal_gate_folding_grille"]
 const SIDE := 128
@@ -24,9 +26,9 @@ func _load(ids: Array) -> RoomImages:
 
 
 func _clear() -> void:
-	if DirAccess.dir_exists_absolute(DIR):
-		for f: String in DirAccess.get_files_at(DIR):
-			DirAccess.remove_absolute(ProjectSettings.globalize_path(DIR + f))
+	if DirAccess.dir_exists_absolute(cache_dir):
+		for f: String in DirAccess.get_files_at(cache_dir):
+			DirAccess.remove_absolute(ProjectSettings.globalize_path(cache_dir + f))
 
 
 func test_the_second_load_reads_every_layer_from_the_cache() -> void:
@@ -34,7 +36,7 @@ func test_the_second_load_reads_every_layer_from_the_cache() -> void:
 	if have.size() < IDS.size():
 		t.skip("the surface images are not delivered in this checkout")
 		return
-	RoomImages.cache_dir = DIR
+	RoomImages.cache_dir = cache_dir
 	_clear()
 	var t0 := Time.get_ticks_msec()
 	var a: RoomImages = await _load(IDS)
