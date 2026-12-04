@@ -2341,6 +2341,18 @@
         "by": "orchestrator",
         "note": "Stop point set: after P2-1023 merges, no new builder starts (decisions.md 2026-12-04)"
       }
+    },
+    {
+      "id": "RP-180",
+      "msg": "mmx9275cz",
+      "text": "ok we can leave ghazipur landfill",
+      "at": "2026-12-04T14:08:54.310Z",
+      "status": "done",
+      "done": {
+        "at": "2026-12-04T14:08:54.310Z",
+        "by": "orchestrator",
+        "note": "P2-1022 skipped and parked; stop plan P2-1021 then P2-1023"
+      }
     }
   ]
 }

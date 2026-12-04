@@ -1217,3 +1217,4 @@
 {"id":"mmx8vte6n","ts":"2026-12-04T11:09:59.653Z","reply":"Will finish the running perf remeasure, then P2-1019 to P2-1023 in order, then stop and start nothing new until you say go.","tasks":[],"triage":{"kind":"direction","replan":"RP-179"}}
 {"id":"mmx8vtruj","ts":"2026-12-04T11:10:17.505Z","reply":"Confirmed. The stop point is in decisions.md and in my notes, so it survives a restart.","tasks":[],"triage":{"kind":"answer"}}
 {"id":"mmx925sct","ts":"2026-12-04T14:07:36.547Z","reply":"Not yet. Done: the perf remeasure, P2-1019, P2-1020. Running: P2-1021. Left: P2-1022, P2-1023, then stop.","tasks":[],"triage":{"kind":"answer"}}
+{"id":"mmx9275cz","ts":"2026-12-04T14:08:54.311Z","reply":"P2-1022 skipped and parked in DEFERRED.md. Run now: P2-1021, then P2-1023, then stop.","tasks":[],"triage":{"kind":"direction","replan":"RP-180"}}
