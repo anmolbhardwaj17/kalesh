@@ -55,3 +55,38 @@ func test_main_thread_textures_stay_whole_while_the_preload_runs() -> void:
 	t.ok(int(info.get("parkedMs", 0)) == -1, "headless, the boot preload starts no parked models thread (parkedMs %s)" % info.get("parkedMs"))
 	# the parked models still load: on the main thread, in the plot dressing's setup (plot_dress.gd)
 	t.ok(VehicleSet.warm("parked").size() > 0, "the parked models warm on the main thread")
+
+
+## (P2-1017) The composite city (game/world/tiles_city/) keeps its street dressing in the pilot folder (city_index.gd
+## `layers`): the preload reads dress.json from there, so the city's prop models, their baked maps and (P2-1004) the
+## Blender-made models the street draws load on the loader's threads, not one after another in the dressing's setup
+## (2.8 s of the Chowk boot before). Before the fix it read the city folder, which has no dress.json: no prop at all.
+func test_the_city_preload_reads_the_pilot_dress() -> void:
+	const CityIndex := preload("res://world/streaming/city_index.gd")
+	t.ok(BootPreload.layers_of(CityIndex.CITY_DIR) == CityIndex.PILOT_DIR, "the city folder's dressing layers are the pilot's (%s)" % BootPreload.layers_of(CityIndex.CITY_DIR))
+	t.ok(BootPreload.layers_of(TEST_TILES) == TEST_TILES, "any other folder is its own layers folder")
+	if not FileAccess.file_exists(CityIndex.PILOT_DIR + "dress.json"):
+		t.ok(true, "no pilot dress.json in this checkout (gitignored bake): the path list is not checked")
+		return
+	var dress: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(CityIndex.PILOT_DIR + "dress.json"))
+	var paths := BootPreload.paths_for(CityIndex.CITY_DIR)
+	var models := 0
+	var kinds: Dictionary = dress.get("kinds", {})
+	for k: String in kinds:
+		if BootPreload.PropKinds.model_path(k) in paths:
+			models += 1
+	t.ok(models > 0 and models == kinds.keys().filter(func(k: String) -> bool: return ResourceLoader.exists(BootPreload.PropKinds.model_path(k))).size(),
+		"the city's preload holds every prop model of the pilot's dress.json (%d of %d kinds)" % [models, kinds.size()])
+	var baked := 0
+	for k: String in kinds:
+		if ResourceLoader.exists(BootPreload.PropKinds.baked_path(k)) and load("res://world/props/prop_library.gd").baked_allowed(k):
+			t.ok(BootPreload.PropKinds.baked_path(k) in paths, "the street's Blender-made model of %s is preloaded" % k)
+			baked += 1
+	# what the kinds' scripts name joins the threaded loads too: the shut stalls' night models and the trim sheets
+	var extras := BootPreload._extras(BootPreload.layers_of(CityIndex.CITY_DIR))
+	BootPreload.release()
+	for k: String in kinds:
+		var c := BootPreload.PropKinds.script_of(k).get_script_constant_map() if BootPreload.PropKinds.script_of(k) != null else {}
+		if c.has("NIGHT") and ResourceLoader.exists(BootPreload.PropKinds.model_path(str(c.NIGHT))):
+			t.ok(BootPreload.PropKinds.model_path(str(c.NIGHT)) in extras, "the night model of %s (%s) is preloaded" % [k, c.NIGHT])
+	print("  city preload: %d files, %d prop models, %d Blender-made, %d named by the kinds' scripts" % [paths.size(), models, baked, extras.size()])

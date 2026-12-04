@@ -15,6 +15,8 @@ extends RefCounted
 const PropKinds := preload("res://world/props/prop_kinds.gd")
 const KITS := "res://world/kits/kits.json"
 const KIT_TEX := "res://world/kits/textures/"
+## (P2-1017) the composite city's folder and its layers folder (CITY_DIR, PILOT_DIR)
+const CityIndex := preload("res://world/streaming/city_index.gd")
 ## Longest wait for the loads before the city starts anyway (its own loads then finish them).
 const WAIT_MS := 8000
 
@@ -37,7 +39,11 @@ static var _end := -1
 ## levels) and every area kit's layers, atlas and signs, plus the kit noise. Only files that exist. Pure but for reads.
 static func paths_for(dir: String) -> PackedStringArray:
 	var out := PackedStringArray()
-	var dress: Variant = JSON.parse_string(FileAccess.get_file_as_string(dir + "dress.json")) if FileAccess.file_exists(dir + "dress.json") else null
+	# (P2-1017) the composite city's dress.json is in its layers folder, the pilot's (city_index.gd): read from the city
+	# folder, the preload found no dress at all and the street dressing's setup loaded every prop model and map on the
+	# main thread (2.8 s of the Chowk boot)
+	var layers := layers_of(dir)
+	var dress: Variant = JSON.parse_string(FileAccess.get_file_as_string(layers + "dress.json")) if FileAccess.file_exists(layers + "dress.json") else null
 	var kinds: Dictionary = (dress as Dictionary).get("kinds", {}) if dress is Dictionary else {}
 	for k: String in kinds:
 		out.append(PropKinds.model_path(k))
@@ -45,6 +51,12 @@ static func paths_for(dir: String) -> PackedStringArray:
 			for part: String in ["n", "m"]:
 				out.append(PropKinds.map_path(k, lod, part))
 		out.append(PropKinds.map_path(k, -1, "cut"))
+		# (P2-1017) a Blender-made model the street draws (P2-1004, props_baked.json) and its wear state maps
+		if ResourceLoader.exists(PropKinds.baked_path(k)) and _prop_lib().baked_allowed(k):
+			out.append(PropKinds.baked_path(k))
+			for st: String in _prop_lib().WEAR_STATES:
+				for part: String in ["albedo", "roughness"]:
+					out.append(PropKinds.wear_path(k, part, st))
 	var kits: Variant = JSON.parse_string(FileAccess.get_file_as_string(KITS)) if FileAccess.file_exists(KITS) else null
 	for kit: String in ((kits as Dictionary).get("kits", {}) if kits is Dictionary else {}):
 		for part: String in ["_tiles.png", "_atlas.png", "_signs.png"]:
@@ -57,6 +69,18 @@ static func paths_for(dir: String) -> PackedStringArray:
 			out.append(KIT_TEX + kit + "_signs_" + str((pl[kit] as Dictionary).get("suffix", "")) + ".png")
 	out.append(KIT_TEX + "kit_noise.png")
 	return PackedStringArray(Array(out).filter(func(p: String) -> bool: return ResourceLoader.exists(p)))
+
+
+## (P2-1017) The folder whose dressing layers (dress.json) a tile folder streams with: the pilot's for the composite
+## city (city_index.gd `layers`), the folder itself otherwise. Pure.
+## `--style-off=preload_dress` reads the city folder itself (no dress there): the before of P2-1017 for the boot A/B.
+static func layers_of(dir: String) -> String:
+	return CityIndex.PILOT_DIR if dir == CityIndex.CITY_DIR and not _off("preload_dress") else dir
+
+
+## The prop library script (loaded by path: its compile stays off this file's own load).
+static func _prop_lib() -> GDScript:
+	return load("res://world/props/prop_library.gd")
 
 
 ## Starts the threaded loads for a tile folder; answers how many.
@@ -88,7 +112,40 @@ static func start(dir: String) -> int:
 			var t := Time.get_ticks_msec()
 			vs.warm("parked")
 			return Time.get_ticks_msec() - t, Thread.PRIORITY_NORMAL)
+	if threads_make_resources():
+		# (P2-1017) what the kinds' scripts name (a stall's shut night model, a trim sheet): the scripts compile here, with
+		# the threads already loading, and stay held for the dressing's setup; their files join the threaded loads
+		for p: String in _extras(layers_of(dir)):
+			if not p in _paths:
+				ResourceLoader.load_threaded_request(p)
+				_paths.append(p)
+		n = _paths.size()
 	return n
+
+
+## (P2-1017) The files the dress kinds' scripts name beyond paths_for: each kind's NIGHT model and its maps (the shut
+## stalls) and its TRIM_SHEET images. Compiles and holds the kind scripts (main thread). Only files that exist.
+static func _extras(layers: String) -> PackedStringArray:
+	var out := PackedStringArray()
+	var dress: Variant = JSON.parse_string(FileAccess.get_file_as_string(layers + "dress.json")) if FileAccess.file_exists(layers + "dress.json") else null
+	var kinds: Dictionary = (dress as Dictionary).get("kinds", {}) if dress is Dictionary else {}
+	for k: String in kinds:
+		var sc := PropKinds.script_of(k)
+		if sc == null:
+			continue
+		_held.append(sc)
+		var c := sc.get_script_constant_map()
+		if c.has("NIGHT"):
+			var nk := str(c.NIGHT)
+			out.append(PropKinds.model_path(nk))
+			for lod in 4:
+				for part: String in ["n", "m"]:
+					out.append(PropKinds.map_path(nk, lod, part))
+		var trim: Dictionary = c.get("TRIM_SHEET", {})
+		if trim.has("sheet"):
+			for f: String in ["albedo.png", "normal.png", "orm.png"]:
+				out.append("res://assets/trims/%s/%s" % [str(trim.sheet), f])
+	return PackedStringArray(Array(out).filter(func(p: String) -> bool: return ResourceLoader.exists(p)))
 
 
 ## True while a started load still runs (and WAIT_MS has not passed). Never blocks: call it once a frame. When all are
