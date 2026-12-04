@@ -41,22 +41,22 @@ Building sets that map here: `lutyens_government`, `lutyens_bungalow`, `princely
 | Building depth | 12 to 30 m |
 | Setback from the road edge | 15 to 40 m |
 | Parapet | 0.9 m |
-| Wall height | 1.6 to 3 m |
+| Wall height | 1.6 to 2.6 m |
 
-Evidence: OSM levels in the lutyens_bungalow zones p10 1, p50 1, p90 2 (archetype lutyens_bungalow); area sheet lutyens_compounds (single storey bungalows 5 to 6 m with a veranda, a flat or low pitched roof); district bible lutyens_bungalow (plots of 0.5 to 1.5 ha, 15 to 40 m behind a hedge and a gate) and walled_compounds; wall heights an estimate until the board P2-975.
+Evidence: OSM levels in the lutyens_bungalow zones p10 1, p50 1, p90 2 (archetype lutyens_bungalow); area sheet lutyens_compounds (single storey bungalows 5 to 6 m with a veranda, a flat or low pitched roof); district bible lutyens_bungalow (plots of 0.5 to 1.5 ha, 15 to 40 m behind a hedge and a gate) and walled_compounds; board K5.md (P2-975, 18 dated photos): walls 1.6 to 2.1 m as a plinth with a railing, 2.2 to 2.4 m solid, ground storey 5.0 m, plinth 0.6 to 0.9 m, parapet 0.9 m.
 
 ## The 8 pieces
 
 | Slot | Piece | What it is | Width m | Height m |
 |---|---|---|---|---|
 | gf_shop | `k5_guard_hut` | Guard hut or gate lodge at the wall, a sentry box at the government and army gates | 2 to 4 | 2.6 to 3.2 |
-| gf_plain | `k5_wall_run` | Compound wall panel between piers, plaster painted white or buff, a coping, a railing top or a hedge behind on some | 3 to 6 | 1.6 to 3 |
+| gf_plain | `k5_wall_run` | Compound wall panel between piers: a red sandstone or rubble plinth with an iron railing (the Lutyens roads), a sandstone dado with a steel screen (security walls), a brick dado with railing panels (cantonment) or white plaster (bungalows); a coping on top | 2.5 to 6 | 1.6 to 2.6 |
 | up_window | `k5_bungalow_bay` | Bungalow front bay of white plaster with a tall window and green shutters | 3.5 to 5 | 4.5 to 5.5 |
 | up_balcony | `k5_veranda_bay` | Veranda bay of square or round columns under a flat roof, the deep shade behind | 3 to 4.5 | 4 to 5 |
-| corner | `k5_gate_pier` | Gate and wall pier with a cap and a lamp, the house number plate | 0.6 to 1.2 | 2 to 3.5 |
+| corner | `k5_gate_pier` | Wall pier every 3 m on railing walls and gate pier with a stone cap and a lamp, the house number plate; lantern finials on the big houses | 0.6 to 1.2 | 2.2 to 4.5 |
 | parapet | `k5_parapet` | Plain or balustraded parapet over a cornice on the bungalow | 3 to 5 | 0.8 to 1.1 |
 | roof_room | `k5_roof_feature` | Chimney stack or small chhatri on the big houses; a water tank on the staff quarters | 1.5 to 4 | 1.5 to 4 |
-| entry | `k5_gate` | Steel or iron gate of two leaves between two piers, a boom barrier at government and army gates | 4 to 7 | 1.8 to 3 |
+| entry | `k5_gate` | Steel or iron gate of two leaves between two piers, a boom barrier at government and army gates | 3 to 6 | 2 to 2.6 |
 
 ## Colours
 
@@ -81,4 +81,4 @@ Evidence: archetypes lutyens_bungalow (white render, cream, lime plaster), lutye
 
 ## Photos
 
-The dated Delhi photo board and the measured size sheet are P2-975; until then the evidence above is the zone area sheets in `harness/design/areas/`.
+The dated Delhi photo board and the measured size sheet: [K5.md](K5.md) (hand written, not generated). The sizes and pieces above take its measured numbers.

@@ -49,6 +49,10 @@ const text = `${stringify(next)}\n`;
 const sheets = new Map(FAMILY_IDS.map((k) => [`${SHEETS}/${doc.families[k].sheet.split('/').pop()}`, sheet(k)]));
 sheets.set(`${SHEETS}/README.md`, readme());
 for (const k of FAMILY_IDS) if (!doc.families[k].sheet.startsWith(`${SHEETS}/`)) throw new Error(`${k}: sheet must live in ${SHEETS}`);
+for (const k of FAMILY_IDS) {
+  const b = doc.families[k].board;
+  if (b && (!b.startsWith(`${SHEETS}/`) || !fs.existsSync(b))) throw new Error(`${k}: board ${b} must be a file in ${SHEETS}`);
+}
 
 if (process.argv.includes('--write')) {
   fs.writeFileSync(FILE, text);
@@ -144,13 +148,16 @@ function sheet(k) {
     '',
     '## Photos',
     '',
-    `The dated Delhi photo board and the measured size sheet are ${f.kit.tasks[0] ?? 'a later board task (none yet)'}; until then the evidence above is the zone area sheets in \`harness/design/areas/\`.`,
+    f.board
+      ? `The dated Delhi photo board and the measured size sheet: [${f.board.split('/').pop()}](${f.board.split('/').pop()}) (hand written, not generated). The sizes and pieces above take its measured numbers.`
+      : `The dated Delhi photo board and the measured size sheet are ${f.kit.tasks[0] ?? 'a later board task (none yet)'}; until then the evidence above is the zone area sheets in \`harness/design/areas/\`.`,
     '',
   ].join('\n');
 }
 
 function readme() {
-  const lines = [...FAMILY_IDS, OPEN].map((k) => `| ${k} | ${k === OPEN ? 'open land, no building kit' : `[${doc.families[k].name}](${doc.families[k].sheet.split('/').pop()})`} | ${counts[k]} | ${ha[k]} | ${k === OPEN ? '' : doc.families[k].kit.state} |`);
+  const board = (f) => (f.board ? `[${f.board.split('/').pop()}](${f.board.split('/').pop()})` : f.kit.tasks[0] ? `see ${f.kit.tasks[0]}` : 'none yet');
+  const lines = [...FAMILY_IDS, OPEN].map((k) => `| ${k} | ${k === OPEN ? 'open land, no building kit' : `[${doc.families[k].name}](${doc.families[k].sheet.split('/').pop()})`} | ${counts[k]} | ${ha[k]} | ${k === OPEN ? '' : doc.families[k].kit.state} | ${k === OPEN ? '' : board(doc.families[k])} |`);
   return [
     '# Kit families',
     '',
@@ -158,11 +165,13 @@ function readme() {
     '',
     `The common level of the whole map: each of the ${zones.length} district zones (harness/data/zones.json \`districtZones\`) has one kit family, or open. ${built} zones are built up, ${counts[OPEN]} are open land. A zone takes its building set's family unless families.json \`zoneFamily\` gives it its own, with the reason; ${Object.keys(doc.zoneFamily).length} zones do. Each family splits into exact local sub-kits in its area refinement. The plain masses (P2-475) take their heights from the family's size sheet; the map scale kit recipe (P2-959) takes the family's 8 pieces, with code kits standing in until the family's Blender kit is made.`,
     '',
-    '| Family | Name | Zones | Drawn ha | Kit |',
-    '|---|---|---|---|---|',
+    '| Family | Name | Zones | Drawn ha | Kit | Photo board |',
+    '|---|---|---|---|---|---|',
     ...lines,
     '',
     'Drawn hectares are the zone areas as the design draws them on 10 m cells (a block zone over its ground zone, before gaps are filled).',
+    '',
+    'A photo board (`K<n>.md`, families.json `board`) is hand written: dated Delhi photos with licence and page, the measured size sheet and the pieces, most repeated first. Its photos are kept per piece in harness/data/reality_refs.json.',
     '',
   ].join('\n');
 }

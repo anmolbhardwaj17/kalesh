@@ -37,4 +37,28 @@ describe('district style catalogue on disk', () => {
     expect(checkFamilies(doc, zones, palette)).toEqual([]);
     for (const k of FAMILY_IDS) expect(fs.existsSync(doc.families[k].sheet)).toBe(true);
   });
+
+  it('a family board has at least 8 dated photos with licence and Commons page, kept per piece in reality_refs (P2-975)', () => {
+    const refs = read('harness/data/reality_refs.json').refs;
+    const boards = FAMILY_IDS.filter((k) => doc.families[k].board);
+    expect(boards).toContain('K5');
+    for (const k of boards) {
+      const text = fs.readFileSync(doc.families[k].board, 'utf8');
+      // photo rows: | K5-01 | 2022-08-16 | CC BY-SA 4.0 | author | what | https://commons.wikimedia.org/wiki/File:... |
+      const rows = text.split('\n').filter((l) => new RegExp(`^\\| ${k}-\\d\\d \\| (20(19|2\\d))`).test(l));
+      expect(rows.length).toBeGreaterThanOrEqual(8);
+      for (const r of rows) {
+        expect(r).toMatch(/\| (CC0|CC BY 4\.0|CC BY-SA 4\.0|CC BY 2\.0|GODL-India) \|/);
+        expect(r).toMatch(/\| https:\/\/commons\.wikimedia\.org\/wiki\/File:\S+ \|$/);
+      }
+      expect(text).toMatch(/## Size sheet/);
+      expect(text).not.toMatch(/—/);
+      // every piece of the family is ranked on the board and has its kept photos
+      for (const p of doc.families[k].pieces) {
+        expect(text).toContain(`\`${p.id}\``);
+        expect(refs[p.id]?.length ?? 0).toBeGreaterThan(0);
+        for (const x of refs[p.id]) expect(fs.existsSync(x.file)).toBe(true);
+      }
+    }
+  });
 });
