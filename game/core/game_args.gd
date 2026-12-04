@@ -34,6 +34,9 @@
 ##   --traffic=<on|off>   zone traffic (game/ai/traffic.gd, P2-161): `on` starts a traffic zone by itself when the player comes
 ##                        near (the default outside --verify and --grey), `off` never (the default under --verify: the
 ##                        harness starts a zone when a scenario asks). Read by the traffic node, like --vehicle-models
+##   --traffic-ring=on    the live traffic ring (P2-958, game/ai/traffic_live.gd, game/data/traffic/ring.json): lane
+##                        followers round the player on every tile outside the traffic zones; off by default until the
+##                        cost pass W13. Read by the traffic node
 ##   --platform-cars=off  the platform cars (the Bichhoo, P2-345) out of traffic and parking: the old vehicle set (the A/B);
 ##                        on by default. Read by game/vehicles/vehicle_models.gd is_platform, like --vehicle-models=off
 ##   --props-baked=<ids>  (P2-1004) the street draws these kinds' Blender-made models (comma separated, or all) before

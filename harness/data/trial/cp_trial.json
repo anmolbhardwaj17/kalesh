@@ -244,7 +244,8 @@
       ]
     }
   ],
-  "query": "traffic=on&people=on",
+  "query": "traffic=on&people=on&traffic-ring=on",
+  "_query": "(P2-958) traffic-ring=on: the trial street's moving traffic is the live ring (game/ai/traffic_live.gd), not a hand made zone (P2-859 merged into W8); P2-861's side by side shoots cp_trial_front_10m, cp_trial_walk and cp_trial_band with it",
   "bakedProps": [
     "handcart",
     "barricade_water_red"
