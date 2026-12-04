@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-04T16:45:19.100Z",
+  "updated": "2026-12-04T17:01:45.412Z",
   "phases": [
     {
       "id": "P0",
@@ -36718,7 +36718,9 @@
       "kind": "feature",
       "status": "doing",
       "attempts": 1,
-      "notes": [],
+      "notes": [
+        "Paused 2026-12-04 by the owner (\"bro we gotta stop now whatever taks is done put in to playlatest buildone and lets pause\"). The builder was stopped mid run; its unverified work is parked as WIP commit cd741ed3c on branch task/P2-1023-backdrop-night (pushed, not merged): far_lights.gd and .gdshader, lights.ts and lights.test.ts, edge_backdrop.js, far_band_sheets.js. Resume from that branch."
+      ],
       "created": "2026-12-04T08:17:02.123Z",
       "type": "system",
       "lane": "world",
