@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-04T09:28:01.827Z",
+  "updated": "2026-12-04T10:18:16.503Z",
   "phases": [
     {
       "id": "P0",
@@ -36689,6 +36689,28 @@
       "lane": "world",
       "look": false,
       "started": "2026-12-04T09:28:01.827Z"
+    },
+    {
+      "id": "P2-1025",
+      "phase": "P2",
+      "title": "Rare boot stall: landmarks lap hits its 20 s limit and the room images never finish (worker pool blocked?)",
+      "desc": "Seen twice in about 20 Chandni boots (P2-1017 once, ready 28 s; P2-1024 once on the old path, ab3 run A#3: landmarks lap at its 20 s limit, rooms_wait at its 8 s cap, ready 35.9 s, no landmarks_tiles entry read in 20 s). Points at a blocked worker pool. bootcost keeps only the 'tiles:' log lines, so no full log was caught (harness/reports/bootcost/p2-1024_ab3.json row 5). Not yet seen on the new path (P2-1024 boot stores). First make bootcost keep the full log of any boot over 15 s, then catch and explain one.",
+      "accept": [
+        "bootcost keeps the full engine log of a boot over 15 s (test)",
+        "20 Chandni boots in a row with 0 stalls, or one stall caught with its full log and its cause named",
+        "if a cause is found, a test that fails before the fix and passes after",
+        "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
+        "If the bug was seen by eye, the original view is re-shot at the same camera and passes (kept as a permanent test view)"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 3,
+      "kind": "bug",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-04T10:18:16.502Z",
+      "type": "bug"
     }
   ]
 }

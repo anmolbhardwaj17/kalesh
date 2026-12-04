@@ -2912,3 +2912,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-04 14:50 [P2-1024] tagged: lane world, look false
 - 2026-12-04 14:57 [P2-1017] partial: Chandni boot still about 10.4 s (9.9 to 11.4 s); plain boot 8.7 s and ITO 8.4 to 9.0 s now under; the rest of the cut (rooms wait, first ring prepare, preload on the critical path, power lines) goes to P2-1024; the perf scenario was not judged (a non-harness Blender render kept the window unclean) (follow-up P2-1024, lane world)
 - 2026-12-04 14:58 [P2-1024] start (attempt 1): Chandni Chowk boot still about 10.4 s: rooms wait, first ring building prepare and the preload on the critical path
+- 2026-12-04 15:48 [P2-1025] added: Rare boot stall: landmarks lap hits its 20 s limit and the room images never finish (worker pool blocked?) (type bug)
