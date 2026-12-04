@@ -8,6 +8,7 @@
 ## 5 budgets': only the few people next to the camera draw it; until P2-712's authored garments).
 extends RefCounted
 
+const CrowdFiles := preload("res://characters/crowd/crowd_files.gd")
 const Looks := preload("res://characters/crowd/crowd_looks.gd")
 const WARDROBE := "res://data/people/wardrobe.json"
 const BODIES := "res://data/people/bodies.json"
@@ -90,7 +91,7 @@ func test_family_rows_keep_the_triangle_caps() -> void:
 	var rows: Array = (data.get("bodies", []) as Array).filter(func(b: Dictionary) -> bool: return b.has("family"))
 	t.ok(rows.size() >= 12, "%d family rows in bodies.json" % rows.size())
 	for b: Dictionary in rows:
-		var built := str(data.out) + str(b.id) + ".res"
+		var built := CrowdFiles.row_path(data, b)
 		if not ResourceLoader.exists(built):
 			t.ok(false, "%s is built (%s)" % [b.id, built])
 			continue

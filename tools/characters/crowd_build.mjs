@@ -4,7 +4,10 @@
 //   node tools/characters/crowd_build.mjs [<body id> ...]
 //   node tools/characters/crowd_build.mjs --sheet   (P2-702: harness/reports/characters/mh_bodyset.jpg from the crowd_bodyset shots)
 //   node tools/characters/crowd_build.mjs --clips   (P2-735: every clip id of every built file of rig/crowd with its source,
-//     the folder's size; fails on a clip that is not Mixamo's (owner 2026-11-29: one motion library) or a folder over 40 MB)
+//     the folder's size; fails on a clip that is not Mixamo's (owner 2026-11-29: one motion library), a file in the
+//     wrong folder or rig/crowd over its budget)
+//   node tools/characters/crowd_build.mjs --relocate   (P2-943: moves every built file to its folder without a rebuild:
+//     a weight 0 row and the clip file of a body no street row uses live in rig/crowd_bench, the rest in rig/crowd)
 // Runs game/characters/tools/build_crowd.gd headless (bake code: game/characters/crowd/crowd_bake.gd) and writes
 // game/characters/rig/crowd/<id>.res (committed). Prints one line per body and per clip: rows, length, the ground
 // height, a walk's own speed and slide, a sit's seat height. A new character model: add its row to bodies.json, run this.
@@ -84,6 +87,28 @@ export function crowdSize(dir) {
   return { files: files.length, clipFiles: clips.length, total: files.reduce((a, f) => a + size(f), 0), clips: clips.reduce((a, f) => a + size(f), 0) };
 }
 
+// P2-943: where each built file belongs (as crowd_files.gd dir_of and clips_path): file name -> 'out' (rig/crowd, what
+// the street loads) or 'bench' (rig/crowd_bench: a weight 0 row, and the clip file of a body no street row uses).
+export function crowdHomes(data) {
+  const onStreet = (b) => (b.weight ?? 1) > 0;
+  const streetBodies = new Set((data.bodies || []).filter(onStreet).map((b) => b.body || b.id));
+  const out = {};
+  for (const b of data.bodies || []) {
+    out[`${b.id}.res`] = onStreet(b) ? 'out' : 'bench';
+    const body = b.body || b.id;
+    out[`${body}_clips.res`] = streetBodies.has(body) ? 'out' : 'bench';
+  }
+  return out;
+}
+
+// P2-943: the files of the two folders (name lists) that are not where crowdHomes puts them, or belong to no row.
+export function misplaced(data, files) {
+  const homes = crowdHomes(data);
+  const bad = [];
+  for (const [where, names] of Object.entries(files)) for (const f of names) if (homes[f] !== where) bad.push(`${where}/${f} (${homes[f] ? `belongs in ${homes[f]}` : 'no row'})`);
+  return bad;
+}
+
 // P2-735: the clip table a row bakes (as build_crowd.gd): a `mixamo` row the shared clips whose src is mx: plus
 // `mhClips`, any other row the shared table; then the row's own `clips` over it. Clip id -> src.
 export function clipSources(data, row) {
@@ -115,8 +140,16 @@ export function checkClipFiles(files, data) {
 // 68 MB while the pack tees are fitted whole (decisions.md 2026-12-02 'P2-707 round 5 budgets', until P2-712); 75 MB with
 // the kurta rows of the men and the women (decisions.md 2026-12-02 'P2-777 rig budget'); 65 MB again since P2-778 retired
 // ten rows nothing draws or reads (decisions.md 2026-12-02 'P2-778 rig/crowd back to 65 MB'); 67 MB since the street rows'
-// far level is their middle mesh (P2-768; decisions.md 2026-12-02 'P2-768 far level')
-export const CROWD_BUDGET_BYTES = 68e6;
+// far level is their middle mesh (P2-768; decisions.md 2026-12-02 'P2-768 far level'); 50 MB since the weight 0 rows and
+// their bodies' clip files moved to rig/crowd_bench (P2-943; decisions.md 2026-12-04 'P2-943 crowd bench folder')
+export const CROWD_BUDGET_BYTES = 50e6;
+const CROWD_DIR = path.join(ROOT, 'game/characters/rig/crowd');
+const BENCH_DIR = path.join(ROOT, 'game/characters/rig/crowd_bench');
+
+function folderFiles() {
+  const ls = (d) => (fs.existsSync(d) ? fs.readdirSync(d).filter((x) => x.endsWith('.res')) : []);
+  return { out: ls(CROWD_DIR), bench: ls(BENCH_DIR) };
+}
 
 function godotBin() {
   return spawnSync('node', ['harness/bin/godot.mjs', 'path'], { cwd: ROOT, encoding: 'utf8' }).stdout.trim();
@@ -217,9 +250,27 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     bad += c.foreign.length;
     console.log(`${c.file} (${c.row}) ${c.clips.length} clips: ${c.clips.map((x) => `${x}=${c.src[x]}`).join(' ')}${c.foreign.length ? `  NOT MIXAMO: ${c.foreign.join(', ')}` : ''}`);
   }
-  const sz = crowdSize(path.join(ROOT, 'game/characters/rig/crowd'));
+  const sz = crowdSize(CROWD_DIR);
+  const bz = fs.existsSync(BENCH_DIR) ? crowdSize(BENCH_DIR) : { files: 0, total: 0 };
+  const wrong = misplaced(data, folderFiles());
   console.log(`rig/crowd: ${sz.files} files, ${checked.length} carry clips, ${bad} clips not from Mixamo; size ${(sz.total / 1e6).toFixed(2)} MB (budget ${CROWD_BUDGET_BYTES / 1e6} MB)`);
-  process.exit(bad || sz.total > CROWD_BUDGET_BYTES ? 1 : 0);
+  console.log(`rig/crowd_bench: ${bz.files} files, ${(bz.total / 1e6).toFixed(2)} MB (weight 0 rows, not loaded on the street)`);
+  if (wrong.length) console.log(`misplaced: ${wrong.join(', ')} (node tools/characters/crowd_build.mjs --relocate)`);
+  process.exit(bad || wrong.length || sz.total > CROWD_BUDGET_BYTES ? 1 : 0);
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url) && process.argv[2] === '--relocate') {
+  const r = spawnSync(godotBin(), ['--headless', '--path', 'game', '-s', 'res://characters/tools/build_crowd.gd', '--quit-after', '20000', '--', '--relocate'],
+    { cwd: ROOT, encoding: 'utf8', timeout: 300000, maxBuffer: 64 * 1024 * 1024 });
+  const text = `${r.stdout}\n${r.stderr}`;
+  console.log(text.split('\n').filter((l) => /^(relocate|build_crowd)/.test(l) || /ERROR/.test(l)).join('\n'));
+  if (r.status !== 0 || !/build_crowd: ok/.test(text)) { console.log(`crowd_build --relocate: failed (exit ${r.status})`); process.exit(1); }
+  const data = JSON.parse(fs.readFileSync(path.join(ROOT, 'game/data/people/bodies.json'), 'utf8'));
+  const wrong = misplaced(data, folderFiles());
+  const sz = crowdSize(CROWD_DIR);
+  const bz = crowdSize(BENCH_DIR);
+  console.log(`rig/crowd ${(sz.total / 1e6).toFixed(2)} MB in ${sz.files} files (budget ${CROWD_BUDGET_BYTES / 1e6} MB); rig/crowd_bench ${(bz.total / 1e6).toFixed(2)} MB in ${bz.files} files${wrong.length ? `; misplaced: ${wrong.join(', ')}` : ''}`);
+  process.exit(wrong.length ? 1 : 0);
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url) && !process.argv[2]?.startsWith('--')) {
@@ -232,8 +283,12 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const lines = text.split('\n').filter((l) => /^(body|blend|clip|build_crowd)/.test(l) || (bad && /ERROR|error|at:/.test(l)));
   console.log(lines.join('\n'));
   if (bad) { console.log(`crowd_build: failed (exit ${r.status})`); process.exit(1); }
-  const dir = path.join(ROOT, 'game/characters/rig/crowd');
-  for (const f of fs.readdirSync(dir).filter((x) => x.endsWith('.res'))) console.log(`${path.relative(ROOT, path.join(dir, f))} ${(fs.statSync(path.join(dir, f)).size / 1e6).toFixed(2)} MB`);
-  const sz = crowdSize(dir);
-  console.log(`rig/crowd total ${(sz.total / 1e6).toFixed(2)} MB in ${sz.files} files (${sz.clipFiles} clip files, one a body: ${(sz.clips / 1e6).toFixed(2)} MB)`);
+  for (const dir of [CROWD_DIR, BENCH_DIR].filter((d) => fs.existsSync(d))) {
+    for (const f of fs.readdirSync(dir).filter((x) => x.endsWith('.res'))) console.log(`${path.relative(ROOT, path.join(dir, f))} ${(fs.statSync(path.join(dir, f)).size / 1e6).toFixed(2)} MB`);
+  }
+  const sz = crowdSize(CROWD_DIR);
+  console.log(`rig/crowd total ${(sz.total / 1e6).toFixed(2)} MB in ${sz.files} files (${sz.clipFiles} clip files, one a body: ${(sz.clips / 1e6).toFixed(2)} MB; budget ${CROWD_BUDGET_BYTES / 1e6} MB)`);
+  if (fs.existsSync(BENCH_DIR)) { const bz = crowdSize(BENCH_DIR); console.log(`rig/crowd_bench total ${(bz.total / 1e6).toFixed(2)} MB in ${bz.files} files`); }
+  const wrong = misplaced(JSON.parse(fs.readFileSync(path.join(ROOT, 'game/data/people/bodies.json'), 'utf8')), folderFiles());
+  if (wrong.length) console.log(`misplaced: ${wrong.join(', ')} (node tools/characters/crowd_build.mjs --relocate)`);
 }

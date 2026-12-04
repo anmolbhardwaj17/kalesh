@@ -9,7 +9,7 @@
 // a cost probe; with count over the body list the per-body shots are skipped and perf is read with and without the row).
 // `node tools/characters/mh_intake.mjs --sheet` draws harness/reports/characters/mh_lineup.jpg from the shots.
 // P2-701 (plan P2-697 step 2): then each built crowd body of the MakeHuman rows (param crowd, default ['mh_male'];
-// rig/crowd/<id>.res, weight 0 so only the sheet shows it) stands in a row through people('sheet', {body}) on the
+// rig/crowd_bench/<id>.res since P2-943, weight 0 so only the sheet shows it) stands in a row through people('sheet', {body}) on the
 // six poses walk (walk_b), jog, stand (idle_a), sit (sit_a, on a stool), squat and wave, held at one phase. Shots
 // crowd_<body>_poses_front and _poses_side (the row), crowd_<body>_stand_front and _stand_side and crowd_<body>_walk_side
 // at 3 m. Checks per body: the walk's slide at the planted ball of the foot under 5 percent (the bake's measure), its

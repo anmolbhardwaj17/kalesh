@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { MH_REL, checkClipFiles, clipSources, crowdSize, deliveryDir, mhImport, sourceFiles } from './crowd_build.mjs';
+import { CROWD_BUDGET_BYTES, MH_REL, checkClipFiles, clipSources, crowdHomes, crowdSize, deliveryDir, mhImport, misplaced, sourceFiles } from './crowd_build.mjs';
 
 describe('crowd_build MakeHuman sources', () => {
   it('retargets the <file>_rig skeleton through the MakeHuman bone map and keeps the A-pose', () => {
@@ -86,5 +86,25 @@ describe('crowd_build Mixamo-only clips', () => {
     expect(r.map((x) => x.file)).toEqual(['man_a.res', 'mh_x_clips.res']);
     expect(r[0].foreign).toEqual(['sit_b']);
     expect(r[1]).toMatchObject({ row: 'mh_x', foreign: ['walk_a'], src: { walk_a: '?', walk_b: 'mx:walking' } });
+  });
+
+  // P2-943: rig/crowd holds what the street loads; a weight 0 row and a body only such rows use live in rig/crowd_bench
+  it('puts a weight 0 row and the clip file of a body no street row wears on the bench', () => {
+    const d = { bodies: [{ id: 'plain', weight: 0 }, { id: 'plain_o1', body: 'plain' }, { id: 'lone', weight: 0 }, { id: 'lone_o1', body: 'lone', weight: 0 }, { id: 'old' }] };
+    expect(crowdHomes(d)).toEqual({
+      'plain.res': 'bench', 'plain_clips.res': 'out', 'plain_o1.res': 'out', 'lone.res': 'bench', 'lone_clips.res': 'bench', 'lone_o1.res': 'bench',
+      'old.res': 'out', 'old_clips.res': 'out',
+    });
+    expect(misplaced(d, { out: ['plain_o1.res', 'plain_clips.res', 'lone.res'], bench: ['plain.res', 'ghost.res'] }))
+      .toEqual(['out/lone.res (belongs in bench)', 'bench/ghost.res (no row)']);
+    expect(CROWD_BUDGET_BYTES).toBe(50e6);
+  });
+
+  it('keeps every built file of the repo in its folder and rig/crowd within its budget', () => {
+    const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
+    const data = JSON.parse(fs.readFileSync(path.join(root, 'game/data/people/bodies.json'), 'utf8'));
+    const ls = (d) => fs.readdirSync(path.join(root, d)).filter((x) => x.endsWith('.res'));
+    expect(misplaced(data, { out: ls('game/characters/rig/crowd'), bench: ls('game/characters/rig/crowd_bench') })).toEqual([]);
+    expect(crowdSize(path.join(root, 'game/characters/rig/crowd')).total).toBeLessThanOrEqual(CROWD_BUDGET_BYTES);
   });
 });

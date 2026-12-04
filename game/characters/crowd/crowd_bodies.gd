@@ -127,7 +127,7 @@ func setup_begin(max_people: int, bounds: AABB) -> bool:
 	for b: Dictionary in data.get("bodies", []):
 		if (not only.is_empty() and not only.has(str(b.id))) or not on_street(b) and (not all_bodies or (b.has("outfit") and not wanted.has(str(b.id)))):
 			continue
-		_pending.append(str(data.get("out", "res://characters/rig/crowd/")) + str(b.id) + ".res")
+		_pending.append(Files.row_path(data, b))
 	for i in capacity:
 		_body.append("")
 		_xf.append(Transform3D.IDENTITY)

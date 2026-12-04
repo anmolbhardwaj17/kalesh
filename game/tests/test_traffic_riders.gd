@@ -39,7 +39,7 @@ func test_the_rider_rows_are_built_with_the_drive_clip() -> void:
 		var body: Dictionary = rows.get(str(rows[id].get("body", id)), {})
 		var src := str(((body.get("clips", {}) as Dictionary).get(Riders.CLIP, {}) as Dictionary).get("src", ""))
 		t.ok(src == "mx:driving", "%s: its body %s plays the Mixamo driving clip (%s)" % [id, body.get("id", "?"), src])
-		var built: Dictionary = Files.with_clips(Files.built("res://characters/rig/crowd/%s.res" % id).get_meta("crowd", {}))
+		var built: Dictionary = Files.with_clips(Files.built(Files.path_of(id)).get_meta("crowd", {}))
 		var c: Dictionary = (built.get("clips", {}) as Dictionary).get(Riders.CLIP, {})
 		t.ok(str(c.get("kind", "")) == "sit" and float(c.get("seat", 0.0)) > 0.35 and float(c.get("seat", 0.0)) < 0.55,
 			"%s: the built drive clip sits (seat %.2f m)" % [id, float(c.get("seat", 0.0))])

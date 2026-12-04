@@ -16,8 +16,11 @@ const MH_SRC := "res://characters/mh_src/"
 ## pack tees are fitted whole (decisions.md 2026-12-02 'P2-707 round 5 budgets', until P2-712's authored garments), 75 MB
 ## with the kurta rows of the men (P2-712) and the women (P2-777; decisions.md 2026-12-02 'P2-777 rig budget'), 65 MB
 ## again since P2-778 retired ten rows nothing draws or reads (decisions.md 2026-12-02 'P2-778 rig/crowd back to 65 MB'),
-## 68 MB (P2-768 hair mid 0.5 on men's cuts) since the street rows' far level is their middle mesh (P2-768; decisions.md 2026-12-02 'P2-768 far level').
-const BUDGET := 68000000
+## 68 MB (P2-768 hair mid 0.5 on men's cuts) since the street rows' far level is their middle mesh (P2-768; decisions.md 2026-12-02 'P2-768 far level'),
+## 50 MB since the weight 0 rows and the clip files of bodies only they use live in rig/crowd_bench (P2-943; decisions.md
+## 2026-12-04 'P2-943 crowd bench folder'): rig/crowd holds only what the street loads.
+const BUDGET := 50000000
+const Files := preload("res://characters/crowd/crowd_files.gd")
 
 var t
 
@@ -87,7 +90,7 @@ func test_quaternion_rows_rebuild_the_matrices_and_follow_on_in_sign() -> void:
 func test_a_row_takes_its_clips_from_its_bodys_clip_file() -> void:
 	t.ok(CrowdBodies.with_clips({"id": "x", "bones": 1}) == {"id": "x", "bones": 1}, "a row with its clips inline is kept")
 	t.ok(not CrowdBodies.with_clips({"id": "x", "clips_file": "res://nowhere_clips.res"}).has("bones"), "a missing clip file gives no clips (the loader reports it)")
-	var path := "res://characters/rig/crowd/mh_female.res"
+	var path := Files.path_of("mh_female")
 	if not ResourceLoader.exists(path):
 		t.ok(false, "%s is built (node tools/characters/crowd_build.mjs)" % path)
 		return
@@ -131,7 +134,7 @@ func test_every_makehuman_row_is_built_delhi_tall_and_walks_planted() -> void:
 	var clip_files := {}
 	for b: Dictionary in rows:
 		t.ok(float(b.get("weight", 1.0)) == 0.0, "%s keeps weight 0 until the swap (step 10)" % b.id)
-		var path := str(data.out) + str(b.id) + ".res"
+		var path := Files.row_path(data, b)
 		if not ResourceLoader.exists(path):
 			t.ok(false, "%s is built" % path)
 			continue
@@ -152,3 +155,40 @@ func test_every_makehuman_row_is_built_delhi_tall_and_walks_planted() -> void:
 			if f.ends_with(".res"):
 				total += FileAccess.open(str(data.out) + f, FileAccess.READ).get_length()
 	t.ok(total > 0 and total <= BUDGET, "rig/crowd holds %.2f MB (%.0f or less)" % [total / 1e6, BUDGET / 1e6])
+
+
+## P2-943: a row's folder and its body's clip file follow its weight: what the street may draw in `out`, a weight 0 row
+## and the clip file of a body no street row uses in `benchOut`.
+func test_a_weight_0_row_and_a_body_only_it_uses_live_on_the_bench() -> void:
+	var d := {"out": "res://s/", "benchOut": "res://b/", "bodies": [{"id": "plain", "weight": 0}, {"id": "plain_o1", "body": "plain"},
+		{"id": "lone", "weight": 0}, {"id": "lone_o1", "body": "lone", "weight": 0}, {"id": "old"}]}
+	var rows: Array = d.bodies
+	t.ok(Files.row_path(d, rows[0]) == "res://b/plain.res", "a weight 0 row is built on the bench (%s)" % Files.row_path(d, rows[0]))
+	t.ok(Files.row_path(d, rows[1]) == "res://s/plain_o1.res" and Files.row_path(d, rows[4]) == "res://s/old.res", "a street row (weight 1 or none) is in the street folder")
+	t.ok(Files.clips_path(d, "plain") == "res://s/plain_clips.res", "a body a street row wears keeps its clip file in the street folder")
+	t.ok(Files.clips_path(d, "lone") == "res://b/lone_clips.res", "a body only weight 0 rows use keeps its clip file on the bench")
+	t.ok(Files.files_of(d, rows[2])[0] == "res://b/lone.res", "files_of loads a bench row from the bench")
+	var no_bench := {"out": "res://s/", "bodies": [{"id": "x", "weight": 0}]}
+	t.ok(Files.row_path(no_bench, no_bench.bodies[0]) == "res://s/x.res", "with no benchOut every row stays in out")
+
+
+## P2-943: every built file of the two folders is where its row puts it (node tools/characters/crowd_build.mjs --relocate
+## moves a row whose weight changed), and every row of bodies.json is built.
+func test_every_built_file_lives_in_its_folder() -> void:
+	var data := _data()
+	t.ok(str(data.get("benchOut", "")) == "res://characters/rig/crowd_bench/", "bodies.json names the bench folder")
+	var home := {}
+	for b: Dictionary in data.bodies:
+		home[Files.row_path(data, b)] = true
+		home[Files.clips_path(data, str(b.get("body", b.id)))] = true
+		t.ok(ResourceLoader.exists(Files.row_path(data, b)), "%s is built in its folder (%s)" % [b.id, Files.row_path(data, b)])
+	var stray: Array[String] = []
+	var bench := 0
+	for dir: String in [str(data.out), str(data.benchOut)]:
+		for f: String in DirAccess.get_files_at(dir):
+			if f.ends_with(".res") and not home.has(dir + f):
+				stray.append(dir + f)
+			if dir == str(data.benchOut) and f.ends_with(".res"):
+				bench += FileAccess.open(dir + f, FileAccess.READ).get_length()
+	t.ok(stray.is_empty(), "no built file outside its row's folder or of no row: %s" % str(stray))
+	t.ok(bench > 0, "rig/crowd_bench holds %.2f MB (weight 0 rows, not loaded on the street)" % (bench / 1e6))
