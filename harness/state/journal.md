@@ -2918,3 +2918,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-04 16:01 [P2-1017] partial closed: Brought to its bar by P2-1024: the composite city's boot preload fix (P2-1017, city setup about 2.5 s shorter) plus the boot stores (P2-1024); Chandni boot 5.9 to 6.5 s and the walk load 6.1 to 7.7 s, under 9 s; plain boot 5.5 to 5.9 s.
 - 2026-12-04 16:13 [P2-621] start (attempt 1): Quiet window perf for the whole map: stream_far_200, far_ring_cost_dk, boot cost and the perf scenario
 - 2026-12-04 16:13 [P2-1006] start (attempt 1): Frame line remeasure in a quiet window (load 4 or less), before the owner's line call
+- 2026-12-04 16:37 mentor message mmx8vqkvx handled (triage answer): One builder runs: P2-1006 plus P2-621, the quiet window perf remeasure. Next: P2-1019 backdrop band ground, P2-1020 backdrop band blocks, P2-1021 skyline rim.
