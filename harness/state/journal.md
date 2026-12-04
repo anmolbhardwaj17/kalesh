@@ -2946,3 +2946,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-04 19:51 [P2-1030] added: Dashboard live strip hides main checkout builders registered under the world or people lane (type tooling)
 - 2026-12-04 19:52 [P2-1031] added from note mmx92nd57 (triage broken): Dashboard live strip hides main checkout builders (world lane)
 - 2026-12-04 19:52 mentor message mmx92nd57 handled (triage broken): Found it: builders in the main checkout were registered as lane world, which the live strip looks for in a worktree that does not exist, so their cards were hidden. The running builder is now registered as main and its shots show. Proper fix is a task (after the stop).
+- 2026-12-04 19:52 [P2-1030] skipped: Duplicate of P2-1031 (the owner's report triaged as broken); its cause and acceptance are a note on P2-1031.
