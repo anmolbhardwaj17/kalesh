@@ -76,3 +76,40 @@ export function shareText(s) {
   const ms = Object.entries(s.msLeft).map(([k, v]) => `${v ?? '-'} ms ${k.replace('under', 'under ')}`).join(', ');
   return `${s.view} ${s.tag}: frame ${s.frameP95Ms ?? '-'} ms (${s.bound ?? '-'}) leaves ${ms}; ${s.callsLeft.underWarn ?? '-'} draw calls under the warn, ${s.callsLeft.underFail ?? '-'} under the fail; load ${s.loadMax ?? '-'}${s.loaded ? ' (over the compare limit)' : ''}`;
 }
+
+/**
+ * P2-1006: the table beside an earlier one (the loaded P2-829 table beside the quiet remeasure). Pairs rows by view and
+ * tag; each pair gets the change (now minus before) of GPU p95, game CPU p95, frame, draw calls and triangles, and both
+ * loads. A row only in one table is listed with `missing` 'before' or 'now'. Rows keep the order of `now`, then the
+ * rows only in `before`.
+ */
+export function compareRows(before = [], now = []) {
+  const key = (r) => `${r.view}|${r.tag}`;
+  const old = new Map((before || []).map((r) => [key(r), r]));
+  const d = (a, b) => (num(a) && num(b) ? r2(a - b) : null);
+  const out = [];
+  const seen = new Set();
+  for (const r of now || []) {
+    const b = old.get(key(r));
+    seen.add(key(r));
+    if (!b) { out.push({ view: r.view, tag: r.tag, missing: 'before', now: { frameP95Ms: r.frameP95Ms, loadMax: r.loadMax } }); continue; }
+    out.push({
+      view: r.view, tag: r.tag, missing: null,
+      before: { gpuP95Ms: b.gpuP95Ms, cpuP95Ms: b.cpuP95Ms, frameP95Ms: b.frameP95Ms, drawCalls: b.drawCalls, triangles: b.triangles, loadMax: b.loadMax },
+      now: { gpuP95Ms: r.gpuP95Ms, cpuP95Ms: r.cpuP95Ms, frameP95Ms: r.frameP95Ms, drawCalls: r.drawCalls, triangles: r.triangles, loadMax: r.loadMax },
+      change: { gpuP95Ms: d(r.gpuP95Ms, b.gpuP95Ms), cpuP95Ms: d(r.cpuP95Ms, b.cpuP95Ms), frameP95Ms: d(r.frameP95Ms, b.frameP95Ms), drawCalls: d(r.drawCalls, b.drawCalls), triangles: d(r.triangles, b.triangles) },
+      framePct: num(r.frameP95Ms) && num(b.frameP95Ms) && b.frameP95Ms > 0 ? Math.round(((r.frameP95Ms - b.frameP95Ms) / b.frameP95Ms) * 100) : null,
+    });
+  }
+  for (const b of before || []) if (!seen.has(key(b))) out.push({ view: b.view, tag: b.tag, missing: 'now', before: { frameP95Ms: b.frameP95Ms, loadMax: b.loadMax } });
+  return out;
+}
+
+/** One printed line of the comparison. */
+export function compareText(c) {
+  const head = `${String(c.view).padEnd(22)} ${String(c.tag).padEnd(9)}`;
+  if (c.missing === 'before') return `${head} new row: frame ${c.now.frameP95Ms ?? '-'} ms at load ${c.now.loadMax ?? '-'} (not in the earlier table)`;
+  if (c.missing === 'now') return `${head} not remeasured: frame ${c.before.frameP95Ms ?? '-'} ms at load ${c.before.loadMax ?? '-'}`;
+  const sg = (v) => (num(v) ? `${v > 0 ? '+' : ''}${v}` : '-');
+  return `${head} frame ${c.before.frameP95Ms ?? '-'} -> ${c.now.frameP95Ms ?? '-'} ms (${sg(c.change.frameP95Ms)}, ${sg(c.framePct)}%), gpu ${sg(c.change.gpuP95Ms)}, cpu ${sg(c.change.cpuP95Ms)}, calls ${sg(c.change.drawCalls)}; load ${c.before.loadMax ?? '-'} -> ${c.now.loadMax ?? '-'}`;
+}
