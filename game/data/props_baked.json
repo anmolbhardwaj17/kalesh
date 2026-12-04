@@ -1,7 +1,13 @@
 {
-  "_doc": "Blender-made prop models the street draws (P2-1004; game/world/props/prop_library.gd). A kind whose intake took in a Blender bake or model (game/assets/library/<kind>/<kind>_baked.glb) draws it in the street only when it is listed here, and a kind is listed only once its asset library state is approved (the P2-950 look-dev lock: a sheet, a reader with no blocking row); tools/assets/baked_props.test.mjs refuses any other. Until then the street keeps the code model. The look-dev stage (<kind>__wear_<state>) and the game arg --props-baked=<kind,kind|all> (the CP trial) draw a bake on request.",
+  "_doc": "Blender-made prop models the street draws (P2-1004; game/world/props/prop_library.gd). A kind whose intake took in a Blender bake or model (game/assets/library/<kind>/<kind>_baked.glb) draws it in the street only when it is listed here, and a kind is listed only once its asset library state is approved (the P2-950 look-dev lock: a sheet, a reader with no blocking row; P2-1012: for a Blender-made kind that lock stands in for the judge pass, approvedBy lookdev_lock); tools/assets/baked_props.test.mjs refuses any other. A kind that stands only on hero streets (ids cc_ and cp_, tools/assets/lookdev_lock_lib.mjs HERO_PREFIXES) is listed only with the owner's yes on the CP side by side, his words and date in ownerYes; until then it waits in heroHeld. Until listed the street keeps the code model. The look-dev stage (<kind>__wear_<state>) and the game arg --props-baked=<kind,kind|all> (the CP trial) draw a bake on request.",
   "street": [
     "bollard_striped",
-    "barricade_water_red"
-  ]
+    "barricade_water_red",
+    "handcart",
+    "lamp_street_pole"
+  ],
+  "ownerYes": {},
+  "heroHeld": {
+    "cc_lamp_heritage": "P2-1012: stands only on the golden corridor (hero bar, 3 m); its reader list blocks at 3 m (shaft, wear, crown, glass) and the golden street waits for the owner's yes on the CP side by side"
+  }
 }

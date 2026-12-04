@@ -10,6 +10,7 @@ import { bakedArg } from '../../harness/bin/trial.mjs';
 import { measureRanges, textureRange, judgeBaseColour, OWN_MAKERS } from './base_colour_lib.mjs';
 import { libraryTones } from './blender_wear.mjs';
 import { kindOf, bakeOf } from '../look/lookdev_lib.mjs';
+import { kindBar, BY_LOCK } from './lookdev_lock_lib.mjs';
 
 const px = (...rgba) => Buffer.from(rgba.flat());
 const materials = { kit_paint: { surface: { kind: 4, tone: '#ffffff', use_color: 1 } }, concrete_precast: { surface: { kind: 0, tone: '#73716c' } }, emit_glow: { exempt: 'light' } };
@@ -69,6 +70,28 @@ describe('baked props', () => {
       expect(k?.state, `${id} must be approved before the street draws its bake`).toBe('approved');
       expect(fs.existsSync(path.join(ROOT, 'game', 'assets', 'library', id, `${id}_baked.glb`)), `${id} has no baked model`).toBe(true);
     }
+    // P2-1012: the two Blender-made kinds the look-dev lock approved (no judge pass under the plan) are listed
+    for (const id of ['handcart', 'lamp_street_pole']) {
+      expect(list.street).toContain(id);
+      expect(lib.kinds.find((x) => x.id === id)?.approvedBy).toBe(BY_LOCK);
+    }
+  });
+
+  it('keeps the golden street rule: a kind that stands only on hero streets is listed only with the owner\'s yes (P2-1012)', () => {
+    const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
+    const list = JSON.parse(fs.readFileSync(path.join(ROOT, 'game', 'data', 'props_baked.json'), 'utf8'));
+    const yes = list.ownerYes || {};
+    for (const id of list.street) {
+      if (kindBar(id) !== 'hero') continue;
+      expect(String(yes[id] || ''), `${id} stands on hero streets: list it only with the owner's yes on the CP side by side (ownerYes: his words and date)`).toMatch(/\d{4}-\d{2}-\d{2}/);
+    }
+    for (const id of Object.keys(list.heroHeld || {})) {
+      expect(kindBar(id), `${id} in heroHeld is not a hero street kind`).toBe('hero');
+      expect(list.street, `${id} is held for the owner's yes, so it is not in the street list`).not.toContain(id);
+    }
+    // the heritage lamp of the golden corridor waits (its reader list blocks at 3 m)
+    expect(list.street).not.toContain('cc_lamp_heritage');
+    expect(list.heroHeld.cc_lamp_heritage).toMatch(/owner's yes/);
   });
 
   it('passes the trial\'s request for baked props to the game', () => {

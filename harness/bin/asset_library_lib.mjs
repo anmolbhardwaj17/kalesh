@@ -11,7 +11,7 @@
 //                carries a look-dev record whose reader check holds, or is one of the 24 kinds approved before look-dev
 //                with the same model (tools/assets/lookdev_lock_lib.mjs).
 import { countedPass, meetsBar, scorerOf, counts, VIEW_CLASSES, barOf } from '../../tools/reality/scores.mjs';
-import { lookdevHolds, lookdevProblems, BEFORE_LOOKDEV_TEXT } from '../../tools/assets/lookdev_lock_lib.mjs';
+import { lookdevHolds, lookdevProblems, lockApproves, BEFORE_LOOKDEV_TEXT, BY_LOCK, LOCK_MAKERS } from '../../tools/assets/lookdev_lock_lib.mjs';
 
 // (P2-949, enforcement E2, owner 2026-12-03 "real model or scan first, a script only when none fits; code only places")
 // three maker classes say how a model was made: sourced_model (a CC0 or CC-BY model with its page, a CC-BY one with
@@ -337,8 +337,12 @@ export function deriveState(kind0, materialIds = null) {
   const sc = specCheck(kind, materialIds);
   if (!sc.ok) why.push(`below its spec: ${sc.problems.join('; ')}`);
   const s = kind.score;
+  // (P2-1012) a Blender-made kind whose look-dev lock holds at its bar: the lock stands in for the judge pass, so an
+  // unverified (self) score under the bar is a note, not a hold; an independent score under the bar still holds it
+  const lock = lockApproves(kind0);
+  const below = s && (typeof s.meets === 'boolean' ? !s.meets : s.pass === false);
   // a score below the bar of any scorer holds a kind back; a self score that meets it does not lift it (P2-137)
-  if (s && (typeof s.meets === 'boolean' ? !s.meets : s.pass === false)) why.push(`below the judge: ${s.average} by ${s.scorer}${s.verified ? '' : ' (unverified)'}`);
+  if (below && !(lock.ok && !s.verified)) why.push(`below the judge: ${s.average} by ${s.scorer}${s.verified ? '' : ' (unverified)'}`);
   if (why.length) return { state: 'placeholder', reasons: why };
   // (P2-949) a code_model blockout never reaches approved, whatever its score: approval needs a sourced_model, a
   // blender_model or a blender_bake through the intake
@@ -352,13 +356,22 @@ export function deriveState(kind0, materialIds = null) {
     if (ld.legacy) return { state: 'approved', reasons: [judged, `${BEFORE_LOOKDEV_TEXT} (P2-950): record a sheet when the model changes`] };
     return { state: 'candidate', reasons: [`${judged}, but ${kind0.lookdev ? 'its look-dev record: ' : ''}${ld.reasons.join('; ')} (P2-950: node tools/assets/intake.mjs lookdev ${kind0.id} --sheet <file> --lights <rig>)`] };
   }
-  return { state: 'candidate', reasons: [s ? `passes its spec; its passing score is not verified yet (independent judge, P2-137)` : 'passes its spec; not judged yet'] };
+  if (lock.ok) {
+    const L = kind0.lookdev;
+    return { state: 'approved', by: BY_LOCK, reasons: [`passes its spec; ${lock.maker} with look-dev ${L.date}, reader lock ok at the ${L.lock.bar} bar (kind bar ${lock.bar}): the lock stands in for the judge (P2-1012)${s ? `; ${s.average} by ${s.scorer}${s.verified ? '' : ' (unverified)'} is a note` : ''}`] };
+  }
+  const base = s ? `passes its spec; its passing score is not verified yet (independent judge, P2-137)` : 'passes its spec; not judged yet';
+  // a Blender-made kind with a record whose lock does not stand in says why (P2-1012)
+  if (kind0.lookdev && LOCK_MAKERS.includes(lock.maker)) return { state: 'candidate', reasons: [base, `the look-dev lock does not stand in for the judge: ${lock.reasons.join('; ')}`] };
+  return { state: 'candidate', reasons: [base] };
 }
 
-/** A kind with its state and reasons set from the evidence. */
+/** A kind with its state and reasons set from the evidence; approvedBy names the route when the look-dev lock stood in
+ * for the judge (P2-1012), and is dropped on every other state. */
 export function withState(kind, materialIds = null) {
   const d = deriveState(kind, materialIds);
-  return { ...kind, state: d.state, stateReason: d.reasons };
+  const { approvedBy: _old, ...rest } = kind;
+  return { ...rest, state: d.state, stateReason: d.reasons, ...(d.by ? { approvedBy: d.by } : {}) };
 }
 
 /** One library entry from a catalog entry (and the previous entry: hand-set fields of a `manual` entry and any
@@ -492,6 +505,7 @@ export function kindProblems(k, { materialIds = null } = {}) {
   if (STATES.includes(k.state)) {
     const d = deriveState(k, materialIds);
     if (d.state !== k.state) at(`state ${k.state} but the evidence gives ${d.state} (${d.reasons.join('; ')})`);
+    else if ((k.approvedBy ?? null) !== (d.by ?? null)) at(`approvedBy ${k.approvedBy ?? '(none)'} but the evidence gives ${d.by ?? '(none)'} (P2-1012: only the look-dev lock route writes it)`);
   }
   return p;
 }

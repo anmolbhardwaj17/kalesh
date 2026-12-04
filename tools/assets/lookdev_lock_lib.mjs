@@ -105,24 +105,60 @@ export function lookdevHolds(kind) {
   return { ok: false, legacy, reasons };
 }
 
-/** The record intake.mjs lookdev writes, from the reader check's result (lookdevread.mjs checkReader). */
-export function lookdevRecord({ sheet, date, rig, check, readerName = null, today }) {
+/** The record intake.mjs lookdev writes, from the reader check's result (lookdevread.mjs checkReader). `model` (P2-1012)
+ * is the sha256 of the kind's intake model when the record was written: a lock that stands in for the judge holds only
+ * for that model (lockApproves). */
+export function lookdevRecord({ sheet, date, rig, check, readerName = null, today, model = null }) {
   const folder = sheetFolder(sheet);
   return {
     sheet, date, lights: { rig, ids: [...FIXED_LIGHTS] }, reader: `harness/reports/lookdev/${folder}/reader.json`,
+    ...(model ? { model } : {}),
     lock: { ok: !!check.ok, bar: check.bar, rows: check.blocking.length + check.list.length, blocking: check.blocking.length, ...(readerName ? { reader: readerName } : {}), checked: today },
   };
+}
+
+// (P2-1012) The FOUR PHASE WORLD PLAN runs no judge or critic score gate: for a Blender-made kind the look-dev lock (a
+// sheet, an independent reader's list, no blocking row at the kind's bar) stands in for the verified judge pass.
+/** The makers whose look-dev lock stands in for the judge (code_model never: P2-949). */
+export const LOCK_MAKERS = Object.freeze(['blender_bake', 'blender_model']);
+/** Id prefixes of the kinds that stand only on hero streets (the Chandni Chowk corridor pieces cc_, the CP circle pieces
+ * cp_): their bar is hero (3 m), so a common lock never stands in for their judge, and the street list of baked props
+ * takes them only with the owner's yes on the CP side by side (tools/assets/baked_props.test.mjs). */
+export const HERO_PREFIXES = Object.freeze(['cc_', 'cp_']);
+/** The bar a kind is held to: hero for a kind that stands only on hero streets, common for the rest of the map. */
+export const kindBar = (id) => (HERO_PREFIXES.some((p) => String(id || '').startsWith(p)) ? 'hero' : 'common');
+/** The value that names the lock route on an approved kind (asset_library_lib withState writes it as approvedBy). */
+export const BY_LOCK = 'lookdev_lock';
+
+/** Whether a kind's look-dev lock stands in for the judge pass: { ok, bar, maker, reasons }. It needs a Blender-made
+ * intake (blender_bake or blender_model), a whole record whose lock holds, a lock at the kind's bar or above (a hero
+ * kind needs a hero lock), and, when the record names its model, the same model the intake holds now. */
+export function lockApproves(kind) {
+  const maker = kind?.intake?.source || null;
+  const bar = kindBar(kind?.id);
+  const reasons = [];
+  if (!LOCK_MAKERS.includes(maker)) reasons.push(`the lock stands in for the judge only for a ${LOCK_MAKERS.join(' or ')} intake, this one is ${maker || 'none'}`);
+  const rec = kind?.lookdev;
+  if (!rec) reasons.push('no look-dev record');
+  else {
+    const probs = lookdevProblems(rec, kind?.id);
+    if (probs.length) reasons.push(...probs);
+    else if (bar === 'hero' && rec.lock.bar !== 'hero') reasons.push(`it stands on hero streets (bar hero, 3 m): its lock is at the ${rec.lock.bar} bar`);
+    if (rec.model && kind?.intake?.sha256 && rec.model !== kind.intake.sha256) reasons.push('the look-dev sheet is of an older model than the intake holds now: record a new sheet');
+  }
+  return { ok: reasons.length === 0, bar, maker, reasons };
 }
 
 /** The look-dev standing of the library: kinds approved with a record, approved before look-dev, and kinds the judge
  * passed that wait at candidate for their sheet. */
 export function lookdevStatus(lib) {
-  const out = { locked: [], before: [], refused: [], waiting: [], records: 0 };
+  const out = { locked: [], before: [], refused: [], waiting: [], byLock: [], records: 0 };
   for (const k of lib?.kinds || []) {
     if (k.lookdev) out.records++;
     if (k.state === 'approved') {
       const h = lookdevHolds(k);
       (h.ok ? out.locked : h.legacy ? out.before : out.refused).push(k.id);
+      if (k.approvedBy === BY_LOCK) out.byLock.push(k.id);
     }
     else if (k.state === 'candidate' && (k.stateReason || []).some((r) => /no look-dev record|look-dev record:/.test(r))) out.waiting.push(k.id);
   }
@@ -134,6 +170,7 @@ export function statusText(s) {
   return [
     `look-dev lock (P2-950, since ${LOCK_SINCE}): approved needs a look-dev record whose reader check holds`,
     `  approved with look-dev    ${s.locked.length}${s.locked.length ? ` (${s.locked.join(', ')})` : ''}`,
+    `    of them the lock stands in for the judge ${(s.byLock || []).length}${(s.byLock || []).length ? ` (${s.byLock.join(', ')}; P2-1012: Blender-made, no blocking row at the kind's bar)` : ''}`,
     `  ${BEFORE_LOOKDEV_TEXT}  ${s.before.length}${s.before.length ? ` (${s.before.join(', ')})` : ''}`,
     ...(s.refused.length ? [`  REFUSED approved without a look-dev record ${s.refused.length} (${s.refused.join(', ')})`] : []),
     `  waiting on look-dev       ${s.waiting.length}${s.waiting.length ? ` (${s.waiting.join(', ')}): the judge passed them; record a sheet to approve` : ''}`,

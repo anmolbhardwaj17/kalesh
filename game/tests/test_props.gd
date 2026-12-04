@@ -19,6 +19,16 @@ func _asset(id: String) -> Dictionary:
 	return j if j is Dictionary else {}
 
 
+## (P2-1012) How many surfaces of a mesh draw a Blender-made model's own baked material (prop_baked.gdshader).
+func _own_surfaces(mesh: Mesh) -> int:
+	var n := 0
+	for sf in mesh.get_surface_count():
+		var m := mesh.surface_get_material(sf) as ShaderMaterial
+		if m != null and m.shader == PropLib.OWN_SHADER:
+			n += 1
+	return n
+
+
 ## (P2-776) The asset library's entries of the kinds (harness/data/asset_library.json, beside the game folder), by id.
 func _library() -> Dictionary:
 	var j: Variant = JSON.parse_string(FileAccess.get_file_as_string(ProjectSettings.globalize_path("res://").path_join("../harness/data/asset_library.json")))
@@ -229,10 +239,12 @@ func test_blender_made_kinds_draw_their_own_maps() -> void:
 ## or asked for (--props-baked): a blocked kind with a baked glb places its code model; the look-dev stage's wear item
 ## and a request place the bake.
 func test_a_blocked_kind_with_a_bake_places_the_code_model() -> void:
-	var id := "handcart" # a kind with a bake that is not approved (barricade and bollard are, P2-1007)
+	# a kind with a bake the street does not draw: cc_lamp_heritage waits for the owner's yes on hero streets (P2-1012;
+	# barricade and bollard are listed since P2-1007, handcart and lamp_street_pole since P2-1012)
+	var id := "cc_lamp_heritage"
 	t.ok(ResourceLoader.exists(Kinds.baked_path(id)), "%s has a baked model beside the code model" % id)
 	PropLib.set_baked_request(PackedStringArray())
-	t.ok(not PropLib.baked_allowed(id), "%s is not approved, so the street does not draw its bake" % id)
+	t.ok(not PropLib.baked_allowed(id), "%s is not listed, so the street does not draw its bake" % id)
 	var k := PropLib.kind(id)
 	t.ok(not bool(k.get("own", true)), "the street's %s is the code model" % id)
 	var codes := 0
@@ -252,11 +264,11 @@ func test_a_blocked_kind_with_a_bake_places_the_code_model() -> void:
 	t.ok(mmis.size() == 6, "two groups of three levels (%d)" % mmis.size())
 	var plain: MultiMeshInstance3D = mmis[0] if mmis.size() == 6 else null
 	var asked: MultiMeshInstance3D = mmis[3] if mmis.size() == 6 else null
-	t.ok(plain != null and not plain.multimesh.use_custom_data and (plain.multimesh.mesh.surface_get_material(0) as ShaderMaterial).shader != PropLib.OWN_SHADER, "a placed %s with no request draws the code model" % id)
+	t.ok(plain != null and not plain.multimesh.use_custom_data and _own_surfaces(plain.multimesh.mesh) == 0, "a placed %s with no request draws the code model" % id)
 	t.ok(asked != null and asked.multimesh.use_custom_data, "the look-dev stage's wear item carries its state (%s)" % (asked.name if asked != null else "none"))
 	if asked != null:
-		var am := asked.multimesh.mesh.surface_get_material(0) as ShaderMaterial
-		t.ok(am != null and am.shader == PropLib.OWN_SHADER, "the look-dev stage's wear item draws the bake (%s)" % (am.resource_name if am != null else "null"))
+		# (a lamp's lens slot draws the library's lens material, so any surface, not the first, shows the bake)
+		t.ok(_own_surfaces(asked.multimesh.mesh) > 0, "the look-dev stage's wear item draws the bake (%d surfaces)" % _own_surfaces(asked.multimesh.mesh))
 		# (the headless test renderer keeps no MultiMesh custom data, so the state itself is shown by the look-dev sheet)
 	root.free()
 	PropLib.set_baked_request(PackedStringArray([id]))
