@@ -12,6 +12,7 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { geoToWorld } from '../../geo/projection.ts';
 import { CLASS_NONE, classOfTags } from '../lod/ring.ts';
+import { areaTypeOfTags } from '../lod/bandblocks.ts';
 
 /** The band's box in degrees: its real extent through the warp and the held shift past it, plus about 1 km. */
 export const RING_BOX = { south: 28.44, west: 76.96, north: 28.73, east: 77.35 };
@@ -19,6 +20,8 @@ export const ZONE = 'northern-zone-261114.osm.pbf';
 
 export interface RingArea {
   cls: number;
+  /** (P2-1020) the area type that sets the height of a footprint with none (bandblocks.ts areaTypeOfTags) */
+  type: string;
   rings: [number, number][][];
   box: [number, number, number, number];
 }
@@ -60,7 +63,7 @@ export function readRingAreas(root: string, log: (s: string) => void = console.l
       const rings = poly.map((r) => r.map(toKm));
       let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
       for (const p of rings[0] ?? []) { x0 = Math.min(x0, p[0]); y0 = Math.min(y0, p[1]); x1 = Math.max(x1, p[0]); y1 = Math.max(y1, p[1]); }
-      areas.push({ cls, rings, box: [x0, y0, x1, y1] });
+      areas.push({ cls, type: areaTypeOfTags(f.properties), rings, box: [x0, y0, x1, y1] });
     }
   }
   return { areas, key };

@@ -6,6 +6,9 @@
 ##            start before), drawn past `edge_m`; with it the ground skirt past the map's edge (P2-554, its own
 ##            cells, drawn at every distance) and the horizon floor (far_floor.gdshader: the land on into the haze).
 ##            P2-1019: on the composite city the skirt cells are the backdrop band (edge.json ring, its ground class map).
+##            P2-1020: the band's blocks: shells per 250 m tile (lod/band/) and massing per 1 km cell (lod/mass/), held
+##            with their skirt cell (no step of their own: the skyline ring's enter and exit carry them), and one mesh
+##            of impostor cards for the whole band (lod/band_cards.kfl, far_lod.gdshader `card`), read once at attach.
 ## The meshes are written by tools/bake/lod/build.ts into <tile folder>/lod/ (KFL1 files). The core says which cells
 ## come and go (register_ring, ring_enter, ring_exit); this file reads a file on a worker, makes its mesh there (headless
 ## on the main thread, P2-698) and adds the node on the main thread, at most ATTACH_PER_FRAME a frame. The hand-over between the rings and the
@@ -26,6 +29,12 @@ const SKY_M := 4000.0
 const SKY_PAST_EDGE_M := 3000.0
 ## The skirt's pseudo ring in the load queue.
 const RING_SKIRT := 3
+## (P2-1020) the band's shells, massing and cards in the load queue
+const RING_BAND := 4
+const RING_MASS := 5
+const RING_CARDS := 6
+## the cards turn to the camera: their drawn corners reach this far past the mesh's own box (half the widest card)
+const CARD_CULL_M := 200.0
 ## The horizon floor's disc radius, metres (to well past where the earth would hide it).
 const FLOOR_M := 1.0e6
 ## Where the shells hand over to the skyline, metres from the camera over the ground, at the default full ring.
@@ -52,6 +61,13 @@ var sky := {}
 ## (P2-554) cell key -> MeshInstance3D: the ground skirt past the map's edge
 var skirt := {}
 var skirt_mat: ShaderMaterial = null
+## (P2-1020) tile key -> MeshInstance3D (null while read): the band's shells; cell key -> the band's massing
+var band := {}
+var mass := {}
+var cards: MeshInstance3D = null
+var card_mat: ShaderMaterial = null
+## 1 km cell key -> its band shell tiles
+var _band_by_cell := {}
 var floor_node: MeshInstance3D = null
 var legacy := false
 ## the most file bytes held at once (shells, sky and skirt) since the start
@@ -68,8 +84,8 @@ var _jobs := {}
 var worker_meshes := BootPreload.threads_make_resources()
 var _ready_list: Array = []
 var _mutex := Mutex.new()
-var _tris := {"shells": 0, "sky": 0, "skirt": 0}
-var _bytes := {"shells": 0, "sky": 0, "skirt": 0}
+var _tris := {"shells": 0, "sky": 0, "skirt": 0, "band": 0, "mass": 0, "cards": 0}
+var _bytes := {"shells": 0, "sky": 0, "skirt": 0, "band": 0, "mass": 0, "cards": 0}
 ## running counts: shell tiles entered and left, shells hidden under a full tile and shown again
 var _count := {"entered": 0, "left": 0, "hid": 0, "showed": 0}
 
@@ -78,7 +94,8 @@ var _count := {"entered": 0, "left": 0, "hid": 0, "showed": 0}
 ## the reason printed (a folder baked before the far rings, or one whose far meshes belong to another bake).
 ## `legacy` keeps the P2-012 ring (every skyline cell at the start, no skirt or floor; `--style-off=farcity`).
 ## `no_band` (P2-1019, `--style-off=band`) leaves the skirt cells out: the backdrop band's ground A/B.
-static func attach(world: Node3D, folder: String, bake_hash: String, stream: Node, legacy := false, no_band := false) -> Node3D:
+## `no_blocks` (P2-1020, `--style-off=bandblocks`) leaves the band's shells, massing and cards out: their A/B.
+static func attach(world: Node3D, folder: String, bake_hash: String, stream: Node, legacy := false, no_band := false, no_blocks := false) -> Node3D:
 	var f := folder + "lod/index.json"
 	if not FileAccess.file_exists(f):
 		print("far ring: %s has no far meshes (node tools/bake/lod/build.ts)" % folder)
@@ -108,12 +125,27 @@ static func attach(world: Node3D, folder: String, bake_hash: String, stream: Nod
 		out.meta = parsed.duplicate()
 		out.meta["skirt"] = {}
 		print("far ring: the band's ground is off (--style-off=band)")
+	if no_blocks:
+		out.meta = out.meta.duplicate()
+		out.meta["bandShells"] = {}
+		out.meta["bandMass"] = {}
+		out.meta["bandCards"] = null
+		print("far ring: the band's blocks are off (--style-off=bandblocks)")
+	var bs: Variant = out.meta.get("bandShells", {})
+	if bs is Dictionary:
+		for id: String in bs:
+			var c := str((bs[id] as Dictionary).get("cell", ""))
+			if not out._band_by_cell.has(c):
+				out._band_by_cell[c] = []
+			(out._band_by_cell[c] as Array).append(id)
 	for id: String in (out.meta.get("skirt", {}) as Dictionary):
 		var p := id.split("_")
 		extra.append(Vector2i(int(p[0]), int(p[1])))
 	stream.add_sky_cells(extra)
 	stream.register_ring(RingPlan.RING_SKYLINE, out)
 	out._make_floor()
+	if out.meta.get("bandCards") is Dictionary:
+		out._load(RING_CARDS, Vector2i.ZERO, folder + "lod/band_cards.kfl")
 	return out
 
 
@@ -128,7 +160,12 @@ func _init() -> void:
 	skirt_mat.shader = SHADER
 	skirt_mat.set_shader_parameter("edge_m", 1.0e9)
 	# (P2-471) the bare ground takes the ground class of its district zone, the same tone the near ground has
-	for m: ShaderMaterial in [shells_mat, sky_mat, skirt_mat]:
+	# (P2-1020) the band's impostor cards: the far shader's card mode, never handed over
+	card_mat = ShaderMaterial.new()
+	card_mat.shader = SHADER
+	card_mat.set_shader_parameter("edge_m", 1.0e9)
+	card_mat.set_shader_parameter("card", true)
+	for m: ShaderMaterial in [shells_mat, sky_mat, skirt_mat, card_mat]:
 		GroundClass.apply(m)
 
 
@@ -186,6 +223,16 @@ func ring_enter(ring: int, cell: Vector2i) -> void:
 		if has_skirt and not skirt.has(cell):
 			skirt[cell] = null
 			_load(RING_SKIRT, cell, dir + "lod/skirt/%s.kfl" % id)
+		# (P2-1020) the band's blocks of the cell come with it
+		if (meta.get("bandMass", {}) as Dictionary).has(id) and not mass.has(cell):
+			mass[cell] = null
+			_load(RING_MASS, cell, dir + "lod/mass/%s.kfl" % id)
+		for tid: String in _band_by_cell.get(id, []):
+			var p := tid.split("_")
+			var t := Vector2i(int(p[0]), int(p[1]))
+			if not band.has(t):
+				band[t] = null
+				_load(RING_BAND, t, dir + "lod/band/%s.kfl" % tid)
 
 
 func ring_exit(ring: int, cell: Vector2i) -> void:
@@ -200,17 +247,22 @@ func ring_exit(ring: int, cell: Vector2i) -> void:
 		shells.erase(cell)
 	elif ring == RingPlan.RING_SKYLINE:
 		# (P2-554) the skyline and the skirt of a cell past SKY_M go
-		for part: Array in [[sky, "sky"], [skirt, "skirt"]]:
+		var drop: Array = [[sky, "sky", cell], [skirt, "skirt", cell], [mass, "mass", cell]]
+		for tid: String in _band_by_cell.get("%d_%d" % [cell.x, cell.y], []):
+			var p := tid.split("_")
+			drop.append([band, "band", Vector2i(int(p[0]), int(p[1]))])
+		for part: Array in drop:
 			var d: Dictionary = part[0]
-			if not d.has(cell):
+			var c: Vector2i = part[2]
+			if not d.has(c):
 				continue
-			var mi: Variant = d[cell]
+			var mi: Variant = d[c]
 			if mi != null:
 				_tris[part[1]] -= int((mi as Node).get_meta("tris", 0))
 				_bytes[part[1]] -= int((mi as Node).get_meta("bytes", 0))
 				_rect.erase(mi)
 				(mi as Node).queue_free()
-			d.erase(cell)
+			d.erase(c)
 
 
 func _load(ring: int, cell: Vector2i, path: String) -> void:
@@ -345,6 +397,14 @@ func _collect() -> void:
 			continue
 		var is_sky: bool = r.ring == RingPlan.RING_SKYLINE
 		var is_skirt: bool = int(r.ring) == RING_SKIRT
+		# (P2-1020) the band's blocks: their own dictionaries, the skirt's material (cards: the card material)
+		var held: Variant = {RING_BAND: band, RING_MASS: mass}.get(int(r.ring))
+		var is_cards: bool = int(r.ring) == RING_CARDS
+		if held != null or is_cards:
+			if (held != null and not (held as Dictionary).has(r.cell)) or (r.mesh == null and (r.arrays as Array).is_empty()):
+				continue
+			_attach_band(r, int(r.ring))
+			continue
 		if (is_sky and not sky.has(r.cell)) or (is_skirt and not skirt.has(r.cell)) or (not is_sky and not is_skirt and not shells.has(r.cell)):
 			continue  # the cell left while it was read
 		if r.mesh == null and not (r.arrays as Array).is_empty():
@@ -380,7 +440,73 @@ func _collect() -> void:
 			mi.visible = s.vis > 0.0
 			_tris.shells += int(r.tris)
 			_bytes.shells += int(r.bytes)
-		bytes_peak = maxi(bytes_peak, int(_bytes.shells) + int(_bytes.sky) + int(_bytes.skirt))
+		bytes_peak = maxi(bytes_peak, _held_bytes())
+
+
+## (P2-1020) Adds a band shell, massing cell or the cards (a read result of _read) on the main thread.
+func _attach_band(r: Dictionary, ring: int) -> void:
+	var is_cards := ring == RING_CARDS
+	if r.mesh == null:
+		r.mesh = mesh_of(r.arrays)
+	var mi := MeshInstance3D.new()
+	mi.mesh = r.mesh
+	mi.material_override = card_mat if is_cards else skirt_mat
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	mi.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
+	mi.position = r.origin
+	var part := "cards" if is_cards else ("band" if ring == RING_BAND else "mass")
+	mi.name = "far_%s_%d_%d" % [part, r.cell.x, r.cell.y]
+	mi.set_meta("tris", int(r.tris))
+	mi.set_meta("bytes", int(r.bytes))
+	if is_cards:
+		mi.extra_cull_margin = CARD_CULL_M
+		cards = mi
+	else:
+		(band if ring == RING_BAND else mass)[r.cell] = mi
+	add_child(mi)
+	_tris[part] += int(r.tris)
+	_bytes[part] += int(r.bytes)
+	bytes_peak = maxi(bytes_peak, _held_bytes())
+
+
+func _held_bytes() -> int:
+	var n := 0
+	for k: String in _bytes:
+		n += int(_bytes[k])
+	return n
+
+
+## (P2-1020) The band blocks' triangles in the camera's view (shells, massing, cards: their boxes against the frustum).
+func band_in_view() -> Dictionary:
+	var cam := get_viewport().get_camera_3d()
+	var out := {"band": 0, "mass": 0, "cards": 0, "draws": 0}
+	if cam == null:
+		return out
+	var planes := cam.get_frustum()
+	var list: Array = []
+	for t: Vector2i in band:
+		list.append(["band", band[t]])
+	for c: Vector2i in mass:
+		list.append(["mass", mass[c]])
+	list.append(["cards", cards])
+	for e: Array in list:
+		var mi: MeshInstance3D = e[1]
+		if mi == null or not mi.is_visible_in_tree():
+			continue
+		var box := mi.global_transform * mi.get_aabb().grow(mi.extra_cull_margin)
+		var inside := true
+		for pl: Plane in planes:
+			var c := box.get_center()
+			var h := box.size * 0.5
+			var rr := absf(pl.normal.x) * h.x + absf(pl.normal.y) * h.y + absf(pl.normal.z) * h.z
+			if pl.distance_to(c) > rr:
+				inside = false
+				break
+		if inside:
+			out[e[0]] += int(mi.get_meta("tris", 0))
+			out.draws += 1
+	out["tris"] = int(out.band) + int(out.mass) + int(out.cards)
+	return out
 
 
 func _exit_tree() -> void:
@@ -410,6 +536,18 @@ func info() -> Dictionary:
 	return {"edgeM": edge_m, "shells": {"held": shells.size(), "shown": shown, "pending": pending, "tris": _tris.shells, "bytes": _bytes.shells},
 		"sky": {"cells": sky.size(), "loaded": sky_loaded, "tris": _tris.sky, "bytes": _bytes.sky},
 		"skirt": {"cells": skirt.size(), "loaded": skirt_loaded, "tris": _tris.skirt, "bytes": _bytes.skirt},
-		"bytes": int(_bytes.shells) + int(_bytes.sky) + int(_bytes.skirt), "bytesPeak": bytes_peak, "skyM": core.plan.radius[RingPlan.RING_SKYLINE],
+		"band": {"tiles": band.size(), "loaded": _loaded(band), "tris": _tris.band, "bytes": _bytes.band},
+		"mass": {"cells": mass.size(), "loaded": _loaded(mass), "tris": _tris.mass, "bytes": _bytes.mass},
+		"cards": {"loaded": cards != null, "tris": _tris.cards, "bytes": _bytes.cards},
+		"bandBlocksBytes": int(_bytes.band) + int(_bytes.mass) + int(_bytes.cards),
+		"bytes": _held_bytes(), "bytesPeak": bytes_peak, "skyM": core.plan.radius[RingPlan.RING_SKYLINE],
 		"folder": dir, "composite": bool(meta.get("composite", false)), "floor": floor_node != null and floor_node.visible, "bakeHash": meta.get("bakeHash", ""),
 		"counts": _count.duplicate()}
+
+
+static func _loaded(d: Dictionary) -> int:
+	var n := 0
+	for k: Variant in d:
+		if d[k] != null:
+			n += 1
+	return n
