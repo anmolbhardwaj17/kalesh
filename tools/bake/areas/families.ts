@@ -37,6 +37,8 @@ export interface Family {
   name: string;
   desc: string;
   sheet: string;
+  /** the hand written dated photo board and measured size sheet (harness/design/families/K<n>.md), once made */
+  board?: string;
   kit: { state: (typeof KIT_STATES)[number]; asset_set: string | null; stand_in: string[]; tasks: string[] };
   sizes: Sizes;
   pieces: Piece[];

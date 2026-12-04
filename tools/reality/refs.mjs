@@ -97,6 +97,14 @@ export const QUERIES = {
   // `refs-pick cp_column 3,7 --from cp_kit` (cp_column, cp_colonnade_bay, cp_shop_front, cp_window_bay, cp_cornice,
   // cp_parapet)
   cp_kit: { cats: ['Connaught Place, New Delhi', 'New normal days in Connaught Place, New Delhi during COVID-19 pandemic in Delhi'], q: ['Connaught Place colonnade', 'Connaught Place columns', 'Connaught Place block building', 'Connaught Place inner circle', 'Connaught Place corridor shops'], must: 'connaught|rajiv chowk' },
+  // P2-975: the K5 compound wall, gate and bungalow family board (harness/design/families/K5.md): three search pools,
+  // kept per piece with `refs-pick k5_wall_run 3,7 --from k5_kit` (k5_wall_run, k5_gate_pier, k5_gate, k5_guard_hut,
+  // k5_bungalow_bay, k5_veranda_bay, k5_parapet, k5_roof_feature)
+  k5_kit: { cats: [], q: ['a road in New Delhi Pinakpani', 'Lutyens bungalow New Delhi', 'bungalow gate New Delhi', 'compound wall New Delhi road', 'Akbar Road New Delhi', 'Prithviraj Road New Delhi', 'Tughlaq Road New Delhi', 'Safdarjung Road New Delhi'], must: 'delhi' },
+  k5_kit_gov: { cats: ['Hyderabad House', 'Teen Murti Bhavan', 'Bikaner House, New Delhi', 'National Gallery of Modern Art, New Delhi', 'Gates of Rashtrapati Bhavan'], q: ['Rashtrapati Bhavan gate', 'Rashtrapati Bhavan wall', 'North Block gate New Delhi', 'Patiala House New Delhi', 'Baroda House New Delhi'], must: 'delhi|rashtrapati|hyderabad house|teen murti|bikaner|baroda|patiala|jaipur house|north block|south block' },
+  k5_kit_cantt: { cats: ['Delhi Cantonment'], q: ['Delhi Cantonment road wall', 'Delhi Cantonment gate', 'farmhouse gate Chhatarpur', 'farmhouse Delhi wall', 'IIT Delhi gate', 'St. Stephen\'s College Delhi gate', 'St. James Church Delhi'], must: 'delhi|cantonment|chhatarpur|iit|stephen|kashmere' },
+  k5_kit_roads: { cats: [], q: ['Roads in New Delhi in a sunny day', 'Ashoka Road in New Delhi', 'Janpath, a road in New Delhi', 'Chanakyapuri embassy gate', 'Teen Murti Marg', 'Krishna Menon Marg', 'Motilal Nehru Marg New Delhi', 'Lodhi Estate bungalow', 'sentry box New Delhi'], must: 'delhi|chanakyapuri|marg|lodhi' },
+  k5_kit_lanes: { cats: [], q: ['Aurangzeb Road New Delhi', 'APJ Abdul Kalam Road', 'Rajaji Marg', 'Sardar Patel Marg New Delhi', 'Mother Teresa Crescent', 'Kamaraj Marg', 'bungalow Lutyens Delhi gate', 'guard post New Delhi', 'cantonment wall India', 'farmhouse entrance gate Delhi'], must: 'delhi|marg|crescent|cantonment|cantt' },
   // P2-803: the people bench (harness/data/benches/people.json): one dated Delhi street photo per sample. Search only:
   // the kept photos go to harness/design/reference/people/ (people.json there), not to the reality catalog
   bench_people_kurta: { cats: ['Kurta', 'People of Old Delhi'], q: ['kurta pyjama Delhi street', 'man white kurta Chandni Chowk', 'Jama Masjid men kurta street'], must: 'delhi|chandni|chowk|jama' },

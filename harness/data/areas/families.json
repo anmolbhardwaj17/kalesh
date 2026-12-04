@@ -369,6 +369,7 @@
    "name": "Compound wall, gate and bungalow",
    "desc": "Big walled plots where the player sees the wall, the gate and the tree tops: Lutyens bungalows behind hedges, the government blocks and princely houses, clubs, farmhouses, the cantonment's white walls, college and church compounds. The buildings are low and far back; the wall run, its piers and the gate are the street.",
    "sheet": "harness/design/families/K5_compound_wall_bungalow.md",
+   "board": "harness/design/families/K5.md",
    "kit": {"state": "blockout", "asset_set": null, "stand_in": ["lutyens"], "tasks": ["P2-975", "P2-976", "P2-977", "P2-982"]},
    "sizes": {
     "floors": {"p10": 1, "p50": 1, "p90": 2},
@@ -378,8 +379,8 @@
     "depth_m": [12, 30],
     "setback_m": [15, 40],
     "parapet_m": 0.9,
-    "wall_m": [1.6, 3],
-    "evidence": "OSM levels in the lutyens_bungalow zones p10 1, p50 1, p90 2 (archetype lutyens_bungalow); area sheet lutyens_compounds (single storey bungalows 5 to 6 m with a veranda, a flat or low pitched roof); district bible lutyens_bungalow (plots of 0.5 to 1.5 ha, 15 to 40 m behind a hedge and a gate) and walled_compounds; wall heights an estimate until the board P2-975"
+    "wall_m": [1.6, 2.6],
+    "evidence": "OSM levels in the lutyens_bungalow zones p10 1, p50 1, p90 2 (archetype lutyens_bungalow); area sheet lutyens_compounds (single storey bungalows 5 to 6 m with a veranda, a flat or low pitched roof); district bible lutyens_bungalow (plots of 0.5 to 1.5 ha, 15 to 40 m behind a hedge and a gate) and walled_compounds; board K5.md (P2-975, 18 dated photos): walls 1.6 to 2.1 m as a plinth with a railing, 2.2 to 2.4 m solid, ground storey 5.0 m, plinth 0.6 to 0.9 m, parapet 0.9 m"
    },
    "pieces": [
     {
@@ -392,9 +393,9 @@
     {
      "slot": "gf_plain",
      "id": "k5_wall_run",
-     "desc": "Compound wall panel between piers, plaster painted white or buff, a coping, a railing top or a hedge behind on some",
-     "w_m": [3, 6],
-     "h_m": [1.6, 3]
+     "desc": "Compound wall panel between piers: a red sandstone or rubble plinth with an iron railing (the Lutyens roads), a sandstone dado with a steel screen (security walls), a brick dado with railing panels (cantonment) or white plaster (bungalows); a coping on top",
+     "w_m": [2.5, 6],
+     "h_m": [1.6, 2.6]
     },
     {
      "slot": "up_window",
@@ -410,7 +411,13 @@
      "w_m": [3, 4.5],
      "h_m": [4, 5]
     },
-    {"slot": "corner", "id": "k5_gate_pier", "desc": "Gate and wall pier with a cap and a lamp, the house number plate", "w_m": [0.6, 1.2], "h_m": [2, 3.5]},
+    {
+     "slot": "corner",
+     "id": "k5_gate_pier",
+     "desc": "Wall pier every 3 m on railing walls and gate pier with a stone cap and a lamp, the house number plate; lantern finials on the big houses",
+     "w_m": [0.6, 1.2],
+     "h_m": [2.2, 4.5]
+    },
     {"slot": "parapet", "id": "k5_parapet", "desc": "Plain or balustraded parapet over a cornice on the bungalow", "w_m": [3, 5], "h_m": [0.8, 1.1]},
     {
      "slot": "roof_room",
@@ -423,8 +430,8 @@
      "slot": "entry",
      "id": "k5_gate",
      "desc": "Steel or iron gate of two leaves between two piers, a boom barrier at government and army gates",
-     "w_m": [4, 7],
-     "h_m": [1.8, 3]
+     "w_m": [3, 6],
+     "h_m": [2, 2.6]
     }
    ],
    "colours": {
