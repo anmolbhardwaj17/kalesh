@@ -205,3 +205,23 @@ func test_spills_patches_and_gutter_are_soaked_in() -> void:
 	for id: String in ["fp_spill", "open_spill", "road_patch", "road_oil", "lane_oil", "wet_gutter"]:
 		t.ok(by.has(id) and str(by[id].get("mat", "")) == "ground_soft", "%s soaks in (ground_soft)" % id)
 	t.ok(float(by.fp_spill.rate) <= 0.03 and float(by.open_spill.rate) <= 0.03, "a spill every 33 m2 or more, not every 17 m2")
+
+
+## (P2-1024) A tile's plans kept in the baked store read back the same to the bit (Wear.tick places from them instead
+## of casting its rays again: about 0.8 s a Chowk tile on the main thread), under their own key only; the key follows
+## the bays handed over.
+func test_a_stored_plan_reads_back_the_same() -> void:
+	const BakedLibs := preload("res://world/baked/baked_libs.gd")
+	var made := {"pl": _plan_all()}
+	var idx := {"bake": "b", "composite": "c", "frame": "f"}
+	var bays := _front("M5", 0.0, 0.0, 10)
+	var key := Wear.plan_key(idx, "test_tile", bays)
+	if key == "":
+		t.skip("the baked store is off in this run")
+		return
+	t.ok(BakedLibs.write("wear_test", "test_tile", key, made), "the plans are stored")
+	var got: Variant = BakedLibs.read("wear_test", "test_tile", key)
+	t.ok(got is Dictionary and var_to_bytes(got) == var_to_bytes(made), "they read back the same to the bit (%d quads)" % (made.pl.quads as Array).size())
+	t.ok(Wear.plan_key(idx, "test_tile", _front("M5", 0.0, 0.0, 11)) != key and Wear.plan_key(idx, "test_tile2", bays) != key, "another front or tile is another key")
+	t.ok(BakedLibs.read("wear_test", "test_tile", Wear.plan_key(idx, "test_tile", _front("M5", 0.0, 0.0, 11))) == null, "a plan is read under its own key only")
+	BakedLibs.drop("wear_test", "test_tile")

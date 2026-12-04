@@ -12,6 +12,10 @@
 extends RefCounted
 
 const DATA := "res://data/wear_decals.json"
+## (P2-1024) the placed plans are kept in the baked store (baked_libs.gd), one entry per tile
+const BakedLibs := preload("res://world/baked/baked_libs.gd")
+## the plans' key follows this file and the whole streamed world's code (what makes the ground the rays find)
+const PLAN_ROOTS := ["res://world/kits/wear_decals.gd", "res://world/world_stream.gd"]
 const WALL_DIR := "res://assets/decals/wall/"
 const GROUND_DIR := "res://assets/decals/ground/"
 const CELL_M := 125.0
@@ -40,22 +44,40 @@ const STAIN := Color(0.34, 0.29, 0.26)
 
 ## on unless --style-off=wear (setup); the tile index offset (km to world)
 static var on := false
+## (P2-1024) false with --style-off=wear_cache: every tile's plans made by rays (the A/B)
+static var cache_on := true
+## (P2-1024) the plans' code key, worked out on a thread of its own from the city's setup (reading and hashing the
+## world code's closure is about 0.35 s: on the main thread it held the Chowk boot's ready)
+static var _key_thread: Thread = null
 static var off := Vector2.ZERO
 static var _recipe := {}
 static var _cells := {}
 static var _mats := {}
 ## the stats of the live placement (buildings.gd info: city('buildings').wear)
-static var stats := {"placed": 0, "byRule": {}, "expected": {}, "byPlot": {}, "cells": 0, "maxCallsPerCell": 0, "tiles": 0, "skipped": 0}
+static var stats := {"placed": 0, "byRule": {}, "expected": {}, "byPlot": {}, "cells": 0, "maxCallsPerCell": 0, "tiles": 0, "skipped": 0, "planHits": 0, "planMs": 0}
 
 
 ## Main thread, once per streamed city: the switch and the index offset.
 static func setup(world: Node, style_off: PackedStringArray) -> void:
 	on = not "wear" in style_off and world != null and world.get("index") != null
+	cache_on = not "wear_cache" in style_off
+	if on and cache_on and BakedLibs.enabled() and _key_thread == null:
+		_key_thread = Thread.new()
+		_key_thread.start(func() -> String: return BakedLibs.code_key(PLAN_ROOTS), Thread.PRIORITY_LOW)
+		if not world.tree_exiting.is_connected(join_key):
+			world.tree_exiting.connect(join_key)
 	if on:
 		var o: Array = ((world.get("index") as RefCounted).get("raw") as Dictionary).get("offset", [0.0, 0.0])
 		off = Vector2(float(o[0]), float(o[1]))
 		recipe()
 		cells()
+
+
+## (P2-1024) Joins the code key's thread once it is done (`force`: waits for it; a city that goes).
+static func join_key(force := true) -> void:
+	if _key_thread != null and (force or not _key_thread.is_alive()):
+		_key_thread.wait_to_finish()
+		_key_thread = null
 
 
 ## A corridor bay for plan: `xf` in the tile frame, `origin` the tile's.
@@ -543,6 +565,7 @@ static func count(p: Dictionary, calls: int, n_cells: int) -> void:
 ## (P2-754) Places the wear marks of one waiting tile a tick, once a ray finds its ground (after WEAR_TRIES ticks the
 ## marks whose ground is missing are left out and counted as skipped).
 static func tick(root: Node3D, wait: Array) -> void:
+	join_key(false)
 	if wait.is_empty() or not root.has_method("ground_at"):
 		return
 	var w: Dictionary = wait[0]
@@ -576,10 +599,52 @@ static func tick(root: Node3D, wait: Array) -> void:
 	root.add_child(holder)
 	(part.nodes as Array).append(holder)
 	var all := []
+	# (P2-1024) the tile's plans from the baked store when its key matches: the rays (about 0.8 s a Chowk tile on the
+	# main thread) ran once and the marks are the same to the bit
+	var t0 := Time.get_ticks_msec()
+	var idx: Variant = root.get("index")
+	var key := plan_key({"bake": str(idx.get("bake_hash")), "composite": str(idx.get("composite_hash")), "frame": str(idx.get("frame_bake_hash"))},
+		str(tile.id), bays) if cache_on and idx != null else ""
+	var lib := BakedLibs.lib_for("wear", str(idx.get("folder"))) if key != "" else ""
+	var got: Variant = BakedLibs.read(lib, str(tile.id), key) if key != "" else null
+	if got is Dictionary:
+		for k: String in ["pl", "po"]:
+			if (got as Dictionary).has(k):
+				all.append_array(got[k].quads)
+				count(got[k], 0, 0)
+		stats.planHits = int(stats.planHits) + 1
+	else:
+		var made := _plans(root, o, bays, height)
+		for k: String in made:
+			all.append_array(made[k].quads)
+			count(made[k], 0, 0)
+		# (only plans made on found ground: a tile whose rays ran out of tries keeps no stored plan)
+		if key != "" and probe.hit and not busy:
+			BakedLibs.write(lib, str(tile.id), key, made)
+	stats.planMs = int(stats.planMs) + Time.get_ticks_msec() - t0
+	var calls := build(holder, all)
+	stats.cells = int(stats.cells) + groups(all).size()
+	stats.maxCallsPerCell = maxi(int(stats.maxCallsPerCell), calls)
+
+
+## (P2-1024) The key of a tile's plans: the code key of PLAN_ROOTS and the tile's inputs (its id, the city's bake
+## hashes {bake, composite, frame}, the atlas cells and the bays handed over, hashed exactly). "" when the store is off.
+static func plan_key(hashes: Dictionary, id: String, bays: Array) -> String:
+	if not BakedLibs.enabled():
+		return ""
+	join_key()
+	var h := HashingContext.new()
+	h.start(HashingContext.HASH_MD5)
+	h.update(var_to_bytes(bays))
+	var input := {"id": id, "hashes": hashes, "cells": JSON.stringify(cells(), "", true).md5_text(), "bays": h.finish().hex_encode()}
+	return BakedLibs.key_of(BakedLibs.code_key(PLAN_ROOTS), input)
+
+
+## The plans of one tile made by rays: {pl: the bays' marks, po: the open ground's} (each only when there is one).
+static func _plans(root: Node3D, o: Vector3, bays: Array, height: Callable) -> Dictionary:
+	var out := {}
 	if not bays.is_empty():
-		var pl := plan(bays, height)
-		all.append_array(pl.quads)
-		count(pl, 0, 0)
+		out["pl"] = plan(bays, height)
 	var lanes: Variant = root.get("lanes")
 	if lanes != null:
 		var walk := func(x: float, z: float) -> Vector2:
@@ -593,12 +658,8 @@ static func tick(root: Node3D, wait: Array) -> void:
 			var ly := float((any.pos as Vector3).y)
 			var r: Dictionary = root.call("ground_at", x, z, ly + 1.2, false, true)
 			return Vector2(float(r.y) if r.hit and absf(float(r.y) - ly) < 0.6 else NAN, 1.0 if road else 0.0)
-		var po := plan_open(Vector4(o.x, o.z, o.x + 250.0, o.z + 250.0), walk, height)
-		all.append_array(po.quads)
-		count(po, 0, 0)
-	var calls := build(holder, all)
-	stats.cells = int(stats.cells) + groups(all).size()
-	stats.maxCallsPerCell = maxi(int(stats.maxCallsPerCell), calls)
+		out["po"] = plan_open(Vector4(o.x, o.z, o.x + 250.0, o.z + 250.0), walk, height)
+	return out
 
 
 ## True when a tile (its corner `origin`, 250 m) reaches into the corridor.

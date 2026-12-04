@@ -355,10 +355,13 @@ func boot(car: Node3D) -> void:
 	var rw := StreamCore.BootProfile.lap("landmarks")
 	while buildings != null and buildings.rooms_pending() and Time.get_ticks_msec() - rw < 8000:
 		await get_tree().process_frame
+	StreamCore.BootProfile.part("rooms_wait")
 	if buildings != null:
 		buildings.tick()
+		StreamCore.BootProfile.part("rooms_tick")
 		# (P2-355) the folded rooms' nets load from here, off the boot path
 		buildings.start_nets()
+	StreamCore.BootProfile.part("nets_start")
 	booted = true
 	load_ms = Time.get_ticks_msec() - _t0
 	if args != null:

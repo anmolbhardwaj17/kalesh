@@ -265,7 +265,7 @@ func surfaces_info() -> Dictionary:
 	if surfaces == null:
 		return {"loaded": false, "pending": false}
 	return {"loaded": surfaces.texture != null, "pending": surfaces.pending(), "on": surfaces_on, "layers": surfaces.ids.size(),
-		"missing": surfaces.missing, "loadMs": surfaces.load_ms}
+		"missing": surfaces.missing, "loadMs": surfaces.load_ms, "cacheHits": surfaces.cache_hits}
 
 
 ## Shows the room images in the shop and window openings, or (false, or not loaded) the dark stand-in interiors.
@@ -289,7 +289,7 @@ func rooms_info() -> Dictionary:
 	if rooms == null:
 		return {"loaded": false, "pending": false}
 	return {"loaded": rooms.texture != null, "pending": rooms.pending(), "on": rooms_on, "layers": rooms.ids.size(),
-		"missing": rooms.missing, "loadMs": rooms.load_ms}
+		"missing": rooms.missing, "loadMs": rooms.load_ms, "cacheHits": rooms.cache_hits}
 
 
 static func load_data() -> Dictionary:
