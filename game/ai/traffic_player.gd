@@ -15,8 +15,14 @@ const FOOT_HALF := 0.35
 const CAR_HALF := Vector3(0.95, 0.6575, 2.395)
 
 
+## (P2-1013) Under this speed (m/s) the player's own vehicle stands: in the live ring (`live`) it is then a body
+## nobody drives too (`still`), so the traffic behind it goes round it as round a parked car (a bus included) instead
+## of queueing behind it for good (a two-wheeler stood 91 s behind it in P2-958). The zones keep the old rule.
+const STAND_V := 0.3
+
+
 ## Appends the player and every vehicle in the group "vehicles" that is not the player to `bodies`.
-static func append(bodies: Array, tree: SceneTree) -> void:
+static func append(bodies: Array, tree: SceneTree, live := false) -> void:
 	var pl := tree.get_first_node_in_group("player") as Node3D
 	if pl != null and pl.is_inside_tree():
 		# the player's speed reads 0: an agent behind it eases as behind a body that stands (as before P2-576)
@@ -27,6 +33,8 @@ static func append(bodies: Array, tree: SceneTree) -> void:
 		# of a car nobody drives (the player may stop and get out while it is on its curve)
 		if veh:
 			me["drv"] = true
+			if live and "speed" in pl and absf(float(pl.get("speed"))) < STAND_V:
+				me["still"] = true
 		bodies.append(me)
 	for n: Node in tree.get_nodes_in_group("vehicles"):
 		var v := n as Node3D

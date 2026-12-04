@@ -2,11 +2,13 @@
 ## config is whole, a main road asks for more vehicles than a lane, the target is capped, a mix is dealt in its shares,
 ## the weighted piece pick, and the zones' circles keep the ring off the golden streets. The run itself (counts in view,
 ## out of sight arrivals and departures, the junction watch) is the scenarios traffic_ring_cp and traffic_ring_frame.
+## (P2-1013) Two paths meeting at a shallow angle give way by the crossing rule in the live ring (free_ahead merge).
 extends RefCounted
 
 const Live := preload("res://ai/traffic_live.gd")
 const Bodies := preload("res://ai/traffic_bodies.gd")
 const Zone := preload("res://ai/traffic_zone.gd")
+const TG := preload("res://ai/traffic_geo.gd")
 
 var t
 var tree: SceneTree
@@ -77,3 +79,24 @@ func test_the_golden_zones_are_kept_out() -> void:
 	var cp := Zone.km_world([-0.952, 2.207], off)
 	t.ok(Live.in_zones(gold.x, gold.z, zs), "the golden corridor lies inside a zone")
 	t.ok(not Live.in_zones(cp.x, cp.z, zs), "the CP arc lies outside every zone")
+
+
+## A footprint heading `deg` degrees west of north (2 m half length, 0.9 m half width); `jx` on a junction path.
+func _going(x: float, z: float, deg: float, jx: bool) -> Dictionary:
+	var f := Vector3(-sin(deg_to_rad(deg)), 0.0, -cos(deg_to_rad(deg)))
+	return {"p": Vector3(x, 0.0, z), "f": f, "l": Vector3(f.z, 0.0, -f.x), "hl": 2.0, "hw": 0.9, "vis": true, "jx": jx}
+
+
+func test_paths_meeting_at_a_shallow_angle_give_way() -> void:
+	# A goes north on a junction path; B, 4 m to its right and 4 m ahead, goes 30 degrees west of north: their lines meet
+	# 10.9 m ahead of A and 8 m ahead of B, so B (nearer) goes first and A holds back short of B's path
+	var pair := [_going(0, 0, 0, true), _going(4, -4, 30, false)]
+	var g := TG.grid(pair, 24.0)
+	var fa := TG.free_ahead(0, pair, g, 24.0, 0.0, true)
+	t.ok(int(fa.y) == 1 and fa.x < 8.0, "the farther body gives way to the nearer one where two paths meet at 30 degrees (room %.2f)" % fa.x)
+	t.ok(is_inf(TG.free_ahead(1, pair, g, 24.0, 0.0, true).x), "the nearer one goes on")
+	t.ok(is_inf(TG.free_ahead(0, pair, g, 24.0).x), "the zones (no merge) keep the old rule: a shallow meeting is not a crossing")
+	var lanes := [_going(0, 0, 0, false), _going(4, -4, 30, false)]
+	t.ok(is_inf(TG.free_ahead(0, lanes, TG.grid(lanes, 24.0), 24.0, 0.0, true).x), "nor is it between two lanes, off the junctions")
+	var side := [_going(0, 0, 0, true), _going(3.4, -4, 0, true)]
+	t.ok(is_inf(TG.free_ahead(0, side, TG.grid(side, 24.0), 24.0, 0.0, true).x), "two paths side by side going one way never meet")

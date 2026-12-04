@@ -96,8 +96,8 @@ static func step(t: Node, a: Dictionary, i: int, p: Dictionary, dt: float, lead:
 		if (blocked or slow) and float(p.length) - float(a.s) > END_KEEP_M and float(a.s) > 4.0:
 			if Indicators.ready_over(t, a, i):
 				_move_over(t, a, i)
-	# a jam that never clears, out of the player's sight
-	if float(a.wait) > float(t.ZONE_STUCK_S) and not bool(a.held):
+	# a jam that never clears, out of the player's sight (a zone's; the live ring takes its own out, traffic_live.gd)
+	if not live(t) and float(a.wait) > float(t.ZONE_STUCK_S) and not bool(a.held):
 		var focus: Vector3 = t._focus()
 		if Vector2((a.p as Vector3).x - focus.x, (a.p as Vector3).z - focus.z).length() > 60.0:
 			t.audit.stuck += 1
@@ -260,7 +260,8 @@ static func curve_length(a: Dictionary, across: float) -> float:
 ## (in its way where it is, not where it goes) stops limiting its room once its curve takes the turned body's inner
 ## front corner past that body's side before the corner reaches it; until then it brakes for it as before.
 static func room_ahead(t: Node, a: Dictionary, i: int) -> Vector2:
-	var fr: Vector2 = TG.free_ahead(i, t.bodies, t.grid, t.CELL_M)
+	var merge := live(t)
+	var fr: Vector2 = TG.free_ahead(i, t.bodies, t.grid, t.CELL_M, 0.0, merge)
 	# (P2-790) stood behind a vehicle nobody drives in its path: kept until its curve across the lane ends (slide)
 	var lead_still := int(fr.y) >= 0 and (t.bodies[int(fr.y)] as Dictionary).has("still")
 	if lead_still and float(a.speed) < STOOD_V:
@@ -269,7 +270,7 @@ static func room_ahead(t: Node, a: Dictionary, i: int) -> Vector2:
 	if (str(a.from) == "" and not a.has("edge")) or int(fr.y) < 0 or float(a.get("cu", 1.0)) >= 1.0:
 		return fr
 	var aim := float(a.bias) - float(a.lat)
-	var fr2: Vector2 = TG.free_ahead(i, t.bodies, t.grid, t.CELL_M, aim)
+	var fr2: Vector2 = TG.free_ahead(i, t.bodies, t.grid, t.CELL_M, aim, merge)
 	var b: Dictionary = t.bodies[int(fr.y)]
 	# (P2-635) the real bumper gap: behind a still body the scan's room is STILL_GAP_M short of it (a scooter judged
 	# from that room stood behind an empty car for the whole watch)
@@ -280,6 +281,12 @@ static func room_ahead(t: Node, a: Dictionary, i: int) -> Vector2:
 	if int(fr2.y) == int(fr.y) or not _clears(a, b, gap, signf(aim)):
 		return fr
 	return fr2
+
+
+## (P2-1013) True when the traffic runs the live ring (traffic_live.gd; a test host may have no opts).
+static func live(t: Node) -> bool:
+	var o: Variant = t.get("opts")
+	return o is Dictionary and (o as Dictionary).has("live")
 
 
 ## True when agent a, on its curve from where it is, gets its inner front corner (toward the side `dir`, +1 left) past
