@@ -2,15 +2,14 @@
 // Gate, the mesh builders, and (when npm run farlod:city has run) the baked rim against harness/data/landmark_list.json
 // `skyline`: every mark at its real bearing within 1.0 degree, its cited height matched within 10 percent, the rim
 // under 60,000 triangles. The marks' numbers are printed.
-import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { geoToWorld } from '../../geo/projection.ts';
 import { emptyMesh } from './farlod.ts';
-import { MAX_TRIS, RIM_IN_KM, RIM_OUT_KM, bearingDeg, bearingDiff, buildRim, edgeAlongKm, markPlace, partTops, prism, rimDepthKm, rimPlace } from './rim.ts';
+import { ALPHA_WINDOWS, FOOT_SINK_M, GROUND_FLOOR_KM, GROUND_LEVELS_KM, GROUND_SINK_M, GROUND_STEP_DEG, GROUND_TO_KM, MAX_TRIS, RIM_IN_KM, RIM_OUT_KM, bearingDeg, bearingDiff, buildRim, edgeAlongKm, markPlace, partTops, prism, rimDepthKm, rimGroundY, rimPlace } from './rim.ts';
 import type { RimContext, RimFeatureIn } from './rim.ts';
 import { INDIA_GATE_REAL } from './rimbake.ts';
-import type { SkylineRow } from './rimbake.ts';
+import { readBakedRim, readLandmarkList } from '../sources/rimsources.ts';
 
 type P2 = [number, number];
 const ROOT = path.resolve(import.meta.dirname, '..', '..', '..');
@@ -89,13 +88,46 @@ describe('rim mesh', () => {
     expect(Math.abs(r.marks[0]?.errDeg ?? 9)).toBeLessThan(1e-6);
     expect(r.tris).toBeLessThan(MAX_TRIS);
   });
+
+  it('stands the towers on the rim ground at their own height, never on the floor, and leaves masts out (round 2)', () => {
+    // the band's ground falls 10 m a km past the edge (as build.ts skirtY); the floor is 100 m under the map
+    const fall = (x: number, z: number): number => 200 - 10 * Math.max(0, Math.max(Math.abs(x), Math.abs(z)) / 1000 - 5);
+    const c = ctx({ groundY: fall, baseY: () => 200, floorY: 100 });
+    const sq = (x: number, y: number, r: number): P2[] => [[x - r, y - r], [x + r, y - r], [x + r, y + r], [x - r, y + r], [x - r, y - r]];
+    const feats: RimFeatureIn[] = [
+      { id: 'a2', osm: 'way/1', kind: 'Polygon', rings: [sq(12, 16, 0.01)], tags: { building: 'yes', height: '120' } },
+      { id: 'a4', osm: 'way/2', kind: 'Polygon', rings: [sq(-12, 16, 0.005)], tags: { building: 'yes', height: '235', 'communication:television': 'yes' } },
+    ];
+    const r = buildRim(c, feats, [], null, [0, 0, 0]);
+    expect(r.towers.n).toBe(1);
+    expect(r.towers.masts).toEqual(['way/2 235 m']);
+    // the tower's vertices (window alpha): its foot FOOT_SINK_M under its ground, its top its height over it (the
+    // ground taken at a corner, 10 m from the anchor where the bake takes it: 0.1 m off on this fall)
+    const ys: number[] = [];
+    let wx = 0, wz = 0;
+    for (let i = 0; i < r.mesh.col.length / 4; i++) if (r.mesh.col[i * 4 + 3] === ALPHA_WINDOWS) { ys.push(r.mesh.pos[i * 3 + 1] as number); wx = r.mesh.pos[i * 3] as number; wz = r.mesh.pos[i * 3 + 2] as number; }
+    const g = rimGroundY(c, wx, wz) + GROUND_SINK_M;
+    expect(g).toBeCloseTo(fall(wx, wz), 6);
+    expect(Math.abs(Math.min(...ys) - (g - GROUND_SINK_M - FOOT_SINK_M))).toBeLessThan(0.2);
+    expect(Math.abs(Math.max(...ys) - (g + 120))).toBeLessThan(0.2);
+    expect(Math.min(...ys)).toBeGreaterThan(c.floorY + 50);
+    // the rim ground: a ring of rays, its inner rings on the band's fall less the sink, its last ring on the floor
+    expect(r.ground.rays).toBe(360 / GROUND_STEP_DEG);
+    expect(r.ground.tris).toBe(r.ground.rays * (GROUND_LEVELS_KM.length + 1) * 2);
+    const plain = (y: number): boolean => Math.abs(y - (c.floorY - 2)) < 1e-6;
+    let onFloor = 0;
+    for (let i = 0; i < r.mesh.col.length / 4; i++) if (plain(r.mesh.pos[i * 3 + 1] as number)) onFloor++;
+    expect(onFloor).toBeGreaterThan(0);
+    expect(rimGroundY(c, 0, -(5 + GROUND_TO_KM) * 1000)).toBeCloseTo(fall(0, -(5 + GROUND_TO_KM) * 1000) - GROUND_SINK_M, 6);
+    expect(rimGroundY(c, 0, -(5 + GROUND_FLOOR_KM + 1) * 1000)).toBeCloseTo(c.floorY - 2, 6);
+  });
 });
 
 describe('the baked rim against the skyline rows (npm run farlod:city)', () => {
-  const list = JSON.parse(fs.readFileSync(path.join(ROOT, 'harness', 'data', 'landmark_list.json'), 'utf8')) as { landmarks: { id: string }[]; skyline?: SkylineRow[] };
-  const rows = list.skyline ?? [];
-  const idx = path.join(ROOT, 'game', 'world', 'tiles_city', 'lod', 'index.json');
-  const rim = fs.existsSync(idx) ? (JSON.parse(fs.readFileSync(idx, 'utf8')) as { rim?: { tris: number; maxTris: number; indiaGate: number[]; marks: { id: string; pos: number[]; gameBearing: number; drawnBy: string; drawnM: number | null }[] } }).rim : undefined;
+  // the files are read by the bake's sources (the purity rule: only main.ts, sources/ and the driver entries touch files)
+  const list = readLandmarkList(ROOT);
+  const rows = list.skyline;
+  const rim = readBakedRim(ROOT) ?? undefined;
 
   it('lists every skyline mark with its Wikidata and OSM ids, its position source and its height source', () => {
     expect(rows.length).toBeGreaterThanOrEqual(3);

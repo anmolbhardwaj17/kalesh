@@ -82,3 +82,46 @@ export function glo30File(root: string): string | null {
   const f = path.join(root, pin.file);
   return fs.existsSync(f) ? f : null;
 }
+
+/** A skyline mark of harness/data/landmark_list.json `skyline` (P2-1021). */
+export interface SkylineRow {
+  id: string;
+  name: string;
+  ids: { wikidata?: string; osm?: string };
+  position: { lat: number; lon: number; from: string };
+  height_m: number | null;
+  height_source: string;
+  drawn_by: 'rim' | 'infra' | 'none';
+  drawn_height_m?: number;
+  silhouette?: { from: 'parts' | 'buildings'; withinM: number; fallbackM?: number };
+  seen_from: string;
+  registry?: string;
+}
+
+/** The landmark list (harness/data/landmark_list.json): its landmark ids and its skyline marks. */
+export function readLandmarkList(root: string): { landmarks: { id: string }[]; skyline: SkylineRow[] } {
+  const j = JSON.parse(fs.readFileSync(path.join(root, 'harness', 'data', 'landmark_list.json'), 'utf8')) as { landmarks?: { id: string }[]; skyline?: SkylineRow[] };
+  return { landmarks: j.landmarks ?? [], skyline: j.skyline ?? [] };
+}
+
+export function skylineRows(root: string): SkylineRow[] {
+  return readLandmarkList(root).skyline;
+}
+
+/** India Gate's registry position (world metres x, z) from a tile folder's landmarks.json. */
+export function indiaGateWorld(folder: string): P2 | null {
+  for (const f of [path.join(folder, 'landmarks.json'), path.join(folder, '..', 'tiles', 'landmarks.json')]) {
+    if (!fs.existsSync(f)) continue;
+    const j = JSON.parse(fs.readFileSync(f, 'utf8')) as { landmarks?: { id: string; pos: number[] }[] };
+    const ig = (j.landmarks ?? []).find((l) => l.id === 'india_gate');
+    if (ig) return [ig.pos[0] as number, ig.pos[2] as number];
+  }
+  return null;
+}
+
+/** The composite city's baked rim (game/world/tiles_city/lod/index.json `rim`), or null before npm run farlod:city. */
+export function readBakedRim(root: string): { tris: number; maxTris: number; indiaGate: number[]; marks: { id: string; pos: number[]; gameBearing: number; drawnBy: string; drawnM: number | null }[] } | null {
+  const idx = path.join(root, 'game', 'world', 'tiles_city', 'lod', 'index.json');
+  if (!fs.existsSync(idx)) return null;
+  return (JSON.parse(fs.readFileSync(idx, 'utf8')) as { rim?: ReturnType<typeof readBakedRim> }).rim ?? null;
+}

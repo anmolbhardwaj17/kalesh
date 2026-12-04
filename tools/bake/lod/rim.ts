@@ -7,6 +7,10 @@
 //   ridge      the Aravalli from the GLO-30 tile: per RIDGE_STEP_DEG ray from India Gate the highest relief over the
 //              plain past the band, drawn as a low tent along the rim where it stands RIDGE_MIN_M or more
 //   river      the Yamuna's OSM line through the warp (as the band's water), from RIVER_FROM_KM to RIVER_TO_KM past the edge
+//   ground     the rim's own land (round 2, owner 2026-12-04 "Fix pillars first"): the band's ground run on at its fall
+//              (groundY) from under the band's end out past RIM_OUT_KM, then an apron down to the far floor; the towers,
+//              chimneys and the river stand on it (rimGroundY), so from the air past the edge nothing stands on the
+//              floor 120 m under the map as a pale pillar, and each tower is drawn at its own height over its ground
 //   marks      the skyline marks of landmark_list.json `skyline` drawn by the rim: their OSM building parts (height,
 //              min_height, roof:shape skillion and flat) or buildings, at the mark's real bearing from India Gate and its
 //              real distance held to the rim (markPlace); a mark drawn elsewhere (the Signature Bridge, the infra kit)
@@ -18,9 +22,9 @@
 // Positions: game km (x east, y north, from the design's origin), real km (projection.ts, India Gate origin) and
 // world metres (x = km * 1000 + ox, z = -km * 1000 + oz). No mirror.
 
-import { CLASS_GREEN, CLASS_RGB, CLASS_WATER } from './ring.ts';
+import { CLASS_BUILT, CLASS_GREEN, CLASS_RGB, CLASS_WATER, bandRgb } from './ring.ts';
 import { centroid, pastEdgeKm } from './bandblocks.ts';
-import { toWorld } from './band.ts';
+import { toKm, toWorld } from './band.ts';
 import type { Frame } from './band.ts';
 import { emptyMesh } from './farlod.ts';
 import type { FarMesh } from './farlod.ts';
@@ -60,6 +64,20 @@ export const MAX_TRIS = 60000;
 /** The rim stands this far into the ground under the far floor. */
 export const SINK_M = 2;
 
+/** The rim's ground: its rings stand where the nearest edge is this far (km) on each ray: under the band's end, the
+ * rim out to GROUND_TO_KM on the band's fall, then the apron to the far floor at GROUND_FLOOR_KM. */
+export const GROUND_LEVELS_KM = [2.2, 3.4, 4.6];
+export const GROUND_TO_KM = RIM_OUT_KM + 0.4;
+export const GROUND_FLOOR_KM = GROUND_TO_KM + 2.4;
+export const GROUND_STEP_DEG = 0.5;
+/** The rim's ground lies this far under the band's ground (the band draws over it where both are). */
+export const GROUND_SINK_M = 3;
+/** A tower or chimney stands this far into its ground. */
+export const FOOT_SINK_M = 4;
+/** A building the rim never draws as a prism: a TV or radio mast is a shaft with a pod, not its footprint raised (the
+ * Pitampura TV tower, 235 m, was a needle; owner 2026-12-04). */
+export const MAST_TAGS: [string, RegExp][] = [['communication:television', /^yes$/], ['communication:radio', /^yes$/], ['man_made', /^(tower|mast|communications_tower)$/], ['tower:type', /^communication$/]];
+
 export const ALPHA_WINDOWS = 255;
 export const ALPHA_FLOOD = 128;
 export const ALPHA_PLAIN = 0;
@@ -68,6 +86,10 @@ export const TOWER_RGB: V3 = [117, 117, 117];
 export const CHIMNEY_RGB: V3 = [104, 100, 96];
 export const RIDGE_RGB: V3 = CLASS_RGB[CLASS_GREEN] as V3;
 export const WATER_RGB: V3 = CLASS_RGB[CLASS_WATER] as V3;
+/** The rim's ground: the band's built ground at its inner rings, the far floor's tint (far_floor.gdshader) where it
+ * meets the floor. */
+export const GROUND_IN_RGB: V3 = CLASS_RGB[CLASS_BUILT] as V3;
+export const GROUND_OUT_RGB: V3 = bandRgb([0.62, 0.57, 0.47]);
 
 /** The chimneys past the edge that stand today, each with its OSM node and a cited height (P2-1021 search). */
 export const CITED_CHIMNEYS: { osm: string; name: string; h: number; source: string }[] = [
@@ -155,6 +177,32 @@ export function markPlace(c: RimContext, real: P2): { g: P2; bearing: number; de
   const depthKm = rimDepthKm(realKm - e);
   return { g: onRay(c.igGame, bearing, e + depthKm), bearing, depthKm, realKm };
 }
+
+/** The rim's ground at a world point: the band's ground (groundY, its fall run on) less GROUND_SINK_M out to
+ * GROUND_TO_KM past the nearest edge, then straight down to the far floor at GROUND_FLOOR_KM, the floor past it. */
+export function rimGroundY(c: RimContext, x: number, z: number): number {
+  const d = pastEdgeKm(toKm(c.frame, x, z), c.polygon);
+  const g = c.groundY(x, z) - GROUND_SINK_M;
+  if (d <= GROUND_TO_KM) return g;
+  const t = Math.min(1, (d - GROUND_TO_KM) / (GROUND_FLOOR_KM - GROUND_TO_KM));
+  const fl = c.floorY - SINK_M;
+  return Math.max(fl, g + (fl - g) * t);
+}
+
+/** Along a ray from India Gate's game place, the distance (km from India Gate) where the nearest edge is `d` km away. */
+export function rayAtPastKm(c: RimContext, bearing: number, d: number): number {
+  const e = edgeAlongKm(c.polygon, c.igGame, bearing);
+  let lo = e + d, hi = e + d + 30;
+  if (pastEdgeKm(onRay(c.igGame, bearing, lo), c.polygon) >= d) return lo;
+  for (let i = 0; i < 26; i++) {
+    const mid = (lo + hi) / 2;
+    if (pastEdgeKm(onRay(c.igGame, bearing, mid), c.polygon) < d) lo = mid; else hi = mid;
+  }
+  return hi;
+}
+
+/** True for a tagged mast (MAST_TAGS). */
+export const isMast = (t: Record<string, string | undefined>): boolean => MAST_TAGS.some(([k, re]) => re.test(String(t[k] ?? '')));
 
 /** A real km ring moved so its anchor lands on a game km point, in world metres (shape and heading kept: no scale). */
 export function moveRing(f: Frame, ring: readonly P2[], anchorReal: P2, anchorGame: P2): P2[] {
@@ -293,10 +341,11 @@ export interface RimMarkOut {
 export interface RimOut {
   mesh: FarMesh;
   origin: V3;
-  towers: { n: number; tris: number; tallest: number; byFrom: Record<string, number>; inBand: number; list: [string, number, number, number][] };
+  towers: { n: number; tris: number; tallest: number; byFrom: Record<string, number>; inBand: number; masts: string[]; list: [string, number, number, number][] };
   chimneys: { osm: string; name: string; h: number; drawn: boolean; why: string }[];
   ridge: { rays: number; drawn: number; maxRelief: number; tris: number; from: number; to: number; runs: { from: number; to: number; maxRelief: number; peakKm: number }[] };
   river: { segments: number; km: number; tris: number };
+  ground: { rays: number; tris: number; toKm: number; floorKm: number };
   marks: RimMarkOut[];
   tris: number;
 }
@@ -320,7 +369,8 @@ export function buildRim(c: RimContext, feats: readonly RimFeatureIn[], marks: r
     if (k.drawnBy === 'rim' && k.silhouette) {
       const within = k.silhouette.withinM / 1000;
       taken.push({ c: k.real, r: within + 0.02 });
-      const ground = c.baseY(w[0], w[1]);
+      // on the rim's ground (round 2): a mark of the rim stands on the land the towers stand on
+      const ground = rimGroundY(c, w[0], w[1]) + GROUND_SINK_M;
       const pick = feats.filter((f) => f.kind === 'Polygon' && (k.silhouette?.from === 'parts' ? f.tags['building:part'] !== undefined && f.tags['building:part'] !== 'no' : f.tags.building !== undefined && f.tags.building !== 'no'))
         .filter((f) => { const ce = centroid(outer(f)); return Math.hypot(ce[0] - k.real[0], ce[1] - k.real[1]) <= within; });
       for (const f of pick) {
@@ -330,7 +380,7 @@ export function buildRim(c: RimContext, feats: readonly RimFeatureIn[], marks: r
         const ring = moveRing(c.frame, outer(f), k.real, pl.g);
         const minH = Number.parseFloat(f.tags.min_height ?? '0') || 0;
         const tops = partTops(ring, ground + h, { shape: f.tags['roof:shape'], height: Number.parseFloat(f.tags['roof:height'] ?? ''), dir: Number.parseFloat(f.tags['roof:direction'] ?? '') });
-        tris += prism(m, ring, minH > 0 ? ground + minH : foot, tops, (f.tags['building:colour'] === 'white' || k.silhouette.from === 'parts') ? [214, 210, 200] : TOWER_RGB, ALPHA_FLOOD, origin);
+        tris += prism(m, ring, minH > 0 ? ground + minH : ground - GROUND_SINK_M - FOOT_SINK_M, tops, (f.tags['building:colour'] === 'white' || k.silhouette.from === 'parts') ? [214, 210, 200] : TOWER_RGB, ALPHA_FLOOD, origin);
         parts++;
         drawnM = Math.max(drawnM ?? 0, h);
         heightFrom = from === 'osm' ? `OSM ${k.silhouette.from === 'parts' ? 'building:part' : 'building'} height tags` : `no OSM height: the fallback ${k.silhouette.fallbackM} m`;
@@ -338,16 +388,17 @@ export function buildRim(c: RimContext, feats: readonly RimFeatureIn[], marks: r
     }
     markOut.push({
       id: k.id, name: k.name, drawnBy: k.drawnBy, realBearing: pl.bearing, gameBearing, errDeg: bearingDiff(pl.bearing, gameBearing), realKm: pl.realKm,
-      depthKm: pl.depthKm, pos: [w[0], w[1]], groundY: c.baseY(w[0], w[1]), parts, tris, heightM: k.heightM, drawnM, heightFrom,
+      depthKm: pl.depthKm, pos: [w[0], w[1]], groundY: k.drawnBy === 'rim' ? rimGroundY(c, w[0], w[1]) + GROUND_SINK_M : c.baseY(w[0], w[1]), parts, tris, heightM: k.heightM, drawnM, heightFrom,
     });
   }
   const inTaken = (p: P2): boolean => taken.some((t) => Math.hypot(p[0] - t.c[0], p[1] - t.c[1]) <= t.r);
   // the towers
-  const towers: RimOut['towers'] = { n: 0, tris: 0, tallest: 0, byFrom: {}, inBand: 0, list: [] };
+  const towers: RimOut['towers'] = { n: 0, tris: 0, tallest: 0, byFrom: {}, inBand: 0, masts: [], list: [] };
   for (const f of feats) {
     if (f.kind !== 'Polygon' || f.tags.building === undefined || f.tags.building === 'no') continue;
     const h = osmHeight(f.tags);
     if (!(h >= TOWER_MIN_M)) continue;
+    if (isMast(f.tags)) { towers.masts.push(`${f.osm} ${Math.round(h)} m`); continue; }
     const ring0 = outer(f);
     if (ring0.length < 4) continue;
     const ce = centroid(ring0);
@@ -356,8 +407,9 @@ export function buildRim(c: RimContext, feats: readonly RimFeatureIn[], marks: r
     if (!pl) { towers.inBand++; continue; }
     const ring = moveRing(c.frame, thinRing(ring0), ce, pl.g);
     const w = toWorld(c.frame, pl.g);
-    const top = c.baseY(w[0], w[1]) + h;
-    towers.tris += prism(m, ring, foot, ring.map(() => top), TOWER_RGB, ALPHA_WINDOWS, origin);
+    // on the rim's ground at its own height (round 2): walls from FOOT_SINK_M under the ground, never from the floor
+    const g = rimGroundY(c, w[0], w[1]) + GROUND_SINK_M;
+    towers.tris += prism(m, ring, g - GROUND_SINK_M - FOOT_SINK_M, ring.map(() => g + h), TOWER_RGB, ALPHA_WINDOWS, origin);
     towers.n++;
     // [osm id, bearing from India Gate, km past the edge on the rim, height m]
     towers.list.push([f.osm, Math.round(pl.bearing * 10) / 10, Math.round(pl.depthKm * 100) / 100, Math.round(h)]);
@@ -377,8 +429,8 @@ export function buildRim(c: RimContext, feats: readonly RimFeatureIn[], marks: r
     const r = 4;
     const ring: P2[] = [];
     for (let i = 0; i < 8; i++) ring.push([w[0] + r * Math.cos((i * Math.PI) / 4), w[1] + r * Math.sin((i * Math.PI) / 4)]);
-    const top = c.baseY(w[0], w[1]) + ch.h;
-    prism(m, ring, foot, ring.map(() => top), CHIMNEY_RGB, ALPHA_PLAIN, origin);
+    const g = rimGroundY(c, w[0], w[1]) + GROUND_SINK_M;
+    prism(m, ring, g - GROUND_SINK_M - FOOT_SINK_M, ring.map(() => g + ch.h), CHIMNEY_RGB, ALPHA_PLAIN, origin);
     chimneys.push({ ...ch, drawn: true, why: `at bearing ${pl.bearing.toFixed(2)}, ${pl.depthKm.toFixed(2)} km past the edge` });
   }
   // the ridge
@@ -496,7 +548,8 @@ export function buildRim(c: RimContext, feats: readonly RimFeatureIn[], marks: r
         const ux = dx / l, uz = dz / l, h = RIVER_W_M / 2;
         // each piece reaches half a width past its ends, so the bends close
         const p0: P2 = [wa[0] - ux * h, wa[1] - uz * h], p1: P2 = [wb[0] + ux * h, wb[1] + uz * h];
-        const y = (x: number, z: number): number => (c.bandAt(x, z) ? c.groundY(x, z) : c.floorY) + 0.5;
+        // on the band's ground, else on the rim's ground (its sink back: the band's level), else the floor
+        const y = (x: number, z: number): number => (c.bandAt(x, z) ? c.groundY(x, z) : rimGroundY(c, x, z) + GROUND_SINK_M) + 0.5;
         const ya = y(wa[0], wa[1]), yb = y(wb[0], wb[1]);
         pushFace(m, [[p0[0] - uz * h, ya, p0[1] + ux * h], [p1[0] - uz * h, yb, p1[1] + ux * h], [p1[0] + uz * h, yb, p1[1] - ux * h], [p0[0] + uz * h, ya, p0[1] - ux * h]], [0, 1, 0], WATER_RGB, ALPHA_PLAIN, origin);
         river.segments++;
@@ -505,5 +558,45 @@ export function buildRim(c: RimContext, feats: readonly RimFeatureIn[], marks: r
     }
     river.tris = (m.idx.length - t0) / 3;
   }
-  return { mesh: m, origin, towers, chimneys, ridge, river, marks: markOut, tris: m.idx.length / 3 };
+  // the rim's ground (round 2): per GROUND_STEP_DEG ray from India Gate, rings where the nearest edge is
+  // GROUND_LEVELS_KM, GROUND_TO_KM and GROUND_FLOOR_KM away, at rimGroundY; a strip of quads between neighbouring rays
+  const ground = { rays: 0, tris: 0, toKm: Math.round(GROUND_TO_KM * 10) / 10, floorKm: Math.round(GROUND_FLOOR_KM * 10) / 10 };
+  {
+    const t0 = m.idx.length;
+    const levels = [...GROUND_LEVELS_KM, GROUND_TO_KM, GROUND_FLOOR_KM];
+    const rays: { p: V3; rgb: V3 }[][] = [];
+    for (let b = 0; b < 360; b += GROUND_STEP_DEG) {
+      rays.push(levels.map((d, i) => {
+        const w = toWorld(c.frame, onRay(c.igGame, b, rayAtPastKm(c, b, d)));
+        const y = i === levels.length - 1 ? c.floorY - SINK_M : rimGroundY(c, w[0], w[1]);
+        const t = Math.min(1, Math.max(0, (d - (GROUND_LEVELS_KM[0] as number)) / (GROUND_FLOOR_KM - (GROUND_LEVELS_KM[0] as number))));
+        const rgb = GROUND_IN_RGB.map((v, k) => Math.round(v + ((GROUND_OUT_RGB[k] as number) - v) * t)) as V3;
+        return { p: [w[0], y, w[1]] as V3, rgb };
+      }));
+    }
+    ground.rays = rays.length;
+    const base = (): number => m.pos.length / 3;
+    for (let i = 0; i < rays.length; i++) {
+      const A = rays[i] as { p: V3; rgb: V3 }[], B = rays[(i + 1) % rays.length] as { p: V3; rgb: V3 }[];
+      for (let k = 0; k + 1 < levels.length; k++) {
+        const q = [A[k], B[k], B[k + 1], A[k + 1]] as { p: V3; rgb: V3 }[];
+        const n0 = base();
+        const nrm = upNormal(q[0]!.p, q[1]!.p, q[2]!.p);
+        const l = Math.hypot(nrm[0], nrm[1], nrm[2]) || 1;
+        for (const v of q) {
+          m.pos.push(v.p[0] - origin[0], v.p[1] - origin[1], v.p[2] - origin[2]);
+          m.nrm.push(nrm[0] / l, nrm[1] / l, nrm[2] / l);
+          m.col.push(v.rgb[0], v.rgb[1], v.rgb[2], ALPHA_PLAIN);
+        }
+        // the same winding rule as pushFace: front face up
+        const ux = q[1]!.p[0] - q[0]!.p[0], uz = q[1]!.p[2] - q[0]!.p[2];
+        const vx = q[2]!.p[0] - q[0]!.p[0], vz = q[2]!.p[2] - q[0]!.p[2];
+        const cy = uz * vx - ux * vz;
+        if (cy >= 0) m.idx.push(n0, n0 + 2, n0 + 1, n0, n0 + 3, n0 + 2);
+        else m.idx.push(n0, n0 + 1, n0 + 2, n0, n0 + 2, n0 + 3);
+      }
+    }
+    ground.tris = (m.idx.length - t0) / 3;
+  }
+  return { mesh: m, origin, towers, chimneys, ridge, river, ground, marks: markOut, tris: m.idx.length / 3 };
 }

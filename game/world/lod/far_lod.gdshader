@@ -15,7 +15,9 @@ render_mode cull_back, diffuse_burley, specular_disabled;
 global uniform float kit_night;
 uniform bool sky = false;
 // (P2-1020) the backdrop band's impostor cards (tools/bake/lod/bandblocks.ts cardMesh): every corner of a card stands on
-// its upright line and NORMAL.x carries its signed half width; the card turns to the camera about that line
+// its upright line and carries its signed half width (the bake's NORMAL.x, moved to UV.x by far_ring.gd read_kfl1: the
+// engine stores normals as unit vectors, which made every card 2 m wide, P2-1021 round 2); the card turns to the
+// camera about that line
 uniform bool card = false;
 uniform float edge_m = 850.0;
 uniform float band_m = 80.0;
@@ -48,7 +50,7 @@ void vertex() {
 		vec3 up_line = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 		vec2 to = CAMERA_POSITION_WORLD.xz - up_line.xz;
 		to /= max(length(to), 0.001);
-		VERTEX += vec3(to.y, 0.0, -to.x) * NORMAL.x;
+		VERTEX += vec3(to.y, 0.0, -to.x) * UV.x;
 		NORMAL = vec3(to.x, 0.0, to.y);
 	}
 	vec3 c = CUSTOM0.rgb;

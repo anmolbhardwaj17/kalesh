@@ -289,7 +289,7 @@ func _load(ring: int, cell: Vector2i, path: String) -> void:
 func _read(ring: int, cell: Vector2i, path: String) -> void:
 	var out := {"ring": ring, "cell": cell, "mesh": null, "error": ""}
 	var bytes := FileAccess.get_file_as_bytes(path)
-	var m := read_kfl1(bytes, worker_meshes)
+	var m := read_kfl1(bytes, worker_meshes, ring == RING_CARDS)
 	if m.has("error"):
 		out.error = "%s: %s" % [path, m.error]
 	else:
@@ -305,7 +305,10 @@ func _read(ring: int, cell: Vector2i, path: String) -> void:
 
 ## A KFL1 far mesh (tools/bake/lod/farlod.ts encodeKFL1) as {mesh: ArrayMesh, origin: Vector3, tris} or {error}.
 ## `make_mesh` false leaves `mesh` null and gives the surface's `arrays` instead (mesh_of makes it, main thread).
-static func read_kfl1(bytes: PackedByteArray, make_mesh := true) -> Dictionary:
+## `card_width` (the band's impostor cards, P2-1021 round 2): the bake's NORMAL.x is a card's signed half width, but the
+## engine stores normals as unit vectors (octahedral), so every card came out 2 m wide (the owner's thin pale pillars);
+## it rides in UV.x instead, which far_lod.gdshader's `card` mode reads.
+static func read_kfl1(bytes: PackedByteArray, make_mesh := true, card_width := false) -> Dictionary:
 	if bytes.size() < 28 or bytes.slice(0, 4).get_string_from_ascii() != "KFL1":
 		return {"error": "not a KFL1 far mesh"}
 	if bytes.decode_u32(4) != 1:
@@ -322,7 +325,14 @@ static func read_kfl1(bytes: PackedByteArray, make_mesh := true) -> Dictionary:
 	arrays.resize(Mesh.ARRAY_MAX)
 	arrays[Mesh.ARRAY_VERTEX] = bytes.slice(o, o + v * 12).to_vector3_array()
 	o += v * 12
-	arrays[Mesh.ARRAY_NORMAL] = bytes.slice(o, o + v * 12).to_vector3_array()
+	var nrm := bytes.slice(o, o + v * 12).to_vector3_array()
+	arrays[Mesh.ARRAY_NORMAL] = nrm
+	if card_width:
+		var uv := PackedVector2Array()
+		uv.resize(v)
+		for i in v:
+			uv[i] = Vector2(nrm[i].x, 0.0)
+		arrays[Mesh.ARRAY_TEX_UV] = uv
 	o += v * 12
 	arrays[Mesh.ARRAY_CUSTOM0] = bytes.slice(o, o + v * 4)
 	o += v * 4

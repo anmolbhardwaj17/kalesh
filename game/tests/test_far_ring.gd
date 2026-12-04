@@ -66,6 +66,26 @@ func test_kfl1_reads_back() -> void:
 	t.ok(col.size() == 16 and col[0] == 200 and col[1] == 100 and col[2] == 50, "the colour rides in CUSTOM0 as bytes")
 
 
+## (P2-1021 round 2) A band card's half width (the bake's NORMAL.x, 20 m here) survives into the mesh as UV.x: the
+## engine stores normals as unit vectors, which had made every card 2 m wide (the owner's thin pale pillars).
+func test_card_half_width_rides_in_uv() -> void:
+	var b := _quad_bytes()
+	var o := 28 + 4 * 12
+	for i in 4:
+		b.encode_float(o + i * 12, 20.0 if i % 2 == 0 else -20.0)
+	var r := FarRing.read_kfl1(b, true, true)
+	t.ok(not r.has("error"), "a card quad reads (%s)" % r.get("error", ""))
+	if r.has("error"):
+		return
+	var arrays := (r.mesh as ArrayMesh).surface_get_arrays(0)
+	var uv: PackedVector2Array = arrays[Mesh.ARRAY_TEX_UV]
+	t.ok(uv.size() == 4 and is_equal_approx(uv[0].x, 20.0) and is_equal_approx(uv[1].x, -20.0), "the signed half width rides in UV.x (%s)" % [uv])
+	var nrm: PackedVector3Array = arrays[Mesh.ARRAY_NORMAL]
+	t.ok(nrm.size() == 4 and absf(nrm[0].x) <= 1.001, "the normal itself comes back a unit vector (%s): why the width cannot ride in it" % [nrm[0] if nrm.size() > 0 else Vector3.ZERO])
+	var plain := FarRing.read_kfl1(b)
+	t.ok((plain.mesh as ArrayMesh).surface_get_arrays(0)[Mesh.ARRAY_TEX_UV] == null, "other far meshes carry no UV")
+
+
 func test_kfl1_refuses_bad_files() -> void:
 	var b := _quad_bytes()
 	var bad_mark := b.duplicate()

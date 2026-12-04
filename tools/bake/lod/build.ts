@@ -27,7 +27,8 @@ import { readRingBridges, readRingBuildings } from '../sources/ringbuildings.ts'
 import { AREA_TYPES, AREA_TYPE_NAMES, BAND_SPEC, CARD_KM, MASS_END_KM, MASS_SPEC, SHELL_KM, TypeGrid, bandBlockMesh, blockCoverage, bridgeDecks, cardMesh, deckMesh, extendedRealToGame, massBlocks, massCells, placeFootprints, shellBlocks } from './bandblocks.ts';
 import type { Deck } from './bandblocks.ts';
 import { bucketRgb, colourBucket, emptyMesh } from './farlod.ts';
-import { bakeRim, rimMarks, rimSkip, skylineRows } from './rimbake.ts';
+import { bakeRim, rimMarks, rimSkip } from './rimbake.ts';
+import { skylineRows } from '../sources/rimsources.ts';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 const SKY_CELL = 1000;
