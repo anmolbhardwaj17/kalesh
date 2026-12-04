@@ -183,6 +183,18 @@ export const WEAR_KINDS = {
     plastic_moulded: { bare: '#b9b4aa', rough: 0.6, bare_rough: 0.75 },
   },
   // (P2-830) roto-moulded plastic does not chip to another colour: a scuff is the same red, sun-faded and dulled
+  // (P2-836) whitewash knocked through to the older grey lime coats under it (cp_kit_29: the plinth corners and the
+  // torus belly), dull and chalky either way
+  cp_column: {
+    kit_limewash: { bare: '#a39d93', rough: 0.9, bare_rough: 0.95 },
+  },
+  cp_colonnade_bay: {
+    kit_limewash: { bare: '#a39d93', rough: 0.9, bare_rough: 0.95 },
+  },
+  // (P2-836) a chipped flag shows the paler broken stone; a polished band dulls where it wears
+  cp_walk_strip: {
+    kit_stone: { bare: '#a8a291', rough: 0.72, bare_rough: 0.88 },
+  },
   barricade_water_red: {
     // (P2-1000) a scuff on through-coloured plastic is the photo's own sun-dulled red (Street View 03 tank, #c35a4d), not pink
     plastic_moulded: { bare: '#c35a4d', rough: 0.6, bare_rough: 0.78 },
@@ -204,7 +216,7 @@ export const WEAR_KINDS = {
  * far as the curvature does: a 4 mm reach on a handcart's 4 mm arris is a 1 px line at 3 m, while a thela's green
  * paint is chipped back a centimetre or two along every arris (Street View 04 of Netaji Subhash Marg, 2025-10).
  */
-export const WEAR_CURV_M = { handcart: 0.015, barricade_water_red: 0.012, lamp_street_pole: 0.01, cc_lamp_heritage: 0.008 };
+export const WEAR_CURV_M = { handcart: 0.015, barricade_water_red: 0.012, lamp_street_pole: 0.01, cc_lamp_heritage: 0.008, cp_column: 0.012, cp_colonnade_bay: 0.012, cp_walk_strip: 0.006 };
 
 /** The material table of a kind for the Blender job: every material of the glb gets an entry. */
 export function wearMaterials(kind, materialNames) {

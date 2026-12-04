@@ -77,9 +77,9 @@ function main(): void {
         if (sets.get(t.key) !== 'frame' || !mi.tiles[t.key]) continue;
         const rec = JSON.parse(fs.readFileSync(path.join(mdir, `${t.key}.json`), 'utf8')) as { m: number[][] };
         const s = massSolids(rec.m, { x: t.tx * size, y: t.origin[1], z: t.tz * size });
-        t.blocks.push({ pos: s.pos, idx: s.idx, code: null });
+        t.blocks.push({ pos: s.pos, idx: s.idx, code: s.code });
         const tall = massSolids(rec.m, { x: t.tx * size, y: t.origin[1], z: t.tz * size }, MASSES.skylineMinM);
-        t.tall = { pos: tall.pos, idx: tall.idx, code: null };
+        t.tall = { pos: tall.pos, idx: tall.idx, code: tall.code };
         n += rec.m.length;
       }
       console.log(`far rings: ${n} plain building masses of the frame tiles as blocks (P2-475)`);

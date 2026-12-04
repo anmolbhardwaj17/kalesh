@@ -24,7 +24,8 @@
 //                                                 and prints the start, the vehicle, the tiles and any error line
 //   node harness/bin/playcopy.mjs --check-city [--dir <checkout>] [--shot <png>]   P2-553: boots the current copy (or a
 //                                                 snapshot checkout) in the default city off screen: the composite with
-//                                                 every tile of tiles_city/index.json in the index and 0 error lines
+//                                                 every tile of tiles_city/index.json in the index and 0 error lines;
+//                                                 --at x,z (P2-1009) shoots from 70 m over a frame place and prints the masses
 // P2-553: a copy also gets the composite city (game/world/tiles_city/, made from the two sets the commit names) and the
 // far meshes (<set>/lod/) from the tile source, and the baked store (game/world/baked/lib/, so the first run builds nothing in
 // script); without the composite the copy's city streams the pilot alone.
@@ -39,7 +40,7 @@ import { execFileSync, spawn, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { ROOT, R, PATHS, readJSON } from './lib.mjs';
 import { resolveGodot, errorLines, stripAnsi, windowArgs, windowEnv, startWindowHider, startFocusGuard } from './godot.mjs';
-import { provideTiles, provideComposite, provideLod, provideBaked, provideVeg, vegLine, checkSet, expectedTiles, haveTiles, SETS } from './tileset.mjs';
+import { provideTiles, provideComposite, provideLod, provideBaked, provideVeg, vegLine, provideMasses, massesLine, checkSet, expectedTiles, haveTiles, SETS } from './tileset.mjs';
 import { zoneCounts } from './zones.mjs';
 
 export const COPY_ROOT = R('harness', 'reports', 'play');
@@ -208,6 +209,9 @@ export function provideExtras(dest, from, frame) {
   // P2-645: the frame planting (tiles_frame/veg/) when it is of the frame bake the copy carries, else a warning naming npm run vegetation:frame
   const vl = vegLine(provideVeg(dest, from));
   if (vl) console.log(vl);
+  // P2-1009: the frame masses (tiles_frame/masses/, the grey blockout) the same way, so a rerun of the masses pass reaches the copy
+  const ml = massesLine(provideMasses(dest, from));
+  if (ml) console.log(ml);
   const b = provideBaked(dest, from);
   if (b.status !== 'none') console.log(`baked store: ${b.status} (${b.libs} libraries)`);
   return comp;
@@ -286,7 +290,7 @@ export function cityBootOk(hello, want) {
 }
 
 /** Boots a copy (or a snapshot checkout) in the default city off screen and checks the composite (P2-553; heavy lock). */
-async function checkCity(copy, { shot = null, quitAfter = 6000 } = {}) {
+async function checkCity(copy, { shot = null, at = null, quitAfter = 6000 } = {}) {
   const want = compositeTiles(copy.dir);
   const release = await (await import('./heavylock.mjs')).acquire('playcopy --check-city');
   const { launchGame } = await import('./godotclient.mjs');
@@ -303,6 +307,16 @@ async function checkCity(copy, { shot = null, quitAfter = 6000 } = {}) {
     const w = st?.world || {};
     const hello = { copy: copy.sha, folder: w.folder, booted: !!w.booted, ready: !!w.ready, tiles: w.tiles, indexTiles: w.indexTiles, composite: want,
       city: w.city ? { sets: w.city.sets, live: w.city.live, compositeHash: w.city.compositeHash, bridges: w.city.bridges } : null, errors: (w.errors || []).length, loadMs: w.loadMs, player: st?.player?.pos };
+    // P2-1009: --at x,z stages the shot from the air over a frame place (teleport, then the camera 70 m up and 150 m south
+    // looking north), and the line carries the frame masses the copy streams there
+    if (at) {
+      hello.teleport = await run.client.call('teleport', [at[0], 0, at[1]]);
+      const y = Number((await run.client.call('state'))?.player?.pos?.[1]) || 0;
+      await run.client.call('hud', false);
+      await run.client.call('setCamera', { pos: [at[0], y + 70, at[1] + 150], target: [at[0], y, at[1] - 120] });
+      await run.client.call('frames', 90);
+    }
+    hello.masses = (await run.client.call('state'))?.world?.city?.masses ?? null;
     if (shot) { await new Promise((r) => setTimeout(r, 1500)); const s = await run.client.call('shot', path.resolve(shot)); hello.shot = s?.path || null; }
     await run.client.call('quit').catch(() => null);
     await Promise.race([run.exited, new Promise((r) => setTimeout(r, 15000))]);
@@ -363,9 +377,10 @@ async function checkGrey(copy, { shot = null, quitAfter = 6000 } = {}) {
 // P2-645: printed by --help and by a flag nobody knows (exit 2); the full list is the header of this file.
 export const USAGE = [
   'Usage: node harness/bin/playcopy.mjs [<commit> | --verified] [--force] [--keep N] [--stale-frame] [--tiles-from <checkout>] [--grey]',
-  '       node harness/bin/playcopy.mjs --play [engine args] | --status | --check-grey [--shot <png>] | --check-city [--dir <checkout>] [--shot <png>] | --help',
+  '       node harness/bin/playcopy.mjs --play [engine args] | --status | --check-grey [--shot <png>] | --check-city [--dir <checkout>] [--shot <png>] [--at x,z] | --help',
   '  builds a play copy of a commit (default HEAD; --verified: the newest verified one) with its tile sets, the frame planting',
-  '  (tiles_frame/veg/, printed as "frame planting: copied (<n> tiles)", or a warning naming npm run vegetation:frame), the composite city and the baked store.',
+  '  (tiles_frame/veg/, printed as "frame planting: copied (<n> tiles)", or a warning naming npm run vegetation:frame), the frame masses',
+  '  (tiles_frame/masses/, "frame masses: copied (<n> tiles)", P2-1009), the composite city and the baked store.',
 ].join('\n');
 
 async function main() {
@@ -384,7 +399,10 @@ async function main() {
     const dir = opt('--dir', null);
     const c = dir ? { sha: path.basename(path.resolve(dir)), dir: path.resolve(dir), project: path.join(path.resolve(dir), 'game') } : readCopies()[0];
     if (!c) { console.log('CHECK CITY FAIL: no play copy yet'); process.exit(1); }
-    process.exit(await checkCity(c, { shot }));
+    const atRaw = opt('--at', null);
+    const at = atRaw ? atRaw.split(',').map(Number) : null;
+    if (at && (at.length !== 2 || !at.every(Number.isFinite))) { console.error('--at wants x,z in world metres'); process.exit(2); }
+    process.exit(await checkCity(c, { shot, at }));
   }
   if (flag('--check-grey')) {
     const shot = opt('--shot', null);

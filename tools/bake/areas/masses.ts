@@ -248,15 +248,20 @@ export function mainAngle(lines: readonly (readonly P2[])[]): number {
 /**
  * The solid of one tile's mass records (masses.mjs layout) in world metres for the far ring (tools/bake/lod/build.ts):
  * per mass four walls and a flat roof, 20 vertices and 10 triangles. `corner` is the tile corner and origin y; masses
- * lower than `minHeightM` (foot to roof) are left out (the skyline keeps only the tall ones).
+ * lower than `minHeightM` (foot to roof) are left out (the skyline keeps only the tall ones). `code` (P2-1009) is the far
+ * ring's wall colour per vertex, two floats a vertex like a shell's UV2 (x: 0xRRGGBB): the mass's sRGB grey shade, so
+ * the far masses read the same mid grey as the near ones, not the stand-in cream.
  */
-export function massSolids(list: readonly (readonly number[])[], corner: { x: number; y: number; z: number }, minHeightM = 0): { pos: Float32Array; idx: Uint32Array } {
+export function massSolids(list: readonly (readonly number[])[], corner: { x: number; y: number; z: number }, minHeightM = 0): { pos: Float32Array; idx: Uint32Array; code: Float32Array } {
   const ok = list.filter((m) => m.length >= 12 && (m[2] as number) - (m[1] as number) >= minHeightM);
   const pos = new Float32Array(ok.length * 20 * 3);
   const idx = new Uint32Array(ok.length * 30);
+  const code = new Float32Array(ok.length * 20 * 2);
   let v = 0;
   let t = 0;
   for (const m of ok) {
+    const g = Math.max(0, Math.min(255, Math.round((m[3] as number) * 255)));
+    code.fill((g << 16) | (g << 8) | g, v * 2, (v + 20) * 2);
     const y0 = (m[1] as number) + corner.y;
     const y1 = (m[2] as number) + corner.y;
     const xz = [0, 1, 2, 3].map((k) => [(m[4 + 2 * k] as number) + corner.x, (m[5 + 2 * k] as number) + corner.z] as [number, number]);
@@ -280,5 +285,5 @@ export function massSolids(list: readonly (readonly number[])[], corner: { x: nu
     idx.set([r[0] as number, r[1] as number, r[2] as number, r[0] as number, r[2] as number, r[3] as number], t);
     t += 6;
   }
-  return { pos, idx };
+  return { pos, idx, code };
 }

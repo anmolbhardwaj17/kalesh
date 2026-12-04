@@ -1,0 +1,22 @@
+{
+ "asset": "cp_column__bake_used",
+ "sheet": "2026-12-03.jpg",
+ "maker": "P2-836 builder",
+ "reader": "P2-836 look-dev reader",
+ "model": "sonnet",
+ "batch": ["cp_column__bake_used", "cp_colonnade_bay__kitrun_new"],
+ "bar": "hero",
+ "minutes": 12,
+ "photo": "photo 2021-03-08, Sumita Roy Dutta, CC BY-SA 4.0 (cp_kit_29; close_foot.jpg uses cp_kit_27 2021-03-09)",
+ "rows": [
+  {"differs": "Shop wall behind the colonnade is absent (the column stands alone with no shop face, grilles or fascia).", "notice": 0, "note": "later kit piece (P2-839)"},
+  {"differs": "Wear: the photo column is chipped to the brick, stained with grime and has torn posters and dirt at the foot. The bake shaft is clean, smooth, evenly pale, with only a few faint specks. It reads as a newly painted column in all four lights at 3 m.", "notice": 3},
+  {"differs": "Relief at the base: the plinth and torus have clean hard edges, no chipped corners, no dirt line where plinth meets the paving. The photo plinth corners are broken and the foot is dark with grime and wet marks.", "notice": 3},
+  {"differs": "Shaft surface: close_foot at 3 m shows an even plaster with no hairline cracks or mottling, a little plastic. The photo has patchy plaster, rain streaks and stains running down from the capital.", "notice": 3},
+  {"differs": "Colour: the sunlit and dusk column goes peach cream (warmer than the measured whitewash #c8c3be); the photo is a paler cream-white with grey shade. Close to the golden hour look, so a player would not object.", "notice": 0},
+  {"differs": "Shape: Tuscan column with a square plinth, moulded base, a gentle taper and a plain echinus and abacus capital matches the photo. At the 4.7 m views the capital reads right.", "notice": 0},
+  {"differs": "Scale and contact: 4.3 m shaft beside the 1.75 m figure is right; the plinth sits on the pavers with a contact shadow, nothing floats or sinks.", "notice": 0},
+  {"differs": "At 10 m (far cell) it reads as a clean white column with a lamp and a figure: right shape and colour. Too clean, but the stains are small at that range.", "notice": 0},
+  {"differs": "Night (22:00): column goes blue grey under the one lamp with a soft shadow; fine. The photos show no night view of a single column.", "notice": 0}
+ ]
+}

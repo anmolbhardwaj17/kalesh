@@ -1,9 +1,12 @@
 ## Streamed system: the plain building masses of the composite city's frame tiles (P2-475): the grey blockout that
 ## stands on every built up frame tile until its family kit lands. Read from game/world/tiles_frame/masses/ (written by
 ## tools/bake/areas/masses.mjs next to the frame set, not committed): per mass four corners, a foot, a flat roof and
-## a grey shade. One mesh per tile (walls and roofs, vertex colours, one material: one draw call) and one static
-## body per tile with a box per mass (a mass is a rectangle), so a player, a car or a ray stops at a mass like at any
-## building. Off for a one-set index, when the masses are of another frame bake (a warning) and with
+## a grey shade. One mesh per tile (walls and roofs, vertex colours, one material: one draw call) and static bodies
+## with a box per mass (a mass is a rectangle), so a player, a car or a ray stops at a mass like at any building.
+## (P2-1009) The boxes go in bodies of at most CHUNK boxes, one body per attach or dispose step: a tile of 631 masses
+## in one body was a 0.5 to 0.8 ms step (over the system's 0.4 ms), now each step stays near 0.1 ms. The shade is an
+## sRGB grey (0.36 to 0.5: mid grey); read as linear it was 0.64 to 0.73 on screen and the masses read cream at
+## midday. Off for a one-set index, when the masses are of another frame bake (a warning) and with
 ## `--style-off=masses`.
 extends RefCounted
 
@@ -13,6 +16,8 @@ const AT_XZ := 4
 ## The foot of a wall is this much darker than its top (a cheap ground contact on a plain grey box).
 const FOOT_DARK := 0.78
 const ROOF_DARK := 0.86
+## Most boxes in one static body (one attach or dispose step each).
+const CHUNK := 96
 
 var id := "masses"
 var lane := "mesh"
@@ -35,6 +40,8 @@ func _init(parent: Node3D) -> void:
 	root = parent
 	material = StandardMaterial3D.new()
 	material.vertex_color_use_as_albedo = true
+	# (P2-1009) the record's shade is an sRGB grey: mid grey on screen, not the cream of a linear 0.43
+	material.vertex_color_is_srgb = true
 	material.roughness = 0.95
 	material.metallic_specular = 0.2
 
@@ -60,7 +67,7 @@ func setup(sets: Dictionary, frame_bake: String) -> bool:
 
 func prepare(tile: Dictionary) -> Variant:
 	var tid := "%d_%d" % [tile.key.x, tile.key.y]
-	var part := {"mesh": null, "shapes": [], "xforms": [], "n": 0, "tris": 0, "node": null, "body": RID(), "next": 0}
+	var part := {"mesh": null, "shapes": [], "xforms": [], "n": 0, "tris": 0, "node": null, "bodies": [], "next": 0}
 	if not frame_keys.has(tile.key) or not tiles.has(tid):
 		return part
 	var path := DIR + "%s.json" % tid
@@ -151,7 +158,7 @@ static func _tri(pos: PackedVector3Array, nor: PackedVector3Array, col: PackedCo
 		col.append(c[i])
 
 
-## Two steps: the mesh node, then the body with its boxes.
+## The mesh node, then one static body of at most CHUNK boxes per step.
 func attach(tile: Dictionary, part: Variant) -> bool:
 	if part.mesh == null:
 		return true
@@ -164,17 +171,23 @@ func attach(tile: Dictionary, part: Variant) -> bool:
 		root.add_child(mi)
 		part.node = mi
 		part.next = 1
-		return false
-	if not _space.is_valid():
-		_space = root.get_world_3d().space
-	var body := PhysicsServer3D.body_create()
-	PhysicsServer3D.body_set_mode(body, PhysicsServer3D.BODY_MODE_STATIC)
-	for i in (part.shapes as Array).size():
-		PhysicsServer3D.body_add_shape(body, (part.shapes[i] as BoxShape3D).get_rid(), part.xforms[i])
-	PhysicsServer3D.body_set_state(body, PhysicsServer3D.BODY_STATE_TRANSFORM, Transform3D(Basis.IDENTITY, tile.origin))
-	PhysicsServer3D.body_set_space(body, _space)
-	part.body = body
-	part.next = 2
+		if not (part.shapes as Array).is_empty():
+			return false
+	else:
+		if not _space.is_valid():
+			_space = root.get_world_3d().space
+		var from := (int(part.next) - 1) * CHUNK
+		var to := mini(from + CHUNK, (part.shapes as Array).size())
+		var body := PhysicsServer3D.body_create()
+		PhysicsServer3D.body_set_mode(body, PhysicsServer3D.BODY_MODE_STATIC)
+		for i in range(from, to):
+			PhysicsServer3D.body_add_shape(body, (part.shapes[i] as BoxShape3D).get_rid(), part.xforms[i])
+		PhysicsServer3D.body_set_state(body, PhysicsServer3D.BODY_STATE_TRANSFORM, Transform3D(Basis.IDENTITY, tile.origin))
+		PhysicsServer3D.body_set_space(body, _space)
+		(part.bodies as Array).append(body)
+		part.next = int(part.next) + 1
+		if to < (part.shapes as Array).size():
+			return false
 	part["on"] = true
 	live += 1
 	masses += int(part.n)
@@ -182,24 +195,33 @@ func attach(tile: Dictionary, part: Variant) -> bool:
 	return true
 
 
+## The mesh node first (it leaves the view at once), then one body per step, then the boxes.
 func dispose(_tile: Dictionary, part: Variant) -> bool:
 	if part.get("on", false):
 		part["on"] = false
 		live -= 1
 		masses -= int(part.n)
 		triangles -= int(part.tris)
-	if (part.body as RID).is_valid():
-		PhysicsServer3D.free_rid(part.body)
-		part.body = RID()
 	var n: Variant = part.node
 	if n != null and is_instance_valid(n):
 		if (n as Node).is_inside_tree():
 			(n as Node).free()
 		else:
 			(n as Node).queue_free()
+		part.node = null
+		if not (part.bodies as Array).is_empty():
+			return false
+	var bodies: Array = part.bodies
+	if not bodies.is_empty():
+		var b: RID = bodies.pop_back()
+		if b.is_valid():
+			PhysicsServer3D.free_rid(b)
+		if not bodies.is_empty():
+			return false
 	part.node = null
 	part.mesh = null
 	part.shapes = []
+	part.xforms = []
 	part.next = 0
 	return true
 

@@ -284,7 +284,7 @@ export function kindTris(kind, file = path.join(ROOT, 'harness', 'data', 'asset_
   } catch { return null; }
 }
 
-function runBlender(blender, script, jobFile, timeout = 900000) {
+function runBlender(blender, script, jobFile, timeout = 2400000) {
   const r = spawnSync(blender, ['-b', '--factory-startup', '-P', script, '--', jobFile], { encoding: 'utf8', maxBuffer: 64 << 20, timeout });
   return { status: r.status, log: `${r.stdout || ''}${r.stderr || ''}`, timedOut: r.error?.code === 'ETIMEDOUT' };
 }

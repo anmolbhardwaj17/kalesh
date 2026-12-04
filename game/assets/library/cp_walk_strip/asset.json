@@ -1,0 +1,35 @@
+{
+  "kind": "cp_walk_strip",
+  "class": "hard_surface",
+  "original": "cp_walk_strip.glb",
+  "state": "candidate",
+  "stateReason": "passed the intake; an asset is approved only after a critic or the judge scores it in place",
+  "source": "blender_model",
+  "licence": "own work (project)",
+  "sourceUrl": null,
+  "files": [
+    "game/assets/library/cp_walk_strip/cp_walk_strip_baked.glb",
+    "game/assets/library/cp_walk_strip/cp_walk_strip_albedo_new.webp",
+    "game/assets/library/cp_walk_strip/cp_walk_strip_roughness_new.webp",
+    "game/assets/library/cp_walk_strip/cp_walk_strip_albedo_used.webp",
+    "game/assets/library/cp_walk_strip/cp_walk_strip_roughness_used.webp",
+    "game/assets/library/cp_walk_strip/cp_walk_strip_albedo_old.webp",
+    "game/assets/library/cp_walk_strip/cp_walk_strip_roughness_old.webp"
+  ],
+  "sha256": "e30a5f95e6fc30d687af66cd3ee2e1ee2cbc5accc6cac2325970837dc32595cc",
+  "measured": {
+    "tris": [
+      72,
+      72,
+      2
+    ],
+    "texelDensity": 498,
+    "materials": [
+      "kit_stone"
+    ],
+    "collision": "none",
+    "scale": 1
+  },
+  "date": "2026-12-03T23:02:47.570Z",
+  "report": "harness/reports/intake/cp_walk_strip.json"
+}
