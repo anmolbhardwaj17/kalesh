@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-04T08:18:25.574Z",
+  "updated": "2026-12-04T08:18:32.977Z",
   "phases": [
     {
       "id": "P0",
@@ -11455,8 +11455,8 @@
         "A before and after render of a fixed site under harness/reports/ (map, inspector or arch) is read, and kept with keepshot.mjs when it moves the map forward"
       ],
       "deps": [
-        "P2-039",
-        "P2-214"
+        "P2-214",
+        "P2-1023"
       ],
       "agent": "builder",
       "priority": 2,
