@@ -2883,3 +2883,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-04 12:21 [P2-1018] tagged: lane world, look false
 - 2026-12-04 12:34 [P2-1002] partial: K7 glass tower and mall board not started inside the 90 minute box; clean scope split, K8 and K9 complete (follow-up P2-1018, lane world)
 - 2026-12-04 12:34 [P2-1018] start (attempt 1): Family kit K7 glass tower and mall: dated photo board and size sheet
+- 2026-12-04 13:05 [P2-1018] done: K7 board in harness/design/families/K7.md: 20 dated Delhi and NCR photos (5 CC0, 4 CC BY, 11 CC BY-SA measure only) with licence and source, size sheet with source per row, 8 pieces with curtain wall first; families.json K7 retail glass and porte cochere heights from the board. Brings P2-1002 to its bar. Verified: families.mjs --check current, files parse, no em dashes, full npm test green (vitest 3562, Godot ok).
