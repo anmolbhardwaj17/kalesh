@@ -64,6 +64,10 @@ declare module 'node:os' {
   export function tmpdir(): string;
 }
 
+declare module 'node:child_process' {
+  export function execFileSync(file: string, args: string[], opts?: { stdio?: (string | number)[]; maxBuffer?: number }): Uint8Array;
+}
+
 declare module 'node:url' {
   export function fileURLToPath(url: string): string;
 }

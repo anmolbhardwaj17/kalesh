@@ -13,12 +13,21 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { decodeT1 } from '../tile/codec.ts';
-import { BLOCK_MATERIALS, KIND_NONE, Blocks, GROUND_KINDS, Ground, Grid, SHELL_SPEC, SKIRT_M, SKY_SPEC, encodeKFL1, farMesh, skirtMesh, skirtSquares } from './farlod.ts';
+import { BLOCK_MATERIALS, KIND_NONE, KIND_WATER, Blocks, GROUND_KINDS, Ground, Grid, SHELL_SPEC, SKIRT_DROP, SKIRT_M, SKIRT_SINK_M, SKY_SPEC, encodeKFL1, farMesh, skirtMesh, skirtSquares } from './farlod.ts';
 import type { FarMesh } from './farlod.ts';
 import { MASSES, massSolids } from '../areas/masses.ts';
+import { loadWarp } from '../frame/warp.ts';
+import type { WarpFile } from '../frame/warp.ts';
+import { readRingAreas } from '../sources/ringareas.ts';
+import { CLASS_NAMES, CLASS_WATER, ClassGrid, classOfAreas, extendedGameToReal, ringParts, warpFold } from './ring.ts';
+import type { EdgeRing } from './ring.ts';
+import { bandCells, bandMesh, boundarySegments, classSample, coverage, drawnClass, riverJoin, toKm, toWorld } from './band.ts';
+import type { BandInput, Frame } from './band.ts';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 const SKY_CELL = 1000;
+/** (P2-1019) the six edge places of the band's seam check (game/data/grey_fly_places.json). */
+const BAND_PLACES = ['exit_x1', 'exit_x3', 'exit_x4', 'edge_civil_lines', 'edge_east_bund', 'edge_ring_rail'];
 const GROUND_M = 5;
 
 interface TileMeshes {
@@ -192,17 +201,120 @@ function main(): void {
   };
   const skirt: Record<string, { bytes: number; tris: number; origin: number[] }> = {};
   let skirtTris = 0, skirtBytes = 0;
-  for (const k of [...skirtCells.keys()].sort()) {
-    const [cx, cz] = k.split('_').map(Number) as [number, number];
-    const list = skirtCells.get(k) as [number, number][];
-    const hs = list.map(([tx, tz]) => edge((tx + 0.5) * size, (tz + 0.5) * size).h);
-    const origin: [number, number, number] = [cx * SKY_CELL, Math.round(Math.min(...hs)), cz * SKY_CELL];
-    const m = skirtMesh(list, size, touches, edge, origin);
+  const skirtY = (x: number, z: number): number => {
+    const e = edge(x, z);
+    return e.h - SKIRT_SINK_M - SKIRT_DROP * e.d;
+  };
+  const writeSkirt = (k: string, m: FarMesh, origin: [number, number, number]): void => {
     const bytes = encodeKFL1(m, origin);
     write(`skirt/${k}.kfl`, bytes);
     skirt[k] = { bytes: bytes.length, tris: m.idx.length / 3, origin };
     skirtTris += m.idx.length / 3;
     skirtBytes += bytes.length;
+  };
+  // (P2-1019) the composite city: the backdrop band of edge.json with its ground class map; the pilot keeps P2-554's skirt
+  let band: Record<string, unknown> | null = null;
+  const offset = (index as unknown as { offset?: [number, number] }).offset;
+  if (composite && offset) {
+    const tb = Date.now();
+    const design = (f: string): string => path.join(ROOT, 'harness', 'design', 'map', 'roads', f);
+    const edgeDoc = JSON.parse(fs.readFileSync(design('edge.json'), 'utf8')) as EdgeRing;
+    const warp = loadWarp(JSON.parse(fs.readFileSync(design('warp.json'), 'utf8')) as WarpFile);
+    const ext = extendedGameToReal(warp);
+    const { areas } = readRingAreas(ROOT);
+    // the class raster over the areas' real box, 25 m
+    let rx0 = Infinity, ry0 = Infinity, rx1 = -Infinity, ry1 = -Infinity;
+    for (const a of areas) { rx0 = Math.min(rx0, a.box[0]); ry0 = Math.min(ry0, a.box[1]); rx1 = Math.max(rx1, a.box[2]); ry1 = Math.max(ry1, a.box[3]); }
+    const RC = 0.025;
+    const cg = new ClassGrid(rx0, ry0, RC, Math.ceil((rx1 - rx0) / RC), Math.ceil((ry1 - ry0) / RC));
+    for (const a of [...areas].sort((p, q) => p.cls - q.cls)) cg.fill(a.rings, a.cls);
+    const frame: Frame = { ox: offset[0], oz: offset[1] };
+    const parts = ringParts(edgeDoc);
+    const bin: BandInput = { frame, parts, polygon: edgeDoc.polygon, map: mapKeys, size, cell: SKY_CELL, classAt: (p) => cg.at(ext(p)) };
+    const bc = bandCells(bin);
+    for (const k of [...bc.cells.keys()].sort()) {
+      const [cx, cz] = k.split('_').map(Number) as [number, number];
+      const g = bc.cells.get(k) as Uint8Array;
+      let lo = Infinity;
+      for (let j = 0; j <= bc.per; j += bc.per / 4) for (let i = 0; i <= bc.per; i += bc.per / 4) lo = Math.min(lo, skirtY(cx * SKY_CELL + (i * SKY_CELL) / bc.per, cz * SKY_CELL + (j * SKY_CELL) / bc.per));
+      const origin: [number, number, number] = [cx * SKY_CELL, Math.round(lo), cz * SKY_CELL];
+      const fine = (x: number, z: number): boolean => touches(Math.floor(x / size), Math.floor(z / size));
+      writeSkirt(k, bandMesh(k, g, bc.per, SKY_CELL, fine, skirtY, origin), origin);
+    }
+    // the checks: coverage per part, the class against OSM at 500 points, the river at the edge, the warp past its data
+    const cov = coverage(bin, bc);
+    const cls = classSample(bin, bc, (p) => classOfAreas(ext(p), areas));
+    const segs = boundarySegments(mapKeys, size);
+    const yam = edgeDoc.stretches.find((st) => st.name === 'The Yamuna, south');
+    const pl = (JSON.parse(fs.readFileSync(path.join(ROOT, 'game', 'data', 'grey_fly_places.json'), 'utf8')) as { places?: { id: string; name: string; x: number; z: number }[] } | { id: string; name: string; x: number; z: number }[]);
+    const flyPlaces = Array.isArray(pl) ? pl : (pl.places ?? []);
+    const at = (id: string): [number, number] => {
+      const q = flyPlaces.find((r) => r.id === id);
+      return q ? [q.x, q.z] : [NaN, NaN];
+    };
+    // the edge views of the seam check (scenario far_ring_edge): from 300 m over each place looking out away from
+    // the map's middle (far_ring_rough's rule), the ground just inside and just outside the map's boundary every
+    // 25 m in front of the camera: pairs [inside x, y, z, outside x, y, z], 30 m each side of the line
+    const MID: [number, number] = [-1500, 750];
+    const views: { id: string; name: string; x: number; z: number; look: [number, number]; pairs: number[][] }[] = [];
+    for (const id of BAND_PLACES) {
+      const q = flyPlaces.find((r) => r.id === id);
+      if (!q) continue;
+      const l = Math.hypot(q.x - MID[0], q.z - MID[1]) || 1;
+      const look: [number, number] = [(q.x - MID[0]) / l, (q.z - MID[1]) / l];
+      const pairs: number[][] = [];
+      for (const [mx, mz, nx, nz] of segs) {
+        for (let s2 = -size / 2 + 12.5; s2 < size / 2; s2 += 25) {
+          const x = mx + (nz !== 0 ? s2 : 0), z = mz + (nx !== 0 ? s2 : 0);
+          const dx = x - q.x, dz = z - q.z, d = Math.hypot(dx, dz);
+          // in front (within about 40 degrees of the look), 200 to 1500 m out
+          if (d < 200 || d > 1500 || (dx * look[0] + dz * look[1]) / d < 0.75) continue;
+          const xi = x - nx * 30, zi = z - nz * 30, xo = x + nx * 30, zo = z + nz * 30;
+          if (drawnClass(bc, SKY_CELL, xo, zo) === 0) continue;
+          pairs.push([xi, ground.at(xi, zi), zi, xo, skirtY(xo, zo), zo].map((v) => Math.round(v * 10) / 10));
+        }
+      }
+      views.push({ id, name: q.name, x: q.x, z: q.z, look: [Math.round(look[0] * 1000) / 1000, Math.round(look[1] * 1000) / 1000], pairs });
+    }
+    write('band_edge.json', new TextEncoder().encode(JSON.stringify({ _doc: 'P2-1019: the edge views of scenario far_ring_edge (tools/bake/lod/build.ts): per place its look (away from the map middle) and the ground pairs just inside and outside the map boundary in front of it, [inside x, y, z, outside x, y, z] world metres.', places: views }) + '\n'));
+    console.log(`band edge views: ${views.map((v) => `${v.id} ${v.pairs.length} pairs`).join(', ')}`);
+    const insideWater = (x: number, z: number): boolean => ground.kindAt(x, z) === KIND_WATER;
+    const bandWater = (x: number, z: number): boolean => drawnClass(bc, SKY_CELL, x, z) === CLASS_WATER;
+    const river = {
+      exit_x4: riverJoin(segs, size, [at('exit_x4')], 1500, insideWater, bandWater),
+      yamuna_south: riverJoin(segs, size, (yam?.p ?? []).map((q) => toWorld(frame, q)), 600, insideWater, bandWater),
+    };
+    // the fold check over the band, past the warp's data only
+    const past: [number, number][] = [];
+    for (const [k, g] of bc.cells) {
+      const [cx, cz] = k.split('_').map(Number) as [number, number];
+      for (let j = 0; j < bc.per; j += 5) for (let i = 0; i < bc.per; i += 5) {
+        if (!g[j * bc.per + i]) continue;
+        const km = toKm(frame, cx * SKY_CELL + (i + 0.5) * 50, cz * SKY_CELL + (j + 0.5) * 50);
+        past.push(km);
+      }
+    }
+    const pastWarp = past.filter((q) => !warp.gameToReal(q)).length;
+    const fold = warpFold(ext, past);
+    const counts: Record<string, number> = {};
+    for (const g of bc.cells.values()) for (const v of g) if (v) counts[CLASS_NAMES[v] as string] = (counts[CLASS_NAMES[v] as string] ?? 0) + 1;
+    band = {
+      _doc: 'P2-1019: the backdrop band of edge.json ring (tools/bake/lod/band.ts, ring.ts): per part the ring area, the share of it a skirt cell or a map tile covers and the worst corner past the outer rim; the class at 500 fixed points against OSM; the river along the map edge (metres of boundary); the warp past its data (held shift along rays from India Gate) and its smallest Jacobian determinant.',
+      areas: areas.length, classCells50m: counts, coverage: cov, classSample: cls, river,
+      warp: { samples: past.length, pastWarpData: pastWarp, minDet: Math.round(fold.minDet * 1000) / 1000, at: fold.at },
+    };
+    for (const c of cov) console.log(`band coverage: ${c.part}: ${c.km2} km2, skirt ${c.skirtPct}%, map tiles ${c.mapPct}%, gap ${c.gapPct}%, worst corner ${c.overMaxM} m past the rim, ${c.overPast250} past 250 m`);
+    console.log(`band classes at ${cls.n} points: ${cls.matchPct}% match OSM; ${Object.entries(cls.perClass).map(([k, v]) => `${k} ${v.n} at ${v.matchPct}%`).join(', ')}`);
+    for (const [k, v] of Object.entries(river)) console.log(`band river ${k}: boundary ${v.boundaryM} m, water inside ${v.insideWaterM} m, band water ${v.bandWaterM} m, both ${v.bothM} m, gap (inside water, band not) ${v.gapM} m, band only ${v.bandOnlyM} m`);
+    console.log(`band warp: ${pastWarp} of ${past.length} samples past the warp's data, least Jacobian determinant ${fold.minDet.toFixed(3)} at ${JSON.stringify(fold.at)}; ${areas.length} OSM areas; ${((Date.now() - tb) / 1000).toFixed(1)} s`);
+  } else {
+    for (const k of [...skirtCells.keys()].sort()) {
+      const [cx, cz] = k.split('_').map(Number) as [number, number];
+      const list = skirtCells.get(k) as [number, number][];
+      const hs = list.map(([tx, tz]) => edge((tx + 0.5) * size, (tz + 0.5) * size).h);
+      const origin: [number, number, number] = [cx * SKY_CELL, Math.round(Math.min(...hs)), cz * SKY_CELL];
+      writeSkirt(k, skirtMesh(list, size, touches, edge, origin), origin);
+    }
   }
   // the hash of every file written, in name order: the same tiles give the same far meshes
   const h = crypto.createHash('sha256');
@@ -224,6 +336,7 @@ function main(): void {
     shells,
     sky,
     skirt,
+    band,
   };
   fs.writeFileSync(path.join(out, 'index.json'), JSON.stringify(doc) + '\n');
   console.log(`far rings: ${Object.keys(shells).length} shell tiles, ${shellTris} triangles, ${(shellBytes / 1048576).toFixed(1)} MB; ${Object.keys(sky).length} skyline cells, ${skyTris} triangles, ${(skyBytes / 1048576).toFixed(1)} MB; ${Object.keys(skirt).length} skirt cells, ${skirtTris} triangles, ${(skirtBytes / 1048576).toFixed(1)} MB; lodHash ${lodHash}; ${((Date.now() - t0) / 1000).toFixed(1)} s`);

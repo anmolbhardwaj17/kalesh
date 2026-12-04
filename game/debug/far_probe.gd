@@ -21,6 +21,11 @@
 ##                      puts the environment back. A pixel that changed is background (sky); {below, rows, horizonY,
 ##                      width, height, worstColumn} counts those under the horizon line (the projection of a level
 ##                      look), one pixel of slack for the anti-aliased line.
+##   {edgeluma: [[xi, yi, zi, xo, yo, zo], ...], r: 4}  (P2-1019) the ground's tone across the map edge: each pair of
+##                      world points (just inside and just outside the edge) projected into the last frame, the mean
+##                      Rec. 709 luma (0 to 1 of the sRGB bytes) of a (2r + 1) square round each, pairs with a point
+##                      off screen or behind the camera left out: {pairs, used, inside, outside, step (the means'
+##                      difference), medianPairStep, size}.
 ##   {watch: true, everyS: 1, radius}  samples itself every everyS of sim from the game's own frame (no hook round
 ##                      trip per sample: a call a second during city_lod_140's recording landed a frame over 33 ms);
 ##                      {watch: false} stops and answers {samples: [{t, drawn, noLod, noLodBase, cut, cutBase, tiles,
@@ -50,6 +55,8 @@ static func run(city: Node, o: Dictionary) -> Dictionary:
 		return _set_watch(city, o)
 	if o.has("skyhole"):
 		return _skyhole(city, str(o.skyhole))
+	if o.has("edgeluma"):
+		return _edge_luma(city, o.edgeluma as Array, int(o.get("r", 4)))
 	var folder: String = city.index.layers
 	if _cal.get("folder", "") != folder:
 		_cal = {"folder": folder, "counts": _counts(folder)}
@@ -295,3 +302,51 @@ static func _skyhole(city: Node, step: String) -> Dictionary:
 				"horizonY": snappedf(hy, 0.1), "width": w, "height": h, "worstColumn": [worst, cols[worst] if w > 0 else 0],
 				"camera": [snappedf(cam.global_position.x, 0.1), snappedf(cam.global_position.y, 0.1), snappedf(cam.global_position.z, 0.1)], "far": cam.far}}
 	return {"ok": false, "error": "city(lod, skyhole): step a, b or read"}
+
+
+## (P2-1019) the ground's tone across the map edge in the last frame (city('lod', {edgeluma})).
+static func _edge_luma(city: Node, pairs: Array, r: int) -> Dictionary:
+	var vp := city.get_viewport()
+	var cam := vp.get_camera_3d()
+	if cam == null:
+		return {"ok": false, "error": "city(lod, edgeluma): no camera"}
+	var img := vp.get_texture().get_image()
+	img.convert(Image.FORMAT_RGBA8)
+	var w := img.get_width()
+	var h := img.get_height()
+	var sx := float(w) / vp.get_visible_rect().size.x
+	var sy := float(h) / vp.get_visible_rect().size.y
+	var data := img.get_data()
+	var luma := func(p: Vector3) -> float:
+		if cam.is_position_behind(p):
+			return -1.0
+		var s := cam.unproject_position(p)
+		var cx := roundi(s.x * sx)
+		var cy := roundi(s.y * sy)
+		if cx - r < 0 or cy - r < 0 or cx + r >= w or cy + r >= h:
+			return -1.0
+		var sum := 0.0
+		for y in range(cy - r, cy + r + 1):
+			for x in range(cx - r, cx + r + 1):
+				var i := (y * w + x) * 4
+				sum += (0.2126 * data[i] + 0.7152 * data[i + 1] + 0.0722 * data[i + 2]) / 255.0
+		return sum / float((2 * r + 1) * (2 * r + 1))
+	var si := 0.0
+	var so := 0.0
+	var steps: Array[float] = []
+	for q: Variant in pairs:
+		var a: Array = q
+		if a.size() != 6:
+			continue
+		var li: float = luma.call(Vector3(a[0], a[1], a[2]))
+		var lo: float = luma.call(Vector3(a[3], a[4], a[5]))
+		if li < 0.0 or lo < 0.0:
+			continue
+		si += li
+		so += lo
+		steps.append(absf(li - lo))
+	steps.sort()
+	var n := steps.size()
+	return {"ok": true, "result": {"pairs": pairs.size(), "used": n, "inside": snappedf(si / n, 0.001) if n > 0 else -1.0,
+		"outside": snappedf(so / n, 0.001) if n > 0 else -1.0, "step": snappedf(absf(si - so) / n, 0.001) if n > 0 else -1.0,
+		"medianPairStep": snappedf(steps[n / 2], 0.001) if n > 0 else -1.0, "size": [w, h]}}
