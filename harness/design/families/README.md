@@ -12,7 +12,7 @@ The common level of the whole map: each of the 171 district zones (harness/data/
 | K4 | [Government flats and quarters](K4_government_flats.md) | 16 | 923 | blockout | [K4.md](K4.md) |
 | K5 | [Compound wall, gate and bungalow](K5_compound_wall_bungalow.md) | 18 | 1211 | blockout | [K5.md](K5.md) |
 | K6 | [Colonial colonnade](K6_colonial_colonnade.md) | 5 | 82 | blockout | see P2-834 |
-| K7 | [Glass tower and mall](K7_glass_tower_mall.md) | 8 | 124 | blockout | none yet |
+| K7 | [Glass tower and mall](K7_glass_tower_mall.md) | 8 | 124 | blockout | [K7.md](K7.md) |
 | K8 | [Self built brick](K8_self_built_brick.md) | 12 | 393 | blockout | [K8.md](K8.md) |
 | K9 | [Heritage wall and ruin](K9_heritage_wall_ruin.md) | 12 | 259 | blockout | [K9.md](K9.md) |
 | open | open land, no building kit | 37 | 2605 |  |  |

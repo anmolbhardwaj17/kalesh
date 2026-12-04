@@ -1376,3 +1376,7 @@ Decision: the intake writes a Blender-made model as `<kind>_baked.glb` next to t
 - K8 ground storey 3.1 to 3.4 m: K8-09 shows a 3.0 m storey over a 0.6 m plinth; in K8-01 the first slab is 3.4 to 3.9 m over the lane. k8_shop_room height 3.2 to 3.8 m, width 2.4 to 3.5 m; k8_lane_door height 2.1 to 2.6 m (the steel gates in K8-01). K8 parapet stays 0.8 m (only one roof measured).
 - K9: no size changes (all measured sizes sit inside the rows). k9_ticket_kiosk becomes a security cabin with barricades or an office door in the old wall, 2.5 to 6 m wide, 2.5 to 4 m high (K9-07 shows a cabin, not a ticket booth).
 - K8 and K9 colours unchanged: no photo in calibrated light; left for the look-dev stage.
+
+## 2026-12-04 P2-1018: K7 sizes from the board
+- k7_retail_glass height 4 to 9 m (was 6 to 9): mall shop fronts are single height, about 4 m (K7-10, K7-12). k7_porte_cochere height 4.5 to 7 m (was 5 to 8): canopies are 4.5 to 6 m clear (K7-06, K7-07, K7-12). New descriptions for curtain wall, spandrel bay, podium panel and crown, same sizes.
+- Family sizes and colours unchanged: every reading falls inside the rows; no photo in calibrated light. The board test accepts CC BY 3.0 (Biswarup Ganguly photos).
