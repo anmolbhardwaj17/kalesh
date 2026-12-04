@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-04T14:22:18.541Z",
+  "updated": "2026-12-04T16:28:07.367Z",
   "phases": [
     {
       "id": "P0",
@@ -36838,7 +36838,9 @@
       "kind": "feature",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "From P2-1021 round 2 (2026-12-04): the band cards were drawn 2 m wide (half width in NORMAL.x, normalised by Godot); fixed in P2-1021 (UV.x). Cards now 20 to 290 m wide: rerun the band blocks GPU cost (more fill) together with far_rim_cost / far_rim_cost_off (rim +5.8k triangles) in one quiet window. Seen from past the edge the cards read as flat slabs up close; fine from inside the map."
+      ],
       "created": "2026-12-04T13:14:46.680Z",
       "type": "map",
       "lane": "world",
