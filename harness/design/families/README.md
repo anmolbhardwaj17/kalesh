@@ -8,8 +8,8 @@ The common level of the whole map: each of the 171 district zones (harness/data/
 |---|---|---|---|---|---|
 | K1 | [Old city shop house](K1_old_city_shop_house.md) | 22 | 398 | blockout | [K1.md](K1.md) |
 | K2 | [Mixed and commercial midrise](K2_mixed_commercial_midrise.md) | 17 | 225 | blockout | [K2.md](K2.md) |
-| K3 | [Office slab](K3_office_slab.md) | 24 | 854 | blockout | see P2-954 |
-| K4 | [Government flats and quarters](K4_government_flats.md) | 16 | 923 | blockout | see P2-955 |
+| K3 | [Office slab](K3_office_slab.md) | 24 | 854 | blockout | [K3.md](K3.md) |
+| K4 | [Government flats and quarters](K4_government_flats.md) | 16 | 923 | blockout | [K4.md](K4.md) |
 | K5 | [Compound wall, gate and bungalow](K5_compound_wall_bungalow.md) | 18 | 1211 | blockout | [K5.md](K5.md) |
 | K6 | [Colonial colonnade](K6_colonial_colonnade.md) | 5 | 82 | blockout | see P2-834 |
 | K7 | [Glass tower and mall](K7_glass_tower_mall.md) | 8 | 124 | blockout | none yet |

@@ -1368,3 +1368,6 @@ Decision: the intake writes a Blender-made model as `<kind>_baked.glb` next to t
 
 ## 2026-12-04 P2-953: K1 ground storey 4.5 m, not 3.9 m
 - Bazaar and wholesale fronts carry a mezzanine over the shops (K1-01 measured 5.0 m from street to the first floor). The frame masses of the 22 K1 zones grow about 0.6 m at the next masses run.
+
+## 2026-12-04 P2-954: K3 ground storey 4.5 m, not 4.8 m
+- Measured on the K3 board (RBI gate, Udyog Bhawan square on): office slab ground storeys run 4.0 to 5.0 m. K3 frame masses come out a little lower at the next masses run (P2-475).

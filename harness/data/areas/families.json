@@ -202,16 +202,17 @@
    "name": "Office slab",
    "desc": "Set back government, press, hospital and company blocks of the 1960s to 1990s on walled plots: long concrete or brick slabs of five to fifteen floors with ribbon windows, sun shade grids and fins, a canopied porch and a guard hut at the gate, name letters on the roof. ITO, Bahadur Shah Zafar Marg, Barakhamba Road, AIIMS, the stations and bus terminals.",
    "sheet": "harness/design/families/K3_office_slab.md",
+   "board": "harness/design/families/K3.md",
    "kit": {"state": "blockout", "asset_set": null, "stand_in": ["office"], "tasks": ["P2-954", "P2-967", "P2-971", "P2-972", "P2-980"]},
    "sizes": {
     "floors": {"p10": 3, "p50": 5, "p90": 12},
     "storey_m": 3.6,
-    "ground_storey_m": 4.8,
+    "ground_storey_m": 4.5,
     "frontage_m": [30, 120],
     "depth_m": [14, 25],
     "setback_m": [8, 30],
     "parapet_m": 1,
-    "evidence": "OSM levels in the institutional_offices zones p10 3, p50 5, p90 12 (archetype institutional_offices); district bible institutional_offices (4 to 12 floors on walled plots of 1 ha or more); area sheets ito and press_row_zafar_marg (glass and concrete slabs of 6 to 15 floors), agrasen_baoli_hailey_lanes (towers of 12 to 20 storeys), kashmere_gate_transit (terminal hall 10 to 12 m)"
+    "evidence": "OSM levels in the institutional_offices zones p10 3, p50 5, p90 12 (archetype institutional_offices); district bible institutional_offices (4 to 12 floors on walled plots of 1 ha or more); area sheets ito and press_row_zafar_marg (glass and concrete slabs of 6 to 15 floors), agrasen_baoli_hailey_lanes (towers of 12 to 20 storeys), kashmere_gate_transit (terminal hall 10 to 12 m); board K3.md (P2-954, 15 dated photos): office bays 3.6 to 4.5 m (fins at 1.0 to 1.3 m inside a bay), upper storey 3.4 to 3.8 m with ribbon windows 1.2 to 1.7 m high, ground storey 4.0 to 5.0 m on a 0.3 to 0.6 m plinth, parapet 0.9 to 1.5 m, 6 to 11 floors on the central slabs"
    },
    "pieces": [
     {
@@ -219,14 +220,14 @@
      "id": "k3_ground_glass",
      "desc": "Glazed ground bay (bank, reception, showroom, ticket hall) under a deep concrete canopy",
      "w_m": [3.6, 7.2],
-     "h_m": [4.5, 6]
+     "h_m": [4, 6]
     },
     {
      "slot": "gf_plain",
      "id": "k3_ground_plain",
-     "desc": "Plain ground bay of exposed concrete, brick or stone cladding with high windows",
+     "desc": "Plain ground bay of exposed concrete, red sandstone or brick cladding with high windows or a jaali, the name letters on the band over it on some",
      "w_m": [3.6, 7.2],
-     "h_m": [4.5, 6]
+     "h_m": [4, 6]
     },
     {
      "slot": "up_window",
@@ -252,9 +253,9 @@
     {
      "slot": "parapet",
      "id": "k3_parapet",
-     "desc": "Low concrete parapet with a coping, the name letters fixed on it on some",
+     "desc": "Concrete parapet with a coping, a deep plain band over a sun shade face, the name letters on a steel frame on it on some",
      "w_m": [3.6, 7.2],
-     "h_m": [0.9, 1.2]
+     "h_m": [0.9, 1.5]
     },
     {
      "slot": "roof_room",
@@ -266,9 +267,9 @@
     {
      "slot": "entry",
      "id": "k3_porch_gate",
-     "desc": "Canopied porch at the door, and at the road a sliding gate in the boundary wall with a guard hut",
+     "desc": "Canopied porch at the door, and at the road a steel gate between stone piers under a tensile or steel canopy, a guard hut and a railing on a low wall",
      "w_m": [6, 12],
-     "h_m": [3.5, 5]
+     "h_m": [3.5, 6]
     }
    ],
    "colours": {
@@ -290,6 +291,7 @@
    "name": "Government flats and quarters",
    "desc": "Rows of two to four storey flats and small houses on a colony grid: Lodhi Colony, Kidwai Nagar, the railway colonies, DDA flats, and the plotted colonies of builder floors (South Extension, Green Park, DLF phases) at the common level. Plain painted plaster, a grilled window and an open balcony per flat, a stair core, low front walls and gates, water tanks on the stair heads.",
    "sheet": "harness/design/families/K4_government_flats.md",
+   "board": "harness/design/families/K4.md",
    "kit": {"state": "blockout", "asset_set": null, "stand_in": ["gali", "office"], "tasks": ["P2-955", "P2-968", "P2-973", "P2-974", "P2-981"]},
    "sizes": {
     "floors": {"p10": 2, "p50": 3, "p90": 4},
@@ -299,7 +301,7 @@
     "depth_m": [9, 15],
     "setback_m": [3, 6],
     "parapet_m": 0.95,
-    "evidence": "OSM levels in the government_quarters zones p10 2, p50 3, p90 4 (archetype government_quarters); area sheet rangrez_gali (three storey flat blocks 6 to 9 m with arched gaps, balconies and air conditioners); district bible government_quarters (two to four storey flats on a colony grid, low walls, a park in the middle)"
+    "evidence": "OSM levels in the government_quarters zones p10 2, p50 3, p90 4 (archetype government_quarters); area sheet rangrez_gali (three storey flat blocks 6 to 9 m with arched gaps, balconies and air conditioners); district bible government_quarters (two to four storey flats on a colony grid, low walls, a park in the middle); board K4.md (P2-955, 12 dated photos): Lodhi Colony blocks of two storeys 7 to 8 m to the parapet top, storey 3.0 to 3.2 m on a 0.45 to 0.6 m plinth, window bays 3.0 to 3.5 m, front windows 1.1 to 1.3 by 1.3 to 1.5 m under a 2.2 to 3.1 m chhajja, arched gaps 2.3 to 2.6 m wide and 3.2 to 5.0 m high, parapet 0.9 to 1.0 m, a 3 to 4 m strip between the kerb and the wall"
    },
    "pieces": [
     {

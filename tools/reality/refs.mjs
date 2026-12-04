@@ -117,6 +117,16 @@ export const QUERIES = {
   k1_kit: { cats: ['Chandni Chowk', 'Chawri Bazar', 'Kinari Bazaar', 'Sitaram Bazar'], q: ['Old Delhi Bazaar', 'Chandni Chowk street building', 'Chawri Bazaar Delhi', 'Old Delhi street shops'], must: 'delhi|chandni|chawri|kinari|sitaram|sita ram|shahjahanabad' },
   k1_kit_lanes: { cats: ['Havelis in Delhi', 'Ballimaran', 'Nai Sarak', 'Khari Baoli'], q: ['Haveli Old Delhi', 'gali Old Delhi', 'katra Old Delhi', 'Ballimaran street', 'Nai Sarak Delhi', 'Khari Baoli market', 'Old Delhi rooftop', 'Old Delhi balcony'], must: 'delhi|haveli|ballimaran|nai sarak|khari|chandni|gali|katra' },
   k1_kit_pahar: { cats: ['Main Bazar, Paharganj', 'Mehrauli'], q: ['Main Bazar Paharganj', 'Paharganj street', 'Mehrauli bazaar street', 'Ajmeri Gate road', 'GB Road Delhi', 'Kashmere Gate market', 'Matia Mahal Delhi', 'Jama Masjid street shops'], must: 'delhi|pahar|mehrauli|ajmeri|kashmere|matia|jama' },
+  // P2-954: the K3 office slab family board (harness/design/families/K3.md): kept per piece with
+  // `refs-pick k3_window_band 1,8 --from k3_kit` (k3_window_band, k3_sunshade_bay, k3_ground_glass, k3_ground_plain,
+  // k3_stair_core, k3_parapet, k3_plant_room, k3_porch_gate). The pool's candidates.json was written by hand from title
+  // listings (P2-952 knowledge line), numbered as the board's K3-NN rows
+  k3_kit: { cats: [], q: ['Shastri Bhawan', 'Udyog Bhawan', 'Nirman Bhawan', 'Vikas Minar', 'Shakti Sadan ITO', 'Barakhamba Road', 'AIIMS Delhi building', 'Reserve Bank of India, Delhi'], must: 'delhi|bhawan|ito|barakhamba|aiims' },
+  k3_kit_transit: { cats: [], q: ['Hazrat Nizamuddin railway station', 'ISBT Kashmere Gate', 'Pragati Maidan hall', 'Office of the Ministry of Petroleum and Natural Gas', 'State Trading Corporation building, New Delhi', 'Statesman House Barakhamba'], must: 'delhi|nizamuddin|isbt|pragati|ministry|barakhamba' },
+  // P2-955: the K4 government flats and quarters family board (harness/design/families/K4.md): kept per piece with
+  // `refs-pick k4_window_bay 2,1 --from k4_kit` (k4_front_yard_gate, k4_ground_flat, k4_window_bay, k4_balcony_bay,
+  // k4_end_wall, k4_parapet, k4_tank_stand, k4_stair_core); candidates.json written by hand as for k3_kit
+  k4_kit: { cats: ['Lodhi Art District'], q: ['Lodhi Colony street', 'Lodhi Colony mural', 'Railway Board Colony, Moti Bagh', 'Dwarka Delhi flats', 'Kidwai Nagar', 'RK Puram sector', 'Sarojini Nagar'], must: 'delhi|lodhi|lodi|moti bagh|dwarka|kidwai|puram|sarojini' },
   // P2-803: the people bench (harness/data/benches/people.json): one dated Delhi street photo per sample. Search only:
   // the kept photos go to harness/design/reference/people/ (people.json there), not to the reality catalog
   bench_people_kurta: { cats: ['Kurta', 'People of Old Delhi'], q: ['kurta pyjama Delhi street', 'man white kurta Chandni Chowk', 'Jama Masjid men kurta street'], must: 'delhi|chandni|chowk|jama' },
