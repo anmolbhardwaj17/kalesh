@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-04T11:46:42.561Z",
+  "updated": "2026-12-04T12:23:30.393Z",
   "phases": [
     {
       "id": "P0",
@@ -26718,7 +26718,9 @@
       "kind": "feature",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "From P2-1019 (2026-12-04): from 300 m over exit_x1 at time 11 the haze washes out nearly everything past the near tiles (harness/reports/shots/far_edge_exit_x1.png): the new backdrop band ground (built, green, water, sand classes) cannot be read from the air at all. The air bar (the whole map right from the air) needs the fog density and colour tuned here; the band itself has no seam (luma steps 0.001 to 0.033)."
+      ],
       "created": "2026-11-28T04:56:09.044Z",
       "type": "look",
       "order": 1290,
