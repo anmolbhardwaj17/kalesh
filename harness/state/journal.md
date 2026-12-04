@@ -2953,3 +2953,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-04 22:13 [P2-1032] added: Skyline marks from sourced models: the Lotus Temple and the Chhatarpur spires (and the Pitampura TV tower) (type landmark)
 - 2026-12-04 22:13 [P2-1032] tagged: lane world, look true
 - 2026-12-04 22:13 [P2-1021] partial: The Lotus Temple and the Chhatarpur spires are not drawn (no sourced silhouette; owner rejected the OSM lump), Chhatarpur height not found, rim cost not measured quiet (P2-1028) (follow-up P2-1032, lane world)
+- 2026-12-04 22:15 [P2-1023] start (attempt 1): Backdrop band at night with road light sprites, then the six edge views and the ring cost proved
