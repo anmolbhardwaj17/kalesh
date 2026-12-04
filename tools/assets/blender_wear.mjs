@@ -200,6 +200,15 @@ export const WEAR_KINDS = {
     plastic_moulded: { bare: '#c35a4d', rough: 0.6, bare_rough: 0.78 },
     print_sign: { bare: '#d8d2c6', rough: 0.5, bare_rough: 0.8 },
   },
+  // (P2-842) hot dip galvanised steel does not chip to primer: its worn arris and knocked foot go to dull zinc spotted
+  // with rust brown (the shroud foot and the plate's nuts of an old mast), and the zinc itself is a satin grey
+  lamp_street_pole: {
+    metal_galvanised: { bare: '#6f5d4d', rough: 0.5, bare_rough: 0.8 },
+  },
+  // (P2-842) the charcoal enamel on cast iron wears through to the iron's rust brown where hands, carts and shoes rub
+  cc_lamp_heritage: {
+    metal_painted_dark: { bare: '#57402f', rough: 0.55, bare_rough: 0.82 },
+  },
 };
 
 /**
@@ -207,7 +216,7 @@ export const WEAR_KINDS = {
  * far as the curvature does: a 4 mm reach on a handcart's 4 mm arris is a 1 px line at 3 m, while a thela's green
  * paint is chipped back a centimetre or two along every arris (Street View 04 of Netaji Subhash Marg, 2025-10).
  */
-export const WEAR_CURV_M = { handcart: 0.015, barricade_water_red: 0.012, cp_column: 0.012, cp_colonnade_bay: 0.012, cp_walk_strip: 0.006 };
+export const WEAR_CURV_M = { handcart: 0.015, barricade_water_red: 0.012, lamp_street_pole: 0.01, cc_lamp_heritage: 0.008, cp_column: 0.012, cp_colonnade_bay: 0.012, cp_walk_strip: 0.006 };
 
 /** The material table of a kind for the Blender job: every material of the glb gets an entry. */
 export function wearMaterials(kind, materialNames) {

@@ -267,6 +267,53 @@ def split_hollow(ob, fill_max, parts):
     return cut
 
 
+def split_long(ob, max_m):
+    """(P2-842) Cuts every UV island of `ob` longer than `max_m` metres (measured on the model) into pieces along its
+    long UV axis, by face centre, each piece moved off the others: a 9 m mast's faces unwrap to strips 9 m long, and a
+    strip that long sets the atlas scale on its own (the packer fits its length in the square: about 200 px a metre at
+    2048), so the mast is cut into rows the game mesh already has rings for. Returns the count of islands cut."""
+    me = ob.data
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    uv = bm.loops.layers.uv["bake"]
+
+    def same_uv(e, a, b):
+        ua = {l.vert.index: l[uv].uv for l in a.loops}
+        ub = {l.vert.index: l[uv].uv for l in b.loops}
+        return all((ua[v.index] - ub[v.index]).length < 1e-6 for v in e.verts)
+    groups, _ = _islands_by(bm, same_uv)
+    cut = 0
+    for faces in groups.values():
+        us = [l[uv].uv.copy() for f in faces for l in f.loops]
+        x0, x1 = min(p.x for p in us), max(p.x for p in us)
+        y0, y1 = min(p.y for p in us), max(p.y for p in us)
+        a2 = 0.0
+        for f in faces:
+            pts = [l[uv].uv for l in f.loops]
+            for k in range(1, len(pts) - 1):
+                u = pts[k] - pts[0]
+                v = pts[k + 1] - pts[0]
+                a2 += 0.5 * abs(u.x * v.y - u.y * v.x)
+        a3 = sum(f.calc_area() for f in faces)
+        if a2 <= 0 or a3 <= 0:
+            continue
+        scale = math.sqrt(a3 / a2)
+        along_x = (x1 - x0) >= (y1 - y0)
+        lo, span = (x0, x1 - x0) if along_x else (y0, y1 - y0)
+        n = int(math.ceil(span * scale / max_m))
+        if n < 2:
+            continue
+        cut += 1
+        for f in faces:
+            c = sum((l[uv].uv.x if along_x else l[uv].uv.y) for l in f.loops) / len(f.loops)
+            k = min(n - 1, int((c - lo) / span * n))
+            for l in f.loops:
+                l[uv].uv.y += 10.0 * (k + 1 + n * cut)
+    bm.to_mesh(me)
+    bm.free()
+    return cut
+
+
 def unwrap(lods, margin):
     """Smart UV Project of every LOD into its own 0..1, thin islands hinged and ring islands cut, then LOD1+ scaled
     down to LOD_DENSITY (the pack puts all of them in one atlas). Returns [{lod, hinges, rings}] per level."""
@@ -281,7 +328,10 @@ def unwrap(lods, margin):
         bpy.ops.object.mode_set(mode="OBJECT")
         hinges = join_thin(ob, float(JOB.get("thin_m", THIN_M)))
         arcs = split_hollow(ob, HOLLOW_FILL, HOLLOW_PARTS)
-        info.append({"lod": lod_of(ob.name) or 0, "hinges": hinges, "rings": arcs})
+        row = {"lod": lod_of(ob.name) or 0, "hinges": hinges, "rings": arcs}
+        if JOB.get("island_max_m"):
+            row["long"] = split_long(ob, float(JOB["island_max_m"]))
+        info.append(row)
     # islands of every LOD at a common world scale first (each unwrap scales each object on its own)
     base = None
     for ob in lods:

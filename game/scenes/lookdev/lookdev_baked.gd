@@ -6,6 +6,8 @@
 ## Look-dev only: the game draws a kind from the library model the intake wrote.
 extends RefCounted
 
+const PropLib := preload("res://world/props/prop_library.gd")
+const Kinds := preload("res://world/props/prop_kinds.gd")
 const SUFFIX := "__bake"
 const STATES := ["new", "used", "old"]
 
@@ -54,7 +56,25 @@ static func load_node(kind: String, state: String) -> Node3D:
 			n.free()
 	if state != "":
 		_wear(root, dir, kind, state)
+	_lenses(root, kind)
 	return root
+
+
+## (P2-842) The lens slots (emit_*) draw the library's lens material, as prop_library.gd gives a baked kind in the
+## game (lit at night by set_night), with the kind's OPTS for the slot (a globe's milky body), never the baked atlas.
+static func _lenses(root: Node, kind: String) -> void:
+	var sc := Kinds.script_of(kind)
+	var opts_all: Dictionary = sc.get_script_constant_map().get("OPTS", {}) if sc != null else {}
+	for n: Node in root.find_children("*", "MeshInstance3D", true, false):
+		var mi := n as MeshInstance3D
+		for k in mi.mesh.get_surface_count():
+			var src := mi.mesh.surface_get_material(k)
+			var id := src.resource_name if src != null else ""
+			if not id.begins_with("emit_"):
+				continue
+			var m := PropLib.material(id, opts_all.get(id, {}), src)
+			if m != null:
+				mi.set_surface_override_material(k, m)
 
 
 ## Puts a wear state's albedo and roughness on every surface of the model.
