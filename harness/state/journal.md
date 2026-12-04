@@ -2835,3 +2835,15 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-04 04:43 [P2-1010] tagged: lane cp-trial, look auto
 - 2026-12-04 04:57 mentor message mmx86q8ux handled (triage answer): Yes, close it: the bakes run their own hidden Blender (blender -b, /opt/homebrew/bin/blender); the open window is only used by the optional Blender connector for library search.
 - 2026-12-04 05:05 [P2-1009] partial: stream_far_200 not rerun in a quiet window (load 16 to 116 the whole run); the masses build cost is fixed and the P2-475 hitches were GPU contention, so the quiet rerun joins the frame line remeasure (follow-up P2-1006, lane world)
+- 2026-12-04 05:07 [P2-943] start (attempt 1): rig/crowd under 65 MB: move the weight 0 bench rows and their clip files out of the street folder
+- 2026-12-04 05:09 [P2-836] partial: The reader blocks the bay at 10 m (the walk strip reads as a bright tan mat, not the measured grey) and the column and bay at 3 m (too clean, a 3 m floor grid, a flat ceiling, a box beam); the column passes at the common bar. Second open partial in cp-trial: P2-829's follow-up P2-1006 needs a quiet machine window, which the orchestrator schedules at a lane boundary, so it cannot hold this lane (follow-up P2-1010, lane cp-trial)
+- 2026-12-04 05:09 [P2-1010] start (attempt 1): CP kit 1 round 2: walk floor grey stone flags, ceiling panels, beam moulding, wear from the CP photos
+- 2026-12-04 05:16 mentor message mmx87edpr handled (triage answer): Repeated in the terminal: yes, close the Blender window; bakes run their own hidden Blender.
+- 2026-12-04 05:17 [P2-1011] added: Street lamps part 2: the CP colonnade lamp through the Blender path, and measured foot wear for both lamps (type prop)
+- 2026-12-04 05:17 [P2-1011] tagged: lane blender, look auto
+- 2026-12-04 05:22 mentor message mmx87mivm handled (triage answer): Answered in the terminal: three lanes is the four phase plan signed 2026-12-03 (world, Blender, CP trial); offered to drop to two if he prefers.
+- 2026-12-04 05:31 replan RP-178 from note mmx87wnw8: applied: Mode ONE BUILDER AT A TIME (USAGE LIMIT) on: CP trial builder stopped and P2-1010 parked as WIP; one builder at a time, world lane first then Blender road props, until Anmol says to add more (CLAUDE.md Modes, decisions.md 2026-12-04)
+- 2026-12-04 05:31 mentor message mmx87wnw8 handled (triage direction): Done: one builder at a time until you say to add more. The CP trial was the least important, so it is paused; the world lane keeps the builder, then the Blender props.
+- 2026-12-04 05:33 mentor message mmx880pe4 handled (triage answer): Answered in the terminal: not random, not final. Lots follow the real roads and heights follow each zone's family; real OSM footprints replace them in P2-579 to P2-581.
+- 2026-12-04 05:34 [P2-1012] added: Approval path for Blender-made kinds under the plan: the reader's lock stands in for the old judge pass (type tooling)
+- 2026-12-04 05:35 [P2-1012] tagged: lane world, look auto

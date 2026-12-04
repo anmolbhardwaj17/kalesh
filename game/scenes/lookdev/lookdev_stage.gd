@@ -22,6 +22,7 @@ const PM := preload("res://world/props/prop_mesh.gd")
 const Refs := preload("res://scenes/lookdev/lookdev_refs.gd")
 const LightCal := preload("res://render/light_cal.gd")
 const Baked := preload("res://scenes/lookdev/lookdev_baked.gd")
+const Kitrun := preload("res://scenes/lookdev/lookdev_kitrun.gd")
 const DATA := "res://data/lookdev.json"
 ## The asset with no --asset arg.
 const DEFAULT_ASSET := "handcart"
@@ -144,8 +145,18 @@ func _stage(id: String, o: Vector3, st: Dictionary) -> Dictionary:
 	_strip(o, sp)
 	var xf := Transform3D(Basis(Vector3.UP, PI), o + Vector3(0.0, top, 0.0))
 	var bake := Baked.parse(id)
+	var run := Kitrun.parse(id)
 	var root: Node3D
-	if not bake.is_empty():
+	if not run.is_empty():
+		# (P2-836) a run of the piece kit that holds the kind, each piece its Blender bake
+		root = Node3D.new()
+		root.name = "Asset_%s" % id
+		add_child(root)
+		var kit_run := Kitrun.build(str(run.kind), str(run.state))
+		if kit_run != null:
+			kit_run.transform = xf
+			root.add_child(kit_run)
+	elif not bake.is_empty():
 		# (P2-830) a Blender bake of a kind, from its bake folder
 		root = Node3D.new()
 		root.name = "Asset_%s" % id
