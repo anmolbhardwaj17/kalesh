@@ -67,8 +67,10 @@ static func run(city: Node, o: Dictionary) -> Dictionary:
 		if WorldFrame.tile_distance(key, focus.x, focus.z) > radius:
 			continue
 		tiles += 1
-		mesh_tris += int(t.get("triangles", 0))
-		placements += int(t.get("placements", 0))
+		# (P2-692) a composite city row carries no mesh numbers: the pilot set's row of the same tile has them
+		var row: Dictionary = t if t.has("triangles") else (counts.rows as Dictionary).get(str(t.id), {})
+		mesh_tris += int(row.get("triangles", 0))
+		placements += int(row.get("placements", 0))
 		for k: String in items:
 			items[k] += int((counts[k] as Dictionary).get(str(t.id), 0))
 	var base := mesh_tris + roundi(placements * float(per.module))
@@ -84,7 +86,14 @@ static func run(city: Node, o: Dictionary) -> Dictionary:
 
 ## Item counts per tile id of the three streamed item kinds, from their index files (read once a session).
 static func _counts(folder: String) -> Dictionary:
-	var out := {"veg": {}, "dress": {}, "plots": {}}
+	var out := {"veg": {}, "dress": {}, "plots": {}, "rows": {}}
+	# (P2-692) the layers folder's own tile rows (triangles, placements): the composite city's index lists its tiles
+	# without them (city_index.gd), and its layers folder is the pilot's
+	var idx: Variant = _json(folder + "index.json")
+	if idx is Dictionary:
+		for r: Variant in (idx as Dictionary).get("tiles", []):
+			if r is Dictionary:
+				out.rows[str((r as Dictionary).get("id", ""))] = r
 	var veg: Variant = _json(VEG_INDEX)
 	if veg is Dictionary:
 		out.veg = (veg as Dictionary).get("tiles", {})

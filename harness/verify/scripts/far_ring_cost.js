@@ -18,7 +18,7 @@ const WIN = P.windowMs ?? 4000;
 const num = (v) => typeof v === 'number' && Number.isFinite(v);
 const r2 = (v) => (num(v) ? Math.round(v * 100) / 100 : null);
 await S.until(() => D.state().world && D.state().world.ready, { sim: 30, label: 'the city ring is attached' });
-if (!D.state().world.farRing) return S.failed('no far ring in this world: bake it with node tools/bake/lod/build.ts');
+if (!D.state().world.farRing) return S.failed("no far ring in this world: verify checks the inputs first (needs farRing, tileset.mjs farRingInputs); the game log line 'far ring:' says why");
 await D.hud(false);
 // the ballast size: a frame with no 3D takes 12 to 20 ms (as worst_case_frame.js)
 let n = 1200;

@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
-import { checkSet, expectedTiles, provideTiles, provideComposite, provideLod, provideBaked, provideVeg, vegLine, BAKED_DIR, checkComposite, staleFixtures, writeExpected, TILES_DIR, HASH_FILE, SETS, COMPOSITE_DIR } from './tileset.mjs';
+import { checkSet, expectedTiles, provideTiles, provideComposite, provideLod, provideBaked, provideVeg, vegLine, BAKED_DIR, checkComposite, staleFixtures, writeExpected, TILES_DIR, HASH_FILE, SETS, COMPOSITE_DIR, farRingInputs } from './tileset.mjs';
 import { playArgs, frameState, frameRecord, choiceArgs, PLAY_CHOICES, cityBootOk, compositeTiles } from './playcopy.mjs';
 import { treeHash } from './lib.mjs';
 
@@ -350,5 +350,51 @@ describe('playcopy.mjs usage (P2-645)', () => {
     const b = run('--no-such-flag');
     expect(b.status).toBe(2);
     expect(b.stderr).toMatch(/unknown flag or extra argument --no-such-flag\nUsage:/);
+  });
+});
+
+// P2-692: city_lod_140 and far_ring_cost booted --tiles=full (the pilot alone, whose far meshes no bake makes since the
+// composite city got its own, P2-554) and failed inside the game. verify now checks the world's far meshes before booting.
+describe('the far ring of a scenario world (P2-692)', () => {
+  const lod = (root, dir, hash) => put(root, `${dir}/lod/index.json`, JSON.stringify({ version: 1, bakeHash: hash }));
+  const city = (root, pilot, frame, compositeHash) => put(root, `${COMPOSITE_DIR}/index.json`, JSON.stringify({ stage: 'city', compositeHash, pilot: { bakeHash: pilot }, frame: { bakeHash: frame }, tiles: [] }));
+  const frameSet = (root, hash) => put(root, `${SETS.frame.dir}/index.json`, JSON.stringify({ stage: 'frame', bakeHash: hash, tiles: [] }));
+
+  it('the pilot alone (--tiles=full) with no far meshes is named, with the bake that makes them', () => {
+    bake(main, 'p1'); frameSet(main, 'f1'); city(main, 'p1', 'f1', 'c1'); lod(main, COMPOSITE_DIR, 'c1');
+    const r = farRingInputs(main, 'time=15&tiles=full');
+    expect(r).toMatchObject({ ok: false, set: 'pilot', hash: 'p1' });
+    expect(r.reason).toMatch(/no far meshes in game\/world\/tiles\/lod.*build\.ts/);
+  });
+
+  it('the city default boots the composite and finds its far meshes of the composite hash', () => {
+    bake(main, 'p1'); frameSet(main, 'f1'); city(main, 'p1', 'f1', 'c1'); lod(main, COMPOSITE_DIR, 'c1');
+    expect(farRingInputs(main, 'time=15')).toMatchObject({ ok: true, set: 'city', hash: 'c1' });
+    expect(farRingInputs(main, 'tiles=city')).toMatchObject({ ok: true, set: 'city' });
+  });
+
+  it('far meshes of another composite and a stale composite are named, never a pass', () => {
+    bake(main, 'p1'); frameSet(main, 'f1'); city(main, 'p1', 'f1', 'c2'); lod(main, COMPOSITE_DIR, 'c1');
+    expect(farRingInputs(main, 'time=15').reason).toMatch(/are of c1, the city set is c2.*farlod:city/);
+    city(main, 'p0', 'f1', 'c1');
+    const r = farRingInputs(main, 'time=15');
+    expect(r).toMatchObject({ ok: false, set: 'pilot' });
+    expect(r.reason).toMatch(/composite city is not used \(it was made from pilot bake p0/);
+  });
+
+  it('the far ring switched off, another tile set or no tiles at all is not a pass', () => {
+    expect(farRingInputs(main, 'time=15').reason).toMatch(/no pilot tile set/);
+    bake(main, 'p1'); lod(main, TILES_DIR, 'p1');
+    expect(farRingInputs(main, 'time=15')).toMatchObject({ ok: true, set: 'pilot' });
+    expect(farRingInputs(main, 'style-off=far').ok).toBe(false);
+    expect(farRingInputs(main, 'tiles=test').ok).toBe(false);
+  });
+
+  it('every scenario whose script fails without a far ring declares needs farRing (checked before boot)', () => {
+    const repo = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..', '..');
+    const list = JSON.parse(fs.readFileSync(path.join(repo, 'harness/verify/scenarios.json'), 'utf8')).scenarios;
+    const needy = list.filter((sc) => (sc.steps || []).some((st) => st.script && /S\.failed\([^)]*no far ring/.test(fs.readFileSync(path.join(repo, st.script), 'utf8'))));
+    expect(needy.length).toBeGreaterThanOrEqual(7);
+    expect(needy.filter((sc) => !(sc.needs || []).includes('farRing')).map((sc) => sc.name)).toEqual([]);
   });
 });

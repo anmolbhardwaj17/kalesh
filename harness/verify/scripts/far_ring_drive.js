@@ -11,7 +11,7 @@ const R = window.__scriptData || {};
 const P = window.__scriptParams || {};
 await S.until(() => D.state().world && D.state().world.ready, { sim: 30, label: 'the city ring is attached' });
 const f0 = D.state().world.farRing;
-if (!f0) return S.failed('no far ring in this world: bake it with node tools/bake/lod/build.ts');
+if (!f0) return S.failed("no far ring in this world: verify checks the inputs first (needs farRing, tileset.mjs farRingInputs); the game log line 'far ring:' says why");
 await S.until(() => { const f = D.state().world.farRing; return f.shells.pending === 0 && f.sky.loaded === f.sky.cells; }, { sim: 20, label: 'the far ring is attached' });
 await D.hud(false);
 const route = R.routes && R.routes.cp_ito;
