@@ -1411,3 +1411,7 @@ Decision: the intake writes a Blender-made model as `<kind>_baked.glb` next to t
 
 ## 2026-12-04 P2-621: city_lod_140 lines are the owner call
 - city_lod_140 0.85 triangle cut and 10 ms frame line date from the pilot; on the composite city the cut sits at 0.849 to 0.850. Put to the owner (dashboard notice): keep those lines for the whole map, or take the signed 10/12 frame budget with a cut line set from the composite. Not changed by a builder. Quiet results: far_ring_cost_dk 0.22 ms (ok), perf_baseline p95 9.1 ms (ok); stream_far_200 streaming p99 0.862 to 0.903 against 0.85; far city adds 0.2 to 0.66 s to boot.
+
+## 2026-12-04 P2-1019: the backdrop band ground
+- Warp past the edge: where roads/warp.json has no data (1185 of 4618 band samples), real = game + the warp shift at the last covered point on the ray from India Gate, held along each ray; smallest Jacobian 0.64, so no fold (toy and signed tests check it).
+- Class source: northern-zone-261114.osm.pbf cut to 76.96,28.44 to 77.35,28.73 with osmium (frame.osm.pbf stops short of the band); overlaps rank sand > water > green > built; a cell no OSM area covers is built. The river join to the inside water is re-measured when P2-555 lands (no Yamuna water inside the edge yet).

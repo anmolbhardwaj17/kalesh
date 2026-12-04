@@ -5,6 +5,7 @@
 ##   skyline  ring 2: one baked mesh per 1 km cell of the map, loaded within SKY_M of the focus (P2-554; all at the
 ##            start before), drawn past `edge_m`; with it the ground skirt past the map's edge (P2-554, its own
 ##            cells, drawn at every distance) and the horizon floor (far_floor.gdshader: the land on into the haze).
+##            P2-1019: on the composite city the skirt cells are the backdrop band (edge.json ring, its ground class map).
 ## The meshes are written by tools/bake/lod/build.ts into <tile folder>/lod/ (KFL1 files). The core says which cells
 ## come and go (register_ring, ring_enter, ring_exit); this file reads a file on a worker, makes its mesh there (headless
 ## on the main thread, P2-698) and adds the node on the main thread, at most ATTACH_PER_FRAME a frame. The hand-over between the rings and the
@@ -76,7 +77,8 @@ var _count := {"entered": 0, "left": 0, "hid": 0, "showed": 0}
 ## Adds the far rings to a streamed world (game/world/world_stream.gd) when its folder has them. Null otherwise, with
 ## the reason printed (a folder baked before the far rings, or one whose far meshes belong to another bake).
 ## `legacy` keeps the P2-012 ring (every skyline cell at the start, no skirt or floor; `--style-off=farcity`).
-static func attach(world: Node3D, folder: String, bake_hash: String, stream: Node, legacy := false) -> Node3D:
+## `no_band` (P2-1019, `--style-off=band`) leaves the skirt cells out: the backdrop band's ground A/B.
+static func attach(world: Node3D, folder: String, bake_hash: String, stream: Node, legacy := false, no_band := false) -> Node3D:
 	var f := folder + "lod/index.json"
 	if not FileAccess.file_exists(f):
 		print("far ring: %s has no far meshes (node tools/bake/lod/build.ts)" % folder)
@@ -102,7 +104,11 @@ static func attach(world: Node3D, folder: String, bake_hash: String, stream: Nod
 		return out
 	stream.plan.radius[RingPlan.RING_SKYLINE] = SKY_M
 	var extra: Array = []
-	for id: String in (parsed.get("skirt", {}) as Dictionary):
+	if no_band:
+		out.meta = parsed.duplicate()
+		out.meta["skirt"] = {}
+		print("far ring: the band's ground is off (--style-off=band)")
+	for id: String in (out.meta.get("skirt", {}) as Dictionary):
 		var p := id.split("_")
 		extra.append(Vector2i(int(p[0]), int(p[1])))
 	stream.add_sky_cells(extra)

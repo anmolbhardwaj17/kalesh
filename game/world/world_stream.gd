@@ -208,7 +208,8 @@ func setup(dir: String, build_landmarks := true) -> bool:
 		# floor): the before of P2-554 for the boot A/B
 		var legacy := "farcity" in off.split(",")
 		if index.composite_hash != "" and not legacy:
-			far = FarRing.attach(self, FarRing.CITY_DIR, index.composite_hash, core)
+			# (P2-1019) `--style-off=band` leaves the backdrop band's ground out (the band's cost A/B)
+			far = FarRing.attach(self, FarRing.CITY_DIR, index.composite_hash, core, false, "band" in off.split(","))
 		if far == null:
 			FarRing.attach(self, dir, index.bake_hash, core, legacy)
 	StreamCore.BootProfile.part("far")
