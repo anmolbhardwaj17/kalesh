@@ -37,6 +37,8 @@ export function placementState(lib, ownerOk, oneRound = null) {
   // (score dates are the local day in Delhi; the intake's an ISO time in UTC)
   const local = (iso) => new Date(Date.parse(iso) + 5.5 * 3600e3).toISOString().slice(0, 10);
   const rescore = counted && s.date && lib.intake.date && local(lib.intake.date) > String(s.date).slice(0, 10);
+  // (P2-1012) a Blender-made kind the look-dev lock approved has no judge score to name: its reason says the route
+  if (lib.state === 'approved' && lib.approvedBy === 'lookdev_lock') return { state: 'approved', why: (lib.stateReason || []).join('; '), rescore: false, lock: true };
   if (lib.state === 'approved') return { state: 'approved', why: `${s.average} by ${s.scorer} (${s.date})`, rescore: !!rescore };
   if (oneRound) return { state: 'approved', why: oneRound, rescore: !!rescore, oneRound: true };
   if (ownerOk) return { state: 'approved', why: `accepted by the owner below the bar (${s ? `${s.average} by ${s.scorer}` : 'unscored'}; harness/data/dressing.json accepted_by_owner)`, rescore: !!rescore, owner: true };

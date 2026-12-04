@@ -41,6 +41,9 @@ const USAGE = `usage: node tools/assets/intake.mjs <model.glb|.gltf|.fbx> --kind
              harness/reports/lookdev/<kind or kind__variant>/<date>.jpg (tools/look/lookdev.mjs), its date, the light
              rig it was drawn in (--lights) and the Sonnet reader's reader.json beside it, which must pass
              harness/bin/lookdevread.mjs check at its bar (--bar overrides); refused or blocked, nothing is written.
+             (P2-1012) For a blender_bake or blender_model intake the lock stands in for the judge pass (no score gate
+             under the plan): approved with approvedBy lookdev_lock when its bar is the kind's (hero for cc_ and cp_
+             kinds); the record names the intake model (model: sha256), and a new model needs a new sheet.
              With no kind: the counts, the kinds approved before look-dev (kept while their model is the same) and the
              kinds the judge passed that wait for a sheet
   base colour: every run prints each material slot's min and max base colour (sRGB levels; a texture judged on its

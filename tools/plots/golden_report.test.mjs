@@ -14,6 +14,8 @@ describe('golden placement report', () => {
     expect(placementState({ id: 'x', state: 'approved', score: { scorer: 'critic', average: 7.6, date: '2026-11-19' } }, false).state).toBe('placeholder');
     expect(placementState(lib('x', 'approved', { scorer: 'critic', average: 7.6, date: '2026-11-19' }), false)).toMatchObject({ state: 'approved', rescore: false });
     expect(placementState(lib('x', 'placeholder', { scorer: 'critic', average: 7.38, date: '2026-11-20' }), false).state).toBe('placeholder');
+    // (P2-1012) approved on the look-dev lock: the reason names the route, not the self score
+    expect(placementState({ ...lib('x', 'approved', { scorer: 'builder', average: 6.6, date: '2026-12-03' }), approvedBy: 'lookdev_lock', stateReason: ['the lock stands in for the judge (P2-1012)'] }, false)).toMatchObject({ state: 'approved', lock: true, why: 'the lock stands in for the judge (P2-1012)' });
     expect(placementState(lib('x', 'placeholder', { scorer: 'critic', average: 7.38, date: '2026-11-20' }), true)).toMatchObject({ state: 'approved', owner: true });
     // a model the intake took after the critic scored it is due a rescore
     expect(placementState(lib('x', 'approved', { scorer: 'critic', average: 7.6, date: '2026-11-19' }, '2026-11-21T01:00:00Z'), false).rescore).toBe(true);

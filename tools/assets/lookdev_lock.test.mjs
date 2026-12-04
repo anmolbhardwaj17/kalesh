@@ -8,8 +8,8 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { spawnSync } from 'node:child_process';
 import { describe, expect, it, beforeEach, afterEach } from 'vitest';
-import { deriveState, withState, kindProblems, entryFromCatalog } from '../../harness/bin/asset_library_lib.mjs';
-import { lookdevProblems, lookdevHolds, lookdevStatus, statusText, folderKind, lookdevFiles, APPROVED_BEFORE_LOOKDEV, FIXED_LIGHTS, BEFORE_LOOKDEV_TEXT } from './lookdev_lock_lib.mjs';
+import { deriveState, withState, kindProblems, entryFromCatalog, MADE_LICENCE } from '../../harness/bin/asset_library_lib.mjs';
+import { lookdevProblems, lookdevHolds, lookdevStatus, statusText, folderKind, lookdevFiles, lockApproves, kindBar, APPROVED_BEFORE_LOOKDEV, FIXED_LIGHTS, BEFORE_LOOKDEV_TEXT, BY_LOCK, LOCK_MAKERS } from './lookdev_lock_lib.mjs';
 import { recordLookdev, recheckLookdev } from './lookdev_lock.mjs';
 import { copyToScratch } from './scratch_root.mjs';
 
@@ -29,6 +29,10 @@ const RECORD = {
 };
 /** road_bollard with a new model (another sha256) and a verified judge pass: the case the lock is for. */
 const changed = (o = {}) => ({ ...BOLLARD, intake: { ...BOLLARD.intake, sha256: 'f'.repeat(64) }, score: JUDGED, ...o });
+/** (P2-1012) A builder's own score under the bar: unverified, the only score a Blender-made kind has under the plan. */
+const SELF = { average: 6.6, bar: 7.5, pass: false, meets: false, scorer: 'builder', verified: false };
+/** road_bollard taken in as a Blender bake (or another maker) with only a self score: no judge pass anywhere. */
+const blender = (source = 'blender_bake', o = {}) => ({ ...BOLLARD, intake: { ...BOLLARD.intake, source, licence: source.startsWith('blender') ? MADE_LICENCE : BOLLARD.intake.licence, sha256: 'e'.repeat(64) }, score: SELF, ...o });
 const readerDoc = (o = {}) => ({
   asset: FOLDER, sheet: '2026-12-03.jpg', photo: 'photo 2025-10, Google Street View (owner reference)', maker: 'builder P2-830',
   reader: 'reader P2-830 look-dev reader', model: 'sonnet', batch: [FOLDER, 'handcart__bake_used'], bar: 'common', minutes: 11,
@@ -88,6 +92,72 @@ describe('approved needs the record (deriveState, validator)', () => {
   });
 });
 
+describe('the lock stands in for the judge for a Blender-made kind (P2-1012)', () => {
+  it('a blender_bake or blender_model kind with a lock that holds is approved with no judge pass, and the route is recorded', () => {
+    expect(LOCK_MAKERS).toEqual(['blender_bake', 'blender_model']);
+    for (const maker of LOCK_MAKERS) {
+      const k = withState(blender(maker, { lookdev: RECORD }), MATS);
+      expect(k.state, maker).toBe('approved');
+      expect(k.approvedBy).toBe(BY_LOCK);
+      expect(k.stateReason[0]).toMatch(new RegExp(`${maker} with look-dev 2026-12-03, reader lock ok at the common bar \\(kind bar common\\): the lock stands in for the judge \\(P2-1012\\); 6.6 by builder \\(unverified\\) is a note`));
+      expect(kindProblems(k, { materialIds: MATS })).toEqual([]);
+    }
+    // with no score at all it is approved too: the plan runs no score gate
+    expect(deriveState(blender('blender_bake', { lookdev: RECORD, score: null }), MATS)).toMatchObject({ state: 'approved', by: BY_LOCK });
+  });
+  it('without the record, or with a lock that blocks, the self score still holds it back', () => {
+    expect(deriveState(blender(), MATS)).toMatchObject({ state: 'placeholder', reasons: ['below the judge: 6.6 by builder (unverified)'] });
+    const blocked = { ...RECORD, lock: { ...RECORD.lock, ok: false, blocking: 1 } };
+    expect(deriveState(blender('blender_bake', { lookdev: blocked }), MATS).state).toBe('placeholder');
+    expect(lockApproves(blender('blender_bake', { lookdev: blocked })).reasons.join()).toMatch(/blocks the lock/);
+  });
+  it('a code_model kind never turns approved on the lock, blockout or not, scored or not', () => {
+    expect(deriveState(blender('code_model', { lookdev: RECORD }), MATS).state).toBe('placeholder');
+    const unscored = deriveState(blender('code_model', { lookdev: RECORD, score: null }), MATS);
+    expect(unscored.state).toBe('candidate');
+    expect(unscored.by).toBeUndefined();
+    expect(lockApproves(blender('code_model', { lookdev: RECORD })).reasons.join()).toMatch(/only for a blender_bake or blender_model intake, this one is code_model/);
+    const blockout = blender('code_model', { lookdev: RECORD, score: null });
+    blockout.intake.blockout = true;
+    expect(deriveState(blockout, MATS).state).toBe('candidate');
+    expect(withState(blockout, MATS).approvedBy).toBeUndefined();
+  });
+  it('an independent score under the bar still holds a locked kind back', () => {
+    const critic = { average: 6.9, bar: 7.5, pass: false, meets: false, scorer: 'critic', verified: true };
+    expect(deriveState(blender('blender_bake', { lookdev: RECORD, score: critic }), MATS)).toMatchObject({ state: 'placeholder', reasons: ['below the judge: 6.9 by critic'] });
+  });
+  it('a kind that stands only on hero streets needs a hero lock: a common one leaves it a candidate', () => {
+    expect([kindBar('cc_lamp_heritage'), kindBar('cp_column'), kindBar('handcart'), kindBar('lamp_street_pole')]).toEqual(['hero', 'hero', 'common', 'common']);
+    const hero = (bar) => ({ ...blender('blender_model', { lookdev: { ...RECORD, lock: { ...RECORD.lock, bar } }, score: null }), id: 'cc_lamp_heritage' });
+    // (the record's sheet folder is road_bollard's, so the pure check alone: the bar rule names itself)
+    expect(lockApproves({ ...hero('common'), lookdev: { ...hero('common').lookdev, sheet: 'harness/reports/lookdev/cc_lamp_heritage__bake_old/2026-12-03.jpg', reader: 'harness/reports/lookdev/cc_lamp_heritage__bake_old/reader.json' } }).reasons)
+      .toEqual(['it stands on hero streets (bar hero, 3 m): its lock is at the common bar']);
+    const hc = { ...hero('common'), lookdev: { ...hero('common').lookdev, sheet: 'harness/reports/lookdev/cc_lamp_heritage__bake_old/2026-12-03.jpg', reader: 'harness/reports/lookdev/cc_lamp_heritage__bake_old/reader.json' } };
+    const d = deriveState(hc, MATS);
+    expect(d.state).toBe('candidate');
+    expect(d.reasons[1]).toMatch(/the look-dev lock does not stand in for the judge: it stands on hero streets/);
+    const hh = { ...hc, lookdev: { ...hc.lookdev, lock: { ...hc.lookdev.lock, bar: 'hero' } } };
+    expect(deriveState(hh, MATS)).toMatchObject({ state: 'approved', by: BY_LOCK });
+  });
+  it('a record of an older model does not stand in; the validator refuses a hand-written approvedBy', () => {
+    expect(deriveState(blender('blender_bake', { lookdev: { ...RECORD, model: 'e'.repeat(64) } }), MATS).state).toBe('approved');
+    const old = blender('blender_bake', { lookdev: { ...RECORD, model: 'a'.repeat(64) } });
+    expect(deriveState(old, MATS).state).toBe('placeholder');
+    expect(lockApproves(old).reasons.join()).toMatch(/sheet is of an older model/);
+    const judged = withState(changed({ lookdev: RECORD }), MATS);
+    expect(judged.approvedBy).toBeUndefined();
+    expect(kindProblems({ ...judged, approvedBy: BY_LOCK }, { materialIds: MATS }).join()).toMatch(/approvedBy lookdev_lock but the evidence gives \(none\)/);
+    // a state change drops the stale route
+    expect(withState({ ...withState(blender('blender_bake', { lookdev: RECORD }), MATS), lookdev: undefined }, MATS).approvedBy).toBeUndefined();
+  });
+  it('the real library: handcart and lamp_street_pole approved on the lock, cc_lamp_heritage not on the lock route', () => {
+    const byId = (id) => LIB.kinds.find((k) => k.id === id);
+    for (const id of ['handcart', 'lamp_street_pole']) expect(byId(id), id).toMatchObject({ state: 'approved', approvedBy: BY_LOCK, lookdev: { lock: { ok: true, bar: 'common', blocking: 0 } } });
+    expect(byId('cc_lamp_heritage').approvedBy).toBeUndefined();
+    expect(lookdevStatus(LIB).byLock).toEqual(expect.arrayContaining(['handcart', 'lamp_street_pole']));
+  });
+});
+
 describe('approved before look-dev', () => {
   it('the list only shrinks: 24 kinds on 2026-12-03, each a kind of the library', () => {
     const ids = Object.keys(APPROVED_BEFORE_LOOKDEV);
@@ -129,7 +199,7 @@ describe('the file side and the CLI on a scratch root', () => {
     const l = lib();
     const ok = recordLookdev(l, 'road_bollard', { root, sheet: path.join(folder(), '2026-12-03.jpg'), rig: 'calibrated', today: '2026-12-03', materialIds: MATS });
     expect(ok.refused).toEqual([]);
-    expect(ok.record).toEqual({ ...RECORD, lock: { ...RECORD.lock, reader: 'reader P2-830 look-dev reader' } });
+    expect(ok.record).toEqual({ ...RECORD, model: 'f'.repeat(64), lock: { ...RECORD.lock, reader: 'reader P2-830 look-dev reader' } });
     expect(ok.kind.state).toBe('approved');
     const hero = recordLookdev(l, 'road_bollard', { root, sheet: path.join(folder(), '2026-12-03.jpg'), rig: 'calibrated', bar: 'hero', materialIds: MATS });
     expect(hero).toMatchObject({ ok: false, refused: [], kind: null });
@@ -159,6 +229,24 @@ describe('the file side and the CLI on a scratch root', () => {
     if (!real.length) return;
     fs.rmSync(path.join(root, real[0].lookdev.sheet));
     expect(own(lib()).join()).toMatch(new RegExp(`${real[0].id}: look-dev sheet .* is missing`));
+  });
+  it('intake.mjs lookdev on a blender_bake kind with only a self score: the passing reader lock derives approved (P2-1012)', () => {
+    const l = lib();
+    const i = l.kinds.findIndex((k) => k.id === 'road_bollard');
+    l.kinds[i] = withState(blender(), MATS);
+    expect(l.kinds[i].state).toBe('placeholder');
+    fs.writeFileSync(path.join(root, 'harness', 'data', 'asset_library.json'), JSON.stringify(l));
+    const ok = run('lookdev', 'road_bollard', '--sheet', path.join(folder(), '2026-12-03.jpg'), '--lights', 'calibrated');
+    expect(ok.status, ok.stdout).toBe(0);
+    expect(ok.stdout).toMatch(/LOOK-DEV road_bollard: .* state approved/);
+    expect(lib().kinds.find((k) => k.id === 'road_bollard')).toMatchObject({ state: 'approved', approvedBy: BY_LOCK, lookdev: { model: 'e'.repeat(64), lock: { bar: 'common', blocking: 0 } } });
+    expect(run('lookdev').stdout).toMatch(/the lock stands in for the judge 1 \(road_bollard;|the lock stands in for the judge \d+ \([^)]*road_bollard/);
+    // the same on a code_model intake stays below the judge
+    l.kinds[i] = withState(blender('code_model'), MATS);
+    fs.writeFileSync(path.join(root, 'harness', 'data', 'asset_library.json'), JSON.stringify(l));
+    const code = run('lookdev', 'road_bollard', '--sheet', path.join(folder(), '2026-12-03.jpg'), '--lights', 'calibrated');
+    expect(code.status, code.stdout).toBe(0);
+    expect(code.stdout).toMatch(/state placeholder/);
   });
   it('intake.mjs lookdev: lists the standing, records a kind, refuses a blocked one, prints the usage on a wrong flag', () => {
     const st = run('lookdev');

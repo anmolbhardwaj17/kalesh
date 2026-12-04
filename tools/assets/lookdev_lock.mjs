@@ -41,7 +41,7 @@ export function recordLookdev(lib, kindId, { root, sheet, rig, bar, date, today 
   const check = checkReader(doc, { asset: folder, sheetFound: true, bar });
   refused.push(...check.refused);
   if (refused.length || !check.ok) return res({ blocking: check.blocking, list: check.list, warnings: check.warnings, bar: check.bar });
-  const record = lookdevRecord({ sheet: rel, date: day, rig, check, readerName: doc.reader ? String(doc.reader) : null, today });
+  const record = lookdevRecord({ sheet: rel, date: day, rig, check, readerName: doc.reader ? String(doc.reader) : null, today, model: lib.kinds[i].intake?.sha256 || null });
   const kind = withState({ ...lib.kinds[i], lookdev: record }, materialIds);
   const probs = kindProblems(kind, { materialIds });
   if (probs.length) { refused.push(...probs); return res({ list: check.list, warnings: check.warnings }); }

@@ -27,7 +27,8 @@ const USAGE = `usage: node harness/bin/asset_library.mjs <command> [flags]
   classes: parametric, hard_surface, organic, landmark, vehicle, hero_character
   sources: code_parametric, code_model (blockout only, P2-949), cc0_library, ai_3d, owner_upload, sourced_model, blender_model, blender_bake, none
   states:  placeholder (below its spec or the judge), candidate (passes its spec), approved (spec, a verified passing score
-           and a look-dev record, P2-950: node tools/assets/intake.mjs lookdev)`;
+           and a look-dev record, P2-950: node tools/assets/intake.mjs lookdev; P2-1012: for a blender_bake or
+           blender_model intake the look-dev lock at the kind's bar stands in for the judge, approvedBy lookdev_lock)`;
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
