@@ -88,7 +88,7 @@ static func put_down(t: Node, a: Dictionary) -> bool:
 		pick = cands[rng.randi_range(0, cands.size() - 1)]
 		p2 = lanes.piece(pick)
 		s0 = rng.randf_range(0.0, float(p2.length) * 0.6)
-		var fr := TG.frame(p2, s0, float(a.hw))
+		var fr := TG.frame(p2, s0, float(a.hw), TG.keeps_left(lanes, p2))
 		var dir: Vector3 = fr[1]
 		dir.y = 0.0
 		dir = dir.normalized() if dir.length_squared() > 1e-6 else Vector3.FORWARD

@@ -33,6 +33,7 @@ const Solid := preload("res://ai/traffic_solid.gd")
 const PlayerBodies := preload("res://ai/traffic_player.gd")
 const Indicators := preload("res://ai/traffic_indicators.gd")
 const Riders := preload("res://ai/traffic_riders.gd")
+const Turns := preload("res://ai/traffic_turns.gd")
 const Buildings := preload("res://world/systems/buildings.gd")
 
 ## The bumper to bumper gap kept to a body ahead when stopped, metres, and the time gap added at speed, seconds.
@@ -388,7 +389,7 @@ func _think(a: Dictionary, i: int, dt: float, focus: Vector3) -> bool:
 	var k: Dictionary = a.k
 	var cruise: float = float(k.speed) * float(a.v0) * (0.5 if float(p.width) < TG.NARROW_M - 0.8 else 1.0) * (0.8 if float(a.hl) > 3.0 else 1.0)
 	var fr := Habits.room_ahead(self, a, i)
-	var free := minf(fr.x, _gap_ahead(a, i, p))
+	var free := minf(minf(fr.x, _gap_ahead(a, i, p)), Live.merge_room(self, a, i, p) if opts.has("live") else INF)
 	# a red signal ahead: how far the front may still go
 	var hold := INF
 	if zone != null and signals.approaches.has(a.piece):
@@ -457,6 +458,7 @@ func _move(a: Dictionary, i: int, dt: float) -> void:
 			lost(a, "end")
 			return
 		a.s = float(a.s) - float(p.length)
+		a.pv = a.piece
 		a.piece = nx
 		a.nxt = ""
 		a.erase("red")
@@ -490,39 +492,7 @@ func _gap_ahead(a: Dictionary, i: int, p: Dictionary) -> float:
 ## The piece an agent takes after `p`: one its mode may use. In a zone the zone's turn weights (through, unless its
 ## data says more); in the ring straight ahead three times as likely as a turn. "" when none is loaded and open to it.
 func choose_next(a: Dictionary, p: Dictionary) -> String:
-	return Live.next_of(self, a, p) if opts.has("live") else next_for(a.k, p, str(a.mode))
-
-
-func next_for(k: Dictionary, p: Dictionary, mode := "") -> String:
-	if mode == "":
-		mode = str(k.get("mode", "car"))
-	var ids: Array = []
-	var weights: Array = []
-	var dots: Array = []
-	var e := TG.dir(p.pts, true)
-	var best := -2.0
-	for n: Variant in p.next:
-		var q: Dictionary = lanes.piece(str(n))
-		if q.is_empty() or not LaneRouter.usable(q, mode) or (q.pts as PackedVector3Array).size() < 2:
-			continue
-		# a zone judges a junction path by where it leaves (every path starts along its approach)
-		var dot := e.dot(TG.dir(q.pts, zone != null and str(q.kind) == "path"))
-		ids.append(str(n))
-		dots.append(dot)
-		best = maxf(best, dot)
-	var total := 0.0
-	for j in ids.size():
-		var w := (3.0 if float(dots[j]) > 0.9 else 1.0) if zone == null else float(zone.turn_weight(ids[j], is_equal_approx(float(dots[j]), best)))
-		weights.append(w)
-		total += w
-	if ids.is_empty() or total <= 0.0:
-		return ""
-	var r := rng.randf() * total
-	for j in ids.size():
-		r -= float(weights[j])
-		if r <= 0.0:
-			return ids[j]
-	return ids[ids.size() - 1]
+	return Live.next_of(self, a, p) if opts.has("live") else Turns.next_for(self, a.k, p, str(a.mode))
 
 
 ## An agent with no way on (its tile gone, a dead end, the zone's edge): the ring puts it down elsewhere, a zone takes
@@ -572,7 +542,7 @@ func count_entry(a: Dictionary, p: Dictionary) -> void:
 ## Stands the body on the piece at distance s, facing along it turned by its curve across the lane (P2-546), `lat`
 ## metres left of the lane's middle (kept left in a narrow shared lane), and keeps its footprint (p, f, l) for the scan.
 func place(a: Dictionary, p: Dictionary) -> void:
-	var fr := TG.frame(p, float(a.s), float(a.hw), zone == null)
+	var fr := Live.chord(self, a, p) if opts.has("live") and float(a.hl) >= Live.LONG_HL else TG.frame(p, float(a.s), float(a.hw), zone == null and TG.keeps_left(lanes, p))
 	var dir: Vector3 = fr[1]
 	var flat := Vector3(dir.x, 0.0, dir.z)
 	if flat.length_squared() < 1e-6:

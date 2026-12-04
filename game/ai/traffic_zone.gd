@@ -8,6 +8,7 @@
 extends RefCounted
 
 const TG := preload("res://ai/traffic_geo.gd")
+const Turns := preload("res://ai/traffic_turns.gd")
 const Bodies := preload("res://ai/traffic_bodies.gd")
 const DATA := "res://data/traffic/zones.json"
 ## A deck of this many cards deals a mix (the shares hold after one deck).
@@ -252,7 +253,7 @@ func fill(focus: Vector3) -> int:
 			# walk on to the piece that holds this distance, turning as an agent of the kind would
 			var gone := false
 			while s_on > float(p.length):
-				var n: String = traffic.next_for(k, p)
+				var n: String = Turns.next_for(traffic, k, p)
 				if n == "":
 					gone = true
 					break

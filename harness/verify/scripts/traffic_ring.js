@@ -12,6 +12,9 @@
 // (P2-1013) The live ring moves over past a body that stands (the player's parked car counts as one nobody drives) and
 // gives way where two junction paths meet at a shallow angle; printed: laneChanges, jxSameWay (same-way overlaps on
 // unsignalled junction paths, checks; must be 0) and jxSameWayMax.
+// (P2-1015) A ring body keeps left only in a narrow lane with no lane of its way beside it (a gali): on the 3.5 m lanes
+// of a main road it kept left too, and a body moving over jumped 1 to 1.2 m sideways into a bus beside it. Printed:
+// slides and slideMaxM (bodies moved sideways to their heading between two checks).
 // params: {pin, shot, settle (s, 35), watch (s, 90), reach (m, 120)}
 const S = window.__sim;
 const D = S.D;
@@ -55,7 +58,7 @@ const row = {
   target: live.target, alive: live.alive, pieces: live.pieces, byClass: live.byClass, putDown: au.putDown, despawned: au.despawned,
   popIn: au.popIn, popOut: au.popOut, heldAtEnd: live.held, junctionMaxS: live.junctionMaxS, junctionAt: live.junctionAt, junctionWhy: live.junctionWhy, under: live.under, frame: live.frame,
   bad: au.bad, overlapMax: au.overlapMax, overlapTicks: au.overlapTicks, overlapList: (au.overlapList || []).slice(0, 4), kinds: au.kinds,
-  jxSameWay: au.jxSameWay, jxSameWayMax: au.jxSameWayMax, jxList: au.jxList || [], laneChanges: au.laneChanges, stuckList: (au.stuckList || []).slice(0, 2),
+  jxSameWay: au.jxSameWay, jxSameWayMax: au.jxSameWayMax, jxList: au.jxList || [], laneChanges: au.laneChanges, slides: au.slides, slideMaxM: au.slideMaxM, stuckList: (au.stuckList || []).slice(0, 2),
   cost: { tickMs: info.cost.tickMs, tickMsMax: info.cost.tickMsMax, frameP50: perf?.frameMs?.p50, frameP95: perf?.frameMs?.p95, drawCalls: perf?.drawCalls, load: [load0?.avg1, load1?.avg1], cores: load1?.cores },
 };
 S.log('traffic ring', row);
