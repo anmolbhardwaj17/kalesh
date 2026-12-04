@@ -4537,6 +4537,319 @@
         "lic": "CC BY-SA 4.0",
         "title": "Talaqi Darwaza, Purana Qila.jpg"
       }
+    ],
+    "k7_retail_glass": [
+      {
+        "file": "harness/design/reference/reality/k7_retail_glass/k7_kit_12.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Ambience_Mall,_Guragaon,_Haryana,_India.jpg",
+        "date": "2019-11-14",
+        "basis": "exif",
+        "author": "N. Vivekananthamoorthy",
+        "lic": "CC BY 4.0",
+        "title": "Ambience Mall, Guragaon, Haryana, India.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/k7_retail_glass/k7_kit_10.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Avenue_Mall_Of_Saket_-_New_Delhi_20221218_162748.jpg",
+        "date": "2022-12-18",
+        "basis": "exif",
+        "author": "Biswarup Ganguly",
+        "lic": "CC BY 3.0",
+        "title": "Avenue Mall Of Saket - New Delhi 20221218 162748.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/k7_retail_glass/k7_kit_20.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Pacific_D21_Mall,_Dwarka.jpg",
+        "date": "2021-01-22",
+        "basis": "exif",
+        "author": "Pacificgroup21",
+        "lic": "CC BY-SA 4.0",
+        "title": "Pacific D21 Mall, Dwarka.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/k7_retail_glass/k7_kit_11.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Select_Citywalk_Mall_Of_Saket_-_New_Delhi_20221218_162718.jpg",
+        "date": "2022-12-18",
+        "basis": "exif",
+        "author": "Biswarup Ganguly",
+        "lic": "CC BY 3.0",
+        "title": "Select Citywalk Mall Of Saket - New Delhi 20221218 162718.jpg"
+      }
+    ],
+    "k7_podium_panel": [
+      {
+        "file": "harness/design/reference/reality/k7_podium_panel/k7_kit_13.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:DLF_Mall_of_India_from_outside_01.jpg",
+        "date": "2026-04-17",
+        "basis": "exif",
+        "author": "AjayDas",
+        "lic": "CC BY-SA 4.0",
+        "title": "DLF Mall of India from outside 01.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/k7_podium_panel/k7_kit_14.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:DLF_Mall_of_India_from_outside_02.jpg",
+        "date": "2026-04-17",
+        "basis": "exif",
+        "author": "AjayDas",
+        "lic": "CC BY-SA 4.0",
+        "title": "DLF Mall of India from outside 02.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/k7_podium_panel/k7_kit_15.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Delhi_airport_terminal_3.jpg",
+        "date": "2023-06-16",
+        "basis": "exif",
+        "author": "Ravi Dwivedi",
+        "lic": "CC BY-SA 4.0",
+        "title": "Delhi airport terminal 3.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/k7_podium_panel/k7_kit_20.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Pacific_D21_Mall,_Dwarka.jpg",
+        "date": "2021-01-22",
+        "basis": "exif",
+        "author": "Pacificgroup21",
+        "lic": "CC BY-SA 4.0",
+        "title": "Pacific D21 Mall, Dwarka.jpg"
+      }
+    ],
+    "k7_curtain_wall": [
+      {
+        "file": "harness/design/reference/reality/k7_curtain_wall/k7_kit_04.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Perfect_building_at_Gurgaon_Delhi.jpg",
+        "date": "2022-03-24",
+        "basis": "exif",
+        "author": "Rajputbhu000",
+        "lic": "CC BY-SA 4.0",
+        "title": "Perfect building at Gurgaon Delhi.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/k7_curtain_wall/k7_kit_07.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:SRI_Noida_building.jpg",
+        "date": "2019-12-10",
+        "basis": "exif",
+        "author": "Darkwolf0010",
+        "lic": "CC BY-SA 4.0",
+        "title": "SRI Noida building.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/k7_curtain_wall/k7_kit_01.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Cyber_City_View.jpg",
+        "date": "2019-09-13",
+        "basis": "exif",
+        "author": "Tarun4u",
+        "lic": "CC BY-SA 4.0",
+        "title": "Cyber City View.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/k7_curtain_wall/k7_kit_05.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Google_india_office_tower_in_gurgaon-4.jpg",
+        "date": "2023-03-13",
+        "basis": "exif",
+        "author": "J ansari",
+        "lic": "CC BY-SA 4.0",
+        "title": "Google india office tower in gurgaon-4.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/k7_curtain_wall/k7_kit_08.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Hibox_headquater.jpg",
+        "date": "2023-11-05",
+        "basis": "exif",
+        "author": "Sparsh1220",
+        "lic": "CC0",
+        "title": "Hibox headquater.jpg"
+      }
+    ],
+    "k7_spandrel_bay": [
+      {
+        "file": "harness/design/reference/reality/k7_spandrel_bay/k7_kit_06.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Eternal_headquarters.jpg",
+        "date": "2024-03-03",
+        "basis": "exif",
+        "author": "Uttsaav",
+        "lic": "CC0",
+        "title": "Eternal headquarters.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/k7_spandrel_bay/k7_kit_07.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:SRI_Noida_building.jpg",
+        "date": "2019-12-10",
+        "basis": "exif",
+        "author": "Darkwolf0010",
+        "lic": "CC BY-SA 4.0",
+        "title": "SRI Noida building.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/k7_spandrel_bay/k7_kit_16.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Devika_Gold_Homz_Greater_Noida.jpg",
+        "date": "2025-06-11",
+        "basis": "exif",
+        "author": "Mukesh.kfc",
+        "lic": "CC BY 4.0",
+        "title": "Devika Gold Homz Greater Noida.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/k7_spandrel_bay/k7_kit_17.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Supertech_Twin_Tower_Noida_Uttar_Pradesh_India.jpg",
+        "date": "2022-08-25",
+        "basis": "exif",
+        "author": "Shrijak",
+        "lic": "CC BY-SA 4.0",
+        "title": "Supertech Twin Tower Noida Uttar Pradesh India.jpg"
+      }
+    ],
+    "k7_corner_fin": [
+      {
+        "file": "harness/design/reference/reality/k7_corner_fin/k7_kit_04.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Perfect_building_at_Gurgaon_Delhi.jpg",
+        "date": "2022-03-24",
+        "basis": "exif",
+        "author": "Rajputbhu000",
+        "lic": "CC BY-SA 4.0",
+        "title": "Perfect building at Gurgaon Delhi.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/k7_corner_fin/k7_kit_03.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:DLF_Epitome_Tower,_DLF_Phase_3,_Gurugram.jpg",
+        "date": "2022-03-04",
+        "basis": "exif",
+        "author": "Sahil Dhiman",
+        "lic": "CC BY-SA 4.0",
+        "title": "DLF Epitome Tower, DLF Phase 3, Gurugram.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/k7_corner_fin/k7_kit_05.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Google_india_office_tower_in_gurgaon-4.jpg",
+        "date": "2023-03-13",
+        "basis": "exif",
+        "author": "J ansari",
+        "lic": "CC BY-SA 4.0",
+        "title": "Google india office tower in gurgaon-4.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/k7_corner_fin/k7_kit_02.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Walkway_above_highway_near_Belvedere_Towers,_Phase_2,_Gurugram.jpg",
+        "date": "2022-03-04",
+        "basis": "exif",
+        "author": "Sahil Dhiman",
+        "lic": "CC BY-SA 4.0",
+        "title": "Walkway above highway near Belvedere Towers, Phase 2, Gurugram.jpg"
+      }
+    ],
+    "k7_crown": [
+      {
+        "file": "harness/design/reference/reality/k7_crown/k7_kit_07.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:SRI_Noida_building.jpg",
+        "date": "2019-12-10",
+        "basis": "exif",
+        "author": "Darkwolf0010",
+        "lic": "CC BY-SA 4.0",
+        "title": "SRI Noida building.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/k7_crown/k7_kit_08.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Hibox_headquater.jpg",
+        "date": "2023-11-05",
+        "basis": "exif",
+        "author": "Sparsh1220",
+        "lic": "CC0",
+        "title": "Hibox headquater.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/k7_crown/k7_kit_09.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Appinventiv_Headquarter_135.jpg",
+        "date": "2026-07-13",
+        "basis": "exif",
+        "author": "Farighkaunain",
+        "lic": "CC0",
+        "title": "Appinventiv Headquarter 135.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/k7_crown/k7_kit_10.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Avenue_Mall_Of_Saket_-_New_Delhi_20221218_162748.jpg",
+        "date": "2022-12-18",
+        "basis": "exif",
+        "author": "Biswarup Ganguly",
+        "lic": "CC BY 3.0",
+        "title": "Avenue Mall Of Saket - New Delhi 20221218 162748.jpg"
+      }
+    ],
+    "k7_plant_screen": [
+      {
+        "file": "harness/design/reference/reality/k7_plant_screen/k7_kit_19.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Noida_Sector_50.jpg",
+        "date": "2026-09-24",
+        "basis": "exif",
+        "author": "SeekeroftheCosmos",
+        "lic": "CC0",
+        "title": "Noida Sector 50.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/k7_plant_screen/k7_kit_07.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:SRI_Noida_building.jpg",
+        "date": "2019-12-10",
+        "basis": "exif",
+        "author": "Darkwolf0010",
+        "lic": "CC BY-SA 4.0",
+        "title": "SRI Noida building.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/k7_plant_screen/k7_kit_01.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Cyber_City_View.jpg",
+        "date": "2019-09-13",
+        "basis": "exif",
+        "author": "Tarun4u",
+        "lic": "CC BY-SA 4.0",
+        "title": "Cyber City View.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/k7_plant_screen/k7_kit_18.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Delhi-Nehru-Place-Skyline.jpeg",
+        "date": "2019-07-27",
+        "basis": "exif",
+        "author": "Deepanshu Madaan",
+        "lic": "CC0",
+        "title": "Delhi-Nehru-Place-Skyline.jpeg"
+      }
+    ],
+    "k7_porte_cochere": [
+      {
+        "file": "harness/design/reference/reality/k7_porte_cochere/k7_kit_07.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:SRI_Noida_building.jpg",
+        "date": "2019-12-10",
+        "basis": "exif",
+        "author": "Darkwolf0010",
+        "lic": "CC BY-SA 4.0",
+        "title": "SRI Noida building.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/k7_porte_cochere/k7_kit_06.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Eternal_headquarters.jpg",
+        "date": "2024-03-03",
+        "basis": "exif",
+        "author": "Uttsaav",
+        "lic": "CC0",
+        "title": "Eternal headquarters.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/k7_porte_cochere/k7_kit_12.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Ambience_Mall,_Guragaon,_Haryana,_India.jpg",
+        "date": "2019-11-14",
+        "basis": "exif",
+        "author": "N. Vivekananthamoorthy",
+        "lic": "CC BY 4.0",
+        "title": "Ambience Mall, Guragaon, Haryana, India.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/k7_porte_cochere/k7_kit_09.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Appinventiv_Headquarter_135.jpg",
+        "date": "2026-07-13",
+        "basis": "exif",
+        "author": "Farighkaunain",
+        "lic": "CC0",
+        "title": "Appinventiv Headquarter 135.jpg"
+      }
     ]
   }
 }

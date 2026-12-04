@@ -519,7 +519,8 @@
    "name": "Glass tower and mall",
    "desc": "The new city: Gurugram's Cyber City towers and Golf Course Road, the MG Road malls, Aerocity hotels and Terminal 3, the new sectors' residential towers. Curtain walls of tinted glass or cladding over a podium of retail and car parks, a crown with the company name, a drop off canopy.",
    "sheet": "harness/design/families/K7_glass_tower_mall.md",
-   "kit": {"state": "blockout", "asset_set": null, "stand_in": ["office"], "tasks": []},
+   "board": "harness/design/families/K7.md",
+   "kit": {"state": "blockout", "asset_set": null, "stand_in": ["office"], "tasks": ["P2-1018"]},
    "sizes": {
     "floors": {"p10": 4, "p50": 12, "p90": 28},
     "storey_m": 4,
@@ -528,27 +529,45 @@
     "depth_m": [20, 45],
     "setback_m": [10, 30],
     "parapet_m": 3,
-    "evidence": "area sheets cyber_city_towers and cyber_adda (glass towers), terminal_3_forecourt (3 to 4 floors of glass, 20 to 25 m, hundreds of metres long), sector_99a (concrete frames of 4 to 20 floors, 15 to 70 m); floors are an estimate until a K7 board"
+    "evidence": "area sheets cyber_city_towers and cyber_adda (glass towers), terminal_3_forecourt (3 to 4 floors of glass, 20 to 25 m, hundreds of metres long), sector_99a (concrete frames of 4 to 20 floors, 15 to 70 m); board K7.md (P2-1018, 20 dated photos): office towers of 9 to 15 floors (Cyber City, Nehru Place, Noida), malls of 4 to 7 (Saket, Ambience, Mall of India), residential towers of 18 to 32 (Greater Noida, the Noida twin towers, 3.2 to 3.3 m a floor), Terminal 3 about 20 m; mall ground storeys about 4.0 m on a column pitch of about 7.3 m, office lobbies a storey and a half under a drop off canopy of 4.5 to 6 m clear; the crown a steel screen one to two floors over the roof or a sign box"
    },
    "pieces": [
-    {"slot": "gf_shop", "id": "k7_retail_glass", "desc": "Double height glazed retail or lobby front with a brand canopy", "w_m": [6, 9], "h_m": [6, 9]},
     {
-     "slot": "gf_plain",
-     "id": "k7_podium_panel",
-     "desc": "Blank podium panel of metal or stone cladding (car park, mall wall) with a signage frame",
+     "slot": "gf_shop",
+     "id": "k7_retail_glass",
+     "desc": "Glazed retail or lobby front between columns at 7 to 8 m: a single height mall shop front of about 4 m under a gallery or a canopy, or a double height lobby",
      "w_m": [6, 9],
      "h_m": [4, 9]
     },
-    {"slot": "up_window", "id": "k7_curtain_wall", "desc": "Curtain wall bay of tinted glass, mullions every 1.5 m", "w_m": [6, 9], "h_m": [3.8, 4.2]},
+    {
+     "slot": "gf_plain",
+     "id": "k7_podium_panel",
+     "desc": "Blank podium panel of metal mesh, metal panels with louvre bands or stone cladding (car park, mall wall, terminal base) with a frame for brand boards",
+     "w_m": [6, 9],
+     "h_m": [4, 9]
+    },
+    {
+     "slot": "up_window",
+     "id": "k7_curtain_wall",
+     "desc": "Curtain wall bay of blue or green tinted glass, mullions every 1.0 to 1.5 m, a spandrel band at each floor",
+     "w_m": [6, 9],
+     "h_m": [3.8, 4.2]
+    },
     {
      "slot": "up_balcony",
      "id": "k7_spandrel_bay",
-     "desc": "Bay of spandrel panels, or a balcony bay on the residential towers of the new sectors",
+     "desc": "Bay of stone or aluminium cladding with punched or ribbon windows and a band at each floor, or a balcony bay on the residential towers of the new sectors",
      "w_m": [6, 9],
      "h_m": [3, 4.2]
     },
     {"slot": "corner", "id": "k7_corner_fin", "desc": "Rounded or finned corner of the tower", "w_m": [3, 6], "h_m": [3.8, 4.2]},
-    {"slot": "parapet", "id": "k7_crown", "desc": "Crown screen with the company name or logo", "w_m": [6, 9], "h_m": [3, 8]},
+    {
+     "slot": "parapet",
+     "id": "k7_crown",
+     "desc": "Crown with the company name or logo: a steel frame screen one or two floors over the roof, or a lit sign box on the roof edge",
+     "w_m": [6, 9],
+     "h_m": [3, 8]
+    },
     {
      "slot": "roof_room",
      "id": "k7_plant_screen",
@@ -556,12 +575,18 @@
      "w_m": [9, 20],
      "h_m": [3, 5]
     },
-    {"slot": "entry", "id": "k7_porte_cochere", "desc": "Drop off canopy with bollards and a security booth", "w_m": [9, 20], "h_m": [5, 8]}
+    {
+     "slot": "entry",
+     "id": "k7_porte_cochere",
+     "desc": "Drop off canopy on two or four raked or round columns, or a glass canopy on steel over the door, with bollards, a boom barrier and a security cabin",
+     "w_m": [9, 20],
+     "h_m": [4.5, 7]
+    }
    ],
    "colours": {
     "walls": {"glass_tint": 0.45, "grey_concrete": 0.25, "pale_stone": 0.15, "white_render": 0.15},
     "trim": ["dark_grey", "blue_band"],
-    "evidence": "archetype commercial_midrise (glass tint, grey concrete, white render); area sheets cyber_city_towers and terminal_3_forecourt (glass and metal panels)"
+    "evidence": "archetype commercial_midrise (glass tint, grey concrete, white render); area sheets cyber_city_towers and terminal_3_forecourt (glass and metal panels); the K7 board (P2-1018) shows the same words (blue and green tinted glass, white and pale grey aluminium cladding, buff stone, grey metal panels) plus a yellow mall render, but no photo was measured under a calibrated light, so the shares stay"
    },
    "roof": {"type": "plant_crown", "parts": ["crown_screen", "plant_room", "helipad", "roof_units"]},
    "sub_kits_later": [

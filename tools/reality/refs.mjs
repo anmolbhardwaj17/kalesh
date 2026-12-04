@@ -134,6 +134,10 @@ export const QUERIES = {
   // P2-1002: the K9 heritage wall and ruin family board (harness/design/families/K9.md): kept per piece with
   // `refs-pick k9_wall_run 1,4 --from k9_kit` (k9_ticket_kiosk, k9_wall_run, k9_arcade_niche, k9_jharokha, k9_bastion,
   // k9_merlons, k9_chhatri, k9_gateway); candidates.json written by hand as for k3_kit
+  // P2-1018: the K7 glass tower and mall family board (harness/design/families/K7.md): kept per piece with
+  // `refs-pick k7_curtain_wall 4,7 --from k7_kit` (k7_retail_glass, k7_podium_panel, k7_curtain_wall, k7_spandrel_bay,
+  // k7_corner_fin, k7_crown, k7_plant_screen, k7_porte_cochere); candidates.json written by hand as for k3_kit
+  k7_kit: { cats: ['Nehru Place', 'Buildings in Gurgaon', 'Buildings in Noida', 'Shopping malls in Delhi', 'Aerocity, Delhi'], q: ['Cyber City Gurgaon', 'Gurgaon towers', 'Select Citywalk Saket', 'Saket mall', 'DLF Mall of India Noida', 'Ambience Mall Gurgaon', 'Terminal 3 Delhi airport', 'Noida skyline', 'Noida Expressway', 'Noida office building', 'Sahilister Gurugram'], must: 'delhi|gurg|gurug|noida|saket|nehru|dwarka|aerocity|cyber|haryana' },
   k9_kit: { cats: [], q: ['Walls and entry gates of Red Fort in Delhi', 'Garden and walls in Red Fort', 'Red Fort wall', 'Purana Qila', 'Bada Darwaza Purana Qila', 'Feroz Shah Kotla', 'Delhi Gate Daryaganj', 'Kashmiri Gate Delhi', 'Tughlaqabad Fort', 'Rajon Ki Baoli', 'Azim Khan Tomb Mehrauli'], must: 'delhi|red fort|qila|kotla|gate|tughl|baoli|mehrauli' },
   // P2-803: the people bench (harness/data/benches/people.json): one dated Delhi street photo per sample. Search only:
   // the kept photos go to harness/design/reference/people/ (people.json there), not to the reality catalog
