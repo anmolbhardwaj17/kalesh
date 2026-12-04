@@ -2909,3 +2909,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-04 13:49 [P2-1019] deps now: P2-207, P2-1017
 - 2026-12-04 13:50 [P2-1017] start (attempt 1): city_chandni_walk load time 10.6 to 10.9 s, over the 10 s fail budget on main
 - 2026-12-04 14:50 [P2-1024] added: Chandni Chowk boot still about 10.4 s: rooms wait, first ring building prepare and the preload on the critical path (type bug)
+- 2026-12-04 14:50 [P2-1024] tagged: lane world, look false
