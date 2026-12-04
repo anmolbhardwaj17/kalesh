@@ -41,20 +41,20 @@ Building sets that map here: `commercial_midrise`, `mixed_midrise`, `hotel_strip
 | Setback from the road edge | 0 to 3 m |
 | Parapet | 1.1 m |
 
-Evidence: OSM levels in the commercial_midrise zones p10 2, p50 4 (archetype commercial_midrise; its p90 13 is the towers, now K3 and K7); area sheets laxmi_nagar_vikas_marg (4 and 5 storeys, 14 to 18 m, plots 5 to 8 m), nawab_market (2 storeys, 8 to 9 m), mehmaanpur (4 to 6 storeys, plots 6 to 10 m), daryaganj_kitab_bazaar (4 to 8 storeys); district bible commercial_midrise plots 600 to 3,000 m2.
+Evidence: OSM levels in the commercial_midrise zones p10 2, p50 4 (archetype commercial_midrise; its p90 13 is the towers, now K3 and K7); area sheets laxmi_nagar_vikas_marg (4 and 5 storeys, 14 to 18 m, plots 5 to 8 m), nawab_market (2 storeys, 8 to 9 m), mehmaanpur (4 to 6 storeys, plots 6 to 10 m), daryaganj_kitab_bazaar (4 to 8 storeys); district bible commercial_midrise plots 600 to 3,000 m2; board K2.md (P2-952, 11 dated photos): ground storey 3.8 to 4.5 m with a 0.9 to 1.2 m board band, shop bays 3 to 4.5 m with 2.6 to 3.0 m shutters, upper storey 3.0 to 3.4 m, parapet 1.0 to 1.2 m.
 
 ## The 8 pieces
 
 | Slot | Piece | What it is | Width m | Height m |
 |---|---|---|---|---|
-| gf_shop | `k2_shop_front` | Wide shop or showroom front, a glazed or shutter opening, a full width flex board and a steel canopy | 3.5 to 7 | 3.8 to 4.5 |
+| gf_shop | `k2_shop_front` | Shop or showroom front of one or two shutter bays, a glazed or shutter opening, a full width flex board band and a steel canopy | 3 to 6 | 3.8 to 4.5 |
 | gf_plain | `k2_ground_plain` | Plain plastered ground bay with a grilled window: a godown, an office or a parking bay | 3 to 6 | 3.8 to 4.5 |
 | up_window | `k2_window_bay` | Upper bay with a horizontal aluminium sliding window, a steel grille and a thin chhajja, an air conditioner below it | 3 to 5 | 3 to 3.4 |
 | up_balcony | `k2_balcony_bay` | Projecting balcony with a steel railing, glazed in or used as a store on some | 3 to 5 | 3 to 3.4 |
 | corner | `k2_corner` | Square or rounded corner bay with brand boards stacked on both faces | 2 to 4 | 3 to 4.5 |
 | parapet | `k2_parapet` | Plaster parapet with a steel railing top, a hoarding frame on some | 3 to 5 | 1 to 1.2 |
 | roof_room | `k2_roof_room` | Stair and lift head room with water tanks, dish antennas and a mobile mast on some | 3 to 5 | 2.6 to 3.2 |
-| entry | `k2_stair_door` | Narrow stair entrance with a collapsible steel gate, letter boxes and a column of name boards | 1.2 to 2 | 2.4 to 3 |
+| entry | `k2_stair_door` | Narrow stair entrance with a collapsible steel gate, letter boxes and a column of name boards | 1 to 1.6 | 2.1 to 3 |
 
 ## Colours
 
@@ -77,4 +77,4 @@ Evidence: archetype commercial_midrise (grey concrete, white render, glass tint)
 
 ## Photos
 
-The dated Delhi photo board and the measured size sheet are P2-952; until then the evidence above is the zone area sheets in `harness/design/areas/`.
+The dated Delhi photo board and the measured size sheet: [K2.md](K2.md) (hand written, not generated). The sizes and pieces above take its measured numbers.

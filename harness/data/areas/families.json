@@ -17,44 +17,45 @@
    "name": "Old city shop house",
    "desc": "Wall to wall shop houses of the old cities (Shahjahanabad, Paharganj, Kashmere Gate, the Mehrauli bazaar): a shop on every front, two to four floors of rooms above, plaster in faded paint over old brick, chhajjas over every window, balconies with grilles, wires across the face.",
    "sheet": "harness/design/families/K1_old_city_shop_house.md",
+   "board": "harness/design/families/K1.md",
    "kit": {"state": "blockout", "asset_set": null, "stand_in": ["bazaar", "gali", "hardware"], "tasks": ["P2-953", "P2-862", "P2-864", "P2-979"]},
    "sizes": {
     "floors": {"p10": 3, "p50": 4, "p90": 5},
     "storey_m": 3.3,
-    "ground_storey_m": 3.9,
+    "ground_storey_m": 4.5,
     "frontage_m": [3, 6],
     "depth_m": [15, 30],
     "setback_m": [0, 0],
     "parapet_m": 1,
-    "evidence": "floors: OSM levels in the old_city_bazaar zones (archetype old_city_bazaar p10 3, p50 4, p90 5); plots 3 to 6 m wide and 15 to 30 m deep, wall to wall (district bible old_city_bazaar plot_pattern); storeys are an estimate from the Chandni Chowk sheets, to be measured by P2-953"
+    "evidence": "floors: OSM levels in the old_city_bazaar zones (archetype old_city_bazaar p10 3, p50 4, p90 5); plots 3 to 6 m wide and 15 to 30 m deep, wall to wall (district bible old_city_bazaar plot_pattern); board K1.md (P2-953, 13 dated photos): ground storey 4.5 to 5.0 m with a mezzanine over the shops (3.6 to 4.0 m in the lanes), shop bays 2 to 4 m with 2.2 m shutters on a 0.4 to 0.7 m chabutra, upper storey 3.0 to 3.5 m, parapet 0.9 to 1.2 m"
    },
    "pieces": [
     {
      "slot": "gf_shop",
      "id": "k1_shop_bay",
-     "desc": "Shop opening with a rolling shutter box, a raised step (chabutra), a signboard band and a tin or cloth awning over the walk",
-     "w_m": [2.5, 4.5],
-     "h_m": [3.4, 4.2]
+     "desc": "Shop opening with a rolling shutter box on a raised step (chabutra), a signboard band over it and a second band over the mezzanine on the wholesale streets, a tin or cloth awning over the walk",
+     "w_m": [2, 4],
+     "h_m": [3.6, 5]
     },
     {
      "slot": "gf_plain",
      "id": "k1_haveli_door",
      "desc": "Plain ground bay with a timber door in an arched or square stone frame: the stair door to the floors above or a haveli entrance",
-     "w_m": [1.8, 3.5],
-     "h_m": [3.4, 4.2]
+     "w_m": [1.2, 3],
+     "h_m": [3.6, 5]
     },
     {
      "slot": "up_window",
      "id": "k1_window_bay",
      "desc": "Upper bay with one or two tall windows, timber or steel shutters and an iron grille, a thin chhajja over each, wires and meter boxes on the face",
-     "w_m": [2.5, 4.5],
+     "w_m": [2, 4.5],
      "h_m": [3, 3.6]
     },
     {
      "slot": "up_balcony",
      "id": "k1_balcony_bay",
-     "desc": "Cantilevered balcony with a cast iron or steel grille rail and a chhajja over it, an air conditioner and washing on some",
-     "w_m": [2.5, 4.5],
+     "desc": "Cantilevered balcony on carved brackets with a cast iron, timber or steel grille rail and a chhajja over it, often a whole floor of them, an air conditioner and washing on some",
+     "w_m": [2, 4.5],
      "h_m": [3, 3.6]
     },
     {
@@ -62,7 +63,7 @@
      "id": "k1_corner",
      "desc": "Square or splayed corner bay where a gali meets the street, signboards on both faces",
      "w_m": [1.5, 3],
-     "h_m": [3, 4.2]
+     "h_m": [3, 5]
     },
     {
      "slot": "parapet",
@@ -82,7 +83,7 @@
      "slot": "entry",
      "id": "k1_katra_gate",
      "desc": "Arched gateway into a katra or gali between two shop houses, a name board over it",
-     "w_m": [2.4, 4],
+     "w_m": [2.5, 4],
      "h_m": [3.5, 5]
     }
    ],
@@ -115,6 +116,7 @@
    "name": "Mixed and commercial midrise",
    "desc": "The common Delhi street block of the last fifty years: a concrete frame with brick infill and plaster, shops or showrooms on the ground floor, flats, offices or hotel rooms above, horizontal windows with grilles, balconies, flex boards and air conditioners on every floor. Daryaganj, Karol Bagh, Laxmi Nagar main road, the colony markets, Paharganj and Mahipalpur hotels.",
    "sheet": "harness/design/families/K2_mixed_commercial_midrise.md",
+   "board": "harness/design/families/K2.md",
    "kit": {"state": "blockout", "asset_set": null, "stand_in": ["bazaar", "office", "market", "hotel"], "tasks": ["P2-952", "P2-966", "P2-969", "P2-970", "P2-978"]},
    "sizes": {
     "floors": {"p10": 2, "p50": 4, "p90": 7},
@@ -124,14 +126,14 @@
     "depth_m": [12, 30],
     "setback_m": [0, 3],
     "parapet_m": 1.1,
-    "evidence": "OSM levels in the commercial_midrise zones p10 2, p50 4 (archetype commercial_midrise; its p90 13 is the towers, now K3 and K7); area sheets laxmi_nagar_vikas_marg (4 and 5 storeys, 14 to 18 m, plots 5 to 8 m), nawab_market (2 storeys, 8 to 9 m), mehmaanpur (4 to 6 storeys, plots 6 to 10 m), daryaganj_kitab_bazaar (4 to 8 storeys); district bible commercial_midrise plots 600 to 3,000 m2"
+    "evidence": "OSM levels in the commercial_midrise zones p10 2, p50 4 (archetype commercial_midrise; its p90 13 is the towers, now K3 and K7); area sheets laxmi_nagar_vikas_marg (4 and 5 storeys, 14 to 18 m, plots 5 to 8 m), nawab_market (2 storeys, 8 to 9 m), mehmaanpur (4 to 6 storeys, plots 6 to 10 m), daryaganj_kitab_bazaar (4 to 8 storeys); district bible commercial_midrise plots 600 to 3,000 m2; board K2.md (P2-952, 11 dated photos): ground storey 3.8 to 4.5 m with a 0.9 to 1.2 m board band, shop bays 3 to 4.5 m with 2.6 to 3.0 m shutters, upper storey 3.0 to 3.4 m, parapet 1.0 to 1.2 m"
    },
    "pieces": [
     {
      "slot": "gf_shop",
      "id": "k2_shop_front",
-     "desc": "Wide shop or showroom front, a glazed or shutter opening, a full width flex board and a steel canopy",
-     "w_m": [3.5, 7],
+     "desc": "Shop or showroom front of one or two shutter bays, a glazed or shutter opening, a full width flex board band and a steel canopy",
+     "w_m": [3, 6],
      "h_m": [3.8, 4.5]
     },
     {
@@ -168,8 +170,8 @@
      "slot": "entry",
      "id": "k2_stair_door",
      "desc": "Narrow stair entrance with a collapsible steel gate, letter boxes and a column of name boards",
-     "w_m": [1.2, 2],
-     "h_m": [2.4, 3]
+     "w_m": [1, 1.6],
+     "h_m": [2.1, 3]
     }
    ],
    "colours": {

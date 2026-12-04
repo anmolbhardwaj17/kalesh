@@ -1365,3 +1365,6 @@ Decision: the intake writes a Blender-made model as `<kind>_baked.glb` next to t
 - code_model never takes the route (blockout or not). The kind's bar is hero for ids `cc_` (Chandni Chowk corridor pieces) and `cp_` (CP circle pieces), which stand only on hero streets, so their lock must be at the hero bar. A prefix, not a field, so a new hero piece is covered the day it is named.
 - Golden street rule: game/data/props_baked.json takes a hero street kind only with `ownerYes` (his words and date on the CP side by side); cc_lamp_heritage waits in `heroHeld`. Kinds that stand city-wide and also on the golden street (bollard, barricade, handcart, lamp_street_pole) draw their bakes there too, as P2-1007 set for the first two.
 - New look-dev records carry `model` (the intake's sha256); a record of another model does not stand in. The two records were rewritten with `intake.mjs lookdev --bar common` to carry it. cc_lamp_heritage stays approved on its old critic pass (7.81, P2-264, of the code model) plus its common lock: the judge route is unchanged by this task.
+
+## 2026-12-04 P2-953: K1 ground storey 4.5 m, not 3.9 m
+- Bazaar and wholesale fronts carry a mezzanine over the shops (K1-01 measured 5.0 m from street to the first floor). The frame masses of the 22 K1 zones grow about 0.6 m at the next masses run.
