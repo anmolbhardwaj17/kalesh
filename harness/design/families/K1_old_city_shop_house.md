@@ -40,26 +40,26 @@ Building sets that map here: `old_city_bazaar`, `old_city_lanes`.
 | Measure | Value |
 |---|---|
 | Floors (p10, p50, p90) | 3, 4, 5 |
-| Storey height | 3.3 m, ground storey 3.9 m |
+| Storey height | 3.3 m, ground storey 4.5 m |
 | Plot frontage | 3 to 6 m |
 | Building depth | 15 to 30 m |
 | Setback from the road edge | 0 m |
 | Parapet | 1 m |
 
-Evidence: floors: OSM levels in the old_city_bazaar zones (archetype old_city_bazaar p10 3, p50 4, p90 5); plots 3 to 6 m wide and 15 to 30 m deep, wall to wall (district bible old_city_bazaar plot_pattern); storeys are an estimate from the Chandni Chowk sheets, to be measured by P2-953.
+Evidence: floors: OSM levels in the old_city_bazaar zones (archetype old_city_bazaar p10 3, p50 4, p90 5); plots 3 to 6 m wide and 15 to 30 m deep, wall to wall (district bible old_city_bazaar plot_pattern); board K1.md (P2-953, 13 dated photos): ground storey 4.5 to 5.0 m with a mezzanine over the shops (3.6 to 4.0 m in the lanes), shop bays 2 to 4 m with 2.2 m shutters on a 0.4 to 0.7 m chabutra, upper storey 3.0 to 3.5 m, parapet 0.9 to 1.2 m.
 
 ## The 8 pieces
 
 | Slot | Piece | What it is | Width m | Height m |
 |---|---|---|---|---|
-| gf_shop | `k1_shop_bay` | Shop opening with a rolling shutter box, a raised step (chabutra), a signboard band and a tin or cloth awning over the walk | 2.5 to 4.5 | 3.4 to 4.2 |
-| gf_plain | `k1_haveli_door` | Plain ground bay with a timber door in an arched or square stone frame: the stair door to the floors above or a haveli entrance | 1.8 to 3.5 | 3.4 to 4.2 |
-| up_window | `k1_window_bay` | Upper bay with one or two tall windows, timber or steel shutters and an iron grille, a thin chhajja over each, wires and meter boxes on the face | 2.5 to 4.5 | 3 to 3.6 |
-| up_balcony | `k1_balcony_bay` | Cantilevered balcony with a cast iron or steel grille rail and a chhajja over it, an air conditioner and washing on some | 2.5 to 4.5 | 3 to 3.6 |
-| corner | `k1_corner` | Square or splayed corner bay where a gali meets the street, signboards on both faces | 1.5 to 3 | 3 to 4.2 |
+| gf_shop | `k1_shop_bay` | Shop opening with a rolling shutter box on a raised step (chabutra), a signboard band over it and a second band over the mezzanine on the wholesale streets, a tin or cloth awning over the walk | 2 to 4 | 3.6 to 5 |
+| gf_plain | `k1_haveli_door` | Plain ground bay with a timber door in an arched or square stone frame: the stair door to the floors above or a haveli entrance | 1.2 to 3 | 3.6 to 5 |
+| up_window | `k1_window_bay` | Upper bay with one or two tall windows, timber or steel shutters and an iron grille, a thin chhajja over each, wires and meter boxes on the face | 2 to 4.5 | 3 to 3.6 |
+| up_balcony | `k1_balcony_bay` | Cantilevered balcony on carved brackets with a cast iron, timber or steel grille rail and a chhajja over it, often a whole floor of them, an air conditioner and washing on some | 2 to 4.5 | 3 to 3.6 |
+| corner | `k1_corner` | Square or splayed corner bay where a gali meets the street, signboards on both faces | 1.5 to 3 | 3 to 5 |
 | parapet | `k1_parapet` | Solid plaster parapet over a moulded cornice band, pierced jaali panels on some, water stains below it | 2.5 to 4.5 | 0.9 to 1.2 |
 | roof_room | `k1_mumty` | Stair head room (mumty) with a door, black plastic water tanks on a steel stand beside it | 2.5 to 4 | 2.4 to 3 |
-| entry | `k1_katra_gate` | Arched gateway into a katra or gali between two shop houses, a name board over it | 2.4 to 4 | 3.5 to 5 |
+| entry | `k1_katra_gate` | Arched gateway into a katra or gali between two shop houses, a name board over it | 2.5 to 4 | 3.5 to 5 |
 
 ## Colours
 
@@ -82,4 +82,4 @@ Evidence: profile chandni_chowk_main (cream, faded pink, faded green, faded blue
 
 ## Photos
 
-The dated Delhi photo board and the measured size sheet are P2-953; until then the evidence above is the zone area sheets in `harness/design/areas/`.
+The dated Delhi photo board and the measured size sheet: [K1.md](K1.md) (hand written, not generated). The sizes and pieces above take its measured numbers.
