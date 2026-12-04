@@ -11,6 +11,7 @@ extends SceneTree
 const Bake := preload("res://characters/crowd/crowd_bake.gd")
 const Looks := preload("res://characters/crowd/crowd_looks.gd")
 const Blend := preload("res://characters/crowd/crowd_blend.gd")
+const Files := preload("res://characters/crowd/crowd_files.gd")
 const DATA := "res://data/people/bodies.json"
 const MH_SRC := "res://characters/mh_src/"
 
@@ -22,6 +23,14 @@ func _process(_d: float) -> bool:
 	if _ran:
 		return false
 	_ran = true
+	if OS.get_cmdline_user_args().has("--relocate"):
+		var re := _relocate()
+		if re == "":
+			print("build_crowd: ok")
+		else:
+			printerr("build_crowd: ", re)
+		quit(0 if re == "" else 1)
+		return false
 	if OS.get_cmdline_user_args().has("--list"):
 		var le := _list()
 		if le == "":
@@ -46,18 +55,88 @@ func _list() -> String:
 	var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(DATA))
 	if not (data is Dictionary):
 		return "%s does not parse" % DATA
-	var out_dir := str(data.get("out", "res://characters/rig/crowd/"))
-	var files := Array(DirAccess.get_files_at(out_dir)).filter(func(f: String) -> bool: return f.ends_with(".res"))
-	files.sort()
-	for f: String in files:
-		var r := ResourceLoader.load(out_dir + f, "", ResourceLoader.CACHE_MODE_IGNORE)
-		if r == null:
-			return "%s does not load" % f
-		var m: Dictionary = r.get_meta("crowd_clips", r.get_meta("crowd", {}))
-		var clips: Array = (m.get("clips", {}) as Dictionary).keys()
-		clips.sort()
-		print("crowd_file ", JSON.stringify({"file": f, "id": str(m.get("id", "")), "body": str(m.get("body", m.get("id", ""))),
-			"clipsFile": str(m.get("clips_file", "")).get_file(), "clips": clips}))
+	# P2-943: the street folder and the bench folder (weight 0 rows)
+	for out_dir: String in _dirs(data):
+		var files := Array(DirAccess.get_files_at(out_dir)).filter(func(f: String) -> bool: return f.ends_with(".res"))
+		files.sort()
+		for f: String in files:
+			var r := ResourceLoader.load(out_dir + f, "", ResourceLoader.CACHE_MODE_IGNORE)
+			if r == null:
+				return "%s does not load" % f
+			var m: Dictionary = r.get_meta("crowd_clips", r.get_meta("crowd", {}))
+			var clips: Array = (m.get("clips", {}) as Dictionary).keys()
+			clips.sort()
+			print("crowd_file ", JSON.stringify({"file": f, "dir": out_dir, "id": str(m.get("id", "")), "body": str(m.get("body", m.get("id", ""))),
+				"clipsFile": str(m.get("clips_file", "")).get_file(), "clips": clips}))
+	return ""
+
+
+## P2-943: the crowd's folders, the street's first (bodies.json `out`, then `benchOut`).
+static func _dirs(data: Dictionary) -> Array[String]:
+	var out: Array[String] = [str(data.get("out", "res://characters/rig/crowd/"))]
+	var bench := str(data.get("benchOut", ""))
+	if bench != "" and not out.has(bench):
+		out.append(bench)
+	return out
+
+
+## P2-943: moves every built file to its folder (crowd_files.gd row_path and clips_path: a weight 0 row and the clip
+## file of a body no street row uses go to the bench folder) without a rebuild. A clip file is renamed as it is; a row
+## file whose clip file moved is loaded, names the new clip file and is saved at its place (the old one removed).
+func _relocate() -> String:
+	var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(DATA))
+	if not (data is Dictionary):
+		return "%s does not parse" % DATA
+	var dirs := _dirs(data)
+	for d: String in dirs:
+		DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(d))
+	var moved := 0
+	var bodies := {}
+	for b: Dictionary in data.get("bodies", []):
+		bodies[str(b.get("body", b.id))] = true
+	for body: String in bodies:
+		var want := Files.clips_path(data, body)
+		for d: String in dirs:
+			var have := d + body + "_clips.res"
+			if have != want and FileAccess.file_exists(have):
+				if FileAccess.file_exists(want):
+					return "clip file %s is in both %s and %s" % [body, have, want]
+				var e := DirAccess.rename_absolute(ProjectSettings.globalize_path(have), ProjectSettings.globalize_path(want))
+				if e != OK:
+					return "clip file %s: rename failed (%d)" % [have, e]
+				print("relocate %s -> %s" % [have, want])
+				moved += 1
+	for b: Dictionary in data.get("bodies", []):
+		var want := Files.row_path(data, b)
+		var clips := Files.clips_path(data, str(b.get("body", b.id)))
+		for d: String in dirs:
+			var have := d + str(b.id) + ".res"
+			if not FileAccess.file_exists(have):
+				continue
+			var r := ResourceLoader.load(have, "", ResourceLoader.CACHE_MODE_IGNORE)
+			var m: Dictionary = r.get_meta("crowd", {}) if r != null else {}
+			if m.is_empty():
+				return "%s has no crowd data" % have
+			var stale := m.has("clips_file") and str(m.clips_file) != clips
+			if have == want and not stale:
+				continue
+			if have != want and FileAccess.file_exists(want):
+				return "row %s is in both %s and %s" % [b.id, have, want]
+			if stale:
+				m["clips_file"] = clips
+				r.set_meta("crowd", m)
+				var e := ResourceSaver.save(r, want, ResourceSaver.FLAG_COMPRESS)
+				if e != OK:
+					return "row %s: save failed (%d)" % [b.id, e]
+				if have != want:
+					DirAccess.remove_absolute(ProjectSettings.globalize_path(have))
+			else:
+				var e := DirAccess.rename_absolute(ProjectSettings.globalize_path(have), ProjectSettings.globalize_path(want))
+				if e != OK:
+					return "row %s: rename failed (%d)" % [have, e]
+			print("relocate %s -> %s%s" % [have, want, " (names %s)" % clips if stale else ""])
+			moved += 1
+	print("relocate: %d files moved" % moved)
 	return ""
 
 
@@ -66,8 +145,8 @@ func _build() -> String:
 	if not (data is Dictionary):
 		return "%s does not parse" % DATA
 	var only := OS.get_cmdline_user_args()
-	var out_dir := str(data.get("out", "res://characters/rig/crowd/"))
-	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(out_dir))
+	for d: String in _dirs(data):
+		DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(d))
 	for b: Dictionary in data.get("bodies", []):
 		var id := str(b.id)
 		if not only.is_empty() and not only.has(id):
@@ -126,7 +205,8 @@ func _build() -> String:
 		# P2-702: the clips (bone image and table) go to <body>_clips.res once per body, shared by that body's outfit rows;
 		# the row's file keeps its meshes and names the clip file
 		var body := str(b.get("body", id))
-		var clips_file := out_dir + body + "_clips.res"
+		# P2-943: in the street folder when a street row uses the body, else in the bench folder (crowd_files.gd clips_path)
+		var clips_file := Files.clips_path(data, body)
 		# P2-703: an outfit row (mh_dress.mjs) shares its body's clip file; one already built is kept when its binds
 		# match (the dressed body has the same skeleton and skin binds), so the repo does not grow per outfit
 		if body != id and not _clips_done.has(body) and ResourceLoader.exists(clips_file):
@@ -152,7 +232,7 @@ func _build() -> String:
 			"clothBase": int(b.get("clothBase", 0)),
 			"source": "Built by characters/tools/build_crowd.gd from %s" % _scene_path(b, "a"),
 		})
-		var e := ResourceSaver.save(res, out_dir + id + ".res", ResourceSaver.FLAG_COMPRESS)
+		var e := ResourceSaver.save(res, Files.row_path(data, b), ResourceSaver.FLAG_COMPRESS)
 		if e != OK:
 			return "body %s: save failed (%d)" % [id, e]
 		var img: Image = r.bones

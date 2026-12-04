@@ -65,12 +65,45 @@ static func with_clips(built: Dictionary) -> Dictionary:
 
 ## The files a row loads: its own and (P2-702) its body's clip file when built.
 static func files_of(data: Dictionary, b: Dictionary) -> Array[String]:
-	var out_dir := str(data.get("out", "res://characters/rig/crowd/"))
-	var files: Array[String] = [out_dir + str(b.id) + ".res"]
-	var clips := out_dir + str(b.get("body", b.id)) + "_clips.res"
+	var files: Array[String] = [row_path(data, b)]
+	var clips := clips_path(data, str(b.get("body", b.id)))
 	if ResourceLoader.exists(clips):
 		files.append(clips)
 	return files
+
+
+## (P2-943) The folder of a row's built file: the street folder (bodies.json `out`, rig/crowd) for a row the street may
+## draw, the bench folder (`benchOut`, rig/crowd_bench) for a weight 0 row only the sheet, the lineup and the tests
+## load, so rig/crowd holds only what the street loads (its size budget, test_crowd_blend.gd BUDGET).
+static func dir_of(data: Dictionary, b: Dictionary) -> String:
+	if on_street(b):
+		return str(data.get("out", "res://characters/rig/crowd/"))
+	return str(data.get("benchOut", data.get("out", "res://characters/rig/crowd/")))
+
+
+## (P2-943) A row's built file: <dir_of>/<id>.res.
+static func row_path(data: Dictionary, b: Dictionary) -> String:
+	return dir_of(data, b) + str(b.id) + ".res"
+
+
+## (P2-943) A body's clip file: in the street folder when a row the street may draw uses that body, else in the bench
+## folder (the stand-in mannequins and the blends no street row wears).
+static func clips_path(data: Dictionary, body: String) -> String:
+	for b: Dictionary in data.get("bodies", []):
+		if str(b.get("body", b.id)) == body and on_street(b):
+			return str(data.get("out", "res://characters/rig/crowd/")) + body + "_clips.res"
+	return str(data.get("benchOut", data.get("out", "res://characters/rig/crowd/"))) + body + "_clips.res"
+
+
+## (P2-943) The built file of the row `id` of bodies.json, in its folder ("" for an id with no row).
+static func path_of(id: String) -> String:
+	var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(DATA)) if FileAccess.file_exists(DATA) else null
+	if not (data is Dictionary):
+		return ""
+	for b: Dictionary in (data as Dictionary).get("bodies", []):
+		if str(b.id) == id:
+			return row_path(data, b)
+	return ""
 
 
 ## A built body: from the prefetch when it was asked for (waits for it if it is still loading), else loaded now.

@@ -6,6 +6,7 @@
 ## the licences of every placeholder sound.
 extends RefCounted
 
+const CrowdFiles := preload("res://characters/crowd/crowd_files.gd")
 const Looks := preload("res://characters/crowd/crowd_looks.gd")
 const Bake := preload("res://characters/crowd/crowd_bake.gd")
 const CrowdBodiesScript := preload("res://characters/crowd/crowd_bodies.gd")
@@ -490,7 +491,7 @@ func test_crowd_bodies_are_built_and_a_new_model_drops_in() -> void:
 	var data := _json("res://data/people/bodies.json")
 	t.ok((data.get("bodies", []) as Array).size() >= 2, "bodies.json lists the bodies")
 	for b: Dictionary in data.bodies:
-		var path := str(data.out) + str(b.id) + ".res"
+		var path := CrowdFiles.row_path(data, b)
 		t.ok(ResourceLoader.exists(path), "%s is built (node tools/characters/crowd_build.mjs)" % path)
 		if not ResourceLoader.exists(path):
 			continue

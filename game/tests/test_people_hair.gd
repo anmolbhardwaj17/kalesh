@@ -2,6 +2,7 @@
 ## level, and each style's finish in the hair shader. Split from test_people.gd (P2-762: the module size limit).
 extends RefCounted
 
+const CrowdFiles := preload("res://characters/crowd/crowd_files.gd")
 const Looks := preload("res://characters/crowd/crowd_looks.gd")
 const V2 := preload("res://characters/crowd/crowd_looks_v2.gd")
 
@@ -70,8 +71,9 @@ func test_hair_styles_and_colours() -> void:
 	var brown_c := Color.html("#4a3122").srgb_to_linear()
 	t.ok(Looks.kid_hair(d, grey_c).is_equal_approx(Color.html("#1c1714").srgb_to_linear()) and Looks.kid_hair(d, brown_c).is_equal_approx(brown_c), "a kid's hair is never grey (black instead), a young colour stays")
 	for id in ["mh_male_o1m", "mh_female_o1f", "mh_kid_boy_o1m"]:
-		var path := "res://characters/rig/crowd/%s.res" % id
+		var path := CrowdFiles.path_of(id)
 		if not ResourceLoader.exists(path):
+			t.ok(false, "%s is built (%s)" % [id, path])
 			continue
 		var bm: Dictionary = (load(path) as Resource).get_meta("crowd", {})
 		var top := float(bm.get("head_top", 0.0))

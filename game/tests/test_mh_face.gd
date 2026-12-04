@@ -5,11 +5,11 @@
 ## (tools/characters/mh_face.mjs) is in place with its crop.
 extends RefCounted
 
+const CrowdFiles := preload("res://characters/crowd/crowd_files.gd")
 const Looks := preload("res://characters/crowd/crowd_looks.gd")
 const Bake := preload("res://characters/crowd/crowd_bake.gd")
 const CrowdSkin := preload("res://characters/crowd/crowd_skin.gd")
 const BODIES := "res://data/people/bodies.json"
-const OUT := "res://characters/rig/crowd/"
 ## the near level's budget for the face parts (P2-705 acceptance)
 const FACE_TRIS := 1500
 
@@ -66,7 +66,7 @@ func test_near_level_carries_the_face_parts_mid_and_far_none() -> void:
 	for b: Dictionary in data.bodies:
 		if not b.has("outfit"):
 			continue
-		var path := OUT + str(b.id) + ".res"
+		var path := CrowdFiles.row_path(data, b)
 		if not ResourceLoader.exists(path):
 			t.ok(false, "%s is built" % path)
 			continue

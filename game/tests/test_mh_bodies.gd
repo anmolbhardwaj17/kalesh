@@ -1,6 +1,6 @@
 ## The first MakeHuman body in the crowd (P2-701, plan P2-697 step 2): the bone map of the MakeHuman game_engine rig
 ## (game/characters/rig/mh_bone_map.tres) against the 53 bones of game/data/people/mh_bodies.json and Godot's
-## SkeletonProfileHumanoid; the built crowd body rig/crowd/mh_male.res (tools/characters/crowd_build.mjs): its levels,
+## SkeletonProfileHumanoid; the built crowd body rig/crowd_bench/mh_male.res (a weight 0 row, P2-943) (tools/characters/crowd_build.mjs): its levels,
 ## a walk that holds its planted foot, soles on the ground in the stand, and hands laid as the mannequin's in the six
 ## lineup poses (the palm normal against the mannequin's on the same clip and frame; a MakeHuman hand aimed by the
 ## forearm alone hung palm up with the fingers curled forward); and the pure measures of crowd_bake.gd.
@@ -12,7 +12,8 @@ const CrowdBodies := preload("res://characters/crowd/crowd_bodies.gd")
 const BuildCrowd := preload("res://characters/tools/build_crowd.gd")
 const MAP := "res://characters/rig/mh_bone_map.tres"
 const TABLE := "res://data/people/mh_bodies.json"
-const BUILT := "res://characters/rig/crowd/mh_male.res"
+## P2-943: the plain row (weight 0) is built on the bench, rig/crowd_bench
+const BUILT := "res://characters/rig/crowd_bench/mh_male.res"
 const MANNEQUIN := "res://characters/rig/mannequin_m.scn"
 ## P2-735: Mixamo only (owner 2026-11-29): the walk is walk_b, the jog and squat Mixamo's (bodies.json mhClips).
 const POSES := ["walk_b", "jog", "idle_a", "sit_a", "squat", "wave"]
@@ -68,7 +69,7 @@ func test_bone_map_names_every_game_engine_bone_and_every_required_profile_bone(
 
 func test_built_body_levels_walk_and_stand() -> void:
 	var c := _crowd()
-	t.ok(not c.is_empty(), "rig/crowd/mh_male.res is built (node tools/characters/crowd_build.mjs mh_male)")
+	t.ok(not c.is_empty(), "rig/crowd_bench/mh_male.res is built (node tools/characters/crowd_build.mjs mh_male)")
 	if c.is_empty():
 		return
 	var tris: PackedInt32Array = c.lod_tris
@@ -90,7 +91,7 @@ func test_built_body_levels_walk_and_stand() -> void:
 func test_hands_lie_as_the_mannequins_in_the_six_poses() -> void:
 	var c := _crowd()
 	if c.is_empty():
-		t.ok(false, "rig/crowd/mh_male.res is built")
+		t.ok(false, "rig/crowd_bench/mh_male.res is built")
 		return
 	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/people/bodies.json"))
 	# the table the build bakes for the row (a Mixamo row: build_crowd.gd mh_clips, keys capped by mhFps)

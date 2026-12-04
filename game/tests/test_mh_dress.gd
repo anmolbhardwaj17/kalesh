@@ -8,6 +8,7 @@
 ## three, the kid boy's side under the tee, the heavy woman's crotch and a blend's instep, and dropped the KNOWN table).
 extends RefCounted
 
+const CrowdFiles := preload("res://characters/crowd/crowd_files.gd")
 const Bake := preload("res://characters/crowd/crowd_bake.gd")
 const Blend := preload("res://characters/crowd/crowd_blend.gd")
 const Measure := preload("res://characters/crowd/crowd_measure.gd")
@@ -282,7 +283,7 @@ func test_no_skin_through_the_cloth_in_walk_sit_and_squat() -> void:
 						pokes += 1
 		scene.free()
 		# the outfit row is built and plays its body's clip file (no clip file of its own)
-		var built := str(data.out) + str(b.id) + ".res"
+		var built := CrowdFiles.row_path(data, b)
 		var meta: Dictionary = (load(built) as Resource).get_meta("crowd", {}) if ResourceLoader.exists(built) else {}
 		t.ok(str(meta.get("clips_file", "")).get_file() == str(b.body) + "_clips.res", "%s is built and shares %s_clips.res (%s)" % [b.id, b.body, str(meta.get("clips_file", "not built"))])
 		pokes_all += pokes
