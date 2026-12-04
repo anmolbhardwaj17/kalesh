@@ -20,6 +20,7 @@ Status words: **Cut** = not in the game, for good unless the owner reopens it. *
 | Item | Status | Why | Who and when | What brings it back | Task |
 |---|---|---|---|---|---|
 | North Campus, Kamla Nagar, Majnu ka Tilla | DLC | Not needed by the story. A good add-on of student life | Owner, 14 Nov: "North Campus not now, later as a DLC for sure" | A DLC after the first release | none |
+| Ghazipur landfill seen from afar (real height, bearing and ids, circling birds and smoke) | Parked | Left out of the backdrop run | Owner, 4 Dec: "ok we can leave ghazipur landfill", "we'll do that later" | The owner asks for it | P2-1022 (skipped) |
 | Noida (Sector 18, Film City) | Cut | Was "DLC later" on 15 Nov. Then removed entirely | Owner, 15 Nov: no Noida in the map design, not even as a future district | Only the owner | none |
 | Lotus Temple, Kalkaji, Nehru Place | Cut as a place | With Noida gone it linked nothing | Owner and orchestrator, 15 Nov scope trim | The Lotus Temple is kept as a skyline shape (decision 15) | none |
 | Shahdara and Seelampur | Cut | Nothing no other place gives | Owner, 14 Nov: "fine to drop" | Backdrop only: East Delhi roofs | none |

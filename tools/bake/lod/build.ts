@@ -27,6 +27,7 @@ import { readRingBridges, readRingBuildings } from '../sources/ringbuildings.ts'
 import { AREA_TYPES, AREA_TYPE_NAMES, BAND_SPEC, CARD_KM, MASS_END_KM, MASS_SPEC, SHELL_KM, TypeGrid, bandBlockMesh, blockCoverage, bridgeDecks, cardMesh, deckMesh, extendedRealToGame, massBlocks, massCells, placeFootprints, shellBlocks } from './bandblocks.ts';
 import type { Deck } from './bandblocks.ts';
 import { bucketRgb, colourBucket, emptyMesh } from './farlod.ts';
+import { bakeRim, rimMarks, rimSkip, skylineRows } from './rimbake.ts';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 const SKY_CELL = 1000;
@@ -68,7 +69,7 @@ function readTile(file: string): TileMeshes {
   return out;
 }
 
-function main(): void {
+async function main(): Promise<void> {
   const folder = path.resolve(ROOT, process.argv[2] ?? 'game/world/tiles');
   const index = JSON.parse(fs.readFileSync(path.join(folder, 'index.json'), 'utf8')) as { bakeHash?: string; compositeHash?: string; size: number; tiles: { id: string; x: number; z: number; file: string }[] };
   // (P2-554) the composite city: files relative to game/world/, its hash the composite's
@@ -225,6 +226,8 @@ function main(): void {
   const bandMass: Record<string, { bytes: number; tris: number; origin: number[] }> = {};
   let bandCards: { bytes: number; tris: number; origin: number[]; cards: number } | null = null;
   let bandBlocks: Record<string, unknown> | null = null;
+  // (P2-1021) the skyline rim past the band: one mesh, rim.kfl
+  let rimEntry: Record<string, unknown> | null = null;
   const offset = (index as unknown as { offset?: [number, number] }).offset;
   if (composite && offset) {
     const tb = Date.now();
@@ -319,10 +322,13 @@ function main(): void {
       const boxArea = (a: { box: number[] }): number => ((a.box[2] as number) - (a.box[0] as number)) * ((a.box[3] as number) - (a.box[1] as number));
       for (const a of [...areas].filter((q) => q.type).sort((p, q) => boxArea(q) - boxArea(p))) tg.fill(a.rings, a.type);
       const bbIn = { frame, parts, polygon: edgeDoc.polygon, map: mapKeys, size, cell: SKY_CELL, groundY: skirtY };
+      // (P2-1021) a rim mark's own footprints are the rim's: the band leaves them out (never drawn twice)
+      const rows = skylineRows(ROOT);
+      const marks = rimMarks(rows);
       const fps = placeFootprints(bbIn, buildings.map((bd) => {
         const c = bd.ring[0] as [number, number];
         return { ring: bd.ring, tags: bd.tags, type: tg.at(c) };
-      }), r2g, (p) => warp.realToGame(p));
+      }), r2g, (p) => warp.realToGame(p), rimSkip(marks));
       const shells2 = shellBlocks(bbIn, fps);
       // (section 19.6) the river bridges past the edge as deck masses, in the shell tile or massing cell of their middle
       const decks = bridgeDecks(bbIn, readRingBridges(ROOT), r2g, (p) => { const c = cg.at(p); return c === CLASS_WATER || c === CLASS_SAND; });
@@ -404,6 +410,15 @@ function main(): void {
       for (const c of cov2) console.log(`band blocks coverage: ${c.part}: shells ${c.shellPct}% of ${c.shellM2} m2 (0 to ${SHELL_KM * 1000} m), mass or card ${c.massPct}% of ${c.massM2} m2 (${SHELL_KM * 1000} m to ${MASS_END_KM} km)`);
       console.log(`band blocks: river bridges past the edge: ${decks.length} deck segments, ${Math.round(decks.reduce((a, d) => a + Math.hypot(d.b[0] - d.a[0], d.b[1] - d.a[1]), 0))} m`);
       console.log(`band blocks: ${Object.keys(bandShells).length} shell tiles ${sTris} triangles ${(sBytes / 1048576).toFixed(1)} MB; ${Object.keys(bandMass).length} mass cells ${mTris} triangles ${(mBytes / 1048576).toFixed(1)} MB; ${nCards} cards ${bandCards?.tris ?? 0} triangles ${((bandCards?.bytes ?? 0) / 1048576).toFixed(1)} MB; ${((Date.now() - tk) / 1000).toFixed(1)} s`);
+      // (P2-1021) the rim: the far floor's height as far_ring.gd draws it (the lowest sky or skirt origin less 20 m)
+      let low = Infinity;
+      for (const c of [...Object.values(sky), ...Object.values(skirt)]) low = Math.min(low, (c.origin as number[])[1] as number);
+      const r = await bakeRim({
+        root: ROOT, folder, frame, polygon: edgeDoc.polygon, r2g, groundY: skirtY, baseY: (x, z) => edge(x, z).h, floorY: (Number.isFinite(low) ? low : 200) - 20,
+        bandAt: (x, z) => drawnClass(bc, SKY_CELL, x, z) !== 0, marks, rows,
+      });
+      write('rim.kfl', r.bytes);
+      rimEntry = r.entry;
     }
     band = {
       _doc: 'P2-1019: the backdrop band of edge.json ring (tools/bake/lod/band.ts, ring.ts): per part the ring area, the share of it a skirt cell or a map tile covers and the worst corner past the outer rim; the class at 500 fixed points against OSM; the river along the map edge (metres of boundary); the warp past its data (held shift along rays from India Gate) and its smallest Jacobian determinant.',
@@ -448,9 +463,13 @@ function main(): void {
     bandMass,
     bandCards,
     bandBlocks,
+    rim: rimEntry,
   };
   fs.writeFileSync(path.join(out, 'index.json'), JSON.stringify(doc) + '\n');
   console.log(`far rings: ${Object.keys(shells).length} shell tiles, ${shellTris} triangles, ${(shellBytes / 1048576).toFixed(1)} MB; ${Object.keys(sky).length} skyline cells, ${skyTris} triangles, ${(skyBytes / 1048576).toFixed(1)} MB; ${Object.keys(skirt).length} skirt cells, ${skirtTris} triangles, ${(skirtBytes / 1048576).toFixed(1)} MB; lodHash ${lodHash}; ${((Date.now() - t0) / 1000).toFixed(1)} s`);
 }
 
-main();
+main().catch((e: unknown) => {
+  console.error(e);
+  process.exit(1);
+});

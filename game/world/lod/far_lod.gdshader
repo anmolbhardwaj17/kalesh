@@ -39,6 +39,9 @@ varying vec3 tint;
 varying vec3 wpos;
 varying vec3 wnrm;
 varying float bare;
+// (P2-1021) CUSTOM0's alpha (tools/bake/lod/rim.ts): 1 a wall with windows (every mesh before the rim), 0 a plain face
+// (a chimney, the ridge, the river), a half a floodlit mark (a warm wash at night, no windows)
+varying float glaze;
 
 void vertex() {
 	if (card) {
@@ -54,6 +57,7 @@ void vertex() {
 	wnrm = (MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz;
 	vec3 d = abs(c * 255.0 - vec3(152.0, 140.0, 112.0));
 	bare = (gc_on && max(d.x, max(d.y, d.z)) < 0.5) ? 1.0 : 0.0;
+	glaze = CUSTOM0.a;
 }
 
 float hash12(vec2 p) {
@@ -84,7 +88,7 @@ void fragment() {
 		alb = gc_mean(wa, wb) * gc_gain;
 	}
 	// derivatives outside any branch (the wall mask multiplies instead)
-	float wall = 1.0 - step(0.5, abs(wnrm.y));
+	float wall = (1.0 - step(0.5, abs(wnrm.y))) * step(0.75, glaze);
 	vec2 along = normalize(vec2(-wnrm.z, wnrm.x) + vec2(1e-5));
 	vec2 c = vec2(dot(wpos.xz, along) / bay_m, wpos.y / floor_m);
 	vec2 f = fract(c);
@@ -109,6 +113,8 @@ void fragment() {
 		// (the mean of the mix, where a window is under a pixel)
 		vec3 mean_src = vec3(0.82, 0.74, 0.62) * 0.72;
 		EMISSION = window_glow * kit_night * wall * mix(src * win * lit, mean_src * share * lit_share, far);
+		// (P2-1021) a floodlit mark: a warm wash at night
+		EMISSION += alb * window_light * 0.9 * kit_night * (step(0.25, glaze) - step(0.75, glaze));
 	}
 	// (P2-664) a far roof greys and dims at night like the near shells' tops: it sees only the dark sky
 	float up = step(0.7, normalize(wnrm).y);

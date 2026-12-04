@@ -227,10 +227,12 @@ export interface BandBlocksInput {
 }
 
 /** The footprints of the band in the game: those outside the edge, off the map tiles, in the band and within MASS_END_KM. */
-export function placeFootprints(b: BandBlocksInput, list: readonly { ring: P2[]; tags: { height?: string; levels?: string }; type: string }[], r2g: (p: readonly [number, number]) => [number, number], direct: (p: readonly [number, number]) => [number, number] | null): BandFootprint[] {
+export function placeFootprints(b: BandBlocksInput, list: readonly { ring: P2[]; tags: { height?: string; levels?: string }; type: string }[], r2g: (p: readonly [number, number]) => [number, number], direct: (p: readonly [number, number]) => [number, number] | null, skip: (real: P2) => boolean = () => false): BandFootprint[] {
   const out: BandFootprint[] = [];
   for (const f of list) {
     const ck = centroid(f.ring);
+    // (P2-1021) a rim mark's footprints: the rim draws them at the mark's bearing
+    if (skip(ck)) continue;
     const cg = r2g(ck);
     const past = pastEdgeKm(cg, b.polygon);
     const zone = zoneOf(past);

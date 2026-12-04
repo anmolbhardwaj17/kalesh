@@ -31,6 +31,10 @@
 ##                      difference), medianPairStep, size}.
 ##   {bandview: true}   (P2-1020) the backdrop band blocks in the camera's view: {band, mass, cards, tris, draws} (the
 ##                      triangles and draws of the band shells, massing cells and cards whose boxes meet the frustum).
+##   {rimmarks: true}   (P2-1021) the skyline rim and its marks: {rim: far ring info rim, view (band_in_view: rim
+##                      triangles and draws in view), marks: [{id, drawnBy, rim (1 when the rim draws it and is shown),
+##                      nodes (shown nodes with that landmark id: far silhouettes, kits, the infra kit), drawn (the sum),
+##                      pos, groundY}]}: a mark is drawn once.
 ##   {watch: true, everyS: 1, radius}  samples itself every everyS of sim from the game's own frame (no hook round
 ##                      trip per sample: a call a second during city_lod_140's recording landed a frame over 33 ms);
 ##                      {watch: false} stops and answers {samples: [{t, drawn, noLod, noLodBase, cut, cutBase, tiles,
@@ -66,6 +70,8 @@ static func run(city: Node, o: Dictionary) -> Dictionary:
 		if far == null:
 			return {"ok": false, "error": "city(lod, bandview): no far ring in this world"}
 		return {"ok": true, "result": far.call("band_in_view")}
+	if o.has("rimmarks"):
+		return _rim_marks(city, far)
 	var folder: String = city.index.layers
 	if _cal.get("folder", "") != folder:
 		_cal = {"folder": folder, "counts": _counts(folder)}
@@ -390,3 +396,23 @@ static func _edge_luma(city: Node, pairs: Array, r: int) -> Dictionary:
 	return {"ok": true, "result": {"pairs": pairs.size(), "used": n, "inside": snappedf(si / n, 0.001) if n > 0 else -1.0,
 		"outside": snappedf(so / n, 0.001) if n > 0 else -1.0, "step": snappedf(absf(si - so) / n, 0.001) if n > 0 else -1.0,
 		"medianPairStep": snappedf(steps[n / 2], 0.001) if n > 0 else -1.0, "size": [w, h]}}
+
+
+## (P2-1021) How many times each skyline mark of the rim is drawn (far_rim.gd: once).
+static func _rim_marks(city: Node, far: Node3D) -> Dictionary:
+	if far == null:
+		return {"ok": false, "error": "city(lod, rimmarks): no far ring in this world"}
+	var info: Dictionary = far.call("info")
+	var rim_on: bool = far.get("rim") != null and (far.get("rim") as Node3D).is_visible_in_tree()
+	var marks: Array = []
+	var meta: Dictionary = far.get("meta")
+	var nodes := city.find_children("*", "GeometryInstance3D", true, false)
+	for k: Variant in ((meta.get("rim", {}) as Dictionary).get("marks", []) as Array):
+		var id := str(k.id)
+		var n := 0
+		for g: Node in nodes:
+			if str(g.get_meta("landmark", "")) == id and (g as Node3D).is_visible_in_tree():
+				n += 1
+		var r := 1 if (rim_on and str(k.drawnBy) == "rim") else 0
+		marks.append({"id": id, "drawnBy": str(k.drawnBy), "rim": r, "nodes": n, "drawn": r + n, "pos": k.pos, "groundY": float(k.get("groundY", 0.0))})
+	return {"ok": true, "result": {"rim": info.get("rim", {}), "view": far.call("band_in_view"), "marks": marks}}
