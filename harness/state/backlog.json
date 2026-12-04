@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-04T08:18:32.977Z",
+  "updated": "2026-12-04T08:19:06.786Z",
   "phases": [
     {
       "id": "P0",
@@ -36515,7 +36515,8 @@
         "maphealth and the bake gates report no new problem against the last report (the two summaries are pasted)"
       ],
       "deps": [
-        "P2-207"
+        "P2-207",
+        "P2-1017"
       ],
       "agent": "builder",
       "priority": 2,
