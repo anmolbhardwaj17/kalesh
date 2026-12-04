@@ -8,7 +8,7 @@
 ## that stands or crawls. Kinematic: the player, and a vehicle nobody drives (traffic_player.gd), are bodies the agents
 ## wait for and pass, never ones they push; each body carries a kinematic box the player's vehicle and the player on
 ## foot hit (traffic_solid.gd, P2-292).
-## Two ways to run it:
+## Three ways to run it (the live ring, P2-958: traffic_live.gd, round the player outside the zones, --traffic-ring=on):
 ##   a zone (traffic_zone.gd, game/data/traffic/zones.json): flows through a street by the light of the day, with
 ##     signals; started by start({zone}) or by itself when the player comes near (game arg --traffic=on, the default
 ##     outside harness runs; --traffic=off never);
@@ -27,6 +27,7 @@ const Zone := preload("res://ai/traffic_zone.gd")
 const Signals := preload("res://ai/traffic_signals.gd")
 const Habits := preload("res://ai/traffic_habits.gd")
 const Ring := preload("res://ai/traffic_ring.gd")
+const Live := preload("res://ai/traffic_live.gd")
 const Audit := preload("res://ai/traffic_audit.gd")
 const Solid := preload("res://ai/traffic_solid.gd")
 const PlayerBodies := preload("res://ai/traffic_player.gd")
@@ -69,6 +70,8 @@ var signals: Node3D = null
 var riders: Node3D = null
 ## Zones start by themselves near the player (--traffic=on; the default outside --verify).
 var auto := false
+## (P2-958) The live ring round the player on every tile outside the zones (traffic_live.gd): --traffic-ring=on.
+var live_on := false
 ## Delivered vehicle models in use by asset id: count of agents (info().models).
 var models_used := {}
 var rng := RandomNumberGenerator.new()
@@ -101,6 +104,7 @@ func setup(lanes_system: RefCounted, world: Node = null) -> void:
 		riders = Riders.new()
 		riders.city = world
 		add_child(riders)
+	live_on = world != null and "--traffic-ring=on" in args
 	auto = world != null and ("--traffic=on" in args or (not "--traffic=off" in args and not "--verify" in args and not "--grey" in args))
 
 
@@ -131,6 +135,8 @@ func start(o: Dictionary) -> Dictionary:
 		running = true
 		audit["filled"] = z.fill(_focus())
 		return info()
+	if bool(o.get("live", false)):
+		return Live.begin(self, o)
 	opts = {"count": int(o.get("count", 24)), "radius": float(o.get("radius", 220.0)), "seed": int(o.get("seed", 7)),
 		"mix": o.get("mix", {"car": 0.4, "auto": 0.3, "two_wheeler": 0.3}),
 		# P2-054 perf probe: "parked" draws every body with the parked mesh (LOD1 base), as 60 parked vehicles would
@@ -261,7 +267,7 @@ func info(with_agents := true) -> Dictionary:
 				"s": a.get("s", 0.0), "len": p.get("length", 0.0), "wait": a.get("wait", 0.0), "from": a.get("from", ""),
 				"rider": is_instance_valid(a.node) and bool((a.node as Node).get_meta("rider", false))})
 	return {"on": running, "auto": auto, "count": agents.size(), "agents": list, "audit": audit, "models": models_used, "overlaps": overlaps(),
-		"zone": zone.info(now) if zone != null else null, "signals": signals.info(), "indicators": Indicators.info(self), "riders": riders.info() if riders != null else {},
+		"zone": zone.info(now) if zone != null else null, "live": Live.info(self) if opts.has("live") else null, "signals": signals.info(), "indicators": Indicators.info(self), "riders": riders.info() if riders != null else {},
 		"cost": {"tickMs": snappedf(float(_cost.us) / maxf(1.0, float(_cost.n)) / 1000.0, 0.001), "tickMsMax": snappedf(float(_cost.max) / 1000.0, 0.001), "ticks": _cost.n}}
 
 
@@ -284,7 +290,7 @@ func _tick(dt: float) -> void:
 		return
 	now = _now()
 	signals.step(dt, now)
-	if auto:
+	if auto or live_on:
 		_auto(dt)
 	if not running:
 		if riders != null:
@@ -319,14 +325,14 @@ func _tick(dt: float) -> void:
 	var tick := int(audit.ticks)
 	for i in n:
 		var a: Dictionary = agents[i]
-		if zone == null:
+		if zone == null and not opts.has("live"):
 			# the ring: every agent looks and moves every tick
 			if _think(a, i, dt, focus):
 				_move(a, i, dt)
 			Ring.after_step(self, a, focus)
 		else:
-			# a zone: an agent far from the player takes one long step every FAR_EVERY ticks and looks at every second
-			# one; a near one moves every tick and looks every THINK ticks (the room an agent saw shrinks by what it
+			# a zone or the live ring: an agent far from the player takes one long step every FAR_EVERY ticks and looks
+			# at every second one; a near one moves every tick and looks every THINK ticks (the room an agent saw shrinks by what it
 			# drives in between, so it never runs into what it saw)
 			var turn := tick + int(a.id)
 			if bool(a.far):
@@ -348,6 +354,8 @@ func _tick(dt: float) -> void:
 				keep.append(a)
 		agents = keep
 		_dirty = true
+	if opts.has("live"):
+		Live.step(self, dt, focus)
 	if tick % OVERLAP_EVERY == 0:
 		Audit.overlaps(self, n)
 		Audit.slides(self, n)
@@ -397,7 +405,7 @@ func _think(a: Dictionary, i: int, dt: float, focus: Vector3) -> bool:
 	a["free"] = minf(free, hold + GAP_M)
 	a["cruise"] = cruise
 	if zone == null:
-		return not Ring.stuck(self, a, focus)
+		return Live.looked(self, a, focus) if opts.has("live") else not Ring.stuck(self, a, focus)
 	a["far"] = Vector2((a.p as Vector3).x - focus.x, (a.p as Vector3).z - focus.z).length() > FAR_M
 	Audit.agent(self, a, p)
 	Habits.step(self, a, i, p, dt, int(fr.y), cruise, float(a.free) - GAP_M < maxf(2.0, cruise * HEADWAY_S + 2.0))
@@ -477,7 +485,7 @@ func _gap_ahead(a: Dictionary, i: int, p: Dictionary) -> float:
 ## The piece an agent takes after `p`: one its mode may use. In a zone the zone's turn weights (through, unless its
 ## data says more); in the ring straight ahead three times as likely as a turn. "" when none is loaded and open to it.
 func choose_next(a: Dictionary, p: Dictionary) -> String:
-	return next_for(a.k, p, str(a.mode))
+	return Live.next_of(self, a, p) if opts.has("live") else next_for(a.k, p, str(a.mode))
 
 
 func next_for(k: Dictionary, p: Dictionary, mode := "") -> String:
@@ -516,7 +524,10 @@ func next_for(k: Dictionary, p: Dictionary, mode := "") -> String:
 ## it out.
 func lost(a: Dictionary, why: String) -> void:
 	if zone == null:
-		Ring.put_down(self, a)
+		if opts.has("live"):
+			Live.lost(self, a, why)
+		else:
+			Ring.put_down(self, a)
 		return
 	a["dead"] = true
 	a.vis = false
@@ -574,22 +585,9 @@ func place(a: Dictionary, p: Dictionary) -> void:
 
 func _auto(dt: float) -> void:
 	_acc += dt
-	if _acc < 1.0 or (running and zone == null):
-		return
-	_acc = 0.0
-	var focus := _focus()
-	var off: Array = city.index.raw.get("offset", [0.0, 0.0]) if city != null else [0.0, 0.0]
-	if zone != null:
-		if Vector2(focus.x - zone.centre.x, focus.z - zone.centre.z).length() > float(zone.d.get("sleep_m", 700.0)):
-			stop()
-		return
-	Bodies.early(self)
-	for id: String in Zone.zones():
-		var z: Dictionary = Zone.zones()[id]
-		var c := Zone.km_world(z.centre_km, Vector2(float(off[0]), float(off[1])))
-		if Vector2(focus.x - c.x, focus.z - c.z).length() < float(z.get("activate_m", 420.0)) and not lanes.near(c.x, c.z, 60.0).is_empty():
-			start({"zone": id, "seed": 7})
-			return
+	if _acc >= 1.0:
+		_acc = 0.0
+		Live.auto_step(self)
 
 
 ## True when a point is within `reach` metres of the camera and inside what it sees.

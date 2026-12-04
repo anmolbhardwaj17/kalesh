@@ -1,0 +1,70 @@
+// P2-958 (W8 of the 2026-12-03 world plan): the live traffic ring round the player (game/ai/traffic_live.gd, data
+// game/data/traffic/ring.json), switched on by the game arg --traffic-ring=on (query traffic-ring=on). The player
+// starts at a spawn pin (params.pin: cp_inner_circle, the CP arc; ito_flyover_south, the Ring Road; kashmere_gate_isbt, by a
+// main road of the frame) and
+// plays with real inputs only: the handbrake on, it stands and watches. Nothing is started by hook:
+// the game starts the ring itself. Every 2 s of sim: the traffic vehicles the camera sees (traffic('view'), frustum,
+// reach 120 m, clear ray) and the ones of them moving. Pass: the median of moving vehicles in view 5 to 20 over the
+// watch; agents were put down and taken out, none of them in sight (audit popIn 0, popOut 0); no agent stood on a
+// junction path for 60 s (live.junctionMaxS); no agent on a piece its mode may not use; no body inside one going its
+// way by over 0.3 m (opposite ways brushing at a junction mouth is reported). Printed: the ring's target and alive
+// count, put down by road class and on frame pieces, the traffic tick ms and the frame (perf) with the machine load. Shots <shot>_a mid watch and <shot>_b at the end.
+// params: {pin, shot, settle (s, 35), watch (s, 90), reach (m, 120)}
+const S = window.__sim;
+const D = S.D;
+const P = window.__scriptParams || {};
+const pin = P.pin || 'cp_inner_circle';
+const shot = P.shot || `traffic_ring_${pin}`;
+const settle = P.settle ?? 35;
+const watch = P.watch ?? 90;
+const reach = P.reach ?? 120;
+await S.until(() => D.state().world && D.state().world.ready, { sim: 20, label: 'the city ring is attached' });
+if (D.state().world.spawn.pin !== pin) return S.failed(`started at ${D.state().world.spawn.pin}, not ${pin}`);
+// the game starts the live ring by itself within a second (traffic.gd _auto)
+let on = null;
+for (let k = 0; k < 10 && !on; k++) { const i = await D.traffic('stats'); if (i.on && i.live) on = i; else await S.waitSim(1); }
+if (!on) return S.failed('the live ring did not start within 10 s of sim (is the query traffic-ring=on?)');
+// real inputs: the handbrake on for the whole watch (the parked vehicle neither rolls nor creeps into a junction)
+await D.input('handbrake', true);
+await S.waitSim(settle);
+const s0 = await D.traffic('stats');
+S.log('settled', { under: s0.live.under, frame: s0.live.frame, target: s0.live.target, alive: s0.live.alive, pieces: s0.live.pieces, byClass: s0.live.byClass, putDown: s0.audit.putDown, popIn: s0.audit.popIn, popOut: s0.audit.popOut });
+const rolling = [];
+const seen = [];
+const load0 = window.__hostLoad ? window.__hostLoad() : null;
+for (let t = 0; t < watch; t += 2) {
+  await S.waitSim(2);
+  const v = await D.traffic('view', { reach });
+  rolling.push(v.rolling);
+  seen.push(v.inView);
+  if (t === Math.round(watch / 2 / 2) * 2) await S.shot(`${shot}_a`);
+}
+const perf = await D.perf(2000);
+const load1 = window.__hostLoad ? window.__hostLoad() : null;
+await S.shot(`${shot}_b`);
+await D.input('handbrake', false);
+const info = await D.traffic('stats');
+const au = info.audit;
+const live = info.live;
+const med = (xs) => { const s = [...xs].sort((a, b) => a - b); return s[Math.floor(s.length / 2)]; };
+const row = {
+  pin, movingInView: { median: med(rolling), min: Math.min(...rolling), max: Math.max(...rolling) }, inView: { median: med(seen), max: Math.max(...seen) },
+  target: live.target, alive: live.alive, pieces: live.pieces, byClass: live.byClass, putDown: au.putDown, despawned: au.despawned,
+  popIn: au.popIn, popOut: au.popOut, heldAtEnd: live.held, junctionMaxS: live.junctionMaxS, junctionAt: live.junctionAt, junctionWhy: live.junctionWhy, under: live.under, frame: live.frame,
+  bad: au.bad, overlapMax: au.overlapMax, overlapTicks: au.overlapTicks, overlapList: (au.overlapList || []).slice(0, 4), kinds: au.kinds,
+  cost: { tickMs: info.cost.tickMs, tickMsMax: info.cost.tickMsMax, frameP50: perf?.frameMs?.p50, frameP95: perf?.frameMs?.p95, drawCalls: perf?.drawCalls, load: [load0?.avg1, load1?.avg1], cores: load1?.cores },
+};
+S.log('traffic ring', row);
+const problems = [];
+if (!(row.movingInView.median >= 5 && row.movingInView.median <= 20)) problems.push(`median moving vehicles in view ${row.movingInView.median}, not 5 to 20 (samples ${rolling.join(' ')})`);
+const gone = Object.values(au.despawned || {}).reduce((a, b) => a + b, 0);
+if (!(au.putDown > live.target && gone > 0)) problems.push(`the ring did not turn over (put down ${au.putDown}, taken out ${gone}, target ${live.target})`);
+if (au.popIn !== 0 || au.popOut !== 0) problems.push(`agents came or went in sight (popIn ${au.popIn}, popOut ${au.popOut})`);
+if (!(live.junctionMaxS < 60)) problems.push(`an agent stood ${live.junctionMaxS} s on junction path ${live.junctionAt}`);
+if (au.bad !== 0) problems.push(`${au.bad} agent ticks on pieces their mode may not use`);
+// a body inside another going its way (a rear end: the following logic) fails; two going opposite ways brushing on a
+// junction path's mouth is the lane geometry's (reported, the lane model's follow-up)
+const sameWay = (au.overlapList || []).filter((o) => o.m > 0.3 && o.head && (o.head[0][0] * o.head[1][0] + o.head[0][1] * o.head[1][1]) > -0.5);
+if (sameWay.length) problems.push(`bodies going the same way inside each other by ${Math.max(...sameWay.map((o) => o.m))} m (${sameWay[0].a} and ${sameWay[0].b} on ${sameWay[0].piece})`);
+if (problems.length) return S.failed(problems.join('; '));
+return S.ok(row);
