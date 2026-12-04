@@ -2925,3 +2925,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-04 16:40 mentor message mmx8vtruj handled (triage answer): Confirmed. The stop point is in decisions.md and in my notes, so it survives a restart.
 - 2026-12-04 17:09 [P2-1026] added: Composite streaming step p99 over 0.85 ms in stream_far_200 (0.862 to 0.903 quiet) (type bug)
 - 2026-12-04 17:09 [P2-1027] added: Far city boot cost: the far city adds 0.2 to 0.66 s to the city load (type bug)
+- 2026-12-04 17:10 [P2-1026] tagged: lane world, look false
