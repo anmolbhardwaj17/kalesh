@@ -17,6 +17,9 @@ const KITS := "res://world/kits/kits.json"
 const KIT_TEX := "res://world/kits/textures/"
 ## (P2-1017) the composite city's folder and its layers folder (CITY_DIR, PILOT_DIR)
 const CityIndex := preload("res://world/streaming/city_index.gd")
+## (P2-1024) the wear decals' atlas folders (wear_decals.gd WALL_DIR and GROUND_DIR; test_room_image_cache.gd keeps them
+## in step)
+const WEAR_DIRS := ["res://assets/decals/wall/", "res://assets/decals/ground/"]
 ## Longest wait for the loads before the city starts anyway (its own loads then finish them).
 const WAIT_MS := 8000
 
@@ -68,6 +71,11 @@ static func paths_for(dir: String) -> PackedStringArray:
 		for kit: String in pl:
 			out.append(KIT_TEX + kit + "_signs_" + str((pl[kit] as Dictionary).get("suffix", "")) + ".png")
 	out.append(KIT_TEX + "kit_noise.png")
+	# (P2-1024) the wear decal atlases (wear_decals.gd WALL_DIR, GROUND_DIR): the golden street's first marks loaded them
+	# on the main thread (0.25 s of the Chowk boot's last tick)
+	for d: String in WEAR_DIRS:
+		for f: String in ["albedo.webp", "normal.webp", "orm.webp"]:
+			out.append(d + f)
 	return PackedStringArray(Array(out).filter(func(p: String) -> bool: return ResourceLoader.exists(p)))
 
 
