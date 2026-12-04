@@ -2891,3 +2891,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-04 13:46 [P2-1019] added: Backdrop band ground: the ring past the map edge with a ground class map and the river running on (type map)
 - 2026-12-04 13:46 [P2-1020] added: Backdrop band blocks: the real blocks past the edge as grey shells to 600 m and massing to 3 km (type map)
 - 2026-12-04 13:46 [P2-1021] added: Skyline rim past the band: silhouettes at 3 to 5 km and the skyline marks at their real bearings (type map)
+- 2026-12-04 13:46 [P2-1022] added: Ghazipur landfill seen from afar: its real height, bearing and ids, with circling birds and smoke (type map)
