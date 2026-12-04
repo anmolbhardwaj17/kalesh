@@ -2329,6 +2329,18 @@
         "by": "orchestrator",
         "note": "Mode ONE BUILDER AT A TIME (USAGE LIMIT) on: CP trial builder stopped and P2-1010 parked as WIP; one builder at a time, world lane first then Blender road props, until Anmol says to add more (CLAUDE.md Modes, decisions.md 2026-12-04)"
       }
+    },
+    {
+      "id": "RP-179",
+      "msg": "mmx8vte6n",
+      "text": "ok then i want the tasks to stop after 1023 task id",
+      "at": "2026-12-04T11:09:59.651Z",
+      "status": "done",
+      "done": {
+        "at": "2026-12-04T11:09:59.651Z",
+        "by": "orchestrator",
+        "note": "Stop point set: after P2-1023 merges, no new builder starts (decisions.md 2026-12-04)"
+      }
     }
   ]
 }

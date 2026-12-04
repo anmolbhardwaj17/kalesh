@@ -2920,3 +2920,5 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-04 16:13 [P2-1006] start (attempt 1): Frame line remeasure in a quiet window (load 4 or less), before the owner's line call
 - 2026-12-04 16:37 mentor message mmx8vqkvx handled (triage answer): One builder runs: P2-1006 plus P2-621, the quiet window perf remeasure. Next: P2-1019 backdrop band ground, P2-1020 backdrop band blocks, P2-1021 skyline rim.
 - 2026-12-04 16:39 mentor message mmx8vs4w2 handled (triage answer): Backdrop work: P2-1019 to P2-1023 (split of P2-039), built on the far ring (P2-554, P2-692, perf in P2-621); close neighbours P2-688, P2-476, P2-558, P2-555; edge exits P7-012 and P8-009.
+- 2026-12-04 16:39 replan RP-179 from note mmx8vte6n: applied: Stop point set: after P2-1023 merges, no new builder starts (decisions.md 2026-12-04)
+- 2026-12-04 16:39 mentor message mmx8vte6n handled (triage direction): Will finish the running perf remeasure, then P2-1019 to P2-1023 in order, then stop and start nothing new until you say go.
