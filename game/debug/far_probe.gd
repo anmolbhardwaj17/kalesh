@@ -35,6 +35,10 @@
 ##                      triangles and draws in view), marks: [{id, drawnBy, rim (1 when the rim draws it and is shown),
 ##                      nodes (shown nodes with that landmark id: far silhouettes, kits, the infra kit), drawn (the sum),
 ##                      pos, groundY}]}: a mark is drawn once.
+##   {lights: {near: [x, z], r: 3000, n: 8}}  (P2-1023) the band's night lights (far_lights.gd): far ring info lights
+##                      ({loaded, count, moving, bytes, shown, night, t, draws, tris}) and `cars`: the first n moving
+##                      lights within r metres of near, [index, x, y, z] where they are drawn now (two calls 1 s apart
+##                      show them move).
 ##   {watch: true, everyS: 1, radius}  samples itself every everyS of sim from the game's own frame (no hook round
 ##                      trip per sample: a call a second during city_lod_140's recording landed a frame over 33 ms);
 ##                      {watch: false} stops and answers {samples: [{t, drawn, noLod, noLodBase, cut, cutBase, tiles,
@@ -72,6 +76,12 @@ static func run(city: Node, o: Dictionary) -> Dictionary:
 		return {"ok": true, "result": far.call("band_in_view")}
 	if o.has("rimmarks"):
 		return _rim_marks(city, far)
+	if o.has("lights"):
+		var lt: Variant = far.get("lights") if far != null else null
+		if lt == null:
+			return {"ok": false, "error": "city(lod, lights): no band lights in this world (npm run farlod:city, or --style-off=farlights)"}
+		var lo: Dictionary = o.lights if o.lights is Dictionary else {}
+		return {"ok": true, "result": {"lights": lt.call("info"), "cars": lt.call("sample", lo.get("near"), float(lo.get("r", 3000.0)), int(lo.get("n", 8)))}}
 	var folder: String = city.index.layers
 	if _cal.get("folder", "") != folder:
 		_cal = {"folder": folder, "counts": _counts(folder)}

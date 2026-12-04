@@ -23,8 +23,10 @@ import { CLASS_NAMES, CLASS_SAND, CLASS_WATER, ClassGrid, classOfAreas, extended
 import type { EdgeRing } from './ring.ts';
 import { bandCells, bandMesh, boundarySegments, classSample, coverage, drawnClass, riverJoin, toKm, toWorld } from './band.ts';
 import type { BandInput, Frame } from './band.ts';
-import { readRingBridges, readRingBuildings } from '../sources/ringbuildings.ts';
-import { AREA_TYPES, AREA_TYPE_NAMES, BAND_SPEC, CARD_KM, MASS_END_KM, MASS_SPEC, SHELL_KM, TypeGrid, bandBlockMesh, blockCoverage, bridgeDecks, cardMesh, deckMesh, extendedRealToGame, massBlocks, massCells, placeFootprints, shellBlocks } from './bandblocks.ts';
+import { readRingBridges, readRingBuildings, readRingRoads } from '../sources/ringbuildings.ts';
+import { buildLights, encodeKLT1 } from './lights.ts';
+import type { LightRoadIn } from './lights.ts';
+import { AREA_TYPES, AREA_TYPE_NAMES, BAND_SPEC, CARD_KM, DECK_TOP_M, MASS_END_KM, MASS_SPEC, SHELL_KM, TypeGrid, bandBlockMesh, blockCoverage, bridgeDecks, cardMesh, deckMesh, extendedRealToGame, massBlocks, massCells, placeFootprints, shellBlocks } from './bandblocks.ts';
 import type { Deck } from './bandblocks.ts';
 import { bucketRgb, colourBucket, emptyMesh } from './farlod.ts';
 import { bakeRim, rimMarks, rimSkip } from './rimbake.ts';
@@ -229,6 +231,8 @@ async function main(): Promise<void> {
   let bandBlocks: Record<string, unknown> | null = null;
   // (P2-1021) the skyline rim past the band: one mesh, rim.kfl
   let rimEntry: Record<string, unknown> | null = null;
+  // (P2-1023) the band's night lights: one MultiMesh buffer, lights.klt
+  let lightsEntry: Record<string, unknown> | null = null;
   const offset = (index as unknown as { offset?: [number, number] }).offset;
   if (composite && offset) {
     const tb = Date.now();
@@ -420,6 +424,31 @@ async function main(): Promise<void> {
       });
       write('rim.kfl', r.bytes);
       rimEntry = r.entry;
+      // (P2-1023) the band's road lamps, the moving car lights of its highways and the runway approach lights
+      const tl = Date.now();
+      const roadsIn: LightRoadIn[] = [];
+      let seed = 1;
+      for (const rd of readRingRoads(ROOT)) {
+        const cls = rd.tags.highway;
+        if (!cls) continue;
+        const line = rd.line.map((q) => toWorld(frame, r2g(q)));
+        const lanes = Number.parseInt(rd.tags.lanes ?? '', 10);
+        const oneway = rd.tags.oneway === 'yes' || cls === 'motorway' || cls.endsWith('_link');
+        roadsIn.push({ line, cls, oneway, lanes: Number.isFinite(lanes) && lanes > 0 ? lanes : cls === 'motorway' || cls === 'trunk' ? (oneway ? 3 : 4) : 2, bridge: rd.tags.bridge !== undefined && rd.tags.bridge !== 'no', seed: seed++ });
+      }
+      const ap = (edgeDoc as unknown as { airport?: { runways?: { ref: string; a: [number, number]; b: [number, number] }[] } }).airport;
+      // the threshold of a landing from the west (the runway's west end `b`), the lights out away from `a`
+      const runways = (ap?.runways ?? []).map((rw) => ({ a: toWorld(frame, rw.b), b: toWorld(frame, rw.a) }));
+      const li = buildLights({
+        frame, polygon: edgeDoc.polygon, inBand: (x, z) => drawnClass(bc, SKY_CELL, x, z) !== 0, groundY: skirtY,
+        overWater: (x, z) => { const c = cg.at(ext(toKm(frame, x, z))); return c === CLASS_WATER || c === CLASS_SAND; }, deckM: DECK_TOP_M,
+      }, roadsIn, runways);
+      if (li.count > 0) {
+        const bytes = encodeKLT1(li.buf);
+        write('lights.klt', bytes);
+        lightsEntry = { _doc: 'P2-1023: the band\'s night lights (tools/bake/lod/lights.ts): one MultiMesh buffer (lights.klt, KLT1), one draw call: road lamps of the main roads past the edge, the moving head and tail lights of its motorways and trunk roads, the runway approach lights of the climb-out wedges.', bytes: bytes.length, count: li.count, lamps: li.lamps, cars: li.cars, runway: li.runway, carKm: li.carKm, byClass: li.byClass };
+      }
+      console.log(`band lights: ${li.count} sprites (lamps ${li.lamps} ${JSON.stringify(li.byClass)}, cars ${li.cars} on ${li.carKm} km of carriageway, runway ${li.runway}) from ${roadsIn.length} OSM roads; ${((Date.now() - tl) / 1000).toFixed(1)} s`);
     }
     band = {
       _doc: 'P2-1019: the backdrop band of edge.json ring (tools/bake/lod/band.ts, ring.ts): per part the ring area, the share of it a skirt cell or a map tile covers and the worst corner past the outer rim; the class at 500 fixed points against OSM; the river along the map edge (metres of boundary); the warp past its data (held shift along rays from India Gate) and its smallest Jacobian determinant.',
@@ -465,6 +494,7 @@ async function main(): Promise<void> {
     bandCards,
     bandBlocks,
     rim: rimEntry,
+    lights: lightsEntry,
   };
   fs.writeFileSync(path.join(out, 'index.json'), JSON.stringify(doc) + '\n');
   console.log(`far rings: ${Object.keys(shells).length} shell tiles, ${shellTris} triangles, ${(shellBytes / 1048576).toFixed(1)} MB; ${Object.keys(sky).length} skyline cells, ${skyTris} triangles, ${(skyBytes / 1048576).toFixed(1)} MB; ${Object.keys(skirt).length} skirt cells, ${skirtTris} triangles, ${(skirtBytes / 1048576).toFixed(1)} MB; lodHash ${lodHash}; ${((Date.now() - t0) / 1000).toFixed(1)} s`);

@@ -94,3 +94,45 @@ export function readRingBridges(root: string, log: (s: string) => void = console
   }
   return list;
 }
+
+export interface RingRoad {
+  /** the way's line, real km */
+  line: [number, number][];
+  tags: { highway?: string; aeroway?: string; oneway?: string; lanes?: string; ref?: string; bridge?: string };
+}
+
+/**
+ * (P2-1023) The main roads (motorway to secondary, with their links) and the runways of the band's cut, as real km
+ * lines: the band's road light sprites and moving car lights, the runway lights of the climb-out wedges (ROAD_RULES
+ * 19.3, 19.6). Cached like the footprints.
+ */
+export function readRingRoads(root: string, log: (s: string) => void = console.log): RingRoad[] {
+  readRingAreas(root, log);
+  const cut = path.join(root, 'data', 'frame', 'osm', 'ring.osm.pbf');
+  const derDir = path.join(root, 'data', 'frame', 'derived');
+  const out = path.join(derDir, 'ring_roads.geojsonseq');
+  const keyFile = path.join(derDir, 'ring_roads.key');
+  const key = `ring.osm.pbf ${fs.statSync(cut).size} v1`;
+  if (!fs.existsSync(out) || !fs.existsSync(keyFile) || fs.readFileSync(keyFile, 'utf8') !== key) {
+    const osmium = (...args: string[]): void => { execFileSync('osmium', args, { stdio: ['ignore', 'pipe', 'inherit'], maxBuffer: 1 << 28 }); };
+    const tmp = path.join(derDir, 'ring_roads.osm.pbf');
+    osmium('tags-filter', cut, 'w/highway=motorway,motorway_link,trunk,trunk_link,primary,primary_link,secondary', 'w/aeroway=runway', '--overwrite', '-o', tmp);
+    osmium('export', tmp, '--geometry-types=linestring', '-f', 'geojsonseq', '-x', 'print_record_separator=false', '--overwrite', '-o', out);
+    fs.writeFileSync(keyFile, key);
+    log('ring roads: exported the main roads and runways of the band\'s cut');
+  }
+  const toKm = (c: number[]): [number, number] => {
+    const w = geoToWorld(c[1] as number, c[0] as number);
+    return [w.x / 1000, -w.z / 1000];
+  };
+  const list: RingRoad[] = [];
+  for (const line of fs.readFileSync(out, 'utf8').split('\n')) {
+    if (!line.trim()) continue;
+    const f = JSON.parse(line) as { geometry: { type: string; coordinates: number[][] }; properties: Record<string, string> };
+    const p = f.properties;
+    if (f.geometry.type !== 'LineString') continue;
+    if (!p.highway && !p.aeroway) continue;
+    list.push({ line: f.geometry.coordinates.map(toKm), tags: { highway: p.highway, aeroway: p.aeroway, oneway: p.oneway, lanes: p.lanes, ref: p.ref, bridge: p.bridge } });
+  }
+  return list;
+}

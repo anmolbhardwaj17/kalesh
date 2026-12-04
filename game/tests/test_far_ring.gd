@@ -6,6 +6,7 @@ extends RefCounted
 const FarRing := preload("res://world/systems/far_ring.gd")
 const RingPlan := preload("res://world/streaming/ring_plan.gd")
 const Check := preload("res://tests/check.gd")
+const FarLights := preload("res://world/lod/far_lights.gd")
 ## (P2-698) Far cells the threads test reads at once, and the meshes the main thread makes each frame meanwhile.
 const READS := 96
 const MAIN_PER_FRAME := 300
@@ -95,6 +96,36 @@ func test_kfl1_refuses_bad_files() -> void:
 	bad_version.encode_u32(4, 2)
 	t.ok(FarRing.read_kfl1(bad_version).has("error"), "a wrong version is refused")
 	t.ok(FarRing.read_kfl1(b.slice(0, b.size() - 4)).has("error"), "a short file is refused")
+
+
+## (P2-1023) Two lights as tools/bake/lod/lights.ts writes them: a still lamp of size 2.6 at (10, 12, -20) and a car on
+## a 100 m chunk east from (0, 1, 0) at 20 m/s and phase 0.25.
+static func _lights_bytes() -> PackedByteArray:
+	var f := PackedFloat32Array([2.6, 0, 0, 10, 0, 2.6, 0, 12, 0, 0, 2.6, -20, 1, 0.87, 0.7, 1, 0, 0, 0, 0,
+		1.4, 0, 0, 0, 0, 1.4, 0, 1, 0, 0, 1.4, 0, 1, 1, 1, 1, 100, 0, 0, 20.25])
+	var b := PackedByteArray([0x4b, 0x4c, 0x54, 0x31])
+	b.resize(16)
+	b.encode_u32(4, 1)
+	b.encode_u32(8, 2)
+	b.encode_u32(12, 20)
+	b.append_array(f.to_byte_array())
+	return b
+
+
+func test_lights_read_and_move() -> void:
+	var r := FarLights.read_klt1(_lights_bytes())
+	t.ok(not r.has("error") and int(r.get("count", 0)) == 2, "a KLT1 file of two lights reads (%s)" % r.get("error", ""))
+	if r.has("error"):
+		return
+	var f: PackedFloat32Array = r.floats
+	t.ok(FarLights.place_of(f, 0, 5.0) == Vector3(10, 12, -20) and not FarLights.moving(f, 0), "a lamp stays where it stands")
+	var a := FarLights.place_of(f, 1, 0.0)
+	var b := FarLights.place_of(f, 1, 1.0)
+	t.ok(FarLights.moving(f, 1) and a.is_equal_approx(Vector3(25, 1, 0)) and b.is_equal_approx(Vector3(45, 1, 0)), "a car runs its chunk at 20 m/s from its phase (%s, then %s 1 s later)" % [a, b])
+	t.ok(FarLights.place_of(f, 1, 4.0).is_equal_approx(Vector3(5, 1, 0)), "and loops back to the chunk's start")
+	var bad := _lights_bytes()
+	bad.encode_u32(8, 3)
+	t.ok(FarLights.read_klt1(bad).has("error"), "a wrong count is refused")
 
 
 func test_edge_and_rings() -> void:
