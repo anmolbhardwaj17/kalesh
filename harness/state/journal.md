@@ -2933,3 +2933,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-04 18:06 [P2-1019] partial: Acceptance 2 half met: the river join (0 m gap at exit_x4 and Yamuna south) cannot be measured until the inside channel exists (P2-555); every other line met (follow-up P2-555, lane world)
 - 2026-12-04 18:07 [P2-1020] start (attempt 1): Backdrop band blocks: the real blocks past the edge as grey shells to 600 m and massing to 3 km
 - 2026-12-04 18:44 [P2-1028] added: Backdrop band leftovers: roads painted in the band class map, the band blocks GPU cost rerun, the level-view sky count noise (type map)
+- 2026-12-04 18:44 [P2-1028] tagged: lane world, look false
