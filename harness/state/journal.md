@@ -2942,3 +2942,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-04 19:38 [P2-1022] skipped: Owner 2026-12-04: "ok we can leave ghazipur landfill". Parked in DEFERRED.md; the run goes P2-1021, P2-1023, then stop.
 - 2026-12-04 19:38 replan RP-180 from note mmx9275cz: applied: P2-1022 skipped and parked; stop plan P2-1021 then P2-1023
 - 2026-12-04 19:38 mentor message mmx9275cz handled (triage direction): P2-1022 skipped and parked in DEFERRED.md. Run now: P2-1021, then P2-1023, then stop.
+- 2026-12-04 19:38 mentor message mmx927h00 handled (triage answer): Noted: the landfill comes back when you ask; it is in the deferred register.
