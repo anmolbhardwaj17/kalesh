@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-04T04:00:38.613Z",
+  "updated": "2026-12-04T04:01:07.072Z",
   "phases": [
     {
       "id": "P0",
@@ -35119,7 +35119,9 @@
       "kind": "feature",
       "status": "doing",
       "attempts": 1,
-      "notes": [],
+      "notes": [
+        "Acceptance lines 4 to 6 come from the content template (dialogue) and do not apply: this is a photo board and size sheet with no lines or voice; read line 4 as 'every written file parses'. Kit boards P2-952 to P2-955 and P2-1002 likely carry the same template: check before each start."
+      ],
       "created": "2026-12-03T13:42:29.899Z",
       "type": "content",
       "order": 70,
