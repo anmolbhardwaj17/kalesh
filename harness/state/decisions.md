@@ -1380,3 +1380,6 @@ Decision: the intake writes a Blender-made model as `<kind>_baked.glb` next to t
 ## 2026-12-04 P2-1018: K7 sizes from the board
 - k7_retail_glass height 4 to 9 m (was 6 to 9): mall shop fronts are single height, about 4 m (K7-10, K7-12). k7_porte_cochere height 4.5 to 7 m (was 5 to 8): canopies are 4.5 to 6 m clear (K7-06, K7-07, K7-12). New descriptions for curtain wall, spandrel bay, podium panel and crown, same sizes.
 - Family sizes and colours unchanged: every reading falls inside the rows; no photo in calibrated light. The board test accepts CC BY 3.0 (Biswarup Ganguly photos).
+
+## 2026-12-04 World lane order after the kit boards
+- Roofs (P2-962) and light and air (P2-963) depend on CP trial tasks (P2-851, P2-853, P2-861), and the CP trial lane is paused under ONE BUILDER AT A TIME; the people ring (P2-960) waits on the P2-958 traffic partial chain. So the world lane takes far view next: P2-692 (far ring missing in the whole-map world), then P2-039 (backdrop ring). Roofs and light wait for the CP trial lane; the traffic chain (P2-1016) comes before the people ring.
