@@ -2879,3 +2879,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-04 11:54 [P2-1002] start (attempt 1): Photo boards and size sheets for kit families K7 glass tower and mall, K8 self built brick, K9 heritage wall and ruin
 - 2026-12-04 12:07 [P2-1017] added: city_chandni_walk load time 10.6 to 10.9 s, over the 10 s fail budget on main (type bug)
 - 2026-12-04 12:07 [P2-1017] tagged: lane world, look false
+- 2026-12-04 12:21 [P2-1018] added: Family kit K7 glass tower and mall: dated photo board and size sheet (type planner)
