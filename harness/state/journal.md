@@ -2878,3 +2878,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-04 11:54 [P2-955] done: K4 board in harness/design/families/K4.md: 12 dated Delhi photos (CC BY-SA, measure only; mostly Lodhi Colony, no free Kidwai Nagar photo found) with licence and source, 17 row size sheet in metres, 8 piece list with window bay first. Dialogue lines 4 to 6 did not apply. Verified: families.mjs --check current, files parse, no em dashes, full npm test green.
 - 2026-12-04 11:54 [P2-1002] start (attempt 1): Photo boards and size sheets for kit families K7 glass tower and mall, K8 self built brick, K9 heritage wall and ruin
 - 2026-12-04 12:07 [P2-1017] added: city_chandni_walk load time 10.6 to 10.9 s, over the 10 s fail budget on main (type bug)
+- 2026-12-04 12:07 [P2-1017] tagged: lane world, look false
