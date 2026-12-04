@@ -116,6 +116,7 @@ func setup(dir: String, build_landmarks := true) -> bool:
 	core = StreamCore.new()
 	core.name = "Stream"
 	core.setup(index)
+	StreamCore.BootProfile.part("index")
 	var ga: Node = (Engine.get_main_loop() as SceneTree).root.get_node_or_null("GameArgs")
 	grey = ga != null and bool(ga.get("grey"))
 	if grey:
@@ -142,21 +143,25 @@ func setup(dir: String, build_landmarks := true) -> bool:
 	Vegetation.set_hero_lawn(lawn, index.landmarks)
 	stand_ins["lawn"] = lawn
 	stand_ins["moat"] = Vegetation.moat_material(lawn)  # (P2-440 round 2) the moat's banks and bed rough grass
+	StreamCore.BootProfile.part("ground")
 	ground_roads = GroundRoads.new(self, stand_ins)
 	buildings = Buildings.new(self, stand_ins)
 	buildings.layers_dir = Buildings.Layers.source(dir, index.bake_hash)
 	colliders = Colliders.new(self)
 	lanes = Lanes.new()
 	var systems: Array = [ground_roads, buildings, colliders, lanes]
+	StreamCore.BootProfile.part("buildings")
 	# the infrastructure kits (P2-034): drawn from infra.json, the tiles' plain shapes stay colliders only
 	if not index.infra.is_empty():
 		infra = Infra.new(self, index.infra, dir, index.infra_store, index.infra_pilot, index.infra_lazy)
 		ground_roads.skip.append_array(GroundRoads.KIT_ENVELOPES)
 		systems.append(infra)
+	StreamCore.BootProfile.part("infra")
 	if not index.plots.is_empty():
 		plots = PlotDress.new(self, dir, index.plots, ground)
 		buildings.back_faces = index.plots.get("back_faces", [])
 		systems.append(plots)
+	StreamCore.BootProfile.part("plots")
 	# trees, shrubs and hedges (P2-037) from the committed planting of this bake; `--style-off=vegetation` leaves it out
 	var off := str(ga.get("style_off")) if ga != null else ""
 	if not Vegetation.load_index().is_empty() and index.count() > 50 and not "vegetation" in off.split(","):
@@ -164,11 +169,13 @@ func setup(dir: String, build_landmarks := true) -> bool:
 		# (P2-472) the composite city's frame tiles read the frame planting
 		vegetation.set_frame(index.sets, str(index.frame_bake_hash))
 		systems.append(vegetation)
+	StreamCore.BootProfile.part("vegetation")
 	# the street dressing by recipe (P2-013): `--style-off=recipes` leaves it out (the cost A/B)
 	var dress_index := Dressing.load_index(dir)
 	if not dress_index.is_empty() and not "recipes" in off.split(","):
 		dressing = Dressing.new(self, dir, dress_index)
 		systems.append(dressing)
+	StreamCore.BootProfile.part("dressing")
 	if not "studs" in off.split(","):  # the road studs (P2-640); `--style-off=studs` is the cost A/B
 		studs = StudDraw.new()
 		systems.append(RoadStuds.new(studs))
@@ -179,15 +186,21 @@ func setup(dir: String, build_landmarks := true) -> bool:
 	add_child(core)
 	if studs != null:
 		add_child(studs)
+	StreamCore.BootProfile.part("register")
 	landmarks = Landmarks.new()
 	landmarks.setup(index, build_landmarks)
 	add_child(landmarks)
+	StreamCore.BootProfile.part("landmarks")
 	if infra != null and build_landmarks:
 		Infra.skyline(self, index.infra_skyline, landmarks.haze)
+	StreamCore.BootProfile.part("skyline")
 	if build_landmarks and not "beacons" in off.split(","):  # the red lamps on tall structures (P2-442)
 		beacons = Beacons.attach(self, index.landmarks, index.infra_skyline if infra != null else [], str(index.composite_hash))
+	StreamCore.BootProfile.part("beacons")
 	load("res://world/infra/power_lines.gd").city(self, beacons, index, build_landmarks, off)  # HV lines, masts (P2-658)
+	StreamCore.BootProfile.part("power_lines")
 	_lane_systems(dir)
+	StreamCore.BootProfile.part("lane_systems")
 	if not "far" in off.split(","):
 		# (P2-554) the composite city's own far meshes cover the whole map (npm run farlod:city); the pilot's otherwise
 		var far: Node3D = null
@@ -198,8 +211,11 @@ func setup(dir: String, build_landmarks := true) -> bool:
 			far = FarRing.attach(self, FarRing.CITY_DIR, index.composite_hash, core)
 		if far == null:
 			FarRing.attach(self, dir, index.bake_hash, core, legacy)
+	StreamCore.BootProfile.part("far")
 	CityJoin.attach(self)
+	StreamCore.BootProfile.part("city_join")
 	LifeSystems.attach(self)
+	StreamCore.BootProfile.part("life")
 	StreamCore.BootProfile.lap("setup")
 	return true
 

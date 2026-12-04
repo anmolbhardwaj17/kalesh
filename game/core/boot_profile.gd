@@ -15,6 +15,9 @@ static var _done := {}
 static var _bursts: Array = []
 ## Engine ms of the first frame the game drew (GameArgs connects it at start), -1 before.
 static var _first_frame := -1
+## (P2-1017) [[name, ms]] of the steps inside a lap (the city setup's systems), each from the last step or lap
+static var _parts: Array = []
+static var _plast := 0
 
 
 ## Records the first drawn frame (RenderingServer.frame_post_draw, once).
@@ -28,8 +31,10 @@ static func start() -> int:
 	_laps = []
 	_done = {}
 	_bursts = []
+	_parts = []
 	_start = Time.get_ticks_msec()
 	_last = _start
+	_plast = _start
 	return _start
 
 
@@ -49,7 +54,16 @@ static func lap(name: String) -> int:
 	var now := Time.get_ticks_msec()
 	_laps.append([name, now - _last])
 	_last = now
+	_plast = now
 	return now
+
+
+## (P2-1017) Ends one step inside the running lap: the ms since the last step or lap under `name` (state().world.boot
+## parts). Main thread only.
+static func part(name: String) -> void:
+	var now := Time.get_ticks_msec()
+	_parts.append([name, now - _plast])
+	_plast = now
 
 
 ## Closes the profile at ready with the last lap (`rooms`) and the stream core's sums; returns the log suffix.
@@ -65,9 +79,12 @@ static func finish(core: Object) -> String:
 	var laps := {}
 	for l: Array in _laps:
 		laps[l[0]] = l[1]
-	_done = {"laps": laps, "startedAtMs": _start, "prepareMs": prep, "attachMs": attach, "baked": Baked.info(), "preload": load("res://core/boot_preload.gd").info(),
+	var parts := {}
+	for p: Array in _parts:
+		parts[p[0]] = int(parts.get(p[0], 0)) + int(p[1])
+	_done = {"laps": laps, "parts": parts, "startedAtMs": _start, "prepareMs": prep, "attachMs": attach, "baked": Baked.info(), "preload": load("res://core/boot_preload.gd").info(),
 		"firstFrameMs": _first_frame, "readyAtMs": Time.get_ticks_msec(), "framesDrawn": Engine.get_frames_drawn(), "pipelines": _pipelines(), "bursts": _bursts}
-	return " (boot: %s; prepare %s)" % [_join(laps, 0.0), _join(prep, 50.0)]
+	return " (boot: %s; setup %s; prepare %s)" % [_join(laps, 0.0), _join(parts, 100.0), _join(prep, 50.0)]
 
 
 ## What `state().world.boot` reports: {laps: {setup, first_ring, landmarks, rooms} ms, startedAtMs (engine ms at the
