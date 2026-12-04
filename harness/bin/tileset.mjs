@@ -343,6 +343,45 @@ export function writeExpected(checkout) {
   return doc;
 }
 
+// P2-692: the far ring a scenario's world draws. The city boots the set its query names (--tiles=full: the pilot alone,
+// --tiles=city or no arg: the composite when its index is there, as game_args.gd city_tiles), the composite falls back
+// to the pilot alone when it is not of the pilot and frame bakes on disk (city_index.gd _stale), and far_ring.gd draws
+// the far meshes of that set (<set>/lod/, of its bake or composite hash) or none. `--style-off=far` draws none,
+// `farcity` the pilot's own (world_stream.gd). This answers before the game boots, from the files the game reads.
+const FRAME_HEAD = 2048;
+function frameHash(checkout) {
+  try {
+    const fd = fs.openSync(path.join(checkout, SETS.frame.dir, 'index.json'), 'r');
+    const buf = Buffer.alloc(FRAME_HEAD);
+    const n = fs.readSync(fd, buf, 0, FRAME_HEAD, 0);
+    fs.closeSync(fd);
+    return /"bakeHash"\s*:\s*"([^"]*)"/.exec(buf.subarray(0, n).toString('utf8'))?.[1] ?? null;
+  } catch { return null; }
+}
+
+/** The far ring of the world a scenario query boots: {ok, set, hash, reason}; reason says what is missing and the fix. */
+export function farRingInputs(checkout, query = '') {
+  const q = new URLSearchParams(String(query).replace(/^[?&]+/, ''));
+  const off = (q.get('style-off') || '').split(',');
+  if (off.includes('far')) return { ok: false, set: null, hash: null, reason: 'the query switches the far ring off (style-off=far)' };
+  const tiles = q.get('tiles') || '';
+  const pilot = haveTiles(checkout);
+  const cityIdx = tiles === '' || tiles === 'city' ? readJson(path.join(checkout, COMPOSITE_DIR, 'index.json')) : null;
+  let set = 'pilot', dir = TILES_DIR, hash = pilot?.bakeHash ?? null, why = '', fix = 'node tools/bake/lod/build.ts game/world/tiles';
+  if (tiles !== '' && tiles !== 'city' && tiles !== 'full') return { ok: false, set: tiles, hash: null, reason: `the far ring needs the pilot or the composite city, the query streams --tiles=${tiles}` };
+  if (cityIdx && Array.isArray(cityIdx.tiles)) {
+    const stale = !pilot ? 'there is no pilot set' : cityIdx.pilot?.bakeHash !== pilot.bakeHash ? `it was made from pilot bake ${cityIdx.pilot?.bakeHash}, the pilot set is ${pilot.bakeHash}`
+      : cityIdx.frame?.bakeHash !== frameHash(checkout) ? `it was made from frame bake ${cityIdx.frame?.bakeHash}, the frame set is ${frameHash(checkout) ?? 'missing'}` : '';
+    if (stale) why = `the composite city is not used (${stale}; ${COMPOSITE_REBAKE}), so the pilot streams alone: `;
+    else if (!off.includes('farcity')) { set = 'city'; dir = COMPOSITE_DIR; hash = cityIdx.compositeHash ?? null; fix = 'npm run farlod:city'; }
+  } else if (tiles === 'city') return { ok: false, set: 'city', hash: null, reason: `no composite city in ${COMPOSITE_DIR}; ${COMPOSITE_REBAKE}` };
+  if (!pilot) return { ok: false, set: 'pilot', hash: null, reason: `no pilot tile set in ${TILES_DIR}; ${REBAKE}` };
+  const lod = readJson(path.join(checkout, dir, LOD_DIR, 'index.json'));
+  if (!lod) return { ok: false, set, hash, reason: `${why}no far meshes in ${path.join(dir, LOD_DIR)} (${fix})` };
+  if (lod.bakeHash !== hash) return { ok: false, set, hash, reason: `${why}the far meshes in ${path.join(dir, LOD_DIR)} are of ${lod.bakeHash}, the ${set} set is ${hash} (${fix})` };
+  return { ok: true, set, hash, reason: `${why}far meshes of ${set} ${hash}` };
+}
+
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const [cmd, dir] = process.argv.slice(2);
   const root = path.resolve(dir || ROOT);

@@ -1,5 +1,5 @@
 // P2-012: the far rings at speed. The stream_140 drive (the scripted path of the streaming scenarios) from Connaught
-// Place to the ITO crossing (route cp_ito of stream_routes.json) at 140 km/h on the full tiles with the far rings on.
+// Place to the ITO crossing (route cp_ito of stream_routes.json) at 140 km/h on the city the player plays (the composite since P2-692) with the far rings on.
 // Every second of sim it reads city('lod'): the triangles drawn against the no-LOD estimate (the tiles within 900 m at
 // full detail: baked meshes, facade modules and, since P2-524, the tiles' trees, props and plot items at the full
 // detail of one such item on the live tiles; game/debug/far_probe.gd), so `cut` is the share LOD takes away (a floor:
@@ -16,8 +16,8 @@ const load0 = PW ? PW.load() : null;
 const SPEED = P.speedKmh ?? 140;
 await S.frames(3);
 const w0 = D.state().world;
-if (!w0) return S.failed('no streamed city: this scenario needs the full pilot tiles (--tiles=full)');
-if (!w0.farRing) return S.failed('no far ring in this world: bake it with node tools/bake/lod/build.ts');
+if (!w0) return S.failed('no streamed city: this scenario needs the composite city or the pilot tiles (npm run rimtiles, npm run bake -- pilot)');
+if (!w0.farRing) return S.failed("no far ring in this world: verify checks the inputs first (needs farRing, tileset.mjs farRingInputs); the game log line 'far ring:' says why");
 const problems = [];
 if (w0.bakeHash !== R.bakeHash) problems.push(`the routes were made for bake ${R.bakeHash}, the tiles are ${w0.bakeHash}: run node tools/fixtures/gen_stream_routes.mjs`);
 const route = R.routes[P.route || 'cp_ito'];
