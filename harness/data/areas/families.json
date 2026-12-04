@@ -576,24 +576,25 @@
    "name": "Self built brick",
    "desc": "Houses built plot by plot by their owners, one floor at a time: a concrete frame with brick infill, bare on the sides and plastered and painted on the front, three to five floors on plots of 3 to 8 m, rebar left up for the next floor, steel doors, small barred windows, tin sheds on the roof. The bastis, the urban villages (Hauz Khas Village, Mehrauli, Mahipalpur), Nabi Karim, Nizamuddin Basti and the east Delhi back lanes.",
    "sheet": "harness/design/families/K8_self_built_brick.md",
-   "kit": {"state": "blockout", "asset_set": null, "stand_in": ["gali", "hardware"], "tasks": []},
+   "board": "harness/design/families/K8.md",
+   "kit": {"state": "blockout", "asset_set": null, "stand_in": ["gali", "hardware"], "tasks": ["P2-1002"]},
    "sizes": {
     "floors": {"p10": 2, "p50": 4, "p90": 5},
     "storey_m": 3,
-    "ground_storey_m": 3.1,
+    "ground_storey_m": 3.4,
     "frontage_m": [3, 8],
     "depth_m": [6, 18],
     "setback_m": [0, 0],
     "parapet_m": 0.8,
-    "evidence": "OSM levels in the old_city_dense zones p10 2, p50 4, p90 6 (archetype old_city_dense); area sheets talaab_wali_gali (four and five storey village houses on plots of 3 to 5 m), gali_qawwal_nizamuddin (3 to 4 storeys on 3 to 4 m plots), laxmi_nagar_back_lanes (four and five storeys on 5 to 8 m plots, godowns of two and three); district bible basti (one and two storey brick and tin rooms on 15 to 40 m2)"
+    "evidence": "OSM levels in the old_city_dense zones p10 2, p50 4, p90 6 (archetype old_city_dense); area sheets talaab_wali_gali (four and five storey village houses on plots of 3 to 5 m), gali_qawwal_nizamuddin (3 to 4 storeys on 3 to 4 m plots), laxmi_nagar_back_lanes (four and five storeys on 5 to 8 m plots, godowns of two and three); district bible basti (one and two storey brick and tin rooms on 15 to 40 m2); board K8.md (P2-1002, 13 dated photos): upper storey 3.0 to 3.2 m, ground storey 3.0 m over a 0.3 to 0.6 m plinth (3.4 to 3.9 m to the first floor slab in the lanes), shop rooms 2.4 to 2.8 m wide with shutters 1.7 to 1.9 m wide, plots 4 to 6 m on the measured fronts, first floor balconies projecting 0.9 to 1.2 m over the lane, brick parapets 0.9 to 1.0 m and next floor walls left at 1.5 to 1.9 m"
    },
    "pieces": [
     {
      "slot": "gf_shop",
      "id": "k8_shop_room",
-     "desc": "Small shop room with a shutter, the name painted on the wall, a tin awning",
-     "w_m": [2.5, 3.5],
-     "h_m": [3, 3.4]
+     "desc": "Small shop room with a rolling shutter on a raised plinth step, the name board over it, a tin awning or a tarpaulin on poles",
+     "w_m": [2.4, 3.5],
+     "h_m": [3.2, 3.8]
     },
     {
      "slot": "gf_plain",
@@ -637,12 +638,18 @@
      "w_m": [2, 3.5],
      "h_m": [2.2, 2.8]
     },
-    {"slot": "entry", "id": "k8_lane_door", "desc": "Narrow stair door off the lane with a steel gate and the meter board", "w_m": [1, 1.5], "h_m": [2.1, 2.4]}
+    {
+     "slot": "entry",
+     "id": "k8_lane_door",
+     "desc": "Narrow stair door off the lane with a steel gate and the meter board, up one or two steps from the lane",
+     "w_m": [1, 1.5],
+     "h_m": [2.1, 2.6]
+    }
    ],
    "colours": {
     "walls": {"orange_brick": 0.3, "brown_brick": 0.15, "grey_concrete": 0.15, "painted_pink": 0.1, "painted_blue": 0.1, "faded_green": 0.1, "cream": 0.1},
     "trim": ["dark_grey", "teal", "green_timber"],
-    "evidence": "area sheets patri_wali_basti and talaab_wali_gali; the bare brick sides (orange and brown brick) and painted fronts are an estimate until a K8 board"
+    "evidence": "area sheets patri_wali_basti and talaab_wali_gali; the bare brick sides (orange and brown brick) and painted fronts are an estimate; the K8 board (P2-1002) shows the same words (bare brick, grey concrete, cream, pink, teal and blue paint) but no photo was measured for colour, so the shares stay"
    },
    "roof": {"type": "open_rebar", "parts": ["rebar_stubs", "tin_shed", "water_tank_black", "clothes_line", "dish"]},
    "sub_kits_later": [
@@ -658,7 +665,8 @@
    "name": "Heritage wall and ruin",
    "desc": "The stone edges of the old capitals: fort ramparts of red sandstone, rubble walls with bastions, arched gateways, arcades of niches, chhatris, and broken ruins in lawn or scrub. The monuments themselves come from the landmark registry by hand; this family is the walls, gates and ruin pieces round them.",
    "sheet": "harness/design/families/K9_heritage_wall_ruin.md",
-   "kit": {"state": "blockout", "asset_set": null, "stand_in": ["hardware", "office"], "tasks": []},
+   "board": "harness/design/families/K9.md",
+   "kit": {"state": "blockout", "asset_set": null, "stand_in": ["hardware", "office"], "tasks": ["P2-1002"]},
    "sizes": {
     "floors": {"p10": 1, "p50": 2, "p90": 4},
     "storey_m": 4.5,
@@ -668,10 +676,16 @@
     "setback_m": [0, 30],
     "parapet_m": 1.8,
     "wall_m": [6, 33],
-    "evidence": "OSM levels in the heritage_fort_precinct zones p10 1, p50 2, p90 4 (archetype heritage_fort_precinct: the low blocks round the monuments); area sheets red_fort_surroundings (rampart 18 to 33 m of red sandstone), purana_qila_lake (fort wall 15 to 20 m with bastions), feroz_shah_kotla (rubble wall 8 to 10 m with bastions)"
+    "evidence": "OSM levels in the heritage_fort_precinct zones p10 1, p50 2, p90 4 (archetype heritage_fort_precinct: the low blocks round the monuments); area sheets red_fort_surroundings (rampart 18 to 33 m of red sandstone), purana_qila_lake (fort wall 15 to 20 m with bastions), feroz_shah_kotla (rubble wall 8 to 10 m with bastions); board K9.md (P2-1002, 21 dated photos): the Purana Qila gate block 13.7 m with an outer arch 5.1 by 8.2 m and a passage 2.6 by 3.75 m, jharokhas 1.5 by 2.9 m, Red Fort merlons at a 1.5 m pitch and 1.5 m high, bastions 10 to 14 m across, niche bays 1.8 to 2.5 m wide at a 3 to 4 m pitch"
    },
    "pieces": [
-    {"slot": "gf_shop", "id": "k9_ticket_kiosk", "desc": "Low stone or plaster kiosk at the gate: tickets, guard, a railing queue", "w_m": [3, 6], "h_m": [3, 4]},
+    {
+     "slot": "gf_shop",
+     "id": "k9_ticket_kiosk",
+     "desc": "Low kiosk at the gate: a white security cabin with barricades and a railing queue in front, or a ticket and office door set in the old wall",
+     "w_m": [2.5, 6],
+     "h_m": [2.5, 4]
+    },
     {"slot": "gf_plain", "id": "k9_wall_run", "desc": "Rubble or dressed sandstone wall panel, weathered and stained", "w_m": [4, 10], "h_m": [6, 20]},
     {
      "slot": "up_window",

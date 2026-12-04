@@ -4,7 +4,7 @@ Written by `node tools/bake/areas/families.mjs --write` from `harness/data/areas
 
 The stone edges of the old capitals: fort ramparts of red sandstone, rubble walls with bastions, arched gateways, arcades of niches, chhatris, and broken ruins in lawn or scrub. The monuments themselves come from the landmark registry by hand; this family is the walls, gates and ruin pieces round them.
 
-Kit: **blockout**. Until the kit is made, the code kits `hardware`, `office` stand in as blockout. Tasks: none yet (the family kit tasks come after K1 to K5).
+Kit: **blockout**. Until the kit is made, the code kits `hardware`, `office` stand in as blockout. Tasks: P2-1002.
 
 ## Zones: 12, 259 ha drawn
 
@@ -37,13 +37,13 @@ Building sets that map here: `heritage_fort_precinct`, `ruins_park`.
 | Parapet | 1.8 m |
 | Wall height | 6 to 33 m |
 
-Evidence: OSM levels in the heritage_fort_precinct zones p10 1, p50 2, p90 4 (archetype heritage_fort_precinct: the low blocks round the monuments); area sheets red_fort_surroundings (rampart 18 to 33 m of red sandstone), purana_qila_lake (fort wall 15 to 20 m with bastions), feroz_shah_kotla (rubble wall 8 to 10 m with bastions).
+Evidence: OSM levels in the heritage_fort_precinct zones p10 1, p50 2, p90 4 (archetype heritage_fort_precinct: the low blocks round the monuments); area sheets red_fort_surroundings (rampart 18 to 33 m of red sandstone), purana_qila_lake (fort wall 15 to 20 m with bastions), feroz_shah_kotla (rubble wall 8 to 10 m with bastions); board K9.md (P2-1002, 21 dated photos): the Purana Qila gate block 13.7 m with an outer arch 5.1 by 8.2 m and a passage 2.6 by 3.75 m, jharokhas 1.5 by 2.9 m, Red Fort merlons at a 1.5 m pitch and 1.5 m high, bastions 10 to 14 m across, niche bays 1.8 to 2.5 m wide at a 3 to 4 m pitch.
 
 ## The 8 pieces
 
 | Slot | Piece | What it is | Width m | Height m |
 |---|---|---|---|---|
-| gf_shop | `k9_ticket_kiosk` | Low stone or plaster kiosk at the gate: tickets, guard, a railing queue | 3 to 6 | 3 to 4 |
+| gf_shop | `k9_ticket_kiosk` | Low kiosk at the gate: a white security cabin with barricades and a railing queue in front, or a ticket and office door set in the old wall | 2.5 to 6 | 2.5 to 4 |
 | gf_plain | `k9_wall_run` | Rubble or dressed sandstone wall panel, weathered and stained | 4 to 10 | 6 to 20 |
 | up_window | `k9_arcade_niche` | Row of arched niches or arcade bays, the face of a ruin or a baoli wall | 3 to 5 | 4 to 8 |
 | up_balcony | `k9_jharokha` | Projecting stone balcony window on the wall | 2 to 3.5 | 2.5 to 4 |
@@ -74,4 +74,4 @@ Evidence: palette red_sandstone (Red Fort sheet #a4533b), area sheets purana_qil
 
 ## Photos
 
-The dated Delhi photo board and the measured size sheet are a later board task (none yet); until then the evidence above is the zone area sheets in `harness/design/areas/`.
+The dated Delhi photo board and the measured size sheet: [K9.md](K9.md) (hand written, not generated). The sizes and pieces above take its measured numbers.

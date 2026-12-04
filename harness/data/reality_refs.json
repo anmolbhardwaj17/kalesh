@@ -3983,6 +3983,560 @@
         "lic": "CC BY-SA 4.0",
         "title": "PXL 20231130 071550829 Wall Mural Art Lodhi Art District Lodhi Rd, Gokalpuri, Institutional Area, Lodi Colony, New Delhi, Delhi 110003 19.jpg"
       }
+    ],
+    "k8_shop_room": [
+      {
+        "file": "harness/design/reference/reality/k8_shop_room/k8_kit_02.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:3rd_Pusta_Main_Market.jpg",
+        "date": "2024-10-07",
+        "basis": "exif",
+        "author": "Iamdeepaksingh",
+        "lic": "CC0",
+        "title": "3rd Pusta Main Market.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/k8_shop_room/k8_kit_09.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Buiobuione_Street_photography_of_daily_life_in_Delhi_India_-_13.jpg",
+        "date": "2019-11-08",
+        "basis": "exif",
+        "author": "Buiobuione",
+        "lic": "CC BY-SA 4.0",
+        "title": "Buiobuione Street photography of daily life in Delhi India - 13.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/k8_shop_room/k8_kit_07.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Street_photography_of_daily_life_in_Delhi_India_05.jpg",
+        "date": "2019-11-07",
+        "basis": "exif",
+        "author": "Buiobuione",
+        "lic": "CC BY-SA 4.0",
+        "title": "Street photography of daily life in Delhi India 05.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/k8_shop_room/k8_kit_08.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Buiobuione_Street_photography_of_daily_life_in_Delhi_India_-_04.jpg",
+        "date": "2019-11-07",
+        "basis": "exif",
+        "author": "Buiobuione",
+        "lic": "CC BY-SA 4.0",
+        "title": "Buiobuione Street photography of daily life in Delhi India - 04.jpg"
+      }
+    ],
+    "k8_ground_room": [
+      {
+        "file": "harness/design/reference/reality/k8_ground_room/k8_kit_01.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:MADANPURKHADAR.jpg",
+        "date": "2021-06-07",
+        "basis": "exif",
+        "author": "Vikas Bidhuri",
+        "lic": "CC BY-SA 4.0",
+        "title": "MADANPURKHADAR.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/k8_ground_room/k8_kit_12.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:MADANPURKHADAR1.jpg",
+        "date": "2021-06-07",
+        "basis": "exif",
+        "author": "Vikas Bidhuri",
+        "lic": "CC BY-SA 4.0",
+        "title": "MADANPURKHADAR1.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/k8_ground_room/k8_kit_10.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Buiobuione_Street_photography_of_daily_life_in_Delhi_India_-_15.jpg",
+        "date": "2019-11-08",
+        "basis": "exif",
+        "author": "Buiobuione",
+        "lic": "CC BY-SA 4.0",
+        "title": "Buiobuione Street photography of daily life in Delhi India - 15.jpg"
+      }
+    ],
+    "k8_window_bay": [
+      {
+        "file": "harness/design/reference/reality/k8_window_bay/k8_kit_09.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Buiobuione_Street_photography_of_daily_life_in_Delhi_India_-_13.jpg",
+        "date": "2019-11-08",
+        "basis": "exif",
+        "author": "Buiobuione",
+        "lic": "CC BY-SA 4.0",
+        "title": "Buiobuione Street photography of daily life in Delhi India - 13.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/k8_window_bay/k8_kit_06.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Street_photography_of_daily_life_in_Delhi_India_01.jpg",
+        "date": "2019-11-07",
+        "basis": "exif",
+        "author": "Buiobuione",
+        "lic": "CC BY-SA 4.0",
+        "title": "Street photography of daily life in Delhi India 01.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/k8_window_bay/k8_kit_11.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:The_wall_in_Delhi.jpg",
+        "date": "2026-03-22",
+        "basis": "exif",
+        "author": "Puru.singh96",
+        "lic": "CC BY-SA 4.0",
+        "title": "The wall in Delhi.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/k8_window_bay/k8_kit_08.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Buiobuione_Street_photography_of_daily_life_in_Delhi_India_-_04.jpg",
+        "date": "2019-11-07",
+        "basis": "exif",
+        "author": "Buiobuione",
+        "lic": "CC BY-SA 4.0",
+        "title": "Buiobuione Street photography of daily life in Delhi India - 04.jpg"
+      }
+    ],
+    "k8_balcony_bay": [
+      {
+        "file": "harness/design/reference/reality/k8_balcony_bay/k8_kit_01.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:MADANPURKHADAR.jpg",
+        "date": "2021-06-07",
+        "basis": "exif",
+        "author": "Vikas Bidhuri",
+        "lic": "CC BY-SA 4.0",
+        "title": "MADANPURKHADAR.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/k8_balcony_bay/k8_kit_11.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:The_wall_in_Delhi.jpg",
+        "date": "2026-03-22",
+        "basis": "exif",
+        "author": "Puru.singh96",
+        "lic": "CC BY-SA 4.0",
+        "title": "The wall in Delhi.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/k8_balcony_bay/k8_kit_02.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:3rd_Pusta_Main_Market.jpg",
+        "date": "2024-10-07",
+        "basis": "exif",
+        "author": "Iamdeepaksingh",
+        "lic": "CC0",
+        "title": "3rd Pusta Main Market.jpg"
+      }
+    ],
+    "k8_column_edge": [
+      {
+        "file": "harness/design/reference/reality/k8_column_edge/k8_kit_06.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Street_photography_of_daily_life_in_Delhi_India_01.jpg",
+        "date": "2019-11-07",
+        "basis": "exif",
+        "author": "Buiobuione",
+        "lic": "CC BY-SA 4.0",
+        "title": "Street photography of daily life in Delhi India 01.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/k8_column_edge/k8_kit_10.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Buiobuione_Street_photography_of_daily_life_in_Delhi_India_-_15.jpg",
+        "date": "2019-11-08",
+        "basis": "exif",
+        "author": "Buiobuione",
+        "lic": "CC BY-SA 4.0",
+        "title": "Buiobuione Street photography of daily life in Delhi India - 15.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/k8_column_edge/k8_kit_09.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Buiobuione_Street_photography_of_daily_life_in_Delhi_India_-_13.jpg",
+        "date": "2019-11-08",
+        "basis": "exif",
+        "author": "Buiobuione",
+        "lic": "CC BY-SA 4.0",
+        "title": "Buiobuione Street photography of daily life in Delhi India - 13.jpg"
+      }
+    ],
+    "k8_parapet": [
+      {
+        "file": "harness/design/reference/reality/k8_parapet/k8_kit_05.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Children_flying_kites,_near_a_minaret,_Jamia_Nagar,_New_Delhi.jpg",
+        "date": "2023-08-15",
+        "basis": "exif",
+        "author": "ThePoeticFrame",
+        "lic": "CC BY-SA 4.0",
+        "title": "Children flying kites, near a minaret, Jamia Nagar, New Delhi.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/k8_parapet/k8_kit_08.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Buiobuione_Street_photography_of_daily_life_in_Delhi_India_-_04.jpg",
+        "date": "2019-11-07",
+        "basis": "exif",
+        "author": "Buiobuione",
+        "lic": "CC BY-SA 4.0",
+        "title": "Buiobuione Street photography of daily life in Delhi India - 04.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/k8_parapet/k8_kit_03.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Munirka,new_Delhi_myna_on_rooftop_,_click_on_mobile_for_luck.jpg",
+        "date": "2026-02-22",
+        "basis": "exif",
+        "author": "Shibamdutta1234",
+        "lic": "CC BY 4.0",
+        "title": "Munirka,new Delhi myna on rooftop , click on mobile for luck.jpg"
+      }
+    ],
+    "k8_roof_shed": [
+      {
+        "file": "harness/design/reference/reality/k8_roof_shed/k8_kit_03.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Munirka,new_Delhi_myna_on_rooftop_,_click_on_mobile_for_luck.jpg",
+        "date": "2026-02-22",
+        "basis": "exif",
+        "author": "Shibamdutta1234",
+        "lic": "CC BY 4.0",
+        "title": "Munirka,new Delhi myna on rooftop , click on mobile for luck.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/k8_roof_shed/k8_kit_11.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:The_wall_in_Delhi.jpg",
+        "date": "2026-03-22",
+        "basis": "exif",
+        "author": "Puru.singh96",
+        "lic": "CC BY-SA 4.0",
+        "title": "The wall in Delhi.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/k8_roof_shed/k8_kit_04.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Outside_View_from_Tuglaqabad_Fort.jpg",
+        "date": "2020-01-31",
+        "basis": "exif",
+        "author": "Rohit.kr.004",
+        "lic": "CC BY-SA 4.0",
+        "title": "Outside View from Tuglaqabad Fort.jpg"
+      }
+    ],
+    "k8_lane_door": [
+      {
+        "file": "harness/design/reference/reality/k8_lane_door/k8_kit_01.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:MADANPURKHADAR.jpg",
+        "date": "2021-06-07",
+        "basis": "exif",
+        "author": "Vikas Bidhuri",
+        "lic": "CC BY-SA 4.0",
+        "title": "MADANPURKHADAR.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/k8_lane_door/k8_kit_13.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Chaupal.jpg",
+        "date": "2021-06-07",
+        "basis": "exif",
+        "author": "Vikas Bidhuri",
+        "lic": "CC BY-SA 4.0",
+        "title": "Chaupal.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/k8_lane_door/k8_kit_10.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Buiobuione_Street_photography_of_daily_life_in_Delhi_India_-_15.jpg",
+        "date": "2019-11-08",
+        "basis": "exif",
+        "author": "Buiobuione",
+        "lic": "CC BY-SA 4.0",
+        "title": "Buiobuione Street photography of daily life in Delhi India - 15.jpg"
+      }
+    ],
+    "k9_ticket_kiosk": [
+      {
+        "file": "harness/design/reference/reality/k9_ticket_kiosk/k9_kit_07.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Walls_and_entry_gates_of_Red_Fort_in_Delhi_02.jpg",
+        "date": "2025-02-15",
+        "basis": "exif",
+        "author": "Pinakpani",
+        "lic": "CC BY 4.0",
+        "title": "Walls and entry gates of Red Fort in Delhi 02.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/k9_ticket_kiosk/k9_kit_13.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:ASI_office_in_Purana_Qila_complex.jpg",
+        "date": "2025-10-21",
+        "basis": "exif",
+        "author": "Axshazxaf",
+        "lic": "CC BY-SA 4.0",
+        "title": "ASI office in Purana Qila complex.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/k9_ticket_kiosk/k9_kit_02.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Walls_and_entry_gates_of_Red_Fort_in_Delhi_01.jpg",
+        "date": "2025-02-15",
+        "basis": "exif",
+        "author": "Pinakpani",
+        "lic": "CC BY 4.0",
+        "title": "Walls and entry gates of Red Fort in Delhi 01.jpg"
+      }
+    ],
+    "k9_wall_run": [
+      {
+        "file": "harness/design/reference/reality/k9_wall_run/k9_kit_01.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Walls_and_entry_gates_of_Red_Fort_in_Delhi_03.jpg",
+        "date": "2025-02-15",
+        "basis": "exif",
+        "author": "Pinakpani",
+        "lic": "CC BY 4.0",
+        "title": "Walls and entry gates of Red Fort in Delhi 03.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/k9_wall_run/k9_kit_04.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Walls_and_entry_gates_of_Red_Fort_in_Delhi_07.jpg",
+        "date": "2025-02-15",
+        "basis": "exif",
+        "author": "Pinakpani",
+        "lic": "CC BY 4.0",
+        "title": "Walls and entry gates of Red Fort in Delhi 07.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/k9_wall_run/k9_kit_10.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:The_walls_of_the_Red_Fort,_viewed_from_Delhi_Gate.jpg",
+        "date": "2026-04-03",
+        "basis": "exif",
+        "author": "Dgp4004",
+        "lic": "CC0",
+        "title": "The walls of the Red Fort, viewed from Delhi Gate.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/k9_wall_run/k9_kit_18.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Outside_view_of_Tughlaqabad_Fort_in_Tughlakabad_04.jpg",
+        "date": "2022-08-27",
+        "basis": "exif",
+        "author": "Pinakpani",
+        "lic": "CC BY-SA 4.0",
+        "title": "Outside view of Tughlaqabad Fort in Tughlakabad 04.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/k9_wall_run/k9_kit_16.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Feroz_Shah_Kotla_-_Delhi_-_001.jpg",
+        "date": "2020-09-20",
+        "basis": "exif",
+        "author": "Rupeshsarkar",
+        "lic": "CC BY-SA 4.0",
+        "title": "Feroz Shah Kotla - Delhi - 001.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/k9_wall_run/k9_kit_21.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:PXL_20231130_111015359_Azim_Khan_Tomb_Mehrauli_-_Badarpur_Rd,_Butterfly_Park,_Nai_Basti,_Lado_Sarai,_New_Delhi,_Delhi_110030_08.jpg",
+        "date": "2023-11-30",
+        "basis": "exif",
+        "author": "Sourabh.biswas003",
+        "lic": "CC BY-SA 4.0",
+        "title": "PXL 20231130 111015359 Azim Khan Tomb Mehrauli - Badarpur Rd, Butterfly Park, Nai Basti, Lado Sarai, New Delhi, Delhi 110030 08.jpg"
+      }
+    ],
+    "k9_arcade_niche": [
+      {
+        "file": "harness/design/reference/reality/k9_arcade_niche/k9_kit_08.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Garden_and_walls_in_Red_Fort,_Delhi_01.jpg",
+        "date": "2025-02-15",
+        "basis": "exif",
+        "author": "Pinakpani",
+        "lic": "CC BY 4.0",
+        "title": "Garden and walls in Red Fort, Delhi 01.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/k9_arcade_niche/k9_kit_09.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Garden_and_walls_in_Red_Fort,_Delhi_03.jpg",
+        "date": "2025-02-15",
+        "basis": "exif",
+        "author": "Pinakpani",
+        "lic": "CC BY 4.0",
+        "title": "Garden and walls in Red Fort, Delhi 03.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/k9_arcade_niche/k9_kit_20.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:PXL_20231130_100229750_Rajon_Ki_Baoli_Mehrauli_Archeological_Pk_Trl,_Mehrauli_Village,_Mehrauli,_New_Delhi,_Delhi_110030_02.jpg",
+        "date": "2023-11-30",
+        "basis": "exif",
+        "author": "Sourabh.biswas003",
+        "lic": "CC BY-SA 4.0",
+        "title": "PXL 20231130 100229750 Rajon Ki Baoli Mehrauli Archeological Pk Trl, Mehrauli Village, Mehrauli, New Delhi, Delhi 110030 02.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/k9_arcade_niche/k9_kit_17.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Feroz_Shah_Kotla_-_Back_View.jpg",
+        "date": "2021-09-28",
+        "basis": "exif",
+        "author": "IshiSenpai",
+        "lic": "CC BY-SA 4.0",
+        "title": "Feroz Shah Kotla - Back View.jpg"
+      }
+    ],
+    "k9_jharokha": [
+      {
+        "file": "harness/design/reference/reality/k9_jharokha/k9_kit_11.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Purana_Qila_(Q1151529)_-New_Delhi_-N-DL-37_2.jpg",
+        "date": "2019-09-23",
+        "basis": "exif",
+        "author": "Pawan.kamrani",
+        "lic": "CC BY-SA 4.0",
+        "title": "Purana Qila (Q1151529) -New Delhi -N-DL-37 2.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/k9_jharokha/k9_kit_12.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Talaqi_Darwaza,_Purana_Qila.jpg",
+        "date": "2025-11-16",
+        "basis": "exif",
+        "author": "Axshazxaf",
+        "lic": "CC BY-SA 4.0",
+        "title": "Talaqi Darwaza, Purana Qila.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/k9_jharokha/k9_kit_02.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Walls_and_entry_gates_of_Red_Fort_in_Delhi_01.jpg",
+        "date": "2025-02-15",
+        "basis": "exif",
+        "author": "Pinakpani",
+        "lic": "CC BY 4.0",
+        "title": "Walls and entry gates of Red Fort in Delhi 01.jpg"
+      }
+    ],
+    "k9_bastion": [
+      {
+        "file": "harness/design/reference/reality/k9_bastion/k9_kit_03.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Walls_and_entry_gates_of_Red_Fort_in_Delhi_05.jpg",
+        "date": "2025-02-15",
+        "basis": "exif",
+        "author": "Pinakpani",
+        "lic": "CC BY 4.0",
+        "title": "Walls and entry gates of Red Fort in Delhi 05.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/k9_bastion/k9_kit_01.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Walls_and_entry_gates_of_Red_Fort_in_Delhi_03.jpg",
+        "date": "2025-02-15",
+        "basis": "exif",
+        "author": "Pinakpani",
+        "lic": "CC BY 4.0",
+        "title": "Walls and entry gates of Red Fort in Delhi 03.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/k9_bastion/k9_kit_11.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Purana_Qila_(Q1151529)_-New_Delhi_-N-DL-37_2.jpg",
+        "date": "2019-09-23",
+        "basis": "exif",
+        "author": "Pawan.kamrani",
+        "lic": "CC BY-SA 4.0",
+        "title": "Purana Qila (Q1151529) -New Delhi -N-DL-37 2.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/k9_bastion/k9_kit_18.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Outside_view_of_Tughlaqabad_Fort_in_Tughlakabad_04.jpg",
+        "date": "2022-08-27",
+        "basis": "exif",
+        "author": "Pinakpani",
+        "lic": "CC BY-SA 4.0",
+        "title": "Outside view of Tughlaqabad Fort in Tughlakabad 04.jpg"
+      }
+    ],
+    "k9_merlons": [
+      {
+        "file": "harness/design/reference/reality/k9_merlons/k9_kit_04.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Walls_and_entry_gates_of_Red_Fort_in_Delhi_07.jpg",
+        "date": "2025-02-15",
+        "basis": "exif",
+        "author": "Pinakpani",
+        "lic": "CC BY 4.0",
+        "title": "Walls and entry gates of Red Fort in Delhi 07.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/k9_merlons/k9_kit_14.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Delhi_Gate_Full_View.jpg",
+        "date": "2021-09-14",
+        "basis": "exif",
+        "author": "IshiSenpai",
+        "lic": "CC BY-SA 4.0",
+        "title": "Delhi Gate Full View.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/k9_merlons/k9_kit_01.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Walls_and_entry_gates_of_Red_Fort_in_Delhi_03.jpg",
+        "date": "2025-02-15",
+        "basis": "exif",
+        "author": "Pinakpani",
+        "lic": "CC BY 4.0",
+        "title": "Walls and entry gates of Red Fort in Delhi 03.jpg"
+      }
+    ],
+    "k9_chhatri": [
+      {
+        "file": "harness/design/reference/reality/k9_chhatri/k9_kit_19.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:PXL_20231130_100229750_Rajon_Ki_Baoli_Mehrauli_Archeological_Pk_Trl,_Mehrauli_Village,_Mehrauli,_New_Delhi,_Delhi_110030_06.jpg",
+        "date": "2023-11-30",
+        "basis": "exif",
+        "author": "Sourabh.biswas003",
+        "lic": "CC BY-SA 4.0",
+        "title": "PXL 20231130 100229750 Rajon Ki Baoli Mehrauli Archeological Pk Trl, Mehrauli Village, Mehrauli, New Delhi, Delhi 110030 06.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/k9_chhatri/k9_kit_02.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Walls_and_entry_gates_of_Red_Fort_in_Delhi_01.jpg",
+        "date": "2025-02-15",
+        "basis": "exif",
+        "author": "Pinakpani",
+        "lic": "CC BY 4.0",
+        "title": "Walls and entry gates of Red Fort in Delhi 01.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/k9_chhatri/k9_kit_05.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Walls_and_entry_gates_of_Red_Fort_in_Delhi_12.jpg",
+        "date": "2025-02-15",
+        "basis": "exif",
+        "author": "Pinakpani",
+        "lic": "CC BY 4.0",
+        "title": "Walls and entry gates of Red Fort in Delhi 12.jpg"
+      }
+    ],
+    "k9_gateway": [
+      {
+        "file": "harness/design/reference/reality/k9_gateway/k9_kit_11.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Purana_Qila_(Q1151529)_-New_Delhi_-N-DL-37_2.jpg",
+        "date": "2019-09-23",
+        "basis": "exif",
+        "author": "Pawan.kamrani",
+        "lic": "CC BY-SA 4.0",
+        "title": "Purana Qila (Q1151529) -New Delhi -N-DL-37 2.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/k9_gateway/k9_kit_14.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Delhi_Gate_Full_View.jpg",
+        "date": "2021-09-14",
+        "basis": "exif",
+        "author": "IshiSenpai",
+        "lic": "CC BY-SA 4.0",
+        "title": "Delhi Gate Full View.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/k9_gateway/k9_kit_06.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Walls_and_entry_gates_of_Red_Fort_in_Delhi_13.jpg",
+        "date": "2025-02-15",
+        "basis": "exif",
+        "author": "Pinakpani",
+        "lic": "CC BY 4.0",
+        "title": "Walls and entry gates of Red Fort in Delhi 13.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/k9_gateway/k9_kit_15.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Kashmiri_Gate.jpg",
+        "date": "2024",
+        "basis": "exif",
+        "author": "कृष्ण कान्त शर्मा",
+        "lic": "CC BY-SA 4.0",
+        "title": "Kashmiri Gate.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/k9_gateway/k9_kit_05.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Walls_and_entry_gates_of_Red_Fort_in_Delhi_12.jpg",
+        "date": "2025-02-15",
+        "basis": "exif",
+        "author": "Pinakpani",
+        "lic": "CC BY 4.0",
+        "title": "Walls and entry gates of Red Fort in Delhi 12.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/k9_gateway/k9_kit_12.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Talaqi_Darwaza,_Purana_Qila.jpg",
+        "date": "2025-11-16",
+        "basis": "exif",
+        "author": "Axshazxaf",
+        "lic": "CC BY-SA 4.0",
+        "title": "Talaqi Darwaza, Purana Qila.jpg"
+      }
     ]
   }
 }
