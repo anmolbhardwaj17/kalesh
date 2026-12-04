@@ -2939,3 +2939,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-04 19:17 [P2-1029] tagged: lane world, look false
 - 2026-12-04 19:17 [P2-1021] start (attempt 1): Skyline rim past the band: silhouettes at 3 to 5 km and the skyline marks at their real bearings
 - 2026-12-04 19:37 mentor message mmx925sct handled (triage answer): Not yet. Done: the perf remeasure, P2-1019, P2-1020. Running: P2-1021. Left: P2-1022, P2-1023, then stop.
+- 2026-12-04 19:38 [P2-1022] skipped: Owner 2026-12-04: "ok we can leave ghazipur landfill". Parked in DEFERRED.md; the run goes P2-1021, P2-1023, then stop.
