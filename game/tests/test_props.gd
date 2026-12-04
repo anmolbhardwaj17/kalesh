@@ -198,6 +198,12 @@ func test_blender_made_kinds_draw_their_own_maps() -> void:
 		for lod in (k.lods as Array).size():
 			var mesh: Mesh = k.lods[lod]
 			for sf in mesh.get_surface_count():
+				# (P2-842) a lamp's lens slot (emit_*) draws the library's lens material, lit at night, never the baked atlas
+				var sname := (mesh as ArrayMesh).surface_get_name(sf) if mesh is ArrayMesh else ""
+				if sname.begins_with("emit_"):
+					var lm := mesh.surface_get_material(sf)
+					t.ok(lm != null and not (lm is ShaderMaterial and (lm as ShaderMaterial).shader == PropLib.OWN_SHADER), "%s: level %d lens %s draws the lens material" % [id, lod, sname])
+					continue
 				var m := mesh.surface_get_material(sf) as ShaderMaterial
 				t.ok(m != null and m.shader == PropLib.OWN_SHADER, "%s: level %d surface %d draws its own baked material" % [id, lod, sf])
 				if m == null:
