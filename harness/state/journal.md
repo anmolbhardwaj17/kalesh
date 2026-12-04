@@ -2869,3 +2869,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-04 10:12 mentor message mmx8hzfmh handled (triage answer): Gave the goal prompt in the terminal, updated for one builder at a time.
 - 2026-12-04 10:32 [P2-975] done: K5 board in harness/design/families/K5.md: dated Delhi photos with licence and source, size sheet in metres with sources, piece list most repeated first. Dialogue lines 4 to 6 did not apply. Verified: files parse, full npm test green (vitest 3562, Godot ok).
 - 2026-12-04 10:32 [P2-952] start (attempt 1): Family kit K2 mixed and commercial midrise: dated photo board and size sheet
+- 2026-12-04 10:32 [P2-953] start (attempt 1): Family kit K1 old city shop house: dated photo board and size sheet
