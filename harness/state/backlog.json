@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-04T14:22:14.959Z",
+  "updated": "2026-12-04T14:22:18.541Z",
   "phases": [
     {
       "id": "P0",
@@ -36913,7 +36913,9 @@
         "Cause and fix (from P2-1030, merged into this): livelanes.mjs laneRoot maps a lane to .worktrees/<lane>; the world and people lanes work in the main checkout, so an agent row --lane world finds no folder and its card is dropped, and the main card has no task, so index.html liveStrip hides it. Fix: a lane with no worktree folder reads the main checkout, and the main card takes the task and since of the agent working there. Accept: an agent row --lane world with no .worktrees/world shows its task and newest shots (livelanes test); lanes with a worktree unchanged (test); the running dashboard shows the builder's shots within one poll. Workaround in use: main checkout builders are set with --lane main."
       ],
       "created": "2026-12-04T14:22:00.121Z",
-      "type": "bug"
+      "type": "bug",
+      "lane": "world",
+      "look": false
     }
   ]
 }
