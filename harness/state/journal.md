@@ -2934,3 +2934,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-04 18:07 [P2-1020] start (attempt 1): Backdrop band blocks: the real blocks past the edge as grey shells to 600 m and massing to 3 km
 - 2026-12-04 18:44 [P2-1028] added: Backdrop band leftovers: roads painted in the band class map, the band blocks GPU cost rerun, the level-view sky count noise (type map)
 - 2026-12-04 18:44 [P2-1028] tagged: lane world, look false
+- 2026-12-04 19:03 [P2-1020] partial: Roads painted in the band class map not built; band blocks GPU cost read +0.48 ms once against 0.35 (noise about 0.5 ms, quiet rerun); level views count 0 to 26 near-scene pixels below the horizon, same with the band off (follow-up P2-1028, lane world)
