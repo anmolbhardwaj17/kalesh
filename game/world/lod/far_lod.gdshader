@@ -15,7 +15,9 @@ render_mode cull_back, diffuse_burley, specular_disabled;
 global uniform float kit_night;
 uniform bool sky = false;
 // (P2-1020) the backdrop band's impostor cards (tools/bake/lod/bandblocks.ts cardMesh): every corner of a card stands on
-// its upright line and NORMAL.x carries its signed half width; the card turns to the camera about that line
+// its upright line and carries its signed half width (the bake's NORMAL.x, moved to UV.x by far_ring.gd read_kfl1: the
+// engine stores normals as unit vectors, which made every card 2 m wide, P2-1021 round 2); the card turns to the
+// camera about that line
 uniform bool card = false;
 uniform float edge_m = 850.0;
 uniform float band_m = 80.0;
@@ -39,13 +41,16 @@ varying vec3 tint;
 varying vec3 wpos;
 varying vec3 wnrm;
 varying float bare;
+// (P2-1021) CUSTOM0's alpha (tools/bake/lod/rim.ts): 1 a wall with windows (every mesh before the rim), 0 a plain face
+// (a chimney, the ridge, the river), a half a floodlit mark (a warm wash at night, no windows)
+varying float glaze;
 
 void vertex() {
 	if (card) {
 		vec3 up_line = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 		vec2 to = CAMERA_POSITION_WORLD.xz - up_line.xz;
 		to /= max(length(to), 0.001);
-		VERTEX += vec3(to.y, 0.0, -to.x) * NORMAL.x;
+		VERTEX += vec3(to.y, 0.0, -to.x) * UV.x;
 		NORMAL = vec3(to.x, 0.0, to.y);
 	}
 	vec3 c = CUSTOM0.rgb;
@@ -54,6 +59,7 @@ void vertex() {
 	wnrm = (MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz;
 	vec3 d = abs(c * 255.0 - vec3(152.0, 140.0, 112.0));
 	bare = (gc_on && max(d.x, max(d.y, d.z)) < 0.5) ? 1.0 : 0.0;
+	glaze = CUSTOM0.a;
 }
 
 float hash12(vec2 p) {
@@ -84,7 +90,7 @@ void fragment() {
 		alb = gc_mean(wa, wb) * gc_gain;
 	}
 	// derivatives outside any branch (the wall mask multiplies instead)
-	float wall = 1.0 - step(0.5, abs(wnrm.y));
+	float wall = (1.0 - step(0.5, abs(wnrm.y))) * step(0.75, glaze);
 	vec2 along = normalize(vec2(-wnrm.z, wnrm.x) + vec2(1e-5));
 	vec2 c = vec2(dot(wpos.xz, along) / bay_m, wpos.y / floor_m);
 	vec2 f = fract(c);
@@ -109,6 +115,8 @@ void fragment() {
 		// (the mean of the mix, where a window is under a pixel)
 		vec3 mean_src = vec3(0.82, 0.74, 0.62) * 0.72;
 		EMISSION = window_glow * kit_night * wall * mix(src * win * lit, mean_src * share * lit_share, far);
+		// (P2-1021) a floodlit mark: a warm wash at night
+		EMISSION += alb * window_light * 0.9 * kit_night * (step(0.25, glaze) - step(0.75, glaze));
 	}
 	// (P2-664) a far roof greys and dims at night like the near shells' tops: it sees only the dark sky
 	float up = step(0.7, normalize(wnrm).y);

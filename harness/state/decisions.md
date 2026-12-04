@@ -1423,3 +1423,12 @@ Decision: the intake writes a Blender-made model as `<kind>_baked.glb` next to t
 - River bridges past the edge (section 19.6): OSM bridge ways of road classes and rail, 80 m or longer, that cross water or sand in the class map, as deck masses (slab 2.5 m, top 10 m over the band ground, a pier every 45 m; width 22 m motorway to 9 m link, 10 m rail) in the shell tile or massing cell of each segment: 277 segments, 12.8 km.
 - Sky count at level views: city('lod', {skyhole}) gets an optional third black frame ('c'); far_ring_edge.js uses it at 1.5 m and 10 m, 16 frames apart, so swaying foliage and capture noise are left out. The 300 m views keep a, b, read.
 - Not built in this run: roads painted in the band's class map (a FOLLOW-UP of P2-1020).
+
+## 2026-12-04 Ghazipur landfill parked (owner)
+- Anmol 2026-12-04: "ok we can leave ghazipur landfill", then "we'll do that later". P2-1022 skipped and parked in DEFERRED.md. The stop plan becomes: P2-1021, then P2-1023 (started with --force-deps over its P2-1022 dependency, quoting these words), then stop.
+
+## 2026-12-04 P2-1021 round 2: the floating pillars (owner fault) and the rim ground
+- The owner pillars were the P2-1020 band cards, not the rim towers (A/B with --style-off=rim and =bandblocks). The bake stored each card half width in NORMAL.x, but Godot 4 keeps normals at unit length, so every card was drawn 2 m wide instead of 20 to 290 m. The half width now rides in UV.x, read by far_ring.gd read_kfl1(card_width); KFL1 format unchanged; test_card_half_width_rides_in_uv.
+- The rim gets its own ground: the band fall of 1 percent run on to 5.4 km past the edge, then an apron down to the floor at 7.8 km; towers, the chimney and the river stand on it at their real height, not from the floor 120 m under the map ground.
+- TV and radio masts are never drawn as raised footprints (the 235 m Pitampura tower was a needle); a sourced model can come as a skyline mark later.
+- Skyline marks live in landmark_list.json `skyline`, outside the registry; a mark with no sourced silhouette is drawn by nobody (the Lotus Temple and the Chhatarpur spires are out until sourced models exist); the rim uses the far shader and engine fog.

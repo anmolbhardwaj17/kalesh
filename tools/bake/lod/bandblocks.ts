@@ -227,10 +227,12 @@ export interface BandBlocksInput {
 }
 
 /** The footprints of the band in the game: those outside the edge, off the map tiles, in the band and within MASS_END_KM. */
-export function placeFootprints(b: BandBlocksInput, list: readonly { ring: P2[]; tags: { height?: string; levels?: string }; type: string }[], r2g: (p: readonly [number, number]) => [number, number], direct: (p: readonly [number, number]) => [number, number] | null): BandFootprint[] {
+export function placeFootprints(b: BandBlocksInput, list: readonly { ring: P2[]; tags: { height?: string; levels?: string }; type: string }[], r2g: (p: readonly [number, number]) => [number, number], direct: (p: readonly [number, number]) => [number, number] | null, skip: (real: P2) => boolean = () => false): BandFootprint[] {
   const out: BandFootprint[] = [];
   for (const f of list) {
     const ck = centroid(f.ring);
+    // (P2-1021) a rim mark's footprints: the rim draws them at the mark's bearing
+    if (skip(ck)) continue;
     const cg = r2g(ck);
     const past = pastEdgeKm(cg, b.polygon);
     const zone = zoneOf(past);
@@ -334,7 +336,7 @@ export function massBlocks(b: BandBlocksInput, mc: MassCells, key: string, zone:
 /**
  * The impostor cards of a cell's card zone Blocks: one card per merged rectangle of one height and shade, its foot at
  * the ground under its middle (less the sink) and its top at the block's height. A card's four corners all stand on
- * its upright line (the middle); NORMAL.x carries the signed half width, which far_lod.gdshader's `card` mode turns
+ * its upright line (the middle); NORMAL.x carries the signed half width (far_ring.gd moves it to UV.x: the engine keeps normals unit length), which far_lod.gdshader's `card` mode turns
  * toward the camera (the normal it lights by is the way to the camera).
  */
 export function cardMesh(m: FarMesh, bl: Blocks, groundY: (x: number, z: number) => number, origin: V3, spec: LevelSpec = MASS_SPEC): number {

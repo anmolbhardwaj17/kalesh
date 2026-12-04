@@ -41,6 +41,7 @@ const FlyWorld := preload("res://world/fly_world.gd")
 const LifeSystems := preload("res://world/life_systems.gd")
 const RingPlan := preload("res://world/streaming/ring_plan.gd")
 const FarRing := preload("res://world/systems/far_ring.gd")
+const FarRim := preload("res://world/lod/far_rim.gd")
 const RoadStuds := preload("res://world/systems/road_studs.gd")
 const StudDraw := preload("res://render/road_stud_draw.gd")
 const Beacons := preload("res://render/beacons.gd")
@@ -190,6 +191,10 @@ func setup(dir: String, build_landmarks := true) -> bool:
 	landmarks = Landmarks.new()
 	landmarks.setup(index, build_landmarks)
 	add_child(landmarks)
+	# (P2-1021) the skyline marks of the rim: drawn once, at their real bearing (far_rim.gd)
+	var rim_marks := FarRim.marks(str(index.composite_hash), off.split(","))
+	FarRim.drop_far_when_ready(landmarks, rim_marks)
+	FarRim.place_infra(index.infra_skyline, rim_marks)
 	StreamCore.BootProfile.part("landmarks")
 	if infra != null and build_landmarks:
 		Infra.skyline(self, index.infra_skyline, landmarks.haze)
@@ -210,7 +215,8 @@ func setup(dir: String, build_landmarks := true) -> bool:
 		if index.composite_hash != "" and not legacy:
 			# (P2-1019) `--style-off=band` leaves the backdrop band's ground out (the band's cost A/B)
 			# (P2-1020) `--style-off=bandblocks` leaves the band's shells, massing and cards out (their cost A/B)
-			far = FarRing.attach(self, FarRing.CITY_DIR, index.composite_hash, core, false, "band" in off.split(","), "bandblocks" in off.split(","))
+			# (P2-1021) `--style-off=rim` leaves the skyline rim out (its cost A/B)
+			far = FarRing.attach(self, FarRing.CITY_DIR, index.composite_hash, core, false, "band" in off.split(","), "bandblocks" in off.split(","), "rim" in off.split(","))
 		if far == null:
 			FarRing.attach(self, dir, index.bake_hash, core, legacy)
 	StreamCore.BootProfile.part("far")
