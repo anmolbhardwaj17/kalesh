@@ -2907,3 +2907,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-04 13:48 [P2-039] skipped: Replaced by P2-1019, P2-1020, P2-1021, P2-1022, P2-1023 (split 2026-12-04, one 90 minute builder run each): band ground and class map, band blocks, skyline rim and marks, the Ghazipur landfill from afar, night lights plus the six edge views and the cost proof. The owner's notes (landfill ids, height and bearing, respect rule, the Watch Dogs 2 sky bar) moved to P2-1022, P2-1021 and P2-1023. Overlaps left to P2-688 (sky to fog band), P2-476 and P2-558 (stand-ins inside the edge), P2-555 (the Yamuna inside the edge), P2-621 (quiet window perf of the far ring).
 - 2026-12-04 13:48 [P8-009] deps now: P2-214, P2-1023
 - 2026-12-04 13:49 [P2-1019] deps now: P2-207, P2-1017
+- 2026-12-04 13:50 [P2-1017] start (attempt 1): city_chandni_walk load time 10.6 to 10.9 s, over the 10 s fail budget on main
