@@ -2890,3 +2890,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-04 13:41 [P2-692] partial: city_lod_140 p95 sits on its pilot-era 10 ms line on the composite city (9.6 to 10.2 ms quiet; triangle cut 0.847 to 0.850 against 0.85); GPU-bound, needs a whole-map GPU cost cut or the owner's line (follow-up P2-621, lane world)
 - 2026-12-04 13:46 [P2-1019] added: Backdrop band ground: the ring past the map edge with a ground class map and the river running on (type map)
 - 2026-12-04 13:46 [P2-1020] added: Backdrop band blocks: the real blocks past the edge as grey shells to 600 m and massing to 3 km (type map)
+- 2026-12-04 13:46 [P2-1021] added: Skyline rim past the band: silhouettes at 3 to 5 km and the skyline marks at their real bearings (type map)
