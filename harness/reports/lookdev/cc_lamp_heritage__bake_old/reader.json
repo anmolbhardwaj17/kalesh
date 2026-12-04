@@ -1,0 +1,44 @@
+{
+ "asset": "cc_lamp_heritage__bake_old",
+ "bar": "hero",
+ "photo": "photo 2026-11-14, the owner, owner reference, local only",
+ "sheet": "2026-12-03.jpg",
+ "maker": "builder P2-842",
+ "reader": "reader P2-842 look-dev reader",
+ "model": "sonnet",
+ "batch": [
+  "lamp_street_pole__bake_old",
+  "cc_lamp_heritage__bake_old"
+ ],
+ "minutes": 11,
+ "rows": [
+  {
+   "differs": "Shaft: the photo post is dark cast iron with a thick moulded base and scrolled collars. The new shaft is a smooth tapered tube with a small round plinth at the foot and a plain ring under the arms. No fluting, no moulded base step, no cast seams at 3 m. Looks like a painted pipe, not cast iron. The old kind is the same.",
+   "notice": 3
+  },
+  {
+   "differs": "Paint wear: near-black flat paint on the whole shaft. The photo post has grime, scuffs and peeling. The new kind adds an orange-brown rust collar at the foot (damp splash, a visible cause, better than old), but the upper shaft and arms have no wear at all.",
+   "notice": 3
+  },
+  {
+   "differs": "Arms and globes at 10 m: two curved arms with a globe each and a collar between, close to the photo's twin-arm shape and as good as the old kind. In the photo the arms carry a scroll or ring crown above the post; the new top is a small plain cap. The photo is small, so this is a likely difference, not a sure one.",
+   "notice": 3
+  },
+  {
+   "differs": "Glass at night: the lit globes are plain white spheres with soft bloom at 22:00 and 18:30. No opal falloff, no cap or ring shadow on the glass. Same as the old kind. At 10 m and 14.6 m they read as lamps, not blown-out discs.",
+   "notice": 3
+  },
+  {
+   "differs": "22:00 pool: soft warm-white pool on the paving with a smooth falloff and no hard ring in the 4.9 m, 3 m and 14.6 m cells. The arm shadow shows on the ground. Passes the pool check.",
+   "notice": 0
+  },
+  {
+   "differs": "Foot cells are not like for like: the new rows show a 0.5 x 1.4 m close view and the old rows show the whole lamp, so the old foot cannot be compared at 3 m. From the 4.9 m cells the old foot has no rust tint and the new one does.",
+   "notice": 0
+  },
+  {
+   "differs": "Scale: 4.5 m tall against the 1.75 m figure, stands on the pavers with its shadow, nothing floats. New against old: slightly better at the foot, the same at 10 m, not worse.",
+   "notice": 0
+  }
+ ]
+}
