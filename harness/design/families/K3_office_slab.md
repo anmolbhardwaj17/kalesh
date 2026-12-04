@@ -42,26 +42,26 @@ Building sets that map here: `institutional_offices`, `central_vista_offices`, `
 | Measure | Value |
 |---|---|
 | Floors (p10, p50, p90) | 3, 5, 12 |
-| Storey height | 3.6 m, ground storey 4.8 m |
+| Storey height | 3.6 m, ground storey 4.5 m |
 | Plot frontage | 30 to 120 m |
 | Building depth | 14 to 25 m |
 | Setback from the road edge | 8 to 30 m |
 | Parapet | 1 m |
 
-Evidence: OSM levels in the institutional_offices zones p10 3, p50 5, p90 12 (archetype institutional_offices); district bible institutional_offices (4 to 12 floors on walled plots of 1 ha or more); area sheets ito and press_row_zafar_marg (glass and concrete slabs of 6 to 15 floors), agrasen_baoli_hailey_lanes (towers of 12 to 20 storeys), kashmere_gate_transit (terminal hall 10 to 12 m).
+Evidence: OSM levels in the institutional_offices zones p10 3, p50 5, p90 12 (archetype institutional_offices); district bible institutional_offices (4 to 12 floors on walled plots of 1 ha or more); area sheets ito and press_row_zafar_marg (glass and concrete slabs of 6 to 15 floors), agrasen_baoli_hailey_lanes (towers of 12 to 20 storeys), kashmere_gate_transit (terminal hall 10 to 12 m); board K3.md (P2-954, 15 dated photos): office bays 3.6 to 4.5 m (fins at 1.0 to 1.3 m inside a bay), upper storey 3.4 to 3.8 m with ribbon windows 1.2 to 1.7 m high, ground storey 4.0 to 5.0 m on a 0.3 to 0.6 m plinth, parapet 0.9 to 1.5 m, 6 to 11 floors on the central slabs.
 
 ## The 8 pieces
 
 | Slot | Piece | What it is | Width m | Height m |
 |---|---|---|---|---|
-| gf_shop | `k3_ground_glass` | Glazed ground bay (bank, reception, showroom, ticket hall) under a deep concrete canopy | 3.6 to 7.2 | 4.5 to 6 |
-| gf_plain | `k3_ground_plain` | Plain ground bay of exposed concrete, brick or stone cladding with high windows | 3.6 to 7.2 | 4.5 to 6 |
+| gf_shop | `k3_ground_glass` | Glazed ground bay (bank, reception, showroom, ticket hall) under a deep concrete canopy | 3.6 to 7.2 | 4 to 6 |
+| gf_plain | `k3_ground_plain` | Plain ground bay of exposed concrete, red sandstone or brick cladding with high windows or a jaali, the name letters on the band over it on some | 3.6 to 7.2 | 4 to 6 |
 | up_window | `k3_window_band` | Office bay of a ribbon window between concrete or brick spandrels, deep vertical fins | 3.6 to 7.2 | 3.4 to 3.8 |
 | up_balcony | `k3_sunshade_bay` | Bay behind a deep concrete sun shade grid (brise soleil), the 1960s to 1980s Delhi office face | 3.6 to 7.2 | 3.4 to 3.8 |
 | corner | `k3_stair_core` | Blank stair and lift core at the end of the slab, small stair windows in a column | 4 to 8 | 3.4 to 4.8 |
-| parapet | `k3_parapet` | Low concrete parapet with a coping, the name letters fixed on it on some | 3.6 to 7.2 | 0.9 to 1.2 |
+| parapet | `k3_parapet` | Concrete parapet with a coping, a deep plain band over a sun shade face, the name letters on a steel frame on it on some | 3.6 to 7.2 | 0.9 to 1.5 |
 | roof_room | `k3_plant_room` | Lift machine room and plant housing, a cooling tower and a water tank | 6 to 12 | 3 to 4.5 |
-| entry | `k3_porch_gate` | Canopied porch at the door, and at the road a sliding gate in the boundary wall with a guard hut | 6 to 12 | 3.5 to 5 |
+| entry | `k3_porch_gate` | Canopied porch at the door, and at the road a steel gate between stone piers under a tensile or steel canopy, a guard hut and a railing on a low wall | 6 to 12 | 3.5 to 6 |
 
 ## Colours
 
@@ -85,4 +85,4 @@ Evidence: archetype institutional_offices (grey concrete, brown cream, glass tin
 
 ## Photos
 
-The dated Delhi photo board and the measured size sheet are P2-954; until then the evidence above is the zone area sheets in `harness/design/areas/`.
+The dated Delhi photo board and the measured size sheet: [K3.md](K3.md) (hand written, not generated). The sizes and pieces above take its measured numbers.

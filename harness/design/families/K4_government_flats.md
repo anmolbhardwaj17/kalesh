@@ -40,7 +40,7 @@ Building sets that map here: `government_quarters`.
 | Setback from the road edge | 3 to 6 m |
 | Parapet | 0.95 m |
 
-Evidence: OSM levels in the government_quarters zones p10 2, p50 3, p90 4 (archetype government_quarters); area sheet rangrez_gali (three storey flat blocks 6 to 9 m with arched gaps, balconies and air conditioners); district bible government_quarters (two to four storey flats on a colony grid, low walls, a park in the middle).
+Evidence: OSM levels in the government_quarters zones p10 2, p50 3, p90 4 (archetype government_quarters); area sheet rangrez_gali (three storey flat blocks 6 to 9 m with arched gaps, balconies and air conditioners); district bible government_quarters (two to four storey flats on a colony grid, low walls, a park in the middle); board K4.md (P2-955, 12 dated photos): Lodhi Colony blocks of two storeys 7 to 8 m to the parapet top, storey 3.0 to 3.2 m on a 0.45 to 0.6 m plinth, window bays 3.0 to 3.5 m, front windows 1.1 to 1.3 by 1.3 to 1.5 m under a 2.2 to 3.1 m chhajja, arched gaps 2.3 to 2.6 m wide and 3.2 to 5.0 m high, parapet 0.9 to 1.0 m, a 3 to 4 m strip between the kerb and the wall.
 
 ## The 8 pieces
 
@@ -76,4 +76,4 @@ Evidence: archetype government_quarters (cream yellow, cream, white render, fade
 
 ## Photos
 
-The dated Delhi photo board and the measured size sheet are P2-955; until then the evidence above is the zone area sheets in `harness/design/areas/`.
+The dated Delhi photo board and the measured size sheet: [K4.md](K4.md) (hand written, not generated). The sizes and pieces above take its measured numbers.
