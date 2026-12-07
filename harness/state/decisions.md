@@ -1438,3 +1438,6 @@ Decision: the intake writes a Blender-made model as `<kind>_baked.glb` next to t
 
 ## 2026-12-08 The far ground grid fills its voids from the nearest height, not the mean (P2-1023)
 - tools/bake/lod/farlod.ts Ground.fill: cells past its 8 averaging rings now take the nearest filled height (a breadth-first walk) instead of the folder's mean. Why: the backdrop band reads its edge heights there; with the mean it stood up to 16 m over or under the map's end at the edge places (seams, floating lamps, the highway past the Gurugram toll hidden). Only void cells change; cells with a surface keep their height. Needs npm run farlod:city after a tile bake as before.
+
+## 2026-12-08 Two builders at a time (mode switch)
+- Anmol 2026-12-08: "are there things we are run in parallel , idm using 2 builders at a time ritgh now". ONE BUILDER AT A TIME is off; TWO BUILDERS AT A TIME is on: the world lane in the main checkout (P2-1028 running) and the Blender lane in .worktrees/blender (P2-1011 next). Why the Blender lane: it works in its own checkout on asset files (Blender sources, the prop library) that the backdrop and world tasks never touch, and it is the next lane in the goal order. The CP trial stays paused.
