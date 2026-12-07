@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-07T22:33:29.146Z",
+  "updated": "2026-12-07T22:33:33.455Z",
   "phases": [
     {
       "id": "P0",
@@ -36686,7 +36686,8 @@
       "status": "skipped",
       "attempts": 0,
       "notes": [
-        "skipped: Owner 2026-12-04: \"ok we can leave ghazipur landfill\". Parked in DEFERRED.md; the run goes P2-1021, P2-1023, then stop."
+        "skipped: Owner 2026-12-04: \"ok we can leave ghazipur landfill\". Parked in DEFERRED.md; the run goes P2-1021, P2-1023, then stop.",
+        "From P2-1023: the landfill birds and smoke were left out of the band cost while this is parked; add them to the cost when it resumes."
       ],
       "created": "2026-12-04T08:16:47.546Z",
       "type": "map",
