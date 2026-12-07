@@ -54,7 +54,21 @@ export function scanReports(checkout, n = PER_LANE) {
 }
 
 /**
+ * Where a lane's pictures live: its own worktree, or the main checkout for "main" and for a lane with no worktree folder
+ * (P2-1031: the world and people lanes work in the main checkout). { root, served } with served the lane name the /lane/
+ * route resolves (resolveLaneFile stays strict). Null for a name that is not a lane name.
+ */
+export function laneCheckout(main, lane) {
+  const root = laneRoot(main, lane);
+  if (!root) return null;
+  if (lane === 'main' || fs.existsSync(root)) return { root, served: lane };
+  return { root: main, served: 'main' };
+}
+
+/**
  * The lanes to show. Builder side: the main lane (always) and every lane that has a running non-verifier agent.
+ * A builder of a lane with no worktree folder works in the main checkout: its task, job and start go on the main card
+ * (with via = its lane) unless an agent of lane "main" is set (P2-1031).
  * Verifier side: every lane with a running verifier agent, and the "verify" snapshot folder when it has pictures.
  * Each lane: { lane, role, task, what, since, items: [{ name, t, url }] } with url = /lane/<lane>/<path under harness/reports>.
  */
@@ -67,17 +81,20 @@ export function liveLanes(main, agents, extraMain = [], n = PER_LANE) {
     if (!byLane.has(k)) byLane.set(k, { lane: a.lane, side, agent: a });
   }
   const mk = (lane, side, agent) => {
-    const root = laneRoot(main, lane);
-    if (!root || (lane !== 'main' && !fs.existsSync(root))) return null;
-    let items = scanReports(root, n).map((x) => ({ name: x.name, t: x.t, url: `/lane/${lane}/${x.name.split('/').map(encodeURIComponent).join('/')}` }));
+    const at = laneCheckout(main, lane);
+    if (!at || (!agent && at.served !== lane)) return null; // only an agent working there brings a lane onto the main checkout
+    let items = scanReports(at.root, n).map((x) => ({ name: x.name, t: x.t, url: `/lane/${at.served}/${x.name.split('/').map(encodeURIComponent).join('/')}` }));
     if (lane === 'main' && side === 'builder') items = [...items, ...extraMain].sort((a, b) => b.t - a.t).slice(0, n);
-    return { lane, role: side, task: agent?.task || '', what: agent?.what || '', since: agent?.since || null, items };
+    const out = { lane, role: side, task: agent?.task || '', what: agent?.what || '', since: agent?.since || null, items };
+    if (agent && agent.lane && agent.lane !== lane) out.via = agent.lane;
+    return out;
   };
+  const inMain = (v) => v.side === 'builder' && v.lane !== 'main' && laneCheckout(main, v.lane)?.served === 'main';
   const builders = [];
-  const mainAgent = byLane.get('builder:main');
+  const mainAgent = byLane.get('builder:main') || [...byLane.values()].find(inMain);
   const m = mk('main', 'builder', mainAgent?.agent);
   if (m) builders.push(m);
-  for (const [, v] of byLane) if (v.side === 'builder' && v.lane !== 'main') { const l = mk(v.lane, 'builder', v.agent); if (l) builders.push(l); }
+  for (const [, v] of byLane) if (v.side === 'builder' && v.lane !== 'main' && !inMain(v)) { const l = mk(v.lane, 'builder', v.agent); if (l) builders.push(l); }
   const verifiers = [];
   for (const [, v] of byLane) if (v.side === 'verifier') { const l = mk(v.lane, 'verifier', v.agent); if (l && l.items.length) verifiers.push(l); }
   if (!verifiers.some((v) => v.lane === 'verify')) { const l = mk('verify', 'verifier', null); if (l && l.items.length) verifiers.push(l); }
