@@ -26,6 +26,7 @@ const SHADER := preload("res://world/lod/far_lod.gdshader")
 const FLOOR_SHADER := preload("res://world/lod/far_floor.gdshader")
 const GroundClass := preload("res://world/plots/ground_class.gd")
 const BootPreload := preload("res://core/boot_preload.gd")
+const FarLights := preload("res://world/lod/far_lights.gd")
 ## (P2-554) The composite city's far meshes (npm run farlod:city), keyed by its compositeHash.
 const CITY_DIR := "res://world/tiles_city/"
 ## (P2-554) The skyline and the skirt load within this many metres of the focus (and EDGE_PAST_SKY_M past the edge).
@@ -73,6 +74,8 @@ var mass := {}
 var cards: MeshInstance3D = null
 ## (P2-1021) the skyline rim (one mesh)
 var rim: MeshInstance3D = null
+## (P2-1023) the band's night lights (far_lights.gd, one MultiMesh)
+var lights: MultiMeshInstance3D = null
 var card_mat: ShaderMaterial = null
 ## 1 km cell key -> its band shell tiles
 var _band_by_cell := {}
@@ -103,8 +106,8 @@ var _count := {"entered": 0, "left": 0, "hid": 0, "showed": 0}
 ## `legacy` keeps the P2-012 ring (every skyline cell at the start, no skirt or floor; `--style-off=farcity`).
 ## `no_band` (P2-1019, `--style-off=band`) leaves the skirt cells out: the backdrop band's ground A/B.
 ## `no_blocks` (P2-1020, `--style-off=bandblocks`) leaves the band's shells, massing and cards out: their A/B.
-## `no_rim` (P2-1021, `--style-off=rim`) leaves the skyline rim out: its A/B.
-static func attach(world: Node3D, folder: String, bake_hash: String, stream: Node, legacy := false, no_band := false, no_blocks := false, no_rim := false) -> Node3D:
+## `no_rim` (P2-1021, `--style-off=rim`) leaves the skyline rim out: its A/B. `no_lights` (P2-1023, `farlights`) the lights.
+static func attach(world: Node3D, folder: String, bake_hash: String, stream: Node, legacy := false, no_band := false, no_blocks := false, no_rim := false, no_lights := false) -> Node3D:
 	var f := folder + "lod/index.json"
 	if not FileAccess.file_exists(f):
 		print("far ring: %s has no far meshes (node tools/bake/lod/build.ts)" % folder)
@@ -159,6 +162,8 @@ static func attach(world: Node3D, folder: String, bake_hash: String, stream: Nod
 		out._load(RING_RIM, Vector2i.ZERO, folder + "lod/rim.kfl")
 	elif no_rim:
 		print("far ring: the skyline rim is off (--style-off=rim)")
+	if out.meta.get("lights") is Dictionary and not no_lights and not no_blocks:
+		out.lights = FarLights.attach(out, folder + "lod/lights.klt")
 	return out
 
 
@@ -506,7 +511,7 @@ func _held_bytes() -> int:
 ## (P2-1020) The band blocks' triangles in the camera's view (shells, massing, cards: their boxes against the frustum).
 func band_in_view() -> Dictionary:
 	var cam := get_viewport().get_camera_3d()
-	var out := {"band": 0, "mass": 0, "cards": 0, "rim": 0, "draws": 0, "rimDraws": 0}
+	var out := {"band": 0, "mass": 0, "cards": 0, "rim": 0, "draws": 0, "rimDraws": 0, "calls": {"band": 0, "mass": 0, "cards": 0, "rim": 0}}
 	if cam == null:
 		return out
 	var planes := cam.get_frustum()
@@ -532,11 +537,13 @@ func band_in_view() -> Dictionary:
 				break
 		if inside:
 			out[e[0]] += int(mi.get_meta("tris", 0))
+			out.calls[e[0]] += 1
 			if e[0] == "rim":
 				out.rimDraws += 1
 			else:
 				out.draws += 1
 	out["tris"] = int(out.band) + int(out.mass) + int(out.cards)
+	out["lightDraws"] = int((lights.call("info") as Dictionary).draws) if lights != null else 0
 	return out
 
 
@@ -571,6 +578,7 @@ func info() -> Dictionary:
 		"mass": {"cells": mass.size(), "loaded": _loaded(mass), "tris": _tris.mass, "bytes": _bytes.mass},
 		"cards": {"loaded": cards != null, "tris": _tris.cards, "bytes": _bytes.cards},
 		"rim": {"loaded": rim != null, "tris": _tris.rim, "bytes": _bytes.rim, "surfaces": rim.mesh.get_surface_count() if rim != null else 0},
+		"lights": lights.call("info") if lights != null else {},
 		"bandBlocksBytes": int(_bytes.band) + int(_bytes.mass) + int(_bytes.cards),
 		"bytes": _held_bytes(), "bytesPeak": bytes_peak, "skyM": core.plan.radius[RingPlan.RING_SKYLINE],
 		"folder": dir, "composite": bool(meta.get("composite", false)), "floor": floor_node != null and floor_node.visible, "bakeHash": meta.get("bakeHash", ""),

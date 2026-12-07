@@ -1435,3 +1435,6 @@ Decision: the intake writes a Blender-made model as `<kind>_baked.glb` next to t
 
 ## 2026-12-04 Paused by the owner
 - Anmol 2026-12-04: "bro we gotta stop now whatever taks is done put in to playlatest buildone and lets pause". P2-1023 was stopped mid run and parked as WIP commit cd741ed3c on task/P2-1023-backdrop-night (not merged). The play copy holds main at the pause. No builder starts until he says go.
+
+## 2026-12-08 The far ground grid fills its voids from the nearest height, not the mean (P2-1023)
+- tools/bake/lod/farlod.ts Ground.fill: cells past its 8 averaging rings now take the nearest filled height (a breadth-first walk) instead of the folder's mean. Why: the backdrop band reads its edge heights there; with the mean it stood up to 16 m over or under the map's end at the edge places (seams, floating lamps, the highway past the Gurugram toll hidden). Only void cells change; cells with a surface keep their height. Needs npm run farlod:city after a tile bake as before.

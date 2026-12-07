@@ -216,7 +216,7 @@ func setup(dir: String, build_landmarks := true) -> bool:
 			# (P2-1019) `--style-off=band` leaves the backdrop band's ground out (the band's cost A/B)
 			# (P2-1020) `--style-off=bandblocks` leaves the band's shells, massing and cards out (their cost A/B)
 			# (P2-1021) `--style-off=rim` leaves the skyline rim out (its cost A/B)
-			far = FarRing.attach(self, FarRing.CITY_DIR, index.composite_hash, core, false, "band" in off.split(","), "bandblocks" in off.split(","), "rim" in off.split(","))
+			far = FarRing.attach(self, FarRing.CITY_DIR, index.composite_hash, core, false, "band" in off.split(","), "bandblocks" in off.split(","), "rim" in off.split(","), "farlights" in off.split(","))
 		if far == null:
 			FarRing.attach(self, dir, index.bake_hash, core, legacy)
 	StreamCore.BootProfile.part("far")

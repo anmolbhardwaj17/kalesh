@@ -57,6 +57,15 @@ describe('far ring bake', () => {
     holes.addLow(half.pos, half.idx);
     holes.fill();
     expect(holes.at(17.5, 2.5)).toBeCloseTo(7, 5);
+    // (P2-1023) far past the last surface (beyond the averaging rings) the height is the nearest one, not the mean
+    const far = new Ground(new Grid(0, 0, 5, 40, 1));
+    const lowEnd = square(0, 0, 10, 5, 3);
+    const highEnd = square(190, 0, 200, 5, 30);
+    far.addLow(lowEnd.pos, lowEnd.idx);
+    far.addLow(highEnd.pos, highEnd.idx);
+    far.fill();
+    expect(far.at(62.5, 2.5)).toBeCloseTo(3, 5);
+    expect(far.at(137.5, 2.5)).toBeCloseTo(30, 5);
   });
 
   it('a building becomes one block with its roof height, wall colour and walls down into the ground', () => {
