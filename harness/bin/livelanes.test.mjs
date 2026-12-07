@@ -75,6 +75,44 @@ describe('live lanes (P2-066)', () => {
     expect(builders[0].task).toBe('');
   });
 
+  // P2-1031 (owner note mmx92nd57): the world and people lanes work in the main checkout, so they have no .worktrees/<lane>
+  // folder. Before the fix their agent row was dropped and the main card had no task, so the page hid the main checkout's shots.
+  it('a lane with no worktree folder shows on the main card with its task and the main shots', () => {
+    const since = '2026-12-07T22:57:15.795Z';
+    const { builders } = liveLanes(main, [{ name: 'builder-1031', lane: 'world', role: 'builder', task: 'P2-1031', what: 'live strip', since }]);
+    expect(builders.map((b) => [b.lane, b.task, b.what, b.since, b.via])).toEqual([['main', 'P2-1031', 'live strip', since, 'world']]);
+    expect(builders[0].items.map((x) => x.name)).toEqual(scanReports(main).map((x) => x.name));
+    expect(builders[0].items[0].url).toBe('/lane/main/signs/sign1.jpg');
+    expect(resolveLaneFile(main, 'main', builders[0].items[0].url.slice('/lane/main/'.length))).toBe(rep('main', 'signs', 'sign1.jpg'));
+  });
+
+  it('a verifier in a lane with no worktree folder reads the main checkout', () => {
+    const { verifiers } = liveLanes(main, [{ name: 'v', lane: 'people', role: 'verifier', task: 'P2-900', what: 'checking' }]);
+    expect(verifiers.map((v) => [v.lane, v.task])).toEqual([['people', 'P2-900'], ['verify', '']]);
+    expect(verifiers[0].items[0].url).toBe('/lane/main/signs/sign1.jpg');
+  });
+
+  it('an agent row of lane main keeps the main card; lanes with a worktree are unchanged', () => {
+    const agents = [
+      { name: 'w', lane: 'world', role: 'builder', task: 'P2-2', what: 'world' },
+      { name: 'm', lane: 'main', role: 'builder', task: 'P2-1', what: 'main' },
+      { name: 'b', lane: 'map', role: 'builder', task: 'P2-3', what: 'map' },
+    ];
+    const { builders } = liveLanes(main, agents);
+    expect(builders.map((b) => [b.lane, b.task, b.via || ''])).toEqual([['main', 'P2-1', ''], ['map', 'P2-3', '']]);
+    expect(builders[1].items[0].url).toBe('/lane/map/map/m0.png');
+  });
+
+  it('the verify card never falls back to the main checkout when .worktrees/verify is missing', () => {
+    const bare = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'livelanes-bare-')));
+    try {
+      png(path.join(bare, 'harness', 'reports', 'shots', 'b.png'), 1);
+      const { builders, verifiers } = liveLanes(bare, [{ name: 'x', lane: 'world', role: 'builder', task: 'P2-7' }]);
+      expect(verifiers).toEqual([]);
+      expect(builders.map((b) => [b.lane, b.task, b.items.map((i) => i.url)])).toEqual([['main', 'P2-7', ['/lane/main/shots/b.png']]]);
+    } finally { fs.rmSync(bare, { recursive: true, force: true }); }
+  });
+
   describe('path guard', () => {
     it('serves images under harness/reports of main and worktrees', () => {
       expect(resolveLaneFile(main, 'main', 'shots/a.png')).toBe(rep('main', 'shots', 'a.png'));

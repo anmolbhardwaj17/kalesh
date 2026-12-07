@@ -565,17 +565,19 @@ function chip(s) { return `<span class="chip ${esc(s)}">${esc(String(s).replace(
 // Live now (P2-066): the newest pictures per lane, each card labelled with the lane, the task and the agent's one-line job.
 // P2-222 (8): a lane shows only pictures made since its task started; a lane with none (or no running task) is hidden, and
 // the verifier strip shows only while a verifier runs.
+// P2-1031: a lane with no worktree (world, people) works in the main checkout; its agent's task is on the main card, `via` names it.
 function liveStrip() {
   const L = S.live || {};
+  const laneWord = (lane) => (LANE_WORD[lane.lane] || lane.lane) + (lane.via ? ` (${LANE_WORD[lane.via] || lane.via})` : '');
   const card = (lane, x) => {
-    const tag = [LANE_WORD[lane.lane] || lane.lane, lane.task, lane.what].filter(Boolean).join(', ');
-    return `<figure data-src="${esc(x.url)}?t=${x.t}" data-name="${esc(tag + ': ' + x.name)}" title="${esc(tag)}"><img loading="lazy" src="${esc(x.url)}?t=${x.t}" alt="${esc(x.name)}"><figcaption>${esc(x.name.replace(/^(look_proof|look)\//, '').replace(/\.(png|jpe?g)$/i, ''))}<div class="who"><span class="muted">${ago(x.t)}</span> · ${esc([LANE_WORD[lane.lane] || lane.lane, lane.task].filter(Boolean).join(' · '))}</div></figcaption></figure>`;
+    const tag = [laneWord(lane), lane.task, lane.what].filter(Boolean).join(', ');
+    return `<figure data-src="${esc(x.url)}?t=${x.t}" data-name="${esc(tag + ': ' + x.name)}" title="${esc(tag)}"><img loading="lazy" src="${esc(x.url)}?t=${x.t}" alt="${esc(x.name)}"><figcaption>${esc(x.name.replace(/^(look_proof|look)\//, '').replace(/\.(png|jpe?g)$/i, ''))}<div class="who"><span class="muted">${ago(x.t)}</span> · ${esc([laneWord(lane), lane.task].filter(Boolean).join(' · '))}</div></figcaption></figure>`;
   };
   const fresh = (lane) => { const t0 = Date.parse(lane.since || ''); return isFinite(t0) ? (lane.items || []).filter((x) => x.t >= t0 - 1000) : []; };
   const part = (title, lanes) => {
     const rows = (lanes || []).map((lane) => {
       const game = (x) => (/^shots\//.test(x.name || '') || /^shots\//.test((x.url || '').replace(/^\/[a-z]+\//, '')) ? 0 : 1); const byGame = (a, b) => (game(a) - game(b)) || (b.t - a.t); const fr = fresh(lane).sort(byGame); const frSet = new Set(fr); const items = fr.concat((lane.items || []).filter((x) => !frSet.has(x)).sort(byGame)).slice(0, 8).sort(byGame); if (!fr.length && !lane.task) return ''; if (!items.length) return '';
-      const head = `<div class="lanehead"><b>${esc(LANE_WORD[lane.lane] || lane.lane)}</b>${lane.task ? ' &middot; ' + esc(lane.task) : ''}${lane.what ? ' &middot; ' + esc(lane.what) : ''}${lane.since ? ` &middot; <span class="muted">${esc(spent(lane.since))}</span>` : ''}</div>`;
+      const head = `<div class="lanehead"><b>${esc(laneWord(lane))}</b>${lane.task ? ' &middot; ' + esc(lane.task) : ''}${lane.what ? ' &middot; ' + esc(lane.what) : ''}${lane.since ? ` &middot; <span class="muted">${esc(spent(lane.since))}</span>` : ''}</div>`;
       return head + `<div class="shots live8">${items.map((x) => card(lane, x)).join('')}</div>`;
     }).join('');
     return rows ? `<h2>${title}</h2>${rows}` : '';
@@ -781,7 +783,7 @@ function signoffBlock() {
 }
 // Agents now: one line per running builder or verifier (harness/bin/agents.mjs), right below the sign-offs.
 const ROLE_WORD = { builder: 'Builder', verifier: 'Verifier', helper: 'Helper' };
-const LANE_WORD = { main: 'main lane', map: 'map lane', cars: 'cars lane', prep: 'prep lane', lane2: 'lane 2', verify: 'verify lane', verify2: 'verify lane 2' };
+const LANE_WORD = { main: 'main lane', map: 'map lane', cars: 'cars lane', prep: 'prep lane', lane2: 'lane 2', verify: 'verify lane', verify2: 'verify lane 2', 'cp-trial': 'CP trial lane', blender: 'Blender lane', world: 'world lane', people: 'people lane' };
 const spent = (t) => { const m = Math.max(0, Math.round((Date.now() - Date.parse(t)) / 60000)); return m < 1 ? 'just now' : m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${m % 60} min`; };
 function agentsBlock() {
   const list = S.agents || [];
