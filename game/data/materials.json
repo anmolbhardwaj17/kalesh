@@ -196,6 +196,7 @@
     "res://debug/ballast.gdshader": "the GPU ballast of the perf probes",
     "res://debug/glass_flag.gdshader": "debug only: the flat magenta stand-in for the vehicle glass while the heat probe counts glass pixels (P2-356, game/debug/heat_probe.gd)",
     "res://debug/shimmer_before.gdshader": "debug only: the heat shimmer pass as it was before P2-356, for the same-session cost A/B of city('heat', {variant})",
+    "res://world/lod/far_lights.gdshader": "light, not a surface: the far band's road lamps, moving car lights and runway lights as one sprite draw past the map edge (P2-1023, game/world/lod/far_lights.gd)",
     "res://vehicles/shaders/headlight_pool.gdshader": "light, not a surface: the added glow a moving vehicle's headlamps throw on the road at night (P2-292, game/vehicles/headlight_pool.gd)",
     "res://characters/crowd/crowd_body.gdshader": "the street's people (P2-162): bodies skinned from a bone texture, clothes from the look texture",
     "res://characters/crowd/crowd_hair.gdshader": "the street's people's hair cards (P2-706): crowd_body.gdshaderinc with CROWD_HAIR, alpha scissor, a character surface",
