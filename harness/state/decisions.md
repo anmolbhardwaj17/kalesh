@@ -1432,3 +1432,6 @@ Decision: the intake writes a Blender-made model as `<kind>_baked.glb` next to t
 - The rim gets its own ground: the band fall of 1 percent run on to 5.4 km past the edge, then an apron down to the floor at 7.8 km; towers, the chimney and the river stand on it at their real height, not from the floor 120 m under the map ground.
 - TV and radio masts are never drawn as raised footprints (the 235 m Pitampura tower was a needle); a sourced model can come as a skyline mark later.
 - Skyline marks live in landmark_list.json `skyline`, outside the registry; a mark with no sourced silhouette is drawn by nobody (the Lotus Temple and the Chhatarpur spires are out until sourced models exist); the rim uses the far shader and engine fog.
+
+## 2026-12-04 Paused by the owner
+- Anmol 2026-12-04: "bro we gotta stop now whatever taks is done put in to playlatest buildone and lets pause". P2-1023 was stopped mid run and parked as WIP commit cd741ed3c on task/P2-1023-backdrop-night (not merged). The play copy holds main at the pause. No builder starts until he says go.
