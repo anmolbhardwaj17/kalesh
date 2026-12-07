@@ -148,7 +148,8 @@ export class Ground {
     });
   }
 
-  /** Fills the cells no surface covers from their neighbours (a few rings), the rest with the mean. */
+  /** Fills the cells no surface covers from their neighbours (a few rings), the rest with the nearest filled height (the
+   * mean only when no cell has one). */
   fill(): void {
     const { nx, nz } = this.grid;
     let sum = 0, n = 0;
@@ -172,6 +173,22 @@ export class Ground {
       }
       this.low.set(next);
       if (left === 0) break;
+    }
+    // (P2-1023) the rest takes the height of the nearest cell that has one (a breadth-first walk out from every
+    // filled cell), not the mean: past a map edge tile's ground (the edge polygon cuts the tile square) the band's
+    // edge heights (build.ts edge) read here, and the mean stood the band up to 16 m over or under the map's end
+    const queue = new Int32Array(this.low.length);
+    let head = 0, tail = 0;
+    for (let k = 0; k < this.low.length; k++) if (Number.isFinite(this.low[k] as number)) queue[tail++] = k;
+    while (head < tail) {
+      const k = queue[head++] as number;
+      const i = k % nx, v = this.low[k] as number;
+      const near = [i > 0 ? k - 1 : -1, i < nx - 1 ? k + 1 : -1, k - nx, k + nx];
+      for (const q of near) {
+        if (q < 0 || q >= this.low.length || Number.isFinite(this.low[q] as number)) continue;
+        this.low[q] = v;
+        queue[tail++] = q;
+      }
     }
     for (let k = 0; k < this.low.length; k++) {
       if (!Number.isFinite(this.low[k] as number)) this.low[k] = mean;

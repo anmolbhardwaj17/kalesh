@@ -30,7 +30,8 @@
 ##                      off screen or behind the camera left out: {pairs, used, inside, outside, step (the means'
 ##                      difference), medianPairStep, size}.
 ##   {bandview: true}   (P2-1020) the backdrop band blocks in the camera's view: {band, mass, cards, tris, draws} (the
-##                      triangles and draws of the band shells, massing cells and cards whose boxes meet the frustum).
+##                      triangles and draws of the band shells, massing cells and cards whose boxes meet the frustum);
+##                      P2-1023 adds calls {band (shell tiles), mass, cards, rim} (one draw each in view) and lightDraws.
 ##   {rimmarks: true}   (P2-1021) the skyline rim and its marks: {rim: far ring info rim, view (band_in_view: rim
 ##                      triangles and draws in view), marks: [{id, drawnBy, rim (1 when the rim draws it and is shown),
 ##                      nodes (shown nodes with that landmark id: far silhouettes, kits, the infra kit), drawn (the sum),

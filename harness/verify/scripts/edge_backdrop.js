@@ -5,7 +5,9 @@
 // (throttle, brake, steer) and the car stops there. Shots in the signed chase camera: edge_backdrop_start, then
 // edge_backdrop_toll (the view past the toll, the band's lights on). The band's moving lights within 4 km of the toll
 // are sampled twice 1 s of sim apart (city('lod', {lights})): printed, fails when none moved; fails when the lights
-// are not shown at night or the drive ends more than params.reachM (60) from the barrier.
+// are not shown at night, the drive ends more than params.reachM (75) from the barrier or params.endM (15) from the
+// lane route's end. Then edge_backdrop_past and edge_backdrop_past_1s: a camera params.lookM (30 m) over the stopped car
+// looking on past the toll (the plaza hides the band at eye height), 1 s of sim apart.
 const S = window.__sim;
 const D = S.D;
 const P = window.__scriptParams || {};
@@ -36,7 +38,11 @@ await S.waitSim(2);
 const pos = D.state().player.pos;
 const left = Math.hypot(pos[0] - ex.x, pos[2] - ex.z);
 S.log(`drove ${Math.round(res && res.s ? res.s : 0)} m on a ${Math.round(plan.lengthM ?? 0)} m lane route; stopped ${Math.round(left)} m from the barrier`);
-if (left > (P.reachM ?? 60)) problems.push(`stopped ${Math.round(left)} m from the toll barrier`);
+const end = plan.points[plan.points.length - 1];
+const fromEnd = Math.hypot(pos[0] - end[0], pos[2] - end[2]);
+S.log(`the lane route ends ${Math.round(Math.hypot(end[0] - ex.x, end[2] - ex.z))} m from the barrier; the car stopped ${Math.round(fromEnd)} m from the route's end`);
+if (left > (P.reachM ?? 75)) problems.push(`stopped ${Math.round(left)} m from the toll barrier`);
+if (fromEnd > (P.endM ?? 15)) problems.push(`stopped ${Math.round(fromEnd)} m from the lane route's end`);
 await S.shot('edge_backdrop_toll');
 const a = await D.city('lod', { lights: { near: [ex.x, ex.z], r: 4000, n: 6 } });
 await S.waitSim(1);
@@ -47,5 +53,14 @@ S.log(`lights: ${a.lights.count} (${a.lights.moving} moving), shown ${a.lights.s
 if (!a.lights.shown) problems.push('the band lights are not shown at night');
 if (!moved.some((q) => q.m > 1)) problems.push('no moving light near the toll moved in 1 s');
 await S.shot('edge_backdrop_toll_1s');
+// the look past the toll: the plaza's wall and the trees past it hide the band at a car's eye, so the camera rises
+// params.lookM (30 m, a flyover's view) over the stopped car and looks on along the push line, twice 1 s of sim apart (a camera pose, no game write)
+const lookM = P.lookM ?? 30;
+await D.setCamera({ pos: [pos[0] - dir[0] * 8, pos[1] + lookM, pos[2] - dir[1] * 8], target: [pos[0] + dir[0] * 1500, pos[1] + lookM - 60, pos[2] + dir[1] * 1500], fov: 60 });
+await S.frames(30);
+await S.shot('edge_backdrop_past');
+await S.waitSim(1);
+await S.shot('edge_backdrop_past_1s');
+await D.setCamera(null);
 const out = { exit: ex.id, droveM: Math.round(res && res.s ? res.s : 0), leftM: Math.round(left), lights: a.lights, moved };
 return problems.length ? S.failed(problems.join('; '), out) : S.ok(out);

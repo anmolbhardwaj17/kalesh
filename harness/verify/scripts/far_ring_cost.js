@@ -3,7 +3,7 @@
 // rings shown, then hidden (city('lod', {far})). Each window answers frame p95 (the larger of the cpu p95 and the GPU
 // cost by the ballast method, as worst_case_frame.js), draw calls and triangles; the difference is the far ring's cost
 // row. The load is read round every window and printed with every number; a window that is not quiet is marked
-// notJudged. Measures only (fails only when the far ring is missing). params: {views, windowMs}.
+// notJudged. Measures only (fails only when the far ring is missing). params: {views, windowMs, bandview (P2-1023)}.
 const S = window.__sim;
 const D = S.D;
 const P = window.__scriptParams || {};
@@ -68,6 +68,13 @@ for (const [name, x, z, heading, h] of VIEWS) {
   await S.waitSim(3);
   const lod = await D.city('lod', { far: true });
   await S.frames(10);
+  // (P2-1023) params.bandview: the band's draws in view by kind (one a shell tile, one a massing cell, one for all
+  // the cards, one for the rim) and the lights' one draw, printed
+  let bv = null;
+  if (P.bandview) {
+    bv = await D.city('lod', { bandview: true });
+    S.log(`${name} band in view: calls ${JSON.stringify(bv.calls ?? null)}, lights ${bv.lightDraws}, ${Math.round((bv.tris ?? 0) / 1000)}k band tris, rim ${bv.rimDraws}`);
+  }
   const on = await measure(`${name} far on`);
   await D.city('lod', { far: false });
   await S.frames(10);
@@ -76,7 +83,7 @@ for (const [name, x, z, heading, h] of VIEWS) {
   const cost = { p95Ms: r2(on.p95Ms - off.p95Ms), gpuMs: r2((on.gpuCostP95Ms ?? 0) - (off.gpuCostP95Ms ?? 0)), cpuMs: r2((on.cpuP95Ms ?? 0) - (off.cpuP95Ms ?? 0)), drawCalls: (on.drawCalls ?? 0) - (off.drawCalls ?? 0), triangles: (on.triangles ?? 0) - (off.triangles ?? 0) };
   S.log(`${name} far ring cost: ${cost.p95Ms} ms p95 (gpu ${cost.gpuMs}, cpu ${cost.cpuMs}), ${cost.drawCalls} draw calls, ${Math.round(cost.triangles / 1000)}k triangles; shells shown ${lod.far.shells.shown}, sky cells ${lod.far.sky.loaded}`);
   await S.shot(`far_ring_cost_${name}`);
-  out.views[name] = { on, off, cost, far: lod.far };
+  out.views[name] = { on, off, cost, far: lod.far, bandview: bv };
 }
 await D.setCamera(null);
 await D.city('lod', { far: true });

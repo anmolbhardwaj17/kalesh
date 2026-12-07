@@ -7,6 +7,7 @@
 // flickers) and dims by the share it was grown; the haze takes it with distance (`haze_m`) as the engine fog takes the
 // band (fog itself is off here: it would add the fog colour to an added light). Lit by the night share (kit_night):
 // nothing by day. A soft core with a little halo (OWNER_EYE.md: "heads glow with a little haze"), never a bar.
+// A lamp head (no pole is drawn) fades out under lamp_near_m, so it never hangs in the dark near the camera.
 shader_type spatial;
 render_mode unshaded, blend_add, depth_draw_never, cull_disabled, fog_disabled, shadows_disabled;
 
@@ -15,6 +16,8 @@ uniform float lt = 0.0;
 uniform float min_px = 2.2;
 uniform float energy = 1.1;
 uniform float haze_m = 7000.0;
+uniform float lamp_near_m = 350.0;
+uniform float lamp_full_m = 800.0;
 uniform vec3 head_rgb : source_color = vec3(1.0, 0.95, 0.86);
 uniform vec3 tail_rgb : source_color = vec3(0.95, 0.12, 0.06);
 
@@ -45,6 +48,12 @@ void vertex() {
 	float d = max(size, min_px * px_m);
 	gain *= mix(1.0, size / d, 0.55);
 	gain *= exp(-dist / haze_m) * clamp(kit_night * 1.4 - 0.1, 0.0, 1.0);
+	// a lamp head (a still light of LAMP_SIZE_M, 9 to 12 m up) has no pole here: near the camera it would hang in the
+	// dark (OWNER_EYE.md: never a floating light), so it comes in only from lamp_near_m to lamp_full_m, where its
+	// height is a degree or less over the ground it stands on
+	if (len <= 0.01 && size > 2.0) {
+		gain *= smoothstep(lamp_near_m, lamp_full_m, dist);
+	}
 	vc.xy += VERTEX.xy * d;
 	POSITION = PROJECTION_MATRIX * vc;
 }

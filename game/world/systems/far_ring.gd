@@ -511,7 +511,7 @@ func _held_bytes() -> int:
 ## (P2-1020) The band blocks' triangles in the camera's view (shells, massing, cards: their boxes against the frustum).
 func band_in_view() -> Dictionary:
 	var cam := get_viewport().get_camera_3d()
-	var out := {"band": 0, "mass": 0, "cards": 0, "rim": 0, "draws": 0, "rimDraws": 0}
+	var out := {"band": 0, "mass": 0, "cards": 0, "rim": 0, "draws": 0, "rimDraws": 0, "calls": {"band": 0, "mass": 0, "cards": 0, "rim": 0}}
 	if cam == null:
 		return out
 	var planes := cam.get_frustum()
@@ -537,6 +537,7 @@ func band_in_view() -> Dictionary:
 				break
 		if inside:
 			out[e[0]] += int(mi.get_meta("tris", 0))
+			out.calls[e[0]] += 1
 			if e[0] == "rim":
 				out.rimDraws += 1
 			else:
