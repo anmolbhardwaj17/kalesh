@@ -1,15 +1,12 @@
 // The band's night lights (P2-1023, tools/bake/lod/lights.ts): lamps only past the edge in the band, on the median
 // side of a one-way carriageway, cars on straight chunks with a loop that matches far_lights.gdshader, the runway
-// approach lights out from the threshold, and the KLT1 file. When npm run farlod:city has run, the baked file: moving
-// lights on the highway past the Gurugram toll (exit_x1) and lamps at each of the six edge places (printed).
-import fs from 'node:fs';
-import path from 'node:path';
+// approach lights out from the threshold, and the KLT1 file.
+// The check on the baked file is tools/baked/lod_lights.test.ts (the bake purity rule keeps file reads out of tools/bake/).
 import { describe, expect, it } from 'vitest';
 import { ALS_M, CAR_SIZE_M, FLOATS, LAMP_SIZE_M, along, buildLights, carAt, chunks, encodeKLT1, lightAt } from './lights.ts';
 import type { LightRoadIn, LightsCtx } from './lights.ts';
 
 type P2 = [number, number];
-const ROOT = path.resolve(import.meta.dirname, '..', '..', '..');
 
 // the map: a square 2 km a side round the origin (game km); the band is everything outside it up to 3 km out
 const SQUARE: P2[] = [[-1, -1], [1, -1], [1, 1], [-1, 1]];
@@ -90,30 +87,5 @@ describe('band lights', () => {
     expect(dv.getUint32(8, true)).toBe(out.count);
     expect(dv.getUint32(12, true)).toBe(FLOATS);
     expect(bytes.length).toBe(16 + out.count * FLOATS * 4);
-  });
-
-  const lod = path.join(ROOT, 'game', 'world', 'tiles_city', 'lod');
-  it.skipIf(!fs.existsSync(path.join(lod, 'lights.klt')))('the baked lights reach the six edge places and run past the toll', () => {
-    const idx = JSON.parse(fs.readFileSync(path.join(lod, 'index.json'), 'utf8')) as { lights?: { count: number } };
-    const b = fs.readFileSync(path.join(lod, 'lights.klt'));
-    const n = b.readUInt32LE(8);
-    expect(idx.lights?.count).toBe(n);
-    const f = new Float32Array(b.buffer.slice(b.byteOffset + 16, b.byteOffset + b.length));
-    const places = (JSON.parse(fs.readFileSync(path.join(ROOT, 'game', 'data', 'grey_fly_places.json'), 'utf8')) as { places: { id: string; x: number; z: number }[] }).places;
-    const rows: string[] = [];
-    for (const id of ['exit_x1', 'exit_x3', 'exit_x4', 'edge_civil_lines', 'edge_east_bund', 'edge_ring_rail']) {
-      const p = places.find((q) => q.id === id) as { x: number; z: number };
-      let lamps = 0, cars = 0;
-      for (let i = 0; i < n; i++) {
-        const v = f.subarray(i * FLOATS, (i + 1) * FLOATS);
-        if (Math.hypot((v[3] as number) - p.x, (v[11] as number) - p.z) > 3000) continue;
-        if (Math.hypot(v[16] as number, v[18] as number) > 0.01) cars++;
-        else lamps++;
-      }
-      rows.push(`${id}: ${lamps} lamps, ${cars} moving within 3 km`);
-      expect(lamps).toBeGreaterThan(0);
-      if (id === 'exit_x1') expect(cars).toBeGreaterThan(50);
-    }
-    console.log(`band lights: ${n} sprites; ${rows.join('; ')}`);
   });
 });
