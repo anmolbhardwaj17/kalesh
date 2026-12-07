@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-07T23:07:17.411Z",
+  "updated": "2026-12-07T23:07:46.345Z",
   "phases": [
     {
       "id": "P0",
@@ -36863,8 +36863,8 @@
       "agent": "builder",
       "priority": 2,
       "kind": "feature",
-      "status": "todo",
-      "attempts": 0,
+      "status": "doing",
+      "attempts": 1,
       "notes": [
         "From P2-1021 round 2 (2026-12-04): the band cards were drawn 2 m wide (half width in NORMAL.x, normalised by Godot); fixed in P2-1021 (UV.x). Cards now 20 to 290 m wide: rerun the band blocks GPU cost (more fill) together with far_rim_cost / far_rim_cost_off (rim +5.8k triangles) in one quiet window. Seen from past the edge the cards read as flat slabs up close; fine from inside the map.",
         "From P2-1023: its 3 cost runs had 3 of 12 windows at load 4.1 to 5.06 (band cost -0.37 to +0.18 ms p95, under 0.5 ms); redo in a window under load 4. Frame shows +37 eye and +44 air calls beyond the band draws (maybe the depth prepass), check. far_ring_edge still fails (2 to 27 sky pixels below the horizon), same as 2026-12-04."
@@ -36872,7 +36872,8 @@
       "created": "2026-12-04T13:14:46.680Z",
       "type": "map",
       "lane": "world",
-      "look": false
+      "look": false,
+      "started": "2026-12-07T23:07:46.345Z"
     },
     {
       "id": "P2-1029",
