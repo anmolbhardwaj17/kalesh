@@ -3233,3 +3233,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-09 02:29 [P2-1058] skipped: Flow reset 2026-12-09: on the refine register as a Blender lane row (R-025, R-026, R-030)
 - 2026-12-09 02:29 [P2-1052] skipped: Flow reset 2026-12-09: on the refine register as a Blender lane row (R-025, R-026, R-030)
 - 2026-12-09 02:29 [P2-1026] skipped: Flow reset 2026-12-09: a window line, judged in the window run (rows R-011, R-013, R-003)
+- 2026-12-09 02:29 [P2-1027] skipped: Flow reset 2026-12-09: a window line, judged in the window run (rows R-011, R-013, R-003)
