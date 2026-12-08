@@ -29,9 +29,11 @@ describe('signs_model (P2-852)', () => {
       expect(fs.existsSync(path.join(HERE, 'bake_recipes', `${k}.py`)), k).toBe(true);
       expect(WEAR_CURV_M[k], k).toBeGreaterThan(0);
       expect(WEAR_KINDS[k]?.metal_galvanised, k).toBeTruthy();
-      // no photo shows these kinds' feet (owner Street View 01 and 02: behind cars and the railing): the default
-      // states, never guessed numbers (a calibration row needs its measured photo sample, P2-1000)
-      expect(WEAR_CALIBRATION[k], k).toBeUndefined();
+      // no photo shows the signs' feet (owner Street View 01 and 02: behind cars and the railing): the default
+      // states, never guessed numbers (a calibration row needs its measured photo sample, P2-1000); the signal's foot is
+      // measured on the Barakhamba Road median pole (P2-1050, signal_median_add00)
+      if (k === 'traffic_signal') expect(WEAR_CALIBRATION[k].photo).toBe('signal_median_add00');
+      else expect(WEAR_CALIBRATION[k], k).toBeUndefined();
       // a printed face carries its own sun fade: the ladder adds none (it pushed the white lettering over 240 sRGB)
       if (k !== 'traffic_signal') for (const st of ['new', 'used', 'old']) expect(kindStates(k)[st].fade, `${k} ${st}`).toBe(0);
       // posts and poles 3 to 4.2 m tall are cut into rows (bake_blender.py split_long)
@@ -91,6 +93,27 @@ describe('signs_model (P2-852)', () => {
     expect(Number(asp[2])).toBeCloseTo(-uni('lens_step'), 5);
     // the black of the head and bands bakes over the base colour floor (P2-837: #383735 or lighter)
     expect(parseInt(/^BLACK = "#([0-9a-f]{2})/m.exec(py)[1], 16)).toBeGreaterThanOrEqual(0x38);
+  });
+
+  it('paints the signal pole orange-yellow with black bands and stands the head off it on visible brackets (P2-1050)', () => {
+    const py = fs.readFileSync(SIGNAL_SCRIPT, 'utf8');
+    const hex = (n) => /^([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/.exec(new RegExp(`^${n} = "#([0-9a-f]{6})"`, 'm').exec(py)[1]).slice(1).map((h) => parseInt(h, 16));
+    // the photo pole's hue (Pinakpani 2022-08-30: #c1732b, hue 29), a saturated enamel inside the base colour range
+    const [r, g, b] = hex('ORANGE');
+    const hue = (60 * (g - b)) / (r - b);
+    expect(hue).toBeGreaterThan(25);
+    expect(hue).toBeLessThan(40);
+    expect(Math.max(r, g, b)).toBeLessThanOrEqual(240);
+    expect(Math.min(r, g, b)).toBeGreaterThanOrEqual(30);
+    // black and orange bands up the foot to about 2 m, alternating
+    const bands = [...py.match(/^BANDS = \[([\s\S]*?)\]\n/m)[1].matchAll(/\(([\d.]+), ([\d.]+), (BLACK|ORANGE)\)/g)];
+    expect(bands.length).toBeGreaterThanOrEqual(6);
+    bands.forEach((m, i) => expect(m[3]).toBe(i % 2 ? 'ORANGE' : 'BLACK'));
+    expect(Number(bands.at(-1)[2])).toBeGreaterThanOrEqual(1.9);
+    // the board's back stands 8 cm or more off the pole's face, so the brackets and the cable read from the side
+    const num = (re) => Number(re.exec(py)[1]);
+    const gap = num(/^BOARD = \([\d.]+, [\d.]+, ([\d.]+), [\d.]+\)/m) - (num(/^POLE_Y = (-?[\d.]+)/m) + num(/^POLE_R = ([\d.]+)/m));
+    expect(gap).toBeGreaterThanOrEqual(0.08);
   });
 
   it('the Blender scripts carry no procedural noise (the relief is modelled; wear comes from the baked maps)', () => {
