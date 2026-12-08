@@ -99,6 +99,7 @@ const SUITES := [
 	"res://tests/test_sim_clock.gd",
 	"res://tests/test_data_packs.gd",
 	"res://tests/test_lookdev_baked.gd",
+	"res://tests/test_lookdev_stack.gd",
 	"res://tests/test_prop_tiling.gd",
 	"res://tests/test_fps_counter.gd",
 	"res://tests/test_fly.gd",
