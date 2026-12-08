@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-08T02:03:50.455Z",
+  "updated": "2026-12-08T02:18:41.727Z",
   "phases": [
     {
       "id": "P0",
@@ -37158,7 +37158,9 @@
       "kind": "bug",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "2026-12-08 quick on main f5eaeb783 (fresh verify2 snapshot with the warm-up): WARM ok in 21 s, plain ready 6866 ms (was 21320 ms cold), Chandni 7090 ms; quick OK 14/14, 0 console errors; loads 7.0 to 9.4 s where judged, three over 10 s not judged (load 18 to 41, both builders running)."
+      ],
       "created": "2026-12-08T01:24:33.463Z",
       "type": "tooling"
     },
