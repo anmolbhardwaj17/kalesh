@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync, execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { USAGE, parseLookdevArgs, posesFor, sheetLayout, photoFor, sizeFor, shotName, xmlEscape, VIEWS, kindOf, bakeOf, WEAR_RE, mountOf } from './lookdev_lib.mjs';
+import { USAGE, parseLookdevArgs, posesFor, sheetLayout, photoFor, sizeFor, shotName, xmlEscape, VIEWS, kindOf, bakeOf, WEAR_RE, mountOf, STRIP_RE, stripPoses } from './lookdev_lib.mjs';
 
 const ROOT = process.env.HARNESS_ROOT ? path.resolve(process.env.HARNESS_ROOT) : path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const R = (...p) => path.join(ROOT, ...p);
@@ -27,7 +27,9 @@ for (const id of [opt.id, opt.compare].filter(Boolean)) {
 const props = readJson(R('game', 'data', 'props_street.json'));
 const top = Number(LD.stage.strip.top);
 const ids = [opt.id, opt.compare].filter(Boolean);
-const assets = ids.map((id, k) => ({ id, size: sizeFor(kindOf(id), props, id === opt.id ? opt.size : null), poses: posesFor(sizeFor(kindOf(id), props, id === opt.id ? opt.size : null), [k * Number(LD.compareStep), top, 0], mountOf(fs.readFileSync(kindFile(kindOf(id)), 'utf8')), id === opt.id ? opt.aim : null) }));
+// (P2-1039) the wire strip: its own five cells round the middle pole (game/data/lookdev_wire_strip.json)
+const stripMid = () => { const d = readJson(R('game', 'data', 'lookdev_wire_strip.json')); const p = d.poles[Math.floor(d.poles.length / 2)]; return [p.x, top, p.z]; };
+const assets = ids.map((id, k) => STRIP_RE.test(id) ? { id, size: [60, 16], poses: stripPoses(stripMid().map((v, j) => v + (j === 0 ? k * Number(LD.compareStep) : 0))) } : ({ id, size: sizeFor(kindOf(id), props, id === opt.id ? opt.size : null), poses: posesFor(sizeFor(kindOf(id), props, id === opt.id ? opt.size : null), [k * Number(LD.compareStep), top, 0], mountOf(fs.readFileSync(kindFile(kindOf(id)), 'utf8')), id === opt.id ? opt.aim : null) }));
 const lights = LD.lights.map((l) => ({ id: l.id, label: l.label, hour: Number(l.hour), shade: !!l.shade }));
 const date = opt.date || new Date().toISOString().slice(0, 10);
 const out = opt.out ? path.resolve(opt.out) : R('harness', 'reports', 'lookdev', opt.id, `${date}.jpg`);
@@ -76,7 +78,11 @@ for (const cp of L.captions) comp.push({ input: svg(cp.w, cp.h, text(6, 17, asse
 // the header: title lines on the left, the photo on the right
 const refs = fs.existsSync(R('harness', 'data', 'reality_refs.json')) ? readJson(R('harness', 'data', 'reality_refs.json')) : null;
 // (P2-830) a given photo keeps the date of the reference it is (a gitignored photo read from the main checkout)
-const known = photoFor(kindOf(opt.id), refs);
+const isStrip = STRIP_RE.test(opt.id);
+// (P2-1039) the strip is judged beside the whole of add_01 ("Old Delhi Bazaar", 2026-02-07: the wire mass over a market
+// street), not the pole's crop of it
+const add01 = (((refs && refs.refs && refs.refs[kindOf(opt.id)]) || []).find((r) => r && r.file && /add_01\.jpg$/.test(r.file)) || null);
+const known = isStrip && add01 ? { ...add01, crop: null } : photoFor(kindOf(opt.id), refs);
 // (P2-1001) any of the kind's dated references, not only its first: a given photo keeps its own date and author
 const named = opt.photo ? (((refs && refs.refs && refs.refs[kindOf(opt.id)]) || []).find((r) => r && r.file && r.date && path.basename(r.file) === path.basename(opt.photo)) || null) : null;
 const photo = opt.photo ? (named ? { ...named, file: opt.photo } : { file: opt.photo, date: 'given', author: '', lic: '' }) : known;
@@ -105,7 +111,7 @@ const head = [
   text(16, 72, `look-dev stage, ${date}, git ${sha}, light rig: ${opt.lightCal ? 'calibrated' : LD.rig}`, 17, '#cfd2d6'),
   text(16, 100, 'grey floor 18 percent, street strip (footpath pavers, kerb), grey ball, chrome ball, 24 patch chart, figure 1.75 m', 15, '#aeb2b8'),
   text(16, 124, 'rows: the game\'s own day cycle at 12:00, 12:00 in open shade (sun off), 18:30, 22:00 under one street lamp', 15, '#aeb2b8'),
-  text(16, 148, `cells: four angles at 3 m (more when the asset is bigger), one at 10 m; ${sizes}`, 15, '#aeb2b8'),
+  text(16, 148, isStrip ? 'street strip: 3 poles 26 m apart, their bays, drops to 2 blockout fronts, clamps, coils, feeder pillar; cells round the middle pole at 3, 10 and 25 m' : `cells: four angles at 3 m (more when the asset is bigger), one at 10 m; ${sizes}`, 15, '#aeb2b8'),
   text(16, 172, `shots: harness/reports/shots/lookdev_${opt.id}_<light>_<view>.png`, 13, '#8d9198'),
   text(L.width - photoBox.w - 16, H.h - 10, photoLine.slice(0, 90), 13, '#cfd2d6'),
 ];
