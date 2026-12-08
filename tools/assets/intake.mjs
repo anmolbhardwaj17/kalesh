@@ -59,7 +59,7 @@ import { fileURLToPath } from 'node:url';
 import { ROOT, parseArgs, checkCliArgs } from '../../harness/bin/lib.mjs';
 import { resolveGodot } from '../../harness/bin/godot.mjs';
 import { formatLibrary } from '../../harness/bin/asset_library_lib.mjs';
-import { judgeIntake, parseMap, intakeRecord, recordIntake, glbMakerStamp, makerCounts } from './intake_lib.mjs';
+import { judgeIntake, parseMap, intakeRecord, recordIntake, glbMakerStamp, makerCounts, tilingOfGlb, classLines } from './intake_lib.mjs';
 import { rangeLine, exceptionsProblems, textureRange, OWN_MAKERS } from './base_colour_lib.mjs';
 import { capGlbImages } from './atlas_fill.mjs';
 import { finishMap } from './atlas_fill.mjs';
@@ -82,7 +82,20 @@ export const FILES = {
   assets: path.join(ROOT, 'game', 'assets', 'library'),
   exceptions: path.join(ROOT, 'harness', 'data', 'base_colour_exceptions.json'),
   audit: path.join(ROOT, 'harness', 'reports', 'lookdev', 'base_colour_audit.json'),
+  surfaces: path.join(ROOT, 'game', 'assets', 'surfaces'),
 };
+
+/** (P2-1055) The library's surface sets a tiling slot may draw: {id: set.json} for every game/assets/surfaces/<id>/. */
+export function surfaceSets(dir = FILES.surfaces) {
+  const out = {};
+  let names = [];
+  try { names = fs.readdirSync(dir); } catch { return out; }
+  for (const n of names) {
+    const j = readJ(path.join(dir, n, 'set.json'), null);
+    if (j) out[n] = j;
+  }
+  return out;
+}
 
 /** (P2-827) What the base colour row needs: materials.json `materials` and the exceptions (with the file's own problems). */
 export function colourInputs() {
@@ -270,7 +283,9 @@ export async function main(argv) {
   // (P2-1004) a Blender-made model is taken in beside the code model with its wear maps, judged on its baked textures
   const own = OWN_MAKERS.includes(meta.source) && ext === '.glb';
   const wear = own ? await wearRanges(file, kind.id) : [];
-  const verdict = judgeIntake(kind, measure, { meta, map, materialIds, sizes, credits, materials: colour.materials, exceptions: colour.exceptions, wearRanges: wear });
+  // (P2-1055) the slots the glb names as tiling are judged against their library surface set, not the atlas spec
+  if (ext === '.glb') measure.tiling = tilingOfGlb(fs.readFileSync(file));
+  const verdict = judgeIntake(kind, measure, { meta, map, materialIds, sizes, credits, materials: colour.materials, exceptions: colour.exceptions, wearRanges: wear, surfaceSets: surfaceSets() });
   for (const p of colour.problems) verdict.warnings.push(`base colour exceptions: ${p}`);
   const sha256 = crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex');
   const date = new Date().toISOString();
@@ -312,6 +327,7 @@ export async function main(argv) {
       const value = c.check === 'base_colour' ? `${c.value.length} slot(s)${c.value.map((r) => `\n       ${rangeLine(r)}`).join('')}` : JSON.stringify(c.value);
       out(`${c.ok ? 'ok  ' : 'FAIL'} ${c.check.padEnd(10)} ${value}${c.why.length ? `\n       ${c.why.join('\n       ')}` : ''}`);
     }
+    for (const l of classLines(verdict.summary, verdict.summary?.texelClasses)) out(l);
     for (const w of verdict.warnings) out(`note ${w}`);
     out(verdict.ok ? `PASS ${kind.id}: ${args.dry ? 'dry run, nothing copied' : `candidate, wrote ${wrote.join(', ')}`}; report ${rel(reportFile)}` : `REFUSED ${kind.id}: ${verdict.reasons.length} reason(s); report ${rel(reportFile)}`);
   }

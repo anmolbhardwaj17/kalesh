@@ -26,7 +26,7 @@
 // and the baked glb is stamped asset.extras.kalesh_maker, so the intake takes it in under that class.
 const USAGE = `usage: node tools/assets/blender_bake.mjs <kind> [--low <game.glb>] [--high <mesh> --licence <CC0-1.0|CC-BY-4.0> --url <page> [--author "..."]]
          [--recipe <file.py>] [--out <dir>] [--ppm 512] [--samples 32] [--wear [new,used,old|all]] [--bevel <mm>|off]
-         [--preview] [--no-intake] [--json] [--lookdev <new|used|old> [--light-cal] [--photo <file>]]
+         [--preview] [--no-intake] [--json] [--lookdev <new|used|old> [--light-cal] [--photo <file>]] [--tiling <slot>=<set>,...]
   <kind>       an asset library kind with a model (game/assets/library/<kind>/<kind>.glb)
   --low        the game mesh to bake onto (default the kind's library model)
   --high       a detailed mesh (.glb .gltf .obj .fbx .ply .stl); without it the kind's recipe builds one
@@ -45,6 +45,11 @@ const USAGE = `usage: node tools/assets/blender_bake.mjs <kind> [--low <game.glb
   --lookdev    after a green bake, the look-dev sheet old beside new in that wear state (tools/look/lookdev.mjs
                <kind>__bake_<state> --compare <kind>; --light-cal and --photo pass through), and the asset's time:
                the whole path in one command (P2-830)
+  --tiling     (P2-1055) slots that keep a library surface set (game/assets/surfaces/<set>/) instead of the unique
+               atlas, over the kind's TILING row: their faces get a tile UV (TEXCOORD_1, box projected in metres over
+               the set's tile) and only a small share of the atlas (TILE_DENSITY of the ppm) for their baked occlusion
+               and normal; the atlas size and texel are worked out over the unique faces alone; the glb names each such
+               slot in material extras kalesh_tiling {set, tile_m}, its base colour the set's mean, no albedo texture
   --no-intake  skip the intake judgement
   env BLENDER  the Blender binary (default /opt/homebrew/bin/blender)
   exit 0 baked (and intake green), 1 refused or failed (the reason printed), 2 usage`;
@@ -63,18 +68,18 @@ const PY = path.join(HERE, 'bake_blender.py');
 const PREVIEW_PY = path.join(HERE, 'bake_preview_blender.py');
 const WEAR_PY = path.join(HERE, 'wear_blender.py');
 const WEAR_PREVIEW_PY = path.join(HERE, 'wear_preview_blender.py');
-const FLAGS = ['low', 'high', 'recipe', 'licence', 'url', 'author', 'out', 'ppm', 'samples', 'wear', 'bevel', 'lookdev', 'light-cal', 'photo', 'preview', 'intake', 'json'];
+const FLAGS = ['low', 'high', 'recipe', 'licence', 'url', 'author', 'out', 'ppm', 'samples', 'wear', 'bevel', 'lookdev', 'light-cal', 'photo', 'preview', 'intake', 'json', 'tiling'];
 const BEVEL_PY = path.join(HERE, 'bevel_blender.py');
 /** (P2-842) The longest UV island a kind may keep, in metres on the model (bake_blender.py split_long): a tall mast's
  * strips are cut into rows, or their length alone sets the atlas scale. */
-export const ISLAND_MAX_M = { road_sign: 0.7, sign_post: 0.7, traffic_signal: 0.8, lamp_street_pole: 1.5, electric_pole: 0.8, kit_cables: 0.8, wire_bundle: 0.8, wire_clamps: 0.8, wire_coil: 0.8 };
+export const ISLAND_MAX_M = { bus_stop: 1.1, road_sign: 0.7, sign_post: 0.7, traffic_signal: 0.8, lamp_street_pole: 1.5, electric_pole: 0.8, kit_cables: 0.8, wire_bundle: 0.8, wire_clamps: 0.8, wire_coil: 0.8 };
 /**
  * (P2-840) A kind's island gap and bake margin in px at the shipped side (bake_blender.py, default 6 and 4): the
  * electric pole's head tangle is some hundred line strips 10 to 20 px wide, where a 6 px gap on every side left LOD0 at
  * 441 px a metre; 4 px apart with a 2 px margin from each side still fills the gap, keeps bilinear reads and the first
  * mip on the island (the lines are one dark cable colour, so a mip past that blends like with like).
  */
-export const GAP_PX = { road_sign: [4, 2], sign_post: [4, 2], electric_pole: [4, 2], kit_cables: [4, 2], wire_bundle: [4, 2], wire_clamps: [4, 2], wire_coil: [4, 2] };
+export const GAP_PX = { bus_stop: [4, 2], road_sign: [4, 2], sign_post: [4, 2], electric_pole: [4, 2], kit_cables: [4, 2], wire_bundle: [4, 2], wire_clamps: [4, 2], wire_coil: [4, 2] };
 /**
  * (P2-1034) A kind's bake cage and ray reach in metres (bake_blender.py, default 0.02 and 0.04): the colonnade lamp's
  * cage bars stand 14 mm off its glass dome, and a 20 mm cage cast the bars' inner faces from inside the dome, so they
@@ -125,7 +130,93 @@ export const PRINTS = {
     origin: [0.9, 0, 2.9], u: [-1.8, 0, 0], v: [0, 0, -0.9], normal: [0, 1, 0] }],
   sign_post: [{ slot: 'print_sign', image: 'game/assets/library/sign_post/sign_post_print_sign_albedo.png',
     origin: [0.3, 0, 2.9], u: [-0.6, 0, 0], v: [0, 0, -0.9], normal: [0, 1, 0] }],
+  // (P2-846) the DTC shelter's faces from the code kind's atlas (bus_stop.gd IMAGES and its Rect2 cells; 2048 by 1024):
+  // the name board on the gutter (read from the road, +y: the reader's right is -x), the coaching ad on the west
+  // lightbox and the sale on the east one, each on both broad faces (12 mm back behind the glass: the plane at the
+  // poster), and the route list on the middle post's front (shelters_blender.py BOARD, ADS, ROUTE)
+  bus_stop: [
+    { slot: 'print_sign', image: 'game/assets/library/bus_stop/bus_stop_print_sign_albedo.png', crop: [0, 0, 1, 300 / 1024],
+      origin: [1.1, 1.094, 2.922], u: [-2.2, 0, 0], v: [0, 0, -0.322], normal: [0, 1, 0] },
+    ...[[-3.02, -1, 1.4, 1.07, 0.75, [1100 / 2048, 300 / 1024, 1, 1]], [3.02, 1, 1.0, 1.256, 0.6, [0, 300 / 1024, 576 / 2048, 1]]].flatMap(([x, sx, w, h, y0, crop]) => [1, -1].map((side) => {
+      // side 1 the outside face (normal sx), -1 the inside one; the reader's right is -y looking +x and +y looking -x
+      const n = sx * side;
+      const xp = x + n * (0.07 - 0.012);
+      const right = n > 0 ? 1 : -1;
+      return { slot: 'print_sign', image: 'game/assets/library/bus_stop/bus_stop_print_sign_albedo.png', crop,
+        origin: [xp, -0.05 - right * w / 2, y0 + 0.05 + h], u: [0, right * w, 0], v: [0, 0, -h], normal: [n, 0, 0] };
+    })),
+    { slot: 'print_sign', image: 'game/assets/library/bus_stop/bus_stop_print_sign_albedo.png', crop: [576 / 2048, 300 / 1024, 1100 / 2048, 1],
+      origin: [-0.65, -0.775, 1.92], u: [-0.6, 0, 0], v: [0, 0, -0.83], normal: [0, 1, 0] },
+  ],
 };
+/**
+ * (P2-1055, decisions.md 2026-12-08 "Big props on the Blender path") The slots of a kind that keep a library tiling
+ * material beside the unique atlas: {slot: surface set id}. A big face (a shelter's platform and roof, a big board)
+ * cannot hold 512 px a metre in one atlas (a 2048 atlas holds it over about 5 to 7 m2 at a real fill), so it draws a
+ * scanned CC0 set by its tile UV with the bake's own occlusion and normal on the atlas at TILE_DENSITY; the unique
+ * wear bake keeps the small walk-up parts. bus_stop takes its row in P2-1056.
+ */
+export const TILING = {};
+/** The atlas density of a tiling slot's baked occlusion and normal against the ppm (64 px a metre at 512): they carry
+ * the shape's shading (a bevel, the AO under a roof), the set carries the grain. */
+export const TILE_DENSITY = 0.125;
+
+/** Parses --tiling "slot=set,slot=set" over the kind's TILING row: {slot: set}. Throws on a malformed pair. */
+export function parseTiling(text, kind, table = TILING) {
+  const out = { ...(table[kind] || {}) };
+  if (text == null || text === '') return out;
+  for (const pair of String(text).split(',').map((x) => x.trim()).filter(Boolean)) {
+    const m = /^([A-Za-z0-9_.-]+)=([a-z0-9_]+)$/.exec(pair);
+    if (!m) throw new Error(`--tiling needs slot=surface_set pairs, got "${pair}"`);
+    out[m[1]] = m[2];
+  }
+  return out;
+}
+
+const hexLin = (hex) => {
+  const m = /^#?([0-9a-f]{6})$/i.exec(String(hex || ''));
+  if (!m) return null;
+  return [0, 2, 4].map((i) => { const c = parseInt(m[1].slice(i, i + 2), 16) / 255; return +(c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4).toFixed(5); });
+};
+
+/**
+ * The tiling slots of a bake (P2-1055), checked against the game mesh's slots and the library's surface sets
+ * (`sets`: {id: set.json}). Returns [{slot, set, tile_m, px_per_m, mean_lin}]; throws with a plain reason on a slot the
+ * mesh has not, a set the library has not, or every slot tiling (nothing left for the atlas). Pure.
+ */
+export function tilingJob(map, materials, sets) {
+  const rows = [];
+  const have = new Set(materials || []);
+  for (const [slot, set] of Object.entries(map || {})) {
+    if (!have.has(slot)) throw new Error(`--tiling ${slot}=${set}: the game mesh has no slot ${slot} (it has ${[...have].join(', ') || 'none'})`);
+    const j = sets?.[set];
+    const ppm = j ? (Array.isArray(j.px_per_m) ? Math.min(...j.px_per_m) : Number(j.px_per_m)) : null;
+    if (!j || !ppm || !Number(j.tile_m)) throw new Error(`--tiling ${slot}=${set}: no surface set ${set} in the library (game/assets/surfaces/<id>/set.json; tools/assets/surface_sets.mjs makes them)`);
+    rows.push({ slot, set, tile_m: Number(j.tile_m), px_per_m: ppm, mean_lin: hexLin(j.mean_albedo || j.tone?.hex) || [0.18, 0.18, 0.18] });
+  }
+  if (rows.length && rows.length >= have.size) throw new Error('every slot is tiling: nothing is left for the unique atlas (draw the kind with its library materials alone)');
+  return rows;
+}
+
+/**
+ * Names the tiling slots in the baked glb's JSON (P2-1055): material extras kalesh_tiling {set, tile_m, px_per_m}, the
+ * set's mean albedo as the base colour factor (what a plain glTF viewer and the intake's colour row read) and no base
+ * colour texture (the game binds the set by the extras). Pure on the JSON; returns the slots stamped.
+ */
+export function stampTiling(json, rows) {
+  const by = new Map((rows || []).map((r) => [r.slot, r]));
+  const done = [];
+  for (const m of json.materials || []) {
+    const r = by.get(m.name);
+    if (!r) continue;
+    m.extras = { ...(m.extras || {}), kalesh_tiling: { set: r.set, tile_m: r.tile_m, px_per_m: r.px_per_m, uv: 1 } };
+    m.pbrMetallicRoughness = { ...(m.pbrMetallicRoughness || {}), baseColorFactor: [...r.mean_lin, 1] };
+    delete m.pbrMetallicRoughness.baseColorTexture;
+    done.push(m.name);
+  }
+  return done;
+}
+
 /** Licences a high source may carry (owner 2026-12-03: "CC0 and CC-BY"). */
 export const HIGH_LICENCES = ['CC0-1.0', 'CC-BY-4.0'];
 export const HIGH_EXTS = ['.glb', '.gltf', '.obj', '.fbx', '.ply', '.stl'];
@@ -275,7 +366,7 @@ export function planRun(argv, { exists = fs.existsSync, env = process.env, readL
   const chk = checkCliArgs({ ...args, _: args._.slice(1) }, FLAGS, USAGE);
   if (chk.exit !== null) return { exit: chk.exit, text: chk.text };
   if (!kind || !/^[a-z0-9_]+$/.test(kind)) return { exit: 2, text: `${kind ? `bad kind id "${kind}"` : 'no kind'}\n\n${USAGE}` };
-  for (const k of ['low', 'high', 'recipe', 'licence', 'url', 'author', 'out', 'ppm', 'samples', 'bevel', 'lookdev', 'photo']) {
+  for (const k of ['low', 'high', 'recipe', 'licence', 'url', 'author', 'out', 'ppm', 'samples', 'bevel', 'lookdev', 'photo', 'tiling']) {
     if (args[k] === true) return { exit: 2, text: `--${k} needs a value\n\n${USAGE}` };
   }
   const num = (v, d, lo, hi, name) => {
@@ -284,8 +375,9 @@ export function planRun(argv, { exists = fs.existsSync, env = process.env, readL
     if (!Number.isFinite(n) || n < lo || n > hi) throw new Error(`--${name} must be a number from ${lo} to ${hi}, got ${v}`);
     return n;
   };
-  let ppm; let samples; let wear; let bevel;
+  let ppm; let samples; let wear; let bevel; let tiling;
   try {
+    tiling = parseTiling(args.tiling, kind);
     ppm = num(args.ppm, 512, 64, 4096, 'ppm'); samples = Math.round(num(args.samples, 32, 1, 4096, 'samples'));
     wear = parseWear(args.wear);
     bevel = parseBevel(args.bevel, kind);
@@ -310,7 +402,7 @@ export function planRun(argv, { exists = fs.existsSync, env = process.env, readL
   const out = path.resolve(args.out || path.join(ROOT, 'harness', 'reports', 'blender_bake', kind));
   return {
     job: {
-      kind, low, high, recipe, out, ppm, samples, blender, wear, bevel, lookdev: args.lookdev || null, lightCal: !!args['light-cal'], photo: args.photo || null, preview: !!args.preview, intake: !noIntake, json: !!args.json,
+      kind, low, high, recipe, out, ppm, samples, blender, wear, bevel, tiling, lookdev: args.lookdev || null, lightCal: !!args['light-cal'], photo: args.photo || null, preview: !!args.preview, intake: !noIntake, json: !!args.json,
       source: bakeSource({ high, licence: args.licence, url: args.url, author: args.author, lowJson: readLow(low) }),
     },
   };
@@ -388,7 +480,13 @@ export async function bake(job) {
       wear = wearJob({ kind: job.kind, states: job.wear, scans, materials: mats, py: WEAR_PY, dustMean: await scanMeanLin(scans.dust.file), streak: await scanStats(scans.streak.file), edge: await scanStats(scans.edge.file) });
     }
     const bevel = bevelJob({ mm: job.bevel ?? null, tris: kindTris(job.kind), py: BEVEL_PY });
-    fs.writeFileSync(jobFile, JSON.stringify({ kind: job.kind, low: job.low, high: job.high, recipe: job.recipe, out: job.out, ppm: job.ppm, samples: job.samples, tints, wear, bevel, ...(WEAR_CURV_M[job.kind] ? { curv_m: WEAR_CURV_M[job.kind] } : {}), ...(ISLAND_MAX_M[job.kind] ? { island_max_m: ISLAND_MAX_M[job.kind] } : {}), ...(GAP_PX[job.kind] ? { gap_px: GAP_PX[job.kind][0], margin_px: GAP_PX[job.kind][1] } : {}), ...(CAGE_M[job.kind] ? { cage_m: CAGE_M[job.kind][0], ray_m: CAGE_M[job.kind][1] } : {}), ...(PRINTS[job.kind] ? { prints: PRINTS[job.kind].map((p) => ({ ...p, image: path.join(ROOT, p.image) })) } : {}) }));
+    // (P2-1055) the slots that keep a library surface set beside the unique atlas
+    let tiling = [];
+    if (job.tiling && Object.keys(job.tiling).length) {
+      const { surfaceSets } = await import('./intake.mjs');
+      try { tiling = tilingJob(job.tiling, check.materials, job.sets || surfaceSets()); } catch (e) { return { ok: false, text: `refused: ${e.message}` }; }
+    }
+    fs.writeFileSync(jobFile, JSON.stringify({ kind: job.kind, low: job.low, high: job.high, recipe: job.recipe, out: job.out, ppm: job.ppm, samples: job.samples, tints, wear, bevel, ...(WEAR_CURV_M[job.kind] ? { curv_m: WEAR_CURV_M[job.kind] } : {}), ...(ISLAND_MAX_M[job.kind] ? { island_max_m: ISLAND_MAX_M[job.kind] } : {}), ...(GAP_PX[job.kind] ? { gap_px: GAP_PX[job.kind][0], margin_px: GAP_PX[job.kind][1] } : {}), ...(CAGE_M[job.kind] ? { cage_m: CAGE_M[job.kind][0], ray_m: CAGE_M[job.kind][1] } : {}), ...(tiling.length ? { tiling, tile_density: TILE_DENSITY } : {}), ...(PRINTS[job.kind] ? { prints: PRINTS[job.kind].map((p) => ({ ...p, image: path.join(ROOT, p.image) })) } : {}) }));
     const r = runBlender(job.blender, PY, jobFile);
     const doneFile = path.join(job.out, 'done.json');
     if (!fs.existsSync(doneFile)) return { ok: false, text: `Blender failed (exit ${r.status}${r.timedOut ? ', timed out' : ''}):\n${r.log.slice(-2500)}` };
@@ -400,6 +498,8 @@ export async function bake(job) {
     const out = readGlb(fs.readFileSync(done.glb));
     const copied = carryPhysics(src.json, out.json);
     glowColoursOnly(out.json);
+    const tiled = stampTiling(out.json, tiling);
+    if (tiling.length && tiled.length !== tiling.length) return { ok: false, text: `refused: the baked glb lost tiling slot(s) ${tiling.map((t) => t.slot).filter((x) => !tiled.includes(x)).join(', ')}` };
     stampMaker(out.json, job.source.source);
     fs.writeFileSync(done.glb, writeGlb(out.json, out.bin));
     const result = {
@@ -411,6 +511,7 @@ export async function bake(job) {
       size: done.size, texel: done.texel, ppm: done.ppm, worldArea: done.worldArea, uvFraction: done.uvFraction,
       highTris: done.highTris, lowTris: done.lowTris, lods: done.lods, albedoFrom: done.albedoFrom, bounds: done.bounds,
       physicsNodes: copied, blender: done.blender, samples: done.samples, bevel: done.bevel || null, intake: null, preview: null,
+      classes: done.classes || null,
       wear: done.wear ? {
         states: Object.fromEntries(Object.entries(done.wear).map(([st, f]) => [st, { albedo: rel(f.albedo), roughness: rel(f.roughness) }])),
         sources: Object.values(scans).map((s) => ({ asset: s.asset, map: s.map, licence: s.licence, page: s.page, url: s.url })),
@@ -420,6 +521,10 @@ export async function bake(job) {
     say.push(`maker ${job.source.source} (${job.source.detail} on a ${job.source.base}; licence ${job.source.licence})`);
     say.push(`baked ${job.kind}: ${done.size} px atlas, ${done.texel} px/m on LOD0, high ${done.highTris} triangles onto ${done.lowTris}, ${result.seconds} s`);
     say.push(`  ${bevelLine(done.bevel)}`);
+    if (done.classes?.tiling?.length) {
+      say.push(`  class unique  ${done.classes.unique.texel} px/m over ${done.classes.unique.area} m2 of LOD0 (the atlas: the walk-up parts)`);
+      for (const t of done.classes.tiling) say.push(`  class tiling  ${t.slot}: ${t.set} by its tile UV (${t.tile_m} m a repeat, the set's ${t.px_per_m} px/m) over ${t.area} m2; its occlusion and normal ${t.texel} px/m on the atlas`);
+    }
     for (const [k, v] of Object.entries(result.maps)) say.push(`  ${k.padEnd(10)} ${v}`);
     say.push(`  glb        ${result.glb} (collision nodes carried: ${copied})`);
     if (result.wear) for (const [st, f] of Object.entries(result.wear.states)) say.push(`  wear ${st.padEnd(5)} ${f.albedo}, ${f.roughness}`);
@@ -430,6 +535,7 @@ export async function bake(job) {
       const v = await intakeVerdict(job.kind, done.glb, job.source);
       result.intake = v;
       for (const c of v.checks || []) say.push(`  ${c.ok ? 'ok  ' : 'FAIL'} ${c.check.padEnd(10)} ${JSON.stringify(c.value)}${c.why.length ? ` (${c.why.join('; ')})` : ''}`);
+      for (const l of v.classes || []) say.push(`  ${l}`);
       for (const w of v.warnings || []) say.push(`  note ${w}`);
       say.push(v.ok ? `intake PASS ${job.kind} (judged only: nothing copied into the library)` : `intake REFUSED ${job.kind}: ${v.reasons.join('; ')}`);
       ok = v.ok;

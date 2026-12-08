@@ -32,6 +32,67 @@ export function cylinder({ r = 0.1, h = 0.9, n = 16, y0 = 0, x0 = 0, z0 = 0 } = 
   return { pos, uv, idx };
 }
 
+/** An axis box (glTF frame, +Y up) w wide (x), h high (y), d deep (z), its base centre at (x0, y0, z0): 12 triangles,
+ * each face its own four corners with a 0..1 UV (P2-1055 two-class test prop). */
+export function box({ w = 1, h = 1, d = 1, x0 = 0, y0 = 0, z0 = 0 } = {}) {
+  const pos = [];
+  const uv = [];
+  const idx = [];
+  const [a, b, c] = [w / 2, d / 2, h];
+  const faces = [
+    [[-a, 0, b], [a, 0, b], [a, c, b], [-a, c, b]], [[a, 0, -b], [-a, 0, -b], [-a, c, -b], [a, c, -b]],
+    [[a, 0, b], [a, 0, -b], [a, c, -b], [a, c, b]], [[-a, 0, -b], [-a, 0, b], [-a, c, b], [-a, c, -b]],
+    [[-a, c, b], [a, c, b], [a, c, -b], [-a, c, -b]], [[-a, 0, -b], [a, 0, -b], [a, 0, b], [-a, 0, b]],
+  ];
+  for (const f of faces) {
+    const base = pos.length / 3;
+    f.forEach(([x, y, z], i) => { pos.push(x + x0, y + y0, z + z0); uv.push([0, 1, 1, 0][i], [0, 0, 1, 1][i]); });
+    idx.push(base, base + 1, base + 2, base, base + 2, base + 3);
+  }
+  return { pos, uv, idx };
+}
+
+/**
+ * (P2-1055) The two-class test prop of the big-prop bake: a 3 by 1.5 m slab 0.12 m thick (slot paving_footpath, the
+ * big face that keeps the library set footpath_slab_concrete) with a 0.1 m post 1.2 m tall on it (slot metal_painted,
+ * the walk-up part on the unique atlas), one LOD and a front marker. Made here, CC0-1.0.
+ */
+export function twoClassGlb() {
+  return buildGlb({
+    nodes: [
+      { name: 'slab_LOD0', geo: box({ w: 3, h: 0.12, d: 1.5 }), material: 'paving_footpath' },
+      { name: 'post_LOD0', geo: box({ w: 0.1, h: 1.2, d: 0.1, y0: 0.12, x0: 1.2 }), material: 'metal_painted' },
+    ],
+    materials: [{ name: 'paving_footpath', color: [0.4, 0.4, 0.38] }, { name: 'metal_painted', color: [0.2, 0.3, 0.25] }],
+    markers: [{ name: 'front', translation: [0, 0.5, -0.8] }],
+  });
+}
+
+/** The high recipe of the two-class test prop (bake_blender.py calls build(bpy, np, lod0s)): the low's parts copied,
+ * every edge bevelled in 3 segments and subdivided once, so the high is denser and its arrises bake into the normal. */
+export const TWO_CLASS_RECIPE = `def build(bpy, np, lod0s):
+    import bmesh
+    me = bpy.data.meshes.new("two_class_high")
+    bm = bmesh.new()
+    for o in lod0s:
+        t = bmesh.new()
+        t.from_mesh(o.data)
+        t.transform(o.matrix_world)
+        tmp = bpy.data.meshes.new("t")
+        t.to_mesh(tmp)
+        t.free()
+        bm.from_mesh(tmp)
+        bpy.data.meshes.remove(tmp)
+    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-5)
+    bmesh.ops.bevel(bm, geom=list(bm.edges) + list(bm.verts), offset=0.006, segments=3, affect="EDGES", profile=0.5)
+    bmesh.ops.subdivide_edges(bm, edges=list(bm.edges), cuts=1, use_grid_fill=True)
+    bm.to_mesh(me)
+    bm.free()
+    ob = bpy.data.objects.new("two_class_high", me)
+    bpy.context.scene.collection.objects.link(ob)
+    return ob
+`;
+
 /**
  * A .glb from mesh nodes [{name, geo: cylinder(...), material}], materials [{name, png?: Buffer, color?: linear rgb}] and optional extra
  * empty nodes [{name, translation}] (markers). `scale` puts a uniform or per-axis scale on every mesh node.

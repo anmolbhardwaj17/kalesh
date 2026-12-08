@@ -121,6 +121,10 @@ func _add_mesh(name: String, xf: Transform3D, surfaces: Array) -> void:
 		var uvs: PackedVector2Array = PackedVector2Array()
 		if arrays[Mesh.ARRAY_TEX_UV] != null:
 			uvs = arrays[Mesh.ARRAY_TEX_UV]
+		# (P2-1055) the tile UV of a tiling slot (glTF TEXCOORD_1): its area over the surface gives the set's repeats
+		var uv2s: PackedVector2Array = PackedVector2Array()
+		if arrays[Mesh.ARRAY_TEX_UV2] != null:
+			uv2s = arrays[Mesh.ARRAY_TEX_UV2]
 		var idx: PackedInt32Array = PackedInt32Array()
 		if arrays[Mesh.ARRAY_INDEX] != null:
 			idx = arrays[Mesh.ARRAY_INDEX]
@@ -128,6 +132,7 @@ func _add_mesh(name: String, xf: Transform3D, surfaces: Array) -> void:
 		var tris := n / 3
 		var world_area := 0.0
 		var uv_area := 0.0
+		var uv2_area := 0.0
 		for v in verts:
 			var w := xf * v
 			lo = lo.min(w)
@@ -143,6 +148,11 @@ func _add_mesh(name: String, xf: Transform3D, surfaces: Array) -> void:
 				var ub := uvs[b] - ua
 				var uc := uvs[c] - ua
 				uv_area += 0.5 * absf(ub.x * uc.y - ub.y * uc.x)
+			if uv2s.size() == verts.size():
+				var wa := uv2s[a]
+				var wb := uv2s[b] - wa
+				var wc := uv2s[c] - wa
+				uv2_area += 0.5 * absf(wb.x * wc.y - wb.y * wc.x)
 		tris_all += tris
 		var mat: Material = s["mat"]
 		var mat_name := ""
@@ -156,7 +166,7 @@ func _add_mesh(name: String, xf: Transform3D, surfaces: Array) -> void:
 		var vcols: PackedColorArray = PackedColorArray()
 		if arrays[Mesh.ARRAY_COLOR] != null:
 			vcols = arrays[Mesh.ARRAY_COLOR]
-		surf_out.append({"material": mat_name, "tris": tris, "worldArea": world_area, "uvArea": uv_area, "hasUv": uvs.size() == verts.size(), "tex": tex, "colour": _colour(mat, vcols)})
+		surf_out.append({"material": mat_name, "tris": tris, "worldArea": world_area, "uvArea": uv_area, "uv2Area": uv2_area, "hasUv": uvs.size() == verts.size(), "tex": tex, "colour": _colour(mat, vcols)})
 	if tris_all == 0:
 		return
 	_meshes.append({"name": name, "tris": tris_all, "det": xf.basis.determinant(), "min": _v(lo), "max": _v(hi), "surfaces": surf_out})
