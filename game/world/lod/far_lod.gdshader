@@ -44,6 +44,13 @@ varying float bare;
 // (P2-1021) CUSTOM0's alpha (tools/bake/lod/rim.ts): 1 a wall with windows (every mesh before the rim), 0 a plain face
 // (a chimney, the ridge, the river), a half a floodlit mark (a warm wash at night, no windows)
 varying float glaze;
+// (P2-1037) a skyline mark (glaze a half) hazes as if it stood nearer: past mark_haze_m only mark_haze_k of its
+// distance counts for the engine's fog, so a 34 m temple at 3.7 km fades into the haze without vanishing in it (the
+// look's fog is whole by about 3.5 km). The mark is drawn where it stands (POSITION); only the fog's VERTEX moves.
+uniform float mark_haze_m = 800.0;
+uniform float mark_haze_k = 0.12;
+// (P2-1037) a mark's night flood: near white metal halide (the Lotus Temple's white marble lit white, not amber)
+uniform vec3 flood_light : source_color = vec3(1.0, 0.94, 0.85);
 
 void vertex() {
 	if (card) {
@@ -60,6 +67,14 @@ void vertex() {
 	vec3 d = abs(c * 255.0 - vec3(152.0, 140.0, 112.0));
 	bare = (gc_on && max(d.x, max(d.y, d.z)) < 0.5) ? 1.0 : 0.0;
 	glaze = CUSTOM0.a;
+	// every vertex writes POSITION (a shader that writes it anywhere must write it always)
+	POSITION = PROJECTION_MATRIX * (MODELVIEW_MATRIX * vec4(VERTEX, 1.0));
+	if (glaze > 0.25 && glaze < 0.75) {
+		vec3 to = wpos - CAMERA_POSITION_WORLD;
+		float d = max(length(to), 1.0);
+		float df = d < mark_haze_m ? d : mark_haze_m + (d - mark_haze_m) * mark_haze_k;
+		VERTEX += inverse(mat3(MODEL_MATRIX)) * (to * (df / d - 1.0));
+	}
 }
 
 float hash12(vec2 p) {
@@ -116,7 +131,7 @@ void fragment() {
 		vec3 mean_src = vec3(0.82, 0.74, 0.62) * 0.72;
 		EMISSION = window_glow * kit_night * wall * mix(src * win * lit, mean_src * share * lit_share, far);
 		// (P2-1021) a floodlit mark: a warm wash at night
-		EMISSION += alb * window_light * 0.9 * kit_night * (step(0.25, glaze) - step(0.75, glaze));
+		EMISSION += alb * flood_light * 1.4 * kit_night * (step(0.25, glaze) - step(0.75, glaze));
 	}
 	// (P2-664) a far roof greys and dims at night like the near shells' tops: it sees only the dark sky
 	float up = step(0.7, normalize(wnrm).y);

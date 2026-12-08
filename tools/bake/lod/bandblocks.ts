@@ -224,6 +224,36 @@ export interface BandBlocksInput {
   cell: number;
   /** the band ground's height at a world point (the skirt's, build.ts skirtY) */
   groundY: (x: number, z: number) => number;
+  /** (P2-1037) the sight corridors' cap (sightCap): the highest top a block may have at a world point */
+  cap?: (x: number, z: number, half: number) => number;
+}
+
+/**
+ * (P2-1037) A sight corridor to a skyline mark: from a named view's eye (world metres) to the mark's aim point (its
+ * foot plus the part that must show), `halfM` the mark's half width there. A band block in the wedge between them
+ * (half width SIGHT_PAD_M at the eye, halfM + SIGHT_PAD_M at the mark) stands no higher than SIGHT_PAD_M under the
+ * line, so the mark shows over the band from that view; the band elsewhere is unchanged.
+ */
+export interface SightLine {
+  id: string;
+  eye: V3;
+  aim: V3;
+  halfM: number;
+}
+export const SIGHT_PAD_M = 6;
+
+/** The highest top (world y) a block of half width `half` at (x, z) may have to keep every sight line clear. */
+export function sightCap(lines: readonly SightLine[], x: number, z: number, half = 0): number {
+  let cap = Infinity;
+  for (const s of lines) {
+    const dx = s.aim[0] - s.eye[0], dz = s.aim[2] - s.eye[2], l2 = dx * dx + dz * dz;
+    const t = ((x - s.eye[0]) * dx + (z - s.eye[2]) * dz) / l2;
+    if (t <= 0 || t >= 1) continue;
+    const side = Math.abs((x - s.eye[0]) * dz - (z - s.eye[2]) * dx) / Math.sqrt(l2);
+    if (side - half > s.halfM * t + SIGHT_PAD_M) continue;
+    cap = Math.min(cap, s.eye[1] + (s.aim[1] - s.eye[1]) * t - SIGHT_PAD_M);
+  }
+  return cap;
 }
 
 /** The footprints of the band in the game: those outside the edge, off the map tiles, in the band and within MASS_END_KM. */
@@ -264,11 +294,14 @@ export function shellBlocks(b: BandBlocksInput, fps: readonly BandFootprint[]): 
     const tx = Math.floor(f.c[0] / s), tz = Math.floor(f.c[1] / s), k = `${tx}_${tz}`;
     let bl = out.get(k);
     if (!bl) { bl = new Blocks(new Grid(tx * s - margin, tz * s - margin, g, (s + 2 * margin) / g, (s + 2 * margin) / g)); out.set(k, bl); }
-    const top = b.groundY(f.c[0], f.c[1]) + f.h, bucket = shadeBucket(f.type), gr = bl.grid;
+    const foot = b.groundY(f.c[0], f.c[1]), bucket = shadeBucket(f.type), gr = bl.grid;
     samplePoints(f.ring, SAMPLE_M, 0, (x, z) => {
       const i = Math.floor((x - gr.x0) / g), j = Math.floor((z - gr.z0) / g);
       if (i < 0 || j < 0 || i >= gr.nx || j >= gr.nz) return;
       const q = j * gr.nx + i;
+      // (P2-1037) a sight corridor lowers the block under its line, or leaves the ground open
+      const top = Math.min(foot + f.h, b.cap ? b.cap(x, z, g) : Infinity);
+      if (top <= foot + 1) return;
       if (top > (bl.top[q] as number)) { bl.top[q] = top; bl.bucket[q] = bucket; }
     });
   }
@@ -326,7 +359,9 @@ export function massBlocks(b: BandBlocksInput, mc: MassCells, key: string, zone:
     if ((z2 === 'card') !== (zone === 'card')) continue;
     const h = (c.ah[q] as number) / area, sh = (c.as[q] as number) / area;
     const g = Math.round(sh * 255);
-    bl.top[q] = b.groundY(x, z) + h;
+    const foot = b.groundY(x, z), top = Math.min(foot + h, b.cap ? b.cap(x, z, MASS_M * 0.71) : Infinity);
+    if (top <= foot + 1) continue;
+    bl.top[q] = top;
     bl.bucket[q] = colourBucket((g << 16) | (g << 8) | g);
     any = true;
   }
@@ -339,7 +374,7 @@ export function massBlocks(b: BandBlocksInput, mc: MassCells, key: string, zone:
  * its upright line (the middle); NORMAL.x carries the signed half width (far_ring.gd moves it to UV.x: the engine keeps normals unit length), which far_lod.gdshader's `card` mode turns
  * toward the camera (the normal it lights by is the way to the camera).
  */
-export function cardMesh(m: FarMesh, bl: Blocks, groundY: (x: number, z: number) => number, origin: V3, spec: LevelSpec = MASS_SPEC): number {
+export function cardMesh(m: FarMesh, bl: Blocks, groundY: (x: number, z: number) => number, origin: V3, spec: LevelSpec = MASS_SPEC, cap?: (x: number, z: number, half: number) => number): number {
   const g = bl.grid;
   const level = (k: number): number => {
     const t = bl.top[k] as number;
@@ -347,12 +382,14 @@ export function cardMesh(m: FarMesh, bl: Blocks, groundY: (x: number, z: number)
   };
   let n = 0;
   for (const r of greedyRects(g.nx, g.nz, level)) {
-    const top = Math.floor(r.key / 4096) * spec.stepM;
+    let top = Math.floor(r.key / 4096) * spec.stepM;
     const bucket = r.key % 4096;
     const rgb: V3 = [(((bucket >> 8) & 15) << 4) | 8, (((bucket >> 4) & 15) << 4) | 8, ((bucket & 15) << 4) | 8];
     const x = g.x0 + (r.i + r.w / 2) * g.g, z = g.z0 + (r.j + r.h / 2) * g.g;
     const half = (((r.w + r.h) / 2) * g.g) / 2;
     const foot = groundY(x, z) - spec.sinkM;
+    // (P2-1037) a card turns to the camera: its whole width counts in a sight corridor, its top is held under the line
+    if (cap) top = Math.min(top, cap(x, z, half));
     if (top <= foot + 1) continue;
     const base = m.pos.length / 3;
     for (const [s, y] of [[-1, foot], [1, foot], [1, top], [-1, top]] as const) {

@@ -334,8 +334,8 @@ export interface RimMeshIn {
 /**
  * (P2-1032) A model mark on the rim: its vertices moved to the world point (x, z), its foot on `foot`, unturned (the
  * model is north up as the world: glTF x east, z south), the faces turned clockwise for Godot (as the glTF importer
- * does), the night flood wash in the alpha; the vertices under the model's foot (its podium's skirt) reach down to
- * skirtY when that is lower. Returns the triangles added and the model's top over its foot.
+ * does), the night flood wash in the alpha over its foot (y over 0); the vertices under the model's foot (its podium's
+ * skirt) reach down to skirtY when that is lower. Returns the triangles added and the model's top over its foot.
  */
 export function placeModel(m: FarMesh, model: RimMeshIn, x: number, z: number, foot: number, origin: V3, skirtY = -Infinity): { tris: number; top: number } {
   const base = m.pos.length / 3;
@@ -348,7 +348,8 @@ export function placeModel(m: FarMesh, model: RimMeshIn, x: number, z: number, f
     const nx = model.nrm[i * 3] as number, ny = model.nrm[i * 3 + 1] as number, nz = model.nrm[i * 3 + 2] as number;
     const l = Math.hypot(nx, ny, nz) || 1;
     m.nrm.push(nx / l, ny / l, nz / l);
-    m.col.push(model.rgb[i * 3] as number, model.rgb[i * 3 + 1] as number, model.rgb[i * 3 + 2] as number, ALPHA_FLOOD);
+    // (P2-1037) the flood washes the building, never its grounds: the foot and under it (a lawn mound) stay plain
+    m.col.push(model.rgb[i * 3] as number, model.rgb[i * 3 + 1] as number, model.rgb[i * 3 + 2] as number, py > 0 ? ALPHA_FLOOD : ALPHA_PLAIN);
   }
   for (let t = 0; t + 2 < model.idx.length; t += 3) m.idx.push(base + (model.idx[t] as number), base + (model.idx[t + 2] as number), base + (model.idx[t + 1] as number));
   return { tris: Math.floor(model.idx.length / 3), top: Number.isFinite(top) ? top : 0 };

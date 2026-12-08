@@ -9793,6 +9793,62 @@
       "status": "redo",
       "round": 1,
       "history": []
+    },
+    {
+      "id": "lotus_temple",
+      "task": "P2-1037",
+      "date": "2026-12-08",
+      "scorer": "builder",
+      "verified": false,
+      "by": "builder",
+      "commit": "acd4b0fab",
+      "sheet": "harness/reports/reality/lotus_temple.jpg",
+      "refs": [],
+      "scores": {
+        "shape": 6,
+        "size": 7,
+        "material": 5,
+        "wear": 4,
+        "detail": 5,
+        "mounting": 5,
+        "light": 6,
+        "game": 6
+      },
+      "average": 5.5,
+      "meets": false,
+      "pass": false,
+      "notes": "P2-1037: wider and flatter, nine entrance hoods as low pointed arches, terraced red sandstone podium with white fascia and nine pools against the 2023-08-30 photo; reads as the lotus from the Barapullah tele at 17:45 and 22:00, small and faint; plain marble (no panel joints), lawn mound to the fallen band ground reads as a hill at 400 m",
+      "status": "redo",
+      "round": 1,
+      "history": []
+    },
+    {
+      "id": "pitampura_tv_tower",
+      "task": "P2-1037",
+      "date": "2026-12-08",
+      "scorer": "builder",
+      "verified": false,
+      "by": "builder",
+      "commit": "acd4b0fab",
+      "sheet": "harness/reports/reality/pitampura_tv_tower.jpg",
+      "refs": [],
+      "scores": {
+        "shape": 6,
+        "size": 7,
+        "material": 5,
+        "wear": 4,
+        "detail": 4,
+        "mounting": 6,
+        "light": 5,
+        "game": 6
+      },
+      "average": 5.38,
+      "meets": false,
+      "pass": false,
+      "notes": "P2-1037: shaft, skypod and mast seen from a Pitampura roof at 5 km over the band at 11, 17:45 and 22; lathe, no aviation lights at night",
+      "status": "redo",
+      "round": 1,
+      "history": []
     }
   ]
 }

@@ -6,7 +6,7 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { geoToWorld } from '../../geo/projection.ts';
 import { emptyMesh } from './farlod.ts';
-import { ALPHA_WINDOWS, FOOT_SINK_M, GROUND_FLOOR_KM, GROUND_LEVELS_KM, GROUND_SINK_M, GROUND_STEP_DEG, GROUND_TO_KM, MAX_TRIS, RIM_IN_KM, RIM_OUT_KM, bearingDeg, bearingDiff, buildRim, edgeAlongKm, markPlace, partTops, prism, placeModel, rimDepthKm, rimGroundY, rimPlace } from './rim.ts';
+import { ALPHA_FLOOD, ALPHA_PLAIN, ALPHA_WINDOWS, FOOT_SINK_M, GROUND_FLOOR_KM, GROUND_LEVELS_KM, GROUND_SINK_M, GROUND_STEP_DEG, GROUND_TO_KM, MAX_TRIS, RIM_IN_KM, RIM_OUT_KM, bearingDeg, bearingDiff, buildRim, edgeAlongKm, markPlace, partTops, prism, placeModel, rimDepthKm, rimGroundY, rimPlace } from './rim.ts';
 import type { RimContext, RimFeatureIn } from './rim.ts';
 import { INDIA_GATE_REAL } from './rimbake.ts';
 import { readBakedRim, readGlbModel, readLandmarkList, readRimModels } from '../sources/rimsources.ts';
@@ -135,11 +135,15 @@ describe('model marks (P2-1032)', () => {
     // north is -Z: the model's z -10 (north) lands 10 m north of the point
     expect(m.pos.slice(6, 9)).toEqual([1000, 30, -2010]);
     expect(m.idx).toEqual([0, 2, 1]);
-    expect(m.col.slice(0, 4)).toEqual([230, 226, 216, 128]);
+    // the foot vertex (y 0) is the grounds' (no flood, P2-1037), the top one is floodlit
+    expect(m.col.slice(0, 4)).toEqual([230, 226, 216, ALPHA_PLAIN]);
+    expect(m.col.slice(8, 12)).toEqual([230, 226, 216, ALPHA_FLOOD]);
     // a foot under 0 (the podium's skirt) runs down to skirtY
     const m2 = emptyMesh();
     placeModel(m2, { ...tri, pos: [0, -4, 0, 10, 0, 0, 0, 20, -10] }, 0, 0, 210, [0, 0, 0], 180);
     expect([m2.pos[1], m2.pos[4], m2.pos[7]]).toEqual([180, 210, 230]);
+    // (P2-1037) the night flood washes the building over its foot, not the ground under it
+    expect([m2.col[3], m2.col[7], m2.col[11]]).toEqual([ALPHA_PLAIN, ALPHA_PLAIN, ALPHA_FLOOD]);
   });
 
   it('draws a model mark once at its real bearing, its height the model top', () => {
@@ -168,11 +172,32 @@ describe('model marks (P2-1032)', () => {
       expect(Math.abs(top - (row?.height_m as number)) / (row?.height_m as number), id).toBeLessThanOrEqual(0.02);
       expect(mdl?.rgb.length, id).toBe(mdl?.pos.length);
     }
-    // the Lotus Temple's plan: about 70 m across (Structurae), the podium inside 80 m
+    // (P2-1037) the Lotus Temple's plan: the petals over the upper terrace 70 m across within 6 percent (Structurae's
+    // diameter), north up (glTF z south: the entrance bearing 27.5 degrees east of north has a hood); the podium's two
+    // red sandstone tiers wider than the lotus, the nine pools, and the lawn mound only under the foot (y under 0)
     const lotus = readGlbModel(path.join(ROOT, 'tools/bake/lod/models/lotus_temple.glb'));
-    const xs = lotus.pos.filter((_, i) => i % 3 === 0);
-    expect(Math.max(...xs) - Math.min(...xs)).toBeGreaterThan(60);
-    expect(Math.max(...xs) - Math.min(...xs)).toBeLessThan(82);
+    const v = (i: number): [number, number, number] => [lotus.pos[i * 3] as number, lotus.pos[i * 3 + 1] as number, lotus.pos[i * 3 + 2] as number];
+    const n = lotus.pos.length / 3;
+    let petalR = 0, podiumR = 0, low = 0;
+    const rgb = new Set<string>();
+    for (let i = 0; i < n; i++) {
+      const [x, y, z] = v(i);
+      const r = Math.hypot(x, z);
+      if (y > 7.5) petalR = Math.max(petalR, r);
+      else if (y >= 0) podiumR = Math.max(podiumR, r);
+      else low = Math.max(low, r);
+      rgb.add(`${lotus.rgb[i * 3]},${lotus.rgb[i * 3 + 1]},${lotus.rgb[i * 3 + 2]}`);
+    }
+    console.log(`P2-1037 lotus plan: petals ${(2 * petalR).toFixed(1)} m across (cited 70 m), podium ${(2 * podiumR).toFixed(1)} m, lawn to ${(2 * low).toFixed(1)} m`);
+    expect(Math.abs(2 * petalR - 70) / 70).toBeLessThanOrEqual(0.06);
+    expect(2 * podiumR).toBeGreaterThan(2 * petalR * 1.5);
+    expect(rgb.has('156,90,69'), 'the red sandstone walls').toBe(true);
+    const pool = [...Array(n).keys()].filter((i) => lotus.rgb[i * 3] === 95 && lotus.rgb[i * 3 + 1] === 113);
+    expect(pool.length, 'nine pools of four corners').toBe(36);
+    // north is -z in the world and glTF z is south: the hood on the 27.5 degree bearing stands at x > 0, z < 0
+    const hood = [...Array(n).keys()].map(v).filter(([x, y, z]) => y > 7.5 && Math.hypot(x, z) > 34);
+    const az = hood.map(([x, , z]) => ((Math.atan2(x, -z) * 180) / Math.PI + 360) % 360);
+    expect(az.some((a) => Math.abs(a - 27.5) < 15)).toBe(true);
   });
 });
 
