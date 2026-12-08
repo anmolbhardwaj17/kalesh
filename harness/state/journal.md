@@ -3114,3 +3114,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-09 00:22 [P2-1063] added: Kit recipe streaming cost: stream_far_200 green with pieces on, single node add and free under budget, overlapping masses (type system)
 - 2026-12-09 00:22 [P2-1063] tagged: lane world, look auto
 - 2026-12-09 00:37 [P2-959] partial: Two rounds: every zone family lays kit pieces on frame masses map wide; no bay inside a neighbour mass (0 over 942 tiles), one node per step with a 4 a frame cap, clear look-proof eyes; shots read. stream_far_200 still red (9 frames over 33 ms at load 3.4), single node overruns left; follow-up P2-1063. Full npm test green on the merged branch: vitest 3755, Godot 754. Forced: the world lane's other partials are other problems (follow-up P2-1063, lane world)
+- 2026-12-09 00:39 [P2-1062] start (attempt 1): Boot regressed on main: 7.7 s (c91b057c6) to 10.4 s (verify --quick red at 33f7f4c49)
