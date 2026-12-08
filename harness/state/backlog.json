@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-08T02:00:14.527Z",
+  "updated": "2026-12-08T02:36:17.712Z",
   "phases": [
     {
       "id": "P0",
@@ -23069,15 +23069,16 @@
       "agent": "builder",
       "priority": 2,
       "kind": "feature",
-      "status": "todo",
-      "attempts": 0,
+      "status": "doing",
+      "attempts": 1,
       "notes": [
         "From P2-1019 (2026-12-04): the backdrop band carries the Yamuna as water past the edge north and south (band water reaches the edge on 350 m and 550 m). When the inside channel lands, re-measure the join at exit_x4 and the Yamuna south stretch: 0 m gap (P2-1019 acceptance 2)."
       ],
       "created": "2026-11-27T10:27:14.178Z",
       "type": "look",
       "lane": "world",
-      "order": 410
+      "order": 410,
+      "started": "2026-12-08T02:02:12.417Z"
     },
     {
       "id": "P2-556",
@@ -31364,15 +31365,27 @@
       "agent": "builder",
       "priority": 2,
       "kind": "feature",
-      "status": "doing",
+      "status": "partial",
       "attempts": 1,
-      "notes": [],
+      "notes": [
+        "partial over the lane limit (--force), lane blender already had P2-842, P2-1000"
+      ],
       "created": "2026-12-03T12:18:34.300Z",
       "type": "prop",
       "look": false,
       "order": 280,
       "lane": "blender",
-      "started": "2026-12-08T01:22:08.124Z"
+      "started": "2026-12-08T01:22:08.124Z",
+      "partial": {
+        "at": "2026-12-08T02:03:37.113Z",
+        "reason": "Reader blocked at 10 m: cable load at the head far too light against photo add_01; wear weak at 3 m; transformer moved to its own kind; not taken in, code kind stays. Forced: the blender lane's chain is open",
+        "followup": "P2-840",
+        "lane": "blender",
+        "forced": true
+      },
+      "summary": "electric_pole built in Blender from one description (poles_blender.py, poles_model.mjs one command), bake 1635/380/97 tris, 472 px/m, dry intake PASS, wrap prints for posters, three look-dev sheets in four lights beside photo add_01. poles_model.test.mjs 5/5; npm test green (vitest 3628, godot 715). Search record in the recipe header. PR merged.",
+      "done": "2026-12-08T02:03:37.113Z",
+      "commit": "adb0e78b1"
     },
     {
       "id": "P2-838",
@@ -31448,14 +31461,17 @@
       "agent": "builder",
       "priority": 2,
       "kind": "feature",
-      "status": "todo",
-      "attempts": 0,
-      "notes": [],
+      "status": "doing",
+      "attempts": 1,
+      "notes": [
+        "From P2-837 (2026-12-08): electric_pole (Blender, poles_blender.py) is blocked at 10 m by its reader on cable load: the photo add_01 shows a dense tangle of dozens of wires, loops and drooping runs at the head, the model a tidy bundle. Build the head tangle here with the bundles, and add the pole_transformer as its own kind electric_pole_transformer (placed only where a feeder needs one). The reader's 3 m rows for the pole's next pass: wear too weak (no rust band, dust gradient or stains; calibrate from a photo with WEAR_CALIBRATION), head too neat and symmetric (bent arms, strapped boxes), posters too crisp, no mid-height fittings (sign, clamps, meter box), no swaged joints, no base collar or tar patch. List: .worktrees/blender harness/reports/lookdev/electric_pole__bake_old/reader.json. Then run intake plus intake.mjs lookdev --date for electric_pole."
+      ],
       "created": "2026-12-03T12:18:34.300Z",
       "type": "prop",
       "look": false,
       "order": 450,
-      "lane": "blender"
+      "lane": "blender",
+      "started": "2026-12-08T02:03:50.454Z"
     },
     {
       "id": "P2-841",
@@ -37142,7 +37158,9 @@
       "kind": "bug",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "2026-12-08 quick on main f5eaeb783 (fresh verify2 snapshot with the warm-up): WARM ok in 21 s, plain ready 6866 ms (was 21320 ms cold), Chandni 7090 ms; quick OK 14/14, 0 console errors; loads 7.0 to 9.4 s where judged, three over 10 s not judged (load 18 to 41, both builders running)."
+      ],
       "created": "2026-12-08T01:24:33.463Z",
       "type": "tooling"
     },
@@ -37170,6 +37188,33 @@
       "notes": [],
       "created": "2026-12-08T01:59:53.915Z",
       "type": "landmark",
+      "lane": "world"
+    },
+    {
+      "id": "P2-1038",
+      "phase": "P2",
+      "title": "Yamuna water joins as one level: no step or seam at the pilot outline, a bank skirt, and the river cost measured",
+      "desc": "P2-555 follow-up. The frame channel's water sheet (game/data/river_sheet.json, river_sheet.gd) sits a median 1.49 m (p95 2.75 m) above the pilot water at the join because the frame ground under the channel is higher than the pilot water (201.5 m); river_vikas_bank_3m shows a straight seam and step under the Vikas Marg bridge. Bring both to one level: lower the frame ground under the channel (a frame bake carve) or a visual carve, so the sheet meets the pilot water at its level; give the sheet edge a skirt down to the bank (now 0.44 to 1.04 m over the bank 2 m outside). Then run river_cost and river_cost_off in a quiet window (0.2 ms or less at join_vikas_marg), re-measure the P2-1019 band river join counting this sheet as inside water, and check no tree stands in the water at exit_x4 in a clear view.",
+      "accept": [
+        "river_vikas_bank_3m and join_vikas_marg: no step or seam at the pilot outline (shots read, level gap 0.1 m or less printed)",
+        "The sheet edge meets the bank with no lip over 0.1 m and no gap",
+        "river_cost under 0.2 ms at join_vikas_marg in a quiet window, load printed",
+        "P2-1019 band river join 0 m gap counting the sheet",
+        "Close range shots (1 to 3 m) of the changed surfaces pass the VERIFY.md rubric: bevels, wear, contact grime, no seams or floating parts (sheet read)",
+        "The owner's original complaint view is re-shot at the same camera and passes (kept as a permanent test view)",
+        "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)"
+      ],
+      "deps": [
+        "P2-555"
+      ],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-08T02:36:03.459Z",
+      "type": "look",
       "lane": "world"
     }
   ]
