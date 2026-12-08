@@ -22,7 +22,7 @@
     "test:godot": "node harness/bin/heavylock.mjs -- node harness/bin/godot.mjs test",
     "godot:check": "node harness/bin/godot.mjs check",
     "godot:parse": "node harness/bin/godot.mjs parse",
-    "check:merge": "npm run typecheck && node harness/bin/verify.mjs --only boot_title,hooks_contract --no-checks"
+    "check:merge": "node harness/bin/mergecheck.mjs"
   },
   "devDependencies": {
     "@duckdb/node-api": "^2.0.0-r.1",
