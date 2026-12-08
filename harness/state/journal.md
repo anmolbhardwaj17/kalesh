@@ -3108,3 +3108,5 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-08 21:46 [P2-1060] start (attempt 1): Position bake misses a downward face pierced by side faces (K3 band underside bakes black); then the K3 bay rebake and reader
 - 2026-12-08 21:49 [P2-959] start (attempt 1): Kit recipe at map scale: the family of a zone picks the pieces on every building edge (W2)
 - 2026-12-08 21:58 [P2-1062] added: Boot regressed on main: 7.7 s (c91b057c6) to 10.4 s (verify --quick red at 33f7f4c49) (type bug)
+- 2026-12-08 22:45 replan RP-184 from note mmxeymjmv: applied: Blender lane paused (no new Blender bakes or Blender builders) until Anmol says resume; one world builder only; full npm tests one at a time. Mode line in project rules and decisions.md.
+- 2026-12-08 22:45 mentor message mmxeymjmv handled (triage direction): Done. Kalesh's Blender lane is paused: no new Blender bakes or Blender builders until you say resume, only the world builder runs, and test runs go one at a time. Note: the two Blender processes running right now are the vfx-studio project (commercial.blend), not Kalesh.
