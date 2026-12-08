@@ -9,7 +9,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, it, expect } from 'vitest';
 import { SHELTER_KINDS, SHELTER_SCRIPT, buildShelterLow } from './shelters_model.mjs';
-import { readGlb, blenderPath, PRINTS, ISLAND_MAX_M } from './blender_bake.mjs';
+import { readGlb, blenderPath, PRINTS, ISLAND_MAX_M, TILING } from './blender_bake.mjs';
 import { noiseHits, WEAR_CURV_M, WEAR_KINDS, WEAR_CALIBRATION, WEAR_FOOT, kindStates } from './blender_wear.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -49,8 +49,9 @@ describe('shelters_model (P2-846)', () => {
   });
 
   it('prints the name board, both faces of both lightboxes and the route list from the code kind\'s atlas, aspect kept', () => {
+    // (P2-1056) each face twice: in its reveal (LOD0) and flush with its frame (LOD1, LOD2); the route list once
     const prs = PRINTS.bus_stop;
-    expect(prs).toHaveLength(6);
+    expect(prs).toHaveLength(11);
     const image = path.join(ROOT, prs[0].image);
     const [iw, ih] = pngSize(image);
     for (const p of prs) {
@@ -65,7 +66,23 @@ describe('shelters_model (P2-846)', () => {
       expect(n[0] * p.normal[0] + n[1] * p.normal[1] + n[2] * p.normal[2]).toBeCloseTo(-1, 5);
     }
     // the board faces the road (+y), each lightbox has one face each way, the route list faces the road
-    expect(prs.map((p) => p.normal.join(','))).toEqual(['0,1,0', '-1,0,0', '1,0,0', '1,0,0', '-1,0,0', '0,1,0']);
+    expect(prs.map((p) => p.normal.join(','))).toEqual(['0,1,0', '0,1,0', '-1,0,0', '-1,0,0', '1,0,0', '1,0,0', '1,0,0', '1,0,0', '-1,0,0', '-1,0,0', '0,1,0']);
+    // the far levels' copy sits on the frame's face, the near one in the reveal behind it; a flex white about 0.8
+    expect(prs[1].origin[1] - prs[0].origin[1]).toBeCloseTo(0.006, 6);
+    expect(Math.abs(prs[3].origin[0] - prs[2].origin[0])).toBeCloseTo(0.012, 6);
+    for (const p of prs.slice(0, 10)) expect(p.gain).toBe(0.8);
+  });
+
+  it('(P2-1056) draws the platform top, its kerb faces and the roof sheet as library tiling sets, the walk-up parts on the atlas', () => {
+    expect(TILING.bus_stop).toEqual({ paving_footpath: 'footpath_slab_concrete', concrete_precast: 'cement_patch_render', kit_metal: 'sheet_corrugated' });
+    const py = fs.readFileSync(SHELTER_SCRIPT, 'utf8');
+    expect(py).toMatch(/def platform[\s\S]*?m\.use\("paving_footpath"\)/);
+    expect(py).toMatch(/m\.use\("kit_metal", GREY\)\n\s*roof_sheet/);
+    // a tiling slot carries no walk-up part: posts, ribs, bench, lightboxes and boards stay on the unique slots
+    for (const fn of ['posts', 'rib', 'bench', 'ad_box', 'route_board', 'name_board', 'gutter_and_flash', 'purlins', 'back_rail']) {
+      const body = new RegExp(`def ${fn}\\([\\s\\S]*?(?=\\ndef )`).exec(py)[0];
+      expect(body, fn).not.toMatch(/paving_footpath|kit_metal|concrete_precast/);
+    }
   });
 
   it('paints the frame the photos\' grey steel and keeps DTC green only on the name board (round 2)', () => {

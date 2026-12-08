@@ -134,18 +134,22 @@ export const PRINTS = {
   // the name board on the gutter (read from the road, +y: the reader's right is -x), the coaching ad on the west
   // lightbox and the sale on the east one, each on both broad faces (12 mm back behind the glass: the plane at the
   // poster), and the route list on the middle post's front (shelters_blender.py BOARD, ADS, ROUTE)
+  // (P2-1056) `gain` 0.8: the faces' whites are the image's pure white; a printed flex's white is about 0.8 (and the base
+  // colour check wants 240 sRGB at most)
   bus_stop: [
-    { slot: 'print_sign', image: 'game/assets/library/bus_stop/bus_stop_print_sign_albedo.png', crop: [0, 0, 1, 300 / 1024],
-      origin: [1.1, 1.094, 2.922], u: [-2.2, 0, 0], v: [0, 0, -0.322], normal: [0, 1, 0] },
-    ...[[-3.02, -1, 1.4, 1.07, 0.75, [1100 / 2048, 300 / 1024, 1, 1]], [3.02, 1, 1.0, 1.256, 0.6, [0, 300 / 1024, 576 / 2048, 1]]].flatMap(([x, sx, w, h, y0, crop]) => [1, -1].map((side) => {
+    // (P2-1056) each face twice: in its reveal on LOD0 and flush with its frame on LOD1 and LOD2 (no reveal there), or
+    // the far levels' posters stayed the slot's bare white
+    ...[1.094, 1.1].map((y) => ({ slot: 'print_sign', image: 'game/assets/library/bus_stop/bus_stop_print_sign_albedo.png', crop: [0, 0, 1, 300 / 1024], gain: 0.8,
+      origin: [1.1, y, 2.922], u: [-2.2, 0, 0], v: [0, 0, -0.322], normal: [0, 1, 0] })),
+    ...[[-3.02, -1, 1.4, 1.07, 0.75, [1100 / 2048, 300 / 1024, 1, 1]], [3.02, 1, 1.0, 1.256, 0.6, [0, 300 / 1024, 576 / 2048, 1]]].flatMap(([x, sx, w, h, y0, crop]) => [1, -1].flatMap((side) => [0.012, 0].map((g) => {
       // side 1 the outside face (normal sx), -1 the inside one; the reader's right is -y looking +x and +y looking -x
       const n = sx * side;
-      const xp = x + n * (0.07 - 0.012);
+      const xp = x + n * (0.07 - g);
       const right = n > 0 ? 1 : -1;
-      return { slot: 'print_sign', image: 'game/assets/library/bus_stop/bus_stop_print_sign_albedo.png', crop,
+      return { slot: 'print_sign', image: 'game/assets/library/bus_stop/bus_stop_print_sign_albedo.png', crop, gain: 0.8,
         origin: [xp, -0.05 - right * w / 2, y0 + 0.05 + h], u: [0, right * w, 0], v: [0, 0, -h], normal: [n, 0, 0] };
-    })),
-    { slot: 'print_sign', image: 'game/assets/library/bus_stop/bus_stop_print_sign_albedo.png', crop: [576 / 2048, 300 / 1024, 1100 / 2048, 1],
+    }))),
+    { slot: 'print_sign', image: 'game/assets/library/bus_stop/bus_stop_print_sign_albedo.png', crop: [576 / 2048, 300 / 1024, 1100 / 2048, 1], gain: 0.8,
       origin: [-0.65, -0.775, 1.92], u: [-0.6, 0, 0], v: [0, 0, -0.83], normal: [0, 1, 0] },
   ],
 };
@@ -156,7 +160,11 @@ export const PRINTS = {
  * scanned CC0 set by its tile UV with the bake's own occlusion and normal on the atlas at TILE_DENSITY; the unique
  * wear bake keeps the small walk-up parts. bus_stop takes its row in P2-1056.
  */
-export const TILING = {};
+export const TILING = {
+  // (P2-1056) the DTC shelter: the paved platform top (14.7 m2), its kerb faces and the roof sheet (27 m2 top and
+  // underside); the posts, ribs, purlins, gutter, rails, bench, lightboxes, boards and prints keep the unique atlas
+  bus_stop: { paving_footpath: 'footpath_slab_concrete', concrete_precast: 'cement_patch_render', kit_metal: 'sheet_corrugated' },
+};
 /** The atlas density of a tiling slot's baked occlusion and normal against the ppm (64 px a metre at 512): they carry
  * the shape's shading (a bevel, the AO under a roof), the set carries the grain. */
 export const TILE_DENSITY = 0.125;

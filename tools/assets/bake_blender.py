@@ -658,7 +658,18 @@ def add_print(m, pr):
         nt.links.new(base, mix.inputs[6])
     else:
         mix.inputs[6].default_value = tuple(bsdf.inputs["Base Color"].default_value)
-    nt.links.new(ti.outputs["Color"], mix.inputs[7])
+    col = ti.outputs["Color"]
+    if pr.get("gain") is not None:
+        # (P2-1056) a print's albedo scale (linear): a printed flex or paper white is about 0.8, not the image's 1.0
+        g = float(pr["gain"])
+        mul = node(nt, "ShaderNodeMix", (-350, -400))
+        mul.data_type = "RGBA"
+        mul.blend_type = "MULTIPLY"
+        mul.inputs[0].default_value = 1.0
+        nt.links.new(col, mul.inputs[6])
+        mul.inputs[7].default_value = (g, g, g, 1.0)
+        col = mul.outputs[2]
+    nt.links.new(col, mix.inputs[7])
     nt.links.new(mix.outputs[2], bsdf.inputs["Base Color"])
     return m
 

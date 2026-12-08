@@ -56,8 +56,29 @@ static func load_node(kind: String, state: String) -> Node3D:
 			n.free()
 	if state != "":
 		_wear(root, dir, kind, state)
+	_tiling(root, dir, kind, state)
 	_lenses(root, kind)
 	return root
+
+
+## (P2-1056) The tiling slots (material extras kalesh_tiling, blender_bake.mjs TILING) draw their surface set on UV2
+## times the baked occlusion and normal on UV through prop_library.gd tiling_material, the game's own path, with this
+## bake's atlas albedo and roughness of the wear state (the glb's own atlas when no state is asked).
+static func _tiling(root: Node, dir: String, kind: String, state: String) -> void:
+	var a := _tex(dir.path_join("%s_albedo_%s.png" % [kind, state] if state != "" else "%s_albedo.png" % kind))
+	var r := _tex(dir.path_join("%s_roughness_%s.png" % [kind, state])) if state != "" else null
+	var wear := {"albedo": [a] if a != null else [], "rough": [r] if a != null else []}
+	for n: Node in root.find_children("*", "MeshInstance3D", true, false):
+		var mi := n as MeshInstance3D
+		for k in mi.mesh.get_surface_count():
+			var src := mi.mesh.surface_get_material(k) as BaseMaterial3D
+			var tl := PropLib.tiling_of(src)
+			if tl.is_empty():
+				continue
+			var key := "lookdev|%s|%s|%s|%s" % [kind, state, src.resource_name, Time.get_ticks_usec()]
+			var m := PropLib.tiling_material(key, src.resource_name, src, tl, wear)
+			if m != null:
+				mi.set_surface_override_material(k, m)
 
 
 ## (P2-842) The lens slots (emit_*) draw the library's lens material, as prop_library.gd gives a baked kind in the
