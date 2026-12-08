@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-08T10:33:20.991Z",
+  "updated": "2026-12-08T10:38:00.434Z",
   "phases": [
     {
       "id": "P0",
@@ -37922,6 +37922,31 @@
       "type": "prop",
       "lane": "blender",
       "look": true
+    },
+    {
+      "id": "P2-1057",
+      "phase": "P2",
+      "title": "Horizon at night and dusk; fort and city round it take the same haze (thinner city fog, after the owner's CP yes)",
+      "desc": "P2-688 leftovers after two rounds. (1) Night: the horizon fog fades out at night 0.75 to 0.95 because its model misses by 20 to 30 levels, so the old night line (step about 30) is back; build a night model (measure with horizon_cal.js). (2) Dusk: a soft line where the mauve sky meets the brown ring (blue +10); the Red Fort view at dawn still steps 8 to 20 levels. (3) The fort at 2.5 km reads 0.69 against the city 0.83 at its foot (target within 0.03): the fix is a thinner city fog, which changes the golden street, so it is held until the owner's yes on the CP side by side (heroHeld rule). (4) far_rim_marks barapullah_tele camera stands behind a concrete parapet: move it. Two rounds done on P2-688: lowered by the two-round rule.",
+      "accept": [
+        "horizon_cal step 8 levels or less at night and dusk on the Red Fort and Jama Masjid views",
+        "barapullah_tele shot shows the far view, read",
+        "fort vs city haze within 0.03 at the fort's foot once the owner's CP yes allows the city fog change, golden frames re-shot",
+        "Close range shots (1 to 3 m) of the changed surfaces pass the VERIFY.md rubric: bevels, wear, contact grime, no seams or floating parts (sheet read)",
+        "The owner's original complaint view is re-shot at the same camera and passes (kept as a permanent test view)",
+        "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)"
+      ],
+      "deps": [
+        "P2-688"
+      ],
+      "agent": "builder",
+      "priority": 3,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-08T10:38:00.432Z",
+      "type": "look"
     }
   ]
 }
