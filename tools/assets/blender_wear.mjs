@@ -149,7 +149,13 @@ export const WEAR_HUNG = { cp_colonnade_lamp: { ao_gain: 0.5 }, kit_cables: { ao
   // (P2-1039) the wire mass pieces are the same black PVC sheath (wire_clamps' bands and wire_coil's straps take the
   // cavity dust like the bay's clamps did)
   wire_bundle: { ao_gain: 0.5, fade: 0, edge: 0, curv_gain: 3 }, wire_clamps: { ao_gain: 0.5, fade: 0, edge: 0, curv_gain: 3 },
-  wire_coil: { ao_gain: 0.5, fade: 0, edge: 0, curv_gain: 3 } };
+  wire_coil: { ao_gain: 0.5, fade: 0, edge: 0, curv_gain: 3 },
+  // (P2-966) a facade bay hangs on a building, its foot the floor line of an upper storey (4 m and more over the
+  // footpath): no ground dust. Its dirt is the rain's: run-off grime washed down the plaster under the sill (k2_kit_04
+  // and k2_kit_01, the grey streaks under the window sills of the Pusta and Vikas Marg blocks), a band from the sill
+  // down to about 0.3 m broken by the streak scan drawn three times taller (zs, xs: wear_blender.py), its cover opened on the ladder like a calibrated band; the cavity
+  // gain cut so the grille's occlusion on the wall 12 cm behind it does not draw a dirt shadow of the bars.
+  k2_window_bay: { ao_gain: 1.0, band: { lo: 0.3, hi: 0.84, soft: 0.4, col: '#6b6359', cover: 0.45, zs: 3, xs: 1.4 } } };
 /** The ground dust of a kind without a photo sample: the road beside the Street View 03 barrier. */
 export const DEFAULT_DUST = '#9d8874';
 /** new and used as fractions of a kind's calibrated old (the ratios of the P2-826 table: 0.35, 0.6 of 0.85 and so on). */
@@ -182,6 +188,8 @@ export function kindStates(kind) {
     if (cal.scuff) s.scuff = { ...cal.scuff, share: lad(cal.scuff.share) };
     if (cal.band) s.band = { ...cal.band, cover: lad(cal.band.cover) };
     if (WEAR_HUNG[kind]) Object.assign(s, { foot: 0, foot_strength: 0 }, WEAR_HUNG[kind]);
+    // (P2-966) a hung kind's own band opens on the ladder too (old the full cover)
+    if (WEAR_HUNG[kind]?.band) s.band = { ...WEAR_HUNG[kind].band, cover: lad(WEAR_HUNG[kind].band.cover) };
     out[st] = s;
   }
   return out;
@@ -265,6 +273,16 @@ export const WEAR_KINDS = {
   },
   // (P2-1042) the feeder pillar's sheet steel rusts where its paint is knocked off (door edges, the cap's lip, the
   // foot), dull and rough; its cast plinth chips to a paler, rougher concrete (reader P2-840: a fresh painted cabinet)
+  // (P2-966) the K2 window bay: distemper on cement plaster chips back to the grey cement render under it; the
+  // cement sill and the RCC chhajja to a paler broken concrete; the grille's grey enamel to rust; anodised aluminium
+  // scuffs dull, never to another colour; the glass dulls with dust where it is not cleaned
+  k2_window_bay: {
+    kit_masonry: { bare: '#9a948a', rough: 0.9, bare_rough: 0.94 },
+    kit_structure: { bare: '#a39e95', rough: 0.88, bare_rough: 0.93 },
+    kit_paint: { bare: '#5a3f2e', rough: 0.55, bare_rough: 0.85 },
+    kit_metal: { bare: '#9c9d98', rough: 0.4, bare_rough: 0.6 },
+    kit_glass: { bare: '#5d5a52', rough: 0.08, bare_rough: 0.5 },
+  },
   electric_box: {
     metal_painted_grey: { bare: '#5c3e2c', rough: 0.6, bare_rough: 0.9 },
     concrete_precast: { bare: '#a49e94', rough: 0.9, bare_rough: 0.95 },
@@ -278,7 +296,7 @@ export const WEAR_KINDS = {
  * far as the curvature does: a 4 mm reach on a handcart's 4 mm arris is a 1 px line at 3 m, while a thela's green
  * paint is chipped back a centimetre or two along every arris (Street View 04 of Netaji Subhash Marg, 2025-10).
  */
-export const WEAR_CURV_M = { electric_box: 0.02, electric_pole: 0.01, handcart: 0.015, barricade_water_red: 0.012, lamp_street_pole: 0.01, cc_lamp_heritage: 0.008, cp_column: 0.012, cp_colonnade_bay: 0.012, cp_walk_strip: 0.006, cp_colonnade_lamp: 0.004 };
+export const WEAR_CURV_M = { electric_box: 0.02, electric_pole: 0.01, handcart: 0.015, barricade_water_red: 0.012, lamp_street_pole: 0.01, cc_lamp_heritage: 0.008, cp_column: 0.012, cp_colonnade_bay: 0.012, cp_walk_strip: 0.006, cp_colonnade_lamp: 0.004, k2_window_bay: 0.01 };
 
 /** The material table of a kind for the Blender job: every material of the glb gets an entry. */
 export function wearMaterials(kind, materialNames) {

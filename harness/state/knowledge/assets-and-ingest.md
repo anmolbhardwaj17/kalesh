@@ -60,3 +60,4 @@ One line per gotcha.
 - (P2-837) Dark vertex paint (#1f1f1e cable) bakes to about 21 sRGB and the base colour check refuses it. Paint black cable and ties at #383735 to #474643.
 - (P2-837) Loading lamps_blender.py by path from another Blender script leaves an untracked tools/assets/__pycache__. Set sys.dont_write_bytecode first.
 - (P2-837) blender_bake.mjs PRINTS `wrap` {r, a0, arc, z0, h} wraps an image round the model's Z axis (angle 0 is the road face +Y, growing toward the reader's right); `crop` picks one cell of an atlas.
+- (P2-966) A facade bay hangs, so give it WEAR_HUNG (no foot dust). Its rain run-off is a `band`; on a wall the streak scan draws repeating loops every 0.7 m, so set band `zs: 3, xs: 1.4` for tall streaks. On a grille of 12 mm bars every bar is an arris, so the chip mask bares much of the paint: a grey grille reads rust brown in the used state.
