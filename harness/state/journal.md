@@ -3091,3 +3091,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-08 16:58 [P2-1058] added: Bus stop unique parts to spec: second atlas for walk-up parts or lower spec above 2.2 m, a painted sheet set for gutter and board backing (type prop)
 - 2026-12-08 16:58 [P2-1058] tagged: lane blender, look auto
 - 2026-12-08 17:00 [P2-1059] added: Traffic ring ITO: a two-wheeler cuts into a 45 degree junction path 1.1 m in front of another (0.17 m); live ring tick 1.7 ms (type bug)
+- 2026-12-08 17:00 [P2-1059] tagged: lane world, look auto
