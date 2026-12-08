@@ -3,7 +3,8 @@
 // rings shown, then hidden (city('lod', {far})). Each window answers frame p95 (the larger of the cpu p95 and the GPU
 // cost by the ballast method, as worst_case_frame.js), draw calls and triangles; the difference is the far ring's cost
 // row. The load is read round every window and printed with every number; a window that is not quiet is marked
-// notJudged. Measures only (fails only when the far ring is missing). params: {views, windowMs, bandview (P2-1023)}.
+// notJudged. Measures only (fails only when the far ring is missing). params: {views, windowMs, bandview (P2-1023),
+// toggle: 'bandblocks' and pairs (P2-1028: the band blocks shown and hidden in place, the cost the median of the pairs)}.
 const S = window.__sim;
 const D = S.D;
 const P = window.__scriptParams || {};
@@ -74,6 +75,28 @@ for (const [name, x, z, heading, h] of VIEWS) {
   if (P.bandview) {
     bv = await D.city('lod', { bandview: true });
     S.log(`${name} band in view: calls ${JSON.stringify(bv.calls ?? null)}, lights ${bv.lightDraws}, ${Math.round((bv.tris ?? 0) / 1000)}k band tris, rim ${bv.rimDraws}`);
+  }
+  if (P.toggle === 'bandblocks') {
+    // (P2-1028) the band blocks' cost in one run: their nodes shown and hidden in place, params.pairs pairs per view in
+    // the order on off, off on, ... (a drift of the machine cancels), the cost the median of the pairs' differences
+    const pairs = [];
+    for (let i = 0; i < (P.pairs ?? 3); i++) {
+      const order = i % 2 === 0 ? [true, false] : [false, true];
+      const r = {};
+      for (const v of order) {
+        await D.city('lod', { bandblocks: v });
+        await S.frames(10);
+        r[v ? 'on' : 'off'] = await measure(`${name} band blocks ${v ? 'on' : 'off'} (pair ${i + 1})`);
+      }
+      pairs.push({ p95Ms: r2(r.on.p95Ms - r.off.p95Ms), gpuMs: r2((r.on.gpuCostP95Ms ?? 0) - (r.off.gpuCostP95Ms ?? 0)), drawCalls: (r.on.drawCalls ?? 0) - (r.off.drawCalls ?? 0), triangles: (r.on.triangles ?? 0) - (r.off.triangles ?? 0), load: Math.max(r.on.load ?? 0, r.off.load ?? 0), clean: r.on.clean && r.off.clean });
+    }
+    await D.city('lod', { bandblocks: true });
+    const med = (a) => { const s = a.filter(num).sort((p, q) => p - q); return s.length ? (s.length % 2 ? s[(s.length - 1) / 2] : r2((s[s.length / 2 - 1] + s[s.length / 2]) / 2)) : null; };
+    const cost = { p95Ms: med(pairs.map((q) => q.p95Ms)), gpuMs: med(pairs.map((q) => q.gpuMs)), drawCalls: med(pairs.map((q) => q.drawCalls)), triangles: med(pairs.map((q) => q.triangles)), loadMax: Math.max(...pairs.map((q) => q.load)), clean: pairs.every((q) => q.clean) };
+    S.log(`${name} band blocks cost: ${cost.p95Ms} ms p95 median of ${pairs.length} pairs [${pairs.map((q) => q.p95Ms).join(', ')}] (gpu ${cost.gpuMs} [${pairs.map((q) => q.gpuMs).join(', ')}]), ${cost.drawCalls} draw calls, ${Math.round((cost.triangles ?? 0) / 1000)}k triangles; load max ${cost.loadMax}${cost.clean ? ', clean' : ', NOT JUDGED'}`);
+    await S.shot(`far_ring_cost_${name}`);
+    out.views[name] = { pairs, cost, far: lod.far, bandview: bv };
+    continue;
   }
   const on = await measure(`${name} far on`);
   await D.city('lod', { far: false });
