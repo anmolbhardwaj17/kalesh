@@ -3172,3 +3172,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-09 02:25 [P2-1090] tagged: lane world, look auto
 - 2026-12-09 02:25 [P2-1091] tagged: lane world, look auto
 - 2026-12-09 02:25 [P2-1092] tagged: lane world, look auto
+- 2026-12-09 02:25 [P2-958] partial closed: Flow reset 2026-12-09: good enough at the common bar; the rest is on the refine register as R-001, R-002 (class fix W1) (harness/design/REFINE.md)
