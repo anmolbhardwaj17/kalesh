@@ -56,6 +56,9 @@
     {"file": "trim_test_bay.gd", "reason": "in use at the freeze (2026-12-03): code blockout, stands until its Blender model lands through the intake"},
     {"file": "veg_median_shrub.gd", "reason": "in use at the freeze (2026-12-03): code blockout, stands until its Blender model lands through the intake"},
     {"file": "veg_planter_sapling.gd", "reason": "in use at the freeze (2026-12-03): code blockout, stands until its Blender model lands through the intake"},
-    {"file": "wall_railing.gd", "reason": "in use at the freeze (2026-12-03): code blockout, stands until its Blender model lands through the intake"}
+    {"file": "wall_railing.gd", "reason": "in use at the freeze (2026-12-03): code blockout, stands until its Blender model lands through the intake"},
+    {"file": "wire_bundle.gd", "reason": "P2-1041: no code build, a Blender model kind of the wire mass (tools/assets/wires_blender.py); the script only names its levels, shadows and pivot for the game"},
+    {"file": "wire_clamps.gd", "reason": "P2-1041: no code build, a Blender model kind of the wire mass (tools/assets/wires_blender.py); the script only names its levels, shadows and pivot for the game"},
+    {"file": "wire_coil.gd", "reason": "P2-1041: no code build, a Blender model kind of the wire mass (tools/assets/wires_blender.py); the script only names its levels, shadows and pivot for the game"}
   ]
 }

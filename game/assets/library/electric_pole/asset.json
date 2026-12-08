@@ -4,29 +4,58 @@
   "original": "electric_pole.glb",
   "state": "candidate",
   "stateReason": "passed the intake; an asset is approved only after a critic or the judge scores it in place",
-  "source": "code_model",
-  "licence": "own code (project)",
+  "source": "blender_model",
+  "licence": "own work (project)",
   "sourceUrl": null,
   "files": [
-    "game/assets/library/electric_pole/electric_pole.glb"
+    "game/assets/library/electric_pole/electric_pole_baked.glb",
+    "game/assets/library/electric_pole/electric_pole_albedo_new.webp",
+    "game/assets/library/electric_pole/electric_pole_roughness_new.webp",
+    "game/assets/library/electric_pole/electric_pole_albedo_used.webp",
+    "game/assets/library/electric_pole/electric_pole_roughness_used.webp",
+    "game/assets/library/electric_pole/electric_pole_albedo_old.webp",
+    "game/assets/library/electric_pole/electric_pole_roughness_old.webp"
   ],
-  "sha256": "d203bf15ad90f6886624ad7650768c68e8d754b3e0ae51fe8a76823df6cf55f9",
+  "sha256": "cef1535332ec9ba39a9754525aac634304bd6632aad61a899aba3e8f34ff5399",
   "measured": {
     "tris": [
-      1992,
-      230,
-      65
+      1988,
+      520,
+      107
     ],
-    "texelDensity": 1177,
+    "texelDensity": 492,
     "materials": [
-      "concrete_precast",
       "metal_painted",
-      "plastic_moulded",
-      "print_sign"
+      "concrete_precast",
+      "plastic_moulded"
     ],
     "collision": "capsule",
     "scale": 1
   },
-  "date": "2026-11-19T20:32:29.291Z",
-  "report": "harness/reports/intake/electric_pole.json"
+  "date": "2026-12-08T03:42:40.825Z",
+  "report": "harness/reports/intake/electric_pole.json",
+  "code": {
+    "source": "code_model",
+    "files": [
+      "game/assets/library/electric_pole/electric_pole.glb"
+    ],
+    "sha256": "d203bf15ad90f6886624ad7650768c68e8d754b3e0ae51fe8a76823df6cf55f9",
+    "measured": {
+      "tris": [
+        1992,
+        230,
+        65
+      ],
+      "texelDensity": 1177,
+      "materials": [
+        "concrete_precast",
+        "metal_painted",
+        "plastic_moulded",
+        "print_sign"
+      ],
+      "collision": "capsule",
+      "scale": 1
+    },
+    "date": "2026-11-19T20:32:29.291Z"
+  }
 }

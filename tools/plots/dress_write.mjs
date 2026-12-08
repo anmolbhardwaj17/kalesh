@@ -44,6 +44,16 @@ export function writeDress({ root, tilesDir, index, plan, grid, walkY, groundY, 
     s.rec.d.push(rec);
     kinds[p.k] = (kinds[p.k] ?? 0) + 1;
   }
+  // (P2-1041) the wire mass of the trial streets: its own list `m` per tile (same record), drawn only with --wire-mass=on
+  const massKinds = {};
+  for (const p of plan.dressMass ?? []) {
+    const s = slot(p.x, p.z);
+    if (!s) { dropped++; continue; }
+    const rec = [p.k, r2(p.x - s.ox), r3(p.y - s.oy), r2(p.z - s.oz), r3(p.yaw), r3(p.s), 1];
+    if (p.span) rec.push(p.span.map((v) => Math.round(v * 10000) / 10000));
+    (s.rec.m ??= []).push(rec);
+    massKinds[p.k] = (massKinds[p.k] ?? 0) + 1;
+  }
   const lifeKinds = {};
   const lifeByArea = {};
   for (const p of plan.life ?? []) {
@@ -67,6 +77,7 @@ export function writeDress({ root, tilesDir, index, plan, grid, walkY, groundY, 
     version: 1,
     bakeHash: index.bakeHash,
     kinds,
+    ...(Object.keys(massKinds).length ? { massKinds } : {}),
     life: lifeKinds,
     tiles,
   }, null, 1));
@@ -94,6 +105,8 @@ export function writeDress({ root, tilesDir, index, plan, grid, walkY, groundY, 
     // (P2-321) the medians' screened beds: the jaali ring round each, closed when laid equals want
     // (P2-353) the electric poles and cable bays: counts, refusals by reason, each span's least clear height over a lane
     wires: plan.dressWires ?? null,
+    // (P2-1041) the wire mass of the trial streets, per kind (records `m`, drawn only with --wire-mass=on)
+    mass: massKinds,
     // (P2-353) kinds laid under the critic bar for a builder's look only (DRESS_PREVIEW): never a counted result
     preview: plan.dressPreview ?? [],
     screenRings: (plan.dressScreenRings ?? []).map((r) => ({ ...r, x: Math.round(r.x * 100) / 100, z: Math.round(r.z * 100) / 100 })),

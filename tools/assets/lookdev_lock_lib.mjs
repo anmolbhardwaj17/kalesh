@@ -55,6 +55,13 @@ const SHEET = /^harness\/reports\/lookdev\/([a-z0-9][a-z0-9_.-]*)\/[^/]+\.(png|j
 
 /** The kind a look-dev folder is for: the folder id up to its first "__" (handcart__bake_used is handcart). */
 export const folderKind = (folder) => String(folder || '').split('__')[0];
+/** (P2-1041) Sheets that judge several kinds together, by folder: the wire mass is judged on a street strip, never piece
+ * by piece (decisions.md 2026-12-08 P2-840, P2-1039), so its strip sheet is the look-dev record of every piece on it. */
+export const SET_SHEETS = Object.freeze({
+  wire_strip: Object.freeze(['wire_bundle', 'wire_clamps', 'wire_coil', 'electric_pole', 'kit_cables']),
+});
+/** Whether a look-dev folder's sheet may be the record of kind `kindId`: its own folder, or a set sheet naming it. */
+export const folderFits = (folder, kindId) => folderKind(folder) === kindId || (SET_SHEETS[folderKind(folder)] ?? []).includes(kindId);
 /** The folder of a sheet path, or null when the path is not a sheet under harness/reports/lookdev/<folder>/. */
 export const sheetFolder = (sheet) => SHEET.exec(String(sheet || ''))?.[1] ?? null;
 /** The files the library's look-dev records point at (each sheet and the reader.json beside it), repo-relative and
@@ -77,7 +84,7 @@ export function lookdevProblems(rec, kindId, { lights = FIXED_LIGHTS } = {}) {
   const p = [];
   const folder = sheetFolder(rec.sheet);
   if (!folder) p.push(`sheet ${rec.sheet ?? '(none)'} is not an image under harness/reports/lookdev/<asset>/`);
-  else if (folderKind(folder) !== kindId) p.push(`sheet folder ${folder} is for ${folderKind(folder)}, not ${kindId}`);
+  else if (!folderFits(folder, kindId)) p.push(`sheet folder ${folder} is for ${folderKind(folder)}, not ${kindId}`);
   if (!DATE.test(String(rec.date || ''))) p.push(`date ${rec.date ?? '(none)'} is not YYYY-MM-DD`);
   const l = rec.lights;
   if (!l || typeof l !== 'object' || !LIGHT_RIGS.includes(l.rig)) p.push(`lights.rig ${l?.rig ?? '(none)'} is not ${LIGHT_RIGS.join(' or ')}`);

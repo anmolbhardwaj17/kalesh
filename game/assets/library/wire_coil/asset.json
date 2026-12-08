@@ -1,0 +1,36 @@
+{
+  "kind": "wire_coil",
+  "class": "hard_surface",
+  "original": "wire_coil.glb",
+  "state": "candidate",
+  "stateReason": "passed the intake; an asset is approved only after a critic or the judge scores it in place",
+  "source": "blender_model",
+  "licence": "own work (project)",
+  "sourceUrl": null,
+  "files": [
+    "game/assets/library/wire_coil/wire_coil_baked.glb",
+    "game/assets/library/wire_coil/wire_coil_albedo_new.webp",
+    "game/assets/library/wire_coil/wire_coil_roughness_new.webp",
+    "game/assets/library/wire_coil/wire_coil_albedo_used.webp",
+    "game/assets/library/wire_coil/wire_coil_roughness_used.webp",
+    "game/assets/library/wire_coil/wire_coil_albedo_old.webp",
+    "game/assets/library/wire_coil/wire_coil_roughness_old.webp"
+  ],
+  "sha256": "58c9eb944e14543513f9626aaab02532d5a2c68151ac60d68bc79c0839018b2d",
+  "measured": {
+    "tris": [
+      5484,
+      880,
+      108
+    ],
+    "texelDensity": 744,
+    "materials": [
+      "plastic_moulded",
+      "metal_galvanised"
+    ],
+    "collision": "none",
+    "scale": 1
+  },
+  "date": "2026-12-08T03:42:37.654Z",
+  "report": "harness/reports/intake/wire_coil.json"
+}

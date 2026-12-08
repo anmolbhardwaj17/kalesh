@@ -18,6 +18,10 @@ import { CLASSES, COLLISIONS, SOURCES, SOURCED_LICENCES, MADE_LICENCE, MAKER_CLA
 export const WALL_BAY_PIVOT = 'bay foot centre, on the wall face';
 /** (P2-1011) the pivot of a fitting under a ceiling (a colonnade lamp): the mount's centre on the ceiling face, the body below it. */
 export const CEILING_PIVOT = 'mount centre, under the ceiling';
+/** (P2-1041) the pivot of a piece the placement fits to its data (a cable bay's floor, a clamp band on a pole, a coil
+ * at a pole's foot: kit_cables and the wire mass pieces of tools/bake/areas/wire_mass.ts): no ground rule, the origin
+ * centred on the piece across the ground (x and z within the tolerance), never below or above it by more than its height. */
+export const FITTED_PIVOT = 'fitted to its data (no free pivot)';
 
 /** Collision mesh name hints: Godot's import hints (-col, -colonly, -convcol, -convcolonly) and the common UCX_/COL_
  * prefixes. Returns the collision type, or null for a visible mesh. */
@@ -289,6 +293,10 @@ export function judgeIntake(kind, measure, { meta = {}, map = {}, materialIds = 
       // (P2-1011) a ceiling fitting: its top on the ceiling face (y 0), centred under its mount, nothing above it
       if (Math.abs(s.bounds.max[1]) > tolY) pWhy.push(`the top is at y ${fmt(s.bounds.max[1])} m, a ceiling fitting's pivot is its mount on the ceiling face (within ${fmt(tolY)} m)`);
       if (Math.abs(cx) > tolXZ || Math.abs(cz) > tolXZ) pWhy.push(`the centre is at x ${fmt(cx)}, z ${fmt(cz)} m, the pivot must be the mount's centre (within ${fmt(tolXZ)} m)`);
+    } else if (spec.pivot === FITTED_PIVOT) {
+      // (P2-1041) a piece fitted by its placement: centred across the ground, its origin within its own height of it
+      if (Math.abs(cx) > tolXZ || Math.abs(cz) > tolXZ) pWhy.push(`the centre is at x ${fmt(cx)}, z ${fmt(cz)} m, a fitted piece is centred on its origin (within ${fmt(tolXZ)} m)`);
+      if (s.bounds.min[1] > 2 * h + 0.5 || s.bounds.max[1] < -(h + 0.5)) pWhy.push(`the body (y ${fmt(s.bounds.min[1])} to ${fmt(s.bounds.max[1])} m) is far from its origin`);
     } else {
       if (Math.abs(s.bounds.min[1]) > tolY) pWhy.push(`the base is at y ${fmt(s.bounds.min[1])} m, the pivot must sit on the ground (within ${fmt(tolY)} m)`);
       if (Math.abs(cx) > tolXZ || Math.abs(cz) > tolXZ) pWhy.push(`the centre is at x ${fmt(cx)}, z ${fmt(cz)} m, the pivot must be the base centre (within ${fmt(tolXZ)} m)`);

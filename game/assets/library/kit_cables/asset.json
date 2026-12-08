@@ -4,20 +4,26 @@
   "original": "kit_cables.glb",
   "state": "candidate",
   "stateReason": "passed the intake; an asset is approved only after a critic or the judge scores it in place",
-  "source": "code_parametric",
-  "licence": "own code (project)",
+  "source": "blender_model",
+  "licence": "own work (project)",
   "sourceUrl": null,
   "files": [
-    "game/assets/library/kit_cables/kit_cables.glb"
+    "game/assets/library/kit_cables/kit_cables_baked.glb",
+    "game/assets/library/kit_cables/kit_cables_albedo_new.webp",
+    "game/assets/library/kit_cables/kit_cables_roughness_new.webp",
+    "game/assets/library/kit_cables/kit_cables_albedo_used.webp",
+    "game/assets/library/kit_cables/kit_cables_roughness_used.webp",
+    "game/assets/library/kit_cables/kit_cables_albedo_old.webp",
+    "game/assets/library/kit_cables/kit_cables_roughness_old.webp"
   ],
-  "sha256": "dbce16e6366e2047e9b51486c83dbbe1e0b968b629e19c689848ff53ff6f0b59",
+  "sha256": "b000638b25e9418d3872089b84643ff3dd3d7e6e00e782f1899d260aa5b6be62",
   "measured": {
     "tris": [
-      1364,
+      1404,
       180,
       48
     ],
-    "texelDensity": "procedural",
+    "texelDensity": 499,
     "materials": [
       "plastic_moulded",
       "metal_galvanised"
@@ -25,6 +31,28 @@
     "collision": "none",
     "scale": 1
   },
-  "date": "2026-11-25T03:30:07.087Z",
-  "report": "harness/reports/intake/kit_cables.json"
+  "date": "2026-12-08T03:42:44.563Z",
+  "report": "harness/reports/intake/kit_cables.json",
+  "code": {
+    "source": "code_parametric",
+    "files": [
+      "game/assets/library/kit_cables/kit_cables.glb"
+    ],
+    "sha256": "dbce16e6366e2047e9b51486c83dbbe1e0b968b629e19c689848ff53ff6f0b59",
+    "measured": {
+      "tris": [
+        1364,
+        180,
+        48
+      ],
+      "texelDensity": "procedural",
+      "materials": [
+        "plastic_moulded",
+        "metal_galvanised"
+      ],
+      "collision": "none",
+      "scale": 1
+    },
+    "date": "2026-11-25T03:30:07.087Z"
+  }
 }
