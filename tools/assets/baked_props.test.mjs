@@ -86,12 +86,16 @@ describe('baked props', () => {
       expect(String(yes[id] || ''), `${id} stands on hero streets: list it only with the owner's yes on the CP side by side (ownerYes: his words and date)`).toMatch(/\d{4}-\d{2}-\d{2}/);
     }
     for (const id of Object.keys(list.heroHeld || {})) {
-      expect(kindBar(id), `${id} in heroHeld is not a hero street kind`).toBe('hero');
+      // (P2-1041) a common kind that also stands on the golden street (the wire mass's pole and cable bay) is held too,
+      // its reason naming the golden street
+      expect(kindBar(id) === 'hero' || /golden street/.test(String(list.heroHeld[id])), `${id} in heroHeld is neither a hero street kind nor held for the golden street`).toBe(true);
       expect(list.street, `${id} is held for the owner's yes, so it is not in the street list`).not.toContain(id);
     }
     // the heritage lamp of the golden corridor waits (its reader list blocks at 3 m)
     expect(list.street).not.toContain('cc_lamp_heritage');
     expect(list.heroHeld.cc_lamp_heritage).toMatch(/owner's yes/);
+    // (P2-1041) the wire mass's pole and cable bay stand on the golden street: their Blender models wait for his yes
+    for (const id of ['electric_pole', 'kit_cables']) expect(list.street).not.toContain(id);
   });
 
   it('passes the trial\'s request for baked props to the game', () => {

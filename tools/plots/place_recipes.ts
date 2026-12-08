@@ -17,7 +17,8 @@ import type { DressData, Edge, FitFn, Placement, Try } from '../bake/areas/dress
 import { findPatterns } from '../walk/walk.mjs';
 import { layPlans, lifePoints, metric, religiousOutside, streetLength } from '../bake/areas/dressing.ts';
 import { layBeds, layMedian, layPoints } from '../bake/areas/dressing_fixed.ts';
-import { layWires } from '../bake/areas/dressing_wires.ts';
+import { layWires, type WireWorld } from '../bake/areas/dressing_wires.ts';
+import { layMassStreet } from '../bake/areas/wire_mass.ts';
 import type { Bed, ScreenRing } from '../bake/areas/dressing_fixed.ts';
 
 /** A dressing footprint keeps this clear of a car lane's edge (m): the lane's edge is the kerb line. */
@@ -420,7 +421,7 @@ export function placeRecipes(c: Ctx): void {
   }
   // the electric poles and their cables (P2-353): the poles hold their ground before the recipes, the cables hang
   const walls = d.edges.filter((e) => e.kind.endsWith(':building'));
-  const wires = layWires(d.data.wires ?? {}, byArea, walls, d.data, {
+  const wireWorld: WireWorld = {
     fit: first,
     groundY: (x, z) => setY('foot', x, z),
     inLane: (x, z, y) => lanes.clearance(x, z, y) < DRESS_LANE_CLEAR,
@@ -430,7 +431,8 @@ export function placeRecipes(c: Ctx): void {
       return k < 0 ? NaN : (inp.roofY?.[k] as number);
     },
     lamps: poles,
-  }, inp.seed ^ 0x353);
+  };
+  const wires = layWires(d.data.wires ?? {}, byArea, walls, d.data, wireWorld, inp.seed ^ 0x353);
   for (const [why, n] of Object.entries(wires.refused)) stat(`dress_wire_refused_${why}`, n);
   stat('dress_wire_poles', wires.poles.length);
   stat('dress_wire_spans', wires.spans.length);
@@ -481,6 +483,20 @@ export function placeRecipes(c: Ctx): void {
   // (a hung bay keeps its own height: its ends are on the poles)
   for (const p of placed) if (!p.span) p.y = setY((p.edge ?? 'open').split(':')[0] as string, p.x, p.z);
   plan.dress = placed;
+  // (P2-1041) the wire mass of the trial streets, apart from the dressing (dress records `m`, drawn only with
+  // --wire-mass=on): its poles only probe the ground, clear of everything placed, so the default street never moves
+  const massWorld: WireWorld = { ...wireWorld, fit: (t: Try): boolean => first(t, false) && !placed.some((q) => !q.span && Math.hypot(q.x - t.x, q.z - t.z) < 0.9) };
+  plan.dressMass = [];
+  for (const [name, st] of Object.entries(d.data.wire_mass ?? {})) {
+    if (name.startsWith('_')) continue;
+    const m = layMassStreet(name, st, byArea, walls, massWorld, inp.seed ^ 0x1041);
+    for (const [why, n] of Object.entries(m.refused)) stat(`dress_mass_refused_${why}`, n);
+    stat(`dress_mass_poles_${name}`, m.poles.length);
+    stat(`dress_mass_pieces_${name}`, m.pieces.length);
+    stat(`dress_mass_edges_${name}`, m.edges);
+    stat(`dress_mass_fronts_${name}`, m.fronts);
+    plan.dressMass.push(...m.poles, ...m.pieces);
+  }
   // the kerb audit (P2-321): every prop of a kind with kerb_m stands that far off the kerbs and the carriageway
   const overhangs = d.onKerbway ? kerbOverhangs(placed, d.data, d.onKerbway) : [];
   stat('dress_kerb_overhangs', overhangs.length);

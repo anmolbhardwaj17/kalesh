@@ -1,0 +1,36 @@
+{
+  "kind": "wire_clamps",
+  "class": "hard_surface",
+  "original": "wire_clamps.glb",
+  "state": "candidate",
+  "stateReason": "passed the intake; an asset is approved only after a critic or the judge scores it in place",
+  "source": "blender_model",
+  "licence": "own work (project)",
+  "sourceUrl": null,
+  "files": [
+    "game/assets/library/wire_clamps/wire_clamps_baked.glb",
+    "game/assets/library/wire_clamps/wire_clamps_albedo_new.webp",
+    "game/assets/library/wire_clamps/wire_clamps_roughness_new.webp",
+    "game/assets/library/wire_clamps/wire_clamps_albedo_used.webp",
+    "game/assets/library/wire_clamps/wire_clamps_roughness_used.webp",
+    "game/assets/library/wire_clamps/wire_clamps_albedo_old.webp",
+    "game/assets/library/wire_clamps/wire_clamps_roughness_old.webp"
+  ],
+  "sha256": "197f824484ff4c692ee4583fcf0564d87c585add7ccdbb5507446a8f91719548",
+  "measured": {
+    "tris": [
+      3000,
+      300,
+      48
+    ],
+    "texelDensity": 633,
+    "materials": [
+      "plastic_moulded",
+      "metal_galvanised"
+    ],
+    "collision": "none",
+    "scale": 1
+  },
+  "date": "2026-12-08T03:42:35.674Z",
+  "report": "harness/reports/intake/wire_clamps.json"
+}

@@ -195,6 +195,15 @@ func test_a_folder_without_dressing_has_none() -> void:
 	t.ok(Dressing.load_index("res://nowhere/").is_empty(), "no dress.json: no dressing system")
 
 
+## (P2-1041) The wire mass (dress records `m`) is drawn only with the game arg --wire-mass=on; without it, or with any
+## other value, the street is as it stands.
+func test_the_wire_mass_is_off_unless_asked_for() -> void:
+	t.ok(not Dressing.mass_on(PackedStringArray()), "no arg: no wire mass")
+	t.ok(not Dressing.mass_on(PackedStringArray(["--wire-mass=off"])), "--wire-mass=off: no wire mass")
+	t.ok(Dressing.mass_on(PackedStringArray(["--wire-mass=on"])), "--wire-mass=on: the mass")
+	t.ok(Dressing.mass_on(PackedStringArray(["--wire-mass", "on"])), "--wire-mass on: the mass")
+
+
 ## Instances drawn per level of a kind in a prepared part.
 func _drawn(part: Dictionary, kind: String) -> Array:
 	for g: Dictionary in part.banded:

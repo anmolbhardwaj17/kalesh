@@ -258,6 +258,8 @@ export interface Plan {
    * height over a lane (m). */
   dressPreview?: string[];
   dressWires?: { poles: number; spans: number; refused: Record<string, number>; laneClearance: number[] };
+  /** (P2-1041) the wire mass of the trial streets (dress records `m`; drawn only with --wire-mass=on) */
+  dressMass?: import('../bake/areas/dressing.ts').Placement[];
   /** The raised front walks laid (P2-310): what stands on them is lifted to their top, nothing straddles their step. */
   raised?: import('./frontwalk.ts').RaisedIndex;
 }
