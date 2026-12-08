@@ -3009,3 +3009,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-08 09:48 [P2-1042] tagged: lane blender, look auto
 - 2026-12-08 09:48 [P2-1041] partial: electric_pole and kit_cables stay placeholder (old code-model scores hold them; held for the golden street); the CP street span reads as a gantry and thin lines alias; electric_box round 2, the transformer and close shots not done. Forced: the blender lane's chain is open (follow-up P2-1042, lane blender)
 - 2026-12-08 10:19 [P2-1043] added: Far landmarks seen from the roads: frame masses keep off landmark footprints, Qutub Minar from Aurobindo Marg, Cyber City back, the T3 tower and the Hanuman statue sourced (type landmark)
+- 2026-12-08 10:19 [P2-1043] tagged: lane world, look auto
