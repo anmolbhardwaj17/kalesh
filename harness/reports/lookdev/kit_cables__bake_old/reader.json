@@ -1,0 +1,41 @@
+{
+ "asset": "kit_cables__bake_old",
+ "sheet": "2026-12-08.jpg",
+ "photo": "Amandeep singh jaryal, 2017-06-19, CC BY-SA 4.0 (printed on sheet)",
+ "maker": "builder P2-840",
+ "reader": "reader P2-840 look-dev reader",
+ "model": "sonnet",
+ "bar": "common",
+ "batch": [
+  "electric_pole__bake_r2",
+  "kit_cables__bake_old",
+  "electric_box__bake_old"
+ ],
+ "minutes": 10,
+ "rows": [
+  {
+   "differs": "Too few, too neat: about 5 to 6 near-parallel strands sagging in one smooth hammock. The photo has thick bundled cables, many strands at different heights and angles, with heavy sag variation.",
+   "notice": 10
+  },
+  {
+   "differs": "Cable thickness is thin; the photo cables are fat black bundles, clearly thick at 10 m. Here they read as hairlines from the 10 m and far cells.",
+   "notice": 10
+  },
+  {
+   "differs": "No clamps, brackets, taped joins, hanging slack loops or drops to buildings. Only small coloured tie dots are visible at 2.5 m.",
+   "notice": 3
+  },
+  {
+   "differs": "Both ends are tied to one tall pole each; the bay does not tangle into other lines or branch. Looks like a clothes line rather than a Delhi cable bay.",
+   "notice": 10
+  },
+  {
+   "differs": "Very little difference from the old library model in the 10 m cells: same hammock shape. Improvement is only seen close, in the 2.5 m cells, where strands are rounder.",
+   "notice": 10
+  },
+  {
+   "differs": "Cable colour is uniform dark grey, no dust, grime, faded sheath or mix of old and new cable.",
+   "notice": 3
+  }
+ ]
+}

@@ -67,7 +67,14 @@ const FLAGS = ['low', 'high', 'recipe', 'licence', 'url', 'author', 'out', 'ppm'
 const BEVEL_PY = path.join(HERE, 'bevel_blender.py');
 /** (P2-842) The longest UV island a kind may keep, in metres on the model (bake_blender.py split_long): a tall mast's
  * strips are cut into rows, or their length alone sets the atlas scale. */
-export const ISLAND_MAX_M = { lamp_street_pole: 1.5, electric_pole: 0.8 };
+export const ISLAND_MAX_M = { lamp_street_pole: 1.5, electric_pole: 0.8, kit_cables: 0.8 };
+/**
+ * (P2-840) A kind's island gap and bake margin in px at the shipped side (bake_blender.py, default 6 and 4): the
+ * electric pole's head tangle is some hundred line strips 10 to 20 px wide, where a 6 px gap on every side left LOD0 at
+ * 441 px a metre; 4 px apart with a 2 px margin from each side still fills the gap, keeps bilinear reads and the first
+ * mip on the island (the lines are one dark cable colour, so a mip past that blends like with like).
+ */
+export const GAP_PX = { electric_pole: [4, 2], kit_cables: [4, 2] };
 /**
  * (P2-1034) A kind's bake cage and ray reach in metres (bake_blender.py, default 0.02 and 0.04): the colonnade lamp's
  * cage bars stand 14 mm off its glass dome, and a 20 mm cage cast the bars' inner faces from inside the dome, so they
@@ -92,6 +99,17 @@ export const PRINTS = {
       wrap: { r: 0.085, a0: mid - arc / 2, arc, z0, h } })),
     { slot: 'metal_painted', image: 'game/assets/library/electric_pole/electric_pole_print_sign_albedo.png', crop: [0.4, 0, 0.6, 1],
       origin: [-0.101, 0.17, 4.05], u: [0, -0.34, 0], v: [0, 0, -0.5], normal: [-1, 0, 0] },
+  ],
+  // (P2-840) the feeder pillar's plates from the code kind's atlas (electric_box.gd: three square cells): the danger plate
+  // on the left door and the stencilled number on the right (the doors' face at y 0.206, read from the street, +y), the
+  // electrician's sticker on the east end (x 0.4, read from the east)
+  electric_box: [
+    { slot: 'metal_painted_grey', image: 'game/assets/library/electric_box/electric_box_print_sign_albedo.png', crop: [0, 0, 1 / 3, 1],
+      origin: [-0.08, 0.206, 1.17], u: [-0.15, 0, 0], v: [0, 0, -0.15], normal: [0, 1, 0] },
+    { slot: 'metal_painted_grey', image: 'game/assets/library/electric_box/electric_box_print_sign_albedo.png', crop: [1 / 3, 0, 2 / 3, 1],
+      origin: [0.28, 0.206, 1.18], u: [-0.2, 0, 0], v: [0, 0, -0.2], normal: [0, 1, 0] },
+    { slot: 'metal_painted_grey', image: 'game/assets/library/electric_box/electric_box_print_sign_albedo.png', crop: [2 / 3, 0, 1, 1],
+      origin: [0.4, -0.09, 0.68], u: [0, 0.18, 0], v: [0, 0, -0.18], normal: [1, 0, 0] },
   ],
 };
 /** Licences a high source may carry (owner 2026-12-03: "CC0 and CC-BY"). */
@@ -337,7 +355,7 @@ export async function bake(job) {
       wear = wearJob({ kind: job.kind, states: job.wear, scans, materials: mats, py: WEAR_PY, dustMean: await scanMeanLin(scans.dust.file), streak: await scanStats(scans.streak.file), edge: await scanStats(scans.edge.file) });
     }
     const bevel = bevelJob({ mm: job.bevel ?? null, tris: kindTris(job.kind), py: BEVEL_PY });
-    fs.writeFileSync(jobFile, JSON.stringify({ kind: job.kind, low: job.low, high: job.high, recipe: job.recipe, out: job.out, ppm: job.ppm, samples: job.samples, tints, wear, bevel, ...(WEAR_CURV_M[job.kind] ? { curv_m: WEAR_CURV_M[job.kind] } : {}), ...(ISLAND_MAX_M[job.kind] ? { island_max_m: ISLAND_MAX_M[job.kind] } : {}), ...(CAGE_M[job.kind] ? { cage_m: CAGE_M[job.kind][0], ray_m: CAGE_M[job.kind][1] } : {}), ...(PRINTS[job.kind] ? { prints: PRINTS[job.kind].map((p) => ({ ...p, image: path.join(ROOT, p.image) })) } : {}) }));
+    fs.writeFileSync(jobFile, JSON.stringify({ kind: job.kind, low: job.low, high: job.high, recipe: job.recipe, out: job.out, ppm: job.ppm, samples: job.samples, tints, wear, bevel, ...(WEAR_CURV_M[job.kind] ? { curv_m: WEAR_CURV_M[job.kind] } : {}), ...(ISLAND_MAX_M[job.kind] ? { island_max_m: ISLAND_MAX_M[job.kind] } : {}), ...(GAP_PX[job.kind] ? { gap_px: GAP_PX[job.kind][0], margin_px: GAP_PX[job.kind][1] } : {}), ...(CAGE_M[job.kind] ? { cage_m: CAGE_M[job.kind][0], ray_m: CAGE_M[job.kind][1] } : {}), ...(PRINTS[job.kind] ? { prints: PRINTS[job.kind].map((p) => ({ ...p, image: path.join(ROOT, p.image) })) } : {}) }));
     const r = runBlender(job.blender, PY, jobFile);
     const doneFile = path.join(job.out, 'done.json');
     if (!fs.existsSync(doneFile)) return { ok: false, text: `Blender failed (exit ${r.status}${r.timedOut ? ', timed out' : ''}):\n${r.log.slice(-2500)}` };

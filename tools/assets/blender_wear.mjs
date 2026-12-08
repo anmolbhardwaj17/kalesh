@@ -138,7 +138,14 @@ export const WEAR_CALIBRATION = {
  * cp_kit_25 shows a silver one with only the canopy sooty against the ceiling): the cavity gain is cut to ao_gain so
  * the soot stays where the ceiling is close. Not a photo calibration: it changes where the wear can go, every state.
  */
-export const WEAR_HUNG = { cp_colonnade_lamp: { ao_gain: 0.5 } };
+// (P2-840) The overhead cable bay hangs too (no foot: its lowest point is the slack loop, 6 m over the road), and the
+// grooves between its laid strands are cavities all along every bundle: at the full cavity gain the dirt mask covered the
+// whole cable in the tan dust scan (rope, not black PVC, on the look-dev stage at 2.5 m), so its gain is cut the same way;
+// no sun fade (the ladder's fade lifts a paint toward its light tone, and carbon black PVC has none to lift to), no chips
+// (a sheath has no paint over a bare substrate: every strand is a convex arris to the curvature map, so the chip layer
+// bared the whole bundle) and a third of the curvature gain (the strands' lay is concave all along): the old state read
+// pale grey brown, where the bundles in "Old delhi" (Commons, 2017-06-19) are dusty black.
+export const WEAR_HUNG = { cp_colonnade_lamp: { ao_gain: 0.5 }, kit_cables: { ao_gain: 0.5, fade: 0, edge: 0, curv_gain: 3 } };
 /** The ground dust of a kind without a photo sample: the road beside the Street View 03 barrier. */
 export const DEFAULT_DUST = '#9d8874';
 /** new and used as fractions of a kind's calibrated old (the ratios of the P2-826 table: 0.35, 0.6 of 0.85 and so on). */

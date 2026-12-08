@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url';
 import { describe, it, expect } from 'vitest';
 import { POLE_KINDS, POLE_SCRIPT, buildPoleLow } from './poles_model.mjs';
 import { finishLow } from './lamps_model.mjs';
-import { readGlb, blenderPath, PRINTS, ISLAND_MAX_M } from './blender_bake.mjs';
+import { readGlb, blenderPath, PRINTS, ISLAND_MAX_M, GAP_PX } from './blender_bake.mjs';
 import { noiseHits, WEAR_CURV_M } from './blender_wear.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -63,6 +63,20 @@ describe('poles_model (P2-837)', () => {
         expect(p.normal).toEqual([-1, 0, 0]);
       }
     }
+  });
+
+  it('carries the head tangle (P2-840): bent arms, a line from every upper insulator, black at #383735 to #474643', () => {
+    const py = fs.readFileSync(POLE_SCRIPT, 'utf8');
+    expect(py).toMatch(/^ARM_BEND = \{8\.5: \("Z", [\d.]+\), 8\.0: \("Y", [\d.]+\)\}/m);
+    const blacks = /^TANGLE_BLACK = \[(.*)\]/m.exec(py)[1].match(/#[0-9a-f]{6}/g);
+    expect(blacks.length).toBeGreaterThanOrEqual(3);
+    for (const h of blacks) expect(parseInt(h.slice(1, 3), 16)).toBeGreaterThanOrEqual(0x38);
+    for (const h of blacks) expect(parseInt(h.slice(1, 3), 16)).toBeLessThanOrEqual(0x47);
+    // the jumpers start on each of the upper arm's insulators, the head is drawn on levels 0 and 1
+    expect(py).toMatch(/for i, x in enumerate\(PINS\[8\.5\]\):/);
+    expect(py).toMatch(/tangle_low\(m, lod\)/);
+    // the tangle's line strips pack 4 px apart (at 6 the atlas held LOD0 at 441 px a metre, under the intake's 461)
+    expect(GAP_PX[KIND]).toEqual([4, 2]);
   });
 
   it('the Blender scripts carry no procedural noise (the relief is modelled; wear comes from the baked maps)', () => {

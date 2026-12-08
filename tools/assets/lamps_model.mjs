@@ -28,13 +28,14 @@ export const lowPath = (kind, root = ROOT) => path.join(root, 'harness', 'report
  * Finishes a Blender-built low: the code model's collision bodies copied by node name, the maker stamped. Pure on the
  * two glTF JSON objects; returns {copied}. Refuses (throws) when the low has no LOD0 or no collision node to carry onto.
  */
-export function finishLow(codeJson, lowJson, kind) {
+export function finishLow(codeJson, lowJson, kind, { collision = true } = {}) {
   const names = new Set((lowJson.nodes || []).map((n) => n.name));
-  for (const want of [`${kind}_LOD0`, `${kind}_body`, `${kind}_shape`, 'front']) {
+  // (P2-840) a kind with no collision (kit_cables: a wire overhead stops nothing) has no body to carry
+  for (const want of collision ? [`${kind}_LOD0`, `${kind}_body`, `${kind}_shape`, 'front'] : [`${kind}_LOD0`, 'front']) {
     if (!names.has(want)) throw new Error(`the Blender low of ${kind} has no node ${want}`);
   }
-  const copied = carryPhysics(codeJson, lowJson);
-  if (!copied) throw new Error(`no collision body carried from the code model of ${kind}`);
+  const copied = collision ? carryPhysics(codeJson, lowJson) : 0;
+  if (collision && !copied) throw new Error(`no collision body carried from the code model of ${kind}`);
   stampMaker(lowJson, 'blender_model');
   return { copied };
 }
@@ -43,7 +44,7 @@ export function finishLow(codeJson, lowJson, kind) {
  * Builds the low of `kind` in Blender and finishes it. Returns {glb, tris, copied}. `script` the Blender script that
  * builds it (default lamps_blender.py; P2-837 poles_blender.py, through poles_model.mjs).
  */
-export function buildLow(kind, { blender = blenderPath(), root = ROOT, script = path.join(HERE, 'lamps_blender.py') } = {}) {
+export function buildLow(kind, { blender = blenderPath(), root = ROOT, script = path.join(HERE, 'lamps_blender.py'), collision = true } = {}) {
   const out = lowPath(kind, root);
   fs.mkdirSync(path.dirname(out), { recursive: true });
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'kalesh-lamp-'));
@@ -57,7 +58,7 @@ export function buildLow(kind, { blender = blenderPath(), root = ROOT, script = 
     if (res.error) throw new Error(res.error);
     const code = readGlb(fs.readFileSync(path.join(root, 'game', 'assets', 'library', kind, `${kind}.glb`)));
     const low = readGlb(fs.readFileSync(out));
-    const { copied } = finishLow(code.json, low.json, kind);
+    const { copied } = finishLow(code.json, low.json, kind, { collision });
     fs.writeFileSync(out, writeGlb(low.json, low.bin));
     const check = inspectLow(fs.readFileSync(out));
     if (!check.ok) throw new Error(`the low is not a game mesh: ${check.reasons.join('; ')}`);
