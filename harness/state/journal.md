@@ -3149,3 +3149,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-09 02:14 [P3-004] skipped: replaced by the gameplay track P2-1071
 - 2026-12-09 02:14 [P4-003] skipped: replaced by the gameplay track P2-1076
 - 2026-12-09 02:14 [P4-004] skipped: replaced by the gameplay track P2-1077
+- 2026-12-09 02:14 [P2-1064] start (attempt 1): Save core and the money ledger: one save with all three leads
