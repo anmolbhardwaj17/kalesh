@@ -3090,3 +3090,8 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-08 16:37 [P2-1056] start (attempt 1): Bus stop round 3: roof and platform on tiling materials, unique bake for the walk-up parts
 - 2026-12-08 16:58 [P2-1058] added: Bus stop unique parts to spec: second atlas for walk-up parts or lower spec above 2.2 m, a painted sheet set for gutter and board backing (type prop)
 - 2026-12-08 16:58 [P2-1058] tagged: lane blender, look auto
+- 2026-12-08 17:00 [P2-1059] added: Traffic ring ITO: a two-wheeler cuts into a 45 degree junction path 1.1 m in front of another (0.17 m); live ring tick 1.7 ms (type bug)
+- 2026-12-08 17:00 [P2-1059] tagged: lane world, look auto
+- 2026-12-08 17:07 [P2-1016] partial: Frame Ring Road fixed; the new run order exposed a two-wheeler cut-in at ITO (0.17 m) and the ring tick rose to 1.7 ms; round 4, lowered to P2-1059 by the two-round rule. Forced: the world lane's other partials are other problems (follow-up P2-1059, lane world)
+- 2026-12-08 17:07 [P2-960] start (attempt 1): People ring: walkers on footpaths by area class round the player (W10)
+- 2026-12-08 17:11 [P2-1056] partial: Unique parts 197 px/m against 461 after the tiling split (third round on bus_stop texel); lowered to P2-1058 by the two-round rule; bus_stop stays the code model. Forced: the blender lane's other partials are other kinds (follow-up P2-1058, lane blender)

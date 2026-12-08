@@ -9,6 +9,7 @@ const Live := preload("res://ai/traffic_live.gd")
 const Bodies := preload("res://ai/traffic_bodies.gd")
 const Zone := preload("res://ai/traffic_zone.gd")
 const TG := preload("res://ai/traffic_geo.gd")
+const Sweep := preload("res://ai/traffic_sweep.gd")
 
 var t
 var tree: SceneTree
@@ -162,6 +163,71 @@ func test_a_long_body_stands_on_its_line_by_both_bumpers() -> void:
 	t.ok((fr[0] as Vector3).distance_to(Vector3(-1.5, 0, -8.5)) < 1e-3, "at the corner its middle is half way between its axles on the line (%s)" % fr[0])
 	var d: Vector3 = fr[1]
 	t.ok(d.distance_to(Vector3(-1, 0, -1).normalized()) < 1e-3, "it faces from its rear axle on the line to its front one (%s)" % d)
+	host.free()
+
+
+## (P2-1016) A body giving way beside a bus stops outside the band the bus will sweep, not only outside where the bus
+## stands: the bus's lane jogs 2 m right, an e-rickshaw stands 0.4 m clear of the bus's right side where the jog will
+## take it. One the band already covers (ahead of the bus in its way) is the bus's own to stop for.
+func test_a_body_stops_outside_the_band_a_bus_will_sweep() -> void:
+	var host := _Host.new()
+	host.lanes.add("jog", "lane", 3.5, [])
+	var p: Dictionary = host.lanes.piece("jog")
+	p.pts = PackedVector3Array([Vector3.ZERO, Vector3(0, 0, -12), Vector3(2, 0, -16), Vector3(2, 0, -40)])
+	p.length = 12.0 + sqrt(20.0) + 24.0
+	var bus := _agent("jog", 6.0, Vector3.ZERO)
+	bus.hl = 6.0
+	bus.hw = 1.47
+	bus.hd = Vector3(0, 0, -1)
+	bus.f = Vector3(0, 0, -1)
+	bus.free = INF
+	bus.id = 1
+	var fr := Live.chord(host, bus, p)
+	bus.p = fr[0]
+	# beside the bus's front half, 0.4 m clear of its right side, heading the bus's way
+	var er := _agent("", 0.0, Vector3(1.47 + 0.4 + 0.6, 0, -8.0))
+	er.hl = 1.4
+	er.hw = 0.6
+	er.hd = Vector3(0, 0, -1)
+	er.f = Vector3(0, 0, -1)
+	er.speed = 3.0
+	er.id = 2
+	host.agents = [bus, er]
+	var room := Sweep.room(host, er, 1)
+	t.ok(room < 4.0, "the e-rickshaw has little room before the bus's jog sweeps over its way (%.2f)" % room)
+	t.ok(not is_inf(room) and Sweep._hits(Sweep._box(er, (er.p as Vector3) + Vector3(0, 0, -(room - Live.GAP_M)), Vector3(0, 0, -1), 0.0), Sweep._band(host, bus, INF)) == false,
+		"where that room ends it is still outside the band")
+	var band := Sweep._band(host, bus, INF)
+	var hit := false
+	for b: Dictionary in band:
+		hit = hit or TG.box_overlap({"p": er.p, "f": er.f, "hl": er.hl, "hw": er.hw}, b, 0.0) > 0.0
+	t.ok(not hit, "where it stands now the band does not reach it")
+	var ahead := _agent("jog", 20.0, Vector3(1.0, 0, -20.0))
+	ahead.hd = Vector3(0, 0, -1)
+	ahead.f = Vector3(0, 0, -1)
+	ahead.speed = 3.0
+	ahead.id = 3
+	host.agents = [bus, er, ahead]
+	t.ok(is_inf(Sweep.room(host, ahead, 2)), "a body ahead of the bus in its way is not held by its band")
+	var far := _agent("", 0.0, Vector3(-6.0, 0, -8.0))
+	far.hd = Vector3(0, 0, -1)
+	far.f = Vector3(0, 0, -1)
+	far.speed = 3.0
+	far.id = 4
+	host.agents = [bus, far]
+	t.ok(is_inf(Sweep.room(host, far, 1)), "a body in the lane on the bus's other side is not held")
+	# the second guard: a body standing where the jog takes the bus holds the bus short of it
+	var st := _agent("", 0.0, Vector3(1.47 + 0.4 + 0.6, 0, -16.0))
+	st.hl = 1.4
+	st.hw = 0.6
+	st.hd = Vector3(0, 0, -1)
+	st.f = Vector3(0, 0, -1)
+	st.id = 5
+	host.agents = [bus, st]
+	var own := Sweep.own(host, bus, 0, INF)
+	t.ok(own > Live.GAP_M and own < 10.0, "the bus stops short of a body standing in its jog (room %.2f)" % own)
+	host.agents = [bus, far]
+	t.ok(is_inf(Sweep.own(host, bus, 0, INF)), "a body clear of its band does not hold the bus")
 	host.free()
 
 
