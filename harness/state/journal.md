@@ -3066,3 +3066,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-08 15:15 [P2-1054] added: Old city fronts to the hero bar: window bay and shutter box 3 m rows before the golden street (type prop)
 - 2026-12-08 15:15 [P2-1054] tagged: lane blender, look auto
 - 2026-12-08 15:15 [P2-1054] tagged: lane blender, look true
+- 2026-12-08 15:17 [P2-1044] partial: frame_marks_cost A/B not judged: load 4.5 to 9.4. Third round: leftovers lowered to P2-1053 at priority 4 by the two-round rule (decisions.md) (follow-up P2-1053, lane world)
