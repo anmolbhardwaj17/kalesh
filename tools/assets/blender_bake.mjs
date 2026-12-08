@@ -69,6 +69,12 @@ const BEVEL_PY = path.join(HERE, 'bevel_blender.py');
  * strips are cut into rows, or their length alone sets the atlas scale. */
 export const ISLAND_MAX_M = { lamp_street_pole: 1.5 };
 /**
+ * (P2-1034) A kind's bake cage and ray reach in metres (bake_blender.py, default 0.02 and 0.04): the colonnade lamp's
+ * cage bars stand 14 mm off its glass dome, and a 20 mm cage cast the bars' inner faces from inside the dome, so they
+ * baked the glass's normal (sideways, a black bar on the look-dev stage).
+ */
+export const CAGE_M = { cp_colonnade_lamp: [0.008, 0.016] };
+/**
  * (P2-1011) Printed plates baked into a kind's albedo (bake_blender.py add_print): the slot's faces turned to `normal`
  * on the plate's plane draw the image, its top left at `origin`, `u` across and `v` down (metres, Blender space of the
  * low, +Z up). The road lamp's feeder box door: the code kind's print_sign slot (lamp_street_pole.gd, IMAGES), whose
@@ -321,7 +327,7 @@ export async function bake(job) {
       wear = wearJob({ kind: job.kind, states: job.wear, scans, materials: mats, py: WEAR_PY, dustMean: await scanMeanLin(scans.dust.file), streak: await scanStats(scans.streak.file), edge: await scanStats(scans.edge.file) });
     }
     const bevel = bevelJob({ mm: job.bevel ?? null, tris: kindTris(job.kind), py: BEVEL_PY });
-    fs.writeFileSync(jobFile, JSON.stringify({ kind: job.kind, low: job.low, high: job.high, recipe: job.recipe, out: job.out, ppm: job.ppm, samples: job.samples, tints, wear, bevel, ...(WEAR_CURV_M[job.kind] ? { curv_m: WEAR_CURV_M[job.kind] } : {}), ...(ISLAND_MAX_M[job.kind] ? { island_max_m: ISLAND_MAX_M[job.kind] } : {}), ...(PRINTS[job.kind] ? { prints: PRINTS[job.kind].map((p) => ({ ...p, image: path.join(ROOT, p.image) })) } : {}) }));
+    fs.writeFileSync(jobFile, JSON.stringify({ kind: job.kind, low: job.low, high: job.high, recipe: job.recipe, out: job.out, ppm: job.ppm, samples: job.samples, tints, wear, bevel, ...(WEAR_CURV_M[job.kind] ? { curv_m: WEAR_CURV_M[job.kind] } : {}), ...(ISLAND_MAX_M[job.kind] ? { island_max_m: ISLAND_MAX_M[job.kind] } : {}), ...(CAGE_M[job.kind] ? { cage_m: CAGE_M[job.kind][0], ray_m: CAGE_M[job.kind][1] } : {}), ...(PRINTS[job.kind] ? { prints: PRINTS[job.kind].map((p) => ({ ...p, image: path.join(ROOT, p.image) })) } : {}) }));
     const r = runBlender(job.blender, PY, jobFile);
     const doneFile = path.join(job.out, 'done.json');
     if (!fs.existsSync(doneFile)) return { ok: false, text: `Blender failed (exit ${r.status}${r.timedOut ? ', timed out' : ''}):\n${r.log.slice(-2500)}` };

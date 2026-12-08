@@ -121,13 +121,24 @@ export const WEAR_CALIBRATION = {
   // read as one terracotta band at 3 m (P2-842 reader). The band covers the base (foot_m 0.5: full to 0.3 m). No fade
   // or paint gain: charcoal has no hue to fade (the default ladder's fade stays, unseen on it).
   // (P2-1011) Street View 06 (Oct 2025), the median mast: foot cover 0.35 of the median's brown earth (#987a63) up to
-  // about 0.5 m, over a galvanised face already dulled to a warm grey (#7d7562). The band of soot and rust above it is
-  // on the asset list (a streak layer, not a foot band). No fade: galvanising has no paint hue.
-  lamp_street_pole: { photo: 'pole_median_sv06', foot_strength: 0.35, dust: '#987a63', foot_m: 0.5 },
+  // about 0.5 m, over a galvanised face already dulled to a warm grey (#7d7562). No fade: galvanising has no paint hue.
+  // (P2-1034) The band of soot and rust above it (box band, #5e5445 at 2 to 2.7 m: the height where hands, posters'
+  // paste and the smoke of the median's fires reach): a soft edged band of that colour at cover 0.85, broken by the
+  // streak scan (band, the dark band layer of wear_blender.py).
+  lamp_street_pole: { photo: 'pole_median_sv06', foot_strength: 0.35, dust: '#987a63', foot_m: 0.5,
+    band: { lo: 2.0, hi: 2.7, soft: 0.15, col: '#5e5445', cover: 0.85 } },
   cc_lamp_heritage: { photo: 'heritage_foot_cc06', foot_strength: 0.27, dust: '#826d68', foot_m: 0.5 },
   handcart: { photo: 'handcart_wheel_add00', foot_strength: 0.04, dust: '#9f9c99', foot_m: 0.45,
     paint: { green: { base: '#2a5e3c', photo: '#3a544c', mode: 'hue', sample: 'handcart_green_add02' } } },
 };
+/**
+ * (P2-1034) Kinds that hang under a ceiling (the asset library's ceiling pivot): no foot in the dust (the lowest point
+ * is the fitting's dome, 4.6 m over the walk), and the slab it hangs from is not a cavity. The bake's occlusion under
+ * the ceiling put the cavity dirt on the whole ring and cage (a dark brown fitting on the look-dev stage, where
+ * cp_kit_25 shows a silver one with only the canopy sooty against the ceiling): the cavity gain is cut to ao_gain so
+ * the soot stays where the ceiling is close. Not a photo calibration: it changes where the wear can go, every state.
+ */
+export const WEAR_HUNG = { cp_colonnade_lamp: { ao_gain: 0.5 } };
 /** The ground dust of a kind without a photo sample: the road beside the Street View 03 barrier. */
 export const DEFAULT_DUST = '#9d8874';
 /** new and used as fractions of a kind's calibrated old (the ratios of the P2-826 table: 0.35, 0.6 of 0.85 and so on). */
@@ -158,6 +169,8 @@ export function kindStates(kind) {
     for (const k of Object.keys(WEAR_LADDER)) if (k !== 'tint' && typeof cal[k] === 'number') s[k] = lad(cal[k], k);
     if (cal.tape) s.tape = { veil: lad(cal.tape.veil) };
     if (cal.scuff) s.scuff = { ...cal.scuff, share: lad(cal.scuff.share) };
+    if (cal.band) s.band = { ...cal.band, cover: lad(cal.band.cover) };
+    if (WEAR_HUNG[kind]) Object.assign(s, { foot: 0, foot_strength: 0 }, WEAR_HUNG[kind]);
     out[st] = s;
   }
   return out;
@@ -216,8 +229,10 @@ export const WEAR_KINDS = {
     kit_limewash: { bare: '#a39d93', rough: 0.9, bare_rough: 0.95 },
   },
   // (P2-1011) the colonnade lamp's grey paint chips to the cast aluminium under it, paler and a little shinier
+  // (P2-1034) its silver spray is a satin finish (cp_kit_25: the ring catches the walk's light), a pale silver grey where
+  // its paint chips; kept non-metal (a metal face under the walk's ceiling has nothing bright to mirror and drew black)
   cp_colonnade_lamp: {
-    metal_painted_grey: { bare: '#a9a8a2', rough: 0.55, bare_rough: 0.45 },
+    metal_painted_grey: { bare: '#c9c9c4', rough: 0.32, bare_rough: 0.28 },
   },
   // (P2-836) a chipped flag shows the paler broken stone; a polished band dulls where it wears
   cp_walk_strip: {

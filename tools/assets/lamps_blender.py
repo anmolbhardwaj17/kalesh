@@ -8,14 +8,17 @@
 # Blender space: +Z up, east +X, north +Y (the glTF exporter writes +Y up and -Z north: the game's axes). The model's
 # front (the road the lamp lights) is Blender -Y, glTF +Z, as in the code kind game/world/props/kinds/lamp_street_pole.gd.
 #
-# lamp_street_pole, the common Delhi road lamp (road_set.json "lamp"; Commons photos barakhamba_2022 Barakhamba Road
-# 2022-08-30, mathura_road_2014 Mathura Road 2014-05-13, knowledge_park_2021): a hot dip galvanised octagonal mast
-# folded from one sheet (a single seam weld up one face), 0.2 m across the flats at the foot and 0.1 m at the top, 9 m
-# to the arm root, on a square base plate with four anchor bolts, double nuts and washers, an octagonal shroud over the
-# foot, the PWD feeder box (the cable door) on its road face at 0.8 m with its louvres, hinges and lock, a cable gland
-# and conduit into the shroud, a collar with two grub screws at the top, and twin swan neck arms of 64 mm tube, each
-# clamped into the spigot of a die-cast LED luminaire: a flat housing with heat sink fins on its back and a tempered
-# glass panel in a bezel underneath (the lens slot, the street lamp lens shader: dull by day, lit at night).
+# lamp_street_pole, the common Delhi road lamp (road_set.json "lamp"; owner Street View 01, Netaji Subhash Marg, Oct 2025,
+# and the Commons photos barakhamba_2022 Barakhamba Road 2022-08-30, mathura_road_2014 Mathura Road 2014-05-13,
+# knowledge_park_2021): a hot dip galvanised octagonal mast folded from one sheet (a single seam weld up one face),
+# 0.2 m across the flats at the foot and 0.09 m at the top, 9 m to the arm root, on a square base plate with four anchor
+# bolts, double nuts and washers, an octagonal shroud over the foot, the PWD feeder box (the cable door) on its road face
+# at 0.8 m with its louvres, hinges and lock, a cable gland and conduit into the shroud, a junction collar at the top
+# under a turned finial cap, and (P2-1034, Street View 01) a straight Y: two straight 60 mm tube arms leaving the
+# collar 9 degrees above level, each held by a curved brace from the mast 0.75 m lower, each clamped into the spigot of
+# a slim die-cast LED luminaire lying flat on the arm's line: a flat housing with heat sink fins on its back and, under
+# it, a lens array (a grid of LED lenslets on a white reflector board) in a bezel (the lens slot, the street lamp lens
+# shader: dull by day, lit at night, its lenslets read from the baked maps).
 import json
 import math
 import os
@@ -26,12 +29,21 @@ KIND_PARTS = {}
 H = 9.0
 LIGHTS_Y = 9.27
 HEAD_X = 1.75
-# the LED head's side outline (x out along the arm, up; the lens plane at 0): 0.1 m deep at the arm, 0.05 at the tip
-HOUSING = [(-0.33, 0.0), (0.3, 0.0), (0.33, 0.025), (0.3, 0.052), (-0.18, 0.1), (-0.33, 0.092)]
-HOUSING_W = 0.13
-FIN = [(-0.16, 0.08), (0.2, 0.035), (0.2, 0.06), (-0.16, 0.115)]
-# the glass panel in its bezel (local x, half width across)
-GLASS = (-0.27, 0.25, 0.105)
+# (P2-1034) the straight arms: their rise above level, the tube's radius, where each leaves the mast (inside the collar)
+ARM_DEG = 9.0
+ARM_TUBE = 0.03
+TOP_R = 0.045
+# the slim LED head's side outline (x out along the arm, up; the lens plane at 0): 0.068 m deep at the arm, 0.04 at the
+# tip, lying flat on the arm's line (the arm enters its back at ARM_IN, ARM_Z over the lens plane)
+HOUSING = [(-0.32, 0.0), (0.27, 0.0), (0.3, 0.018), (0.28, 0.04), (-0.16, 0.068), (-0.32, 0.064)]
+HOUSING_W = 0.105
+FIN = [(-0.14, 0.058), (0.16, 0.034), (0.16, 0.048), (-0.14, 0.08)]
+ARM_IN = -0.3
+ARM_Z = 0.035
+# the lens array in its bezel (local x from, x to, half width across)
+GLASS = (-0.25, 0.23, 0.085)
+# the lenslet grid of the high: columns along, rows across, a lenslet's radius and its rise under the board
+LED_GRID = (12, 4, 0.0135, 0.006)
 
 
 class Mesh:
@@ -189,15 +201,49 @@ def bezier(p0, p1, p2, p3, n):
     return out
 
 
+def arm_frame(sx):
+    """(P2-1034) The straight arm on side `sx`: its root on the mast axis at H, its direction d (9 degrees above level)
+    and its normal n (up, square to d), as plain tuples."""
+    a = math.radians(ARM_DEG)
+    return (0.0, 0.0, H), (sx * math.cos(a), 0.0, math.sin(a)), (-sx * math.sin(a), 0.0, math.cos(a))
+
+
+def _along(p, d, t):
+    return tuple(p[k] + d[k] * t for k in range(3))
+
+
+def head_centre(sx):
+    """The head's frame origin (the middle of its lens plane) at HEAD_X out: the arm's line runs ARM_Z over it."""
+    root, d, n = arm_frame(sx)
+    a = math.radians(ARM_DEG)
+    c = _along(root, d, (HEAD_X - ARM_Z * math.sin(a)) / math.cos(a))
+    return tuple(c[k] - n[k] * ARM_Z for k in range(3))
+
+
 def arm_points(sx, n):
-    """The swan neck arm from inside the collar to the head's spigot (as the code kind's arm())."""
-    return bezier((0, 0, H - 0.2), (0, 0, H + 0.34), (sx * 0.62, 0, H + 0.4), (sx * 1.47, 0, LIGHTS_Y + 0.06), n)
+    """The straight arm from the mast's axis (inside the collar) to inside the head's back (`n` points along it)."""
+    root, d, _ = arm_frame(sx)
+    _, _, nn = arm_frame(sx)
+    c = head_centre(sx)
+    end = tuple(c[k] + nn[k] * ARM_Z + d[k] * ARM_IN for k in range(3))
+    return [tuple(root[k] + (end[k] - root[k]) * i / (n - 1) for k in range(3)) for i in range(n)]
+
+
+def brace_points(sx, n):
+    """The curved brace under the arm on side `sx`: out of the mast's face 0.75 m under the arm root, sweeping up and
+    out to meet the arm's underside 0.8 m along it (Street View 01)."""
+    root, d, nn = arm_frame(sx)
+    r_at = 0.1 + (TOP_R - 0.1) * (H - 0.75 - 0.45) / (H - 0.45)
+    p0 = (sx * (r_at - 0.004), 0.0, H - 0.75)
+    a = _along(root, d, 0.8)
+    p3 = tuple(a[k] - nn[k] * ARM_TUBE * 0.6 for k in range(3))
+    return bezier(p0, (sx * 0.06, 0.0, H - 0.38), (sx * 0.3, 0.0, H - 0.02), p3, n)
 
 
 def head_matrix(Matrix, Vector, sx):
-    """The head's frame: x out along the arm, z up, tilted 5 degrees up at its outer end."""
+    """The head's frame: x out along the arm, z up square to it (the arm's 9 degree rise), the lens plane at z 0."""
     yaw = 0.0 if sx > 0 else math.pi
-    return Matrix.Translation(Vector((sx * HEAD_X, 0, LIGHTS_Y))) @ Matrix.Rotation(yaw, 4, "Z") @ Matrix.Rotation(math.radians(5.0), 4, Vector((0, -1, 0)))
+    return Matrix.Translation(Vector(head_centre(sx))) @ Matrix.Rotation(yaw, 4, "Z") @ Matrix.Rotation(math.radians(ARM_DEG), 4, Vector((0, -1, 0)))
 
 
 # ---------------------------------------------------------------------------------------------------------- low
@@ -237,29 +283,35 @@ def street_pole_low(m, lod):
     b = None
     for i in range(rows + 1):
         t = i / rows
-        ring = m.ring(sides, 0.1 + (0.05 - 0.1) * t, z0 + (H - z0) * t, math.pi / sides)
+        ring = m.ring(sides, 0.1 + (TOP_R - 0.1) * t, z0 + (H - z0) * t, math.pi / sides)
         if b is not None:
             m.bridge(b, ring)
         b = ring
     if lod == 0:
-        m.prism(8, 0.072, 0.072, H - 0.28, H - 0.06, top=True, phase=ph)
+        # the junction collar the arms leave from, and the turned finial cap over it (Street View 01)
+        m.prism(8, 0.062, 0.062, H - 0.2, H + 0.06, top=False, phase=ph)
+        m.lathe([(0.062, H + 0.06), (0.07, H + 0.07), (0.058, H + 0.1), (0.03, H + 0.14), (0.0, H + 0.155)], 8, ph)
     elif lod == 1:
+        m.prism(8, 0.062, 0.062, H - 0.2, H + 0.06, top=False, phase=ph)
+        m.lathe([(0.062, H + 0.06), (0.05, H + 0.11), (0.0, H + 0.15)], 8, ph)
+    else:
         m.cap(b, True)
     for sx in (-1.0, 1.0):
         m.mat = 0
-        n, s = [(8, 6), (4, 4), (2, 3)][lod]
-        m.tube(arm_points(sx, n), 0.032, s)
+        m.tube(arm_points(sx, 2), ARM_TUBE, [6, 4, 3][lod])
+        if lod < 2:
+            m.tube(brace_points(sx, [6, 3][lod]), 0.014, [4, 3][lod])
         hm = head_matrix(M, V, sx)
         m.push(hm)
         if lod < 2:
             m.slab(HOUSING, -HOUSING_W, HOUSING_W)
         else:
-            m.face([(-0.33, -HOUSING_W, 0.06), (0.32, -HOUSING_W, 0.04), (0.32, HOUSING_W, 0.04), (-0.33, HOUSING_W, 0.06)])
+            m.face([(-0.32, -HOUSING_W, 0.05), (0.29, -HOUSING_W, 0.03), (0.29, HOUSING_W, 0.03), (-0.32, HOUSING_W, 0.05)])
         if lod == 0:
-            m.tube([(-0.42, 0, 0.055), (-0.27, 0, 0.06)], 0.045, 4)
-            for fz in (-0.055, 0.055):
+            m.tube([(-0.42, 0, ARM_Z), (-0.29, 0, ARM_Z)], 0.04, 4)
+            for fz in (-0.045, 0.045):
                 m.slab(FIN, fz - 0.006, fz + 0.006)
-        # the glass under its bezel: the lens slot, a hair under the housing's underside
+        # the lens array under its bezel: the lens slot, a hair under the housing's underside
         m.mat = 1
         x0, x1, hw = GLASS
         m.face([(x0, hw, -0.002), (x1, hw, -0.002), (x1, -hw, -0.002), (x0, -hw, -0.002)])
@@ -478,24 +530,26 @@ def street_pole_high(bpy, Matrix, Vector):
     # the mast: rounded fold lines, a ring every 0.25 m, and its one seam weld up the back face (+Y), a 4 mm bead
     # (the press brake bends each fold to about a 15 mm radius: a soft fold, not an arris the wear chips; at 7 mm the
     # curvature bake read every fold as an edge and the old state ran a rust line up all eight)
-    part("mast", 0.015, lambda m: _pole_rings(m, 8, 0.1, 0.05, 0.45, H, 0.25, ph), segments=4, angle=20.0)
+    part("mast", 0.015, lambda m: _pole_rings(m, 8, 0.1, TOP_R, 0.45, H, 0.25, ph), segments=4, angle=20.0)
 
     def seam(m):
         pts = []
         for i in range(0, 91):
-            z = 0.47 + (H - 0.3 - 0.47) * i / 90
-            r = 0.1 + (0.05 - 0.1) * (z - 0.45) / (H - 0.45)
+            z = 0.47 + (H - 0.22 - 0.47) * i / 90
+            r = 0.1 + (TOP_R - 0.1) * (z - 0.45) / (H - 0.45)
             pts.append((0.0, r * math.cos(ph) + 0.0005, z))
         m.tube(pts, 0.0025, 6)
     part("seam", 0.0, seam)
 
-    # the collar with two grub screws, and the weld where the arms enter it
-    part("collar", 0.004, lambda m: m.prism(8, 0.072, 0.072, H - 0.28, H - 0.06, top=True, phase=ph), segments=3)
+    # the junction collar with two grub screws and the turned finial cap over it (Street View 01)
+    part("collar", 0.004, lambda m: m.prism(8, 0.062, 0.062, H - 0.2, H + 0.06, top=False, phase=ph), segments=3)
+    part("finial", 0.0, lambda m: m.lathe(round_prof([(0.062, H + 0.06), (0.072, H + 0.066), (0.072, H + 0.076),
+                                                       (0.058, H + 0.1), (0.03, H + 0.14), (0.012, H + 0.152), (0.0, H + 0.156)], 0.004), 48))
 
     def grubs(m):
         for a in (math.pi / 2 + 0.4, -math.pi / 2 + 0.4):
             d = Vector((math.cos(a), math.sin(a), 0))
-            c = Vector((0, 0, H - 0.16)) + d * 0.066
+            c = Vector((0, 0, H - 0.12)) + d * 0.058
             m.tube([tuple(c), tuple(c + d * 0.016)], 0.009, 6, end_cap=True)
     part("grubs", 0.0, grubs)
 
@@ -534,42 +588,75 @@ def street_pole_high(bpy, Matrix, Vector):
     part("gland", 0.0015, gland, segments=2)
 
     for sx in (-1.0, 1.0):
-        part("arm%d" % sx, 0.0, lambda m, sx=sx: m.tube(arm_points(sx, 48), 0.032, 24))
-        part("arm_weld%d" % sx, 0.0, lambda m, sx=sx: m.tube([(0.072 * math.cos(a), 0.072 * math.sin(a), H - 0.06) for a in [2 * math.pi * k / 48 for k in range(49)]], 0.003, 6))
+        root, d, nn = arm_frame(sx)
+        D = Vector(d)
+        Nn = Vector(nn)
+        Yv = Vector((0, 1, 0))
+        part("arm%d" % sx, 0.0, lambda m, sx=sx: m.tube(arm_points(sx, 24), ARM_TUBE, 24))
+        part("brace%d" % sx, 0.0, lambda m, sx=sx: m.tube(brace_points(sx, 32), 0.014, 12))
+
+        def welds(m, D=D, Nn=Nn, sx=sx):
+            # a fillet bead where the arm leaves the collar, and where the brace meets the arm and the mast
+            c = Vector((0, 0, H)) + D * 0.064
+            m.tube([tuple(c + (Nn * math.cos(2 * math.pi * k / 40) + Yv * math.sin(2 * math.pi * k / 40)) * (ARM_TUBE + 0.002)) for k in range(41)], 0.003, 6)
+            bp = brace_points(sx, 32)
+            for q in (bp[1], bp[-2]):
+                m.push(Matrix.Translation(Vector(q)))
+                m.prism(12, 0.019, 0.019, -0.006, 0.006, top=True, bottom=True)
+                m.pop()
+        part("arm_weld%d" % sx, 0.0, welds)
         hm = head_matrix(Matrix, Vector, sx)
 
         def housing(m, hm=hm):
             m.push(hm)
             m.slab(HOUSING, -HOUSING_W, HOUSING_W)
             m.pop()
-        part("housing%d" % sx, 0.008, housing, segments=3, subd=0)
+        part("housing%d" % sx, 0.007, housing, segments=3, subd=0)
 
         def fins(m, hm=hm):
             m.push(hm)
             for k in range(9):
-                fz = -0.1 + 0.025 * k
-                m.slab(FIN, fz - 0.0035, fz + 0.0035)
+                fz = -0.08 + 0.02 * k
+                m.slab(FIN, fz - 0.003, fz + 0.003)
             m.pop()
-        part("fins%d" % sx, 0.0015, fins, segments=2)
+        part("fins%d" % sx, 0.0012, fins, segments=2)
 
         def spigot(m, hm=hm):
             m.push(hm)
-            m.tube([(-0.42, 0, 0.055), (-0.27, 0, 0.06)], 0.045, 20, end_cap=False)
-            for bx in (-0.39, -0.31):
-                m.tube([(bx, 0, 0.1), (bx, 0, 0.112)], 0.008, 6, end_cap=True)
+            m.tube([(-0.42, 0, ARM_Z), (-0.29, 0, ARM_Z)], 0.04, 20, end_cap=False)
+            for bx in (-0.39, -0.32):
+                m.tube([(bx, 0, ARM_Z + 0.038), (bx, 0, ARM_Z + 0.05)], 0.008, 6, end_cap=True)
             m.pop()
         part("spigot%d" % sx, 0.002, spigot, segments=2)
 
         def bezel(m, hm=hm):
-            # the glass's bezel: a 12 mm frame standing 3 mm under the housing, the glass flush inside it
+            # the lens array's bezel: a 12 mm frame standing 3 mm under the housing
             m.push(hm)
             x0, x1, hw = GLASS
             t = 0.012
             for (a0, b0, a1, b1) in [(x0 - t, -hw - t, x1 + t, -hw), (x0 - t, hw, x1 + t, hw + t), (x0 - t, -hw, x0, hw), (x1, -hw, x1 + t, hw)]:
                 m.box((a0, b0, -0.004), (a1, b1, 0.0005))
-            m.face([(x0, hw, -0.003), (x1, hw, -0.003), (x1, -hw, -0.003), (x0, -hw, -0.003)])
             m.pop()
         part("bezel%d" % sx, 0.001, bezel, segments=1)
+
+        def lenses(m, hm=hm):
+            # (P2-1034) the lens slot's array: the reflector board flush in the bezel and a grid of LED lenslets (half
+            # domes) standing under it; the baked occlusion and normal carry the grid to the lens shader at night
+            m.push(hm)
+            m.mat = 1
+            x0, x1, hw = GLASS
+            m.face([(x0, hw, -0.002), (x1, hw, -0.002), (x1, -hw, -0.002), (x0, -hw, -0.002)])
+            cols, rws, lr, rise = LED_GRID
+            for i in range(cols):
+                for j in range(rws):
+                    cx = x0 + (x1 - x0) * (i + 0.5) / cols
+                    cy = -hw + 2 * hw * (j + 0.5) / rws
+                    m.push(Matrix.Translation(Vector((cx, cy, -0.002))))
+                    m.lathe([(0.0, -rise), (lr * 0.55, -rise * 0.86), (lr * 0.85, -rise * 0.5), (lr, -0.0004)], 12)
+                    m.pop()
+            m.mat = 0
+            m.pop()
+        part("lenses%d" % sx, 0.0, lenses)
 
     ob = parts[0]
     with bpy.context.temp_override(active_object=ob, selected_editable_objects=parts, selected_objects=parts):

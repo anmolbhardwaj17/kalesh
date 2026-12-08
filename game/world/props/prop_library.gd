@@ -292,6 +292,13 @@ static func material(id: String, opts: Dictionary, src: Material = null) -> Mate
 			# (P2-264) a glass globe's own colour by day (milky), else the lens shader's dull housing grey
 			if opts.has("body"):
 				m.set_shader_parameter("body", opts.body)
+			# (P2-1034) a Blender-made lens (the baked model's lens slot with its baked normal and occlusion): glass with
+			# its lenslets, prisms or curve and their falloff at night, not a flat disc (lamp_head.gdshader has_maps)
+			var bm := src as BaseMaterial3D
+			if bm != null and bm.normal_texture != null and bm.ao_texture != null:
+				m.set_shader_parameter("has_maps", true)
+				m.set_shader_parameter("lens_n", bm.normal_texture)
+				m.set_shader_parameter("lens_ao", bm.ao_texture)
 			_heads.append(m)
 		"emit_glow":
 			# (P2-156) a signal's lenses and digits: lit by the vertex colour, day and night

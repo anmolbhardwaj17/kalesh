@@ -182,6 +182,16 @@ def wear_material(bpy, name, maps, scans, bounds, st, mk, channel):
         band = g.math("MULTIPLY", g.math("MULTIPLY", g.math("SUBTRACT", height, float(sc["lo"])), 20.0, clamp=True),
                       g.math("MULTIPLY", g.math("SUBTRACT", float(sc["hi"]), height), 20.0, clamp=True))
         m_scuff = g.math("MULTIPLY", band, g.math("MULTIPLY", g.math("SUBTRACT", rub, float(sc["thr"])), 12.0, clamp=True))
+    # (P2-1034) a dark band at a measured height (the road mast's soot and rust at 2 to 2.7 m): soft edged over `soft`
+    # metres, broken by the streak scan around its own mean, at the measured cover
+    m_band = 0.0
+    bd = st.get("band")
+    if bd and float(bd.get("cover", 0)) > 0:
+        soft = max(0.01, float(bd.get("soft", 0.1)))
+        lo = g.math("MULTIPLY", g.math("SUBTRACT", height, float(bd["lo"]) - soft * 0.5), 1.0 / soft, clamp=True)
+        hi = g.math("MULTIPLY", g.math("SUBTRACT", float(bd["hi"]) + soft * 0.5, height), 1.0 / soft, clamp=True)
+        brk = g.math("DIVIDE", streak_scan, max(1e-3, float(st.get("streak_mean", 0.5))))
+        m_band = g.math("MULTIPLY", g.math("MULTIPLY", lo, hi), g.math("MULTIPLY", brk, float(bd["cover"])), clamp=True)
 
     if channel == "albedo":
         col = alb
@@ -212,6 +222,8 @@ def wear_material(bpy, name, maps, scans, bounds, st, mk, channel):
         col = g.mix(col, dust_col, g.math("MULTIPLY", m_foot, float(st.get("foot_strength", 0.8))))
         if m_scuff != 0.0:
             col = g.mix(col, _hex_lin(sc["col"]), m_scuff)
+        if m_band != 0.0:
+            col = g.mix(col, _hex_lin(bd["col"]), m_band)
         out = col
     else:
         r = g.mixf(float(mk.get("rough", 0.8)), float(mk.get("bare_rough", 0.85)), m_edge)
@@ -221,6 +233,8 @@ def wear_material(bpy, name, maps, scans, bounds, st, mk, channel):
         if m_scuff != 0.0:
             # rubber smeared on plastic is a little glossier than the dust round it
             r = g.mixf(r, 0.7, m_scuff)
+        if m_band != 0.0:
+            r = g.mixf(r, 0.9, m_band)
         out = r
     em = g.node("ShaderNodeEmission")
     g.feed(em.inputs["Color"], out)

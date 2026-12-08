@@ -1453,3 +1453,9 @@ Decision: the intake writes a Blender-made model as `<kind>_baked.glb` next to t
 - Printed plates are baked into the albedo from the code kind's picture, so wear runs over them. Why: a baked slot draws only the baked albedo.
 - Foot wear is measured from the owner's dated local photos. Why: no Commons photo shows either foot close enough.
 - The new lamp_street_pole bake is not taken into the library: its reader blocked it at 10 m (swan neck arms where the photo shows straight Y arms), and a new intake drops the 2026-12-03 approval. The game keeps the approved 12-03 lamp until the follow-up passes.
+
+## 2026-12-08 Lamps round 2 (P2-1034)
+- Lens glass comes from the baked normal and occlusion, at 0.3 of the plain lens energy. Why: at full energy the night exposure turned every pattern into a white sheet.
+- The CP colonnade lamp is non-metal satin. Why: a metallic finish under the walk's ceiling drew black.
+- lamp_street_pole round 2 (straight Y arms) taken into the library and approved (reader lock OK at the common bar, sheet lamp_street_pole__bake_r2/2026-12-08_head.jpg); it replaces the 2026-12-03 lamp city-wide.
+- cp_colonnade_lamp stops after two blocked rounds (P2-1011, P2-1034; the two-round rule). Its 4 rows at 3 m (bolts and bright rim, a deeper proud cage, a less uniform lit dome, cable and soot ring) move to the CP trial kit, where the lamp hangs; it stays unplaced until then.
