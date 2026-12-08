@@ -2,6 +2,25 @@
 
 Updated 2026-12-08 when the session log passed 15 MB. Copy everything inside the box below into `/goal` in a fresh session. Keep this file current: update it at every pause or mode switch.
 
+## Short goal (under 4000 characters, owner 2026-12-08)
+
+```
+Kalesh: build the living world by the FOUR PHASE WORLD PLAN, unattended, following CLAUDE.md (Modes is the source of truth: TWO BUILDERS AT A TIME is ON: world lane in the main checkout, Blender lane in .worktrees/blender, CP trial paused). Where the last session stopped: harness/design/GOAL_PROMPT.md.
+
+Start: task.mjs status; git status --short in main, .worktrees/lane2, .worktrees/blender; agents.mjs list (clear old rows); task.mjs inbox. Record Anmol's messages first. An open REPLAN goes to the planner first.
+
+Resume first from their branches if not reported: P2-1033 (band ground step, main checkout) and P2-852 (signal and signs, Blender lane). P2-1022 parked: do not start. Ignore RESUME P2-1010.
+
+World lane next: P2-1040, P2-1044 (prio 3), P2-688 haze (scope to the far horizon, prove the 18 golden frames unchanged), then task.mjs next --lane world (people around the player after P2-1016, cost pass, common-level check per district). Timing tasks (P2-1036, P2-1026, P2-1027) only in a quiet window, one at a time.
+Blender lane next: task.mjs next --lane blender (bus stop, bins, railings, parked two-wheelers, trees, more K2 kit pieces).
+
+Bars: whole map right from a car, the air and on foot at 10 m; hero streets at 3 m. Readers judge two bars: Delhi enough vs the dated photo, finished enough vs Watch Dogs 2 or GTA V quality (not style), with a "finish:" row. Nothing on the golden street changes before the owner's yes on the CP side by side: a kind that stands there goes to heroHeld in props_baked.json. Far views: read the shots, A/B the far parts before blaming one.
+
+How to work: builders Opus, 90 min time-box, task.mjs brief pasted unchanged with its real stamp line; agents.mjs set at spawn, clear at merge; two builders never touch the same files; never mcp__blender from the world lane. Assets: look-dev first, wear baked in from CC0 or CC-BY, real model before a script, code only places. One Sonnet reader per up to 3 sheets before approving a kind; each sheet in its own folder; never overwrite an approved kind's reader.json; the orchestrator runs intake plus intake.mjs lookdev --date. Full npm test on each branch before merge (main never red); verify --quick on main every 3 or 4 merges on a verify2 snapshot. At most two follow-up rounds per problem, then down the queue with a decisions.md line. Partial merges name their follow-up. One PR per task, merge commit. keepshot and playcopy after visible merges. Never wait for Anmol except a sign-off or look call. No Claude or Anthropic in git. Plain English, no em dashes. Session log over 15 MB: finish in-flight tasks, update GOAL_PROMPT.md, ask for a fresh session. End every turn with node harness/bin/task.mjs gate --final.
+```
+
+## Full goal
+
 ```
 Kalesh: build the living world by the FOUR PHASE WORLD PLAN, unattended, following CLAUDE.md (its Modes section is the source of truth: TWO BUILDERS AT A TIME is ON (Anmol 2026-12-08): the world lane in the main checkout and the Blender lane in .worktrees/blender, the CP trial lane paused; harness/design/audits/2026-12-03_FLOW_AUDIT_AND_WORLD_PLAN.md and 2026-12-03_CITY_PIPELINE_ANALYSIS.md; OWNER_EYE.md "How assets are made"; this file for where the last session stopped).
 
