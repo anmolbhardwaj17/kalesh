@@ -1614,3 +1614,8 @@ Decision: the intake writes a Blender-made model as `<kind>_baked.glb` next to t
 - Why: rows come from every lane (done --refine, owner notes, the window). A page written in each checkout would conflict at every PR merge; one page beside the data on main cannot drift.
 - Seed: rows R-001 to R-039 as the hand page had them (R-008 closed, by orchestrator). The four gameplay track rows became R-040 to R-043 with sev and class set at the seed (Claude call): minimap shape 10m/shape, search tint 10m/feature, turn card car/missing, HUD look Q1 B 10m/look. The "Not rows" lines became page notes.
 - A row given as "sev|system|where|what" has no class; "sev|system|class|where|what" sets it. Only rows with a class count toward a class fix.
+
+## 2026-12-09 Mission runner in the city: triggers, actors and the retry restore (P2-1066)
+- Decision: the core checks left_area itself against the mission's `area` {block, x, z, r} (the schema refuses a left_area fail without one), and two trigger kinds get_in and get_out are done on the player's mode. Mission vehicles are `actors` in the data, spawned by world_adapter.gd at the start, kept in each checkpoint snapshot and put back (respawned if destroyed) by a retry, removed after a pass or a quit. Every node a mission makes joins the group mission_owned (state().mission.nodes).
+- Restore puts the player's vehicle back with vehicle_core place() and seats the character back the way PlayerMode ends a get in (groups, camera, mode), since PlayerMode has no seat call; on foot it uses put_on_foot or the character's place(). No tile reload.
+- Why: GP-3 asks for a fair instant retry and the core stays pure (tests on a fake world); the seat step lives in the adapter so the gameplay lane does not edit game/characters.

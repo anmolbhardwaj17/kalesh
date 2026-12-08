@@ -1,8 +1,12 @@
-## Autoload Missions (P2-1065 minimum; GAMEPLAY_TRACK.md GP-3 grows it): runs one mission core (mission_core.gd) on the
-## sim clock against the play scene (world_adapter.gd). Its events go to GameEvents; the reward and the best time go
-## to the SaveGame autoload's save, and the pass autosaves through SaveGame (the Saved note shows). A grey column
-## marks the current objective's marker in the world (the look is the HUD and marker tasks' work). state().mission is
-## info(); the debug hook mission() (game/debug/mission_routes.gd) starts one and picks the fail card's choices.
+## Autoload Missions (P2-1065, P2-1066 GAMEPLAY_TRACK.md GP-3): runs one mission core (mission_core.gd) on the sim
+## clock against the play scene (world_adapter.gd). Its events go to GameEvents; the reward and the best time go to the
+## SaveGame autoload's save, and the pass autosaves through SaveGame (the Saved note shows). At the start it spawns the
+## mission's actors (mission vehicles at their places); each objective puts a grey column on its marker and sets the
+## GPS target (game/ui/gps.gd, the route ribbon of the streamed city) to it; a pass or a quit clears the marker, the
+## GPS and the actors. A retry restores the checkpoint at once (no tile reload) and the next tick shows the goal again.
+## state().mission is info(): the core's info plus `route` (the GPS: {on, ok, lengthM, points}) and `nodes` (the
+## live nodes the mission made). The debug hook mission() (game/debug/mission_routes.gd) starts one and picks the fail
+## card's choices.
 extends Node
 
 const Core := preload("res://missions/mission_core.gd")
@@ -45,12 +49,31 @@ func start(id: String) -> Dictionary:
 		c.autosave_fn = Callable(sg, "autosave")
 	c.sink = _on_event
 	core = c
+	(c.adapter as WorldAdapter).spawn_actors(d.get("actors", []))
 	core.start()
 	return {"ok": true, "mission": core.info()}
 
 
 func info() -> Variant:
-	return core.info() if core != null else null
+	if core == null:
+		return null
+	var out: Dictionary = core.info()
+	out["route"] = _route_info()
+	out["nodes"] = (core.adapter as WorldAdapter).owned_nodes()
+	out["snapshot"] = _snapshot_info()
+	return out
+
+
+## The snapshot of the current checkpoint as a retry will restore it: {timer, mode, vehicle: {x, z, h, health}}.
+func _snapshot_info() -> Variant:
+	var s: Dictionary = core._snaps.get(core.checkpoint, {})
+	if s.is_empty():
+		return null
+	var w: Dictionary = s.get("world", {})
+	var v: Variant = w.get("vehicle")
+	return {"timer": snappedf(float(s.timer), 0.01) if float(s.timer) >= 0.0 else null, "mode": str(w.get("mode", "")),
+		"vehicle": {"x": snappedf(float(v.x), 0.01), "z": snappedf(float(v.z), 0.01), "h": snappedf(float(v.h), 0.001),
+			"health": float(v.get("health", -1.0))} if v is Dictionary else null}
 
 
 func retry() -> bool:
@@ -69,7 +92,7 @@ func quit() -> bool:
 	if core == null:
 		return false
 	core.quit()
-	_clear_marker()
+	_end()
 	return true
 
 
@@ -87,8 +110,57 @@ func _on_event(type: String, d: Dictionary) -> void:
 		ev.emit_event(type, d)
 	if type == "mission:objective":
 		_place_marker(d.get("marker"))
+		_set_gps(d.get("marker"))
 	elif type == "mission:done" or type == "mission:quit":
-		_clear_marker()
+		_end()
+
+
+func _end() -> void:
+	_clear_marker()
+	var g := _gps()
+	if g != null:
+		g.clear()
+	if core != null:
+		(core.adapter as WorldAdapter).clear_actors()
+
+
+## The route line of the streamed city (world_stream.gd gps), or null (the course has none).
+func _gps() -> Node:
+	var world := get_tree().get_first_node_in_group("world_stream")
+	var g: Variant = world.get("gps") if world != null and "gps" in world else null
+	return g if g is Node and is_instance_valid(g) else null
+
+
+## Each objective with a marker sets the GPS target to it; one without clears it.
+func _set_gps(m: Variant) -> void:
+	var g := _gps()
+	if g == null or core == null:
+		return
+	var to: Variant = core.adapter.to_world3(m) if m is Dictionary else null
+	if to == null:
+		g.clear()
+	else:
+		g.set_target(to)
+
+
+func _route_info() -> Variant:
+	var g := _gps()
+	if g == null:
+		return null
+	var i: Dictionary = g.info()
+	var r: Variant = i.get("route")
+	if not (r is Dictionary):
+		return {"on": bool(i.on), "ok": false, "lengthM": 0.0, "points": 0}
+	return {"on": bool(i.on), "ok": bool(r.ok), "lengthM": snappedf(float(r.lengthM), 0.1), "points": (r.points as Array).size(),
+		"chevrons": _chevrons(g)}
+
+
+## The chevrons the route ribbon draws now (gps.gd draws 12 vertices a chevron), 0 when hidden.
+static func _chevrons(g: Node) -> int:
+	var rib := g.get_node_or_null("RouteRibbon") as MeshInstance3D
+	if rib == null or rib.mesh == null or not rib.is_visible_in_tree() or rib.mesh.get_surface_count() == 0:
+		return 0
+	return int((rib.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX] as PackedVector3Array).size() / 12)
 
 
 func _place_marker(m: Variant) -> void:
@@ -114,6 +186,7 @@ func _place_marker(m: Variant) -> void:
 	cyl.material = mat
 	var mi := MeshInstance3D.new()
 	mi.name = "MissionMarker"
+	mi.add_to_group(WorldAdapter.OWNED)
 	mi.mesh = cyl
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	scene.add_child(mi)
