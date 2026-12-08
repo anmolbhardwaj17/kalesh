@@ -3022,3 +3022,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-08 11:23 [P2-1042] partial: Wire strip round 3 reader blocks at 10 m (combed curtain, shallow even sag, drops dense on one side); transformer not built; critic rescore not done. Third round on the wires: the rest goes down the queue (P2-1045, priority 3). Forced: the blender lane's chain is open (follow-up P2-1045, lane blender)
 - 2026-12-08 11:23 [P2-966] start (attempt 1): Family kit K2 midrise, pieces 1: upper window bay with chhajja (the most repeated piece)
 - 2026-12-08 11:29 [P2-1046] added: Far landmarks left out of part 2: Safdarjung's Tomb, the Lodhi tombs, Malcha Mahal, the Lal Kot walls, Shiv Murti; stone wear on the frame marks (type landmark)
+- 2026-12-08 11:29 [P2-1046] tagged: lane world, look auto
