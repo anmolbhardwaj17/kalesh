@@ -3149,3 +3149,51 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-09 02:14 [P3-004] skipped: replaced by the gameplay track P2-1071
 - 2026-12-09 02:14 [P4-003] skipped: replaced by the gameplay track P2-1076
 - 2026-12-09 02:14 [P4-004] skipped: replaced by the gameplay track P2-1077
+- 2026-12-09 02:14 [P2-1064] start (attempt 1): Save core and the money ledger: one save with all three leads
+- 2026-12-09 02:22 [P2-1063] done: mass_pieces MultiMeshes made on the worker, a node pool replaces add and free, dead MultiMeshes dropped on a worker: attach and dispose 0 over the 0.4 ms budget (worst 0.139 and 0.152 ms, P2-959 had 8 and 43 over, worst 84 ms); 418 of 655 nodes reused. kit_recipe_drive OK, shots read, 0 console errors. Masses only touch (0 pairs over 5 cm, R-008 closed). check:merge OK. Refine: R-009 grey backs, R-010 rail step at k4_colony_road, R-011 whole-step p99 0.873 held by other systems (window).
+- 2026-12-09 02:22 [P2-959] partial closed: Brought to its bar by P2-1063: kit pieces on every frame mass, 0 laid bays inside a neighbour, mass_pieces 0 step overruns with the node pool; the whole-step p99 is a window line (R-011).
+- 2026-12-09 02:24 promise PR-3 kept: Replaced by the flow reset (decisions.md 2026-12-09 "Flow reset: foundation first, build fast"; owner 9 Dec: "keep things to refine for later but continue work and build faster")
+- 2026-12-09 02:24 promise PR-2 kept: Score gates retired 2026-12-03 (FOUR PHASE WORLD PLAN) and again by the flow reset 2026-12-09. Replaced by the flow reset (decisions.md 2026-12-09 "Flow reset: foundation first, build fast"; owner 9 Dec: "keep things to refine for later but continue work and build faster")
+- 2026-12-09 02:24 promise PR-7 kept: Score gates retired 2026-12-03 (FOUR PHASE WORLD PLAN) and again by the flow reset 2026-12-09. Replaced by the flow reset (decisions.md 2026-12-09 "Flow reset: foundation first, build fast"; owner 9 Dec: "keep things to refine for later but continue work and build faster")
+- 2026-12-09 02:24 promise PR-1 kept (FORCED while tasks were open): Critic sweeps retired 2026-12-03 (FOUR PHASE WORLD PLAN); the refine register and the window replace them. Replaced by the flow reset (decisions.md 2026-12-09 "Flow reset: foundation first, build fast"; owner 9 Dec: "keep things to refine for later but continue work and build faster")
+- 2026-12-09 02:24 added 15 tasks: P2-1078, P2-1079, P2-1080, P2-1081, P2-1082, P2-1083, P2-1084, P2-1085, P2-1086, P2-1087, P2-1088, P2-1089, P2-1090, P2-1091, P2-1092
+- 2026-12-09 02:24 [P2-1078] tagged: lane world, look auto
+- 2026-12-09 02:25 [P2-1079] tagged: lane world, look auto
+- 2026-12-09 02:25 [P2-1080] tagged: lane world, look auto
+- 2026-12-09 02:25 [P2-1081] tagged: lane world, look auto
+- 2026-12-09 02:25 [P2-1082] tagged: lane world, look auto
+- 2026-12-09 02:25 [P2-1083] tagged: lane world, look auto
+- 2026-12-09 02:25 [P2-1084] tagged: lane world, look auto
+- 2026-12-09 02:25 [P2-1085] tagged: lane world, look auto
+- 2026-12-09 02:25 [P2-1086] tagged: lane world, look auto
+- 2026-12-09 02:25 [P2-1087] tagged: lane world, look auto
+- 2026-12-09 02:25 [P2-1088] tagged: lane world, look auto
+- 2026-12-09 02:25 [P2-1089] tagged: lane world, look auto
+- 2026-12-09 02:25 [P2-1090] tagged: lane world, look auto
+- 2026-12-09 02:25 [P2-1091] tagged: lane world, look auto
+- 2026-12-09 02:25 [P2-1092] tagged: lane world, look auto
+- 2026-12-09 02:25 [P2-958] partial closed: Flow reset 2026-12-09: good enough at the common bar; the rest is on the refine register as R-001, R-002 (class fix W1) (harness/design/REFINE.md)
+- 2026-12-09 02:25 [P2-1013] partial closed: Flow reset 2026-12-09: good enough at the common bar; the rest is on the refine register as R-001, R-002 (class fix W1) (harness/design/REFINE.md)
+- 2026-12-09 02:25 [P2-1015] partial closed: Flow reset 2026-12-09: good enough at the common bar; the rest is on the refine register as R-001, R-002 (class fix W1) (harness/design/REFINE.md)
+- 2026-12-09 02:26 [P2-1016] partial closed: Flow reset 2026-12-09: good enough at the common bar; the rest is on the refine register as R-001, R-002 (class fix W1) (harness/design/REFINE.md)
+- 2026-12-09 02:26 [P2-960] partial closed: Flow reset 2026-12-09: good enough at the common bar; the rest is on the refine register as R-005 to R-007 (harness/design/REFINE.md)
+- 2026-12-09 02:26 [P2-475] partial closed: Flow reset 2026-12-09: good enough at the common bar; the rest is on the refine register as R-008, R-011 to R-014 (harness/design/REFINE.md)
+- 2026-12-09 02:26 [P2-1009] partial closed: Flow reset 2026-12-09: good enough at the common bar; the rest is on the refine register as R-008, R-011 to R-014 (harness/design/REFINE.md)
+- 2026-12-09 02:26 [P2-621] partial closed: Flow reset 2026-12-09: good enough at the common bar; the rest is on the refine register as R-008, R-011 to R-014 (harness/design/REFINE.md)
+- 2026-12-09 02:26 [P2-692] partial closed: Flow reset 2026-12-09: good enough at the common bar; the rest is on the refine register as R-008, R-011 to R-014 (harness/design/REFINE.md)
+- 2026-12-09 02:26 [P2-1029] partial closed: Flow reset 2026-12-09: good enough at the common bar; the rest is on the refine register as R-008, R-011 to R-014 (harness/design/REFINE.md)
+- 2026-12-09 02:26 [P2-1019] partial closed: Flow reset 2026-12-09: good enough at the common bar; the rest is on the refine register as R-015, R-017 to R-020 (harness/design/REFINE.md)
+- 2026-12-09 02:26 [P2-555] partial closed: Flow reset 2026-12-09: good enough at the common bar; the rest is on the refine register as R-015, R-017 to R-020 (harness/design/REFINE.md)
+- 2026-12-09 02:26 [P2-1038] partial closed: Flow reset 2026-12-09: good enough at the common bar; the rest is on the refine register as R-015, R-017 to R-020 (harness/design/REFINE.md)
+- 2026-12-09 02:26 [P2-1020] partial closed: Flow reset 2026-12-09: good enough at the common bar; the rest is on the refine register as R-015, R-017 to R-020 (harness/design/REFINE.md)
+- 2026-12-09 02:26 [P2-1028] partial closed: Flow reset 2026-12-09: good enough at the common bar; the rest is on the refine register as R-015, R-017 to R-020 (harness/design/REFINE.md)
+- 2026-12-09 02:26 [P2-1035] partial closed: Flow reset 2026-12-09: good enough at the common bar; the rest is on the refine register as R-015, R-017 to R-020 (harness/design/REFINE.md)
+- 2026-12-09 02:26 [P2-1023] partial closed: Flow reset 2026-12-09: good enough at the common bar; the rest is on the refine register as R-015, R-017 to R-020 (harness/design/REFINE.md)
+- 2026-12-09 02:26 [P2-1033] partial closed: Flow reset 2026-12-09: good enough at the common bar; the rest is on the refine register as R-015, R-017 to R-020 (harness/design/REFINE.md)
+- 2026-12-09 02:26 [P2-1021] partial closed: Flow reset 2026-12-09: good enough at the common bar; the rest is on the refine register as R-016, R-021 to R-024 (harness/design/REFINE.md)
+- 2026-12-09 02:27 [P2-1032] partial closed: Flow reset 2026-12-09: good enough at the common bar; the rest is on the refine register as R-016, R-021 to R-024 (harness/design/REFINE.md)
+- 2026-12-09 02:27 [P2-1037] partial closed: Flow reset 2026-12-09: good enough at the common bar; the rest is on the refine register as R-016, R-021 to R-024 (harness/design/REFINE.md)
+- 2026-12-09 02:27 [P2-688] partial closed: Flow reset 2026-12-09: good enough at the common bar; the rest is on the refine register as R-016, R-021 to R-024 (harness/design/REFINE.md)
+- 2026-12-09 02:27 [P2-476] partial closed: Flow reset 2026-12-09: good enough at the common bar; the rest is on the refine register as R-016, R-021 to R-024 (harness/design/REFINE.md)
+- 2026-12-09 02:27 [P2-1043] partial closed: Flow reset 2026-12-09: good enough at the common bar; the rest is on the refine register as R-016, R-021 to R-024 (harness/design/REFINE.md)
+- 2026-12-09 02:27 [P2-1044] partial closed: Flow reset 2026-12-09: good enough at the common bar; the rest is on the refine register as R-016, R-021 to R-024 (harness/design/REFINE.md)
