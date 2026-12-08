@@ -3,8 +3,8 @@
 // kind's own intake report is left alone (the verdict goes into the bake's bake.json). A baked model enters the game
 // only through `node tools/assets/intake.mjs <glb> --kind <kind> ...`.
 import fs from 'node:fs';
-import { FILES, measureModel, colourInputs, wearRanges } from './intake.mjs';
-import { judgeIntake } from './intake_lib.mjs';
+import { FILES, measureModel, colourInputs, wearRanges, surfaceSets } from './intake.mjs';
+import { judgeIntake, tilingOfGlb, classLines } from './intake_lib.mjs';
 
 const readJ = (f, d) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return d; } };
 
@@ -28,6 +28,8 @@ export async function intakeVerdict(kindId, glb, source = {}) {
   const colour = colourInputs();
   // (P2-1004) the wear states beside the bake are what the game draws: judged too
   const wear = await wearRanges(glb, kindId);
-  const v = judgeIntake(kind, measure, { meta, materialIds, sizes, credits, materials: colour.materials, exceptions: colour.exceptions, wearRanges: wear });
-  return { ok: v.ok, reasons: v.reasons, warnings: v.warnings, checks: v.checks, measured: v.measured, engine: measure.engine || null };
+  // (P2-1055) the tiling slots judged against their library surface set
+  measure.tiling = tilingOfGlb(fs.readFileSync(glb));
+  const v = judgeIntake(kind, measure, { meta, materialIds, sizes, credits, materials: colour.materials, exceptions: colour.exceptions, wearRanges: wear, surfaceSets: surfaceSets() });
+  return { ok: v.ok, reasons: v.reasons, warnings: v.warnings, checks: v.checks, measured: v.measured, engine: measure.engine || null, classes: classLines(v.summary, v.summary?.texelClasses) };
 }

@@ -114,6 +114,78 @@ def uv_area(me, layer):
     return a
 
 
+def tiling_slots():
+    """(P2-1055) {slot name: row} of the job's tiling slots (blender_bake.mjs tilingJob)."""
+    return {r["slot"]: r for r in (JOB.get("tiling") or [])}
+
+
+def tile_mask(ob):
+    """Per polygon: True where the face's slot keeps a library tiling material (P2-1055)."""
+    tl = tiling_slots()
+    names = [s.material.name if s.material else "" for s in ob.material_slots]
+    return np.array([bool(names) and names[min(p.material_index, len(names) - 1)] in tl for p in ob.data.polygons], dtype=bool)
+
+
+def area_faces(ob, mask=None):
+    """World area of an object's faces (those under `mask` when given)."""
+    k = abs(ob.matrix_world.determinant()) ** (2.0 / 3.0)
+    return sum(p.area for i, p in enumerate(ob.data.polygons) if mask is None or mask[i]) * k
+
+
+def uv_area_faces(me, layer, mask=None):
+    uv = me.uv_layers[layer].data
+    a = 0.0
+    for i, p in enumerate(me.polygons):
+        if mask is not None and not mask[i]:
+            continue
+        pts = [uv[j].uv for j in p.loop_indices]
+        for k in range(1, len(pts) - 1):
+            u = pts[k] - pts[0]
+            v = pts[k + 1] - pts[0]
+            a += 0.5 * abs(u.x * v.y - u.y * v.x)
+    return a
+
+
+def tile_uv(ob):
+    """(P2-1055) The tile UV of the tiling faces: box projected in world metres over the set's tile (the face's
+    dominant axis picks the plane: a top or soffit by x and y, a side by its run and z), written into the second UV
+    map (the old `source_uv` renamed `tile`, glTF TEXCOORD_1; a mesh with no source UV gets a new `tile` map). The
+    other faces keep their source UV there. Returns the tiling faces' world area."""
+    tl = tiling_slots()
+    me = ob.data
+    if "source_uv" in me.uv_layers:
+        layer = me.uv_layers["source_uv"]
+        layer.name = "tile"
+    elif "tile" in me.uv_layers:
+        layer = me.uv_layers["tile"]
+    else:
+        layer = me.uv_layers.new(name="tile")
+    names = [s.material.name if s.material else "" for s in ob.material_slots]
+    mw = ob.matrix_world
+    rot = mw.to_3x3()
+    area = 0.0
+    for p in me.polygons:
+        name = names[min(p.material_index, len(names) - 1)] if names else ""
+        if name not in tl:
+            continue
+        t = float(tl[name]["tile_m"])
+        n = rot @ p.normal
+        ax = max(range(3), key=lambda k: abs(n[k]))
+        for li in p.loop_indices:
+            w = mw @ me.vertices[me.loops[li].vertex_index].co
+            if ax == 2:
+                u, v = w.x, w.y
+            elif ax == 0:
+                u, v = w.y, w.z
+            else:
+                u, v = w.x, w.z
+            layer.data[li].uv = (u / t, v / t)
+        area += p.area * abs(mw.determinant()) ** (2.0 / 3.0)
+    me.uv_layers.active = me.uv_layers["bake"]
+    me.uv_layers["bake"].active_render = True
+    return area
+
+
 def new_uv_first(me):
     """Makes the first UV map `bake` (the unwrap overwrites it) and keeps a copy of its old content as `source_uv`.
     (Removing a UV map and adding new ones crashes Cycles 5.0's mesh sync at bake time; renaming does not.)"""
@@ -346,7 +418,19 @@ def unwrap(lods, margin):
         base = base or s
         uv = np.empty(len(me.uv_layers["bake"].data) * 2, dtype=np.float32)
         me.uv_layers["bake"].data.foreach_get("uv", uv)
-        me.uv_layers["bake"].data.foreach_set("uv", uv * (s / base))
+        uv = uv * (s / base)
+        # (P2-1055) a tiling face's islands at TILE_DENSITY: only its occlusion and normal go on the atlas (its grain
+        # is the library set's); scaled about the origin, so its islands part from the unique faces' at the slot edge
+        if tiling_slots():
+            fm = tile_mask(ob)
+            lm = np.zeros(len(me.loops), dtype=bool)
+            for i, p in enumerate(me.polygons):
+                if fm[i]:
+                    lm[p.loop_start:p.loop_start + p.loop_total] = True
+            uv = uv.reshape(-1, 2)
+            uv[lm] *= float(JOB.get("tile_density", 0.125))
+            uv = uv.reshape(-1)
+        me.uv_layers["bake"].data.foreach_set("uv", uv)
     return info
 
 
@@ -365,15 +449,22 @@ def pack_to_density(lods, lod0s, ppm, gap_px, max_size=2048):
     islands `gap_px` pixels apart at that side (a gap in pixels, not a fraction: many small islands at a fixed fraction
     waste most of a big atlas); at `max_size` it keeps what that side gives (the intake judges it). Returns (size,
     world area, LOD0 UV area)."""
-    a3 = sum(area_of(o) for o in lod0s)
+    # (P2-1055) the texel of the unique faces only: a tiling slot's islands hold its occlusion and normal at
+    # TILE_DENSITY and count at that share toward the start side
+    masks = {o.name: (~tile_mask(o) if tiling_slots() else None) for o in lod0s}
+    a3 = sum(area_faces(o, masks[o.name]) for o in lod0s)
+    td = float(JOB.get("tile_density", 0.125))
+    at = sum(area_faces(o, ~masks[o.name]) for o in lod0s) if tiling_slots() else 0.0
+    if a3 <= 0:
+        raise Refuse("no unique face on LOD0: every face is a tiling slot")
     # start at the side LOD0 needs at 60 percent fill: a prop of many small parts (a handcart's spokes) packed at 256 px
     # with an 8 px gap is all margin, and the packer then scales every island to nothing (P2-826)
     size = 256
-    while size < max_size and size < ppm * math.sqrt(a3 / 0.6):
+    while size < max_size and size < ppm * math.sqrt((a3 + at * td * td) / 0.6):
         size *= 2
     while True:
         pack(lods, gap_px / size)
-        a2 = sum(uv_area(o.data, "bake") for o in lod0s)
+        a2 = sum(uv_area_faces(o.data, "bake", masks[o.name]) for o in lod0s)
         if a2 > 0 and (ppm * math.sqrt(a3 / a2) <= size or size >= max_size):
             return size, a3, a2
         if size >= max_size:
@@ -716,6 +807,23 @@ def main():
     # P2-1007 the gap was 8 px at a 4096 bake, which the 2048 cap halved to 4.
     size, a3, a2 = pack_to_density(lods, lod0s, ppm, float(JOB.get("gap_px", 6)), int(JOB.get("max_size", 2048)))
     texel = size * math.sqrt(a2 / a3)
+    # (P2-1055) the classes: the unique atlas over its faces, each tiling slot by its set with its baked maps' texel
+    classes = None
+    if tiling_slots():
+        rows = []
+        for slot, r in tiling_slots().items():
+            ta = 0.0
+            tu = 0.0
+            for o in lod0s:
+                names = [x.material.name if x.material else "" for x in o.material_slots]
+                m = np.array([bool(names) and names[min(p.material_index, len(names) - 1)] == slot for p in o.data.polygons], dtype=bool)
+                ta += area_faces(o, m)
+                tu += uv_area_faces(o.data, "bake", m)
+            rows.append({"slot": slot, "set": r["set"], "tile_m": r["tile_m"], "px_per_m": r["px_per_m"], "area": round(ta, 4),
+                         "texel": round(size * math.sqrt(tu / ta), 1) if ta > 0 else 0})
+        classes = {"unique": {"texel": round(texel, 1), "area": round(a3, 4)}, "tiling": rows}
+        for o in lods:
+            tile_uv(o)
 
     lo, hi = bbox(lods)
     cage = float(JOB.get("cage_m", 0.02))
@@ -836,10 +944,16 @@ def main():
         bsdf.inputs["Metallic"].default_value = 0.0
         uvn = node(nt, "ShaderNodeUVMap", (-700, 0))
         uvn.uv_map = "bake"
-        ta = node(nt, "ShaderNodeTexImage", (-300, 300))
-        ta.image = disk["albedo"]
-        nt.links.new(uvn.outputs["UV"], ta.inputs["Vector"])
-        nt.links.new(ta.outputs["Color"], bsdf.inputs["Base Color"])
+        tr = tiling_slots().get(m.name)
+        if tr is not None:
+            # (P2-1055) a tiling slot: the set draws its colour in the game (by the glb's extras); here its mean
+            ml = tr.get("mean_lin") or [0.18, 0.18, 0.18]
+            bsdf.inputs["Base Color"].default_value = (ml[0], ml[1], ml[2], 1.0)
+        else:
+            ta = node(nt, "ShaderNodeTexImage", (-300, 300))
+            ta.image = disk["albedo"]
+            nt.links.new(uvn.outputs["UV"], ta.inputs["Vector"])
+            nt.links.new(ta.outputs["Color"], bsdf.inputs["Base Color"])
         tn = node(nt, "ShaderNodeTexImage", (-300, -100))
         tn.image = disk["normal"]
         nt.links.new(uvn.outputs["UV"], tn.inputs["Vector"])
@@ -886,7 +1000,7 @@ def main():
         "worldArea": round(a3, 5), "uvFraction": round(a2, 4), "highTris": high_tris, "lowTris": low_tris,
         "lods": [o.name for o in lods], "albedoFrom": albedo_from, "bounds": {"min": lo, "max": hi},
         "blender": bpy.app.version_string, "samples": sc.cycles.samples, "wear": wear_files, "bevel": bevel_info,
-        "unwrap": unwrap_info, "lodDensity": LOD_DENSITY,
+        "unwrap": unwrap_info, "lodDensity": LOD_DENSITY, "classes": classes,
     })
 
 

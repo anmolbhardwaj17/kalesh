@@ -73,7 +73,10 @@ export function summarize(m) {
   const size = has ? hi.map((h, k) => +(h - lo[k]).toFixed(4)) : [0, 0, 0];
   const surfaces = lod0.flatMap((v) => v.surfaces || []);
   const materials = [...new Set(visible.flatMap((v) => (v.surfaces || []).map((s) => s.material)))];
-  const textured = surfaces.filter((s) => Array.isArray(s.tex) && s.tex.length === 2 && s.worldArea > 0);
+  // (P2-1055) surface classes: a slot the glb names as tiling (m.tiling, from tilingOfGlb) draws a library surface set
+  // by its tile UV (UV2) and is judged on its own; every other textured surface is the unique atlas
+  const tiling = m.tiling || {};
+  const textured = surfaces.filter((s) => !tiling[s.material] && Array.isArray(s.tex) && s.tex.length === 2 && s.worldArea > 0);
   let texel = 'procedural';
   let texelMin = null;
   if (textured.length) {
@@ -83,11 +86,22 @@ export function summarize(m) {
     texelMin = Math.round(Math.min(...textured.map((s) => Math.sqrt((s.uvArea * s.tex[0] * s.tex[1]) / s.worldArea))));
   }
   const front = (m.markers || []).find((k) => /^front$|_front$/i.test(k.name)) || null;
+  const tiled = [];
+  for (const [slot, t] of Object.entries(tiling)) {
+    const sf = surfaces.filter((x) => x.material === slot && x.worldArea > 0);
+    const area = sf.reduce((a, x) => a + x.worldArea, 0);
+    const uv2 = sf.reduce((a, x) => a + (x.uv2Area || 0), 0);
+    // repeats of the tile a metre, from the tile UV over the surface (0 when it has none)
+    const perM = area > 0 ? Math.sqrt(uv2 / area) : 0;
+    tiled.push({ slot, set: t.set || null, tileM: t.tile_m ?? null, area: +area.toFixed(4), repeatsPerM: +perM.toFixed(4) });
+  }
+  const uniqueArea = textured.reduce((a, x) => a + x.worldArea, 0);
   return {
     tris, present, lodNames: visible.map((v) => v.name), collision, materials,
     size: { x: size[0], y: size[1], z: size[2], height: size[1], footprint: Math.max(size[0], size[2]) },
     bounds: has ? { min: lo, max: hi } : null,
     texelDensity: texel, texelMin, noUv: surfaces.filter((s) => s.hasUv === false).length,
+    classes: { unique: { texel, area: +uniqueArea.toFixed(4) }, tiling: tiled },
     mirrored: (m.meshes || []).filter((v) => v.det < 0).map((v) => v.name),
     front: front ? front.pos : null,
   };
@@ -110,6 +124,73 @@ export function parseMap(text) {
     out[m[1].trim()] = m[2];
   }
   return out;
+}
+
+/**
+ * (P2-1055) The tiling slots a .glb names: material extras `kalesh_tiling` {set, tile_m} written by
+ * tools/assets/blender_bake.mjs on the slots that draw a library surface set by their tile UV (TEXCOORD_1) beside the
+ * unique atlas. Returns {slot name: {set, tile_m}} ({} when none or not a glb). Reads only the JSON chunk. Pure.
+ */
+export function tilingOfGlb(buf) {
+  try {
+    const b = Buffer.isBuffer(buf) ? buf : Buffer.from(buf);
+    if (b.length < 20 || b.toString('ascii', 0, 4) !== 'glTF' || b.toString('ascii', 16, 20) !== 'JSON') return {};
+    const json = JSON.parse(b.toString('utf8', 20, 20 + b.readUInt32LE(12)));
+    const out = {};
+    for (const mt of json.materials || []) {
+      const t = mt?.extras?.kalesh_tiling;
+      if (t && typeof t.set === 'string' && mt.name) out[mt.name] = { set: t.set, tile_m: Number(t.tile_m) || null };
+    }
+    return out;
+  } catch { return {}; }
+}
+
+/** Texel tolerance of a tiling slot against its library set (P2-1055): the set drawn within 10 percent of its own px
+ * a metre, either way (under it the scan is stretched, over it the tile repeats small: bricks and slats shrink). */
+export const TILE_TOL = 0.1;
+
+/**
+ * (P2-1055) The texel judgement per surface class. `s` summarize's output, `spec` the kind's spec, `sets` {set id:
+ * {px_per_m, tile_m}} (the library's surface sets, game/assets/surfaces/<id>/set.json). Returns {unique: [why],
+ * tiling: [{slot, set, texel, library, ok, why}]}. Unique surfaces against the kind's spec (90 percent), each tiling
+ * slot against its set's own texel (TILE_TOL) and the set against the spec. Pure.
+ */
+export function texelClasses(s, spec, sets = {}) {
+  const unique = [];
+  if (typeof s.texelDensity === 'number' && spec.texelDensity && s.texelDensity < spec.texelDensity * 0.9) {
+    unique.push(`texel density ${s.texelDensity} px/m over level 0${s.classes?.tiling?.length ? ' (unique class)' : ''}, the spec wants ${spec.texelDensity} (at least ${Math.round(spec.texelDensity * 0.9)})`);
+  }
+  const tiling = (s.classes?.tiling || []).map((t) => {
+    const why = [];
+    const set = sets?.[t.set];
+    const ppm = set ? (Array.isArray(set.px_per_m) ? Math.min(...set.px_per_m) : Number(set.px_per_m)) : null;
+    const tileM = set ? Number(set.tile_m) : null;
+    let texel = null;
+    if (!set || !ppm || !tileM) why.push(`${t.slot}: the surface set "${t.set}" is not in the library (game/assets/surfaces/<id>/set.json with px_per_m and tile_m)`);
+    else {
+      if (!t.repeatsPerM) why.push(`${t.slot}: no tile UV (UV2) on the slot: the set has nothing to draw by`);
+      else {
+        // the set's px over one tile, times the tiles a metre the surface carries
+        texel = Math.round(ppm * tileM * t.repeatsPerM);
+        if (texel < ppm * (1 - TILE_TOL)) why.push(`${t.slot}: ${t.set} drawn at ${texel} px/m, under its own ${ppm} px/m (the tile UV stretches it: ${fmt(1 / t.repeatsPerM)} m a repeat, the set is ${fmt(tileM)} m)`);
+        if (texel > ppm * (1 + TILE_TOL)) why.push(`${t.slot}: ${t.set} drawn at ${texel} px/m, over its own ${ppm} px/m (the tile repeats small: ${fmt(1 / t.repeatsPerM)} m a repeat, the set is ${fmt(tileM)} m)`);
+      }
+      if (spec.texelDensity && ppm < spec.texelDensity * 0.9) why.push(`${t.slot}: the set ${t.set} holds ${ppm} px/m, the spec wants ${spec.texelDensity}`);
+    }
+    return { slot: t.slot, set: t.set, area: t.area, texel, library: ppm, ok: why.length === 0, why };
+  });
+  return { unique, tiling };
+}
+
+/** One line per surface class (P2-1055): what the intake and the bake print. */
+export function classLines(s, tl = null) {
+  const c = s?.classes;
+  if (!c) return [];
+  const lines = [`class unique  ${c.unique.texel} px/m over ${fmt(c.unique.area)} m2 (the atlas, against the kind's spec)`];
+  for (const t of tl?.tiling || c.tiling.map((x) => ({ ...x, texel: null, library: null, ok: null }))) {
+    lines.push(`class tiling  ${t.slot}: ${t.set}, ${t.texel ?? '?'} px/m against the set's ${t.library ?? '?'} over ${fmt(t.area)} m2${t.ok === false ? ' FAIL' : ''}`);
+  }
+  return lines;
 }
 
 /** The parts spec of vehicle kinds (P2-115). Empty until it lands; the intake then names it as not checked. */
@@ -196,7 +277,7 @@ export function licenceCheck(kind, { licence, source, url, blockout = false }, {
  * harness/data/asset_sizes.json. Returns {ok, reasons, warnings, checks: [{check, ok, value, limit, why}], measured,
  * summary, source}. A reason starts with its check name.
  */
-export function judgeIntake(kind, measure, { meta = {}, map = {}, materialIds = null, sizes = null, credits = null, materials = null, exceptions = [], wearRanges = [] } = {}) {
+export function judgeIntake(kind, measure, { meta = {}, map = {}, materialIds = null, sizes = null, credits = null, materials = null, exceptions = [], wearRanges = [], surfaceSets = {} } = {}) {
   const checks = [];
   const warnings = [];
   const row = (check, ok, value, limit, why = []) => checks.push({ check, ok, value, limit, why });
@@ -226,11 +307,16 @@ export function judgeIntake(kind, measure, { meta = {}, map = {}, materialIds = 
   row('triangles', triWhy.length === 0, s.tris, want, triWhy);
 
   // texel density
-  const tWhy = [];
-  if (typeof s.texelDensity === 'number' && spec.texelDensity && s.texelDensity < spec.texelDensity * 0.9) tWhy.push(`texel density ${s.texelDensity} px/m over level 0, the spec wants ${spec.texelDensity} (at least ${Math.round(spec.texelDensity * 0.9)})`);
+  // (P2-1055) per surface class: the unique atlas against the spec, each tiling slot against its library set
+  const tc = texelClasses(s, spec, surfaceSets);
+  const tWhy = tc.unique;
   if (s.texelDensity === 'procedural') warnings.push('texel: no embedded texture; the library materials the slots map to decide the detail');
   if (s.noUv) warnings.push(`texel: ${s.noUv} surface(s) of level 0 have no UVs (only world-projected library materials work on them)`);
   row('texel', tWhy.length === 0, s.texelDensity, spec.texelDensity, tWhy);
+  if (tc.tiling.length) {
+    row('texel_tiling', tc.tiling.every((t) => t.ok), tc.tiling.map(({ slot, set, texel, library }) => ({ slot, set, texel, library })), `each tiling slot within ${TILE_TOL * 100} percent of its set's own px a metre`, tc.tiling.flatMap((t) => t.why));
+  }
+  s.texelClasses = tc;
 
   // material slots
   const mWhy = [];
