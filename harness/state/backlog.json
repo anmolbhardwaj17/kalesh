@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-08T01:22:08.124Z",
+  "updated": "2026-12-08T01:24:33.463Z",
   "phases": [
     {
       "id": "P0",
@@ -37086,6 +37086,30 @@
       "created": "2026-12-08T00:26:36.158Z",
       "type": "bug",
       "lane": "world"
+    },
+    {
+      "id": "P2-1036",
+      "phase": "P2",
+      "title": "Quiet window load check: a fresh snapshot's first verify --quick has every load under 9 s",
+      "desc": "P2-1029 follow-up. The boot store warm-up (warmstores.mjs in snapshot.mjs and playcopy.mjs) is merged, but no load time could be judged: every run shared the machine with a second builder (load 6 to 43). Run once with no builder and no other heavy run (both heavy lock slots free, load under 4): node harness/bin/snapshot.mjs <main sha> --name verify2, then verify --quick there, and print every load time with its load. If a load is still over 9 s, name the part that pays it (bootcost) and fix it. Optional: snapinputs.mjs keeps unchanged baked/lib files instead of recloning them (374 MB), so the file cache stays warm.",
+      "accept": [
+        "verify --quick on a fresh snapshot: every load under 9 s on its first run, load under 4 printed",
+        "If over: the part named with its ms and fixed, then the same run again",
+        "Unit tests (vitest) cover the logic including the refusal and edge cases; a test that touches harness state runs on a scratch HARNESS_ROOT copy (HARNESS_STATE=local), never on the real state",
+        "docs/ARCHITECTURE.md and the READ_MAP area say what was added, and a one-line gotcha is in harness/state/knowledge/<area>.md",
+        "The command has a --help line or a usage line in its header, and a wrong flag prints it and exits non-zero"
+      ],
+      "deps": [
+        "P2-1029"
+      ],
+      "agent": "builder",
+      "priority": 3,
+      "kind": "bug",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-08T01:24:33.463Z",
+      "type": "tooling"
     }
   ]
 }
