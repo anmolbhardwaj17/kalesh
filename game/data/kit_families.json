@@ -1,0 +1,198 @@
+{
+ "_doc": "The kit rows of the nine families for the map scale kit recipe (P2-959, game/world/kits/kit_recipe.gd). Written by node tools/bake/areas/families.mjs --write from harness/data/areas/families.json and palette.json: do not edit by hand. state blockout: the code kits of stand_in lay every piece; state made: a slot whose piece has its Blender model in game/assets/library/<id>/ lays that model, the rest keep the stand-in.",
+ "version": 1,
+ "families": {
+  "K1": {
+   "state": "blockout",
+   "asset_set": null,
+   "stand_in": ["bazaar", "gali", "hardware"],
+   "storey_m": 3.3,
+   "ground_storey_m": 4.5,
+   "parapet_m": 1,
+   "pieces": {
+    "gf_shop": "k1_shop_bay",
+    "gf_plain": "k1_haveli_door",
+    "up_window": "k1_window_bay",
+    "up_balcony": "k1_balcony_bay",
+    "corner": "k1_corner",
+    "parapet": "k1_parapet",
+    "roof_room": "k1_mumty",
+    "entry": "k1_katra_gate"
+   },
+   "walls": [
+    ["#e8dcc0", 0.18],
+    ["#d9c8a6", 0.14],
+    ["#d7a9a0", 0.12],
+    ["#bd7563", 0.1],
+    ["#8fa8bd", 0.1],
+    ["#a9bba0", 0.1],
+    ["#c79a45", 0.08],
+    ["#6f94c4", 0.06],
+    ["#8b5e45", 0.06],
+    ["#3f8f8c", 0.06]
+   ]
+  },
+  "K2": {
+   "state": "blockout",
+   "asset_set": null,
+   "stand_in": ["bazaar", "office", "market", "hotel"],
+   "storey_m": 3.2,
+   "ground_storey_m": 4,
+   "parapet_m": 1.1,
+   "pieces": {
+    "gf_shop": "k2_shop_front",
+    "gf_plain": "k2_ground_plain",
+    "up_window": "k2_window_bay",
+    "up_balcony": "k2_balcony_bay",
+    "corner": "k2_corner",
+    "parapet": "k2_parapet",
+    "roof_room": "k2_roof_room",
+    "entry": "k2_stair_door"
+   },
+   "walls": [
+    ["#e8dcc0", 0.2],
+    ["#9a9a96", 0.18],
+    ["#ece8dc", 0.14],
+    ["#d98fa0", 0.1],
+    ["#e2c04f", 0.1],
+    ["#6f94c4", 0.08],
+    ["#a58b6a", 0.1],
+    ["#b84a3c", 0.05],
+    ["#d7a9a0", 0.05]
+   ]
+  },
+  "K3": {
+   "state": "blockout",
+   "asset_set": null,
+   "stand_in": ["office"],
+   "storey_m": 3.6,
+   "ground_storey_m": 4.5,
+   "parapet_m": 1,
+   "pieces": {
+    "gf_shop": "k3_ground_glass",
+    "gf_plain": "k3_ground_plain",
+    "up_window": "k3_window_band",
+    "up_balcony": "k3_sunshade_bay",
+    "corner": "k3_stair_core",
+    "parapet": "k3_parapet",
+    "roof_room": "k3_plant_room",
+    "entry": "k3_porch_gate"
+   },
+   "walls": [["#9a9a96", 0.3], ["#a58b6a", 0.2], ["#b9683a", 0.15], ["#e8dcc0", 0.15], ["#c9a974", 0.1], ["#ece8dc", 0.1]]
+  },
+  "K4": {
+   "state": "blockout",
+   "asset_set": null,
+   "stand_in": ["gali", "office"],
+   "storey_m": 3,
+   "ground_storey_m": 3.1,
+   "parapet_m": 0.95,
+   "pieces": {
+    "gf_shop": "k4_front_yard_gate",
+    "gf_plain": "k4_ground_flat",
+    "up_window": "k4_window_bay",
+    "up_balcony": "k4_balcony_bay",
+    "corner": "k4_end_wall",
+    "parapet": "k4_parapet",
+    "roof_room": "k4_tank_stand",
+    "entry": "k4_stair_core"
+   },
+   "walls": [["#e6d79a", 0.25], ["#e8dcc0", 0.25], ["#ece8dc", 0.15], ["#d7a9a0", 0.15], ["#a58b6a", 0.1], ["#8b5e45", 0.1]]
+  },
+  "K5": {
+   "state": "blockout",
+   "asset_set": null,
+   "stand_in": ["lutyens"],
+   "storey_m": 4.5,
+   "ground_storey_m": 5,
+   "parapet_m": 0.9,
+   "pieces": {
+    "gf_shop": "k5_guard_hut",
+    "gf_plain": "k5_wall_run",
+    "up_window": "k5_bungalow_bay",
+    "up_balcony": "k5_veranda_bay",
+    "corner": "k5_gate_pier",
+    "parapet": "k5_parapet",
+    "roof_room": "k5_roof_feature",
+    "entry": "k5_gate"
+   },
+   "walls": [["#ece8dc", 0.35], ["#e8dcc0", 0.2], ["#d9c8a6", 0.15], ["#c9a974", 0.15], ["#a4533b", 0.1], ["#d8cfb8", 0.05]]
+  },
+  "K6": {
+   "state": "blockout",
+   "asset_set": null,
+   "stand_in": ["colonnade", "office", "bazaar"],
+   "storey_m": 4.2,
+   "ground_storey_m": 5,
+   "parapet_m": 1.2,
+   "pieces": {
+    "gf_shop": "k6_colonnade_shop",
+    "gf_plain": "k6_colonnade_bay",
+    "up_window": "k6_upper_window",
+    "up_balcony": "k6_upper_terrace",
+    "corner": "k6_block_end",
+    "parapet": "k6_balustrade",
+    "roof_room": "k6_roof_hoarding",
+    "entry": "k6_passage_arch"
+   },
+   "walls": [["#ece8dc", 0.6], ["#e8dcc0", 0.3], ["#8a4a3a", 0.1]]
+  },
+  "K7": {
+   "state": "blockout",
+   "asset_set": null,
+   "stand_in": ["office"],
+   "storey_m": 4,
+   "ground_storey_m": 6,
+   "parapet_m": 3,
+   "pieces": {
+    "gf_shop": "k7_retail_glass",
+    "gf_plain": "k7_podium_panel",
+    "up_window": "k7_curtain_wall",
+    "up_balcony": "k7_spandrel_bay",
+    "corner": "k7_corner_fin",
+    "parapet": "k7_crown",
+    "roof_room": "k7_plant_screen",
+    "entry": "k7_porte_cochere"
+   },
+   "walls": [["#6f8794", 0.45], ["#9a9a96", 0.25], ["#d8cfb8", 0.15], ["#ece8dc", 0.15]]
+  },
+  "K8": {
+   "state": "blockout",
+   "asset_set": null,
+   "stand_in": ["gali", "hardware"],
+   "storey_m": 3,
+   "ground_storey_m": 3.4,
+   "parapet_m": 0.8,
+   "pieces": {
+    "gf_shop": "k8_shop_room",
+    "gf_plain": "k8_ground_room",
+    "up_window": "k8_window_bay",
+    "up_balcony": "k8_balcony_bay",
+    "corner": "k8_column_edge",
+    "parapet": "k8_parapet",
+    "roof_room": "k8_roof_shed",
+    "entry": "k8_lane_door"
+   },
+   "walls": [["#b9683a", 0.3], ["#8b5e45", 0.15], ["#9a9a96", 0.15], ["#d98fa0", 0.1], ["#6f94c4", 0.1], ["#a9bba0", 0.1], ["#e8dcc0", 0.1]]
+  },
+  "K9": {
+   "state": "blockout",
+   "asset_set": null,
+   "stand_in": ["hardware", "office"],
+   "storey_m": 4.5,
+   "ground_storey_m": 5,
+   "parapet_m": 1.8,
+   "pieces": {
+    "gf_shop": "k9_ticket_kiosk",
+    "gf_plain": "k9_wall_run",
+    "up_window": "k9_arcade_niche",
+    "up_balcony": "k9_jharokha",
+    "corner": "k9_bastion",
+    "parapet": "k9_merlons",
+    "roof_room": "k9_chhatri",
+    "entry": "k9_gateway"
+   },
+   "walls": [["#a4533b", 0.4], ["#c9a974", 0.2], ["#d8cfb8", 0.15], ["#a58b6a", 0.15], ["#d9c8a6", 0.1]]
+  }
+ }
+}

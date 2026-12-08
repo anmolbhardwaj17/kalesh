@@ -162,3 +162,46 @@ export function baseColourOk(hex: string): boolean {
     return v >= 30 && v <= 240;
   });
 }
+
+/** The game's copy of the kit rows (P2-959): what the map scale kit recipe (game/world/kits/kit_recipe.gd) reads. */
+export const KIT_GAME_FILE = 'game/data/kit_families.json';
+export interface KitGameRow {
+  state: (typeof KIT_STATES)[number];
+  asset_set: string | null;
+  stand_in: string[];
+  storey_m: number;
+  ground_storey_m: number;
+  parapet_m: number;
+  /** slot -> the family's piece id (its Blender model in game/assets/library/<id>/ once made) */
+  pieces: Record<string, string>;
+  /** the wall colours: [#rrggbb, share], shares summing to 1 */
+  walls: [string, number][];
+}
+
+/**
+ * The kit rows the game reads, from families.json and the palette (written by families.mjs --write next to the
+ * sheets). One family row of families.json (kit.state, kit.asset_set) is all a swap from blockout to a made kit
+ * changes here: every other family's row stays byte for byte the same.
+ */
+export function kitGameRows(doc: Pick<FamiliesDoc, 'families'>, palette: Record<string, string>): { _doc: string; version: number; families: Record<string, KitGameRow> } {
+  const families: Record<string, KitGameRow> = {};
+  for (const id of FAMILY_IDS) {
+    const f = doc.families[id];
+    families[id] = {
+      state: f.kit.state,
+      asset_set: f.kit.asset_set,
+      stand_in: [...f.kit.stand_in],
+      storey_m: f.sizes.storey_m,
+      ground_storey_m: f.sizes.ground_storey_m,
+      parapet_m: f.sizes.parapet_m,
+      pieces: Object.fromEntries(f.pieces.map((p) => [p.slot, p.id])),
+      walls: Object.entries(f.colours.walls).map(([w, s]) => [(palette[w] ?? '#808080').toLowerCase(), s]),
+    };
+  }
+  return {
+    _doc:
+      'The kit rows of the nine families for the map scale kit recipe (P2-959, game/world/kits/kit_recipe.gd). Written by node tools/bake/areas/families.mjs --write from harness/data/areas/families.json and palette.json: do not edit by hand. state blockout: the code kits of stand_in lay every piece; state made: a slot whose piece has its Blender model in game/assets/library/<id>/ lays that model, the rest keep the stand-in.',
+    version: 1,
+    families,
+  };
+}

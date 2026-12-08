@@ -1,7 +1,7 @@
 // The district style catalogue (P2-951): a zone's family by its own row over its set's, the counts, and the checks
 // that keep families.json sound. The data test on the real files is families.test.mjs.
 import { describe, expect, it } from 'vitest';
-import { FAMILY_IDS, PIECE_SLOTS, baseColourOk, checkFamilies, countByFamily, familyOfZone, resolveZones, type FamiliesDoc, type Family } from './families.ts';
+import { FAMILY_IDS, PIECE_SLOTS, baseColourOk, checkFamilies, countByFamily, familyOfZone, kitGameRows, resolveZones, type FamiliesDoc, type Family } from './families.ts';
 
 const family = (id: string): Family => ({
   name: id,
@@ -75,5 +75,27 @@ describe('district style catalogue', () => {
     expect(baseColourOk('#1e1e1e')).toBe(true);
     expect(baseColourOk('#1d4050')).toBe(false);
     expect(baseColourOk('red')).toBe(false);
+  });
+});
+
+describe('the game kit rows (P2-959)', () => {
+  const doc = { families: Object.fromEntries(FAMILY_IDS.map((id) => [id, family(id)])) } as Pick<FamiliesDoc, 'families'>;
+  it('carries every family with its state, stand-ins, storeys, slot pieces and wall swatches', () => {
+    const g = kitGameRows(doc, palette);
+    expect(Object.keys(g.families)).toEqual([...FAMILY_IDS]);
+    const k2 = g.families.K2!;
+    expect(k2.state).toBe('blockout');
+    expect(k2.stand_in).toEqual(['office']);
+    expect(Object.keys(k2.pieces).sort()).toEqual([...PIECE_SLOTS].sort());
+    expect(k2.walls).toEqual([['#e8dcc0', 0.6], ['#8a4a3a', 0.4]]);
+  });
+  it('a swap from blockout to a made kit is one family row: only that row of the game file changes', () => {
+    const before = kitGameRows(doc, palette);
+    const swapped = structuredClone(doc);
+    swapped.families.K2.kit = { ...swapped.families.K2.kit, state: 'made', asset_set: 'k2_v1' };
+    const after = kitGameRows(swapped, palette);
+    const changed = FAMILY_IDS.filter((id) => JSON.stringify(before.families[id]) !== JSON.stringify(after.families[id]));
+    expect(changed).toEqual(['K2']);
+    expect(after.families.K2).toEqual({ ...before.families.K2, state: 'made', asset_set: 'k2_v1' });
   });
 });

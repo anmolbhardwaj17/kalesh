@@ -29,6 +29,8 @@ var material: StandardMaterial3D
 ## id -> mass count of the frame tiles that have masses, and the composite's frame tiles (Vector2i keys).
 var tiles := {}
 var frame_keys := {}
+## (P2-959) the index's family order: a record's first number indexes it (kit_recipe.gd reads it through mass_pieces.gd)
+var families: Array = []
 var bake_hash := ""
 var live := 0
 var masses := 0
@@ -59,6 +61,7 @@ func setup(sets: Dictionary, frame_bake: String) -> bool:
 		push_warning("masses: made on frame bake %s, the frame set is %s; rerun node tools/bake/areas/masses.mjs" % [bake_hash, frame_bake])
 		return false
 	tiles = d.get("tiles", {})
+	families = d.get("families", [])
 	for key: Vector2i in sets:
 		if str(sets[key]) == "frame":
 			frame_keys[key] = true
