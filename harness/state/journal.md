@@ -3106,3 +3106,5 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-08 21:46 [P2-1061] tagged: lane world, look auto
 - 2026-12-08 21:46 [P2-960] partial: Two rounds: CP day and night pass, Laxmi day at the edge (median 6 then 4 against 6), 2 walkers on a thin raised collider; follow-up P2-1061. Boot A/B: branch and main both near 11.5 s at load 5 to 8, not from this task. Forced: the world lane's other partials are other problems (follow-up P2-1061, lane world)
 - 2026-12-08 21:46 [P2-1060] start (attempt 1): Position bake misses a downward face pierced by side faces (K3 band underside bakes black); then the K3 bay rebake and reader
+- 2026-12-08 21:49 [P2-959] start (attempt 1): Kit recipe at map scale: the family of a zone picks the pieces on every building edge (W2)
+- 2026-12-08 21:58 [P2-1062] added: Boot regressed on main: 7.7 s (c91b057c6) to 10.4 s (verify --quick red at 33f7f4c49) (type bug)
