@@ -1,0 +1,45 @@
+{
+ "asset": "electric_box__bake_old",
+ "sheet": "2026-12-08.jpg",
+ "photo": "Misa.stefanovic.07, 2026-02-07, CC BY-SA 4.0 (printed on sheet; box not clearly visible in it, the add_00 reference shows street boxes and poles taped with posters and wires)",
+ "maker": "builder P2-840",
+ "reader": "reader P2-840 look-dev reader",
+ "model": "sonnet",
+ "bar": "common",
+ "batch": [
+  "electric_pole__bake_r2",
+  "kit_cables__bake_old",
+  "electric_box__bake_old"
+ ],
+ "minutes": 9,
+ "rows": [
+  {
+   "differs": "Door is clean flat green with no rust: the brief says a rusted door. Only faint blotches at 3 m; at 10 m it reads as a freshly painted cabinet.",
+   "notice": 10
+  },
+  {
+   "differs": "No visible stickers, posters or paper notices: the brief and Delhi street boxes carry layered posters. A few tiny pink or orange squares at the door top only.",
+   "notice": 3
+  },
+  {
+   "differs": "Plinth is a bright peach block that looks like a different material and stands out too clean; there are no leaning or dirt marks at the base.",
+   "notice": 10
+  },
+  {
+   "differs": "Door seam, hinges, handle and lock are barely readable; the face is nearly flat.",
+   "notice": 3
+  },
+  {
+   "differs": "No cables or conduits leave the box: the photo shows wires entering poles and boxes in a tangle. The box stands alone.",
+   "notice": 3
+  },
+  {
+   "differs": "Very close to the old library model in every cell; the bake changed little, so the improvement is not noticeable at 10 m.",
+   "notice": 10
+  },
+  {
+   "differs": "At 22:00 the face goes very dark teal and reads as black from the front.",
+   "notice": 3
+  }
+ ]
+}

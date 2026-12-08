@@ -1,0 +1,45 @@
+{
+ "asset": "electric_pole__bake_r2",
+ "sheet": "2026-12-08_head.jpg",
+ "photo": "Misa.stefanovic.07, 2026-02-07, CC BY-SA 4.0 (printed on sheet)",
+ "maker": "builder P2-840",
+ "reader": "reader P2-840 look-dev reader",
+ "model": "sonnet",
+ "bar": "common",
+ "batch": [
+  "electric_pole__bake_r2",
+  "kit_cables__bake_old",
+  "electric_box__bake_old"
+ ],
+ "minutes": 11,
+ "rows": [
+  {
+   "differs": "Cable load is still far too light. The head shows a crossarm with a handful of loop wires and one drop; the photo has dozens of wires, bundles, loops and drooping runs filling the whole pole head. Slightly more than round 1 but not close. At 10 m the pole still reads as a clean power pole with a few strings.",
+   "notice": 10
+  },
+  {
+   "differs": "Head looks tidy and symmetric: wires loop neatly in matching arcs under the crossarm. The photo is chaotic with tangles, uneven sag and knots, wires running in all directions down the pole.",
+   "notice": 10
+  },
+  {
+   "differs": "No wires run off the pole to neighbouring poles or buildings; the photo has runs going left, right and up out of frame. The head floats alone against the sky.",
+   "notice": 10
+  },
+  {
+   "differs": "Lower pole shaft is bare: the photo has cable bundles, meter and junction boxes, signs and hanging junk down to 4 m height. Here only a small grey box and the shaft with light staining.",
+   "notice": 10
+  },
+  {
+   "differs": "Street lamp arm and a diagonal bracket add a fixture the photo does not show at that height; wiring tidiness around it is clean.",
+   "notice": 3
+  },
+  {
+   "differs": "Pole surface wear is mild; photo shows dirty, patched, taped pole with posters and stickers close up.",
+   "notice": 3
+  },
+  {
+   "differs": "At 22:00 one-lamp row the new pole is nearly black against the sky, old model is lit by the lamp; may be the stage lamp, not the asset, but the pole is not readable at night.",
+   "notice": 3
+  }
+ ]
+}
