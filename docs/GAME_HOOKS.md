@@ -205,6 +205,30 @@ Event types the harness reads when present: `checkpoint`, `objective_complete`, 
 | `timeOfDay(opts?)` | Read or set the day clock `{hour, rate, pin, reload}` (Godot details above); `hooks_contract` checks it. |
 | `ui(what)` | UI state for menu and transition checks (for example `ui('transition')` gives the current phase: loading, card, play). |
 
+## Save and progress (P2-1064)
+
+`state().progress` is the save of all three leads, from the `SaveGame` autoload (`game/core/save_service.gd` over the pure `game/core/save.gd`). It is in every snapshot, so it stays small (no ledger entries, only the count and the last one). `null` when the autoload is missing.
+
+| Field | Meaning |
+|---|---|
+| `version`, `profile`, `seq` | The save format version, the profile id (`default`) and the write counter of the loaded or last written save (0 for a new game). |
+| `started` | True once a play scene with a player loaded the profile (or began a new game). Before that nothing is read or written. |
+| `harness` | True in a `--debug` or `--verify` run: its saves are in `user://saves_harness/<pid>/` and are deleted at the end, never the player's `user://saves/`. |
+| `lead` | The lead playing: `driver`, `cop` or `fixer` (looks `bittu`, `meera`, `danny`). |
+| `leads.<lead>` | `{look, place: {block, x, y, z, heading, pin}, vehicle: {id, health}, money, health, wanted, chapter: {act, next, done}, ledgerCount, lastLedger: {d, why, bal, t} or null}`. `place` is frame block metres (world = block metres + the block's offset; `block` "" where the scene has no world frame, such as the course) and a compass heading in degrees (0 north, 90 east); `pin` names the spawn pin of a lead not yet placed. `vehicle` is the vehicle driven or left last. |
+| `districts` | Opened district codes; a new game opens the slice's `PD`, `ST`, `CP`, `IT`. |
+| `missions` | `{<mission id>: {bestS, medal, passes}}`. |
+| `flags` | The number of mission flags set. |
+| `checkpoint` | The last checkpoint `{mission, id, lead, place}` or null. |
+| `playtimeS` | Sim seconds played in play scenes. |
+| `parts` | Names of the systems that keep a part of the save (`register(name, getter, setter)`). |
+| `lastSave` | The last write `{kind: save or autosave, reason, ok, seq, file, bytes}` or null. Autosave reasons: `vehicle_exit` (the player got out of a vehicle), `timer` (every 300 s of play), `quit`, and the words missions pass. |
+| `lastLoad` | The last load `{ok, file, seq, version, damaged, migratedFrom}` (or `{missing}`, `{refused}`) or null. |
+| `warnings`, `refused` | The save warnings so far (a damaged file is one) and whether a newer version file was refused. |
+| `note` | The grey "Saved" note `{shown, left, text}` or null before the first write. |
+
+Every write is also a `save:written` event `{kind, reason, ok, seq}`. Scenario `gp_save_autosave` drives it with real inputs.
+
 ## How each harness number is measured
 
 | Number | Source |

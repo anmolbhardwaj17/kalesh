@@ -353,7 +353,10 @@ func state() -> Dictionary:
 	# P2-183: fly mode (game/camera/fly_mode.gd)
 	var fly := get_node_or_null("/root/FlyMode")
 	var pause := get_node_or_null("/root/PauseMenu")
+	var save := get_node_or_null("/root/SaveGame")
 	return {
+		# P2-1064: the save and progress of all three leads (game/core/save.gd to_progress, GAME_HOOKS "Save and progress")
+		"progress": save.to_progress() if save != null else null,
 		"fly": fly.info() if fly != null else null,
 		# P2-319: the pause menu and its time of day picker (game/ui/pause_menu.gd)
 		"pause": pause.info() if pause != null else null,

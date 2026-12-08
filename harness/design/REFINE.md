@@ -50,6 +50,11 @@ Rows are drafted from the reasons of the open partials and the text of their fol
 | R-032 | 12-03 | reader | people: hair | detail | 3m | people bench | Black hair a glossy cap at 1.5 m, bob back a shell, white hair wavy | P2-762, P2-793 |
 | R-033 | 12-03 | reader | people: kurta | wear, cost | 3m | people bench | crowd_man_a wear and detail weak at 3 m; rig and crowd memory 67.25 MB against 65 | P2-804, P2-712 |
 | R-034 | 12-03 | reader | ground bench | material | 3m | ground bench g1 to g5 | Material and detail weak on g1, g2, g3, g5; g5 grid shows at 10 m; g4 kerb UV stretch | P2-796 |
+| R-035 | 12-09 | self | save | flow | car | title Continue | Continue does not yet put the player at the saved place and vehicle; the save holds them | P2-1064 |
+| R-036 | 12-09 | self | save | check | check | GAME_HOOKS Optional | The debug hook save(op) is not built; state().progress covers reading | P2-1064 |
+| R-037 | 12-09 | self | HUD | look | 10m | Saved note | The Saved note uses the default font and a grey panel; Teko or Mukta and the signed colours in the HUD look pass | P2-1064 |
+| R-038 | 12-09 | self | save | data | check | save place | No lookup from a place to a district or block sheet id yet (frame block plus metres only) | P2-1064 |
+| R-039 | 12-09 | self | economy | tune | 10m | new game | Starting money 300, 1500, 800 is a first guess; busted and wasted money rules wait for the wanted system | P2-1064 |
 
 ## Not rows
 

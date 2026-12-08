@@ -245,6 +245,7 @@ Notes: `harness/state/knowledge/story-runtime.md`
 - TECH: "Story runtime (CS2, DG1, LIP2 then LIP1, FC2, SB1, SK1)", "Save".
 - GAME: "Mission system", "Camera, presentation and UI". STORY_OUTLINE.md section 5 for the talk rules.
 - Source: planned `game/story/`, `game/missions/`, data in `game/data/cutscenes/` and `game/data/dialogue/`.
+- Save (P2-1064): `game/core/save.gd` (pure), `game/core/save_service.gd` (autoload SaveGame), `game/ui/hud/save_note.gd`; HOOKS "Save and progress"; tests `game/tests/test_save.gd`, scenario `gp_save_autosave`.
 
 ## Map inspector
 Notes: `harness/state/knowledge/world-and-map.md`
