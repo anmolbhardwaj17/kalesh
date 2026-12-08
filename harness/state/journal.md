@@ -3117,3 +3117,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-09 00:39 [P2-1062] start (attempt 1): Boot regressed on main: 7.7 s (c91b057c6) to 10.4 s (verify --quick red at 33f7f4c49)
 - 2026-12-09 01:20 [P2-1062] done: No merge added boot time: warm boots in verify2 read c91b057c6 5507 to 5874 ms, 33f7f4c49 5546 to 5617 ms, HEAD 5602 to 6983 ms; only the first boot after a fresh snapshot is slow under swap (10 to 13.5 s). Fix: verify judges a warm boot when the first boot trips the budget (harness/bin/coldboot.mjs, 5 tests, fail before, pass after). verify --quick OK 13/13, boot 7327 ms. Full npm test green: vitest 3760, Godot 754.
 - 2026-12-09 01:21 [P2-1026] start (attempt 1): Composite streaming step p99 over 0.85 ms in stream_far_200 (0.862 to 0.903 quiet)
+- 2026-12-09 01:21 [P2-1063] start (attempt 1): Kit recipe streaming cost: stream_far_200 green with pieces on, single node add and free under budget, overlapping masses
