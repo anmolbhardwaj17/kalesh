@@ -197,7 +197,7 @@ describe('task.mjs partial', () => {
       expect(r.stderr, a.join(' ')).toMatch(/^ {2}(next|tag) /m);
     }
     expect(run('next', '--help')).toMatchObject({ status: 0 });
-    expect(run('tag', '--help').stdout).toContain('--lane main|map|reel|cars|prep|cp-trial|blender|world|people|auto');
+    expect(run('tag', '--help').stdout).toContain('--lane main|map|reel|cars|prep|cp-trial|blender|world|people|gameplay|auto');
     expect(fs.readFileSync(file('state', 'backlog.json'), 'utf8')).toBe(before);
   });
 
