@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-08T16:28:49.076Z",
+  "updated": "2026-12-08T17:41:36.355Z",
   "phases": [
     {
       "id": "P0",
@@ -34830,7 +34830,9 @@
       "kind": "feature",
       "status": "doing",
       "attempts": 1,
-      "notes": [],
+      "notes": [
+        "Round 1 (2026-12-08): 942 built-up frame tiles lay pieces by family (K1 27, K2 69, K3 146, K4 316, K5 323, K7 57, K8 181, K9 50); one-row swap to k2_window_bay works; no measurable cost (A/B in a loaded window); golden corridor untouched. Floating parts over the 5 m lanes between mass rows and mass_pieces step overruns: round 2 running."
+      ],
       "created": "2026-12-03T13:42:29.897Z",
       "type": "system",
       "look": false,
