@@ -3047,3 +3047,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-08 13:08 [P2-1049] tagged: lane world, look true
 - 2026-12-08 13:10 [P2-1033] partial: Edge tone step gone at 15:00 only; dawn and golden still show a darker band at x3, x4, civil_lines, east_bund; field strips weak from the car; east_bund and exit_x4 still plain (follow-up P2-1049, lane world)
 - 2026-12-08 13:25 [P2-1040] start (attempt 1): River leftovers: the band river join counting the sheet, the carve in the far shells, the river cost A/B in one run, a clear-view tree check at exit_x4
+- 2026-12-08 14:03 [P2-1050] added: Traffic signal round 2: the orange-yellow pole with black bands, visor depth, brackets and the mast arm (type prop)
