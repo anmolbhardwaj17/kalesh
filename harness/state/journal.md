@@ -3032,3 +3032,17 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-08 12:09 [P2-1048] added: Sky specks below the horizon in far_ring_edge: a read-only root-cause check before any third fix (type bug)
 - 2026-12-08 12:09 [P2-1048] tagged: lane world, look auto
 - 2026-12-08 12:17 [P2-1035] partial: far_ring_edge still red (exit_x3 car 14 px; rays through each patch hit solid geometry, not holes); the rail bed change was set aside. Second round on the sky count: root-cause check P2-1048 at priority 3. Forced: the world lane chain is open (follow-up P2-1048, lane world)
+- 2026-12-08 12:20 [P2-1033] start (attempt 1): Backdrop band ground: no hard colour step at the map end and no empty plains past exit_x3, exit_x4, edge_civil_lines, edge_east_bund
+- 2026-12-08 12:52 mentor message mmxedfwnu handled (triage answer): Today: 20 PRs merged (585 to 605). Lotus Temple, Qutub, Humayun's Tomb and Akshardham on the skyline; Yamuna as water outside the centre; median lamps with straight arms city-wide; Delhi wire mass on Paharganj behind a flag; first building kit piece approved. Running: map edge ground, window bay tests.
+- 2026-12-08 12:56 replan RP-183 from note mmxedk0d9: applied: VERIFY.md Look-dev reader: a finish row against WD2 or GTA V quality in every reader list (PR 606); lotus download request dropped
+- 2026-12-08 12:56 mentor message mmxedk0d9 handled (triage direction): Done. Every look-dev reader now judges two bars: Delhi enough against the photo, and finished enough against Watch Dogs 2 quality (not its look); a finish fault blocks like any other (VERIFY.md, PR 606). Lotus Temple stays the rebuild; the download card is dropped.
+- 2026-12-08 12:59 [P2-1047] done: k2_window_bay round 2 (baked wear layers: tone patches, damp, soot, rust, run-off, curtain) and k2_window_bay_ac (AC unit on brackets) passed their look-dev readers at the common bar (LOCK OK), taken in with their records, approved; not placed. npm test green (vitest 3689, godot 720). PR 607.
+- 2026-12-08 12:59 [P2-966] partial closed: Closed by P2-1047: k2_window_bay approved (reader LOCK OK at the common bar, PR 607).
+- 2026-12-08 12:59 [P2-852] start (attempt 1): Signal and signs (B8, B4): traffic_signal, sign_post and road_sign through the Blender path
+- 2026-12-08 13:00 mentor message mmxedqcxx handled (triage answer): By Sunday at this pace: most of the Blender road prop list and more K2 kit pieces approved; far-view leftovers, haze and the first people-around-the-player work in the world lane. Approved props reach normal streets only if they may skip the golden street (proposed).
+- 2026-12-08 13:05 mentor message mmxedwgl7 handled (triage answer): Short goal prompt (about 2,700 characters) given in the terminal and saved at the top of harness/design/GOAL_PROMPT.md.
+- 2026-12-08 13:05 mentor message mmxedx3o9 handled (triage answer): Short goal prompt (about 2,700 characters) given in the terminal and saved at the top of harness/design/GOAL_PROMPT.md.
+- 2026-12-08 13:08 [P2-1049] added: Band edge tone at dawn and golden hour, field crop palette, villages past built-up edges (type look)
+- 2026-12-08 13:08 [P2-1049] tagged: lane world, look auto
+- 2026-12-08 13:08 [P2-1049] tagged: lane world, look true
+- 2026-12-08 13:10 [P2-1033] partial: Edge tone step gone at 15:00 only; dawn and golden still show a darker band at x3, x4, civil_lines, east_bund; field strips weak from the car; east_bund and exit_x4 still plain (follow-up P2-1049, lane world)

@@ -3,10 +3,12 @@
 # (grids on a 5 mm step, rounded boxes, the helpers of cp_column.py's recipe) with the relief of a cement plastered
 # K2 front a decade or two old (k2_kit_04, 2024-10; k2_kit_01, 2024-10): the float's waviness of about a millimetre
 # and the sand grain of the render; hairline shrinkage cracks running out of the opening's corners at about 45 degrees
-# (the classic crack of an infill wall round a window, 1.2 mm deep); a drip groove under the chhajja's edge (4 mm); knocks
+# (the classic crack of an infill wall round a window, 1.2 mm deep); a drip lip under the chhajja's nose (P2-1047); knocks
 # on the chhajja's and the sill's nose; softened arrises (8 mm on plaster and concrete, 2 to 3 mm on the steel and the
 # aluminium). Every relief is under 5 mm; where the dirt sits in colour comes from the baked maps
-# (tools/assets/wear_blender.py). Deterministic.
+# (tools/assets/wear_blender.py). Round 2 (P2-1047): the grille's bars at the model's uneven step (bar_x) and the
+# curtain's folds behind the glass (3 mm, a fold every 9 cm), so the curtain reads as cloth, not a flat colour.
+# Deterministic.
 import importlib.util
 import math
 import os
@@ -98,7 +100,8 @@ def crack_line(rng, start, direction, length, seg=0.05, wander=0.012):
     return pts
 
 
-def build(bpy, np, lod0s):
+def build(bpy, np, lod0s, extra=None, name="k2_window_bay_high"):
+    """The bay's high mesh; `extra(np, col, add)` adds a variant's parts (k2_window_bay_ac, P2-1047): add(V, N, F, d)."""
     col = _load("cp_column_recipe", os.path.join(_HERE, "cp_column.py"))
     m = _load("k2_window_bay_model", os.path.join(_HERE, "..", "blender_models", "k2_window_bay.py"))
     rng = np.random.default_rng(SEED)
@@ -125,6 +128,8 @@ def build(bpy, np, lod0s):
     V = V.copy()
     V[:, 2] -= (m.CH_T[0] - m.CH_T[1]) * t * up
     concrete.append((V, N, F))
+    # the drip lip under the nose (P2-1047)
+    concrete.append(col.rounded_box(np, (-m.CH_X, m.CH_Y - m.LIP[0], m.CH_Z - m.LIP[1]), (m.CH_X, m.CH_Y, m.CH_Z + 0.01), 0.006, STEP, skip_bottom=False))
 
     # the aluminium: the outer frame's four bars and the two sashes (bars and glass)
     fx0, fx1, fz0, fz1 = -m.OX + m.FR, m.OX - m.FR, m.OZ0 + m.FR, m.OZ1 - m.FR
@@ -133,14 +138,18 @@ def build(bpy, np, lod0s):
     for lo, hi in (((-m.OX, y0, m.OZ0), (m.OX, y1, fz0)), ((-m.OX, y0, fz1), (m.OX, y1, m.OZ1)),
                    ((-m.OX, y0, fz0), (fx0, y1, fz1)), ((fx1, y0, fz0), (m.OX, y1, fz1))):
         metal.append(col.rounded_box(np, lo, hi, 0.003, fs, skip_bottom=False))
-    for (sx0, sx1, (sy0, sy1)) in ((fx0, m.SASH * 0.5, m.SASH_Y[0]), (-m.SASH * 0.5, fx1, m.SASH_Y[1])):
+    folds = []
+    for k, (sx0, sx1, (sy0, sy1)) in enumerate(((fx0, m.SASH * 0.5, m.SASH_Y[0]), (-m.SASH * 0.5, fx1, m.SASH_Y[1]))):
         gz0, gz1 = fz0 + m.SASH, fz1 - m.SASH
         for lo, hi in (((sx0, sy0, fz0), (sx1, sy1, gz0)), ((sx0, sy0, gz1), (sx1, sy1, fz1)),
                        ((sx0, sy0, gz0), (sx0 + m.SASH, sy1, gz1)), ((sx1 - m.SASH, sy0, gz0), (sx1, sy1, gz1))):
             metal.append(col.rounded_box(np, lo, hi, 0.003, fs, skip_bottom=False))
         gy = (sy0 + sy1) * 0.5
-        glass.append(plane(np, (sx0 + m.SASH - 0.004, gy, gz0 - 0.004), (sx1 - sx0 - 2 * m.SASH + 0.008, 0, 0),
-                           (0, 0, gz1 - gz0 + 0.008), (0, 1, 0), 0.02))
+        gx0, gx1 = sx0 + m.SASH, sx1 - m.SASH
+        glass.append(plane(np, (gx0 - 0.004, gy, gz0 - 0.004), (gx1 - gx0 + 0.008, 0, 0),
+                           (0, 0, gz1 - gz0 + 0.008), (0, 1, 0), 0.01))
+        # the curtain's span on this sash: the outer part of the clear (front) sash, all of the back one
+        folds.append((gx0, gx0 + (gx1 - gx0) * m.CURTAIN_X) if k == 0 else (gx0, gx1))
 
     # the grille: front frame, bars, rails, cheeks, top and foot (2 mm round arrises on the steel)
     gy0, gy1 = m.GR_Y - m.BAR, m.GR_Y
@@ -151,7 +160,7 @@ def build(bpy, np, lod0s):
     n = 15
     step = (2 * X - 0.04) / (n + 1)
     for i in range(n):
-        x = -X + 0.02 + step * (i + 1)
+        x = m.bar_x(i, n, step)
         steel.append(((x - m.BAR / 2, gy0 + 0.001, Z0 + 0.01), (x + m.BAR / 2, gy1 - 0.001, Z1 - 0.01)))
     for zr in (1.36, 1.80):
         steel.append(((-X + 0.01, gy1 - m.FLAT[1] - 0.004, zr), (X - 0.01, gy1 + 0.002, zr + m.FLAT[0])))
@@ -186,18 +195,21 @@ def build(bpy, np, lod0s):
         d = 0.0006 * col.fbm(np, V, 0.1, SEED + 4)
         d += 0.0002 * col.fbm(np, V, 0.008, SEED + 5, octaves=2)
         # the drip groove under the chhajja's edge, 4 mm deep, 10 mm wide, 35 mm in from the edge
-        under = (np.abs(V[:, 2] - m.CH_Z) < 0.002) & (N[:, 2] < -0.9)
-        g = np.clip(1 - np.abs(V[:, 1] - (m.CH_Y - 0.035)) / 0.005, 0, 1) * (np.abs(V[:, 0]) < m.CH_X - 0.03)
-        d -= 0.004 * g * under
         d += col.chips(np, V, sites, rng, (0.0015, 0.0045), (0.01, 0.035))
         add(V, N, F, d)
     for V, N, F in paint:
         add(V, N, F, 0.00012 * col.fbm(np, V, 0.02, SEED + 6, octaves=2))
-    for V, N, F in metal + glass:
+    for V, N, F in metal:
         add(V, N, F, np.zeros(len(V)))
+    for (V, N, F), (c0, c1) in zip(glass, folds):
+        # the curtain's folds seen through the glass: soft vertical pleats, 3 mm, one every 9 cm (P2-1047)
+        on = (V[:, 0] > c0) & (V[:, 0] < c1)
+        add(V, N, F, -0.003 * on * (0.5 + 0.5 * np.cos(2 * math.pi * (V[:, 0] - c0) / 0.09)))
+    if extra:
+        extra(np, col, add)
     V = np.concatenate(verts)
     F = np.concatenate(faces)
-    return _mesh(bpy, np, "k2_window_bay_high", V, F)
+    return _mesh(bpy, np, name, V, F)
 
 
 def _mesh(bpy, np, name, V, F):
