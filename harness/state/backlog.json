@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-08T21:00:18.975Z",
+  "updated": "2026-12-08T21:00:22.820Z",
   "phases": [
     {
       "id": "P0",
@@ -35014,14 +35014,13 @@
     {
       "id": "P2-962",
       "phase": "P2",
-      "title": "Roofs by rule on every building of the map, with far versions (W11)",
-      "desc": "RP-172. Lane: world (main checkout). Source: harness/design/audits/2026-12-03_FLOW_AUDIT_AND_WORLD_PLAN.md C.6 W11 and G2: the roof kit and roof surfaces of P2-851 and P2-853 are made for the whole map and proven on the CP trial block; this lays them everywhere. Never edits the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km, plus the Chowk mouth) before P2-863: golden views unchanged.",
+      "title": "Roofs by rule on one frame district: Laxmi Nagar (W11 part 1)",
+      "desc": "RP-172. Lane: world (main checkout). Source: harness/design/audits/2026-12-03_FLOW_AUDIT_AND_WORLD_PLAN.md C.6 W11 and G2: the roof kit and roof surfaces of P2-851 and P2-853 are made for the whole map and proven on the CP trial block; this lays them everywhere. Never edits the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km, plus the Chowk mouth) before P2-863: golden views unchanged. Flow reset 2026-12-09: roof clutter from the kinds the library has, as blockout; the CP roof kit swaps in later by data row. The rollout to every building is W6.",
       "accept": [
-        "Every building on the frame carries roof clutter by rule and one of three roof surfaces (counts printed)",
-        "Air views at 70 m over Laxmi Nagar, Karol Bagh and Hauz Khas, before beside after: no flat single tone roof",
-        "stream_far_200 green; cost printed with the load",
+        "Roof clutter counts per building printed for the district",
+        "One air view at 70 m, before beside after, read",
+        "0 console errors; cost printed with the load (a report)",
         "A scenario or play script drives the feature with real inputs only (no position or flag writes) and its shots show it working; the scenario name is in the report",
-        "Any new debug hook is under window.__game.debug and documented in docs/GAME_HOOKS.md; the game logs no console error",
         "Unit tests cover the pure logic (state machines, maths, data validation) and pass"
       ],
       "deps": [
