@@ -1448,3 +1448,8 @@ Decision: the intake writes a Blender-made model as `<kind>_baked.glb` next to t
 
 ## 2026-12-08 Band blocks cost at edge_east_bund accepted at about 0.4 ms (P2-1028)
 - P2-1028 measured the band blocks in one run (shown and hidden in place, 3 alternating pairs, median) in quiet windows: exit_x1 under the 0.35 ms line in all runs; edge_east_bund eye 0.21, 0.43, 0.40 ms and air 0.38 ms. Accepted: 0.05 ms over a 0.35 line is under 1 percent of the 10 ms p95 warn line, the whole band stays under 0.5 ms in P2-1023's A/B, and a third round on the same number would break the two-round rule. A cost pass later may cut the bund's blocks (10 calls, 36k tris).
+## 2026-12-08 Lamps part 2 (P2-1011)
+- A ceiling fitting has its own pivot class (top at y 0 on the ceiling face, centred), not a fake ground pivot. Why: the CP kit will hang it under cp_colonnade_bay at the kind's MOUNT_Y.
+- Printed plates are baked into the albedo from the code kind's picture, so wear runs over them. Why: a baked slot draws only the baked albedo.
+- Foot wear is measured from the owner's dated local photos. Why: no Commons photo shows either foot close enough.
+- The new lamp_street_pole bake is not taken into the library: its reader blocked it at 10 m (swan neck arms where the photo shows straight Y arms), and a new intake drops the 2026-12-03 approval. The game keeps the approved 12-03 lamp until the follow-up passes.

@@ -489,6 +489,71 @@ def colour_attribute_material(name, attr, tint=None):
     return m
 
 
+def add_print(m, pr):
+    """(P2-1011) A printed plate baked into the albedo: pr {image, origin, u, v, normal} in the model's space (Blender,
+    +Z up): the image's top left corner at origin, its width along u and height along v (metres), drawn only on faces
+    turned toward `normal` within 4 mm of that plane, over the paint (by the image's alpha). The wear runs on top."""
+    nt = m.node_tree
+    bsdf = next(n for n in nt.nodes if n.type == "BSDF_PRINCIPLED")
+    links = [lk for lk in nt.links if lk.to_socket == bsdf.inputs["Base Color"]]
+    base = links[0].from_socket if links else None
+    tc = node(nt, "ShaderNodeTexCoord", (-1400, -400))
+
+    def vm(op, a, b=None, loc=(0, 0)):
+        n = node(nt, "ShaderNodeVectorMath", loc)
+        n.operation = op
+        nt.links.new(a, n.inputs[0])
+        if b is not None:
+            if isinstance(b, (tuple, list)):
+                n.inputs[1].default_value = b
+            else:
+                nt.links.new(b, n.inputs[1])
+        return n.outputs["Value"] if op == "DOT_PRODUCT" else n.outputs["Vector"]
+
+    def mt(op, a, b, loc=(0, 0)):
+        n = node(nt, "ShaderNodeMath", loc)
+        n.operation = op
+        for i, x in enumerate((a, b)):
+            if isinstance(x, (int, float)):
+                n.inputs[i].default_value = x
+            else:
+                nt.links.new(x, n.inputs[i])
+        return n.outputs[0]
+
+    o = pr["origin"]
+    u = pr["u"]
+    v = pr["v"]
+    nrm = pr["normal"]
+    uu = sum(c * c for c in u)
+    vv = sum(c * c for c in v)
+    d = vm("SUBTRACT", tc.outputs["Object"], tuple(o), (-1200, -400))
+    U = vm("DOT_PRODUCT", d, tuple(c / uu for c in u), (-1000, -350))
+    V = vm("DOT_PRODUCT", d, tuple(c / vv for c in v), (-1000, -450))
+    W = vm("DOT_PRODUCT", d, tuple(nrm), (-1000, -550))
+    F = vm("DOT_PRODUCT", tc.outputs["Normal"], tuple(nrm), (-1000, -650))
+    mask = mt("GREATER_THAN", U, 0.0)
+    for a, op, b in ((U, "LESS_THAN", 1.0), (V, "GREATER_THAN", 0.0), (V, "LESS_THAN", 1.0), (F, "GREATER_THAN", 0.5)):
+        mask = mt("MULTIPLY", mask, mt(op, a, b))
+    mask = mt("MULTIPLY", mask, mt("LESS_THAN", mt("ABSOLUTE", W, 0.0), 0.004))
+    xy = node(nt, "ShaderNodeCombineXYZ", (-800, -400))
+    nt.links.new(U, xy.inputs["X"])
+    nt.links.new(mt("SUBTRACT", 1.0, V), xy.inputs["Y"])
+    ti = node(nt, "ShaderNodeTexImage", (-600, -400))
+    ti.image = bpy.data.images.load(pr["image"])
+    ti.extension = "CLIP"
+    nt.links.new(xy.outputs["Vector"], ti.inputs["Vector"])
+    mix = node(nt, "ShaderNodeMix", (-150, -200))
+    mix.data_type = "RGBA"
+    nt.links.new(mt("MULTIPLY", mask, ti.outputs["Alpha"]), mix.inputs[0])
+    if base is not None:
+        nt.links.new(base, mix.inputs[6])
+    else:
+        mix.inputs[6].default_value = tuple(bsdf.inputs["Base Color"].default_value)
+    nt.links.new(ti.outputs["Color"], mix.inputs[7])
+    nt.links.new(mix.outputs[2], bsdf.inputs["Base Color"])
+    return m
+
+
 def with_target(mat, img, uv="bake"):
     """Adds the bake target image node (active) to a material, on the `bake` UV map."""
     nt = mat.node_tree
@@ -703,13 +768,19 @@ def main():
     bake_into(img_p, "EMIT", False, low_mat_make=lambda m: pos_mat)
     maps["position"] = img_p
     img_a = image("albedo", colour=True)
+
+    def albedo_material(m, attr, tint):
+        mat = colour_attribute_material("bake_albedo_%s" % (m.name if m else ""), attr, tint)
+        for pr in JOB.get("prints") or []:
+            if m is not None and pr.get("slot") == m.name:
+                add_print(mat, pr)
+        return mat
     if albedo_from == "high":
         bake_into(img_a, "DIFFUSE", True, pass_filter={"COLOR"})
     else:
         tints = JOB.get("tints") or {}
         bake_into(img_a, "DIFFUSE", False, pass_filter={"COLOR"},
-                  low_mat_make=lambda m: colour_attribute_material("bake_albedo_%s" % (m.name if m else ""), colour_attr,
-                                                                   tints.get(m.name if m else "")))
+                  low_mat_make=lambda m: albedo_material(m, colour_attr, tints.get(m.name if m else "")))
     maps["albedo"] = img_a
 
     files = {}

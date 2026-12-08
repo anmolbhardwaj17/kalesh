@@ -27,6 +27,8 @@ const LIBRARY := "res://assets/library/"
 ## `const PIVOT := WALL_BAY_PIVOT`'s text; the asset library's spec.pivot of the kind says the same.
 const GROUND_PIVOT := "base centre, on the ground"
 const WALL_BAY_PIVOT := "bay foot centre, on the wall face"
+## (P2-1011) a fitting under a ceiling (the CP colonnade lamp): the mount's centre on the ceiling face, the body below.
+const CEILING_PIVOT := "mount centre, under the ceiling"
 
 const IDS := [
 	"cc_bollard_octagonal", "cc_jaali_screen", "cc_planter_terracotta", "veg_planter_sapling", "cc_median_fence",

@@ -7,7 +7,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { describe, it, expect } from 'vitest';
-import { planRun, inspectLow, readGlb, writeGlb, carryPhysics, bake, blenderPath, HIGH_LICENCES, bakeSource, stampMaker } from './blender_bake.mjs';
+import { planRun, inspectLow, readGlb, writeGlb, carryPhysics, bake, blenderPath, HIGH_LICENCES, bakeSource, stampMaker, PRINTS } from './blender_bake.mjs';
 import { glbMakerStamp } from './intake_lib.mjs';
 import { MADE_LICENCE } from '../../harness/bin/asset_library_lib.mjs';
 
@@ -172,3 +172,24 @@ describe('blender_bake glb', () => {
     expect(dst.extensionsUsed).toEqual(expect.arrayContaining(['OMI_physics_body', 'OMI_physics_shape']));
   });
 });
+
+describe('(P2-1011) printed plates baked into the albedo', () => {
+  const ROOTDIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
+  it("the road lamp's door print: its picture exists, fills the code kind's plate and keeps its aspect", () => {
+    const [pr] = PRINTS.lamp_street_pole;
+    const f = path.join(ROOTDIR, pr.image);
+    expect(fs.existsSync(f)).toBe(true);
+    const b = fs.readFileSync(f);
+    const w = b.readUInt32BE(16);
+    const h = b.readUInt32BE(20);
+    const len = (v) => Math.hypot(...v);
+    // the plate of game/world/props/kinds/lamp_street_pole.gd: 0.144 by 0.4 m on the feeder box's road face (y -0.17)
+    expect(len(pr.u)).toBeCloseTo(0.144, 3);
+    expect(len(pr.v)).toBeCloseTo(0.4, 3);
+    expect(len(pr.u) / len(pr.v)).toBeCloseTo(w / h, 2);
+    expect(pr.origin[1]).toBeCloseTo(-0.17, 3);
+    expect(pr.normal).toEqual([0, -1, 0]);
+    expect(pr.slot).toBe('metal_galvanised');
+  });
+});
+

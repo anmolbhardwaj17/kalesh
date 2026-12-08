@@ -67,6 +67,21 @@ export const WEAR_PHOTO_SAMPLES = [
   { id: 'handcart_wheel_add00', kind: 'handcart', photo: 'harness/design/reference/reality/handcart/add_00.jpg', date: '2026-02-07', crop: [0, 0, 1, 1],
     boxes: { paint: [[0.22, 0.43, 0.38, 0.47], 'dark'], foot: [[0.25, 0.62, 0.36, 0.7], 'any'], dust: [[0.05, 0.75, 0.45, 0.9], 'any'], rim: [[0.7, 0.7, 0.82, 0.86], 'dark'] },
     measured: { paint: '#413834', foot: '#48403c', dust: '#9f9c99', rim: '#282627' } },
+  // (P2-1011) the road lamp's galvanised mast on the median of Netaji Subhash Marg in Street View 06 (Oct 2025, 1600 px,
+  // about 1 cm a pixel at the mast): the dull galvanised face at about 1.3 to 2 m (box paint), the soot and rust brown
+  // band above it at 2 to 2.7 m (box band), the dusty foot in the median's earth at 0 to 0.5 m (box foot) and that earth
+  // beside it (box dust)
+  { id: 'pole_median_sv06', kind: 'lamp_street_pole', photo: 'harness/design/reference/owner/netaji_subhash_marg/06_streetview_2025-10_165.jpg', date: '2025-10', crop: [0, 0, 1, 1],
+    boxes: { paint: [[0.289, 0.4766, 0.299, 0.556], 'any'], band: [[0.289, 0.405, 0.299, 0.4726], 'any'], foot: [[0.2885, 0.5957, 0.3, 0.6513], 'any'],
+      dust: [[0.306, 0.659, 0.341, 0.683], 'any'] },
+    measured: { paint: '#7d7562', band: '#5e5445', foot: '#867d6c', dust: '#987a63' } },
+  // (P2-1011) the Chowk's heritage post at the left edge of owner photo 06 (2026-11-18, 1600 px): the charcoal shaft at
+  // about 1.2 m (box paint), the fluted base at 0.1 to 0.4 m (box neck) and the moulded bell on the plinth at 0 to
+  // 0.09 m (box foot), the grey-pink sandstone walk beside it (box dust) and the square pad under it (box pad)
+  { id: 'heritage_foot_cc06', kind: 'cc_lamp_heritage', photo: 'harness/design/reference/owner/chandni_chowk_main/06_2026-11-18_156.jpg', date: '2026-11-18', crop: [0, 0, 1, 1], kit: '#2e3032',
+    boxes: { paint: [[0.0003, 0.6244, 0.0047, 0.6611], 'any'], neck: [[0.004, 0.69, 0.02, 0.735], 'any'], foot: [[0.0063, 0.7444, 0.0231, 0.7689], 'any'],
+      dust: [[0.031, 0.689, 0.0625, 0.728], 'any'], pad: [[0, 0.775, 0.04, 0.79], 'any'] },
+    measured: { paint: '#433a3b', neck: '#544c4c', foot: '#56504d', dust: '#826d68', pad: '#7b6f6a' } },
 ];
 
 /**
@@ -101,6 +116,15 @@ export const WEAR_CALIBRATION = {
   // the dust only a veil; the bare iron under the paint is the rim's own rust brown (P2-997). (P2-1001) The green paint
   // from the thelas parked in Old Delhi Bazaar 22 (2026-02-07, box paint, green pixels): #3a544c, saturation 0.31
   // against the kit's 0.51; a sunlit photo, so only its hue and saturation go on the base green #2a5e3c (gainTo `hue`)
+  // (P2-1011) Owner photo 06 (2026-11-18), the Chowk post: foot cover 0.27 on the bell, 0.24 on the fluted base up to
+  // 0.4 m: a light even film of the walk's grey-pink sandstone dust (#826d68), not the default's tan ring of 0.85 that
+  // read as one terracotta band at 3 m (P2-842 reader). The band covers the base (foot_m 0.5: full to 0.3 m). No fade
+  // or paint gain: charcoal has no hue to fade (the default ladder's fade stays, unseen on it).
+  // (P2-1011) Street View 06 (Oct 2025), the median mast: foot cover 0.35 of the median's brown earth (#987a63) up to
+  // about 0.5 m, over a galvanised face already dulled to a warm grey (#7d7562). The band of soot and rust above it is
+  // on the asset list (a streak layer, not a foot band). No fade: galvanising has no paint hue.
+  lamp_street_pole: { photo: 'pole_median_sv06', foot_strength: 0.35, dust: '#987a63', foot_m: 0.5 },
+  cc_lamp_heritage: { photo: 'heritage_foot_cc06', foot_strength: 0.27, dust: '#826d68', foot_m: 0.5 },
   handcart: { photo: 'handcart_wheel_add00', foot_strength: 0.04, dust: '#9f9c99', foot_m: 0.45,
     paint: { green: { base: '#2a5e3c', photo: '#3a544c', mode: 'hue', sample: 'handcart_green_add02' } } },
 };
@@ -191,6 +215,10 @@ export const WEAR_KINDS = {
   cp_colonnade_bay: {
     kit_limewash: { bare: '#a39d93', rough: 0.9, bare_rough: 0.95 },
   },
+  // (P2-1011) the colonnade lamp's grey paint chips to the cast aluminium under it, paler and a little shinier
+  cp_colonnade_lamp: {
+    metal_painted_grey: { bare: '#a9a8a2', rough: 0.55, bare_rough: 0.45 },
+  },
   // (P2-836) a chipped flag shows the paler broken stone; a polished band dulls where it wears
   cp_walk_strip: {
     kit_stone: { bare: '#a8a291', rough: 0.72, bare_rough: 0.88 },
@@ -216,7 +244,7 @@ export const WEAR_KINDS = {
  * far as the curvature does: a 4 mm reach on a handcart's 4 mm arris is a 1 px line at 3 m, while a thela's green
  * paint is chipped back a centimetre or two along every arris (Street View 04 of Netaji Subhash Marg, 2025-10).
  */
-export const WEAR_CURV_M = { handcart: 0.015, barricade_water_red: 0.012, lamp_street_pole: 0.01, cc_lamp_heritage: 0.008, cp_column: 0.012, cp_colonnade_bay: 0.012, cp_walk_strip: 0.006 };
+export const WEAR_CURV_M = { handcart: 0.015, barricade_water_red: 0.012, lamp_street_pole: 0.01, cc_lamp_heritage: 0.008, cp_column: 0.012, cp_colonnade_bay: 0.012, cp_walk_strip: 0.006, cp_colonnade_lamp: 0.004 };
 
 /** The material table of a kind for the Blender job: every material of the glb gets an entry. */
 export function wearMaterials(kind, materialNames) {

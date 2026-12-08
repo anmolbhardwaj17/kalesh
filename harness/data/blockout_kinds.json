@@ -10,6 +10,7 @@
     {"file": "cc_bollard_octagonal.gd", "reason": "in use at the freeze (2026-12-03): code blockout, stands until its Blender model lands through the intake"},
     {"file": "cp_column.gd", "reason": "P2-836: no code build, a Blender model kind (tools/assets/blender_models/cp_column.py); the script only names its levels, shadows and collision for the game"},
     {"file": "cp_colonnade_bay.gd", "reason": "P2-836: no code build, a Blender model kind (tools/assets/blender_models/cp_colonnade_bay.py); the script only names its levels, shadows and pivot for the game"},
+    {"file": "cp_colonnade_lamp.gd", "reason": "P2-1011: no code build, a Blender model kind (tools/assets/blender_models/cp_colonnade_lamp.py); the script only names its levels, shadows, pivot, collision and light for the game"},
     {"file": "cp_walk_strip.gd", "reason": "P2-836: no code build, a Blender model kind (tools/assets/blender_models/cp_walk_strip.py); the script only names its levels, shadows and pivot for the game"},
     {"file": "cc_jaali_screen.gd", "reason": "in use at the freeze (2026-12-03): code blockout, stands until its Blender model lands through the intake"},
     {"file": "cc_kiosk_sandstone.gd", "reason": "in use at the freeze (2026-12-03): code blockout, stands until its Blender model lands through the intake"},

@@ -2365,6 +2365,18 @@
         "by": "orchestrator",
         "note": "Owner pause 2026-12-04: no builder starts; P2-1023 WIP parked on its branch"
       }
+    },
+    {
+      "id": "RP-182",
+      "msg": "mmxdw8e2i",
+      "text": "are there things we are run in parallel , idm using 2 builders at a time ritgh now",
+      "at": "2026-12-07T23:20:53.631Z",
+      "status": "done",
+      "done": {
+        "at": "2026-12-07T23:20:53.631Z",
+        "by": "orchestrator",
+        "note": "Mode switch: TWO BUILDERS AT A TIME on, ONE BUILDER AT A TIME off (CLAUDE.md Modes, decisions.md 2026-12-08); Blender lane runs beside the world lane"
+      }
     }
   ]
 }

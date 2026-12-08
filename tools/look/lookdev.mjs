@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync, execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { USAGE, parseLookdevArgs, posesFor, sheetLayout, photoFor, sizeFor, shotName, xmlEscape, VIEWS, kindOf, bakeOf, WEAR_RE } from './lookdev_lib.mjs';
+import { USAGE, parseLookdevArgs, posesFor, sheetLayout, photoFor, sizeFor, shotName, xmlEscape, VIEWS, kindOf, bakeOf, WEAR_RE, mountOf } from './lookdev_lib.mjs';
 
 const ROOT = process.env.HARNESS_ROOT ? path.resolve(process.env.HARNESS_ROOT) : path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const R = (...p) => path.join(ROOT, ...p);
@@ -27,7 +27,7 @@ for (const id of [opt.id, opt.compare].filter(Boolean)) {
 const props = readJson(R('game', 'data', 'props_street.json'));
 const top = Number(LD.stage.strip.top);
 const ids = [opt.id, opt.compare].filter(Boolean);
-const assets = ids.map((id, k) => ({ id, size: sizeFor(kindOf(id), props, id === opt.id ? opt.size : null), poses: posesFor(sizeFor(kindOf(id), props, id === opt.id ? opt.size : null), [k * Number(LD.compareStep), top, 0]) }));
+const assets = ids.map((id, k) => ({ id, size: sizeFor(kindOf(id), props, id === opt.id ? opt.size : null), poses: posesFor(sizeFor(kindOf(id), props, id === opt.id ? opt.size : null), [k * Number(LD.compareStep), top, 0], mountOf(fs.readFileSync(kindFile(kindOf(id)), 'utf8')), id === opt.id ? opt.aim : null) }));
 const lights = LD.lights.map((l) => ({ id: l.id, label: l.label, hour: Number(l.hour), shade: !!l.shade }));
 const date = opt.date || new Date().toISOString().slice(0, 10);
 const out = opt.out ? path.resolve(opt.out) : R('harness', 'reports', 'lookdev', opt.id, `${date}.jpg`);
