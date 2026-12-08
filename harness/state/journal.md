@@ -3045,3 +3045,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-08 13:08 [P2-1049] added: Band edge tone at dawn and golden hour, field crop palette, villages past built-up edges (type look)
 - 2026-12-08 13:08 [P2-1049] tagged: lane world, look auto
 - 2026-12-08 13:08 [P2-1049] tagged: lane world, look true
+- 2026-12-08 13:10 [P2-1033] partial: Edge tone step gone at 15:00 only; dawn and golden still show a darker band at x3, x4, civil_lines, east_bund; field strips weak from the car; east_bund and exit_x4 still plain (follow-up P2-1049, lane world)
