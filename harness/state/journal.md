@@ -2998,3 +2998,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-08 08:44 [P2-1040] added: River leftovers: the band river join counting the sheet, the carve in the far shells, the river cost A/B in one run, a clear-view tree check at exit_x4 (type map)
 - 2026-12-08 08:44 [P2-1040] tagged: lane world, look auto
 - 2026-12-08 08:45 [P2-1038] partial: Cost line unproven (no quiet window, two-run noise); band river join not re-measured; far shells uncarved near the join; exit_x4 tree check hazy. Forced: the backdrop chain is open in this lane (follow-up P2-1040, lane world)
+- 2026-12-08 08:47 [P2-1037] start (attempt 1): Skyline marks seen from inside the map: a sight corridor to the Lotus Temple from the Barapullah, its podium terraces and petal spread, the Pitampura tower bearing [FORCED without a complete layout study (no zone): Skyline marks past the map edge seen from the Barapullah and Pitampura views; no playable zone]
