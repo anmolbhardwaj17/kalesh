@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-08T03:17:05.134Z",
+  "updated": "2026-12-08T03:35:56.780Z",
   "phases": [
     {
       "id": "P0",
@@ -5394,7 +5394,8 @@
       "status": "todo",
       "attempts": 0,
       "notes": [
-        "Audit plan 2026-11-15 (S16): the AA candidates are measured in the render A/B on the golden street (P2-163); this task applies the winner pilot-wide."
+        "Audit plan 2026-11-15 (S16): the AA candidates are measured in the render A/B on the golden street (P2-163); this task applies the winner pilot-wide.",
+        "From P2-1039 (2026-12-08): on the wire strip sheet (.worktrees/blender harness/reports/lookdev/wire_strip/2026-12-08.jpg) the wire mass nearly vanishes at 25 m and thin kit_cables alias to dashes from 10 m; the reader rated it 0 only because 25 m is past the 10 m bar. From a car it shows: measure and fix with this."
       ],
       "created": "2026-11-14T08:58:18.634Z",
       "type": "system"
