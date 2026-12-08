@@ -21,12 +21,14 @@ import type { WarpFile } from '../frame/warp.ts';
 import { readRingAreas } from '../sources/ringareas.ts';
 import { CLASS_NAMES, CLASS_SAND, CLASS_WATER, ClassGrid, classOfAreas, extendedGameToReal, ringParts, warpFold } from './ring.ts';
 import type { EdgeRing } from './ring.ts';
-import { bandCells, bandMesh, boundarySegments, classSample, coverage, drawnClass, riverJoin, toKm, toWorld } from './band.ts';
+import { FEATHER_M, bandCells, bandMesh, boundarySegments, classSample, coverage, drawnClass, riverJoin, toKm, toWorld } from './band.ts';
 import type { BandInput, Frame } from './band.ts';
 import { readRingBridges, readRingBuildings, readRingRoads } from '../sources/ringbuildings.ts';
 import { buildLights, encodeKLT1 } from './lights.ts';
 import type { LightRoadIn } from './lights.ts';
 import { SurfaceIndex, addRoads, roadPieces, roadWidth } from './bandroads.ts';
+import { applyVillages, houseMesh, placeVillages, rowMesh, treeRows, villageHouses } from './bandfill.ts';
+import type { House, RowPiece } from './bandfill.ts';
 import type { BandRoad } from './bandroads.ts';
 import { AREA_TYPES, AREA_TYPE_NAMES, BAND_SPEC, CARD_KM, DECK_TOP_M, MASS_END_KM, MASS_SPEC, SHELL_KM, TypeGrid, bandBlockMesh, blockCoverage, bridgeDecks, cardMesh, deckMesh, extendedRealToGame, massBlocks, massCells, placeFootprints, shellBlocks, sightCap } from './bandblocks.ts';
 import type { BandBlocksInput } from './bandblocks.ts';
@@ -254,6 +256,11 @@ async function main(): Promise<void> {
     const parts = ringParts(edgeDoc);
     const bin: BandInput = { frame, parts, polygon: edgeDoc.polygon, map: mapKeys, size, cell: SKY_CELL, classAt: (p) => cg.at(ext(p)) };
     const bc = bandCells(bin);
+    // (P2-1033) the villages of the band's fields: their cells turn built (the shader's roof mosaic), their houses stand
+    const edgeD = (x: number, z: number): number => edge(x, z).d;
+    const villages = placeVillages(bc, SKY_CELL, edgeD);
+    const vCells = applyVillages(bc, SKY_CELL, villages);
+    const houses: House[] = villages.flatMap((v, i) => villageHouses(v, vCells[i] as [number, number][]));
     // (P2-1020) the warp's inverse past its data (real km to game km), for the band's OSM footprints and roads
     const r2g = extendedRealToGame((p) => warp.realToGame(p), ext);
     const ringRoads = readRingRoads(ROOT);
@@ -266,7 +273,7 @@ async function main(): Promise<void> {
       for (let j = 0; j <= bc.per; j += bc.per / 4) for (let i = 0; i <= bc.per; i += bc.per / 4) lo = Math.min(lo, skirtY(cx * SKY_CELL + (i * SKY_CELL) / bc.per, cz * SKY_CELL + (j * SKY_CELL) / bc.per));
       const origin: [number, number, number] = [cx * SKY_CELL, Math.round(lo), cz * SKY_CELL];
       const fine = (x: number, z: number): boolean => touches(Math.floor(x / size), Math.floor(z / size));
-      const m = bandMesh(k, g, bc.per, SKY_CELL, fine, skirtY, origin);
+      const m = bandMesh(k, g, bc.per, SKY_CELL, fine, skirtY, origin, (x, z) => edgeD(x, z) / FEATHER_M);
       surf.add(m, origin);
       bandGround.set(k, { m, origin });
     }
@@ -287,6 +294,30 @@ async function main(): Promise<void> {
     };
     const pieces = roadPieces(bandRoadsIn, keepRoad, SKY_CELL);
     const roadStats = { roads: bandRoadsIn.length, pieces: 0, km: 0, tris: 0, cells: 0, byClass: {} as Record<string, number> };
+    // (P2-1033) the tree rows of the band's fields (never on a road), and the villages' houses, per skirt cell
+    const blocked = (x: number, z: number, r: number): boolean => {
+      const cx = Math.floor(x / SKY_CELL), cz = Math.floor(z / SKY_CELL);
+      for (let dz = -1; dz <= 1; dz++) for (let dx = -1; dx <= 1; dx++) {
+        for (const p of pieces.get(`${cx + dx}_${cz + dz}`) ?? []) {
+          const ux = p.b[0] - p.a[0], uz = p.b[1] - p.a[1], l2 = ux * ux + uz * uz;
+          const t = l2 > 0 ? Math.min(1, Math.max(0, ((x - p.a[0]) * ux + (z - p.a[1]) * uz) / l2)) : 0;
+          if (Math.hypot(x - p.a[0] - t * ux, z - p.a[1] - t * uz) < r + Math.hypot(p.sa[0], p.sa[1])) return true;
+        }
+      }
+      return false;
+    };
+    const rows = treeRows(bc, SKY_CELL, edgeD, blocked);
+    const fillBy = new Map<string, { rows: RowPiece[]; houses: House[] }>();
+    const fillOf = (x: number, z: number): { rows: RowPiece[]; houses: House[] } => {
+      const k = `${Math.floor(x / SKY_CELL)}_${Math.floor(z / SKY_CELL)}`;
+      let f = fillBy.get(k);
+      if (!f) { f = { rows: [], houses: [] }; fillBy.set(k, f); }
+      return f;
+    };
+    for (const r of rows) fillOf((r.a[0] + r.b[0]) / 2, (r.a[1] + r.b[1]) / 2).rows.push(r);
+    for (const h of houses) if (!blocked(h.x, h.z, 6)) fillOf(h.x, h.z).houses.push(h);
+    const fillStats = { villages: villages.length, villageCells: vCells.reduce((a, c) => a + c.length, 0), houses: 0, rows: rows.length, rowKm: 0, tris: 0 };
+    for (const r of rows) fillStats.rowKm += Math.hypot(r.b[0] - r.a[0], r.b[1] - r.a[1]) / 1000;
     for (const k of [...bandGround.keys()].sort()) {
       const { m, origin } = bandGround.get(k) as { m: FarMesh; origin: [number, number, number] };
       const ps = pieces.get(k) ?? [];
@@ -296,8 +327,16 @@ async function main(): Promise<void> {
         roadStats.cells++;
         for (const p of ps) roadStats.km += Math.hypot(p.b[0] - p.a[0], p.b[1] - p.a[1]) / 1000;
       }
+      const fill = fillBy.get(k);
+      if (fill) {
+        const gy = (x: number, z: number): number => surf.y(x, z) ?? skirtY(x, z);
+        for (const r of fill.rows) fillStats.tris += rowMesh(m, r, gy, origin);
+        for (const h of fill.houses) { fillStats.tris += houseMesh(m, h, gy, origin); fillStats.houses++; }
+      }
       writeSkirt(k, m, origin);
     }
+    fillStats.rowKm = Math.round(fillStats.rowKm * 10) / 10;
+    console.log(`band fill: ${fillStats.villages} villages (${fillStats.villageCells} cells, ${fillStats.houses} houses), ${fillStats.rows} tree row pieces (${fillStats.rowKm} km), ${fillStats.tris} triangles in the skirt cells (no new draw)`);
     for (const r of bandRoadsIn) {
       const ps = roadPieces([r], keepRoad, SKY_CELL);
       let km = 0;
@@ -500,7 +539,7 @@ async function main(): Promise<void> {
     }
     band = {
       _doc: 'P2-1019: the backdrop band of edge.json ring (tools/bake/lod/band.ts, ring.ts): per part the ring area, the share of it a skirt cell or a map tile covers and the worst corner past the outer rim; the class at 500 fixed points against OSM; the river along the map edge (metres of boundary); the warp past its data (held shift along rays from India Gate) and its smallest Jacobian determinant.',
-      areas: areas.length, classCells50m: counts, coverage: cov, classSample: cls, river, roads: roadStats,
+      areas: areas.length, classCells50m: counts, coverage: cov, classSample: cls, river, roads: roadStats, fill: fillStats, featherM: FEATHER_M,
       warp: { samples: past.length, pastWarpData: pastWarp, minDet: Math.round(fold.minDet * 1000) / 1000, at: fold.at },
     };
     for (const c of cov) console.log(`band coverage: ${c.part}: ${c.km2} km2, skirt ${c.skirtPct}%, map tiles ${c.mapPct}%, gap ${c.gapPct}%, worst corner ${c.overMaxM} m past the rim, ${c.overPast250} past 250 m`);
