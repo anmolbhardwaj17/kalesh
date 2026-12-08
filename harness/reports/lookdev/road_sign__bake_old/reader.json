@@ -1,0 +1,41 @@
+{
+ "asset": "road_sign__bake_old",
+ "sheet": "2026-12-08.jpg",
+ "photo": "photo 2025-10, Google Street View, sent by the owner, owner reference, local only",
+ "maker": "builder P2-852",
+ "reader": "reader P2-852 look-dev reader",
+ "model": "sonnet",
+ "batch": [
+  "road_sign__bake_old",
+  "sign_post__bake_old",
+  "traffic_signal__bake_old"
+ ],
+ "bar": "common",
+ "minutes": 10,
+ "rows": [
+  {
+   "differs": "Board face is a flat saturated blue with a thin white rim; the photo board has a thick white border, bolder larger white lettering, and paint chipping or dust at the edges. At 3 m the new board reads almost the same as the old code kind, with no visible rolled edge, rivets, rust at the rim or grime run",
+   "notice": 3
+  },
+  {
+   "differs": "finish: at 10 m it holds beside a Watch Dogs 2 or GTA V street frame (small blue arrow board on two thin posts, correct scale). At 3 m it would look cheap: the board and the two poles are smooth even tubes and a clean slab, with no visible clamps, bolts or baked wear, and the new and old look near identical in all four 3 m angles",
+   "notice": 3
+  },
+  {
+   "differs": "Back at 3/4 view is a plain grey-brown slab with a faint wood-like tint and no brackets, bolts or sticker; reads as a flat panel, not a sheet-metal back with clamps",
+   "notice": 3
+  },
+  {
+   "differs": "The 1.5 m preview shows the new pole nearly white and uniformly smooth, with no visible wear, rust or dust cause at the foot; wear states are defaults, not photo measured (known), but a player at 1.5 to 3 m sees a clean tube",
+   "notice": 3
+  },
+  {
+   "differs": "Pole feet meet the pavers with no plinth, mud or dust line; the photo hides the feet, so this is unchecked against it",
+   "notice": 0
+  },
+  {
+   "differs": "Night under the lamp: blue board shows mild glare, with no retroreflective sheen that real Indian highway boards have at night",
+   "notice": 3
+  }
+ ]
+}

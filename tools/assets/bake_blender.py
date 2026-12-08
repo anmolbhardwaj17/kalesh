@@ -788,6 +788,11 @@ def main():
     img_a = image("albedo", colour=True)
 
     def albedo_material(m, attr, tint):
+        # (P2-852) an emit_glow slot (a signal's lenses and digits) is drawn by its vertex colour (prop_glow.gdshader),
+        # never by the atlas: its pixels take the housing's dusty black, not the dark lens glass, so the atlas the
+        # base colour check measures holds only what the baked slots draw
+        if m is not None and m.name.startswith("emit_glow"):
+            return colour_attribute_material("bake_albedo_%s" % m.name, None, (0.227, 0.227, 0.22))
         mat = colour_attribute_material("bake_albedo_%s" % (m.name if m else ""), attr, tint)
         for pr in JOB.get("prints") or []:
             if m is not None and pr.get("slot") == m.name:
@@ -863,10 +868,17 @@ def main():
         sc.collection.objects.unlink(ground)
     glb = os.path.join(OUT, "%s.glb" % kind)
     select_only([o for o in imported if o.name in bpy.data.objects])
+    # (P2-852) a kind with an emit_glow slot (the signal's lenses and digits) keeps its paint as COLOR_0: the game's
+    # glow shader draws that slot by its vertex colour (prop_glow.gdshader), the baked maps never reach it
+    vcol = "NONE"
+    if any(s.material and s.material.name.startswith("emit_glow") for o in lods for s in o.material_slots):
+        vals = [i.identifier for i in bpy.ops.export_scene.gltf.get_rna_type().properties["export_vertex_color"].enum_items] \
+            if "export_vertex_color" in {p.identifier for p in bpy.ops.export_scene.gltf.get_rna_type().properties} else []
+        vcol = "ACTIVE" if "ACTIVE" in vals else "NONE"
     bpy.ops.export_scene.gltf(**op_kwargs(
         bpy.ops.export_scene.gltf, filepath=glb, export_format="GLB", use_selection=True, export_yup=True,
         export_apply=False, export_texcoords=True, export_normals=True, export_tangents=True,
-        export_vertex_color="NONE", export_image_format="AUTO", export_materials="EXPORT", export_extras=False,
+        export_vertex_color=vcol, export_image_format="AUTO", export_materials="EXPORT", export_extras=False,
         export_animations=False, export_lights=False, export_cameras=False))
 
     done({

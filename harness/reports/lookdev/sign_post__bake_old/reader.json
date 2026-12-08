@@ -1,0 +1,37 @@
+{
+ "asset": "sign_post__bake_old",
+ "sheet": "2026-12-08.jpg",
+ "photo": "photo 2025-10, Google Street View, sent by the owner, owner reference, local only",
+ "maker": "builder P2-852",
+ "reader": "reader P2-852 look-dev reader",
+ "model": "sonnet",
+ "batch": [
+  "road_sign__bake_old",
+  "sign_post__bake_old",
+  "traffic_signal__bake_old"
+ ],
+ "bar": "common",
+ "minutes": 10,
+ "rows": [
+  {
+   "differs": "Board is a small blue square with a pictogram; at 3 m the new board is hardly different from the old code kind, and the photo board has bold white script, a visible white border, a red or yellow base strip, and grime. Lettering stays unreadable at 3 m",
+   "notice": 3
+  },
+  {
+   "differs": "finish: at 10 m it is a tiny blue tag on a thin pole and holds against a GTA V or Watch Dogs 2 street frame. At 3 m it would look cheap: a smooth even pole and flat board, with the only visible baked detail a pole seam line, no clamps, rust or dust, so nothing on it shows craft at that range",
+   "notice": 3
+  },
+  {
+   "differs": "The photo post is thick, stands among trees with leaf shadow and the board is mounted at about 2.5 m on a clamp; the new post is a thin dark tube with no visible bracket or clamp",
+   "notice": 3
+  },
+  {
+   "differs": "Back of the board is a plain dark slab, with no rust or paint peel and no clamp bolts at 3/4 back",
+   "notice": 3
+  },
+  {
+   "differs": "At 22:00 under one lamp the board face is dull and flat, with no sheen as the photo's reflective sign would show",
+   "notice": 0
+  }
+ ]
+}
