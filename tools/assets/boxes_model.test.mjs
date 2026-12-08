@@ -25,16 +25,27 @@ describe('boxes_model (P2-840)', () => {
   });
 
   it('prints the danger plate, the number and the sticker, each a different square cell, on a face of the pillar', () => {
-    const prs = PRINTS[KIND];
+    // (P2-1042) the three plates first, then the handbills from the pole's poster atlas
+    const all = PRINTS[KIND];
+    const prs = all.filter((p) => p.image === all[0].image);
     expect(prs).toHaveLength(3);
     const b = fs.readFileSync(path.join(ROOT, prs[0].image));
     const [w, h] = [b.readUInt32BE(16), b.readUInt32BE(20)];
     expect(new Set(prs.map((p) => p.crop[0])).size).toBe(3);
+    // square plates for square cells
+    for (const p of prs) expect(((p.crop[2] - p.crop[0]) * w) / h).toBeCloseTo(1, 1);
     const len = (v) => Math.hypot(...v);
-    for (const p of prs) {
+    for (const p of all) {
+      const pb = fs.readFileSync(path.join(ROOT, p.image));
+      const [pw, ph] = [pb.readUInt32BE(16), pb.readUInt32BE(20)];
+      // each print keeps its cell's aspect
+      expect(len(p.u) / len(p.v)).toBeCloseTo(((p.crop[2] - p.crop[0]) * pw) / ph, 1);
+    }
+    const bills = all.filter((p) => p.image !== all[0].image);
+    expect(bills.length).toBeGreaterThanOrEqual(2);
+    expect(new Set(bills.map((p) => p.crop[0])).size).toBe(bills.length);
+    for (const p of all) {
       expect(p.slot).toBe('metal_painted_grey');
-      // square plates for square cells
-      expect(len(p.u) / len(p.v)).toBeCloseTo(((p.crop[2] - p.crop[0]) * w) / h, 1);
       // u across the face (no mirror): u x v points into the face, against its normal
       const [u, v, n] = [p.u, p.v, p.normal];
       const c = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]];

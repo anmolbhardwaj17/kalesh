@@ -1,6 +1,6 @@
 // The wire mass placement (P2-1039, wire_mass.ts); the look-dev strip it lays: tools/look/wire_strip.test.mjs.
 import { describe, expect, it } from 'vitest';
-import { bay, clearance, clipEdges, depthOf, frontsOf, layMass, layMassStreet, MASS, wallPoint, type MassFront, type MassPole, type MassStreet } from './wire_mass.ts';
+import { alongStreet, bay, clearance, clipEdges, depthOf, fieldFronts, frontsOf, layMass, layMassStreet, MASS, wallPoint, type MassFront, type MassPole, type MassStreet } from './wire_mass.ts';
 import { LOW_M, type WireWorld } from './dressing_wires.ts';
 import type { Edge, Try, XZ } from './dressing.ts';
 
@@ -116,5 +116,71 @@ describe('wire mass on a street', () => {
   });
   it('cuts a wall into chords of at most its chord length', () => {
     for (const f of frontsOf([wall], 8)) expect(Math.hypot(f.x1 - f.x0, f.z1 - f.z0)).toBeLessThanOrEqual(8 + 1e-9);
+  });
+});
+
+describe('wire mass round 3 (P2-1042): bays along the street, drops across it, the tangle', () => {
+  // the strip's poles on the north kerb, fronts behind them (z -6) and across the road (z 14.5, facing north)
+  const ACROSS: MassFront[] = [...FRONTS, { x0: -40, z0: 14.5, x1: -13, z1: 14.5, y: 0.15, h: 14.6 }, { x0: 13, z0: 14.5, x1: 40, z1: 14.5, y: 0.15, h: 12.8 }];
+  const mass = layMass(POLES, ACROSS, MASS, 1042);
+  const ends2 = (p: ReturnType<typeof bay>): number[][] => ends(p);
+  it('pairs only poles of one kerb: a pole across the road is never a bay neighbour (no gantry)', () => {
+    const a: MassPole = { x: 0, y: 0, z: 0, fx: 0, fz: 1 };
+    expect(alongStreet(a, { x: 26, y: 0, z: 0, fx: 0, fz: 1 }, 40)).toBe(true);
+    // straight across a 14 m road, and diagonally across it 20 m on
+    expect(alongStreet(a, { x: 0, y: 0, z: 14, fx: 0, fz: -1 }, 40)).toBe(false);
+    expect(alongStreet(a, { x: 20, y: 0, z: 14, fx: 0, fz: -1 }, 40)).toBe(false);
+    // poles laid alternately on both kerbs hang no bay at all
+    const zig: MassPole[] = [0, 26, 52].map((x, i) => ({ x, y: 0.15, z: i % 2 ? 14 : 0.55, fx: 0, fz: i % 2 ? -1 : 1 }));
+    expect(layMass(zig, ACROSS, MASS, 7).filter((p) => p.role === 'bay')).toHaveLength(0);
+  });
+  it('sends a share of the drops across the road to the far fronts, the rest to the fronts behind', () => {
+    const drops = mass.filter((p) => p.role === 'drop');
+    const across = drops.filter((p) => ends2(p).some((e) => Math.abs((e[2] as number) - 14.5) < 0.1));
+    expect(across.length).toBeGreaterThanOrEqual(3);
+    expect(drops.length - across.length).toBeGreaterThan(across.length);
+  });
+  it('crosses lines: some bays end on another band or the other face than they start', () => {
+    const bays = mass.filter((p) => p.role === 'bay');
+    const crossing = bays.filter((p) => {
+      const [e0, e1] = ends2(p) as [number[], number[]];
+      return Math.abs((e0[1] as number) - (e1[1] as number)) > 0.4 || Math.abs((e0[2] as number) - (e1[2] as number)) > 0.15;
+    });
+    expect(crossing.length).toBeGreaterThanOrEqual(2);
+    expect(new Set(bays.map((p) => p.k)).size).toBe(2);
+  });
+  it('hangs some top band bays slack, and every line still keeps LOW_M over the ground', () => {
+    const sy = mass.filter((p) => p.role === 'bay').map((p) => (p.span as number[])[3] as number);
+    expect(Math.max(...sy)).toBeGreaterThan(MASS.sag[1]);
+    for (const p of mass.filter((q) => q.span)) expect(clearance(p, MASS, 0.15)).toBeGreaterThanOrEqual(LOW_M - 1e-9);
+  });
+  it('drops to the fronts behind at sign height as well as balcony height', () => {
+    const wallY = mass.filter((p) => p.role === 'drop').map((p) => Math.min(...ends2(p).map((e) => e[1] as number)));
+    expect(Math.min(...wallY)).toBeLessThan(0.15 + 5);
+  });
+  it('keeps a refused piece out: the fits check holds every bay and drop', () => {
+    const none = layMass(POLES, ACROSS, MASS, 1042, (p) => !p.span);
+    expect(none.filter((p) => p.span)).toHaveLength(0);
+  });
+  it('finds fronts from the building distance field on either side of a kerb, within its reach', () => {
+    const kerb: Edge = { kind: 'foot:road', pts: [[0, 0], [60, 0]], area: 'a' };
+    // buildings 3 m behind the kerb (z -3 and beyond) and 20 m across (z 20 and beyond, out of a 9 m reach)
+    const world = { buildDist: (_x: number, z: number) => (z <= -3 ? 0 : z >= 20 ? 0 : Math.min(z + 3, 20 - z)) } as WireWorld;
+    const fr = fieldFronts([kerb], world, 3, 9);
+    expect(fr.length).toBeGreaterThan(10);
+    for (const f of fr) expect(Math.abs(f.z0 + 3) <= 0.5 && Math.abs(f.z1 + 3) <= 0.5).toBe(true);
+  });
+  it('keeps to one kerb on a street with a side', () => {
+    const k1: Edge = { kind: 'foot:road', pts: [[0, 0], [160, 0]], area: 'a' };
+    const k2: Edge = { kind: 'foot:road', pts: [[160, 10], [0, 10]], area: 'a' };
+    const world: WireWorld = { fit: () => true, groundY: () => 0, inLane: (_x, z) => z > 0.5 && z < 9.5, buildDist: (_x, z) => (z <= -3 || z >= 13 ? 0 : 5), lamps: [] };
+    const st: MassStreet = { area: 'a', pole: 'electric_pole', edges: ['foot:road'], box: [10, -30, 150, 30], side: [0, -1], out: 0.45, pitch: [24, 30], slide: 4, lampGap: 3, reach: 30, chord: 3, frontH: 12, clear: 5.8, wallReach: 9 };
+    const m = layMassStreet('s', st, new Map([['a', [k1, k2]]]), [], world, 1042);
+    expect(m.poles.length).toBeGreaterThanOrEqual(4);
+    for (const p of m.poles) expect(p.z).toBeLessThan(1);
+    expect(m.pieces.some((p) => p.edge === 'wire:mass_bay')).toBe(true);
+    // drops cross the road to the fronts at z 13, each keeping 5.8 m over the lane
+    const across = m.pieces.filter((p) => p.edge === 'wire:mass_drop' && p.span && Math.abs(p.z + (p.span[2] as number) * 4 - 13) < 1 || (p.span && Math.abs(p.z - (p.span[2] as number) * 4 - 13) < 1 && p.edge === 'wire:mass_drop'));
+    expect(across.length).toBeGreaterThan(0);
   });
 });

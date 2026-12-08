@@ -263,6 +263,14 @@ export const WEAR_KINDS = {
   cc_lamp_heritage: {
     metal_painted_dark: { bare: '#57402f', rough: 0.55, bare_rough: 0.82 },
   },
+  // (P2-1042) the feeder pillar's sheet steel rusts where its paint is knocked off (door edges, the cap's lip, the
+  // foot), dull and rough; its cast plinth chips to a paler, rougher concrete (reader P2-840: a fresh painted cabinet)
+  electric_box: {
+    metal_painted_grey: { bare: '#5c3e2c', rough: 0.6, bare_rough: 0.9 },
+    concrete_precast: { bare: '#a49e94', rough: 0.9, bare_rough: 0.95 },
+    // a cable's PVC sheath scuffs to a duller black, never to a pale rope (the default bare)
+    plastic_moulded: { bare: '#383735', rough: 0.7, bare_rough: 0.85 },
+  },
 };
 
 /**
@@ -270,7 +278,7 @@ export const WEAR_KINDS = {
  * far as the curvature does: a 4 mm reach on a handcart's 4 mm arris is a 1 px line at 3 m, while a thela's green
  * paint is chipped back a centimetre or two along every arris (Street View 04 of Netaji Subhash Marg, 2025-10).
  */
-export const WEAR_CURV_M = { electric_pole: 0.01, handcart: 0.015, barricade_water_red: 0.012, lamp_street_pole: 0.01, cc_lamp_heritage: 0.008, cp_column: 0.012, cp_colonnade_bay: 0.012, cp_walk_strip: 0.006, cp_colonnade_lamp: 0.004 };
+export const WEAR_CURV_M = { electric_box: 0.02, electric_pole: 0.01, handcart: 0.015, barricade_water_red: 0.012, lamp_street_pole: 0.01, cc_lamp_heritage: 0.008, cp_column: 0.012, cp_colonnade_bay: 0.012, cp_walk_strip: 0.006, cp_colonnade_lamp: 0.004 };
 
 /** The material table of a kind for the Blender job: every material of the glb gets an entry. */
 export function wearMaterials(kind, materialNames) {

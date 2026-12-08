@@ -1,0 +1,52 @@
+{
+ "asset": "wire_strip__r3",
+ "sheet": "2026-12-08.jpg",
+ "photo": "harness/design/reference/reality/electric_box/add_01.jpg (2026-02-07, Misa.stefanovic.07, CC BY-SA 4.0)",
+ "maker": "builder P2-1042",
+ "reader": "reader P2-1042 look-dev reader",
+ "model": "sonnet",
+ "batch": [
+  "wire_strip__r3",
+  "electric_box__bake_r2"
+ ],
+ "bar": "common",
+ "minutes": 10,
+ "rows": [
+  {
+   "differs": "Pass: bays run along the street with drops across, and the gantry-like long span is gone. Residual: one thin pair still crosses the whole road diagonally with no slack, only seen as two faint lines.",
+   "notice": 3
+  },
+  {
+   "differs": "The right-side bay in the along view is a dense, near-uniform curtain of parallel black lines, like a combed ribbon. The photo has thick bundles of unequal thickness, some hanging loose, with single wires leaving the mass at odd angles. Crossing tangle is only at pole heads.",
+   "notice": 10
+  },
+  {
+   "differs": "Slack loops exist (coils at the pole head in head3m and pole3m) but mid-bay sag is small and even; spans are straight at 10 m. Photo shows deep uneven droop and wires hanging low across the frame.",
+   "notice": 10
+  },
+  {
+   "differs": "Drops to fronts are better at sign and balcony height (many lines reach the right building), but on the left side of the along view only a few drops reach the front. Photo is dense on both sides.",
+   "notice": 10
+  },
+  {
+   "differs": "At 3 m looking up (up and pole3m) the wire mass is a hard dark ribbon with a dotted or stippled edge (aliasing, sparkle) where lines thin out. Photo wires are clean, soft thin lines.",
+   "notice": 3
+  },
+  {
+   "differs": "Wires are uniform black with no varied insulation colour, no tape wraps, no hanging junk (kites, cloth, cut ends). Photo mass has grey, brown and white cables and clutter.",
+   "notice": 3
+  },
+  {
+   "differs": "Pole is a plain grey cylinder with a clean box and very little on it. Photo poles carry transformers, boxes, brackets and a heavy knot of cable at the shaft.",
+   "notice": 3
+  },
+  {
+   "differs": "Tree leaves clump through the wire mass at the pole head with a flat dark cut-out look and dithered edges.",
+   "notice": 0
+  },
+  {
+   "differs": "Building fronts, balconies, signs, canopies and ground are blockout or kit stand-ins; fronts, not this asset.",
+   "notice": 0
+  }
+ ]
+}

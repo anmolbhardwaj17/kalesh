@@ -75,6 +75,17 @@ export interface MassSpec {
   /** (P2-1041) the longest pole to pole chord a bay hangs on (m): two poles farther apart are not neighbours (a street
    * where a pole found no ground leaves a gap, never one bay sheared across it) */
   maxSpan?: number;
+  /** (P2-1042) the tangle: the share of bays whose far end clamps at another band, or on the pole's other face (their
+   * lines cross the others' in side view and in plan), the share of thin bays, and the share of the top band's bays hung
+   * slack with their vertical scale */
+  cross?: number;
+  thinShare?: number;
+  slackShare?: number;
+  slack?: [number, number];
+  /** (P2-1042) the share of drops that cross the road to the front across it (service lines run across the street, the
+   * bays along it), their wall end over that front's ground */
+  across?: number;
+  acrossAt?: [number, number];
 }
 
 /** The mass of an Old Delhi market street (add_01). */
@@ -90,12 +101,18 @@ export const MASS: MassSpec = {
   face: -0.12,
   perPair: [4, 6],
   sag: [0.7, 1.6],
-  drops: [5, 7],
-  dropAt: [3.6, 8.2],
+  drops: [8, 11],
+  dropAt: [3.0, 7.2],
   under: 0.8,
   spread: 10,
   dropSag: [0.14, 0.4],
   wallOut: 0.04,
+  cross: 0.4,
+  thinShare: 0.35,
+  slackShare: 0.3,
+  slack: [1.7, 2.3],
+  across: 0.3,
+  acrossAt: [5.8, 8.6],
 };
 
 /** The deepest any line of a bay kind hangs under its chord at t (0 to 1), in its own metres: wire_bundle's slack line
@@ -172,62 +189,89 @@ function resnapped(fronts: MassFront[], best: MassFront, p: MassPole, along: num
   return [f, wx, wz];
 }
 
+/** (P2-1042) Whether two poles are neighbours along one kerb: the chord within `max` m and within 25 degrees of both
+ * poles' axes (their local x, across their fronts), so a bay never spans the road like a gantry (dressing_wires.ts
+ * neighbours keeps the same rule). */
+export function alongStreet(a: MassPole, b: MassPole, max: number): boolean {
+  const dx = b.x - a.x;
+  const dz = b.z - a.z;
+  const d = Math.hypot(dx, dz);
+  if (d > max || d < 1e-6) return false;
+  const cos25 = Math.cos((25 * Math.PI) / 180);
+  return Math.abs((dx * -a.fz + dz * a.fx) / d) >= cos25 && Math.abs((dx * -b.fz + dz * b.fx) / d) >= cos25;
+}
+
 const range = (r: () => number, [lo, hi]: [number, number]): number => lo + (hi - lo) * r();
 const count = (r: () => number, [lo, hi]: [number, number]): number => lo + Math.floor(r() * (hi - lo + 1));
 
 /** The mass over poles in street order (each pole's neighbour is the next) and the fronts behind them. */
-export function layMass(poles: MassPole[], fronts: MassFront[], spec: MassSpec, seed: number): MassPiece[] {
+export function layMass(poles: MassPole[], fronts: MassFront[], spec: MassSpec, seed: number, fits: (p: MassPiece) => boolean = () => true): MassPiece[] {
   const out: MassPiece[] = [];
   const r = rng(seed);
   const used: Set<number>[] = poles.map(() => new Set<number>());
-  // the bays between neighbours: one thin bay and the rest fat bundles, each band in turn, ends drawn on each pole
+  const nb = spec.bands.length;
+  // the bays between neighbours along the street: thin and fat mixed, each band in turn, ends drawn on each pole; a
+  // share crosses to another band or the other face at its far end, a share of the top band hangs slack
   for (let i = 0; i + 1 < poles.length; i++) {
     const a = poles[i] as MassPole;
     const b = poles[i + 1] as MassPole;
     const n = count(r, spec.perPair);
-    if (Math.hypot(b.x - a.x, b.z - a.z) > (spec.maxSpan ?? Infinity)) continue;
+    if (!alongStreet(a, b, spec.maxSpan ?? Infinity)) continue;
     for (let k = 0; k < n; k++) {
-      const band = k % spec.bands.length;
+      const band = k % nb;
       const h = spec.bands[band] as number;
-      const kind = k === 1 ? spec.thin : spec.bundle;
+      const kind = k === 1 || (k > 1 && r() < (spec.thinShare ?? 0)) ? spec.thin : spec.bundle;
+      const crossing = k > 0 && r() < (spec.cross ?? 0);
+      // a crossing bay's far end: another band (its line runs across the others), or the same band on the other face
+      const bandB = crossing && r() < 0.65 ? (band + 1 + Math.floor(r() * (nb - 1))) % nb : band;
+      const faceB = crossing && bandB === band ? -spec.face : spec.face;
       const pa = clampAt(a, h + (r() * 2 - 1) * spec.jitter, spec.face + (r() * 2 - 1) * 0.03);
-      const pb = clampAt(b, h + (r() * 2 - 1) * spec.jitter, spec.face + (r() * 2 - 1) * 0.03);
-      const sy = range(r, spec.sag);
+      const pb = clampAt(b, (spec.bands[bandB] as number) + (r() * 2 - 1) * spec.jitter, faceB + (r() * 2 - 1) * 0.03);
+      const slack = band === 0 && k >= nb && r() < (spec.slackShare ?? 0) * 2;
+      const sy = slack && spec.slack ? range(r, spec.slack) : range(r, spec.sag);
       // end for end at random: a bundle's swing and its tape sit at the other pole
       const p = r() < 0.5 ? bay(spec, kind, pa, pb, sy, 'bay') : bay(spec, kind, pb, pa, sy, 'bay');
-      if (clearance(p, spec, Math.max(a.y, b.y)) < LOW_M) continue;
+      if (clearance(p, spec, Math.max(a.y, b.y)) < LOW_M || !fits(p)) continue;
       out.push(p);
       used[i]?.add(band);
-      used[i + 1]?.add(band);
+      used[i + 1]?.add(bandB);
     }
   }
-  // the fan of drops from each pole to the nearest front
+  // the fan of drops from each pole to the nearest front behind it and, for a share, to the nearest front across the
+  // road (a front is behind the pole when its wall lies against the pole's front, the road side)
   poles.forEach((p, i) => {
-    let best: MassFront | null = null;
-    let bd = Infinity;
+    let own: MassFront | null = null;
+    let across: MassFront | null = null;
+    let od = Infinity;
+    let ad = Infinity;
     for (const f of fronts) {
       const [wx, wz] = wallPoint(f, p.x, p.z, 0, 0);
       const d = Math.hypot(wx - p.x, wz - p.z);
-      if (d < bd) { bd = d; best = f; }
+      const ahead = (wx - p.x) * p.fx + (wz - p.z) * p.fz;
+      if (ahead > 3) { if (d < ad) { ad = d; across = f; } } else if (d < od) { od = d; own = f; }
     }
-    if (!best) return;
     const n = count(r, spec.drops);
     for (let k = 0; k < n; k++) {
-      const band = Math.floor(r() * spec.bands.length);
+      const band = Math.floor(r() * nb);
       const h = spec.bands[band] as number;
+      const over = !!across && r() < (spec.across ?? 0);
+      const best = over ? across : own;
+      if (!best) continue;
       const along = (k / Math.max(1, n - 1) - 0.5) * 2 * spec.spread + (r() * 2 - 1) * 1.5;
-      const [f, wx, wz] = spec.resnap ? resnapped(fronts, best, p, along, spec.wallOut) : [best, ...wallPoint(best, p.x, p.z, along, spec.wallOut)] as [MassFront, number, number];
-      const kind = k % 2 ? spec.thin : spec.bundle;
+      const [f, wx, wz] = spec.resnap ? resnapped(fronts, best, p, along, spec.wallOut) : [best, ...wallPoint(best, p.x, p.z, along, spec.wallOut, [p.x, p.z])] as [MassFront, number, number];
+      // a drop across the road is mostly a fat bundle (a lone thin line over a lane reads as dashes from 10 m, P2-057)
+      const kind = (over ? r() < 0.25 : k % 2 || r() < (spec.thinShare ?? 0)) ? spec.thin : spec.bundle;
       const sy = range(r, spec.dropSag);
-      let wy = f.y + Math.min(range(r, spec.dropAt), f.h - spec.under);
+      let wy = f.y + Math.min(range(r, over && spec.acrossAt ? spec.acrossAt : spec.dropAt), f.h - spec.under);
       const a = clampAt(p, h + (r() * 2 - 1) * spec.jitter, spec.face);
       let d = bay(spec, kind, a, [wx, wy, wz], sy, 'drop');
+      const ok = (q: MassPiece): boolean => clearance(q, spec, Math.min(p.y, f.y)) >= LOW_M && fits(q);
       // raised half a metre at a time while it hangs too low (never over the roof's edge)
-      while (clearance(d, spec, Math.min(p.y, f.y)) < LOW_M && wy + 0.5 <= f.y + f.h - spec.under) {
+      while (!ok(d) && wy + 0.5 <= f.y + f.h - spec.under) {
         wy += 0.5;
         d = bay(spec, kind, a, [wx, wy, wz], sy, 'drop');
       }
-      if (clearance(d, spec, Math.min(p.y, f.y)) < LOW_M) continue;
+      if (!ok(d)) continue;
       out.push(d);
       used[i]?.add(band);
     }
@@ -265,6 +309,15 @@ export interface MassStreet {
   chord: number;
   frontH: number;
   clear: number;
+  /** (P2-1042) the poles stand on one kerb only: the kerb runs whose middle lies on this side (a world direction) of
+   * the runs' centre. Delhi's poles keep to one side of a lane; its service drops cross it. */
+  side?: [number, number];
+  /** (P2-1042) the fronts found from the building distance field, not the building edges: from every kerb run, every
+   * `chord` m, out to the first building within `wallReach` m on either side (a street of kit buildings, which the plot
+   * pass's building edges do not carry) */
+  wallReach?: number;
+  /** (P2-1042) spec fields this street sets over MASS (drops, heights, the tangle) */
+  mass?: Partial<MassSpec>;
 }
 
 export interface MassLaid {
@@ -347,12 +400,63 @@ function overLanes(p: Placement, world: WireWorld, top: number, half: number): n
   return low;
 }
 
+/** (P2-1042) Fronts from the building distance field: from each kerb run, every `step` m, the first point out to
+ * `reach` m on either side where a building stands (buildDist under 0.6 m), joined into wall pieces while neighbours
+ * stand within 1.6 steps of each other on the same side. */
+export function fieldFronts(kerbs: Edge[], world: WireWorld, step: number, reach: number): { x0: number; z0: number; x1: number; z1: number }[] {
+  const out: { x0: number; z0: number; x1: number; z1: number }[] = [];
+  for (const e of kerbs) {
+    const pts = e.pts as XZ[];
+    let len = 0;
+    const seg: { a: XZ; b: XZ; s: number; l: number }[] = [];
+    for (let i = 1; i < pts.length; i++) {
+      const a = pts[i - 1] as XZ;
+      const b = pts[i] as XZ;
+      const l = Math.hypot(b[0] - a[0], b[1] - a[1]);
+      if (l > 1e-6) seg.push({ a, b, s: len, l });
+      len += l;
+    }
+    for (const sgn of [1, -1]) {
+      let prev: [number, number] | null = null;
+      for (let s = 0.5; s <= len - 0.5; s += step) {
+        const g = seg.find((q) => s <= q.s + q.l) ?? seg[seg.length - 1];
+        if (!g) break;
+        const t = (s - g.s) / g.l;
+        const x = g.a[0] + (g.b[0] - g.a[0]) * t;
+        const z = g.a[1] + (g.b[1] - g.a[1]) * t;
+        const nx = (-(g.b[1] - g.a[1]) / g.l) * sgn;
+        const nz = ((g.b[0] - g.a[0]) / g.l) * sgn;
+        let hit: [number, number] | null = null;
+        for (let d = 0.5; d <= reach; d += 0.5) {
+          if (world.buildDist(x + nx * d, z + nz * d) < 0.6) { hit = [x + nx * d, z + nz * d]; break; }
+        }
+        if (hit && prev && Math.hypot(hit[0] - prev[0], hit[1] - prev[1]) <= step * 1.6) out.push({ x0: prev[0], z0: prev[1], x1: hit[0], z1: hit[1] });
+        prev = hit;
+      }
+    }
+  }
+  return out;
+}
+
 /** The mass of one street: its poles and pieces as placements (formal, the bays hung by their spans), each pole a
  * probe of `world.fit` (the caller decides whether it takes its ground). */
-export function layMassStreet(name: string, st: MassStreet, byArea: Map<string, Edge[]>, walls: Edge[], world: WireWorld, seed: number, spec: MassSpec = { ...MASS, resnap: true, maxSpan: 40 }): MassLaid {
+export function layMassStreet(name: string, st: MassStreet, byArea: Map<string, Edge[]>, walls: Edge[], world: WireWorld, seed: number, base: MassSpec = { ...MASS, resnap: true, maxSpan: 40 }): MassLaid {
+  const spec: MassSpec = { ...base, ...(st.mass ?? {}) };
   const refused: Record<string, number> = {};
   const no = (why: string, n = 1): void => { refused[why] = (refused[why] ?? 0) + n; };
-  const edges = clipEdges((byArea.get(st.area) ?? []).filter((e) => st.edges.includes(e.kind)), st.box, st.band);
+  const kerbs = clipEdges((byArea.get(st.area) ?? []).filter((e) => st.edges.includes(e.kind)), st.box, st.band);
+  let edges = kerbs;
+  if (st.side) {
+    // the runs' centre, and the runs whose middle lies on `side` of it
+    const all = kerbs.flatMap((e) => e.pts);
+    const cx = all.reduce((t, q) => t + q[0], 0) / Math.max(1, all.length);
+    const cz = all.reduce((t, q) => t + q[1], 0) / Math.max(1, all.length);
+    const [sx, sz] = st.side;
+    edges = kerbs.filter((e) => {
+      const m = e.pts[Math.floor(e.pts.length / 2)] as XZ;
+      return (m[0] - cx) * sx + (m[1] - cz) * sz > 0;
+    });
+  }
   const ring = { pole: st.pole, cable: spec.thin, bay: spec.bay, top: spec.top, edges: st.edges, out: st.out, pitch: st.pitch, slide: st.slide, minEdge: st.minEdge, span: [0, 0], sag: [1, 1], clear: st.clear, lampM: 0, lampGap: st.lampGap } as WireSpec;
   // a mass pole only probes its ground: the dressing never gives way to it
   const laid = layPoles(ring, `mass:${name}`, edges, { ...world, fit: (t) => world.fit(t, false) }, seed);
@@ -360,11 +464,12 @@ export function layMassStreet(name: string, st: MassStreet, byArea: Map<string, 
   if (poles.length < 2) { no('mass_no_poles'); return { poles: [], pieces: [], refused, edges: edges.length, fronts: 0 }; }
   const fb = st.frontBand && st.band ? { c: st.band.c, r: st.frontBand } : undefined;
   const near = (x: number, z: number): boolean => poles.some((p) => Math.hypot(p.x - x, p.z - z) <= st.reach);
-  const fronts: MassFront[] = frontsOf(clipEdges(walls, st.box, fb), st.chord).filter((f) => near((f.x0 + f.x1) / 2, (f.z0 + f.z1) / 2)).map((f) => {
+  const found = st.wallReach ? fieldFronts(kerbs, world, st.chord, st.wallReach) : frontsOf(clipEdges(walls, st.box, fb), st.chord);
+  const fronts: MassFront[] = found.filter((f) => near((f.x0 + f.x1) / 2, (f.z0 + f.z1) / 2)).map((f) => {
     const mx = (f.x0 + f.x1) / 2;
     const mz = (f.z0 + f.z1) / 2;
     const g = world.groundY(mx, mz);
-    const y = Number.isFinite(g) ? g : (poles[0] as MassPole).y;
+    const y = Number.isFinite(g) ? g : (poles.reduce((a, b) => (Math.hypot(b.x - mx, b.z - mz) < Math.hypot(a.x - mx, a.z - mz) ? b : a)) as MassPole).y;
     // the roof a metre and a half inside the wall (away from the nearest pole)
     const pn = poles.reduce((a, b) => (Math.hypot(b.x - mx, b.z - mz) < Math.hypot(a.x - mx, a.z - mz) ? b : a));
     const d = Math.hypot(mx - pn.x, mz - pn.z) || 1;
@@ -374,10 +479,12 @@ export function layMassStreet(name: string, st: MassStreet, byArea: Map<string, 
   if (!fronts.length) no('mass_no_fronts');
   const half = spec.bay / 2;
   const pieces: Placement[] = [];
-  for (const m of layMass(poles, fronts, spec, seed)) {
-    const p: Placement = { k: m.k, x: m.x, y: m.y, z: m.z, yaw: m.yaw, s: m.s, area: st.area, cls: 'poles_and_wires', edge: `wire:mass_${m.role}`, f: true, ...(m.span ? { span: m.span } : {}) };
-    if (m.span && overLanes(p, world, spec.top, half) < st.clear) { no(`mass_${m.role}_clear`); continue; }
-    pieces.push(p);
+  const place = (m: MassPiece): Placement => ({ k: m.k, x: m.x, y: m.y, z: m.z, yaw: m.yaw, s: m.s, area: st.area, cls: 'poles_and_wires', edge: `wire:mass_${m.role}`, f: true, ...(m.span ? { span: m.span } : {}) });
+  // a bay or drop keeps `clear` m over every lane it crosses (a drop is raised until it does)
+  const overOk = (m: MassPiece): boolean => !m.span || overLanes(place(m), world, spec.top, half) >= st.clear;
+  for (const m of layMass(poles, fronts, spec, seed, overOk)) {
+    if (!overOk(m)) { no(`mass_${m.role}_clear`); continue; }
+    pieces.push(place(m));
   }
   return { poles: laid.map((p) => ({ k: st.pole, x: p.x, z: p.z, y: p.y, yaw: yawOf(p.fx, p.fz), s: 1, area: st.area, cls: 'poles_and_wires', edge: 'wire:mass_pole', f: true })), pieces, refused, edges: edges.length, fronts: fronts.length };
 }
