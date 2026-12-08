@@ -3116,3 +3116,37 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-09 00:37 [P2-959] partial: Two rounds: every zone family lays kit pieces on frame masses map wide; no bay inside a neighbour mass (0 over 942 tiles), one node per step with a 4 a frame cap, clear look-proof eyes; shots read. stream_far_200 still red (9 frames over 33 ms at load 3.4), single node overruns left; follow-up P2-1063. Full npm test green on the merged branch: vitest 3755, Godot 754. Forced: the world lane's other partials are other problems (follow-up P2-1063, lane world)
 - 2026-12-09 00:39 [P2-1062] start (attempt 1): Boot regressed on main: 7.7 s (c91b057c6) to 10.4 s (verify --quick red at 33f7f4c49)
 - 2026-12-09 01:20 [P2-1062] done: No merge added boot time: warm boots in verify2 read c91b057c6 5507 to 5874 ms, 33f7f4c49 5546 to 5617 ms, HEAD 5602 to 6983 ms; only the first boot after a fresh snapshot is slow under swap (10 to 13.5 s). Fix: verify judges a warm boot when the first boot trips the budget (harness/bin/coldboot.mjs, 5 tests, fail before, pass after). verify --quick OK 13/13, boot 7327 ms. Full npm test green: vitest 3760, Godot 754.
+- 2026-12-09 01:21 [P2-1026] start (attempt 1): Composite streaming step p99 over 0.85 ms in stream_far_200 (0.862 to 0.903 quiet)
+- 2026-12-09 01:21 [P2-1063] start (attempt 1): Kit recipe streaming cost: stream_far_200 green with pieces on, single node add and free under budget, overlapping masses
+- 2026-12-09 01:33 replan RP-185 from note mmxf4m6ae: open
+- 2026-12-09 01:33 mentor message mmxf4m6ae handled (triage direction): Running a Fable flow audit now. It reads how we work, finds why the same faults come back, and writes a foundation first, build fast flow with refine tickets for later and the full tests every 3 to 4 days. I apply it when it lands and tell you what changed.
+- 2026-12-09 01:48 replan RP-185 done: Flow reset written: harness/design/audits/2026-12-09_FLOW_RESET.md (merge bar of 3 lines, refine register in place of partials and follow-ups, class fix in the shared system, merge check per merge, full test and perf in a window every 4 days or 12 merges) plus the register draft 2026-12-09_REFINE_DRAFT.md; the orchestrator applies section 4 and the queue of section 5
+- 2026-12-09 01:59 replan RP-186 from note mmxf5k3aw: open
+- 2026-12-09 01:59 mentor message mmxf5k3aw handled (triage direction): Adding the gameplay track. The planner writes it as small tasks: mission system and grey HUD first, then map and minimap, mission givers, save, then the first two missions on the golden street. It runs as a second builder beside the world lane.
+- 2026-12-09 02:00 replan RP-187 from note mmxf5kr1t: applied: Gameplay track planner (RP-186) told to research GTA VI HUD, mission helpers and map screen and set the grey HUD, minimap, map and helper task defaults from what we take (inspiration only, no copying)
+- 2026-12-09 02:00 mentor message mmxf5kr1t handled (triage direction): The gameplay planner now researches how GTA VI sets up its HUD, mission helpers and map, and our first HUD, minimap and map tasks take their defaults from it. Ideas only, never their exact look.
+- 2026-12-09 02:07 replan RP-186 done: Gameplay track planned in harness/design/GAMEPLAY_TRACK.md: 14 tasks (GP-1 to GP-14, add-json block in section 10) for M01 and M02 playable from the golden street in grey, with a GTA VI reference section; tasks not added yet, orchestrator applies per section 9
+- 2026-12-09 02:12 added 14 tasks: P2-1064, P2-1065, P2-1066, P2-1067, P2-1068, P2-1069, P2-1070, P2-1071, P2-1072, P2-1073, P2-1074, P2-1075, P2-1076, P2-1077
+- 2026-12-09 02:12 [P2-1064] tagged: lane gameplay, look false
+- 2026-12-09 02:12 [P2-1065] tagged: lane gameplay, look false
+- 2026-12-09 02:12 [P2-1066] tagged: lane gameplay, look false
+- 2026-12-09 02:12 [P2-1067] tagged: lane gameplay, look false
+- 2026-12-09 02:13 [P2-1068] tagged: lane gameplay, look false
+- 2026-12-09 02:13 [P2-1069] tagged: lane gameplay, look false
+- 2026-12-09 02:13 [P2-1070] tagged: lane gameplay, look false
+- 2026-12-09 02:13 [P2-1071] tagged: lane gameplay, look false
+- 2026-12-09 02:13 [P2-1072] tagged: lane gameplay, look false
+- 2026-12-09 02:13 [P2-1073] tagged: lane gameplay, look false
+- 2026-12-09 02:13 [P2-1074] tagged: lane gameplay, look false
+- 2026-12-09 02:13 [P2-1075] tagged: lane gameplay, look false
+- 2026-12-09 02:13 [P2-1076] tagged: lane gameplay, look false
+- 2026-12-09 02:13 [P2-1077] tagged: lane gameplay, look false
+- 2026-12-09 02:13 [P3-016] skipped: replaced by the gameplay track P2-1064
+- 2026-12-09 02:14 [P3-017] skipped: replaced by the gameplay track P2-1065
+- 2026-12-09 02:14 [P3-033] skipped: replaced by the gameplay track P2-1066 and P2-1069
+- 2026-12-09 02:14 [P3-034] skipped: replaced by the gameplay track P2-1068
+- 2026-12-09 02:14 [P3-037] skipped: replaced by the gameplay track P2-1070
+- 2026-12-09 02:14 [P3-004] skipped: replaced by the gameplay track P2-1071
+- 2026-12-09 02:14 [P4-003] skipped: replaced by the gameplay track P2-1076
+- 2026-12-09 02:14 [P4-004] skipped: replaced by the gameplay track P2-1077
+- 2026-12-09 02:14 [P2-1064] start (attempt 1): Save core and the money ledger: one save with all three leads

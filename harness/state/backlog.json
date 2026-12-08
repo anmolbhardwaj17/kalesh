@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-08T19:50:40.887Z",
+  "updated": "2026-12-08T20:44:52.336Z",
   "phases": [
     {
       "id": "P0",
@@ -3320,7 +3320,9 @@
       "kind": "feature",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "The grey HUD is P2-1067; this task becomes the HUD look pass after the owner plays the grey HUD."
+      ],
       "created": "2026-11-11T12:33:40.827Z",
       "model": "opus",
       "type": "system",
@@ -3381,9 +3383,11 @@
       "agent": "builder",
       "priority": 2,
       "kind": "feature",
-      "status": "todo",
+      "status": "skipped",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "skipped: replaced by the gameplay track P2-1071"
+      ],
       "created": "2026-11-11T12:33:40.827Z",
       "type": "system",
       "order": 90,
@@ -3436,7 +3440,8 @@
       "status": "todo",
       "attempts": 0,
       "notes": [
-        "Anmol 2026-11-14: every directed scene in M01 to M04 gets a written shot list (shot type, lens, move, light, sound cue) following STYLE_BIBLE.md 'Cinematography and cutscenes' and the P3-009 library, before it is built."
+        "Anmol 2026-11-14: every directed scene in M01 to M04 gets a written shot list (shot type, lens, move, light, sound cue) following STYLE_BIBLE.md 'Cinematography and cutscenes' and the P3-009 library, before it is built.",
+        "M01 and M02 lines are P2-1072; M03 and M04 remain."
       ],
       "created": "2026-11-11T12:33:40.827Z",
       "type": "content"
@@ -3471,9 +3476,11 @@
       "agent": "builder",
       "priority": 3,
       "kind": "feature",
-      "status": "todo",
+      "status": "skipped",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "skipped: replaced by the gameplay track P2-1076"
+      ],
       "created": "2026-11-11T12:33:40.827Z",
       "type": "mission"
     },
@@ -3507,9 +3514,11 @@
       "agent": "builder",
       "priority": 3,
       "kind": "feature",
-      "status": "todo",
+      "status": "skipped",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "skipped: replaced by the gameplay track P2-1077"
+      ],
       "created": "2026-11-11T12:33:40.827Z",
       "type": "mission"
     },
@@ -13931,9 +13940,11 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "todo",
+      "status": "skipped",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "skipped: replaced by the gameplay track P2-1064"
+      ],
       "created": "2026-11-19T22:45:37.229Z",
       "model": "opus",
       "type": "system",
@@ -13960,9 +13971,11 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "todo",
+      "status": "skipped",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "skipped: replaced by the gameplay track P2-1065"
+      ],
       "created": "2026-11-19T22:45:37.230Z",
       "model": "opus",
       "type": "system",
@@ -14460,9 +14473,11 @@
       "agent": "builder",
       "priority": 3,
       "kind": "feature",
-      "status": "todo",
+      "status": "skipped",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "skipped: replaced by the gameplay track P2-1066 and P2-1069"
+      ],
       "created": "2026-11-19T22:45:37.234Z",
       "model": "opus",
       "type": "system",
@@ -14490,9 +14505,11 @@
       "agent": "builder",
       "priority": 3,
       "kind": "feature",
-      "status": "todo",
+      "status": "skipped",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "skipped: replaced by the gameplay track P2-1068"
+      ],
       "created": "2026-11-19T22:45:37.234Z",
       "model": "opus",
       "type": "system",
@@ -14587,9 +14604,11 @@
       "agent": "builder",
       "priority": 4,
       "kind": "feature",
-      "status": "todo",
+      "status": "skipped",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "skipped: replaced by the gameplay track P2-1070"
+      ],
       "created": "2026-11-19T22:45:37.234Z",
       "model": "opus",
       "type": "system",
@@ -37026,13 +37045,16 @@
       "agent": "builder",
       "priority": 2,
       "kind": "bug",
-      "status": "todo",
-      "attempts": 0,
-      "notes": [],
+      "status": "doing",
+      "attempts": 1,
+      "notes": [
+        "Started with P2-1063, then held: the brief check takes one brief per builder; runs right after P2-1063 on the same branch."
+      ],
       "created": "2026-12-04T11:39:53.288Z",
       "type": "bug",
       "lane": "world",
-      "look": false
+      "look": false,
+      "started": "2026-12-08T19:51:11.593Z"
     },
     {
       "id": "P2-1027",
@@ -38190,12 +38212,400 @@
       "agent": "builder",
       "priority": 2,
       "kind": "feature",
-      "status": "todo",
-      "attempts": 0,
+      "status": "doing",
+      "attempts": 1,
       "notes": [],
       "created": "2026-12-08T18:52:21.163Z",
       "type": "system",
-      "lane": "world"
+      "lane": "world",
+      "started": "2026-12-08T19:51:15.262Z"
+    },
+    {
+      "id": "P2-1064",
+      "phase": "P2",
+      "title": "Save core and the money ledger: one save with all three leads",
+      "desc": "Gameplay track GP-1 (harness/design/GAMEPLAY_TRACK.md). Worktree .worktrees/lane2; never edit game/world, game/render, game/ai or game/vehicles. Build game/core/save.gd as a pure module with no scene access (GAME.md 'Characters and save', TECH.md 'Save'): one JSON save per profile in user://saves/ with a version number and a migration hook. It holds all three leads (driver, cop, fixer) from day 1: place (block id plus metres and heading), vehicle id and health, money, health, wanted level, chapter progress. Shared: mission flags, best time and medal per mission, opened districts (the slice opens Purani Dilli, Station, Connaught Place, ITO), the last checkpoint, playtime. Money moves only through one ledger call (add or spend with a reason word) that refuses to go below zero and keeps the last 20 entries per lead. Writes are atomic (temp file, then rename). A corrupt file or a newer version is kept as .bak and the last good autosave loads with one warning. Other systems register a get and set pair, so missions add their part without editing save.gd. Calls: new_game, load, save, autosave(reason), state_of(lead), to_progress() for state().progress. Busted and wasted money rules wait for the wanted system (refine row). Pillar: Three lives, one city (all three states saved from day 1).",
+      "accept": [
+        "game/tests/test_save.gd: a save with three different lead states is written, loaded and compared field by field with 0 differences; a new game holds all three leads and the 4 slice districts opened",
+        "A truncated save file loads the last good autosave with exactly 1 warning and 0 console errors; a file with a higher version is kept as .bak and refused with a clear message",
+        "Ledger: a spend below zero is refused, the last 20 entries per lead are kept, and state().progress is documented in docs/GAME_HOOKS.md (new section only)",
+        "A scenario or play script drives the feature with real inputs only (no position or flag writes) and its shots show it working; the scenario name is in the report",
+        "Unit tests cover the pure logic (state machines, maths, data validation) and pass"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "doing",
+      "attempts": 1,
+      "notes": [],
+      "created": "2026-12-08T20:42:37.781Z",
+      "model": "opus",
+      "type": "system",
+      "lane": "gameplay",
+      "look": false,
+      "started": "2026-12-08T20:44:52.336Z"
+    },
+    {
+      "id": "P2-1065",
+      "phase": "P2",
+      "title": "Mission core: data schema, objectives, checkpoints, fail, retry and reward as pure logic",
+      "desc": "Gameplay track GP-2 (harness/design/GAMEPLAY_TRACK.md). Worktree .worktrees/lane2. Build game/missions/mission_core.gd with no scene access; the world is reached through an adapter so tests pass a fake one (GAME.md 'Mission system', 'Level design rules'). Mission data in game/data/missions/<ID>.json, ids as in harness/data/milestones.json, places as block id plus metres. Schema: lead, giver (talk or phone), start (spawn pin, vehicle, time of day), objectives in order (kind: go_to, stop_at, board, ride_to, drop_off, escape, lose, talk, wait; goal text key, marker, optional timer, expected seconds, fail list with reason keys), checkpoints, rewards (money by lead, a flag, a place), score rule (time with medal times). Schema check refuses: no goal on the first objective, no drive objective, more than 90 s of expected play between checkpoints, a fail with no reason key. States: idle, starting, running, failed, retrying, completed. Retry restores the checkpoint snapshot; restart goes to objective 1; quit pays nothing; skip checkpoint is offered after 3 fails at the same checkpoint (GTA VI reference, section 5.3). Objectives are goals, not paths: leaving a suggested route never fails (section 5.2). Completion works out score and medal, keeps the best in the save (GP-1), pays the reward once through the ledger and autosaves. Events: mission:start, mission:objective, mission:checkpoint, mission:fail (reason), mission:retry, mission:skip, mission:done. state().mission shape (id, goal, objective, timer, checkpoint, fails, done) in docs/GAME_HOOKS.md. Pillar: Filmi, never cheap (fair fails and an instant retry).",
+      "accept": [
+        "game/tests/test_mission_core.gd: a three objective fixture runs start to done with the 7 event kinds in order, and state.goal is set on the first tick",
+        "Fail and retry: a timer fail emits mission:fail with a non-empty reason; retry restores the snapshot exactly (objective index, timers, flags, fake player place, vehicle health) within 1 tick; skip is offered only after the 3rd fail at one checkpoint",
+        "Schema refuses 4 bad fixtures (no goal, no drive, 120 s between checkpoints, a fail with no reason) naming the rule each time; completion pays the ledger once and a slower rerun keeps the best",
+        "A scenario or play script drives the feature with real inputs only (no position or flag writes) and its shots show it working; the scenario name is in the report",
+        "Any new debug hook is under window.__game.debug and documented in docs/GAME_HOOKS.md; the game logs no console error",
+        "Unit tests cover the pure logic (state machines, maths, data validation) and pass"
+      ],
+      "deps": [
+        "P2-1064"
+      ],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-08T20:42:37.782Z",
+      "model": "opus",
+      "type": "system",
+      "lane": "gameplay",
+      "look": false
+    },
+    {
+      "id": "P2-1066",
+      "phase": "P2",
+      "title": "Mission runner in the city: triggers, checkpoints and the instant retry on the golden street",
+      "desc": "Gameplay track GP-3 (harness/design/GAMEPLAY_TRACK.md). Worktree .worktrees/lane2. game/missions/mission_runner.gd runs the core (GP-2) on the sim clock with the real world adapter game/missions/world_adapter.gd: player place, mode and vehicle health from player_mode (read only), block-local to world through game/geo, mission vehicles spawned at pins. Triggers: enter an area, stop in a zone (speed under 1 m/s), get in or out of a vehicle, a timer. Fail checks: vehicle wrecked, out of time, left the mission area. Checkpoint snapshot and restore of the player, the vehicle and its health, timers and mission actors, without reloading live tiles. Each objective sets the target of game/ui/gps.gd. Debug hooks in game/debug/mission_routes.gd: mission('start'|'state'|'retry'|'quit', id), documented in docs/GAME_HOOKS.md. A test mission DRV0 in game/data/missions/DRV0.json on the golden street: from the auto stand (spawn pin pd01_auto_stand, golden corridor x 0.660 to 0.740 km, y 4.620 to 4.800 km) drive about 300 m south on Netaji Subhash Marg to a marker with a 60 s timer and one checkpoint. Cards come in GP-6; until then the goal shows through the HUD (GP-4) or state(). Pillar: Filmi, never cheap.",
+      "accept": [
+        "Scenario gp_mission_drv0 (spawn pd01_auto_stand, real inputs only): state().mission.goal set within 5 s of sim, both objectives complete, mission:done fires and the reward is in state().progress",
+        "Scenario gp_mission_retry: a timer fail, then retry returns control at the checkpoint in under 3 s of sim (time printed) with the auto health and timer of the snapshot; 5 retries in a row leave the node count equal",
+        "The runner sets the GPS target per objective (state route non-empty within 1 s of each objective); shot gp_drv0_ribbon on the golden street shows the chevrons to the DRV0 marker",
+        "Any new debug hook is under window.__game.debug and documented in docs/GAME_HOOKS.md; the game logs no console error",
+        "Unit tests cover the pure logic (state machines, maths, data validation) and pass"
+      ],
+      "deps": [
+        "P2-1065"
+      ],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-08T20:42:37.782Z",
+      "model": "opus",
+      "type": "system",
+      "lane": "gameplay",
+      "look": false
+    },
+    {
+      "id": "P2-1067",
+      "phase": "P2",
+      "title": "Grey HUD frame: objective line, timer, money, prompts and vitals",
+      "desc": "Gameplay track GP-4 (harness/design/GAMEPLAY_TRACK.md, sections 2 and 5). Worktree .worktrees/lane2. game/ui/hud/ as one CanvasLayer in group hud, grey look (plain dark panels, light text; fonts and colour are the refine look pass). Layout from HUD.md 'Layouts' and 'Component list' with the owner's 2026-11-11 answers (decisions_archive.md 'HUD answers (P1-003)'). Elements: objective (a new goal shows top centre large for 4 s, then in the tracker top left), mission timer, money on change (count up, hides after 4 s), interaction prompt on the object with the key glyph (bottom centre fallback when the anchor is off screen, at most 2 verbs), a small dot on usable things within 6 m (GTA VI reference 5.1), health that hides when full and calm for 8 s, speed in km/h bottom right in a vehicle, an empty slot for the minimap. Fed by mission events and a debug hook hud('demo', ...). Every element readable through debug.hud (visible, text, value). Hides on pause, the map screen and cards. UI words from game/data/translations/ui.csv, falling back to the key. Scope: no wanted, weapon or turn card (refine rows). Pillar: Three lives, one city (the HUD carries each lead's goal and money).",
+      "accept": [
+        "Scenario gp_hud_frame (spawn pd01_auto_stand, demo hook): a new goal shows within 1 s, top centre for 4 s then in the tracker; a money change shows and hides after 4 s; debug.hud reads every element",
+        "Driving shot gp_hud_play_golden at 1920x1080: the HUD covers under 9 percent of the frame, nothing in the centre 40 by 50 percent box, margins of 64 px or more left and right and 56 px top and bottom, no text under 15 px",
+        "On foot at the stand: the dot shows on a usable object within 6 m and the prompt on it within 3 m (shot gp_hud_prompt); the HUD hides on pause",
+        "A scenario or play script drives the feature with real inputs only (no position or flag writes) and its shots show it working; the scenario name is in the report",
+        "Any new debug hook is under window.__game.debug and documented in docs/GAME_HOOKS.md; the game logs no console error",
+        "Unit tests cover the pure logic (state machines, maths, data validation) and pass"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-08T20:42:37.782Z",
+      "model": "opus",
+      "type": "system",
+      "lane": "gameplay",
+      "look": false
+    },
+    {
+      "id": "P2-1068",
+      "phase": "P2",
+      "title": "Grey minimap: route line, distance readout and dynamic visibility",
+      "desc": "Gameplay track GP-5 (harness/design/GAMEPLAY_TRACK.md, section 5.2). Worktree .worktrees/lane2. game/ui/hud/minimap.gd in the HUD slot (GP-4): a rounded rectangle bottom left; roads drawn from the lane pieces of the loaded tiles (read lane_router's data, never edit game/ai); heading up in a vehicle, north up on foot (owner Q3 A); zoom out with speed (80 m radius on foot to about 320 m at 120 km/h); the player arrow; the objective blip clamped to the edge; the route line from game/ui/gps.gd (marigold to the objective, white to a player waypoint); a distance readout to the target on the minimap edge. Visibility setting in game/data/hud.json: Dynamic (default: shown in a vehicle, on a mission or with a target; hidden on foot when calm with no target after 8 s; the minimap_peek key shows it for 5 s), On, Off. Left as hooks for later: the search tint and police blips (wanted HUD), the turn card. Cost printed with the load, never a gate. Pillar: The city opens up (finding your way through real Delhi).",
+      "accept": [
+        "Scenario gp_minimap_route (spawn pd01_auto_stand, target at the New Delhi station forecourt, real inputs): the minimap line and the road chevrons agree on the next turn at 5 sampled points; the distance readout is within 2 percent of the route length left",
+        "Heading at 4 headings by debug.hud: in the auto the map's up is the heading within 5 degrees; on foot north is up; zoom radius 80 m on foot and 300 to 340 m at 120 km/h",
+        "Dynamic: on foot with no target the minimap hides after 8 s calm and shows within 0.5 s of a target set or getting in; shot gp_minimap_close_golden is read",
+        "Any new debug hook is under window.__game.debug and documented in docs/GAME_HOOKS.md; the game logs no console error",
+        "Unit tests cover the pure logic (state machines, maths, data validation) and pass"
+      ],
+      "deps": [
+        "P2-1067"
+      ],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-08T20:42:37.783Z",
+      "model": "opus",
+      "type": "system",
+      "lane": "gameplay",
+      "look": false
+    },
+    {
+      "id": "P2-1069",
+      "phase": "P2",
+      "title": "Mission cards and the pause mission panel: start, pass, fail with retry",
+      "desc": "Gameplay track GP-6 (harness/design/GAMEPLAY_TRACK.md, section 5.3). Worktree .worktrees/lane2. game/ui/hud/cards.gd, grey look. Start card: mission name and lead, 2 s, skippable. Pass card in the owner's answer (Q6 C, a filmi freeze frame): the sim slows to 0.3x over 0.4 s and holds, the title, then time against the best, the medal and the money counting up, the hook line; skippable after 1 s. Fail card: the reason in words, Retry checkpoint (default key), Restart mission, Quit; Skip checkpoint only after 3 fails at the same checkpoint. game/ui/pause_menu.gd gets a mission panel while a mission runs: Retry checkpoint, Restart mission, Quit mission (small edit only). Driven by the runner's events (GP-3). Pillar: Filmi, never cheap (a pass worth seeing, a fair fail).",
+      "accept": [
+        "Scenario gp_cards_drv0: the start card shows within 1 s of the start; the pass card shows time, best, medal and money (shot drv0_done); a timer fail shows its reason in words (shot drv0_fail)",
+        "Retry from the fail card by its key gives control back in under 3 s of sim; Skip shows only after the 3rd fail at one checkpoint; Restart returns to objective 1",
+        "Pause during DRV0 shows the mission panel with 3 entries; Quit mission returns to free roam with 0 money paid and the save unchanged",
+        "A scenario or play script drives the feature with real inputs only (no position or flag writes) and its shots show it working; the scenario name is in the report",
+        "Any new debug hook is under window.__game.debug and documented in docs/GAME_HOOKS.md; the game logs no console error",
+        "Unit tests cover the pure logic (state machines, maths, data validation) and pass"
+      ],
+      "deps": [
+        "P2-1066",
+        "P2-1067"
+      ],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-08T20:42:37.783Z",
+      "model": "opus",
+      "type": "system",
+      "lane": "gameplay",
+      "look": false
+    },
+    {
+      "id": "P2-1070",
+      "phase": "P2",
+      "title": "Map screen: north up city map with filters, mission markers and waypoints",
+      "desc": "Gameplay track GP-7 (harness/design/GAMEPLAY_TRACK.md, section 5.4). Worktree .worktrees/lane2. game/ui/map_screen/map_screen.gd: the map_screen action (M, remappable; the grey test's N map is left as it is) opens a full screen map with the sim held. North up always, never rotated (TECH.md). Base image and projection from game/ui/maps/grey_map.png and game/ui/grey_map.gd (read only). Zoom in 3 steps and pan with limits; the player arrow with heading; mission giver markers from the mission data (GP-2) for the current lead; the 12 districts drawn opened or unopened from the save (GP-1), each unopened one with a reason line. Legend rows are filters, each with 'only this' (GTA VI reference). A click sets a player waypoint (white route on the minimap and the road chevrons); a second click on it clears it; a 'route to next mission' button sets the target to the next giver. The HUD hides while open. The map data is signed and locked: this screen draws, it changes nothing. Pillar: The city opens up (the map shows what is open and what is still a promise).",
+      "accept": [
+        "Scenario gp_map_waypoint (real inputs): the map opens in under 0.3 s with the sim held; a click sets a waypoint; on close the white minimap line and the chevrons lead to it and the route length matches the router's within 1 percent",
+        "Scenario gp_map_north_up: the Red Fort, India Gate and Connaught Place markers sit within 4 px of their projected positions at base zoom, the Red Fort north of India Gate and east of Connaught Place",
+        "Filter 'Missions only' leaves only mission markers (count by debug.hud); the 12 districts are listed with their states from the save; three shots read (whole map, zoom on Chandni Chowk, the filter)",
+        "Any new debug hook is under window.__game.debug and documented in docs/GAME_HOOKS.md; the game logs no console error",
+        "Unit tests cover the pure logic (state machines, maths, data validation) and pass"
+      ],
+      "deps": [
+        "P2-1068",
+        "P2-1064"
+      ],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-08T20:42:37.783Z",
+      "model": "opus",
+      "type": "system",
+      "lane": "gameplay",
+      "look": false
+    },
+    {
+      "id": "P2-1071",
+      "phase": "P2",
+      "title": "Line player and subtitles: Hinglish lines with an English row",
+      "desc": "Gameplay track GP-8 (harness/design/GAMEPLAY_TRACK.md). Worktree .worktrees/lane2. game/missions/lines.gd plays line sets from game/data/lines/<set>.json (each line: id, speaker, hi, romanized, en, sec, voice id; STORY.md 'Terms and second language'); a queue with priority (mission lines over barks), event dialogue:line. game/ui/hud/subtitles.gd bottom centre: speaker name, the romanized Hinglish line and an optional English row below (owner Q4 A), never over a prompt. No audio until voice files arrive: voice ids only. A small fixture set until the text task (GP-9) lands. Pillar: Three lives, one city (the leads and passengers talk).",
+      "accept": [
+        "game/tests/test_lines.gd: a set of 4 lines plays in order on the sec timings within 0.1 s; a mission line cuts a bark",
+        "Scenario gp_subtitles on the golden street: the subtitle shows within 1 frame of dialogue:line; both rows read at 15 px or more at 1080p (shot gp_subtitles_golden read)",
+        "A missing line id shows its key and logs 1 warning, 0 console errors",
+        "A scenario or play script drives the feature with real inputs only (no position or flag writes) and its shots show it working; the scenario name is in the report",
+        "Unit tests cover the pure logic (state machines, maths, data validation) and pass"
+      ],
+      "deps": [
+        "P2-1067"
+      ],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-08T20:42:37.784Z",
+      "model": "opus",
+      "type": "system",
+      "lane": "gameplay",
+      "look": false
+    },
+    {
+      "id": "P2-1072",
+      "phase": "P2",
+      "title": "M01 and M02 lines, giver talk, phone texts and UI words",
+      "desc": "Gameplay track GP-9 (harness/design/GAMEPLAY_TRACK.md). Write, in character (STORY.md, STORY_SEED.md, GAME.md 'Respect rule'): game/data/lines/M01.json and M02.json (passengers, Bittu, the nervous man, the two men, Meera's cameo by radio or voice), game/data/lines/givers.json (the stand elder at the Red Fort auto stand for M01, three to five lines; the phone text that starts M02), and game/data/translations/ui.csv (mission names, every goal line and fail reason key of M01 and M02 from harness/data/milestones.json, card words: Retry checkpoint, Restart mission, Skip checkpoint, Quit, Mission passed). Each line has id, speaker, hi, romanized, en, sec and a voice id; register voice lines as requests (assets.mjs). Ride talk for the long legs: M01 leg 2 (about 5 min) and leg 3 (3.6 min). Files only, no game code.",
+      "accept": [
+        "All files parse; every goal and fail reason key of M01 and M02 in milestones.json has a ui.csv row",
+        "M01 legs 2 and 3 have at least 6 ride lines each; every line has hi, romanized and en",
+        "The respect rule is checked line by line in the report (no real people, brands, police units or communities)",
+        "Every voice line and effect the text needs is registered with assets.mjs (voice or sfx request) so nothing waits for audio"
+      ],
+      "deps": [],
+      "agent": "content-writer",
+      "priority": 2,
+      "kind": "content",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-08T20:42:37.784Z",
+      "model": "sonnet",
+      "type": "content",
+      "lane": "gameplay",
+      "look": false
+    },
+    {
+      "id": "P2-1073",
+      "phase": "P2",
+      "title": "Mission givers: a talk marker in the street and the phone text that starts a mission",
+      "desc": "Gameplay track GP-10 (harness/design/GAMEPLAY_TRACK.md, section 5.1 and 5.3). Worktree .worktrees/lane2. game/missions/givers.gd: for the current lead, each next mission's giver is either talk (a person at a place with a ground ring and a marker on the minimap and map screen; walk or stop the vehicle in the ring, the prompt Talk on E, the giver's lines through GP-8, then the start card) or phone (a text card top right, 6 s, a queue of 3, never during a card; the phone_reply key starts the mission). Data in the mission JSON giver block (GP-2). For the slice: the stand elder at the Red Fort auto stand on the golden street (pin pd01_auto_stand, golden corridor x 0.660 to 0.740 km, y 4.620 to 4.800 km) gives M01 by talk; M02 comes by phone text after M01. Use a crowd body for the giver (read only). Pillar: Three lives, one city.",
+      "accept": [
+        "Scenario gp_giver_talk (spawn pd01_auto_stand, real inputs): on foot at the elder, E plays the giver lines and starts DRV0 within 1 s of the last line",
+        "Scenario gp_giver_phone: after DRV0 is done a text card shows within 5 s, stays 6 s, and the reply key starts the next test mission; no card shows during a mission card",
+        "Giver markers show on the minimap and the map screen only for the lead the giver belongs to (debug.hud counts for driver and cop)",
+        "Any new debug hook is under window.__game.debug and documented in docs/GAME_HOOKS.md; the game logs no console error",
+        "Unit tests cover the pure logic (state machines, maths, data validation) and pass"
+      ],
+      "deps": [
+        "P2-1066",
+        "P2-1071"
+      ],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-08T20:42:37.784Z",
+      "model": "opus",
+      "type": "system",
+      "lane": "gameplay",
+      "look": false
+    },
+    {
+      "id": "P2-1074",
+      "phase": "P2",
+      "title": "Passenger actor: hail, board the auto, ride, react and get off",
+      "desc": "Gameplay track GP-11 (harness/design/GAMEPLAY_TRACK.md). Worktree .worktrees/lane2. game/missions/actors/passenger.gd: 1 to 4 people (crowd bodies, read only) wait at a hail point; when the auto stops within 6 m they walk to it and sit in the back (attached to the seat points of the auto's data, read only); on a near miss (a pass under 1.5 m at over 30 km/h) or a crash they say a reaction line (GP-8); a crash over the threshold throws them out and raises passenger:thrown (the M01 fail 'the family is thrown out'); at the drop they get off and walk 10 m away. No edits to game/ai people or traffic. Pillar: Three lives, one city (the fare is Bittu's life).",
+      "accept": [
+        "Scenario gp_passenger_ride (spawn pd01_auto_stand, real inputs): stopping within 6 m of a hail of 3 people seats all 3 within 8 s; after 200 m, stopping at the drop gets all 3 off and 10 m away within 8 s",
+        "A near miss raises a reaction line within 0.5 s; a crash over the threshold raises passenger:thrown",
+        "Seated shot gp_passenger_seated at 3 m: 0 people float or cut through the auto body (read); the node count is equal after 5 rides",
+        "Any new debug hook is under window.__game.debug and documented in docs/GAME_HOOKS.md; the game logs no console error",
+        "Unit tests cover the pure logic (state machines, maths, data validation) and pass"
+      ],
+      "deps": [
+        "P2-1066",
+        "P2-1071"
+      ],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-08T20:42:37.786Z",
+      "model": "opus",
+      "type": "system",
+      "lane": "gameplay",
+      "look": false
+    },
+    {
+      "id": "P2-1075",
+      "phase": "P2",
+      "title": "Chaser: a mission car that hunts the player on the lane graph",
+      "desc": "Gameplay track GP-12 (harness/design/GAMEPLAY_TRACK.md). Worktree .worktrees/lane2. game/missions/actors/chaser.gd drives a vehicle (vehicle_core, used read only) toward the player along lane_router routes (called, never edited), routing again every 1 s, with simple pursuit steering; it ignores signals and avoids traffic only by physics. Caught: within 10 m for 8 s (M02 fail 'They got you'). Lost: no line of sight and over 150 m for 10 s. A cameo mode for the police jeep: it follows for a set time, then turns off at the next junction. Events chaser:close, chaser:caught, chaser:lost. Traffic that does not yield to the chaser is a world lane refine row, never an edit here. Pillar: Filmi, never cheap (a chase that feels like a film).",
+      "accept": [
+        "Scenario gp_chaser_cp (spawn cp_auto_stand): a parked player is caught within 30 s; an input-only escape of about 600 m into the lanes behind the CP blocks loses the chaser within 60 s",
+        "The chaser's route log shows 0 pieces its mode may not use and 0 stops over 5 s in 3 runs",
+        "Cameo mode follows for 20 s then turns off at the next junction (event log); shot gp_chaser_mirror shows the jeep behind the auto",
+        "A scenario or play script drives the feature with real inputs only (no position or flag writes) and its shots show it working; the scenario name is in the report",
+        "Any new debug hook is under window.__game.debug and documented in docs/GAME_HOOKS.md; the game logs no console error",
+        "Unit tests cover the pure logic (state machines, maths, data validation) and pass"
+      ],
+      "deps": [
+        "P2-1066"
+      ],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-08T20:42:37.786Z",
+      "model": "opus",
+      "type": "system",
+      "lane": "gameplay",
+      "look": false
+    },
+    {
+      "id": "P2-1076",
+      "phase": "P2",
+      "title": "M01 Train at 6:10: mission data, play script and both routes",
+      "desc": "Gameplay track GP-13 (harness/design/GAMEPLAY_TRACK.md). Worktree .worktrees/lane2. Build M01 as data (game/data/missions/M01.json) on the runner, beat by beat from harness/data/milestones.json M01 and GAME.md 'Act 1: Sawari' and 'First playable slice': the giver (the stand elder, GP-10) at the auto stand on the golden street (pin pd01_auto_stand, golden corridor x 0.660 to 0.740 km, y 4.620 to 4.800 km); the family hail (GP-11); 'New Delhi station before 6:10' with the timer, the main road and the Kagazi Bazaar gali both marked; the drop at the Ajmeri Gate forecourt; the nervous passenger to Pahadi Market on Janpath who leaves the bag; the pass card with fare money, time against the best and the bag and diary as the hook; fails: the timer ('The train left'), the auto wrecked, the family thrown out. Checkpoints at least every 90 s. Lines from GP-9. Travel: today leg 2 measures 5.6 min along the main roads, over the 5 min auto cap; measure it along the gali the timer is set for, and if still over, move the hail point jm_turn south along Netaji Subhash Marg inside PD-01 and measure again (a data tune, no story change). Horn reaction comes from the world's traffic; if missing it is a world lane refine row. Play script harness/verify/milestones/M01.js: real inputs only, a log line and a shot per beat, inside budgetMs 480000. Pillar: Three lives, one city (the bag starts all three stories).",
+      "accept": [
+        "node harness/bin/travel_budget.mjs M01 prints 0 problems (leg 2 measured along the Kagazi Bazaar gali, or with the hail moved inside PD-01, the move written in the report)",
+        "Input-only route scenarios route_m01_gali and route_m01_main each reach the station drop inside the timer, with player-height shots of each",
+        "The play script starts at the giver on the golden street and logs and shoots all 6 milestone beats inside 480 s",
+        "The mission matches its milestones.json entry beat by beat, `verify --milestone <ID>` passes, the shots pass the rubric, and `task.mjs milestone <ID> playable` is run",
+        "Fun 1, clear goal: state().mission.goal is set and the objective marker is on screen within 5 s of sim time (play script asserts it; shot <ID>_goal)",
+        "Fun 2, fair fail: every fail shows its reason in words (event mission:fail with a non-empty reason; shot <ID>_fail) and the instant retry returns control at the last checkpoint in under 3 s of sim time (scenario <id>_fail_retry)"
+      ],
+      "deps": [
+        "P2-1069",
+        "P2-1070",
+        "P2-1073",
+        "P2-1074",
+        "P2-1072"
+      ],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-08T20:42:37.786Z",
+      "model": "opus",
+      "type": "mission",
+      "lane": "gameplay",
+      "look": false
+    },
+    {
+      "id": "P2-1077",
+      "phase": "P2",
+      "title": "M02 Who wants the bag: mission data, play script, and the slice in one sitting",
+      "desc": "Gameplay track GP-14 (harness/design/GAMEPLAY_TRACK.md). Worktree .worktrees/lane2. Build M02 as data (game/data/missions/M02.json) beat by beat from harness/data/milestones.json M02: it starts by the phone text after M01 (GP-10), in the auto at CP with the bag flag from the save; 'Get away from the men following you' with the dark car (GP-12); the chase through the CP circles toward Barakhamba Road on two routes (the main road, or the service lane behind the blocks); the police jeep cameo (GP-12 cameo mode, Meera framed so she is known later); lose both in the lanes; the hide-out stop in the quiet lane by Agrasen ki Baoli, look in the bag (the diary, three pages missing), 'Hide the bag'; the pass card with fare money, time against the best, the dead passenger and the jeep as the hook. Fails: caught for 8 s ('They got you'), the auto wrecked, the police pin the auto ('The police stopped you'). Play script harness/verify/milestones/M02.js, real inputs only. New to play: the slice from a new game (section 2 of the track doc). Pillar: Three lives, one city (Meera is met here).",
+      "accept": [
+        "The play script starts M02 from the phone text after a saved M01 and logs and shoots every milestone beat inside 480 s, the jeep cameo shot showing the driver at 10 m or nearer",
+        "Input-only route scenarios route_m02_main and route_m02_service_lane each lose the chaser and reach the hide-out, with player-height shots",
+        "Scenario gp_slice_m01_m02: a new game, M01 done, quit, continue, M02 done; state().progress holds both bests, the money of both fares and the bag flag",
+        "The mission matches its milestones.json entry beat by beat, `verify --milestone <ID>` passes, the shots pass the rubric, and `task.mjs milestone <ID> playable` is run",
+        "Fun 1, clear goal: state().mission.goal is set and the objective marker is on screen within 5 s of sim time (play script asserts it; shot <ID>_goal)",
+        "Fun 2, fair fail: every fail shows its reason in words (event mission:fail with a non-empty reason; shot <ID>_fail) and the instant retry returns control at the last checkpoint in under 3 s of sim time (scenario <id>_fail_retry)"
+      ],
+      "deps": [
+        "P2-1076",
+        "P2-1075"
+      ],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-08T20:42:37.786Z",
+      "model": "opus",
+      "type": "mission",
+      "lane": "gameplay",
+      "look": false
     }
   ]
 }

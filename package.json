@@ -21,7 +21,8 @@
     "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.tools.json && node harness/bin/godot.mjs parse",
     "test:godot": "node harness/bin/heavylock.mjs -- node harness/bin/godot.mjs test",
     "godot:check": "node harness/bin/godot.mjs check",
-    "godot:parse": "node harness/bin/godot.mjs parse"
+    "godot:parse": "node harness/bin/godot.mjs parse",
+    "check:merge": "npm run typecheck && node harness/bin/verify.mjs --only boot_title,hooks_contract --no-checks"
   },
   "devDependencies": {
     "@duckdb/node-api": "^2.0.0-r.1",
