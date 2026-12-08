@@ -3079,3 +3079,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-08 16:08 [P2-1057] tagged: lane world, look auto
 - 2026-12-08 16:08 [P2-688] partial: Two rounds: day horizon fixed; night horizon line back (fog fades out at night), dusk soft line, fort vs city haze not met (needs thinner city fog, held for the owner's CP yes). Forced: the world lane chain's earlier partials are other problems (follow-up P2-1057, lane world)
 - 2026-12-08 16:10 [P2-960] start (attempt 1): People ring: walkers on footpaths by area class round the player (W10)
+- 2026-12-08 16:11 [P2-960] blocked: started out of order: waits for P2-1016 (owner goal order)
