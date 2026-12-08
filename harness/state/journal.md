@@ -3217,3 +3217,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-09 02:28 [P2-712] partial closed: Flow reset 2026-12-09: good enough at the common bar; the rest is on the refine register as R-033 (rig memory line) (harness/design/REFINE.md)
 - 2026-12-09 02:28 [P2-769] partial closed: Flow reset 2026-12-09: good enough at the common bar; the rest is on the refine register as R-033 (rig memory line) (harness/design/REFINE.md)
 - 2026-12-09 02:28 [P2-790] partial closed: Flow reset 2026-12-09: good enough at the common bar; the rest is on the refine register as R-033 (rig memory line) (harness/design/REFINE.md)
+- 2026-12-09 02:28 [P2-762] partial closed: Flow reset 2026-12-09: good enough at the common bar; the rest is on the refine register as R-032 to R-034 (harness/design/REFINE.md)
