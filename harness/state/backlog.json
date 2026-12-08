@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-08T02:02:12.417Z",
+  "updated": "2026-12-08T02:03:13.123Z",
   "phases": [
     {
       "id": "P0",
@@ -31451,7 +31451,9 @@
       "kind": "feature",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "From P2-837 (2026-12-08): electric_pole (Blender, poles_blender.py) is blocked at 10 m by its reader on cable load: the photo add_01 shows a dense tangle of dozens of wires, loops and drooping runs at the head, the model a tidy bundle. Build the head tangle here with the bundles, and add the pole_transformer as its own kind electric_pole_transformer (placed only where a feeder needs one). The reader's 3 m rows for the pole's next pass: wear too weak (no rust band, dust gradient or stains; calibrate from a photo with WEAR_CALIBRATION), head too neat and symmetric (bent arms, strapped boxes), posters too crisp, no mid-height fittings (sign, clamps, meter box), no swaged joints, no base collar or tar patch. List: .worktrees/blender harness/reports/lookdev/electric_pole__bake_old/reader.json. Then run intake plus intake.mjs lookdev --date for electric_pole."
+      ],
       "created": "2026-12-03T12:18:34.300Z",
       "type": "prop",
       "look": false,
