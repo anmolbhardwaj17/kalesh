@@ -3031,3 +3031,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-08 11:57 [P2-1047] start (attempt 1): K2 window bay round 2: wall tone patches across the face, soot and damp under the chhajja, rusty grille, glazing with a curtain and night glow, an AC box
 - 2026-12-08 12:09 [P2-1048] added: Sky specks below the horizon in far_ring_edge: a read-only root-cause check before any third fix (type bug)
 - 2026-12-08 12:09 [P2-1048] tagged: lane world, look auto
+- 2026-12-08 12:17 [P2-1035] partial: far_ring_edge still red (exit_x3 car 14 px; rays through each patch hit solid geometry, not holes); the rail bed change was set aside. Second round on the sky count: root-cause check P2-1048 at priority 3. Forced: the world lane chain is open (follow-up P2-1048, lane world)
