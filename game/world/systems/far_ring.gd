@@ -177,6 +177,8 @@ func _init() -> void:
 	skirt_mat = ShaderMaterial.new()
 	skirt_mat.shader = SHADER
 	skirt_mat.set_shader_parameter("edge_m", 1.0e9)
+	# (P2-1033) the band's ground: the feather from the map's tone in its colour alpha, fields and roofs by class
+	skirt_mat.set_shader_parameter("ground_band", true)
 	# (P2-471) the bare ground takes the ground class of its district zone, the same tone the near ground has
 	# (P2-1020) the band's impostor cards: the far shader's card mode, never handed over
 	card_mat = ShaderMaterial.new()

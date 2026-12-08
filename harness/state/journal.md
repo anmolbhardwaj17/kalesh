@@ -3038,3 +3038,15 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-08 12:56 mentor message mmxedk0d9 handled (triage direction): Done. Every look-dev reader now judges two bars: Delhi enough against the photo, and finished enough against Watch Dogs 2 quality (not its look); a finish fault blocks like any other (VERIFY.md, PR 606). Lotus Temple stays the rebuild; the download card is dropped.
 - 2026-12-08 12:59 [P2-1047] done: k2_window_bay round 2 (baked wear layers: tone patches, damp, soot, rust, run-off, curtain) and k2_window_bay_ac (AC unit on brackets) passed their look-dev readers at the common bar (LOCK OK), taken in with their records, approved; not placed. npm test green (vitest 3689, godot 720). PR 607.
 - 2026-12-08 12:59 [P2-966] partial closed: Closed by P2-1047: k2_window_bay approved (reader LOCK OK at the common bar, PR 607).
+- 2026-12-08 12:59 [P2-852] start (attempt 1): Signal and signs (B8, B4): traffic_signal, sign_post and road_sign through the Blender path
+- 2026-12-08 13:00 mentor message mmxedqcxx handled (triage answer): By Sunday at this pace: most of the Blender road prop list and more K2 kit pieces approved; far-view leftovers, haze and the first people-around-the-player work in the world lane. Approved props reach normal streets only if they may skip the golden street (proposed).
+- 2026-12-08 13:05 mentor message mmxedwgl7 handled (triage answer): Short goal prompt (about 2,700 characters) given in the terminal and saved at the top of harness/design/GOAL_PROMPT.md.
+- 2026-12-08 13:05 mentor message mmxedx3o9 handled (triage answer): Short goal prompt (about 2,700 characters) given in the terminal and saved at the top of harness/design/GOAL_PROMPT.md.
+- 2026-12-08 13:08 [P2-1049] added: Band edge tone at dawn and golden hour, field crop palette, villages past built-up edges (type look)
+- 2026-12-08 13:08 [P2-1049] tagged: lane world, look auto
+- 2026-12-08 13:08 [P2-1049] tagged: lane world, look true
+- 2026-12-08 13:10 [P2-1033] partial: Edge tone step gone at 15:00 only; dawn and golden still show a darker band at x3, x4, civil_lines, east_bund; field strips weak from the car; east_bund and exit_x4 still plain (follow-up P2-1049, lane world)
+- 2026-12-08 13:25 [P2-1040] start (attempt 1): River leftovers: the band river join counting the sheet, the carve in the far shells, the river cost A/B in one run, a clear-view tree check at exit_x4
+- 2026-12-08 14:03 [P2-1050] added: Traffic signal round 2: the orange-yellow pole with black bands, visor depth, brackets and the mast arm (type prop)
+- 2026-12-08 14:03 [P2-1050] tagged: lane blender, look auto
+- 2026-12-08 14:03 [P2-1050] tagged: lane blender, look true
