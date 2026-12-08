@@ -51,6 +51,18 @@ uniform float mark_haze_m = 800.0;
 uniform float mark_haze_k = 0.12;
 // (P2-1037) a mark's night flood: near white metal halide (the Lotus Temple's white marble lit white, not amber)
 uniform vec3 flood_light : source_color = vec3(1.0, 0.94, 0.85);
+// (P2-1033) the backdrop band's ground (the skirt material only, far_ring.gd): CUSTOM0's alpha is the feather from the
+// map's edge (tools/bake/lod/band.ts FEATHER_M: 0 at the edge, 1 past it), over which the ground goes from the map's
+// own ground tone (edge_albedo) to the band's class; the class colours (ring.ts CLASS_RGB) get their parcels: fields in strips of the 150 m
+// murabba grid with bunds (green), a roof mosaic of plots and lanes (built). The parcels fade to their class's mean
+// where a pixel spans several metres, as the windows do, so the far ground never shimmers. Tree rows, village houses
+// and road ribbons carry alpha 1 and other colours: no feather, no parcels, no windows.
+uniform bool ground_band = false;
+// the map's ground tone at its edge as the eye reads it (linear albedo; measured against the frame ground at 15:00 on
+// the six edge views: the ground class grid past the map holds no edge class, so a fixed tone, P2-1033)
+uniform vec3 edge_albedo = vec3(0.215, 0.196, 0.162);
+varying float feather;
+varying float bcls;
 
 void vertex() {
 	if (card) {
@@ -67,6 +79,15 @@ void vertex() {
 	vec3 d = abs(c * 255.0 - vec3(152.0, 140.0, 112.0));
 	bare = (gc_on && max(d.x, max(d.y, d.z)) < 0.5) ? 1.0 : 0.0;
 	glaze = CUSTOM0.a;
+	feather = 1.0;
+	bcls = 0.0;
+	if (ground_band) {
+		feather = CUSTOM0.a;
+		glaze = 0.0;
+		vec3 k = c * 255.0;
+		bcls = max(abs(k - vec3(120.0, 107.0, 86.0)).x, max(abs(k - vec3(120.0, 107.0, 86.0)).y, abs(k - vec3(120.0, 107.0, 86.0)).z)) < 0.5 ? 1.0 : bcls;
+		bcls = max(abs(k - vec3(109.0, 107.0, 70.0)).x, max(abs(k - vec3(109.0, 107.0, 70.0)).y, abs(k - vec3(109.0, 107.0, 70.0)).z)) < 0.5 ? 2.0 : bcls;
+	}
 	// every vertex writes POSITION (a shader that writes it anywhere must write it always)
 	POSITION = PROJECTION_MATRIX * (MODELVIEW_MATRIX * vec4(VERTEX, 1.0));
 	if (glaze > 0.25 && glaze < 0.75) {
@@ -88,6 +109,43 @@ float ign(vec2 p) {
 	return fract(52.9829189 * fract(dot(p, vec2(0.06711056, 0.00583715))));
 }
 
+// (P2-1033) the band's fields: strips across each 150 m murabba square of the world grid (one way or the other by
+// square), each strip its crop (young wheat, mustard, fallow, ploughed, berseem, stubble) round the class's mean, the
+// bunds a little darker; `k` the parcels' share (0 far off: the mean)
+vec3 band_fields(vec2 p, vec3 mean, float k) {
+	vec2 m = floor(p / 150.0);
+	vec2 l = p - m * 150.0;
+	float across = step(0.5, hash12(m + 7.7));
+	float s = mix(l.x, l.y, across);
+	float sw = 18.0 + 24.0 * hash12(m + 1.3);
+	float si = floor(s / sw);
+	float h = hash12(m * 1.7 + vec2(si * 0.37, si * 1.13) + 11.0);
+	vec3 crop = h < 0.3 ? vec3(0.8, 1.05, 0.85) : (h < 0.42 ? vec3(1.25, 1.2, 0.55) : (h < 0.62 ? vec3(1.15, 1.05, 1.1) : (h < 0.77 ? vec3(0.85, 0.72, 0.75) : (h < 0.87 ? vec3(0.62, 0.85, 0.6) : vec3(1.25, 1.12, 1.05)))));
+	crop /= vec3(0.97, 1.0, 0.85);
+	// winter haze: the crops a little greyer than their own colours (the band reads at 0.5 to 3 km)
+	crop = mix(vec3(dot(crop, vec3(0.3, 0.55, 0.15))), crop, 0.6);
+	float fs = fract(s / sw);
+	float e = min(fs, 1.0 - fs) * sw;
+	vec2 le = min(l, 150.0 - l);
+	float bund = 1.0 - smoothstep(0.8, 2.2, min(e, min(le.x, le.y)));
+	return mean * mix(vec3(1.0), crop * (1.0 - 0.25 * bund), k);
+}
+
+// (P2-1033) a built cell's roof mosaic: 60 m blocks with darker lanes, the plots in them 9 to 15 m, each roof its own
+// cement, lime wash, brick, dark terrace or pale tank tone round the class's mean
+vec3 band_roofs(vec2 p, vec3 mean, float k) {
+	vec2 b = floor(p / 60.0);
+	vec2 l = p - b * 60.0;
+	vec2 le = min(l, 60.0 - l);
+	float lane = 1.0 - smoothstep(1.5, 3.0, min(le.x, le.y));
+	float pw = 9.0 + 6.0 * hash12(b + 3.3);
+	vec2 pc = floor(l / pw);
+	float h = hash12(b * 3.1 + pc * 0.71 + 5.0);
+	vec3 roof = h < 0.3 ? vec3(1.0, 1.02, 1.08) : (h < 0.55 ? vec3(1.2, 1.12, 1.0) : (h < 0.72 ? vec3(1.08, 0.82, 0.72) : (h < 0.88 ? vec3(0.6, 0.6, 0.64) : vec3(1.35, 1.32, 1.3))));
+	roof /= vec3(1.04, 0.98, 0.95);
+	return mean * mix(vec3(1.0), roof * (1.0 - 0.4 * lane), k);
+}
+
 void fragment() {
 	float d = length(wpos.xz - CAMERA_POSITION_WORLD.xz);
 	float w = 1.0 - smoothstep(edge_m - band_m, edge_m, d);
@@ -98,6 +156,23 @@ void fragment() {
 		discard;
 	}
 	vec3 alb = tint;
+	// (P2-1033) metres a pixel spans on the ground (outside any branch)
+	// (the geometric mean of the two: a grazing view spans many metres along the eye and few across it)
+	float pxm = sqrt(length(dFdx(wpos.xz)) * length(dFdy(wpos.xz)));
+	if (ground_band) {
+		float fe = smoothstep(0.0, 1.0, feather);
+		vec3 base = alb;
+		base = mix(edge_albedo, alb, fe);
+		// the parcels grow in with the feather, on the blended tone
+		float k = (1.0 - smoothstep(4.0, 14.0, pxm)) * fe;
+		if (bcls > 1.5) {
+			alb = band_fields(wpos.xz, base, k);
+		} else if (bcls > 0.5) {
+			alb = band_roofs(wpos.xz, base, k);
+		} else {
+			alb = base;
+		}
+	}
 	if (bare > 0.5 && !gc_kept(wpos.xz)) {
 		vec4 wa;
 		vec4 wb;

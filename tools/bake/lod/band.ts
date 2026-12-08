@@ -79,9 +79,14 @@ export function bandCells(b: BandInput): BandCells {
   return { cells, per };
 }
 
+/** (P2-1033) How far past the map's edge the band's ground takes over from the map's own ground tone, metres. */
+export const FEATHER_M = 300;
+
 /** The mesh of one file cell's band ground: class rectangles as quads on the skirt's height `y(x, z)`; `fine(x, z)`: the
- * 250 m square of that point touches the map. */
-export function bandMesh(key: string, g: Uint8Array, per: number, cell: number, fine: (x: number, z: number) => boolean, y: (x: number, z: number) => number, origin: V3): FarMesh {
+ * 250 m square of that point touches the map. (P2-1033) `feather(x, z)` (0 at the map's edge, 1 from FEATHER_M on) goes
+ * in each corner's colour alpha: far_lod.gdshader's `ground_band` blends the ground from the map's tone to the band's
+ * class there (road ribbons, tree rows and village blocks keep 255). */
+export function bandMesh(key: string, g: Uint8Array, per: number, cell: number, fine: (x: number, z: number) => boolean, y: (x: number, z: number) => number, origin: V3, feather: (x: number, z: number) => number = () => 1): FarMesh {
   const m = emptyMesh();
   const [cx, cz] = key.split('_').map(Number) as [number, number];
   const [ox, oy, oz] = origin;
@@ -97,7 +102,9 @@ export function bandMesh(key: string, g: Uint8Array, per: number, cell: number, 
       const fx = f ? cuts(pa, pb, FINE_M) : [pa, pb], fz = f ? cuts(sa, sb, FINE_M) : [sa, sb];
       for (let v = 0; v + 1 < fz.length; v++) for (let u = 0; u + 1 < fx.length; u++) {
         const qa = fx[u] as number, qb = fx[u + 1] as number, ra = fz[v] as number, rb = fz[v + 1] as number;
+        const base = m.col.length;
         quad(m, [[qa - ox, y(qa, ra) - oy, ra - oz], [qb - ox, y(qb, ra) - oy, ra - oz], [qb - ox, y(qb, rb) - oy, rb - oz], [qa - ox, y(qa, rb) - oy, rb - oz]], [0, 1, 0], rgb);
+        ([[qa, ra], [qb, ra], [qb, rb], [qa, rb]] as const).forEach(([fx2, fz2], c) => { m.col[base + c * 4 + 3] = Math.round(255 * Math.min(1, Math.max(0, feather(fx2, fz2)))); });
       }
     }
   }
