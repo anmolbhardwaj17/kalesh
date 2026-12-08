@@ -276,3 +276,18 @@ describe('no procedural noise in the wear masks (OWNER_EYE "How assets are made"
     expect(new Set(tex)).toEqual(new Set(['ShaderNodeTexImage', 'ShaderNodeTexCoord']));
   });
 });
+
+describe('a facade bay hangs on its building (P2-966)', () => {
+  it('k2_window_bay has no foot dust and its run-off band under the sill opens on the ladder', () => {
+    const st = kindStates('k2_window_bay');
+    for (const s of WEAR_ORDER) {
+      expect(st[s].foot).toBe(0);
+      expect(st[s].foot_strength).toBe(0);
+      expect(st[s].band.lo).toBeLessThan(st[s].band.hi);
+      expect(st[s].band.hi).toBeLessThan(0.92);
+    }
+    expect(st.new.band.cover).toBeLessThan(st.used.band.cover);
+    expect(st.used.band.cover).toBeLessThan(st.old.band.cover);
+    expect(Object.keys(WEAR_KINDS.k2_window_bay).sort()).toEqual(['kit_glass', 'kit_masonry', 'kit_metal', 'kit_paint', 'kit_structure']);
+  });
+});

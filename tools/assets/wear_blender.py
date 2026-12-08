@@ -190,7 +190,13 @@ def wear_material(bpy, name, maps, scans, bounds, st, mk, channel):
         soft = max(0.01, float(bd.get("soft", 0.1)))
         lo = g.math("MULTIPLY", g.math("SUBTRACT", height, float(bd["lo"]) - soft * 0.5), 1.0 / soft, clamp=True)
         hi = g.math("MULTIPLY", g.math("SUBTRACT", float(bd["hi"]) + soft * 0.5, height), 1.0 / soft, clamp=True)
-        brk = g.math("DIVIDE", streak_scan, max(1e-3, float(st.get("streak_mean", 0.5))))
+        bscan = streak_scan
+        if bd.get("zs"):
+            # (P2-966) the band's own streaks: the streak scan drawn zs times taller and xs times wider than its tile,
+            # so rain run-off down a facade reads as long vertical streaks, not the scan's loops repeating each 0.7 m
+            zs, xs = float(bd["zs"]), float(bd.get("xs", 1.0))
+            bscan = g.scan(scans["streak"]["image"], scans["streak"]["tile_m"] * zs, xs / zs)
+        brk = g.math("DIVIDE", bscan, max(1e-3, float(st.get("streak_mean", 0.5))))
         m_band = g.math("MULTIPLY", g.math("MULTIPLY", lo, hi), g.math("MULTIPLY", brk, float(bd["cover"])), clamp=True)
 
     if channel == "albedo":
