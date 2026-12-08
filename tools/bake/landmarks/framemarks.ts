@@ -26,6 +26,8 @@ export interface MarkIn {
   towers: MarkTower[];
   model: string;
   replaces: string | null;
+  /** (P2-1043) the ground the city keeps clear round the mark (real km ring, e.g. a heritage site's boundary), or none */
+  clear?: P2[] | null;
 }
 
 export interface MarkOut {
@@ -44,6 +46,8 @@ export interface MarkOut {
   towers: { osm: string; name: string; ring: P2[]; heightM: number; footY: number }[];
   model: string;
   replaces: string | null;
+  /** (P2-1043) the clear ground ring in metres from pos (x east, z south), or null: no frame mass stands on it */
+  clear: P2[] | null;
 }
 
 export interface PlaceCtx {
@@ -83,15 +87,26 @@ export function placeMark(c: PlaceCtx, m: MarkIn): MarkOut {
   let radius = m.radiusM ?? 0;
   let all: P2[] = [];
   for (const t of m.towers) {
-    const ringW = t.ring.map((p) => {
-      const q = c.r2g(p);
-      if (!q) throw new Error(`frame marks: ${m.id} ${t.osm} lies outside the warp's frame`);
-      return toWorld(c, q);
-    });
+    // (P2-1043) a tower keeps its true shape: its middle goes through the warp, its ring follows rigidly in real
+    // metres (vertex by vertex the warp stretched DLF Building 5 by 27 percent)
+    const tc = mean(t.ring);
+    const q = c.r2g(tc);
+    if (!q) throw new Error(`frame marks: ${m.id} ${t.osm} lies outside the warp's frame`);
+    const cw = toWorld(c, q);
+    const ringW = t.ring.map((p) => [cw[0] + (p[0] - tc[0]) * 1000, cw[1] - (p[1] - tc[1]) * 1000] as P2);
     all = all.concat(ringW);
     const rel = ringW.map((p) => [round(p[0] - w[0]), round(p[1] - w[1])] as P2);
     for (const p of rel) radius = Math.max(radius, Math.hypot(p[0], p[1]));
     towers.push({ osm: t.osm, name: t.name, ring: rel, heightM: t.heightM, footY: 0 });
+  }
+  let clear: P2[] | null = null;
+  if (m.clear && m.clear.length >= 3) {
+    clear = m.clear.map((p) => {
+      const q = c.r2g(p);
+      if (!q) throw new Error(`frame marks: ${m.id} clear ring lies outside the warp's frame`);
+      const v = toWorld(c, q);
+      return [round(v[0] - w[0]), round(v[1] - w[1])] as P2;
+    });
   }
   const footPts = m.towers.length ? all : circle(w, Math.max(1, radius));
   const y = lowest(c, footPts);
@@ -100,7 +115,33 @@ export function placeMark(c: PlaceCtx, m: MarkIn): MarkOut {
     const ringW = tw.ring.map((p) => [p[0] + w[0], p[1] + w[1]] as P2);
     tw.footY = round(lowest(c, ringW) - y);
   }
-  return { id: m.id, name: m.name, tier: m.tier, worship: m.worship, pos: [round(w[0]), round(y), round(w[1])], realKm: [round(real[0], 4), round(real[1], 4)], gameKm: [round(g[0], 4), round(g[1], 4)], heightM: m.heightM, radiusM: round(radius), towers, model: m.model, replaces: m.replaces };
+  return { id: m.id, name: m.name, tier: m.tier, worship: m.worship, pos: [round(w[0]), round(y), round(w[1])], realKm: [round(real[0], 4), round(real[1], 4)], gameKm: [round(g[0], 4), round(g[1], 4)], heightM: m.heightM, radiusM: round(radius), towers, model: m.model, replaces: m.replaces, clear };
+}
+
+/** Pad round a frame mark's footprint where no frame mass stands (m): the walk and lawn at its foot. */
+export const MARK_PAD_M = 12;
+
+/** (P2-1043) The world rings a frame mass keeps off, from the rows of game/data/frame_marks.json: each mark's clear
+ *  ring (its site, as given), each tower ring grown by `padM` round its own middle, and (a single mark) the footprint
+ *  disc grown by `padM` (16 sides). Pure: the masses pass (areas/masses.mjs) reads the file. */
+export function markPads(rows: readonly Pick<MarkOut, 'pos' | 'radiusM' | 'towers' | 'clear'>[], padM = MARK_PAD_M): { x: number; z: number }[][] {
+  const out: { x: number; z: number }[][] = [];
+  for (const r of rows) {
+    const [px, , pz] = r.pos;
+    if (r.clear && r.clear.length >= 3) out.push(r.clear.map(([x, z]) => ({ x: px + x, z: pz + z })));
+    for (const t of r.towers) {
+      const [mx, mz] = mean(t.ring);
+      out.push(t.ring.map(([x, z]) => {
+        const d = Math.hypot(x - mx, z - mz) || 1;
+        return { x: px + x + ((x - mx) / d) * padM, z: pz + z + ((z - mz) / d) * padM };
+      }));
+    }
+    if (!r.towers.length && r.radiusM > 0) {  // a group of towers keeps off its own rings, not its whole circle
+      const rr = r.radiusM + padM;
+      out.push(Array.from({ length: 16 }, (_, k) => ({ x: px + rr * Math.cos((k * Math.PI) / 8), z: pz + rr * Math.sin((k * Math.PI) / 8) })));
+    }
+  }
+  return out;
 }
 
 /** Area of a flat ring (shoelace, m2). */

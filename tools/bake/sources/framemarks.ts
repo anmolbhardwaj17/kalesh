@@ -90,6 +90,7 @@ interface SrcRow {
   id: string; name: string; tier: string; worship: boolean; position: { lat: number; lon: number };
   height_m: number; footprint: { radius_m?: number }; model: string; replaces: string | null;
   towers?: { osm: string; name: string; height_m?: number; levels?: number }[]; storey_m?: number;
+  clear?: { ring: [number, number][]; from: string };
 }
 
 const src = JSON.parse(fs.readFileSync(SRC, 'utf8')) as { marks: SrcRow[]; left_out: unknown[] };
@@ -103,14 +104,14 @@ const marks = src.marks.map((r) => {
     if (!ring) throw new Error(`frame marks: ${r.id}: no OSM ring for ${t.osm} in ${OSM}`);
     return { osm: t.osm, name: t.name, ring, heightM: t.height_m ?? (t.levels ?? 0) * (r.storey_m ?? 3.75) };
   });
-  const m: MarkIn = { id: r.id, name: r.name, tier: r.tier, worship: r.worship, real: realKm(r.position.lat, r.position.lon), heightM: towers.length ? Math.max(...towers.map((t) => t.heightM)) : r.height_m, radiusM: r.footprint.radius_m ?? null, towers, model: r.model, replaces: r.replaces };
+  const m: MarkIn = { id: r.id, name: r.name, tier: r.tier, worship: r.worship, real: realKm(r.position.lat, r.position.lon), heightM: towers.length ? Math.max(...towers.map((t) => t.heightM)) : r.height_m, radiusM: r.footprint.radius_m ?? null, towers, model: r.model, replaces: r.replaces, clear: r.clear ? r.clear.ring.map(([lat, lon]) => realKm(lat, lon)) : null };
   return placeMark(ctx, m);
 });
 for (const m of marks) {
   console.log(`${m.id}: real km ${m.realKm.join(', ')} -> game km ${m.gameKm.join(', ')} -> world ${m.pos.join(', ')}; height ${m.heightM} m, radius ${m.radiusM} m${m.towers.length ? `, ${m.towers.length} towers (${m.towers.map((t) => `${t.name} ${t.heightM} m, ${Math.round(ringArea(t.ring))} m2`).join('; ')})` : ''}`);
 }
 const doc = {
-  _doc: 'Far landmark stand-ins of the frame stage (P2-476): written by node tools/bake/sources/framemarks.ts from harness/data/frame_marks.json (the sources and the landmarks left out). pos is the foot in world metres on the frame ground (the lowest ground under the footprint), towers rings are metres from pos (x east, z south). game/world/landmarks/frame_marks.gd stands each model (game/world/landmarks/frame_models/<model>.glb, levels <model>_LOD0 near and <model>_far) there; a row with `replaces` takes that far silhouette out of the pilot file\'s far list.',
+  _doc: 'Far landmark stand-ins of the frame stage (P2-476): written by node tools/bake/sources/framemarks.ts from harness/data/frame_marks.json (the sources and the landmarks left out). pos is the foot in world metres on the frame ground (the lowest ground under the footprint), towers rings and the clear ring (P2-1043: the ground no frame mass stands on, tools/bake/areas/masses.mjs) are metres from pos (x east, z south). game/world/landmarks/frame_marks.gd stands each model (game/world/landmarks/frame_models/<model>.glb, levels <model>_LOD0 near and <model>_far) there; a row with `replaces` takes that far silhouette out of the pilot file\'s far list.',
   compositeHash: index.compositeHash,
   marks,
 };

@@ -31,15 +31,38 @@ for (const v of P.views || []) {
   await D.timeOfDay({ hour: (v.hours || [11])[0], pin: true });
   await D.teleport([v.x, 0, v.z]);
   await S.until(() => D.state().world.ready, { sim: 30, label: `${v.id}: the tiles` });
-  // v.y: the road's own level (a teleport onto a road over an underpass can land the player on the lower deck)
-  const ground = v.y ?? D.state().player.pos[1];
   const at = v.at || [mk.pos[0], mk.pos[2]];
-  const dx = at[0] - v.x, dz = at[1] - v.z, d = Math.hypot(dx, dz);
-  const ahead = v.ahead ?? 6;
-  const cx = v.x + (dx / d) * ahead, cz = v.z + (dz / d) * ahead, y = ground + v.eye;
+  // v.onRoad: the camera stands on the nearest drawn road face within 20 m of (x, z) (P2-1043: a graph centre line
+  // can lie on a planted median, so a road view must find its carriageway)
+  let vx = v.x, vz = v.z;
+  if (v.onRoad) {
+    const pts = [];
+    for (let r = 0; r <= 20; r += 2) for (let k = 0; k < (r ? Math.max(8, Math.round(r * 1.6)) : 1); k++) { const a = (k / Math.max(8, Math.round(r * 1.6))) * Math.PI * 2; pts.push([v.x + r * Math.cos(a), v.z + r * Math.sin(a)]); }
+    const sf = (await D.city('surface', { points: pts })) || [];
+    const hit = sf.find((q) => q.drawn && /road/.test(String(q.material)));
+    if (hit) { vx = hit.x; vz = hit.z; } else problems.push(`${v.id}: no drawn road within 20 m of ${v.x}, ${v.z}`);
+    S.log(`${v.id}: on the road at ${vx.toFixed(1)}, ${vz.toFixed(1)} (${hit ? hit.material : 'none found'})`);
+  }
+  const dx = at[0] - vx, dz = at[1] - vz, d = Math.hypot(dx, dz);
+  if (v.onRoad) {
+    // the player steps 10 m back from the camera, away from the mark, so the camera never stands in its body
+    await D.teleport([vx - (dx / d) * 10, 0, vz - (dz / d) * 10]);
+    await S.until(() => D.state().world.ready, { sim: 30, label: `${v.id}: the tiles` });
+  }
+  const ahead = v.ahead ?? (v.onRoad ? 0 : 6);
+  const cx = vx + (dx / d) * ahead, cz = vz + (dz / d) * ahead;
+  // the road's own level under the camera (P2-1043): v.y when given, else the highest drawn surface there (a teleport
+  // onto a road over an underpass can land the player on the lower deck, and a guessed y put the camera in the ground)
+  let ground = v.y;
+  if (ground == null) {
+    const sf = (await D.city('surface', { points: [[cx, cz]] }))?.[0];
+    ground = sf && sf.drawn ? sf.drawnY : D.state().player.pos[1];
+    S.log(`${v.id}: road level ${ground.toFixed(2)} (${sf && sf.drawn ? `drawn ${sf.material}` : 'player'})`);
+  }
+  const y = ground + v.eye;
   const ty = v.ty ?? mk.pos[1] + mk.heightM * 0.45;
   await D.setCamera({ pos: [cx, y, cz], target: [at[0], ty, at[1]], fov: v.fov ?? 60 });
-  const row = { distM: Math.round(d) };
+  const row = { distM: Math.round(d), cam: [cx, y, cz].map((q) => Math.round(q * 10) / 10) };
   for (const h of v.hours || [11]) {
     await D.timeOfDay({ hour: h, pin: true });
     await S.frames(40);
