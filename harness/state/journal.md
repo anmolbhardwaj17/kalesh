@@ -3057,3 +3057,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-08 14:26 [P2-1051] tagged: lane world, look auto
 - 2026-12-08 14:28 [P2-1044] start (attempt 1): Sight lines from named road views to the frame landmarks: Qutub from Aurobindo Marg, Cyber City from NH-48, then the photo sheet and the cost A/B [FORCED without a complete layout study (no zone): far frame landmarks (Qutub, Cyber City) seen from frame roads outside every studied zone; sight corridors in the frame masses, not a zone build]
 - 2026-12-08 14:34 [P2-1052] added: Signal mast with an arm and a second head; brighter lens and countdown glow; clamps, bolts and foot wear on road_sign and sign_post (type prop)
+- 2026-12-08 14:34 [P2-1052] tagged: lane blender, look auto
