@@ -1,0 +1,45 @@
+{
+ "asset": "traffic_signal__bake_old",
+ "sheet": "2026-12-08.jpg",
+ "photo": "photo 2022-08-30, Pinakpani, CC BY-SA 4.0",
+ "maker": "builder P2-852",
+ "reader": "reader P2-852 look-dev reader",
+ "model": "sonnet",
+ "batch": [
+  "road_sign__bake_old",
+  "sign_post__bake_old",
+  "traffic_signal__bake_old"
+ ],
+ "bar": "common",
+ "minutes": 10,
+ "rows": [
+  {
+   "differs": "Pole colour: the photo pole is bright orange-yellow with black bands, while the new pole reads dark grey-brown with a pale yellow band low down, so at 10 m the whole post looks darker and duller than the photo",
+   "notice": 10
+  },
+  {
+   "differs": "finish: at 10 m the signal head, pole and base plate read as a real signal and are inside the quality of a GTA V or Watch Dogs 2 frame. At 3 to 4.5 m it is a close call: the base plate with four bolts and the yellow band look modelled, but the head is a dark box with a flat lit lens, no visor depth, no brackets, no cable run, so it is only just finished enough and slightly cheap at 3 m",
+   "notice": 3
+  },
+  {
+   "differs": "Photo shows an orange mast with a short arm and the head hung at the top, plus a second signal on a distant arm; the sheet shows a single head on a straight pole, no arm and no second head or pedestrian lamp",
+   "notice": 3
+  },
+  {
+   "differs": "Lens glow at 12:00 shows a red disc with a faint halo; at 22:00 the red lens has little bloom against the dark street. The known vertex-colour glow slot is accepted, so only a soft-light note",
+   "notice": 3
+  },
+  {
+   "differs": "Back of the head is a plain black box with no backplate edge, bolts or cable gland at 3/4 back",
+   "notice": 3
+  },
+  {
+   "differs": "Countdown digits below the head look pasted and dim at 3 m; the photo shows none",
+   "notice": 3
+  },
+  {
+   "differs": "Dust and rust on the base plate are mild in the used state and sit where wear is expected at the foot (cause: damp and splash), but they are not photo measured (known)",
+   "notice": 0
+  }
+ ]
+}
