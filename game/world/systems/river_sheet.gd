@@ -71,6 +71,18 @@ static func wet(x: float, z: float) -> bool:
 	return i >= 0 and j >= 0 and i < _wet_box.z and j < _wet_box.w and _wet[j * _wet_box.z + i] == 1
 
 
+## (P2-1040) Is the plan point in or beside the sheet (its 5 m cell or one of the 8 round it)? The sheet's triangles
+## and its water skirt reach up to about a cell past the wet cells, so the planting keeps a tree's foot a cell off.
+static func wet_near(x: float, z: float) -> bool:
+	if _wet.is_empty():
+		return false
+	for dj in [-1, 0, 1]:
+		for di in [-1, 0, 1]:
+			if wet(x + di * _wet_g, z + dj * _wet_g):
+				return true
+	return false
+
+
 ## Builds the sheet under `parent` from the file `read_for` read. Returns the node or null.
 static func attach(parent: Node3D, water: Material, bank: Material = null) -> MeshInstance3D:
 	if _parsed == null:

@@ -105,3 +105,26 @@ func test_forms_reach_the_instances() -> void:
 	var bb: PackedFloat32Array = bufs.get(Vector2i(0, 1), PackedFloat32Array())
 	t.ok(bb.size() == 20 and int(floor(bb[18] * Veg.FORMS)) == 9, "the shrub's form in its draw (%s)" % [bb[18] if bb.size() == 20 else -1])
 	root.free()
+
+
+## (P2-1040) The planting is tile-local, the river sheet's wet mask in world metres: a tree whose world foot is in the
+## mask is left out, one beside it stays (P2-555 read the local point, so no tree in the water was ever left out).
+func test_no_tree_in_the_river_sheet_water() -> void:
+	const RiverSheet := preload("res://world/systems/river_sheet.gd")
+	var root := Node3D.new()
+	var v: RefCounted = Veg.new(root)
+	var saved := [RiverSheet._wet, RiverSheet._wet_box, RiverSheet._wet_g]
+	# one 5 m wet cell at world x 1000 to 1005, z -2000 to -1995
+	RiverSheet._wet = PackedByteArray([1])
+	RiverSheet._wet_box = Vector4i(1000, -2000, 1, 1)
+	RiverSheet._wet_g = 5.0
+	# a tree in the cell, a shrub in it, a tree 3 m past it (the next cell: kept off), a tree 14 m past it (stays)
+	var rec := {"t": [[0, 2.0, 0.0, 3.0, 0.0, 10.0, 4.0, 0], [0, 10.0, 0.0, 3.0, 0.0, 10.0, 4.0, 0], [0, 21.0, 0.0, 3.0, 0.0, 10.0, 4.0, 0]], "b": [[0, 3.0, 0.0, 2.0, 0.0, 1.0, 0, 1.0]]}
+	var made: Dictionary = v.call("_cells_of", rec, Vector3(998, 200, -2000))
+	t.ok(made.trees == 1 and made.plants == 0, "the tree and the shrub in the water and the tree a cell off it are left out, the dry tree stays (%d trees, %d plants)" % [made.trees, made.plants])
+	var local: Dictionary = v.call("_cells_of", rec, Vector3.ZERO)
+	t.ok(local.trees == 3 and local.plants == 1, "the same planting at another tile origin keeps all (%d, %d)" % [local.trees, local.plants])
+	RiverSheet._wet = saved[0]
+	RiverSheet._wet_box = saved[1]
+	RiverSheet._wet_g = saved[2]
+	root.free()

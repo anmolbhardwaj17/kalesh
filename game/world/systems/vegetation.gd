@@ -271,7 +271,7 @@ func prepare(tile: Dictionary) -> Variant:
 	var rec: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
 	if typeof(rec) != TYPE_DICTIONARY:
 		return part
-	var made := _cells_of(rec)
+	var made := _cells_of(rec, part.origin)
 	var cells: Dictionary = made.cells
 	part.trees = made.trees
 	part.plants = made.plants
@@ -309,7 +309,8 @@ func prepare(tile: Dictionary) -> Variant:
 
 ## The instance buffers of one tile's planting record, per 62.5 m cell: {cells: {cell: [broad trees, shrubs, hedge
 ## blocks, neem trees, arjun trees]} (20 floats an instance: transform, colour, custom), trees, plants}.
-func _cells_of(rec: Dictionary) -> Dictionary:
+## (P2-1040) `origin`: the tile's origin. The planting is tile-local; the river sheet's wet mask is in world metres.
+func _cells_of(rec: Dictionary, origin: Vector3 = Vector3.ZERO) -> Dictionary:
 	var cells := {}
 	var n_trees := 0
 	var n_plants := 0
@@ -318,7 +319,7 @@ func _cells_of(rec: Dictionary) -> Dictionary:
 		var sp: Dictionary = species[si]
 		var x := float(t[1])
 		var z := float(t[3])
-		if RiverSheet.wet(x, z):  # (P2-555) no tree in the river sheet's water
+		if RiverSheet.wet_near(x + origin.x, z + origin.z):  # (P2-555) no tree in the river sheet's water
 			continue
 		var h := float(t[5])
 		var s := h / Meshes.HEIGHT
@@ -337,7 +338,7 @@ func _cells_of(rec: Dictionary) -> Dictionary:
 		var kind := str(bk.get("id", ""))
 		var x := float(b[1])
 		var z := float(b[3])
-		if RiverSheet.wet(x, z):
+		if RiverSheet.wet_near(x + origin.x, z + origin.z):
 			continue
 		var h := float(b[5])
 		var leaf := _hex(str(bk.get("leaf", "")))
@@ -370,9 +371,9 @@ func _cells_of(rec: Dictionary) -> Dictionary:
 
 
 ## For the tests (test_vegetation.gd): the buffers of a record as {Vector2i(cell, list): buffer}.
-func _bufs_of(rec: Dictionary) -> Dictionary:
+func _bufs_of(rec: Dictionary, origin: Vector3 = Vector3.ZERO) -> Dictionary:
 	var out := {}
-	var cells: Dictionary = _cells_of(rec).cells
+	var cells: Dictionary = _cells_of(rec, origin).cells
 	for key: int in cells:
 		for li in 5:
 			if not (cells[key][li] as PackedFloat32Array).is_empty():
