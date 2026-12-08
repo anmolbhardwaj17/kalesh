@@ -7,7 +7,8 @@
 // pixel under the horizon. Then the same look level at 1.5 m (a car) and 10 m (params.eyeM), shots far_edge_<id>_car
 // and far_edge_<id>_foot10, each with its own sky count (P2-1020). P2-1020: the band blocks held (MB) and in view
 // (city('lod', {bandview}): triangles and draws) at each view; params.maxViewTris and params.maxBandMB fail over
-// them. Camera poses only (a look proof). P2-1028: the level camera stands on open ground out of walls and
+// them. Camera poses only (a look proof). P2-1035: the pose rays see the world's colliders only (mask 1, never a
+// passing car), and each patch is printed with what a ray through it meets. P2-1028: the level camera stands on open ground out of walls and
 // embankments (levelPose, city('lod', {rays})), and each sky count dumps its mask to user://far_edge_<id>_<tag>_sky.png.
 const S = window.__sim;
 const D = S.D;
@@ -35,14 +36,14 @@ async function levelPose(p, pos) {
   let fallback = null;
   for (const [back, side] of cands) {
     const x = p.x + lx * back + sx * side, z = p.z + lz * back + sz * side;
-    const [down] = await D.city('lod', { rays: [[x, pos[1] + 40, z, x, pos[1] - 20, z]] });
+    const [down] = await D.city('lod', { rays: [[x, pos[1] + 40, z, x, pos[1] - 20, z, 1]] });
     const g = down[0] ? down[3] : pos[1];
     if (g > pos[1] + 3) continue;
     const eye = g + 1.5;
     const [from, ahead, up] = await D.city('lod', { rays: [
-      [pos[0], pos[1] + 3, pos[2], x, eye, z],
-      [x, eye, z, x + lx * 60, eye, z + lz * 60],
-      [x, eye, z, x, eye + 30, z],
+      [pos[0], pos[1] + 3, pos[2], x, eye, z, 1],
+      [x, eye, z, x + lx * 60, eye, z + lz * 60, 1],
+      [x, eye, z, x, eye + 30, z, 1],
     ] });
     const pose = { x: Math.round(x * 10) / 10, z: Math.round(z * 10) / 10, g: Math.round(g * 100) / 100, back, side, under: !!up[0], blockedAhead: !!ahead[0] };
     // a camera reached from the player's eye with no wall between is out of the geometry; open ahead and under
@@ -119,7 +120,9 @@ for (const p of places) {
     const lh = await D.city('lod', { skyhole: 'read', dump: `user://far_edge_${p.id}_${tag}_sky_noveg.png`, minBlob: MIN_BLOB });
     await D.stream('layers', { show: VEG });
     const lv = await view();
-    row[tag] = { skyBelow: lh.below, skyPatch: lh.patch, largestPatch: lh.largest, skyBelowWithVeg: all.below, view: lv };
+    row[tag] = { skyBelow: lh.below, skyPatch: lh.patch, largestPatch: lh.largest, skyBelowWithVeg: all.below, view: lv, patches: lh.patches };
+    // (P2-1035) what lies behind each patch: [x, y, pixels, hit, distance, hit x, y, z] (a world ray through its first pixel)
+    if (lh.patch > 0) S.log(`${p.id} ${tag} patches: ${JSON.stringify(lh.patches)}`);
     S.log(`${p.id} ${tag} (${eh} m, camera ${pose.back} m back ${pose.side} m aside${pose.under ? ' under a deck' : ''}${pose.blockedAhead ? ' (a wall within 60 m ahead)' : ''}${pose.none ? ' (no open pose)' : ''}): ${lh.patch} pixel(s) of sky below the horizon in patches of ${MIN_BLOB} or more (largest ${lh.largest}), ${lh.below} in all with the vegetation hidden${lh.below ? ` (horizon y ${lh.horizonY}, rows ${lh.rows} from y ${lh.firstRow}, worst column ${JSON.stringify(lh.worstColumn)})` : ''}, ${all.below} with it (leaf edges), ${lh.moved ?? 0} moving and ${lh.lone ?? 0} lone pixel(s) left out; band in view ${lv ? `${lv.tris} triangles in ${lv.draws} draws` : 'n/a'}`);
     if (lh.patch > 0) problems.push(`${p.id} ${tag}: ${lh.patch} pixel(s) of sky below the horizon in patches of ${MIN_BLOB} or more (largest ${lh.largest})`);
     if (lv && P.maxViewTris && lv.tris > P.maxViewTris) problems.push(`${p.id} ${tag}: ${lv.tris} band triangles in view over ${P.maxViewTris}`);
