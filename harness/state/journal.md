@@ -3300,3 +3300,5 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-09 05:10 refine R-050 added from P2-1066 [check] missions: health restore not shown in play (never damaged before retry); platform car dents not restored
 - 2026-12-09 05:10 refine R-051 added from P2-1066 [check] missions: actor restore not shown in play (never moved or destroyed)
 - 2026-12-09 05:10 refine R-045 closed by P2-1066
+- 2026-12-09 05:10 [P2-1067] start (attempt 1): Grey HUD frame: objective line, timer, money, prompts and vitals
+- 2026-12-09 05:27 mentor message mmxfczz4g handled (triage answer): Paused. Both builders stopped; WIP pushed on task/P2-1085-traffic-separation and task/P2-1067-grey-hud. Goal prompt in harness/design/GOAL_PROMPT.md.
