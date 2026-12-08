@@ -10,6 +10,7 @@ extends RefCounted
 
 const Meshes := preload("res://world/vegetation/plant_meshes.gd")
 const Crowns := preload("res://world/vegetation/crowns.gd")
+const RiverSheet := preload("res://world/systems/river_sheet.gd")
 const Trim := preload("res://world/vegetation/crown_trim.gd")
 const AssetImages := preload("res://core/asset_images.gd")
 const FOLIAGE := preload("res://world/vegetation/foliage.gdshader")
@@ -317,6 +318,8 @@ func _cells_of(rec: Dictionary) -> Dictionary:
 		var sp: Dictionary = species[si]
 		var x := float(t[1])
 		var z := float(t[3])
+		if RiverSheet.wet(x, z):  # (P2-555) no tree in the river sheet's water
+			continue
 		var h := float(t[5])
 		var s := h / Meshes.HEIGHT
 		var spread := float(t[6]) / (CROWN_X * s)
@@ -334,6 +337,8 @@ func _cells_of(rec: Dictionary) -> Dictionary:
 		var kind := str(bk.get("id", ""))
 		var x := float(b[1])
 		var z := float(b[3])
+		if RiverSheet.wet(x, z):
+			continue
 		var h := float(b[5])
 		var leaf := _hex(str(bk.get("leaf", "")))
 		var draw := fposmod(sin(x * 12.9898 + z * 78.233) * 43758.5453, 1.0)

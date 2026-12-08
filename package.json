@@ -7,6 +7,7 @@
     "play": "node harness/bin/playcopy.mjs --play",
     "bake": "node --max-old-space-size=8192 tools/bake/main.ts",
     "rimtiles": "node --max-old-space-size=8192 tools/bake/sources/rimtiles.ts && npm run farlod:city",
+    "yamuna": "node tools/bake/sources/yamuna.ts",
     "farlod:city": "node --max-old-space-size=8192 tools/bake/lod/build.ts game/world/tiles_city",
     "landmarks": "node tools/bake/landmarks/build.mjs",
     "mapdata": "node harness/bin/mapdata.mjs export",
