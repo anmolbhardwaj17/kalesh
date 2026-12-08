@@ -2989,3 +2989,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-08 07:33 [P2-840] start (attempt 1): Cables and boxes (B5 part 2): cable bundles that sag, ties, junction boxes and electric_box through the Blender path
 - 2026-12-08 08:06 [P2-1038] added: Yamuna water joins as one level: no step or seam at the pilot outline, a bank skirt, and the river cost measured (type look)
 - 2026-12-08 08:06 [P2-1038] tagged: lane world, look auto
+- 2026-12-08 08:06 [P2-555] partial: The sheet stands a median 1.49 m over the pilot water at the join (seam and step under the Vikas Marg bridge at 3 m); cost not measured (no quiet window); Kashmere Gate and exit views lost in haze; no board views for the river. Forced: the backdrop chain is open in this lane (follow-up P2-1038, lane world)
