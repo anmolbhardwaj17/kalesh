@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 import { describe, it, expect } from 'vitest';
 import { SHELTER_KINDS, SHELTER_SCRIPT, buildShelterLow } from './shelters_model.mjs';
 import { readGlb, blenderPath, PRINTS, ISLAND_MAX_M } from './blender_bake.mjs';
-import { noiseHits, WEAR_CURV_M, WEAR_KINDS, WEAR_CALIBRATION } from './blender_wear.mjs';
+import { noiseHits, WEAR_CURV_M, WEAR_KINDS, WEAR_CALIBRATION, WEAR_FOOT, kindStates } from './blender_wear.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '..', '..');
@@ -30,6 +30,14 @@ describe('shelters_model (P2-846)', () => {
     for (const slot of ['metal_painted', 'metal_galvanised', 'concrete_precast', 'print_sign']) expect(WEAR_KINDS.bus_stop[slot], slot).toBeTruthy();
     // no dated photo shows the shelter's feet close enough to measure: the default states, never guessed numbers
     expect(WEAR_CALIBRATION.bus_stop).toBeUndefined();
+    // (round 2) the platform is where people stand, swept by their feet: a light foot band on the ladder (old the
+    // lightest of the default's), the floor's dust a patchwork layer of the concrete, never one even tan
+    expect(WEAR_FOOT.bus_stop.foot_strength).toBeLessThanOrEqual(0.35);
+    const st = kindStates('bus_stop');
+    expect(st.old.foot_strength).toBeCloseTo(WEAR_FOOT.bus_stop.foot_strength, 5);
+    expect(st.new.foot_strength).toBeLessThan(st.used.foot_strength);
+    expect(st.used.foot_strength).toBeLessThan(st.old.foot_strength);
+    expect(WEAR_KINDS.bus_stop.concrete_precast.patches.length).toBeGreaterThanOrEqual(2);
     // every region of the wear has a cause on the model: inside the shelter's 6.4 m and its 2.94 m height
     for (const [slot, m] of Object.entries(WEAR_KINDS.bus_stop)) {
       for (const r of m.regions || []) {
@@ -58,6 +66,17 @@ describe('shelters_model (P2-846)', () => {
     }
     // the board faces the road (+y), each lightbox has one face each way, the route list faces the road
     expect(prs.map((p) => p.normal.join(','))).toEqual(['0,1,0', '-1,0,0', '1,0,0', '1,0,0', '-1,0,0', '0,1,0']);
+  });
+
+  it('paints the frame the photos\' grey steel and keeps DTC green only on the name board (round 2)', () => {
+    const py = fs.readFileSync(SHELTER_SCRIPT, 'utf8');
+    const hex = (n) => new RegExp(`^${n} = "#([0-9a-f]{6})"`, 'm').exec(py)[1];
+    const sat = (h) => { const c = [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16)); return (Math.max(...c) - Math.min(...c)) / Math.max(...c); };
+    expect(sat(hex('STEEL'))).toBeLessThan(0.08);
+    expect(sat(hex('CASE'))).toBeLessThan(0.08);
+    const greens = py.split('\n').filter((l) => /m\.use\("metal_painted", GREEN\)/.test(l));
+    expect(greens).toHaveLength(1);
+    expect(py).toMatch(/def name_board[\s\S]*?m\.use\("metal_painted", GREEN\)/);
   });
 
   it('the Blender scripts carry no procedural noise (the relief is modelled; wear comes from the baked maps)', () => {

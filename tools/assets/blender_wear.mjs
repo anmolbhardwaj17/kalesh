@@ -177,6 +177,14 @@ export const WEAR_HUNG = { cp_colonnade_lamp: { ao_gain: 0.5 }, kit_cables: { ao
 // (P2-846) the shelter's faces are the code kind's printed atlas too (white lettering at 240): the ladder's fade pushed
 // the old state's 99th percentile to 240.5; the green paint's sun chalking is its own patch layer (WEAR_KINDS.bus_stop)
 export const WEAR_PRINTED = { road_sign: { fade: 0 }, sign_post: { fade: 0 }, bus_stop: { fade: 0 } };
+/**
+ * (P2-846) Kinds whose foot band is cut by cause, not by a photo sample: the shelter's platform is where people stand,
+ * kept swept by their feet (the 2014 National Stadium photo: a grey platform, dark only at its kerb face), so the
+ * default band (old: 0.85 of tan over everything under 0.45 m) painted the whole floor one even tan at 3 m. A light
+ * band on the posts' and legs' feet stays; the floor's dust is the patchwork of WEAR_KINDS.bus_stop.concrete_precast.
+ * Values are the old state's, opened on the ladder (WEAR_LADDER) like a calibration.
+ */
+export const WEAR_FOOT = { bus_stop: { foot_strength: 0.3, foot_m: 0.3 } };
 /** The ground dust of a kind without a photo sample: the road beside the Street View 03 barrier. */
 export const DEFAULT_DUST = '#9d8874';
 /** new and used as fractions of a kind's calibrated old (the ratios of the P2-826 table: 0.35, 0.6 of 0.85 and so on). */
@@ -215,6 +223,7 @@ export function kindStates(kind) {
     if (cal.tape) s.tape = { veil: lad(cal.tape.veil) };
     if (cal.scuff) s.scuff = { ...cal.scuff, share: lad(cal.scuff.share) };
     if (cal.band) s.band = { ...cal.band, cover: lad(cal.band.cover) };
+    if (WEAR_FOOT[kind]) for (const [k, v] of Object.entries(WEAR_FOOT[kind])) s[k] = lad(v, k);
     if (WEAR_HUNG[kind]) Object.assign(s, { foot: 0, foot_strength: 0 }, WEAR_HUNG[kind]);
     if (WEAR_PRINTED[kind]) Object.assign(s, WEAR_PRINTED[kind]);
     // (P2-966) a hung kind's own band opens on the ladder too (old the full cover)
@@ -475,34 +484,39 @@ WEAR_KINDS.facade_shutter_box = {
 /**
  * (P2-846) The DTC bus shelter (bus_stop.gd's wear recipe; the National Stadium shelter, Commons 2014-05-13, and the
  * 2020 Kalindi Kunj and Shaheen Bagh shelters for where the dirt sits). Every layer with a cause:
- *   paint (the green posts, ribs, gutter, lightboxes and the grey roof): the enamel chalks in the sun in a patchwork and
- *     chips to rust primer at the arrises; kicked and scuffed at the posts', legs' and frames' feet (kick band to 0.4 m,
- *     the footpath's dust splashed up them); rubbed dark where people lean and hold the posts (1.0 to 1.3 m); rust runs
- *     down the gutter's face from its lip and the rib joints, and soot from the road's exhaust settles on the gutter and
- *     the board's frame (used and old).
+ *   paint (the grey steel posts, ribs, gutter, rails and lightbox cases, the grey roof, the green name board frame): the
+ *     enamel chalks paler in the sun in a patchwork and chips to rust primer at the arrises; kicked and scuffed at the
+ *     posts', legs' and frames' feet (kick band to 0.4 m, the footpath's dust splashed up them); rubbed dark with hands'
+ *     grime where people lean and hold the posts (1.0 to 1.3 m); rust runs down the gutter's face from its lip and the
+ *     rib joints, and soot from the road's exhaust settles on the gutter and the board's frame (used and old).
  *   galvanised bench: the seat's top rubbed to a brighter, smoother zinc where people sit; dust and grime on the frames
  *     under it.
- *   concrete platform: dark grime and splash along its kerb face and its foot, paan and tea stains in patches on its top.
+ *   concrete platform (round 2: the 2014 photo's platform is grey concrete, dark at its kerb face, not a tan dust
+ *     floor): feet keep the standing area swept, so the dust is a drift in a patchwork (the dust scan's tan, where shoes
+ *     do not reach), darker trodden grime in patches over it, and splash and grime along the kerb face and its foot.
  *   print (the posters behind glass, the boards): the glass reads smooth; a film of road dust over the lower half of the
  *     lightboxes from the splash, and a soot film down the name board from the gutter (used and old).
  */
 WEAR_KINDS.bus_stop = {
   metal_painted: { bare: '#5c4636', rough: 0.5, bare_rough: 0.85, edge_k: 0.6,
-    patches: [{ scan: 'edge', tile: [1.55, 1.2], lo: 0.14, hi: 0.28, col: '#5f7a69', cover: 0.55, rough: 0.75 }],
+    patches: [{ scan: 'edge', tile: [1.55, 1.2], lo: 0.14, hi: 0.28, col: '#a2a49e', cover: 0.5, rough: 0.75 }],
     regions: [
       { x: [-3.2, 3.2], z: [0.15, 0.42], soft: 0.04, col: '#6f604c', cover: 0.65, fall: 'up', zs: 1.5, xs: 1.4 },
-      { x: [-2.86, -2.74], z: [1.0, 1.32], soft: 0.03, col: '#35463b', cover: 0.55, mirror: true, rough: 0.4 },
-      { x: [-1.01, -0.89], z: [1.0, 1.32], soft: 0.03, col: '#35463b', cover: 0.5, mirror: true, rough: 0.4 },
+      { x: [-2.86, -2.74], z: [1.0, 1.32], soft: 0.03, col: '#5d5d58', cover: 0.55, mirror: true, rough: 0.4 },
+      { x: [-1.01, -0.89], z: [1.0, 1.32], soft: 0.03, col: '#5d5d58', cover: 0.5, mirror: true, rough: 0.4 },
       { x: [-3.1, 3.1], z: [2.2, 2.58], soft: 0.04, col: '#6a4a36', cover: 0.45, fall: 'down', zs: 3, xs: 1.4, states: ['used', 'old'] },
       { x: [-3.1, 3.1], z: [2.56, 2.66], soft: 0.03, col: '#4d4a43', cover: 0.5, rough: 0.9, states: ['used', 'old'] },
     ] },
   metal_galvanised: { bare: '#6f5d4d', rough: 0.5, bare_rough: 0.8,
     regions: [
-      { x: [-2.0, 2.0], z: [0.445, 0.47], soft: 0.01, col: '#9c9d97', cover: 0.5, rough: 0.35 },
+      { x: [-2.0, 2.0], z: [0.445, 0.47], soft: 0.01, col: '#878882', cover: 0.35, rough: 0.35 },
       { x: [-2.0, 2.0], z: [0.6, 0.75], soft: 0.03, col: '#5d5b55', cover: 0.35, rough: 0.7 },
     ] },
   concrete_precast: { bare: '#a49e94', rough: 0.9, bare_rough: 0.95,
-    patches: [{ scan: 'edge', tile: [1.6, 1.15], lo: 0.08, hi: 0.16, col: '#6e5a50', cover: 0.4, rough: 0.92 }],
+    patches: [
+      { scan: 'edge', tile: [2.1, 1.15], lo: 0.16, hi: 0.32, col: '#9d8874', cover: 0.35, rough: 0.95 },
+      { scan: 'edge', tile: [1.6, 0.9], lo: 0.08, hi: 0.16, col: '#5f5953', cover: 0.4, rough: 0.85 },
+    ],
     regions: [{ x: [-3.2, 3.2], z: [0.0, 0.15], soft: 0.04, col: '#56504a', cover: 0.6, fall: 'up', zs: 1, xs: 1.4 }] },
   print_sign: { bare: '#a9aaa6', rough: 0.18, bare_rough: 0.6,
     regions: [

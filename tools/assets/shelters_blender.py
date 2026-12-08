@@ -40,9 +40,13 @@ PB = _load("poles_blender")
 KIND = "bus_stop"
 MATERIALS = ["concrete_precast", "metal_painted", "metal_galvanised", "print_sign"]
 WHITE = "#ffffff"
-# the code kind's paint (bus_stop.gd GREEN, GREY): the posts, ribs, gutter, rails and boxes green, the roof sheet grey
+# (P2-846 round 2) the paint of the photos, not the code kind's green frame: the National Stadium shelter (2014-05-13) and
+# the Kalindi Kunj and Shaheen Bagh shelters (2020-01-04, 2020-01-07) stand on light grey steel posts and ribs under a
+# grey roof, the lightbox cases a darker grey; only the name board is DTC green
 GREEN = "#2a6247"
 GREY = "#8a8f8c"
+STEEL = "#8e9390"
+CASE = "#5f6462"
 # the platform (bus_stop.gd: x -3.2..3.2, z -1.15..1.15 game, 0.15 high)
 PX, PD, PH = 3.2, 1.15, 0.15
 HX = 3.1
@@ -201,7 +205,7 @@ def platform(m):
 
 
 def posts(m, lod):
-    m.use("metal_painted", GREEN)
+    m.use("metal_painted", STEEL)
     for x in POSTS:
         top = rib_bottom_at(POST_Y) + 0.01
         m.box((x - POST_HW, POST_Y - POST_HW, PH), (x + POST_HW, POST_Y + POST_HW, top), skip=("-z", "+z"))
@@ -212,7 +216,7 @@ def posts(m, lod):
 
 def purlins(m):
     """Two 40 mm box purlins across under the sheet, cut at the ribs (between the ribs and past the end ribs)."""
-    m.use("metal_painted", GREEN)
+    m.use("metal_painted", STEEL)
     stops = [-HX + 0.02] + [s for x in POSTS for s in (x - RIB_HW, x + RIB_HW)] + [HX - 0.02]
     for y in PURLINS:
         zt = arc_at(y) - ROOF_T
@@ -221,7 +225,7 @@ def purlins(m):
 
 
 def gutter_and_flash(m):
-    m.use("metal_painted", GREEN)
+    m.use("metal_painted", STEEL)
     (x0, y0, z0), (x1, y1, z1) = GUTTER
     for xa, xb in ((x0, 0.0), (0.0, x1)):
         m.box((xa, y0, z0), (xb, y1, z1), skip=("+x",) if xa < 0 else ("-x",))
@@ -259,7 +263,7 @@ def _inward(d, c):
 
 
 def back_rail(m, lod):
-    m.use("metal_painted", GREEN)
+    m.use("metal_painted", STEEL)
     sides = 6 if lod == 0 else 4
     for xa, xb in zip(POSTS, POSTS[1:]):
         a, b = xa + POST_HW, xb - POST_HW
@@ -267,7 +271,7 @@ def back_rail(m, lod):
 
 
 def bench(m, lod):
-    """Galvanised slats (each cut at the middle frame) on three green frames: a front leg, the arm under the seat, the
+    """Galvanised slats (each cut at the middle frame) on three grey steel frames: a front leg, the arm under the seat, the
     back upright standing on the platform, and the back rail on the uprights."""
     m.use("metal_galvanised")
     if lod == 0:
@@ -280,7 +284,7 @@ def bench(m, lod):
     else:
         for xa, xb in ((-BENCH_X, 0.0), (0.0, BENCH_X)):
             m.box((xa, SLATS[-1][0], 0.43), (xb, SLATS[0][1], 0.46), skip=("+x",) if xa < 0 else ("-x",))
-    m.use("metal_painted", GREEN)
+    m.use("metal_painted", STEEL)
     for x in FRAMES:
         m.box((x - 0.03, -0.46, PH), (x + 0.03, -0.40, 0.39), skip=("-z", "+z"))
         m.box((x - 0.03, -0.80, 0.39), (x + 0.03, -0.35, 0.43), skip=("+z",) if lod else ())
@@ -289,19 +293,19 @@ def bench(m, lod):
 
 
 def ad_box(m, ad, lod):
-    """A lightbox on two legs: a green steel case 0.14 m deep, on both broad faces a 5 cm frame round the poster, which
+    """A lightbox on two legs: a dark grey steel case 0.14 m deep, on both broad faces a 5 cm frame round the poster, which
     sits 12 mm back behind its glass (LOD0; flush below)."""
     x, sx, w, h, y0 = ad
     y_lo, y_hi = AD_YC - w / 2 - AD_FRAME, AD_YC + w / 2 + AD_FRAME
     z_lo, z_hi = y0, y0 + h + 2 * AD_FRAME
-    m.use("metal_painted", GREEN)
+    m.use("metal_painted", CASE)
     m.box((x - AD_HT, y_lo, z_lo), (x + AD_HT, y_hi, z_hi), skip=("-x", "+x"))
     g = AD_GLASS if lod == 0 else 0.0
     for side in (-1.0, 1.0):
         xf = x + side * AD_HT
         out = [(y_lo, z_lo), (y_hi, z_lo), (y_hi, z_hi), (y_lo, z_hi)]
         inn = [(y_lo + AD_FRAME, z_lo + AD_FRAME), (y_hi - AD_FRAME, z_lo + AD_FRAME), (y_hi - AD_FRAME, z_hi - AD_FRAME), (y_lo + AD_FRAME, z_hi - AD_FRAME)]
-        m.use("metal_painted", GREEN)
+        m.use("metal_painted", CASE)
         for k in range(4):
             a, b = out[k], out[(k + 1) % 4]
             c, d = inn[(k + 1) % 4], inn[k]
@@ -315,14 +319,14 @@ def ad_box(m, ad, lod):
         xp = xf - side * g
         quad(m, [(xp, inn[0][0], inn[0][1]), (xp, inn[1][0], inn[1][1]), (xp, inn[2][0], inn[2][1]), (xp, inn[3][0], inn[3][1])], (side, 0, 0))
     if lod < 2:
-        m.use("metal_painted", GREEN)
+        m.use("metal_painted", STEEL)
         for y in (AD_YC - w / 2 + 0.05, AD_YC + w / 2 - 0.05):
             m.box((x - 0.03, y - 0.03, PH), (x + 0.03, y + 0.03, z_lo), skip=("-z", "+z"))
 
 
 def route_board(m, lod):
     px, hx, y0, y1, z0, z1 = ROUTE
-    m.use("metal_painted", GREEN)
+    m.use("metal_painted", STEEL)
     m.box((px - hx, y0, z0), (px + hx, y1, z1), skip=("+y",))
     out = [(px - hx, z0), (px + hx, z0), (px + hx, z1), (px - hx, z1)]
     rx, rz0, rz1 = ROUTE_PRINT
@@ -345,7 +349,7 @@ def shelter_low(m, lod):
         for ad in ADS:
             ad_box(m, ad, lod)
         return
-    m.use("metal_painted", GREEN)
+    m.use("metal_painted", STEEL)
     for x in POSTS:
         rib(m, x, lod)
     gutter_and_flash(m)
@@ -423,7 +427,7 @@ def shelter_high(bpy, Matrix, Vector):
     part("platform", 0.02, platform)
 
     def post_set(m):
-        m.use("metal_painted", GREEN)
+        m.use("metal_painted", STEEL)
         for x in POSTS:
             top = rib_bottom_at(POST_Y) + 0.01
             m.box((x - POST_HW, POST_Y - POST_HW, PH + 0.012), (x + POST_HW, POST_Y + POST_HW, top))
@@ -476,7 +480,7 @@ def shelter_high(bpy, Matrix, Vector):
     part("seams", 0.0, seams)
 
     def ribs_hi(m):
-        m.use("metal_painted", GREEN)
+        m.use("metal_painted", STEEL)
         for x in POSTS:
             rib(m, x, 0)
     part("ribs", 0.004, ribs_hi)
