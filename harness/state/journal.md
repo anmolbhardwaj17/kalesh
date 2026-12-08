@@ -2991,3 +2991,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-08 08:06 [P2-1038] tagged: lane world, look auto
 - 2026-12-08 08:06 [P2-555] partial: The sheet stands a median 1.49 m over the pilot water at the join (seam and step under the Vikas Marg bridge at 3 m); cost not measured (no quiet window); Kashmere Gate and exit views lost in haze; no board views for the river. Forced: the backdrop chain is open in this lane (follow-up P2-1038, lane world)
 - 2026-12-08 08:08 [P2-1038] start (attempt 1): Yamuna water joins as one level: no step or seam at the pilot outline, a bank skirt, and the river cost measured
+- 2026-12-08 08:35 [P2-1039] added: Delhi overhead wire mass as a street system: fat bundles, branching bays, drops to buildings and junk down the pole, proven on the CP trial street first (type prop)
