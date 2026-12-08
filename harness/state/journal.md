@@ -3291,3 +3291,7 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-09 04:34 refine R-045 added from P2-1065 [check] missions: restore() only puts back vehicle pose and health; on-foot mode, actors and left_area come with GP-3
 - 2026-12-09 04:34 refine R-046 added from P2-1065 [check] debug: 613 lines, over the 600 module size tripwire; split the probe table out
 - 2026-12-09 04:34 refine R-047 added from P2-1065 [10m] missions: grey translucent column is a placeholder world marker; Saved note shows the raw reason mission crs0
+- 2026-12-09 04:34 [P2-1066] start (attempt 1): Mission runner in the city: triggers, checkpoints and the instant retry on the golden street
+- 2026-12-09 05:05 [P2-1080] done: check:merge by changed area; replays 2m35s world, 17s tools, 37s harness only; 20/20 tests; check:merge OK in 16s
+- 2026-12-09 05:05 refine R-048 added from P2-1080 [check] harness: a replay whose sha equals HEAD overwrites the normal run's <sha>.json report
+- 2026-12-09 05:05 [P2-1085] start (attempt 1): Traffic separation invariant: no two bodies overlap, guarded in the traffic core (class fix)

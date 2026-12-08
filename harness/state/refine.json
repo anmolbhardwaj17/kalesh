@@ -568,6 +568,18 @@
       "what": "grey translucent column is a placeholder world marker; Saved note shows the raw reason mission crs0",
       "from": "P2-1065",
       "state": "open"
+    },
+    {
+      "id": "R-048",
+      "date": "2026-12-08",
+      "source": "self",
+      "system": "harness",
+      "class": "",
+      "sev": "check",
+      "where": "mergecheck",
+      "what": "a replay whose sha equals HEAD overwrites the normal run's <sha>.json report",
+      "from": "P2-1080",
+      "state": "open"
     }
   ],
   "notes": [

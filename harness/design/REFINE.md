@@ -2,7 +2,7 @@
 
 Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows: 47 (open 46, closed 1). Open by sev: car 12, 10m 12, 3m 6, perf 7, check 9.
+Rows: 48 (open 47, closed 1). Open by sev: car 12, 10m 12, 3m 6, perf 7, check 10.
 
 ## How to use it
 
@@ -35,6 +35,7 @@ None: no system has 2 open rows of one class.
 - far ring: 1 (car 1)
 - far_ring_edge check: 1 (check 1)
 - ground bench: 1 (3m 1)
+- harness: 1 (check 1)
 - harness task tool: 1 (check 1)
 - HUD: 1 (10m 1)
 - intake spec (Blender): 1 (check 1)
@@ -54,7 +55,7 @@ None: no system has 2 open rows of one class.
 - wires (Blender): 1 (10m 1)
 - Yamuna: 1 (10m 1)
 
-## Open rows (46)
+## Open rows (47)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
@@ -104,6 +105,7 @@ None: no system has 2 open rows of one class.
 | R-045 | 12-08 | self | missions | - | check | game/missions/world_adapter.gd | restore() only puts back vehicle pose and health; on-foot mode, actors and left_area come with GP-3 | P2-1065 |
 | R-046 | 12-08 | self | debug | - | check | game/debug/debug_server.gd | 613 lines, over the 600 module size tripwire; split the probe table out | P2-1065 |
 | R-047 | 12-08 | self | missions | - | 10m | mission_runner.gd marker | grey translucent column is a placeholder world marker; Saved note shows the raw reason mission crs0 | P2-1065 |
+| R-048 | 12-08 | self | harness | - | check | mergecheck | a replay whose sha equals HEAD overwrites the normal run's <sha>.json report | P2-1080 |
 
 ## Closed rows (1)
 

@@ -60,6 +60,7 @@ kit.config.json `target` is `godot` (P0-026): verify.mjs and shoot.mjs run the G
 | `typecheck` | `tsc --noEmit` (`tools/**/*.ts`), `tsc --noEmit -p tsconfig.tools.json` (syntax of every `.mjs` in `harness/bin/` and `tools/`), then `godot.mjs parse` (loads every `.gd` under `game/`) |
 | `test` | `vitest run`, then `test:godot` |
 | `test:godot` | `node harness/bin/godot.mjs test`: headless import of `game/`, then the GDScript tests |
+| `check:merge` | `node harness/bin/mergecheck.mjs` (P2-1080): the per-merge check. Typecheck, the tests mapped to the files changed against origin/main (harness/verify/merge_check.json: vitest related plus mapped files, the mapped Godot suites) and a boot smoke only when game/ changed; `-- --dry` prints the plan. The full `test` runs only in the window |
 | `godot:check` | the same as `build` |
 | `godot:parse` | `node harness/bin/godot.mjs parse` on its own |
 | `play` | `node harness/bin/playcopy.mjs --play`: opens the pinned Godot on the newest verified commit's `game/` copy under `harness/reports/play/` |

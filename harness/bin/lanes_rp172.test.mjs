@@ -118,7 +118,7 @@ describe('RP-172 lanes (P2-944)', () => {
       expect(r.status, a.join(' ')).toBe(2);
       expect(r.stderr, a.join(' ')).toMatch(/^ {2}(next|tag) /m);
     }
-    expect(run('tag', '--help').stdout).toContain('--lane main|map|reel|cars|prep|cp-trial|blender|world|people|auto');
+    expect(run('tag', '--help').stdout).toContain('--lane main|map|reel|cars|prep|cp-trial|blender|world|people|gameplay|auto');
     const bad = node('lane_tag_rp172.mjs', '--bogus');
     expect(bad.status).toBe(2);
     expect(bad.stderr).toContain('usage: node harness/bin/lane_tag_rp172.mjs');
