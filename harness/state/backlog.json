@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-08T21:02:25.819Z",
+  "updated": "2026-12-08T21:02:29.373Z",
   "phases": [
     {
       "id": "P0",
@@ -11158,7 +11158,8 @@
       "notes": [
         "The one-bake part moved to P2-243 (2026-11-17); this task keeps the rest after the golden street gate.",
         "RP-96 (2026-11-26): P2-468 streams the pilot set and the frame set side by side in normal play (a composite index, no rebake of the pilot). This task still makes one bake of both; the composite is retired when it lands.",
-        "RP-172: unparked into the world lane (owner 2026-12-03: \"i want ot build the world soona nd then work on refinfing these things\"); no longer waits for the golden sign-off P2-165. Never edits the golden corridor before P2-863."
+        "RP-172: unparked into the world lane (owner 2026-12-03: \"i want ot build the world soona nd then work on refinfing these things\"); no longer waits for the golden sign-off P2-165. Never edits the golden corridor before P2-863.",
+        "Flow reset 2026-12-09: do not start. Nine acceptance lines over four systems. The planner checks read-only what the composite city already does and re-cuts it, as a REPLAN after the district checks (P2-983 to P2-994)."
       ],
       "created": "2026-11-16T04:28:11.636Z",
       "model": "opus",
