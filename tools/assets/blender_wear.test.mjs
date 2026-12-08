@@ -314,3 +314,53 @@ describe('a facade bay hangs on its building (P2-966)', () => {
     }
   });
 });
+
+describe('the old city front pieces hang on their building (P2-862)', () => {
+  it('facade_window_bay and facade_shutter_box have no foot dust and their own layers on the ladder', () => {
+    for (const kind of ['facade_window_bay', 'facade_shutter_box']) {
+      const st = kindStates(kind);
+      for (const s of WEAR_ORDER) {
+        expect(st[s].foot, kind).toBe(0);
+        expect(st[s].band, kind).toBeUndefined();
+        expect(st[s].state, kind).toBe(s);
+      }
+      expect(st.new.layer_k).toBeLessThan(st.old.layer_k);
+    }
+    // the Blender model's slots (the kit materials that take the model's own paint), not the code kind's
+    expect(Object.keys(WEAR_KINDS.facade_window_bay).sort()).toEqual(['kit_limewash', 'kit_metal', 'kit_paint', 'kit_stone', 'kit_structure']);
+    expect(Object.keys(WEAR_KINDS.facade_shutter_box).sort()).toEqual(['kit_metal', 'kit_paint']);
+  });
+
+  it('the old city bay joins its neighbours: patches at the bay size, no region stripe at a bay end', () => {
+    const k = WEAR_KINDS.facade_window_bay;
+    for (const p of k.kit_limewash.patches) {
+      expect(Math.abs(3.0 / p.tile[0] - Math.round(3.0 / p.tile[0]))).toBeLessThan(1e-9);
+      expect(Math.abs(3.2 / p.tile[1] - Math.round(3.2 / p.tile[1]))).toBeLessThan(1e-9);
+    }
+    for (const m of Object.values(k)) {
+      for (const r of m.regions || []) {
+        const span = r.mirror ? [-r.x[1], r.x[1]] : r.x;
+        const through = r.x[0] < -1.5 && r.x[1] > 1.5;
+        expect(through || (span[0] - (r.soft || 0) >= -1.45 && span[1] + (r.soft || 0) <= 1.45), JSON.stringify(r)).toBe(true);
+      }
+    }
+    for (const m of [...Object.values(k), ...Object.values(WEAR_KINDS.facade_shutter_box)]) {
+      for (const r of m.regions || []) for (const s of r.states || []) expect(WEAR_ORDER).toContain(s);
+      // a streak region keeps its scan wide enough (P2-1047: under 1.4 it squeezes into hairlines at 3 m)
+      for (const r of m.regions || []) if (r.fall) expect(r.xs ?? 1.4, JSON.stringify(r)).toBeGreaterThanOrEqual(1);
+    }
+  });
+
+  it('each piece has its model script, its recipe and a kind script that is not a code build where it is new', () => {
+    for (const kind of ['facade_window_bay', 'facade_shutter_box']) {
+      expect(fs.existsSync(path.join(ROOT, 'tools', 'assets', 'blender_models', `${kind}.py`)), kind).toBe(true);
+      expect(fs.existsSync(path.join(ROOT, 'tools', 'assets', 'bake_recipes', `${kind}.py`)), kind).toBe(true);
+    }
+    const gd = fs.readFileSync(path.join(ROOT, 'game', 'world', 'props', 'kinds', 'facade_shutter_box.gd'), 'utf8');
+    expect(gd).toContain('const SOURCE := "blender_model"');
+    expect(gd).not.toMatch(/func build\(/);
+    // the window bay keeps its code model as the street's fallback until the owner's yes (P2-863)
+    const fb = fs.readFileSync(path.join(ROOT, 'game', 'world', 'props', 'kinds', 'facade_window_bay.gd'), 'utf8');
+    expect(fb).toMatch(/static func build\(/);
+  });
+});

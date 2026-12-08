@@ -9910,6 +9910,62 @@
       "status": "redo",
       "round": 1,
       "history": []
+    },
+    {
+      "id": "facade_window_bay",
+      "task": "P2-862",
+      "date": "2026-12-08",
+      "scorer": "builder",
+      "verified": false,
+      "by": "builder P2-862",
+      "commit": "214b55a10",
+      "sheet": "harness/reports/reality/facade_window_bay.jpg",
+      "refs": [],
+      "scores": {
+        "shape": 7,
+        "size": 7.5,
+        "material": 6.5,
+        "wear": 6.5,
+        "detail": 6.5,
+        "mounting": 7,
+        "light": 6.5,
+        "game": 6.5
+      },
+      "average": 6.75,
+      "meets": false,
+      "pass": false,
+      "notes": "Blender model (old city bay, old wear state) on the look-dev stage beside K1-01 (2026-02-07): lime red distemper, sandstone dressings, corbelled chhajja, panelled leaves, flat bar grille, rising damp, made-good patch; open: vertical hairlines at the +x wall end (as K2), no sign, wires or pipes on the face, palette single red where K1 fronts are mixed buff and grey",
+      "status": "redo",
+      "round": 1,
+      "history": []
+    },
+    {
+      "id": "facade_shutter_box",
+      "task": "P2-862",
+      "date": "2026-12-08",
+      "scorer": "builder",
+      "verified": false,
+      "by": "builder P2-862",
+      "commit": "214b55a10",
+      "sheet": "harness/reports/reality/facade_shutter_box.jpg",
+      "refs": [],
+      "scores": {
+        "shape": 7,
+        "size": 7.5,
+        "material": 6.5,
+        "wear": 6,
+        "detail": 6.5,
+        "mounting": 6.5,
+        "light": 6.5,
+        "game": 6.5
+      },
+      "average": 6.63,
+      "meets": false,
+      "pass": false,
+      "notes": "Blender model (rolled up shutter, old wear) on the look-dev stage beside K1-01: box on end brackets, guides, crested laths, bottom rail with handles and hasps; open: plain box face (no painted name or advert), no padlocks, freestanding on the stage (piers carry it in the kit)",
+      "status": "redo",
+      "round": 1,
+      "history": []
     }
   ]
 }
