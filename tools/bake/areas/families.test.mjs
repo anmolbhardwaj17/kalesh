@@ -62,3 +62,17 @@ describe('district style catalogue on disk', () => {
     }
   });
 });
+
+describe('the game kit rows on disk (P2-959)', () => {
+  it('game/data/kit_families.json is kitGameRows of families.json (families.mjs --write)', async () => {
+    const { KIT_GAME_FILE, kitGameRows } = await import('./families.ts');
+    expect(read(KIT_GAME_FILE)).toEqual(kitGameRows(doc, palette));
+  });
+  it('the K2 swap fixture (game/tests/fixtures/kit_families_k2_made.json) is the same rows with only K2 made', async () => {
+    const { KIT_GAME_FILE } = await import('./families.ts');
+    const live = read(KIT_GAME_FILE);
+    const fx = read('game/tests/fixtures/kit_families_k2_made.json');
+    for (const k of FAMILY_IDS) if (k !== 'K2') expect(fx.families[k]).toEqual(live.families[k]);
+    expect(fx.families.K2).toEqual({ ...live.families.K2, state: 'made', asset_set: 'k2_first_piece' });
+  });
+});

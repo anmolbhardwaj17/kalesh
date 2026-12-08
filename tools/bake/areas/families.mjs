@@ -4,8 +4,9 @@
 // a set or a family row changes:
 //   node tools/bake/areas/families.mjs [--write | --check]
 // --check exits 1 when families.json's resolved table or a sheet is stale. The pure code is families.ts.
+// (P2-959) --write also writes the game's kit rows, game/data/kit_families.json (kitGameRows).
 import fs from 'node:fs';
-const { FAMILY_IDS, OPEN, checkFamilies, countByFamily, resolveZones } = await import('./families.ts');
+const { FAMILY_IDS, KIT_GAME_FILE, OPEN, checkFamilies, countByFamily, kitGameRows, resolveZones } = await import('./families.ts');
 const { ZoneField } = await import('./zonemap.ts');
 
 const FILE = 'harness/data/areas/families.json';
@@ -48,6 +49,8 @@ const next = { ...doc, zones: resolved, counts, drawn_ha: ha };
 const text = `${stringify(next)}\n`;
 const sheets = new Map(FAMILY_IDS.map((k) => [`${SHEETS}/${doc.families[k].sheet.split('/').pop()}`, sheet(k)]));
 sheets.set(`${SHEETS}/README.md`, readme());
+// (P2-959) the game's copy of the kit rows (game/world/kits/kit_recipe.gd reads it)
+sheets.set(KIT_GAME_FILE, `${stringify(kitGameRows(doc, palette))}\n`);
 for (const k of FAMILY_IDS) if (!doc.families[k].sheet.startsWith(`${SHEETS}/`)) throw new Error(`${k}: sheet must live in ${SHEETS}`);
 for (const k of FAMILY_IDS) {
   const b = doc.families[k].board;
