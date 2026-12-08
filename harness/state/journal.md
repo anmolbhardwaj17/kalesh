@@ -3049,3 +3049,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-08 13:25 [P2-1040] start (attempt 1): River leftovers: the band river join counting the sheet, the carve in the far shells, the river cost A/B in one run, a clear-view tree check at exit_x4
 - 2026-12-08 14:03 [P2-1050] added: Traffic signal round 2: the orange-yellow pole with black bands, visor depth, brackets and the mast arm (type prop)
 - 2026-12-08 14:03 [P2-1050] tagged: lane blender, look auto
+- 2026-12-08 14:03 [P2-1050] tagged: lane blender, look true
