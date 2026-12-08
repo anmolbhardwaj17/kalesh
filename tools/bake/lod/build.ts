@@ -32,7 +32,7 @@ import { AREA_TYPES, AREA_TYPE_NAMES, BAND_SPEC, CARD_KM, DECK_TOP_M, MASS_END_K
 import type { Deck } from './bandblocks.ts';
 import { bucketRgb, colourBucket, emptyMesh } from './farlod.ts';
 import { bakeRim, rimMarks, rimSkip } from './rimbake.ts';
-import { skylineRows } from '../sources/rimsources.ts';
+import { readRimModels, skylineRows } from '../sources/rimsources.ts';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 const SKY_CELL = 1000;
@@ -373,7 +373,7 @@ async function main(): Promise<void> {
       const bbIn = { frame, parts, polygon: edgeDoc.polygon, map: mapKeys, size, cell: SKY_CELL, groundY: skirtY };
       // (P2-1021) a rim mark's own footprints are the rim's: the band leaves them out (never drawn twice)
       const rows = skylineRows(ROOT);
-      const marks = rimMarks(rows);
+      const marks = rimMarks(rows, readRimModels(ROOT, rows));
       const fps = placeFootprints(bbIn, buildings.map((bd) => {
         const c = bd.ring[0] as [number, number];
         return { ring: bd.ring, tags: bd.tags, type: tg.at(c) };

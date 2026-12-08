@@ -314,9 +314,44 @@ export interface RimMarkIn {
   /** the real km point its bearing is taken from (the row's position) */
   real: P2;
   drawnBy: 'rim' | 'infra' | 'none';
-  /** rim marks: building parts or buildings within withinM of `real` */
-  silhouette?: { from: 'parts' | 'buildings'; withinM: number; fallbackM?: number };
+  /** rim marks: building parts or buildings within withinM of `real`, or a model (P2-1032: `model` its mesh; withinM
+   * the circle the band and the towers keep out of) */
+  silhouette?: { from: 'parts' | 'buildings' | 'model'; withinM: number; fallbackM?: number; model?: string };
   heightM: number | null;
+  /** (P2-1032) the mark's mesh when silhouette.from is model */
+  model?: RimMeshIn;
+}
+
+/** A far mark's mesh (P2-1032, sources/rimsources.ts readGlbModel): glTF space (x east, y up, z south, metres from
+ * the model's origin at its foot), counter-clockwise front faces, raw sRGB bytes per vertex. */
+export interface RimMeshIn {
+  pos: readonly number[];
+  nrm: readonly number[];
+  rgb: readonly number[];
+  idx: readonly number[];
+}
+
+/**
+ * (P2-1032) A model mark on the rim: its vertices moved to the world point (x, z), its foot on `foot`, unturned (the
+ * model is north up as the world: glTF x east, z south), the faces turned clockwise for Godot (as the glTF importer
+ * does), the night flood wash in the alpha; the vertices under the model's foot (its podium's skirt) reach down to
+ * skirtY when that is lower. Returns the triangles added and the model's top over its foot.
+ */
+export function placeModel(m: FarMesh, model: RimMeshIn, x: number, z: number, foot: number, origin: V3, skirtY = -Infinity): { tris: number; top: number } {
+  const base = m.pos.length / 3;
+  let top = -Infinity;
+  for (let i = 0; i < model.pos.length / 3; i++) {
+    const px = model.pos[i * 3] as number, py = model.pos[i * 3 + 1] as number, pz = model.pos[i * 3 + 2] as number;
+    top = Math.max(top, py);
+    // the model's foot (y under 0: its podium's skirt) runs down to skirtY where the ground falls away under it
+    m.pos.push(x + px - origin[0], (py < 0 ? Math.min(foot + py, skirtY) : foot + py) - origin[1], z + pz - origin[2]);
+    const nx = model.nrm[i * 3] as number, ny = model.nrm[i * 3 + 1] as number, nz = model.nrm[i * 3 + 2] as number;
+    const l = Math.hypot(nx, ny, nz) || 1;
+    m.nrm.push(nx / l, ny / l, nz / l);
+    m.col.push(model.rgb[i * 3] as number, model.rgb[i * 3 + 1] as number, model.rgb[i * 3 + 2] as number, ALPHA_FLOOD);
+  }
+  for (let t = 0; t + 2 < model.idx.length; t += 3) m.idx.push(base + (model.idx[t] as number), base + (model.idx[t + 2] as number), base + (model.idx[t + 1] as number));
+  return { tris: Math.floor(model.idx.length / 3), top: Number.isFinite(top) ? top : 0 };
 }
 
 export interface RimMarkOut {
@@ -371,7 +406,19 @@ export function buildRim(c: RimContext, feats: readonly RimFeatureIn[], marks: r
       taken.push({ c: k.real, r: within + 0.02 });
       // on the rim's ground (round 2): a mark of the rim stands on the land the towers stand on
       const ground = rimGroundY(c, w[0], w[1]) + GROUND_SINK_M;
-      const pick = feats.filter((f) => f.kind === 'Polygon' && (k.silhouette?.from === 'parts' ? f.tags['building:part'] !== undefined && f.tags['building:part'] !== 'no' : f.tags.building !== undefined && f.tags.building !== 'no'))
+      if (k.silhouette.from === 'model') {
+        // (P2-1032) a sourced or Blender-made mesh, its foot on the rim's ground
+        if (k.model) {
+          // on the map's level at the edge (baseY: it rises over the city's horizon by its own height, as the infra
+          // marks), its podium's skirt run down to the rim's ground under it (no gap from the air)
+          const r = placeModel(m, k.model, w[0], w[1], c.baseY(w[0], w[1]), origin, ground - GROUND_SINK_M - FOOT_SINK_M);
+          tris += r.tris;
+          parts = 1;
+          drawnM = r.top;
+          heightFrom = `the model ${k.silhouette.model ?? ''}`.trim();
+        } else heightFrom = `no model read for ${k.silhouette.model ?? 'the mark'}`;
+      }
+      const pick = k.silhouette.from === 'model' ? [] : feats.filter((f) => f.kind === 'Polygon' && (k.silhouette?.from === 'parts' ? f.tags['building:part'] !== undefined && f.tags['building:part'] !== 'no' : f.tags.building !== undefined && f.tags.building !== 'no'))
         .filter((f) => { const ce = centroid(outer(f)); return Math.hypot(ce[0] - k.real[0], ce[1] - k.real[1]) <= within; });
       for (const f of pick) {
         let h = osmHeight(f.tags), from = 'osm';
@@ -388,7 +435,7 @@ export function buildRim(c: RimContext, feats: readonly RimFeatureIn[], marks: r
     }
     markOut.push({
       id: k.id, name: k.name, drawnBy: k.drawnBy, realBearing: pl.bearing, gameBearing, errDeg: bearingDiff(pl.bearing, gameBearing), realKm: pl.realKm,
-      depthKm: pl.depthKm, pos: [w[0], w[1]], groundY: k.drawnBy === 'rim' ? rimGroundY(c, w[0], w[1]) + GROUND_SINK_M : c.baseY(w[0], w[1]), parts, tris, heightM: k.heightM, drawnM, heightFrom,
+      depthKm: pl.depthKm, pos: [w[0], w[1]], groundY: k.drawnBy === 'rim' && k.silhouette?.from !== 'model' ? rimGroundY(c, w[0], w[1]) + GROUND_SINK_M : c.baseY(w[0], w[1]), parts, tris, heightM: k.heightM, drawnM, heightFrom,
     });
   }
   const inTaken = (p: P2): boolean => taken.some((t) => Math.hypot(p[0] - t.c[0], p[1] - t.c[1]) <= t.r);
