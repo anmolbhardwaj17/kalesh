@@ -29,6 +29,13 @@
 ##                      8-connected patch of counted pixels) and `patch` (the pixels in patches of n or more).
 ##   {bandblocks: bool}  (P2-1028) shows or hides the band's shells, massing and cards in place (the cost A/B in one
 ##                      run, scenario far_bandblocks_ab): {bandblocks, nodes}.
+##   {river: bool}      (P2-1040) shows or hides the Yamuna water sheet (river_sheet.gd) in place (its cost A/B in one
+##                      run, scenario river_ab): {river, found}.
+##   {clear: bool}      (P2-1040) false takes the haze away (the environment's fog and volumetric fog off) for a clear
+##                      view of a check shot, true puts it back: {clear, fog}.
+##   {trees: {near: [x, z], r: 600}}  (P2-1040) the planted trees (Veg slot 0) and shrubs (slot 1) live within r metres
+##                      of near: {trees, shrubs, wet (in the river sheet's wet mask), pos: [[x, y, z], ...] (trees and
+##                      shrubs, at most 6000)}: the script tests them against the water. Read only.
 ##   {rays: [[ax, ay, az, bx, by, bz], ...]}  (P2-1028) physics rays against every collider, each answering
 ##                      [hit, distance, x, y, z]: a script's camera pose kept out of walls and embankments. Read only.
 ##   {edgeluma: [[xi, yi, zi, xo, yo, zo], ...], r: 4}  (P2-1019) the ground's tone across the map edge: each pair of
@@ -86,6 +93,16 @@ static func run(city: Node, o: Dictionary) -> Dictionary:
 				(mi as Node3D).visible = bool(o.bandblocks)
 				n += 1
 		return {"ok": true, "result": {"bandblocks": bool(o.bandblocks), "nodes": n}}
+	if o.has("river"):
+		# (P2-1040) the water sheet shown and hidden in place: its cost A/B in one run
+		var sheet: Node3D = city.get_node_or_null("RiverSheet")
+		if sheet != null:
+			sheet.visible = bool(o.river)
+		return {"ok": true, "result": {"river": bool(o.river), "found": sheet != null}}
+	if o.has("clear"):
+		return _clear(city, bool(o.clear))
+	if o.has("trees"):
+		return _trees(city, o.trees as Dictionary)
 	if o.has("watch"):
 		return _set_watch(city, o)
 	if o.has("skyhole"):
@@ -523,3 +540,53 @@ static func _rim_marks(city: Node, far: Node3D) -> Dictionary:
 		var r := 1 if (rim_on and str(k.drawnBy) == "rim") else 0
 		marks.append({"id": id, "drawnBy": str(k.drawnBy), "rim": r, "nodes": n, "drawn": r + n, "pos": k.pos, "groundY": float(k.get("groundY", 0.0))})
 	return {"ok": true, "result": {"rim": info.get("rim", {}), "view": far.call("band_in_view"), "marks": marks}}
+
+
+## (P2-1040) the haze off (false) or back (true): the environment's fog and volumetric fog, as they were.
+static var _fog := {}
+
+
+static func _clear(city: Node, on: bool) -> Dictionary:
+	var vp := city.get_viewport()
+	var cam := vp.get_camera_3d()
+	var env: Environment = cam.environment if cam != null and cam.environment != null else vp.world_3d.environment
+	if env == null:
+		return {"ok": false, "error": "city(lod, clear): no environment"}
+	if not on and _fog.is_empty():
+		_fog = {"env": env, "fog": env.fog_enabled, "vol": env.volumetric_fog_enabled}
+		env.fog_enabled = false
+		env.volumetric_fog_enabled = false
+	elif on and not _fog.is_empty():
+		var e: Environment = _fog.env
+		e.fog_enabled = bool(_fog.fog)
+		e.volumetric_fog_enabled = bool(_fog.vol)
+		_fog = {}
+	return {"ok": true, "result": {"clear": not on, "fog": env.fog_enabled}}
+
+
+## (P2-1040) the live trees and shrubs round a point, for the no tree in the water check.
+static func _trees(city: Node, o: Dictionary) -> Dictionary:
+	var near: Array = o.get("near", [0, 0])
+	var c := Vector2(float(near[0]), float(near[1]))
+	var r := float(o.get("r", 600.0))
+	var out := {"trees": 0, "shrubs": 0, "wet": 0, "pos": []}
+	var rs := preload("res://world/systems/river_sheet.gd")
+	for n: Node in city.find_children("Veg_*", "MultiMeshInstance3D", true, false):
+		var p := String(n.name).split("_")  # Veg_slot_cell_x_y_build
+		if p.size() < 6 or int(p[1]) > 1:
+			continue
+		var mi := n as MultiMeshInstance3D
+		var mm: MultiMesh = mi.multimesh
+		if mm == null:
+			continue
+		var xf := mi.global_transform
+		for i in mm.instance_count:
+			var at := xf * mm.get_instance_transform(i).origin
+			if Vector2(at.x, at.z).distance_to(c) > r:
+				continue
+			out[("trees" if int(p[1]) == 0 else "shrubs")] += 1
+			if rs.wet(at.x, at.z):
+				out.wet += 1
+			if (out.pos as Array).size() < 6000:
+				(out.pos as Array).append([snappedf(at.x, 0.01), snappedf(at.y, 0.01), snappedf(at.z, 0.01)])
+	return {"ok": true, "result": out}

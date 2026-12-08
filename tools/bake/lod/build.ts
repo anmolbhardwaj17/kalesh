@@ -13,7 +13,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { decodeT1 } from '../tile/codec.ts';
-import { BLOCK_MATERIALS, KIND_NONE, KIND_WATER, Blocks, GROUND_KINDS, Ground, Grid, SHELL_SPEC, SKIRT_DROP, SKIRT_M, SKIRT_SINK_M, SKY_SPEC, encodeKFL1, farMesh, skirtMesh, skirtSquares } from './farlod.ts';
+import { BLOCK_MATERIALS, KIND_NONE, KIND_RGB, KIND_WATER, Blocks, GROUND_KINDS, Ground, Grid, SHELL_SPEC, SKIRT_DROP, SKIRT_M, SKIRT_SINK_M, SKY_SPEC, encodeKFL1, farMesh, skirtMesh, skirtSquares } from './farlod.ts';
 import type { FarMesh } from './farlod.ts';
 import { MASSES, massSolids } from '../areas/masses.ts';
 import { loadWarp } from '../frame/warp.ts';
@@ -21,7 +21,7 @@ import type { WarpFile } from '../frame/warp.ts';
 import { readRingAreas } from '../sources/ringareas.ts';
 import { CLASS_NAMES, CLASS_SAND, CLASS_WATER, ClassGrid, classOfAreas, extendedGameToReal, ringParts, warpFold } from './ring.ts';
 import type { EdgeRing } from './ring.ts';
-import { FEATHER_M, bandCells, bandMesh, boundarySegments, classSample, coverage, drawnClass, riverJoin, toKm, toWorld } from './band.ts';
+import { FEATHER_M, bandCells, bandMesh, boundarySegments, continueRiver, classSample, coverage, drawnClass, riverJoin, toKm, toWorld } from './band.ts';
 import type { BandInput, Frame } from './band.ts';
 import { readRingBridges, readRingBuildings, readRingRoads } from '../sources/ringbuildings.ts';
 import { buildLights, encodeKLT1 } from './lights.ts';
@@ -36,12 +36,18 @@ import type { Deck } from './bandblocks.ts';
 import { bucketRgb, colourBucket, emptyMesh } from './farlod.ts';
 import { bakeRim, rimMarks, rimSkip, sightLines } from './rimbake.ts';
 import { readRimModels, skylineRows } from '../sources/rimsources.ts';
+import { SheetHeight, WetMask, carveMap, carveVerts, groundOverWater, sinkUnderSheet } from './riverjoin.ts';
+import type { SheetFile } from './riverjoin.ts';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 const SKY_CELL = 1000;
 /** (P2-1019) the six edge places of the band's seam check (game/data/grey_fly_places.json). */
 const BAND_PLACES = ['exit_x1', 'exit_x3', 'exit_x4', 'edge_civil_lines', 'edge_east_bund', 'edge_ring_rail'];
 const GROUND_M = 5;
+/** (P2-1040) the tile materials the river sheet's carve lowers (river_sheet.gd CARVE_MATS; `skirt` is no far ground). */
+const CARVE_MATS = new Set(['ground', 'plot', 'lawn', 'bed', 'moat']);
+/** (P2-1040) how far under the sheet's water the far ground of a wet cell stands at most. */
+const SHEET_UNDER_M = 0.3;
 
 interface TileMeshes {
   key: string;
@@ -55,7 +61,7 @@ interface TileMeshes {
   tall?: { pos: Float32Array; idx: Uint32Array; code: Float32Array | null };
 }
 
-function readTile(file: string): TileMeshes {
+function readTile(file: string, carve?: Map<string, number>, moved?: { n: number }): TileMeshes {
   const bytes = new Uint8Array(fs.readFileSync(file));
   const d = decodeT1(bytes, false);
   const h = d.header;
@@ -69,7 +75,10 @@ function readTile(file: string): TileMeshes {
     const kind = GROUND_KINDS[m.material];
     const isBlock = BLOCK_MATERIALS.has(m.material);
     if (kind === undefined && !isBlock) continue;
-    const pos = world(d.f32(m.pos, m.vertices * 3));
+    const raw = d.f32(m.pos, m.vertices * 3);
+    // (P2-1040) the river sheet's carve, as the game applies it when it reads the tile (river_sheet.gd carve_tile)
+    if (carve && moved && CARVE_MATS.has(m.material)) moved.n += carveVerts(raw, carve);
+    const pos = world(raw);
     const idx = d.u32(m.idx, m.indices);
     if (isBlock) out.blocks.push({ pos, idx, code: m.uv2 !== undefined ? d.f32(m.uv2, m.vertices * 2) : null });
     else out.ground.push({ pos, idx, kind: kind as number });
@@ -85,7 +94,26 @@ async function main(): Promise<void> {
   const base = composite ? path.dirname(folder) : folder;
   const bakeHash = composite ? (index.compositeHash as string) : (index.bakeHash as string);
   const t0 = Date.now();
-  const tiles = [...index.tiles].sort((a, b) => a.z - b.z || a.x - b.x).map((t) => readTile(path.join(base, t.file)));
+  // (P2-1040) the Yamuna sheet of the composite city (game/data/river_sheet.json, npm run yamuna) when it is of this
+  // city's two bakes: the far ground is made from the tiles as the game draws them (the carve), stands under the
+  // sheet's water in every wet cell, and the band's river join counts the sheet as water inside the map.
+  // `--river=off` leaves it out; `--river=check` only measures (no carve, no sink: the before of the checks).
+  const riverCheckOnly = process.argv.includes('--river=check');
+  const riverFile = path.join(ROOT, 'game', 'data', 'river_sheet.json');
+  let sheet: { doc: SheetFile; wet: WetMask; height: SheetHeight; hash: string } | null = null;
+  if (composite && !process.argv.includes('--river=off') && fs.existsSync(riverFile)) {
+    const text = fs.readFileSync(riverFile, 'utf8');
+    const doc = JSON.parse(text) as SheetFile & { key?: { pilot?: string; frame?: string } };
+    const keys = index as unknown as { pilot?: { bakeHash?: string }; frame?: { bakeHash?: string } };
+    if (doc.wet && doc.key?.pilot === keys.pilot?.bakeHash && doc.key?.frame === keys.frame?.bakeHash) {
+      sheet = { doc, wet: new WetMask(doc.wet), height: new SheetHeight(doc), hash: crypto.createHash('sha256').update(text).digest('hex').slice(0, 16) };
+    } else console.warn(`far rings: the river sheet is of pilot ${doc.key?.pilot} and frame ${doc.key?.frame}, the city of ${keys.pilot?.bakeHash} and ${keys.frame?.bakeHash}: left out (npm run yamuna)`);
+  }
+  const carved = { n: 0 };
+  const tiles = [...index.tiles].sort((a, b) => a.z - b.z || a.x - b.x).map((t) => {
+    const cv = riverCheckOnly ? undefined : sheet?.doc.carve?.[t.id];
+    return readTile(path.join(base, t.file), cv ? carveMap(cv) : undefined, carved);
+  });
   const size = index.size;
   // (P2-475) the composite city's frame tiles carry their plain building masses (tools/bake/areas/masses.mjs) as blocks
   if (composite) {
@@ -124,6 +152,24 @@ async function main(): Promise<void> {
       if (!have.has(`${Math.floor(x / size)}_${Math.floor(z / size)}`)) ground.kind[j * g.nx + i] = KIND_NONE;
     }
   }
+  // (P2-1040) every wet cell of the sheet: far ground of the water kind, at least SHEET_UNDER_M under the water
+  let riverEntry: Record<string, unknown> | null = null;
+  const wetPts = new Map<string, [number, number, number][]>();
+  if (sheet) {
+    const sunk = riverCheckOnly ? { cells: 0, lowered: 0, ringLowered: 0, maxM: 0 } : sinkUnderSheet(ground.grid, ground.low, ground.kind, sheet.wet, sheet.height, KIND_WATER, SHEET_UNDER_M);
+    for (const [x, z] of sheet.wet.cells()) {
+      const y = sheet.height.at(x, z);
+      if (Number.isNaN(y)) continue;
+      const k = `${Math.floor(x / size)}_${Math.floor(z / size)}`;
+      const l = wetPts.get(k);
+      if (l) l.push([x, z, y]); else wetPts.set(k, [[x, z, y]]);
+    }
+    const carveList = sheet.doc.carve ?? {};
+    riverEntry = { sheetHash: sheet.hash, carveTiles: Object.keys(carveList).length, carveListed: Object.values(carveList).reduce((a, l) => a + l.length / 4, 0), carvedVertices: carved.n, wetCells: sunk.cells, wetLowered: sunk.lowered, ringLowered: sunk.ringLowered, wetLoweredMaxM: sunk.maxM, underM: SHEET_UNDER_M, checkOnly: riverCheckOnly };
+    console.log(`far rings: the river sheet ${sheet.hash}: the carve lowered ${carved.n} ground vertices in ${Object.keys(carveList).length} tiles (P2-1038's list); ${sunk.cells} wet cells of the far ground set to water, ${sunk.lowered} of them and ${sunk.ringLowered} dry cells beside them lowered to ${SHEET_UNDER_M} m under the sheet (up to ${sunk.maxM} m)`);
+  }
+  const shellOver = { tiles: 0, samples: 0, over: 0, worstM: 0, overTiles: [] as string[] };
+  const groundRgb = Object.values(KIND_RGB) as [number, number, number][];
   const out = path.join(folder, 'lod');
   fs.rmSync(out, { recursive: true, force: true });
   fs.mkdirSync(path.join(out, 'shells'), { recursive: true });
@@ -152,11 +198,22 @@ async function main(): Promise<void> {
     const b = new Blocks(new Grid(x0 - margin, z0 - margin, SHELL_SPEC.blockM, (size + 2 * margin) / SHELL_SPEC.blockM, (size + 2 * margin) / SHELL_SPEC.blockM));
     addBlocks(b, t);
     const m = farMesh(b, ground, SHELL_SPEC, t.origin, [x0, z0, x0 + size, z0 + size]);
+    // (P2-1040) the check: the shell's ground under the sheet's water at every wet cell of the tile
+    const wp = wetPts.get(t.key);
+    if (wp) {
+      const r = groundOverWater(m, t.origin, wp, groundRgb);
+      shellOver.tiles++; shellOver.samples += r.samples; shellOver.over += r.over; shellOver.worstM = Math.max(shellOver.worstM, r.worstM);
+      if (r.over > 0) shellOver.overTiles.push(t.key);
+    }
     const bytes = encodeKFL1(m, t.origin);
     write(`shells/${t.key}.kfl`, bytes);
     shells[t.key] = { bytes: bytes.length, tris: m.idx.length / 3 };
     shellTris += m.idx.length / 3;
     shellBytes += bytes.length;
+  }
+  if (riverEntry) {
+    riverEntry.shells = { tiles: shellOver.tiles, samples: shellOver.samples, over: shellOver.over, worstM: shellOver.worstM, overTiles: shellOver.overTiles.slice(0, 20) };
+    console.log(`far rings: shell ground over the river sheet's water: ${shellOver.over} of ${shellOver.samples} wet cell centres in ${shellOver.tiles} shell tiles (worst ${shellOver.worstM} m over)${shellOver.overTiles.length ? ` in ${shellOver.overTiles.slice(0, 12).join(' ')}` : ''}`);
   }
   // the skyline: every 1 km cell that holds a tile
   const sky: Record<string, { bytes: number; tris: number; origin: number[] }> = {};
@@ -256,6 +313,10 @@ async function main(): Promise<void> {
     const parts = ringParts(edgeDoc);
     const bin: BandInput = { frame, parts, polygon: edgeDoc.polygon, map: mapKeys, size, cell: SKY_CELL, classAt: (p) => cg.at(ext(p)) };
     const bc = bandCells(bin);
+    // (P2-1040) the band's river starts where the map's water ends at the edge (the tiles' own or the river sheet's)
+    const mapWater = (x: number, z: number): boolean => ground.kindAt(x, z) === KIND_WATER || (sheet?.wet.at(x, z) ?? false);
+    const riverCells = riverCheckOnly ? 0 : continueRiver(bc, SKY_CELL, boundarySegments(mapKeys, size), size, mapWater);
+    console.log(`band river: ${riverCells} band cells turned water where the map's water meets the edge`);
     // (P2-1033) the villages of the band's fields: their cells turn built (the shader's roof mosaic), their houses stand
     const edgeD = (x: number, z: number): number => edge(x, z).d;
     const villages = placeVillages(bc, SKY_CELL, edgeD);
@@ -306,7 +367,13 @@ async function main(): Promise<void> {
       }
       return false;
     };
-    const rows = treeRows(bc, SKY_CELL, edgeD, blocked);
+    // (P2-1040) no band tree row stands in water: its two ends and middle off the band's water and sand and off the
+    // map's water (the tiles' own or the river sheet's); the rows that would are left out
+    const wetRow = (x: number, z: number): boolean => { const c = drawnClass(bc, SKY_CELL, x, z); return c === CLASS_WATER || c === CLASS_SAND || mapWater(x, z); };
+    const allRows = treeRows(bc, SKY_CELL, edgeD, blocked);
+    const rowsWet = allRows.filter((r) => wetRow(r.a[0], r.a[1]) || wetRow(r.b[0], r.b[1]) || wetRow((r.a[0] + r.b[0]) / 2, (r.a[1] + r.b[1]) / 2));
+    const rows = riverCheckOnly ? allRows : allRows.filter((r) => !rowsWet.includes(r));
+    console.log(`band tree rows in water: ${rowsWet.length} of ${allRows.length}${riverCheckOnly ? ' (kept: --river=check)' : ' left out'}${rowsWet.length ? ` (first at ${rowsWet.slice(0, 4).map((r) => `${Math.round(r.a[0])}, ${Math.round(r.a[1])}`).join('; ')})` : ''}`);
     const fillBy = new Map<string, { rows: RowPiece[]; houses: House[] }>();
     const fillOf = (x: number, z: number): { rows: RowPiece[]; houses: House[] } => {
       const k = `${Math.floor(x / SKY_CELL)}_${Math.floor(z / SKY_CELL)}`;
@@ -316,7 +383,7 @@ async function main(): Promise<void> {
     };
     for (const r of rows) fillOf((r.a[0] + r.b[0]) / 2, (r.a[1] + r.b[1]) / 2).rows.push(r);
     for (const h of houses) if (!blocked(h.x, h.z, 6)) fillOf(h.x, h.z).houses.push(h);
-    const fillStats = { villages: villages.length, villageCells: vCells.reduce((a, c) => a + c.length, 0), houses: 0, rows: rows.length, rowKm: 0, tris: 0 };
+    const fillStats = { villages: villages.length, villageCells: vCells.reduce((a, c) => a + c.length, 0), houses: 0, rows: rows.length, rowsInWater: rowsWet.length, rowKm: 0, tris: 0 };
     for (const r of rows) fillStats.rowKm += Math.hypot(r.b[0] - r.a[0], r.b[1] - r.a[1]) / 1000;
     for (const k of [...bandGround.keys()].sort()) {
       const { m, origin } = bandGround.get(k) as { m: FarMesh; origin: [number, number, number] };
@@ -382,7 +449,8 @@ async function main(): Promise<void> {
     }
     write('band_edge.json', new TextEncoder().encode(JSON.stringify({ _doc: 'P2-1019: the edge views of scenario far_ring_edge (tools/bake/lod/build.ts): per place its look (away from the map middle) and the ground pairs just inside and outside the map boundary in front of it, [inside x, y, z, outside x, y, z] world metres.', places: views }) + '\n'));
     console.log(`band edge views: ${views.map((v) => `${v.id} ${v.pairs.length} pairs`).join(', ')}`);
-    const insideWater = (x: number, z: number): boolean => ground.kindAt(x, z) === KIND_WATER;
+    // (P2-1040) water inside the map: the tiles' own water or the river sheet's (its wet mask)
+    const insideWater = mapWater;
     const bandWater = (x: number, z: number): boolean => drawnClass(bc, SKY_CELL, x, z) === CLASS_WATER;
     const river = {
       exit_x4: riverJoin(segs, size, [at('exit_x4')], 1500, insideWater, bandWater),
@@ -582,6 +650,7 @@ async function main(): Promise<void> {
     bandBlocks,
     rim: rimEntry,
     lights: lightsEntry,
+    river: riverEntry,
   };
   fs.writeFileSync(path.join(out, 'index.json'), JSON.stringify(doc) + '\n');
   console.log(`far rings: ${Object.keys(shells).length} shell tiles, ${shellTris} triangles, ${(shellBytes / 1048576).toFixed(1)} MB; ${Object.keys(sky).length} skyline cells, ${skyTris} triangles, ${(skyBytes / 1048576).toFixed(1)} MB; ${Object.keys(skirt).length} skirt cells, ${skirtTris} triangles, ${(skirtBytes / 1048576).toFixed(1)} MB; lodHash ${lodHash}; ${((Date.now() - t0) / 1000).toFixed(1)} s`);

@@ -9,7 +9,7 @@
 
 import { emptyMesh, greedyRects, quad } from './farlod.ts';
 import type { FarMesh } from './farlod.ts';
-import { CLASS_NAMES, CLASS_NONE, CLASS_RGB, inPolygon, ringAt } from './ring.ts';
+import { CLASS_NAMES, CLASS_NONE, CLASS_RGB, CLASS_WATER, inPolygon, ringAt } from './ring.ts';
 import type { RingPart } from './ring.ts';
 
 type P2 = [number, number];
@@ -253,4 +253,36 @@ export function riverJoin(segs: [number, number, number, number][], size: number
     }
   }
   return r;
+}
+
+/**
+ * (P2-1040) The river carried across the map's edge: along the boundary every `stepM`, where the map has water just
+ * inside (its tiles' water or the river sheet's) and the band's cell just outside is drawn but not water, that cell
+ * turns water, and so do the next cells straight out until one is water already, at most `maxCells`: the band's river
+ * starts where the map's ends (the warp and OSM put the two a few cells apart). Answers the band cells turned water.
+ */
+export function continueRiver(bc: BandCells, cell: number, segs: [number, number, number, number][], size: number, insideWater: (x: number, z: number) => boolean, maxCells = 4, stepM = 5): number {
+  let n = 0;
+  const set = (x: number, z: number): 'water' | 'none' | 'set' => {
+    const cx = Math.floor(x / cell), cz = Math.floor(z / cell);
+    const g = bc.cells.get(`${cx}_${cz}`);
+    if (!g) return 'none';
+    const k = Math.floor((z - cz * cell) / CELL_M) * bc.per + Math.floor((x - cx * cell) / CELL_M);
+    const c = g[k] as number;
+    if (c === CLASS_NONE) return 'none';
+    if (c === CLASS_WATER) return 'water';
+    g[k] = CLASS_WATER;
+    n++;
+    return 'set';
+  };
+  for (const [mx, mz, nx, nz] of segs) {
+    for (let s = -size / 2 + stepM / 2; s < size / 2; s += stepM) {
+      const x = mx + (nz !== 0 ? s : 0), z = mz + (nx !== 0 ? s : 0);
+      if (!insideWater(x - nx * 3, z - nz * 3)) continue;
+      for (let k = 0; k < maxCells; k++) {
+        if (set(x + nx * (3 + k * CELL_M), z + nz * (3 + k * CELL_M)) !== 'set') break;
+      }
+    }
+  }
+  return n;
 }
