@@ -15,8 +15,10 @@ import { execFileSync } from 'node:child_process';
 export const STATE_FILES = [
   'harness/state/backlog.json', 'harness/state/state.json', 'harness/state/journal.md', 'harness/state/inbox.jsonl',
   'harness/state/inbox_acks.jsonl', 'harness/state/notices.jsonl', 'harness/state/milestones_status.json', 'harness/state/promises.json',
-  'harness/state/replan.json',
+  'harness/state/replan.json', 'harness/state/refine.json', 'harness/design/REFINE.md',
 ];
+/** The sparse patterns of the state tree: harness/state plus the refine page (P2-1078), which task.mjs writes from refine.json. */
+export const SPARSE = ['/harness/state/', '/harness/design/REFINE.md'];
 const TREE_NAME = 'harness-state';
 const LOCK_NAME = 'harness-state.lock';
 
@@ -102,6 +104,14 @@ function baseRef(info) {
   return 'HEAD';
 }
 
+/** A tree made before a pattern joined SPARSE gets the full list (P2-1078: the refine page). One git call when it is current. */
+function ensureSparse(tree) {
+  const have = git(tree, ['sparse-checkout', 'list']).out.split('\n').map((l) => l.trim()).filter(Boolean);
+  if (SPARSE.every((p) => have.includes(p))) return;
+  const r = git(tree, ['sparse-checkout', 'set', '--no-cone', ...SPARSE]);
+  if (!r.ok) warn(`could not widen the state tree to ${SPARSE.join(' ')}: ${r.err}`);
+}
+
 /** Creates the state tree when it is missing. Returns its path. */
 function ensureTree(info) {
   if (fs.existsSync(path.join(info.tree, '.git'))) return info.tree;
@@ -115,7 +125,7 @@ function ensureTree(info) {
     const base = baseRef(info);
     let r = git(info.root, ['worktree', 'add', '--detach', '--no-checkout', info.tree, base]);
     if (!r.ok) throw new Error(`cannot create the state worktree: ${r.err}`);
-    git(info.tree, ['sparse-checkout', 'set', '--no-cone', '/harness/state/']);
+    git(info.tree, ['sparse-checkout', 'set', '--no-cone', ...SPARSE]);
     r = git(info.tree, ['checkout', '--detach', base]);
     if (!r.ok) throw new Error(`cannot check out the state worktree: ${r.err}`);
     for (const [f, bytes] of Object.entries(keep)) { try { fs.mkdirSync(path.join(info.tree, 'harness', 'state'), { recursive: true }); fs.writeFileSync(path.join(info.tree, 'harness', 'state', f), bytes); } catch { /* best effort */ } }
@@ -211,7 +221,7 @@ export function beginWrite(root) {
   ensureTree(info);
   resolved.set(k, info.tree);
   const release = lock(info, LOCK_NAME);
-  try { syncTree(info); touchMarker(info); } catch (e) { release(); throw e; }
+  try { syncTree(info); ensureSparse(info.tree); touchMarker(info); } catch (e) { release(); throw e; }
   open.set(k, { info, release, depth: 1 });
 }
 

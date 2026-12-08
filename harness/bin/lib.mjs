@@ -29,6 +29,10 @@ export const PATHS = {
   get promises() { return SP('promises.json'); },
   // P2-134: replan items, owner notes triaged as direction (harness/bin/triage.mjs); open ones make `next` print REPLAN.
   get replan() { return SP('replan.json'); },
+  // P2-1078: the refine register (harness/bin/refine_lib.mjs), written only by task.mjs; its page is written beside it in the
+  // state tree (statestore.mjs STATE_FILES), so every state write lands both on main together.
+  get refine() { return SP('refine.json'); },
+  get refinePage() { return path.join(stateBase(ROOT), 'harness', 'design', 'REFINE.md'); },
   // Agents now (P2-050): who is working, one line each, managed with harness/bin/agents.mjs. Live file, not committed.
   // P2-270: one path for every process (agents.mjs, the dashboard) from any checkout, cwd or env: <common>/harness-state/
   // harness/state/agents.json, resolved from the files alone (statestore.mjs liveStateFile), never the checkout's own copy.

@@ -3282,3 +3282,8 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-09 02:32 [P2-579] deps now: P2-213, P2-995
 - 2026-12-09 02:38 mentor message mmxf6ykku handled (triage answer): Stopped. Nothing is running; the next session starts from harness/design/GOAL_PROMPT.md.
 - 2026-12-09 04:19 [P2-1078] start (attempt 1): Refine register in the task tool: done --refine, refine add, list, close
+- 2026-12-09 04:19 [P2-1065] start (attempt 1): Mission core: data schema, objectives, checkpoints, fail, retry and reward as pure logic
+- 2026-12-09 04:31 [P2-1078] done: Refine register in task.mjs: done --refine, refine add/list/close/classes, status line; 43 rows seeded from REFINE.md; 13 vitest pass; check:merge green
+- 2026-12-09 04:31 refine R-001 added from P2-1078 [check] harness task tool: refine add with a pipe inside the text needs the flag form; the row string cannot carry one
+- 2026-12-09 04:31 refine R-044 added [check] harness task tool: refine add with a pipe inside the text needs the flag form; the row string cannot carry one (from P2-1078)
+- 2026-12-09 04:32 [P2-1080] start (attempt 1): Merge check: npm run check:merge runs typecheck, the changed area's tests, a boot smoke

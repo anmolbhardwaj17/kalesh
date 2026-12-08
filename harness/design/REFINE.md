@@ -1,19 +1,58 @@
 # Refine register
 
-One list of what is left to refine, from the flow reset (`harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2). Until task T1 lands, the orchestrator keeps this page by hand. T1 then seeds `harness/state/refine.json` from it, and the tool writes the page from then on.
+Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows are drafted from the reasons of the open partials and the text of their follow-up tasks. None was looked at in the game on 9 Dec.
+Rows: 44 (open 43, closed 1). Open by sev: car 12, 10m 11, 3m 6, perf 7, check 7.
 
 ## How to use it
 
-- One row per fault. No follow-up tasks.
+- One row per fault. No follow-up tasks. Add: `task.mjs done <id> --summary "..." --refine "sev|system|where|what"` (repeat the flag), or `task.mjs refine add "sev|system|where|what" --source owner --msg <inbox id>`. Close: `task.mjs refine close R-n --by <task id>`.
 - **sev**: `car` (seen from a car at speed), `10m` (on foot at 10 m), `3m` (hero bar only), `perf` (a cost line, judged only in the window), `check` (a check or tool is wrong, the player sees nothing). A crash, a console error or a feature that does not do its job is never a row: it fails the task or is a priority 1 bug.
 - **source**: `owner` (his note, with the inbox id), `self` (builder, orchestrator, district check), `reader` (look-dev reader), `window` (the window run).
-- **Refine pass**: one task per system, up to 5 rows, sorted car, 10m, 3m. After each world milestone and after each owner playtest.
-- **Class fix**: two open rows of one class in one system get one fix in the shared system with a test that fails on any instance.
+- **Refine pass**: one task per system, up to 5 rows, sorted car, 10m, 3m (`task.mjs refine list --system <s>`). After each world milestone and after each owner playtest.
+- **Class fix**: two open rows of one class in one system get one fix in the shared system with a test that fails on any instance (`task.mjs refine classes`).
 - `3m` rows wait for that area's refinement. `perf` rows wait for the window.
 
-## Open rows
+## Class fix due
+
+None: no system has 2 open rows of one class.
+
+## Open rows by system
+
+- backdrop band: 3 (car 2, perf 1)
+- people ring: 3 (10m 2, perf 1)
+- save: 3 (car 1, check 2)
+- boot: 2 (perf 1, check 1)
+- frame landmarks: 2 (car 2)
+- golden traffic: 2 (perf 1, check 1)
+- HUD look pass: 2 (10m 2)
+- traffic ring: 2 (car 1, perf 1)
+- CP kit: 1 (10m 1)
+- economy: 1 (10m 1)
+- far city: 1 (perf 1)
+- far ring: 1 (car 1)
+- far_ring_edge check: 1 (check 1)
+- ground bench: 1 (3m 1)
+- harness task tool: 1 (check 1)
+- HUD: 1 (10m 1)
+- intake spec (Blender): 1 (check 1)
+- kit recipe: 1 (car 1)
+- lamps (Blender): 1 (3m 1)
+- old city fronts (Blender): 1 (3m 1)
+- people: hair: 1 (3m 1)
+- people: kurta: 1 (3m 1)
+- proof props (Blender): 1 (3m 1)
+- rail infra: 1 (car 1)
+- route guidance: 1 (car 1)
+- signals and signs (Blender): 1 (10m 1)
+- skyline marks: 1 (car 1)
+- skyline rim: 1 (car 1)
+- streaming: 1 (perf 1)
+- wanted HUD: 1 (10m 1)
+- wires (Blender): 1 (10m 1)
+- Yamuna: 1 (10m 1)
+
+## Open rows (43)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
@@ -55,22 +94,20 @@ Rows are drafted from the reasons of the open partials and the text of their fol
 | R-037 | 12-09 | self | HUD | look | 10m | Saved note | The Saved note uses the default font and a grey panel; Teko or Mukta and the signed colours in the HUD look pass | P2-1064 |
 | R-038 | 12-09 | self | save | data | check | save place | No lookup from a place to a district or block sheet id yet (frame block plus metres only) | P2-1064 |
 | R-039 | 12-09 | self | economy | tune | 10m | new game | Starting money 300, 1500, 800 is a first guess; busted and wasted money rules wait for the wanted system | P2-1064 |
+| R-040 | 12-09 | self | HUD look pass | shape | 10m | minimap | Minimap shape: rounded rectangle against HUD.md's rounded square; settle in the look pass (P3-002) | GAMEPLAY_TRACK 5.5 |
+| R-041 | 12-09 | self | wanted HUD | feature | 10m | minimap during a search | Tint the whole minimap during a search in place of the rim | GAMEPLAY_TRACK 5.5 |
+| R-042 | 12-09 | self | route guidance | missing | car | HUD | Turn card: HUD.md route guidance turn card, not in the gameplay track | GAMEPLAY_TRACK 9.5 |
+| R-043 | 12-09 | self | HUD look pass | look | 10m | HUD | HUD look to Q1 B: the louder, filmi look the owner chose on 2026-11-11 (P3-002) | decisions_archive "HUD answers (P1-003)" |
+| R-044 | 12-08 | self | harness task tool | - | check | task.mjs refine | refine add with a pipe inside the text needs the flag form; the row string cannot carry one | P2-1078 |
 
-## Not rows
-
-- P2-818 (two console errors at exit of golden_pd01_life) stays a bug task: a console error is a merge bar item.
-- The 38 legacy partials (parked by the golden street freeze, each with its DEFERRED.md row) come in as parked rows when task T2 converts them.
-
-## Closed rows
+## Closed rows (1)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From | Closed |
 |---|---|---|---|---|---|---|---|---|---|
-| R-008 | 12-08 | self | frame masses | overlap | car | 942 frame tiles | Masses overlap each other: 29 percent of bay columns stand in a neighbour mass (masses.ts) | P2-959, P2-1063 | closed 12-09: a scan of all 121,045 frame masses found 0 pairs overlapping more than 5 cm; they touch along party walls; kit_recipe.gd clearance handles it |
+| R-008 | 12-08 | self | frame masses | overlap | car | 942 frame tiles | Masses overlap each other: 29 percent of bay columns stand in a neighbour mass (masses.ts) | P2-959, P2-1063 | 12-09 by orchestrator: a scan of all 121,045 frame masses found 0 pairs overlapping more than 5 cm; they touch along party walls; kit_recipe.gd clearance handles it |
 
-## Gameplay track (2026-12-09, from GAMEPLAY_TRACK.md 9.5)
-| Row | System | What | Source |
-|---|---|---|---|
-| Minimap shape | HUD look pass (P3-002) | Rounded rectangle against HUD.md's rounded square; settle in the look pass | GAMEPLAY_TRACK 5.5 |
-| Minimap search tint | Wanted HUD | Tint the whole minimap during a search in place of the rim | GAMEPLAY_TRACK 5.5 |
-| Turn card | Route guidance | HUD.md route guidance turn card, not in this track | GAMEPLAY_TRACK 9.5 |
-| HUD look to Q1 B | HUD look pass (P3-002) | The louder, filmi look the owner chose on 2026-11-11 | decisions_archive "HUD answers (P1-003)" |
+## Notes
+
+- Seeded on 2026-12-09 (P2-1078) from the hand-kept page. Rows R-001 to R-039 were drafted from the reasons of the open partials and the text of their follow-up tasks; none was looked at in the game on 9 Dec. R-040 to R-043 are the gameplay track rows (GAMEPLAY_TRACK.md 9.5); their sev and class were set at the seed.
+- Not a row: P2-818 (two console errors at exit of golden_pd01_life) stays a bug task: a console error is a merge bar item.
+- Not yet rows: the 38 legacy partials (parked by the golden street freeze, each with its DEFERRED.md row) come in as parked rows when task T2 converts them.
