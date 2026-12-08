@@ -1,8 +1,9 @@
-# High mesh recipe of cp_colonnade_lamp (P2-1011; tools/assets/bake_blender.py loads it and calls build(bpy, np, lod0s)).
-# The game mesh is tools/assets/blender_models/cp_colonnade_lamp.py (built in Blender); this builds the same fitting from
-# the same profile in full detail (cp_kit_25 and cp_kit_27, 2021-03-09): the cast canopy with its rounded arrises and
-# two fixing screws into the ceiling slab, the stem with a hex lock nut, the housing's four cast ribs, the guard ring's
-# three screws and the clear prismatic glass of the dome (24 flutes, 1.5 mm relief). Every relief is modelled geometry
+# High mesh recipe of cp_colonnade_lamp (P2-1011, P2-1034; tools/assets/bake_blender.py loads it and calls
+# build(bpy, np, lod0s)). The game mesh is tools/assets/blender_models/cp_colonnade_lamp.py (built in Blender); this
+# builds the same fitting from the same profile in full detail (cp_kit_25 and cp_kit_27, 2021-03-09): the cast canopy
+# with its rounded arrises and two fixing screws into the ceiling slab, the stem with a hex lock nut, the body's four
+# cast ribs, the deep guard ring with its ring of sixteen bolts, the clear prismatic glass of the deep dome (24 prisms,
+# 2.5 mm relief) and the guard cage over it: eight cast bars meeting at the boss under it. Every relief is modelled geometry
 # under 5 mm deep or a real part; where the dirt sits comes from the baked maps (tools/assets/wear_blender.py).
 # Sources searched 2026-12-08 (none fits): Poly Haven models: Lantern_01, wooden_lantern_01, industrial_wall_lamp,
 # ceiling lamps of the interior sets (pendant shades, chandeliers): no well glass bulkhead; ambientCG: no 3D model of a
@@ -36,9 +37,9 @@ def build(bpy, np, lod0s):
 
     # the canopy, the stem (round) and the housing to the guard ring, each arris rounded a little
     part("canopy", lambda m: m.lathe(list(reversed(lamps.round_prof(M[0:4], 0.003))), 64))
-    part("stem", lambda m: m.lathe([(0.016, -0.038), (0.016, -0.098)], 32))
-    part("nut", lambda m: m.prism(6, 0.027, 0.027, -0.104, -0.094, top=True, bottom=True), 0.0015)
-    part("housing", lambda m: m.lathe(list(reversed(lamps.round_prof([(0.016, -0.104)] + M[7:], 0.004))), 64))
+    part("stem", lambda m: m.lathe([(0.016, -0.034), (0.016, -0.074)], 32))
+    part("nut", lambda m: m.prism(6, 0.027, 0.027, -0.082, -0.072, top=True, bottom=True), 0.0015)
+    part("housing", lambda m: m.lathe(list(reversed(lamps.round_prof([(0.02, -0.082)] + M[5:], 0.004))), 64))
 
     def screws(m):
         # two fixing screws through the canopy's rim into the slab; three on the guard ring holding the glass
@@ -47,18 +48,19 @@ def build(bpy, np, lod0s):
             d = Vector((math.cos(a), math.sin(a), 0.0))
             c = Vector((0.0, 0.0, -0.02)) + d * 0.058
             m.tube([tuple(c), tuple(c + d * 0.004)], 0.0045, 10, end_cap=True)
-        for k in range(3):
-            a = 2 * math.pi * k / 3 + 0.4
+        # the guard ring's sixteen bolts holding the glass (the bright dots round the rim in cp_kit_25)
+        for k in range(16):
+            a = 2 * math.pi * (k + 0.5) / 16
             d = Vector((math.cos(a), math.sin(a), 0.0))
-            c = Vector((0.0, 0.0, -0.18)) + d * 0.168
-            m.tube([tuple(c), tuple(c + d * 0.004)], 0.004, 10, end_cap=True)
+            c = Vector((0.0, 0.0, -0.129)) + d * 0.169
+            m.tube([tuple(c), tuple(c + d * 0.004)], 0.0055, 6, end_cap=True)
     part("screws", screws)
 
     def ribs(m):
         # four cast ribs from the stem's foot down the housing's flare
         for k in range(4):
             m.push(Matrix.Rotation(math.pi / 2 * k + math.pi / 4, 4, "Z"))
-            m.slab([(0.02, -0.104), (0.12, -0.14), (0.12, -0.132), (0.03, -0.1)], -0.004, 0.004)
+            m.slab([(0.02, -0.082), (0.13, -0.106), (0.13, -0.098), (0.03, -0.078)], -0.004, 0.004)
             m.pop()
     part("ribs", ribs, 0.0015)
 
@@ -74,7 +76,7 @@ def build(bpy, np, lod0s):
                 t = s / 4
                 r = r0 + (r1 - r0) * t
                 z = z0 + (z1 - z0) * t
-                amp = 0.0015 * min(1.0, r / 0.1)
+                amp = 0.0025 * min(1.0, r / 0.1)
                 rings.append([m._v(((r - amp * (0.5 - 0.5 * math.cos(2 * math.pi * k * 24 / n))) * math.cos(2 * math.pi * k / n),
                                     (r - amp * (0.5 - 0.5 * math.cos(2 * math.pi * k * 24 / n))) * math.sin(2 * math.pi * k / n), z)) for k in range(n)])
         tip = m._v((0.0, 0.0, prof[-1][1]))
@@ -88,6 +90,15 @@ def build(bpy, np, lod0s):
             m.faces.append([last[k], tip, last[(k + 1) % n]])
             m.mats.append(1)
     part("dome", dome)
+
+    def cage(m):
+        # (P2-1034) the guard cage: eight cast bars (the low keeps every other one) over the dome into the boss under it
+        for k in range(8):
+            a = 2 * math.pi * k / 8 + math.pi / 4
+            m.tube(low.cage_path(a, 24), 0.005, 10)
+        bx, bz = low.BOSS
+        m.lathe([(0.0, bz - 0.012), (bx * 0.8, bz - 0.01), (bx, bz - 0.004), (bx, bz + 0.004), (bx * 0.6, bz + 0.008)], 32)
+    part("cage", cage, 0.0)
 
     ob = parts[0]
     with bpy.context.temp_override(active_object=ob, selected_editable_objects=parts, selected_objects=parts):

@@ -26,6 +26,10 @@ const Kitrun := preload("res://scenes/lookdev/lookdev_kitrun.gd")
 const DATA := "res://data/lookdev.json"
 ## The asset with no --asset arg.
 const DEFAULT_ASSET := "handcart"
+## (P2-1034) cp_colonnade_bay: its ceiling's height over the model's origin (4.95 - 4.10 m) and the fitting's place out
+## from the shop face, midway to the beam's back (tools/assets/blender_models/cp_colonnade_bay.py AXIS - BEAM_D)
+const BAY_FOOT := 0.85
+const BAY_MID := 1.56
 ## The least distance (m) from the asset's middle to the inner edge of the refs' and the figure's gap.
 const REF_MIN_X := 1.35
 
@@ -221,6 +225,11 @@ func _ceiling(id: String, at: Vector3) -> float:
 	if str(c.get("PIVOT", "")) != Kinds.CEILING_PIVOT:
 		return 0.0
 	var y := float(c.get("MOUNT_Y", 3.0))
+	# (P2-1034) a CP fitting hangs under the CP kit's own ceiling: one colonnade bay (cp_colonnade_bay's Blender bake,
+	# its old wear: the walk's whitewash stained and knocked through), the lamp midway between the shop face and the
+	# beam, its road side toward -Z; the plain slab only when the bay has no model
+	if kid.begins_with("cp_") and _bay(at, y):
+		return y
 	var slab := MeshInstance3D.new()
 	slab.name = "Ceiling"
 	var bm := BoxMesh.new()
@@ -233,6 +242,21 @@ func _ceiling(id: String, at: Vector3) -> float:
 	slab.position = at + Vector3(0.0, y + 0.125, 0.0)
 	add_child(slab)
 	return y
+
+
+## (P2-1034) One colonnade bay over `at` with its ceiling face at `y` (its origin on the shop face, BAY_FOOT under the
+## ceiling, the fitting BAY_MID out from the shop face). False when the bay has no model.
+func _bay(at: Vector3, y: float) -> bool:
+	var bay := PropLib.kind("cp_colonnade_bay", true)
+	if bay.is_empty():
+		return false
+	var mi := MeshInstance3D.new()
+	mi.name = "Ceiling"
+	mi.mesh = bay.lods[0]
+	mi.position = at + Vector3(0.0, y - BAY_FOOT, BAY_MID)
+	add_child(mi)
+	mi.set_instance_shader_parameter("state", 2)
+	return true
 
 
 ## The street strip: library footpath pavers raised `top` on the grey, a concrete kerb along its road (south) edge.

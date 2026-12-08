@@ -1456,3 +1456,8 @@ Decision: the intake writes a Blender-made model as `<kind>_baked.glb` next to t
 
 ## 2026-12-08 P2-1029: warm the boot stores in the snapshot and the play copy, keep the wide wear key
 - snapshot.mjs (and playcopy.mjs on a new copy) runs harness/bin/warmstores.mjs after the import: the offline libraries step, then one off screen boot at the plain start and at spawn=chandni_chowk_east held until the stream queue and the wear marks settle. Why: a fresh snapshot's first plain boot read 21 s with no store written (the recloned files are cold in the file cache) and the Chandni boot rebuilt the wear plans (wear_world 2 to 3); a narrower wear key would fix only the second and would risk a stale mark (the rays read every layer 1 collider the world code makes, P2-1024). Cost: about 50 s and one heavy lock slot per snapshot; --no-warm skips it.
+## 2026-12-08 Lamps round 2 (P2-1034)
+- Lens glass comes from the baked normal and occlusion, at 0.3 of the plain lens energy. Why: at full energy the night exposure turned every pattern into a white sheet.
+- The CP colonnade lamp is non-metal satin. Why: a metallic finish under the walk's ceiling drew black.
+- lamp_street_pole round 2 (straight Y arms) taken into the library and approved (reader lock OK at the common bar, sheet lamp_street_pole__bake_r2/2026-12-08_head.jpg); it replaces the 2026-12-03 lamp city-wide.
+- cp_colonnade_lamp stops after two blocked rounds (P2-1011, P2-1034; the two-round rule). Its 4 rows at 3 m (bolts and bright rim, a deeper proud cage, a less uniform lit dome, cable and soot ring) move to the CP trial kit, where the lamp hangs; it stays unplaced until then.

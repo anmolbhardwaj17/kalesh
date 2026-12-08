@@ -11,7 +11,9 @@ extends RefCounted
 const SOURCE := "blender_model"
 const LOD_M := [25.0, 70.0, 160.0]
 const SHADOW := [true, false, false]
-const OPTS := {"metal_painted_grey": {},
+# (P2-1034) the bake's tone is white: the Blender model's own paint is the fitting's silver (cp_colonnade_lamp.py GREY,
+# cp_kit_25); the library grey's tone (#5d6166) multiplied over it baked a dark grey fitting the reader blocked at 3 m
+const OPTS := {"metal_painted_grey": {"tone": Color("#ffffff")},
 	# the dome: clear prismatic glass, pale by day (the lens shader's body colour), warm white at night
 	"emit_lamp_head": {"body": Color("#c3c4be")}}
 const COLLISION := {"shape": "convex"}

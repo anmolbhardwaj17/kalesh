@@ -1,0 +1,9 @@
+{"asset":"lamp_street_pole__bake_r2","sheet":"2026-12-08_head.jpg","bar":"common","maker":"builder P2-1034","reader":"reader P2-1034 look-dev reader","model":"sonnet","batch":["lamp_street_pole__bake_r2","cp_colonnade_lamp__bake_new"],"minutes":8,"photo":"Street View 01, 2025-10, Google Street View, owner reference, local only (as printed on the sheet)",
+"rows":[
+{"differs":"Arm shape: the swan neck blocker is fixed. The new head has a straight Y with two arms sloping up and out from a short curved root, matching the photo's twin straight arms. At 5 m and 10 m the silhouette reads right.","notice":0},
+{"differs":"Head size: the lamp heads are thin dark slabs, a little small and flat against the photo's chunkier cobra boxes. At 5 m it reads as a lamp head; at 10 m only slightly slim.","notice":3},
+{"differs":"Pole: the shaft is a slim uniform grey-brown tube. The photo pole is a little thicker at the base with a visible taper and a paler galvanised tone; the new one is darker and plain, with no visible taper at 10 m.","notice":3},
+{"differs":"Night: both heads are flat bright white rectangles with no glow halo or visible lens, and the pool of light on the ground is a plain cream disc. At 22:00 from 5 m the heads read as white cards.","notice":3},
+{"differs":"Foot and soot band: the foot sheet shows a weathered pole with a junction box and soot streaking, but no base plate, bolts or kerb collar read at 2.2 m; the band is subtle.","notice":3},
+{"differs":"Dusk 18:30: heads show as pale tan cards while still unlit, slightly brighter than the photo daylight heads.","notice":0}
+]}
