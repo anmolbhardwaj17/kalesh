@@ -3236,3 +3236,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-09 02:29 [P2-1027] skipped: Flow reset 2026-12-09: a window line, judged in the window run (rows R-011, R-013, R-003)
 - 2026-12-09 02:29 [P2-1036] skipped: Flow reset 2026-12-09: a window line, judged in the window run (rows R-011, R-013, R-003)
 - 2026-12-09 02:29 [P2-1014] skipped: Flow reset 2026-12-09: a window line, judged in the window run (rows R-011, R-013, R-003)
+- 2026-12-09 02:29 [P2-942] skipped: Flow reset 2026-12-09: rerun in the first window; a refine row only if it shows there (R-004, R-014)
