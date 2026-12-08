@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { TriIndex, cutOut, levels, rasterOver, scanFill, sheetMesh, waterOverRoads } from './yamuna.ts';
+import { JoinPoints, SHEET, TriIndex, bankSkirt, boundaryEdges, carveTarget, cutOut, insideDistance, joinLevel, levels, rasterOver, scanFill, sheetMesh, waterOverRoads } from './yamuna.ts';
 import type { Tri3 } from './yamuna.ts';
 
 const rect = (x0: number, z0: number, x1: number, z1: number) => [[{ x: x0, y: z0 }, { x: x1, y: z0 }, { x: x1, y: z1 }, { x: x0, y: z1 }]];
@@ -47,4 +47,54 @@ describe('the Yamuna sheet (P2-555)', () => {
     const uncut = sheetMesh(region, r, level);
     expect(waterOverRoads(uncut, roads, 1).faces).toBeGreaterThan(0);
   });
+
+  it('meets the pilot water at its level and blends to the free level by the ramp (P2-1038)', () => {
+    expect(joinLevel(203, 0, 201.5)).toBeCloseTo(201.5, 6);
+    expect(joinLevel(203, SHEET.joinRampM / 2, 201.5)).toBeCloseTo(202.25, 6);
+    expect(joinLevel(203, SHEET.joinRampM, 201.5)).toBe(203);
+    expect(joinLevel(203, Infinity, NaN)).toBe(203);
+    const j = new JoinPoints(100);
+    j.add(0, 0, 201.5);
+    j.add(500, 0, 201.2);
+    expect(j.nearest(30, 40, 300)).toEqual([50, 201.5]);
+    expect(j.nearest(1000, 0, 300)[0]).toBe(Infinity);
+  });
+
+  it('carves the ground under the water, deeper in from the edge (P2-1038)', () => {
+    expect(carveTarget(201.5, 0)).toBeCloseTo(201.5 - SHEET.carveEdgeM, 6);
+    expect(carveTarget(201.5, 100)).toBeCloseTo(201.5 - SHEET.carveDeepM, 6);
+    const r = { x0: 0, z0: 0, g: 5, nx: 9, nz: 9 };
+    const m = new Uint8Array(81).fill(1);
+    for (let i = 0; i < 9; i++) { m[i] = 0; m[72 + i] = 0; m[i * 9] = 0; m[i * 9 + 8] = 0; }
+    const d = insideDistance(m, r);
+    expect(d[0]).toBe(0);
+    expect(d[9 + 1]).toBeCloseTo(2.5, 6);
+    expect(d[4 * 9 + 4]).toBeGreaterThan(d[2 * 9 + 2] as number);
+  });
+
+  it('skirts the edge with a bank down to the floor, water where it stays level, none where skipped (P2-1038)', () => {
+    // a 10 m square at y 201.5; ground 0.6 m lower east of x 10, level with the water elsewhere; the west side skipped
+    const sheet = { pos: [0, 201.5, 0, 10, 201.5, 0, 10, 201.5, 10, 0, 201.5, 10], idx: [0, 2, 1, 0, 3, 2] };
+    expect(boundaryEdges(sheet.idx).length).toBe(4);
+    const floor = (x: number): number => (x > 10 ? 200.9 : 201.6);
+    const s = bankSkirt(sheet, (mx) => mx < 1e-6, (x) => floor(x), () => false);
+    // the corners' outer vertices are shared by the two edges at them: the north and south edges drop at their east end
+    expect(s.edges).toEqual({ skipped: 1, water: 0, bank: 3 });
+    for (let k = 0; k < s.outer.length; k += 4) expect((s.outer[k + 2] as number) - (s.outer[k + 3] as number)).toBeLessThanOrEqual(-SHEET.bankBelowM + 1e-9);
+    // the bank's outer edge stands under the lower ground east, its inner edge on the water's own edge
+    const B = s.bank.pos;
+    const ys = [B[1], B[4], B[7], B[10]] as number[];
+    expect(Math.max(...ys)).toBe(201.5);
+    expect(Math.min(...ys)).toBeCloseTo(200.8, 6);
+    // ground level with the water all round: the skirt continues the water, sharing the sheet's edge vertices
+    const flat = { pos: [0, 201.5, 0, 10, 201.5, 0, 10, 201.5, 10, 0, 201.5, 10], idx: [0, 2, 1, 0, 3, 2] };
+    const w = bankSkirt(flat, () => false, () => 201.6, () => false);
+    expect(w.edges).toEqual({ skipped: 0, water: 4, bank: 0 });
+    expect(flat.idx.length).toBe(6 + 4 * 2 * 3);
+    expect(flat.pos.length / 3).toBe(8);
+    // a road under the strip: a bank (earth under the road), never water over it
+    const r = bankSkirt({ pos: [...flat.pos.slice(0, 12)], idx: [0, 2, 1, 0, 3, 2] }, () => false, () => 201.6, (x) => x > 10);
+    expect(r.edges.water).toBe(1);
+  });
 });
+
