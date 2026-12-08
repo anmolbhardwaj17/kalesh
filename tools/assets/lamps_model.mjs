@@ -39,8 +39,11 @@ export function finishLow(codeJson, lowJson, kind) {
   return { copied };
 }
 
-/** Builds the low of `kind` in Blender and finishes it. Returns {glb, tris, copied}. */
-export function buildLow(kind, { blender = blenderPath(), root = ROOT } = {}) {
+/**
+ * Builds the low of `kind` in Blender and finishes it. Returns {glb, tris, copied}. `script` the Blender script that
+ * builds it (default lamps_blender.py; P2-837 poles_blender.py, through poles_model.mjs).
+ */
+export function buildLow(kind, { blender = blenderPath(), root = ROOT, script = path.join(HERE, 'lamps_blender.py') } = {}) {
   const out = lowPath(kind, root);
   fs.mkdirSync(path.dirname(out), { recursive: true });
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'kalesh-lamp-'));
@@ -48,7 +51,7 @@ export function buildLow(kind, { blender = blenderPath(), root = ROOT } = {}) {
     const job = path.join(tmp, 'job.json');
     const done = path.join(tmp, 'done.json');
     fs.writeFileSync(job, JSON.stringify({ kind, out, done }));
-    const r = spawnSync(blender, ['-b', '--factory-startup', '-P', path.join(HERE, 'lamps_blender.py'), '--', job], { encoding: 'utf8', maxBuffer: 64 << 20, timeout: 300000 });
+    const r = spawnSync(blender, ['-b', '--factory-startup', '-P', script, '--', job], { encoding: 'utf8', maxBuffer: 64 << 20, timeout: 300000 });
     if (!fs.existsSync(done)) throw new Error(`Blender failed (exit ${r.status}):\n${`${r.stdout || ''}${r.stderr || ''}`.slice(-2000)}`);
     const res = JSON.parse(fs.readFileSync(done, 'utf8'));
     if (res.error) throw new Error(res.error);
