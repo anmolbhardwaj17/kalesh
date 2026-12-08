@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-08T08:56:08.029Z",
+  "updated": "2026-12-08T08:58:54.290Z",
   "phases": [
     {
       "id": "P0",
@@ -37577,14 +37577,27 @@
       "agent": "builder",
       "priority": 3,
       "kind": "feature",
-      "status": "todo",
-      "attempts": 0,
+      "status": "doing",
+      "attempts": 1,
       "notes": [
-        "From P2-558 (2026-12-08): add sight lines for Humayun's Tomb (189 m south, 222 m east, 290 m WSW all blocked by garden trees and masses: keep the charbagh axial walks open in vegetation) and Akshardham (NH-9 at 317 m blocked by masses on the complex lawns: give it a complex clear ring; the 209 m north road view is doubtful in the side by side, recheck). Pale arc beside the Akshardham plinth in the air view, unidentified."
+        "From P2-558 (2026-12-08): add sight lines for Humayun's Tomb (189 m south, 222 m east, 290 m WSW all blocked by garden trees and masses: keep the charbagh axial walks open in vegetation) and Akshardham (NH-9 at 317 m blocked by masses on the complex lawns: give it a complex clear ring; the 209 m north road view is doubtful in the side by side, recheck). Pale arc beside the Akshardham plinth in the air view, unidentified.",
+        "start forced without a complete layout study (the zone: the task names no block zone or drawn area): far frame landmarks (Qutub, Cyber City) seen from frame roads outside every studied zone; sight corridors in the frame masses, not a zone build"
       ],
       "created": "2026-12-08T05:25:50.474Z",
       "type": "landmark",
-      "lane": "world"
+      "lane": "world",
+      "started": "2026-12-08T08:58:54.290Z",
+      "forcedStudy": [
+        {
+          "at": "2026-12-08T08:58:54.290Z",
+          "attempt": 1,
+          "reason": "far frame landmarks (Qutub, Cyber City) seen from frame roads outside every studied zone; sight corridors in the frame masses, not a zone build",
+          "zones": [],
+          "missing": [
+            "the zone: the task names no block zone or drawn area"
+          ]
+        }
+      ]
     },
     {
       "id": "P2-1045",
