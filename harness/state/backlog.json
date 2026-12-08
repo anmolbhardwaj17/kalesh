@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-08T03:06:05.701Z",
+  "updated": "2026-12-08T03:14:48.791Z",
   "phases": [
     {
       "id": "P0",
@@ -37262,6 +37262,32 @@
       "type": "prop",
       "lane": "blender",
       "started": "2026-12-08T03:06:05.701Z"
+    },
+    {
+      "id": "P2-1040",
+      "phase": "P2",
+      "title": "River leftovers: the band river join counting the sheet, the carve in the far shells, the river cost A/B in one run, a clear-view tree check at exit_x4",
+      "desc": "P2-1038 follow-up (its step at the join is fixed: 0.000 m median, 0.002 m max). Left: (1) P2-1019 band river join counting the sheet's wet mask (insideWater in tools/bake/lod/build.ts, then npm run farlod:city); (2) apply the river carve in farlod so far shells near the join show no ground through the water; (3) river_cost as one-run A/B (toggle the sheet in place, alternating pairs, like far_bandblocks_ab) in a quiet window, 0.2 ms or less at join_vikas_marg; (4) a clear-view exit_x4 check that no tree stands in the water; (5) move the vikas_bank_2m and _3m views off the bridge deck to the bank ground; 45 skirt vertices over frame ground holes near the map edge.",
+      "accept": [
+        "Band river join 0 m gap counting the sheet (printed)",
+        "No ground through the water in the far shells near the join (shot read)",
+        "river_cost one-run A/B 0.2 ms or less at join_vikas_marg, load under 4 printed",
+        "exit_x4 clear view: 0 trees in the water (shot read)",
+        "Perf: the named perf scenario (perf_budgets.json) stays inside its signed budget on a quiet machine, with the load printed",
+        "The data or bake change is repeatable: the pipeline run twice gives the same output hash (tiles.hash or the report hash is printed twice)",
+        "maphealth and the bake gates report no new problem against the last report (the two summaries are pasted)"
+      ],
+      "deps": [
+        "P2-1038"
+      ],
+      "agent": "builder",
+      "priority": 3,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-08T03:14:48.790Z",
+      "type": "map"
     }
   ]
 }
