@@ -3027,3 +3027,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-08 11:31 [P2-1035] start (attempt 1): Map holes and a parked auto at the edges: rail bed gaps at edge_ring_rail, the toll booth foot seam at exit_x1, an auto on a toll booth top at exit_x3
 - 2026-12-08 11:57 [P2-1047] added: K2 window bay round 2: wall tone patches across the face, soot and damp under the chhajja, rusty grille, glazing with a curtain and night glow, an AC box (type prop)
 - 2026-12-08 11:57 [P2-1047] tagged: lane blender, look auto
+- 2026-12-08 11:57 [P2-966] partial: Reader blocks at 10 m: the wall is one flat even cream where k2_kit_04 fronts are patchy; not taken in. Forced: the blender lane's chain is open (follow-up P2-1047, lane blender)
