@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-08T20:56:26.195Z",
+  "updated": "2026-12-08T20:56:30.758Z",
   "phases": [
     {
       "id": "P0",
@@ -36816,7 +36816,7 @@
       "agent": "builder",
       "priority": 2,
       "kind": "feature",
-      "status": "partial",
+      "status": "done",
       "attempts": 1,
       "notes": [
         "partial over the lane limit (--force), lane world already had P2-475, P2-692, P2-958"
@@ -36833,11 +36833,14 @@
         "reason": "Acceptance 2 half met: the river join (0 m gap at exit_x4 and Yamuna south) cannot be measured until the inside channel exists (P2-555); every other line met",
         "followup": "P2-555",
         "lane": "world",
-        "forced": true
+        "forced": true,
+        "closedAt": "2026-12-08T20:56:30.758Z",
+        "closeSummary": "Flow reset 2026-12-09: good enough at the common bar; the rest is on the refine register as R-015, R-017 to R-020 (harness/design/REFINE.md)"
       },
       "summary": "Backdrop band ground from edge.json ring (tools/bake/lod/ring.ts, band.ts): gap 0 percent on 18 stretches and 4 wedges, worst corner 71 m past the rim; class map 97.2 percent OSM match at 500 points; edge luma steps 0.001 to 0.033 and 0 sky pixels in the six shots (read); band cost within noise, +22 draws, stream_far_200 34.7 MB; grey_edges_push ok; perf_baseline p95 9.1 ms quiet; lodHash same twice; maphealth unchanged. Warp held along rays past the edge (no fold). Full npm test green (vitest 3586, Godot ok).",
       "done": "2026-12-04T12:36:30.264Z",
-      "commit": "7dfcf328c"
+      "commit": "7dfcf328c",
+      "closed": "2026-12-08T20:56:30.758Z"
     },
     {
       "id": "P2-1020",
