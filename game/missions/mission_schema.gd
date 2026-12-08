@@ -12,6 +12,9 @@
 ##                  fails: [{when, reason (text key)}]}],
 ##    checkpoints: [{id, at: <objective id>}],
 ##    fails: [{when, reason}] (every objective),
+##    area: {block, x, z, r} (optional: the mission area; the fail left_area holds outside it, P2-1066),
+##    actors: [{id, kind: vehicle, vehicle: car | auto | scooter | patrol_car, at: {block, x, z, h (compass degrees)}}]
+##            (optional: mission vehicles the runner spawns at the start and puts back on a retry, P2-1066),
 ##    rewards: {money: {<lead>: rupees}, flag, place (district code)},
 ##    score: {kind: time, medals: {gold, silver, bronze} (seconds, gold the fastest)}}
 ##
@@ -23,10 +26,14 @@
 ##   fail_reason     every fail has a reason key (a fail always says why in words)
 ##   route_is_advice no fail for leaving a suggested route (objectives are goals, not paths)
 ##   timer_fail      an objective with a timer has a timer fail
+##   area            a left_area fail needs the mission's area {block, x, z, r > 0}
+##   actors          each actor has a unique id, a known kind and vehicle, and a place {block, x, z}
 ##   kind, marker, expected, ids, checkpoint, lead, giver, start, rewards, score: the shape of each part
 extends RefCounted
 
-const KINDS: Array[String] = ["go_to", "stop_at", "board", "ride_to", "drop_off", "escape", "lose", "talk", "wait"]
+## get_in and get_out (P2-1066): done when the player is in a vehicle, or on foot.
+const KINDS: Array[String] = ["go_to", "stop_at", "board", "ride_to", "drop_off", "escape", "lose", "talk", "wait",
+	"get_in", "get_out"]
 ## Kinds that are a place to reach: they need a marker.
 const PLACE_KINDS: Array[String] = ["go_to", "stop_at", "ride_to", "drop_off"]
 ## Kinds that are a drive by nature; any objective with mode "vehicle" is one too.
@@ -38,6 +45,9 @@ const ROUTE_FAILS: Array[String] = ["off_route", "left_route", "route"]
 const MAX_GAP_S := 90.0
 const KEY_RE := "^[a-z][a-z0-9_.]*$"
 const MEDALS: Array[String] = ["gold", "silver", "bronze"]
+const LEFT_AREA := "left_area"
+const ACTOR_KINDS: Array[String] = ["vehicle"]
+const ACTOR_VEHICLES: Array[String] = ["car", "auto", "scooter", "patrol_car"]
 
 static var _key := RegEx.create_from_string(KEY_RE)
 
@@ -72,6 +82,8 @@ static func check(m: Variant) -> Array[Dictionary]:
 	if not drive:
 		out.append(_r("drive", "no drive objective: every mission has a drive that matters (a ride_to, escape or lose, or an objective with mode vehicle)"))
 	_check_fails(d.get("fails", []), "the mission", out)
+	_check_area(d, objs, out)
+	_check_actors(d.get("actors", []), out)
 	_check_checkpoints(d, ids, out)
 	_check_rewards(d.get("rewards"), out)
 	_check_score(d.get("score"), out)
@@ -194,6 +206,48 @@ static func _check_checkpoints(d: Dictionary, ids: Dictionary, out: Array[Dictio
 		if float(s.expected_s) > MAX_GAP_S:
 			out.append(_r("checkpoint_gap", "%.0f s of expected play from checkpoint %s (objectives %s): at most %.0f s between checkpoints" % [
 				float(s.expected_s), s.from, (s.objectives as Array).map(func(i: int) -> int: return i + 1), MAX_GAP_S]))
+
+
+static func _check_area(d: Dictionary, objs: Array, out: Array[Dictionary]) -> void:
+	if d.has("area") and not is_place(d.area, true):
+		out.append(_r("area", "area must be {block, x, z, r > 0} (block id plus metres)"))
+		return
+	if d.has("area"):
+		return
+	var lists: Array = [d.get("fails", [])]
+	for o: Variant in objs:
+		if o is Dictionary:
+			lists.append(o.get("fails", []))
+	for l: Variant in lists:
+		for f: Variant in (l if l is Array else []):
+			if f is Dictionary and str(f.get("when", "")) == LEFT_AREA:
+				out.append(_r("area", "a left_area fail needs the mission's area {block, x, z, r}"))
+				return
+
+
+static func _check_actors(a: Variant, out: Array[Dictionary]) -> void:
+	if not (a is Array):
+		out.append(_r("actors", "actors must be a list"))
+		return
+	var seen := {}
+	for x: Variant in a:
+		if not (x is Dictionary) or str(x.get("id", "")) == "" or seen.has(str(x.get("id", ""))):
+			out.append(_r("actors", "an actor needs a unique id"))
+			continue
+		seen[str(x.id)] = true
+		if not (str(x.get("kind", "")) in ACTOR_KINDS):
+			out.append(_r("actors", "actor %s: kind must be one of %s" % [x.id, ACTOR_KINDS]))
+		elif not (str(x.get("vehicle", "")) in ACTOR_VEHICLES):
+			out.append(_r("actors", "actor %s: vehicle must be one of %s" % [x.id, ACTOR_VEHICLES]))
+		if not is_place(x.get("at"), false):
+			out.append(_r("actors", "actor %s needs a place at {block, x, z, h}" % x.id))
+
+
+## True for a place {block, x, z} (with a radius r above 0 when `radius`).
+static func is_place(p: Variant, radius: bool) -> bool:
+	if not (p is Dictionary) or not (p.get("block") is String) or not _num(p.get("x")) or not _num(p.get("z")):
+		return false
+	return not radius or (_num(p.get("r")) and float(p.get("r", 0)) > 0.0)
 
 
 static func _check_giver(g: Variant, out: Array[Dictionary]) -> void:

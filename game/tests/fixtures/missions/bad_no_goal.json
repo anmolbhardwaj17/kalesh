@@ -89,6 +89,12 @@
       "reason": "fail_tst3_left"
     }
   ],
+  "area": {
+    "block": "",
+    "x": 50,
+    "z": -40,
+    "r": 400
+  },
   "rewards": {
     "money": {
       "driver": 250

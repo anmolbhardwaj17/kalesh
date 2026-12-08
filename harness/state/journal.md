@@ -3292,3 +3292,13 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-09 04:34 refine R-046 added from P2-1065 [check] debug: 613 lines, over the 600 module size tripwire; split the probe table out
 - 2026-12-09 04:34 refine R-047 added from P2-1065 [10m] missions: grey translucent column is a placeholder world marker; Saved note shows the raw reason mission crs0
 - 2026-12-09 04:34 [P2-1066] start (attempt 1): Mission runner in the city: triggers, checkpoints and the instant retry on the golden street
+- 2026-12-09 05:05 [P2-1080] done: check:merge by changed area; replays 2m35s world, 17s tools, 37s harness only; 20/20 tests; check:merge OK in 16s
+- 2026-12-09 05:05 refine R-048 added from P2-1080 [check] harness: a replay whose sha equals HEAD overwrites the normal run's <sha>.json report
+- 2026-12-09 05:05 [P2-1085] start (attempt 1): Traffic separation invariant: no two bodies overlap, guarded in the traffic core (class fix)
+- 2026-12-09 05:10 [P2-1066] done: Mission runner in the city with DRV0; gp_mission_drv0 and gp_mission_retry pass with real inputs; retry 0.05 s, node count steady over 5 retries; 9 Godot suites; check:merge OK
+- 2026-12-09 05:10 refine R-049 added from P2-1066 [10m] missions: at the chase camera the ribbon's near chevrons hide behind the auto and the marker column barely reads
+- 2026-12-09 05:10 refine R-050 added from P2-1066 [check] missions: health restore not shown in play (never damaged before retry); platform car dents not restored
+- 2026-12-09 05:10 refine R-051 added from P2-1066 [check] missions: actor restore not shown in play (never moved or destroyed)
+- 2026-12-09 05:10 refine R-045 closed by P2-1066
+- 2026-12-09 05:10 [P2-1067] start (attempt 1): Grey HUD frame: objective line, timer, money, prompts and vitals
+- 2026-12-09 05:27 mentor message mmxfczz4g handled (triage answer): Paused. Both builders stopped; WIP pushed on task/P2-1085-traffic-separation and task/P2-1067-grey-hud. Goal prompt in harness/design/GOAL_PROMPT.md.

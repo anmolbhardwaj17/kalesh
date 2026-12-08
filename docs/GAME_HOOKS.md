@@ -238,16 +238,19 @@ Every write is also a `save:written` event `{kind, reason, ok, seq}`. Scenario `
 | `id` | The mission id (`M01`, or a harness test mission: `CRS0` on the course, `DRV0` on the golden street). |
 | `state` | `idle`, `starting`, `running`, `failed`, `retrying` or `completed`. |
 | `goal` | The goal text key of the current objective (set on the first tick after the start). |
-| `objective`, `objectiveId`, `kind`, `objectives` | The objective index (0 is the first), its id and kind (`go_to`, `stop_at`, `board`, `ride_to`, `drop_off`, `escape`, `lose`, `talk`, `wait`) and the count. |
+| `objective`, `objectiveId`, `kind`, `objectives` | The objective index (0 is the first), its id and kind (`go_to`, `stop_at`, `board`, `ride_to`, `drop_off`, `escape`, `lose`, `talk`, `wait`; P2-1066: `get_in`, `get_out`) and the count. |
 | `timer` | Seconds left on the objective's timer, or null. |
 | `checkpoint`, `fails` | The last checkpoint reached (`start` at objective 1) and the fails there. |
 | `skip` | True when Skip checkpoint is offered (after the 3rd fail at one checkpoint). |
 | `done`, `medal`, `elapsedS`, `skipped` | Passed; the medal from the score rule; the time since the start (retries count); a skipped run has no medal and no best. |
 | `reason`, `flags` | The last fail's reason key; the mission flags (part of each checkpoint snapshot). |
+| `route` | (P2-1066) The GPS route the runner set for the objective's marker (`game/ui/gps.gd`): `{on, ok, lengthM, points}` (a point count; the points are in `gps('info')`), null outside the streamed city. |
+| `snapshot` | (P2-1066) The current checkpoint's snapshot as a retry restores it: `{timer, mode, vehicle: {x, z, h, health}}` (the player's vehicle pose in world metres), null before the first tick. |
+| `nodes` | (P2-1066) Live nodes the mission made (group `mission_owned`: the marker column and the mission actors); 0 after a pass or a quit. |
 
 Hook `mission(cmd, ...)` (`game/debug/mission_routes.gd`; the shim has `debug.mission`): `mission('start', id)` takes a mission as a player takes it from its giver; `mission('state')`; `mission('retry' | 'restart' | 'skip' | 'quit')` are the fail card's and pause panel's choices. No position or flag writes.
 
-Events (GameEvents): `mission:start` `{id, lead, name}`, `mission:objective` `{objective, objectiveId, kind, goal, timer, marker}`, `mission:checkpoint` `{checkpoint, objective}`, `mission:fail` `{reason, checkpoint, fails, objective, skip}`, `mission:retry` `{checkpoint, objective, fails, restart?}`, `mission:skip` `{from, objective, fails}`, `mission:done` `{timeS, medal, best, paid, skipped}`, `mission:quit` `{from, paid: 0}`. A pass pays the reward once ever through the ledger, keeps the best time and medal in `progress.missions` and autosaves with reason `mission_<id>`. Scenario `gp_mission_core` drives it with real inputs.
+Events (GameEvents): `mission:start` `{id, lead, name}`, `mission:objective` `{objective, objectiveId, kind, goal, timer, marker}`, `mission:checkpoint` `{checkpoint, objective}`, `mission:fail` `{reason, checkpoint, fails, objective, skip}`, `mission:retry` `{checkpoint, objective, fails, restart?}`, `mission:skip` `{from, objective, fails}`, `mission:done` `{timeS, medal, best, paid, skipped}`, `mission:quit` `{from, paid: 0}`. A pass pays the reward once ever through the ledger, keeps the best time and medal in `progress.missions` and autosaves with reason `mission_<id>`. Scenario `gp_mission_core` drives it with real inputs. (P2-1066) In the city the runner sets the GPS target to each objective's marker (block metres through the world frame) and clears it, the marker and the actors after a pass or a quit; a mission's `actors` (vehicles) are spawned at the start and put back by a retry; `left_area` fails outside the mission's `area`. A retry restores the player (seated or on foot), the player's vehicle pose and health, the timer and the actors at once, with no tile reload. Scenarios `gp_mission_drv0` (DRV0 from the auto stand along the GPS route) and `gp_mission_retry` (a timer fail, the instant retry, 5 retries with equal node counts).
 
 ## How each harness number is measured
 

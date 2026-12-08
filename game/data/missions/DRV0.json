@@ -1,0 +1,23 @@
+{
+  "id": "DRV0",
+  "_note": "P2-1066 (GAMEPLAY_TRACK.md GP-3): the test mission on the golden street. Block centre metres (x east, z south; world = block + the frame offset). From the M01 auto stand (spawn pin pd01_auto_stand, Netaji Subhash Marg southbound by the Red Fort crossing, block about 713, -4651) drive south down Netaji Subhash Marg past a first marker (about 135 m on), then on round its bend to the south-east and stop in the drop zone about 300 m of road from the stand (274 m south, 55 m east) inside a 60 s timer (the checkpoint). Both markers sit on the auto's lane of the lane graph (gps plan from the stand). A parked car (actor parked_car) stands in the kerb lane behind the start and is put back on a retry. Not a story milestone.",
+  "lead": "driver",
+  "name": "mission_drv0",
+  "giver": {"kind": "phone", "who": "test"},
+  "start": {"pin": "pd01_auto_stand", "vehicle": "auto", "hour": 15.0},
+  "area": {"block": "centre", "x": 735, "z": -4500, "r": 600},
+  "actors": [
+    {"id": "parked_car", "kind": "vehicle", "vehicle": "car", "at": {"block": "centre", "x": 711.9, "z": -4670.2, "h": 187}}
+  ],
+  "objectives": [
+    {"id": "leave", "kind": "ride_to", "goal": "goal_drv0_leave", "marker": {"block": "centre", "x": 704.4, "z": -4517.2, "r": 12},
+     "expected_s": 20, "fails": [{"when": "vehicle_wrecked", "reason": "fail_drv0_wrecked"}]},
+    {"id": "stop", "kind": "stop_at", "goal": "goal_drv0_stop", "marker": {"block": "centre", "x": 768.4, "z": -4377.2, "r": 12},
+     "timer": 60, "expected_s": 30,
+     "fails": [{"when": "timer", "reason": "fail_drv0_late"}, {"when": "vehicle_wrecked", "reason": "fail_drv0_wrecked"}]}
+  ],
+  "checkpoints": [{"id": "cp_stop", "at": "stop"}],
+  "fails": [{"when": "left_area", "reason": "fail_drv0_left"}],
+  "rewards": {"money": {"driver": 150}, "flag": "drv0_done"},
+  "score": {"kind": "time", "medals": {"gold": 40, "silver": 55, "bronze": 75}}
+}

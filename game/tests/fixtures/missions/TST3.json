@@ -15,6 +15,7 @@
   ],
   "checkpoints": [{"id": "cp_deliver", "at": "deliver"}],
   "fails": [{"when": "left_area", "reason": "fail_tst3_left"}],
+  "area": {"block": "", "x": 50, "z": -40, "r": 800},
   "rewards": {"money": {"driver": 250}, "flag": "tst3_done", "place": "RL"},
   "score": {"kind": "time", "medals": {"gold": 40, "silver": 60, "bronze": 90}}
 }
