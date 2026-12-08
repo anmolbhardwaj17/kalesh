@@ -1,0 +1,17 @@
+{
+  "rows": [
+    {
+      "id": "R-001",
+      "date": "2026-12-08",
+      "source": "self",
+      "system": "harness task tool",
+      "class": "",
+      "sev": "check",
+      "where": "task.mjs refine",
+      "what": "refine add with a pipe inside the text needs the flag form; the row string cannot carry one",
+      "from": "P2-1078",
+      "state": "open"
+    }
+  ],
+  "notes": []
+}
