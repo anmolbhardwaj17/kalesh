@@ -2419,7 +2419,12 @@
       "msg": "mmxf5k3aw",
       "text": "Gameplay track next to the world track (owner 2026-12-09): a vertical slice on the golden street and Chandni Chowk with the mission system (start, objectives, triggers, fail and retry, reward), a grey HUD and minimap from HUD.md mockup defaults, the map screen with waypoints, talking to mission givers, save and progress, then the first two missions playable start to end. Small tasks in the FOUNDATION FIRST, BUILD FAST flow; runs as its own builder lane while Blender is paused. HUD final look waits for the owner's answers to HUD.md questions and lands as refine work.",
       "at": "2026-12-08T20:29:24.046Z",
-      "status": "open"
+      "status": "done",
+      "done": {
+        "at": "2026-12-08T20:37:57.914Z",
+        "by": "planner",
+        "note": "Gameplay track planned in harness/design/GAMEPLAY_TRACK.md: 14 tasks (GP-1 to GP-14, add-json block in section 10) for M01 and M02 playable from the golden street in grey, with a GTA VI reference section; tasks not added yet, orchestrator applies per section 9"
+      }
     },
     {
       "id": "RP-187",
