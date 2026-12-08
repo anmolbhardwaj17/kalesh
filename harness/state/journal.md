@@ -3238,3 +3238,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-09 02:29 [P2-1014] skipped: Flow reset 2026-12-09: a window line, judged in the window run (rows R-011, R-013, R-003)
 - 2026-12-09 02:29 [P2-942] skipped: Flow reset 2026-12-09: rerun in the first window; a refine row only if it shows there (R-004, R-014)
 - 2026-12-09 02:29 [P2-1005] skipped: Flow reset 2026-12-09: rerun in the first window; a refine row only if it shows there (R-004, R-014)
+- 2026-12-09 02:29 [P2-1064] done: game/core/save.gd pure save core plus SaveGame autoload: one JSON save with all three leads, atomic writes, .bak on a bad or newer file, a ledger that refuses below zero and keeps 20 entries a lead, state().progress. test_save 8 of 8 (round trip 0 differences, truncated file 1 warning 0 errors, newer version refused), scenario gp_save_autosave OK with real inputs and its shot read, check:merge OK. Refine rows R-035 to R-039.
