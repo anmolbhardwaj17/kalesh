@@ -67,9 +67,10 @@ describe('line switches', () => {
 
   it('owner rules: no type appends the rulebook-read line (P2-480), bugs become rules, bug flakecheck only after a failure', () => {
     for (const ty of ['look', 'area', 'landmark', 'prop', 'vehicle', 'system', 'fix']) expect(ids(ty, task('P', 'x')), ty).not.toContain('owner_eye');
-    expect(ids('look', task('P', 'Fix', { kind: 'bug' }))).toContain('bug_rule');
-    expect(line('bug_flake').text).toMatch(/failed once/);
-    expect(line('bug_flake').text).toMatch(/long grey drive never/);
+    // Flow reset 2026-12-09: a bug keeps its repro and view lines; the flake and rule lines are gone (classes come from the refine register)
+    expect(ids('look', task('P', 'Fix', { kind: 'bug' }))).toEqual(expect.arrayContaining(['bug_repro']));
+    expect(ids('look', task('P', 'Fix', { kind: 'bug' }))).not.toContain('bug_rule');
+    expect(tpl.bug_lines.map((l) => l.id)).toEqual(['bug_repro', 'bug_view']);
     expect(line('prop_scale').rule).toBe('scale');
   });
 

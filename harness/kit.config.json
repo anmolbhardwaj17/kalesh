@@ -43,5 +43,13 @@
     "maxRefRatio": 1.25,
     "pairs": 8,
     "dropLargest": 1
+  },
+  "window": {
+    "_doc": "Flow reset 2026-12-09. The full npm test, verify --quick and the perf set (harness/verify/window_set.json) run on main with no builder, every `days` days or `merges` merges, whichever comes first (harness/bin/window.mjs). A perf line is red only when over its budget by more than noiseBand (or the run to run spread if larger) in 2 of `runs` runs; a line measured above maxLoad is not judged.",
+    "days": 4,
+    "merges": 12,
+    "runs": 3,
+    "noiseBand": 0.1,
+    "maxLoad": 4
   }
 }

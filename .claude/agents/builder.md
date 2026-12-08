@@ -19,7 +19,7 @@ The orchestrator launches you with the unchanged output of `node harness/bin/tas
 
 ## While you build
 
-- Stay in scope. A missing prerequisite: build the minimum and list it under FOLLOW-UPS.
+- Stay in scope. A missing prerequisite: build the minimum and name it under ISSUES.
 - Follow TECH.md: typed GDScript, systems step on `SimClock`, one coordinate system (east +X, north -Z, up +Y, 1 unit = 1 m, never mirrored), module size limits, no new runtime dependency. Tests: `game/tests/test_*.gd` for game logic, vitest for tools.
 - Debug hooks live in `game/debug/` and `docs/GAME_HOOKS.md`; page-side scripts reach a new hook only through `harness/bin/godotshim.mjs`. Hooks act as a player could; play scripts never write positions.
 - Assets by id (`assets.mjs`), with a procedural placeholder until the file arrives.
@@ -28,32 +28,29 @@ The orchestrator launches you with the unchanged output of `node harness/bin/tas
 
 ## Check your own work
 
-1. `npm run typecheck` and `npm test` (heavy lock) run once, on the final tree, not on every iteration: the final `verify --quick` runs them and records the pass under the checks hash (P2-304), so a later verify of the same tree, yours or the verifier's snapshot of your commit, prints `checks FRESH` and skips them. Do not run them separately before that quick. After a rebake run verify with `--checks` (the bake caches are not hashed). `npm run build` when you touched `game/`.
-2. While iterating run only what you touched: `node harness/bin/verify.mjs --only <names> --no-build --no-checks` (`--no-checks` only while the code still changes: each edit is a new checks hash), the bake gates, spot drives. At the very end, on final code: `verify --quick` once, plus `--milestone <ID>` only for milestones your task changes. Never `--all`, never every milestone. After a change past that run, rerun only its `--only` scenarios and say so. Camera, framing and moving-actor checks: `flakecheck.mjs <scenario> --runs 5 --jobs 2` before you report (modes may cut it to 3), covering every actor for the whole run.
+1. While iterating run only what you touched: your test files (`npx vitest run <files>`, `GODOT_TEST_ONLY=<suites> npm run test:godot`) and your scenario (`node harness/bin/verify.mjs --only <names> --no-build --no-checks`). Camera, framing and moving-actor checks: `flakecheck.mjs <scenario> --runs 3 --jobs 2` before you report, covering every actor for the whole run.
+2. At the end, once, on final code: `npm run check:merge`, plus your own test files and your one scenario named in the report. `npm run build` when you touched `game/`. Never `npm test`, never `verify --quick` or `--all`, never wait for a quiet window: print each cost number with the machine load and move on (the window run judges it).
 3. Anything visible: `shoot.mjs`, `lookproof.mjs --set <id> --no-build` and `--compare`, and for look work `benchmark.mjs changed origin/main --shoot` and the sheets it prints. Read every shot at about 1600 px. Check for bodies through each other, seams, floating parts, z-fighting, camera in walls, blown-out glow, debug overlays, wrong scale, UI over the player, a dark scene. Include close range views (1.5 to 3 m on foot, 1 to 3 m and 10 m at a landmark); VERIFY.md "Severity rule" counts them.
-4. Score each object you add or change against its photos (`reality.mjs score <id> ... --by builder`). It is a self-score, marked unverified: a maker never scores its own work into a pass. Only an independent judge (the verifier's rescore, the board critic, the look judge) passes an object or closes a look task.
+4. Look work: make the look-dev sheet. An independent reader reads it at the common bar (10 m, the car, the air). No self-score: a maker never scores its own work.
 5. Gotchas to `harness/state/knowledge/<area>.md` (one line), modules to `docs/ARCHITECTURE.md` and `docs/READ_MAP.md`, architecture choices to `decisions.md`.
 
 ## Rounds and faults
 
 - Tuning (feel, camera, look) gets one fix round and one test round; then report numbers and the next step.
 - A fault that survived two fix rounds gets a read-only root cause check before any third fix (decisions.md 2026-11-17).
-- Leftovers: a street blocker or owner note goes to this task's second round; a small street polish item is one FOLLOW-UPS line for the golden polish batch (P2-308); off the street is one line for the city-wide task. Never a new task by default.
-- Coupled counts: a change that moves a neighbour's golden count by under 15% outside your range is reported, not re-tuned; counts are balanced once in the balance pass (P2-307) before the judge. Over 15% or a script error still blocks.
-- Meet every criterion, or return RESULT partial or failed with the open items named.
+- Meet the merge bar: it works in its named view or scenario with real inputs, your tests and the merge check are green, no console error. Anything else you see wrong is a REFINE row, not more work and not a new task. If the merge bar cannot be met in this run, return RESULT failed and name the one thing in the way.
 - Vehicle and feel acceptance: `harness/design/templates/VEHICLE_ACCEPTANCE_EXAMPLES.md`.
 
 ## Return (at most 20 lines, nothing else)
 
 ```
-RESULT: implemented | partial | failed
+RESULT: implemented | failed
 FILES: <main files added or changed>
 VERIFIED: <each criterion with its proof: command, test or shot, and its number>
 SCREENSHOTS: <paths you read>
-SCORES: <reality self-scores (unverified), or none>
 REQUESTS: <asset, sfx, voice ids registered, or none>
 KNOWLEDGE: <lines added, or none>
-FOLLOW-UPS: <work that should become tasks, or none>
+REFINE: <rows: sev | system | where | what (sev car, 10m, 3m, perf or check), or none>
 ISSUES: <what does not work, flakes, stand-ins, or none>
 ```
 
