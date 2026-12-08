@@ -1,0 +1,30 @@
+{
+ "_doc": "Far landmark stand-ins of the frame stage (P2-476): written by node tools/bake/sources/framemarks.ts from harness/data/frame_marks.json (the sources and the landmarks left out). pos is the foot in world metres on the frame ground (the lowest ground under the footprint), towers rings are metres from pos (x east, z south). game/world/landmarks/frame_marks.gd stands each model (game/world/landmarks/frame_models/<model>.glb, levels <model>_LOD0 near and <model>_far) there; a row with `replaces` takes that far silhouette out of the pilot file's far list.",
+ "compositeHash": "116108366698f3",
+ "marks": [
+  {
+   "id": "qutub_minar",
+   "name": "Qutb Minar",
+   "tier": "signature",
+   "worship": false,
+   "pos": [
+    -1973.659,
+    248.973,
+    6368.422
+   ],
+   "realKm": [
+    -4.3064,
+    -9.8048
+   ],
+   "gameKm": [
+    -2.5953,
+    -5.9012
+   ],
+   "heightM": 72.5,
+   "radiusM": 7.16,
+   "towers": [],
+   "model": "qutub_minar",
+   "replaces": "qutub_minar"
+  }
+ ]
+}
