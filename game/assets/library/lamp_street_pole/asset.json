@@ -16,14 +16,14 @@
     "game/assets/library/lamp_street_pole/lamp_street_pole_albedo_old.webp",
     "game/assets/library/lamp_street_pole/lamp_street_pole_roughness_old.webp"
   ],
-  "sha256": "f1932db17690712d83ee73b5bd6e4fc908bfa8c6227650dc10c7640eb1913e2d",
+  "sha256": "59252c2e60350a6d505b728d45c9c4082d34a6c82546a5a8efc31036d30e06a8",
   "measured": {
     "tris": [
-      568,
-      172,
-      28
+      554,
+      198,
+      30
     ],
-    "texelDensity": 532,
+    "texelDensity": 559,
     "materials": [
       "metal_galvanised",
       "emit_lamp_head"
@@ -31,7 +31,7 @@
     "collision": "capsule",
     "scale": 1
   },
-  "date": "2026-12-03T23:46:19.278Z",
+  "date": "2026-12-08T01:17:52.598Z",
   "report": "harness/reports/intake/lamp_street_pole.json",
   "code": {
     "source": "code_model",

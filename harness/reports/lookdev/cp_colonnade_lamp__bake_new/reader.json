@@ -1,40 +1,9 @@
-{
- "asset": "cp_colonnade_lamp__bake_new",
- "sheet": "2026-12-07.jpg",
- "bar": "hero",
- "maker": "builder P2-1011",
- "reader": "reader P2-1011 look-dev reader",
- "model": "sonnet",
- "batch": [
-  "cp_colonnade_lamp__bake_new",
-  "lamp_street_pole__bake_old"
- ],
- "minutes": 9,
- "photo": "cp_kit_25, 2021-03-09, Sumita Roy Dutta, CC BY-SA 4.0, CP colonnade ceiling lamp (as printed on the sheet; the live photo was not fetched)",
- "rows": [
-  {
-   "differs": "Housing colour: the photo shows a bright silver-grey caged ring with a visible grille and bolts. The model housing is a dark brown-grey disc that blends into the ceiling at 2 m in sun and shade. Reads as a dark blob, not a metal fitting.",
-   "notice": 10
-  },
-  {
-   "differs": "Night lens: at 18:30 and 22:00 the lens is a flat white disc with a soft halo. The dome flutes and the cage ring do not show, so it reads as a bulb, not a ribbed glass lamp. Noticed from the 2 m cells; at 10 m it is a white dot.",
-   "notice": 3
-  },
-  {
-   "differs": "Ceiling surface: the photo ceiling is dirty cream with grey stains, a hanging wire and flaking paint beside the lamp. The model ceiling is one flat uniform tan-brown slab with no stain, no wire, no cracks. The colour is also warmer and darker than the photo.",
-   "notice": 10
-  },
-  {
-   "differs": "Size and silhouette: the photo lamp is a deep dome with a protruding cage, about a hand span deep. The model sits as a shallow flat disc almost flush with the ceiling, so it has little shadow and depth at 2 m.",
-   "notice": 3
-  },
-  {
-   "differs": "Missing dressing: no wire or cable run along the ceiling, no dust or soot ring around the lamp, no stain below the fitting.",
-   "notice": 3
-  },
-  {
-   "differs": "Lit state at dusk 18:30: the lamp is already fully white in the sheet while the sky is still bright. The photo lamp is a modest warm glow. Slightly too hot and harsh against the sky; a player standing under it would see glare.",
-   "notice": 0
-  }
- ]
-}
+{"asset":"cp_colonnade_lamp__bake_new","sheet":"2026-12-08.jpg","bar":"hero","maker":"builder P2-1034","reader":"reader P2-1034 look-dev reader","model":"sonnet","batch":["lamp_street_pole__bake_r2","cp_colonnade_lamp__bake_new"],"minutes":7,"photo":"cp_kit_25, 2021-03-09, Sumita Roy Dutta, CC BY-SA 4.0 (as printed on the sheet)",
+"rows":[
+{"differs":"Housing colour: fixed in part. The ring is now a light silver-grey cage with a visible dome and ribs, close to the photo. It is a little dull in shade and does not show bolts or a bright rim.","notice":3},
+{"differs":"Night lens: no longer a flat disc. The cage ribs and a dark centre hub show over a white lens at 22:00, as in the photo's ribbed glass. The lit glass is still a bit too uniform and hot, with no grille shadow variation.","notice":3},
+{"differs":"Depth: the lamp now reads as a dome with ribs and a rim, not a flat disc. From 2 m it still looks fairly shallow, with little cage standing proud of the ceiling and little shadow.","notice":3},
+{"differs":"Dressing: no cable or wire runs to the lamp (the photo has a clear wire crossing it), and no soot or rust ring or stain around the fitting. The base only has a faint dark vignette at night.","notice":3},
+{"differs":"Ceiling slab: warm tan-brown flat colour where the photo ceiling is dirty cream with stains. Bay kit, not this asset.","notice":0},
+{"differs":"Scale at 10 m: the lamp is a tiny dot on the slab underside and cannot be judged; not noticed from the street.","notice":0}
+]}
