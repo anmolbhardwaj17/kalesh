@@ -2994,3 +2994,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-08 08:35 [P2-1039] added: Delhi overhead wire mass as a street system: fat bundles, branching bays, drops to buildings and junk down the pole, proven on the CP trial street first (type prop)
 - 2026-12-08 08:35 [P2-1039] tagged: lane blender, look auto
 - 2026-12-08 08:35 [P2-840] partial: Readers blocked electric_pole (round 2), kit_cables and electric_box at 10 m on the wire mass no lone asset carries; transformer not built; by the two-round rule moved to the street wire system P2-1039. Forced: the blender lane's chain is open (follow-up P2-1039, lane blender)
+- 2026-12-08 08:36 [P2-1039] start (attempt 1): Delhi overhead wire mass as a street system: fat bundles, branching bays, drops to buildings and junk down the pole, proven on the CP trial street first
