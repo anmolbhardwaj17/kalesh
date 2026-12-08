@@ -28,10 +28,11 @@ import { buildLights, encodeKLT1 } from './lights.ts';
 import type { LightRoadIn } from './lights.ts';
 import { SurfaceIndex, addRoads, roadPieces, roadWidth } from './bandroads.ts';
 import type { BandRoad } from './bandroads.ts';
-import { AREA_TYPES, AREA_TYPE_NAMES, BAND_SPEC, CARD_KM, DECK_TOP_M, MASS_END_KM, MASS_SPEC, SHELL_KM, TypeGrid, bandBlockMesh, blockCoverage, bridgeDecks, cardMesh, deckMesh, extendedRealToGame, massBlocks, massCells, placeFootprints, shellBlocks } from './bandblocks.ts';
+import { AREA_TYPES, AREA_TYPE_NAMES, BAND_SPEC, CARD_KM, DECK_TOP_M, MASS_END_KM, MASS_SPEC, SHELL_KM, TypeGrid, bandBlockMesh, blockCoverage, bridgeDecks, cardMesh, deckMesh, extendedRealToGame, massBlocks, massCells, placeFootprints, shellBlocks, sightCap } from './bandblocks.ts';
+import type { BandBlocksInput } from './bandblocks.ts';
 import type { Deck } from './bandblocks.ts';
 import { bucketRgb, colourBucket, emptyMesh } from './farlod.ts';
-import { bakeRim, rimMarks, rimSkip } from './rimbake.ts';
+import { bakeRim, rimMarks, rimSkip, sightLines } from './rimbake.ts';
 import { readRimModels, skylineRows } from '../sources/rimsources.ts';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
@@ -370,10 +371,13 @@ async function main(): Promise<void> {
       const tg = new TypeGrid(rx0, ry0, RC, Math.ceil((rx1 - rx0) / RC), Math.ceil((ry1 - ry0) / RC));
       const boxArea = (a: { box: number[] }): number => ((a.box[2] as number) - (a.box[0] as number)) * ((a.box[3] as number) - (a.box[1] as number));
       for (const a of [...areas].filter((q) => q.type).sort((p, q) => boxArea(q) - boxArea(p))) tg.fill(a.rings, a.type);
-      const bbIn = { frame, parts, polygon: edgeDoc.polygon, map: mapKeys, size, cell: SKY_CELL, groundY: skirtY };
       // (P2-1021) a rim mark's own footprints are the rim's: the band leaves them out (never drawn twice)
       const rows = skylineRows(ROOT);
       const marks = rimMarks(rows, readRimModels(ROOT, rows));
+      // (P2-1037) the sight corridors through the band to the marks from their named views
+      const sight = sightLines({ folder, frame, polygon: edgeDoc.polygon, r2g, baseY: (x, z) => edge(x, z).h }, marks, rows);
+      const bbIn: BandBlocksInput = { frame, parts, polygon: edgeDoc.polygon, map: mapKeys, size, cell: SKY_CELL, groundY: skirtY, ...(sight.length ? { cap: (x: number, z: number, h: number) => sightCap(sight, x, z, h) } : {}) };
+      for (const sl of sight) console.log(`band blocks: sight corridor ${sl.id} from ${sl.eye.map((v) => v.toFixed(1)).join(', ')} to ${sl.aim.map((v) => v.toFixed(1)).join(', ')}, ${sl.halfM.toFixed(0)} m half width at the mark`);
       const fps = placeFootprints(bbIn, buildings.map((bd) => {
         const c = bd.ring[0] as [number, number];
         return { ring: bd.ring, tags: bd.tags, type: tg.at(c) };
@@ -429,7 +433,7 @@ async function main(): Promise<void> {
           }
         }
         const cb = massBlocks(bbIn, mc, k, 'card');
-        if (cb) nCards += cardMesh(cards, cb, skirtY, cOrigin);
+        if (cb) nCards += cardMesh(cards, cb, skirtY, cOrigin, MASS_SPEC, bbIn.cap);
       }
       if (cards.idx.length > 0) {
         const bytes = encodeKFL1(cards, cOrigin);
@@ -450,7 +454,7 @@ async function main(): Promise<void> {
       for (const v of [...Object.values(types), ...Object.values(zones)]) v.m2 = Math.round(v.m2);
       bandBlocks = {
         _doc: 'P2-1020: the backdrop band blocks (tools/bake/lod/bandblocks.ts): the OSM footprints of the band through the warp, 0 to shellKm past the edge as shells per 250 m tile (band/), shellKm to cardKm as massing per 1 km cell (mass/), cardKm to massEndKm as impostor cards (band_cards.kfl); coverage of the footprint area per band part; the area type height table (a footprint with no height or levels takes it).',
-        shellKm: SHELL_KM, cardKm: CARD_KM, massEndKm: MASS_END_KM, footprintsRead: buildings.length, footprints: fps.length, heightFrom: from, zones, types,
+        shellKm: SHELL_KM, cardKm: CARD_KM, massEndKm: MASS_END_KM, sight: sight.map((q) => ({ id: q.id, eye: q.eye, aim: q.aim.map((v) => Math.round(v * 10) / 10), halfM: Math.round(q.halfM) })), footprintsRead: buildings.length, footprints: fps.length, heightFrom: from, zones, types,
         areaTypes: AREA_TYPES, coverage: cov2, bridges: { segments: decks.length, shell: decks.filter((d) => d.zone === 'shell').length, lengthM: Math.round(decks.reduce((a, d) => a + Math.hypot(d.b[0] - d.a[0], d.b[1] - d.a[1]), 0)) },
         totals: { shellTiles: Object.keys(bandShells).length, shellTris: sTris, shellBytes: sBytes, massCells: Object.keys(bandMass).length, massTris: mTris, massBytes: mBytes, cards: nCards, cardTris: bandCards?.tris ?? 0, cardBytes: bandCards?.bytes ?? 0 },
       };

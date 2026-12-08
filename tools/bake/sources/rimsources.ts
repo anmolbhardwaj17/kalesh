@@ -97,6 +97,9 @@ export interface SkylineRow {
   silhouette?: { from: 'parts' | 'buildings' | 'model'; withinM: number; fallbackM?: number; model?: string };
   seen_from: string;
   registry?: string;
+  /** (P2-1037) the views it must show from: a sight corridor through the band from each eye (world metres: the
+   * view's place, its ground plus its eye height) to the mark's foot plus aimM */
+  sight?: { view: string; eye: [number, number, number]; aimM: number }[];
 }
 
 /** A far mark's mesh (P2-1032): glTF space (x east, y up, z south, metres from the model's origin at its foot),

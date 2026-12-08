@@ -6,9 +6,11 @@ import { toWorld } from './band';
 import {
   AREA_TYPES, CARD_KM, MASS_END_KM, SHELL_KM, TypeGrid, areaTypeOfTags, bandBlockMesh, blockCoverage, cardMesh, extendedRealToGame, footprintHeight,
   massBlocks, massCells, pastEdgeKm, placeFootprints, shellBlocks, zoneOf, BAND_SPEC, MASS_SPEC, bridgeDecks, deckMesh, DECK_TOP_M,
+  SIGHT_PAD_M, sightCap,
 } from './bandblocks';
+import type { SightLine } from './bandblocks';
 import type { BandBlocksInput } from './bandblocks';
-import { decodeKFL1, emptyMesh, encodeKFL1 } from './farlod';
+import { Blocks, Grid, decodeKFL1, emptyMesh, encodeKFL1 } from './farlod';
 import { extendedGameToReal, ringParts } from './ring';
 import type { EdgeRing } from './ring';
 
@@ -215,5 +217,36 @@ describe('the river bridges past the edge (section 19.6)', () => {
     let top = -Infinity;
     for (let v = 1; v < m.pos.length; v += 3) top = Math.max(top, m.pos[v] as number);
     expect(top).toBeCloseTo(100 + DECK_TOP_M, 6);
+  });
+});
+
+describe('the sight corridors through the band (P2-1037)', () => {
+  // an eye 10 m over a 220 m ground at the origin, a mark's foot 1 km south (+z) at 210 m, 40 m wide each side
+  const line: SightLine = { id: 'mark:view', eye: [0, 230, 0], aim: [0, 210, 1000], halfM: 40 };
+  it('holds a block on the line under it by the pad, and leaves the band off the line, behind the eye and past the mark', () => {
+    expect(sightCap([line], 0, 500)).toBeCloseTo(220 - SIGHT_PAD_M, 6);
+    // the wedge widens from the pad at the eye to the mark's half width plus the pad at the mark
+    expect(sightCap([line], 25, 500)).toBeCloseTo(220 - SIGHT_PAD_M, 6);
+    expect(sightCap([line], 30, 500)).toBe(Infinity);
+    expect(sightCap([line], 45, 990)).toBeLessThan(220);
+    expect(sightCap([line], 0, -10)).toBe(Infinity);
+    expect(sightCap([line], 0, 1010)).toBe(Infinity);
+    // a card turns to the camera: its half width counts
+    expect(sightCap([line], 60, 500, 40)).toBeCloseTo(220 - SIGHT_PAD_M, 6);
+    expect(sightCap([], 0, 500)).toBe(Infinity);
+  });
+  it('the band blocks keep under the cap: a shell, a massing box and a card on the line are lowered or left out', () => {
+    const ground = (): number => 200;
+    const cap = (x: number, z: number, h: number): number => sightCap([{ id: 'k', eye: [0, 215, -2000], aim: [0, 200, 4000], halfM: 60 }], x, z, h);
+    const lineY = (z: number): number => 215 - (15 * (z + 2000)) / 6000 - SIGHT_PAD_M;
+    // a card at z 3000 on the line: its top held to the line under the pad, or none when that is under its foot
+    const bl = new Blocks(new Grid(-50, 2950, 20, 5, 5));
+    for (let q = 0; q < 25; q++) { bl.top[q] = 230; bl.bucket[q] = 0; }
+    const m = emptyMesh();
+    const nCap = cardMesh(m, bl, ground, [0, 0, 0], MASS_SPEC, cap);
+    const nFree = cardMesh(emptyMesh(), bl, ground, [0, 0, 0], MASS_SPEC);
+    expect(nFree).toBe(1);
+    if (lineY(3000) <= 200 - MASS_SPEC.sinkM + 1) expect(nCap).toBe(0);
+    else for (let i = 1; i < m.pos.length; i += 3) expect(m.pos[i] as number).toBeLessThanOrEqual(lineY(3000) + 1e-6);
   });
 });
