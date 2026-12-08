@@ -68,7 +68,7 @@ TCP on 127.0.0.1, newline-delimited JSON (one UTF-8 JSON object per line).
 
 Writes never block a frame (P1-040, `game/debug/debug_peer.gd`): each client has an out queue that the game hands to the socket only as fast as the socket takes it. A client that stops reading is not waited for: while more than 256 KB wait for it, its snapshots are skipped (the next one it gets carries every event since the last one it got, and the newest state), responses and the hello are still queued, and a client 64 MB behind is dropped. `harness/bin/godotsmoke.mjs` checks it with a client that never reads (no frame over 50 ms).
 
-Methods: `ping`, `state`, `clock`, `frames`, `input`, `perf`, `load`, `teleport`, `setCamera`, `timeScale`, `hold`, `events`, `hud`, `shot`, `quality`, `timeOfDay`, `bench`, `stream`, `vehicle`, `foot`, `city`, `traffic`, `gps`, `reel`, `fly`, `cine_play`, `quit`. Shapes are the ones in "Required" below, with these Godot details:
+Methods: `ping`, `state`, `clock`, `frames`, `input`, `perf`, `load`, `teleport`, `setCamera`, `timeScale`, `hold`, `events`, `hud`, `shot`, `quality`, `timeOfDay`, `bench`, `stream`, `vehicle`, `foot`, `city`, `traffic`, `gps`, `reel`, `fly`, `cine_play`, `mission`, `quit`. Shapes are the ones in "Required" below, with these Godot details:
 
 - `state()`: `{scene, level, milestone: null, player: {pos, heading, speed, grounded, mode, model, lead (P2-289: the lead the player plays, seated or on foot), vehicle (P2-289: the tune id of the vehicle driven, only while driving)}, camera: {pos, dir, fov, override}, hud, debugOverlay, quality, style, light, arch, lockstep, time, frame, world}`. `light` is the `--light` arg as given. `world` is null unless the scene streams a tile folder (the city scene, or `--tiles`): `{folder, bakeHash, indexTiles, tiles (live tiles), loaded: [ids of the live tiles], held (tiles in any state), heldBytes, queue: {reading, waiting, attach, dispose}, ready (the ring round the focus is attached), booted, burst, cap: {tiles, bytes}, errors (one line per refused tile), bad, totals: {read, live, gone, bad, readMsMax, readMsSum}, lastBurst: {ms, readMs, frames, jobMsMax, jobWorst: {tile, systems}} (P2-189: the last burst load, a jump, teleport or boot: wall ms until its ring was live, until its last tile was read and prepared, its frames, the longest tile job and that tile's prepare usec per system; {} before the first), triangles, colliderTriangles, colliderChunks, lanes, loadMs, spawn: {pin ("" for the old start near India Gate), name, lane, pos, heading, offM}, landmarks: {placed, far, fullDetailCap} (P2-006: the landmark file of the tile folder; all 0 and cap 2 when the folder has none), infra: {tiles, triangles, nodes} (P2-034: the infrastructure kits of the live tiles, `game/world/systems/infra.gd`; all 0 when the folder has no `infra.json`), plots: {tiles, triangles, vehicles, walls, nodes} (P2-038: the plot edges and parked vehicles of the live tiles, `game/world/systems/plot_dress.gd`, node names `Plots_<static|small|vehicles|paint>_<x>_<z>`; all 0 when the folder has no `plots.json` or it was made for another bake; P2-096 adds `parkedSkipped` (parked spots left empty: no model fitted at its real size) and `modelVehicles` (parked vehicles drawn from delivered models, MultiMesh nodes `Plots_parked_<model>_<band>_<x>_<z>`) and `bands: {close, near, mid, far, tiles, queue, passes}` (how many are in each camera distance band now)), vegetation: {tiles, trees, plants, nodes, bakeHash} (P2-037: the trees, shrubs, hedges and flower beds of the live tiles from `game/data/vegetation/`, `game/world/systems/vegetation.gd`, node names `Veg_<0 trees|1 shrubs|2 hedge and bed blocks>_<cell>_<x>_<z>`; bakeHash the tile set the planting was made on; all 0 for the test block or with no planting)}`. `time` is the day clock: `{hour (0..24), clock ("15:00"), rate (game hours per sim second), pinned, lookHour (the hour the current scene's light was built for, null with --style=none), light (the look's light id: a preset name, `time 17.75` when pinned or `clock 15.00` when running)}`.
 - `input(action, value)`: `throttle` and `steer` are composite (-1 to 1: negative presses `brake` or `steer_left`, positive `throttle` or `steer_right`). Any InputMap action name also works, with a strength 0 to 1 or a boolean. It goes through `Input.action_press`, the way a player's keys do.
@@ -228,6 +228,26 @@ Event types the harness reads when present: `checkpoint`, `objective_complete`, 
 | `note` | The grey "Saved" note `{shown, left, text}` or null before the first write. |
 
 Every write is also a `save:written` event `{kind, reason, ok, seq}`. Scenario `gp_save_autosave` drives it with real inputs.
+
+## Mission (P2-1065)
+
+`state().mission` is the running mission from the autoload `Missions` (`game/missions/mission_runner.gd` over the pure core `game/missions/mission_core.gd`; data `game/data/missions/<ID>.json`, schema `game/missions/mission_schema.gd`). `null` before the first mission of the run.
+
+| Field | Meaning |
+|---|---|
+| `id` | The mission id (`M01`, or a harness test mission: `CRS0` on the course, `DRV0` on the golden street). |
+| `state` | `idle`, `starting`, `running`, `failed`, `retrying` or `completed`. |
+| `goal` | The goal text key of the current objective (set on the first tick after the start). |
+| `objective`, `objectiveId`, `kind`, `objectives` | The objective index (0 is the first), its id and kind (`go_to`, `stop_at`, `board`, `ride_to`, `drop_off`, `escape`, `lose`, `talk`, `wait`) and the count. |
+| `timer` | Seconds left on the objective's timer, or null. |
+| `checkpoint`, `fails` | The last checkpoint reached (`start` at objective 1) and the fails there. |
+| `skip` | True when Skip checkpoint is offered (after the 3rd fail at one checkpoint). |
+| `done`, `medal`, `elapsedS`, `skipped` | Passed; the medal from the score rule; the time since the start (retries count); a skipped run has no medal and no best. |
+| `reason`, `flags` | The last fail's reason key; the mission flags (part of each checkpoint snapshot). |
+
+Hook `mission(cmd, ...)` (`game/debug/mission_routes.gd`; the shim has `debug.mission`): `mission('start', id)` takes a mission as a player takes it from its giver; `mission('state')`; `mission('retry' | 'restart' | 'skip' | 'quit')` are the fail card's and pause panel's choices. No position or flag writes.
+
+Events (GameEvents): `mission:start` `{id, lead, name}`, `mission:objective` `{objective, objectiveId, kind, goal, timer, marker}`, `mission:checkpoint` `{checkpoint, objective}`, `mission:fail` `{reason, checkpoint, fails, objective, skip}`, `mission:retry` `{checkpoint, objective, fails, restart?}`, `mission:skip` `{from, objective, fails}`, `mission:done` `{timeS, medal, best, paid, skipped}`, `mission:quit` `{from, paid: 0}`. A pass pays the reward once ever through the ledger, keeps the best time and medal in `progress.missions` and autosaves with reason `mission_<id>`. Scenario `gp_mission_core` drives it with real inputs.
 
 ## How each harness number is measured
 
