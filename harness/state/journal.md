@@ -3014,3 +3014,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-08 10:22 [P2-1043] start (attempt 1): Far landmarks seen from the roads: frame masses keep off landmark footprints, Qutub Minar from Aurobindo Marg, Cyber City back, the T3 tower and the Hanuman statue sourced [FORCED without a complete layout study (no zone): Far landmarks outside the pilot seen from roads; no playable zone]
 - 2026-12-08 10:22 [P2-1042] start (attempt 1): Wire mass round 3: bays along the street not across it, crossing tangle and slack loops, drops at sign height, a leaning cluttered pole, the box and the transformer, and an independent rescore
 - 2026-12-08 10:55 [P2-1044] added: Sight lines from named road views to the frame landmarks: Qutub from Aurobindo Marg, Cyber City from NH-48, then the photo sheet and the cost A/B (type landmark)
+- 2026-12-08 10:55 [P2-1044] tagged: lane world, look auto
