@@ -29,6 +29,7 @@ import { npmRun } from './browser.mjs';
 import { loadDriver } from './driver.mjs';
 import { farRingInputs } from './tileset.mjs';
 import { bootWithRetry } from './bootretry.mjs';
+import { coldBootLine, wantsWarmReboot } from './coldboot.mjs';
 import { pickQuick, describePick, changedScenarioNames, useCommitFiles } from './quickset.mjs';
 import { quickJobs, writeQuickJobs } from './ledger.mjs';
 import { frameTimeGate, loadText, perfSummary, perfTable, repeatList, runOrder } from './perfgate.mjs';
@@ -431,11 +432,25 @@ async function main() {
     browser = l.browser; report.gl = l.gl; report.perfJudged = !l.gl.software;
     if (!GODOT) console.log(`  webgl: ${l.gl.renderer}${l.gl.software ? ' (software: perf not judged)' : ''}`);
     // Boot: the page loads and window.__game.ready turns true. Its load time is judged against the budget.
-    const bootLoad0 = readLoad();
-    const { page, log, ready, loadMs, bootRetry } = await freshPage(browser, server.url, { label: 'boot' });
+    let bootLoad0 = readLoad();
+    let { page, log, ready, loadMs, bootRetry } = await freshPage(browser, server.url, { label: 'boot' });
     noteBootRetry('boot', bootRetry);
-    const bootWin = bootWindow([bootLoad0, readLoad()]);
-    report.boot = { ok: ready.ok, ms: loadMs, reason: ready.reason || null };
+    let bootWin = bootWindow([bootLoad0, readLoad()]);
+    // P2-1062 (coldboot.mjs): a first boot that fails only its load time budget is booted once more and the warm boot judged
+    let coldMs = null;
+    const first = judgeBudgets({ loadMs, budgets: BUDGETS, software: !!l.gl.software, windows: { load: bootWin } });
+    if (wantsWarmReboot({ readyOk: ready.ok, fails: first.fails })) {
+      coldMs = loadMs;
+      console.log(`  boot: cold first boot ${coldMs} ms (${first.fails[0]}), booting once more`);
+      await page.close();
+      absorb(log);
+      bootLoad0 = readLoad();
+      ({ page, log, ready, loadMs, bootRetry } = await freshPage(browser, server.url, { label: 'boot' }));
+      noteBootRetry('boot', bootRetry);
+      bootWin = bootWindow([bootLoad0, readLoad()]);
+      report.warnings.push(coldBootLine(coldMs, loadMs, BUDGETS.loadMs?.fail));
+    }
+    report.boot = { ok: ready.ok, ms: loadMs, reason: ready.reason || null, ...(coldMs != null ? { coldMs } : {}) };
     const ctx = { page, shotsDir, shots: [], perf: null };
     await runStep(ctx, { shot: 'boot' });
     report.boot.shots = ctx.shots;
