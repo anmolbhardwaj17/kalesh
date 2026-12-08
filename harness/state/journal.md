@@ -3059,3 +3059,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-08 14:34 [P2-1052] added: Signal mast with an arm and a second head; brighter lens and countdown glow; clamps, bolts and foot wear on road_sign and sign_post (type prop)
 - 2026-12-08 14:34 [P2-1052] tagged: lane blender, look auto
 - 2026-12-08 14:34 [P2-1052] tagged: lane blender, look true
+- 2026-12-08 14:49 [P2-1050] done: Pole repainted orange-yellow with 7 black bands (hue from the photo pole), head on clamps 10 cm off the pole, 0.24 m visors, lens bezels, cables into glands, hooded countdown; wear measured from photo (signal_median_add00). Intake PASS (1478/566/81 tris, 553 px/m). Sonnet reader round 2: LOCK OK at common; approved via intake lookdev; heroHeld. Full npm test green (vitest 3707, godot 725/0). Leftovers P2-1052.
