@@ -2986,3 +2986,10 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-08 07:30 [P2-1032] partial: The lotus cannot be seen from the owner's Barapullah view (the band's building wall hides it); petals read as a tall bud and the podium as a plain drum against the dated photo; no CC-BY model downloadable without an account (request model_lotus_temple_skyline), so both marks are Blender rebuilds from cited facts; Chhatarpur left out (no cited height or model). Forced: the backdrop chain is open in this lane (follow-up P2-1037, lane world)
 - 2026-12-08 07:32 [P2-555] start (attempt 1): The Yamuna outside the pilot: a rough water sheet in the channel
 - 2026-12-08 07:33 [P2-837] partial: Reader blocked at 10 m: cable load at the head far too light against photo add_01; wear weak at 3 m; transformer moved to its own kind; not taken in, code kind stays. Forced: the blender lane's chain is open (follow-up P2-840, lane blender)
+- 2026-12-08 07:33 [P2-840] start (attempt 1): Cables and boxes (B5 part 2): cable bundles that sag, ties, junction boxes and electric_box through the Blender path
+- 2026-12-08 08:06 [P2-1038] added: Yamuna water joins as one level: no step or seam at the pilot outline, a bank skirt, and the river cost measured (type look)
+- 2026-12-08 08:06 [P2-1038] tagged: lane world, look auto
+- 2026-12-08 08:06 [P2-555] partial: The sheet stands a median 1.49 m over the pilot water at the join (seam and step under the Vikas Marg bridge at 3 m); cost not measured (no quiet window); Kashmere Gate and exit views lost in haze; no board views for the river. Forced: the backdrop chain is open in this lane (follow-up P2-1038, lane world)
+- 2026-12-08 08:08 [P2-1038] start (attempt 1): Yamuna water joins as one level: no step or seam at the pilot outline, a bank skirt, and the river cost measured
+- 2026-12-08 08:35 [P2-1039] added: Delhi overhead wire mass as a street system: fat bundles, branching bays, drops to buildings and junk down the pole, proven on the CP trial street first (type prop)
+- 2026-12-08 08:35 [P2-1039] tagged: lane blender, look auto
