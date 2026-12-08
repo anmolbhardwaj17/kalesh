@@ -3228,3 +3228,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-09 02:29 [P2-1051] skipped: Flow reset 2026-12-09: on the refine register (harness/design/REFINE.md)
 - 2026-12-09 02:29 [P2-1053] skipped: Flow reset 2026-12-09: on the refine register (harness/design/REFINE.md)
 - 2026-12-09 02:29 [P2-1057] skipped: Flow reset 2026-12-09: on the refine register (harness/design/REFINE.md)
+- 2026-12-09 02:29 [P2-1046] skipped: Flow reset 2026-12-09: on the refine register (harness/design/REFINE.md)
