@@ -11,7 +11,8 @@
 //   game/world/tiles_frame/masses/<id>.json    m: [family, y0, y1, shade, x0, z0 .. x3, z3] tile metres (masses.ts)
 // The frame marks (game/data/frame_marks.json, P2-476: Qutb Minar, the Cyber City towers) keep their ground: no lot
 // is cut on a mark's clear ring, tower rings or footprint disc (markPads, P2-1043), and a mass that still touches one
-// is left out (counted as onMark).
+// is left out (counted as onMark). (P2-1044) No mass stands over a mark's sight line from its named road views
+// (markSightCap: counted as inSight), and a mark's crown holds the masses round it under its cap (crowned).
 // and harness/reports/map/masses_frame/summary.json (counts by family and district, built up tiles without masses,
 // the checks). Run: node tools/bake/areas/masses.mjs [--only <id,id>] [--dry] [--quiet]
 import fs from 'node:fs';
@@ -23,7 +24,7 @@ import { ZoneField } from './zonemap.ts';
 import { familyOfZone } from './families.ts';
 import { F_DECK, F_OPEN, F_ROAD, F_WALK, F_WATER, F_ZONE, FlagRaster, RingIndex, ringBox } from './space.ts';
 import { infillLots } from './infill.ts';
-import { markPads } from '../landmarks/framemarks.ts';
+import { markCrownCap, markPads, markSightCap } from '../landmarks/framemarks.ts';
 import { INTERIOR, MASSES, MASS_FAMILIES, convexOverlap, interiorLots, mainAngle, massDepth, massOfLot, massView, tileRecord } from './masses.ts';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
@@ -132,7 +133,12 @@ export async function buildFrameMasses(opts = {}) {
   const pads = landmarkRings(path.join(o.tiles, 'landmarks.json'));
   // (P2-1043) the frame marks' ground: flagged like a landmark pad, and a mass touching it is left out
   const marksFile = path.join(ROOT, 'game', 'data', 'frame_marks.json');
-  const markRings = fs.existsSync(marksFile) ? markPads(readJson(marksFile).marks ?? []) : [];
+  const markRows = fs.existsSync(marksFile) ? readJson(marksFile).marks ?? [] : [];
+  const markRings = markPads(markRows);
+  // (P2-1044) the sight corridors of the named road views and the crowns round the marks
+  const sightAt = markSightCap(markRows);
+  const crownAt = markCrownCap(markRows);
+  log(`${markRows.reduce((a, r) => a + (r.sight?.length ?? 0), 0)} sight corridors to the frame marks`);
   pads.push(...markRings);
   log(`${markRings.length} frame mark rings kept clear`);
   // the frame planting: a mass is never built over a tree or a bush
@@ -156,7 +162,7 @@ export async function buildFrameMasses(opts = {}) {
 
   const all = new RingIndex(32);
   const out = {};
-  const totals = { tiles: want.length, interior: 0, builtUp: 0, heritageOnly: 0, withMasses: 0, masses: 0, lots: 0, noGround: 0, plantsInside: 0, overlap: 0, onRoad: 0, onMark: 0, markRings: markRings.length, byFamily: {}, byDistrict: {}, floors: {}, heightMaxM: 0, builtUpBare: [] };
+  const totals = { tiles: want.length, interior: 0, builtUp: 0, heritageOnly: 0, withMasses: 0, masses: 0, lots: 0, noGround: 0, plantsInside: 0, overlap: 0, onRoad: 0, onMark: 0, inSight: 0, crowned: 0, markRings: markRings.length, byFamily: {}, byDistrict: {}, floors: {}, heightMaxM: 0, builtUpBare: [] };
   let done = 0;
   for (const id of want) {
     const [tx, tz] = id.split('_').map(Number);
@@ -278,16 +284,29 @@ export async function buildFrameMasses(opts = {}) {
         if (raster.at(x, z) & (F_ROAD | F_DECK)) onRoad = true;
       }
       if (onRoad) { totals.onRoad++; continue; }
-      // (P2-1043) no mass on a frame mark's ground: corners, edges and the inside sampled every 15 percent
+      // (P2-1043) no mass on a frame mark's ground: corners, edges and the inside sampled on an 8 by 8 grid (P2-1044: the old 15 percent steps never reached the far corners)
       let onMark = false;
       if (markMask) {
-        for (let u = 0; u <= 1.001 && !onMark; u += 0.15) for (let v = 0; v <= 1.001 && !onMark; v += 0.15) {
+        for (let i = 0; i <= 7 && !onMark; i++) for (let k = 0; k <= 7 && !onMark; k++) {
           const [p0, p1, , p3] = m.ring;
-          const uu = Math.min(u, 1); const vv = Math.min(v, 1);
+          const uu = i / 7; const vv = k / 7;
           if (markMask.at(p0.x + (p1.x - p0.x) * uu + (p3.x - p0.x) * vv, p0.z + (p1.z - p0.z) * uu + (p3.z - p0.z) * vv) === 1) onMark = true;
         }
       }
       if (onMark) { totals.onMark++; continue; }
+      // (P2-1044) a crown lowers a mass near its mark; a mass over a sight line (sampled like the mark's ground) is left out
+      const crown = crownAt(cx, cz);
+      if (m.y1 - m.y0 > crown) {
+        m.y1 = Math.round((m.y0 + crown) * 100) / 100;
+        totals.crowned++;
+      }
+      let inSight = false;
+      for (let i = 0; i <= 7 && !inSight; i++) for (let k = 0; k <= 7 && !inSight; k++) {
+        const [p0, p1, , p3] = m.ring;
+        const uu = i / 7; const vv = k / 7;
+        if (m.y1 > sightAt(p0.x + (p1.x - p0.x) * uu + (p3.x - p0.x) * vv, p0.z + (p1.z - p0.z) * uu + (p3.z - p0.z) * vv, 3)) inSight = true;
+      }
+      if (inSight) { totals.inSight++; continue; }
       all.add({ id: m.id, ring: m.ring, box: b });
       masses.push(m);
       totals.byFamily[fam] = (totals.byFamily[fam] ?? 0) + 1;
@@ -315,7 +334,7 @@ export async function buildFrameMasses(opts = {}) {
   const summary = { bakeHash: index.bakeHash, hash, seconds: Math.round((Date.now() - t0) / 100) / 10, ...totals, builtUpBareCount: totals.builtUpBare.length };
   const rep = path.join(ROOT, 'harness', 'reports', 'map', 'masses_frame');
   fs.mkdirSync(rep, { recursive: true });
-  log(`${totals.tiles} frame tiles: ${totals.builtUp} built up (${totals.heritageOnly} more of ruin parks only), ${totals.withMasses} with masses (${totals.builtUpBare.length} built up without); ${totals.masses} masses of ${totals.lots} lots (${totals.interior} lots of the interior fill, ${totals.noGround} no ground, ${totals.overlap} overlapping, ${totals.onRoad} on a road, ${totals.onMark} on a frame mark's ground); tallest ${totals.heightMaxM} m; ${totals.plantsInside} planted trees or bushes inside a mass (0 after npm run vegetation:frame)`);
+  log(`${totals.tiles} frame tiles: ${totals.builtUp} built up (${totals.heritageOnly} more of ruin parks only), ${totals.withMasses} with masses (${totals.builtUpBare.length} built up without); ${totals.masses} masses of ${totals.lots} lots (${totals.interior} lots of the interior fill, ${totals.noGround} no ground, ${totals.overlap} overlapping, ${totals.onRoad} on a road, ${totals.onMark} on a frame mark's ground, ${totals.inSight} over a mark's sight line, ${totals.crowned} lowered under a mark's crown); tallest ${totals.heightMaxM} m; ${totals.plantsInside} planted trees or bushes inside a mass (0 after npm run vegetation:frame)`);
   log(`by family ${JSON.stringify(totals.byFamily)}; by district ${JSON.stringify(totals.byDistrict)}`);
   log(`output hash ${hash} on frame bake ${index.bakeHash} in ${summary.seconds} s`);
   if (o.dry) return summary;

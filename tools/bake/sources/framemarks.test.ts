@@ -10,7 +10,7 @@ import { ringArea } from '../landmarks/framemarks.ts';
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..', '..', '..');
 
 type P2 = [number, number];
-interface OutRow { id: string; pos: number[]; heightM: number; radiusM: number; realKm: number[]; towers: { osm: string; ring: P2[]; heightM: number }[]; clear: P2[] | null }
+interface OutRow { id: string; pos: number[]; heightM: number; radiusM: number; realKm: number[]; towers: { osm: string; ring: P2[]; heightM: number }[]; clear: P2[] | null; sight?: { id: string; eye: number[]; aim: number[]; halfM: number }[] }
 interface SrcRow { id: string; height_m?: number; position: { lat: number; lon: number }; footprint: { radius_m?: number }; storey_m?: number; towers?: { osm: string; height_m?: number; levels?: number; area_m2: number }[]; clear?: { ring: P2[] } }
 
 const doc = JSON.parse(fs.readFileSync(path.join(ROOT, 'game/data/frame_marks.json'), 'utf8')) as { marks: OutRow[] };
@@ -61,6 +61,23 @@ describe('frame marks on disk (P2-476, P2-1043)', () => {
       // the most northern point of the ring has the least z
       const north = s.clear!.ring.reduce((a, p, i) => (p[0] > s.clear!.ring[a]![0] ? i : a), 0);
       expect(Math.min(...m.clear!.map((p) => p[1]))).toBeCloseTo(m.clear![north]![1], 3);
+    }
+  });
+  it('every road view of the frame_marks scenario has a sight corridor from its road point to its mark (P2-1044)', () => {
+    type View = { id: string; x: number; z: number; look: string; onRoad?: boolean };
+    const sc = JSON.parse(fs.readFileSync(path.join(ROOT, 'harness/verify/scenarios.json'), 'utf8')) as { scenarios: { name: string; steps: { params?: { views?: View[] } }[] }[] };
+    const views = sc.scenarios.find((q) => q.name === 'frame_marks')!.steps[0]!.params!.views!.filter((v) => v.onRoad);
+    expect(views.length).toBeGreaterThan(0);
+    for (const v of views) {
+      const m = doc.marks.find((k) => k.id === v.look)!;
+      const lines = (m.sight ?? []).filter((l) => Math.hypot(l.eye[0]! - v.x, l.eye[2]! - v.z) < 1);
+      expect(lines.length, `${v.id}: no corridor from ${v.x}, ${v.z}`).toBeGreaterThan(0);
+      // each line ends on the mark: its foot, or one of its towers' middles; it aims up the mark, never under its foot
+      for (const l of lines) {
+        const ends = m.towers.length ? m.towers.map((t) => [m.pos[0]! + t.ring.reduce((a, p) => a + p[0], 0) / t.ring.length, m.pos[2]! + t.ring.reduce((a, p) => a + p[1], 0) / t.ring.length]) : [[m.pos[0]!, m.pos[2]!]];
+        expect(Math.min(...ends.map((e) => Math.hypot(e[0]! - l.aim[0]!, e[1]! - l.aim[2]!)))).toBeLessThan(1);
+        expect(l.aim[1]!).toBeGreaterThan(m.pos[1]!);
+      }
     }
   });
 });

@@ -22,6 +22,7 @@ import { checkTrees, fillPerM2, planTrees } from './frametrees.ts';
 import { SPECIES, speciesOf } from './model.ts';
 import { geoToWorld } from '../geo/projection.ts';
 import { loadWarp } from '../bake/frame/warp.ts';
+import { markSightCap } from '../bake/landmarks/framemarks.ts';
 import { execFileSync } from 'node:child_process';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -256,6 +257,9 @@ export async function buildFrameVegetation(opts = {}) {
     return readJson(path.join(massDir, `${id}.json`)).m.map((m) => [0, 1, 2, 3].map((k) => [m[4 + 2 * k] + mx * SIZE, m[5 + 2 * k] + mz * SIZE]));
   };
   log(`${massIndex ? Object.values(massIndex.tiles).reduce((a, n) => a + n, 0) : 0} plain building masses read as buildings`);
+  // (P2-1044) the frame marks' sight corridors from their named road views: no tree or bush top over the line
+  const marksFile = path.join(ROOT, 'game', 'data', 'frame_marks.json');
+  const sightAt = markSightCap(fs.existsSync(marksFile) ? readJson(marksFile).marks ?? [] : []);
 
   // a few rows of parsed tiles kept (the tiles are walked row by row)
   const cache = new Map();
@@ -368,6 +372,11 @@ export async function buildFrameVegetation(opts = {}) {
     totals.treesDropped += t0n - tp.trees.length;
     for (const [k, v] of Object.entries(checkTrees(inp, tp.trees))) totals.checks[k] = (totals.checks[k] ?? 0) + v;
     for (const t of tp.trees) if (hard(t.x, t.y, t.z, 0.6)) totals.checks.treeExactOnHard++;
+    const ts0 = tp.trees.length;
+    const bs0 = plan.bushes.length;
+    tp.trees = tp.trees.filter((t) => t.y + t.h <= sightAt(t.x, t.z, t.r));
+    plan.bushes = plan.bushes.filter((b) => b.y + b.h <= sightAt(b.x, b.z, 0.5));
+    totals.inSight = (totals.inSight ?? 0) + ts0 - tp.trees.length + bs0 - plan.bushes.length;
     for (const [k, v] of Object.entries(tp.stats)) totals.treeStats[k] = (totals.treeStats[k] ?? 0) + v;
     if (tp.trees.length) {
       const near = new Map();
@@ -428,6 +437,7 @@ export async function buildFrameVegetation(opts = {}) {
     tilesPlanted: Object.keys(out).length,
     trees: totals.trees,
     treesDroppedByExactCheck: totals.treesDropped,
+    plantsOverSightLines: totals.inSight ?? 0,
     treesByDistrict: totals.byDistrict,
     treesBySpecies: totals.bySpecies,
     treeStats: totals.treeStats,
@@ -452,6 +462,7 @@ export async function buildFrameVegetation(opts = {}) {
   fs.writeFileSync(path.join(rep, 'summary.json'), JSON.stringify(summary, null, 1));
   log(`median planter line ${summary.planterLineM} m, planted ${summary.planterLinePlantedM} m (${(share * 100).toFixed(1)} percent)`);
   log(`roundabouts ${totals.roundaboutsPlanted} of ${totals.roundabouts} with beds; islands ${totals.islandsPlanted} of ${totals.islands}`);
+  log(`${totals.inSight ?? 0} trees and bushes left out over a frame mark's sight line (P2-1044)`);
   log(`trees ${totals.trees} (${JSON.stringify(totals.treeStats)}); by district ${JSON.stringify(totals.byDistrict)}; by species ${JSON.stringify(totals.bySpecies)}`);
   log(`checks ${JSON.stringify(totals.checks)}; ${totals.dropped} dropped by the exact check; kinds ${JSON.stringify(totals.byKind)}`);
   const bad = Object.entries(totals.checks).filter(([, v]) => v > 0);
