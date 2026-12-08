@@ -26,6 +26,8 @@ import type { BandInput, Frame } from './band.ts';
 import { readRingBridges, readRingBuildings, readRingRoads } from '../sources/ringbuildings.ts';
 import { buildLights, encodeKLT1 } from './lights.ts';
 import type { LightRoadIn } from './lights.ts';
+import { SurfaceIndex, addRoads, roadPieces, roadWidth } from './bandroads.ts';
+import type { BandRoad } from './bandroads.ts';
 import { AREA_TYPES, AREA_TYPE_NAMES, BAND_SPEC, CARD_KM, DECK_TOP_M, MASS_END_KM, MASS_SPEC, SHELL_KM, TypeGrid, bandBlockMesh, blockCoverage, bridgeDecks, cardMesh, deckMesh, extendedRealToGame, massBlocks, massCells, placeFootprints, shellBlocks } from './bandblocks.ts';
 import type { Deck } from './bandblocks.ts';
 import { bucketRgb, colourBucket, emptyMesh } from './farlod.ts';
@@ -251,6 +253,11 @@ async function main(): Promise<void> {
     const parts = ringParts(edgeDoc);
     const bin: BandInput = { frame, parts, polygon: edgeDoc.polygon, map: mapKeys, size, cell: SKY_CELL, classAt: (p) => cg.at(ext(p)) };
     const bc = bandCells(bin);
+    // (P2-1020) the warp's inverse past its data (real km to game km), for the band's OSM footprints and roads
+    const r2g = extendedRealToGame((p) => warp.realToGame(p), ext);
+    const ringRoads = readRingRoads(ROOT);
+    const bandGround = new Map<string, { m: FarMesh; origin: [number, number, number] }>();
+    const surf = new SurfaceIndex();
     for (const k of [...bc.cells.keys()].sort()) {
       const [cx, cz] = k.split('_').map(Number) as [number, number];
       const g = bc.cells.get(k) as Uint8Array;
@@ -258,8 +265,46 @@ async function main(): Promise<void> {
       for (let j = 0; j <= bc.per; j += bc.per / 4) for (let i = 0; i <= bc.per; i += bc.per / 4) lo = Math.min(lo, skirtY(cx * SKY_CELL + (i * SKY_CELL) / bc.per, cz * SKY_CELL + (j * SKY_CELL) / bc.per));
       const origin: [number, number, number] = [cx * SKY_CELL, Math.round(lo), cz * SKY_CELL];
       const fine = (x: number, z: number): boolean => touches(Math.floor(x / size), Math.floor(z / size));
-      writeSkirt(k, bandMesh(k, g, bc.per, SKY_CELL, fine, skirtY, origin), origin);
+      const m = bandMesh(k, g, bc.per, SKY_CELL, fine, skirtY, origin);
+      surf.add(m, origin);
+      bandGround.set(k, { m, origin });
     }
+    // (P2-1028) the band's main roads painted on its ground (ROAD_RULES.md 19.3): ribbons in the skirt cell meshes, no
+    // new draw; a piece on water is left out (a river bridge is the band blocks' deck)
+    const tr = Date.now();
+    const bandRoadsIn: BandRoad[] = [];
+    for (const rd of ringRoads) {
+      const cls = rd.tags.highway ?? (rd.tags.aeroway === 'runway' ? 'runway' : null);
+      if (!cls) continue;
+      const lanes = Number.parseInt(rd.tags.lanes ?? '', 10);
+      const oneway = rd.tags.oneway === 'yes' || cls === 'motorway' || cls.endsWith('_link');
+      bandRoadsIn.push({ line: rd.line.map((q) => toWorld(frame, r2g(q))), width: roadWidth(cls, Number.isFinite(lanes) ? lanes : null, oneway), cls, bridge: rd.tags.bridge !== undefined && rd.tags.bridge !== 'no' });
+    }
+    const keepRoad = (r: BandRoad, x: number, z: number): boolean => {
+      const c = drawnClass(bc, SKY_CELL, x, z);
+      return c !== 0 && c !== CLASS_WATER && !(r.bridge && c === CLASS_SAND);
+    };
+    const pieces = roadPieces(bandRoadsIn, keepRoad, SKY_CELL);
+    const roadStats = { roads: bandRoadsIn.length, pieces: 0, km: 0, tris: 0, cells: 0, byClass: {} as Record<string, number> };
+    for (const k of [...bandGround.keys()].sort()) {
+      const { m, origin } = bandGround.get(k) as { m: FarMesh; origin: [number, number, number] };
+      const ps = pieces.get(k) ?? [];
+      if (ps.length) {
+        roadStats.tris += addRoads(m, ps, (x, z) => surf.y(x, z), skirtY, origin);
+        roadStats.pieces += ps.length;
+        roadStats.cells++;
+        for (const p of ps) roadStats.km += Math.hypot(p.b[0] - p.a[0], p.b[1] - p.a[1]) / 1000;
+      }
+      writeSkirt(k, m, origin);
+    }
+    for (const r of bandRoadsIn) {
+      const ps = roadPieces([r], keepRoad, SKY_CELL);
+      let km = 0;
+      for (const l of ps.values()) for (const p of l) km += Math.hypot(p.b[0] - p.a[0], p.b[1] - p.a[1]) / 1000;
+      if (km > 0) roadStats.byClass[r.cls] = Math.round(((roadStats.byClass[r.cls] ?? 0) + km) * 10) / 10;
+    }
+    roadStats.km = Math.round(roadStats.km * 10) / 10;
+    console.log(`band roads: ${roadStats.km} km painted (${JSON.stringify(roadStats.byClass)}) as ${roadStats.pieces} pieces, ${roadStats.tris} triangles in ${roadStats.cells} of ${bandGround.size} skirt cells (no new draw) from ${bandRoadsIn.length} OSM roads; ${((Date.now() - tr) / 1000).toFixed(1)} s`);
     // the checks: coverage per part, the class against OSM at 500 points, the river at the edge, the warp past its data
     const cov = coverage(bin, bc);
     const cls = classSample(bin, bc, (p) => classOfAreas(ext(p), areas));
@@ -320,7 +365,6 @@ async function main(): Promise<void> {
     // (P2-1020) the band's blocks from the OSM footprints, through the warp's inverse (held shift past its data)
     {
       const tk = Date.now();
-      const r2g = extendedRealToGame((p) => warp.realToGame(p), ext);
       const { buildings } = readRingBuildings(ROOT);
       // the area types over the areas' real box, 25 m, the big areas first (a smaller one inside wins)
       const tg = new TypeGrid(rx0, ry0, RC, Math.ceil((rx1 - rx0) / RC), Math.ceil((ry1 - ry0) / RC));
@@ -428,7 +472,7 @@ async function main(): Promise<void> {
       const tl = Date.now();
       const roadsIn: LightRoadIn[] = [];
       let seed = 1;
-      for (const rd of readRingRoads(ROOT)) {
+      for (const rd of ringRoads) {
         const cls = rd.tags.highway;
         if (!cls) continue;
         const line = rd.line.map((q) => toWorld(frame, r2g(q)));
@@ -452,7 +496,7 @@ async function main(): Promise<void> {
     }
     band = {
       _doc: 'P2-1019: the backdrop band of edge.json ring (tools/bake/lod/band.ts, ring.ts): per part the ring area, the share of it a skirt cell or a map tile covers and the worst corner past the outer rim; the class at 500 fixed points against OSM; the river along the map edge (metres of boundary); the warp past its data (held shift along rays from India Gate) and its smallest Jacobian determinant.',
-      areas: areas.length, classCells50m: counts, coverage: cov, classSample: cls, river,
+      areas: areas.length, classCells50m: counts, coverage: cov, classSample: cls, river, roads: roadStats,
       warp: { samples: past.length, pastWarpData: pastWarp, minDet: Math.round(fold.minDet * 1000) / 1000, at: fold.at },
     };
     for (const c of cov) console.log(`band coverage: ${c.part}: ${c.km2} km2, skirt ${c.skirtPct}%, map tiles ${c.mapPct}%, gap ${c.gapPct}%, worst corner ${c.overMaxM} m past the rim, ${c.overPast250} past 250 m`);

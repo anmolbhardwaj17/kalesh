@@ -24,6 +24,13 @@
 ##                      "read" takes the white frame and sets black again: a pixel that differs between the two black
 ##                      frames is motion (foliage in the wind), left out of `below` and counted in `moved`, and a lone pixel
 ##                      with no background pixel beside it is capture noise, counted in `lone`.
+##                      (P2-1028) {skyhole: "read", dump: "/abs.png"} also saves the white frame with the counted
+##                      pixels in magenta and the horizon row in red; {minBlob: n} adds `largest` (the biggest
+##                      8-connected patch of counted pixels) and `patch` (the pixels in patches of n or more).
+##   {bandblocks: bool}  (P2-1028) shows or hides the band's shells, massing and cards in place (the cost A/B in one
+##                      run, scenario far_bandblocks_ab): {bandblocks, nodes}.
+##   {rays: [[ax, ay, az, bx, by, bz], ...]}  (P2-1028) physics rays against every collider, each answering
+##                      [hit, distance, x, y, z]: a script's camera pose kept out of walls and embankments. Read only.
 ##   {edgeluma: [[xi, yi, zi, xo, yo, zo], ...], r: 4}  (P2-1019) the ground's tone across the map edge: each pair of
 ##                      world points (just inside and just outside the edge) projected into the last frame, the mean
 ##                      Rec. 709 luma (0 to 1 of the sRGB bytes) of a (2r + 1) square round each, pairs with a point
@@ -65,10 +72,26 @@ static func run(city: Node, o: Dictionary) -> Dictionary:
 		if far == null:
 			return {"ok": false, "error": "city(lod): no far ring in this world (bake it: node tools/bake/lod/build.ts)"}
 		far.visible = bool(o.far)
+	if o.has("bandblocks"):
+		# (P2-1028) shows or hides the band's shells, massing and cards in place: their cost A/B in one run
+		if far == null:
+			return {"ok": false, "error": "city(lod, bandblocks): no far ring in this world"}
+		var n := 0
+		var nodes: Array = []
+		nodes.append_array((far.get("band") as Dictionary).values())
+		nodes.append_array((far.get("mass") as Dictionary).values())
+		nodes.append(far.get("cards"))
+		for mi: Variant in nodes:
+			if mi is Node3D:
+				(mi as Node3D).visible = bool(o.bandblocks)
+				n += 1
+		return {"ok": true, "result": {"bandblocks": bool(o.bandblocks), "nodes": n}}
 	if o.has("watch"):
 		return _set_watch(city, o)
 	if o.has("skyhole"):
-		return _skyhole(city, str(o.skyhole))
+		return _skyhole(city, str(o.skyhole), str(o.get("dump", "")), int(o.get("minBlob", 0)))
+	if o.has("rays"):
+		return _rays(city, o.rays as Array)
 	if o.has("edgeluma"):
 		return _edge_luma(city, o.edgeluma as Array, int(o.get("r", 4)))
 	if o.has("bandview"):
@@ -254,7 +277,25 @@ static func _watch_tick(city: Node, w: Dictionary) -> void:
 static var _hole := {}
 
 
-static func _skyhole(city: Node, step: String) -> Dictionary:
+## (P2-1028) physics rays for a script's camera pose: each [ax, ay, az, bx, by, bz] (world metres) answers
+## [hit (0 or 1), distance from a, hit x, y, z] against every collider; read only.
+static func _rays(city: Node, list: Array) -> Dictionary:
+	var space: PhysicsDirectSpaceState3D = (city as Node3D).get_world_3d().direct_space_state
+	var out := []
+	for r: Variant in list:
+		var q: Array = r as Array
+		var a := Vector3(float(q[0]), float(q[1]), float(q[2]))
+		var b := Vector3(float(q[3]), float(q[4]), float(q[5]))
+		var hit := space.intersect_ray(PhysicsRayQueryParameters3D.create(a, b))
+		if hit.is_empty():
+			out.append([0, -1.0, 0.0, 0.0, 0.0])
+		else:
+			var p: Vector3 = hit.position
+			out.append([1, snappedf(a.distance_to(p), 0.01), snappedf(p.x, 0.01), snappedf(p.y, 0.01), snappedf(p.z, 0.01)])
+	return {"ok": true, "result": out}
+
+
+static func _skyhole(city: Node, step: String, dump: String = "", min_blob: int = 0) -> Dictionary:
 	var vp := city.get_viewport()
 	var cam := vp.get_camera_3d()
 	if cam == null:
@@ -355,7 +396,51 @@ static func _skyhole(city: Node, step: String) -> Dictionary:
 			for x in w:
 				if cols[x] > cols[worst]:
 					worst = x
-			return {"ok": true, "result": {"below": below, "moved": moved, "lone": lone, "rows": rows.size(), "firstRow": rows.keys().min() if not rows.is_empty() else -1,
+			# (P2-1028) the counted pixels as patches (8-connected): `largest` and `patch` (the pixels in patches of
+			# min_blob or more; a hole in the world is a patch, a speck of 1 to 4 pixels on a near edge is the raster)
+			var largest := 0
+			var patch := 0
+			if min_blob > 0:
+				var seen := PackedByteArray()
+				seen.resize(w * h)
+				for i0 in range(y0 * w, h * w):
+					if mask[i0] == 0 or seen[i0] == 1:
+						continue
+					var stack := PackedInt32Array([i0])
+					seen[i0] = 1
+					var n := 0
+					while not stack.is_empty():
+						var k := stack[stack.size() - 1]
+						stack.remove_at(stack.size() - 1)
+						n += 1
+						var kx := k % w
+						var ky := k / w
+						for dy in range(-1, 2):
+							for dx in range(-1, 2):
+								var xx := kx + dx
+								var yy := ky + dy
+								if xx < 0 or yy < y0 or xx >= w or yy >= h:
+									continue
+								var kk := yy * w + xx
+								if mask[kk] == 1 and seen[kk] == 0:
+									seen[kk] = 1
+									stack.append(kk)
+					largest = maxi(largest, n)
+					if n >= min_blob:
+						patch += n
+			# (P2-1028) {dump: absolute png path}: the white frame with the counted pixels in magenta, the moved and
+			# lone ones in cyan and the horizon row in red, to name the source of a count
+			if dump != "":
+				var img := b.duplicate() as Image
+				for y in range(y0, h):
+					for x in w:
+						if mask[y * w + x] == 1:
+							img.set_pixel(x, y, Color(1, 0, 1))
+				if hy >= 0.0 and int(hy) < h:
+					for x in range(0, w, 4):
+						img.set_pixel(x, int(hy), Color(1, 0, 0))
+				img.save_png(dump)
+			return {"ok": true, "result": {"below": below, "moved": moved, "lone": lone, "largest": largest, "patch": patch, "rows": rows.size(), "firstRow": rows.keys().min() if not rows.is_empty() else -1,
 				"horizonY": snappedf(hy, 0.1), "width": w, "height": h, "worstColumn": [worst, cols[worst] if w > 0 else 0],
 				"camera": [snappedf(cam.global_position.x, 0.1), snappedf(cam.global_position.y, 0.1), snappedf(cam.global_position.z, 0.1)], "far": cam.far}}
 	return {"ok": false, "error": "city(lod, skyhole): step a, b or read"}

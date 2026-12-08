@@ -1439,6 +1439,15 @@ Decision: the intake writes a Blender-made model as `<kind>_baked.glb` next to t
 ## 2026-12-08 The far ground grid fills its voids from the nearest height, not the mean (P2-1023)
 - tools/bake/lod/farlod.ts Ground.fill: cells past its 8 averaging rings now take the nearest filled height (a breadth-first walk) instead of the folder's mean. Why: the backdrop band reads its edge heights there; with the mean it stood up to 16 m over or under the map's end at the edge places (seams, floating lamps, the highway past the Gurugram toll hidden). Only void cells change; cells with a surface keep their height. Needs npm run farlod:city after a tile bake as before.
 
+## 2026-12-08 Two builders at a time (mode switch)
+- Anmol 2026-12-08: "are there things we are run in parallel , idm using 2 builders at a time ritgh now". ONE BUILDER AT A TIME is off; TWO BUILDERS AT A TIME is on: the world lane in the main checkout (P2-1028 running) and the Blender lane in .worktrees/blender (P2-1011 next). Why the Blender lane: it works in its own checkout on asset files (Blender sources, the prop library) that the backdrop and world tasks never touch, and it is the next lane in the goal order. The CP trial stays paused.
+
+## 2026-12-08 Band roads are ribbons in the skirt cells; the band blocks cost is measured in one run (P2-1028)
+- The band's main roads and runways past the edge (ROAD_RULES.md 19.3 "roads painted on the ground") are drawn as flat ribbons added to the mesh of the skirt cell their piece lies in (tools/bake/lod/bandroads.ts), 0.5 m over that cell's own triangles, in the far tiles' road tone. Why: one draw per skirt cell stays (the rule's cost line); a 50 m class raster cell is too coarse for a 7 to 24 m road; ribbons follow the line.
+- The band blocks cost is the median of 3 alternating pairs in one game run, band blocks shown and hidden in place (city('lod', {bandblocks}), scenario far_bandblocks_ab). Why: the two-run A/B (far_bandblocks_cost less _off) compared runs whose whole frame differed by up to 12 ms and swung from -12.5 to +13.2 ms on 2026-12-08; it cannot judge a 0.35 ms line. The two-run scenarios stay for history.
+
+## 2026-12-08 Band blocks cost at edge_east_bund accepted at about 0.4 ms (P2-1028)
+- P2-1028 measured the band blocks in one run (shown and hidden in place, 3 alternating pairs, median) in quiet windows: exit_x1 under the 0.35 ms line in all runs; edge_east_bund eye 0.21, 0.43, 0.40 ms and air 0.38 ms. Accepted: 0.05 ms over a 0.35 line is under 1 percent of the 10 ms p95 warn line, the whole band stays under 0.5 ms in P2-1023's A/B, and a third round on the same number would break the two-round rule. A cost pass later may cut the bund's blocks (10 calls, 36k tris).
 ## 2026-12-08 Lamps part 2 (P2-1011)
 - A ceiling fitting has its own pivot class (top at y 0 on the ceiling face, centred), not a fake ground pivot. Why: the CP kit will hang it under cp_colonnade_bay at the kind's MOUNT_Y.
 - Printed plates are baked into the albedo from the code kind's picture, so wear runs over them. Why: a baked slot draws only the baked albedo.
