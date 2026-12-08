@@ -3081,3 +3081,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-08 16:10 [P2-960] start (attempt 1): People ring: walkers on footpaths by area class round the player (W10)
 - 2026-12-08 16:11 [P2-960] blocked: started out of order: waits for P2-1016 (owner goal order)
 - 2026-12-08 16:11 [P2-960] unblocked
+- 2026-12-08 16:11 [P2-960] deps now: P2-824, P2-958, P2-1016
