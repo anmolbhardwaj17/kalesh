@@ -1,5 +1,5 @@
 {
-  "_doc": "Far landmark stand-ins of the frame stage (P2-476, STAGE4_GREY_TEST.md 'Landmarks'): registry rows for landmarks that stand inside the whole map's frame but outside the pilot. Each row: the real place (lat, lon and its source), a cited height, the footprint (radius or OSM rings), the Blender script that builds its model (tools/assets/blender_models/<model>.py, levels <id>_LOD0 and <id>_far) and the far silhouette of the pilot file it replaces (`replaces`, left out of the far list so nothing draws twice). node tools/bake/sources/framemarks.ts carries each through the layout warp (harness/design/map/roads/warp.json) onto the frame ground and writes game/data/frame_marks.json. `left_out` lists the landmarks of the task with no stand-in yet and the search that found no model or no facts to build one from (owner 2026-12-08 after the Lotus Temple: no lump ships).",
+  "_doc": "Far landmark stand-ins of the frame stage (P2-476, STAGE4_GREY_TEST.md 'Landmarks'): registry rows for landmarks that stand inside the whole map's frame but outside the pilot. Each row: the real place (lat, lon and its source), a cited height, the footprint (radius or OSM rings), the clear ground round it where no frame mass stands (`clear`, a [lat, lon] ring, P2-1043), the Blender script that builds its model (tools/assets/blender_models/<model>.py, levels <id>_LOD0 and <id>_far) and the far silhouette of the pilot file it replaces (`replaces`, left out of the far list so nothing draws twice). node tools/bake/sources/framemarks.ts carries each through the layout warp (harness/design/map/roads/warp.json) onto the frame ground and writes game/data/frame_marks.json. `left_out` lists the landmarks of the task with no stand-in yet and the search that found no model or no facts to build one from (owner 2026-12-08 after the Lotus Temple: no lump ships).",
   "marks": [
     {
       "id": "qutub_minar",
@@ -17,6 +17,103 @@
         "radius_m": 7.16,
         "from": "en.wikipedia base diameter 14.32 m; OSM way/369140381 measures 14.2 m"
       },
+      "clear": {
+        "from": "OSM way/818709474 'Qutub Minar Complex' (ref:whc 233, the UNESCO World Heritage site boundary; rim_box extract of 2026-12-04), [lat, lon] with the first point repeated: the complex is lawns, ruins and the mosque, so no frame mass stands on it (P2-1043)",
+        "ring": [
+          [
+            28.5239631,
+            77.1834537
+          ],
+          [
+            28.5237462,
+            77.1838148
+          ],
+          [
+            28.5233614,
+            77.1847505
+          ],
+          [
+            28.5231134,
+            77.1853806
+          ],
+          [
+            28.5231484,
+            77.1869833
+          ],
+          [
+            28.5232742,
+            77.1874294
+          ],
+          [
+            28.5236289,
+            77.1875833
+          ],
+          [
+            28.5243682,
+            77.1883159
+          ],
+          [
+            28.5248214,
+            77.1879418
+          ],
+          [
+            28.5255078,
+            77.1871714
+          ],
+          [
+            28.5262568,
+            77.1871126
+          ],
+          [
+            28.5263261,
+            77.1870914
+          ],
+          [
+            28.5263726,
+            77.1870663
+          ],
+          [
+            28.5264289,
+            77.1870047
+          ],
+          [
+            28.5264465,
+            77.1869509
+          ],
+          [
+            28.5263701,
+            77.1861261
+          ],
+          [
+            28.526335,
+            77.1855359
+          ],
+          [
+            28.5262914,
+            77.1847644
+          ],
+          [
+            28.5262303,
+            77.1844527
+          ],
+          [
+            28.5260805,
+            77.1843662
+          ],
+          [
+            28.524749,
+            77.1844768
+          ],
+          [
+            28.524644,
+            77.1843099
+          ],
+          [
+            28.524371,
+            77.1837697
+          ]
+        ]
+      },
       "model": "qutub_minar",
       "replaces": "qutub_minar",
       "views": [
@@ -25,9 +122,7 @@
           "note": "Aurobindo Marg ends on Qutub Minar (STAGE1_OVERVIEW.md compass line 6)"
         }
       ]
-    }
-  ],
-  "left_out": [
+    },
     {
       "id": "cyber_city_towers",
       "name": "DLF Cyber City towers",
@@ -43,30 +138,34 @@
           "osm": "way/121362984",
           "name": "DLF Gateway Tower",
           "height_m": 60,
-          "height_source": "OSM height=60 (16 levels)"
+          "height_source": "OSM height=60 (16 levels)",
+          "area_m2": 770
         },
         {
           "osm": "way/143049064",
           "name": "DLF Building 5 (Epitome)",
           "levels": 22,
-          "height_source": "OSM building:levels=22 at 3.75 m a storey"
+          "height_source": "OSM building:levels=22 at 3.75 m a storey",
+          "area_m2": 13484
         },
         {
           "osm": "way/225718573",
           "name": "DLF Building 14",
           "levels": 17,
-          "height_source": "OSM building:levels=17 at 3.75 m a storey"
+          "height_source": "OSM building:levels=17 at 3.75 m a storey",
+          "area_m2": 15417
         },
         {
           "osm": "way/318947538",
           "name": "DLF Building 6",
           "levels": 15,
-          "height_source": "OSM building:levels=15 at 3.75 m a storey"
+          "height_source": "OSM building:levels=15 at 3.75 m a storey",
+          "area_m2": 6225
         }
       ],
       "storey_m": 3.75,
       "footprint": {
-        "from": "the OSM building rings of the towers (data/frame/derived/rim_osm.geojsonseq)"
+        "from": "the OSM building rings of the towers (data/frame/derived/rim_osm.geojsonseq); area_m2 per tower is its OSM ring's area in real metres (P2-1043), and the game ring keeps it (the ring follows its warped middle rigidly)"
       },
       "model": "cyber_city_towers",
       "replaces": null,
@@ -76,8 +175,10 @@
           "note": "NH-48 runs at the Cyber City towers (STAGE1_OVERVIEW.md compass line 7)"
         }
       ],
-      "why": "Built and shot in P2-476 (tools/assets/blender_models/cyber_city_towers.py from these OSM rings, 5,604 triangles near, 220 far) and taken out again: the frame masses (P2-475) already stand generic towers of 60 to 90 m over the same lots, so the four OSM towers stood inside them and read as more of the same grey prisms from NH-48. Comes back when masses.mjs keeps off frame mark footprints (pads from game/data/frame_marks.json) and the glass and crown read in the look."
-    },
+      "history": "P2-476 built it and took it out (the P2-475 frame masses stood generic towers over the same lots, so the four OSM towers stood inside them); back in P2-1043 once masses.mjs keeps off the tower rings grown by MARK_PAD_M (tools/bake/landmarks/framemarks.ts markPads)."
+    }
+  ],
+  "left_out": [
     {
       "id": "hanuman_statue",
       "name": "Sankat Mochan Dham Hanuman statue, Jhandewalan",
@@ -87,7 +188,7 @@
         "from": "en.wikipedia 'List of tallest Hindu deity statues' (33 m, 108 ft, Karol Bagh); bhaktibharat.com gives 28.64497, 77.19801"
       },
       "height_m": 33,
-      "why": "A deity figure cannot be a box or a lathe, and a rough figure breaks the respect rule. Searched 2026-12-08: OSM has no object for it (rim_box extract, Jhandewalan within 200 m: artwork nodes are the Jhandewalan Extension Park statue and Ambedkar); no CC0 or CC-BY model downloadable without the owner's Sketchfab account; Poly Haven has no statues of deities. Needs a sourced model or a Blender sculpt in the Blender lane, judged on look-dev first."
+      "why": "A deity figure cannot be a box or a lathe, and a rough figure breaks the respect rule. Searched 2026-12-08: OSM has no object for it (rim_box extract, Jhandewalan within 200 m: artwork nodes are the Jhandewalan Extension Park statue and Ambedkar); no CC0 or CC-BY model downloadable without the owner's Sketchfab account; Poly Haven has no statues of deities. Needs a sourced model or a Blender sculpt in the Blender lane, judged on look-dev first. Searched again 2026-12-08 (P2-1043): Sketchfab downloadable CC-BY 'hanuman statue' gives 18 models, none of this figure (the standing Jhandewalan figure with its open chest): AI generated ones (Rodin Gen-1 cfba9936, dffcae17, 27aee59e, a069040e, 4ba7a761; Meshy ab2ab155; b2d359f3), wood carvings (Vijay_Kumar_Saini c19b89ae, 27d516b3, 42c91b55), a French standing stone (0975abac), a seated murti (692bf92d), a statuette scan (5fc1bad5); Poly Haven models have no deity statue. A generic or AI figure standing for a named temple's deity breaks the respect rule and 'famous places keep their own style', so no request is registered for one. Comes back with a scan or a sculpt of this figure judged on a look-dev sheet (Blender lane)."
     },
     {
       "id": "t3_control_tower",
@@ -95,10 +196,10 @@
       "position": {
         "lat": null,
         "lon": null,
-        "from": "no cited place: the 2016 to 2020 reports (Business Standard 2016-07-27, Indian Infrastructure 2016-08-01, Zee Business 2020) give 102 m and 'adjacent to the present ATC tower' only; OSM's airport extract has the Air Traffic Services building (way/103173012, 3 levels) and no tower"
+        "from": "no cited place: the 2016 to 2020 reports (Business Standard 2016-07-27, Indian Infrastructure 2016-08-01, Zee Business 2020) give 102 m and 'adjacent to the present ATC tower' only; OSM's airport extract has the Air Traffic Services building (way/103173012, 3 levels) and no tower; 2026-12-08 (P2-1043): data/frame/derived/aeroway.geojsonseq has two OSM objects named 'Delhi IGI tower' (aeroway=tower, tower:type=aircraft_control, building:levels=5, no height): a round one of about 20 m across at 28.55612, 77.09238 and a six-sided one of about 15 m at 28.55823, 77.09425, about 280 m apart. One is the 1999 tower (about 60 m) and one the 102 m tower 'adjacent to the present ATC tower' (Deccan Herald, Business Standard 2016-07-28), but no source says which"
       },
       "height_m": 102,
-      "why": "No cited position and no photo-checked shape yet: a guessed place or a guessed crown would be the lump the owner rejected. Needs its place from a dated aerial or a cited coordinate and its form from dated photos."
+      "why": "No cited position for the 102 m tower: OSM has two candidates 280 m apart with no height and no source telling the old 60 m tower from the new one, and no dated photo found (web search 2026-12-08: news reports give the height and the cost, no picture of the shaft and cab). A guessed pick or a guessed crown would be the lump the owner rejected. Comes back with a dated photo or aerial that tells the two apart and shows the shaft and cab."
     }
   ]
 }
