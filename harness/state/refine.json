@@ -543,7 +543,11 @@
       "where": "game/missions/world_adapter.gd",
       "what": "restore() only puts back vehicle pose and health; on-foot mode, actors and left_area come with GP-3",
       "from": "P2-1065",
-      "state": "open"
+      "state": "closed",
+      "closed": {
+        "at": "2026-12-08T23:40:47.121Z",
+        "by": "P2-1066"
+      }
     },
     {
       "id": "R-046",

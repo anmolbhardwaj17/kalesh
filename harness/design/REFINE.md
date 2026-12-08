@@ -2,7 +2,7 @@
 
 Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows: 51 (open 50, closed 1). Open by sev: car 12, 10m 13, 3m 6, perf 7, check 12.
+Rows: 51 (open 49, closed 2). Open by sev: car 12, 10m 13, 3m 6, perf 7, check 11.
 
 ## How to use it
 
@@ -19,7 +19,7 @@ None: no system has 2 open rows of one class.
 
 ## Open rows by system
 
-- missions: 5 (10m 2, check 3)
+- missions: 4 (10m 2, check 2)
 - backdrop band: 3 (car 2, perf 1)
 - people ring: 3 (10m 2, perf 1)
 - save: 3 (car 1, check 2)
@@ -55,7 +55,7 @@ None: no system has 2 open rows of one class.
 - wires (Blender): 1 (10m 1)
 - Yamuna: 1 (10m 1)
 
-## Open rows (50)
+## Open rows (49)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
@@ -102,7 +102,6 @@ None: no system has 2 open rows of one class.
 | R-042 | 12-09 | self | route guidance | missing | car | HUD | Turn card: HUD.md route guidance turn card, not in the gameplay track | GAMEPLAY_TRACK 9.5 |
 | R-043 | 12-09 | self | HUD look pass | look | 10m | HUD | HUD look to Q1 B: the louder, filmi look the owner chose on 2026-11-11 (P3-002) | decisions_archive "HUD answers (P1-003)" |
 | R-044 | 12-08 | self | harness task tool | - | check | task.mjs refine | refine add with a pipe inside the text needs the flag form; the row string cannot carry one | P2-1078 |
-| R-045 | 12-08 | self | missions | - | check | game/missions/world_adapter.gd | restore() only puts back vehicle pose and health; on-foot mode, actors and left_area come with GP-3 | P2-1065 |
 | R-046 | 12-08 | self | debug | - | check | game/debug/debug_server.gd | 613 lines, over the 600 module size tripwire; split the probe table out | P2-1065 |
 | R-047 | 12-08 | self | missions | - | 10m | mission_runner.gd marker | grey translucent column is a placeholder world marker; Saved note shows the raw reason mission crs0 | P2-1065 |
 | R-048 | 12-08 | self | harness | - | check | mergecheck | a replay whose sha equals HEAD overwrites the normal run's <sha>.json report | P2-1080 |
@@ -110,11 +109,12 @@ None: no system has 2 open rows of one class.
 | R-050 | 12-08 | self | missions | - | check | world_adapter restore | health restore not shown in play (never damaged before retry); platform car dents not restored | P2-1066 |
 | R-051 | 12-08 | self | missions | - | check | DRV0 parked_car | actor restore not shown in play (never moved or destroyed) | P2-1066 |
 
-## Closed rows (1)
+## Closed rows (2)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From | Closed |
 |---|---|---|---|---|---|---|---|---|---|
 | R-008 | 12-08 | self | frame masses | overlap | car | 942 frame tiles | Masses overlap each other: 29 percent of bay columns stand in a neighbour mass (masses.ts) | P2-959, P2-1063 | 12-09 by orchestrator: a scan of all 121,045 frame masses found 0 pairs overlapping more than 5 cm; they touch along party walls; kit_recipe.gd clearance handles it |
+| R-045 | 12-08 | self | missions | - | check | game/missions/world_adapter.gd | restore() only puts back vehicle pose and health; on-foot mode, actors and left_area come with GP-3 | P2-1065 | 12-08 by P2-1066 |
 
 ## Notes
 
