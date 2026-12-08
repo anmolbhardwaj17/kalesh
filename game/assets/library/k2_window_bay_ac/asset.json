@@ -1,0 +1,41 @@
+{
+  "kind": "k2_window_bay_ac",
+  "class": "hard_surface",
+  "original": "k2_window_bay_ac.glb",
+  "state": "candidate",
+  "stateReason": "passed the intake; an asset is approved only after a critic or the judge scores it in place",
+  "source": "blender_model",
+  "licence": "own work (project)",
+  "sourceUrl": null,
+  "files": [
+    "game/assets/library/k2_window_bay_ac/k2_window_bay_ac_baked.glb",
+    "game/assets/library/k2_window_bay_ac/k2_window_bay_ac_albedo_new.webp",
+    "game/assets/library/k2_window_bay_ac/k2_window_bay_ac_roughness_new.webp",
+    "game/assets/library/k2_window_bay_ac/k2_window_bay_ac_albedo_used.webp",
+    "game/assets/library/k2_window_bay_ac/k2_window_bay_ac_roughness_used.webp",
+    "game/assets/library/k2_window_bay_ac/k2_window_bay_ac_albedo_old.webp",
+    "game/assets/library/k2_window_bay_ac/k2_window_bay_ac_roughness_old.webp"
+  ],
+  "sha256": "c605f14285c505e8f42b741c962ca8b1576c04ccbd7b49f13896eee6ca5dabf8",
+  "measured": {
+    "tris": [
+      1536,
+      214,
+      72
+    ],
+    "texelDensity": 366,
+    "materials": [
+      "kit_masonry",
+      "kit_structure",
+      "kit_metal",
+      "kit_glass",
+      "kit_paint",
+      "metal_painted",
+      "plastic_moulded"
+    ],
+    "collision": "none",
+    "scale": 1
+  },
+  "date": "2026-12-08T07:12:54.263Z",
+  "report": "harness/reports/intake/k2_window_bay_ac.json"
+}

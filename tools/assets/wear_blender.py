@@ -103,6 +103,59 @@ def mask(g, base, amount, grunge, breakup, contrast):
     return g.math("MULTIPLY", s, contrast, clamp=True)
 
 
+def soft_step(g, v, a, b):
+    """0 at v = a, 1 at v = b, a straight ramp between (a > b ramps the other way)."""
+    return g.math("MULTIPLY", g.math("SUBTRACT", v, a), 1.0 / (b - a) if b != a else 1e3, clamp=True)
+
+
+def layer_masks(g, scans, mk, st, height, xpos):
+    """(P2-1047) The material's own layers, each a (mask, colour, roughness) to paint over the base; returns the patch
+    list (painted under the chips and the dirt) and the region list (painted last):
+    patches: a scan read at a big tile ({scan, tile: [x, z] metres, lo, hi, col, cover, rough}) and cut between two
+      levels of it, darker than lo full, lighter than hi none: tone drift and repaint patches across a whole face;
+    regions: a soft box in the model's x and z ({x: [x0, x1], z: [z0, z1], soft, col, cover, fall, zs, xs, mirror,
+      states}) where a cause puts the dirt (run-off under a sill's ends, soot under a chhajja, rust on a grille's foot
+      rail), broken by the streak scan drawn zs times taller (long vertical streaks); fall "down" fades it from its top
+      to its foot (water running down), "up" from its foot to its top; mirror repeats it at -x; states lists the wear
+      states it is in (default all). Every cover scales with the state's layer_k (old 1)."""
+    out, reg = [], []
+    k = float(st.get("layer_k", 1.0))
+    state = st.get("state")
+    for p in mk.get("patches") or []:
+        tx, tz = float(p["tile"][0]), float(p["tile"][1])
+        sc = g.scan(scans[p.get("scan", "edge")]["image"], tz, tx / tz)
+        # darker than lo: full; lighter than hi: none
+        m = soft_step(g, sc, float(p["hi"]), float(p["lo"]))
+        out.append((g.math("MULTIPLY", m, float(p["cover"]) * k, clamp=True), p["col"], p.get("rough")))
+    for r in mk.get("regions") or []:
+        if state and r.get("states") and state not in r["states"]:
+            continue
+        if xpos is None:
+            continue
+        soft = max(0.005, float(r.get("soft", 0.05)))
+        x0, x1 = float(r["x"][0]), float(r["x"][1])
+        z0, z1 = float(r["z"][0]), float(r["z"][1])
+
+        def box_at(xa, xb_):
+            bx = g.math("MULTIPLY", soft_step(g, xpos, xa - soft * 0.5, xa + soft * 0.5), soft_step(g, xpos, xb_ + soft * 0.5, xb_ - soft * 0.5))
+            bz = g.math("MULTIPLY", soft_step(g, height, z0 - soft * 0.5, z0 + soft * 0.5), soft_step(g, height, z1 + soft * 0.5, z1 - soft * 0.5))
+            return g.math("MULTIPLY", bx, bz)
+        m = box_at(x0, x1)
+        if r.get("mirror"):
+            m = g.math("MAXIMUM", m, box_at(-x1, -x0))
+        fall = r.get("fall")
+        if fall == "down":
+            m = g.math("MULTIPLY", m, soft_step(g, height, z0, z1))
+        elif fall == "up":
+            m = g.math("MULTIPLY", m, soft_step(g, height, z1, z0))
+        if r.get("zs"):
+            zs, xs = float(r["zs"]), float(r.get("xs", 1.0))
+            sc = g.scan(scans["streak"]["image"], scans["streak"]["tile_m"] * zs, xs / zs)
+            m = g.math("MULTIPLY", m, g.math("DIVIDE", sc, max(1e-3, float(st.get("streak_mean", 0.5)))))
+        reg.append((g.math("MULTIPLY", m, float(r["cover"]) * k, clamp=True), r["col"], r.get("rough")))
+    return out, reg
+
+
 def wear_material(bpy, name, maps, scans, bounds, st, mk, channel):
     """The emission material of one state and one channel (albedo or roughness) of one library material."""
     m = bpy.data.materials.new(name)
@@ -119,8 +172,10 @@ def wear_material(bpy, name, maps, scans, bounds, st, mk, channel):
     occ = g.baked(maps["occlusion"], uv)
     sep = g.node("ShaderNodeSeparateColor")
     nt.links.new(g.baked(maps["position"], uv), sep.inputs["Color"])
-    lo_z, hi_z = bounds
+    lo_z, hi_z = bounds[0], bounds[1]
     height = g.math("MULTIPLY_ADD", sep.outputs["Blue"], max(1e-6, hi_z - lo_z), lo_z)
+    # (P2-1047) the model's x from the same map, for layers placed where their cause is (bounds carry x when given)
+    xpos = g.math("MULTIPLY_ADD", sep.outputs["Red"], max(1e-6, bounds[3] - bounds[2]), bounds[2]) if len(bounds) >= 4 else None
     edge_scan = g.scan(scans["edge"]["image"], scans["edge"]["tile_m"])
     streak_scan = g.scan(scans["streak"]["image"], scans["streak"]["tile_m"])
     dust_col = g.scan(scans["dust"]["image"], scans["dust"]["tile_m"])
@@ -158,6 +213,10 @@ def wear_material(bpy, name, maps, scans, bounds, st, mk, channel):
     shape = g.math("MULTIPLY", g.math("SUBTRACT", convex, 1.0 - st["edge"]), st.get("contrast", 4.0), clamp=True)
     gate = g.math("MULTIPLY", g.math("SUBTRACT", edge_scan, float(st.get("chip", 0.37))), 12.0, clamp=True)
     m_edge = g.math("MULTIPLY", shape, gate)
+    if "edge_k" in mk:
+        # (P2-1047) a material whose every part is an arris (a grille's 12 mm bars) chips on a share of them only
+        m_edge = g.math("MULTIPLY", m_edge, float(mk["edge_k"]))
+    patches, regions = layer_masks(g, scans, mk, st, height, xpos)
     m_dirt = mask(g, cavity, st["dirt"], streak_scan, st.get("breakup", 0.9), st.get("contrast", 4.0))
     m_foot = mask(g, foot, st["foot"], streak_scan, st.get("breakup", 0.9), st.get("contrast", 4.0))
     if tape:
@@ -220,6 +279,8 @@ def wear_material(bpy, name, maps, scans, bounds, st, mk, channel):
             off = covered if not tape else (w_tape if covered == 0.0 else g.math("MAXIMUM", covered, w_tape))
             g.feed(hs.inputs["Fac"], g.math("SUBTRACT", 1.0, off) if off != 0.0 else 1.0)
             col = hs.outputs["Color"]
+        for (mm, c, _r) in patches:
+            col = g.mix(col, _hex_lin(c), mm)
         if m_veil != 0.0:
             col = g.mix(col, dust_col, m_veil)
         col = g.mix(col, _hex_lin(mk.get("bare", "#9a958c")), m_edge)
@@ -230,9 +291,15 @@ def wear_material(bpy, name, maps, scans, bounds, st, mk, channel):
             col = g.mix(col, _hex_lin(sc["col"]), m_scuff)
         if m_band != 0.0:
             col = g.mix(col, _hex_lin(bd["col"]), m_band)
+        for (mm, c, _r) in regions:
+            col = g.mix(col, _hex_lin(c), mm)
         out = col
     else:
-        r = g.mixf(float(mk.get("rough", 0.8)), float(mk.get("bare_rough", 0.85)), m_edge)
+        r = float(mk.get("rough", 0.8))
+        for (mm, _c, rr) in patches:
+            if rr is not None:
+                r = g.mixf(r, float(rr), mm)
+        r = g.mixf(r, float(mk.get("bare_rough", 0.85)), m_edge)
         r = g.mixf(r, 0.95, g.math("MAXIMUM", m_dirt, m_foot))
         if m_veil != 0.0:
             r = g.mixf(r, 0.95, m_veil)
@@ -241,6 +308,9 @@ def wear_material(bpy, name, maps, scans, bounds, st, mk, channel):
             r = g.mixf(r, 0.7, m_scuff)
         if m_band != 0.0:
             r = g.mixf(r, 0.9, m_band)
+        for (mm, _c, rr) in regions:
+            if rr is not None:
+                r = g.mixf(r, float(rr), mm)
         out = r
     em = g.node("ShaderNodeEmission")
     g.feed(em.inputs["Color"], out)

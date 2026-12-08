@@ -9849,6 +9849,67 @@
       "status": "redo",
       "round": 1,
       "history": []
+    },
+    {
+      "id": "k2_window_bay",
+      "task": "P2-1047",
+      "date": "2026-12-08",
+      "scorer": "builder",
+      "verified": false,
+      "by": "builder P2-1047",
+      "commit": "9b7ea3fc0",
+      "sheet": "harness/reports/reality/k2_window_bay.jpg",
+      "refs": [
+        "harness/design/reference/reality/k2_window_bay/k2_kit_04.jpg",
+        "harness/design/reference/reality/k2_window_bay/k2_kit_01.jpg",
+        "harness/design/reference/reality/k2_window_bay/k2_kit_10.jpg",
+        "harness/design/reference/reality/k2_window_bay/k2_kit_08.jpg"
+      ],
+      "scores": {
+        "shape": 7,
+        "size": 8,
+        "material": 6,
+        "wear": 6,
+        "detail": 6,
+        "mounting": 7,
+        "light": 5,
+        "game": 6
+      },
+      "average": 6.38,
+      "meets": false,
+      "pass": false,
+      "notes": "round 2: wall tone drift, damp mottling, repaint strip, cement repair and cause-placed run-off baked; rusty uneven grille, drip lip; curtain; no night glow; a pre-existing hairline band at the +x end",
+      "status": "redo",
+      "round": 1,
+      "history": []
+    },
+    {
+      "id": "k2_window_bay_ac",
+      "task": "P2-1047",
+      "date": "2026-12-08",
+      "scorer": "builder",
+      "verified": false,
+      "by": "builder P2-1047",
+      "commit": "9b7ea3fc0",
+      "sheet": "harness/reports/reality/k2_window_bay_ac.jpg",
+      "refs": [],
+      "scores": {
+        "shape": 7,
+        "size": 8,
+        "material": 6,
+        "wear": 6,
+        "detail": 6,
+        "mounting": 7,
+        "light": 5,
+        "game": 6
+      },
+      "average": 6.38,
+      "meets": false,
+      "pass": false,
+      "notes": "AC box variant: outdoor unit on two angle brackets under the sill, fan guard, pipe pair and cable into the wall",
+      "status": "redo",
+      "round": 1,
+      "history": []
     }
   ]
 }

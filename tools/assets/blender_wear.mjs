@@ -151,11 +151,11 @@ export const WEAR_HUNG = { cp_colonnade_lamp: { ao_gain: 0.5 }, kit_cables: { ao
   wire_bundle: { ao_gain: 0.5, fade: 0, edge: 0, curv_gain: 3 }, wire_clamps: { ao_gain: 0.5, fade: 0, edge: 0, curv_gain: 3 },
   wire_coil: { ao_gain: 0.5, fade: 0, edge: 0, curv_gain: 3 },
   // (P2-966) a facade bay hangs on a building, its foot the floor line of an upper storey (4 m and more over the
-  // footpath): no ground dust. Its dirt is the rain's: run-off grime washed down the plaster under the sill (k2_kit_04
-  // and k2_kit_01, the grey streaks under the window sills of the Pusta and Vikas Marg blocks), a band from the sill
-  // down to about 0.3 m broken by the streak scan drawn three times taller (zs, xs: wear_blender.py), its cover opened on the ladder like a calibrated band; the cavity
-  // gain cut so the grille's occlusion on the wall 12 cm behind it does not draw a dirt shadow of the bars.
-  k2_window_bay: { ao_gain: 1.0, band: { lo: 0.3, hi: 0.84, soft: 0.4, col: '#6b6359', cover: 0.45, zs: 3, xs: 1.4 } } };
+  // footpath): no ground dust. Its dirt is the rain's and the street's, placed by cause in WEAR_KINDS.k2_window_bay
+  // (P2-1047: run-off under the sill's and the chhajja's ends, soot under the chhajja, splash over it, run-off from the
+  // slab edge above, damp over the slab band), not one band under the sill (its reader: a drip band repeating in rhythm
+  // low down); the cavity gain cut so the grille's occlusion on the wall 12 cm behind it does not draw the bars.
+  k2_window_bay: { ao_gain: 1.0 }, k2_window_bay_ac: { ao_gain: 1.0 } };
 /** The ground dust of a kind without a photo sample: the road beside the Street View 03 barrier. */
 export const DEFAULT_DUST = '#9d8874';
 /** new and used as fractions of a kind's calibrated old (the ratios of the P2-826 table: 0.35, 0.6 of 0.85 and so on). */
@@ -167,7 +167,12 @@ export const WEAR_LADDER = {
   tint: { new: 0, used: 0.45 },
   veil0: { new: 0.4, used: 0.7 },
   veil_k: { new: 0.4, used: 0.7 },
+  // (P2-1047) the covers of a material's own layers (WEAR_KINDS patches and regions): a front a few years from its
+  // last coat (used) already shows most of its patches and run-off (k2_kit_04, k2_kit_01)
+  layer_k: { new: 0.35, used: 0.8 },
 };
+/** (P2-1047) Whether a kind's material table carries its own layers (patches or regions). Pure. */
+export const hasLayers = (kind) => Object.values(WEAR_KINDS[kind] || {}).some((m) => m.patches?.length || m.regions?.length);
 
 /** The per channel gains of a kind's photo paint ({red|green|light: [r, g, b]}, wear_photo.mjs gainTo). Pure. */
 export function paintGains(cal) {
@@ -184,6 +189,8 @@ export function kindStates(kind) {
     const lad = (v, k = 'foot_strength') => (st === 'old' ? v : Math.round(v * WEAR_LADDER[k][st] * 1000) / 1000);
     if (Object.keys(gains).length) { s.gains = gains; s.tint = lad(1, 'tint'); }
     for (const k of Object.keys(WEAR_LADDER)) if (k !== 'tint' && typeof cal[k] === 'number') s[k] = lad(cal[k], k);
+    // (P2-1047) a kind with its own layers: their cover on the ladder, and the state's name (a region may be in some states only)
+    if (hasLayers(kind)) Object.assign(s, { layer_k: lad(1, 'layer_k'), state: st });
     if (cal.tape) s.tape = { veil: lad(cal.tape.veil) };
     if (cal.scuff) s.scuff = { ...cal.scuff, share: lad(cal.scuff.share) };
     if (cal.band) s.band = { ...cal.band, cover: lad(cal.band.cover) };
@@ -271,18 +278,53 @@ export const WEAR_KINDS = {
   cc_lamp_heritage: {
     metal_painted_dark: { bare: '#57402f', rough: 0.55, bare_rough: 0.82 },
   },
-  // (P2-1042) the feeder pillar's sheet steel rusts where its paint is knocked off (door edges, the cap's lip, the
-  // foot), dull and rough; its cast plinth chips to a paler, rougher concrete (reader P2-840: a fresh painted cabinet)
   // (P2-966) the K2 window bay: distemper on cement plaster chips back to the grey cement render under it; the
   // cement sill and the RCC chhajja to a paler broken concrete; the grille's grey enamel to rust; anodised aluminium
   // scuffs dull, never to another colour; the glass dulls with dust where it is not cleaned
+  // (P2-1047) Its reader (k2_window_bay__bake_used) blocked at 10 m on one flat even cream where k2_kit_04 (2024-10-07)
+  // and k2_kit_01 show fronts patchy and mixed in tone. Its own layers, every one with a cause:
+  //   patches (SurfaceImperfections015 read at a bay's size, 3.0 by 3.2 m, so the next bay and the storey above join
+  //     it without a seam): tone drift of a distemper coat a few monsoons old, and darker damp mottling;
+  //   regions: a grey cement repair (the plaster made good round a pipe or an AC line, never painted: used and old), a
+  //     paler touched-up strip beside the window (used and old: a second colour), run-off under the sill's ends and the
+  //     chhajja's ends, soot and dust in the shelter under the chhajja, splash over its top, run-off from the slab edge
+  //     above down the top of the wall and damp over the slab band. A region keeps 8 cm off the bay's ends or runs past
+  //     both (the next bay is the same wall: no stripe at every 3 m).
+  // The grille's grey enamel chips on a share of its bars only (every 12 mm bar is an arris), blooms rust in spots and
+  // along its foot rail where the water sits; the chhajja's nose and soffit stain dark; dust on the sill and the glass.
   k2_window_bay: {
-    kit_masonry: { bare: '#9a948a', rough: 0.9, bare_rough: 0.94 },
-    kit_structure: { bare: '#a39e95', rough: 0.88, bare_rough: 0.93 },
-    kit_paint: { bare: '#5a3f2e', rough: 0.55, bare_rough: 0.85 },
-    kit_metal: { bare: '#9c9d98', rough: 0.4, bare_rough: 0.6 },
-    kit_glass: { bare: '#5d5a52', rough: 0.08, bare_rough: 0.5 },
+    kit_masonry: { bare: '#9a948a', rough: 0.9, bare_rough: 0.94,
+      patches: [
+        { scan: 'edge', tile: [3.0, 3.2], lo: 0.16, hi: 0.3, col: '#a8977a', cover: 0.85 },
+        { scan: 'edge', tile: [1.5, 1.6], lo: 0.07, hi: 0.15, col: '#8e8472', cover: 0.7, rough: 0.95 },
+      ],
+      regions: [
+        { x: [-1.4, -1.04], z: [0.32, 0.98], soft: 0.05, col: '#a8a194', cover: 0.75, rough: 0.96, states: ['used', 'old'] },
+        { x: [0.98, 1.4], z: [1.08, 2.3], soft: 0.03, col: '#d8cdb4', cover: 0.85, rough: 0.82, states: ['used', 'old'] },
+        { x: [0.84, 1.06], z: [0.15, 0.86], soft: 0.06, col: '#776d60', cover: 0.8, fall: 'down', zs: 3, xs: 1.4, mirror: true },
+        { x: [1.1, 1.3], z: [1.2, 2.42], soft: 0.06, col: '#7a7064', cover: 0.65, fall: 'down', zs: 3, xs: 1.4, mirror: true },
+        { x: [-1.25, 1.25], z: [2.25, 2.42], soft: 0.08, col: '#8a7f6e', cover: 0.55 },
+        { x: [-1.3, 1.3], z: [2.5, 2.82], soft: 0.06, col: '#857a69', cover: 0.55, fall: 'up', zs: 2 },
+        { x: [-1.8, 1.8], z: [2.7, 3.25], soft: 0.06, col: '#8a7f6d', cover: 0.5, fall: 'down', zs: 3, xs: 1.4 },
+        { x: [-1.8, 1.8], z: [0.15, 0.48], soft: 0.05, col: '#8a8575', cover: 0.45, fall: 'up', zs: 2 },
+      ] },
+    kit_structure: { bare: '#a39e95', rough: 0.88, bare_rough: 0.93,
+      patches: [{ scan: 'edge', tile: [1.5, 1.6], lo: 0.16, hi: 0.3, col: '#9c9384', cover: 0.6 }],
+      regions: [
+        { x: [-1.8, 1.8], z: [2.34, 2.6], soft: 0.03, col: '#6c665c', cover: 0.65, zs: 1.5, xs: 0.8, rough: 0.94 },
+        { x: [-1.8, 1.8], z: [0.84, 0.95], soft: 0.02, col: '#8a8070', cover: 0.55, rough: 0.95 },
+      ] },
+    kit_paint: { bare: '#5a3f2e', rough: 0.55, bare_rough: 0.85, edge_k: 0.4,
+      patches: [{ scan: 'edge', tile: [0.35, 0.35], lo: 0.1, hi: 0.16, col: '#6b4630', cover: 0.8, rough: 0.85 }],
+      regions: [{ x: [-1.8, 1.8], z: [0.9, 1.02], soft: 0.03, col: '#6e4a33', cover: 0.75, zs: 0.5, rough: 0.85 }] },
+    kit_metal: { bare: '#9c9d98', rough: 0.4, bare_rough: 0.6,
+      regions: [{ x: [-1.8, 1.8], z: [0.9, 1.0], soft: 0.02, col: '#8a8478', cover: 0.5, rough: 0.8 }] },
+    kit_glass: { bare: '#5d5a52', rough: 0.08, bare_rough: 0.5,
+      patches: [{ scan: 'edge', tile: [0.8, 0.8], lo: 0.2, hi: 0.45, col: '#7d786d', cover: 0.35, rough: 0.5 }],
+      regions: [{ x: [-1.0, 1.0], z: [0.95, 1.3], soft: 0.04, col: '#858073', cover: 0.4, fall: 'up', rough: 0.6 }] },
   },
+  // (P2-1042) the feeder pillar's sheet steel rusts where its paint is knocked off (door edges, the cap's lip, the
+  // foot), dull and rough; its cast plinth chips to a paler, rougher concrete (reader P2-840: a fresh painted cabinet)
   electric_box: {
     metal_painted_grey: { bare: '#5c3e2c', rough: 0.6, bare_rough: 0.9 },
     concrete_precast: { bare: '#a49e94', rough: 0.9, bare_rough: 0.95 },
@@ -292,11 +334,33 @@ export const WEAR_KINDS = {
 };
 
 /**
+ * (P2-1047) The AC box variant of the K2 window bay (the same frame, an outdoor unit on the chhajja): the bay's own
+ * tables, plus the unit's powder coat (dust settling on its top, a film over its front, grime and rust at its foot,
+ * chips on a share of its pressed edges to the grey primer), the insulation tape and cable (dust in the wraps), the
+ * damp under the unit where its drain drips on the slab edge (k2_kit_10) and the dark run down from the pipe hole.
+ */
+const K2 = WEAR_KINDS.k2_window_bay;
+WEAR_KINDS.k2_window_bay_ac = {
+  ...K2,
+  kit_masonry: { ...K2.kit_masonry, regions: [...K2.kit_masonry.regions,
+    { x: [0.98, 1.14], z: [0.15, 0.64], soft: 0.04, col: '#6f6659', cover: 0.6, fall: 'down', zs: 1.5, xs: 1.4 },
+    { x: [0.18, 0.46], z: [0.0, 0.24], soft: 0.05, col: '#6c665c', cover: 0.6, fall: 'down', zs: 1.0, xs: 1.4 }] },
+  metal_painted: { bare: '#8c8a83', rough: 0.45, bare_rough: 0.7, edge_k: 0.5,
+    patches: [{ scan: 'edge', tile: [0.8, 0.6], lo: 0.16, hi: 0.3, col: '#b5ae9e', cover: 0.5, rough: 0.8 }],
+    regions: [
+      { x: [0.08, 0.98], z: [0.76, 0.84], soft: 0.03, col: '#a99f8b', cover: 0.65, rough: 0.92 },
+      { x: [0.08, 0.98], z: [0.23, 0.34], soft: 0.03, col: '#8d7b66', cover: 0.55, fall: 'up', zs: 0.5, rough: 0.85 },
+    ] },
+  plastic_moulded: { bare: '#9a958c', rough: 0.7, bare_rough: 0.85,
+    patches: [{ scan: 'edge', tile: [0.3, 0.3], lo: 0.16, hi: 0.3, col: '#a39c8c', cover: 0.5, rough: 0.9 }] },
+};
+
+/**
  * How far the curvature bake looks (metres, bake_blender.py curv_m; default 0.004) per kind. The edge mask reaches as
  * far as the curvature does: a 4 mm reach on a handcart's 4 mm arris is a 1 px line at 3 m, while a thela's green
  * paint is chipped back a centimetre or two along every arris (Street View 04 of Netaji Subhash Marg, 2025-10).
  */
-export const WEAR_CURV_M = { electric_box: 0.02, electric_pole: 0.01, handcart: 0.015, barricade_water_red: 0.012, lamp_street_pole: 0.01, cc_lamp_heritage: 0.008, cp_column: 0.012, cp_colonnade_bay: 0.012, cp_walk_strip: 0.006, cp_colonnade_lamp: 0.004, k2_window_bay: 0.01 };
+export const WEAR_CURV_M = { electric_box: 0.02, electric_pole: 0.01, handcart: 0.015, barricade_water_red: 0.012, lamp_street_pole: 0.01, cc_lamp_heritage: 0.008, cp_column: 0.012, cp_colonnade_bay: 0.012, cp_walk_strip: 0.006, cp_colonnade_lamp: 0.004, k2_window_bay: 0.01, k2_window_bay_ac: 0.01 };
 
 /** The material table of a kind for the Blender job: every material of the glb gets an entry. */
 export function wearMaterials(kind, materialNames) {
