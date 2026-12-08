@@ -3046,3 +3046,12 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-08 13:08 [P2-1049] tagged: lane world, look auto
 - 2026-12-08 13:08 [P2-1049] tagged: lane world, look true
 - 2026-12-08 13:10 [P2-1033] partial: Edge tone step gone at 15:00 only; dawn and golden still show a darker band at x3, x4, civil_lines, east_bund; field strips weak from the car; east_bund and exit_x4 still plain (follow-up P2-1049, lane world)
+- 2026-12-08 13:25 [P2-1040] start (attempt 1): River leftovers: the band river join counting the sheet, the carve in the far shells, the river cost A/B in one run, a clear-view tree check at exit_x4
+- 2026-12-08 14:03 [P2-1050] added: Traffic signal round 2: the orange-yellow pole with black bands, visor depth, brackets and the mast arm (type prop)
+- 2026-12-08 14:03 [P2-1050] tagged: lane blender, look auto
+- 2026-12-08 14:03 [P2-1050] tagged: lane blender, look true
+- 2026-12-08 14:18 [P2-852] partial: traffic_signal reader lock blocked at 10 m: the pole should be orange-yellow with black bands; road_sign and sign_post approved (held off the golden street). Forced: the blender lane's older partials (P2-837, P2-842, P2-1000) are other kinds; this one's follow-up P2-1050 runs next (follow-up P2-1050, lane blender)
+- 2026-12-08 14:18 [P2-1050] start (attempt 1): Traffic signal round 2: the orange-yellow pole with black bands, visor depth, brackets and the mast arm
+- 2026-12-08 14:25 [P2-1051] added: Yamuna bank skirt: 45 vertices over frame ground holes near the map edge; the river past exit_x4 reads as water (type map)
+- 2026-12-08 14:26 [P2-1040] done: Band river join counts the sheet's wet mask (exit_x4 gap 140 to 0 m); the carve reaches the far shells (ground over water 4609 to 0 of 99812 points); river_ab one run 8 pairs -0.08 ms p95, load 3.76; trees tested in world metres (716 to 0 in the water at exit_x4); lodHash repeatable a65cf38d; maphealth unchanged. Builder ran full npm test and verify --quick (17/18, enter_exit_vehicle load timeout at load 17, passed on rerun). Shots read. Left: 45 skirt vertices, new follow-up.
+- 2026-12-08 14:26 [P2-1051] tagged: lane world, look auto

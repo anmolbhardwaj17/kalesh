@@ -67,14 +67,14 @@ const FLAGS = ['low', 'high', 'recipe', 'licence', 'url', 'author', 'out', 'ppm'
 const BEVEL_PY = path.join(HERE, 'bevel_blender.py');
 /** (P2-842) The longest UV island a kind may keep, in metres on the model (bake_blender.py split_long): a tall mast's
  * strips are cut into rows, or their length alone sets the atlas scale. */
-export const ISLAND_MAX_M = { lamp_street_pole: 1.5, electric_pole: 0.8, kit_cables: 0.8, wire_bundle: 0.8, wire_clamps: 0.8, wire_coil: 0.8 };
+export const ISLAND_MAX_M = { road_sign: 0.7, sign_post: 0.7, traffic_signal: 0.8, lamp_street_pole: 1.5, electric_pole: 0.8, kit_cables: 0.8, wire_bundle: 0.8, wire_clamps: 0.8, wire_coil: 0.8 };
 /**
  * (P2-840) A kind's island gap and bake margin in px at the shipped side (bake_blender.py, default 6 and 4): the
  * electric pole's head tangle is some hundred line strips 10 to 20 px wide, where a 6 px gap on every side left LOD0 at
  * 441 px a metre; 4 px apart with a 2 px margin from each side still fills the gap, keeps bilinear reads and the first
  * mip on the island (the lines are one dark cable colour, so a mip past that blends like with like).
  */
-export const GAP_PX = { electric_pole: [4, 2], kit_cables: [4, 2], wire_bundle: [4, 2], wire_clamps: [4, 2], wire_coil: [4, 2] };
+export const GAP_PX = { road_sign: [4, 2], sign_post: [4, 2], electric_pole: [4, 2], kit_cables: [4, 2], wire_bundle: [4, 2], wire_clamps: [4, 2], wire_coil: [4, 2] };
 /**
  * (P2-1034) A kind's bake cage and ray reach in metres (bake_blender.py, default 0.02 and 0.04): the colonnade lamp's
  * cage bars stand 14 mm off its glass dome, and a 20 mm cage cast the bars' inner faces from inside the dome, so they
@@ -119,6 +119,12 @@ export const PRINTS = {
     { slot: 'metal_painted_grey', image: 'game/assets/library/electric_pole/electric_pole_print_sign_albedo.png', crop: [0.2, 0, 0.4, 1],
       origin: [-0.4, 0.13, 0.98], u: [0, -0.22, 0], v: [0, 0, -0.33], normal: [-1, 0, 0] },
   ],
+  // (P2-852) the signs' faces: the code kind's whole face over the tray's front (signs_blender.py: the face at y 0, read
+  // from +y, the reader's right Blender -x), the image's top left at the board's top left as the reader sees it
+  road_sign: [{ slot: 'print_sign', image: 'game/assets/library/road_sign/road_sign_print_sign_albedo.png',
+    origin: [0.9, 0, 2.9], u: [-1.8, 0, 0], v: [0, 0, -0.9], normal: [0, 1, 0] }],
+  sign_post: [{ slot: 'print_sign', image: 'game/assets/library/sign_post/sign_post_print_sign_albedo.png',
+    origin: [0.3, 0, 2.9], u: [-0.6, 0, 0], v: [0, 0, -0.9], normal: [0, 1, 0] }],
 };
 /** Licences a high source may carry (owner 2026-12-03: "CC0 and CC-BY"). */
 export const HIGH_LICENCES = ['CC0-1.0', 'CC-BY-4.0'];
@@ -212,6 +218,25 @@ export function carryPhysics(src, dst) {
     dst.extensionsUsed = [...new Set([...(dst.extensionsUsed || []), ...used])];
   }
   return copied;
+}
+
+/**
+ * (P2-852) A kind with an emit_glow slot leaves Blender with its paint as COLOR_0 on every primitive (bake_blender.py),
+ * and glTF multiplies a base colour by COLOR_0: keep it only on the emit_ primitives (prop_glow.gdshader draws them by
+ * it), so the baked slots read their albedo alone. Pure on the glTF JSON; returns the primitives stripped.
+ */
+export function glowColoursOnly(json) {
+  let n = 0;
+  for (const m of json.meshes || []) {
+    for (const p of m.primitives || []) {
+      if (!p.attributes || p.attributes.COLOR_0 == null) continue;
+      const name = String(json.materials?.[p.material]?.name || '');
+      if (name.startsWith('emit_')) continue;
+      delete p.attributes.COLOR_0;
+      n++;
+    }
+  }
+  return n;
 }
 
 /**
@@ -374,6 +399,7 @@ export async function bake(job) {
     const src = readGlb(fs.readFileSync(job.low));
     const out = readGlb(fs.readFileSync(done.glb));
     const copied = carryPhysics(src.json, out.json);
+    glowColoursOnly(out.json);
     stampMaker(out.json, job.source.source);
     fs.writeFileSync(done.glb, writeGlb(out.json, out.bin));
     const result = {
