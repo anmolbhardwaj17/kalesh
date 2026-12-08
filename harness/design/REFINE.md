@@ -60,3 +60,11 @@ Rows are drafted from the reasons of the open partials and the text of their fol
 ## Closed rows
 
 None yet.
+
+## Gameplay track (2026-12-09, from GAMEPLAY_TRACK.md 9.5)
+| Row | System | What | Source |
+|---|---|---|---|
+| Minimap shape | HUD look pass (P3-002) | Rounded rectangle against HUD.md's rounded square; settle in the look pass | GAMEPLAY_TRACK 5.5 |
+| Minimap search tint | Wanted HUD | Tint the whole minimap during a search in place of the rim | GAMEPLAY_TRACK 5.5 |
+| Turn card | Route guidance | HUD.md route guidance turn card, not in this track | GAMEPLAY_TRACK 9.5 |
+| HUD look to Q1 B | HUD look pass (P3-002) | The louder, filmi look the owner chose on 2026-11-11 | decisions_archive "HUD answers (P1-003)" |

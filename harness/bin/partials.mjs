@@ -19,7 +19,7 @@ export const PARTIAL = 'partial';
 // `cp-trial`, `blender`, `world`, `people` (P2-944, RP-172, flow audit E7): the lanes the work now runs in, listed in
 // harness/state/plan_RP168.json rp172.lanes (cp-trial in .worktrees/lane2, blender in .worktrees/blender, world in the main
 // checkout, people held behind P2-863). Explicit only, like cars: harness/bin/lane_tag_rp172.mjs prints their tag commands.
-export const LANES = ['main', 'map', 'reel', 'cars', 'prep', 'cp-trial', 'blender', 'world', 'people'];
+export const LANES = ['main', 'map', 'reel', 'cars', 'prep', 'cp-trial', 'blender', 'world', 'people', 'gameplay'];
 // The open tasks the prep lane owns (P2-578): titles of P2-577's prep tasks, plus the three named studies. Used to print the
 // tag commands and by the tests; laneOf never reads it (an untagged prep task still infers main).
 export const PREP_TITLE_RE = /^(District reference|Batch zone sheets)\b/;

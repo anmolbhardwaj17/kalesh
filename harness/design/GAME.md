@@ -330,6 +330,7 @@ Every system has its rules here, its tuning numbers in a data file the building 
 - Every mission has at least one drive that matters (a chase, a getaway, a deadline or a tail). On-foot time at about 40% or less.
 - Missions and spawn points are stored in district-local coordinates (district id plus position), so a district can move without breaking mission data.
 - Mission data lives in `game/data/missions/<ID>.json`; the ids match `harness/data/milestones.json`.
+- The fail card offers Retry checkpoint, Restart mission and Quit, and Skip checkpoint after 3 fails at one checkpoint; the pause menu has the same mission panel (GTA VI reference, owner 2026-12-09).
 
 ### Combat and on foot
 
