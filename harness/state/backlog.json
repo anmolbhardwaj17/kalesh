@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-08T21:00:47.189Z",
+  "updated": "2026-12-08T21:00:50.653Z",
   "phases": [
     {
       "id": "P0",
@@ -35694,7 +35694,7 @@
       "id": "P2-984",
       "phase": "P2",
       "title": "Common level check: district ST (Paharganj and GB Road) against the 12 lines (W14)",
-      "desc": "RP-172. Lane: world (main checkout). Source: harness/design/audits/2026-12-03_FLOW_AUDIT_AND_WORLD_PLAN.md C.2 and C.6 W14. Fly, drive, three 10 m views, day and evening; the 12 common level lines answered yes or no with the shot that shows it; one sheet for the owner. A no goes to the district's refinement list on the status sheet (N10), not to a new task, unless a player sees a blocker. Never edits the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km, plus the Chowk mouth) before P2-863: golden views unchanged.",
+      "desc": "RP-172. Lane: world (main checkout). Source: harness/design/audits/2026-12-03_FLOW_AUDIT_AND_WORLD_PLAN.md C.2 and C.6 W14. Fly, drive, three 10 m views, day and evening; the 12 common level lines answered yes or no with the shot that shows it; one sheet for the owner. A no goes to the district's refinement list on the status sheet (N10), not to a new task, unless a player sees a blocker. Never edits the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km, plus the Chowk mouth) before P2-863: golden views unchanged. Flow reset 2026-12-09: output is refine rows (source self), not fix tasks. The reader is a Sonnet verifier.",
       "accept": [
         "District ST: air 70 m, car 1.4 m on its main road, three on-foot 10 m views, at 15:00 and 19:30 (paths printed)",
         "The 12 lines of C.2 answered with the shot for each; the count of yes printed and written to the status sheet",
