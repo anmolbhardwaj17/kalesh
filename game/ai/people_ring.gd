@@ -7,7 +7,8 @@
 ## again round the player when the player has gone recentre_m from its centre and no ring person is in sight (sleep_m in
 ## any case); a ring woken again puts its walkers down only out of sight.
 ## Started by people.gd itself with the game arg --people-ring=on (and --people=on in a harness run) when no zone of
-## zones.json is near. Static; the pure parts are unit tested in game/tests/test_people_ring.gd.
+## zones.json is near; the running part (the build in slices, waking, sleeping, numbers) is game/ai/people_ring_run.gd.
+## This file is pure; unit tested in game/tests/test_people_ring.gd.
 extends RefCounted
 
 const DATA := "res://data/people/ring.json"
@@ -19,6 +20,9 @@ const NONE := 255
 const MOTOR := ["car", "auto"]
 ## Road classes with no footpath beside them.
 const NO_FOOT := ["motorway", "motorway_link"]
+## The lane bins (lane_bins): metres a bin, and how far past a segment's half width it is binned.
+const CELL := 6.0
+const REACH := 2.6
 
 static var _cfg := {}
 static var _grid := {}
@@ -44,6 +48,8 @@ static func problems(c: Dictionary) -> Array[String]:
 			out.append("recentre_m <= sleep_m < radius_m does not hold")
 		if float(c.half) < 0.4:
 			out.append("half must be 0.4 m or more (a zone path's least)")
+		if float(c.get("far_share", 1.0)) < 0.0 or float(c.get("far_share", 1.0)) > 1.0 or float(c.get("near_m", 0.0)) > float(c.radius_m):
+			out.append("far_share is not a share 0 to 1 or near_m is past radius_m")
 	var classes: Dictionary = c.get("classes", {})
 	if not classes.has("default"):
 		out.append("classes has no default")
@@ -201,57 +207,127 @@ static func shares(paths: Array, cap: int) -> PackedInt32Array:
 	return out
 
 
-## The footpath strips round `focus` as people zone paths (world metres; people.gd turns them to km): every ground lane
-## piece a car or an auto may use within radius_m, offset each way past its edge, kept where no live lane is under the
-## strip or just beyond it, outside the hand zones' rects. `zone_rects`: [Rect2] of zones.json bounds (world x, z).
-## Nearest first up to max_path_m. [{pts: PackedVector3Array, len, mid: Vector3}]. `in_lane(x, y, z, margin) -> bool`
-## answers whether a live lane is there (people_scan.gd lane_near on bins loaded round the ring: a lanes.gd closest()
-## a sample cost the first ring 335 ms). `why` counts the samples left out by reason.
-static func strips(lanes: RefCounted, focus: Vector3, zone_rects: Array, c: Dictionary, in_lane: Callable, why: Dictionary) -> Array:
-	var half := float(c.half)
-	var step := float(c.sample_m)
-	var margin := float(c.get("zone_margin_m", 30.0))
+## Walkers per km of a strip `d` metres from the player (pure): the class's per_km up to near_m, then less, down to
+## far_share of it at radius_m. The walkers stand where the player can see them, not spread thin over the whole ring
+## (the Laxmi Nagar ring put 150 over 1.6 km and its nearest walker 19 m off: one in view).
+static func near_weight(c: Dictionary, d: float) -> float:
+	var near := float(c.get("near_m", 60.0))
+	var far := float(c.get("far_share", 0.35))
+	var r := float(c.radius_m)
+	if d <= near or r <= near:
+		return 1.0
+	return lerpf(1.0, far, clampf((d - near) / (r - near), 0.0, 1.0))
+
+
+## Bins the segments of the lane pieces `pieces` (lanes.gd rows) a car or an auto may use, CELL metres a bin (pure).
+static func lane_bins(pieces: Array) -> Dictionary:
+	var bins := {}
+	for p: Dictionary in pieces:
+		add_bins(bins, p)
+	return bins
+
+
+static func add_bins(bins: Dictionary, p: Dictionary) -> void:
+	var live := false
+	for m: String in MOTOR:
+		live = live or (p.get("modes", MOTOR) as Array).has(m)
+	if not live:
+		return
+	var pts: PackedVector3Array = p.pts
+	var half := float(p.get("width", 3.3)) * 0.5
+	for i in pts.size() - 1:
+		var a := Vector2(pts[i].x, pts[i].z)
+		var b := Vector2(pts[i + 1].x, pts[i + 1].z)
+		var lo := a.min(b) - Vector2.ONE * (half + REACH)
+		var hi := a.max(b) + Vector2.ONE * (half + REACH)
+		var seg := [a, b, half, str(p.id), (pts[i].y + pts[i + 1].y) * 0.5]
+		for cx in range(floori(lo.x / CELL), floori(hi.x / CELL) + 1):
+			for cz in range(floori(lo.y / CELL), floori(hi.y / CELL) + 1):
+				var key := Vector2i(cx, cz)
+				if not bins.has(key):
+					bins[key] = []
+				(bins[key] as Array).append(seg)
+
+
+## The lane piece of `bins` whose strip (half width plus margin) holds (x, z) within 4 m of height y, "" when none (pure;
+## people_scan.gd lane_near on the ring's own bins).
+static func lane_in(bins: Dictionary, x: float, y: float, z: float, margin: float) -> String:
+	var at := Vector2(x, z)
+	for seg: Array in bins.get(Vector2i(floori(x / CELL), floori(z / CELL)), []):
+		if absf(float(seg[4]) - y) > 4.0:
+			continue
+		var a: Vector2 = seg[0]
+		var ab: Vector2 = (seg[1] as Vector2) - a
+		var l2 := ab.length_squared()
+		var q := a + ab * clampf((at - a).dot(ab) / l2, 0.0, 1.0) if l2 > 1e-6 else a
+		if at.distance_to(q) < float(seg[2]) + margin:
+			return str(seg[3])
+	return ""
+
+
+## The footpath strips beside lane piece p (pure but for the class of a lane, `cls_of(id) -> String`): offset each way
+## past its edge, kept where no lane of `bins` is under the strip's line (margin 0.2 m: the walk grid takes the cells
+## that reach a lane) and no lane of p's own road class has its edge within median_m of p's edge (a median between two
+## carriageways; a service road, or a carriageway past a wide footpath, does not cut it: Vikas Marg's footpath has a
+## road of its class 5 m behind it), inside radius_m + 20 of `focus` and outside `zone_rects`
+## (grown zone_margin_m). `ground_ok(q: Vector3) -> bool` (when given) says there is ground at the strip's height under a
+## point: a strip beside a road on a deck or an embankment has none past the deck's edge (a Laxmi Nagar walker stood
+## on a deck's edge 7 m over the ground below); asked at the line and at both edges of the strip. [{pts, len, mid}];
+## `why` counts the samples by what kept them out.
+static func piece_strips(p: Dictionary, bins: Dictionary, cls_of: Callable, focus: Vector3, zone_rects: Array, c: Dictionary, why: Dictionary, ground_ok := Callable()) -> Array:
 	var out := []
-	for id: String in lanes.near(focus.x, focus.z, float(c.radius_m)):
-		var p: Dictionary = lanes.piece(id)
-		if str(p.get("kind", "")) != "lane" or int(p.get("layer", 0)) != 0 or str(p.get("cls", "")) in NO_FOOT or bool(p.get("private", false)):
-			continue
-		var motor := false
-		for m: String in MOTOR:
-			motor = motor or (p.get("modes", MOTOR) as Array).has(m)
-		if not motor or (p.pts as PackedVector3Array).size() < 2:
-			continue
-		var edge := float(p.get("width", 3.3)) * 0.5 + float(c.get("offset_m", 0.35)) + half
-		for side: float in [1.0, -1.0]:
-			var line := resample(offset_line(p.pts, edge * side), step)
-			var beyond := offset_line(line, (half + 1.6) * side)
-			var ok := PackedByteArray()
-			ok.resize(line.size())
-			for i in line.size():
-				var q := line[i]
-				var r := beyond[i]
-				var bad := ""
-				if Vector2(q.x - focus.x, q.z - focus.z).length() > float(c.radius_m) + 20.0:
-					bad = "far"
-				for rect: Rect2 in zone_rects:
-					if bad == "" and rect.grow(margin).has_point(Vector2(q.x, q.z)):
-						bad = "zone"
-				if bad == "" and in_lane.call(q.x, q.y, q.z, half + 0.2):
-					bad = "lane"
-				if bad == "" and in_lane.call(r.x, r.y, r.z, 0.3):
+	if str(p.get("kind", "")) != "lane" or int(p.get("layer", 0)) != 0 or str(p.get("cls", "")) in NO_FOOT or bool(p.get("private", false)):
+		return out
+	var motor := false
+	for m: String in MOTOR:
+		motor = motor or (p.get("modes", MOTOR) as Array).has(m)
+	if not motor or (p.pts as PackedVector3Array).size() < 2:
+		return out
+	var half := float(c.half)
+	var margin := float(c.get("zone_margin_m", 30.0))
+	var edge := float(p.get("width", 3.3)) * 0.5 + float(c.get("offset_m", 0.35)) + half
+	for side: float in [1.0, -1.0]:
+		var line := resample(offset_line(p.pts, edge * side), float(c.sample_m))
+		# the point where another carriageway's edge would stand if the strip were a median median_m wide
+		var beyond := offset_line(line, (float(c.get("median_m", 2.5)) - float(c.get("offset_m", 0.35)) - half) * side)
+		var left := offset_line(line, half - 0.25)
+		var right := offset_line(line, -(half - 0.25))
+		var ok := PackedByteArray()
+		ok.resize(line.size())
+		for i in line.size():
+			var q := line[i]
+			var r := beyond[i]
+			var bad := ""
+			if Vector2(q.x - focus.x, q.z - focus.z).length() > float(c.radius_m) + 20.0:
+				bad = "far"
+			for rect: Rect2 in zone_rects:
+				if bad == "" and rect.grow(margin).has_point(Vector2(q.x, q.z)):
+					bad = "zone"
+			if bad == "" and lane_in(bins, q.x, q.y, q.z, 0.2) != "":
+				bad = "lane"
+			if bad == "":
+				var other := lane_in(bins, r.x, r.y, r.z, 0.0)
+				if other != "" and other != str(p.id) and str(cls_of.call(other)) == str(p.cls):
 					bad = "beyond"
-				why[bad if bad != "" else "kept"] = int(why.get(bad if bad != "" else "kept", 0)) + 1
-				ok[i] = 1 if bad == "" else 0
-			for run: PackedVector3Array in keep_runs(line, ok, float(c.min_path_m)):
-				var length := 0.0
-				for i in run.size() - 1:
-					length += run[i].distance_to(run[i + 1])
-				out.append({"pts": run, "len": length, "mid": run[run.size() / 2]})
-	out.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+			if bad == "" and ground_ok.is_valid() and not (ground_ok.call(q) and ground_ok.call(left[i]) and ground_ok.call(right[i])):
+				bad = "ground"
+			why[bad if bad != "" else "kept"] = int(why.get(bad if bad != "" else "kept", 0)) + 1
+			ok[i] = 1 if bad == "" else 0
+		for run: PackedVector3Array in keep_runs(line, ok, float(c.min_path_m)):
+			var length := 0.0
+			for i in run.size() - 1:
+				length += run[i].distance_to(run[i + 1])
+			out.append({"pts": run, "len": length, "mid": run[run.size() / 2]})
+	return out
+
+
+## The strips walked (pure): nearest `focus` first, up to max_path_m of them.
+static func nearest(list: Array, focus: Vector3, c: Dictionary) -> Array:
+	list.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
 		return Vector2(a.mid.x - focus.x, a.mid.z - focus.z).length() < Vector2(b.mid.x - focus.x, b.mid.z - focus.z).length())
 	var kept := []
 	var total := 0.0
-	for s: Dictionary in out:
+	for s: Dictionary in list:
 		if total + float(s.len) > float(c.max_path_m):
 			break
 		total += float(s.len)
@@ -259,23 +335,20 @@ static func strips(lanes: RefCounted, focus: Vector3, zone_rects: Array, c: Dict
 	return kept
 
 
-## The ring as a zone of zones.json round `focus` (people.gd _wake): its paths with their counts by area class,
-## no stands, spots or animals. `to_km(Vector3) -> Array` turns a world point into game km. {} when no strip is found.
-## `again`: a ring woken again round the player (its walkers only out of sight, its grids at the far pace).
-static func build(lanes: RefCounted, focus: Vector3, zone_rects: Array, to_km: Callable, again: bool, in_lane: Callable) -> Dictionary:
+## The ring as a zone of zones.json round `focus` from its strips (people.gd _wake): paths with their walkers by the
+## busiest area class round each and its distance to the player, no stands, spots or animals. `to_km(Vector3) -> Array`
+## turns a world point into game km. `again`: a ring woken again round the player (walkers only out of sight, grids
+## at the far pace). `extra` joins the ring's numbers.
+static func make_zone(list: Array, focus: Vector3, to_km: Callable, again: bool, extra: Dictionary) -> Dictionary:
 	var c := cfg()
-	var t0 := Time.get_ticks_usec()
-	var why := {}
-	var list := strips(lanes, focus, zone_rects, c, in_lane, why)
-	if list.is_empty():
-		return {}
 	var rows := []
 	var by_class := {}
 	var g := grid()
 	for s: Dictionary in list:
 		var cls := busiest(c, g, s.mid.x, s.mid.z)
 		var d := class_def(c, cls)
-		rows.append({"len": s.len, "per_km": float(d.get("per_km", 0.0)), "cls": cls if cls != "" else "default", "d": d})
+		var dist := Vector2(s.mid.x - focus.x, s.mid.z - focus.z).length()
+		rows.append({"len": s.len, "per_km": float(d.get("per_km", 0.0)) * near_weight(c, dist), "cls": cls if cls != "" else "default", "d": d})
 	var n := shares(rows, int(c.max_walkers))
 	var paths := []
 	for i in list.size():
@@ -292,118 +365,15 @@ static func build(lanes: RefCounted, focus: Vector3, zone_rects: Array, to_km: C
 		b.walkers = int(b.walkers) + n[i]
 		by_class[row.cls] = b
 	var r := float(c.radius_m) + 30.0
-	var lo: Array = to_km.call(focus + Vector3(-r, 0.0, r))
-	var hi: Array = to_km.call(focus + Vector3(r, 0.0, -r))
 	var main := ""
 	var most := -1.0
 	for k: String in by_class:
 		if float(by_class[k].m) > most:
 			most = float(by_class[k].m)
 			main = k
+	var ring := {"byClass": by_class, "main": main, "view": class_def(c, main).get("view", []), "again": again}
+	ring.merge(extra)
 	return {"name": "the people ring round the player (P2-960)", "centre_km": to_km.call(focus), "activate_m": 0.0, "sleep_m": float(c.sleep_m),
 		"recentre_m": float(c.recentre_m), "near_m": 0.0 if again else 170.0, "unseen_fill": again, "seed": int(c.get("seed", 960)), "join_m": 1.5,
-		"night_share": float(class_def(c, main).get("night", 0.06)), "female_share": float(c.get("female_share", 0.36)), "bounds_km": [lo, hi],
-		"paths": paths, "stands": [], "spots": [], "animals": [], "ring": {"byClass": by_class, "main": main, "view": class_def(c, main).get("view", []), "samples": why, "buildMs": snappedf(float(Time.get_ticks_usec() - t0) / 1000.0, 0.01), "again": again}}
-
-
-# ------------------------------------------------------------------ the ring on people.gd (`pp`)
-
-
-## The rects of the zones of zones.json (world x, z): the ring keeps out of them.
-static func zone_rects(pp: Node) -> Array:
-	var out := []
-	for zid: String in pp.data.get("zones", {}):
-		var z: Dictionary = pp.data.zones[zid]
-		var lo: Vector2 = pp.km(z.bounds_km[0])
-		var hi: Vector2 = pp.km(z.bounds_km[1])
-		out.append(Rect2(lo.min(hi), (hi - lo).abs()))
-	return out
-
-
-## With --people-ring=on (people.gd setup): the ring is on, its config sound. False (people.gd's error set) when not.
-static func setup(pp: Node) -> bool:
-	pp.ring.on = "--people-ring=on" in OS.get_cmdline_user_args()
-	var bad := problems(cfg()) if bool(pp.ring.on) else ([] as Array[String])
-	if not bad.is_empty():
-		pp.error = "people ring: " + "; ".join(bad)
-		print("people: %s" % pp.error)
-	return bad.is_empty()
-
-
-## Asleep with no zone near (people.gd _try_wake): the ring wakes round the player once the world there is in.
-static func try_wake(pp: Node, focus: Vector3) -> void:
-	if not bool(pp.ring.on):
-		return
-	var q: Dictionary = pp.city.core.info().get("queue", {})
-	if int(q.get("attach", 0)) + int(q.get("reading", 0)) + int(q.get("waiting", 0)) > 0 or pp.city.lanes == null:
-		return
-	var ga := pp.get_node_or_null("/root/GameArgs")
-	if ga != null and not bool(ga.get("world_ready")):
-		return
-	var again := int(pp.ring.wakes) > 0
-	var r := float(cfg().radius_m) + 30.0
-	var scan: RefCounted = pp.scan
-	scan.load_lanes(pp.city.lanes, Rect2(focus.x - r, focus.z - r, 2.0 * r, 2.0 * r))
-	var z := build(pp.city.lanes, focus, zone_rects(pp), func(p: Vector3) -> Array: return to_km(pp, p), again,
-		func(px: float, py: float, pz: float, m: float) -> bool: return scan.lane_near(px, py, pz, m) != "")
-	if z.is_empty():
-		pp.ring.empty = int(pp.ring.empty) + 1
-		return
-	pp.ring.wakes = int(pp.ring.wakes) + 1
-	pp.ring.last = z.ring
-	pp._wake("ring", z)
-
-
-## World metres to game km [x, y] (people.gd km() the other way).
-static func to_km(pp: Node, p: Vector3) -> Array:
-	var off: Vector2 = pp._offset
-	return [snappedf((p.x - off.x) / 1000.0, 0.00001), snappedf(-(p.z - off.y) / 1000.0, 0.00001)]
-
-
-## Awake as the ring (people.gd _tick): true when it should sleep now (to wake again round the player, or for a zone of
-## zones.json that the player came near): past recentre_m with no ring person in sight, past sleep_m in any case.
-static func should_sleep(pp: Node, focus: Vector3) -> bool:
-	var c: Vector2 = pp.km(pp.zone.centre_km)
-	var d := Vector2(focus.x - c.x, focus.z - c.y).length()
-	for zid: String in pp.data.get("zones", {}):
-		var z: Dictionary = pp.data.zones[zid]
-		var zc: Vector2 = pp.km(z.centre_km)
-		if Vector2(focus.x - zc.x, focus.z - zc.y).length() < float(z.get("activate_m", 300.0)):
-			pp.ring.why = "zone %s" % zid
-			return true
-	if d > float(pp.zone.get("sleep_m", 120.0)):
-		pp.ring.why = "sleep_m"
-		return true
-	if d < float(pp.zone.get("recentre_m", 70.0)):
-		return false
-	for id: int in pp.people:
-		if pp._visible(pp.people[id].pos, focus):
-			return false
-	pp.ring.why = "recentre"
-	return true
-
-
-## The ring's numbers for people('info'): {on, wakes, empty (looks that found no strip), why (the last sleep), last:
-## {byClass: {class: {paths, m, walkers (by day)}}, main, view (the main class's day range in view), buildMs, again}, centre (world x, z), fromCentre (m)}.
-static func numbers(pp: Node) -> Dictionary:
-	var out: Dictionary = (pp.ring as Dictionary).duplicate()
-	if str(pp.zone_id) == "ring":
-		var c: Vector2 = pp.km(pp.zone.centre_km)
-		var f: Vector3 = pp._focus()
-		out["centre"] = [snappedf(c.x, 0.1), snappedf(c.y, 0.1)]
-		out["fromCentre"] = snappedf(Vector2(f.x - c.x, f.z - c.y).length(), 0.1)
-		# the paths nearest the player: [id, class, length, metres from the player, walkers by day, share of free cells]
-		var rows := []
-		for pi in (pp.path_defs as Array).size():
-			var wp: Dictionary = pp.walk.paths[pi]
-			var free: PackedByteArray = wp.free
-			var n := 0
-			for b in free:
-				n += 1 if b != 0 else 0
-			var mid: Vector3 = (wp.pts as PackedVector3Array)[(wp.pts as PackedVector3Array).size() / 2]
-			var d: Dictionary = pp.path_defs[pi].def
-			rows.append([str(d.id), str(d.get("cls", "")), snappedf(float(wp.len), 0.1), snappedf(Vector2(mid.x - f.x, mid.z - f.z).length(), 0.1), int(d.n),
-				snappedf(float(n) / maxf(1.0, float(free.size())), 0.01)])
-		rows.sort_custom(func(a: Array, b: Array) -> bool: return float(a[3]) < float(b[3]))
-		out["near"] = rows.slice(0, 10)
-	return out
+		"night_share": float(class_def(c, main).get("night", 0.06)), "female_share": float(c.get("female_share", 0.36)),
+		"bounds_km": [to_km.call(focus + Vector3(-r, 0.0, r)), to_km.call(focus + Vector3(r, 0.0, -r))], "paths": paths, "stands": [], "spots": [], "animals": [], "ring": ring}

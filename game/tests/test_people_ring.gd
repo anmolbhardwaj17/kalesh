@@ -106,3 +106,59 @@ func test_a_footpath_takes_the_busiest_class_round_it() -> void:
 	t.ok(Ring.busiest(c, {"w": 1, "h": 1, "cell_m": 50.0, "x0": 0.0, "z0": 0.0, "bytes": PackedByteArray([0]), "classes": ["ridge_and_parks"]}, 25.0, 25.0) == "ridge_and_parks",
 		"a path among parks alone stays a park's")
 	t.ok(Ring.busiest(c, g, 500.0, 25.0) == "", "no class round it, none")
+
+
+func test_strips_near_the_player_ask_for_more() -> void:
+	var c := Ring.cfg()
+	t.ok(is_equal_approx(Ring.near_weight(c, 10.0), 1.0) and is_equal_approx(Ring.near_weight(c, float(c.near_m)), 1.0), "within near_m a strip asks for its class's count")
+	t.ok(is_equal_approx(Ring.near_weight(c, float(c.radius_m)), float(c.far_share)), "at radius_m it asks for far_share of it")
+	var mid := Ring.near_weight(c, (float(c.near_m) + float(c.radius_m)) * 0.5)
+	t.ok(mid < 1.0 and mid > float(c.far_share), "between them, in between (%.2f)" % mid)
+
+
+func _piece(id: String, cls: String, x: float, dir: float) -> Dictionary:
+	# a lane going north (dir 1) or south (-1) along x, 3.4 m wide, 60 m long
+	return {"id": id, "kind": "lane", "cls": cls, "layer": 0, "width": 3.4, "modes": ["car", "auto"],
+		"pts": PackedVector3Array([Vector3(x, 0, 30.0 * dir), Vector3(x, 0, -30.0 * dir)])}
+
+
+func test_a_footpath_strip_keeps_off_lanes_and_medians_but_not_service_roads() -> void:
+	var c := Ring.cfg()
+	var me := _piece("a", "primary", 0.0, 1.0)
+	# a lane of the same road beside it to the east (its inner side), and a service road 7 m to the west behind the footpath
+	var next := _piece("b", "primary", 3.4, 1.0)
+	var service := _piece("s", "service", -7.0, 1.0)
+	var bins := Ring.lane_bins([me, next, service])
+	t.ok(Ring.lane_in(bins, 0.5, 0.0, 0.0, 0.0) == "a" and Ring.lane_in(bins, 3.5, 0.0, 0.0, 0.0) == "b" and Ring.lane_in(bins, -4.0, 0.0, 0.0, 0.0) == "",
+		"the bins answer the lane under a point, none on the footpath")
+	t.ok(Ring.lane_in(bins, 0.5, 9.0, 0.0, 0.0) == "", "a lane more than 4 m above or below is another level")
+	var cls := {"a": "primary", "b": "primary", "s": "service", "m": "primary"}
+	var cls_of := func(id: String) -> String: return str(cls.get(id, ""))
+	var why := {}
+	var strips := Ring.piece_strips(me, bins, cls_of, Vector3.ZERO, [], c, why)
+	t.ok(strips.size() == 1, "one strip: the west side; the east side lies on the lane beside (%d, %s)" % [strips.size(), why])
+	t.ok(strips.size() == 1 and absf((strips[0].mid as Vector3).x + 3.05) < 0.01, "the strip runs 3.05 m west of the lane's line (%s)" % (strips[0].mid if strips.size() > 0 else "none"))
+	# the other carriageway of the same road with a 2.2 m median instead: no strip; one 5 m past a footpath: a strip
+	var median := _piece("m", "primary", -5.6, -1.0)
+	var why2 := {}
+	var none := Ring.piece_strips(me, Ring.lane_bins([me, next, median]), cls_of, Vector3.ZERO, [], c, why2)
+	t.ok(none.is_empty() and int(why2.get("beyond", 0)) > 0, "a strip with the road's other carriageway just beyond it is a median (%s)" % why2)
+	var far := _piece("m", "primary", -10.0, -1.0)
+	t.ok(Ring.piece_strips(me, Ring.lane_bins([me, next, far]), cls_of, Vector3.ZERO, [], c, {}).size() == 1, "a carriageway 5 m behind a footpath keeps the strip")
+	var why3 := {}
+	t.ok(Ring.piece_strips(me, bins, cls_of, Vector3.ZERO, [Rect2(-20, -40, 40, 80)], c, why3).is_empty() and int(why3.get("zone", 0)) > 0,
+		"no strip inside a people zone's rect")
+
+
+func test_a_strip_with_no_ground_at_its_height_is_cut() -> void:
+	var c := Ring.cfg()
+	var me := _piece("a", "primary", 0.0, 1.0)
+	var bins := Ring.lane_bins([me])
+	var cls_of := func(_id: String) -> String: return "primary"
+	# a deck ends 3.5 m west of the lane's line: the strip's outer edge (3.8 m) hangs over the drop
+	var deck := func(q: Vector3) -> bool: return q.x > -3.5
+	var why := {}
+	var west := Ring.piece_strips(me, bins, cls_of, Vector3.ZERO, [], c, why, deck).filter(func(st: Dictionary) -> bool: return (st.mid as Vector3).x < 0.0)
+	t.ok(west.is_empty() and int(why.get("ground", 0)) > 0, "no strip whose edge has no ground under it (%s)" % why)
+	var flat := func(_q: Vector3) -> bool: return true
+	t.ok(Ring.piece_strips(me, bins, cls_of, Vector3.ZERO, [], c, {}, flat).size() == 2, "with ground everywhere both sides keep their strip")

@@ -20,7 +20,7 @@ const Layout := preload("res://ai/people_layout.gd")
 const Wake := preload("res://ai/people_wake.gd")
 const Life := preload("res://ai/people_life.gd")
 const LifeRun := preload("res://ai/people_life_run.gd")
-const Ring := preload("res://ai/people_ring.gd")
+const Ring := preload("res://ai/people_ring_run.gd")
 const DATA := "res://data/people/zones.json"
 ## The body pool. The PD-01 zone asks for 222 by day and 262 at dusk plus its spots (P2-444, the denser Chowk); 260
 ## clamped the dusk peak (alive 260 of 263 wanted, P2-461), so the pool has room for the peak and the come-and-go.
@@ -101,7 +101,7 @@ var _prep := 0
 var _layout := {}
 var _fill_si := 0
 var _fill_pi := 0
-## (P2-960) The people ring round the player (people_ring.gd), with --people-ring=on: {on, wakes, empty, why, last}.
+## (P2-960) The people ring round the player (people_ring_run.gd), with --people-ring=on: {on, wakes, empty, why, last, job}.
 var ring := {"on": false, "wakes": 0, "empty": 0, "why": "", "last": {}}
 
 
@@ -170,7 +170,7 @@ func _tick(dt: float) -> void:
 	match state:
 		"asleep":
 			_poll += 1
-			if _poll % 10 == 0:
+			if _poll % 10 == 0 or Ring.busy(self):
 				_try_wake(focus)
 			elif not _early and _poll % 10 == 5:
 				_early = Wake.early(self)

@@ -52,10 +52,15 @@ for (let t = 0; t < watch; t += 2) {
     checks += 1;
     inLane += c.inLane;
     inGeometry += c.inGeometry;
-    for (const b of (c.bad || []).filter((x) => /lane|geometry|collider|thing|cover/i.test(x.why || '')).slice(0, 3)) if (bad.length < 6) bad.push(b);
+    // every row the check names but a closeness of two people or a foot off the ground: in a lane or inside geometry
+    for (const b of (c.bad || []).filter((x) => !/^overlap|^off the ground/.test(x.why || '')).slice(0, 3)) if (bad.length < 6) bad.push(b);
   }
   if (t === Math.round(watch / 2 / 2) * 2) await S.shot(`${shot}_a`);
 }
+// params.probe: [[x, z, y]] points answered in full by people('probe') (what the ground is there)
+const probes = [];
+for (const q of P.probe || []) probes.push({ at: q, r: await D.people('probe', { at: [q[0], q[1]], y: q[2], rays: true }) });
+if (probes.length) S.log('probes', probes);
 const perf = await D.perf(2000);
 const load1 = window.__hostLoad ? window.__hostLoad() : null;
 await S.shot(`${shot}_b`);
@@ -71,7 +76,7 @@ const med = (xs) => { const s = [...xs].sort((a, b) => a - b); return s[Math.flo
 const dayWalkers = Object.values(last.byClass || {}).reduce((a, b) => a + b.walkers, 0);
 const row = {
   pin, hour: info.hour, light: info.light, inView: { median: med(counts), min: Math.min(...counts), max: Math.max(...counts) }, walkingInView: med(walking),
-  ring: { main: last.main, view: last.view, byClass: last.byClass, buildMs: last.buildMs, wakes: ring.wakes, why: ring.why, fromCentre: ring.fromCentre, dayWalkers },
+  ring: { main: last.main, view: last.view, byClass: last.byClass, build: last.build, wakes: ring.wakes, why: ring.why, fromCentre: ring.fromCentre, dayWalkers },
   alive: info.alive, walking: info.walking, walkersNear40: dists.filter((d) => d < 40).length, nearestWalkerM: dists.length ? +dists[0].toFixed(1) : null, samples: last.samples, nearPaths: (info.ring || {}).near, waiting: info.waiting, want: info.want, checks, inLane, inGeometry, bad,
   cost: { tickUs: info.tickUs, wake: info.wake, frameP50: perf?.frameMs?.p50, frameP95: perf?.frameMs?.p95, drawCalls: perf?.drawCalls, load: [load0?.avg1, load1?.avg1], cores: load1?.cores },
 };

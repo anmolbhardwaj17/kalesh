@@ -26,7 +26,7 @@ static func info(pp: Node, list := false) -> Dictionary:
 		"alive": pp.people.size(), "walking": 0, "standing": 0, "sitting": 0, "waiting": 0, "corridor": 0, "sellers": 0, "corridorSellers": 0,
 		"byPose": {}, "byStand": {}, "byPath": {}, "sex": {"m": 0, "f": 0}, "age": {}, "looks": {}, "standIns": true, "byKind": {}, "byOutfit": {}}
 	if bool(pp.ring.on):
-		out["ring"] = preload("res://ai/people_ring.gd").numbers(pp)
+		out["ring"] = preload("res://ai/people_ring_run.gd").numbers(pp)
 	if pp.bodies == null:
 		return out
 	var keys := {}
