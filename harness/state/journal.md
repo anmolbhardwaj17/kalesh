@@ -3063,3 +3063,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-08 14:50 [P2-862] start (attempt 1): Old city front pieces (C1 part 1): window bay with chhajja and iron grille, and the shutter box
 - 2026-12-08 14:59 [P2-1053] added: Frame landmark leftovers: frame_marks_cost A/B in a quiet window, the T3 tower pick, the Humayun charbagh walks (type landmark)
 - 2026-12-08 14:59 [P2-1053] tagged: lane world, look auto
+- 2026-12-08 15:15 [P2-1054] added: Old city fronts to the hero bar: window bay and shutter box 3 m rows before the golden street (type prop)
