@@ -9966,6 +9966,41 @@
       "status": "redo",
       "round": 1,
       "history": []
+    },
+    {
+      "id": "k3_window_band",
+      "task": "P2-967",
+      "date": "2026-12-08",
+      "scorer": "builder",
+      "verified": false,
+      "by": "builder P2-967",
+      "commit": "850e424f2",
+      "sheet": "harness/reports/reality/k3_window_band.jpg",
+      "refs": [
+        "harness/design/reference/reality/k3_window_band/k3_kit_01.jpg",
+        "harness/design/reference/reality/k3_window_band/k3_kit_08.jpg",
+        "harness/design/reference/reality/k3_window_band/k3_kit_03.jpg",
+        "harness/design/reference/reality/k3_window_band/k3_kit_06.jpg",
+        "harness/design/reference/reality/k3_window_band/k3_kit_12.jpg",
+        "harness/design/reference/reality/k3_window_band/k3_kit_02.jpg"
+      ],
+      "scores": {
+        "shape": 6,
+        "size": 7,
+        "material": 6,
+        "wear": 5,
+        "detail": 5,
+        "mounting": 6,
+        "light": 6,
+        "game": 6
+      },
+      "average": 5.88,
+      "meets": false,
+      "pass": false,
+      "notes": "eggcrate bay of k3_kit_01: ledge, fins, recessed windows read; no AC units, top run-off band streaky, glass flat at night",
+      "status": "redo",
+      "round": 1,
+      "history": []
     }
   ]
 }

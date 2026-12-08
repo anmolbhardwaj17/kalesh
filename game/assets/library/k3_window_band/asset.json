@@ -1,0 +1,38 @@
+{
+  "kind": "k3_window_band",
+  "class": "hard_surface",
+  "original": "k3_window_band.glb",
+  "state": "candidate",
+  "stateReason": "passed the intake; an asset is approved only after a critic or the judge scores it in place",
+  "source": "blender_model",
+  "licence": "own work (project)",
+  "sourceUrl": null,
+  "files": [
+    "game/assets/library/k3_window_band/k3_window_band_baked.glb",
+    "game/assets/library/k3_window_band/k3_window_band_albedo_new.webp",
+    "game/assets/library/k3_window_band/k3_window_band_roughness_new.webp",
+    "game/assets/library/k3_window_band/k3_window_band_albedo_used.webp",
+    "game/assets/library/k3_window_band/k3_window_band_roughness_used.webp",
+    "game/assets/library/k3_window_band/k3_window_band_albedo_old.webp",
+    "game/assets/library/k3_window_band/k3_window_band_roughness_old.webp"
+  ],
+  "sha256": "a3a8346d0a82e2400e8d19c220f6bcf89fca6b1da348a7907aca61c7635905e0",
+  "measured": {
+    "tris": [
+      384,
+      122,
+      64
+    ],
+    "texelDensity": 314,
+    "materials": [
+      "kit_structure",
+      "kit_masonry",
+      "kit_metal",
+      "kit_glass"
+    ],
+    "collision": "none",
+    "scale": 1
+  },
+  "date": "2026-12-08T13:43:09.706Z",
+  "report": "harness/reports/intake/k3_window_band.json"
+}
