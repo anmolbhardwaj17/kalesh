@@ -2,7 +2,7 @@
 
 Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows: 44 (open 43, closed 1). Open by sev: car 12, 10m 11, 3m 6, perf 7, check 7.
+Rows: 47 (open 46, closed 1). Open by sev: car 12, 10m 12, 3m 6, perf 7, check 9.
 
 ## How to use it
 
@@ -26,8 +26,10 @@ None: no system has 2 open rows of one class.
 - frame landmarks: 2 (car 2)
 - golden traffic: 2 (perf 1, check 1)
 - HUD look pass: 2 (10m 2)
+- missions: 2 (10m 1, check 1)
 - traffic ring: 2 (car 1, perf 1)
 - CP kit: 1 (10m 1)
+- debug: 1 (check 1)
 - economy: 1 (10m 1)
 - far city: 1 (perf 1)
 - far ring: 1 (car 1)
@@ -52,7 +54,7 @@ None: no system has 2 open rows of one class.
 - wires (Blender): 1 (10m 1)
 - Yamuna: 1 (10m 1)
 
-## Open rows (43)
+## Open rows (46)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
@@ -99,6 +101,9 @@ None: no system has 2 open rows of one class.
 | R-042 | 12-09 | self | route guidance | missing | car | HUD | Turn card: HUD.md route guidance turn card, not in the gameplay track | GAMEPLAY_TRACK 9.5 |
 | R-043 | 12-09 | self | HUD look pass | look | 10m | HUD | HUD look to Q1 B: the louder, filmi look the owner chose on 2026-11-11 (P3-002) | decisions_archive "HUD answers (P1-003)" |
 | R-044 | 12-08 | self | harness task tool | - | check | task.mjs refine | refine add with a pipe inside the text needs the flag form; the row string cannot carry one | P2-1078 |
+| R-045 | 12-08 | self | missions | - | check | game/missions/world_adapter.gd | restore() only puts back vehicle pose and health; on-foot mode, actors and left_area come with GP-3 | P2-1065 |
+| R-046 | 12-08 | self | debug | - | check | game/debug/debug_server.gd | 613 lines, over the 600 module size tripwire; split the probe table out | P2-1065 |
+| R-047 | 12-08 | self | missions | - | 10m | mission_runner.gd marker | grey translucent column is a placeholder world marker; Saved note shows the raw reason mission crs0 | P2-1065 |
 
 ## Closed rows (1)
 

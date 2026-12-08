@@ -532,6 +532,42 @@
       "what": "refine add with a pipe inside the text needs the flag form; the row string cannot carry one",
       "from": "P2-1078",
       "state": "open"
+    },
+    {
+      "id": "R-045",
+      "date": "2026-12-08",
+      "source": "self",
+      "system": "missions",
+      "class": "",
+      "sev": "check",
+      "where": "game/missions/world_adapter.gd",
+      "what": "restore() only puts back vehicle pose and health; on-foot mode, actors and left_area come with GP-3",
+      "from": "P2-1065",
+      "state": "open"
+    },
+    {
+      "id": "R-046",
+      "date": "2026-12-08",
+      "source": "self",
+      "system": "debug",
+      "class": "",
+      "sev": "check",
+      "where": "game/debug/debug_server.gd",
+      "what": "613 lines, over the 600 module size tripwire; split the probe table out",
+      "from": "P2-1065",
+      "state": "open"
+    },
+    {
+      "id": "R-047",
+      "date": "2026-12-08",
+      "source": "self",
+      "system": "missions",
+      "class": "",
+      "sev": "10m",
+      "where": "mission_runner.gd marker",
+      "what": "grey translucent column is a placeholder world marker; Saved note shows the raw reason mission crs0",
+      "from": "P2-1065",
+      "state": "open"
     }
   ],
   "notes": [

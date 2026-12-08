@@ -3287,3 +3287,7 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-09 04:31 refine R-001 added from P2-1078 [check] harness task tool: refine add with a pipe inside the text needs the flag form; the row string cannot carry one
 - 2026-12-09 04:31 refine R-044 added [check] harness task tool: refine add with a pipe inside the text needs the flag form; the row string cannot carry one (from P2-1078)
 - 2026-12-09 04:32 [P2-1080] start (attempt 1): Merge check: npm run check:merge runs typecheck, the changed area's tests, a boot smoke
+- 2026-12-09 04:34 [P2-1065] done: Mission core pure logic (mission_core, schema, adapter, minimal runner); test_mission_core 4 suites pass; scenario gp_mission_core OK with real inputs; check:merge green, 0 console errors
+- 2026-12-09 04:34 refine R-045 added from P2-1065 [check] missions: restore() only puts back vehicle pose and health; on-foot mode, actors and left_area come with GP-3
+- 2026-12-09 04:34 refine R-046 added from P2-1065 [check] debug: 613 lines, over the 600 module size tripwire; split the probe table out
+- 2026-12-09 04:34 refine R-047 added from P2-1065 [10m] missions: grey translucent column is a placeholder world marker; Saved note shows the raw reason mission crs0
