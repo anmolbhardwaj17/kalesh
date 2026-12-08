@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-08T19:51:15.262Z",
+  "updated": "2026-12-08T19:52:28.509Z",
   "phases": [
     {
       "id": "P0",
@@ -37028,7 +37028,9 @@
       "kind": "bug",
       "status": "doing",
       "attempts": 1,
-      "notes": [],
+      "notes": [
+        "Started with P2-1063, then held: the brief check takes one brief per builder; runs right after P2-1063 on the same branch."
+      ],
       "created": "2026-12-04T11:39:53.288Z",
       "type": "bug",
       "lane": "world",
