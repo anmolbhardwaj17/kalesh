@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-08T04:52:26.975Z",
+  "updated": "2026-12-08T05:25:50.475Z",
   "phases": [
     {
       "id": "P0",
@@ -37461,6 +37461,31 @@
           ]
         }
       ]
+    },
+    {
+      "id": "P2-1044",
+      "phase": "P2",
+      "title": "Sight lines from named road views to the frame landmarks: Qutub from Aurobindo Marg, Cyber City from NH-48, then the photo sheet and the cost A/B",
+      "desc": "After two rounds (P2-476, P2-1043) the far landmarks stand right but the road views are blocked: from Aurobindo Marg (336 m) a mass wall and roadside trees hide Qutub Minar; from NH-48 a mass blocks Cyber City; in the wide shot Cyber City is lost among 120 m generic masses. Cut a sight corridor in masses.mjs and the frame planting from each named road view to its mark (like bandblocks.ts sight for the rim marks), rerun framemarks, masses, vegetation:frame and farlod:city, then the frame_marks road views, the dated photo beside game sheet (refs: qutub_outside_wall_2016-03-20 A.Savin FAL; qutub_complex_2016-12-05 CC BY-SA), and frame_marks_cost against frame_marks_cost_off in a quiet window. T3 tower: pick between the two OSM 'Delhi IGI tower' objects with a dated aerial. Lower priority by the two-round rule.",
+      "accept": [
+        "Qutub Minar read from Aurobindo Marg 150 to 400 m beside a dated photo",
+        "Cyber City read from NH-48",
+        "frame_marks_cost 0.3 ms or less, quiet window, load printed",
+        "The landmark stands at its registry position (north is up, -Z in the world) and its footprint matches the facts file within the stated tolerance (test)",
+        "A side by side of a dated reference photo and the game view, and a wide shot where it sits in the city next to buildings and roads",
+        "Respect rule (GAME.md): the named shots are read for it"
+      ],
+      "deps": [
+        "P2-1043"
+      ],
+      "agent": "builder",
+      "priority": 3,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-08T05:25:50.474Z",
+      "type": "landmark"
     }
   ]
 }
