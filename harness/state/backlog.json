@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-08T20:57:25.592Z",
+  "updated": "2026-12-08T20:57:29.025Z",
   "phases": [
     {
       "id": "P0",
@@ -31577,7 +31577,7 @@
       "agent": "builder",
       "priority": 2,
       "kind": "feature",
-      "status": "partial",
+      "status": "done",
       "attempts": 1,
       "notes": [
         "From P2-837 (2026-12-08): electric_pole (Blender, poles_blender.py) is blocked at 10 m by its reader on cable load: the photo add_01 shows a dense tangle of dozens of wires, loops and drooping runs at the head, the model a tidy bundle. Build the head tangle here with the bundles, and add the pole_transformer as its own kind electric_pole_transformer (placed only where a feeder needs one). The reader's 3 m rows for the pole's next pass: wear too weak (no rust band, dust gradient or stains; calibrate from a photo with WEAR_CALIBRATION), head too neat and symmetric (bent arms, strapped boxes), posters too crisp, no mid-height fittings (sign, clamps, meter box), no swaged joints, no base collar or tar patch. List: .worktrees/blender harness/reports/lookdev/electric_pole__bake_old/reader.json. Then run intake plus intake.mjs lookdev --date for electric_pole."
@@ -31592,11 +31592,14 @@
         "at": "2026-12-08T03:05:55.544Z",
         "reason": "Readers blocked electric_pole (round 2), kit_cables and electric_box at 10 m on the wire mass no lone asset carries; transformer not built; by the two-round rule moved to the street wire system P2-1039. Forced: the blender lane's chain is open",
         "followup": "P2-1039",
-        "lane": "blender"
+        "lane": "blender",
+        "closedAt": "2026-12-08T20:57:29.025Z",
+        "closeSummary": "Flow reset 2026-12-09: good enough at the common bar; the rest is on the refine register as R-025 (harness/design/REFINE.md)"
       },
       "summary": "Pole head tangle (bent arms, jumpers, slack loops, strapped box), kit_cables and electric_box built in Blender; one command per kind; dry intakes PASS (pole 1988 tris 492 px/m, cables 1404 tris 499 px/m, box 190 tris 738 px/m); kind tests green; npm test exit 0. Not taken in; code kinds stay. PR 595.",
       "done": "2026-12-08T03:05:55.544Z",
-      "commit": "f64d54958"
+      "commit": "f64d54958",
+      "closed": "2026-12-08T20:57:29.025Z"
     },
     {
       "id": "P2-841",
