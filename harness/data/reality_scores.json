@@ -4967,48 +4967,31 @@
     },
     {
       "id": "dustbin_street",
-      "task": "P2-156",
-      "date": "2026-11-20",
-      "scorer": "critic",
-      "verified": true,
-      "by": "verifier P2-156 194709f",
-      "commit": "194709f",
-      "source": {
-        "report": "harness/data/critic/P2-156/2026-11-20_2.json",
-        "role": "verifier",
-        "task": "P2-156",
-        "commit": "194709f"
-      },
+      "task": "P2-848",
+      "date": "2026-12-08",
+      "scorer": "builder",
+      "verified": false,
+      "by": "builder",
+      "commit": "9a9eee675",
       "sheet": "harness/reports/reality/dustbin_street.jpg",
       "refs": [
         "harness/design/reference/reality/dustbin_street/add_01.jpg"
       ],
       "scores": {
-        "shape": 8,
-        "size": 7.5,
-        "material": 7.5,
-        "wear": 7,
-        "detail": 7.5,
+        "shape": 7,
+        "size": 8,
+        "material": 6.5,
+        "wear": 5.5,
+        "detail": 6.5,
         "mounting": 7.5,
         "light": 7,
-        "game": 8
+        "game": 7
       },
-      "view": "walkup",
-      "why": {
-        "shape": "moulded twin bin, lids, clasps and wet and dry labels match the MCD bin at Purana Qila",
-        "size": "size near the photo, slightly small against the figure",
-        "material": "moulded plastic with sheen, label print reads",
-        "wear": "clean plastic, a few scuffs, no stains or dust at the base",
-        "detail": "clasps, lid and Hindi and English label read at close",
-        "mounting": "stand feet sit on the paving, small",
-        "light": "night close board dark",
-        "game": "reads as a Delhi twin bin"
-      },
-      "average": 7.5,
-      "meets": true,
-      "pass": true,
-      "notes": "Average 7.5, passes at the line. Ref is Delhi (Purana Qila). Lowest 7: wear and light",
-      "status": "ok",
+      "average": 6.88,
+      "meets": false,
+      "pass": false,
+      "notes": "Blender twin bin (P2-848 bake_used): rounded moulded bins, hinge plates with bolts, straps, panels printed; wear light at 3 m, litter small, pad reads pale",
+      "status": "redo",
       "round": 2,
       "history": [
         {
@@ -5075,6 +5058,23 @@
             "wear": 7,
             "detail": 7.5,
             "mounting": 8,
+            "light": 7,
+            "game": 8
+          }
+        },
+        {
+          "date": "2026-11-20",
+          "scorer": "critic",
+          "by": "verifier P2-156 194709f",
+          "average": 7.5,
+          "pass": true,
+          "scores": {
+            "shape": 8,
+            "size": 7.5,
+            "material": 7.5,
+            "wear": 7,
+            "detail": 7.5,
+            "mounting": 7.5,
             "light": 7,
             "game": 8
           }
@@ -5148,48 +5148,31 @@
     },
     {
       "id": "police_booth",
-      "task": "P2-160",
-      "date": "2026-11-21",
-      "scorer": "critic",
-      "verified": true,
-      "by": "verifier P2-160 e0e4bd0",
-      "commit": "e0e4bd0",
-      "source": {
-        "report": "harness/data/critic/P2-160/2026-11-21.json",
-        "role": "verifier",
-        "task": "P2-160",
-        "commit": "e0e4bd0"
-      },
+      "task": "P2-848",
+      "date": "2026-12-08",
+      "scorer": "builder",
+      "verified": false,
+      "by": "builder",
+      "commit": "9a9eee675",
       "sheet": "harness/reports/reality/police_booth.jpg",
       "refs": [
         "harness/design/reference/owner/ajmeri_gate/01_front_arch_street.jpg"
       ],
       "scores": {
-        "shape": 8,
+        "shape": 7.5,
         "size": 8,
-        "material": 8,
-        "wear": 7.5,
-        "detail": 8,
+        "material": 7,
+        "wear": 6.5,
+        "detail": 7,
         "mounting": 7.5,
-        "light": 7.5,
-        "game": 8
+        "light": 7,
+        "game": 7
       },
-      "view": "walkup",
-      "why": {
-        "shape": "red and blue cabin, canopy, barred window, step and Delhi Police board, same read as the Delhi photo (p160_booth_close",
-        "size": "Average 7.8, passes. Next: dirt line and grass at the plinth, a roof lamp",
-        "material": "painted steel with rust chips, board with real script",
-        "wear": "rust specks and chips on both leaves, the base is clean",
-        "detail": "112 plate, Hindi and English board, camera box, grille, plinth step",
-        "mounting": "slab and step sit on the median soil, no dirt line at the base",
-        "light": "no lamp glow read at night",
-        "game": "Average 7.8, passes. Next: dirt line and grass at the plinth, a roof lamp"
-      },
-      "average": 7.81,
-      "meets": true,
-      "pass": true,
-      "notes": "Average 7.8, passes. Next: dirt line and grass at the plinth, a roof lamp",
-      "status": "ok",
+      "average": 7.19,
+      "meets": false,
+      "pass": false,
+      "notes": "Blender booth (P2-848 bake_used): gabled tin roof from the Ajmeri Gate photo, sheet skin on metal_painted_sheet with cover strips, rivets, dents, printed board, posters and 112 sticker; glass reads plain, roof top pale",
+      "status": "redo",
       "round": 1,
       "history": [
         {
@@ -5275,6 +5258,23 @@
             "mounting": 8,
             "light": 8,
             "game": 7.5
+          }
+        },
+        {
+          "date": "2026-11-21",
+          "scorer": "critic",
+          "by": "verifier P2-160 e0e4bd0",
+          "average": 7.81,
+          "pass": true,
+          "scores": {
+            "shape": 8,
+            "size": 8,
+            "material": 8,
+            "wear": 7.5,
+            "detail": 8,
+            "mounting": 7.5,
+            "light": 7.5,
+            "game": 8
           }
         }
       ]

@@ -1432,6 +1432,50 @@
       "licenceUrl": "https://docs.ambientcg.com/license/",
       "credit": "Created using Ground054 from ambientCG.com, licensed under the Creative Commons CC0 1.0 Universal License",
       "note": "P2-826 baked wear: the Color map of Ground054 (https://ambientcg.com/a/Ground054), dry tan ground: the colour of Delhi footpath dust and grime; tools/assets/blender_wear.mjs"
+    },
+    "surface_ph_green_metal_rust_info": {
+      "file": "data/surfaces/polyhaven/green_metal_rust/info.json",
+      "bytes": 1063,
+      "sha256": "f607e0a3ab10f09f050d5581b16866f48b8d25637013b2113007a09ab83a4c85",
+      "date": "2026-12-08",
+      "url": "https://api.polyhaven.com/info/green_metal_rust",
+      "licence": "CC0-1.0",
+      "licenceUrl": "https://polyhaven.com/license",
+      "credit": "green_metal_rust by Rob Tuytel, Poly Haven (polyhaven.com), CC0",
+      "note": "P2-743 surface set metal_painted_sheet: the API record (dimensions in mm, authors)"
+    },
+    "surface_ph_green_metal_rust_albedo": {
+      "file": "data/surfaces/polyhaven/green_metal_rust/green_metal_rust_diff_2k.jpg",
+      "bytes": 787402,
+      "sha256": "727515554ffb6410be82d3625a2837fe46612cb186ec391f77c50bd52c4d7ab2",
+      "date": "2026-12-08",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/green_metal_rust/green_metal_rust_diff_2k.jpg",
+      "licence": "CC0-1.0",
+      "licenceUrl": "https://polyhaven.com/license",
+      "credit": "green_metal_rust by Rob Tuytel, Poly Haven (polyhaven.com), CC0",
+      "note": "P2-743 surface set metal_painted_sheet: Diffuse 2k jpg"
+    },
+    "surface_ph_green_metal_rust_normal": {
+      "file": "data/surfaces/polyhaven/green_metal_rust/green_metal_rust_nor_gl_2k.png",
+      "bytes": 11611798,
+      "sha256": "103eeb774e68bee61292e5a95de1b9ad040c56185c39a7485c5cefca8b064326",
+      "date": "2026-12-08",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/green_metal_rust/green_metal_rust_nor_gl_2k.png",
+      "licence": "CC0-1.0",
+      "licenceUrl": "https://polyhaven.com/license",
+      "credit": "green_metal_rust by Rob Tuytel, Poly Haven (polyhaven.com), CC0",
+      "note": "P2-743 surface set metal_painted_sheet: nor_gl 2k png"
+    },
+    "surface_ph_green_metal_rust_orm": {
+      "file": "data/surfaces/polyhaven/green_metal_rust/green_metal_rust_arm_2k.jpg",
+      "bytes": 477556,
+      "sha256": "5e6592a800b82bff8cd24fa0ceb84588c1396ee56992ab8c85fd44f607f4de46",
+      "date": "2026-12-08",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/green_metal_rust/green_metal_rust_arm_2k.jpg",
+      "licence": "CC0-1.0",
+      "licenceUrl": "https://polyhaven.com/license",
+      "credit": "green_metal_rust by Rob Tuytel, Poly Haven (polyhaven.com), CC0",
+      "note": "P2-743 surface set metal_painted_sheet: arm 2k jpg"
     }
   },
   "unreachable": {}

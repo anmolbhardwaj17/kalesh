@@ -78,6 +78,21 @@
    "source": "polyhaven yellow_plaster",
    "licence": "CC0-1.0"
   },
+  "metal_painted_sheet": {
+   "name": "painted sheet steel",
+   "tone": "#5d6166",
+   "tone_from": "game/data/materials.json metal_painted_grey.surface.tone",
+   "scan_m": [
+    1,
+    1
+   ],
+   "repeats": [
+    2,
+    2
+   ],
+   "source": "polyhaven green_metal_rust",
+   "licence": "CC0-1.0"
+  },
   "paving_sandstone_red": {
    "name": "red sandstone paving",
    "tone": "#8a5c4e",

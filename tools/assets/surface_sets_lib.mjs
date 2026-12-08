@@ -19,7 +19,7 @@ export const LIBRARIES = {
   ambientcg: { record: 'ambientcg_cc0', licenceUrl: 'https://docs.ambientcg.com/license/', page: (a) => `https://ambientcg.com/a/${a}`, credit: (a) => `Created using ${a} from ambientCG.com, licensed under the Creative Commons CC0 1.0 Universal License` },
 };
 
-/** The 12 sets. `metres`: the real size of the scan (x, y) as its library states it (Poly Haven info `dimensions` in mm,
+/** The 13 sets (12 of the old city family, P2-743, and P2-848's painted sheet steel). `metres`: the real size of the scan (x, y) as its library states it (Poly Haven info `dimensions` in mm,
  * ambientCG `dimensionX/Y` in cm; the download checks the API still says so). `tone`: where the colour comes from, the
  * tone of the kind the set will replace on the pilot block (blueprint chandni_chowk_main plots M1 to M3: market_red and
  * its faded form on the walls, the bazaar kit's grey shutter, the materials of the ground and plinth). */
@@ -55,6 +55,13 @@ export const SETS = {
   wood_plank_painted: {
     name: 'painted wood plank', library: 'polyhaven', asset: 'blue_painted_planks', metres: [1, 1],
     tone: { from: 'palette', key: 'green_timber' }, replaces: 'painted plank doors and stall boards (green_timber)',
+  },
+  // (P2-848) the painted sheet steel of a police booth's walls and frames (a big Blender prop's tiling slot): Poly
+  // Haven's flat painted steel with fine scratches and rust specks, toned to the neutral grey paint so the bake's
+  // atlas colour (blue, red, white) scales it (prop_baked_tiling.gdshader)
+  metal_painted_sheet: {
+    name: 'painted sheet steel', library: 'polyhaven', asset: 'green_metal_rust', metres: [1, 1],
+    tone: { from: 'material', key: 'metal_painted_grey' }, replaces: 'the painted sheet walls of booths and cabins (a Blender prop tiling slot)',
   },
   sheet_corrugated: {
     name: 'corrugated sheet', library: 'polyhaven', asset: 'corrugated_iron_03', metres: [2, 2],
