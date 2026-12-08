@@ -1,0 +1,19 @@
+{
+ "asset": "traffic_signal__bake_old_r2",
+ "sheet": "2026-12-08.jpg",
+ "photo": "photo 2022-08-30, Pinakpani, CC BY-SA 4.0",
+ "maker": "builder P2-1050",
+ "reader": "reader P2-1050 look-dev reader",
+ "model": "sonnet",
+ "batch": ["traffic_signal__bake_old_r2"],
+ "bar": "common",
+ "minutes": 9,
+ "rows": [
+  {"differs": "Pole colour now reads orange with black bands at 4.5 m and at the far 13.6 m cell, as in the photo (round 1 block cleared). It is a little duller and rust-brown than the photo's bright orange-yellow, and the black bands are wider than the photo's, so at 3 m the pole is slightly dark; at 10 m the hue and banding still read right", "notice": 3},
+  {"differs": "finish: at 10 m the signal reads as a real Delhi signal and is inside a GTA V or Watch Dogs 2 frame. At 3 m the head now has visors with depth, a yellow backplate border, mounting straps and brackets, a cable drop and a worn timer box, so it holds the bar; only the concrete base is a plain smooth brown block with little dust or edge wear", "notice": 3},
+  {"differs": "Back of the head now shows a backplate with two strap brackets and the pole clamp; it reads as a real fitting from 3/4 back. Only the missing cable gland and bolt heads are noticeable close up", "notice": 3},
+  {"differs": "Photo shows an orange mast with an arm and a second head hung over the road; the sheet shows one head on a straight pole (known: a mast variant is a separate future kind)", "notice": 3},
+  {"differs": "At 22:00 the red lens and timer digits glow only softly against the dark street, so the head reads dim beyond 10 m (known: night glow strength lives in a game shader, not this kind)", "notice": 3},
+  {"differs": "Wear at the foot is mild: base plate bolts and a little rust are present but the paint at the pole foot shows little dust or splash staining compared with the photo's roadside post", "notice": 0}
+ ]
+}

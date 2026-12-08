@@ -81,7 +81,12 @@ export const WEAR_PHOTO_SAMPLES = [
   { id: 'heritage_foot_cc06', kind: 'cc_lamp_heritage', photo: 'harness/design/reference/owner/chandni_chowk_main/06_2026-11-18_156.jpg', date: '2026-11-18', crop: [0, 0, 1, 1], kit: '#2e3032',
     boxes: { paint: [[0.0003, 0.6244, 0.0047, 0.6611], 'any'], neck: [[0.004, 0.69, 0.02, 0.735], 'any'], foot: [[0.0063, 0.7444, 0.0231, 0.7689], 'any'],
       dust: [[0.031, 0.689, 0.0625, 0.728], 'any'], pad: [[0, 0.775, 0.04, 0.79], 'any'] },
-    measured: { paint: '#433a3b', neck: '#544c4c', foot: '#56504d', dust: '#826d68', pad: '#7b6f6a' } },
+    measured: { paint: '#433a3b', neck: '#544c4c', foot: '#56504d', dust: '#826d68', pad: '#7b6f6a' } },  // (P2-1050) the median blinker of Barakhamba Road (Wikimedia Commons, Pinakpani, 2022-08-30, 760 px): its orange
+  // pole's shaded face at about 1.5 to 3 m (box paint), the foot over its base plate at 0 to 0.4 m (box foot) and the
+  // median's dusty concrete top beside it (box dust)
+  { id: 'signal_median_add00', kind: 'traffic_signal', photo: 'harness/design/reference/reality/traffic_signal/add_00.jpg', date: '2022-08-30', crop: [0, 0, 1, 1], kit: '#d8862a',
+    boxes: { paint: [[0.4987, 0.47, 0.5066, 0.7], 'any'], foot: [[0.4974, 0.885, 0.5079, 0.935], 'any'], dust: [[0.49, 0.965, 0.52, 1.0], 'any'] },
+    measured: { paint: '#c1732b', foot: '#a55b2c', dust: '#5d4f51' } },
 ];
 
 /**
@@ -128,6 +133,10 @@ export const WEAR_CALIBRATION = {
   lamp_street_pole: { photo: 'pole_median_sv06', foot_strength: 0.35, dust: '#987a63', foot_m: 0.5,
     band: { lo: 2.0, hi: 2.7, soft: 0.15, col: '#5e5445', cover: 0.85 } },
   cc_lamp_heritage: { photo: 'heritage_foot_cc06', foot_strength: 0.27, dust: '#826d68', foot_m: 0.5 },
+  // (P2-1050) The Barakhamba Road median blinker (2022-08-30): foot cover 0.38 of the median's dark dusty concrete
+  // (#5d4f51) over the orange paint up to its base plate and a little above (foot_m 0.5: full to 0.3 m); the paint's
+  // saturation 0.78 against the kit's 0.81 (fade 0.05: a pole repainted every few years, dull but not chalky).
+  traffic_signal: { photo: 'signal_median_add00', foot_strength: 0.38, dust: '#5d4f51', fade: 0.05, sat: 0.78, foot_m: 0.5 },
   handcart: { photo: 'handcart_wheel_add00', foot_strength: 0.04, dust: '#9f9c99', foot_m: 0.45,
     paint: { green: { base: '#2a5e3c', photo: '#3a544c', mode: 'hue', sample: 'handcart_green_add02' } } },
 };
@@ -358,14 +367,22 @@ export const WEAR_KINDS = {
     print_sign: { bare: '#a9aaa6', rough: 0.45, bare_rough: 0.7,
       regions: [{ x: [-0.28, 0.28], z: [2.5, 2.88], soft: 0.05, col: '#77736a', cover: 0.3, fall: 'down', zs: 3, xs: 1.4, states: ['used', 'old'] }] },
   },
-  // (P2-852) The signal: zinc to dull zinc and rust spots; the black and yellow enamel of the bands chips to the zinc
-  // under it where shoes and kicks reach (the code kind's kick band), and rust runs down the pole from under each
-  // bracket's band clamp (used and old); the black polycarbonate scuffs paler, never to another colour; the cast
-  // pedestal chips to paler concrete.
+  // (P2-852, P2-1050) The signal: the orange enamel of the pole (and the black of its bands and head) chips to the zinc
+  // under it at the arrises and where shoes and kicks reach; a film of the road's grey-brown dust in a soft patchwork
+  // over every painted face (a neutral dust, so the black head greys and the orange dulls, never an orange blotch on
+  // black); rust runs down the pole from the countdown's clamp and cable gland at 2.6 m (used and old; higher up the
+  // head covers the pole from the front, and a region is a box in x and z only, so no run is drawn there); the
+  // galvanised brackets, base plate and anchor bolts dull to warm zinc, rust blooming round the anchor nuts and down
+  // the bracket clamps; the cast pedestal chips to paler concrete.
   traffic_signal: {
     metal_galvanised: { bare: '#6f5d4d', rough: 0.5, bare_rough: 0.8,
-      regions: [{ x: [-0.07, 0.07], z: [2.4, 3.22], soft: 0.03, col: '#6b4b37', cover: 0.5, fall: 'down', zs: 3, xs: 1.4, states: ['used', 'old'] }] },
-    metal_painted: { bare: '#8d8f8c', rough: 0.55, bare_rough: 0.8 },
+      regions: [
+        { x: [-0.18, 0.18], z: [0.17, 0.25], soft: 0.03, col: '#6b4b37', cover: 0.6, states: ['used', 'old'] },
+        { x: [-0.06, 0.06], z: [3.2, 3.92], soft: 0.02, col: '#6b4b37', cover: 0.45, fall: 'down', zs: 3, xs: 1.4, states: ['used', 'old'] },
+      ] },
+    metal_painted: { bare: '#8d8f8c', rough: 0.5, bare_rough: 0.8,
+      patches: [{ scan: 'edge', tile: [0.6, 1.8], lo: 0.18, hi: 0.32, col: '#9a8a76', cover: 0.35, rough: 0.75 }],
+      regions: [{ x: [-0.07, 0.07], z: [2.0, 2.62], soft: 0.03, col: '#7a4a30', cover: 0.5, fall: 'down', zs: 3, xs: 1.4, states: ['used', 'old'] }] },
     concrete_precast: { bare: '#a49e94', rough: 0.9, bare_rough: 0.95 },
   },
 };
