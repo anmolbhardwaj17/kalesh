@@ -31,6 +31,8 @@ const RingPlan := preload("res://world/streaming/ring_plan.gd")
 const AttachQueue := preload("res://world/streaming/attach_queue.gd")
 ## (P2-509) the boot profile the city fills (laps, these prepare and attach sums), reported under info().boot
 const BootProfile := preload("res://core/boot_profile.gd")
+## (P2-1038) the river sheet's carve of the frame ground, applied to a tile's bytes as it is read
+const RiverSheet := preload("res://world/systems/river_sheet.gd")
 const READING := 0
 const ATTACHING := 1
 const LIVE := 2
@@ -374,6 +376,7 @@ func _read_job(job: Dictionary) -> void:
 	if tile.ok and tile.key != job.key:
 		tile = {"ok": false, "error": "%s holds tile %d_%d" % [job.path, tile.key.x, tile.key.y]}
 	if tile.ok:
+		RiverSheet.carve_tile(tile)
 		var parts := {}
 		var sys_us := {}
 		for sys: Object in job.systems:

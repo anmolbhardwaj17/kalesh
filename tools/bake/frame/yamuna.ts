@@ -26,6 +26,16 @@ export const SHEET = {
   minPieceM2: 2,
   /** the clipper precision (decimal places) */
   dp: 3,
+  /** (P2-1038) within this many metres of the pilot's water at the outline the sheet's level blends to that water's */
+  joinRampM: 300,
+  /** (P2-1038) the frame ground under the blended sheet is carved this far under the water at the sheet's edge ... */
+  carveEdgeM: 0.3,
+  /** ... and this far a carveRampM in from the edge */
+  carveDeepM: 1.2,
+  carveRampM: 12,
+  /** (P2-1038) the bank skirt: from the sheet's edge this far out, down to this far under the ground or road there */
+  bankM: 2.5,
+  bankBelowM: 0.1,
 };
 
 /** The tile materials that are the ground the water covers (their highest point under the channel sets its level). */
@@ -159,9 +169,10 @@ export interface SheetMesh {
 /**
  * The sheet: the region cut to the level cells, each piece triangulated, every vertex at the highest level of the
  * cells whose square holds it (so a vertex two pieces share has one height and every triangle stands at or over its
- * own cell's level). Vertices are shared by position (1 mm). Cells with no level are left dry.
+ * own cell's level), then through `adjust` when given (P2-1038: blended to the pilot's water near the outline).
+ * Vertices are shared by position (1 mm). Cells with no level are left dry.
  */
-export function sheetMesh(region: PathsD, r: Raster, level: Float32Array, dp = SHEET.dp, minPieceM2 = SHEET.minPieceM2): SheetMesh {
+export function sheetMesh(region: PathsD, r: Raster, level: Float32Array, dp = SHEET.dp, minPieceM2 = SHEET.minPieceM2, adjust?: (x: number, z: number, y: number) => number): SheetMesh {
   const out: SheetMesh = { pos: [], idx: [], cells: 0, areaM2: 0 };
   const seen = new Map<string, number>();
   const lv = (i: number, j: number): number => (i < 0 || j < 0 || i >= r.nx || j >= r.nz ? NaN : (level[j * r.nx + i] as number));
@@ -183,6 +194,8 @@ export function sheetMesh(region: PathsD, r: Raster, level: Float32Array, dp = S
     if (have !== undefined) return have;
     let y = heightAt(x, z);
     if (!Number.isFinite(y)) y = cellLevel;
+    // (P2-1038) the level near the pilot's water blends to it
+    if (adjust) y = adjust(x, z, y);
     const n = out.pos.length / 3;
     out.pos.push(x, y, z);
     seen.set(key, n);
@@ -289,6 +302,210 @@ export function inside(paths: PathsD, x: number, z: number): boolean {
     }
   }
   return c;
+}
+
+/** Plan barycentric height of a triangle at (x, z), or NaN when the point is outside it (tolerance `eps` m2). */
+export function triHeight(t: Tri3, x: number, z: number, eps = 1e-9): number {
+  const [ax, ay, az, bx, by, bz, cx, cy, cz] = t;
+  const det = (bz - cz) * (ax - cx) + (cx - bx) * (az - cz);
+  if (Math.abs(det) < 1e-12) return NaN;
+  const u = ((bz - cz) * (x - cx) + (cx - bx) * (z - cz)) / det;
+  const v = ((cz - az) * (x - cx) + (ax - cx) * (z - cz)) / det;
+  const w = 1 - u - v;
+  if (u < -eps || v < -eps || w < -eps) return NaN;
+  return u * ay + v * by + w * cy;
+}
+
+/** The lowest and highest surface of the indexed triangles at (x, z) (NaN, NaN where none covers it). */
+export function heightsAt(ix: TriIndex, x: number, z: number): [number, number] {
+  let lo = NaN, hi = NaN;
+  for (const k of ix.near(x, z, x, z)) {
+    const y = triHeight(ix.tris[k] as Tri3, x, z, 1e-7);
+    if (!Number.isFinite(y)) continue;
+    if (!(y >= lo)) lo = y;
+    if (!(y <= hi)) hi = y;
+  }
+  return [lo, hi];
+}
+
+/** The triangles of a sheet as Tri3 (world metres). */
+export function sheetTris(s: { pos: number[]; idx: number[] }): Tri3[] {
+  const P = s.pos, out: Tri3[] = [];
+  for (let k = 0; k + 2 < s.idx.length; k += 3) {
+    const t: Tri3 = [0, 0, 0, 0, 0, 0, 0, 0, 0];
+    for (let q = 0; q < 3; q++) { const v = (s.idx[k + q] as number) * 3; t[q * 3] = P[v] as number; t[q * 3 + 1] = P[v + 1] as number; t[q * 3 + 2] = P[v + 2] as number; }
+    out.push(t);
+  }
+  return out;
+}
+
+/**
+ * (P2-1038) The pilot's water at the outline: points [x, z, y] on the pilot water's edges that face the frame's
+ * channel, every `stepM`. A sheet vertex near one takes its level (joinLevel), so the two waters meet as one.
+ */
+export class JoinPoints {
+  readonly pts: number[] = [];
+  private readonly g: number;
+  private readonly cells = new Map<string, number[]>();
+  constructor(g = 100) {
+    this.g = g;
+  }
+  add(x: number, z: number, y: number): void {
+    const k = this.pts.length / 3;
+    this.pts.push(x, z, y);
+    const key = `${Math.floor(x / this.g)}_${Math.floor(z / this.g)}`;
+    const l = this.cells.get(key);
+    if (l) l.push(k); else this.cells.set(key, [k]);
+  }
+  get size(): number {
+    return this.pts.length / 3;
+  }
+  /** The nearest point within `reach`: [distance, its water y], or [Infinity, NaN]. */
+  nearest(x: number, z: number, reach: number): [number, number] {
+    let best = Infinity, y = NaN;
+    const g = this.g;
+    for (let j = Math.floor((z - reach) / g); j <= Math.floor((z + reach) / g); j++) {
+      for (let i = Math.floor((x - reach) / g); i <= Math.floor((x + reach) / g); i++) {
+        for (const k of this.cells.get(`${i}_${j}`) ?? []) {
+          const d = Math.hypot((this.pts[k * 3] as number) - x, (this.pts[k * 3 + 1] as number) - z);
+          if (d < best && d <= reach) { best = d; y = this.pts[k * 3 + 2] as number; }
+        }
+      }
+    }
+    return [best, y];
+  }
+}
+
+/** (P2-1038) The sheet's level at a point `d` metres from the pilot's water (at `py`): the free level blended to it. */
+export function joinLevel(yFree: number, d: number, py: number, rampM = SHEET.joinRampM): number {
+  if (!Number.isFinite(d) || !Number.isFinite(py) || d >= rampM) return yFree;
+  const t = Math.max(0, d / rampM);
+  const w = 1 - t * t * (3 - 2 * t);
+  return yFree + (py - yFree) * w;
+}
+
+/** (P2-1038) The carved ground's height for a vertex `dIn` metres inside the sheet's edge under water at `water`. */
+export function carveTarget(water: number, dIn: number): number {
+  const t = Math.min(1, Math.max(0, dIn / SHEET.carveRampM));
+  return water - SHEET.carveEdgeM - (SHEET.carveDeepM - SHEET.carveEdgeM) * t;
+}
+
+/** Metres from each set cell's centre to the nearest unset cell's centre (a two pass chamfer, 3-4 weights), 0 for unset. */
+export function insideDistance(mask: Uint8Array, r: Raster): Float32Array {
+  const n = r.nx * r.nz, d = new Float32Array(n);
+  const BIG = 1e9;
+  for (let k = 0; k < n; k++) d[k] = mask[k] ? BIG : 0;
+  const at = (i: number, j: number): number => (i < 0 || j < 0 || i >= r.nx || j >= r.nz ? 0 : (d[j * r.nx + i] as number));
+  for (let j = 0; j < r.nz; j++) for (let i = 0; i < r.nx; i++) {
+    const k = j * r.nx + i;
+    if (!mask[k]) continue;
+    d[k] = Math.min(d[k] as number, at(i - 1, j) + 3, at(i, j - 1) + 3, at(i - 1, j - 1) + 4, at(i + 1, j - 1) + 4);
+  }
+  for (let j = r.nz - 1; j >= 0; j--) for (let i = r.nx - 1; i >= 0; i--) {
+    const k = j * r.nx + i;
+    if (!mask[k]) continue;
+    d[k] = Math.min(d[k] as number, at(i + 1, j) + 3, at(i, j + 1) + 3, at(i + 1, j + 1) + 4, at(i - 1, j + 1) + 4);
+  }
+  // in cell steps of 3 per cell; the first cell inside is half a cell from the edge
+  for (let k = 0; k < n; k++) d[k] = mask[k] ? Math.max(0, ((d[k] as number) / 3 - 0.5) * r.g) : 0;
+  return d;
+}
+
+/** The edges used by one triangle only: [a, b, the third vertex] as vertex numbers. */
+export function boundaryEdges(idx: number[]): [number, number, number][] {
+  const seen = new Map<string, [number, number, number] | null>();
+  for (let k = 0; k + 2 < idx.length; k += 3) {
+    for (let q = 0; q < 3; q++) {
+      const a = idx[k + q] as number, b = idx[k + ((q + 1) % 3)] as number, c = idx[k + ((q + 2) % 3)] as number;
+      const key = a < b ? `${a}_${b}` : `${b}_${a}`;
+      seen.set(key, seen.has(key) ? null : [a, b, c]);
+    }
+  }
+  return [...seen.values()].filter((e): e is [number, number, number] => e !== null);
+}
+
+/** Pushes a triangle facing up (Godot clockwise seen from above: the sheet's own winding rule). */
+export function pushUp(pos: number[], idx: number[], a: number, b: number, c: number): void {
+  const ax = pos[a * 3] as number, az = pos[a * 3 + 2] as number;
+  const ux = (pos[b * 3] as number) - ax, uz = (pos[b * 3 + 2] as number) - az;
+  const vx = (pos[c * 3] as number) - ax, vz = (pos[c * 3 + 2] as number) - az;
+  if (uz * vx - ux * vz < 0) idx.push(a, b, c); else idx.push(a, c, b);
+}
+
+export interface BankSkirt {
+  /** the bank faces (their own surface: earth, where the edge drops more than 0.1 m to the ground or road) */
+  bank: { pos: number[]; idx: number[] };
+  /** edges skipped (the join to the pilot's water, the map's edge), skirted flat as water, skirted as bank */
+  edges: { skipped: number; water: number; bank: number };
+  /** the outer vertices: [x, z, their y, the floor there] for the checks */
+  outer: number[];
+  /** per skirted edge vertex its strip: [x, y, z at the sheet's edge, x, y, z at the outer edge] */
+  strips: number[];
+}
+
+/**
+ * (P2-1038) The skirt round the sheet's edge: every boundary edge not skipped (`skip(midX, midZ, nx, nz)` with the
+ * outward normal) gets a strip `bankM` wide out from it. Its outer edge stands `bankBelowM` under the floor there
+ * (`floorAt`: the lowest ground or road face, NaN for none), never over the water. A strip that stays within 0.1 m
+ * of the water and has no road under it continues the water (appended to the sheet, sharing its edge vertices); one
+ * that drops is a bank in its own surface, so the water meets the ground with no lip and no gap.
+ */
+export function bankSkirt(sheet: { pos: number[]; idx: number[] }, skip: (x: number, z: number, nx: number, nz: number) => boolean,
+  floorAt: (x: number, z: number) => number, roadAt: (x: number, z: number) => boolean, bankM = SHEET.bankM, below = SHEET.bankBelowM): BankSkirt {
+  const P = sheet.pos;
+  const out: BankSkirt = { bank: { pos: [], idx: [] }, edges: { skipped: 0, water: 0, bank: 0 }, outer: [], strips: [] };
+  const edges = boundaryEdges(sheet.idx);
+  const norm = new Map<number, [number, number]>();
+  const kept: [number, number, number, number][] = [];
+  for (const [a, b, c] of edges) {
+    const ax = P[a * 3] as number, az = P[a * 3 + 2] as number, bx = P[b * 3] as number, bz = P[b * 3 + 2] as number;
+    const len = Math.hypot(bx - ax, bz - az);
+    if (len < 1e-6) continue;
+    let nx = -(bz - az) / len, nz = (bx - ax) / len;
+    const mx = (ax + bx) / 2, mz = (az + bz) / 2;
+    if (nx * ((P[c * 3] as number) - mx) + nz * ((P[c * 3 + 2] as number) - mz) > 0) { nx = -nx; nz = -nz; }
+    if (skip(mx, mz, nx, nz)) { out.edges.skipped++; continue; }
+    kept.push([a, b, nx, nz]);
+    for (const v of [a, b]) { const n = norm.get(v) ?? [0, 0]; norm.set(v, [n[0] + nx, n[1] + nz]); }
+  }
+  // one outer vertex per edge vertex (the mean of its edges' normals), so the strips close at the corners
+  const outerOf = new Map<number, [number, number, number]>();
+  for (const [v, n] of norm) {
+    const l = Math.hypot(n[0], n[1]) || 1;
+    const x = (P[v * 3] as number) + (n[0] / l) * bankM, z = (P[v * 3 + 2] as number) + (n[1] / l) * bankM;
+    const wy = P[v * 3 + 1] as number, f = floorAt(x, z);
+    const y = Number.isFinite(f) ? Math.min(wy, f - below) : wy;
+    outerOf.set(v, [x, y, z]);
+    out.outer.push(x, z, y, f);
+    out.strips.push(P[v * 3] as number, wy, P[v * 3 + 2] as number, x, y, z);
+  }
+  const sheetOuter = new Map<number, number>();
+  for (const [a, b] of kept) {
+    const oa = outerOf.get(a) as [number, number, number], ob = outerOf.get(b) as [number, number, number];
+    const ya = P[a * 3 + 1] as number, yb = P[b * 3 + 1] as number;
+    const flat = ya - oa[1] <= 0.1 && yb - ob[1] <= 0.1 && !roadAt(oa[0], oa[2]) && !roadAt(ob[0], ob[2]) && !roadAt((oa[0] + ob[0]) / 2, (oa[2] + ob[2]) / 2);
+    if (flat) {
+      const id = (v: number, o: [number, number, number]): number => {
+        const have = sheetOuter.get(v);
+        if (have !== undefined) return have;
+        const n = P.length / 3;
+        P.push(o[0], o[1], o[2]);
+        sheetOuter.set(v, n);
+        return n;
+      };
+      const a2 = id(a, oa), b2 = id(b, ob);
+      pushUp(P, sheet.idx, a, b, b2);
+      pushUp(P, sheet.idx, a, b2, a2);
+      out.edges.water++;
+    } else {
+      const B = out.bank.pos, n = B.length / 3;
+      B.push(P[a * 3] as number, ya, P[a * 3 + 2] as number, P[b * 3] as number, yb, P[b * 3 + 2] as number, ob[0], ob[1], ob[2], oa[0], oa[1], oa[2]);
+      pushUp(B, out.bank.idx, n, n + 1, n + 2);
+      pushUp(B, out.bank.idx, n, n + 2, n + 3);
+      out.edges.bank++;
+    }
+  }
+  return out;
 }
 
 export { unionD, intersectD, differenceD };
