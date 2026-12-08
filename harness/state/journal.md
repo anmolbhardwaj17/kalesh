@@ -3002,3 +3002,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-08 09:06 [P2-1041] added: Wire mass into the street: library entries and approval for the wire pieces, layMass on the CP trial street behind a flag, the box round 2 and the transformer kind (type prop)
 - 2026-12-08 09:06 [P2-1041] tagged: lane blender, look auto
 - 2026-12-08 09:06 [P2-1039] partial: Strip passed its reader, but the pieces have no library entries and are not taken in, layMass is not wired into the CP trial street (no in-game shot), the box round 2 and the transformer kind are not started. Forced: the blender lane's chain is open (follow-up P2-1041, lane blender)
+- 2026-12-08 09:06 [P2-1041] start (attempt 1): Wire mass into the street: library entries and approval for the wire pieces, layMass on the CP trial street behind a flag, the box round 2 and the transformer kind
