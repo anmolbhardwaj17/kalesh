@@ -1,0 +1,36 @@
+{
+  "kind": "cp_colonnade_lamp",
+  "class": "hard_surface",
+  "original": "cp_colonnade_lamp.glb",
+  "state": "candidate",
+  "stateReason": "passed the intake; an asset is approved only after a critic or the judge scores it in place",
+  "source": "blender_model",
+  "licence": "own work (project)",
+  "sourceUrl": null,
+  "files": [
+    "game/assets/library/cp_colonnade_lamp/cp_colonnade_lamp_baked.glb",
+    "game/assets/library/cp_colonnade_lamp/cp_colonnade_lamp_albedo_new.webp",
+    "game/assets/library/cp_colonnade_lamp/cp_colonnade_lamp_roughness_new.webp",
+    "game/assets/library/cp_colonnade_lamp/cp_colonnade_lamp_albedo_used.webp",
+    "game/assets/library/cp_colonnade_lamp/cp_colonnade_lamp_roughness_used.webp",
+    "game/assets/library/cp_colonnade_lamp/cp_colonnade_lamp_albedo_old.webp",
+    "game/assets/library/cp_colonnade_lamp/cp_colonnade_lamp_roughness_old.webp"
+  ],
+  "sha256": "1965eabf6504393c7235e0833fdf9cb114393a787b3910ec0a64314f375e4804",
+  "measured": {
+    "tris": [
+      660,
+      210,
+      78
+    ],
+    "texelDensity": 653,
+    "materials": [
+      "metal_painted_grey",
+      "emit_lamp_head"
+    ],
+    "collision": "convex",
+    "scale": 1
+  },
+  "date": "2026-12-07T23:30:12.537Z",
+  "report": "harness/reports/intake/cp_colonnade_lamp.json"
+}

@@ -3,7 +3,7 @@ import { describe, it, expect } from 'vitest';
 import { spawnSync } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { parseLookdevArgs, posesFor, sheetLayout, photoFor, sizeFor, shotName, VIEWS, NEAR_M, FAR_M } from './lookdev_lib.mjs';
+import { parseLookdevArgs, posesFor, sheetLayout, photoFor, sizeFor, shotName, VIEWS, NEAR_M, FAR_M, mountOf } from './lookdev_lib.mjs';
 
 const TOOL = path.join(path.dirname(fileURLToPath(import.meta.url)), 'lookdev.mjs');
 
@@ -50,6 +50,33 @@ describe('lookdev poses', () => {
     expect(p[4].distM).toBeGreaterThanOrEqual(p[0].distM * 3 - 1e-6);
     expect(p[0].pos[0]).toBeCloseTo(60, 3);
     expect(p[0].target[0]).toBe(60);
+  });
+  it('(P2-1011) a ceiling fitting: the near cells 2 m from it, the far cell from a standing eye 10 m off', () => {
+    const p = posesFor([0.34, 0.32], [0, 0.15, 0], 4.95);
+    const ty = 0.15 + 4.95 - 0.16;
+    for (const v of p) expect(v.target[1]).toBeCloseTo(ty, 3);
+    for (const v of p.slice(0, 4)) {
+      expect(Math.hypot(v.pos[0] - v.target[0], v.pos[1] - v.target[1], v.pos[2] - v.target[2])).toBeCloseTo(2, 2);
+      expect(v.pos[1]).toBeLessThan(ty);
+      expect(v.distM).toBe(2);
+    }
+    expect(p[4].pos[1]).toBeCloseTo(0.15 + 1.7, 3);
+    expect(Math.hypot(p[4].pos[0], p[4].pos[2])).toBeCloseTo(FAR_M, 2);
+    expect(mountOf('const PIVOT := "mount centre, under the ceiling"\nconst MOUNT_Y := 4.95')).toBe(4.95);
+    expect(mountOf('const PIVOT := "bay foot centre, on the wall face"')).toBe(0);
+  });
+  it('(P2-1011) --aim y,d: the near cells stand d m off at a 1.6 m eye and look up at y; the far cell unchanged', () => {
+    const p = posesFor([1.8, 9.3], [0, 0.15, 0], 0, [8.8, 5]);
+    for (const v of p.slice(0, 4)) {
+      expect(Math.hypot(v.pos[0], v.pos[2])).toBeCloseTo(5, 2);
+      expect(v.pos[1]).toBeCloseTo(1.75, 3);
+      expect(v.target[1]).toBeCloseTo(8.95, 3);
+    }
+    expect(p[4]).toEqual(posesFor([1.8, 9.3], [0, 0.15, 0])[4]);
+    expect(parseLookdevArgs(['x', '--aim', '8.8,5']).aim).toEqual([8.8, 5]);
+    expect(parseLookdevArgs(['x', '--aim', '8.8']).ok).toBe(false);
+    expect(posesFor([1.8, 9.3], [0, 0.15, 0], 0, [8.8, 5, 28])[0].fov).toBe(28);
+    expect(p[0].fov).toBe(60);
   });
 });
 

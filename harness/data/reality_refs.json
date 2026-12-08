@@ -2501,6 +2501,10 @@
         "title": "New normal days in Connaught Place, New Delhi during COVID-19 pandemic in Delhi IMG 20210309 165217 03.jpg"
       }
     ],
+    "cp_colonnade_lamp": [
+      {"file": "harness/design/reference/reality/cp_colonnade_bay/cp_kit_25.jpg", "url": "https://commons.wikimedia.org/wiki/File:New_normal_days_in_Connaught_Place,_New_Delhi_during_COVID-19_pandemic_in_Delhi_IMG_20210309_165217_03.jpg", "date": "2021-03-09", "basis": "exif", "author": "Sumita Roy Dutta", "lic": "CC BY-SA 4.0", "title": "New normal days in Connaught Place, New Delhi during COVID-19 pandemic in Delhi IMG 20210309 165217 03.jpg", "crop": [0.22, 0.0, 0.62, 0.25], "task": "P2-1011"},
+      {"file": "harness/design/reference/reality/cp_colonnade_bay/cp_kit_27.jpg", "url": "https://commons.wikimedia.org/wiki/File:New_normal_days_in_Connaught_Place,_New_Delhi_during_COVID-19_pandemic_in_Delhi_IMG_20210309_165217_01.jpg", "date": "2021-03-09", "basis": "exif", "author": "Sumita Roy Dutta", "lic": "CC BY-SA 4.0", "title": "New normal days in Connaught Place, New Delhi during COVID-19 pandemic in Delhi IMG 20210309 165217 01.jpg", "crop": [0.52, 0.04, 0.84, 0.24], "task": "P2-1011"}
+    ],
     "cp_shop_front": [
       {
         "file": "harness/design/reference/reality/cp_shop_front/cp_kit_04.jpg",

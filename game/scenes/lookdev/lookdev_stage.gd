@@ -146,6 +146,10 @@ func _stage(id: String, o: Vector3, st: Dictionary) -> Dictionary:
 	var xf := Transform3D(Basis(Vector3.UP, PI), o + Vector3(0.0, top, 0.0))
 	var bake := Baked.parse(id)
 	var run := Kitrun.parse(id)
+	# (P2-1011) a fitting that hangs under a ceiling (Kinds.CEILING_PIVOT) hangs at its MOUNT_Y under a slab
+	var hung := _ceiling(id, o + Vector3(0.0, top, 0.0))
+	if hung > 0.0:
+		xf.origin.y += hung
 	var root: Node3D
 	if not run.is_empty():
 		# (P2-836) a run of the piece kit that holds the kind, each piece its Blender bake
@@ -200,6 +204,35 @@ func _stage(id: String, o: Vector3, st: Dictionary) -> Dictionary:
 	var size := box.size
 	return {"id": id, "at": [o.x, o.y, o.z], "size": [snappedf(size.x, 0.01), snappedf(size.y, 0.01), snappedf(size.z, 0.01)],
 		"aabb": [box.position.x, box.position.y, box.position.z, box.end.x, box.end.y, box.end.z]}
+
+
+## (P2-1011) The mount height of a ceiling fitting's kind (0 for any other asset), with a stand-in of the ceiling it
+## hangs from over `at`: a 2.3 by 3.5 m slab of the colonnade walk's whitewashed ceiling (cp_colonnade_bay's interval).
+func _ceiling(id: String, at: Vector3) -> float:
+	var kid := id
+	for sep: String in ["__bake", "__wear_", "__kitrun_"]:
+		var i := kid.find(sep)
+		if i > 0:
+			kid = kid.substr(0, i)
+	var sc := Kinds.script_of(kid)
+	if sc == null:
+		return 0.0
+	var c := sc.get_script_constant_map()
+	if str(c.get("PIVOT", "")) != Kinds.CEILING_PIVOT:
+		return 0.0
+	var y := float(c.get("MOUNT_Y", 3.0))
+	var slab := MeshInstance3D.new()
+	slab.name = "Ceiling"
+	var bm := BoxMesh.new()
+	bm.size = Vector3(2.3, 0.25, 3.5)
+	var m := StandardMaterial3D.new()
+	m.albedo_color = Color("#c8c3be")
+	m.roughness = 0.92
+	bm.material = m
+	slab.mesh = bm
+	slab.position = at + Vector3(0.0, y + 0.125, 0.0)
+	add_child(slab)
+	return y
 
 
 ## The street strip: library footpath pavers raised `top` on the grey, a concrete kerb along its road (south) edge.
