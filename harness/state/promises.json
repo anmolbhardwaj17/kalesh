@@ -9,7 +9,11 @@
       ],
       "msg": "mmwg63tcx",
       "added": "2026-11-14T08:52:39.000Z",
-      "kept": null
+      "kept": {
+        "at": "2026-12-08T20:54:50.436Z",
+        "note": "Critic sweeps retired 2026-12-03 (FOUR PHASE WORLD PLAN); the refine register and the window replace them. Replaced by the flow reset (decisions.md 2026-12-09 \"Flow reset: foundation first, build fast\"; owner 9 Dec: \"keep things to refine for later but continue work and build faster\")",
+        "forced": true
+      }
     },
     {
       "id": "PR-2",
