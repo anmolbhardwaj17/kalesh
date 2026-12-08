@@ -1,0 +1,252 @@
+## The mission data schema (P2-1065, GAMEPLAY_TRACK.md GP-2; GAME.md "Mission system" and "Level design rules"). Pure:
+## no scene, node or autoload access. check(data) returns the refusals, each {rule, msg}; an empty list is a mission
+## the core (mission_core.gd) may run. Mission data lives in game/data/missions/<ID>.json, ids as in
+## harness/data/milestones.json; places are a block id plus metres ({block, x, z}, block "" is plain world metres).
+##
+## A mission:
+##   {id, lead: driver | cop | fixer, name (text key),
+##    giver: {kind: talk | phone, who, place (talk only)},
+##    start: {pin, vehicle, hour},
+##    objectives: [{id, kind, goal (text key), marker: {block, x, z, r}, route (advice only), timer (s), expected_s,
+##                  mode (foot | vehicle, optional), wait_s (wait only), sets: {flag: value},
+##                  fails: [{when, reason (text key)}]}],
+##    checkpoints: [{id, at: <objective id>}],
+##    fails: [{when, reason}] (every objective),
+##    rewards: {money: {<lead>: rupees}, flag, place (district code)},
+##    score: {kind: time, medals: {gold, silver, bronze} (seconds, gold the fastest)}}
+##
+## The rules (the rule id is in each refusal):
+##   first_goal      the first objective has a goal text key (the goal is on screen within 5 s of the start)
+##   goal            every objective has a goal text key
+##   drive           at least one drive objective (ride_to, escape, lose, or mode vehicle): every mission has a drive
+##   checkpoint_gap  at most MAX_GAP_S of expected play between two checkpoints (the start is one)
+##   fail_reason     every fail has a reason key (a fail always says why in words)
+##   route_is_advice no fail for leaving a suggested route (objectives are goals, not paths)
+##   timer_fail      an objective with a timer has a timer fail
+##   kind, marker, expected, ids, checkpoint, lead, giver, start, rewards, score: the shape of each part
+extends RefCounted
+
+const KINDS: Array[String] = ["go_to", "stop_at", "board", "ride_to", "drop_off", "escape", "lose", "talk", "wait"]
+## Kinds that are a place to reach: they need a marker.
+const PLACE_KINDS: Array[String] = ["go_to", "stop_at", "ride_to", "drop_off"]
+## Kinds that are a drive by nature; any objective with mode "vehicle" is one too.
+const DRIVE_KINDS: Array[String] = ["ride_to", "escape", "lose"]
+const LEADS: Array[String] = ["driver", "cop", "fixer"]
+const GIVERS: Array[String] = ["talk", "phone"]
+## Fail conditions that would punish leaving the suggested route: refused (GAMEPLAY_TRACK.md section 5.2).
+const ROUTE_FAILS: Array[String] = ["off_route", "left_route", "route"]
+const MAX_GAP_S := 90.0
+const KEY_RE := "^[a-z][a-z0-9_.]*$"
+const MEDALS: Array[String] = ["gold", "silver", "bronze"]
+
+static var _key := RegEx.create_from_string(KEY_RE)
+
+
+## The refusals of a mission, each {rule, msg}; empty when the mission is good.
+static func check(m: Variant) -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	if not (m is Dictionary):
+		out.append(_r("shape", "a mission is a JSON object"))
+		return out
+	var d: Dictionary = m
+	if not _is_key(d.get("id")) and not (str(d.get("id", "")).length() > 0):
+		out.append(_r("ids", "the mission has no id"))
+	if not (str(d.get("lead", "")) in LEADS):
+		out.append(_r("lead", "lead must be one of %s, got '%s'" % [LEADS, d.get("lead", "")]))
+	_check_giver(d.get("giver"), out)
+	_check_start(d.get("start"), out)
+	var objs: Variant = d.get("objectives")
+	if not (objs is Array) or (objs as Array).is_empty():
+		out.append(_r("shape", "objectives must be a list of at least one objective"))
+		return out
+	var ids := {}
+	var drive := false
+	for i in (objs as Array).size():
+		var o: Variant = objs[i]
+		if not (o is Dictionary):
+			out.append(_r("shape", "objective %d is not an object" % (i + 1)))
+			continue
+		_check_objective(o, i, ids, out)
+		if is_drive(o):
+			drive = true
+	if not drive:
+		out.append(_r("drive", "no drive objective: every mission has a drive that matters (a ride_to, escape or lose, or an objective with mode vehicle)"))
+	_check_fails(d.get("fails", []), "the mission", out)
+	_check_checkpoints(d, ids, out)
+	_check_rewards(d.get("rewards"), out)
+	_check_score(d.get("score"), out)
+	return out
+
+
+## True when the objective is a drive.
+static func is_drive(o: Dictionary) -> bool:
+	return str(o.get("kind", "")) in DRIVE_KINDS or str(o.get("mode", "")) == "vehicle"
+
+
+## The checkpoint segments: [{from: checkpoint id, objectives: [index...], expected_s}], the start first.
+static func segments(d: Dictionary) -> Array[Dictionary]:
+	var objs: Array = d.get("objectives", [])
+	var at := {} # objective index -> checkpoint id
+	at[0] = "start"
+	for c: Variant in d.get("checkpoints", []):
+		if c is Dictionary:
+			var idx := index_of(objs, str(c.get("at", "")))
+			if idx > 0:
+				at[idx] = str(c.get("id", ""))
+	var out: Array[Dictionary] = []
+	for i in objs.size():
+		if at.has(i):
+			out.append({"from": at[i], "objectives": [], "expected_s": 0.0})
+		var o: Variant = objs[i]
+		out.back().objectives.append(i)
+		if o is Dictionary and _num(o.get("expected_s")):
+			out.back().expected_s += float(o.expected_s)
+	return out
+
+
+static func index_of(objs: Array, id: String) -> int:
+	for i in objs.size():
+		if objs[i] is Dictionary and str(objs[i].get("id", "")) == id:
+			return i
+	return -1
+
+
+## Reads game/data/missions/<id>.json (or a path); null when missing or not a JSON object.
+static func read(id_or_path: String) -> Variant:
+	var path := id_or_path if id_or_path.contains("/") else "res://data/missions/%s.json" % id_or_path
+	if not FileAccess.file_exists(path):
+		return null
+	var j := JSON.new()
+	if j.parse(FileAccess.get_file_as_string(path)) != OK or not (j.data is Dictionary):
+		return null
+	return j.data
+
+
+# ---------------------------------------------------------------- parts
+
+
+static func _check_objective(o: Dictionary, i: int, ids: Dictionary, out: Array[Dictionary]) -> void:
+	var name := "objective %d (%s)" % [i + 1, o.get("id", "?")]
+	var id := str(o.get("id", ""))
+	if id == "" or ids.has(id):
+		out.append(_r("ids", "%s needs a unique id" % name))
+	ids[id] = i
+	var kind := str(o.get("kind", ""))
+	if not (kind in KINDS):
+		out.append(_r("kind", "%s: kind '%s' is not one of %s" % [name, kind, KINDS]))
+	if not _is_key(o.get("goal")):
+		if i == 0:
+			out.append(_r("first_goal", "the first objective has no goal text key: the goal must be on screen within 5 s of the start"))
+		else:
+			out.append(_r("goal", "%s has no goal text key" % name))
+	if kind in PLACE_KINDS:
+		var mk: Variant = o.get("marker")
+		if not (mk is Dictionary) or not _num(mk.get("x")) or not _num(mk.get("z")) or not _num(mk.get("r")) \
+				or float(mk.get("r", 0)) <= 0.0 or not (mk.get("block") is String):
+			out.append(_r("marker", "%s needs a marker {block, x, z, r > 0} (block id plus metres)" % name))
+	if kind == "wait" and (not _num(o.get("wait_s")) or float(o.get("wait_s", 0)) <= 0.0):
+		out.append(_r("kind", "%s: a wait needs wait_s above 0" % name))
+	if not _num(o.get("expected_s")) or float(o.get("expected_s", 0)) <= 0.0:
+		out.append(_r("expected", "%s needs expected_s (seconds of play) above 0" % name))
+	if o.has("timer") and (not _num(o.timer) or float(o.timer) <= 0.0):
+		out.append(_r("timer_fail", "%s: timer must be seconds above 0" % name))
+	var fails: Variant = o.get("fails", [])
+	_check_fails(fails, name, out)
+	if o.has("timer") and fails is Array:
+		var has_timer := false
+		for f: Variant in fails:
+			if f is Dictionary and str(f.get("when", "")) == "timer":
+				has_timer = true
+		if not has_timer:
+			out.append(_r("timer_fail", "%s has a timer but no timer fail with a reason" % name))
+
+
+static func _check_fails(fails: Variant, owner: String, out: Array[Dictionary]) -> void:
+	if not (fails is Array):
+		out.append(_r("fail_reason", "%s: fails must be a list" % owner))
+		return
+	for k in (fails as Array).size():
+		var f: Variant = fails[k]
+		if not (f is Dictionary) or str(f.get("when", "")) == "":
+			out.append(_r("fail_reason", "%s fail %d needs a when" % [owner, k + 1]))
+			continue
+		if not _is_key(f.get("reason")):
+			out.append(_r("fail_reason", "%s fail %d (%s) has no reason key: a fail always says why" % [owner, k + 1, f.when]))
+		if str(f.when) in ROUTE_FAILS:
+			out.append(_r("route_is_advice", "%s fail %d fails for leaving the route: the route is advice, never a fail" % [owner, k + 1]))
+
+
+static func _check_checkpoints(d: Dictionary, ids: Dictionary, out: Array[Dictionary]) -> void:
+	var cps: Variant = d.get("checkpoints", [])
+	if not (cps is Array):
+		out.append(_r("checkpoint", "checkpoints must be a list"))
+		return
+	var seen := {"start": true}
+	for c: Variant in cps:
+		if not (c is Dictionary) or str(c.get("id", "")) == "" or seen.has(str(c.get("id", ""))):
+			out.append(_r("checkpoint", "a checkpoint needs a unique id (not 'start')"))
+			continue
+		seen[str(c.id)] = true
+		var at := str(c.get("at", ""))
+		if not ids.has(at) or int(ids[at]) == 0:
+			out.append(_r("checkpoint", "checkpoint %s: at must name an objective after the first (got '%s')" % [c.id, at]))
+	for s: Dictionary in segments(d):
+		if float(s.expected_s) > MAX_GAP_S:
+			out.append(_r("checkpoint_gap", "%.0f s of expected play from checkpoint %s (objectives %s): at most %.0f s between checkpoints" % [
+				float(s.expected_s), s.from, (s.objectives as Array).map(func(i: int) -> int: return i + 1), MAX_GAP_S]))
+
+
+static func _check_giver(g: Variant, out: Array[Dictionary]) -> void:
+	if not (g is Dictionary) or not (str(g.get("kind", "")) in GIVERS):
+		out.append(_r("giver", "giver must be {kind: talk or phone, who}"))
+		return
+	if str(g.get("who", "")) == "":
+		out.append(_r("giver", "the giver names who gives the mission"))
+	if g.kind == "talk" and not (g.get("place") is Dictionary):
+		out.append(_r("giver", "a talk giver needs a place {block, x, z}"))
+
+
+static func _check_start(s: Variant, out: Array[Dictionary]) -> void:
+	if not (s is Dictionary) or not (s.get("pin") is String) or not (s.get("vehicle") is String):
+		out.append(_r("start", "start must be {pin, vehicle, hour}"))
+		return
+	if s.has("hour") and (not _num(s.hour) or float(s.hour) < 0.0 or float(s.hour) >= 24.0):
+		out.append(_r("start", "start.hour must be 0 to 24"))
+
+
+static func _check_rewards(r: Variant, out: Array[Dictionary]) -> void:
+	if not (r is Dictionary):
+		out.append(_r("rewards", "rewards must be {money: {lead: rupees}, flag, place}"))
+		return
+	var money: Variant = r.get("money", {})
+	if not (money is Dictionary):
+		out.append(_r("rewards", "rewards.money must be {lead: rupees}"))
+		return
+	for l: Variant in money:
+		if not (str(l) in LEADS) or not _num(money[l]) or float(money[l]) <= 0.0 or float(money[l]) != floorf(float(money[l])):
+			out.append(_r("rewards", "rewards.money.%s must be whole rupees above 0 for a lead" % l))
+
+
+static func _check_score(s: Variant, out: Array[Dictionary]) -> void:
+	if not (s is Dictionary) or str(s.get("kind", "")) != "time" or not (s.get("medals") is Dictionary):
+		out.append(_r("score", "score must be {kind: time, medals: {gold, silver, bronze}} (a reason to retry)"))
+		return
+	var last := 0.0
+	for m in MEDALS:
+		var v: Variant = s.medals.get(m)
+		if not _num(v) or float(v) <= last:
+			out.append(_r("score", "medal times must rise gold < silver < bronze, all above 0"))
+			return
+		last = float(v)
+
+
+static func _r(rule: String, msg: String) -> Dictionary:
+	return {"rule": rule, "msg": msg}
+
+
+static func _num(v: Variant) -> bool:
+	return v is float or v is int
+
+
+static func _is_key(v: Variant) -> bool:
+	return v is String and _key.search(v) != null

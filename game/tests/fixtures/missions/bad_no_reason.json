@@ -1,0 +1,108 @@
+{
+  "id": "TST3",
+  "_note": "P2-1065: refused by fail_reason (a fail with no reason key)",
+  "lead": "driver",
+  "name": "mission_tst3",
+  "giver": {
+    "kind": "phone",
+    "who": "bittu_mum"
+  },
+  "start": {
+    "pin": "pd01_auto_stand",
+    "vehicle": "auto",
+    "hour": 17.5
+  },
+  "objectives": [
+    {
+      "id": "reach",
+      "kind": "go_to",
+      "goal": "goal_tst3_reach",
+      "marker": {
+        "block": "",
+        "x": 0,
+        "z": -50,
+        "r": 5
+      },
+      "route": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          -25
+        ],
+        [
+          0,
+          -50
+        ]
+      ],
+      "expected_s": 20,
+      "sets": {
+        "tst3_reached": true
+      }
+    },
+    {
+      "id": "deliver",
+      "kind": "ride_to",
+      "goal": "goal_tst3_deliver",
+      "marker": {
+        "block": "",
+        "x": 100,
+        "z": -50,
+        "r": 6
+      },
+      "timer": 30,
+      "expected_s": 25,
+      "fails": [
+        {
+          "when": "timer",
+          "reason": "fail_tst3_late"
+        },
+        {
+          "when": "vehicle_wrecked",
+          "reason": ""
+        }
+      ]
+    },
+    {
+      "id": "park",
+      "kind": "stop_at",
+      "goal": "goal_tst3_park",
+      "marker": {
+        "block": "",
+        "x": 100,
+        "z": -80,
+        "r": 5
+      },
+      "expected_s": 15
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "cp_deliver",
+      "at": "deliver"
+    }
+  ],
+  "fails": [
+    {
+      "when": "left_area",
+      "reason": "fail_tst3_left"
+    }
+  ],
+  "rewards": {
+    "money": {
+      "driver": 250
+    },
+    "flag": "tst3_done",
+    "place": "RL"
+  },
+  "score": {
+    "kind": "time",
+    "medals": {
+      "gold": 40,
+      "silver": 60,
+      "bronze": 90
+    }
+  }
+}

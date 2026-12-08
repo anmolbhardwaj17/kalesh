@@ -246,6 +246,7 @@ Notes: `harness/state/knowledge/story-runtime.md`
 - GAME: "Mission system", "Camera, presentation and UI". STORY_OUTLINE.md section 5 for the talk rules.
 - Source: planned `game/story/`, `game/missions/`, data in `game/data/cutscenes/` and `game/data/dialogue/`.
 - Save (P2-1064): `game/core/save.gd` (pure), `game/core/save_service.gd` (autoload SaveGame), `game/ui/hud/save_note.gd`; HOOKS "Save and progress"; tests `game/tests/test_save.gd`, scenario `gp_save_autosave`.
+- Missions (P2-1065): `game/missions/mission_core.gd` (pure), `mission_schema.gd`, `world_adapter.gd`, `mission_runner.gd` (autoload Missions), data `game/data/missions/`, `game/debug/mission_routes.gd`; HOOKS "Mission"; tests `game/tests/test_mission_core.gd` (fixtures `game/tests/fixtures/missions/`), scenario `gp_mission_core`.
 
 ## Map inspector
 Notes: `harness/state/knowledge/world-and-map.md`

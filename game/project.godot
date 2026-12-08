@@ -23,6 +23,7 @@ FpsCounter="*res://ui/fps_counter.gd"
 FlyMode="*res://camera/fly_mode.gd"
 PauseMenu="*res://ui/pause_menu.gd"
 SaveGame="*res://core/save_service.gd"
+Missions="*res://missions/mission_runner.gd"
 
 [display]
 

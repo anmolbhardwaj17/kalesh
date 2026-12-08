@@ -1603,3 +1603,9 @@ Decision: the intake writes a Blender-made model as `<kind>_baked.glb` next to t
 - Starting money (Claude call): driver 300, cop 1500, fixer 800 rupees. Money is soft (GAME.md), it never blocks the story; tune at the economy pass.
 - Autosave on getting out of a vehicle, every 300 s of play and on quit, at most one per 5 s of sim; missions call autosave(reason) after a pass. Harness runs (--debug, --verify) save to user://saves_harness/<pid>/ and delete it at the end, so a verify run never touches the player's save.
 - Why: GAME.md "Characters and save" (all three states from day 1); a second file guards the save against a crash mid write on top of the atomic rename.
+
+## 2026-12-09 The mission core: pure logic over an adapter, reward once ever (P2-1065)
+- Decision: game/missions/mission_core.gd is pure logic; the world comes through a duck typed adapter (distance_to, speed, mode, vehicle_health, check, failing, snapshot, restore) and money through the save's ledger, so tests run it on a fake world. The autoload Missions (mission_runner.gd) ticks it on SimClock; GP-3 grows the runner and world_adapter.gd.
+- A pass pays the reward once ever (flag mission_paid_<id>); a replay keeps the best time and medal but pays nothing. The mission time runs from start to pass, retries included (the time to beat); a skipped run passes with no medal and no best time. Skip goes to the next checkpoint, else the last objective; never past the end.
+- Checkpoints are named by the objective they start at; the start is always the checkpoint "start". Test missions outside milestones.json: CRS0 (course) and DRV0 (golden street, GP-3).
+- Why: GAME.md "Mission system" and GAMEPLAY_TRACK.md 5.2 and 5.3 (fair fails, instant retry, a reason to retry); an endless reward on replay would break the soft economy.
