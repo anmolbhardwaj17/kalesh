@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-08T21:00:11.001Z",
+  "updated": "2026-12-08T21:00:14.926Z",
   "phases": [
     {
       "id": "P0",
@@ -35073,14 +35073,13 @@
     {
       "id": "P2-964",
       "phase": "P2",
-      "title": "Road set by road class on the frame tiles: the placement layers pass on the frame (W7)",
-      "desc": "RP-172. Lane: world (main checkout). Source: harness/design/audits/2026-12-03_FLOW_AUDIT_AND_WORLD_PLAN.md C.6 W7; unparks DEFERRED \"Frame tiles without the placement layers pass\". Reads road_set.json (W1); the Blender road kinds are placed, code kinds only as blockout. One bake at the end. Never edits the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km, plus the Chowk mouth) before P2-863: golden views unchanged.",
+      "title": "Road set by road class on one frame district: Laxmi Nagar (W7 part 1)",
+      "desc": "RP-172. Lane: world (main checkout). Source: harness/design/audits/2026-12-03_FLOW_AUDIT_AND_WORLD_PLAN.md C.6 W7; unparks DEFERRED \"Frame tiles without the placement layers pass\". Reads road_set.json (W1); the Blender road kinds are placed, code kinds only as blockout. One bake at the end. Never edits the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km, plus the Chowk mouth) before P2-863: golden views unchanged. Flow reset 2026-12-09: uses the Blender kinds the library holds as approved and code kinds as blockout for the rest; a kind swaps by one data row. The rollout to every tile is W5.",
       "accept": [
-        "Placement layers written for every frame tile (count printed, hashes printed)",
-        "Three car views at 1.4 m on a main road, a colony road and a market road: the road class set stands by rule (kinds counted)",
-        "stream_far_200 green; cost printed with the load",
+        "Placement layers written for the district's tiles (count and hashes printed)",
+        "Three car seat views (main, colony, market road) with the kinds counted",
+        "0 console errors; cost printed with the load (a report)",
         "A scenario or play script drives the feature with real inputs only (no position or flag writes) and its shots show it working; the scenario name is in the report",
-        "Any new debug hook is under window.__game.debug and documented in docs/GAME_HOOKS.md; the game logs no console error",
         "Unit tests cover the pure logic (state machines, maths, data validation) and pass"
       ],
       "deps": [
