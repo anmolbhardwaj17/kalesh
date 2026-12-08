@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-08T21:00:33.245Z",
+  "updated": "2026-12-08T21:00:36.794Z",
   "phases": [
     {
       "id": "P0",
@@ -35101,12 +35101,12 @@
     {
       "id": "P2-965",
       "phase": "P2",
-      "title": "Cost pass for the common level: fly and 200 km/h with buildings, traffic and people on (W13)",
+      "title": "Cost pass for the common level: read the window, name the top three costs, cut the first (W13)",
       "desc": "RP-172. Lane: world (main checkout). Source: harness/design/audits/2026-12-03_FLOW_AUDIT_AND_WORLD_PLAN.md C.6 W13 and C.7 item 6 (the frame line is looked at again here, with numbers). In a quiet window. Sets what the common level can afford; the ring switches go on by default if the budget holds.",
       "accept": [
-        "Fly over the map and a 200 km/h drive with --traffic-ring and --people-ring on: frame ms p50 and p95 printed with the load",
-        "Video memory at the six views printed; nothing pops inside 150 m in the drive (scenario count 0)",
-        "A decision line for the ring switches and the frame line, with the numbers, in decisions.md",
+        "The window table with rings, road set, roofs and evening on is in the report",
+        "The top three costs with their ms and system are named",
+        "The first cut is made, or a decisions.md line says why not",
         "A scenario or play script drives the feature with real inputs only (no position or flag writes) and its shots show it working; the scenario name is in the report",
         "Any new debug hook is under window.__game.debug and documented in docs/GAME_HOOKS.md; the game logs no console error",
         "Unit tests cover the pure logic (state machines, maths, data validation) and pass"
