@@ -3065,3 +3065,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-08 14:59 [P2-1053] tagged: lane world, look auto
 - 2026-12-08 15:15 [P2-1054] added: Old city fronts to the hero bar: window bay and shutter box 3 m rows before the golden street (type prop)
 - 2026-12-08 15:15 [P2-1054] tagged: lane blender, look auto
+- 2026-12-08 15:15 [P2-1054] tagged: lane blender, look true
