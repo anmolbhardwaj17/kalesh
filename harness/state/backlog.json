@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-08T08:48:53.956Z",
+  "updated": "2026-12-08T08:55:56.928Z",
   "phases": [
     {
       "id": "P0",
@@ -37740,6 +37740,28 @@
       "lane": "blender",
       "look": true,
       "started": "2026-12-08T08:48:53.956Z"
+    },
+    {
+      "id": "P2-1051",
+      "phase": "P2",
+      "title": "Yamuna bank skirt: 45 vertices over frame ground holes near the map edge; the river past exit_x4 reads as water",
+      "desc": "P2-1040 leftover. 45 bank-skirt vertices stand over holes in the frame ground near the map edge (tools/bake/sources/yamuna.ts outerNoFloor); fix with npm run yamuna then npm run farlod:city. Past exit_x4 the band reads as sand with a narrow channel: the river should read as water to the horizon.",
+      "accept": [
+        "0 bank-skirt vertices over frame ground holes (printed by npm run yamuna)",
+        "exit_x4 air and eye shots: the Yamuna reads as water to the horizon (shot read)",
+        "The data or bake change is repeatable: the pipeline run twice gives the same output hash (tiles.hash or the report hash is printed twice)",
+        "maphealth and the bake gates report no new problem against the last report (the two summaries are pasted)",
+        "One coordinate system: a known place lands at its projected position, north is up and -Z, nothing is mirrored (coordinate test green)"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 3,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-08T08:55:56.926Z",
+      "type": "map"
     }
   ]
 }

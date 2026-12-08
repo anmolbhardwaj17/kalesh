@@ -3052,3 +3052,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-08 14:03 [P2-1050] tagged: lane blender, look true
 - 2026-12-08 14:18 [P2-852] partial: traffic_signal reader lock blocked at 10 m: the pole should be orange-yellow with black bands; road_sign and sign_post approved (held off the golden street). Forced: the blender lane's older partials (P2-837, P2-842, P2-1000) are other kinds; this one's follow-up P2-1050 runs next (follow-up P2-1050, lane blender)
 - 2026-12-08 14:18 [P2-1050] start (attempt 1): Traffic signal round 2: the orange-yellow pole with black bands, visor depth, brackets and the mast arm
+- 2026-12-08 14:25 [P2-1051] added: Yamuna bank skirt: 45 vertices over frame ground holes near the map edge; the river past exit_x4 reads as water (type map)
