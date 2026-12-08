@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-08T11:28:42.391Z",
+  "updated": "2026-12-08T11:30:17.134Z",
   "phases": [
     {
       "id": "P0",
@@ -38003,6 +38003,30 @@
       "created": "2026-12-08T11:28:33.545Z",
       "type": "prop",
       "lane": "blender"
+    },
+    {
+      "id": "P2-1059",
+      "phase": "P2",
+      "title": "Traffic ring ITO: a two-wheeler cuts into a 45 degree junction path 1.1 m in front of another (0.17 m); live ring tick 1.7 ms",
+      "desc": "P2-1016 leftover, behind --traffic-ring=on. traffic_ring_ito at t 74.2: lane s4595.3's junction path jn10274973446.3 cuts 45 degrees across lane s4595.2 where both paths start; two-wheeler 161 at 8.1 m/s moves into the path in one step 1.1 m in front of two-wheeler 110 (repeats exactly). Fix: a body near the end of its piece also looks along its next piece. Also the frame ring tick rose to 1.70 to 1.75 ms from 1.38 ms (sweep strips cached per bus). Lowered: the traffic ring has had four rounds (P2-1015 chain).",
+      "accept": [
+        "traffic_ring_ito, traffic_ring_cp and traffic_ring_frame green twice with jxSameWay 0 and overlaps 0",
+        "live ring tick printed with the load, not above 1.4 ms in a quiet window",
+        "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
+        "A scenario or test that fails before the fix and passes after it is named, and both outputs are in the report",
+        "If the bug was seen by eye, the original view is re-shot at the same camera and passes (kept as a permanent test view)"
+      ],
+      "deps": [
+        "P2-1016"
+      ],
+      "agent": "builder",
+      "priority": 3,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-08T11:30:17.132Z",
+      "type": "bug"
     }
   ]
 }
