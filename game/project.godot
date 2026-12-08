@@ -22,6 +22,7 @@ DayClock="*res://core/day_clock.gd"
 FpsCounter="*res://ui/fps_counter.gd"
 FlyMode="*res://camera/fly_mode.gd"
 PauseMenu="*res://ui/pause_menu.gd"
+SaveGame="*res://core/save_service.gd"
 
 [display]
 
