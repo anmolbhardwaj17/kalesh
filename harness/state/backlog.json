@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-08T11:30:26.118Z",
+  "updated": "2026-12-08T11:37:18.448Z",
   "phases": [
     {
       "id": "P0",
@@ -36615,13 +36615,22 @@
       "agent": "builder",
       "priority": 3,
       "kind": "feature",
-      "status": "doing",
+      "status": "partial",
       "attempts": 1,
       "notes": [],
       "created": "2026-12-04T03:25:00.483Z",
       "type": "system",
       "lane": "world",
-      "started": "2026-12-08T10:41:24.001Z"
+      "started": "2026-12-08T10:41:24.001Z",
+      "partial": {
+        "at": "2026-12-08T11:37:18.428Z",
+        "reason": "Frame Ring Road fixed; the new run order exposed a two-wheeler cut-in at ITO (0.17 m) and the ring tick rose to 1.7 ms; round 4, lowered to P2-1059 by the two-round rule. Forced: the world lane's other partials are other problems",
+        "followup": "P2-1059",
+        "lane": "world"
+      },
+      "summary": "Bus placement follows its route (next chosen piece, rear through the previous one); traffic_sweep.gd keeps the bus's 16 m sweep strip clear (Sweep.room, Sweep.own), cached per bus; live ring only. traffic_ring_frame green twice (jx 0, overlaps 0), CP green; golden_pd01_life other lines green; Godot 727/0; full npm test green (vitest 3733). Shots read.",
+      "done": "2026-12-08T11:37:18.428Z",
+      "commit": "1c6ddca87"
     },
     {
       "id": "P2-1017",
