@@ -145,7 +145,11 @@ export const WEAR_CALIBRATION = {
 // (a sheath has no paint over a bare substrate: every strand is a convex arris to the curvature map, so the chip layer
 // bared the whole bundle) and a third of the curvature gain (the strands' lay is concave all along): the old state read
 // pale grey brown, where the bundles in "Old delhi" (Commons, 2017-06-19) are dusty black.
-export const WEAR_HUNG = { cp_colonnade_lamp: { ao_gain: 0.5 }, kit_cables: { ao_gain: 0.5, fade: 0, edge: 0, curv_gain: 3 } };
+export const WEAR_HUNG = { cp_colonnade_lamp: { ao_gain: 0.5 }, kit_cables: { ao_gain: 0.5, fade: 0, edge: 0, curv_gain: 3 },
+  // (P2-1039) the wire mass pieces are the same black PVC sheath (wire_clamps' bands and wire_coil's straps take the
+  // cavity dust like the bay's clamps did)
+  wire_bundle: { ao_gain: 0.5, fade: 0, edge: 0, curv_gain: 3 }, wire_clamps: { ao_gain: 0.5, fade: 0, edge: 0, curv_gain: 3 },
+  wire_coil: { ao_gain: 0.5, fade: 0, edge: 0, curv_gain: 3 } };
 /** The ground dust of a kind without a photo sample: the road beside the Street View 03 barrier. */
 export const DEFAULT_DUST = '#9d8874';
 /** new and used as fractions of a kind's calibrated old (the ratios of the P2-826 table: 0.35, 0.6 of 0.85 and so on). */

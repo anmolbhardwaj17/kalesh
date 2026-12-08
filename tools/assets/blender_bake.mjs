@@ -67,14 +67,14 @@ const FLAGS = ['low', 'high', 'recipe', 'licence', 'url', 'author', 'out', 'ppm'
 const BEVEL_PY = path.join(HERE, 'bevel_blender.py');
 /** (P2-842) The longest UV island a kind may keep, in metres on the model (bake_blender.py split_long): a tall mast's
  * strips are cut into rows, or their length alone sets the atlas scale. */
-export const ISLAND_MAX_M = { lamp_street_pole: 1.5, electric_pole: 0.8, kit_cables: 0.8 };
+export const ISLAND_MAX_M = { lamp_street_pole: 1.5, electric_pole: 0.8, kit_cables: 0.8, wire_bundle: 0.8, wire_clamps: 0.8, wire_coil: 0.8 };
 /**
  * (P2-840) A kind's island gap and bake margin in px at the shipped side (bake_blender.py, default 6 and 4): the
  * electric pole's head tangle is some hundred line strips 10 to 20 px wide, where a 6 px gap on every side left LOD0 at
  * 441 px a metre; 4 px apart with a 2 px margin from each side still fills the gap, keeps bilinear reads and the first
  * mip on the island (the lines are one dark cable colour, so a mip past that blends like with like).
  */
-export const GAP_PX = { electric_pole: [4, 2], kit_cables: [4, 2] };
+export const GAP_PX = { electric_pole: [4, 2], kit_cables: [4, 2], wire_bundle: [4, 2], wire_clamps: [4, 2], wire_coil: [4, 2] };
 /**
  * (P2-1034) A kind's bake cage and ray reach in metres (bake_blender.py, default 0.02 and 0.04): the colonnade lamp's
  * cage bars stand 14 mm off its glass dome, and a 20 mm cage cast the bars' inner faces from inside the dome, so they

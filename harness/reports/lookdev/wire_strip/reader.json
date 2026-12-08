@@ -1,0 +1,12 @@
+{"asset":"wire_strip","sheet":"2026-12-08.jpg","bar":"common","maker":"builder P2-1039","reader":"reader P2-1039 look-dev reader","model":"sonnet","batch":["wire_strip"],"minutes":10,
+"photo":"harness/design/reference/reality/electric_box/add_01.jpg (2026-02-07)",
+"rows":[
+{"differs":"Wire count and mass: the strip now carries a dense bundle of dozens of dark spans crossing the whole frame at the pole head, shaft and bay cells, clearly more than a clothes line. It reads as a wire mass at 10 m, which is the point the earlier readers blocked on. Not a difference, noted as passing.","notice":0},
+{"differs":"Wires run mostly as parallel ribbons along the street, with uniform thickness and near-uniform sag. The photo has wires crossing in every direction at different angles, thin and thick mixed, some hanging in loose loops and slack tangles over the shopfronts; the sheet reads a little more combed and ordered.","notice":3},
+{"differs":"The photo has many thin wires draped across the building faces at balcony and sign height, which break up the facade. In the sheet the 3 poles hold the mass above the street and the drops to the two fronts are few, so the facades stay mostly clean below the bundle.","notice":3},
+{"differs":"Pole in the photo is a leaning wood or concrete pole with sign boards, transformers and cable clusters bolted on and wires fanning out from the head. The sheet pole is a straight thin shaft with a cross arm and a small box; less hung clutter on the shaft at 3 m.","notice":3},
+{"differs":"At 25 m and in the strip cell the wires nearly vanish against the sky and building, so from the street view the mass is faint, while in the photo the tangle is visible against the sky as a dark web. The 25 m cell is beyond the 10 m bar, and the 10 m cells show the mass clearly.","notice":0},
+{"differs":"Night 22:00: wires are almost invisible under the one street lamp. The photo is day only, so no comparison; no action.","notice":0},
+{"differs":"Building fronts are grey blockout stand-ins: blockout fronts, not this asset.","notice":0},
+{"differs":"Feeder pillar and coils are small and sit low at the pole foot; the photo shows no pillar, so this is an addition, not a fault.","notice":0}
+]}

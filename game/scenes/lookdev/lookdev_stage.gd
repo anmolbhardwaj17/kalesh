@@ -23,6 +23,7 @@ const Refs := preload("res://scenes/lookdev/lookdev_refs.gd")
 const LightCal := preload("res://render/light_cal.gd")
 const Baked := preload("res://scenes/lookdev/lookdev_baked.gd")
 const Kitrun := preload("res://scenes/lookdev/lookdev_kitrun.gd")
+const Strip := preload("res://scenes/lookdev/lookdev_strip.gd")
 const DATA := "res://data/lookdev.json"
 ## The asset with no --asset arg.
 const DEFAULT_ASSET := "handcart"
@@ -155,7 +156,18 @@ func _stage(id: String, o: Vector3, st: Dictionary) -> Dictionary:
 	if hung > 0.0:
 		xf.origin.y += hung
 	var root: Node3D
-	if not run.is_empty():
+	# (P2-1039) the wire mass street strip: framed by its middle pole (the refs and the figure beside it)
+	var strip := Strip.parse(id)
+	var framed := AABB()
+	if strip != "":
+		root = Node3D.new()
+		root.name = "Asset_%s" % id
+		add_child(root)
+		var built := Strip.build(strip, o)
+		if not built.is_empty():
+			root.add_child(built.node)
+			framed = AABB((built.middle as Vector3) + Vector3(-0.6, 0.0, -0.6), Vector3(1.2, 9.0, 1.2))
+	elif not run.is_empty():
 		# (P2-836) a run of the piece kit that holds the kind, each piece its Blender bake
 		root = Node3D.new()
 		root.name = "Asset_%s" % id
@@ -185,7 +197,7 @@ func _stage(id: String, o: Vector3, st: Dictionary) -> Dictionary:
 		if not known:
 			push_warning("lookdev: '%s' is not an asset library prop kind (game/world/props/kinds/)" % kid)
 		root = Placer.place(self, [{"id": kid, "xf": xf, "wear": wear}] if known else [], "Asset_%s" % id, "asset")
-	var box := _aabb(root)
+	var box := framed if framed.size != Vector3.ZERO else _aabb(root)
 	if box.size == Vector3.ZERO:
 		box = AABB(o + Vector3(-0.5, top, -0.5), Vector3(1.0, 1.0, 1.0))
 	var gap := float(st.refGap)
@@ -204,7 +216,9 @@ func _stage(id: String, o: Vector3, st: Dictionary) -> Dictionary:
 	var fig := Refs.figure(float(st.figureM), deg_to_rad(200.0))
 	fig.position = Vector3(east + 0.3, top, rz)
 	add_child(fig)
-	_lamp(st.lamp, Vector3(minf(o.x + float(st.lamp.at[0]), west - 1.0), top, o.z + float(st.lamp.at[1])))
+	# (P2-1039) on the strip the mast stands mid bay, off the poles (a pole never stands beside a lamp)
+	var lamp_x := o.x - 13.0 if strip != "" else minf(o.x + float(st.lamp.at[0]), west - 1.0)
+	_lamp(st.lamp, Vector3(lamp_x, top, o.z + float(st.lamp.at[1])))
 	var size := box.size
 	return {"id": id, "at": [o.x, o.y, o.z], "size": [snappedf(size.x, 0.01), snappedf(size.y, 0.01), snappedf(size.z, 0.01)],
 		"aabb": [box.position.x, box.position.y, box.position.z, box.end.x, box.end.y, box.end.z]}
@@ -214,7 +228,7 @@ func _stage(id: String, o: Vector3, st: Dictionary) -> Dictionary:
 ## hangs from over `at`: a 2.3 by 3.5 m slab of the colonnade walk's whitewashed ceiling (cp_colonnade_bay's interval).
 func _ceiling(id: String, at: Vector3) -> float:
 	var kid := id
-	for sep: String in ["__bake", "__wear_", "__kitrun_"]:
+	for sep: String in ["__bake", "__wear_", "__kitrun_", "__strip_"]:
 		var i := kid.find(sep)
 		if i > 0:
 			kid = kid.substr(0, i)

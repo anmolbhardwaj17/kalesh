@@ -56,7 +56,9 @@ export function buildLow(kind, { blender = blenderPath(), root = ROOT, script = 
     if (!fs.existsSync(done)) throw new Error(`Blender failed (exit ${r.status}):\n${`${r.stdout || ''}${r.stderr || ''}`.slice(-2000)}`);
     const res = JSON.parse(fs.readFileSync(done, 'utf8'));
     if (res.error) throw new Error(res.error);
-    const code = readGlb(fs.readFileSync(path.join(root, 'game', 'assets', 'library', kind, `${kind}.glb`)));
+    // (P2-1039) a kind with no collision carries no body from a code model, and a Blender-only piece has none
+    const codeGlb = path.join(root, 'game', 'assets', 'library', kind, `${kind}.glb`);
+    const code = collision || fs.existsSync(codeGlb) ? readGlb(fs.readFileSync(codeGlb)) : { json: {} };
     const low = readGlb(fs.readFileSync(out));
     const { copied } = finishLow(code.json, low.json, kind, { collision });
     fs.writeFileSync(out, writeGlb(low.json, low.bin));
