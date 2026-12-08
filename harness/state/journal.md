@@ -3015,3 +3015,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-08 10:22 [P2-1042] start (attempt 1): Wire mass round 3: bays along the street not across it, crossing tangle and slack loops, drops at sign height, a leaning cluttered pole, the box and the transformer, and an independent rescore
 - 2026-12-08 10:55 [P2-1044] added: Sight lines from named road views to the frame landmarks: Qutub from Aurobindo Marg, Cyber City from NH-48, then the photo sheet and the cost A/B (type landmark)
 - 2026-12-08 10:55 [P2-1044] tagged: lane world, look auto
+- 2026-12-08 10:55 [P2-1043] partial: Road views still blocked (Qutub from Aurobindo Marg by a mass wall and trees; Cyber City from NH-48 by a mass); cost A/B not run (no quiet window); no photo sheet. Second round on the road views: the rest goes down the queue (P2-1044, priority 3). Forced: the world lane chain is open (follow-up P2-1044, lane world)
