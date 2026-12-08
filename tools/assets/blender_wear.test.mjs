@@ -278,16 +278,39 @@ describe('no procedural noise in the wear masks (OWNER_EYE "How assets are made"
 });
 
 describe('a facade bay hangs on its building (P2-966)', () => {
-  it('k2_window_bay has no foot dust and its run-off band under the sill opens on the ladder', () => {
+  it('k2_window_bay has no foot dust, and its own layers open on the ladder with the state named (P2-1047)', () => {
     const st = kindStates('k2_window_bay');
     for (const s of WEAR_ORDER) {
       expect(st[s].foot).toBe(0);
       expect(st[s].foot_strength).toBe(0);
-      expect(st[s].band.lo).toBeLessThan(st[s].band.hi);
-      expect(st[s].band.hi).toBeLessThan(0.92);
+      expect(st[s].band).toBeUndefined();
+      expect(st[s].state).toBe(s);
     }
-    expect(st.new.band.cover).toBeLessThan(st.used.band.cover);
-    expect(st.used.band.cover).toBeLessThan(st.old.band.cover);
+    expect(st.new.layer_k).toBeLessThan(st.used.layer_k);
+    expect(st.used.layer_k).toBeLessThan(st.old.layer_k);
+    expect(st.old.layer_k).toBe(1);
     expect(Object.keys(WEAR_KINDS.k2_window_bay).sort()).toEqual(['kit_glass', 'kit_masonry', 'kit_metal', 'kit_paint', 'kit_structure']);
+    // a kind with no layers gets neither field
+    expect(kindStates('handcart').used.layer_k).toBeUndefined();
+  });
+
+  it('the wall carries tone patches across the whole face and no region draws a stripe at a bay end (P2-1047)', () => {
+    const k = WEAR_KINDS.k2_window_bay;
+    // a patch reads the scan at the bay's own size or a whole fraction of it, so the next bay and storey join it
+    for (const p of k.kit_masonry.patches) {
+      expect(Math.abs(3.0 / p.tile[0] - Math.round(3.0 / p.tile[0]))).toBeLessThan(1e-9);
+      expect(Math.abs(3.2 / p.tile[1] - Math.round(3.2 / p.tile[1]))).toBeLessThan(1e-9);
+      expect(p.lo).toBeLessThan(p.hi);
+    }
+    // the bay is 3 m wide (x -1.5 to 1.5): a region either runs past both ends or keeps 5 cm and more inside them
+    // (the AC box variant on the same frame too)
+    for (const m of [...Object.values(k), ...Object.values(WEAR_KINDS.k2_window_bay_ac)]) {
+      for (const r of m.regions || []) {
+        const span = r.mirror ? [-r.x[1], r.x[1]] : r.x;
+        const through = r.x[0] < -1.5 && r.x[1] > 1.5;
+        expect(through || (span[0] - (r.soft || 0) >= -1.45 && span[1] + (r.soft || 0) <= 1.45), JSON.stringify(r)).toBe(true);
+        for (const s of r.states || []) expect(WEAR_ORDER).toContain(s);
+      }
+    }
   });
 });

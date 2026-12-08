@@ -816,7 +816,8 @@ def main():
         wspec = importlib.util.spec_from_file_location("wear_blender", JOB["wear"]["py"])
         wmod = importlib.util.module_from_spec(wspec)
         wspec.loader.exec_module(wmod)
-        wear_files = wmod.bake_wear(bpy, JOB, lods, disk, (lo[2], hi[2]), size, bake_into, save_png, OUT, kind)
+        # (P2-1047) the bounds carry x too: a layer placed in the model's x (run-off under a sill's ends) reads it back
+        wear_files = wmod.bake_wear(bpy, JOB, lods, disk, (lo[2], hi[2], lo[0], hi[0]), size, bake_into, save_png, OUT, kind)
 
     # the export materials: library names kept, the baked maps on the `bake` UV
     for m in {s.material for ob in lods for s in ob.material_slots if s.material}:
