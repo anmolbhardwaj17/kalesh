@@ -152,6 +152,142 @@ def riser_path(n):
     return out
 
 
+# ------------------------------------------------------------------------------------- the head tangle (P2-840)
+# (P2-840, the look-dev reader of P2-837 on Old Delhi Bazaar 02, 2026-02-07: "a dense tangle of dozens of wires, loops
+# and drooping runs at the head, the model a tidy bundle"; "bent arms, boxes strapped on") The head as Delhi leaves it:
+# the lower arm bent 3 degrees down to the east by years of pull and the upper arm twisted 2 degrees on its clamp; a
+# jumper from each of the upper arm's four insulators down in a slack curve to a taped tie on the pole at 7.5 m; a slack
+# loop of spare service cable off each of the lower arm's two insulators, hanging to about 7.1 m and back to that tie;
+# a three cable bundle wound one and a half turns round the head from the lower clamp to the tie; a junction box strapped
+# to the east side at 7 m on two steel bands, two feeds into its top from the tie and one out of its foot into the down
+# bundle; a coil of spare cable hung from the lower arm's west end (the tangle's hundreds of line strips pack 4 px
+# apart: blender_bake.mjs GAP_PX). Every line ends at an insulator, a tie, a box or the
+# bundle (WORLD_LOGIC 2: nothing ends in the air); the street's spans (kit_cables) still meet the lower arm at its
+# middle, which the bend does not move.
+ARM_BEND = {8.5: ("Z", 2.0), 8.0: ("Y", 3.0)}
+HEAD_TIE = 7.5
+# the junction box on the east side: (x off the pole's skin, half width along y, z from, z to, depth)
+JBOX = (0.006, 0.1, 6.88, 7.24, 0.11)
+JBOX_GREY = "#8f918b"
+# (P2-840) every black cable between #383735 and #474643: a darker paint bakes under the base colour floor
+TANGLE_BLACK = ["#383735", "#3e3d3a", "#424240", "#474643"]
+
+
+def arm_point(z, p):
+    """A point of the arm at height z (built straight) after the arm's bend, about the pole's axis at z."""
+    axis, deg = ARM_BEND[z]
+    a = math.radians(deg)
+    x, y, zz = p
+    if axis == "Z":
+        return (x * math.cos(a) - y * math.sin(a), x * math.sin(a) + y * math.cos(a), zz)
+    return (x * math.cos(a) + (zz - z) * math.sin(a), y, -x * math.sin(a) + (zz - z) * math.cos(a) + z)
+
+
+def arm_matrix(M, V, z):
+    axis, deg = ARM_BEND[z]
+    return M.Translation(V((0.0, 0.0, z))) @ M.Rotation(math.radians(deg), 4, axis) @ M.Translation(V((0.0, 0.0, -z)))
+
+
+def _crown(z, x):
+    """The wire groove on the crown of the pin insulator at x on the arm at z, after the arm's bend."""
+    return arm_point(z, (x, radius_at(z) + 0.012 + LEG * 0.5, z + LEG * 0.5 + 0.112))
+
+
+def _tie(sx, k=0):
+    """A point of the taped tie on the pole's road face at HEAD_TIE (sx the side, k a small step down for each line)."""
+    r = radius_at(HEAD_TIE) + 0.008
+    a = math.radians(90.0 - sx * (25.0 + 9.0 * k))
+    return (r * math.cos(a), r * math.sin(a), HEAD_TIE - 0.012 * k)
+
+
+def tangle_paths(n):
+    """The head's lines, Blender space: [(points, radius, colour)], each a cubic in n points."""
+    out = []
+    # the jumpers: out past the arm's face and down in a slack curve, under the lower arm's face, into the tie
+    for i, x in enumerate(PINS[8.5]):
+        sx = 1.0 if x > 0 else -1.0
+        p0 = _crown(8.5, x)
+        p3 = _tie(sx, i % 2)
+        out.append((LB.bezier(p0, (x * 1.15, 0.24 + 0.03 * i, 8.38), (x * 0.55, 0.27 - 0.02 * i, 7.62 - 0.04 * i), p3, max(4, n - 1)),
+                    0.0065, TANGLE_BLACK[i % 4]))
+    # the slack loops of spare service cable off the lower arm, down to about 7.1 m and back to the tie
+    for i, x in enumerate(PINS[8.0]):
+        sx = 1.0 if x > 0 else -1.0
+        p0 = _crown(8.0, x)
+        out.append((LB.bezier(p0, (x * 1.45, 0.17, 7.25 - 0.1 * i), (x * 0.6, 0.3, 6.85 + 0.06 * i), _tie(sx, 2), n + 4),
+                    0.0075, TANGLE_BLACK[(i + 2) % 4]))
+    # a service drop gone slack off the upper arm's east end, round the back of the pole to the tie's far side
+    rb_ = radius_at(HEAD_TIE) + 0.008
+    back = (rb_ * math.cos(math.radians(-115.0)), rb_ * math.sin(math.radians(-115.0)), HEAD_TIE - 0.02)
+    out.append((LB.bezier(_crown(8.5, 0.6), (0.78, -0.12, 8.1), (0.3, -0.34, 7.05), back, n + 2), 0.006, TANGLE_BLACK[2]))
+    # the feeds from the tie into the junction box's top, and from its foot into the down bundle's tie at 6.6 m
+    gx, hw, z0, z1, d = JBOX
+    bx = radius_at(7.0) + gx + d * 0.5
+    for k, yy in enumerate((-0.04, 0.045)):
+        p0 = _tie(1.0, k + 1)
+        out.append((LB.bezier(p0, (p0[0] + 0.06, p0[1] + 0.05, 7.38), (bx, yy + 0.03, 7.34), (bx, yy, z1 - 0.005), max(4, n // 2)),
+                    0.0055, TANGLE_BLACK[(k + 1) % 4]))
+    rb = radius_at(6.6) + BUNDLE_R + 0.006
+    out.append((LB.bezier((bx, 0.02, z0 + 0.005), (bx + 0.03, 0.05, 6.75), (rb * 0.9, rb * 0.7, 6.7), (rb * 0.8, rb * 0.6, 6.62), max(4, n // 2)),
+                0.0065, TANGLE_BLACK[3]))
+    return out
+
+
+def wound_path(n):
+    """The three cable bundle wound one and a half turns round the head, from the lower clamp down to the tie."""
+    out = []
+    for k in range(n):
+        t = k / (n - 1)
+        z = (ARMS[1] - 0.12) + (HEAD_TIE + 0.03 - (ARMS[1] - 0.12)) * t
+        a = math.radians(70.0) - math.tau * 1.5 * t
+        r = radius_at(z) + 0.013
+        out.append((r * math.cos(a), r * math.sin(a), z))
+    return out
+
+
+def head_coil():
+    """Where the spare coil at the head hangs: its tie on the foot of the lower arm's west end, after the bend."""
+    return arm_point(8.0, (-0.64, radius_at(8.0) + 0.012 + LEG * 0.5, 8.0 - LEG * 0.5 - 0.005))
+
+
+def _jbox_low(m, lod):
+    gx, hw, z0, z1, d = JBOX
+    x0 = radius_at(7.0) + gx
+    m.use("metal_painted", JBOX_GREY)
+    m.box((x0, -hw, z0), (x0 + d, hw, z1), skip=("-x",))
+    if lod == 0:
+        m.use("metal_painted", "#454442")
+        for z in (z0 + 0.07, z1 - 0.07):
+            # the steel band round the pole and the box
+            r = radius_at(z) + 0.003
+            m.lathe([(r, z - 0.012), (r, z + 0.012)], 8)
+            m.box((x0 + d, -hw - 0.004, z - 0.012), (x0 + d + 0.003, hw + 0.004, z + 0.012), skip=("-x",))
+
+
+def tangle_low(m, lod):
+    """The head tangle at a level (3 sided lines). Level 1 keeps the two slack loops, the wound bundle and the box,
+    level 2 the box: a 7 mm line is under a pixel past 40 m, and every small island of a far level costs its 6 px gap
+    in the one atlas (the pole's texel density fell to 441 px a metre with the whole tangle on every level)."""
+    if lod == 2:
+        _jbox_low(m, 2)
+        return
+    n = 6 if lod == 0 else 4
+    paths = tangle_paths(n)
+    for pts, r, col in (paths if lod == 0 else paths[4:6]):
+        m.use("plastic_moulded", col)
+        m.tube(pts, r if lod == 0 else max(r, 0.009), 3)
+    m.use("plastic_moulded", TANGLE_BLACK[1])
+    m.tube(wound_path(14 if lod == 0 else 7), 0.011, 4 if lod == 0 else 3)
+    _jbox_low(m, lod)
+    m.use("plastic_moulded", TANGLE_BLACK[0])
+    # the taped tie round the pole where the lines meet
+    r = radius_at(HEAD_TIE) + 0.012
+    m.lathe([(r, HEAD_TIE - 0.045), (r, HEAD_TIE + 0.04)], 8 if lod == 0 else 5)
+    if lod == 0:
+        m.use("plastic_moulded", TANGLE_BLACK[2])
+        m.tube(coil_path(19, head_coil(), 0.15, 0.012, 0.7, 0.05, 0.0016), 0.0065, 3)
+
+
 def coil_path(n, centre, r0, wob, fx, depth, drift):
     """A loose coil of spare cable, two turns hung from its tie (centre the tie, x and z the coil's plane)."""
     out = []
@@ -189,7 +325,9 @@ def _insulator_low(m, x, z, lod):
     zt = z + LEG * 0.5
     m.push(m.M.Translation(m.V((x, y, zt))))
     if lod == 0:
-        m.lathe(INSULATOR, 7)
+        # (P2-840) six sides and no waist ring, not seven and the waist: the head tangle's triangles come out of the
+        # insulators' (the sheds and the waist are in the baked normal); the pole keeps its rows (the UV strips)
+        m.lathe([q for q in INSULATOR if q != (0.042, 0.055)], 6)
     else:
         m.prism(5, 0.05, 0.03, 0.0, 0.12, top=True)
     m.pop()
@@ -217,6 +355,8 @@ def pole_low(m, lod):
             prev = ring
     m.lathe([(SECTIONS[-1][2], H), (0.035, H + 0.03), (0.0, H + 0.04)], n)
     for z in ARMS:
+        # (P2-840) each arm bent on its clamp (ARM_BEND), its braces and insulators with it
+        m.push(arm_matrix(M, V, z))
         m.use("metal_painted", GREY)
         _angle_iron(m, z, ARM_HALF, lod)
         if lod < 2:
@@ -233,6 +373,8 @@ def pole_low(m, lod):
         if lod < 2:
             for x in PINS[z]:
                 _insulator_low(m, x, z, lod)
+        m.pop()
+    tangle_low(m, lod)
     # the fuse box on the road face, its hood and handle
     hx, bz0, bz1, depth = BOX
     y0 = radius_at(3.0) - 0.005
@@ -252,12 +394,12 @@ def pole_low(m, lod):
         m.tube([(0.12, y0 + 0.1, 0.0), (0.12, y0 + 0.1, 0.8), (0.12, y0 + 0.1, 1.6)], 0.022, 6, end_cap=True)
         m.use("plastic_moulded", CABLE)
         m.tube([(0.12, y0 + 0.1, 1.55), (0.12, y0 + 0.14, 2.3), (0.1, y0 + 0.17, bz0 + 0.02)], 0.012, 5)
-        m.tube(riser_path(9), 0.01, 5)
+        m.tube(riser_path(9), 0.01, 3)
         m.tube([(-0.09, radius_at(7.98) + 0.03, ARMS[1] - 0.02), (-0.2, radius_at(8.0) + 0.05, ARMS[1] + 0.02), (-0.6, radius_at(8.0) + 0.03, ARMS[1] + 0.1)], 0.009, 4)
         m.use("plastic_moulded", "#383735")
-        m.tube(bundle_path(4), BUNDLE_R, 5, end_cap=True)
+        m.tube(bundle_path(4), BUNDLE_R, 4, end_cap=True)
         m.use("plastic_moulded", "#3e3d3a")
-        m.tube(coil_path(19, (-0.03, -(radius_at(4.6) + 0.035), 4.6), 0.21, 0.015, 0.6, 0.04, 0.0019), 0.008, 4)
+        m.tube(coil_path(19, (-0.03, -(radius_at(4.6) + 0.035), 4.6), 0.21, 0.015, 0.6, 0.04, 0.0019), 0.008, 3)
         # the ties round the pole (dark steel bands) and the tin board on wire ties
         m.use("metal_painted", "#454442")
         for z in (4.6, 4.0, 5.4, 6.6):
@@ -357,8 +499,10 @@ def build_low(bpy, kind, out):
 def pole_high(bpy, Matrix, Vector):
     parts = []
 
-    def part(name, width, build, segments=3, angle=30.0):
+    def part(name, width, build, segments=3, angle=30.0, xf=None):
         m = Mesh(Matrix, Vector)
+        if xf is not None:
+            m.push(xf)
         build(m)
         parts.append(LB._bevelled(bpy, m, name, width, segments, angle))
 
@@ -386,12 +530,13 @@ def pole_high(bpy, Matrix, Vector):
 
     for z in ARMS:
         # the angle iron: rolled edges (a 3 mm round), the clamp plate and its two U bolts with nuts behind the pole
-        part("arm%.1f" % z, 0.003, lambda m, z=z: _angle_iron(m, z, ARM_HALF, 0))
+        bend = arm_matrix(Matrix, Vector, z)
+        part("arm%.1f" % z, 0.003, lambda m, z=z: _angle_iron(m, z, ARM_HALF, 0), xf=bend)
         y = radius_at(z)
 
         def clamp(m, z=z, y=y):
             m.box((-0.06, y - 0.01, z - 0.1), (0.06, y + 0.012, z + 0.04))
-        part("clamp%.1f" % z, 0.002, clamp)
+        part("clamp%.1f" % z, 0.002, clamp, xf=bend)
 
         def ubolts(m, z=z, y=y):
             # each U bolt runs round the back of the pole (-Y) and through the clamp plate, a nut on each leg
@@ -404,7 +549,7 @@ def pole_high(bpy, Matrix, Vector):
                     m.prism(6, 0.012, 0.012, 0.0, 0.01, top=True, phase=0.3)
                     m.prism(12, 0.006, 0.006, 0.01, 0.02, top=True)
                     m.pop()
-        part("ubolts%.1f" % z, 0.001, ubolts, segments=2)
+        part("ubolts%.1f" % z, 0.001, ubolts, segments=2, xf=bend)
 
         def braces(m, z=z, y=y):
             for sx in (-1.0, 1.0):
@@ -414,7 +559,7 @@ def pole_high(bpy, Matrix, Vector):
                     m.push(Matrix.Translation(Vector(p)) @ Matrix.Rotation(-math.pi / 2, 4, "X"))
                     m.prism(6, 0.011, 0.011, 0.0, 0.01, top=True, phase=0.2)
                     m.pop()
-        part("braces%.1f" % z, 0.002, braces, segments=2)
+        part("braces%.1f" % z, 0.002, braces, segments=2, xf=bend)
 
         def insulators(m, z=z):
             for x in PINS[z]:
@@ -427,7 +572,7 @@ def pole_high(bpy, Matrix, Vector):
                                       (0.034, 0.096), (0.034, 0.104), (0.027, 0.108), (0.027, 0.114), (0.032, 0.118), (0.022, 0.128), (0.0, 0.131)], 0.004)
                 m.lathe(prof, 40)
                 m.pop()
-        part("insulators%.1f" % z, 0.0, insulators)
+        part("insulators%.1f" % z, 0.0, insulators, xf=bend)
 
     # the fuse box: a 4 mm round on its folded edges, the door proud by its 2 mm gap, hinges, hasp, the sloped hood
     hx, bz0, bz1, depth = BOX
@@ -524,6 +669,45 @@ def pole_high(bpy, Matrix, Vector):
             # the twist where the wire's ends are wound together on the board's face
             m.tube([(x0 - 0.005, 0.0, z), (x0 - 0.02, 0.003, z - 0.004), (x0 - 0.03, -0.002, z - 0.012)], 0.0025, 6, end_cap=True)
     part("wires", 0.0, wires)
+
+    # (P2-840) the head tangle: every line round (10 sides), the wound bundle as three cables laid round one another,
+    # the junction box's folded edges, door seam and hasp, its steel bands with their buckles, the tie's tape turns
+    def tangle(m):
+        for pts, r, col in tangle_paths(40):
+            m.tube(pts, r, 10)
+        m.tube(coil_path(57, head_coil(), 0.15, 0.012, 0.7, 0.05, 0.0005), 0.0065, 10)
+        core = wound_path(90)
+        for k in range(3):
+            pts = []
+            for i, (x, y, z) in enumerate(core):
+                a = math.tau * (k / 3.0 + i / 12.0)
+                pts.append((x + math.cos(a) * 0.0055 * x / max(1e-6, math.hypot(x, y)), y + math.cos(a) * 0.0055 * y / max(1e-6, math.hypot(x, y)), z + math.sin(a) * 0.0055))
+            m.tube(pts, 0.0055, 8)
+    part("tangle", 0.0, tangle)
+
+    def tie(m):
+        r = radius_at(HEAD_TIE) + 0.012
+        for k in range(5):
+            z = HEAD_TIE - 0.045 + 0.017 * k
+            m.lathe([(r - 0.002, z), (r + 0.0015, z + 0.002), (r + 0.0015, z + 0.015), (r - 0.002, z + 0.017)], 32)
+    part("tie", 0.0, tie)
+
+    gx, hw, jz0, jz1, jd = JBOX
+    jx0 = radius_at(7.0) + gx
+    part("jbox", 0.004, lambda m: m.box((jx0, -hw, jz0), (jx0 + jd, hw, jz1)), segments=3)
+
+    def jbox_parts(m):
+        # the door proud of the box by its gap, its hasp, the hood over the feeds
+        m.box((jx0 + jd, -hw + 0.015, jz0 + 0.02), (jx0 + jd + 0.004, hw - 0.015, jz1 - 0.05))
+        m.box((jx0 + jd + 0.004, 0.05, jz0 + 0.14), (jx0 + jd + 0.014, 0.065, jz0 + 0.18))
+        m.box((jx0 - 0.005, -hw - 0.012, jz1), (jx0 + jd + 0.02, hw + 0.012, jz1 + 0.012))
+        for z in (jz0 + 0.07, jz1 - 0.07):
+            r = radius_at(z) + 0.003
+            m.lathe([(r, z - 0.012), (r + 0.002, z - 0.01), (r + 0.002, z + 0.01), (r, z + 0.012)], 32)
+            m.box((jx0 + jd, -hw - 0.004, z - 0.012), (jx0 + jd + 0.003, hw + 0.004, z + 0.012))
+            # the band's buckle and bolt on the box's face
+            m.box((jx0 + jd + 0.003, -0.02, z - 0.016), (jx0 + jd + 0.013, 0.02, z + 0.016))
+    part("jbox_parts", 0.0015, jbox_parts, segments=2)
 
     ob = parts[0]
     with bpy.context.temp_override(active_object=ob, selected_editable_objects=parts, selected_objects=parts):
