@@ -2,7 +2,7 @@
 
 Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows: 43 (open 42, closed 1). Open by sev: car 12, 10m 11, 3m 6, perf 7, check 6.
+Rows: 44 (open 43, closed 1). Open by sev: car 12, 10m 11, 3m 6, perf 7, check 7.
 
 ## How to use it
 
@@ -33,6 +33,7 @@ None: no system has 2 open rows of one class.
 - far ring: 1 (car 1)
 - far_ring_edge check: 1 (check 1)
 - ground bench: 1 (3m 1)
+- harness task tool: 1 (check 1)
 - HUD: 1 (10m 1)
 - intake spec (Blender): 1 (check 1)
 - kit recipe: 1 (car 1)
@@ -51,7 +52,7 @@ None: no system has 2 open rows of one class.
 - wires (Blender): 1 (10m 1)
 - Yamuna: 1 (10m 1)
 
-## Open rows (42)
+## Open rows (43)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
@@ -97,6 +98,7 @@ None: no system has 2 open rows of one class.
 | R-041 | 12-09 | self | wanted HUD | feature | 10m | minimap during a search | Tint the whole minimap during a search in place of the rim | GAMEPLAY_TRACK 5.5 |
 | R-042 | 12-09 | self | route guidance | missing | car | HUD | Turn card: HUD.md route guidance turn card, not in the gameplay track | GAMEPLAY_TRACK 9.5 |
 | R-043 | 12-09 | self | HUD look pass | look | 10m | HUD | HUD look to Q1 B: the louder, filmi look the owner chose on 2026-11-11 (P3-002) | decisions_archive "HUD answers (P1-003)" |
+| R-044 | 12-08 | self | harness task tool | - | check | task.mjs refine | refine add with a pipe inside the text needs the flag form; the row string cannot carry one | P2-1078 |
 
 ## Closed rows (1)
 
