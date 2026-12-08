@@ -3061,3 +3061,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-08 14:34 [P2-1052] tagged: lane blender, look true
 - 2026-12-08 14:49 [P2-1050] done: Pole repainted orange-yellow with 7 black bands (hue from the photo pole), head on clamps 10 cm off the pole, 0.24 m visors, lens bezels, cables into glands, hooded countdown; wear measured from photo (signal_median_add00). Intake PASS (1478/566/81 tris, 553 px/m). Sonnet reader round 2: LOCK OK at common; approved via intake lookdev; heroHeld. Full npm test green (vitest 3707, godot 725/0). Leftovers P2-1052.
 - 2026-12-08 14:50 [P2-862] start (attempt 1): Old city front pieces (C1 part 1): window bay with chhajja and iron grille, and the shutter box
+- 2026-12-08 14:59 [P2-1053] added: Frame landmark leftovers: frame_marks_cost A/B in a quiet window, the T3 tower pick, the Humayun charbagh walks (type landmark)

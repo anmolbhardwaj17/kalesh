@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-08T09:20:15.082Z",
+  "updated": "2026-12-08T09:29:41.274Z",
   "phases": [
     {
       "id": "P0",
@@ -37807,6 +37807,31 @@
       "type": "prop",
       "lane": "blender",
       "look": true
+    },
+    {
+      "id": "P2-1053",
+      "phase": "P2",
+      "title": "Frame landmark leftovers: frame_marks_cost A/B in a quiet window, the T3 tower pick, the Humayun charbagh walks",
+      "desc": "P2-1044 leftovers after three rounds (P2-476, P2-1043, P2-1044), lowered by the two-round rule. (1) frame_marks_cost against frame_marks_cost_off in a quiet window (load under 4), 0.3 ms or less; the busy-window run read -0.29 to +0.78 ms. Run with the other timing tasks, one at a time. (2) Pick between the two OSM 'Delhi IGI tower' objects for T3 with a dated aerial. (3) The Humayun corridors leave the charbagh as bare lawn 64 m wide: plant along the axial walks, keep the sight lines.",
+      "accept": [
+        "frame_marks_cost 0.3 ms or less, load under 4 printed",
+        "T3 tower position chosen with a dated aerial, written in decisions.md",
+        "Humayun road views keep their sight line with the charbagh walks planted (shot read)",
+        "The landmark stands at its registry position (north is up, -Z in the world) and its footprint matches the facts file within the stated tolerance (test)",
+        "A side by side of a dated reference photo and the game view, and a wide shot where it sits in the city next to buildings and roads",
+        "Respect rule (GAME.md): the named shots are read for it"
+      ],
+      "deps": [
+        "P2-1044"
+      ],
+      "agent": "builder",
+      "priority": 4,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-08T09:29:41.273Z",
+      "type": "landmark"
     }
   ]
 }
