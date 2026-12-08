@@ -18,15 +18,23 @@ const Masses := preload("res://world/systems/masses.gd")
 const CELL_M := 125.0
 ## visibility range end from a cell's middle (a 125 m cell reaches about 88 m from it): pieces within about 110 to 200 m
 const RANGE_M := 200.0
-## MultiMesh nodes added or freed per attach or dispose step (P2-959 stream_far_200: 40 a step was a 3 to 11 ms step)
-const STEP_NODES := 10
+## the share of budget_ms an attach or dispose step spends before it yields (the rest is the last node's own cost)
+const SLICE := 0.5
+## (P2-959 round 2) one MultiMesh node per attach or dispose step: the attach queue (attach_queue.gd) runs steps until
+## its frame cap by each system's mean step cost, so small steps cost nothing in throughput, and a step goes over the
+## 0.4 ms budget only when one node alone does (time slicing of several nodes went over 18 percent of dispose steps on
+## the node cost's spikes). Over 1, the step packs nodes while the usual node cost still fits.
+const NODES_PER_STEP := 1
 ## the x and z basis column entries of a MultiMesh row-major transform (rows [X.c, Y.c, Z.c, origin.c])
 const PIECE_FLIP := [0, 2, 4, 6, 8, 10]
 
 var id := "mass_pieces"
-var lane := "mesh"
-var exclusive := true
-var per_frame := 0
+## (P2-959 round 2) a lane of its own and at most PER_FRAME attach steps (one MultiMesh node each) a frame: a node is
+## cheap to add, but its buffer goes to the GPU at its first draw, so many new nodes in one frame were long draw frames
+## (stream_far_200 at load 2.2: 299 frames over 33 ms with no cap, their draw 37 to 65 ms)
+var lane := "pieces"
+var exclusive := false
+var per_frame := 4
 var budget_ms := 0.4
 var root: Node3D
 var masses: RefCounted
@@ -38,6 +46,10 @@ var types := {}
 var piece_meshes := {}
 var made := {}
 var live := 0
+## bays the clearance test left out on the live tiles (standing in another mass)
+var blocked := 0
+## step costs: [steps, over budget, over with one node only, worst ms] for attach and dispose
+var steps := {"attach": [0, 0, 0, 0.0], "dispose": [0, 0, 0, 0.0]}
 var instances := 0
 var multimeshes := 0
 ## family -> masses laid on the live tiles; family -> live tiles it lays on; source kind (module, piece) -> bays
@@ -47,6 +59,12 @@ var by_kind := {}
 var _prep_ms := 0.0
 var _prep_n := 0
 var _prep_max := 0.0
+## (P2-959 round 2) tile id -> the rings (8 floats, its own tile metres) of its masses within BORDER_M of its edges: what
+## the clearance test of the tiles beside it reads (kit_recipe.gd blocks). Filled as tiles are read (any worker).
+static var _border := {}
+static var _border_mutex := Mutex.new()
+const BORDER_M := 3.0
+const TILE_M := 250.0
 
 
 func _init(parent: Node3D, masses_system: RefCounted) -> void:
@@ -91,7 +109,9 @@ func prepare(tile: Dictionary) -> Variant:
 	var rec: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
 	if typeof(rec) != TYPE_DICTIONARY:
 		return part
-	var laid := Recipe.lay(rec.get("m", []), masses.families, rows, types, made, tile.key.x * 92821 + tile.key.y)
+	var list: Array = rec.get("m", [])
+	_border_put(tid, list)
+	var laid := Recipe.lay(list, masses.families, rows, types, made, tile.key.x * 92821 + tile.key.y, neighbours(tile.key, masses.tiles))
 	part.stats = laid.stats
 	part.groups = build(laid.groups, lib, piece_meshes)
 	var kits := {}
@@ -108,6 +128,71 @@ func prepare(tile: Dictionary) -> Variant:
 	_prep_n += 1
 	_prep_max = maxf(_prep_max, ms)
 	return part
+
+
+## The rings of the eight tiles round `key` that come within BORDER_M of its square, moved into its tile metres (a
+## tile not read yet is read for its border once). Any thread.
+static func neighbours(key: Vector2i, index_tiles: Dictionary) -> Array:
+	var out := []
+	for dx in [-1, 0, 1]:
+		for dz in [-1, 0, 1]:
+			if dx == 0 and dz == 0:
+				continue
+			var nid := "%d_%d" % [key.x + dx, key.y + dz]
+			if not index_tiles.has(nid):
+				continue
+			var off := Vector2(float(dx) * TILE_M, float(dz) * TILE_M)
+			for r: Array in _border_get(nid):
+				var moved := []
+				for k in 4:
+					moved.append(float(r[2 * k]) + off.x)
+					moved.append(float(r[2 * k + 1]) + off.y)
+				out.append(moved)
+	return out
+
+
+## The border rings of one tile's record list (the masses with a corner within BORDER_M of the tile's edges).
+static func border_rings(list: Array) -> Array:
+	var out := []
+	for m: Array in list:
+		if m.size() < Recipe.AT_XZ + 8:
+			continue
+		var r: Array = m.slice(Recipe.AT_XZ, Recipe.AT_XZ + 8)
+		for k in 4:
+			var x := float(r[2 * k])
+			var z := float(r[2 * k + 1])
+			if x < BORDER_M or z < BORDER_M or x > TILE_M - BORDER_M or z > TILE_M - BORDER_M:
+				out.append(r)
+				break
+	return out
+
+
+static func _border_put(tid: String, list: Array) -> void:
+	_border_mutex.lock()
+	var has := _border.has(tid)
+	_border_mutex.unlock()
+	if has:
+		return
+	var b := border_rings(list)
+	_border_mutex.lock()
+	_border[tid] = b
+	_border_mutex.unlock()
+
+
+static func _border_get(tid: String) -> Array:
+	_border_mutex.lock()
+	var b: Variant = _border.get(tid)
+	_border_mutex.unlock()
+	if b != null:
+		return b
+	var path := Masses.DIR + "%s.json" % tid
+	var rec: Variant = JSON.parse_string(FileAccess.get_file_as_string(path)) if FileAccess.file_exists(path) else null
+	var list: Array = (rec as Dictionary).get("m", []) if rec is Dictionary else []
+	_border_put(tid, list)
+	_border_mutex.lock()
+	b = _border.get(tid, [])
+	_border_mutex.unlock()
+	return b
 
 
 ## The MultiMeshes of a tile's laid groups ({source: [[16 floats]]}), one per source per 125 m cell: [{src, cell, mm,
@@ -162,13 +247,28 @@ static func build(groups: Dictionary, library: Library, pieces: Dictionary) -> A
 	return out
 
 
+## A step adds MultiMesh nodes (NODES_PER_STEP, or while SLICE of the system's budget lasts); the kit residency's
+## ensure (a kit load at once in the rare case) is a step of its own. (P2-959 round 2: 10 nodes a step went over the
+## 0.4 ms budget 46 times in stream_far_200, the dispose 341 times.)
 func attach(tile: Dictionary, part: Variant) -> bool:
 	var groups: Array = part.groups
-	if int(part.at) == 0 and lib.residency != null and not groups.is_empty():
-		lib.residency.ensure(part.kits)
-		lib.residency.attached("pieces_%d_%d" % [tile.key.x, tile.key.y])
-	var end := mini(int(part.at) + STEP_NODES, groups.size())
-	for gi in range(int(part.at), end):
+	if groups.is_empty():
+		return true
+	if not part.get("ensured", false):
+		part["ensured"] = true
+		if lib.residency != null:
+			lib.residency.ensure(part.kits)
+			lib.residency.attached("pieces_%d_%d" % [tile.key.x, tile.key.y])
+			return false
+	var t0 := Time.get_ticks_usec()
+	var limit := int(budget_ms * SLICE * 1000.0)
+	var limit_full := int(budget_ms * 900.0)
+	var gi := int(part.at)
+	while gi < groups.size():
+		# stop before a node whose usual cost would take the step over its budget (one node at least)
+		if gi > int(part.at) and (NODES_PER_STEP <= 1 or Time.get_ticks_usec() - t0 + int(_node_us.attach) > limit_full):
+			break
+		var tn := Time.get_ticks_usec()
 		var g: Dictionary = groups[gi]
 		var mmi := MultiMeshInstance3D.new()
 		mmi.name = "Pieces_%d_%d_%d" % [tile.key.x, tile.key.y, gi]
@@ -181,39 +281,79 @@ func attach(tile: Dictionary, part: Variant) -> bool:
 		mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		root.add_child(mmi)
 		(part.nodes as Array).append(mmi)
-	part.at = end
-	if end < groups.size():
+		_learn("attach", Time.get_ticks_usec() - tn)
+		gi += 1
+		if Time.get_ticks_usec() - t0 > limit:
+			break
+	_step("attach", t0, gi - int(part.at))
+	part.at = gi
+	if gi < groups.size():
 		return false
-	if not groups.is_empty():
-		part["on"] = true
-		_count(part, 1)
+	part["on"] = true
+	_count(part, 1)
 	return true
 
 
+## A step frees nodes (and drops their MultiMeshes) the same way, the last ones first; groups
+## never attached are dropped the same way. The residency want goes with the first step.
 func dispose(tile: Dictionary, part: Variant) -> bool:
 	if part.get("on", false):
 		part["on"] = false
 		_count(part, -1)
+	if not part.get("dropped", false):
+		part["dropped"] = true
 		if lib.residency != null:
 			lib.residency.drop("pieces_%d_%d" % [tile.key.x, tile.key.y])
-	# the nodes leave in steps of STEP_NODES, the last ones first
+	var t0 := Time.get_ticks_usec()
+	var limit := int(budget_ms * SLICE * 1000.0)
 	var nodes: Array = part.get("nodes", [])
-	var n := 0
-	while not nodes.is_empty() and n < STEP_NODES:
-		var node: Variant = nodes.pop_back()
-		n += 1
-		if is_instance_valid(node):
-			if (node as Node).is_inside_tree():
-				(node as Node).free()
-			else:
-				(node as Node).queue_free()
-	if not nodes.is_empty():
+	var groups: Array = part.get("groups", [])
+	var n_done := 0
+	var limit_full := int(budget_ms * 900.0)
+	while not groups.is_empty() or not nodes.is_empty():
+		if n_done > 0 and (NODES_PER_STEP <= 1 or Time.get_ticks_usec() - t0 + int(_node_us.dispose) > limit_full):
+			break
+		var tn := Time.get_ticks_usec()
+		if groups.size() > nodes.size():
+			groups.pop_back()
+		else:
+			var node: Variant = nodes.pop_back()
+			if not groups.is_empty():
+				groups.pop_back()
+			if is_instance_valid(node):
+				if (node as Node).is_inside_tree():
+					(node as Node).free()
+				else:
+					(node as Node).queue_free()
+		_learn("dispose", Time.get_ticks_usec() - tn)
+		n_done += 1
+		if Time.get_ticks_usec() - t0 > limit:
+			break
+	_step("dispose", t0, n_done)
+	if not groups.is_empty() or not nodes.is_empty():
 		return false
-	if lib.residency != null:
-		lib.residency.drop("pieces_%d_%d" % [tile.key.x, tile.key.y])
-	part.groups = []
 	part.at = 0
 	return true
+
+
+## The usual cost of one node (microseconds) by op: the larger of the last cost and a slow decaying mean, so one
+## costly node makes the next steps careful.
+var _node_us := {"attach": 0.0, "dispose": 0.0}
+
+
+func _learn(op: String, us: int) -> void:
+	_node_us[op] = maxf(float(us), float(_node_us[op]) * 0.9 + float(us) * 0.1)
+
+
+func _step(op: String, t0: int, n: int) -> void:
+	var ms := float(Time.get_ticks_usec() - t0) / 1000.0
+	var r: Array = steps[op]
+	r[0] = int(r[0]) + 1
+	if ms > budget_ms:
+		r[1] = int(r[1]) + 1
+		if n <= 1:
+			r[2] = int(r[2]) + 1
+	r[3] = maxf(float(r[3]), snappedf(ms, 0.001))
 
 
 func _count(part: Dictionary, s: int) -> void:
@@ -224,18 +364,20 @@ func _count(part: Dictionary, s: int) -> void:
 	for fam: String in st.get("byFamily", {}):
 		by_family[fam] = int(by_family.get(fam, 0)) + s * int(st.byFamily[fam])
 		tiles_by_family[fam] = int(tiles_by_family.get(fam, 0)) + s
+	blocked += s * int(st.get("blocked", 0))
 	for src: String in st.get("bySource", {}):
 		var k := src.get_slice(":", 0)
 		by_kind[k] = int(by_kind.get(k, 0)) + s * int(st.bySource[src])
 
 
 ## state().world.city.pieces: {tiles, instances, multimeshes, byFamily (masses laid on live tiles), tilesByFamily (live
-## tiles each family lays on), byKind (bays laid by module or piece), made (piece ids drawn from a made kit), rows,
-## states (family -> kit state), prepareMs {mean, max, n}}.
+## tiles each family lays on), byKind (bays laid by module or piece), blocked (bays left out: in another mass), made (piece ids drawn from a made kit), rows,
+## states (family -> kit state), prepareMs {mean, max, n}, steps {attach, dispose: [steps, over budget_ms, over with one
+## node, worst ms]}}.
 func info() -> Dictionary:
 	var states := {}
 	for fam: String in rows:
 		states[fam] = str((rows[fam] as Dictionary).get("state", ""))
-	return {"tiles": live, "instances": instances, "multimeshes": multimeshes, "byFamily": by_family.duplicate(),
+	return {"tiles": live, "instances": instances, "blocked": blocked, "steps": steps.duplicate(true), "multimeshes": multimeshes, "byFamily": by_family.duplicate(),
 		"tilesByFamily": tiles_by_family.duplicate(), "byKind": by_kind.duplicate(), "made": made.keys(), "rows": rows_path,
 		"states": states, "prepareMs": {"mean": snappedf(_prep_ms / maxf(1.0, float(_prep_n)), 0.01), "max": snappedf(_prep_max, 0.01), "n": _prep_n}}

@@ -161,3 +161,100 @@ func test_game_rows_follow_families_json() -> void:
 		t.ok((row.stand_in as Array).all(func(k: String) -> bool: return types.has(k)), "%s: every stand-in kit is an area kit" % fam)
 		t.ok((row.pieces as Dictionary).size() == 8, "%s: eight piece slots" % fam)
 	t.ok(Recipe.load_rows("res://data/no_such_rows.json").is_empty(), "no rows file: no rows")
+
+
+## Two 10 by 8 m masses: A at x 0 to 10, B beside it from x `gap` + 10, both from z 0 to 8, B's roof at `b_top`.
+func _pair(gap: float, b_top: float) -> Array:
+	var a := [1, 0.0, 14.9, 0.45, 0.0, 8.0, 10.0, 8.0, 10.0, 0.0, 0.0, 0.0]
+	var x0 := 10.0 + gap
+	var b := [1, 0.0, b_top, 0.45, x0, 8.0, x0 + 10.0, 8.0, x0 + 10.0, 0.0, x0, 0.0]
+	return [a, b]
+
+
+func _side_bays(list: Array, own: int) -> Array:
+	var r2 := _row()
+	r2["back"] = true
+	var blk := Recipe.blocks(list)
+	var count := {}
+	var b := Recipe.bays(list[own], "K2", r2, 1, blk, own, count)
+	# A's east face is edge 1 (corners 1 to 2, at x 10)
+	return [b.filter(func(x: Dictionary) -> bool: return absf(float((x.o as Vector3).x) - 10.0) < 0.01), int(count.get("blocked", 0))]
+
+
+func test_a_party_wall_lays_no_pieces() -> void:
+	var touching := _side_bays(_pair(0.0, 14.9), 0)
+	t.ok((touching[0] as Array).is_empty() and int(touching[1]) > 0, "a wall against a neighbour as tall lays nothing (%d bays, %d blocked)" % [(touching[0] as Array).size(), touching[1]])
+	var overlap := _side_bays(_pair(-2.0, 14.9), 0)
+	t.ok((overlap[0] as Array).is_empty(), "a wall standing 2 m inside a neighbour lays nothing")
+	var tight := _side_bays(_pair(0.8, 14.9), 0)
+	t.ok((tight[0] as Array).is_empty(), "a wall 0.8 m from a neighbour (pieces would poke into it) lays nothing")
+	var lane := _side_bays(_pair(5.0, 14.9), 0)
+	t.ok((lane[0] as Array).size() == 3 * 5 and int(lane[1]) == 0, "a wall across a 5 m lane lays every bay (%d)" % (lane[0] as Array).size())
+	var low := _side_bays(_pair(0.0, 4.2), 0)
+	var floors := {}
+	for x: Dictionary in low[0]:
+		floors[int(x.floor)] = true
+	t.ok(not floors.has(0) and floors.has(1) and floors.has(4), "over a lower neighbour's roof (4.2 m, the first upper floor at 4.3) the upper floors lay, the ground floor not: %s" % [floors.keys()])
+
+
+func test_neighbour_tile_rings_block_too() -> void:
+	# B in the next tile east, its ring moved into this tile's metres by mass_pieces.gd neighbours(): height unknown
+	var a: Array = _pair(0.0, 14.9)[0]
+	var count := {}
+	var blk := Recipe.blocks([a], [[10.0, 8.0, 20.0, 8.0, 20.0, 0.0, 10.0, 0.0]])
+	var r2 := _row()
+	var b := Recipe.bays(a, "K2", r2, 1, blk, 0, count)
+	var east := b.filter(func(x: Dictionary) -> bool: return absf(float((x.o as Vector3).x) - 10.0) < 0.01)
+	t.ok(east.is_empty() and int(count.blocked) == 15, "a neighbour tile's mass blocks every floor (%d blocked)" % int(count.blocked))
+	var border := MassPieces.border_rings([[0, 0.0, 9.0, 0.4, 248.0, 10.0, 249.5, 10.0, 249.5, 2.0, 248.0, 2.0], [0, 0.0, 9.0, 0.4, 100.0, 100.0, 110.0, 100.0, 110.0, 90.0, 100.0, 90.0]])
+	t.ok(border.size() == 1, "only masses within 3 m of the tile's edges are border rings")
+
+
+## Over the baked frame masses (game/world/tiles_frame/masses/, gitignored: skipped without them): every bay laid stands
+## clear of every other mass (its wall and REACH_M in front, under that mass's roof; the neighbour tiles' border rings at
+## any height). Every 6th tile, or all 942 with KIT_RECIPE_ALL=1. Prints the counts; the target is 0 laid bays inside.
+func test_no_laid_bay_stands_in_another_mass() -> void:
+	var dir := "res://world/tiles_frame/masses/"
+	if not FileAccess.file_exists(dir + "index.json"):
+		t.ok(true, "no frame masses here: skipped")
+		return
+	var idx: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(dir + "index.json"))
+	var rows := Recipe.load_rows()
+	var ids: Array = (idx.tiles as Dictionary).keys()
+	ids.sort()
+	var stride := 1 if OS.get_environment("KIT_RECIPE_ALL") == "1" else 6
+	var st := {"tiles": 0, "masses": 0, "laid": 0, "blocked": 0, "inside": 0, "unchecked": 0}
+	for ti in range(0, ids.size(), stride):
+		var tid: String = ids[ti]
+		var key := Vector2i(int(tid.get_slice("_", 0)), int(tid.get_slice("_", 1)))
+		var rec: Variant = JSON.parse_string(FileAccess.get_file_as_string(dir + tid + ".json"))
+		var list: Array = (rec as Dictionary).get("m", [])
+		var extra := MassPieces.neighbours(key, idx.tiles)
+		var blk := Recipe.blocks(list, extra)
+		st.tiles += 1
+		for mi in list.size():
+			var m: Array = list[mi]
+			var fam := str(idx.families[int(m[0])])
+			var count := {}
+			var bl := Recipe.bays(m, fam, rows.get(fam, {}), mi, blk, mi, count)
+			st.masses += 1
+			st.blocked += int(count.get("blocked", 0))
+			for b: Dictionary in bl:
+				st.laid += 1
+				var o: Vector3 = b.o
+				var x3: Vector3 = b.x
+				var z3: Vector3 = b.z
+				var w := x3.length() * Recipe.MODULE_W
+				var along := Vector2(x3.x, x3.z).normalized()
+				# the check: every ring the grid lists near each sample point, by its own inside test and roof
+				for p: Vector2 in Recipe.samples(Vector2(o.x, o.z), along, Vector2(z3.x, z3.z), w):
+					var hit := false
+					for i: int in (blk.cells as Dictionary).get(Vector2i(floori(p.x / Recipe.GRID_M), floori(p.y / Recipe.GRID_M)), []):
+						if i != mi and o.y < float(blk.y1[i]) - 0.05 and Recipe.inside(blk.rings[i], p):
+							hit = true
+					if hit:
+						st.inside += 1
+						break
+	print("kit recipe clearance over %d frame tiles (stride %d): %d masses, %d bays laid, %d left out in another mass, %d laid bays inside another mass" % [st.tiles, stride, st.masses, st.laid, st.blocked, st.inside])
+	t.ok(st.tiles > 100 and st.laid > 0, "a large sample of the frame tiles was laid (%d tiles)" % st.tiles)
+	t.ok(st.inside == 0, "no laid bay stands in another mass (%d)" % st.inside)
