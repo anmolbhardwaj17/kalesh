@@ -3026,3 +3026,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-08 11:29 [P2-558] partial: Five landmarks left out with search records (to P2-1046); most road views blocked by garden trees and masses (to P2-1044); stone has no baked wear. Forced: the world lane chain is open (follow-up P2-1046, lane world)
 - 2026-12-08 11:31 [P2-1035] start (attempt 1): Map holes and a parked auto at the edges: rail bed gaps at edge_ring_rail, the toll booth foot seam at exit_x1, an auto on a toll booth top at exit_x3
 - 2026-12-08 11:57 [P2-1047] added: K2 window bay round 2: wall tone patches across the face, soot and damp under the chhajja, rusty grille, glazing with a curtain and night glow, an AC box (type prop)
+- 2026-12-08 11:57 [P2-1047] tagged: lane blender, look auto
