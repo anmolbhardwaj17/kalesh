@@ -37,6 +37,9 @@
 ##   --traffic-ring=on    the live traffic ring (P2-958, game/ai/traffic_live.gd, game/data/traffic/ring.json): lane
 ##                        followers round the player on every tile outside the traffic zones; off by default until the
 ##                        cost pass W13. Read by the traffic node
+##   --people-ring=on     the people ring (P2-960, game/ai/people_ring.gd, game/data/people/ring.json): walkers on the
+##                        footpaths round the player by area class outside the people zones; off by default until the
+##                        cost pass W13 (a harness run needs --people=on too). Read by the people node
 ##   --platform-cars=off  the platform cars (the Bichhoo, P2-345) out of traffic and parking: the old vehicle set (the A/B);
 ##                        on by default. Read by game/vehicles/vehicle_models.gd is_platform, like --vehicle-models=off
 ##   --props-baked=<ids>  (P2-1004) the street draws these kinds' Blender-made models (comma separated, or all) before

@@ -213,9 +213,11 @@ static func fill(pp: Node, until: int) -> bool:
 		var pd: Dictionary = defs[pi]
 		var want := Spots.want(pd.def, night, hour)
 		var tries := 0
+		# (P2-960) a people ring woken again round the player puts its walkers down only out of sight
+		var anywhere := not bool(pp.zone.get("unseen_fill", false))
 		while int(pd.walkers) < want and tries < 12:
 			tries += 1
-			pp._add_walker(pi, true, focus)
+			pp._add_walker(pi, anywhere, focus)
 		pp._fill_pi = pi + 1
 		if Time.get_ticks_usec() >= until:
 			return int(pp._fill_pi) >= defs.size()

@@ -3,6 +3,7 @@
   "default": "cp_auto_stand",
   "pins": {
     "cp_auto_stand": { "name": "the auto stand on Janpath, south of Connaught Place", "lat": 28.628839, "lon": 77.219428, "headingDeg": 0, "vehicle": "auto" },
+    "laxmi_nagar_market": { "name": "Vikas Marg by the Laxmi Nagar market, east-north-eastbound in the kerb lane (P2-960, the people ring's second site: area class mixed_midrise, zone JP-01; frame tiles outside the pilot; the point is the game position of the lane s731.2:0, 30 m before the junction jf8824, written in the projection's degrees)", "lat": 28.629231, "lon": 77.266695, "headingDeg": 57, "vehicle": "auto" },
     "cp_inner_circle": { "name": "the south side of the Connaught Place inner circle (clockwise)", "lat": 28.631834, "lon": 77.220021, "headingDeg": 285, "vehicle": "auto" },
     "ito_flyover_south": { "name": "the Ring Road south of the ITO flyover, northbound", "lat": 28.62559, "lon": 77.246876, "headingDeg": 0, "vehicle": "auto" },
     "chandni_chowk_east": { "name": "Netaji Subhash Marg south of the Red Fort end of Chandni Chowk, northbound (P2-045: the main road itself is car-free in the day; the pin stood on it until then)", "lat": 28.654237, "lon": 77.236429, "headingDeg": 2, "vehicle": "auto" },
