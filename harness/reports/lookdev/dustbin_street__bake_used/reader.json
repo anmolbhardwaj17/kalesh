@@ -1,0 +1,36 @@
+{
+"asset": "dustbin_street__bake_used",
+"sheet": "2026-12-08.jpg",
+"photo": "photo 2015-11-07, juggadery, CC BY-SA 2.0",
+"maker": "builder P2-848",
+"reader": "reader P2-848 look-dev reader",
+"model": "sonnet",
+"batch": [
+"dustbin_street__bake_used",
+"police_booth__bake_used"
+],
+"bar": "common",
+"minutes": 12,
+"rows": [
+{
+"differs": "The photo bin is scuffed with a worn yellow front and dirt streaks; the new bins show clean smooth plastic with no visible dents or scuffs at 3 m, and only a few tiny orange and white specks of litter at the foot, so the dented, litter-at-foot brief reads as nearly clean",
+"notice": 3
+},
+{
+"differs": "finish: lid hinge plates are flat beige rectangles and the green and blue body is one even tone with no sheen change or rim wear; next to a GTA V street bin it reads as a clean prop, not a used one",
+"notice": 3
+},
+{
+"differs": "A pale tan board under the green bin only reads like a loose plank, not a base or kerb stone, and the blue bin has no pad, so the two sit differently on the pavers",
+"notice": 3
+},
+{
+"differs": "The photo has a yellow Swachh Bharat panel with a logo on a green bin; the new yellow panels carry smaller text and no logo, and one bin is blue, which is fine for a pair",
+"notice": 0
+},
+{
+"differs": "At 10 m the pair reads as a small green and blue bin pair on a pole-side footpath with a believable shadow; nothing a player would notice",
+"notice": 0
+}
+]
+}
