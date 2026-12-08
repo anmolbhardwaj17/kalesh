@@ -1,0 +1,36 @@
+{
+  "kind": "facade_shutter_box",
+  "class": "hard_surface",
+  "original": "facade_shutter_box.glb",
+  "state": "candidate",
+  "stateReason": "passed the intake; an asset is approved only after a critic or the judge scores it in place",
+  "source": "blender_model",
+  "licence": "own work (project)",
+  "sourceUrl": null,
+  "files": [
+    "game/assets/library/facade_shutter_box/facade_shutter_box_baked.glb",
+    "game/assets/library/facade_shutter_box/facade_shutter_box_albedo_new.webp",
+    "game/assets/library/facade_shutter_box/facade_shutter_box_roughness_new.webp",
+    "game/assets/library/facade_shutter_box/facade_shutter_box_albedo_used.webp",
+    "game/assets/library/facade_shutter_box/facade_shutter_box_roughness_used.webp",
+    "game/assets/library/facade_shutter_box/facade_shutter_box_albedo_old.webp",
+    "game/assets/library/facade_shutter_box/facade_shutter_box_roughness_old.webp"
+  ],
+  "sha256": "f107edd4c425c9861aa20c3f247c0f9777dd68ac63568fb5f23e40ae565b5ee1",
+  "measured": {
+    "tris": [
+      612,
+      82,
+      18
+    ],
+    "texelDensity": 743,
+    "materials": [
+      "kit_paint",
+      "kit_metal"
+    ],
+    "collision": "none",
+    "scale": 1
+  },
+  "date": "2026-12-08T09:41:20.544Z",
+  "report": "harness/reports/intake/facade_shutter_box.json"
+}

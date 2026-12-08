@@ -14,6 +14,8 @@
     "electric_box": "P2-1042: approved by the look-dev lock at the common bar (reader 2026-12-08), but it stands on the golden street, so its Blender model waits for the owner's yes on the CP side by side",
     "road_sign": "P2-852: approved by the look-dev lock at the common bar (reader 2026-12-08), but signs stand on the golden street, so its Blender model waits for the owner's yes on the CP side by side",
     "sign_post": "P2-852: approved by the look-dev lock at the common bar (reader 2026-12-08), but signs stand on the golden street, so its Blender model waits for the owner's yes on the CP side by side",
-    "traffic_signal": "P2-1050: approved by the look-dev lock at the common bar (reader 2026-12-08, round 2), but signals stand on the golden street, so its Blender model waits for the owner's yes on the CP side by side"
+    "traffic_signal": "P2-1050: approved by the look-dev lock at the common bar (reader 2026-12-08, round 2), but signals stand on the golden street, so its Blender model waits for the owner's yes on the CP side by side",
+    "facade_window_bay": "P2-862: approved by the look-dev lock at the common bar (reader 2026-12-08), blocked at the hero bar (3 m rows on P2-1054); old city fronts stand on the golden street, so its Blender model waits for P2-1054 and the owner's yes on the CP side by side",
+    "facade_shutter_box": "P2-862: approved by the look-dev lock at the common bar (reader 2026-12-08), blocked at the hero bar (3 m rows on P2-1054); old city fronts stand on the golden street, so its Blender model waits for P2-1054 and the owner's yes on the CP side by side"
   }
 }
