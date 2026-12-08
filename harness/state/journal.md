@@ -3020,3 +3020,10 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-08 11:22 [P2-1045] added: Wire mass leftovers after three rounds: uneven bundles and deep sag, drops on both sides, a cluttered pole, the transformer kind, the critic rescore (type prop)
 - 2026-12-08 11:23 [P2-1045] tagged: lane blender, look auto
 - 2026-12-08 11:23 [P2-1042] partial: Wire strip round 3 reader blocks at 10 m (combed curtain, shallow even sag, drops dense on one side); transformer not built; critic rescore not done. Third round on the wires: the rest goes down the queue (P2-1045, priority 3). Forced: the blender lane's chain is open (follow-up P2-1045, lane blender)
+- 2026-12-08 11:23 [P2-966] start (attempt 1): Family kit K2 midrise, pieces 1: upper window bay with chhajja (the most repeated piece)
+- 2026-12-08 11:29 [P2-1046] added: Far landmarks left out of part 2: Safdarjung's Tomb, the Lodhi tombs, Malcha Mahal, the Lal Kot walls, Shiv Murti; stone wear on the frame marks (type landmark)
+- 2026-12-08 11:29 [P2-1046] tagged: lane world, look auto
+- 2026-12-08 11:29 [P2-558] partial: Five landmarks left out with search records (to P2-1046); most road views blocked by garden trees and masses (to P2-1044); stone has no baked wear. Forced: the world lane chain is open (follow-up P2-1046, lane world)
+- 2026-12-08 11:31 [P2-1035] start (attempt 1): Map holes and a parked auto at the edges: rail bed gaps at edge_ring_rail, the toll booth foot seam at exit_x1, an auto on a toll booth top at exit_x3
+- 2026-12-08 11:57 [P2-1047] added: K2 window bay round 2: wall tone patches across the face, soot and damp under the chhajja, rusty grille, glazing with a curtain and night glow, an AC box (type prop)
+- 2026-12-08 11:57 [P2-1047] tagged: lane blender, look auto

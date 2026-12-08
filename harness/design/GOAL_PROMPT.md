@@ -10,13 +10,13 @@ Start: node harness/bin/task.mjs status; git status --short in the main checkout
 Where the last session stopped (2026-12-08, session log over 15 MB): main is green (verify --quick 13/13, 0 console errors, perf_baseline clean 9.1 ms p95 with the 6 km far plane) and in the play copy. P2-1043 merged (PR 601). If a builder of P2-1042 (wire mass round 3, branch task/P2-1042-wire-round3 in .worktrees/blender) or P2-558 is not reported when the session ends, resume it from its branch first. Open question to Anmol (not a blocker, never wait): add a real Watch Dogs 2 frame beside every look-dev and phase sheet and the bar line to every brief (he asked 2026-12-08 whether WD2 is kept in mind; answer was "partly"). Open owner call: notice N55 (city_lod_140 lines). Owner download request: model_lotus_temple_skyline (the CC-BY Lotus Temple from Sketchfab). P2-1022 (Ghazipur) is parked: do not start.
 
 World lane order (main checkout), one builder:
-1. P2-558 far landmarks part 2 (same lessons: read as the landmark or leave it out, never a lump; check sight lines, band cards, fog and the far plane).
+1. P2-1035 map holes and the auto on a toll booth (started 2026-12-08; resume from its branch if not reported). P2-558 merged (PR 603); P2-1046 (five landmarks left out, stone wear) waits at priority 3.
 3. P2-1044 sight lines from road views to the frame landmarks (priority 3 after two rounds), P2-1040 river leftovers, P2-1033 band ground step and empty plains, P2-1035 map holes and the auto on a toll booth.
 4. Timing tasks only in a quiet window (Blender builder between tasks, load under 4, both heavy slots free), one at a time: P2-1036 fresh snapshot load check (evidence noted on it), P2-1026 streaming p99, P2-1027 far city boot cost.
 5. P2-688 horizon haze: it retunes the sky and fog city-wide, so scope it to the far horizon and prove the 18 golden frames unchanged (note on the task).
 6. Then the rest by task.mjs next --lane world: people around the player (after P2-1016), cost pass, common-level check per district. P2-962 and P2-963 wait for the CP trial.
 Blender lane order (.worktrees/blender), one builder:
-1. P2-1042 wire mass round 3 (bays along the street, crossing tangle, drops at sign height, a cluttered pole, the box, the transformer, an independent rescore of electric_pole and kit_cables). It is the last follow-up round of the wire problem; after it, what is left goes down the queue.
+1. P2-966 family kit K2 midrise pieces (started 2026-12-08; resume from task/P2-966-* in .worktrees/blender if not reported). P2-1042 merged (PR 602); wire leftovers wait as P2-1045 (priority 3).
 2. Then task.mjs next --lane blender: signs, signals, bus stop, bins, railings, parked two-wheelers, trees.
 The CP trial lane stays paused (P2-1010 parked; RESUME P2-1010 is ignored; the CP colonnade lamp's rows wait there). P2-1025 and P2-1014 wait their turn.
 
