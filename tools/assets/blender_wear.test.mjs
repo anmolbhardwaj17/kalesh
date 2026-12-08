@@ -315,6 +315,48 @@ describe('a facade bay hangs on its building (P2-966)', () => {
   });
 });
 
+describe('the K3 office bay hangs on its building (P2-967)', () => {
+  it('k3_window_band has no foot dust and its own layers open on the ladder', () => {
+    const st = kindStates('k3_window_band');
+    for (const s of WEAR_ORDER) {
+      expect(st[s].foot).toBe(0);
+      expect(st[s].foot_strength).toBe(0);
+      expect(st[s].state).toBe(s);
+    }
+    expect(st.used.layer_k).toBeLessThan(st.old.layer_k);
+    expect(Object.keys(WEAR_KINDS.k3_window_band).sort()).toEqual(
+      ['kit_glass', 'kit_masonry', 'kit_metal', 'kit_structure', 'metal_painted', 'plastic_moulded']);
+  });
+
+  it('patches join across 3.6 m bays and no region draws a stripe at a bay end or a streak on a pier side', () => {
+    const k = WEAR_KINDS.k3_window_band;
+    for (const m of Object.values(k)) {
+      for (const p of m.patches || []) {
+        if (m === k.kit_masonry || m === k.kit_structure) {
+          expect(Math.abs(3.6 / p.tile[0] - Math.round(3.6 / p.tile[0]))).toBeLessThan(1e-9);
+          expect(Math.abs(3.6 / p.tile[1] - Math.round(3.6 / p.tile[1]))).toBeLessThan(1e-9);
+        }
+        expect(p.lo).toBeLessThan(p.hi);
+      }
+    }
+    // a region's box reaches soft / 2 past its edges (wear_blender.py layer_masks); the piers' sides stand at x
+    // -1.25, -1.15, -0.05, 0.05, 1.15, 1.25, where a streak scan in a region reads as a stretched smear (round 1's reader)
+    const sides = [-1.25, -1.15, -0.05, 0.05, 1.15, 1.25];
+    for (const m of [k.kit_masonry]) {
+      for (const r of m.regions) {
+        const h = (r.soft || 0) / 2;
+        const spans = r.mirror ? [r.x, [-r.x[1], -r.x[0]]] : [r.x];
+        const through = r.x[0] < -1.8 && r.x[1] > 1.8;
+        for (const [a, b] of spans) {
+          expect(through || (a - h >= -1.75 && b + h <= 1.75), JSON.stringify(r)).toBe(true);
+          if (r.zs) for (const x of sides) expect(x < a - h || x > b + h, `${JSON.stringify(r)} streaks over a pier side at ${x}`).toBe(true);
+        }
+        for (const s of r.states || []) expect(WEAR_ORDER).toContain(s);
+      }
+    }
+  });
+});
+
 describe('the old city front pieces hang on their building (P2-862)', () => {
   it('facade_window_bay and facade_shutter_box have no foot dust and their own layers on the ladder', () => {
     for (const kind of ['facade_window_bay', 'facade_shutter_box']) {

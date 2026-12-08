@@ -125,8 +125,8 @@ describe('archives, maps and the set table', () => {
     expect(() => L.packOrm(null, null, null, 4)).toThrow(/roughness/);
     expect([...L.packOrm(null, new Uint8Array([9]), null, 1)]).toEqual([255, 9, 0]);
   });
-  it('the 12 sets are valid; a bad row is named', () => {
-    expect(Object.keys(L.SETS)).toHaveLength(12);
+  it('the 13 sets are valid; a bad row is named', () => {
+    expect(Object.keys(L.SETS)).toHaveLength(13);
     expect(L.setProblems()).toEqual([]);
     const bad = L.setProblems({ X: { library: 'nowhere', asset: 'a b', metres: [3, 3], tone: { from: 'guess' } } });
     expect(bad.join('\n')).toMatch(/X: id must be lower case/);

@@ -1,0 +1,9 @@
+{"asset":"k3_window_band__bake_used","sheet":"2026-12-08.jpg","photo":"photo 2026-05-20, VartamanVarta, CC BY 4.0 (k3_kit_01)","maker":"builder P2-967","reader":"reader P2-967 look-dev reader","model":"sonnet","batch":["k3_window_band__bake_used"],"bar":"common","minutes":9,"rows":[
+{"differs":"The photo slab reads as horizontal bands: a pale ledge and a blue band under every floor with a continuous window ribbon. The bay shows three deep vertical fins and the blue band only as a low plinth, so at 10 m it reads as a cream box with dark stripes, and stacked bays would give vertical stripes, not the photo's floor bands. The fins look about as deep as the window is wide, much heavier than the photo","notice":10},
+{"differs":"finish: at 10 m the bay is bare against a Watch Dogs 2 or GTA V office facade, with no window-unit AC boxes, wires, drain pipe, signage or mullion depth; the front reads as one smooth slab with a small recessed hole","notice":10},
+{"differs":"finish: texture stretch on the wall. Horizontal smeared streaks along the top of the back wall and vertical smears on the left fin face (wear_3m.png, used) read as a stretched map, not wear","notice":3},
+{"differs":"finish: glass is flat grey-green with a pasted brown panel and blind, with no depth, reflection or room behind it. At 22:00 the windows stay dark with no lit room, where the photo has varied blinds and open panes","notice":3},
+{"differs":"Wall is one cream tone with soft blotches; the photo has cream concrete, darker grime under ledges and a strong blue band. The blue plinth is a saturated clean slab (it looks like the stage floor), brighter than the real faded blue band","notice":3},
+{"differs":"Blue band: the dark drip lip under the ledge dips into the stage floor in the back 3/4 views (known, by design)","notice":0},
+{"differs":"Old rows are empty (no older model), so no before and after can be judged","notice":0}
+]}

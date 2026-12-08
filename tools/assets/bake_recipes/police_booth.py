@@ -1,0 +1,16 @@
+# High mesh recipe of police_booth (P2-848; tools/assets/bake_blender.py loads it and calls build(bpy, np, lod0s)).
+# The game mesh is built in Blender too (tools/assets/booths_blender.py, through tools/assets/booths_model.mjs), and both
+# come from the one description there, so the high always sits on the low. Sources searched: see booths_blender.py
+# SOURCES (none used: no CC0 or CC-BY model of this Delhi object).
+import importlib.util
+import os
+import sys
+
+
+def build(bpy, np, lod0s):
+    sys.dont_write_bytecode = True
+    here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    spec = importlib.util.spec_from_file_location("booths_blender", os.path.join(here, "booths_blender.py"))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod.build_high(bpy, np, "police_booth")

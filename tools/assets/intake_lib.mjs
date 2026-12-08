@@ -401,7 +401,7 @@ export function judgeIntake(kind, measure, { meta = {}, map = {}, materialIds = 
   // (P2-1004) a Blender-made model draws its own baked maps: its slots and its wear states (`wearRanges`, measured from
   // the maps beside the model by intake.mjs) are judged on the baked textures
   const own = OWN_MAKERS.includes(lic.source);
-  const ranges = [...measureRanges(measure, { map, materials: materials || {}, own }), ...(own ? wearRanges || [] : [])];
+  const ranges = [...measureRanges(measure, { map, materials: materials || {}, own, tiling: measure?.tiling || {} }), ...(own ? wearRanges || [] : [])];
   const mode = colourMode(kind, { source: lic.source, blockout: !!meta.blockout });
   const bc = judgeBaseColour(kind.id, ranges, { exceptions, mode });
   if (!ranges.length) warnings.push('base colour: not measured (the measurement has no colour per surface)');

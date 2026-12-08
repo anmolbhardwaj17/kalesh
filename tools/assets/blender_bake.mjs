@@ -79,7 +79,7 @@ export const ISLAND_MAX_M = { bus_stop: 1.1, road_sign: 0.7, sign_post: 0.7, tra
  * 441 px a metre; 4 px apart with a 2 px margin from each side still fills the gap, keeps bilinear reads and the first
  * mip on the island (the lines are one dark cable colour, so a mip past that blends like with like).
  */
-export const GAP_PX = { bus_stop: [4, 2], road_sign: [4, 2], sign_post: [4, 2], electric_pole: [4, 2], kit_cables: [4, 2], wire_bundle: [4, 2], wire_clamps: [4, 2], wire_coil: [4, 2] };
+export const GAP_PX = { bus_stop: [4, 2], police_booth: [4, 2], road_sign: [4, 2], sign_post: [4, 2], electric_pole: [4, 2], kit_cables: [4, 2], wire_bundle: [4, 2], wire_clamps: [4, 2], wire_coil: [4, 2] };
 /**
  * (P2-1034) A kind's bake cage and ray reach in metres (bake_blender.py, default 0.02 and 0.04): the colonnade lamp's
  * cage bars stand 14 mm off its glass dome, and a 20 mm cage cast the bars' inner faces from inside the dome, so they
@@ -130,22 +130,45 @@ export const PRINTS = {
     origin: [0.9, 0, 2.9], u: [-1.8, 0, 0], v: [0, 0, -0.9], normal: [0, 1, 0] }],
   sign_post: [{ slot: 'print_sign', image: 'game/assets/library/sign_post/sign_post_print_sign_albedo.png',
     origin: [0.3, 0, 2.9], u: [-0.6, 0, 0], v: [0, 0, -0.9], normal: [0, 1, 0] }],
+  // (P2-848) the bins' printed panels from the code kind's atlas (dustbin_street.gd _panel: 0.3 by 0.3 m, 0.42 to 0.72 m
+  // up; the green bin's cell the top half, the blue's the bottom) on each bin's front, which leans out 4 cm over its
+  // height (booths_blender.py BFOOT to BTOP: the plane y 0.2893 at z 0.42 to 0.3126 at 0.72, read from +y, the reader's
+  // right Blender -x); gain 0.85, a printed vinyl's white
+  dustbin_street: [[-0.23, [0, 0, 1, 0.5]], [0.23, [0, 0.5, 1, 1]]].map(([cx, crop]) => ({ slot: 'plastic_moulded',
+    image: 'game/assets/library/dustbin_street/dustbin_street_print_sign_albedo.png', crop, gain: 0.85,
+    origin: [cx + 0.15, 0.3126, 0.72], u: [-0.3, 0, 0], v: [0, -0.0233, -0.3], normal: [0, 0.997, -0.0775] })),
+  // (P2-848) the booth's faces from the code kind's atlas (police_booth.gd IMAGES, police_booth_face.png 1024 px: the
+  // board the top 0.1875, three posters under it, the 112 sticker): the board's face (y 0.695, read from +y, the reader's
+  // right Blender -x), the posters on their cards a layer step off the west end (x -0.804, read from the west: the
+  // reader's left +y), the sticker on the blue left of the door (booths_blender.py BOARD, POSTERS, STICKER); gain 0.85
+  police_booth: [
+    { slot: 'print_sign', image: 'game/assets/library/police_booth/police_booth_print_sign_albedo.png', crop: [0, 0, 1, 0.1875], gain: 0.85,
+      origin: [0.6665, 0.695, 2.195], u: [-1.333, 0, 0], v: [0, 0, -0.25], normal: [0, 1, 0] },
+    ...[[0.45, 0.45, 0], [0.05, 0.52, 1], [-0.32, 0.6, 2]].map(([y, z, k]) => ({ slot: 'print_sign', image: 'game/assets/library/police_booth/police_booth_print_sign_albedo.png',
+      crop: [k / 3, 0.1875, (k + 1) / 3, 0.5625], gain: 0.85, origin: [-0.804, y, z + 0.36], u: [0, -0.32, 0], v: [0, 0, -0.36], normal: [-1, 0, 0] })),
+    { slot: 'print_sign', image: 'game/assets/library/police_booth/police_booth_print_sign_albedo.png', crop: [0.5, 0.5625, 0.75, 0.8125], gain: 0.85,
+      origin: [-0.15, 0.654, 0.9], u: [-0.3, 0, 0], v: [0, 0, -0.3], normal: [0, 1, 0] },
+  ],
   // (P2-846) the DTC shelter's faces from the code kind's atlas (bus_stop.gd IMAGES and its Rect2 cells; 2048 by 1024):
   // the name board on the gutter (read from the road, +y: the reader's right is -x), the coaching ad on the west
   // lightbox and the sale on the east one, each on both broad faces (12 mm back behind the glass: the plane at the
   // poster), and the route list on the middle post's front (shelters_blender.py BOARD, ADS, ROUTE)
+  // (P2-1056) `gain` 0.8: the faces' whites are the image's pure white; a printed flex's white is about 0.8 (and the base
+  // colour check wants 240 sRGB at most)
   bus_stop: [
-    { slot: 'print_sign', image: 'game/assets/library/bus_stop/bus_stop_print_sign_albedo.png', crop: [0, 0, 1, 300 / 1024],
-      origin: [1.1, 1.094, 2.922], u: [-2.2, 0, 0], v: [0, 0, -0.322], normal: [0, 1, 0] },
-    ...[[-3.02, -1, 1.4, 1.07, 0.75, [1100 / 2048, 300 / 1024, 1, 1]], [3.02, 1, 1.0, 1.256, 0.6, [0, 300 / 1024, 576 / 2048, 1]]].flatMap(([x, sx, w, h, y0, crop]) => [1, -1].map((side) => {
+    // (P2-1056) each face twice: in its reveal on LOD0 and flush with its frame on LOD1 and LOD2 (no reveal there), or
+    // the far levels' posters stayed the slot's bare white
+    ...[1.094, 1.1].map((y) => ({ slot: 'print_sign', image: 'game/assets/library/bus_stop/bus_stop_print_sign_albedo.png', crop: [0, 0, 1, 300 / 1024], gain: 0.8,
+      origin: [1.1, y, 2.922], u: [-2.2, 0, 0], v: [0, 0, -0.322], normal: [0, 1, 0] })),
+    ...[[-3.02, -1, 1.4, 1.07, 0.75, [1100 / 2048, 300 / 1024, 1, 1]], [3.02, 1, 1.0, 1.256, 0.6, [0, 300 / 1024, 576 / 2048, 1]]].flatMap(([x, sx, w, h, y0, crop]) => [1, -1].flatMap((side) => [0.012, 0].map((g) => {
       // side 1 the outside face (normal sx), -1 the inside one; the reader's right is -y looking +x and +y looking -x
       const n = sx * side;
-      const xp = x + n * (0.07 - 0.012);
+      const xp = x + n * (0.07 - g);
       const right = n > 0 ? 1 : -1;
-      return { slot: 'print_sign', image: 'game/assets/library/bus_stop/bus_stop_print_sign_albedo.png', crop,
+      return { slot: 'print_sign', image: 'game/assets/library/bus_stop/bus_stop_print_sign_albedo.png', crop, gain: 0.8,
         origin: [xp, -0.05 - right * w / 2, y0 + 0.05 + h], u: [0, right * w, 0], v: [0, 0, -h], normal: [n, 0, 0] };
-    })),
-    { slot: 'print_sign', image: 'game/assets/library/bus_stop/bus_stop_print_sign_albedo.png', crop: [576 / 2048, 300 / 1024, 1100 / 2048, 1],
+    }))),
+    { slot: 'print_sign', image: 'game/assets/library/bus_stop/bus_stop_print_sign_albedo.png', crop: [576 / 2048, 300 / 1024, 1100 / 2048, 1], gain: 0.8,
       origin: [-0.65, -0.775, 1.92], u: [-0.6, 0, 0], v: [0, 0, -0.83], normal: [0, 1, 0] },
   ],
 };
@@ -156,10 +179,25 @@ export const PRINTS = {
  * scanned CC0 set by its tile UV with the bake's own occlusion and normal on the atlas at TILE_DENSITY; the unique
  * wear bake keeps the small walk-up parts. bus_stop takes its row in P2-1056.
  */
-export const TILING = {};
+export const TILING = {
+  // (P2-848) the police booth: its 0.15 m plinth (3.6 m2 of LOD0), the gabled tin roof (7.0 m2 top and underside) and
+  // the painted sheet (19.9 m2: walls, gables, frames, door, trim, barge boards; on the atlas alone they held 341 px/m)
+  // keep sets, the sheet at TILE_DENSITY_KIND; the glass, the board, posters and sticker and the tube keep the atlas
+  police_booth: { concrete_precast: 'footpath_slab_concrete', metal_galvanised: 'sheet_corrugated', metal_painted: 'metal_painted_sheet' },
+  // (P2-1056) the DTC shelter: the paved platform top (14.7 m2), its kerb faces and the roof sheet (27 m2 top and
+  // underside); the posts, ribs, purlins, gutter, rails, bench, lightboxes, boards and prints keep the unique atlas
+  bus_stop: { paving_footpath: 'footpath_slab_concrete', concrete_precast: 'cement_patch_render', kit_metal: 'sheet_corrugated' },
+};
 /** The atlas density of a tiling slot's baked occlusion and normal against the ppm (64 px a metre at 512): they carry
  * the shape's shading (a bevel, the AO under a roof), the set carries the grain. */
 export const TILE_DENSITY = 0.125;
+/**
+ * (P2-848) A kind whose walk-up faces are a tiling slot keeps more of the atlas for their occlusion, normal and paint:
+ * the police booth's painted sheet (walls, frames, door, barge boards on metal_painted_sheet) carries its cover strips,
+ * rivets, dents and the red, blue and white paint at 0.35 of the ppm (about 180 px a metre), where 0.125 (64) blurred a
+ * 40 mm strip to two pixels.
+ */
+export const TILE_DENSITY_KIND = { police_booth: 0.35 };
 
 /** Parses --tiling "slot=set,slot=set" over the kind's TILING row: {slot: set}. Throws on a malformed pair. */
 export function parseTiling(text, kind, table = TILING) {
@@ -486,7 +524,7 @@ export async function bake(job) {
       const { surfaceSets } = await import('./intake.mjs');
       try { tiling = tilingJob(job.tiling, check.materials, job.sets || surfaceSets()); } catch (e) { return { ok: false, text: `refused: ${e.message}` }; }
     }
-    fs.writeFileSync(jobFile, JSON.stringify({ kind: job.kind, low: job.low, high: job.high, recipe: job.recipe, out: job.out, ppm: job.ppm, samples: job.samples, tints, wear, bevel, ...(WEAR_CURV_M[job.kind] ? { curv_m: WEAR_CURV_M[job.kind] } : {}), ...(ISLAND_MAX_M[job.kind] ? { island_max_m: ISLAND_MAX_M[job.kind] } : {}), ...(GAP_PX[job.kind] ? { gap_px: GAP_PX[job.kind][0], margin_px: GAP_PX[job.kind][1] } : {}), ...(CAGE_M[job.kind] ? { cage_m: CAGE_M[job.kind][0], ray_m: CAGE_M[job.kind][1] } : {}), ...(tiling.length ? { tiling, tile_density: TILE_DENSITY } : {}), ...(PRINTS[job.kind] ? { prints: PRINTS[job.kind].map((p) => ({ ...p, image: path.join(ROOT, p.image) })) } : {}) }));
+    fs.writeFileSync(jobFile, JSON.stringify({ kind: job.kind, low: job.low, high: job.high, recipe: job.recipe, out: job.out, ppm: job.ppm, samples: job.samples, tints, wear, bevel, ...(WEAR_CURV_M[job.kind] ? { curv_m: WEAR_CURV_M[job.kind] } : {}), ...(ISLAND_MAX_M[job.kind] ? { island_max_m: ISLAND_MAX_M[job.kind] } : {}), ...(GAP_PX[job.kind] ? { gap_px: GAP_PX[job.kind][0], margin_px: GAP_PX[job.kind][1] } : {}), ...(CAGE_M[job.kind] ? { cage_m: CAGE_M[job.kind][0], ray_m: CAGE_M[job.kind][1] } : {}), ...(tiling.length ? { tiling, tile_density: TILE_DENSITY_KIND[job.kind] ?? TILE_DENSITY } : {}), ...(PRINTS[job.kind] ? { prints: PRINTS[job.kind].map((p) => ({ ...p, image: path.join(ROOT, p.image) })) } : {}) }));
     const r = runBlender(job.blender, PY, jobFile);
     const doneFile = path.join(job.out, 'done.json');
     if (!fs.existsSync(doneFile)) return { ok: false, text: `Blender failed (exit ${r.status}${r.timedOut ? ', timed out' : ''}):\n${r.log.slice(-2500)}` };

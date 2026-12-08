@@ -1,0 +1,44 @@
+{
+"asset": "police_booth__bake_used",
+"sheet": "2026-12-08.jpg",
+"photo": "photo 2022+, press or web photo, sent by the owner, owner reference, local only",
+"maker": "builder P2-848",
+"reader": "reader P2-848 look-dev reader",
+"model": "sonnet",
+"batch": [
+"dustbin_street__bake_used",
+"police_booth__bake_used"
+],
+"bar": "common",
+"minutes": 12,
+"rows": [
+{
+"differs": "Plinth at the foot shows a regular band of repeated bumps and tile motifs along the front and the side; it looks like a tiling strip, not worn concrete, and is visible at 1 to 3 m",
+"notice": 3
+},
+{
+"differs": "Rust specks on the blue door and lower panels are an even orange-brown blotch pattern of one size over each face; I could not pick out a metre repeat in the front or 3/4 west shots, but the density is the same across the door and the panel beside it, where real rust runs from the seams and the foot",
+"notice": 3
+},
+{
+"differs": "Seam check: the blue door (unique bake) is mottled and the blue panel by the 112 plate (tiling set) is visibly smoother, so a change of wear density shows where they meet at the vertical door frame at 3 m; no hard line or stretch",
+"notice": 3
+},
+{
+"differs": "The upper red side and back walls are close to a flat red with only soft fade and a few specks, while the photo booth is grimy with streaks; the back 3/4 at 3 m and the far 10 m cell show large plain red panels",
+"notice": 3
+},
+{
+"differs": "finish: window glass is a flat dark with a pasted white highlight dot, the bars are evenly spaced and clean, and the door window shows a hot spot; against a Watch Dogs 2 frame the glass has no depth or reflection change",
+"notice": 3
+},
+{
+"differs": "The photo booth has a parked motorbike, stickers and mess around it; the new booth stands alone on clean pavers (a stage matter, not the asset)",
+"notice": 0
+},
+{
+"differs": "At 10 m the red and blue colour blocking, white sign board and roof read as a Delhi Police booth; no seam or repeat is seen at that distance",
+"notice": 0
+}
+]
+}
