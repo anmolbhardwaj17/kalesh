@@ -2973,3 +2973,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-08 05:33 [P2-1034] start (attempt 1): Lamps round 2: the road lamp's straight Y arms and slim heads, the colonnade lamp's silver caged dome, lit lenses at night
 - 2026-12-08 05:56 [P2-1035] added: Map holes and a parked auto at the edges: rail bed gaps at edge_ring_rail, the toll booth foot seam at exit_x1, an auto on a toll booth top at exit_x3 (type bug)
 - 2026-12-08 05:56 [P2-1035] tagged: lane world, look auto
+- 2026-12-08 05:56 [P2-1028] partial: far_ring_edge still red on two real map holes outside the band (rail bed between far sleepers at edge_ring_rail, toll booth foot seam at exit_x1); band blocks cost at edge_east_bund about 0.4 ms against the 0.35 line, accepted in decisions.md 2026-12-08. Forced: the backdrop chain is open in this lane by the same plan (follow-up P2-1035, lane world)
