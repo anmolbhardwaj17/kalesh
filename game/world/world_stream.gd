@@ -42,6 +42,7 @@ const LifeSystems := preload("res://world/life_systems.gd")
 const RingPlan := preload("res://world/streaming/ring_plan.gd")
 const FarRing := preload("res://world/systems/far_ring.gd")
 const FarRim := preload("res://world/lod/far_rim.gd")
+const RiverSheet := preload("res://world/systems/river_sheet.gd")
 const RoadStuds := preload("res://world/systems/road_studs.gd")
 const StudDraw := preload("res://render/road_stud_draw.gd")
 const Beacons := preload("res://render/beacons.gd")
@@ -165,6 +166,9 @@ func setup(dir: String, build_landmarks := true) -> bool:
 	StreamCore.BootProfile.part("plots")
 	# trees, shrubs and hedges (P2-037) from the committed planting of this bake; `--style-off=vegetation` leaves it out
 	var off := str(ga.get("style_off")) if ga != null else ""
+	# (P2-555) the river sheet's file, read before the planting streams (no tree stands in its water)
+	if index.composite_hash != "":
+		RiverSheet.read_for(str(index.bake_hash), str(index.frame_bake_hash), off.split(","))
 	if not Vegetation.load_index().is_empty() and index.count() > 50 and not "vegetation" in off.split(","):
 		vegetation = Vegetation.new(self, index.bake_hash)
 		# (P2-472) the composite city's frame tiles read the frame planting
@@ -220,6 +224,10 @@ func setup(dir: String, build_landmarks := true) -> bool:
 		if far == null:
 			FarRing.attach(self, dir, index.bake_hash, core, legacy)
 	StreamCore.BootProfile.part("far")
+	# (P2-555) the Yamuna outside the pilot: one water sheet over the frame's channel (river_sheet.gd)
+	if index.composite_hash != "":
+		RiverSheet.attach(self, stand_ins["water"])
+	StreamCore.BootProfile.part("river")
 	CityJoin.attach(self)
 	StreamCore.BootProfile.part("city_join")
 	LifeSystems.attach(self)
