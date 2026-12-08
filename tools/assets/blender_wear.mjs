@@ -156,6 +156,13 @@ export const WEAR_HUNG = { cp_colonnade_lamp: { ao_gain: 0.5 }, kit_cables: { ao
   // slab edge above, damp over the slab band), not one band under the sill (its reader: a drip band repeating in rhythm
   // low down); the cavity gain cut so the grille's occlusion on the wall 12 cm behind it does not draw the bars.
   k2_window_bay: { ao_gain: 1.0 }, k2_window_bay_ac: { ao_gain: 1.0 } };
+/**
+ * (P2-852) Kinds whose face is printed from a photo of the real sheeting (road_sign, sign_post: the code kinds' face
+ * images, prop_faces.mjs, already carry the sun's fade and the road's film): no fade on the ladder, which lifts a paint
+ * toward its light tone and pushed the faces' white lettering over the base colour ceiling (241.9 sRGB at used). Not a
+ * photo calibration: it turns off a step the print already holds, every state.
+ */
+export const WEAR_PRINTED = { road_sign: { fade: 0 }, sign_post: { fade: 0 } };
 /** The ground dust of a kind without a photo sample: the road beside the Street View 03 barrier. */
 export const DEFAULT_DUST = '#9d8874';
 /** new and used as fractions of a kind's calibrated old (the ratios of the P2-826 table: 0.35, 0.6 of 0.85 and so on). */
@@ -195,6 +202,7 @@ export function kindStates(kind) {
     if (cal.scuff) s.scuff = { ...cal.scuff, share: lad(cal.scuff.share) };
     if (cal.band) s.band = { ...cal.band, cover: lad(cal.band.cover) };
     if (WEAR_HUNG[kind]) Object.assign(s, { foot: 0, foot_strength: 0 }, WEAR_HUNG[kind]);
+    if (WEAR_PRINTED[kind]) Object.assign(s, WEAR_PRINTED[kind]);
     // (P2-966) a hung kind's own band opens on the ladder too (old the full cover)
     if (WEAR_HUNG[kind]?.band) s.band = { ...WEAR_HUNG[kind].band, cover: lad(WEAR_HUNG[kind].band.cover) };
     out[st] = s;
@@ -331,6 +339,35 @@ export const WEAR_KINDS = {
     // a cable's PVC sheath scuffs to a duller black, never to a pale rope (the default bare)
     plastic_moulded: { bare: '#383735', rough: 0.7, bare_rough: 0.85 },
   },
+  // (P2-852) The signs: hot dip galvanised posts and channels wear to dull zinc spotted with rust (as the road lamp), and
+  // rust runs down each post from under its lower clamp, where the U bolt's cut threads and the plate hold water (used
+  // and old); the retroreflective sheeting chips at the rim and the rivet heads to the bare aluminium sheet, and a film
+  // of the road's dust runs down the face from the top rim after rain (used and old).
+  road_sign: {
+    metal_galvanised: { bare: '#6f5d4d', rough: 0.5, bare_rough: 0.8,
+      regions: [
+        { x: [0.31, 0.39], z: [1.45, 1.98], soft: 0.02, col: '#6b4b37', cover: 0.55, fall: 'down', zs: 3, xs: 1.4, states: ['used', 'old'] },
+        { x: [-0.59, -0.51], z: [1.55, 1.98], soft: 0.02, col: '#6b4b37', cover: 0.5, fall: 'down', zs: 3, xs: 1.4, states: ['used', 'old'] },
+      ] },
+    print_sign: { bare: '#a9aaa6', rough: 0.45, bare_rough: 0.7,
+      regions: [{ x: [-0.86, 0.86], z: [2.45, 2.86], soft: 0.06, col: '#77736a', cover: 0.3, fall: 'down', zs: 3, xs: 1.4, states: ['used', 'old'] }] },
+  },
+  sign_post: {
+    metal_galvanised: { bare: '#6f5d4d', rough: 0.5, bare_rough: 0.8,
+      regions: [{ x: [-0.04, 0.04], z: [1.5, 1.98], soft: 0.02, col: '#6b4b37', cover: 0.55, fall: 'down', zs: 3, xs: 1.4, states: ['used', 'old'] }] },
+    print_sign: { bare: '#a9aaa6', rough: 0.45, bare_rough: 0.7,
+      regions: [{ x: [-0.28, 0.28], z: [2.5, 2.88], soft: 0.05, col: '#77736a', cover: 0.3, fall: 'down', zs: 3, xs: 1.4, states: ['used', 'old'] }] },
+  },
+  // (P2-852) The signal: zinc to dull zinc and rust spots; the black and yellow enamel of the bands chips to the zinc
+  // under it where shoes and kicks reach (the code kind's kick band), and rust runs down the pole from under each
+  // bracket's band clamp (used and old); the black polycarbonate scuffs paler, never to another colour; the cast
+  // pedestal chips to paler concrete.
+  traffic_signal: {
+    metal_galvanised: { bare: '#6f5d4d', rough: 0.5, bare_rough: 0.8,
+      regions: [{ x: [-0.07, 0.07], z: [2.4, 3.22], soft: 0.03, col: '#6b4b37', cover: 0.5, fall: 'down', zs: 3, xs: 1.4, states: ['used', 'old'] }] },
+    metal_painted: { bare: '#8d8f8c', rough: 0.55, bare_rough: 0.8 },
+    concrete_precast: { bare: '#a49e94', rough: 0.9, bare_rough: 0.95 },
+  },
 };
 
 /**
@@ -360,7 +397,7 @@ WEAR_KINDS.k2_window_bay_ac = {
  * far as the curvature does: a 4 mm reach on a handcart's 4 mm arris is a 1 px line at 3 m, while a thela's green
  * paint is chipped back a centimetre or two along every arris (Street View 04 of Netaji Subhash Marg, 2025-10).
  */
-export const WEAR_CURV_M = { electric_box: 0.02, electric_pole: 0.01, handcart: 0.015, barricade_water_red: 0.012, lamp_street_pole: 0.01, cc_lamp_heritage: 0.008, cp_column: 0.012, cp_colonnade_bay: 0.012, cp_walk_strip: 0.006, cp_colonnade_lamp: 0.004, k2_window_bay: 0.01, k2_window_bay_ac: 0.01 };
+export const WEAR_CURV_M = { road_sign: 0.008, sign_post: 0.008, traffic_signal: 0.006, electric_box: 0.02, electric_pole: 0.01, handcart: 0.015, barricade_water_red: 0.012, lamp_street_pole: 0.01, cc_lamp_heritage: 0.008, cp_column: 0.012, cp_colonnade_bay: 0.012, cp_walk_strip: 0.006, cp_colonnade_lamp: 0.004, k2_window_bay: 0.01, k2_window_bay_ac: 0.01 };
 
 /** The material table of a kind for the Blender job: every material of the glb gets an entry. */
 export function wearMaterials(kind, materialNames) {
