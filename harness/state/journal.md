@@ -3019,3 +3019,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-08 10:57 [P2-558] start (attempt 1): Far landmark stand-ins, part 2: Humayun's Tomb, Shiv Murti, Akshardham, Safdarjung's Tomb, the Lodhi tombs, Malcha Mahal, the Lal Kot walls [FORCED without a complete layout study (no zone): Far landmarks outside the pilot; no playable zone]
 - 2026-12-08 11:22 [P2-1045] added: Wire mass leftovers after three rounds: uneven bundles and deep sag, drops on both sides, a cluttered pole, the transformer kind, the critic rescore (type prop)
 - 2026-12-08 11:23 [P2-1045] tagged: lane blender, look auto
+- 2026-12-08 11:23 [P2-1042] partial: Wire strip round 3 reader blocks at 10 m (combed curtain, shallow even sag, drops dense on one side); transformer not built; critic rescore not done. Third round on the wires: the rest goes down the queue (P2-1045, priority 3). Forced: the blender lane's chain is open (follow-up P2-1045, lane blender)
