@@ -1,0 +1,35 @@
+{
+  "kind": "wire_bundle",
+  "class": "hard_surface",
+  "original": "wire_bundle.glb",
+  "state": "candidate",
+  "stateReason": "passed the intake; an asset is approved only after a critic or the judge scores it in place",
+  "source": "blender_model",
+  "licence": "own work (project)",
+  "sourceUrl": null,
+  "files": [
+    "game/assets/library/wire_bundle/wire_bundle_baked.glb",
+    "game/assets/library/wire_bundle/wire_bundle_albedo_new.webp",
+    "game/assets/library/wire_bundle/wire_bundle_roughness_new.webp",
+    "game/assets/library/wire_bundle/wire_bundle_albedo_used.webp",
+    "game/assets/library/wire_bundle/wire_bundle_roughness_used.webp",
+    "game/assets/library/wire_bundle/wire_bundle_albedo_old.webp",
+    "game/assets/library/wire_bundle/wire_bundle_roughness_old.webp"
+  ],
+  "sha256": "dfa3aeba3f200ae71e143985c2d9868f0f8053e088be28fab7656d09f7d97c5d",
+  "measured": {
+    "tris": [
+      4456,
+      576,
+      144
+    ],
+    "texelDensity": 405,
+    "materials": [
+      "plastic_moulded"
+    ],
+    "collision": "none",
+    "scale": 1
+  },
+  "date": "2026-12-08T03:42:32.939Z",
+  "report": "harness/reports/intake/wire_bundle.json"
+}

@@ -227,6 +227,9 @@ export interface DressData {
   medians?: Record<string, MedianSpec>;
   /** Electric poles and their cables per ring id (P2-353, dressing_wires.ts). */
   wires?: Record<string, import('./dressing_wires.ts').WireSpec>;
+  /** (P2-1041) The wire mass per street (wire_mass.ts layMassStreet): written apart (dress records `m`), drawn only
+   * with the game arg --wire-mass=on; it never takes ground from the dressing, so the default street is unchanged. */
+  wire_mass?: Record<string, import('./wire_mass.ts').MassStreet>;
 }
 
 export interface LifeRates {

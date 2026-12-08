@@ -17,6 +17,7 @@ extends RefCounted
 
 const PropLib := preload("res://world/props/prop_library.gd")
 const Kinds := preload("res://world/props/prop_kinds.gd")
+const GameArgs := preload("res://core/game_args.gd")
 const NODES_PER_STEP := 4
 ## Metres from the camera within which a prop casts the sun's shadow (rule lk_prop_near_shadow): a kind whose nearest
 ## level ends nearer than this casts from its second level too.
@@ -93,6 +94,8 @@ var shadow_rule := "near"
 var _band_queue := []
 var _band_from := Vector3(INF, INF, INF)
 var _band_passes := 0
+## (P2-1041) the wire mass (dress records `m`, the index's massKinds) drawn: only with the game arg --wire-mass=on
+var mass := false
 
 
 func _init(parent: Node3D, dir: String, data: Dictionary) -> void:
@@ -100,8 +103,14 @@ func _init(parent: Node3D, dir: String, data: Dictionary) -> void:
 	folder = dir
 	tiles = data.get("tiles", {})
 	bake_hash = str(data.get("bakeHash", ""))
+	mass = mass_on(OS.get_cmdline_user_args())
+	var names: Array = (data.get("kinds", {}) as Dictionary).keys()
+	if mass:
+		for k: String in (data.get("massKinds", {}) as Dictionary):
+			if not names.has(k):
+				names.append(k)
 	# the models and their materials load here on the main thread, never first on a tile worker
-	for k: String in (data.get("kinds", {}) as Dictionary):
+	for k: String in names:
 		var kd := PropLib.kind(k)
 		if kd.is_empty():
 			continue
@@ -118,6 +127,11 @@ func _init(parent: Node3D, dir: String, data: Dictionary) -> void:
 				night_of[k] = nk
 		if c.has("VENDOR"):
 			vendor_of[k] = c.VENDOR
+
+
+## (P2-1041) Whether the street draws the wire mass: the game arg --wire-mass=on (any other value or none: off).
+static func mass_on(args: PackedStringArray) -> bool:
+	return str(GameArgs.parse(args).get("wire_mass", "")) == "on"
 
 
 ## The folder's dress.json, or {} when it has none (a bake without the recipe pass).
@@ -141,7 +155,10 @@ func prepare(tile: Dictionary) -> Variant:
 	if typeof(rec) != TYPE_DICTIONARY:
 		return part
 	var by := {}
-	for d: Array in rec.get("d", []):
+	var recs: Array = rec.get("d", [])
+	if mass:
+		recs = recs + (rec.get("m", []) as Array)
+	for d: Array in recs:
 		var k := str(d[0])
 		if not kinds.has(k):
 			continue

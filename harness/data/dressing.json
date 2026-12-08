@@ -229,6 +229,26 @@
   {"id": "s3_barricades", "area": "pd02_gurudwara_front", "kind": "plot_barricade", "at_km": [0.2749, 4.7936], "set": ["chowk", "open", "foot"], "quiet": true, "head": 0, "jitter": 0, "n": 2, "along": 94, "step": [31, 31], "r": 1.2, "_from": "blueprint pd02 S3 (C9, C10: a Delhi Police barricade at the gate): one at each end of the forecourt, square to the Chowk, never in front of the gateway (sightline gurudwara_front)"}
  ],
  "beds": {},
+ "wire_mass": {
+  "_doc": "P2-1041: the Delhi wire mass (tools/bake/areas/wire_mass.ts layMassStreet, the P2-1039 pieces wire_bundle, wire_clamps, wire_coil with kit_cables as the thin bay) on the CP trial street, a method proof before any other street (decisions.md 2026-12-08 P2-840). Written apart from the dressing (dress records m) and drawn only with the game arg --wire-mass=on: its poles never take ground from the dressing, so the default street, the golden street and every other street stay as they are. Not a claim that the Inner Circle has this mass (its supply runs underground): the trial street is the proving ground the plan names, the golden street's mass waits for the owner's yes.",
+  "cp_trial": {
+   "area": "cp_inner_circle",
+   "pole": "electric_pole",
+   "edges": ["foot:road"],
+   "box": [-518.4, -1842.8, -418.4, -1732.8],
+   "band": {"c": [-330.398, -1739.677], "r": [136, 149]},
+   "frontBand": [158, 175],
+   "out": 0.45,
+   "pitch": [24, 30],
+   "slide": 8,
+   "minEdge": 12,
+   "lampGap": 3,
+   "reach": 32,
+   "chord": 8,
+   "frontH": 10.5,
+   "clear": 5.8
+  }
+ },
  "wires": {
   "pd01_market": {"pole": "electric_pole", "cable": "kit_cables", "bay": 8, "top": 1.55, "edges": ["foot:road"], "out": 0.45, "pitch": [27, 33], "slide": 4, "minEdge": 12, "runs": [{"y": 7.85, "z": -0.08}, {"y": 7.3, "z": 0.09}, {"y": 6.6, "z": 0.09, "flip": true}], "span": [18, 40], "sag": [1.35, 1.75], "drops": {"every": 1, "y": 5.4, "z": 0.09, "at": 3.8, "roof": 0.6, "reach": [4, 28], "sag": [0.85, 1.0]}, "clear": 5.8, "lampM": 0.6, "lampGap": 3},
   "pd01_fort": {"pole": "electric_pole", "cable": "kit_cables", "bay": 8, "top": 1.55, "edges": ["foot:road"], "out": 0.45, "slide": 4, "span": [14, 45], "sag": [1.0, 1.2], "cross": {"from": "pd01_market", "count": 2, "apart": 45, "y": 7.85, "span": [14, 45], "sag": [1.0, 1.2], "angle": 30}, "clear": 5.8, "lampM": 0.6, "lampGap": 3}

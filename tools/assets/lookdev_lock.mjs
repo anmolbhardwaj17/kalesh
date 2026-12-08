@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { checkReader, checkAsset } from '../../harness/bin/lookdevread.mjs';
 import { withState, kindProblems } from '../../harness/bin/asset_library_lib.mjs';
-import { lookdevRecord, sheetFolder, folderKind, LIGHT_RIGS, LOCK_BARS } from './lookdev_lock_lib.mjs';
+import { lookdevRecord, sheetFolder, folderKind, folderFits, LIGHT_RIGS, LOCK_BARS } from './lookdev_lock_lib.mjs';
 
 const posixRel = (root, f) => path.relative(root, f).split(path.sep).join('/');
 
@@ -28,7 +28,7 @@ export function recordLookdev(lib, kindId, { root, sheet, rig, bar, date, today 
   const folder = sheetFolder(rel);
   if (!sheet || !fs.existsSync(file) || !fs.statSync(file).isFile()) refused.push(`no sheet at ${sheet || '(none)'}`);
   else if (!folder) refused.push(`${rel} is not a sheet image under harness/reports/lookdev/<asset>/ (tools/look/lookdev.mjs draws it there)`);
-  else if (folderKind(folder) !== kindId) refused.push(`the sheet folder ${folder} is for ${folderKind(folder)}, not ${kindId}`);
+  else if (!folderFits(folder, kindId)) refused.push(`the sheet folder ${folder} is for ${folderKind(folder)}, not ${kindId}`);
   const day = date ?? /^(\d{4}-\d{2}-\d{2})\./.exec(path.basename(file))?.[1];
   if (!day || !/^\d{4}-\d{2}-\d{2}$/.test(day)) refused.push('the sheet date: pass --date YYYY-MM-DD (the sheet file name is not one)');
   if (refused.length) return res();

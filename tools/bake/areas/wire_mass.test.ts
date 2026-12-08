@@ -1,7 +1,8 @@
 // The wire mass placement (P2-1039, wire_mass.ts); the look-dev strip it lays: tools/look/wire_strip.test.mjs.
 import { describe, expect, it } from 'vitest';
-import { bay, clearance, layMass, MASS, wallPoint, type MassFront, type MassPole } from './wire_mass.ts';
-import { LOW_M } from './dressing_wires.ts';
+import { bay, clearance, clipEdges, depthOf, frontsOf, layMass, layMassStreet, MASS, wallPoint, type MassFront, type MassPole, type MassStreet } from './wire_mass.ts';
+import { LOW_M, type WireWorld } from './dressing_wires.ts';
+import type { Edge, Try, XZ } from './dressing.ts';
 
 const POLES: MassPole[] = [-26, 0, 26].map((x) => ({ x, y: 0.15, z: 0.55, fx: 0, fz: 1 }));
 const FRONTS: MassFront[] = [{ x0: -30, z0: -6, x1: -1.5, z1: -6, y: 0.15, h: 13.2 }, { x0: 1.5, z0: -6, x1: 30, z1: -6, y: 0.15, h: 16.4 }];
@@ -61,5 +62,59 @@ describe('wire mass', () => {
     const [x, z] = wallPoint(FRONTS[0] as MassFront, -10, 0.55, 40, 0.1);
     expect(x).toBeCloseTo(-2.1, 6);
     expect(z).toBeCloseTo(-5.9, 6);
+  });
+});
+
+// (P2-1041) the mass on a street of the plot pass: a kerb, a service lane behind the walk and a front of short wall pieces
+describe('wire mass on a street', () => {
+  const kerb: Edge = { kind: 'foot:road', pts: [[0, 0], [160, 0]], area: 'a' };
+  // the wall at z 12 in 3 m pieces (the OSM outline of an arc), past a service lane from z 4 to z 8
+  const wall: Edge = { kind: 'open:building', pts: Array.from({ length: 54 }, (_, i) => [i * 3, 12] as XZ), area: 'a' };
+  const taken: Try[] = [];
+  const world: WireWorld = {
+    fit: (t: Try, take = true) => { if (take) taken.push(t); return true; },
+    groundY: () => 0,
+    inLane: (_x, z) => (z < -0.5 && z > -19.5) || (z > 4 && z < 8),
+    buildDist: (_x, z) => Math.abs(12 - z),
+    lamps: [],
+  };
+  const st: MassStreet = { area: 'a', pole: 'electric_pole', edges: ['foot:road'], box: [10, -30, 150, 30], out: 0.45, pitch: [24, 30], slide: 4, lampGap: 3, reach: 30, chord: 8, frontH: 10.5, clear: 5.8 };
+  const m = layMassStreet('t', st, new Map([['a', [kerb]]]), [wall], world, 1041);
+  it('lays poles inside the box along the kerb, each only probing its ground', () => {
+    expect(m.poles.length).toBeGreaterThanOrEqual(4);
+    for (const p of m.poles) expect(p.x >= 10 && p.x <= 150).toBe(true);
+    expect(taken).toHaveLength(0);
+  });
+  it('lays bays, drops, clamps and coils, every piece formal and hung on its own record', () => {
+    const roles = new Set(m.pieces.map((p) => p.edge));
+    for (const r of ['wire:mass_bay', 'wire:mass_drop', 'wire:mass_clamps', 'wire:mass_coil']) expect(roles.has(r)).toBe(true);
+    for (const p of m.pieces) expect(p.f).toBe(true);
+  });
+  it('ends each drop on a wall piece, spread along the front, and keeps 5.8 m over the service lane', () => {
+    const drops = m.pieces.filter((p) => p.edge === 'wire:mass_drop');
+    const wallEnds = drops.map((p) => {
+      const sp = p.span as number[];
+      return [-1, 1].map((s) => [p.x + (sp[0] as number) * 4 * s, p.z + (sp[2] as number) * 4 * s]).find((e) => Math.abs((e[1] as number) - 12) < 0.1);
+    });
+    for (const e of wallEnds) expect(e).toBeDefined();
+    expect(new Set(wallEnds.map((e) => Math.round((e as number[])[0] as number))).size).toBeGreaterThan(m.poles.length * 2);
+    for (const p of drops) {
+      const sp = p.span as number[];
+      for (let k = 0; k <= 40; k++) {
+        const t = k / 40;
+        const z = p.z + (sp[2] as number) * 4 * (2 * t - 1);
+        if (z <= 4 || z >= 8) continue;
+        const y = (p.y as number) + MASS.top * (sp[3] as number) + (sp[1] as number) * 4 * (2 * t - 1) - (sp[3] as number) * depthOf(p.k, t);
+        expect(y).toBeGreaterThanOrEqual(5.8 - 1e-6);
+      }
+    }
+  });
+  it('clips edges to the box and a band round a centre', () => {
+    expect(clipEdges([kerb], [10, -1, 50, 1])[0]?.pts.every((p) => p[0] >= 10 && p[0] <= 50)).toBe(true);
+    const arc: Edge = { kind: 'foot:road', pts: Array.from({ length: 37 }, (_, i) => [Math.cos(i / 6) * (i < 18 ? 140 : 120), Math.sin(i / 6) * (i < 18 ? 140 : 120)] as XZ), area: 'a' };
+    for (const e of clipEdges([arc], [-200, -200, 200, 200], { c: [0, 0], r: [136, 149] })) for (const p of e.pts) expect(Math.hypot(p[0], p[1])).toBeGreaterThanOrEqual(136);
+  });
+  it('cuts a wall into chords of at most its chord length', () => {
+    for (const f of frontsOf([wall], 8)) expect(Math.hypot(f.x1 - f.x0, f.z1 - f.z0)).toBeLessThanOrEqual(8 + 1e-9);
   });
 });

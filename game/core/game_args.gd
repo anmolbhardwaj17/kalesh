@@ -41,6 +41,9 @@
 ##                        on by default. Read by game/vehicles/vehicle_models.gd is_platform, like --vehicle-models=off
 ##   --props-baked=<ids>  (P2-1004) the street draws these kinds' Blender-made models (comma separated, or all) before
 ##                        they are approved (game/data/props_baked.json lists the approved ones); the CP trial asks
+##   --wire-mass=on       (P2-1041) the street draws the Delhi wire mass where the bake laid one (dress records `m` of the
+##                        CP trial street, tools/bake/areas/wire_mass.ts): off (the default, any other value) the street is as
+##                        it stands. Read by game/world/systems/dressing.gd; its Blender pieces draw with --props-baked
 ##   --light-cal=on       the light calibration (P2-831, game/render/light_cal.gd, game/data/light_cal.json): gains on the
 ##                        day curve's sun, sky fill and exposure set on the look-dev stage's grey ball and chart; off
 ##                        (the default, any other value) the light is the curve as it stands
@@ -137,10 +140,10 @@ var _style_runner: RefCounted = null
 static func parse(args: PackedStringArray) -> Dictionary:
 	var out := {
 		"debug": false, "debug_port": DEFAULT_DEBUG_PORT, "verify": false, "quality": "medium", "style": "", "light": "", "time": "", "style_off": "",
-		"scene": "", "arch": "", "tiles": "", "spawn": "", "lead": "", "vehicle": "", "fps": "", "asset": "", "light_cal": "", "props_baked": "", "lockstep": false, "mute": false, "grey": false, "unknown": [] as Array[String],
+		"scene": "", "arch": "", "tiles": "", "spawn": "", "lead": "", "vehicle": "", "fps": "", "asset": "", "light_cal": "", "props_baked": "", "wire_mass": "", "lockstep": false, "mute": false, "grey": false, "unknown": [] as Array[String],
 	}
 	var flags := ["debug", "verify", "lockstep", "mute", "grey"]
-	var values := ["debug-port", "quality", "style", "light", "time", "style-off", "scene", "arch", "tiles", "spawn", "lead", "vehicle", "fps", "asset", "light-cal", "props-baked"]
+	var values := ["debug-port", "quality", "style", "light", "time", "style-off", "scene", "arch", "tiles", "spawn", "lead", "vehicle", "fps", "asset", "light-cal", "props-baked", "wire-mass"]
 	var i := 0
 	while i < args.size():
 		var a: String = args[i]
