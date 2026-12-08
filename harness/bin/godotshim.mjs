@@ -12,7 +12,7 @@ import vm from 'node:vm';
 import { performance } from 'node:perf_hooks';
 
 /** The hooks a script may call on window.__game.debug (GAME_HOOKS.md "Required" plus quality and timeOfDay). */
-export const SHIM_HOOKS = ['state', 'clock', 'frames', 'input', 'perf', 'load', 'teleport', 'setCamera', 'timeScale', 'hold', 'events', 'hud', 'quality', 'timeOfDay', 'stream', 'vehicle', 'car', 'foot', 'city', 'traffic', 'gps', 'bench', 'fly', 'people', 'audio', 'cine_play'];
+export const SHIM_HOOKS = ['state', 'clock', 'frames', 'input', 'perf', 'load', 'teleport', 'setCamera', 'timeScale', 'hold', 'events', 'hud', 'quality', 'timeOfDay', 'stream', 'vehicle', 'car', 'foot', 'city', 'traffic', 'gps', 'bench', 'fly', 'people', 'audio', 'cine_play', 'mission'];
 
 /**
  * window.__game for a connected GodotDebugClient (or any object with hello, snapshot, events and call(method, ...args)).
@@ -60,6 +60,8 @@ export function makeGame(client, { onAsyncError = () => {} } = {}) {
     fly: (cmd = 'info', opts) => client.call('fly', cmd, ...(opts === undefined ? [] : [opts])),
     /** Plays a cine shot in normal play and hands back to the game camera (GAME_HOOKS.md "cine_play", P2-487). */
     cine_play: (opts) => client.call('cine_play', opts ?? {}),
+    /** The mission runner (GAME_HOOKS.md "Mission", P2-1065): start id, state, retry, restart, skip, quit. */
+    mission: (cmd = 'state', ...args) => client.call('mission', cmd, ...args),
     input: (action, value = 1) => { fire('input', action, value); },
     setCamera: (pose) => { fire('setCamera', pose ?? null); },
     timeScale: (n) => { fire('timeScale', n); },

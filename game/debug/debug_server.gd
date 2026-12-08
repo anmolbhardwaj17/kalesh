@@ -20,10 +20,10 @@ const DebugInput := preload("res://debug/debug_input.gd")
 const PROTOCOL := 1
 const METHODS := [
 	"ping", "state", "clock", "frames", "input", "perf", "load", "teleport", "setCamera", "timeScale", "hold",
-	"events", "hud", "shot", "quality", "timeOfDay", "bench", "stream", "vehicle", "car", "foot", "traffic", "gps", "reel", "fly", "people", "audio", "warm", "cine_play", "quit",
+	"events", "hud", "shot", "quality", "timeOfDay", "bench", "stream", "vehicle", "car", "foot", "traffic", "gps", "reel", "fly", "people", "audio", "warm", "cine_play", "mission", "quit",
 ]
 const QUALITY_PRESETS := ["low", "medium", "high"]
-const PROBES := {"car": ["CarProbe", "res://debug/car_probe.gd"], "people": ["PeopleProbe", "res://debug/people_probe.gd"], "audio": ["PeopleProbe", "res://debug/people_probe.gd"], "warm": ["WarmReset", "res://debug/warm_reset.gd"], "cine_play": ["CineProbe", "res://debug/cine_probe.gd"]}
+const PROBES := {"car": ["CarProbe", "res://debug/car_probe.gd"], "people": ["PeopleProbe", "res://debug/people_probe.gd"], "audio": ["PeopleProbe", "res://debug/people_probe.gd"], "warm": ["WarmReset", "res://debug/warm_reset.gd"], "cine_play": ["CineProbe", "res://debug/cine_probe.gd"], "mission": ["MissionRoutes", "res://debug/mission_routes.gd"]}
 
 var port := 0
 var listening := false
@@ -214,7 +214,7 @@ func _call(method: String, a: Array) -> Dictionary:
 			return await _city_probe().hook(a)
 		"traffic", "gps":
 			return _route_probe().hook(method, a)
-		"car", "people", "audio", "warm", "cine_play": # warm (P2-483): reset or park a warm game, game/debug/warm_reset.gd
+		"car", "people", "audio", "warm", "cine_play", "mission": # mission (P2-1065): game/debug/mission_routes.gd; warm (P2-483): reset or park a warm game, game/debug/warm_reset.gd
 			return await _probe(PROBES[method][0], PROBES[method][1]).hook(method, a)
 		"reel":
 			return await _reel_rig().hook(a)
@@ -354,7 +354,10 @@ func state() -> Dictionary:
 	var fly := get_node_or_null("/root/FlyMode")
 	var pause := get_node_or_null("/root/PauseMenu")
 	var save := get_node_or_null("/root/SaveGame")
+	var missions := get_node_or_null("/root/Missions")
 	return {
+		# P2-1065: the running mission (game/missions/mission_core.gd info, GAME_HOOKS "Mission"); null before the first
+		"mission": missions.info() if missions != null else null,
 		# P2-1064: the save and progress of all three leads (game/core/save.gd to_progress, GAME_HOOKS "Save and progress")
 		"progress": save.to_progress() if save != null else null,
 		"fly": fly.info() if fly != null else null,

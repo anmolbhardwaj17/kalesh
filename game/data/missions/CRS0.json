@@ -1,0 +1,18 @@
+{
+  "id": "CRS0",
+  "_note": "P2-1065: a test mission on the vehicle course (scene course, block \"\" is plain world metres; the car starts at the origin facing north, -Z). Not a story milestone: the harness test missions are CRS0 (course) and DRV0 (golden street, GP-3).",
+  "lead": "driver",
+  "name": "mission_crs0",
+  "giver": {"kind": "phone", "who": "test"},
+  "start": {"pin": "", "vehicle": "car", "hour": 15.0},
+  "objectives": [
+    {"id": "drive", "kind": "ride_to", "goal": "goal_crs0_drive", "marker": {"block": "", "x": 0, "z": -40, "r": 8},
+     "expected_s": 10, "fails": [{"when": "vehicle_wrecked", "reason": "fail_crs0_wrecked"}]},
+    {"id": "stop", "kind": "stop_at", "goal": "goal_crs0_stop", "marker": {"block": "", "x": 0, "z": -90, "r": 10},
+     "timer": 40, "expected_s": 15, "fails": [{"when": "timer", "reason": "fail_crs0_late"}]},
+    {"id": "hold", "kind": "wait", "goal": "goal_crs0_hold", "wait_s": 1.0, "expected_s": 1}
+  ],
+  "checkpoints": [{"id": "cp_stop", "at": "stop"}],
+  "rewards": {"money": {"driver": 100}, "flag": "crs0_done"},
+  "score": {"kind": "time", "medals": {"gold": 20, "silver": 30, "bronze": 45}}
+}
