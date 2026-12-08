@@ -225,3 +225,27 @@ func test_a_stored_plan_reads_back_the_same() -> void:
 	t.ok(Wear.plan_key(idx, "test_tile", _front("M5", 0.0, 0.0, 11)) != key and Wear.plan_key(idx, "test_tile2", bays) != key, "another front or tile is another key")
 	t.ok(BakedLibs.read("wear_test", "test_tile", Wear.plan_key(idx, "test_tile", _front("M5", 0.0, 0.0, 11))) == null, "a plan is read under its own key only")
 	BakedLibs.drop("wear_test", "test_tile")
+
+
+## (P2-1029) The stored plans are rebuilt whenever what the rays read changes: the city's bake hashes and the code that
+## makes the ground they hit (the closure of PLAN_ROOTS holds the ground, collider, lane and building systems), so the
+## snapshot warm-up (harness/bin/warmstores.mjs) pays the rebuild once instead of the key getting narrower.
+func test_the_plan_key_follows_its_real_inputs() -> void:
+	const BakedLibs := preload("res://world/baked/baked_libs.gd")
+	var bays := _front("M5", 0.0, 0.0, 10)
+	var idx := {"bake": "b", "composite": "c", "frame": "f"}
+	var key := Wear.plan_key(idx, "test_tile", bays)
+	if key == "":
+		t.skip("the baked store is off in this run")
+		return
+	t.ok(Wear.plan_key(idx.duplicate(), "test_tile", bays) == key, "the same inputs are the same key")
+	for k: String in ["bake", "composite", "frame"]:
+		var other := idx.duplicate()
+		other[k] = "rebaked"
+		t.ok(Wear.plan_key(other, "test_tile", bays) != key, "a new %s hash is a new key" % k)
+	var files := BakedLibs.closure(Wear.PLAN_ROOTS, func(p: String) -> String: return FileAccess.get_file_as_string(p))
+	for f: String in ["res://world/kits/wear_decals.gd", "res://world/world_stream.gd", "res://world/systems/ground_roads.gd",
+			"res://world/systems/colliders.gd", "res://world/systems/lanes.gd", "res://world/systems/buildings.gd", "res://world/systems/tile_mesh.gd"]:
+		t.ok(f in files, "the plans' code key follows %s" % f.get_file())
+	var code := BakedLibs.code_key(Wear.PLAN_ROOTS)
+	t.ok(BakedLibs.key_of(code, {"id": "x"}) != BakedLibs.key_of(code.md5_text(), {"id": "x"}), "a world code change is a new key")
