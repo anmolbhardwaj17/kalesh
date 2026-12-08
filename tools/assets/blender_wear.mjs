@@ -165,6 +165,8 @@ export const WEAR_HUNG = { cp_colonnade_lamp: { ao_gain: 0.5 }, kit_cables: { ao
   // slab edge above, damp over the slab band), not one band under the sill (its reader: a drip band repeating in rhythm
   // low down); the cavity gain cut so the grille's occlusion on the wall 12 cm behind it does not draw the bars.
   k2_window_bay: { ao_gain: 1.0 }, k2_window_bay_ac: { ao_gain: 1.0 },
+  // (P2-967) the K3 office bay hangs the same way (an upper storey of a slab 4.5 m and more over the plot): no ground dust
+  k3_window_band: { ao_gain: 1.0 },
   // (P2-862) the old city bay and the shutter box hang the same way (the box over a shop opening 2.5 m up): their dirt is
   // placed by cause in WEAR_KINDS
   facade_window_bay: { ao_gain: 1.0 }, facade_shutter_box: { ao_gain: 1.0 } };
@@ -353,6 +355,60 @@ export const WEAR_KINDS = {
     kit_glass: { bare: '#5d5a52', rough: 0.08, bare_rough: 0.5,
       patches: [{ scan: 'edge', tile: [0.8, 0.8], lo: 0.2, hi: 0.45, col: '#7d786d', cover: 0.35, rough: 0.5 }],
       regions: [{ x: [-1.0, 1.0], z: [0.95, 1.3], soft: 0.04, col: '#858073', cover: 0.4, fall: 'up', rough: 0.6 }] },
+  },
+  // (P2-967) The K3 office bay (K3.md, k3_kit_01 Shakti Sadan 2026-05, k3_kit_08 Shastri Bhawan 2022-08): off-white
+  // distemper on the plaster and the piers chips back to grey cement; the band's blue paint to a paler concrete;
+  // aluminium dulls; the glass greys with dust. Its own layers, every one with a cause:
+  //   patches (SurfaceImperfections015 at the bay's size, 3.6 by 3.6 m, and half of it, so the next bay and the
+  //     storey above join without a seam): tone drift of a coat a few monsoons old, darker damp mottling; on the band,
+  //     the blue chalked pale by the sun and greyed by dust (round 2: its reader saw a saturated clean slab);
+  //   regions: grime in the shelter under the band (a soft gradient, no streak scan: a streak region the width of the
+  //     bay also draws on the piers' sides, where its scan reads as a stretched smear, round 1's reader), splash over
+  //     the band below, run-off under each sill end, the unit's drain and the pipe hole's dark runs, a grey cement
+  //     repair and a paler repainted patch on the blank cell (used and old); soot on the band's soffit and nose, dust
+  //     on its top and on the sills; dust on the unit's top, rust on its foot and brackets. A region keeps off the
+  //     piers' sides, and keeps 5 cm inside the bay ends or runs past both (no stripe at every 3.6 m).
+  k3_window_band: {
+    kit_masonry: { bare: '#9a948a', rough: 0.9, bare_rough: 0.94,
+      patches: [
+        { scan: 'edge', tile: [3.6, 3.6], lo: 0.16, hi: 0.3, col: '#b0a693', cover: 0.9 },
+        { scan: 'edge', tile: [1.8, 1.8], lo: 0.07, hi: 0.16, col: '#8b8476', cover: 0.75, rough: 0.95 },
+      ],
+      regions: [
+        { x: [-1.9, 1.9], z: [2.7, 3.24], soft: 0.08, col: '#7f786b', cover: 0.6, fall: 'down' },
+        { x: [-1.9, 1.9], z: [0.0, 0.3], soft: 0.06, col: '#8c8476', cover: 0.5, fall: 'up' },
+        { x: [-1.12, -1.06], z: [0.05, 0.85], soft: 0.03, col: '#7d766a', cover: 0.7, fall: 'down', zs: 3, xs: 1.4, mirror: true },
+        { x: [-0.12, -0.08], z: [0.05, 0.85], soft: 0.03, col: '#7f786b', cover: 0.6, fall: 'down', zs: 3, xs: 1.4, mirror: true },
+        { x: [0.44, 0.6], z: [0.0, 0.24], soft: 0.04, col: '#6f685d', cover: 0.65, fall: 'down', zs: 1.5, xs: 1.4 },
+        { x: [0.12, 0.2], z: [0.42, 0.66], soft: 0.03, col: '#766f63', cover: 0.55, fall: 'down', zs: 1.5, xs: 1.4 },
+        { x: [-1.7, -1.33], z: [2.0, 2.7], soft: 0.07, col: '#a8a194', cover: 0.75, rough: 0.96, states: ['used', 'old'] },
+        { x: [1.36, 1.7], z: [0.4, 2.0], soft: 0.08, col: '#d6cdba', cover: 0.6, rough: 0.82, states: ['used', 'old'] },
+      ] },
+    kit_structure: { bare: '#a39e95', rough: 0.88, bare_rough: 0.93,
+      patches: [
+        { scan: 'edge', tile: [3.6, 3.6], lo: 0.18, hi: 0.34, col: '#9eadb6', cover: 0.75, rough: 0.92 },
+        { scan: 'edge', tile: [1.8, 1.8], lo: 0.12, hi: 0.24, col: '#878a88', cover: 0.6 },
+      ],
+      regions: [
+        { x: [-1.9, 1.9], z: [3.18, 3.27], soft: 0.03, col: '#545856', cover: 0.65, rough: 0.94 },
+        { x: [-1.9, 1.9], z: [3.56, 3.62], soft: 0.02, col: '#857d6f', cover: 0.6, rough: 0.95 },
+        { x: [-1.9, 1.9], z: [0.84, 0.92], soft: 0.02, col: '#8a8070', cover: 0.55, rough: 0.95 },
+      ] },
+    kit_metal: { bare: '#9c9d98', rough: 0.4, bare_rough: 0.6,
+      regions: [{ x: [-1.9, 1.9], z: [0.9, 1.0], soft: 0.02, col: '#8a8478', cover: 0.5, rough: 0.8 }] },
+    kit_glass: { bare: '#5d5a52', rough: 0.08, bare_rough: 0.5,
+      patches: [{ scan: 'edge', tile: [0.9, 0.9], lo: 0.2, hi: 0.45, col: '#7d786d', cover: 0.35, rough: 0.5 }],
+      regions: [{ x: [-1.1, 1.1], z: [0.95, 1.3], soft: 0.04, col: '#858073', cover: 0.4, fall: 'up', rough: 0.6 }] },
+    metal_painted: { bare: '#8c8a83', rough: 0.45, bare_rough: 0.7, edge_k: 0.5,
+      patches: [{ scan: 'edge', tile: [0.8, 0.6], lo: 0.16, hi: 0.3, col: '#b5ae9e', cover: 0.5, rough: 0.8 }],
+      regions: [
+        { x: [0.2, 1.1], z: [0.76, 0.81], soft: 0.03, col: '#a99f8b', cover: 0.65, rough: 0.92 },
+        { x: [0.2, 1.1], z: [0.19, 0.34], soft: 0.03, col: '#8d7b66', cover: 0.55, fall: 'up', zs: 0.5, rough: 0.85 },
+      ] },
+    // the conduit's grey PVC and the black cable and drain hose dull and dust, never chip to another colour (a tube is
+    // convex all round to the curvature map, so a full chip gain bares it end to end)
+    plastic_moulded: { bare: '#6e6b64', rough: 0.7, bare_rough: 0.85, edge_k: 0.1,
+      patches: [{ scan: 'edge', tile: [0.6, 0.6], lo: 0.16, hi: 0.3, col: '#8f897c', cover: 0.4, rough: 0.9 }] },
   },
   // (P2-1042) the feeder pillar's sheet steel rusts where its paint is knocked off (door edges, the cap's lip, the
   // foot), dull and rough; its cast plinth chips to a paler, rougher concrete (reader P2-840: a fresh painted cabinet)
@@ -575,7 +631,7 @@ WEAR_KINDS.k2_window_bay_ac = {
  * far as the curvature does: a 4 mm reach on a handcart's 4 mm arris is a 1 px line at 3 m, while a thela's green
  * paint is chipped back a centimetre or two along every arris (Street View 04 of Netaji Subhash Marg, 2025-10).
  */
-export const WEAR_CURV_M = { dustbin_street: 0.01, police_booth: 0.012, road_sign: 0.008, sign_post: 0.008, traffic_signal: 0.006, electric_box: 0.02, electric_pole: 0.01, handcart: 0.015, barricade_water_red: 0.012, lamp_street_pole: 0.01, cc_lamp_heritage: 0.008, cp_column: 0.012, cp_colonnade_bay: 0.012, cp_walk_strip: 0.006, cp_colonnade_lamp: 0.004, k2_window_bay: 0.01, k2_window_bay_ac: 0.01, facade_window_bay: 0.01, facade_shutter_box: 0.008, bus_stop: 0.01 };
+export const WEAR_CURV_M = { dustbin_street: 0.01, police_booth: 0.012, road_sign: 0.008, sign_post: 0.008, traffic_signal: 0.006, electric_box: 0.02, electric_pole: 0.01, handcart: 0.015, barricade_water_red: 0.012, lamp_street_pole: 0.01, cc_lamp_heritage: 0.008, cp_column: 0.012, cp_colonnade_bay: 0.012, cp_walk_strip: 0.006, cp_colonnade_lamp: 0.004, k2_window_bay: 0.01, k2_window_bay_ac: 0.01, k3_window_band: 0.01, facade_window_bay: 0.01, facade_shutter_box: 0.008, bus_stop: 0.01 };
 
 /** The material table of a kind for the Blender job: every material of the glb gets an entry. */
 export function wearMaterials(kind, materialNames) {
