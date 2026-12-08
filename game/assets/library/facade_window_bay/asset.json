@@ -4,30 +4,61 @@
   "original": "facade_window_bay.glb",
   "state": "candidate",
   "stateReason": "passed the intake; an asset is approved only after a critic or the judge scores it in place",
-  "source": "code_model",
-  "licence": "own code (project)",
+  "source": "blender_model",
+  "licence": "own work (project)",
   "sourceUrl": null,
   "files": [
-    "game/assets/library/facade_window_bay/facade_window_bay.glb"
+    "game/assets/library/facade_window_bay/facade_window_bay_baked.glb",
+    "game/assets/library/facade_window_bay/facade_window_bay_albedo_new.webp",
+    "game/assets/library/facade_window_bay/facade_window_bay_roughness_new.webp",
+    "game/assets/library/facade_window_bay/facade_window_bay_albedo_used.webp",
+    "game/assets/library/facade_window_bay/facade_window_bay_roughness_used.webp",
+    "game/assets/library/facade_window_bay/facade_window_bay_albedo_old.webp",
+    "game/assets/library/facade_window_bay/facade_window_bay_roughness_old.webp"
   ],
-  "sha256": "9e198d938463ea44ab87d68a29b6493d62c0d9554059aa5e4dede87030d7487e",
+  "sha256": "76f9a2fc36a64a528d0cc63f68abff1a780f943d1e5fe94fec1dfc8cc36ae20f",
   "measured": {
     "tris": [
-      378,
-      260,
-      20
+      872,
+      144,
+      80
     ],
-    "texelDensity": "procedural",
+    "texelDensity": 374,
     "materials": [
-      "plaster_painted",
-      "wood_plank",
-      "metal_painted_dark",
-      "trim_old_city",
-      "concrete_cast"
+      "kit_stone",
+      "kit_limewash",
+      "kit_structure",
+      "kit_paint",
+      "kit_metal"
     ],
-    "collision": "box",
+    "collision": "convex",
     "scale": 1
   },
-  "date": "2026-12-01T22:49:46.335Z",
-  "report": "harness/reports/intake/facade_window_bay.json"
+  "date": "2026-12-08T09:41:16.181Z",
+  "report": "harness/reports/intake/facade_window_bay.json",
+  "code": {
+    "source": "code_model",
+    "files": [
+      "game/assets/library/facade_window_bay/facade_window_bay.glb"
+    ],
+    "sha256": "9e198d938463ea44ab87d68a29b6493d62c0d9554059aa5e4dede87030d7487e",
+    "measured": {
+      "tris": [
+        378,
+        260,
+        20
+      ],
+      "texelDensity": "procedural",
+      "materials": [
+        "plaster_painted",
+        "wood_plank",
+        "metal_painted_dark",
+        "trim_old_city",
+        "concrete_cast"
+      ],
+      "collision": "box",
+      "scale": 1
+    },
+    "date": "2026-12-01T22:49:46.335Z"
+  }
 }

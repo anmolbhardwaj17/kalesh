@@ -164,7 +164,10 @@ export const WEAR_HUNG = { cp_colonnade_lamp: { ao_gain: 0.5 }, kit_cables: { ao
   // (P2-1047: run-off under the sill's and the chhajja's ends, soot under the chhajja, splash over it, run-off from the
   // slab edge above, damp over the slab band), not one band under the sill (its reader: a drip band repeating in rhythm
   // low down); the cavity gain cut so the grille's occlusion on the wall 12 cm behind it does not draw the bars.
-  k2_window_bay: { ao_gain: 1.0 }, k2_window_bay_ac: { ao_gain: 1.0 } };
+  k2_window_bay: { ao_gain: 1.0 }, k2_window_bay_ac: { ao_gain: 1.0 },
+  // (P2-862) the old city bay and the shutter box hang the same way (the box over a shop opening 2.5 m up): their dirt is
+  // placed by cause in WEAR_KINDS
+  facade_window_bay: { ao_gain: 1.0 }, facade_shutter_box: { ao_gain: 1.0 } };
 /**
  * (P2-852) Kinds whose face is printed from a photo of the real sheeting (road_sign, sign_post: the code kinds' face
  * images, prop_faces.mjs, already carry the sun's fade and the road's film): no fade on the ladder, which lifts a paint
@@ -388,6 +391,86 @@ export const WEAR_KINDS = {
 };
 
 /**
+ * (P2-862) The old city upper window bay (K1.md, K1-01 and K1-07, 2026-02): red distemper on a century old lime plaster
+ * over brick, buff sandstone dressings, a stone chhajja on corbels, green timber leaves, a black wrought iron grille.
+ * Heavy wear (the old city), every layer with a cause:
+ *   lime: the distemper washes thin to the grey lime under it in a patchwork (two scans read at the bay's size and half
+ *     of it, so bays and storeys join), damp mottles it darker; rising damp over the string course (a brick wall with no
+ *     damp course, the old city's tide mark); a grey made-good patch never repainted (used and old); run-off from the
+ *     sill's and the chhajja's ends; soot and the street's dust in the shelter under the chhajja and its corbels; splash
+ *     over the slab; the parapet's or the slab edge's run-off down the top of the wall.
+ *   stone: a black crust where rain never washes it (under the lintel, the corbels' undersides) and a soft grime over
+ *     the string course's top where dust settles; rust bleeding onto the sill from the grille's feet.
+ *   slab: the chhajja's nose and soffit dark with soot and algae, dust on its top.
+ *   paint: the green enamel chalks pale in the sun and peels to grey weathered timber at the arrises and the bottom
+ *     rail (where the rain from the grille wets it); the frame's brown wears the same way.
+ *   iron: black enamel chips to rust on a share of the bars and blooms where the bars sit in the sill.
+ */
+WEAR_KINDS.facade_window_bay = {
+  kit_limewash: { bare: '#a1978a', rough: 0.92, bare_rough: 0.95,
+    patches: [
+      { scan: 'edge', tile: [3.0, 3.2], lo: 0.14, hi: 0.3, col: '#b49a86', cover: 0.85 },
+      { scan: 'edge', tile: [1.5, 1.6], lo: 0.08, hi: 0.17, col: '#8c6c5b', cover: 0.7, rough: 0.96 },
+    ],
+    regions: [
+      { x: [-1.8, 1.8], z: [0.18, 0.62], soft: 0.06, col: '#8e7a68', cover: 0.6, fall: 'up', zs: 2, xs: 1.4 },
+      { x: [-1.22, -0.88], z: [1.26, 1.84], soft: 0.1, col: '#a69a8c', cover: 0.7, rough: 0.96, states: ['used', 'old'] },
+      { x: [0.66, 0.86], z: [0.2, 0.66], soft: 0.05, col: '#7d6556', cover: 0.7, fall: 'down', zs: 3, xs: 1.4, mirror: true },
+      { x: [0.9, 1.1], z: [0.9, 2.62], soft: 0.05, col: '#7a6253', cover: 0.65, fall: 'down', zs: 3, xs: 1.4, mirror: true },
+      { x: [-1.1, 1.1], z: [2.42, 2.62], soft: 0.06, col: '#6f5e52', cover: 0.6 },
+      { x: [-1.1, 1.1], z: [2.72, 3.0], soft: 0.06, col: '#7f6c5d', cover: 0.55, fall: 'up', zs: 2, xs: 1.4 },
+      { x: [-1.8, 1.8], z: [2.85, 3.25], soft: 0.06, col: '#857262', cover: 0.5, fall: 'down', zs: 3, xs: 1.4 },
+    ] },
+  kit_stone: { bare: '#a8987c', rough: 0.88, bare_rough: 0.93,
+    patches: [{ scan: 'edge', tile: [1.5, 1.6], lo: 0.12, hi: 0.26, col: '#857a66', cover: 0.65, rough: 0.92 }],
+    regions: [
+      { x: [-0.8, 0.8], z: [2.33, 2.42], soft: 0.03, col: '#4f4840', cover: 0.7, rough: 0.95 },
+      { x: [0.8, 0.96], z: [2.3, 2.62], soft: 0.03, col: '#58503f', cover: 0.65, mirror: true, rough: 0.95 },
+      { x: [-1.8, 1.8], z: [0.12, 0.2], soft: 0.03, col: '#7a705f', cover: 0.55, rough: 0.95 },
+      { x: [-0.6, 0.6], z: [0.62, 0.76], soft: 0.03, col: '#7a5640', cover: 0.45, fall: 'down', zs: 1.5, xs: 1.4, states: ['used', 'old'] },
+    ] },
+  kit_structure: { bare: '#a39e95', rough: 0.88, bare_rough: 0.93,
+    patches: [{ scan: 'edge', tile: [1.0, 1.0], lo: 0.14, hi: 0.3, col: '#8b8577', cover: 0.6 }],
+    regions: [
+      { x: [-1.8, 1.8], z: [2.56, 2.66], soft: 0.03, col: '#4f4a40', cover: 0.7, zs: 1.5, xs: 0.8, rough: 0.95 },
+      { x: [-1.8, 1.8], z: [2.68, 2.74], soft: 0.03, col: '#9a8f7b', cover: 0.55, rough: 0.95 },
+    ] },
+  kit_paint: { bare: '#7d7466', rough: 0.6, bare_rough: 0.9, edge_k: 0.6,
+    patches: [{ scan: 'edge', tile: [0.5, 0.5], lo: 0.12, hi: 0.24, col: '#6f8277', cover: 0.7, rough: 0.8 }],
+    regions: [{ x: [-0.6, 0.6], z: [0.75, 0.98], soft: 0.04, col: '#5a5246', cover: 0.6, fall: 'up', zs: 1, rough: 0.92 }] },
+  kit_metal: { bare: '#5e3f2c', rough: 0.55, bare_rough: 0.85, edge_k: 0.45,
+    patches: [{ scan: 'edge', tile: [0.35, 0.35], lo: 0.1, hi: 0.17, col: '#6b4630', cover: 0.75, rough: 0.85 }],
+    regions: [{ x: [-0.7, 0.7], z: [0.7, 0.86], soft: 0.03, col: '#6e4a33', cover: 0.75, zs: 0.5, rough: 0.85 }] },
+};
+
+/**
+ * (P2-862) The old city shop shutter rolled up (K1-01, K1-08, 2026-02): the box's grey enamel chips to rust at its
+ * folded lip and its ends where poles and ladders knock it, and the street's dust and soot settle on its top; the
+ * galvanised guides and laths dull to a patchy grey with white zinc bloom, rust runs down the guides from the screws and
+ * blooms at their feet where the wash water and the footpath's splash sit; the bottom rail and handles darken with
+ * hands' grime and rust at the hasps.
+ */
+WEAR_KINDS.facade_shutter_box = {
+  kit_paint: { bare: '#5e4232', rough: 0.5, bare_rough: 0.85, edge_k: 0.5,
+    patches: [{ scan: 'edge', tile: [1.33, 0.5], lo: 0.12, hi: 0.26, col: '#7d7a70', cover: 0.6, rough: 0.8 }],
+    regions: [
+      { x: [-1.4, 1.4], z: [2.52, 2.6], soft: 0.03, col: '#837765', cover: 0.7, rough: 0.92 },
+      { x: [-1.4, 1.4], z: [2.29, 2.36], soft: 0.02, col: '#6a4a34', cover: 0.55, rough: 0.85, states: ['used', 'old'] },
+    ] },
+  kit_metal: { bare: '#6a5243', rough: 0.45, bare_rough: 0.8, edge_k: 0.35,
+    patches: [
+      { scan: 'edge', tile: [1.33, 0.55], lo: 0.16, hi: 0.3, col: '#a3a49c', cover: 0.5, rough: 0.7 },
+      { scan: 'edge', tile: [0.66, 0.55], lo: 0.08, hi: 0.16, col: '#73685b', cover: 0.45, rough: 0.75 },
+    ],
+    regions: [
+      { x: [1.26, 1.34], z: [0.0, 2.3], soft: 0.02, col: '#6e4f3a', cover: 0.45, fall: 'down', zs: 3, xs: 1.4, mirror: true, states: ['used', 'old'] },
+      { x: [1.24, 1.36], z: [0.0, 0.4], soft: 0.04, col: '#5f4a3a', cover: 0.7, fall: 'up', zs: 1.5, xs: 1.4, mirror: true },
+      { x: [-1.3, 1.3], z: [1.68, 1.8], soft: 0.03, col: '#4f4b45', cover: 0.6, rough: 0.6 },
+      { x: [1.08, 1.22], z: [1.66, 1.8], soft: 0.03, col: '#6b4a35', cover: 0.6, mirror: true, rough: 0.85 },
+    ] },
+};
+
+/**
  * (P2-1047) The AC box variant of the K2 window bay (the same frame, an outdoor unit on the chhajja): the bay's own
  * tables, plus the unit's powder coat (dust settling on its top, a film over its front, grime and rust at its foot,
  * chips on a share of its pressed edges to the grey primer), the insulation tape and cable (dust in the wraps), the
@@ -414,7 +497,7 @@ WEAR_KINDS.k2_window_bay_ac = {
  * far as the curvature does: a 4 mm reach on a handcart's 4 mm arris is a 1 px line at 3 m, while a thela's green
  * paint is chipped back a centimetre or two along every arris (Street View 04 of Netaji Subhash Marg, 2025-10).
  */
-export const WEAR_CURV_M = { road_sign: 0.008, sign_post: 0.008, traffic_signal: 0.006, electric_box: 0.02, electric_pole: 0.01, handcart: 0.015, barricade_water_red: 0.012, lamp_street_pole: 0.01, cc_lamp_heritage: 0.008, cp_column: 0.012, cp_colonnade_bay: 0.012, cp_walk_strip: 0.006, cp_colonnade_lamp: 0.004, k2_window_bay: 0.01, k2_window_bay_ac: 0.01 };
+export const WEAR_CURV_M = { road_sign: 0.008, sign_post: 0.008, traffic_signal: 0.006, electric_box: 0.02, electric_pole: 0.01, handcart: 0.015, barricade_water_red: 0.012, lamp_street_pole: 0.01, cc_lamp_heritage: 0.008, cp_column: 0.012, cp_colonnade_bay: 0.012, cp_walk_strip: 0.006, cp_colonnade_lamp: 0.004, k2_window_bay: 0.01, k2_window_bay_ac: 0.01, facade_window_bay: 0.01, facade_shutter_box: 0.008 };
 
 /** The material table of a kind for the Blender job: every material of the glb gets an entry. */
 export function wearMaterials(kind, materialNames) {

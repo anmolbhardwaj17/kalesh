@@ -1,0 +1,9 @@
+{"asset":"facade_window_bay__bake_old","sheet":"2026-12-08.jpg","photo":"K1-01 old city street, 2026-02-07","maker":"builder P2-862","reader":"reader P2-862 look-dev reader","model":"sonnet","batch":["facade_window_bay__bake_old","facade_shutter_box__bake_old"],"bar":"common","minutes":12,"rows":[
+{"differs":"Wall is a clean salmon pink in one tone. The photo walls are dusty cream, grey and brown with soot and many paint colours. The old-state damp streaks show in the wear_3m close view but are hard to see in the 10 m cell, where it reads as a pink box with a dark window","notice":3},
+{"differs":"The grille bars are evenly spaced and straight, and the green leaves behind are flat with no room depth or light. Photo grilles are crooked, rust-run and patched, with cables crossing them","notice":3},
+{"differs":"No wires, AC box, drain pipe or sign near the bay. At 10 m the wall around the window is bare beside the busy photo facade (this is a single kit part; the clutter comes from the placement layers)","notice":3},
+{"differs":"At 22:00 the front face goes muddy mauve and the window shows no glow or room light; the green leaves read as dark flat. At 18:30 the back face is brighter and cleaner than the front, so the wear reads as one-sided","notice":3},
+{"differs":"Chhajja, corbels, sill and plinth read well at 3 m: stone slab with a weathered top, sandstone sill, bevelled corbels, and shadow under the slab. Slab edge and sill front are a little crisp","notice":0},
+{"differs":"finish: at 3 m next to a Watch Dogs 2 or GTA V street frame the wall plaster is clean, with no chipped corners, hairline cracks or exposed brick, and the same tone from top to plinth. It reads finished but too new. At 10 m it holds as an acceptable plain wall","notice":3},
+{"differs":"Sheet framing: the old code kind sits in a 1 x 1 m cell and is cropped, so the old-versus-new comparison is not like for like (a sheet fault, not the asset)","notice":0}
+]}
