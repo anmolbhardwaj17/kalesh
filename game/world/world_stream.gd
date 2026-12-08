@@ -17,6 +17,7 @@ const Lib := preload("res://render/materials/material_library.gd")
 const TileIndex := preload("res://world/streaming/tile_index.gd")
 const StreamCore := preload("res://world/streaming/stream_core.gd")
 const WorldFrame := preload("res://geo/world_frame.gd")
+const StandGround := preload("res://world/systems/stand_ground.gd")
 const TileMesh := preload("res://world/systems/tile_mesh.gd")
 const GroundRoads := preload("res://world/systems/ground_roads.gd")
 const Buildings := preload("res://world/systems/buildings.gd")
@@ -100,6 +101,8 @@ var grey_hud: CanvasLayer = null
 var load_ms := 0
 ## The start: {pin, name, lane, pos: [x, y, z], heading, offM} (pin "" when the old start near India Gate was used).
 var spawn := {}
+## (P2-1035) the last vehicle teleport's stand_ground answer (state().world.stand): {hit, x, z, y, moved, raised, deck}.
+var last_stand := {}
 var _t0 := 0
 ## Counts teleports: one that is overtaken by a later one while it waits for its ring gives up.
 var _teleports := 0
@@ -484,11 +487,20 @@ func teleport(player: Node3D, to: Vector3, heading := NAN) -> bool:
 	if not hit.hit:
 		hit = ground_at(to.x, to.z)
 	if hit.hit and "ground_y" in player:
-		player.ground_y = hit.y
+		# (P2-1035) rule stand_ground: a vehicle on the ground or a deck, never on a booth or a roof (the nearest clear
+		# column round a raised top)
+		var h: float = heading if turn else (float(player.get("heading")) if "heading" in player else 0.0)
+		var st := StandGround.at(self, to.x, to.z, to.y + 3.0 if to.y > 0.0 else NAN, h)
+		if not st.hit:
+			st = StandGround.at(self, to.x, to.z, NAN, h)
+		last_stand = st
+		player.ground_y = float(st.y) if st.hit else hit.y
+		var sx: float = st.x if st.hit else to.x
+		var sz: float = st.z if st.hit else to.z
 		if turn:
-			player.place(to.x, to.z, heading)
+			player.place(sx, sz, heading)
 		else:
-			player.place(to.x, to.z)
+			player.place(sx, sz)
 	elif hit.hit:
 		player.global_position = Vector3(to.x, hit.y, to.z)
 	return true
@@ -551,6 +563,7 @@ func info() -> Dictionary:
 	out["lanes"] = lanes.pieces.size()
 	out["access"] = access.info() if access != null else null
 	out["spawn"] = spawn
+	out["stand"] = last_stand
 	out["landmarks"] = {"placed": index.landmarks.size(), "far": index.far_landmarks.size(), "fullDetailCap": LandmarkSlots.cap(index.landmark_limits)}
 	out["landmarks"].merge(landmarks.info())
 	return out
