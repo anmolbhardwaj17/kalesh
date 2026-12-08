@@ -3145,3 +3145,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-09 02:14 [P3-017] skipped: replaced by the gameplay track P2-1065
 - 2026-12-09 02:14 [P3-033] skipped: replaced by the gameplay track P2-1066 and P2-1069
 - 2026-12-09 02:14 [P3-034] skipped: replaced by the gameplay track P2-1068
+- 2026-12-09 02:14 [P3-037] skipped: replaced by the gameplay track P2-1070
