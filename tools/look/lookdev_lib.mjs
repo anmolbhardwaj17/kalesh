@@ -154,8 +154,11 @@ export const BAKE_RE = /^([a-z0-9_]+?)__bake(?:_(new|used|old))?$/;
 export const WEAR_RE = /^([a-z0-9_]+?)__wear_(new|used|old)$/;
 // (P2-836) <kind>__kitrun_<new|used|old>: a run of the piece kit (kits.json pieces) that holds the kind, each piece its bake.
 export const KITRUN_RE = /^([a-z0-9_]+?)__kitrun_(new|used|old)$/;
+// (P2-1039) electric_pole__strip_<new|used|old>: the wire mass street strip (game/data/lookdev_wire_strip.json), every
+// piece its bake in that state, framed by STRIP_VIEWS, judged beside the whole of add_01.
+export const STRIP_RE = /^(electric_pole)__strip_(new|used|old)$/;
 export function kindOf(id) {
-  const m = BAKE_RE.exec(String(id)) || WEAR_RE.exec(String(id)) || KITRUN_RE.exec(String(id));
+  const m = BAKE_RE.exec(String(id)) || WEAR_RE.exec(String(id)) || KITRUN_RE.exec(String(id)) || STRIP_RE.exec(String(id));
   return m ? m[1] : String(id);
 }
 export function bakeOf(id) {
@@ -170,4 +173,25 @@ export function mountOf(kindScript) {
   if (!/const PIVOT := "mount centre, under the ceiling"/.test(src)) return 0;
   const m = /const MOUNT_Y := ([0-9.]+)/.exec(src);
   return m ? Number(m[1]) : 3;
+}
+
+// (P2-1039) The five cells of the wire strip, round its middle pole at `origin` (its foot on the walk top; the road to
+// +Z, the fronts 6.5 m behind at -Z): the pole head and its clamp bands from 3 m on the walk, the shaft's coil, riser
+// and the feeder pillar from 3 m, the bays and the drops overhead from 10 m on the road, the street along from 10 m,
+// and the whole strip with both fronts from 25 m across the road. [id, label, eye offset, target offset, fov].
+export const STRIP_VIEWS = [
+  ['head', 'pole head 3 m', [0.4, 1.6, 3.0], [0, 7.2, -0.2], 55],
+  ['shaft', 'shaft 3 m', [1.6, 1.6, 2.6], [-0.6, 2.6, -0.4], 60],
+  ['bays', 'bays 10 m', [6.0, 1.7, 8.4], [-5.0, 6.8, -1.5], 60],
+  ['along', 'street along 10 m', [-10.0, 1.7, 3.2], [4.0, 6.2, -2.0], 60],
+  ['far', 'strip 25 m', [2.0, 1.7, 25.0], [0, 6.2, -3.0], 55],
+];
+export function stripPoses(origin = [0, 0.15, 0.55]) {
+  const r = (x) => Math.round(x * 1000) / 1000;
+  return STRIP_VIEWS.map(([id, label, e, t, fov]) => ({
+    id, label, distM: r(Math.hypot(e[0] - t[0], e[2] - t[2])),
+    pos: [r(origin[0] + e[0]), r(origin[1] + e[1]), r(origin[2] + e[2])],
+    target: [r(origin[0] + t[0]), r(origin[1] + t[1]), r(origin[2] + t[2])],
+    fov,
+  }));
 }
