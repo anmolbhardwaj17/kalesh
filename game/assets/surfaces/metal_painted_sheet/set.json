@@ -1,0 +1,40 @@
+{
+ "id": "metal_painted_sheet",
+ "name": "painted sheet steel",
+ "task": "P2-743",
+ "replaces": "the painted sheet walls of booths and cabins (a Blender prop tiling slot)",
+ "source": {
+  "library": "polyhaven",
+  "asset": "green_metal_rust",
+  "page": "https://polyhaven.com/a/green_metal_rust",
+  "licence": "CC0-1.0",
+  "licenceRecord": "polyhaven_cc0",
+  "credit": "green_metal_rust by Rob Tuytel, Poly Haven (polyhaven.com), CC0"
+ },
+ "tile_m": 2,
+ "px": 1024,
+ "scan_m": [
+  1,
+  1
+ ],
+ "repeats": [
+  2,
+  2
+ ],
+ "px_per_m": [
+  512,
+  512
+ ],
+ "tone": {
+  "hex": "#5d6166",
+  "from": "game/data/materials.json metal_painted_grey.surface.tone"
+ },
+ "mean_albedo": "#5d6166",
+ "tone_error": 0.0038,
+ "seam_error": 0,
+ "maps": {
+  "albedo": "albedo.webp (sRGB, tone matched)",
+  "normal": "normal.webp (OpenGL: +X right, +Y green up; Godot convention)",
+  "orm": "orm.webp (R occlusion, G roughness, B metal; linear data)"
+ }
+}

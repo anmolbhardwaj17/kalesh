@@ -64,7 +64,8 @@ export function buildLow(kind, { blender = blenderPath(), root = ROOT, script = 
     fs.writeFileSync(out, writeGlb(low.json, low.bin));
     const check = inspectLow(fs.readFileSync(out));
     if (!check.ok) throw new Error(`the low is not a game mesh: ${check.reasons.join('; ')}`);
-    return { glb: out, tris: res.tris, copied };
+    // (P2-848) a script may also report its LOD0 surface by slot (booths_blender.py), to choose a big kind's tiling slots
+    return { glb: out, tris: res.tris, copied, areas: res.lod0_area_by_slot || null };
   } finally {
     fs.rmSync(tmp, { recursive: true, force: true });
   }

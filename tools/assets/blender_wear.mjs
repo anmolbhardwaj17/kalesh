@@ -362,6 +362,20 @@ export const WEAR_KINDS = {
     // a cable's PVC sheath scuffs to a duller black, never to a pale rope (the default bare)
     plastic_moulded: { bare: '#383735', rough: 0.7, bare_rough: 0.85 },
   },
+  // (P2-848) The twin bin: through-coloured FRP scuffs to its own dulled, sun-paled colour (the glass fibre greys it),
+  // never to another paint; the black post, bars and straps chip to rust; the cast pad to paler concrete
+  dustbin_street: {
+    plastic_moulded: { bare: '#7f8a80', rough: 0.6, bare_rough: 0.8 },
+    metal_painted: { bare: '#5c3e2c', rough: 0.6, bare_rough: 0.9 },
+    concrete_precast: { bare: '#a49e94', rough: 0.9, bare_rough: 0.95 },
+  },
+  police_booth: {
+    metal_painted: { bare: '#5c3e2c', rough: 0.6, bare_rough: 0.9 },
+    // glass has no paint to chip: its 'bare' is its own dark tone, so only the dust film greys it (a pale bare read as a
+    // grey camouflage mottle over the window, P2-848 round 3)
+    kit_glass: { bare: '#3e4746', rough: 0.1, bare_rough: 0.3 },
+    concrete_precast: { bare: '#a49e94', rough: 0.9, bare_rough: 0.95 },
+  },
   // (P2-852) The signs: hot dip galvanised posts and channels wear to dull zinc spotted with rust (as the road lamp), and
   // rust runs down each post from under its lower clamp, where the U bolt's cut threads and the plate hold water (used
   // and old); the retroreflective sheeting chips at the rim and the rivet heads to the bare aluminium sheet, and a film
@@ -561,7 +575,7 @@ WEAR_KINDS.k2_window_bay_ac = {
  * far as the curvature does: a 4 mm reach on a handcart's 4 mm arris is a 1 px line at 3 m, while a thela's green
  * paint is chipped back a centimetre or two along every arris (Street View 04 of Netaji Subhash Marg, 2025-10).
  */
-export const WEAR_CURV_M = { road_sign: 0.008, sign_post: 0.008, traffic_signal: 0.006, electric_box: 0.02, electric_pole: 0.01, handcart: 0.015, barricade_water_red: 0.012, lamp_street_pole: 0.01, cc_lamp_heritage: 0.008, cp_column: 0.012, cp_colonnade_bay: 0.012, cp_walk_strip: 0.006, cp_colonnade_lamp: 0.004, k2_window_bay: 0.01, k2_window_bay_ac: 0.01, facade_window_bay: 0.01, facade_shutter_box: 0.008, bus_stop: 0.01 };
+export const WEAR_CURV_M = { dustbin_street: 0.01, police_booth: 0.012, road_sign: 0.008, sign_post: 0.008, traffic_signal: 0.006, electric_box: 0.02, electric_pole: 0.01, handcart: 0.015, barricade_water_red: 0.012, lamp_street_pole: 0.01, cc_lamp_heritage: 0.008, cp_column: 0.012, cp_colonnade_bay: 0.012, cp_walk_strip: 0.006, cp_colonnade_lamp: 0.004, k2_window_bay: 0.01, k2_window_bay_ac: 0.01, facade_window_bay: 0.01, facade_shutter_box: 0.008, bus_stop: 0.01 };
 
 /** The material table of a kind for the Blender job: every material of the glb gets an entry. */
 export function wearMaterials(kind, materialNames) {
