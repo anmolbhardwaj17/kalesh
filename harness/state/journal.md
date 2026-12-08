@@ -3083,3 +3083,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-08 16:11 [P2-960] unblocked
 - 2026-12-08 16:11 [P2-960] deps now: P2-824, P2-958, P2-1016
 - 2026-12-08 16:11 [P2-1016] start (attempt 1): Traffic ring round 4: a bus sweeps 0.29 m past an e-rickshaw nosed into its lane on the frame Ring Road
+- 2026-12-08 16:17 [P2-846] partial: Intake refused on texel after two rounds (143 vs 461 px/m: 74 m2 in one atlas); big prop method decided (decisions.md): tooling P2-1055, then bus stop round 3 P2-1056. Forced: the blender lane's older partials are other kinds (follow-up P2-1056, lane blender)
