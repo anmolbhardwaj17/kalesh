@@ -67,14 +67,14 @@ const FLAGS = ['low', 'high', 'recipe', 'licence', 'url', 'author', 'out', 'ppm'
 const BEVEL_PY = path.join(HERE, 'bevel_blender.py');
 /** (P2-842) The longest UV island a kind may keep, in metres on the model (bake_blender.py split_long): a tall mast's
  * strips are cut into rows, or their length alone sets the atlas scale. */
-export const ISLAND_MAX_M = { road_sign: 0.7, sign_post: 0.7, traffic_signal: 0.8, lamp_street_pole: 1.5, electric_pole: 0.8, kit_cables: 0.8, wire_bundle: 0.8, wire_clamps: 0.8, wire_coil: 0.8 };
+export const ISLAND_MAX_M = { bus_stop: 1.1, road_sign: 0.7, sign_post: 0.7, traffic_signal: 0.8, lamp_street_pole: 1.5, electric_pole: 0.8, kit_cables: 0.8, wire_bundle: 0.8, wire_clamps: 0.8, wire_coil: 0.8 };
 /**
  * (P2-840) A kind's island gap and bake margin in px at the shipped side (bake_blender.py, default 6 and 4): the
  * electric pole's head tangle is some hundred line strips 10 to 20 px wide, where a 6 px gap on every side left LOD0 at
  * 441 px a metre; 4 px apart with a 2 px margin from each side still fills the gap, keeps bilinear reads and the first
  * mip on the island (the lines are one dark cable colour, so a mip past that blends like with like).
  */
-export const GAP_PX = { road_sign: [4, 2], sign_post: [4, 2], electric_pole: [4, 2], kit_cables: [4, 2], wire_bundle: [4, 2], wire_clamps: [4, 2], wire_coil: [4, 2] };
+export const GAP_PX = { bus_stop: [4, 2], road_sign: [4, 2], sign_post: [4, 2], electric_pole: [4, 2], kit_cables: [4, 2], wire_bundle: [4, 2], wire_clamps: [4, 2], wire_coil: [4, 2] };
 /**
  * (P2-1034) A kind's bake cage and ray reach in metres (bake_blender.py, default 0.02 and 0.04): the colonnade lamp's
  * cage bars stand 14 mm off its glass dome, and a 20 mm cage cast the bars' inner faces from inside the dome, so they
@@ -125,6 +125,24 @@ export const PRINTS = {
     origin: [0.9, 0, 2.9], u: [-1.8, 0, 0], v: [0, 0, -0.9], normal: [0, 1, 0] }],
   sign_post: [{ slot: 'print_sign', image: 'game/assets/library/sign_post/sign_post_print_sign_albedo.png',
     origin: [0.3, 0, 2.9], u: [-0.6, 0, 0], v: [0, 0, -0.9], normal: [0, 1, 0] }],
+  // (P2-846) the DTC shelter's faces from the code kind's atlas (bus_stop.gd IMAGES and its Rect2 cells; 2048 by 1024):
+  // the name board on the gutter (read from the road, +y: the reader's right is -x), the coaching ad on the west
+  // lightbox and the sale on the east one, each on both broad faces (12 mm back behind the glass: the plane at the
+  // poster), and the route list on the middle post's front (shelters_blender.py BOARD, ADS, ROUTE)
+  bus_stop: [
+    { slot: 'print_sign', image: 'game/assets/library/bus_stop/bus_stop_print_sign_albedo.png', crop: [0, 0, 1, 300 / 1024],
+      origin: [1.1, 1.094, 2.922], u: [-2.2, 0, 0], v: [0, 0, -0.322], normal: [0, 1, 0] },
+    ...[[-3.02, -1, 1.4, 1.07, 0.75, [1100 / 2048, 300 / 1024, 1, 1]], [3.02, 1, 1.0, 1.256, 0.6, [0, 300 / 1024, 576 / 2048, 1]]].flatMap(([x, sx, w, h, y0, crop]) => [1, -1].map((side) => {
+      // side 1 the outside face (normal sx), -1 the inside one; the reader's right is -y looking +x and +y looking -x
+      const n = sx * side;
+      const xp = x + n * (0.07 - 0.012);
+      const right = n > 0 ? 1 : -1;
+      return { slot: 'print_sign', image: 'game/assets/library/bus_stop/bus_stop_print_sign_albedo.png', crop,
+        origin: [xp, -0.05 - right * w / 2, y0 + 0.05 + h], u: [0, right * w, 0], v: [0, 0, -h], normal: [n, 0, 0] };
+    })),
+    { slot: 'print_sign', image: 'game/assets/library/bus_stop/bus_stop_print_sign_albedo.png', crop: [576 / 2048, 300 / 1024, 1100 / 2048, 1],
+      origin: [-0.65, -0.775, 1.92], u: [-0.6, 0, 0], v: [0, 0, -0.83], normal: [0, 1, 0] },
+  ],
 };
 /** Licences a high source may carry (owner 2026-12-03: "CC0 and CC-BY"). */
 export const HIGH_LICENCES = ['CC0-1.0', 'CC-BY-4.0'];
