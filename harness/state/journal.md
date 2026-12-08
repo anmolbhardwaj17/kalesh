@@ -3102,3 +3102,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-08 20:02 [P2-1060] added: Position bake misses a downward face pierced by side faces (K3 band underside bakes black); then the K3 bay rebake and reader (type tooling)
 - 2026-12-08 20:02 [P2-1060] tagged: lane blender, look auto
 - 2026-12-08 21:20 [P2-967] partial: Two rounds: round 2 rebuilt the bay to the photos but the position bake leaves the band underside black and the intake refuses; a bake tool bug, follow-up P2-1060. Forced: the blender lane's other partials are other kinds (follow-up P2-1060, lane blender)
+- 2026-12-08 21:45 [P2-1061] added: People ring round 3: Laxmi Nagar day density, no walker on thin raised colliders, strips streamed in and out of one live ring (type system)
