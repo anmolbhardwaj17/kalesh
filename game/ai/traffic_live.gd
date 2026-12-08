@@ -513,15 +513,72 @@ static func chord(t: Node, a: Dictionary, p: Dictionary) -> Array:
 
 
 static func _along(t: Node, a: Dictionary, p: Dictionary, s: float, hw: float) -> Vector3:
-	var length := float(p.length)
-	if s < 0.0:
-		var pv: Dictionary = t.lanes.piece(str(a.get("pv", "")))
-		# only the piece that leads into this one (one moved over to the lane beside came from another lane's)
-		if not pv.is_empty() and float(pv.length) + s >= 0.0 and str(p.get("id", "")) in (pv.get("next", []) as Array):
-			return TG.frame(pv, float(pv.length) + s, hw, TG.keeps_left(t.lanes, pv))[0]
-		var f0 := TG.frame(p, 0.0, hw, TG.keeps_left(t.lanes, p))
-		return (f0[0] as Vector3) + (f0[1] as Vector3) * s
-	if s > length:
-		var f1 := TG.frame(p, length, hw, TG.keeps_left(t.lanes, p))
-		return (f1[0] as Vector3) + (f1[1] as Vector3) * (s - length)
-	return TG.frame(p, s, hw, TG.keeps_left(t.lanes, p))[0]
+	# (P2-1016) a point past its piece's end (or before its start) walks on along the route, the chosen next piece
+	# first: straight on past the end, a bus's front jumped 1.1 m sideways where its lane jogs over short pieces
+	# (jf4962.0 into s1578.4 on the frame Ring Road, 23 degrees in one tick) and swept into a car beside it
+	var q := p
+	var ss := s
+	for hop in 4:
+		if ss > float(q.length):
+			var nq: Dictionary = t.lanes.piece(_ahead_id(t, a, q, hop == 0 and q == p))
+			if nq.is_empty():
+				break
+			ss -= float(q.length)
+			q = nq
+		elif ss < 0.0:
+			var bq: Dictionary = t.lanes.piece(_behind_id(t, a, q, q == p))
+			if bq.is_empty() or not (str(q.get("id", "")) in (bq.get("next", []) as Array)):
+				break
+			ss += float(bq.length)
+			q = bq
+		else:
+			break
+	var length := float(q.length)
+	if ss < 0.0:
+		var f0 := TG.frame(q, 0.0, hw, TG.keeps_left(t.lanes, q))
+		return (f0[0] as Vector3) + (f0[1] as Vector3) * ss
+	if ss > length:
+		var f1 := TG.frame(q, length, hw, TG.keeps_left(t.lanes, q))
+		return (f1[0] as Vector3) + (f1[1] as Vector3) * (ss - length)
+	return TG.frame(q, ss, hw, TG.keeps_left(t.lanes, q))[0]
+
+
+## The piece after q on a's route: from its own piece its chosen next (chosen now when a real agent has none yet,
+## as the move would at the piece's end), else q's only next or the straightest one. "" when none.
+static func _ahead_id(t: Node, a: Dictionary, q: Dictionary, own: bool) -> String:
+	var nx: Array = q.get("next", [])
+	if own:
+		var n := str(a.get("nxt", ""))
+		if n != "" and n in nx:
+			return n
+		if n == "" and a.has("mode") and t.has_method("choose_next"):
+			a.nxt = t.choose_next(a, q)
+			return str(a.nxt)
+	return _straightest(t, q, nx, true)
+
+
+## The piece before q on a's route: from its own piece the one it came from (a.pv), else q's only or straightest back.
+static func _behind_id(t: Node, a: Dictionary, q: Dictionary, own: bool) -> String:
+	if own and str(a.get("pv", "")) != "":
+		return str(a.pv)
+	return _straightest(t, q, q.get("back", []), false)
+
+
+static func _straightest(t: Node, q: Dictionary, ids: Array, ahead: bool) -> String:
+	if ids.size() == 1:
+		return str(ids[0])
+	var pts: PackedVector3Array = q.get("pts", PackedVector3Array())
+	if ids.is_empty() or pts.size() < 2:
+		return ""
+	var e := TG.dir(pts, ahead)
+	var best := ""
+	var bd := -2.0
+	for id: Variant in ids:
+		var r: Dictionary = t.lanes.piece(str(id))
+		if r.is_empty() or (r.pts as PackedVector3Array).size() < 2:
+			continue
+		var d := e.dot(TG.dir(r.pts, not ahead))
+		if d > bd:
+			bd = d
+			best = str(id)
+	return best
