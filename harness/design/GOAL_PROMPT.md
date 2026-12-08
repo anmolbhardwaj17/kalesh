@@ -16,7 +16,7 @@ World lane order (main checkout), one builder:
 5. P2-688 horizon haze: it retunes the sky and fog city-wide, so scope it to the far horizon and prove the 18 golden frames unchanged (note on the task).
 6. Then the rest by task.mjs next --lane world: people around the player (after P2-1016), cost pass, common-level check per district. P2-962 and P2-963 wait for the CP trial.
 Blender lane order (.worktrees/blender), one builder:
-1. P2-1042 wire mass round 3 (bays along the street, crossing tangle, drops at sign height, a cluttered pole, the box, the transformer, an independent rescore of electric_pole and kit_cables). It is the last follow-up round of the wire problem; after it, what is left goes down the queue.
+1. P2-966 family kit K2 midrise pieces (started 2026-12-08; resume from task/P2-966-* in .worktrees/blender if not reported). P2-1042 merged (PR 602); wire leftovers wait as P2-1045 (priority 3).
 2. Then task.mjs next --lane blender: signs, signals, bus stop, bins, railings, parked two-wheelers, trees.
 The CP trial lane stays paused (P2-1010 parked; RESUME P2-1010 is ignored; the CP colonnade lamp's rows wait there). P2-1025 and P2-1014 wait their turn.
 
