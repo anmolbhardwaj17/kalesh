@@ -2987,3 +2987,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-08 07:32 [P2-555] start (attempt 1): The Yamuna outside the pilot: a rough water sheet in the channel
 - 2026-12-08 07:33 [P2-837] partial: Reader blocked at 10 m: cable load at the head far too light against photo add_01; wear weak at 3 m; transformer moved to its own kind; not taken in, code kind stays. Forced: the blender lane's chain is open (follow-up P2-840, lane blender)
 - 2026-12-08 07:33 [P2-840] start (attempt 1): Cables and boxes (B5 part 2): cable bundles that sag, ties, junction boxes and electric_box through the Blender path
+- 2026-12-08 08:06 [P2-1038] added: Yamuna water joins as one level: no step or seam at the pilot outline, a bank skirt, and the river cost measured (type look)
