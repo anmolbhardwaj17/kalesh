@@ -1,0 +1,40 @@
+{
+ "asset": "lamp_street_pole__bake_old",
+ "sheet": "2026-12-07_head.jpg",
+ "bar": "common",
+ "maker": "builder P2-1011",
+ "reader": "reader P2-1011 look-dev reader",
+ "model": "sonnet",
+ "batch": [
+  "cp_colonnade_lamp__bake_new",
+  "lamp_street_pole__bake_old"
+ ],
+ "minutes": 9,
+ "photo": "Owner Street View 06, Oct 2025, Delhi median mast (sheet caption: Google Street View, owner reference, local only)",
+ "rows": [
+  {
+   "differs": "Arms: the model has curved swan-neck arms that rise from the pole and bend over to a drooping head. The photo shows a straight Y: two short straight arms leaving the top of the mast at a shallow angle. Visible in every 5 m head cell and as a different outline at 10 m.",
+   "notice": 10
+  },
+  {
+   "differs": "Lamp heads: the model heads are flat dark rectangles tilted downward. The photo heads are slimmer luminaire boxes sitting flat on the arm ends. The shape is close but the tilt differs.",
+   "notice": 3
+  },
+  {
+   "differs": "Night glass: at 18:30 and 22:00 each head is a flat uniform white rectangle with no lens texture, no reflector shape and no glow bleed on the arm. Reads as a paper sign, not a lamp. It is clear from 5 m, fine as a bright dot at 30 m.",
+   "notice": 3
+  },
+  {
+   "differs": "Pole paint and wear: the pole and arms are one uniform grey. The photo mast is galvanised or painted with light grime and sun-bleach. No rust streak, soot or bills on the pole. The foot sheet shows a clean ring of rust-orange and a plate at about 1.2 m, a good start but the ring is a uniform band.",
+   "notice": 3
+  },
+  {
+   "differs": "Pole top: the photo mast has a clear junction at the top and a thick tapered base. The model pole is a thin near-constant tube. At 10 m and 30 m it reads slim but fine.",
+   "notice": 0
+  },
+  {
+   "differs": "Ground pool at 22:00 is a soft warm ellipse. Acceptable and close to a real sodium or LED pool; slightly too wide. Standing, scale and contact on the pavers are right.",
+   "notice": 0
+  }
+ ]
+}
