@@ -7,10 +7,11 @@ import { sampleGrid } from '../ground.ts';
 import { readGlo30File } from '../sources/ground.ts';
 import { RIM_BOX, glo30File, indiaGateWorld, osmRef, readRimFeatures } from '../sources/rimsources.ts';
 import type { RimModel, SkylineRow } from '../sources/rimsources.ts';
-import { toKm } from './band.ts';
+import { toKm, toWorld } from './band.ts';
 import type { Frame } from './band.ts';
 import { encodeKFL1 } from './farlod.ts';
-import { MAX_TRIS, RIM_IN_KM, RIM_OUT_KM, buildRim } from './rim.ts';
+import { MAX_TRIS, RIM_IN_KM, RIM_OUT_KM, buildRim, markPlace } from './rim.ts';
+import type { SightLine } from './bandblocks.ts';
 import type { RimMarkIn, RimOut } from './rim.ts';
 
 type P2 = [number, number];
@@ -35,6 +36,25 @@ export function rimMarks(rows: readonly SkylineRow[], models: Readonly<Record<st
 export function rimSkip(marks: readonly RimMarkIn[]): (real: P2) => boolean {
   const circles = marks.filter((k) => k.drawnBy !== 'infra' && k.silhouette).map((k) => ({ c: k.real, r: (k.silhouette?.withinM ?? 0) / 1000 + 0.02 }));
   return (p) => circles.some((q) => Math.hypot(p[0] - q.c[0], p[1] - q.c[1]) <= q.r);
+}
+
+/** (P2-1037) The sight corridors of the skyline rows (`sight`): each to its mark's place on the rim (markPlace, as the
+ * rim puts it), aimed at the mark's foot (the map's level there, as placeModel stands it) plus aimM, as wide as the
+ * mark's model or its silhouette circle. */
+export function sightLines(b: { folder: string; frame: Frame; polygon: P2[]; r2g: (p: readonly [number, number]) => [number, number]; baseY: (x: number, z: number) => number }, marks: readonly RimMarkIn[], rows: readonly SkylineRow[]): SightLine[] {
+  const ig = indiaGateWorld(b.folder);
+  if (!ig) return [];
+  const c = { frame: b.frame, polygon: b.polygon, igGame: toKm(b.frame, ig[0], ig[1]), igReal: realKm(INDIA_GATE_REAL.lat, INDIA_GATE_REAL.lon), r2g: b.r2g, groundY: b.baseY, baseY: b.baseY, floorY: 0, bandAt: () => false };
+  const out: SightLine[] = [];
+  for (const k of marks) {
+    const row = rows.find((r) => r.id === k.id);
+    if (!row?.sight || k.drawnBy !== 'rim') continue;
+    const w = toWorld(b.frame, markPlace(c, k.real).g);
+    let half = k.silhouette?.withinM ?? 20;
+    if (k.model) for (let i = 0; i < k.model.pos.length / 3; i++) half = Math.max(half, Math.hypot(k.model.pos[i * 3] as number, k.model.pos[i * 3 + 2] as number));
+    for (const s of row.sight) out.push({ id: `${k.id}:${s.view}`, eye: s.eye, aim: [w[0], b.baseY(w[0], w[1]) + s.aimM, w[1]], halfM: half });
+  }
+  return out;
 }
 
 export interface RimBakeIn {
