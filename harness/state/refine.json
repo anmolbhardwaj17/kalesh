@@ -520,6 +520,18 @@
       "what": "HUD look to Q1 B: the louder, filmi look the owner chose on 2026-11-11 (P3-002)",
       "from": "decisions_archive \"HUD answers (P1-003)\"",
       "state": "open"
+    },
+    {
+      "id": "R-044",
+      "date": "2026-12-08",
+      "source": "self",
+      "system": "harness task tool",
+      "class": "",
+      "sev": "check",
+      "where": "task.mjs refine",
+      "what": "refine add with a pipe inside the text needs the flag form; the row string cannot carry one",
+      "from": "P2-1078",
+      "state": "open"
     }
   ],
   "notes": [

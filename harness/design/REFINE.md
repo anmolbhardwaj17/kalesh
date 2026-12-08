@@ -2,7 +2,7 @@
 
 Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows: 1 (open 1, closed 0). Open by sev: car 0, 10m 0, 3m 0, perf 0, check 1.
+Rows: 44 (open 43, closed 1). Open by sev: car 12, 10m 11, 3m 6, perf 7, check 7.
 
 ## How to use it
 
@@ -19,15 +19,95 @@ None: no system has 2 open rows of one class.
 
 ## Open rows by system
 
+- backdrop band: 3 (car 2, perf 1)
+- people ring: 3 (10m 2, perf 1)
+- save: 3 (car 1, check 2)
+- boot: 2 (perf 1, check 1)
+- frame landmarks: 2 (car 2)
+- golden traffic: 2 (perf 1, check 1)
+- HUD look pass: 2 (10m 2)
+- traffic ring: 2 (car 1, perf 1)
+- CP kit: 1 (10m 1)
+- economy: 1 (10m 1)
+- far city: 1 (perf 1)
+- far ring: 1 (car 1)
+- far_ring_edge check: 1 (check 1)
+- ground bench: 1 (3m 1)
 - harness task tool: 1 (check 1)
+- HUD: 1 (10m 1)
+- intake spec (Blender): 1 (check 1)
+- kit recipe: 1 (car 1)
+- lamps (Blender): 1 (3m 1)
+- old city fronts (Blender): 1 (3m 1)
+- people: hair: 1 (3m 1)
+- people: kurta: 1 (3m 1)
+- proof props (Blender): 1 (3m 1)
+- rail infra: 1 (car 1)
+- route guidance: 1 (car 1)
+- signals and signs (Blender): 1 (10m 1)
+- skyline marks: 1 (car 1)
+- skyline rim: 1 (car 1)
+- streaming: 1 (perf 1)
+- wanted HUD: 1 (10m 1)
+- wires (Blender): 1 (10m 1)
+- Yamuna: 1 (10m 1)
 
-## Open rows (1)
+## Open rows (43)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
-| R-001 | 12-08 | self | harness task tool | - | check | task.mjs refine | refine add with a pipe inside the text needs the flag form; the row string cannot carry one | P2-1078 |
+| R-001 | 12-08 | self | traffic ring | overlap | car | traffic_ring_ito, t 74.2 | A two-wheeler cuts into a 45 degree junction path 1.1 m ahead of another (0.17 m apart). Fifth overlap of this class. Class fix: task W1 | P2-1016, P2-1059 |
+| R-002 | 12-08 | self | traffic ring | cost | perf | frame Ring Road | Live ring tick 1.70 to 1.75 ms, up from 1.38 | P2-1016 |
+| R-003 | 12-04 | self | golden traffic | cost | perf | golden_pd01_life | Traffic tick 1.305 ms on main against the 1.0 line, loaded run | P2-1014 |
+| R-004 | 12-03 | self | golden traffic | flake | check | golden_pd01_life | Under load: a cycle rickshaw stood at s5614.2:1 until taken out; pd01_market_fp_n median 7 vehicles (want 8 to 20). Rerun in window 1 | P2-942 |
+| R-005 | 12-08 | self | people ring | density | 10m | Laxmi Nagar, day | Median 4 to 6 walkers in view against 6 | P2-960, P2-1061 |
+| R-006 | 12-08 | self | people ring | support | 10m | people ring sites | 2 walkers stand on a thin raised collider | P2-960 |
+| R-007 | 12-08 | self | people ring | cost | perf | people ring | Strips are not streamed in and out of one live ring | P2-1061 |
+| R-009 | 12-08 | self | kit recipe | plain face | car | air views | Party walls and backs stay plain grey from the air | P2-1063 |
+| R-010 | 12-09 | self | rail infra | stray part | car | k4_colony_road, frame tile -12_11 | The low "cables" are most likely the RAIL-BG track crossing the road (kit_rail.gd): rails step 233.03 to 232.42 m at the crossing and no ballast shows beside the road. Not checked with infra off | P2-1063 |
+| R-011 | 12-09 | self | streaming | cost | perf | stream_far_200 | Whole-step p99 0.873 ms with pieces, 0.862 without, against 0.85 (load about 5, heavy swap); held by vegetation dispose, plot_dress, dressing and lanes overruns. Pieces now 0 over budget. Judge in the window | P2-1063, P2-1026 |
+| R-012 | 12-04 | self | far city | cost | perf | city_lod_140 | p95 9.6 to 10.2 ms on the pilot-era 10 ms line; triangle cut 0.847 to 0.850 against 0.85. The line is the owner's call (notice N55) | P2-692, P2-621 |
+| R-013 | 12-08 | self | boot | cost | perf | first verify --quick of a fresh snapshot | Every load under 9 s not shown; the far city adds 0.2 to 0.66 s. Boot swings with memory (10 to 11 GB swap), judge a warm boot | P2-1029, 1036, 1027 |
+| R-014 | 12-04 | self | boot | flake | check | boot, material_audit | Rare stall: the landmarks lap hits its 20 s limit; "landmark builds stood still at 17 for 60 s" under load. Rerun in window 1 | P2-1025, P2-1005 |
+| R-015 | 12-08 | self | backdrop band | tone | car | exit_x3, exit_x4, edge_civil_lines, edge_east_bund | A darker band at dawn and golden hour at the map end; field strips weak from the car; east_bund and exit_x4 still plain | P2-1033, P2-1049 |
+| R-016 | 12-08 | self | far ring | horizon | car | night and dusk | The horizon line is back at night (fog fades out), soft at dusk; fort haze and city haze differ | P2-688, P2-1057 |
+| R-017 | 12-08 | self | far_ring_edge check | false count | check | exit_x3 car, edge_ring_rail | The check counts sky specks where a ray hits solid geometry (14 px). Suspect the anti-aliasing history or the stand-in material. Keep the count out of any pass line until the cause is named with an A/B | P2-1035, P2-1048 |
+| R-018 | 12-08 | self | backdrop band | night lights | car | past the toll, car seat | Highway lights past the toll show from 30 m up, not from the car seat | P2-1023 |
+| R-019 | 12-08 | self | backdrop band | cost | perf | edge_east_bund, exit_x1 | Band blocks about 0.4 ms against 0.35 (accepted 12-08); rim, river and frame_marks cost never judged quiet | P2-1028, P2-1053 |
+| R-020 | 12-08 | self | Yamuna | hole | 10m | near exit_x4 | 45 bank skirt vertices over frame ground holes near the map edge | P2-1051 |
+| R-021 | 12-04 | owner | skyline marks | landmark look | car | Barapullah view | Lotus Temple: petals read as a bud, the podium a plain drum, hidden by the band wall. Waits for a sourced model (request model_lotus_temple_skyline). Owner 12-04: "bro wtf is this lotus temple" | P2-1032, P2-1037 |
+| R-022 | 12-08 | self | frame landmarks | sight line | car | Aurobindo Marg, NH-48 | Qutub Minar and Cyber City are hidden from their road views by masses and trees | P2-1043, P2-1044 |
+| R-023 | 12-08 | self | frame landmarks | missing | car | frame | Not built: Safdarjung's Tomb, the Lodhi tombs, Malcha Mahal, the Lal Kot walls, Shiv Murti, the Hanuman statue, the T3 tower pick, the Humayun charbagh walks, Chhatarpur height. No stone wear on the frame marks | P2-476, 558, 1046, 1053 |
+| R-024 | 12-04 | self | skyline rim | missing | car | Ghazipur | Landfill birds and smoke left out (parked by the owner 12-04, DEFERRED.md) | P2-1023 |
+| R-025 | 12-08 | reader | wires (Blender) | shape | 10m | Paharganj Main Bazar strip | The wire mass reads as a combed curtain: even sag, drops on one side. electric_pole and kit_cables stay code blockout. Transformer kind not built | P2-837 to P2-1045 |
+| R-026 | 12-08 | self | intake spec (Blender) | texel class | check | bus_stop | Unique parts 197 px/m against 461. Decide once: a texel class by reach (walk-up, and above 2.2 m). bus_stop stays the code model. Class fix when the Blender lane resumes | P2-846, 1056, 1058 |
+| R-027 | 12-04 | reader | proof props (Blender) | wear | 3m | look-dev sheets | Bollard body, barricade scuffs and handcart paint read clean at 3 m | P2-1000, 1001, 1004 |
+| R-028 | 12-08 | reader | lamps (Blender) | detail | 3m | look-dev sheets | Heritage lamp cast iron relief; CP colonnade lamp bolts, cage depth, lit dome, soot ring | P2-842, 1011, 1034 |
+| R-029 | 12-08 | reader | old city fronts (Blender) | detail | 3m | look-dev sheets | Window bay and shutter box blocked at the hero bar | P2-862, P2-1054 |
+| R-030 | 12-08 | reader | signals and signs (Blender) | detail | 10m | look-dev sheets | Signal mast with an arm and a second head; lens and countdown glow; clamps, bolts and foot wear on road_sign and sign_post | P2-1052 |
+| R-031 | 12-04 | reader | CP kit | tone, wear | 10m | CP colonnade bay | Walk strip reads bright tan, not the measured grey; column and bay too clean at 3 m. Carried by the parked WIP P2-1010 | P2-836 |
+| R-032 | 12-03 | reader | people: hair | detail | 3m | people bench | Black hair a glossy cap at 1.5 m, bob back a shell, white hair wavy | P2-762, P2-793 |
+| R-033 | 12-03 | reader | people: kurta | wear, cost | 3m | people bench | crowd_man_a wear and detail weak at 3 m; rig and crowd memory 67.25 MB against 65 | P2-804, P2-712 |
+| R-034 | 12-03 | reader | ground bench | material | 3m | ground bench g1 to g5 | Material and detail weak on g1, g2, g3, g5; g5 grid shows at 10 m; g4 kerb UV stretch | P2-796 |
+| R-035 | 12-09 | self | save | flow | car | title Continue | Continue does not yet put the player at the saved place and vehicle; the save holds them | P2-1064 |
+| R-036 | 12-09 | self | save | check | check | GAME_HOOKS Optional | The debug hook save(op) is not built; state().progress covers reading | P2-1064 |
+| R-037 | 12-09 | self | HUD | look | 10m | Saved note | The Saved note uses the default font and a grey panel; Teko or Mukta and the signed colours in the HUD look pass | P2-1064 |
+| R-038 | 12-09 | self | save | data | check | save place | No lookup from a place to a district or block sheet id yet (frame block plus metres only) | P2-1064 |
+| R-039 | 12-09 | self | economy | tune | 10m | new game | Starting money 300, 1500, 800 is a first guess; busted and wasted money rules wait for the wanted system | P2-1064 |
+| R-040 | 12-09 | self | HUD look pass | shape | 10m | minimap | Minimap shape: rounded rectangle against HUD.md's rounded square; settle in the look pass (P3-002) | GAMEPLAY_TRACK 5.5 |
+| R-041 | 12-09 | self | wanted HUD | feature | 10m | minimap during a search | Tint the whole minimap during a search in place of the rim | GAMEPLAY_TRACK 5.5 |
+| R-042 | 12-09 | self | route guidance | missing | car | HUD | Turn card: HUD.md route guidance turn card, not in the gameplay track | GAMEPLAY_TRACK 9.5 |
+| R-043 | 12-09 | self | HUD look pass | look | 10m | HUD | HUD look to Q1 B: the louder, filmi look the owner chose on 2026-11-11 (P3-002) | decisions_archive "HUD answers (P1-003)" |
+| R-044 | 12-08 | self | harness task tool | - | check | task.mjs refine | refine add with a pipe inside the text needs the flag form; the row string cannot carry one | P2-1078 |
 
-## Closed rows (0)
+## Closed rows (1)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From | Closed |
 |---|---|---|---|---|---|---|---|---|---|
+| R-008 | 12-08 | self | frame masses | overlap | car | 942 frame tiles | Masses overlap each other: 29 percent of bay columns stand in a neighbour mass (masses.ts) | P2-959, P2-1063 | 12-09 by orchestrator: a scan of all 121,045 frame masses found 0 pairs overlapping more than 5 cm; they touch along party walls; kit_recipe.gd clearance handles it |
+
+## Notes
+
+- Seeded on 2026-12-09 (P2-1078) from the hand-kept page. Rows R-001 to R-039 were drafted from the reasons of the open partials and the text of their follow-up tasks; none was looked at in the game on 9 Dec. R-040 to R-043 are the gameplay track rows (GAMEPLAY_TRACK.md 9.5); their sev and class were set at the seed.
+- Not a row: P2-818 (two console errors at exit of golden_pd01_life) stays a bug task: a console error is a merge bar item.
+- Not yet rows: the 38 legacy partials (parked by the golden street freeze, each with its DEFERRED.md row) come in as parked rows when task T2 converts them.
