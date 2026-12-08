@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-08T21:00:26.338Z",
+  "updated": "2026-12-08T21:00:29.842Z",
   "phases": [
     {
       "id": "P0",
@@ -35041,14 +35041,13 @@
     {
       "id": "P2-963",
       "phase": "P2",
-      "title": "Light and air on the whole map: sky visibility per tile, evening windows by share, far lights (W12)",
-      "desc": "RP-172. Lane: world (main checkout). Source: harness/design/audits/2026-12-03_FLOW_AUDIT_AND_WORLD_PLAN.md C.6 W12. Builds on the calibrated light switch (P2-831, P2-833) shown at the side by side P2-861; if the owner has not said yes, it stays behind the switch. Never edits the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km, plus the Chowk mouth) before P2-863: golden views unchanged.",
+      "title": "Evening windows by share per family at 19:30 (W12 part 1)",
+      "desc": "RP-172. Lane: world (main checkout). Source: harness/design/audits/2026-12-03_FLOW_AUDIT_AND_WORLD_PLAN.md C.6 W12. Builds on the calibrated light switch (P2-831, P2-833) shown at the side by side P2-861; if the owner has not said yes, it stays behind the switch. Never edits the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km, plus the Chowk mouth) before P2-863: golden views unchanged. Flow reset 2026-12-09: runs in today's light; the calibrated light stays behind its switch. Far lights are W7, sky visibility W8.",
       "accept": [
-        "Sky visibility baked per frame tile (tiles covered printed); dark lanes between buildings in two 10 m views",
-        "Evening windows lit by share per family at 19:30 (share printed per district)",
-        "Far points of light and haze with height in one air view at 19:30; cost printed with the load",
+        "The lit window share printed per district",
+        "Two car seat views and one air view at 19:30 read",
+        "0 console errors; cost printed with the load (a report)",
         "A scenario or play script drives the feature with real inputs only (no position or flag writes) and its shots show it working; the scenario name is in the report",
-        "Any new debug hook is under window.__game.debug and documented in docs/GAME_HOOKS.md; the game logs no console error",
         "Unit tests cover the pure logic (state machines, maths, data validation) and pass"
       ],
       "deps": [
