@@ -3141,3 +3141,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-09 02:13 [P2-1075] tagged: lane gameplay, look false
 - 2026-12-09 02:13 [P2-1076] tagged: lane gameplay, look false
 - 2026-12-09 02:13 [P2-1077] tagged: lane gameplay, look false
+- 2026-12-09 02:13 [P3-016] skipped: replaced by the gameplay track P2-1064
