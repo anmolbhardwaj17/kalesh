@@ -1454,6 +1454,8 @@ Decision: the intake writes a Blender-made model as `<kind>_baked.glb` next to t
 - Foot wear is measured from the owner's dated local photos. Why: no Commons photo shows either foot close enough.
 - The new lamp_street_pole bake is not taken into the library: its reader blocked it at 10 m (swan neck arms where the photo shows straight Y arms), and a new intake drops the 2026-12-03 approval. The game keeps the approved 12-03 lamp until the follow-up passes.
 
+## 2026-12-08 P2-1029: warm the boot stores in the snapshot and the play copy, keep the wide wear key
+- snapshot.mjs (and playcopy.mjs on a new copy) runs harness/bin/warmstores.mjs after the import: the offline libraries step, then one off screen boot at the plain start and at spawn=chandni_chowk_east held until the stream queue and the wear marks settle. Why: a fresh snapshot's first plain boot read 21 s with no store written (the recloned files are cold in the file cache) and the Chandni boot rebuilt the wear plans (wear_world 2 to 3); a narrower wear key would fix only the second and would risk a stale mark (the rays read every layer 1 collider the world code makes, P2-1024). Cost: about 50 s and one heavy lock slot per snapshot; --no-warm skips it.
 ## 2026-12-08 Lamps round 2 (P2-1034)
 - Lens glass comes from the baked normal and occlusion, at 0.3 of the plain lens energy. Why: at full energy the night exposure turned every pattern into a white sheet.
 - The CP colonnade lamp is non-metal satin. Why: a metallic finish under the walk's ceiling drew black.
@@ -1463,3 +1465,8 @@ Decision: the intake writes a Blender-made model as `<kind>_baked.glb` next to t
 ## 2026-12-08 The common electric pole carries no transformer (P2-837)
 - One transformer on every 30 m pole breaks the street's logic (WORLD_LOGIC, no copy and paste). The pole transformer becomes its own kind, electric_pole_transformer (with P2-840), placed only where a feeder needs one.
 - electric_pole (Blender) is not taken in: its reader blocked it at 10 m (cable load far too light at the head). The code kind stays in the game until P2-840 adds the head tangle and the lock passes.
+## 2026-12-08 Timing tasks wait for a quiet window while two builders run
+- With two builders, quiet windows (load under 4, both heavy slots free) are rare: P2-1023, P2-1028 and P2-1029 all lost their timed lines to the other builder's heavy runs. So the world lane takes look and data tasks beside the Blender lane (P2-1032 now), and the timing tasks (P2-1036 load check, P2-1026 streaming p99, P2-1027 far city boot cost) run when the Blender builder is between tasks or reading, one at a time.
+
+## 2026-12-08 Skyline marks from Blender models (P2-1032)
+- Decision: the Lotus Temple and the Pitampura TV tower are drawn on the rim from Blender-made models (tools/assets/blender_models/lotus_temple.py, pitampura_tv_tower.py; glbs in tools/bake/lod/models/), placed whole by rim.ts placeModel at the map's level with a podium skirt to the rim ground. Why: every CC-BY Lotus Temple model is on Sketchfab and needs an account to download (request model_lotus_temple_skyline on the dashboard); Commons, Poly Haven and ambientCG have none; the tower is a lathe. The Lotus height is Structurae's 34.27 m (an engineering database, with the 70 m plan; the OSM parts and the shell case studies give 33.6 m), not en.wikipedia's unsourced 40.8 m. Chhatarpur stays out: no cited spire height and no model (search record in landmark_list.json).

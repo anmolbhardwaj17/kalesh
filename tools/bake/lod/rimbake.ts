@@ -6,7 +6,7 @@ import { geoToWorld, worldToGeo } from '../../geo/projection.ts';
 import { sampleGrid } from '../ground.ts';
 import { readGlo30File } from '../sources/ground.ts';
 import { RIM_BOX, glo30File, indiaGateWorld, osmRef, readRimFeatures } from '../sources/rimsources.ts';
-import type { SkylineRow } from '../sources/rimsources.ts';
+import type { RimModel, SkylineRow } from '../sources/rimsources.ts';
 import { toKm } from './band.ts';
 import type { Frame } from './band.ts';
 import { encodeKFL1 } from './farlod.ts';
@@ -25,8 +25,10 @@ const realKm = (lat: number, lon: number): P2 => {
   return [w.x / 1000, -w.z / 1000];
 };
 
-export function rimMarks(rows: readonly SkylineRow[]): RimMarkIn[] {
-  return rows.map((r) => ({ id: r.id, name: r.name, real: realKm(r.position.lat, r.position.lon), drawnBy: r.drawn_by, silhouette: r.silhouette, heightM: r.height_m }));
+/** The rim's marks of the skyline rows; a row drawn from a model (P2-1032) takes its mesh from `models` (read by
+ * sources/rimsources.ts readRimModels). */
+export function rimMarks(rows: readonly SkylineRow[], models: Readonly<Record<string, RimModel>> = {}): RimMarkIn[] {
+  return rows.map((r) => ({ id: r.id, name: r.name, real: realKm(r.position.lat, r.position.lon), drawnBy: r.drawn_by, silhouette: r.silhouette, heightM: r.height_m, model: models[r.id] }));
 }
 
 /** True for a real km point inside a rim mark's silhouette circle: the band leaves its footprints to the rim. */

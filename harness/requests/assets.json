@@ -7590,6 +7590,30 @@
       "priority": 2,
       "batch": "B-people crowd",
       "created": "2026-11-28T00:49:32.721Z"
+    },
+    {
+      "id": "model_lotus_temple_skyline",
+      "kind": "model",
+      "intent": "The Lotus Temple (Bahai House of Worship, Delhi) as a far skyline mark: the CC-BY Sketchfab model 649bfec6c496428f881645b8437c5b9e (Lotus Temple by apitybreed, 9,620 faces) to replace the Blender rebuild tools/bake/lod/models/lotus_temple.glb (P2-1032)",
+      "prompt": "1. Sign in to sketchfab.com. 2. Open https://sketchfab.com/3d-models/lotus-temple-649bfec6c496428f881645b8437c5b9e and check the licence still says CC Attribution. 3. Download the glTF (.glb) and upload it on this card. 4. Nothing else: the build cuts it to 2,000 triangles in Blender and writes its credits line.",
+      "generate": "rigged .glb, humanoid skeleton, up to 25000 triangles and 3 materials",
+      "target": {
+        "out": "models/model_lotus_temple_skyline.glb",
+        "maxTriangles": 25000,
+        "maxMaterials": 3
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "flat",
+        "scale": 1
+      },
+      "used_by": [
+        "P2-1032",
+        "P2-1037"
+      ],
+      "priority": 3,
+      "batch": null,
+      "created": "2026-12-08T01:45:14.965Z"
     }
   ]
 }

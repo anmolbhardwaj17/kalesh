@@ -6,10 +6,10 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { geoToWorld } from '../../geo/projection.ts';
 import { emptyMesh } from './farlod.ts';
-import { ALPHA_WINDOWS, FOOT_SINK_M, GROUND_FLOOR_KM, GROUND_LEVELS_KM, GROUND_SINK_M, GROUND_STEP_DEG, GROUND_TO_KM, MAX_TRIS, RIM_IN_KM, RIM_OUT_KM, bearingDeg, bearingDiff, buildRim, edgeAlongKm, markPlace, partTops, prism, rimDepthKm, rimGroundY, rimPlace } from './rim.ts';
+import { ALPHA_WINDOWS, FOOT_SINK_M, GROUND_FLOOR_KM, GROUND_LEVELS_KM, GROUND_SINK_M, GROUND_STEP_DEG, GROUND_TO_KM, MAX_TRIS, RIM_IN_KM, RIM_OUT_KM, bearingDeg, bearingDiff, buildRim, edgeAlongKm, markPlace, partTops, prism, placeModel, rimDepthKm, rimGroundY, rimPlace } from './rim.ts';
 import type { RimContext, RimFeatureIn } from './rim.ts';
 import { INDIA_GATE_REAL } from './rimbake.ts';
-import { readBakedRim, readLandmarkList } from '../sources/rimsources.ts';
+import { readBakedRim, readGlbModel, readLandmarkList, readRimModels } from '../sources/rimsources.ts';
 
 type P2 = [number, number];
 const ROOT = path.resolve(import.meta.dirname, '..', '..', '..');
@@ -120,6 +120,59 @@ describe('rim mesh', () => {
     expect(onFloor).toBeGreaterThan(0);
     expect(rimGroundY(c, 0, -(5 + GROUND_TO_KM) * 1000)).toBeCloseTo(fall(0, -(5 + GROUND_TO_KM) * 1000) - GROUND_SINK_M, 6);
     expect(rimGroundY(c, 0, -(5 + GROUND_FLOOR_KM + 1) * 1000)).toBeCloseTo(c.floorY - 2, 6);
+  });
+});
+
+describe('model marks (P2-1032)', () => {
+  // a one-triangle model: counter-clockwise from above in glTF (x east, z south) is clockwise in the world's x, -z
+  const tri = { pos: [0, 0, 0, 10, 0, 0, 0, 20, -10], nrm: [0, 1, 0, 0, 1, 0, 0, 1, 0], rgb: [230, 226, 216, 230, 226, 216, 230, 226, 216], idx: [0, 1, 2] };
+
+  it('places a model unturned at its world point, its foot on the ground, the faces turned for Godot', () => {
+    const m = emptyMesh();
+    const r = placeModel(m, tri, 1000, -2000, 210, [0, 200, 0]);
+    expect(r).toEqual({ tris: 1, top: 20 });
+    expect(m.pos.slice(0, 3)).toEqual([1000, 10, -2000]);
+    // north is -Z: the model's z -10 (north) lands 10 m north of the point
+    expect(m.pos.slice(6, 9)).toEqual([1000, 30, -2010]);
+    expect(m.idx).toEqual([0, 2, 1]);
+    expect(m.col.slice(0, 4)).toEqual([230, 226, 216, 128]);
+    // a foot under 0 (the podium's skirt) runs down to skirtY
+    const m2 = emptyMesh();
+    placeModel(m2, { ...tri, pos: [0, -4, 0, 10, 0, 0, 0, 20, -10] }, 0, 0, 210, [0, 0, 0], 180);
+    expect([m2.pos[1], m2.pos[4], m2.pos[7]]).toEqual([180, 210, 230]);
+  });
+
+  it('draws a model mark once at its real bearing, its height the model top', () => {
+    const c = ctx();
+    const r = buildRim(c, [], [{ id: 'k', name: 'K', real: [3, 9], drawnBy: 'rim', silhouette: { from: 'model', withinM: 45, model: 'k.glb' }, heightM: 20, model: tri }], null, [0, 180, 0]);
+    expect(r.marks[0]).toMatchObject({ parts: 1, tris: 1, drawnM: 20 });
+    expect(Math.abs(r.marks[0]?.errDeg ?? 9)).toBeLessThan(1e-6);
+    // a model mark with no model read is not drawn (no lump in its place)
+    const r2 = buildRim(c, [], [{ id: 'k', name: 'K', real: [3, 9], drawnBy: 'rim', silhouette: { from: 'model', withinM: 45, model: 'k.glb' }, heightM: 20 }], null, [0, 180, 0]);
+    expect(r2.marks[0]).toMatchObject({ parts: 0, tris: 0, drawnM: null });
+  });
+
+  it('reads the skyline models: the Lotus Temple of 27 petals and the Pitampura tower, each 2,000 triangles or less at the cited height', () => {
+    const rows = readLandmarkList(ROOT).skyline;
+    const models = readRimModels(ROOT, rows);
+    for (const id of ['lotus_temple', 'pitampura_tv_tower']) {
+      const row = rows.find((r) => r.id === id);
+      const mdl = models[id];
+      expect(row?.drawn_by, id).toBe('rim');
+      expect(mdl, id).toBeDefined();
+      const tris = (mdl?.idx.length ?? 0) / 3;
+      let top = -Infinity, minX = Infinity, maxX = -Infinity;
+      for (let i = 0; i < (mdl?.pos.length ?? 0); i += 3) { top = Math.max(top, mdl?.pos[i + 1] as number); minX = Math.min(minX, mdl?.pos[i] as number); maxX = Math.max(maxX, mdl?.pos[i] as number); }
+      console.log(`P2-1032 model ${id}: ${tris} triangles, top ${top.toFixed(2)} m (cited ${row?.height_m} m), ${(maxX - minX).toFixed(1)} m across`);
+      expect(tris, id).toBeLessThanOrEqual(2000);
+      expect(Math.abs(top - (row?.height_m as number)) / (row?.height_m as number), id).toBeLessThanOrEqual(0.02);
+      expect(mdl?.rgb.length, id).toBe(mdl?.pos.length);
+    }
+    // the Lotus Temple's plan: about 70 m across (Structurae), the podium inside 80 m
+    const lotus = readGlbModel(path.join(ROOT, 'tools/bake/lod/models/lotus_temple.glb'));
+    const xs = lotus.pos.filter((_, i) => i % 3 === 0);
+    expect(Math.max(...xs) - Math.min(...xs)).toBeGreaterThan(60);
+    expect(Math.max(...xs) - Math.min(...xs)).toBeLessThan(82);
   });
 });
 

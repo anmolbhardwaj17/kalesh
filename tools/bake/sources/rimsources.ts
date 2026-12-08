@@ -93,9 +93,79 @@ export interface SkylineRow {
   height_source: string;
   drawn_by: 'rim' | 'infra' | 'none';
   drawn_height_m?: number;
-  silhouette?: { from: 'parts' | 'buildings'; withinM: number; fallbackM?: number };
+  /** parts, buildings: the OSM footprints raised; model (P2-1032): a sourced or Blender-made mesh, `model` its glb */
+  silhouette?: { from: 'parts' | 'buildings' | 'model'; withinM: number; fallbackM?: number; model?: string };
   seen_from: string;
   registry?: string;
+}
+
+/** A far mark's mesh (P2-1032): glTF space (x east, y up, z south, metres from the model's origin at its foot),
+ * counter-clockwise front faces, the paint as raw sRGB bytes per vertex. */
+export interface RimModel {
+  file: string;
+  pos: number[];
+  nrm: number[];
+  rgb: number[];
+  idx: number[];
+}
+
+/** Reads a glb's triangles (every primitive of every mesh, float positions and normals, COLOR_0 as normalized
+ * unsigned shorts or bytes or floats, u16 or u32 indices; no node transforms, no compression: the Blender model
+ * scripts' export). */
+export function readGlbModel(file: string): RimModel {
+  const b: Buffer = Buffer.from(fs.readFileSync(file));
+  if (b.readUInt32LE(0) !== 0x46546c67) throw new Error(`${file}: not a glb`);
+  const jl = b.readUInt32LE(12);
+  const j = JSON.parse(b.subarray(20, 20 + jl).toString('utf8')) as {
+    meshes: { primitives: { attributes: Record<string, number>; indices?: number; mode?: number }[] }[];
+    accessors: { bufferView: number; byteOffset?: number; componentType: number; count: number; type: string; normalized?: boolean }[];
+    bufferViews: { byteOffset?: number; byteStride?: number }[];
+  };
+  const bin = 20 + jl + 8;
+  const sizes: Record<string, number> = { SCALAR: 1, VEC3: 3, VEC4: 4 };
+  const read = (ai: number): number[] => {
+    const a = j.accessors[ai]!;
+    const bv = j.bufferViews[a.bufferView]!;
+    const n = sizes[a.type] ?? 1;
+    const cs = a.componentType === 5126 || a.componentType === 5125 ? 4 : a.componentType === 5123 ? 2 : 1;
+    const stride = bv.byteStride ?? n * cs;
+    const o0 = bin + (bv.byteOffset ?? 0) + (a.byteOffset ?? 0);
+    const out: number[] = [];
+    for (let i = 0; i < a.count; i++) {
+      for (let k = 0; k < n; k++) {
+        const o = o0 + i * stride + k * cs;
+        const v = a.componentType === 5126 ? b.readFloatLE(o) : a.componentType === 5125 ? b.readUInt32LE(o) : a.componentType === 5123 ? b.readUInt16LE(o) : b.readUInt8(o);
+        out.push(a.normalized ? v / (a.componentType === 5123 ? 65535 : 255) : v);
+      }
+    }
+    return out;
+  };
+  const m: RimModel = { file, pos: [], nrm: [], rgb: [], idx: [] };
+  for (const mesh of j.meshes) {
+    for (const pr of mesh.primitives) {
+      if ((pr.mode ?? 4) !== 4 || pr.indices === undefined || pr.attributes.POSITION === undefined) continue;
+      const base = m.pos.length / 3;
+      const pos = read(pr.attributes.POSITION);
+      const nrm = pr.attributes.NORMAL !== undefined ? read(pr.attributes.NORMAL) : pos.map(() => 0);
+      const col = pr.attributes.COLOR_0 !== undefined ? read(pr.attributes.COLOR_0) : [];
+      const cn = col.length / (pos.length / 3) || 0;
+      m.pos.push(...pos);
+      m.nrm.push(...nrm);
+      for (let i = 0; i < pos.length / 3; i++) for (let k = 0; k < 3; k++) m.rgb.push(Math.round(Math.min(1, Math.max(0, cn ? (col[i * cn + k] as number) : 0.8)) * 255));
+      for (const i of read(pr.indices)) m.idx.push(base + i);
+    }
+  }
+  return m;
+}
+
+/** The models of the skyline rows drawn from a model (silhouette.from model), by mark id. */
+export function readRimModels(root: string, rows: readonly SkylineRow[]): Record<string, RimModel> {
+  const out: Record<string, RimModel> = {};
+  for (const r of rows) {
+    if (r.silhouette?.from !== 'model' || !r.silhouette.model) continue;
+    out[r.id] = readGlbModel(path.join(root, r.silhouette.model));
+  }
+  return out;
 }
 
 /** The landmark list (harness/data/landmark_list.json): its landmark ids and its skyline marks. */

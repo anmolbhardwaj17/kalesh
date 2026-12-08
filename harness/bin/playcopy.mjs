@@ -29,6 +29,7 @@
 // P2-553: a copy also gets the composite city (game/world/tiles_city/, made from the two sets the commit names) and the
 // far meshes (<set>/lod/) from the tile source, and the baked store (game/world/baked/lib/, so the first run builds nothing in
 // script); without the composite the copy's city streams the pilot alone.
+// P2-1029: a new copy's boot stores are warmed once off screen (warmstores.mjs, heavy lock); --no-warm skips it.
 // Options: --force (rebuild a commit that already has a copy), --keep N (copies kept, default 3), --stale-frame (a complete
 // frame set whose bake hash the commit does not name yet is cloned anyway and marked STALE, for a play before the next
 // merge; never for verification), --tiles-from <checkout> (take the tile sets from that checkout, P2-484). KALESH_PLAY_PARK=1 keeps the --play window off screen (harness proofs only).
@@ -376,7 +377,7 @@ async function checkGrey(copy, { shot = null, quitAfter = 6000 } = {}) {
 
 // P2-645: printed by --help and by a flag nobody knows (exit 2); the full list is the header of this file.
 export const USAGE = [
-  'Usage: node harness/bin/playcopy.mjs [<commit> | --verified] [--force] [--keep N] [--stale-frame] [--tiles-from <checkout>] [--grey]',
+  'Usage: node harness/bin/playcopy.mjs [<commit> | --verified] [--force] [--keep N] [--stale-frame] [--tiles-from <checkout>] [--grey] [--no-warm]',
   '       node harness/bin/playcopy.mjs --play [engine args] | --status | --check-grey [--shot <png>] | --check-city [--dir <checkout>] [--shot <png>] [--at x,z] | --help',
   '  builds a play copy of a commit (default HEAD; --verified: the newest verified one) with its tile sets, the frame planting',
   '  (tiles_frame/veg/, printed as "frame planting: copied (<n> tiles)", or a warning naming npm run vegetation:frame), the frame masses',
@@ -413,6 +414,7 @@ async function main() {
   const wantPlay = flag('--play');
   const force = flag('--force');
   const staleFrame = flag('--stale-frame');
+  const noWarm = flag('--no-warm');
   // P2-484: take the tile sets from another checkout (a worktree whose bake matches the commit) when the main checkout
   // holds a task's bake
   const tilesFromOpt = opt('--tiles-from', null);
@@ -459,6 +461,12 @@ async function main() {
     if (!have) {
       await buildCopy(sha, dest, { staleFrame, tilesFrom });
       console.log(`built ${sha} in ${((Date.now() - t0) / 1000).toFixed(0)} s`);
+      // P2-1029: the boot stores the copy's game writes itself (wear plans keyed on the world code, room images, any stale
+      // library) are written once off screen now, so the owner's first boot of the copy does not pay them
+      if (!noWarm) {
+        try { console.log((await (await import('./warmstores.mjs')).warmStores(dest)).line); }
+        catch (e) { console.log(`WARM FAILED: ${String(e.message || e).split('\n')[0]}`); }
+      }
     }
     // Current first, then the older ones; drop copies past `keep`.
     // P2-206: the frame set of the copy (grey test). A kept copy that lacks it gets it now.

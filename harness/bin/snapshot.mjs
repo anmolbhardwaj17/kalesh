@@ -9,8 +9,11 @@
 // P2-306: the gitignored test inputs (data/pilot*, data/ual, the other data/ folders, harness/reports/map without its
 // pictures) are cloned from the main checkout too (snapinputs.mjs), so npm test in the snapshot runs the same tests as
 // in the main checkout; the last line says whether the builder's quick run covers the snapshot (freshreport --tree).
+// P2-1029: after the import the boot stores are warmed (warmstores.mjs: the offline libraries step, then one boot off screen
+// at each warm place until the wear marks have settled, heavy lock), so the first quick run of a fresh snapshot after a
+// world code change does not pay the stores' rebuild and the cold cloned files in its load times; --no-warm skips it.
 // Snapshot the builder's commit before any score, rule or merge commit lands on top of it.
-// Usage: node harness/bin/snapshot.mjs [<commit>] [--name verify2]   (--name: a second snapshot folder for the lane 2 verifier)
+// Usage: node harness/bin/snapshot.mjs [<commit>] [--name verify2] [--no-warm]   (--name: a second snapshot folder for the lane 2 verifier)
 import fs from 'node:fs';
 import path from 'node:path';
 import { execSync, spawnSync } from 'node:child_process';
@@ -19,18 +22,20 @@ import { provideTiles, provideComposite, provideLod, provideVeg, vegLine, provid
 import { provideInputs } from './snapinputs.mjs';
 import { provideDress } from './snapdress.mjs';
 
-const USAGE = 'Usage: node harness/bin/snapshot.mjs [<commit>] [--name <folder>]   (default HEAD into .worktrees/verify; --name verify2 for the lane 2 verifier)';
+const USAGE = 'Usage: node harness/bin/snapshot.mjs [<commit>] [--name <folder>] [--no-warm]   (default HEAD into .worktrees/verify; --name verify2 for the lane 2 verifier; --no-warm: no boot stores warm-up, P2-1029)';
 const sh = (c, cwd = ROOT) => execSync(c, { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
 const argv = process.argv.slice(2);
 if (argv.includes('--help') || argv.includes('-h')) { console.log(USAGE); process.exit(0); }
 let name = 'verify';
+let warm = true;
 const pos = [];
 for (let i = 0; i < argv.length; i++) {
   const a = argv[i];
   if (a === '--name') {
     name = argv[++i];
     if (!name || name.startsWith('-') || !/^[\w.-]+$/.test(name)) { console.error(`snapshot: --name needs a folder name\n${USAGE}`); process.exit(2); }
-  } else if (a.startsWith('-')) { console.error(`snapshot: unknown flag ${a}\n${USAGE}`); process.exit(2); }
+  } else if (a === '--no-warm') warm = false;
+  else if (a.startsWith('-')) { console.error(`snapshot: unknown flag ${a}\n${USAGE}`); process.exit(2); }
   else pos.push(a);
 }
 if (pos.length > 1) { console.error(`snapshot: one commit at most (got ${pos.join(' ')})\n${USAGE}`); process.exit(2); }
@@ -77,6 +82,12 @@ console.log(`test inputs: ${inputs.map((i) => (i.status === 'missing' ? `${i.pat
 let imp = 'ok';
 try { execSync('node harness/bin/godot.mjs check', { cwd: WT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }); }
 catch (e) { imp = 'FAILED'; process.stdout.write(String(e.stdout || '') + String(e.stderr || '')); }
+// P2-1029: warm the boot stores the game writes itself (wear plans keyed on the world code, libraries, room images) and the
+// cloned files, once, before any check boots the snapshot; a failed warm-up is printed, never a stop.
+if (warm && imp === 'ok') {
+  try { console.log((await (await import('./warmstores.mjs')).warmStores(WT)).line); }
+  catch (e) { console.log(`WARM FAILED: ${String(e.message || e).split('\n')[0]}`); }
+}
 // Does the builder's quick run in the main checkout cover this tree (lib.mjs treeHash; score and state files left out)?
 const fresh = spawnSync(process.execPath, [path.join(WT, 'harness', 'bin', 'freshreport.mjs'), '--tree', ROOT], { cwd: WT, encoding: 'utf8', env: { ...process.env, HARNESS_ROOT: WT } });
 const freshLine = String(fresh.stdout || '').split('\n').find((l) => /^(FRESH|STALE)/.test(l));
