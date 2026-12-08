@@ -278,7 +278,7 @@ static var _hole := {}
 
 
 ## (P2-1028) physics rays for a script's camera pose: each [ax, ay, az, bx, by, bz] (world metres) answers
-## [hit (0 or 1), distance from a, hit x, y, z] against every collider; read only.
+## [hit (0 or 1), distance from a, hit x, y, z] against every collider (or the mask of a seventh number); read only.
 static func _rays(city: Node, list: Array) -> Dictionary:
 	var space: PhysicsDirectSpaceState3D = (city as Node3D).get_world_3d().direct_space_state
 	var out := []
@@ -286,7 +286,8 @@ static func _rays(city: Node, list: Array) -> Dictionary:
 		var q: Array = r as Array
 		var a := Vector3(float(q[0]), float(q[1]), float(q[2]))
 		var b := Vector3(float(q[3]), float(q[4]), float(q[5]))
-		var hit := space.intersect_ray(PhysicsRayQueryParameters3D.create(a, b))
+		# (P2-1035) a seventh number is the collision mask (1: the world's colliders, never a vehicle body)
+		var hit := space.intersect_ray(PhysicsRayQueryParameters3D.create(a, b, int(q[6]) if q.size() > 6 else 0xFFFFFFFF))
 		if hit.is_empty():
 			out.append([0, -1.0, 0.0, 0.0, 0.0])
 		else:
@@ -400,6 +401,7 @@ static func _skyhole(city: Node, step: String, dump: String = "", min_blob: int 
 			# min_blob or more; a hole in the world is a patch, a speck of 1 to 4 pixels on a near edge is the raster)
 			var largest := 0
 			var patch := 0
+			var patches := []
 			if min_blob > 0:
 				var seen := PackedByteArray()
 				seen.resize(w * h)
@@ -428,6 +430,15 @@ static func _skyhole(city: Node, step: String, dump: String = "", min_blob: int 
 					largest = maxi(largest, n)
 					if n >= min_blob:
 						patch += n
+						# (P2-1035) what lies behind a patch: a world ray (mask 1) from the camera through its first pixel
+						if patches.size() < 8:
+							var vs := vp.get_visible_rect().size
+							var sp := Vector2((float(i0 % w) + 0.5) * vs.x / float(w), (float(i0 / w) + 0.5) * vs.y / float(h))
+							var o := cam.project_ray_origin(sp)
+							var q := PhysicsRayQueryParameters3D.create(o, o + cam.project_ray_normal(sp) * 6000.0, 1)
+							var hit := (city as Node3D).get_world_3d().direct_space_state.intersect_ray(q)
+							var hp: Vector3 = hit.position if not hit.is_empty() else Vector3.ZERO
+							patches.append([i0 % w, i0 / w, n, 0 if hit.is_empty() else 1, snappedf(o.distance_to(hp), 0.1) if not hit.is_empty() else -1.0, snappedf(hp.x, 0.1), snappedf(hp.y, 0.1), snappedf(hp.z, 0.1)])
 			# (P2-1028) {dump: absolute png path}: the white frame with the counted pixels in magenta, the moved and
 			# lone ones in cyan and the horizon row in red, to name the source of a count
 			if dump != "":
@@ -442,7 +453,7 @@ static func _skyhole(city: Node, step: String, dump: String = "", min_blob: int 
 				img.save_png(dump)
 			return {"ok": true, "result": {"below": below, "moved": moved, "lone": lone, "largest": largest, "patch": patch, "rows": rows.size(), "firstRow": rows.keys().min() if not rows.is_empty() else -1,
 				"horizonY": snappedf(hy, 0.1), "width": w, "height": h, "worstColumn": [worst, cols[worst] if w > 0 else 0],
-				"camera": [snappedf(cam.global_position.x, 0.1), snappedf(cam.global_position.y, 0.1), snappedf(cam.global_position.z, 0.1)], "far": cam.far}}
+				"camera": [snappedf(cam.global_position.x, 0.1), snappedf(cam.global_position.y, 0.1), snappedf(cam.global_position.z, 0.1)], "far": cam.far, "patches": patches}}
 	return {"ok": false, "error": "city(lod, skyhole): step a, b or read"}
 
 

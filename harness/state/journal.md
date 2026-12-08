@@ -3028,3 +3028,11 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-08 11:57 [P2-1047] added: K2 window bay round 2: wall tone patches across the face, soot and damp under the chhajja, rusty grille, glazing with a curtain and night glow, an AC box (type prop)
 - 2026-12-08 11:57 [P2-1047] tagged: lane blender, look auto
 - 2026-12-08 11:57 [P2-966] partial: Reader blocks at 10 m: the wall is one flat even cream where k2_kit_04 fronts are patchy; not taken in. Forced: the blender lane's chain is open (follow-up P2-1047, lane blender)
+- 2026-12-08 11:57 [P2-1047] start (attempt 1): K2 window bay round 2: wall tone patches across the face, soot and damp under the chhajja, rusty grille, glazing with a curtain and night glow, an AC box
+- 2026-12-08 12:09 [P2-1048] added: Sky specks below the horizon in far_ring_edge: a read-only root-cause check before any third fix (type bug)
+- 2026-12-08 12:09 [P2-1048] tagged: lane world, look auto
+- 2026-12-08 12:17 [P2-1035] partial: far_ring_edge still red (exit_x3 car 14 px; rays through each patch hit solid geometry, not holes); the rail bed change was set aside. Second round on the sky count: root-cause check P2-1048 at priority 3. Forced: the world lane chain is open (follow-up P2-1048, lane world)
+- 2026-12-08 12:20 [P2-1033] start (attempt 1): Backdrop band ground: no hard colour step at the map end and no empty plains past exit_x3, exit_x4, edge_civil_lines, edge_east_bund
+- 2026-12-08 12:52 mentor message mmxedfwnu handled (triage answer): Today: 20 PRs merged (585 to 605). Lotus Temple, Qutub, Humayun's Tomb and Akshardham on the skyline; Yamuna as water outside the centre; median lamps with straight arms city-wide; Delhi wire mass on Paharganj behind a flag; first building kit piece approved. Running: map edge ground, window bay tests.
+- 2026-12-08 12:56 replan RP-183 from note mmxedk0d9: applied: VERIFY.md Look-dev reader: a finish row against WD2 or GTA V quality in every reader list (PR 606); lotus download request dropped
+- 2026-12-08 12:56 mentor message mmxedk0d9 handled (triage direction): Done. Every look-dev reader now judges two bars: Delhi enough against the photo, and finished enough against Watch Dogs 2 quality (not its look); a finish fault blocks like any other (VERIFY.md, PR 606). Lotus Temple stays the rebuild; the download card is dropped.
