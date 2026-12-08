@@ -29,7 +29,11 @@
       ],
       "msg": "mmwgu504p",
       "added": "2026-11-14T20:05:25.000Z",
-      "kept": null
+      "kept": {
+        "at": "2026-12-08T20:54:41.727Z",
+        "note": "Replaced by the flow reset (decisions.md 2026-12-09 \"Flow reset: foundation first, build fast\"; owner 9 Dec: \"keep things to refine for later but continue work and build faster\")",
+        "forced": false
+      }
     },
     {
       "id": "PR-4",
