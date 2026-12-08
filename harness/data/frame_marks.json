@@ -1,0 +1,104 @@
+{
+  "_doc": "Far landmark stand-ins of the frame stage (P2-476, STAGE4_GREY_TEST.md 'Landmarks'): registry rows for landmarks that stand inside the whole map's frame but outside the pilot. Each row: the real place (lat, lon and its source), a cited height, the footprint (radius or OSM rings), the Blender script that builds its model (tools/assets/blender_models/<model>.py, levels <id>_LOD0 and <id>_far) and the far silhouette of the pilot file it replaces (`replaces`, left out of the far list so nothing draws twice). node tools/bake/sources/framemarks.ts carries each through the layout warp (harness/design/map/roads/warp.json) onto the frame ground and writes game/data/frame_marks.json. `left_out` lists the landmarks of the task with no stand-in yet and the search that found no model or no facts to build one from (owner 2026-12-08 after the Lotus Temple: no lump ships).",
+  "marks": [
+    {
+      "id": "qutub_minar",
+      "name": "Qutb Minar",
+      "tier": "signature",
+      "worship": false,
+      "position": {
+        "lat": 28.5244186,
+        "lon": 77.1854504,
+        "from": "OSM way/369140381 (historic=monument, height 72.5, wikidata Q187635): the minar's own round footprint, its centroid; 14.3 m across, the base diameter en.wikipedia gives (14.32 m)"
+      },
+      "height_m": 72.5,
+      "height_source": "OSM way/369140381 height=72.5; en.wikipedia 'Qutb Minar' rev 1383714819 infobox 72.5 m (registry edit lm_0005)",
+      "footprint": {
+        "radius_m": 7.16,
+        "from": "en.wikipedia base diameter 14.32 m; OSM way/369140381 measures 14.2 m"
+      },
+      "model": "qutub_minar",
+      "replaces": "qutub_minar",
+      "views": [
+        {
+          "id": "aurobindo_end",
+          "note": "Aurobindo Marg ends on Qutub Minar (STAGE1_OVERVIEW.md compass line 6)"
+        }
+      ]
+    }
+  ],
+  "left_out": [
+    {
+      "id": "cyber_city_towers",
+      "name": "DLF Cyber City towers",
+      "tier": "signature",
+      "worship": false,
+      "position": {
+        "lat": 28.4935,
+        "lon": 77.093,
+        "from": "the middle of the four OSM towers below"
+      },
+      "towers": [
+        {
+          "osm": "way/121362984",
+          "name": "DLF Gateway Tower",
+          "height_m": 60,
+          "height_source": "OSM height=60 (16 levels)"
+        },
+        {
+          "osm": "way/143049064",
+          "name": "DLF Building 5 (Epitome)",
+          "levels": 22,
+          "height_source": "OSM building:levels=22 at 3.75 m a storey"
+        },
+        {
+          "osm": "way/225718573",
+          "name": "DLF Building 14",
+          "levels": 17,
+          "height_source": "OSM building:levels=17 at 3.75 m a storey"
+        },
+        {
+          "osm": "way/318947538",
+          "name": "DLF Building 6",
+          "levels": 15,
+          "height_source": "OSM building:levels=15 at 3.75 m a storey"
+        }
+      ],
+      "storey_m": 3.75,
+      "footprint": {
+        "from": "the OSM building rings of the towers (data/frame/derived/rim_osm.geojsonseq)"
+      },
+      "model": "cyber_city_towers",
+      "replaces": null,
+      "views": [
+        {
+          "id": "nh48_cyber",
+          "note": "NH-48 runs at the Cyber City towers (STAGE1_OVERVIEW.md compass line 7)"
+        }
+      ],
+      "why": "Built and shot in P2-476 (tools/assets/blender_models/cyber_city_towers.py from these OSM rings, 5,604 triangles near, 220 far) and taken out again: the frame masses (P2-475) already stand generic towers of 60 to 90 m over the same lots, so the four OSM towers stood inside them and read as more of the same grey prisms from NH-48. Comes back when masses.mjs keeps off frame mark footprints (pads from game/data/frame_marks.json) and the glass and crown read in the look."
+    },
+    {
+      "id": "hanuman_statue",
+      "name": "Sankat Mochan Dham Hanuman statue, Jhandewalan",
+      "position": {
+        "lat": 28.64486,
+        "lon": 77.19791,
+        "from": "en.wikipedia 'List of tallest Hindu deity statues' (33 m, 108 ft, Karol Bagh); bhaktibharat.com gives 28.64497, 77.19801"
+      },
+      "height_m": 33,
+      "why": "A deity figure cannot be a box or a lathe, and a rough figure breaks the respect rule. Searched 2026-12-08: OSM has no object for it (rim_box extract, Jhandewalan within 200 m: artwork nodes are the Jhandewalan Extension Park statue and Ambedkar); no CC0 or CC-BY model downloadable without the owner's Sketchfab account; Poly Haven has no statues of deities. Needs a sourced model or a Blender sculpt in the Blender lane, judged on look-dev first."
+    },
+    {
+      "id": "t3_control_tower",
+      "name": "IGI air traffic control tower (102 m)",
+      "position": {
+        "lat": null,
+        "lon": null,
+        "from": "no cited place: the 2016 to 2020 reports (Business Standard 2016-07-27, Indian Infrastructure 2016-08-01, Zee Business 2020) give 102 m and 'adjacent to the present ATC tower' only; OSM's airport extract has the Air Traffic Services building (way/103173012, 3 levels) and no tower"
+      },
+      "height_m": 102,
+      "why": "No cited position and no photo-checked shape yet: a guessed place or a guessed crown would be the lump the owner rejected. Needs its place from a dated aerial or a cited coordinate and its form from dated photos."
+    }
+  ]
+}

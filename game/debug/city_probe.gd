@@ -169,6 +169,17 @@ func hook(a: Array) -> Dictionary:
 			if o.get("hazeAt") is Array:
 				rep["haze"] = city.landmarks.haze_report(o.hazeAt)
 			return {"ok": true, "result": rep}
+		"framemarks":
+			# (P2-476) the frame's far landmark stand-ins and the far silhouettes still drawn, from the camera or {at: [x, z]}
+			var cam3 := get_viewport().get_camera_3d()
+			var eye3: Variant = cam3.global_position if cam3 != null else null
+			if o.get("at") is Array and (o.at as Array).size() >= 3:
+				eye3 = Vector3(float(o.at[0]), float(o.at[1]), float(o.at[2]))
+			var fm: Node = city.get("frame_marks")
+			var silh := []
+			for mi: Node3D in city.landmarks.far_nodes:
+				silh.append(str(mi.get_meta("landmark", "")))
+			return {"ok": true, "result": {"marks": fm.report(eye3) if fm != null else {}, "farSilhouettes": silh}}
 		"geo":
 			var out := []
 			for p: Variant in o.get("places", []):

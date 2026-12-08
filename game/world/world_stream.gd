@@ -42,6 +42,7 @@ const LifeSystems := preload("res://world/life_systems.gd")
 const RingPlan := preload("res://world/streaming/ring_plan.gd")
 const FarRing := preload("res://world/systems/far_ring.gd")
 const FarRim := preload("res://world/lod/far_rim.gd")
+const FrameMarks := preload("res://world/landmarks/frame_marks.gd")
 const RiverSheet := preload("res://world/systems/river_sheet.gd")
 const RoadStuds := preload("res://world/systems/road_studs.gd")
 const StudDraw := preload("res://render/road_stud_draw.gd")
@@ -79,6 +80,7 @@ var beacons: Node3D = null  ## the aviation lamps (P2-442, render/beacons.gd); n
 var buildings: RefCounted = null
 ## The parts kit landmarks and the far silhouettes (game/world/systems/landmarks.gd, P2-007).
 var landmarks: Node3D = null
+var frame_marks: Node3D = null  ## the far landmark stand-ins of the frame (P2-476, landmarks/frame_marks.gd)
 ## Road access for the player's vehicle (game/world/access_watch.gd, P2-045): the access_violation events.
 var access: Node = null
 ## The traffic stand-in (game/ai/traffic.gd, P2-045), off until the debug hook traffic('start').
@@ -198,6 +200,14 @@ func setup(dir: String, build_landmarks := true) -> bool:
 	# (P2-1021) the skyline marks of the rim: drawn once, at their real bearing (far_rim.gd)
 	var rim_marks := FarRim.marks(str(index.composite_hash), off.split(","))
 	FarRim.drop_far_when_ready(landmarks, rim_marks)
+	# (P2-476) the far landmark stand-ins of the frame (frame_marks.gd), each taking its pilot far silhouette out
+	frame_marks = FrameMarks.new()
+	frame_marks.setup(str(index.composite_hash), off.split(","), landmarks)
+	if frame_marks.marks.is_empty():  # not the composite city (the test block, the pilot): no node at all
+		frame_marks.free()
+		frame_marks = null
+	else:
+		add_child(frame_marks)
 	FarRim.place_infra(index.infra_skyline, rim_marks)
 	StreamCore.BootProfile.part("landmarks")
 	if infra != null and build_landmarks:
