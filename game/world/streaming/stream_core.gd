@@ -305,6 +305,10 @@ func unload_all() -> void:
 			if e.parts.has(sys.id):
 				while not sys.dispose(e.view, e.parts[sys.id]):
 					pass
+	# (P2-1063) a system that keeps nodes or work past its tiles (mass_pieces.gd's node pool) lets them go now
+	for sys: Object in systems:
+		if sys.has_method("release"):
+			sys.release()
 	tiles.clear()
 	_plan_dirty = true
 	_ready_dirty = true

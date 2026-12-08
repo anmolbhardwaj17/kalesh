@@ -152,6 +152,38 @@ func test_lay_groups_build_multimeshes_by_source_and_cell() -> void:
 	t.ok(int(laid.stats.unlaid) == 0, "a blockout family leaves no bay without a source")
 
 
+## (P2-1063) attach shows a group on a node, dispose hides the node in the pool and hands its MultiMesh to a worker,
+## the next groups reuse the pooled nodes: no node is made or freed once the pool holds one; release frees the pool
+func test_pool_reuses_nodes() -> void:
+	var lib := Library.new(false)
+	var laid := Recipe.lay([_rec(1), _rec(2)], ["K1", "K2", "K3"], {"K2": _row(), "K3": _row()}, Recipe.kit_types(), {}, 1)
+	var root := Node3D.new()
+	tree.root.add_child(root)
+	var sys := MassPieces.new(root, null)
+	var tile := {"key": Vector2i(3, 4), "origin": Vector3(750.0, 0.0, 1000.0)}
+	var groups := MassPieces.build(laid.groups, lib, {})
+	var part := {"groups": groups, "nodes": [], "at": 0, "kits": [], "stats": {}, "n": 0, "ensured": true}
+	while not sys.attach(tile, part):
+		pass
+	var made: int = sys.made_nodes
+	t.ok(made == groups.size() and root.get_child_count() == made, "one node a group (%d)" % made)
+	var first := root.get_child(0) as MultiMeshInstance3D
+	t.ok(first.multimesh != null and first.multimesh.instance_count > 0 and first.visible and first.position == tile.origin, "a node draws its group at the tile")
+	while not sys.dispose(tile, part):
+		pass
+	t.ok(sys._pool.size() == made and root.get_child_count() == made and not first.visible and first.multimesh == null and not first.has_meta("module"), "dispose hides every node in the pool, none freed")
+	var again := {"groups": MassPieces.build(laid.groups, lib, {}), "nodes": [], "at": 0, "kits": [], "stats": {}, "n": 0, "ensured": true}
+	while not sys.attach(tile, again):
+		pass
+	t.ok(int(sys.made_nodes) == made and int(sys.reused) == made and sys._pool.is_empty() and root.get_child_count() == made, "the next groups reuse every pooled node (%d reused)" % int(sys.reused))
+	t.ok((sys.steps.dispose as Array)[0] == made, "one dispose step a node (%d)" % int((sys.steps.dispose as Array)[0]))
+	while not sys.dispose(tile, again):
+		pass
+	sys.release()
+	t.ok(root.get_children().all(func(n: Node) -> bool: return n.is_queued_for_deletion()) and sys._pool.is_empty() and sys._dead_count() == 0, "release frees the pool and drops the dead MultiMeshes")
+	root.free()
+
+
 func test_game_rows_follow_families_json() -> void:
 	var rows := Recipe.load_rows()
 	t.ok(rows.size() == 9, "nine family rows in game/data/kit_families.json (got %d)" % rows.size())
