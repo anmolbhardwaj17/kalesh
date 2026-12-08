@@ -9,7 +9,7 @@ import { spawnSync } from 'node:child_process';
 import { describe, expect, it, beforeAll, afterAll } from 'vitest';
 import { findGodot } from '../../harness/bin/godot.mjs';
 import { specCheck, kindProblems, withState, deriveState, MADE_LICENCE } from '../../harness/bin/asset_library_lib.mjs';
-import { judgeIntake, summarize, collisionOfName, lodOfName, parseMap, sizeRangeFor, licenceCheck, intakeRecord, recordIntake, creditFor, isCcBy, makerCounts, makerOf, isBlockout } from './intake_lib.mjs';
+import { judgeIntake, summarize, collisionOfName, lodOfName, parseMap, sizeRangeFor, licenceCheck, intakeRecord, recordIntake, creditFor, isCcBy, makerCounts, makerOf, isBlockout, CEILING_PIVOT } from './intake_lib.mjs';
 import { bollardGlb } from './intake_fixtures.mjs';
 import { copyToScratch } from './scratch_root.mjs';
 
@@ -97,6 +97,15 @@ describe('intake judgement (pure)', () => {
     expect(judge(meas({ det: -1 })).reasons.join()).toMatch(/axes: mirrored/);
     expect(judge(meas({ front: [0, 0.5, 0.1] })).reasons.join()).toMatch(/front faces -Z/);
     expect(judge(meas({ front: null })).warnings.join()).toMatch(/no `front` marker/);
+  });
+  it('(P2-1011) a ceiling fitting hangs from its mount: top at y 0, centred, the body below', () => {
+    const ceil = { ...BOLLARD, spec: { ...BOLLARD.spec, pivot: CEILING_PIVOT } };
+    expect(kindOf('cp_colonnade_lamp').spec.pivot).toBe(CEILING_PIVOT);
+    const pv = (m) => judge(m, { kind: ceil }).checks.find((c) => c.check === 'pivot');
+    expect(pv(meas({ y0: -0.9 })).ok).toBe(true);
+    expect(pv(meas()).ok).toBe(false);
+    expect(judge(meas(), { kind: ceil }).reasons.join()).toMatch(/pivot: the top is at y 0.9 m, a ceiling fitting/);
+    expect(judge(meas({ y0: -0.9, x0: 0.5 }), { kind: ceil }).reasons.join()).toMatch(/the mount's centre/);
   });
   it('reads collision hints and shapes; a texture-less model is procedural', () => {
     expect([collisionOfName('a-colonly'), collisionOfName('a-convcolonly'), collisionOfName('UCX_a'), collisionOfName('COL_b'), collisionOfName('body')]).toEqual(['trimesh', 'convex', 'convex', 'trimesh', null]);

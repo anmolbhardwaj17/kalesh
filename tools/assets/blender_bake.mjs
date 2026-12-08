@@ -68,6 +68,16 @@ const BEVEL_PY = path.join(HERE, 'bevel_blender.py');
 /** (P2-842) The longest UV island a kind may keep, in metres on the model (bake_blender.py split_long): a tall mast's
  * strips are cut into rows, or their length alone sets the atlas scale. */
 export const ISLAND_MAX_M = { lamp_street_pole: 1.5 };
+/**
+ * (P2-1011) Printed plates baked into a kind's albedo (bake_blender.py add_print): the slot's faces turned to `normal`
+ * on the plate's plane draw the image, its top left at `origin`, `u` across and `v` down (metres, Blender space of the
+ * low, +Z up). The road lamp's feeder box door: the code kind's print_sign slot (lamp_street_pole.gd, IMAGES), whose
+ * picture the Blender model had no slot for (decisions.md 2026-12-04 P2-842).
+ */
+export const PRINTS = {
+  lamp_street_pole: [{ slot: 'metal_galvanised', image: 'game/assets/library/lamp_street_pole/lamp_street_pole_print_sign_albedo.png',
+    origin: [-0.072, -0.17, 1.21], u: [0.144, 0, 0], v: [0, 0, -0.4], normal: [0, -1, 0] }],
+};
 /** Licences a high source may carry (owner 2026-12-03: "CC0 and CC-BY"). */
 export const HIGH_LICENCES = ['CC0-1.0', 'CC-BY-4.0'];
 export const HIGH_EXTS = ['.glb', '.gltf', '.obj', '.fbx', '.ply', '.stl'];
@@ -311,7 +321,7 @@ export async function bake(job) {
       wear = wearJob({ kind: job.kind, states: job.wear, scans, materials: mats, py: WEAR_PY, dustMean: await scanMeanLin(scans.dust.file), streak: await scanStats(scans.streak.file), edge: await scanStats(scans.edge.file) });
     }
     const bevel = bevelJob({ mm: job.bevel ?? null, tris: kindTris(job.kind), py: BEVEL_PY });
-    fs.writeFileSync(jobFile, JSON.stringify({ kind: job.kind, low: job.low, high: job.high, recipe: job.recipe, out: job.out, ppm: job.ppm, samples: job.samples, tints, wear, bevel, ...(WEAR_CURV_M[job.kind] ? { curv_m: WEAR_CURV_M[job.kind] } : {}), ...(ISLAND_MAX_M[job.kind] ? { island_max_m: ISLAND_MAX_M[job.kind] } : {}) }));
+    fs.writeFileSync(jobFile, JSON.stringify({ kind: job.kind, low: job.low, high: job.high, recipe: job.recipe, out: job.out, ppm: job.ppm, samples: job.samples, tints, wear, bevel, ...(WEAR_CURV_M[job.kind] ? { curv_m: WEAR_CURV_M[job.kind] } : {}), ...(ISLAND_MAX_M[job.kind] ? { island_max_m: ISLAND_MAX_M[job.kind] } : {}), ...(PRINTS[job.kind] ? { prints: PRINTS[job.kind].map((p) => ({ ...p, image: path.join(ROOT, p.image) })) } : {}) }));
     const r = runBlender(job.blender, PY, jobFile);
     const doneFile = path.join(job.out, 'done.json');
     if (!fs.existsSync(doneFile)) return { ok: false, text: `Blender failed (exit ${r.status}${r.timedOut ? ', timed out' : ''}):\n${r.log.slice(-2500)}` };

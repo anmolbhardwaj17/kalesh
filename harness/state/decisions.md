@@ -1438,3 +1438,9 @@ Decision: the intake writes a Blender-made model as `<kind>_baked.glb` next to t
 
 ## 2026-12-08 The far ground grid fills its voids from the nearest height, not the mean (P2-1023)
 - tools/bake/lod/farlod.ts Ground.fill: cells past its 8 averaging rings now take the nearest filled height (a breadth-first walk) instead of the folder's mean. Why: the backdrop band reads its edge heights there; with the mean it stood up to 16 m over or under the map's end at the edge places (seams, floating lamps, the highway past the Gurugram toll hidden). Only void cells change; cells with a surface keep their height. Needs npm run farlod:city after a tile bake as before.
+
+## 2026-12-08 Lamps part 2 (P2-1011)
+- A ceiling fitting has its own pivot class (top at y 0 on the ceiling face, centred), not a fake ground pivot. Why: the CP kit will hang it under cp_colonnade_bay at the kind's MOUNT_Y.
+- Printed plates are baked into the albedo from the code kind's picture, so wear runs over them. Why: a baked slot draws only the baked albedo.
+- Foot wear is measured from the owner's dated local photos. Why: no Commons photo shows either foot close enough.
+- The new lamp_street_pole bake is not taken into the library: its reader blocked it at 10 m (swan neck arms where the photo shows straight Y arms), and a new intake drops the 2026-12-03 approval. The game keeps the approved 12-03 lamp until the follow-up passes.

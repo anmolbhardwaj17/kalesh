@@ -16,6 +16,8 @@ import { CLASSES, COLLISIONS, SOURCES, SOURCED_LICENCES, MADE_LICENCE, MAKER_CLA
 
 /** (P2-747) the pivot of a facade piece that hangs on a kit bay (asset_library spec.pivot): the bay's foot centre on the wall face. */
 export const WALL_BAY_PIVOT = 'bay foot centre, on the wall face';
+/** (P2-1011) the pivot of a fitting under a ceiling (a colonnade lamp): the mount's centre on the ceiling face, the body below it. */
+export const CEILING_PIVOT = 'mount centre, under the ceiling';
 
 /** Collision mesh name hints: Godot's import hints (-col, -colonly, -convcol, -convcolonly) and the common UCX_/COL_
  * prefixes. Returns the collision type, or null for a visible mesh. */
@@ -283,6 +285,10 @@ export function judgeIntake(kind, measure, { meta = {}, map = {}, materialIds = 
       if (Math.abs(cx) > tolXZ) pWhy.push(`the centre is at x ${fmt(cx)} m, a wall bay's pivot is its foot centre (within ${fmt(tolXZ)} m)`);
       if (s.bounds.max[2] < -0.06 || s.bounds.max[2] > 0.35) pWhy.push(`the back is at z ${fmt(s.bounds.max[2])} m, a wall bay's back must sit on the wall (z -0.06 to 0.35)`);
       if (s.bounds.min[1] < -0.6) pWhy.push(`the foot is at y ${fmt(s.bounds.min[1])} m, a wall bay hangs at most 0.6 m below its pivot`);
+    } else if (spec.pivot === CEILING_PIVOT) {
+      // (P2-1011) a ceiling fitting: its top on the ceiling face (y 0), centred under its mount, nothing above it
+      if (Math.abs(s.bounds.max[1]) > tolY) pWhy.push(`the top is at y ${fmt(s.bounds.max[1])} m, a ceiling fitting's pivot is its mount on the ceiling face (within ${fmt(tolY)} m)`);
+      if (Math.abs(cx) > tolXZ || Math.abs(cz) > tolXZ) pWhy.push(`the centre is at x ${fmt(cx)}, z ${fmt(cz)} m, the pivot must be the mount's centre (within ${fmt(tolXZ)} m)`);
     } else {
       if (Math.abs(s.bounds.min[1]) > tolY) pWhy.push(`the base is at y ${fmt(s.bounds.min[1])} m, the pivot must sit on the ground (within ${fmt(tolY)} m)`);
       if (Math.abs(cx) > tolXZ || Math.abs(cz) > tolXZ) pWhy.push(`the centre is at x ${fmt(cx)}, z ${fmt(cz)} m, the pivot must be the base centre (within ${fmt(tolXZ)} m)`);

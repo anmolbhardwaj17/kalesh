@@ -15,6 +15,8 @@ One game run (shoot.mjs, the heavy lock), then the sheet:
   --size w,h           the asset's width and height in metres for the framing (default: game/data/props_street.json)
   --date <YYYY-MM-DD>  the sheet's date (default: today)
   --out <file.jpg>     the sheet path (default above)
+  --aim <y,d[,fov]>    the near cells stand d m off on the ground and look up at y m, through a fov degree lens
+                       when given (a tall mast's head: 8.8,5,28)
   --light-cal          the light calibration on (game arg --light-cal=on, P2-831): the sheet says light rig: calibrated
   --sheet-only         no game run: draw the sheet again from the shots already taken
 
@@ -23,13 +25,13 @@ A Blender bake (P2-830, tools/assets/blender_bake.mjs) is the id <kind>__bake (t
   node tools/look/lookdev.mjs handcart__bake_used --compare handcart --light-cal
   --help               this text`;
 
-const VALUE_FLAGS = ['photo', 'compare', 'size', 'date', 'out'];
+const VALUE_FLAGS = ['photo', 'compare', 'size', 'date', 'out', 'aim'];
 const BOOL_FLAGS = ['sheet-only', 'help', 'light-cal'];
 const ID_RE = /^[a-z0-9_]+$/;
 
 // argv (after the script) -> {ok: true, id, photo, compare, size, date, out, sheetOnly, help} or {ok: false, error}
 export function parseLookdevArgs(argv) {
-  const o = { ok: true, id: null, photo: null, compare: null, size: null, date: null, out: null, sheetOnly: false, help: false, lightCal: false };
+  const o = { ok: true, id: null, photo: null, compare: null, size: null, date: null, out: null, aim: null, sheetOnly: false, help: false, lightCal: false };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a.startsWith('--')) {
@@ -55,6 +57,11 @@ export function parseLookdevArgs(argv) {
     if (s.length !== 2 || s.some((x) => !(x > 0) || x > 60)) return { ok: false, error: `--size "${o.size}" is not w,h in metres` };
     o.size = s;
   }
+  if (o.aim !== null) {
+    const s = o.aim.split(',').map(Number);
+    if ((s.length !== 2 && s.length !== 3) || !(s[0] > 0 && s[0] <= 40) || !(s[1] >= 1 && s[1] <= 30) || (s.length === 3 && !(s[2] >= 10 && s[2] <= 60))) return { ok: false, error: `--aim "${o.aim}" is not y,d[,fov] in metres and degrees (the height the near cells look at, their distance, a narrower lens)` };
+    o.aim = s;
+  }
   if (o.date !== null && !/^\d{4}-\d{2}-\d{2}$/.test(o.date)) return { ok: false, error: `--date "${o.date}" is not YYYY-MM-DD` };
   if (o.out !== null && !/\.jpe?g$/i.test(o.out)) return { ok: false, error: '--out must be a .jpg' };
   return o;
@@ -76,22 +83,31 @@ export const VIEWS = [
 // The camera poses of the five cells for an asset `size` [w, h] (m) standing at `origin` [x, y, z] (y: the strip top).
 // The near distance is 3 m from the asset's middle, or more when the asset would not fit the frame; the far 10 m, or
 // three times the near.
-export function posesFor(size, origin = [0, 0.15, 0]) {
+// (P2-1011) `mount` > 0: a ceiling fitting hung `mount` m over the stage (its top there): the near cells look at it
+// from 2 m (1.6 m out, 1.2 m under it: the close range of the rules), the far cell from a standing eye on the walk
+// (1.7 m) 10 m off, as a player sees it.
+// (P2-1011) `aim` [y, d, fov?]: the near cells stand d m off on the ground (eye 1.6 m) and look up at y m over the
+// stage, through a narrower lens when fov is given (a tall mast's head and glass: lamp_street_pole --aim 8.8,5,28).
+export function posesFor(size, origin = [0, 0.15, 0], mount = 0, aim = null) {
   const [w, h] = size;
   const t = Math.tan((FOV * Math.PI) / 360);
   const near = Math.max(NEAR_M, (h * 1.25) / (2 * t), w * 1.0);
   const far = Math.max(FAR_M, near * 3);
-  const ty = origin[1] + Math.min(Math.max(h * 0.45, 0.35), 2.0);
+  const ty = mount > 0 ? origin[1] + mount - h / 2 : origin[1] + Math.min(Math.max(h * 0.45, 0.35), 2.0);
   return VIEWS.map(([id, label, az, kind]) => {
-    const d = kind === 'near' ? near : far;
+    const hung = mount > 0 && kind === 'near';
+    const aimed = !!aim && kind === 'near';
+    const d = hung ? 1.6 : aimed ? aim[1] : kind === 'near' ? near : far;
     const a = (az * Math.PI) / 180;
-    const eye = kind === 'near' ? Math.max(1.6, ty + 0.4) : Math.max(1.7, ty + 0.6);
+    const eye = aimed ? 1.6 : mount > 0 ? (kind === 'near' ? ty - origin[1] - 1.2 : 1.7) : kind === 'near' ? Math.max(1.6, ty + 0.4) : Math.max(1.7, ty + 0.6);
     const r = (x) => Math.round(x * 1000) / 1000;
+    const shown = hung ? 2 : d;
+    const tyv = aimed ? origin[1] + aim[0] : ty;
     return {
-      id, label: `${label} ${Math.round(d * 10) / 10} m`, distM: r(d),
+      id, label: `${label} ${Math.round(shown * 10) / 10} m`, distM: r(shown),
       pos: [r(origin[0] + Math.sin(a) * d), r(origin[1] + eye), r(origin[2] + Math.cos(a) * d)],
-      target: [r(origin[0]), r(ty), r(origin[2])],
-      fov: FOV,
+      target: [r(origin[0]), r(tyv), r(origin[2])],
+      fov: aimed && aim[2] ? aim[2] : FOV,
     };
   });
 }
@@ -145,4 +161,13 @@ export function kindOf(id) {
 export function bakeOf(id) {
   const m = BAKE_RE.exec(String(id));
   return m ? { kind: m[1], state: m[2] || '' } : null;
+}
+
+// (P2-1011) The mount height of a kind that hangs under a ceiling, from its kind script's text (PIVOT the ceiling's,
+// MOUNT_Y), else 0. Pure.
+export function mountOf(kindScript) {
+  const src = String(kindScript || '');
+  if (!/const PIVOT := "mount centre, under the ceiling"/.test(src)) return 0;
+  const m = /const MOUNT_Y := ([0-9.]+)/.exec(src);
+  return m ? Number(m[1]) : 3;
 }
