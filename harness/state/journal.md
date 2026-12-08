@@ -3104,3 +3104,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-08 21:20 [P2-967] partial: Two rounds: round 2 rebuilt the bay to the photos but the position bake leaves the band underside black and the intake refuses; a bake tool bug, follow-up P2-1060. Forced: the blender lane's other partials are other kinds (follow-up P2-1060, lane blender)
 - 2026-12-08 21:45 [P2-1061] added: People ring round 3: Laxmi Nagar day density, no walker on thin raised colliders, strips streamed in and out of one live ring (type system)
 - 2026-12-08 21:46 [P2-1061] tagged: lane world, look auto
+- 2026-12-08 21:46 [P2-960] partial: Two rounds: CP day and night pass, Laxmi day at the edge (median 6 then 4 against 6), 2 walkers on a thin raised collider; follow-up P2-1061. Boot A/B: branch and main both near 11.5 s at load 5 to 8, not from this task. Forced: the world lane's other partials are other problems (follow-up P2-1061, lane world)
