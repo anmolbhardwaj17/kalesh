@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-08T20:59:34.279Z",
+  "updated": "2026-12-08T20:59:37.659Z",
   "phases": [
     {
       "id": "P0",
@@ -37512,14 +37512,15 @@
       "agent": "builder",
       "priority": 3,
       "kind": "bug",
-      "status": "todo",
+      "status": "skipped",
       "attempts": 0,
       "notes": [
         "2026-12-08 quick on main f5eaeb783 (fresh verify2 snapshot with the warm-up): WARM ok in 21 s, plain ready 6866 ms (was 21320 ms cold), Chandni 7090 ms; quick OK 14/14, 0 console errors; loads 7.0 to 9.4 s where judged, three over 10 s not judged (load 18 to 41, both builders running).",
         "From P2-1037 (2026-12-08): the city camera far plane went from 3 km to 6 km (game/scenes/city.tscn). far_rim_cost was ok, but city_lod_140 and perf_baseline frame time and draw calls must be judged in the quiet window too (before and after the far plane).",
         "2026-12-08 quick on main 175672d18 (after the 6 km far plane): OK 13/13, 0 console errors; perf_baseline judged clean: cpu p95 9.1 ms, gpu cost 7.93 ms, 998 calls, load 5.3 (ref x0.99).",
         "2026-12-08 orchestrator boot A/B (hooks_contract, alternating): main 6d4b20fc5 in verify2 11.5 to 11.7 s at load 5 to 8; P2-960 branch 10.8, 11.8, 15.9 s at load 3 to 8. Main itself boots over the 10 s budget at this load: judge in a quiet window.",
-        "From P2-1062: city_* scenario page boots are first boots too and read 11 to 13 s under swap; they show as not judged under load, rerun quiet before a gate."
+        "From P2-1062: city_* scenario page boots are first boots too and read 11 to 13 s under swap; they show as not judged under load, rerun quiet before a gate.",
+        "skipped: Flow reset 2026-12-09: a window line, judged in the window run (rows R-011, R-013, R-003)"
       ],
       "created": "2026-12-08T01:24:33.463Z",
       "type": "tooling"
