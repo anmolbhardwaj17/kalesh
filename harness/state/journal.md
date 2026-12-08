@@ -3042,3 +3042,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-08 13:00 mentor message mmxedqcxx handled (triage answer): By Sunday at this pace: most of the Blender road prop list and more K2 kit pieces approved; far-view leftovers, haze and the first people-around-the-player work in the world lane. Approved props reach normal streets only if they may skip the golden street (proposed).
 - 2026-12-08 13:05 mentor message mmxedwgl7 handled (triage answer): Short goal prompt (about 2,700 characters) given in the terminal and saved at the top of harness/design/GOAL_PROMPT.md.
 - 2026-12-08 13:05 mentor message mmxedx3o9 handled (triage answer): Short goal prompt (about 2,700 characters) given in the terminal and saved at the top of harness/design/GOAL_PROMPT.md.
+- 2026-12-08 13:08 [P2-1049] added: Band edge tone at dawn and golden hour, field crop palette, villages past built-up edges (type look)
