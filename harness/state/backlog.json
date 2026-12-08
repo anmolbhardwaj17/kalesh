@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-08T11:06:41.962Z",
+  "updated": "2026-12-08T11:28:42.391Z",
   "phases": [
     {
       "id": "P0",
@@ -37945,13 +37945,14 @@
       "agent": "builder",
       "priority": 2,
       "kind": "feature",
-      "status": "todo",
-      "attempts": 0,
+      "status": "doing",
+      "attempts": 1,
       "notes": [],
       "created": "2026-12-08T10:33:13.666Z",
       "type": "prop",
       "lane": "blender",
-      "look": true
+      "look": true,
+      "started": "2026-12-08T11:07:11.261Z"
     },
     {
       "id": "P2-1057",
@@ -37978,6 +37979,30 @@
       "created": "2026-12-08T10:38:00.432Z",
       "type": "look",
       "lane": "world"
+    },
+    {
+      "id": "P2-1058",
+      "phase": "P2",
+      "title": "Bus stop unique parts to spec: second atlas for walk-up parts or lower spec above 2.2 m, a painted sheet set for gutter and board backing",
+      "desc": "After three rounds (P2-846, P2-1056) the bus_stop's unique parts hold 197 px/m over 30 m2 against 461 (a 2048 atlas at 0.28 fill holds 461 only on about 8 m2). Options: a second atlas for the walk-up parts (posts, bench, lightboxes), a per-part spec for parts at 2.2 m and up (ribs, purlins, gutter, board) that a player never sees within 3 m (needs the intake to judge per part height), lightbox prints as their own tiling class, a CC0 painted sheet metal set for gutter, flashing and the name board backing. Then the reader on the r3 sheets (harness/reports/lookdev/bus_stop__bake_used_r3/). Lowered by the two-round rule; the street keeps the code bus_stop.",
+      "accept": [
+        "intake green per surface class (report pasted)",
+        "Sonnet reader LOCK OK at the common bar on a new sheet",
+        "A close shot (1 to 3 m) beside a reference photo shows real material, wear and contact with the ground; material_audit passes (no flat colour)",
+        "The prop stands on the ground at real scale against the kit reference figure, nothing floating or sunk"
+      ],
+      "deps": [
+        "P2-1056"
+      ],
+      "agent": "builder",
+      "priority": 3,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-08T11:28:33.545Z",
+      "type": "prop",
+      "lane": "blender"
     }
   ]
 }
