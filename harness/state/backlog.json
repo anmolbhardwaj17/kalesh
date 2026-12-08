@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-08T08:55:56.928Z",
+  "updated": "2026-12-08T08:56:01.089Z",
   "phases": [
     {
       "id": "P0",
@@ -37428,13 +37428,16 @@
       "agent": "builder",
       "priority": 3,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-12-08T03:14:48.790Z",
       "type": "map",
       "lane": "world",
-      "started": "2026-12-08T07:55:26.765Z"
+      "started": "2026-12-08T07:55:26.765Z",
+      "done": "2026-12-08T08:56:01.071Z",
+      "summary": "Band river join counts the sheet's wet mask (exit_x4 gap 140 to 0 m); the carve reaches the far shells (ground over water 4609 to 0 of 99812 points); river_ab one run 8 pairs -0.08 ms p95, load 3.76; trees tested in world metres (716 to 0 in the water at exit_x4); lodHash repeatable a65cf38d; maphealth unchanged. Builder ran full npm test and verify --quick (17/18, enter_exit_vehicle load timeout at load 17, passed on rerun). Shots read. Left: 45 skirt vertices, new follow-up.",
+      "commit": "5ec79f83a"
     },
     {
       "id": "P2-1041",
