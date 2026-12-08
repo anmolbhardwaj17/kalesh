@@ -38,6 +38,36 @@ uniform vec3 ground_bounce_color : source_color = vec3(0.4, 0.3, 0.19);
 // and the sky half toward the pale horizon by sky_haze: the fill from above is the hazy sky's, not the drawn blue top
 // (a shaded floor read navy under it); 0 = off
 uniform float sky_haze = 0.0;
+// (P2-688) the horizon fog: the drawn sky low over the horizon takes the colour the far city takes at whole fog, so the
+// far ring's end (the camera's far plane) meets the sky without a hard line (P2-677: a cream sky at luma 0.99
+// over the fogged ring at 0.886). The far city at whole fog is the engine's fog colour: the fog light colour (hf_fog,
+// linear, times its energy) mixed with the radiance toward the eye by the aerial perspective (the ground half: from any
+// height the ring's end is seen looking down), plus the sun scatter;
+// the drawn sky then gets the engine's fog by fog_sky_affect, so the sky is set to the colour that comes out as that
+// after it. Below the horizon (the ground half, which fills between the ring's end and the horizon from any height) it
+// is that colour whole, fading to the plain sky from hf_from_deg under the horizon to hf_to_deg over it (the old step
+// between sky_horizon and ground_horizon at the horizon was the hard line itself). The drawn sky only: the radiance map (the fill, the reflections and the aerial colour of every fogged surface)
+// keeps the plain sky, so nothing nearer changes. 0 = off (--style-off=horizon).
+uniform float horizon_fog = 0.0;
+uniform vec3 hf_fog = vec3(0.6, 0.58, 0.52);
+uniform float hf_aerial = 0.5;
+uniform float hf_sky_affect = 0.3;
+uniform float hf_scatter = 0.0;
+// the share of the aerial perspective the far surface's fog colour shows: at 4 to 6 km the engine reads the radiance
+// at a blurred mip (its level grows as the depth falls short of the far plane), near the whole sphere's mean, so the
+// far city at whole fog can read nearer the plain fog colour than the drawn sky predicts (P2-688 round 1: 0.25 left the
+// sky at the horizon darker and warmer than the ring, 1.0 left the smallest step, 6, 1 and 12 levels; tune in round 2)
+uniform float hf_aerial_k = 1.0;
+// (round 2) the radiance the far ring's fog reads is a blurred mip of the radiance map (the engine's mip grows as the
+// depth falls short of the far plane): the ground half at the horizon with a share hf_top of the sky's top colour.
+// hf_invert 1: the drawn sky is set so that after the engine's own fog on the sky (fog_sky_affect) it comes out as the
+// target.
+uniform float hf_top = 0.35;
+// a gain on the target (stylised_b.gd: by the night; the far ring at dusk and night reads brighter than the model)
+uniform float hf_gain = 1.0;
+uniform float hf_invert = 1.0;
+uniform float hf_from_deg = 0.2;
+uniform float hf_to_deg = 1.5;
 
 float h12(vec2 p) {
 	vec3 p3 = fract(vec3(p.xyx) * 0.1031);
@@ -88,7 +118,12 @@ void sky() {
 	// halo: the old procedural glow, softer (it read as a blown white blob at golden and dawn)
 	float g = clamp(sun_ang / radians(max(glow_deg, 0.1)), 0.0, 1.0);
 	float halo = pow(1.0 - g, 1.0 / max(glow_curve, 0.01)) * glow_amount + exp(-sun_ang * 9.0) * 0.35 * glow_amount;
-	col += sun_col * sun_e * 0.35 * halo * step(-0.05, d.y);
+	vec3 hal = sun_col * sun_e * 0.35 * halo * step(-0.05, d.y);
+	col += hal;
+	// (P2-688) the radiance's ground half at this direction, or at the horizon from below when it looks up: a far
+	// surface at the horizon is seen looking down and takes it as its aerial colour
+	float cg = (max(v_angle, PI * 0.5) - PI * 0.5) / (PI * 0.5);
+	vec3 gcol = mix(ground_horizon, ground_bottom, clamp(1.0 - pow(1.0 - cg, 50.0), 0.0, 1.0)) * energy + hal;
 	if (city_glow > 0.001 && !AT_CUBEMAP_PASS) {
 		float day0 = clamp(sun_up * 4.0 + 0.3, 0.0, 1.0) * clamp(sun_e, 0.0, 1.0);
 		col += dome_color * city_glow * dome_gain * exp(-max(d.y, 0.0) * 8.0) * smoothstep(-0.04, 0.01, d.y) * (1.0 - day0);
@@ -121,6 +156,19 @@ void sky() {
 		vec3 cc = mix(base * mix(0.25, 1.0, day), glow + base * 0.15, (1.0 - day) * step(0.001, city_glow));
 		float fade = smoothstep(0.02, 0.22, d.y);
 		col = mix(col, cc, dens * fade * 0.92);
+	}
+	if (horizon_fog > 0.0 && !AT_CUBEMAP_PASS) {
+		float elev = asin(clamp(d.y, -1.0, 1.0));
+		float w = horizon_fog * (1.0 - smoothstep(-radians(hf_from_deg), radians(hf_to_deg), elev));
+		if (w > 0.0) {
+			vec3 scat = LIGHT0_ENABLED ? LIGHT0_COLOR * LIGHT0_ENERGY * pow(max(dot(d, LIGHT0_DIRECTION), 0.0), 8.0) * hf_scatter : vec3(0.0);
+			vec3 rad = mix(gcol, sky_top * energy, hf_top);
+			vec3 g = (mix(hf_fog, rad, hf_aerial * hf_aerial_k) + scat) * hf_gain;
+			float sa = hf_sky_affect * hf_invert;
+			float q = sa * (1.0 - hf_aerial);
+			vec3 x = (g - sa * ((1.0 - hf_aerial) * hf_fog + scat)) / max(1.0 - q, 1e-3);
+			col = mix(col, max(x, vec3(0.0)), w);
+		}
 	}
 	// the disc last: over the clouds' thin edges, dimmed by thick cloud in front of it
 	if (disc_deg > 0.0 && LIGHT0_ENABLED) {
