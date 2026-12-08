@@ -2413,6 +2413,13 @@
         "by": "planner",
         "note": "Flow reset written: harness/design/audits/2026-12-09_FLOW_RESET.md (merge bar of 3 lines, refine register in place of partials and follow-ups, class fix in the shared system, merge check per merge, full test and perf in a window every 4 days or 12 merges) plus the register draft 2026-12-09_REFINE_DRAFT.md; the orchestrator applies section 4 and the queue of section 5"
       }
+    },
+    {
+      "id": "RP-186",
+      "msg": "mmxf5k3aw",
+      "text": "Gameplay track next to the world track (owner 2026-12-09): a vertical slice on the golden street and Chandni Chowk with the mission system (start, objectives, triggers, fail and retry, reward), a grey HUD and minimap from HUD.md mockup defaults, the map screen with waypoints, talking to mission givers, save and progress, then the first two missions playable start to end. Small tasks in the FOUNDATION FIRST, BUILD FAST flow; runs as its own builder lane while Blender is paused. HUD final look waits for the owner's answers to HUD.md questions and lands as refine work.",
+      "at": "2026-12-08T20:29:24.046Z",
+      "status": "open"
     }
   ]
 }
