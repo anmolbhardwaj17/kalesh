@@ -580,6 +580,42 @@
       "what": "a replay whose sha equals HEAD overwrites the normal run's <sha>.json report",
       "from": "P2-1080",
       "state": "open"
+    },
+    {
+      "id": "R-049",
+      "date": "2026-12-08",
+      "source": "self",
+      "system": "missions",
+      "class": "",
+      "sev": "10m",
+      "where": "golden street",
+      "what": "at the chase camera the ribbon's near chevrons hide behind the auto and the marker column barely reads",
+      "from": "P2-1066",
+      "state": "open"
+    },
+    {
+      "id": "R-050",
+      "date": "2026-12-08",
+      "source": "self",
+      "system": "missions",
+      "class": "",
+      "sev": "check",
+      "where": "world_adapter restore",
+      "what": "health restore not shown in play (never damaged before retry); platform car dents not restored",
+      "from": "P2-1066",
+      "state": "open"
+    },
+    {
+      "id": "R-051",
+      "date": "2026-12-08",
+      "source": "self",
+      "system": "missions",
+      "class": "",
+      "sev": "check",
+      "where": "DRV0 parked_car",
+      "what": "actor restore not shown in play (never moved or destroyed)",
+      "from": "P2-1066",
+      "state": "open"
     }
   ],
   "notes": [

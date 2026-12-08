@@ -2,7 +2,7 @@
 
 Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows: 48 (open 47, closed 1). Open by sev: car 12, 10m 12, 3m 6, perf 7, check 10.
+Rows: 51 (open 50, closed 1). Open by sev: car 12, 10m 13, 3m 6, perf 7, check 12.
 
 ## How to use it
 
@@ -19,6 +19,7 @@ None: no system has 2 open rows of one class.
 
 ## Open rows by system
 
+- missions: 5 (10m 2, check 3)
 - backdrop band: 3 (car 2, perf 1)
 - people ring: 3 (10m 2, perf 1)
 - save: 3 (car 1, check 2)
@@ -26,7 +27,6 @@ None: no system has 2 open rows of one class.
 - frame landmarks: 2 (car 2)
 - golden traffic: 2 (perf 1, check 1)
 - HUD look pass: 2 (10m 2)
-- missions: 2 (10m 1, check 1)
 - traffic ring: 2 (car 1, perf 1)
 - CP kit: 1 (10m 1)
 - debug: 1 (check 1)
@@ -55,7 +55,7 @@ None: no system has 2 open rows of one class.
 - wires (Blender): 1 (10m 1)
 - Yamuna: 1 (10m 1)
 
-## Open rows (47)
+## Open rows (50)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
@@ -106,6 +106,9 @@ None: no system has 2 open rows of one class.
 | R-046 | 12-08 | self | debug | - | check | game/debug/debug_server.gd | 613 lines, over the 600 module size tripwire; split the probe table out | P2-1065 |
 | R-047 | 12-08 | self | missions | - | 10m | mission_runner.gd marker | grey translucent column is a placeholder world marker; Saved note shows the raw reason mission crs0 | P2-1065 |
 | R-048 | 12-08 | self | harness | - | check | mergecheck | a replay whose sha equals HEAD overwrites the normal run's <sha>.json report | P2-1080 |
+| R-049 | 12-08 | self | missions | - | 10m | golden street | at the chase camera the ribbon's near chevrons hide behind the auto and the marker column barely reads | P2-1066 |
+| R-050 | 12-08 | self | missions | - | check | world_adapter restore | health restore not shown in play (never damaged before retry); platform car dents not restored | P2-1066 |
+| R-051 | 12-08 | self | missions | - | check | DRV0 parked_car | actor restore not shown in play (never moved or destroyed) | P2-1066 |
 
 ## Closed rows (1)
 
