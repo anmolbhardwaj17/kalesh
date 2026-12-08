@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-08T04:18:59.009Z",
+  "updated": "2026-12-08T04:38:57.110Z",
   "phases": [
     {
       "id": "P0",
@@ -37195,7 +37195,8 @@
       "attempts": 0,
       "notes": [
         "2026-12-08 quick on main f5eaeb783 (fresh verify2 snapshot with the warm-up): WARM ok in 21 s, plain ready 6866 ms (was 21320 ms cold), Chandni 7090 ms; quick OK 14/14, 0 console errors; loads 7.0 to 9.4 s where judged, three over 10 s not judged (load 18 to 41, both builders running).",
-        "From P2-1037 (2026-12-08): the city camera far plane went from 3 km to 6 km (game/scenes/city.tscn). far_rim_cost was ok, but city_lod_140 and perf_baseline frame time and draw calls must be judged in the quiet window too (before and after the far plane)."
+        "From P2-1037 (2026-12-08): the city camera far plane went from 3 km to 6 km (game/scenes/city.tscn). far_rim_cost was ok, but city_lod_140 and perf_baseline frame time and draw calls must be judged in the quiet window too (before and after the far plane).",
+        "2026-12-08 quick on main 175672d18 (after the 6 km far plane): OK 13/13, 0 console errors; perf_baseline judged clean: cpu p95 9.1 ms, gpu cost 7.93 ms, 998 calls, load 5.3 (ref x0.99)."
       ],
       "created": "2026-12-08T01:24:33.463Z",
       "type": "tooling"
