@@ -2979,3 +2979,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-08 06:51 [P2-1034] partial: cp_colonnade_lamp still blocked at 3 m on the hero bar after two rounds (bolts and bright rim, cage depth, uniform lit dome, cable and soot ring); moved to the CP trial kit P2-1010 by the two-round rule. Forced: the blender lane's P2-1000 chain is open (follow-up P2-1010, lane blender)
 - 2026-12-08 06:52 [P2-837] start (attempt 1): Electric pole (B5 part 1): tapered pole with crossarms, insulators and a transformer through the Blender path
 - 2026-12-08 06:54 [P2-1036] added: Quiet window load check: a fresh snapshot's first verify --quick has every load under 9 s (type tooling)
+- 2026-12-08 06:54 [P2-1029] partial: Criterion 1 not proven: no quiet window while two builders run (load 6 to 43); every load in the quick runs marked not judged (follow-up P2-1036, lane world)
