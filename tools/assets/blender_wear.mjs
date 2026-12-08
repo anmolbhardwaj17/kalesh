@@ -174,7 +174,9 @@ export const WEAR_HUNG = { cp_colonnade_lamp: { ao_gain: 0.5 }, kit_cables: { ao
  * toward its light tone and pushed the faces' white lettering over the base colour ceiling (241.9 sRGB at used). Not a
  * photo calibration: it turns off a step the print already holds, every state.
  */
-export const WEAR_PRINTED = { road_sign: { fade: 0 }, sign_post: { fade: 0 } };
+// (P2-846) the shelter's faces are the code kind's printed atlas too (white lettering at 240): the ladder's fade pushed
+// the old state's 99th percentile to 240.5; the green paint's sun chalking is its own patch layer (WEAR_KINDS.bus_stop)
+export const WEAR_PRINTED = { road_sign: { fade: 0 }, sign_post: { fade: 0 }, bus_stop: { fade: 0 } };
 /** The ground dust of a kind without a photo sample: the road beside the Street View 03 barrier. */
 export const DEFAULT_DUST = '#9d8874';
 /** new and used as fractions of a kind's calibrated old (the ratios of the P2-826 table: 0.35, 0.6 of 0.85 and so on). */
@@ -471,6 +473,45 @@ WEAR_KINDS.facade_shutter_box = {
 };
 
 /**
+ * (P2-846) The DTC bus shelter (bus_stop.gd's wear recipe; the National Stadium shelter, Commons 2014-05-13, and the
+ * 2020 Kalindi Kunj and Shaheen Bagh shelters for where the dirt sits). Every layer with a cause:
+ *   paint (the green posts, ribs, gutter, lightboxes and the grey roof): the enamel chalks in the sun in a patchwork and
+ *     chips to rust primer at the arrises; kicked and scuffed at the posts', legs' and frames' feet (kick band to 0.4 m,
+ *     the footpath's dust splashed up them); rubbed dark where people lean and hold the posts (1.0 to 1.3 m); rust runs
+ *     down the gutter's face from its lip and the rib joints, and soot from the road's exhaust settles on the gutter and
+ *     the board's frame (used and old).
+ *   galvanised bench: the seat's top rubbed to a brighter, smoother zinc where people sit; dust and grime on the frames
+ *     under it.
+ *   concrete platform: dark grime and splash along its kerb face and its foot, paan and tea stains in patches on its top.
+ *   print (the posters behind glass, the boards): the glass reads smooth; a film of road dust over the lower half of the
+ *     lightboxes from the splash, and a soot film down the name board from the gutter (used and old).
+ */
+WEAR_KINDS.bus_stop = {
+  metal_painted: { bare: '#5c4636', rough: 0.5, bare_rough: 0.85, edge_k: 0.6,
+    patches: [{ scan: 'edge', tile: [1.55, 1.2], lo: 0.14, hi: 0.28, col: '#5f7a69', cover: 0.55, rough: 0.75 }],
+    regions: [
+      { x: [-3.2, 3.2], z: [0.15, 0.42], soft: 0.04, col: '#6f604c', cover: 0.65, fall: 'up', zs: 1.5, xs: 1.4 },
+      { x: [-2.86, -2.74], z: [1.0, 1.32], soft: 0.03, col: '#35463b', cover: 0.55, mirror: true, rough: 0.4 },
+      { x: [-1.01, -0.89], z: [1.0, 1.32], soft: 0.03, col: '#35463b', cover: 0.5, mirror: true, rough: 0.4 },
+      { x: [-3.1, 3.1], z: [2.2, 2.58], soft: 0.04, col: '#6a4a36', cover: 0.45, fall: 'down', zs: 3, xs: 1.4, states: ['used', 'old'] },
+      { x: [-3.1, 3.1], z: [2.56, 2.66], soft: 0.03, col: '#4d4a43', cover: 0.5, rough: 0.9, states: ['used', 'old'] },
+    ] },
+  metal_galvanised: { bare: '#6f5d4d', rough: 0.5, bare_rough: 0.8,
+    regions: [
+      { x: [-2.0, 2.0], z: [0.445, 0.47], soft: 0.01, col: '#9c9d97', cover: 0.5, rough: 0.35 },
+      { x: [-2.0, 2.0], z: [0.6, 0.75], soft: 0.03, col: '#5d5b55', cover: 0.35, rough: 0.7 },
+    ] },
+  concrete_precast: { bare: '#a49e94', rough: 0.9, bare_rough: 0.95,
+    patches: [{ scan: 'edge', tile: [1.6, 1.15], lo: 0.08, hi: 0.16, col: '#6e5a50', cover: 0.4, rough: 0.92 }],
+    regions: [{ x: [-3.2, 3.2], z: [0.0, 0.15], soft: 0.04, col: '#56504a', cover: 0.6, fall: 'up', zs: 1, xs: 1.4 }] },
+  print_sign: { bare: '#a9aaa6', rough: 0.18, bare_rough: 0.6,
+    regions: [
+      { x: [-3.1, 3.1], z: [0.6, 1.1], soft: 0.06, col: '#8a8172', cover: 0.3, fall: 'up', zs: 2, xs: 1.4, rough: 0.35 },
+      { x: [-1.1, 1.1], z: [2.6, 2.94], soft: 0.04, col: '#5f5a52', cover: 0.25, fall: 'down', zs: 2, xs: 1.4, states: ['used', 'old'] },
+    ] },
+};
+
+/**
  * (P2-1047) The AC box variant of the K2 window bay (the same frame, an outdoor unit on the chhajja): the bay's own
  * tables, plus the unit's powder coat (dust settling on its top, a film over its front, grime and rust at its foot,
  * chips on a share of its pressed edges to the grey primer), the insulation tape and cable (dust in the wraps), the
@@ -497,7 +538,7 @@ WEAR_KINDS.k2_window_bay_ac = {
  * far as the curvature does: a 4 mm reach on a handcart's 4 mm arris is a 1 px line at 3 m, while a thela's green
  * paint is chipped back a centimetre or two along every arris (Street View 04 of Netaji Subhash Marg, 2025-10).
  */
-export const WEAR_CURV_M = { road_sign: 0.008, sign_post: 0.008, traffic_signal: 0.006, electric_box: 0.02, electric_pole: 0.01, handcart: 0.015, barricade_water_red: 0.012, lamp_street_pole: 0.01, cc_lamp_heritage: 0.008, cp_column: 0.012, cp_colonnade_bay: 0.012, cp_walk_strip: 0.006, cp_colonnade_lamp: 0.004, k2_window_bay: 0.01, k2_window_bay_ac: 0.01, facade_window_bay: 0.01, facade_shutter_box: 0.008 };
+export const WEAR_CURV_M = { road_sign: 0.008, sign_post: 0.008, traffic_signal: 0.006, electric_box: 0.02, electric_pole: 0.01, handcart: 0.015, barricade_water_red: 0.012, lamp_street_pole: 0.01, cc_lamp_heritage: 0.008, cp_column: 0.012, cp_colonnade_bay: 0.012, cp_walk_strip: 0.006, cp_colonnade_lamp: 0.004, k2_window_bay: 0.01, k2_window_bay_ac: 0.01, facade_window_bay: 0.01, facade_shutter_box: 0.008, bus_stop: 0.01 };
 
 /** The material table of a kind for the Blender job: every material of the glb gets an entry. */
 export function wearMaterials(kind, materialNames) {
