@@ -1,0 +1,13 @@
+{"asset":"electric_pole__bake_old","sheet":"2026-12-08.jpg","bar":"common","maker":"builder P2-837","reader":"reader P2-837 look-dev reader","model":"sonnet","batch":["electric_pole__bake_old"],"minutes":8,
+"photo":"harness/design/reference/reality/electric_box/add_01.jpg (2026-02-07)",
+"rows":[
+{"differs":"Wear reads weak: the shaft is an even pale grey-beige with no rust band at the foot, no dust or grime gradient, no stains or scuffs. The photo pole is dark, dirty and streaked. At 3 m it looks new.","notice":3},
+{"differs":"At 10 m the pole reads as a clean thin grey stick against the sky, lighter and cleaner than the grimy photo pole; tone is plausible but has no age, so it looks like a fresh install, though not wrong in silhouette.","notice":0},
+{"differs":"Cable load is far too light: one thin bundle hangs down the shaft and a few wires leave the crossarms. The photo has a dense tangle of dozens of wires, loops and drooping runs spreading to the buildings. The pole head looks bare and tidy.","notice":10},
+{"differs":"Pole head is a neat symmetrical stack of two crossarms with insulator pins. The photo head is cluttered, with bent arms, boxes, a junction box and a transformer-like box strapped on, with wires in all directions.","notice":3},
+{"differs":"Posters at the foot are small, bright and tidy (yellow and red rectangles, readable at 1.8 m). The photo has no clean pasted posters on the pole itself but has torn, faded paper and tape; the new ones are too crisp and saturated, not torn or sun-faded.","notice":3},
+{"differs":"No mid-height fittings on the shaft: the photo pole carries a pasted signboard, cable clamps, a meter box and a street lamp bracket; the new shaft is bare apart from one small box and the bundle.","notice":3},
+{"differs":"Shaft is a plain smooth cylinder with a slight taper; the photo pole shows swaged steel step joints and a blotchy concrete or steel surface. The joints are not visible at 3 m.","notice":3},
+{"differs":"At night the pole is very dark and unlit beyond the lamp pool, with no lit posters or sheen; the photo is daytime so this is only noted, and a player would not read it as wrong.","notice":0},
+{"differs":"Base: the pole stands on the pavement with no concrete collar, no cable or pipe riser, no patched tar or litter at the foot; the photo foot is crowded with the street and shop fronts.","notice":3}
+]}

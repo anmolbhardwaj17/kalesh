@@ -1459,3 +1459,7 @@ Decision: the intake writes a Blender-made model as `<kind>_baked.glb` next to t
 - The CP colonnade lamp is non-metal satin. Why: a metallic finish under the walk's ceiling drew black.
 - lamp_street_pole round 2 (straight Y arms) taken into the library and approved (reader lock OK at the common bar, sheet lamp_street_pole__bake_r2/2026-12-08_head.jpg); it replaces the 2026-12-03 lamp city-wide.
 - cp_colonnade_lamp stops after two blocked rounds (P2-1011, P2-1034; the two-round rule). Its 4 rows at 3 m (bolts and bright rim, a deeper proud cage, a less uniform lit dome, cable and soot ring) move to the CP trial kit, where the lamp hangs; it stays unplaced until then.
+
+## 2026-12-08 The common electric pole carries no transformer (P2-837)
+- One transformer on every 30 m pole breaks the street's logic (WORLD_LOGIC, no copy and paste). The pole transformer becomes its own kind, electric_pole_transformer (with P2-840), placed only where a feeder needs one.
+- electric_pole (Blender) is not taken in: its reader blocked it at 10 m (cable load far too light at the head). The code kind stays in the game until P2-840 adds the head tangle and the lock passes.

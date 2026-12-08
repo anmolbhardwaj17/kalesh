@@ -520,24 +520,42 @@ def add_print(m, pr):
                 nt.links.new(x, n.inputs[i])
         return n.outputs[0]
 
-    o = pr["origin"]
-    u = pr["u"]
-    v = pr["v"]
-    nrm = pr["normal"]
-    uu = sum(c * c for c in u)
-    vv = sum(c * c for c in v)
-    d = vm("SUBTRACT", tc.outputs["Object"], tuple(o), (-1200, -400))
-    U = vm("DOT_PRODUCT", d, tuple(c / uu for c in u), (-1000, -350))
-    V = vm("DOT_PRODUCT", d, tuple(c / vv for c in v), (-1000, -450))
-    W = vm("DOT_PRODUCT", d, tuple(nrm), (-1000, -550))
-    F = vm("DOT_PRODUCT", tc.outputs["Normal"], tuple(nrm), (-1000, -650))
-    mask = mt("GREATER_THAN", U, 0.0)
-    for a, op, b in ((U, "LESS_THAN", 1.0), (V, "GREATER_THAN", 0.0), (V, "LESS_THAN", 1.0), (F, "GREATER_THAN", 0.5)):
-        mask = mt("MULTIPLY", mask, mt(op, a, b))
-    mask = mt("MULTIPLY", mask, mt("LESS_THAN", mt("ABSOLUTE", W, 0.0), 0.004))
+    if pr.get("wrap"):
+        # (P2-837) a poster pasted round a pole: the image wrapped on the cylinder of radius r about the model's Z axis,
+        # from angle a0 (0 the road face, +Y; growing toward -X, the reader's right) through `arc`, z0 to z0 + h up
+        w = pr["wrap"]
+        sep = node(nt, "ShaderNodeSeparateXYZ", (-1200, -400))
+        nt.links.new(tc.outputs["Object"], sep.inputs[0])
+        X, Y, Z = sep.outputs["X"], sep.outputs["Y"], sep.outputs["Z"]
+        rad = mt("SQRT", mt("ADD", mt("MULTIPLY", X, X), mt("MULTIPLY", Y, Y)), 0.0)
+        ang = mt("ARCTAN2", mt("MULTIPLY", X, -1.0), Y)
+        U = mt("DIVIDE", mt("FLOORED_MODULO", mt("SUBTRACT", ang, float(w["a0"])), 2.0 * math.pi), float(w["arc"]))
+        V = mt("DIVIDE", mt("SUBTRACT", float(w["z0"]) + float(w["h"]), Z), float(w["h"]))
+        mask = mt("GREATER_THAN", U, 0.0)
+        for a, op, b in ((U, "LESS_THAN", 1.0), (V, "GREATER_THAN", 0.0), (V, "LESS_THAN", 1.0)):
+            mask = mt("MULTIPLY", mask, mt(op, a, b))
+        mask = mt("MULTIPLY", mask, mt("LESS_THAN", mt("ABSOLUTE", mt("SUBTRACT", rad, float(w["r"])), 0.0), 0.006))
+    else:
+        o = pr["origin"]
+        u = pr["u"]
+        v = pr["v"]
+        nrm = pr["normal"]
+        uu = sum(c * c for c in u)
+        vv = sum(c * c for c in v)
+        d = vm("SUBTRACT", tc.outputs["Object"], tuple(o), (-1200, -400))
+        U = vm("DOT_PRODUCT", d, tuple(c / uu for c in u), (-1000, -350))
+        V = vm("DOT_PRODUCT", d, tuple(c / vv for c in v), (-1000, -450))
+        W = vm("DOT_PRODUCT", d, tuple(nrm), (-1000, -550))
+        F = vm("DOT_PRODUCT", tc.outputs["Normal"], tuple(nrm), (-1000, -650))
+        mask = mt("GREATER_THAN", U, 0.0)
+        for a, op, b in ((U, "LESS_THAN", 1.0), (V, "GREATER_THAN", 0.0), (V, "LESS_THAN", 1.0), (F, "GREATER_THAN", 0.5)):
+            mask = mt("MULTIPLY", mask, mt(op, a, b))
+        mask = mt("MULTIPLY", mask, mt("LESS_THAN", mt("ABSOLUTE", W, 0.0), 0.004))
+    # (P2-837) `crop` [x0, y0, x1, y1]: one cell of an atlas (from its top left), else the whole image
+    c0x, c0y, c1x, c1y = pr.get("crop") or (0.0, 0.0, 1.0, 1.0)
     xy = node(nt, "ShaderNodeCombineXYZ", (-800, -400))
-    nt.links.new(U, xy.inputs["X"])
-    nt.links.new(mt("SUBTRACT", 1.0, V), xy.inputs["Y"])
+    nt.links.new(mt("ADD", mt("MULTIPLY", U, c1x - c0x), c0x), xy.inputs["X"])
+    nt.links.new(mt("SUBTRACT", 1.0 - c0y, mt("MULTIPLY", V, c1y - c0y)), xy.inputs["Y"])
     ti = node(nt, "ShaderNodeTexImage", (-600, -400))
     ti.image = bpy.data.images.load(pr["image"])
     ti.extension = "CLIP"

@@ -67,7 +67,7 @@ const FLAGS = ['low', 'high', 'recipe', 'licence', 'url', 'author', 'out', 'ppm'
 const BEVEL_PY = path.join(HERE, 'bevel_blender.py');
 /** (P2-842) The longest UV island a kind may keep, in metres on the model (bake_blender.py split_long): a tall mast's
  * strips are cut into rows, or their length alone sets the atlas scale. */
-export const ISLAND_MAX_M = { lamp_street_pole: 1.5 };
+export const ISLAND_MAX_M = { lamp_street_pole: 1.5, electric_pole: 0.8 };
 /**
  * (P2-1034) A kind's bake cage and ray reach in metres (bake_blender.py, default 0.02 and 0.04): the colonnade lamp's
  * cage bars stand 14 mm off its glass dome, and a 20 mm cage cast the bars' inner faces from inside the dome, so they
@@ -83,6 +83,16 @@ export const CAGE_M = { cp_colonnade_lamp: [0.008, 0.016] };
 export const PRINTS = {
   lamp_street_pole: [{ slot: 'metal_galvanised', image: 'game/assets/library/lamp_street_pole/lamp_street_pole_print_sign_albedo.png',
     origin: [-0.072, -0.17, 1.21], u: [0.144, 0, 0], v: [0, 0, -0.4], normal: [0, -1, 0] }],
+  // (P2-837) the LT pole's posters, wrapped round its foot section (radius 0.085 m) from the code kind's atlas
+  // (electric_pole.gd POSTERS: bottom, height, centre angle from the road face, arc), and the plumber's tin board
+  // tied on its west side (poles_blender.py BOARD: its face at x -0.101, 0.34 by 0.5 m, read from the west)
+  electric_pole: [
+    ...[[1.25, 0.36, 0.25, 2.8, 0], [1.7, 0.33, -2.3, 2.55, 1], [2.12, 0.34, 0.9, 2.6, 3], [0.55, 0.3, -0.7, 2.4, 4]].map(([z0, h, mid, arc, cell]) => ({
+      slot: 'metal_painted', image: 'game/assets/library/electric_pole/electric_pole_print_sign_albedo.png', crop: [cell * 0.2, 0, cell * 0.2 + 0.2, 1],
+      wrap: { r: 0.085, a0: mid - arc / 2, arc, z0, h } })),
+    { slot: 'metal_painted', image: 'game/assets/library/electric_pole/electric_pole_print_sign_albedo.png', crop: [0.4, 0, 0.6, 1],
+      origin: [-0.101, 0.17, 4.05], u: [0, -0.34, 0], v: [0, 0, -0.5], normal: [-1, 0, 0] },
+  ],
 };
 /** Licences a high source may carry (owner 2026-12-03: "CC0 and CC-BY"). */
 export const HIGH_LICENCES = ['CC0-1.0', 'CC-BY-4.0'];
