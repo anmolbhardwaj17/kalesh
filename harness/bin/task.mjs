@@ -19,6 +19,7 @@ import { phaseIndex, activePhase, computeNext } from './queue.mjs';
 import { TRIAGE, KINDS as TRIAGE_KINDS, TRIAGE_FROM, ACK_USAGE, unknownAckFlags, triageRequired, planTriage, emptyReplan, openReplan, closeReplan } from './triage.mjs';
 import { stringifyRegistry } from './rules_lib.mjs';
 import { studyGate, loadStudyContext } from './studygate.mjs';
+import { REFINE_USAGE, refineUsageError, emptyRegister, addRow, closeRow, listRows, parseRowSpec, rowError, statusLine as refineStatusLine, classesText, classesDue, openCounts, rowLine, renderPage, countPageRows, parsePage, importRows, refineSpecsFromArgv, PAGE_REL } from './refine_lib.mjs';
 
 const HELP = `Harness task CLI
 
@@ -48,8 +49,10 @@ const HELP = `Harness task CLI
                                   has a layout study with its facts file, a blueprint and target frames for every light
                                   (node harness/bin/studygate.mjs status shows what each zone lacks); --force-study "reason"
                                   overrides it (recorded, journaled). A wrong flag prints this line and exits 2
-  done <id> --summary "..." [--force-deps "reason"]
-                                  Mark done, journal it (on a partial task: closes the partial). Same dependency rule as start
+  done <id> --summary "..." [--refine "sev|system|where|what"]... [--force-deps "reason"] [--no-reap]
+                                  Mark done, journal it (on a partial task: closes the partial). Same dependency rule as start.
+                                  Each --refine (may repeat) adds one open row to the refine register with the task id (P2-1078);
+                                  "sev|system|class|where|what" also sets the class. A wrong flag prints this line and exits 2
   deps-report                     Tasks closed (done or partial) while a dependency was still open, and tasks forced with --force-deps
   partial <id> --reason "..." --followup <id> [--summary "..."] [--lane ${LANES.join('|')}] [--legacy] [--force]
                                   A task merged below its bar (P2-129): status partial, not done. One counted partial per
@@ -113,6 +116,7 @@ const HELP = `Harness task CLI
                                     of this phase and every earlier phase, plus optional ones with a play script (milestoneset.mjs)
   gate --final                    Prints ALL GATES PASSED when the whole game is done (every phase, every counted milestone)
   model <id> <fable|opus|sonnet|none>   Tag a task with its model tier (shown as MODEL <name> in show and next)
+${REFINE_USAGE}
   log "text"                      Append a line to the journal
 `;
 
@@ -132,16 +136,28 @@ const startUsageError = () => {
 };
 // P2-578: next and tag take only their own flags; a wrong flag (or --lane with no value) prints the command's help lines and
 // exits 2 before the state is opened. --help prints them and exits 0.
-const CMD_FLAGS = { next: ['lane'], tag: ['lane', 'look'] };
+const CMD_FLAGS = { next: ['lane'], tag: ['lane', 'look'], done: ['summary', 'refine', 'force-deps', 'no-reap'] };
 const cmdUsage = (c) => { const l = HELP.split('\n'); const s = l.findIndex((x) => x.startsWith(`  ${c} `)); let e = s + 1; while (e < l.length && /^ {4,}/.test(l[e])) e++; return l.slice(s, e).join('\n'); };
 const cmdUsageError = () => {
   if (!CMD_FLAGS[cmd]) return null;
   const bad = Object.keys(args).filter((k) => k !== '_' && k !== 'help' && !CMD_FLAGS[cmd].includes(k)).map((k) => `--${k}`);
-  const extra = args._.slice(cmd === 'tag' ? 2 : 1).map(String);
+  const extra = args._.slice(cmd === 'tag' || cmd === 'done' ? 2 : 1).map(String);
   if (bad.length || extra.length) return { exit: 2, text: `${cmd}: unknown ${[...bad, ...extra].join(' ')}\n${cmdUsage(cmd)}` };
   if (args.help !== undefined) return { exit: 0, text: cmdUsage(cmd) };
   if (args.lane === true) return { exit: 2, text: `${cmd}: --lane needs a value\n${cmdUsage(cmd)}` };
   if (cmd === 'tag' && args._[1] === undefined) return { exit: 2, text: `tag: which task?\n${cmdUsage(cmd)}` };
+  if (cmd === 'done') {
+    if (args._[1] === undefined) return { exit: 2, text: `done: which task?\n${cmdUsage(cmd)}` };
+    // P2-1078: every --refine row is checked before the state is opened, so a bad row marks nothing done.
+    const rs = refineSpecsFromArgv(process.argv.slice(2));
+    if (rs.error) return { exit: 2, text: `done: ${rs.error}\n${cmdUsage(cmd)}` };
+    for (const spec of rs.specs) {
+      const f = parseRowSpec(spec);
+      const err = f.error || rowError({ ...f, source: 'self' });
+      if (err) return { exit: 2, text: `done: ${err}\n${cmdUsage(cmd)}` };
+    }
+    return null;
+  }
   const lane = args.lane === undefined ? null : String(args.lane);
   if (lane && !LANES.includes(lane) && !(cmd === 'tag' && lane === 'auto')) return { exit: 2, text: `${cmd}: unknown lane ${lane} (lanes: ${LANES.join(', ')}${cmd === 'tag' ? ', auto' : ''})\n${cmdUsage(cmd)}` };
   if (cmd === 'tag' && !lane && (args.look === undefined || args.look === true)) return { exit: 2, text: `tag: which lane or look?\n${cmdUsage(cmd)}` };
@@ -152,7 +168,7 @@ const cmdUsageError = () => {
 // there and, when the command ends well, commit "state: ..." and push it to main (harness/bin/statestore.mjs). The files are
 // the same from every checkout and no task branch carries them. `done` lands its state early (before the slow process reap).
 const READ_ONLY = new Set([undefined, 'help', '--help', 'status', 'next', 'show', 'inbox', 'gate', 'partials', 'deps-report', 'stages', 'brief']);
-const readOnlyCmd = () => READ_ONLY.has(cmd) || ((cmd === 'promise' || cmd === 'replan') && (args._[1] === undefined || args._[1] === 'list')) || (cmd === 'inbox-ack' && (args.help === true || args._[1] === '--help' || unknownAckFlags(args).length > 0)) || startUsageError() !== null || cmdUsageError() !== null;
+const readOnlyCmd = () => READ_ONLY.has(cmd) || ((cmd === 'promise' || cmd === 'replan') && (args._[1] === undefined || args._[1] === 'list')) || (cmd === 'refine' && (refineUsageError(args) !== null || ['list', 'classes'].includes(args._[1]))) || (cmd === 'inbox-ack' && (args.help === true || args._[1] === '--help' || unknownAckFlags(args).length > 0)) || startUsageError() !== null || cmdUsageError() !== null;
 let stateOpen = false;
 function landState(ok = true) {
   if (!stateOpen) return;
@@ -170,6 +186,16 @@ function saveBacklog(b) { b.updated = nowISO(); writeJSON(PATHS.backlog, b); }
 function loadPromises() { return readJSON(PATHS.promises, emptyList()); }
 function savePromises(d) { writeJSON(PATHS.promises, d); }
 function loadReplan() { return readJSON(PATHS.replan, emptyReplan()); }
+function loadRefine() { return readJSON(PATHS.refine, emptyRegister()); }
+// P2-1078: the register and its page are written together (both state tree files); prints the row count of both.
+function saveRefine(d) {
+  writeJSON(PATHS.refine, d);
+  const md = renderPage(d);
+  fs.mkdirSync(path.dirname(PATHS.refinePage), { recursive: true });
+  fs.writeFileSync(PATHS.refinePage, md);
+  const pc = countPageRows(md);
+  return `refine.json: ${d.rows.length} rows (${d.rows.filter((r) => r.state === 'open').length} open); ${PAGE_REL}: ${pc.total} rows (${pc.open} open)`;
+}
 function loadState() { return readJSON(PATHS.state, {}); }
 function saveState(patch) { const s = { ...loadState(), ...patch, updated: nowISO() }; writeJSON(PATHS.state, s); return s; }
 
@@ -331,6 +357,7 @@ switch (cmd) {
       next: nx.sentinel ? `${nx.sentinel}${nx.phase ? ' ' + nx.phase.id : ''}${nx.task ? ' ' + nx.task.id : ''}${nx.items ? ' ' + nx.items.map((i) => i.id).join(',') : ''}` : `${nx.task.id} ${nx.task.title}`,
       replan_open: openReplan(loadReplan()).map((i) => i.id),
       promises_open: openPromises(loadPromises(), b).map((p) => ({ id: p.id, ageDays: p.ageDays, by: p.by, ready: p.ready, text: p.text })),
+      refine: { open: openCounts(loadRefine()).total, by_sev: openCounts(loadRefine()).bySev, class_fix_due: classesDue(loadRefine()).map((d) => `${d.system}/${d.class}`) },
       inbox_unacked: inbox.length,
       blocked: blocked.map((t) => `${t.id} ${t.title}`),
       last_verify: rep ? `${rep.mode} ${rep.ok ? 'OK' : 'FAIL'} at ${rep.finishedAt}` : 'none',
@@ -347,6 +374,7 @@ switch (cmd) {
       `debt: ${out.debt.length ? `${out.debt.length} open partial(s), ${out.debt.filter((d) => !d.legacy).length} counted against a lane  -> run: node harness/bin/task.mjs partials` : 'none'}`,
       `next: ${out.next}`,
       promiseStatusLine(openPromises(loadPromises(), b)),
+      refineStatusLine(loadRefine()),
       `inbox: ${out.inbox_unacked} unacknowledged mentor message(s)${out.inbox_unacked ? '  -> run: node harness/bin/task.mjs inbox' : ''}`,
       `replan: ${out.replan_open.length ? `${out.replan_open.length} open item(s) ${out.replan_open.join(', ')}  -> the planner takes them at the next task boundary (task.mjs replan)` : 'none'}`,
       `blocked: ${out.blocked.length ? out.blocked.join('; ') : 'none'}`,
@@ -428,6 +456,7 @@ switch (cmd) {
   }
 
   case 'done': {
+    { const ue = cmdUsageError(); if (ue) { (ue.exit ? console.error : print)(ue.text); process.exit(ue.exit); } }
     const b = loadBacklog(); const t = taskById(b, args._[1]);
     if (!args.summary || args.summary === true) { console.error('done needs --summary "what changed and how it was verified"'); process.exit(2); }
     const forced = checkDeps(b, t, 'done');
@@ -440,6 +469,19 @@ switch (cmd) {
     saveState({ currentTask: null, lastTaskDone: t.id, tasksDoneSinceArtPass: (t.agent === 'art-director' ? 0 : (st.tasksDoneSinceArtPass || 0) + 1) });
     appendJournal(`${wasPartial ? `[${t.id}] partial closed: ${args.summary}` : `[${t.id}] done: ${t.summary}`}${forced ? ` [FORCED over open deps ${forced.deps.join(', ')}: ${forced.reason}]` : ''}`);
     print(wasPartial ? `done ${t.id} (partial closed)` : `done ${t.id}`);
+    // P2-1078: one refine row per --refine, from this task (checked before the state opened, in cmdUsageError).
+    const specs = refineSpecsFromArgv(process.argv.slice(2)).specs;
+    if (specs.length) {
+      let reg = loadRefine(); const added = [];
+      for (const spec of specs) {
+        const r = addRow(reg, { ...parseRowSpec(spec), source: 'self', from: t.id }, { at: nowISO() });
+        if (r.error) { console.error(`done: ${r.error}`); process.exit(2); }
+        reg = r.data; added.push(r.row);
+      }
+      const counts = saveRefine(reg);
+      for (const row of added) { appendJournal(`refine ${row.id} added from ${t.id} [${row.sev}] ${row.system}: ${row.what}`); print(`refine ${row.id} added: ${rowLine(row)}`); }
+      print(counts);
+    }
     // P2-129: a finished follow-up does not close its partial by itself; the bar is judged, then the partial is closed.
     for (const pid of partialsWaitingOn(b, t.id)) print(`partial ${pid} waits on ${t.id}: if ${t.id} brought it to its bar, run task.mjs done ${pid} --summary "..."; else task.mjs partial ${pid} --reason "..." --followup <new id>`);
     landState();
@@ -802,6 +844,47 @@ switch (cmd) {
     appendJSONL(PATHS.inboxAcks, { id, ts: nowISO(), reply: String(args.reply), tasks: [...new Set([...splitList(args.tasks, /,/), ...newIds])], ...(triage ? { triage } : {}), ...(promises.length ? { promises } : {}), ...(args['no-promise'] && args['no-promise'] !== true ? { noPromise: String(args['no-promise']) } : {}) });
     appendJournal(`mentor message ${id} handled${triage ? ` (triage ${triage.kind})` : ' (before triage)'}: ${args.reply}`);
     print([`acknowledged ${id}${triage ? ` as ${triage.kind}: ${TRIAGE[triage.kind]}` : ' (a note from before triage)'}`, ...out].join('\n')); break;
+  }
+
+  case 'refine': {
+    // P2-1078: the refine register (refine_lib.mjs). Usage errors exit before the state opens (readOnlyCmd).
+    { const ue = refineUsageError(args); if (ue) { (ue.exit ? console.error : print)(ue.text); process.exit(ue.exit); } }
+    const sub = args._[1];
+    const reg = loadRefine();
+    const str = (k) => (args[k] === undefined || args[k] === true ? '' : String(args[k]));
+    if (sub === 'list') {
+      const rows = listRows(reg, { system: str('system'), sev: str('sev'), cls: str('class'), all: !!args.all });
+      if (args.json) print(JSON.stringify(rows, null, 2));
+      else print(rows.length ? `${rows.length} ${args.all ? '' : 'open '}row${rows.length === 1 ? '' : 's'}\n${rows.map((r) => `  ${rowLine(r)}`).join('\n')}` : 'No rows match.');
+    } else if (sub === 'classes') {
+      print(args.json ? JSON.stringify(classesDue(reg), null, 2) : classesText(reg));
+    } else if (sub === 'add') {
+      const spec = args._[2] !== undefined ? parseRowSpec(args._[2]) : { sev: str('sev'), system: str('system'), class: '', where: str('where'), what: str('what') };
+      if (spec.error) { console.error(`refine add: ${spec.error}\n${REFINE_USAGE}`); process.exit(2); }
+      if (args._[2] !== undefined && ['sev', 'system', 'where', 'what'].some((k) => args[k] !== undefined)) { console.error(`refine add: give the row as "sev|system|where|what" or as flags, not both\n${REFINE_USAGE}`); process.exit(2); }
+      const msg = str('msg');
+      const r = addRow(reg, { ...spec, class: str('class') || spec.class, source: str('source') || (msg ? 'owner' : 'self'), from: [str('from'), msg].filter(Boolean).join(', ') }, { at: nowISO() });
+      if (r.error) { console.error(`refine add: ${r.error}\n${REFINE_USAGE}`); process.exit(2); }
+      const counts = saveRefine(r.data);
+      appendJournal(`refine ${r.row.id} added [${r.row.sev}] ${r.row.system}: ${r.row.what}${r.row.from ? ` (from ${r.row.from})` : ''}`);
+      print(`${r.row.id} added: ${rowLine(r.row)}\n${counts}`);
+    } else if (sub === 'close') {
+      const r = closeRow(reg, args._[2], { by: str('by'), note: str('note'), at: nowISO() });
+      if (r.error) { console.error(`refine close: ${r.error}`); process.exit(r.error.startsWith('no refine row') ? 2 : 1); }
+      const counts = saveRefine(r.data);
+      appendJournal(`refine ${r.row.id} closed by ${r.row.closed.by}${r.row.closed.note ? `: ${r.row.closed.note}` : ''}`);
+      print(`${r.row.id} closed by ${r.row.closed.by}\n${counts}`);
+    } else if (sub === 'page') {
+      print(saveRefine(reg));
+    } else if (sub === 'import') {
+      const file = path.resolve(String(args._[2]));
+      if (!fs.existsSync(file)) { console.error(`refine import: no file ${args._[2]}`); process.exit(2); }
+      const r = importRows(reg, parsePage(fs.readFileSync(file, 'utf8')));
+      const counts = saveRefine(r.data);
+      if (r.added.length) appendJournal(`refine import from ${path.basename(file)}: ${r.added.map((x) => x.id).join(', ')}`);
+      print(`imported ${r.added.length} row${r.added.length === 1 ? '' : 's'}${r.added.length ? ` (${r.added.map((x) => x.id).join(', ')})` : ''}\n${counts}`);
+    }
+    break;
   }
 
   case 'replan': {

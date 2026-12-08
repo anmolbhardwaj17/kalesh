@@ -1603,3 +1603,9 @@ Decision: the intake writes a Blender-made model as `<kind>_baked.glb` next to t
 - Starting money (Claude call): driver 300, cop 1500, fixer 800 rupees. Money is soft (GAME.md), it never blocks the story; tune at the economy pass.
 - Autosave on getting out of a vehicle, every 300 s of play and on quit, at most one per 5 s of sim; missions call autosave(reason) after a pass. Harness runs (--debug, --verify) save to user://saves_harness/<pid>/ and delete it at the end, so a verify run never touches the player's save.
 - Why: GAME.md "Characters and save" (all three states from day 1); a second file guards the save against a crash mid write on top of the atomic rename.
+
+## 2026-12-09 The refine register lives in the state tree with its page (P2-1078)
+- Decision: harness/state/refine.json is a state tree file (statestore.mjs STATE_FILES), and so is its page harness/design/REFINE.md: the tree's sparse set widens to that one page (SPARSE, applied on the next state write for trees made before). Every refine write rewrites the page, and both land on main in one state commit.
+- Why: rows come from every lane (done --refine, owner notes, the window). A page written in each checkout would conflict at every PR merge; one page beside the data on main cannot drift.
+- Seed: rows R-001 to R-039 as the hand page had them (R-008 closed, by orchestrator). The four gameplay track rows became R-040 to R-043 with sev and class set at the seed (Claude call): minimap shape 10m/shape, search tint 10m/feature, turn card car/missing, HUD look Q1 B 10m/look. The "Not rows" lines became page notes.
+- A row given as "sev|system|where|what" has no class; "sev|system|class|where|what" sets it. Only rows with a class count toward a class fix.
