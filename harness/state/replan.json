@@ -2401,6 +2401,13 @@
         "by": "orchestrator",
         "note": "Blender lane paused (no new Blender bakes or Blender builders) until Anmol says resume; one world builder only; full npm tests one at a time. Mode line in project rules and decisions.md."
       }
+    },
+    {
+      "id": "RP-185",
+      "msg": "mmxf4m6ae",
+      "text": "Fable flow audit (owner 2026-12-09): why the same faults come back across builders; switch to foundation first, build fast, refine later on owner and self-found tickets; full tests every 3 to 4 days instead of per merge; smaller tasks, fewer partial chains, lighter rules. Planner writes the audit and the new flow; the orchestrator applies it.",
+      "at": "2026-12-08T20:03:04.341Z",
+      "status": "open"
     }
   ]
 }
