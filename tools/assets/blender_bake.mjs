@@ -110,6 +110,14 @@ export const PRINTS = {
       origin: [0.28, 0.206, 1.18], u: [-0.2, 0, 0], v: [0, 0, -0.2], normal: [0, 1, 0] },
     { slot: 'metal_painted_grey', image: 'game/assets/library/electric_box/electric_box_print_sign_albedo.png', crop: [2 / 3, 0, 1, 1],
       origin: [0.4, -0.09, 0.68], u: [0, 0.18, 0], v: [0, 0, -0.18], normal: [1, 0, 0] },
+    // (P2-1042) handbills pasted over the doors and the west end (reader P2-840: no posters on a Delhi pillar), from the
+    // pole's poster atlas (electric_pole.gd POSTERS: tuition, room to let, plumber)
+    { slot: 'metal_painted_grey', image: 'game/assets/library/electric_pole/electric_pole_print_sign_albedo.png', crop: [0, 0, 0.2, 1],
+      origin: [0.34, 0.206, 0.8], u: [-0.22, 0, 0], v: [0, 0, -0.33], normal: [0, 1, 0] },
+    { slot: 'metal_painted_grey', image: 'game/assets/library/electric_pole/electric_pole_print_sign_albedo.png', crop: [0.4, 0, 0.6, 1],
+      origin: [-0.07, 0.206, 0.72], u: [-0.2, 0, 0], v: [0, 0, -0.3], normal: [0, 1, 0] },
+    { slot: 'metal_painted_grey', image: 'game/assets/library/electric_pole/electric_pole_print_sign_albedo.png', crop: [0.2, 0, 0.4, 1],
+      origin: [-0.4, 0.13, 0.98], u: [0, -0.22, 0], v: [0, 0, -0.33], normal: [-1, 0, 0] },
   ],
 };
 /** Licences a high source may carry (owner 2026-12-03: "CC0 and CC-BY"). */

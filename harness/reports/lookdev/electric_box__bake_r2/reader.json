@@ -1,0 +1,48 @@
+{
+ "asset": "electric_box__bake_r2",
+ "sheet": "2026-12-08.jpg",
+ "photo": "harness/design/reference/reality/electric_box/add_01.jpg (2026-02-07, Misa.stefanovic.07, CC BY-SA 4.0)",
+ "maker": "builder P2-1042",
+ "reader": "reader P2-1042 look-dev reader",
+ "model": "sonnet",
+ "batch": [
+  "wire_strip__r3",
+  "electric_box__bake_r2"
+ ],
+ "bar": "common",
+ "minutes": 10,
+ "rows": [
+  {
+   "differs": "The new door is no longer a clean flat green: it has rust-orange streaks and a patchy mottled finish at 3 m. Rust is still a bit even and brownish over the whole door, where the photo box shows rust in drips from the top and edges with bare grey metal.",
+   "notice": 3
+  },
+  {
+   "differs": "Plinth is no longer bright peach: it reads brick-brown and darker at 3 m, but still warmer and redder than the photo's grey-brown concrete base.",
+   "notice": 3
+  },
+  {
+   "differs": "At 10 m the new box reads warm brown-orange, clearly distinct from the old green model; slightly warmer than the faded photo box, but the photo's box is too small to judge colour at that distance.",
+   "notice": 0
+  },
+  {
+   "differs": "Door face is covered in many small bright orange, yellow and white poster or sticker patches; at 3 m and in sun they glow like lit windows. The photo shows fewer, larger torn stickers and a plain faded door.",
+   "notice": 3
+  },
+  {
+   "differs": "New box is still the same footprint, proportions and two-door layout as the old model (0.92 x 1.45 m); the silhouette is nearly identical. The photo boxes are varied: a taller or wider cabinet with a pitched or flat hood and vents.",
+   "notice": 3
+  },
+  {
+   "differs": "A curved dark guard rail or bracket sits at the front base, new compared to the old model. Odd for a box cabinet and not in the photo.",
+   "notice": 3
+  },
+  {
+   "differs": "Back and sides are plain muted green with almost no wear, unlike the heavily worn front. Photo sides carry grime, rust and wall-contact stains.",
+   "notice": 3
+  },
+  {
+   "differs": "At 22:00 the box front stays dark with the stickers faintly visible; fine.",
+   "notice": 0
+  }
+ ]
+}

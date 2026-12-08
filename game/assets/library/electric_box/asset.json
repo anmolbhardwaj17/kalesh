@@ -4,29 +4,58 @@
   "original": "electric_box.glb",
   "state": "candidate",
   "stateReason": "passed the intake; an asset is approved only after a critic or the judge scores it in place",
-  "source": "code_model",
-  "licence": "own code (project)",
+  "source": "blender_model",
+  "licence": "own work (project)",
   "sourceUrl": null,
   "files": [
-    "game/assets/library/electric_box/electric_box.glb"
+    "game/assets/library/electric_box/electric_box_baked.glb",
+    "game/assets/library/electric_box/electric_box_albedo_new.webp",
+    "game/assets/library/electric_box/electric_box_roughness_new.webp",
+    "game/assets/library/electric_box/electric_box_albedo_used.webp",
+    "game/assets/library/electric_box/electric_box_roughness_used.webp",
+    "game/assets/library/electric_box/electric_box_albedo_old.webp",
+    "game/assets/library/electric_box/electric_box_roughness_old.webp"
   ],
-  "sha256": "a26569c673a7baa624ced589b3015c829f05a1e55e54f21270a7f6768508cc21",
+  "sha256": "703a861013c5d55abd69667e8f03e14ba4fc1bc34269f29dea48eaf5f3b4ad60",
   "measured": {
     "tris": [
-      294,
-      58,
-      20
+      238,
+      32,
+      18
     ],
-    "texelDensity": 1439,
+    "texelDensity": 730,
     "materials": [
-      "concrete_precast",
       "metal_painted_grey",
-      "print_sign",
+      "concrete_precast",
       "plastic_moulded"
     ],
     "collision": "box",
     "scale": 1
   },
-  "date": "2026-11-19T18:39:01.452Z",
-  "report": "harness/reports/intake/electric_box.json"
+  "date": "2026-12-08T05:51:58.105Z",
+  "report": "harness/reports/intake/electric_box.json",
+  "code": {
+    "source": "code_model",
+    "files": [
+      "game/assets/library/electric_box/electric_box.glb"
+    ],
+    "sha256": "a26569c673a7baa624ced589b3015c829f05a1e55e54f21270a7f6768508cc21",
+    "measured": {
+      "tris": [
+        294,
+        58,
+        20
+      ],
+      "texelDensity": 1439,
+      "materials": [
+        "concrete_precast",
+        "metal_painted_grey",
+        "print_sign",
+        "plastic_moulded"
+      ],
+      "collision": "box",
+      "scale": 1
+    },
+    "date": "2026-11-19T18:39:01.452Z"
+  }
 }

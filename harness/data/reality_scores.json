@@ -4350,18 +4350,12 @@
     },
     {
       "id": "electric_box",
-      "task": "P2-156",
-      "date": "2026-11-20",
-      "scorer": "critic",
-      "verified": true,
-      "by": "verifier P2-156 045a1e7",
-      "commit": "045a1e7",
-      "source": {
-        "report": "harness/data/critic/P2-156/2026-11-20.json",
-        "role": "verifier",
-        "task": "P2-156",
-        "commit": "045a1e7"
-      },
+      "task": "P2-1042",
+      "date": "2026-12-08",
+      "scorer": "builder",
+      "verified": false,
+      "by": "builder P2-1042",
+      "commit": "2aa0b256a",
       "sheet": "harness/reports/reality/electric_box.jpg",
       "refs": [
         "harness/design/reference/reality/electric_box/add_00.jpg",
@@ -4369,31 +4363,20 @@
         "harness/design/reference/reality/electric_box/add_00.jpg"
       ],
       "scores": {
-        "shape": 8,
+        "shape": 7,
         "size": 8,
-        "material": 7.5,
-        "wear": 7.5,
-        "detail": 7.5,
-        "mounting": 8,
-        "light": 7,
-        "game": 7.5
+        "material": 7,
+        "wear": 7,
+        "detail": 6,
+        "mounting": 7,
+        "light": 6,
+        "game": 7
       },
-      "view": "walkup",
-      "why": {
-        "shape": "double door pillar with plinth matches photo 06",
-        "size": "real height against the figure",
-        "material": "dusty green paint with tonal patches",
-        "wear": "corner rust and grime, doors fairly clean",
-        "detail": "stickers, vents and a plate, hinges small",
-        "mounting": "plinth sits on paving",
-        "light": "night close board near black, no bounce",
-        "game": "reads as a feeder pillar"
-      },
-      "average": 7.63,
-      "meets": true,
-      "pass": true,
-      "notes": "Walk-up bar 7.5, average 7.63, passes. Lowest line is light at night",
-      "status": "ok",
+      "average": 6.88,
+      "meets": false,
+      "pass": false,
+      "notes": "P2-1042 Blender round 2 bake (old) on the look-dev stage: rust where paint is knocked off, three handbills and the plates, two feeders out of the ends into the ground; plinth still reads warm tan, cable foot pale in the dust band",
+      "status": "redo",
       "round": 1,
       "history": [
         {
@@ -4411,6 +4394,23 @@
             "mounting": 8,
             "light": 7.5,
             "game": 8
+          }
+        },
+        {
+          "date": "2026-11-20",
+          "scorer": "critic",
+          "by": "verifier P2-156 045a1e7",
+          "average": 7.63,
+          "pass": true,
+          "scores": {
+            "shape": 8,
+            "size": 8,
+            "material": 7.5,
+            "wear": 7.5,
+            "detail": 7.5,
+            "mounting": 8,
+            "light": 7,
+            "game": 7.5
           }
         }
       ]

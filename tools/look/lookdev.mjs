@@ -111,7 +111,7 @@ const head = [
   text(16, 72, `look-dev stage, ${date}, git ${sha}, light rig: ${opt.lightCal ? 'calibrated' : LD.rig}`, 17, '#cfd2d6'),
   text(16, 100, 'grey floor 18 percent, street strip (footpath pavers, kerb), grey ball, chrome ball, 24 patch chart, figure 1.75 m', 15, '#aeb2b8'),
   text(16, 124, 'rows: the game\'s own day cycle at 12:00, 12:00 in open shade (sun off), 18:30, 22:00 under one street lamp', 15, '#aeb2b8'),
-  text(16, 148, isStrip ? 'street strip: 3 poles 26 m apart, their bays, drops to 2 blockout fronts, clamps, coils, feeder pillar; cells round the middle pole at 3, 10 and 25 m' : `cells: four angles at 3 m (more when the asset is bigger), one at 10 m; ${sizes}`, 15, '#aeb2b8'),
+  text(16, 148, isStrip ? 'street strip: 3 poles 26 m apart, bays along, drops to 2 fronts behind and 2 across the road; cells at 3, 10 and 25 m' : `cells: four angles at 3 m (more when the asset is bigger), one at 10 m; ${sizes}`, 15, '#aeb2b8'),
   text(16, 172, `shots: harness/reports/shots/lookdev_${opt.id}_<light>_<view>.png`, 13, '#8d9198'),
   text(L.width - photoBox.w - 16, H.h - 10, photoLine.slice(0, 90), 13, '#cfd2d6'),
 ];
