@@ -3250,3 +3250,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-09 02:30 [P2-965] edited: title, accept, type system (+3 lines)
 - 2026-12-09 02:30 [P2-983] deps now: P2-964, P2-961, P2-960, P2-962, P2-963
 - 2026-12-09 02:30 [P2-983] edited: desc+
+- 2026-12-09 02:30 [P2-984] deps now: P2-964, P2-961, P2-960, P2-962, P2-963
