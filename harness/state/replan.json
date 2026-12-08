@@ -2420,6 +2420,18 @@
       "text": "Gameplay track next to the world track (owner 2026-12-09): a vertical slice on the golden street and Chandni Chowk with the mission system (start, objectives, triggers, fail and retry, reward), a grey HUD and minimap from HUD.md mockup defaults, the map screen with waypoints, talking to mission givers, save and progress, then the first two missions playable start to end. Small tasks in the FOUNDATION FIRST, BUILD FAST flow; runs as its own builder lane while Blender is paused. HUD final look waits for the owner's answers to HUD.md questions and lands as refine work.",
       "at": "2026-12-08T20:29:24.046Z",
       "status": "open"
+    },
+    {
+      "id": "RP-187",
+      "msg": "mmxf5kr1t",
+      "text": "i want u to take inspo from gta 6, see how their hud and gamelpya helpers and all and amapa and all is setp and take inspo from it",
+      "at": "2026-12-08T20:30:01.645Z",
+      "status": "done",
+      "done": {
+        "at": "2026-12-08T20:30:01.645Z",
+        "by": "orchestrator",
+        "note": "Gameplay track planner (RP-186) told to research GTA VI HUD, mission helpers and map screen and set the grey HUD, minimap, map and helper task defaults from what we take (inspiration only, no copying)"
+      }
     }
   ]
 }
