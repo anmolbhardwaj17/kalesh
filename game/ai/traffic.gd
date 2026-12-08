@@ -1,19 +1,14 @@
 ## Traffic on the lane model (P2-045 stand-in, P2-096 spacing, P2-161 kinds, zones and signals; ARCH row `ai/`; the
 ## seed of the P3 traffic system). Lane followers on the lane graph of the loaded tiles. An agent is one vehicle of a
-## kind (game/data/traffic/kinds.json, traffic_bodies.gd): it keeps to the pieces its access mode may use (the access
-## model of P2-042), follows its lane at its kind's speed, keeps a following distance to any body ahead of it, of any
-## kind and on any piece (a footprint scan, traffic_geo.gd), gives way where two paths cross, stops behind the stop
-## line of a red signal (traffic_signals.gd; a few two-wheelers and autos creep or jump, as its kind's data says),
-## sounds its horn when the green comes and the queue has not moved, and moves over to the lane beside it past a body
-## that stands or crawls. Kinematic: the player, and a vehicle nobody drives (traffic_player.gd), are bodies the agents
-## wait for and pass, never ones they push; each body carries a kinematic box the player's vehicle and the player on
-## foot hit (traffic_solid.gd, P2-292).
-## Three ways to run it (the live ring, P2-958: traffic_live.gd, round the player outside the zones, --traffic-ring=on):
-##   a zone (traffic_zone.gd, game/data/traffic/zones.json): flows through a street by the light of the day, with
-##     signals; started by start({zone}) or by itself when the player comes near (game arg --traffic=on, the default
-##     outside harness runs; --traffic=off never);
-##   the ring (the old stand-in, start({count, radius, ...})): `count` agents put down on random pieces round the
-##     player and put down again when they fall behind; no signals, no lane changes.
+## kind (kinds.json, traffic_bodies.gd) on the pieces its access mode may use (P2-042), at its kind's speed, keeping a
+## following distance to any body ahead on any piece (a footprint scan, traffic_geo.gd); it gives way where paths cross,
+## stops at a red signal (traffic_signals.gd), horns, and moves over past a body that stands. Kinematic: the player and
+## a vehicle nobody drives (traffic_player.gd) are bodies it waits for and passes, never pushes; each body carries a
+## box the player hits (traffic_solid.gd, P2-292). In the live ring a step never ends inside another body (P2-1085,
+## traffic_guard.gd).
+## Three ways to run it: the live ring (P2-958, traffic_live.gd, round the player outside the zones, --traffic-ring=on);
+## a zone (traffic_zone.gd, zones.json) with signals, by start({zone}) or by itself near the player (--traffic=on);
+## the old ring stand-in (start({count, radius, ...})): agents on random pieces round the player, put down again.
 ## Pieces are checked against the mode every tick (`audit`); overlaps and bodies off their lane are counted. Sim tick.
 extends Node3D
 
@@ -35,6 +30,7 @@ const Indicators := preload("res://ai/traffic_indicators.gd")
 const Riders := preload("res://ai/traffic_riders.gd")
 const Turns := preload("res://ai/traffic_turns.gd")
 const Sweep := preload("res://ai/traffic_sweep.gd")
+const Guard := preload("res://ai/traffic_guard.gd")
 const Buildings := preload("res://world/systems/buildings.gd")
 
 ## The bumper to bumper gap kept to a body ahead when stopped, metres, and the time gap added at speed, seconds.
@@ -341,9 +337,9 @@ func _tick(dt: float) -> void:
 				if turn % FAR_EVERY != 0:
 					continue
 				if (turn / FAR_EVERY) % 2 != 0 or _think(a, i, dt * FAR_EVERY * 2.0, focus):
-					_move(a, i, dt * FAR_EVERY)
+					_go(a, i, dt * FAR_EVERY)
 			elif turn % THINK != 0 or _think(a, i, dt * THINK, focus):
-				_move(a, i, dt)
+				_go(a, i, dt)
 		if a.has("dead"):
 			dead = true
 			continue
@@ -471,6 +467,13 @@ func _move(a: Dictionary, i: int, dt: float) -> void:
 	place(a, p)
 	if zone != null and zone.outside(a.p):
 		lost(a, "exit")
+
+
+## (P2-1085) A step of the live ring under the separation guard (traffic_guard.gd): never into another body's box.
+func _go(a: Dictionary, i: int, dt: float) -> void:
+	var g: Variant = Guard.before(self, a, i, dt) if opts.has("live") else null
+	_move(a, i, dt)
+	Guard.after(self, a, g, dt)
 
 
 ## The bumper to bumper room to the nearest agent ahead on this piece (in its way: not one riding beside it) or, near

@@ -15,6 +15,8 @@
 // (P2-1015) A ring body keeps left only in a narrow lane with no lane of its way beside it (a gali): on the 3.5 m lanes
 // of a main road it kept left too, and a body moving over jumped 1 to 1.2 m sideways into a bus beside it. Printed:
 // slides and slideMaxM (bodies moved sideways to their heading between two checks).
+// (P2-1085) Under every rule the separation guard keeps any two bodies apart: overlapTicks must be 0; printed: guard
+// {holds, maxS, at} (steps taken back, the longest hold and who held whom).
 // params: {pin, shot, settle (s, 35), watch (s, 90), reach (m, 120)}
 const S = window.__sim;
 const D = S.D;
@@ -58,7 +60,7 @@ const row = {
   target: live.target, alive: live.alive, pieces: live.pieces, byClass: live.byClass, putDown: au.putDown, despawned: au.despawned,
   popIn: au.popIn, popOut: au.popOut, heldAtEnd: live.held, junctionMaxS: live.junctionMaxS, junctionAt: live.junctionAt, junctionWhy: live.junctionWhy, under: live.under, frame: live.frame,
   bad: au.bad, overlapMax: au.overlapMax, overlapTicks: au.overlapTicks, overlapList: (au.overlapList || []).slice(0, 4), kinds: au.kinds,
-  jxSameWay: au.jxSameWay, jxSameWayMax: au.jxSameWayMax, jxList: au.jxList || [], laneChanges: au.laneChanges, slides: au.slides, slideMaxM: au.slideMaxM, stuckList: (au.stuckList || []).slice(0, 2),
+  guard: au.guard || { holds: 0, maxS: 0 }, jxSameWay: au.jxSameWay, jxSameWayMax: au.jxSameWayMax, jxList: au.jxList || [], laneChanges: au.laneChanges, slides: au.slides, slideMaxM: au.slideMaxM, stuckList: (au.stuckList || []).slice(0, 2),
   cost: { tickMs: info.cost.tickMs, tickMsMax: info.cost.tickMsMax, frameP50: perf?.frameMs?.p50, frameP95: perf?.frameMs?.p95, drawCalls: perf?.drawCalls, load: [load0?.avg1, load1?.avg1], cores: load1?.cores },
 };
 S.log('traffic ring', row);
@@ -75,6 +77,10 @@ const sameWay = (au.overlapList || []).filter((o) => o.m > 0.3 && o.head && (o.h
 if (sameWay.length) problems.push(`bodies going the same way inside each other by ${Math.max(...sameWay.map((o) => o.m))} m (${sameWay[0].a} and ${sameWay[0].b} on ${sameWay[0].piece})`);
 // (P2-1013) no two bodies going the same way inside each other (over 0.1 m, boxes shrunk 0.1 m a side) where one of
 // them is on a junction path with no signal (the live ring has none): counted by the traffic's audit every check
+// (P2-1085) the separation guard (game/ai/traffic_guard.gd): no two bodies inside each other at all (boxes shrunk 0.1 m
+// a side, every check), and none held still by the guard for 20 s or more (a dead lock)
+if (au.overlapTicks !== 0) problems.push(`bodies inside each other on ${au.overlapTicks} checks, worst ${au.overlapMax} m`);
+if (row.guard.maxS >= 20) problems.push(`a body held by the separation guard for ${row.guard.maxS} s (${(row.guard.at || []).join(' ')})`);
 if (au.jxSameWay !== 0) problems.push(`same-way overlaps on unsignalled junction paths: ${au.jxSameWay} checks, worst ${au.jxSameWayMax} m`);
 if (problems.length) return S.failed(problems.join('; '));
 return S.ok(row);

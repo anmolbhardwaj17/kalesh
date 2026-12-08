@@ -186,6 +186,9 @@ static func begin(t: Node, o: Dictionary) -> Dictionary:
 	t.opts = {"live": true, "seed": int(o.get("seed", 7)), "mesh": str(o.get("mesh", "traffic")), "radius": float(c.radius_m),
 		"ls": {"zones": zs, "cands": PackedStringArray(), "cum": PackedFloat32Array(), "total": 0.0, "target": 0, "pieces": 0,
 			"refresh": -INF, "acc": 0.0, "junctionMaxS": 0.0, "junctionAt": "", "junctionWhy": {}, "held": 0, "frame": 0, "byClass": {}, "dropped": {}}}
+	# (P2-1085) a ring round a fixed point (the headless soak, test_traffic_separation.gd), not the player
+	if o.get("at") is Array and (o.at as Array).size() >= 2:
+		t.opts["at"] = Vector3(float(o.at[0]), 0.0, float(o.at[1]))
 	t.running = true
 	step(t, float(c.step_s), t._focus())
 	return t.info()
