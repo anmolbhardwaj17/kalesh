@@ -1461,3 +1461,6 @@ Decision: the intake writes a Blender-made model as `<kind>_baked.glb` next to t
 - The CP colonnade lamp is non-metal satin. Why: a metallic finish under the walk's ceiling drew black.
 - lamp_street_pole round 2 (straight Y arms) taken into the library and approved (reader lock OK at the common bar, sheet lamp_street_pole__bake_r2/2026-12-08_head.jpg); it replaces the 2026-12-03 lamp city-wide.
 - cp_colonnade_lamp stops after two blocked rounds (P2-1011, P2-1034; the two-round rule). Its 4 rows at 3 m (bolts and bright rim, a deeper proud cage, a less uniform lit dome, cable and soot ring) move to the CP trial kit, where the lamp hangs; it stays unplaced until then.
+
+## 2026-12-08 Timing tasks wait for a quiet window while two builders run
+- With two builders, quiet windows (load under 4, both heavy slots free) are rare: P2-1023, P2-1028 and P2-1029 all lost their timed lines to the other builder's heavy runs. So the world lane takes look and data tasks beside the Blender lane (P2-1032 now), and the timing tasks (P2-1036 load check, P2-1026 streaming p99, P2-1027 far city boot cost) run when the Blender builder is between tasks or reading, one at a time.
