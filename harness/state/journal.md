@@ -2982,3 +2982,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-08 06:54 [P2-1029] partial: Criterion 1 not proven: no quiet window while two builders run (load 6 to 43); every load in the quick runs marked not judged (follow-up P2-1036, lane world)
 - 2026-12-08 06:56 [P2-1032] start (attempt 1): Skyline marks from sourced models: the Lotus Temple and the Chhatarpur spires (and the Pitampura TV tower) [FORCED without a complete layout study (no zone): Skyline marks past the map edge (Lotus Temple, Chhatarpur spires, Pitampura TV tower) seen only as far silhouettes in the backdrop band; no playable zone, judged on the six edge sheets]
 - 2026-12-08 07:29 [P2-1037] added: Skyline marks seen from inside the map: a sight corridor to the Lotus Temple from the Barapullah, its podium terraces and petal spread, the Pitampura tower bearing (type landmark)
+- 2026-12-08 07:30 [P2-1037] tagged: lane world, look auto
