@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-08T06:27:57.802Z",
+  "updated": "2026-12-08T06:39:18.862Z",
   "phases": [
     {
       "id": "P0",
@@ -37623,6 +37623,30 @@
       "type": "prop",
       "lane": "blender",
       "started": "2026-12-08T06:27:57.802Z"
+    },
+    {
+      "id": "P2-1048",
+      "phase": "P2",
+      "title": "Sky specks below the horizon in far_ring_edge: a read-only root-cause check before any third fix",
+      "desc": "After P2-1028 and P2-1035 far_ring_edge still fails on exit_x3 car (14 px, largest patch 8) and shows specks at edge_ring_rail, but a world ray through each patch hits solid geometry (a booth-row collider 22.5 m away; the rail ballast). Bright thin near pixels change with the background colour: suspect temporal anti-aliasing history or the stand-in material, not holes. Read-only first: name the cause with an A/B (TAA off, material swap), then one fix and one far_ring_edge rerun. A rail bed change was tried in P2-1035 and set aside (git stash 'P2-1035 rail bed ...'): it made 20 coplanar face pairs (test_mesh_finish); do not reuse it blind. Lower priority by the two-round rule.",
+      "accept": [
+        "The cause named with an A/B (shots and pixel counts printed)",
+        "far_ring_edge green, or the count changed to judge only real holes with the reason recorded",
+        "Perf: the named perf scenario (perf_budgets.json) stays inside its signed budget on a quiet machine, with the load printed",
+        "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
+        "A scenario or test that fails before the fix and passes after it is named, and both outputs are in the report"
+      ],
+      "deps": [
+        "P2-1035"
+      ],
+      "agent": "builder",
+      "priority": 3,
+      "kind": "bug",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-08T06:39:18.861Z",
+      "type": "bug"
     }
   ]
 }
