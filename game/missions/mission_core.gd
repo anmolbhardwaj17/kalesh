@@ -14,6 +14,9 @@
 ##              run is passed with no medal and no best time.
 ##   quit()     back to idle, nothing paid, nothing recorded.
 ## Objectives are goals, not paths: a marker's route is advice for the GPS only; nothing here fails for leaving it.
+## Triggers (P2-1066): a place kind is done inside its marker (stop_at under STOP_SPEED), get_in and get_out when the
+## player's mode is vehicle or foot, wait after wait_s; fails: the timer at 0, the vehicle wrecked, left_area outside
+## the mission's area.
 ##
 ## Completion: the time from start() to the pass (retries included: the time to beat), the medal from the score rule,
 ## the best time and medal kept in the save (record_mission), the reward paid once ever through the ledger (the flag
@@ -25,7 +28,8 @@
 ##   mode() -> String                            "foot" or "vehicle"
 ##   vehicle_health() -> float                   the mission vehicle's health (below 0: none)
 ##   check(kind, objective) -> bool              board, drop_off, escape, lose and talk: done yet?
-##   failing(when, objective) -> bool            a fail condition beyond timer and vehicle_wrecked (left_area, ...)
+##   failing(when, objective) -> bool            a fail condition beyond timer, vehicle_wrecked and left_area (the
+##                                               core checks left_area itself when the mission has an area)
 ##   snapshot() -> Dictionary, restore(snap)     the world part of a checkpoint
 ##   place_at(objective) (optional)              puts the player at an objective's start for a skip
 ##
@@ -229,6 +233,8 @@ func _failing(o: Dictionary) -> String:
 		elif when == WRECKED:
 			var h := float(adapter.vehicle_health()) # below 0: no mission vehicle
 			hit = h > -0.5 and h <= 0.0
+		elif when == Schema.LEFT_AREA and data.get("area") is Dictionary:
+			hit = float(adapter.distance_to(data.area)) > float(data.area.r)
 		else:
 			hit = bool(adapter.failing(when, o))
 		if hit:
@@ -244,6 +250,10 @@ func _done(o: Dictionary) -> bool:
 	if kind in Schema.PLACE_KINDS:
 		at = float(adapter.distance_to(o.marker)) <= float(o.marker.r)
 	match kind:
+		"get_in":
+			return adapter.mode() == "vehicle"
+		"get_out":
+			return adapter.mode() == "foot"
 		"go_to":
 			return at and (str(o.get("mode", "")) == "" or adapter.mode() == str(o.mode))
 		"ride_to":

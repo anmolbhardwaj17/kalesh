@@ -1,12 +1,27 @@
-## The mission core's view of the play scene (P2-1065 minimum; GP-3 grows it: mission vehicles at pins, actors, areas).
-## Read only on the world: the player node (group "player": the vehicle driven or the character on foot), PlayerMode
-## (group "player_mode") for the mode and the vehicle, and the world frame (group "world_stream") for block metres:
+## The mission core's view of the play scene (P2-1065 minimum, P2-1066 GP-3). Read only on the world: the player node
+## (group "player": the vehicle driven or the character on foot), PlayerMode (group "player_mode") for the mode, the
+## character and the vehicle, and the world frame (group "world_stream", game/geo/world_frame.gd) for block metres:
 ## world = block metres + frame.offsets[block] (TECH.md "World layout"); block "" is plain world metres (the course).
-## The adapter interface is in mission_core.gd. restore() puts the player's vehicle back at its snapshot pose with its
-## health: the game's own retry, not a script write.
+## The adapter interface is in mission_core.gd.
+##
+## Mission actors (P2-1066): the vehicles a mission names in `actors` are spawned at their places when it starts
+## (spawn_actors), kept in the snapshot of each checkpoint and removed when it ends (clear_actors). Every node the
+## mission makes joins the group "mission_owned", so a retry can be shown to leave the node count equal.
+##
+## snapshot() and restore() are the game's own retry, not a script write: restore() puts the player back as the
+## checkpoint had them (seated in their vehicle or on foot at their spot), the player's vehicle at its pose with its
+## health, and every actor at its pose with its health (respawned when it was destroyed), without touching the tiles.
 extends RefCounted
 
+const Vehicle := preload("res://vehicles/vehicle.gd")
+const SpawnPins := preload("res://world/spawn_pins.gd")
+const OWNED := "mission_owned"
+
 var tree: SceneTree
+## Actor id -> vehicle node (the live ones; a freed one is respawned by restore()).
+var actors: Dictionary = {}
+## Actor id -> its data entry.
+var _actor_data: Dictionary = {}
 
 
 func _init(t: SceneTree) -> void:
@@ -17,6 +32,10 @@ func player() -> Node3D:
 	return tree.get_first_node_in_group("player") as Node3D
 
 
+func player_mode() -> Node:
+	return tree.get_first_node_in_group("player_mode")
+
+
 func player_pos() -> Vector3:
 	var p := player()
 	if p == null:
@@ -24,19 +43,37 @@ func player_pos() -> Vector3:
 	return p.foot_position() if p.has_method("foot_position") else p.global_position
 
 
+## The loaded world frame (game/geo/world_frame.gd), or null outside the streamed city.
+func frame() -> RefCounted:
+	var world := tree.get_first_node_in_group("world_stream")
+	return world.get("frame") if world != null and "frame" in world else null
+
+
 ## A place {block, x, z} in world metres; null when the block is not in the loaded frame.
 func to_world(place: Dictionary) -> Variant:
+	return place_to_world(place, frame())
+
+
+## The pure part of to_world: block "" is plain world metres; any other block goes through the frame.
+static func place_to_world(place: Dictionary, fr: RefCounted) -> Variant:
 	var b := str(place.get("block", ""))
 	var x := float(place.get("x", 0.0))
 	var z := float(place.get("z", 0.0))
 	if b == "":
 		return Vector2(x, z)
-	var world := tree.get_first_node_in_group("world_stream")
-	var frame: RefCounted = world.get("frame") if world != null else null
-	if frame == null or not (frame.offsets as Dictionary).has(b):
+	if fr == null or not fr.has_block(b):
 		return null
-	var o: Array = frame.offsets[b]
-	return Vector2(x + float(o[0]), z + float(o[1]))
+	var w: Dictionary = fr.block_to_world(b, x, z)
+	return Vector2(float(w.x), float(w.z))
+
+
+## A place as a world point at the player's height (the GPS target), or null.
+func to_world3(place: Dictionary) -> Variant:
+	var w: Variant = to_world(place)
+	if w == null:
+		return null
+	var y := player_pos().y
+	return Vector3(w.x, y if is_finite(y) else 0.0, w.y)
 
 
 func distance_to(place: Dictionary) -> float:
@@ -59,15 +96,19 @@ func speed() -> float:
 
 
 func mode() -> String:
-	var pm := tree.get_first_node_in_group("player_mode")
+	var pm := player_mode()
 	if pm != null:
-		return str(pm.get("mode"))
+		var m := str(pm.get("mode"))
+		# a switch in progress counts as the mode it leaves
+		return "foot" if m == "entering" else ("vehicle" if m == "exiting" else m)
 	return "vehicle" if player() != null and player().has_method("foot_position") else "foot"
 
 
 func vehicle() -> Node3D:
-	var pm := tree.get_first_node_in_group("player_mode")
-	var v: Node = pm.get("vehicle") if pm != null else null
+	var pm := player_mode()
+	var v: Variant = pm.get("vehicle") if pm != null else null
+	if not (v is Node3D) or not is_instance_valid(v):
+		v = null
 	if v == null and player() != null and player().has_method("foot_position"):
 		v = player()
 	return v as Node3D
@@ -80,32 +121,155 @@ func vehicle_health() -> float:
 	return maxf(0.0, float(v.get("health")))
 
 
-## Actor objectives (board, drop_off, escape, lose, talk) come with their actors in GP-3 and later: not done yet.
+## Actor objectives (board, drop_off, escape, lose, talk) come with their actors in later tasks: not done yet.
 func check(_kind: String, _o: Dictionary) -> bool:
 	return false
 
 
-## Fail conditions beyond the timer and a wreck (left_area, ...) come with GP-3: none holds yet.
+## Fail conditions beyond the core's own (timer, vehicle_wrecked, left_area): none holds yet.
 func failing(_when: String, _o: Dictionary) -> bool:
 	return false
 
 
+# ---------------------------------------------------------------- actors
+
+
+## Spawns the mission's actors (mission vehicles at their places). Returns how many stand.
+func spawn_actors(list: Array) -> int:
+	clear_actors()
+	for a: Variant in list:
+		if a is Dictionary and str(a.get("kind", "")) == "vehicle":
+			_actor_data[str(a.id)] = a
+			_spawn_actor(a)
+	return actors.size()
+
+
+func clear_actors() -> void:
+	for id: String in actors:
+		var n: Variant = actors[id]
+		if n is Node and is_instance_valid(n):
+			(n as Node).queue_free()
+	actors.clear()
+	_actor_data.clear()
+
+
+## The count of live nodes the mission made (actors, the marker): the group "mission_owned".
+func owned_nodes() -> int:
+	var n := 0
+	for x in tree.get_nodes_in_group(OWNED):
+		if is_instance_valid(x) and not x.is_queued_for_deletion():
+			n += 1
+	return n
+
+
+func _spawn_actor(a: Dictionary) -> Node3D:
+	var scene := tree.current_scene
+	var at: Dictionary = a.at
+	var w: Variant = to_world(at)
+	if w == null or scene == null:
+		return null
+	var tune := str(SpawnPins.VEHICLES.get(str(a.vehicle), ""))
+	if tune == "":
+		return null
+	var v := Vehicle.new()
+	v.name = "MissionActor_%s" % a.id
+	v.tune_path = tune
+	v.is_player = false
+	var h := deg_to_rad(float(at.get("h", 0.0)))
+	var gy := player_pos().y
+	v.position = Vector3(w.x, gy if is_finite(gy) else 0.0, w.y)
+	v.rotation.y = -h
+	v.add_to_group(OWNED)
+	var parent: Node = scene.get_node_or_null("World")
+	(parent if parent != null else scene).add_child(v)
+	actors[str(a.id)] = v
+	return v
+
+
+# ---------------------------------------------------------------- checkpoints
+
+
+static func _pose(n: Node3D) -> Dictionary:
+	var at: Vector3 = n.foot_position() if n.has_method("foot_position") else n.global_position
+	var h: float = float(n.get("heading")) if "heading" in n else -n.global_rotation.y
+	var s := {"x": at.x, "y": at.y, "z": at.z, "h": h}
+	if "health" in n:
+		s["health"] = float(n.get("health"))
+	return s
+
+
 func snapshot() -> Dictionary:
+	var s := {"mode": mode(), "health": vehicle_health()}
 	var v := vehicle()
-	var s := {"health": vehicle_health()}
 	if v != null:
-		s["xform"] = v.global_transform
+		s["vehicle"] = _pose(v)
+		s["vehicleId"] = v.get_instance_id()
+	var pm := player_mode()
+	var who: Variant = pm.get("character") if pm != null else null
+	if who is Node3D and is_instance_valid(who) and s.mode == "foot":
+		s["foot"] = _pose(who)
+	var acts := {}
+	for id: String in actors:
+		var n: Variant = actors[id]
+		if n is Node3D and is_instance_valid(n):
+			acts[id] = _pose(n)
+	s["actors"] = acts
 	return s
 
 
 func restore(s: Dictionary) -> void:
 	var v := vehicle()
-	if v == null:
-		return
-	if s.has("xform"):
-		v.global_transform = s.xform
-		if v is RigidBody3D:
-			(v as RigidBody3D).linear_velocity = Vector3.ZERO
-			(v as RigidBody3D).angular_velocity = Vector3.ZERO
-	if float(s.get("health", -1.0)) >= 0.0 and "health" in v:
+	if v != null and s.get("vehicle") is Dictionary and int(s.get("vehicleId", 0)) == v.get_instance_id():
+		_put_back(v, s.vehicle)
+	var pm := player_mode()
+	if pm != null and pm.get("character") != null:
+		if str(s.get("mode", "")) == "vehicle" and v != null and mode() != "vehicle":
+			_seat_in(pm, v)
+		elif str(s.get("mode", "")) == "foot" and s.get("foot") is Dictionary:
+			var f: Dictionary = s.foot
+			if mode() == "vehicle":
+				pm.put_on_foot(float(f.x), float(f.z), float(f.h))
+			else:
+				pm.character.place(float(f.x), float(f.z), float(f.h), float(f.y) + 1.0)
+	elif v != null and float(s.get("health", -1.0)) >= 0.0 and "health" in v:
 		v.set("health", float(s.health))
+	var acts: Dictionary = s.get("actors", {})
+	for id: String in acts:
+		var n: Variant = actors.get(id)
+		if not (n is Node3D) or not is_instance_valid(n) or (n as Node).is_queued_for_deletion():
+			if not _actor_data.has(id):
+				continue
+			n = _spawn_actor(_actor_data[id])
+			if n == null:
+				continue
+		_put_back(n, acts[id])
+
+
+## A vehicle back at a pose, stopped, with its health (vehicle_core place(): the game's own staging).
+static func _put_back(n: Node3D, p: Dictionary) -> void:
+	if n.has_method("place"):
+		n.place(float(p.x), float(p.z), float(p.h), float(p.y))
+	else:
+		n.global_position = Vector3(float(p.x), float(p.y), float(p.z))
+	if p.has("health") and "health" in n:
+		n.set("health", float(p.health))
+
+
+## The character back in the seat of `v` at once (the end of PlayerMode's get in, without the walk).
+static func _seat_in(pm: Node, v: Node3D) -> void:
+	var c: Node3D = pm.character
+	for p in pm.get_tree().get_nodes_in_group("player"):
+		p.remove_from_group("player")
+	c.seat(true)
+	c.is_player = true
+	v.add_to_group("player")
+	v.set("is_player", true)
+	pm.vehicle = v
+	pm.mode = "vehicle"
+	var chase: Camera3D = pm.chase_camera
+	if chase != null:
+		if "target_path" in chase:
+			chase.target_path = chase.get_path_to(v)
+		chase.make_current()
+		if chase.has_method("snap"):
+			chase.snap()
