@@ -231,6 +231,25 @@
  "beds": {},
  "wire_mass": {
   "_doc": "P2-1041: the Delhi wire mass (tools/bake/areas/wire_mass.ts layMassStreet, the P2-1039 pieces wire_bundle, wire_clamps, wire_coil with kit_cables as the thin bay) on the CP trial street, a method proof before any other street (decisions.md 2026-12-08 P2-840). Written apart from the dressing (dress records m) and drawn only with the game arg --wire-mass=on: its poles never take ground from the dressing, so the default street, the golden street and every other street stay as they are. Not a claim that the Inner Circle has this mass (its supply runs underground): the trial street is the proving ground the plan names, the golden street's mass waits for the owner's yes.",
+  "paharganj_trial": {
+   "_doc": "P2-1042: the wire mass on the Paharganj Main Bazar stretch of paharganj_station (x -636 to -510: the lane of 6.6 to 6.8 m between two 2 m walks, four to six storey kit fronts 3 to 7 m behind the walks). Poles on the north kerb only (side), bays along the street, a share of the drops across it to the south fronts; the fronts from the building distance field (wallReach), since the kit buildings are not building edges of the plot pass. A trial street of the method, behind --wire-mass=on like cp_trial.",
+   "area": "paharganj_station",
+   "pole": "electric_pole",
+   "edges": ["foot:road"],
+   "box": [-636, -2745, -510, -2700],
+   "side": [-0.18, -0.98],
+   "out": 0.45,
+   "pitch": [24, 30],
+   "slide": 8,
+   "minEdge": 10,
+   "lampGap": 3,
+   "reach": 32,
+   "chord": 3,
+   "frontH": 13,
+   "clear": 5.8,
+   "wallReach": 9,
+   "mass": {"perPair": [6, 8], "drops": [10, 13], "dropAt": [3.0, 6.5], "spread": 12}
+  },
   "cp_trial": {
    "area": "cp_inner_circle",
    "pole": "electric_pole",

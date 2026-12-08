@@ -40,6 +40,9 @@ WHITE = "#ffffff"
 # (P2-840) the black cable at #383735 to #474643: the code kind's #1c1c1b bakes under the base colour floor
 CABLE = "#3e3d3a"
 HINGE = "#5a5f5a"
+# (P2-1042) the plinth's cast concrete darkened by years of dust and splash (round 1's bare library tone read as a
+# bright peach block beside the cabinet, reader P2-840)
+PLINTH = "#7a756e"
 COLLISION = {"centre_z": 0.74}
 # the code model's front marker (game (0, 0.7425, -0.31)), in Blender space
 FRONT = (0.0, 0.31, 0.7425)
@@ -57,16 +60,19 @@ def _doors():
 
 
 def cable_paths(n):
-    """The two service cables up out of the ground behind the plinth into the cabinet's back (Blender points)."""
+    """The two service cables up out of the ground behind the plinth into the cabinet's back, and (P2-1042) the two
+    outgoing feeders out of its ends, down past the plinth into the ground a little below it (Blender points)."""
     out = []
     for cx in (-0.12, 0.1):
         out.append(LB.bezier((cx, -0.34, 0.0), (cx, -0.33, 0.2), (cx, -0.24, 0.36), (cx, -D + 0.01, 0.4), n))
+    for sx, y, z in ((1.0, 0.04, 0.44), (-1.0, -0.06, 0.52)):
+        out.append(LB.bezier((sx * (W - 0.01), y, z), (sx * (W + 0.14), y, z), (sx * 0.6, y + 0.03, 0.3), (sx * 0.64, y + 0.05, 0.0), n))
     return out
 
 
 def box_low(m, lod):
     """electric_box's game mesh at a level: 0 about 300 triangles, 1 about 60, 2 about 22 (budget 400, 160, 40)."""
-    m.use("concrete_precast")
+    m.use("concrete_precast", PLINTH)
     m.box((-0.46, -0.26, 0.0), (0.46, 0.26, Y0), skip=("-z",))
     m.use("metal_painted_grey")
     m.box((-W, -D, Y0), (W, D, Y1), skip=("-z",) if lod < 2 else ("-z", "+z"))
@@ -209,9 +215,14 @@ def box_high(bpy, Matrix, Vector):
     def cables(m):
         for pts in cable_paths(24):
             m.tube(pts, 0.016, 16)
-            # the gland where each enters the cabinet's back
+            # the gland where each enters the cabinet (its back, or (P2-1042) an end for the outgoing feeders)
             p = pts[-1]
-            m.tube([(p[0], -D - 0.012, p[2]), (p[0], -D + 0.002, p[2])], 0.024, 16, end_cap=True)
+            if p[2] > 0.05:
+                m.tube([(p[0], -D - 0.012, p[2]), (p[0], -D + 0.002, p[2])], 0.024, 16, end_cap=True)
+            else:
+                q = pts[0]
+                sx = 1.0 if q[0] > 0 else -1.0
+                m.tube([(sx * (W - 0.002), q[1], q[2]), (sx * (W + 0.012), q[1], q[2])], 0.024, 16, end_cap=True)
     part("cables", 0.0, cables)
 
     ob = parts[0]

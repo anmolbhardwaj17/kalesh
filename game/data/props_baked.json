@@ -10,6 +10,7 @@
   "heroHeld": {
     "cc_lamp_heritage": "P2-1012: stands only on the golden corridor (hero bar, 3 m); its reader list blocks at 3 m (shaft, wear, crown, glass) and the golden street waits for the owner's yes on the CP side by side",
     "electric_pole": "P2-1041: stands on the golden street (the PD-01 market and fort kerbs, dressing.json wires); its Blender model's look-dev record is the wire strip sheet (2026-12-08, reader lock ok at the common bar), and the golden street waits for the owner's yes on the CP side by side; its state stays placeholder while the critic's 7.31 of the code model holds it",
-    "kit_cables": "P2-1041: stands on the golden street (the PD-01 cable bays, dressing.json wires); its Blender model's look-dev record is the wire strip sheet (2026-12-08, reader lock ok at the common bar), and the golden street waits for the owner's yes on the CP side by side; its state stays placeholder while the judge's 7.19 of the code model holds it"
+    "kit_cables": "P2-1041: stands on the golden street (the PD-01 cable bays, dressing.json wires); its Blender model's look-dev record is the wire strip sheet (2026-12-08, reader lock ok at the common bar), and the golden street waits for the owner's yes on the CP side by side; its state stays placeholder while the judge's 7.19 of the code model holds it",
+    "electric_box": "P2-1042: approved by the look-dev lock at the common bar (reader 2026-12-08), but it stands on the golden street, so its Blender model waits for the owner's yes on the CP side by side"
   }
 }

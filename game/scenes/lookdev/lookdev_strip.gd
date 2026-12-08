@@ -103,9 +103,11 @@ static func _ground(d: Dictionary) -> MeshInstance3D:
 ## One blockout front: its wall in painted plaster on the line, a shutter bay every 3.2 m at the ground floor, window
 ## recesses and a chajja at every upper floor, a parapet.
 static func _front(f: Dictionary) -> MeshInstance3D:
-	var x0 := float(f.x0)
-	var x1 := float(f.x1)
-	var z := float(f.z0)
+	# (P2-1042) a front across the road faces -Z: built as a +Z front at the mirrored place, then turned half round
+	var across := bool(f.get("across", false))
+	var x0 := -float(f.x1) if across else float(f.x0)
+	var x1 := -float(f.x0) if across else float(f.x1)
+	var z := -float(f.z0) if across else float(f.z0)
 	var y := float(f.y)
 	var h := float(f.h)
 	var m := PM.new()
@@ -136,7 +138,10 @@ static func _front(f: Dictionary) -> MeshInstance3D:
 		m.box(Vector3(x0, fy + 2.75, z - 0.05), Vector3(x1, fy + 2.88, z + 0.55), 0.0)
 	m.use("plaster_painted")
 	m.box(Vector3(x0, y + h, z - 0.25), Vector3(x1, y + h + 0.9, z - 0.05), 0.0)
-	return _mi("strip_front", m)
+	var mi := _mi("strip_front", m)
+	if across:
+		mi.transform = Transform3D(Basis(Vector3.UP, PI), Vector3.ZERO)
+	return mi
 
 
 static func _mi(name: String, m: PM) -> MeshInstance3D:
