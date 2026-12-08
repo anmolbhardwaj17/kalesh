@@ -24,10 +24,9 @@ Rows are drafted from the reasons of the open partials and the text of their fol
 | R-005 | 12-08 | self | people ring | density | 10m | Laxmi Nagar, day | Median 4 to 6 walkers in view against 6 | P2-960, P2-1061 |
 | R-006 | 12-08 | self | people ring | support | 10m | people ring sites | 2 walkers stand on a thin raised collider | P2-960 |
 | R-007 | 12-08 | self | people ring | cost | perf | people ring | Strips are not streamed in and out of one live ring | P2-1061 |
-| R-008 | 12-08 | self | frame masses | overlap | car | 942 frame tiles | Masses overlap each other: 29 percent of bay columns stand in a neighbour mass (masses.ts) | P2-959, P2-1063 |
 | R-009 | 12-08 | self | kit recipe | plain face | car | air views | Party walls and backs stay plain grey from the air | P2-1063 |
-| R-010 | 12-08 | self | kit recipe | stray part | car | k4_colony_road | Low cables across the road come from another system. Find which | P2-1063 |
-| R-011 | 12-08 | self | streaming | cost | perf | stream_far_200 | Frames over 33 ms with pieces on; step p99 0.862 to 0.903 ms against 0.85; single node add and free up to 3.5 ms. stream_200.js has no A/B without the far ring | P2-475, 1009, 621, 959, 1026 |
+| R-010 | 12-09 | self | rail infra | stray part | car | k4_colony_road, frame tile -12_11 | The low "cables" are most likely the RAIL-BG track crossing the road (kit_rail.gd): rails step 233.03 to 232.42 m at the crossing and no ballast shows beside the road. Not checked with infra off | P2-1063 |
+| R-011 | 12-09 | self | streaming | cost | perf | stream_far_200 | Whole-step p99 0.873 ms with pieces, 0.862 without, against 0.85 (load about 5, heavy swap); held by vegetation dispose, plot_dress, dressing and lanes overruns. Pieces now 0 over budget. Judge in the window | P2-1063, P2-1026 |
 | R-012 | 12-04 | self | far city | cost | perf | city_lod_140 | p95 9.6 to 10.2 ms on the pilot-era 10 ms line; triangle cut 0.847 to 0.850 against 0.85. The line is the owner's call (notice N55) | P2-692, P2-621 |
 | R-013 | 12-08 | self | boot | cost | perf | first verify --quick of a fresh snapshot | Every load under 9 s not shown; the far city adds 0.2 to 0.66 s. Boot swings with memory (10 to 11 GB swap), judge a warm boot | P2-1029, 1036, 1027 |
 | R-014 | 12-04 | self | boot | flake | check | boot, material_audit | Rare stall: the landmarks lap hits its 20 s limit; "landmark builds stood still at 17 for 60 s" under load. Rerun in window 1 | P2-1025, P2-1005 |
@@ -59,7 +58,9 @@ Rows are drafted from the reasons of the open partials and the text of their fol
 
 ## Closed rows
 
-None yet.
+| Id | Date | Source | System | Class | Sev | Where | What | From | Closed |
+|---|---|---|---|---|---|---|---|---|---|
+| R-008 | 12-08 | self | frame masses | overlap | car | 942 frame tiles | Masses overlap each other: 29 percent of bay columns stand in a neighbour mass (masses.ts) | P2-959, P2-1063 | closed 12-09: a scan of all 121,045 frame masses found 0 pairs overlapping more than 5 cm; they touch along party walls; kit_recipe.gd clearance handles it |
 
 ## Gameplay track (2026-12-09, from GAMEPLAY_TRACK.md 9.5)
 | Row | System | What | Source |

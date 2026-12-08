@@ -69,7 +69,7 @@ static func run(city: Node, o: Dictionary) -> Dictionary:
 			continue
 		var kit := str(lib.kit_of.get(mid, mid.get_slice(".", 0)))
 		var mm := mmi.multimesh
-		for i in mm.instance_count:
+		for i in (mm.visible_instance_count if mm.visible_instance_count >= 0 else mm.instance_count):
 			var p := mmi.global_transform * mm.get_instance_transform(i).origin
 			if at is Array and r2 > 0.0 and Vector2(p.x - float(at[0]), p.z - float(at[1])).length_squared() > r2:
 				continue

@@ -18,13 +18,9 @@ const Masses := preload("res://world/systems/masses.gd")
 const CELL_M := 125.0
 ## visibility range end from a cell's middle (a 125 m cell reaches about 88 m from it): pieces within about 110 to 200 m
 const RANGE_M := 200.0
-## the share of budget_ms an attach or dispose step spends before it yields (the rest is the last node's own cost)
-const SLICE := 0.5
-## (P2-959 round 2) one MultiMesh node per attach or dispose step: the attach queue (attach_queue.gd) runs steps until
-## its frame cap by each system's mean step cost, so small steps cost nothing in throughput, and a step goes over the
-## 0.4 ms budget only when one node alone does (time slicing of several nodes went over 18 percent of dispose steps on
-## the node cost's spikes). Over 1, the step packs nodes while the usual node cost still fits.
-const NODES_PER_STEP := 1
+## (P2-1063) how long an attach waits for the kit residency's threaded load of the tile's stand-in kits before it loads
+## them at once (ensure): a sync load is a long frame, the wait only shows the pieces a little later
+const ENSURE_WAIT_MS := 1500
 ## the x and z basis column entries of a MultiMesh row-major transform (rows [X.c, Y.c, Z.c, origin.c])
 const PIECE_FLIP := [0, 2, 4, 6, 8, 10]
 
@@ -52,6 +48,18 @@ var blocked := 0
 var steps := {"attach": [0, 0, 0, 0.0], "dispose": [0, 0, 0, 0.0]}
 var instances := 0
 var multimeshes := 0
+## (P2-1063) the node pool: hidden MultiMeshInstance3D nodes in the tree with no MultiMesh; nodes made in all, groups
+## shown on a pooled node, MultiMeshes dropped on a worker
+var _pool: Array[MultiMeshInstance3D] = []
+var made_nodes := 0
+var reused := 0
+var reaped := 0
+## the MultiMeshes of disposed groups, waiting for a worker to drop them (_reap)
+var _dead := []
+var _dead_mutex := Mutex.new()
+var _reap_task := -1
+## dead MultiMeshes that start a reap task
+const REAP_AT := 8
 ## family -> masses laid on the live tiles; family -> live tiles it lays on; source kind (module, piece) -> bays
 var by_family := {}
 var tiles_by_family := {}
@@ -197,6 +205,8 @@ static func _border_get(tid: String) -> Array:
 
 ## The MultiMeshes of a tile's laid groups ({source: [[16 floats]]}), one per source per 125 m cell: [{src, cell, mm,
 ## count}]. A module source draws the library mesh, a piece source the Blender model; a source with no mesh is left out.
+## Made here on a worker (prepare): the engine's MultiMesh and its buffer cost the main thread nothing (P2-1063: the
+## same made on the main thread at attach cost 3.5 ms a step at p95).
 static func build(groups: Dictionary, library: Library, pieces: Dictionary) -> Array:
 	var out := []
 	for src: String in groups:
@@ -247,31 +257,41 @@ static func build(groups: Dictionary, library: Library, pieces: Dictionary) -> A
 	return out
 
 
-## A step adds MultiMesh nodes (NODES_PER_STEP, or while SLICE of the system's budget lasts); the kit residency's
-## ensure (a kit load at once in the rare case) is a step of its own. (P2-959 round 2: 10 nodes a step went over the
-## 0.4 ms budget 46 times in stream_far_200, the dispose 341 times.)
+## A step shows one group (P2-1063): a hidden node of the pool takes the group's MultiMesh (made on the worker), or a
+## new node is made when the pool is empty (the drive's first tiles). The kit residency's ensure is a step of its own,
+## after a short wait for the residency's threaded load (a load at once only past ENSURE_WAIT_MS).
+## (P2-959 round 2: a node made and freed per group cost up to 3.5 ms a step; P2-1063 keeps the nodes.)
 func attach(tile: Dictionary, part: Variant) -> bool:
 	var groups: Array = part.groups
 	if groups.is_empty():
 		return true
 	if not part.get("ensured", false):
-		part["ensured"] = true
 		if lib.residency != null:
+			if int(part.get("wait_t", 0)) == 0:
+				part["wait_t"] = Time.get_ticks_msec()
+			if not _kits_in(part.kits) and Time.get_ticks_msec() - int(part.wait_t) < ENSURE_WAIT_MS:
+				return false
+			part["ensured"] = true
 			lib.residency.ensure(part.kits)
 			lib.residency.attached("pieces_%d_%d" % [tile.key.x, tile.key.y])
 			return false
+		part["ensured"] = true
+	_reap()
 	var t0 := Time.get_ticks_usec()
-	var limit := int(budget_ms * SLICE * 1000.0)
-	var limit_full := int(budget_ms * 900.0)
 	var gi := int(part.at)
-	while gi < groups.size():
-		# stop before a node whose usual cost would take the step over its budget (one node at least)
-		if gi > int(part.at) and (NODES_PER_STEP <= 1 or Time.get_ticks_usec() - t0 + int(_node_us.attach) > limit_full):
-			break
-		var tn := Time.get_ticks_usec()
-		var g: Dictionary = groups[gi]
-		var mmi := MultiMeshInstance3D.new()
-		mmi.name = "Pieces_%d_%d_%d" % [tile.key.x, tile.key.y, gi]
+	var g: Dictionary = groups[gi]
+	var mmi: MultiMeshInstance3D = null
+	if not _pool.is_empty():
+		mmi = _pool.pop_back()
+		reused += 1
+		mmi.multimesh = g.mm
+		mmi.position = tile.origin
+		mmi.set_meta("module", str(g.src))
+		mmi.visible = true
+	else:
+		mmi = MultiMeshInstance3D.new()
+		mmi.name = "Pieces_%d" % made_nodes
+		made_nodes += 1
 		mmi.multimesh = g.mm
 		mmi.set_meta("module", str(g.src))
 		mmi.position = tile.origin
@@ -280,12 +300,9 @@ func attach(tile: Dictionary, part: Variant) -> bool:
 		mmi.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF
 		mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		root.add_child(mmi)
-		(part.nodes as Array).append(mmi)
-		_learn("attach", Time.get_ticks_usec() - tn)
-		gi += 1
-		if Time.get_ticks_usec() - t0 > limit:
-			break
-	_step("attach", t0, gi - int(part.at))
+	(part.nodes as Array).append(mmi)
+	gi += 1
+	_step("attach", t0, 1)
 	part.at = gi
 	if gi < groups.size():
 		return false
@@ -294,8 +311,9 @@ func attach(tile: Dictionary, part: Variant) -> bool:
 	return true
 
 
-## A step frees nodes (and drops their MultiMeshes) the same way, the last ones first; groups
-## never attached are dropped the same way. The residency want goes with the first step.
+## A step hides one node and puts it back in the pool, the last ones first. Its MultiMesh (and every MultiMesh of a
+## group never shown) goes to the dead list, which a worker task drops (_reap): the engine frees the buffers there, not
+## on the main thread. The residency want goes with the first step.
 func dispose(tile: Dictionary, part: Variant) -> bool:
 	if part.get("on", false):
 		part["on"] = false
@@ -304,45 +322,91 @@ func dispose(tile: Dictionary, part: Variant) -> bool:
 		part["dropped"] = true
 		if lib.residency != null:
 			lib.residency.drop("pieces_%d_%d" % [tile.key.x, tile.key.y])
-	var t0 := Time.get_ticks_usec()
-	var limit := int(budget_ms * SLICE * 1000.0)
 	var nodes: Array = part.get("nodes", [])
 	var groups: Array = part.get("groups", [])
-	var n_done := 0
-	var limit_full := int(budget_ms * 900.0)
-	while not groups.is_empty() or not nodes.is_empty():
-		if n_done > 0 and (NODES_PER_STEP <= 1 or Time.get_ticks_usec() - t0 + int(_node_us.dispose) > limit_full):
-			break
-		var tn := Time.get_ticks_usec()
-		if groups.size() > nodes.size():
-			groups.pop_back()
+	_reap()
+	var t0 := Time.get_ticks_usec()
+	# groups never shown: their MultiMeshes to the dead list at once (no engine call here)
+	if groups.size() > nodes.size():
+		_dead_mutex.lock()
+		while groups.size() > nodes.size():
+			_dead.append((groups.pop_back() as Dictionary).mm)
+		_dead_mutex.unlock()
+	if nodes.is_empty():
+		part.at = 0
+		return true
+	var node: Variant = nodes.pop_back()
+	var g: Dictionary = groups.pop_back()
+	if is_instance_valid(node):
+		var mmi := node as MultiMeshInstance3D
+		if mmi.is_inside_tree():
+			mmi.visible = false
+			mmi.multimesh = null
+			mmi.remove_meta("module")
+			_pool.append(mmi)
 		else:
-			var node: Variant = nodes.pop_back()
-			if not groups.is_empty():
-				groups.pop_back()
-			if is_instance_valid(node):
-				if (node as Node).is_inside_tree():
-					(node as Node).free()
-				else:
-					(node as Node).queue_free()
-		_learn("dispose", Time.get_ticks_usec() - tn)
-		n_done += 1
-		if Time.get_ticks_usec() - t0 > limit:
-			break
-	_step("dispose", t0, n_done)
-	if not groups.is_empty() or not nodes.is_empty():
+			mmi.queue_free()
+	_dead_mutex.lock()
+	_dead.append(g.mm)
+	_dead_mutex.unlock()
+	g.erase("mm")
+	_step("dispose", t0, 1)
+	if not nodes.is_empty():
 		return false
 	part.at = 0
 	return true
 
 
-## The usual cost of one node (microseconds) by op: the larger of the last cost and a slow decaying mean, so one
-## costly node makes the next steps careful.
-var _node_us := {"attach": 0.0, "dispose": 0.0}
+## Drops the dead MultiMeshes on a worker (one task at a time; the main thread keeps no reference to them).
+func _reap() -> void:
+	if _reap_task >= 0:
+		if not WorkerThreadPool.is_task_completed(_reap_task):
+			return
+		WorkerThreadPool.wait_for_task_completion(_reap_task)
+		_reap_task = -1
+	_dead_mutex.lock()
+	var n := _dead.size()
+	_dead_mutex.unlock()
+	if n >= REAP_AT:
+		_reap_task = WorkerThreadPool.add_task(_reap_now, false, "mass pieces reap")
 
 
-func _learn(op: String, us: int) -> void:
-	_node_us[op] = maxf(float(us), float(_node_us[op]) * 0.9 + float(us) * 0.1)
+func _reap_now() -> void:
+	_dead_mutex.lock()
+	var list := _dead
+	_dead = []
+	_dead_mutex.unlock()
+	reaped += list.size()
+	list.clear()
+
+
+## Frees the pool (at the end of the frame) and the dead list (the city leaves, tests): no step budget applies.
+func release() -> void:
+	if _reap_task >= 0:
+		WorkerThreadPool.wait_for_task_completion(_reap_task)
+		_reap_task = -1
+	_dead_mutex.lock()
+	_dead.clear()
+	_dead_mutex.unlock()
+	# deferred: unload_all runs while the city leaves the tree, when its children cannot be removed at once
+	for n: MultiMeshInstance3D in _pool:
+		if is_instance_valid(n):
+			n.queue_free()
+	_pool.clear()
+
+
+func _dead_count() -> int:
+	_dead_mutex.lock()
+	var n := _dead.size()
+	_dead_mutex.unlock()
+	return n
+
+
+func _kits_in(kits: Array) -> bool:
+	for kit: String in kits:
+		if str(lib.residency.state.get(kit, "")) != "in":
+			return false
+	return true
 
 
 func _step(op: String, t0: int, n: int) -> void:
@@ -373,11 +437,13 @@ func _count(part: Dictionary, s: int) -> void:
 ## state().world.city.pieces: {tiles, instances, multimeshes, byFamily (masses laid on live tiles), tilesByFamily (live
 ## tiles each family lays on), byKind (bays laid by module or piece), blocked (bays left out: in another mass), made (piece ids drawn from a made kit), rows,
 ## states (family -> kit state), prepareMs {mean, max, n}, steps {attach, dispose: [steps, over budget_ms, over with one
-## node, worst ms]}}.
+## node, worst ms]}, pool {pooled (hidden nodes waiting), made (nodes made in all), reused (groups shown on a pooled node),
+## reaped (MultiMeshes dropped on a worker), dead (waiting for one)}}.
 func info() -> Dictionary:
 	var states := {}
 	for fam: String in rows:
 		states[fam] = str((rows[fam] as Dictionary).get("state", ""))
 	return {"tiles": live, "instances": instances, "blocked": blocked, "steps": steps.duplicate(true), "multimeshes": multimeshes, "byFamily": by_family.duplicate(),
 		"tilesByFamily": tiles_by_family.duplicate(), "byKind": by_kind.duplicate(), "made": made.keys(), "rows": rows_path,
-		"states": states, "prepareMs": {"mean": snappedf(_prep_ms / maxf(1.0, float(_prep_n)), 0.01), "max": snappedf(_prep_max, 0.01), "n": _prep_n}}
+		"states": states, "prepareMs": {"mean": snappedf(_prep_ms / maxf(1.0, float(_prep_n)), 0.01), "max": snappedf(_prep_max, 0.01), "n": _prep_n},
+		"pool": {"pooled": _pool.size(), "made": made_nodes, "reused": reused, "reaped": reaped, "dead": _dead_count()}}
