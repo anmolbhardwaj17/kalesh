@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-08T19:09:53.147Z",
+  "updated": "2026-12-08T19:50:36.113Z",
   "phases": [
     {
       "id": "P0",
@@ -38162,12 +38162,15 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-12-08T16:28:49.074Z",
       "type": "bug",
-      "started": "2026-12-08T19:09:53.147Z"
+      "started": "2026-12-08T19:09:53.147Z",
+      "done": "2026-12-08T19:50:36.097Z",
+      "summary": "No merge added boot time: warm boots in verify2 read c91b057c6 5507 to 5874 ms, 33f7f4c49 5546 to 5617 ms, HEAD 5602 to 6983 ms; only the first boot after a fresh snapshot is slow under swap (10 to 13.5 s). Fix: verify judges a warm boot when the first boot trips the budget (harness/bin/coldboot.mjs, 5 tests, fail before, pass after). verify --quick OK 13/13, boot 7327 ms. Full npm test green: vitest 3760, Godot 754.",
+      "commit": "fd3ea7f19"
     },
     {
       "id": "P2-1063",
