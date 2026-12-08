@@ -518,6 +518,15 @@ WEAR_KINDS.bus_stop = {
       { scan: 'edge', tile: [1.6, 0.9], lo: 0.08, hi: 0.16, col: '#5f5953', cover: 0.4, rough: 0.85 },
     ],
     regions: [{ x: [-3.2, 3.2], z: [0.0, 0.15], soft: 0.04, col: '#56504a', cover: 0.6, fall: 'up', zs: 1, xs: 1.4 }] },
+  // (P2-1056) the platform's paved top and the roof sheet have slots of their own (tiling sets with the bake's wear at
+  // TILE_DENSITY): the floor's drift of dust and trodden grime, the roof paint's sun chalking
+  paving_footpath: { bare: '#a49e94', rough: 0.9, bare_rough: 0.95,
+    patches: [
+      { scan: 'edge', tile: [2.1, 1.15], lo: 0.16, hi: 0.32, col: '#9d8874', cover: 0.35, rough: 0.95 },
+      { scan: 'edge', tile: [1.6, 0.9], lo: 0.08, hi: 0.16, col: '#5f5953', cover: 0.4, rough: 0.85 },
+    ] },
+  kit_metal: { bare: '#5c4636', rough: 0.5, bare_rough: 0.85, edge_k: 0.6,
+    patches: [{ scan: 'edge', tile: [1.55, 1.2], lo: 0.14, hi: 0.28, col: '#a2a49e', cover: 0.5, rough: 0.75 }] },
   print_sign: { bare: '#a9aaa6', rough: 0.18, bare_rough: 0.6,
     regions: [
       { x: [-3.1, 3.1], z: [0.6, 1.1], soft: 0.06, col: '#8a8172', cover: 0.3, fall: 'up', zs: 2, xs: 1.4, rough: 0.35 },

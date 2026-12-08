@@ -124,7 +124,7 @@ export function slotRange(slot, id, surfaces, entry = null) {
 /** Every slot's range from an intake.gd measurement. `map` {slot: library id}; `materials` materials.json `materials`;
  * `own` (P2-1004): the model draws its own material (OWN_MAKERS), so a slot carrying an albedo texture is judged on that
  * texture (`from: 'baked'`; emitters and glass stay exempt). */
-export function measureRanges(measure, { map = {}, materials = {}, own = false } = {}) {
+export function measureRanges(measure, { map = {}, materials = {}, own = false, tiling = {} } = {}) {
   const bySlot = new Map();
   for (const mesh of measure?.meshes || []) {
     if (/-(conv)?col(only)?$|^UCX_|^COL_|_(col|collision)$/i.test(mesh.name)) continue;
@@ -138,8 +138,12 @@ export function measureRanges(measure, { map = {}, materials = {}, own = false }
     const id = map[slot] || slot;
     const entry = materials?.[id] || null;
     const baked = own && surfs.some((x) => x.colour?.tex) && !entry?.exempt && entry?.class !== 'glass' && !/^emit_/.test(id);
-    const r = slotRange(slot, id, surfs, baked ? null : entry);
+    // (P2-1056) a tiling slot of a Blender-made model draws its surface set's colour (the glb's base colour factor is
+    // the set's mean; its paint and wear are the atlas, judged in the wear rows), not the library tone
+    const tiled = own && !!tiling[slot] && !baked;
+    const r = slotRange(slot, id, surfs, baked || tiled ? null : entry);
     if (r && baked) r.from = 'baked';
+    if (r && tiled) r.from = 'tiling';
     if (r) out.push(r);
   }
   return out;

@@ -38,7 +38,10 @@ LB = _load("lamps_blender")
 PB = _load("poles_blender")
 
 KIND = "bus_stop"
-MATERIALS = ["concrete_precast", "metal_painted", "metal_galvanised", "print_sign"]
+# (P2-1056) the big faces have slots of their own, drawn as library tiling sets (blender_bake.mjs TILING): the platform's
+# top paving_footpath (the footpath's interlocking pavers, as the 2014 photo's platform), its kerb faces concrete_precast
+# (cement render), the roof sheet kit_metal (corrugated sheet; a white library tone, so the grey paint is its colour)
+MATERIALS = ["concrete_precast", "metal_painted", "metal_galvanised", "print_sign", "paving_footpath", "kit_metal"]
 WHITE = "#ffffff"
 # (P2-846 round 2) the paint of the photos, not the code kind's green frame: the National Stadium shelter (2014-05-13) and
 # the Kalindi Kunj and Shaheen Bagh shelters (2020-01-04, 2020-01-07) stand on light grey steel posts and ribs under a
@@ -200,8 +203,11 @@ def rib_bottom_at(y):
 
 
 def platform(m):
+    """The platform: its kerb faces cast concrete, its top paved (a slot of its own: the tiling paver set)."""
     m.use("concrete_precast")
-    m.box((-PX, -PD, 0.0), (PX, PD, PH), skip=("-z",))
+    m.box((-PX, -PD, 0.0), (PX, PD, PH), skip=("-z", "+z"))
+    m.use("paving_footpath")
+    quad(m, [(-PX, -PD, PH), (PX, -PD, PH), (PX, PD, PH), (-PX, PD, PH)], (0, 0, 1))
 
 
 def posts(m, lod):
@@ -343,7 +349,7 @@ def shelter_low(m, lod):
     """bus_stop's game mesh at a level: budget 2000, 800, 200 triangles."""
     platform(m)
     posts(m, lod)
-    m.use("metal_painted", GREY)
+    m.use("kit_metal", GREY)
     roof_sheet(m, lod, [6, 3, 1][lod])
     if lod == 2:
         for ad in ADS:

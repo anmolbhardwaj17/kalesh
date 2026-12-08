@@ -198,3 +198,17 @@ describe.skipIf(!haveGodot)('intake.mjs base colour through Godot on a scratch r
     expect(run('audit', '--bogus').status).toBe(2);
   });
 });
+
+describe('(P2-1056) a tiling slot of a Blender-made model', () => {
+  it('is judged on its glb base colour (the set mean), not the library tone', () => {
+    const measure = { meshes: [{ name: 'k_LOD0', surfaces: [{ material: 'kit_metal', colour: { albedo: [0.17, 0.18, 0.17] } }] }] };
+    const materials = { kit_metal: { surface: { kind: 4, tone: '#ffffff', use_color: 1 } } };
+    const asTone = measureRanges(measure, { materials, own: true });
+    expect(asTone[0].from).toBe('tone');
+    expect(asTone[0].high).toBeGreaterThan(240);
+    const tiled = measureRanges(measure, { materials, own: true, tiling: { kit_metal: { set: 'sheet_corrugated' } } });
+    expect(tiled[0].from).toBe('tiling');
+    expect(tiled[0].high).toBeLessThan(240);
+    expect(tiled[0].low).toBeGreaterThan(30);
+  });
+});

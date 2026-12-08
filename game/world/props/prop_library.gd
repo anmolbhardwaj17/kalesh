@@ -138,7 +138,14 @@ static func _dress_own(mesh: Mesh, kind_id: String) -> void:
 		if id == "" and mesh is ArrayMesh:
 			id = (mesh as ArrayMesh).surface_get_name(k)
 		var m: Material = null
-		if src is BaseMaterial3D and (src as BaseMaterial3D).albedo_texture != null and not id.begins_with("emit_"):
+		var tl := tiling_of(src)
+		if not tl.is_empty() and src is BaseMaterial3D and not id.begins_with("emit_"):
+			# (P2-1056) a tiling slot: its surface set on UV2 times the baked occlusion and normal on UV (a missing set:
+			# the slot's library surface, as before)
+			m = tiling_material("%s|%s" % [kind_id, id], id, src as BaseMaterial3D, tl, _wear_maps(kind_id))
+		if m != null:
+			pass
+		elif src is BaseMaterial3D and (src as BaseMaterial3D).albedo_texture != null and not id.begins_with("emit_"):
 			m = own_material(kind_id, id, src as BaseMaterial3D)
 		else:
 			m = material(id, {}, src)
@@ -187,6 +194,118 @@ static func own_material(kind_id: String, id: String, src: BaseMaterial3D) -> Sh
 	Lib.tag(m, id)
 	_own_cache[key] = m
 	return m
+
+
+## (P2-1056) The kalesh_tiling record of a baked slot (tools/assets/blender_bake.mjs stampTiling: {set, tile_m, px_per_m,
+## uv}), read from the glTF material extras Godot keeps as the material's "extras" meta; {} for every other slot.
+static func tiling_of(src: Material) -> Dictionary:
+	if src == null or not src.has_meta("extras"):
+		return {}
+	var ex: Variant = src.get_meta("extras")
+	if ex is Dictionary and (ex as Dictionary).get("kalesh_tiling") is Dictionary:
+		var t: Dictionary = (ex as Dictionary)["kalesh_tiling"]
+		if str(t.get("set", "")) != "":
+			return t
+	return {}
+
+
+const TILING_SHADER := preload("res://world/props/prop_baked_tiling.gdshader")
+const SURFACES := "res://assets/surfaces/"
+static var _tiling_cache := {}
+static var _set_cache := {}
+const SurfaceSets := preload("res://render/materials/surface_sets.gd")
+
+
+## (P2-1004) The wear states' albedo and roughness beside a kind's baked model: {albedo: [Texture2D], rough: [Texture2D
+## or null]} in WEAR_STATES order, as many as exist.
+static func _wear_maps(kind_id: String) -> Dictionary:
+	var albedo: Array = []
+	var rough: Array = []
+	for st: String in WEAR_STATES:
+		var pa := Kinds.wear_path(kind_id, "albedo", st)
+		if not ResourceLoader.exists(pa):
+			break
+		albedo.append(load(pa) as Texture2D)
+		var pr := Kinds.wear_path(kind_id, "roughness", st)
+		rough.append(load(pr) as Texture2D if ResourceLoader.exists(pr) else null)
+	return {"albedo": albedo, "rough": rough}
+
+
+## (P2-1056) A tiling slot's material (shared per `key`): prop_baked_tiling.gdshader with the surface set the record names
+## (game/assets/surfaces/<set>/ albedo, normal, orm) on UV2 and the bake's maps on UV: the normal and occlusion of the
+## imported slot, and the wear states' albedo and roughness (`wear` {albedo, rough}, _wear_maps), whose colour over the
+## set's mean keeps the slot's paint and baked wear. Null with a warning when the set is missing (the caller draws the
+## library surface). Tagged with the slot's library id.
+static func tiling_material(key: String, id: String, src: BaseMaterial3D, tl: Dictionary, wear: Dictionary) -> ShaderMaterial:
+	if _tiling_cache.has(key):
+		return _tiling_cache[key]
+	var set_id := str(tl.get("set", ""))
+	var maps := set_maps(set_id)
+	if maps.is_empty():
+		push_warning("prop library: %s slot %s names surface set %s, which the library lacks (tools/assets/surface_sets.mjs)" % [key, id, set_id])
+		return null
+	var m := ShaderMaterial.new()
+	m.shader = TILING_SHADER
+	m.resource_name = "prop_tiling_%s" % id
+	m.set_shader_parameter("set_albedo", maps.albedo)
+	m.set_shader_parameter("set_normal", maps.normal)
+	m.set_shader_parameter("set_orm", maps.orm)
+	m.set_shader_parameter("set_mean", _set_mean(set_id))
+	var albedo: Array = wear.get("albedo", [])
+	var rough: Array = wear.get("rough", [])
+	m.set_shader_parameter("has_atlas", not albedo.is_empty())
+	if not albedo.is_empty():
+		for i in WEAR_STATES.size():
+			var j := mini(i, albedo.size() - 1)
+			m.set_shader_parameter("albedo_%s" % WEAR_STATES[i], albedo[j])
+			if j < rough.size() and rough[j] != null:
+				m.set_shader_parameter("rough_%s" % WEAR_STATES[i], rough[j])
+		m.set_shader_parameter("states", albedo.size())
+		m.set_shader_parameter("has_rough", rough.size() == albedo.size() and not rough.has(null))
+	m.set_shader_parameter("has_normal", src.normal_enabled and src.normal_texture != null)
+	if src.normal_texture != null:
+		m.set_shader_parameter("normal_tex", src.normal_texture)
+	m.set_shader_parameter("has_ao", src.ao_enabled and src.ao_texture != null)
+	if src.ao_texture != null:
+		m.set_shader_parameter("ao_tex", src.ao_texture)
+	Lib.tag(m, id)
+	_tiling_cache[key] = m
+	return m
+
+
+## (P2-1056) A surface set's three maps as textures, loaded once per set: the files are kept as they are (importer
+## "keep"), so they are read as bytes and decoded as surface_sets.gd does (mipmaps, VRAM compressed; the normal map
+## renormalised per mip). {} when a map is missing.
+static func set_maps(set_id: String) -> Dictionary:
+	if _set_cache.has(set_id):
+		return _set_cache[set_id]
+	var out := {}
+	for part: String in ["albedo", "normal", "orm"]:
+		var img := SurfaceSets.read_webp(SURFACES + "%s/%s.webp" % [set_id, part])
+		if img == null:
+			_set_cache[set_id] = {}
+			return {}
+		if img.get_format() != Image.FORMAT_RGBA8:
+			img.convert(Image.FORMAT_RGBA8)
+		if part == "normal":
+			img.generate_mipmaps(true)
+			img.compress(Image.COMPRESS_S3TC, Image.COMPRESS_SOURCE_NORMAL)
+		else:
+			img.generate_mipmaps()
+			img.compress(Image.COMPRESS_S3TC, Image.COMPRESS_SOURCE_SRGB)
+		out[part] = ImageTexture.create_from_image(img)
+	_set_cache[set_id] = out
+	return out
+
+
+## A surface set's mean albedo (set.json mean_albedo, sRGB hex) in linear (18 percent grey when the file lacks it).
+static func _set_mean(set_id: String) -> Vector3:
+	var f := SURFACES + set_id + "/set.json"
+	var d: Variant = JSON.parse_string(FileAccess.get_file_as_string(f)) if FileAccess.file_exists(f) else null
+	if d is Dictionary and str((d as Dictionary).get("mean_albedo", "")) != "":
+		var c := Color.html(str((d as Dictionary)["mean_albedo"])).srgb_to_linear()
+		return Vector3(c.r, c.g, c.b)
+	return Vector3(0.18, 0.18, 0.18)
 
 
 ## Lights or darkens every lamp lens of the props (0 day, 1 night), as the street lamps do.
