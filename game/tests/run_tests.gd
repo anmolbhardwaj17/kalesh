@@ -112,6 +112,7 @@ const SUITES := [
 	"res://tests/test_mesh_finish.gd",
 	"res://tests/test_placement_layers.gd",
 	"res://tests/test_road_studs.gd",
+	"res://tests/test_river_carve.gd",
 	"res://tests/test_test_dirs.gd",
 	"res://tests/test_audio_drain.gd",
 	"res://tests/test_boot_preload.gd",

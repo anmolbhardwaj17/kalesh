@@ -2994,3 +2994,10 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-08 08:35 [P2-1039] added: Delhi overhead wire mass as a street system: fat bundles, branching bays, drops to buildings and junk down the pole, proven on the CP trial street first (type prop)
 - 2026-12-08 08:35 [P2-1039] tagged: lane blender, look auto
 - 2026-12-08 08:35 [P2-840] partial: Readers blocked electric_pole (round 2), kit_cables and electric_box at 10 m on the wire mass no lone asset carries; transformer not built; by the two-round rule moved to the street wire system P2-1039. Forced: the blender lane's chain is open (follow-up P2-1039, lane blender)
+- 2026-12-08 08:36 [P2-1039] start (attempt 1): Delhi overhead wire mass as a street system: fat bundles, branching bays, drops to buildings and junk down the pole, proven on the CP trial street first
+- 2026-12-08 08:44 [P2-1040] added: River leftovers: the band river join counting the sheet, the carve in the far shells, the river cost A/B in one run, a clear-view tree check at exit_x4 (type map)
+- 2026-12-08 08:44 [P2-1040] tagged: lane world, look auto
+- 2026-12-08 08:45 [P2-1038] partial: Cost line unproven (no quiet window, two-run noise); band river join not re-measured; far shells uncarved near the join; exit_x4 tree check hazy. Forced: the backdrop chain is open in this lane (follow-up P2-1040, lane world)
+- 2026-12-08 08:47 [P2-1037] start (attempt 1): Skyline marks seen from inside the map: a sight corridor to the Lotus Temple from the Barapullah, its podium terraces and petal spread, the Pitampura tower bearing [FORCED without a complete layout study (no zone): Skyline marks past the map edge seen from the Barapullah and Pitampura views; no playable zone]
+- 2026-12-08 09:06 [P2-1041] added: Wire mass into the street: library entries and approval for the wire pieces, layMass on the CP trial street behind a flag, the box round 2 and the transformer kind (type prop)
+- 2026-12-08 09:06 [P2-1041] tagged: lane blender, look auto

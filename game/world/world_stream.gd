@@ -226,7 +226,7 @@ func setup(dir: String, build_landmarks := true) -> bool:
 	StreamCore.BootProfile.part("far")
 	# (P2-555) the Yamuna outside the pilot: one water sheet over the frame's channel (river_sheet.gd)
 	if index.composite_hash != "":
-		RiverSheet.attach(self, stand_ins["water"])
+		RiverSheet.attach(self, stand_ins["water"], stand_ins["bed"])
 	StreamCore.BootProfile.part("river")
 	CityJoin.attach(self)
 	StreamCore.BootProfile.part("city_join")
