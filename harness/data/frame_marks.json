@@ -176,6 +176,184 @@
         }
       ],
       "history": "P2-476 built it and took it out (the P2-475 frame masses stood generic towers over the same lots, so the four OSM towers stood inside them); back in P2-1043 once masses.mjs keeps off the tower rings grown by MARK_PAD_M (tools/bake/landmarks/framemarks.ts markPads)."
+    },
+    {
+      "id": "humayuns_tomb",
+      "name": "Humayun's Tomb",
+      "tier": "signature",
+      "worship": false,
+      "position": {
+        "lat": 28.5932859,
+        "lon": 77.2506468,
+        "from": "OSM way/220385654 (historic=monument, ref:whc 232bis, wikidata Q486188): the plinth's square ring, its middle (the registry's Wikidata point Q189648 is 25 m off)"
+      },
+      "height_m": 47,
+      "height_source": "en.wikipedia \"Humayun's tomb\" oldid 1387142572: 'the tomb reaches a height of 47 metres' (registry edit lm_0006)",
+      "footprint": {
+        "radius_m": 64.35,
+        "width_m": 91,
+        "from": "en.wikipedia 'the plinth is 91 metres wide' (registry edit lm_0006): a 91 m square, radius its half diagonal; OSM way/220385654 measures about 98 m"
+      },
+      "clear": {
+        "from": "OSM way/224260840 (leisure=garden): the charbagh round the tomb inside its walls, 437 by 430 m (rim extract places.geojsonseq of 2026-11-16); lawns and water channels, so no frame mass stands on it",
+        "ring": [
+          [
+            28.5948373,
+            77.2488495
+          ],
+          [
+            28.5949008,
+            77.2519648
+          ],
+          [
+            28.5948234,
+            77.2519677
+          ],
+          [
+            28.5948353,
+            77.2523805
+          ],
+          [
+            28.5933761,
+            77.2524899
+          ],
+          [
+            28.5932359,
+            77.2524918
+          ],
+          [
+            28.592333,
+            77.25252
+          ],
+          [
+            28.5923424,
+            77.2532938
+          ],
+          [
+            28.5916948,
+            77.2533166
+          ],
+          [
+            28.5915087,
+            77.2532254
+          ],
+          [
+            28.5913999,
+            77.2527933
+          ],
+          [
+            28.5913974,
+            77.2526533
+          ],
+          [
+            28.5913472,
+            77.2498094
+          ],
+          [
+            28.5913386,
+            77.2493178
+          ],
+          [
+            28.5913144,
+            77.2490667
+          ],
+          [
+            28.5911863,
+            77.2490201
+          ],
+          [
+            28.5910819,
+            77.2489822
+          ],
+          [
+            28.5910387,
+            77.2488785
+          ],
+          [
+            28.5910957,
+            77.2488762
+          ],
+          [
+            28.5911363,
+            77.2489433
+          ],
+          [
+            28.5911893,
+            77.2489433
+          ],
+          [
+            28.5912423,
+            77.2489433
+          ],
+          [
+            28.591313,
+            77.2488628
+          ],
+          [
+            28.5913637,
+            77.2488612
+          ],
+          [
+            28.5913693,
+            77.2489998
+          ],
+          [
+            28.5913976,
+            77.2489998
+          ],
+          [
+            28.5916688,
+            77.2489895
+          ],
+          [
+            28.5930891,
+            77.2489388
+          ],
+          [
+            28.5933326,
+            77.2489279
+          ],
+          [
+            28.5948373,
+            77.2488495
+          ]
+        ]
+      },
+      "model": "humayuns_tomb",
+      "replaces": "humayuns_tomb",
+      "views": [
+        {
+          "id": "humayun_mathura",
+          "note": "Mathura Road passes the tomb complex on its west"
+        }
+      ]
+    },
+    {
+      "id": "akshardham",
+      "name": "Swaminarayan Akshardham",
+      "tier": "signature",
+      "worship": true,
+      "position": {
+        "lat": 28.6125209,
+        "lon": 77.2773193,
+        "from": "OSM way/400921719 (amenity=place_of_worship, building=temple, height 43, wikidata Q1849858): the mandir's stepped cross plan, its middle"
+      },
+      "height_m": 43,
+      "height_source": "en.wikipedia 'Swaminarayan Akshardham (Delhi)' rev 1376905617 infobox height_max 43 m; OSM way/400921719 height=43 (registry edit lm_0009)",
+      "footprint": {
+        "radius_m": 75.7,
+        "length_m": 109,
+        "width_m": 96,
+        "from": "en.wikipedia '96-metre wide' and '109-metre long': the Gajendra Pith round the OSM plan (73 by 64 m, axes 30 degrees anticlockwise from east); radius the farthest plinth corner from the plan's middle"
+      },
+      "model": "akshardham",
+      "replaces": "akshardham",
+      "views": [
+        {
+          "id": "akshardham_nh24",
+          "note": "NH-24 runs past the complex on its west"
+        }
+      ]
     }
   ],
   "left_out": [
@@ -200,6 +378,61 @@
       },
       "height_m": 102,
       "why": "No cited position for the 102 m tower: OSM has two candidates 280 m apart with no height and no source telling the old 60 m tower from the new one, and no dated photo found (web search 2026-12-08: news reports give the height and the cost, no picture of the shaft and cab). A guessed pick or a guessed crown would be the lump the owner rejected. Comes back with a dated photo or aerial that tells the two apart and shows the shaft and cab."
+    },
+    {
+      "id": "shiv_murti",
+      "name": "Shiv Murti, Mahipalpur (NH-48)",
+      "position": {
+        "lat": null,
+        "lon": null,
+        "from": "registry harness/data/map/landmarks.json \"Shiv Murti\" (game km -5.62, -4.29); no OSM object named Shiv Murti in the frame extracts (places, areas, rim_osm, rim_box searched 2026-12-08)"
+      },
+      "height_m": null,
+      "why": "A deity figure (Shiva) cannot be a box or a lathe, and a rough figure breaks the respect rule, as with the Hanuman statue. No OSM object, no cited height in the extracts, and no CC0 or CC-BY model of this figure. Comes back with a scan or a sculpt of this figure judged on a look-dev sheet (Blender lane). P2-558, 2026-12-08."
+    },
+    {
+      "id": "safdarjungs_tomb",
+      "name": "Safdarjung's Tomb",
+      "position": {
+        "lat": 28.589263,
+        "lon": 77.21057,
+        "from": "OSM way/103602249 (historic=tomb, wikidata Q391381), 32 by 33 m; the garden OSM way/80950088 (leisure=park, 369 by 414 m)"
+      },
+      "height_m": null,
+      "why": "No cited height: en.wikipedia 'Safdarjung's Tomb' gives the mausoleum 28 m square, the podium 50 m a side and the garden wall about 280 m a side, but no height of the building, podium or dome; a web search 2026-12-08 found no measured height (one site calls the 50 m podium a height, a misreading). The tomb builder of humayuns_tomb.py (frame_parts.py) fits it once a height is cited (ASI record or a measured survey). P2-558."
+    },
+    {
+      "id": "lodhi_tombs",
+      "name": "Lodhi Gardens tombs (Muhammad Shah Sayyid, Sikandar Lodi, Bara Gumbad, Shish Gumbad)",
+      "position": {
+        "lat": 28.593309,
+        "lon": 77.220223,
+        "from": "OSM way/243175581, way/359512682, way/220693076, way/163779658 (25, 24, 48 and 19 m across); the garden OSM way/80442502 (Lodhi Gardens, 735 by 797 m)"
+      },
+      "height_m": null,
+      "why": "No cited heights: en.wikipedia 'Lodhi Gardens' gives the forms (Muhammad Shah's octagonal tomb on a 16-sided base with chhatris, Sikandar Lodi's walled octagon, Bara Gumbad's dome with its three-domed mosque, Shish Gumbad's glazed tiles) but no height; a web search 2026-12-08 found none. Built with frame_parts.py once heights are cited. P2-558."
+    },
+    {
+      "id": "malcha_mahal",
+      "name": "Malcha Mahal",
+      "position": {
+        "lat": 28.609556,
+        "lon": 77.18115,
+        "from": "OSM way/749743849 (historic=ruins, wikidata Q16932115), 29 by 28 m"
+      },
+      "height_m": null,
+      "why": "Not reached in the P2-558 time box (90 minutes, two marks built); OSM gives the footprint, no height is cited yet. A small ruined Tughlaq hunting lodge in the Ridge forest: shown as an honest ruin, never as a spectacle. Next task."
+    },
+    {
+      "id": "lal_kot_walls",
+      "name": "Lal Kot and Qila Rai Pithora walls",
+      "position": {
+        "lat": 28.528537,
+        "lon": 77.180581,
+        "from": "OSM way/632926842 (Wall of Qila Lal Kot, barrier=city_wall, 282 points) and way/632857889 (Wall of Qila Rai Pithora, 168 points)"
+      },
+      "height_m": null,
+      "why": "Not reached in the P2-558 time box; the wall lines are in OSM, no wall height is cited yet. A wall is a ribbon along its OSM line (a different builder from the tombs: framemarks.ts would carry the line through the warp vertex by vertex). Next task."
     }
   ]
 }
