@@ -1,0 +1,29 @@
+{
+ "_doc": "People area class grid of the whole map (P2-960), written by tools/bake/areas/write_peopleclass.mjs from the district zone map (harness/data/areas/zone_map.json, ZoneField home zones); do not edit by hand. Cells of cell_m metres in the bake frame (origin India Gate, x east, z south) from x0, z0; the game adds its world frame offset. file: w * h bytes row by row from z0, the archetype of the cell middle's home zone (classes, by index), 255 where no zone is. Read by game/ai/people_ring.gd: walkers per km of footpath by class (game/data/people/ring.json).",
+ "x0": -9650,
+ "z0": -7000,
+ "cell_m": 50,
+ "w": 306,
+ "h": 296,
+ "classes": [
+  "central_vista_offices",
+  "ceremonial_avenue",
+  "commercial_midrise",
+  "government_quarters",
+  "heritage_fort_precinct",
+  "hotel_strip",
+  "institutional_offices",
+  "low_density_compounds",
+  "lutyens_bungalow",
+  "lutyens_government",
+  "mixed_midrise",
+  "old_city_bazaar",
+  "old_city_dense",
+  "open_land",
+  "princely_houses",
+  "rail_land",
+  "ridge_and_parks"
+ ],
+ "file": "area_class.bin",
+ "bytes": 90576
+}

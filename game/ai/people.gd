@@ -20,6 +20,7 @@ const Layout := preload("res://ai/people_layout.gd")
 const Wake := preload("res://ai/people_wake.gd")
 const Life := preload("res://ai/people_life.gd")
 const LifeRun := preload("res://ai/people_life_run.gd")
+const Ring := preload("res://ai/people_ring.gd")
 const DATA := "res://data/people/zones.json"
 ## The body pool. The PD-01 zone asks for 222 by day and 262 at dusk plus its spots (P2-444, the denser Chowk); 260
 ## clamped the dusk peak (alive 260 of 263 wanted, P2-461), so the pool has room for the peak and the come-and-go.
@@ -100,6 +101,8 @@ var _prep := 0
 var _layout := {}
 var _fill_si := 0
 var _fill_pi := 0
+## (P2-960) The people ring round the player (people_ring.gd), with --people-ring=on: {on, wakes, empty, why, last}.
+var ring := {"on": false, "wakes": 0, "empty": 0, "why": "", "last": {}}
 
 
 ## People are there when the game is played; a harness run (--verify) and the grey world get them only when asked
@@ -124,6 +127,8 @@ func setup(world: Node3D) -> void:
 	if not bad.is_empty():
 		error = "; ".join(bad)
 		print("people: %s" % error)
+		return
+	if not Ring.setup(self):
 		return
 	data = d
 	CrowdBodies.prefetch()
@@ -173,7 +178,7 @@ func _tick(dt: float) -> void:
 			Wake.step(self)
 		"awake":
 			var c := km(zone.centre_km)
-			if Vector2(focus.x - c.x, focus.z - c.y).length() > float(zone.get("sleep_m", 520.0)):
+			if Ring.should_sleep(self, focus) if zone_id == "ring" else Vector2(focus.x - c.x, focus.z - c.y).length() > float(zone.get("sleep_m", 520.0)):
 				_sleep()
 			else:
 				_step(dt, focus)
@@ -209,6 +214,7 @@ func _try_wake(focus: Vector3) -> void:
 					return
 		_wake(zid, z)
 		return
+	Ring.try_wake(self, focus)
 
 
 func _wake(zid: String, z: Dictionary) -> void:
