@@ -3023,3 +3023,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-08 11:23 [P2-966] start (attempt 1): Family kit K2 midrise, pieces 1: upper window bay with chhajja (the most repeated piece)
 - 2026-12-08 11:29 [P2-1046] added: Far landmarks left out of part 2: Safdarjung's Tomb, the Lodhi tombs, Malcha Mahal, the Lal Kot walls, Shiv Murti; stone wear on the frame marks (type landmark)
 - 2026-12-08 11:29 [P2-1046] tagged: lane world, look auto
+- 2026-12-08 11:29 [P2-558] partial: Five landmarks left out with search records (to P2-1046); most road views blocked by garden trees and masses (to P2-1044); stone has no baked wear. Forced: the world lane chain is open (follow-up P2-1046, lane world)
