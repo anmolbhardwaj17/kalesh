@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync, execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { USAGE, parseLookdevArgs, posesFor, sheetLayout, photoFor, sizeFor, shotName, xmlEscape, VIEWS, kindOf, bakeOf, WEAR_RE, mountOf, STRIP_RE, stripPoses } from './lookdev_lib.mjs';
+import { USAGE, parseLookdevArgs, posesFor, sheetLayout, photoFor, sizeFor, shotName, xmlEscape, VIEWS, kindOf, bakeOf, WEAR_RE, mountOf, STRIP_RE, stripPoses, STACK_RE, rowTag } from './lookdev_lib.mjs';
 
 const ROOT = process.env.HARNESS_ROOT ? path.resolve(process.env.HARNESS_ROOT) : path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const R = (...p) => path.join(ROOT, ...p);
@@ -69,7 +69,9 @@ for (const lb of L.labels) {
   const lines = [text(10, 28, row.light.label.split(' ')[0], 20, '#fff', 'bold'), text(10, 50, row.light.label.split(' ').slice(1).join(' '), 15, '#cfd2d6')];
   if (assets.length > 1) {
     const isNew = row.asset.id === opt.id;
-    lines.push(text(10, 78, isNew ? 'new' : 'old', 13, isNew ? '#9fe09f' : '#f0b070', 'bold'), text(10, 96, kindOf(row.asset.id).slice(0, 20), 12, isNew ? '#9fe09f' : '#f0b070'), text(10, 112, bakeOf(row.asset.id) ? `Blender bake${bakeOf(row.asset.id).state ? `, ${bakeOf(row.asset.id).state}` : ''}` : `library model${WEAR_RE.test(row.asset.id) ? `, ${WEAR_RE.exec(row.asset.id)[2]}` : ''}`, 11, '#aeb2b8'));
+    // (P2-1060) a stacked facade beside its single bay: the rows say which, not new and old
+    const rt = rowTag(row.asset.id, isNew, ids.some((i) => STACK_RE.test(i)));
+    lines.push(text(10, 78, rt.tag, 13, isNew ? '#9fe09f' : '#f0b070', 'bold'), text(10, 96, kindOf(row.asset.id).slice(0, 20), 12, isNew ? '#9fe09f' : '#f0b070'), text(10, 112, rt.what || (bakeOf(row.asset.id) ? `Blender bake${bakeOf(row.asset.id).state ? `, ${bakeOf(row.asset.id).state}` : ''}` : `library model${WEAR_RE.test(row.asset.id) ? `, ${WEAR_RE.exec(row.asset.id)[2]}` : ''}`), 11, '#aeb2b8'));
   }
   comp.push({ input: svg(lb.w, lb.h, lines.join('')), left: lb.x, top: lb.y });
 }
@@ -107,7 +109,7 @@ let sha = '';
 try { sha = execFileSync('git', ['-C', ROOT, 'rev-parse', '--short', 'HEAD'], { encoding: 'utf8' }).trim(); } catch { sha = '?'; }
 const sizes = assets.map((a) => `${a.id} framed as ${a.size[0]} x ${a.size[1]} m`).join('; ');
 const head = [
-  text(16, 40, `${opt.id}${opt.compare ? `  (new)  beside  ${opt.compare}  (old)` : ''}`, 30, '#fff', 'bold'),
+  text(16, 40, `${opt.id}${opt.compare ? (ids.some((i) => STACK_RE.test(i)) ? `  beside  ${opt.compare}` : `  (new)  beside  ${opt.compare}  (old)`) : ''}`, 30, '#fff', 'bold'),
   text(16, 72, `look-dev stage, ${date}, git ${sha}, light rig: ${opt.lightCal ? 'calibrated' : LD.rig}`, 17, '#cfd2d6'),
   text(16, 100, 'grey floor 18 percent, street strip (footpath pavers, kerb), grey ball, chrome ball, 24 patch chart, figure 1.75 m', 15, '#aeb2b8'),
   text(16, 124, 'rows: the game\'s own day cycle at 12:00, 12:00 in open shade (sun off), 18:30, 22:00 under one street lamp', 15, '#aeb2b8'),

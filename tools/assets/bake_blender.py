@@ -88,6 +88,26 @@ def ray_visible(ob, on):
             setattr(ob, attr, on)
 
 
+def flat_shading(ob):
+    """(P2-1060) Shades every face of ob flat for a bake of its own surface; returns the smooth flags to put back.
+    Cycles starts a self bake's ray from the texel along the smooth shading normal (the incoming direction), not the
+    face's: on the welded, weighted-normal game mesh (bevel_blender.py) a face whose corners it shares with faces at
+    right angles (the K3 band's soffit, pierced by the piers, its corners on the fascia and the wall) came out with a
+    shading normal almost in its own plane, and every EMIT bake there (position, the wear masks) read 0 while the
+    DIFFUSE colour pass, which never looks at the direction, baked fine. A flat face's shading normal is its own."""
+    n = len(ob.data.polygons)
+    saved = np.zeros(n, dtype=bool)
+    ob.data.polygons.foreach_get("use_smooth", saved)
+    ob.data.polygons.foreach_set("use_smooth", np.zeros(n, dtype=bool))
+    ob.data.update()
+    return saved
+
+
+def restore_shading(ob, saved):
+    ob.data.polygons.foreach_set("use_smooth", saved)
+    ob.data.update()
+
+
 def select_only(objs, active=None):
     bpy.ops.object.select_all(action="DESELECT")
     for o in objs:
@@ -855,8 +875,9 @@ def main():
                 select_only(highs + [ob], ob)
             else:
                 select_only([ob], ob)
-            # (a bake of the game mesh's own surface needs it seen by the camera rays)
+            # (a bake of the game mesh's own surface needs it seen by the camera rays, and flat shading: flat_shading)
             ray_visible(ob, not from_high)
+            saved_smooth = None if from_high else flat_shading(ob)
             kw = dict(type=typ, use_selected_to_active=from_high, margin=margin_px, use_clear=first,
                       target="IMAGE_TEXTURES", uv_layer="bake")
             if from_high:
@@ -870,6 +891,8 @@ def main():
                 kw["margin_type"] = "EXTEND"
             bpy.ops.object.bake(**kw)
             first = False
+            if saved_smooth is not None:
+                restore_shading(ob, saved_smooth)
             for m, t in temp:
                 m.node_tree.nodes.remove(t)
             if saved_high:

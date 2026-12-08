@@ -160,3 +160,30 @@ describe('lookdev bake ids', async () => {
     expect(o.id).toBe('handcart__bake_used');
   });
 });
+
+// P2-1060: a storey bay stacked into a facade (game/scenes/lookdev/lookdev_stack.gd).
+describe('lookdev stack ids', async () => {
+  const { kindOf, bakeOf, STACK_RE, rowTag } = await import('./lookdev_lib.mjs');
+  it('a stack id names its kind and wear state; a bare or unknown state is not one', () => {
+    expect(kindOf('k3_window_band__stack_used')).toBe('k3_window_band');
+    expect(STACK_RE.exec('k3_window_band__stack_old').slice(1)).toEqual(['k3_window_band', 'old']);
+    expect(STACK_RE.test('k3_window_band__stack')).toBe(false);
+    expect(STACK_RE.test('k3_window_band__stack_shiny')).toBe(false);
+    expect(kindOf('k3_window_band__stack_shiny')).toBe('k3_window_band__stack_shiny');
+    // a stack is not a bake id (its bake is checked by the game's loader, one warning when missing)
+    expect(bakeOf('k3_window_band__stack_used')).toBe(null);
+  });
+  it('the sheet rows say stacked and one bay beside a stack, new and old otherwise', () => {
+    expect(rowTag('k3_window_band__stack_used', true, true)).toEqual({ tag: 'stacked', what: '3 x 3 bays, used' });
+    expect(rowTag('k3_window_band__bake_used', false, true)).toEqual({ tag: 'one bay', what: 'Blender bake, used' });
+    expect(rowTag('k3_window_band__bake', false, true)).toEqual({ tag: 'one bay', what: 'Blender bake' });
+    expect(rowTag('handcart__bake_used', true, false)).toEqual({ tag: 'new', what: null });
+    expect(rowTag('handcart', false, false)).toEqual({ tag: 'old', what: null });
+  });
+  it('a stack id parses with --compare, --size and --aim', () => {
+    const o = parseLookdevArgs(['k3_window_band__stack_used', '--compare', 'k3_window_band__bake_used', '--size', '10.8,10.8', '--aim', '5.4,11,60']);
+    expect(o.ok).toBe(true);
+    expect(o.size).toEqual([10.8, 10.8]);
+    expect(o.aim).toEqual([5.4, 11, 60]);
+  });
+});

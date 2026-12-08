@@ -16,23 +16,25 @@
     "game/assets/library/k3_window_band/k3_window_band_albedo_old.webp",
     "game/assets/library/k3_window_band/k3_window_band_roughness_old.webp"
   ],
-  "sha256": "a3a8346d0a82e2400e8d19c220f6bcf89fca6b1da348a7907aca61c7635905e0",
+  "sha256": "7809bd1fae137672b2138efe79813c560fcb41072aca864bb97e86f595625e77",
   "measured": {
     "tris": [
-      384,
-      122,
-      64
+      1702,
+      256,
+      102
     ],
-    "texelDensity": 314,
+    "texelDensity": 283,
     "materials": [
       "kit_structure",
       "kit_masonry",
       "kit_metal",
-      "kit_glass"
+      "kit_glass",
+      "metal_painted",
+      "plastic_moulded"
     ],
     "collision": "none",
     "scale": 1
   },
-  "date": "2026-12-08T13:43:09.706Z",
+  "date": "2026-12-08T17:08:38.459Z",
   "report": "harness/reports/intake/k3_window_band.json"
 }
