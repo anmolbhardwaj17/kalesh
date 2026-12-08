@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-08T11:42:22.246Z",
+  "updated": "2026-12-08T12:12:25.492Z",
   "phases": [
     {
       "id": "P0",
@@ -34858,7 +34858,8 @@
       "status": "doing",
       "attempts": 1,
       "notes": [
-        "blocked: started out of order: waits for P2-1016 (owner goal order)"
+        "blocked: started out of order: waits for P2-1016 (owner goal order)",
+        "Round 1 (2026-12-08): CP day median 14 in view (range 6 to 45), CP and Laxmi 22:00 fewer; Laxmi day fails (median 1, 7 inGeometry); golden_pd01_life failed at load 28 to 35 (needs quiet rerun); ring build 27 to 87 ms in one tick. Round 2 running."
       ],
       "created": "2026-12-03T13:42:29.897Z",
       "type": "system",
