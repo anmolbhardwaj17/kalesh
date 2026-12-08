@@ -24,6 +24,7 @@ const LightCal := preload("res://render/light_cal.gd")
 const Baked := preload("res://scenes/lookdev/lookdev_baked.gd")
 const Kitrun := preload("res://scenes/lookdev/lookdev_kitrun.gd")
 const Strip := preload("res://scenes/lookdev/lookdev_strip.gd")
+const Stack := preload("res://scenes/lookdev/lookdev_stack.gd")
 const DATA := "res://data/lookdev.json"
 ## The asset with no --asset arg.
 const DEFAULT_ASSET := "handcart"
@@ -151,6 +152,7 @@ func _stage(id: String, o: Vector3, st: Dictionary) -> Dictionary:
 	var xf := Transform3D(Basis(Vector3.UP, PI), o + Vector3(0.0, top, 0.0))
 	var bake := Baked.parse(id)
 	var run := Kitrun.parse(id)
+	var stack := Stack.parse(id)
 	# (P2-1011) a fitting that hangs under a ceiling (Kinds.CEILING_PIVOT) hangs at its MOUNT_Y under a slab
 	var hung := _ceiling(id, o + Vector3(0.0, top, 0.0))
 	if hung > 0.0:
@@ -176,6 +178,15 @@ func _stage(id: String, o: Vector3, st: Dictionary) -> Dictionary:
 		if kit_run != null:
 			kit_run.transform = xf
 			root.add_child(kit_run)
+	elif not stack.is_empty():
+		# (P2-1060) a storey bay's bake stacked into a facade, bays across by storeys
+		root = Node3D.new()
+		root.name = "Asset_%s" % id
+		add_child(root)
+		var stacked := Stack.build(str(stack.kind), str(stack.state))
+		if stacked != null:
+			stacked.transform = xf
+			root.add_child(stacked)
 	elif not bake.is_empty():
 		# (P2-830) a Blender bake of a kind, from its bake folder
 		root = Node3D.new()
@@ -228,7 +239,7 @@ func _stage(id: String, o: Vector3, st: Dictionary) -> Dictionary:
 ## hangs from over `at`: a 2.3 by 3.5 m slab of the colonnade walk's whitewashed ceiling (cp_colonnade_bay's interval).
 func _ceiling(id: String, at: Vector3) -> float:
 	var kid := id
-	for sep: String in ["__bake", "__wear_", "__kitrun_", "__strip_"]:
+	for sep: String in ["__bake", "__wear_", "__kitrun_", "__strip_", "__stack_"]:
 		var i := kid.find(sep)
 		if i > 0:
 			kid = kid.substr(0, i)

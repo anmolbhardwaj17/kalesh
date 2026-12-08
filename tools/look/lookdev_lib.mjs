@@ -157,9 +157,18 @@ export const KITRUN_RE = /^([a-z0-9_]+?)__kitrun_(new|used|old)$/;
 // (P2-1039) electric_pole__strip_<new|used|old>: the wire mass street strip (game/data/lookdev_wire_strip.json), every
 // piece its bake in that state, framed by STRIP_VIEWS, judged beside the whole of add_01.
 export const STRIP_RE = /^(electric_pole)__strip_(new|used|old)$/;
+// (P2-1060) <kind>__stack_<new|used|old>: a storey bay's bake stacked into a facade, 3 bays across by 3 storeys
+// (game/scenes/lookdev/lookdev_stack.gd), so a floor band reads as on a building.
+export const STACK_RE = /^([a-z0-9_]+?)__stack_(new|used|old)$/;
 export function kindOf(id) {
-  const m = BAKE_RE.exec(String(id)) || WEAR_RE.exec(String(id)) || KITRUN_RE.exec(String(id)) || STRIP_RE.exec(String(id));
+  const m = BAKE_RE.exec(String(id)) || WEAR_RE.exec(String(id)) || KITRUN_RE.exec(String(id)) || STRIP_RE.exec(String(id)) || STACK_RE.exec(String(id));
   return m ? m[1] : String(id);
+}
+/** (P2-1060) The row label of an asset on a sheet: the stack and the single bay say what they are, else new or old. */
+export function rowTag(id, isNew, anyStack) {
+  if (STACK_RE.test(String(id))) return { tag: 'stacked', what: `3 x 3 bays, ${STACK_RE.exec(String(id))[2]}` };
+  if (anyStack) return { tag: 'one bay', what: bakeOf(id) && bakeOf(id).state ? `Blender bake, ${bakeOf(id).state}` : 'Blender bake' };
+  return { tag: isNew ? 'new' : 'old', what: null };
 }
 export function bakeOf(id) {
   const m = BAKE_RE.exec(String(id));
