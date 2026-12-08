@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-08T20:58:47.413Z",
+  "updated": "2026-12-08T20:58:50.750Z",
   "phases": [
     {
       "id": "P0",
@@ -38256,9 +38256,11 @@
       "agent": "builder",
       "priority": 3,
       "kind": "feature",
-      "status": "todo",
+      "status": "skipped",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "skipped: Flow reset 2026-12-09: replaced by W1, the traffic separation invariant (class fix); row R-001"
+      ],
       "created": "2026-12-08T11:30:17.132Z",
       "type": "bug",
       "lane": "world"
