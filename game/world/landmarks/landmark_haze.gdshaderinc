@@ -22,6 +22,9 @@ uniform float cap_high_from = 150.0;
 uniform float cap_high_to = 450.0;
 uniform float cap_far_from = 4000.0;
 uniform float cap_far_to = 10000.0;
+// (P2-688) the AIR pass fogs by the far haze distance the far city fogs by (far_haze.gdshaderinc), so from the air a
+// landmark past the knee hazes as the blocks round it do; nearer than the knee nothing changes
+#include "res://world/lod/far_haze.gdshaderinc"
 // a shape whose foot is this close to the camera at street height has no vertex past cap_far_from: its AIR pass draws
 // nothing (every vertex outside the clip box) and its STREET pass stays whole
 uniform float reach_m = 1000.0;
@@ -90,12 +93,17 @@ void vertex() {
 	// the haze ceiling: past it, the engine's fog reads this vertex at the nearer point of its view ray where the scene
 	// fog equals the ceiling (the same direction, so lighting and the sky colour of the fog are unchanged)
 	float c = mix(cap, 1.0, max(high, smoothstep(cap_far_from, cap_far_to, dist)));
-	float f = 1.0 - exp(-dist * fog_density);
+	float fd = far_haze_d(dist);
+	float f = 1.0 - exp(-fd * fog_density);
 	lm_fog = min(f, c);
+	// (P2-688) the engine's fog reads the far haze distance, or the nearer point where it equals the ceiling
+	float k = fd / max(dist, 1e-4);
 	if (fog_density > 1e-7 && f > c && c < 0.9999) {
-		float k = min(1.0, -log(1.0 - c) / (fog_density * max(dist, 1e-4)));
+		k = min(k, -log(1.0 - c) / (fog_density * max(dist, 1e-4)));
+	}
+	if (k < 0.99999) {
 		vec3 cam = (inverse(MODEL_MATRIX) * vec4(CAMERA_POSITION_WORLD, 1.0)).xyz;
-		VERTEX = cam + (VERTEX - cam) * k;
+		VERTEX = cam + (VERTEX - cam) * min(k, 1.0);
 	}
 	v.xyz *= 1.0 + (depth_push_m - air_lead_m) / max(dist, 1e-4);
 #else

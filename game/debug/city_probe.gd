@@ -87,6 +87,8 @@ func hook(a: Array) -> Dictionary:
 		return _screen(o)
 	if cmd == "pixels":
 		return await _pixels(o)
+	if cmd == "sky":
+		return _sky(o)
 	if cmd == "heat":
 		# the heat shimmer and vehicle glass checks (P2-356, heat_probe.gd), in any scene
 		return await _child("HeatProbe", "res://debug/heat_probe.gd").run(o)
@@ -415,6 +417,28 @@ func _pixels(o: Dictionary) -> Dictionary:
 		out.append({"rect": [r.position.x, r.position.y, r.size.x, r.size.y], "rgb": [snappedf(m.x, 0.0001), snappedf(m.y, 0.0001), snappedf(m.z, 0.0001)],
 			"luma": snappedf(0.2126 * m.x + 0.7152 * m.y + 0.0722 * m.z, 0.0001)})
 	return {"ok": true, "result": {"size": [img.get_width(), img.get_height()], "rects": out}}
+
+
+## (P2-688) city('sky', {params: {name: value}}): sets uniforms of the drawn sky's material (sky_b.gdshader) for a
+## calibration sweep in one game run, and reads back the horizon fog's (hf_*, horizon_fog). Debug only: the look's next
+## relight sets its own uniforms again.
+func _sky(o: Dictionary) -> Dictionary:
+	var env: Environment = get_viewport().world_3d.environment if get_viewport().world_3d != null else null
+	if env == null:
+		var found := get_tree().root.find_children("*", "WorldEnvironment", true, false)
+		env = (found[0] as WorldEnvironment).environment if not found.is_empty() else null
+	if env == null or env.sky == null or not (env.sky.sky_material is ShaderMaterial):
+		return {"ok": false, "error": "city(sky): no shader sky"}
+	var sm := env.sky.sky_material as ShaderMaterial
+	var params: Dictionary = o.get("params", {})
+	for k: Variant in params:
+		var v: Variant = params[k]
+		sm.set_shader_parameter(str(k), Color(v[0], v[1], v[2]) if v is Array else v)
+	var out := {}
+	for k: String in ["horizon_fog", "hf_fog", "hf_aerial", "hf_sky_affect", "hf_scatter", "hf_aerial_k", "hf_top", "hf_gain", "hf_invert", "hf_from_deg", "hf_to_deg"]:
+		var v: Variant = sm.get_shader_parameter(k)
+		out[k] = [v.r, v.g, v.b] if v is Color else v
+	return {"ok": true, "result": out}
 
 
 func _mirror(city: Node) -> Dictionary:

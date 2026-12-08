@@ -3075,3 +3075,12 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-08 16:03 [P2-1056] added: Bus stop round 3: roof and platform on tiling materials, unique bake for the walk-up parts (type prop)
 - 2026-12-08 16:03 [P2-1056] tagged: lane blender, look auto
 - 2026-12-08 16:03 [P2-1056] tagged: lane blender, look true
+- 2026-12-08 16:08 [P2-1057] added: Horizon at night and dusk; fort and city round it take the same haze (thinner city fog, after the owner's CP yes) (type look)
+- 2026-12-08 16:08 [P2-1057] tagged: lane world, look auto
+- 2026-12-08 16:08 [P2-688] partial: Two rounds: day horizon fixed; night horizon line back (fog fades out at night), dusk soft line, fort vs city haze not met (needs thinner city fog, held for the owner's CP yes). Forced: the world lane chain's earlier partials are other problems (follow-up P2-1057, lane world)
+- 2026-12-08 16:10 [P2-960] start (attempt 1): People ring: walkers on footpaths by area class round the player (W10)
+- 2026-12-08 16:11 [P2-960] blocked: started out of order: waits for P2-1016 (owner goal order)
+- 2026-12-08 16:11 [P2-960] unblocked
+- 2026-12-08 16:11 [P2-960] deps now: P2-824, P2-958, P2-1016
+- 2026-12-08 16:11 [P2-1016] start (attempt 1): Traffic ring round 4: a bus sweeps 0.29 m past an e-rickshaw nosed into its lane on the frame Ring Road
+- 2026-12-08 16:17 [P2-846] partial: Intake refused on texel after two rounds (143 vs 461 px/m: 74 m2 in one atlas); big prop method decided (decisions.md): tooling P2-1055, then bus stop round 3 P2-1056. Forced: the blender lane's older partials are other kinds (follow-up P2-1056, lane blender)

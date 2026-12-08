@@ -95,11 +95,30 @@ func test_landmark_haze_follows_the_city_from_the_air() -> void:
 	for street_d: float in [0.0026, 0.0034, 0.0042]:
 		var d := street_d * FlyMode.haze_scale(800.0)
 		for m: float in [600.0, 1260.0, 2000.0, 5000.0, 10000.0]:
-			t.near(Haze.landmark_fog(m, 790.0, d, cap), Haze.scene_fog(m, d), 1e-6, "800 m up, %d m off, density %.4f: the landmark's fog is the city's" % [int(m), street_d])
-			t.near(Haze.fog_distance_scale(m, 790.0, d, cap), 1.0, 1e-6, "800 m up: the engine fog reads the true distance (%d m)" % int(m))
+			t.near(Haze.landmark_fog(m, 790.0, d, cap), Haze.city_fog(m, d), 1e-6, "800 m up, %d m off, density %.4f: the landmark's fog is the city's" % [int(m), street_d])
+			# (P2-688) the far city's haze distance, as the far rings (far_haze.gdshaderinc)
+			t.near(Haze.fog_distance_scale(m, 790.0, d, cap), Haze.far_dist(m) / m, 1e-6, "800 m up: the engine fog reads the far haze distance (%d m)" % int(m))
 	# the old skyline haze (the world's street density, cap 0.7) was 0.7 at 10 km where the city's was 0.993
 	var fly_d := 0.0026 * FlyMode.haze_scale(800.0)
 	t.less(absf(Haze.landmark_fog(10000.0, 790.0, fly_d, cap) - Haze.scene_fog(10000.0, fly_d)), 0.001, "10 km from the air: lost in the haze like the city")
+
+
+## P2-688: the far haze distance: the true distance under the knee, slower past it, back to the true distance by the
+## far plane (so the ring's end is whole fog); never more than the distance, never falling.
+func test_far_haze_distance() -> void:
+	for m: float in [10.0, 300.0, 999.0, 1000.0]:
+		t.near(Haze.far_dist(m), m, 1e-6, "under the knee: the true distance (%d m)" % int(m))
+	t.near(Haze.far_dist(2500.0), 1000.0 + 1500.0 * Haze.HAZE_SLOPE, 1e-6, "2.5 km: the knee plus the slope's share")
+	t.near(Haze.far_dist(5800.0), 5800.0, 1e-6, "the far plane: the true distance")
+	var last := 0.0
+	for i in range(0, 121):
+		var m := float(i) * 50.0
+		var f := Haze.far_dist(m)
+		t.ok(f <= m + 1e-6 and f >= last - 1e-6, "never more than the distance, never falling (%d m)" % int(m))
+		last = f
+	var code := FileAccess.get_file_as_string("res://world/lod/far_haze.gdshaderinc")
+	for k: String in ["haze_knee_m = %.1f" % Haze.HAZE_KNEE_M, "haze_slope = %s" % str(Haze.HAZE_SLOPE), "haze_back_from = %.1f" % Haze.HAZE_BACK_FROM, "haze_back_to = %.1f" % Haze.HAZE_BACK_TO]:
+		t.ok(code.find(k) >= 0, "far haze shader default %s" % k)
 
 
 func test_landmark_haze_street_ceiling() -> void:
@@ -110,11 +129,11 @@ func test_landmark_haze_street_ceiling() -> void:
 	t.near(Haze.landmark_fog(2500.0, 120.0, d, cap), cap, 1e-6, "120 m up (the fly places' height), 2.5 km: still the ceiling")
 	t.ok(Haze.landmark_fog(7000.0, 1.7, d, cap) > 0.8, "street, 7 km: the ceiling lets go with distance (%.3f)" % Haze.landmark_fog(7000.0, 1.7, d, cap))
 	t.near(Haze.landmark_fog(10000.0, 1.7, d, cap), Haze.scene_fog(10000.0, d), 1e-6, "street, 10 km: no ceiling left")
-	t.near(Haze.landmark_fog(2500.0, 450.0, d, cap), Haze.scene_fog(2500.0, d), 1e-6, "450 m up: no ceiling")
+	t.near(Haze.landmark_fog(2500.0, 450.0, d, cap), Haze.city_fog(2500.0, d), 1e-6, "450 m up: no ceiling")
 	for m: float in [500.0, 1000.0, 2500.0, 6000.0]:
 		for hm: float in [1.7, 200.0, 300.0]:
 			var lf := Haze.landmark_fog(m, hm, d, cap)
-			t.ok(lf <= Haze.scene_fog(m, d) + 1e-6, "never hazier than the city (%d m, %d m up)" % [int(m), int(hm)])
+			t.ok(lf <= Haze.city_fog(m, d) + 1e-6, "never hazier than the city (%d m, %d m up)" % [int(m), int(hm)])
 			# the shader's fog distance gives the engine's fog exactly that amount
 			t.near(Haze.scene_fog(m * Haze.fog_distance_scale(m, hm, d, cap), d), lf, 1e-4, "the shortened fog distance gives the ceiling (%d m, %d m up)" % [int(m), int(hm)])
 	t.near(Haze.fog_distance_scale(5000.0, 1.7, 0.0, cap), 1.0, 1e-6, "no fog: nothing to scale")
@@ -181,7 +200,10 @@ func test_landmark_far_fade() -> void:
 	t.ok(Haze.far_alpha(Haze.landmark_fog(10000.0, 1.7, 0.0026, cap)) < 0.01, "street, 10 km: gone into the sky")
 	var fly_d := 0.0026 * FlyMode.haze_scale(800.0)
 	t.near(Haze.far_alpha(Haze.landmark_fog(2150.0, 790.0, fly_d, cap)), 1.0, 1e-6, "800 m up, 2 km: whole")
-	t.ok(Haze.far_alpha(Haze.landmark_fog(5050.0, 790.0, fly_d, cap)) < 0.5, "800 m up, 5 km: mostly faded")
+	# (P2-688) the far city past 1 km keeps a faint read (the far haze distance), so 5 km from the air fades as the city
+	# does there, not whole
+	var a5 := Haze.far_alpha(Haze.landmark_fog(5050.0, 790.0, fly_d, cap))
+	t.ok(a5 < 1.0 and a5 <= Haze.far_alpha(Haze.city_fog(5050.0, fly_d)) + 1e-6, "800 m up, 5 km: fading as the city does (%.3f)" % a5)
 	t.ok(Haze.far_alpha(Haze.landmark_fog(10000.0, 790.0, fly_d, cap)) < 0.05, "800 m up, 10 km: gone")
 
 
@@ -212,7 +234,7 @@ func test_landmark_haze_no_ceiling_at_night() -> void:
 	t.near(Haze.night_cap(0.7, night), 1.0, 1e-6, "night: no ceiling")
 	var d := 0.0034
 	for m: float in [1000.0, 2000.0, 3000.0]:
-		t.near(Haze.landmark_fog(m, 77.0, d, Haze.night_cap(0.7, night)), Haze.scene_fog(m, d), 1e-6, "night, %d m: the city's fog" % int(m))
+		t.near(Haze.landmark_fog(m, 77.0, d, Haze.night_cap(0.7, night)), Haze.city_fog(m, d), 1e-6, "night, %d m: the city's fog" % int(m))
 
 
 ## P2-655: a part's wash comes from the uplights near its stone: lamps turned down, and lamps of another building in the

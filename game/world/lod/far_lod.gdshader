@@ -33,6 +33,8 @@ uniform vec3 window_light : source_color = vec3(1.0, 0.74, 0.46);
 // (P2-471) the bare ground (the bake's KIND_BARE colour, tools/bake/lod/farlod.ts KIND_RGB) takes the mean colour of
 // its ground class, as the near ground shader builds it (ground_class.gdshaderinc), outside the pilot's cover image
 #include "res://world/plots/ground_class.gdshaderinc"
+// (P2-688) the far haze distance past the near city (shared with the landmark skyline)
+#include "res://world/lod/far_haze.gdshaderinc"
 // the near ground's albedo is its colour times the look's 0.55 (ground_cover.gdshader); its wear, stains and shade
 // darken it a little more on average: this is that mean share (measured, P2-471)
 uniform float gc_gain = 0.55;
@@ -90,11 +92,16 @@ void vertex() {
 	}
 	// every vertex writes POSITION (a shader that writes it anywhere must write it always)
 	POSITION = PROJECTION_MATRIX * (MODELVIEW_MATRIX * vec4(VERTEX, 1.0));
+	// (P2-688) every far shape hazes by the far haze distance (far_haze.gdshaderinc), a mark by the nearer of that and
+	// its own; past the knee the point is beyond the sun's shadow range (80 m), so only the fog reads the moved VERTEX
+	vec3 to = wpos - CAMERA_POSITION_WORLD;
+	float dd = max(length(to), 1.0);
+	float df = far_haze_d(dd);
 	if (glaze > 0.25 && glaze < 0.75) {
-		vec3 to = wpos - CAMERA_POSITION_WORLD;
-		float d = max(length(to), 1.0);
-		float df = d < mark_haze_m ? d : mark_haze_m + (d - mark_haze_m) * mark_haze_k;
-		VERTEX += inverse(mat3(MODEL_MATRIX)) * (to * (df / d - 1.0));
+		df = min(df, dd < mark_haze_m ? dd : mark_haze_m + (dd - mark_haze_m) * mark_haze_k);
+	}
+	if (df < dd - 0.01) {
+		VERTEX += inverse(mat3(MODEL_MATRIX)) * (to * (df / dd - 1.0));
 	}
 }
 

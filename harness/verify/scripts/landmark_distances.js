@@ -14,7 +14,9 @@ const MARKS = P.marks || [
   { id: 'red_fort', dir: [0, 1], dists: [300, 1000, 2500] },
   { id: 'jama_masjid', dir: [0, 1], dists: [300, 1000, 2500] },
   // the far backdrop: Rashtrapati Bhavan seen down the axis from the pilot's west edge, mid Kartavya Path and India Gate
-  { id: 'rashtrapati_bhavan', pos: [-2277.3, 234, 306.4], height: 55, dir: [1, 0], dists: [2300, 2600, 2900], axisZ: 445, eye: [1.7, 1.7, 1.7], fov: [24, 24, 24] },
+  // (P2-688, as P2-677 in landmark_street_haze.js: on Kartavya Path's own axis, about 3 degrees off east-west; the old
+  // axis z 445 east-west stood 14 to 30 m north of the road in the lawn's tree rows)
+  { id: 'rashtrapati_bhavan', pos: [-2277.3, 234, 306.4], height: 55, dir: [0.99855, 0.0538], dists: [2300, 2600, 2900], eye: [1.7, 1.7, 1.7], fov: [24, 24, 24] },
 ];
 const LIGHTS = P.lights || [['afternoon', 15.0], ['golden', 17.75], ['night', 22.0]];
 await S.until(() => D.state().world && D.state().world.ready, { sim: 30, label: 'the city ring is attached' });

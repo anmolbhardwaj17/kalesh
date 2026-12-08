@@ -10,7 +10,7 @@
 ## ssao, ssil, glow, sunshadow (and shadow options nopcss, noblend, split2, near80, dshadow, shadowmed, shadowhigh, blurwide; ssq;
 ## p34 = P0-034 setup),
 ## roads (the city road surfaces of P2-035 back to the flat stand-ins) and roadimages (the road surfaces without the
-## owner's images: the procedural A/B).
+## owner's images: the procedural A/B), horizon (P2-688: the sky's horizon fog, sky_b.gdshader).
 ## P0-037 lean path (_lean(), the performance target; realistic.gd turns it off): see environment() and setup_sun().
 extends "res://render/styles/stylised_grime.gd"
 
@@ -217,6 +217,18 @@ func _sky_b(env: Environment) -> void:
 	_sky_param(sm, "ground_bounce", light.ground_bounce)
 	_sky_param(sm, "ground_bounce_color", light.ground_bounce_color)
 	_sky_param(sm, "sky_haze", light.sky_haze)
+	# (P2-688) the horizon fog: the drawn sky low over the horizon takes the far city's whole fog colour (sky_b.gdshader)
+	# (round 2, measured with harness/verify/scripts/horizon_cal.js on the Red Fort and Jama Masjid views at five lights)
+	# the far ring at dusk reads brighter than the model: a gain by the night; at full night the model misses by 15 to
+	# 25 levels whatever the gain, so the horizon fog lets go there (the night keeps its old sky)
+	var nt := clampf(float(light.night), 0.0, 1.0)
+	_sky_param(sm, "horizon_fog", 0.0 if off.has("horizon") else 1.0 - smoothstep(0.75, 0.95, nt))
+	_sky_param(sm, "hf_gain", 1.0 + 0.8 * smoothstep(0.4, 0.75, nt))
+	var fl: Color = env.fog_light_color.srgb_to_linear() * env.fog_light_energy
+	_sky_param(sm, "hf_fog", Color(fl.r, fl.g, fl.b))
+	_sky_param(sm, "hf_aerial", env.fog_aerial_perspective)
+	_sky_param(sm, "hf_sky_affect", env.fog_sky_affect)
+	_sky_param(sm, "hf_scatter", env.fog_sun_scatter)
 
 
 ## Dark grey stand-ins of the streamed city (the road, joints, parking, bollards) are a neutral, slightly dusty grey

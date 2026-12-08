@@ -15,11 +15,31 @@ const REACH_M := 1000.0
 ## goes from FADE_FROM to FADE_TO.
 const FADE_FROM := 0.8
 const FADE_TO := 0.99
+## (P2-688) The far haze distance (game/world/lod/far_haze.gdshaderinc, the far rings and the AIR pass): past the knee
+## the haze grows HAZE_SLOPE as fast, going back to the true distance from HAZE_BACK_FROM to HAZE_BACK_TO.
+const HAZE_KNEE_M := 1000.0
+const HAZE_SLOPE := 0.1
+const HAZE_BACK_FROM := 4000.0
+const HAZE_BACK_TO := 5800.0
 
 
 ## The scene's exponential depth fog at `dist` metres (Godot's FOG_MODE_EXPONENTIAL, no height fog in any preset).
 static func scene_fog(dist: float, density: float) -> float:
 	return 1.0 - exp(-maxf(dist, 0.0) * maxf(density, 0.0))
+
+
+## (P2-688) The distance the fog reads for a far point `dist` metres off (far_haze.gdshaderinc far_haze_d).
+static func far_dist(dist: float) -> float:
+	if dist <= HAZE_KNEE_M:
+		return dist
+	var c := HAZE_KNEE_M + (dist - HAZE_KNEE_M) * HAZE_SLOPE
+	return lerpf(c, dist, smoothstep(HAZE_BACK_FROM, HAZE_BACK_TO, dist))
+
+
+## (P2-688) The fog of the far city at `dist` metres: the scene fog at the far haze distance (the near city, under the
+## knee, the scene fog itself).
+static func city_fog(dist: float, density: float) -> float:
+	return scene_fog(far_dist(dist), density)
 
 
 ## The ceiling at `dist` metres from a camera `height` metres over the landmark's foot: `cap` at street level and
@@ -44,9 +64,9 @@ static func street_fog(dist: float, density: float, cap: float) -> float:
 	return minf(scene_fog(dist, density), cap)
 
 
-## The fog of a landmark level's air pass at `dist` metres (the scene fog, at most the ceiling).
+## The fog of a landmark level's air pass at `dist` metres (the far city's fog, at most the ceiling).
 static func landmark_fog(dist: float, height: float, density: float, cap: float) -> float:
-	return minf(scene_fog(dist, density), cap_at(dist, height, cap))
+	return minf(city_fog(dist, density), cap_at(dist, height, cap))
 
 
 ## The opacity of a far level's or a silhouette's air pass with landmark fog `fog` (before its share `air`).
@@ -62,12 +82,16 @@ static func street_far_alpha(air: float, fa: float) -> float:
 	return (1.0 - air) / maxf(1.0 - air * fa, 1e-4)
 
 
-## The share of the view distance the engine's fog reads in the shader's vertex() (1 where the ceiling does not bind).
+## The share of the view distance the engine's fog reads in the shader's vertex(): the far haze distance's, or less
+## where the ceiling binds (1 near, under the knee and the ceiling).
 static func fog_distance_scale(dist: float, height: float, density: float, cap: float) -> float:
-	var c := cap_at(dist, height, cap)
-	if density <= 1e-7 or c >= 0.9999 or scene_fog(dist, density) <= c:
+	if density <= 1e-7:
 		return 1.0
-	return minf(1.0, -log(1.0 - c) / (density * maxf(dist, 1e-4)))
+	var k := far_dist(dist) / maxf(dist, 1e-4)
+	var c := cap_at(dist, height, cap)
+	if c < 0.9999 and city_fog(dist, density) > c:
+		k = minf(k, -log(1.0 - c) / (density * maxf(dist, 1e-4)))
+	return minf(k, 1.0)
 
 
 ## The fog density of the camera that draws: its own Environment (fly mode's thinned copy) wins over the world's.
