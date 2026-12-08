@@ -1,5 +1,5 @@
 {
- "_doc": "Far landmark stand-ins of the frame stage (P2-476): written by node tools/bake/sources/framemarks.ts from harness/data/frame_marks.json (the sources and the landmarks left out). pos is the foot in world metres on the frame ground (the lowest ground under the footprint), towers rings and the clear ring (P2-1043: the ground no frame mass stands on, tools/bake/areas/masses.mjs) are metres from pos (x east, z south). game/world/landmarks/frame_marks.gd stands each model (game/world/landmarks/frame_models/<model>.glb, levels <model>_LOD0 near and <model>_far) there; a row with `replaces` takes that far silhouette out of the pilot file's far list.",
+ "_doc": "Far landmark stand-ins of the frame stage (P2-476): written by node tools/bake/sources/framemarks.ts from harness/data/frame_marks.json (the sources and the landmarks left out). pos is the foot in world metres on the frame ground (the lowest ground under the footprint), towers rings and the clear ring (P2-1043: the ground no frame mass stands on, tools/bake/areas/masses.mjs) are metres from pos (x east, z south); sight (P2-1044) the corridors from named road views (world metres eye and aim, the half width at the aim: no frame mass or planted tree over the line, bandblocks.ts sightCap), crown the height cap of the masses round the mark. game/world/landmarks/frame_marks.gd stands each model (game/world/landmarks/frame_models/<model>.glb, levels <model>_LOD0 near and <model>_far) there; a row with `replaces` takes that far silhouette out of the pilot file's far list.",
  "compositeHash": "116108366698f3",
  "marks": [
   {
@@ -118,7 +118,52 @@
      -164.512,
      5.209
     ]
-   ]
+   ],
+   "sight": [
+    {
+     "id": "qutub_minar:aurobindo",
+     "eye": [
+      -1660,
+      244.08,
+      6248
+     ],
+     "aim": [
+      -1973.659,
+      270.723,
+      6368.422
+     ],
+     "halfM": 7.16
+    },
+    {
+     "id": "qutub_minar:aurobindo_near",
+     "eye": [
+      -2083,
+      250.98,
+      6196
+     ],
+     "aim": [
+      -1973.659,
+      270.723,
+      6368.422
+     ],
+     "halfM": 7.16
+    },
+    {
+     "id": "qutub_minar:east",
+     "eye": [
+      -1703,
+      245.571,
+      6351
+     ],
+     "aim": [
+      -1973.659,
+      270.723,
+      6368.422
+     ],
+     "halfM": 7.16
+    }
+   ],
+   "crown": null
   },
   {
    "id": "cyber_city_towers",
@@ -480,7 +525,87 @@
    ],
    "model": "cyber_city_towers",
    "replaces": null,
-   "clear": null
+   "clear": null,
+   "sight": [
+    {
+     "id": "cyber_city_towers:nh48:way/121362984",
+     "eye": [
+      -6266,
+      241.15,
+      6663
+     ],
+     "aim": [
+      -6023.055,
+      258.482,
+      6532.986
+     ],
+     "halfM": 24.241
+    },
+    {
+     "id": "cyber_city_towers:nh48:way/225718573",
+     "eye": [
+      -6266,
+      241.15,
+      6663
+     ],
+     "aim": [
+      -5641.234,
+      260.945,
+      6675.358
+     ],
+     "halfM": 45
+    },
+    {
+     "id": "cyber_city_towers:nh48:way/318947538",
+     "eye": [
+      -6266,
+      241.15,
+      6663
+     ],
+     "aim": [
+      -5393.434,
+      260.223,
+      6711.844
+     ],
+     "halfM": 45
+    },
+    {
+     "id": "cyber_city_towers:road:way/225718573",
+     "eye": [
+      -5785,
+      243.632,
+      6791
+     ],
+     "aim": [
+      -5641.234,
+      260.945,
+      6675.358
+     ],
+     "halfM": 45
+    }
+   ],
+   "crown": {
+    "at": [
+     [
+      -6023.055,
+      6532.986
+     ],
+     [
+      -5828.977,
+      7478.626
+     ],
+     [
+      -5641.234,
+      6675.358
+     ],
+     [
+      -5393.434,
+      6711.844
+     ]
+    ],
+    "withinM": 350,
+    "maxM": 45
+   }
   },
   {
    "id": "humayuns_tomb",
@@ -626,7 +751,52 @@
      -175.836,
      -171.91
     ]
-   ]
+   ],
+   "sight": [
+    {
+     "id": "humayuns_tomb:south",
+     "eye": [
+      2641,
+      213.528,
+      2459
+     ],
+     "aim": [
+      2695.417,
+      224.596,
+      2640.167
+     ],
+     "halfM": 64.35
+    },
+    {
+     "id": "humayuns_tomb:east",
+     "eye": [
+      2914,
+      210.202,
+      2603
+     ],
+     "aim": [
+      2695.417,
+      224.596,
+      2640.167
+     ],
+     "halfM": 64.35
+    },
+    {
+     "id": "humayuns_tomb:west",
+     "eye": [
+      2421,
+      213.992,
+      2545
+     ],
+     "aim": [
+      2695.417,
+      224.596,
+      2640.167
+     ],
+     "halfM": 64.35
+    }
+   ],
+   "crown": null
   },
   {
    "id": "akshardham",
@@ -651,7 +821,38 @@
    "towers": [],
    "model": "akshardham",
    "replaces": "akshardham",
-   "clear": null
+   "clear": null,
+   "sight": [
+    {
+     "id": "akshardham:nh9",
+     "eye": [
+      5160,
+      204.492,
+      731
+     ],
+     "aim": [
+      4923.376,
+      217.204,
+      520.37
+     ],
+     "halfM": 75.7
+    },
+    {
+     "id": "akshardham:road",
+     "eye": [
+      4952,
+      205.264,
+      727
+     ],
+     "aim": [
+      4923.376,
+      217.204,
+      520.37
+     ],
+     "halfM": 75.7
+    }
+   ],
+   "crown": null
   }
  ]
 }

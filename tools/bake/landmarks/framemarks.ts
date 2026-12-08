@@ -3,6 +3,8 @@
 // tools/bake/sources/framemarks.ts reads the files and writes game/data/frame_marks.json.
 // Positions: real km from India Gate (projection.ts), game km (the warp), world metres (x = km * 1000 + ox,
 // z = -km * 1000 + oz, the composite index's offset). No mirror.
+import { sightCap } from '../lod/bandblocks.ts';
+import type { SightLine } from '../lod/bandblocks.ts';
 
 type P2 = [number, number];
 
@@ -28,6 +30,13 @@ export interface MarkIn {
   replaces: string | null;
   /** (P2-1043) the ground the city keeps clear round the mark (real km ring, e.g. a heritage site's boundary), or none */
   clear?: P2[] | null;
+  /** (P2-1044) named road views that must see the mark: the eye (world metres x, z: the road point of the frame_marks
+   *  scenario), the share of the mark's height the line aims at (default SIGHT_AIM), and for a tower group the towers
+   *  aimed at (OSM refs; default all) */
+  sight?: { view: string; eye: P2; aim?: number; to?: string[] }[];
+  /** (P2-1044) the masses within `withinM` of the mark (a tower's middle, or the foot) stand no higher than `maxM`, so
+   *  the mark reads over its quarter from the air */
+  crown?: { withinM: number; maxM: number } | null;
 }
 
 export interface MarkOut {
@@ -48,6 +57,12 @@ export interface MarkOut {
   replaces: string | null;
   /** (P2-1043) the clear ground ring in metres from pos (x east, z south), or null: no frame mass stands on it */
   clear: P2[] | null;
+  /** (P2-1044) the sight corridors from named road views (bandblocks.ts SightLine: world metres eye and aim, the
+   *  mark's half width at the aim); no mass or planted tree stands over the line (markSightCap) */
+  sight: SightLine[];
+  /** (P2-1044) the height cap of the masses round the mark (world metres x, z of each middle, the reach, the top over
+   *  the ground), or null */
+  crown: { at: P2[]; withinM: number; maxM: number } | null;
 }
 
 export interface PlaceCtx {
@@ -115,7 +130,50 @@ export function placeMark(c: PlaceCtx, m: MarkIn): MarkOut {
     const ringW = tw.ring.map((p) => [p[0] + w[0], p[1] + w[1]] as P2);
     tw.footY = round(lowest(c, ringW) - y);
   }
-  return { id: m.id, name: m.name, tier: m.tier, worship: m.worship, pos: [round(w[0]), round(y), round(w[1])], realKm: [round(real[0], 4), round(real[1], 4)], gameKm: [round(g[0], 4), round(g[1], 4)], heightM: m.heightM, radiusM: round(radius), towers, model: m.model, replaces: m.replaces, clear };
+  // (P2-1044) the aims: a single mark's foot, or each tower's middle (half width its ring's reach, at most SIGHT_HALF_MAX_M)
+  const aims = towers.length
+    ? towers.map((t) => {
+      const [mx, mz] = mean(t.ring);
+      const reach = Math.max(...t.ring.map((p) => Math.hypot(p[0] - mx, p[1] - mz)));
+      return { ref: t.osm, x: w[0] + mx, z: w[1] + mz, y: y + t.footY, h: t.heightM, half: Math.min(reach, SIGHT_HALF_MAX_M) };
+    })
+    : [{ ref: m.id, x: w[0], z: w[1], y, h: m.heightM, half: Math.max(1, radius) }];
+  const sight: SightLine[] = [];
+  for (const s of m.sight ?? []) {
+    const ey = c.groundAt(s.eye[0], s.eye[1]) ?? y;
+    for (const a of aims) {
+      if (s.to && !s.to.includes(a.ref)) continue;
+      sight.push({ id: `${m.id}:${s.view}${towers.length ? `:${a.ref}` : ''}`, eye: [round(s.eye[0]), round(ey + SIGHT_EYE_M), round(s.eye[1])], aim: [round(a.x), round(a.y + a.h * (s.aim ?? SIGHT_AIM)), round(a.z)], halfM: round(a.half) });
+    }
+  }
+  const crown = m.crown ? { at: aims.map((a) => [round(a.x), round(a.z)] as P2), withinM: m.crown.withinM, maxM: m.crown.maxM } : null;
+  return { id: m.id, name: m.name, tier: m.tier, worship: m.worship, pos: [round(w[0]), round(y), round(w[1])], realKm: [round(real[0], 4), round(real[1], 4)], gameKm: [round(g[0], 4), round(g[1], 4)], heightM: m.heightM, radiusM: round(radius), towers, model: m.model, replaces: m.replaces, clear, sight, crown };
+}
+
+/** (P2-1044) Eye height over the road of a named road view (m): the frame_marks road views stand the camera 1.5 m up. */
+export const SIGHT_EYE_M = 1.5;
+/** (P2-1044) Default share of a mark's height its sight line aims at: the part over it shows from the road. */
+export const SIGHT_AIM = 0.3;
+/** (P2-1044) A tower's half width in a corridor (m): a slice of a wide slab reads as the tower; the whole slab would
+ *  open a wedge through its quarter. */
+export const SIGHT_HALF_MAX_M = 45;
+
+/** (P2-1044) The highest top (world y) a mass or a tree of half width `half` at (x, z) may have so every named road
+ *  view of the rows still sees its mark (bandblocks.ts sightCap on the rows' corridors); Infinity off every corridor. */
+export function markSightCap(rows: readonly Pick<MarkOut, 'sight'>[]): (x: number, z: number, half?: number) => number {
+  const lines = rows.flatMap((r) => r.sight ?? []);
+  return (x, z, half = 0) => (lines.length ? sightCap(lines, x, z, half) : Infinity);
+}
+
+/** (P2-1044) The highest top over its ground (m) a mass with its middle at (x, z) may have: a crown's cap within its
+ *  reach of one of its middles, else Infinity. */
+export function markCrownCap(rows: readonly Pick<MarkOut, 'crown'>[]): (x: number, z: number) => number {
+  const crowns = rows.flatMap((r) => (r.crown ? [r.crown] : []));
+  return (x, z) => {
+    let cap = Infinity;
+    for (const c of crowns) if (c.at.some((p) => Math.hypot(p[0] - x, p[1] - z) <= c.withinM)) cap = Math.min(cap, c.maxM);
+    return cap;
+  };
 }
 
 /** Pad round a frame mark's footprint where no frame mass stands (m): the walk and lawn at its foot. */

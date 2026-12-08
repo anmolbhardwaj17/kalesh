@@ -1,5 +1,5 @@
 {
-  "_doc": "Far landmark stand-ins of the frame stage (P2-476, STAGE4_GREY_TEST.md 'Landmarks'): registry rows for landmarks that stand inside the whole map's frame but outside the pilot. Each row: the real place (lat, lon and its source), a cited height, the footprint (radius or OSM rings), the clear ground round it where no frame mass stands (`clear`, a [lat, lon] ring, P2-1043), the Blender script that builds its model (tools/assets/blender_models/<model>.py, levels <id>_LOD0 and <id>_far) and the far silhouette of the pilot file it replaces (`replaces`, left out of the far list so nothing draws twice). node tools/bake/sources/framemarks.ts carries each through the layout warp (harness/design/map/roads/warp.json) onto the frame ground and writes game/data/frame_marks.json. `left_out` lists the landmarks of the task with no stand-in yet and the search that found no model or no facts to build one from (owner 2026-12-08 after the Lotus Temple: no lump ships).",
+  "_doc": "Far landmark stand-ins of the frame stage (P2-476, STAGE4_GREY_TEST.md 'Landmarks'): registry rows for landmarks that stand inside the whole map's frame but outside the pilot. Each row: the real place (lat, lon and its source), a cited height, the footprint (radius or OSM rings), the clear ground round it where no frame mass stands (`clear`, a [lat, lon] ring, P2-1043), the Blender script that builds its model (tools/assets/blender_models/<model>.py, levels <id>_LOD0 and <id>_far) and the far silhouette of the pilot file it replaces (`replaces`, left out of the far list so nothing draws twice). node tools/bake/sources/framemarks.ts carries each through the layout warp (harness/design/map/roads/warp.json) onto the frame ground and writes game/data/frame_marks.json. `left_out` lists the landmarks of the task with no stand-in yet and the search that found no model or no facts to build one from (owner 2026-12-08 after the Lotus Temple: no lump ships). sight (P2-1044): the named road views of the frame_marks scenario (harness/verify/scenarios.json) that must see the mark: eye in world metres (x, z), aim the share of its height the line aims at (default 0.3), to the towers aimed at; no frame mass or planted tree stands over the line. crown: masses near the mark stay under max_m.",
   "marks": [
     {
       "id": "qutub_minar",
@@ -121,6 +121,29 @@
           "id": "aurobindo_end",
           "note": "Aurobindo Marg ends on Qutub Minar (STAGE1_OVERVIEW.md compass line 6)"
         }
+      ],
+      "sight": [
+        {
+          "view": "aurobindo",
+          "eye": [
+            -1660,
+            6248
+          ]
+        },
+        {
+          "view": "aurobindo_near",
+          "eye": [
+            -2083,
+            6196
+          ]
+        },
+        {
+          "view": "east",
+          "eye": [
+            -1703,
+            6351
+          ]
+        }
       ]
     },
     {
@@ -175,7 +198,36 @@
           "note": "NH-48 runs at the Cyber City towers (STAGE1_OVERVIEW.md compass line 7)"
         }
       ],
-      "history": "P2-476 built it and took it out (the P2-475 frame masses stood generic towers over the same lots, so the four OSM towers stood inside them); back in P2-1043 once masses.mjs keeps off the tower rings grown by MARK_PAD_M (tools/bake/landmarks/framemarks.ts markPads)."
+      "history": "P2-476 built it and took it out (the P2-475 frame masses stood generic towers over the same lots, so the four OSM towers stood inside them); back in P2-1043 once masses.mjs keeps off the tower rings grown by MARK_PAD_M (tools/bake/landmarks/framemarks.ts markPads).",
+      "sight": [
+        {
+          "view": "nh48",
+          "eye": [
+            -6266,
+            6663
+          ],
+          "to": [
+            "way/121362984",
+            "way/225718573",
+            "way/318947538"
+          ]
+        },
+        {
+          "view": "road",
+          "eye": [
+            -5785,
+            6791
+          ],
+          "to": [
+            "way/225718573"
+          ]
+        }
+      ],
+      "crown": {
+        "within_m": 350,
+        "max_m": 45,
+        "why": "P2-1044: the generic frame masses rise to 120 m (masses.ts maxHeightM); within 350 m of a tower they keep under 45 m (12 floors) so the four DLF towers read over their quarter from the air"
+      }
     },
     {
       "id": "humayuns_tomb",
@@ -326,6 +378,29 @@
           "id": "humayun_mathura",
           "note": "Mathura Road passes the tomb complex on its west"
         }
+      ],
+      "sight": [
+        {
+          "view": "south",
+          "eye": [
+            2641,
+            2459
+          ]
+        },
+        {
+          "view": "east",
+          "eye": [
+            2914,
+            2603
+          ]
+        },
+        {
+          "view": "west",
+          "eye": [
+            2421,
+            2545
+          ]
+        }
       ]
     },
     {
@@ -352,6 +427,22 @@
         {
           "id": "akshardham_nh24",
           "note": "NH-24 runs past the complex on its west"
+        }
+      ],
+      "sight": [
+        {
+          "view": "nh9",
+          "eye": [
+            5160,
+            731
+          ]
+        },
+        {
+          "view": "road",
+          "eye": [
+            4952,
+            727
+          ]
         }
       ]
     }
