@@ -2970,3 +2970,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-08 05:32 [P2-1034] added: Lamps round 2: the road lamp's straight Y arms and slim heads, the colonnade lamp's silver caged dome, lit lenses at night (type prop)
 - 2026-12-08 05:33 [P2-1034] tagged: lane blender, look auto
 - 2026-12-08 05:33 [P2-1011] partial: Both lamp look-dev locks blocked by the reader: lamp_street_pole swan neck arms where the photo shows straight Y arms (noticed at 10 m, common bar; new bake not taken in, game keeps the approved 12-03 lamp); cp_colonnade_lamp a shallow dark disc where the photo shows a silver caged prismatic dome (5 rows at 3 m, hero bar); lenses a flat white disc at night. Forced: the blender lane's P2-1000 chain is still open (follow-up P2-1034, lane blender)
+- 2026-12-08 05:33 [P2-1034] start (attempt 1): Lamps round 2: the road lamp's straight Y arms and slim heads, the colonnade lamp's silver caged dome, lit lenses at night
