@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-08T10:13:38.095Z",
+  "updated": "2026-12-08T10:21:27.807Z",
   "phases": [
     {
       "id": "P0",
@@ -31722,7 +31722,9 @@
       "kind": "feature",
       "status": "doing",
       "attempts": 1,
-      "notes": [],
+      "notes": [
+        "Round 1 (2026-12-08): built and baked, 1002/430/118 tris; intake refused on texel 143 vs 461 px/m (6.4 m shelter in one atlas). Round 2 running: split atlas, grey posts per photo, close shots."
+      ],
       "created": "2026-12-03T12:18:34.302Z",
       "type": "prop",
       "look": false,
