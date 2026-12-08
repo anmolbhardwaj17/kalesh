@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-08T05:59:48.104Z",
+  "updated": "2026-12-08T05:59:51.394Z",
   "phases": [
     {
       "id": "P0",
@@ -37547,6 +37547,30 @@
       "created": "2026-12-08T05:52:59.313Z",
       "type": "prop",
       "lane": "blender"
+    },
+    {
+      "id": "P2-1046",
+      "phase": "P2",
+      "title": "Far landmarks left out of part 2: Safdarjung's Tomb, the Lodhi tombs, Malcha Mahal, the Lal Kot walls, Shiv Murti; stone wear on the frame marks",
+      "desc": "From P2-558 (search records in harness/data/frame_marks.json left_out). Safdarjung's Tomb and the Lodhi tombs: plans cited, heights not found (an ASI record or a measured photo would unblock them). Malcha Mahal and the Lal Kot walls: OSM rings exist, not reached in the time box. Shiv Murti: needs a sourced model (respect rule). Shared Blender parts in tools/assets/blender_models/frame_parts.py. The frame marks (Qutub, Cyber City, Humayun's Tomb, Akshardham) are code-coloured stone with no baked wear: give them baked stone wear at the rough far bar.",
+      "accept": [
+        "Each placed from cited facts and read from the air and a road view, or left out with the search record",
+        "Frame marks carry baked stone wear (sheet read)",
+        "The landmark stands at its registry position (north is up, -Z in the world) and its footprint matches the facts file within the stated tolerance (test)",
+        "A side by side of a dated reference photo and the game view, and a wide shot where it sits in the city next to buildings and roads",
+        "Respect rule (GAME.md): the named shots are read for it"
+      ],
+      "deps": [
+        "P2-558"
+      ],
+      "agent": "builder",
+      "priority": 3,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-08T05:59:51.393Z",
+      "type": "landmark"
     }
   ]
 }
