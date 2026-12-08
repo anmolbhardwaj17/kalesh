@@ -69,7 +69,8 @@ describe('appending the template', () => {
     const text = r.accept.join('\n');
     // P2-480: the rulebook-read, target frame and random walk lines are no longer appended
     expect(text).not.toMatch(/OWNER_EYE|target frame comparison/);
-    expect(text).toMatch(/Close range shots \(1 to 3 m\)/);
+    // Flow reset 2026-12-09: the look line judges at the common bar (car seat and 10 m)
+    expect(text).toMatch(/Shots from the car seat and at 10 m on foot/);
     expect(text).not.toMatch(/pending:/);
     expect(text).not.toMatch(/library score/);
     expect(text).not.toMatch(/Random walk shots/);
@@ -94,7 +95,7 @@ describe('appending the template', () => {
     expect(ids(task('P2-907', 'Camera framing fix, perf and LOD of the Chowk', { kind: 'bug' }))).toEqual(['fix_view', 'fix_read', 'fix_green']);
     expect(linesFor(tpl, 'fix', task('P2-907', 'Camera framing fix', { kind: 'bug' })).map((l) => l.id)).toEqual(['fix_view', 'fix_read', 'fix_green']);
     // the bug lines still go to a look task of kind bug
-    expect(linesFor(tpl, 'look', task('P2-908', 'x', { kind: 'bug' })).map((l) => l.id)).toContain('bug_rule');
+    expect(linesFor(tpl, 'look', task('P2-908', 'x', { kind: 'bug' })).map((l) => l.id)).toContain('bug_repro');
     // the three dropped lines are gone from every type; the look and fix types ask for none of them in other words
     // (area_look, a line of its own, still names the target frame comparison: not one of the three)
     for (const ty of tpl.types) expect(linesFor(tpl, ty, task('P2-909', 'Camera perf grey drive timing plan phase', { kind: 'bug' })).map((l) => l.id).filter((id) => /^(owner_eye|look_target|look_walk)$/.test(id)), ty).toEqual([]);
@@ -136,7 +137,8 @@ describe('appending the template', () => {
   it('an old pending line is plain when its rule is enforced or its task is done, and dropped otherwise', () => {
     const t = task('P2-904', 'Area pass: X', { type: 'look' });
     const pend = linesFor(tpl, 'look', t).map((l) => renderLine(l, t, ctx)).filter((x) => /\(pending: /.test(x));
-    expect(pend.length).toBeGreaterThan(1);
+    // Flow reset 2026-12-09: look_library (rm_builder_scores) is gone, so the look type has one pending line left (look_complaint)
+    expect(pend.length).toBeGreaterThanOrEqual(1);
     const tt = { ...t, accept: pend };
     const none = hardenable(tpl, tt, ctx);
     expect(none).toHaveLength(pend.length);
@@ -148,8 +150,6 @@ describe('appending the template', () => {
     expect(plain[0].to).toBe(baseText(plain[0].from));
     expect(plain[0].to).toMatch(/complaint view/);
     expect(h.filter((x) => x.to === null)).toHaveLength(pend.length - 1);
-    const enforced = { rules: { rules: rules.rules.map((r) => (r.id === 'rm_builder_scores' ? { ...r, status: 'enforced', enforced_by: ['x'] } : r)) }, backlog: { tasks: [] } };
-    expect(hardenable(tpl, tt, enforced).filter((x) => x.to !== null).map((x) => x.to).join('|')).toMatch(/library score/);
   });
 
   it('the acceptance rules of VERIFY.md are enforced lines now (no pending suffix)', () => {
@@ -272,7 +272,7 @@ describe('task.mjs add, add-json, edit --type, apply_templates and accept_check 
     const t = backlog().tasks.at(-1);
     expect(t.type).toBe('look');
     expect(t.accept[0]).toBe('custom one');
-    expect(t.accept.join('\n')).toMatch(/Close range shots/);
+    expect(t.accept.join('\n')).toMatch(/Shots from the car seat/);
     // P2-480: no rulebook-read, target frame or random walk line, in the task or in what add prints
     expect(t.accept.join('\n')).not.toMatch(/OWNER_EYE|target frame|Random walk/);
     expect(r.stdout).not.toMatch(/OWNER_EYE|target frame|Random walk/);
