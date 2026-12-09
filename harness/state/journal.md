@@ -3362,3 +3362,12 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-09 12:42 [P2-1096] edited: desc+, accept
 - 2026-12-09 12:42 [P2-1096] deps now: P2-1093, P2-1095, P2-1094
 - 2026-12-09 12:42 [P2-1094] start (attempt 1): Right of way at merging junction paths: one body at a time by a fixed order
+- 2026-12-09 13:13 [P2-1071] done: Line player (Lines autoload, lines_model pure) and bottom centre subtitles (speaker, romanized Hinglish, English row): 4 lines play on their sec timings within 0.1 s, a mission line cuts a bark; gp_subtitles shows each line 0 frames after dialogue:line, rows 18/28/22 px at 1080p (shot gp_subtitles_golden read); missing id shows its key with 1 warning; test_lines 7/7; check:merge OK c048367fe; 0 console errors
+- 2026-12-09 13:13 refine R-073 added from P2-1071 [10m] hud: the bottom centre subtitle covers the character's feet on foot; raise it on foot
+- 2026-12-09 13:13 refine R-074 added from P2-1071 [check] hud: moving off the prompt is proven only in the unit test; in play the prompt sat on the auto, never at the bottom centre fallback
+- 2026-12-09 13:13 refine R-075 added from P2-1071 [10m] hud: grey look: no Teko or Mukta fonts and no Devanagari row yet (HUD look pass)
+- 2026-12-09 13:14 [P2-1072] start (attempt 1): M01 and M02 lines, giver talk, phone texts and UI words
+- 2026-12-09 13:33 [P2-1072] done: M01 (57 lines, leg 2 has 10 and leg 3 has 11 ride lines), M02 (29 lines, Meera cameo), givers (5 elder lines, 2 phone texts) and 29 ui.csv rows; all files parse and pass the lines_model validate rule; respect rule checked line by line; 88 voice lines and 10 sfx registered with assets.mjs; check:merge OK 41eb6ef1f
+- 2026-12-09 13:33 refine R-076 added from P2-1072 [check] missions: milestones.json has no goal or fail keys for M01 and M02; the writer made goal_m01_*, fail_m01_* etc. from the summaries; GP-13 and GP-14 mission data must use them or rename them with the lines
+- 2026-12-09 13:33 refine R-077 added from P2-1072 [3m] lines: Devanagari and romanized lines need a native read in play
+- 2026-12-09 13:33 [P2-1073] start (attempt 1): Mission givers: a talk marker in the street and the phone text that starts a mission

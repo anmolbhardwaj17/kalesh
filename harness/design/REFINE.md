@@ -2,7 +2,7 @@
 
 Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows: 72 (open 70, closed 2). Open by sev: car 17, 10m 17, 3m 7, perf 10, check 19.
+Rows: 77 (open 75, closed 2). Open by sev: car 17, 10m 19, 3m 8, perf 10, check 21.
 
 ## How to use it
 
@@ -19,8 +19,8 @@ None: no system has 2 open rows of one class.
 
 ## Open rows by system
 
-- missions: 6 (10m 2, check 4)
-- hud: 4 (car 2, 10m 1, 3m 1)
+- hud: 7 (car 2, 10m 3, 3m 1, check 1)
+- missions: 7 (10m 2, check 5)
 - map screen: 4 (10m 2, check 2)
 - backdrop band: 3 (car 2, perf 1)
 - boot: 3 (perf 2, check 1)
@@ -47,6 +47,7 @@ None: no system has 2 open rows of one class.
 - intake spec (Blender): 1 (check 1)
 - kit recipe: 1 (car 1)
 - lamps (Blender): 1 (3m 1)
+- lines: 1 (3m 1)
 - old city fronts (Blender): 1 (3m 1)
 - people: hair: 1 (3m 1)
 - people: kurta: 1 (3m 1)
@@ -62,7 +63,7 @@ None: no system has 2 open rows of one class.
 - wires (Blender): 1 (10m 1)
 - Yamuna: 1 (10m 1)
 
-## Open rows (70)
+## Open rows (75)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
@@ -136,6 +137,11 @@ None: no system has 2 open rows of one class.
 | R-070 | 12-09 | self | gps | - | car | gp_map_waypoint_drive | the 33 route chevrons are in the data but hard to see in the shot | P2-1070 |
 | R-071 | 12-09 | self | map screen | - | check | waypoint in a mission | a waypoint replaces the mission's objective target until the next objective sets it back | P2-1070 |
 | R-072 | 12-09 | self | map screen | - | check | ui.csv | closed district reason lines are stand-in text for the content writer (GP-9) | P2-1070 |
+| R-073 | 12-09 | self | hud | - | 10m | subtitles on foot | the bottom centre subtitle covers the character's feet on foot; raise it on foot | P2-1071 |
+| R-074 | 12-09 | self | hud | - | check | subtitles vs prompt | moving off the prompt is proven only in the unit test; in play the prompt sat on the auto, never at the bottom centre fallback | P2-1071 |
+| R-075 | 12-09 | self | hud | - | 10m | subtitles look | grey look: no Teko or Mukta fonts and no Devanagari row yet (HUD look pass) | P2-1071 |
+| R-076 | 12-09 | self | missions | - | check | M01 M02 keys | milestones.json has no goal or fail keys for M01 and M02; the writer made goal_m01_*, fail_m01_* etc. from the summaries; GP-13 and GP-14 mission data must use them or rename them with the lines | P2-1072 |
+| R-077 | 12-09 | self | lines | - | 3m | M01 M02 Hindi | Devanagari and romanized lines need a native read in play | P2-1072 |
 
 ## Closed rows (2)
 

@@ -252,6 +252,7 @@ Notes: `harness/state/knowledge/story-runtime.md`
 - Source: planned `game/story/`, `game/missions/`, data in `game/data/cutscenes/` and `game/data/dialogue/`.
 - Save (P2-1064): `game/core/save.gd` (pure), `game/core/save_service.gd` (autoload SaveGame), `game/ui/hud/save_note.gd`; HOOKS "Save and progress"; tests `game/tests/test_save.gd`, scenario `gp_save_autosave`.
 - Missions (P2-1065): `game/missions/mission_core.gd` (pure), `mission_schema.gd`, `world_adapter.gd`, `mission_runner.gd` (autoload Missions), data `game/data/missions/`, `game/debug/mission_routes.gd`; HOOKS "Mission"; tests `game/tests/test_mission_core.gd` (fixtures `game/tests/fixtures/missions/`), scenario `gp_mission_core`. Runner in the city (P2-1066): `world_adapter.gd` (frame blocks, the player seated or on foot, mission actors spawned and put back, snapshot and restore), the runner sets `game/ui/gps.gd` per objective; test mission `game/data/missions/DRV0.json`; tests `game/tests/test_mission_runner.gd`; scenarios `gp_mission_drv0`, `gp_mission_retry`.
+- Lines and subtitles (P2-1071): `game/missions/lines.gd` (autoload Lines), `lines_model.gd` (pure), `game/ui/hud/subtitles.gd` (autoload Subtitles), data `game/data/lines/<set>.json` (fixture set until GP-9), objective `say` in mission data; HOOKS "Lines and subtitles"; tests `game/tests/test_lines.gd`, scenario `gp_subtitles`.
 
 ## Map inspector
 Notes: `harness/state/knowledge/world-and-map.md`

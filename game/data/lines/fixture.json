@@ -1,0 +1,13 @@
+{
+  "set": "fixture",
+  "_note": "P2-1071 (GAMEPLAY_TRACK.md GP-8): a small fixture set for the line player and the subtitle until the text task GP-9 writes the real sets (M01, M02, givers). Lines for the test mission DRV0 (Bittu talks to himself on the first run) and two street barks. Voice ids are ids only: no audio and no voice requests for fixture lines.",
+  "lines": [
+    {"id": "drv0_go_1", "speaker": "Bittu", "hi": "चलो, आज का पहला चक्कर।", "romanized": "Chalo, aaj ka pehla chakkar.", "en": "Right, first run of the day.", "sec": 2.8, "voice": "vo_fixture_drv0_go_1"},
+    {"id": "drv0_go_2", "speaker": "Bittu", "hi": "सिग्नल से पहले निकल जाते हैं।", "romanized": "Signal se pehle nikal jaate hain.", "en": "Let's get through before the signal.", "sec": 3.0, "voice": "vo_fixture_drv0_go_2"},
+    {"id": "drv0_go_3", "speaker": "Bittu", "hi": "आगे वाले मोड़ से बाएँ।", "romanized": "Aage waale mod se baayein.", "en": "Left at the next turn.", "sec": 2.6, "voice": "vo_fixture_drv0_go_3"},
+    {"id": "drv0_go_4", "speaker": "Bittu", "hi": "बस, थोड़ा और।", "romanized": "Bas, thoda aur.", "en": "Just a bit more.", "sec": 2.2, "voice": "vo_fixture_drv0_go_4"},
+    {"id": "drv0_stop_1", "speaker": "Bittu", "hi": "यहीं रोकना है, टाइम से पहले।", "romanized": "Yahin rokna hai, time se pehle.", "en": "Stop right here, before time runs out.", "sec": 3.0, "voice": "vo_fixture_drv0_stop_1"},
+    {"id": "bark_careful", "speaker": "Passer-by", "hi": "अरे भाई, ध्यान से!", "romanized": "Arre bhai, dhyaan se!", "en": "Hey brother, careful!", "sec": 2.0, "voice": "vo_fixture_bark_careful"},
+    {"id": "bark_horn", "speaker": "Passer-by", "hi": "हॉर्न क्यों बजा रहा है?", "romanized": "Horn kyun baja raha hai?", "en": "Why are you honking?", "sec": 2.0, "voice": "vo_fixture_bark_horn"}
+  ]
+}
