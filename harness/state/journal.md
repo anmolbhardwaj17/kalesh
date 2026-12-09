@@ -3381,3 +3381,5 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-10 04:35 replan RP-190 from note mmxgqkkzv: applied: GODOT PAUSED set OFF; decisions.md 2026-12-10
 - 2026-12-10 04:35 mentor message mmxgqkkzv handled (triage direction): Godot pause is off. Fresh session prompt is in harness/design/GOAL_PROMPT.md; P2-1095 and P2-1073 finish their checks first.
 - 2026-12-10 04:39 mentor message mmxgqpvpj handled (triage answer): No installed skill is made for game design. The real savings are in the process: briefs, checks and agent count. Options are in the terminal reply; say which to switch on.
+- 2026-12-10 05:12 replan RP-191 from note mmxgrwboz: open
+- 2026-12-10 05:12 mentor message mmxgrwboz handled (triage direction): Researching the GTA VI HUD properly online first (layout per corner, the control hints bottom right, minimap bottom left, map screen for exploring, motion). Then the planner turns it into a HUD layout and motion pass, our own colours. It goes after P2-1073.
