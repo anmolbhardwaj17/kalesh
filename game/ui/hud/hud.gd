@@ -267,6 +267,11 @@ func info() -> Dictionary:
 	}
 
 
+## The prompt's screen rect while it shows, else null (the subtitle keeps off it, P2-1071).
+func prompt_rect() -> Variant:
+	return _prompt.get_global_rect() if _prompt != null and _prompt.is_visible_in_tree() else null
+
+
 func _el(c: Control, text: String, value: Variant) -> Dictionary:
 	var r := c.get_global_rect()
 	return {"visible": c.is_visible_in_tree(), "text": text, "value": value,

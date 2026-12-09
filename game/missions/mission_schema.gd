@@ -9,7 +9,7 @@
 ##    start: {pin, vehicle, hour},
 ##    objectives: [{id, kind, goal (text key), marker: {block, x, z, r}, route (advice only), timer (s), expected_s,
 ##                  mode (foot | vehicle, optional), wait_s (wait only), sets: {flag: value},
-##                  fails: [{when, reason (text key)}]}],
+##                  fails: [{when, reason (text key)}], say: {set, ids} (optional: lines played when it starts, P2-1071)}],
 ##    checkpoints: [{id, at: <objective id>}],
 ##    fails: [{when, reason}] (every objective),
 ##    area: {block, x, z, r} (optional: the mission area; the fail left_area holds outside it, P2-1066),
@@ -162,6 +162,11 @@ static func _check_objective(o: Dictionary, i: int, ids: Dictionary, out: Array[
 		out.append(_r("expected", "%s needs expected_s (seconds of play) above 0" % name))
 	if o.has("timer") and (not _num(o.timer) or float(o.timer) <= 0.0):
 		out.append(_r("timer_fail", "%s: timer must be seconds above 0" % name))
+	if o.has("say"):
+		var say: Variant = o.say
+		if not (say is Dictionary) or not _is_key(say.get("set")) or not (say.get("ids") is Array) or (say.ids as Array).is_empty() \
+				or (say.ids as Array).any(func(x: Variant) -> bool: return not _is_key(x)):
+			out.append(_r("say", "%s: say must be {set, ids: [line ids]} (game/data/lines/<set>.json)" % name))
 	var fails: Variant = o.get("fails", [])
 	_check_fails(fails, name, out)
 	if o.has("timer") and fails is Array:

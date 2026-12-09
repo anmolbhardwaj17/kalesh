@@ -10,6 +10,8 @@
 ## P2-1069: the cards (autoload Cards, game/ui/hud/cards.gd) follow its events; every choice (the fail card, the pause
 ## panel, the hook) first gives back the clock a card slowed or held, and state().mission.card is the card on screen.
 ## A quit puts the save's checkpoint back as it was at the start, so a quit mission leaves the save unchanged.
+## P2-1071: an objective's `say` lines play through the autoload Lines at mission priority; a fail, retry, skip or
+## quit stops them.
 extends Node
 
 const Core := preload("res://missions/mission_core.gd")
@@ -137,8 +139,31 @@ func _on_event(type: String, d: Dictionary) -> void:
 	if type == "mission:objective":
 		_place_marker(d.get("marker"))
 		_set_gps(d.get("marker"))
-	elif type == "mission:done" or type == "mission:quit":
+		_say(int(d.get("objective", -1)))
+	elif type in ["mission:fail", "mission:retry", "mission:skip"]:
+		_hush()
+	if type == "mission:done" or type == "mission:quit":
+		if type == "mission:quit":
+			_hush()
 		_end()
+
+
+## An objective's lines (its `say`: {set, ids}) play at mission priority when it starts (P2-1071, the line player).
+func _say(i: int) -> void:
+	var lines := get_node_or_null("/root/Lines")
+	var objs: Array = core.data.get("objectives", []) if core != null else []
+	if lines == null or i < 0 or i >= objs.size():
+		return
+	var s: Variant = (objs[i] as Dictionary).get("say")
+	if s is Dictionary:
+		lines.say(str(s.get("set", "")), s.get("ids", []), lines.Model.MISSION)
+
+
+## A fail, retry, skip or quit stops the mission's talk.
+func _hush() -> void:
+	var lines := get_node_or_null("/root/Lines")
+	if lines != null:
+		lines.stop(lines.Model.MISSION)
 
 
 func _end() -> void:
