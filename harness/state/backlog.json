@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-09T07:09:11.909Z",
+  "updated": "2026-12-09T07:09:40.963Z",
   "phases": [
     {
       "id": "P0",
@@ -39184,10 +39184,11 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "doing",
+      "status": "todo",
       "attempts": 2,
       "notes": [
-        "attempt 1 failed: Round 1 frame soak 10x300 s: 0 overlaps but 207 dead locks (was 4), longest hold 172.9 s. Loops: at jf4963.5/.1 and .4/.0 the later body was already ahead at the join and waited while the claimer's scan waited on it; jf4962.1 vs jf4963.7 keys disagreed (a body not in front counted last). Round 2 in the commit (symmetric keys; inside a merge or shallow cut the one ahead goes) never ran: the one heavy slot was held about 40 min by the other lane. Unit test on a made site passes but also passes on old code; a variant on the real f:jf4853.8/.12/.7 paths is written, not run. Also a 172.9 s hold f:s1578.3 vs f:s1579.3. Next: frame soak seeds 7 to 12 first (KALESH_SOAK_SEEDS=6 KALESH_SOAK_SEED0=7), then full frame, CP, traffic_ring_frame, check:merge. Logs in the orchestrator scratchpad soak_frame1.log, way5.log, way_old.log."
+        "attempt 1 failed: Round 1 frame soak 10x300 s: 0 overlaps but 207 dead locks (was 4), longest hold 172.9 s. Loops: at jf4963.5/.1 and .4/.0 the later body was already ahead at the join and waited while the claimer's scan waited on it; jf4962.1 vs jf4963.7 keys disagreed (a body not in front counted last). Round 2 in the commit (symmetric keys; inside a merge or shallow cut the one ahead goes) never ran: the one heavy slot was held about 40 min by the other lane. Unit test on a made site passes but also passes on old code; a variant on the real f:jf4853.8/.12/.7 paths is written, not run. Also a 172.9 s hold f:s1578.3 vs f:s1579.3. Next: frame soak seeds 7 to 12 first (KALESH_SOAK_SEEDS=6 KALESH_SOAK_SEED0=7), then full frame, CP, traffic_ring_frame, check:merge. Logs in the orchestrator scratchpad soak_frame1.log, way5.log, way_old.log.",
+        "attempt 2 failed: Attempt 2 (round 3 at a2dcefa48): junction path order looks closed: full frame soak 10x300 s 0 overlaps, no body over 15.2 s on any junction path; CP 0/0; check:merge OK (77 Godot tests, smoke 3/3, 0 console errors); traffic_ring_frame passed once, its auto rerun crawled under GPU load. Still red on criterion 2: 28 dead locks, all from the lane change slide stop in traffic_habits.gd near line 203 (seed 9 f:s1842.3 car 295 held by the slide band check, wait reset, ld -1, queue behind it) plus one 20.1 s guard hold side by side on f:s1841.5:2 vs f:s1841.4:1: the P2-1093 slide pattern owned by P2-1096. Criterion 1 cannot show a before failure: an isolated three body setup does not dead lock on main's code; the loop needs the guard's hold history, so the soak is the only before and after proof. Builder suggests: judge the frame soak for junction paths only here, hand frame lane stands to P2-1096."
       ],
       "created": "2026-12-09T01:57:30.793Z",
       "type": "system",
