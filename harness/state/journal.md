@@ -3338,3 +3338,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-09 09:01 refine R-061 added from P2-1068 [check] harness: none of the 5 samples has a turn within 170 m, so map and chevron turn agreement is only none equals none; pick a target whose route turns
 - 2026-12-09 09:01 refine R-062 added from P2-1068 [perf] gps: reroute up to 122.9 ms under load 6 to 10, every 5 s; judge in the window
 - 2026-12-09 09:01 refine R-063 added from P2-1068 [car] hud: readout pill on the top edge covers the objective blip when the blip is clamped to the top edge
+- 2026-12-09 09:02 [P2-1069] start (attempt 1): Mission cards and the pause mission panel: start, pass, fail with retry
