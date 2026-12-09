@@ -47,6 +47,8 @@ What the research says overall: the best modern open world HUDs hide by default,
 
 ## Layouts
 
+RP-191 (2026-12-10): the corner use, motion and settings below are updated by harness/design/HUD_GTA6_REFERENCE.md sections 2 and 6, which win where they differ: vitals sit top left under the tracker (not under the minimap), a compass strip sits top centre, a hint stack sits bottom right above the speed, money on change sits top right under the reserved wanted and weapon slots.
+
 Driving (mockup 01):
 ```
 +------------------------------------------------------------------+

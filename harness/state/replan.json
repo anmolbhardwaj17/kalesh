@@ -2479,7 +2479,20 @@
       "msg": "mmxgrwboz",
       "text": "HUD and map screen rework from a proper GTA VI reference (harness/design/HUD_GTA6_REFERENCE.md, written 2026-12-10): per-corner use (top left, top right, bottom left minimap, bottom right control hints showing how things work), smooth motion (fade and slide in and out, nothing pops), the map screen as an exploration tool. Our own colours and fonts. Plan it as gameplay lane tasks after P2-1073, one system per task, grey to final layout and motion.",
       "at": "2026-12-09T23:42:26.702Z",
-      "status": "open"
+      "status": "done",
+      "done": {
+        "at": "2026-12-09T23:54:17.835Z",
+        "by": "planner",
+        "note": "HUD rework from the signed GTA VI reference: P2-1098 HUD words, P2-1099 corners and motion (vitals top left), P2-1100 bottom right hints, P2-1101 compass and minimise, P2-1102 map for exploring, all in the gameplay lane after P2-1073 and before P2-1074; M01 waits on them; P2-1103 HUD settings after M02. No fog (reference section 5). Wanted HUD row in DEFERRED.md. decisions.md 2026-12-10.",
+        "tasks": [
+          "P2-1098",
+          "P2-1099",
+          "P2-1100",
+          "P2-1101",
+          "P2-1102",
+          "P2-1103"
+        ]
+      }
     }
   ]
 }
