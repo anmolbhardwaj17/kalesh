@@ -3370,3 +3370,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-09 13:33 [P2-1072] done: M01 (57 lines, leg 2 has 10 and leg 3 has 11 ride lines), M02 (29 lines, Meera cameo), givers (5 elder lines, 2 phone texts) and 29 ui.csv rows; all files parse and pass the lines_model validate rule; respect rule checked line by line; 88 voice lines and 10 sfx registered with assets.mjs; check:merge OK 41eb6ef1f
 - 2026-12-09 13:33 refine R-076 added from P2-1072 [check] missions: milestones.json has no goal or fail keys for M01 and M02; the writer made goal_m01_*, fail_m01_* etc. from the summaries; GP-13 and GP-14 mission data must use them or rename them with the lines
 - 2026-12-09 13:33 refine R-077 added from P2-1072 [3m] lines: Devanagari and romanized lines need a native read in play
+- 2026-12-09 13:33 [P2-1073] start (attempt 1): Mission givers: a talk marker in the street and the phone text that starts a mission
