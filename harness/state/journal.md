@@ -3307,3 +3307,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-09 06:09 refine R-053 added from P2-1067 [3m] hud: in a tight row of autos the roof-edge Get in prompt reads as on the auto behind (shot gp_hud_prompt)
 - 2026-12-09 06:09 refine R-054 added from P2-1067 [car] hud: speed panel background barely shows over road in shadow
 - 2026-12-09 06:09 refine R-055 added from P2-1067 [perf] boot: boot about 18 to 21 s at load 2 to 6 (budget 10 s), same with the Hud removed; for the window
+- 2026-12-09 06:10 [P2-1068] start (attempt 1): Grey minimap: route line, distance readout and dynamic visibility
