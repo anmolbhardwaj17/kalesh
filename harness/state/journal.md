@@ -3317,3 +3317,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-09 07:27 [P2-1085] unblocked: Replanned 2026-12-09 (decisions.md): cut to piece 1, the guard and link skip proven at CP from the existing branch; ITO and frame moved to new tasks; attempts reset because the scope changed.
 - 2026-12-09 07:27 added 5 tasks: P2-1093, P2-1094, P2-1095, P2-1096, P2-1097
 - 2026-12-09 07:27 [P2-1093] tagged: lane world, look auto
+- 2026-12-09 07:27 [P2-1094] tagged: lane world, look auto
