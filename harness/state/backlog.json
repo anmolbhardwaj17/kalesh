@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-09T03:49:07.826Z",
+  "updated": "2026-12-09T05:17:15.295Z",
   "phases": [
     {
       "id": "P0",
@@ -39177,9 +39177,11 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "doing",
+      "status": "todo",
       "attempts": 1,
-      "notes": [],
+      "notes": [
+        "attempt 1 failed: Round 1 frame soak 10x300 s: 0 overlaps but 207 dead locks (was 4), longest hold 172.9 s. Loops: at jf4963.5/.1 and .4/.0 the later body was already ahead at the join and waited while the claimer's scan waited on it; jf4962.1 vs jf4963.7 keys disagreed (a body not in front counted last). Round 2 in the commit (symmetric keys; inside a merge or shallow cut the one ahead goes) never ran: the one heavy slot was held about 40 min by the other lane. Unit test on a made site passes but also passes on old code; a variant on the real f:jf4853.8/.12/.7 paths is written, not run. Also a 172.9 s hold f:s1578.3 vs f:s1579.3. Next: frame soak seeds 7 to 12 first (KALESH_SOAK_SEEDS=6 KALESH_SOAK_SEED0=7), then full frame, CP, traffic_ring_frame, check:merge. Logs in the orchestrator scratchpad soak_frame1.log, way5.log, way_old.log."
+      ],
       "created": "2026-12-09T01:57:30.793Z",
       "type": "system",
       "lane": "world",
