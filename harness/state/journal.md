@@ -3324,3 +3324,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-09 07:27 [P2-1086] deps now: P2-1085, P2-1094, P2-1096
 - 2026-12-09 07:27 order set: P2-1085, P2-1093, P2-1094, P2-1095, P2-1096, P2-1086, P2-1097
 - 2026-12-09 07:28 refine R-056 added [check] bake: The lane bake writes wrong-way junction next links (a path into a lane whose end, not start, meets it, 6 to 90 m gaps). The reader drops or retargets them (P2-1097); fix the link step in the bake at the next lane rebake, the road lock allowing (from P2-1085)
+- 2026-12-09 07:28 [P2-1096] tagged: lane world, look false
