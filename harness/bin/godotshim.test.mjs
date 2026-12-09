@@ -80,6 +80,17 @@ describe('godot window shim', () => {
     expect(c.calls).toEqual([['input', 'throttle', 1], ['setCamera', { pos: [0, 3, 0], target: [0, 3, -100] }], ['timeScale', 2], ['hud', false], ['hold', { at: 1.25 }], ['hold', { release: true, cancel: true }]]);
   });
 
+  it('hud with a string is a request (info, demo); with a boolean it fires and returns nothing (P2-1067)', async () => {
+    const c = fakeClient();
+    const D = makeGame(c).debug;
+    expect(D.hud(true)).toBeUndefined();
+    const p = D.hud('demo', { goal: 'goal_drv0_leave', money: 250 });
+    expect(p).toBeInstanceOf(Promise);
+    await p;
+    await D.hud('info');
+    expect(c.calls).toEqual([['hud', true], ['hud', 'demo', { goal: 'goal_drv0_leave', money: 250 }], ['hud', 'info']]);
+  });
+
   it('reports a failed request nobody awaited', async () => {
     const errors = [];
     const D = makeGame(fakeClient({ failOn: ['input'] }), { onAsyncError: (m, e) => errors.push(`${m}: ${e.message}`) }).debug;

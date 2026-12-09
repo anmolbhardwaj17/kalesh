@@ -23,6 +23,9 @@ var _sub: Label
 static func words(kind: String, reason: String) -> String:
 	if kind == "save":
 		return WORDS.manual
+	# a mission pass autosaves with the reason mission_<id> (R-047: never the raw key)
+	if reason.begins_with("mission_"):
+		return WORDS.mission_end
 	return str(WORDS.get(reason, reason.replace("_", " ")))
 
 

@@ -223,6 +223,8 @@ func _call(method: String, a: Array) -> Dictionary:
 		"setCamera":
 			return _cam.set_camera(a[0] if a.size() > 0 else null)
 		"hud":
+			if a.size() > 0 and a[0] is String: # P2-1067: hud('info'), hud('demo', opts) in game/debug/mission_routes.gd
+				return await _probe(PROBES.mission[0], PROBES.mission[1]).hook(method, a)
 			_hud_on = bool(a[0]) if a.size() > 0 else true
 			var count := 0
 			for node in get_tree().get_nodes_in_group("hud"):

@@ -65,7 +65,9 @@ export function makeGame(client, { onAsyncError = () => {} } = {}) {
     input: (action, value = 1) => { fire('input', action, value); },
     setCamera: (pose) => { fire('setCamera', pose ?? null); },
     timeScale: (n) => { fire('timeScale', n); },
-    hud: (on) => { fire('hud', !!on); },
+    /** hud(true|false) shows or hides the group hud (fire and forget); hud('info') and hud('demo', opts) read and feed
+     *  the grey HUD (GAME_HOOKS.md "HUD", P2-1067) and answer a promise. */
+    hud: (on, ...rest) => (typeof on === 'string' ? client.call('hud', on, ...rest) : (fire('hud', !!on), undefined)),
     /** No args: the newest snapshot's hold. With args: sent to the game; answers what the game will report. */
     hold: (opts) => {
       const s = snap();

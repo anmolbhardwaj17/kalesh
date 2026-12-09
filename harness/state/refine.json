@@ -620,6 +620,54 @@
       "what": "actor restore not shown in play (never moved or destroyed)",
       "from": "P2-1066",
       "state": "open"
+    },
+    {
+      "id": "R-052",
+      "date": "2026-12-09",
+      "source": "self",
+      "system": "hud",
+      "class": "",
+      "sev": "10m",
+      "where": "dot",
+      "what": "white 5 px dot with no outline is faint against the sky at 10 m",
+      "from": "P2-1067",
+      "state": "open"
+    },
+    {
+      "id": "R-053",
+      "date": "2026-12-09",
+      "source": "self",
+      "system": "hud",
+      "class": "",
+      "sev": "3m",
+      "where": "prompt",
+      "what": "in a tight row of autos the roof-edge Get in prompt reads as on the auto behind (shot gp_hud_prompt)",
+      "from": "P2-1067",
+      "state": "open"
+    },
+    {
+      "id": "R-054",
+      "date": "2026-12-09",
+      "source": "self",
+      "system": "hud",
+      "class": "",
+      "sev": "car",
+      "where": "speed",
+      "what": "speed panel background barely shows over road in shadow",
+      "from": "P2-1067",
+      "state": "open"
+    },
+    {
+      "id": "R-055",
+      "date": "2026-12-09",
+      "source": "self",
+      "system": "boot",
+      "class": "",
+      "sev": "perf",
+      "where": "main",
+      "what": "boot about 18 to 21 s at load 2 to 6 (budget 10 s), same with the Hud removed; for the window",
+      "from": "P2-1067",
+      "state": "open"
     }
   ],
   "notes": [
