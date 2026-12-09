@@ -45,6 +45,9 @@ var prompt_at := ""
 var _seq := 0
 var _connected := false
 var _health_source := ""
+## minimap_peek held last frame: the peek fires on the rising edge (a debug Input.action_press made after this
+## node's _process misses is_action_just_pressed, P2-1068)
+var _peek_held := false
 
 var _root: Control
 var _banner: PanelContainer
@@ -120,9 +123,12 @@ func _process(_delta: float) -> void:
 	hidden = Model.hidden_reason(pause != null and bool(pause.get("is_open")), _covered(),
 		fly != null and bool(fly.get("on")), player != null)
 	_root.visible = hidden == ""
+	var peek_held := InputMap.has_action("minimap_peek") and Input.is_action_pressed("minimap_peek")
+	var peek_now := peek_held and not _peek_held
+	_peek_held = peek_held
 	if hidden != "":
 		return
-	if Input.is_action_just_pressed("minimap_peek"):
+	if peek_now:
 		minimap.model.peek()
 	mode = _mode(pm, player)
 	_read_money()

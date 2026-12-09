@@ -4,7 +4,7 @@
 // inputs and stops at 5 sample points. At each: the next turn of the minimap's route line (map px) and of the road
 // chevrons (gps ribbon, world metres) agree (same side, within 15 m; both straight counts too); the distance readout is
 // within 2 percent of the route length left (worked out here from the GPS route and the auto's place); the map's up is
-// the auto's heading within 5 degrees (also read while driving, at 4 or more headings 30 degrees apart); the zoom
+// the auto's heading within 5 degrees (also read 4 times a second while driving: 4 or more headings 30 degrees apart); the zoom
 // radius follows the speed curve (radiusAt120 from the live model: 300 to 340 m). Shots gp_minimap_route_<n>.
 // No position, flag or save writes.
 const S = window.__sim;
@@ -102,12 +102,14 @@ const want = [60, 140, 230, 330, 430].filter((d) => d < total - 60);
 while (want.length < 5) want.push(Math.max(30, (total - 60) * (want.length + 1) / 6));
 want.sort((a, b) => a - b);
 
-// ---- driving: the heading and the zoom read about once a second of sim
+// ---- driving: the heading and the zoom read four times a second of sim (the turns give the in-between headings)
 let lastRead = -1;
 let maxKmh = 0;
-const onFrame = async (info) => {
-  if (info.t - lastRead < 1.0) return;
-  lastRead = info.t;
+// (info.t counts from each leg's start: the read times use the sim clock)
+const onFrame = async () => {
+  const now = D.clock().t;
+  if (now - lastRead < 0.25) return;
+  lastRead = now;
   const m = await mm();
   const p = st().player;
   const kmh = Math.abs(p.speed) * 3.6;
@@ -140,13 +142,17 @@ for (let k = 0; k < want.length; k++) {
   const tr = nextTurn(g.ribbon, 142, 5);
   const mapAt = tm.at >= 0 ? tm.at / v.pxPerM : -1;
   const agree = tm.dir === tr.dir && (tm.dir === 0 || Math.abs(mapAt - tr.at) <= 15);
+  // information only: the same comparison out to 170 m (the ribbon reaches 200 m ahead)
+  const tmFar = nextTurn(mapLine, 170 * v.pxPerM, 5 * v.pxPerM);
+  const trFar = nextTurn(g.ribbon, 170, 5);
+  const far = { map: { dir: tmFar.dir, atM: tmFar.at >= 0 ? +(tmFar.at / v.pxPerM).toFixed(1) : -1 }, chevrons: { dir: trFar.dir, atM: trFar.at } };
   // the route left; while the target is past the loaded city (an interim route) plus the straight line from its end
   const left = leftAlong(g.route.points.map((q) => [q[0], q[2]]), p.pos[0], p.pos[2]) + (g.route.interim ? Math.hypot(g.target[0] - g.route.end[0], g.target[2] - g.route.end[2]) : 0);
   const txt = m.text || '';
   const shown = parseFloat(txt) * (/km/.test(txt) ? 1000 : 1);
   const s = { n: k + 1, at: want[k], pos: p.pos.map((x) => +x.toFixed(1)), headingDeg: +deg(p.heading).toFixed(1), upDeg: v.upDeg,
     upErr: +angErr(v.upDeg, deg(p.heading)).toFixed(2), mapTurn: { dir: tm.dir, atM: +mapAt.toFixed(1) }, chevronTurn: { dir: tr.dir, atM: tr.at },
-    chevrons: g.ribbon.length, agree, readout: txt, readoutM: v.leftM, routeLeftM: +left.toFixed(1),
+    chevrons: g.ribbon.length, agree, far170: far, readout: txt, readoutM: v.leftM, routeLeftM: +left.toFixed(1),
     readoutErrPct: +((Math.abs(v.leftM - left) / left) * 100).toFixed(3), textErrPct: +((Math.abs(shown - left) / left) * 100).toFixed(3),
     interim: g.route.interim, rerouteMs: g.rerouteMs, routeLenM: g.route.lengthM, radiusM: v.radiusM, blip: v.blip, roads: v.roads };
   out.samples.push(s);
@@ -160,10 +166,18 @@ for (let k = 0; k < want.length; k++) {
 }
 // ---- the heading rule over the drive, at 4 or more headings
 const moving = out.headings.filter((h) => h.visible && h.kmh > 3);
-const buckets = [];
-for (const h of [...moving, ...out.samples.map((s) => ({ heading: s.headingDeg, err: s.upErr }))]) {
-  if (!buckets.some((b) => angErr(b, h.heading) < 30)) buckets.push(h.heading);
+// the largest set of read headings 30 degrees apart (greedy round the circle from each read, the best start kept)
+const all = [...moving.map((h) => h.heading), ...out.samples.map((s) => s.headingDeg)].map((a) => ((a % 360) + 360) % 360).sort((a, b) => a - b);
+let buckets = [];
+for (let i = 0; i < all.length; i++) {
+  const pick = [all[i]];
+  for (let j = 1; j < all.length; j++) {
+    const a = all[(i + j) % all.length];
+    if (pick.every((b) => angErr(a, b) >= 30)) pick.push(a);
+  }
+  if (pick.length > buckets.length) buckets = pick;
 }
+buckets = buckets.map((b) => (b > 180 ? b - 360 : b));
 const worst = Math.max(0, ...moving.map((h) => h.err), ...out.samples.map((s) => s.upErr));
 out.headingSummary = { reads: moving.length, distinct: buckets.map((b) => +b.toFixed(0)), worstErrDeg: worst, maxKmh: +maxKmh.toFixed(1) };
 if (buckets.length < 4) problems.push(`the drive met ${buckets.length} headings 30 degrees apart (want 4): ${buckets.join(', ')}`);
@@ -178,4 +192,4 @@ if (fast && !(fast.radiusM > 85)) problems.push(`the zoom did not open with spee
 if (fast && !(Math.abs(fast.radiusGoalM - curve(fast.kmh)) < curve(fast.kmh) * 0.06)) problems.push(`the zoom goal ${fast.radiusGoalM} m at ${fast.kmh} km/h (want ${curve(fast.kmh).toFixed(0)})`);
 await D.gps('clear');
 S.log('minimap_route', out);
-return problems.length ? S.failed(problems.join('; '), out) : S.ok({ route: out.route, samples: out.samples.map((s) => ({ n: s.n, agree: s.agree, mapTurn: s.mapTurn, chevronTurn: s.chevronTurn, readout: s.readout, routeLeftM: s.routeLeftM, readoutErrPct: s.readoutErrPct, upErr: s.upErr })), heading: out.headingSummary, zoom: out.zoom });
+return problems.length ? S.failed(problems.join('; '), out) : S.ok({ route: out.route, samples: out.samples.map((s) => ({ n: s.n, agree: s.agree, mapTurn: s.mapTurn, chevronTurn: s.chevronTurn, far170: s.far170, readout: s.readout, routeLeftM: s.routeLeftM, readoutErrPct: s.readoutErrPct, upErr: s.upErr })), heading: out.headingSummary, zoom: out.zoom });
