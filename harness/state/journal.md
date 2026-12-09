@@ -3380,3 +3380,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-09 20:18 mentor message mmxg8tkc9 handled (triage direction): Done. Godot checks are paused while Blender renders. Both builders stop at a clean point and their tasks wait on their branches. Say resume and they pick up from there.
 - 2026-12-10 04:35 replan RP-190 from note mmxgqkkzv: applied: GODOT PAUSED set OFF; decisions.md 2026-12-10
 - 2026-12-10 04:35 mentor message mmxgqkkzv handled (triage direction): Godot pause is off. Fresh session prompt is in harness/design/GOAL_PROMPT.md; P2-1095 and P2-1073 finish their checks first.
+- 2026-12-10 04:39 mentor message mmxgqpvpj handled (triage answer): No installed skill is made for game design. The real savings are in the process: briefs, checks and agent count. Options are in the terminal reply; say which to switch on.
