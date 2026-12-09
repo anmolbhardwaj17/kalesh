@@ -519,6 +519,138 @@
       ],
       "priority": 2,
       "created": "2026-11-27T22:12:25.630Z"
+    },
+    {
+      "id": "sfx_ui_phone_text",
+      "desc": "Phone message ping, short two-note, when a text arrives (M02 start)",
+      "prompt": null,
+      "duration_s": 1,
+      "loop": false,
+      "mood": null,
+      "used_by": [
+        "M02"
+      ],
+      "priority": 2,
+      "created": "2026-12-09T07:48:55.197Z"
+    },
+    {
+      "id": "sfx_bag_drop_seat",
+      "desc": "A heavy cloth bag dropped on an auto seat, soft thud with a little paper rustle",
+      "prompt": null,
+      "duration_s": 0.8,
+      "loop": false,
+      "mood": null,
+      "used_by": [
+        "M01"
+      ],
+      "priority": 2,
+      "created": "2026-12-09T07:48:55.236Z"
+    },
+    {
+      "id": "sfx_luggage_load",
+      "desc": "A box and bags put into the back of an auto, thumps and a metal rattle",
+      "prompt": null,
+      "duration_s": 1.8,
+      "loop": false,
+      "mood": null,
+      "used_by": [
+        "M01"
+      ],
+      "priority": 2,
+      "created": "2026-12-09T07:48:55.272Z"
+    },
+    {
+      "id": "sfx_door_slam_hurried",
+      "desc": "A man jumps out of an auto and slaps the side, quick feet on tarmac",
+      "prompt": null,
+      "duration_s": 1,
+      "loop": false,
+      "mood": null,
+      "used_by": [
+        "M01"
+      ],
+      "priority": 2,
+      "created": "2026-12-09T07:48:55.310Z"
+    },
+    {
+      "id": "sfx_jeep_siren_short",
+      "desc": "A short police jeep siren whoop, two cycles, from behind",
+      "prompt": null,
+      "duration_s": 2,
+      "loop": false,
+      "mood": null,
+      "used_by": [
+        "M02"
+      ],
+      "priority": 2,
+      "created": "2026-12-09T07:48:55.348Z"
+    },
+    {
+      "id": "sfx_radio_static_burst",
+      "desc": "Police radio squelch and short static crackle before a voice",
+      "prompt": null,
+      "duration_s": 0.8,
+      "loop": false,
+      "mood": null,
+      "used_by": [
+        "M02"
+      ],
+      "priority": 2,
+      "created": "2026-12-09T07:48:55.386Z"
+    },
+    {
+      "id": "sfx_diary_pages",
+      "desc": "Old diary pages flipped, paper rustle, one torn page stub rubbed",
+      "prompt": null,
+      "duration_s": 2,
+      "loop": false,
+      "mood": null,
+      "used_by": [
+        "M02"
+      ],
+      "priority": 2,
+      "created": "2026-12-09T07:48:55.421Z"
+    },
+    {
+      "id": "sfx_ui_mission_passed",
+      "desc": "Short rising mission passed sting, warm, under 2 s",
+      "prompt": null,
+      "duration_s": 2,
+      "loop": false,
+      "mood": null,
+      "used_by": [
+        "M01",
+        "M02"
+      ],
+      "priority": 2,
+      "created": "2026-12-09T07:48:55.459Z"
+    },
+    {
+      "id": "sfx_ui_mission_failed",
+      "desc": "Short low mission failed sting, flat, under 2 s",
+      "prompt": null,
+      "duration_s": 2,
+      "loop": false,
+      "mood": null,
+      "used_by": [
+        "M01",
+        "M02"
+      ],
+      "priority": 2,
+      "created": "2026-12-09T07:48:55.500Z"
+    },
+    {
+      "id": "sfx_amb_station_forecourt",
+      "desc": "Railway station forecourt ambience: crowd, porters, a muffled public address with no clear words",
+      "prompt": null,
+      "duration_s": 20,
+      "loop": true,
+      "mood": null,
+      "used_by": [
+        "M01"
+      ],
+      "priority": 3,
+      "created": "2026-12-09T07:48:55.535Z"
     }
   ]
 }

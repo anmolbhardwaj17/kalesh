@@ -1,1 +1,775 @@
-{ "voices": [], "lines": [] }
+{
+  "voices": [
+    {
+      "speaker": "bittu",
+      "name": "Bittu",
+      "profile": "Delhi auto driver, 28, light Hindi with English words, warm and quick, a joker who hides worry, easy pace, slightly raspy from street dust."
+    },
+    {
+      "speaker": "chacha",
+      "name": "Chacha",
+      "profile": "Elderly auto stand elder, 60s, raspy, patient, dry humour, slow Delhi Hindi."
+    },
+    {
+      "speaker": "father",
+      "name": "Father",
+      "profile": "Middle-aged traveller, 40s, polite and anxious, standard Hindi with some English, clear."
+    },
+    {
+      "speaker": "mother",
+      "name": "Mother",
+      "profile": "Middle-aged woman, 40s, worried and motherly, brisk Hindi."
+    },
+    {
+      "speaker": "bunty",
+      "name": "Bunty",
+      "profile": "Boy about 9, bright, curious, child voice, Hindi."
+    },
+    {
+      "speaker": "nervous",
+      "name": "Nervous man",
+      "profile": "Man in his 30s, educated, breathless and hunted, speaks low and clipped, Hindi with English words."
+    },
+    {
+      "speaker": "rj",
+      "name": "RJ",
+      "profile": "Evening radio host, smooth deep voice, warm with a hint of knowing amusement, Hindi and English."
+    },
+    {
+      "speaker": "meera",
+      "name": "SI Meera Rana",
+      "profile": "Woman police sub-inspector, early 30s, controlled, formal, short sentences, firm and clear, Hindi with English words."
+    },
+    {
+      "speaker": "constable",
+      "name": "Constable",
+      "profile": "Young policeman, 20s, eager and respectful, Hindi."
+    },
+    {
+      "speaker": "mana",
+      "name": "Man in the dark car",
+      "profile": "Hard man, 30s, harsh and loud, street Hindi."
+    },
+    {
+      "speaker": "manb",
+      "name": "Driver of the dark car",
+      "profile": "Man, 40s, cold and flat, few words, street Hindi."
+    },
+    {
+      "speaker": "passer",
+      "name": "Passer-by",
+      "profile": "Delhi street bystander, male, loud and startled, street Hindi."
+    },
+    {
+      "speaker": "news",
+      "name": "Radio news",
+      "profile": "Radio news reader, steady, formal, Hindi news register."
+    }
+  ],
+  "lines": [
+    {
+      "id": "vo_m01_010",
+      "speaker": "bittu",
+      "text": "Right then, where is this family standing?",
+      "direction": "easy, a little tired, warm",
+      "milestone": "M01",
+      "updated": "2026-12-09T07:48:39.933Z"
+    },
+    {
+      "id": "vo_m01_020",
+      "speaker": "bittu",
+      "text": "There they are, waving.",
+      "direction": "easy, pleased",
+      "milestone": "M01",
+      "updated": "2026-12-09T07:48:39.975Z"
+    },
+    {
+      "id": "vo_m01_030",
+      "speaker": "father",
+      "text": "Brother, New Delhi station. Our train is at six-ten, we can't miss it.",
+      "direction": "hurried, polite, middle-aged",
+      "milestone": "M01",
+      "updated": "2026-12-09T07:48:40.012Z"
+    },
+    {
+      "id": "vo_m01_040",
+      "speaker": "bittu",
+      "text": "Don't worry, sir, get in. This is Bittu's auto.",
+      "direction": "confident, joking",
+      "milestone": "M01",
+      "updated": "2026-12-09T07:48:40.051Z"
+    },
+    {
+      "id": "vo_m01_050",
+      "speaker": "mother",
+      "text": "Careful with the box, there's glassware inside.",
+      "direction": "anxious, motherly",
+      "milestone": "M01",
+      "updated": "2026-12-09T07:48:40.087Z"
+    },
+    {
+      "id": "vo_m01_060",
+      "speaker": "bunty",
+      "text": "Papa, there's no fan in the auto!",
+      "direction": "child voice about 9, excited",
+      "milestone": "M01",
+      "updated": "2026-12-09T07:48:40.125Z"
+    },
+    {
+      "id": "vo_m01_070",
+      "speaker": "father",
+      "text": "Son, in an auto the wind is the fan.",
+      "direction": "amused, fond",
+      "milestone": "M01",
+      "updated": "2026-12-09T07:48:40.162Z"
+    },
+    {
+      "id": "vo_m01_080",
+      "speaker": "bittu",
+      "text": "The main road is jammed. Let's cut through the Kagazi Bazaar gali.",
+      "direction": "focused, quick",
+      "milestone": "M01",
+      "updated": "2026-12-09T07:48:40.196Z"
+    },
+    {
+      "id": "vo_m01_090",
+      "speaker": "father",
+      "text": "Brother, how long will it take?",
+      "direction": "worried",
+      "milestone": "M01",
+      "updated": "2026-12-09T07:48:40.230Z"
+    },
+    {
+      "id": "vo_m01_100",
+      "speaker": "bittu",
+      "text": "Before time, sir. In Delhi a way always opens up.",
+      "direction": "easy, reassuring",
+      "milestone": "M01",
+      "updated": "2026-12-09T07:48:40.264Z"
+    },
+    {
+      "id": "vo_m01_110",
+      "speaker": "mother",
+      "text": "Why so fast? There is a child with us.",
+      "direction": "sharp but worried",
+      "milestone": "M01",
+      "updated": "2026-12-09T07:48:40.297Z"
+    },
+    {
+      "id": "vo_m01_120",
+      "speaker": "bittu",
+      "text": "Yes, hold on. It'll shake a bit in the gali.",
+      "direction": "polite, busy",
+      "milestone": "M01",
+      "updated": "2026-12-09T07:48:40.330Z"
+    },
+    {
+      "id": "vo_m01_130",
+      "speaker": "bunty",
+      "text": "Look, what a crowd! Where is everyone going?",
+      "direction": "child voice, curious",
+      "milestone": "M01",
+      "updated": "2026-12-09T07:48:40.364Z"
+    },
+    {
+      "id": "vo_m01_140",
+      "speaker": "bittu",
+      "text": "To their own work, son. Delhi never stops.",
+      "direction": "warm, a little proud",
+      "milestone": "M01",
+      "updated": "2026-12-09T07:48:40.398Z"
+    },
+    {
+      "id": "vo_m01_150",
+      "speaker": "father",
+      "text": "It's twenty to six already. You'll get us there, won't you?",
+      "direction": "tense, quiet",
+      "milestone": "M01",
+      "updated": "2026-12-09T07:48:40.434Z"
+    },
+    {
+      "id": "vo_m01_160",
+      "speaker": "bittu",
+      "text": "I'll get you there. Bittu has never made anyone miss a train.",
+      "direction": "cocky, grinning",
+      "milestone": "M01",
+      "updated": "2026-12-09T07:48:40.471Z"
+    },
+    {
+      "id": "vo_m01_170",
+      "speaker": "mother",
+      "text": "Listen, you have the tickets, right? Check the purse.",
+      "direction": "nagging, fond",
+      "milestone": "M01",
+      "updated": "2026-12-09T07:48:40.508Z"
+    },
+    {
+      "id": "vo_m01_180",
+      "speaker": "father",
+      "text": "Yes yes, they're here. Don't panic.",
+      "direction": "calm, patient",
+      "milestone": "M01",
+      "updated": "2026-12-09T07:48:40.543Z"
+    },
+    {
+      "id": "vo_m01_190",
+      "speaker": "bittu",
+      "text": "Hey brother, can't you hear a horn?",
+      "direction": "irritated, loud",
+      "milestone": "M01",
+      "updated": "2026-12-09T07:48:40.578Z"
+    },
+    {
+      "id": "vo_m01_200",
+      "speaker": "bittu",
+      "text": "We're in the gali. Now watch, the jam stays behind us.",
+      "direction": "pleased, quick",
+      "milestone": "M01",
+      "updated": "2026-12-09T07:48:40.611Z"
+    },
+    {
+      "id": "vo_m01_210",
+      "speaker": "bittu",
+      "text": "Fine, main road it is. We have a horn.",
+      "direction": "dry, determined",
+      "milestone": "M01",
+      "updated": "2026-12-09T07:48:40.644Z"
+    },
+    {
+      "id": "vo_m01_220",
+      "speaker": "father",
+      "text": "Brother, only ten minutes left!",
+      "direction": "tense, urgent",
+      "milestone": "M01",
+      "updated": "2026-12-09T07:48:40.678Z"
+    },
+    {
+      "id": "vo_m01_230",
+      "speaker": "mother",
+      "text": "Oh my!",
+      "direction": "startled",
+      "milestone": "M01",
+      "updated": "2026-12-09T07:48:40.711Z"
+    },
+    {
+      "id": "vo_m01_240",
+      "speaker": "bittu",
+      "text": "There's the station! Just two minutes.",
+      "direction": "relieved, loud",
+      "milestone": "M01",
+      "updated": "2026-12-09T07:48:40.745Z"
+    },
+    {
+      "id": "vo_m01_250",
+      "speaker": "father",
+      "text": "Thank you, brother! Here, keep the rest.",
+      "direction": "grateful, rushed",
+      "milestone": "M01",
+      "updated": "2026-12-09T07:48:40.782Z"
+    },
+    {
+      "id": "vo_m01_260",
+      "speaker": "mother",
+      "text": "Bless you, son.",
+      "direction": "warm",
+      "milestone": "M01",
+      "updated": "2026-12-09T07:48:40.816Z"
+    },
+    {
+      "id": "vo_m01_270",
+      "speaker": "bunty",
+      "text": "Bye, auto brother!",
+      "direction": "child voice, cheerful",
+      "milestone": "M01",
+      "updated": "2026-12-09T07:48:40.851Z"
+    },
+    {
+      "id": "vo_m01_280",
+      "speaker": "bittu",
+      "text": "Well, we beat the train. Today I've earned a chai.",
+      "direction": "satisfied, easy",
+      "milestone": "M01",
+      "updated": "2026-12-09T07:48:40.887Z"
+    },
+    {
+      "id": "vo_m01_290",
+      "speaker": "nervous",
+      "text": "Auto! Auto! Janpath? Quick!",
+      "direction": "breathless, anxious, young man",
+      "milestone": "M01",
+      "updated": "2026-12-09T07:48:40.921Z"
+    },
+    {
+      "id": "vo_m01_300",
+      "speaker": "bittu",
+      "text": "Get in, sir. We'll go by the meter.",
+      "direction": "easy, a little amused",
+      "milestone": "M01",
+      "updated": "2026-12-09T07:48:40.955Z"
+    },
+    {
+      "id": "vo_m01_310",
+      "speaker": "nervous",
+      "text": "Is a car coming behind us? Look, will you.",
+      "direction": "low, nervous",
+      "milestone": "M01",
+      "updated": "2026-12-09T07:48:40.993Z"
+    },
+    {
+      "id": "vo_m01_320",
+      "speaker": "bittu",
+      "text": "Just traffic in the mirror, sir.",
+      "direction": "patient",
+      "milestone": "M01",
+      "updated": "2026-12-09T07:48:41.032Z"
+    },
+    {
+      "id": "vo_m01_330",
+      "speaker": "nervous",
+      "text": "Yes... yes, I'm almost there. No, not on the phone.",
+      "direction": "whispered, phone call",
+      "milestone": "M01",
+      "updated": "2026-12-09T07:48:41.069Z"
+    },
+    {
+      "id": "vo_m01_340",
+      "speaker": "bittu",
+      "text": "Sir, is something wrong? Want water? There's a bottle.",
+      "direction": "kind, curious",
+      "milestone": "M01",
+      "updated": "2026-12-09T07:48:41.106Z"
+    },
+    {
+      "id": "vo_m01_350",
+      "speaker": "nervous",
+      "text": "No, nothing. Just keep driving.",
+      "direction": "clipped",
+      "milestone": "M01",
+      "updated": "2026-12-09T07:48:41.139Z"
+    },
+    {
+      "id": "vo_m01_360",
+      "speaker": "bittu",
+      "text": "No luggage, no peace. Strange fare.",
+      "direction": "muttering to himself",
+      "milestone": "M01",
+      "updated": "2026-12-09T07:48:41.173Z"
+    },
+    {
+      "id": "vo_m01_370",
+      "speaker": "nervous",
+      "text": "What's your name, brother?",
+      "direction": "quiet, suddenly gentle",
+      "milestone": "M01",
+      "updated": "2026-12-09T07:48:41.208Z"
+    },
+    {
+      "id": "vo_m01_380",
+      "speaker": "bittu",
+      "text": "Bittu. That's what everyone calls me.",
+      "direction": "easy",
+      "milestone": "M01",
+      "updated": "2026-12-09T07:48:41.244Z"
+    },
+    {
+      "id": "vo_m01_390",
+      "speaker": "nervous",
+      "text": "Bittu... you seem a decent man. If anyone asks, you never saw me.",
+      "direction": "low, serious",
+      "milestone": "M01",
+      "updated": "2026-12-09T07:48:41.282Z"
+    },
+    {
+      "id": "vo_m01_400",
+      "speaker": "bittu",
+      "text": "Sir, I see fares, I don't remember faces.",
+      "direction": "light, reassuring",
+      "milestone": "M01",
+      "updated": "2026-12-09T07:48:41.319Z"
+    },
+    {
+      "id": "vo_m01_410",
+      "speaker": "rj",
+      "text": "And the clock says ten past six. Delhi, remember this time.",
+      "direction": "late-night radio host, smooth, a little knowing",
+      "milestone": "M01",
+      "updated": "2026-12-09T07:48:41.356Z"
+    },
+    {
+      "id": "vo_m01_420",
+      "speaker": "nervous",
+      "text": "Turn that radio off!",
+      "direction": "sharp, scared",
+      "milestone": "M01",
+      "updated": "2026-12-09T07:48:41.394Z"
+    },
+    {
+      "id": "vo_m01_430",
+      "speaker": "bittu",
+      "text": "Sir, what did the radio ever do to you?",
+      "direction": "amused",
+      "milestone": "M01",
+      "updated": "2026-12-09T07:48:41.431Z"
+    },
+    {
+      "id": "vo_m01_440",
+      "speaker": "nervous",
+      "text": "Stop here! Right here!",
+      "direction": "urgent",
+      "milestone": "M01",
+      "updated": "2026-12-09T07:48:41.469Z"
+    },
+    {
+      "id": "vo_m01_450",
+      "speaker": "nervous",
+      "text": "Here, keep it. I don't need change.",
+      "direction": "rushed, already leaving",
+      "milestone": "M01",
+      "updated": "2026-12-09T07:48:41.505Z"
+    },
+    {
+      "id": "vo_m01_460",
+      "speaker": "bittu",
+      "text": "Sir! This is too much!",
+      "direction": "calling after him",
+      "milestone": "M01",
+      "updated": "2026-12-09T07:48:41.542Z"
+    },
+    {
+      "id": "vo_m01_470",
+      "speaker": "bittu",
+      "text": "A bag under the seat? Sir! Hey, sir!",
+      "direction": "surprised, shouting",
+      "milestone": "M01",
+      "updated": "2026-12-09T07:48:41.579Z"
+    },
+    {
+      "id": "vo_m01_480",
+      "speaker": "bittu",
+      "text": "So much cash... and this diary. Bittu, what have you got into.",
+      "direction": "quiet, shaken",
+      "milestone": "M01",
+      "updated": "2026-12-09T07:48:41.617Z"
+    },
+    {
+      "id": "vo_m01_490",
+      "speaker": "bittu",
+      "text": "Right... first I put this somewhere safe. Then I'll think.",
+      "direction": "low, unsure",
+      "milestone": "M01",
+      "updated": "2026-12-09T07:48:41.651Z"
+    },
+    {
+      "id": "vo_m01_900",
+      "speaker": "father",
+      "text": "The train has gone...",
+      "direction": "crushed, quiet",
+      "milestone": "M01",
+      "updated": "2026-12-09T07:48:41.686Z"
+    },
+    {
+      "id": "vo_m01_910",
+      "speaker": "father",
+      "text": "Hey! Is everyone all right? Is the child all right?",
+      "direction": "frightened",
+      "milestone": "M01",
+      "updated": "2026-12-09T07:48:41.718Z"
+    },
+    {
+      "id": "vo_m01_920",
+      "speaker": "bittu",
+      "text": "The auto is gone... who pays the rent now.",
+      "direction": "flat, sighing",
+      "milestone": "M01",
+      "updated": "2026-12-09T07:48:41.754Z"
+    },
+    {
+      "id": "vo_bark_passer_dekhkar",
+      "speaker": "passer",
+      "text": "Hey brother, watch it!",
+      "direction": "startled, loud",
+      "milestone": "M01",
+      "updated": "2026-12-09T07:48:41.787Z"
+    },
+    {
+      "id": "vo_bark_bittu_side",
+      "speaker": "bittu",
+      "text": "Give me some room, brother!",
+      "direction": "impatient",
+      "milestone": "M01",
+      "updated": "2026-12-09T07:48:41.821Z"
+    },
+    {
+      "id": "vo_bark_bittu_bach_gaye",
+      "speaker": "bittu",
+      "text": "Phew, saved!",
+      "direction": "relieved",
+      "milestone": "M01",
+      "updated": "2026-12-09T07:48:41.856Z"
+    },
+    {
+      "id": "vo_bark_passer_pagal",
+      "speaker": "passer",
+      "text": "Have you gone mad!",
+      "direction": "angry, shouting",
+      "milestone": "M01",
+      "updated": "2026-12-09T07:48:41.894Z"
+    },
+    {
+      "id": "vo_bark_bittu_gali_tang",
+      "speaker": "bittu",
+      "text": "The gali is tight, but we'll fit.",
+      "direction": "focused",
+      "milestone": "M01",
+      "updated": "2026-12-09T07:48:41.931Z"
+    },
+    {
+      "id": "vo_m02_010",
+      "speaker": "bittu",
+      "text": "That black car has been behind me for two turns.",
+      "direction": "uneasy, low",
+      "milestone": "M02",
+      "updated": "2026-12-09T07:48:41.968Z"
+    },
+    {
+      "id": "vo_m02_020",
+      "speaker": "mana",
+      "text": "Auto driver! Stop! Give us the bag!",
+      "direction": "harsh, shouting from a car window",
+      "milestone": "M02",
+      "updated": "2026-12-09T07:48:42.007Z"
+    },
+    {
+      "id": "vo_m02_030",
+      "speaker": "bittu",
+      "text": "What bag? I have no bag!",
+      "direction": "scared, bluffing",
+      "milestone": "M02",
+      "updated": "2026-12-09T07:48:42.042Z"
+    },
+    {
+      "id": "vo_m02_040",
+      "speaker": "manb",
+      "text": "Don't lie! We know it was in your auto.",
+      "direction": "cold, flat",
+      "milestone": "M02",
+      "updated": "2026-12-09T07:48:42.080Z"
+    },
+    {
+      "id": "vo_m02_050",
+      "speaker": "bittu",
+      "text": "Bittu, today you have to run.",
+      "direction": "tight, decided",
+      "milestone": "M02",
+      "updated": "2026-12-09T07:48:42.117Z"
+    },
+    {
+      "id": "vo_m02_060",
+      "speaker": "bittu",
+      "text": "Straight to Barakhamba, or the service lane behind the blocks?",
+      "direction": "thinking fast",
+      "milestone": "M02",
+      "updated": "2026-12-09T07:48:42.152Z"
+    },
+    {
+      "id": "vo_m02_070",
+      "speaker": "news",
+      "text": "This evening a man was found dead near Pahadi Market. He has not been identified yet.",
+      "direction": "radio news reader, steady, formal",
+      "milestone": "M02",
+      "updated": "2026-12-09T07:48:42.189Z"
+    },
+    {
+      "id": "vo_m02_080",
+      "speaker": "bittu",
+      "text": "That was... the same man. That's why he was running.",
+      "direction": "stunned, quiet",
+      "milestone": "M02",
+      "updated": "2026-12-09T07:48:42.225Z"
+    },
+    {
+      "id": "vo_m02_090",
+      "speaker": "bittu",
+      "text": "Oh my, that was close!",
+      "direction": "breathless",
+      "milestone": "M02",
+      "updated": "2026-12-09T07:48:42.262Z"
+    },
+    {
+      "id": "vo_m02_100",
+      "speaker": "meera",
+      "text": "Sub-Inspector Rana speaking. Stop the vehicle!",
+      "direction": "firm, clear, a woman in her thirties, formal",
+      "milestone": "M02",
+      "updated": "2026-12-09T07:48:42.298Z"
+    },
+    {
+      "id": "vo_m02_110",
+      "speaker": "constable",
+      "text": "Madam, the auto is getting away!",
+      "direction": "urgent, young",
+      "milestone": "M02",
+      "updated": "2026-12-09T07:48:42.335Z"
+    },
+    {
+      "id": "vo_m02_120",
+      "speaker": "meera",
+      "text": "I can see. I have the number, that's enough.",
+      "direction": "dry, controlled",
+      "milestone": "M02",
+      "updated": "2026-12-09T07:48:42.371Z"
+    },
+    {
+      "id": "vo_m02_130",
+      "speaker": "bittu",
+      "text": "Police too? Whose face did I see this morning!",
+      "direction": "despairing, half laughing",
+      "milestone": "M02",
+      "updated": "2026-12-09T07:48:42.410Z"
+    },
+    {
+      "id": "vo_m02_140",
+      "speaker": "meera",
+      "text": "Control, an auto got away. I have its number. It isn't going anywhere.",
+      "direction": "calm, quiet, final",
+      "milestone": "M02",
+      "updated": "2026-12-09T07:48:42.448Z"
+    },
+    {
+      "id": "vo_m02_150",
+      "speaker": "bittu",
+      "text": "Are they gone? Yes... gone. Maybe.",
+      "direction": "panting, unsure",
+      "milestone": "M02",
+      "updated": "2026-12-09T07:48:42.486Z"
+    },
+    {
+      "id": "vo_m02_160",
+      "speaker": "bittu",
+      "text": "Here is fine. The lane is empty.",
+      "direction": "low, careful",
+      "milestone": "M02",
+      "updated": "2026-12-09T07:48:42.522Z"
+    },
+    {
+      "id": "vo_m02_170",
+      "speaker": "bittu",
+      "text": "A diary... years of dates. Name, amount, name, amount.",
+      "direction": "reading slowly, hushed",
+      "milestone": "M02",
+      "updated": "2026-12-09T07:48:42.559Z"
+    },
+    {
+      "id": "vo_m02_180",
+      "speaker": "bittu",
+      "text": "Pages are torn out... three are missing. Who tore them?",
+      "direction": "puzzled, uneasy",
+      "milestone": "M02",
+      "updated": "2026-12-09T07:48:42.597Z"
+    },
+    {
+      "id": "vo_m02_190",
+      "speaker": "bittu",
+      "text": "I have to hide this. Not at home, not at the stand either.",
+      "direction": "decided, tired",
+      "milestone": "M02",
+      "updated": "2026-12-09T07:48:42.635Z"
+    },
+    {
+      "id": "vo_m02_900",
+      "speaker": "mana",
+      "text": "Now tell us, where is the bag?",
+      "direction": "menacing, close",
+      "milestone": "M02",
+      "updated": "2026-12-09T07:48:42.669Z"
+    },
+    {
+      "id": "vo_m02_910",
+      "speaker": "meera",
+      "text": "Auto stopped. Show your papers.",
+      "direction": "level, professional",
+      "milestone": "M02",
+      "updated": "2026-12-09T07:48:42.706Z"
+    },
+    {
+      "id": "vo_m02_920",
+      "speaker": "bittu",
+      "text": "The auto is gone... and the bag too.",
+      "direction": "flat",
+      "milestone": "M02",
+      "updated": "2026-12-09T07:48:42.741Z"
+    },
+    {
+      "id": "vo_m02_b10",
+      "speaker": "mana",
+      "text": "Stop him!",
+      "direction": "shouting",
+      "milestone": "M02",
+      "updated": "2026-12-09T07:48:42.777Z"
+    },
+    {
+      "id": "vo_m02_b20",
+      "speaker": "manb",
+      "text": "Cut him off ahead!",
+      "direction": "shouting, tense",
+      "milestone": "M02",
+      "updated": "2026-12-09T07:48:42.811Z"
+    },
+    {
+      "id": "vo_m02_b30",
+      "speaker": "mana",
+      "text": "Give the bag, nothing will happen!",
+      "direction": "harsh",
+      "milestone": "M02",
+      "updated": "2026-12-09T07:48:42.848Z"
+    },
+    {
+      "id": "vo_m02_b40",
+      "speaker": "bittu",
+      "text": "Where did these people come from!",
+      "direction": "panicked",
+      "milestone": "M02",
+      "updated": "2026-12-09T07:48:42.886Z"
+    },
+    {
+      "id": "vo_giv_elder_010",
+      "speaker": "chacha",
+      "text": "Bittu! Come here, there's a fare.",
+      "direction": "old stand elder, rasp, warm",
+      "milestone": "givers",
+      "updated": "2026-12-09T07:48:42.919Z"
+    },
+    {
+      "id": "vo_giv_elder_020",
+      "speaker": "chacha",
+      "text": "A family. They have a six-ten train to catch. Luggage too.",
+      "direction": "brisk, businesslike",
+      "milestone": "givers",
+      "updated": "2026-12-09T07:48:42.955Z"
+    },
+    {
+      "id": "vo_giv_elder_030",
+      "speaker": "chacha",
+      "text": "The main road is jammed. Take the Kagazi Bazaar gali, but careful.",
+      "direction": "knowing, advising",
+      "milestone": "givers",
+      "updated": "2026-12-09T07:48:42.993Z"
+    },
+    {
+      "id": "vo_giv_elder_040",
+      "speaker": "chacha",
+      "text": "If you get them there on time, the chai is on me.",
+      "direction": "warm, teasing",
+      "milestone": "givers",
+      "updated": "2026-12-09T07:48:43.028Z"
+    },
+    {
+      "id": "vo_giv_elder_050",
+      "speaker": "chacha",
+      "text": "And listen, the rent is due the day after tomorrow. Don't forget.",
+      "direction": "gentle reminder, a bit stern",
+      "milestone": "givers",
+      "updated": "2026-12-09T07:48:43.063Z"
+    }
+  ]
+}

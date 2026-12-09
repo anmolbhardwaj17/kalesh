@@ -83,3 +83,33 @@ map_closed_HM,Nothing for you there yet. Opens in Act 3.
 map_closed_AR,The airport road is closed for a VIP movement. Opens in Act 3.
 map_closed_GG,Too far for an auto for now. Opens in Act 2.
 map_closed_RG,The Upper Ridge Road is fenced off. Opens in Act 3.
+mission_m01,Train at 6:10
+mission_m02,Who wants the bag
+goal_m01_pickup,Pick up the family
+goal_m01_station,New Delhi station before 6:10
+goal_m01_drop,Stop at the station forecourt
+goal_m01_hail2,Pick up the man waving at the forecourt
+goal_m01_pahadi,Take him to Pahadi Market on Janpath
+goal_m01_bag,Check the back seat
+route_m01_gali,Kagazi Bazaar gali
+route_m01_main,Main road
+fail_m01_late,The train left
+fail_m01_wrecked,The auto is wrecked
+fail_m01_thrown,The family was thrown out
+fail_m01_left,You left the area
+hook_m01,A stranger's bag is under your seat. Cash and a diary.
+goal_m02_escape,Get away from the men following you
+goal_m02_lose,Lose the dark car and the police jeep
+goal_m02_hide,Hide the bag
+goal_m02_look,Look in the bag
+route_m02_main,Main road to Barakhamba
+route_m02_service,Service lane behind the blocks
+fail_m02_caught,They got you
+fail_m02_wrecked,The auto is wrecked
+fail_m02_police,The police stopped you
+fail_m02_left,You left the area
+hook_m02,A man is dead. A jeep has your number. Three pages are missing.
+card_fare,Fare
+card_bag,The bag
+phone_new_text,New message
+giver_talk_hint,Talk
