@@ -1683,3 +1683,6 @@ milestones.json has only summaries for M01 and M02, no goal or fail keys. The wr
 
 ## 2026-12-09 Godot checks paused while Blender renders (owner)
 Anmol 2026-12-09: "we should not do gofot tests for sometime as blender is also running, we should stop these verification work there for such big taks as they will fail for sure as system is under load". Decision: no Godot runs (test:godot, verify, shoot, check:merge, soaks) start while the vfx-studio Blender render runs or until Anmol says resume. P2-1095 and P2-1073 stop at a clean point, keep their branches and stay doing; no new builder starts. Why: under that load the big soaks and scenarios fail from load, not from the code, and burn the round. The Blender render is another project's: never touch it.
+
+## 2026-12-10 Godot pause off (owner)
+Anmol 2026-12-10: "ok we can continue work now man give me prompt to give u, also we can start godot too no worries". GODOT PAUSED is OFF. A fresh session resumes the loop from harness/design/GOAL_PROMPT.md: P2-1095 and P2-1073 finish their left checks first.
