@@ -3326,3 +3326,5 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-09 07:28 refine R-056 added [check] bake: The lane bake writes wrong-way junction next links (a path into a lane whose end, not start, meets it, 6 to 90 m gaps). The reader drops or retargets them (P2-1097); fix the link step in the bake at the next lane rebake, the road lock allowing (from P2-1085)
 - 2026-12-09 07:28 [P2-1096] tagged: lane world, look false
 - 2026-12-09 07:28 [P2-1085] start (attempt 1): Traffic separation guard and the wrong-way link skip, proven at the CP arc (separation class, piece 1)
+- 2026-12-09 08:21 replan RP-188 from note mmxfj7wgi: applied: heavySlots 1 in kit.config.json (main 637681e3c), decisions.md entry
+- 2026-12-09 08:21 mentor message mmxfj7wgi handled (triage direction): We do not. Heavy lock is now one slot: one Godot on the machine at a time, the two builders take turns on game runs.
