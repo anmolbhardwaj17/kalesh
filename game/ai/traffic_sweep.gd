@@ -63,7 +63,7 @@ static func room(t: Node, a: Dictionary, i: int) -> float:
 		while r <= reach and r < best:
 			if _hits(_box(a, ap, ah, r), band):
 				best = r - PROBE_STEP_M
-				a["sb"] = int(b.id)
+				a["sb"] = int(b.get("id", -1))
 				break
 			r += PROBE_STEP_M
 	return INF if is_inf(best) else best + Live.GAP_M
@@ -89,7 +89,7 @@ static func own(t: Node, a: Dictionary, i: int, room_m: float) -> float:
 		var bp: Vector3 = b.get("dp", b.p)
 		if absf(bp.y - ap.y) > 3.0 or Vector2(bp.x - ap.x, bp.z - ap.z).length_squared() > near * near:
 			continue
-		var box := {"p": bp, "f": b.get("hd", b.f), "hl": float(b.hl) - CLEAR_M * 0.5, "hw": float(b.hw) - CLEAR_M * 0.5, "id": int(b.id)}
+		var box := {"p": bp, "f": b.get("hd", b.f), "hl": float(b.hl) - CLEAR_M * 0.5, "hw": float(b.hw) - CLEAR_M * 0.5, "id": int(b.get("id", -1))}
 		if TG.box_overlap(me, box, 0.0) <= 0.0:
 			others.append(box)
 	if others.is_empty():

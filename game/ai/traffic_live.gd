@@ -489,7 +489,7 @@ static func merge_room(t: Node, a: Dictionary, i: int, p: Dictionary) -> float:
 			var r := left - bl - float(a.hl) - float(b.hl)
 			if r < best:
 				best = r
-				a["mb"] = int(b.id)
+				a["mb"] = int(b.get("id", -1))
 	return best
 
 
