@@ -2,8 +2,9 @@
 ## and a lane, run into one piece or cross, the first body to come claims the part, then by arrival time, then by id,
 ## so no loop of bodies each waiting on the next can form. A made site like the frame Ring Road's f:jf4853.8 and .12:
 ## three junction paths that cross each other at shallow angles (7 to 22 degrees), a bus, a car and a two-wheeler
-## arriving within 1 s: each passes the shared parts of its path within 15 s and no two boxes are ever over 0.05 m inside each other. Before the
-## order (the scan's nearer-goes crossing rule and merge_room) the three stood each held by another.
+## arriving within 1 s: each passes the shared parts of its path within 15 s and no two boxes are ever over 0.05 m inside each other.
+## These are regression guards: the code before the order passes them too; the frame soak (test_traffic_separation.gd) is
+## the before and after proof (its loops need the guard's hold history of a busy junction).
 extends RefCounted
 
 const Traffic := preload("res://ai/traffic.gd")
@@ -118,9 +119,12 @@ func test_three_bodies_on_crossing_paths_each_pass() -> void:
 		t.ok(float(r.deep) <= OVER_M, "seed %d: no two bodies over %.2f m inside each other (deepest %.3f m)" % [seed, OVER_M, float(r.deep)])
 
 
-## The same on the frame Ring Road's own lane graph by the ISBT (f:jf4853, the junction of the P2-1085 three body loop):
-## a bus on f:jf4853.8, a car on f:jf4853.12 (which crosses it) and a two-wheeler on f:jf4853.7 (which crosses .12), all
-## at their paths' starts at once. Skips without the composite city tiles (game/world/tiles_city/, gitignored).
+## The same on the frame Ring Road's own lane graph by the ISBT (f:jf4853, the junction of the P2-1085 three body loop,
+## soak seed 15 t 190 on the code before the order: a bus on f:jf4853.12 and a car on f:jf4853.8, where .8 cuts across
+## .12, each held by the other by the scan and the guard, and a two-wheeler on f:jf4853.9 queued behind): the three come
+## to where they met (middles at 36.9, 39.7 and 28.3 m) from 4 m short at 4 m/s, all there within 1 s. Each passes within
+## 15 s, never over 0.05 m inside another. A regression guard: the code before the order passes it too (the soak's loop
+## needs the guard's hold history), so the soak is the before and after proof. Skips without the composite city tiles.
 func test_three_bodies_at_the_frame_junction_each_pass() -> void:
 	var index: RefCounted = TileIndex.open(CityIndex.CITY_DIR)
 	if index.error != "" or str(index.stage) != "city":
@@ -128,22 +132,24 @@ func test_three_bodies_at_the_frame_junction_each_pass() -> void:
 		return
 	var soak: RefCounted = Soak.new()
 	var lanes: RefCounted = soak._lanes_round(index, Vector2(860.0, -5790.0))
-	var ids := ["f:jf4853.8:0", "f:jf4853.12:0", "f:jf4853.7:0"]
+	var ids := ["f:jf4853.12:0", "f:jf4853.8:0", "f:jf4853.9:0"]
 	for id: String in ids:
 		t.ok(not lanes.piece(id).is_empty(), "the frame junction path %s is read" % id)
 		if lanes.piece(id).is_empty():
 			return
+	var met := [36.9, 39.7, 28.3]
+	var back := 4.0
 	for seed in [3, 7]:
-		var r := _loop_run(seed, lanes, ids, [0.0, 0.0, 0.0])
-		print("    frame junction jf4853, seed %d: passed %s s, deepest pair %.3f m, guard %s" % [seed, r.passed, float(r.deep), r.guard])
+		var r := _loop_run(seed, lanes, ids, [met[0] - back, met[1] - back, met[2] - back], back)
+		print("    frame junction jf4853, seed %d, %.0f m short: passed %s s, deepest pair %.3f m, guard %s" % [seed, back, r.passed, float(r.deep), r.guard])
 		for k in 3:
 			t.ok(float(r.passed[k]) <= PASS_S, "seed %d: the %s passed the shared parts of %s within %d s (%.1f s)" % [seed, ["bus", "car", "two-wheeler"][k], ids[k], int(PASS_S), float(r.passed[k])])
 		t.ok(float(r.deep) <= OVER_M, "seed %d: no two bodies over %.2f m inside each other (deepest %.3f m)" % [seed, OVER_M, float(r.deep)])
 
 
 ## One run: a bus, a car and a two-wheeler on `paths` (default the made site's A, B, C, from their feeders 10, 10 and
-## 6 m short at 6 m/s; given paths: on each path at `at` metres) for up to 20 s of sim.
-func _loop_run(seed: int, lanes: RefCounted = null, paths: Array = [], at: Array = []) -> Dictionary:
+## 6 m short at 6 m/s; given paths: each middle at `at` metres along its path at speed `v`) for up to 20 s of sim.
+func _loop_run(seed: int, lanes: RefCounted = null, paths: Array = [], at: Array = [], v := 6.0) -> Dictionary:
 	var made := lanes == null
 	if made:
 		lanes = _site()
@@ -167,8 +173,8 @@ func _loop_run(seed: int, lanes: RefCounted = null, paths: Array = [], at: Array
 		a.piece = str(w[1])
 		# each front 10 m short of its path at 6 m/s: all three reach their paths within a second of each other
 		var short := 6.0 if str(w[0]) == "two_wheeler" else 10.0
-		a.s = 40.0 - short - float(a.hl) if made else float(at[bodies.size()]) + float(a.hl)
-		a.speed = 6.0
+		a.s = 40.0 - short - float(a.hl) if made else float(at[bodies.size()])
+		a.speed = 6.0 if made else v
 		# when it is due at its path: its front's way there at its speed (it then yields or not)
 		(out.due as Array).append(snappedf(short / 6.0, 0.01))
 		traffic.place(a, lanes.piece(str(w[1])))

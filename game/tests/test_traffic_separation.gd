@@ -135,7 +135,7 @@ func _soak(lanes: RefCounted, at: Vector2, stand: Dictionary, seed: int) -> Dict
 				var why := _stand_chain(traffic, a)
 				if why != "":
 					out.dead = int(out.get("dead", 0)) + 1
-					if (out.deadList as Array).size() < 3:
+					if (out.deadList as Array).size() < 8:
 						out.deadList.append("t %.1f %s" % [k * DT, why])
 		look_us += Time.get_ticks_usec() - u0
 	out["tickMs"] = tick_us / 1000.0 / maxf(1.0, ticks)
@@ -281,7 +281,7 @@ func _site(pin_id: String, open_by := "") -> void:
 		stuck_out += int(r.stuckOut)
 		dead += int(r.dead)
 		for s2: String in r.deadList:
-			if dead_list.size() < 3:
+			if dead_list.size() < 8:
 				dead_list.append("seed %d %s" % [seed0 + seed, s2])
 		wait_max = maxf(wait_max, float(r.get("waitMax", 0.0)))
 		tick_ms += float(r.tickMs) / _seeds()

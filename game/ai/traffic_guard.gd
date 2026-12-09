@@ -172,15 +172,16 @@ static func _count(t: Node, what: String) -> void:
 ## its way for real), yes when it just held b's against a; else (neither or both held) the one whose other body lies
 ## less ahead of it, else the lower id. (Not the one that stood longer: the two took turns a few centimetres each and stood 72 s.)
 static func _goes_first(a: Dictionary, b: Dictionary) -> bool:
-	# (P2-1094) the right of way order (traffic_way.gd) has the first word: the one it lets go goes
-	if str(a.get("lim", "")) == "merge" and int(a.get("mb", -1)) == int(b.id):
-		return false
-	if str(b.get("lim", "")) == "merge" and int(b.get("mb", -1)) == int(a.id):
-		return true
 	var a_held := a.has("gh") and int(a.get("gb", -1)) == int(b.id)
 	var b_held := b.has("gh") and int(b.get("gb", -1)) == int(a.id)
 	if a_held != b_held:
 		return b_held
+	# (P2-1094) then the right of way order (traffic_way.gd): the one it lets go goes. After the guard: a step the guard
+	# took back is a body in the way for real, and the order then yields to it too (Way._held_by)
+	if str(a.get("lim", "")) == "merge" and int(a.get("mb", -1)) == int(b.id):
+		return false
+	if str(b.get("lim", "")) == "merge" and int(b.get("mb", -1)) == int(a.id):
+		return true
 	var ap: Vector3 = a.get("dp", a.p)
 	var bp: Vector3 = b.get("dp", b.p)
 	var a_sees := (bp - ap).dot(a.get("hd", a.f))

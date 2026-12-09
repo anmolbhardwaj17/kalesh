@@ -2,9 +2,11 @@
 ## into one piece (a merge) or cross. One order for every such part: the first body whose front comes within LOOK_M of
 ## a shared part claims it (a.rk, the time it came, kept while it is near any shared part); ties go by that time, then
 ## by id. So the order has no cycle: a body only ever waits on one that came before it. Only the front body of each
-## way in counts (a body behind it waits on it by the footprint scan, and claims when it is the front one). A body
-## already inside a shared part goes on before one that is not. The others hold before the shared part until the
-## claimer's tail has cleared it; at a merge they follow the claimer as if it were ahead in the lane both enter.
+## way in counts (a body behind it waits on it by the footprint scan, and claims when it is the front one). Each pair of
+## bodies is judged once over all the parts their ways share: one already inside a part goes on before one that is not.
+## The others hold before the shared part until the claimer's tail has cleared it; at a merge they follow the claimer
+## as if it were ahead in the lane both enter. The order yields to the world: a body never waits on one that stands
+## held by it (its scan, gap or the guard), nor on one that already waits on it by this order.
 ## Why: two rules shared the job (P2-1015 merge_room by the nearer front, and the guard's stand breakers) and neither
 ## gave a total order: three bodies on crossing paths of the frame Ring Road (f:jf4853.8 and .12) each waited on the
 ## next for good (P2-1085 soak, 4 dead locks in 10 seeds x 300 s).
@@ -45,6 +47,7 @@ const ONCOMING_C := -0.8
 ## the shared part (a crossing) or behind the claimer (a merge). Notes a.mb (the id of the body it waits on, -1 none),
 ## a.rk (when it came) and a.rwgo (the ids of the bodies it goes before, for the footprint scan).
 static func room(t: Node, a: Dictionary, i: int, p: Dictionary) -> float:
+	var was_mb := int(a.get("mb", -1)) if str(a.get("lim", "")) == "merge" else -1
 	a["mb"] = -1
 	var go := {}
 	a["rwgo"] = go
@@ -114,6 +117,11 @@ static func room(t: Node, a: Dictionary, i: int, p: Dictionary) -> float:
 	if not is_inf(lead_e) and not a.has("rk"):
 		a.rk = float(t.now) - maxf(0.0, LOOK_M - lead_e) / maxf(1.0, float(a.speed))
 	var ka := float(a.get("rk", t.now))
+	# one decision per pair of bodies, over every shared part of their ways: who is inside one, and who is ahead where
+	# both are inside a merge or a shallow cut. Judged part by part the two could each wait on the other at a different
+	# part (frame seed 7: a car on f:jf4963.7 waited at its shallow cut with f:jf4962.1, where the other car was inside,
+	# while that one waited by the key at the crossing of f:jf4963.7 with its next piece f:s1578.3, 19 s)
+	var pairs := {}
 	for list: Variant in want.values():
 		for w: Dictionary in list:
 			var b: Dictionary = w.b
@@ -129,35 +137,74 @@ static func room(t: Node, a: Dictionary, i: int, p: Dictionary) -> float:
 			var be := sq.x - (float(w.bm) + float(b.hl))
 			if str(c.into) == "" and (float(w.mid) - float(a.hl) > sx.y or float(w.bm) - float(b.hl) > sq.y):
 				continue
-			if be > LOOK_M or (float(b.get("speed", 0.0)) < STAND_V and be > WAIT_M):
+			if be > LOOK_M:
 				continue
-			var a_in := e <= 0.0
-			var b_in := be <= 0.0
-			var kb := float(b.get("rk", t.now))
-			var waits := (b_in and not a_in) or (a_in == b_in and (kb < ka or (kb == ka and int(b.get("id", -1)) < int(a.get("id", -1)))))
-			var follow := str(c.into) != "" or float(c.cos) > FOLLOW_C
-			if follow and a_in and b_in:
+			w["sx"] = sx
+			w["sq"] = sq
+			w["ea"] = e
+			var bid := int(b.get("id", -1))
+			if not pairs.has(bid):
+				pairs[bid] = {"b": b, "a_in": false, "b_in": false, "ahead": 0.0, "near": INF, "ws": []}
+			var pr: Dictionary = pairs[bid]
+			(pr.ws as Array).append(w)
+			pr.near = minf(float(pr.near), be)
+			pr.a_in = bool(pr.a_in) or e <= 0.0
+			pr.b_in = bool(pr.b_in) or be <= 0.0
+			if (str(c.into) != "" or float(c.cos) > FOLLOW_C) and e <= 0.0 and be <= 0.0:
 				# both inside a merge or a shallow cut: the one ahead along it goes (the one behind cannot pass it; by the
 				# key the front one waited on the one behind while that one's scan waited on it, frame jf4963.5 and .1)
-				var ahead := (float(w.mid) - sx.x) - (float(w.bm) - sq.x) if str(c.into) == "" else (float(w.byl) - float(w.bm)) - (float(w.xl) - float(w.mid))
-				if absf(ahead) > 0.01:
-					waits = ahead < 0.0
-			if not waits:
-				go[int(b.get("id", -1))] = true
-				continue
+				pr.ahead = float(pr.ahead) + ((float(w.mid) - sx.x) - (float(w.bm) - sq.x) if str(c.into) == "" else (float(w.byl) - float(w.bm)) - (float(w.xl) - float(w.mid)))
+	for bid: int in pairs:
+		var pr: Dictionary = pairs[bid]
+		var b: Dictionary = pr.b
+		# a body standing away from every part it shares with a is held by something else (a queue): no wait on it
+		if float(b.get("speed", 0.0)) < STAND_V and float(pr.near) > WAIT_M:
+			continue
+		var a_in := bool(pr.a_in)
+		var b_in := bool(pr.b_in)
+		var kb := float(b.get("rk", t.now))
+		var waits := (b_in and not a_in) or (a_in == b_in and (kb < ka or (kb == ka and bid < int(a.get("id", -1)))))
+		if a_in and b_in and absf(float(pr.ahead)) > 0.01:
+			waits = float(pr.ahead) < 0.0
+		# b stands held by a for a reason of its own (its footprint scan or gap sees a in its way, or the guard held its
+		# step against a): a is in b's way for real, so a goes whatever the key. Else a waits on b by the order while b
+		# waits on a by the scan or the guard, for good (frame soak: a two-wheeler at the start of f:s1579.3 waited on
+		# a car on f:s1578.3 the guard held against it, 203 s)
+		if waits and float(b.get("speed", 0.0)) < STAND_V and _held_by(b, a):
+			waits = false
+		# b already waits on a by this order: a goes. The two judge their pair each over the parts its own side sees
+		# (a body that is not the front one of its way in is not looked at), so both could wait (CP soak seed 7: a car
+		# entering jn1869716889.6 and one on s2460.5, 19 s); when both waited on each other last look, the lower id goes
+		if waits and int(b.get("mb", -1)) == int(a.get("id", -2)) and str(b.get("lim", "")) == "merge" and (was_mb != bid or int(a.get("id", -1)) < bid):
+			waits = false
+		if not waits:
+			go[bid] = true
+			continue
+		for w: Dictionary in pr.ws:
+			var c: Dictionary = w.c
 			var r: float
 			if str(c.into) != "":
 				# a merge: behind the claimer as if it were ahead in the lane both enter
 				r = (float(w.xl) - float(w.mid)) - (float(w.byl) - float(w.bm)) - float(a.hl) - float(b.hl)
 			elif float(c.cos) > FOLLOW_C:
 				# a shallow cut: behind the claimer along the shared part
-				r = (float(w.bm) - sq.x) - (float(w.mid) - sx.x) - float(a.hl) - float(b.hl)
+				r = (float(w.bm) - (w.sq as Vector2).x) - (float(w.mid) - (w.sx as Vector2).x) - float(a.hl) - float(b.hl)
 			else:
-				r = e
+				r = float(w.ea)
 			if r < best:
 				best = r
-				a.mb = int(b.get("id", -1))
+				a.mb = bid
 	return best
+
+
+## True when body b was last held by body a through something other than this order: the guard held its step against a
+## (b.gh, b.gb), or its footprint scan, gap, a sweep or its own band named a (b.ld from traffic_guard.gd unlock, its
+## rule in b.lim).
+static func _held_by(b: Dictionary, a: Dictionary) -> bool:
+	var aid := int(a.get("id", -2))
+	if b.has("gh") and int(b.get("gb", -1)) == aid:
+		return true
+	return int(b.get("ld", -1)) == aid and str(b.get("lim", "")) != "merge"
 
 
 ## The pieces agent b is on or about to enter, with the shift that puts its middle on each: [[piece, shift]] (its
