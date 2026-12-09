@@ -7,8 +7,9 @@
 ## next pair; no rule list can name every case, so the invariant is kept here, below them all.
 ## Boxes are the drawn footprints (traffic_geo.gd box_overlap with no inset). A brush up to TOUCH_M is let through, so
 ## two bodies whose lane lines run a few centimetres too close still pass; deeper than that only a move that takes
-## them apart is. A body held SQUEEZE_S edges away inside its lane (two bodies on paths that run too close would else
-## hold each other for good). Counts in audit.guard {holds, maxS, at, squeezes}; a.gh is how long a body has been
+## them apart is. A body held SQUEEZE_S steers away inside its lane and edges sideways there while it stands (two bodies
+## on paths that run too close would else hold each other for good). Counts in audit.guard {holds, maxS, at, squeezes,
+## edges}; a.gh is how long a body has been
 ## held, a.gb the id of what held it.
 ## Static: the traffic node holds the agents.
 extends RefCounted
@@ -31,6 +32,10 @@ const SQUEEZE_M := 0.35
 const SQUEEZE_SLOPE := 0.2
 ## ...and keeping this much of its lane's half width free of its side, metres.
 const SQUEEZE_EDGE_M := 0.05
+## ...and while it stands held it edges toward that place this fast with no step forward, a move the guard keeps only
+## when it takes it no deeper into anything (two bodies on merging junction paths side by side: every step forward of
+## either went deeper, so both held for good, frame Ring Road jf4963.7, 95 s), metres a second.
+const EDGE_V := 0.5
 ## A body that edged away goes back to its own place once it has driven this far unheld, or on the next piece, metres.
 const SQUEEZE_BACK_M := 12.0
 
@@ -120,9 +125,10 @@ static func after(t: Node, a: Dictionary, g: Variant, dt: float) -> void:
 		Solid.put(a.node, bool(a.far))
 	var audit: Dictionary = t.audit
 	if not audit.has("guard"):
-		audit["guard"] = {"holds": 0, "maxS": 0.0, "at": [], "squeezes": 0}
+		audit["guard"] = {"holds": 0, "maxS": 0.0, "at": [], "squeezes": 0, "edges": 0}
 	if float(a.gh) >= SQUEEZE_S:
 		_squeeze(t, a, B)
+		_edge(t, a, g, dt)
 	var gd: Dictionary = audit.guard
 	gd.holds = int(gd.holds) + 1
 	if float(a.gh) > float(gd.maxS):
@@ -161,3 +167,29 @@ static func _squeeze(t: Node, a: Dictionary, b: Dictionary) -> void:
 	a.bias = want
 	Habits._curve(a, signf(want - float(a.lat)) * SQUEEZE_SLOPE)
 	t.audit.guard.squeezes = int(t.audit.guard.squeezes) + 1
+
+
+## A held body edges sideways toward its place across the lane (a.bias, set away by _squeeze), EDGE_V, no step forward;
+## kept only when _hit finds it no deeper in anything than before the step, else put back. Its curve starts again from
+## where it stands.
+static func _edge(t: Node, a: Dictionary, g: Dictionary, dt: float) -> void:
+	var off := float(a.bias) - float(a.lat)
+	if absf(off) < 0.01:
+		return
+	var p: Dictionary = t.lanes.piece(a.piece)
+	if p.is_empty():
+		return
+	var lat0 := float(a.lat)
+	var was := {"p": a.p, "f": a.f, "l": a.l, "dp": a.get("dp", a.p), "hd": a.get("hd", a.f)}
+	a.lat = lat0 + clampf(off, -EDGE_V * dt, EDGE_V * dt)
+	t.place(a, p)
+	if _hit(a, g) != null:
+		a.lat = lat0
+		for key: String in was:
+			a[key] = was[key]
+		if is_instance_valid(a.node):
+			(a.node as Node3D).global_transform = g.xf
+			Solid.put(a.node, bool(a.far))
+		return
+	Habits._curve(a, 0.0)
+	t.audit.guard["edges"] = int(t.audit.guard.get("edges", 0)) + 1

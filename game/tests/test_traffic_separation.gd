@@ -116,6 +116,9 @@ func _soak(lanes: RefCounted, at: Vector2, stand: Dictionary, seed: int) -> Dict
 	out["lookMs"] = look_us / 1000.0 / maxf(1.0, ticks)
 	out["guard"] = (traffic.audit as Dictionary).get("guard", {})
 	out["putDown"] = int(traffic.audit.putDown)
+	var ls: Dictionary = traffic.opts.get("ls", {})
+	out["jxS"] = float(ls.get("junctionMaxS", 0.0))
+	out["jxWhy"] = "%s %s" % [ls.get("junctionAt", ""), ls.get("junctionWhy", {})]
 	traffic.stop()
 	traffic.free()
 	car.free()
@@ -157,6 +160,8 @@ func _site(pin_id: String) -> void:
 	var tick_ms := 0.0
 	var worst_hold := ""
 	var look_ms := 0.0
+	var jx := 0.0
+	var jx_why := ""
 	for seed in _seeds():
 		var r := _soak(lanes, at, stand, 7 + seed)
 		over += int(r.over)
@@ -165,6 +170,9 @@ func _site(pin_id: String) -> void:
 		holds += int((r.guard as Dictionary).get("holds", 0))
 		if float(r.heldMaxS) >= held and float(r.heldMaxS) > 2.0:
 			worst_hold = "seed %d %s" % [7 + seed, (r.guard as Dictionary).get("at", [])]
+		if float(r.jxS) > jx:
+			jx = float(r.jxS)
+			jx_why = "seed %d %s" % [7 + seed, r.jxWhy]
 		most = maxi(most, int(r.agents))
 		put += int(r.putDown)
 		tick_ms += float(r.tickMs) / _seeds()
@@ -178,6 +186,7 @@ func _site(pin_id: String) -> void:
 		print("      " + s)
 	if worst_hold != "":
 		print("      longest hold: " + worst_hold)
+	print("      longest stand on a junction path %.1f s: %s" % [jx, jx_why])
 	t.ok(most >= 10 and put > most, "%s: the ring ran (up to %d agents, %d put down)" % [pin_id, most, put])
 	t.ok(over == 0, "%s: no two bodies over %.2f m inside each other (%d checks did, worst %.2f m: %s)" % [pin_id, OVER_M, over, worst, list])
 	t.ok(held < HELD_S, "%s: no body held still by the guard for %d s (longest %.1f s)" % [pin_id, int(HELD_S), held])
