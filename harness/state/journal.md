@@ -3359,3 +3359,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-09 12:40 [P2-1071] start (attempt 1): Line player and subtitles: Hinglish lines with an English row
 - 2026-12-09 12:41 [P2-1094] edited: desc, accept
 - 2026-12-09 12:41 [P2-1094] unblocked: scope cut 2026-12-09 (REPLAN after two fails): merge the proven order judged on junction paths only; criterion 1 is now the before and after soak count on junction paths (main 4, branch 0); frame lane stands moved to P2-1096. Attempts reset because the scope changed (decisions.md 2026-12-09).
+- 2026-12-09 12:42 [P2-1096] edited: desc+, accept
