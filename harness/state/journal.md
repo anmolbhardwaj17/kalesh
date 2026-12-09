@@ -3348,3 +3348,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-09 11:18 refine R-065 added from P2-1069 [car] cards: the centre panel covers the auto in the freeze frame; filmi look (poster type, stamps, colour) is the look pass
 - 2026-12-09 11:18 refine R-066 added from P2-1069 [check] missions: its checkpoint is its last objective so it never offers Skip; the 3-fail check runs on the DRV0T drill
 - 2026-12-09 11:18 refine R-067 added from P2-1069 [check] missions: gp_mission_drv0, gp_mission_retry and gp_hud_frame not rerun after cards started holding the sim on pass and fail
+- 2026-12-09 11:18 [P2-1070] start (attempt 1): Map screen: north up city map with filters, mission markers and waypoints
