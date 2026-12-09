@@ -3383,3 +3383,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-10 04:39 mentor message mmxgqpvpj handled (triage answer): No installed skill is made for game design. The real savings are in the process: briefs, checks and agent count. Options are in the terminal reply; say which to switch on.
 - 2026-12-10 05:12 replan RP-191 from note mmxgrwboz: open
 - 2026-12-10 05:12 mentor message mmxgrwboz handled (triage direction): Researching the GTA VI HUD properly online first (layout per corner, the control hints bottom right, minimap bottom left, map screen for exploring, motion). Then the planner turns it into a HUD layout and motion pass, our own colours. It goes after P2-1073.
+- 2026-12-10 05:17 mentor message mmxgs38ap handled (triage answer): Signed: the GTA VI HUD findings (HUD_GTA6_REFERENCE.md) get built, vitals top left, our own colours. The planner adds the tasks now (RP-191); they run in the gameplay lane after P2-1073.
