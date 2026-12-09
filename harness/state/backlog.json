@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-09T01:57:19.484Z",
+  "updated": "2026-12-09T01:57:24.214Z",
   "phases": [
     {
       "id": "P0",
@@ -38933,11 +38933,12 @@
       "priority": 1,
       "kind": "feature",
       "status": "todo",
-      "attempts": 2,
+      "attempts": 0,
       "notes": [
         "Paused by owner 2026-12-09: WIP pushed on task/P2-1085-traffic-separation (traffic_guard.gd, test_traffic_separation.gd), not verified. Resume from the branch.",
         "attempt 1 failed: Soak: ITO ok; CP 612 overlap checks worst 0.95 m (repro CP seed 12 t 113.2 piece s3885.1:0, two far bodies stepped every 8 ticks, guard leaks with or without the edge move; suspects: far step or put_down/Live._free bypassing the guard); frame 232 checks worst 0.29 m. traffic_ring_frame: two-wheeler held 95.7 s on f:jf4963.7:0 (mutual hold on merging paths). ITO scenario did not run (load 168). Next attempt: read-only root cause of the CP leak first, a dead lock measure in the soak, then scenarios one at a time with --jobs 1.",
-        "attempt 2 failed: Attempt 2: root cause of the CP leak was the lane graph: 319 of 3467 junction next links near CP lead into a lane 6 to 90 m away (wrong way), bodies jumped up to 87 m; traffic now skips them, CP soak 0 overlaps 0 dead locks. Still failing: ITO 22 overlaps (worst 0.25 m, seed 10 t 227.2, car 439 vs 12 m car_any 458, each moved 0.1 m and the guard passed both) and 16 dead locks (queue behind bus 166 standing beside the parked player car); frame 4 dead locks, guard hold 36.4 s (three-body loop on f:jf4853.8/.12; bus vs two-wheeler at f:jf4963.5). Builder: the merge junctions need a real right-of-way order, not more stand breakers. Scenarios and check:merge not run."
+        "attempt 2 failed: Attempt 2: root cause of the CP leak was the lane graph: 319 of 3467 junction next links near CP lead into a lane 6 to 90 m away (wrong way), bodies jumped up to 87 m; traffic now skips them, CP soak 0 overlaps 0 dead locks. Still failing: ITO 22 overlaps (worst 0.25 m, seed 10 t 227.2, car 439 vs 12 m car_any 458, each moved 0.1 m and the guard passed both) and 16 dead locks (queue behind bus 166 standing beside the parked player car); frame 4 dead locks, guard hold 36.4 s (three-body loop on f:jf4853.8/.12; bus vs two-wheeler at f:jf4963.5). Builder: the merge junctions need a real right-of-way order, not more stand breakers. Scenarios and check:merge not run.",
+        "unblocked: Replanned 2026-12-09 (decisions.md): cut to piece 1, the guard and link skip proven at CP from the existing branch; ITO and frame moved to new tasks; attempts reset because the scope changed."
       ],
       "created": "2026-12-08T20:54:53.522Z",
       "type": "system",
