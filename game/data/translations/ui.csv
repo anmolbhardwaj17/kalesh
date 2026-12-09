@@ -1,0 +1,25 @@
+keys,en
+hud_rupee,Rs
+hud_kmh,km/h
+hud_health,Health
+hud_vehicle_health,Vehicle
+hud_time_left,Time
+hud_objective,Objective
+verb_get_in,Get in
+verb_talk,Talk
+verb_use,Use
+thing_auto,Auto
+thing_car,Car
+thing_vehicle,Vehicle
+mission_drv0,Golden street run
+mission_crs0,Course run
+goal_drv0_leave,Drive south down Netaji Subhash Marg
+goal_drv0_stop,Stop in the drop zone before the timer runs out
+goal_crs0_drive,Drive north to the first marker
+goal_crs0_stop,Stop inside the stop zone
+goal_crs0_hold,Hold still
+fail_drv0_late,The timer ran out
+fail_drv0_wrecked,The auto is wrecked
+fail_drv0_left,You left the area
+fail_crs0_late,The timer ran out
+fail_crs0_wrecked,The car is wrecked
