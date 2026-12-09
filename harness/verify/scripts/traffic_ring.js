@@ -17,7 +17,9 @@
 // slides and slideMaxM (bodies moved sideways to their heading between two checks).
 // (P2-1085) Under every rule the separation guard keeps any two bodies apart: overlapTicks must be 0; printed: guard
 // {holds, maxS, at} (steps taken back, the longest hold and who held whom).
-// params: {pin, shot, settle (s, 35), watch (s, 90), reach (m, 120)}
+// (P2-1094) params jxStandS (s, 60): a body standing that long on a junction path fails; lanesBy (a task id): the
+// guard's holds are judged on junction paths only (audit.guard jxMaxS) and the lane holds printed, not judged here.
+// params: {pin, shot, settle (s, 35), watch (s, 90), reach (m, 120), jxStandS, lanesBy}
 const S = window.__sim;
 const D = S.D;
 const P = window.__scriptParams || {};
@@ -69,7 +71,7 @@ if (!(row.movingInView.median >= 5 && row.movingInView.median <= 20)) problems.p
 const gone = Object.values(au.despawned || {}).reduce((a, b) => a + b, 0);
 if (!(au.putDown > live.target && gone > 0)) problems.push(`the ring did not turn over (put down ${au.putDown}, taken out ${gone}, target ${live.target})`);
 if (au.popIn !== 0 || au.popOut !== 0) problems.push(`agents came or went in sight (popIn ${au.popIn}, popOut ${au.popOut})`);
-if (!(live.junctionMaxS < 60)) problems.push(`an agent stood ${live.junctionMaxS} s on junction path ${live.junctionAt}`);
+if (!(live.junctionMaxS < (P.jxStandS ?? 60))) problems.push(`an agent stood ${live.junctionMaxS} s on junction path ${live.junctionAt}`);
 if (au.bad !== 0) problems.push(`${au.bad} agent ticks on pieces their mode may not use`);
 // a body inside another going its way (a rear end: the following logic) fails; two going opposite ways brushing on a
 // junction path's mouth is the lane geometry's (reported, the lane model's follow-up)
@@ -80,7 +82,10 @@ if (sameWay.length) problems.push(`bodies going the same way inside each other b
 // (P2-1085) the separation guard (game/ai/traffic_guard.gd): no two bodies inside each other at all (boxes shrunk 0.1 m
 // a side, every check), and none held still by the guard for 20 s or more (a dead lock)
 if (au.overlapTicks !== 0) problems.push(`bodies inside each other on ${au.overlapTicks} checks, worst ${au.overlapMax} m`);
-if (row.guard.maxS >= 20) problems.push(`a body held by the separation guard for ${row.guard.maxS} s (${(row.guard.at || []).join(' ')})`);
+if (P.lanesBy) {
+  S.log('holds by place', { junctionPaths: { maxS: row.guard.jxMaxS || 0, at: row.guard.jxAt || [] }, all: { maxS: row.guard.maxS, at: row.guard.at || [] }, lanes: `not judged here: ${P.lanesBy}` });
+  if ((row.guard.jxMaxS || 0) >= 20) problems.push(`a body held by the separation guard on a junction path for ${row.guard.jxMaxS} s (${(row.guard.jxAt || []).join(' ')})`);
+} else if (row.guard.maxS >= 20) problems.push(`a body held by the separation guard for ${row.guard.maxS} s (${(row.guard.at || []).join(' ')})`);
 if (au.jxSameWay !== 0) problems.push(`same-way overlaps on unsignalled junction paths: ${au.jxSameWay} checks, worst ${au.jxSameWayMax} m`);
 if (problems.length) return S.failed(problems.join('; '));
 return S.ok(row);

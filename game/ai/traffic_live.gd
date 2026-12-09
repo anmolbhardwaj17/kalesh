@@ -31,8 +31,6 @@ const BLOCK_M := 20.0
 
 ## (P2-1015) A body this long (half length, metres: a bus) stands on its piece by its axles (chord).
 const LONG_HL := 3.0
-## (P2-1015) Two bodies whose pieces lead into one piece are judged at the join within this way left, metres.
-const MERGE_LOOK_M := 30.0
 ## (P2-1015) The chord a long body stands on spans this share of its length (its axles, about): on both bumpers it cut
 ## inside a turn into the path beside (a bus 0.19 m into a car on jf4853, 65 s held), by its middle its tail swung out.
 const CHORD_K := 0.5
@@ -455,50 +453,6 @@ static func _sweep(t: Node) -> void:
 			keep.append(a)
 	t.agents = keep
 	t._dirty = true
-
-
-## (P2-1015) The room agent i has where its piece and another's lead into one piece (two junction paths, or a path
-## and the lane it joins, into one lane): the one whose front has more way left to that piece gives way, as if the other were
-## ahead of it in the lane it enters (the nearer goes on; equal, the lower index). The footprint scan saw two bodies
-## on paths that join at under 14 degrees as side by side until they touched (traffic_ring_cp: an auto and a two-wheeler
-## 0.83 m inside each other where jxn10685759184.2:0 joins s1123.1:0). INF when none.
-static func merge_room(t: Node, a: Dictionary, i: int, p: Dictionary) -> float:
-	var left := float(p.length) - float(a.s)
-	var into := _into(a, p)
-	if into == "" or left > MERGE_LOOK_M:
-		return INF
-	var best := INF
-	a["mb"] = -1
-	var ap: Vector3 = a.p
-	var agents: Array = t.agents
-	for j in agents.size():
-		var b: Dictionary = agents[j]
-		if j == i or str(b.piece) == str(a.piece) or str(b.piece) == "" or b.has("dead") or not bool(b.get("vis", false)):
-			continue
-		if ((b.p as Vector3) - ap).length_squared() > 4.0 * MERGE_LOOK_M * MERGE_LOOK_M:
-			continue
-		var q: Dictionary = t.lanes.piece(str(b.piece))
-		if q.is_empty() or _into(b, q) != into:
-			continue
-		# by the front bumpers: the footprint scan holds a body behind a long one's nose (traffic_geo _nose_room), so a
-		# car whose middle was nearer the join than a bus's waited on the bus's nose while the bus waited on it (65 s)
-		var bl := float(q.length) - float(b.s)
-		var fa := left - float(a.hl)
-		var fb := bl - float(b.hl)
-		if fb < fa or (is_equal_approx(fb, fa) and j < i):
-			var r := left - bl - float(a.hl) - float(b.hl)
-			if r < best:
-				best = r
-				a["mb"] = int(b.get("id", -1))
-	return best
-
-
-## The piece agent a goes into after p: its chosen next, else p's only next ("" when not known yet).
-static func _into(a: Dictionary, p: Dictionary) -> String:
-	if str(a.get("nxt", "")) != "":
-		return str(a.nxt)
-	var nx: Array = p.get("next", [])
-	return str(nx[0]) if nx.size() == 1 else ""
 
 
 ## (P2-1015) [position, direction] of a long body (half length LONG_HL or more) on piece p: two points CHORD_K of its

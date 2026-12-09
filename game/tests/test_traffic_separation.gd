@@ -7,8 +7,11 @@
 ## 20 s stuck take-out would else hide it: headless, every body is out of sight). Counts are printed per site. Fails on
 ## main before the guard (10 seeds x 300 s: 1434, 127 and 3892 overlap checks at CP, ITO and the frame, worst 1.43 m):
 ## the rule list alone left cut-ins, bus sweeps and crossing paths at these sites.
-## Judged at the CP arc only (P2-1085 piece 1): ITO and the frame print their counts as a report, each naming the task
-## that closes it (P2-1094, P2-1095, P2-1096), until P2-1096 judges all three again.
+## Judged at the CP arc and (P2-1094) the frame: ITO prints its counts as a report naming the tasks that close it
+## (P2-1095, P2-1096), until P2-1096 judges all three again. Dead locks and guard holds are split by place (P2-1094): on a
+## junction path (a piece of kind path, an f:jf id at the frame) or on a lane. A hold is on a junction path when the held
+## body or the one holding it stands on one; a dead lock when its root (the loop, or the body standing with nothing ahead)
+## does. At the frame the junction paths are judged and the lane counts printed, not judged here (P2-1096, the slide stop).
 ## The lanes come from the composite city's tiles (game/world/tiles_city/, gitignored): a checkout without them skips.
 extends RefCounted
 
@@ -93,7 +96,8 @@ func _soak(lanes: RefCounted, at: Vector2, stand: Dictionary, seed: int) -> Dict
 	car.global_transform = Transform3D(Basis.looking_at(Vector3(sin(stand.heading), 0.0, -cos(stand.heading)), Vector3.UP), stand.pos)
 	traffic.start({"live": true, "seed": seed, "at": [at.x, at.y]})
 	traffic.opts["at"] = Vector3(at.x, 0.0, at.y)
-	var out := {"over": 0, "worst": 0.0, "overList": [], "heldMaxS": 0.0, "agents": 0, "dead": 0, "deadList": []}
+	var out := {"over": 0, "worst": 0.0, "overList": [], "heldMaxS": 0.0, "agents": 0, "dead": 0, "deadList": [],
+		"held": {"jx": 0.0, "lane": 0.0}, "heldAt": {"jx": "", "lane": ""}, "deads": {"jx": 0, "lane": 0}, "deadLists": {"jx": [], "lane": []}}
 	var ticks := int(_soak_s() / DT)
 	var tick_us := 0
 	var look_us := 0
@@ -128,15 +132,26 @@ func _soak(lanes: RefCounted, at: Vector2, stand: Dictionary, seed: int) -> Dict
 			if (out.overList as Array).size() < 3:
 				out.overList.append("%s/%s %.2f m t %.1f on %s, %s" % [A.kind, B.kind, float(hit[2]), k * DT, A.piece, B.piece])
 		for a: Dictionary in traffic.agents:
-			out.heldMaxS = maxf(float(out.heldMaxS), float(a.get("gh", 0.0)))
+			var gh := float(a.get("gh", 0.0))
+			out.heldMaxS = maxf(float(out.heldMaxS), gh)
+			if gh > 1.0 and gh > minf(float(out.held.jx), float(out.held.lane)):
+				var hb := _by_id(traffic, int(a.get("gb", -1)))
+				var hp := "jx" if _on_path(lanes, a) or _on_path(lanes, hb) else "lane"
+				if gh > float(out.held[hp]):
+					out.held[hp] = gh
+					out.heldAt[hp] = "%s %s on %s by %s %s on %s, t %.1f" % [a.id, a.kind, a.piece, hb.get("id", a.get("gb", -1)), hb.get("kind", "-"), hb.get("piece", "-"), k * DT]
 			out.waitMax = maxf(float(out.get("waitMax", 0.0)), float(a.get("wait", 0.0)))
 			if float(a.get("wait", 0.0)) >= STAND_S and not a.has("dl"):
 				a["dl"] = true
-				var why := _stand_chain(traffic, a)
-				if why != "":
+				var ch := _stand_chain(traffic, lanes, a)
+				if str(ch.why) != "":
+					var place := "jx" if bool(ch.jx) else "lane"
 					out.dead = int(out.get("dead", 0)) + 1
-					if (out.deadList as Array).size() < 3:
-						out.deadList.append("t %.1f %s" % [k * DT, why])
+					out.deads[place] = int(out.deads[place]) + 1
+					if (out.deadList as Array).size() < 8:
+						out.deadList.append("t %.1f %s" % [k * DT, ch.why])
+					if (out.deadLists[place] as Array).size() < 8:
+						out.deadLists[place].append("t %.1f %s" % [k * DT, ch.why])
 		look_us += Time.get_ticks_usec() - u0
 	out["tickMs"] = tick_us / 1000.0 / maxf(1.0, ticks)
 	out["lookMs"] = look_us / 1000.0 / maxf(1.0, ticks)
@@ -189,22 +204,39 @@ static func _trace(traffic: Node, lanes: RefCounted, snap: Dictionary, prev: Dic
 	return traced
 
 
-## A body standing STAND_S: "" when it queues behind the player's vehicle or one nobody drives (its chain of bodies
-## ahead, a.ld from traffic_guard.gd unlock, ends there), else the chain that holds it (a dead lock: a loop of bodies
-## each waiting on the next, or one standing with nothing ahead, held by a join or a sweep rule).
-static func _stand_chain(traffic: Node, a: Dictionary) -> String:
+## True when body `a` stands on a junction path (a lane piece of kind path).
+static func _on_path(lanes: RefCounted, a: Dictionary) -> bool:
+	return not a.is_empty() and str((lanes.piece(str(a.get("piece", ""))) as Dictionary).get("kind", "")) == "path"
+
+
+static func _by_id(traffic: Node, id: int) -> Dictionary:
+	for b: Dictionary in traffic.agents:
+		if int(b.id) == id:
+			return b
+	return {}
+
+
+## A body standing STAND_S: {why, jx}. why is "" when it queues behind the player's vehicle or one nobody drives (its
+## chain of bodies ahead, a.ld from traffic_guard.gd unlock, ends there), else the chain that holds it (a dead lock: a
+## loop of bodies each waiting on the next, or one standing with nothing ahead, held by a join or a sweep rule). jx: the
+## root stands on a junction path (a loop with any body on one, or the last body of the chain on one).
+static func _stand_chain(traffic: Node, lanes: RefCounted, a: Dictionary) -> Dictionary:
 	var by_id := {}
 	for b: Dictionary in traffic.agents:
 		by_id[int(b.id)] = b
 	var chain: Array[String] = []
 	var seen := {}
 	var at: Dictionary = a
+	var loop: Array[Dictionary] = []
+	var jx := false
 	for n in 30:
 		chain.append("%s %s %s s %.1f v %.2f wait %.1f gh %.1f free %.2f by %s" % [at.id, at.kind, at.piece, float(at.s), float(at.speed), float(at.wait), float(at.get("gh", 0.0)), float(at.get("free", 0.0)), at.get("lim", "-")])
 		seen[int(at.id)] = true
+		loop.append(at)
 		var ld := int(at.get("ld", -1))
 		if ld == -2:
-			return ""
+			return {"why": "", "jx": false}
+		jx = _on_path(lanes, at)
 		if ld < 0 or not by_id.has(ld):
 			chain.append("(ld %d)" % ld)
 			break
@@ -214,14 +246,20 @@ static func _stand_chain(traffic: Node, a: Dictionary) -> String:
 			break
 		if seen.has(ld):
 			chain.append("(loop to %d)" % ld)
+			# the loop's bodies: from the one it closes on to the end of the chain
+			var from := loop.find(by_id[ld])
+			for b: Dictionary in loop.slice(maxi(0, from)):
+				jx = jx or _on_path(lanes, b)
 			break
 		at = by_id[ld]
-	return " -> ".join(chain)
+	return {"why": " -> ".join(chain), "jx": jx}
 
 
 ## One site's soak. `open_by` "" judges it (CP); else its counts are printed as a report, still open, naming the tasks
 ## that close them (P2-1085 piece 1 proves the guard at CP; ITO and the frame come back with their own tasks).
-func _site(pin_id: String, open_by := "") -> void:
+## `lanes_by` (the frame, P2-1094): overlaps judged everywhere, dead locks, holds and stands on junction paths only; the
+## lane counts printed as not judged here, naming the task that closes them.
+func _site(pin_id: String, open_by := "", lanes_by := "") -> void:
 	var only := OS.get_environment("KALESH_SOAK_SITE")
 	if only != "" and not only in pin_id:
 		t.skip("KALESH_SOAK_SITE=%s" % only)
@@ -262,6 +300,7 @@ func _site(pin_id: String, open_by := "") -> void:
 	var dead := 0
 	var dead_list: Array = []
 	var wait_max := 0.0
+	var by_place := {"jx": {"dead": 0, "held": 0.0, "at": "", "list": []}, "lane": {"dead": 0, "held": 0.0, "at": "", "list": []}}
 	var seed0 := int(OS.get_environment("KALESH_SOAK_SEED0")) if OS.get_environment("KALESH_SOAK_SEED0") != "" else 7
 	for seed in _seeds():
 		var r := _soak(lanes, at, stand, seed0 + seed)
@@ -281,9 +320,18 @@ func _site(pin_id: String, open_by := "") -> void:
 		stuck_out += int(r.stuckOut)
 		dead += int(r.dead)
 		for s2: String in r.deadList:
-			if dead_list.size() < 3:
+			if dead_list.size() < 8:
 				dead_list.append("seed %d %s" % [seed0 + seed, s2])
 		wait_max = maxf(wait_max, float(r.get("waitMax", 0.0)))
+		for place: String in ["jx", "lane"]:
+			var bp: Dictionary = by_place[place]
+			bp.dead = int(bp.dead) + int(r.deads[place])
+			if float(r.held[place]) > float(bp.held):
+				bp.held = float(r.held[place])
+				bp.at = "seed %d %s" % [seed0 + seed, r.heldAt[place]]
+			for s4: String in r.deadLists[place]:
+				if (bp.list as Array).size() < 8:
+					bp.list.append("seed %d %s" % [seed0 + seed, s4])
 		tick_ms += float(r.tickMs) / _seeds()
 		look_ms += float(r.lookMs) / _seeds()
 		for s: String in r.overList:
@@ -297,14 +345,25 @@ func _site(pin_id: String, open_by := "") -> void:
 		print("      longest hold: " + worst_hold)
 	print("      longest stand on a junction path %.1f s: %s" % [jx, jx_why])
 	print("      mutual stands unlocked %d (backs %d), longest stand %.1f s, taken out stuck %d, dead locks (stood %d s, not behind the player's vehicle) %d" % [unlocks, backs, wait_max, stuck_out, int(STAND_S), dead])
-	for s3: String in dead_list:
-		print("      dead lock: " + s3)
+	for place: String in ["jx", "lane"]:
+		var bq: Dictionary = by_place[place]
+		var note := " (not judged here: %s)" % lanes_by if place == "lane" and lanes_by != "" else ""
+		print("      by place, %s: dead locks %d, longest hold %.1f s%s%s" % ["junction paths" if place == "jx" else "lanes", int(bq.dead), float(bq.held),
+			" (%s)" % bq.at if str(bq.at) != "" else "", note])
+		for s3: String in bq.list:
+			print("        dead lock on %s: %s" % ["a junction path" if place == "jx" else "a lane", s3])
 	t.ok(most >= 10 and put > most, "%s: the ring ran (up to %d agents, %d put down)" % [pin_id, most, put])
 	if open_by != "":
 		var clean := over == 0 and held < HELD_S and dead == 0
 		print("      %s: %s, not judged here: %s" % [pin_id, "clean in this run" if clean else "OPEN (%d overlap checks, worst %.2f m, longest hold %.1f s, %d dead locks)" % [over, worst, held, dead], open_by])
 		return
 	t.ok(over == 0, "%s: no two bodies over %.2f m inside each other (%d checks did, worst %.2f m: %s)" % [pin_id, OVER_M, over, worst, list])
+	if lanes_by != "":
+		var jxp: Dictionary = by_place.jx
+		t.ok(float(jxp.held) < HELD_S, "%s: on junction paths no body held still by the guard for %d s (longest %.1f s: %s)" % [pin_id, int(HELD_S), float(jxp.held), jxp.at])
+		t.ok(jx < HELD_S, "%s: on junction paths no body standing %d s (longest %.1f s: %s)" % [pin_id, int(HELD_S), jx, jx_why])
+		t.ok(int(jxp.dead) == 0, "%s: no dead lock on a junction path (%d: %s)" % [pin_id, int(jxp.dead), jxp.list])
+		return
 	t.ok(held < HELD_S, "%s: no body held still by the guard for %d s (longest %.1f s)" % [pin_id, int(HELD_S), held])
 	t.ok(dead == 0, "%s: no dead lock (%d bodies stood %d s not queued behind the player's vehicle: %s)" % [pin_id, dead, int(STAND_S), dead_list])
 
@@ -319,7 +378,8 @@ func test_the_ring_road_at_ito_is_reported() -> void:
 	_site("ito_flyover_south", "closed by P2-1095 (the ITO long body overlap, after the P2-1093 root cause) and P2-1096 (pass or queue behind a standing vehicle)")
 
 
-## (report only) The frame Ring Road: the dead locks on merging junction paths close in P2-1094 (one right of way order
-## at every merge of junction paths).
-func test_the_frame_ring_road_is_reported() -> void:
-	_site("frame_ring_road_isbt", "closed by P2-1094 (a right of way order at merging junction paths)")
+## The frame Ring Road (judged again from P2-1094: one right of way order at every merge and crossing of junction
+## paths, traffic_way.gd, against its three body loops on f:jf4853.8 and .12).
+## Its lane stands (the slide stop in traffic_habits.gd slide(), side by side holds) are printed, closed by P2-1096.
+func test_no_overlap_on_the_frame_ring_road() -> void:
+	_site("frame_ring_road_isbt", "", "P2-1096, the lane change slide stop and side by side holds of the P2-1093 pattern")
