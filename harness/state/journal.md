@@ -3375,3 +3375,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-09 13:42 refine R-078 added from P2-1094 [car] traffic: a traffic auto stands at 0 km/h beside the player's parked car through the whole watch (lane pattern, P2-1096)
 - 2026-12-09 13:42 refine R-079 added from P2-1094 [perf] traffic: boot load 10.1 to 13.3 s at load 4 to 5.5 and ring tickMsMax 256 ms; judge in the window
 - 2026-12-09 13:42 refine R-080 added from P2-1094 [check] traffic: the order's unit tests also pass on main's code; only the soak shows before and after
+- 2026-12-09 13:43 [P2-1095] start (attempt 1): The guard checks a long body where it is drawn: no overlap at ITO
