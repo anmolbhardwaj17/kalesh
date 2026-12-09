@@ -3307,3 +3307,24 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-09 06:09 refine R-053 added from P2-1067 [3m] hud: in a tight row of autos the roof-edge Get in prompt reads as on the auto behind (shot gp_hud_prompt)
 - 2026-12-09 06:09 refine R-054 added from P2-1067 [car] hud: speed panel background barely shows over road in shadow
 - 2026-12-09 06:09 refine R-055 added from P2-1067 [perf] boot: boot about 18 to 21 s at load 2 to 6 (budget 10 s), same with the Hud removed; for the window
+- 2026-12-09 06:10 [P2-1068] start (attempt 1): Grey minimap: route line, distance readout and dynamic visibility
+- 2026-12-09 06:25 [P2-1085] failed attempt 1: Soak: ITO ok; CP 612 overlap checks worst 0.95 m (repro CP seed 12 t 113.2 piece s3885.1:0, two far bodies stepped every 8 ticks, guard leaks with or without the edge move; suspects: far step or put_down/Live._free bypassing the guard); frame 232 checks worst 0.29 m. traffic_ring_frame: two-wheeler held 95.7 s on f:jf4963.7:0 (mutual hold on merging paths). ITO scenario did not run (load 168). Next attempt: read-only root cause of the CP leak first, a dead lock measure in the soak, then scenarios one at a time with --jobs 1.
+- 2026-12-09 06:26 [P2-1085] start (attempt 2): Traffic separation invariant: no two bodies overlap, guarded in the traffic core (class fix)
+- 2026-12-09 07:15 [P2-1068] failed attempt 1: Code and unit tests done (test_minimap 9/9, with access_routes and mission_runner 19/19), but gp_minimap_route and gp_minimap_dynamic never got past the opening wait: machine loaded by the other lane's soak (sim 1.8 s in 39 s wall). The gps reach guard (gps_reach.gd, interim route south first since the station is outside the loaded ring) has not run in play. check:merge not run. Next attempt: run both scenarios with --jobs 1 and HARNESS_QUIET_LOAD=0, fix what they show, shot gp_minimap_close_golden, then check:merge.
+- 2026-12-09 07:15 [P2-1068] start (attempt 2): Grey minimap: route line, distance readout and dynamic visibility
+- 2026-12-09 07:22 [P2-1085] failed attempt 2: Attempt 2: root cause of the CP leak was the lane graph: 319 of 3467 junction next links near CP lead into a lane 6 to 90 m away (wrong way), bodies jumped up to 87 m; traffic now skips them, CP soak 0 overlaps 0 dead locks. Still failing: ITO 22 overlaps (worst 0.25 m, seed 10 t 227.2, car 439 vs 12 m car_any 458, each moved 0.1 m and the guard passed both) and 16 dead locks (queue behind bus 166 standing beside the parked player car); frame 4 dead locks, guard hold 36.4 s (three-body loop on f:jf4853.8/.12; bus vs two-wheeler at f:jf4963.5). Builder: the merge junctions need a real right-of-way order, not more stand breakers. Scenarios and check:merge not run.
+- 2026-12-09 07:27 [P2-1085] edited: title, desc, accept, type system (+2 lines)
+- 2026-12-09 07:27 [P2-1085] unblocked: Replanned 2026-12-09 (decisions.md): cut to piece 1, the guard and link skip proven at CP from the existing branch; ITO and frame moved to new tasks; attempts reset because the scope changed.
+- 2026-12-09 07:27 added 5 tasks: P2-1093, P2-1094, P2-1095, P2-1096, P2-1097
+- 2026-12-09 07:27 [P2-1093] tagged: lane world, look auto
+- 2026-12-09 07:27 [P2-1094] tagged: lane world, look auto
+- 2026-12-09 07:27 [P2-1095] tagged: lane world, look auto
+- 2026-12-09 07:27 [P2-1096] tagged: lane world, look auto
+- 2026-12-09 07:27 [P2-1097] tagged: lane world, look auto
+- 2026-12-09 07:27 [P2-1086] deps now: P2-1085, P2-1094, P2-1096
+- 2026-12-09 07:27 order set: P2-1085, P2-1093, P2-1094, P2-1095, P2-1096, P2-1086, P2-1097
+- 2026-12-09 07:28 refine R-056 added [check] bake: The lane bake writes wrong-way junction next links (a path into a lane whose end, not start, meets it, 6 to 90 m gaps). The reader drops or retargets them (P2-1097); fix the link step in the bake at the next lane rebake, the road lock allowing (from P2-1085)
+- 2026-12-09 07:28 [P2-1096] tagged: lane world, look false
+- 2026-12-09 07:28 [P2-1085] start (attempt 1): Traffic separation guard and the wrong-way link skip, proven at the CP arc (separation class, piece 1)
+- 2026-12-09 08:21 replan RP-188 from note mmxfj7wgi: applied: heavySlots 1 in kit.config.json (main 637681e3c), decisions.md entry
+- 2026-12-09 08:21 mentor message mmxfj7wgi handled (triage direction): We do not. Heavy lock is now one slot: one Godot on the machine at a time, the two builders take turns on game runs.

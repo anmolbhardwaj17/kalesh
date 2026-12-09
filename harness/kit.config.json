@@ -51,5 +51,6 @@
     "runs": 3,
     "noiseBand": 0.1,
     "maxLoad": 4
-  }
+  },
+  "heavySlots": 1
 }

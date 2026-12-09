@@ -668,6 +668,18 @@
       "what": "boot about 18 to 21 s at load 2 to 6 (budget 10 s), same with the Hud removed; for the window",
       "from": "P2-1067",
       "state": "open"
+    },
+    {
+      "id": "R-056",
+      "date": "2026-12-09",
+      "source": "self",
+      "system": "bake",
+      "class": "",
+      "sev": "check",
+      "where": "lane graph round the CP arc (319 of 3467 junction links)",
+      "what": "The lane bake writes wrong-way junction next links (a path into a lane whose end, not start, meets it, 6 to 90 m gaps). The reader drops or retargets them (P2-1097); fix the link step in the bake at the next lane rebake, the road lock allowing",
+      "from": "P2-1085",
+      "state": "open"
     }
   ],
   "notes": [
