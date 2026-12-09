@@ -2,7 +2,7 @@
 
 Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows: 64 (open 62, closed 2). Open by sev: car 15, 10m 15, 3m 7, perf 10, check 15.
+Rows: 67 (open 65, closed 2). Open by sev: car 16, 10m 15, 3m 7, perf 10, check 17.
 
 ## How to use it
 
@@ -19,8 +19,8 @@ None: no system has 2 open rows of one class.
 
 ## Open rows by system
 
+- missions: 6 (10m 2, check 4)
 - hud: 4 (car 2, 10m 1, 3m 1)
-- missions: 4 (10m 2, check 2)
 - backdrop band: 3 (car 2, perf 1)
 - boot: 3 (perf 2, check 1)
 - harness: 3 (check 3)
@@ -33,6 +33,7 @@ None: no system has 2 open rows of one class.
 - traffic: 2 (10m 1, perf 1)
 - traffic ring: 2 (car 1, perf 1)
 - bake: 1 (check 1)
+- cards: 1 (car 1)
 - CP kit: 1 (10m 1)
 - debug: 1 (check 1)
 - economy: 1 (10m 1)
@@ -60,7 +61,7 @@ None: no system has 2 open rows of one class.
 - wires (Blender): 1 (10m 1)
 - Yamuna: 1 (10m 1)
 
-## Open rows (62)
+## Open rows (65)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
@@ -126,6 +127,9 @@ None: no system has 2 open rows of one class.
 | R-062 | 12-09 | self | gps | - | perf | reroute | reroute up to 122.9 ms under load 6 to 10, every 5 s; judge in the window | P2-1068 |
 | R-063 | 12-09 | self | hud | - | car | minimap | readout pill on the top edge covers the objective blip when the blip is clamped to the top edge | P2-1068 |
 | R-064 | 12-09 | self | render | - | check | fly_mode on main | fly_mode fails on main 5de5dd698 without any task change: 5640 console errors 'Too many instances using shader instance variables' (material_storage.cpp:2031, the instance uniform budget, see knowledge_archive rendering-and-look) and 550 to 620 ms frames while flying; makes check:merge red for any change in the fly area (seen on P2-1069) | P2-1069 |
+| R-065 | 12-09 | self | cards | - | car | pass card | the centre panel covers the auto in the freeze frame; filmi look (poster type, stamps, colour) is the look pass | P2-1069 |
+| R-066 | 12-09 | self | missions | - | check | DRV0 | its checkpoint is its last objective so it never offers Skip; the 3-fail check runs on the DRV0T drill | P2-1069 |
+| R-067 | 12-09 | self | missions | - | check | scenarios | gp_mission_drv0, gp_mission_retry and gp_hud_frame not rerun after cards started holding the sim on pass and fail | P2-1069 |
 
 ## Closed rows (2)
 
