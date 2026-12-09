@@ -7,8 +7,8 @@
 ## 20 s stuck take-out would else hide it: headless, every body is out of sight). Counts are printed per site. Fails on
 ## main before the guard (10 seeds x 300 s: 1434, 127 and 3892 overlap checks at CP, ITO and the frame, worst 1.43 m):
 ## the rule list alone left cut-ins, bus sweeps and crossing paths at these sites.
-## Judged at the CP arc and (P2-1094) the frame: ITO prints its counts as a report naming the tasks that close it
-## (P2-1095, P2-1096), until P2-1096 judges all three again. Dead locks and guard holds are split by place (P2-1094): on a
+## Judged at the CP arc and (P2-1094) the frame; at ITO (P2-1095) the overlaps are judged and its dead locks and holds
+## printed as a report naming the task that closes them (P2-1096), until P2-1096 judges all three again. Dead locks and guard holds are split by place (P2-1094): on a
 ## junction path (a piece of kind path, an f:jf id at the frame) or on a lane. A hold is on a junction path when the held
 ## body or the one holding it stands on one; a dead lock when its root (the loop, or the body standing with nothing ahead)
 ## does. At the frame the junction paths are judged and the lane counts printed, not judged here (P2-1096, the slide stop).
@@ -259,7 +259,8 @@ static func _stand_chain(traffic: Node, lanes: RefCounted, a: Dictionary) -> Dic
 ## that close them (P2-1085 piece 1 proves the guard at CP; ITO and the frame come back with their own tasks).
 ## `lanes_by` (the frame, P2-1094): overlaps judged everywhere, dead locks, holds and stands on junction paths only; the
 ## lane counts printed as not judged here, naming the task that closes them.
-func _site(pin_id: String, open_by := "", lanes_by := "") -> void:
+## `holds_by` (ITO, P2-1095): overlaps judged, dead locks and guard holds printed as not judged here, naming that task.
+func _site(pin_id: String, open_by := "", lanes_by := "", holds_by := "") -> void:
 	var only := OS.get_environment("KALESH_SOAK_SITE")
 	if only != "" and not only in pin_id:
 		t.skip("KALESH_SOAK_SITE=%s" % only)
@@ -358,6 +359,9 @@ func _site(pin_id: String, open_by := "", lanes_by := "") -> void:
 		print("      %s: %s, not judged here: %s" % [pin_id, "clean in this run" if clean else "OPEN (%d overlap checks, worst %.2f m, longest hold %.1f s, %d dead locks)" % [over, worst, held, dead], open_by])
 		return
 	t.ok(over == 0, "%s: no two bodies over %.2f m inside each other (%d checks did, worst %.2f m: %s)" % [pin_id, OVER_M, over, worst, list])
+	if holds_by != "":
+		print("      %s: dead locks and holds not judged here: %s (longest hold %.1f s, %d dead locks)" % [pin_id, holds_by, held, dead])
+		return
 	if lanes_by != "":
 		var jxp: Dictionary = by_place.jx
 		t.ok(float(jxp.held) < HELD_S, "%s: on junction paths no body held still by the guard for %d s (longest %.1f s: %s)" % [pin_id, int(HELD_S), float(jxp.held), jxp.at])
@@ -372,10 +376,11 @@ func test_no_overlap_at_the_cp_arc() -> void:
 	_site("cp_inner_circle")
 
 
-## (report only) ITO: the long body overlap and the queue beside the player's parked car close in P2-1095 (after the
-## P2-1093 root cause) and P2-1096 (pass or queue behind a standing vehicle).
-func test_the_ring_road_at_ito_is_reported() -> void:
-	_site("ito_flyover_south", "closed by P2-1095 (the ITO long body overlap, after the P2-1093 root cause) and P2-1096 (pass or queue behind a standing vehicle)")
+## ITO: overlaps judged from P2-1095 (a long body put down where it is drawn, traffic_live.gd put(): the 22 overlap
+## checks of 10 seeds were one 12 m car_any put down 0.25 m inside a car, P2-1093); its dead locks and holds (the queue
+## beside the player's parked car) are printed, closed by P2-1096 (pass or queue behind a standing vehicle).
+func test_no_overlap_at_ito() -> void:
+	_site("ito_flyover_south", "", "", "P2-1096 (pass or queue behind a standing vehicle)")
 
 
 ## The frame Ring Road (judged again from P2-1094: one right of way order at every merge and crossing of junction

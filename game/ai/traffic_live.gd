@@ -297,11 +297,15 @@ static func put(t: Node, ls: Dictionary, c: Dictionary, focus: Vector3) -> bool:
 		a.piece = str(p.id)
 		a.s = s0
 		a.speed = float(k.get("speed", 8.0)) * float(a.v0) * 0.6
-		if not _free(t, a, p):
-			t.audit.spawnRetries = int(t.audit.get("spawnRetries", 0)) + 1
-			continue
+		# (P2-1095) the body first: its model sets its real size (car_any can draw a 12 m model, hw 1.47 against the
+		# kind's 0.87), and the spot is judged where that body is drawn, as the zone's spawn() does
 		t.body(a, Buildings.kit_of_tile(p.get("tile")))
 		t.place(a, p)
+		if not _free(t, a):
+			t.audit.spawnRetries = int(t.audit.get("spawnRetries", 0)) + 1
+			a.vis = false
+			t._shelve(a)
+			continue
 		(a.node as Node3D).visible = true
 		t.agents.append(a)
 		t._dirty = true
@@ -430,17 +434,20 @@ static func _refresh(t: Node, ls: Dictionary, c: Dictionary, focus: Vector3) -> 
 	ls.target = target_of(c, list)
 
 
-## The new agent's spot on piece p is free: no body inside its footprint lengthened by the following gap and its speed.
-static func _free(t: Node, a: Dictionary, p: Dictionary) -> bool:
-	var fr := TG.frame(p, float(a.s), float(a.hw), TG.keeps_left(t.lanes, p))
-	var f: Vector3 = fr[1]
+## The new agent's spot is free: no body inside its footprint as drawn (a.dp, a.hd, its body's real half length and
+## width; a long body on its chord) lengthened by the following gap and its speed, and 0.15 m wider a side. Call it
+## after t.body() and t.place() (P2-1095: judged with the kind's default size a 12 m body went down 0.25 m inside a car).
+static func _free(t: Node, a: Dictionary) -> bool:
+	var at: Vector3 = a.get("dp", a.p)
+	var f: Vector3 = a.get("hd", a.f)
 	f.y = 0.0
 	f = f.normalized() if f.length_squared() > 1e-6 else Vector3.FORWARD
-	var at: Vector3 = fr[0]
 	var me := {"p": at, "f": f, "l": Vector3(f.z, 0.0, -f.x), "hl": float(a.hl) + GAP_M + float(a.speed) * 0.6, "hw": float(a.hw) + 0.15}
 	# the tick's bodies (the player's among them) and the agents put down since (not in them yet)
 	for b: Dictionary in (t.bodies as Array) + (t.agents as Array):
-		if bool(b.get("vis", true)) and absf((b.p as Vector3).y - at.y) < 3.0 and ((b.p as Vector3) - at).length() < 40.0 and TG.box_overlap(me, b, 0.0) > 0.0:
+		if is_same(b, a) or not bool(b.get("vis", true)) or b.has("dead"):
+			continue
+		if absf((b.p as Vector3).y - at.y) < 3.0 and ((b.p as Vector3) - at).length() < 40.0 and TG.box_overlap(me, b, 0.0) > 0.0:
 			return false
 	return true
 
