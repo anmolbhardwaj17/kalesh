@@ -3332,3 +3332,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-09 08:57 refine R-057 added from P2-1085 [perf] traffic: the guard costs about 0.17 ms a tick in the soak (0.63 vs 0.46 ms); in game 1.9 ms mean at load 11; judge in the window
 - 2026-12-09 08:57 refine R-058 added from P2-1085 [check] harness: traffic_ring_cp and golden_pd01_pass stall at about 0.06x sim speed under GPU contention (fence timeouts) and pass alone; the smoke needs a sim speed guard or a retry rule
 - 2026-12-09 08:57 refine R-059 added from P2-1085 [10m] traffic: a two-wheeler stands beside the player's stopped auto through the whole watch (P2-1096 class)
+- 2026-12-09 08:58 [P2-1093] start (attempt 1): ITO traffic faults root cause, read only: the long body overlap and the bus stand beside the player's car
