@@ -61,7 +61,7 @@ GTA VI came out on 19 Nov 2026 (PS5 and Xbox Series X|S). The sources below are 
 
 | Item | What it does | Source (date, how sure) | We take | We avoid |
 |---|---|---|---|---|
-| Bars that hide | Health, stamina and Focus bars top left. With no threat near they vanish and only the minimap stays. | allthings.how Extended Look (30 Aug 2026, pre-launch footage); gamer.org (6 Oct 2026, pre-launch) | Vitals hidden when full and calm, back at once on damage or a threat (HUD.md already says so). | Moving vitals top left, away from the minimap: we keep them under the minimap (one place to look, HUD.md). A third bar (stamina) in the slice. |
+| Bars that hide | Health, stamina and Focus bars top left. With no threat near they vanish and only the minimap stays. | allthings.how Extended Look (30 Aug 2026, pre-launch footage); gamer.org (6 Oct 2026, pre-launch) | Vitals hidden when full and calm, back at once on damage or a threat (HUD.md already says so). | A third bar (stamina) in the slice. (Was: keep vitals under the minimap. Changed by RP-191, 2026-12-10: vitals move top left as GTA VI does.) |
 | Contextual HUD presets | A "Fading" HUD that draws only what the moment needs, and a "Classic" setting that keeps the minimap on. | gamer.org (6 Oct 2026, reported, not all confirmed); ofzenandcomputing (20 Nov 2026, post-launch guide) | One setting per element: Dynamic (default), On, Off. | A HUD that hides so much the player feels lost (post-launch players complained the map vanished in interiors). |
 | Weapon and wanted top right | Ammo above the weapon silhouette; wanted stars with a row of police unit icons under them (officer, car, helicopter). | allthings.how (30 Aug 2026, pre-launch) | Already in HUD.md (weapon card; police response row, RELEASE). Not in this track. | Stars: we keep Lal Batti beacons (owner Q5). |
 | "What police know" icons | Red circle icons under the stars: seen on CCTV, face known, clothes known, car flagged. | allthings.how (30 Aug 2026); gamer.org (6 Oct 2026) | Nothing now. A LATER idea for the wanted system, logged here only. | Building it in the slice: a whole system. |
@@ -77,7 +77,7 @@ GTA VI came out on 19 Nov 2026 (PS5 and Xbox Series X|S). The sources below are 
 | Route line with distance | GPS route drawn on the minimap with a live distance that counts down. | allthings.how (30 Aug 2026); beebom waypoints (19 Nov 2026, post-launch) | Route line (marigold to the objective, white to a player waypoint, as HUD.md) plus a distance readout on the minimap edge. | Its colour. A route line as the only guide: we keep the road chevrons too (owner Q2 A). |
 | Dynamic visibility | Minimap off on foot by default; shown while driving, on missions and when an objective is marked; a button calls it up. | ofzenandcomputing navigation (20 Nov 2026, post-launch guide) | Default Dynamic: shown in a vehicle, on a mission or with a target; on foot, calm and with no target it hides after 8 s; a peek key shows it for 5 s. | Hiding it in a mission or a chase. |
 | Search tint | During a police search the minimap tints red to show the search area. | allthings.how (30 Aug 2026); gamer.org (6 Oct 2026) | For the wanted HUD later: tint the minimap during a search, in place of HUD.md's red and blue rim. A refine row, not in this track. | Red as the only cue: the search circle and the beacon blink stay. |
-| Compass strip | An optional strip at the top shows nearby markers and police. | ofzenandcomputing navigation (20 Nov 2026) | Nothing now (our turn card does that job later). | A second navigation widget in the slice. |
+| Compass strip | An optional strip at the top shows nearby markers and police. | ofzenandcomputing navigation (20 Nov 2026) | A thin compass strip top centre with markers, Off, Dynamic, On (RP-191, P2-1101; was "nothing now"). | Its colours; the police tint waits for the wanted HUD. |
 | Missions as goals, not paths | A review saw the game accept another route in a chase (a boat in place of a bike) and change the objective on the fly. | Kotaku review (18 Nov 2026) | Objectives are goals ("lose them", "reach the station"). The route is advice: leaving it never fails a mission; it reroutes. | A fail for leaving the suggested route. |
 
 ### 5.3 Mission helpers
@@ -93,7 +93,7 @@ GTA VI came out on 19 Nov 2026 (PS5 and Xbox Series X|S). The sources below are 
 | Item | What it does | Source (date, how sure) | We take | We avoid |
 |---|---|---|---|---|
 | Zoom, filters, legend | Full map from the pause menu with zoom, a map index of icon categories, and a filter that shows one category only. | ofzenandcomputing map (24 Nov 2026); gtabase and search summaries (Nov 2026) | Zoom (3 steps) and pan with limits; a legend whose rows are filters, with "only this" on each. | Map rotation (our map is always north up, TECH.md coordinate rule). 36 categories: the slice has at most 6. |
-| Waypoint anywhere | Move the cursor anywhere and set a destination; the minimap route follows. Personal markers with a name. | beebom waypoints (19 Nov 2026); ofzenandcomputing map (24 Nov 2026) | Click anywhere to set a waypoint; click it again to clear. A "route to next mission" button as the quick choice. | Named personal markers (LATER). |
+| Waypoint anywhere | Move the cursor anywhere and set a destination; the minimap route follows. Personal markers with a name. | beebom waypoints (19 Nov 2026); ofzenandcomputing map (24 Nov 2026) | Click anywhere to set a waypoint; click it again to clear. A "route to next mission" button as the quick choice. | Nothing more (named personal markers came in with RP-191, P2-1102, up to 5). |
 | Quick destination without the map | A quick select on the pad picks a destination without opening the full map. | search summaries of post-launch guides (Nov 2026, unconfirmed controls) | The "route to next mission" button on the map screen only, for now. | A second radial menu in the slice. |
 | Fog of the unexplored | Unvisited areas stay black until travelled. | ofzenandcomputing map (24 Nov 2026) | Nothing. | Fog: our closed districts are shown as unopened with a story reason, never hidden (GAME.md "Progression and economy"). |
 
@@ -107,7 +107,7 @@ None of these touch the owner's six answers. Each is a note for the owner, built
 5. **Fail card** adds Restart mission and Skip checkpoint (after 3 fails); the **pause menu** gets a mission panel. GAME.md "Mission system" gets one line when the orchestrator applies this plan (a decisions.md entry quoting the owner's GTA VI direction).
 6. **Search tint** of the whole minimap in place of the rim: a refine row for the wanted HUD task (not this track).
 7. **Map screen** gains category filters with "only this" and a "route to next mission" button.
-Kept as HUD.md says: vitals under the minimap, marigold route, north up map screen, text cards queued and never over a mission card.
+Kept as HUD.md says: marigold route, north up map screen, text cards queued and never over a mission card. Vitals moved top left (RP-191, 2026-12-10); the full set of RP-191 changes is in harness/design/HUD_GTA6_REFERENCE.md and decisions.md 2026-12-10.
 
 ### 5.6 Sources
 
@@ -150,6 +150,22 @@ One builder run is about 90 minutes; about 1.5 runs a day with checks.
 | 12 to 13 | GP-14 M02 and the slice in one sitting |
 
 Fail rule: one round. A second fail goes to the planner, who cuts it smaller. Leftovers are refine rows, never new tasks.
+
+**HUD rework order (RP-191, 2026-12-10).** The owner asked for a proper GTA VI reference (harness/design/HUD_GTA6_REFERENCE.md, signed 2026-12-10). The gameplay lane now runs, after GP-10:
+
+| Order | Task | What |
+|---|---|---|
+| 1 | P2-1073 (GP-10) | Mission givers (in flight) |
+| 2 | P2-1098 | HUD words: hints, compass marks, map place cards (content-writer) |
+| 3 | P2-1099 | HUD corner layout with one motion module, nothing pops (vitals top left) |
+| 4 | P2-1100 | Bottom right control hints that teach the controls |
+| 5 | P2-1101 | Compass strip top centre, minimap fixes, one-key minimise (H) |
+| 6 | P2-1102 | Map screen for exploring: place cards, named markers, from the pause menu |
+| 7 | P2-1074 (GP-11) | Passengers |
+| 8 | P2-1075 (GP-12) | Chaser |
+| 9 | P2-1076 (GP-13) | M01, now waits on P2-1099 to P2-1102 so it is built on the new HUD |
+| 10 | P2-1077 (GP-14) | M02 and the slice in one sitting |
+| 11 | P2-1103 | HUD settings page in the pause menu (per group Off, Dynamic, On) |
 
 ## 8. Mode line draft for the project rules
 
