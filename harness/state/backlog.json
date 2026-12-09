@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-09T03:47:52.979Z",
+  "updated": "2026-12-09T03:48:35.979Z",
   "phases": [
     {
       "id": "P0",
@@ -39146,14 +39146,17 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-12-09T01:57:30.792Z",
       "type": "audit",
       "lane": "world",
       "order": 20,
-      "started": "2026-12-09T03:28:30.794Z"
+      "started": "2026-12-09T03:28:30.794Z",
+      "done": "2026-12-09T03:48:35.959Z",
+      "summary": "Root causes named with per tick traces: A, traffic_live.gd put() runs _free before t.body() so a 12 m car_any is spawned 0.25 m inside a car (all 22 overlaps, seed 10); B, traffic_habits.gd slide with traffic_geo.gd side_free counts the parked player car the bus is pulling away from, the bus is held for good with wait reset and no blocker named (16 dead locks, seed 11); the bus should pass. Notes with repros under 2 min and fix plans on P2-1095 and P2-1096; game/ diff empty; two knowledge lines",
+      "commit": "8752bee3a"
     },
     {
       "id": "P2-1094",
