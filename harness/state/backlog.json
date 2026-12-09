@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-09T14:50:42.599Z",
+  "updated": "2026-12-09T14:57:41.819Z",
   "phases": [
     {
       "id": "P0",
@@ -38638,7 +38638,9 @@
       "kind": "feature",
       "status": "doing",
       "attempts": 1,
-      "notes": [],
+      "notes": [
+        "Paused on owner order 2026-12-09 (Blender load). Builder stopped after: unit tests pass. Left: gp_giver_talk, gp_giver_phone, gp_giver_cop with shots read, check:merge. Any uncommitted builder edits are in the lane2 working tree."
+      ],
       "created": "2026-12-08T20:42:37.784Z",
       "model": "opus",
       "type": "system",
