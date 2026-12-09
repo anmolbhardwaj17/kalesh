@@ -6,6 +6,8 @@
 ## The HUD's string commands (P2-1067; hud(true|false) stays in debug_server.gd):
 ##   hud('info')            every element of the grey HUD (game/ui/hud/hud.gd info())
 ##   hud('demo', opts)      feeds the HUD as mission events and a balance change would, display only
+##   hud('minimap', opts)   the minimap element; opts {visibility: dynamic|on|off} sets the setting as the settings
+##                          menu will (P2-1068)
 extends Node
 
 
@@ -47,4 +49,9 @@ func _hud(a: Array) -> Dictionary:
 			if not (opts is Dictionary):
 				return {"ok": false, "error": "hud('demo', opts): opts must be an object {title, goal, clear, timer, money, health, healthS}"}
 			return {"ok": true, "result": hud.demo(opts)}
-	return {"ok": false, "error": "hud(cmd): cmd is info or demo, or hud(true|false) (got '%s')" % cmd}
+		"minimap":
+			var mo: Variant = a[1] if a.size() > 1 else {}
+			if mo is Dictionary and (mo as Dictionary).has("visibility") and not hud.minimap.model.set_visibility(str(mo.visibility)):
+				return {"ok": false, "error": "hud('minimap', {visibility}): dynamic, on or off (got %s)" % mo.visibility}
+			return {"ok": true, "result": hud.info().elements.minimap}
+	return {"ok": false, "error": "hud(cmd): cmd is info, demo or minimap, or hud(true|false) (got '%s')" % cmd}

@@ -6,24 +6,35 @@
 ## REROUTE_S. Drawn as the road ribbon stand-in: marigold chevrons on the lane to take, from 8 m to 200 m ahead,
 ## fading at both ends (the full ribbon with scrolling chevrons, the minimap line and the turn card are HUD work).
 ## Nothing is drawn while no target is set (missions set it later; the debug hook gps() now). Steps on the sim tick.
+## P2-1068: a target has a kind, `objective` (a mission marker, marigold) or `waypoint` (a player's own, white); the
+## minimap (game/ui/hud/minimap.gd) draws the same route in the same colour. info().ribbon lists the chevrons drawn.
 extends Node3D
 
 const LaneRouter := preload("res://ai/lane_router.gd")
+const Reach := preload("res://ui/gps_reach.gd")
 ## Sim seconds between checks of the player against the route.
 const CHECK_S := 0.25
 ## Off the line by more than this (in plan), the route is found again.
 const STRAY_M := 20.0
 const REROUTE_S := 5.0
+## A target farther than this from every lane point the player can reach gets an interim route (gps_reach.gd).
+const REACHED_M := 150.0
 ## The ribbon: chevrons every STEP_M from AHEAD_M to RANGE_M ahead of the player, HUD.md objective marigold.
 const AHEAD_M := 8.0
 const RANGE_M := 200.0
 const STEP_M := 6.0
 const LIFT_M := 0.06
 const COLOR := Color("#ffb224")
+const WAYPOINT_COLOR := Color(0.97, 0.97, 0.95)
+const KINDS := ["objective", "waypoint"]
 
 var lanes: RefCounted
 var router: RefCounted
 var target := Vector3.INF
+## objective or waypoint (P2-1068).
+var kind := "objective"
+## The chevron centres drawn now (world metres), in route order.
+var ribbon := PackedVector3Array()
 ## The current route (LaneRouter.route_to), {} without a target.
 var route := {}
 var mode := ""
@@ -32,6 +43,8 @@ var _acc := 0.0
 var _since := 0.0
 ## Metres along the route to the point nearest the player (set by _off_route).
 var _along := 0.0
+## Milliseconds the last reroute took (the cost line, printed with the load).
+var reroute_ms := 0.0
 var _ribbon: MeshInstance3D
 var _mat: StandardMaterial3D
 
@@ -58,8 +71,9 @@ func _ready() -> void:
 
 
 ## Sets the target (world metres) and routes to it now. Answers info().
-func set_target(to: Vector3) -> Dictionary:
+func set_target(to: Vector3, of_kind := "objective") -> Dictionary:
 	target = to
+	kind = of_kind if of_kind in KINDS else "objective"
 	_reroute()
 	return info()
 
@@ -67,6 +81,7 @@ func set_target(to: Vector3) -> Dictionary:
 func clear() -> void:
 	target = Vector3.INF
 	route = {}
+	ribbon = PackedVector3Array()
 	_ribbon.mesh = null
 
 
@@ -78,8 +93,11 @@ func plan(from: Vector3, to: Vector3, for_mode: String, heading := NAN) -> Dicti
 ## {on, target, mode, reroutes, route: {ok, mode, pieces, lengthM, clipped, end, endPiece, targetPiece, targetModes,
 ## allUsable, closedToCars, reason, points}}
 func info() -> Dictionary:
+	var rib := []
+	for q in ribbon:
+		rib.append([snappedf(q.x, 0.01), snappedf(q.z, 0.01)])
 	return {"on": target != Vector3.INF, "target": null if target == Vector3.INF else [target.x, target.y, target.z],
-		"mode": mode, "reroutes": reroutes, "route": _public(route) if not route.is_empty() else null}
+		"kind": kind, "mode": mode, "reroutes": reroutes, "rerouteMs": snappedf(reroute_ms, 0.01), "route": _public(route) if not route.is_empty() else null, "ribbon": rib}
 
 
 func _public(r: Dictionary) -> Dictionary:
@@ -93,7 +111,9 @@ func _public(r: Dictionary) -> Dictionary:
 		all_ok = all_ok and LaneRouter.usable(p, r.mode)
 		closed += 0 if "car" in (p.get("modes", []) as Array) else 1
 	var e: Vector3 = r.end
+	var to_target := Vector2(target.x - e.x, target.z - e.z).length() if target != Vector3.INF else 0.0
 	return {"ok": r.ok, "mode": r.mode, "pieces": Array(r.ids), "lengthM": r.lengthM, "clipped": r.clipped,
+		"interim": bool(r.get("interim", false)), "endToTargetM": snappedf(to_target, 0.1),
 		"end": [e.x, e.y, e.z], "endPiece": r.endPiece, "targetPiece": r.targetPiece, "targetModes": r.targetModes,
 		"allUsable": all_ok, "closedToCars": closed, "reason": r.reason, "points": pts}
 
@@ -110,7 +130,8 @@ func _tick(dt: float) -> void:
 	if p == null:
 		return
 	var m := LaneRouter.mode_of_player(p)
-	if m != mode or route.is_empty() or not route.ok or _since >= REROUTE_S or _off_route(_player_pos(p)) > STRAY_M:
+	# a failed route is tried again only every REROUTE_S (a search that fails settles the whole loaded graph, P2-1068)
+	if m != mode or route.is_empty() or _since >= REROUTE_S or (route.ok and _off_route(_player_pos(p)) > STRAY_M):
 		_reroute()
 	else:
 		_draw(_player_pos(p))
@@ -120,10 +141,23 @@ func _reroute() -> void:
 	var p := get_tree().get_first_node_in_group("player") as Node3D
 	if p == null or target == Vector3.INF:
 		return
+	var t0 := Time.get_ticks_usec()
 	mode = LaneRouter.mode_of_player(p)
 	var heading: float = float(p.get("heading")) if mode != "foot" and "heading" in p else NAN
-	route = router.route_to(_player_pos(p), target, mode, heading)
+	var at := _player_pos(p)
+	# what the loaded lanes reach (gps_reach.gd): a target they do not reach gets the route to the reached point nearest
+	# it (`interim`), so the router never searches toward a place it cannot reach (P2-1068)
+	var reach := Reach.toward(lanes, at, target, mode, heading)
+	if reach.ok and reach.done and float(reach.bestM) > REACHED_M:
+		route = router.route_to(at, reach.best, mode, heading)
+		route["interim"] = route.ok
+		if route.ok:
+			route.reason = "the loaded lanes do not reach the target yet: the route goes to the reached point nearest it"
+	else:
+		route = router.route_to(at, target, mode, heading)
+		route["interim"] = false
 	reroutes += 1
+	reroute_ms = (Time.get_ticks_usec() - t0) / 1000.0
 	_since = 0.0
 	_draw(_player_pos(p))
 
@@ -156,10 +190,12 @@ func _off_route(at: Vector3) -> float:
 ## The ribbon stand-in: one chevron (two quads in a V pointing along the route) every STEP_M.
 func _draw(at: Vector3) -> void:
 	var pts: PackedVector3Array = route.get("points", PackedVector3Array())
+	ribbon = PackedVector3Array()
 	if pts.size() < 2:
 		_ribbon.mesh = null
 		return
 	_off_route(at)
+	var base := WAYPOINT_COLOR if kind == "waypoint" else COLOR
 	var verts := PackedVector3Array()
 	var cols := PackedColorArray()
 	var run := 0.0
@@ -173,7 +209,8 @@ func _draw(at: Vector3) -> void:
 		while next_d <= run + seg and next_d <= end_d:
 			var q := pts[i].lerp(pts[i + 1], (next_d - run) / seg)
 			var fade := clampf((next_d - _along - AHEAD_M + 4.0) / 12.0, 0.0, 1.0) * clampf((end_d - next_d) / 60.0, 0.0, 1.0)
-			_chevron(verts, cols, q + Vector3.UP * LIFT_M, dir, Color(COLOR, 0.92 * fade))
+			_chevron(verts, cols, q + Vector3.UP * LIFT_M, dir, Color(base, 0.92 * fade))
+			ribbon.append(q)
 			next_d += STEP_M
 		run += seg
 		if next_d > end_d:

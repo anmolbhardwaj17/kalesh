@@ -9,7 +9,7 @@
 ##           | beside {piece, at}  (P2-576: the loaded lane pieces beside a piece that traffic could move over to)
 ##           | why {id}  (P2-790: why agent id does or does not move over to the lane beside it now; read only)
 ##           | seen {reach, kinds, ring_km, parked, dressing}  (P2-432: what the camera sees, game/debug/sight_probe.gd)
-##   gps set {to: [x, y, z] or [x, z]} | clear | info | plan {from: [x, y, z], to: [x, y, z], mode, heading}
+##   gps set {to: [x, y, z] or [x, z], kind: objective (default) or waypoint (P2-1068)} | clear | info | plan {from: [x, y, z], to: [x, y, z], mode, heading}
 extends Node
 
 const LifeProbe := preload("res://debug/life_probe.gd")
@@ -70,7 +70,7 @@ func hook(method: String, a: Array) -> Dictionary:
 			var to: Variant = _vec(o.get("to"))
 			if to == null:
 				return {"ok": false, "error": "gps('set', {to}): to must be [x, z] or [x, y, z]"}
-			return {"ok": true, "result": city.gps.set_target(to)}
+			return {"ok": true, "result": city.gps.set_target(to, str(o.get("kind", "objective")))}
 		"clear":
 			city.gps.clear()
 			return {"ok": true, "result": city.gps.info()}
