@@ -2,7 +2,7 @@
 
 Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows: 55 (open 53, closed 2). Open by sev: car 13, 10m 14, 3m 7, perf 8, check 11.
+Rows: 56 (open 54, closed 2). Open by sev: car 13, 10m 14, 3m 7, perf 8, check 12.
 
 ## How to use it
 
@@ -29,6 +29,7 @@ None: no system has 2 open rows of one class.
 - golden traffic: 2 (perf 1, check 1)
 - HUD look pass: 2 (10m 2)
 - traffic ring: 2 (car 1, perf 1)
+- bake: 1 (check 1)
 - CP kit: 1 (10m 1)
 - debug: 1 (check 1)
 - economy: 1 (10m 1)
@@ -56,7 +57,7 @@ None: no system has 2 open rows of one class.
 - wires (Blender): 1 (10m 1)
 - Yamuna: 1 (10m 1)
 
-## Open rows (53)
+## Open rows (54)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
@@ -113,6 +114,7 @@ None: no system has 2 open rows of one class.
 | R-053 | 12-09 | self | hud | - | 3m | prompt | in a tight row of autos the roof-edge Get in prompt reads as on the auto behind (shot gp_hud_prompt) | P2-1067 |
 | R-054 | 12-09 | self | hud | - | car | speed | speed panel background barely shows over road in shadow | P2-1067 |
 | R-055 | 12-09 | self | boot | - | perf | main | boot about 18 to 21 s at load 2 to 6 (budget 10 s), same with the Hud removed; for the window | P2-1067 |
+| R-056 | 12-09 | self | bake | - | check | lane graph round the CP arc (319 of 3467 junction links) | The lane bake writes wrong-way junction next links (a path into a lane whose end, not start, meets it, 6 to 90 m gaps). The reader drops or retargets them (P2-1097); fix the link step in the bake at the next lane rebake, the road lock allowing | P2-1085 |
 
 ## Closed rows (2)
 

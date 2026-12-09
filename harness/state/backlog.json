@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-09T00:56:02.227Z",
+  "updated": "2026-12-09T01:58:46.511Z",
   "phases": [
     {
       "id": "P0",
@@ -38479,14 +38479,16 @@
       "priority": 2,
       "kind": "feature",
       "status": "doing",
-      "attempts": 1,
-      "notes": [],
+      "attempts": 2,
+      "notes": [
+        "attempt 1 failed: Code and unit tests done (test_minimap 9/9, with access_routes and mission_runner 19/19), but gp_minimap_route and gp_minimap_dynamic never got past the opening wait: machine loaded by the other lane's soak (sim 1.8 s in 39 s wall). The gps reach guard (gps_reach.gd, interim route south first since the station is outside the loaded ring) has not run in play. check:merge not run. Next attempt: run both scenarios with --jobs 1 and HARNESS_QUIET_LOAD=0, fix what they show, shot gp_minimap_close_golden, then check:merge."
+      ],
       "created": "2026-12-08T20:42:37.783Z",
       "model": "opus",
       "type": "system",
       "lane": "gameplay",
       "look": false,
-      "started": "2026-12-09T00:40:24.137Z"
+      "started": "2026-12-09T01:45:04.055Z"
     },
     {
       "id": "P2-1069",
@@ -38917,12 +38919,12 @@
     {
       "id": "P2-1085",
       "phase": "P2",
-      "title": "Traffic separation invariant: no two bodies overlap, guarded in the traffic core (class fix)",
-      "desc": "W1. Class fix, flow reset 3.3. Pillar: The city opens up. Replaces P2-1059 and closes the chain P2-958, 1013, 1015, 1016. Four rounds each fixed one rule gap at one junction (keep-left in narrow lanes, two paths joining one lane, a long body's tail on a turn, a bus sweeping past a nosed-in rickshaw); the next rerun showed the next pair (a two-wheeler cut-in at ITO). The class is one: two bodies overlap, and no rule list can name every case. Fix it once at the bottom of the traffic step: after every behaviour rule has spoken, a body never advances into space another body's box holds or sweeps this tick, on any lane, any junction path, any body length; it yields or shortens its step. Prove it with a headless soak, not site by site. Scope: game/ai on the existing traffic core, the ring behind its switch. Never edits the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km, plus the Chowk mouth): golden views unchanged. One line goes into the Contract block of the traffic knowledge file.",
+      "title": "Traffic separation guard and the wrong-way link skip, proven at the CP arc (separation class, piece 1)",
+      "desc": "W1 piece 1 of 5 (replanned 2026-12-09 after two fails, decisions.md). Pillar: The city opens up. Merge what works from branch task/P2-1085-traffic-separation (973d2d3a5): the guard under every behaviour rule (game/ai/traffic_guard.gd, called from traffic.gd _go on the live ring: a step that ends deeper in another body's drawn box is taken back, then room, squeeze, edge, unlock and back-off), the wrong-way link skip (traffic_geo.gd joins, JOIN_M 2 m; traffic_live.gd next_of and _goes_on: the baked lane graph has junction next links into a lane whose end, not start, meets the path, 319 of 3467 round CP, and a body that took one jumped up to 87 m), and the headless soak game/tests/test_traffic_separation.gd with its dead lock measure. Add no new behaviour rule. The soak judges the CP site only in this task: ITO and the frame Ring Road print their counts as open, each naming the task that closes it (merge order at junctions for the frame, the ITO overlap and ITO stand tasks for ITO), so the suite run is green. Rest of the class: an ITO root cause, a right of way order at merging junction paths, the ITO long body overlap, the ITO stand beside the player's car; the lane reader fix for the wrong-way links is its own task. One line goes into the Contract block of harness/state/knowledge/world-runtime.md. Scope: game/ai on the existing traffic core, the ring behind its switch. Never edits the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km, plus the Chowk mouth): zones keep their old step, golden views unchanged.",
       "accept": [
-        "A new Godot test (headless) runs the lane graphs of the three ring sites (CP arc, ITO, frame Ring Road) for 300 s of sim on 10 seeds each: 0 box overlaps over 0.05 m, and no body held still by the guard for over 20 s (counts printed); the same test fails on main before the fix",
-        "traffic_ring_cp, traffic_ring_ito and traffic_ring_frame run once each: overlaps 0, same-way junction checks 0, 5 to 20 moving in view",
-        "The ring tick is printed with the load (a report; the window judges it)",
+        "The soak at the CP arc, 10 seeds x 300 s (KALESH_SOAK=full KALESH_SOAK_SITE=cp_inner_circle): 0 box overlaps over 0.05 m and 0 dead locks (no body still over 19 s unless queued behind the player's vehicle), counts printed; the same CP soak on main prints its overlap count (it fails there); ITO and frame counts printed as a report, not judged here",
+        "A unit test of the wrong-way link skip: a junction path whose next lane's end (not start) meets it; the body takes a joining link or stops at the path end, its largest step under 1 m per tick; it fails with the skip removed",
+        "traffic_ring_cp runs once (--jobs 1): overlaps 0, same-way junction checks 0, 5 to 20 moving in view; the ring tick printed with the load",
         "A scenario or play script drives the feature with real inputs only (no position or flag writes) and its shots show it working; the scenario name is in the report",
         "Any new debug hook is under window.__game.debug and documented in docs/GAME_HOOKS.md; the game logs no console error"
       ],
@@ -38931,15 +38933,18 @@
       "priority": 1,
       "kind": "feature",
       "status": "doing",
-      "attempts": 2,
+      "attempts": 1,
       "notes": [
         "Paused by owner 2026-12-09: WIP pushed on task/P2-1085-traffic-separation (traffic_guard.gd, test_traffic_separation.gd), not verified. Resume from the branch.",
-        "attempt 1 failed: Soak: ITO ok; CP 612 overlap checks worst 0.95 m (repro CP seed 12 t 113.2 piece s3885.1:0, two far bodies stepped every 8 ticks, guard leaks with or without the edge move; suspects: far step or put_down/Live._free bypassing the guard); frame 232 checks worst 0.29 m. traffic_ring_frame: two-wheeler held 95.7 s on f:jf4963.7:0 (mutual hold on merging paths). ITO scenario did not run (load 168). Next attempt: read-only root cause of the CP leak first, a dead lock measure in the soak, then scenarios one at a time with --jobs 1."
+        "attempt 1 failed: Soak: ITO ok; CP 612 overlap checks worst 0.95 m (repro CP seed 12 t 113.2 piece s3885.1:0, two far bodies stepped every 8 ticks, guard leaks with or without the edge move; suspects: far step or put_down/Live._free bypassing the guard); frame 232 checks worst 0.29 m. traffic_ring_frame: two-wheeler held 95.7 s on f:jf4963.7:0 (mutual hold on merging paths). ITO scenario did not run (load 168). Next attempt: read-only root cause of the CP leak first, a dead lock measure in the soak, then scenarios one at a time with --jobs 1.",
+        "attempt 2 failed: Attempt 2: root cause of the CP leak was the lane graph: 319 of 3467 junction next links near CP lead into a lane 6 to 90 m away (wrong way), bodies jumped up to 87 m; traffic now skips them, CP soak 0 overlaps 0 dead locks. Still failing: ITO 22 overlaps (worst 0.25 m, seed 10 t 227.2, car 439 vs 12 m car_any 458, each moved 0.1 m and the guard passed both) and 16 dead locks (queue behind bus 166 standing beside the parked player car); frame 4 dead locks, guard hold 36.4 s (three-body loop on f:jf4853.8/.12; bus vs two-wheeler at f:jf4963.5). Builder: the merge junctions need a real right-of-way order, not more stand breakers. Scenarios and check:merge not run.",
+        "unblocked: Replanned 2026-12-09 (decisions.md): cut to piece 1, the guard and link skip proven at CP from the existing branch; ITO and frame moved to new tasks; attempts reset because the scope changed."
       ],
       "created": "2026-12-08T20:54:53.522Z",
       "type": "system",
       "lane": "world",
-      "started": "2026-12-09T00:56:02.227Z"
+      "started": "2026-12-09T01:58:46.511Z",
+      "order": 10
     },
     {
       "id": "P2-1086",
@@ -38953,7 +38958,9 @@
         "Unit tests cover the pure logic (state machines, maths, data validation) and pass"
       ],
       "deps": [
-        "P2-1085"
+        "P2-1085",
+        "P2-1094",
+        "P2-1096"
       ],
       "agent": "builder",
       "priority": 1,
@@ -38963,7 +38970,8 @@
       "notes": [],
       "created": "2026-12-08T20:54:53.523Z",
       "type": "system",
-      "lane": "world"
+      "lane": "world",
+      "order": 60
     },
     {
       "id": "P2-1087",
@@ -39114,6 +39122,137 @@
       "created": "2026-12-08T20:54:53.524Z",
       "type": "system",
       "lane": "world"
+    },
+    {
+      "id": "P2-1093",
+      "phase": "P2",
+      "title": "ITO traffic faults root cause, read only: the long body overlap and the bus stand beside the player's car",
+      "desc": "W1 piece 2 (replan of P2-1085, decisions.md 2026-12-09). Pillar: The city opens up. Read only: no game code change; a fault that survived two fix rounds gets a root cause before any third fix (decisions.md 2026-11-17). Works on main after P2-1085 merged (the guard in game/ai/traffic_guard.gd, the wrong-way link skip, the soak game/tests/test_traffic_separation.gd). Two faults at the ITO site (ito_flyover_south) from P2-1085 attempt 2. Fault A, overlap: seed 10 at t 227.2 a car (agent 439) and a 12 m car_any (agent 458) end 0.25 m inside each other; each moved 0.1 m in that tick and the guard passed both steps. Suspects: the guard measures one box while a long body is drawn on its chord (traffic_live.gd chord, CHORD_K), or it reads a stale drawn position (dp) for the other body; 22 overlaps in 10 seeds x 300 s. Fault B, 16 dead locks: a queue behind bus 166, which stands beside the player's parked car. Suspects: the slide band rule (traffic_habits.gd slide, the bus's band in traffic_guard.gd room) leaves the bus no room to pass, or the soak counts a queue that is really behind the player's vehicle. Repro: KALESH_SOAK=full KALESH_SOAK_SITE=ito_flyover_south KALESH_SOAK_SEEDS and KALESH_SOAK_TRACE (see the test header) with the Godot test runner. Say for fault B which is right: the bus should pass the standing car (the frame scenario already has traffic move over and pass the player's car), or wait and be counted as queued behind it. Scope: game/ai read only, the ITO site only. Never edits the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km, plus the Chowk mouth).",
+      "accept": [
+        "The report lists both faults, each with its cause named to the file, function and line and a per tick trace around the event (positions, steps and the guard's decision for both bodies) that shows it",
+        "Each cause becomes a task note on its fix task (task.mjs note on the ITO overlap task and the ITO stand task): the repro command that shows the fault in under 2 minutes of run and a fix plan; the plans stay unverified until those tasks run",
+        "git diff of game/ is empty at the end (trace prints removed); one line per cause in harness/state/knowledge/world-runtime.md"
+      ],
+      "deps": [
+        "P2-1085"
+      ],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-09T01:57:30.792Z",
+      "type": "audit",
+      "lane": "world",
+      "order": 20
+    },
+    {
+      "id": "P2-1094",
+      "phase": "P2",
+      "title": "Right of way at merging junction paths: one body at a time by a fixed order",
+      "desc": "W1 piece 3 (replan of P2-1085, decisions.md 2026-12-09). Pillar: The city opens up. The frame Ring Road site (frame_ring_road_isbt) dead locks on merging junction paths: P2-1085 attempt 2 soak (10 seeds x 300 s) found 4 dead locks and a guard hold of 36.4 s: a three body loop on f:jf4853.8 and f:jf4853.12, and a bus against a two-wheeler at f:jf4963.5 (attempt 1: a two-wheeler held 95.7 s in view at f:jf4963.7). Today two rules share the job and neither gives a total order: traffic_live.gd merge_room (P2-1015: two paths into one next piece, the nearer front goes, visible bodies only) and traffic_guard.gd unlock and _goes_first (stand breakers after a mutual hold). Build one right of way order at every merge: the place where two or more junction paths, or a path and a lane, run into one piece or cross. The first body whose front comes within the look distance claims it; ties go by arrival time, then by id, so the order has no cycle. Others hold before the shared part until the claimer's tail has cleared it. The guard stays under it as the last net; remove or narrow the stand breakers the order makes dead. The soak (game/tests/test_traffic_separation.gd) judges the frame site again from this task on. Scope: game/ai on the live ring behind its switch. Never edits the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km, plus the Chowk mouth): golden views unchanged.",
+      "accept": [
+        "A Godot unit test puts a bus, a car and a two-wheeler on three merging paths in a loop like f:jf4853.8 and .12, all arriving within 1 s: each passes the merge within 15 s with no overlap over 0.05 m; the test fails before the change",
+        "The soak at the frame site, 10 seeds x 300 s (KALESH_SOAK=full KALESH_SOAK_SITE=frame_ring_road_isbt): 0 dead locks, longest guard hold under 20 s, 0 overlaps over 0.05 m (counts printed); the CP site still 0 and 0",
+        "traffic_ring_frame runs once (--jobs 1): overlaps 0, same-way junction checks 0, 5 to 20 moving in view, no body standing over 20 s in view; the ring tick printed with the load",
+        "A scenario or play script drives the feature with real inputs only (no position or flag writes) and its shots show it working; the scenario name is in the report",
+        "Any new debug hook is under window.__game.debug and documented in docs/GAME_HOOKS.md; the game logs no console error"
+      ],
+      "deps": [
+        "P2-1085",
+        "P2-1093"
+      ],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-09T01:57:30.793Z",
+      "type": "system",
+      "lane": "world",
+      "order": 30
+    },
+    {
+      "id": "P2-1095",
+      "phase": "P2",
+      "title": "The guard checks a long body where it is drawn: no overlap at ITO",
+      "desc": "W1 piece 4 (replan of P2-1085, decisions.md 2026-12-09). Pillar: The city opens up. At the ITO site (ito_flyover_south) the soak found 22 overlaps in 10 seeds x 300 s, worst 0.25 m (seed 10, t 227.2): a car and a 12 m car_any each moved 0.1 m in one tick and the traffic guard (game/ai/traffic_guard.gd) passed both. The root cause task before this one names the cause, the repro command and a fix plan in its notes and on this task's notes (task.mjs show on both). Fix it in the shared guard or placement so it holds for every long body on every lane and junction path, not at this one place. The soak judges ITO overlaps again from this task on (ITO dead locks are the next task). Scope: game/ai on the live ring behind its switch. Never edits the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km, plus the Chowk mouth): golden views unchanged.",
+      "accept": [
+        "A Godot unit test built from the root cause's repro (a car beside a 12 m body, both stepping in the same tick) fails before the fix and passes after",
+        "The soak at the ITO site, 10 seeds x 300 s (KALESH_SOAK=full KALESH_SOAK_SITE=ito_flyover_south): 0 overlaps over 0.05 m (count printed); the CP and frame sites still 0 overlaps",
+        "A scenario or play script drives the feature with real inputs only (no position or flag writes) and its shots show it working; the scenario name is in the report",
+        "Any new debug hook is under window.__game.debug and documented in docs/GAME_HOOKS.md; the game logs no console error"
+      ],
+      "deps": [
+        "P2-1093",
+        "P2-1094"
+      ],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-09T01:57:30.794Z",
+      "type": "system",
+      "lane": "world",
+      "order": 40
+    },
+    {
+      "id": "P2-1096",
+      "phase": "P2",
+      "title": "Traffic passes a vehicle standing in its lane or queues behind it: no dead lock at ITO (closes the separation class)",
+      "desc": "W1 piece 5, the last (replan of P2-1085, decisions.md 2026-12-09). Pillar: The city opens up. At the ITO site (ito_flyover_south) the soak found 16 dead locks in 10 seeds x 300 s: a queue behind bus 166, which stands beside the player's parked car. The root cause task names the cause, the repro and which behaviour is right (task.mjs show on it and on this task). The rule to build: a body behind or beside a vehicle that stands (the player's parked car, a stopped bus) goes around it inside the road when there is room, as traffic already does round the player's car at the frame site; when there is no room it waits and the soak counts it as queued behind the standing vehicle, not as a dead lock. With this task the soak judges all three sites (CP arc, ITO, frame Ring Road) on every run, as P2-1085 first asked; close refine row R-001 (the overlap class) with task.mjs refine close. Scope: game/ai on the live ring behind its switch. Never edits the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km, plus the Chowk mouth): golden views unchanged.",
+      "accept": [
+        "A Godot unit test of the root cause's case (a bus and a queue behind it beside a standing car) frees the queue within 20 s when there is room, and counts it queued behind the standing car when there is none; it fails before the fix",
+        "The full soak at all three sites, 10 seeds x 300 s each (KALESH_SOAK=full): 0 overlaps over 0.05 m and 0 dead locks at each site, counts printed",
+        "traffic_ring_ito runs once (--jobs 1): overlaps 0, same-way junction checks 0, 5 to 20 moving in view; the ring tick printed with the load",
+        "A scenario or play script drives the feature with real inputs only (no position or flag writes) and its shots show it working; the scenario name is in the report",
+        "Any new debug hook is under window.__game.debug and documented in docs/GAME_HOOKS.md; the game logs no console error"
+      ],
+      "deps": [
+        "P2-1093",
+        "P2-1095"
+      ],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-09T01:57:30.794Z",
+      "type": "system",
+      "lane": "world",
+      "order": 50,
+      "look": false
+    },
+    {
+      "id": "P2-1097",
+      "phase": "P2",
+      "title": "The lane reader keeps only links that join: one clean lane graph for traffic, signals and the GPS",
+      "desc": "Foundation gap found by P2-1085 (decisions.md 2026-12-09). Pillar: The city opens up. The baked lane graph has wrong-way junction next links: a junction path whose next lane's end, not its start, meets it (319 of 3467 links round the CP arc, gaps 6 to 90 m); a traffic body that took one jumped up to 87 m in one tick. P2-1085 makes the traffic skip them (traffic_geo.gd joins, JOIN_M 2 m; traffic_live.gd next_of and _goes_on), but the signals (traffic_signals.gd reads p.next) and the GPS router (game/ui/gps.gd, LaneRouter) read the same links. Fix it once in the shared reader game/world/systems/lanes.gd (it also holds bridge_next, the links across tiles): a next or back link whose ends are over 2 m apart is retargeted to the lane whose start meets the path end within 2 m when one exists, else dropped, counted by source (pilot, frame f:, rim, bridge). The bake and the lane bytes stay as they are (road lock: a rebake keeps lanes byte for byte; the map is locked); the bake's own fix is a refine row of the bake system. The traffic skip may stay as a net. Do not edit game/ui (gameplay lane files): read the GPS only. Scope: the whole composite city read. Never edits the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km, plus the Chowk mouth): golden views unchanged.",
+      "accept": [
+        "A Godot test reads the composite tiles round the CP arc, ITO and the frame Ring Road and finds 0 next or back links whose ends are over 2 m apart (counts before the fix printed, about 319 at CP)",
+        "A unit test on a small lane fixture shows a wrong-way link retargeted to the joining lane, one with no joining lane dropped, and a junction path keeps a next whenever a joining lane exists",
+        "A GPS route across the CP arc from the traffic_ring_cp start has no gap over 2 m between its pieces (route length and largest gap printed); traffic_ring_cp runs once with overlaps 0",
+        "A scenario or play script drives the feature with real inputs only (no position or flag writes) and its shots show it working; the scenario name is in the report",
+        "Any new debug hook is under window.__game.debug and documented in docs/GAME_HOOKS.md; the game logs no console error"
+      ],
+      "deps": [
+        "P2-1085"
+      ],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-09T01:57:30.795Z",
+      "type": "system",
+      "lane": "world",
+      "order": 70
     }
   ]
 }
