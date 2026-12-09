@@ -932,6 +932,42 @@
       "what": "Devanagari and romanized lines need a native read in play",
       "from": "P2-1072",
       "state": "open"
+    },
+    {
+      "id": "R-078",
+      "date": "2026-12-09",
+      "source": "self",
+      "system": "traffic",
+      "class": "",
+      "sev": "car",
+      "where": "traffic_ring_frame",
+      "what": "a traffic auto stands at 0 km/h beside the player's parked car through the whole watch (lane pattern, P2-1096)",
+      "from": "P2-1094",
+      "state": "open"
+    },
+    {
+      "id": "R-079",
+      "date": "2026-12-09",
+      "source": "self",
+      "system": "traffic",
+      "class": "",
+      "sev": "perf",
+      "where": "frame ring",
+      "what": "boot load 10.1 to 13.3 s at load 4 to 5.5 and ring tickMsMax 256 ms; judge in the window",
+      "from": "P2-1094",
+      "state": "open"
+    },
+    {
+      "id": "R-080",
+      "date": "2026-12-09",
+      "source": "self",
+      "system": "traffic",
+      "class": "",
+      "sev": "check",
+      "where": "test_traffic_way",
+      "what": "the order's unit tests also pass on main's code; only the soak shows before and after",
+      "from": "P2-1094",
+      "state": "open"
     }
   ],
   "notes": [
