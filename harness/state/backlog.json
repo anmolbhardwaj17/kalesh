@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-09T23:55:29.172Z",
+  "updated": "2026-12-09T23:56:47.013Z",
   "phases": [
     {
       "id": "P0",
@@ -39324,7 +39324,7 @@
       "agent": "content-writer",
       "priority": 2,
       "kind": "content",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-12-09T23:52:43.982Z",
@@ -39332,7 +39332,10 @@
       "lane": "gameplay",
       "look": false,
       "order": 20,
-      "started": "2026-12-09T23:55:29.172Z"
+      "started": "2026-12-09T23:55:29.172Z",
+      "done": "2026-12-09T23:56:46.994Z",
+      "summary": "ui.csv: 17 hint rows (1 to 2 words), 3 romanized hintrom_ rows, compass, marker and card words; map_places.json: 33 cards (12 districts, 21 landmarks), every map_screen.json id covered, longest what line 12 words, no duplicate keys, respect rule checked per card; no audio needed (labels only). Orchestrator changed hint_foot_minimap_peek to Show map.",
+      "commit": "76c57a06b"
     },
     {
       "id": "P2-1099",

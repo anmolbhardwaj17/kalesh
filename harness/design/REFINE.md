@@ -2,7 +2,7 @@
 
 Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows: 80 (open 78, closed 2). Open by sev: car 18, 10m 19, 3m 8, perf 11, check 22.
+Rows: 81 (open 79, closed 2). Open by sev: car 18, 10m 19, 3m 8, perf 11, check 23.
 
 ## How to use it
 
@@ -19,7 +19,7 @@ None: no system has 2 open rows of one class.
 
 ## Open rows by system
 
-- hud: 7 (car 2, 10m 3, 3m 1, check 1)
+- hud: 8 (car 2, 10m 3, 3m 1, check 2)
 - missions: 7 (10m 2, check 5)
 - traffic: 5 (car 1, 10m 1, perf 2, check 1)
 - map screen: 4 (10m 2, check 2)
@@ -63,7 +63,7 @@ None: no system has 2 open rows of one class.
 - wires (Blender): 1 (10m 1)
 - Yamuna: 1 (10m 1)
 
-## Open rows (78)
+## Open rows (79)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
@@ -145,6 +145,7 @@ None: no system has 2 open rows of one class.
 | R-078 | 12-09 | self | traffic | - | car | traffic_ring_frame | a traffic auto stands at 0 km/h beside the player's parked car through the whole watch (lane pattern, P2-1096) | P2-1094 |
 | R-079 | 12-09 | self | traffic | - | perf | frame ring | boot load 10.1 to 13.3 s at load 4 to 5.5 and ring tickMsMax 256 ms; judge in the window | P2-1094 |
 | R-080 | 12-09 | self | traffic | - | check | test_traffic_way | the order's unit tests also pass on main's code; only the soak shows before and after | P2-1094 |
+| R-081 | 12-09 | self | hud | - | check | ui.csv | romanized hints sit in separate hintrom_ rows and card_distance uses %s; P2-1100 and P2-1102 decide how the code reads them | P2-1098 |
 
 ## Closed rows (2)
 
