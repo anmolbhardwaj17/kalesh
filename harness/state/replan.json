@@ -2437,6 +2437,18 @@
         "by": "orchestrator",
         "note": "Gameplay track planner (RP-186) told to research GTA VI HUD, mission helpers and map screen and set the grey HUD, minimap, map and helper task defaults from what we take (inspiration only, no copying)"
       }
+    },
+    {
+      "id": "RP-188",
+      "msg": "mmxfj7wgi",
+      "text": "bro why do we need 2 godots?",
+      "at": "2026-12-09T02:51:47.400Z",
+      "status": "done",
+      "done": {
+        "at": "2026-12-09T02:51:47.400Z",
+        "by": "orchestrator",
+        "note": "heavySlots 1 in kit.config.json (main 637681e3c), decisions.md entry"
+      }
     }
   ]
 }

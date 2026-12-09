@@ -1644,3 +1644,5 @@ Decision: the intake writes a Blender-made model as `<kind>_baked.glb` next to t
 - Foundation gap named: the lane graph's wrong-way junction links are read by the signals and the GPS too, not only the traffic. P2-1097 fixes them once in the shared reader (game/world/systems/lanes.gd), with a test that fails on any such link. The bake keeps its bytes (road lock, the map is locked); the bake's own fix is refine row R-056.
 - P2-1086 (rings on by default) now also waits on P2-1094 and P2-1096, so the owner never gets a ring that dead locks in view.
 - Order in the world lane: P2-1085, P2-1093, P2-1094, P2-1095, P2-1096, P2-1086, P2-1097.
+## 2026-12-09 One Godot at a time (heavy lock 1 slot)
+Anmol: "bro why do we need 2 godots?" Decision: heavySlots 1 in harness/kit.config.json, so only one heavy check (a Godot scenario, shot or test run) runs on the machine at a time. Both builders still work side by side, but they take turns on game runs. Why: memory pressure on his machine, and he does not want two Godots open. Cost: checks wait longer when both lanes need a run.
