@@ -11,7 +11,7 @@
 ##   dots     a small dot on each usable thing within 6 m
 ##   health   under the minimap slot; hides when full and calm for 8 s (the driven vehicle's health in a vehicle)
 ##   speed    bottom right in a vehicle, km/h
-##   minimap  an empty slot bottom left (the minimap task fills it)
+##   minimap  bottom left: the grey minimap (minimap.gd, P2-1068) in its slot; the minimap_peek key calls it up
 ## Hidden as a whole on pause, under a node of the group "hud_cover" (the map screen, cards), in fly mode and with no
 ## player. Words from game/data/translations/ui.csv (hud_words.gd). The logic is hud_model.gd, stepped on SimClock.
 ## Debug: hud('info') and hud('demo', opts) through game/debug/mission_routes.gd (docs/GAME_HOOKS.md "HUD").
@@ -20,6 +20,7 @@ extends CanvasLayer
 const Model := preload("res://ui/hud/hud_model.gd")
 const Words := preload("res://ui/hud/hud_words.gd")
 const Prompt := preload("res://ui/hud/hud_prompt.gd")
+const Minimap := preload("res://ui/hud/minimap.gd")
 
 const BG := Color(0.1, 0.11, 0.12, 0.74)
 const INK := Color(0.95, 0.95, 0.92)
@@ -69,6 +70,7 @@ var _speed: PanelContainer
 var _speed_num: Label
 var _speed_unit: Label
 var _map_slot: Control
+var minimap: Control
 
 
 ## Draws the usable dots (screen points).
@@ -106,6 +108,7 @@ func _exit_tree() -> void:
 
 func _tick(dt: float) -> void:
 	model.step(dt)
+	minimap.step(dt)
 
 
 func _process(_delta: float) -> void:
@@ -119,6 +122,8 @@ func _process(_delta: float) -> void:
 	_root.visible = hidden == ""
 	if hidden != "":
 		return
+	if Input.is_action_just_pressed("minimap_peek"):
+		minimap.model.peek()
 	mode = _mode(pm, player)
 	_read_money()
 	_read_health(pm, player)
@@ -230,9 +235,8 @@ func info() -> Dictionary:
 		"health": _el(_vitals, _vitals_label.text, {"ratio": snappedf(model.health, 0.001), "calmS": snappedf(model.calm_t, 0.01),
 			"source": _health_source}),
 		"speed": _el(_speed, _speed_num.text, kmh_now),
-		"minimap": _el(_map_slot, "", null),
+		"minimap": minimap.info(_font_px),
 	}
-	els.minimap["empty"] = true
 	var panels: Array = []
 	var texts: Array = []
 	for key in ["banner", "tracker", "timer", "money", "health", "speed"]:
@@ -292,6 +296,16 @@ func _prompt_text() -> String:
 	return " / ".join(parts)
 
 
+func _on_mission() -> bool:
+	var ms := get_node_or_null("/root/Missions")
+	var core: Variant = ms.get("core") if ms != null else null
+	return core != null and str(core.state) in ["starting", "running", "retrying", "failed"]
+
+
+func player_node() -> Node3D:
+	return get_tree().get_first_node_in_group("player") as Node3D
+
+
 func _mission_timer() -> float:
 	var ms := get_node_or_null("/root/Missions")
 	var core: Variant = ms.get("core") if ms != null else null
@@ -316,6 +330,8 @@ func _build() -> void:
 	_map_slot.name = "MinimapSlot"
 	_map_slot.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_root.add_child(_map_slot)
+	minimap = Minimap.new()
+	_map_slot.add_child(minimap)
 	_banner = _panel("Banner")
 	var bb := _vbox(_banner)
 	_banner_title = _label(bb, DIM, HORIZONTAL_ALIGNMENT_CENTER)
@@ -423,6 +439,8 @@ func _show() -> void:
 	var vit_h := VITALS_H * k
 	_map_slot.position = Vector2(mx, screen.y - my - vit_h - ms.y)
 	_map_slot.size = ms
+	minimap.size = ms
+	minimap.refresh(player_node(), mode, _on_mission(), model.calm_t < 1.0, k)
 	_vitals.visible = model.health_visible()
 	if _vitals.visible:
 		_size(_vitals_label, 16)
