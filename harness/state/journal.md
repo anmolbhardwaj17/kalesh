@@ -3349,3 +3349,9 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-09 11:18 refine R-066 added from P2-1069 [check] missions: its checkpoint is its last objective so it never offers Skip; the 3-fail check runs on the DRV0T drill
 - 2026-12-09 11:18 refine R-067 added from P2-1069 [check] missions: gp_mission_drv0, gp_mission_retry and gp_hud_frame not rerun after cards started holding the sim on pass and fail
 - 2026-12-09 11:18 [P2-1070] start (attempt 1): Map screen: north up city map with filters, mission markers and waypoints
+- 2026-12-09 12:39 [P2-1070] done: Map screen: north up, opens in 93 to 119 ms with the sim held; waypoint by click, white minimap line and 33 chevrons, route 303.586 m equal to the router; landmarks 0 px off projection, Red Fort north of India Gate and east of CP; Missions only leaves 1 mission marker; 12 districts with states from the save and reason lines; test_map_screen 8/61 pass; check:merge af75f26b6 green with gp_map_waypoint rerun alone after a load stall (507 ms open at load 9.3, work 8.6 ms); 0 console errors
+- 2026-12-09 12:39 refine R-068 added from P2-1070 [10m] map screen: the design map's own title, legend and labels show, and our district labels overlap its labels
+- 2026-12-09 12:39 refine R-069 added from P2-1070 [10m] map screen: landmark and district labels stay small while the image's own labels grow
+- 2026-12-09 12:39 refine R-070 added from P2-1070 [car] gps: the 33 route chevrons are in the data but hard to see in the shot
+- 2026-12-09 12:39 refine R-071 added from P2-1070 [check] map screen: a waypoint replaces the mission's objective target until the next objective sets it back
+- 2026-12-09 12:39 refine R-072 added from P2-1070 [check] map screen: closed district reason lines are stand-in text for the content writer (GP-9)

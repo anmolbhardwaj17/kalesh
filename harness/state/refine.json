@@ -812,6 +812,66 @@
       "what": "gp_mission_drv0, gp_mission_retry and gp_hud_frame not rerun after cards started holding the sim on pass and fail",
       "from": "P2-1069",
       "state": "open"
+    },
+    {
+      "id": "R-068",
+      "date": "2026-12-09",
+      "source": "self",
+      "system": "map screen",
+      "class": "",
+      "sev": "10m",
+      "where": "gp_map_whole",
+      "what": "the design map's own title, legend and labels show, and our district labels overlap its labels",
+      "from": "P2-1070",
+      "state": "open"
+    },
+    {
+      "id": "R-069",
+      "date": "2026-12-09",
+      "source": "self",
+      "system": "map screen",
+      "class": "",
+      "sev": "10m",
+      "where": "4x zoom",
+      "what": "landmark and district labels stay small while the image's own labels grow",
+      "from": "P2-1070",
+      "state": "open"
+    },
+    {
+      "id": "R-070",
+      "date": "2026-12-09",
+      "source": "self",
+      "system": "gps",
+      "class": "",
+      "sev": "car",
+      "where": "gp_map_waypoint_drive",
+      "what": "the 33 route chevrons are in the data but hard to see in the shot",
+      "from": "P2-1070",
+      "state": "open"
+    },
+    {
+      "id": "R-071",
+      "date": "2026-12-09",
+      "source": "self",
+      "system": "map screen",
+      "class": "",
+      "sev": "check",
+      "where": "waypoint in a mission",
+      "what": "a waypoint replaces the mission's objective target until the next objective sets it back",
+      "from": "P2-1070",
+      "state": "open"
+    },
+    {
+      "id": "R-072",
+      "date": "2026-12-09",
+      "source": "self",
+      "system": "map screen",
+      "class": "",
+      "sev": "check",
+      "where": "ui.csv",
+      "what": "closed district reason lines are stand-in text for the content writer (GP-9)",
+      "from": "P2-1070",
+      "state": "open"
     }
   ],
   "notes": [
