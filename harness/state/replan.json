@@ -2449,6 +2449,30 @@
         "by": "orchestrator",
         "note": "heavySlots 1 in kit.config.json (main 637681e3c), decisions.md entry"
       }
+    },
+    {
+      "id": "RP-189",
+      "msg": "mmxg8tkc9",
+      "text": "but i feel we should not do gofot tests for sometime as blender is also running, we should stop these verification work there for such big taks as they will fail for sure as system is under load",
+      "at": "2026-12-09T14:48:33.241Z",
+      "status": "done",
+      "done": {
+        "at": "2026-12-09T14:48:33.241Z",
+        "by": "orchestrator",
+        "note": "Godot checks paused until the owner says resume; decisions.md 2026-12-09"
+      }
+    },
+    {
+      "id": "RP-190",
+      "msg": "mmxgqkkzv",
+      "text": "ok we can continue work now man give me prompt to give u, also we can start godot too no worries",
+      "at": "2026-12-09T23:05:27.123Z",
+      "status": "done",
+      "done": {
+        "at": "2026-12-09T23:05:27.123Z",
+        "by": "orchestrator",
+        "note": "GODOT PAUSED set OFF; decisions.md 2026-12-10"
+      }
     }
   ]
 }
