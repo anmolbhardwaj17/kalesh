@@ -2,7 +2,7 @@
 
 Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows: 51 (open 49, closed 2). Open by sev: car 12, 10m 13, 3m 6, perf 7, check 11.
+Rows: 55 (open 53, closed 2). Open by sev: car 13, 10m 14, 3m 7, perf 8, check 11.
 
 ## How to use it
 
@@ -21,9 +21,10 @@ None: no system has 2 open rows of one class.
 
 - missions: 4 (10m 2, check 2)
 - backdrop band: 3 (car 2, perf 1)
+- boot: 3 (perf 2, check 1)
+- hud: 3 (car 1, 10m 1, 3m 1)
 - people ring: 3 (10m 2, perf 1)
 - save: 3 (car 1, check 2)
-- boot: 2 (perf 1, check 1)
 - frame landmarks: 2 (car 2)
 - golden traffic: 2 (perf 1, check 1)
 - HUD look pass: 2 (10m 2)
@@ -55,7 +56,7 @@ None: no system has 2 open rows of one class.
 - wires (Blender): 1 (10m 1)
 - Yamuna: 1 (10m 1)
 
-## Open rows (49)
+## Open rows (53)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
@@ -108,6 +109,10 @@ None: no system has 2 open rows of one class.
 | R-049 | 12-08 | self | missions | - | 10m | golden street | at the chase camera the ribbon's near chevrons hide behind the auto and the marker column barely reads | P2-1066 |
 | R-050 | 12-08 | self | missions | - | check | world_adapter restore | health restore not shown in play (never damaged before retry); platform car dents not restored | P2-1066 |
 | R-051 | 12-08 | self | missions | - | check | DRV0 parked_car | actor restore not shown in play (never moved or destroyed) | P2-1066 |
+| R-052 | 12-09 | self | hud | - | 10m | dot | white 5 px dot with no outline is faint against the sky at 10 m | P2-1067 |
+| R-053 | 12-09 | self | hud | - | 3m | prompt | in a tight row of autos the roof-edge Get in prompt reads as on the auto behind (shot gp_hud_prompt) | P2-1067 |
+| R-054 | 12-09 | self | hud | - | car | speed | speed panel background barely shows over road in shadow | P2-1067 |
+| R-055 | 12-09 | self | boot | - | perf | main | boot about 18 to 21 s at load 2 to 6 (budget 10 s), same with the Hud removed; for the window | P2-1067 |
 
 ## Closed rows (2)
 

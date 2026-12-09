@@ -3302,3 +3302,8 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-09 05:10 refine R-045 closed by P2-1066
 - 2026-12-09 05:10 [P2-1067] start (attempt 1): Grey HUD frame: objective line, timer, money, prompts and vitals
 - 2026-12-09 05:27 mentor message mmxfczz4g handled (triage answer): Paused. Both builders stopped; WIP pushed on task/P2-1085-traffic-separation and task/P2-1067-grey-hud. Goal prompt in harness/design/GOAL_PROMPT.md.
+- 2026-12-09 06:09 [P2-1067] done: Grey HUD frame: objective banner then tracker, timer, money count-up, prompt with key glyph and 6 m dot, health, speed, minimap slot; gp_hud_frame and gp_hud_prompt pass with real inputs, HUD 2.7 percent of frame, test_hud_frame 10/10, check:merge green 95d797b63, 0 console errors
+- 2026-12-09 06:09 refine R-052 added from P2-1067 [10m] hud: white 5 px dot with no outline is faint against the sky at 10 m
+- 2026-12-09 06:09 refine R-053 added from P2-1067 [3m] hud: in a tight row of autos the roof-edge Get in prompt reads as on the auto behind (shot gp_hud_prompt)
+- 2026-12-09 06:09 refine R-054 added from P2-1067 [car] hud: speed panel background barely shows over road in shadow
+- 2026-12-09 06:09 refine R-055 added from P2-1067 [perf] boot: boot about 18 to 21 s at load 2 to 6 (budget 10 s), same with the Hud removed; for the window
