@@ -7,7 +7,7 @@
 ##            up always, never rotated (TECH.md); zoom in 3 steps (wheel about the cursor, or + and -), pan by drag or
 ##            the move keys, clamped to the image
 ##   markers  the player arrow with its heading; mission givers of the current lead (marigold, the lead's letter;
-##            game/data/missions, GP-2); landmarks (white diamonds); the 12 districts open (teal edge) or not open yet
+##            the offered talk givers of the autoload Givers, P2-1073); landmarks (white diamonds); the 12 districts open (teal edge) or not open yet
 ##            (shaded, with a reason line in the list; game/data/map_screen.json and the save's open list, GP-1); the
 ##            GPS target and route (white for a waypoint, marigold for a mission)
 ##   legend   right panel: each row a filter (click shows or hides it, Only shows it alone; Only again shows all),
@@ -493,6 +493,13 @@ func _read_lead() -> void:
 	var frame: RefCounted = world.get("frame") if world != null and "frame" in world else null
 	var pins := SpawnPins.load_all()
 	var list := []
+	# P2-1073: the offered talk givers of the lead (autoload Givers); the mission files only without it
+	var gv := get_node_or_null("/root/Givers")
+	if gv != null:
+		for m: Dictionary in gv.markers(lead):
+			list.append({"id": m.id, "lead": m.lead, "at": m.at})
+		givers = Model.group_markers(list)
+		return
 	for m: Dictionary in data.missions:
 		if str(m.lead) != lead:
 			continue

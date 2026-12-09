@@ -113,3 +113,10 @@ card_fare,Fare
 card_bag,The bag
 phone_new_text,New message
 giver_talk_hint,Talk
+phone_reply,Reply
+who_elder,Chacha
+who_duty_officer,Duty officer
+mission_drv1,Chacha's text
+goal_drv1_back,Drive back to the first marker
+mission_cop0,Duty call (test)
+goal_cop0_go,Drive to the marker
