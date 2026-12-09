@@ -2,7 +2,7 @@
 
 Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows: 59 (open 57, closed 2). Open by sev: car 13, 10m 15, 3m 7, perf 9, check 13.
+Rows: 63 (open 61, closed 2). Open by sev: car 15, 10m 15, 3m 7, perf 10, check 14.
 
 ## How to use it
 
@@ -19,15 +19,16 @@ None: no system has 2 open rows of one class.
 
 ## Open rows by system
 
+- hud: 4 (car 2, 10m 1, 3m 1)
 - missions: 4 (10m 2, check 2)
 - backdrop band: 3 (car 2, perf 1)
 - boot: 3 (perf 2, check 1)
-- hud: 3 (car 1, 10m 1, 3m 1)
+- harness: 3 (check 3)
 - people ring: 3 (10m 2, perf 1)
 - save: 3 (car 1, check 2)
 - frame landmarks: 2 (car 2)
 - golden traffic: 2 (perf 1, check 1)
-- harness: 2 (check 2)
+- gps: 2 (car 1, perf 1)
 - HUD look pass: 2 (10m 2)
 - traffic: 2 (10m 1, perf 1)
 - traffic ring: 2 (car 1, perf 1)
@@ -58,7 +59,7 @@ None: no system has 2 open rows of one class.
 - wires (Blender): 1 (10m 1)
 - Yamuna: 1 (10m 1)
 
-## Open rows (57)
+## Open rows (61)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
@@ -119,6 +120,10 @@ None: no system has 2 open rows of one class.
 | R-057 | 12-09 | self | traffic | - | perf | live ring CP | the guard costs about 0.17 ms a tick in the soak (0.63 vs 0.46 ms); in game 1.9 ms mean at load 11; judge in the window | P2-1085 |
 | R-058 | 12-09 | self | harness | - | check | scenarios under load | traffic_ring_cp and golden_pd01_pass stall at about 0.06x sim speed under GPU contention (fence timeouts) and pass alone; the smoke needs a sim speed guard or a retry rule | P2-1085 |
 | R-059 | 12-09 | self | traffic | - | 10m | CP pin | a two-wheeler stands beside the player's stopped auto through the whole watch (P2-1096 class) | P2-1085 |
+| R-060 | 12-09 | self | gps | - | car | pd01 to NDLS | the interim route to the station (outside the loaded ring) leads away and doubles back on a divided road: readout grows 2.33 to 3.18 km while driving, line runs behind the arrow | P2-1068 |
+| R-061 | 12-09 | self | harness | - | check | gp_minimap_route | none of the 5 samples has a turn within 170 m, so map and chevron turn agreement is only none equals none; pick a target whose route turns | P2-1068 |
+| R-062 | 12-09 | self | gps | - | perf | reroute | reroute up to 122.9 ms under load 6 to 10, every 5 s; judge in the window | P2-1068 |
+| R-063 | 12-09 | self | hud | - | car | minimap | readout pill on the top edge covers the objective blip when the blip is clamped to the top edge | P2-1068 |
 
 ## Closed rows (2)
 

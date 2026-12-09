@@ -716,6 +716,54 @@
       "what": "a two-wheeler stands beside the player's stopped auto through the whole watch (P2-1096 class)",
       "from": "P2-1085",
       "state": "open"
+    },
+    {
+      "id": "R-060",
+      "date": "2026-12-09",
+      "source": "self",
+      "system": "gps",
+      "class": "",
+      "sev": "car",
+      "where": "pd01 to NDLS",
+      "what": "the interim route to the station (outside the loaded ring) leads away and doubles back on a divided road: readout grows 2.33 to 3.18 km while driving, line runs behind the arrow",
+      "from": "P2-1068",
+      "state": "open"
+    },
+    {
+      "id": "R-061",
+      "date": "2026-12-09",
+      "source": "self",
+      "system": "harness",
+      "class": "",
+      "sev": "check",
+      "where": "gp_minimap_route",
+      "what": "none of the 5 samples has a turn within 170 m, so map and chevron turn agreement is only none equals none; pick a target whose route turns",
+      "from": "P2-1068",
+      "state": "open"
+    },
+    {
+      "id": "R-062",
+      "date": "2026-12-09",
+      "source": "self",
+      "system": "gps",
+      "class": "",
+      "sev": "perf",
+      "where": "reroute",
+      "what": "reroute up to 122.9 ms under load 6 to 10, every 5 s; judge in the window",
+      "from": "P2-1068",
+      "state": "open"
+    },
+    {
+      "id": "R-063",
+      "date": "2026-12-09",
+      "source": "self",
+      "system": "hud",
+      "class": "",
+      "sev": "car",
+      "where": "minimap",
+      "what": "readout pill on the top edge covers the objective blip when the blip is clamped to the top edge",
+      "from": "P2-1068",
+      "state": "open"
     }
   ],
   "notes": [
