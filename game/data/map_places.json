@@ -1,0 +1,236 @@
+{
+ "_doc": "Place cards are our own idea; no GTA VI source describes map cards (HUD_GTA6_REFERENCE.md section 5).",
+ "cards": [
+  {
+   "id": "PD",
+   "kind": "district",
+   "name_hi": "पुरानी दिल्ली",
+   "name_en": "Purani Dilli",
+   "what": "The walled old city: lanes, bazaars and the Red Fort."
+  },
+  {
+   "id": "ST",
+   "kind": "district",
+   "name_hi": "स्टेशन",
+   "name_en": "Station",
+   "what": "Rail yards and platforms where half the city arrives."
+  },
+  {
+   "id": "CP",
+   "kind": "district",
+   "name_hi": "कनॉट प्लेस",
+   "name_en": "Connaught Place",
+   "what": "The white colonnade circle at the heart of the city."
+  },
+  {
+   "id": "IT",
+   "kind": "district",
+   "name_hi": "आईटीओ और यमुना किनारा",
+   "name_en": "ITO and the riverfront",
+   "what": "Busy crossing, offices and the road to the river."
+  },
+  {
+   "id": "RL",
+   "kind": "district",
+   "name_hi": "रायसीना और लुटियंस",
+   "name_en": "Raisina and Lutyens",
+   "what": "Wide green avenues and the seat of government."
+  },
+  {
+   "id": "KG",
+   "kind": "district",
+   "name_hi": "कश्मीरी गेट",
+   "name_en": "Kashmere Gate",
+   "what": "Old gate, bus terminal and the northern edge of the old city."
+  },
+  {
+   "id": "JP",
+   "kind": "district",
+   "name_hi": "जमना पार",
+   "name_en": "Jamna paar",
+   "what": "East of the river: dense markets, flats and flyovers."
+  },
+  {
+   "id": "SS",
+   "kind": "district",
+   "name_hi": "साउथ स्पाइन",
+   "name_en": "South spine",
+   "what": "The long southern road through colonies, malls and hospitals."
+  },
+  {
+   "id": "HM",
+   "kind": "district",
+   "name_hi": "हौज़ ख़ास और मेहरौली",
+   "name_en": "Hauz Khas and Mehrauli",
+   "what": "Old ruins, a lake and villages inside the city."
+  },
+  {
+   "id": "AR",
+   "kind": "district",
+   "name_hi": "एयरपोर्ट रोड",
+   "name_en": "Airport road",
+   "what": "The fast road to the planes and the border of Delhi."
+  },
+  {
+   "id": "GG",
+   "kind": "district",
+   "name_hi": "गुरुग्राम",
+   "name_en": "Gurugram",
+   "what": "Glass towers and expressways just past the Delhi line."
+  },
+  {
+   "id": "RG",
+   "kind": "district",
+   "name_hi": "रिज",
+   "name_en": "The Ridge",
+   "what": "Delhi's green hill of old forest, quiet after the traffic."
+  },
+  {
+   "id": "lm_red_fort",
+   "kind": "landmark",
+   "name_hi": "लाल क़िला",
+   "name_en": "Red Fort",
+   "what": "Red sandstone Mughal fort beside Chandni Chowk."
+  },
+  {
+   "id": "lm_india_gate",
+   "kind": "landmark",
+   "name_hi": "इंडिया गेट",
+   "name_en": "India Gate",
+   "what": "War memorial arch at the end of Rajpath."
+  },
+  {
+   "id": "lm_cp_central_park_flag",
+   "kind": "landmark",
+   "name_hi": "सेंट्रल पार्क का झंडा",
+   "name_en": "CP Central Park flag",
+   "what": "A giant flag over the lawn inside Connaught Place."
+  },
+  {
+   "id": "lm_jama_masjid",
+   "kind": "landmark",
+   "name_hi": "जामा मस्जिद",
+   "name_en": "Jama Masjid",
+   "what": "Great red and white mosque of the old city."
+  },
+  {
+   "id": "lm_rashtrapati_bhavan",
+   "kind": "landmark",
+   "name_hi": "राष्ट्रपति भवन",
+   "name_en": "Rashtrapati Bhavan",
+   "what": "The President's grand house at the top of Raisina Hill."
+  },
+  {
+   "id": "lm_humayun_s_tomb",
+   "kind": "landmark",
+   "name_hi": "हुमायूँ का मक़बरा",
+   "name_en": "Humayun's Tomb",
+   "what": "Garden tomb in red stone, older than the Taj."
+  },
+  {
+   "id": "lm_qutub_minar",
+   "kind": "landmark",
+   "name_hi": "क़ुतुब मीनार",
+   "name_en": "Qutub Minar",
+   "what": "Tall red sandstone tower of Mehrauli, centuries old."
+  },
+  {
+   "id": "lm_cyber_city_towers",
+   "kind": "landmark",
+   "name_hi": "साइबर सिटी टावर",
+   "name_en": "Cyber City towers",
+   "what": "Glass office towers of Gurugram's business district."
+  },
+  {
+   "id": "lm_kashmere_gate",
+   "kind": "landmark",
+   "name_hi": "कश्मीरी गेट",
+   "name_en": "Kashmere Gate",
+   "what": "Old city gate standing among the bus lanes."
+  },
+  {
+   "id": "lm_new_delhi_station",
+   "kind": "landmark",
+   "name_hi": "नई दिल्ली स्टेशन",
+   "name_en": "New Delhi station",
+   "what": "Main railway station, always crowded, near Paharganj."
+  },
+  {
+   "id": "lm_old_delhi_station",
+   "kind": "landmark",
+   "name_hi": "पुरानी दिल्ली स्टेशन",
+   "name_en": "Old Delhi station",
+   "what": "Red brick railway station by Chandni Chowk."
+  },
+  {
+   "id": "lm_purana_qila",
+   "kind": "landmark",
+   "name_hi": "पुराना क़िला",
+   "name_en": "Purana Qila",
+   "what": "Old fort with high walls, near the zoo."
+  },
+  {
+   "id": "lm_raj_ghat",
+   "kind": "landmark",
+   "name_hi": "राज घाट",
+   "name_en": "Raj Ghat",
+   "what": "Quiet black stone memorial garden on the riverbank."
+  },
+  {
+   "id": "lm_akshardham",
+   "kind": "landmark",
+   "name_hi": "अक्षरधाम",
+   "name_en": "Akshardham",
+   "what": "Large carved stone temple complex beside the river."
+  },
+  {
+   "id": "lm_aiims",
+   "kind": "landmark",
+   "name_hi": "एम्स",
+   "name_en": "AIIMS",
+   "what": "The big public hospital, open all night."
+  },
+  {
+   "id": "lm_terminal_3_and_the_control_tower",
+   "kind": "landmark",
+   "name_hi": "टर्मिनल 3 और कंट्रोल टावर",
+   "name_en": "Terminal 3 and the control tower",
+   "what": "The airport terminal and its tall control tower."
+  },
+  {
+   "id": "lm_hanuman_statue",
+   "kind": "landmark",
+   "name_hi": "हनुमान मूर्ति",
+   "name_en": "Hanuman statue",
+   "what": "A tall roadside statue that people pass with a nod."
+  },
+  {
+   "id": "lm_malcha_mahal",
+   "kind": "landmark",
+   "name_hi": "मालचा महल",
+   "name_en": "Malcha Mahal",
+   "what": "A ruined hunting lodge hidden in the Ridge forest."
+  },
+  {
+   "id": "lm_hauz_khas_madrasa_and_lake",
+   "kind": "landmark",
+   "name_hi": "हौज़ ख़ास मदरसा और झील",
+   "name_en": "Hauz Khas madrasa and lake",
+   "what": "Medieval college ruins over a lake, with a deer park."
+  },
+  {
+   "id": "lm_loha_pul",
+   "kind": "landmark",
+   "name_hi": "लोहा पुल",
+   "name_en": "Loha Pul",
+   "what": "Old iron rail bridge over the Yamuna."
+  },
+  {
+   "id": "lm_fatehpuri_masjid",
+   "kind": "landmark",
+   "name_hi": "फ़तेहपुरी मस्जिद",
+   "name_en": "Fatehpuri Masjid",
+   "what": "Mosque at the western end of Chandni Chowk."
+  }
+ ]
+}
