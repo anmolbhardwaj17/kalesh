@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-09T01:57:56.100Z",
+  "updated": "2026-12-09T01:57:59.458Z",
   "phases": [
     {
       "id": "P0",
@@ -38943,7 +38943,8 @@
       "created": "2026-12-08T20:54:53.522Z",
       "type": "system",
       "lane": "world",
-      "started": "2026-12-09T00:56:02.227Z"
+      "started": "2026-12-09T00:56:02.227Z",
+      "order": 10
     },
     {
       "id": "P2-1086",
@@ -38969,7 +38970,8 @@
       "notes": [],
       "created": "2026-12-08T20:54:53.523Z",
       "type": "system",
-      "lane": "world"
+      "lane": "world",
+      "order": 60
     },
     {
       "id": "P2-1087",
@@ -39142,7 +39144,8 @@
       "notes": [],
       "created": "2026-12-09T01:57:30.792Z",
       "type": "audit",
-      "lane": "world"
+      "lane": "world",
+      "order": 20
     },
     {
       "id": "P2-1094",
@@ -39168,7 +39171,8 @@
       "notes": [],
       "created": "2026-12-09T01:57:30.793Z",
       "type": "system",
-      "lane": "world"
+      "lane": "world",
+      "order": 30
     },
     {
       "id": "P2-1095",
@@ -39193,7 +39197,8 @@
       "notes": [],
       "created": "2026-12-09T01:57:30.794Z",
       "type": "system",
-      "lane": "world"
+      "lane": "world",
+      "order": 40
     },
     {
       "id": "P2-1096",
@@ -39219,7 +39224,8 @@
       "notes": [],
       "created": "2026-12-09T01:57:30.794Z",
       "type": "system",
-      "lane": "world"
+      "lane": "world",
+      "order": 50
     },
     {
       "id": "P2-1097",
@@ -39244,7 +39250,8 @@
       "notes": [],
       "created": "2026-12-09T01:57:30.795Z",
       "type": "system",
-      "lane": "world"
+      "lane": "world",
+      "order": 70
     }
   ]
 }

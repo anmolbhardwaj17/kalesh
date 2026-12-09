@@ -3322,3 +3322,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-09 07:27 [P2-1096] tagged: lane world, look auto
 - 2026-12-09 07:27 [P2-1097] tagged: lane world, look auto
 - 2026-12-09 07:27 [P2-1086] deps now: P2-1085, P2-1094, P2-1096
+- 2026-12-09 07:27 order set: P2-1085, P2-1093, P2-1094, P2-1095, P2-1096, P2-1086, P2-1097
