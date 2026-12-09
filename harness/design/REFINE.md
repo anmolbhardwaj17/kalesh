@@ -2,7 +2,7 @@
 
 Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows: 63 (open 61, closed 2). Open by sev: car 15, 10m 15, 3m 7, perf 10, check 14.
+Rows: 64 (open 62, closed 2). Open by sev: car 15, 10m 15, 3m 7, perf 10, check 15.
 
 ## How to use it
 
@@ -50,6 +50,7 @@ None: no system has 2 open rows of one class.
 - people: kurta: 1 (3m 1)
 - proof props (Blender): 1 (3m 1)
 - rail infra: 1 (car 1)
+- render: 1 (check 1)
 - route guidance: 1 (car 1)
 - signals and signs (Blender): 1 (10m 1)
 - skyline marks: 1 (car 1)
@@ -59,7 +60,7 @@ None: no system has 2 open rows of one class.
 - wires (Blender): 1 (10m 1)
 - Yamuna: 1 (10m 1)
 
-## Open rows (61)
+## Open rows (62)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
@@ -124,6 +125,7 @@ None: no system has 2 open rows of one class.
 | R-061 | 12-09 | self | harness | - | check | gp_minimap_route | none of the 5 samples has a turn within 170 m, so map and chevron turn agreement is only none equals none; pick a target whose route turns | P2-1068 |
 | R-062 | 12-09 | self | gps | - | perf | reroute | reroute up to 122.9 ms under load 6 to 10, every 5 s; judge in the window | P2-1068 |
 | R-063 | 12-09 | self | hud | - | car | minimap | readout pill on the top edge covers the objective blip when the blip is clamped to the top edge | P2-1068 |
+| R-064 | 12-09 | self | render | - | check | fly_mode on main | fly_mode fails on main 5de5dd698 without any task change: 5640 console errors 'Too many instances using shader instance variables' (material_storage.cpp:2031, the instance uniform budget, see knowledge_archive rendering-and-look) and 550 to 620 ms frames while flying; makes check:merge red for any change in the fly area (seen on P2-1069) | P2-1069 |
 
 ## Closed rows (2)
 

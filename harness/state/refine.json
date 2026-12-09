@@ -764,6 +764,18 @@
       "what": "readout pill on the top edge covers the objective blip when the blip is clamped to the top edge",
       "from": "P2-1068",
       "state": "open"
+    },
+    {
+      "id": "R-064",
+      "date": "2026-12-09",
+      "source": "self",
+      "system": "render",
+      "class": "",
+      "sev": "check",
+      "where": "fly_mode on main",
+      "what": "fly_mode fails on main 5de5dd698 without any task change: 5640 console errors 'Too many instances using shader instance variables' (material_storage.cpp:2031, the instance uniform budget, see knowledge_archive rendering-and-look) and 550 to 620 ms frames while flying; makes check:merge red for any change in the fly area (seen on P2-1069)",
+      "from": "P2-1069",
+      "state": "open"
     }
   ],
   "notes": [
