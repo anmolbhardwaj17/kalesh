@@ -25,6 +25,7 @@ The orchestrator launches you with the unchanged output of `node harness/bin/tas
 - Assets by id (`assets.mjs`), with a procedural placeholder until the file arrives.
 - The map is signed and locked: never move a road, junction or place; a bend goes to the owner first (decisions.md 2026-11-18, `harness/design/map/BENT_MAP.md`). The grey world is a skeleton now, finish later (`harness/design/map/STAGE4_GREY_TEST.md`; parked finish work is in `harness/design/DEFERRED.md`).
 - Never edit `harness/state/backlog.json`, commit or push.
+- Game skills (`.claude/skills/`, owner 2026-12-10): use the one that fits the task (`godot-gdscript`, `godot-ui-control`, `camera-systems`, `input-systems`, `dialogue-systems`, `game-feel`, `ai-behavior-trees-utility-ai`, `performance-optimization`, `level-design`) as engine know-how. Project rules win where they differ: never run `godot` yourself (no `godot --headless`, `--import` or `--script` from a skill); run every Godot check through `npm run test:godot`, `verify.mjs` or `shoot.mjs` under the heavy lock. Never copy a skill's test runner, CI file or folder layout into the repo.
 
 ## Check your own work
 
