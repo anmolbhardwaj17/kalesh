@@ -10,13 +10,16 @@
 ## them apart is. A body held SQUEEZE_S steers away inside its lane and edges sideways there while it stands (two bodies
 ## on paths that run too close would else hold each other for good). Counts in audit.guard {holds, maxS, at, squeezes,
 ## edges}; a.gh is how long a body has been
-## held, a.gb the id of what held it.
+## held, a.gb the id of what held it. Above the step, room() and unlock() break a mutual stand (two bodies each held by
+## the other): one goes, the other backs off; counts unlocks and backs in audit.guard.
 ## Static: the traffic node holds the agents.
 extends RefCounted
 
 const TG := preload("res://ai/traffic_geo.gd")
 const Solid := preload("res://ai/traffic_solid.gd")
 const Habits := preload("res://ai/traffic_habits.gd")
+const Live := preload("res://ai/traffic_live.gd")
+const Sweep := preload("res://ai/traffic_sweep.gd")
 
 ## Two boxes may brush this deep, metres (the soak counts a pair over 0.05 m; the audit's boxes shrink 0.1 m a side).
 const TOUCH_M := 0.02
@@ -38,6 +41,147 @@ const SQUEEZE_EDGE_M := 0.05
 const EDGE_V := 0.5
 ## A body that edged away goes back to its own place once it has driven this far unheld, or on the next piece, metres.
 const SQUEEZE_BACK_M := 12.0
+## Two bodies standing this long, each the other's body ahead, are a mutual stand (unlock), seconds.
+const MUTUAL_S := 2.0
+## ...the other body crawling no faster than this, metres a second.
+const STAND_V := 0.3
+## A held body is free again once it has driven this far since the hold began, metres.
+const FREE_M := 0.5
+## The one that gives way backs off along its lane this fast once the guard has held the other against it this long
+## (two bodies already touching where each step forward of either goes deeper: a bus turning off f:jf4962.0 and a car
+## nosed into its side from f:jf4963.6), metres a second and seconds.
+const BACK_V := 0.6
+const BACK_AFTER_S := 0.3
+
+
+## The live ring's room for agent a (index i) on piece p after its footprint scan (fr) and the gap on its lane chain
+## (free): also the joins of two paths and the band a bus beside will sweep (P2-1016), the bus's own band, and a mutual
+## stand broken (unlock). Notes in a.lim which rule set the room (scan, gap, merge, sweep, own).
+static func room(t: Node, a: Dictionary, i: int, p: Dictionary, fr: Vector2, free: float, dt: float) -> float:
+	var mr: float = Live.merge_room(t, a, i, p)
+	var sr: float = Sweep.room(t, a, i)
+	a["lim"] = "scan" if fr.x <= free else "gap"
+	if mr < minf(free, sr):
+		a.lim = "merge"
+	elif sr < free:
+		a.lim = "sweep"
+	free = minf(free, minf(mr, sr))
+	var so: float = Sweep.own(t, a, i, free)
+	if so < free:
+		a.lim = "own"
+	return unlock(t, a, i, fr, minf(free, so), dt)
+
+
+## After agent a (index i) looked (fr: the footprint scan's room and the index of the body ahead; free: its room from
+## every rule, traffic.gd _think): a mutual stand is broken. Two bodies each held by the other (by the footprint scan,
+## the join rule, a bus's sweep: a junction path and the lane it joins on the frame Ring Road, f:jf4963.x into
+## f:s1578.3/4, stood 20 s each with the other in its way) wait for good; the one whose other body lies less ahead of
+## it (more beside it; equal, the lower id) looks again past that body and goes on, and the guard below still keeps
+## the two boxes apart. Records a.ld, the id of the body that holds it (-1 none, -2 the player's or a vehicle nobody
+## drives), by the rule that set its room (a.lim). Returns the room.
+static func unlock(t: Node, a: Dictionary, i: int, fr: Vector2, free: float, dt: float) -> float:
+	var bodies: Array = t.bodies
+	var lim := str(a.get("lim", "scan"))
+	var ld := -1
+	if lim == "merge":
+		ld = int(a.get("mb", -1))
+	elif lim == "sweep":
+		ld = int(a.get("sb", -1))
+	elif lim == "own":
+		ld = int(a.get("ob", -1))
+	elif int(fr.y) >= 0 and int(fr.y) < bodies.size():
+		var L: Dictionary = bodies[int(fr.y)]
+		ld = int(L.id) if L.has("k") else -2
+	# held by the guard: what holds it is the body it was held against, whatever the rules saw
+	if a.has("gh"):
+		ld = int(a.get("gb", -1)) if int(a.get("gb", -1)) >= 0 else -2
+	a.ld = ld
+	if ld < 0 or float(a.speed) > STAND_V:
+		return free
+	var j := -1
+	var agents: Array = t.agents
+	for k in agents.size():
+		if int(agents[k].id) == ld:
+			j = k
+			break
+	if j < 0:
+		return free
+	var B: Dictionary = agents[j]
+	if int(B.get("ld", -1)) != int(a.id) or float(B.get("speed", 0.0)) > STAND_V or maxf(float(a.wait), float(B.get("wait", 0.0))) < MUTUAL_S:
+		return free
+	if not _goes_first(a, B):
+		# the one that goes is held by the guard against a: a backs off along its lane to let it by
+		if B.has("gh") and int(B.get("gb", -1)) == int(a.id) and float(B.gh) >= BACK_AFTER_S:
+			if _back(t, a, i, dt):
+				a.erase("nb")
+			else:
+				a["nb"] = true
+			return minf(free, 0.0)
+		return free
+	# a goes, but the guard holds it against B and B cannot back off: a backs off instead, and B goes next
+	if a.has("gh") and int(a.get("gb", -1)) == int(B.id) and bool(B.get("nb", false)) and float(a.gh) >= BACK_AFTER_S * 3.0:
+		if _back(t, a, i, dt):
+			return minf(free, 0.0)
+	_count(t, "unlocks")
+	return TG.free_ahead(i, bodies, t.grid, t.CELL_M, 0.0, Habits.live(t), j).x
+
+
+## Agent a backs off BACK_V for dt along its piece (past its start onto the piece it came from), kept only when it
+## goes no deeper into anything. False when it could not.
+static func _back(t: Node, a: Dictionary, i: int, dt: float) -> bool:
+	var p: Dictionary = t.lanes.piece(a.piece)
+	var step := BACK_V * dt
+	if p.is_empty():
+		return false
+	var g: Variant = before(t, a, i, step)
+	a.s = float(a.s) - step
+	a.dist = float(a.dist) - step
+	# past its piece's start: back onto the piece it came from, when that one runs into this one
+	if float(a.s) < 0.0:
+		var q: Dictionary = t.lanes.piece(str(a.get("pv", "")))
+		if q.is_empty() or not TG.joins(q, p) or float(q.length) + float(a.s) < 0.0:
+			a.s = float(a.s) + step
+			a.dist = float(a.dist) + step
+			return false
+		a.s = float(q.length) + float(a.s)
+		a.piece = str(q.id)
+		a.nxt = str(p.id)
+		p = q
+	t.place(a, p)
+	if g != null and _hit(a, g) != null:
+		var was: Dictionary = g.was
+		for key: Variant in was:
+			a[key] = was[key]
+		if is_instance_valid(a.node):
+			(a.node as Node3D).global_transform = g.xf
+			Solid.put(a.node, bool(a.far))
+		return false
+	_count(t, "backs")
+	return true
+
+
+## One more in audit.guard[what].
+static func _count(t: Node, what: String) -> void:
+	if not t.audit.has("guard"):
+		t.audit["guard"] = {"holds": 0, "maxS": 0.0, "at": [], "squeezes": 0, "edges": 0}
+	t.audit.guard[what] = int(t.audit.guard.get(what, 0)) + 1
+
+
+## Of two bodies in a mutual stand, true when a goes first: not when the guard just held a's step against b (b is in
+## its way for real), yes when it just held b's against a; else (neither or both held) the one whose other body lies
+## less ahead of it, else the lower id. (Not the one that stood longer: the two took turns a few centimetres each and stood 72 s.)
+static func _goes_first(a: Dictionary, b: Dictionary) -> bool:
+	var a_held := a.has("gh") and int(a.get("gb", -1)) == int(b.id)
+	var b_held := b.has("gh") and int(b.get("gb", -1)) == int(a.id)
+	if a_held != b_held:
+		return b_held
+	var ap: Vector3 = a.get("dp", a.p)
+	var bp: Vector3 = b.get("dp", b.p)
+	var a_sees := (bp - ap).dot(a.get("hd", a.f))
+	var b_sees := (ap - bp).dot(b.get("hd", b.f))
+	if absf(a_sees - b_sees) > 0.01:
+		return a_sees < b_sees
+	return int(a.id) < int(b.id)
 
 
 ## Before agent a (index i) steps `dt`: the bodies its step could touch and how deep it is in each now, with a copy
@@ -74,10 +218,23 @@ static func before(t: Node, a: Dictionary, i: int, dt: float) -> Variant:
 				near.append(B)
 				depth.append(TG.box_overlap(a, B, 0.0))
 	if near.is_empty():
-		a.erase("gh")
+		_clean(a, dt)
 		return null
 	var node: Node3D = a.node if is_instance_valid(a.node) else null
 	return {"near": near, "depth": depth, "was": a.duplicate(), "xf": node.global_transform if node != null else Transform3D(), "from": at, "hd": a.get("hd", a.f)}
+
+
+## A step the guard let through: a held body counts as held (a.gh grows) until it has driven FREE_M since the hold
+## began (a.g0), so a body that creeps a few millimetres between holds is still seen as held (a car and a bus held
+## against each other on the frame took turns of a tick each, a.gh never passed 0.4 s while both stood 20 s).
+static func _clean(a: Dictionary, dt: float) -> void:
+	if not a.has("gh"):
+		return
+	if float(a.dist) - float(a.get("g0", a.dist)) >= FREE_M:
+		a.erase("gh")
+		a.erase("g0")
+	else:
+		a.gh = float(a.gh) + dt
 
 
 ## After the step: the first body a is now (or was half way) deeper inside than before, beyond TOUCH_M; else null.
@@ -91,8 +248,10 @@ static func _hit(a: Dictionary, g: Dictionary) -> Variant:
 	var near: Array = g.near
 	for j in near.size():
 		var B: Dictionary = near[j]
-		var allowed := maxf(float(g.depth[j]), TOUCH_M)
-		if TG.box_overlap(a, B, 0.0) > allowed + 1e-4 or (not mid.is_empty() and TG.box_overlap(mid, B, 0.0) > allowed + 1e-4):
+		# (no slack past a depth already over TOUCH_M: 1e-4 a step let a creeping car ratchet 0.06 m into a bus)
+		var d0 := float(g.depth[j])
+		var allowed := TOUCH_M + 1e-4 if d0 <= TOUCH_M else d0 + 1e-6
+		if TG.box_overlap(a, B, 0.0) > allowed or (not mid.is_empty() and TG.box_overlap(mid, B, 0.0) > allowed):
 			return B
 	return null
 
@@ -107,7 +266,7 @@ static func after(t: Node, a: Dictionary, g: Variant, dt: float) -> void:
 		return
 	var B: Variant = _hit(a, g)
 	if B == null:
-		a.erase("gh")
+		_clean(a, dt)
 		return
 	var was: Dictionary = g.was
 	for key: Variant in a.keys():
@@ -116,6 +275,8 @@ static func after(t: Node, a: Dictionary, g: Variant, dt: float) -> void:
 	for key: Variant in was:
 		a[key] = was[key]
 	a.speed = 0.0
+	if not a.has("gh"):
+		a.g0 = float(a.dist)
 	a.gh = float(a.get("gh", 0.0)) + dt
 	a.gb = (B as Dictionary).get("id", -1)
 	# a body held counts as waiting (the live ring takes one stuck out of sight out at stuck_s)

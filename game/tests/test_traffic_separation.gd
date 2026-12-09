@@ -3,7 +3,8 @@
 ## Ring Road by the ISBT), with the player's vehicle standing at the pin: 300 s of sim on 10 seeds each with
 ## KALESH_SOAK=full, 3 seeds x 60 s in the suite. Every second tick every pair of drawn boxes is measured with no inset:
 ## a pair over 0.05 m inside each other is an overlap. The separation guard (traffic_guard.gd) may hold a body still;
-## one held 20 s is a dead lock. Counts are printed per site. Fails on main before the guard (1434, 127 and 3892
+## one held 20 s is a dead lock, and so is one that stood 19 s not queued behind the player's vehicle (the live ring's
+## 20 s stuck take-out would else hide it: headless, every body is out of sight). Counts are printed per site. Fails on main before the guard (1434, 127 and 3892
 ## overlap checks, worst 1.43 m): the rule list alone left cut-ins, bus sweeps and crossing paths at these sites.
 ## The lanes come from the composite city's tiles (game/world/tiles_city/, gitignored): a checkout without them skips.
 extends RefCounted
@@ -17,6 +18,7 @@ const CityIndex := preload("res://world/streaming/city_index.gd")
 const WorldFrame := preload("res://geo/world_frame.gd")
 const SpawnPins := preload("res://world/spawn_pins.gd")
 const Check := preload("res://tests/check.gd")
+const Habits := preload("res://ai/traffic_habits.gd")
 
 const SITES := ["cp_inner_circle", "ito_flyover_south", "frame_ring_road_isbt"]
 ## Sim seconds a seed runs, and the seeds a site runs: the full soak (KALESH_SOAK=full, about 11 minutes on a loaded
@@ -30,6 +32,9 @@ const DT := 1.0 / 60.0
 const OVER_M := 0.05
 ## A body the guard holds still longer than this is a dead lock, seconds.
 const HELD_S := 20.0
+## A body that stands this long (a.wait) is a dead lock unless it queues behind the player's standing vehicle: just
+## under the live ring's stuck take-out (ring.json stuck_s 20, which takes one out of sight and would else hide it).
+const STAND_S := 19.0
 ## Tiles whose middle lies within this of the site are read (the ring's drop_m, 240 m, plus a tile).
 const READ_M := 520.0
 
@@ -62,7 +67,26 @@ func _lanes_round(index: RefCounted, at: Vector2) -> RefCounted:
 	for key in keys:
 		var tile: Dictionary = TileReader.read(index.path(key))
 		if tile.ok:
-			lanes.attach(tile, lanes.prepare(tile))
+			var part: Variant = lanes.prepare(tile)
+			lanes.attach(tile, part)
+	if OS.get_environment("KALESH_SOAK_TRACE") != "":
+		var hist := {}
+		var shown := 0
+		for id: String in lanes.pieces:
+			var p: Dictionary = lanes.pieces[id]
+			var e: Vector3 = (p.pts as PackedVector3Array)[-1]
+			for nx: String in p.next:
+				var q: Dictionary = lanes.pieces.get(nx, {})
+				if q.is_empty():
+					continue
+				var gap := e.distance_to((q.pts as PackedVector3Array)[0])
+				var b := "0-0.5" if gap < 0.5 else ("0.5-2" if gap < 2.0 else ("2-5" if gap < 5.0 else ("5-20" if gap < 20.0 else "20+")))
+				hist[b] = int(hist.get(b, 0)) + 1
+				if gap > 2.0 and shown < 12:
+					shown += 1
+					var qe: Vector3 = (q.pts as PackedVector3Array)[-1]
+					print("GAP %.1f m %s (%s %s) -> %s (%s %s, its end %.1f m from here) cross %s" % [gap, id, p.kind, p.tile, nx, q.kind, q.tile, e.distance_to(qe), p.tile != q.tile])
+		print("GAPS %s" % hist)
 	return lanes
 
 
@@ -84,15 +108,51 @@ func _soak(lanes: RefCounted, at: Vector2, stand: Dictionary, seed: int) -> Dict
 	car.global_transform = Transform3D(Basis.looking_at(Vector3(sin(stand.heading), 0.0, -cos(stand.heading)), Vector3.UP), stand.pos)
 	traffic.start({"live": true, "seed": seed, "at": [at.x, at.y]})
 	traffic.opts["at"] = Vector3(at.x, 0.0, at.y)
-	var out := {"over": 0, "worst": 0.0, "overList": [], "heldMaxS": 0.0, "agents": 0}
+	var out := {"over": 0, "worst": 0.0, "overList": [], "heldMaxS": 0.0, "agents": 0, "dead": 0, "deadList": []}
 	var ticks := int(_soak_s() / DT)
 	var tick_us := 0
 	var look_us := 0
+	var trace := OS.get_environment("KALESH_SOAK_TRACE") != ""
+	var prev := {}
+	var traced := 0
 	for k in ticks:
 		if clock != null:
 			clock.t = float(clock.t) + DT
+		var snap := {}
+		if trace:
+			for a: Dictionary in traffic.agents:
+				snap[a.id] = {"dp": a.get("dp", a.p), "piece": a.piece, "s": a.s, "lat": a.lat}
 		var u0 := Time.get_ticks_usec()
 		traffic._tick(DT)
+		if trace:
+			var now_over := {}
+			var nn := mini((traffic.agents as Array).size(), (traffic.bodies as Array).size())
+			for hit: Array in TG.overlaps(traffic.bodies, nn, traffic.grid, Traffic.CELL_M, 0.0):
+				var A: Dictionary = traffic.bodies[int(hit[0])]
+				var B: Dictionary = traffic.bodies[int(hit[1])]
+				if float(hit[2]) <= OVER_M or A.has("dead") or B.has("dead"):
+					continue
+				var key := "%s-%s" % [A.get("id", -1), B.get("id", -1)]
+				now_over[key] = float(hit[2])
+				if float(prev.get(key, 0.0)) + 0.01 < float(hit[2]) and traced < 6:
+					traced += 1
+					print("TRACE t %.3f tick %d depth %.3f (was %.3f)" % [k * DT, int(traffic.audit.ticks), float(hit[2]), float(prev.get(key, 0.0))])
+					for X: Dictionary in [A, B]:
+						var sn: Dictionary = snap.get(X.get("id", -2), {})
+						var dpn: Vector3 = X.get("dp", X.p)
+						print("   id %s %s far %s moved %.3f piece %s->%s s %s->%.2f lat %s->%.2f bias %.2f from '%s' speed %.2f hl %.2f gh %.2f cu %.2f" % [X.get("id", -1), X.get("kind", "?"), X.get("far", "-"),
+							dpn.distance_to(sn.get("dp", dpn)), sn.get("piece", "-"), X.get("piece", ""), sn.get("s", "-"), float(X.get("s", 0.0)), sn.get("lat", "-"), float(X.get("lat", 0.0)), float(X.get("bias", 0.0)), X.get("from", ""), float(X.get("speed", 0.0)), float(X.get("hl", 0.0)), float(X.get("gh", 0.0)), float(X.get("cu", 1.0))])
+			for X: Dictionary in traffic.agents:
+				var sn2: Dictionary = snap.get(X.id, {})
+				if sn2.is_empty() or traced > 12:
+					continue
+				var mv := (X.get("dp", X.p) as Vector3).distance_to(sn2.dp)
+				if mv > 3.0:
+					traced += 1
+					var p0: Dictionary = lanes.piece(str(sn2.piece))
+					var p1: Dictionary = lanes.piece(str(X.piece))
+					print("JUMP id %s %s %.1f m: %s (len %.1f, end %s, next %s) -> %s (start %s, back %s) pv %s" % [X.id, X.kind, mv, sn2.piece, float(p0.get("length", 0)), (p0.pts as PackedVector3Array)[-1] if not p0.is_empty() else null, p0.get("next", []), X.piece, (p1.pts as PackedVector3Array)[0] if not p1.is_empty() else null, p1.get("back", []), X.get("pv", "")])
+			prev = now_over
 		tick_us += Time.get_ticks_usec() - u0
 		if k % 2 != 0:
 			continue
@@ -111,11 +171,20 @@ func _soak(lanes: RefCounted, at: Vector2, stand: Dictionary, seed: int) -> Dict
 				out.overList.append("%s/%s %.2f m t %.1f on %s, %s" % [A.kind, B.kind, float(hit[2]), k * DT, A.piece, B.piece])
 		for a: Dictionary in traffic.agents:
 			out.heldMaxS = maxf(float(out.heldMaxS), float(a.get("gh", 0.0)))
+			out.waitMax = maxf(float(out.get("waitMax", 0.0)), float(a.get("wait", 0.0)))
+			if float(a.get("wait", 0.0)) >= STAND_S and not a.has("dl"):
+				a["dl"] = true
+				var why := _stand_chain(traffic, a)
+				if why != "":
+					out.dead = int(out.get("dead", 0)) + 1
+					if (out.deadList as Array).size() < 3:
+						out.deadList.append("t %.1f %s" % [k * DT, why])
 		look_us += Time.get_ticks_usec() - u0
 	out["tickMs"] = tick_us / 1000.0 / maxf(1.0, ticks)
 	out["lookMs"] = look_us / 1000.0 / maxf(1.0, ticks)
 	out["guard"] = (traffic.audit as Dictionary).get("guard", {})
 	out["putDown"] = int(traffic.audit.putDown)
+	out["stuckOut"] = int((traffic.audit.despawned as Dictionary).get("stuck", 0))
 	var ls: Dictionary = traffic.opts.get("ls", {})
 	out["jxS"] = float(ls.get("junctionMaxS", 0.0))
 	out["jxWhy"] = "%s %s" % [ls.get("junctionAt", ""), ls.get("junctionWhy", {})]
@@ -125,6 +194,36 @@ func _soak(lanes: RefCounted, at: Vector2, stand: Dictionary, seed: int) -> Dict
 	if clock != null:
 		clock.t = t_was
 	return out
+
+
+## A body standing STAND_S: "" when it queues behind the player's vehicle or one nobody drives (its chain of bodies
+## ahead, a.ld from traffic_guard.gd unlock, ends there), else the chain that holds it (a dead lock: a loop of bodies
+## each waiting on the next, or one standing with nothing ahead, held by a join or a sweep rule).
+static func _stand_chain(traffic: Node, a: Dictionary) -> String:
+	var by_id := {}
+	for b: Dictionary in traffic.agents:
+		by_id[int(b.id)] = b
+	var chain: Array[String] = []
+	var seen := {}
+	var at: Dictionary = a
+	for n in 30:
+		chain.append("%s %s %s s %.1f v %.2f wait %.1f gh %.1f free %.2f by %s" % [at.id, at.kind, at.piece, float(at.s), float(at.speed), float(at.wait), float(at.get("gh", 0.0)), float(at.get("free", 0.0)), at.get("lim", "-")])
+		seen[int(at.id)] = true
+		var ld := int(at.get("ld", -1))
+		if ld == -2:
+			return ""
+		if ld < 0 or not by_id.has(ld):
+			chain.append("(ld %d)" % ld)
+			break
+		if float((by_id[ld] as Dictionary).get("speed", 0.0)) > 0.3:
+			var m: Dictionary = by_id[ld]
+			chain.append("moving %s %s %s s %.1f v %.2f" % [m.id, m.kind, m.piece, float(m.s), float(m.speed)])
+			break
+		if seen.has(ld):
+			chain.append("(loop to %d)" % ld)
+			break
+		at = by_id[ld]
+	return " -> ".join(chain)
 
 
 func _site(pin_id: String) -> void:
@@ -162,24 +261,39 @@ func _site(pin_id: String) -> void:
 	var look_ms := 0.0
 	var jx := 0.0
 	var jx_why := ""
+	var stuck_out := 0
+	var unlocks := 0
+	var backs := 0
+	var dead := 0
+	var dead_list: Array = []
+	var wait_max := 0.0
+	var seed0 := int(OS.get_environment("KALESH_SOAK_SEED0")) if OS.get_environment("KALESH_SOAK_SEED0") != "" else 7
 	for seed in _seeds():
-		var r := _soak(lanes, at, stand, 7 + seed)
+		var r := _soak(lanes, at, stand, seed0 + seed)
 		over += int(r.over)
 		worst = maxf(worst, float(r.worst))
 		held = maxf(held, float(r.heldMaxS))
 		holds += int((r.guard as Dictionary).get("holds", 0))
+		unlocks += int((r.guard as Dictionary).get("unlocks", 0))
+		backs += int((r.guard as Dictionary).get("backs", 0))
 		if float(r.heldMaxS) >= held and float(r.heldMaxS) > 2.0:
-			worst_hold = "seed %d %s" % [7 + seed, (r.guard as Dictionary).get("at", [])]
+			worst_hold = "seed %d %s" % [seed0 + seed, (r.guard as Dictionary).get("at", [])]
 		if float(r.jxS) > jx:
 			jx = float(r.jxS)
-			jx_why = "seed %d %s" % [7 + seed, r.jxWhy]
+			jx_why = "seed %d %s" % [seed0 + seed, r.jxWhy]
 		most = maxi(most, int(r.agents))
 		put += int(r.putDown)
+		stuck_out += int(r.stuckOut)
+		dead += int(r.dead)
+		for s2: String in r.deadList:
+			if dead_list.size() < 3:
+				dead_list.append("seed %d %s" % [seed0 + seed, s2])
+		wait_max = maxf(wait_max, float(r.get("waitMax", 0.0)))
 		tick_ms += float(r.tickMs) / _seeds()
 		look_ms += float(r.lookMs) / _seeds()
 		for s: String in r.overList:
 			if list.size() < 4:
-				list.append("seed %d %s" % [7 + seed, s])
+				list.append("seed %d %s" % [seed0 + seed, s])
 	print("    %s: %d seeds x %d s: overlaps over %.2f m %d (worst %.2f m), guard holds %d, longest hold %.1f s, agents up to %d, put down %d, tick %.3f ms (the soak's own look %.3f ms), %s, %.1f s wall" % [
 		pin_id, _seeds(), int(_soak_s()), OVER_M, over, worst, holds, held, most, put, tick_ms, look_ms, str(Check.machine_load().line), (Time.get_ticks_msec() - t0) / 1000.0])
 	for s: String in list:
@@ -187,9 +301,13 @@ func _site(pin_id: String) -> void:
 	if worst_hold != "":
 		print("      longest hold: " + worst_hold)
 	print("      longest stand on a junction path %.1f s: %s" % [jx, jx_why])
+	print("      mutual stands unlocked %d (backs %d), longest stand %.1f s, taken out stuck %d, dead locks (stood %d s, not behind the player's vehicle) %d" % [unlocks, backs, wait_max, stuck_out, int(STAND_S), dead])
+	for s3: String in dead_list:
+		print("      dead lock: " + s3)
 	t.ok(most >= 10 and put > most, "%s: the ring ran (up to %d agents, %d put down)" % [pin_id, most, put])
 	t.ok(over == 0, "%s: no two bodies over %.2f m inside each other (%d checks did, worst %.2f m: %s)" % [pin_id, OVER_M, over, worst, list])
 	t.ok(held < HELD_S, "%s: no body held still by the guard for %d s (longest %.1f s)" % [pin_id, int(HELD_S), held])
+	t.ok(dead == 0, "%s: no dead lock (%d bodies stood %d s not queued behind the player's vehicle: %s)" % [pin_id, dead, int(STAND_S), dead_list])
 
 
 func test_no_overlap_at_the_cp_arc() -> void:

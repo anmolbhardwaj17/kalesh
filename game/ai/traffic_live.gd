@@ -344,7 +344,7 @@ static func next_of(t: Node, a: Dictionary, p: Dictionary) -> String:
 	var stills := _stills(t)
 	for n: Variant in p.next:
 		var q: Dictionary = t.lanes.piece(str(n))
-		if q.is_empty() or not LaneRouter.usable(q, mode) or (q.pts as PackedVector3Array).size() < 2 or not _goes_on(t, q, mode, DEPTH):
+		if q.is_empty() or not LaneRouter.usable(q, mode) or (q.pts as PackedVector3Array).size() < 2 or not TG.joins(p, q) or not _goes_on(t, q, mode, DEPTH):
 			continue
 		var w := (3.0 if e.dot(TG.dir(q.pts, false)) > 0.9 else 1.0) * (0.001 if _blocked(t, q, stills) else 1.0)
 		ids.append(str(n))
@@ -393,7 +393,7 @@ static func _goes_on(t: Node, q: Dictionary, mode: String, depth: int) -> bool:
 		var r: Dictionary = t.lanes.piece(str(n))
 		if r.is_empty():
 			return true
-		if LaneRouter.usable(r, mode) and (r.pts as PackedVector3Array).size() >= 2 and _goes_on(t, r, mode, depth - 1):
+		if LaneRouter.usable(r, mode) and (r.pts as PackedVector3Array).size() >= 2 and TG.joins(q, r) and _goes_on(t, r, mode, depth - 1):
 			return true
 	return false
 
@@ -468,6 +468,7 @@ static func merge_room(t: Node, a: Dictionary, i: int, p: Dictionary) -> float:
 	if into == "" or left > MERGE_LOOK_M:
 		return INF
 	var best := INF
+	a["mb"] = -1
 	var ap: Vector3 = a.p
 	var agents: Array = t.agents
 	for j in agents.size():
@@ -485,7 +486,10 @@ static func merge_room(t: Node, a: Dictionary, i: int, p: Dictionary) -> float:
 		var fa := left - float(a.hl)
 		var fb := bl - float(b.hl)
 		if fb < fa or (is_equal_approx(fb, fa) and j < i):
-			best = minf(best, left - bl - float(a.hl) - float(b.hl))
+			var r := left - bl - float(a.hl) - float(b.hl)
+			if r < best:
+				best = r
+				a["mb"] = int(b.id)
 	return best
 
 

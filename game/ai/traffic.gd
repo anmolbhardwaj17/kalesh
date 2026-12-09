@@ -386,9 +386,8 @@ func _think(a: Dictionary, i: int, dt: float, focus: Vector3) -> bool:
 	var k: Dictionary = a.k
 	var cruise: float = float(k.speed) * float(a.v0) * (0.5 if float(p.width) < TG.NARROW_M - 0.8 else 1.0) * (0.8 if float(a.hl) > 3.0 else 1.0)
 	var fr := Habits.room_ahead(self, a, i)
-	# (P2-1016) the live ring: also the joins of two paths and the band a bus beside will sweep
-	var free := minf(minf(fr.x, _gap_ahead(a, i, p)), minf(Live.merge_room(self, a, i, p), Sweep.room(self, a, i)) if opts.has("live") else INF)
-	free = minf(free, Sweep.own(self, a, i, free)) if opts.has("live") else free
+	# the live ring: also the joins, a bus's band and a mutual stand (traffic_guard.gd room, P2-1016, P2-1085)
+	var free := Guard.room(self, a, i, p, fr, minf(fr.x, _gap_ahead(a, i, p)), dt) if opts.has("live") else minf(fr.x, _gap_ahead(a, i, p))
 	# a red signal ahead: how far the front may still go
 	var hold := INF
 	if zone != null and signals.approaches.has(a.piece):
