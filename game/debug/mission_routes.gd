@@ -12,6 +12,9 @@
 ##                          sends real mouse events through Input.parse_input_event, as a player's mouse would:
 ##                          {click: [x, y]} (move there, press, release), {wheel: [x, y, steps]} (+ zooms in),
 ##                          {drag: [[x0, y0], [x1, y1]]} (press, move in 6 steps, release); the map acts next frame
+##   hud('subs')            the subtitle on screen (game/ui/hud/subtitles.gd info()) plus {lines: Lines.info()} (P2-1071)
+##   hud('say', opts)       plays lines as a giver or a passer-by would (display and events only, no flag write):
+##                          {set, id | ids, prio: bark | talk (default) | mission}; a missing id shows its key
 extends Node
 
 
@@ -69,7 +72,35 @@ func _hud(a: Array) -> Dictionary:
 			if err != "":
 				return {"ok": false, "error": err}
 			return {"ok": true, "result": ms.info()}
-	return {"ok": false, "error": "hud(cmd): cmd is info, demo, minimap or map, or hud(true|false) (got '%s')" % cmd}
+		"subs":
+			return _subs()
+		"say":
+			var so: Variant = a[1] if a.size() > 1 else {}
+			var lines := get_node_or_null("/root/Lines")
+			if lines == null:
+				return {"ok": false, "error": "hud('say'): the Lines autoload is missing"}
+			if not (so is Dictionary) or not (so.get("set") is String) or not (so.get("ids") is Array or so.get("id") is String):
+				return {"ok": false, "error": "hud('say', opts): opts must be {set, id | ids, prio: bark | talk | mission}"}
+			var prio := str(so.get("prio", "talk"))
+			if not lines.Model.PRIO_NAMES.has(prio):
+				return {"ok": false, "error": "hud('say', {prio}): bark, talk or mission (got %s)" % prio}
+			var ids: Array = so.ids if so.get("ids") is Array else [so.id]
+			var n: int = lines.say(str(so.set), ids, int(lines.Model.PRIO_NAMES[prio]))
+			var r := _subs()
+			r.result["played"] = n
+			return r
+	return {"ok": false, "error": "hud(cmd): cmd is info, demo, minimap, map, subs or say, or hud(true|false) (got '%s')" % cmd}
+
+
+## The subtitle on screen and the line player (P2-1071): Subtitles.info() plus {lines: Lines.info()}.
+func _subs() -> Dictionary:
+	var subs := get_node_or_null("/root/Subtitles")
+	var lines := get_node_or_null("/root/Lines")
+	if subs == null or lines == null:
+		return {"ok": false, "error": "hud('subs'): the Subtitles or Lines autoload is missing"}
+	var out: Dictionary = subs.info()
+	out["lines"] = lines.info()
+	return {"ok": true, "result": out}
 
 
 ## Real mouse events (P2-1070): the same path a player's mouse takes (the viewport's GUI input).

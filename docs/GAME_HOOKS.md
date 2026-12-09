@@ -263,6 +263,15 @@ The grey HUD frame is the autoload `Hud` (`game/ui/hud/hud.gd`, logic `hud_model
 
 Event (GameEvents): `hud_objective` `{text, title}` each time a goal shows top centre (a mission's `mission:objective` or the demo).
 
+## Lines and subtitles (P2-1071)
+
+The line player is the autoload `Lines` (`game/missions/lines.gd`, logic `lines_model.gd`): it plays lines of `game/data/lines/<set>.json` (each `{id, speaker, hi, romanized, en, sec, voice}`) on SimClock, mission over talk over barks (a higher line cuts, an equal one waits, a bark plays only into silence). A mission objective's `say: {set, ids}` plays at mission priority when it starts; a fail, retry, skip or quit stops it. The subtitle is the autoload `Subtitles` (`game/ui/hud/subtitles.gd`): bottom centre, speaker, the romanized Hinglish line and the English row, moved up off the prompt and the start card, hidden with the HUD. No audio: voice ids only.
+
+- `hud('subs')`: `{visible, seq, id, speaker, rows: [{row (speaker, line, en), text, px, rect}], rect, shownFrame, eventFrame, lagFrames (process frames from the line's dialogue:line to the first frame the subtitle showed it), avoid (rects kept clear), overlaps, english, screen, lines: {current: {id, set, prio, leftS, missing}, queued, seq, warnings, cuts, dropped, frame}}`.
+- `hud('say', opts)`: plays lines as a giver or a passer-by would (display and events only): `{set, id | ids, prio: bark | talk | mission}`. A missing id shows its key (`set.id`) and logs one warning. Answers `hud('subs')` plus `played`.
+
+Events (GameEvents): `dialogue:line` `{seq, id, set, speaker, romanized, en, hi, sec, voice, prio (0 bark, 1 talk, 2 mission), missing, frame (process frame)}`; `dialogue:cut` `{id, seq, by}`; `dialogue:end` `{seq}`.
+
 ## Map screen (P2-1070)
 
 The full screen map is the autoload `MapScreen` (`game/ui/map_screen/map_screen.gd`; logic `map_model.gd`, data `map_data.gd`, drawing `map_draw.gd`, districts `game/data/map_screen.json` from `tools/fixtures/gen_map_screen.mjs`). M (`map_screen`) opens and closes it in the streamed city (not in fly mode, over the pause menu or a card); Escape closes it. Open, it holds the sim (SimClock.hold, released on close only when it made the hold), covers the HUD (group `hud_cover`) and frees the cursor. It is in the group `hud`, so `hud(false)` hides it too. Zoom: the wheel about the cursor or `map_zoom_in` / `map_zoom_out` (= and -), 3 steps (1x, 2x, 4x); pan: drag or the move keys. A click sets the GPS target as a player `waypoint`; a click on the waypoint clears it; the panel's Route to next mission sets an `objective` target at the next giver of the lead.

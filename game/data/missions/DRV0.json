@@ -12,9 +12,10 @@
   ],
   "objectives": [
     {"id": "leave", "kind": "ride_to", "goal": "goal_drv0_leave", "marker": {"block": "centre", "x": 704.4, "z": -4517.2, "r": 12},
-     "expected_s": 20, "fails": [{"when": "vehicle_wrecked", "reason": "fail_drv0_wrecked"}]},
+     "expected_s": 20, "fails": [{"when": "vehicle_wrecked", "reason": "fail_drv0_wrecked"}],
+     "say": {"set": "fixture", "ids": ["drv0_go_1", "drv0_go_2", "drv0_go_3", "drv0_go_4"]}},
     {"id": "stop", "kind": "stop_at", "goal": "goal_drv0_stop", "marker": {"block": "centre", "x": 768.4, "z": -4377.2, "r": 12},
-     "timer": 60, "expected_s": 30,
+     "timer": 60, "expected_s": 30, "say": {"set": "fixture", "ids": ["drv0_stop_1"]},
      "fails": [{"when": "timer", "reason": "fail_drv0_late"}, {"when": "vehicle_wrecked", "reason": "fail_drv0_wrecked"}]}
   ],
   "checkpoints": [{"id": "cp_stop", "at": "stop"}],

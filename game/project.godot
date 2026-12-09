@@ -26,6 +26,8 @@ SaveGame="*res://core/save_service.gd"
 Missions="*res://missions/mission_runner.gd"
 Hud="*res://ui/hud/hud.gd"
 Cards="*res://ui/hud/cards.gd"
+Lines="*res://missions/lines.gd"
+Subtitles="*res://ui/hud/subtitles.gd"
 MapScreen="*res://ui/map_screen/map_screen.gd"
 
 [display]

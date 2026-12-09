@@ -318,6 +318,11 @@ static func _label(parent: Control, colour: Color, align := HORIZONTAL_ALIGNMENT
 	return l
 
 
+## The start card's screen rect while it shows, else null (the subtitle keeps off it, P2-1071).
+func start_rect() -> Variant:
+	return _start.get_global_rect() if _start != null and _start.is_visible_in_tree() else null
+
+
 ## What state().mission.card reports: the model's info plus what is on screen.
 func info() -> Dictionary:
 	var out := model.info()
