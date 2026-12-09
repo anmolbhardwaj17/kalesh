@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-09T01:58:46.511Z",
+  "updated": "2026-12-09T03:27:47.943Z",
   "phases": [
     {
       "id": "P0",
@@ -38932,7 +38932,7 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [
         "Paused by owner 2026-12-09: WIP pushed on task/P2-1085-traffic-separation (traffic_guard.gd, test_traffic_separation.gd), not verified. Resume from the branch.",
@@ -38944,7 +38944,10 @@
       "type": "system",
       "lane": "world",
       "started": "2026-12-09T01:58:46.511Z",
-      "order": 10
+      "order": 10,
+      "done": "2026-12-09T03:27:47.925Z",
+      "summary": "Separation guard and wrong-way link skip, proven at CP: CP soak 10x300 s 0 overlaps 0 dead locks (main: 1894 overlap checks, worst 1.81 m); link skip unit test fails with the skip removed (70 m step); traffic_ring_cp overlaps 0, 8 moving in view; check:merge 65285f1c7 green with golden_pd01_pass rerun alone after a load stall; 0 console errors",
+      "commit": "65285f1c7"
     },
     {
       "id": "P2-1086",

@@ -3328,3 +3328,7 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-09 07:28 [P2-1085] start (attempt 1): Traffic separation guard and the wrong-way link skip, proven at the CP arc (separation class, piece 1)
 - 2026-12-09 08:21 replan RP-188 from note mmxfj7wgi: applied: heavySlots 1 in kit.config.json (main 637681e3c), decisions.md entry
 - 2026-12-09 08:21 mentor message mmxfj7wgi handled (triage direction): We do not. Heavy lock is now one slot: one Godot on the machine at a time, the two builders take turns on game runs.
+- 2026-12-09 08:57 [P2-1085] done: Separation guard and wrong-way link skip, proven at CP: CP soak 10x300 s 0 overlaps 0 dead locks (main: 1894 overlap checks, worst 1.81 m); link skip unit test fails with the skip removed (70 m step); traffic_ring_cp overlaps 0, 8 moving in view; check:merge 65285f1c7 green with golden_pd01_pass rerun alone after a load stall; 0 console errors
+- 2026-12-09 08:57 refine R-057 added from P2-1085 [perf] traffic: the guard costs about 0.17 ms a tick in the soak (0.63 vs 0.46 ms); in game 1.9 ms mean at load 11; judge in the window
+- 2026-12-09 08:57 refine R-058 added from P2-1085 [check] harness: traffic_ring_cp and golden_pd01_pass stall at about 0.06x sim speed under GPU contention (fence timeouts) and pass alone; the smoke needs a sim speed guard or a retry rule
+- 2026-12-09 08:57 refine R-059 added from P2-1085 [10m] traffic: a two-wheeler stands beside the player's stopped auto through the whole watch (P2-1096 class)
