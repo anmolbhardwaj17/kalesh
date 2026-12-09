@@ -19,6 +19,8 @@ const LOOK_M := 24.0
 const MERGE_C := 0.97
 ## Lanes narrower than this are shared by both directions: a body keeps left in them.
 const NARROW_M := 4.0
+## (P2-1085) A `next` piece starting further than this from a piece's end is no way on (joins()), metres.
+const JOIN_M := 2.0
 
 
 ## (P2-1015) True when a ring body (no zone) keeps left on piece p (frame keep_left): a narrow lane with no piece of
@@ -128,6 +130,16 @@ static func _smooth_dir(pts: PackedVector3Array, i: int, d: Vector3, f: float) -
 	return m.normalized() if m.length_squared() > 1e-6 else d
 
 
+## (P2-1085) True when piece q starts where piece p ends (within JOIN_M): a `next` link a body can drive on. About
+## one link in eleven round CP (319 of 3467) leads a junction path into a lane that runs the other way (the lane ENDS
+## where the path ends, 6 to 90 m from its start): a body that took one jumped there in one tick, into whatever stood
+## at the lane's start (the CP leak of P2-1085, 0.95 m). A bake fault; the traffic never takes such a link.
+static func joins(p: Dictionary, q: Dictionary) -> bool:
+	var a: PackedVector3Array = p.pts
+	var b: PackedVector3Array = q.pts
+	return a.size() > 0 and b.size() > 0 and a[a.size() - 1].distance_squared_to(b[0]) <= JOIN_M * JOIN_M
+
+
 ## The flat unit direction of a piece at its end (`at_end`) or its start.
 static func dir(pts: PackedVector3Array, at_end: bool) -> Vector2:
 	var a := pts[maxi(0, pts.size() - 2)] if at_end else pts[0]
@@ -160,7 +172,7 @@ static func grid(bodies: Array, cell: float) -> Dictionary:
 ## over MERGE_DEG) whose paths meet, one of them on a junction path, also give way by the crossing rule (the
 ## nearer goes first), each body's own width counted along the shallow cut; before it two such paths met side by
 ## side (a bus and a two-wheeler 0.5 m inside each other on the frame, an auto and a two-wheeler 0.85 m at CP).
-static func free_ahead(i: int, bodies: Array, g: Dictionary, cell: float, shift := 0.0, merge := false) -> Vector2:
+static func free_ahead(i: int, bodies: Array, g: Dictionary, cell: float, shift := 0.0, merge := false, skip := -1) -> Vector2:
 	var A: Dictionary = bodies[i]
 	if not bool(A.vis):
 		return Vector2(INF, -1.0)
@@ -183,7 +195,7 @@ static func free_ahead(i: int, bodies: Array, g: Dictionary, cell: float, shift 
 				continue
 			for j: int in bucket:
 				# (P2-786) a grid made from more bodies than there are now (one was taken out since): not looked at
-				if j == i or j >= nb:
+				if j == i or j >= nb or j == skip:
 					continue
 				var B: Dictionary = bodies[j]
 				# (P2-546) another body as drawn: turned on its curve across the lane, its middle at dp facing hd
