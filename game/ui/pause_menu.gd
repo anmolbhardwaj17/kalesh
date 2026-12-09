@@ -8,9 +8,12 @@
 ## While open the sim is held (SimClock.hold, released on close only when this menu made the hold), frames keep drawing.
 ## In the group "hud", so the debug hook hud(false) hides it for clean shots. Hook: state().pause (docs/GAME_HOOKS.md);
 ## scripts drive it with real keys through fly('key').
+## P2-1069: while a mission runs it shows the mission panel (game/ui/hud/mission_panel.gd): Enter Retry checkpoint,
+## R Restart mission, Backspace Quit mission; a pick closes the menu, then the runner acts. state().pause.mission.
 extends CanvasLayer
 
 const Presets := preload("res://core/time_presets.gd")
+const MissionPanel := preload("res://ui/hud/mission_panel.gd")
 
 const BG := Color(0.08, 0.09, 0.1, 0.8)
 const INK := Color("#fbf7ea")
@@ -34,6 +37,7 @@ var picks := 0
 var last_pick := ""
 var _held := false
 var _fly_menu_prev := false
+var _map_prev := false
 var _note_left := 0.0
 var _k := 1.0
 var _panel: PanelContainer
@@ -46,6 +50,8 @@ var _controls: Label
 var _foot: Label
 var _note_panel: PanelContainer
 var _note: Label
+## P2-1069: the mission panel (game/ui/hud/mission_panel.gd), shown while a mission runs.
+var _mission: MissionPanel
 
 
 ## The key names of an action's key events ("W or Up"); joypad events are left out. Pure, unit tested.
@@ -86,6 +92,8 @@ func _ready() -> void:
 	box.add_theme_constant_override("separation", 8)
 	_panel.add_child(box)
 	_title = _label(box, INK, "Paused")
+	_mission = MissionPanel.new()
+	box.add_child(_mission)
 	_row_label = _label(box, INK, "Time of day")
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 6)
@@ -132,9 +140,17 @@ func _process(delta: float) -> void:
 	var fly := get_node_or_null("/root/FlyMode")
 	var fly_menu: bool = fly != null and fly.get("hud") != null and bool(fly.hud.get("menu_open"))
 	# Esc closes fly mode's place list first: the same press must not open this menu
-	if _just("pause_menu") and not fly_menu and not _fly_menu_prev:
+	# P2-1070: Esc closes the open map screen (MapScreen processes after this menu), so the menu leaves that press
+	var map := get_node_or_null("/root/MapScreen")
+	var map_open: bool = map != null and bool(map.get("is_open"))
+	if _just("pause_menu") and not fly_menu and not _fly_menu_prev and not map_open and not _map_prev:
 		set_open(not is_open)
 	_fly_menu_prev = fly_menu
+	_map_prev = map_open
+	var choice := _mission.poll()
+	if choice != "" and is_open:
+		set_open(false)
+		_mission.choose(choice)
 	if _just("time_cycle"):
 		pick(Presets.cycled(_hour(), 1))
 	if _note_left > 0.0:
@@ -173,6 +189,7 @@ func set_open(on: bool) -> void:
 	_panel.visible = on
 	var clock := get_node_or_null("/root/SimClock")
 	if on:
+		_mission.refresh()
 		_mark()
 		_layout()
 		if clock != null and not bool(clock.paused):
@@ -249,7 +266,7 @@ func info() -> Dictionary:
 	for l in _help:
 		help.append(l.text)
 	return {"open": is_open, "held": _held, "preset": Presets.PRESETS[cur].id if cur >= 0 else "", "picks": picks,
-		"lastPick": last_pick, "note": _note.text if _note_panel.visible else "", "help": help,
+		"lastPick": last_pick, "mission": _mission.info(), "note": _note.text if _note_panel.visible else "", "help": help,
 		"presets": Presets.PRESETS.map(func(p: Dictionary) -> String: return str(p.id))}
 
 
@@ -287,6 +304,7 @@ func _layout() -> void:
 	_controls.add_theme_font_size_override("font_size", int(16 * _k))
 	_row_foot.add_theme_font_size_override("font_size", int(11 * _k))
 	_foot.add_theme_font_size_override("font_size", int(13 * _k))
+	_mission.set_scale_k(_k)
 	for b in _buttons:
 		b.add_theme_font_size_override("font_size", int(14 * _k))
 	for l in _help:

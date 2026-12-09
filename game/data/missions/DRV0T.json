@@ -1,0 +1,21 @@
+{
+  "id": "DRV0T",
+  "_note": "P2-1069 (GAMEPLAY_TRACK.md GP-6): the fail drill of the test mission DRV0 for the mission cards, so three timer fails at one checkpoint fit one play script on a loaded machine. The same stand, area, drop zone, goal and fail words as DRV0; the first objective's marker is the stand itself (25 m, done on the first tick in the auto), and the drop zone's timer is 12 s (the checkpoint); a last 2 s wait gives Skip checkpoint somewhere to go (the core offers Skip only when an objective lies past the checkpoint, so DRV0, whose checkpoint is its last objective, never offers it). Not a story milestone.",
+  "lead": "driver",
+  "name": "mission_drv0",
+  "giver": {"kind": "phone", "who": "test"},
+  "start": {"pin": "pd01_auto_stand", "vehicle": "auto", "hour": 15.0},
+  "area": {"block": "centre", "x": 735, "z": -4500, "r": 600},
+  "objectives": [
+    {"id": "leave", "kind": "ride_to", "goal": "goal_drv0_leave", "marker": {"block": "centre", "x": 713.0, "z": -4648.0, "r": 25},
+     "expected_s": 5, "fails": [{"when": "vehicle_wrecked", "reason": "fail_drv0_wrecked"}]},
+    {"id": "stop", "kind": "stop_at", "goal": "goal_drv0_stop", "marker": {"block": "centre", "x": 768.4, "z": -4377.2, "r": 12},
+     "timer": 12, "expected_s": 30,
+     "fails": [{"when": "timer", "reason": "fail_drv0_late"}, {"when": "vehicle_wrecked", "reason": "fail_drv0_wrecked"}]},
+    {"id": "hold", "kind": "wait", "goal": "goal_drv0t_hold", "wait_s": 2, "expected_s": 2}
+  ],
+  "checkpoints": [{"id": "cp_stop", "at": "stop"}],
+  "fails": [{"when": "left_area", "reason": "fail_drv0_left"}],
+  "rewards": {"money": {"driver": 150}, "flag": "drv0_done"},
+  "score": {"kind": "time", "medals": {"gold": 40, "silver": 55, "bronze": 75}}
+}
