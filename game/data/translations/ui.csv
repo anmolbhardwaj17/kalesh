@@ -113,3 +113,32 @@ card_fare,Fare
 card_bag,The bag
 phone_new_text,New message
 giver_talk_hint,Talk
+hint_foot_sprint,Sprint
+hint_foot_jump,Jump
+hint_foot_crouch,Crouch
+hint_foot_enter_exit,Get in
+hint_foot_map_screen,Map
+hint_foot_minimap_peek,Show map
+hint_vehicle_handbrake,Handbrake
+hint_vehicle_look_back,Look back
+hint_vehicle_enter_exit,Get out
+hint_vehicle_indicator_left,Indicator
+hint_vehicle_hazard,Hazards
+hint_vehicle_camera_view,Camera
+hint_map_select,Select
+hint_map_set_route,Set route
+hint_map_filter,Filter
+hint_map_place_marker,Place marker
+hint_map_back,Back
+hintrom_foot_sprint,Bhaago
+hintrom_vehicle_look_back,Peeche
+hintrom_map_back,Wapas
+compass_n,N
+compass_e,E
+compass_s,S
+compass_w,W
+marker_waypoint,Waypoint
+marker_custom,My marker
+marker_full,5 markers placed. Remove one first.
+card_set_route,Set route
+card_distance,%s away
