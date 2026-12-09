@@ -7,8 +7,8 @@
 ## 20 s stuck take-out would else hide it: headless, every body is out of sight). Counts are printed per site. Fails on
 ## main before the guard (10 seeds x 300 s: 1434, 127 and 3892 overlap checks at CP, ITO and the frame, worst 1.43 m):
 ## the rule list alone left cut-ins, bus sweeps and crossing paths at these sites.
-## Judged at the CP arc only (P2-1085 piece 1): ITO and the frame print their counts as a report, each naming the task
-## that closes it (P2-1094, P2-1095, P2-1096), until P2-1096 judges all three again.
+## Judged at the CP arc and (P2-1094) the frame: ITO prints its counts as a report naming the tasks that close it
+## (P2-1095, P2-1096), until P2-1096 judges all three again.
 ## The lanes come from the composite city's tiles (game/world/tiles_city/, gitignored): a checkout without them skips.
 extends RefCounted
 
@@ -319,7 +319,7 @@ func test_the_ring_road_at_ito_is_reported() -> void:
 	_site("ito_flyover_south", "closed by P2-1095 (the ITO long body overlap, after the P2-1093 root cause) and P2-1096 (pass or queue behind a standing vehicle)")
 
 
-## (report only) The frame Ring Road: the dead locks on merging junction paths close in P2-1094 (one right of way order
-## at every merge of junction paths).
-func test_the_frame_ring_road_is_reported() -> void:
-	_site("frame_ring_road_isbt", "closed by P2-1094 (a right of way order at merging junction paths)")
+## The frame Ring Road (judged again from P2-1094: one right of way order at every merge and crossing of junction
+## paths, traffic_way.gd, against its three body loops on f:jf4853.8 and .12).
+func test_no_overlap_on_the_frame_ring_road() -> void:
+	_site("frame_ring_road_isbt")

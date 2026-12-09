@@ -20,6 +20,7 @@ const Solid := preload("res://ai/traffic_solid.gd")
 const Habits := preload("res://ai/traffic_habits.gd")
 const Live := preload("res://ai/traffic_live.gd")
 const Sweep := preload("res://ai/traffic_sweep.gd")
+const Way := preload("res://ai/traffic_way.gd")
 
 ## Two boxes may brush this deep, metres (the soak counts a pair over 0.05 m; the audit's boxes shrink 0.1 m a side).
 const TOUCH_M := 0.02
@@ -58,7 +59,7 @@ const BACK_AFTER_S := 0.3
 ## (free): also the joins of two paths and the band a bus beside will sweep (P2-1016), the bus's own band, and a mutual
 ## stand broken (unlock). Notes in a.lim which rule set the room (scan, gap, merge, sweep, own).
 static func room(t: Node, a: Dictionary, i: int, p: Dictionary, fr: Vector2, free: float, dt: float) -> float:
-	var mr: float = Live.merge_room(t, a, i, p)
+	var mr: float = Way.room(t, a, i, p)
 	var sr: float = Sweep.room(t, a, i)
 	a["lim"] = "scan" if fr.x <= free else "gap"
 	if mr < minf(free, sr):
@@ -171,6 +172,11 @@ static func _count(t: Node, what: String) -> void:
 ## its way for real), yes when it just held b's against a; else (neither or both held) the one whose other body lies
 ## less ahead of it, else the lower id. (Not the one that stood longer: the two took turns a few centimetres each and stood 72 s.)
 static func _goes_first(a: Dictionary, b: Dictionary) -> bool:
+	# (P2-1094) the right of way order (traffic_way.gd) has the first word: the one it lets go goes
+	if str(a.get("lim", "")) == "merge" and int(a.get("mb", -1)) == int(b.id):
+		return false
+	if str(b.get("lim", "")) == "merge" and int(b.get("mb", -1)) == int(a.id):
+		return true
 	var a_held := a.has("gh") and int(a.get("gb", -1)) == int(b.id)
 	var b_held := b.has("gh") and int(b.get("gb", -1)) == int(a.id)
 	if a_held != b_held:
