@@ -3394,3 +3394,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-10 05:23 [P2-1076] deps now: P2-1069, P2-1070, P2-1073, P2-1074, P2-1072, P2-1099, P2-1100, P2-1101, P2-1102
 - 2026-12-10 05:23 order set: P2-1073, P2-1098, P2-1099, P2-1100, P2-1101, P2-1102, P2-1074, P2-1075, P2-1076, P2-1077, P2-1103
 - 2026-12-10 05:24 replan RP-191 done: HUD rework from the signed GTA VI reference: P2-1098 HUD words, P2-1099 corners and motion (vitals top left), P2-1100 bottom right hints, P2-1101 compass and minimise, P2-1102 map for exploring, all in the gameplay lane after P2-1073 and before P2-1074; M01 waits on them; P2-1103 HUD settings after M02. No fog (reference section 5). Wanted HUD row in DEFERRED.md. decisions.md 2026-12-10.
+- 2026-12-10 05:25 [P2-1098] start (attempt 1): HUD words: control hints, compass marks and map place cards
