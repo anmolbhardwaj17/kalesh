@@ -256,7 +256,9 @@ static func free_ahead(i: int, bodies: Array, g: Dictionary, cell: float, shift 
 						# one already over the line goes on
 						var a_first := ra <= 0.0 and rb > 0.0
 						var b_first := rb <= 0.0 and ra > 0.0
-						if b_first or (not a_first and (rb < ra or (is_equal_approx(rb, ra) and j < i))):
+						# (P2-1094) the live ring's right of way order (traffic_way.gd, a.rwgo) lets A go first: it does
+						var ordered := merge and (A.get("rwgo", {}) as Dictionary).has(int(B.get("id", -2)))
+						if not ordered and (b_first or (not a_first and (rb < ra or (is_equal_approx(rb, ra) and j < i)))):
 							room = ra + GAP_M
 				# (P2-790) an agent edging round a vehicle nobody drives with too little lane for SIDE_M passes it by its
 				# own margin (a.still_m, at least traffic_habits CLEAR_M)

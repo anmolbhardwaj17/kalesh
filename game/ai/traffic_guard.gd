@@ -9,7 +9,7 @@
 ## two bodies whose lane lines run a few centimetres too close still pass; deeper than that only a move that takes
 ## them apart is. A body held SQUEEZE_S steers away inside its lane and edges sideways there while it stands (two bodies
 ## on paths that run too close would else hold each other for good). Counts in audit.guard {holds, maxS, at, squeezes,
-## edges}; a.gh is how long a body has been
+## edges, jxMaxS and jxAt: the longest hold on a junction path}; a.gh is how long a body has been
 ## held, a.gb the id of what held it. Above the step, room() and unlock() break a mutual stand (two bodies each held by
 ## the other): one goes, the other backs off; counts unlocks and backs in audit.guard.
 ## Static: the traffic node holds the agents.
@@ -20,6 +20,7 @@ const Solid := preload("res://ai/traffic_solid.gd")
 const Habits := preload("res://ai/traffic_habits.gd")
 const Live := preload("res://ai/traffic_live.gd")
 const Sweep := preload("res://ai/traffic_sweep.gd")
+const Way := preload("res://ai/traffic_way.gd")
 
 ## Two boxes may brush this deep, metres (the soak counts a pair over 0.05 m; the audit's boxes shrink 0.1 m a side).
 const TOUCH_M := 0.02
@@ -58,7 +59,7 @@ const BACK_AFTER_S := 0.3
 ## (free): also the joins of two paths and the band a bus beside will sweep (P2-1016), the bus's own band, and a mutual
 ## stand broken (unlock). Notes in a.lim which rule set the room (scan, gap, merge, sweep, own).
 static func room(t: Node, a: Dictionary, i: int, p: Dictionary, fr: Vector2, free: float, dt: float) -> float:
-	var mr: float = Live.merge_room(t, a, i, p)
+	var mr: float = Way.room(t, a, i, p)
 	var sr: float = Sweep.room(t, a, i)
 	a["lim"] = "scan" if fr.x <= free else "gap"
 	if mr < minf(free, sr):
@@ -175,6 +176,12 @@ static func _goes_first(a: Dictionary, b: Dictionary) -> bool:
 	var b_held := b.has("gh") and int(b.get("gb", -1)) == int(a.id)
 	if a_held != b_held:
 		return b_held
+	# (P2-1094) then the right of way order (traffic_way.gd): the one it lets go goes. After the guard: a step the guard
+	# took back is a body in the way for real, and the order then yields to it too (Way._held_by)
+	if str(a.get("lim", "")) == "merge" and int(a.get("mb", -1)) == int(b.id):
+		return false
+	if str(b.get("lim", "")) == "merge" and int(b.get("mb", -1)) == int(a.id):
+		return true
 	var ap: Vector3 = a.get("dp", a.p)
 	var bp: Vector3 = b.get("dp", b.p)
 	var a_sees := (bp - ap).dot(a.get("hd", a.f))
@@ -298,6 +305,15 @@ static func after(t: Node, a: Dictionary, g: Variant, dt: float) -> void:
 		gd.at = [a.kind, b.get("kind", "still" if b.has("still") else "player"), str(a.piece), str(b.get("piece", "")), snappedf(TG.box_overlap(a, b, 0.0), 0.01),
 			snappedf(float(b.get("gh", 0.0)), 0.1), b.get("gb", -1) == a.id, snappedf(float(b.get("speed", 0.0)), 0.1), _xz(a.get("dp", a.p)), _xz(b.get("dp", b.p)),
 			_xz(a.get("hd", a.f)), _xz(b.get("hd", b.f))]
+	# (P2-1094) the longest hold on a junction path (the held body or the one holding it on one), judged apart from the
+	# lane holds (the frame's side by side lane holds are P2-1096's)
+	if float(a.gh) > float(gd.get("jxMaxS", 0.0)) and (_on_path(t, a) or _on_path(t, B)):
+		gd["jxMaxS"] = snappedf(float(a.gh), 0.01)
+		gd["jxAt"] = [a.kind, str(a.piece), str((B as Dictionary).get("piece", ""))]
+
+
+static func _on_path(t: Node, b: Dictionary) -> bool:
+	return str((t.lanes.piece(str(b.get("piece", ""))) as Dictionary).get("kind", "")) == "path"
 
 
 static func _xz(v: Variant) -> Array:

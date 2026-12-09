@@ -2,7 +2,7 @@
 
 Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows: 77 (open 75, closed 2). Open by sev: car 17, 10m 19, 3m 8, perf 10, check 21.
+Rows: 80 (open 78, closed 2). Open by sev: car 18, 10m 19, 3m 8, perf 11, check 22.
 
 ## How to use it
 
@@ -21,6 +21,7 @@ None: no system has 2 open rows of one class.
 
 - hud: 7 (car 2, 10m 3, 3m 1, check 1)
 - missions: 7 (10m 2, check 5)
+- traffic: 5 (car 1, 10m 1, perf 2, check 1)
 - map screen: 4 (10m 2, check 2)
 - backdrop band: 3 (car 2, perf 1)
 - boot: 3 (perf 2, check 1)
@@ -31,7 +32,6 @@ None: no system has 2 open rows of one class.
 - frame landmarks: 2 (car 2)
 - golden traffic: 2 (perf 1, check 1)
 - HUD look pass: 2 (10m 2)
-- traffic: 2 (10m 1, perf 1)
 - traffic ring: 2 (car 1, perf 1)
 - bake: 1 (check 1)
 - cards: 1 (car 1)
@@ -63,7 +63,7 @@ None: no system has 2 open rows of one class.
 - wires (Blender): 1 (10m 1)
 - Yamuna: 1 (10m 1)
 
-## Open rows (75)
+## Open rows (78)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
@@ -142,6 +142,9 @@ None: no system has 2 open rows of one class.
 | R-075 | 12-09 | self | hud | - | 10m | subtitles look | grey look: no Teko or Mukta fonts and no Devanagari row yet (HUD look pass) | P2-1071 |
 | R-076 | 12-09 | self | missions | - | check | M01 M02 keys | milestones.json has no goal or fail keys for M01 and M02; the writer made goal_m01_*, fail_m01_* etc. from the summaries; GP-13 and GP-14 mission data must use them or rename them with the lines | P2-1072 |
 | R-077 | 12-09 | self | lines | - | 3m | M01 M02 Hindi | Devanagari and romanized lines need a native read in play | P2-1072 |
+| R-078 | 12-09 | self | traffic | - | car | traffic_ring_frame | a traffic auto stands at 0 km/h beside the player's parked car through the whole watch (lane pattern, P2-1096) | P2-1094 |
+| R-079 | 12-09 | self | traffic | - | perf | frame ring | boot load 10.1 to 13.3 s at load 4 to 5.5 and ring tickMsMax 256 ms; judge in the window | P2-1094 |
+| R-080 | 12-09 | self | traffic | - | check | test_traffic_way | the order's unit tests also pass on main's code; only the soak shows before and after | P2-1094 |
 
 ## Closed rows (2)
 

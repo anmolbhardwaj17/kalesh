@@ -131,24 +131,7 @@ func test_only_a_lane_alone_keeps_left() -> void:
 	t.ok(mid.distance_to(Vector3(0.0, 0.0, -5.0)) < 1e-3, "a car on the middle lane stands on the lane's line (%s)" % mid)
 
 
-## (P2-1015) Where two pieces lead into one, the body with more way left to the join gives way (room as if the other
-## were ahead of it in the lane it enters); one going into another lane is not looked at.
-func test_the_farther_body_gives_way_where_two_paths_join() -> void:
-	var host := _Host.new()
-	host.lanes.add("jA", "path", 3.5, ["L"])
-	host.lanes.add("jB", "path", 3.5, ["L"])
-	host.lanes.add("jC", "path", 3.5, ["M"])
-	host.agents = [_agent("jA", 15.0, Vector3(-1, 0, -15)), _agent("jB", 17.0, Vector3(1, 0, -17)), _agent("jC", 18.0, Vector3(4, 0, -18))]
-	var ra := Live.merge_room(host, host.agents[0], 0, host.lanes.piece("jA"))
-	t.ok(is_equal_approx(ra, 5.0 - 3.0 - 2.0), "the one 5 m from the join keeps behind the one 3 m from it (room %.2f)" % ra)
-	t.ok(is_inf(Live.merge_room(host, host.agents[1], 1, host.lanes.piece("jB"))), "the nearer one goes on")
-	t.ok(is_inf(Live.merge_room(host, host.agents[2], 2, host.lanes.piece("jC"))), "a path into another lane is no join")
-	var bus := _agent("jA", 12.0, Vector3(-1, 0, -12))
-	bus.hl = 6.0
-	host.agents = [bus, _agent("jB", 13.0, Vector3(1, 0, -13))]
-	t.ok(is_inf(Live.merge_room(host, bus, 0, host.lanes.piece("jA"))) and Live.merge_room(host, host.agents[1], 1, host.lanes.piece("jB")) < 0.0,
-		"a bus whose nose is nearer the join goes first, though its middle is farther")
-	host.free()
+## (P2-1015 merge_room, the nearer front goes at a join) moved to the right of way order: test_traffic_way.gd (P2-1094).
 
 
 ## (P2-1015) A long body on a turn stands with both axles on its line: its middle cuts a little inside the turn and its
