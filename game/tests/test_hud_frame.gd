@@ -12,6 +12,7 @@ const Model := preload("res://ui/hud/hud_model.gd")
 const Words := preload("res://ui/hud/hud_words.gd")
 const SaveNote := preload("res://ui/hud/save_note.gd")
 const Hud := preload("res://ui/hud/hud.gd")
+const PromptParts := preload("res://ui/hud/hud_prompt.gd")
 const DT := 1.0 / 60.0
 
 var t
@@ -101,6 +102,9 @@ func test_usable_picker() -> void:
 	t.ok(big.prompt.is_empty(), "the prompt never shows past 3 m, whatever the reach")
 	var none := Model.pick_usables([{"id": "x", "dist": 1.0, "verbs": []}])
 	t.ok(none.prompt.is_empty(), "a thing with no verb gets no prompt")
+	var a: Vector3 = PromptParts.roof_anchor(Vector3(10, 0.9, 20), Vector3(11.4, 0.1, 20.3), 0.85)
+	t.ok(a.is_equal_approx(Vector3(10.7, 0.1 + 1.7 + PromptParts.PROMPT_UP_M, 20.15)),
+		"a vehicle's prompt sits over the roof edge on its near door's side (%s)" % [a])
 
 
 func test_readouts() -> void:

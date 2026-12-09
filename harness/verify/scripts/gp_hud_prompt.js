@@ -40,12 +40,25 @@ const autoId = p.value.id;
 if (h.hidden !== '' || !h.visible) problems.push(`the HUD is hidden on foot (${h.hidden})`);
 if (h.elements.speed.visible) problems.push('the speed shows on foot');
 await S.shot('gp_hud_prompt');
-// walk back along the auto: about 4 m from the door, then about 9 m
+// walk back along the auto: about 4 m from the door (facing it again), then about 9 m
 const me = st().player.pos;
 const hd = car.heading;
 const back = [-Math.sin(hd), 0, Math.cos(hd)];
 const at = (m) => [me[0] + back[0] * m, me[1], me[2] + back[2] * m];
 await S.walk([me, at(4.2)], { gait: 'walk', label: 'walk 4 m back along the auto', maxOffM: 2.5 });
+// walking away turned the on-foot camera away from the auto: the look keys turn it back, as a player looks round
+const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
+const c0 = D.clock().t;
+for (;;) {
+  const s0 = st();
+  const cd = s0.camera ? s0.camera.dir : [0, 0, -1];
+  const err = wrap(Math.atan2(car.pos[0] - s0.player.pos[0], -(car.pos[2] - s0.player.pos[2])) - Math.atan2(cd[0], -cd[2]));
+  if (Math.abs(err) < 0.08) break;
+  if (D.clock().t - c0 > 6) { problems.push(`the camera did not turn to the auto (${err.toFixed(2)} rad left)`); break; }
+  D.input('look_x', Math.max(-1, Math.min(1, err * 1.5)));
+  await S.frames(1);
+}
+D.input('look_x', 0);
 await S.waitSim(0.5);
 h = await hud();
 const dotAuto = h.elements.dots.items.find((i) => i.id === autoId);

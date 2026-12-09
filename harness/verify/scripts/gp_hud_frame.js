@@ -91,7 +91,10 @@ const r = await D.mission('start', 'DRV0');
 if (!r || r.id !== 'DRV0') return S.failed(`mission('start', 'DRV0') gave ${JSON.stringify(r)}`);
 await waitHud((i) => i.elements.banner.visible, { sim: 1.0, label: 'the mission goal shows within 1 s' });
 out.missionBannerS = +(D.clock().t - t0).toFixed(2);
-const hev = D.events().find((e) => (e.seq || 0) > seq0 && e.type === 'hud_objective');
+// the event reaches the harness with the next snapshot the game pushes: wait for it (sim time), do not read it at once
+const findHev = () => D.events().find((e) => (e.seq || 0) > seq0 && e.type === 'hud_objective');
+await S.until(() => !!findHev(), { sim: 1.0, label: 'the hud_objective event' }).catch(() => null);
+const hev = findHev();
 out.hudObjective = hev ? hev.data : null;
 if (!hev || !/Netaji/.test(hev.data.text)) problems.push(`no hud_objective event with the goal text: ${JSON.stringify(hev)}`);
 await S.until(() => st().mission && st().mission.route && st().mission.route.on && st().mission.route.points > 1, { sim: 1.5, label: 'the GPS route' });

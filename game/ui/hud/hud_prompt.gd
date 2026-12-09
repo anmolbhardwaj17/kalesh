@@ -7,8 +7,8 @@ const Words := preload("res://ui/hud/hud_words.gd")
 const PlayerMode := preload("res://characters/player_mode.gd")
 
 const INK := Color(0.95, 0.95, 0.92)
-## The prompt sits this far above the roof of a vehicle (m).
-const PROMPT_UP_M := 0.45
+## The prompt sits this far above the roof of a vehicle (m), over the side of its nearest door.
+const PROMPT_UP_M := 0.2
 
 
 ## The usable things near the character: stopped vehicles (their nearest side door, the reach PlayerMode's F uses)
@@ -25,14 +25,17 @@ static func items(tree: SceneTree, player: Node3D) -> Array:
 		if Vector2(n.global_position.x - at.x, n.global_position.z - at.z).length() > Model.DOT_M + 6.0:
 			continue
 		var best := INF
+		var door := n.global_position
 		for d in PlayerMode.doors(n).slice(0, 2):
 			var p: Vector3 = d[1]
-			best = minf(best, Vector2(p.x - at.x, p.z - at.z).length())
+			var dd := Vector2(p.x - at.x, p.z - at.z).length()
+			if dd < best:
+				best = dd
+				door = p
 		var half: Vector3 = n.tune.box_half if "tune" in n and n.tune != null else Vector3(0.9, 0.7, 2.2)
 		var tid := str(n.tune.id) if "tune" in n and n.tune != null else "vehicle"
 		out.append({"id": str(n.name), "name": thing(tid), "dist": snappedf(best, 0.01), "reach": PlayerMode.ENTER_REACH,
-			"verbs": [{"action": "enter_exit", "verb": "verb_get_in"}],
-			"anchor": n.global_position + Vector3.UP * (half.y * 2.0 + PROMPT_UP_M)})
+			"verbs": [{"action": "enter_exit", "verb": "verb_get_in"}], "anchor": roof_anchor(n.global_position, door, half.y)})
 	for u in tree.get_nodes_in_group("usable"):
 		if not (u is Node3D) or not u.has_method("usable"):
 			continue
@@ -41,6 +44,13 @@ static func items(tree: SceneTree, player: Node3D) -> Array:
 		out.append({"id": str(u.name), "name": str(info.get("name", u.name)), "reach": float(info.get("reach", Model.PROMPT_M)),
 			"dist": snappedf(Vector2(a.x - at.x, a.z - at.z).length(), 0.01), "verbs": info.get("verbs", []), "anchor": a})
 	return out
+
+
+## Where a vehicle's prompt sits: over the roof edge on the side of its nearest door (half way from the door point to
+## the body's centre), PROMPT_UP_M above the roof. The door point is at the foot of the vehicle, so the roof is
+## 2 * half_y above it.
+static func roof_anchor(centre: Vector3, door: Vector3, half_y: float) -> Vector3:
+	return Vector3(lerpf(door.x, centre.x, 0.5), door.y + half_y * 2.0 + PROMPT_UP_M, lerpf(door.z, centre.z, 0.5))
 
 
 static func thing(tune_id: String) -> String:
