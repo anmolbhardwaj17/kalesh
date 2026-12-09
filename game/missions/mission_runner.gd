@@ -7,6 +7,9 @@
 ## state().mission is info(): the core's info plus `route` (the GPS: {on, ok, lengthM, points}) and `nodes` (the
 ## live nodes the mission made). The debug hook mission() (game/debug/mission_routes.gd) starts one and picks the fail
 ## card's choices.
+## P2-1069: the cards (autoload Cards, game/ui/hud/cards.gd) follow its events; every choice (the fail card, the pause
+## panel, the hook) first gives back the clock a card slowed or held, and state().mission.card is the card on screen.
+## A quit puts the save's checkpoint back as it was at the start, so a quit mission leaves the save unchanged.
 extends Node
 
 const Core := preload("res://missions/mission_core.gd")
@@ -18,6 +21,8 @@ const MARKER_COLOUR := Color(0.95, 0.62, 0.12, 0.45)
 var core: Core = null
 var _marker: Node3D = null
 var _connected := false
+## The save's checkpoint before the start (a quit puts it back).
+var _cp_before: Variant = null
 
 
 func _ready() -> void:
@@ -49,6 +54,10 @@ func start(id: String) -> Dictionary:
 		c.autosave_fn = Callable(sg, "autosave")
 	c.sink = _on_event
 	core = c
+	_cp_before = null
+	if sg != null and sg.save != null:
+		var cp: Variant = sg.save.data.shared.get("checkpoint")
+		_cp_before = cp.duplicate(true) if cp is Dictionary else null
 	(c.adapter as WorldAdapter).spawn_actors(d.get("actors", []))
 	core.start()
 	return {"ok": true, "mission": core.info()}
@@ -61,6 +70,8 @@ func info() -> Variant:
 	out["route"] = _route_info()
 	out["nodes"] = (core.adapter as WorldAdapter).owned_nodes()
 	out["snapshot"] = _snapshot_info()
+	var cards := get_node_or_null("/root/Cards")
+	out["card"] = cards.info() if cards != null else null
 	return out
 
 
@@ -77,23 +88,38 @@ func _snapshot_info() -> Variant:
 
 
 func retry() -> bool:
+	_release_cards()
 	return core != null and core.retry()
 
 
 func restart() -> bool:
+	_release_cards()
 	return core != null and core.restart()
 
 
 func skip() -> bool:
+	_release_cards()
 	return core != null and core.skip()
 
 
 func quit() -> bool:
 	if core == null:
 		return false
+	_release_cards()
+	var live: bool = core.state != "idle" and core.state != "completed"
 	core.quit()
+	var sg := get_node_or_null("/root/SaveGame")
+	if live and sg != null and sg.save != null:
+		sg.save.set_checkpoint(_cp_before)
 	_end()
 	return true
+
+
+## A card that slowed or held the sim gives it back before a choice acts (a retry restores on a running server).
+func _release_cards() -> void:
+	var cards := get_node_or_null("/root/Cards")
+	if cards != null:
+		cards.release()
 
 
 func _tick(dt: float) -> void:

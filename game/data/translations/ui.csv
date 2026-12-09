@@ -23,3 +23,25 @@ fail_drv0_wrecked,The auto is wrecked
 fail_drv0_left,You left the area
 fail_crs0_late,The timer ran out
 fail_crs0_wrecked,The car is wrecked
+lead_driver,"Bittu, auto driver"
+lead_cop,"SI Meera Rana, police"
+lead_fixer,"Danny, fixer"
+card_mission,Mission
+card_mission_passed,Mission passed
+card_mission_failed,Mission failed
+card_retry,Retry checkpoint
+card_restart,Restart mission
+card_skip,Skip checkpoint
+card_quit,Quit
+card_quit_mission,Quit mission
+card_time,Time
+card_best,Best
+card_new_best,New best
+card_medal,Medal
+card_skip_hint,Enter  continue
+medal_gold,Gold
+medal_silver,Silver
+medal_bronze,Bronze
+medal_none,No medal
+hook_drv0,The stand is watching. Tomorrow the real fares start.
+goal_drv0t_hold,Hold at the drop zone

@@ -3,6 +3,7 @@
   "_note": "P2-1066 (GAMEPLAY_TRACK.md GP-3): the test mission on the golden street. Block centre metres (x east, z south; world = block + the frame offset). From the M01 auto stand (spawn pin pd01_auto_stand, Netaji Subhash Marg southbound by the Red Fort crossing, block about 713, -4651) drive south down Netaji Subhash Marg past a first marker (about 135 m on), then on round its bend to the south-east and stop in the drop zone about 300 m of road from the stand (274 m south, 55 m east) inside a 60 s timer (the checkpoint). Both markers sit on the auto's lane of the lane graph (gps plan from the stand). A parked car (actor parked_car) stands in the kerb lane behind the start and is put back on a retry. Not a story milestone.",
   "lead": "driver",
   "name": "mission_drv0",
+  "hook": "hook_drv0",
   "giver": {"kind": "phone", "who": "test"},
   "start": {"pin": "pd01_auto_stand", "vehicle": "auto", "hour": 15.0},
   "area": {"block": "centre", "x": 735, "z": -4500, "r": 600},

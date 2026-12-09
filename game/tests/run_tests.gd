@@ -125,6 +125,7 @@ const SUITES := [
 	"res://tests/test_mission_runner.gd",
 	"res://tests/test_hud_frame.gd",
 	"res://tests/test_minimap.gd",
+	"res://tests/test_cards.gd",
 	"res://tests/test_audio_drain.gd",
 	"res://tests/test_boot_preload.gd",
 	"res://tests/test_room_image_cache.gd",
