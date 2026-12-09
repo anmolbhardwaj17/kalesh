@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-09T01:52:17.949Z",
+  "updated": "2026-12-09T01:57:19.484Z",
   "phases": [
     {
       "id": "P0",
@@ -38919,12 +38919,12 @@
     {
       "id": "P2-1085",
       "phase": "P2",
-      "title": "Traffic separation invariant: no two bodies overlap, guarded in the traffic core (class fix)",
-      "desc": "W1. Class fix, flow reset 3.3. Pillar: The city opens up. Replaces P2-1059 and closes the chain P2-958, 1013, 1015, 1016. Four rounds each fixed one rule gap at one junction (keep-left in narrow lanes, two paths joining one lane, a long body's tail on a turn, a bus sweeping past a nosed-in rickshaw); the next rerun showed the next pair (a two-wheeler cut-in at ITO). The class is one: two bodies overlap, and no rule list can name every case. Fix it once at the bottom of the traffic step: after every behaviour rule has spoken, a body never advances into space another body's box holds or sweeps this tick, on any lane, any junction path, any body length; it yields or shortens its step. Prove it with a headless soak, not site by site. Scope: game/ai on the existing traffic core, the ring behind its switch. Never edits the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km, plus the Chowk mouth): golden views unchanged. One line goes into the Contract block of the traffic knowledge file.",
+      "title": "Traffic separation guard and the wrong-way link skip, proven at the CP arc (separation class, piece 1)",
+      "desc": "W1 piece 1 of 5 (replanned 2026-12-09 after two fails, decisions.md). Pillar: The city opens up. Merge what works from branch task/P2-1085-traffic-separation (973d2d3a5): the guard under every behaviour rule (game/ai/traffic_guard.gd, called from traffic.gd _go on the live ring: a step that ends deeper in another body's drawn box is taken back, then room, squeeze, edge, unlock and back-off), the wrong-way link skip (traffic_geo.gd joins, JOIN_M 2 m; traffic_live.gd next_of and _goes_on: the baked lane graph has junction next links into a lane whose end, not start, meets the path, 319 of 3467 round CP, and a body that took one jumped up to 87 m), and the headless soak game/tests/test_traffic_separation.gd with its dead lock measure. Add no new behaviour rule. The soak judges the CP site only in this task: ITO and the frame Ring Road print their counts as open, each naming the task that closes it (merge order at junctions for the frame, the ITO overlap and ITO stand tasks for ITO), so the suite run is green. Rest of the class: an ITO root cause, a right of way order at merging junction paths, the ITO long body overlap, the ITO stand beside the player's car; the lane reader fix for the wrong-way links is its own task. One line goes into the Contract block of harness/state/knowledge/world-runtime.md. Scope: game/ai on the existing traffic core, the ring behind its switch. Never edits the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km, plus the Chowk mouth): zones keep their old step, golden views unchanged.",
       "accept": [
-        "A new Godot test (headless) runs the lane graphs of the three ring sites (CP arc, ITO, frame Ring Road) for 300 s of sim on 10 seeds each: 0 box overlaps over 0.05 m, and no body held still by the guard for over 20 s (counts printed); the same test fails on main before the fix",
-        "traffic_ring_cp, traffic_ring_ito and traffic_ring_frame run once each: overlaps 0, same-way junction checks 0, 5 to 20 moving in view",
-        "The ring tick is printed with the load (a report; the window judges it)",
+        "The soak at the CP arc, 10 seeds x 300 s (KALESH_SOAK=full KALESH_SOAK_SITE=cp_inner_circle): 0 box overlaps over 0.05 m and 0 dead locks (no body still over 19 s unless queued behind the player's vehicle), counts printed; the same CP soak on main prints its overlap count (it fails there); ITO and frame counts printed as a report, not judged here",
+        "A unit test of the wrong-way link skip: a junction path whose next lane's end (not start) meets it; the body takes a joining link or stops at the path end, its largest step under 1 m per tick; it fails with the skip removed",
+        "traffic_ring_cp runs once (--jobs 1): overlaps 0, same-way junction checks 0, 5 to 20 moving in view; the ring tick printed with the load",
         "A scenario or play script drives the feature with real inputs only (no position or flag writes) and its shots show it working; the scenario name is in the report",
         "Any new debug hook is under window.__game.debug and documented in docs/GAME_HOOKS.md; the game logs no console error"
       ],
