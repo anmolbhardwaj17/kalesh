@@ -3366,3 +3366,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-09 13:13 refine R-073 added from P2-1071 [10m] hud: the bottom centre subtitle covers the character's feet on foot; raise it on foot
 - 2026-12-09 13:13 refine R-074 added from P2-1071 [check] hud: moving off the prompt is proven only in the unit test; in play the prompt sat on the auto, never at the bottom centre fallback
 - 2026-12-09 13:13 refine R-075 added from P2-1071 [10m] hud: grey look: no Teko or Mukta fonts and no Devanagari row yet (HUD look pass)
+- 2026-12-09 13:14 [P2-1072] start (attempt 1): M01 and M02 lines, giver talk, phone texts and UI words
