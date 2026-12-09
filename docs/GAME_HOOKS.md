@@ -263,6 +263,15 @@ The grey HUD frame is the autoload `Hud` (`game/ui/hud/hud.gd`, logic `hud_model
 
 Event (GameEvents): `hud_objective` `{text, title}` each time a goal shows top centre (a mission's `mission:objective` or the demo).
 
+## Map screen (P2-1070)
+
+The full screen map is the autoload `MapScreen` (`game/ui/map_screen/map_screen.gd`; logic `map_model.gd`, data `map_data.gd`, drawing `map_draw.gd`, districts `game/data/map_screen.json` from `tools/fixtures/gen_map_screen.mjs`). M (`map_screen`) opens and closes it in the streamed city (not in fly mode, over the pause menu or a card); Escape closes it. Open, it holds the sim (SimClock.hold, released on close only when it made the hold), covers the HUD (group `hud_cover`) and frees the cursor. It is in the group `hud`, so `hud(false)` hides it too. Zoom: the wheel about the cursor or `map_zoom_in` / `map_zoom_out` (= and -), 3 steps (1x, 2x, 4x); pan: drag or the move keys. A click sets the GPS target as a player `waypoint`; a click on the waypoint clears it; the panel's Route to next mission sets an `objective` target at the next giver of the lead.
+
+- `hud('map')`: `{open, opens, openMs (open key to the end of the first frame drawn with the map), openFrames, openWorkMs, canOpen ("" or why not), held, simT, zoomStep, zoom, scale, centre, area, imageRect: [x, y, w, h], image: [w, h], cal (game/data/grey_map.json), filters: {missions, landmarks, districts, waypoint}, counts: {missions, landmarks, districts, waypoint, player} (what is drawn now, 0 when closed), markers: {missions: [{ids, lead, world, screen}], landmarks: [{id, name, hero, world, screen}], districts: [{code, open, screen}], waypoint: {kind, world, screen} | null, player: {world, screen, heading}}, routePoints, legend: [{row, shown, only, text, rect, onlyRect}], nextRect, note, districts: [{code, name, open, act, reason}], lead, clicks, lastClick, target: {on, kind, lengthM}, hudCovered, errors}`. Screen points are viewport pixels; world points are `[x, z]` metres.
+- `hud('map', opts)`: first sends real mouse events through `Input.parse_input_event` (the viewport's GUI path, as a player's mouse), then answers as above; the map acts on them in the next frame. `{click: [x, y]}` moves there, presses and releases the left button; `{wheel: [x, y, steps]}` turns the wheel there (positive zooms in); `{drag: [[x0, y0], [x1, y1]]}` presses, moves in 6 steps and releases.
+
+Events (GameEvents): `map:open` and `map:close` `{t}`.
+
 ## How each harness number is measured
 
 | Number | Source |

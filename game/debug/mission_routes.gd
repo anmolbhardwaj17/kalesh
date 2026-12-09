@@ -8,6 +8,10 @@
 ##   hud('demo', opts)      feeds the HUD as mission events and a balance change would, display only
 ##   hud('minimap', opts)   the minimap element; opts {visibility: dynamic|on|off} sets the setting as the settings
 ##                          menu will (P2-1068)
+##   hud('map')             the map screen (game/ui/map_screen/map_screen.gd info(), P2-1070); with opts it first
+##                          sends real mouse events through Input.parse_input_event, as a player's mouse would:
+##                          {click: [x, y]} (move there, press, release), {wheel: [x, y, steps]} (+ zooms in),
+##                          {drag: [[x0, y0], [x1, y1]]} (press, move in 6 steps, release); the map acts next frame
 extends Node
 
 
@@ -54,4 +58,77 @@ func _hud(a: Array) -> Dictionary:
 			if mo is Dictionary and (mo as Dictionary).has("visibility") and not hud.minimap.model.set_visibility(str(mo.visibility)):
 				return {"ok": false, "error": "hud('minimap', {visibility}): dynamic, on or off (got %s)" % mo.visibility}
 			return {"ok": true, "result": hud.info().elements.minimap}
-	return {"ok": false, "error": "hud(cmd): cmd is info, demo or minimap, or hud(true|false) (got '%s')" % cmd}
+		"map":
+			var ms := get_node_or_null("/root/MapScreen")
+			if ms == null:
+				return {"ok": false, "error": "hud('map'): the MapScreen autoload is missing"}
+			var o: Variant = a[1] if a.size() > 1 else {}
+			if not (o is Dictionary):
+				return {"ok": false, "error": "hud('map', opts): opts must be an object {click, wheel, drag}"}
+			var err := _mouse(o)
+			if err != "":
+				return {"ok": false, "error": err}
+			return {"ok": true, "result": ms.info()}
+	return {"ok": false, "error": "hud(cmd): cmd is info, demo, minimap or map, or hud(true|false) (got '%s')" % cmd}
+
+
+## Real mouse events (P2-1070): the same path a player's mouse takes (the viewport's GUI input).
+func _mouse(o: Dictionary) -> String:
+	if o.has("click"):
+		var c: Variant = _pt(o.click)
+		if c == null:
+			return "hud('map', {click: [x, y]}): two numbers"
+		_motion(c, c)
+		_button(c, MOUSE_BUTTON_LEFT, true)
+		_button(c, MOUSE_BUTTON_LEFT, false)
+	if o.has("wheel"):
+		var w: Variant = o.wheel
+		var p: Variant = _pt(w)
+		if p == null or (w as Array).size() < 3:
+			return "hud('map', {wheel: [x, y, steps]}): three numbers"
+		var n := int(w[2])
+		_motion(p, p)
+		for i in absi(n):
+			var b := MOUSE_BUTTON_WHEEL_UP if n > 0 else MOUSE_BUTTON_WHEEL_DOWN
+			_button(p, b, true)
+			_button(p, b, false)
+	if o.has("drag"):
+		var d: Variant = o.drag
+		var a0: Variant = _pt(d[0]) if d is Array and (d as Array).size() == 2 else null
+		var a1: Variant = _pt(d[1]) if a0 != null else null
+		if a0 == null or a1 == null:
+			return "hud('map', {drag: [[x0, y0], [x1, y1]]}): two points"
+		_motion(a0, a0)
+		_button(a0, MOUSE_BUTTON_LEFT, true)
+		var prev: Vector2 = a0
+		for i in range(1, 7):
+			var q: Vector2 = (a0 as Vector2).lerp(a1, i / 6.0)
+			_motion(q, prev, MOUSE_BUTTON_MASK_LEFT)
+			prev = q
+		_button(a1, MOUSE_BUTTON_LEFT, false)
+	return ""
+
+
+static func _pt(v: Variant) -> Variant:
+	if v is Array and (v as Array).size() >= 2 and (v[0] is float or v[0] is int) and (v[1] is float or v[1] is int):
+		return Vector2(float(v[0]), float(v[1]))
+	return null
+
+
+static func _motion(at: Vector2, from: Vector2, mask := 0) -> void:
+	var m := InputEventMouseMotion.new()
+	m.position = at
+	m.global_position = at
+	m.relative = at - from
+	m.button_mask = mask
+	Input.parse_input_event(m)
+
+
+static func _button(at: Vector2, index: MouseButton, down: bool) -> void:
+	var b := InputEventMouseButton.new()
+	b.position = at
+	b.global_position = at
+	b.button_index = index
+	b.pressed = down
+	b.button_mask = MOUSE_BUTTON_MASK_LEFT if down and index == MOUSE_BUTTON_LEFT else 0
+	Input.parse_input_event(b)
