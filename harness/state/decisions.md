@@ -1680,3 +1680,6 @@ Anmol: "bro why do we need 2 godots?" Decision: heavySlots 1 in harness/kit.conf
 
 ## 2026-12-09 M01 and M02 line keys (P2-1072)
 milestones.json has only summaries for M01 and M02, no goal or fail keys. The writer made the keys from the summaries: goal_m01_*, goal_m02_*, fail_m01_*, fail_m02_*, route_*. The M01 and M02 mission data (GP-13, GP-14) uses these keys, or renames them together with the lines. Phone texts carry voice ids starting txt_ (the line model needs a voice field) and get no voice request. Barks sit in the same lines array marked prio bark, since the line model reads only lines.
+
+## 2026-12-09 Godot checks paused while Blender renders (owner)
+Anmol 2026-12-09: "we should not do gofot tests for sometime as blender is also running, we should stop these verification work there for such big taks as they will fail for sure as system is under load". Decision: no Godot runs (test:godot, verify, shoot, check:merge, soaks) start while the vfx-studio Blender render runs or until Anmol says resume. P2-1095 and P2-1073 stop at a clean point, keep their branches and stay doing; no new builder starts. Why: under that load the big soaks and scenarios fail from load, not from the code, and burn the round. The Blender render is another project's: never touch it.
