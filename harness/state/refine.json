@@ -908,6 +908,30 @@
       "what": "grey look: no Teko or Mukta fonts and no Devanagari row yet (HUD look pass)",
       "from": "P2-1071",
       "state": "open"
+    },
+    {
+      "id": "R-076",
+      "date": "2026-12-09",
+      "source": "self",
+      "system": "missions",
+      "class": "",
+      "sev": "check",
+      "where": "M01 M02 keys",
+      "what": "milestones.json has no goal or fail keys for M01 and M02; the writer made goal_m01_*, fail_m01_* etc. from the summaries; GP-13 and GP-14 mission data must use them or rename them with the lines",
+      "from": "P2-1072",
+      "state": "open"
+    },
+    {
+      "id": "R-077",
+      "date": "2026-12-09",
+      "source": "self",
+      "system": "lines",
+      "class": "",
+      "sev": "3m",
+      "where": "M01 M02 Hindi",
+      "what": "Devanagari and romanized lines need a native read in play",
+      "from": "P2-1072",
+      "state": "open"
     }
   ],
   "notes": [
