@@ -680,6 +680,42 @@
       "what": "The lane bake writes wrong-way junction next links (a path into a lane whose end, not start, meets it, 6 to 90 m gaps). The reader drops or retargets them (P2-1097); fix the link step in the bake at the next lane rebake, the road lock allowing",
       "from": "P2-1085",
       "state": "open"
+    },
+    {
+      "id": "R-057",
+      "date": "2026-12-09",
+      "source": "self",
+      "system": "traffic",
+      "class": "",
+      "sev": "perf",
+      "where": "live ring CP",
+      "what": "the guard costs about 0.17 ms a tick in the soak (0.63 vs 0.46 ms); in game 1.9 ms mean at load 11; judge in the window",
+      "from": "P2-1085",
+      "state": "open"
+    },
+    {
+      "id": "R-058",
+      "date": "2026-12-09",
+      "source": "self",
+      "system": "harness",
+      "class": "",
+      "sev": "check",
+      "where": "scenarios under load",
+      "what": "traffic_ring_cp and golden_pd01_pass stall at about 0.06x sim speed under GPU contention (fence timeouts) and pass alone; the smoke needs a sim speed guard or a retry rule",
+      "from": "P2-1085",
+      "state": "open"
+    },
+    {
+      "id": "R-059",
+      "date": "2026-12-09",
+      "source": "self",
+      "system": "traffic",
+      "class": "",
+      "sev": "10m",
+      "where": "CP pin",
+      "what": "a two-wheeler stands beside the player's stopped auto through the whole watch (P2-1096 class)",
+      "from": "P2-1085",
+      "state": "open"
     }
   ],
   "notes": [

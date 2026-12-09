@@ -2,7 +2,7 @@
 
 Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows: 56 (open 54, closed 2). Open by sev: car 13, 10m 14, 3m 7, perf 8, check 12.
+Rows: 59 (open 57, closed 2). Open by sev: car 13, 10m 15, 3m 7, perf 9, check 13.
 
 ## How to use it
 
@@ -27,7 +27,9 @@ None: no system has 2 open rows of one class.
 - save: 3 (car 1, check 2)
 - frame landmarks: 2 (car 2)
 - golden traffic: 2 (perf 1, check 1)
+- harness: 2 (check 2)
 - HUD look pass: 2 (10m 2)
+- traffic: 2 (10m 1, perf 1)
 - traffic ring: 2 (car 1, perf 1)
 - bake: 1 (check 1)
 - CP kit: 1 (10m 1)
@@ -37,7 +39,6 @@ None: no system has 2 open rows of one class.
 - far ring: 1 (car 1)
 - far_ring_edge check: 1 (check 1)
 - ground bench: 1 (3m 1)
-- harness: 1 (check 1)
 - harness task tool: 1 (check 1)
 - HUD: 1 (10m 1)
 - intake spec (Blender): 1 (check 1)
@@ -57,7 +58,7 @@ None: no system has 2 open rows of one class.
 - wires (Blender): 1 (10m 1)
 - Yamuna: 1 (10m 1)
 
-## Open rows (54)
+## Open rows (57)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
@@ -115,6 +116,9 @@ None: no system has 2 open rows of one class.
 | R-054 | 12-09 | self | hud | - | car | speed | speed panel background barely shows over road in shadow | P2-1067 |
 | R-055 | 12-09 | self | boot | - | perf | main | boot about 18 to 21 s at load 2 to 6 (budget 10 s), same with the Hud removed; for the window | P2-1067 |
 | R-056 | 12-09 | self | bake | - | check | lane graph round the CP arc (319 of 3467 junction links) | The lane bake writes wrong-way junction next links (a path into a lane whose end, not start, meets it, 6 to 90 m gaps). The reader drops or retargets them (P2-1097); fix the link step in the bake at the next lane rebake, the road lock allowing | P2-1085 |
+| R-057 | 12-09 | self | traffic | - | perf | live ring CP | the guard costs about 0.17 ms a tick in the soak (0.63 vs 0.46 ms); in game 1.9 ms mean at load 11; judge in the window | P2-1085 |
+| R-058 | 12-09 | self | harness | - | check | scenarios under load | traffic_ring_cp and golden_pd01_pass stall at about 0.06x sim speed under GPU contention (fence timeouts) and pass alone; the smoke needs a sim speed guard or a retry rule | P2-1085 |
+| R-059 | 12-09 | self | traffic | - | 10m | CP pin | a two-wheeler stands beside the player's stopped auto through the whole watch (P2-1096 class) | P2-1085 |
 
 ## Closed rows (2)
 

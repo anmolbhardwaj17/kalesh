@@ -45,6 +45,7 @@ static func room(t: Node, a: Dictionary, i: int) -> float:
 	var ap: Vector3 = a.get("dp", a.p)
 	var reach := minf(PROBE_M, float(a.get("speed", 0.0)) * 2.0 + 4.0)
 	var best := INF
+	a["sb"] = -1
 	for j: int in _long_ones(t):
 		var b: Dictionary = agents[j]
 		if j == i:
@@ -62,6 +63,7 @@ static func room(t: Node, a: Dictionary, i: int) -> float:
 		while r <= reach and r < best:
 			if _hits(_box(a, ap, ah, r), band):
 				best = r - PROBE_STEP_M
+				a["sb"] = int(b.get("id", -1))
 				break
 			r += PROBE_STEP_M
 	return INF if is_inf(best) else best + Live.GAP_M
@@ -87,7 +89,7 @@ static func own(t: Node, a: Dictionary, i: int, room_m: float) -> float:
 		var bp: Vector3 = b.get("dp", b.p)
 		if absf(bp.y - ap.y) > 3.0 or Vector2(bp.x - ap.x, bp.z - ap.z).length_squared() > near * near:
 			continue
-		var box := {"p": bp, "f": b.get("hd", b.f), "hl": float(b.hl) - CLEAR_M * 0.5, "hw": float(b.hw) - CLEAR_M * 0.5}
+		var box := {"p": bp, "f": b.get("hd", b.f), "hl": float(b.hl) - CLEAR_M * 0.5, "hw": float(b.hw) - CLEAR_M * 0.5, "id": int(b.get("id", -1))}
 		if TG.box_overlap(me, box, 0.0) <= 0.0:
 			others.append(box)
 	if others.is_empty():
@@ -96,6 +98,7 @@ static func own(t: Node, a: Dictionary, i: int, room_m: float) -> float:
 	for k in band.size():
 		for box: Dictionary in others:
 			if TG.box_overlap(band[k], box, 0.0) > 0.0:
+				a["ob"] = int(box.id)
 				return STEP_M * float(k) + Live.GAP_M
 	return INF
 
