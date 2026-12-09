@@ -45,3 +45,41 @@ medal_bronze,Bronze
 medal_none,No medal
 hook_drv0,The stand is watching. Tomorrow the real fares start.
 goal_drv0t_hold,Hold at the drop zone
+map_title,Map
+map_keys,"M close   Wheel or + - zoom   Drag or WASD pan   Click: set or clear a waypoint"
+map_legend,Legend
+map_only,Only
+map_all,All
+map_row_missions,Missions
+map_row_landmarks,Landmarks
+map_row_districts,Districts
+map_row_waypoint,Waypoint and route
+map_route_next,Route to next mission
+map_no_mission,No mission waiting
+map_districts,Districts
+map_open,Open
+map_closed,Not open yet
+map_district_PD,Purani Dilli
+map_district_ST,Station
+map_district_CP,Connaught Place
+map_district_IT,ITO and the riverfront
+map_district_RL,Raisina and Lutyens
+map_district_KG,Kashmere Gate
+map_district_JP,Jamna paar
+map_district_SS,South spine
+map_district_HM,Hauz Khas and Mehrauli
+map_district_AR,Airport road
+map_district_GG,Gurugram
+map_district_RG,The Ridge
+map_closed_PD,Open from the start.
+map_closed_ST,Open from the start.
+map_closed_CP,Open from the start.
+map_closed_IT,Open from the start.
+map_closed_RL,Barricaded for the parade rehearsal. The story opens it in Act 1.
+map_closed_KG,The ISBT road is dug up for the Metro. Opens in Act 2.
+map_closed_JP,The bridge over the Yamuna is shut for repairs. Opens in Act 2.
+map_closed_SS,No reason to go south yet. A case leads there in Act 2.
+map_closed_HM,Nothing for you there yet. Opens in Act 3.
+map_closed_AR,The airport road is closed for a VIP movement. Opens in Act 3.
+map_closed_GG,Too far for an auto for now. Opens in Act 2.
+map_closed_RG,The Upper Ridge Road is fenced off. Opens in Act 3.

@@ -37,6 +37,7 @@ var picks := 0
 var last_pick := ""
 var _held := false
 var _fly_menu_prev := false
+var _map_prev := false
 var _note_left := 0.0
 var _k := 1.0
 var _panel: PanelContainer
@@ -139,9 +140,13 @@ func _process(delta: float) -> void:
 	var fly := get_node_or_null("/root/FlyMode")
 	var fly_menu: bool = fly != null and fly.get("hud") != null and bool(fly.hud.get("menu_open"))
 	# Esc closes fly mode's place list first: the same press must not open this menu
-	if _just("pause_menu") and not fly_menu and not _fly_menu_prev:
+	# P2-1070: Esc closes the open map screen (MapScreen processes after this menu), so the menu leaves that press
+	var map := get_node_or_null("/root/MapScreen")
+	var map_open: bool = map != null and bool(map.get("is_open"))
+	if _just("pause_menu") and not fly_menu and not _fly_menu_prev and not map_open and not _map_prev:
 		set_open(not is_open)
 	_fly_menu_prev = fly_menu
+	_map_prev = map_open
 	var choice := _mission.poll()
 	if choice != "" and is_open:
 		set_open(false)
