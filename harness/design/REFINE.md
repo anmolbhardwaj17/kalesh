@@ -2,7 +2,7 @@
 
 Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows: 176 (open 159, closed 17). Open by sev: car 28, 10m 47, 3m 13, perf 19, check 52.
+Rows: 179 (open 162, closed 17). Open by sev: car 28, 10m 49, 3m 13, perf 19, check 53.
 
 ## How to use it
 
@@ -20,7 +20,7 @@ None: no system has 2 open rows of one class.
 ## Open rows by system
 
 - traffic: 31 (car 5, 10m 2, 3m 1, perf 8, check 15)
-- hud: 27 (car 2, 10m 19, 3m 1, check 5)
+- hud: 30 (car 2, 10m 21, 3m 1, check 6)
 - missions: 12 (car 1, 10m 5, 3m 1, check 5)
 - map screen: 8 (10m 6, check 2)
 - minimap: 6 (car 3, 10m 2, 3m 1)
@@ -74,7 +74,7 @@ None: no system has 2 open rows of one class.
 - world/ai: 1 (check 1)
 - Yamuna: 1 (10m 1)
 
-## Open rows (159)
+## Open rows (162)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
@@ -237,6 +237,9 @@ None: no system has 2 open rows of one class.
 | R-174 | 12-10 | self | hud | - | 10m | top right | large gap between the chips and the money (the empty reserved weapon slot) | P2-1122 |
 | R-175 | 12-10 | self | hud | - | 10m | wanted | chips are a brighter red than the reference's muted red | P2-1122 |
 | R-176 | 12-10 | self | hud | - | 10m | wanted | star gap a little tighter than the reference | P2-1122 |
+| R-177 | 12-10 | self | hud | - | 10m | weapon card | the numerals' outline is thinner than the reference halo | P2-1123 |
+| R-178 | 12-10 | self | hud | - | 10m | weapon card | the pistol's dark edges fade into a dark night background; only its top highlight separates it | P2-1123 |
+| R-179 | 12-10 | self | hud | - | check | hud.gd | the file is at exactly the 600 line limit; split it before the next HUD addition | P2-1123 |
 
 ## Closed rows (17)
 
