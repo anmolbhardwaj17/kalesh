@@ -3642,3 +3642,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-11 02:04 refine R-165 added from P2-1120 [car] minimap: the route is still thinner than the reference ribbon (the 8 to 10 px cap) and the day glow is faint on the light glass
 - 2026-12-11 02:04 refine R-166 added from P2-1120 [check] verify: fails on main too: the interim 488 m route from the auto stand gives 2 headings, the check wants 4; it needs a target whose route turns
 - 2026-12-11 02:04 refine R-162 closed by P2-1120: gp_minimap_marks_giver: the giver disc moves sideways off the arrow disc, 0 px overlap
+- 2026-12-11 02:07 [P2-1121] start (attempt 1): Compass like GTA VI: no bar, faint letters and white marker discs top centre
