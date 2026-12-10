@@ -2,7 +2,7 @@
 // is driven to its drop zone with real inputs (as gp_mission_drv0.js). While the pass card shows no text card shows;
 // Enter closes the pass card and Chacha's first text shows top right within 5 s of sim of the pass (shot
 // gp_giver_text), stays 6 s, the second text follows; Y (phone_reply) on it starts the next test mission DRV1, the
-// text card goes as DRV1's start card shows and stays off while it shows (shot gp_giver_reply).
+// text card fades out as DRV1's start card shows (within 12 frames) and stays off while it shows (shot gp_giver_reply).
 // No position, flag or save writes.
 const S = window.__sim;
 const D = S.D;
@@ -37,7 +37,9 @@ for (let k = 0; k < 90; k++) {
 }
 out.pass = { cardKind: card().kind, cardVisible: card().visible, textUnderPass, offers: g.offers };
 if (textUnderPass > 0) problems.push(`a text card showed over the pass card in ${textUnderPass} frames`);
-if (!(g.offers.length === 1 && g.offers[0].id === 'DRV1' && g.offers[0].kind === 'phone')) problems.push(`after DRV0 the offers are ${JSON.stringify(g.offers)} (want DRV1 by phone)`);
+// P2-1076: the elder's M01 (talk) stays offered beside it; the phone offers are DRV1 only
+const phoneOffers = g.offers.filter((o) => o.kind === 'phone');
+if (!(phoneOffers.length === 1 && phoneOffers[0].id === 'DRV1')) problems.push(`after DRV0 the phone offers are ${JSON.stringify(g.offers)} (want DRV1 by phone)`);
 await key('Enter');
 for (let k = 0; k < 60 && card().visible; k++) await S.frames(1);
 const tClosed = D.clock().t;
@@ -69,19 +71,23 @@ await S.waitSim(1.0);
 const e1 = D.events().length;
 await S.press('phone_reply', 1, 0.1);
 await S.until(() => ms() && ms().id === 'DRV1' && ms().state === 'running', { sim: 2, label: 'Y starts DRV1' });
+// the text card fades out as the start card comes in (P2-1099 hud_motion: nothing pops), so it may still be drawn for
+// the fade's first frames; after FADE_FRAMES it must be gone while the start card shows
+const FADE_FRAMES = 12;
 let overStart = 0;
+let fadeFrames = 0;
 let startSeen = 0;
 for (let k = 0; k < 60; k++) {
   g = await D.hud('givers');
   if (card().visible) startSeen++;
-  if (card().visible && g.card.visible) overStart++;
+  if (card().visible && g.card.visible) { if (startSeen <= FADE_FRAMES) fadeFrames++; else overStart++; }
   await S.frames(1);
 }
 const evs = D.events().slice(e1).map((e) => e.type).filter((t) => /^(phone|giver|mission):/.test(t));
-out.reply = { events: evs, mission: ms().id, startSeen, overStart, lastStart: g.lastStart, queued: g.model.queued };
+out.reply = { events: evs, mission: ms().id, startSeen, overStart, fadeFrames, lastStart: g.lastStart, queued: g.model.queued };
 if (!evs.includes('phone:reply') || g.lastStart.via !== 'phone' || g.lastStart.mission !== 'DRV1') problems.push(`the reply did not start DRV1 by phone (${JSON.stringify(out.reply)})`);
 if (startSeen === 0) problems.push('no start card for DRV1');
-if (overStart > 0) problems.push(`a text card showed over the start card in ${overStart} frames`);
+if (overStart > 0) problems.push(`a text card showed over the start card in ${overStart} frames after its fade (${fadeFrames} fade frames)`);
 await S.shot('gp_giver_reply');
 S.log('giver_phone', out);
 return problems.length ? S.failed(problems.join('; '), out) : S.ok({ afterPassS: out.text1.afterPassS, stayS: out.stayS, reply: out.reply.events, mission: out.reply.mission });

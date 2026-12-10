@@ -1404,23 +1404,26 @@
    "leg": 1,
    "what": "to the hail",
    "from": "cc_stand",
-   "to": "jm_turn",
+   "to": [
+    0.705,
+    4.53
+   ],
    "vehicle": "auto",
    "kindsKm": {
-    "city": 0.31
+    "city": 0.06
    },
    "designKm": 0.3,
    "designMin": 0.6,
-   "km": 0.31,
-   "min": 0.5,
+   "km": 0.06,
+   "min": 0.1,
    "snapM": [
-    23,
-    126
+    41,
+    34
    ],
    "via": [
     "Netaji Subhash Marg"
    ],
-   "note": ""
+   "note": "P2-1076: the hail moved into PD-01, 120 m of lane south of the stand (design km 0.705, 4.53; game block 706.6, -4530); the stand and the hail snap to one piece, so the straight 0.06 km is the length (the game's lane line is 0.12 km)"
   },
   {
    "mission": "M01",
@@ -1428,31 +1431,34 @@
    "lead": "driver",
    "leg": 2,
    "what": "the family to the station by the gali",
-   "from": "jm_turn",
-   "to": "ndls",
+   "from": [
+    0.705,
+    4.53
+   ],
+   "to": [
+    -0.565,
+    3.666
+   ],
    "vehicle": "auto",
    "kindsKm": {
-    "city": 3.16,
-    "lane": 0,
-    "street": 0.1
+    "lane": 1.03,
+    "street": 0.63
    },
    "designKm": 2.3,
    "designMin": 4.8,
-   "km": 3.26,
-   "min": 5.6,
+   "km": 1.66,
+   "min": 4.8,
    "snapM": [
-    125,
-    24
+    32,
+    30
    ],
    "via": [
-    "Netaji Subhash Marg",
-    "Bahadur Shah Zafar Marg",
-    "JLN Marg",
-    "Ramrakha Bahl Chowk",
-    "JLN Marg",
-    "Bhavbhuti Marg"
+    "Jama Masjid Road",
+    "Kagazi Bazaar",
+    "Hauz Kazi Chowk",
+    "Kagazi Bazaar"
    ],
-   "note": ""
+   "note": "P2-1076: measured along the Kagazi Bazaar gali the timer is set for (roads_times.mjs route on final_network.json through the gali's middle, design km 0.033, 4.147), from the hail moved into PD-01 (0.705, 4.53) to the Ajmeri Gate forecourt in ST-01 (-0.565, 3.666). From jm_turn the gali measured 5.9 min and the main roads 5.6; the main roads from the moved hail are 3.58 km, 6.2 min (the alternative, not the leg)"
   },
   {
    "mission": "M01",
@@ -1460,29 +1466,36 @@
    "lead": "driver",
    "leg": 3,
    "what": "the second passenger toward CP",
-   "from": "ndls",
-   "to": "cp_stand",
+   "from": [
+    -0.565,
+    3.666
+   ],
+   "to": [
+    -0.98,
+    1.65
+   ],
    "vehicle": "auto",
    "kindsKm": {
-    "street": 0.34,
-    "lane": 0,
-    "city": 1.68
+    "street": 0.08,
+    "city": 2.52
    },
    "designKm": 1.8,
    "designMin": 3.4,
-   "km": 2.02,
-   "min": 3.6,
+   "km": 2.6,
+   "min": 4.5,
    "snapM": [
-    16,
-    16
+    3,
+    43
    ],
    "via": [
-    "Bhavbhuti Marg",
+    "GB Road",
+    "JLN Marg",
+    "Ramrakha Bahl Chowk",
     "Minto Road",
     "Outer Circle",
     "Janpath"
    ],
-   "note": ""
+   "note": "P2-1076: from the Ajmeri Gate forecourt (-0.565, 3.666) to Pahadi Market on Janpath (CP-05, design km -0.98, 1.65), the drop of the nervous man"
   },
   {
    "mission": "M02",
@@ -3708,12 +3721,12 @@
  ],
  "m01": {
   "gali": {
-   "km": 3.26,
-   "min": 5.6
+   "km": 1.66,
+   "min": 4.8
   },
   "mainRoad": {
-   "km": 3.26,
-   "min": 5.6
+   "km": 3.58,
+   "min": 6.2
   }
  },
  "eastLoopSideStreets": {

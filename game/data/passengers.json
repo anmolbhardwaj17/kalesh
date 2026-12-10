@@ -22,6 +22,16 @@
         "near": {"set": "M01", "ids": ["m01_230"]},
         "crash": {"set": "M01", "ids": ["m01_910"]}
       }
+    },
+    "nervous": {
+      "_note": "M01's second fare (P2-1076, STORY.md Act 1): the nervous man in an office shirt, no luggage, from the station forecourt to Pahadi Market on Janpath. He leaves the bag.",
+      "people": [
+        {"who": "nervous_man", "row": "mh_male_middle_o5m", "look": "shirt_office", "band": "adult", "height": 1.72}
+      ],
+      "lines": {
+        "near": {"set": "M01", "ids": ["m01_b30"]},
+        "crash": {"set": "M01", "ids": ["m01_b40"]}
+      }
     }
   }
 }

@@ -8,7 +8,7 @@
 // 3. M closes the map; the sim runs. The minimap draws a white line to a waypoint, the road chevrons follow the route
 //    (each within 3 m of the route line), the route ends at the waypoint, and its length matches a fresh router plan
 //    from the player to the waypoint within 1 percent (shot gp_map_waypoint_drive).
-// 4. Route to next mission: the map's button sets the target to the next giver of the lead (DRV0 at the stand).
+// 4. Route to next mission: the map's button sets the target to the next giver of the lead (M01 from the elder at the stand, P2-1076).
 const S = window.__sim;
 const D = S.D;
 await S.until(() => D.state().world && D.state().world.ready, { sim: 30, label: 'the city ring is attached' });

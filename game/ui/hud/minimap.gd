@@ -12,6 +12,8 @@
 ##           lead's letter, drawn only inside the map
 ## custom  (P2-1102) the player's named markers (`custom`, filled by the map screen: {id: {at, colour, name}}): a
 ##           small flag, clamped to the edge when off the map
+## hints   (P2-1076) the running objective's route hints (autoload Missions route_hints(): M01's gali and main road):
+##           a small hollow marigold ring with its short name, clamped to the edge when off the map
 ## Visibility Dynamic, On or Off (hud.json; minimap_model.gd). Hooks left for later: the search tint (tint()), police
 ## blips and the turn card (refine rows of the wanted HUD and the route guidance).
 ## The logic is minimap_model.gd; this view steps it on the sim clock through hud.gd.
@@ -19,6 +21,7 @@ extends Control
 
 const Model := preload("res://ui/hud/minimap_model.gd")
 const CONFIG := "res://data/hud.json"
+const Words := preload("res://ui/hud/hud_words.gd")
 
 const BG := Color(0.12, 0.13, 0.14, 1.0)
 const EDGE := Color(0.75, 0.75, 0.72, 0.9)
@@ -63,6 +66,8 @@ var readout_overlap := 0.0
 var custom: Dictionary = {}
 ## The custom markers drawn this frame: [{id, pos: [x, y] map px, clamped}].
 var custom_px: Array = []
+## The route hints drawn now (P2-1076): [{key, pos, clamped}].
+var hint_px: Array = []
 ## Hook for the wanted HUD: a tint over the map during a police search (Color(0, 0, 0, 0) for none).
 var tint := Color(0, 0, 0, 0)
 
@@ -92,10 +97,20 @@ class Overlay extends Control:
 	var givers := PackedVector2Array()
 	var giver_letter := ""
 	var flags: Array = []
+	## [[pos, text]] route hints (P2-1076).
+	var hints: Array = []
 
 	func _draw() -> void:
 		if tint.a > 0.0:
 			draw_rect(Rect2(Vector2.ZERO, size), tint)
+		for hn: Array in hints:
+			var c: Vector2 = hn[0]
+			draw_arc(c, blip_r * 1.1, 0.0, TAU, 20, Color(0, 0, 0, 0.6), 4.0)
+			draw_arc(c, blip_r * 1.1, 0.0, TAU, 20, Color("#ffb224"), 2.0)
+			var hf := ThemeDB.fallback_font
+			var hs := int(blip_r * 1.7)
+			draw_string_outline(hf, c + Vector2(blip_r * 1.6, hs * 0.36), str(hn[1]), HORIZONTAL_ALIGNMENT_LEFT, -1, hs, 3, Color(0, 0, 0, 0.7))
+			draw_string(hf, c + Vector2(blip_r * 1.6, hs * 0.36), str(hn[1]), HORIZONTAL_ALIGNMENT_LEFT, -1, hs, Color(0.97, 0.97, 0.95))
 		for g in givers:
 			var h := blip_r * 1.25
 			draw_rect(Rect2(g - Vector2(h + 1.5, h + 1.5), Vector2(h + 1.5, h + 1.5) * 2.0), Color(0, 0, 0, 0.65))
@@ -235,6 +250,7 @@ func refresh(player: Node3D, mode: String, on_mission: bool, hurt: bool, scale_k
 	_show_route(gps, xf)
 	_show_givers(xf)
 	_show_custom(xf)
+	_show_hints(xf)
 	_over.arrow_at = size * 0.5
 	_over.arrow_rot = 0.0 if in_vehicle else heading
 	_over.arrow_r = 8.0 * k
@@ -398,6 +414,19 @@ func _show_givers(xf: Transform2D) -> void:
 	_over.giver_letter = {"driver": "B", "cop": "M", "fixer": "D"}.get(lead, "?")
 
 
+## The running objective's route hints (P2-1076), clamped to the edge when off the map.
+func _show_hints(xf: Transform2D) -> void:
+	hint_px = []
+	var hints := []
+	var ms := get_node_or_null("/root/Missions")
+	if ms != null and ms.has_method("route_hints"):
+		for h: Dictionary in ms.route_hints():
+			var e := Model.clamp_to_edge(xf * (h.at as Vector2), Rect2(Vector2.ZERO, size), BLIP_INSET * k)
+			hints.append([e.pos, Words.word(str(h.key))])
+			hint_px.append({"key": h.key, "pos": [snappedf(e.pos.x, 0.1), snappedf(e.pos.y, 0.1)], "clamped": e.clamped})
+	_over.hints = hints
+
+
 ## The player's custom markers (P2-1102), clamped to the edge when off the map.
 func _show_custom(xf: Transform2D) -> void:
 	custom_px = []
@@ -440,7 +469,7 @@ func info(text_px: Callable) -> Dictionary:
 			"readoutPx": text_px.call(_readout_label) if _readout != null and _readout.visible else null,
 			"routeColour": _route.default_color.to_html(false) if _route != null and _route.visible else null,
 			"blip": {"pos": [snappedf(blip.pos.x, 0.1), snappedf(blip.pos.y, 0.1)], "clamped": blip.clamped} if not blip.is_empty() else null,
-			"route": head, "configErrors": config_errors, "givers": giver_px, "custom": custom_px,
+			"route": head, "configErrors": config_errors, "givers": giver_px, "custom": custom_px, "hints": hint_px,
 			"readoutRect": _rect_of(_readout) if _readout != null and _readout.visible else null, "readoutOverlap": snappedf(readout_overlap, 0.01),
 		}}
 

@@ -17,6 +17,11 @@
 ## Triggers (P2-1066): a place kind is done inside its marker (stop_at under STOP_SPEED), get_in and get_out when the
 ## player's mode is vehicle or foot, wait after wait_s; fails: the timer at 0, the vehicle wrecked, left_area outside
 ## the mission's area.
+## Rolling checkpoints (P2-1076): an objective with checkpoint_every_s takes a checkpoint of its own every that many
+## seconds of play inside it ("<objective id>_<n>"), at the first tick the adapter calls a safe moment (safe_checkpoint(),
+## optional: the player in the vehicle, on its wheels); a long timed drive (M01's 5 minutes to the station on either
+## route) then retries from where the player was, with the timer left there. None is taken once a timer has less than
+## two periods left (ROLL_FLOOR), so a retry always has time to win. Only declared checkpoints go to the save.
 ##
 ## Completion: the time from start() to the pass (retries included: the time to beat), the medal from the score rule,
 ## the best time and medal kept in the save (record_mission), the reward paid once ever through the ledger (the flag
@@ -32,6 +37,7 @@
 ##                                               core checks left_area itself when the mission has an area)
 ##   snapshot() -> Dictionary, restore(snap)     the world part of a checkpoint
 ##   place_at(objective) (optional)              puts the player at an objective's start for a skip
+##   safe_checkpoint() -> bool (optional)        true when a rolling checkpoint may be taken now
 ##
 ## Events (to `sink`, a Callable(type, data), and kept in `events`): mission:start, mission:objective,
 ## mission:checkpoint, mission:fail, mission:retry, mission:skip, mission:done, mission:quit.
@@ -73,6 +79,10 @@ var result: Dictionary = {}
 
 var _snaps: Dictionary = {} # checkpoint id -> snapshot
 var _objs: Array = []
+## No rolling checkpoint while a timer has less than this many periods left.
+const ROLL_FLOOR := 2.0
+## The rolling checkpoints taken in the current objective (checkpoint_every_s).
+var _roll := 0
 
 
 func _init(mission: Dictionary, world: Object, progress: Object) -> void:
@@ -211,6 +221,7 @@ func _run(dt: float) -> void:
 	if why != "":
 		fail(why)
 		return
+	_roll_checkpoint(o)
 	if _done(o):
 		for k: Variant in o.get("sets", {}):
 			flags[str(k)] = o.sets[k]
@@ -269,6 +280,7 @@ func _begin(i: int) -> void:
 	index = i
 	var o: Dictionary = _objs[i]
 	obj_t = 0.0
+	_roll = 0
 	timer_left = float(o.timer) if o.has("timer") else -1.0
 	var cp := _checkpoint_at(i)
 	if cp != "":
@@ -322,6 +334,23 @@ func _complete() -> void:
 # ---------------------------------------------------------------- checkpoints
 
 
+## A rolling checkpoint every checkpoint_every_s of play in the objective, at a safe moment.
+func _roll_checkpoint(o: Dictionary) -> void:
+	var every := float(o.get("checkpoint_every_s", 0.0)) if Schema._num(o.get("checkpoint_every_s")) else 0.0
+	if every <= 0.0 or int(obj_t / every) <= _roll:
+		return
+	if timer_left >= 0.0 and timer_left < every * ROLL_FLOOR:
+		return
+	if adapter.has_method("safe_checkpoint") and not bool(adapter.safe_checkpoint()):
+		return
+	_roll = int(obj_t / every)
+	var cp := "%s_%d" % [str(o.get("id", index)), _roll]
+	checkpoint = cp
+	_snaps[cp] = _snapshot()
+	_emit("mission:checkpoint", {"id": id, "checkpoint": cp, "objective": index, "rolling": true,
+		"timer": snappedf(timer_left, 0.01) if timer_left >= 0.0 else null})
+
+
 func _checkpoint_at(i: int) -> String:
 	if i == 0:
 		return "start"
@@ -355,6 +384,9 @@ func _restore(cp: String) -> void:
 	index = int(s.objective)
 	timer_left = float(s.timer)
 	obj_t = float(s.objT)
+	var o: Dictionary = _objs[index]
+	var every := float(o.get("checkpoint_every_s", 0.0)) if Schema._num(o.get("checkpoint_every_s")) else 0.0
+	_roll = int(obj_t / every) if every > 0.0 else 0
 	flags = (s.flags as Dictionary).duplicate(true)
 	reason = ""
 	adapter.restore((s.world as Dictionary).duplicate(true))
@@ -374,6 +406,7 @@ func _reset_run() -> void:
 	skipped = false
 	result = {}
 	_snaps = {}
+	_roll = 0
 
 
 func _emit(type: String, d: Dictionary) -> void:

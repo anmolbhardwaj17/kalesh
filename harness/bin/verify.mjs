@@ -377,11 +377,13 @@ async function runMilestone(browser, base, id) {
 async function runMilestoneOnce(browser, base, id) {
   const t0 = Date.now();
   const loadBefore = readLoad();
-  const { page, log, ready, loadMs, bootRetry } = await freshPage(browser, base, { label: id, query: typeof args.query === 'string' ? args.query : '' });
+  const meta = (readJSON(PATHS.milestones, { milestones: [] }).milestones || []).find((m) => m.id === id) || {};
+  // P2-1076: a milestone may name its own page params (milestones.json `query`, e.g. M01's spawn pin at the stand)
+  const query = [typeof meta.query === 'string' ? meta.query : '', typeof args.query === 'string' ? args.query : ''].filter(Boolean).join('&');
+  const { page, log, ready, loadMs, bootRetry } = await freshPage(browser, base, { label: id, query });
   noteBootRetry(id, bootRetry);
   const res = { ok: false, ms: 0, reason: null, shots: [], loadMs };
   const ctx = { page, shotsDir, shots: res.shots, perf: null };
-  const meta = (readJSON(PATHS.milestones, { milestones: [] }).milestones || []).find((m) => m.id === id) || {};
   try {
     if (!ready.ok) throw new Error(ready.reason);
     await runStep(ctx, { shot: `${id}_start` });

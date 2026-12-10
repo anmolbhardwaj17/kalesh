@@ -170,11 +170,11 @@ func test_giver_data() -> void:
 	var by := {}
 	for m: Dictionary in missions:
 		by[str(m.id)] = m
-	t.ok(by.has("DRV0") and by.has("DRV1") and by.has("COP0"), "DRV0, DRV1 and COP0 are read")
+	t.ok(by.has("M01") and by.has("DRV0") and by.has("DRV1") and by.has("COP0"), "M01, DRV0, DRV1 and COP0 are read")
 	var j := JSON.new()
 	j.parse(FileAccess.get_file_as_string("res://data/lines/givers.json"))
 	var lines := LinesModel.index(j.data)
-	for id in ["DRV0", "DRV1", "COP0"]:
+	for id in ["M01", "DRV0", "DRV1", "COP0"]:
 		var d: Variant = Schema.read(id)
 		t.ok(d is Dictionary and Schema.check(d).is_empty(), "%s passes the schema (%s)" % [id, Schema.check(d) if d is Dictionary else "no file"])
 		var g: Dictionary = by.get(id, {}).get("giver", {})
@@ -182,8 +182,9 @@ func test_giver_data() -> void:
 			if g.has(k):
 				for lid: Variant in g[k].ids:
 					t.ok(lines.has(str(lid)), "%s giver %s line %s is in the givers set" % [id, k, lid])
-	t.ok(str(by.DRV0.giver.kind) == "talk" and str(by.DRV0.giver.who) == "elder" and (by.DRV0.giver.lines.ids as Array).size() == 5,
-		"DRV0 is given by the elder's 5 talk lines")
+	# P2-1076: the elder gives M01 (DRV0 stood in for it until M01 had its data)
+	t.ok(str(by.M01.giver.kind) == "talk" and str(by.M01.giver.who) == "elder" and (by.M01.giver.lines.ids as Array).size() == 5,
+		"M01 is given by the elder's 5 talk lines")
 	t.ok(str(by.DRV1.giver.kind) == "phone" and str(by.DRV1.giver.after) == "DRV0" and (by.DRV1.giver.texts.ids as Array).size() == 2,
 		"DRV1 comes by 2 phone texts after DRV0")
 	var bad := (Schema.read("DRV0") as Dictionary).duplicate(true)
