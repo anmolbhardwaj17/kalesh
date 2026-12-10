@@ -3661,3 +3661,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-11 02:51 refine R-175 added from P2-1122 [10m] hud: chips are a brighter red than the reference's muted red
 - 2026-12-11 02:51 refine R-176 added from P2-1122 [10m] hud: star gap a little tighter than the reference
 - 2026-12-11 02:51 refine R-092 closed by P2-1122: gp_hud_wanted all on: 0 px overlap, money ends at 269 px, phone card 167 px
+- 2026-12-11 02:53 [P2-1123] start (attempt 1): Ammo and weapon card top right, like GTA VI: heavy numerals and a side view of the weapon
