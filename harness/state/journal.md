@@ -3427,3 +3427,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-10 06:51 refine R-084 added from P2-1073 [10m] hud: header reads New message . Chacha (message): drop the doubled word
 - 2026-12-10 06:51 refine R-085 added from P2-1073 [3m] hud: a small white usable dot stays over the elder's head while he talks
 - 2026-12-10 06:51 refine R-086 added from P2-1073 [check] givers: last run before the final givers.gd and giver_body.gd edits; the pass card was not seen together with the text, so no-text-under-card is shown by 0 overlap frames only
+- 2026-12-10 06:54 [P2-1099] start (attempt 1): HUD corner layout with one motion module: every group in its corner, nothing pops
