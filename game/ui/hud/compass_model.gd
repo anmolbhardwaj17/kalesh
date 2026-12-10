@@ -8,8 +8,19 @@
 ##                driving); a bearing past the range clamps to the strip's end. Compass radians: 0 north, clockwise,
 ##                in world plan (x east, z south): the bearing of a point is atan2(dx, -dz). Never mirrored: east is
 ##                right of north on the strip.
+##   the look   (P2-1121, owner direction 2026-12-10, the top of caption_and_prompt.png) no strip behind it: the
+##              cardinal letters small and faint (LETTER_ALPHA white) with the kit's soft shadow, fading out where a
+##              marker sits on them; each marker a small white disc with its kit icon inside (marker_look); the
+##              target's distance in small white text centred under its marker (label_x keeps it on the slot).
 ## All values are ours (the reference found none published).
 extends RefCounted
+
+## The look (P2-1121): the cardinal letters' white alpha (the spec asks 50 to 65 percent), the px at 1080p over which a
+## letter fades out as a marker disc nears it, and the dark of a glyph inside a white disc.
+const LETTER_ALPHA := 0.6
+const LETTER_FADE_PX := 6.0
+const GLYPH := Color("#15171C")
+const Style := preload("res://ui/hud/hud_style.gd")
 
 const SETTINGS := ["dynamic", "on", "off"]
 const DEFAULTS := {"visibility": "dynamic", "rangeDeg": 90.0, "calmS": 8.0, "giverM": 150.0, "widthFrac": 0.4}
@@ -139,3 +150,51 @@ static func ticks(heading: float, range_rad: float, half_px: float, step_deg := 
 			continue
 		out.append({"deg": d, "x": rel / range_rad * half_px, "cardinal": CARDINALS[d / 90] if d % 90 == 0 else ""})
 	return out
+
+
+## --- the look (P2-1121) -------------------------------------------------------------------------------------------
+
+## A marker kind's look inside its white disc: the kit icon id (hud_style.gd ICONS), the icon rect's side over the
+## disc's diameter, and the icon's modulate. objective: the kit's marigold dot; waypoint: the white dot drawn dark;
+## giver: the marigold talk disc; custom: the flag in its own colour, or dark when that colour is too light on white.
+static func marker_look(kind: String, colour := Color.WHITE) -> Dictionary:
+	match kind:
+		"objective":
+			return {"icon": "objective_dot", "scale": 1.0, "tint": Color.WHITE}
+		"waypoint":
+			return {"icon": "waypoint_dot", "scale": 1.35, "tint": GLYPH}
+		"giver":
+			return {"icon": "giver_talk", "scale": 1.05, "tint": Color.WHITE}
+	var light := 0.2126 * colour.r + 0.7152 * colour.g + 0.0722 * colour.b > 0.6
+	return {"icon": "custom_flag", "scale": 0.95, "tint": GLYPH if light else Color(colour, 1.0)}
+
+
+## A cardinal letter's alpha at x (its half width half_w) with marker discs of radius mark_r at mark_xs: LETTER_ALPHA,
+## fading to 0 over fade_px as a disc's edge reaches the letter's edge (the disc covers the letter, as in the reference).
+static func letter_alpha(x: float, half_w: float, mark_xs: Array, mark_r: float, fade_px := LETTER_FADE_PX) -> float:
+	var a := LETTER_ALPHA
+	for mx: float in mark_xs:
+		var gap := absf(x - mx) - half_w - mark_r
+		a = minf(a, LETTER_ALPHA * clampf(gap / maxf(0.001, fade_px), 0.0, 1.0))
+	return a
+
+
+## The left x of a text w wide centred under cx, kept pad inside a slot width wide.
+static func label_x(cx: float, w: float, width: float, pad: float) -> float:
+	return clampf(cx - w * 0.5, pad, maxf(pad, width - pad - w))
+
+
+## The letters' colour under a tint (the wanted hook: the police red and blue tints the letters, never a panel).
+static func letter_colour(base: Color, tint: Color, alpha: float) -> Color:
+	var c := base.lerp(Color(tint.r, tint.g, tint.b), clampf(tint.a, 0.0, 1.0))
+	c.a = alpha
+	return c
+
+
+## The stacked dark halo of a compass text at a day amount (Style.day_amount; 1 by day): the distance always takes the
+## kit's caption halo (it holds white text on a bright sky, reader 2026-12-11); the faint letters take it by day (over
+## half day) and the kit's softer SHADOW_LAYERS at night. The letters' own alpha stays LETTER_ALPHA either way.
+static func halo(role: String, day: float) -> Array:
+	if role == "dist" or day > 0.5:
+		return Style.CAPTION_HALO
+	return Style.SHADOW_LAYERS
