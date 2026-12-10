@@ -1737,3 +1737,8 @@ Anmol: "u can run 2 godots onw its ok". heavySlots back to 2 in kit.config.json,
 ## 2026-12-10: No fresh session rule (owner)
 
 Anmol: "lets not ahve it as a hard rule please becasue otherwise whats the point of goal command if i have to come again and again to set these thigns up". The session log size rule is off: sessionLogLimitMB 0 (task.mjs prints no hint at 0), CLAUDE.md line rewritten, GOAL_PROMPT.md line removed. The orchestrator keeps working under /goal; when context fills it is compacted and the loop continues from the state files. Why: the goal command exists so the loop runs unattended.
+
+## 2026-12-10: Same-way follow on shallow pairs in the space ledger (P2-1107)
+
+Invariant C of the space ledger is whole-stretch only for pairs at 30 degrees or more. On a shallow pair (two lines that meet the same way under about 30 degrees, Conf.SIDE_C) it compares spans by position along the axis between the two headings, with a margin of twice the widest half width times the sine of the largest heading off that axis plus 0.1 m (`game/ai/traffic_follow.gd`). A junction request that is free but for bodies granted before it, ahead on its lane or along a shallow pair, is granted as their follower; its exit room must still be free.
+- Why: a whole-path reservation on a whole-stretch C ran the made junction of shallow cuts one body at a time (third body 18 to 25 s against the 15 s line); with the follow the worst is 13.1 s, L and C hold every tick, no loop. The axis between the headings is symmetric, so the check from either side of a pair agrees; a separating axis keeps two boxes apart on it.
