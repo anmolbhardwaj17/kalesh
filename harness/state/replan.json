@@ -2532,6 +2532,18 @@
         "by": "orchestrator",
         "note": "heavySlots 1 to 2 in kit.config.json, decisions.md entry, GOAL_PROMPT.md line updated; both builders told"
       }
+    },
+    {
+      "id": "RP-194",
+      "msg": "mmxhi6zjw",
+      "text": "bro why does this sessio thing keep on happeing, i have to keep on coming and refreshing, lets not ahve it as a hard rule please becasue otherwise whats the point of goal command if i have to come again and again to set these thigns up",
+      "at": "2026-12-10T11:59:08.946Z",
+      "status": "done",
+      "done": {
+        "at": "2026-12-10T11:59:08.946Z",
+        "by": "orchestrator",
+        "note": "sessionLogLimitMB 0 (task.mjs prints no hint at 0), CLAUDE.md Session log line rewritten as off, GOAL_PROMPT line removed, decisions.md entry"
+      }
     }
   ]
 }
