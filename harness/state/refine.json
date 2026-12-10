@@ -2007,6 +2007,54 @@
       "what": "the giver's marigold square can sit under the arrow disc",
       "from": "P2-1119",
       "state": "open"
+    },
+    {
+      "id": "R-163",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "minimap",
+      "class": "",
+      "sev": "10m",
+      "where": "giver disc",
+      "what": "the giver disc is a little small beside the arrow disc",
+      "from": "P2-1120",
+      "state": "open"
+    },
+    {
+      "id": "R-164",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "minimap",
+      "class": "",
+      "sev": "10m",
+      "where": "route stops",
+      "what": "stop labels sit over road lines",
+      "from": "P2-1120",
+      "state": "open"
+    },
+    {
+      "id": "R-165",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "minimap",
+      "class": "",
+      "sev": "car",
+      "where": "route line",
+      "what": "the route is still thinner than the reference ribbon (the 8 to 10 px cap) and the day glow is faint on the light glass",
+      "from": "P2-1120",
+      "state": "open"
+    },
+    {
+      "id": "R-166",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "verify",
+      "class": "",
+      "sev": "check",
+      "where": "gp_minimap_route",
+      "what": "fails on main too: the interim 488 m route from the auto stand gives 2 headings, the check wants 4; it needs a target whose route turns",
+      "from": "P2-1120",
+      "state": "open"
     }
   ],
   "notes": [

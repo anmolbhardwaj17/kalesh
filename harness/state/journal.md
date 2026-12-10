@@ -3636,3 +3636,8 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-11 01:51 [P2-1134] edited: desc
 - 2026-12-11 01:51 [P2-1134] edited: desc+
 - 2026-12-11 01:52 [P2-1131] start (attempt 3): Space ring junction runs: a reservation over short lanes and an early grant behind a clearing leader (merge from the branch)
+- 2026-12-11 02:04 [P2-1120] done: Minimap route like GTA VI: an 8 px core in the route colour with a 22 px soft glow and a thin dark edge by day, fading toward the arrow (alpha 0.07 within 30 px, 0.88 mid route); faded dashes carry a short interim route on to the goal; the destination dot clamps onto the panel edge (0 px); stops are small white dots with labels; giver and custom marks are kit icon discs, 0 px over the distance text, N disc and arrow. Reader rows fixed in one round. gp_minimap_marks ok, test_minimap_marks, check:merge OK 59c3e6d85.
+- 2026-12-11 02:04 refine R-163 added from P2-1120 [10m] minimap: the giver disc is a little small beside the arrow disc
+- 2026-12-11 02:04 refine R-164 added from P2-1120 [10m] minimap: stop labels sit over road lines
+- 2026-12-11 02:04 refine R-165 added from P2-1120 [car] minimap: the route is still thinner than the reference ribbon (the 8 to 10 px cap) and the day glow is faint on the light glass
+- 2026-12-11 02:04 refine R-166 added from P2-1120 [check] verify: fails on main too: the interim 488 m route from the auto stand gives 2 headings, the check wants 4; it needs a target whose route turns
