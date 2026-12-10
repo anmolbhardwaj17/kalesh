@@ -3579,3 +3579,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-10 23:00 [P2-1129] edited: desc+
 - 2026-12-10 23:00 [P2-1112] skipped: Cut at its second fail (REPLAN 2026-12-10): P2-1129 merges attempt 2 (safe line, width pass, tests) with space off; P2-1130 root cause of the long queues; P2-1131 the throughput fix; P2-1132 the full soak and the flip to default (closes R-001). WIP branch task/P2-1112-space-soak-default is the start of P2-1129.
 - 2026-12-10 23:00 order set: P2-1129, P2-1130, P2-1131, P2-1132, P2-1113, P2-1086
+- 2026-12-10 23:01 [P2-1129] start (attempt 1): Merge the space ledger safe line and the opposite lane width pass with the space ring off by default
