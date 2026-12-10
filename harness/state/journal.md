@@ -3612,3 +3612,27 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-11 00:37 [P2-1119] start (attempt 1): Minimap panel like GTA VI: a frosted see-through rounded rectangle, light by day, soft navy and violet by night
 - 2026-12-11 00:58 [P2-1131] failed attempt 1: traffic_ring_frame_space: a body stands 25.6 s in view (102 two-wheeler on f:s1842.1:0), over 20 s, twice. Stub-lane fault fixed (36.9 to 25.6 s; class test W 5 of 6 seeds fail before, 0 after; ito_space ok; quick soak clean; check:merge OK). Left: junction f:jf4962/63 grants one whole run at a time first come first served, about 8 s per grant; 102 waits behind 3 earlier run requests. Retry: a guarded early grant (a follower in the same run direction granted while the leader's exit room is clearing, W kept), or grant per lane piece instead of per whole run. Work is on branch task/P2-1131-queue-throughput (1b0ac5b67): continue from it.
 - 2026-12-11 00:58 [P2-1131] start (attempt 2): Junction queue throughput on the space traffic ring: no queued body stands over 20 s in view
+- 2026-12-11 01:13 [P2-1119] done: Minimap is a frosted see-through rounded panel (about 1.7 to 1, 18 px corners): light grey glass by day (luminance 0.61, alpha 0.58), slate navy by night (0.18, blue > red > green, alpha 0.56), eased through dusk (0.0008 per frame); world shows through (a white card lifts it 0.44 to 0.80 by day). Soft roads, white arrow in a dark disc at 75 percent, a filled N disc on the edge at north (worst 0.65 degrees), distance top left with the kit halo. Reader rows fixed in one round (night block, text corner, faint N). check:merge OK 12eeffadd (hooks_no_debug load edge unjudged).
+- 2026-12-11 01:13 refine R-159 added from P2-1119 [car] minimap: roads still hard-edged and busy against the reference's soft wide shapes
+- 2026-12-11 01:13 refine R-160 added from P2-1119 [car] minimap: no darker building blocks: the minimap has only road data, so the blurred left half reads empty
+- 2026-12-11 01:13 refine R-161 added from P2-1119 [3m] minimap: night is near-neutral slate; the reference reads a touch more navy
+- 2026-12-11 01:13 refine R-162 added from P2-1119 [car] minimap: the giver's marigold square can sit under the arrow disc
+- 2026-12-11 01:13 refine R-040 closed by P2-1119: gp_minimap_look shots: rounded rectangle about 1.7 to 1, 18 px corners, bottom left
+- 2026-12-11 01:15 [P2-1120] start (attempt 1): Minimap route and marks like GTA VI: a thick glowing line that fades toward the player, an edge dot and white waypoint dots
+- 2026-12-11 01:48 [P2-1131] failed attempt 2: Attempt 2: frame still 23.7 s (bar 20 s); class fixes work (early run grant behind a clearing leader, a later request no longer claims an earlier one's approach; new test fails before, passes after; 94 traffic tests green; quick soak clean at CP, ITO, frame; ito_space ok). Left is throughput, not a stuck request: the frame pair f:jf4962/63 passes crossing movements one at a time, 5 to 8 s each, from four approaches. Needs a design call: main road priority, ring density near the junction, or a judged bar for in-sight stands at a saturated junction. Work on branch task/P2-1131-queue-throughput (attempt 2 commit on top of 1b0ac5b67).
+- 2026-12-11 01:50 added 1 tasks: P2-1135
+- 2026-12-11 01:50 [P2-1131] edited: title, desc, accept
+- 2026-12-11 01:50 [P2-1135] tagged: lane world, look auto
+- 2026-12-11 01:50 [P2-1133] tagged: lane world, look auto
+- 2026-12-11 01:50 [P2-1134] tagged: lane world, look auto
+- 2026-12-11 01:50 [P2-1133] moved P2 -> P2, priority 1
+- 2026-12-11 01:50 [P2-1134] moved P2 -> P2, priority 1
+- 2026-12-11 01:51 [P2-1133] deps now: P2-1129, P2-1131
+- 2026-12-11 01:51 [P2-1134] deps now: P2-1129, P2-1135
+- 2026-12-11 01:51 [P2-1132] deps now: P2-1135, P2-1133, P2-1134
+- 2026-12-11 01:51 [P2-1133] edited: desc+, accept
+- 2026-12-11 01:51 [P2-1134] edited: desc+, accept
+- 2026-12-11 01:51 order set: P2-1131, P2-1135, P2-1133, P2-1134, P2-1132, P2-1113, P2-1086
+- 2026-12-11 01:51 [P2-1134] edited: desc
+- 2026-12-11 01:51 [P2-1134] edited: desc+
+- 2026-12-11 01:52 [P2-1131] start (attempt 3): Space ring junction runs: a reservation over short lanes and an early grant behind a clearing leader (merge from the branch)

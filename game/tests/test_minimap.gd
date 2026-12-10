@@ -138,6 +138,59 @@ func test_next_turn_same_in_world_and_map() -> void:
 	t.ok(Model.next_turn(PackedVector2Array([Vector2(0, 0), Vector2(0, -150)]), 200.0).dir == 0, "a straight route has no turn")
 
 
+## P2-1119: the frosted panel's maths. The arrow at 75 percent of the height; the north disc on the rounded edge
+## along the ray from the arrow toward world north, within 3 degrees of true north at 4 headings in a vehicle and
+## straight up on foot; the rounded rectangle's distance; the road tint from night to day; the readout inside the
+## panel at the top left, off a blip and off the north disc.
+func test_panel_arrow_and_north_disc() -> void:
+	var size := Vector2(340, 200)
+	var rect := Rect2(Vector2.ZERO, size)
+	var a := Model.arrow_point(size, 0.75)
+	t.ok(a == Vector2(170, 150), "the arrow sits at the middle, 75 percent down (%s)" % a)
+	t.ok(Model.rounded_sdf(Vector2(170, 100), rect, 18.0) < -99.0 and absf(Model.rounded_sdf(Vector2(170, 0), rect, 18.0)) < 1e-4,
+		"the rounded rect's distance: inside negative, the top edge 0")
+	t.ok(absf(Model.rounded_sdf(Vector2(0, 0), rect, 18.0) - (18.0 * sqrt(2.0) - 18.0)) < 1e-3, "a square corner is outside the round one")
+	var player := Vector2(1200.0, -4650.0)
+	for deg: float in [0.0, 47.0, 165.0, 290.0]:
+		var h := deg_to_rad(deg)
+		var xf := Model.frame(player, Model.up_angle(true, h), 1.2, a)
+		var p := Model.edge_point(a, Model.north_dir(xf), rect, 18.0)
+		var drawn := Model.bearing_deg(p - a)
+		# heading up: world north shows at minus the heading from the map's up
+		var want := wrapf(-deg, -180.0, 180.0)
+		var err := absf(angle_difference(deg_to_rad(drawn), deg_to_rad(want)))
+		t.ok(rad_to_deg(err) < 3.0 and absf(Model.rounded_sdf(p, rect, 18.0)) < 0.01,
+			"heading %d: the north disc at %.2f deg (want %.2f), on the edge (%s)" % [deg, drawn, want, p])
+		# the same from a north point projected through the frame (independent of north_dir)
+		var np := Model.to_map(xf, player + Vector2(0, -50))
+		t.ok(absf(angle_difference(deg_to_rad(Model.bearing_deg(np - a)), deg_to_rad(drawn))) < deg_to_rad(0.01), "the disc lies on the ray to a point 50 m north")
+	var foot := Model.frame(player, Model.up_angle(false, 2.0), 1.2, a)
+	var fp := Model.edge_point(a, Model.north_dir(foot), rect, 18.0)
+	t.ok(fp.distance_to(Vector2(170, 0)) < 0.01, "on foot the north disc sits top middle (%s)" % fp)
+
+
+func test_panel_tint_and_readout() -> void:
+	t.ok(Model.road_tint(1.0).is_equal_approx(Model.ROAD_DAY) and Model.road_tint(0.0).is_equal_approx(Model.ROAD_NIGHT), "the road tint ends")
+	var night := Model.road_tint(0.0)
+	t.ok(night.b > night.r and night.r >= night.g and night.b - night.g < 0.12, "night roads are a slate grey with a hint of violet (%s)" % night)
+	var lum := func(c: Color) -> float: return 0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b
+	t.ok(lum.call(Model.road_tint(1.0)) > 0.9, "day roads near white")
+	var map := Vector2(340, 200)
+	var pill := Vector2(66, 24)
+	var plain := Model.readout_at(map, pill, Vector2.INF, 9.0, 12.0)
+	t.ok(plain == Vector2(12, 12), "with no blip the readout sits top left inside (%s)" % plain)
+	var tl := Model.readout_at(map, pill, Vector2(40, 10), 9.0, 12.0)
+	t.ok(tl.x == 12.0 and tl.y > 30.0 and Model.readout_overlap(Rect2(tl, pill), Vector2(40, 10), 9.0) == 0.0, "a blip at the top left moves it a row down, still left (%s)" % tl)
+	var nd := Model.readout_at(map, pill, Vector2.INF, 9.0, 12.0, [[Vector2(24, 22), 12.0]])
+	t.ok(nd.x == 12.0 and nd.y > 30.0, "the north disc at the top left moves it a row down (%s)" % nd)
+	var never := 0
+	for bx in range(0, 341, 4):
+		for by: float in [10.0, 40.0, 100.0]:
+			if Model.readout_at(map, pill, Vector2(bx, by), 9.0, 12.0).x != 12.0:
+				never += 1
+	t.ok(never == 0, "it never leaves the left side, wherever the blip is (%d)" % never)
+
+
 func test_config_check() -> void:
 	var f := FileAccess.get_file_as_string("res://data/hud.json")
 	var cfg: Variant = JSON.parse_string(f)
@@ -148,6 +201,8 @@ func test_config_check() -> void:
 		[{"minimap": {"hideAfterS": 0}}, "hideAfterS"],
 		[{"minimap": {"radiusFootM": 400, "radiusMaxM": 320}}, "radiusMaxM"],
 		[{"minimap": {"zoom": 2}}, "not a known key"],
+		[{"minimap": {"arrowAt": 0.95}}, "arrowAt"],
+		[{"minimap": {"blurPx": 0}}, "blurPx"],
 		[{"minimap": []}, "object"],
 	]
 	for b: Array in bad:
