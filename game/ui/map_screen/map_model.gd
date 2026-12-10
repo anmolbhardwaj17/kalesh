@@ -3,15 +3,16 @@
 ##   view      north up always (never rotated): screen = mid + (image px - centre) * scale; the map image fits the map
 ##             area at zoom step 0, steps 1 and 2 are 2x and 4x; a zoom keeps the image point under the cursor fixed;
 ##             pan moves the centre, clamped so the view never leaves the image (at step 0 the whole image shows)
-##   filters   the legend rows (missions, landmarks, districts, waypoint): a row click shows or hides its row; "only"
-##             shows that row alone, and "only" on the row that is already alone shows every row again
+##   filters   the legend rows (missions, landmarks, districts, waypoint, markers; P2-1102 added markers, 6 at most):
+##             a row click shows or hides its row; "only" shows that row alone, and "only" on the row that is already
+##             alone shows every row again; the filter key steps "only" through the rows and back to all
 ##   waypoint  a click near the waypoint (WAYPOINT_HIT_PX on screen) clears it, anywhere else sets it there
 ##   districts the 12 districts with their state from the save's open list
 ##   next      the next mission giver of the current lead: the first of its missions not passed yet, in id order
 extends RefCounted
 
 const ZOOMS: Array[float] = [1.0, 2.0, 4.0]
-const ROWS: Array[String] = ["missions", "landmarks", "districts", "waypoint"]
+const ROWS: Array[String] = ["missions", "landmarks", "districts", "waypoint", "markers"]
 ## The map image fills this share of the map area at step 0.
 const FIT := 0.96
 const WAYPOINT_HIT_PX := 14.0
@@ -22,7 +23,7 @@ var area := Rect2(0, 0, 1280, 720)
 ## Image px at the middle of the map area.
 var centre := Vector2(950, 1020)
 var zoom_i := 0
-var shown: Dictionary = {"missions": true, "landmarks": true, "districts": true, "waypoint": true}
+var shown: Dictionary = {"missions": true, "landmarks": true, "districts": true, "waypoint": true, "markers": true}
 
 
 ## Sets the image and the map area; keeps the zoom and the centre (clamped).
@@ -111,6 +112,24 @@ func only(row: String) -> void:
 		shown[r] = r == row
 
 
+## The filter key (P2-1102): all rows, then each row alone in ROWS order, then all again. Answers the row alone now
+## ("" for all).
+func cycle_only() -> String:
+	var cur := ""
+	for r in ROWS:
+		if is_only(r):
+			cur = r
+	var i := ROWS.find(cur)
+	if cur == "" or i == ROWS.size() - 1:
+		if cur == "":
+			only(ROWS[0])
+			return ROWS[0]
+		only(cur)
+		return ""
+	only(ROWS[i + 1])
+	return ROWS[i + 1]
+
+
 func is_only(row: String) -> bool:
 	for r in ROWS:
 		if bool(shown[r]) != (r == row):
@@ -166,7 +185,7 @@ static func group_markers(missions: Array) -> Array:
 				joined = true
 				break
 		if not joined:
-			out.append({"ids": [str(m.id)], "lead": str(m.lead), "at": m.at})
+			out.append({"ids": [str(m.id)], "lead": str(m.lead), "at": m.at, "who": str(m.get("who", ""))})
 	return out
 
 

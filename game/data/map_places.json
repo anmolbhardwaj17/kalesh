@@ -231,6 +231,20 @@
    "name_hi": "फ़तेहपुरी मस्जिद",
    "name_en": "Fatehpuri Masjid",
    "what": "Mosque at the western end of Chandni Chowk."
+  },
+  {
+   "id": "giver_elder",
+   "kind": "giver",
+   "name_hi": "चाचा",
+   "name_en": "Chacha",
+   "what": "The old man at the auto stand. He has work for you."
+  },
+  {
+   "id": "giver_duty_officer",
+   "kind": "giver",
+   "name_hi": "ड्यूटी ऑफ़िसर",
+   "name_en": "Duty officer",
+   "what": "The officer on duty hands out the patrol calls."
   }
  ]
 }

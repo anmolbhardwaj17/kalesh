@@ -11,7 +11,9 @@
 ##   hud('map')             the map screen (game/ui/map_screen/map_screen.gd info(), P2-1070); with opts it first
 ##                          sends real mouse events through Input.parse_input_event, as a player's mouse would:
 ##                          {click: [x, y]} (move there, press, release), {wheel: [x, y, steps]} (+ zooms in),
-##                          {drag: [[x0, y0], [x1, y1]]} (press, move in 6 steps, release); the map acts next frame
+##                          {drag: [[x0, y0], [x1, y1]]} (press, move in 6 steps, release); the map acts next frame;
+##                          P2-1102: {rclick: [x, y]} (a right click: names a marker there), {type: "text"} (real key
+##                          presses with their characters, as a keyboard types them: the marker's name field)
 ##   hud('hints', opts)     the control hint stack (game/ui/hud/hud_hints.gd info(), P2-1100); opts set the prompt
 ##                          settings as the settings menu will: {bottomRight: off|dynamic|on, vehicle: off|dynamic|on,
 ##                          inWorld: off|on, visibility: 1..10}; resetPeak true starts the most-lines count again
@@ -81,7 +83,7 @@ func _hud(a: Array) -> Dictionary:
 				return {"ok": false, "error": "hud('map'): the MapScreen autoload is missing"}
 			var o: Variant = a[1] if a.size() > 1 else {}
 			if not (o is Dictionary):
-				return {"ok": false, "error": "hud('map', opts): opts must be an object {click, wheel, drag}"}
+				return {"ok": false, "error": "hud('map', opts): opts must be an object {click, rclick, wheel, drag, type}"}
 			var err := _mouse(o)
 			if err != "":
 				return {"ok": false, "error": err}
@@ -154,6 +156,26 @@ func _mouse(o: Dictionary) -> String:
 		_motion(c, c)
 		_button(c, MOUSE_BUTTON_LEFT, true)
 		_button(c, MOUSE_BUTTON_LEFT, false)
+	if o.has("rclick"):
+		var r: Variant = _pt(o.rclick)
+		if r == null:
+			return "hud('map', {rclick: [x, y]}): two numbers"
+		_motion(r, r)
+		_button(r, MOUSE_BUTTON_RIGHT, true)
+		_button(r, MOUSE_BUTTON_RIGHT, false)
+	if o.has("type"):
+		var text := str(o.type)
+		if text.length() > 40:
+			return "hud('map', {type}): 40 characters at most"
+		for i in text.length():
+			var c := text.unicode_at(i)
+			for down: bool in [true, false]:
+				var e := InputEventKey.new()
+				e.unicode = c
+				e.keycode = OS.find_keycode_from_string(text[i].to_upper()) if c != 32 else KEY_SPACE
+				e.physical_keycode = e.keycode
+				e.pressed = down
+				Input.parse_input_event(e)
 	if o.has("wheel"):
 		var w: Variant = o.wheel
 		var p: Variant = _pt(w)

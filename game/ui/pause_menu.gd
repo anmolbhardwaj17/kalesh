@@ -10,6 +10,8 @@
 ## scripts drive it with real keys through fly('key').
 ## P2-1069: while a mission runs it shows the mission panel (game/ui/hud/mission_panel.gd): Enter Retry checkpoint,
 ## R Restart mission, Backspace Quit mission; a pick closes the menu, then the runner acts. state().pause.mission.
+## P2-1102: the Map entry (a click, or M `map_screen` in the open menu) closes the menu and opens the map screen
+## (MapScreen.open_from_pause); closing the map goes back to play. state().pause.mapRect.
 extends CanvasLayer
 
 const Presets := preload("res://core/time_presets.gd")
@@ -52,6 +54,9 @@ var _note_panel: PanelContainer
 var _note: Label
 ## P2-1069: the mission panel (game/ui/hud/mission_panel.gd), shown while a mission runs.
 var _mission: MissionPanel
+var _map_button: Button
+## Why the Map entry last did not open the map ("" when it did).
+var map_refused := ""
 
 
 ## The key names of an action's key events ("W or Up"); joypad events are left out. Pure, unit tested.
@@ -94,6 +99,12 @@ func _ready() -> void:
 	_title = _label(box, INK, "Paused")
 	_mission = MissionPanel.new()
 	box.add_child(_mission)
+	_map_button = Button.new()
+	_map_button.focus_mode = Control.FOCUS_NONE
+	_map_button.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	_map_button.text = "M   Map"
+	_map_button.pressed.connect(open_map)
+	box.add_child(_map_button)
 	_row_label = _label(box, INK, "Time of day")
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 6)
@@ -147,6 +158,8 @@ func _process(delta: float) -> void:
 		set_open(not is_open)
 	_fly_menu_prev = fly_menu
 	_map_prev = map_open
+	if is_open and _just("map_screen"):
+		open_map()
 	var choice := _mission.poll()
 	if choice != "" and is_open:
 		set_open(false)
@@ -204,6 +217,18 @@ func set_open(on: bool) -> void:
 		var flying: bool = fly != null and bool(fly.get("on"))
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if on or not flying else Input.MOUSE_MODE_CAPTURED
 	_event("pause", {"open": on})
+
+
+## The Map entry: closes the menu, then the map screen opens (it refuses over the menu).
+func open_map() -> void:
+	var map := get_node_or_null("/root/MapScreen")
+	if map == null or not is_open:
+		return
+	set_open(false)
+	map_refused = str(map.open_from_pause())
+	if map_refused != "":
+		set_open(true)
+		_show_note("Map:  " + map_refused, NOTE_S)
 
 
 ## Sets the day clock to preset i and pins it; the look relights in place (style_runner.gd relight_to_clock).
@@ -266,8 +291,13 @@ func info() -> Dictionary:
 	for l in _help:
 		help.append(l.text)
 	return {"open": is_open, "held": _held, "preset": Presets.PRESETS[cur].id if cur >= 0 else "", "picks": picks,
-		"lastPick": last_pick, "mission": _mission.info(), "note": _note.text if _note_panel.visible else "", "help": help,
+		"lastPick": last_pick, "mission": _mission.info(), "mapRect": _rect_of(_map_button) if is_open else null, "mapRefused": map_refused, "note": _note.text if _note_panel.visible else "", "help": help,
 		"presets": Presets.PRESETS.map(func(p: Dictionary) -> String: return str(p.id))}
+
+
+static func _rect_of(c: Control) -> Array:
+	var r := c.get_global_rect()
+	return [snappedf(r.position.x, 0.1), snappedf(r.position.y, 0.1), snappedf(r.size.x, 0.1), snappedf(r.size.y, 0.1)]
 
 
 func _make_panel(col: Color) -> PanelContainer:
@@ -307,6 +337,7 @@ func _layout() -> void:
 	_mission.set_scale_k(_k)
 	for b in _buttons:
 		b.add_theme_font_size_override("font_size", int(14 * _k))
+	_map_button.add_theme_font_size_override("font_size", int(16 * _k))
 	for l in _help:
 		l.add_theme_font_size_override("font_size", int(13 * _k))
 		l.custom_minimum_size = Vector2(minf(820.0 * _k, size.x * 0.86), 0)

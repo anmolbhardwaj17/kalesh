@@ -1,6 +1,7 @@
 ## The drawing of the map screen's map area (P2-1070): the image, the districts, the GPS route, the landmarks, the
 ## mission givers, the GPS target and the player arrow, from the screen places map_screen.gd computed this frame.
-## North up always: nothing here turns the map (only the player arrow turns, by the heading).
+## North up always: nothing here turns the map (only the player arrow turns, by the heading). P2-1102: the custom
+## markers (a teal flag with the name) and a ring on the selected pin.
 extends RefCounted
 
 const Model := preload("res://ui/map_screen/map_model.gd")
@@ -63,6 +64,19 @@ static func draw(c: Control, s: Node) -> void:
 		c.draw_circle(q, r * 1.8, Color(1, 1, 1, 0.8))
 		c.draw_colored_polygon(tp, PLAYER)
 		c.draw_polyline(PackedVector2Array([tp[0], tp[1], tp[2], tp[3], tp[0]]), Color(0.1, 0.1, 0.1), 1.5 * k)
+	for mk: Dictionary in view.get("marks", []):
+		var q := Vector2(mk.screen[0], mk.screen[1]) + off
+		flag(c, q, k, s.explore.COLOUR)
+		_text(c, k, font, q + Vector2(10 * k, -10 * k), str(mk.name), int(15 * k), INK)
+	var sel: Dictionary = s.explore.selected
+	if not sel.is_empty():
+		var q: Vector2 = model.to_screen(s.data.world_to_px(sel.at)) + off
+		if str(sel.kind) == "giver":
+			q += Vector2(0, -30 * k)
+		elif str(sel.kind) == "custom":
+			q += Vector2(0, -12 * k)
+		c.draw_arc(q, 16.0 * k, 0.0, TAU, 32, Color(0.05, 0.05, 0.06, 0.9), 5.0 * k, true)
+		c.draw_arc(q, 16.0 * k, 0.0, TAU, 32, INK, 2.5 * k, true)
 	for m: Dictionary in view.missions:
 		# a marigold pin with the lead's letter on a stem, so the place under it (often the player) still shows
 		var q := Vector2(m.screen[0], m.screen[1]) + off
@@ -74,6 +88,17 @@ static func draw(c: Control, s: Node) -> void:
 		var letter := Model.lead_letter(str(m.lead))
 		var w := font.get_string_size(letter, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
 		c.draw_string(font, head + Vector2(-w * 0.5, fs * 0.36), letter, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color(0.1, 0.1, 0.1))
+
+
+## A custom marker: a pole from the point with a pennant at its top, in `col`, outlined dark.
+static func flag(c: CanvasItem, q: Vector2, k: float, col: Color) -> void:
+	var top := q + Vector2(0, -22 * k)
+	var pen := PackedVector2Array([top, top + Vector2(13 * k, 5 * k), top + Vector2(0, 10 * k)])
+	c.draw_line(q, top, Color(0.05, 0.05, 0.06), 4.0 * k)
+	c.draw_line(q, top, col, 2.0 * k)
+	c.draw_colored_polygon(pen, col)
+	c.draw_polyline(PackedVector2Array([pen[0], pen[1], pen[2], pen[0]]), Color(0.05, 0.05, 0.06), 1.5 * k)
+	c.draw_circle(q, 3.0 * k, col)
 
 
 static func _districts(c: Control, s: Node, off: Vector2, font: Font, fs: int) -> void:
