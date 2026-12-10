@@ -106,8 +106,10 @@ func _public(r: Dictionary) -> Dictionary:
 		pts.append([snappedf(q.x, 0.01), snappedf(q.y, 0.01), snappedf(q.z, 0.01)])
 	var all_ok := true
 	var closed := 0
+	var cls := []
 	for id: String in r.ids:
 		var p: Dictionary = lanes.piece(id)
+		cls.append(str(p.get("cls", "")))
 		all_ok = all_ok and LaneRouter.usable(p, r.mode)
 		closed += 0 if "car" in (p.get("modes", []) as Array) else 1
 	var e: Vector3 = r.end
@@ -115,7 +117,7 @@ func _public(r: Dictionary) -> Dictionary:
 	return {"ok": r.ok, "mode": r.mode, "pieces": Array(r.ids), "lengthM": r.lengthM, "clipped": r.clipped,
 		"interim": bool(r.get("interim", false)), "endToTargetM": snappedf(to_target, 0.1),
 		"end": [e.x, e.y, e.z], "endPiece": r.endPiece, "targetPiece": r.targetPiece, "targetModes": r.targetModes,
-		"allUsable": all_ok, "closedToCars": closed, "reason": r.reason, "points": pts}
+		"allUsable": all_ok, "closedToCars": closed, "classes": cls, "reason": r.reason, "points": pts}
 
 
 func _tick(dt: float) -> void:

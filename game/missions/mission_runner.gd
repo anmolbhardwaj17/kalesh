@@ -75,6 +75,7 @@ func info() -> Variant:
 	out["marker"] = [snappedf(mk.x, 0.01), snappedf(mk.z, 0.01)] if mk is Vector3 else null
 	out["nodes"] = (core.adapter as WorldAdapter).owned_nodes()
 	out["passengers"] = (core.adapter as WorldAdapter).passenger_info()
+	out["chasers"] = (core.adapter as WorldAdapter).chaser_info()
 	out["snapshot"] = _snapshot_info()
 	var cards := get_node_or_null("/root/Cards")
 	out["card"] = cards.info() if cards != null else null

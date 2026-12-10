@@ -19,6 +19,9 @@
 ##            or {id, kind: passengers, group (game/data/passengers.json), at: {block, x, z, h (the way they face)},
 ##            drop: {block, x, z}} (P2-1074: people who hail, board, ride and get off; objectives board and drop_off
 ##            name them in `actor`; the fail passenger_thrown holds once they were thrown out),
+##            or {id, kind: chaser, vehicle, at, mode: hunt | cameo, cameo_s, top_kmh} (P2-1075: a car that hunts the
+##            player; objectives lose and escape are done once it is lost or, a cameo, turned off; the fail
+##            chaser_caught holds once it caught the player),
 ##    rewards: {money: {<lead>: rupees}, flag, place (district code)},
 ##    score: {kind: time, medals: {gold, silver, bronze} (seconds, gold the fastest)}}
 ##
@@ -50,7 +53,8 @@ const MAX_GAP_S := 90.0
 const KEY_RE := "^[a-z][a-z0-9_.]*$"
 const MEDALS: Array[String] = ["gold", "silver", "bronze"]
 const LEFT_AREA := "left_area"
-const ACTOR_KINDS: Array[String] = ["vehicle", "passengers"]
+const ACTOR_KINDS: Array[String] = ["vehicle", "passengers", "chaser"]
+const CHASE_MODES: Array[String] = ["hunt", "cameo"]
 const ACTOR_VEHICLES: Array[String] = ["car", "auto", "scooter", "patrol_car"]
 
 static var _key := RegEx.create_from_string(KEY_RE)
@@ -251,7 +255,11 @@ static func _check_actors(a: Variant, out: Array[Dictionary]) -> void:
 				out.append(_r("actors", "actor %s: passengers need a group of game/data/passengers.json" % x.id))
 			if not is_place(x.get("drop"), false):
 				out.append(_r("actors", "actor %s: passengers need a drop place {block, x, z}" % x.id))
-		elif not (str(x.get("vehicle", "")) in ACTOR_VEHICLES):
+		elif str(x.kind) == "chaser" and not (str(x.get("mode", "hunt")) in CHASE_MODES):
+			out.append(_r("actors", "actor %s: a chaser's mode must be one of %s" % [x.id, CHASE_MODES]))
+		elif str(x.kind) == "chaser" and str(x.get("mode", "")) == "cameo" and not (_num(x.get("cameo_s")) and float(x.get("cameo_s", 0)) > 0.0):
+			out.append(_r("actors", "actor %s: a cameo chaser needs cameo_s above 0" % x.id))
+		if str(x.get("kind", "")) in ["vehicle", "chaser"] and not (str(x.get("vehicle", "")) in ACTOR_VEHICLES):
 			out.append(_r("actors", "actor %s: vehicle must be one of %s" % [x.id, ACTOR_VEHICLES]))
 		if not is_place(x.get("at"), false):
 			out.append(_r("actors", "actor %s needs a place at {block, x, z, h}" % x.id))
