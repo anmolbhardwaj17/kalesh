@@ -2,7 +2,7 @@
 
 Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows: 148 (open 141, closed 7). Open by sev: car 23, 10m 40, 3m 13, perf 18, check 47.
+Rows: 152 (open 145, closed 7). Open by sev: car 23, 10m 43, 3m 13, perf 18, check 48.
 
 ## How to use it
 
@@ -20,7 +20,7 @@ None: no system has 2 open rows of one class.
 ## Open rows by system
 
 - traffic: 28 (car 4, 10m 2, 3m 1, perf 8, check 13)
-- hud: 21 (car 1, 10m 13, 3m 2, check 5)
+- hud: 25 (car 1, 10m 16, 3m 2, check 6)
 - missions: 12 (car 1, 10m 5, 3m 1, check 5)
 - map screen: 8 (10m 6, check 2)
 - harness: 5 (check 5)
@@ -71,7 +71,7 @@ None: no system has 2 open rows of one class.
 - world/ai: 1 (check 1)
 - Yamuna: 1 (10m 1)
 
-## Open rows (141)
+## Open rows (145)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
@@ -216,6 +216,10 @@ None: no system has 2 open rows of one class.
 | R-146 | 12-10 | self | audio requests | - | check | harness/requests/assets.json | 88 voice requests (vo_m01_*, vo_m02_*, vo_giv_elder_*, 5 shared barks) still carry the old text; switch them to the hinglish field once the owner decides on the held assets.json card | P2-1115 |
 | R-147 | 12-10 | self | verify smoke | - | check | hooks_no_debug | boot load time 9.9 to 10.9 s against the 10 s fail budget on a loaded machine; red on main too; judge in the window | P2-1129 |
 | R-148 | 12-10 | self | traffic | - | car | traffic_ring_cp old ring | a two-wheeler stood 40 s in view on s2462.6:0 (printed, not judged on the old ring) | P2-1129 |
+| R-149 | 12-10 | self | hud | - | 10m | minimap | north disc clipped outside the panel, no drawn map (the live street shows through), route fade and colour differ (P2-1119, P2-1120) | P2-1116 |
+| R-150 | 12-10 | self | hud | - | 10m | minimap panel | no blur behind the frosted panel | P2-1116 |
+| R-151 | 12-10 | self | hud | - | 10m | wanted corner | dim stars faint over bright foliage by day | P2-1116 |
+| R-152 | 12-10 | self | hud | - | check | hud_style_sheet night frame | the 22:00 street frame on the sheet is lit like day; check the sheet sets the hour before the shot | P2-1116 |
 
 ## Closed rows (7)
 

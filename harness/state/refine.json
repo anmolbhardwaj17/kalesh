@@ -1809,6 +1809,54 @@
       "what": "a two-wheeler stood 40 s in view on s2462.6:0 (printed, not judged on the old ring)",
       "from": "P2-1129",
       "state": "open"
+    },
+    {
+      "id": "R-149",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "hud",
+      "class": "",
+      "sev": "10m",
+      "where": "minimap",
+      "what": "north disc clipped outside the panel, no drawn map (the live street shows through), route fade and colour differ (P2-1119, P2-1120)",
+      "from": "P2-1116",
+      "state": "open"
+    },
+    {
+      "id": "R-150",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "hud",
+      "class": "",
+      "sev": "10m",
+      "where": "minimap panel",
+      "what": "no blur behind the frosted panel",
+      "from": "P2-1116",
+      "state": "open"
+    },
+    {
+      "id": "R-151",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "hud",
+      "class": "",
+      "sev": "10m",
+      "where": "wanted corner",
+      "what": "dim stars faint over bright foliage by day",
+      "from": "P2-1116",
+      "state": "open"
+    },
+    {
+      "id": "R-152",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "hud",
+      "class": "",
+      "sev": "check",
+      "where": "hud_style_sheet night frame",
+      "what": "the 22:00 street frame on the sheet is lit like day; check the sheet sets the hour before the shot",
+      "from": "P2-1116",
+      "state": "open"
     }
   ],
   "notes": [
