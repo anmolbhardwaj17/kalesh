@@ -3647,3 +3647,8 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-11 02:13 refine R-167 added from P2-1131 [check] traffic: a two-wheeler stands 23.7 s in view; the 20 s bar is P2-1135's
 - 2026-12-11 02:13 refine R-168 added from P2-1131 [check] verify: check:merge smoke failed once on the engine CowData line with scenarios side by side under load; clean alone
 - 2026-12-11 02:14 [P2-1135] start (attempt 1): Junction priority by road class on the space traffic ring: the frame Ring Road junction serves its queues within 20 s
+- 2026-12-11 02:29 [P2-1121] done: Compass like GTA VI: no bar (0 panels), cardinal letters 0.6 white with the kit shadow (caption halo by day), markers as white discs with kit icons in child TextureRects, distance in white under the target with the caption halo (contrast 4.9 over the day sky). Bearings within 0.001 degrees at 4 headings, giver marker within 0.001 degrees (R-104). Reader row fixed in one round. gp_compass ok, test_hud_compass 9 of 9, check:merge OK 4a75ba795.
+- 2026-12-11 02:29 refine R-169 added from P2-1121 [10m] hud: the talk icon inside the marigold giver disc is tiny
+- 2026-12-11 02:29 refine R-170 added from P2-1121 [10m] hud: night letters read a little brighter than the day ones
+- 2026-12-11 02:29 refine R-171 added from P2-1121 [10m] hud: two discs clamped at an end: a lower disc's icon can sit on top of the target's disc
+- 2026-12-11 02:29 refine R-172 added from P2-1121 [10m] hud: the letters sit on the marker row; in the reference they sit slightly under the disc

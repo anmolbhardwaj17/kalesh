@@ -2,7 +2,7 @@
 
 Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows: 168 (open 154, closed 14). Open by sev: car 27, 10m 42, 3m 13, perf 19, check 53.
+Rows: 172 (open 158, closed 14). Open by sev: car 27, 10m 46, 3m 13, perf 19, check 53.
 
 ## How to use it
 
@@ -20,7 +20,7 @@ None: no system has 2 open rows of one class.
 ## Open rows by system
 
 - traffic: 31 (car 5, 10m 2, 3m 1, perf 8, check 15)
-- hud: 22 (car 1, 10m 14, 3m 1, check 6)
+- hud: 26 (car 1, 10m 18, 3m 1, check 6)
 - missions: 12 (car 1, 10m 5, 3m 1, check 5)
 - map screen: 8 (10m 6, check 2)
 - minimap: 6 (car 3, 10m 2, 3m 1)
@@ -74,7 +74,7 @@ None: no system has 2 open rows of one class.
 - world/ai: 1 (check 1)
 - Yamuna: 1 (10m 1)
 
-## Open rows (154)
+## Open rows (158)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
@@ -232,6 +232,10 @@ None: no system has 2 open rows of one class.
 | R-166 | 12-10 | self | verify | - | check | gp_minimap_route | fails on main too: the interim 488 m route from the auto stand gives 2 headings, the check wants 4; it needs a target whose route turns | P2-1120 |
 | R-167 | 12-10 | self | traffic | - | check | frame Ring Road f:jf4962/63 | a two-wheeler stands 23.7 s in view; the 20 s bar is P2-1135's | P2-1131 |
 | R-168 | 12-10 | self | verify | - | check | boot_title | check:merge smoke failed once on the engine CowData line with scenarios side by side under load; clean alone | P2-1131 |
+| R-169 | 12-10 | self | hud | - | 10m | compass | the talk icon inside the marigold giver disc is tiny | P2-1121 |
+| R-170 | 12-10 | self | hud | - | 10m | compass | night letters read a little brighter than the day ones | P2-1121 |
+| R-171 | 12-10 | self | hud | - | 10m | compass | two discs clamped at an end: a lower disc's icon can sit on top of the target's disc | P2-1121 |
+| R-172 | 12-10 | self | hud | - | 10m | compass | the letters sit on the marker row; in the reference they sit slightly under the disc | P2-1121 |
 
 ## Closed rows (14)
 

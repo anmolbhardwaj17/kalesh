@@ -2084,6 +2084,54 @@
       "what": "check:merge smoke failed once on the engine CowData line with scenarios side by side under load; clean alone",
       "from": "P2-1131",
       "state": "open"
+    },
+    {
+      "id": "R-169",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "hud",
+      "class": "",
+      "sev": "10m",
+      "where": "compass",
+      "what": "the talk icon inside the marigold giver disc is tiny",
+      "from": "P2-1121",
+      "state": "open"
+    },
+    {
+      "id": "R-170",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "hud",
+      "class": "",
+      "sev": "10m",
+      "where": "compass",
+      "what": "night letters read a little brighter than the day ones",
+      "from": "P2-1121",
+      "state": "open"
+    },
+    {
+      "id": "R-171",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "hud",
+      "class": "",
+      "sev": "10m",
+      "where": "compass",
+      "what": "two discs clamped at an end: a lower disc's icon can sit on top of the target's disc",
+      "from": "P2-1121",
+      "state": "open"
+    },
+    {
+      "id": "R-172",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "hud",
+      "class": "",
+      "sev": "10m",
+      "where": "compass",
+      "what": "the letters sit on the marker row; in the reference they sit slightly under the disc",
+      "from": "P2-1121",
+      "state": "open"
     }
   ],
   "notes": [
