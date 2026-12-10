@@ -12,7 +12,10 @@
 ## an earlier request's. Its exit room is never followed: it must be free. Steeper crossings stay whole-stretch. The path goes back as the body's rear leaves it (the ledger's release). A gate per approach
 ## lane, gate(approach, open), holds its requests while closed and takes back the reservations of bodies still short of
 ## the line; nothing sets it yet (P2-961 ring signals will). Replaces traffic_way.gd for the new ring; the old ring keeps
-## it until the cleanup task. Pure: nothing in play calls it yet.
+## it until the cleanup task. (P2-1127) A path baked as pieces with no lane between (jn249782337.0:0 then .0:1) is one
+## path to the reservation: it runs on through every directly following path piece, all or nothing, its exit room on
+## the first piece that is not a path (last_path), and stands while any piece of the run is on the route.
+## Pure: nothing in play calls it yet.
 extends RefCounted
 
 const Space := preload("res://ai/traffic_space.gd")
@@ -108,7 +111,7 @@ func reach(owner: Variant, to_u: float, now: float) -> Dictionary:
 func _tidy(owner: Variant, b: Dictionary) -> void:
 	for d: Dictionary in [held, reqs]:
 		if d.has(owner) and not ((b.route as PackedStringArray).has(str(d[owner].path))):
-			# (P2-1112) a reservation of a run of paths stands while any of them is on the route
+			# (P2-1112, P2-1127) a reservation of a run of paths or path pieces stands while any of them is on the route
 			var rest := PackedStringArray()
 			for pid: String in (d[owner].get("paths", PackedStringArray()) as PackedStringArray):
 				if (b.route as PackedStringArray).has(pid):
@@ -159,7 +162,8 @@ func serve() -> Array:
 				q.why = "gate"
 				continue
 			var k := (b.route as PackedStringArray).find(str(q.path))
-			# (P2-1112) through every path of a run joined by lanes too short to stand on (last_path)
+			# (P2-1112, P2-1127) through every path of a run (last_path): a path piece straight on, or a path after a lane
+			# too short to stand on; the exit room after the last
 			var j := last_path(b, k)
 			var end_u := _end_u(b, j)
 			if k < 0 or j >= (b.route as PackedStringArray).size() - 1:
@@ -179,6 +183,7 @@ func serve() -> Array:
 				continue
 			var r: Dictionary = sp.reach(o, end_u)
 			var fol := false
+			# (a follow is for one path piece: a run is reserved whole or waits)
 			if not bool(r.ok) and j == k:
 				# free but for leaders granted before it, ahead on its way in and path; its exit room free outright
 				var hw := float(b.hw)
@@ -230,17 +235,25 @@ func _end_u(b: Dictionary, k: int) -> float:
 	return minf(off[k + 1] + 2.0 * (float(b.hl) + Space.E_M) + GAP_M, off[(b.route as PackedStringArray).size()])
 
 
-## (P2-1112) The route index of the last path a reservation from the path at index k takes: while the lane after a
-## path is too short to hold the body with its gap (short_exit) and a path follows it, the reservation runs on through
-## that path too, all or nothing, so a body never stands inside a junction waiting for its next path (the CP soak:
-## a car on jn10922054273.3 stood 22.7 s with its tail on that path, its front at the line of the next one across a
-## 5 m lane). The ring's route reaches past such a lane (traffic_space_ring.gd _extend).
+## (P2-1112, P2-1127) The route index of the last path a reservation from the path at index k takes, all or nothing,
+## so the exit room lies on the first lane the body can stand on whole and a body never stands inside a junction
+## holding nothing or waiting for its next path. The run goes on through
+## - a path piece straight after it (a path baked as two pieces, no lane between; P2-1127, the CP soak seed 9: a
+##   two-wheeler stood 22.4 s on jn249782337.0:1), and
+## - a path after a lane too short to hold the body with its gap (short_exit; P2-1112, the CP soak: a car on
+##   jn10922054273.3 stood 22.7 s with its tail on that path, its front at the line of the next one across a 5 m lane).
+## The ring's route never ends on a path and reaches past such a lane (traffic_space_ring.gd _extend).
 func last_path(b: Dictionary, k: int) -> int:
 	var route: PackedStringArray = b.get("route", PackedStringArray())
 	var off: PackedFloat32Array = b.get("off", PackedFloat32Array())
 	var j := k
-	while j >= 0 and j + 2 < route.size() and is_path(lanes.piece(route[j + 2])) and short_exit(b, off[j + 2] - off[j + 1]):
-		j += 2
+	while j >= 0:
+		if j + 1 < route.size() and is_path(lanes.piece(route[j + 1])):
+			j += 1
+		elif j + 2 < route.size() and is_path(lanes.piece(route[j + 2])) and short_exit(b, off[j + 2] - off[j + 1]):
+			j += 2
+		else:
+			break
 	return j
 
 

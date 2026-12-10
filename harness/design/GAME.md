@@ -345,7 +345,7 @@ Lean first (SLICE items), growing to RELEASE (owner). Starting numbers (Claude c
 
 ### Police and wanted
 
-Name: **Lal Batti** is proposed as the wanted level's name in game (the red beacon); 1 to 5 red beacons on the HUD (Claude proposal, Anmol may rename).
+Name: **Lal Batti** is proposed as the wanted level's name in game (the red beacon). The HUD draws 1 to 5 stars with police knowledge chips under them, as in the owner's GTA VI image (owner 2026-12-10, RP-195; was 1 to 5 red beacons).
 - Raises: a crime seen by police, or reported by a witness who phones it in after 5 s. Assault +1. Hurting a civilian +1, killing a civilian sets at least 2. Shooting in public +1, near police +2. Hurting police sets at least 3. Red light and wrong side +1 only when a police unit sees it.
 - Response: level 1: foot police and 1 patrol car. Level 2: 2 or 3 cars and a barricade at the next junction ahead. Level 3: 4 cars, armed units with pistols. Level 4 (RELEASE): roadblocks and spike strips. Level 5 (RELEASE): a police helicopter or drone.
 - Escape: leave the search circle (radius 150 m at level 1, 250 m at 2, 400 m at 3) and stay out of police sight for 15 s, 30 s or 45 s. Galis, flyovers and the Yamuna bridges are the escape routes.
@@ -533,7 +533,7 @@ Full HUD design, research, components, motion and mockups: `harness/design/HUD.m
 
 What is on screen in play. The HUD never covers the player (shot rule).
 - Bottom left: minimap, north up, with the objective marker and police; health bar under it (SLICE).
-- Top right: wanted level as 1 to 5 red beacons (Lal Batti, proposed), money, current weapon and ammo (SLICE).
+- Top right: wanted level as 1 to 5 stars with police knowledge chips (Lal Batti, proposed; owner 2026-12-10), current weapon and ammo, money (SLICE).
 - Top centre: the goal line, shown within 5 s of a mission start and after each new objective; a mission timer when there is one (SLICE).
 - Bottom right in a vehicle: speed in km/h (SLICE).
 - Bottom centre: subtitles and interaction prompts (SLICE).
@@ -554,12 +554,12 @@ What is on screen in play. The HUD never covers the player (shot rule).
 - City: ambience per area (bazaar, traffic core, lawns, river), traffic honks, calls of vendors.
 - Combat: punches, guns, police sirens.
 - Music: a score for chases and fights (filmi), original only. Radio stations (RELEASE).
-- Dialogue: Hindi and English mix in subtitles, voiced lines by RELEASE through dashboard requests. Text placeholders until then.
+- Dialogue: captions in Hinglish only (owner 2026-12-10), voiced lines by RELEASE through dashboard requests. Text placeholders until then.
 
 ## Accessibility
 
 - Remappable keys and buttons (RELEASE; checked by a scenario that remaps and drives).
-- Subtitles on by default, with speaker names (SLICE).
+- Subtitles on by default, one Hinglish line with no box; speaker names off by default as in the owner's GTA VI image, a setting later (SLICE; owner 2026-12-10).
 - Soft lock-on aim on by default (SLICE).
 - Signals carry shape and colour (wanted beacons, markers) for colour-blind players.
 - Camera shake and motion blur can be turned off (SLICE: shake).

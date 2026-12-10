@@ -327,3 +327,78 @@ func test_a_run_of_paths_across_a_short_lane_is_one_reservation() -> void:
 		else:
 			t.ok(J.held.has(1) and Array(J.held[1].paths) == ["P1"], "S %.0f m: P1 alone is reserved (%s)" % [s_m, J.held])
 		t.ok(sp.violations().is_empty(), "S %.0f m: invariants L and C hold (%s)" % [s_m, sp.violations()])
+
+
+## (P2-1127) A junction path baked as two pieces with no lane between (CP jn249782337.0:0 then .0:1) straight into an
+## exit lane whose first 15 m are full (three standing cars, 8 s). The reservation takes both pieces and the exit room
+## after the second, all or nothing: no body rolls onto the first piece while the exit is full, a body granted owns the
+## exit room after the second piece, and a body never holds a path piece (body or claim) without a reservation naming
+## it. On the code before the fix the car was granted the first piece and room on the second, drove on and stood there
+## holding nothing once its rear left the first.
+func test_split_path_is_reserved_whole() -> void:
+	var o := SpaceTest.O + Vector3(4200, 0, 0)
+	var lanes: RefCounted = SpaceTest.new()._made([
+		["SF", "lane", SpaceTest._line(o, Vector3(0, 0, 40), Vector3.ZERO), ["SP1"], []],
+		["SP1", "path", SpaceTest._line(o, Vector3.ZERO, Vector3(0, 0, -12)), ["SP2"], ["SF"]],
+		["SP2", "path", SpaceTest._line(o, Vector3(0, 0, -12), Vector3(0, 0, -20)), ["SE"], ["SP1"]],
+		["SE", "lane", SpaceTest._line(o, Vector3(0, 0, -20), Vector3(0, 0, -120), 4), [], ["SP2"]]])
+	Conf.build(lanes, ConfTest._all(lanes))
+	var sp: RefCounted = Space.new(lanes)
+	var J: RefCounted = Junction.new(sp)
+	var car := _body(1, "car", ["SF", "SP1", "SP2", "SE"], 8.0, 6.0, lanes)
+	var tw := _body(2, "two_wheeler", ["SF", "SP1", "SP2", "SE"], 8.0 + 2.0 * float(car.hl) + 5.0, 6.0, lanes)
+	# passed: the rear past the second piece's end
+	for a: Dictionary in [car, tw]:
+		a.end = float(a.line) + float(lanes.piece("SP1").length) + float(lanes.piece("SP2").length)
+	var jam := []
+	for n in 3:
+		jam.append({"id": 10 + n, "kind": "car", "route": PackedStringArray(["SE"]), "hl": 2.2, "hw": 0.9, "u": 2.5 + 5.0 * n, "v": 0.0,
+			"vmax": 0.0, "acc": 2.0, "dec": 5.0, "line": 0.0, "end": 0.0, "gone": 0.0, "passed": INF, "in_at": INF})
+	var cast := [car, tw]
+	t.ok(_enter(sp, jam) and _enter(sp, cast), "the jam and the two bodies are put down")
+	var all := cast + jam
+	var now := 0.0
+	var early := 0
+	var bare := 0
+	var first_bare := ""
+	var room_bad := 0
+	var grants := []
+	var bad := 0
+	while now < 45.0:
+		now += DT
+		if now > 8.0:
+			for j: Dictionary in jam:
+				j.vmax = 8.0
+		for g: Variant in _tick(J, all, now):
+			var b: Dictionary = sp.bodies[g]
+			var a: Dictionary = cast[int(g) - 1]
+			var k := (b.route as PackedStringArray).find("SE")
+			var need: float = (b.off as PackedFloat32Array)[k] + 2.0 * (float(a.hl) + Space.E_M) + Junction.GAP_M if k >= 0 else INF
+			grants.append("%s@%.2f paths %s front %.2f need %.2f" % [a.kind, now, J.held[g].get("paths", [J.held[g].path]), float(b.front), need])
+			if float(b.front) < need - 1e-3:
+				room_bad += 1
+		if not sp.violations().is_empty():
+			bad += 1
+		for a: Dictionary in cast:
+			if not sp.bodies.has(a.id):
+				continue
+			for pid: String in ["SP1", "SP2"]:
+				for x: Array in sp.on(pid):
+					if not Space.same(x[2], a.id):
+						continue
+					if now <= 8.0:
+						early += 1
+					var h: Dictionary = J.held.get(a.id, {})
+					if h.is_empty() or not (pid == str(h.path) or pid in (h.get("paths", PackedStringArray()) as PackedStringArray)):
+						bare += 1
+						if first_bare == "":
+							first_bare = "t %.2f %s on %s %.2f-%.2f, reservation %s, request %s" % [now, a.kind, pid, x[0], x[1], h, J.reqs.get(a.id, {})]
+		if cast.all(func(a: Dictionary) -> bool: return not is_inf(float(a.passed))):
+			break
+	print("    split path: granted %s; on the path at %s s, passed %s s; %d ticks on a path while the exit was full, %d holding a path piece without a reservation (%s), %d granted short of the exit room, %d with a violation; %s" % [
+		grants, cast.map(func(a: Dictionary) -> float: return snappedf(float(a.in_at), 0.01)), cast.map(func(a: Dictionary) -> float: return snappedf(float(a.passed), 0.01)),
+		early, bare, first_bare, room_bad, bad, J.stats])
+	t.ok(early == 0, "no body holds either path piece while the exit's first 15 m are full (%d ticks)" % early)
+	t.ok(bare == 0, "a body never holds a path piece without a reservation naming it (%d ticks: %s)" % [bare, first_bare])
+	t.ok(grants.size() == 2 and room_bad == 0, "each grant takes both pieces and the exit room after the second (%s)" % [grants])
+	t.ok(bad == 0 and not is_inf(float(car.passed)) and not is_inf(float(tw.passed)), "both pass, invariants L and C every tick (%d broken; passed %.2f, %.2f s)" % [bad, float(car.passed), float(tw.passed)])

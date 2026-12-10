@@ -2,7 +2,7 @@
 
 Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows: 136 (open 130, closed 6). Open by sev: car 20, 10m 37, 3m 12, perf 18, check 43.
+Rows: 138 (open 132, closed 6). Open by sev: car 20, 10m 37, 3m 12, perf 18, check 45.
 
 ## How to use it
 
@@ -19,7 +19,7 @@ None: no system has 2 open rows of one class.
 
 ## Open rows by system
 
-- traffic: 25 (car 3, 10m 2, 3m 1, perf 8, check 11)
+- traffic: 27 (car 3, 10m 2, 3m 1, perf 8, check 13)
 - hud: 18 (car 1, 10m 10, 3m 2, check 5)
 - missions: 11 (10m 5, 3m 1, check 5)
 - map screen: 8 (10m 6, check 2)
@@ -68,7 +68,7 @@ None: no system has 2 open rows of one class.
 - world/ai: 1 (check 1)
 - Yamuna: 1 (10m 1)
 
-## Open rows (130)
+## Open rows (132)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
@@ -202,6 +202,8 @@ None: no system has 2 open rows of one class.
 | R-134 | 12-10 | self | traffic | - | car | CP junctions jn1191294765, jn10922054276 | 5 moving in view vs 7 on the old ring; queues wait up to 19 s | P2-1111 |
 | R-135 | 12-10 | self | traffic | - | check | CP opposite-way side pairs s2468.2/.3, jn249782331 | still whole-stretch; 2 loops in one mid-task soak, none in the final | P2-1111 |
 | R-136 | 12-10 | self | traffic | - | car | space ring | no horns and no hazard lights for a stood body | P2-1111 |
+| R-137 | 12-10 | self | traffic | - | check | traffic_waits.gd other_way | exit room check looks only at the piece after a path; a reroute into a split path checks the second path piece, not the real exit | P2-1127 |
+| R-138 | 12-10 | self | traffic | - | check | CP soak | one body stood on a lane 20.3 s (taken out stuck), same before and after; not on a junction path | P2-1127 |
 
 ## Closed rows (6)
 
