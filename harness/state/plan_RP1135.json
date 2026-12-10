@@ -1,0 +1,32 @@
+[
+  {
+    "phase": "P2",
+    "title": "Root cause (read only): a granted ring body whose speed reads moving never advances at the frame junction",
+    "desc": "Traffic foundation F10b3 (planner REPLAN of P2-1135, 2026-12-11). Pillar: The city opens up. The missing foundation piece found by P2-1135 attempt 2 (harness/reports/rootcause/P2-1112_queues.md, section 'P2-1135 attempt 2'): at the frame junction cluster f:jf4962/63 the 23.7 s stand in view is a stall, not saturation. Body 90 (two_wheeler) was granted the run f:jf4962.0:0 + f:jf4963.0:0 at 67 s (route f:jf4962.0:0, f:s1578.4:0, f:s1579.4:0, f:jf4963.0:0, f:s1887.4:0) and at 128.4 s still stood at u 10.1 m on f:jf4962.0:0 with 48.8 m of room to its claim front. Its speed field read 8.43 m/s and its wait 0, so the wait graph, stuck_s and junctionMaxS (speed under STAND_V) never saw it as stopped, and every oldest request of the cluster was refused by conflict behind it for 61 s. Suspects: a front or rear bound in Space.move (game/ai/traffic_space.gd) that clamps u to where it stands, or traffic.gd _go skipping the body while its speed stays set. Find the one line. This task is read only (decisions.md 2026-11-17: a fault that survived two fix rounds gets a read-only root cause before a third fix; the frame stand survived four). Scope: scenario traffic_ring_frame_space only (--jobs 1, real inputs, lockstep), probes and prints allowed and removed again. Ids may differ on main after P2-1135 merged: follow the body in the same state (granted, u still, speed over STAND_V). Write a new section 'P2-<this id>' in harness/reports/rootcause/P2-1112_queues.md. The fix is the next task; this one adds no backlog rows. Do not touch traffic_guard.gd, traffic_way.gd, traffic_sweep.gd or the old ring branches (knowledge RP-192 line). Never edits the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km, plus the Chowk mouth). Start from an up to date main after P2-1135 merged.",
+    "accept": [
+      "The report section names the code line or lines that keep the body's u still while its speed reads over STAND_V, with a per second trace from its grant to 20 s later at traffic_ring_frame_space (--jobs 1, real inputs): u, speed, wait, the front and rear bounds Space.move used, and whether traffic.gd _go stepped it",
+      "A scratch made site test (in the scratchpad, not game/tests) reproduces the stall on today's code: a body granted a run of two junction paths with short lanes between does not advance for 3 s while its speed reads over STAND_V; its failing output is in the report",
+      "It proposes one class fix in the ledger, the move or the go path, and a check that fails on any body whose u does not advance for 3 s while its speed reads over STAND_V; it lists every reader of the speed field (wait graph, stuck_s, junctionMaxS, the quick soak) that misses such a body; no game code is changed (git diff of game/ empty)"
+    ],
+    "deps": ["P2-1135"],
+    "agent": "builder",
+    "priority": 1,
+    "kind": "bug",
+    "type": "audit"
+  },
+  {
+    "phase": "P2",
+    "title": "A granted ring body always advances: no body that reads moving stands still on a junction run",
+    "desc": "Traffic foundation F10b4 (planner REPLAN of P2-1135, 2026-12-11). Pillar: The city opens up. Build the class fix the root cause task (#1) names, in the ledger, Space.move or traffic.gd _go only, and turn its scratch test into a permanent check: on every made site of the traffic suites, a body whose u does not advance for 3 s while its speed reads over STAND_V fails the test, so no reader of the speed field (wait graph, stuck_s, junctionMaxS, the soak) can miss a stalled body again. The frame 20 s in-view bar moves here from P2-1135: body 90's stall at f:jf4962/63 refused every oldest request of the cluster for 61 s and is the measured cause of the 23.7 s stand. Never lower the bar. If the frame still stands a body over 20 s after the stall is gone, the task fails and prints, per approach of f:jf4962/63, asks and grants per minute, the longest wait and what refuses the oldest request (debug traffic('junctions')), so the next lever is chosen from numbers; ring density near a saturated junction is parked on branch task/P2-1135-junction-priority commit 32f6f6d36 (traffic_jx_density.gd, DEFERRED.md row). Keep invariants W, L and C and the safe line (test_traffic_safe_line.gd green). Do not touch traffic_guard.gd, traffic_way.gd, traffic_sweep.gd or the old ring branches (knowledge RP-192 line). ring.json space stays false (the flip is P2-1132). Never edits the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km, plus the Chowk mouth): the zones keep their old step, golden views unchanged. Start from an up to date main after #1.",
+    "accept": [
+      "The made site from the root cause is in game/tests (test_traffic_space.gd or test_traffic_junction.gd) with a check over every made site of the traffic suites that fails on any body whose u does not advance for 3 s while its speed reads over STAND_V; it fails before the fix and passes after (both outputs in the report); every traffic suite and test_traffic_safe_line.gd green (test count printed)",
+      "traffic_ring_frame_space runs once (--jobs 1, real inputs): no body standing over 20 s in view, overlaps 0, 5 to 20 moving in view, 0 dead locks; one shot read; the ring tick printed with the load",
+      "traffic_ring_ito_space and traffic_ring_cp_space run once each, and the quick soak (3 seeds x 60 s, KALESH_SOAK_SPACE=1) at the CP arc, ITO and the frame Ring Road: 0 overlaps over 0.05 m, 0 dead locks, 0 bodies that read moving without advancing, no body over 20 s in view in the two scenarios; counts printed"
+    ],
+    "deps": ["#1"],
+    "agent": "builder",
+    "priority": 1,
+    "kind": "bug",
+    "type": "bug"
+  }
+]

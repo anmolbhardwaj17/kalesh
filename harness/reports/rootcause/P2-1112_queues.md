@@ -252,3 +252,72 @@ capacity, not a held request: 67 (t 57.8) waits by order behind 70 and 74, two e
 42), each granted only when the one before has left the crossing, then by C on its exit room f:s1887.3:1 against a body
 on the next lane f:s1887.4:1 (a side pair of the two Ring Road lanes past the junction). A grant behind bodies that own
 room to leave a crossing stretch (tried: `_passing`) brought a wait graph dead lock and no gain (24 s), and was taken out.
+
+## P2-1135: junction priority by road class (attempt 1, failed at the frame)
+
+The rule (game/ai/traffic_junction.gd serve order, game/ai/traffic_jx_order.gd ranks, ring.json junction.cap_s 12):
+requests served by approach rank (road class x 10 plus the lanes the same way on its strip), then by time; a request
+that waited cap_s ranks top. Made four approach site (test_traffic_junction.gd test_rank_runs_the_main_road_in_platoons,
+primary two lanes each way across a one lane tertiary, 120 s, seeds 0 to 5).
+
+Before (old junction, both runs plain first come first served, load 3.0):
+
+```
+seed 0: fcfs 32.0 a minute; "by rank" 32.0 (x1.00), together 33 = 75 %, longest minor wait 10.6 s
+seed 2: fcfs 17.0 a minute; "by rank" 17.0 (x1.00), together 12 = 50 %, longest minor wait 24.1 s
+seed 5: fcfs 16.5 a minute; "by rank" 16.5 (x1.00), together 12 = 52 %, longest minor wait 23.2 s
+FAIL ... granted together (0 of 6 seeds); minor wait under 20 s (4 of 6); 1.3 x throughput (0 of 6)
+```
+
+After (load 4.1): by rank 44.0 to 51.0 a minute against 16.5 to 32.0 (x1.39 to x2.74), 91 to 93 % of main grants
+made while another main approach held one, longest minor wait 15.9 to 18.4 s (cap 12 + 8 = 20), W, L and C 0 ticks
+broken; PASS (4 checks); six seeds 177 s.
+
+Frame (traffic_ring_frame_space, --jobs 1, lockstep, 128.5 s of sim): every approach of the cluster f:jf4962.0:0 is
+trunk, so the rule only ranks the Ring Road strip f:s1842 (4 lanes, rank 74) over the 2 lane f:s2067 (rank 72).
+
+| approach | rank | asks/min | grants/min | longest granted wait s | waiting at end (oldest s) |
+|---|---|---|---|---|---|
+| cap 12 (the rule): worst stand 44.5 s (86 car_any on f:s1842.1:0) | | | | | |
+| f:s1842.1:0 | 74 | 3.7 | 2.3 | 50.0 | 3 (18.0) |
+| f:s1842.3:0 | 74 | 2.8 | 1.9 | 55.1 | 2 (38.1) |
+| f:s1842.4:0 | 74 | 2.8 | 1.9 | 48.9 | 2 (46.7) |
+| f:s2067.1:3 | 72 | 2.8 | 1.9 | 60.8 | 2 (50.2) |
+| f:s2067.2:3 | 72 | 1.4 | 0.9 | 64.3 | 1 (12.1) |
+| cap 0 (plain first come first served, the same build): worst stand 23.7 s (67 two_wheeler on f:s1842.1:0), as P2-1131 | | | | | |
+| f:s1842.1:0 | 74 | 3.7 | 2.3 | 33.2 | 3 (53.8) |
+| f:s1842.3:0 | 74 | 2.3 | 1.9 | 50.0 | 1 (12.4) |
+| f:s1842.4:0 | 74 | 3.7 | 1.9 | 43.6 | 4 (48.7) |
+| f:s2067.1:3 | 72 | 2.3 | 1.9 | 42.2 | 1 (8.3) |
+| f:s2067.2:3 | 72 | 1.9 | 1.4 | 57.9 | 1 (38.5) |
+
+The cluster grants about 9 a minute in both orders (8.9 by rank, 9.4 first come first served) against about 13.5 asks
+a minute: it is saturated by the ring's density, and its movements cross each other within one class (the Ring Road's
+own lanes weave through f:jf4962/63), so no order of service raises its capacity. Next step, from these numbers: ring
+density near a saturated junction (put down fewer bodies upstream of a cluster whose asks exceed its grants), not
+another junction rule.
+
+## P2-1135 attempt 2: class only rank plus ring density near a saturated junction (failed at the frame)
+
+Changes: rank by road class only (traffic_jx_order.gd rank_of: class x 10, a `_link` 5 under; no lane count), so the
+frame's all-trunk approaches stay in plain time order; ring density (game/ai/traffic_jx_density.gd, ring.json
+junction.density win_s 60, ratio 1.1, min_asks 4, wait_s 12, hold_s 20, up_m 160, keep 0): a cluster asked more than
+1.1 times its grants over 60 s, or whose oldest request waited 12 s, holds new spawns on the lanes within 160 m
+upstream of its approaches. Debug traffic('junctions') prints dense [{cluster, asksPerMin, grantsPerMin, on, held}] and,
+per approach, what refuses its oldest request (oldestWhy, oldestBy, byInfo).
+
+Frame (traffic_ring_frame_space, --jobs 1, four runs, load 3 to 7): worst stand in view 23.7 to 23.8 s (67 two_wheeler on
+f:s1842.1:0, watch t 54), the same as first come first served without the limit; put down 181 in both; the limit held
+34 spawns on 5 lanes. Per approach at 128.5 s (rank 70, all trunk): f:s1842.1:0 asks 3.3/min grants 2.3, f:s1842.4:0
+3.7/1.9, f:s2067.1:3 2.8/1.9, f:s2067.2:3 1.9/1.4, f:s1842.3:0 2.3/1.9; the cluster's last 60 s: 0 asks, 0 grants.
+
+The numbers say the cluster is not saturated by density: it stalls. Body 90 (two_wheeler) was granted the run
+f:jf4962.0:0 + f:jf4963.0:0 at 67 s and at 128.4 s still stands at u 10.1 m on f:jf4962.0:0 (route f:jf4962.0:0,
+f:s1578.4:0, f:s1579.4:0, f:jf4963.0:0, f:s1887.4:0, f:s1887.4:1; claim front 48.8 m, so it has room), its speed field
+8.43 m/s and wait 0, looked at 128.4 s, not dead, in the agents. A body that reports a cruise speed but never advances is
+never "stopped": the wait graph does not class it, stuck_s never counts, junctionMaxS (speed under STAND_V) misses it.
+Every oldest request of the cluster is refused C by it (or by order behind one that is), for 61 s. Attempt 1's "9
+grants a minute against 13.5 asks" was this stall averaged in. Next step: the read-only root cause of body 90 (why
+Space.move or traffic.gd _go leaves u still while speed stays 8.43: a rear or front bound, or _go skipping it), then a
+fix with a test that fails on any body granted a junction run whose u does not advance for N s while its speed is over
+STAND_V. Density stays a lever for later, judged only once the stall is gone.

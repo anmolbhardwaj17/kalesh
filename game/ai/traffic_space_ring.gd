@@ -71,6 +71,10 @@ static func pick(args: PackedStringArray, default_on: bool) -> bool:
 static func begin(t: Node, ls: Dictionary, focus: Vector3, now_build: bool) -> void:
 	var sp := Space.new(t.lanes)
 	var jn := Junction.new(sp)
+	# (P2-1135) the serve order by road class: ring.json junction {cap_s, rank}
+	var jc: Dictionary = Live.cfg().get("junction", {})
+	jn.cap_s = float(jc.get("cap_s", Junction.CAP_S))
+	jn.rank_by = jc.get("rank", {})
 	var wt := Waits.new(sp, jn)
 	var ag := {}
 	wt.may_use = func(o: Variant, P: Dictionary) -> bool: return ag.has(o) and P.has("cfb") and LaneRouter.usable(P, str(ag[o].mode))
@@ -116,7 +120,7 @@ static func pre(t: Node, _dt: float) -> void:
 ## After the agents and the ring step: the junction requests served; each ring step the wait-for graph.
 static func after(t: Node, dt: float) -> void:
 	var ls: Dictionary = t.opts.ls
-	ls.jn.serve()
+	ls.jn.serve(t.now)
 	ls.wacc = float(ls.wacc) + dt
 	if float(ls.wacc) < float(Live.cfg().step_s):
 		return

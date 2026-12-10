@@ -22,7 +22,8 @@
 // (P2-1112) On the space ledger (ring.json space, false until the flip task P2-1132; query traffic-space=on): every 2 s the longest any body in view has stood (traffic('view')
 // standMaxS); one in view standing standS (s, 20) or longer fails, and so does a dead lock of the wait graph (a loop
 // standing in sight) or a stop that names no blocker. Query traffic-space=off forces the old ring (until P2-1113).
-// params: {pin, shot, settle (s, 35), watch (s, 90), reach (m, 120), jxStandS, lanesBy, standS}
+// params: {pin, shot, settle (s, 35), watch (s, 90), reach (m, 120), jxStandS, lanesBy, standS, jxOf (P2-1135: path id
+// prefixes whose junction order per approach is printed)}
 const S = window.__sim;
 const D = S.D;
 const P = window.__scriptParams || {};
@@ -73,6 +74,12 @@ const row = {
   cost: { tickMs: info.cost.tickMs, tickMsMax: info.cost.tickMsMax, frameP50: perf?.frameMs?.p50, frameP95: perf?.frameMs?.p95, drawCalls: perf?.drawCalls, load: [load0?.avg1, load1?.avg1], cores: load1?.cores },
 };
 S.log('traffic ring', row);
+// (P2-1135) the space ring's junction order per approach of the junctions named in params jxOf (path id prefixes):
+// rank (road class x 10, class only), asks, grants, the longest granted wait and the oldest still waiting
+if (info.space && P.jxOf) {
+  const jx = await D.traffic('junctions', { of: P.jxOf });
+  S.log('junction order', { capS: jx.capS, now: jx.now, approaches: (jx.approaches || []).map((a) => ({ approach: a.approach, cluster: a.cluster, rank: a.rank, cls: a.cls, asks: a.asks, grants: a.grants, asksPerMin: a.asksPerMin, grantsPerMin: a.grantsPerMin, maxWaitS: a.maxWait, waiting: a.waiting, longestNowS: a.longestNow, oldestWhy: a.oldestWhy, oldestBy: a.oldestBy, byInfo: a.byInfo })) });
+}
 const problems = [];
 if (!(row.movingInView.median >= 5 && row.movingInView.median <= 20)) problems.push(`median moving vehicles in view ${row.movingInView.median}, not 5 to 20 (samples ${rolling.join(' ')})`);
 const gone = Object.values(au.despawned || {}).reduce((a, b) => a + b, 0);

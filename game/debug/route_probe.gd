@@ -17,6 +17,7 @@ const SightProbe := preload("res://debug/sight_probe.gd")
 const Solid := preload("res://ai/traffic_solid.gd")
 const Habits := preload("res://ai/traffic_habits.gd")
 const Audit := preload("res://ai/traffic_audit.gd")
+const JxOrder := preload("res://ai/traffic_jx_order.gd")
 
 
 func hook(method: String, a: Array) -> Dictionary:
@@ -41,6 +42,30 @@ func hook(method: String, a: Array) -> Dictionary:
 				return {"ok": true, "result": city.traffic.info(false)}
 			"signals":
 				return {"ok": true, "result": city.traffic.signals.info()}
+			# (P2-1135) the space ring's junction order per approach (rank, asks and grants, a minute too, waits, what
+			# holds the oldest request); `of`: path id prefixes
+			"junctions":
+				var ls: Dictionary = city.traffic.opts.get("ls", {})
+				if not ls.has("jn"):
+					return {"ok": true, "result": {"on": false, "approaches": []}}
+				var aps: Array = JxOrder.summary(ls.jn, o.get("of", []))
+				# what holds each approach's oldest request: that body's piece, speed, wait, its own request and wait edge
+				for e: Dictionary in aps:
+					var by: Variant = int(e.oldestBy) if str(e.oldestBy).is_valid_int() else e.oldestBy
+					var ag: Dictionary = (ls.ag as Dictionary).get(by, {})
+					if not ag.is_empty():
+						var rq: Dictionary = (ls.jn.reqs as Dictionary).get(by, {})
+						e["byInfo"] = {"piece": ag.piece, "s": snappedf(float(ag.s), 0.1), "speed": snappedf(float(ag.speed), 0.01), "wait": snappedf(float(ag.wait), 0.1),
+							"kind": ag.kind, "req": {"path": rq.get("path", ""), "why": rq.get("why", ""), "by": str(rq.get("by", ""))} if not rq.is_empty() else {},
+							"held": (ls.jn.held as Dictionary).has(by), "edge": str((ls.wt as RefCounted).edges.get(by, [])), "class": str((ls.wt as RefCounted).classes.get(by, "")),
+							"endheld": ag.has("endheld"), "hold": ag.has("hold_u"), "dead": ag.has("dead"), "vis": ag.get("vis"), "far": ag.get("far"),
+							"lookedAt": snappedf(float(ag.get("tk", -1.0)), 0.1), "dist": snappedf(float(ag.get("dist", 0.0)), 0.1),
+							"inAgents": (city.traffic.agents as Array).any(func(x: Dictionary) -> bool: return x.id == by),
+							"heldAt": snappedf(float(ls.jn.held[by].t), 0.1) if (ls.jn.held as Dictionary).has(by) else -1.0,
+							"heldPaths": str((ls.jn.held[by] as Dictionary).get("paths", [])) if (ls.jn.held as Dictionary).has(by) else "",
+							"route": str((ls.space as RefCounted).bodies.get(by, {}).get("route", [])), "u": snappedf(float((ls.space as RefCounted).bodies.get(by, {}).get("u", 0.0)), 0.1),
+							"front": snappedf(float((ls.space as RefCounted).bodies.get(by, {}).get("front", 0.0)), 0.1)}
+				return {"ok": true, "result": {"on": true, "now": ls.jn.now, "capS": ls.jn.cap_s, "approaches": aps}}
 			"life":
 				return {"ok": true, "result": LifeProbe.parked(city, str(o.get("zone", "pd01")), str(o.get("kind", "")))}
 			"view":
