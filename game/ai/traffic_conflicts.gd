@@ -17,8 +17,9 @@ extends RefCounted
 const TG := preload("res://ai/traffic_geo.gd")
 
 ## The longest body and the widest half width: a DTC bus, 12 m in kinds.json and 12.6 m as drawn (P2-1104 sizes a
-## body by its drawn mesh), 2.6 m wide and a little more as drawn. The table is safe for every kind.
-const BODY_L := 12.6
+## body by its drawn mesh), 2.6 m wide and a little more as drawn. The table is safe for every kind. (P2-1106) The
+## bus model the seeded pick gives is 12.96 m by its drawn box about its middle (traffic_bodies.gd _size_of): 13 m.
+const BODY_L := 13.0
 const BODY_HW := 1.4
 ## A piece with no width in its tile is taken as this wide, metres.
 const WIDTH_M := 3.5
