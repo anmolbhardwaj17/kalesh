@@ -91,7 +91,8 @@ func reach(owner: Variant, to_u: float, now: float) -> Dictionary:
 		if off[k] >= to_u:
 			break
 		# a path whose start is already behind its front is its own (held, or it was put down on it)
-		if off[k] < float(b.front) - 1e-4 or not is_path(lanes.piece(route[k])) or str(held.get(owner, {}).get("path", "")) == route[k]:
+		if off[k] < float(b.front) - 1e-4 or not is_path(lanes.piece(route[k])) or str(held.get(owner, {}).get("path", "")) == route[k] \
+				or route[k] in (held.get(owner, {}).get("paths", PackedStringArray()) as PackedStringArray):
 			continue
 		var r: Dictionary = sp.reach(owner, off[k])
 		var q: Dictionary = reqs.get(owner, {})
@@ -107,7 +108,16 @@ func reach(owner: Variant, to_u: float, now: float) -> Dictionary:
 func _tidy(owner: Variant, b: Dictionary) -> void:
 	for d: Dictionary in [held, reqs]:
 		if d.has(owner) and not ((b.route as PackedStringArray).has(str(d[owner].path))):
-			d.erase(owner)
+			# (P2-1112) a reservation of a run of paths stands while any of them is on the route
+			var rest := PackedStringArray()
+			for pid: String in (d[owner].get("paths", PackedStringArray()) as PackedStringArray):
+				if (b.route as PackedStringArray).has(pid):
+					rest.append(pid)
+			if rest.is_empty():
+				d.erase(owner)
+			else:
+				d[owner].path = rest[0]
+				d[owner].paths = rest
 
 
 ## Serves the waiting requests once (call it each step after the bodies have asked): per junction in order of (t, id),
@@ -149,8 +159,10 @@ func serve() -> Array:
 				q.why = "gate"
 				continue
 			var k := (b.route as PackedStringArray).find(str(q.path))
-			var end_u := _end_u(b, k)
-			if k < 0 or k >= (b.route as PackedStringArray).size() - 1:
+			# (P2-1112) through every path of a run joined by lanes too short to stand on (last_path)
+			var j := last_path(b, k)
+			var end_u := _end_u(b, j)
+			if k < 0 or j >= (b.route as PackedStringArray).size() - 1:
 				q.by = null
 				q.why = "exit"
 				continue
@@ -167,24 +179,25 @@ func serve() -> Array:
 				continue
 			var r: Dictionary = sp.reach(o, end_u)
 			var fol := false
-			if not bool(r.ok):
+			if not bool(r.ok) and j == k:
 				# free but for leaders granted before it, ahead on its way in and path; its exit room free outright
 				var hw := float(b.hw)
 				var u_line: float = (b.off as PackedFloat32Array)[k + 1]
 				fol = not lead.is_empty() and not sp.blocker(o, sp.route_spans(b, float(b.front), u_line), hw, lead).has("by") \
 					and not sp.blocker(o, sp.route_spans(b, maxf(float(b.front), u_line), end_u), hw).has("by")
-				if not fol:
-					q.by = r.get("by")
-					q.why = str(r.get("why", ""))
-					# (P2-1111) refused by the body of a later request of this junction standing at its own line (its
-					# approach lane's end is in a conflict stretch of this path): that request is not held behind this
-					# one by order, or the two wait on each other for good (a loop of the CP soak, s2605.2 and .3)
-					if not (reqs.has(q.by) and str(reqs[q.by].cluster) == c):
-						waiting.append([o, need, false])
-					continue
+			if not bool(r.ok) and not fol:
+				q.by = r.get("by")
+				q.why = str(r.get("why", ""))
+				# (P2-1111) refused by the body of a later request of this junction standing at its own line (its
+				# approach lane's end is in a conflict stretch of this path): that request is not held behind this
+				# one by order, or the two wait on each other for good (a loop of the CP soak, s2605.2 and .3)
+				if not (reqs.has(q.by) and str(reqs[q.by].cluster) == c):
+					waiting.append([o, need, false])
+				continue
+			if fol:
 				sp.reach_most(o, end_u)
 				stats.follow += 1
-			held[o] = {"path": q.path, "approach": q.approach, "cluster": q.cluster, "t": q.t, "follow": fol}
+			held[o] = {"path": q.path, "paths": _paths(b, k, j), "approach": q.approach, "cluster": q.cluster, "t": q.t, "follow": fol}
 			lead[o] = true
 			if fol:
 				waiting.append([o, _rest(o), true])
@@ -215,6 +228,34 @@ func _end_u(b: Dictionary, k: int) -> float:
 	if k < 0:
 		return float(b.front)
 	return minf(off[k + 1] + 2.0 * (float(b.hl) + Space.E_M) + GAP_M, off[(b.route as PackedStringArray).size()])
+
+
+## (P2-1112) The route index of the last path a reservation from the path at index k takes: while the lane after a
+## path is too short to hold the body with its gap (short_exit) and a path follows it, the reservation runs on through
+## that path too, all or nothing, so a body never stands inside a junction waiting for its next path (the CP soak:
+## a car on jn10922054273.3 stood 22.7 s with its tail on that path, its front at the line of the next one across a
+## 5 m lane). The ring's route reaches past such a lane (traffic_space_ring.gd _extend).
+func last_path(b: Dictionary, k: int) -> int:
+	var route: PackedStringArray = b.get("route", PackedStringArray())
+	var off: PackedFloat32Array = b.get("off", PackedFloat32Array())
+	var j := k
+	while j >= 0 and j + 2 < route.size() and is_path(lanes.piece(route[j + 2])) and short_exit(b, off[j + 2] - off[j + 1]):
+		j += 2
+	return j
+
+
+## True when a lane of this length cannot hold the body whole with the gap after it (the exit room of _end_u).
+static func short_exit(b: Dictionary, lane_m: float) -> bool:
+	return lane_m < 2.0 * (float(b.hl) + Space.E_M) + GAP_M
+
+
+## The paths of route indices k to j.
+func _paths(b: Dictionary, k: int, j: int) -> PackedStringArray:
+	var out := PackedStringArray()
+	for i in range(k, j + 1):
+		if is_path(lanes.piece((b.route as PackedStringArray)[i])):
+			out.append((b.route as PackedStringArray)[i])
+	return out
 
 
 ## What a held follower still needs: its route from its claim's front to its reservation's end ([] when claimed).

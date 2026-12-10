@@ -12,10 +12,11 @@
 ## junction path (a piece of kind path, an f:jf id at the frame) or on a lane. A hold is on a junction path when the held
 ## body or the one holding it stands on one; a dead lock when its root (the loop, or the body standing with nothing ahead)
 ## does. At the frame the junction paths are judged and the lane counts printed, not judged here (P2-1096, the slide stop).
+## (P2-1112) The space ledger is the ring's default (ring.json space); KALESH_SOAK_SPACE=0 soaks the old ring.
 ## (P2-1111) KALESH_SOAK_SPACE=1: the ring runs on the space ledger (traffic_space_ring.gd, --traffic-space=on) with
 ## its conflict table built round the site first; all three sites are judged: overlaps as above, and dead locks by the
 ## wait-for graph's classes (traffic_waits.gd audit.space): a loop that stood its LOOP_S (taken out, or in sight) is a
-## dead lock, and so is a stop with no blocker (noBlocker). Loops, reroutes and the classes are printed, and every 2 s
+## dead lock, and so is a stop with no blocker (noBlocker); (P2-1112) no body stands HELD_S on a junction path. Loops, reroutes and the classes are printed, and every 2 s
 ## the bodies within MOVE_R of the pin and those rolling (medians printed, the scenario's count: not judged here).
 ## The lanes come from the composite city's tiles (game/world/tiles_city/, gitignored): a checkout without them skips.
 extends RefCounted
@@ -31,6 +32,7 @@ const SpawnPins := preload("res://world/spawn_pins.gd")
 const Check := preload("res://tests/check.gd")
 const Habits := preload("res://ai/traffic_habits.gd")
 const Waits := preload("res://ai/traffic_waits.gd")
+const SpaceRing := preload("res://ai/traffic_space_ring.gd")
 
 const SITES := ["cp_inner_circle", "ito_flyover_south", "frame_ring_road_isbt"]
 ## Sim seconds a seed runs, and the seeds a site runs: the full soak (KALESH_SOAK=full, about 11 minutes on a loaded
@@ -64,9 +66,11 @@ static func _soak_s() -> float:
 	return float(e) if e != "" else (SOAK_S if OS.get_environment("KALESH_SOAK") == "full" else QUICK_S)
 
 
-## (P2-1111) The soak runs the ring on the space ledger.
+## (P2-1111) The soak runs the ring on the space ledger: KALESH_SOAK_SPACE=1 or 0 picks, else the ring's default
+## (ring.json space, true from P2-1112).
 static func _space() -> bool:
-	return OS.get_environment("KALESH_SOAK_SPACE") == "1"
+	var e := OS.get_environment("KALESH_SOAK_SPACE")
+	return e == "1" if e != "" else SpaceRing.wanted(PackedStringArray())
 
 
 static func _seeds() -> int:
@@ -402,6 +406,8 @@ func _site(pin_id: String, open_by := "", lanes_by := "") -> void:
 		t.ok(over == 0, "%s (space): no two bodies over %.2f m inside each other (%d checks did, worst %.2f m: %s)" % [pin_id, OVER_M, over, worst, list])
 		t.ok(dl == 0, "%s (space): no dead lock by the wait graph (%d loops stood %d s within sight of the pin)" % [pin_id, dl, int(Waits.LOOP_S)])
 		t.ok(int(spc.noBlocker) == 0, "%s (space): every stop names a blocker (%d did not: %s)" % [pin_id, int(spc.noBlocker), spc.lists])
+		# (P2-1112) no body stands HELD_S on a junction path (the ring's junction watch, seen or not)
+		t.ok(jx < HELD_S, "%s (space): no body standing %d s on a junction path (longest %.1f s: %s)" % [pin_id, int(HELD_S), jx, jx_why])
 		return
 	if open_by != "":
 		var clean := over == 0 and held < HELD_S and dead == 0
