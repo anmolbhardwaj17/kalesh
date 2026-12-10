@@ -3446,3 +3446,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-10 16:31 refine R-094 added from P2-1104 [check] vehicles: parked boxes still read meta.dims, 0.1 to 0.3 m short of the drawn procedural bus, truck and loader
 - 2026-12-10 16:32 refine R-052 closed by P2-1100: the usable dot has a dark outline (2 px at 1080p, 90 percent); shot gp_hints_dot_sky shows it on the sky over the auto's roof
 - 2026-12-10 16:32 refine R-054 closed by P2-1100: speed and hint stack share one near-black backing (0.03 at 88 percent) with a light hairline; shots gp_hints_auto and gp_hints_speed_back
+- 2026-12-10 16:32 [P2-1105] start (attempt 1): The traffic conflict table: where two lane pieces' corridors meet, found once from geometry
