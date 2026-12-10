@@ -66,6 +66,7 @@ static func problems(c: Dictionary, kinds: Dictionary) -> Array[String]:
 	var jc: Variant = c.get("junction", {})
 	if not (jc is Dictionary) or not (jc.get("cap_s", 0.0) is float or jc.get("cap_s", 0.0) is int) or float(jc.get("cap_s", 0.0)) < 0.0:
 		out.append("junction.cap_s is not a number 0 or more")
+	out.append_array(load("res://ai/traffic_jx_density.gd").problems(c))
 	var per: Dictionary = c.get("per_km", {})
 	if not per.has("default"):
 		out.append("per_km has no default")

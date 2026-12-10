@@ -1,5 +1,5 @@
 ## (P2-1135, harness/design/TRAFFIC_FOUNDATION.md 3.5) The serve order of a junction on the space ledger by road class
-## (traffic_junction.gd serve): the rank of an approach lane from its road class and the lanes the same way beside it,
+## (traffic_junction.gd serve): the rank of an approach lane from its road class (class only),
 ## a request's place in the order (the top rank once it has waited the junction's cap_s), the sort, and the per
 ## approach counts (debug traffic('junctions')). Pure: J is the junction (traffic_junction.gd), its state stays there.
 extends RefCounted
@@ -7,14 +7,12 @@ extends RefCounted
 ## The rank of a road class (OSM highway; a `_link` ranks as its road less half a class). An unknown class: 0.
 const RANK := {"motorway": 8, "trunk": 7, "primary": 6, "secondary": 5, "tertiary": 4, "unclassified": 3, "residential": 2,
 	"living_street": 1, "service": 1}
-## Lanes the same way beside an approach's end: within this of it across, heading within LANE_DEG.
-const LANE_M := 12.0
-const LANE_DEG := 30.0
 
 
 ## (P2-1135) The rank of approach lane `approach` (cached; forget() clears it): its road class's (RANK, or rank_by)
-## times ten plus the lanes the same way beside its end (1 to 9, ties by lane count); a `_link` five under its road's.
-## 0 for no approach (a body put down on its path).
+## times ten, a `_link` five under its road's. Class only: approaches of one class rank equal and stay in plain time
+## order (attempt 1 broke ties by lane count, and at the frame f:jf4962/63, all trunk, that stood a body 44.5 s against
+## 23.7 s first come first served). 0 for no approach (a body put down on its path).
 static func rank_of(J: RefCounted, approach: String) -> int:
 	if approach == "":
 		return 0
@@ -24,57 +22,8 @@ static func rank_of(J: RefCounted, approach: String) -> int:
 	var cls := str(X.get("cls", ""))
 	var base := cls.trim_suffix("_link")
 	var r := int(J.rank_by.get(base, RANK.get(base, 0))) * 10 - (5 if base != cls else 0)
-	var n := lanes_beside(J.lanes, approach)
-	J._rk[approach] = {"rank": r + n, "cls": cls, "lanes": n}
-	return r + n
-
-
-## (P2-1135) The lanes going piece pid's way on its road, itself included, 1 to 9: on a baked strip ("f:s1842.1:0")
-## the lanes of the same strip and part ("f:s1842.<k>:0") heading within LANE_DEG of pid at a point 2 m short of its
-## end (its middle when shorter than 4 m); on a piece of another name the lane pieces (not paths, not linked to pid) of
-## its road class abreast of that point (within LANE_M across, under 2 m along) heading so.
-static func lanes_beside(lanes: RefCounted, pid: String) -> int:
-	var X: Dictionary = lanes.piece(pid)
-	var pts: PackedVector3Array = X.get("pts", PackedVector3Array())
-	if pts.size() < 2:
-		return 1
-	var len_m := float(X.get("length", 0.0))
-	var c := _point_at(pts, maxf(len_m - 2.0, 0.5 * len_m))
-	var at: Dictionary = lanes.closest_on(pid, c.x, c.y, c.z)
-	if at.is_empty():
-		return 1
-	var dir := Vector2(sin(float(at.heading)), -cos(float(at.heading)))
-	var n := 1
-	var colon := pid.rfind(":")
-	var dot := pid.rfind(".", colon)
-	if colon > 0 and dot > 0 and pid.substr(dot + 1, colon - dot - 1).is_valid_int():
-		for k in range(1, 10):
-			var q := "%s.%d%s" % [pid.substr(0, dot), k, pid.substr(colon)]
-			var m: Dictionary = {} if q == pid else lanes.closest_on(q, c.x, c.y, c.z)
-			if not m.is_empty() and absf(wrapf(float(m.heading) - float(at.heading), -PI, PI)) <= deg_to_rad(LANE_DEG):
-				n += 1
-		return clampi(n, 1, 9)
-	for q: String in lanes.near(c.x, c.z, LANE_M):
-		var Q: Dictionary = lanes.piece(q)
-		if q == pid or str(Q.get("kind", "")) == "path" or str(Q.get("cls", "")) != str(X.get("cls", "")) \
-				or q in (X.get("next", []) as Array) or q in (X.get("back", []) as Array):
-			continue
-		var m: Dictionary = lanes.closest_on(q, c.x, c.y, c.z, 4.0)
-		if m.is_empty() or float(m.d) > LANE_M or absf(Vector2(m.pos.x - c.x, m.pos.z - c.z).dot(dir)) > 2.0:
-			continue
-		if absf(wrapf(float(m.heading) - float(at.heading), -PI, PI)) <= deg_to_rad(LANE_DEG):
-			n += 1
-	return clampi(n, 1, 9)
-
-
-static func _point_at(pts: PackedVector3Array, s: float) -> Vector3:
-	var run := 0.0
-	for i in pts.size() - 1:
-		var seg := pts[i].distance_to(pts[i + 1])
-		if run + seg >= s and seg > 1e-6:
-			return pts[i].lerp(pts[i + 1], (s - run) / seg)
-		run += seg
-	return pts[pts.size() - 1]
+	J._rk[approach] = {"rank": r, "cls": cls}
+	return r
 
 
 ## (P2-1135) A request's place in the serve order of junction c: its approach's rank, the top rank waiting there (at
@@ -86,7 +35,7 @@ static func eff_of(J: RefCounted, c: String, approach: String, t: float) -> int:
 	return r
 
 
-## (P2-1135) Counts a request's ask or grant on its approach (summary()).
+## (P2-1135) Counts a request's ask or grant on its approach (summary()) and its time on its cluster (J.times).
 static func count(J: RefCounted, q: Dictionary, what: String) -> void:
 	var a := str(q.approach)
 	var ap: Dictionary = J.ap
@@ -99,17 +48,26 @@ static func count(J: RefCounted, q: Dictionary, what: String) -> void:
 		var w := float(J.now) - float(q.t)
 		e.maxWait = maxf(float(e.maxWait), w)
 		e.waitSum = float(e.waitSum) + w
+	# the cluster's ask and grant times, for the ring's density near a saturated junction (traffic_jx_density.gd)
+	var c := str(q.cluster)
+	if not J.times.has(c):
+		J.times[c] = {"asks": PackedFloat32Array(), "grants": PackedFloat32Array()}
+	(J.times[c][what] as PackedFloat32Array).append(float(J.now))
 
 
-## (P2-1135) Per approach that asked: {approach, cluster, rank, cls, lanes, asks, grants, maxWait (granted, s), waiting
-## (its requests waiting now), longestNow (the oldest of them, s), paths}. With `prefixes` only the approaches whose
+## (P2-1135) Per approach that asked: {approach, cluster, rank, cls, asks, grants, maxWait (granted, s), waiting
+## (its requests waiting now), longestNow (the oldest of them, s), oldestWhy and oldestBy (what refused it at the last
+## serve: order, exit, gate or the ledger's L, C, foreign, and the owner in its way), paths}. With `prefixes` only the
+## approaches whose
 ## cluster or a path starts with one of them.
 static func summary(J: RefCounted, prefixes: Array = []) -> Array:
 	var waiting := {}
 	for o: Variant in J.reqs:
 		var a := str(J.reqs[o].approach)
-		var w: Array = waiting.get(a, [0, 0.0])
-		waiting[a] = [int(w[0]) + 1, maxf(float(w[1]), float(J.now) - float(J.reqs[o].t))]
+		var w: Array = waiting.get(a, [0, -1.0, "", ""])
+		var age := float(J.now) - float(J.reqs[o].t)
+		var q: Dictionary = J.reqs[o]
+		waiting[a] = [int(w[0]) + 1, maxf(float(w[1]), age), str(q.why) if age > float(w[1]) else w[2], str(q.by) if age > float(w[1]) else w[3]]
 	var out := []
 	for a: String in J.ap:
 		var e: Dictionary = J.ap[a]
@@ -121,10 +79,10 @@ static func summary(J: RefCounted, prefixes: Array = []) -> Array:
 			if not hit:
 				continue
 		var rk: Dictionary = J._rk.get(a, {})
-		var w: Array = waiting.get(a, [0, 0.0])
-		out.append({"approach": a, "cluster": e.cluster, "rank": e.rank, "cls": rk.get("cls", ""), "lanes": rk.get("lanes", 0),
+		var w: Array = waiting.get(a, [0, 0.0, "", ""])
+		out.append({"approach": a, "cluster": e.cluster, "rank": e.rank, "cls": rk.get("cls", ""),
 			"asks": e.asks, "grants": e.grants, "maxWait": snappedf(float(e.maxWait), 0.1), "waiting": w[0],
-			"longestNow": snappedf(float(w[1]), 0.1), "paths": ps})
+			"longestNow": snappedf(maxf(0.0, float(w[1])), 0.1), "oldestWhy": w[2], "oldestBy": w[3], "paths": ps})
 	return out
 
 

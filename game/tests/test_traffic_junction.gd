@@ -460,7 +460,11 @@ const FOUR_S := 120.0
 ## by the seed. `cap`: the junction's cap_s (0 is plain first come first served). `check`: W, L and C every tick.
 ## {through (bodies past their path), grants, together (main grants while another main approach held a reservation),
 ## mainGrants, minorWait (the longest a minor request waited, granted or still waiting), mainWait, w, lc, first}.
-func _four(lanes: RefCounted, seed: int, cap: float, check: bool) -> Dictionary:
+## (P2-1135) `dense`: ring.json junction.density numbers; the ring's density near a saturated junction then holds back
+## arrivals on an approach as the spawn would (traffic_jx_density.gd update every 2 s, holds at each arrival); out.held
+## counts them, out.waitMax is the longest any request waited (granted or still waiting), out.dwellMax the longest a
+## body stood on its approach from its arrival to its grant (or to the end, still there).
+func _four(lanes: RefCounted, seed: int, cap: float, check: bool, dense := {}) -> Dictionary:
 	var SL: GDScript = load("res://tests/test_traffic_safe_line.gd")
 	var rng := RandomNumberGenerator.new()
 	rng.seed = seed
@@ -474,14 +478,26 @@ func _four(lanes: RefCounted, seed: int, cap: float, check: bool) -> Dictionary:
 	var cast := []
 	var next_id := 1
 	var asked := {}
-	var out := {"through": 0, "grants": 0, "together": 0, "mainGrants": 0, "minorWait": 0.0, "mainWait": 0.0, "w": 0, "lc": 0, "first": "", "arrived": 0}
+	var out := {"through": 0, "grants": 0, "together": 0, "mainGrants": 0, "minorWait": 0.0, "mainWait": 0.0, "w": 0, "lc": 0, "first": "", "arrived": 0,
+		"held": 0, "waitMax": 0.0, "dwellMax": 0.0}
+	var Density: GDScript = load("res://ai/traffic_jx_density.gd")
+	var ls := {}
+	var born := {}
+	var dat := -INF
 	var now := 0.0
 	while now < FOUR_S:
 		now += DT
+		if not dense.is_empty() and now - dat >= 2.0:
+			dat = now
+			Density.update(J, lanes, ls, now, dense)
 		for apr: String in due:
 			if now < float(due[apr]):
 				continue
 			var id := str(apr).substr(1)
+			if not dense.is_empty() and Density.holds(ls, apr, rng.randf(), float(dense.keep)):
+				out.held = int(out.held) + 1
+				due[apr] = now + (2.6 if apr in MAIN_AP else 5.0) * rng.randf_range(0.8, 1.2)
+				continue
 			var kind: String = kinds[rng.randi() % kinds.size()]
 			var size := SpaceTest._size(kind, next_id)
 			var k: Dictionary = Bodies.kind(kind)
@@ -492,6 +508,7 @@ func _four(lanes: RefCounted, seed: int, cap: float, check: bool) -> Dictionary:
 				"end": float(lanes.piece("A" + id).length) + float(lanes.piece("P" + id).length), "gone": 0.0, "passed": INF, "in_at": INF}
 			if bool(sp.enter(a.id, a.route, a.u, a.hl, a.hw).ok):
 				cast.append(a)
+				born[next_id] = now
 				next_id += 1
 				out.arrived = int(out.arrived) + 1
 				var h := 2.6 if apr in MAIN_AP else 5.0
@@ -502,6 +519,9 @@ func _four(lanes: RefCounted, seed: int, cap: float, check: bool) -> Dictionary:
 			out.grants = int(out.grants) + 1
 			var apr := str(J.held[g].approach) if J.held.has(g) else ""
 			var w := now - float(asked.get(g, now))
+			out.waitMax = maxf(float(out.waitMax), w)
+			out.dwellMax = maxf(float(out.dwellMax), now - float(born.get(g, now)))
+			born.erase(g)
 			if apr in MAIN_AP:
 				out.mainGrants = int(out.mainGrants) + 1
 				out.mainWait = maxf(float(out.mainWait), w)
@@ -525,43 +545,39 @@ func _four(lanes: RefCounted, seed: int, cap: float, check: bool) -> Dictionary:
 				a["n"] = true
 				out.through = int(out.through) + 1
 		cast = cast.filter(func(a: Dictionary) -> bool: return sp.bodies.has(a.id) or not a.has("n"))
+	for o: Variant in born:
+		out.dwellMax = maxf(float(out.dwellMax), now - float(born[o]))
 	for o: Variant in J.reqs:
+		out.waitMax = maxf(float(out.waitMax), now - float(J.reqs[o].t))
 		if str(J.reqs[o].approach) in MINOR_AP:
 			out.minorWait = maxf(float(out.minorWait), now - float(J.reqs[o].t))
 	return out
 
 
-## (P2-1135) The pure parts of the order (traffic_jx_order.gd): ranks by class and lanes the same way, a `_link` and
-## an override, a request's place before and after the cap, cap 0 as plain time order, the sort, ring.json's cap.
+## (P2-1135) The pure parts of the order (traffic_jx_order.gd): ranks by class only (one class ranks equal, so it stays
+## in plain time order), a `_link` and an override, a request's place before and after the cap, cap 0 as plain time
+## order, the sort, ring.json's cap.
 func test_rank_order_pure() -> void:
 	var Order: GDScript = load("res://ai/traffic_jx_order.gd")
 	var Live: GDScript = load("res://ai/traffic_live.gd")
 	var lanes: RefCounted = four_way("primary", "tertiary")
 	var J: RefCounted = Junction.new(Space.new(lanes))
-	var ln := [Order.lanes_beside(lanes, "AN1"), Order.lanes_beside(lanes, "AN2"), Order.lanes_beside(lanes, "AE"), Order.lanes_beside(lanes, "XN1")]
-	t.ok(ln == [2, 2, 1, 2], "lanes the same way beside an approach: two on the main road, one on the minor (opposite way left out) (%s)" % [ln])
-	var o := SpaceTest.O + Vector3(8000, 0, 0)
-	var strip: RefCounted = SpaceTest.new()._made([
-		["x:s9.1:0", "lane", SpaceTest._line(o, Vector3(0, 0, 50), Vector3.ZERO), [], []],
-		["x:s9.2:0", "lane", SpaceTest._line(o, Vector3(-3.5, 0, 50), Vector3(-3.5, 0, 0)), [], []],
-		["x:s9.3:0", "lane", SpaceTest._line(o, Vector3(4.0, 0, 0), Vector3(4.0, 0, 50)), [], []],
-		["x:s8.1:0", "lane", SpaceTest._line(o, Vector3(-7.0, 0, 50), Vector3(-7.0, 0, 0)), [], []]])
-	t.ok(Order.lanes_beside(strip, "x:s9.1:0") == 2 and Order.lanes_beside(strip, "x:s9.3:0") == 1, "a baked strip counts its own lanes going the same way, not another strip beside it (%d, %d)" % [Order.lanes_beside(strip, "x:s9.1:0"), Order.lanes_beside(strip, "x:s9.3:0")])
-	t.ok(Order.rank_of(J, "AN1") == 62 and Order.rank_of(J, "AE") == 41 and Order.rank_of(J, "") == 0, "rank: class times ten plus lanes (%d, %d)" % [Order.rank_of(J, "AN1"), Order.rank_of(J, "AE")])
+	var rk := [Order.rank_of(J, "AN1"), Order.rank_of(J, "AN2"), Order.rank_of(J, "AS1"), Order.rank_of(J, "AE"), Order.rank_of(J, "")]
+	t.ok(rk == [60, 60, 60, 40, 0], "rank: class times ten only, the main road's lanes equal whatever their lanes beside (%s)" % [rk])
 	lanes.piece("AW").cls = "primary_link"
 	J.forget()
-	t.ok(Order.rank_of(J, "AW") == 56, "a primary_link ranks five under a one lane primary (%d)" % Order.rank_of(J, "AW"))
+	t.ok(Order.rank_of(J, "AW") == 55, "a primary_link ranks five under a primary (%d)" % Order.rank_of(J, "AW"))
 	J.rank_by = {"tertiary": 9}
 	J.forget()
-	t.ok(Order.rank_of(J, "AE") == 91, "ring.json rank overrides the class table (%d)" % Order.rank_of(J, "AE"))
+	t.ok(Order.rank_of(J, "AE") == 90, "ring.json rank overrides the class table (%d)" % Order.rank_of(J, "AE"))
 	J.rank_by = {}
 	J.forget()
 	J.now = 20.0
-	J._top["c"] = 62
+	J._top["c"] = 60
 	var places := [Order.eff_of(J, "c", "AE", 10.0), Order.eff_of(J, "c", "AE", 8.0), Order.eff_of(J, "c", "AN1", 19.0)]
-	t.ok(places == [41, 62, 62], "a minor request keeps its rank for 12 s waited, then ranks top; a main one its own (%s)" % [places])
+	t.ok(places == [40, 60, 60], "a minor request keeps its rank for 12 s waited, then ranks top; a main one its own (%s)" % [places])
 	J.cap_s = 0.0
-	t.ok(Order.eff_of(J, "c", "AE", 20.0) == 62, "cap 0: every request ranks top, plain time order")
+	t.ok(Order.eff_of(J, "c", "AE", 20.0) == 60, "cap 0: every request ranks top, plain time order")
 	J.cap_s = 12.0
 	J.reqs = {1: {"t": 5.0}, 2: {"t": 9.0}, 3: {"t": 9.0}, 4: {"t": 1.0}}
 	J._eff = {1: 41, 2: 62, 3: 62, 4: 41}

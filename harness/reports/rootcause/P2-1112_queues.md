@@ -296,3 +296,28 @@ a minute: it is saturated by the ring's density, and its movements cross each ot
 own lanes weave through f:jf4962/63), so no order of service raises its capacity. Next step, from these numbers: ring
 density near a saturated junction (put down fewer bodies upstream of a cluster whose asks exceed its grants), not
 another junction rule.
+
+## P2-1135 attempt 2: class only rank plus ring density near a saturated junction (failed at the frame)
+
+Changes: rank by road class only (traffic_jx_order.gd rank_of: class x 10, a `_link` 5 under; no lane count), so the
+frame's all-trunk approaches stay in plain time order; ring density (game/ai/traffic_jx_density.gd, ring.json
+junction.density win_s 60, ratio 1.1, min_asks 4, wait_s 12, hold_s 20, up_m 160, keep 0): a cluster asked more than
+1.1 times its grants over 60 s, or whose oldest request waited 12 s, holds new spawns on the lanes within 160 m
+upstream of its approaches. Debug traffic('junctions') prints dense [{cluster, asksPerMin, grantsPerMin, on, held}] and,
+per approach, what refuses its oldest request (oldestWhy, oldestBy, byInfo).
+
+Frame (traffic_ring_frame_space, --jobs 1, four runs, load 3 to 7): worst stand in view 23.7 to 23.8 s (67 two_wheeler on
+f:s1842.1:0, watch t 54), the same as first come first served without the limit; put down 181 in both; the limit held
+34 spawns on 5 lanes. Per approach at 128.5 s (rank 70, all trunk): f:s1842.1:0 asks 3.3/min grants 2.3, f:s1842.4:0
+3.7/1.9, f:s2067.1:3 2.8/1.9, f:s2067.2:3 1.9/1.4, f:s1842.3:0 2.3/1.9; the cluster's last 60 s: 0 asks, 0 grants.
+
+The numbers say the cluster is not saturated by density: it stalls. Body 90 (two_wheeler) was granted the run
+f:jf4962.0:0 + f:jf4963.0:0 at 67 s and at 128.4 s still stands at u 10.1 m on f:jf4962.0:0 (route f:jf4962.0:0,
+f:s1578.4:0, f:s1579.4:0, f:jf4963.0:0, f:s1887.4:0, f:s1887.4:1; claim front 48.8 m, so it has room), its speed field
+8.43 m/s and wait 0, looked at 128.4 s, not dead, in the agents. A body that reports a cruise speed but never advances is
+never "stopped": the wait graph does not class it, stuck_s never counts, junctionMaxS (speed under STAND_V) misses it.
+Every oldest request of the cluster is refused C by it (or by order behind one that is), for 61 s. Attempt 1's "9
+grants a minute against 13.5 asks" was this stall averaged in. Next step: the read-only root cause of body 90 (why
+Space.move or traffic.gd _go leaves u still while speed stays 8.43: a rear or front bound, or _go skipping it), then a
+fix with a test that fails on any body granted a junction run whose u does not advance for N s while its speed is over
+STAND_V. Density stays a lever for later, judged only once the stall is gone.
