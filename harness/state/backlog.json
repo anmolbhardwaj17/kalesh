@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-10T19:45:44.267Z",
+  "updated": "2026-12-10T20:18:04.692Z",
   "phases": [
     {
       "id": "P0",
@@ -40371,11 +40371,12 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "doing",
+      "status": "todo",
       "attempts": 2,
       "notes": [
         "From P2-1130: the bus versus approach dead lock was NOT reproduced; reproduce it on a made site before changing the rule that a request refused by a later request's body is not queued behind it. Class fix proposed: last_path keeps a reservation over any number of lanes until the body can stand whole before the next path's safe line; scratch test /private/tmp/claude-501/-Users-apple-Desktop-code-kalesh/703eebd3-1f48-4808-aab4-2189271548ad/scratchpad/test_zz_p2_1130_scratch.gd breaks W in 5 of 6 seeds.",
-        "attempt 1 failed: traffic_ring_frame_space: a body stands 25.6 s in view (102 two-wheeler on f:s1842.1:0), over 20 s, twice. Stub-lane fault fixed (36.9 to 25.6 s; class test W 5 of 6 seeds fail before, 0 after; ito_space ok; quick soak clean; check:merge OK). Left: junction f:jf4962/63 grants one whole run at a time first come first served, about 8 s per grant; 102 waits behind 3 earlier run requests. Retry: a guarded early grant (a follower in the same run direction granted while the leader's exit room is clearing, W kept), or grant per lane piece instead of per whole run. Work is on branch task/P2-1131-queue-throughput (1b0ac5b67): continue from it."
+        "attempt 1 failed: traffic_ring_frame_space: a body stands 25.6 s in view (102 two-wheeler on f:s1842.1:0), over 20 s, twice. Stub-lane fault fixed (36.9 to 25.6 s; class test W 5 of 6 seeds fail before, 0 after; ito_space ok; quick soak clean; check:merge OK). Left: junction f:jf4962/63 grants one whole run at a time first come first served, about 8 s per grant; 102 waits behind 3 earlier run requests. Retry: a guarded early grant (a follower in the same run direction granted while the leader's exit room is clearing, W kept), or grant per lane piece instead of per whole run. Work is on branch task/P2-1131-queue-throughput (1b0ac5b67): continue from it.",
+        "attempt 2 failed: Attempt 2: frame still 23.7 s (bar 20 s); class fixes work (early run grant behind a clearing leader, a later request no longer claims an earlier one's approach; new test fails before, passes after; 94 traffic tests green; quick soak clean at CP, ITO, frame; ito_space ok). Left is throughput, not a stuck request: the frame pair f:jf4962/63 passes crossing movements one at a time, 5 to 8 s each, from four approaches. Needs a design call: main road priority, ring density near the junction, or a judged bar for in-sight stands at a saturated junction. Work on branch task/P2-1131-queue-throughput (attempt 2 commit on top of 1b0ac5b67)."
       ],
       "created": "2026-12-10T17:29:26.678Z",
       "type": "system",
