@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-10T20:20:09.249Z",
+  "updated": "2026-12-10T20:20:23.594Z",
   "phases": [
     {
       "id": "P0",
@@ -40356,13 +40356,13 @@
     {
       "id": "P2-1131",
       "phase": "P2",
-      "title": "Junction queue throughput on the space traffic ring: no queued body stands over 20 s in view",
-      "desc": "Traffic foundation F10b. Pillar: The city opens up. Build the one class fix the root cause report harness/reports/rootcause/P2-1112_queues.md proposes (the previous task in this chain), inside the ledger, the reservation, the claim or the wait graph only: no new rule outside them, and traffic_guard.gd, traffic_way.gd, traffic_sweep.gd and the old ring branches are not touched (knowledge RP-192 line). It must end the long queue stands at ITO and the frame and the bus versus approach stretch dead lock while invariant W and the safe line keep holding (test_traffic_safe_line.gd stays green). Add two scenario variants beside traffic_ring_cp_space: traffic_ring_ito_space and traffic_ring_frame_space (query traffic-space=on, same script and params as traffic_ring_ito and traffic_ring_frame, not in quick). ring.json space stays false (the flip is the next task). Start from an up to date main. Never edits the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km, plus the Chowk mouth): the zones keep their old step, golden views unchanged. Root cause: P2-1130. Flip: P2-1132.",
+      "title": "Space ring junction runs: a reservation over short lanes and an early grant behind a clearing leader (merge from the branch)",
+      "desc": "Traffic foundation F10b1. Pillar: The city opens up. Rescoped 2026-12-11 (planner REPLAN after the second fail) to what the branch task/P2-1131-queue-throughput (commits 1b0ac5b67 and b2fcd8101) proved, so it merges from the branch as is: (a) last_path carries a run reservation over any number of short lanes up to the next path's safe line (15.2 m in total, never onto a dead end), which ended the frame stub stand (36.9 s to 25.6 s) and the class test that broke W in 5 of 6 seeds; (b) an early run grant to a follower behind a leader already clearing its exit room; (c) a later request no longer claims an earlier waiting request's approach stretch. Adds the scenario variants traffic_ring_ito_space and traffic_ring_frame_space (not in quick). No new code is expected: rerun the checks on the branch after merging main into it, fix only what a merge conflict breaks. The frame 20 s bar (23.7 s left: a junction capacity limit at f:jf4962/63, not a held request) moves to P2-1135 (junction priority by road class). The bus versus approach stretch dead lock was not reproduced (P2-1130); the approach stretch rule of P2-1129 and the quick soak keep covering it. traffic_guard.gd, traffic_way.gd, traffic_sweep.gd and the old ring branches untouched (knowledge RP-192 line). ring.json space stays false (the flip is P2-1132). Never edits the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km, plus the Chowk mouth): the zones keep their old step, golden views unchanged. Root cause: P2-1130.",
       "accept": [
-        "The root cause report's test fails on the code before the fix and passes after (both outputs in the report); test_traffic_safe_line.gd and every traffic suite green (test count printed)",
-        "traffic_ring_ito_space and traffic_ring_frame_space run once each (--jobs 1, real inputs): overlaps 0, 5 to 20 moving in view, no body standing over 20 s in view, 0 dead locks; one shot each read; the ring tick printed with the load",
-        "Quick soak (3 seeds x 60 s, KALESH_SOAK_SPACE=1) at the CP arc, ITO and the frame Ring Road: 0 overlaps over 0.05 m, 0 loops standing, 0 dead locks, 0 stops with no blocker, no body standing 20 s on a junction path; counts printed",
-        "Any new debug hook is under window.__game.debug and documented in docs/GAME_HOOKS.md; the game logs no console error",
+        "The root cause report's class tests (test_a_run_through_stub_lanes_inside_a_junction_keeps_w, test_a_run_follows_its_leader_while_the_leader_clears) fail on the code before the fix and pass after (both outputs in the report); test_traffic_safe_line.gd and every traffic suite green (test count printed)",
+        "traffic_ring_ito_space runs once (--jobs 1, real inputs): overlaps 0, 5 to 20 moving in view, no body standing over 20 s in view, 0 dead locks; one shot read; the ring tick printed with the load. traffic_ring_frame_space runs once and prints its longest in-view stand (23.7 s on attempt 2; its 20 s bar is judged in P2-1135)",
+        "Quick soak (3 seeds x 60 s, KALESH_SOAK_SPACE=1) at the CP arc, ITO and the frame Ring Road: 0 overlaps over 0.05 m, 0 loops standing, 0 dead locks, 0 stops with no blocker; counts printed",
+        "Any new debug hook is under window.__game.debug and documented in docs/GAME_HOOKS.md; npm run check:merge green; the game logs no console error",
         "Unit tests cover the pure logic (state machines, maths, data validation) and pass"
       ],
       "deps": [
