@@ -3484,3 +3484,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-10 17:44 refine R-113 added from P2-1107 [3m] traffic: shallow pair uses one straight axis from 3 heading samples; approximate on curved merge paths, no curved-stretch test yet
 - 2026-12-10 17:44 refine R-114 added from P2-1107 [check] traffic: two bodies into one exit lane still go one exit room at a time (car 2 enters 7.5 s after car 1); add following onto the exit if throughput shows it
 - 2026-12-10 17:44 refine R-115 added from P2-1107 [check] traffic: no oncoming or steep crossing inside a real junction cluster; add one when P2-961 wires the gates
+- 2026-12-10 17:44 [P2-1108] start (attempt 1): Lane change and passing inside the lane as claims on the traffic space ledger
