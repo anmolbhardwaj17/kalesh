@@ -159,3 +159,14 @@ All fetched 2026-12-10. Most are fan or guide sites. Weight by that.
 13. Creative Bloq, how the interface kept the Pricedown font (2026): page text was cut off, so nothing from it is used except the caption (kept the font and design, developed subtly).
 
 Not found anywhere: slide or fade timings, the exact pixel size of the minimap, the count and dwell time of hints, mission objective text placement, phone text position. Do not state these as fact. A builder with the game could measure them in a screen recording if the owner wants exact numbers.
+
+## Owner direction 2026-12-10: match GTA VI closely, captions in Hinglish only
+
+Anmol: "it still doesnt have hud and thes corner graphics and maps like gta 6 ... just straight up copy paste how gta 6 has it ... we'll have captions in hinglish only". His three reference images are in `harness/design/reference/hud_owner_2026-12-10/`. The grey HUD is no longer enough: the final look is built now, as close to these as we can, with our own drawn icons and fonts we are allowed to ship (no Rockstar logo, no Pricedown font, no copied image files).
+
+What the images show, to build one to one:
+
+- **Captions** (`caption_and_prompt.png`): bottom centre, plain white sans in sentence case, no box or panel behind, a soft dark shadow only, one line where it fits. No speaker colour bar. Captions are Hinglish only (Hindi words in Latin letters mixed with English, the way people in Delhi text). No English-only or Devanagari caption track.
+- **Button prompt** (same image): sits in the world beside the person or object, not at the screen edge. A white ring with the button glyph inside, then the action in white condensed bold capitals ("OPEN FOR LUCIA" style: verb plus who). No panel.
+- **Minimap** (`minimap_day_night.png`): a rounded rectangle, heading up, the player arrow in a small dark disc near the bottom centre. The panel is see-through and frosted: light grey by day, dark navy and violet by night, changing with the time of day. The route is a thick glowing line that fades out toward the player; the destination is a filled dot on the map edge, waypoints are small white dots. North is a small lettered disc on the edge. Distance to the goal sits top left in small white text (km for us).
+- **Wanted and weapon** (`wanted_ammo_weapon.png`): top right. A row of stars, filled white for the current level, dim grey for the rest. Under it, round dark red chips with white icons for what the police know (seen by witnesses, clothes, face, vehicle). Under that, ammo in the clip and in reserve in a heavy stencil style number, then a clean side view of the weapon. Bright white on the world with a soft shadow, no panel.
