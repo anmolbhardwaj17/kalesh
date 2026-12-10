@@ -2,7 +2,7 @@
 
 Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows: 94 (open 91, closed 3). Open by sev: car 18, 10m 24, 3m 9, perf 13, check 27.
+Rows: 94 (open 90, closed 4). Open by sev: car 18, 10m 23, 3m 9, perf 13, check 27.
 
 ## How to use it
 
@@ -19,7 +19,7 @@ None: no system has 2 open rows of one class.
 
 ## Open rows by system
 
-- hud: 13 (car 2, 10m 7, 3m 2, check 2)
+- hud: 12 (car 2, 10m 6, 3m 2, check 2)
 - missions: 7 (10m 2, check 5)
 - traffic: 6 (car 1, 10m 1, perf 3, check 1)
 - harness: 4 (check 4)
@@ -66,7 +66,7 @@ None: no system has 2 open rows of one class.
 - wires (Blender): 1 (10m 1)
 - Yamuna: 1 (10m 1)
 
-## Open rows (91)
+## Open rows (90)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
@@ -119,7 +119,6 @@ None: no system has 2 open rows of one class.
 | R-049 | 12-08 | self | missions | - | 10m | golden street | at the chase camera the ribbon's near chevrons hide behind the auto and the marker column barely reads | P2-1066 |
 | R-050 | 12-08 | self | missions | - | check | world_adapter restore | health restore not shown in play (never damaged before retry); platform car dents not restored | P2-1066 |
 | R-051 | 12-08 | self | missions | - | check | DRV0 parked_car | actor restore not shown in play (never moved or destroyed) | P2-1066 |
-| R-052 | 12-09 | self | hud | - | 10m | dot | white 5 px dot with no outline is faint against the sky at 10 m | P2-1067 |
 | R-053 | 12-09 | self | hud | - | 3m | prompt | in a tight row of autos the roof-edge Get in prompt reads as on the auto behind (shot gp_hud_prompt) | P2-1067 |
 | R-054 | 12-09 | self | hud | - | car | speed | speed panel background barely shows over road in shadow | P2-1067 |
 | R-055 | 12-09 | self | boot | - | perf | main | boot about 18 to 21 s at load 2 to 6 (budget 10 s), same with the Hud removed; for the window | P2-1067 |
@@ -162,12 +161,13 @@ None: no system has 2 open rows of one class.
 | R-093 | 12-10 | self | traffic | - | perf | golden_pd01_life | tick max 8.9 ms against main 3.0 and 146 bodies made against 135: zone spares picked with kit empty rarely match the model-keyed shelf; judge in the window | P2-1104 |
 | R-094 | 12-10 | self | vehicles | - | check | Solid.parked_box | parked boxes still read meta.dims, 0.1 to 0.3 m short of the drawn procedural bus, truck and loader | P2-1104 |
 
-## Closed rows (3)
+## Closed rows (4)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From | Closed |
 |---|---|---|---|---|---|---|---|---|---|
 | R-008 | 12-08 | self | frame masses | overlap | car | 942 frame tiles | Masses overlap each other: 29 percent of bay columns stand in a neighbour mass (masses.ts) | P2-959, P2-1063 | 12-09 by orchestrator: a scan of all 121,045 frame masses found 0 pairs overlapping more than 5 cm; they touch along party walls; kit_recipe.gd clearance handles it |
 | R-045 | 12-08 | self | missions | - | check | game/missions/world_adapter.gd | restore() only puts back vehicle pose and health; on-foot mode, actors and left_area come with GP-3 | P2-1065 | 12-08 by P2-1066 |
+| R-052 | 12-09 | self | hud | - | 10m | dot | white 5 px dot with no outline is faint against the sky at 10 m | P2-1067 | 12-10 by P2-1100: the usable dot has a dark outline (2 px at 1080p, 90 percent); shot gp_hints_dot_sky shows it on the sky over the auto's roof |
 | R-073 | 12-09 | self | hud | - | 10m | subtitles on foot | the bottom centre subtitle covers the character's feet on foot; raise it on foot | P2-1071 | 12-10 by P2-1099: the bottom centre stack rises over the character's feet on foot (Hud.bottom_base); gp_hud_corners checks the subtitle bottom over feetY |
 
 ## Notes

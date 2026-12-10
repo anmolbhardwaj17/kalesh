@@ -631,7 +631,12 @@
       "where": "dot",
       "what": "white 5 px dot with no outline is faint against the sky at 10 m",
       "from": "P2-1067",
-      "state": "open"
+      "state": "closed",
+      "closed": {
+        "at": "2026-12-10T11:02:22.544Z",
+        "by": "P2-1100",
+        "note": "the usable dot has a dark outline (2 px at 1080p, 90 percent); shot gp_hints_dot_sky shows it on the sky over the auto's roof"
+      }
     },
     {
       "id": "R-053",
