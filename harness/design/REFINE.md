@@ -2,7 +2,7 @@
 
 Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows: 152 (open 145, closed 7). Open by sev: car 23, 10m 43, 3m 13, perf 18, check 48.
+Rows: 152 (open 144, closed 8). Open by sev: car 23, 10m 42, 3m 13, perf 18, check 48.
 
 ## How to use it
 
@@ -20,7 +20,7 @@ None: no system has 2 open rows of one class.
 ## Open rows by system
 
 - traffic: 28 (car 4, 10m 2, 3m 1, perf 8, check 13)
-- hud: 25 (car 1, 10m 16, 3m 2, check 6)
+- hud: 24 (car 1, 10m 15, 3m 2, check 6)
 - missions: 12 (car 1, 10m 5, 3m 1, check 5)
 - map screen: 8 (10m 6, check 2)
 - harness: 5 (check 5)
@@ -71,7 +71,7 @@ None: no system has 2 open rows of one class.
 - world/ai: 1 (check 1)
 - Yamuna: 1 (10m 1)
 
-## Open rows (145)
+## Open rows (144)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
@@ -143,7 +143,6 @@ None: no system has 2 open rows of one class.
 | R-071 | 12-09 | self | map screen | - | check | waypoint in a mission | a waypoint replaces the mission's objective target until the next objective sets it back | P2-1070 |
 | R-072 | 12-09 | self | map screen | - | check | ui.csv | closed district reason lines are stand-in text for the content writer (GP-9) | P2-1070 |
 | R-074 | 12-09 | self | hud | - | check | subtitles vs prompt | moving off the prompt is proven only in the unit test; in play the prompt sat on the auto, never at the bottom centre fallback | P2-1071 |
-| R-075 | 12-09 | self | hud | - | 10m | subtitles look | grey look: no Teko or Mukta fonts and no Devanagari row yet (HUD look pass) | P2-1071 |
 | R-076 | 12-09 | self | missions | - | check | M01 M02 keys | milestones.json has no goal or fail keys for M01 and M02; the writer made goal_m01_*, fail_m01_* etc. from the summaries; GP-13 and GP-14 mission data must use them or rename them with the lines | P2-1072 |
 | R-077 | 12-09 | self | lines | - | 3m | M01 M02 Hindi | Devanagari and romanized lines need a native read in play | P2-1072 |
 | R-078 | 12-09 | self | traffic | - | car | traffic_ring_frame | a traffic auto stands at 0 km/h beside the player's parked car through the whole watch (lane pattern, P2-1096) | P2-1094 |
@@ -221,7 +220,7 @@ None: no system has 2 open rows of one class.
 | R-151 | 12-10 | self | hud | - | 10m | wanted corner | dim stars faint over bright foliage by day | P2-1116 |
 | R-152 | 12-10 | self | hud | - | check | hud_style_sheet night frame | the 22:00 street frame on the sheet is lit like day; check the sheet sets the hour before the shot | P2-1116 |
 
-## Closed rows (7)
+## Closed rows (8)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From | Closed |
 |---|---|---|---|---|---|---|---|---|---|
@@ -231,6 +230,7 @@ None: no system has 2 open rows of one class.
 | R-054 | 12-09 | self | hud | - | car | speed | speed panel background barely shows over road in shadow | P2-1067 | 12-10 by P2-1100: speed and hint stack share one near-black backing (0.03 at 88 percent) with a light hairline; shots gp_hints_auto and gp_hints_speed_back |
 | R-063 | 12-09 | self | hud | - | car | minimap | readout pill on the top edge covers the objective blip when the blip is clamped to the top edge | P2-1068 | 12-10 by P2-1101: minimap_model.gd readout_at keeps the pill off a top-edge blip; 0 px over 300+ places (test_hud_compass) and in gp_compass |
 | R-073 | 12-09 | self | hud | - | 10m | subtitles on foot | the bottom centre subtitle covers the character's feet on foot; raise it on foot | P2-1071 | 12-10 by P2-1099: the bottom centre stack rises over the character's feet on foot (Hud.bottom_base); gp_hud_corners checks the subtitle bottom over feetY |
+| R-075 | 12-09 | self | hud | - | 10m | subtitles look | grey look: no Teko or Mukta fonts and no Devanagari row yet (HUD look pass) | P2-1071 | 12-10 by P2-1117: gp_captions shots: no Devanagari row, 0 px over the shins, 0 px overlap with the start card |
 | R-135 | 12-10 | self | traffic | - | check | CP opposite-way side pairs s2468.2/.3, jn249782331 | still whole-stretch; 2 loops in one mid-task soak, none in the final | P2-1111 | 12-10 by P2-1129: Quick soak, space on, 3 seeds x 60 s: CP, ITO and frame 0 overlaps, 0 loops standing, 0 dead locks, 0 no-blocker (ticks 2.80 / 4.54 / 6.36 ms at load 3.0 to 3.7) |
 
 ## Notes

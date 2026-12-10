@@ -927,7 +927,12 @@
       "where": "subtitles look",
       "what": "grey look: no Teko or Mukta fonts and no Devanagari row yet (HUD look pass)",
       "from": "P2-1071",
-      "state": "open"
+      "state": "closed",
+      "closed": {
+        "at": "2026-12-10T18:29:09.709Z",
+        "by": "P2-1117",
+        "note": "gp_captions shots: no Devanagari row, 0 px over the shins, 0 px overlap with the start card"
+      }
     },
     {
       "id": "R-076",
