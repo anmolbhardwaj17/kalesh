@@ -1,8 +1,10 @@
 ## The line player's pure logic (P2-1071, GAMEPLAY_TRACK.md GP-8; STORY.md "Terms and second language"). No nodes:
 ## the autoload Lines (lines.gd) feeds it lines and steps it on SimClock; tests drive it directly.
-##   A line set is game/data/lines/<set>.json: {set, lines: [{id, speaker, hi, romanized, en, sec, voice}]}. hi is
-##   Devanagari, romanized the Hinglish line as spoken (code-switched words stay as spoken), en the English row, sec
-##   the time it shows in sim seconds, voice the voice asset id (no audio until the voice files arrive).
+##   A line set is game/data/lines/<set>.json: {set, lines: [{id, speaker, hi, romanized, hinglish, en, sec, voice}]}.
+##   hi is Devanagari, romanized the line as spoken (code-switched words stay as spoken), hinglish the caption the
+##   player reads (Latin letters only, P2-1117: captions are Hinglish only; validate() refuses a line without one or
+##   with a Devanagari letter in it), en the English gloss (never drawn), sec the time it shows in sim seconds, voice
+##   the voice asset id (no audio until the voice files arrive).
 ##   Priority: MISSION over TALK over BARK. A higher line cuts the one playing at once; an equal or lower line waits
 ##   in the queue (in order); a bark never waits: it plays only when nothing is playing, else it is dropped. A
 ##   mission line also clears the barks and talk waiting behind it.
@@ -16,7 +18,7 @@ const BARK := 0
 const TALK := 1
 const MISSION := 2
 const PRIO_NAMES := {"bark": BARK, "talk": TALK, "mission": MISSION}
-const FIELDS: Array[String] = ["id", "speaker", "hi", "romanized", "en", "voice"]
+const FIELDS: Array[String] = ["id", "speaker", "hi", "romanized", "hinglish", "en", "voice"]
 const MISSING_SEC := 2.5
 const MIN_SEC := 0.5
 const MAX_SEC := 12.0
@@ -49,6 +51,11 @@ static func validate(d: Variant) -> Array[String]:
 		for f in FIELDS:
 			if not (l.get(f) is String) or (str(l.get(f)) == "" and f != "en"):
 				out.append("line %d (%s): %s must be a non-empty string" % [i, l.get("id", "?"), f])
+		var hg := str(l.get("hinglish", ""))
+		for c in hg.length():
+			if hg.unicode_at(c) >= 0x0900 and hg.unicode_at(c) <= 0x097F:
+				out.append("line %d (%s): hinglish must be Latin letters only (a Devanagari letter at %d)" % [i, l.get("id", "?"), c])
+				break
 		var sec: Variant = l.get("sec")
 		if not (sec is float or sec is int) or float(sec) < MIN_SEC or float(sec) > MAX_SEC:
 			out.append("line %d (%s): sec must be %.1f to %.1f s" % [i, l.get("id", "?"), MIN_SEC, MAX_SEC])
@@ -70,7 +77,7 @@ static func index(d: Dictionary) -> Dictionary:
 
 ## The stand-in for a line id the set does not have: its key in the line row, nothing else.
 static func missing_line(set_id: String, id: String) -> Dictionary:
-	return {"id": id, "set": set_id, "speaker": "", "hi": "", "romanized": "%s.%s" % [set_id, id], "en": "",
+	return {"id": id, "set": set_id, "speaker": "", "hi": "", "romanized": "%s.%s" % [set_id, id], "hinglish": "", "en": "",
 		"sec": MISSING_SEC, "voice": "", "missing": true}
 
 

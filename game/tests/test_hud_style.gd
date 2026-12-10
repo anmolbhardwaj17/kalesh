@@ -38,7 +38,7 @@ func test_styles() -> void:
 		var ls := Style.label_settings(name)
 		t.ok(ls.font != null, "style %s has its font" % name)
 		t.ok(ls.font_size >= 15, "style %s is 15 px or more at 1080p (%d)" % [name, ls.font_size])
-		t.ok(ls.stacked_shadow_count == Style.SHADOW_LAYERS.size(), "style %s carries the stacked soft shadow" % name)
+		t.ok(ls.stacked_shadow_count == Style.layers_of(name).size(), "style %s carries the stacked soft shadow" % name)
 		var c := ls.font_color
 		t.ok(c.r > 0.7 and c.a == 1.0, "style %s is light text (%s)" % [name, c])
 	t.ok(Style.colour_of("caption").is_equal_approx(Color("#F5F5F2")), "the text white is #F5F5F2")

@@ -2,7 +2,7 @@
 // the M01 auto stand), 1920x1080. In the auto a passer-by's bark plays (hud('say'), as a passer-by would) and shows;
 // the test mission DRV0 starts (mission('start'), the giver stand-in) and its first objective's four lines play at
 // mission priority: the first cuts the bark, each subtitle shows within 1 frame of its dialogue:line, the four start
-// in order on their sec timings, both the Hinglish and the English row read at 15 px or more (shot gp_subtitles_golden
+// in order on their sec timings, the Hinglish line row reads at 15 px or more with no English row (P2-1117) (shot gp_subtitles_golden
 // while the auto drives the GPS route with real inputs). Then a missing line id shows its key and counts one warning
 // (shot gp_subtitles_missing); on foot by the auto (F) a line never covers the Get in prompt (shot gp_subtitles_prompt).
 // No position, flag or save writes.
@@ -31,9 +31,10 @@ const lagOk = (i, what) => {
   if (!(i.lagFrames !== null && i.lagFrames <= 1)) problems.push(`${what}: the subtitle showed ${i.lagFrames} frames after dialogue:line (want 1 or less)`);
 };
 const rowsOk = (i, what) => {
+  // P2-1117: captions are Hinglish only, one line row and no English row
   const line = i.rows.find((r) => r.row === 'line');
   const en = i.rows.find((r) => r.row === 'en');
-  if (!line || !en) problems.push(`${what}: the line row or the English row is missing (${JSON.stringify(i.rows)})`);
+  if (!line || en) problems.push(`${what}: want the Hinglish line row and no English row (${JSON.stringify(i.rows)})`);
   for (const r of i.rows) if (!(r.px >= 15)) problems.push(`${what}: row ${r.row} at ${r.px} px (want 15 or more)`);
   if (i.screen[0] !== 1920 || i.screen[1] !== 1080) problems.push(`${what}: the screen is ${i.screen} (want 1920x1080)`);
   const cx = i.rect[0] + i.rect[2] / 2;
@@ -112,6 +113,7 @@ const w0 = (await subs()).lines.warnings;
 r = await D.hud('say', { set: 'fixture', id: 'no_such_line' });
 i = await waitSubs((x) => x.visible && x.id === 'no_such_line', { sim: 0.5, label: 'the missing line shows' });
 const lineRow = i.rows.find((x) => x.row === 'line');
+if (!i.fallback) problems.push('the missing line is not flagged as a romanized fallback');
 out.missing = { rows: i.rows, warnings: i.lines.warnings - w0 };
 if (!lineRow || lineRow.text !== 'fixture.no_such_line') problems.push(`the missing line shows ${JSON.stringify(i.rows)} (want its key fixture.no_such_line)`);
 if (i.lines.warnings - w0 !== 1) problems.push(`${i.lines.warnings - w0} warnings for the missing line (want 1)`);

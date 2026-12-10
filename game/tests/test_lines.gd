@@ -121,8 +121,8 @@ func test_sets_validate() -> void:
 		var errs := Model.validate(j.data)
 		t.ok(errs.is_empty(), "%s passes the line check (%s)" % [f, errs])
 	t.ok(n >= 1, "%d line sets" % n)
-	var bad := {"lines": [{"id": "a", "speaker": "B", "hi": "x", "romanized": "x", "en": "x", "sec": 0.1, "voice": "v"},
-		{"id": "a", "speaker": "", "hi": "x", "romanized": "x", "en": "x", "sec": 2, "voice": "v"}]}
+	var bad := {"lines": [{"id": "a", "speaker": "B", "hi": "x", "romanized": "x", "hinglish": "x", "en": "x", "sec": 0.1, "voice": "v"},
+		{"id": "a", "speaker": "", "hi": "x", "romanized": "x", "hinglish": "x", "en": "x", "sec": 2, "voice": "v"}]}
 	var errs := Model.validate(bad)
 	t.ok(errs.size() == 3, "a short sec, an empty speaker and a twice used id are refused (%s)" % [errs])
 	t.ok(Model.validate({"x": 1}).size() == 1, "a set without lines is refused")
@@ -160,4 +160,4 @@ func test_subtitle_place() -> void:
 	t.ok(Subs.place(size, screen, 1.0, none, 930.0) == Vector2(660, 830), "on a raised base line its bottom edge sits on it (P2-1099)")
 	var off: Array[Rect2] = [Rect2(64, 700, 300, 300)]
 	t.ok(Subs.place(size, screen, 1.0, off) == Vector2(660, 1080 - Subs.BOTTOM - 100), "a rect off to the side does not move it")
-	t.ok(Subs.SPEAKER_PX >= 15.0 and Subs.EN_PX >= 15.0 and Subs.LINE_PX >= 15.0, "every row is 15 px or more at 1080p")
+	t.ok(preload("res://ui/hud/hud_style.gd").px("caption") >= 15, "the caption is 15 px or more at 1080p")

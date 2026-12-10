@@ -141,6 +141,7 @@ const SUITES := [
 	"res://tests/test_cards.gd",
 	"res://tests/test_map_screen.gd",
 	"res://tests/test_lines.gd",
+	"res://tests/test_captions.gd",
 	"res://tests/test_givers.gd",
 	"res://tests/test_passengers.gd",
 	"res://tests/test_chaser.gd",

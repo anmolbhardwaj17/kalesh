@@ -1,6 +1,7 @@
 ## The phone text card (P2-1073, GAMEPLAY_TRACK.md GP-10 and section 5.1; HUD.md "Notifications"): top right under
-## the money slot, one text at a time: an avatar disc with the sender's initial, the sender, the Hinglish line, the
-## English row and the reply key ("Y Reply"). Grey on purpose (the look pass is refine work). The autoload Givers
+## the money slot, one text at a time: an avatar disc with the sender's initial, the sender, the line and the reply key
+## ("Y Reply"). P2-1117: the line is the Hinglish caption only (the line's "hinglish" field, its romanized field when it
+## has none); no English row and no Devanagari. Grey on purpose (the look pass is refine work). The autoload Givers
 ## (game/missions/givers.gd) owns the queue (givers_model.gd) and calls show_text each frame; this only draws.
 ## The avatar art is the requested asset ui_phone_avatar_chacha; the marigold disc with the initial stands in.
 ## P2-1099: the HUD group "notifications": top right under the reserved wanted and weapon slots (Hud.notif_top), shown
@@ -10,6 +11,7 @@ extends CanvasLayer
 
 const Words := preload("res://ui/hud/hud_words.gd")
 const Prompt := preload("res://ui/hud/hud_prompt.gd")
+const Subs := preload("res://ui/hud/subtitles.gd")
 
 const BG := Color(0.1, 0.11, 0.12, 0.9)
 const INK := Color(0.95, 0.95, 0.92)
@@ -23,7 +25,6 @@ var _panel: PanelContainer
 var _avatar: Label
 var _from: Label
 var _line: Label
-var _en: Label
 var _reply: Label
 var _key := ""
 var _size := Vector2.ZERO
@@ -59,7 +60,6 @@ func _ready() -> void:
 	row.add_child(col)
 	_from = _label(col, DIM)
 	_line = _label(col, INK)
-	_en = _label(col, DIM)
 	_reply = _label(col, AVATAR)
 	_panel.visible = false
 
@@ -73,7 +73,7 @@ static func _label(parent: Control, colour: Color) -> Label:
 	return l
 
 
-## Draws `line` (a line of game/data/lines: speaker, romanized, en) or hides the card for {}. `hidden`: the HUD is
+## Draws `line` (a line of game/data/lines: speaker, hinglish, romanized) or hides the card for {}. `hidden`: the HUD is
 ## hidden (pause, map, fly mode), so the card is too.
 func show_text(line: Dictionary, hidden: bool) -> void:
 	var hud := get_node_or_null("/root/Hud")
@@ -112,10 +112,9 @@ func _fill(line: Dictionary, k: float) -> void:
 	_avatar.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	_avatar.add_theme_font_size_override("font_size", int(24 * k))
 	_from.text = "%s  .  %s" % [Words.word("phone_new_text"), who]
-	_line.text = str(line.get("romanized", ""))
-	_en.text = str(line.get("en", ""))
+	_line.text = str(Subs.caption_of(line).text)
 	_reply.text = "%s %s" % [Prompt.glyph("phone_reply"), Words.word("phone_reply")]
-	for p: Array in [[_from, 16], [_line, 21], [_en, 17], [_reply, 17]]:
+	for p: Array in [[_from, 16], [_line, 21], [_reply, 17]]:
 		(p[0] as Label).add_theme_font_size_override("font_size", int(float(p[1]) * k))
 	_from.custom_minimum_size.x = (WIDTH - 90.0) * k
 	var st := _panel.get_theme_stylebox("panel") as StyleBoxFlat
@@ -131,10 +130,12 @@ func rect() -> Rect2:
 	return _panel.get_global_rect() if _panel != null and _panel.is_visible_in_tree() else Rect2()
 
 
-## {visible, text, rect} as the HUD's elements report.
+## {visible, text, line, rows, rect} as the HUD's elements report: text is "<from> | <line>", line the line row alone,
+## rows the text rows drawn (from, line, reply).
 func info() -> Dictionary:
 	var r := _panel.get_global_rect()
 	var on := _panel.is_visible_in_tree()
-	return {"visible": on, "text": "%s | %s | %s" % [_from.text, _line.text, _en.text] if on else "", "reply": _reply.text if on else "",
+	return {"visible": on, "text": "%s | %s" % [_from.text, _line.text] if on else "", "line": _line.text if on else "",
+		"rows": [_from.text, _line.text, _reply.text] if on else [], "reply": _reply.text if on else "",
 		"rect": [snappedf(r.position.x, 0.1), snappedf(r.position.y, 0.1), snappedf(r.size.x, 0.1), snappedf(r.size.y, 0.1)],
 		"fontPx": int(_line.get_theme_font_size("font_size")) if on else 0}
