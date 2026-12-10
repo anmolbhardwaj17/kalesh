@@ -427,6 +427,33 @@
       "licence": "CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/)",
       "source": "https://ambientcg.com/a/SurfaceImperfections015",
       "since": "P2-804"
+    },
+    {
+      "id": "font_figtree",
+      "text": "Figtree typeface by Erik Kennedy and the Figtree Project Authors; the HUD caption and readout face",
+      "licence": "SIL Open Font License 1.1",
+      "source": "https://github.com/google/fonts/tree/main/ofl/figtree",
+      "licenceFile": "res://ui/fonts/OFL_Figtree.txt",
+      "since": "P2-1116",
+      "file": "res://ui/fonts/Figtree-VariableFont_wght.ttf"
+    },
+    {
+      "id": "font_oswald",
+      "text": "Oswald typeface by Vernon Adams and the Oswald Project Authors; the HUD prompt and label capitals",
+      "licence": "SIL Open Font License 1.1",
+      "source": "https://github.com/google/fonts/tree/main/ofl/oswald",
+      "licenceFile": "res://ui/fonts/OFL_Oswald.txt",
+      "since": "P2-1116",
+      "file": "res://ui/fonts/Oswald-VariableFont_wght.ttf"
+    },
+    {
+      "id": "font_russo_one",
+      "text": "Russo One typeface by Jovanny Lemonad; the HUD numerals (ammo, money)",
+      "licence": "SIL Open Font License 1.1",
+      "source": "https://github.com/google/fonts/tree/main/ofl/russoone",
+      "licenceFile": "res://ui/fonts/OFL_RussoOne.txt",
+      "since": "P2-1116",
+      "file": "res://ui/fonts/RussoOne-Regular.ttf"
     }
   ]
 }
