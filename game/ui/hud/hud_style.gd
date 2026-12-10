@@ -30,9 +30,13 @@ const OBJECTIVE := Color("#FFB224")
 ## glyph (2 px, 45 percent, centred) over a soft spread (5 and 8 px, 2 px down): together about 65 percent black at
 ## the glyph edge, about 18 percent at 8 px (reader 2026-12-10: the reference has a stronger dark edge).
 const SHADOW_LAYERS := [[8.0, 0.18, 2.0], [5.0, 0.22, 2.0], [2.0, 0.45, 0.0]]
+## The caption's own stronger soft halo (P2-1117, reader 2026-12-10: the reference caption keeps a dark halo that holds
+## it on sunlit road): a wide soft spread (10 and 6 px) over a tight dark edge (3 px) and a 1 px crisp rim, about 83
+## percent black at the glyph edge. Only styles with "halo": "caption" use it; the prompt and the rest keep SHADOW_LAYERS.
+const CAPTION_HALO := [[10.0, 0.26, 2.0], [6.0, 0.30, 1.0], [3.0, 0.45, 0.0], [1.0, 0.40, 0.0]]
 ## Text styles at 1080p: font role, OpenType weight, size px, capitals, letter spacing px, colour.
 const STYLES := {
-	"caption": {"font": "caption", "weight": 500, "px": 23, "upper": false, "spacing": 0, "colour": "text"},
+	"caption": {"font": "caption", "weight": 500, "px": 23, "upper": false, "spacing": 0, "colour": "text", "halo": "caption"},
 	"prompt": {"font": "prompt", "weight": 700, "px": 18, "upper": true, "spacing": 1, "colour": "text"},
 	"label": {"font": "prompt", "weight": 500, "px": 19, "upper": true, "spacing": 1, "colour": "text"},
 	"readout": {"font": "caption", "weight": 600, "px": 21, "upper": false, "spacing": 0, "colour": "text"},
@@ -100,7 +104,7 @@ static func label_settings(name: String, k := 1.0) -> LabelSettings:
 	ls.font_color = colour_of(name)
 	ls.shadow_size = 0
 	ls.shadow_color = Color(0, 0, 0, 0)
-	for layer: Array in SHADOW_LAYERS:
+	for layer: Array in layers_of(name):
 		ls.add_stacked_shadow()
 		var i := ls.stacked_shadow_count - 1
 		ls.set_stacked_shadow_outline_size(i, maxi(1, int(round(float(layer[0]) * k))))
@@ -123,10 +127,15 @@ static func apply(l: Label, name: String, k := 1.0) -> void:
 	l.uppercase = bool(s.get("upper", false))
 
 
-## The near-glyph shadow alpha the stacked layers give (1 - product of (1 - alpha)). Pure.
-static func shadow_alpha() -> float:
+## The stacked shadow layers of a style: the caption halo for "halo": "caption", else SHADOW_LAYERS. Pure.
+static func layers_of(name: String) -> Array:
+	return CAPTION_HALO if str(style(name).get("halo", "")) == "caption" else SHADOW_LAYERS
+
+
+## The near-glyph shadow alpha the stacked layers of a style give (1 - product of (1 - alpha)). Pure.
+static func shadow_alpha(name := "") -> float:
 	var keep := 1.0
-	for layer: Array in SHADOW_LAYERS:
+	for layer: Array in layers_of(name):
 		keep *= 1.0 - float(layer[1])
 	return 1.0 - keep
 

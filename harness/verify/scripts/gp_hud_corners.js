@@ -106,7 +106,8 @@ if (P.on === 'fallback') {
 }
 if (subs.overlaps) problems.push('the subtitle overlaps the prompt');
 if (!(h.bottom.feetY > 0)) problems.push(`the character's feet are not on screen (${JSON.stringify(h.bottom)})`);
-else if (!(T.rect[1] + T.rect[3] <= h.bottom.feetY + 0.5)) problems.push(`the subtitle covers the feet (feet ${h.bottom.feetY}, subtitle ${T.rect})`);
+// P2-1117: the caption sits under the feet when it fits there, else over them; never across them
+else if (!(T.rect[1] + T.rect[3] <= h.bottom.feetY + 0.5 || T.rect[1] >= h.bottom.feetY - 0.5)) problems.push(`the subtitle covers the feet (feet ${h.bottom.feetY}, subtitle ${T.rect})`);
 if (!(T.rect[1] >= h.screen[1] * 2 / 3 - 0.5)) problems.push(`the subtitle reaches into the centre third (${T.rect})`);
 await S.shot('gp_hud_corners_foot');
 h = await hud();
