@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-10T23:06:53.545Z",
+  "updated": "2026-12-10T23:06:57.004Z",
   "phases": [
     {
       "id": "P0",
@@ -40424,7 +40424,9 @@
         "P2-1135",
         "P2-1133",
         "P2-1134",
-        "P2-1137"
+        "P2-1137",
+        "P2-1138",
+        "P2-1139"
       ],
       "agent": "builder",
       "priority": 1,
