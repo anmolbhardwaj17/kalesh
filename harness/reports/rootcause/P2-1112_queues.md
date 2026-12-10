@@ -1,0 +1,187 @@
+# P2-1130: why queued bodies stand 30 s and more in view on the space traffic ring
+
+Read-only root cause before the third fix of the long stand class (decisions.md 2026-11-17), on main at 2e0080223
+(P2-1129 merged: the safe line, the two-way width pass). Ring on the space ledger by query `traffic-space=on`
+(HARNESS_QUERY), `--jobs 1`. A temporary probe (game/debug/qprobe_tmp.gd, called from traffic_space_ring.gd after())
+printed, each wait graph step, every body standing 20 s or more (15 s in the soak) with its chain of wait graph edges to
+the head, each member's request (path, cluster, by, why, time), its need (route spans, safe line, path start) and the
+ledger's refusal, and the refuser history of every request (each change of who refuses it). Probe and scratch test are
+removed again: `git diff -- game/` is empty. Probe source and logs are kept in this run's scratchpad (qprobe_tmp.gd,
+frame2.log, ito4.log, soak2.log, scratch1.log, test_zz_p2_1130_scratch.gd).
+
+## Short answer
+
+The two long stands are two different faults, and neither is the approach stretch rule of attempt 2.
+
+1. **Frame (auto 101, 36.9 s on f:s2067.1:3): a reservation that ends inside its junction.** The two frame junctions
+   f:jf4962 and f:jf4963 are one cluster (`cluster()` names it f:jf4962.0:0). A through movement runs path
+   f:jf4962.1:0, stub lane f:s1578.3:0 (5.24 m), stub lane f:s1579.3:0 (1.68 m), path f:jf4963.1:0. `last_path`
+   only runs a reservation on across ONE lane between two paths (route index j+2), and only when that lane is shorter
+   than the body plus its gap. Here there are two lanes and together they are longer than a car's exit room (6.92 m
+   against 5.8 m), so the body is granted f:jf4962.1:0 alone, its exit room on the stubs, drives onto the stubs and asks
+   for f:jf4963.1:0 with a fresh request time: the back of the cluster's queue. It then stands inside the junction box
+   for 20 s and more while its body lies in the crossing stretch of path f:jf4963.7:0, so the head of the f:s1842.1:0
+   queue (two-wheeler 69, the earliest request of that approach) is refused by it. That queue holds the f:s2067.2:3
+   approach (lane to lane conflict), which holds the f:s2067.1:3 queue where 101 stands. Invariant W breaks from the
+   inside: a body waiting for a path of its junction holds that junction's footprint.
+2. **ITO (two-wheeler 132, 32.7 s on s6123.1:1): a body with no way on, held in sight.** Car 106 stands at the end of
+   trunk link s1863.1:0 (10 m) because its only next, s1864.1:0, leads into a lane chain that ends after five pieces
+   (s1864.1:0, s6115.8:0, s4594.1:0, s4595.1:0, which has no next). traffic_live.gd `next_of` looks only `DEPTH` 4
+   pieces ahead (`_goes_on`), so the body was let onto s1863.1:0 and is now refused the next piece. traffic_space_ring.gd
+   `think` marks it `endheld` (out of the wait graph) and `Live.lost(.., "end")` keeps an in-sight body standing for good.
+   Its body is in the side stretch of s1863.2:0 (the merging lane beside), so auto 28 waits behind it by C and 132 behind
+   28 by L. No junction request is anywhere in that chain.
+
+The bus versus approach dead lock of attempt 2 was not reproduced on a made site in this run (see the last section);
+the approach stretch rule that ended it is not the head of any stand over 20 s that this run saw.
+
+## Runs read (pass or fail, numbers)
+
+| Run | Result | Numbers |
+|---|---|---|
+| traffic_ring_frame, space on, probe, `--jobs 1` (load 3.1 before, 7.7 after, 12 cores) | FAIL | a body in view stood 36.9 s (101 auto on f:s2067.1:3, t 90); console errors 0; load time 7481 ms (warn 3000) |
+| traffic_ring_frame again, probe with need and refusals (load 4.9 to 3.9) | FAIL | same: 36.9 s, 101 auto on f:s2067.1:3; console errors 0. Deterministic, no flake |
+| traffic_ring_ito, space on, probe (load 3.9 to 3.2) | FAIL | a body in view stood 32.7 s (132 two_wheeler on s6123.1:1, t 90); console errors 0 |
+| traffic_ring_ito again, probe with the next-piece tree (load 3.4 to 3.6) | FAIL | 32.7 s, same body; 16 console errors from a broken probe format string only (the probe, removed) |
+| Quick soak (test_traffic_separation, KALESH_SOAK_SPACE=1, 3 seeds x 60 s), probe at 20 s (load 3.9 to 4.6) | PASS | CP: longest stand 20.1 s, taken out stuck 5, loops 0, tick 2.79 ms; ITO: 20.0 s, stuck 1, loops 0, tick 4.89 ms; frame: 20.1 s, stuck 2, loops 0, tick 6.46 ms |
+| Same soak, probe at 15 s (load 3.1 to 5.0) | PASS | identical counts; 29 stands of 15 s printed with chains (below) |
+| Scratch class test (made stub run site, 6 seeds), today's code (load 4 to 5) | FAIL | invariant W broken in 5 of 6 seeds (260 to 293 ticks each); the bus seed holds W (a bus's exit room covers the stubs, so its run is reserved whole) |
+| Shots traffic_ring_frame_b, traffic_ring_ito_b (read at 1600 px) | read | chase view at the pin, no overlap, no debug overlay; the stood queues are not in these two frames (they stand at the junctions ahead and to the side) |
+
+## Every body standing over 20 s, traffic_ring_frame (space on)
+
+The scenario's in-view bar (clear ray, 120 m) named 101 at 36.9 s. The probe used the camera frustum and 120 m without
+the ray, so it lists a superset; the waits are the last value printed (the run ends near t 128.5 with most still
+standing). Chains at t 109.6 to 128.5:
+
+| Body | Piece | Stood | Blocker chain to the head |
+|---|---|---|---|
+| 69 two-wheeler | f:s1842.1:0 | 20.2 (t 77.6, moved 78.6) | 69 -L-> 73 bus (same lane, at its line) -C-> 11 car on f:s2067.2:3 (moving 1.7 m/s) |
+| 74 car, 77 two-wheeler | f:s1842.1:0 | 20.1 each (moved by 79.7) | L queue behind 69, head 73 moving |
+| 101 auto | f:s2067.1:3 | 36.9 (scenario) | 101 -L-> 105 -C-> 95 (f:s2067.2:3) -C-> 74 (f:s1842.1:0) -L-> 69 -C-> 80 car on stub f:s1578.3:0 (req f:jf4963.1:0 by order behind 59, t 96.6) -order-> 59 (f:s1842.4:0) -L-> 53 moving out; from t 119.7: ... 69 -order/C-> 70 two-wheeler, granted f:jf4962.1:0, again stopping on stub f:s1578.3:0 (0.27 m/s at t 128.5) |
+| 109 two-wheeler, 136 car, 132 car | f:s2067.1:3 | 35.1+, 30.2+, 25.2+ | L queue behind 101, same head |
+| 105 two-wheeler | f:s2067.1:3 | 25.1+ | at its safe line for f:jf4962.2:0, refused C by 95's body on f:s2067.2:3 (side pair of the two approach lanes) |
+| 95 two-wheeler | f:s2067.2:3 | 25.0+ | claim stops 5.6 m short of its safe line: its approach f:s2067.2:3 [219.0, 226.6] meets f:s1842.1:0 where 74 stands (lane to lane C) |
+| 69 two-wheeler (second stand) | f:s1842.1:0 | 30.2+ | request f:jf4963.7:0 since t 89.1; refusers: order 80 (89.1), order 70 (94.5), C body 80 on the stub (96.6 to 119.7), order 70 (119.7), C body 70 (121.5 on) |
+| 74, 77, 89, 92, 100, 110, 122 | f:s1842.1:0 | 20.1 to 25.2+ | L queue behind 69, same head |
+
+Head class over the whole stand of 101: the wait graph calls every member `moving` (its chain ends at a body that
+moves), so it never sees a loop or a dead lock. The head that matters is 69's junction request, refused for 32 s first by
+80 and then by 70, each **a body standing on a stub lane inside its junction, waiting by order for the second path of
+its run** (80 waited 23 s there: order behind 53 and 59 of f:s1842.4:0, requests from t 82.3). The rule that keeps the
+head waiting: traffic_junction.gd `last_path` (run only across one lane, `route[j + 2]`, and only when `short_exit` of
+that one lane) plus `reach()` giving the second path a new request time `now`; the ledger then refuses 69 by C at
+f:jf4963.7:0 s 13.17 against f:s1578.3:0 (the probe's HIT).
+
+Fair gap or fault: **fault**. 69 is never refused by a stream: its refusers are two bodies standing still inside the
+junction (speed 0.0 for 20 s), and both were granted their first path before 69 by fair order (t under 89.1) but then
+re-queued at the back for the second path. No tick of the stand had 69's need (48.7 m: f:jf4963.7:0 44.6 m plus exit)
+free of a standing body. A request never served in order, held by an over-short reservation.
+
+## Every body standing over 20 s, traffic_ring_ito (space on)
+
+| Body | Piece | Stood | Blocker chain to the head |
+|---|---|---|---|
+| 132 two-wheeler | s6123.1:1 | 32.7 (scenario) | 132 -L-> 28 auto on s1863.2:0 -C-> 106 car on s1863.1:0 (no edge: `endheld`) |
+| 28 auto | s1863.2:0 | 40.2+ (frustum, hidden from the clear ray) | -C-> 106 (side stretch of the two link lanes) |
+| 8 car | s6123.1:0 | 20.1+ | L behind 132 |
+| 106 car | s1863.1:0 | 50.1+ (frustum, hidden from the clear ray) | no blocker: endheld, its route is the one piece s1863.1:0 |
+
+The probe's next-piece tree for 106: `s1863.1:0 (trunk_link 10 m) -> s1864.1:0 (trunk_link 67 m) -> s6115.8:0 (trunk
+17 m) -> s4594.1:0 (trunk 18 m) -> s4595.1:0 (trunk 41 m) -> []`, every piece loaded, usable for a car and joined.
+Head class: no way on (left out of the wait graph). The rule that keeps it: `_goes_on(.., DEPTH 4)` false for
+s1864.1:0, so `next_of` returns "" and `think` holds the body (`endheld`); `Live.lost(.., "end")` keeps a body in sight
+for good. A fault, not a gap wait: nothing will ever free it while the player looks. ITO passing before the last change
+of attempt 2 was the draw of the run (the change shifts timings and so the ring's random picks), not that change: no
+member of this chain holds or waits for a junction request.
+
+## Quick soak, the three sites (probe at 15 s)
+
+The soak cannot show a stand over 20 s: headless there is no camera, `t._in_sight` is false, so traffic_live.gd
+`looked()` takes every body out at `stuck_s` (20 s). Its "longest stand" is capped at 20.0 to 20.1 s and the stands
+show up only as "taken out stuck" (CP 5, ITO 1, frame 2). Chains of every stand of 15 s within the soak's sight point:
+
+| Site, seed | Bodies | Head class and rule |
+|---|---|---|
+| CP 7 | 19 (s2605.4), 11 (s2463.5), 16 (s2462.4), 13 (s1124.1) | requests refused C by bodies moving on jn1191294765.5/.6 (a stream; fair gap wait); 16 is held C by 11's body at its line on the next approach (approach to approach conflict before 16's safe line) |
+| CP 7 | 34 (s2462.6) | queued behind the player's car (foreign) |
+| CP 8 | 2, 13, 19 (s2468.2:1); 1, 4 (s2462.4) | refused C by bodies moving on s2469.3, jn10246421063.1, jn10922054276.0 (stream; fair) |
+| CP 9 | 35 (s2462.4) | -C-> 3 at its line on s2463.5 -C-> 28 moving on jn1191294765.6 (stream behind an approach conflict) |
+| ITO 9 | 20 bus (s6120.7) | queued behind the player's auto (foreign); no lane change taken |
+| Frame 8 | 26 (f:s1842.2), 29, 40 | behind the player's car (foreign) and C chains to it |
+| Frame 8 | 4 (f:s1842.1), 7 (f:s1578.4 stub) | 7 stands on the stub inside the junction waiting by order (30 at f:s1842.4): **the frame fault** |
+| Frame 9 | 4, 42, 31, 49, 9, 69 (f:s2067.1:3 and .2:3), 10, 36, 39, 48, 53, 73 (f:s1842.1) | head 33 on stub f:s1578.4:0 inside the junction -C-> 54 leaving: **the frame fault**; the two f:s2067 approach lanes hold each other in turn by C (a zip) |
+
+## Invariant W, and where it breaks now
+
+W (P2-1112_loops.md): a body waiting for a junction path holds no span in a conflict stretch whose other piece is in its
+junction's footprint. The safe line keeps W for a body that waits on its approach. It does not cover a body that waits
+**after** a granted path of a run: the reservation's exit room may end on a lane that is itself in the footprint (a stub
+lane in a stretch of another path of the cluster), and `last_path` only extends a run when the next path follows after
+exactly one short lane. Then the body's next request is made with its body already in the footprint: W is broken by
+construction, and FCFS order cannot help because the request is new.
+
+## The one class fix (the reservation)
+
+**A reservation ends only where the body may stand to wait for its next path.** In traffic_junction.gd `last_path`,
+after the path at j, walk the lane pieces that follow up to the next path on the route (any number, not only one); the
+run goes on through that next path whenever the stretch from the path's end to that next path's safe line (`line_u`
+raw, which already looks back over BACK_N lane pieces and reads the footprint of the next path's cluster) cannot hold
+the body whole with its gap (`short_exit` of the summed length). A stub lane in a crossing stretch of the cluster's
+paths has a safe line at or before its start, so its usable length is 0 and the run is reserved whole: path, stubs,
+path and the exit room after the last, all or nothing, held in one request at its first time. `_end_u` and `_paths`
+already take any j. Nothing changes in the wait graph, the ledger or the claim; the approach stretch rule of attempt 2
+(need from the claim's front, `_clash(own, ..)`) stays, as it is what keeps the bus versus approach dead lock out.
+
+Why it ends the class while W holds: a granted body then never stops between two paths of one run, so a body waiting at
+a line is always on an approach before its safe line (W by the safe line) and never inside a footprint; the frame head
+(69) is refused only by bodies that move through and leave. The ITO stand is not this class (below, its own task).
+
+**The test that fails on any instance:** invariant W (`test_traffic_safe_line.gd w_breaks`) every tick on a made site
+with the frame's shape: F1 -> P1 (10 m) -> S1 (5.24 m) -> S2 (1.68 m) -> P2 -> E1, a crossing path P3 over the stubs
+(clusters: P1 alone; P2 and P3 together; S1 [1.7, 5.2] in a crossing stretch with P3 [17.9, 24.4], S2 with P3 [18.2,
+24.5]), the exit after P2 held 6 s by a standing body, kinds car, auto, two-wheeler, bus per seed. Output on today's
+code (scratch1.log):
+
+```
+seed 0 (car first): W broken 291 ticks (first t 1.17 1 on S1 [1.70,5.24] vs P3 [17.89,24.36] crossing; reqs 3: P3 by 1 C t 0.32, 1: P2 by 9 L t 1.17)
+seed 1 (auto first): W broken 290 ticks
+seed 2 (two_wheeler first): W broken 293 ticks
+seed 3 (bus first): W broken 0 ticks
+seed 4 (car first): W broken 271 ticks
+seed 5 (auto first): W broken 260 ticks
+FAIL test_zz_p2_1130_scratch: invariant W every tick (5 of 6 seeds broke it)
+```
+
+Body 3 asked for P3 first (t 0.32) and is refused by body 1, which asked for P2 later (t 1.17) while standing on S1: the
+request never served in order, as at the frame. P2-1131 should add this site to test_traffic_safe_line.gd (the scratch
+file is test_zz_p2_1130_scratch.gd in this run's scratchpad) and judge traffic_ring_frame with space on.
+
+## Bus versus approach dead lock: not reproduced in this run
+
+Attempt 2's last change (serve(): a request's need runs from its claim's front, and an earlier request whose need this
+body stands in does not hold it by order) was made for a frame dead lock where a bus waiting at its safe line stood in a
+car's approach to its own safe line. The frame run shows the shape without the lock (t 77.6: 69 -L-> 73 bus at its line
+on f:s1842.1:0 -C-> 11 car on f:s2067.2:3, whose approach [219, 226.6] meets f:s1842.1:0 before its safe line). A made
+site reproduction needs a copy of serve() with the old need line and the right arrival order; it did not fit the 90
+minute box. Reading the code: with the P2-1111 exception (a request refused by a later request's body is not put on the
+order list) the lock can only close when the bus is the earlier request or when one edge is a held follower's `_rest`;
+P2-1131 must show it on a made site before it removes or changes that rule.
+
+## Findings for tasks (the orchestrator adds them; this run edits no backlog)
+
+1. (class, P2-1131, no new task) The run reservation across several lane pieces, above.
+2. bug, world-runtime, priority 2: a ring body is let onto a lane chain with no way on and held there in sight for good
+   (ITO s1863.1:0 into s1864.1:0 ... s4595.1:0, 50 s, its body blocking s1863.2:0). Acceptance: (a) `next_of` never
+   picks a piece whose chain ends within the ring's route horizon, by a test on a made dead end five pieces deep; (b) a
+   body held at a road's end in sight gives way within 20 s (rerouted at its line or taken out once out of sight), no
+   body standing 20 s in view in traffic_ring_ito with space on at that site; (c) the lane graph check names
+   s4595.1:0 (a trunk lane with no next inside the pilot) or the bake rule that cut it.
+3. tooling, verify-and-harness-tooling, priority 2: the quick soak cannot see a stand over 20 s (headless, `_in_sight`
+   false, Live takes every body out at stuck_s). Acceptance: the soak passes its sight point to Live's take-out (bodies
+   within sight_m of `sight_at` are never taken out stuck), prints the longest stand over 20 s with its chain, and fails
+   on one; on today's code the frame soak shows the stub stand.
+4. One polish task (refine rows): (a) two approach lanes of one junction that conflict before their safe lines make
+   long C chains across approaches (f:s2067.2:3 with f:s1842.1:0, CP s2462.4 with s2463.5) and the two f:s2067 lanes
+   zip each other by C; (b) a bus queued 15 s behind the player's vehicle takes no lane change (ITO seed 9 bus 20, frame
+   seed 8 car 26); (c) traffic_ring_frame load time 7.5 s over the 3 s warn.
