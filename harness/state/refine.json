@@ -1050,7 +1050,12 @@
       "where": "phone card",
       "what": "header reads New message . Chacha (message): drop the doubled word",
       "from": "P2-1073",
-      "state": "open"
+      "state": "closed",
+      "closed": {
+        "at": "2026-12-10T22:22:12.500Z",
+        "by": "P2-1124",
+        "note": "fixed in the text group rework"
+      }
     },
     {
       "id": "R-085",

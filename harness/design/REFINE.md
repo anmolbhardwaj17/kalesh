@@ -2,7 +2,7 @@
 
 Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows: 185 (open 166, closed 19). Open by sev: car 28, 10m 50, 3m 16, perf 19, check 53.
+Rows: 185 (open 165, closed 20). Open by sev: car 28, 10m 49, 3m 16, perf 19, check 53.
 
 ## How to use it
 
@@ -19,7 +19,7 @@ None: no system has 2 open rows of one class.
 
 ## Open rows by system
 
-- hud: 35 (car 2, 10m 23, 3m 4, check 6)
+- hud: 34 (car 2, 10m 22, 3m 4, check 6)
 - traffic: 31 (car 5, 10m 2, 3m 1, perf 8, check 15)
 - missions: 12 (car 1, 10m 5, 3m 1, check 5)
 - map screen: 8 (10m 6, check 2)
@@ -73,7 +73,7 @@ None: no system has 2 open rows of one class.
 - world/ai: 1 (check 1)
 - Yamuna: 1 (10m 1)
 
-## Open rows (166)
+## Open rows (165)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
@@ -151,7 +151,6 @@ None: no system has 2 open rows of one class.
 | R-081 | 12-09 | self | hud | - | check | ui.csv | romanized hints sit in separate hintrom_ rows and card_distance uses %s; P2-1100 and P2-1102 decide how the code reads them | P2-1098 |
 | R-082 | 12-10 | self | harness | - | check | harness/bin/mergecheck.test.mjs | 1 of 20 fails: --dry with --changed (seen in P2-1095 check:merge, not in its diff) | - |
 | R-083 | 12-10 | self | givers | - | 10m | M01 stand | the elder faces the road, not the player, while talking, and stands about 0.3 m from a rank auto | P2-1073 |
-| R-084 | 12-10 | self | hud | - | 10m | phone card | header reads New message . Chacha (message): drop the doubled word | P2-1073 |
 | R-086 | 12-10 | self | givers | - | check | gp_giver_phone | last run before the final givers.gd and giver_body.gd edits; the pass card was not seen together with the text, so no-text-under-card is shown by 0 overlap frames only | P2-1073 |
 | R-087 | 12-10 | self | lanes | - | perf | composite city attach | join check adds about 0.6 ms a tile on the main thread at CP (attach 0.85 ms a tile), judge in the window | P2-1097 |
 | R-088 | 12-10 | self | bake | - | check | lane graph | bake still writes wrong-way next and back links (CP 703 of 3889); fix at the source in the bake (R-056) | P2-1097 |
@@ -244,7 +243,7 @@ None: no system has 2 open rows of one class.
 | R-184 | 12-10 | self | hud | - | 3m | hints | the wide Space pill pushes its words right of the other rows | P2-1124 |
 | R-185 | 12-10 | self | hud | - | 10m | goal text night | a lamp post behind the goal text cuts the words at night (no backing at all) | P2-1124 |
 
-## Closed rows (19)
+## Closed rows (20)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From | Closed |
 |---|---|---|---|---|---|---|---|---|---|
@@ -257,6 +256,7 @@ None: no system has 2 open rows of one class.
 | R-063 | 12-09 | self | hud | - | car | minimap | readout pill on the top edge covers the objective blip when the blip is clamped to the top edge | P2-1068 | 12-10 by P2-1101: minimap_model.gd readout_at keeps the pill off a top-edge blip; 0 px over 300+ places (test_hud_compass) and in gp_compass |
 | R-073 | 12-09 | self | hud | - | 10m | subtitles on foot | the bottom centre subtitle covers the character's feet on foot; raise it on foot | P2-1071 | 12-10 by P2-1099: the bottom centre stack rises over the character's feet on foot (Hud.bottom_base); gp_hud_corners checks the subtitle bottom over feetY |
 | R-075 | 12-09 | self | hud | - | 10m | subtitles look | grey look: no Teko or Mukta fonts and no Devanagari row yet (HUD look pass) | P2-1071 | 12-10 by P2-1117: gp_captions shots: no Devanagari row, 0 px over the shins, 0 px overlap with the start card |
+| R-084 | 12-10 | self | hud | - | 10m | phone card | header reads New message . Chacha (message): drop the doubled word | P2-1073 | 12-10 by P2-1124: fixed in the text group rework |
 | R-085 | 12-10 | self | hud | - | 3m | talk | a small white usable dot stays over the elder's head while he talks | P2-1073 | 12-10 by P2-1118: gp_prompt_look: 0 dots and 0 prompts on the elder over 91 day and 81 night reads while he talks |
 | R-089 | 12-10 | self | hud | - | 10m | subtitles on foot | raised over the feet, the subtitle now covers the shins; frame the character higher like GTA VI | P2-1099 | 12-10 by P2-1117: gp_captions shots: no Devanagari row, 0 px over the shins, 0 px overlap with the start card |
 | R-091 | 12-10 | self | hud | - | 10m | start card | subtitle top at two thirds of the height can overlap the mission start card at 77 percent | P2-1099 | 12-10 by P2-1117: gp_captions shots: no Devanagari row, 0 px over the shins, 0 px overlap with the start card |
