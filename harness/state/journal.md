@@ -3622,3 +3622,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-11 01:48 [P2-1131] failed attempt 2: Attempt 2: frame still 23.7 s (bar 20 s); class fixes work (early run grant behind a clearing leader, a later request no longer claims an earlier one's approach; new test fails before, passes after; 94 traffic tests green; quick soak clean at CP, ITO, frame; ito_space ok). Left is throughput, not a stuck request: the frame pair f:jf4962/63 passes crossing movements one at a time, 5 to 8 s each, from four approaches. Needs a design call: main road priority, ring density near the junction, or a judged bar for in-sight stands at a saturated junction. Work on branch task/P2-1131-queue-throughput (attempt 2 commit on top of 1b0ac5b67).
 - 2026-12-11 01:50 added 1 tasks: P2-1135
 - 2026-12-11 01:50 [P2-1131] edited: title, desc, accept
+- 2026-12-11 01:50 [P2-1135] tagged: lane world, look auto
