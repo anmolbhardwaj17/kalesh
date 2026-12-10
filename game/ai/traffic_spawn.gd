@@ -72,6 +72,10 @@ static func _try(t: Node, ls: Dictionary, c: Dictionary, focus: Vector3, d: Arra
 	out.why = "kind"
 	if not LaneRouter.usable(p, str(Bodies.kind(kind).get("mode", "car"))):
 		return out
+	# (P2-1111) the live ring on the ledger puts down only on pieces whose conflict table is built
+	out.why = "table"
+	if ls.has("jn") and not p.has("cfb"):
+		return out
 	out.why = "way"
 	if not Live._goes_on(t, p, str(Bodies.kind(kind).get("mode", "car")), Live.DEPTH):
 		return out
@@ -110,6 +114,8 @@ static func _try(t: Node, ls: Dictionary, c: Dictionary, focus: Vector3, d: Arra
 	sp.reach(a.id, s + float(w[1]))
 	a.piece = str(p.id)
 	a.s = s
+	if ls.has("jn"):
+		load(Live.SPACE_RING).joined(ls, a)
 	t.body(a, kit)
 	t.place(a, p)
 	(a.node as Node3D).visible = true

@@ -7,6 +7,8 @@ extends RefCounted
 const LaneRouter := preload("res://ai/lane_router.gd")
 const TG := preload("res://ai/traffic_geo.gd")
 const Habits := preload("res://ai/traffic_habits.gd")
+const Live := preload("res://ai/traffic_live.gd")
+const Indicators := preload("res://ai/traffic_indicators.gd")
 ## A body off its lane is looked for every this many checks of an agent in the ring, every OFF_LOOKS looks in a zone.
 const OFF_EVERY := 8
 const OFF_LOOKS := 5
@@ -255,3 +257,33 @@ static func _band(a: Dictionary, i: int, bodies: Array, shift: float, back: floa
 		if side > minf(0.0, shift) - clear and side < maxf(0.0, shift) + clear and absf(side) > clear - TG.SIDE_M * 0.5:
 			rows.append(_body_row(a, bodies, j))
 	return rows
+
+
+## traffic.gd info(): {on, count, agents: [...], audit, models, overlaps: [[id, id, metres]], zone, live, signals, cost}.
+static func info(t: Node, with_agents: bool, cost: Dictionary) -> Dictionary:
+	var list := []
+	if with_agents:
+		for a: Dictionary in t.agents:
+			var p: Dictionary = t.lanes.piece(a.piece)
+			var pos: Vector3 = a.p if bool(a.vis) else Vector3.ZERO
+			list.append({"id": a.id, "mode": a.mode, "kind": a.kind, "piece": a.piece, "modes": p.get("modes", []), "cls": p.get("cls", ""),
+				"pos": [pos.x, pos.y, pos.z], "speed": a.speed, "dist": a.dist, "model": a.get("model", ""), "held": a.held, "lat": a.lat, "yaw": a.get("yaw", 0.0), "steer": a.get("steer", 0.0), "ind": a.get("ind", 0), "hz": a.get("hz", false), "indLit": Indicators.lit(a, t.now), "head": [(a.get("hd", a.f) as Vector3).x, (a.get("hd", a.f) as Vector3).z],
+				"s": a.get("s", 0.0), "len": p.get("length", 0.0), "wait": a.get("wait", 0.0), "from": a.get("from", ""),
+				"rider": is_instance_valid(a.node) and bool((a.node as Node).get_meta("rider", false))})
+	return {"on": t.running, "auto": t.auto, "count": t.agents.size(), "agents": list, "audit": t.audit, "models": t.models_used, "overlaps": t.overlaps(),
+		"zone": t.zone.info(t.now) if t.zone != null else null, "live": Live.info(t) if t.opts.has("live") else null, "signals": t.signals.info(), "indicators": Indicators.info(t), "riders": t.riders.info() if t.riders != null else {},
+		"space": t.sring, "cost": {"tickMs": snappedf(float(cost.us) / maxf(1.0, float(cost.n)) / 1000.0, 0.001), "tickMsMax": snappedf(float(cost.max) / 1000.0, 0.001), "ticks": cost.n}}
+
+
+## traffic.gd count_entry: an agent came onto piece p (entries by mode, onto a piece closed to cars, a zone's turns).
+static func entry(t: Node, a: Dictionary, p: Dictionary) -> void:
+	var audit: Dictionary = t.audit
+	audit.entries[a.mode] = int(audit.entries.get(a.mode, 0)) + 1
+	if not ("car" in (p.get("modes", []) as Array)):
+		audit.closedToCars[a.kind] = int(audit.closedToCars.get(a.kind, 0)) + 1
+		if a.kind != a.mode:
+			audit.closedToCars[a.mode] = int(audit.closedToCars.get(a.mode, 0)) + 1
+	# a junction path that turns (not the straightest way on) by kind: "no car turns at the crossing" reads this
+	if str(p.kind) == "path" and t.zone != null and (t.zone.d.get("turns", {}) as Dictionary).has(str(p.id)):
+		var key := "%s %s" % [str(p.id), a.kind]
+		audit.turns[key] = int(audit.turns.get(key, 0)) + 1
