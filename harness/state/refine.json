@@ -1240,6 +1240,78 @@
       "what": "about 5,500 side by side pairs at CP, mostly junction paths widened by the bus overhang; check the 3 m cap and 0.1 m touch margin against the ledger's wait counts",
       "from": "P2-1105",
       "state": "open"
+    },
+    {
+      "id": "R-102",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "hud",
+      "class": "",
+      "sev": "10m",
+      "where": "gp_compass_banner",
+      "what": "start card and a subtitle stack tight together bottom centre while driving",
+      "from": "P2-1101",
+      "state": "open"
+    },
+    {
+      "id": "R-103",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "hud",
+      "class": "",
+      "sev": "10m",
+      "where": "compass",
+      "what": "grey strip and default font; Teko, Mukta and marigold accents are look-pass work",
+      "from": "P2-1101",
+      "state": "open"
+    },
+    {
+      "id": "R-104",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "hud",
+      "class": "",
+      "sev": "check",
+      "where": "gp_compass",
+      "what": "giver marker on the strip is not bearing-checked: no giver was in range while DRV0 ran",
+      "from": "P2-1101",
+      "state": "open"
+    },
+    {
+      "id": "R-105",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "traffic",
+      "class": "",
+      "sev": "check",
+      "where": "traffic_conflicts.gd _inside",
+      "what": "table tests round corridor ends but a 12.96 m bus leaving a 15 m bend noses 0.6 m past; test the straight-on part like the ledger",
+      "from": "P2-1106",
+      "state": "open"
+    },
+    {
+      "id": "R-106",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "traffic",
+      "class": "",
+      "sev": "check",
+      "where": "traffic_space.gd claim",
+      "what": "invariant C blocks the whole other stretch, so lanes under 3.5 m apart act as one file over their length; map the stretch by position",
+      "from": "P2-1106",
+      "state": "open"
+    },
+    {
+      "id": "R-107",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "traffic",
+      "class": "",
+      "sev": "check",
+      "where": "traffic_geo.gd frame keep left",
+      "what": "ring keeps a 2.0 m car 0.9 m left on a 3.5 m lane, 0.15 m past its corridor; clamp keep left to lat_room when the ledger is wired in",
+      "from": "P2-1106",
+      "state": "open"
     }
   ],
   "notes": [

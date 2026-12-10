@@ -5,7 +5,8 @@
 ## percent of the height (hud_model.gd margin()), nothing in the centre third but a prompt on its object:
 ##   top left       the objective tracker (mission name and goal, the timer under it) while a goal is on; the vitals
 ##                  under it (health; the driven vehicle's health in a vehicle), shown on a change, gone after 8 s calm
-##   top centre     a reserved compass slot (the compass task fills it); the new-goal banner under it for 4 s
+##   top centre     the compass strip (compass.gd, P2-1101); the new-goal banner under it for 4 s; a reserved area
+##                  reveal slot under the banner (empty until the area reveal exists)
 ##   top right      a reserved wanted slot and a reserved weapon slot (empty until those systems exist), the phone text
 ##                  cards under them (phone_card.gd, P2-1073), the money on a change under the cards
 ##   bottom left    the minimap alone (minimap.gd, P2-1068; the minimap_peek key calls it up)
@@ -19,6 +20,7 @@
 ## one move per corner at a time, reduced motion fades only; modes Off, Dynamic, On per group in game/data/hud.json.
 ## Hidden as a whole on pause, under a node of the group "hud_cover" (the map screen, cards), in fly mode and with no
 ## player. Words from game/data/translations/ui.csv (hud_words.gd). The logic is hud_model.gd, stepped on SimClock.
+## P2-1101: the H key (hud_minimise) cycles the motion module's minimise layout (hud_motion.gd next_layout()).
 ## Debug: hud('info') and hud('demo', opts) through game/debug/mission_routes.gd (docs/GAME_HOOKS.md "HUD").
 extends CanvasLayer
 
@@ -30,6 +32,7 @@ const Motion := preload("res://ui/hud/hud_motion.gd")
 const Info := preload("res://ui/hud/hud_info.gd")
 const Build := preload("res://ui/hud/hud_build.gd")
 const Hints := preload("res://ui/hud/hud_hints.gd")
+const Compass := preload("res://ui/hud/compass.gd")
 const CONFIG := "res://data/hud.json"
 
 const BG := Color(0.1, 0.11, 0.12, 0.74)
@@ -42,9 +45,11 @@ const MAP_DRIVE := Vector2(312, 208)
 const MAP_FOOT := Vector2(268, 180)
 const VITALS_H := 36.0
 const VITALS_W := 268.0
-## Reserved slots at 1080p (px): the compass strip top centre, the wanted and weapon slots top right, the hint stack
-## bottom right. Empty until their systems exist (DEFERRED.md 'Wanted HUD').
-const COMPASS := Vector2(480, 32)
+## Reserved slots at 1080p (px): the wanted and weapon slots top right, the hint stack bottom right, the area reveal
+## under the goal banner (its tallest: a title and a goal row). Empty until their systems exist (DEFERRED.md 'Wanted
+## HUD'). The compass strip's slot is its own (compass.gd).
+const REVEAL := Vector2(520, 56)
+const BANNER_MAX_H := 96.0
 const WANTED := Vector2(220, 40)
 const WEAPON := Vector2(220, 56)
 const HINTS := Vector2(300, 120)
@@ -74,6 +79,9 @@ var _health_source := ""
 ## minimap_peek held last frame: the peek fires on the rising edge (a debug Input.action_press made after this
 ## node's _process misses is_action_just_pressed, P2-1068)
 var _peek_held := false
+var _minimise_held := false
+## The compass strip top centre (compass.gd, P2-1101).
+var compass: Control
 
 var _root: Control
 var _banner: PanelContainer
@@ -126,6 +134,9 @@ func _ready() -> void:
 	var cfg := _read_config()
 	config_errors = motion.load_config(cfg)
 	hints.build(self, cfg)
+	compass = Compass.new()
+	compass.load_config(cfg)
+	_root.add_child(compass)
 	if not config_errors.is_empty():
 		push_warning("hud: %s; using the defaults" % ", ".join(config_errors))
 	var clock := get_node_or_null("/root/SimClock")
@@ -156,6 +167,7 @@ static func _read_config() -> Dictionary:
 func _tick(dt: float) -> void:
 	model.step(dt)
 	minimap.step(dt)
+	compass.step(dt)
 	motion.step(dt)
 	demo_text_left = maxf(0.0, demo_text_left - dt)
 	if demo_text_left <= 0.0:
@@ -178,6 +190,10 @@ func _process(delta: float) -> void:
 	var peek_held := InputMap.has_action("minimap_peek") and Input.is_action_pressed("minimap_peek")
 	var peek_now := peek_held and not _peek_held
 	_peek_held = peek_held
+	var min_held := InputMap.has_action("hud_minimise") and Input.is_action_pressed("hud_minimise")
+	if min_held and not _minimise_held and hidden == "":
+		hints.motion.set_layout(motion.next_layout())
+	_minimise_held = min_held
 	if hidden != "":
 		hints.frame(self)
 		return
@@ -356,12 +372,13 @@ func _show(delta: float) -> void:
 	var my := mg.y
 	var driving := mode == "vehicle"
 	var gap := GAP * k
-	# the reserved slots: compass top centre, wanted and weapon top right, hints bottom right
-	slots["compass"] = Rect2(Vector2((screen.x - COMPASS.x * k) * 0.5, my), COMPASS * k)
+	# the compass top centre; the reserved slots: wanted and weapon top right, hints bottom right, the area reveal
+	compass.frame(self, player_node(), mode, _on_mission(), my)
+	slots["reveal"] = Rect2(Vector2((screen.x - REVEAL.x * k) * 0.5, (slots.compass as Rect2).end.y + gap * 2.0 + BANNER_MAX_H * k), REVEAL * k)
 	slots["wanted"] = Rect2(Vector2(screen.x - mx - WANTED.x * k, my), WANTED * k)
 	slots["weapon"] = Rect2(Vector2(screen.x - mx - WEAPON.x * k, my + WANTED.y * k + gap), WEAPON * k)
 	slots["hints"] = Rect2(Vector2(screen.x - mx - HINTS.x * k, screen.y - my - 64.0 * k - gap - HINTS.y * k), HINTS * k)
-	for n: String in ["compass", "wanted", "weapon"]:
+	for n: String in ["wanted", "weapon"]:
 		motion.want(n, false, false)
 	notif_top = (slots.weapon as Rect2).end.y + gap
 	_bottom_base(delta, my, driving)
@@ -438,13 +455,14 @@ func _show(delta: float) -> void:
 	_apply("banner", _banner, Vector2((screen.x - _banner.size.x) * 0.5, (slots.compass as Rect2).end.y + gap))
 	# top right: the money under the phone cards
 	var money_on := model.money_visible()
-	motion.want("money", money_on, money_on)
-	if money_on:
+	motion.want("money", money_on, model.money_known)
+	if motion.group("money").want:
 		_pad(_money, 16, 6)
 		_size(_money_label, 26)
 		var d := model.money_to - model.money_from
-		_money_label.text = "%s %s   %s%s" % [Words.word("hud_rupee"), Model.fmt_money(model.money_value()), "+" if d >= 0 else "-",
-			Model.fmt_money(absi(d))]
+		_money_label.text = "%s %s" % [Words.word("hud_rupee"), Model.fmt_money(model.money_value())]
+		if money_on:
+			_money_label.text += "   %s%s" % ["+" if d >= 0 else "-", Model.fmt_money(absi(d))]
 		_money.size = Vector2.ZERO
 		_money.size = _money.get_combined_minimum_size()
 	var card_h := _card_height()
@@ -453,7 +471,7 @@ func _show(delta: float) -> void:
 	var ms := (MAP_DRIVE if driving else MAP_FOOT) * k
 	_map_slot.size = ms
 	minimap.size = ms
-	minimap.refresh(player_node(), mode, _on_mission(), model.calm_t < 1.0, k, motion.alpha("minimap") > 0.0)
+	minimap.refresh(player_node(), mode, _on_mission(), model.calm_t < 1.0, k, motion.alpha("minimap") > 0.0 or motion.mode_of("minimap") == "on")
 	motion.group("minimap").mode = str(minimap.model.visibility)
 	motion.want("minimap", bool(minimap.wants), true, _peeked)
 	_apply("minimap", _map_slot, Vector2(mx, screen.y - my - ms.y))
@@ -524,7 +542,7 @@ func _show_usables() -> void:
 		if s != null:
 			pts.append(s)
 	_dots.r = 5.0 * k
-	_dots.modulate.a = hints.model.opacity()
+	_dots.modulate.a = hints.model.opacity() if motion.mode_of("prompts") != "off" else 0.0
 	_dots.pts = pts
 	_dots.queue_redraw()
 	var on := not p.is_empty()

@@ -10,6 +10,11 @@
 ## Each group has a mode (off, dynamic, on; the view resolves it with resolve()) and its own calm timer: poke() resets it,
 ## calm() says whether calm_s has passed (vitals and weapon fade out after 8 s calm). A pop is an alpha change of more
 ## than POP in one step; pops counts them (the calm scenario wants 0).
+## P2-1101, the one-key minimise (reference section 6 rule 7; the H key, action hud_minimise): a layout over every
+## group's own mode, cycled by next_layout(): dynamic (each group by its own mode) -> minimal (only the minimap and the
+## compass, both shown) -> all (every group with something to show, shown) -> vital (only the vitals on a hit) -> back
+## to dynamic. A group set Off stays off, and the subtitles (a text setting, not a HUD group) never change with it.
+## Every change goes through the same enter and exit moves, so nothing pops.
 extends RefCounted
 
 const ENTER_S := 0.2
@@ -19,6 +24,10 @@ const SLIDE_PX := 14.0
 const QUEUE_S := 0.4
 const CALM_S := 8.0
 const POP := 0.5
+const LAYOUTS: Array[String] = ["dynamic", "minimal", "all", "vital"]
+const LAYOUT_FREE: Array[String] = ["subtitles"]
+const MINIMAL: Array[String] = ["minimap", "compass"]
+const VITAL: Array[String] = ["vitals"]
 const MODES: Array[String] = ["off", "dynamic", "on"]
 const CORNERS: Array[String] = ["top_left", "top_centre", "top_right", "bottom_left", "bottom_centre", "bottom_right", "object"]
 ## The groups, their corner and the edge they slide in from (a unit step toward that screen edge). The banner is the
@@ -49,6 +58,9 @@ var reduced := false
 var pops := 0
 var max_step := 0.0
 var groups: Dictionary = {}
+## The one-key minimise layout (LAYOUTS) and how many times it changed.
+var layout := "dynamic"
+var layout_changes := 0
 
 
 ## One group's motion state.
@@ -161,7 +173,36 @@ func group(n: String) -> Group:
 func mode_of(n: String) -> String:
 	var via := str((GROUPS.get(n, {}) as Dictionary).get("mode", n))
 	var g: Group = groups.get(via)
-	return g.mode if g != null else "dynamic"
+	return layout_mode(layout, n, g.mode if g != null else "dynamic")
+
+
+## A group's mode under a minimise layout: Off stays off; minimal forces the minimap and the compass on and the rest
+## off; all forces every group on; vital leaves only the vitals to their own mode.
+static func layout_mode(l: String, n: String, base: String) -> String:
+	if base == "off" or n in LAYOUT_FREE:
+		return base
+	match l:
+		"minimal":
+			return "on" if n in MINIMAL else "off"
+		"all":
+			return "on"
+		"vital":
+			return base if n in VITAL else "off"
+	return base
+
+
+## The next minimise layout (the H key); answers it.
+func next_layout() -> String:
+	layout = LAYOUTS[(LAYOUTS.find(layout) + 1) % LAYOUTS.size()]
+	layout_changes += 1
+	return layout
+
+
+func set_layout(l: String) -> bool:
+	if not l in LAYOUTS:
+		return false
+	layout = l
+	return true
 
 
 ## Off never shows; On shows whenever there is something to show; Dynamic shows when its rule says so.
