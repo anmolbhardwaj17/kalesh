@@ -2,7 +2,7 @@
 
 Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows: 148 (open 142, closed 6). Open by sev: car 23, 10m 40, 3m 13, perf 18, check 48.
+Rows: 148 (open 141, closed 7). Open by sev: car 23, 10m 40, 3m 13, perf 18, check 47.
 
 ## How to use it
 
@@ -19,7 +19,7 @@ None: no system has 2 open rows of one class.
 
 ## Open rows by system
 
-- traffic: 29 (car 4, 10m 2, 3m 1, perf 8, check 14)
+- traffic: 28 (car 4, 10m 2, 3m 1, perf 8, check 13)
 - hud: 21 (car 1, 10m 13, 3m 2, check 5)
 - missions: 12 (car 1, 10m 5, 3m 1, check 5)
 - map screen: 8 (10m 6, check 2)
@@ -71,7 +71,7 @@ None: no system has 2 open rows of one class.
 - world/ai: 1 (check 1)
 - Yamuna: 1 (10m 1)
 
-## Open rows (142)
+## Open rows (141)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
@@ -203,7 +203,6 @@ None: no system has 2 open rows of one class.
 | R-132 | 12-10 | self | missions | - | 3m | chaser.gd | line of sight is a single ray | P2-1075 |
 | R-133 | 12-10 | self | traffic | - | perf | conflict table build | worst tick 36 to 38 ms against the 4 ms slice; ring tick 3.67 ms vs 1.79 ms on the old ring | P2-1111 |
 | R-134 | 12-10 | self | traffic | - | car | CP junctions jn1191294765, jn10922054276 | 5 moving in view vs 7 on the old ring; queues wait up to 19 s | P2-1111 |
-| R-135 | 12-10 | self | traffic | - | check | CP opposite-way side pairs s2468.2/.3, jn249782331 | still whole-stretch; 2 loops in one mid-task soak, none in the final | P2-1111 |
 | R-136 | 12-10 | self | traffic | - | car | space ring | no horns and no hazard lights for a stood body | P2-1111 |
 | R-137 | 12-10 | self | traffic | - | check | traffic_waits.gd other_way | exit room check looks only at the piece after a path; a reroute into a split path checks the second path piece, not the real exit | P2-1127 |
 | R-138 | 12-10 | self | traffic | - | check | CP soak | one body stood on a lane 20.3 s (taken out stuck), same before and after; not on a junction path | P2-1127 |
@@ -218,7 +217,7 @@ None: no system has 2 open rows of one class.
 | R-147 | 12-10 | self | verify smoke | - | check | hooks_no_debug | boot load time 9.9 to 10.9 s against the 10 s fail budget on a loaded machine; red on main too; judge in the window | P2-1129 |
 | R-148 | 12-10 | self | traffic | - | car | traffic_ring_cp old ring | a two-wheeler stood 40 s in view on s2462.6:0 (printed, not judged on the old ring) | P2-1129 |
 
-## Closed rows (6)
+## Closed rows (7)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From | Closed |
 |---|---|---|---|---|---|---|---|---|---|
@@ -228,6 +227,7 @@ None: no system has 2 open rows of one class.
 | R-054 | 12-09 | self | hud | - | car | speed | speed panel background barely shows over road in shadow | P2-1067 | 12-10 by P2-1100: speed and hint stack share one near-black backing (0.03 at 88 percent) with a light hairline; shots gp_hints_auto and gp_hints_speed_back |
 | R-063 | 12-09 | self | hud | - | car | minimap | readout pill on the top edge covers the objective blip when the blip is clamped to the top edge | P2-1068 | 12-10 by P2-1101: minimap_model.gd readout_at keeps the pill off a top-edge blip; 0 px over 300+ places (test_hud_compass) and in gp_compass |
 | R-073 | 12-09 | self | hud | - | 10m | subtitles on foot | the bottom centre subtitle covers the character's feet on foot; raise it on foot | P2-1071 | 12-10 by P2-1099: the bottom centre stack rises over the character's feet on foot (Hud.bottom_base); gp_hud_corners checks the subtitle bottom over feetY |
+| R-135 | 12-10 | self | traffic | - | check | CP opposite-way side pairs s2468.2/.3, jn249782331 | still whole-stretch; 2 loops in one mid-task soak, none in the final | P2-1111 | 12-10 by P2-1129: Quick soak, space on, 3 seeds x 60 s: CP, ITO and frame 0 overlaps, 0 loops standing, 0 dead locks, 0 no-blocker (ticks 2.80 / 4.54 / 6.36 ms at load 3.0 to 3.7) |
 
 ## Notes
 

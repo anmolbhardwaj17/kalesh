@@ -1647,7 +1647,12 @@
       "where": "CP opposite-way side pairs s2468.2/.3, jn249782331",
       "what": "still whole-stretch; 2 loops in one mid-task soak, none in the final",
       "from": "P2-1111",
-      "state": "open"
+      "state": "closed",
+      "closed": {
+        "at": "2026-12-10T17:56:35.395Z",
+        "by": "P2-1129",
+        "note": "Quick soak, space on, 3 seeds x 60 s: CP, ITO and frame 0 overlaps, 0 loops standing, 0 dead locks, 0 no-blocker (ticks 2.80 / 4.54 / 6.36 ms at load 3.0 to 3.7)"
+      }
     },
     {
       "id": "R-136",
