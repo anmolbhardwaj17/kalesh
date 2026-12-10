@@ -1156,7 +1156,12 @@
       "where": "top right stack",
       "what": "a long phone text pushes the money below the top third",
       "from": "P2-1099",
-      "state": "open"
+      "state": "closed",
+      "closed": {
+        "at": "2026-12-10T21:21:11.641Z",
+        "by": "P2-1122",
+        "note": "gp_hud_wanted all on: 0 px overlap, money ends at 269 px, phone card 167 px"
+      }
     },
     {
       "id": "R-093",

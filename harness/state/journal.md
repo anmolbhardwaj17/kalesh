@@ -3660,3 +3660,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-11 02:51 refine R-174 added from P2-1122 [10m] hud: large gap between the chips and the money (the empty reserved weapon slot)
 - 2026-12-11 02:51 refine R-175 added from P2-1122 [10m] hud: chips are a brighter red than the reference's muted red
 - 2026-12-11 02:51 refine R-176 added from P2-1122 [10m] hud: star gap a little tighter than the reference
+- 2026-12-11 02:51 refine R-092 closed by P2-1122: gp_hud_wanted all on: 0 px overlap, money ends at 269 px, phone card 167 px
