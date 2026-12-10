@@ -3500,3 +3500,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-10 18:35 refine R-123 added from P2-1109 [perf] traffic: about 10 us per stopped car, mostly scanning a piece's spans from its start; search from the body's own span
 - 2026-12-10 18:35 refine R-124 added from P2-1109 [check] traffic: a stopped car with nothing within 6 m counts noBlocker far; check 6 m against real ring stops when wired in
 - 2026-12-10 18:35 refine R-125 added from P2-1109 [check] traffic: behind a foreign body cars go one at a time as the queue moves up and their 20 s restarts; check against the soak once wired
+- 2026-12-10 18:35 [P2-1110] start (attempt 1): Traffic spawn and despawn through the space ledger: a new body claims its real size
