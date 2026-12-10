@@ -773,7 +773,12 @@
       "where": "minimap",
       "what": "readout pill on the top edge covers the objective blip when the blip is clamped to the top edge",
       "from": "P2-1068",
-      "state": "open"
+      "state": "closed",
+      "closed": {
+        "at": "2026-12-10T11:22:02.401Z",
+        "by": "P2-1101",
+        "note": "minimap_model.gd readout_at keeps the pill off a top-edge blip; 0 px over 300+ places (test_hud_compass) and in gp_compass"
+      }
     },
     {
       "id": "R-064",

@@ -3454,3 +3454,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-10 16:36 refine R-098 added from P2-1100 [check] hud: hints hide for the group cutscene but no cutscene player joins it yet
 - 2026-12-10 16:36 refine R-099 added from P2-1100 [check] harness: --dry with --changed test expects (sibling test) but gets (sibling test, last 0 s)
 - 2026-12-10 16:38 [P2-1101] start (attempt 1): Compass strip top centre with markers, the minimap fixes and the one-key HUD minimise
+- 2026-12-10 16:52 refine R-063 closed by P2-1101: minimap_model.gd readout_at keeps the pill off a top-edge blip; 0 px over 300+ places (test_hud_compass) and in gp_compass

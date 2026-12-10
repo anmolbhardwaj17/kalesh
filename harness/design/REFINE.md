@@ -2,7 +2,7 @@
 
 Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows: 99 (open 94, closed 5). Open by sev: car 18, 10m 25, 3m 9, perf 13, check 29.
+Rows: 99 (open 93, closed 6). Open by sev: car 17, 10m 25, 3m 9, perf 13, check 29.
 
 ## How to use it
 
@@ -19,7 +19,7 @@ None: no system has 2 open rows of one class.
 
 ## Open rows by system
 
-- hud: 15 (car 2, 10m 8, 3m 2, check 3)
+- hud: 14 (car 1, 10m 8, 3m 2, check 3)
 - missions: 7 (10m 2, check 5)
 - traffic: 6 (car 1, 10m 1, perf 3, check 1)
 - harness: 5 (check 5)
@@ -66,7 +66,7 @@ None: no system has 2 open rows of one class.
 - wires (Blender): 1 (10m 1)
 - Yamuna: 1 (10m 1)
 
-## Open rows (94)
+## Open rows (93)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
@@ -128,7 +128,6 @@ None: no system has 2 open rows of one class.
 | R-060 | 12-09 | self | gps | - | car | pd01 to NDLS | the interim route to the station (outside the loaded ring) leads away and doubles back on a divided road: readout grows 2.33 to 3.18 km while driving, line runs behind the arrow | P2-1068 |
 | R-061 | 12-09 | self | harness | - | check | gp_minimap_route | none of the 5 samples has a turn within 170 m, so map and chevron turn agreement is only none equals none; pick a target whose route turns | P2-1068 |
 | R-062 | 12-09 | self | gps | - | perf | reroute | reroute up to 122.9 ms under load 6 to 10, every 5 s; judge in the window | P2-1068 |
-| R-063 | 12-09 | self | hud | - | car | minimap | readout pill on the top edge covers the objective blip when the blip is clamped to the top edge | P2-1068 |
 | R-064 | 12-09 | self | render | - | check | fly_mode on main | fly_mode fails on main 5de5dd698 without any task change: 5640 console errors 'Too many instances using shader instance variables' (material_storage.cpp:2031, the instance uniform budget, see knowledge_archive rendering-and-look) and 550 to 620 ms frames while flying; makes check:merge red for any change in the fly area (seen on P2-1069) | P2-1069 |
 | R-065 | 12-09 | self | cards | - | car | pass card | the centre panel covers the auto in the freeze frame; filmi look (poster type, stamps, colour) is the look pass | P2-1069 |
 | R-066 | 12-09 | self | missions | - | check | DRV0 | its checkpoint is its last objective so it never offers Skip; the 3-fail check runs on the DRV0T drill | P2-1069 |
@@ -165,7 +164,7 @@ None: no system has 2 open rows of one class.
 | R-098 | 12-10 | self | hud | - | check | cutscene block | hints hide for the group cutscene but no cutscene player joins it yet | P2-1100 |
 | R-099 | 12-10 | self | harness | - | check | mergecheck.test.mjs | --dry with --changed test expects (sibling test) but gets (sibling test, last 0 s) | P2-1100 |
 
-## Closed rows (5)
+## Closed rows (6)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From | Closed |
 |---|---|---|---|---|---|---|---|---|---|
@@ -173,6 +172,7 @@ None: no system has 2 open rows of one class.
 | R-045 | 12-08 | self | missions | - | check | game/missions/world_adapter.gd | restore() only puts back vehicle pose and health; on-foot mode, actors and left_area come with GP-3 | P2-1065 | 12-08 by P2-1066 |
 | R-052 | 12-09 | self | hud | - | 10m | dot | white 5 px dot with no outline is faint against the sky at 10 m | P2-1067 | 12-10 by P2-1100: the usable dot has a dark outline (2 px at 1080p, 90 percent); shot gp_hints_dot_sky shows it on the sky over the auto's roof |
 | R-054 | 12-09 | self | hud | - | car | speed | speed panel background barely shows over road in shadow | P2-1067 | 12-10 by P2-1100: speed and hint stack share one near-black backing (0.03 at 88 percent) with a light hairline; shots gp_hints_auto and gp_hints_speed_back |
+| R-063 | 12-09 | self | hud | - | car | minimap | readout pill on the top edge covers the objective blip when the blip is clamped to the top edge | P2-1068 | 12-10 by P2-1101: minimap_model.gd readout_at keeps the pill off a top-edge blip; 0 px over 300+ places (test_hud_compass) and in gp_compass |
 | R-073 | 12-09 | self | hud | - | 10m | subtitles on foot | the bottom centre subtitle covers the character's feet on foot; raise it on foot | P2-1071 | 12-10 by P2-1099: the bottom centre stack rises over the character's feet on foot (Hud.bottom_base); gp_hud_corners checks the subtitle bottom over feetY |
 
 ## Notes
