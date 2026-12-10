@@ -34,6 +34,13 @@ const SHADOW_LAYERS := [[8.0, 0.18, 2.0], [5.0, 0.22, 2.0], [2.0, 0.45, 0.0]]
 ## it on sunlit road): a wide soft spread (10 and 6 px) over a tight dark edge (3 px) and a 1 px crisp rim, about 83
 ## percent black at the glyph edge. Only styles with "halo": "caption" use it; the prompt and the rest keep SHADOW_LAYERS.
 const CAPTION_HALO := [[10.0, 0.26, 2.0], [6.0, 0.30, 1.0], [3.0, 0.45, 0.0], [1.0, 0.40, 0.0]]
+## The same halo by day (P2-1125, reader 2026-12-11: the goal banner and the caption read hollow over bright sky,
+## asphalt and a yellow kerb by day; night was fine): the same four layers, darker and a little wider, about 94 percent
+## black at the glyph edge. The halo eases from CAPTION_HALO by night to this by day with day_amount (halo_at()).
+const CAPTION_HALO_DAY := [[12.0, 0.36, 2.0], [7.0, 0.42, 1.0], [3.0, 0.58, 0.0], [1.0, 0.52, 0.0]]
+## How far the day look is now (day_amount of the DayClock hour), set by the Hud each frame; text styled with the
+## caption halo takes its day strength from it. 0 (the night halo) until the Hud sets it, as in the tests.
+static var day_now := 0.0
 ## Text styles at 1080p: font role, OpenType weight, size px, capitals, letter spacing px, colour.
 const STYLES := {
 	"caption": {"font": "caption", "weight": 500, "px": 23, "upper": false, "spacing": 0, "colour": "text", "halo": "caption"},
@@ -141,7 +148,21 @@ static func apply(l: Label, name: String, k := 1.0) -> void:
 
 ## The stacked shadow layers of a style: the caption halo for "halo": "caption", else SHADOW_LAYERS. Pure.
 static func layers_of(name: String) -> Array:
-	return CAPTION_HALO if str(style(name).get("halo", "")) == "caption" else SHADOW_LAYERS
+	return halo_at(day_now) if str(style(name).get("halo", "")) == "caption" else SHADOW_LAYERS
+
+
+## The caption halo at a day amount: CAPTION_HALO at 0 (night), CAPTION_HALO_DAY at 1 (day), each layer's grow, alpha
+## and offset eased between them. Pure.
+static func halo_at(day: float) -> Array:
+	var d := clampf(day, 0.0, 1.0)
+	if d <= 0.0:
+		return CAPTION_HALO
+	var out := []
+	for i in CAPTION_HALO.size():
+		var a: Array = CAPTION_HALO[i]
+		var b: Array = CAPTION_HALO_DAY[i]
+		out.append([lerpf(float(a[0]), float(b[0]), d), lerpf(float(a[1]), float(b[1]), d), lerpf(float(a[2]), float(b[2]), d)])
+	return out
 
 
 ## The near-glyph shadow alpha the stacked layers of a style give (1 - product of (1 - alpha)). Pure.

@@ -168,3 +168,25 @@ static func _cover(img: Image) -> float:
 			if img.get_pixel(x, y).a > 0.25:
 				on += 1
 	return float(on) / float(img.get_width() * img.get_height())
+
+
+## P2-1125: the caption halo is stronger by day (reader: the banner and the caption read hollow over bright sky and
+## asphalt) and the night halo is unchanged; the halo eases between them with the day amount.
+func test_day_halo() -> void:
+	var night := Style.halo_at(0.0)
+	var day := Style.halo_at(1.0)
+	t.ok(night == Style.CAPTION_HALO, "by night the caption halo is CAPTION_HALO")
+	t.ok(day.size() == Style.CAPTION_HALO.size(), "by day the same %d layers" % day.size())
+	var keep_n := 1.0
+	var keep_d := 1.0
+	for i in day.size():
+		keep_n *= 1.0 - float(night[i][1])
+		keep_d *= 1.0 - float(day[i][1])
+	t.ok(1.0 - keep_d >= 0.92 and 1.0 - keep_d > 1.0 - keep_n, "the day halo is darker at the glyph edge (%.3f against %.3f)" % [1.0 - keep_d, 1.0 - keep_n])
+	var mid := Style.halo_at(0.5)
+	t.ok(float(mid[0][1]) > float(night[0][1]) and float(mid[0][1]) < float(day[0][1]), "dusk sits between (%.3f)" % float(mid[0][1]))
+	var was := Style.day_now
+	Style.day_now = 1.0
+	t.ok(Style.layers_of("banner") == day and Style.layers_of("caption") == day, "the banner and the caption take the day halo by day")
+	t.ok(Style.layers_of("prompt") == Style.SHADOW_LAYERS, "the prompt keeps the kit's shadow")
+	Style.day_now = was

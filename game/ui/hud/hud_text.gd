@@ -15,6 +15,9 @@ const Words := preload("res://ui/hud/hud_words.gd")
 const VITALS_BAR_H := 5.0
 const TRACK := Color(0.0, 0.0, 0.0, 0.42)
 const FILL := Color(0.96, 0.96, 0.95, 1.0)
+## The clear room between the compass (its markers' distance texts) and the goal banner's title, px at 1080p beyond
+## the HUD gap (P2-1125, reader 2026-12-11: the "40 m" sat almost on the title).
+const BANNER_ROOM := 18.0
 ## The tracker goal wraps past this width (px at 1080p).
 const GOAL_MAX_W := 520.0
 ## The groups whose panels must stay 0 (hud('info').look.greyPanels counts them).
@@ -23,7 +26,7 @@ const NO_PANEL := ["tracker", "timer", "money", "speed", "hints"]
 
 ## Styles a label with a kit style at scale k, once per style and scale (a LabelSettings each change, not each frame).
 static func use(l: Label, style: String, k: float) -> void:
-	var key := "%s@%.3f" % [style, k]
+	var key := "%s@%.3f@%.1f" % [style, k, Style.day_now]
 	if str(l.get_meta("kit", "")) == key:
 		return
 	Style.apply(l, style, k)
@@ -47,7 +50,8 @@ static func bare(p: PanelContainer) -> void:
 ## Top left: the tracker (title and goal), the timer under it, the vitals under them, through h.motion.
 static func top_left(h: CanvasLayer, mx: float, my: float, gap: float) -> void:
 	var k: float = h.k
-	var obj_on: bool = h.model.tracker_visible()
+	# one goal text at a time (P2-1125, decisions.md 2026-12-11): the tracker comes back only once the banner is gone
+	var obj_on: bool = h.model.tracker_visible() and h.motion.alpha("banner") <= 0.0
 	h.motion.want("objective", obj_on, obj_on)
 	if obj_on:
 		bare(h._tracker)
@@ -114,7 +118,8 @@ static func _vitals(h: CanvasLayer, mx: float, y: float) -> void:
 ## Top centre: the goal banner under the compass slot.
 static func banner(h: CanvasLayer, gap: float) -> void:
 	var k: float = h.k
-	var ban_on: bool = h.model.banner_visible()
+	# a new goal waits for the tracker's exit (one goal text at a time, P2-1125)
+	var ban_on: bool = h.model.banner_visible() and h.motion.alpha("objective") <= 0.0
 	h.motion.want("banner", ban_on, ban_on)
 	if ban_on:
 		bare(h._banner)
@@ -126,7 +131,10 @@ static func banner(h: CanvasLayer, gap: float) -> void:
 		h._banner.size = Vector2.ZERO
 		h._banner.size = h._banner.get_combined_minimum_size()
 	var sc: Vector2 = h.screen
-	h._apply("banner", h._banner, Vector2((sc.x - h._banner.size.x) * 0.5, (h.slots.compass as Rect2).end.y + gap))
+	var under: float = (h.slots.compass as Rect2).end.y
+	h._apply("banner", h._banner, Vector2((sc.x - h._banner.size.x) * 0.5, under + gap + BANNER_ROOM * k))
+	# its slide in from the top edge (slidePx, more than the gap) never reaches up into the compass (P2-1125)
+	h._banner.position.y = maxf(h._banner.position.y, under)
 
 
 ## The money's words and size (top right; hud_wanted.gd top_right() places it): the balance in the kit's numerals and
