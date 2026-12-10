@@ -3635,3 +3635,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-11 01:51 order set: P2-1131, P2-1135, P2-1133, P2-1134, P2-1132, P2-1113, P2-1086
 - 2026-12-11 01:51 [P2-1134] edited: desc
 - 2026-12-11 01:51 [P2-1134] edited: desc+
+- 2026-12-11 01:52 [P2-1131] start (attempt 3): Space ring junction runs: a reservation over short lanes and an early grant behind a clearing leader (merge from the branch)
