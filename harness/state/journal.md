@@ -3568,3 +3568,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-10 22:59 [P2-1116] start (attempt 1): HUD look kit: OFL fonts, text styles with a soft shadow, our own SVG icons and the side by side sheet tool
 - 2026-12-10 22:59 added 4 tasks: P2-1129, P2-1130, P2-1131, P2-1132
 - 2026-12-10 22:59 [P2-1113] deps now: P2-1132
+- 2026-12-10 22:59 [P2-1086] deps now: P2-1085, P2-1094, P2-1132
