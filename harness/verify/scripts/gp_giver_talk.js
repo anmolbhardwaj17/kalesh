@@ -55,13 +55,39 @@ const e = elder.pos;
 const dx = me[0] - e[0];
 const dz = me[2] - e[2];
 const dl = Math.hypot(dx, dz) || 1;
-const to = [e[0] + (dx / dl) * 1.8, me[1], e[2] + (dz / dl) * 1.8];
-out.walk = { from: me, to, elder: e, distM: +dl.toFixed(2) };
-await S.walk([me, to], { gait: 'walk', label: 'walk to the elder', maxOffM: 2.5 });
+// The elder stands on the east footpath between the Red Fort fence plinth and the rank's kerb barrier. The player
+// leaves the auto on the road side, goes round its back, through the gap in the kerb barrier (world 1334.0, -4185.7,
+// on the signed map) and stops on the footpath just north of the elder, inside the ring. look_right (a real key) then
+// turns the view so the elder shows beside the player.
+const a0 = out.start.auto;
+const gap = [1334.0, me[1], -4185.7];
+const stop = [1335.0, me[1], -4185.1];
+const a = a0;
+const sx = gap[0] - me[0];
+const sz = gap[2] - me[2];
+const sl2 = sx * sx + sz * sz || 1;
+const u = Math.max(0, Math.min(1, ((a[0] - me[0]) * sx + (a[2] - me[2]) * sz) / sl2));
+const cx = me[0] + sx * u;
+const cz = me[2] + sz * u;
+let nx = cx - a[0];
+let nz = cz - a[2];
+let nl = Math.hypot(nx, nz);
+if (nl < 0.3) { nx = -sz; nz = sx; nl = Math.hypot(nx, nz) || 1; }
+const path = [me];
+if (Math.hypot(cx - a[0], cz - a[2]) < 2.4) path.push([a[0] + (nx / nl) * 3.0, me[1], a[2] + (nz / nl) * 3.0]);
+path.push(gap, stop);
+const to = stop;
+out.walk = { from: me, to, elder: e, auto: a, path, distM: +dl.toFixed(2) };
+await S.walk(path, { gait: 'walk', label: 'walk to the elder', maxOffM: 2.5 });
 await S.waitSim(0.5);
 g = await giv((x) => x.inRing === 'DRV0', { sim: 3, label: 'the player is in the elder\'s ring' });
+await S.press('look_right', 1, 0.5);
+await S.waitSim(0.2);
 h = await D.hud('info');
 for (let k = 0; k < 30 && !h.elements.prompt.visible; k++) { await S.frames(1); h = await D.hud('info'); }
+const drawn = g.givers.find((x) => x.mission === 'DRV0');
+out.drawn = drawn && { pos: drawn.pos, drawn: drawn.drawn, level: drawn.level };
+if (!(drawn && drawn.level >= 0 && Math.hypot(drawn.drawn[0] - drawn.pos[0], drawn.drawn[2] - drawn.pos[2]) < 0.3 && Math.abs(drawn.drawn[1] - drawn.pos[1]) < 0.5)) problems.push(`the elder's body is not drawn at his place (${JSON.stringify(out.drawn)})`);
 out.ring = { inRing: g.inRing, prompt: h.elements.prompt.text, promptValue: h.elements.prompt.value, player: st().player.pos };
 if (!/^E Talk/.test(h.elements.prompt.text)) problems.push(`the prompt in the ring reads "${h.elements.prompt.text}" (want E Talk)`);
 await S.shot('gp_giver_ring');
@@ -75,8 +101,15 @@ out.talking = { subtitle: subs.id, speaker: subs.speaker, rows: subs.rows && sub
 if (!subs.visible) problems.push('no subtitle while the elder talks');
 await S.shot('gp_giver_talking');
 await S.until(() => D.events().slice(ev0).some((x) => x.type === 'mission:start'), { sim: 32, label: 'DRV0 starts after the talk' });
+// the start card (2 s of real time, so it is caught and shot at once, as gp_cards_drv0.js does)
+let card = null;
+try {
+  await S.until(() => { const c = st().mission && st().mission.card; return c && c.kind === 'start' && c.visible; }, { sim: 1.0, label: 'the start card' });
+  card = st().mission.card;
+  await S.shot('gp_giver_start');
+} catch (err) { card = st().mission && st().mission.card; }
 const evs = D.events().slice(ev0);
-const lines = evs.filter((x) => x.type === 'dialogue:line').map((x) => ({ id: x.data.id, t: +x.t.toFixed(3) }));
+const lines = evs.filter((x) => x.type === 'dialogue:line' && String(x.data.id).startsWith('giv_')).map((x) => ({ id: x.data.id, t: +x.t.toFixed(3) }));
 const ends = evs.filter((x) => x.type === 'dialogue:end');
 const startEv = evs.find((x) => x.type === 'mission:start');
 const lastEnd = ends.filter((x) => x.t <= startEv.t + 1e-6).pop();
@@ -86,11 +119,8 @@ const want = ['giv_elder_010', 'giv_elder_020', 'giv_elder_030', 'giv_elder_040'
 if (JSON.stringify(lines.map((x) => x.id)) !== JSON.stringify(want)) problems.push(`the giver lines played ${JSON.stringify(lines.map((x) => x.id))}`);
 if (!lastEnd || !(startEv.t - lastEnd.t <= 1.0)) problems.push(`DRV0 started ${out.talk.gapS} s after the last line (want within 1 s)`);
 if (st().mission == null || st().mission.id !== 'DRV0') problems.push(`the mission is ${JSON.stringify(st().mission && st().mission.id)} (want DRV0)`);
-await S.frames(3);
-const card = st().mission && st().mission.card;
 out.card = card && { kind: card.kind, visible: card.visible, title: card.title };
 if (!(card && card.visible && card.kind === 'start')) problems.push(`no start card after the talk (${JSON.stringify(out.card)})`);
-await S.shot('gp_giver_start');
 g = await D.hud('givers');
 out.after = { offers: g.offers, givers: g.givers.length, markers: g.markers };
 if (g.markers.length !== 0) problems.push(`giver markers still show during the mission (${JSON.stringify(g.markers)})`);

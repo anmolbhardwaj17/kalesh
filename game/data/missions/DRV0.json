@@ -4,7 +4,7 @@
   "lead": "driver",
   "name": "mission_drv0",
   "hook": "hook_drv0",
-  "giver": {"kind": "talk", "who": "elder", "place": {"block": "centre", "x": 716.0, "z": -4650.0}, "heading": 270, "lines": {"set": "givers", "ids": ["giv_elder_010", "giv_elder_020", "giv_elder_030", "giv_elder_040", "giv_elder_050"]}},
+  "giver": {"kind": "talk", "who": "elder", "place": {"block": "centre", "x": 713.7, "z": -4650.6}, "heading": 270, "lines": {"set": "givers", "ids": ["giv_elder_010", "giv_elder_020", "giv_elder_030", "giv_elder_040", "giv_elder_050"]}},
   "start": {"pin": "pd01_auto_stand", "vehicle": "auto", "hour": 15.0},
   "area": {"block": "centre", "x": 735, "z": -4500, "r": 600},
   "actors": [

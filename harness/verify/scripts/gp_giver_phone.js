@@ -16,15 +16,16 @@ const key = (k) => D.fly('key', { key: k });
 const problems = [];
 const out = {};
 async function routeOf(objective) {
-  await S.until(() => ms().objective === objective && ms().route && ms().route.on && ms().route.points > 1, { sim: 1.5, label: `the GPS route of objective ${objective + 1}` });
+  await S.until(() => ms() && ms().objective === objective && ms().route && ms().route.on && ms().route.points > 1, { sim: 1.5, label: `the GPS route of objective ${objective + 1}` });
   return (await D.gps('info')).route.points;
 }
 const r = await D.mission('start', 'DRV0');
 if (!r || r.id !== 'DRV0') return S.failed(`mission('start', 'DRV0') gave ${JSON.stringify(r)}`);
+await S.until(() => ms() && ms().goal !== '', { sim: 5, label: 'the goal is set' });
 await S.drive(await routeOf(0), { kmh: 28, minKmh: 10, maxOffM: 8, stuckS: 8, stop: false, label: 'DRV0 to the first marker' });
-await S.until(() => ms().objective === 1, { sim: 8, label: 'the first objective completes' });
+await S.until(() => ms() && ms().objective === 1, { sim: 8, label: 'the first objective completes' });
 await S.drive(await routeOf(1), { kmh: 28, minKmh: 10, maxOffM: 8, stuckS: 8, label: 'DRV0 to the drop zone' });
-await S.until(() => ms().done, { sim: 6, label: 'DRV0 passes' });
+await S.until(() => ms() && ms().done, { sim: 6, label: 'DRV0 passes' });
 const tDone = D.events().filter((e) => e.type === 'mission:done').pop();
 // the pass card: no text card under it
 let g;

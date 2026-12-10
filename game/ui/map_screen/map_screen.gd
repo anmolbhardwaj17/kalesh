@@ -485,7 +485,7 @@ func _passed() -> Dictionary:
 	return s.data.shared.missions if s != null and not s.data.is_empty() else {}
 
 
-## The lead from the save, and the giver markers of that lead resolved through the world frame and the pins.
+## The lead (the Givers autoload's playing lead, else the save's), and the giver markers of that lead resolved through the world frame and the pins.
 func _read_lead() -> void:
 	var s := _save()
 	lead = str(s.data.get("lead", "driver")) if s != null and not s.data.is_empty() else "driver"
@@ -496,6 +496,7 @@ func _read_lead() -> void:
 	# P2-1073: the offered talk givers of the lead (autoload Givers); the mission files only without it
 	var gv := get_node_or_null("/root/Givers")
 	if gv != null:
+		lead = str(gv.lead)
 		for m: Dictionary in gv.markers(lead):
 			list.append({"id": m.id, "lead": m.lead, "at": m.at})
 		givers = Model.group_markers(list)

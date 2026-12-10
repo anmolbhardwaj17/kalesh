@@ -81,11 +81,33 @@ func _ready() -> void:
 	add_child(_standin)
 
 
-## The ground under the giver: a ray down from above the player's height, skipping vehicles and people.
-func _physics_process(_delta: float) -> void:
-	# tried every 6th physics frame for about a minute (the tile's colliders may come after the giver)
+func _enter_tree() -> void:
+	var clock := get_node_or_null("/root/SimClock")
+	if clock != null and not clock.sim_tick.is_connected(_ground_step):
+		clock.sim_tick.connect(_ground_step)
+
+
+func _exit_tree() -> void:
+	var clock := get_node_or_null("/root/SimClock")
+	if clock != null and clock.sim_tick.is_connected(_ground_step):
+		clock.sim_tick.disconnect(_ground_step)
+
+
+## The ground under the giver on the sim tick: the city's ground query, else a ray down from above the player's
+## height, skipping vehicles and people.
+func _ground_step(_dt: float) -> void:
+	# tried every 6th sim tick for about a minute (the tile's colliders may come after the giver)
 	_tries += 1
 	if grounded or _tries % 6 != 0 or _tries > 3600:
+		return
+	# the city's own ground query first: tiles stand at their real height (origin y), so a ray from the y the giver was
+	# made at (the player's, maybe before the spawn) can miss the ground altogether
+	var city := get_tree().get_first_node_in_group("world_stream")
+	if city != null and city.has_method("ground_at"):
+		var g: Dictionary = city.ground_at(position.x, position.z, NAN, false, true)
+		if bool(g.get("hit", false)):
+			position.y = float(g.y)
+			grounded = true
 		return
 	var space := get_world_3d().direct_space_state
 	var from := Vector3(position.x, position.y + 30.0, position.z)
@@ -131,8 +153,11 @@ func _load_step(delta: float) -> void:
 		crowd.name = "GiverBody"
 		crowd.only = [ROW]
 		crowd.own_files = true
-		add_child(crowd)
+		# top level at the world origin: the bodies are placed in world space (crowd.place), and a top_level switched on
+		# inside the tree keeps the giver's own transform, which put the elder at twice his place
 		crowd.top_level = true
+		add_child(crowd)
+		crowd.global_transform = Transform3D.IDENTITY
 		if not crowd.setup_begin(2, AABB(Vector3(-60000, -500, -60000), Vector3(120000, 1500, 120000))):
 			error = str(crowd.error)
 			return
@@ -172,4 +197,12 @@ func info() -> Dictionary:
 	var p := global_position
 	return {"mission": mission, "who": who, "name": shown_name, "pos": [snappedf(p.x, 0.01), snappedf(p.y, 0.01), snappedf(p.z, 0.01)],
 		"grounded": grounded, "body": body_kind, "error": error, "talking": talking, "ringR": Model.RING_R,
-		"clip": _clip}
+		"clip": _clip, "drawn": [snappedf(_drawn().x, 0.01), snappedf(_drawn().y, 0.01), snappedf(_drawn().z, 0.01)],
+		"level": crowd.level_of(person) if crowd != null and person >= 0 else -1}
+
+
+## Where the crowd body is drawn in the world (its feet), or the giver's place before it is ready.
+func _drawn() -> Vector3:
+	if crowd == null or person < 0:
+		return global_position
+	return crowd.global_transform * crowd.transform_of(person).origin

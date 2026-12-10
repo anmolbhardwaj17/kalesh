@@ -19,6 +19,7 @@ const Model := preload("res://missions/givers_model.gd")
 ## The giver body script loads at the first giver (it preloads the crowd body code and shaders: kept off the boot).
 const BODY := "res://missions/giver_body.gd"
 const WorldAdapter := preload("res://missions/world_adapter.gd")
+const Save := preload("res://core/save.gd")
 const PhoneCard := preload("res://ui/hud/phone_card.gd")
 const Words := preload("res://ui/hud/hud_words.gd")
 const DIR := "res://data/missions/"
@@ -85,7 +86,7 @@ func _tick(dt: float) -> void:
 	var sg := get_node_or_null("/root/SaveGame")
 	var save: RefCounted = sg.save if sg != null else null
 	var has_save: bool = save != null and not (save.data as Dictionary).is_empty()
-	lead = str(save.data.get("lead", "driver")) if has_save else "driver"
+	lead = playing_lead(str(save.data.get("lead", "driver")) if has_save else "driver")
 	var passed: Dictionary = save.data.shared.missions if has_save else {}
 	offered = Model.offers(missions, lead, passed, _running())
 	if not active:
@@ -173,6 +174,18 @@ func _start(id: String, via: String) -> void:
 	if not bool(r.get("ok", false)):
 		push_warning("givers: %s could not start %s: %s" % [via, id, r.get("error", "")])
 	_emit("giver:start", {"mission": id, "via": via, "ok": last_start.ok})
+
+
+## The lead the player plays now: the look of the character in the scene (as save_service.gd _capture reads it, so
+## a --lead=meera run is the cop before the first autosave), else `fallback` (the save's lead).
+func playing_lead(fallback: String) -> String:
+	var pm := get_tree().get_first_node_in_group("player_mode")
+	var who: Variant = pm.get("character") if pm != null else null
+	if who is Object and is_instance_valid(who) and "look" in (who as Object):
+		var l := Save.lead_id(str((who as Object).get("look")))
+		if l != "":
+			return l
+	return fallback
 
 
 ## Talk givers of offered missions stand in the scene; the others go.
