@@ -1129,7 +1129,12 @@
       "where": "start card",
       "what": "subtitle top at two thirds of the height can overlap the mission start card at 77 percent",
       "from": "P2-1099",
-      "state": "open"
+      "state": "closed",
+      "closed": {
+        "at": "2026-12-10T18:29:17.766Z",
+        "by": "P2-1117",
+        "note": "gp_captions shots: no Devanagari row, 0 px over the shins, 0 px overlap with the start card"
+      }
     },
     {
       "id": "R-092",
