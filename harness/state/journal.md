@@ -3475,3 +3475,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-10 17:17 refine R-110 added from P2-1102 [10m] map screen: a waypoint a few hundred metres off hides under the player arrow and giver pin
 - 2026-12-10 17:17 refine R-111 added from P2-1102 [10m] map screen: Set route and Remove read as plain text with no button frame
 - 2026-12-10 17:17 refine R-112 added from P2-1102 [check] hud: during the 160 ms hint fade while typing a name a line may show an action name in place of its key
+- 2026-12-10 17:19 [P2-1074] start (attempt 1): Passenger actor: hail, board the auto, ride, react and get off
