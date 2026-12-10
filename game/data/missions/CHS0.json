@@ -1,0 +1,20 @@
+{
+  "id": "CHS0",
+  "_note": "P2-1075 (GAMEPLAY_TRACK.md GP-12): the chaser test at Connaught Place. Plain world metres (block \"\": x east, z south). From the CP auto stand on Janpath (spawn pin cp_auto_stand, world about -359.6, -1300.1, facing north) a dark car (a hunt chaser, capped at 35 km/h in CP traffic: an auto at full pace just outruns it) starts about 120 m south on Janpath, northbound. Parked, the player is caught (within 10 m for 8 s: 'They got you'); the escape is about 600 m north up Janpath and west round the CP blocks (the lane graph there has no service lanes a vehicle may use, only the secondary and tertiary roads) until the car loses the auto (no line of sight and over 150 m for 10 s). Not a story milestone.",
+  "lead": "driver",
+  "name": "mission_chs0",
+  "giver": {"kind": "phone", "who": "test"},
+  "start": {"pin": "cp_auto_stand", "vehicle": "auto", "hour": 15.0},
+  "area": {"block": "", "x": -420, "z": -1450, "r": 900},
+  "actors": [
+    {"id": "dark_car", "kind": "chaser", "vehicle": "car", "mode": "hunt", "top_kmh": 35, "at": {"block": "", "x": -366.4, "z": -1180.0, "h": 3}}
+  ],
+  "objectives": [
+    {"id": "lose", "kind": "lose", "actor": "dark_car", "goal": "goal_chs0_lose", "expected_s": 60,
+     "fails": [{"when": "chaser_caught", "reason": "fail_chs_caught"}, {"when": "vehicle_wrecked", "reason": "fail_chs_wrecked"}]}
+  ],
+  "checkpoints": [],
+  "fails": [{"when": "left_area", "reason": "fail_chs_left"}],
+  "rewards": {"money": {"driver": 60}, "flag": "chs0_done"},
+  "score": {"kind": "time", "medals": {"gold": 45, "silver": 60, "bronze": 80}}
+}

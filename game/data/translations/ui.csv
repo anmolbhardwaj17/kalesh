@@ -170,3 +170,10 @@ goal_psg1_on,Drive on to the drop zone
 fail_psg_wrecked,The auto is wrecked
 fail_psg_thrown,The passengers were thrown out
 fail_psg_left,You left the area
+mission_chs0,Chase test
+goal_chs0_lose,Lose the dark car
+fail_chs_caught,They got you
+fail_chs_wrecked,The auto is wrecked
+fail_chs_left,You left the area
+mission_chs1,Police jeep cameo test
+goal_chs1_drive,"Drive on, the police are behind you"
