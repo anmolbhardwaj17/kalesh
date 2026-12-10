@@ -35,6 +35,17 @@ func _body(id: int, kind: String, route: Array, short: float, v: float, lanes: R
 		"passed": INF, "in_at": INF}
 
 
+## (P2-1131) True when what body o lacks of its reservation up to route metre end_u (its front on) is held only by
+## bodies ahead of it on its own way that already own the room to drive wholly past end_u (Junction._clearing): a
+## follower granted behind a clearing leader. True when it owns all of it.
+static func _lacks_only_clearing(J: RefCounted, o: Variant, end_u: float) -> bool:
+	var b: Dictionary = J.sp.bodies[o]
+	if float(b.front) >= end_u - 1e-3:
+		return true
+	var clear: Dictionary = J._clearing(o, b, end_u)
+	return not clear.is_empty() and not J.sp.blocker(o, J.sp.route_spans(b, float(b.front), end_u), float(b.hw), {}, clear).has("by")
+
+
 ## Puts the cast into the ledger. False when a body could not be put down.
 func _enter(sp: RefCounted, cast: Array) -> bool:
 	for a: Dictionary in cast:
@@ -154,7 +165,8 @@ func test_three_crossing_paths_each_pass() -> void:
 
 
 ## Acceptance 2a: two paths merging into one lane whose first 15 m are full (three standing cars): no body enters either
-## path, nor holds any of it, until the exit has room for its whole length and the gap; each enters owning that room.
+## path, nor holds any of it, until the exit has room for its whole length and the gap; each enters owning that room,
+## or (P2-1131) behind a body driving away on the exit that already owns the room to clear it.
 ## The first to come (the car on M2) goes first.
 func test_merge_waits_for_exit_room() -> void:
 	var lanes: RefCounted = SpaceTest.new()._sites()
@@ -202,7 +214,8 @@ func test_merge_waits_for_exit_room() -> void:
 				for x: Array in sp.on("L"):
 					if Space.same(x[2], a.id) and float(x[0]) <= got + 1e-4:
 						got = maxf(got, float(x[1]))
-				if got < need - 1e-3:
+				var bl: Dictionary = sp.bodies[a.id]
+				if got < need - 1e-3 and not _lacks_only_clearing(J, a.id, (bl.off as PackedFloat32Array)[(bl.route as PackedStringArray).find("L")] + need):
 					room_bad += 1
 		if cast.all(func(a: Dictionary) -> bool: return not is_inf(float(a.passed))):
 			break
@@ -375,7 +388,7 @@ func test_split_path_is_reserved_whole() -> void:
 			var k := (b.route as PackedStringArray).find("SE")
 			var need: float = (b.off as PackedFloat32Array)[k] + 2.0 * (float(a.hl) + Space.E_M) + Junction.GAP_M if k >= 0 else INF
 			grants.append("%s@%.2f paths %s front %.2f need %.2f" % [a.kind, now, J.held[g].get("paths", [J.held[g].path]), float(b.front), need])
-			if float(b.front) < need - 1e-3:
+			if float(b.front) < need - 1e-3 and not _lacks_only_clearing(J, g, need):
 				room_bad += 1
 		if not sp.violations().is_empty():
 			bad += 1

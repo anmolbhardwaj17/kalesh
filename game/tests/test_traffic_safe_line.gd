@@ -310,3 +310,67 @@ func test_the_route_reaches_past_stub_lanes_to_the_next_path() -> void:
 	t.ok(bool(sp.enter(1, PackedStringArray(["F1", "P1", "S1", "S2", "P2", "E1"]), 20.0, car[0], car[1]).ok), "a car on F1")
 	var k := 1
 	t.ok(J.last_path(sp.bodies[1], k) == 4, "the reservation of P1 runs through S1, S2 and P2 (last path index %d)" % J.last_path(sp.bodies[1], k))
+
+
+## (P2-1131) Shape C with a queue: three bodies the same way through the run (F1 -> P1 -> S1 -> S2 -> P2 -> E1) and a
+## car on P3 across the stubs asking after the second. A body behind a leader of its own way is granted its whole
+## run while that leader is still inside it, once the leader owns the room to drive wholly out of the follower's
+## reservation (the frame f:jf4962/63 granted one whole run at a time, about 8 s each, and a crossing request four
+## deep stood 25.6 s). Before P2-1131 the second run was granted only when the first body's rear was past its exit room.
+## Every tick W, L and C hold; every body through in 30 s. Bodies claim ahead as the ring does (_tick_ring).
+func test_a_run_follows_its_leader_while_the_leader_clears() -> void:
+	var lanes := stub_run()
+	var run := ["F1", "P1", "S1", "S2", "P2", "E1"]
+	var kinds := [["car", "car", "car"], ["auto", "two_wheeler", "car"], ["two_wheeler", "car", "auto"], ["car", "auto", "two_wheeler"]]
+	var early := 0
+	var bad_seeds := 0
+	var slow := 0
+	for seed in kinds.size():
+		var sp: RefCounted = Space.new(lanes)
+		var J: RefCounted = Junction.new(sp)
+		var drv: RefCounted = JTest.new()
+		var ks: Array = kinds[seed]
+		var cast := [drv._body(1, ks[0], run, 1.0, 0.0, lanes), drv._body(2, ks[1], run, 8.0, 0.0, lanes),
+			drv._body(4, ks[2], run, 15.0, 0.0, lanes), drv._body(3, "car", ["F3", "P3", "E3"], 55.0, 0.0, lanes)]
+		var ok: bool = drv._enter(sp, cast)
+		var granted := {}
+		var lead_rear := INF
+		var w_ticks := 0
+		var bad := 0
+		var now := 0.0
+		while now < 30.0 and cast.any(func(a: Dictionary) -> bool: return sp.bodies.has(a.id)):
+			now += JTest.DT
+			for o: Variant in _tick_ring(drv, J, cast, now):
+				granted[o] = now
+				if int(o) == 2 and sp.bodies.has(1):
+					var b1: Dictionary = sp.bodies[1]
+					lead_rear = float(b1.u) - float(b1.hl) - ((b1.off as PackedFloat32Array)[(b1.route as PackedStringArray).find("E1")] if (b1.route as PackedStringArray).has("E1") else 0.0)
+			if not w_breaks(J).is_empty():
+				w_ticks += 1
+			if not sp.violations().is_empty():
+				bad += 1
+		var passed: int = cast.filter(func(a: Dictionary) -> bool: return not sp.bodies.has(a.id)).size()
+		# the second body granted while the first one's rear is still short of the exit lane E1 (inside the run)
+		var is_early := granted.has(2) and lead_rear < 0.0
+		print("    run queue seed %d %s: put %s, grants %s (follows %d), leader's rear %.2f m past E1's start at the second grant, W broken %d ticks, %d ticks L or C broken, passed %d of 4 by %.1f s" % [
+			seed, ks, ok, granted, int(J.stats.follow), lead_rear, w_ticks, bad, passed, now])
+		early += 1 if is_early else 0
+		bad_seeds += 1 if w_ticks > 0 or bad > 0 or not ok else 0
+		slow += 1 if passed < 4 else 0
+	t.ok(early == kinds.size(), "a run behind a leader of its own way is granted while the leader is still inside it (%d of %d seeds)" % [early, kinds.size()])
+	t.ok(bad_seeds == 0, "a run queue: invariants W, L and C every tick (%d of %d seeds broke one)" % [bad_seeds, kinds.size()])
+	t.ok(slow == 0, "a run queue: every body through in 30 s (%d of %d seeds did not)" % [slow, kinds.size()])
+
+
+## One tick of test_traffic_junction.gd's driver, each body asking as far ahead as the live ring does
+## (traffic_space_ring.gd think: the gap, a time gap at its cruise speed and its stopping distance past its front).
+func _tick_ring(drv: RefCounted, J: RefCounted, cast: Array, now: float) -> Array:
+	var sp: RefCounted = J.sp
+	for a: Dictionary in cast:
+		if not sp.bodies.has(a.id):
+			continue
+		var b: Dictionary = sp.bodies[a.id]
+		var v := float(a.v)
+		J.reach(a.id, float(b.u) + float(a.hl) + Space.E_M + Junction.GAP_M + maxf(2.0, float(a.vmax) * 1.1 + 2.0) + v * v / (2.0 * float(a.dec)) + v * JTest.DT + 1.0, now)
+	# then the driver's own tick: its asks keep the claims above (reach never takes a claim back)
+	return drv._tick(J, cast, now)
