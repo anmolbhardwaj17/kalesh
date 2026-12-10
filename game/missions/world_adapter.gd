@@ -19,6 +19,8 @@ const PassengerModel := preload("res://missions/actors/passenger_model.gd")
 ## The passenger group node loads with the first group (it preloads the crowd body code: kept off the boot).
 const PASSENGER := "res://missions/actors/passenger.gd"
 const PASSENGER_DATA := "res://data/passengers.json"
+## The chaser node loads with the first chaser (P2-1075).
+const CHASER := "res://missions/actors/chaser.gd"
 const OWNED := "mission_owned"
 
 var tree: SceneTree
@@ -128,8 +130,12 @@ func vehicle_health() -> float:
 ## Actor objectives (P2-1074): board is done when every person of the objective's passengers (`actor`, else every
 ## group) sits in the auto; drop_off (the core asks only once the auto stopped in its marker) tells the group it is at
 ## the drop and is done once all of them are out of the auto (they walk away by themselves). escape, lose and talk
-## come with their actors in later tasks: not done yet.
+## come with their actors in later tasks: not done yet. P2-1075: lose and escape are done once every chaser the
+## objective names (`actor`, else all of the mission's) is lost, or has turned off and gone (a cameo).
 func check(kind: String, o: Dictionary) -> bool:
+	if kind in ["lose", "escape"]:
+		var cs := _of_group(o, "mission_chasers")
+		return not cs.is_empty() and cs.all(func(c: Node) -> bool: return c.model.state in ["lost", "off"])
 	var gs := _groups_of(o)
 	if gs.is_empty():
 		return false
@@ -151,18 +157,31 @@ func failing(when: String, _o: Dictionary) -> bool:
 			var n: Variant = actors[id]
 			if n is Node and is_instance_valid(n) and (n as Node).is_in_group("mission_passengers") and n.model.state == "thrown":
 				return true
+	# P2-1075: chaser_caught (M02's 'They got you') holds once a chaser of the mission caught the player
+	if when == "chaser_caught":
+		return _of_group({}, "mission_chasers").any(func(c: Node) -> bool: return c.model.state == "caught")
 	return false
 
 
 ## The passenger groups an objective names (`actor`), else all of the mission's.
 func _groups_of(o: Dictionary) -> Array:
+	return _of_group(o, "mission_passengers")
+
+
+## The mission's actors in `group` that the objective names (`actor`), else all of them.
+func _of_group(o: Dictionary, group: String) -> Array:
 	var out := []
 	var want := str(o.get("actor", ""))
 	for id: String in actors:
 		var n: Variant = actors[id]
-		if n is Node and is_instance_valid(n) and (n as Node).is_in_group("mission_passengers") and (want == "" or want == id):
+		if n is Node and is_instance_valid(n) and (n as Node).is_in_group(group) and (want == "" or want == id):
 			out.append(n)
 	return out
+
+
+## The chasers of the running mission, info() each (state().mission.chasers, P2-1075).
+func chaser_info() -> Array:
+	return _of_group({}, "mission_chasers").map(func(c: Node) -> Dictionary: return c.info())
 
 
 ## The passenger groups of the running mission, info() each (state().mission.passengers).
@@ -190,7 +209,7 @@ static func passenger_groups() -> Dictionary:
 func spawn_actors(list: Array) -> int:
 	clear_actors()
 	for a: Variant in list:
-		if a is Dictionary and str(a.get("kind", "")) in ["vehicle", "passengers"]:
+		if a is Dictionary and str(a.get("kind", "")) in ["vehicle", "passengers", "chaser"]:
 			_actor_data[str(a.id)] = a
 			_spawn_actor(a)
 	return actors.size()
@@ -221,6 +240,8 @@ func owned_nodes() -> int:
 func _spawn_actor(a: Dictionary) -> Node3D:
 	if str(a.get("kind", "")) == "passengers":
 		return _spawn_passengers(a)
+	if str(a.get("kind", "")) == "chaser":
+		return _spawn_chaser(a)
 	var scene := tree.current_scene
 	var at: Dictionary = a.at
 	var w: Variant = to_world(at)
@@ -262,6 +283,20 @@ func _spawn_passengers(a: Dictionary) -> Node3D:
 	return n
 
 
+## A chaser (chaser.gd) with its car on the lane nearest its place (P2-1075).
+func _spawn_chaser(a: Dictionary) -> Node3D:
+	var scene := tree.current_scene
+	var w: Variant = to_world(a.at)
+	if scene == null or w == null:
+		return null
+	var y := player_pos().y
+	var n: Node3D = (load(CHASER) as GDScript).new()
+	n.setup(str(a.id), a, Vector3(w.x, y if is_finite(y) else 0.0, w.y), deg_to_rad(float(a.at.get("h", 0.0))))
+	scene.add_child(n)
+	actors[str(a.id)] = n
+	return n
+
+
 # ---------------------------------------------------------------- checkpoints
 
 
@@ -288,7 +323,7 @@ func snapshot() -> Dictionary:
 	for id: String in actors:
 		var n: Variant = actors[id]
 		if n is Node3D and is_instance_valid(n):
-			acts[id] = n.snapshot() if (n as Node).is_in_group("mission_passengers") else _pose(n)
+			acts[id] = n.snapshot() if _own_state(n) else _pose(n)
 	s["actors"] = acts
 	return s
 
@@ -318,10 +353,15 @@ func restore(s: Dictionary) -> void:
 			n = _spawn_actor(_actor_data[id])
 			if n == null:
 				continue
-		if (n as Node).is_in_group("mission_passengers"):
+		if _own_state(n):
 			n.restore(acts[id])
 		else:
 			_put_back(n, acts[id])
+
+
+## An actor that keeps its own checkpoint state (passengers, chasers) rather than a vehicle pose.
+static func _own_state(n: Node) -> bool:
+	return n.is_in_group("mission_passengers") or n.is_in_group("mission_chasers")
 
 
 ## A vehicle back at a pose, stopped, with its health (vehicle_core place(): the game's own staging).
