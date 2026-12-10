@@ -11,10 +11,15 @@
 ## lat to hold). The pose bound: lat_room and yaw_room keep a drawn box inside the corridors of the spans it owns.
 ## One file per lane now; the key is (piece, file) so a wide lane can hold two later. Pure: the traffic does not call it
 ## yet. Reads the lane system (piece, near) and the conflict table kept on the pieces; changes neither.
+## (P2-1107) The same-way follow: on a shallow pair (two lines that meet the same way under about 30 degrees, Conf.SIDE_C:
+## a shallow cut, a merge, a diverge) invariant C compares spans by position along the pair (both mapped onto the axis
+## between their headings): two owners may both be in its stretches when their mapped spans keep the pair's margin
+## apart, so a body follows a same-way leader through a shallow cut as along one lane. Steeper pairs stay whole-stretch.
 extends RefCounted
 
 const Conf := preload("res://ai/traffic_conflicts.gd")
 const Habits := preload("res://ai/traffic_habits.gd")
+const Follow := preload("res://ai/traffic_follow.gd")
 
 ## A body span is widened by this a side for its pose, metres.
 const E_M := 0.3
@@ -42,6 +47,8 @@ var files := {}
 var _of := {}
 ## owner -> {route, off, u, hl, hw, rear, front}: a body on its route (route metres u from route[0]'s start).
 var bodies := {}
+## "piece|q|s0" -> the shallow pair of a conflict entry ({} when it is not one): see follow_of().
+var _fw := {}
 
 
 func _init(lanes_system: RefCounted = null) -> void:
@@ -65,7 +72,8 @@ func on(piece: String, file := 0) -> Array:
 ## The first thing in the way of `owner` taking every span of `list` ([[piece, s0, s1], ...], a fourth entry the file):
 ## {} when free, else {by, piece, s, why: "L", "C" or "foreign"}, by the order of the list and then along the piece.
 ## Also {} with `pass` {piece: lat} when the only spans in the way are foreign bodies it may pass beside (half width hw).
-func blocker(owner: Variant, list: Array, hw := -1.0) -> Dictionary:
+## (P2-1107) An owner of `follow` ahead of the list (on its piece, or along a shallow pair) is not in the way.
+func blocker(owner: Variant, list: Array, hw := -1.0, follow := {}) -> Dictionary:
 	if hw < 0.0:
 		hw = float((bodies.get(owner, {}) as Dictionary).get("hw", 0.9))
 	var passes := {}
@@ -79,7 +87,7 @@ func blocker(owner: Variant, list: Array, hw := -1.0) -> Dictionary:
 		for sp: Array in spans.get(key(pid, int(r[3]) if r.size() > 3 else 0), []):
 			if sp[0] >= s1:
 				break
-			if same(sp[2], owner) or sp[1] <= s0:
+			if same(sp[2], owner) or sp[1] <= s0 or (follow.has(sp[2]) and float(sp[0]) > s0 + 1e-4):
 				continue
 			if int(sp[3]) == FOREIGN:
 				fo.append(sp)
@@ -89,6 +97,13 @@ func blocker(owner: Variant, list: Array, hw := -1.0) -> Dictionary:
 		if check_c:
 			for c: Dictionary in Conf.of(lanes.piece(pid)):
 				if float(c.s0) >= s1 or float(c.s1) <= s0 or maxf(s0, float(c.s0)) >= hit_s:
+					continue
+				var fw := follow_of(pid, c)
+				if not fw.is_empty():
+					var fh := Follow.hit(self, owner, pid, c, fw, s0, s1, follow)
+					if not fh.is_empty() and float(fh[1]) < hit_s:
+						hit_s = fh[1]
+						hit = {"by": fh[0], "piece": pid, "s": hit_s, "why": "C", "q": str(c.q)}
 					continue
 				var by: Variant = _in_stretch(owner, str(c.q), float(c.q0), float(c.q1))
 				if by != null:
@@ -106,6 +121,11 @@ func blocker(owner: Variant, list: Array, hw := -1.0) -> Dictionary:
 		if not hit.is_empty():
 			return hit
 	return {"pass": passes} if not passes.is_empty() else {}
+
+
+## (P2-1107) The shallow pair of conflict entry c of piece pid ({} when it is not one): traffic_follow.gd.
+func follow_of(pid: String, c: Dictionary) -> Dictionary:
+	return Follow.pair(self, pid, c)
 
 
 ## The first other owner (not foreign) with a span in [q0, q1] on any file of piece q, else null.
@@ -232,6 +252,21 @@ func reach(owner: Variant, to_u: float) -> Dictionary:
 	var r := claim(owner, route_spans(b, b.front, to_u), CLAIM, float(b.hw))
 	if bool(r.ok):
 		b.front = to_u
+	return r
+
+
+## (P2-1107) Extends the body's claim toward route metres `to_u` as far as the ledger grants: all of it, else up to
+## the first thing in the way (behind a leader on its lane or along a shallow pair). The result of reach for to_u.
+func reach_most(owner: Variant, to_u: float) -> Dictionary:
+	var r := reach(owner, to_u)
+	var b: Dictionary = bodies.get(owner, {})
+	if bool(r.ok) or not r.has("piece") or b.is_empty():
+		return r
+	var k := (b.route as PackedStringArray).find(str(r.piece))
+	if k >= 0:
+		var at: float = (b.off as PackedFloat32Array)[k] + float(r.s) - 1e-4
+		if at > float(b.front) + 1e-4:
+			reach(owner, at)
 	return r
 
 
@@ -495,12 +530,28 @@ func violations() -> Array:
 					out.append("L %s %s %s" % [k, list[i][2], list[j][2]])
 	for pid: String in files:
 		for c: Dictionary in Conf.of(lanes.piece(pid)):
+			var fw := follow_of(pid, c)
+			if not fw.is_empty():
+				for sp: Array in _spans_in(pid, float(c.s0), float(c.s1)):
+					var fh := Follow.hit(self, sp[2], pid, c, {"u": fw.u, "m": float(fw.m) - 1e-3}, sp[0], sp[1], {})
+					if not fh.is_empty():
+						out.append("C %s %s %s %s" % [pid, c.q, sp[2], fh[0]])
+				continue
 			var mine := _owners_in(pid, float(c.s0), float(c.s1))
 			var theirs := _owners_in(str(c.q), float(c.q0), float(c.q1))
 			for a: Variant in mine:
 				for b: Variant in theirs:
 					if not same(a, b):
 						out.append("C %s %s %s %s" % [pid, c.q, a, b])
+	return out
+
+
+func _spans_in(pid: String, s0: float, s1: float) -> Array:
+	var out := []
+	for f: int in files.get(pid, {}):
+		for sp: Array in spans.get(key(pid, f), []):
+			if int(sp[3]) != FOREIGN and sp[0] < s1 and sp[1] > s0:
+				out.append(sp)
 	return out
 
 

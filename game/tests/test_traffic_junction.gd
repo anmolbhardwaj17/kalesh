@@ -4,7 +4,8 @@
 ## what it owns (braking to stop at the end of its claim, the speeds, accelerations and brakes of kinds.json, the drawn
 ## sizes of traffic_bodies.gd pick) and gives back what its rear has passed. Acceptance 1: the three crossing paths of
 ## test_traffic_way.gd with a bus, a car and a two-wheeler due at their lines within 1 s, in every order of arrival.
-## Acceptance 2: two paths merging into one lane whose first 15 m are full; a closed gate on one approach. Pure.
+## Acceptance 2: two paths merging into one lane whose first 15 m are full; a closed gate on one approach. The same-way
+## follow of the ledger (traffic_follow.gd) only on shallow pairs: a 40 degree crossing stays whole-stretch. Pure.
 extends RefCounted
 
 const Space := preload("res://ai/traffic_space.gd")
@@ -12,6 +13,7 @@ const Junction := preload("res://ai/traffic_junction.gd")
 const Bodies := preload("res://ai/traffic_bodies.gd")
 const SpaceTest := preload("res://tests/test_traffic_space.gd")
 const ConfTest := preload("res://tests/test_traffic_conflicts.gd")
+const Conf := preload("res://ai/traffic_conflicts.gd")
 
 var t
 var tree: SceneTree
@@ -258,3 +260,32 @@ func test_gate_holds_its_approach() -> void:
 	var after := order.filter(func(w: Array) -> bool: return float(w[1]) >= closed_at + 10.0 - 1e-3).map(func(w: Array) -> int: return int(w[0]))
 	t.ok(after.size() >= 2 and after[0] == 1 and after[1] == 2, "opening the gate lets the first in line go first, then the one behind (%s)" % [after])
 	t.ok(not is_inf(float(g1.passed)) and not is_inf(float(g2.passed)), "both FM1 cars pass after the gate opens (%.2f, %.2f s)" % [float(g1.passed), float(g2.passed)])
+
+
+## The same-way follow is only for shallow pairs: on the 7.5 degree cut A-C of the made site two owners may hold the two
+## ends of the shared stretch at once (by position along it) and not overlapping places; on a 40 degree crossing (same
+## way) the stretch stays whole: an owner at its far end refuses a claim at its near end.
+func test_follow_only_on_shallow_pairs() -> void:
+	var lanes: RefCounted = SpaceTest.new()._sites()
+	var sp: RefCounted = Space.new(lanes)
+	var ac: Dictionary = (lanes.piece("A").cf as Array).filter(func(c: Dictionary) -> bool: return str(c.q) == "C")[0]
+	var fw: Dictionary = sp.follow_of("A", ac)
+	var far: Dictionary = sp.claim(1, [["C", float(ac.q1) - 6.0, float(ac.q1)]])
+	var near: Dictionary = sp.claim(2, [["A", float(ac.s0), float(ac.s0) + 6.0]])
+	var over: Dictionary = sp.claim(2, [["A", float(ac.s1) - 6.0, float(ac.s1)]])
+	print("    A-C %.1f to %.1f m: follow %s; far end held, near end %s, far end %s" % [ac.s0, ac.s1, fw, near, over])
+	t.ok(not fw.is_empty() and float(fw.m) < 1.0, "the 7.5 degree cut is a shallow pair (margin %.2f m)" % float(fw.get("m", -1.0)))
+	t.ok(bool(far.ok) and bool(near.ok) and not bool(over.ok) and str(over.why) == "C", "both ends of its stretch held at once, the same place refused (%s)" % [over])
+	t.ok(sp.violations().is_empty(), "invariant C holds by position (%s)" % [sp.violations()])
+	var o := SpaceTest.O + Vector3(3000, 0, 0)
+	var r := deg_to_rad(40.0)
+	var steep: RefCounted = SpaceTest.new()._made([
+		["X", "path", SpaceTest._line(o, Vector3(0, 0, 40), Vector3(0, 0, -40)), [], []],
+		["Y", "path", SpaceTest._line(o, Vector3(-40.0 * sin(r), 0, 40.0 * cos(r)), Vector3(40.0 * sin(r), 0, -40.0 * cos(r))), [], []]])
+	Conf.build(steep, ConfTest._all(steep))
+	var sp2: RefCounted = Space.new(steep)
+	var xy: Dictionary = (steep.piece("X").get("cf", []) as Array)[0]
+	var far2: Dictionary = sp2.claim(1, [["Y", float(xy.q1) - 0.5, float(xy.q1)]])
+	var near2: Dictionary = sp2.claim(2, [["X", float(xy.s0), float(xy.s0) + 0.5]])
+	print("    X-Y (40 deg) %s %.1f to %.1f m: follow %s; near end %s" % [xy.kind, xy.s0, xy.s1, sp2.follow_of("X", xy), near2])
+	t.ok(sp2.follow_of("X", xy).is_empty() and bool(far2.ok) and not bool(near2.ok) and str(near2.why) == "C", "a 40 degree crossing stays whole-stretch (%s)" % [near2])
