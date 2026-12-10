@@ -353,3 +353,112 @@ static func _point_at(pts: PackedVector2Array, d: float) -> Vector2:
 
 static func _dir_at(pts: PackedVector2Array, d: float, step_m: float) -> Vector2:
 	return (_point_at(pts, d + step_m * 0.5) - _point_at(pts, maxf(0.0, d - step_m * 0.5))).normalized()
+
+
+## --- the route line and the marks (P2-1120, the owner's GTA VI minimap image) ------------------------------------
+## The route fades out toward the player over about the last third of a drawn route (reader 2026-12-11): alpha 0 within
+## ROUTE_FADE_PX.x of the arrow (px at 1080p; just outside the arrow disc), full from ROUTE_FADE_PX.y on, the share
+## between to the power ROUTE_FADE_POW (minimap_route.gdshader draws the same curve).
+const ROUTE_FADE_PX := Vector2(14.0, 74.0)
+const ROUTE_FADE_POW := 1.6
+## "Within 30 px of the arrow" and "mid route" of the acceptance (px at 1080p).
+const NEAR_PX := 30.0
+
+
+## The route's alpha at `d_px` from the arrow (px at the HUD scale `k`).
+static func route_alpha(d_px: float, k := 1.0) -> float:
+	return pow(clampf((d_px - ROUTE_FADE_PX.x * k) / ((ROUTE_FADE_PX.y - ROUTE_FADE_PX.x) * k), 0.0, 1.0), ROUTE_FADE_POW)
+
+
+## The drawn route's look read back (map px): walks the polyline in `step` px; a sample is on the panel when it is
+## `inner` px or more inside the rounded rectangle. Answers {visiblePx (the first run on the panel), nearMax (the
+## highest alpha within NEAR_PX of the arrow), mid {pos, normal, alpha, d} (half way along that run), near {pos,
+## normal, alpha, d} (the sample closest to 26 px from the arrow, or null), nears (every sample 18 to 30 px from the
+## arrow, for a pixel read clear of the marks)}.
+static func route_look(pts: PackedVector2Array, arrow: Vector2, rect: Rect2, corner: float, inner: float, k := 1.0, step := 2.0) -> Dictionary:
+	var run: Array = []
+	var near_max := 0.0
+	var near: Variant = null
+	var nears: Array = []
+	var ended := false
+	for i in pts.size() - 1:
+		var a := pts[i]
+		var b := pts[i + 1]
+		var l := a.distance_to(b)
+		if l < 1e-6:
+			continue
+		var f := (b - a) / l
+		var n := Vector2(-f.y, f.x)
+		var s := 0.0
+		while s < l:
+			var p := a + f * s
+			s += step
+			var inside := rounded_sdf(p, rect, corner) < -inner
+			var d := p.distance_to(arrow)
+			var al := route_alpha(d, k)
+			if inside and d <= NEAR_PX * k:
+				near_max = maxf(near_max, al)
+				if d >= 18.0 * k:
+					nears.append({"pos": p, "normal": n, "alpha": al, "d": d})
+				if d >= 18.0 * k and (near == null or absf(d - 26.0 * k) < absf(float(near.d) - 26.0 * k)):
+					near = {"pos": p, "normal": n, "alpha": al, "d": d}
+			if ended:
+				continue
+			if inside:
+				run.append({"pos": p, "normal": n, "alpha": al, "d": d})
+			elif not run.is_empty():
+				ended = true
+	var mid: Variant = run[run.size() / 2] if not run.is_empty() else null
+	return {"visiblePx": run.size() * step, "nearMax": near_max, "mid": mid, "near": near, "nears": nears}
+
+
+## The destination dot (map px): where the goal is on the panel, else the point where the ray from `origin` (the arrow)
+## toward it crosses the rounded edge: {pos, clamped, edge (the signed distance of pos to the edge, px)}.
+static func edge_dot(p: Vector2, origin: Vector2, rect: Rect2, corner: float) -> Dictionary:
+	if rounded_sdf(p, rect, corner) <= 0.0:
+		return {"pos": p, "clamped": false, "edge": rounded_sdf(p, rect, corner)}
+	var q := edge_point(origin, p - origin, rect, corner)
+	return {"pos": q, "clamped": true, "edge": rounded_sdf(q, rect, corner)}
+
+
+## The overlap of two rects (px of area; 0 when apart or only touching).
+static func overlap(a: Rect2, b: Rect2) -> float:
+	return a.intersection(b).get_area() if a.intersects(b) else 0.0
+
+
+## A mark's rect pushed off the keep-out rects (the readout, the north disc, the arrow disc) by the least move out of
+## each, kept inside `bounds` where a move allows it; a few passes so one push does not land it on another.
+static func settle(mark: Rect2, keep: Array, bounds: Rect2, gap := 1.0) -> Rect2:
+	var m := mark
+	for it in 8:
+		var moved := false
+		for kr: Rect2 in keep:
+			if overlap(m, kr) <= 0.0:
+				continue
+			var cands: Array[Vector2] = [Vector2(kr.position.x - m.end.x - gap, 0.0), Vector2(kr.end.x - m.position.x + gap, 0.0),
+				Vector2(0.0, kr.position.y - m.end.y - gap), Vector2(0.0, kr.end.y - m.position.y + gap)]
+			cands.sort_custom(func(u: Vector2, v: Vector2) -> bool: return u.length() < v.length())
+			var pick := cands[0]
+			for c in cands:
+				var r := Rect2(m.position + c, m.size)
+				if bounds.encloses(r) and keep.all(func(o: Rect2) -> bool: return overlap(r, o) <= 0.0):
+					pick = c
+					break
+			m.position += pick
+			moved = true
+		if not moved:
+			break
+	return m
+
+
+## A mark's rect moved sideways off the arrow disc's rect (the route leaves the arrow up the map, so a mark pushed up
+## would sit on it): to the side its centre is on, right when level.
+static func side_off(mark: Rect2, disc: Rect2, gap := 1.0) -> Rect2:
+	if overlap(mark, disc) <= 0.0:
+		return mark
+	var m := mark
+	if mark.get_center().x < disc.get_center().x:
+		m.position.x = disc.position.x - mark.size.x - gap
+	else:
+		m.position.x = disc.end.x + gap
+	return m

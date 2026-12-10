@@ -10,16 +10,23 @@
 ##           world plan metres, built again when the player has moved a fifth of the radius or the zoom changed
 ##   frame   heading up in a vehicle, north up on foot (owner Q3 A); the zoom radius grows with speed (80 m on foot,
 ##           320 m at 120 km/h; game/data/hud.json)
-##   route   the GPS route left (game/ui/gps.gd): marigold to an objective, white to a player waypoint
-##   blip    the target, clamped to the edge when off the map; the player arrow in the middle
+##   route   the GPS route left (game/ui/gps.gd): marigold to an objective, white to a player waypoint; (P2-1120, the
+##           owner's GTA VI image) a thick line (an 8 px core with a soft glow to 22 px at 1080p and a thin dark edge
+##           by day, minimap_route.gdshader) that fades out over the last stretch near the player arrow (alpha 0 within
+##           14 px, full from 74 px; minimap_model.gd route_alpha); dashes from its end to the dot when it ends short
+##           of the goal (gps.gd interim)
+##   blip    the target: a filled dot in the route colour, on the panel's rounded edge (where the ray from the arrow
+##           crosses it) when off the map, drawn over the edge (not clipped); the player arrow low in the middle
+##   marks   (P2-1120) the givers, custom markers and route stops as the kit's icons (hud_style.gd ICONS), pushed off
+##           the distance text, the north disc and the arrow disc by the least move (minimap_model.gd settle)
 ##   readout the distance left along the route, on the top edge (plus the straight line from its end to the target
 ##           while the target is past the loaded city: gps.gd interim)
-## givers  (P2-1073) the talk givers of the playing lead (autoload Givers markers()): a marigold square with the
-##           lead's letter, drawn only inside the map
+## givers  (P2-1073) the talk givers of the playing lead (autoload Givers markers()): a small marigold disc with a
+##           dark talk bubble (icon giver_talk), drawn only inside the map
 ## custom  (P2-1102) the player's named markers (`custom`, filled by the map screen: {id: {at, colour, name}}): a
-##           small flag, clamped to the edge when off the map
+##           small disc in the marker's colour with a flag (icon custom_flag), clamped to the edge when off the map
 ## hints   (P2-1076) the running objective's route hints (autoload Missions route_hints(): M01's gali and main road):
-##           a small hollow marigold ring with its short name, clamped to the edge when off the map
+##           a small white dot (icon waypoint_dot) with its short name, clamped to the edge when off the map
 ## Visibility Dynamic, On or Off (hud.json; minimap_model.gd). Hooks left for later: the search tint (tint()), police
 ## blips and the turn card (refine rows of the wanted HUD and the route guidance).
 ## The logic is minimap_model.gd; this view steps it on the sim clock through hud.gd.
@@ -31,28 +38,34 @@ const Words := preload("res://ui/hud/hud_words.gd")
 const Style := preload("res://ui/hud/hud_style.gd")
 const GLASS := preload("res://ui/hud/minimap_glass.gdshader")
 const ROADS := preload("res://ui/hud/minimap_roads.gdshader")
+const ROUTE := preload("res://ui/hud/minimap_route.gdshader")
+const Layers := preload("res://ui/hud/minimap_layers.gd")
 
 ## The thin light edge by day and by night.
 const EDGE_DAY := Color(1.0, 1.0, 1.0, 0.34)
 const EDGE_NIGHT := Color(0.86, 0.84, 1.0, 0.30)
-## Each road class's grey (the panel's road tint, Model.road_tint, multiplies it): main roads and decks full, small
-## roads and footways a soft step down.
-const ROAD_MAIN := Color(1.0, 1.0, 1.0)
-const ROAD_SMALL := Color(0.9, 0.9, 0.9)
-const ROAD_FOOT := Color(0.8, 0.8, 0.8)
-const ROAD_DECK := Color(1.0, 1.0, 1.0)
 const OBJECTIVE := Color("#ffb224")
 const WAYPOINT := Color(0.97, 0.97, 0.95)
-const MAIN_CLS := ["motorway", "trunk", "primary", "secondary", "tertiary", "motorway_link", "trunk_link", "primary_link",
-	"secondary_link", "tertiary_link"]
 ## Px: the narrowest road and the route line, the corner radius, the blip inset from the edge.
 const MIN_ROAD_PX := 2.4
-## Roads draw wider than their real width (a soft wide band as in the reference) with a soft fringe (px at 1080p).
-const ROAD_WIDEN := 1.5
-const ROAD_FRINGE_PX := 1.6
-const ROUTE_PX := 4.0
+## The route line (P2-1120, reader 2026-12-11): the solid core and the whole width with its soft glow (px at 1080p), the
+## glow's peak alpha, the dark edge round the core by day (px, alpha at full day; colour share) so the line stands off
+## the white roads.
+const ROUTE_PX := 8.0
+const ROUTE_GLOW_PX := 22.0
+const ROUTE_GLOW_A := 0.42
+const ROUTE_EDGE_PX := 1.3
+const ROUTE_EDGE_A := 0.8
+const ROUTE_EDGE_DARK := 0.35
+## A route that ends short of its goal (gps.gd interim, the loaded lanes do not reach it) goes on as dashes to the dot.
+const CONT_SHORT_M := 15.0
+## The destination dot's radius (px at 1080p); the marks' icons and sizes are minimap_layers.gd's.
+const DEST_R := 7.0
+const MARK_ICONS := Layers.MARK_ICONS
 const CORNER := 18.0
 const BLIP_INSET := 10.0
+## A mark clamped to the edge sits this far in, so its disc clears the rounded corners (px at 1080p).
+const MARK_INSET := 14.0
 ## The player arrow's dark disc and the north disc (radius px at 1080p), the readout's size (px at 1080p).
 const ARROW_DISC := 12.0
 const NORTH_DISC := 10.0
@@ -65,9 +78,6 @@ const NIGHT_WORLD := 0.85
 const GLASS_NIGHT := Color(0.17, 0.165, 0.25, 0.56)
 const FROST := Vector2(0.75, 0.45)
 const GRADIENT := Vector2(0.22, 0.06)
-## The dark of the discs.
-const DISC := Color(0.06, 0.06, 0.08, 0.97)
-const DISC_RIM := Color(1, 1, 1, 0.3)
 
 var model := Model.new()
 ## What the model wants now (the HUD's motion fades the slot in and out on it, P2-1099).
@@ -98,6 +108,13 @@ var custom: Dictionary = {}
 var custom_px: Array = []
 ## The route hints drawn now (P2-1076): [{key, pos, clamped}].
 var hint_px: Array = []
+## The marks drawn this frame (P2-1120): [{kind, id, icon, loaded, rect (map px), moved (px)}], their overlap with the
+## distance text, the north disc and the arrow disc (px of area, 0 wanted) and the route line read back.
+var marks_px: Array = []
+var mark_overlap := {}
+var route_read := {}
+## The dashed way on from a route that ends short of its goal (map px): {from, to} or {}.
+var cont := {}
 ## Hook for the wanted HUD: a tint over the map during a police search (Color(0, 0, 0, 0) for none).
 var tint := Color(0, 0, 0, 0)
 ## The frosted panel this frame (P2-1119): the game hour, the day amount, the glass tint (a = the panel's alpha), the
@@ -115,8 +132,8 @@ var _edge: StyleBoxFlat
 var _world: Node2D
 var _roads: MeshInstance2D
 var _route: Line2D
-var _over: Overlay
-var _top: Top
+var _over: Layers.Overlay
+var _top: Layers.Top
 var _readout: Label
 var _readout_label: Label
 var _readout_k := -1.0
@@ -124,86 +141,6 @@ var _built_at := Vector2.INF
 var _built_radius := 0.0
 var _built_tiles := -1
 var _route_sig := ""
-
-
-## The arrow and the blip, in map px (not turned with the map).
-class Overlay extends Control:
-	var arrow_at := Vector2.ZERO
-	var arrow_rot := 0.0
-	var arrow_r := 8.0
-	var blip_at := Vector2.INF
-	var blip_col := Color.WHITE
-	var blip_r := 6.0
-	var blip_kind := ""
-	var arrow_disc := 12.0
-	var tint := Color(0, 0, 0, 0)
-	var givers := PackedVector2Array()
-	var giver_letter := ""
-	var flags: Array = []
-	## [[pos, text]] route hints (P2-1076).
-	var hints: Array = []
-
-	func _draw() -> void:
-		if tint.a > 0.0:
-			draw_rect(Rect2(Vector2.ZERO, size), tint)
-		for hn: Array in hints:
-			var c: Vector2 = hn[0]
-			draw_arc(c, blip_r * 1.1, 0.0, TAU, 20, Color(0, 0, 0, 0.6), 4.0)
-			draw_arc(c, blip_r * 1.1, 0.0, TAU, 20, Color("#ffb224"), 2.0)
-			var hf := ThemeDB.fallback_font
-			var hs := int(blip_r * 1.7)
-			draw_string_outline(hf, c + Vector2(blip_r * 1.6, hs * 0.36), str(hn[1]), HORIZONTAL_ALIGNMENT_LEFT, -1, hs, 3, Color(0, 0, 0, 0.7))
-			draw_string(hf, c + Vector2(blip_r * 1.6, hs * 0.36), str(hn[1]), HORIZONTAL_ALIGNMENT_LEFT, -1, hs, Color(0.97, 0.97, 0.95))
-		for g in givers:
-			var h := blip_r * 1.25
-			draw_rect(Rect2(g - Vector2(h + 1.5, h + 1.5), Vector2(h + 1.5, h + 1.5) * 2.0), Color(0, 0, 0, 0.65))
-			draw_rect(Rect2(g - Vector2(h, h), Vector2(h, h) * 2.0), Color("#ffb224"))
-			var f := ThemeDB.fallback_font
-			var fs := int(h * 1.6)
-			var w := f.get_string_size(giver_letter, HORIZONTAL_ALIGNMENT_LEFT, -1, fs)
-			draw_string(f, g + Vector2(-w.x * 0.5, fs * 0.36), giver_letter, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color(0.08, 0.08, 0.08))
-		for fl: Array in flags:
-			var q: Vector2 = fl[0]
-			var top := q + Vector2(0, -blip_r * 2.2)
-			var pen := PackedVector2Array([top, top + Vector2(blip_r * 1.4, blip_r * 0.55), top + Vector2(0, blip_r * 1.1)])
-			draw_line(q, top, Color(0, 0, 0, 0.7), 3.5)
-			draw_line(q, top, fl[1], 2.0)
-			draw_colored_polygon(pen, fl[1])
-			draw_circle(q, blip_r * 0.45, fl[1])
-		if blip_at.x < INF:
-			draw_circle(blip_at, blip_r + 2.0, Color(0, 0, 0, 0.6))
-			if blip_kind == "waypoint":
-				var r := blip_r * 1.2
-				draw_colored_polygon(PackedVector2Array([blip_at + Vector2(0, -r), blip_at + Vector2(r, 0), blip_at + Vector2(0, r),
-					blip_at + Vector2(-r, 0)]), blip_col)
-			else:
-				draw_circle(blip_at, blip_r, blip_col)
-		# P2-1119: the white arrow in a small dark disc with a thin light rim
-		draw_circle(arrow_at, arrow_disc + 1.0, DISC_RIM)
-		draw_circle(arrow_at, arrow_disc, DISC)
-		var f := Vector2(0, -1).rotated(arrow_rot)
-		var rt := Vector2(-f.y, f.x)
-		var r2 := arrow_r
-		var pts := PackedVector2Array([arrow_at + f * r2 * 0.95, arrow_at - f * r2 * 0.7 + rt * r2 * 0.72, arrow_at - f * r2 * 0.3,
-			arrow_at - f * r2 * 0.7 - rt * r2 * 0.72])
-		draw_colored_polygon(pts, Style.TEXT)
-
-
-## The north disc riding the panel's edge (not clipped by the frame).
-class Top extends Control:
-	var n_at := Vector2.INF
-	var n_r := 10.0
-	var font: Font
-
-	func _draw() -> void:
-		if n_at.x >= INF:
-			return
-		draw_circle(n_at, n_r + 1.0, DISC_RIM)
-		draw_circle(n_at, n_r, DISC)
-		var f := font if font != null else ThemeDB.fallback_font
-		var fs := int(round(n_r * 1.35))
-		var w := f.get_string_size("N", HORIZONTAL_ALIGNMENT_LEFT, -1, fs)
-		draw_string(f, n_at + Vector2(-w.x * 0.5, fs * 0.36), "N", HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Style.TEXT)
 
 
 func _init() -> void:
@@ -255,9 +192,18 @@ func _ready() -> void:
 	_route.joint_mode = Line2D.LINE_JOINT_ROUND
 	_route.begin_cap_mode = Line2D.LINE_CAP_ROUND
 	_route.end_cap_mode = Line2D.LINE_CAP_ROUND
+	# P2-1120: a white texture in stretch mode gives the shader UV.y across the width (core, glow, fade)
+	var white := Image.create(2, 2, false, Image.FORMAT_RGBA8)
+	white.fill(Color.WHITE)
+	_route.texture = ImageTexture.create_from_image(white)
+	_route.texture_mode = Line2D.LINE_TEXTURE_STRETCH
+	var rtm := ShaderMaterial.new()
+	rtm.shader = ROUTE
+	_route.material = rtm
 	_world.add_child(_route)
-	_over = Overlay.new()
+	_over = Layers.Overlay.new()
 	_over.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_over.font = Style.font("caption", 700)
 	_frame.add_child(_over)
 	var edge := Panel.new()
 	edge.name = "Edge"
@@ -271,7 +217,7 @@ func _ready() -> void:
 	edge.add_theme_stylebox_override("panel", _edge)
 	edge.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(edge)
-	_top = Top.new()
+	_top = Layers.Top.new()
 	_top.name = "North"
 	_top.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_top.font = Style.font("caption", 800)
@@ -328,18 +274,19 @@ func refresh(player: Node3D, mode: String, on_mission: bool, hurt: bool, scale_k
 	var lanes: RefCounted = world.get("lanes") if world != null and "lanes" in world else null
 	if lanes != null:
 		_build_roads(lanes)
-	_over.blip_r = 6.0 * k
 	_show_route(gps, xf)
-	_show_givers(xf)
-	_show_custom(xf)
-	_show_hints(xf)
+	var raw: Array = []
+	raw.append_array(_show_givers(xf))
+	raw.append_array(_show_custom(xf))
+	raw.append_array(_show_hints(xf))
+	place_marks(raw)
 	_over.arrow_at = arrow_px
 	_over.arrow_rot = 0.0 if in_vehicle else heading
 	_over.arrow_r = 8.0 * k
 	_over.arrow_disc = ARROW_DISC * k
-	_over.blip_r = 6.0 * k
 	_over.tint = tint
 	_over.queue_redraw()
+	_top.queue_redraw()
 
 
 ## The frosted glass at the game hour: the look kit's tint, the road tint and the edge eased with the day amount.
@@ -385,75 +332,16 @@ func _build_roads(lanes: RefCounted) -> void:
 	var reach := r * 2.6
 	var px_m := maxf(0.001, Model.px_per_m(size, r))
 	var min_w := MIN_ROAD_PX * k / px_m
-	var fringe := ROAD_FRINGE_PX * k / px_m
-	var verts := PackedVector2Array()
-	var cols := PackedColorArray()
-	var uvs := PackedVector2Array()
-	var n := 0
-	# smaller roads first, decks last, so the main roads and the flyovers draw on top
+	var fringe := Layers.ROAD_FRINGE_PX * k / px_m
 	var rows: Array = []
 	for id: String in lanes.near(player_plan.x, player_plan.y, reach):
 		var p: Dictionary = lanes.piece(id)
-		if p.is_empty():
-			continue
-		rows.append(p)
-	rows.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return _rank(a) < _rank(b))
-	for p: Dictionary in rows:
-		var pts: PackedVector3Array = p.pts
-		var w := maxf(float(p.get("width", 3.2)) * ROAD_WIDEN, min_w)
-		var half := w * 0.5 + fringe
-		var solid := (w * 0.5) / half
-		var col := _road_colour(p)
-		for i in pts.size() - 1:
-			var a := Vector2(pts[i].x, pts[i].z)
-			var b := Vector2(pts[i + 1].x, pts[i + 1].z)
-			var d := b - a
-			var l := d.length()
-			if l < 0.05:
-				continue
-			var f := d / l
-			var s := Vector2(-f.y, f.x) * half
-			a -= f * w * 0.5
-			b += f * w * 0.5
-			verts.append_array([a + s, b + s, b - s, a + s, b - s, a - s])
-			uvs.append_array([Vector2(1, solid), Vector2(1, solid), Vector2(-1, solid), Vector2(1, solid), Vector2(-1, solid), Vector2(-1, solid)])
-			for j in 6:
-				cols.append(col)
-		n += 1
-	pieces_drawn = n
+		if not p.is_empty():
+			rows.append(p)
+	pieces_drawn = rows.size()
 	builds += 1
-	if verts.is_empty():
-		_roads.mesh = null
-	else:
-		var arrays := []
-		arrays.resize(Mesh.ARRAY_MAX)
-		arrays[Mesh.ARRAY_VERTEX] = verts
-		arrays[Mesh.ARRAY_COLOR] = cols
-		arrays[Mesh.ARRAY_TEX_UV] = uvs
-		var mesh := ArrayMesh.new()
-		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
-		_roads.mesh = mesh
+	_roads.mesh = Layers.road_mesh(rows, min_w, fringe)
 	build_ms = (Time.get_ticks_usec() - t0) / 1000.0
-
-
-static func _rank(p: Dictionary) -> int:
-	if int(p.get("layer", 0)) > 0:
-		return 3
-	var modes: Array = p.get("modes", [])
-	if not ("car" in modes or "auto" in modes):
-		return 0
-	return 2 if str(p.get("cls", "")) in MAIN_CLS else 1
-
-
-static func _road_colour(p: Dictionary) -> Color:
-	match _rank(p):
-		3:
-			return ROAD_DECK
-		2:
-			return ROAD_MAIN
-		1:
-			return ROAD_SMALL
-	return ROAD_FOOT
 
 
 ## The GPS route left from the player, the blip and the distance readout.
@@ -475,22 +363,42 @@ func _show_route(gps: Node, xf: Transform2D) -> void:
 	if sig != _route_sig:
 		_route_sig = sig
 		_route.points = left
-	_route.width = ROUTE_PX * k / maxf(0.001, scale_px)
+	_route.width = ROUTE_GLOW_PX * k / maxf(0.001, scale_px)
 	_route.default_color = col
 	_route.visible = left.size() >= 2
+	var rm := _route.material as ShaderMaterial
+	rm.set_shader_parameter("player_plan", player_plan)
+	rm.set_shader_parameter("px_per_m", scale_px)
+	rm.set_shader_parameter("half_px", ROUTE_GLOW_PX * 0.5 * k)
+	rm.set_shader_parameter("core_px", ROUTE_PX * 0.5 * k)
+	rm.set_shader_parameter("glow_alpha", ROUTE_GLOW_A)
+	rm.set_shader_parameter("edge_px", ROUTE_EDGE_PX * k)
+	rm.set_shader_parameter("edge_alpha", ROUTE_EDGE_A * day)
+	rm.set_shader_parameter("edge_dark", ROUTE_EDGE_DARK)
+	rm.set_shader_parameter("fade_px", Model.ROUTE_FADE_PX * k)
+	rm.set_shader_parameter("fade_pow", Model.ROUTE_FADE_POW)
 	route_px = PackedVector2Array()
 	for q in left:
 		route_px.append(xf * q)
+	route_read = Model.route_look(route_px, arrow_px, Rect2(Vector2.ZERO, size), CORNER * k, ROUTE_GLOW_PX * 0.5 * k, k) \
+		if _route.visible else {}
 	target_plan = Vector2(gps.target.x, gps.target.z) if on else Vector2.INF
 	if on:
-		var c := Model.clamp_to_edge(xf * target_plan, Rect2(Vector2.ZERO, size), BLIP_INSET * k)
-		blip = {"pos": c.pos, "clamped": c.clamped}
-		_over.blip_at = c.pos
-		_over.blip_col = col
-		_over.blip_kind = target_kind
+		var c := Model.edge_dot(xf * target_plan, arrow_px, Rect2(Vector2.ZERO, size), CORNER * k)
+		blip = {"pos": c.pos, "clamped": c.clamped, "edge": c.edge}
+		_top.dest_at = c.pos
+		_top.dest_col = col
+		_top.dest_r = DEST_R * k
 	else:
 		blip = {}
-		_over.blip_at = Vector2.INF
+		_top.dest_at = Vector2.INF
+	# the route ends short of the goal (interim): dashes on from its end to the dot
+	cont = {}
+	if on and left.size() >= 2 and (bool(gps.route.get("interim", false)) or left[left.size() - 1].distance_to(target_plan) > CONT_SHORT_M):
+		cont = {"from": xf * left[left.size() - 1], "to": blip.pos}
+	_over.cont = cont
+	_over.cont_col = col
+	_over.k = k
 	_readout.visible = on and left_m >= 0.0
 	readout_overlap = 0.0
 	if _readout.visible:
@@ -513,53 +421,73 @@ func _show_route(gps: Node, xf: Transform2D) -> void:
 		_readout.size = rz
 		# off the blip when it is clamped to the top edge (R-063) and off the north disc
 		var bp: Vector2 = blip.pos if not blip.is_empty() else Vector2.INF
-		_readout.position = Model.readout_at(size, rz, bp, _over.blip_r * 1.2 + 2.0, 12 * k, [[north_px, (NORTH_DISC + 2.0) * k]])
-		readout_overlap = Model.readout_overlap(Rect2(_readout.position, rz), bp, _over.blip_r * 1.2 + 2.0)
+		_readout.position = Model.readout_at(size, rz, bp, (DEST_R + 2.0) * k, 12 * k, [[north_px, (NORTH_DISC + 2.0) * k]])
+		readout_overlap = Model.readout_overlap(Rect2(_readout.position, rz), bp, (DEST_R + 2.0) * k)
 
 
-## The talk givers of the playing lead inside the map (GP-10).
-func _show_givers(xf: Transform2D) -> void:
-	giver_px = []
-	var pts := PackedVector2Array()
+## The talk givers of the playing lead inside the map (GP-10): raw marks [{kind, id, at (map px), clamped}].
+func _show_givers(xf: Transform2D) -> Array:
+	var out := []
 	var g := get_node_or_null("/root/Givers")
-	var lead := ""
 	if g != null:
-		lead = str(g.get("lead"))
 		var inner := Rect2(Vector2.ZERO, size).grow(-BLIP_INSET * k)
 		for m: Dictionary in g.markers():
 			var p: Vector2 = xf * (m.at as Vector2)
 			if inner.has_point(p):
-				pts.append(p)
-				giver_px.append({"id": m.id, "pos": [snappedf(p.x, 0.1), snappedf(p.y, 0.1)]})
-	_over.givers = pts
-	_over.giver_letter = {"driver": "B", "cop": "M", "fixer": "D"}.get(lead, "?")
+				out.append({"kind": "giver", "id": str(m.id), "at": p, "clamped": false})
+	return out
 
 
-## The running objective's route hints (P2-1076), clamped to the edge when off the map.
-func _show_hints(xf: Transform2D) -> void:
-	hint_px = []
-	var hints := []
+## The running objective's route hints (P2-1076), clamped to the edge when off the map: raw marks with their name.
+func _show_hints(xf: Transform2D) -> Array:
+	var out := []
 	var ms := get_node_or_null("/root/Missions")
 	if ms != null and ms.has_method("route_hints"):
 		for h: Dictionary in ms.route_hints():
-			var e := Model.clamp_to_edge(xf * (h.at as Vector2), Rect2(Vector2.ZERO, size), BLIP_INSET * k)
-			hints.append([e.pos, Words.word(str(h.key))])
-			hint_px.append({"key": h.key, "pos": [snappedf(e.pos.x, 0.1), snappedf(e.pos.y, 0.1)], "clamped": e.clamped})
-	_over.hints = hints
+			var e := Model.clamp_to_edge(xf * (h.at as Vector2), Rect2(Vector2.ZERO, size), MARK_INSET * k)
+			out.append({"kind": "stop", "id": str(h.key), "at": e.pos, "clamped": e.clamped, "label": Words.word(str(h.key))})
+	return out
 
 
-## The player's custom markers (P2-1102), clamped to the edge when off the map.
-func _show_custom(xf: Transform2D) -> void:
-	custom_px = []
-	var flags := []
+## The player's custom markers (P2-1102), clamped to the edge when off the map: raw marks with their colour.
+func _show_custom(xf: Transform2D) -> Array:
+	var out := []
 	for id: String in custom:
 		var c: Variant = custom[id]
 		if not (c is Dictionary) or not (c.get("at") is Vector2):
 			continue
-		var e := Model.clamp_to_edge(xf * (c.at as Vector2), Rect2(Vector2.ZERO, size), BLIP_INSET * k)
-		flags.append([e.pos, c.get("colour", WAYPOINT)])
-		custom_px.append({"id": id, "name": str(c.get("name", "")), "pos": [snappedf(e.pos.x, 0.1), snappedf(e.pos.y, 0.1)], "clamped": e.clamped})
-	_over.flags = flags
+		var e := Model.clamp_to_edge(xf * (c.at as Vector2), Rect2(Vector2.ZERO, size), MARK_INSET * k)
+		out.append({"kind": "custom", "id": id, "name": str(c.get("name", "")), "at": e.pos, "clamped": e.clamped,
+			"colour": c.get("colour", WAYPOINT)})
+	return out
+
+
+## The keep-out rects of the marks (map px): the arrow disc, the north disc and the distance text when shown.
+func keepouts() -> Array:
+	var ar := (ARROW_DISC + 1.0) * k
+	var nr := (NORTH_DISC + 1.0) * k
+	var out: Array = [Rect2(arrow_px - Vector2(ar, ar), Vector2(ar, ar) * 2.0), Rect2(north_px - Vector2(nr, nr), Vector2(nr, nr) * 2.0)]
+	if _readout != null and _readout.visible:
+		out.append(Rect2(_readout.position, _readout.size))
+	return out
+
+
+## Places the raw marks (P2-1120): each the kit icon of its kind at its size, a stop's name to its right, the rect
+## pushed off `keep` (keepouts(): the arrow disc, the north disc, the distance text); fills the overlay's marks, the
+## info rows (givers, custom, hints, marks) and the overlap left with each keep-out.
+func place_marks(raw: Array, keep: Array = []) -> void:
+	if keep.is_empty():
+		keep = keepouts()
+	var f: Font = _over.font if _over != null and _over.font != null else ThemeDB.fallback_font
+	var p := Layers.place(raw, keep, size, k, f)
+	marks_px = p.marks
+	giver_px = p.givers
+	custom_px = p.custom
+	hint_px = p.hints
+	mark_overlap = p.overlap
+	if _over != null:
+		_over.marks = p.drawn
+		_over.label_px = p.labelPx
 
 
 ## The element hud('info') reads: {visible, text (the readout), value, rect}; value carries the frame and the route.
@@ -597,10 +525,28 @@ func info(text_px: Callable) -> Dictionary:
 			"target": target_kind, "leftM": snappedf(left_m, 0.1) if left_m >= 0.0 else null,
 			"readoutPx": text_px.call(_readout_label) if _readout != null and _readout.visible else null,
 			"routeColour": _route.default_color.to_html(false) if _route != null and _route.visible else null,
-			"blip": {"pos": [snappedf(blip.pos.x, 0.1), snappedf(blip.pos.y, 0.1)], "clamped": blip.clamped} if not blip.is_empty() else null,
+			"blip": {"pos": [snappedf(blip.pos.x, 0.1), snappedf(blip.pos.y, 0.1)], "clamped": blip.clamped, "edgePx": snappedf(float(blip.edge), 0.01),
+				"r": snappedf(DEST_R * k, 0.01)} if not blip.is_empty() else null,
+			"routeLook": _route_info(), "marks": marks_px, "markOverlap": mark_overlap,
 			"route": head, "configErrors": config_errors, "givers": giver_px, "custom": custom_px, "hints": hint_px,
 			"readoutRect": _rect_of(_readout) if _readout != null and _readout.visible else null, "readoutOverlap": snappedf(readout_overlap, 0.01),
 		}}
+
+
+## The route line read back (P2-1120): its core and glow widths (px), the fade, the highest alpha within 30 px of the
+## arrow, the sample half way along its run on the panel and the one about 26 px from the arrow (map px).
+func _route_info() -> Variant:
+	if route_read.is_empty():
+		return null
+	var pt := func(s: Variant) -> Variant:
+		if s == null:
+			return null
+		return {"pos": [snappedf(s.pos.x, 0.01), snappedf(s.pos.y, 0.01)], "normal": [snappedf(s.normal.x, 0.0001), snappedf(s.normal.y, 0.0001)],
+			"alpha": snappedf(float(s.alpha), 0.0001), "dPx": snappedf(float(s.d), 0.01)}
+	return {"corePx": snappedf(ROUTE_PX * k, 0.01), "glowPx": snappedf(ROUTE_GLOW_PX * k, 0.01), "fadePx": [Model.ROUTE_FADE_PX.x * k,
+		Model.ROUTE_FADE_PX.y * k], "visiblePx": route_read.visiblePx, "nearMaxAlpha": snappedf(float(route_read.nearMax), 0.0001),
+		"cont": {"from": [snappedf(cont.from.x, 0.1), snappedf(cont.from.y, 0.1)], "to": [snappedf(cont.to.x, 0.1), snappedf(cont.to.y, 0.1)]}
+			if not cont.is_empty() else null, "mid": pt.call(route_read.mid), "near": pt.call(route_read.near), "nears": (route_read.nears as Array).map(pt)}
 
 
 static func _rect_of(c: Control) -> Array:
