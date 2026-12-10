@@ -252,3 +252,273 @@ capacity, not a held request: 67 (t 57.8) waits by order behind 70 and 74, two e
 42), each granted only when the one before has left the crossing, then by C on its exit room f:s1887.3:1 against a body
 on the next lane f:s1887.4:1 (a side pair of the two Ring Road lanes past the junction). A grant behind bodies that own
 room to leave a crossing stretch (tried: `_passing`) brought a wait graph dead lock and no gain (24 s), and was taken out.
+
+## P2-1135: junction priority by road class (attempt 1, failed at the frame)
+
+The rule (game/ai/traffic_junction.gd serve order, game/ai/traffic_jx_order.gd ranks, ring.json junction.cap_s 12):
+requests served by approach rank (road class x 10 plus the lanes the same way on its strip), then by time; a request
+that waited cap_s ranks top. Made four approach site (test_traffic_junction.gd test_rank_runs_the_main_road_in_platoons,
+primary two lanes each way across a one lane tertiary, 120 s, seeds 0 to 5).
+
+Before (old junction, both runs plain first come first served, load 3.0):
+
+```
+seed 0: fcfs 32.0 a minute; "by rank" 32.0 (x1.00), together 33 = 75 %, longest minor wait 10.6 s
+seed 2: fcfs 17.0 a minute; "by rank" 17.0 (x1.00), together 12 = 50 %, longest minor wait 24.1 s
+seed 5: fcfs 16.5 a minute; "by rank" 16.5 (x1.00), together 12 = 52 %, longest minor wait 23.2 s
+FAIL ... granted together (0 of 6 seeds); minor wait under 20 s (4 of 6); 1.3 x throughput (0 of 6)
+```
+
+After (load 4.1): by rank 44.0 to 51.0 a minute against 16.5 to 32.0 (x1.39 to x2.74), 91 to 93 % of main grants
+made while another main approach held one, longest minor wait 15.9 to 18.4 s (cap 12 + 8 = 20), W, L and C 0 ticks
+broken; PASS (4 checks); six seeds 177 s.
+
+Frame (traffic_ring_frame_space, --jobs 1, lockstep, 128.5 s of sim): every approach of the cluster f:jf4962.0:0 is
+trunk, so the rule only ranks the Ring Road strip f:s1842 (4 lanes, rank 74) over the 2 lane f:s2067 (rank 72).
+
+| approach | rank | asks/min | grants/min | longest granted wait s | waiting at end (oldest s) |
+|---|---|---|---|---|---|
+| cap 12 (the rule): worst stand 44.5 s (86 car_any on f:s1842.1:0) | | | | | |
+| f:s1842.1:0 | 74 | 3.7 | 2.3 | 50.0 | 3 (18.0) |
+| f:s1842.3:0 | 74 | 2.8 | 1.9 | 55.1 | 2 (38.1) |
+| f:s1842.4:0 | 74 | 2.8 | 1.9 | 48.9 | 2 (46.7) |
+| f:s2067.1:3 | 72 | 2.8 | 1.9 | 60.8 | 2 (50.2) |
+| f:s2067.2:3 | 72 | 1.4 | 0.9 | 64.3 | 1 (12.1) |
+| cap 0 (plain first come first served, the same build): worst stand 23.7 s (67 two_wheeler on f:s1842.1:0), as P2-1131 | | | | | |
+| f:s1842.1:0 | 74 | 3.7 | 2.3 | 33.2 | 3 (53.8) |
+| f:s1842.3:0 | 74 | 2.3 | 1.9 | 50.0 | 1 (12.4) |
+| f:s1842.4:0 | 74 | 3.7 | 1.9 | 43.6 | 4 (48.7) |
+| f:s2067.1:3 | 72 | 2.3 | 1.9 | 42.2 | 1 (8.3) |
+| f:s2067.2:3 | 72 | 1.9 | 1.4 | 57.9 | 1 (38.5) |
+
+The cluster grants about 9 a minute in both orders (8.9 by rank, 9.4 first come first served) against about 13.5 asks
+a minute: it is saturated by the ring's density, and its movements cross each other within one class (the Ring Road's
+own lanes weave through f:jf4962/63), so no order of service raises its capacity. Next step, from these numbers: ring
+density near a saturated junction (put down fewer bodies upstream of a cluster whose asks exceed its grants), not
+another junction rule.
+
+## P2-1135 attempt 2: class only rank plus ring density near a saturated junction (failed at the frame)
+
+Changes: rank by road class only (traffic_jx_order.gd rank_of: class x 10, a `_link` 5 under; no lane count), so the
+frame's all-trunk approaches stay in plain time order; ring density (game/ai/traffic_jx_density.gd, ring.json
+junction.density win_s 60, ratio 1.1, min_asks 4, wait_s 12, hold_s 20, up_m 160, keep 0): a cluster asked more than
+1.1 times its grants over 60 s, or whose oldest request waited 12 s, holds new spawns on the lanes within 160 m
+upstream of its approaches. Debug traffic('junctions') prints dense [{cluster, asksPerMin, grantsPerMin, on, held}] and,
+per approach, what refuses its oldest request (oldestWhy, oldestBy, byInfo).
+
+Frame (traffic_ring_frame_space, --jobs 1, four runs, load 3 to 7): worst stand in view 23.7 to 23.8 s (67 two_wheeler on
+f:s1842.1:0, watch t 54), the same as first come first served without the limit; put down 181 in both; the limit held
+34 spawns on 5 lanes. Per approach at 128.5 s (rank 70, all trunk): f:s1842.1:0 asks 3.3/min grants 2.3, f:s1842.4:0
+3.7/1.9, f:s2067.1:3 2.8/1.9, f:s2067.2:3 1.9/1.4, f:s1842.3:0 2.3/1.9; the cluster's last 60 s: 0 asks, 0 grants.
+
+The numbers say the cluster is not saturated by density: it stalls. Body 90 (two_wheeler) was granted the run
+f:jf4962.0:0 + f:jf4963.0:0 at 67 s and at 128.4 s still stands at u 10.1 m on f:jf4962.0:0 (route f:jf4962.0:0,
+f:s1578.4:0, f:s1579.4:0, f:jf4963.0:0, f:s1887.4:0, f:s1887.4:1; claim front 48.8 m, so it has room), its speed field
+8.43 m/s and wait 0, looked at 128.4 s, not dead, in the agents. A body that reports a cruise speed but never advances is
+never "stopped": the wait graph does not class it, stuck_s never counts, junctionMaxS (speed under STAND_V) misses it.
+Every oldest request of the cluster is refused C by it (or by order behind one that is), for 61 s. Attempt 1's "9
+grants a minute against 13.5 asks" was this stall averaged in. Next step: the read-only root cause of body 90 (why
+Space.move or traffic.gd _go leaves u still while speed stays 8.43: a rear or front bound, or _go skipping it), then a
+fix with a test that fails on any body granted a junction run whose u does not advance for N s while its speed is over
+STAND_V. Density stays a lever for later, judged only once the stall is gone.
+
+## P2-1136: root cause of "a granted ring body whose speed reads moving never advances" (read only)
+
+**Short answer: there is no such body. Body 90 was not granted at 67 s; it asked at 67.02 s and was granted at 124.92 s,
+3.5 s before the run ends. At 128.4 s it is driving into f:jf4962.0:0 at 8.43 m/s, as its speed says.** The misread
+is one field: debug traffic('junctions') byInfo `heldAt` prints `held[o].t`, and the held record copies the request's
+time into `t` (game/ai/traffic_junction.gd line 393, `held[o] = {..., "t": q.t, ...}`, read by game/debug/route_probe.gd
+`"heldAt": snappedf(float(ls.jn.held[by].t), 0.1)`). `heldAt` is the ask time, not the grant time. With that, "granted
+at 67 s and still at u 10.1 m at 128.4 s" became "stalled 61 s". The suspected lines do not keep any body still:
+Space.move (game/ai/traffic_space.gd lines 320-321, the front bound `u + hl + E_M > front + 1e-5` and the rear bound
+`u - hl - E_M < rear - 1e-5`) refused 0 moves in the whole run, and traffic_space_ring.gd go (lines 325-330: speed
+clamped to `room_c / dt`, then `sp.move(o, step)`) moved every body whose speed read over STAND_V on every tick it ran.
+The frame's 23.7 s stand is a queue at its junction line (body 67, see below), the saturation P2-1135 attempt 1 measured.
+
+Method: probes in traffic_space_ring.gd (after: a row a second for every agent and a stall detector; go: the bounds and
+the result of each move), three runs of traffic_ring_frame_space (--jobs 1, lockstep, real inputs: the handbrake on),
+then removed (patch kept at harness/reports/rootcause/P2-1136/p2_1136_probe.patch; `git diff game/` empty). A fourth run
+on clean code gives the same numbers (the run is deterministic: body 90 asks at 67.02 and is granted at 124.92 in all).
+
+### Runs read (pass or fail, numbers)
+
+| run | code | result | stand in view | body 90 at the end | evidence |
+|---|---|---|---|---|---|
+| 1 | probe v1 (granted bodies only, 25 s) | pass (scenario ok) | 23.7 s, 67 two_wheeler on f:s1842.1:0, t 54 | piece f:jf4962.0:0, u 12.0, speed 8.43, wait 0, heldAt 67 | harness/reports/latest.json of that run (overwritten) |
+| 2 | probe v2 (every agent, cluster bodies traced) | pass | 23.7 s, same | granted 124.92 (asked 67.02) | probe_stall.json (cl["90"]) |
+| 3 | probe v3 (counters every tick) | pass | 23.7 s, same | same | harness/reports/rootcause/P2-1136/probe_stall_run3.json |
+| 4 | clean (commit 015d5ba87, `git diff game/` empty) | pass, 140.8 s | 23.7 s, same | u 11.7, speed 8.43, heldAt 67 | harness/reports/latest.json, shots below |
+
+Run 3 counters over 7,619 ticks (128 s of sim), every agent every tick:
+
+| what | count |
+|---|---|
+| agent ticks | 416,181 |
+| agent ticks with speed over STAND_V (0.3 m/s) | 340,351 |
+| of those, the body granted a junction reservation | 23,179 |
+| near ticks with speed over STAND_V where a.dist (what Space.move moved) did not change | **0** |
+| far 16-tick windows with speed over STAND_V and no change (far bodies step every FAR_EVERY 8 ticks) | **0** |
+| Space.move refusals (go line 328 returning false) | **0** |
+| bodies with speed over STAND_V for 3 s that moved under 0.05 m (the stall detector, every agent, 1 s rows) | **0** |
+
+### Body 90, per second (run 2; u in route metres, front and rear the bounds Space.move checks)
+
+From its ask to its grant it stands or creeps at its line on f:s2067.2:3 (the lane ends at 224.55 m of its route):
+
+```
+ t s   piece         u        front    rear     speed  wait   request (why/by)        wait graph edge
+ 67   f:s2067.2:3   200.46   214.19   198.25   8.43   0      -                       []
+ 68   f:s2067.2:3   206.52   214.32   204.73   4.11   0      order/13 (asked 67.02)  []
+ 75   f:s2067.2:3   211.96   214.38   210.59   0.00   1.13   order/70                [body, 75, L]
+ 80   f:s2067.2:3   211.96   214.38   210.59   0.00   6.13   order/67                [body, 75, L]
+ 81-86 creeps 0.8 m as body 75 ahead is granted (wait back to 0)
+ 98   f:s2067.2:3   212.74   215.16   211.37   0.00  11.88   order/54                [body, 75, L]
+ 99-109 creeps to 222.13 (its line) behind 75
+ 117  f:s2067.2:3   222.13   224.55   220.76   0.00   8.33   order/48                [queue, 48, order]
+ 124  f:s2067.2:3   222.13   224.55   220.76   0.00  15.33   C/48                    [body, 48, C]
+ 125  granted 124.92: front 224.55 -> 275.41, speed 0.22, go moved it, move ok
+ 126  f:s2067.2:3   223.68   275.41   222.03   2.82   0
+ 127  f:jf4962.0:0  227.82   275.41   225.91   5.42   0      (on the path, s 1.18)
+ 128  f:jf4962.0:0    7.92    48.77     5.76   8.02   0      (release cut the route: u now from the path's start)
+```
+
+Its route was waited behind by order (earlier requests of other approaches whose need it crosses) for 50 s and refused
+C by body 48's crossing for 7 s more. The scenario's end (128.5 s) is 3.6 s after its grant, so body 90 has no 20 s
+after its grant. The same run granted earlier: body 11 (car_any), the same run f:jf4962.0:0 + f:jf4963.0:0, asked
+27.83 s, granted 50.92 s; per second from its grant (go called 60 times a second near the player, 7 or 8 far; move ok
+every tick):
+
+```
+ t s  piece          s       u       front    rear    speed  wait  go calls that second (every move ok)
+ 51   f:s2067.2:3   221.21  221.21  277.25   218.91  0.17   0     60 of 60 (granted: front 224.55 -> 277.25)
+ 52   f:s2067.2:3   222.40  222.40  277.25   219.93  2.17   0     60
+ 53   f:s2067.2:3   225.58  225.58  277.25   222.94  4.17   0     60
+ 54   f:jf4962.0:0    4.13    4.13   50.62     1.33  6.17   0     60
+ 55   f:jf4962.0:0   11.31   11.31   50.62     8.34  8.17   0     60
+ 56   f:s1579.4:0     1.42    6.66   36.79     3.53 10.00   0     60
+ 57   f:jf4963.0:0    9.73    9.73   37.80     6.61 10.00   0     60
+ 58   f:jf4963.0:0   19.73   19.73  115.76    16.61 10.00   0     60
+ 59   f:s1887.4:1     2.43    6.06   92.08     2.93 10.00   0     60
+ 60   f:s1887.4:1    12.10   12.10   88.45     7.13 10.00   0     30 (far from here: 7 or 8 a second, long steps)
+ 61   f:jf4853.5:0    1.46   22.76   88.45    17.80 10.00   0     8
+ 62-68 10 m/s on f:jf4853.5:0 and f:s1888.4:0, u up 10 m a second, front over u + hl + E_M every row
+```
+
+The worst stand in view, body 67 (two_wheeler) on f:s1842.1:0: asked 57.8 s, stood at its line from 67.9 s with wait
+counting (speed 0, wait graph edge [queue, 70, order] then [queue, 74, order], then [body, 74, C]), granted 90.98 s:
+about 24 s standing (the scenario samples it at 23.7 s), an honest queue the graph sees. Bodies 70 and 74 ahead of it asked at 37.75 s and 50.08 s.
+
+The cluster f:jf4962/63 over the run (grant time, body, ask time, wait): 17.9 (18, 0.0), 18.9 (2, 0.0), 24.6 (6, 3.7),
+32.0 (9, 7.8), 37.2 (25, 12.6), 42.6 (12, 16.6), 50.9 (11, 23.1), 55.9 (24, 23.0), 59.3 (57, 31.1), 64.4 (13, 33.0),
+72.0 (42, 39.6), 79.9 (70, 42.2), 86.0 (74, 35.9), 91.0 (67, 33.2), 94.0 (54, 32.4), 95.8 (86, 23.3), 101.7 (75, 40.4),
+109.3 (39, 43.6), 117.1 (48, 50.0), 124.9 (90, 57.9). Twenty grants in 107 s (11.2 a minute), almost always one at a
+time, 5 to 8 s apart, each from a standstill at the line; the wait for a grant climbs from 0 to 58 s. This is
+saturation by serial service, as P2-1135 attempt 1 measured (about 9 grants against 13.5 asks a minute), not a stall.
+
+### The scratch site test (acceptance 2)
+
+Scratch test (never in game/tests; run by copying it in with a temporary SUITES line, both removed after):
+/private/tmp/claude-501/-Users-apple-Desktop-code-kalesh/703eebd3-1f48-4808-aab4-2189271548ad/scratchpad/test_zz_p2_1136_scratch.gd
+(copy: harness/reports/rootcause/P2-1136/test_zz_p2_1136_scratch.gd). The frame run on a made site: F1 (40 m) -> P1
+(path 10 m) -> S1 (5.24 m) -> S2 (1.68 m) -> P2 (path 10.08 m) -> E1 (120 m), a crossing F3 -> P3 -> E3 over the stubs.
+The real traffic node on the ledger (live ring, space on, the table built at once), real think and go, the ring's own
+puts taken out; body A (two_wheeler, car_any, auto, bus over six seeds) on F1 asks the run, a car behind it, body B on
+F3. The check: no body whose speed reads over STAND_V moves (a.dist) under 0.05 m in 3 s. Output on today's code
+(full: harness/reports/rootcause/P2-1136/scratch_test_output.txt):
+
+```
+seed 3 (A two_wheeler on F1 at 22 m, B car_any on F3 at 30 m): A granted the run at 0.03 s, ticks over STAND_V 4588 (granted 1063), longest window not advancing 0.00 s, stalls 0
+   3.0 s  P1  s 6.47  u 6.47  speed 8.50  wait 0.00  front 31.06  rear 5.10  body front 7.70  go moved it 60 of 60 ticks
+   4.0 s  S1  s 4.97  u 4.97  speed 8.50  wait 0.00  front 27.43  rear 3.60  body front 6.20  go moved it 60 of 60 ticks
+   5.0 s  P2  s 6.55  u 6.55  speed 8.50  wait 0.00  front 29.01  rear 5.18  body front 7.78  go moved it 60 of 60 ticks
+seed 4 (A car_any, B bus): granted 0.03 s, 4593 ticks over STAND_V (1323 granted), longest window not advancing 0.00 s, stalls 0
+seed 5 (A auto, B two_wheeler): granted 0.13 s, 4877 (1093), 0.00 s, stalls 0
+seed 6 (A bus, B car_any): granted 0.03 s, 4999 (1157), 0.00 s, stalls 0
+seed 7 (A two_wheeler, B bus): granted 0.03 s, 4481 (1233), 0.00 s, stalls 0
+seed 8 (A car_any, B car_any): granted 0.03 s, 4440 (1047), 0.00 s, stalls 0
+PASS test_zz_p2_1136_scratch test_a_granted_run_body_whose_speed_reads_moving_advances (7 checks)
+```
+
+**It does not reproduce: the test passes on today's code.** Every granted body through the two-path run moved on every
+tick for its whole 20 s trace (60 of 60 ticks a second), its body front always under its claim front. There is no
+failing output to show because there is no stall to fail on. A stays granted at once in these seeds (its claim reaches
+the line before B asks); the wait-then-grant case is body 11 and body 90 on the frame above.
+
+### The class check and fix proposed (acceptance 3), and the readers that would miss such a body
+
+One class fix, in the go path (game/ai/traffic_space_ring.gd go): the speed field is what Space.move moved, never a
+wish. After the move, `a.speed = moved / dt` (moved 0 on a refusal or a skip, as line 330 already does for a refusal).
+Then "speed over STAND_V and u still" cannot exist by construction, whatever a future bound or skip does. With it, the
+check: an invariant A ("a body that reads moving advances") in the ring's audit, kept each tick in after(): per body
+the sim time and a.dist when its speed last read under STAND_V; any body whose speed read over STAND_V for 3 s while
+a.dist moved under 0.05 m counts audit.space.stall (+ a list of id, piece, u, speed, front, rear). Fails in the soak
+(test_traffic_separation.gd, every site and seed) and in traffic_ring.js (stall 0), so it fails on any instance in any
+place, not on the frame alone. Today it counts 0 (frame run 3 above, six scratch seeds).
+
+Every reader of the speed (or the wait it drives) that would miss such a body, if one ever existed:
+
+| reader | where | what it reads | misses it because |
+|---|---|---|---|
+| wait graph (stopped list) | game/ai/traffic_space_ring.gd after(), line 136 | `float(a.wait) <= 0.0` skips the body | a.wait grows only when speed < 0.05 and want < 0.05 (go line 326): a body reading 8 m/s has wait 0 |
+| stuck_s take-out | game/ai/traffic_live.gd looked(), line 257 | `a.wait > cfg().stuck_s` | same wait, 0 |
+| junctionMaxS (junction watch) | game/ai/traffic_live.gd step(), line 231 | path piece and `a.speed < STAND_V` | speed reads over STAND_V |
+| stand in view and rolling (traffic('view')) | game/debug/life_probe.gd in_view, lines 120-123 | rolling: `a.speed > 0.5`; standMaxS: a.wait | counted as rolling, stand 0 |
+| the quick soak | game/tests/test_traffic_separation.gd _soak, lines 163-164 | waitMax and the STAND_S dead lock from a.wait; on the ledger the wait graph's counts | wait 0, and the graph never lists it |
+| junction byInfo (debug traffic('junctions')) | game/debug/route_probe.gd | speed, wait, heldAt | speed and wait as above; heldAt is the ask time (the misread of this task) |
+
+### Frames, zones and objects read (acceptance 4: the reader is the orchestrator's, not this builder)
+
+| item | pass or fail | evidence |
+|---|---|---|
+| traffic_ring_frame_space, clean run 4 | pass (the scenario's own checks: overlaps 0, dead locks 0, no blocker 0, junctionMaxS 0.27, stand 23.7 under standS 25) | harness/reports/latest.json; median moving in view 10 (1 to 19), in view 23 (max 28), put down 179 |
+| shot traffic_ring_frame_space_a (mid watch) | pass: the player's car stands in lane 2, traffic in view ahead on the Ring Road and the flyover side, no bodies inside each other, HUD off the player | harness/reports/rootcause/P2-1136/traffic_ring_frame_space_a.png (1600 px) |
+| shot traffic_ring_frame_space_b (end) | pass: an auto, two scooters and cars pass on the right lanes, rest on the road, nothing floating or overlapping | harness/reports/rootcause/P2-1136/traffic_ring_frame_space_b.png (1600 px) |
+| body 90 (two_wheeler), "stalled" | fail of the premise: it was waiting, then moving | asked 67.02, granted 124.92, 8.43 m/s at 128.4 (run 2, 3, 4) |
+| body 11 (car_any), the same run granted | pass: advanced every tick for 17 s after its grant | per second trace above |
+| body 67 (two_wheeler), the worst stand in view | pass as a queue (the wait graph sees it: edge queue then body C) | about 24 s at its line, asked 57.8, granted 90.98 |
+| the cluster f:jf4962/63 | fail at capacity (not a stall) | 20 grants in 107 s, one at a time, waits up to 57.9 s |
+| invariant A (speed over STAND_V and no advance for 3 s), every agent | pass: 0 | run 3 counters, 340,351 ticks |
+| Space.move refusals | pass: 0 | run 3 counters |
+| scratch site test, six seeds | pass (does not reproduce) | scratch_test_output.txt |
+
+Cost with the load (judged only in the window): run 4 traffic tick 7.17 ms (max 45.0), frame p50 16.3 ms, p95 22.8 ms,
+805 draw calls, load 4.8 then 4.1 on 12 cores, boot 6.9 s to load (the parked window on a loaded machine).
+
+### What P2-1137 should be now, and the findings for tasks
+
+P2-1137 (already planned as "the stall fix") has no stall to fix. It should take the class fix and check above (speed
+is what the move moved; invariant A counted in audit.space and failed in the soak and traffic_ring.js), which costs
+little and closes the class for good, and the frame's standS goes back to 20 only once the cluster's capacity is fixed
+(below), not by P2-1137.
+
+Findings for tasks (the orchestrator adds them; this run edits no backlog):
+
+1. **bug, world lane: the junction's held record and the debug hook name the ask time as the grant time.** The misread
+   that cost P2-1135 attempt 2 and this task. Acceptance: (1) traffic_junction.gd held records keep the grant time
+   apart from the ask time, and traffic('junctions') byInfo prints both (reqT, grantT), with a unit test that a
+   request asked at t1 and granted at t2 reads reqT t1 and grantT t2; (2) at traffic_ring_frame_space the printed
+   byInfo of body 90 reads reqT 67.0 and grantT 124.9.
+2. **feature (traffic foundation), world lane: the frame cluster f:jf4962/63 serves one movement at a time.** Twenty
+   grants in 107 s, each from a standstill at the line, 5 to 8 s apart; the wait for a grant climbs to 58 s. Acceptance:
+   (1) a made site test of the cluster's movements (two runs and three single paths into s1887, as at the frame) prints
+   which pairs the ledger lets run together and the grants a minute, and fails while two movements that do not cross
+   (same-way merges into different exit lanes) are never granted at once; (2) at traffic_ring_frame_space the cluster
+   grants at least 1.3 times as many a minute as now (11.2) and the longest wait for a grant is under 30 s, overlaps 0,
+   dead locks 0.
+3. **bug, world lane: the stand checks read the longest unbroken stand, not the time in a queue.** a.wait goes back to
+   0 whenever a body creeps (body 90 queued 58 s; its wait never read over 15.3 s), so standS and stuck_s undercount a
+   queue. Acceptance: (1) traffic('view') and traffic_ring.js print and judge, for bodies in view, the age of their
+   junction request (now minus its ask time) beside the stand; (2) the soak prints the longest request age per site;
+   (3) test: a body that creeps 0.5 m every 5 s for 40 s at a line reads a request age of 40 s.
+
+Polish (one task, verify and harness tooling): the junctions hook's `u` and `front` are route metres whose zero moves
+when release cuts the route (body 90: u 227.8 then 7.9 one second later), so print piece and s beside them; the
+life_probe `rolling` counts speed over 0.5 m/s as moving without checking that the body moved; name both in
+GAME_HOOKS.md.
+
+### P2-1136 independent reader (Sonnet, not the builder, 2026-12-11)
+- Code: confirmed. traffic_junction.gd stores `"t": q.t` (the request time) in `held`, and route_probe.gd `heldAt` reads it. No grant time is stored. Pass.
+- Trace: supports "granted 124.92 s, moving after" (speed 0.22, 2.82, 5.42, 8.02 m/s after the grant). The u values differ between rows because the route origin moves when the body leaves pieces behind (already in the polish note). Pass.
+- Shots traffic_ring_frame_space_a.png and _b.png: traffic on separate lanes, no bodies inside each other, HUD in its corners and off the player, no debug overlay. Pass, both.
+- Gaps (carried to the replan): the scratch site never makes a wait-then-grant case; body 90 has only 3.6 s after its grant in the run (body 11 covers a longer post-grant run); "saturation" is shown as a grant rate, not as the junction's capacity ceiling.
+- Verdict: "no stall, a queue plus a mislabelled field" is supported.

@@ -3697,3 +3697,22 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-11 03:52 refine R-097 closed by P2-1124: fixed in the text group rework
 - 2026-12-11 03:52 refine R-173 closed by P2-1124: fixed in the text group rework
 - 2026-12-11 03:52 refine R-043 closed by P2-1124: replaced by the owner's 2026-12-10 GTA VI direction
+- 2026-12-11 03:54 [P2-1125] start (attempt 1): The whole new HUD in M01 by day and by night: every group together, nothing overlaps
+- 2026-12-11 04:07 [P2-1135] done: Class rank at space ring junctions (main 60, minor 40, trunk 70) with a 12 s wait cap; the density hold is dropped (parked in DEFERRED). Made site 6 seeds x1.39 to x2.74 over first come, minor wait max 18.4 s; CP 12.3 s, ITO 0 s, frame 23.8 s stand (bar 25 here, 20 returns with P2-1137); soak 0 overlaps; 96 traffic tests; check:merge OK 600eb213c.
+- 2026-12-11 04:07 refine R-186 added from P2-1135 [check] traffic: a body stands 23.8 s in view (bar 20 s); the stall P2-1136 and P2-1137 cover
+- 2026-12-11 04:07 [P2-1136] start (attempt 1): Root cause (read only): a granted ring body whose speed reads moving never advances at the frame junction
+- 2026-12-11 04:33 [P2-1136] done: Read only. No stall: body 90 asked at 67.0 s and was granted at 124.9 s; heldAt in traffic('junctions') prints the ask time (traffic_junction.gd held.t = q.t). The frame stand is a queue at a junction that grants one movement at a time. 4 frame runs, 0 ticks with speed and no movement, 0 Space.move refusals. Independent reader agrees. Findings go to a planner replan (P2-1137 reshaped).
+- 2026-12-11 04:36 [P2-1137] edited: title, desc, accept
+- 2026-12-11 04:36 added 2 tasks: P2-1138, P2-1139
+- 2026-12-11 04:36 [P2-1133] edited: desc
+- 2026-12-11 04:36 [P2-1134] edited: desc, accept
+- 2026-12-11 04:36 [P2-1132] edited: desc
+- 2026-12-11 04:36 [P2-1134] deps now: P2-1129, P2-1135, P2-1137, P2-1138, P2-1139
+- 2026-12-11 04:36 [P2-1132] deps now: P2-1135, P2-1133, P2-1134, P2-1137, P2-1138, P2-1139
+- 2026-12-11 04:37 [P2-1137] tagged: lane world, look false
+- 2026-12-11 04:37 [P2-1138] tagged: lane world, look false
+- 2026-12-11 04:37 [P2-1139] tagged: lane world, look false
+- 2026-12-11 04:37 order set: P2-1137, P2-1138, P2-1139, P2-1133, P2-1134, P2-1132, P2-1113, P2-1086
+- 2026-12-11 04:37 refine R-187 added [check] traffic: byInfo u and front are route metres whose zero moves when release cuts the route (body 90: u 227.8 then 7.9 a second later); print piece and s along it beside u and front, and say so in GAME_HOOKS.md (from P2-1136)
+- 2026-12-11 04:37 refine R-188 added [check] traffic: rolling counts a body with speed over 0.5 m/s as moving without checking it moved; true by construction once P2-1137 sets speed from the move; check it then, and name what rolling means in GAME_HOOKS.md (from P2-1136)
+- 2026-12-11 04:38 [P2-1137] start (attempt 1): Ledger truth: a junction hold keeps its grant time, and a ring body's speed is what it moved
