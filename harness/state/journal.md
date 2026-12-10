@@ -3609,3 +3609,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-11 00:36 refine R-157 added from P2-1118 [10m] hud: the halo contrast of the words over a pale yellow roof is 2.6, below the 6.5 over dark ground
 - 2026-12-11 00:36 refine R-158 added from P2-1118 [check] input: interact has no pad button, so a pad user still sees the E key ring
 - 2026-12-11 00:36 refine R-085 closed by P2-1118: gp_prompt_look: 0 dots and 0 prompts on the elder over 91 day and 81 night reads while he talks
+- 2026-12-11 00:37 [P2-1119] start (attempt 1): Minimap panel like GTA VI: a frosted see-through rounded rectangle, light by day, soft navy and violet by night
