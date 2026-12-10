@@ -2551,6 +2551,18 @@
       "text": "Bring the HUD final look forward in the gameplay lane, right after P2-1076: rebuild the minimap, captions, button prompts, compass and the wanted, ammo and weapon corner to match harness/design/HUD_GTA6_REFERENCE.md 'Owner direction 2026-12-10' and the images in harness/design/reference/hud_owner_2026-12-10/ (own icons, shippable fonts, no Rockstar assets). Captions Hinglish only: convert existing caption and dialogue text, and the content-writer writes Hinglish from now on. Fold or cut overlapping tasks (P2-1103 HUD settings, grey HUD refine rows). Each task one system, at most 3 acceptance lines, a side by side shot against the reference image.",
       "at": "2026-12-10T15:03:02.575Z",
       "status": "open"
+    },
+    {
+      "id": "RP-196",
+      "msg": "mmxhot1z7",
+      "text": "im saying because in ouor captions u added some backgorund trnasluent bg and font looks weird too or maybe too big map is too dakr in day and night mode not a soft looks like how i shared now",
+      "at": "2026-12-10T15:03:53.890Z",
+      "status": "done",
+      "done": {
+        "at": "2026-12-10T15:03:53.890Z",
+        "by": "orchestrator",
+        "note": "Added caption and minimap faults to HUD_GTA6_REFERENCE.md and to the open replan RP-195"
+      }
     }
   ]
 }

@@ -3522,3 +3522,5 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-10 20:17 [P2-1112] start (attempt 1): The space traffic ring passes the three site soak and becomes the ring default
 - 2026-12-10 20:33 replan RP-195 from note mmxhor73f: open
 - 2026-12-10 20:33 mentor message mmxhor73f handled (triage direction): Got it. The HUD final look is built now from your three GTA VI images: frosted minimap with day and night tint, glowing route, world button prompts, plain white captions, stars and ammo top right. Captions in Hinglish only. It goes right after the M01 mission now in build.
+- 2026-12-10 20:33 replan RP-196 from note mmxhot1z7: applied: Added caption and minimap faults to HUD_GTA6_REFERENCE.md and to the open replan RP-195
+- 2026-12-10 20:33 mentor message mmxhot1z7 handled (triage direction): Clear: captions lose the see-through box and get a smaller clean font; the map becomes the soft frosted panel by day and night. Added to the HUD plan in progress (RP-195).
