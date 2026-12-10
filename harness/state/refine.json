@@ -2060,6 +2060,30 @@
       "what": "fails on main too: the interim 488 m route from the auto stand gives 2 headings, the check wants 4; it needs a target whose route turns",
       "from": "P2-1120",
       "state": "open"
+    },
+    {
+      "id": "R-167",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "traffic",
+      "class": "",
+      "sev": "check",
+      "where": "frame Ring Road f:jf4962/63",
+      "what": "a two-wheeler stands 23.7 s in view; the 20 s bar is P2-1135's",
+      "from": "P2-1131",
+      "state": "open"
+    },
+    {
+      "id": "R-168",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "verify",
+      "class": "",
+      "sev": "check",
+      "where": "boot_title",
+      "what": "check:merge smoke failed once on the engine CowData line with scenarios side by side under load; clean alone",
+      "from": "P2-1131",
+      "state": "open"
     }
   ],
   "notes": [

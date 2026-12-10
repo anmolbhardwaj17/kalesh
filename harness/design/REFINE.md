@@ -2,7 +2,7 @@
 
 Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows: 166 (open 152, closed 14). Open by sev: car 27, 10m 42, 3m 13, perf 19, check 51.
+Rows: 168 (open 154, closed 14). Open by sev: car 27, 10m 42, 3m 13, perf 19, check 53.
 
 ## How to use it
 
@@ -19,7 +19,7 @@ None: no system has 2 open rows of one class.
 
 ## Open rows by system
 
-- traffic: 30 (car 5, 10m 2, 3m 1, perf 8, check 14)
+- traffic: 31 (car 5, 10m 2, 3m 1, perf 8, check 15)
 - hud: 22 (car 1, 10m 14, 3m 1, check 6)
 - missions: 12 (car 1, 10m 5, 3m 1, check 5)
 - map screen: 8 (10m 6, check 2)
@@ -31,13 +31,13 @@ None: no system has 2 open rows of one class.
 - gps: 3 (car 2, perf 1)
 - people ring: 3 (10m 2, perf 1)
 - save: 3 (car 1, check 2)
+- verify: 3 (perf 1, check 2)
 - bake: 2 (check 2)
 - frame landmarks: 2 (car 2)
 - givers: 2 (10m 1, check 1)
 - golden traffic: 2 (perf 1, check 1)
 - traffic ring: 2 (car 1, perf 1)
 - vehicles: 2 (car 1, check 1)
-- verify: 2 (perf 1, check 1)
 - audio requests: 1 (check 1)
 - cards: 1 (car 1)
 - CP kit: 1 (10m 1)
@@ -74,7 +74,7 @@ None: no system has 2 open rows of one class.
 - world/ai: 1 (check 1)
 - Yamuna: 1 (10m 1)
 
-## Open rows (152)
+## Open rows (154)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
@@ -230,6 +230,8 @@ None: no system has 2 open rows of one class.
 | R-164 | 12-10 | self | minimap | - | 10m | route stops | stop labels sit over road lines | P2-1120 |
 | R-165 | 12-10 | self | minimap | - | car | route line | the route is still thinner than the reference ribbon (the 8 to 10 px cap) and the day glow is faint on the light glass | P2-1120 |
 | R-166 | 12-10 | self | verify | - | check | gp_minimap_route | fails on main too: the interim 488 m route from the auto stand gives 2 headings, the check wants 4; it needs a target whose route turns | P2-1120 |
+| R-167 | 12-10 | self | traffic | - | check | frame Ring Road f:jf4962/63 | a two-wheeler stands 23.7 s in view; the 20 s bar is P2-1135's | P2-1131 |
+| R-168 | 12-10 | self | verify | - | check | boot_title | check:merge smoke failed once on the engine CowData line with scenarios side by side under load; clean alone | P2-1131 |
 
 ## Closed rows (14)
 
