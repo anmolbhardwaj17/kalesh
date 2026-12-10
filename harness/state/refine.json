@@ -1877,6 +1877,18 @@
       "what": "the 22:00 street frame on the sheet is lit like day; check the sheet sets the hour before the shot",
       "from": "P2-1116",
       "state": "open"
+    },
+    {
+      "id": "R-153",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "traffic",
+      "class": "",
+      "sev": "check",
+      "where": "frame and CP approaches",
+      "what": "two approach lanes of one junction conflict before their safe lines and make long C chains across approaches (f:s2067.2:3 with f:s1842.1:0, CP s2462.4 with s2463.5); the two f:s2067 lanes zip each other by C",
+      "from": "P2-1130",
+      "state": "open"
     }
   ],
   "notes": [
