@@ -1100,7 +1100,12 @@
       "where": "subtitles on foot",
       "what": "raised over the feet, the subtitle now covers the shins; frame the character higher like GTA VI",
       "from": "P2-1099",
-      "state": "open"
+      "state": "closed",
+      "closed": {
+        "at": "2026-12-10T18:29:13.413Z",
+        "by": "P2-1117",
+        "note": "gp_captions shots: no Devanagari row, 0 px over the shins, 0 px overlap with the start card"
+      }
     },
     {
       "id": "R-090",
