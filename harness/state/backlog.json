@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-10T17:29:59.562Z",
+  "updated": "2026-12-10T17:30:02.935Z",
   "phases": [
     {
       "id": "P0",
@@ -40330,7 +40330,7 @@
       "id": "P2-1131",
       "phase": "P2",
       "title": "Junction queue throughput on the space traffic ring: no queued body stands over 20 s in view",
-      "desc": "Traffic foundation F10b. Pillar: The city opens up. Build the one class fix the root cause report harness/reports/rootcause/P2-1112_queues.md proposes (the previous task in this chain), inside the ledger, the reservation, the claim or the wait graph only: no new rule outside them, and traffic_guard.gd, traffic_way.gd, traffic_sweep.gd and the old ring branches are not touched (knowledge RP-192 line). It must end the long queue stands at ITO and the frame and the bus versus approach stretch dead lock while invariant W and the safe line keep holding (test_traffic_safe_line.gd stays green). Add two scenario variants beside traffic_ring_cp_space: traffic_ring_ito_space and traffic_ring_frame_space (query traffic-space=on, same script and params as traffic_ring_ito and traffic_ring_frame, not in quick). ring.json space stays false (the flip is the next task). Start from an up to date main. Never edits the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km, plus the Chowk mouth): the zones keep their old step, golden views unchanged.",
+      "desc": "Traffic foundation F10b. Pillar: The city opens up. Build the one class fix the root cause report harness/reports/rootcause/P2-1112_queues.md proposes (the previous task in this chain), inside the ledger, the reservation, the claim or the wait graph only: no new rule outside them, and traffic_guard.gd, traffic_way.gd, traffic_sweep.gd and the old ring branches are not touched (knowledge RP-192 line). It must end the long queue stands at ITO and the frame and the bus versus approach stretch dead lock while invariant W and the safe line keep holding (test_traffic_safe_line.gd stays green). Add two scenario variants beside traffic_ring_cp_space: traffic_ring_ito_space and traffic_ring_frame_space (query traffic-space=on, same script and params as traffic_ring_ito and traffic_ring_frame, not in quick). ring.json space stays false (the flip is the next task). Start from an up to date main. Never edits the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km, plus the Chowk mouth): the zones keep their old step, golden views unchanged. Root cause: P2-1130. Flip: P2-1132.",
       "accept": [
         "The root cause report's test fails on the code before the fix and passes after (both outputs in the report); test_traffic_safe_line.gd and every traffic suite green (test count printed)",
         "traffic_ring_ito_space and traffic_ring_frame_space run once each (--jobs 1, real inputs): overlaps 0, 5 to 20 moving in view, no body standing over 20 s in view, 0 dead locks; one shot each read; the ring tick printed with the load",
