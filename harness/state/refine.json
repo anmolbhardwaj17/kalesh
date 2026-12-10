@@ -2357,6 +2357,18 @@
       "what": "byInfo u and front are route metres whose zero moves when release cuts the route (body 90: u 227.8 then 7.9 a second later); print piece and s along it beside u and front, and say so in GAME_HOOKS.md",
       "from": "P2-1136",
       "state": "open"
+    },
+    {
+      "id": "R-188",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "traffic",
+      "class": "",
+      "sev": "check",
+      "where": "life_probe.gd in_view rolling count, docs/GAME_HOOKS.md",
+      "what": "rolling counts a body with speed over 0.5 m/s as moving without checking it moved; true by construction once P2-1137 sets speed from the move; check it then, and name what rolling means in GAME_HOOKS.md",
+      "from": "P2-1136",
+      "state": "open"
     }
   ],
   "notes": [

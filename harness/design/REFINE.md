@@ -2,7 +2,7 @@
 
 Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows: 187 (open 164, closed 23). Open by sev: car 27, 10m 47, 3m 16, perf 19, check 55.
+Rows: 188 (open 165, closed 23). Open by sev: car 27, 10m 47, 3m 16, perf 19, check 56.
 
 ## How to use it
 
@@ -19,7 +19,7 @@ None: no system has 2 open rows of one class.
 
 ## Open rows by system
 
-- traffic: 33 (car 5, 10m 2, 3m 1, perf 8, check 17)
+- traffic: 34 (car 5, 10m 2, 3m 1, perf 8, check 18)
 - hud: 32 (car 1, 10m 21, 3m 4, check 6)
 - missions: 12 (car 1, 10m 5, 3m 1, check 5)
 - map screen: 8 (10m 6, check 2)
@@ -72,7 +72,7 @@ None: no system has 2 open rows of one class.
 - world/ai: 1 (check 1)
 - Yamuna: 1 (10m 1)
 
-## Open rows (164)
+## Open rows (165)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
@@ -240,6 +240,7 @@ None: no system has 2 open rows of one class.
 | R-185 | 12-10 | self | hud | - | 10m | goal text night | a lamp post behind the goal text cuts the words at night (no backing at all) | P2-1124 |
 | R-186 | 12-10 | self | traffic | - | check | frame Ring Road f:jf4962/63 | a body stands 23.8 s in view (bar 20 s); the stall P2-1136 and P2-1137 cover | P2-1135 |
 | R-187 | 12-10 | self | traffic | - | check | traffic('junctions') hook (game/debug/route_probe.gd), docs/GAME_HOOKS.md | byInfo u and front are route metres whose zero moves when release cuts the route (body 90: u 227.8 then 7.9 a second later); print piece and s along it beside u and front, and say so in GAME_HOOKS.md | P2-1136 |
+| R-188 | 12-10 | self | traffic | - | check | life_probe.gd in_view rolling count, docs/GAME_HOOKS.md | rolling counts a body with speed over 0.5 m/s as moving without checking it moved; true by construction once P2-1137 sets speed from the move; check it then, and name what rolling means in GAME_HOOKS.md | P2-1136 |
 
 ## Closed rows (23)
 

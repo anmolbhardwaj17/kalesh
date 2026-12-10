@@ -3714,3 +3714,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-11 04:37 [P2-1139] tagged: lane world, look false
 - 2026-12-11 04:37 order set: P2-1137, P2-1138, P2-1139, P2-1133, P2-1134, P2-1132, P2-1113, P2-1086
 - 2026-12-11 04:37 refine R-187 added [check] traffic: byInfo u and front are route metres whose zero moves when release cuts the route (body 90: u 227.8 then 7.9 a second later); print piece and s along it beside u and front, and say so in GAME_HOOKS.md (from P2-1136)
+- 2026-12-11 04:37 refine R-188 added [check] traffic: rolling counts a body with speed over 0.5 m/s as moving without checking it moved; true by construction once P2-1137 sets speed from the move; check it then, and name what rolling means in GAME_HOOKS.md (from P2-1136)
