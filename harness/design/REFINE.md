@@ -2,7 +2,7 @@
 
 Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows: 138 (open 132, closed 6). Open by sev: car 20, 10m 37, 3m 12, perf 18, check 45.
+Rows: 145 (open 139, closed 6). Open by sev: car 22, 10m 40, 3m 13, perf 18, check 46.
 
 ## How to use it
 
@@ -19,12 +19,12 @@ None: no system has 2 open rows of one class.
 
 ## Open rows by system
 
-- traffic: 27 (car 3, 10m 2, 3m 1, perf 8, check 13)
-- hud: 18 (car 1, 10m 10, 3m 2, check 5)
-- missions: 11 (10m 5, 3m 1, check 5)
+- traffic: 28 (car 3, 10m 2, 3m 1, perf 8, check 14)
+- hud: 21 (car 1, 10m 13, 3m 2, check 5)
+- missions: 12 (car 1, 10m 5, 3m 1, check 5)
 - map screen: 8 (10m 6, check 2)
 - harness: 5 (check 5)
-- passengers: 4 (10m 2, 3m 1, check 1)
+- passengers: 5 (10m 2, 3m 2, check 1)
 - backdrop band: 3 (car 2, perf 1)
 - boot: 3 (perf 2, check 1)
 - gps: 3 (car 2, perf 1)
@@ -65,10 +65,11 @@ None: no system has 2 open rows of one class.
 - streaming: 1 (perf 1)
 - wanted HUD: 1 (10m 1)
 - wires (Blender): 1 (10m 1)
+- world lanes: 1 (car 1)
 - world/ai: 1 (check 1)
 - Yamuna: 1 (10m 1)
 
-## Open rows (132)
+## Open rows (139)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
@@ -204,6 +205,13 @@ None: no system has 2 open rows of one class.
 | R-136 | 12-10 | self | traffic | - | car | space ring | no horns and no hazard lights for a stood body | P2-1111 |
 | R-137 | 12-10 | self | traffic | - | check | traffic_waits.gd other_way | exit room check looks only at the piece after a path; a reroute into a split path checks the second path piece, not the real exit | P2-1127 |
 | R-138 | 12-10 | self | traffic | - | check | CP soak | one body stood on a lane 20.3 s (taken out stuck), same before and after; not on a junction path | P2-1127 |
+| R-139 | 12-10 | self | hud | - | 10m | tracker | keeps the old goal and its frozen station timer after the banner shows the next goal (M01_pahadi shows 5:54) | P2-1076 |
+| R-140 | 12-10 | self | hud | - | 10m | next-goal banner | translucent banner over the compass is hard to read against buildings (M01_station) | P2-1076 |
+| R-141 | 12-10 | self | hud | - | 10m | M01_goal | start card overlaps the subtitle box at bottom centre | P2-1076 |
+| R-142 | 12-10 | self | world lanes | - | car | slip road at (1268, -4748) | kerb lane crosses the island nose, an auto hits it at 30 km/h; baked links allow no lane changes | P2-1076 |
+| R-143 | 12-10 | self | missions | - | car | Pahadi drop | drop point on Janpath lane centre, the nervous man gets out mid-road | P2-1076 |
+| R-144 | 12-10 | self | traffic | - | check | mission verify runs | traffic off, so near misses and horn reaction are not exercised | P2-1076 |
+| R-145 | 12-10 | self | passengers | - | 3m | thrown passengers | crouch in the climb pose on the road | P2-1076 |
 
 ## Closed rows (6)
 

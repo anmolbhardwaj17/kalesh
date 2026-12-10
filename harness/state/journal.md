@@ -3553,3 +3553,11 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-10 21:55 refine R-137 added from P2-1127 [check] traffic: exit room check looks only at the piece after a path; a reroute into a split path checks the second path piece, not the real exit
 - 2026-12-10 21:55 refine R-138 added from P2-1127 [check] traffic: one body stood on a lane 20.3 s (taken out stuck), same before and after; not on a junction path
 - 2026-12-10 21:55 [P2-1112] start (attempt 2): The space traffic ring passes the three site soak and becomes the ring default
+- 2026-12-10 22:53 [P2-1076] done: M01 Train at 6:10 as data on the runner: giver at the golden street stand, family hail, timer to New Delhi station with gali and main road marked, Ajmeri Gate drop, nervous passenger to Pahadi Market who leaves the bag, pass card with fare, time and best. travel_budget 0 problems (hail moved inside PD-01). route_m01_gali 280 s and route_m01_main 529 s inside the 660 s timer. verify --milestone M01 OK, 6 beats in 329 s. Goal and marker at 0.03 s. Fails show their reason, retry in under 0.2 s. check:merge green on f74ff13f4, 0 console errors.
+- 2026-12-10 22:53 refine R-139 added from P2-1076 [10m] hud: keeps the old goal and its frozen station timer after the banner shows the next goal (M01_pahadi shows 5:54)
+- 2026-12-10 22:53 refine R-140 added from P2-1076 [10m] hud: translucent banner over the compass is hard to read against buildings (M01_station)
+- 2026-12-10 22:53 refine R-141 added from P2-1076 [10m] hud: start card overlaps the subtitle box at bottom centre
+- 2026-12-10 22:53 refine R-142 added from P2-1076 [car] world lanes: kerb lane crosses the island nose, an auto hits it at 30 km/h; baked links allow no lane changes
+- 2026-12-10 22:53 refine R-143 added from P2-1076 [car] missions: drop point on Janpath lane centre, the nervous man gets out mid-road
+- 2026-12-10 22:53 refine R-144 added from P2-1076 [check] traffic: traffic off, so near misses and horn reaction are not exercised
+- 2026-12-10 22:53 refine R-145 added from P2-1076 [3m] passengers: crouch in the climb pose on the road
