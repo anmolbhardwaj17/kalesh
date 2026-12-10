@@ -447,7 +447,12 @@
       "where": "Saved note",
       "what": "The Saved note uses the default font and a grey panel; Teko or Mukta and the signed colours in the HUD look pass",
       "from": "P2-1064",
-      "state": "open"
+      "state": "closed",
+      "closed": {
+        "at": "2026-12-10T22:22:09.772Z",
+        "by": "P2-1124",
+        "note": "fixed in the text group rework"
+      }
     },
     {
       "id": "R-038",

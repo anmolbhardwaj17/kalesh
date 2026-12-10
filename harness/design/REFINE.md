@@ -2,7 +2,7 @@
 
 Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows: 185 (open 167, closed 18). Open by sev: car 28, 10m 51, 3m 16, perf 19, check 53.
+Rows: 185 (open 166, closed 19). Open by sev: car 28, 10m 50, 3m 16, perf 19, check 53.
 
 ## How to use it
 
@@ -48,7 +48,6 @@ None: no system has 2 open rows of one class.
 - far_ring_edge check: 1 (check 1)
 - ground bench: 1 (3m 1)
 - harness task tool: 1 (check 1)
-- HUD: 1 (10m 1)
 - HUD look pass: 1 (10m 1)
 - input: 1 (check 1)
 - intake spec (Blender): 1 (check 1)
@@ -74,7 +73,7 @@ None: no system has 2 open rows of one class.
 - world/ai: 1 (check 1)
 - Yamuna: 1 (10m 1)
 
-## Open rows (167)
+## Open rows (166)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
@@ -113,7 +112,6 @@ None: no system has 2 open rows of one class.
 | R-034 | 12-03 | reader | ground bench | material | 3m | ground bench g1 to g5 | Material and detail weak on g1, g2, g3, g5; g5 grid shows at 10 m; g4 kerb UV stretch | P2-796 |
 | R-035 | 12-09 | self | save | flow | car | title Continue | Continue does not yet put the player at the saved place and vehicle; the save holds them | P2-1064 |
 | R-036 | 12-09 | self | save | check | check | GAME_HOOKS Optional | The debug hook save(op) is not built; state().progress covers reading | P2-1064 |
-| R-037 | 12-09 | self | HUD | look | 10m | Saved note | The Saved note uses the default font and a grey panel; Teko or Mukta and the signed colours in the HUD look pass | P2-1064 |
 | R-038 | 12-09 | self | save | data | check | save place | No lookup from a place to a district or block sheet id yet (frame block plus metres only) | P2-1064 |
 | R-039 | 12-09 | self | economy | tune | 10m | new game | Starting money 300, 1500, 800 is a first guess; busted and wasted money rules wait for the wanted system | P2-1064 |
 | R-041 | 12-09 | self | wanted HUD | feature | 10m | minimap during a search | Tint the whole minimap during a search in place of the rim | GAMEPLAY_TRACK 5.5 |
@@ -246,11 +244,12 @@ None: no system has 2 open rows of one class.
 | R-184 | 12-10 | self | hud | - | 3m | hints | the wide Space pill pushes its words right of the other rows | P2-1124 |
 | R-185 | 12-10 | self | hud | - | 10m | goal text night | a lamp post behind the goal text cuts the words at night (no backing at all) | P2-1124 |
 
-## Closed rows (18)
+## Closed rows (19)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From | Closed |
 |---|---|---|---|---|---|---|---|---|---|
 | R-008 | 12-08 | self | frame masses | overlap | car | 942 frame tiles | Masses overlap each other: 29 percent of bay columns stand in a neighbour mass (masses.ts) | P2-959, P2-1063 | 12-09 by orchestrator: a scan of all 121,045 frame masses found 0 pairs overlapping more than 5 cm; they touch along party walls; kit_recipe.gd clearance handles it |
+| R-037 | 12-09 | self | HUD | look | 10m | Saved note | The Saved note uses the default font and a grey panel; Teko or Mukta and the signed colours in the HUD look pass | P2-1064 | 12-10 by P2-1124: fixed in the text group rework |
 | R-040 | 12-09 | self | HUD look pass | shape | 10m | minimap | Minimap shape: rounded rectangle against HUD.md's rounded square; settle in the look pass (P3-002) | GAMEPLAY_TRACK 5.5 | 12-10 by P2-1119: gp_minimap_look shots: rounded rectangle about 1.7 to 1, 18 px corners, bottom left |
 | R-045 | 12-08 | self | missions | - | check | game/missions/world_adapter.gd | restore() only puts back vehicle pose and health; on-foot mode, actors and left_area come with GP-3 | P2-1065 | 12-08 by P2-1066 |
 | R-052 | 12-09 | self | hud | - | 10m | dot | white 5 px dot with no outline is faint against the sky at 10 m | P2-1067 | 12-10 by P2-1100: the usable dot has a dark outline (2 px at 1080p, 90 percent); shot gp_hints_dot_sky shows it on the sky over the auto's roof |

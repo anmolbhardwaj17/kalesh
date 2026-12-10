@@ -3692,3 +3692,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-11 03:52 refine R-183 added from P2-1124 [10m] hud: Saved note is small and sits inside the safe margin
 - 2026-12-11 03:52 refine R-184 added from P2-1124 [3m] hud: the wide Space pill pushes its words right of the other rows
 - 2026-12-11 03:52 refine R-185 added from P2-1124 [10m] hud: a lamp post behind the goal text cuts the words at night (no backing at all)
+- 2026-12-11 03:52 refine R-037 closed by P2-1124: fixed in the text group rework
