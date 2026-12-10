@@ -256,6 +256,8 @@ func _wrong_way_run(with_g: bool, seed: int) -> Dictionary:
 	add.call("W", "lane", Vector3(0, 0, -120), Vector3(0, 0, -50), ["Wx"])
 	add.call("G", "lane", Vector3(0, 0, -50), Vector3(0, 0, -100), ["Gx"])
 	lanes.attach({}, {"pieces": made, "on": false})
+	# (P2-1097) the lane reader drops the wrong-way link; put it back so this proves the traffic's own net (TG.joins)
+	lanes.pieces["J"]["next"] = (lanes.pieces["J"].nx0 as Array).duplicate()
 	var clock: Node = tree.root.get_node_or_null("SimClock")
 	var t_was := float(clock.t) if clock != null else 0.0
 	# a camera on the site: the body is in sight, so at a road's end it waits there (Live.lost) instead of being taken out

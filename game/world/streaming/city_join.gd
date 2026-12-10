@@ -23,6 +23,7 @@ static func attach(city: Node3D) -> void:
 		if pre != "":
 			city.lanes.prefix[key] = pre
 	city.lanes.add_bridges(index.bridges)
+	city.lanes.sets = index.sets
 	var edges: Node3D = CityEdges.new()
 	edges.start(city, CityIndex.FRAME_DIR, index.frame_bake_hash)
 	city.add_child(edges)

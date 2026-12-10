@@ -62,6 +62,7 @@ const SUITES := [
 	"res://tests/test_spawn_pins.gd",
 	"res://tests/test_access_routes.gd",
 	"res://tests/test_city_index.gd",
+	"res://tests/test_lane_joins.gd",
 	"res://tests/test_traffic.gd",
 	"res://tests/test_traffic_solid.gd",
 	"res://tests/test_stand_ground.gd",
