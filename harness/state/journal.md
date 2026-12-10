@@ -3519,3 +3519,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-10 20:15 refine R-134 added from P2-1111 [car] traffic: 5 moving in view vs 7 on the old ring; queues wait up to 19 s
 - 2026-12-10 20:15 refine R-135 added from P2-1111 [check] traffic: still whole-stretch; 2 loops in one mid-task soak, none in the final
 - 2026-12-10 20:15 refine R-136 added from P2-1111 [car] traffic: no horns and no hazard lights for a stood body
+- 2026-12-10 20:17 [P2-1112] start (attempt 1): The space traffic ring passes the three site soak and becomes the ring default
