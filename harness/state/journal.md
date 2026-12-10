@@ -3725,3 +3725,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-11 05:09 refine R-194 added from P2-1125 [10m] hud: letters barely legible at 10 m
 - 2026-12-11 05:09 refine R-195 added from P2-1125 [check] hud: the wanted and weapon corner is not shown in any M01 beat, so its M01 layout is unproven
 - 2026-12-11 05:09 refine R-196 added from P2-1125 [10m] hud: SAVED / MISSION DONE tiny and low contrast by day
+- 2026-12-11 05:11 [P2-1077] start (attempt 1): M02 Who wants the bag: mission data, play script, and the slice in one sitting
