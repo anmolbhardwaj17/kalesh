@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-10T16:15:58.266Z",
+  "updated": "2026-12-10T16:25:14.798Z",
   "phases": [
     {
       "id": "P0",
@@ -40230,12 +40230,15 @@
       "agent": "builder",
       "priority": 1,
       "kind": "bug",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-12-10T16:09:04.737Z",
       "type": "bug",
-      "started": "2026-12-10T16:15:58.266Z"
+      "started": "2026-12-10T16:15:58.266Z",
+      "done": "2026-12-10T16:25:14.780Z",
+      "summary": "Split junction path reserved whole (traffic_junction.gd last_path runs through a path straight into a path; exit room on the first non-path piece). test_split_path_is_reserved_whole fails on main (1258 bare ticks, grants [SP1] only) and passes after (grants [SP1, SP2], exit room exact, 0 bare). CP quick soak space on: longest junction path stand 22.4 s to 10.9 s, jn249782337.0:1 gone; 0 loops, 0 overlaps. check:merge green on 54b922588.",
+      "commit": "54b922588"
     },
     {
       "id": "P2-1128",
