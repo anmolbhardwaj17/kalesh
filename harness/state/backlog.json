@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-10T13:05:26.542Z",
+  "updated": "2026-12-10T13:16:52.863Z",
   "phases": [
     {
       "id": "P0",
@@ -39719,14 +39719,18 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "todo",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "notes": [],
       "created": "2026-12-10T00:38:25.347Z",
       "type": "system",
       "lane": "world",
       "look": false,
-      "order": 80
+      "order": 80,
+      "started": "2026-12-10T13:05:52.278Z",
+      "done": "2026-12-10T13:16:52.843Z",
+      "summary": "Ledger spawn (traffic_spawn.gd): each attempt is exactly 5 random draws for piece, spot, kind and model whether granted or refused; the real size plus the spawn gap is claimed on the ledger with its conflicts; drop() releases every span. traffic_live put hands off only when ls.space is set, so play is unchanged. 1,000 puts: 488 granted, 0 L or C violations, 0.000 m drawn overlap; same seed walled vs open: 300 of 300 attempts end with the same rng state and pick; 0 spans after 448 drops; long car_any beside a standing car refused at 2.1 m and placed clear at 3.0 m. check:merge green on d7d8f6a82, 0 console errors.",
+      "commit": "d7d8f6a82"
     },
     {
       "id": "P2-1111",

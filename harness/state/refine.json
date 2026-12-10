@@ -1528,6 +1528,30 @@
       "what": "behind a foreign body cars go one at a time as the queue moves up and their 20 s restarts; check against the soak once wired",
       "from": "P2-1109",
       "state": "open"
+    },
+    {
+      "id": "R-126",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "traffic",
+      "class": "",
+      "sev": "perf",
+      "where": "traffic_spawn.gd attempt",
+      "what": "a refused attempt costs about 45 us, mostly making the agent to learn its size; test the window with a cheap smallest-body bound first",
+      "from": "P2-1110",
+      "state": "open"
+    },
+    {
+      "id": "R-127",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "traffic",
+      "class": "",
+      "sev": "check",
+      "where": "test_traffic_spawn standing cars",
+      "what": "only 3 long car_any bodies over 400 attempts; the long body line passes on a small count",
+      "from": "P2-1110",
+      "state": "open"
     }
   ],
   "notes": [
