@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-10T12:14:07.678Z",
+  "updated": "2026-12-10T12:47:15.299Z",
   "phases": [
     {
       "id": "P0",
@@ -39655,14 +39655,18 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "todo",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "notes": [],
       "created": "2026-12-10T00:38:25.347Z",
       "type": "system",
       "lane": "world",
       "look": false,
-      "order": 60
+      "order": 60,
+      "started": "2026-12-10T12:14:33.107Z",
+      "done": "2026-12-10T12:47:15.280Z",
+      "summary": "Lane change and in-lane passing as ledger claims (traffic_shift.gd): the target lane is claimed at the same place, a granted body owns both lanes and gives the old one back when its drawn box leaves that corridor, a refused one does not start, a begun change never stops; passing a foreign body inside the lane is the ledger's foreign pass. ITO bus case done at 8.67 s and frame f:s1842.3 case at 4.80 s, queues behind free, 0 L or C breaks, 0 box contacts; two asking for each other's lane: the one ahead granted, the other refused naming it; one lane queue names the parked car. Pure, not wired into play. check:merge green on cdb02a54f, 0 console errors.",
+      "commit": "cdb02a54f"
     },
     {
       "id": "P2-1109",

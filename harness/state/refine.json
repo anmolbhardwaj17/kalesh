@@ -1408,6 +1408,30 @@
       "what": "no oncoming or steep crossing inside a real junction cluster; add one when P2-961 wires the gates",
       "from": "P2-1107",
       "state": "open"
+    },
+    {
+      "id": "R-116",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "traffic",
+      "class": "",
+      "sev": "10m",
+      "where": "lane change curve (traffic_habits.gd)",
+      "what": "a bus nose swings about 2 m past the new lane, over the far lane or the road edge; a gentler curve for long bodies",
+      "from": "P2-1108",
+      "state": "open"
+    },
+    {
+      "id": "R-117",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "traffic",
+      "class": "",
+      "sev": "perf",
+      "where": "traffic_shift.gd ask",
+      "what": "175 us per ask at load 4.1; judge in the window",
+      "from": "P2-1108",
+      "state": "open"
     }
   ],
   "notes": [
