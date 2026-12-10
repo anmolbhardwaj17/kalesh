@@ -2,7 +2,7 @@
 
 Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows: 101 (open 95, closed 6). Open by sev: car 17, 10m 25, 3m 9, perf 14, check 30.
+Rows: 104 (open 98, closed 6). Open by sev: car 17, 10m 27, 3m 9, perf 14, check 31.
 
 ## How to use it
 
@@ -19,7 +19,7 @@ None: no system has 2 open rows of one class.
 
 ## Open rows by system
 
-- hud: 14 (car 1, 10m 8, 3m 2, check 3)
+- hud: 17 (car 1, 10m 10, 3m 2, check 4)
 - traffic: 8 (car 1, 10m 1, perf 4, check 2)
 - missions: 7 (10m 2, check 5)
 - harness: 5 (check 5)
@@ -66,7 +66,7 @@ None: no system has 2 open rows of one class.
 - wires (Blender): 1 (10m 1)
 - Yamuna: 1 (10m 1)
 
-## Open rows (95)
+## Open rows (98)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
@@ -165,6 +165,9 @@ None: no system has 2 open rows of one class.
 | R-099 | 12-10 | self | harness | - | check | mergecheck.test.mjs | --dry with --changed test expects (sibling test) but gets (sibling test, last 0 s) | P2-1100 |
 | R-100 | 12-10 | self | traffic | - | perf | traffic_conflicts.gd build_tile | a CP tile takes 0.1 to 1.3 s on the main thread (avg 435 ms); slice it or move it off the main thread before the ledger wires it in (P2-1106) | P2-1105 |
 | R-101 | 12-10 | self | traffic | - | check | conflict table | about 5,500 side by side pairs at CP, mostly junction paths widened by the bus overhang; check the 3 m cap and 0.1 m touch margin against the ledger's wait counts | P2-1105 |
+| R-102 | 12-10 | self | hud | - | 10m | gp_compass_banner | start card and a subtitle stack tight together bottom centre while driving | P2-1101 |
+| R-103 | 12-10 | self | hud | - | 10m | compass | grey strip and default font; Teko, Mukta and marigold accents are look-pass work | P2-1101 |
+| R-104 | 12-10 | self | hud | - | check | gp_compass | giver marker on the strip is not bearing-checked: no giver was in range while DRV0 ran | P2-1101 |
 
 ## Closed rows (6)
 

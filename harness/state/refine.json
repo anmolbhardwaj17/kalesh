@@ -1240,6 +1240,42 @@
       "what": "about 5,500 side by side pairs at CP, mostly junction paths widened by the bus overhang; check the 3 m cap and 0.1 m touch margin against the ledger's wait counts",
       "from": "P2-1105",
       "state": "open"
+    },
+    {
+      "id": "R-102",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "hud",
+      "class": "",
+      "sev": "10m",
+      "where": "gp_compass_banner",
+      "what": "start card and a subtitle stack tight together bottom centre while driving",
+      "from": "P2-1101",
+      "state": "open"
+    },
+    {
+      "id": "R-103",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "hud",
+      "class": "",
+      "sev": "10m",
+      "where": "compass",
+      "what": "grey strip and default font; Teko, Mukta and marigold accents are look-pass work",
+      "from": "P2-1101",
+      "state": "open"
+    },
+    {
+      "id": "R-104",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "hud",
+      "class": "",
+      "sev": "check",
+      "where": "gp_compass",
+      "what": "giver marker on the strip is not bearing-checked: no giver was in range while DRV0 ran",
+      "from": "P2-1101",
+      "state": "open"
     }
   ],
   "notes": [
