@@ -15,6 +15,7 @@ const TG := preload("res://ai/traffic_geo.gd")
 const Bodies := preload("res://ai/traffic_bodies.gd")
 const Zone := preload("res://ai/traffic_zone.gd")
 const Buildings := preload("res://world/systems/buildings.gd")
+const Solid := preload("res://ai/traffic_solid.gd")
 
 const DATA := "res://data/traffic/ring.json"
 const MOTOR := ["car", "auto", "two_wheeler"]
@@ -299,12 +300,14 @@ static func put(t: Node, ls: Dictionary, c: Dictionary, focus: Vector3) -> bool:
 		a.speed = float(k.get("speed", 8.0)) * float(a.v0) * 0.6
 		# (P2-1095) the body first: its model sets its real size (car_any can draw a 12 m model, hw 1.47 against the
 		# kind's 0.87), and the spot is judged where that body is drawn, as the zone's spawn() does
+		var st := rng.state
+		var pooled := not (t._pool.get(kind, []) as Array).is_empty()
 		t.body(a, Buildings.kit_of_tile(p.get("tile")))
 		t.place(a, p)
 		if not _free(t, a):
 			t.audit.spawnRetries = int(t.audit.get("spawnRetries", 0)) + 1
-			a.vis = false
-			t._shelve(a)
+			_refuse(t, a, pooled)
+			rng.state = st
 			continue
 		(a.node as Node3D).visible = true
 		t.agents.append(a)
@@ -432,6 +435,19 @@ static func _refresh(t: Node, ls: Dictionary, c: Dictionary, focus: Vector3) -> 
 	ls.total = total
 	ls.pieces = ids.size()
 	ls.target = target_of(c, list)
+
+
+## A refused spot leaves the traffic as if it was never tried (P2-1095): a body taken off the shelf goes back to the
+## same place on it, a body made for the try is freed (a shelved one would hand its model to the next agent of the
+## kind), and put() puts the rng back (place() may draw a long body's next piece), so a refusal changes no later draw.
+static func _refuse(t: Node, a: Dictionary, pooled: bool) -> void:
+	a.vis = false
+	if pooled:
+		t._shelve(a)
+	elif is_instance_valid(a.node):
+		Solid.off(a.node)
+		(a.node as Node).queue_free()
+		a.node = null
 
 
 ## The new agent's spot is free: no body inside its footprint as drawn (a.dp, a.hd, its body's real half length and
