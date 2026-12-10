@@ -28,6 +28,8 @@ float rounded_sdf(vec2 p, vec2 half_size, float r) {
 }
 
 void fragment() {
+	// the node's modulate (its motion fade) arrives in COLOR; keep its alpha (P2-1124: the phone card fades with it)
+	float fade = COLOR.a;
 	vec2 h = rect_px * 0.5;
 	float d = rounded_sdf(UV * rect_px - h, h, corner_px);
 	float cover = clamp(0.5 - d, 0.0, 1.0);
@@ -45,5 +47,5 @@ void fragment() {
 	float l = dot(w, vec3(0.2126, 0.7152, 0.0722));
 	w = mix(w, vec3(l), frost) * world_gain;
 	vec3 c = mix(w, tint.rgb, tint.a) * (1.0 + gradient * (UV.y - 0.5) * 2.0);
-	COLOR = vec4(c, cover);
+	COLOR = vec4(c, cover * fade);
 }

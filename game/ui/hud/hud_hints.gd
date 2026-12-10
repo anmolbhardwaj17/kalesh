@@ -2,11 +2,13 @@
 ## Owned by the autoload Hud (hud.gd), which calls build() once, frame() every frame and saw() for every input event;
 ## the model and its own motion step on SimClock.ticked, once per engine physics frame (1/60 s), also while the sim
 ## is held, so the stack moves and teaches on the map screen too.
-##   foot, vehicle  the stack sits under the HUD root bottom right, on the safe margin; in a vehicle above the speed,
-##                  with one shared dark backing behind both (with a light hairline, so it reads over road in shadow)
+##   foot, vehicle  the stack sits under the HUD root bottom right, on the safe margin; in a vehicle above the speed
+##                  (back_rect is the region of both; P2-1124: no backing or panel is drawn, as in GTA VI)
 ##   map            the stack sits on its own layer above the map screen, bottom right of the map, left of the legend
-## Each line is a key glyph (from the InputMap, so a remap shows; mouse words for the map) and 1 to 3 words from
-## ui.csv, with the Hindi word dim beside it where there is one. The counts of each mode's entries live in the save
+## Each line is a ring glyph like the world prompt's (prompt_ring.gd: the key inside a white ring, a pill for a long key
+## name, the pad ring with a pad in use; read from the InputMap each frame, so a remap shows the next frame; mouse words
+## for the map) and 1 to 3 words from ui.csv in the look kit's white with the soft shadow (hud_style.gd "hint"), with
+## the Hindi word dim beside it where there is one. The counts of each mode's entries live in the save
 ## (save.gd hint_seen and set_hint_seen). Prompt visibility scales the stack's opacity; never its size.
 extends RefCounted
 
@@ -15,14 +17,17 @@ const Motion := preload("res://ui/hud/hud_motion.gd")
 const Words := preload("res://ui/hud/hud_words.gd")
 const Prompt := preload("res://ui/hud/hud_prompt.gd")
 const HudModel := preload("res://ui/hud/hud_model.gd")
+const Ring := preload("res://ui/hud/prompt_ring.gd")
+const Text := preload("res://ui/hud/hud_text.gd")
 const PATH := "res://data/hud_hints.json"
 const TICK := 1.0 / 60.0
-## The dark backing (darker than road in shadow, with a light hairline edge; closes R-054).
-const BACK := Color(0.03, 0.03, 0.035, 0.88)
-const EDGE := Color(0.96, 0.94, 0.9, 0.3)
-const INK := Color(0.95, 0.95, 0.92)
-const DIM := Color(0.72, 0.72, 0.7)
 const GAP := 10.0
+## The hint ring's diameter and the gap to its words (px at 1080p; the world prompt's ring is 34).
+const RING_PX := 28.0
+const RING_GAP_PX := 8.0
+## A key name longer than this goes in a pill (the ring widened) at KEY_LONG_PX.
+const KEY_SHORT := 2
+const KEY_LONG_PX := 15.0
 ## A mouse move of more px than this counts as input.
 const MOUSE_PX := 2.0
 ## A player moving faster than this (m/s) is not idle.
@@ -32,14 +37,14 @@ const MAP_LAYER := 106
 var model := Model.new()
 var motion := Motion.new()
 var errors: Array[String] = []
-## The shared backing (under the HUD root, behind the speed and the stack), the play stack and the map stack.
-var backing: Panel
+## The play stack and the map stack (no panel drawn, P2-1124).
 var stack: PanelContainer
 var rows: VBoxContainer
 var map_layer: CanvasLayer
 var map_stack: PanelContainer
 var map_rows: VBoxContainer
-## The stack's screen rect this frame (its slot when it is not drawn), and the backing's.
+## The stack's screen rect this frame (its slot when it is not drawn), and the region of the stack and the speed in a
+## vehicle (back_rect; no backing is drawn since P2-1124).
 var rect := Rect2()
 var back_rect := Rect2()
 var where := ""
@@ -69,13 +74,6 @@ func build(h: CanvasLayer, cfg: Dictionary) -> void:
 	for a: StringName in actions:
 		if not str(a).begins_with("ui_"):
 			_actions.append(a)
-	backing = Panel.new()
-	backing.name = "HintBacking"
-	backing.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	backing.add_theme_stylebox_override("panel", _style(true))
-	backing.visible = false
-	h._root.add_child(backing)
-	h._root.move_child(backing, h._speed.get_index())
 	stack = _panel("HintStack")
 	rows = stack.get_child(0) as VBoxContainer
 	h._root.add_child(stack)
@@ -100,21 +98,11 @@ static func _read(path: String) -> Dictionary:
 	return j.data
 
 
-static func _style(edge: bool) -> StyleBoxFlat:
-	var st := StyleBoxFlat.new()
-	st.bg_color = BACK
-	st.set_corner_radius_all(8)
-	if edge:
-		st.set_border_width_all(1)
-		st.border_color = EDGE
-	return st
-
-
 static func _panel(n: String) -> PanelContainer:
 	var p := PanelContainer.new()
 	p.name = n
 	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	p.add_theme_stylebox_override("panel", _style(true))
+	p.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
 	var box := VBoxContainer.new()
 	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	p.add_child(box)
@@ -229,10 +217,27 @@ static func glyph(e: Dictionary) -> String:
 	return Prompt.glyph(str(e.get("action", "")))
 
 
-func _fill(box: VBoxContainer, lines: Array, k: float) -> void:
-	var sig := "%s|%s|%d" % [model.mode(), lines.size(), roundi(k * 100.0)]
+## The ring of a line: {ring: icon id, key: the words in it}. An action's ring from the InputMap (prompt_ring.gd ids,
+## the pad ring with `pad`), a mouse line's word in a key ring.
+static func ring_of(e: Dictionary, pad: bool) -> Dictionary:
+	if e.has("mouse"):
+		return {"ring": "key_ring", "key": glyph(e)}
+	var r := Prompt.ring_of(str(e.get("action", "")), pad)
+	return {"ring": str(r.ring), "key": str(r.key)}
+
+
+## The signature of what a stack shows: the rows are refilled only when it changes, and a remap changes a ring's key,
+## so the new key shows the next frame. Pure.
+static func sig_of(mode: String, lines: Array, k: float, pad: bool) -> String:
+	var sig := "%s|%s|%d|%s" % [mode, lines.size(), roundi(k * 100.0), pad]
 	for e: Dictionary in lines:
-		sig += "|" + glyph(e)
+		var r := ring_of(e, pad)
+		sig += "|%s:%s" % [r.ring, r.key]
+	return sig
+
+
+func _fill(box: VBoxContainer, lines: Array, k: float, pad := false) -> void:
+	var sig := sig_of(model.mode(), lines, k, pad)
 	if str(_sigs.get(box.name, "")) == sig:
 		return
 	_sigs[box.name] = sig
@@ -240,54 +245,65 @@ func _fill(box: VBoxContainer, lines: Array, k: float) -> void:
 	while have.size() < lines.size():
 		var row := HBoxContainer.new()
 		row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		var key := PanelContainer.new()
-		var st := StyleBoxFlat.new()
-		st.bg_color = Color(0.93, 0.93, 0.9)
-		st.set_corner_radius_all(5)
-		key.add_theme_stylebox_override("panel", st)
-		Prompt.label(key, Color(0.08, 0.08, 0.09), HORIZONTAL_ALIGNMENT_CENTER)
-		row.add_child(key)
-		Prompt.label(row, INK)
-		Prompt.label(row, DIM)
+		var ring := Ring.new()
+		ring.name = "Ring"
+		var kl := Label.new()
+		kl.name = "Key"
+		kl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		kl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		kl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		ring.add_child(kl)
+		row.add_child(ring)
+		for n: String in ["Words", "Hindi"]:
+			var l := Label.new()
+			l.name = n
+			l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+			row.add_child(l)
 		box.add_child(row)
 		have.append(row)
 	box.add_theme_constant_override("separation", int(6 * k))
+	var d: float = round(RING_PX * k)
 	for i in have.size():
 		var row := have[i] as HBoxContainer
 		row.visible = i < lines.size()
 		if not row.visible:
 			continue
 		var e: Dictionary = lines[i]
-		row.add_theme_constant_override("separation", int(8 * k))
-		var key := row.get_child(0) as PanelContainer
-		var st := key.get_theme_stylebox("panel") as StyleBoxFlat
-		st.content_margin_left = 7 * k
-		st.content_margin_right = 7 * k
-		st.content_margin_top = 1 * k
-		st.content_margin_bottom = 1 * k
-		var kl := key.get_child(0) as Label
-		kl.add_theme_font_size_override("font_size", int(round(18 * k)))
-		kl.text = glyph(e)
+		row.add_theme_constant_override("separation", int(round(RING_GAP_PX * k)))
+		var ring := row.get_child(0) as Control
+		var kl := ring.get_child(0) as Label
+		var r := ring_of(e, pad)
+		var key := str(r.key)
+		var long := key.length() > KEY_SHORT
+		var kpx := KEY_LONG_PX if long else RING_PX * Prompt.KEY_SHARE
+		if str(kl.get_meta("kit", "")) != "%s@%s" % [k, kpx]:
+			kl.label_settings = Prompt.words_settings(k, kpx)
+			kl.set_meta("kit", "%s@%s" % [k, kpx])
+		kl.text = key
+		kl.visible = key != ""
+		# a long key name ("Shift", "Space") widens the ring into a pill
+		var w := d
+		if long:
+			w = maxf(d, round(Text.text_w(kl, key) + d * 0.75))
+		ring.set("ring", str(r.ring))
+		ring.set_meta("ring", str(r.ring))
+		ring.custom_minimum_size = Vector2(w, d)
+		ring.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		kl.position = Vector2.ZERO
+		kl.size = Vector2(w, d)
 		var wl := row.get_child(1) as Label
-		wl.add_theme_font_size_override("font_size", int(round(20 * k)))
+		Text.use(wl, "hint", k)
 		var wkey := str(e.get("key", ""))
 		wl.text = Words.word(wkey)
+		wl.custom_minimum_size = Vector2(0, d)
 		var rl := row.get_child(2) as Label
-		rl.add_theme_font_size_override("font_size", int(round(17 * k)))
+		Text.use(rl, "hint_dim", k)
 		var rkey := wkey.replace("hint_", "hintrom_")
 		var rom := Words.word(rkey)
 		rl.text = rom if rom != rkey else ""
 		rl.visible = rl.text != ""
-
-
-func _pad(p: PanelContainer, k: float, own_bg: bool) -> void:
-	var st := p.get_theme_stylebox("panel") as StyleBoxFlat
-	st.content_margin_left = 12 * k
-	st.content_margin_right = 12 * k
-	st.content_margin_top = 8 * k
-	st.content_margin_bottom = 8 * k
-	st.bg_color = BACK if own_bg else Color(0, 0, 0, 0)
-	st.border_color = EDGE if own_bg else Color(0, 0, 0, 0)
+		rl.custom_minimum_size = Vector2(0, d)
 
 
 func _layout(h: CanvasLayer) -> void:
@@ -305,8 +321,7 @@ func _layout(h: CanvasLayer) -> void:
 	other.visible = false
 	var drawn := motion.drawn("hints") and not lines.is_empty() and model.mode() != ""
 	if drawn:
-		_fill(map_rows if on_map else rows, lines, k)
-		_pad(use, k, not vehicle)
+		_fill(map_rows if on_map else rows, lines, k, bool(h.pad_in_use))
 		use.size = Vector2.ZERO
 		use.size = use.get_combined_minimum_size()
 	var sz := use.size if drawn else Vector2(300, 120) * k
@@ -328,16 +343,12 @@ func _layout(h: CanvasLayer) -> void:
 	use.modulate.a = a * op
 	if drawn and a > 0.01:
 		peak = maxi(peak, lines.size())
-	# the shared backing behind the speed and the stack in a vehicle
-	backing.visible = speed_on
+	# the region of the speed and the stack in a vehicle (nothing drawn behind them since P2-1124)
 	if speed_on:
 		var sr := speed.get_global_rect()
 		var top := lerpf(sr.position.y, rect.position.y, a if drawn else 0.0)
 		var w := maxf(sr.size.x, rect.size.x if drawn else 0.0)
 		back_rect = Rect2(Vector2(right - w, top), Vector2(w, sr.end.y - top))
-		backing.position = back_rect.position
-		backing.size = back_rect.size
-		backing.modulate.a = speed.modulate.a
 	else:
 		back_rect = Rect2()
 	h.slots["hints"] = rect
@@ -356,6 +367,13 @@ func info() -> Dictionary:
 	for row in box.get_children():
 		if (row as Control).visible and shown:
 			texts.append("%s %s" % [(row.get_child(0).get_child(0) as Label).text, (row.get_child(1) as Label).text])
+	var ring_rows := []
+	for row in box.get_children():
+		if (row as Control).visible and shown:
+			var ring := row.get_child(0) as Control
+			var rr := ring.get_global_rect()
+			ring_rows.append({"ring": str(ring.get_meta("ring", "")), "key": (ring.get_child(0) as Label).text,
+				"rect": [snappedf(rr.position.x, 0.1), snappedf(rr.position.y, 0.1), snappedf(rr.size.x, 0.1), snappedf(rr.size.y, 0.1)]})
 	var out := model.info()
 	out["lines"] = texts.size() if shown else 0
 	out["alpha"] = snappedf(use.modulate.a if use.visible else 0.0, 0.001)
@@ -364,8 +382,26 @@ func info() -> Dictionary:
 	out["backing"] = [snappedf(back_rect.position.x, 0.1), snappedf(back_rect.position.y, 0.1), snappedf(back_rect.size.x, 0.1),
 		snappedf(back_rect.size.y, 0.1)]
 	out["errors"] = errors
+	out["rings"] = ring_rows
+	out["panels"] = panels()
 	return {"visible": shown, "text": " / ".join(texts), "value": out,
 		"rect": [snappedf(rect.position.x, 0.1), snappedf(rect.position.y, 0.1), snappedf(rect.size.x, 0.1), snappedf(rect.size.y, 0.1)]}
+
+
+## The panels the stack draws (0 since P2-1124: no backing, no stack panel).
+func panels() -> int:
+	return Text.panels_of(stack) + Text.panels_of(map_stack)
+
+
+## Every label of both stacks, shown or not (the look read: each in a kit font).
+func all_labels() -> Array:
+	var out := []
+	for box in [rows, map_rows]:
+		for row in (box as VBoxContainer).get_children():
+			out.append(row.get_child(0).get_child(0))
+			out.append(row.get_child(1))
+			out.append(row.get_child(2))
+	return out
 
 
 ## The words of the lines on screen (the HUD's smallest text check).

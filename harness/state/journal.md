@@ -3685,3 +3685,16 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-11 03:30 [P2-1137] edited: desc
 - 2026-12-11 03:30 [P2-1136] edited: desc
 - 2026-12-11 03:31 [P2-1135] start (attempt 3): Junction priority by road class on the space traffic ring: the class rank and the wait cap, merged from the branch [approach: drop the density hold (traffic_jx_density.gd, its test, ring.json junction.density), merge main, rerun the checks, merge]
+- 2026-12-11 03:52 [P2-1124] done: Every other HUD text group (goal tracker, timer, money, hints, speed, phone card, saved note, caption, prompt pill) moved to the GTA VI type: hud_text.gd groups, condensed OFL caps, soft halos instead of panels, day phone card in dark glass. Day and night sheets read against the owner images; gp_hud_text, gp_hud_text_night, gp_hud_corners, gp_hints_auto ok; 65 HUD tests; check:merge OK 1ef959d71.
+- 2026-12-11 03:52 refine R-180 added from P2-1124 [10m] hud: the +120 earn line is not set apart from the balance (GTA VI shows it smaller and lighter)
+- 2026-12-11 03:52 refine R-181 added from P2-1124 [3m] hud: hint words are not in the condensed face like the prompt words
+- 2026-12-11 03:52 refine R-182 added from P2-1124 [3m] hud: the KM/H unit is too small beside the number
+- 2026-12-11 03:52 refine R-183 added from P2-1124 [10m] hud: Saved note is small and sits inside the safe margin
+- 2026-12-11 03:52 refine R-184 added from P2-1124 [3m] hud: the wide Space pill pushes its words right of the other rows
+- 2026-12-11 03:52 refine R-185 added from P2-1124 [10m] hud: a lamp post behind the goal text cuts the words at night (no backing at all)
+- 2026-12-11 03:52 refine R-037 closed by P2-1124: fixed in the text group rework
+- 2026-12-11 03:52 refine R-084 closed by P2-1124: fixed in the text group rework
+- 2026-12-11 03:52 refine R-097 closed by P2-1124: fixed in the text group rework
+- 2026-12-11 03:52 refine R-173 closed by P2-1124: fixed in the text group rework
+- 2026-12-11 03:52 refine R-043 closed by P2-1124: replaced by the owner's 2026-12-10 GTA VI direction
+- 2026-12-11 03:54 [P2-1125] start (attempt 1): The whole new HUD in M01 by day and by night: every group together, nothing overlaps
