@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-10T11:43:22.717Z",
+  "updated": "2026-12-10T11:43:47.341Z",
   "phases": [
     {
       "id": "P0",
@@ -39619,8 +39619,8 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "todo",
-      "attempts": 0,
+      "status": "doing",
+      "attempts": 1,
       "notes": [
         "From P2-1105 and P2-1106: if this task wires the ledger or conflict table into play, build_tile (0.1 to 1.3 s per CP tile) must run in time slices or on the worker (print per frame cost with the load), and the ring's frame keep left must be clamped to lat_room (a 2.0 m car sits 0.15 m past its corridor on a 3.5 m lane). Largest body is 12.96 m drawn (BODY_L 13.0)."
       ],
@@ -39628,7 +39628,8 @@
       "type": "system",
       "lane": "world",
       "look": false,
-      "order": 50
+      "order": 50,
+      "started": "2026-12-10T11:43:47.341Z"
     },
     {
       "id": "P2-1108",

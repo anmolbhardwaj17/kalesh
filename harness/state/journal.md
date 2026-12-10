@@ -3468,3 +3468,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-10 17:13 refine R-105 added from P2-1106 [check] traffic: table tests round corridor ends but a 12.96 m bus leaving a 15 m bend noses 0.6 m past; test the straight-on part like the ledger
 - 2026-12-10 17:13 refine R-106 added from P2-1106 [check] traffic: invariant C blocks the whole other stretch, so lanes under 3.5 m apart act as one file over their length; map the stretch by position
 - 2026-12-10 17:13 refine R-107 added from P2-1106 [check] traffic: ring keeps a 2.0 m car 0.9 m left on a 3.5 m lane, 0.15 m past its corridor; clamp keep left to lat_room when the ledger is wired in
+- 2026-12-10 17:13 [P2-1107] start (attempt 1): Junction paths are reserved before entry: the whole path and room on the exit, first come first served
