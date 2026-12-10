@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-10T23:06:42.689Z",
+  "updated": "2026-12-10T23:06:46.436Z",
   "phases": [
     {
       "id": "P0",
@@ -40471,10 +40471,10 @@
       "id": "P2-1134",
       "phase": "P2",
       "title": "The quick traffic soak sees stands over 20 s in sight and fails on one",
-      "desc": "Root cause P2-1130 finding 3. Headless there is no camera, so _in_sight is false and Live takes every body out at stuck_s: the quick soak can never show a 20 s stand, while the scenarios do. Pass the soak's sight point to Live's take-out (bodies within sight_m of sight_at are never taken out stuck), print the longest stand over 20 s with its blocker chain, and fail on one. Test only; no traffic rule changes.  REPLAN 2026-12-11: world lane, after P2-1135 (junction priority) so the frame soak is not red on main from the known capacity stand, and before the flip P2-1132, whose full soak needs this to see in-sight stands. The stub stand of the old A3 is fixed by P2-1131, so a made stand proves the detector instead. If main shows a real in-sight stand over 20 s, the task fails with those soak rows so the planner sees the fault; a detector that keeps check:merge red never merges.  REPLAN 2026-12-11 (second): the frame stand is a stall (P2-1136 root cause, P2-1137 fix), not junction capacity, so this runs after P2-1137; the soak's new check would otherwise be red on main from that stall.",
+      "desc": "Root cause P2-1130 finding 3. Headless there is no camera, so _in_sight is false and Live takes every body out at stuck_s: the quick soak can never show a 20 s stand, while the scenarios do. Pass the soak's sight point to Live's take-out (bodies within sight_m of sight_at are never taken out stuck), print the longest stand over 20 s with its blocker chain, and fail on one. Test only; no traffic rule changes.  REPLAN 2026-12-11: world lane, after P2-1135 (junction priority) so the frame soak is not red on main from the known capacity stand, and before the flip P2-1132, whose full soak needs this to see in-sight stands. The stub stand of the old A3 is fixed by P2-1131, so a made stand proves the detector instead. If main shows a real in-sight stand over 20 s, the task fails with those soak rows so the planner sees the fault; a detector that keeps check:merge red never merges.  REPLAN 2026-12-11 (third): P2-1136 found no stall; the frame stand is a queue at a junction that grants one movement at a time. This runs after the frame capacity task P2-1138 (the new in-sight check of the soak would otherwise be red on main from that queue) and after P2-1139, whose request age field the soak also prints per site.",
       "accept": [
         "test_traffic_separation's quick soak passes its sight point to Live; bodies within sight_m of it are never taken out stuck",
-        "The soak prints the longest stand over 20 s with its blocker chain and fails on one",
+        "The soak prints the longest stand over 20 s with its blocker chain and the longest junction request age per site (the field of P2-1139), and fails on a stand over 20 s in sight",
         "A made stand (one body held still within sight 25 s) fails the soak; on main the longest in-sight stand at each of the CP arc, ITO and the frame Ring Road is printed; both outputs in the report",
         "Unit tests (vitest) cover the logic including the refusal and edge cases; a test that touches harness state runs on a scratch HARNESS_ROOT copy (HARNESS_STATE=local), never on the real state",
         "docs/ARCHITECTURE.md and the READ_MAP area say what was added, and a one-line gotcha is in harness/state/knowledge/<area>.md"
