@@ -3415,3 +3415,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-10 06:09 [P2-1113] tagged: lane world, look false
 - 2026-12-10 06:09 [P2-1114] tagged: lane world, look false
 - 2026-12-10 06:09 [P2-1097] edited: desc+
+- 2026-12-10 06:09 [P2-1095] skipped: RP-192 traffic foundation (harness/design/TRAFFIC_FOUNDATION.md): the real size spawn idea and its unit test (branch task/P2-1095-long-body-spawn, bb451128b) moved to P2-1104 (one size per body, model picked when the agent is made) and P2-1110 (spawn through the space ledger, fixed random draws per attempt); the guard it patched is replaced by the ledger and deleted in P2-1113
