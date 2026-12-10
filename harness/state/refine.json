@@ -1913,6 +1913,42 @@
       "what": "load time 7.5 s over the 3 s warn",
       "from": "P2-1130",
       "state": "open"
+    },
+    {
+      "id": "R-156",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "hud",
+      "class": "",
+      "sev": "10m",
+      "where": "world prompt",
+      "what": "the elder prompt sits over the auto roof, so it reads as part of the auto",
+      "from": "P2-1118",
+      "state": "open"
+    },
+    {
+      "id": "R-157",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "hud",
+      "class": "",
+      "sev": "10m",
+      "where": "world prompt",
+      "what": "the halo contrast of the words over a pale yellow roof is 2.6, below the 6.5 over dark ground",
+      "from": "P2-1118",
+      "state": "open"
+    },
+    {
+      "id": "R-158",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "input",
+      "class": "",
+      "sev": "check",
+      "where": "interact",
+      "what": "interact has no pad button, so a pad user still sees the E key ring",
+      "from": "P2-1118",
+      "state": "open"
     }
   ],
   "notes": [

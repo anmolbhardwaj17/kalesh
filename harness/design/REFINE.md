@@ -2,7 +2,7 @@
 
 Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows: 155 (open 144, closed 11). Open by sev: car 24, 10m 39, 3m 13, perf 19, check 49.
+Rows: 158 (open 147, closed 11). Open by sev: car 24, 10m 41, 3m 13, perf 19, check 50.
 
 ## How to use it
 
@@ -20,7 +20,7 @@ None: no system has 2 open rows of one class.
 ## Open rows by system
 
 - traffic: 30 (car 5, 10m 2, 3m 1, perf 8, check 14)
-- hud: 21 (car 1, 10m 12, 3m 2, check 6)
+- hud: 23 (car 1, 10m 14, 3m 2, check 6)
 - missions: 12 (car 1, 10m 5, 3m 1, check 5)
 - map screen: 8 (10m 6, check 2)
 - harness: 5 (check 5)
@@ -48,6 +48,7 @@ None: no system has 2 open rows of one class.
 - ground bench: 1 (3m 1)
 - harness task tool: 1 (check 1)
 - HUD: 1 (10m 1)
+- input: 1 (check 1)
 - intake spec (Blender): 1 (check 1)
 - kit recipe: 1 (car 1)
 - lamps (Blender): 1 (3m 1)
@@ -72,7 +73,7 @@ None: no system has 2 open rows of one class.
 - world/ai: 1 (check 1)
 - Yamuna: 1 (10m 1)
 
-## Open rows (144)
+## Open rows (147)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
@@ -220,6 +221,9 @@ None: no system has 2 open rows of one class.
 | R-153 | 12-10 | self | traffic | - | check | frame and CP approaches | two approach lanes of one junction conflict before their safe lines and make long C chains across approaches (f:s2067.2:3 with f:s1842.1:0, CP s2462.4 with s2463.5); the two f:s2067 lanes zip each other by C | P2-1130 |
 | R-154 | 12-10 | self | traffic | - | car | bus behind the player | a bus queued 15 s behind the player's vehicle takes no lane change (ITO seed 9 bus 20, frame seed 8 car 26) | P2-1130 |
 | R-155 | 12-10 | self | verify | - | perf | traffic_ring_frame | load time 7.5 s over the 3 s warn | P2-1130 |
+| R-156 | 12-10 | self | hud | - | 10m | world prompt | the elder prompt sits over the auto roof, so it reads as part of the auto | P2-1118 |
+| R-157 | 12-10 | self | hud | - | 10m | world prompt | the halo contrast of the words over a pale yellow roof is 2.6, below the 6.5 over dark ground | P2-1118 |
+| R-158 | 12-10 | self | input | - | check | interact | interact has no pad button, so a pad user still sees the E key ring | P2-1118 |
 
 ## Closed rows (11)
 
