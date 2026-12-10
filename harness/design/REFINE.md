@@ -2,7 +2,7 @@
 
 Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows: 104 (open 98, closed 6). Open by sev: car 17, 10m 27, 3m 9, perf 14, check 31.
+Rows: 107 (open 101, closed 6). Open by sev: car 17, 10m 27, 3m 9, perf 14, check 34.
 
 ## How to use it
 
@@ -20,7 +20,7 @@ None: no system has 2 open rows of one class.
 ## Open rows by system
 
 - hud: 17 (car 1, 10m 10, 3m 2, check 4)
-- traffic: 8 (car 1, 10m 1, perf 4, check 2)
+- traffic: 11 (car 1, 10m 1, perf 4, check 5)
 - missions: 7 (10m 2, check 5)
 - harness: 5 (check 5)
 - map screen: 4 (10m 2, check 2)
@@ -66,7 +66,7 @@ None: no system has 2 open rows of one class.
 - wires (Blender): 1 (10m 1)
 - Yamuna: 1 (10m 1)
 
-## Open rows (98)
+## Open rows (101)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
@@ -168,6 +168,9 @@ None: no system has 2 open rows of one class.
 | R-102 | 12-10 | self | hud | - | 10m | gp_compass_banner | start card and a subtitle stack tight together bottom centre while driving | P2-1101 |
 | R-103 | 12-10 | self | hud | - | 10m | compass | grey strip and default font; Teko, Mukta and marigold accents are look-pass work | P2-1101 |
 | R-104 | 12-10 | self | hud | - | check | gp_compass | giver marker on the strip is not bearing-checked: no giver was in range while DRV0 ran | P2-1101 |
+| R-105 | 12-10 | self | traffic | - | check | traffic_conflicts.gd _inside | table tests round corridor ends but a 12.96 m bus leaving a 15 m bend noses 0.6 m past; test the straight-on part like the ledger | P2-1106 |
+| R-106 | 12-10 | self | traffic | - | check | traffic_space.gd claim | invariant C blocks the whole other stretch, so lanes under 3.5 m apart act as one file over their length; map the stretch by position | P2-1106 |
+| R-107 | 12-10 | self | traffic | - | check | traffic_geo.gd frame keep left | ring keeps a 2.0 m car 0.9 m left on a 3.5 m lane, 0.15 m past its corridor; clamp keep left to lat_room when the ledger is wired in | P2-1106 |
 
 ## Closed rows (6)
 
