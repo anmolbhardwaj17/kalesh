@@ -2,7 +2,7 @@
 
 Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows: 158 (open 146, closed 12). Open by sev: car 24, 10m 41, 3m 12, perf 19, check 50.
+Rows: 162 (open 150, closed 12). Open by sev: car 27, 10m 41, 3m 13, perf 19, check 50.
 
 ## How to use it
 
@@ -25,6 +25,7 @@ None: no system has 2 open rows of one class.
 - map screen: 8 (10m 6, check 2)
 - harness: 5 (check 5)
 - passengers: 5 (10m 2, 3m 2, check 1)
+- minimap: 4 (car 3, 3m 1)
 - backdrop band: 3 (car 2, perf 1)
 - boot: 3 (perf 2, check 1)
 - gps: 3 (car 2, perf 1)
@@ -73,7 +74,7 @@ None: no system has 2 open rows of one class.
 - world/ai: 1 (check 1)
 - Yamuna: 1 (10m 1)
 
-## Open rows (146)
+## Open rows (150)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
@@ -223,6 +224,10 @@ None: no system has 2 open rows of one class.
 | R-156 | 12-10 | self | hud | - | 10m | world prompt | the elder prompt sits over the auto roof, so it reads as part of the auto | P2-1118 |
 | R-157 | 12-10 | self | hud | - | 10m | world prompt | the halo contrast of the words over a pale yellow roof is 2.6, below the 6.5 over dark ground | P2-1118 |
 | R-158 | 12-10 | self | input | - | check | interact | interact has no pad button, so a pad user still sees the E key ring | P2-1118 |
+| R-159 | 12-10 | self | minimap | - | car | day roads | roads still hard-edged and busy against the reference's soft wide shapes | P2-1119 |
+| R-160 | 12-10 | self | minimap | - | car | blocks | no darker building blocks: the minimap has only road data, so the blurred left half reads empty | P2-1119 |
+| R-161 | 12-10 | self | minimap | - | 3m | night tint | night is near-neutral slate; the reference reads a touch more navy | P2-1119 |
+| R-162 | 12-10 | self | minimap | - | car | giver square | the giver's marigold square can sit under the arrow disc | P2-1119 |
 
 ## Closed rows (12)
 

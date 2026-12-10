@@ -1954,6 +1954,54 @@
       "what": "interact has no pad button, so a pad user still sees the E key ring",
       "from": "P2-1118",
       "state": "open"
+    },
+    {
+      "id": "R-159",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "minimap",
+      "class": "",
+      "sev": "car",
+      "where": "day roads",
+      "what": "roads still hard-edged and busy against the reference's soft wide shapes",
+      "from": "P2-1119",
+      "state": "open"
+    },
+    {
+      "id": "R-160",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "minimap",
+      "class": "",
+      "sev": "car",
+      "where": "blocks",
+      "what": "no darker building blocks: the minimap has only road data, so the blurred left half reads empty",
+      "from": "P2-1119",
+      "state": "open"
+    },
+    {
+      "id": "R-161",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "minimap",
+      "class": "",
+      "sev": "3m",
+      "where": "night tint",
+      "what": "night is near-neutral slate; the reference reads a touch more navy",
+      "from": "P2-1119",
+      "state": "open"
+    },
+    {
+      "id": "R-162",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "minimap",
+      "class": "",
+      "sev": "car",
+      "where": "giver square",
+      "what": "the giver's marigold square can sit under the arrow disc",
+      "from": "P2-1119",
+      "state": "open"
     }
   ],
   "notes": [
