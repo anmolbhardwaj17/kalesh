@@ -3584,3 +3584,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-10 23:26 refine R-147 added from P2-1129 [check] verify smoke: boot load time 9.9 to 10.9 s against the 10 s fail budget on a loaded machine; red on main too; judge in the window
 - 2026-12-10 23:26 refine R-148 added from P2-1129 [car] traffic: a two-wheeler stood 40 s in view on s2462.6:0 (printed, not judged on the old ring)
 - 2026-12-10 23:26 refine R-135 closed by P2-1129: Quick soak, space on, 3 seeds x 60 s: CP, ITO and frame 0 overlaps, 0 loops standing, 0 dead locks, 0 no-blocker (ticks 2.80 / 4.54 / 6.36 ms at load 3.0 to 3.7)
+- 2026-12-10 23:26 [P2-1130] start (attempt 1): Root cause (read only): queued bodies stand 30 s and more in view on the space traffic ring
