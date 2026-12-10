@@ -323,6 +323,11 @@ func start_rect() -> Variant:
 	return _start.get_global_rect() if _start != null and _start.is_visible_in_tree() else null
 
 
+## The pass or fail card's screen rect while it covers the HUD, else null (the HUD overlap read, P2-1125).
+func cover_rect() -> Variant:
+	return _card.get_global_rect() if _card != null and _cover != null and _cover.is_visible_in_tree() else null
+
+
 ## What state().mission.card reports: the model's info plus what is on screen.
 func info() -> Dictionary:
 	var out := model.info()

@@ -37,6 +37,7 @@ extends Node
 
 const HudStyle := preload("res://ui/hud/hud_style.gd")
 const HudStyleSheet := preload("res://debug/hud_style_sheet.gd")
+const Info := preload("res://ui/hud/hud_info.gd")
 
 
 func hook(method: String, a: Array) -> Dictionary:
@@ -72,6 +73,8 @@ func _hud(a: Array) -> Dictionary:
 	match cmd:
 		"info":
 			return {"ok": true, "result": hud.info()}
+		"layout":
+			return {"ok": true, "result": Info.layout(hud)}
 		"demo":
 			var opts: Variant = a[1] if a.size() > 1 else {}
 			if not (opts is Dictionary):
@@ -143,7 +146,7 @@ func _hud(a: Array) -> Dictionary:
 			return {"ok": true, "result": hud.wanted.info()}
 		"weapon":
 			return {"ok": true, "result": hud.weapon.info(hud.motion.info().get("weapon", {}))}
-	return {"ok": false, "error": "hud(cmd): cmd is info, demo, minimap, compass, hints, map, subs, say, givers, style, wanted or weapon, or hud(true|false) (got '%s')" % cmd}
+	return {"ok": false, "error": "hud(cmd): cmd is info, layout, demo, minimap, compass, hints, map, subs, say, givers, style, wanted or weapon, or hud(true|false) (got '%s')" % cmd}
 
 
 ## hud('minimap', {probe}) (P2-1119): a bright white card drawn on a canvas layer under the HUD behind the left half

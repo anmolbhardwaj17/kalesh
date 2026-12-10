@@ -256,6 +256,36 @@ static func _box(cam: Camera3D, lo: Vector3, hi: Vector3, half: float) -> Rect2:
 	return r
 
 
+## A prompt at `pos` of `size` moved the least way off the HUD groups drawn round it (`blocks`, screen rects: the
+## minimap, the speed, the corner stacks), P2-1125: the HUD never draws over itself. Each block the prompt covers gives
+## four places just past its edges (`gap` px clear); the nearest one inside the safe area that covers no block wins;
+## when none is clear, the one that covers the least. Answers pos unchanged when it covers no block. Pure.
+static func keep_out(pos: Vector2, size: Vector2, blocks: Array, screen: Vector2, margin: Vector2, gap := 8.0) -> Vector2:
+	var hit := _cover(Rect2(pos, size), blocks)
+	if hit <= 0.0:
+		return pos
+	var best := pos
+	var best_cost := INF
+	for b: Rect2 in blocks:
+		if not Rect2(pos, size).intersects(b):
+			continue
+		for c: Vector2 in [Vector2(pos.x, b.position.y - gap - size.y), Vector2(b.end.x + gap, pos.y),
+				Vector2(b.position.x - gap - size.x, pos.y), Vector2(pos.x, b.end.y + gap)]:
+			var q := _clamped(c, size, screen, margin)
+			var cost := _cover(Rect2(q, size), blocks) * 1e6 + q.distance_to(pos)
+			if cost < best_cost:
+				best_cost = cost
+				best = q
+	return best
+
+
+static func _cover(r: Rect2, blocks: Array) -> float:
+	var n := 0.0
+	for b: Rect2 in blocks:
+		n += overlap_px(r, b)
+	return n
+
+
 ## The overlap of two rects in px squared (0 when apart). Pure.
 static func overlap_px(a: Rect2, b: Rect2) -> float:
 	var i := a.intersection(b)

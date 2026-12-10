@@ -38,6 +38,7 @@ const Compass := preload("res://ui/hud/compass.gd")
 const Wanted := preload("res://ui/hud/hud_wanted.gd")
 const Weapon := preload("res://ui/hud/hud_weapon.gd")
 const Text := preload("res://ui/hud/hud_text.gd")
+const Style := preload("res://ui/hud/hud_style.gd")
 const CONFIG := "res://data/hud.json"
 
 ## Sizes at 1080p (px): minimap slot driving and on foot (a rounded rectangle about 1.7 to 1 as in the owner's GTA VI
@@ -402,6 +403,9 @@ func _show(delta: float) -> void:
 	var my := mg.y
 	var driving := mode == "vehicle"
 	var gap := GAP * k
+	# the text halo's day strength (P2-1125; DayClock read only)
+	var dc := get_node_or_null("/root/DayClock")
+	Style.day_now = Style.day_amount(float(dc.get("hour")) if dc != null else 15.0)
 	# the compass top centre; the reserved slots: wanted and weapon top right, hints bottom right, the area reveal
 	compass.frame(self, player_node(), mode, _on_mission(), my)
 	slots["reveal"] = Rect2(Vector2((screen.x - REVEAL.x * k) * 0.5, (slots.compass as Rect2).end.y + gap * 2.0 + BANNER_MAX_H * k), REVEAL * k)
@@ -495,13 +499,27 @@ func _show_usables() -> void:
 	if s2 != null:
 		prompt_at = "object"
 		prompt_geo = Prompt.stand(cam, p, s2, size, k, screen, mg, player_node() if mode == "foot" else null)
-		pos = (prompt_geo.pos as Vector2).round()
+		pos = Prompt.keep_out((prompt_geo.pos as Vector2), size, _prompt_blocks(), screen, mg).round()
 	else:
 		prompt_at = "fallback"
 		pos = Vector2((screen.x - size.x) * 0.5, base_y - size.y).round()
 	_prompt_base = pos
 	_apply("prompts", _prompt, pos)
 	_prompt.modulate.a *= hints.model.opacity()
+
+
+## The drawn HUD groups a prompt on its object keeps off (P2-1125): every visible group's rect but the prompt's own and
+## the caption's (the caption keeps off the prompt).
+func _prompt_blocks() -> Array:
+	var out := []
+	var rects := Info.group_rects(self)
+	for n: String in Info.visible_names(self):
+		if n == "prompts" or n == "subtitles":
+			continue
+		var r: Rect2 = rects.get(n, Rect2())
+		if r.size.x > 0.0 and r.size.y > 0.0:
+			out.append(r)
+	return out
 
 
 ## A world point on screen inside the safe area, or null (behind the camera or outside).

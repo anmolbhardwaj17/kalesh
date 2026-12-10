@@ -30,6 +30,49 @@ const collect = () => { for (const e of D.events()) if (!seen.has(e.seq)) seen.s
 const evs = (type) => { collect(); return [...seen.values()].filter((e) => e.type === type); };
 const FAST = 2.5;
 const scale0 = D.clock().scale;
+// P2-1125: the whole HUD by day and at night (verify --milestone M01, then --query time=22): hud('layout') (the lean
+// read of hud('info')) 4 times a second of sim (every 250 ms of wall time while the sim holds under the pass card),
+// every overlap between the drawn groups and the mission cards (overlaps, 0 wanted) and every group in the centre
+// third but a prompt on its object (inCentreThird, 0 wanted). It reads only; it ends with the script or its page.
+const scan = { samples: 0, bothGoals: 0, overlapSamples: 0, maxOverlapPx: 0, centreSamples: 0, pairs: {}, centre: {}, seen: {}, examples: [], error: null };
+let scanning = true;
+const scanLoop = (async () => {
+  let lastT = -1;
+  let lastW = 0;
+  while (scanning) {
+    const c = D.clock();
+    const w = Date.now();
+    if (c.t - lastT >= 0.25 || ((c.paused || c.scale < 0.05) && w - lastW >= 250)) {
+      lastT = c.t;
+      lastW = w;
+      const h = await D.hud('layout');
+      scan.samples++;
+      for (const n of Object.keys(h.rects || {})) scan.seen[n] = (scan.seen[n] || 0) + 1;
+      // one goal text at a time (decisions.md 2026-12-11): the banner and the tracker are never drawn together
+      if (h.visibleGroups.includes('banner') && h.visibleGroups.includes('objective')) scan.bothGoals++;
+      const ov = h.overlaps || [];
+      if (ov.length) {
+        scan.overlapSamples++;
+        for (const o of ov) {
+          const k = `${o.a}+${o.b}`;
+          scan.pairs[k] = Math.max(scan.pairs[k] || 0, o.px);
+          scan.maxOverlapPx = Math.max(scan.maxOverlapPx, o.px);
+        }
+      }
+      const ct = h.visible ? h.inCentreThird : [];
+      if (ct.length) {
+        scan.centreSamples++;
+        for (const n of ct) scan.centre[n] = (scan.centre[n] || 0) + 1;
+      }
+      if ((ov.length || ct.length) && scan.examples.length < 6) {
+        const rects = {};
+        for (const n of [...ov.flatMap((o) => [o.a, o.b]), ...ct]) rects[n] = h.rects[n];
+        scan.examples.push({ t: +c.t.toFixed(2), beat: beats.length, mode: h.mode, overlaps: ov, centre: ct, rects, prompt: h.prompt });
+      }
+    }
+    await S.frames(1);
+  }
+})().catch((e) => { scan.error = String(e && e.message || e); });
 async function beat(n, name, data, shot) {
   const b = { n, name, t: +D.clock().t.toFixed(1), ...data };
   beats.push(b);
@@ -164,8 +207,17 @@ const bagEv = evs('mission:objective').filter((e) => e.data.objective === 4);
 await beat(6, 'the bag and the pass card', { ...pass, bagBeat: bagEv.length > 0 }, 'M01_pass');
 await key('Enter');
 await untilFrames(() => !card().visible && !D.clock().paused, 60, 'Enter closes the pass card');
+scanning = false;
+await scanLoop;
+S.log('hud_scan', scan);
+if (scan.error) problems.push(`the HUD scan stopped: ${scan.error}`);
+if (scan.samples < 40) problems.push(`only ${scan.samples} HUD samples`);
+if (scan.bothGoals) problems.push(`the goal banner and the tracker drawn together in ${scan.bothGoals} samples`);
+if (scan.overlapSamples) problems.push(`HUD groups overlap in ${scan.overlapSamples} of ${scan.samples} samples (largest ${scan.maxOverlapPx} px squared): ${JSON.stringify(scan.pairs)} ${JSON.stringify(scan.examples.slice(0, 2))}`);
+if (scan.centreSamples) problems.push(`HUD groups in the centre third in ${scan.centreSamples} of ${scan.samples} samples: ${JSON.stringify(scan.centre)} ${JSON.stringify(scan.examples.slice(0, 2))}`);
 const fails = evs('mission:fail');
 if (fails.length) problems.push(`the mission failed on the way: ${JSON.stringify(fails.map((e) => e.data.reason))}`);
 if (beats.length !== 6) problems.push(`${beats.length} beats of 6`);
-const summary = { beats: beats.map((b) => `${b.n} ${b.name} @${b.t}`), simS: +D.clock().t.toFixed(1), fails: fails.length };
+const summary = { beats: beats.map((b) => `${b.n} ${b.name} @${b.t}`), simS: +D.clock().t.toFixed(1), fails: fails.length,
+  hour: st().time, hud: { samples: scan.samples, bothGoals: scan.bothGoals, overlapSamples: scan.overlapSamples, maxOverlapPx: scan.maxOverlapPx, centreSamples: scan.centreSamples, seen: scan.seen } };
 return problems.length ? S.failed(problems.join('; '), summary) : S.ok(summary);

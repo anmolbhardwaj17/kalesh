@@ -25,6 +25,8 @@ const MARGIN_X := 57.6
 const MARGIN_Y := 54.0
 const CENTRE_W := 0.4
 const CENTRE_H := 0.5
+## Two HUD rects overlap when they share at least this many px on both sides (P2-1125, overlaps()).
+const MIN_OVERLAP_PX := 1.0
 
 var title := ""
 var goal := ""
@@ -267,3 +269,24 @@ static func region_of(r: Rect2, screen: Vector2) -> String:
 	var rows: Array[String] = ["top", "middle", "bottom"]
 	var cols: Array[String] = ["left", "centre", "right"]
 	return rows[row] + "_" + cols[col]
+
+
+## The pairs of named screen rects that draw over each other (P2-1125): [{a, b, px}] with a before b by name, px the
+## overlap's area in px squared. A pair counts only when the overlap is at least MIN_OVERLAP_PX on both sides (a whole
+## pixel drawn twice; touching edges and float rounding are not an overlap). Empty rects never count.
+static func overlaps(named: Dictionary) -> Array:
+	var names: Array = named.keys()
+	names.sort()
+	var out := []
+	for i in names.size():
+		var a: Rect2 = named[names[i]]
+		if a.size.x <= 0.0 or a.size.y <= 0.0:
+			continue
+		for j in range(i + 1, names.size()):
+			var b: Rect2 = named[names[j]]
+			if b.size.x <= 0.0 or b.size.y <= 0.0:
+				continue
+			var c := a.intersection(b)
+			if c.size.x >= MIN_OVERLAP_PX and c.size.y >= MIN_OVERLAP_PX:
+				out.append({"a": str(names[i]), "b": str(names[j]), "px": snappedf(c.size.x * c.size.y, 0.1)})
+	return out

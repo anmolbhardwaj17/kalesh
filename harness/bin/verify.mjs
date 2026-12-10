@@ -380,7 +380,9 @@ async function runMilestoneOnce(browser, base, id) {
   const meta = (readJSON(PATHS.milestones, { milestones: [] }).milestones || []).find((m) => m.id === id) || {};
   // P2-1076: a milestone may name its own page params (milestones.json `query`, e.g. M01's spawn pin at the stand)
   const query = [typeof meta.query === 'string' ? meta.query : '', typeof args.query === 'string' ? args.query : ''].filter(Boolean).join('&');
-  const { page, log, ready, loadMs, bootRetry } = await freshPage(browser, base, { label: id, query });
+  // P2-1125: and its own viewport (milestones.json `viewport` [w, h], e.g. M01's HUD at 1920x1080)
+  const viewport = Array.isArray(meta.viewport) && meta.viewport.length === 2 ? meta.viewport : undefined;
+  const { page, log, ready, loadMs, bootRetry } = await freshPage(browser, base, { label: id, query, viewport });
   noteBootRetry(id, bootRetry);
   const res = { ok: false, ms: 0, reason: null, shots: [], loadMs };
   const ctx = { page, shotsDir, shots: res.shots, perf: null };

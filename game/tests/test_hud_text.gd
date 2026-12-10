@@ -53,8 +53,8 @@ func test_panels_and_families() -> void:
 		t.ok(Text.is_kit(Text.family_of(l)), "style %s is a kit font (%s)" % [s, Text.family_of(l)])
 	l.free()
 	# the reader's rows: the tracker at about the caption size with its halo, no dim grey hint word
-	t.ok(Style.px("goal") >= 22 and Style.layers_of("goal") == Style.CAPTION_HALO, "the tracker goal is caption sized with the caption halo")
-	t.ok(Style.px("title") >= 18 and Style.layers_of("title") == Style.CAPTION_HALO and Style.layers_of("timer") == Style.CAPTION_HALO, "the titles and the timer carry the halo")
+	t.ok(Style.px("goal") >= 22 and Style.layers_of("goal") == Style.halo_at(Style.day_now), "the tracker goal is caption sized with the caption halo")
+	t.ok(Style.px("title") >= 18 and Style.layers_of("title") == Style.halo_at(Style.day_now) and Style.layers_of("timer") == Style.halo_at(Style.day_now), "the titles and the timer carry the halo")
 	t.ok(Style.colour_of("hint_dim").is_equal_approx(Style.TEXT), "the Hindi hint word is white, not dim grey")
 
 

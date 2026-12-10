@@ -159,3 +159,26 @@ func test_person_target_and_busy_dot() -> void:
 	t.ok(dt.is_equal_approx(Vector3(2.0 - 2.0 * Prompt.DOOR_IN, 0.1 + 1.6 * Prompt.DOOR_UP, 3)),
 		"a vehicle's prompt is on its side at the door, part way up the body (%s)" % [dt])
 	n.free()
+
+
+## P2-1125: a prompt on its object moves the least way off the drawn HUD groups (the M01 run had the auto's prompt over
+## the minimap as the driver walked off), stays in the safe area, and stays put when it covers nothing.
+func test_keep_out_of_groups() -> void:
+	var screen := Vector2(1920, 1080)
+	var mg := Vector2(57.6, 54.0)
+	var minimap := Rect2(57.6, 853.0, 292.0, 172.0)
+	var size := Vector2(176, 40)
+	var free := Vector2(800, 600)
+	t.ok(Prompt.keep_out(free, size, [minimap], screen, mg) == free, "a prompt clear of the groups stays put")
+	var on := Vector2(70, 975)
+	var q := Prompt.keep_out(on, size, [minimap], screen, mg)
+	var r := Rect2(q, size)
+	t.ok(not r.intersects(minimap), "a prompt over the minimap moves off it (%s)" % [r])
+	t.ok(r.position.x >= mg.x - 0.01 and r.end.x <= screen.x - mg.x + 0.01 and r.position.y >= mg.y - 0.01
+		and r.end.y <= screen.y - mg.y + 0.01, "it stays in the safe area (%s)" % [r])
+	t.ok(q.distance_to(on) < 300.0, "it moves the short way (%.0f px)" % q.distance_to(on))
+	var speed := Rect2(1640, 960, 222, 66)
+	var hints := Rect2(1600, 860, 262, 90)
+	var q2 := Prompt.keep_out(Vector2(1660, 940), size, [speed, hints], screen, mg)
+	var r2 := Rect2(q2, size)
+	t.ok(not r2.intersects(speed) and not r2.intersects(hints), "between two stacked groups it finds a clear place (%s)" % [r2])

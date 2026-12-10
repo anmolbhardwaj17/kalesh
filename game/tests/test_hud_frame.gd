@@ -210,3 +210,23 @@ func test_view_layout_1080() -> void:
 	player.queue_free()
 	root.size = old_size
 	await tree.process_frame
+
+
+## P2-1125: the HUD overlap read (hud_model.gd overlaps): pairs by name, the area in px squared, touching edges, float
+## slivers under a pixel and empty slots never count.
+func test_overlaps_pairs() -> void:
+	var none := Model.overlaps({"minimap": Rect2(58, 800, 300, 220), "speed": Rect2(1700, 960, 160, 64),
+		"money": Rect2(1600, 120, 260, 40), "weapon": Rect2(1600, 80, 260, 40)})
+	t.ok(none.is_empty(), "apart and edge to edge rects do not overlap (%s)" % [none])
+	var sliver := Model.overlaps({"a": Rect2(0, 0, 100, 50), "b": Rect2(99.5, 0, 100, 50)})
+	t.ok(sliver.is_empty(), "a half pixel sliver is not an overlap (%s)" % [sliver])
+	var empty := Model.overlaps({"compass": Rect2(800, 40, 320, 0), "banner": Rect2(700, 30, 520, 80)})
+	t.ok(empty.is_empty(), "an empty slot (no height) never overlaps (%s)" % [empty])
+	var o := Model.overlaps({"subtitles": Rect2(660, 900, 600, 60), "prompts": Rect2(900, 940, 200, 50),
+		"startCard": Rect2(700, 700, 520, 120), "minimap": Rect2(58, 800, 300, 220)})
+	t.ok(o.size() == 1, "one pair overlaps (%s)" % [o])
+	if o.size() == 1:
+		t.ok(o[0].a == "prompts" and o[0].b == "subtitles", "the pair is named in order (%s)" % [o[0]])
+		t.ok(is_equal_approx(float(o[0].px), 200.0 * 20.0), "its area is 4000 px squared (%s)" % [o[0].px])
+	var three := Model.overlaps({"a": Rect2(0, 0, 100, 100), "b": Rect2(50, 50, 100, 100), "c": Rect2(90, 90, 20, 20)})
+	t.ok(three.size() == 3, "every overlapping pair is listed once (%d)" % three.size())
