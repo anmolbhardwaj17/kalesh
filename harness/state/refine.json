@@ -2333,6 +2333,18 @@
       "what": "a lamp post behind the goal text cuts the words at night (no backing at all)",
       "from": "P2-1124",
       "state": "open"
+    },
+    {
+      "id": "R-186",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "traffic",
+      "class": "",
+      "sev": "check",
+      "where": "frame Ring Road f:jf4962/63",
+      "what": "a body stands 23.8 s in view (bar 20 s); the stall P2-1136 and P2-1137 cover",
+      "from": "P2-1135",
+      "state": "open"
     }
   ],
   "notes": [

@@ -3698,3 +3698,5 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-11 03:52 refine R-173 closed by P2-1124: fixed in the text group rework
 - 2026-12-11 03:52 refine R-043 closed by P2-1124: replaced by the owner's 2026-12-10 GTA VI direction
 - 2026-12-11 03:54 [P2-1125] start (attempt 1): The whole new HUD in M01 by day and by night: every group together, nothing overlaps
+- 2026-12-11 04:07 [P2-1135] done: Class rank at space ring junctions (main 60, minor 40, trunk 70) with a 12 s wait cap; the density hold is dropped (parked in DEFERRED). Made site 6 seeds x1.39 to x2.74 over first come, minor wait max 18.4 s; CP 12.3 s, ITO 0 s, frame 23.8 s stand (bar 25 here, 20 returns with P2-1137); soak 0 overlaps; 96 traffic tests; check:merge OK 600eb213c.
+- 2026-12-11 04:07 refine R-186 added from P2-1135 [check] traffic: a body stands 23.8 s in view (bar 20 s); the stall P2-1136 and P2-1137 cover
