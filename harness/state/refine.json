@@ -1901,6 +1901,18 @@
       "what": "a bus queued 15 s behind the player's vehicle takes no lane change (ITO seed 9 bus 20, frame seed 8 car 26)",
       "from": "P2-1130",
       "state": "open"
+    },
+    {
+      "id": "R-155",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "verify",
+      "class": "",
+      "sev": "perf",
+      "where": "traffic_ring_frame",
+      "what": "load time 7.5 s over the 3 s warn",
+      "from": "P2-1130",
+      "state": "open"
     }
   ],
   "notes": [
