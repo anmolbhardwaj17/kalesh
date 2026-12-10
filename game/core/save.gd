@@ -87,6 +87,7 @@ static func fresh() -> Dictionary:
 			"districts": SLICE_DISTRICTS.duplicate(),
 			"checkpoint": null,
 			"playtimeS": 0.0,
+			"hints": {},
 		},
 		"parts": {},
 	}
@@ -292,6 +293,19 @@ func record_mission(mission: String, seconds: float, medal: String) -> bool:
 	m.passes = int(m.passes) + 1
 	data.shared.missions[mission] = m
 	return better
+
+
+## How many times the player entered a HUD hint mode (foot, vehicle, map; P2-1100): the hint stack teaches the first
+## few entries of each mode. 0 for a mode never entered.
+func hint_seen(mode: String) -> int:
+	var h: Variant = data.shared.get("hints")
+	return int((h as Dictionary).get(mode, 0)) if h is Dictionary else 0
+
+
+func set_hint_seen(mode: String, n: int) -> void:
+	if not (data.shared.get("hints") is Dictionary):
+		data.shared["hints"] = {}
+	data.shared.hints[mode] = maxi(0, n)
 
 
 func open_district(code: String) -> void:

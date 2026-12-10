@@ -11,7 +11,8 @@
 ##   bottom left    the minimap alone (minimap.gd, P2-1068; the minimap_peek key calls it up)
 ##   bottom centre  the subtitle (subtitles.gd) above the entry prompt fallback; on foot the stack rises over the
 ##                  character's feet (bottom_base())
-##   bottom right   a reserved hint stack slot above the speed (km/h, only in a vehicle)
+##   bottom right   the control hint stack (hud_hints.gd, P2-1100) above the speed (km/h, only in a vehicle), one shared
+##                  dark backing behind both in a vehicle
 ##   on the object  the prompt (key glyph, verb, name, at most 2 verbs) and the usable dots within 6 m
 ## Every group's show and hide goes through one motion module (hud_motion.gd, stepped on SimClock): enter 200 ms ease
 ## out with a 14 px slide from its own edge, exit 160 ms ease in, wake fade 120 ms (a hit, a new target, a key press),
@@ -28,6 +29,7 @@ const Minimap := preload("res://ui/hud/minimap.gd")
 const Motion := preload("res://ui/hud/hud_motion.gd")
 const Info := preload("res://ui/hud/hud_info.gd")
 const Build := preload("res://ui/hud/hud_build.gd")
+const Hints := preload("res://ui/hud/hud_hints.gd")
 const CONFIG := "res://data/hud.json"
 
 const BG := Color(0.1, 0.11, 0.12, 0.74)
@@ -55,6 +57,8 @@ const DEMO_TEXT_S := 6.0
 
 var model := Model.new()
 var motion := Motion.new()
+## The control hint stack bottom right and the prompt settings (hud_hints.gd, P2-1100).
+var hints := Hints.new()
 var config_errors: Array[String] = []
 var k := 1.0
 var screen := Vector2(1920, 1080)
@@ -119,7 +123,9 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	add_to_group("hud")
 	Build.build(self)
-	config_errors = motion.load_config(_read_config())
+	var cfg := _read_config()
+	config_errors = motion.load_config(cfg)
+	hints.build(self, cfg)
 	if not config_errors.is_empty():
 		push_warning("hud: %s; using the defaults" % ", ".join(config_errors))
 	var clock := get_node_or_null("/root/SimClock")
@@ -156,6 +162,10 @@ func _tick(dt: float) -> void:
 		demo_text = {}
 
 
+func _input(event: InputEvent) -> void:
+	hints.saw(event)
+
+
 func _process(delta: float) -> void:
 	_read_events()
 	var player := get_tree().get_first_node_in_group("player") as Node3D
@@ -169,6 +179,7 @@ func _process(delta: float) -> void:
 	var peek_now := peek_held and not _peek_held
 	_peek_held = peek_held
 	if hidden != "":
+		hints.frame(self)
 		return
 	if peek_now:
 		minimap.model.peek()
@@ -178,7 +189,10 @@ func _process(delta: float) -> void:
 	_read_health(pm, player)
 	kmh_now = Model.kmh(float(player.get("speed"))) if mode == "vehicle" and "speed" in player else 0
 	usables = Model.pick_usables(Prompt.items(get_tree(), player) if mode == "foot" else Prompt.ride_items(get_tree(), player, kmh_now, 3.6))
+	if not hints.model.in_world:
+		usables = {"dots": [], "prompt": {}}
 	_show(delta)
+	hints.frame(self)
 
 
 ## --- readings ---------------------------------------------------------------------------------------------------
@@ -347,7 +361,7 @@ func _show(delta: float) -> void:
 	slots["wanted"] = Rect2(Vector2(screen.x - mx - WANTED.x * k, my), WANTED * k)
 	slots["weapon"] = Rect2(Vector2(screen.x - mx - WEAPON.x * k, my + WANTED.y * k + gap), WEAPON * k)
 	slots["hints"] = Rect2(Vector2(screen.x - mx - HINTS.x * k, screen.y - my - 64.0 * k - gap - HINTS.y * k), HINTS * k)
-	for n: String in ["compass", "wanted", "weapon", "hints"]:
+	for n: String in ["compass", "wanted", "weapon"]:
 		motion.want(n, false, false)
 	notif_top = (slots.weapon as Rect2).end.y + gap
 	_bottom_base(delta, my, driving)
@@ -510,6 +524,7 @@ func _show_usables() -> void:
 		if s != null:
 			pts.append(s)
 	_dots.r = 5.0 * k
+	_dots.modulate.a = hints.model.opacity()
 	_dots.pts = pts
 	_dots.queue_redraw()
 	var on := not p.is_empty()
@@ -520,6 +535,7 @@ func _show_usables() -> void:
 		if not motion.drawn("prompts"):
 			prompt_at = ""
 		_apply("prompts", _prompt, _prompt_base)
+		_prompt.modulate.a *= hints.model.opacity()
 		return
 	_pad(_prompt, 12, 6)
 	Prompt.fill_rows(_prompt_rows, p.verbs, k)
@@ -541,6 +557,7 @@ func _show_usables() -> void:
 		pos = Vector2((screen.x - size.x) * 0.5, base_y - size.y)
 	_prompt_base = pos
 	_apply("prompts", _prompt, pos)
+	_prompt.modulate.a *= hints.model.opacity()
 
 
 ## A world point on screen inside the safe area, or null (behind the camera or outside).

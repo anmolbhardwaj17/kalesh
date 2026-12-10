@@ -1,0 +1,21 @@
+{
+  "_note": "The control hint stack bottom right (P2-1100, game/ui/hud/hints_model.gd; HUD_GTA6_REFERENCE.md section 3, layer B): mode controls not tied to an object. Per mode a list of lines in order, each {action: an InputMap action (the glyph is its first key, so a remap shows) | mouse: left, drag or wheel (the glyph word glyph_mouse_<kind>), key: the ui.csv word hint_<mode>_<name> (1 to 3 words; a hintrom_<mode>_<name> word shows dim beside it)}. At most 3 lines on foot and in a vehicle, 4 on the map screen. Our picks.",
+  "modes": {
+    "foot": [
+      {"action": "sprint", "key": "hint_foot_sprint"},
+      {"action": "jump", "key": "hint_foot_jump"},
+      {"action": "map_screen", "key": "hint_foot_map_screen"}
+    ],
+    "vehicle": [
+      {"action": "handbrake", "key": "hint_vehicle_handbrake"},
+      {"action": "look_back", "key": "hint_vehicle_look_back"},
+      {"action": "enter_exit", "key": "hint_vehicle_enter_exit"}
+    ],
+    "map": [
+      {"mouse": "left", "key": "hint_map_place_marker"},
+      {"mouse": "drag", "key": "hint_map_pan"},
+      {"mouse": "wheel", "key": "hint_map_zoom"},
+      {"action": "map_screen", "key": "hint_map_back"}
+    ]
+  }
+}
