@@ -51,6 +51,12 @@ const LOOK_M := 30.0
 const HOLD_MAX := 4.5
 ## A hold is given up at once when the start of its blocker's span moved this far (or the blocker went), metres.
 const HOLD_MOVED_M := 0.5
+## (P2-1137) Invariant A (watch): a body whose speed reads over STAND_V (m/s, traffic_live.gd) for STALL_S seconds
+## while it advanced under STALL_M metres is a stall; STALL_LIST rows of them are kept.
+const STAND_V := 0.3
+const STALL_S := 3.0
+const STALL_M := 0.05
+const STALL_LIST := 8
 
 
 ## True when the ring should run on the ledger: ring.json "space" (false until the flip task P2-1132), --traffic-space=on turns it on
@@ -82,6 +88,8 @@ static func begin(t: Node, ls: Dictionary, focus: Vector3, now_build: bool) -> v
 		"build": {"pieces": 0, "ms": 0.0, "tickMaxMs": 0.0, "ticks": 0, "left": 0}}, true)
 	t.sring = true
 	t.audit["space"] = Waits.fresh()
+	ls.merge({"stw": {}, "stall": 0, "stallList": []}, true)
+	_stall_into(t, ls)
 	_queue(t, ls, focus)
 	if now_build:
 		_build(t, ls, INF)
@@ -98,6 +106,44 @@ static func left(ls: Dictionary, id: Variant) -> void:
 	ls.jn.leave(id)
 	ls.sh.changes.erase(id)
 	(ls.ag as Dictionary).erase(id)
+	(ls.get("stw", {}) as Dictionary).erase(id)
+
+
+## (P2-1137) Invariant A, a body that reads moving advances, kept every tick: per body the sim time and a.dist when its
+## speed last read STAND_V or under (or it last advanced STALL_M); a body whose speed read over STAND_V for STALL_S while
+## a.dist moved under STALL_M counts audit.space.stall, with a row in stallList (id, kind, piece, u, speed, front,
+## rear, moved, s), once a window. Go sets the speed from what Space.move moved, so it counts 0 by construction; it
+## guards that construction (P2-1136 found no such body; the wait graph, stuck_s, junctionMaxS, the view's stand and
+## rolling, the soak and the junctions hook read the speed or the wait and would all miss one).
+static func watch(t: Node, ls: Dictionary) -> void:
+	if not ls.has("stw"):
+		ls.merge({"stw": {}, "stall": 0, "stallList": []})
+	var w: Dictionary = ls.stw
+	var now := float(t.now)
+	for a: Dictionary in t.agents:
+		if a.has("dead") or not (ls.ag as Dictionary).has(a.id):
+			continue
+		var d := float(a.get("dist", 0.0))
+		var s: Array = w.get(a.id, [])
+		if float(a.speed) <= STAND_V or s.is_empty() or d - float(s[1]) >= STALL_M:
+			w[a.id] = [now, d]
+		elif now - float(s[0]) >= STALL_S - 1e-6:
+			ls.stall = int(ls.stall) + 1
+			if (ls.stallList as Array).size() < STALL_LIST:
+				var b: Dictionary = (ls.space as RefCounted).bodies.get(a.id, {})
+				(ls.stallList as Array).append({"id": a.id, "kind": a.get("kind", ""), "piece": a.get("piece", ""), "u": snappedf(float(b.get("u", -1.0)), 0.01),
+					"speed": snappedf(float(a.speed), 0.01), "front": snappedf(float(b.get("front", -1.0)), 0.01), "rear": snappedf(float(b.get("rear", -1.0)), 0.01),
+					"moved": snappedf(d - float(s[1]), 0.001), "s": snappedf(now - float(s[0]), 0.01), "t": snappedf(now, 0.1)})
+			w[a.id] = [now, d]
+			_stall_into(t, ls)
+
+
+## Invariant A's count and list into audit.space (Waits.into makes that dictionary afresh each ring step).
+static func _stall_into(t: Node, ls: Dictionary) -> void:
+	var sa: Dictionary = (t.audit as Dictionary).get("space", {})
+	sa["stall"] = int(ls.get("stall", 0))
+	sa["stallList"] = (ls.get("stallList", []) as Array).duplicate()
+	t.audit["space"] = sa
 
 
 # ---- each tick ----------------------------------------------------------------------------------------------------
@@ -117,10 +163,12 @@ static func pre(t: Node, _dt: float) -> void:
 		sp.foreign("f%d" % (j - n), b.p, b.f, float(b.hl), float(b.hw), float(b.get("speed", 0.0)))
 
 
-## After the agents and the ring step: the junction requests served; each ring step the wait-for graph.
+## After the agents and the ring step: the junction requests served, invariant A watched; each ring step the wait-for
+## graph.
 static func after(t: Node, dt: float) -> void:
 	var ls: Dictionary = t.opts.ls
 	ls.jn.serve(t.now)
+	watch(t, ls)
 	ls.wacc = float(ls.wacc) + dt
 	if float(ls.wacc) < float(Live.cfg().step_s):
 		return
@@ -161,6 +209,7 @@ static func after(t: Node, dt: float) -> void:
 	if gone:
 		Live._sweep(t)
 	ls.wt.into(t.audit)
+	_stall_into(t, ls)
 	t.audit.space["build"] = ls.build
 	t.audit.space["junction"] = ls.jn.stats
 	t.audit.space["shift"] = ls.sh.stats
@@ -324,11 +373,12 @@ static func go(t: Node, a: Dictionary, _i: int, dt: float) -> void:
 		a.speed = move_toward(float(a.speed), want, (float(k.get("brake", 5.0)) if want < float(a.speed) else float(k.get("accel", 2.0))) * dt)
 	a.speed = minf(float(a.speed), maxf(0.0, room_c) / maxf(dt, 1e-3))
 	a.wait = float(a.wait) + dt if float(a.speed) < 0.05 and want < 0.05 else 0.0
+	# (P2-1137) the speed is what Space.move moved, never a wish: 0 on a refusal or a skip, so a body that reads moving
+	# and does not advance cannot exist (six readers of the speed would miss it: harness/reports/rootcause/P2-1112_queues.md)
 	var step := float(a.speed) * dt
-	if step > 1e-6 and not sp.move(o, step):
-		step = 0.0
-		a.speed = 0.0
-	a.dist = float(a.dist) + step
+	var moved := step if step > 1e-6 and sp.move(o, step) else 0.0
+	a.speed = float(a.speed) if moved == step and moved > 0.0 else moved / maxf(dt, 1e-6)
+	a.dist = float(a.dist) + moved
 	if ls.sh.changing(o):
 		var prog: float = ls.sh.step(o)
 		a.lat = float(b.get("lat", 0.0))
