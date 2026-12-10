@@ -2,7 +2,7 @@
 
 Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows: 188 (open 165, closed 23). Open by sev: car 27, 10m 47, 3m 16, perf 19, check 56.
+Rows: 196 (open 173, closed 23). Open by sev: car 27, 10m 52, 3m 17, perf 19, check 58.
 
 ## How to use it
 
@@ -19,8 +19,8 @@ None: no system has 2 open rows of one class.
 
 ## Open rows by system
 
+- hud: 40 (car 1, 10m 26, 3m 5, check 8)
 - traffic: 34 (car 5, 10m 2, 3m 1, perf 8, check 18)
-- hud: 32 (car 1, 10m 21, 3m 4, check 6)
 - missions: 12 (car 1, 10m 5, 3m 1, check 5)
 - map screen: 8 (10m 6, check 2)
 - minimap: 6 (car 3, 10m 2, 3m 1)
@@ -72,7 +72,7 @@ None: no system has 2 open rows of one class.
 - world/ai: 1 (check 1)
 - Yamuna: 1 (10m 1)
 
-## Open rows (165)
+## Open rows (173)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
@@ -241,6 +241,14 @@ None: no system has 2 open rows of one class.
 | R-186 | 12-10 | self | traffic | - | check | frame Ring Road f:jf4962/63 | a body stands 23.8 s in view (bar 20 s); the stall P2-1136 and P2-1137 cover | P2-1135 |
 | R-187 | 12-10 | self | traffic | - | check | traffic('junctions') hook (game/debug/route_probe.gd), docs/GAME_HOOKS.md | byInfo u and front are route metres whose zero moves when release cuts the route (body 90: u 227.8 then 7.9 a second later); print piece and s along it beside u and front, and say so in GAME_HOOKS.md | P2-1136 |
 | R-188 | 12-10 | self | traffic | - | check | life_probe.gd in_view rolling count, docs/GAME_HOOKS.md | rolling counts a body with speed over 0.5 m/s as moving without checking it moved; true by construction once P2-1137 sets speed from the move; check it then, and name what rolling means in GAME_HOOKS.md | P2-1136 |
+| R-189 | 12-10 | self | hud | - | 10m | M01 station caption | the caption caught mid fade still reads light over sunlit asphalt even with the day halo | P2-1125 |
+| R-190 | 12-10 | self | hud | - | check | M01 beat shots | beat shots land the frame a new goal arrives, so the tracker shows the old goal and the banner is not in yet | P2-1125 |
+| R-191 | 12-10 | self | hud | - | 10m | M01 goal caption | the caption sits low over busy ground texture | P2-1125 |
+| R-192 | 12-10 | self | hud | - | 3m | world prompt | the prompt ring sits over the busy auto canopy | P2-1125 |
+| R-193 | 12-10 | self | hud | - | 10m | minimap | distance label tiny; goal marker missing in the pahadi beat | P2-1125 |
+| R-194 | 12-10 | self | hud | - | 10m | compass | letters barely legible at 10 m | P2-1125 |
+| R-195 | 12-10 | self | hud | - | check | top right corner | the wanted and weapon corner is not shown in any M01 beat, so its M01 layout is unproven | P2-1125 |
+| R-196 | 12-10 | self | hud | - | 10m | saved note | SAVED / MISSION DONE tiny and low contrast by day | P2-1125 |
 
 ## Closed rows (23)
 

@@ -328,7 +328,8 @@ func _layout(h: CanvasLayer) -> void:
 	var right := screen.x - mg.x
 	var bottom := screen.y - mg.y
 	var speed: Control = h._speed
-	var speed_on := vehicle and speed.visible
+	# the speed while it is drawn, its exit fade after F out included (P2-1125: the stack never draws over it)
+	var speed_on := speed.visible and speed.modulate.a > 0.01
 	if on_map:
 		var ms := h.get_node_or_null("/root/MapScreen")
 		var panel: Variant = ms.get("_panel") if ms != null else null

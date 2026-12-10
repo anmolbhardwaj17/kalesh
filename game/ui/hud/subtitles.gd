@@ -194,7 +194,7 @@ static func base_line(screen: Vector2, k: float, h: float, feet_y: float, hud_ba
 func _fill(cur: Dictionary) -> void:
 	var screen := get_viewport().get_visible_rect().size
 	k = maxf(0.5, screen.y / 1080.0)
-	var sig := "%d|%s|%.3f|%s" % [_seq, screen, k, show_speaker]
+	var sig := "%d|%s|%.3f|%s|%.1f" % [_seq, screen, k, show_speaker, Style.day_now]
 	if sig == _sig:
 		return
 	_sig = sig

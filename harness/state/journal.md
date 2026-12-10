@@ -3716,3 +3716,13 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-11 04:37 refine R-187 added [check] traffic: byInfo u and front are route metres whose zero moves when release cuts the route (body 90: u 227.8 then 7.9 a second later); print piece and s along it beside u and front, and say so in GAME_HOOKS.md (from P2-1136)
 - 2026-12-11 04:37 refine R-188 added [check] traffic: rolling counts a body with speed over 0.5 m/s as moving without checking it moved; true by construction once P2-1137 sets speed from the move; check it then, and name what rolling means in GAME_HOOKS.md (from P2-1136)
 - 2026-12-11 04:38 [P2-1137] start (attempt 1): Ledger truth: a junction hold keeps its grant time, and a ring body's speed is what it moved
+- 2026-12-11 05:09 [P2-1125] done: The whole GTA VI style HUD runs through M01 by day and at 22:00 with nothing overlapping: M01 passes 6/6 beats both runs (real inputs, 0 console errors); hud('layout') sampled 4 times a second, about 2600 samples each, 0 overlaps, 0 in the centre third, 0 both-goals. Layout fixes: prompt keeps off drawn groups, hints off speed, banner room under the compass, one goal text at a time; day halo for caption-style text. Independent reader: 4 notice rows fixed once. 74 HUD tests; check:merge OK 6be1f2f3f.
+- 2026-12-11 05:09 refine R-189 added from P2-1125 [10m] hud: the caption caught mid fade still reads light over sunlit asphalt even with the day halo
+- 2026-12-11 05:09 refine R-190 added from P2-1125 [check] hud: beat shots land the frame a new goal arrives, so the tracker shows the old goal and the banner is not in yet
+- 2026-12-11 05:09 refine R-191 added from P2-1125 [10m] hud: the caption sits low over busy ground texture
+- 2026-12-11 05:09 refine R-192 added from P2-1125 [3m] hud: the prompt ring sits over the busy auto canopy
+- 2026-12-11 05:09 refine R-193 added from P2-1125 [10m] hud: distance label tiny; goal marker missing in the pahadi beat
+- 2026-12-11 05:09 refine R-194 added from P2-1125 [10m] hud: letters barely legible at 10 m
+- 2026-12-11 05:09 refine R-195 added from P2-1125 [check] hud: the wanted and weapon corner is not shown in any M01 beat, so its M01 layout is unproven
+- 2026-12-11 05:09 refine R-196 added from P2-1125 [10m] hud: SAVED / MISSION DONE tiny and low contrast by day
+- 2026-12-11 05:11 [P2-1077] start (attempt 1): M02 Who wants the bag: mission data, play script, and the slice in one sitting

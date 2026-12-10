@@ -66,6 +66,8 @@ static func info(h: CanvasLayer) -> Dictionary:
 		"visibleGroups": visible_names(h),
 		"centreThird": _rect_arr(Model.centre_third(h.screen)),
 		"inCentreThird": in_centre_third(h),
+		# P2-1125: the drawn groups and the mission cards that draw over each other ([{a, b, px}], 0 wanted)
+		"overlaps": Model.overlaps(drawn_rects(h)),
 		"bottom": {"base": snappedf(h.base_y, 0.1), "feetY": snappedf(h.feet_y, 0.1), "foot": h.mode == "foot"},
 		# P2-1124: panels and font families of every text group (hud_text.gd look())
 		"look": Text.look(h),
@@ -115,6 +117,42 @@ static func group_rects(h: CanvasLayer) -> Dictionary:
 	var subs: Node = h.get_node_or_null("/root/Subtitles")
 	r["subtitles"] = subs.rect() if subs != null and subs.has_method("rect") else Rect2()
 	return r
+
+
+## hud('layout') (P2-1125): the lean read a play script samples 4 times a second: {visible, mode, screen, prompt (where
+## the prompt stands: object, fallback or ""), visibleGroups, rects ({name: [x, y, w, h]} of drawn_rects), overlaps,
+## inCentreThird}.
+static func layout(h: CanvasLayer) -> Dictionary:
+	var drawn := drawn_rects(h)
+	var rects := {}
+	for n: String in drawn:
+		rects[n] = _rect_arr(drawn[n])
+	var shown: bool = h.visible and h._root.visible
+	return {"visible": shown, "mode": h.mode, "screen": [h.screen.x, h.screen.y], "prompt": h.prompt_at,
+		"visibleGroups": visible_names(h) if shown else [], "rects": rects, "overlaps": Model.overlaps(drawn),
+		"inCentreThird": in_centre_third(h) if shown else []}
+
+
+## The screen rects drawn now by name (P2-1125): every visible group while the HUD shows (its rect, empty slots left
+## out), plus the mission start card (startCard) and the pass or fail card (coverCard) while they show (the cover card
+## sits over a hidden HUD).
+static func drawn_rects(h: CanvasLayer) -> Dictionary:
+	var out := {}
+	if h.visible and h._root.visible:
+		var rects := group_rects(h)
+		for n: String in visible_names(h):
+			var r: Rect2 = rects.get(n, Rect2())
+			if r.size.x > 0.0 and r.size.y > 0.0:
+				out[n] = r
+	var cards: Node = h.get_node_or_null("/root/Cards")
+	if cards != null and cards.has_method("start_rect"):
+		var s: Variant = cards.start_rect()
+		if s is Rect2:
+			out["startCard"] = s
+		var c: Variant = cards.call("cover_rect") if cards.has_method("cover_rect") else null
+		if c is Rect2:
+			out["coverCard"] = c
+	return out
 
 
 ## The groups drawn now that reach into the centre third (a prompt on its object may).

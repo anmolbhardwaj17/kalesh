@@ -2369,6 +2369,102 @@
       "what": "rolling counts a body with speed over 0.5 m/s as moving without checking it moved; true by construction once P2-1137 sets speed from the move; check it then, and name what rolling means in GAME_HOOKS.md",
       "from": "P2-1136",
       "state": "open"
+    },
+    {
+      "id": "R-189",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "hud",
+      "class": "",
+      "sev": "10m",
+      "where": "M01 station caption",
+      "what": "the caption caught mid fade still reads light over sunlit asphalt even with the day halo",
+      "from": "P2-1125",
+      "state": "open"
+    },
+    {
+      "id": "R-190",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "hud",
+      "class": "",
+      "sev": "check",
+      "where": "M01 beat shots",
+      "what": "beat shots land the frame a new goal arrives, so the tracker shows the old goal and the banner is not in yet",
+      "from": "P2-1125",
+      "state": "open"
+    },
+    {
+      "id": "R-191",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "hud",
+      "class": "",
+      "sev": "10m",
+      "where": "M01 goal caption",
+      "what": "the caption sits low over busy ground texture",
+      "from": "P2-1125",
+      "state": "open"
+    },
+    {
+      "id": "R-192",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "hud",
+      "class": "",
+      "sev": "3m",
+      "where": "world prompt",
+      "what": "the prompt ring sits over the busy auto canopy",
+      "from": "P2-1125",
+      "state": "open"
+    },
+    {
+      "id": "R-193",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "hud",
+      "class": "",
+      "sev": "10m",
+      "where": "minimap",
+      "what": "distance label tiny; goal marker missing in the pahadi beat",
+      "from": "P2-1125",
+      "state": "open"
+    },
+    {
+      "id": "R-194",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "hud",
+      "class": "",
+      "sev": "10m",
+      "where": "compass",
+      "what": "letters barely legible at 10 m",
+      "from": "P2-1125",
+      "state": "open"
+    },
+    {
+      "id": "R-195",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "hud",
+      "class": "",
+      "sev": "check",
+      "where": "top right corner",
+      "what": "the wanted and weapon corner is not shown in any M01 beat, so its M01 layout is unproven",
+      "from": "P2-1125",
+      "state": "open"
+    },
+    {
+      "id": "R-196",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "hud",
+      "class": "",
+      "sev": "10m",
+      "where": "saved note",
+      "what": "SAVED / MISSION DONE tiny and low contrast by day",
+      "from": "P2-1125",
+      "state": "open"
     }
   ],
   "notes": [

@@ -15,6 +15,7 @@
       "required": true,
       "budgetMs": 480000,
       "query": "time=16.5&spawn=pd01_auto_stand&givers=on",
+      "viewport": [1920, 1080],
       "data": "harness/data/fixtures/route_m01.json",
       "act": 1,
       "order": 1,
