@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-10T17:28:41.964Z",
+  "updated": "2026-12-10T17:56:38.606Z",
   "phases": [
     {
       "id": "P0",
@@ -34998,7 +34998,7 @@
       ],
       "deps": [
         "P2-958",
-        "P2-1112"
+        "P2-1132"
       ],
       "agent": "builder",
       "priority": 2,
@@ -39014,7 +39014,7 @@
       "deps": [
         "P2-1085",
         "P2-1094",
-        "P2-1112"
+        "P2-1132"
       ],
       "agent": "builder",
       "priority": 1,
@@ -39027,7 +39027,7 @@
       "created": "2026-12-08T20:54:53.523Z",
       "type": "system",
       "lane": "world",
-      "order": 120
+      "order": 60
     },
     {
       "id": "P2-1087",
@@ -39798,11 +39798,12 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "todo",
+      "status": "skipped",
       "attempts": 2,
       "notes": [
         "attempt 1 failed: Attempt 1: full soak 0 overlaps everywhere; two fixes (STOP_M creep stop, run reservation over both junction paths) kept on the branch. Quick soak still red at CP and the frame: 2 to 3 body wait loops on whole-stretch C conflicts between opposite-way paths and adjacent lanes (jn10246421063 with s2469.3/s2468.2, s2468.2:0 vs s2468.3:0, f:jf4963.4), stands 21 to 22 s (R-135 class). Two fixes done, so a read-only root cause task comes first (decisions 2026-11-17).",
-        "attempt 2 failed: Attempt 2: safe line (bodies stop before the junction's reserved space), width-based pass on two-way roads, new test_traffic_safe_line (fails on the old rule). Quick soak passes at all three sites: 0 overlaps, 0 loops, 0 dead locks, 0 no-blocker. Scenarios fail on long queues only: traffic_ring_frame auto 37.2 s on f:s2067.1:3, traffic_ring_ito two-wheeler 32.7 s on s6123.1:1; the last fix (approach stretch counts as needed) made queues wait longer. Full soak not run on the final code. Work on branch, WIP committed with space false."
+        "attempt 2 failed: Attempt 2: safe line (bodies stop before the junction's reserved space), width-based pass on two-way roads, new test_traffic_safe_line (fails on the old rule). Quick soak passes at all three sites: 0 overlaps, 0 loops, 0 dead locks, 0 no-blocker. Scenarios fail on long queues only: traffic_ring_frame auto 37.2 s on f:s2067.1:3, traffic_ring_ito two-wheeler 32.7 s on s6123.1:1; the last fix (approach stretch counts as needed) made queues wait longer. Full soak not run on the final code. Work on branch, WIP committed with space false.",
+        "skipped: Cut at its second fail (REPLAN 2026-12-10): P2-1129 merges attempt 2 (safe line, width pass, tests) with space off; P2-1130 root cause of the long queues; P2-1131 the throughput fix; P2-1132 the full soak and the flip to default (closes R-001). WIP branch task/P2-1112-space-soak-default is the start of P2-1129."
       ],
       "created": "2026-12-10T00:38:25.347Z",
       "type": "system",
@@ -39823,7 +39824,7 @@
         "Unit tests cover the pure logic (state machines, maths, data validation) and pass"
       ],
       "deps": [
-        "P2-1112"
+        "P2-1132"
       ],
       "agent": "builder",
       "priority": 1,
@@ -39835,7 +39836,7 @@
       "type": "system",
       "lane": "world",
       "look": false,
-      "order": 110
+      "order": 50
     },
     {
       "id": "P2-1114",
@@ -39911,15 +39912,16 @@
       "agent": "builder",
       "priority": 2,
       "kind": "feature",
-      "status": "todo",
-      "attempts": 0,
+      "status": "doing",
+      "attempts": 1,
       "notes": [],
       "created": "2026-12-10T15:09:48.478Z",
       "model": "opus",
       "type": "system",
       "lane": "gameplay",
       "look": false,
-      "order": 30
+      "order": 30,
+      "started": "2026-12-10T17:29:06.096Z"
     },
     {
       "id": "P2-1117",
@@ -40271,6 +40273,119 @@
       "notes": [],
       "created": "2026-12-10T16:09:13.901Z",
       "type": "tooling"
+    },
+    {
+      "id": "P2-1129",
+      "phase": "P2",
+      "title": "Merge the space ledger safe line and the opposite lane width pass with the space ring off by default",
+      "desc": "Traffic foundation F10a (cut from P2-1112 at its second fail; harness/design/TRAFFIC_FOUNDATION.md sections 3.5 and 6; root cause harness/reports/rootcause/P2-1112_loops.md). Pillar: The city opens up. Start from the WIP, not from main: git switch -c task/<id>-safe-line origin/task/P2-1112-space-soak-default (WIP 2f4eba87a, already holds main up to P2-1127), then merge origin/main. The work is done there: traffic_junction.gd line_u and safe_s (a waiting body stops its claim before its junction's footprint, invariant W), last_path through a lane too short for the body before the next safe line, traffic_follow.gd opp (an opposite way side pair compares real half widths where abreast), traffic_space_ring.gd _free_on, the request order fix, game/tests/test_traffic_safe_line.gd. Keep all of it; change no traffic rule in this task. ring.json space stays false (the old ring stays the default until the flip task). Make the text match: ring.json _doc, the traffic_ring_frame and traffic_ring_ito notes in harness/verify/scenarios.json, and the branch's decisions.md entry 'A waiting body stops at its junction's safe line' must say space stays false until the flip task, not 'space is true'. Known and not judged here: queued bodies standing 32 to 37 s in view at ITO and the frame (the next task in this chain). Close refine row R-135 with the quick soak numbers (task.mjs refine close). Never edits the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km, plus the Chowk mouth): the zones keep their old step, golden views unchanged. Next: P2-1130 (root cause of the long queues), P2-1131 (the fix), P2-1132 (the flip).",
+      "accept": [
+        "game/tests/test_traffic_safe_line.gd and the made head-on site of the P2-1126 report (12 seeds): invariant W 0 breaks, no wait graph loop stands 5 s, 12 of 12 seeds pass both bodies; every traffic suite green (test count printed)",
+        "Quick soak (3 seeds x 60 s, KALESH_SOAK_SPACE=1) at the CP arc, ITO and the frame Ring Road: 0 overlaps over 0.05 m, 0 loops standing, 0 dead locks, 0 stops with no blocker; counts and the ring tick printed with the load",
+        "With ring.json space false, traffic_ring_cp runs once (--jobs 1, real inputs) and passes as on main, one shot read; npm run check:merge green; the game logs 0 console errors",
+        "Unit tests cover the pure logic (state machines, maths, data validation) and pass"
+      ],
+      "deps": [
+        "P2-1111",
+        "P2-1126",
+        "P2-1127"
+      ],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "done",
+      "attempts": 1,
+      "notes": [],
+      "created": "2026-12-10T17:29:26.677Z",
+      "type": "system",
+      "lane": "world",
+      "look": false,
+      "order": 10,
+      "started": "2026-12-10T17:31:06.183Z",
+      "done": "2026-12-10T17:56:09.360Z",
+      "summary": "Safe line (a waiting body stops before its junction's footprint, invariant W) and the opposite lane width pass merged with space off by default. 91 traffic tests pass; P2-1126 head-on site 12 of 12 seeds with 0 W breaks and 0 loops. Quick soak space on at CP, ITO and frame: 0 overlaps, 0 loops, 0 dead locks, 0 no-blocker. traffic_ring_cp space off ok, 7 moving, 0 console errors. check:merge green on 247310ef9.",
+      "commit": "247310ef9"
+    },
+    {
+      "id": "P2-1130",
+      "phase": "P2",
+      "title": "Root cause (read only): queued bodies stand 30 s and more in view on the space traffic ring",
+      "desc": "Read only, no game code changes. Traffic foundation, before any third fix of the long stand class (decisions.md 2026-11-17: a fault that survives two fix rounds gets a root cause first). P2-1112 attempt 1 stood bodies 21 to 22 s in wait loops; attempt 2 ended the loops (safe line, merged by the previous task) but traffic_ring_frame stood an auto 37.2 s on f:s2067.1:3 (load 13.9) and traffic_ring_ito a two-wheeler 32.7 s on s6123.1:1, both with --traffic-space=on. ITO passed before the last change of attempt 2, which made the approach stretch count as space a reservation needs; that change was made because a bus waiting at its safe line stood in a car's approach to its own safe line and each waited on the other (a dead lock). Answer with runs and logs only: for every body standing over 20 s in view in one run each of traffic_ring_frame and traffic_ring_ito (query traffic-space=on, --jobs 1) and in the quick soak at the three sites, the blocker chain to its head, the head's class (moving queue, gate, junction request refused by whom, loop) and the exact rule that keeps the head waiting; whether the wait is a fair gap wait in a steady stream (stream gaps seen against the gap the request needs) or a fault (starved request, over-reserved space, a request never served in order); and the bus versus approach dead lock reproduced on a made site. Propose one class fix inside the ledger, the reservation, the claim or the wait graph that ends the long stands and the dead lock while invariant W keeps holding, and a test that fails on any instance. The fix itself is the next task in this chain: add no task for it; other findings get tasks, polish items one task. The 20 s in view bar stays unless a planner decisions.md entry changes it. Write harness/reports/rootcause/P2-1112_queues.md and one line in harness/state/knowledge/world-runtime.md. Start from an up to date main. Never edits the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km, plus the Chowk mouth). The fix is P2-1131.",
+      "accept": [
+        "harness/reports/rootcause/P2-1112_queues.md names every body standing over 20 s in view in one run each of traffic_ring_frame and traffic_ring_ito (traffic-space=on) with body, piece, blocker chain, head class and the rule that keeps the head waiting; and the bus versus approach dead lock reproduced on a made site with its ids",
+        "It proposes one class fix inside the ledger, reservation, claim or wait graph that ends both without breaking invariant W, and a test that fails on any instance, with that test's output on today's code",
+        "No game code is changed (git diff of game/ is empty apart from probes or logs removed again)",
+        "The report lists every frame, zone or object read with a pass or fail and the evidence (shot path or number); the reader is not the builder of the work",
+        "Every finding that is not a polish item becomes a task through task.mjs add with a type and acceptance, and polish items are collected into one task"
+      ],
+      "deps": [
+        "P2-1129"
+      ],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "bug",
+      "status": "doing",
+      "attempts": 1,
+      "notes": [],
+      "created": "2026-12-10T17:29:26.677Z",
+      "type": "audit",
+      "lane": "world",
+      "look": false,
+      "order": 20,
+      "started": "2026-12-10T17:56:38.606Z"
+    },
+    {
+      "id": "P2-1131",
+      "phase": "P2",
+      "title": "Junction queue throughput on the space traffic ring: no queued body stands over 20 s in view",
+      "desc": "Traffic foundation F10b. Pillar: The city opens up. Build the one class fix the root cause report harness/reports/rootcause/P2-1112_queues.md proposes (the previous task in this chain), inside the ledger, the reservation, the claim or the wait graph only: no new rule outside them, and traffic_guard.gd, traffic_way.gd, traffic_sweep.gd and the old ring branches are not touched (knowledge RP-192 line). It must end the long queue stands at ITO and the frame and the bus versus approach stretch dead lock while invariant W and the safe line keep holding (test_traffic_safe_line.gd stays green). Add two scenario variants beside traffic_ring_cp_space: traffic_ring_ito_space and traffic_ring_frame_space (query traffic-space=on, same script and params as traffic_ring_ito and traffic_ring_frame, not in quick). ring.json space stays false (the flip is the next task). Start from an up to date main. Never edits the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km, plus the Chowk mouth): the zones keep their old step, golden views unchanged. Root cause: P2-1130. Flip: P2-1132.",
+      "accept": [
+        "The root cause report's test fails on the code before the fix and passes after (both outputs in the report); test_traffic_safe_line.gd and every traffic suite green (test count printed)",
+        "traffic_ring_ito_space and traffic_ring_frame_space run once each (--jobs 1, real inputs): overlaps 0, 5 to 20 moving in view, no body standing over 20 s in view, 0 dead locks; one shot each read; the ring tick printed with the load",
+        "Quick soak (3 seeds x 60 s, KALESH_SOAK_SPACE=1) at the CP arc, ITO and the frame Ring Road: 0 overlaps over 0.05 m, 0 loops standing, 0 dead locks, 0 stops with no blocker, no body standing 20 s on a junction path; counts printed",
+        "Any new debug hook is under window.__game.debug and documented in docs/GAME_HOOKS.md; the game logs no console error",
+        "Unit tests cover the pure logic (state machines, maths, data validation) and pass"
+      ],
+      "deps": [
+        "P2-1130"
+      ],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-10T17:29:26.678Z",
+      "type": "system",
+      "lane": "world",
+      "look": false,
+      "order": 30
+    },
+    {
+      "id": "P2-1132",
+      "phase": "P2",
+      "title": "The space traffic ring becomes the ring default after the full three site soak",
+      "desc": "Traffic foundation F10c (the last step of the old P2-1112). Pillar: The city opens up. Run the full soak once per site with the switch on. Set ring.json \"space\" true and make the ring.json _doc and the traffic_ring_* scenario notes say so; --traffic-space=off keeps the old ring until the cleanup task P2-1113. The ring itself stays behind --traffic-ring=on (P2-1086 flips that). No new traffic rule in this task: a small fix inside the ledger, reservation, claim or wait graph with a unit test is allowed; a fault class the quick soak never showed fails the task with its soak rows so it gets its own root cause (decisions.md 2026-11-17). Close refine row R-001 (task.mjs refine close) with the soak numbers. Start from an up to date main. Never edits the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km, plus the Chowk mouth): the zones keep their old step, golden views unchanged.",
+      "accept": [
+        "Full soak, 10 seeds x 300 s at each of the CP arc, ITO and the frame Ring Road (KALESH_SOAK=full, switch on): 0 overlaps over 0.05 m, 0 dead locks, no body standing over 20 s on a junction path; counts per site printed",
+        "With ring.json space true and no space flag, traffic_ring_cp, traffic_ring_ito and traffic_ring_frame run once each (--jobs 1, real inputs): overlaps 0, 5 to 20 moving in view, no body standing over 20 s in view; one shot each read; the ring tick printed with the load",
+        "The game logs 0 console errors; refine row R-001 closed with the soak numbers",
+        "Unit tests cover the pure logic (state machines, maths, data validation) and pass"
+      ],
+      "deps": [
+        "P2-1131"
+      ],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-10T17:29:26.678Z",
+      "type": "system",
+      "lane": "world",
+      "look": false,
+      "order": 40
     }
   ]
 }

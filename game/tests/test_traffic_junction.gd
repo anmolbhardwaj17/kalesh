@@ -291,6 +291,44 @@ func test_follow_only_on_shallow_pairs() -> void:
 	t.ok(sp2.follow_of("X", xy).is_empty() and bool(far2.ok) and not bool(near2.ok) and str(near2.why) == "C", "a 40 degree crossing stays whole-stretch (%s)" % [near2])
 
 
+## (P2-1112, the CP soak's car standing 22.7 s on jn10922054273.3) A reservation runs on through every path of a run
+## joined by lanes too short to hold the body with its gap: P1 (10 m), S (4 m), P2 (8 m), E (40 m). A 4.4 m car (half
+## 2.2) needs 6.6 m after a path: P1 alone is never granted, P1 and P2 together are, all or nothing (while P2 is held by
+## another, the car waits at P1's line holding nothing on P1); with S 10 m long the reservation is P1 alone.
+func test_a_run_of_paths_across_a_short_lane_is_one_reservation() -> void:
+	var o := SpaceTest.O + Vector3(6000, 0, 0)
+	for s_m: float in [4.0, 10.0]:
+		var lanes: RefCounted = SpaceTest.new()._made([
+			["F", "lane", SpaceTest._line(o, Vector3(0, 0, 40), Vector3.ZERO), ["P1"], []],
+			["P1", "path", SpaceTest._line(o, Vector3.ZERO, Vector3(0, 0, -10)), ["S"], ["F"]],
+			["S", "lane", SpaceTest._line(o, Vector3(0, 0, -10), Vector3(0, 0, -10.0 - s_m)), ["P2"], ["P1"]],
+			["P2", "path", SpaceTest._line(o, Vector3(0, 0, -10.0 - s_m), Vector3(0, 0, -18.0 - s_m)), ["E"], ["S"]],
+			["E", "lane", SpaceTest._line(o, Vector3(0, 0, -18.0 - s_m), Vector3(0, 0, -58.0 - s_m)), [], ["P2"]]])
+		Conf.build(lanes, ConfTest._all(lanes))
+		var sp: RefCounted = Space.new(lanes)
+		var J: RefCounted = Junction.new(sp)
+		var route := PackedStringArray(["F", "P1", "S", "P2", "E"])
+		var line := float(lanes.piece("F").length)
+		t.ok(bool(sp.enter(1, route, line - 0.5 - 2.2, 2.2, 0.9).ok), "S %.0f m: the car is put down short of P1's line" % s_m)
+		var b: Dictionary = sp.bodies[1]
+		t.ok(Junction.short_exit(b, 4.0) and not Junction.short_exit(b, 10.0), "S %.0f m: 4 m is too short for a 4.4 m car and its gap, 10 m is not" % s_m)
+		t.ok(J.last_path(b, 1) == (3 if s_m < 6.6 else 1), "S %.0f m: the reservation from P1 runs to route index %d" % [s_m, J.last_path(b, 1)])
+		# a body standing on P2 first: a run reservation waits, P1 alone does not
+		var on_p2: Dictionary = sp.enter(2, PackedStringArray(["P2", "E"]), 4.0, 2.2, 0.9)
+		J.reach(1, line + 10.0, 0.0)
+		J.serve()
+		var got_p1: bool = sp.on("P1").any(func(x: Array) -> bool: return Space.same(x[2], 1))
+		if s_m < 6.6:
+			t.ok(bool(on_p2.ok) and not J.held.has(1) and not got_p1, "S %.0f m: with P2 taken the car holds nothing on P1 (held %s)" % [s_m, J.held])
+			J.leave(2)
+			J.reach(1, line + 10.0, 1.0)
+			J.serve()
+			t.ok(J.held.has(1) and Array(J.held[1].paths) == ["P1", "P2"], "S %.0f m: P2 free, one reservation of P1 and P2 (%s)" % [s_m, J.held])
+		else:
+			t.ok(J.held.has(1) and Array(J.held[1].paths) == ["P1"], "S %.0f m: P1 alone is reserved (%s)" % [s_m, J.held])
+		t.ok(sp.violations().is_empty(), "S %.0f m: invariants L and C hold (%s)" % [s_m, sp.violations()])
+
+
 ## (P2-1127) A junction path baked as two pieces with no lane between (CP jn249782337.0:0 then .0:1) straight into an
 ## exit lane whose first 15 m are full (three standing cars, 8 s). The reservation takes both pieces and the exit room
 ## after the second, all or nothing: no body rolls onto the first piece while the exit is full, a body granted owns the

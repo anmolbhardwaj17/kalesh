@@ -19,7 +19,10 @@
 // {holds, maxS, at} (steps taken back, the longest hold and who held whom).
 // (P2-1094) params jxStandS (s, 60): a body standing that long on a junction path fails; lanesBy (a task id): the
 // guard's holds are judged on junction paths only (audit.guard jxMaxS) and the lane holds printed, not judged here.
-// params: {pin, shot, settle (s, 35), watch (s, 90), reach (m, 120), jxStandS, lanesBy}
+// (P2-1112) On the space ledger (ring.json space, false until the flip task P2-1132; query traffic-space=on): every 2 s the longest any body in view has stood (traffic('view')
+// standMaxS); one in view standing standS (s, 20) or longer fails, and so does a dead lock of the wait graph (a loop
+// standing in sight) or a stop that names no blocker. Query traffic-space=off forces the old ring (until P2-1113).
+// params: {pin, shot, settle (s, 35), watch (s, 90), reach (m, 120), jxStandS, lanesBy, standS}
 const S = window.__sim;
 const D = S.D;
 const P = window.__scriptParams || {};
@@ -41,12 +44,14 @@ const s0 = await D.traffic('stats');
 S.log('settled', { under: s0.live.under, frame: s0.live.frame, target: s0.live.target, alive: s0.live.alive, pieces: s0.live.pieces, byClass: s0.live.byClass, putDown: s0.audit.putDown, popIn: s0.audit.popIn, popOut: s0.audit.popOut });
 const rolling = [];
 const seen = [];
+let standMax = { s: 0, at: '' };
 const load0 = window.__hostLoad ? window.__hostLoad() : null;
 for (let t = 0; t < watch; t += 2) {
   await S.waitSim(2);
   const v = await D.traffic('view', { reach });
   rolling.push(v.rolling);
   seen.push(v.inView);
+  if ((v.standMaxS || 0) > standMax.s) standMax = { s: v.standMaxS, at: `${v.standAt}, t ${t + 2}` };
   if (t === Math.round(watch / 2 / 2) * 2) await S.shot(`${shot}_a`);
 }
 const perf = await D.perf(2000);
@@ -58,7 +63,7 @@ const au = info.audit;
 const live = info.live;
 const med = (xs) => { const s = [...xs].sort((a, b) => a - b); return s[Math.floor(s.length / 2)]; };
 const row = {
-  pin, movingInView: { median: med(rolling), min: Math.min(...rolling), max: Math.max(...rolling) }, inView: { median: med(seen), max: Math.max(...seen) },
+  pin, movingInView: { median: med(rolling), min: Math.min(...rolling), max: Math.max(...rolling) }, inView: { median: med(seen), max: Math.max(...seen) }, standInView: standMax,
   target: live.target, alive: live.alive, pieces: live.pieces, byClass: live.byClass, putDown: au.putDown, despawned: au.despawned,
   popIn: au.popIn, popOut: au.popOut, heldAtEnd: live.held, junctionMaxS: live.junctionMaxS, junctionAt: live.junctionAt, junctionWhy: live.junctionWhy, under: live.under, frame: live.frame,
   bad: au.bad, overlapMax: au.overlapMax, overlapTicks: au.overlapTicks, overlapList: (au.overlapList || []).slice(0, 4), kinds: au.kinds,
@@ -88,6 +93,11 @@ if (P.lanesBy) {
   S.log('holds by place', { junctionPaths: { maxS: row.guard.jxMaxS || 0, at: row.guard.jxAt || [] }, all: { maxS: row.guard.maxS, at: row.guard.at || [] }, lanes: `not judged here: ${P.lanesBy}` });
   if ((row.guard.jxMaxS || 0) >= 20) problems.push(`a body held by the separation guard on a junction path for ${row.guard.jxMaxS} s (${(row.guard.jxAt || []).join(' ')})`);
 } else if (row.guard.maxS >= 20) problems.push(`a body held by the separation guard for ${row.guard.maxS} s (${(row.guard.at || []).join(' ')})`);
+if (info.space) {
+  if (standMax.s >= (P.standS ?? 20)) problems.push(`a body in view stood ${standMax.s} s (${standMax.at})`);
+  if ((au.space?.deadLocks || 0) !== 0) problems.push(`${au.space.deadLocks} dead locks by the wait graph (loops standing in sight)`);
+  if ((au.space?.noBlocker || 0) !== 0) problems.push(`${au.space.noBlocker} stops named no blocker (${JSON.stringify((au.space.noBlockerList || []).slice(0, 2))})`);
+}
 if (au.jxSameWay !== 0) problems.push(`same-way overlaps on unsignalled junction paths: ${au.jxSameWay} checks, worst ${au.jxSameWayMax} m`);
 if (problems.length) return S.failed(problems.join('; '));
 return S.ok(row);

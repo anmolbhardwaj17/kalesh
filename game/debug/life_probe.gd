@@ -5,7 +5,8 @@
 ##     whether its middle lies in a moving lane, and for the two-wheelers the rows they stand in; with `kind` (P2-653)
 ##     also `list`, every parked vehicle of that kind within the zone radius as [x, z] (shots of a rank);
 ##   in_view(city, reach): the traffic agents the current camera sees: inside its frustum, within `reach` metres,
-##     with a clear ray to the body's middle (the rule GOLDEN_STREET.md gives for people).
+##     with a clear ray to the body's middle (the rule GOLDEN_STREET.md gives for people); (P2-1112) standMaxS and
+##     standAt: the longest any of them has stood (its wait) and who.
 extends RefCounted
 
 const Zone := preload("res://ai/traffic_zone.gd")
@@ -101,6 +102,9 @@ static func in_view(city: Node, reach: float) -> Dictionary:
 	var seen := 0
 	var rolling := 0
 	var hidden := 0
+	# (P2-1112) the longest any body in view has stood (a.wait, s), and who
+	var stand := 0.0
+	var stand_at := ""
 	for a: Dictionary in traffic.agents:
 		if not bool(a.vis):
 			continue
@@ -115,6 +119,10 @@ static func in_view(city: Node, reach: float) -> Dictionary:
 		seen += 1
 		if float(a.speed) > 0.5:
 			rolling += 1
+		if float(a.get("wait", 0.0)) > stand:
+			stand = float(a.wait)
+			stand_at = "%s %s on %s" % [a.id, a.kind, a.piece]
 		var cls := str((a.k as Dictionary).get("class", a.kind))
 		by[cls] = int(by.get(cls, 0)) + 1
-	return {"ok": true, "inView": seen, "rolling": rolling, "hidden": hidden, "byKind": by, "reach": reach, "alive": traffic.agents.size()}
+	return {"ok": true, "inView": seen, "rolling": rolling, "hidden": hidden, "byKind": by, "reach": reach, "alive": traffic.agents.size(),
+		"standMaxS": snappedf(stand, 0.1), "standAt": stand_at}

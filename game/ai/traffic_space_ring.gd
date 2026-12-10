@@ -33,6 +33,11 @@ const REQUEUE_S := 2.0
 ## The bumper gap kept when stopped and the time gap at speed (traffic.gd GAP_M, HEADWAY_S).
 const GAP_M := 1.6
 const HEADWAY_S := 1.1
+## (P2-1112) Room past the bumper gap this small or less is none: the body stops (go) and the wait graph counts it
+## stopped (after). Without it a body eased into its last centimetres (the speed falls with the room) crept for ever,
+## never quite stopped, so the graph never named its blocker: CP seed 13 jn249782337.0:1 stood 22.7 s on a junction
+## path with 0.0001 m of room, 0.00006 m/s.
+const STOP_M := 0.05
 ## A passing body moves across its lane at most this fast, m/s; it may enter a foreign body's stretch only within
 ## PASS_TOL of the lat that passes it.
 const PASS_V := 1.2
@@ -40,14 +45,25 @@ const PASS_TOL := 0.15
 ## A body held by a stood blocker looks for the lane beside at most every DECIDE_S, and is held back at most HOLD_MAX
 ## behind it (the wait graph looks Waits.NEAR_M ahead for its blocker).
 const DECIDE_S := 0.5
+## (P2-1112) The route looks this far past the exit room of a lane after a path, so Junction.last_path sees the next
+## path's safe line (a lane whose usable part is too short is reserved through with the path after it), metres.
+const LOOK_M := 30.0
 const HOLD_MAX := 4.5
 ## A hold is given up at once when the start of its blocker's span moved this far (or the blocker went), metres.
 const HOLD_MOVED_M := 0.5
 
 
-## True when the ring should run on the ledger: the game arg or ring.json "space".
+## True when the ring should run on the ledger: ring.json "space" (false until the flip task P2-1132), --traffic-space=on turns it on
+## and --traffic-space=off keeps the old ring (until the cleanup task P2-1113 deletes it).
 static func wanted(args: PackedStringArray) -> bool:
-	return "--traffic-space=on" in args or bool(Live.cfg().get("space", false))
+	return pick(args, bool(Live.cfg().get("space", false)))
+
+
+## The switch as a pure rule: the game arg wins, else the data's default.
+static func pick(args: PackedStringArray, default_on: bool) -> bool:
+	if "--traffic-space=off" in args:
+		return false
+	return "--traffic-space=on" in args or default_on
 
 
 ## Makes the ledger ring's state in ls (Live.begin, before its first step). `now_build`: the conflict table round
@@ -118,10 +134,14 @@ static func after(t: Node, dt: float) -> void:
 		# not waiting on anything: granted its junction path this tick by serve() above (room to go, it moves on its
 		# next step), or held behind a stood blocker that went or moved since it looked (it claims on at its next look)
 		var b: Dictionary = (ls.space as RefCounted).bodies.get(a.id, {})
-		if b.is_empty() or float(b.front) - float(b.u) - float(b.hl) + Space.E_M > GAP_M:
+		if b.is_empty() or _room(b) > STOP_M:
 			continue
 		if a.has("hold_u") and not _hold_stands(ls.space, a, b):
 			a.erase("hold_u")
+			continue
+		# (P2-1112) nor one with no request whose way on is free now: what held its claim (a leader it follows, a body
+		# abreast on a two-way road) went since it looked, it claims on at its next look (ITO seed 9: a follower)
+		if not (ls.jn.reqs as Dictionary).has(a.id) and _free_on(ls.space, a.id, b):
 			continue
 		stopped.append(a.id)
 		if t._in_sight(a.p, sight_m) or (eye is Vector3 and Vector2((a.p as Vector3).x - (eye as Vector3).x, (a.p as Vector3).z - (eye as Vector3).z).length() < sight_m):
@@ -172,7 +192,7 @@ static func think(t: Node, a: Dictionary, _i: int, dt: float, focus: Vector3) ->
 	var r: Dictionary = ls.jn.reach(o, to_u, t.now)
 	if not bool(r.ok):
 		var kk := (b.route as PackedStringArray).find(str(r.get("wait", "")))
-		sp.reach_most(o, (b.off as PackedFloat32Array)[kk] if kk >= 0 else to_u)
+		sp.reach_most(o, float(r.get("line", (b.off as PackedFloat32Array)[kk])) if kk >= 0 else to_u)
 	_foreign(t, sp, a, b)
 	var short := float(b.front) < want_u - 0.5
 	a.erase("endheld")
@@ -228,8 +248,12 @@ static func _extend(t: Node, a: Dictionary, sp: RefCounted, b: Dictionary, need:
 	for _n in 8:
 		var route: PackedStringArray = b.route
 		var last: Dictionary = t.lanes.piece(route[route.size() - 1])
-		# (a junction path is never the route's last piece: its reservation needs the exit after it)
-		if (b.off as PackedFloat32Array)[route.size()] >= need and not Junction.is_path(last):
+		# (a junction path is never the route's last piece: its reservation needs the exit after it; P2-1112 nor is a lane
+		# after a path that may be too short to hold the body before the next path's safe line: the reservation runs on
+		# through the path after it, Junction.last_path, so the route looks LOOK_M past the lane's exit room)
+		var short := route.size() >= 2 and Junction.is_path(t.lanes.piece(route[route.size() - 2])) \
+			and Junction.short_exit(b, float(last.get("length", 0.0)) - LOOK_M)
+		if (b.off as PackedFloat32Array)[route.size()] >= need and not Junction.is_path(last) and not short:
 			return true
 		if last.is_empty():
 			return false
@@ -285,13 +309,13 @@ static func go(t: Node, a: Dictionary, _i: int, dt: float) -> void:
 	var room_c := float(b.front) - (float(b.u) + float(b.hl) + Space.E_M)
 	var free := room_c + 2.0 * Space.E_M
 	var want := float(a.get("cruise", k.get("speed", 8.0)))
-	var room := free - GAP_M
+	var room := _room(b)
 	var ease := maxf(2.0, want * HEADWAY_S + 2.0)
-	if room <= 0.0:
+	if room <= STOP_M:
 		want = 0.0
 	elif room < ease:
 		want *= room / ease
-	if room <= 0.0:
+	if room <= STOP_M:
 		a.speed = 0.0 if free < GAP_M * 0.5 else move_toward(float(a.speed), 0.0, 8.0 * dt)
 	else:
 		a.speed = move_toward(float(a.speed), want, (float(k.get("brake", 5.0)) if want < float(a.speed) else float(k.get("accel", 2.0))) * dt)
@@ -314,6 +338,18 @@ static func go(t: Node, a: Dictionary, _i: int, dt: float) -> void:
 		a.yaw = 0.0
 	_sync(t, a, b)
 	place(t, a, t.lanes.piece(a.piece))
+
+
+## (P2-1112) The room a body has past the bumper gap: its claim's front less its own front, a pad and GAP_M, metres.
+## True when the ledger would grant the body's claim Waits.NEAR_M on from its front now (its route reaching that far).
+static func _free_on(sp: RefCounted, o: Variant, b: Dictionary) -> bool:
+	var end: float = (b.off as PackedFloat32Array)[(b.route as PackedStringArray).size()]
+	var fr := float(b.front)
+	return fr + Waits.NEAR_M <= end and not sp.blocker(o, sp.route_spans(b, fr, fr + Waits.NEAR_M), float(b.hw)).has("by")
+
+
+static func _room(b: Dictionary) -> float:
+	return float(b.front) - float(b.u) - float(b.hl) + Space.E_M - GAP_M
 
 
 ## The agent's piece, s and next piece from its ledger record (its middle at route metres u).

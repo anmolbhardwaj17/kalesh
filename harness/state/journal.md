@@ -3565,3 +3565,23 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-10 22:56 [P2-1112] failed attempt 2: Attempt 2: safe line (bodies stop before the junction's reserved space), width-based pass on two-way roads, new test_traffic_safe_line (fails on the old rule). Quick soak passes at all three sites: 0 overlaps, 0 loops, 0 dead locks, 0 no-blocker. Scenarios fail on long queues only: traffic_ring_frame auto 37.2 s on f:s2067.1:3, traffic_ring_ito two-wheeler 32.7 s on s6123.1:1; the last fix (approach stretch counts as needed) made queues wait longer. Full soak not run on the final code. Work on branch, WIP committed with space false.
 - 2026-12-10 22:58 [P2-1115] done: Hinglish field on all 100 lines (M01 57, M02 29, givers 7, fixture 7): 0 Devanagari, 0 over 90 chars, 92 percent at 60 chars or fewer, one shared spelling list per file. Independent Sonnet reader: 19 of 20 natural; the one (m01_250 Shukriya) rewritten to Thanks. ui.csv: prompt_talk_to, prompt_get_in, prompt_get_out, prompt_pick_up, prompt_open, 185 keys, no duplicates. Voice request text held with assets.json until the owner decides (88 ids listed in the refine row). check:merge green on 46f70371e.
 - 2026-12-10 22:58 refine R-146 added from P2-1115 [check] audio requests: 88 voice requests (vo_m01_*, vo_m02_*, vo_giv_elder_*, 5 shared barks) still carry the old text; switch them to the hinglish field once the owner decides on the held assets.json card
+- 2026-12-10 22:59 [P2-1116] start (attempt 1): HUD look kit: OFL fonts, text styles with a soft shadow, our own SVG icons and the side by side sheet tool
+- 2026-12-10 22:59 added 4 tasks: P2-1129, P2-1130, P2-1131, P2-1132
+- 2026-12-10 22:59 [P2-1113] deps now: P2-1132
+- 2026-12-10 22:59 [P2-1086] deps now: P2-1085, P2-1094, P2-1132
+- 2026-12-10 22:59 [P2-961] deps now: P2-958, P2-1132
+- 2026-12-10 22:59 [P2-1129] tagged: lane world, look false
+- 2026-12-10 22:59 [P2-1130] tagged: lane world, look false
+- 2026-12-10 22:59 [P2-1131] tagged: lane world, look false
+- 2026-12-10 22:59 [P2-1132] tagged: lane world, look false
+- 2026-12-10 22:59 [P2-1130] edited: desc+
+- 2026-12-10 23:00 [P2-1131] edited: desc+
+- 2026-12-10 23:00 [P2-1129] edited: desc+
+- 2026-12-10 23:00 [P2-1112] skipped: Cut at its second fail (REPLAN 2026-12-10): P2-1129 merges attempt 2 (safe line, width pass, tests) with space off; P2-1130 root cause of the long queues; P2-1131 the throughput fix; P2-1132 the full soak and the flip to default (closes R-001). WIP branch task/P2-1112-space-soak-default is the start of P2-1129.
+- 2026-12-10 23:00 order set: P2-1129, P2-1130, P2-1131, P2-1132, P2-1113, P2-1086
+- 2026-12-10 23:01 [P2-1129] start (attempt 1): Merge the space ledger safe line and the opposite lane width pass with the space ring off by default
+- 2026-12-10 23:26 [P2-1129] done: Safe line (a waiting body stops before its junction's footprint, invariant W) and the opposite lane width pass merged with space off by default. 91 traffic tests pass; P2-1126 head-on site 12 of 12 seeds with 0 W breaks and 0 loops. Quick soak space on at CP, ITO and frame: 0 overlaps, 0 loops, 0 dead locks, 0 no-blocker. traffic_ring_cp space off ok, 7 moving, 0 console errors. check:merge green on 247310ef9.
+- 2026-12-10 23:26 refine R-147 added from P2-1129 [check] verify smoke: boot load time 9.9 to 10.9 s against the 10 s fail budget on a loaded machine; red on main too; judge in the window
+- 2026-12-10 23:26 refine R-148 added from P2-1129 [car] traffic: a two-wheeler stood 40 s in view on s2462.6:0 (printed, not judged on the old ring)
+- 2026-12-10 23:26 refine R-135 closed by P2-1129: Quick soak, space on, 3 seeds x 60 s: CP, ITO and frame 0 overlaps, 0 loops standing, 0 dead locks, 0 no-blocker (ticks 2.80 / 4.54 / 6.36 ms at load 3.0 to 3.7)
+- 2026-12-10 23:26 [P2-1130] start (attempt 1): Root cause (read only): queued bodies stand 30 s and more in view on the space traffic ring

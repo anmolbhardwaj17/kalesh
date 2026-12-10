@@ -231,6 +231,12 @@ static func step(t: Node, dt: float, focus: Vector3) -> void:
 				ls.junctionAt = str(a.piece)
 				ls.junctionWhy = {"at": [snappedf((a.p as Vector3).x, 0.1), snappedf((a.p as Vector3).z, 0.1)], "playerM": snappedf(d, 0.1), "seen": seen,
 					"free": snappedf(float(a.get("free", 0.0)), 0.01), "kind": a.kind}
+				# (P2-1112) on the space ledger: what the wait graph names as its blocker, and its class
+				if ls.get("wt") != null:
+					ls.junctionWhy["edge"] = str((ls.wt as RefCounted).edges.get(a.id, []))
+					ls.junctionWhy["class"] = str((ls.wt as RefCounted).classes.get(a.id, ""))
+					ls.junctionWhy["speed"] = snappedf(float(a.speed), 0.01)
+					ls.junctionWhy["wait"] = snappedf(float(a.wait), 0.1)
 		else:
 			a["jw"] = 0.0
 	if gone:
