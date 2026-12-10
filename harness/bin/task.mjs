@@ -318,6 +318,7 @@ function gatePath(pid, missionIds) {
 // The orchestrator's Claude Code log: every turn resends it, so a big one burns usage (a 59 MB one froze the
 // terminal on 2026-10-13). Past 15 MB, suggest a fresh session; all state lives in files.
 function sessionLogHint(limitMB = 15) {
+  if (!limitMB) return [];  // 0 turns the hint off (Anmol 2026-12-10: no fresh session rule)
   try {
     const dir = path.join(os.homedir(), '.claude', 'projects', ROOT.replace(/[^A-Za-z0-9]/g, '-'));
     const logs = fs.readdirSync(dir).filter((f) => f.endsWith('.jsonl')).map((f) => fs.statSync(path.join(dir, f)));
