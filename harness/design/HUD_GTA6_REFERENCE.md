@@ -170,3 +170,8 @@ What the images show, to build one to one:
 - **Button prompt** (same image): sits in the world beside the person or object, not at the screen edge. A white ring with the button glyph inside, then the action in white condensed bold capitals ("OPEN FOR LUCIA" style: verb plus who). No panel.
 - **Minimap** (`minimap_day_night.png`): a rounded rectangle, heading up, the player arrow in a small dark disc near the bottom centre. The panel is see-through and frosted: light grey by day, dark navy and violet by night, changing with the time of day. The route is a thick glowing line that fades out toward the player; the destination is a filled dot on the map edge, waypoints are small white dots. North is a small lettered disc on the edge. Distance to the goal sits top left in small white text (km for us).
 - **Wanted and weapon** (`wanted_ammo_weapon.png`): top right. A row of stars, filled white for the current level, dim grey for the rest. Under it, round dark red chips with white icons for what the police know (seen by witnesses, clothes, face, vehicle). Under that, ammo in the clip and in reserve in a heavy stencil style number, then a clean side view of the weapon. Bright white on the world with a soft shadow, no panel.
+
+What is wrong today (Anmol, same day): "in ouor captions u added some backgorund trnasluent bg and font looks weird too or maybe too big map is too dakr in day and night mode not a soft looks like how i shared now".
+
+- Captions: take away the translucent background panel. The font reads wrong and too big: use a clean plain sans, smaller, as in the image.
+- Minimap: too dark both by day and by night. It must be the soft, frosted, see-through panel of the image (light grey by day, soft navy and violet by night), never a dark block.
