@@ -2,7 +2,7 @@
 
 Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows: 81 (open 79, closed 2). Open by sev: car 18, 10m 19, 3m 8, perf 11, check 23.
+Rows: 82 (open 80, closed 2). Open by sev: car 18, 10m 19, 3m 8, perf 11, check 24.
 
 ## How to use it
 
@@ -22,11 +22,11 @@ None: no system has 2 open rows of one class.
 - hud: 8 (car 2, 10m 3, 3m 1, check 2)
 - missions: 7 (10m 2, check 5)
 - traffic: 5 (car 1, 10m 1, perf 2, check 1)
+- harness: 4 (check 4)
 - map screen: 4 (10m 2, check 2)
 - backdrop band: 3 (car 2, perf 1)
 - boot: 3 (perf 2, check 1)
 - gps: 3 (car 2, perf 1)
-- harness: 3 (check 3)
 - people ring: 3 (10m 2, perf 1)
 - save: 3 (car 1, check 2)
 - frame landmarks: 2 (car 2)
@@ -63,7 +63,7 @@ None: no system has 2 open rows of one class.
 - wires (Blender): 1 (10m 1)
 - Yamuna: 1 (10m 1)
 
-## Open rows (79)
+## Open rows (80)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
@@ -146,6 +146,7 @@ None: no system has 2 open rows of one class.
 | R-079 | 12-09 | self | traffic | - | perf | frame ring | boot load 10.1 to 13.3 s at load 4 to 5.5 and ring tickMsMax 256 ms; judge in the window | P2-1094 |
 | R-080 | 12-09 | self | traffic | - | check | test_traffic_way | the order's unit tests also pass on main's code; only the soak shows before and after | P2-1094 |
 | R-081 | 12-09 | self | hud | - | check | ui.csv | romanized hints sit in separate hintrom_ rows and card_distance uses %s; P2-1100 and P2-1102 decide how the code reads them | P2-1098 |
+| R-082 | 12-10 | self | harness | - | check | harness/bin/mergecheck.test.mjs | 1 of 20 fails: --dry with --changed (seen in P2-1095 check:merge, not in its diff) | - |
 
 ## Closed rows (2)
 

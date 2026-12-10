@@ -980,6 +980,18 @@
       "what": "romanized hints sit in separate hintrom_ rows and card_distance uses %s; P2-1100 and P2-1102 decide how the code reads them",
       "from": "P2-1098",
       "state": "open"
+    },
+    {
+      "id": "R-082",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "harness",
+      "class": "",
+      "sev": "check",
+      "where": "harness/bin/mergecheck.test.mjs",
+      "what": "1 of 20 fails: --dry with --changed (seen in P2-1095 check:merge, not in its diff)",
+      "from": "",
+      "state": "open"
     }
   ],
   "notes": [
