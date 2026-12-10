@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-10T00:39:49.476Z",
+  "updated": "2026-12-10T00:39:59.896Z",
   "phases": [
     {
       "id": "P0",
@@ -39247,7 +39247,8 @@
         "Paused on owner order 2026-12-09 (Blender load). Done: unit test fails on old order (0.240 m), passes on new (12/12); ITO soak 10x300 s 0 overlaps (load 1.7); CP soak 0. Still to run: frame soak (KALESH_GODOT_TEST_MS=560000), traffic_ring_cp or _frame scenario with shot read, check:merge.",
         "attempt 1 failed: Merge bar not met: frame soak test_no_overlap_on_the_frame_ring_road fails on junction dead locks (3 in seeds 13 and 16, 1 in 17 to 26 with a 56.3 s stand) where main has 0 on seeds 7 to 26. Overlaps are 0 at ITO, CP and frame; traffic_ring_cp ok; check:merge green apart from a boot_title smoke stall at load 33 to 48 (passed alone). Next round: root cause first. Save t.rng state before body()/place() and restore it on a refused spot so refusals use no draws, then compare branch and main seed by seed (1 min repro: frame seed 25, KALESH_SOAK_S=110: branch 1 dead lock, 318 holds, 55.7 s stand; main 0, 0, 1.9 s). Joins: f:jf4963.5/.4 into s1578.4 with jf4962.1, f:jf4853.x.",
         "Parked 2026-12-10 on owner direction RP-192 (traffic foundation redesign): attempt 2 stopped by the orchestrator mid-round, partial edit committed on branch task/P2-1095-long-body-spawn (pushed). The real-size spawn idea is valid; the planner re-scopes this task under the new space ownership model.",
-        "skipped: RP-192 traffic foundation (harness/design/TRAFFIC_FOUNDATION.md): the real size spawn idea and its unit test (branch task/P2-1095-long-body-spawn, bb451128b) moved to P2-1104 (one size per body, model picked when the agent is made) and P2-1110 (spawn through the space ledger, fixed random draws per attempt); the guard it patched is replaced by the ledger and deleted in P2-1113"
+        "skipped: RP-192 traffic foundation (harness/design/TRAFFIC_FOUNDATION.md): the real size spawn idea and its unit test (branch task/P2-1095-long-body-spawn, bb451128b) moved to P2-1104 (one size per body, model picked when the agent is made) and P2-1110 (spawn through the space ledger, fixed random draws per attempt); the guard it patched is replaced by the ledger and deleted in P2-1113",
+        "Skipped 2026-12-10 by RP-192 (harness/design/TRAFFIC_FOUNDATION.md). Its work went to P2-1104 (model picked in new_agent, size from meta.dims before any placement; reuse this branch's unit test, a 12 m car_any beside a standing car) and P2-1110 (spawn through the space ledger with the same random draws per attempt, refused or not). The branch task/P2-1095-long-body-spawn stays pushed as the source; do not merge it."
       ],
       "created": "2026-12-09T01:57:30.794Z",
       "type": "system",
