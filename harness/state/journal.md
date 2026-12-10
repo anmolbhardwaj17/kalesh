@@ -3440,3 +3440,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-10 16:06 refine R-090 added from P2-1099 [10m] hud: appears at full strength when a timer starts while the tracker already shows
 - 2026-12-10 16:06 refine R-091 added from P2-1099 [10m] hud: subtitle top at two thirds of the height can overlap the mission start card at 77 percent
 - 2026-12-10 16:06 refine R-092 added from P2-1099 [10m] hud: a long phone text pushes the money below the top third
+- 2026-12-10 16:08 [P2-1100] start (attempt 1): Bottom right control hints: a stack that teaches the controls for what you can do now
