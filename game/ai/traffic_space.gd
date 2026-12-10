@@ -73,7 +73,9 @@ func on(piece: String, file := 0) -> Array:
 ## {} when free, else {by, piece, s, why: "L", "C" or "foreign"}, by the order of the list and then along the piece.
 ## Also {} with `pass` {piece: lat} when the only spans in the way are foreign bodies it may pass beside (half width hw).
 ## (P2-1107) An owner of `follow` ahead of the list (on its piece, or along a shallow pair) is not in the way.
-func blocker(owner: Variant, list: Array, hw := -1.0, follow := {}) -> Dictionary:
+## (P2-1108) Nor is an owner of `skip` on the pieces of the list (a lane change's swept pass of a foreign body, a body
+## behind that can stop short: traffic_shift.gd); conflict stretches still count it.
+func blocker(owner: Variant, list: Array, hw := -1.0, follow := {}, skip := {}) -> Dictionary:
 	if hw < 0.0:
 		hw = float((bodies.get(owner, {}) as Dictionary).get("hw", 0.9))
 	var passes := {}
@@ -87,7 +89,7 @@ func blocker(owner: Variant, list: Array, hw := -1.0, follow := {}) -> Dictionar
 		for sp: Array in spans.get(key(pid, int(r[3]) if r.size() > 3 else 0), []):
 			if sp[0] >= s1:
 				break
-			if same(sp[2], owner) or sp[1] <= s0 or (follow.has(sp[2]) and float(sp[0]) > s0 + 1e-4):
+			if same(sp[2], owner) or sp[1] <= s0 or skip.has(sp[2]) or (follow.has(sp[2]) and float(sp[0]) > s0 + 1e-4):
 				continue
 			if int(sp[3]) == FOREIGN:
 				fo.append(sp)
