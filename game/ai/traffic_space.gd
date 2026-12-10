@@ -17,6 +17,8 @@
 ## apart, so a body follows a same-way leader through a shallow cut as along one lane. Steeper pairs stay whole-stretch.
 ## (P2-1111) The margin is kept one way: a claim stops short of a span ahead by it, a span wholly behind the claim's
 ## start never holds it; invariant C on a shallow pair is then that mapped spans never overlap by more than a pad.
+## (P2-1112) An opposite-way side pair (a two-way road) compares the two owners' real widths (traffic_follow.gd opp):
+## two cars pass on a 3.2 m two-way road; two that do not fit beside each other stay whole-stretch.
 extends RefCounted
 
 const Conf := preload("res://ai/traffic_conflicts.gd")
@@ -108,6 +110,13 @@ func blocker(owner: Variant, list: Array, hw := -1.0, follow := {}, skip := {}) 
 					if not fh.is_empty() and float(fh[1]) < hit_s:
 						hit_s = fh[1]
 						hit = {"by": fh[0], "piece": pid, "s": hit_s, "why": "C", "q": str(c.q)}
+					continue
+				var op := Follow.opp(self, pid, c)
+				if not op.is_empty():
+					var oh := Follow.opp_hit(self, owner, pid, c, op, s0, s1, hw, Follow.hl_of(self, owner))
+					if not oh.is_empty() and float(oh[1]) < hit_s:
+						hit_s = oh[1]
+						hit = {"by": oh[0], "piece": pid, "s": hit_s, "why": "C", "q": str(c.q)}
 					continue
 				var by: Variant = _in_stretch(owner, str(c.q), float(c.q0), float(c.q1))
 				if by != null:
@@ -557,6 +566,11 @@ func violations() -> Array:
 					var fh := Follow.hit(self, sp[2], pid, c, {"u": fw.u, "m": -Follow.TOUCH_M}, sp[0], sp[1], {}, Follow.TOUCH_M)
 					if not fh.is_empty():
 						out.append("C %s %s %s %s" % [pid, c.q, sp[2], fh[0]])
+				continue
+			var op := Follow.opp(self, pid, c)
+			if not op.is_empty():
+				# (P2-1112) an opposite pair: no two owners abreast where the gap does not fit both their widths
+				out.append_array(Follow.opp_breaks(self, pid, c, op, _spans_in(pid, float(c.s0), float(c.s1))))
 				continue
 			var mine := _owners_in(pid, float(c.s0), float(c.s1))
 			var theirs := _owners_in(str(c.q), float(c.q0), float(c.q1))

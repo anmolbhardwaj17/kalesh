@@ -5,6 +5,7 @@
 ## (P2-1013) Two paths meeting at a shallow angle give way by the crossing rule in the live ring (free_ahead merge).
 ## (P2-1085) A wrong-way `next` link (the next lane ends, not starts, where the path ends) is never taken.
 ## (P2-1104, the P2-1095 repro) A long body is put down with its model's real size, where it will be drawn.
+## (P2-1112) ring.json space stays false until the flip task P2-1132; --traffic-space=on runs the ledger ring, =off the old one.
 extends RefCounted
 
 const Live := preload("res://ai/traffic_live.gd")
@@ -16,6 +17,7 @@ const Traffic := preload("res://ai/traffic.gd")
 const LanesSys := preload("res://world/systems/lanes.gd")
 const VehicleSet := preload("res://vehicles/vehicle_set.gd")
 const Buildings := preload("res://world/systems/buildings.gd")
+const SpaceRing := preload("res://ai/traffic_space_ring.gd")
 
 var t
 var tree: SceneTree
@@ -26,6 +28,16 @@ func test_the_ring_config_is_whole() -> void:
 	t.ok(not c.is_empty(), "ring.json reads")
 	var bad := Live.problems(c, Bodies.kinds())
 	t.ok(bad.is_empty(), "ring.json has no problems (%s)" % ", ".join(bad))
+
+
+func test_the_space_switch_keeps_the_old_ring_until_the_flip() -> void:
+	t.ok(Live.cfg().get("space") is bool and not bool(Live.cfg().space), "ring.json space is false until the flip task P2-1132")
+	t.ok(not SpaceRing.wanted(PackedStringArray([])), "no game arg: the old ring runs")
+	t.ok(SpaceRing.wanted(PackedStringArray(["--traffic-ring=on", "--traffic-space=on"])), "--traffic-space=on runs the space ledger ring")
+	t.ok(not SpaceRing.wanted(PackedStringArray(["--traffic-ring=on", "--traffic-space=off"])), "--traffic-space=off keeps the old ring")
+	t.ok(SpaceRing.pick(PackedStringArray(["--traffic-space=on"]), false), "--traffic-space=on turns it on over a false default")
+	t.ok(not SpaceRing.pick(PackedStringArray([]), false) and SpaceRing.pick(PackedStringArray([]), true), "no arg: the data's default")
+	t.ok(not SpaceRing.pick(PackedStringArray(["--traffic-space=on", "--traffic-space=off"]), true), "off wins over on")
 
 
 func test_a_broken_config_is_caught() -> void:
@@ -274,7 +286,9 @@ func _wrong_way_run(with_g: bool, seed: int) -> Dictionary:
 	tree.root.add_child(traffic)
 	if clock != null and clock.sim_tick.is_connected(traffic._tick):
 		clock.sim_tick.disconnect(traffic._tick)
-	traffic.start({"live": true, "seed": seed, "at": [WW_O.x, WW_O.z - 50.0]})
+	# (P2-1112) the old ring's net (traffic_live.gd next_of, _goes_on), with a body put down by hand: the space ring
+	# reads links through the lane reader, which drops the wrong-way ones (P2-1097); the old ring goes in P2-1113
+	traffic.start({"live": true, "seed": seed, "at": [WW_O.x, WW_O.z - 50.0], "space": false})
 	var a: Dictionary = traffic.new_agent("car_any")
 	var start := "L0" if with_g else "J"
 	a.v0 = 1.0
