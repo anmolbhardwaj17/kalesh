@@ -113,10 +113,10 @@ Cost: S is a few hours for a builder, M about one session, L more than one sessi
 | Turn card | Above the minimap: turn arrow, distance, road name, then the next step. Shows 6 s ahead at current speed (at least 150 m). | SLICE | S. From the route's manoeuvre list. |
 | Arrival cue | Pin pulses, ribbon ends in a ring on the ground at the stop point, a short chime, "Stop here" in the tracker. | SLICE | S. |
 | Interaction prompt | On the person or object with a leader line: key glyph and verb, the target's name under it, up to one secondary verb dimmed. Holds show a ring. Falls back to bottom centre if the anchor is off screen. Glyphs follow the active device and remaps. | SLICE | S to M. Input glyph map for keyboard and Xbox layout. |
-| Subtitles | Bottom centre, speaker name in the speaker's colour (leads in their tint), Hinglish line, optional English translation line below. Background box with set opacity. | SLICE | S. |
+| Subtitles | Bottom centre, one Hinglish line in plain white sans with a soft shadow, no background box, no speaker name by default, no English or Devanagari row (owner 2026-12-10, RP-195: "we'll have captions in hinglish only"; was: speaker colour, English row, background box). | SLICE | S. |
 | Speed | Bottom right: big number, a thin arc to the vehicle's top speed, km/h. Arc goes red near the vehicle's damage limit. | SLICE | S. |
 | Fare meter | Driver on a fare: an LED style meter above the speed with fare, km and time. The driver's money widget on a fare. | SLICE | S. |
-| Lal Batti (wanted) | Top right: 1 to 5 beacons, Devanagari and Latin label, state word. Details below. | SLICE (1 to 3), RELEASE (4, 5) | S. Plus a minimap search circle and rim shader. |
+| Lal Batti (wanted) | Top right: 1 to 5 stars, filled white for the level and dim grey for the rest, with round dark red chips under them for what the police know (owner 2026-12-10, RP-195, his GTA VI image; was 1 to 5 beacons). Details below. | SLICE (1 to 3), RELEASE (4, 5) | S. Plus a minimap search circle and rim shader. |
 | Police response row | Small icons under the beacons: foot police, cars, barricade, armed units, helicopter or drone. | RELEASE | S. |
 | Weapon card | Top right under the wanted level: weapon icon, name, ammo (clip and total), throwable count with its key. Shows on change, in combat and while aiming; hides after 4 s calm. | SLICE | S. Icons are drawn line art in our own style. |
 | Reticle and lock-on | A small dot reticle when aiming; soft lock brackets on the target with a health pip; a hit mark on hits. Melee lock shows the brackets only. | SLICE | S. |
@@ -152,6 +152,8 @@ Cost: S is a few hours for a builder, M about one session, L more than one sessi
 
 Name proposed in GAME.md; 1 to 5 red beacons. Rules are in GAME.md "Police and wanted"; this is the presentation.
 
+**Changed 2026-12-10 (RP-195).** The owner sent a GTA VI image of the wanted corner and said "just straight up copy paste how gta 6 has it". The HUD now draws 5 stars (filled white, dim grey), police knowledge chips and the ammo and weapon card as in harness/design/HUD_GTA6_REFERENCE.md "Owner direction 2026-12-10". The name Lal Batti stays in words. The beacon shape, state word and drain below are kept as history; the star icon is one file in the HUD kit if the owner wants the beacon back.
+
 - **Shape:** a squat police beacon with light rays, lit or empty. Not stars, not a bell.
 - **States:** Seen (beacons steady and glowing, state word `SEEN`), Searching (out of sight: beacons blink at 1 Hz, state word `SEARCHING`, a thin ring under the beacons empties over the escape time of 15, 30 or 45 s), Lost (beacons drain left to right in 0.6 s, a short "lost them" sting).
 - **Raise:** the new beacon pops (scale 1.0 to 1.25 to 1.0 in 0.3 s) with a siren chirp. A witness phoning it in shows a small phone icon by the beacons during the 5 s before the raise, so the player can still stop it.
@@ -160,8 +162,8 @@ Name proposed in GAME.md; 1 to 5 red beacons. Rules are in GAME.md "Police and w
 
 ## Bilingual text
 
-- UI text is English by default with Hindi place names, titles and labels shown in both scripts (as Delhi street signs do). Subtitles are Hinglish in Latin script with an optional English translation line. (Claude call; question 4.)
-- Settings for later: English, Hindi or both for UI text; Devanagari or Latin for Hindi subtitles.
+- UI text is English by default with Hindi place names, titles and labels shown in both scripts (as Delhi street signs do). Subtitles are Hinglish in Latin script only (owner 2026-12-10: "we'll have captions in hinglish only"; the English translation line is gone). (Claude call; question 4, then the owner.)
+- Settings for later: English, Hindi or both for UI text.
 - Every text string goes through the content files (content-writer), never hard coded, so a Hindi UI is a translation job, not a rebuild.
 
 ## Motion rules

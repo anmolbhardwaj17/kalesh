@@ -32,7 +32,7 @@ voice (how they talk: sentence length, words they use, what they never say), the
 ## Terms and second language
 
 **Language of the game (owner 2026-11-16).** Dialogue is mostly Hindi, the way Delhi talks now: like a Hindi film, with English words mixed in naturally ("signal", "traffic", "phone", "sorry", "boss", "file", "case", "duty") and some lines or whole exchanges in English where a character would really speak it (a CP office type, a south Delhi kid, a foreign tourist, a senior officer, a call centre voice). Never textbook Hindi and never translated English; write it the way the character would say it.
-- Script: subtitles in Hindi (Devanagari) and an English subtitle track; each line stores `hi` (Devanagari), `romanized` and `en`. Code-switched words stay as spoken.
+- Script: captions are Hinglish only (owner 2026-12-10: "we'll have captions in hinglish only"): Hindi words in Latin letters mixed with English the way people in Delhi talk and text, sentence case, one line of 60 characters or fewer where it fits, never over 90. Each line stores `hinglish` (the caption and the line the voice reads), plus `hi` (Devanagari), `romanized` and `en` as reference data that is never shown. Every new line is written Hinglish first. Code-switched words stay as spoken.
 - Voices: by release through dashboard requests; text placeholders until then. Lip sync later (ARCH_OPTIONS.md, LIP1).
 - Signs, shop boards and UI follow the same mix as real Delhi: Hindi and English, some Urdu and Punjabi in the old city.
 - Only phrases the writer is certain are correct and natural; when unsure, simpler words.
