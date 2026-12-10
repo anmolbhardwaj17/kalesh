@@ -248,11 +248,10 @@ static func _extend(t: Node, a: Dictionary, sp: RefCounted, b: Dictionary, need:
 	for _n in 8:
 		var route: PackedStringArray = b.route
 		var last: Dictionary = t.lanes.piece(route[route.size() - 1])
-		# (a junction path is never the route's last piece: its reservation needs the exit after it; P2-1112 nor is a lane
-		# after a path that may be too short to hold the body before the next path's safe line: the reservation runs on
-		# through the path after it, Junction.last_path, so the route looks LOOK_M past the lane's exit room)
-		var short := route.size() >= 2 and Junction.is_path(t.lanes.piece(route[route.size() - 2])) \
-			and Junction.short_exit(b, float(last.get("length", 0.0)) - LOOK_M)
+		# (a junction path is never the route's last piece: its reservation needs the exit after it; P2-1112, P2-1131 nor
+		# are lanes after a path that may be too short to hold the body before the next path's safe line: the reservation
+		# runs on through the path after them, Junction.last_path, so the route looks LOOK_M past their exit room)
+		var short := Junction.tail_short(t.lanes, b, LOOK_M)
 		if (b.off as PackedFloat32Array)[route.size()] >= need and not Junction.is_path(last) and not short:
 			return true
 		if last.is_empty():

@@ -185,3 +185,70 @@ P2-1131 must show it on a made site before it removes or changes that rule.
    long C chains across approaches (f:s2067.2:3 with f:s1842.1:0, CP s2462.4 with s2463.5) and the two f:s2067 lanes
    zip each other by C; (b) a bus queued 15 s behind the player's vehicle takes no lane change (ITO seed 9 bus 20, frame
    seed 8 car 26); (c) traffic_ring_frame load time 7.5 s over the 3 s warn.
+
+## P2-1131: the class test before and after the fix
+
+The scratch test went into game/tests/test_traffic_safe_line.gd as `test_a_run_through_stub_lanes_inside_a_junction_keeps_w`
+(site `stub_run`). Before the fix (main at b83682fb2, `GODOT_TEST_ONLY=/test_traffic_safe_line`, load 2.8):
+
+```
+stub run seed 0 (car first): put true, W broken 291 ticks (first t 1.17 1 on S1 [1.70,5.24] vs P3 [17.89,24.36] crossing)
+stub run seed 1 (auto first): put true, W broken 290 ticks
+stub run seed 2 (two_wheeler first): put true, W broken 293 ticks
+stub run seed 3 (bus first): put true, W broken 0 ticks
+stub run seed 4 (car first): put true, W broken 271 ticks
+stub run seed 5 (auto first): put true, W broken 260 ticks
+FAIL test_traffic_safe_line test_a_run_through_stub_lanes_inside_a_junction_keeps_w (5 of 6 seeds broke it)
+```
+
+After (last_path across several lanes inside ROOM_M, Junction.tail_short in the ring's route look-ahead):
+
+```
+stub run seed 0..5: W broken 0 ticks, 0 ticks L or C broken, passed 2 of 2
+PASS test_traffic_safe_line test_a_run_through_stub_lanes_inside_a_junction_keeps_w (3 checks)
+PASS test_traffic_safe_line test_the_route_reaches_past_stub_lanes_to_the_next_path (6 checks)
+```
+
+## P2-1131 attempt 2: the early grant behind a clearing leader, and the earlier request's approach
+
+Two changes in traffic_junction.gd (the grant and the claim; traffic_space.gd, the wait graph, traffic_guard.gd,
+traffic_way.gd and traffic_sweep.gd untouched):
+
+1. **Grant (`_clearing`).** A request whose whole reservation (run and exit room) is free but for bodies ahead of it on
+   its own way (the same pieces from the leader's rear piece to the piece its exit room ends on) that already own the room
+   to drive wholly past its exit room is granted as a follower; its rest is kept from later requests on its own pieces
+   only (`ONE_PIECE`: a request from another approach along a shallow pair waits for it).
+2. **Claim (`_cap`).** A body's safe line is held short of what the earlier requests of its junction still waiting need on
+   its way in (by the ledger's pair compare, as safe_s). At the frame a two-wheeler (75, request t 68.8) at
+   f:jf4962.0:0 was refused 50 s by C, by the bodies of later f:jf4963.7:0 requests standing in turn at their own line on
+   f:s1842.1:0, whose last metres meet f:s2067.2:3 before both safe lines (the P2-1111 rule keeps those later requests
+   out of the order list, so the stream never stopped).
+
+Class test `test_traffic_safe_line.gd test_a_run_follows_its_leader_while_the_leader_clears` (shape C, three bodies the
+same way through the run, a car on P3 asking after the second; bodies ask as far ahead as the ring does). Before
+(attempt 1 code, load 3.3):
+
+```
+run queue seed 0 [car, car, car]: grants {1: 0.02, 3: 5.42, 2: 10.87, 4: 17.13} (follows 0), leader's rear 51.54 m past E1's start at the second grant, passed 4 of 4 by 29.1 s
+run queue seed 2 [two_wheeler, car, auto]: ... passed 3 of 4 by 30.0 s
+FAIL ... granted while the leader is still inside it (0 of 4 seeds); every body through in 30 s (1 of 4 seeds did not)
+```
+
+After:
+
+```
+run queue seed 0 [car, car, car]: grants {1: 0.02, 2: 4.00, 4: 7.95, 3: 12.77} (follows 2), leader's rear -15.93 m past E1's start at the second grant, W 0, L or C 0, passed 4 of 4 by 26.4 s
+PASS test_traffic_safe_line test_a_run_follows_its_leader_while_the_leader_clears (3 checks)
+```
+
+The merge and split path tests of test_traffic_junction.gd now accept a body on its path whose missing exit room is held
+only by a clearing leader (`_lacks_only_clearing`); both grant earlier (merge: car on its path 12.77 s, was 13.47; split:
+grants 12.33 and 16.70 s, were 13.03 and 18.40).
+
+Frame (traffic_ring_frame_space, --jobs 1): attempt 1 25.6 s; the grant alone 47.9 s (90 two-wheeler on f:s2067.2:3,
+the starved approach above); grant and claim 23.7 s (67 two-wheeler on f:s1842.1:0). What is left is the junction's
+capacity, not a held request: 67 (t 57.8) waits by order behind 70 and 74, two earlier run requests across its path, and
+70 itself waited 42 s by order behind seven earlier crossing requests of the four approaches (25, 12, 57, 24, 57, 13,
+42), each granted only when the one before has left the crossing, then by C on its exit room f:s1887.3:1 against a body
+on the next lane f:s1887.4:1 (a side pair of the two Ring Road lanes past the junction). A grant behind bodies that own
+room to leave a crossing stretch (tried: `_passing`) brought a wait graph dead lock and no gain (24 s), and was taken out.

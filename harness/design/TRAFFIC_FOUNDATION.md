@@ -93,6 +93,7 @@ Clock: a body extends its claim when it thinks (every 6 ticks near, less far awa
 When a body's claim would cross a lane's end into a junction path, it asks for one reservation: the whole path, every conflict stretch on it, and room on the exit lane for its whole length plus the gap. All or nothing. It does not roll onto the path without it.
 
 - Order: per junction (the cluster of paths linked by conflicts), first come first served by the time its front reached the stop zone, then by id. A later request is granted early only when it needs nothing an earlier waiting request needs (two movements that do not cross run together).
+- Priority by road class (planned, P2-1135, 2026-12-11): each approach of a cluster has a rank from its approach lane's road class (ties by lane count). Waiting requests are served by rank, then by time; top rank requests that do not cross are granted together (the main road platoon); a lower rank request goes when its need is free and no waiting higher rank request needs it. A wait cap (ring.json, start 12 s) puts a lower rank request that has waited that long back into plain time order, so no approach starves. Why: pure first come first served passed the frame pair f:jf4962/63 one crossing movement at a time (5 to 8 s each) and stood a body 23.7 s in view. Signals (P2-961) gate approaches on top of this order.
 - No loops inside a junction: a waiting body holds nothing in the junction, and the exit room rule means a body inside never waits for its exit (no box blocking).
 - Release: each stretch goes back as the body's rear leaves it.
 - Signals: a red approach is a closed gate on its reservations (`gate(approach, open)`). Ring signals (P2-961) use this; zone signals keep their own rule until the zones move (section 5).
@@ -165,7 +166,7 @@ Cost of the choice: for a few tasks two code paths exist in `traffic.gd` (`_go` 
 | F7 | P2-1109 | Wait-for graph and the breaking rule |
 | F8 | P2-1110 | Spawn and despawn through the ledger |
 | F9 | P2-1111 | The live ring on the ledger behind `--traffic-space=on` |
-| F10 | P2-1112 | The three site soak, then the switch on by default (closes refine row R-001) |
+| F10 | P2-1112, cut into P2-1129 to P2-1135 (2026-12-10 and 2026-12-11) | P2-1129 the safe line; P2-1130 root cause of the queues; P2-1131 the run reservation over short lanes and the early run grant; P2-1135 junction priority by road class; P2-1133 no lane chain with no way on; P2-1134 the soak sees in-sight stands; P2-1132 the full soak and the switch on by default (closes refine row R-001) |
 | F11 | P2-1113 | Delete the old ring rules |
 | after | P2-1086 (kept) | Traffic and people rings on by default outside the golden corridor: the new to play item |
 | F12 | P2-1114, priority 3 | Two files in a wide lane for two-wheelers |
