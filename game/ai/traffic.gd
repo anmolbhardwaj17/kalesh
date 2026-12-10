@@ -176,15 +176,15 @@ func stop() -> void:
 
 ## A new agent of a kind, not yet on a piece and with no body. Its model is picked now (P2-1104, Bodies.pick: its own
 ## seeded draw, for the area kit `kit` of the tile it starts on), so a.hl, a.hw and a.hh are its drawn size from here
-## on: the spawn check, the scans, the solid box and the audit all read that one size.
-func new_agent(kind_id: String, kit := "") -> Dictionary:
+## on: the spawn check, the scans, the solid box and the audit all read that one size. (P2-1110) `draw`: Bodies.pick.
+func new_agent(kind_id: String, kit := "", draw := -1) -> Dictionary:
 	var k := Bodies.kind(kind_id)
 	var half: Array = k.get("half", [1.95, 0.87])
 	var a := {"id": _next_id, "kind": kind_id, "k": k, "mode": str(k.get("mode", "car")), "piece": "", "nxt": "", "s": 0.0, "speed": 0.0,
 		"node": null, "dist": 0.0, "hl": float(half[0]), "hw": float(half[1]), "wait": 0.0, "v0": 1.0, "lat": 0.0, "bias": 0.0, "from": "",
 		"lc": 0.0, "model": "", "far": false, "free": INF, "cruise": float(k.get("speed", 8.0)), "p": Vector3.ZERO, "f": Vector3.FORWARD, "l": Vector3.LEFT, "vis": false, "held": false, "horn_at": 0.0, "horn_t": -99.0}
 	_next_id += 1
-	Bodies.pick(a, int(opts.get("seed", 7)), kit)
+	Bodies.pick(a, int(opts.get("seed", 7)), kit, draw)
 	return a
 
 
