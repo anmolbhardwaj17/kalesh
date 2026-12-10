@@ -3511,3 +3511,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-10 19:13 refine R-130 added from P2-1075 [10m] missions: jeep reads small at 26 m; patrol_car stand-in is a white saloon
 - 2026-12-10 19:13 refine R-131 added from P2-1075 [check] world/ai: no service lanes behind the CP blocks
 - 2026-12-10 19:13 refine R-132 added from P2-1075 [3m] missions: line of sight is a single ray
+- 2026-12-10 19:15 [P2-1111] failed attempt 1: Attempt 1: wired, 0 overlaps at 3 sites, but adjacent lanes on curves count as each other's followers (symmetric follow margin in traffic_follow.gd and invariant C), forming 2 to 3 body loops: CP arc 8 dead locks, median 3 moving (needs 5). Attempt 2: make the follow rule one-way (a span wholly behind the claim's start does not block) and change the property tests in test_traffic_space and test_traffic_spawn with it; re-soak. Conflict-table build worst tick 36.7 ms is a refine row, not the bar.
