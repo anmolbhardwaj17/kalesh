@@ -7,8 +7,8 @@
 ##                  under it (health; the driven vehicle's health in a vehicle), shown on a change, gone after 8 s calm
 ##   top centre     the compass strip (compass.gd, P2-1101); the new-goal banner under it for 4 s; a reserved area
 ##                  reveal slot under the banner (empty until the area reveal exists)
-##   top right      a reserved wanted slot and a reserved weapon slot (empty until those systems exist), the phone text
-##                  cards under them (phone_card.gd, P2-1073), the money on a change under the cards
+##   top right      the wanted stars and police knowledge chips (hud_wanted.gd, P2-1122), a reserved weapon slot (empty
+##                  until that system exists), the money on a change, the phone text cards under it (phone_card.gd)
 ##   bottom left    the minimap alone (minimap.gd, P2-1068; the minimap_peek key calls it up)
 ##   bottom centre  the subtitle (subtitles.gd) above the entry prompt fallback; on foot the stack rises over the
 ##                  character's feet (bottom_base())
@@ -35,6 +35,7 @@ const Info := preload("res://ui/hud/hud_info.gd")
 const Build := preload("res://ui/hud/hud_build.gd")
 const Hints := preload("res://ui/hud/hud_hints.gd")
 const Compass := preload("res://ui/hud/compass.gd")
+const Wanted := preload("res://ui/hud/hud_wanted.gd")
 const CONFIG := "res://data/hud.json"
 
 ## Sizes at 1080p (px): minimap slot driving and on foot (a rounded rectangle about 1.7 to 1 as in the owner's GTA VI
@@ -43,13 +44,10 @@ const MAP_DRIVE := Vector2(340, 200)
 const MAP_FOOT := Vector2(292, 172)
 const VITALS_H := 36.0
 const VITALS_W := 268.0
-## Reserved slots at 1080p (px): the wanted and weapon slots top right, the hint stack bottom right, the area reveal
-## under the goal banner (its tallest: a title and a goal row). Empty until their systems exist (DEFERRED.md 'Wanted
-## HUD'). The compass strip's slot is its own (compass.gd).
+## Reserved slots at 1080p (px): the hint stack bottom right, the area reveal under the goal banner (its tallest: a
+## title and a goal row). The wanted and weapon slots are hud_wanted.gd's, the compass strip's its own (compass.gd).
 const REVEAL := Vector2(520, 56)
 const BANNER_MAX_H := 96.0
-const WANTED := Vector2(220, 40)
-const WEAPON := Vector2(220, 56)
 const HINTS := Vector2(300, 120)
 const GAP := 10.0
 ## The bottom centre stack's height at 1080p (a prompt and a subtitle of 3 rows): its base never rises above the
@@ -83,8 +81,9 @@ var _health_source := ""
 ## node's _process misses is_action_just_pressed, P2-1068)
 var _peek_held := false
 var _minimise_held := false
-## The compass strip top centre (compass.gd, P2-1101).
+## The compass strip top centre (compass.gd, P2-1101); the wanted group top right (hud_wanted.gd, P2-1122).
 var compass: Control
+var wanted: Wanted
 
 var _root: Control
 var _banner: PanelContainer
@@ -140,6 +139,8 @@ func _ready() -> void:
 	compass = Compass.new()
 	compass.load_config(cfg)
 	_root.add_child(compass)
+	wanted = Wanted.new()
+	_root.add_child(wanted)
 	if not config_errors.is_empty():
 		push_warning("hud: %s; using the defaults" % ", ".join(config_errors))
 	var clock := get_node_or_null("/root/SimClock")
@@ -171,6 +172,7 @@ func _tick(dt: float) -> void:
 	model.step(dt)
 	minimap.step(dt)
 	compass.step(dt)
+	wanted.step(dt)
 	motion.step(dt)
 	demo_text_left = maxf(0.0, demo_text_left - dt)
 	if demo_text_left <= 0.0:
@@ -289,7 +291,8 @@ func _covered() -> bool:
 ## mission write). opts: {title, goal (a new goal), clear (true clears it), timer (seconds; null or below 0 clears),
 ## money (a change in rupees from the shown balance), health (0..1 shown for healthS, default 2 s), text ({set, id}: a
 ## phone text card for textS, default 6 s, P2-1099), resetPops (true: the motion pop counters start again),
-## promptVerbs ([{action, verb}]: verb rows shown on the current prompt in place of its own, [] clears; P2-1118)}.
+## promptVerbs ([{action, verb}]: verb rows shown on the current prompt in place of its own, [] clears; P2-1118),
+## wanted ({level, searching, known}: as the wanted system would call set_wanted, P2-1122)}.
 func demo(opts: Dictionary) -> Dictionary:
 	if bool(opts.get("clear", false)):
 		model.clear_objective()
@@ -309,9 +312,20 @@ func demo(opts: Dictionary) -> Dictionary:
 		demo_text_left = float(opts.get("textS", DEMO_TEXT_S)) if not line.is_empty() else 0.0
 	if opts.get("promptVerbs") is Array:
 		Prompt.demo_verbs = opts.promptVerbs
+	if opts.get("wanted") is Dictionary:
+		set_wanted(opts.wanted)
 	if bool(opts.get("resetPops", false)):
 		motion.reset_pops()
 	return info()
+
+
+## The wanted system's call (P2-1122): {level 0 to 5, searching, known: [witnesses, clothes, face, vehicle]}; level 0
+## hides the stars. Returns {level, searching, known, errors} (hud_wanted.gd parse()).
+func set_wanted(state: Dictionary) -> Dictionary:
+	var p := wanted.set_state(state)
+	if not (p.errors as Array).is_empty():
+		push_warning("hud: set_wanted %s" % ", ".join(p.errors))
+	return p
 
 
 ## A line {speaker, romanized, en, id} of game/data/lines/<set>.json, or {} when the set or id is missing.
@@ -386,12 +400,9 @@ func _show(delta: float) -> void:
 	# the compass top centre; the reserved slots: wanted and weapon top right, hints bottom right, the area reveal
 	compass.frame(self, player_node(), mode, _on_mission(), my)
 	slots["reveal"] = Rect2(Vector2((screen.x - REVEAL.x * k) * 0.5, (slots.compass as Rect2).end.y + gap * 2.0 + BANNER_MAX_H * k), REVEAL * k)
-	slots["wanted"] = Rect2(Vector2(screen.x - mx - WANTED.x * k, my), WANTED * k)
-	slots["weapon"] = Rect2(Vector2(screen.x - mx - WEAPON.x * k, my + WANTED.y * k + gap), WEAPON * k)
 	slots["hints"] = Rect2(Vector2(screen.x - mx - HINTS.x * k, screen.y - my - 64.0 * k - gap - HINTS.y * k), HINTS * k)
-	for n: String in ["wanted", "weapon"]:
-		motion.want(n, false, false)
-	notif_top = (slots.weapon as Rect2).end.y + gap
+	# top right: the wanted group, the weapon slot, the money, the phone cards' top (hud_wanted.gd, closes R-092)
+	Wanted.top_right(self, mx, my, gap)
 	_bottom_base(delta, my, driving)
 	# top left: the objective tracker, the timer under it, the vitals under them
 	var obj_on := model.tracker_visible()
@@ -464,20 +475,6 @@ func _show(delta: float) -> void:
 		_banner.size = Vector2.ZERO
 		_banner.size = _banner.get_combined_minimum_size()
 	_apply("banner", _banner, Vector2((screen.x - _banner.size.x) * 0.5, (slots.compass as Rect2).end.y + gap))
-	# top right: the money under the phone cards
-	var money_on := model.money_visible()
-	motion.want("money", money_on, model.money_known)
-	if motion.group("money").want:
-		_pad(_money, 16, 6)
-		_size(_money_label, 26)
-		var d := model.money_to - model.money_from
-		_money_label.text = "%s %s" % [Words.word("hud_rupee"), Model.fmt_money(model.money_value())]
-		if money_on:
-			_money_label.text += "   %s%s" % ["+" if d >= 0 else "-", Model.fmt_money(absi(d))]
-		_money.size = Vector2.ZERO
-		_money.size = _money.get_combined_minimum_size()
-	var card_h := _card_height()
-	_apply("money", _money, Vector2(screen.x - mx - _money.size.x, notif_top + motion.alpha("notifications") * (card_h + gap)))
 	# bottom left: the minimap alone
 	var ms := (MAP_DRIVE if driving else MAP_FOOT) * k
 	_map_slot.size = ms
@@ -530,16 +527,6 @@ func _bottom_base(delta: float, my: float, driving: bool) -> void:
 ## The bottom centre base line for the subtitle (subtitles.gd): its panel's bottom edge sits on it.
 func bottom_base() -> float:
 	return base_y if base_y > 0.0 else get_viewport().get_visible_rect().size.y * (1.0 - Model.MARGIN_H)
-
-
-## The height of the phone card (0 when none is drawn).
-func _card_height() -> float:
-	var gv := get_node_or_null("/root/Givers")
-	var card: Variant = gv.get("card") if gv != null else null
-	if card is CanvasLayer and card.has_method("rect"):
-		var r: Rect2 = card.rect()
-		return r.size.y
-	return 0.0
 
 
 func _show_usables() -> void:
