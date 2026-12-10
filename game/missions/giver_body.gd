@@ -186,11 +186,12 @@ func _load_step(delta: float) -> void:
 	_standin.visible = false
 
 
-## The HUD prompt's view of the giver (hud_prompt.gd items and ride_items).
+## The HUD prompt's view of the giver (hud_prompt.gd items and ride_items). P2-1118: a person (feet and height: the
+## world prompt sits beside the chest, never over the head); busy while he talks (no usable dot, closes R-085).
 func usable() -> Dictionary:
 	var verbs := [] if talking or not offered else [{"action": "interact", "verb": "verb_talk"}]
 	return {"name": shown_name, "verbs": verbs, "reach": Model.RING_R, "anchor": global_position + Vector3(0.0, HEIGHT + 0.45, 0.0),
-		"ride": true, "ride_slack": Model.VEHICLE_SLACK_M}
+		"ride": true, "ride_slack": Model.VEHICLE_SLACK_M, "kind": "person", "feet": _drawn(), "height": HEIGHT, "busy": talking}
 
 
 func info() -> Dictionary:

@@ -54,11 +54,14 @@ static func build(h: CanvasLayer) -> void:
 	h._money = _panel(h, "Money")
 	h._money_label = _label(h._money, INK)
 	h._prompt = _panel(h, "Prompt")
+	# the world prompt has no panel (P2-1118): rings and words on the world with a soft shadow only
+	h._prompt.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
 	var pb := _vbox(h._prompt)
 	h._prompt_rows = VBoxContainer.new()
-	h._prompt_rows.add_theme_constant_override("separation", 4)
+	h._prompt_rows.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	pb.add_child(h._prompt_rows)
 	h._prompt_name = _label(pb, DIM)
+	h._prompt_name.visible = false
 	h._vitals = Control.new()
 	h._vitals.name = "Vitals"
 	h._vitals.mouse_filter = Control.MOUSE_FILTER_IGNORE

@@ -14,7 +14,9 @@
 ##                  character's feet (bottom_base())
 ##   bottom right   the control hint stack (hud_hints.gd, P2-1100) above the speed (km/h, only in a vehicle), one shared
 ##                  dark backing behind both in a vehicle
-##   on the object  the prompt (key glyph, verb, name, at most 2 verbs) and the usable dots within 6 m
+##   on the object  the prompt (key glyph, verb, name, at most 2 verbs) and the usable dots within 6 m; P2-1118: the
+##                  world prompt like GTA VI beside its target (a person's chest, a vehicle's door), a ring glyph and
+##                  the action in condensed capitals, no panel (hud_prompt.gd)
 ## Every group's show and hide goes through one motion module (hud_motion.gd, stepped on SimClock): enter 200 ms ease
 ## out with a 14 px slide from its own edge, exit 160 ms ease in, wake fade 120 ms (a hit, a new target, a key press),
 ## one move per corner at a time, reduced motion fades only; modes Off, Dynamic, On per group in game/data/hud.json.
@@ -35,11 +37,6 @@ const Hints := preload("res://ui/hud/hud_hints.gd")
 const Compass := preload("res://ui/hud/compass.gd")
 const CONFIG := "res://data/hud.json"
 
-const BG := Color(0.1, 0.11, 0.12, 0.74)
-const INK := Color(0.95, 0.95, 0.92)
-const DIM := Color(0.78, 0.78, 0.75)
-const BAR := Color(0.86, 0.86, 0.82)
-const BAR_BG := Color(0.3, 0.3, 0.3, 0.8)
 ## Sizes at 1080p (px): minimap slot driving and on foot (HUD.md 312 and 268; a rounded rectangle, GTA VI note 5.2).
 const MAP_DRIVE := Vector2(312, 208)
 const MAP_FOOT := Vector2(268, 180)
@@ -73,6 +70,11 @@ var kmh_now := 0
 var usables: Dictionary = {"dots": [], "prompt": {}}
 ## The prompt's screen place: "object" (on its anchor) or "fallback" (bottom centre).
 var prompt_at := ""
+## Where the prompt stands this frame (P2-1118): its target on screen, the side it took, the person's head box and the
+## prompt's px over it, the px from the target to the prompt (hud_info.gd reads it).
+var prompt_geo: Dictionary = {}
+## A pad is in use: the last real input was a joypad button or stick (the prompt shows pad rings).
+var pad_in_use := false
 var _seq := 0
 var _connected := false
 var _health_source := ""
@@ -176,6 +178,12 @@ func _tick(dt: float) -> void:
 
 func _input(event: InputEvent) -> void:
 	hints.saw(event)
+	if event is InputEventJoypadButton and event.is_pressed():
+		pad_in_use = true
+	elif event is InputEventJoypadMotion and absf((event as InputEventJoypadMotion).axis_value) > 0.5:
+		pad_in_use = true
+	elif (event is InputEventKey or event is InputEventMouseButton) and event.is_pressed():
+		pad_in_use = false
 
 
 func _process(delta: float) -> void:
@@ -205,8 +213,7 @@ func _process(delta: float) -> void:
 	_read_health(pm, player)
 	kmh_now = Model.kmh(float(player.get("speed"))) if mode == "vehicle" and "speed" in player else 0
 	usables = Model.pick_usables(Prompt.items(get_tree(), player) if mode == "foot" else Prompt.ride_items(get_tree(), player, kmh_now, 3.6))
-	if not hints.model.in_world:
-		usables = {"dots": [], "prompt": {}}
+	usables = Prompt.with_demo(usables) if hints.model.in_world else {"dots": [], "prompt": {}}
 	_show(delta)
 	hints.frame(self)
 
@@ -280,7 +287,8 @@ func _covered() -> bool:
 ## hud('demo', opts): feeds the HUD as mission events and a balance change would, display only (no ledger, flag or
 ## mission write). opts: {title, goal (a new goal), clear (true clears it), timer (seconds; null or below 0 clears),
 ## money (a change in rupees from the shown balance), health (0..1 shown for healthS, default 2 s), text ({set, id}: a
-## phone text card for textS, default 6 s, P2-1099), resetPops (true: the motion pop counters start again)}.
+## phone text card for textS, default 6 s, P2-1099), resetPops (true: the motion pop counters start again),
+## promptVerbs ([{action, verb}]: verb rows shown on the current prompt in place of its own, [] clears; P2-1118)}.
 func demo(opts: Dictionary) -> Dictionary:
 	if bool(opts.get("clear", false)):
 		model.clear_objective()
@@ -298,6 +306,8 @@ func demo(opts: Dictionary) -> Dictionary:
 		var line := _line_of(opts.text)
 		demo_text = line
 		demo_text_left = float(opts.get("textS", DEMO_TEXT_S)) if not line.is_empty() else 0.0
+	if opts.get("promptVerbs") is Array:
+		Prompt.demo_verbs = opts.promptVerbs
 	if bool(opts.get("resetPops", false)):
 		motion.reset_pops()
 	return info()
@@ -535,7 +545,7 @@ func _show_usables() -> void:
 	var cam := get_viewport().get_camera_3d()
 	var pts := PackedVector2Array()
 	var p: Dictionary = usables.prompt
-	for i: Dictionary in usables.dots:
+	for i: Dictionary in Prompt.dot_items(usables.dots):
 		if not p.is_empty() and str(i.id) == str(p.id):
 			continue
 		var s: Variant = _on_screen(cam, i.anchor)
@@ -552,27 +562,26 @@ func _show_usables() -> void:
 	if not on:
 		if not motion.drawn("prompts"):
 			prompt_at = ""
+			prompt_geo = {}
 		_apply("prompts", _prompt, _prompt_base)
 		_prompt.modulate.a *= hints.model.opacity()
 		return
-	_pad(_prompt, 12, 6)
-	Prompt.fill_rows(_prompt_rows, p.verbs, k)
-	_size(_prompt_name, 16)
-	_prompt_name.text = str(p.name)
+	Prompt.fill_rows(_prompt_rows, p.verbs, str(p.name), k, pad_in_use)
 	_prompt.size = Vector2.ZERO
 	var size := _prompt.get_combined_minimum_size()
 	_prompt.size = size
-	var s2: Variant = _on_screen(cam, p.anchor)
+	var target: Variant = p.get("target", p.anchor)
+	var s2: Variant = _on_screen(cam, target)
 	var mg := Model.margin(screen)
 	var pos := Vector2.ZERO
+	prompt_geo = {}
 	if s2 != null:
 		prompt_at = "object"
-		pos = s2 - Vector2(size.x * 0.5, size.y)
-		pos.x = clampf(pos.x, mg.x, screen.x - mg.x - size.x)
-		pos.y = clampf(pos.y, mg.y, screen.y - mg.y - size.y)
+		prompt_geo = Prompt.stand(cam, p, s2, size, k, screen, mg, player_node() if mode == "foot" else null)
+		pos = (prompt_geo.pos as Vector2).round()
 	else:
 		prompt_at = "fallback"
-		pos = Vector2((screen.x - size.x) * 0.5, base_y - size.y)
+		pos = Vector2((screen.x - size.x) * 0.5, base_y - size.y).round()
 	_prompt_base = pos
 	_apply("prompts", _prompt, pos)
 	_prompt.modulate.a *= hints.model.opacity()
