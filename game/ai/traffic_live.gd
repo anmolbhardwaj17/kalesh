@@ -62,6 +62,10 @@ static func problems(c: Dictionary, kinds: Dictionary) -> Array[String]:
 			out.append("clear_m < radius_m < drop_m does not hold")
 		if float(c.sight_m) > float(c.radius_m):
 			out.append("sight_m is past radius_m: nothing could be put down ahead of the player")
+	# (P2-1135) the junction order's wait cap, 0 or more
+	var jc: Variant = c.get("junction", {})
+	if not (jc is Dictionary) or not (jc.get("cap_s", 0.0) is float or jc.get("cap_s", 0.0) is int) or float(jc.get("cap_s", 0.0)) < 0.0:
+		out.append("junction.cap_s is not a number 0 or more")
 	var per: Dictionary = c.get("per_km", {})
 	if not per.has("default"):
 		out.append("per_km has no default")

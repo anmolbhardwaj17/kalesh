@@ -415,3 +415,204 @@ func test_split_path_is_reserved_whole() -> void:
 	t.ok(bare == 0, "a body never holds a path piece without a reservation naming it (%d ticks: %s)" % [bare, first_bare])
 	t.ok(grants.size() == 2 and room_bad == 0, "each grant takes both pieces and the exit room after the second (%s)" % [grants])
 	t.ok(bad == 0 and not is_inf(float(car.passed)) and not is_inf(float(tw.passed)), "both pass, invariants L and C every tick (%d broken; passed %.2f, %.2f s)" % [bad, float(car.passed), float(tw.passed)])
+
+
+## (P2-1135) A made four approach site far from the others: a main road north-south, two lanes each way (northbound
+## AN1 x -3.0 and AN2 x -6.6 on the west, Delhi drives on the left; southbound AS1 x 3.0 and AS2 x 6.6), crossing a
+## minor road one lane each way (eastbound AE z -2.5, westbound AW z 2.5); straight paths only, 24 m across the box,
+## approaches 40 m, exits 40 m. Classes main/minor on the pieces (traffic_jx_order.gd rank_of reads `cls`).
+func four_way(main_cls: String, minor_cls: String) -> RefCounted:
+	var o := SpaceTest.O + Vector3(7500, 0, 0)
+	var list := []
+	var cls := {}
+	for w: Array in [["N1", -3.0, -1.0], ["N2", -6.6, -1.0], ["S1", 3.0, 1.0], ["S2", 6.6, 1.0]]:
+		var id: String = w[0]
+		var x: float = w[1]
+		var d: float = w[2]
+		list.append(["A" + id, "lane", SpaceTest._line(o, Vector3(x, 0, 52.0 * -d), Vector3(x, 0, 12.0 * -d), 4), ["P" + id], []])
+		list.append(["P" + id, "path", SpaceTest._line(o, Vector3(x, 0, 12.0 * -d), Vector3(x, 0, 12.0 * d), 4), ["X" + id], ["A" + id]])
+		list.append(["X" + id, "lane", SpaceTest._line(o, Vector3(x, 0, 12.0 * d), Vector3(x, 0, 52.0 * d), 4), [], ["P" + id]])
+		for p: String in ["A", "P", "X"]:
+			cls[p + id] = main_cls
+	for w: Array in [["E", -2.5, 1.0], ["W", 2.5, -1.0]]:
+		var id: String = w[0]
+		var z: float = w[1]
+		var d: float = w[2]
+		list.append(["A" + id, "lane", SpaceTest._line(o, Vector3(52.0 * -d, 0, z), Vector3(12.0 * -d, 0, z), 4), ["P" + id], []])
+		list.append(["P" + id, "path", SpaceTest._line(o, Vector3(12.0 * -d, 0, z), Vector3(12.0 * d, 0, z), 4), ["X" + id], ["A" + id]])
+		list.append(["X" + id, "lane", SpaceTest._line(o, Vector3(12.0 * d, 0, z), Vector3(52.0 * d, 0, z), 4), [], ["P" + id]])
+		for p: String in ["A", "P", "X"]:
+			cls[p + id] = minor_cls
+	var lanes: RefCounted = SpaceTest.new()._made(list)
+	for id: String in cls:
+		lanes.piece(id).cls = cls[id]
+	Conf.build(lanes, ConfTest._all(lanes))
+	return lanes
+
+
+const MAIN_AP := ["AN1", "AN2", "AS1", "AS2"]
+const MINOR_AP := ["AE", "AW"]
+const FOUR_S := 120.0
+
+
+## One seed of the four approach site for FOUR_S seconds, steady arrivals on all six approach lanes (a main lane every
+## 2.6 s, a minor lane every 5 s, each +-20 % by the seed; a body waits at the lane's start while it is full), kinds
+## by the seed. `cap`: the junction's cap_s (0 is plain first come first served). `check`: W, L and C every tick.
+## {through (bodies past their path), grants, together (main grants while another main approach held a reservation),
+## mainGrants, minorWait (the longest a minor request waited, granted or still waiting), mainWait, w, lc, first}.
+func _four(lanes: RefCounted, seed: int, cap: float, check: bool) -> Dictionary:
+	var SL: GDScript = load("res://tests/test_traffic_safe_line.gd")
+	var rng := RandomNumberGenerator.new()
+	rng.seed = seed
+	var sp: RefCounted = Space.new(lanes)
+	var J: RefCounted = Junction.new(sp)
+	J.set("cap_s", cap)
+	var kinds := ["car", "auto", "two_wheeler", "bus", "car", "two_wheeler"]
+	var due := {}
+	for apr: String in MAIN_AP + MINOR_AP:
+		due[apr] = rng.randf_range(0.0, 2.0)
+	var cast := []
+	var next_id := 1
+	var asked := {}
+	var out := {"through": 0, "grants": 0, "together": 0, "mainGrants": 0, "minorWait": 0.0, "mainWait": 0.0, "w": 0, "lc": 0, "first": "", "arrived": 0}
+	var now := 0.0
+	while now < FOUR_S:
+		now += DT
+		for apr: String in due:
+			if now < float(due[apr]):
+				continue
+			var id := str(apr).substr(1)
+			var kind: String = kinds[rng.randi() % kinds.size()]
+			var size := SpaceTest._size(kind, next_id)
+			var k: Dictionary = Bodies.kind(kind)
+			var route := PackedStringArray(["A" + id, "P" + id, "X" + id])
+			var a := {"id": next_id, "kind": kind, "route": route, "hl": size[0], "hw": size[1], "u": float(size[0]) + 0.5,
+				"v": minf(float(k.get("speed", 10.0)), 8.0), "vmax": float(k.get("speed", 10.0)), "acc": float(k.get("accel", 2.0)),
+				"dec": float(k.get("brake", 5.0)), "line": float(lanes.piece("A" + id).length),
+				"end": float(lanes.piece("A" + id).length) + float(lanes.piece("P" + id).length), "gone": 0.0, "passed": INF, "in_at": INF}
+			if bool(sp.enter(a.id, a.route, a.u, a.hl, a.hw).ok):
+				cast.append(a)
+				next_id += 1
+				out.arrived = int(out.arrived) + 1
+				var h := 2.6 if apr in MAIN_AP else 5.0
+				due[apr] = now + h * rng.randf_range(0.8, 1.2)
+		for o: Variant in J.reqs:
+			asked[o] = float(J.reqs[o].t)
+		for g: Variant in _tick(J, cast, now):
+			out.grants = int(out.grants) + 1
+			var apr := str(J.held[g].approach) if J.held.has(g) else ""
+			var w := now - float(asked.get(g, now))
+			if apr in MAIN_AP:
+				out.mainGrants = int(out.mainGrants) + 1
+				out.mainWait = maxf(float(out.mainWait), w)
+				for h: Variant in J.held:
+					if not Space.same(h, g) and str(J.held[h].approach) in MAIN_AP and str(J.held[h].approach) != apr:
+						out.together = int(out.together) + 1
+						break
+			else:
+				out.minorWait = maxf(float(out.minorWait), w)
+			asked.erase(g)
+		if check:
+			var br: Array = SL.w_breaks(J)
+			var v: Array = sp.violations()
+			if not br.is_empty() or not v.is_empty():
+				out.w = int(out.w) + (1 if not br.is_empty() else 0)
+				out.lc = int(out.lc) + (1 if not v.is_empty() else 0)
+				if str(out.first) == "":
+					out.first = "t %.2f %s %s" % [now, br.slice(0, 1), v.slice(0, 1)]
+		for a: Dictionary in cast:
+			if not is_inf(float(a.passed)) and not a.has("n"):
+				a["n"] = true
+				out.through = int(out.through) + 1
+		cast = cast.filter(func(a: Dictionary) -> bool: return sp.bodies.has(a.id) or not a.has("n"))
+	for o: Variant in J.reqs:
+		if str(J.reqs[o].approach) in MINOR_AP:
+			out.minorWait = maxf(float(out.minorWait), now - float(J.reqs[o].t))
+	return out
+
+
+## (P2-1135) The pure parts of the order (traffic_jx_order.gd): ranks by class and lanes the same way, a `_link` and
+## an override, a request's place before and after the cap, cap 0 as plain time order, the sort, ring.json's cap.
+func test_rank_order_pure() -> void:
+	var Order: GDScript = load("res://ai/traffic_jx_order.gd")
+	var Live: GDScript = load("res://ai/traffic_live.gd")
+	var lanes: RefCounted = four_way("primary", "tertiary")
+	var J: RefCounted = Junction.new(Space.new(lanes))
+	var ln := [Order.lanes_beside(lanes, "AN1"), Order.lanes_beside(lanes, "AN2"), Order.lanes_beside(lanes, "AE"), Order.lanes_beside(lanes, "XN1")]
+	t.ok(ln == [2, 2, 1, 2], "lanes the same way beside an approach: two on the main road, one on the minor (opposite way left out) (%s)" % [ln])
+	var o := SpaceTest.O + Vector3(8000, 0, 0)
+	var strip: RefCounted = SpaceTest.new()._made([
+		["x:s9.1:0", "lane", SpaceTest._line(o, Vector3(0, 0, 50), Vector3.ZERO), [], []],
+		["x:s9.2:0", "lane", SpaceTest._line(o, Vector3(-3.5, 0, 50), Vector3(-3.5, 0, 0)), [], []],
+		["x:s9.3:0", "lane", SpaceTest._line(o, Vector3(4.0, 0, 0), Vector3(4.0, 0, 50)), [], []],
+		["x:s8.1:0", "lane", SpaceTest._line(o, Vector3(-7.0, 0, 50), Vector3(-7.0, 0, 0)), [], []]])
+	t.ok(Order.lanes_beside(strip, "x:s9.1:0") == 2 and Order.lanes_beside(strip, "x:s9.3:0") == 1, "a baked strip counts its own lanes going the same way, not another strip beside it (%d, %d)" % [Order.lanes_beside(strip, "x:s9.1:0"), Order.lanes_beside(strip, "x:s9.3:0")])
+	t.ok(Order.rank_of(J, "AN1") == 62 and Order.rank_of(J, "AE") == 41 and Order.rank_of(J, "") == 0, "rank: class times ten plus lanes (%d, %d)" % [Order.rank_of(J, "AN1"), Order.rank_of(J, "AE")])
+	lanes.piece("AW").cls = "primary_link"
+	J.forget()
+	t.ok(Order.rank_of(J, "AW") == 56, "a primary_link ranks five under a one lane primary (%d)" % Order.rank_of(J, "AW"))
+	J.rank_by = {"tertiary": 9}
+	J.forget()
+	t.ok(Order.rank_of(J, "AE") == 91, "ring.json rank overrides the class table (%d)" % Order.rank_of(J, "AE"))
+	J.rank_by = {}
+	J.forget()
+	J.now = 20.0
+	J._top["c"] = 62
+	var places := [Order.eff_of(J, "c", "AE", 10.0), Order.eff_of(J, "c", "AE", 8.0), Order.eff_of(J, "c", "AN1", 19.0)]
+	t.ok(places == [41, 62, 62], "a minor request keeps its rank for 12 s waited, then ranks top; a main one its own (%s)" % [places])
+	J.cap_s = 0.0
+	t.ok(Order.eff_of(J, "c", "AE", 20.0) == 62, "cap 0: every request ranks top, plain time order")
+	J.cap_s = 12.0
+	J.reqs = {1: {"t": 5.0}, 2: {"t": 9.0}, 3: {"t": 9.0}, 4: {"t": 1.0}}
+	J._eff = {1: 41, 2: 62, 3: 62, 4: 41}
+	var order := [4, 3, 1, 2]
+	order.sort_custom(Order.before.bind(J))
+	t.ok(order == [2, 3, 4, 1], "the sort: rank, then the earlier ask, then the lower id (%s)" % [order])
+	var c: Dictionary = (Live.cfg() as Dictionary).duplicate(true)
+	t.ok(float(c.get("junction", {}).get("cap_s", -1.0)) == 12.0, "ring.json junction cap_s is 12 s")
+	c.junction = {"cap_s": -1.0}
+	var bad: Array = Live.problems(c, Bodies.kinds())
+	t.ok(bad.has("junction.cap_s is not a number 0 or more"), "a negative cap is a ring.json problem (%s)" % [bad])
+
+
+## Acceptance 1 (P2-1135): on the four approach site (main primary, two lanes each way; minor tertiary) seeds 0 to 5,
+## the rule (cap 12 s) against plain first come first served (cap 0, the order before the rule): main road requests
+## that do not cross are granted together, no minor request waits longer than the cap plus 8 s, bodies through per
+## minute at least 1.3 times first come first served, and W, L and C hold every tick under the rule.
+func test_rank_runs_the_main_road_in_platoons() -> void:
+	var lanes: RefCounted = four_way("primary", "tertiary")
+	var cap := float((load("res://ai/traffic_junction.gd") as GDScript).get_script_constant_map().get("CAP_S", 12.0))
+	var ranks := {}
+	var J0: RefCounted = Junction.new(Space.new(lanes))
+	if ResourceLoader.exists("res://ai/traffic_jx_order.gd"):
+		var Order: GDScript = load("res://ai/traffic_jx_order.gd")
+		for apr: String in MAIN_AP + MINOR_AP:
+			ranks[apr] = Order.rank_of(J0, apr)
+	print("    four way: ranks %s (cap %.0f s; load %s)" % [ranks, cap, ConfTest._load()])
+	var ok_ratio := 0
+	var ok_wait := 0
+	var ok_together := 0
+	var ok_inv := 0
+	var t0 := Time.get_ticks_msec()
+	var ms := [0, 0]
+	for seed in 6:
+		var m0 := Time.get_ticks_msec()
+		var f := _four(lanes, seed, 0.0, false)
+		var m1 := Time.get_ticks_msec()
+		var r := _four(lanes, seed, cap, true)
+		ms = [int(ms[0]) + m1 - m0, int(ms[1]) + Time.get_ticks_msec() - m1]
+		var per_f := float(f.through) / (FOUR_S / 60.0)
+		var per_r := float(r.through) / (FOUR_S / 60.0)
+		var share := float(r.together) / maxf(1.0, float(r.mainGrants))
+		print("    seed %d: first come first served %.1f a minute (arrived %d, main grants %d, together %d, longest minor wait %.1f s, main %.1f s); by rank %.1f a minute (x%.2f; arrived %d, main grants %d, together %d = %.0f %%, longest minor wait %.1f s, main %.1f s); W broken %d ticks, L or C %d (%s)" % [
+			seed, per_f, int(f.arrived), int(f.mainGrants), int(f.together), float(f.minorWait), float(f.mainWait), per_r, per_r / maxf(0.1, per_f), int(r.arrived),
+			int(r.mainGrants), int(r.together), 100.0 * share, float(r.minorWait), float(r.mainWait), int(r.w), int(r.lc), r.first])
+		ok_ratio += 1 if per_r >= 1.3 * per_f else 0
+		ok_wait += 1 if float(r.minorWait) <= cap + 8.0 else 0
+		ok_together += 1 if share >= 0.5 and int(r.together) > int(f.together) else 0
+		ok_inv += 1 if int(r.w) == 0 and int(r.lc) == 0 else 0
+	print("    six seeds in %.1f s (first come first served %.1f s, by rank with the checks %.1f s)" % [(Time.get_ticks_msec() - t0) / 1000.0, ms[0] / 1000.0, ms[1] / 1000.0])
+	t.ok(ok_together == 6, "main road requests that do not cross are granted together: half or more of the main grants while another main approach holds one, more than first come first served (%d of 6 seeds)" % ok_together)
+	t.ok(ok_wait == 6, "no minor road request waits longer than the cap plus 8 s, %.0f s (%d of 6 seeds)" % [cap + 8.0, ok_wait])
+	t.ok(ok_ratio == 6, "bodies through per minute at least 1.3 times first come first served (%d of 6 seeds)" % ok_ratio)
+	t.ok(ok_inv == 6, "invariants W, L and C hold every tick by rank (%d of 6 seeds)" % ok_inv)

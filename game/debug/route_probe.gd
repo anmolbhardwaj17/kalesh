@@ -17,6 +17,7 @@ const SightProbe := preload("res://debug/sight_probe.gd")
 const Solid := preload("res://ai/traffic_solid.gd")
 const Habits := preload("res://ai/traffic_habits.gd")
 const Audit := preload("res://ai/traffic_audit.gd")
+const JxOrder := preload("res://ai/traffic_jx_order.gd")
 
 
 func hook(method: String, a: Array) -> Dictionary:
@@ -41,6 +42,12 @@ func hook(method: String, a: Array) -> Dictionary:
 				return {"ok": true, "result": city.traffic.info(false)}
 			"signals":
 				return {"ok": true, "result": city.traffic.signals.info()}
+			# (P2-1135) the space ring's junction order per approach (rank, asks, grants, waits); `of`: path id prefixes
+			"junctions":
+				var ls: Dictionary = city.traffic.opts.get("ls", {})
+				if not ls.has("jn"):
+					return {"ok": true, "result": {"on": false, "approaches": []}}
+				return {"ok": true, "result": {"on": true, "now": ls.jn.now, "capS": ls.jn.cap_s, "approaches": JxOrder.summary(ls.jn, o.get("of", []))}}
 			"life":
 				return {"ok": true, "result": LifeProbe.parked(city, str(o.get("zone", "pd01")), str(o.get("kind", "")))}
 			"view":

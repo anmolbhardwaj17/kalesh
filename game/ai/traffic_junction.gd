@@ -17,12 +17,15 @@
 ## it until the cleanup task. (P2-1127) A path baked as pieces with no lane between (jn249782337.0:0 then .0:1) is one
 ## path to the reservation: it runs on through every directly following path piece, all or nothing, its exit room on
 ## the first piece that is not a path (last_path), and stands while any piece of the run is on the route.
+## (P2-1135) Served by the rank of the approach's road class (traffic_jx_order.gd), then by time: a main road's platoon
+## goes together, a side road noses in when free; a request waiting cap_s ranks top (no starving; cap_s 0 is FCFS).
 ## Played by the ring on the ledger (traffic_space_ring.gd).
 extends RefCounted
 
 const Space := preload("res://ai/traffic_space.gd")
 const Conf := preload("res://ai/traffic_conflicts.gd")
 const Follow := preload("res://ai/traffic_follow.gd")
+const Order := preload("res://ai/traffic_jx_order.gd")
 
 ## Room a body keeps behind the one ahead on its exit lane (traffic_geo.gd GAP_M), metres.
 const GAP_M := 1.6
@@ -36,6 +39,8 @@ const BACK_N := 6
 const FOLLOW_TOL := 2.0
 ## (P2-1131) The lead mode of _clash for a follower behind a clearing leader: followed on its own pieces only.
 const ONE_PIECE := "one_piece"
+## (P2-1135) A request waiting this long is served with the top rank, in plain time order (s); ring.json junction.cap_s.
+const CAP_S := 12.0
 
 var sp: RefCounted
 var lanes: RefCounted
@@ -48,15 +53,25 @@ var reqs := {}
 ## owner -> {path, approach, cluster, t, follow}: the reservation a body holds, until its rear leaves the path; `follow`
 ## while it follows bodies granted before it and has not claimed all of it yet.
 var held := {}
-## Counts: asks, grants, early (granted ahead of an earlier waiting request), follow (granted as a follower), revoked (at a closing gate), serves and
-## the time they took (us).
+## Counts: asks, grants, early (ahead of an earlier waiting request), follow (as a follower), revoked, serves, serve_us.
 var stats := {"asks": 0, "grants": 0, "early": 0, "follow": 0, "revoked": 0, "serves": 0, "serve_us": 0}
 ## path id -> the junction it is in (the lowest path id of its cluster).
 var _cl := {}
 ## "piece|cluster|hw|hl" -> safe_s.
 var _safe := {}
-## (P2-1131) cluster -> [[t, owner, need]]: the requests left waiting at the last serve, with what each needs.
+## (P2-1131) cluster -> [[t, owner, need, eff]]: the requests left waiting at the last serve, with what each needs and
+## its rank in the order (eff, P2-1135).
 var _wn := {}
+## (P2-1135) cap_s (CAP_S; 0 is plain time order), rank_by (class -> rank over Order.RANK), now (the latest ask or
+## serve time), _rk approach -> {rank, cls, lanes}, _top cluster -> top rank waiting, _eff owner -> place, ap the
+## per approach counts (Order.summary).
+var cap_s := CAP_S
+var rank_by := {}
+var now := 0.0
+var _rk := {}
+var _top := {}
+var _eff := {}
+var ap := {}
 
 
 func _init(space: RefCounted) -> void:
@@ -93,6 +108,7 @@ func cluster(pid: String) -> String:
 func forget() -> void:
 	_cl.clear()
 	_safe.clear()
+	_rk.clear()
 
 
 ## Extends the body's claim to route metres `to_u` as Space.reach does, but never onto a junction path it holds no
@@ -104,6 +120,7 @@ func reach(owner: Variant, to_u: float, now: float) -> Dictionary:
 	if b.is_empty():
 		return {"ok": false, "why": "unknown"}
 	_tidy(owner, b)
+	self.now = maxf(self.now, now)
 	var route: PackedStringArray = b.route
 	var off: PackedFloat32Array = b.off
 	for k in route.size():
@@ -122,6 +139,7 @@ func reach(owner: Variant, to_u: float, now: float) -> Dictionary:
 		if q.is_empty() or str(q.path) != route[k]:
 			reqs[owner] = {"path": route[k], "approach": route[k - 1] if k > 0 else "", "cluster": cluster(route[k]), "t": now, "by": null, "why": ""}
 			stats.asks += 1
+			Order.count(self, reqs[owner], "asks")
 		r["wait"] = route[k]
 		r["line"] = line
 		return r
@@ -143,8 +161,11 @@ func _cap(o: Variant, b: Dictionary, k: int, line: float, t_me: float) -> float:
 	var off: PackedFloat32Array = b.off
 	var hw := float(b.hw)
 	var hl := float(b.hl)
+	# (P2-1135) earlier in the serve order: a higher rank, or the same rank and asked before
+	var e_me := Order.eff_of(self, cluster((b.route as PackedStringArray)[k]), route[k - 1] if k > 0 else "", t_me)
 	for w: Array in list:
-		if float(w[0]) >= t_me or Space.same(w[1], o):
+		var e_w := int(w[3])
+		if e_w < e_me or (e_w == e_me and float(w[0]) >= t_me) or Space.same(w[1], o):
 			continue
 		for i in range(k - 1, -1, -1):
 			if off[i + 1] <= float(b.front):
@@ -259,11 +280,14 @@ func _tidy(owner: Variant, b: Dictionary) -> void:
 				d[owner].paths = rest
 
 
-## Serves the waiting requests once (call it each step after the bodies have asked): per junction in order of (t, id),
-## a request at an open gate is granted when it needs nothing an earlier waiting request needs and the ledger grants
-## its claim through the path and its exit room (all or nothing). The owners granted, in order.
-func serve() -> Array:
+## Serves the waiting requests once (call it each step after the bodies have asked; `at` the time, else the latest a
+## body asked): per junction in order of (rank, t, id) (P2-1135: the rank of its approach, the top rank once it has
+## waited cap_s), a request at an open gate is granted when it needs nothing an earlier waiting request needs and the
+## ledger grants its claim through the path and its exit room (all or nothing). The owners granted, in order.
+func serve(at := -1.0) -> Array:
 	var t0 := Time.get_ticks_usec()
+	if at >= 0.0:
+		now = maxf(now, at)
 	var by_cl := {}
 	for o: Variant in reqs.keys():
 		var b: Dictionary = sp.bodies.get(o, {})
@@ -276,9 +300,18 @@ func serve() -> Array:
 		(by_cl[c] as Array).append(o)
 	var out := []
 	_wn.clear()
+	_top.clear()
+	_eff.clear()
 	for c: String in by_cl:
 		var list: Array = by_cl[c]
-		list.sort_custom(_before)
+		# (P2-1135) the top rank waiting, then each request's place: its rank, the top once it has waited cap_s
+		var top := -1
+		for o: Variant in list:
+			top = maxi(top, Order.rank_of(self, str(reqs[o].approach)))
+		_top[c] = top
+		for o: Variant in list:
+			_eff[o] = Order.eff_of(self, c, str(reqs[o].approach), float(reqs[o].t))
+		list.sort_custom(Order.before.bind(self))
 		var left: Array = []
 		_wn[c] = left
 		# [owner, need, lead]: first what the followers granted before still need (a later request may follow them)
@@ -315,7 +348,7 @@ func serve() -> Array:
 			# (P2-1112) from its claim's front: the stretch between its safe line and the path's start is needed too
 			var need: Array = sp.route_spans(b, float(b.front), end_u)
 			var own: Array = sp.route_spans(b, float(b.rear), float(b.front))
-			left.append([float(q.t), o, need])
+			left.append([float(q.t), o, need, int(_eff[o])])
 			var first: Variant = null
 			for w: Array in waiting:
 				# an earlier request whose need this body stands in cannot go before it: not held behind it by order (the
@@ -361,6 +394,7 @@ func serve() -> Array:
 			lead[o] = true
 			if fol:
 				waiting.append([o, _rest(o), ONE_PIECE if clr else true])
+			Order.count(self, q, "grants")
 			reqs.erase(o)
 			out.append(o)
 			stats.grants += 1
@@ -370,16 +404,6 @@ func serve() -> Array:
 	stats.serves += 1
 	stats.serve_us += Time.get_ticks_usec() - t0
 	return out
-
-
-func _before(a: Variant, b: Variant) -> bool:
-	var ta := float(reqs[a].t)
-	var tb := float(reqs[b].t)
-	if ta != tb:
-		return ta < tb
-	if typeof(a) == TYPE_INT and typeof(b) == TYPE_INT:
-		return int(a) < int(b)
-	return str(a) < str(b)
 
 
 ## The route metre a reservation of the path at route index k reaches: the path's end plus the body's whole length
