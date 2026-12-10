@@ -148,7 +148,7 @@ func test_save_pair() -> void:
 		"the counts come back from the file (%s)" % [s2.data.shared.get("hints")])
 
 
-## The view at 1920x1080 with a fake driven vehicle: the stack above the speed, no overlap, one backing behind both.
+## The view at 1920x1080 with a fake driven vehicle: the stack above the speed, no overlap, one region round both.
 func test_view_vehicle_stack() -> void:
 	var root := tree.root
 	var old_size := root.size
@@ -175,7 +175,8 @@ func test_view_vehicle_stack() -> void:
 	t.ok(str(hud.mode) == "vehicle" and int(hi.value.lines) == 3 and bool(hi.visible), "3 vehicle lines show (%s, %s)" % [hud.mode, hi])
 	t.ok(not hr.intersects(sr) and hr.end.y <= sr.position.y, "the stack sits above the speed, 0 px overlap (%s, %s)" % [hr, sr])
 	var br: Rect2 = hud.hints.back_rect
-	t.ok(hud.hints.backing.visible and br.grow(0.5).encloses(sr) and br.position.y <= hr.position.y + 0.5, "one backing behind both (%s, speed %s)" % [br, sr])
+	# P2-1124: no backing is drawn (GTA VI shows none); back_rect is the region of both
+	t.ok(hud.hints.panels() == 0 and br.grow(0.5).encloses(sr) and br.position.y <= hr.position.y + 0.5, "one region holds both, no panel drawn (%s, speed %s)" % [br, sr])
 	var g: Dictionary = hud.groups_info()
 	t.ok(str(g.hints.at) == "bottom_right" and bool(g.hints.visible), "the hint group is bottom right (%s)" % [g.hints])
 	hud.hints.model.set_visibility(3)

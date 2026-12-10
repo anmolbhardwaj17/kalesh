@@ -42,6 +42,18 @@ const STYLES := {
 	"readout": {"font": "caption", "weight": 600, "px": 21, "upper": false, "spacing": 0, "colour": "text"},
 	"numerals": {"font": "numerals", "weight": 0, "px": 46, "upper": false, "spacing": 2, "colour": "text"},
 	"numerals_dim": {"font": "numerals", "weight": 0, "px": 46, "upper": false, "spacing": 2, "colour": "dim"},
+	# P2-1124, the other text groups: white capitals over a group (tracker and banner titles, the vitals, units; dim grey
+	# read muddy on bright sky), the tracker goal at about the caption's size, the goal banner, the numerals of the timer,
+	# money and speed, the hint words and their Hindi word (white since the reader: dim grey was unreadable by day). Text
+	# over the sky and lamp posts (tracker, timer, banner, hints) takes the caption halo (reader 2026-12-11).
+	"title": {"font": "prompt", "weight": 500, "px": 19, "upper": true, "spacing": 1, "colour": "text", "halo": "caption"},
+	"goal": {"font": "caption", "weight": 600, "px": 24, "upper": false, "spacing": 0, "colour": "text", "halo": "caption"},
+	"banner": {"font": "caption", "weight": 600, "px": 32, "upper": false, "spacing": 0, "colour": "text", "halo": "caption"},
+	"timer": {"font": "numerals", "weight": 0, "px": 30, "upper": false, "spacing": 1, "colour": "text", "halo": "caption"},
+	"money": {"font": "numerals", "weight": 0, "px": 30, "upper": false, "spacing": 1, "colour": "text"},
+	"speed": {"font": "numerals", "weight": 0, "px": 44, "upper": false, "spacing": 1, "colour": "text"},
+	"hint": {"font": "caption", "weight": 600, "px": 19, "upper": false, "spacing": 0, "colour": "text", "halo": "caption"},
+	"hint_dim": {"font": "caption", "weight": 500, "px": 17, "upper": false, "spacing": 0, "colour": "text", "halo": "caption"},
 }
 ## Every icon id (a file ICON_DIR/<id>.svg).
 const ICONS := [

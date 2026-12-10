@@ -1,10 +1,10 @@
-## Builds the grey HUD's nodes for the autoload Hud `h` (hud.gd; split from it in P2-1099): the root, the usable dots,
-## the minimap slot, the banner, tracker, timer, money, prompt, vitals and speed panels, all hidden until the motion
-## module draws them.
+## Builds the HUD's nodes for the autoload Hud `h` (hud.gd; split from it in P2-1099): the root, the usable dots, the
+## minimap slot, the banner, tracker, timer, money, prompt, vitals and speed groups, all hidden until the motion module
+## draws them. P2-1124: no group has a panel (StyleBoxEmpty); hud_text.gd styles the words with the look kit.
 extends RefCounted
 
 const Minimap := preload("res://ui/hud/minimap.gd")
-const BG := Color(0.1, 0.11, 0.12, 0.74)
+const Text := preload("res://ui/hud/hud_text.gd")
 const INK := Color(0.95, 0.95, 0.92)
 const DIM := Color(0.78, 0.78, 0.75)
 const BAR := Color(0.86, 0.86, 0.82)
@@ -54,8 +54,6 @@ static func build(h: CanvasLayer) -> void:
 	h._money = _panel(h, "Money")
 	h._money_label = _label(h._money, INK)
 	h._prompt = _panel(h, "Prompt")
-	# the world prompt has no panel (P2-1118): rings and words on the world with a soft shadow only
-	h._prompt.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
 	var pb := _vbox(h._prompt)
 	h._prompt_rows = VBoxContainer.new()
 	h._prompt_rows.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -67,7 +65,9 @@ static func build(h: CanvasLayer) -> void:
 	h._vitals.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	h._root.add_child(h._vitals)
 	h._vitals_panel = ColorRect.new()
-	h._vitals_panel.color = BG
+	# no panel behind the vitals since P2-1124 (kept hidden, so hud('info').look counts 0)
+	h._vitals_panel.color = Color(0, 0, 0, 0)
+	h._vitals_panel.visible = false
 	h._vitals_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	h._vitals.add_child(h._vitals_panel)
 	h._vitals_label = _label(h._vitals, DIM)
@@ -78,8 +78,6 @@ static func build(h: CanvasLayer) -> void:
 	h._vitals_fill.color = BAR
 	h._vitals.add_child(h._vitals_fill)
 	h._speed = _panel(h, "Speed")
-	# the speed draws on the shared dark backing of the hint stack (hud_hints.gd), not on its own panel
-	(h._speed.get_theme_stylebox("panel") as StyleBoxFlat).bg_color = Color(0, 0, 0, 0)
 	var sb := HBoxContainer.new()
 	sb.add_theme_constant_override("separation", 8)
 	sb.alignment = BoxContainer.ALIGNMENT_END
@@ -89,16 +87,24 @@ static func build(h: CanvasLayer) -> void:
 	h._speed_unit.size_flags_vertical = Control.SIZE_SHRINK_END
 	for c: Control in [h._banner, h._tracker, h._timer, h._money, h._prompt, h._vitals, h._speed]:
 		c.visible = false
+	var names := {"BannerTitle": h._banner_title, "BannerGoal": h._banner_goal, "TrackerTitle": h._tracker_title,
+		"TrackerGoal": h._tracker_goal, "TimerLabel": h._timer_label, "MoneyLabel": h._money_label, "VitalsLabel": h._vitals_label,
+		"SpeedNum": h._speed_num, "SpeedUnit": h._speed_unit, "PromptName": h._prompt_name}
+	for n: String in names:
+		(names[n] as Label).name = n
+	# every text group in its kit style from the start (hud_text.gd restyles on a scale change)
+	var styles := {"BannerTitle": "title", "BannerGoal": "banner", "TrackerTitle": "title", "TrackerGoal": "goal",
+		"TimerLabel": "timer", "MoneyLabel": "money", "VitalsLabel": "title", "SpeedNum": "speed", "SpeedUnit": "title"}
+	for n: String in styles:
+		Text.use(names[n] as Label, str(styles[n]), 1.0)
 
 
 static func _panel(h: CanvasLayer, n: String) -> PanelContainer:
 	var p := PanelContainer.new()
 	p.name = n
 	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var st := StyleBoxFlat.new()
-	st.bg_color = BG
-	st.set_corner_radius_all(8)
-	p.add_theme_stylebox_override("panel", st)
+	# no panel (P2-1124, the owner's GTA VI images): the words sit on the world with the kit's soft shadow
+	p.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
 	h._root.add_child(p)
 	return p
 

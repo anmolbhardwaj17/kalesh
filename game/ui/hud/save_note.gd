@@ -1,8 +1,11 @@
-## The grey "Saved" note (P2-1064): a small panel in the bottom right corner for SHOW_S after each save or autosave,
-## with the reason in plain words. Grey on purpose (GAMEPLAY_TRACK.md: the look pass is
-## refine work). In the group "hud", so the debug hook hud(false) hides it. Made by the SaveGame autoload on its first
-## write; it never takes input.
+## The "Saved" note (P2-1064): bottom right for SHOW_S after each save or autosave, with the reason in plain words.
+## P2-1124 (owner direction 2026-12-10, closes R-037): no panel; "SAVED" in the look kit's label capitals and the reason
+## under it dim (hud_style.gd), white with the soft shadow on the world. In the group "hud", so the debug hook hud(false)
+## hides it. Made by the SaveGame autoload on its first write; it never takes input.
 extends CanvasLayer
+
+const Style := preload("res://ui/hud/hud_style.gd")
+const Text := preload("res://ui/hud/hud_text.gd")
 
 const SHOW_S := 3.0
 const FADE_S := 0.5
@@ -17,6 +20,7 @@ var text := ""
 var _panel: PanelContainer
 var _title: Label
 var _sub: Label
+var _k := -1.0
 
 
 ## A pure helper: the second line for a write kind and reason.
@@ -34,22 +38,18 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	add_to_group("hud")
 	_panel = PanelContainer.new()
-	var st := StyleBoxFlat.new()
-	st.bg_color = Color(0.11, 0.12, 0.13, 0.78)
-	st.set_corner_radius_all(6)
-	st.content_margin_left = 14
-	st.content_margin_right = 14
-	st.content_margin_top = 8
-	st.content_margin_bottom = 8
-	_panel.add_theme_stylebox_override("panel", st)
+	_panel.name = "SavedNote"
+	_panel.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
 	_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var box := VBoxContainer.new()
 	box.add_theme_constant_override("separation", 0)
 	_title = Label.new()
+	_title.name = "Title"
 	_title.text = "SAVED"
-	_title.add_theme_color_override("font_color", Color(0.93, 0.93, 0.9))
+	_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	_sub = Label.new()
-	_sub.add_theme_color_override("font_color", Color(0.72, 0.72, 0.7))
+	_sub.name = "Reason"
+	_sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	box.add_child(_title)
 	box.add_child(_sub)
 	_panel.add_child(box)
@@ -78,12 +78,14 @@ func _process(delta: float) -> void:
 		_panel.visible = false
 
 
-## Bottom right, 24 px in at 1080 p, sized with the window height.
+## Bottom right, 24 px in at 1080 p, sized with the window height; the kit's styles once per scale.
 func _layout() -> void:
 	var vs := get_viewport().get_visible_rect().size
 	var k := maxf(0.6, vs.y / 1080.0)
-	_title.add_theme_font_size_override("font_size", int(22 * k))
-	_sub.add_theme_font_size_override("font_size", int(15 * k))
+	if _k != k:
+		_k = k
+		Style.apply(_title, "label", k)
+		Style.apply(_sub, "title", k)
 	var size := _panel.get_combined_minimum_size()
 	_panel.size = size
 	_panel.position = Vector2(vs.x - size.x - 24.0 * k, vs.y - size.y - 24.0 * k)
@@ -91,3 +93,8 @@ func _layout() -> void:
 
 func info() -> Dictionary:
 	return {"shown": _panel != null and _panel.visible, "left": snappedf(left, 0.01), "text": text}
+
+
+## The look read (hud('info').look.groups.saved): no panel, its two labels, shown now.
+func look() -> Dictionary:
+	return {"panels": Text.panels_of(_panel), "labels": [_title, _sub], "shown": _panel != null and _panel.visible}
