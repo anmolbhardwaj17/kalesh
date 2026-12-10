@@ -2499,7 +2499,27 @@
       "msg": "mmxgtlcyr",
       "text": "Traffic foundation redesign (owner 2026-12-10). Stop patching overlaps and dead locks one hole at a time (P2-1085, 1093, 1094, 1095, 1096, 1097 chain). Design one space ownership model for the live ring and zones: junction path reservation before entry, lane occupancy by real drawn size from one size source, spawn through the same model, dead lock detection and breaking built in, overlap impossible by construction. Write the design doc, then foundation tasks (one system per task) that replace the guard patches; re-scope or cut P2-1095 (keep its real-size spawn idea), P2-1096, P2-1097, P2-1086 behind it.",
       "at": "2026-12-10T00:29:54.355Z",
-      "status": "open"
+      "status": "done",
+      "done": {
+        "at": "2026-12-10T00:40:51.048Z",
+        "by": "planner",
+        "note": "Design harness/design/TRAFFIC_FOUNDATION.md (one space ledger: one size per body, spans per piece, conflict table, junction reservation before entry, lane change and spawn as claims, foreign spans, wait-for graph with one breaking rule, clean lane graph). New world lane tasks in order: P2-1097 (kept, F1), P2-1104 to P2-1113, then P2-1086, P2-1114 at priority 3. Skipped P2-1095 (to P2-1104, P2-1110) and P2-1096 (to P2-1108, P2-1109, P2-1112). P2-1086 and P2-961 now wait for P2-1112. decisions.md and DEFERRED.md entries of 2026-12-10.",
+        "tasks": [
+          "P2-1097",
+          "P2-1104",
+          "P2-1105",
+          "P2-1106",
+          "P2-1107",
+          "P2-1108",
+          "P2-1109",
+          "P2-1110",
+          "P2-1111",
+          "P2-1112",
+          "P2-1113",
+          "P2-1114",
+          "P2-1086"
+        ]
+      }
     }
   ]
 }

@@ -3420,3 +3420,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-10 06:09 [P2-1086] deps now: P2-1085, P2-1094, P2-1112
 - 2026-12-10 06:09 [P2-961] deps now: P2-958, P2-1112
 - 2026-12-10 06:09 order set: P2-1097, P2-1104, P2-1105, P2-1106, P2-1107, P2-1108, P2-1109, P2-1110, P2-1111, P2-1112, P2-1113, P2-1086
+- 2026-12-10 06:10 replan RP-192 done: Design harness/design/TRAFFIC_FOUNDATION.md (one space ledger: one size per body, spans per piece, conflict table, junction reservation before entry, lane change and spawn as claims, foreign spans, wait-for graph with one breaking rule, clean lane graph). New world lane tasks in order: P2-1097 (kept, F1), P2-1104 to P2-1113, then P2-1086, P2-1114 at priority 3. Skipped P2-1095 (to P2-1104, P2-1110) and P2-1096 (to P2-1108, P2-1109, P2-1112). P2-1086 and P2-961 now wait for P2-1112. decisions.md and DEFERRED.md entries of 2026-12-10.
