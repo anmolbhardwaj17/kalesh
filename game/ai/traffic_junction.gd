@@ -1,0 +1,284 @@
+## (P2-1107, harness/design/TRAFFIC_FOUNDATION.md 3.5) Junction paths are reserved before entry, on the space ledger
+## (traffic_space.gd). A body whose claim would cross a lane end into a junction path (a piece of kind "path") stops its
+## claim at that line and asks once for one reservation: the whole path (so every conflict stretch on it, by invariant C
+## of the ledger) and room on the exit for its whole length plus GAP_M. All or nothing: it never rolls onto the path
+## without it. Per junction (the paths linked by conflicts) the requests are served first come first served by when the
+## body first asked (its front in its stop zone: its stopping distance short of the line), then by id; a later request is
+## granted early only when it needs nothing an earlier waiting request needs (two movements that do not cross run
+## together). A waiting body holds nothing in the junction and a body inside holds its exit room, so no loop of waits
+## forms inside a junction. The same-way follow (traffic_follow.gd): a request whose path is free but for bodies granted
+## before it that are ahead on its lane or along a shallow pair (under about 30 degrees) is granted as their follower:
+## its claim runs on behind them as they go (Space.reach_most), and what it still needs is kept from later requests as
+## an earlier request's. Its exit room is never followed: it must be free. Steeper crossings stay whole-stretch. The path goes back as the body's rear leaves it (the ledger's release). A gate per approach
+## lane, gate(approach, open), holds its requests while closed and takes back the reservations of bodies still short of
+## the line; nothing sets it yet (P2-961 ring signals will). Replaces traffic_way.gd for the new ring; the old ring keeps
+## it until the cleanup task. Pure: nothing in play calls it yet.
+extends RefCounted
+
+const Space := preload("res://ai/traffic_space.gd")
+const Conf := preload("res://ai/traffic_conflicts.gd")
+const Follow := preload("res://ai/traffic_follow.gd")
+
+## Room a body keeps behind the one ahead on its exit lane (traffic_geo.gd GAP_M), metres.
+const GAP_M := 1.6
+## Two needs that start this near level along a shallow pair are a follow of the one granted first, metres.
+const FOLLOW_TOL := 2.0
+
+var sp: RefCounted
+var lanes: RefCounted
+## approach lane id -> false: a closed gate (an approach not listed is open).
+var gates := {}
+## owner -> {path, approach, cluster, t, by, why}: a body waiting at the line of a junction path. `by` names what it
+## waits on: an earlier request (why "order"), an owner in the ledger ("L", "C", "foreign"), its gate ("gate") or
+## nothing ("exit": its route has no piece after the path yet).
+var reqs := {}
+## owner -> {path, approach, cluster, t, follow}: the reservation a body holds, until its rear leaves the path; `follow`
+## while it follows bodies granted before it and has not claimed all of it yet.
+var held := {}
+## Counts: asks, grants, early (granted ahead of an earlier waiting request), follow (granted as a follower), revoked (at a closing gate), serves and
+## the time they took (us).
+var stats := {"asks": 0, "grants": 0, "early": 0, "follow": 0, "revoked": 0, "serves": 0, "serve_us": 0}
+## path id -> the junction it is in (the lowest path id of its cluster).
+var _cl := {}
+
+
+func _init(space: RefCounted) -> void:
+	sp = space
+	lanes = space.lanes
+
+
+static func is_path(P: Dictionary) -> bool:
+	return str(P.get("kind", "")) == "path"
+
+
+## The junction of path `pid`: the cluster of paths linked to it by conflicts, named by its lowest id (cached; forget()
+## after the conflict table of a tile is built again).
+func cluster(pid: String) -> String:
+	if _cl.has(pid):
+		return _cl[pid]
+	var seen := {pid: true}
+	var todo: Array = [pid]
+	var low := pid
+	while not todo.is_empty():
+		var x: String = todo.pop_back()
+		if x < low:
+			low = x
+		for c: Dictionary in Conf.of(lanes.piece(x)):
+			var q := str(c.q)
+			if not seen.has(q) and is_path(lanes.piece(q)):
+				seen[q] = true
+				todo.append(q)
+	for x: String in seen:
+		_cl[x] = low
+	return low
+
+
+func forget() -> void:
+	_cl.clear()
+
+
+## Extends the body's claim to route metres `to_u` as Space.reach does, but never onto a junction path it holds no
+## reservation for: the claim stops at the path's start and the body asks for it (its place in the queue is `now`
+## the first time it asks for that path). The ledger's result, with `wait` (the path) while it waits at a line.
+func reach(owner: Variant, to_u: float, now: float) -> Dictionary:
+	var b: Dictionary = sp.bodies.get(owner, {})
+	if b.is_empty():
+		return {"ok": false, "why": "unknown"}
+	_tidy(owner, b)
+	var route: PackedStringArray = b.route
+	var off: PackedFloat32Array = b.off
+	for k in route.size():
+		if off[k] >= to_u:
+			break
+		# a path whose start is already behind its front is its own (held, or it was put down on it)
+		if off[k] < float(b.front) - 1e-4 or not is_path(lanes.piece(route[k])) or str(held.get(owner, {}).get("path", "")) == route[k]:
+			continue
+		var r: Dictionary = sp.reach(owner, off[k])
+		var q: Dictionary = reqs.get(owner, {})
+		if q.is_empty() or str(q.path) != route[k]:
+			reqs[owner] = {"path": route[k], "approach": route[k - 1] if k > 0 else "", "cluster": cluster(route[k]), "t": now, "by": null, "why": ""}
+			stats.asks += 1
+		r["wait"] = route[k]
+		return r
+	return sp.reach_most(owner, to_u) if bool(held.get(owner, {}).get("follow", false)) else sp.reach(owner, to_u)
+
+
+## Drops a request or reservation whose path is no longer on the body's route (its rear has left it, or it chose again).
+func _tidy(owner: Variant, b: Dictionary) -> void:
+	for d: Dictionary in [held, reqs]:
+		if d.has(owner) and not ((b.route as PackedStringArray).has(str(d[owner].path))):
+			d.erase(owner)
+
+
+## Serves the waiting requests once (call it each step after the bodies have asked): per junction in order of (t, id),
+## a request at an open gate is granted when it needs nothing an earlier waiting request needs and the ledger grants
+## its claim through the path and its exit room (all or nothing). The owners granted, in order.
+func serve() -> Array:
+	var t0 := Time.get_ticks_usec()
+	var by_cl := {}
+	for o: Variant in reqs.keys():
+		var b: Dictionary = sp.bodies.get(o, {})
+		if b.is_empty():
+			reqs.erase(o)
+			continue
+		var c := str(reqs[o].cluster)
+		if not by_cl.has(c):
+			by_cl[c] = []
+		(by_cl[c] as Array).append(o)
+	var out := []
+	for c: String in by_cl:
+		var list: Array = by_cl[c]
+		list.sort_custom(_before)
+		# [owner, need, lead]: first what the followers granted before still need (a later request may follow them)
+		var waiting: Array = []
+		var lead := {}
+		for h: Variant in held:
+			if str(held[h].cluster) == c:
+				lead[h] = true
+				if bool(held[h].follow):
+					var need := _rest(h)
+					if need.is_empty():
+						held[h].follow = false
+					else:
+						waiting.append([h, need, true])
+		for o: Variant in list:
+			var q: Dictionary = reqs[o]
+			var b: Dictionary = sp.bodies[o]
+			if gates.has(str(q.approach)):
+				q.by = q.approach
+				q.why = "gate"
+				continue
+			var k := (b.route as PackedStringArray).find(str(q.path))
+			var end_u := _end_u(b, k)
+			if k < 0 or k >= (b.route as PackedStringArray).size() - 1:
+				q.by = null
+				q.why = "exit"
+				continue
+			var need: Array = sp.route_spans(b, maxf(float(b.front), (b.off as PackedFloat32Array)[k]), end_u)
+			var first: Variant = null
+			for w: Array in waiting:
+				if _clash(need, w[1], w[2]):
+					first = w[0]
+					break
+			if first != null:
+				q.by = first
+				q.why = "order"
+				waiting.append([o, need, false])
+				continue
+			var r: Dictionary = sp.reach(o, end_u)
+			var fol := false
+			if not bool(r.ok):
+				# free but for leaders granted before it, ahead on its way in and path; its exit room free outright
+				var hw := float(b.hw)
+				var u_line: float = (b.off as PackedFloat32Array)[k + 1]
+				fol = not lead.is_empty() and not sp.blocker(o, sp.route_spans(b, float(b.front), u_line), hw, lead).has("by") \
+					and not sp.blocker(o, sp.route_spans(b, maxf(float(b.front), u_line), end_u), hw).has("by")
+				if not fol:
+					q.by = r.get("by")
+					q.why = str(r.get("why", ""))
+					waiting.append([o, need, false])
+					continue
+				sp.reach_most(o, end_u)
+				stats.follow += 1
+			held[o] = {"path": q.path, "approach": q.approach, "cluster": q.cluster, "t": q.t, "follow": fol}
+			lead[o] = true
+			if fol:
+				waiting.append([o, _rest(o), true])
+			reqs.erase(o)
+			out.append(o)
+			stats.grants += 1
+			if not waiting.is_empty():
+				stats.early += 1
+	stats.serves += 1
+	stats.serve_us += Time.get_ticks_usec() - t0
+	return out
+
+
+func _before(a: Variant, b: Variant) -> bool:
+	var ta := float(reqs[a].t)
+	var tb := float(reqs[b].t)
+	if ta != tb:
+		return ta < tb
+	if typeof(a) == TYPE_INT and typeof(b) == TYPE_INT:
+		return int(a) < int(b)
+	return str(a) < str(b)
+
+
+## The route metre a reservation of the path at route index k reaches: the path's end plus the body's whole length
+## (its body span) and GAP_M on the pieces after it, the route's end at most.
+func _end_u(b: Dictionary, k: int) -> float:
+	var off: PackedFloat32Array = b.off
+	if k < 0:
+		return float(b.front)
+	return minf(off[k + 1] + 2.0 * (float(b.hl) + Space.E_M) + GAP_M, off[(b.route as PackedStringArray).size()])
+
+
+## What a held follower still needs: its route from its claim's front to its reservation's end ([] when claimed).
+func _rest(o: Variant) -> Array:
+	var b: Dictionary = sp.bodies.get(o, {})
+	var k := (b.get("route", PackedStringArray()) as PackedStringArray).find(str(held[o].path))
+	var end_u := _end_u(b, k) if k >= 0 and k < (b.route as PackedStringArray).size() - 1 else -INF
+	return sp.route_spans(b, float(b.front), end_u) if end_u > float(b.front) + 1e-3 else []
+
+
+## True when two needs ([[piece, s0, s1, file]]) share a stretch: the same piece where they meet, or two stretches of
+## one conflict pair. With `lead` (nb is what a follower granted earlier still needs) a share where nb starts ahead of
+## na (on one piece, or along a shallow pair, FOLLOW_TOL to spare) is a follow, not a clash.
+func _clash(na: Array, nb: Array, lead := false) -> bool:
+	for ra: Array in na:
+		var pa := str(ra[0])
+		var cf: Array = Conf.of(lanes.piece(pa))
+		for rb: Array in nb:
+			var pb := str(rb[0])
+			if pa == pb:
+				if float(ra[1]) < float(rb[2]) and float(rb[1]) < float(ra[2]) and not (lead and float(rb[1]) >= float(ra[1]) - FOLLOW_TOL):
+					return true
+				continue
+			for x: Dictionary in cf:
+				if str(x.q) == pb and float(x.s0) < float(ra[2]) and float(x.s1) > float(ra[1]) and float(x.q0) < float(rb[2]) and float(x.q1) > float(rb[1]):
+					var fw: Dictionary = sp.follow_of(pa, x) if lead else {}
+					if fw.is_empty() or Follow.along(lanes.piece(pb), maxf(float(rb[1]), float(x.q0)), fw.u) < Follow.along(lanes.piece(pa), maxf(float(ra[1]), float(x.s0)), fw.u) - FOLLOW_TOL:
+						return true
+	return false
+
+
+## Opens or closes the gate of approach lane `approach` (a red signal is a closed gate). Closing holds the requests
+## from it and takes back the reservations from it of bodies whose body span is still `keep` metres or more short of
+## the path's start (a body nearer than that, or on the path, goes on): their claim is cut back to the line and they
+## ask again in their old place. The owners whose reservation was taken back.
+func gate(approach: String, open: bool, keep := 0.0) -> Array:
+	if open:
+		gates.erase(approach)
+		return []
+	gates[approach] = false
+	var out := []
+	for o: Variant in held.keys():
+		var h: Dictionary = held[o]
+		var b: Dictionary = sp.bodies.get(o, {})
+		if str(h.approach) != approach or b.is_empty():
+			continue
+		var k := (b.route as PackedStringArray).find(str(h.path))
+		if k < 0:
+			continue
+		var line: float = (b.off as PackedFloat32Array)[k]
+		if float(b.u) + float(b.hl) + Space.E_M > line - keep:
+			continue
+		sp.cut(o, line)
+		reqs[o] = {"path": h.path, "approach": h.approach, "cluster": h.cluster, "t": h.t, "by": approach, "why": "gate"}
+		held.erase(o)
+		out.append(o)
+		stats.revoked += 1
+	return out
+
+
+## What a waiting body waits on: {by, why} of its request, {} when it waits at no line.
+func waits(owner: Variant) -> Dictionary:
+	var q: Dictionary = reqs.get(owner, {})
+	return {} if q.is_empty() else {"by": q.by, "why": q.why, "path": q.path}
+
+
+## A body leaving the ring: its request, its reservation and everything it holds in the ledger.
+func leave(owner: Variant) -> void:
+	reqs.erase(owner)
+	held.erase(owner)
+	sp.drop(owner)
