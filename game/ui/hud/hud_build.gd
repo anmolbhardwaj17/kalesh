@@ -18,8 +18,9 @@ class DotLayer extends Control:
 	var colour := Color(0.96, 0.96, 0.92, 0.95)
 
 	func _draw() -> void:
+		# a dark outline, so the dot reads against the sky as well as on dark walls (closes R-052)
 		for p in pts:
-			draw_circle(p, r + 1.5, Color(0, 0, 0, 0.45))
+			draw_circle(p, r + maxf(2.0, r * 0.45), Color(0.04, 0.04, 0.05, 0.9))
 			draw_circle(p, r, colour)
 
 
@@ -74,6 +75,8 @@ static func build(h: CanvasLayer) -> void:
 	h._vitals_fill.color = BAR
 	h._vitals.add_child(h._vitals_fill)
 	h._speed = _panel(h, "Speed")
+	# the speed draws on the shared dark backing of the hint stack (hud_hints.gd), not on its own panel
+	(h._speed.get_theme_stylebox("panel") as StyleBoxFlat).bg_color = Color(0, 0, 0, 0)
 	var sb := HBoxContainer.new()
 	sb.add_theme_constant_override("separation", 8)
 	sb.alignment = BoxContainer.ALIGNMENT_END

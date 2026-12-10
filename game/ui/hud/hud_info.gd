@@ -20,17 +20,20 @@ static func info(h: CanvasLayer) -> Dictionary:
 			"leftS": snappedf(h.model.money_left, 0.01)}),
 		"prompt": _el(h._prompt, _prompt_text(h), {"target": str(h.usables.prompt.get("name", "")), "id": str(h.usables.prompt.get("id", "")),
 			"distM": h.usables.prompt.get("dist"), "verbs": (h.usables.prompt.get("verbs", []) as Array).map(func(v: Dictionary) -> String: return str(v.verb)),
-			"at": h.prompt_at}),
+			"at": h.prompt_at, "opacity": snappedf(h._prompt.modulate.a if h._prompt.visible else 0.0, 0.001),
+			"opacityScale": snappedf(h.hints.model.opacity(), 0.001)}),
 		"dots": {"visible": h._dots.is_visible_in_tree() and h._dots.pts.size() > 0, "text": "", "value": h._dots.pts.size(),
+			"opacity": snappedf(h._dots.modulate.a, 0.001), "outline": true,
 			"items": (h.usables.dots as Array).map(func(i: Dictionary) -> Dictionary: return {"id": i.id, "name": i.name, "distM": i.dist})},
 		"health": _el(h._vitals, h._vitals_label.text, {"ratio": snappedf(h.model.health, 0.001), "calmS": snappedf(h.model.calm_t, 0.01),
 			"source": h._health_source}),
 		"speed": _el(h._speed, h._speed_num.text, h.kmh_now),
 		"minimap": h.minimap.info(_font_px),
+		"hints": h.hints.info(),
 	}
 	var panels: Array = []
 	var texts: Array = []
-	for key in ["banner", "tracker", "timer", "money", "health", "speed"]:
+	for key in ["banner", "tracker", "timer", "money", "health", "speed", "hints"]:
 		if els[key].visible:
 			panels.append(_rect_of(els[key].rect))
 	var with_slot := panels.duplicate()
@@ -53,7 +56,7 @@ static func info(h: CanvasLayer) -> Dictionary:
 		"motion": {"pops": h.motion.pops, "maxStep": snappedf(h.motion.max_step, 0.001), "reduced": h.motion.reduced,
 			"enterMs": roundi(h.motion.enter_s * 1000.0), "exitMs": roundi(h.motion.exit_s * 1000.0), "wakeMs": roundi(h.motion.wake_s * 1000.0),
 			"slidePx": h.motion.slide_px, "queueMs": roundi(h.motion.queue_s * 1000.0), "configErrors": h.config_errors},
-		"visibleGroups": h.motion.visible_names(),
+		"visibleGroups": visible_names(h),
 		"centreThird": _rect_arr(Model.centre_third(h.screen)),
 		"inCentreThird": in_centre_third(h),
 		"bottom": {"base": snappedf(h.base_y, 0.1), "feetY": snappedf(h.feet_y, 0.1), "foot": h.mode == "foot"},
@@ -64,6 +67,7 @@ static func info(h: CanvasLayer) -> Dictionary:
 ## alpha, h.mode, want, phase, slide, calmS, pops, maxStep, moves, visible (alpha above 0.01)}.
 static func groups(h: CanvasLayer) -> Dictionary:
 	var out: Dictionary = h.motion.info()
+	out["hints"] = h.hints.group_info()
 	var rects := group_rects(h)
 	for n: String in out:
 		var r: Rect2 = rects.get(n, Rect2())
@@ -102,11 +106,20 @@ static func in_centre_third(h: CanvasLayer) -> Array:
 	var third := Model.centre_third(h.screen as Vector2)
 	var rects := group_rects(h)
 	var out := []
-	for n: String in h.motion.visible_names():
+	for n: String in visible_names(h):
 		if n == "prompts" and h.prompt_at == "object":
 			continue
 		if (rects.get(n, Rect2()) as Rect2).intersects(third):
 			out.append(n)
+	return out
+
+
+## The groups drawn now (alpha above 0.01): the HUD motion's, the hint stack from its own motion (P2-1100).
+static func visible_names(h: CanvasLayer) -> Array[String]:
+	var out: Array[String] = h.motion.visible_names()
+	out.erase("hints")
+	if h.hints.motion.alpha("hints") > 0.01 and h.hints.stack.visible:
+		out.append("hints")
 	return out
 
 
@@ -127,6 +140,7 @@ static func _rect_of(a: Array) -> Rect2:
 static func _labels(h: CanvasLayer) -> Array[Label]:
 	var out: Array[Label] = [h._banner_title, h._banner_goal, h._tracker_title, h._tracker_goal, h._timer_label, h._money_label,
 		h._prompt_name, h._vitals_label, h._speed_num, h._speed_unit]
+	out.append_array(h.hints.labels())
 	for row in h._prompt_rows.get_children():
 		for c in row.get_children():
 			if c is Label:

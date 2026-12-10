@@ -12,6 +12,9 @@
 ##                          sends real mouse events through Input.parse_input_event, as a player's mouse would:
 ##                          {click: [x, y]} (move there, press, release), {wheel: [x, y, steps]} (+ zooms in),
 ##                          {drag: [[x0, y0], [x1, y1]]} (press, move in 6 steps, release); the map acts next frame
+##   hud('hints', opts)     the control hint stack (game/ui/hud/hud_hints.gd info(), P2-1100); opts set the prompt
+##                          settings as the settings menu will: {bottomRight: off|dynamic|on, vehicle: off|dynamic|on,
+##                          inWorld: off|on, visibility: 1..10}; resetPeak true starts the most-lines count again
 ##   hud('subs')            the subtitle on screen (game/ui/hud/subtitles.gd info()) plus {lines: Lines.info()} (P2-1071)
 ##   hud('say', opts)       plays lines as a giver or a passer-by would (display and events only, no flag write):
 ##                          {set, id | ids, prio: bark | talk (default) | mission}; a missing id shows its key
@@ -75,6 +78,16 @@ func _hud(a: Array) -> Dictionary:
 			if err != "":
 				return {"ok": false, "error": err}
 			return {"ok": true, "result": ms.info()}
+		"hints":
+			var ho: Variant = a[1] if a.size() > 1 else {}
+			if not (ho is Dictionary):
+				return {"ok": false, "error": "hud('hints', opts): opts must be an object {bottomRight, vehicle, inWorld, visibility}"}
+			var err := _hint_settings(hud.hints.model, ho)
+			if err != "":
+				return {"ok": false, "error": err}
+			if bool(ho.get("resetPeak", false)):
+				hud.hints.peak = 0
+			return {"ok": true, "result": hud.hints.info()}
 		"subs":
 			return _subs()
 		"say":
@@ -97,7 +110,20 @@ func _hud(a: Array) -> Dictionary:
 			if gv == null:
 				return {"ok": false, "error": "hud('givers'): the Givers autoload is missing"}
 			return {"ok": true, "result": gv.info()}
-	return {"ok": false, "error": "hud(cmd): cmd is info, demo, minimap, map, subs, say or givers, or hud(true|false) (got '%s')" % cmd}
+	return {"ok": false, "error": "hud(cmd): cmd is info, demo, minimap, hints, map, subs, say or givers, or hud(true|false) (got '%s')" % cmd}
+
+
+## Sets the prompt settings of hud('hints', opts) on the hint model; answers an error ("" when all were good).
+func _hint_settings(m: RefCounted, o: Dictionary) -> String:
+	if o.has("bottomRight") and not m.set_bottom_right(str(o.bottomRight)):
+		return "hud('hints', {bottomRight}): off, dynamic or on (got %s)" % o.bottomRight
+	if o.has("vehicle") and not m.set_vehicle(str(o.vehicle)):
+		return "hud('hints', {vehicle}): off, dynamic or on (got %s)" % o.vehicle
+	if o.has("inWorld") and not m.set_in_world(str(o.inWorld)):
+		return "hud('hints', {inWorld}): off or on (got %s)" % o.inWorld
+	if o.has("visibility") and not ((o.visibility is float or o.visibility is int) and m.set_visibility(int(o.visibility))):
+		return "hud('hints', {visibility}): a whole number 1 to 10 (got %s)" % o.visibility
+	return ""
 
 
 ## The subtitle on screen and the line player (P2-1071): Subtitles.info() plus {lines: Lines.info()}.
