@@ -3428,3 +3428,5 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-10 06:51 refine R-085 added from P2-1073 [3m] hud: a small white usable dot stays over the elder's head while he talks
 - 2026-12-10 06:51 refine R-086 added from P2-1073 [check] givers: last run before the final givers.gd and giver_body.gd edits; the pass card was not seen together with the text, so no-text-under-card is shown by 0 overlap frames only
 - 2026-12-10 06:54 [P2-1099] start (attempt 1): HUD corner layout with one motion module: every group in its corner, nothing pops
+- 2026-12-10 15:46 replan RP-193 from note mmxhej5m7: applied: heavySlots 1 to 2 in kit.config.json, decisions.md entry, GOAL_PROMPT.md line updated; both builders told
+- 2026-12-10 15:46 mentor message mmxhej5m7 handled (triage direction): Done: heavySlots is 2 again, so each lane can run its own Godot check at the same time. Each builder still runs one Godot at a time.
