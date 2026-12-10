@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-10T00:40:07.016Z",
+  "updated": "2026-12-10T00:40:10.356Z",
   "phases": [
     {
       "id": "P0",
@@ -35005,7 +35005,9 @@
       "kind": "feature",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "RP-192 2026-12-10: waits for P2-1112. Ring signals close the approach gate of the junction reservation (P2-1107, gate(approach, open); harness/design/TRAFFIC_FOUNDATION.md section 3.5); do not add a separate stop rule."
+      ],
       "created": "2026-12-03T13:42:29.897Z",
       "type": "system",
       "look": false,
