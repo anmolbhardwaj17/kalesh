@@ -19,6 +19,7 @@ extends Control
 const Style := preload("res://ui/hud/hud_style.gd")
 const Model := preload("res://ui/hud/hud_model.gd")
 const Words := preload("res://ui/hud/hud_words.gd")
+const Text := preload("res://ui/hud/hud_text.gd")
 
 ## What the police can know, in the reference's order (left to right when all show).
 const KNOWN: Array[String] = ["witnesses", "clothes", "face", "vehicle"]
@@ -253,14 +254,8 @@ static func top_right(h: CanvasLayer, mx: float, my: float, gap: float) -> void:
 	var money_on: bool = h.model.money_visible()
 	h.motion.want("money", money_on, h.model.money_known)
 	if h.motion.group("money").want:
-		h._pad(h._money, 16, 6)
-		h._size(h._money_label, 26)
-		var d: int = h.model.money_to - h.model.money_from
-		h._money_label.text = "%s %s" % [Words.word("hud_rupee"), Model.fmt_money(h.model.money_value())]
-		if money_on:
-			h._money_label.text += "   %s%s" % ["+" if d >= 0 else "-", Model.fmt_money(absi(d))]
-		h._money.size = Vector2.ZERO
-		h._money.size = h._money.get_combined_minimum_size()
+		# the money in the kit's numerals, no panel (hud_text.gd, P2-1124; closes R-173)
+		Text.money(h)
 	var money_h: float = (h._money as Control).size.y
 	var weapon_a: float = h.motion.alpha("weapon")
 	var ys := stack(my, SLOT.y * kk, wp.stack_h * kk, money_h, h.motion.alpha("money"), gap, h.motion.alpha("wanted"), weapon_a)

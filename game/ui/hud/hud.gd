@@ -1,6 +1,6 @@
-## Autoload Hud: the grey HUD frame (P2-1067, GAMEPLAY_TRACK.md GP-4; HUD.md "Layouts", "Component list"; the
-## owner's HUD answers of 2026-11-11). One CanvasLayer in the group "hud" (the debug hook hud(false) hides it), grey on
-## purpose: plain dark panels and light text; fonts and colours are the refine look pass.
+## Autoload Hud: the HUD frame (P2-1067, GAMEPLAY_TRACK.md GP-4; HUD.md "Layouts", "Component list"). One CanvasLayer
+## in the group "hud" (the debug hook hud(false) hides it). P2-1124: every text group draws in the look kit
+## (hud_style.gd) through hud_text.gd: white text with a soft shadow and no panel, as in the owner's GTA VI images.
 ## P2-1099: the corners of harness/design/HUD_GTA6_REFERENCE.md section 2, safe margins 3 percent of the width and 5
 ## percent of the height (hud_model.gd margin()), nothing in the centre third but a prompt on its object:
 ##   top left       the objective tracker (mission name and goal, the timer under it) while a goal is on; the vitals
@@ -37,6 +37,7 @@ const Hints := preload("res://ui/hud/hud_hints.gd")
 const Compass := preload("res://ui/hud/compass.gd")
 const Wanted := preload("res://ui/hud/hud_wanted.gd")
 const Weapon := preload("res://ui/hud/hud_weapon.gd")
+const Text := preload("res://ui/hud/hud_text.gd")
 const CONFIG := "res://data/hud.json"
 
 ## Sizes at 1080p (px): minimap slot driving and on foot (a rounded rectangle about 1.7 to 1 as in the owner's GTA VI
@@ -393,18 +394,6 @@ func _mission_timer() -> float:
 
 ## --- the view ------------------------------------------------------------------------------------------------------
 
-func _size(l: Label, px: float) -> void:
-	l.add_theme_font_size_override("font_size", int(round(px * k)))
-
-
-func _pad(p: PanelContainer, x: float, y: float) -> void:
-	var st := p.get_theme_stylebox("panel") as StyleBoxFlat
-	st.content_margin_left = x * k
-	st.content_margin_right = x * k
-	st.content_margin_top = y * k
-	st.content_margin_bottom = y * k
-
-
 func _show(delta: float) -> void:
 	screen = get_viewport().get_visible_rect().size
 	k = maxf(0.5, screen.y / 1080.0)
@@ -420,77 +409,10 @@ func _show(delta: float) -> void:
 	# top right: the wanted group, the weapon slot, the money, the phone cards' top (hud_wanted.gd, closes R-092)
 	Wanted.top_right(self, mx, my, gap)
 	_bottom_base(delta, my, driving)
-	# top left: the objective tracker, the timer under it, the vitals under them
-	var obj_on := model.tracker_visible()
-	motion.want("objective", obj_on, obj_on)
-	if obj_on:
-		_pad(_tracker, 16, 8)
-		_size(_tracker_title, 16)
-		_size(_tracker_goal, 22)
-		_tracker_title.text = model.title.to_upper()
-		_tracker_title.visible = model.title != ""
-		_tracker_goal.text = model.goal
-		_tracker_goal.custom_minimum_size = Vector2(0, 0)
-		var tl := _tracker_goal.get_theme_font("font").get_string_size(model.goal, HORIZONTAL_ALIGNMENT_LEFT, -1, int(22 * k)).x
-		_tracker_goal.custom_minimum_size.x = minf(tl + 2.0, 440.0 * k)
-		_tracker.size = Vector2.ZERO
-		_tracker.size = _tracker.get_combined_minimum_size()
-	_apply("objective", _tracker, Vector2(mx, my))
-	var obj_a := motion.alpha("objective")
-	var y := my + obj_a * (_tracker.size.y + gap)
-	var tleft := model.timer_shown(_mission_timer())
-	var timer_on := tleft >= 0.0 and (model.tracker_on or model.banner_visible())
-	if timer_on:
-		_timer_held = true
-	var timer_a := maxf(obj_a, motion.alpha("banner")) if _timer_held else 0.0
-	if timer_a <= 0.0 and not timer_on:
-		_timer_held = false
-	if timer_on:
-		_pad(_timer, 16, 4)
-		_size(_timer_label, 28)
-		_timer_label.text = Model.fmt_timer(tleft)
-		_timer.size = Vector2.ZERO
-		_timer.size = _timer.get_combined_minimum_size()
-	_timer.visible = _timer_held and (motion.drawn("objective") or motion.drawn("banner"))
-	_timer.modulate.a = timer_a
-	_timer.position = Vector2(mx, y) + motion.offset("objective") * k
-	if _timer.visible:
-		y += timer_a * (_timer.size.y + gap)
-	var hit := _last_health >= 0.0 and _health_source == _last_source and absf(model.health - _last_health) > 0.0005
-	_last_health = model.health
-	_last_source = _health_source
-	if hit:
-		motion.poke("vitals")
-	var hurt := model.health < 0.999
-	motion.want("vitals", hurt or not motion.calm("vitals"), true, hit)
-	var vs := Vector2(VITALS_W * k, VITALS_H * k)
-	if motion.group("vitals").want:
-		_size(_vitals_label, 16)
-		_vitals_label.text = Words.word("hud_vehicle_health" if _health_source == "vehicle" else "hud_health")
-		_vitals.size = vs
-		_vitals_panel.position = Vector2.ZERO
-		_vitals_panel.size = vs
-		_vitals_label.position = Vector2(10 * k, 2 * k)
-		_vitals_label.size = Vector2(vs.x - 20 * k, 20 * k)
-		var bar := Rect2(10 * k, 24 * k, vs.x - 20 * k, 6 * k)
-		_vitals_bg.position = bar.position
-		_vitals_bg.size = bar.size
-		_vitals_fill.position = bar.position
-		_vitals_fill.size = Vector2(bar.size.x * model.health, bar.size.y)
-	_apply("vitals", _vitals, Vector2(mx, y))
-	# top centre: the goal banner under the compass slot
-	var ban_on := model.banner_visible()
-	motion.want("banner", ban_on, ban_on)
-	if ban_on:
-		_pad(_banner, 22, 10)
-		_size(_banner_title, 20)
-		_size(_banner_goal, 34)
-		_banner_title.text = model.title.to_upper()
-		_banner_title.visible = model.title != ""
-		_banner_goal.text = model.goal
-		_banner.size = Vector2.ZERO
-		_banner.size = _banner.get_combined_minimum_size()
-	_apply("banner", _banner, Vector2((screen.x - _banner.size.x) * 0.5, (slots.compass as Rect2).end.y + gap))
+	# top left: the objective tracker, the timer under it, the vitals under them; top centre: the goal banner under the
+	# compass (hud_text.gd, P2-1124: white text with the kit's soft shadow, no panel)
+	Text.top_left(self, mx, my, gap)
+	Text.banner(self, gap)
 	# bottom left: the minimap alone
 	var ms := (MAP_DRIVE if driving else MAP_FOOT) * k
 	_map_slot.size = ms
@@ -499,17 +421,8 @@ func _show(delta: float) -> void:
 	motion.group("minimap").mode = str(minimap.model.visibility)
 	motion.want("minimap", bool(minimap.wants), true, _peeked)
 	_apply("minimap", _map_slot, Vector2(mx, screen.y - my - ms.y))
-	# bottom right: the speed in a vehicle (the hint slot above it stays empty)
-	motion.want("speed", driving, driving)
-	if driving:
-		_pad(_speed, 16, 4)
-		_size(_speed_num, 46)
-		_size(_speed_unit, 18)
-		_speed_num.text = str(kmh_now)
-		_speed_unit.text = Words.word("hud_kmh")
-		_speed.size = Vector2.ZERO
-		_speed.size = _speed.get_combined_minimum_size()
-	_apply("speed", _speed, Vector2(screen.x - mx - _speed.size.x, screen.y - my - _speed.size.y))
+	# bottom right: the speed in a vehicle (the hint stack above it, hud_hints.gd)
+	Text.speed(self, mx, my, driving)
 	_show_usables()
 
 

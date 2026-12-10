@@ -6,6 +6,7 @@ extends RefCounted
 const Model := preload("res://ui/hud/hud_model.gd")
 const Words := preload("res://ui/hud/hud_words.gd")
 const Prompt := preload("res://ui/hud/hud_prompt.gd")
+const Text := preload("res://ui/hud/hud_text.gd")
 
 
 ## Every element: {visible, text, value, rect: [x, y, w, h]} plus the frame numbers of the checkable rules.
@@ -66,6 +67,8 @@ static func info(h: CanvasLayer) -> Dictionary:
 		"centreThird": _rect_arr(Model.centre_third(h.screen)),
 		"inCentreThird": in_centre_third(h),
 		"bottom": {"base": snappedf(h.base_y, 0.1), "feetY": snappedf(h.feet_y, 0.1), "foot": h.mode == "foot"},
+		# P2-1124: panels and font families of every text group (hud_text.gd look())
+		"look": Text.look(h),
 	}
 
 
@@ -79,7 +82,8 @@ static func groups(h: CanvasLayer) -> Dictionary:
 		var r: Rect2 = rects.get(n, Rect2())
 		var d: Dictionary = out[n]
 		d["rect"] = _rect_arr(r)
-		d["at"] = Model.region_of(r, h.screen) if r.size.x > 0.0 and r.size.y > 0.0 else ""
+		# a line (an empty slot of no height) still has its corner
+		d["at"] = Model.region_of(r, h.screen) if r.size.x > 0.0 or r.size.y > 0.0 else ""
 		d["visible"] = float(d.alpha) > 0.01
 		if n == "prompts":
 			d["on"] = h.prompt_at
@@ -99,9 +103,12 @@ static func group_rects(h: CanvasLayer) -> Dictionary:
 	}
 	for n: String in h.slots:
 		r[n] = h.slots[n]
-	# the weapon card's place at its full size (its stack slot has no height while it is hidden, P2-1123)
+	# the weapon card's place at its full size while armed or drawn (its stack slot has no height while it is hidden,
+	# P2-1123); unarmed with no card, the slot's line (P2-1124: the money and cards under it then start at its top)
 	if h.slots.has("weapon"):
-		r["weapon"] = Rect2((h.slots.weapon as Rect2).position, h.weapon.size)
+		var full: bool = h.weapon.id != "" or h.motion.alpha("weapon") > 0.0
+		var ws: Vector2 = h.weapon.size
+		r["weapon"] = Rect2((h.slots.weapon as Rect2).position, ws if full else Vector2(ws.x, 0.0))
 	var gv: Node = h.get_node_or_null("/root/Givers")
 	var card: Variant = gv.get("card") if gv != null else null
 	r["notifications"] = card.rect() if card is CanvasLayer and card.has_method("rect") else Rect2()
