@@ -4,6 +4,8 @@
 ## between their headings. Two owners whose mapped spans keep the pair's margin apart may both be in its stretches; the
 ## margin is twice the widest half width times the sine of the largest heading off the axis (a turned body's corner),
 ## so two boxes apart on the axis never meet (a separating axis). Pairs at 30 degrees or more stay whole-stretch.
+## (P2-1111) The margin is one way (hit): a claim keeps it short of a span ahead, never from one wholly behind it; so
+## invariant C on a shallow pair is that two owners' mapped spans never overlap by more than a body span's pad.
 ## Static; reads the ledger's spans and the lane system.
 extends RefCounted
 
@@ -12,6 +14,13 @@ const Conf := preload("res://ai/traffic_conflicts.gd")
 const FOREIGN := 2
 ## Spare added to a shallow pair's margin, metres.
 const FOLLOW_M := 0.1
+## (P2-1111) A span counts as wholly behind a claim's start when its mapped end reaches no further than this past it:
+## one body span's pad (traffic_space.gd E_M), so two bodies abreast at a stop line (adjacent lane ends a few
+## centimetres apart along the pair: CP s2605.2 and .3) never hold each other; the one that asks first goes and the
+## other then follows it. The padded ends of two spans may meet, the bodies never. Metres.
+const BEHIND_M := 0.3
+## Invariant C on a shallow pair: two owners' mapped spans may overlap by this at most (BEHIND_M and a touch), metres.
+const TOUCH_M := BEHIND_M + 1e-3
 
 
 ## The shallow pair of conflict entry c of piece pid: {u (the axis: the sum of the two headings), m (the
@@ -60,7 +69,11 @@ static func along(P: Dictionary, s: float, u: Vector2) -> float:
 ## The first span of another owner on the other side of shallow pair c (on piece pid; fw its follow_of) that the span
 ## [s0, s1] comes within the margin of, along the axis: [by, s (on pid, where the span must stop)], else []. An owner
 ## of `follow` whose mapped span is ahead (its middle past the span's start) is not in the way.
-static func hit(sp: RefCounted, owner: Variant, pid: String, c: Dictionary, fw: Dictionary, s0: float, s1: float, follow: Dictionary) -> Array:
+## (P2-1111) One way: the margin is kept ahead only. A span wholly behind the claim's start (its mapped end no more
+## than `behind` past it) never holds the claim: the body behind keeps the margin when it claims on (it follows), so two
+## bodies near abreast at a stop line (CP: lane ends along a side pair with the path beside) never hold each other; the
+## one that asks first goes. Invariant C reads it with no margin and `behind` TOUCH_M (traffic_space.gd violations()).
+static func hit(sp: RefCounted, owner: Variant, pid: String, c: Dictionary, fw: Dictionary, s0: float, s1: float, follow: Dictionary, behind := BEHIND_M) -> Array:
 	var a0 := maxf(s0, float(c.s0))
 	var a1 := minf(s1, float(c.s1))
 	var X: Dictionary = sp.lanes.piece(pid)
@@ -76,7 +89,7 @@ static func hit(sp: RefCounted, owner: Variant, pid: String, c: Dictionary, fw: 
 			if x[1] <= float(c.q0) or (typeof(x[2]) == typeof(owner) and x[2] == owner) or int(x[3]) == FOREIGN:
 				continue
 			var mb := Vector2(along(Q, maxf(x[0], float(c.q0)), u), along(Q, minf(x[1], float(c.q1)), u))
-			if mb.x >= ma.y + m or mb.y <= ma.x - m or (follow.has(x[2]) and mb.x + mb.y > 2.0 * ma.x):
+			if mb.x >= ma.y + m or mb.y <= ma.x + behind or (follow.has(x[2]) and mb.x + mb.y > 2.0 * ma.x):
 				continue
 			var s := a0
 			if mb.x - m > ma.x:

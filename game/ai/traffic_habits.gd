@@ -467,3 +467,22 @@ static func on_aspect(t: Node, id: String, group: String, aspect: int) -> void:
 			var a: Dictionary = queue[rank]
 			if t.rng.randf() < float((a.k as Dictionary).get("horn", 0.0)) * (0.5 if rank == 1 else 1.0):
 				a.horn_at = float(t.now) + t.rng.randf_range(0.3, 1.1) + 0.3 * rank
+
+
+## (traffic.gd _think, moved here in P2-1111) The bumper to bumper room to the nearest agent ahead on this piece (in its way: not one riding beside it) or, near
+## the piece's end, on the piece it leads into (INF when none).
+static func gap_ahead(t: Node, a: Dictionary, i: int, p: Dictionary) -> float:
+	var best := INF
+	var left := float(p.length) - float(a.s)
+	for j: int in t.by_piece.get(a.piece, []):
+		if j == i:
+			continue
+		var b: Dictionary = t.agents[j]
+		if float(b.s) > float(a.s) and absf(float(b.lat) - float(a.lat)) < float(a.hw) + float(b.hw) + TG.SIDE_M:
+			best = minf(best, float(b.s) - float(a.s) - float(a.hl) - float(b.hl))
+	if left < 40.0:
+		for nid: Variant in ([a.nxt] if str(a.nxt) != "" else p.next):
+			for j: int in t.by_piece.get(str(nid), []):
+				var b: Dictionary = t.agents[j]
+				best = minf(best, left + float(b.s) - float(a.hl) - float(b.hl))
+	return best

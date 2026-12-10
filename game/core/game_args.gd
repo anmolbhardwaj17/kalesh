@@ -37,6 +37,9 @@
 ##   --traffic-ring=on    the live traffic ring (P2-958, game/ai/traffic_live.gd, game/data/traffic/ring.json): lane
 ##                        followers round the player on every tile outside the traffic zones; off by default until the
 ##                        cost pass W13. Read by the traffic node
+##   --traffic-space=on   (P2-1111) the live ring runs on the space ledger (game/ai/traffic_space_ring.gd, harness/design/
+##                        TRAFFIC_FOUNDATION.md): claims, junction reservations, lane change claims and the wait-for graph
+##                        instead of the old guard rules; also ring.json "space". Off by default until P2-1112. Zones untouched
 ##   --givers=<on|off>   the mission givers (P2-1073, game/missions/givers.gd): their bodies, rings, talk and phone texts;
 ##                        on in play, off under --verify unless on is given (the giver markers always follow the save)
 ##   --people-ring=on     the people ring (P2-960, game/ai/people_ring.gd, game/data/people/ring.json): walkers on the

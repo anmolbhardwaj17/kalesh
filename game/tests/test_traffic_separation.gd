@@ -12,6 +12,11 @@
 ## junction path (a piece of kind path, an f:jf id at the frame) or on a lane. A hold is on a junction path when the held
 ## body or the one holding it stands on one; a dead lock when its root (the loop, or the body standing with nothing ahead)
 ## does. At the frame the junction paths are judged and the lane counts printed, not judged here (P2-1096, the slide stop).
+## (P2-1111) KALESH_SOAK_SPACE=1: the ring runs on the space ledger (traffic_space_ring.gd, --traffic-space=on) with
+## its conflict table built round the site first; all three sites are judged: overlaps as above, and dead locks by the
+## wait-for graph's classes (traffic_waits.gd audit.space): a loop that stood its LOOP_S (taken out, or in sight) is a
+## dead lock, and so is a stop with no blocker (noBlocker). Loops, reroutes and the classes are printed, and every 2 s
+## the bodies within MOVE_R of the pin and those rolling (medians printed, the scenario's count: not judged here).
 ## The lanes come from the composite city's tiles (game/world/tiles_city/, gitignored): a checkout without them skips.
 extends RefCounted
 
@@ -25,6 +30,7 @@ const WorldFrame := preload("res://geo/world_frame.gd")
 const SpawnPins := preload("res://world/spawn_pins.gd")
 const Check := preload("res://tests/check.gd")
 const Habits := preload("res://ai/traffic_habits.gd")
+const Waits := preload("res://ai/traffic_waits.gd")
 
 const SITES := ["cp_inner_circle", "ito_flyover_south", "frame_ring_road_isbt"]
 ## Sim seconds a seed runs, and the seeds a site runs: the full soak (KALESH_SOAK=full, about 11 minutes on a loaded
@@ -41,6 +47,8 @@ const HELD_S := 20.0
 ## A body that stands this long (a.wait) is a dead lock unless it queues behind the player's standing vehicle: just
 ## under the live ring's stuck take-out (ring.json stuck_s 20, which takes one out of sight and would else hide it).
 const STAND_S := 19.0
+## (P2-1111) Bodies within this of the pin are counted every 2 s, and those rolling (over 0.5 m/s), metres.
+const MOVE_R := 120.0
 ## Tiles whose middle lies within this of the site are read (the ring's drop_m, 240 m, plus a tile).
 const READ_M := 520.0
 
@@ -54,6 +62,11 @@ static var _index: RefCounted = null
 static func _soak_s() -> float:
 	var e := OS.get_environment("KALESH_SOAK_S")
 	return float(e) if e != "" else (SOAK_S if OS.get_environment("KALESH_SOAK") == "full" else QUICK_S)
+
+
+## (P2-1111) The soak runs the ring on the space ledger.
+static func _space() -> bool:
+	return OS.get_environment("KALESH_SOAK_SPACE") == "1"
 
 
 static func _seeds() -> int:
@@ -94,10 +107,13 @@ func _soak(lanes: RefCounted, at: Vector2, stand: Dictionary, seed: int) -> Dict
 	car.add_to_group("vehicles")
 	tree.root.add_child(car)
 	car.global_transform = Transform3D(Basis.looking_at(Vector3(sin(stand.heading), 0.0, -cos(stand.heading)), Vector3.UP), stand.pos)
-	traffic.start({"live": true, "seed": seed, "at": [at.x, at.y]})
+	traffic.start({"live": true, "seed": seed, "at": [at.x, at.y], "space": _space(), "build": "now"})
 	traffic.opts["at"] = Vector3(at.x, 0.0, at.y)
+	# (P2-1111) on the ledger the bodies within the ring's sight_m of the pin count as seen (no camera headless): a loop
+	# there standing the wait graph's LOOP_S is a dead lock, as in play
+	traffic.opts["sight_at"] = Vector3(at.x, 0.0, at.y)
 	var out := {"over": 0, "worst": 0.0, "overList": [], "heldMaxS": 0.0, "agents": 0, "dead": 0, "deadList": [],
-		"held": {"jx": 0.0, "lane": 0.0}, "heldAt": {"jx": "", "lane": ""}, "deads": {"jx": 0, "lane": 0}, "deadLists": {"jx": [], "lane": []}}
+		"held": {"jx": 0.0, "lane": 0.0}, "heldAt": {"jx": "", "lane": ""}, "deads": {"jx": 0, "lane": 0}, "deadLists": {"jx": [], "lane": []}, "near": [], "rolling": []}
 	var ticks := int(_soak_s() / DT)
 	var tick_us := 0
 	var look_us := 0
@@ -141,7 +157,7 @@ func _soak(lanes: RefCounted, at: Vector2, stand: Dictionary, seed: int) -> Dict
 					out.held[hp] = gh
 					out.heldAt[hp] = "%s %s on %s by %s %s on %s, t %.1f" % [a.id, a.kind, a.piece, hb.get("id", a.get("gb", -1)), hb.get("kind", "-"), hb.get("piece", "-"), k * DT]
 			out.waitMax = maxf(float(out.get("waitMax", 0.0)), float(a.get("wait", 0.0)))
-			if float(a.get("wait", 0.0)) >= STAND_S and not a.has("dl"):
+			if not _space() and float(a.get("wait", 0.0)) >= STAND_S and not a.has("dl"):
 				a["dl"] = true
 				var ch := _stand_chain(traffic, lanes, a)
 				if str(ch.why) != "":
@@ -152,10 +168,22 @@ func _soak(lanes: RefCounted, at: Vector2, stand: Dictionary, seed: int) -> Dict
 						out.deadList.append("t %.1f %s" % [k * DT, ch.why])
 					if (out.deadLists[place] as Array).size() < 8:
 						out.deadLists[place].append("t %.1f %s" % [k * DT, ch.why])
+		# (P2-1111) every 2 s: the bodies within MOVE_R of the pin and those of them rolling (the scenario's count)
+		if k % 120 == 0 and k * DT >= 10.0:
+			var near := 0
+			var rolling := 0
+			for a: Dictionary in traffic.agents:
+				if not a.has("dead") and Vector2((a.p as Vector3).x - at.x, (a.p as Vector3).z - at.y).length() < MOVE_R:
+					near += 1
+					if float(a.speed) > 0.5:
+						rolling += 1
+			(out.near as Array).append(near)
+			(out.rolling as Array).append(rolling)
 		look_us += Time.get_ticks_usec() - u0
 	out["tickMs"] = tick_us / 1000.0 / maxf(1.0, ticks)
 	out["lookMs"] = look_us / 1000.0 / maxf(1.0, ticks)
 	out["guard"] = (traffic.audit as Dictionary).get("guard", {})
+	out["space"] = (traffic.audit as Dictionary).get("space", {})
 	out["putDown"] = int(traffic.audit.putDown)
 	out["stuckOut"] = int((traffic.audit.despawned as Dictionary).get("stuck", 0))
 	var ls: Dictionary = traffic.opts.get("ls", {})
@@ -302,8 +330,19 @@ func _site(pin_id: String, open_by := "", lanes_by := "") -> void:
 	var wait_max := 0.0
 	var by_place := {"jx": {"dead": 0, "held": 0.0, "at": "", "list": []}, "lane": {"dead": 0, "held": 0.0, "at": "", "list": []}}
 	var seed0 := int(OS.get_environment("KALESH_SOAK_SEED0")) if OS.get_environment("KALESH_SOAK_SEED0") != "" else 7
+	var spc := {"near": [], "rolling": [], "loops": 0, "rerouted": 0, "takenOut": 0, "deadLocks": 0, "noBlocker": 0, "queuedForeign": 0, "stuckOut": 0, "stepUs": 0, "steps": 0, "lists": [], "build": []}
 	for seed in _seeds():
 		var r := _soak(lanes, at, stand, seed0 + seed)
+		var rs: Dictionary = r.space
+		for key: String in ["loops", "rerouted", "takenOut", "deadLocks", "noBlocker", "queuedForeign", "stuckOut", "stepUs", "steps"]:
+			spc[key] = int(spc[key]) + int(rs.get(key, 0))
+		for row: Variant in (rs.get("noBlockerList", []) as Array) + (rs.get("loopList", []) as Array):
+			if (spc.lists as Array).size() < 6:
+				spc.lists.append("seed %d %s" % [seed0 + seed, row])
+		if rs.has("build"):
+			spc.build.append(rs.build.pieces)
+		spc.near.append_array(r.near)
+		spc.rolling.append_array(r.rolling)
 		over += int(r.over)
 		worst = maxf(worst, float(r.worst))
 		held = maxf(held, float(r.heldMaxS))
@@ -353,6 +392,17 @@ func _site(pin_id: String, open_by := "", lanes_by := "") -> void:
 		for s3: String in bq.list:
 			print("        dead lock on %s: %s" % ["a junction path" if place == "jx" else "a lane", s3])
 	t.ok(most >= 10 and put > most, "%s: the ring ran (up to %d agents, %d put down)" % [pin_id, most, put])
+	if _space():
+		var dl := int(spc.deadLocks)
+		print("      within %d m of the pin every 2 s: bodies median %d, rolling median %d (max %d)" % [int(MOVE_R), _median(spc.near), _median(spc.rolling), (spc.rolling as Array).max() if not (spc.rolling as Array).is_empty() else 0])
+		print("      space ledger: loops %d (rerouted %d, stood %d s: taken out %d, in sight %d), stops with no blocker %d, queued behind a foreign body %d, taken out stuck %d, wait graph step %.3f ms, tables built %s" % [
+			int(spc.loops), int(spc.rerouted), int(Waits.LOOP_S), int(spc.takenOut), int(spc.deadLocks), int(spc.noBlocker), int(spc.queuedForeign), int(spc.stuckOut), float(spc.stepUs) / 1000.0 / maxf(1.0, float(spc.steps)), spc.build])
+		for s5: String in spc.lists:
+			print("        " + s5)
+		t.ok(over == 0, "%s (space): no two bodies over %.2f m inside each other (%d checks did, worst %.2f m: %s)" % [pin_id, OVER_M, over, worst, list])
+		t.ok(dl == 0, "%s (space): no dead lock by the wait graph (%d loops stood %d s within sight of the pin)" % [pin_id, dl, int(Waits.LOOP_S)])
+		t.ok(int(spc.noBlocker) == 0, "%s (space): every stop names a blocker (%d did not: %s)" % [pin_id, int(spc.noBlocker), spc.lists])
+		return
 	if open_by != "":
 		var clean := over == 0 and held < HELD_S and dead == 0
 		print("      %s: %s, not judged here: %s" % [pin_id, "clean in this run" if clean else "OPEN (%d overlap checks, worst %.2f m, longest hold %.1f s, %d dead locks)" % [over, worst, held, dead], open_by])
@@ -383,3 +433,11 @@ func test_the_ring_road_at_ito_is_reported() -> void:
 ## Its lane stands (the slide stop in traffic_habits.gd slide(), side by side holds) are printed, closed by P2-1096.
 func test_no_overlap_on_the_frame_ring_road() -> void:
 	_site("frame_ring_road_isbt", "", "P2-1096, the lane change slide stop and side by side holds of the P2-1093 pattern")
+
+
+static func _median(xs: Array) -> int:
+	if xs.is_empty():
+		return 0
+	var c := xs.duplicate()
+	c.sort()
+	return int(c[c.size() / 2])

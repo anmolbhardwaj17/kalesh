@@ -15,6 +15,8 @@
 ## a shallow cut, a merge, a diverge) invariant C compares spans by position along the pair (both mapped onto the axis
 ## between their headings): two owners may both be in its stretches when their mapped spans keep the pair's margin
 ## apart, so a body follows a same-way leader through a shallow cut as along one lane. Steeper pairs stay whole-stretch.
+## (P2-1111) The margin is kept one way: a claim stops short of a span ahead by it, a span wholly behind the claim's
+## start never holds it; invariant C on a shallow pair is then that mapped spans never overlap by more than a pad.
 extends RefCounted
 
 const Conf := preload("res://ai/traffic_conflicts.gd")
@@ -550,7 +552,9 @@ func violations() -> Array:
 			var fw := follow_of(pid, c)
 			if not fw.is_empty():
 				for sp: Array in _spans_in(pid, float(c.s0), float(c.s1)):
-					var fh := Follow.hit(self, sp[2], pid, c, {"u": fw.u, "m": float(fw.m) - 1e-3}, sp[0], sp[1], {})
+					# (P2-1111) one way: a span may stand within the margin behind another (it keeps it when it claims
+					# on), never overlap it along the pair's axis by more than a pad (two bodies abreast at a line)
+					var fh := Follow.hit(self, sp[2], pid, c, {"u": fw.u, "m": -Follow.TOUCH_M}, sp[0], sp[1], {}, Follow.TOUCH_M)
 					if not fh.is_empty():
 						out.append("C %s %s %s %s" % [pid, c.q, sp[2], fh[0]])
 				continue

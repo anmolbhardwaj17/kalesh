@@ -176,7 +176,11 @@ func serve() -> Array:
 				if not fol:
 					q.by = r.get("by")
 					q.why = str(r.get("why", ""))
-					waiting.append([o, need, false])
+					# (P2-1111) refused by the body of a later request of this junction standing at its own line (its
+					# approach lane's end is in a conflict stretch of this path): that request is not held behind this
+					# one by order, or the two wait on each other for good (a loop of the CP soak, s2605.2 and .3)
+					if not (reqs.has(q.by) and str(reqs[q.by].cluster) == c):
+						waiting.append([o, need, false])
 					continue
 				sp.reach_most(o, end_u)
 				stats.follow += 1
