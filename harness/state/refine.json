@@ -1312,6 +1312,66 @@
       "what": "ring keeps a 2.0 m car 0.9 m left on a 3.5 m lane, 0.15 m past its corridor; clamp keep left to lat_room when the ledger is wired in",
       "from": "P2-1106",
       "state": "open"
+    },
+    {
+      "id": "R-108",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "map screen",
+      "class": "",
+      "sev": "10m",
+      "where": "map image title",
+      "what": "the map texture shows a printed tool caption across the top (...the roads across the south (P2-215)) and a legend strip at the bottom; crop or clean the player map image",
+      "from": "P2-1102",
+      "state": "open"
+    },
+    {
+      "id": "R-109",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "map screen",
+      "class": "",
+      "sev": "10m",
+      "where": "marker label",
+      "what": "the selection ring covers the first letter of a selected marker name",
+      "from": "P2-1102",
+      "state": "open"
+    },
+    {
+      "id": "R-110",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "map screen",
+      "class": "",
+      "sev": "10m",
+      "where": "base zoom",
+      "what": "a waypoint a few hundred metres off hides under the player arrow and giver pin",
+      "from": "P2-1102",
+      "state": "open"
+    },
+    {
+      "id": "R-111",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "map screen",
+      "class": "",
+      "sev": "10m",
+      "where": "card buttons",
+      "what": "Set route and Remove read as plain text with no button frame",
+      "from": "P2-1102",
+      "state": "open"
+    },
+    {
+      "id": "R-112",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "hud",
+      "class": "",
+      "sev": "check",
+      "where": "map typing",
+      "what": "during the 160 ms hint fade while typing a name a line may show an action name in place of its key",
+      "from": "P2-1102",
+      "state": "open"
     }
   ],
   "notes": [
