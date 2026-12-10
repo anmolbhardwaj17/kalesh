@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-10T15:54:05.927Z",
+  "updated": "2026-12-10T15:54:19.035Z",
   "phases": [
     {
       "id": "P0",
@@ -40180,6 +40180,31 @@
       "lane": "gameplay",
       "look": false,
       "order": 120
+    },
+    {
+      "id": "P2-1126",
+      "phase": "P2",
+      "title": "Root cause (read only): whole-stretch C wait loops in the space ring at CP and the frame",
+      "desc": "Read only, no game code changes. Traffic foundation, before P2-1112 attempt 2 (decisions 2026-11-17: a fault that survives two fixes gets a root cause task first). The space ring (branch task/P2-1112-space-soak-default, WIP 59328a551, run with --traffic-space=on) forms 2 to 3 body wait loops that stand 21 to 22 s: opposite-way paths through jn10246421063 whose stop lines (s2469.3, s2468.2) sit in each other's path stretch, adjacent lanes s2468.2:0 against s2468.3:0, and f:jf4963.4 on the frame (refine R-135 class). Find why whole-stretch C conflicts between opposite ways and adjacent lanes can form a loop that the wait graph's loop breaking does not clear, using the quick soak and logs only. Write harness/reports/rootcause/P2-1112_loops.md: the loop shapes with ids, the exact rule that lets each form, and one fix in the ledger, the reservation, the claim or the wait graph (no new rule outside them) with the test that would fail on any instance. Add a line to harness/state/knowledge/world-runtime.md.",
+      "accept": [
+        "harness/reports/rootcause/P2-1112_loops.md names every loop shape seen in 3 seeds x 60 s at CP and the frame, with body and piece ids and the rule that forms it",
+        "It proposes one class fix inside the ledger, reservation, claim or wait graph, and a property test that fails on any instance of the class",
+        "No game code is changed (git diff of game/ is empty apart from probes or logs removed again)",
+        "The report lists every frame, zone or object read with a pass or fail and the evidence (shot path or number); the reader is not the builder of the work",
+        "Every finding that is not a polish item becomes a task through task.mjs add with a type and acceptance, and polish items are collected into one task",
+        "A scenario or test that fails before the fix and passes after it is named, and both outputs are in the report"
+      ],
+      "deps": [
+        "P2-1111"
+      ],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "bug",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-10T15:54:19.034Z",
+      "type": "audit"
     }
   ]
 }
