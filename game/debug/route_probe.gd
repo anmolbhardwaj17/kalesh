@@ -61,10 +61,11 @@ func hook(method: String, a: Array) -> Dictionary:
 							"endheld": ag.has("endheld"), "hold": ag.has("hold_u"), "dead": ag.has("dead"), "vis": ag.get("vis"), "far": ag.get("far"),
 							"lookedAt": snappedf(float(ag.get("tk", -1.0)), 0.1), "dist": snappedf(float(ag.get("dist", 0.0)), 0.1),
 							"inAgents": (city.traffic.agents as Array).any(func(x: Dictionary) -> bool: return x.id == by),
-							"heldAt": snappedf(float(ls.jn.held[by].t), 0.1) if (ls.jn.held as Dictionary).has(by) else -1.0,
 							"heldPaths": str((ls.jn.held[by] as Dictionary).get("paths", [])) if (ls.jn.held as Dictionary).has(by) else "",
 							"route": str((ls.space as RefCounted).bodies.get(by, {}).get("route", [])), "u": snappedf(float((ls.space as RefCounted).bodies.get(by, {}).get("u", 0.0)), 0.1),
 							"front": snappedf(float((ls.space as RefCounted).bodies.get(by, {}).get("front", 0.0)), 0.1)}
+						# (P2-1137) the ask time and the grant time apart (heldAt printed the ask and was read as the grant, P2-1136)
+						(e["byInfo"] as Dictionary).merge(JxOrder.times(ls.jn, by))
 				return {"ok": true, "result": {"on": true, "now": ls.jn.now, "capS": ls.jn.cap_s, "approaches": aps}}
 			"life":
 				return {"ok": true, "result": LifeProbe.parked(city, str(o.get("zone", "pd01")), str(o.get("kind", "")))}

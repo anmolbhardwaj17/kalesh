@@ -24,6 +24,8 @@
 // standing in sight) or a stop that names no blocker. Query traffic-space=off forces the old ring (until P2-1113).
 // params: {pin, shot, settle (s, 35), watch (s, 90), reach (m, 120), jxStandS, lanesBy, standS, jxOf (P2-1135: path id
 // prefixes whose junction order per approach is printed)}
+// (P2-1137) On the space ledger also invariant A: audit.space.stall (bodies whose speed read over 0.3 m/s for 3 s while
+// they advanced under 0.05 m) must be 0; the junction order's byInfo prints askedAt and grantedAt apart.
 const S = window.__sim;
 const D = S.D;
 const P = window.__scriptParams || {};
@@ -69,7 +71,7 @@ const row = {
   popIn: au.popIn, popOut: au.popOut, heldAtEnd: live.held, junctionMaxS: live.junctionMaxS, junctionAt: live.junctionAt, junctionWhy: live.junctionWhy, under: live.under, frame: live.frame,
   bad: au.bad, overlapMax: au.overlapMax, overlapTicks: au.overlapTicks, overlapList: (au.overlapList || []).slice(0, 4), kinds: au.kinds,
   // (P2-1111) the ring on the space ledger (query traffic-space=on): the wait graph's counts and the table's build cost
-  space: info.space ? { loops: au.space?.loops, deadLocks: au.space?.deadLocks, takenOut: au.space?.takenOut, noBlocker: au.space?.noBlocker, noBlockerList: (au.space?.noBlockerList || []).slice(0, 4), now: au.space?.now, build: au.space?.build, laneChanges: au.space?.shift?.grants } : null,
+  space: info.space ? { loops: au.space?.loops, deadLocks: au.space?.deadLocks, takenOut: au.space?.takenOut, noBlocker: au.space?.noBlocker, noBlockerList: (au.space?.noBlockerList || []).slice(0, 4), stall: au.space?.stall, stallList: (au.space?.stallList || []).slice(0, 4), now: au.space?.now, build: au.space?.build, laneChanges: au.space?.shift?.grants } : null,
   guard: au.guard || { holds: 0, maxS: 0 }, jxSameWay: au.jxSameWay, jxSameWayMax: au.jxSameWayMax, jxList: au.jxList || [], laneChanges: au.laneChanges, slides: au.slides, slideMaxM: au.slideMaxM, stuckList: (au.stuckList || []).slice(0, 2),
   cost: { tickMs: info.cost.tickMs, tickMsMax: info.cost.tickMsMax, frameP50: perf?.frameMs?.p50, frameP95: perf?.frameMs?.p95, drawCalls: perf?.drawCalls, load: [load0?.avg1, load1?.avg1], cores: load1?.cores },
 };
@@ -103,6 +105,9 @@ if (P.lanesBy) {
 if (info.space) {
   if (standMax.s >= (P.standS ?? 20)) problems.push(`a body in view stood ${standMax.s} s (${standMax.at})`);
   if ((au.space?.deadLocks || 0) !== 0) problems.push(`${au.space.deadLocks} dead locks by the wait graph (loops standing in sight)`);
+  // (P2-1137) invariant A: no body reads over 0.3 m/s for 3 s while it advances under 0.05 m (audit.space.stall)
+  if (au.space?.stall === undefined) problems.push('audit.space.stall missing (the ledger ring keeps invariant A)');
+  else if (au.space.stall !== 0) problems.push(`${au.space.stall} bodies read moving and did not advance for 3 s (${JSON.stringify((au.space.stallList || []).slice(0, 2))})`);
   if ((au.space?.noBlocker || 0) !== 0) problems.push(`${au.space.noBlocker} stops named no blocker (${JSON.stringify((au.space.noBlockerList || []).slice(0, 2))})`);
 }
 if (au.jxSameWay !== 0) problems.push(`same-way overlaps on unsignalled junction paths: ${au.jxSameWay} checks, worst ${au.jxSameWayMax} m`);

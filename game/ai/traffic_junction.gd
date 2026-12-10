@@ -50,8 +50,8 @@ var gates := {}
 ## waits on: an earlier request (why "order"), an owner in the ledger ("L", "C", "foreign"), its gate ("gate") or
 ## nothing ("exit": its route has no piece after the path yet).
 var reqs := {}
-## owner -> {path, approach, cluster, t, follow}: the reservation a body holds, until its rear leaves the path; `follow`
-## while it follows bodies granted before it and has not claimed all of it yet.
+## owner -> {path, paths, approach, cluster, ask, grant, follow, clear}: a body's reservation until its rear leaves the
+## path; `ask` and `grant` its two times (P2-1137); `follow` while it follows bodies granted before it, not claimed all.
 var held := {}
 ## Counts: asks, grants, early (ahead of an earlier waiting request), follow (as a follower), revoked, serves, serve_us.
 var stats := {"asks": 0, "grants": 0, "early": 0, "follow": 0, "revoked": 0, "serves": 0, "serve_us": 0}
@@ -390,7 +390,7 @@ func serve(at := -1.0) -> Array:
 			if fol:
 				sp.reach_most(o, end_u)
 				stats.follow += 1
-			held[o] = {"path": q.path, "paths": _paths(b, k, j), "approach": q.approach, "cluster": q.cluster, "t": q.t, "follow": fol, "clear": clr}
+			held[o] = {"path": q.path, "paths": _paths(b, k, j), "approach": q.approach, "cluster": q.cluster, "ask": q.t, "grant": now, "follow": fol, "clear": clr}
 			lead[o] = true
 			if fol:
 				waiting.append([o, _rest(o), ONE_PIECE if clr else true])
@@ -580,7 +580,7 @@ func gate(approach: String, open: bool, keep := 0.0) -> Array:
 		if float(b.u) + float(b.hl) + Space.E_M > line - keep:
 			continue
 		sp.cut(o, line)
-		reqs[o] = {"path": h.path, "approach": h.approach, "cluster": h.cluster, "t": h.t, "by": approach, "why": "gate"}
+		reqs[o] = {"path": h.path, "approach": h.approach, "cluster": h.cluster, "t": h.ask, "by": approach, "why": "gate"}
 		held.erase(o)
 		out.append(o)
 		stats.revoked += 1

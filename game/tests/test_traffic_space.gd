@@ -5,6 +5,8 @@
 ## extremes of lat and of the steered curve, the drawn box (traffic.gd place) inside the corridors of its spans; a
 ## parked car 1.2 m off a lane's middle that blocks the body behind on a 3.0 m lane and lets it by on a 4.5 m lane;
 ## the cost of one claim printed with the machine load. Pure: nothing in play calls the ledger yet.
+## (P2-1137) One made site runs the real live ring on the ledger (traffic.gd, traffic_space_ring.gd think and go): a
+## body waits at its line behind a crossing, is granted, and advances every tick; invariant A (watch) is checked.
 extends RefCounted
 
 const Space := preload("res://ai/traffic_space.gd")
@@ -14,6 +16,8 @@ const TG := preload("res://ai/traffic_geo.gd")
 const Bodies := preload("res://ai/traffic_bodies.gd")
 const LanesSys := preload("res://world/systems/lanes.gd")
 const ConfTest := preload("res://tests/test_traffic_conflicts.gd")
+const SpaceRing := preload("res://ai/traffic_space_ring.gd")
+const Live := preload("res://ai/traffic_live.gd")
 
 var t
 var tree: SceneTree
@@ -385,3 +389,140 @@ func test_foreign_body() -> void:
 	var rus := float(Time.get_ticks_usec() - t0) / float(n2)
 	print("    cost: one claim %.1f us (%d enter and reach pairs, %d granted), one room %.1f us, among %d bodies (load %s)" % [us, n2, granted, rus, sp2.bodies.size(), ConfTest._load()])
 	t.ok(us < 200.0, "one claim costs under 200 us (%.1f us, load %s)" % [us, ConfTest._load()])
+
+
+## (P2-1137) The frame run f:jf4962.0:0 -> stubs -> f:jf4963.0:0 (P2-1136's scratch site) made: F1 (40 m) -> P1 (path
+## 10 m) -> S1 (5.24 m) -> S2 (1.68 m) -> P2 (path 10.08 m) -> E1, a crossing F3 -> P3 -> E3 over the stubs (the exits
+## lead on to unloaded pieces E1x and E3x: a lane with no next is a dead end the ring never routes into). The real
+## traffic node, live ring on the ledger (the table built at once, the ring's own puts taken out, no refresh), real
+## think and go. Body B on F3 is granted P3 first; then body A is put on F1, waits at its line (wait over 0, its request
+## refused) and is granted the run. Then: A advances (a.dist) every tick for 3 s after its grant; a refused move reads
+## speed 0; invariant A counts 0 over the run, and counts an injected body that reads 5 m/s and does not advance.
+func test_ring_wait_then_grant_moves() -> void:
+	var o := O + Vector3(0, 0, -2000)
+	var lanes := _made([
+		["F1", "lane", _line(o, Vector3(0, 0, 60), Vector3(0, 0, 20), 4), ["P1"], []], ["P1", "path", _line(o, Vector3(0, 0, 20), Vector3(0, 0, 10)), ["S1"], ["F1"]],
+		["S1", "lane", _line(o, Vector3(0, 0, 10), Vector3(0, 0, 4.76)), ["S2"], ["P1"]], ["S2", "lane", _line(o, Vector3(0, 0, 4.76), Vector3(0, 0, 3.08)), ["P2"], ["S1"]],
+		["P2", "path", _line(o, Vector3(0, 0, 3.08), Vector3(0, 0, -7)), ["E1"], ["S2"]], ["E1", "lane", _line(o, Vector3(0, 0, -7), Vector3(0, 0, -127), 12), ["E1x"], ["P2"]],
+		["F3", "lane", _line(o, Vector3(-80, 0, 33), Vector3(-20, 0, 12), 6), ["P3"], []], ["P3", "path", _line(o, Vector3(-20, 0, 12), Vector3(20, 0, -2), 4), ["E3"], ["F3"]],
+		["E3", "lane", _line(o, Vector3(20, 0, -2), Vector3(110, 0, -33), 9), ["E3x"], ["P3"]],
+	])
+	for P: Dictionary in (lanes.pieces as Dictionary).values():
+		P.cls = "trunk"
+	var dt := 1.0 / 60.0
+	var clock: Node = tree.root.get_node_or_null("SimClock")
+	var t_was := float(clock.t) if clock != null else 0.0
+	var traffic: Node3D = Traffic.new()
+	traffic.setup(lanes, null)
+	tree.root.add_child(traffic)
+	if clock != null and clock.sim_tick.is_connected(traffic._tick):
+		clock.sim_tick.disconnect(traffic._tick)
+	traffic.start({"live": true, "seed": 3, "at": [o.x, o.z + 8.0], "space": true, "build": "now"})
+	var ls: Dictionary = traffic.opts.ls
+	for ag: Dictionary in traffic.agents.duplicate():
+		Live.drop(traffic, ag, "far")
+	ls.cands = PackedStringArray()
+	ls.refresh = INF
+	var tick := func() -> void:
+		if clock != null:
+			clock.t = float(clock.t) + dt
+		traffic._tick(dt)
+	var b_ag := _ring_put(traffic, "car_any", "F3", 50.0, 6.0)
+	var k := 0
+	while k < 600 and not b_ag.is_empty() and not (ls.jn.held as Dictionary).has(b_ag.id):
+		tick.call()
+		k += 1
+	t.ok(not b_ag.is_empty() and (ls.jn.held as Dictionary).has(b_ag.id), "body B (car_any on F3) was put down and granted P3 (after %d ticks)" % k)
+	var a_ag := _ring_put(traffic, "car_any", "F1", 30.0, 6.0)
+	t.ok(not a_ag.is_empty(), "body A (car_any on F1, its middle 10 m from the path) was put down")
+	if b_ag.is_empty() or a_ag.is_empty():
+		traffic.free()
+		return
+	var t0 := float(traffic.now)
+	var stood := 0.0
+	var asked := -1.0
+	var why := ""
+	var grant := -1.0
+	var ticks := 0
+	var moved := 0
+	var rows := []
+	while float(traffic.now) - t0 < 30.0 and (grant < 0.0 or float(traffic.now) - grant < 3.0 - 1e-6):
+		var d0 := float(a_ag.dist)
+		tick.call()
+		var now := float(traffic.now)
+		if grant >= 0.0:
+			ticks += 1
+			moved += 1 if float(a_ag.dist) > d0 + 1e-9 else 0
+			if ticks % 30 == 0:
+				var b: Dictionary = ls.space.bodies.get(a_ag.id, {})
+				rows.append("%.1f s after: %s u %.2f speed %.2f front %.2f moved %d of %d ticks" % [now - grant, a_ag.piece, float(b.get("u", -1.0)), float(a_ag.speed), float(b.get("front", -1.0)), moved, ticks])
+		else:
+			if (ls.jn.reqs as Dictionary).has(a_ag.id):
+				asked = float(ls.jn.reqs[a_ag.id].t)
+				stood += dt if float(a_ag.speed) <= SpaceRing.STAND_V else 0.0
+				if str(ls.jn.reqs[a_ag.id].why) != "":
+					why = "%s/%s" % [ls.jn.reqs[a_ag.id].why, ls.jn.reqs[a_ag.id].by]
+			if (ls.jn.held as Dictionary).has(a_ag.id):
+				grant = now
+				t.ok(absf(float(ls.jn.held[a_ag.id].grant) - now) < 1e-4 and absf(float(ls.jn.held[a_ag.id].ask) - asked) < 1e-4, "A's hold reads ask %.2f and grant %.2f (%s)" % [
+					asked - t0, now - t0, ls.jn.held[a_ag.id]])
+	print("    A asked at %.2f s, refused %s, stood at its line %.2f s, granted at %.2f s; then %s" % [asked - t0, why, stood, grant - t0 if grant >= 0.0 else -1.0, rows])
+	t.ok(grant >= 0.0 and grant - asked > 1.0 and stood > 0.5 and why.begins_with("C/"), "A waits at its line behind B's crossing (asked %.2f s, refused %s, stood %.2f s), then is granted (%.2f s)" % [
+		asked - t0, why, stood, grant - t0])
+	t.ok(ticks > 170 and moved == ticks, "A advances every tick for 3 s after its grant (%d of %d ticks)" % [moved, ticks])
+	t.ok(int(ls.get("stall", -1)) == 0 and int(traffic.audit.space.get("stall", -1)) == 0, "invariant A over the run: stall 0 (%s)" % [ls.get("stallList", [])])
+	# a refused move reads speed 0: A's rear bound put past its body, so Space.move refuses any step
+	var bA: Dictionary = ls.space.bodies.get(a_ag.id, {})
+	if bA.is_empty() or a_ag.has("dead"):
+		t.ok(false, "A is still on the ledger after its run")
+		traffic.free()
+		return
+	var rear_was := float(bA.rear)
+	var d1 := float(a_ag.dist)
+	bA.rear = float(bA.u)
+	a_ag.speed = 5.0
+	SpaceRing.go(traffic, a_ag, 0, dt)
+	print("    refused move: speed %.2f, moved %.4f m" % [float(a_ag.speed), float(a_ag.dist) - d1])
+	t.ok(float(a_ag.speed) == 0.0 and float(a_ag.dist) == d1, "a refused move reads speed 0 and moves nothing (speed %.2f, moved %.4f m)" % [float(a_ag.speed), float(a_ag.dist) - d1])
+	bA.rear = rear_was
+	# invariant A on an injected body: it reads 5 m/s for 3.5 s and its dist never changes (a control moves 0.1 m/s)
+	var keep: Array[Dictionary] = traffic.agents
+	var ctl: Dictionary = b_ag
+	var two: Array[Dictionary] = [a_ag, ctl]
+	traffic.agents = two
+	var n0 := int(ls.stall)
+	var dd := float(ctl.dist)
+	for i in int(3.5 / dt):
+		traffic.now = float(traffic.now) + dt
+		a_ag.speed = 5.0
+		ctl.speed = 5.0
+		ctl.dist = dd + 0.1 * i * dt * 10.0
+		SpaceRing.watch(traffic, ls)
+	traffic.agents = keep
+	var got: Array = (ls.stallList as Array).slice(0)
+	print("    stall check on an injected body (reads 5 m/s, moves 0 m): stall %d, audit.space.stall %d, list %s" % [int(ls.stall) - n0, int(traffic.audit.space.stall), got])
+	t.ok(int(ls.stall) - n0 == 1 and got.size() == 1 and Space.same(got[0].id, a_ag.id) and int(traffic.audit.space.stall) == int(ls.stall),
+		"invariant A counts the injected body once in 3.5 s and not the control that moves (%d: %s)" % [int(ls.stall) - n0, got])
+	traffic.stop()
+	traffic.free()
+	if clock != null:
+		clock.t = t_was
+
+
+## A ring body put down by hand as traffic_spawn.gd does (P2-1136 scratch): entered, a short claim, joined and drawn.
+static func _ring_put(traffic: Node3D, kind: String, piece: String, s: float, v: float) -> Dictionary:
+	var ls: Dictionary = traffic.opts.ls
+	var a: Dictionary = traffic.new_agent(kind)
+	var e: Dictionary = ls.space.enter(a.id, PackedStringArray([piece]), s, float(a.hl), float(a.hw))
+	if not bool(e.ok):
+		return {}
+	ls.space.reach(a.id, s + float(a.hl) + 6.0)
+	a.piece = piece
+	a.s = s
+	a.speed = v
+	SpaceRing.joined(ls, a)
+	traffic.body(a, "")
+	traffic.place(a, traffic.lanes.piece(piece))
+	traffic.agents.append(a)
+	traffic._dirty = true
+	return a
