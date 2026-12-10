@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-10T15:54:45.290Z",
+  "updated": "2026-12-10T16:09:04.738Z",
   "phases": [
     {
       "id": "P0",
@@ -40207,6 +40207,30 @@
       "created": "2026-12-10T15:54:19.034Z",
       "type": "audit",
       "started": "2026-12-10T15:54:45.290Z"
+    },
+    {
+      "id": "P2-1127",
+      "phase": "P2",
+      "title": "Junction reservation through a split junction path (path piece straight into path piece)",
+      "desc": "Root cause P2-1126 (harness/reports/rootcause/P2-1112_loops.md, finding 2). A junction path baked as two pieces (jn249782337.0:0 then jn249782337.0:1, no lane between) is reserved for its first piece only: traffic_junction.gd last_path chains path, short lane, path but not path, path, so _end_u puts the exit room on the second path piece; when the rear leaves .0:0, _tidy drops the reservation and the body stands on .0:1 holding nothing, its claim into the exit refused (CP quick soak seed 9, KALESH_SOAK_SPACE=1: two-wheeler 23 stood 22.4 s on jn249782337.0:1, edge body 39 C, no request, no reservation). Fix in the reservation only: last_path runs on through a directly following path piece, all or nothing, and the exit room lies on the first non-path piece. No new rule outside the ledger, reservation, claim or wait graph.",
+      "accept": [
+        "A made graph test in test_traffic_junction.gd: a path split into two pieces straight into an exit lane is reserved whole with exit room after the second piece; the body never holds a path piece without a reservation (fails on today's code)",
+        "The CP quick soak with KALESH_SOAK_SPACE=1 (3 seeds x 60 s) prints no body standing 20 s on a junction path without a reservation (seed 9 jn249782337.0:1 gone)",
+        "npm run check:merge green, no console error",
+        "A scenario or test that fails before the fix and passes after it is named, and both outputs are in the report",
+        "If the bug was seen by eye, the original view is re-shot at the same camera and passes (kept as a permanent test view)"
+      ],
+      "deps": [
+        "P2-1111"
+      ],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "bug",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-10T16:09:04.737Z",
+      "type": "bug"
     }
   ]
 }
