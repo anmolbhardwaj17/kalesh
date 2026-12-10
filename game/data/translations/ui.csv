@@ -149,3 +149,8 @@ marker_custom,My marker
 marker_full,5 markers placed. Remove one first.
 card_set_route,Set route
 card_distance,%s away
+hint_map_pan,Move map
+hint_map_zoom,Zoom
+glyph_mouse_left,Click
+glyph_mouse_drag,Drag
+glyph_mouse_wheel,Wheel

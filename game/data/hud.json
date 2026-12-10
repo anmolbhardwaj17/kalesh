@@ -1,5 +1,5 @@
 {
-  "_note": "The grey HUD settings (P2-1068). minimap.visibility: dynamic (shown in a vehicle, on a mission or with a target; on foot it hides after hideAfterS of calm with no target; the minimap_peek key shows it for peekS), on or off. The zoom radius (m from the player to the top and bottom edge) grows from radiusFootM at rest and on foot to radiusMaxM at radiusMaxKmh; zoomEaseS is its ease time constant. P2-1099: motion (hud_motion.gd, every group's show and hide): enterMs 200 ease out with a slidePx slide from the group's own edge, exitMs 160 ease in, wakeMs 120 fade in on a hit, a new target or a key press, queueMs the longest wait behind another move in the same corner, reduced true gives fades only. groups: each HUD group's mode (off, dynamic, on; default dynamic) and calmS (vitals and weapon fade out after that much calm). The minimap's mode follows minimap.visibility. All timings are ours.",
+  "_note": "The grey HUD settings (P2-1068). minimap.visibility: dynamic (shown in a vehicle, on a mission or with a target; on foot it hides after hideAfterS of calm with no target; the minimap_peek key shows it for peekS), on or off. The zoom radius (m from the player to the top and bottom edge) grows from radiusFootM at rest and on foot to radiusMaxM at radiusMaxKmh; zoomEaseS is its ease time constant. P2-1099: motion (hud_motion.gd, every group's show and hide): enterMs 200 ease out with a slidePx slide from the group's own edge, exitMs 160 ease in, wakeMs 120 fade in on a hit, a new target or a key press, queueMs the longest wait behind another move in the same corner, reduced true gives fades only. groups: each HUD group's mode (off, dynamic, on; default dynamic) and calmS (vitals and weapon fade out after that much calm). The minimap's mode follows minimap.visibility. All timings are ours. P2-1100: groups.hints.mode is the Bottom Right Prompts setting (off, dynamic, on). prompts: inWorld (off, on: the object prompt and the usable dots), visibility (1 to 10, scales the opacity of the hints, the object prompt and the dots; never their size), vehicle (the Vehicle Prompt setting, off, dynamic, on: it rules the hint stack in a vehicle; Bottom Right Prompts off still turns it off). hints: the teaching (the first teachTimes entries of a mode show its hints for teachS; after that idleS with no input or the help key F1, which shows them for helpS). The lines are in game/data/hud_hints.json. All values are ours.",
   "minimap": {
     "visibility": "dynamic",
     "hideAfterS": 8,
@@ -56,5 +56,16 @@
     "speed": {
       "mode": "dynamic"
     }
+  },
+  "prompts": {
+    "inWorld": "on",
+    "visibility": 10,
+    "vehicle": "dynamic"
+  },
+  "hints": {
+    "teachTimes": 3,
+    "teachS": 6,
+    "idleS": 10,
+    "helpS": 6
   }
 }

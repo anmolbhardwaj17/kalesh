@@ -1712,3 +1712,7 @@ Owner, inbox mmxgrwboz: "ok but those when i see i dont feel theya re taking ref
 ## 2026-12-10: Two Godots at a time again (owner)
 
 Anmol: "u can run 2 godots onw its ok". heavySlots back to 2 in kit.config.json, so the world lane and the gameplay lane builders can each run one Godot check at once. Each builder still passes --jobs 1 to verify.mjs (one Godot per builder), and full npm test runs stay one at a time. Why: the machine has room again and the two lanes stop waiting on each other.
+
+## 2026-12-10 P2-1100 control hint stack: rules we picked
+- Decision: the mode the game starts in teaches its hints (while its count is under 3) but is no entry, so a new game shows the auto's hints at once and the next three get-ins still teach; the map screen is an overlay with its own count, and closing it is no vehicle or foot entry. "Idle" is no pressed input action, no key, button or mouse move and the player slower than 0.5 m/s. The help key toggles (F1 again hides). Vehicle Prompt rules the stack in a vehicle; Bottom Right Prompts Off still turns it off everywhere. In-World Prompts Off hides the object prompt and the usable dots, never the F key's use. The stack steps on SimClock.ticked (every engine physics frame, also while the sim is held) so it moves and teaches on the map screen. A phone text card counts as a card. The cutscene block is the node group `cutscene` (no cutscene player yet).
+- Why: the task names counts and timings but not these edges; each pick keeps the player taught without nagging, and keeps the counts honest across map opens.
