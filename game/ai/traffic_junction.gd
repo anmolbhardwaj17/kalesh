@@ -72,9 +72,6 @@ var _rk := {}
 var _top := {}
 var _eff := {}
 var ap := {}
-## (P2-1135) cluster -> {asks, grants}: the times of its asks and grants (Order.count), cut to the window by
-## traffic_jx_density.gd update.
-var times := {}
 
 
 func _init(space: RefCounted) -> void:

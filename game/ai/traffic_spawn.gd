@@ -17,7 +17,6 @@ const Bodies := preload("res://ai/traffic_bodies.gd")
 const Live := preload("res://ai/traffic_live.gd")
 const Space := preload("res://ai/traffic_space.gd")
 const Buildings := preload("res://world/systems/buildings.gd")
-const Density := preload("res://ai/traffic_jx_density.gd")
 
 ## The draws of one attempt: piece, kind, spot, speed spread, model.
 const DRAWS := 5
@@ -46,7 +45,7 @@ static func draw(rng: RandomNumberGenerator) -> Array:
 	return [rng.randf(), rng.randf(), rng.randf(), rng.randf(), int(rng.randf() * 2147483647.0)]
 
 
-## One attempt: {ok, why ("" when granted; piece, dense (P2-1135), kind, way, short, sight or the ledger's L, C or foreign), piece, s,
+## One attempt: {ok, why ("" when granted; piece, kind, way, short, sight or the ledger's L, C or foreign), piece, s,
 ## kind, model, agent (the new agent when granted)}. Exactly DRAWS draws of t.rng whatever the outcome.
 static func attempt(t: Node, ls: Dictionary, c: Dictionary, focus: Vector3) -> Dictionary:
 	var rng: RandomNumberGenerator = t.rng
@@ -65,10 +64,6 @@ static func _try(t: Node, ls: Dictionary, c: Dictionary, focus: Vector3, d: Arra
 	var p: Dictionary = t.lanes.piece(cands[Live.pick_index(ls.cum, float(d[0]) * float(ls.total))])
 	var out := {"ok": false, "why": "piece", "piece": str(p.get("id", "")), "s": -1.0, "kind": "", "model": ""}
 	if p.is_empty() or (p.pts as PackedVector3Array).size() < 2:
-		return out
-	# (P2-1135) the space ring puts no new body upstream of a saturated junction (but ring.json junction.density.keep)
-	out.why = "dense"
-	if ls.has("dense") and Density.holds(ls, str(p.id), float(d[2]), float(Density.conf(c).keep)):
 		return out
 	var kind := Live.kind_of((c.mix as Dictionary).get(Live.group_of(c, str(p.cls)), {}), float(d[1]))
 	if kind == "" or not LaneRouter.usable(p, str(Bodies.kind(kind).get("mode", "car"))):

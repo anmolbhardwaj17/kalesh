@@ -69,7 +69,7 @@ const row = {
   popIn: au.popIn, popOut: au.popOut, heldAtEnd: live.held, junctionMaxS: live.junctionMaxS, junctionAt: live.junctionAt, junctionWhy: live.junctionWhy, under: live.under, frame: live.frame,
   bad: au.bad, overlapMax: au.overlapMax, overlapTicks: au.overlapTicks, overlapList: (au.overlapList || []).slice(0, 4), kinds: au.kinds,
   // (P2-1111) the ring on the space ledger (query traffic-space=on): the wait graph's counts and the table's build cost
-  space: info.space ? { loops: au.space?.loops, deadLocks: au.space?.deadLocks, takenOut: au.space?.takenOut, noBlocker: au.space?.noBlocker, noBlockerList: (au.space?.noBlockerList || []).slice(0, 4), now: au.space?.now, build: au.space?.build, laneChanges: au.space?.shift?.grants, dense: au.space?.dense } : null,
+  space: info.space ? { loops: au.space?.loops, deadLocks: au.space?.deadLocks, takenOut: au.space?.takenOut, noBlocker: au.space?.noBlocker, noBlockerList: (au.space?.noBlockerList || []).slice(0, 4), now: au.space?.now, build: au.space?.build, laneChanges: au.space?.shift?.grants } : null,
   guard: au.guard || { holds: 0, maxS: 0 }, jxSameWay: au.jxSameWay, jxSameWayMax: au.jxSameWayMax, jxList: au.jxList || [], laneChanges: au.laneChanges, slides: au.slides, slideMaxM: au.slideMaxM, stuckList: (au.stuckList || []).slice(0, 2),
   cost: { tickMs: info.cost.tickMs, tickMsMax: info.cost.tickMsMax, frameP50: perf?.frameMs?.p50, frameP95: perf?.frameMs?.p95, drawCalls: perf?.drawCalls, load: [load0?.avg1, load1?.avg1], cores: load1?.cores },
 };
@@ -78,10 +78,7 @@ S.log('traffic ring', row);
 // rank (road class x 10, class only), asks, grants, the longest granted wait and the oldest still waiting
 if (info.space && P.jxOf) {
   const jx = await D.traffic('junctions', { of: P.jxOf });
-  const mins = Math.max(1 / 60, (jx.now || 0) / 60);
-  S.log('junction order', { capS: jx.capS, now: jx.now, approaches: (jx.approaches || []).map((a) => ({ approach: a.approach, cluster: a.cluster, rank: a.rank, cls: a.cls, asks: a.asks, grants: a.grants, asksPerMin: +(a.asks / mins).toFixed(1), grantsPerMin: +(a.grants / mins).toFixed(1), maxWaitS: a.maxWait, waiting: a.waiting, longestNowS: a.longestNow, oldestWhy: a.oldestWhy, oldestBy: a.oldestBy, byInfo: a.byInfo })) });
-  // (P2-1135) the ring's density near saturated clusters: asks and grants a minute over the window, bodies held back
-  S.log('junction density', { denseHeld: jx.denseHeld, heldAll: au.space?.dense?.held, clusters: jx.dense || [] });
+  S.log('junction order', { capS: jx.capS, now: jx.now, approaches: (jx.approaches || []).map((a) => ({ approach: a.approach, cluster: a.cluster, rank: a.rank, cls: a.cls, asks: a.asks, grants: a.grants, asksPerMin: a.asksPerMin, grantsPerMin: a.grantsPerMin, maxWaitS: a.maxWait, waiting: a.waiting, longestNowS: a.longestNow, oldestWhy: a.oldestWhy, oldestBy: a.oldestBy, byInfo: a.byInfo })) });
 }
 const problems = [];
 if (!(row.movingInView.median >= 5 && row.movingInView.median <= 20)) problems.push(`median moving vehicles in view ${row.movingInView.median}, not 5 to 20 (samples ${rolling.join(' ')})`);

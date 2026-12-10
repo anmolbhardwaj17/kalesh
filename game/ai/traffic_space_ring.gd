@@ -12,8 +12,6 @@
 ## free_ahead, _gap_ahead, the guard, the right of way order, the bus band and the slide's band stop. Zones untouched.
 ## A hold behind a stood blocker lasts while that blocker stands where the hold found it; a body with no way on (a
 ## road's end, the table's edge, a junction path with no exit) is held there and left out of the wait graph.
-## (P2-1135) Every refresh_s the junction clusters asked more than they grant are found and the spawn puts no new body
-## on the lanes upstream of them (traffic_jx_density.gd, ring.json junction.density).
 extends RefCounted
 
 const Space := preload("res://ai/traffic_space.gd")
@@ -26,7 +24,6 @@ const TG := preload("res://ai/traffic_geo.gd")
 const Habits := preload("res://ai/traffic_habits.gd")
 const LaneRouter := preload("res://ai/lane_router.gd")
 const Solid := preload("res://ai/traffic_solid.gd")
-const Density := preload("res://ai/traffic_jx_density.gd")
 
 ## The conflict table is built this long a tick at most (one piece may run past it), milliseconds; for the pieces
 ## within BUILD_R of the player, the queue made again every REQUEUE_S.
@@ -128,10 +125,6 @@ static func after(t: Node, dt: float) -> void:
 	if float(ls.wacc) < float(Live.cfg().step_s):
 		return
 	ls.wacc = 0.0
-	# (P2-1135) every refresh_s: which junction clusters are saturated, the lanes upstream of them held back from spawns
-	if t.now - float(ls.get("dat", -INF)) >= float(Live.cfg().refresh_s):
-		ls["dat"] = t.now
-		Density.update(ls.jn, t.lanes, ls, t.now, Density.conf(Live.cfg()))
 	var stopped := []
 	var sight := {}
 	var sight_m := float(Live.cfg().sight_m)
@@ -170,8 +163,6 @@ static func after(t: Node, dt: float) -> void:
 	ls.wt.into(t.audit)
 	t.audit.space["build"] = ls.build
 	t.audit.space["junction"] = ls.jn.stats
-	var dn: Dictionary = ls.get("dense", {})
-	t.audit.space["dense"] = {"held": int(dn.get("held", 0)), "pieces": (dn.get("pieces", {}) as Dictionary).size()}
 	t.audit.space["shift"] = ls.sh.stats
 
 

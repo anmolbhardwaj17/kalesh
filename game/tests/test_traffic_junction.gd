@@ -460,11 +460,9 @@ const FOUR_S := 120.0
 ## by the seed. `cap`: the junction's cap_s (0 is plain first come first served). `check`: W, L and C every tick.
 ## {through (bodies past their path), grants, together (main grants while another main approach held a reservation),
 ## mainGrants, minorWait (the longest a minor request waited, granted or still waiting), mainWait, w, lc, first}.
-## (P2-1135) `dense`: ring.json junction.density numbers; the ring's density near a saturated junction then holds back
-## arrivals on an approach as the spawn would (traffic_jx_density.gd update every 2 s, holds at each arrival); out.held
-## counts them, out.waitMax is the longest any request waited (granted or still waiting), out.dwellMax the longest a
-## body stood on its approach from its arrival to its grant (or to the end, still there).
-func _four(lanes: RefCounted, seed: int, cap: float, check: bool, dense := {}) -> Dictionary:
+## out.waitMax is the longest any request waited (granted or still waiting), out.dwellMax the longest a body stood on
+## its approach from its arrival to its grant (or to the end, still there).
+func _four(lanes: RefCounted, seed: int, cap: float, check: bool) -> Dictionary:
 	var SL: GDScript = load("res://tests/test_traffic_safe_line.gd")
 	var rng := RandomNumberGenerator.new()
 	rng.seed = seed
@@ -479,25 +477,15 @@ func _four(lanes: RefCounted, seed: int, cap: float, check: bool, dense := {}) -
 	var next_id := 1
 	var asked := {}
 	var out := {"through": 0, "grants": 0, "together": 0, "mainGrants": 0, "minorWait": 0.0, "mainWait": 0.0, "w": 0, "lc": 0, "first": "", "arrived": 0,
-		"held": 0, "waitMax": 0.0, "dwellMax": 0.0}
-	var Density: GDScript = load("res://ai/traffic_jx_density.gd")
-	var ls := {}
+		"waitMax": 0.0, "dwellMax": 0.0}
 	var born := {}
-	var dat := -INF
 	var now := 0.0
 	while now < FOUR_S:
 		now += DT
-		if not dense.is_empty() and now - dat >= 2.0:
-			dat = now
-			Density.update(J, lanes, ls, now, dense)
 		for apr: String in due:
 			if now < float(due[apr]):
 				continue
 			var id := str(apr).substr(1)
-			if not dense.is_empty() and Density.holds(ls, apr, rng.randf(), float(dense.keep)):
-				out.held = int(out.held) + 1
-				due[apr] = now + (2.6 if apr in MAIN_AP else 5.0) * rng.randf_range(0.8, 1.2)
-				continue
 			var kind: String = kinds[rng.randi() % kinds.size()]
 			var size := SpaceTest._size(kind, next_id)
 			var k: Dictionary = Bodies.kind(kind)
