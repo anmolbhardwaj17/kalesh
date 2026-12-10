@@ -2170,7 +2170,12 @@
       "where": "top right",
       "what": "large gap between the chips and the money (the empty reserved weapon slot)",
       "from": "P2-1122",
-      "state": "open"
+      "state": "closed",
+      "closed": {
+        "at": "2026-12-10T21:48:55.124Z",
+        "by": "P2-1123",
+        "note": "each top right group takes room only as far as it shows; money ends at 203 px with no weapon"
+      }
     },
     {
       "id": "R-175",
@@ -2194,6 +2199,42 @@
       "where": "wanted",
       "what": "star gap a little tighter than the reference",
       "from": "P2-1122",
+      "state": "open"
+    },
+    {
+      "id": "R-177",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "hud",
+      "class": "",
+      "sev": "10m",
+      "where": "weapon card",
+      "what": "the numerals' outline is thinner than the reference halo",
+      "from": "P2-1123",
+      "state": "open"
+    },
+    {
+      "id": "R-178",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "hud",
+      "class": "",
+      "sev": "10m",
+      "where": "weapon card",
+      "what": "the pistol's dark edges fade into a dark night background; only its top highlight separates it",
+      "from": "P2-1123",
+      "state": "open"
+    },
+    {
+      "id": "R-179",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "hud",
+      "class": "",
+      "sev": "check",
+      "where": "hud.gd",
+      "what": "the file is at exactly the 600 line limit; split it before the next HUD addition",
+      "from": "P2-1123",
       "state": "open"
     }
   ],

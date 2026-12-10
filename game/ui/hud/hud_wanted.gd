@@ -11,7 +11,7 @@
 ##   chips   under the stars, round dark red chips (hud_style.gd CHIP_RED) with white icons for what the police know,
 ##           only the known ones, in the reference order, right aligned.
 ## Level 0 hides the group through the motion module (Hud.motion, group "wanted"); the last level stays drawn while it
-## fades out. The top right stack (top_right()): wanted, the reserved weapon slot, the money, then the phone cards, so
+## fades out. The top right stack (top_right()): wanted, the weapon card (hud_weapon.gd), the money, then the phone cards, so
 ## a long phone text can never push the money out of the top third (closes R-092).
 ## Pure parts (parse, blink, star states, rects, the stack) are tested in game/tests/test_hud_wanted.gd.
 extends Control
@@ -32,8 +32,6 @@ const CHIP_STEP := 48.0
 const CHIP_TOP := 51.0
 ## The wanted slot (px at 1080p): 5 stars over the chip row.
 const SLOT := Vector2(STAR_STEP * (MAX_LEVEL - 1) + STAR_PX, CHIP_TOP + CHIP_PX)
-## The reserved weapon slot under the wanted slot (px at 1080p), empty until the weapon HUD exists.
-const WEAPON := Vector2(220, 56)
 ## The searching blink: lit for BLINK_S, dim for BLINK_S. Reduced motion: a pulse of PULSE_S from 1 to PULSE_LOW.
 const BLINK_S := 0.5
 const PULSE_S := 1.2
@@ -172,12 +170,14 @@ static func halo_alpha() -> float:
 	return 1.0 - keep
 
 
-## The top right stack's tops (px): the wanted slot at the top margin, the weapon slot under it, the money under that,
-## the phone cards (notifications) under the money as far as it shows (money_a 0..1). Nothing sits under the cards, so
-## a card of any length leaves the rest where it is. Pure.
-static func stack(top: float, wanted_h: float, weapon_h: float, money_h: float, money_a: float, gap: float) -> Dictionary:
-	var weapon_y := top + wanted_h + gap
-	var money_y := weapon_y + weapon_h + gap
+## The top right stack's tops (px): the wanted slot at the top margin, the weapon card under it, the money under that,
+## the phone cards (notifications) under the money. Each group takes its room only as far as it shows (wanted_a,
+## weapon_a, money_a 0..1, P2-1123: a hidden weapon card leaves no gap between the chips and the money). Nothing sits
+## under the cards, so a card of any length leaves the rest where it is. Pure.
+static func stack(top: float, wanted_h: float, weapon_h: float, money_h: float, money_a: float, gap: float,
+		wanted_a := 1.0, weapon_a := 1.0) -> Dictionary:
+	var weapon_y := top + clampf(wanted_a, 0.0, 1.0) * (wanted_h + gap)
+	var money_y := weapon_y + clampf(weapon_a, 0.0, 1.0) * (weapon_h + gap)
 	return {"wanted": top, "weapon": weapon_y, "money": money_y, "notif": money_y + clampf(money_a, 0.0, 1.0) * (money_h + gap)}
 
 
@@ -238,16 +238,18 @@ func draw_frame(kk: float, reduce: bool) -> void:
 			c.size = cr[j].size
 
 
-## The top right corner for the Hud h at the safe margins (mx, my) and gap (px): the wanted group, the reserved weapon
-## slot, the money and the phone cards' top (h.notif_top), each through h.motion.
+## The top right corner for the Hud h at the safe margins (mx, my) and gap (px): the wanted group, the weapon card
+## (hud_weapon.gd, P2-1123), the money and the phone cards' top (h.notif_top), each through h.motion.
 static func top_right(h: CanvasLayer, mx: float, my: float, gap: float) -> void:
 	var kk: float = h.k
 	var sc: Vector2 = h.screen
 	var w: Control = h.wanted
 	var on: bool = w.level > 0
 	h.motion.want("wanted", on, on)
-	h.motion.want("weapon", false, false)
+	var wp: Control = h.weapon
+	h.motion.want("weapon", not h.motion.calm("weapon"), wp.id != "")
 	w.draw_frame(kk, h.motion.reduced)
+	wp.draw_frame(kk, h.get_process_delta_time())
 	var money_on: bool = h.model.money_visible()
 	h.motion.want("money", money_on, h.model.money_known)
 	if h.motion.group("money").want:
@@ -259,12 +261,15 @@ static func top_right(h: CanvasLayer, mx: float, my: float, gap: float) -> void:
 			h._money_label.text += "   %s%s" % ["+" if d >= 0 else "-", Model.fmt_money(absi(d))]
 		h._money.size = Vector2.ZERO
 		h._money.size = h._money.get_combined_minimum_size()
-	var weapon: Vector2 = WEAPON * kk
 	var money_h: float = (h._money as Control).size.y
-	var ys := stack(my, SLOT.y * kk, weapon.y, money_h, h.motion.alpha("money"), gap)
+	var weapon_a: float = h.motion.alpha("weapon")
+	var ys := stack(my, SLOT.y * kk, wp.stack_h * kk, money_h, h.motion.alpha("money"), gap, h.motion.alpha("wanted"), weapon_a)
 	h.slots["wanted"] = Rect2(Vector2(sc.x - mx - SLOT.x * kk, float(ys.wanted)), SLOT * kk)
-	h.slots["weapon"] = Rect2(Vector2(sc.x - mx - weapon.x, float(ys.weapon)), weapon)
+	# the weapon slot is the card while it shows, a line of no height where it would come in when it does not
+	h.slots["weapon"] = Rect2(Vector2(sc.x - mx - wp.size.x, float(ys.weapon)), Vector2(wp.size.x, wp.stack_h * kk if weapon_a > 0.0 else 0.0))
 	h._apply("wanted", w, (h.slots.wanted as Rect2).position)
+	h._apply("weapon", wp, (h.slots.weapon as Rect2).position)
+	wp.mark_drawn(weapon_a)
 	h._apply("money", h._money, Vector2(sc.x - mx - (h._money as Control).size.x, float(ys.money)))
 	h.notif_top = float(ys.notif)
 

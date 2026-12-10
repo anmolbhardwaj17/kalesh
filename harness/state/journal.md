@@ -3664,3 +3664,24 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-11 02:53 [P2-1123] start (attempt 1): Ammo and weapon card top right, like GTA VI: heavy numerals and a side view of the weapon
 - 2026-12-11 02:57 [P2-1135] failed attempt 1: Rank rule works on the made site (x1.39 to x2.74 bodies a minute, minor wait under 20 s, W L C hold) but every approach of f:jf4962/63 is trunk, so rank only split them by lane count and the frame got worse (44.5 s against 23.7 s first come first served). The cluster grants about 9 a minute against about 13.5 asks a minute: saturated in any order. Retry (one attempt): keep the rank rule but rank by class only (no lane count tie break, so equal-class approaches stay in time order), and add the step the numbers point to: ring density near a saturated junction, i.e. the ring places fewer bodies on approaches upstream of a cluster whose asks per minute exceed its grants per minute (a number in ring.json), so the in-view queue never stands 20 s. Keep the 20 s bar. Work on branch task/P2-1135-junction-priority (attempt 1 commit).
 - 2026-12-11 02:57 [P2-1135] start (attempt 2): Junction priority by road class on the space traffic ring: the frame Ring Road junction serves its queues within 20 s
+- 2026-12-11 03:18 [P2-1123] done: Ammo and weapon card top right like GTA VI on Hud.set_weapon (driven by hud('demo', {weapon}) until combat exists): clip in white and reserve in light grey, Russo One heavy numerals, then our own shaded side view (pistol 92x40 px, lathi with no numbers), no panel, right edge 0 px off the stars and chips, 0 px overlap. Fades after 8 s calm, wakes in 1 frame on a fire; numbers ease. Clears the chips to money gap. Reader row fixed (shaded side view, size, gap). gp_hud_weapon and _night ok, test_hud_weapon, check:merge OK 413dff872.
+- 2026-12-11 03:18 refine R-177 added from P2-1123 [10m] hud: the numerals' outline is thinner than the reference halo
+- 2026-12-11 03:18 refine R-178 added from P2-1123 [10m] hud: the pistol's dark edges fade into a dark night background; only its top highlight separates it
+- 2026-12-11 03:18 refine R-179 added from P2-1123 [check] hud: the file is at exactly the 600 line limit; split it before the next HUD addition
+- 2026-12-11 03:18 refine R-174 closed by P2-1123: each top right group takes room only as far as it shows; money ends at 203 px with no weapon
+- 2026-12-11 03:20 [P2-1124] start (attempt 1): Every other HUD text group in the GTA VI type: tracker, timer, money, phone card, hints, speed and the Saved note
+- 2026-12-11 03:26 [P2-1135] failed attempt 2: Attempt 2: frame still 23.7 s. The class-only rank passes the made site (x1.39 to x2.74, minor wait under 18.4 s, W L C hold). The density hold held back 34 spawns with no change in view. Real cause found: the frame junction is STALLED, not saturated. Body 90 (two_wheeler) was granted run f:jf4962.0:0 + f:jf4963.0:0 at 67 s and still stood at u 10.1 m at 128.4 s with 48.8 m room to its claim front, its speed field reading 8.43 m/s and wait 0, so the wait graph, stuck_s and junctionMaxS never see it as stopped; every oldest request of the cluster was refused by conflict behind it for 61 s. Next: a read-only root cause on why a granted body's u stays still while its speed reads over STAND_V (Space.move bounds or traffic.gd _go skipping it), then a fix with a test that fails on any granted body whose u does not advance for N s. Work on branch task/P2-1135-junction-priority (attempt 2 commit).
+- 2026-12-11 03:29 [P2-1135] edited: title, desc, accept
+- 2026-12-11 03:29 added 2 tasks: P2-1136, P2-1137
+- 2026-12-11 03:29 [P2-1136] tagged: lane world, look false
+- 2026-12-11 03:29 [P2-1137] tagged: lane world, look false
+- 2026-12-11 03:29 [P2-1133] deps now: P2-1129, P2-1131, P2-1137
+- 2026-12-11 03:30 [P2-1134] deps now: P2-1129, P2-1135, P2-1137
+- 2026-12-11 03:30 [P2-1132] deps now: P2-1135, P2-1133, P2-1134, P2-1137
+- 2026-12-11 03:30 [P2-1133] edited: desc+
+- 2026-12-11 03:30 [P2-1134] edited: desc+
+- 2026-12-11 03:30 [P2-1132] edited: desc+
+- 2026-12-11 03:30 order set: P2-1135, P2-1136, P2-1137, P2-1133, P2-1134, P2-1132, P2-1113, P2-1086
+- 2026-12-11 03:30 [P2-1137] edited: desc
+- 2026-12-11 03:30 [P2-1136] edited: desc
+- 2026-12-11 03:31 [P2-1135] start (attempt 3): Junction priority by road class on the space traffic ring: the class rank and the wait cap, merged from the branch [approach: drop the density hold (traffic_jx_density.gd, its test, ring.json junction.density), merge main, rerun the checks, merge]
