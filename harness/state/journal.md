@@ -3726,3 +3726,6 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-11 05:09 refine R-195 added from P2-1125 [check] hud: the wanted and weapon corner is not shown in any M01 beat, so its M01 layout is unproven
 - 2026-12-11 05:09 refine R-196 added from P2-1125 [10m] hud: SAVED / MISSION DONE tiny and low contrast by day
 - 2026-12-11 05:11 [P2-1077] start (attempt 1): M02 Who wants the bag: mission data, play script, and the slice in one sitting
+- 2026-12-11 05:19 [P2-1137] done: Junction holds keep ask and grant apart (byInfo askedAt, grantedAt; body 90 reads 67.02 and 124.92 at the frame). Ring body speed is what Space.move moved; invariant A audit.space.stall guards any body reading moving that does not move (soak and traffic_ring.js fail on it). Made wait-then-grant site: moves 180/180 ticks after grant. 79 traffic tests; soak CP, ITO, frame stall 0, overlaps 0; frame stand 23.6 s at standS 25; check:merge OK 467d5ff45.
+- 2026-12-11 05:19 refine R-197 added from P2-1137 [check] traffic: a refused move reads speed 0 but its wait stays 0 when want is over 0.05, so the wait graph would not list it (refusals are 0 today)
+- 2026-12-11 05:19 refine R-198 added from P2-1137 [check] traffic: file is 659 lines, over the 600 line module size warning
