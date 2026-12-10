@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-10T16:09:04.738Z",
+  "updated": "2026-12-10T16:09:13.901Z",
   "phases": [
     {
       "id": "P0",
@@ -40231,6 +40231,30 @@
       "notes": [],
       "created": "2026-12-10T16:09:04.737Z",
       "type": "bug"
+    },
+    {
+      "id": "P2-1128",
+      "phase": "P2",
+      "title": "Wait graph loop rows name their shape (polish from P2-1126)",
+      "desc": "Polish items of root cause P2-1126 (harness/reports/rootcause/P2-1112_loops.md), collected: (a) audit.space loopList rows hold only members and t, so naming a loop shape took a temporary probe in the soak; each row should carry every member's piece, s, its edge (kind, by, why) and for a C edge the conflict pair (piece, q, kind, stretches). (b) The soak prints the count of invariant W breaks (a body waiting at a line holding space its junction's reservations need) next to the loop count. (c) The test_traffic_separation.gd header still says ITO is report only though the space branch judges all three sites. Tooling only, no traffic rule changes.",
+      "accept": [
+        "A loop in the made gridlock of test_traffic_waits.gd shows in audit.space loopList with each member's piece, s and edge, and a C edge's conflict pair",
+        "The CP quick soak with KALESH_SOAK_SPACE=1 prints the invariant W break count beside the loops",
+        "npm run check:merge green",
+        "Unit tests (vitest) cover the logic including the refusal and edge cases; a test that touches harness state runs on a scratch HARNESS_ROOT copy (HARNESS_STATE=local), never on the real state",
+        "docs/ARCHITECTURE.md and the READ_MAP area say what was added, and a one-line gotcha is in harness/state/knowledge/<area>.md"
+      ],
+      "deps": [
+        "P2-1111"
+      ],
+      "agent": "builder",
+      "priority": 3,
+      "kind": "polish",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-10T16:09:13.901Z",
+      "type": "tooling"
     }
   ]
 }

@@ -3545,3 +3545,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-10 21:24 [P2-1112] deps now: P2-1111, P2-1126
 - 2026-12-10 21:24 [P2-1126] start (attempt 1): Root cause (read only): whole-stretch C wait loops in the space ring at CP and the frame
 - 2026-12-10 21:39 [P2-1127] added: Junction reservation through a split junction path (path piece straight into path piece) (type bug)
+- 2026-12-10 21:39 [P2-1128] added: Wait graph loop rows name their shape (polish from P2-1126) (type tooling)
