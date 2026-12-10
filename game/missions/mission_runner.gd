@@ -12,6 +12,7 @@
 ## A quit puts the save's checkpoint back as it was at the start, so a quit mission leaves the save unchanged.
 ## P2-1071: an objective's `say` lines play through the autoload Lines at mission priority; a fail, retry, skip or
 ## quit stops them.
+## P2-1074: passenger actors (actors/passenger.gd) board and drop through the adapter's check; info().passengers.
 extends Node
 
 const Core := preload("res://missions/mission_core.gd")
@@ -73,6 +74,7 @@ func info() -> Variant:
 	var mk: Variant = marker_at()
 	out["marker"] = [snappedf(mk.x, 0.01), snappedf(mk.z, 0.01)] if mk is Vector3 else null
 	out["nodes"] = (core.adapter as WorldAdapter).owned_nodes()
+	out["passengers"] = (core.adapter as WorldAdapter).passenger_info()
 	out["snapshot"] = _snapshot_info()
 	var cards := get_node_or_null("/root/Cards")
 	out["card"] = cards.info() if cards != null else null

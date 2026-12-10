@@ -1,0 +1,24 @@
+{
+  "id": "PSG0",
+  "_note": "P2-1074 (GAMEPLAY_TRACK.md GP-11): the passenger test ride on the golden street. Block centre metres (x east, z south). From the M01 auto stand (pin pd01_auto_stand) the family of three waits at a hail point on the east kerb (the auto's left) about 36 m south down Netaji Subhash Marg; stop within 6 m and they board. A car (actor near_car) stands in the next lane to the right about 55 m on, its side about 0.8 m from the auto's lane: a near miss for an auto passing in its lane at over 30 km/h. The drop is DRV0's drop zone, about 265 m of road on. Not a story milestone.",
+  "lead": "driver",
+  "name": "mission_psg0",
+  "giver": {"kind": "phone", "who": "test"},
+  "start": {"pin": "pd01_auto_stand", "vehicle": "auto", "hour": 15.0},
+  "area": {"block": "centre", "x": 735, "z": -4500, "r": 600},
+  "actors": [
+    {"id": "family", "kind": "passengers", "group": "family", "at": {"block": "centre", "x": 708.3, "z": -4615.0, "h": 277},
+     "drop": {"block": "centre", "x": 768.4, "z": -4377.2}},
+    {"id": "near_car", "kind": "vehicle", "vehicle": "car", "at": {"block": "centre", "x": 701.4, "z": -4560.0, "h": 187}}
+  ],
+  "objectives": [
+    {"id": "pick", "kind": "board", "actor": "family", "goal": "goal_psg0_pick", "marker": {"block": "centre", "x": 708.3, "z": -4615.0, "r": 6},
+     "expected_s": 25, "fails": [{"when": "vehicle_wrecked", "reason": "fail_psg_wrecked"}]},
+    {"id": "drop", "kind": "drop_off", "actor": "family", "goal": "goal_psg0_drop", "marker": {"block": "centre", "x": 768.4, "z": -4377.2, "r": 12},
+     "mode": "vehicle", "expected_s": 50, "fails": [{"when": "vehicle_wrecked", "reason": "fail_psg_wrecked"}, {"when": "passenger_thrown", "reason": "fail_psg_thrown"}]}
+  ],
+  "checkpoints": [{"id": "cp_drop", "at": "drop"}],
+  "fails": [{"when": "left_area", "reason": "fail_psg_left"}],
+  "rewards": {"money": {"driver": 120}, "flag": "psg0_done"},
+  "score": {"kind": "time", "medals": {"gold": 50, "silver": 70, "bronze": 95}}
+}
