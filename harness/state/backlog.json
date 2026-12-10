@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-10T21:27:24.678Z",
+  "updated": "2026-12-10T21:27:31.756Z",
   "phases": [
     {
       "id": "P0",
@@ -40502,8 +40502,8 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "todo",
-      "attempts": 1,
+      "status": "doing",
+      "attempts": 2,
       "notes": [
         "attempt 1 failed: Rank rule works on the made site (x1.39 to x2.74 bodies a minute, minor wait under 20 s, W L C hold) but every approach of f:jf4962/63 is trunk, so rank only split them by lane count and the frame got worse (44.5 s against 23.7 s first come first served). The cluster grants about 9 a minute against about 13.5 asks a minute: saturated in any order. Retry (one attempt): keep the rank rule but rank by class only (no lane count tie break, so equal-class approaches stay in time order), and add the step the numbers point to: ring density near a saturated junction, i.e. the ring places fewer bodies on approaches upstream of a cluster whose asks per minute exceed its grants per minute (a number in ring.json), so the in-view queue never stands 20 s. Keep the 20 s bar. Work on branch task/P2-1135-junction-priority (attempt 1 commit)."
       ],
@@ -40511,7 +40511,7 @@
       "type": "system",
       "lane": "world",
       "order": 20,
-      "started": "2026-12-10T20:44:11.725Z"
+      "started": "2026-12-10T21:27:31.756Z"
     }
   ]
 }
