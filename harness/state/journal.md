@@ -3590,3 +3590,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-10 23:30 refine R-150 added from P2-1116 [10m] hud: no blur behind the frosted panel
 - 2026-12-10 23:30 refine R-151 added from P2-1116 [10m] hud: dim stars faint over bright foliage by day
 - 2026-12-10 23:30 refine R-152 added from P2-1116 [check] hud: the 22:00 street frame on the sheet is lit like day; check the sheet sets the hour before the shot
+- 2026-12-10 23:32 [P2-1117] start (attempt 1): Captions like GTA VI: one small Hinglish line in plain white sans, no background panel
