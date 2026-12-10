@@ -1,5 +1,5 @@
 {
-  "_note": "The grey HUD settings (P2-1068). minimap.visibility: dynamic (shown in a vehicle, on a mission or with a target; on foot it hides after hideAfterS of calm with no target; the minimap_peek key shows it for peekS), on or off. The zoom radius (m from the player to the top and bottom edge) grows from radiusFootM at rest and on foot to radiusMaxM at radiusMaxKmh; zoomEaseS is its ease time constant.",
+  "_note": "The grey HUD settings (P2-1068). minimap.visibility: dynamic (shown in a vehicle, on a mission or with a target; on foot it hides after hideAfterS of calm with no target; the minimap_peek key shows it for peekS), on or off. The zoom radius (m from the player to the top and bottom edge) grows from radiusFootM at rest and on foot to radiusMaxM at radiusMaxKmh; zoomEaseS is its ease time constant. P2-1099: motion (hud_motion.gd, every group's show and hide): enterMs 200 ease out with a slidePx slide from the group's own edge, exitMs 160 ease in, wakeMs 120 fade in on a hit, a new target or a key press, queueMs the longest wait behind another move in the same corner, reduced true gives fades only. groups: each HUD group's mode (off, dynamic, on; default dynamic) and calmS (vitals and weapon fade out after that much calm). The minimap's mode follows minimap.visibility. All timings are ours.",
   "minimap": {
     "visibility": "dynamic",
     "hideAfterS": 8,
@@ -8,5 +8,53 @@
     "radiusMaxM": 320,
     "radiusMaxKmh": 120,
     "zoomEaseS": 0.6
+  },
+  "motion": {
+    "enterMs": 200,
+    "exitMs": 160,
+    "wakeMs": 120,
+    "slidePx": 14,
+    "queueMs": 400,
+    "reduced": false
+  },
+  "groups": {
+    "objective": {
+      "mode": "dynamic"
+    },
+    "vitals": {
+      "mode": "dynamic",
+      "calmS": 8
+    },
+    "wanted": {
+      "mode": "dynamic"
+    },
+    "weapon": {
+      "mode": "dynamic",
+      "calmS": 8
+    },
+    "notifications": {
+      "mode": "dynamic"
+    },
+    "money": {
+      "mode": "dynamic"
+    },
+    "minimap": {
+      "mode": "dynamic"
+    },
+    "compass": {
+      "mode": "dynamic"
+    },
+    "prompts": {
+      "mode": "dynamic"
+    },
+    "subtitles": {
+      "mode": "dynamic"
+    },
+    "hints": {
+      "mode": "dynamic"
+    },
+    "speed": {
+      "mode": "dynamic"
+    }
   }
 }
