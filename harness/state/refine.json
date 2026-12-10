@@ -2006,7 +2006,12 @@
       "where": "giver square",
       "what": "the giver's marigold square can sit under the arrow disc",
       "from": "P2-1119",
-      "state": "open"
+      "state": "closed",
+      "closed": {
+        "at": "2026-12-10T20:34:55.481Z",
+        "by": "P2-1120",
+        "note": "gp_minimap_marks_giver: the giver disc moves sideways off the arrow disc, 0 px overlap"
+      }
     },
     {
       "id": "R-163",

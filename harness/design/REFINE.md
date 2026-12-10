@@ -2,7 +2,7 @@
 
 Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows: 166 (open 153, closed 13). Open by sev: car 28, 10m 42, 3m 13, perf 19, check 51.
+Rows: 166 (open 152, closed 14). Open by sev: car 27, 10m 42, 3m 13, perf 19, check 51.
 
 ## How to use it
 
@@ -23,7 +23,7 @@ None: no system has 2 open rows of one class.
 - hud: 22 (car 1, 10m 14, 3m 1, check 6)
 - missions: 12 (car 1, 10m 5, 3m 1, check 5)
 - map screen: 8 (10m 6, check 2)
-- minimap: 7 (car 4, 10m 2, 3m 1)
+- minimap: 6 (car 3, 10m 2, 3m 1)
 - harness: 5 (check 5)
 - passengers: 5 (10m 2, 3m 2, check 1)
 - backdrop band: 3 (car 2, perf 1)
@@ -74,7 +74,7 @@ None: no system has 2 open rows of one class.
 - world/ai: 1 (check 1)
 - Yamuna: 1 (10m 1)
 
-## Open rows (153)
+## Open rows (152)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
@@ -226,13 +226,12 @@ None: no system has 2 open rows of one class.
 | R-159 | 12-10 | self | minimap | - | car | day roads | roads still hard-edged and busy against the reference's soft wide shapes | P2-1119 |
 | R-160 | 12-10 | self | minimap | - | car | blocks | no darker building blocks: the minimap has only road data, so the blurred left half reads empty | P2-1119 |
 | R-161 | 12-10 | self | minimap | - | 3m | night tint | night is near-neutral slate; the reference reads a touch more navy | P2-1119 |
-| R-162 | 12-10 | self | minimap | - | car | giver square | the giver's marigold square can sit under the arrow disc | P2-1119 |
 | R-163 | 12-10 | self | minimap | - | 10m | giver disc | the giver disc is a little small beside the arrow disc | P2-1120 |
 | R-164 | 12-10 | self | minimap | - | 10m | route stops | stop labels sit over road lines | P2-1120 |
 | R-165 | 12-10 | self | minimap | - | car | route line | the route is still thinner than the reference ribbon (the 8 to 10 px cap) and the day glow is faint on the light glass | P2-1120 |
 | R-166 | 12-10 | self | verify | - | check | gp_minimap_route | fails on main too: the interim 488 m route from the auto stand gives 2 headings, the check wants 4; it needs a target whose route turns | P2-1120 |
 
-## Closed rows (13)
+## Closed rows (14)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From | Closed |
 |---|---|---|---|---|---|---|---|---|---|
@@ -249,6 +248,7 @@ None: no system has 2 open rows of one class.
 | R-091 | 12-10 | self | hud | - | 10m | start card | subtitle top at two thirds of the height can overlap the mission start card at 77 percent | P2-1099 | 12-10 by P2-1117: gp_captions shots: no Devanagari row, 0 px over the shins, 0 px overlap with the start card |
 | R-102 | 12-10 | self | hud | - | 10m | gp_compass_banner | start card and a subtitle stack tight together bottom centre while driving | P2-1101 | 12-10 by P2-1117: gp_captions shots: no Devanagari row, 0 px over the shins, 0 px overlap with the start card |
 | R-135 | 12-10 | self | traffic | - | check | CP opposite-way side pairs s2468.2/.3, jn249782331 | still whole-stretch; 2 loops in one mid-task soak, none in the final | P2-1111 | 12-10 by P2-1129: Quick soak, space on, 3 seeds x 60 s: CP, ITO and frame 0 overlaps, 0 loops standing, 0 dead locks, 0 no-blocker (ticks 2.80 / 4.54 / 6.36 ms at load 3.0 to 3.7) |
+| R-162 | 12-10 | self | minimap | - | car | giver square | the giver's marigold square can sit under the arrow disc | P2-1119 | 12-10 by P2-1120: gp_minimap_marks_giver: the giver disc moves sideways off the arrow disc, 0 px overlap |
 
 ## Notes
 
