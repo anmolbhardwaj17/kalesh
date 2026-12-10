@@ -3495,3 +3495,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-10 18:23 refine R-120 added from P2-1074 [10m] passengers: people walk in straight lines through bollards and kerb barriers; no avoidance
 - 2026-12-10 18:23 refine R-121 added from P2-1074 [10m] passengers: riders thrown out just stand beside the auto; no fall or tumble
 - 2026-12-10 18:23 refine R-122 added from P2-1074 [check] passengers: people on foot are not counted for near misses
+- 2026-12-10 18:25 [P2-1075] start (attempt 1): Chaser: a mission car that hunts the player on the lane graph
