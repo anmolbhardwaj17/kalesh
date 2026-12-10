@@ -3538,3 +3538,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-10 20:40 [P2-1125] tagged: lane gameplay, look false
 - 2026-12-10 20:40 [P2-1077] deps now: P2-1076, P2-1075, P2-1115, P2-1125
 - 2026-12-10 20:40 order set: P2-1076, P2-1115, P2-1116, P2-1117, P2-1118, P2-1119, P2-1120, P2-1121, P2-1122, P2-1123, P2-1124, P2-1125, P2-1077
+- 2026-12-10 20:40 [P2-1103] skipped: RP-195 (owner 2026-12-10, GTA VI HUD look now): cut from this pass; the per group modes stay in hud.json and the page comes back after M02 with the pause menu look (DEFERRED.md row 'HUD settings page')
