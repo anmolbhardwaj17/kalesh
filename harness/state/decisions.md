@@ -1709,3 +1709,6 @@ Owner, inbox mmxgrwboz: "ok but those when i see i dont feel theya re taking ref
 
 ## 2026-12-10 P2-1097 clean lane links in the shared reader
 - Decision: lanes.gd hands every reader (traffic, signals, GPS router) the clean `next` and `back` of a new module lane_joins.gd; a link whose ends are over 2 m apart is retargeted to the joining piece of the same kind, else dropped, and a junction path with no `next` takes the lane that starts at its end. Why: one fix for all readers, the bake bytes stay (map locked). The tile's own links are checked on the worker in prepare(); the main thread checks again only pieces with links into other tiles or changed ones, so the order tiles arrive in does not change the result (tested). Cost at CP: 8.4 ms of join check over 14 tiles on the main thread (about 0.6 ms a tile).
+## 2026-12-10: Two Godots at a time again (owner)
+
+Anmol: "u can run 2 godots onw its ok". heavySlots back to 2 in kit.config.json, so the world lane and the gameplay lane builders can each run one Godot check at once. Each builder still passes --jobs 1 to verify.mjs (one Godot per builder), and full npm test runs stay one at a time. Why: the machine has room again and the two lanes stop waiting on each other.

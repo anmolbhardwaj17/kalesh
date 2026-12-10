@@ -21,7 +21,7 @@ Resume each: switch to its branch, merge origin/main, spawn the builder with "co
 World lane next: P2-1104 to P2-1113 (traffic foundation in order), then P2-1086, P2-1114 (task.mjs next --lane world).
 Gameplay lane next: P2-1100 hint stack, P2-1101 compass and minimap, P2-1102 map screen, P2-1074, P2-1075, P2-1076 M01, P2-1077 M02, P2-1103 HUD settings. Gameplay lane never edits game/world, render, ai, vehicles or game/debug/fly_probe.gd.
 
-One Godot at a time (Anmol): heavySlots 1, every brief says pass --jobs 1 to verify.mjs. Builders run checks in the foreground and never end a turn while a check runs. One background command per run, no until-loops, tail -f waiters or monitors. If Anmol says the machine is busy, pause Godot (mode line, notice, task notes, this file).
+Two Godots at a time (Anmol): heavySlots 2 (Anmol 2026-12-10: two Godots ok), builders still pass --jobs 1 to verify.mjs. Builders run checks in the foreground and never end a turn while a check runs. One background command per run, no until-loops, tail -f waiters or monitors. If Anmol says the machine is busy, pause Godot (mode line, notice, task notes, this file).
 
 Merge bar: works in its named view with real inputs (shot read), its own tests plus npm run check:merge green (HARNESS_QUIET_LOAD=0 on a loaded machine; run on the builder's commit after merging origin/main), 0 console errors. A load stall gets one rerun alone. One round. Leftovers: task.mjs done <id> --summary "..." --refine "sev|system|where|what" (sev car, 10m, 3m, perf or check), never follow-up tasks. Known on main: fly_mode fails (R-064), not a blocker. git restore game/assets/library before committing. Full npm test, verify --quick and perf only in the window.
 

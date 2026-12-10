@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-10T01:29:23.343Z",
+  "updated": "2026-12-10T10:22:12.020Z",
   "phases": [
     {
       "id": "P0",
@@ -39315,7 +39315,7 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [
         "RP-192 2026-12-10: kept and moved first as foundation step F1. Order: P2-1097, P2-1104 to P2-1113, then P2-1086.",
@@ -39325,7 +39325,10 @@
       "type": "system",
       "lane": "world",
       "order": 10,
-      "started": "2026-12-10T00:41:26.940Z"
+      "started": "2026-12-10T00:41:26.940Z",
+      "done": "2026-12-10T10:22:12.004Z",
+      "summary": "Shared lane reader (lanes.gd, lane_joins.gd, city_join.gd) retargets or drops next and back links whose ends are over 2 m apart. Before: CP 703 of 3889, ITO 175 of 927, frame Ring Road 71 of 793; after: 0 at all three, tile order independent. GPS route across the CP arc 1638 m, largest gap 0.01 m (was 54.57 m). traffic_ring_cp overlap 0, console errors 0. check:merge green with the drive smoke rerun alone after a load 76 stall.",
+      "commit": "688e2bdd9"
     },
     {
       "id": "P2-1098",
