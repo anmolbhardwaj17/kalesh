@@ -37,6 +37,8 @@
 ##   --traffic-ring=on    the live traffic ring (P2-958, game/ai/traffic_live.gd, game/data/traffic/ring.json): lane
 ##                        followers round the player on every tile outside the traffic zones; off by default until the
 ##                        cost pass W13. Read by the traffic node
+##   --givers=<on|off>   the mission givers (P2-1073, game/missions/givers.gd): their bodies, rings, talk and phone texts;
+##                        on in play, off under --verify unless on is given (the giver markers always follow the save)
 ##   --people-ring=on     the people ring (P2-960, game/ai/people_ring.gd, game/data/people/ring.json): walkers on the
 ##                        footpaths round the player by area class outside the people zones; off by default until the
 ##                        cost pass W13 (a harness run needs --people=on too). Read by the people node

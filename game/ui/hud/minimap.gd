@@ -8,6 +8,8 @@
 ##   blip    the target, clamped to the edge when off the map; the player arrow in the middle
 ##   readout the distance left along the route, on the top edge (plus the straight line from its end to the target
 ##           while the target is past the loaded city: gps.gd interim)
+## givers  (P2-1073) the talk givers of the playing lead (autoload Givers markers()): a marigold square with the
+##           lead's letter, drawn only inside the map
 ## Visibility Dynamic, On or Off (hud.json; minimap_model.gd). Hooks left for later: the search tint (tint()), police
 ## blips and the turn card (refine rows of the wanted HUD and the route guidance).
 ## The logic is minimap_model.gd; this view steps it on the sim clock through hud.gd.
@@ -49,6 +51,8 @@ var route_px := PackedVector2Array()
 var pieces_drawn := 0
 var builds := 0
 var build_ms := 0.0
+## The giver markers drawn this frame: [{id, pos: [x, y] map px}].
+var giver_px: Array = []
 ## Hook for the wanted HUD: a tint over the map during a police search (Color(0, 0, 0, 0) for none).
 var tint := Color(0, 0, 0, 0)
 
@@ -75,10 +79,20 @@ class Overlay extends Control:
 	var blip_r := 6.0
 	var blip_kind := ""
 	var tint := Color(0, 0, 0, 0)
+	var givers := PackedVector2Array()
+	var giver_letter := ""
 
 	func _draw() -> void:
 		if tint.a > 0.0:
 			draw_rect(Rect2(Vector2.ZERO, size), tint)
+		for g in givers:
+			var h := blip_r * 1.25
+			draw_rect(Rect2(g - Vector2(h + 1.5, h + 1.5), Vector2(h + 1.5, h + 1.5) * 2.0), Color(0, 0, 0, 0.65))
+			draw_rect(Rect2(g - Vector2(h, h), Vector2(h, h) * 2.0), Color("#ffb224"))
+			var f := ThemeDB.fallback_font
+			var fs := int(h * 1.6)
+			var w := f.get_string_size(giver_letter, HORIZONTAL_ALIGNMENT_LEFT, -1, fs)
+			draw_string(f, g + Vector2(-w.x * 0.5, fs * 0.36), giver_letter, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color(0.08, 0.08, 0.08))
 		if blip_at.x < INF:
 			draw_circle(blip_at, blip_r + 2.0, Color(0, 0, 0, 0.6))
 			if blip_kind == "waypoint":
@@ -181,6 +195,7 @@ func refresh(player: Node3D, mode: String, on_mission: bool, hurt: bool, scale_k
 	model.seen(in_vehicle, on_mission, has_target, hurt, kmh)
 	visible = model.visible()
 	if not visible:
+		giver_px = []
 		return
 	var at: Vector3 = player.foot_position() if player.has_method("foot_position") else player.global_position
 	player_plan = Vector2(at.x, at.z)
@@ -195,6 +210,7 @@ func refresh(player: Node3D, mode: String, on_mission: bool, hurt: bool, scale_k
 	if lanes != null:
 		_build_roads(lanes)
 	_show_route(gps, xf)
+	_show_givers(xf)
 	_over.arrow_at = size * 0.5
 	_over.arrow_rot = 0.0 if in_vehicle else heading
 	_over.arrow_r = 8.0 * k
@@ -336,6 +352,24 @@ func _show_route(gps: Node, xf: Transform2D) -> void:
 		_readout.position = Vector2(size.x - rz.x - 8 * k, -rz.y * 0.5)
 
 
+## The talk givers of the playing lead inside the map (GP-10).
+func _show_givers(xf: Transform2D) -> void:
+	giver_px = []
+	var pts := PackedVector2Array()
+	var g := get_node_or_null("/root/Givers")
+	var lead := ""
+	if g != null:
+		lead = str(g.get("lead"))
+		var inner := Rect2(Vector2.ZERO, size).grow(-BLIP_INSET * k)
+		for m: Dictionary in g.markers():
+			var p: Vector2 = xf * (m.at as Vector2)
+			if inner.has_point(p):
+				pts.append(p)
+				giver_px.append({"id": m.id, "pos": [snappedf(p.x, 0.1), snappedf(p.y, 0.1)]})
+	_over.givers = pts
+	_over.giver_letter = {"driver": "B", "cop": "M", "fixer": "D"}.get(lead, "?")
+
+
 ## The element hud('info') reads: {visible, text (the readout), value, rect}; value carries the frame and the route.
 func info(text_px: Callable) -> Dictionary:
 	var r := get_global_rect()
@@ -364,5 +398,5 @@ func info(text_px: Callable) -> Dictionary:
 			"readoutPx": text_px.call(_readout_label) if _readout != null and _readout.visible else null,
 			"routeColour": _route.default_color.to_html(false) if _route != null and _route.visible else null,
 			"blip": {"pos": [snappedf(blip.pos.x, 0.1), snappedf(blip.pos.y, 0.1)], "clamped": blip.clamped} if not blip.is_empty() else null,
-			"route": head, "configErrors": config_errors,
+			"route": head, "configErrors": config_errors, "givers": giver_px,
 		}}

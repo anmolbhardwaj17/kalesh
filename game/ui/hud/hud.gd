@@ -134,7 +134,7 @@ func _process(_delta: float) -> void:
 	_read_money()
 	_read_health(pm, player)
 	kmh_now = Model.kmh(float(player.get("speed"))) if mode == "vehicle" and "speed" in player else 0
-	usables = Model.pick_usables(Prompt.items(get_tree(), player)) if mode == "foot" else {"dots": [], "prompt": {}}
+	usables = Model.pick_usables(Prompt.items(get_tree(), player) if mode == "foot" else Prompt.ride_items(get_tree(), player, kmh_now, 3.6))
 	_show()
 
 
