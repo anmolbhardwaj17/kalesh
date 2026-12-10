@@ -30,6 +30,7 @@ static func info(h: CanvasLayer) -> Dictionary:
 		"speed": _el(h._speed, h._speed_num.text, h.kmh_now),
 		"minimap": h.minimap.info(_font_px),
 		"compass": h.compass.info(),
+		"wanted": h.wanted.info(),
 		"hints": h.hints.info(),
 	}
 	var panels: Array = []

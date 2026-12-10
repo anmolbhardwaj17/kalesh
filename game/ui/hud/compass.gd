@@ -1,33 +1,40 @@
-## The grey compass strip top centre (P2-1101; harness/design/HUD_GTA6_REFERENCE.md sections 2 and 4, rule 5 of
-## section 6). A thin strip in the HUD's top centre slot (compass.widthFrac of the width, 40 percent): ticks every 15
-## degrees, N E S W from game/data/translations/ui.csv compass_*, turned with the camera's heading on foot and the
-## vehicle's heading when driving. Markers under the ticks, one meaning per shape and colour (as the minimap):
-##   objective  marigold circle   the current mission objective (the runner's marker), else a GPS objective target
-##   waypoint   white diamond     the player's own waypoint (the GPS target of kind waypoint)
-##   giver      marigold square   a mission giver of the playing lead within compass.giverM (Givers markers())
-##   custom     a circle          `custom` (a hook the map task fills: {id: {at: Vector2 world plan, colour: Color}})
-## A marker past the strip's range clamps to its end. The GPS target (or the objective with no GPS target) carries its
-## distance (the minimap's route distance when it has one, else straight). Hook only: `tint`, the police red and blue
-## over the strip (DEFERRED.md 'Wanted HUD'). The logic is compass_model.gd; the HUD (hud.gd) steps it on the sim
-## clock and shows and hides it through its motion module (group "compass").
+## The compass top centre (P2-1101; harness/design/HUD_GTA6_REFERENCE.md sections 2 and 4, rule 5 of section 6),
+## restyled like GTA VI in P2-1121 (owner direction 2026-12-10, the top of caption_and_prompt.png): no strip or panel
+## behind it, the N E S W letters (game/data/translations/ui.csv compass_*) small and faint in the look kit's caption
+## font with its soft stacked shadow, turned with the camera's heading on foot and the vehicle's when driving, over
+## compass.widthFrac of the width (40 percent). Markers sit on the letters' row, each a small white disc with its kit
+## icon (hud_style.gd ICONS), one meaning per icon as on the minimap:
+##   objective  the marigold dot    the current mission objective (the runner's marker), else a GPS objective target
+##   waypoint   a dark dot          the player's own waypoint (the GPS target of kind waypoint)
+##   giver      the marigold talk   a mission giver of the playing lead within compass.giverM (Givers markers())
+##   custom     the flag            `custom` (a hook the map task fills: {id: {at: Vector2 world plan, colour: Color}})
+## A letter under a disc fades out. A marker past the range clamps to its end. The GPS target (or the objective with no
+## GPS target) carries its distance in small white text under its disc (the minimap's route distance when it has one,
+## else straight). Hook only: `tint`, the police red and blue on the letters (DEFERRED.md 'Wanted HUD'). The logic and
+## the look data are compass_model.gd; the HUD (hud.gd) steps it on the sim clock and shows and hides it through its
+## motion module (group "compass").
 extends Control
 
 const Model := preload("res://ui/hud/compass_model.gd")
 const Words := preload("res://ui/hud/hud_words.gd")
 const MinimapModel := preload("res://ui/hud/minimap_model.gd")
+const Style := preload("res://ui/hud/hud_style.gd")
 
-const BG := Color(0.1, 0.11, 0.12, 0.6)
-const INK := Color(0.95, 0.95, 0.92)
-const DIM := Color(0.7, 0.7, 0.68)
-const OBJECTIVE := Color("#ffb224")
+const INK := Style.TEXT
+const OBJECTIVE := Style.OBJECTIVE
 const WAYPOINT := Color(0.97, 0.97, 0.95)
-## Sizes at 1080p (px): the strip's height, its end padding (a clamped marker still fits), the marker radius, the
-## cardinal and the distance text.
+## Sizes at 1080p (px): the slot's height, its end padding (a clamped disc still fits), the row's centre from the top,
+## the marker disc's radius, the letters' and the distance text's size and weight (the kit's caption font, Figtree).
 const HEIGHT := 46.0
 const END_PAD := 16.0
-const MARK_R := 6.0
-const CARDINAL_PX := 18
-const DIST_PX := 16
+const ROW_Y := 14.0
+const MARK_R := 10.5
+const CARDINAL_PX := 17
+const CARDINAL_WEIGHT := 600
+const DIST_PX := 15
+const DIST_WEIGHT := 600
+## The disc's soft shadow: [grow px, alpha, offset down px] at 1080p, under the white disc.
+const DISC_SHADOW := [[3.0, 0.16, 1.0], [1.2, 0.32, 0.5]]
 
 var model := Model.new()
 var config_errors: Array[String] = []
@@ -41,9 +48,22 @@ var player_plan := Vector2.ZERO
 var markers: Array = []
 ## Hook for the map task: custom markers {id: {at: Vector2 world plan, colour: Color}}.
 var custom: Dictionary = {}
-## Hook for the wanted HUD: a tint over the strip during a police search (Color(0, 0, 0, 0) for none).
+## Hook for the wanted HUD: a tint on the letters during a police search (Color(0, 0, 0, 0) for none; never a panel).
 var tint := Color(0, 0, 0, 0)
 var wants := false
+## What the last _draw drew (P2-1121): {panels (0: no strip), letters [{word, alpha}], discs [{kind, icon, loaded}], labels}.
+var _drawn := {"panels": 0, "letters": [], "discs": [], "labels": 0}
+## The markers in draw order (the target last, over a giver's or a custom marker's disc) and the icon nodes over their
+## discs, one TextureRect each (P2-1121: a draw_texture_rect of the kit icon after the antialiased disc circles in the
+## same canvas item drew as a solid square of its modulate on Metal; a child TextureRect, the hud_style_sheet path,
+## draws it clean with mipmaps).
+var _order: Array = []
+## The game hour and day amount the texts' halo follows (P2-1121; DayClock read only).
+var hour := 15.0
+var day := 1.0
+## The distance texts' screen-local rects of the last _draw (glyph box), for the contrast check.
+var _label_rects: Array = []
+var _icons: Array[TextureRect] = []
 
 
 func _init() -> void:
@@ -87,6 +107,11 @@ func frame(h: CanvasLayer, player: Node3D, mode: String, on_mission: bool, top: 
 		heading = Model.heading_of(-cam.global_transform.basis.z)
 		heading_from = "camera"
 	var has_target := _gather(h)
+	var dc := get_node_or_null("/root/DayClock")
+	hour = float(dc.get("hour")) if dc != null else 15.0
+	day = Style.day_amount(hour)
+	_order = markers.filter(func(m: Dictionary) -> bool: return not m.target) + markers.filter(func(m: Dictionary) -> bool: return m.target)
+	_place_icons()
 	model.seen(driving, on_mission, has_target, markers.size())
 	var motion: RefCounted = h.motion
 	motion.group("compass").mode = model.visibility
@@ -123,7 +148,7 @@ func _gather(h: CanvasLayer) -> bool:
 	for id: String in custom:
 		var c: Variant = custom[id]
 		if c is Dictionary and c.get("at") is Vector2:
-			_add("custom", id, c.at, c.get("colour", INK) if c.get("colour") is Color else INK, false, -1.0)
+			_add("custom", id, c.at, c.get("colour") if c.get("colour") is Color else INK, false, -1.0)
 	return gps_on or obj is Vector3
 
 
@@ -144,49 +169,83 @@ static func _gps() -> Node:
 
 
 func _draw() -> void:
-	var r := Rect2(Vector2.ZERO, size)
-	var st := StyleBoxFlat.new()
-	st.bg_color = BG
-	st.set_corner_radius_all(int(6 * k))
-	draw_style_box(st, r)
-	if tint.a > 0.0:
-		draw_rect(r, tint)
-	var f := ThemeDB.fallback_font
+	var drawn := {"panels": 0, "letters": [], "discs": [], "labels": 0}
 	var cx := size.x * 0.5
-	var row := 26.0 * k
-	for t: Dictionary in Model.ticks(heading, deg_to_rad(model.range_deg), half_px()):
-		var x := cx + float(t.x)
-		if str(t.cardinal) != "":
-			var w := Words.word(str(t.cardinal))
-			var fs := int(round(CARDINAL_PX * k))
-			var sz := f.get_string_size(w, HORIZONTAL_ALIGNMENT_LEFT, -1, fs)
-			draw_string(f, Vector2(x - sz.x * 0.5, 3.0 * k + fs * 0.85), w, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, INK)
-		else:
-			var tall := 9.0 if int(t.deg) % 45 == 0 else 5.0
-			draw_line(Vector2(x, 4.0 * k), Vector2(x, (4.0 + tall) * k), DIM, maxf(1.0, 1.5 * k))
-	# the heading mark: a small caret at the top centre
-	draw_colored_polygon(PackedVector2Array([Vector2(cx - 5 * k, 0), Vector2(cx + 5 * k, 0), Vector2(cx, 5 * k)]), INK)
-	var my := row + 9.0 * k
+	var row := ROW_Y * k
 	var mr := MARK_R * k
-	for m: Dictionary in markers:
-		var at := Vector2(float(m.x), my)
-		draw_circle(at, mr + 2.0 * k, Color(0, 0, 0, 0.6))
-		match str(m.kind):
-			"waypoint":
-				var d := mr * 1.25
-				draw_colored_polygon(PackedVector2Array([at + Vector2(0, -d), at + Vector2(d, 0), at + Vector2(0, d), at + Vector2(-d, 0)]), m.colour)
-			"giver":
-				draw_rect(Rect2(at - Vector2(mr, mr), Vector2(mr, mr) * 2.0), m.colour)
-			_:
-				draw_circle(at, mr, m.colour)
+	var xs := markers.map(func(m: Dictionary) -> float: return float(m.x))
+	# the letters: small, faint, the kit's soft shadow; faded out where a disc sits on them (no panel behind)
+	var lf := Style.font("caption", CARDINAL_WEIGHT)
+	var f: Font = lf if lf != null else ThemeDB.fallback_font
+	var fs := int(round(CARDINAL_PX * k))
+	for t: Dictionary in Model.ticks(heading, deg_to_rad(model.range_deg), half_px()):
+		if str(t.cardinal) == "":
+			continue
+		var w := Words.word(str(t.cardinal))
+		var sz := f.get_string_size(w, HORIZONTAL_ALIGNMENT_LEFT, -1, fs)
+		var x := cx + float(t.x)
+		var a := Model.letter_alpha(x, sz.x * 0.5, xs, mr + 2.0 * k, Model.LETTER_FADE_PX * k)
+		if a > 0.005:
+			_text(f, Vector2(x - sz.x * 0.5, row + fs * 0.36), w, fs, Model.letter_colour(INK, tint, a), a / Model.LETTER_ALPHA, Model.halo("letter", day))
+		drawn.letters.append({"word": w, "alpha": snappedf(a, 0.001)})
+	# the markers: a white disc with its kit icon; the target's distance under it
+	var df := Style.font("caption", DIST_WEIGHT)
+	var f2: Font = df if df != null else ThemeDB.fallback_font
+	var fs2 := int(round(DIST_PX * k))
+	var labels := []
+	for m: Dictionary in _order:
+		var at := Vector2(float(m.x), row)
+		for l: Array in DISC_SHADOW:
+			draw_circle(at + Vector2(0.0, float(l[2]) * k), mr + float(l[0]) * k, Color(0, 0, 0, float(l[1])), true, -1.0, true)
+		draw_circle(at, mr, INK, true, -1.0, true)
+		var look := Model.marker_look(str(m.kind), m.colour)
+		drawn.discs.append({"kind": m.kind, "icon": look.icon, "loaded": Style.icon(str(look.icon)) != null})
 		if float(m.dist) >= 0.0:
 			var txt := MinimapModel.fmt_distance(float(m.dist))
-			var fs2 := int(round(DIST_PX * k))
-			var w2 := f.get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, fs2).x
-			var tx := at.x + mr + 5.0 * k
-			if tx + w2 > size.x - 4.0 * k:
-				tx = at.x - mr - 5.0 * k - w2
-			draw_string(f, Vector2(tx, my + fs2 * 0.36), txt, HORIZONTAL_ALIGNMENT_LEFT, -1, fs2, INK)
+			var w2 := f2.get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, fs2).x
+			var tx := Model.label_x(at.x, w2, size.x, 2.0 * k)
+			var base := Vector2(tx, row + mr + 4.0 * k + fs2 * 0.78)
+			_text(f2, base, txt, fs2, INK, 1.0, Model.halo("dist", day))
+			drawn.labels += 1
+			labels.append(Rect2(Vector2(tx, base.y - f2.get_ascent(fs2)), Vector2(w2, f2.get_ascent(fs2) + f2.get_descent(fs2))))
+	_drawn = drawn
+	_label_rects = labels
+
+
+## The kit icon of each marker in its own TextureRect over its disc (in _order, so the target's icon is on top).
+func _place_icons() -> void:
+	while _icons.size() < _order.size():
+		var r := TextureRect.new()
+		r.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		r.stretch_mode = TextureRect.STRETCH_SCALE
+		r.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+		r.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		add_child(r)
+		_icons.append(r)
+	var row := ROW_Y * k
+	var mr := MARK_R * k
+	for i in _icons.size():
+		var r := _icons[i]
+		if i >= _order.size():
+			r.visible = false
+			continue
+		var m: Dictionary = _order[i]
+		var look := Model.marker_look(str(m.kind), m.colour)
+		var side := mr * 2.0 * float(look.scale)
+		r.texture = Style.icon(str(look.icon))
+		r.self_modulate = look.tint
+		r.position = Vector2(float(m.x), row) - Vector2(side, side) * 0.5
+		r.size = Vector2(side, side)
+		r.visible = r.texture != null
+
+
+## A text with a stacked dark halo (layers [grow px, alpha, offset down px] at 1080p, Model.halo), its strength times
+## `shade`.
+func _text(f: Font, at: Vector2, txt: String, fs: int, colour: Color, shade: float, layers: Array) -> void:
+	for l: Array in layers:
+		draw_string_outline(f, at + Vector2(0.0, float(l[2]) * k), txt, HORIZONTAL_ALIGNMENT_LEFT, -1, fs,
+			maxi(1, int(round(float(l[0]) * k))), Color(0, 0, 0, float(l[1]) * clampf(shade, 0.0, 1.0)))
+	draw_string(f, at, txt, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, colour)
 
 
 ## hud('info').elements.compass and hud('compass'): {visible, text, rect, value}.
@@ -208,4 +267,10 @@ func info() -> Dictionary:
 		"value": {"setting": model.visibility, "why": model.why, "calmS": snappedf(model.calm_t, 0.01), "wants": wants,
 			"headingDeg": snappedf(rad_to_deg(heading), 0.01), "headingFrom": heading_from, "rangeDeg": model.range_deg,
 			"centreX": snappedf(size.x * 0.5, 0.01), "pxPerDeg": snappedf(px_per_deg(), 0.0001), "markers": ms, "cardinals": cards,
-			"custom": custom.size(), "tint": tint.a > 0.0, "configErrors": config_errors}}
+			"custom": custom.size(), "tint": tint.a > 0.0, "configErrors": config_errors,
+			"panels": int(_drawn.panels), "look": {"letterAlpha": Model.LETTER_ALPHA, "letters": _drawn.letters, "discs": _drawn.discs,
+			"labels": _drawn.labels, "discPx": snappedf(MARK_R * 2.0 * k, 0.1), "letterPx": int(round(CARDINAL_PX * k)),
+			"distPx": int(round(DIST_PX * k)), "font": str(Style.FONTS.caption.family), "hour": snappedf(hour, 0.01), "day": snappedf(day, 0.001),
+			"letterHalo": "caption" if Model.halo("letter", day) == Style.CAPTION_HALO else "kit", "distHalo": "caption",
+			"labelRects": _label_rects.map(func(q: Rect2) -> Array: return [snappedf(r.position.x + q.position.x, 0.1), snappedf(r.position.y + q.position.y, 0.1),
+				snappedf(q.size.x, 0.1), snappedf(q.size.y, 0.1)])}}}

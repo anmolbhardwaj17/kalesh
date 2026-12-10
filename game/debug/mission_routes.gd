@@ -26,6 +26,8 @@
 ##   hud('givers')          the mission givers (game/missions/givers.gd info(), P2-1073): lead, offers, markers, the
 ##                          givers in the scene, the ring the player is in, the talk, the phone queue and its card,
 ##                          the minimap's giver markers; read only (E and Y are real keys through input/fly('key'))
+##   hud('wanted', opts)    the wanted stars and chips (game/ui/hud/hud_wanted.gd info(), P2-1122); opts {reduced: bool}
+##                          sets the reduced motion setting as the settings would (fades, the soft pulse)
 ##   hud('style', opts)     the HUD look kit (game/ui/hud/hud_style.gd info() at the game hour, P2-1116): fonts, icons,
 ##                          the panel tint; opts {sheet: true | false} shows or removes the kit sheet (every text style
 ##                          and icon in its HUD place over the street, game/debug/hud_style_sheet.gd), display only
@@ -132,7 +134,12 @@ func _hud(a: Array) -> Dictionary:
 			return {"ok": true, "result": gv.info()}
 		"style":
 			return _style(a[1] if a.size() > 1 else {})
-	return {"ok": false, "error": "hud(cmd): cmd is info, demo, minimap, compass, hints, map, subs, say, givers or style, or hud(true|false) (got '%s')" % cmd}
+		"wanted":
+			var wo: Variant = a[1] if a.size() > 1 else {}
+			if wo is Dictionary and (wo as Dictionary).has("reduced"):
+				hud.motion.reduced = bool(wo.reduced)
+			return {"ok": true, "result": hud.wanted.info()}
+	return {"ok": false, "error": "hud(cmd): cmd is info, demo, minimap, compass, hints, map, subs, say, givers, style or wanted, or hud(true|false) (got '%s')" % cmd}
 
 
 ## hud('minimap', {probe}) (P2-1119): a bright white card drawn on a canvas layer under the HUD behind the left half

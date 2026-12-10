@@ -1156,7 +1156,12 @@
       "where": "top right stack",
       "what": "a long phone text pushes the money below the top third",
       "from": "P2-1099",
-      "state": "open"
+      "state": "closed",
+      "closed": {
+        "at": "2026-12-10T21:21:11.641Z",
+        "by": "P2-1122",
+        "note": "gp_hud_wanted all on: 0 px overlap, money ends at 269 px, phone card 167 px"
+      }
     },
     {
       "id": "R-093",
@@ -1293,7 +1298,12 @@
       "where": "compass",
       "what": "grey strip and default font; Teko, Mukta and marigold accents are look-pass work",
       "from": "P2-1101",
-      "state": "open"
+      "state": "closed",
+      "closed": {
+        "at": "2026-12-10T20:59:59.592Z",
+        "by": "P2-1121",
+        "note": "gp_compass shots: no strip, kit look; giver bearing within 0.001 degrees"
+      }
     },
     {
       "id": "R-104",
@@ -1305,7 +1315,12 @@
       "where": "gp_compass",
       "what": "giver marker on the strip is not bearing-checked: no giver was in range while DRV0 ran",
       "from": "P2-1101",
-      "state": "open"
+      "state": "closed",
+      "closed": {
+        "at": "2026-12-10T21:00:02.488Z",
+        "by": "P2-1121",
+        "note": "gp_compass shots: no strip, kit look; giver bearing within 0.001 degrees"
+      }
     },
     {
       "id": "R-105",
@@ -2083,6 +2098,102 @@
       "where": "boot_title",
       "what": "check:merge smoke failed once on the engine CowData line with scenarios side by side under load; clean alone",
       "from": "P2-1131",
+      "state": "open"
+    },
+    {
+      "id": "R-169",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "hud",
+      "class": "",
+      "sev": "10m",
+      "where": "compass",
+      "what": "the talk icon inside the marigold giver disc is tiny",
+      "from": "P2-1121",
+      "state": "open"
+    },
+    {
+      "id": "R-170",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "hud",
+      "class": "",
+      "sev": "10m",
+      "where": "compass",
+      "what": "night letters read a little brighter than the day ones",
+      "from": "P2-1121",
+      "state": "open"
+    },
+    {
+      "id": "R-171",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "hud",
+      "class": "",
+      "sev": "10m",
+      "where": "compass",
+      "what": "two discs clamped at an end: a lower disc's icon can sit on top of the target's disc",
+      "from": "P2-1121",
+      "state": "open"
+    },
+    {
+      "id": "R-172",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "hud",
+      "class": "",
+      "sev": "10m",
+      "where": "compass",
+      "what": "the letters sit on the marker row; in the reference they sit slightly under the disc",
+      "from": "P2-1121",
+      "state": "open"
+    },
+    {
+      "id": "R-173",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "hud",
+      "class": "",
+      "sev": "car",
+      "where": "top right",
+      "what": "the money still draws on the old grey panel beside the panel-free stars",
+      "from": "P2-1122",
+      "state": "open"
+    },
+    {
+      "id": "R-174",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "hud",
+      "class": "",
+      "sev": "10m",
+      "where": "top right",
+      "what": "large gap between the chips and the money (the empty reserved weapon slot)",
+      "from": "P2-1122",
+      "state": "open"
+    },
+    {
+      "id": "R-175",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "hud",
+      "class": "",
+      "sev": "10m",
+      "where": "wanted",
+      "what": "chips are a brighter red than the reference's muted red",
+      "from": "P2-1122",
+      "state": "open"
+    },
+    {
+      "id": "R-176",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "hud",
+      "class": "",
+      "sev": "10m",
+      "where": "wanted",
+      "what": "star gap a little tighter than the reference",
+      "from": "P2-1122",
       "state": "open"
     }
   ],
