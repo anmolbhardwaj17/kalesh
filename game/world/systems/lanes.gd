@@ -1,11 +1,13 @@
 ## Streamed system: the lane graph of the loaded tiles, held as data for the later traffic and pursuit (TECH.md "Tile
 ## format": lane pieces `<lane>:<k>` cut at the tile lines, with `next` and `back` ids that cross tiles). It draws
 ## nothing and has no physics. Points are world metres. A piece whose `next` id is not here yet belongs to a tile
-## that is not loaded.
+## that is not loaded. The `next` and `back` lists are the clean ones (P2-1097, lane_joins.gd): a link whose ends do not
+## meet is retargeted to the piece that joins there or dropped; the links as read stay in `nx0` and `bk0`.
 ## Budget: one data step a tile, off the mesh and collider lanes.
 extends RefCounted
 
 const TileReader := preload("res://world/streaming/tile_reader.gd")
+const LaneJoins := preload("res://world/systems/lane_joins.gd")
 
 ## Every mode, for pieces of tiles baked before P2-042.
 const ALL_MODES := ["car", "auto", "two_wheeler", "cycle", "foot", "emergency"]
@@ -31,6 +33,11 @@ var _grid := {}
 var prefix := {}
 var bridge_next := {}
 var bridge_back := {}
+## The composite city's set of each tile (city_index.gd sets: pilot, rim, framerim, frame), for the join counts by
+## source; empty in a one-set city (a prefixed tile counts as frame, the rest as pilot).
+var sets := {}
+## The join check of the links (P2-1097): counts in joins.report().
+var joins: RefCounted = LaneJoins.new(pieces)
 
 
 ## Worker thread: the tile's pieces with their points moved to world metres (a few hundred points a tile).
@@ -42,6 +49,7 @@ func prepare(tile: Dictionary) -> Variant:
 	var points := TileReader.lane_points(tile)
 	var origin: Vector3 = tile.origin
 	var pre: String = prefix.get(tile.key, "")
+	var src := _source(tile.key, pre)
 	for l: Dictionary in head.list:
 		var pts := points.slice(int(l.start), int(l.start) + int(l.count))
 		var length := 0.0
@@ -55,17 +63,22 @@ func prepare(tile: Dictionary) -> Variant:
 		if pre != "":
 			nx = nx.map(func(r: Variant) -> String: return pre + str(r))
 			bk = bk.map(func(r: Variant) -> String: return pre + str(r))
+		var br: Array = []
 		if bridge_next.has(pid):
 			nx = nx + (bridge_next[pid] as Array)
+			br.append_array(bridge_next[pid])
 		if bridge_back.has(pid):
 			bk = bk + (bridge_back[pid] as Array)
+			br.append_array(bridge_back[pid])
 		out.append({
 			"id": pid, "of": str(l.get("of", "")), "kind": str(l.get("kind", "lane")), "cls": str(l.get("cls", "")),
-			"layer": int(l.get("layer", 0)), "width": float(l.get("widthM", 0.0)), "next": nx, "back": bk,
+			"layer": int(l.get("layer", 0)), "width": float(l.get("widthM", 0.0)), "next": nx.duplicate(), "back": bk.duplicate(),
+			"nx0": nx, "bk0": bk, "br": br, "src": src,
 			"modes": l.get("modes", ALL_MODES), "private": bool(l.get("private", false)),
 			"tile": tile.key, "pts": pts, "length": length, "cells": _cells_of(pts),
 		})
-	return {"pieces": out, "on": false}
+	# (P2-1097) the tile's own links checked here, off the main thread
+	return {"pieces": out, "on": false, "jx": LaneJoins.local(out)}
 
 
 ## The composite city's lane joins (P2-468): each bridge {from, to} makes `to` go on from `from`.
@@ -85,12 +98,21 @@ func add_bridges(list: Array) -> void:
 			(bridge_back[z] as Array).append(a)
 
 
-func attach(_tile: Dictionary, part: Variant) -> bool:
+func attach(tile: Dictionary, part: Variant) -> bool:
 	for p: Dictionary in part.pieces:
+		if not p.has("nx0"):
+			# a piece made by hand (test fixtures): its lists are the links as read
+			p["nx0"] = (p.get("next", []) as Array).duplicate()
+			p["bk0"] = (p.get("back", []) as Array).duplicate()
+			p["br"] = []
+			p["src"] = "pilot"
 		if pieces.has(p.id):
 			_grid_drop(pieces[p.id])
+			joins.on_dispose([pieces[p.id]])
 		pieces[p.id] = p
 		_grid_add(p)
+	var key: Variant = tile.get("key", (part.pieces[0] as Dictionary).get("tile") if not (part.pieces as Array).is_empty() else null)
+	joins.on_attach(key, part)
 	part.on = true
 	return true
 
@@ -100,7 +122,9 @@ func dispose(tile: Dictionary, part: Variant) -> bool:
 		for p: Dictionary in part.pieces:
 			if pieces.has(p.id) and pieces[p.id].tile == tile.key:
 				_grid_drop(pieces[p.id])
+				joins.on_dispose([pieces[p.id]])
 				pieces.erase(p.id)
+		joins.drop_part(tile.get("key"))
 	part.on = false
 	part.pieces = [] as Array[Dictionary]
 	return true
@@ -226,6 +250,18 @@ func closest_on(id: String, x: float, y: float, z: float, max_dy := INF) -> Dict
 
 func info() -> Dictionary:
 	return {"pieces": pieces.size()}
+
+
+## The source of a tile's own links for the join counts: pilot, frame or rim (bridges are counted apart).
+func _source(key: Variant, pre: String) -> String:
+	match str(sets.get(key, "")):
+		"frame":
+			return "frame"
+		"rim", "framerim":
+			return "rim"
+		"pilot":
+			return "pilot"
+	return "frame" if pre != "" else "pilot"
 
 
 ## The grid cells a piece passes through (worked out on the worker thread in prepare()).
