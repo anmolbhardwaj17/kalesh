@@ -992,6 +992,54 @@
       "what": "1 of 20 fails: --dry with --changed (seen in P2-1095 check:merge, not in its diff)",
       "from": "",
       "state": "open"
+    },
+    {
+      "id": "R-083",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "givers",
+      "class": "",
+      "sev": "10m",
+      "where": "M01 stand",
+      "what": "the elder faces the road, not the player, while talking, and stands about 0.3 m from a rank auto",
+      "from": "P2-1073",
+      "state": "open"
+    },
+    {
+      "id": "R-084",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "hud",
+      "class": "",
+      "sev": "10m",
+      "where": "phone card",
+      "what": "header reads New message . Chacha (message): drop the doubled word",
+      "from": "P2-1073",
+      "state": "open"
+    },
+    {
+      "id": "R-085",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "hud",
+      "class": "",
+      "sev": "3m",
+      "where": "talk",
+      "what": "a small white usable dot stays over the elder's head while he talks",
+      "from": "P2-1073",
+      "state": "open"
+    },
+    {
+      "id": "R-086",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "givers",
+      "class": "",
+      "sev": "check",
+      "where": "gp_giver_phone",
+      "what": "last run before the final givers.gd and giver_body.gd edits; the pass card was not seen together with the text, so no-text-under-card is shown by 0 overlap frames only",
+      "from": "P2-1073",
+      "state": "open"
     }
   ],
   "notes": [
