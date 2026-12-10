@@ -3625,3 +3625,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-11 01:50 [P2-1135] tagged: lane world, look auto
 - 2026-12-11 01:50 [P2-1133] tagged: lane world, look auto
 - 2026-12-11 01:50 [P2-1134] tagged: lane world, look auto
+- 2026-12-11 01:50 [P2-1133] moved P2 -> P2, priority 1
