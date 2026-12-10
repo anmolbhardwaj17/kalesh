@@ -2,7 +2,7 @@
 
 Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows: 185 (open 164, closed 21). Open by sev: car 28, 10m 48, 3m 16, perf 19, check 53.
+Rows: 185 (open 163, closed 22). Open by sev: car 27, 10m 48, 3m 16, perf 19, check 53.
 
 ## How to use it
 
@@ -19,7 +19,7 @@ None: no system has 2 open rows of one class.
 
 ## Open rows by system
 
-- hud: 33 (car 2, 10m 21, 3m 4, check 6)
+- hud: 32 (car 1, 10m 21, 3m 4, check 6)
 - traffic: 31 (car 5, 10m 2, 3m 1, perf 8, check 15)
 - missions: 12 (car 1, 10m 5, 3m 1, check 5)
 - map screen: 8 (10m 6, check 2)
@@ -73,7 +73,7 @@ None: no system has 2 open rows of one class.
 - world/ai: 1 (check 1)
 - Yamuna: 1 (10m 1)
 
-## Open rows (164)
+## Open rows (163)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
@@ -229,7 +229,6 @@ None: no system has 2 open rows of one class.
 | R-170 | 12-10 | self | hud | - | 10m | compass | night letters read a little brighter than the day ones | P2-1121 |
 | R-171 | 12-10 | self | hud | - | 10m | compass | two discs clamped at an end: a lower disc's icon can sit on top of the target's disc | P2-1121 |
 | R-172 | 12-10 | self | hud | - | 10m | compass | the letters sit on the marker row; in the reference they sit slightly under the disc | P2-1121 |
-| R-173 | 12-10 | self | hud | - | car | top right | the money still draws on the old grey panel beside the panel-free stars | P2-1122 |
 | R-175 | 12-10 | self | hud | - | 10m | wanted | chips are a brighter red than the reference's muted red | P2-1122 |
 | R-176 | 12-10 | self | hud | - | 10m | wanted | star gap a little tighter than the reference | P2-1122 |
 | R-177 | 12-10 | self | hud | - | 10m | weapon card | the numerals' outline is thinner than the reference halo | P2-1123 |
@@ -242,7 +241,7 @@ None: no system has 2 open rows of one class.
 | R-184 | 12-10 | self | hud | - | 3m | hints | the wide Space pill pushes its words right of the other rows | P2-1124 |
 | R-185 | 12-10 | self | hud | - | 10m | goal text night | a lamp post behind the goal text cuts the words at night (no backing at all) | P2-1124 |
 
-## Closed rows (21)
+## Closed rows (22)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From | Closed |
 |---|---|---|---|---|---|---|---|---|---|
@@ -266,6 +265,7 @@ None: no system has 2 open rows of one class.
 | R-104 | 12-10 | self | hud | - | check | gp_compass | giver marker on the strip is not bearing-checked: no giver was in range while DRV0 ran | P2-1101 | 12-10 by P2-1121: gp_compass shots: no strip, kit look; giver bearing within 0.001 degrees |
 | R-135 | 12-10 | self | traffic | - | check | CP opposite-way side pairs s2468.2/.3, jn249782331 | still whole-stretch; 2 loops in one mid-task soak, none in the final | P2-1111 | 12-10 by P2-1129: Quick soak, space on, 3 seeds x 60 s: CP, ITO and frame 0 overlaps, 0 loops standing, 0 dead locks, 0 no-blocker (ticks 2.80 / 4.54 / 6.36 ms at load 3.0 to 3.7) |
 | R-162 | 12-10 | self | minimap | - | car | giver square | the giver's marigold square can sit under the arrow disc | P2-1119 | 12-10 by P2-1120: gp_minimap_marks_giver: the giver disc moves sideways off the arrow disc, 0 px overlap |
+| R-173 | 12-10 | self | hud | - | car | top right | the money still draws on the old grey panel beside the panel-free stars | P2-1122 | 12-10 by P2-1124: fixed in the text group rework |
 | R-174 | 12-10 | self | hud | - | 10m | top right | large gap between the chips and the money (the empty reserved weapon slot) | P2-1122 | 12-10 by P2-1123: each top right group takes room only as far as it shows; money ends at 203 px with no weapon |
 
 ## Notes

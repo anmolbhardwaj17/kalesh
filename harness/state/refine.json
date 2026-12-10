@@ -2173,7 +2173,12 @@
       "where": "top right",
       "what": "the money still draws on the old grey panel beside the panel-free stars",
       "from": "P2-1122",
-      "state": "open"
+      "state": "closed",
+      "closed": {
+        "at": "2026-12-10T22:22:18.301Z",
+        "by": "P2-1124",
+        "note": "fixed in the text group rework"
+      }
     },
     {
       "id": "R-174",

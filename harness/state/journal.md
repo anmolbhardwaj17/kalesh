@@ -3695,3 +3695,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-11 03:52 refine R-037 closed by P2-1124: fixed in the text group rework
 - 2026-12-11 03:52 refine R-084 closed by P2-1124: fixed in the text group rework
 - 2026-12-11 03:52 refine R-097 closed by P2-1124: fixed in the text group rework
+- 2026-12-11 03:52 refine R-173 closed by P2-1124: fixed in the text group rework
