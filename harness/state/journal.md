@@ -3597,3 +3597,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-10 23:59 refine R-091 closed by P2-1117: gp_captions shots: no Devanagari row, 0 px over the shins, 0 px overlap with the start card
 - 2026-12-10 23:59 refine R-102 closed by P2-1117: gp_captions shots: no Devanagari row, 0 px over the shins, 0 px overlap with the start card
 - 2026-12-11 00:01 [P2-1133] added: A ring body is never let onto a lane chain with no way on, and one held at a road's end in sight gives way within 20 s (type bug)
+- 2026-12-11 00:01 [P2-1134] added: The quick traffic soak sees stands over 20 s in sight and fails on one (type tooling)
