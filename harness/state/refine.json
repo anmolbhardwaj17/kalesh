@@ -1117,6 +1117,30 @@
       "what": "a long phone text pushes the money below the top third",
       "from": "P2-1099",
       "state": "open"
+    },
+    {
+      "id": "R-093",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "traffic",
+      "class": "",
+      "sev": "perf",
+      "where": "golden_pd01_life",
+      "what": "tick max 8.9 ms against main 3.0 and 146 bodies made against 135: zone spares picked with kit empty rarely match the model-keyed shelf; judge in the window",
+      "from": "P2-1104",
+      "state": "open"
+    },
+    {
+      "id": "R-094",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "vehicles",
+      "class": "",
+      "sev": "check",
+      "where": "Solid.parked_box",
+      "what": "parked boxes still read meta.dims, 0.1 to 0.3 m short of the drawn procedural bus, truck and loader",
+      "from": "P2-1104",
+      "state": "open"
     }
   ],
   "notes": [

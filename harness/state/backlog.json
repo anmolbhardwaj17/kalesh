@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-10T10:38:23.981Z",
+  "updated": "2026-12-10T11:01:04.333Z",
   "phases": [
     {
       "id": "P0",
@@ -39521,7 +39521,7 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-12-10T00:38:25.344Z",
@@ -39529,7 +39529,10 @@
       "lane": "world",
       "look": false,
       "order": 20,
-      "started": "2026-12-10T10:24:24.164Z"
+      "started": "2026-12-10T10:24:24.164Z",
+      "done": "2026-12-10T11:01:04.316Z",
+      "summary": "Model picked in traffic.gd new_agent with the same seeded draw (rng stream unchanged); a.hl, a.hw, a.hh from the drawn mesh box (meta.dims only without a mesh); body shelf keyed by model; refused live spawns restore the rng. Unit test: 7 kinds, 23 models, 0 off by over 0.05 m; shelf reuse keeps size. P2-1095 long-body test: before 0.245 m overlap, after 0.000 m. golden_pd01_life checks green except the 1.0 ms cost line main also fails (1.43 vs 1.37 ms), alive 126 vs 125, kinds match main, 0 console errors. check:merge green on c06fa5002.",
+      "commit": "c06fa5002"
     },
     {
       "id": "P2-1105",

@@ -2,7 +2,7 @@
 
 Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows: 92 (open 89, closed 3). Open by sev: car 18, 10m 24, 3m 9, perf 12, check 26.
+Rows: 94 (open 91, closed 3). Open by sev: car 18, 10m 24, 3m 9, perf 13, check 27.
 
 ## How to use it
 
@@ -21,7 +21,7 @@ None: no system has 2 open rows of one class.
 
 - hud: 13 (car 2, 10m 7, 3m 2, check 2)
 - missions: 7 (10m 2, check 5)
-- traffic: 5 (car 1, 10m 1, perf 2, check 1)
+- traffic: 6 (car 1, 10m 1, perf 3, check 1)
 - harness: 4 (check 4)
 - map screen: 4 (10m 2, check 2)
 - backdrop band: 3 (car 2, perf 1)
@@ -61,11 +61,12 @@ None: no system has 2 open rows of one class.
 - skyline marks: 1 (car 1)
 - skyline rim: 1 (car 1)
 - streaming: 1 (perf 1)
+- vehicles: 1 (check 1)
 - wanted HUD: 1 (10m 1)
 - wires (Blender): 1 (10m 1)
 - Yamuna: 1 (10m 1)
 
-## Open rows (89)
+## Open rows (91)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
@@ -158,6 +159,8 @@ None: no system has 2 open rows of one class.
 | R-090 | 12-10 | self | hud | - | 10m | mission timer | appears at full strength when a timer starts while the tracker already shows | P2-1099 |
 | R-091 | 12-10 | self | hud | - | 10m | start card | subtitle top at two thirds of the height can overlap the mission start card at 77 percent | P2-1099 |
 | R-092 | 12-10 | self | hud | - | 10m | top right stack | a long phone text pushes the money below the top third | P2-1099 |
+| R-093 | 12-10 | self | traffic | - | perf | golden_pd01_life | tick max 8.9 ms against main 3.0 and 146 bodies made against 135: zone spares picked with kit empty rarely match the model-keyed shelf; judge in the window | P2-1104 |
+| R-094 | 12-10 | self | vehicles | - | check | Solid.parked_box | parked boxes still read meta.dims, 0.1 to 0.3 m short of the drawn procedural bus, truck and loader | P2-1104 |
 
 ## Closed rows (3)
 
