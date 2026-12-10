@@ -3505,3 +3505,9 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-10 18:46 refine R-126 added from P2-1110 [perf] traffic: a refused attempt costs about 45 us, mostly making the agent to learn its size; test the window with a cheap smallest-body bound first
 - 2026-12-10 18:46 refine R-127 added from P2-1110 [check] traffic: only 3 long car_any bodies over 400 attempts; the long body line passes on a small count
 - 2026-12-10 18:47 [P2-1111] start (attempt 1): The live traffic ring drives on the space ledger behind --traffic-space=on
+- 2026-12-10 19:13 [P2-1075] done: Chaser (game/missions/chaser.gd): a mission car hunts the player on the lane graph; caught at 21.0 s, lost after a 634 m escape at 57.6 s, 0 bad pieces and 0 stops in 3 runs; cameo ends at 20.02 s and turns off at the next junction. 14 suites pass; check:merge green on 5256cbf51, 0 console errors.
+- 2026-12-10 19:13 refine R-128 added from P2-1075 [10m] missions: dark car capped at 35 km/h, margin small (57.6 of 60 s); M02 should tune the cap
+- 2026-12-10 19:13 refine R-129 added from P2-1075 [10m] missions: the car reads small at 120 m
+- 2026-12-10 19:13 refine R-130 added from P2-1075 [10m] missions: jeep reads small at 26 m; patrol_car stand-in is a white saloon
+- 2026-12-10 19:13 refine R-131 added from P2-1075 [check] world/ai: no service lanes behind the CP blocks
+- 2026-12-10 19:13 refine R-132 added from P2-1075 [3m] missions: line of sight is a single ray

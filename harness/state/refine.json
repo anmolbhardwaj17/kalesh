@@ -1552,6 +1552,66 @@
       "what": "only 3 long car_any bodies over 400 attempts; the long body line passes on a small count",
       "from": "P2-1110",
       "state": "open"
+    },
+    {
+      "id": "R-128",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "missions",
+      "class": "",
+      "sev": "10m",
+      "where": "CHS0 at CP",
+      "what": "dark car capped at 35 km/h, margin small (57.6 of 60 s); M02 should tune the cap",
+      "from": "P2-1075",
+      "state": "open"
+    },
+    {
+      "id": "R-129",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "missions",
+      "class": "",
+      "sev": "10m",
+      "where": "gp_chaser_escape",
+      "what": "the car reads small at 120 m",
+      "from": "P2-1075",
+      "state": "open"
+    },
+    {
+      "id": "R-130",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "missions",
+      "class": "",
+      "sev": "10m",
+      "where": "gp_chaser_mirror",
+      "what": "jeep reads small at 26 m; patrol_car stand-in is a white saloon",
+      "from": "P2-1075",
+      "state": "open"
+    },
+    {
+      "id": "R-131",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "world/ai",
+      "class": "",
+      "sev": "check",
+      "where": "lanes round CP",
+      "what": "no service lanes behind the CP blocks",
+      "from": "P2-1075",
+      "state": "open"
+    },
+    {
+      "id": "R-132",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "missions",
+      "class": "",
+      "sev": "3m",
+      "where": "chaser.gd",
+      "what": "line of sight is a single ray",
+      "from": "P2-1075",
+      "state": "open"
     }
   ],
   "notes": [
