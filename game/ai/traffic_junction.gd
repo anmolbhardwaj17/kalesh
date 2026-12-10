@@ -34,6 +34,8 @@ const WIDE_HW := 1.55
 const BACK_N := 6
 ## Two needs that start this near level along a shallow pair are a follow of the one granted first, metres.
 const FOLLOW_TOL := 2.0
+## (P2-1131) The lead mode of _clash for a follower behind a clearing leader: followed on its own pieces only.
+const ONE_PIECE := "one_piece"
 
 var sp: RefCounted
 var lanes: RefCounted
@@ -53,6 +55,8 @@ var stats := {"asks": 0, "grants": 0, "early": 0, "follow": 0, "revoked": 0, "se
 var _cl := {}
 ## "piece|cluster|hw|hl" -> safe_s.
 var _safe := {}
+## (P2-1131) cluster -> [[t, owner, need]]: the requests left waiting at the last serve, with what each needs.
+var _wn := {}
 
 
 func _init(space: RefCounted) -> void:
@@ -108,6 +112,8 @@ func reach(owner: Variant, to_u: float, now: float) -> Dictionary:
 				or route[k] in (held.get(owner, {}).get("paths", PackedStringArray()) as PackedStringArray):
 			continue
 		var line := line_u(b, k)
+		var q0: Dictionary = reqs.get(owner, {})
+		line = _cap(owner, b, k, line, float(q0.t) if not q0.is_empty() and str(q0.path) == route[k] else now)
 		if line >= to_u:
 			break
 		line = maxf(line, float(b.front))
@@ -120,6 +126,59 @@ func reach(owner: Variant, to_u: float, now: float) -> Dictionary:
 		r["line"] = line
 		return r
 	return sp.reach_most(owner, to_u) if bool(held.get(owner, {}).get("follow", false)) else sp.reach(owner, to_u)
+
+
+## (P2-1131) The safe line of body record b (owner o) for the path at route index k, held short of what the earlier
+## requests of its junction still waiting need on its way in (`line` at most): an approach lane that meets another
+## approach of the junction before both safe lines (the frame f:s1842.1:0 and f:s2067.2:3) is not taken by a body that
+## asked later (at time t_me), so a stream from one approach cannot stand in the way of an earlier request from the
+## other for good (the frame: a two-wheeler at f:jf4962.0:0 refused 50 s by C, by the bodies of later requests each
+## standing at its own line in its approach stretch). The ledger's own pair compare (safe_s): a shallow same-way pair
+## from where the body would come level with the need, an opposite pair not when the body fits beside the widest one.
+func _cap(o: Variant, b: Dictionary, k: int, line: float, t_me: float) -> float:
+	var list: Array = _wn.get(cluster((b.route as PackedStringArray)[k]), [])
+	if list.is_empty():
+		return line
+	var route: PackedStringArray = b.route
+	var off: PackedFloat32Array = b.off
+	var hw := float(b.hw)
+	var hl := float(b.hl)
+	for w: Array in list:
+		if float(w[0]) >= t_me or Space.same(w[1], o):
+			continue
+		for i in range(k - 1, -1, -1):
+			if off[i + 1] <= float(b.front):
+				break
+			var lo := maxf(float(b.front), off[i]) - off[i]
+			var hi := minf(line, off[i + 1]) - off[i]
+			if hi <= lo:
+				continue
+			var X: Dictionary = lanes.piece(route[i])
+			for c: Dictionary in Conf.of(X):
+				if float(c.s1) <= lo or float(c.s0) >= hi:
+					continue
+				for r: Array in w[2]:
+					if str(r[0]) != str(c.q):
+						continue
+					var g0 := maxf(float(c.q0), float(r[1]))
+					var g1 := minf(float(c.q1), float(r[2]))
+					if g1 <= g0:
+						continue
+					var at := maxf(float(c.s0), lo)
+					var Q: Dictionary = lanes.piece(str(c.q))
+					var fw: Dictionary = sp.follow_of(route[i], c)
+					if fw.is_empty():
+						var op: Dictionary = Follow.opp(sp, route[i], c)
+						if not op.is_empty() and Follow.opp_fits(op, X, hw, hl, Q, WIDE_HW, 0.5 * Conf.BODY_L):
+							continue
+					else:
+						var lv := minf(Follow.along(Q, g0, fw.u), Follow.along(Q, g1, fw.u))
+						if Follow.along(X, float(c.s1), fw.u) <= lv:
+							continue
+						if Follow.along(X, at, fw.u) < lv:
+							at = maxf(at, Follow.first_at(X, float(c.s0), float(c.s1), fw.u, lv))
+					line = minf(line, off[i] + at)
+	return line
 
 
 ## (P2-1112, P2-1126) The safe line of the junction path at route index k for body record b: the route metre its claim
@@ -216,9 +275,12 @@ func serve() -> Array:
 			by_cl[c] = []
 		(by_cl[c] as Array).append(o)
 	var out := []
+	_wn.clear()
 	for c: String in by_cl:
 		var list: Array = by_cl[c]
 		list.sort_custom(_before)
+		var left: Array = []
+		_wn[c] = left
 		# [owner, need, lead]: first what the followers granted before still need (a later request may follow them)
 		var waiting: Array = []
 		var lead := {}
@@ -230,7 +292,10 @@ func serve() -> Array:
 					if need.is_empty():
 						held[h].follow = false
 					else:
-						waiting.append([h, need, true])
+						# (P2-1131) a follower behind a clearing leader is followed on its own pieces only: a later request
+						# from another approach that would cut in along a shallow pair waits for it (the merge test: a bus cut
+						# in ahead of a car granted first, which stood on its path 7 s)
+						waiting.append([h, need, ONE_PIECE if bool(held[h].get("clear", false)) else true])
 		for o: Variant in list:
 			var q: Dictionary = reqs[o]
 			var b: Dictionary = sp.bodies[o]
@@ -250,6 +315,7 @@ func serve() -> Array:
 			# (P2-1112) from its claim's front: the stretch between its safe line and the path's start is needed too
 			var need: Array = sp.route_spans(b, float(b.front), end_u)
 			var own: Array = sp.route_spans(b, float(b.rear), float(b.front))
+			left.append([float(q.t), o, need])
 			var first: Variant = null
 			for w: Array in waiting:
 				# an earlier request whose need this body stands in cannot go before it: not held behind it by order (the
@@ -264,13 +330,21 @@ func serve() -> Array:
 				continue
 			var r: Dictionary = sp.reach(o, end_u)
 			var fol := false
-			# (a follow is for one path piece: a run is reserved whole or waits)
+			var clr := false
+			# (the same-way follow through a shallow pair is for one path piece)
 			if not bool(r.ok) and j == k:
 				# free but for leaders granted before it, ahead on its way in and path; its exit room free outright
 				var hw := float(b.hw)
 				var u_line: float = (b.off as PackedFloat32Array)[k + 1]
 				fol = not lead.is_empty() and not sp.blocker(o, sp.route_spans(b, float(b.front), u_line), hw, lead).has("by") \
 					and not sp.blocker(o, sp.route_spans(b, maxf(float(b.front), u_line), end_u), hw).has("by")
+			# (P2-1131) or, a run too, free but for bodies ahead on its own way that already own the room to leave its
+			# whole reservation, exit room included (the frame f:jf4962/63 ran one whole run at a time, about 8 s each,
+			# and a crossing request four deep stood 25.6 s)
+			if not bool(r.ok) and not fol:
+				var clear := _clearing(o, b, end_u)
+				fol = not clear.is_empty() and not sp.blocker(o, need, float(b.hw), {}, clear).has("by")
+				clr = fol
 			if not bool(r.ok) and not fol:
 				q.by = r.get("by")
 				q.why = str(r.get("why", ""))
@@ -283,15 +357,16 @@ func serve() -> Array:
 			if fol:
 				sp.reach_most(o, end_u)
 				stats.follow += 1
-			held[o] = {"path": q.path, "paths": _paths(b, k, j), "approach": q.approach, "cluster": q.cluster, "t": q.t, "follow": fol}
+			held[o] = {"path": q.path, "paths": _paths(b, k, j), "approach": q.approach, "cluster": q.cluster, "t": q.t, "follow": fol, "clear": clr}
 			lead[o] = true
 			if fol:
-				waiting.append([o, _rest(o), true])
+				waiting.append([o, _rest(o), ONE_PIECE if clr else true])
 			reqs.erase(o)
 			out.append(o)
 			stats.grants += 1
 			if not waiting.is_empty():
 				stats.early += 1
+		_wn[c] = left.filter(func(w: Array) -> bool: return reqs.has(w[1]))
 	stats.serves += 1
 	stats.serve_us += Time.get_ticks_usec() - t0
 	return out
@@ -321,9 +396,12 @@ func _end_u(b: Dictionary, k: int) -> float:
 ## holding nothing or waiting for its next path. The run goes on through
 ## - a path piece straight after it (a path baked as two pieces, no lane between; P2-1127, the CP soak seed 9: a
 ##   two-wheeler stood 22.4 s on jn249782337.0:1), and
-## - a path after a lane too short to hold the body with its gap before that path's safe line (short_exit of the lane
-##   to line_u raw; P2-1112, the CP soak: a car on jn10922054273.3 stood 22.7 s with its tail on that path, its front at
-##   the line of the next one across a 5 m lane).
+## - a path after one lane, or after several (up to BACK_N; P2-1131) that together lie inside the footprint after the
+##   path (ROOM_M), too short to hold the body with its gap before
+##   that path's safe line (short_exit of the stretch from the path's end to line_u raw; P2-1112, the CP soak: a car on
+##   jn10922054273.3 stood 22.7 s with its tail on that path, its front at the line of the next one across a 5 m lane;
+##   P2-1130, the frame: two stub lanes of 5.24 and 1.68 m inside one junction box, in a crossing stretch of its paths,
+##   so the safe line lies at their start and the body would wait inside the footprint).
 ## The ring's route never ends on a path and reaches past such a lane (traffic_space_ring.gd _extend, LOOK_M).
 func last_path(b: Dictionary, k: int) -> int:
 	var route: PackedStringArray = b.get("route", PackedStringArray())
@@ -332,11 +410,38 @@ func last_path(b: Dictionary, k: int) -> int:
 	while j >= 0:
 		if j + 1 < route.size() and is_path(lanes.piece(route[j + 1])):
 			j += 1
-		elif j + 2 < route.size() and is_path(lanes.piece(route[j + 2])) and short_exit(b, line_u(b, j + 2, true) - off[j + 1]):
-			j += 2
+			continue
+		# (P2-1131) the next path after any number of lane pieces (up to BACK_N, the safe line's reach): the frame run
+		# f:jf4962.1:0 -> stubs f:s1578.3:0 + f:s1579.3:0 -> f:jf4963.1:0 stood 36.9 s granted only its first path
+		var n := j + 1
+		while n < route.size() and n - j <= BACK_N and not is_path(lanes.piece(route[n])):
+			n += 1
+		# (only onto a path the route goes on after: one with no way on after it would leave the whole run waiting for
+		# an exit for good, the frame f:s1842.4:0 97.6 s; there the first path alone is granted as before. Several lanes
+		# only when together they lie inside the footprint after the path, ROOM_M: a stretch past it is a road between
+		# two junctions, f:s1887.4:0 + f:s1887.4:1 (24.9 m) to f:jf4853, and a run across it held 140 m all or nothing)
+		if n > j + 1 and n < route.size() - 1 and is_path(lanes.piece(route[n])) and (n == j + 2 or off[n] - off[j + 1] < ROOM_M) \
+				and short_exit(b, line_u(b, n, true) - off[j + 1]):
+			j = n
 		else:
 			break
 	return j
+
+
+## (P2-1131) True when the route of body record b ends in lane pieces after a path (one, or several together shorter
+## than ROOM_M) that, less `look_m`, cannot hold the body with its gap: the route must reach on to the next path so last_path can run the
+## reservation through it (traffic_space_ring.gd _extend; the frame stubs f:s1578.3:0 + f:s1579.3:0 between the paths
+## f:jf4962.1:0 and f:jf4963.1:0, where a route that looked one lane past a path ended on the second stub).
+static func tail_short(lanes_: RefCounted, b: Dictionary, look_m: float) -> bool:
+	var route: PackedStringArray = b.get("route", PackedStringArray())
+	var m := 0.0
+	var i := route.size() - 1
+	while i >= 1 and route.size() - 1 - i < BACK_N and not is_path(lanes_.piece(route[i])):
+		m += float(lanes_.piece(route[i]).get("length", 0.0))
+		i -= 1
+	# one lane as before (P2-1112), several only while they lie inside the footprint after the path (last_path)
+	return i < route.size() - 1 and i >= 0 and is_path(lanes_.piece(route[i])) and short_exit(b, m - look_m) \
+		and (i == route.size() - 2 or m < ROOM_M)
 
 
 ## True when a lane of this length cannot hold the body whole with the gap after it (the exit room of _end_u).
@@ -353,30 +458,77 @@ func _paths(b: Dictionary, k: int, j: int) -> PackedStringArray:
 	return out
 
 
+## (P2-1131) The bodies a body record b (owner o) may follow into its whole reservation (to route metre end_u): each
+## drives ahead of it on its own way (from the piece its rear is on to the piece end_u lies on, the same pieces) and its
+## claim reaches on so far that its body can move wholly past end_u inside what it owns, so the follower's need comes
+## free as the leader drives and it never waits inside the junction behind a leader that stands in its exit room. A
+## set {owner: true}.
+func _clearing(o: Variant, b: Dictionary, end_u: float) -> Dictionary:
+	var route: PackedStringArray = b.route
+	var off: PackedFloat32Array = b.off
+	var m := route.size() - 1
+	while m > 0 and off[m] >= end_u - 1e-4:
+		m -= 1
+	var pid := route[m]
+	var s_end := end_u - off[m]
+	var out := {}
+	for f: int in sp.files.get(pid, {}):
+		for x: Array in sp.on(pid, f):
+			var h: Variant = x[2]
+			if Space.same(h, o) or out.has(h) or int(x[3]) == Space.FOREIGN:
+				continue
+			var hb: Dictionary = sp.bodies.get(h, {})
+			var hr: PackedStringArray = hb.get("route", PackedStringArray())
+			var ho: PackedFloat32Array = hb.get("off", PackedFloat32Array())
+			var i := hr.find(pid)
+			if i < 0 or float(hb.front) - 2.0 * (float(hb.hl) + Space.E_M) < ho[i] + s_end - 1e-3:
+				continue
+			# ahead of it on its own way: the leader's rear piece is on its route and the pieces from there match
+			var ir := 0
+			while ir < i and ho[ir + 1] <= float(hb.rear):
+				ir += 1
+			var jf := route.find(hr[ir])
+			if jf < 0 or jf > m or m - jf != i - ir or off[jf] + float(hb.rear) - ho[ir] <= float(b.front) + 1e-3:
+				continue
+			var same_way := true
+			for d in range(1, i - ir + 1):
+				if hr[ir + d] != route[jf + d]:
+					same_way = false
+					break
+			if same_way:
+				out[h] = true
+	return out
+
+
 ## What a held follower still needs: its route from its claim's front to its reservation's end ([] when claimed).
+## (P2-1131) A run's end: the exit room after its last path.
 func _rest(o: Variant) -> Array:
 	var b: Dictionary = sp.bodies.get(o, {})
-	var k := (b.get("route", PackedStringArray()) as PackedStringArray).find(str(held[o].path))
+	var ps: PackedStringArray = held[o].get("paths", PackedStringArray())
+	var k := (b.get("route", PackedStringArray()) as PackedStringArray).find(ps[ps.size() - 1] if not ps.is_empty() else str(held[o].path))
 	var end_u := _end_u(b, k) if k >= 0 and k < (b.route as PackedStringArray).size() - 1 else -INF
 	return sp.route_spans(b, float(b.front), end_u) if end_u > float(b.front) + 1e-3 else []
 
 
 ## True when two needs ([[piece, s0, s1, file]]) share a stretch: the same piece where they meet, or two stretches of
 ## one conflict pair. With `lead` (nb is what a follower granted earlier still needs) a share where nb starts ahead of
-## na (on one piece, or along a shallow pair, FOLLOW_TOL to spare) is a follow, not a clash.
-func _clash(na: Array, nb: Array, lead := false) -> bool:
+## na (on one piece, or along a shallow pair, FOLLOW_TOL to spare) is a follow, not a clash; with lead ONE_PIECE
+## (P2-1131, a follower behind a clearing leader) only on one piece.
+func _clash(na: Array, nb: Array, lead: Variant = false) -> bool:
+	var on_piece := typeof(lead) == TYPE_STRING or bool(lead)
+	var on_pair := typeof(lead) == TYPE_BOOL and bool(lead)
 	for ra: Array in na:
 		var pa := str(ra[0])
 		var cf: Array = Conf.of(lanes.piece(pa))
 		for rb: Array in nb:
 			var pb := str(rb[0])
 			if pa == pb:
-				if float(ra[1]) < float(rb[2]) and float(rb[1]) < float(ra[2]) and not (lead and float(rb[1]) >= float(ra[1]) - FOLLOW_TOL):
+				if float(ra[1]) < float(rb[2]) and float(rb[1]) < float(ra[2]) and not (on_piece and float(rb[1]) >= float(ra[1]) - FOLLOW_TOL):
 					return true
 				continue
 			for x: Dictionary in cf:
 				if str(x.q) == pb and float(x.s0) < float(ra[2]) and float(x.s1) > float(ra[1]) and float(x.q0) < float(rb[2]) and float(x.q1) > float(rb[1]):
-					var fw: Dictionary = sp.follow_of(pa, x) if lead else {}
+					var fw: Dictionary = sp.follow_of(pa, x) if on_pair else {}
 					if fw.is_empty() or Follow.along(lanes.piece(pb), maxf(float(rb[1]), float(x.q0)), fw.u) < Follow.along(lanes.piece(pa), maxf(float(ra[1]), float(x.s0)), fw.u) - FOLLOW_TOL:
 						return true
 	return false
