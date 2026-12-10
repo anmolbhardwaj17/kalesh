@@ -2,7 +2,7 @@
 
 Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows: 145 (open 139, closed 6). Open by sev: car 22, 10m 40, 3m 13, perf 18, check 46.
+Rows: 146 (open 140, closed 6). Open by sev: car 22, 10m 40, 3m 13, perf 18, check 47.
 
 ## How to use it
 
@@ -37,6 +37,7 @@ None: no system has 2 open rows of one class.
 - HUD look pass: 2 (10m 2)
 - traffic ring: 2 (car 1, perf 1)
 - vehicles: 2 (car 1, check 1)
+- audio requests: 1 (check 1)
 - cards: 1 (car 1)
 - CP kit: 1 (10m 1)
 - debug: 1 (check 1)
@@ -69,7 +70,7 @@ None: no system has 2 open rows of one class.
 - world/ai: 1 (check 1)
 - Yamuna: 1 (10m 1)
 
-## Open rows (139)
+## Open rows (140)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
@@ -212,6 +213,7 @@ None: no system has 2 open rows of one class.
 | R-143 | 12-10 | self | missions | - | car | Pahadi drop | drop point on Janpath lane centre, the nervous man gets out mid-road | P2-1076 |
 | R-144 | 12-10 | self | traffic | - | check | mission verify runs | traffic off, so near misses and horn reaction are not exercised | P2-1076 |
 | R-145 | 12-10 | self | passengers | - | 3m | thrown passengers | crouch in the climb pose on the road | P2-1076 |
+| R-146 | 12-10 | self | audio requests | - | check | harness/requests/assets.json | 88 voice requests (vo_m01_*, vo_m02_*, vo_giv_elder_*, 5 shared barks) still carry the old text; switch them to the hinglish field once the owner decides on the held assets.json card | P2-1115 |
 
 ## Closed rows (6)
 

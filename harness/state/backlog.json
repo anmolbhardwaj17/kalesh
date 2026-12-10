@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-10T17:26:49.385Z",
+  "updated": "2026-12-10T17:28:41.964Z",
   "phases": [
     {
       "id": "P0",
@@ -39879,7 +39879,7 @@
       "agent": "content-writer",
       "priority": 2,
       "kind": "content",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-12-10T15:09:48.477Z",
@@ -39887,7 +39887,10 @@
       "lane": "gameplay",
       "look": false,
       "order": 20,
-      "started": "2026-12-10T17:25:36.129Z"
+      "started": "2026-12-10T17:25:36.129Z",
+      "done": "2026-12-10T17:28:41.946Z",
+      "summary": "Hinglish field on all 100 lines (M01 57, M02 29, givers 7, fixture 7): 0 Devanagari, 0 over 90 chars, 92 percent at 60 chars or fewer, one shared spelling list per file. Independent Sonnet reader: 19 of 20 natural; the one (m01_250 Shukriya) rewritten to Thanks. ui.csv: prompt_talk_to, prompt_get_in, prompt_get_out, prompt_pick_up, prompt_open, 185 keys, no duplicates. Voice request text held with assets.json until the owner decides (88 ids listed in the refine row). check:merge green on 46f70371e.",
+      "commit": "46f70371e"
     },
     {
       "id": "P2-1116",

@@ -1768,6 +1768,18 @@
       "what": "crouch in the climb pose on the road",
       "from": "P2-1076",
       "state": "open"
+    },
+    {
+      "id": "R-146",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "audio requests",
+      "class": "",
+      "sev": "check",
+      "where": "harness/requests/assets.json",
+      "what": "88 voice requests (vo_m01_*, vo_m02_*, vo_giv_elder_*, 5 shared barks) still carry the old text; switch them to the hinglish field once the owner decides on the held assets.json card",
+      "from": "P2-1115",
+      "state": "open"
     }
   ],
   "notes": [
