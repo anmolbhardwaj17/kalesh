@@ -284,6 +284,21 @@ func cut(owner: Variant, to_u: float) -> void:
 		_rebuild(owner, b)
 
 
+## (P2-1109) Another way on: the body's route from index k on becomes `more` (traffic_waits.gd, a loop's last arrival).
+## Only when its claim does not reach route[k]; false (nothing changes) else.
+func reroute(owner: Variant, k: int, more: PackedStringArray) -> bool:
+	var b: Dictionary = bodies.get(owner, {})
+	if b.is_empty() or k < 1 or k > (b.route as PackedStringArray).size() or float(b.front) > (b.off as PackedFloat32Array)[k] + 1e-4:
+		return false
+	for pid in (b.route as PackedStringArray).slice(k):
+		_remove(owner, key(pid), [BODY, CLAIM])
+	b.route = (b.route as PackedStringArray).slice(0, k)
+	b.off = (b.off as PackedFloat32Array).slice(0, k + 1)
+	_more(b, more)
+	_rebuild(owner, b)
+	return true
+
+
 ## Moves the body du metres along its route inside what it owns; false (nothing changes) when its body span would
 ## leave that: past the end of its claim ahead, or back past its rear.
 func move(owner: Variant, du: float) -> bool:

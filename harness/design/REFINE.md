@@ -2,7 +2,7 @@
 
 Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows: 122 (open 116, closed 6). Open by sev: car 18, 10m 34, 3m 11, perf 15, check 38.
+Rows: 132 (open 126, closed 6). Open by sev: car 18, 10m 37, 3m 12, perf 17, check 42.
 
 ## How to use it
 
@@ -19,10 +19,10 @@ None: no system has 2 open rows of one class.
 
 ## Open rows by system
 
+- traffic: 21 (car 1, 10m 2, 3m 1, perf 7, check 10)
 - hud: 18 (car 1, 10m 10, 3m 2, check 5)
-- traffic: 16 (car 1, 10m 2, 3m 1, perf 5, check 7)
+- missions: 11 (10m 5, 3m 1, check 5)
 - map screen: 8 (10m 6, check 2)
-- missions: 7 (10m 2, check 5)
 - harness: 5 (check 5)
 - passengers: 4 (10m 2, 3m 1, check 1)
 - backdrop band: 3 (car 2, perf 1)
@@ -65,9 +65,10 @@ None: no system has 2 open rows of one class.
 - streaming: 1 (perf 1)
 - wanted HUD: 1 (10m 1)
 - wires (Blender): 1 (10m 1)
+- world/ai: 1 (check 1)
 - Yamuna: 1 (10m 1)
 
-## Open rows (116)
+## Open rows (126)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
@@ -187,6 +188,16 @@ None: no system has 2 open rows of one class.
 | R-120 | 12-10 | self | passengers | - | 10m | drop and hail | people walk in straight lines through bollards and kerb barriers; no avoidance | P2-1074 |
 | R-121 | 12-10 | self | passengers | - | 10m | thrown | riders thrown out just stand beside the auto; no fall or tumble | P2-1074 |
 | R-122 | 12-10 | self | passengers | - | check | near miss | people on foot are not counted for near misses | P2-1074 |
+| R-123 | 12-10 | self | traffic | - | perf | traffic_waits.gd via Space.blocker | about 10 us per stopped car, mostly scanning a piece's spans from its start; search from the body's own span | P2-1109 |
+| R-124 | 12-10 | self | traffic | - | check | traffic_waits.gd NEAR_M | a stopped car with nothing within 6 m counts noBlocker far; check 6 m against real ring stops when wired in | P2-1109 |
+| R-125 | 12-10 | self | traffic | - | check | traffic_waits.gd stuck take out | behind a foreign body cars go one at a time as the queue moves up and their 20 s restarts; check against the soak once wired | P2-1109 |
+| R-126 | 12-10 | self | traffic | - | perf | traffic_spawn.gd attempt | a refused attempt costs about 45 us, mostly making the agent to learn its size; test the window with a cheap smallest-body bound first | P2-1110 |
+| R-127 | 12-10 | self | traffic | - | check | test_traffic_spawn standing cars | only 3 long car_any bodies over 400 attempts; the long body line passes on a small count | P2-1110 |
+| R-128 | 12-10 | self | missions | - | 10m | CHS0 at CP | dark car capped at 35 km/h, margin small (57.6 of 60 s); M02 should tune the cap | P2-1075 |
+| R-129 | 12-10 | self | missions | - | 10m | gp_chaser_escape | the car reads small at 120 m | P2-1075 |
+| R-130 | 12-10 | self | missions | - | 10m | gp_chaser_mirror | jeep reads small at 26 m; patrol_car stand-in is a white saloon | P2-1075 |
+| R-131 | 12-10 | self | world/ai | - | check | lanes round CP | no service lanes behind the CP blocks | P2-1075 |
+| R-132 | 12-10 | self | missions | - | 3m | chaser.gd | line of sight is a single ray | P2-1075 |
 
 ## Closed rows (6)
 
