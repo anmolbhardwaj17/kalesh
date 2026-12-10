@@ -3453,3 +3453,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-10 16:36 refine R-097 added from P2-1100 [10m] hud: still grey: no Teko or Mukta, plain key squares (HUD look pass)
 - 2026-12-10 16:36 refine R-098 added from P2-1100 [check] hud: hints hide for the group cutscene but no cutscene player joins it yet
 - 2026-12-10 16:36 refine R-099 added from P2-1100 [check] harness: --dry with --changed test expects (sibling test) but gets (sibling test, last 0 s)
+- 2026-12-10 16:38 [P2-1101] start (attempt 1): Compass strip top centre with markers, the minimap fixes and the one-key HUD minimise
