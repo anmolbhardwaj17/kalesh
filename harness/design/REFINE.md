@@ -2,7 +2,7 @@
 
 Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows: 185 (open 165, closed 20). Open by sev: car 28, 10m 49, 3m 16, perf 19, check 53.
+Rows: 185 (open 164, closed 21). Open by sev: car 28, 10m 48, 3m 16, perf 19, check 53.
 
 ## How to use it
 
@@ -19,7 +19,7 @@ None: no system has 2 open rows of one class.
 
 ## Open rows by system
 
-- hud: 34 (car 2, 10m 22, 3m 4, check 6)
+- hud: 33 (car 2, 10m 21, 3m 4, check 6)
 - traffic: 31 (car 5, 10m 2, 3m 1, perf 8, check 15)
 - missions: 12 (car 1, 10m 5, 3m 1, check 5)
 - map screen: 8 (10m 6, check 2)
@@ -73,7 +73,7 @@ None: no system has 2 open rows of one class.
 - world/ai: 1 (check 1)
 - Yamuna: 1 (10m 1)
 
-## Open rows (165)
+## Open rows (164)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
@@ -159,7 +159,6 @@ None: no system has 2 open rows of one class.
 | R-094 | 12-10 | self | vehicles | - | check | Solid.parked_box | parked boxes still read meta.dims, 0.1 to 0.3 m short of the drawn procedural bus, truck and loader | P2-1104 |
 | R-095 | 12-10 | self | hud | - | car | speed backing | gp_hints_speed_back sits over sunlit asphalt, not deep shadow; recheck the backing over shadowed road | P2-1100 |
 | R-096 | 12-10 | self | hud | - | 10m | map screen | legend key line (M close, Wheel zoom, Drag pan) repeats the new map hint stack; keep one | P2-1100 |
-| R-097 | 12-10 | self | hud | - | 10m | hint stack look | still grey: no Teko or Mukta, plain key squares (HUD look pass) | P2-1100 |
 | R-098 | 12-10 | self | hud | - | check | cutscene block | hints hide for the group cutscene but no cutscene player joins it yet | P2-1100 |
 | R-099 | 12-10 | self | harness | - | check | mergecheck.test.mjs | --dry with --changed test expects (sibling test) but gets (sibling test, last 0 s) | P2-1100 |
 | R-100 | 12-10 | self | traffic | - | perf | traffic_conflicts.gd build_tile | a CP tile takes 0.1 to 1.3 s on the main thread (avg 435 ms); slice it or move it off the main thread before the ledger wires it in (P2-1106) | P2-1105 |
@@ -243,7 +242,7 @@ None: no system has 2 open rows of one class.
 | R-184 | 12-10 | self | hud | - | 3m | hints | the wide Space pill pushes its words right of the other rows | P2-1124 |
 | R-185 | 12-10 | self | hud | - | 10m | goal text night | a lamp post behind the goal text cuts the words at night (no backing at all) | P2-1124 |
 
-## Closed rows (20)
+## Closed rows (21)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From | Closed |
 |---|---|---|---|---|---|---|---|---|---|
@@ -261,6 +260,7 @@ None: no system has 2 open rows of one class.
 | R-089 | 12-10 | self | hud | - | 10m | subtitles on foot | raised over the feet, the subtitle now covers the shins; frame the character higher like GTA VI | P2-1099 | 12-10 by P2-1117: gp_captions shots: no Devanagari row, 0 px over the shins, 0 px overlap with the start card |
 | R-091 | 12-10 | self | hud | - | 10m | start card | subtitle top at two thirds of the height can overlap the mission start card at 77 percent | P2-1099 | 12-10 by P2-1117: gp_captions shots: no Devanagari row, 0 px over the shins, 0 px overlap with the start card |
 | R-092 | 12-10 | self | hud | - | 10m | top right stack | a long phone text pushes the money below the top third | P2-1099 | 12-10 by P2-1122: gp_hud_wanted all on: 0 px overlap, money ends at 269 px, phone card 167 px |
+| R-097 | 12-10 | self | hud | - | 10m | hint stack look | still grey: no Teko or Mukta, plain key squares (HUD look pass) | P2-1100 | 12-10 by P2-1124: fixed in the text group rework |
 | R-102 | 12-10 | self | hud | - | 10m | gp_compass_banner | start card and a subtitle stack tight together bottom centre while driving | P2-1101 | 12-10 by P2-1117: gp_captions shots: no Devanagari row, 0 px over the shins, 0 px overlap with the start card |
 | R-103 | 12-10 | self | hud | - | 10m | compass | grey strip and default font; Teko, Mukta and marigold accents are look-pass work | P2-1101 | 12-10 by P2-1121: gp_compass shots: no strip, kit look; giver bearing within 0.001 degrees |
 | R-104 | 12-10 | self | hud | - | check | gp_compass | giver marker on the strip is not bearing-checked: no giver was in range while DRV0 ran | P2-1101 | 12-10 by P2-1121: gp_compass shots: no strip, kit look; giver bearing within 0.001 degrees |

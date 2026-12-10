@@ -1231,7 +1231,12 @@
       "where": "hint stack look",
       "what": "still grey: no Teko or Mukta, plain key squares (HUD look pass)",
       "from": "P2-1100",
-      "state": "open"
+      "state": "closed",
+      "closed": {
+        "at": "2026-12-10T22:22:15.526Z",
+        "by": "P2-1124",
+        "note": "fixed in the text group rework"
+      }
     },
     {
       "id": "R-098",
