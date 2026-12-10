@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-10T11:55:38.004Z",
+  "updated": "2026-12-10T12:14:07.678Z",
   "phases": [
     {
       "id": "P0",
@@ -39623,8 +39623,8 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "todo",
-      "attempts": 1,
+      "status": "done",
+      "attempts": 2,
       "notes": [
         "From P2-1105 and P2-1106: if this task wires the ledger or conflict table into play, build_tile (0.1 to 1.3 s per CP tile) must run in time slices or on the worker (print per frame cost with the load), and the ring's frame keep left must be clamped to lat_room (a 2.0 m car sits 0.15 m past its corridor on a 3.5 m lane). Largest body is 12.96 m drawn (BODY_L 13.0).",
         "attempt 1 failed: Criterion 1 fails on time (last body 20.7 to 25+ s against 15 s). L and C hold, no wait loops, criterion 2 passes, 7.9 us per serve. Cause is design, not the driver: whole-path reservation on P2-1106's whole-stretch invariant C makes every pair of shallow cuts (under 30 degrees, A and C share 3.6 to 56.9 m) go one at a time. Attempt 2 (orchestrator decision, option a): add a same-way follow to the ledger for pairs under 30 degrees: compare their spans by position along the shared stretch (the P2-1094 follow, also refine row 'map the stretch by position' from P2-1106), and let a reservation follow a same-way leader instead of waiting for its tail to clear. Crossings over 30 degrees stay whole-stretch. Keep the 15 s line. Work is on branch task/P2-1107-junction-reserve (traffic_junction.gd, traffic_space.gd cut(), test_traffic_junction.gd)."
@@ -39634,7 +39634,10 @@
       "lane": "world",
       "look": false,
       "order": 50,
-      "started": "2026-12-10T11:43:47.341Z"
+      "started": "2026-12-10T11:59:20.995Z",
+      "done": "2026-12-10T12:14:07.661Z",
+      "summary": "Junction paths reserved before entry (traffic_junction.gd): whole path, its conflict stretches and exit room, all or nothing, first come first served with early grants only when no earlier request needs it, per approach gates. Attempt 2 adds a same-way follow (traffic_follow.gd) for pairs under 30 degrees, spans mapped onto the axis between headings; crossings at 30 degrees or more stay whole-stretch. Made site, all 6 arrival orders: worst pass 13.08 s (15 s line), 0 L or C violations, 0 wait loops; merge exit room and gate tests pass; space property test 10,000 ops 0 violations; serve 1 to 23 us. Pure, not wired into play. check:merge green on 45c6aeaf1, 0 console errors.",
+      "commit": "45c6aeaf1"
     },
     {
       "id": "P2-1108",
