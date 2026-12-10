@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-10T01:24:15.970Z",
+  "updated": "2026-12-10T01:29:19.987Z",
   "phases": [
     {
       "id": "P0",
@@ -39318,7 +39318,8 @@
       "status": "doing",
       "attempts": 1,
       "notes": [
-        "RP-192 2026-12-10: kept and moved first as foundation step F1. Order: P2-1097, P2-1104 to P2-1113, then P2-1086."
+        "RP-192 2026-12-10: kept and moved first as foundation step F1. Order: P2-1097, P2-1104 to P2-1113, then P2-1086.",
+        "Paused 2026-12-10 06:5x on owner word ('ok i gotta stop work again man'). Builder stopped mid-build: WIP committed and pushed on branch task/P2-1097-lane-reader-joins (lane_joins.gd, test_lane_joins.gd, lanes.gd and city_join.gd edits, not yet run). Resume: continue from the branch, run its tests, the GPS route check, traffic_ring_cp, check:merge."
       ],
       "created": "2026-12-09T01:57:30.795Z",
       "type": "system",
