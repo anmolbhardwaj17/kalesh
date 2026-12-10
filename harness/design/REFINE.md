@@ -2,7 +2,7 @@
 
 Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows: 132 (open 126, closed 6). Open by sev: car 18, 10m 37, 3m 12, perf 17, check 42.
+Rows: 136 (open 130, closed 6). Open by sev: car 20, 10m 37, 3m 12, perf 18, check 43.
 
 ## How to use it
 
@@ -19,7 +19,7 @@ None: no system has 2 open rows of one class.
 
 ## Open rows by system
 
-- traffic: 21 (car 1, 10m 2, 3m 1, perf 7, check 10)
+- traffic: 25 (car 3, 10m 2, 3m 1, perf 8, check 11)
 - hud: 18 (car 1, 10m 10, 3m 2, check 5)
 - missions: 11 (10m 5, 3m 1, check 5)
 - map screen: 8 (10m 6, check 2)
@@ -68,7 +68,7 @@ None: no system has 2 open rows of one class.
 - world/ai: 1 (check 1)
 - Yamuna: 1 (10m 1)
 
-## Open rows (126)
+## Open rows (130)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
@@ -198,6 +198,10 @@ None: no system has 2 open rows of one class.
 | R-130 | 12-10 | self | missions | - | 10m | gp_chaser_mirror | jeep reads small at 26 m; patrol_car stand-in is a white saloon | P2-1075 |
 | R-131 | 12-10 | self | world/ai | - | check | lanes round CP | no service lanes behind the CP blocks | P2-1075 |
 | R-132 | 12-10 | self | missions | - | 3m | chaser.gd | line of sight is a single ray | P2-1075 |
+| R-133 | 12-10 | self | traffic | - | perf | conflict table build | worst tick 36 to 38 ms against the 4 ms slice; ring tick 3.67 ms vs 1.79 ms on the old ring | P2-1111 |
+| R-134 | 12-10 | self | traffic | - | car | CP junctions jn1191294765, jn10922054276 | 5 moving in view vs 7 on the old ring; queues wait up to 19 s | P2-1111 |
+| R-135 | 12-10 | self | traffic | - | check | CP opposite-way side pairs s2468.2/.3, jn249782331 | still whole-stretch; 2 loops in one mid-task soak, none in the final | P2-1111 |
+| R-136 | 12-10 | self | traffic | - | car | space ring | no horns and no hazard lights for a stood body | P2-1111 |
 
 ## Closed rows (6)
 

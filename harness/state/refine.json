@@ -1612,6 +1612,54 @@
       "what": "line of sight is a single ray",
       "from": "P2-1075",
       "state": "open"
+    },
+    {
+      "id": "R-133",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "traffic",
+      "class": "",
+      "sev": "perf",
+      "where": "conflict table build",
+      "what": "worst tick 36 to 38 ms against the 4 ms slice; ring tick 3.67 ms vs 1.79 ms on the old ring",
+      "from": "P2-1111",
+      "state": "open"
+    },
+    {
+      "id": "R-134",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "traffic",
+      "class": "",
+      "sev": "car",
+      "where": "CP junctions jn1191294765, jn10922054276",
+      "what": "5 moving in view vs 7 on the old ring; queues wait up to 19 s",
+      "from": "P2-1111",
+      "state": "open"
+    },
+    {
+      "id": "R-135",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "traffic",
+      "class": "",
+      "sev": "check",
+      "where": "CP opposite-way side pairs s2468.2/.3, jn249782331",
+      "what": "still whole-stretch; 2 loops in one mid-task soak, none in the final",
+      "from": "P2-1111",
+      "state": "open"
+    },
+    {
+      "id": "R-136",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "traffic",
+      "class": "",
+      "sev": "car",
+      "where": "space ring",
+      "what": "no horns and no hazard lights for a stood body",
+      "from": "P2-1111",
+      "state": "open"
     }
   ],
   "notes": [
