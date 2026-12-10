@@ -2493,6 +2493,13 @@
           "P2-1103"
         ]
       }
+    },
+    {
+      "id": "RP-192",
+      "msg": "mmxgtlcyr",
+      "text": "Traffic foundation redesign (owner 2026-12-10). Stop patching overlaps and dead locks one hole at a time (P2-1085, 1093, 1094, 1095, 1096, 1097 chain). Design one space ownership model for the live ring and zones: junction path reservation before entry, lane occupancy by real drawn size from one size source, spawn through the same model, dead lock detection and breaking built in, overlap impossible by construction. Write the design doc, then foundation tasks (one system per task) that replace the guard patches; re-scope or cut P2-1095 (keep its real-size spawn idea), P2-1096, P2-1097, P2-1086 behind it.",
+      "at": "2026-12-10T00:29:54.355Z",
+      "status": "open"
     }
   ]
 }
