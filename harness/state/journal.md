@@ -3567,3 +3567,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-10 22:58 refine R-146 added from P2-1115 [check] audio requests: 88 voice requests (vo_m01_*, vo_m02_*, vo_giv_elder_*, 5 shared barks) still carry the old text; switch them to the hinglish field once the owner decides on the held assets.json card
 - 2026-12-10 22:59 [P2-1116] start (attempt 1): HUD look kit: OFL fonts, text styles with a soft shadow, our own SVG icons and the side by side sheet tool
 - 2026-12-10 22:59 added 4 tasks: P2-1129, P2-1130, P2-1131, P2-1132
+- 2026-12-10 22:59 [P2-1113] deps now: P2-1132
