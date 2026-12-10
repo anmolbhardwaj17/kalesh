@@ -3703,3 +3703,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-11 04:07 [P2-1136] start (attempt 1): Root cause (read only): a granted ring body whose speed reads moving never advances at the frame junction
 - 2026-12-11 04:33 [P2-1136] done: Read only. No stall: body 90 asked at 67.0 s and was granted at 124.9 s; heldAt in traffic('junctions') prints the ask time (traffic_junction.gd held.t = q.t). The frame stand is a queue at a junction that grants one movement at a time. 4 frame runs, 0 ticks with speed and no movement, 0 Space.move refusals. Independent reader agrees. Findings go to a planner replan (P2-1137 reshaped).
 - 2026-12-11 04:36 [P2-1137] edited: title, desc, accept
+- 2026-12-11 04:36 added 2 tasks: P2-1138, P2-1139

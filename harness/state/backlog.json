@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-10T23:06:13.546Z",
+  "updated": "2026-12-10T23:06:17.177Z",
   "phases": [
     {
       "id": "P0",
@@ -40592,6 +40592,54 @@
       "lane": "world",
       "look": false,
       "order": 30
+    },
+    {
+      "id": "P2-1138",
+      "phase": "P2",
+      "title": "The frame junction f:jf4962/63 lets movements that share no space run together",
+      "desc": "Traffic foundation F10b5 (planner REPLAN after the root cause P2-1136, 2026-12-11). Pillar: The city opens up. P2-1136 measured the frame cluster f:jf4962/63 in traffic_ring_frame_space: 20 grants in 107 s (11.2 a minute), almost always one movement at a time, 5 to 8 s apart, each from a standstill at the line; the wait for a grant climbs from 0 to 58 s (harness/reports/rootcause/P2-1112_queues.md, section 'P2-1136', the cluster table). That queue is the 23.7 s stand in view (body 67 on f:s1842.1:0), not a stall. Build a made site of the cluster's movements (two runs f:jf4962.0:0 + f:jf4963.0:0 over the short stubs, and three single paths into f:s1887, as at the frame; the scratch site harness/reports/rootcause/P2-1136/test_zz_p2_1136_scratch.gd is a start) and find which movement pairs the junction ledger refuses together although they share no space (for example same way merges into different exit lanes, or a run whose stubs no other movement crosses). Fix it once in the shared junction ledger (game/ai/traffic_junction.gd and the reservation in game/ai/traffic_space_ring.gd), never a rule for this junction only. The made site also prints the junction's capacity ceiling (grants a minute with every approach saturated) beside today's rate: the reader of P2-1136 noted saturation was shown only as a rate. Then the frame scenario's standS goes back to 20 (harness/verify/scenarios.json traffic_ring_frame_space, its _note updated). If the frame still stands a body over 20 s in view after the class fix, the task fails and prints, per approach of f:jf4962/63, asks and grants a minute, the longest wait and what refuses the oldest request (traffic('junctions') with the ask and grant times of P2-1137), so the next lever is chosen from numbers; ring density near a saturated junction stays parked (branch task/P2-1135-junction-priority commit 32f6f6d36, DEFERRED.md row). Keep invariants W, L and C and the safe line (test_traffic_safe_line.gd green) and the class rank of P2-1135. Do not touch traffic_guard.gd, traffic_way.gd, traffic_sweep.gd or the old ring branches (knowledge RP-192 line). ring.json space stays false (the flip is P2-1132). Never edits the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km, plus the Chowk mouth): the zones keep their old step, golden views unchanged. Start from an up to date main after P2-1137.",
+      "accept": [
+        "A made site test in game/tests (test_traffic_junction.gd or test_traffic_space.gd) of the cluster's movements (two runs and three single paths into s1887) prints which movement pairs the ledger lets run together, the capacity ceiling with every approach saturated and today's rate; it fails on today's code while two movements that share no space are never granted at once and passes after (both outputs in the report)",
+        "traffic_ring_frame_space runs once (--jobs 1, real inputs) with standS back to 20: the cluster f:jf4962/63 grants at least 14.6 a minute (1.3 times 11.2) and the longest wait for a grant is under 30 s (printed from the junctions hook); no body standing over 20 s in view, overlaps 0, 0 dead locks, 5 to 20 moving in view; one shot read; the ring tick printed with the load",
+        "traffic_ring_ito_space and traffic_ring_cp_space run once each, and the quick soak (3 seeds x 60 s, KALESH_SOAK_SPACE=1) at the CP arc, ITO and the frame Ring Road: 0 overlaps over 0.05 m, 0 dead locks, stall 0, no body over 20 s in view in the two scenarios; every traffic suite and test_traffic_safe_line.gd green (test count printed)",
+        "Any new debug hook is under window.__game.debug and documented in docs/GAME_HOOKS.md; the game logs no console error",
+        "Unit tests cover the pure logic (state machines, maths, data validation) and pass"
+      ],
+      "deps": [
+        "P2-1137"
+      ],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-10T23:06:17.176Z",
+      "type": "system"
+    },
+    {
+      "id": "P2-1139",
+      "phase": "P2",
+      "title": "Stand checks judge a queued body by the age of its junction request",
+      "desc": "Traffic foundation F10b6 (planner REPLAN after the root cause P2-1136, 2026-12-11). Pillar: The city opens up. A body's wait (a.wait) goes back to 0 whenever it creeps, so the stand checks undercount a queue: body 90 queued 58 s at f:jf4962/63 and its wait never read over 15.3 s (harness/reports/rootcause/P2-1112_queues.md, section 'P2-1136', finding 3). Keep the ask time of each body's open junction request (the request record P2-1137 makes honest) and expose its request age (now minus the ask time). game/debug/life_probe.gd traffic('view') prints the longest request age of the bodies in view beside standMaxS; harness/verify/scripts/traffic_ring.js judges it with a new param reqAgeS (default 30 s, the wait bar the frame capacity task sets). The stuck_s take-out and the wait graph keep reading a.wait (no traffic rule changes). The soak's request age line is P2-1134's, not this task's. Name the field in docs/GAME_HOOKS.md. Do not touch traffic_guard.gd, traffic_way.gd, traffic_sweep.gd or the old ring branches (knowledge RP-192 line). Never edits the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km, plus the Chowk mouth): golden views unchanged. Start from an up to date main after the frame capacity task.",
+      "accept": [
+        "A made test in game/tests (test_traffic_space.gd): a body that creeps 0.5 m every 5 s for 40 s at a junction line reads a request age of 40 s (plus or minus 0.5) and a stand of 5 s or less; the request age check fails on it with a 30 s bar (output in the report)",
+        "traffic('view') prints the longest junction request age of the bodies in view beside the stand, traffic_ring.js fails on one over its reqAgeS param (default 30), and docs/GAME_HOOKS.md names the field",
+        "traffic_ring_frame_space, traffic_ring_ito_space and traffic_ring_cp_space run once each (--jobs 1, real inputs): the longest request age in view is printed per scenario and is under 30 s, the scenarios' other checks green; one shot read",
+        "Unit tests cover the pure logic (state machines, maths, data validation) and pass"
+      ],
+      "deps": [
+        "P2-1137",
+        "P2-1138"
+      ],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-10T23:06:17.177Z",
+      "type": "system"
     }
   ]
 }
