@@ -2550,7 +2550,25 @@
       "msg": "mmxhor73f",
       "text": "Bring the HUD final look forward in the gameplay lane, right after P2-1076: rebuild the minimap, captions, button prompts, compass and the wanted, ammo and weapon corner to match harness/design/HUD_GTA6_REFERENCE.md 'Owner direction 2026-12-10' and the images in harness/design/reference/hud_owner_2026-12-10/ (own icons, shippable fonts, no Rockstar assets). Captions Hinglish only: convert existing caption and dialogue text, and the content-writer writes Hinglish from now on. Fold or cut overlapping tasks (P2-1103 HUD settings, grey HUD refine rows). Each task one system, at most 3 acceptance lines, a side by side shot against the reference image.",
       "at": "2026-12-10T15:03:02.575Z",
-      "status": "open"
+      "status": "done",
+      "done": {
+        "at": "2026-12-10T15:12:19.685Z",
+        "by": "planner",
+        "note": "Eleven gameplay lane tasks after P2-1076 and before P2-1077: Hinglish captions (content-writer), HUD look kit, captions, world prompt, minimap panel, minimap route and marks, compass, wanted stars and chips, ammo and weapon card, other text groups, whole HUD in M01 by day and night. Owner faults are acceptance lines in P2-1117 (no panel, 22 to 24 px) and P2-1119 (luminance by day and night, see-through). M02 waits on P2-1115 and P2-1125. P2-1103 skipped to DEFERRED. 13 grey HUD refine rows folded in. Docs: GAMEPLAY_TRACK, HUD, GAME, STORY, DEFERRED, decisions (commit 1ae74d962).",
+        "tasks": [
+          "P2-1115",
+          "P2-1116",
+          "P2-1117",
+          "P2-1118",
+          "P2-1119",
+          "P2-1120",
+          "P2-1121",
+          "P2-1122",
+          "P2-1123",
+          "P2-1124",
+          "P2-1125"
+        ]
+      }
     },
     {
       "id": "RP-196",
