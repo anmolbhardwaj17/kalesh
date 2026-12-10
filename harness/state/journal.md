@@ -3447,3 +3447,9 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-10 16:32 refine R-052 closed by P2-1100: the usable dot has a dark outline (2 px at 1080p, 90 percent); shot gp_hints_dot_sky shows it on the sky over the auto's roof
 - 2026-12-10 16:32 refine R-054 closed by P2-1100: speed and hint stack share one near-black backing (0.03 at 88 percent) with a light hairline; shots gp_hints_auto and gp_hints_speed_back
 - 2026-12-10 16:32 [P2-1105] start (attempt 1): The traffic conflict table: where two lane pieces' corridors meet, found once from geometry
+- 2026-12-10 16:36 [P2-1100] done: Bottom right hint stack (hints_model.gd pure, hud_hints.gd view, hud_hints.json): glyph from the InputMap plus 1 to 3 words, max 3 in play and 4 on the map; teaches the first 3 entries of a mode for 6 s, then only after 10 s idle or F1 (hud_help); counts in the save; hidden under cards and subtitles; Prompt Visibility scales opacity. gp_hints_auto passes (3 lines on get-ins 1 to 3, 0 on the 4th, stack above the speed with 0 px overlap on one backing), calm walk 0 lines, visibility 3 gives 0.3, test_hud_hints 6 of 6, check:merge green on 9e3670ff4, 0 console errors. R-052 and R-054 closed.
+- 2026-12-10 16:36 refine R-095 added from P2-1100 [car] hud: gp_hints_speed_back sits over sunlit asphalt, not deep shadow; recheck the backing over shadowed road
+- 2026-12-10 16:36 refine R-096 added from P2-1100 [10m] hud: legend key line (M close, Wheel zoom, Drag pan) repeats the new map hint stack; keep one
+- 2026-12-10 16:36 refine R-097 added from P2-1100 [10m] hud: still grey: no Teko or Mukta, plain key squares (HUD look pass)
+- 2026-12-10 16:36 refine R-098 added from P2-1100 [check] hud: hints hide for the group cutscene but no cutscene player joins it yet
+- 2026-12-10 16:36 refine R-099 added from P2-1100 [check] harness: --dry with --changed test expects (sibling test) but gets (sibling test, last 0 s)

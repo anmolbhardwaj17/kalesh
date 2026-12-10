@@ -1151,6 +1151,66 @@
       "what": "parked boxes still read meta.dims, 0.1 to 0.3 m short of the drawn procedural bus, truck and loader",
       "from": "P2-1104",
       "state": "open"
+    },
+    {
+      "id": "R-095",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "hud",
+      "class": "",
+      "sev": "car",
+      "where": "speed backing",
+      "what": "gp_hints_speed_back sits over sunlit asphalt, not deep shadow; recheck the backing over shadowed road",
+      "from": "P2-1100",
+      "state": "open"
+    },
+    {
+      "id": "R-096",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "hud",
+      "class": "",
+      "sev": "10m",
+      "where": "map screen",
+      "what": "legend key line (M close, Wheel zoom, Drag pan) repeats the new map hint stack; keep one",
+      "from": "P2-1100",
+      "state": "open"
+    },
+    {
+      "id": "R-097",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "hud",
+      "class": "",
+      "sev": "10m",
+      "where": "hint stack look",
+      "what": "still grey: no Teko or Mukta, plain key squares (HUD look pass)",
+      "from": "P2-1100",
+      "state": "open"
+    },
+    {
+      "id": "R-098",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "hud",
+      "class": "",
+      "sev": "check",
+      "where": "cutscene block",
+      "what": "hints hide for the group cutscene but no cutscene player joins it yet",
+      "from": "P2-1100",
+      "state": "open"
+    },
+    {
+      "id": "R-099",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "harness",
+      "class": "",
+      "sev": "check",
+      "where": "mergecheck.test.mjs",
+      "what": "--dry with --changed test expects (sibling test) but gets (sibling test, last 0 s)",
+      "from": "P2-1100",
+      "state": "open"
     }
   ],
   "notes": [

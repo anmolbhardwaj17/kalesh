@@ -2,7 +2,7 @@
 
 Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows: 94 (open 89, closed 5). Open by sev: car 17, 10m 23, 3m 9, perf 13, check 27.
+Rows: 99 (open 94, closed 5). Open by sev: car 18, 10m 25, 3m 9, perf 13, check 29.
 
 ## How to use it
 
@@ -19,10 +19,10 @@ None: no system has 2 open rows of one class.
 
 ## Open rows by system
 
-- hud: 11 (car 1, 10m 6, 3m 2, check 2)
+- hud: 15 (car 2, 10m 8, 3m 2, check 3)
 - missions: 7 (10m 2, check 5)
 - traffic: 6 (car 1, 10m 1, perf 3, check 1)
-- harness: 4 (check 4)
+- harness: 5 (check 5)
 - map screen: 4 (10m 2, check 2)
 - backdrop band: 3 (car 2, perf 1)
 - boot: 3 (perf 2, check 1)
@@ -66,7 +66,7 @@ None: no system has 2 open rows of one class.
 - wires (Blender): 1 (10m 1)
 - Yamuna: 1 (10m 1)
 
-## Open rows (89)
+## Open rows (94)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
@@ -159,6 +159,11 @@ None: no system has 2 open rows of one class.
 | R-092 | 12-10 | self | hud | - | 10m | top right stack | a long phone text pushes the money below the top third | P2-1099 |
 | R-093 | 12-10 | self | traffic | - | perf | golden_pd01_life | tick max 8.9 ms against main 3.0 and 146 bodies made against 135: zone spares picked with kit empty rarely match the model-keyed shelf; judge in the window | P2-1104 |
 | R-094 | 12-10 | self | vehicles | - | check | Solid.parked_box | parked boxes still read meta.dims, 0.1 to 0.3 m short of the drawn procedural bus, truck and loader | P2-1104 |
+| R-095 | 12-10 | self | hud | - | car | speed backing | gp_hints_speed_back sits over sunlit asphalt, not deep shadow; recheck the backing over shadowed road | P2-1100 |
+| R-096 | 12-10 | self | hud | - | 10m | map screen | legend key line (M close, Wheel zoom, Drag pan) repeats the new map hint stack; keep one | P2-1100 |
+| R-097 | 12-10 | self | hud | - | 10m | hint stack look | still grey: no Teko or Mukta, plain key squares (HUD look pass) | P2-1100 |
+| R-098 | 12-10 | self | hud | - | check | cutscene block | hints hide for the group cutscene but no cutscene player joins it yet | P2-1100 |
+| R-099 | 12-10 | self | harness | - | check | mergecheck.test.mjs | --dry with --changed test expects (sibling test) but gets (sibling test, last 0 s) | P2-1100 |
 
 ## Closed rows (5)
 
