@@ -1293,7 +1293,12 @@
       "where": "compass",
       "what": "grey strip and default font; Teko, Mukta and marigold accents are look-pass work",
       "from": "P2-1101",
-      "state": "open"
+      "state": "closed",
+      "closed": {
+        "at": "2026-12-10T20:59:59.592Z",
+        "by": "P2-1121",
+        "note": "gp_compass shots: no strip, kit look; giver bearing within 0.001 degrees"
+      }
     },
     {
       "id": "R-104",
