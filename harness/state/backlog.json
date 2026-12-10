@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-10T11:08:07.144Z",
+  "updated": "2026-12-10T11:22:06.399Z",
   "phases": [
     {
       "id": "P0",
@@ -39554,7 +39554,7 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-12-10T00:38:25.345Z",
@@ -39562,7 +39562,10 @@
       "lane": "world",
       "look": false,
       "order": 30,
-      "started": "2026-12-10T11:02:56.919Z"
+      "started": "2026-12-10T11:02:56.919Z",
+      "done": "2026-12-10T11:22:06.383Z",
+      "summary": "New game/ai/traffic_conflicts.gd: per piece corridor (half width plus the largest body overhang, 12.6 m bus by its drawn mesh), conflicts by kind (crossing, merge, diverge, side by side) with stretches, built per tile at attach and dropped at detach, pure and not wired into play. Unit tests: 3 crossings within 0.02 m, 7.5 degree merge, 3.5 m none, 2.2 m side by side, 6 m deck none (10 of 10 with test_traffic_way). Sites: CP 15,799 conflicts, ITO 1,871, frame 1,860; every parts() shared part within the corridors is in the table. check:merge green on ab9a79330, 0 console errors.",
+      "commit": "ab9a79330"
     },
     {
       "id": "P2-1106",

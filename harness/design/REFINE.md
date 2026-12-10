@@ -2,7 +2,7 @@
 
 Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows: 99 (open 93, closed 6). Open by sev: car 17, 10m 25, 3m 9, perf 13, check 29.
+Rows: 101 (open 95, closed 6). Open by sev: car 17, 10m 25, 3m 9, perf 14, check 30.
 
 ## How to use it
 
@@ -20,8 +20,8 @@ None: no system has 2 open rows of one class.
 ## Open rows by system
 
 - hud: 14 (car 1, 10m 8, 3m 2, check 3)
+- traffic: 8 (car 1, 10m 1, perf 4, check 2)
 - missions: 7 (10m 2, check 5)
-- traffic: 6 (car 1, 10m 1, perf 3, check 1)
 - harness: 5 (check 5)
 - map screen: 4 (10m 2, check 2)
 - backdrop band: 3 (car 2, perf 1)
@@ -66,7 +66,7 @@ None: no system has 2 open rows of one class.
 - wires (Blender): 1 (10m 1)
 - Yamuna: 1 (10m 1)
 
-## Open rows (93)
+## Open rows (95)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
@@ -163,6 +163,8 @@ None: no system has 2 open rows of one class.
 | R-097 | 12-10 | self | hud | - | 10m | hint stack look | still grey: no Teko or Mukta, plain key squares (HUD look pass) | P2-1100 |
 | R-098 | 12-10 | self | hud | - | check | cutscene block | hints hide for the group cutscene but no cutscene player joins it yet | P2-1100 |
 | R-099 | 12-10 | self | harness | - | check | mergecheck.test.mjs | --dry with --changed test expects (sibling test) but gets (sibling test, last 0 s) | P2-1100 |
+| R-100 | 12-10 | self | traffic | - | perf | traffic_conflicts.gd build_tile | a CP tile takes 0.1 to 1.3 s on the main thread (avg 435 ms); slice it or move it off the main thread before the ledger wires it in (P2-1106) | P2-1105 |
+| R-101 | 12-10 | self | traffic | - | check | conflict table | about 5,500 side by side pairs at CP, mostly junction paths widened by the bus overhang; check the 3 m cap and 0.1 m touch margin against the ledger's wait counts | P2-1105 |
 
 ## Closed rows (6)
 

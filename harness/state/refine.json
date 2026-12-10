@@ -1216,6 +1216,30 @@
       "what": "--dry with --changed test expects (sibling test) but gets (sibling test, last 0 s)",
       "from": "P2-1100",
       "state": "open"
+    },
+    {
+      "id": "R-100",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "traffic",
+      "class": "",
+      "sev": "perf",
+      "where": "traffic_conflicts.gd build_tile",
+      "what": "a CP tile takes 0.1 to 1.3 s on the main thread (avg 435 ms); slice it or move it off the main thread before the ledger wires it in (P2-1106)",
+      "from": "P2-1105",
+      "state": "open"
+    },
+    {
+      "id": "R-101",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "traffic",
+      "class": "",
+      "sev": "check",
+      "where": "conflict table",
+      "what": "about 5,500 side by side pairs at CP, mostly junction paths widened by the bus overhang; check the 3 m cap and 0.1 m touch margin against the ledger's wait counts",
+      "from": "P2-1105",
+      "state": "open"
     }
   ],
   "notes": [
