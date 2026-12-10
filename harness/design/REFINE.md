@@ -2,7 +2,7 @@
 
 Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows: 152 (open 141, closed 11). Open by sev: car 23, 10m 39, 3m 13, perf 18, check 48.
+Rows: 155 (open 144, closed 11). Open by sev: car 24, 10m 39, 3m 13, perf 19, check 49.
 
 ## How to use it
 
@@ -19,7 +19,7 @@ None: no system has 2 open rows of one class.
 
 ## Open rows by system
 
-- traffic: 28 (car 4, 10m 2, 3m 1, perf 8, check 13)
+- traffic: 30 (car 5, 10m 2, 3m 1, perf 8, check 14)
 - hud: 21 (car 1, 10m 12, 3m 2, check 6)
 - missions: 12 (car 1, 10m 5, 3m 1, check 5)
 - map screen: 8 (10m 6, check 2)
@@ -64,6 +64,7 @@ None: no system has 2 open rows of one class.
 - skyline marks: 1 (car 1)
 - skyline rim: 1 (car 1)
 - streaming: 1 (perf 1)
+- verify: 1 (perf 1)
 - verify smoke: 1 (check 1)
 - wanted HUD: 1 (10m 1)
 - wires (Blender): 1 (10m 1)
@@ -71,7 +72,7 @@ None: no system has 2 open rows of one class.
 - world/ai: 1 (check 1)
 - Yamuna: 1 (10m 1)
 
-## Open rows (141)
+## Open rows (144)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
@@ -216,6 +217,9 @@ None: no system has 2 open rows of one class.
 | R-150 | 12-10 | self | hud | - | 10m | minimap panel | no blur behind the frosted panel | P2-1116 |
 | R-151 | 12-10 | self | hud | - | 10m | wanted corner | dim stars faint over bright foliage by day | P2-1116 |
 | R-152 | 12-10 | self | hud | - | check | hud_style_sheet night frame | the 22:00 street frame on the sheet is lit like day; check the sheet sets the hour before the shot | P2-1116 |
+| R-153 | 12-10 | self | traffic | - | check | frame and CP approaches | two approach lanes of one junction conflict before their safe lines and make long C chains across approaches (f:s2067.2:3 with f:s1842.1:0, CP s2462.4 with s2463.5); the two f:s2067 lanes zip each other by C | P2-1130 |
+| R-154 | 12-10 | self | traffic | - | car | bus behind the player | a bus queued 15 s behind the player's vehicle takes no lane change (ITO seed 9 bus 20, frame seed 8 car 26) | P2-1130 |
+| R-155 | 12-10 | self | verify | - | perf | traffic_ring_frame | load time 7.5 s over the 3 s warn | P2-1130 |
 
 ## Closed rows (11)
 

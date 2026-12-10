@@ -1877,6 +1877,42 @@
       "what": "the 22:00 street frame on the sheet is lit like day; check the sheet sets the hour before the shot",
       "from": "P2-1116",
       "state": "open"
+    },
+    {
+      "id": "R-153",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "traffic",
+      "class": "",
+      "sev": "check",
+      "where": "frame and CP approaches",
+      "what": "two approach lanes of one junction conflict before their safe lines and make long C chains across approaches (f:s2067.2:3 with f:s1842.1:0, CP s2462.4 with s2463.5); the two f:s2067 lanes zip each other by C",
+      "from": "P2-1130",
+      "state": "open"
+    },
+    {
+      "id": "R-154",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "traffic",
+      "class": "",
+      "sev": "car",
+      "where": "bus behind the player",
+      "what": "a bus queued 15 s behind the player's vehicle takes no lane change (ITO seed 9 bus 20, frame seed 8 car 26)",
+      "from": "P2-1130",
+      "state": "open"
+    },
+    {
+      "id": "R-155",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "verify",
+      "class": "",
+      "sev": "perf",
+      "where": "traffic_ring_frame",
+      "what": "load time 7.5 s over the 3 s warn",
+      "from": "P2-1130",
+      "state": "open"
     }
   ],
   "notes": [
