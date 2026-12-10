@@ -235,6 +235,18 @@ func reach(owner: Variant, to_u: float) -> Dictionary:
 	return r
 
 
+## Takes back the body's claim beyond route metres `to_u` (never into its body span). (P2-1107) A reservation taken back
+## at a closing gate.
+func cut(owner: Variant, to_u: float) -> void:
+	var b: Dictionary = bodies.get(owner, {})
+	if b.is_empty():
+		return
+	to_u = maxf(to_u, float(b.u) + float(b.hl) + E_M)
+	if to_u < float(b.front):
+		b.front = to_u
+		_rebuild(owner, b)
+
+
 ## Moves the body du metres along its route inside what it owns; false (nothing changes) when its body span would
 ## leave that: past the end of its claim ahead, or back past its rear.
 func move(owner: Variant, du: float) -> bool:
