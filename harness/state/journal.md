@@ -3402,3 +3402,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-10 05:55 [P2-1095] start (attempt 2): The guard checks a long body where it is drawn: no overlap at ITO
 - 2026-12-10 05:59 replan RP-192 from note mmxgtlcyr: open
 - 2026-12-10 05:59 mentor message mmxgtlcyr handled (triage direction): Agreed. The traffic patch chain stops. P2-1095 is parked, and the planner designs one space ownership system for traffic (lanes and junctions reserved, one size source) with tests before any more traffic work.
+- 2026-12-10 06:08 added 11 tasks: P2-1104, P2-1105, P2-1106, P2-1107, P2-1108, P2-1109, P2-1110, P2-1111, P2-1112, P2-1113, P2-1114
