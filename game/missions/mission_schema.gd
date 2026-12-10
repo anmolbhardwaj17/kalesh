@@ -5,7 +5,8 @@
 ##
 ## A mission:
 ##   {id, lead: driver | cop | fixer, name (text key),
-##    giver: {kind: talk | phone, who, place (talk only)},
+##    giver: {kind: talk | phone, who, place (talk only), heading (talk, compass degrees), lines: {set, ids} (talk),
+##           texts: {set, ids} (phone), after (a mission id passed first; P2-1073 givers.gd)},
 ##    start: {pin, vehicle, hour},
 ##    objectives: [{id, kind, goal (text key), marker: {block, x, z, r}, route (advice only), timer (s), expected_s,
 ##                  mode (foot | vehicle, optional), wait_s (wait only), sets: {flag: value},
@@ -261,8 +262,24 @@ static func _check_giver(g: Variant, out: Array[Dictionary]) -> void:
 		return
 	if str(g.get("who", "")) == "":
 		out.append(_r("giver", "the giver names who gives the mission"))
-	if g.kind == "talk" and not (g.get("place") is Dictionary):
+	if g.kind == "talk" and not is_place(g.get("place"), false):
 		out.append(_r("giver", "a talk giver needs a place {block, x, z}"))
+	# P2-1073: the giver's talk lines and phone texts are {set, ids}; heading in compass degrees; after a mission id
+	for k in ["lines", "texts"]:
+		if g.has(k) and not _is_say(g[k]):
+			out.append(_r("giver", "giver.%s must be {set, ids: [line ids]}" % k))
+	if g.kind == "phone" and g.has("lines"):
+		out.append(_r("giver", "a phone giver sends texts (giver.texts), not talk lines"))
+	if g.kind == "talk" and g.has("texts"):
+		out.append(_r("giver", "a talk giver speaks lines (giver.lines), not texts"))
+	if g.has("heading") and (not _num(g.heading) or float(g.heading) < 0.0 or float(g.heading) >= 360.0):
+		out.append(_r("giver", "giver.heading must be compass degrees 0 to 360"))
+	if g.has("after") and str(g.after) == "":
+		out.append(_r("giver", "giver.after names the mission that must be passed first"))
+
+
+static func _is_say(v: Variant) -> bool:
+	return v is Dictionary and str((v as Dictionary).get("set", "")) != "" and (v as Dictionary).get("ids") is Array
 
 
 static func _check_start(s: Variant, out: Array[Dictionary]) -> void:

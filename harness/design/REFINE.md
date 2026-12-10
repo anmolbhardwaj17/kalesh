@@ -2,7 +2,7 @@
 
 Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows: 82 (open 80, closed 2). Open by sev: car 18, 10m 19, 3m 8, perf 11, check 24.
+Rows: 86 (open 84, closed 2). Open by sev: car 18, 10m 21, 3m 9, perf 11, check 25.
 
 ## How to use it
 
@@ -19,7 +19,7 @@ None: no system has 2 open rows of one class.
 
 ## Open rows by system
 
-- hud: 8 (car 2, 10m 3, 3m 1, check 2)
+- hud: 10 (car 2, 10m 4, 3m 2, check 2)
 - missions: 7 (10m 2, check 5)
 - traffic: 5 (car 1, 10m 1, perf 2, check 1)
 - harness: 4 (check 4)
@@ -30,6 +30,7 @@ None: no system has 2 open rows of one class.
 - people ring: 3 (10m 2, perf 1)
 - save: 3 (car 1, check 2)
 - frame landmarks: 2 (car 2)
+- givers: 2 (10m 1, check 1)
 - golden traffic: 2 (perf 1, check 1)
 - HUD look pass: 2 (10m 2)
 - traffic ring: 2 (car 1, perf 1)
@@ -63,7 +64,7 @@ None: no system has 2 open rows of one class.
 - wires (Blender): 1 (10m 1)
 - Yamuna: 1 (10m 1)
 
-## Open rows (80)
+## Open rows (84)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
@@ -147,6 +148,10 @@ None: no system has 2 open rows of one class.
 | R-080 | 12-09 | self | traffic | - | check | test_traffic_way | the order's unit tests also pass on main's code; only the soak shows before and after | P2-1094 |
 | R-081 | 12-09 | self | hud | - | check | ui.csv | romanized hints sit in separate hintrom_ rows and card_distance uses %s; P2-1100 and P2-1102 decide how the code reads them | P2-1098 |
 | R-082 | 12-10 | self | harness | - | check | harness/bin/mergecheck.test.mjs | 1 of 20 fails: --dry with --changed (seen in P2-1095 check:merge, not in its diff) | - |
+| R-083 | 12-10 | self | givers | - | 10m | M01 stand | the elder faces the road, not the player, while talking, and stands about 0.3 m from a rank auto | P2-1073 |
+| R-084 | 12-10 | self | hud | - | 10m | phone card | header reads New message . Chacha (message): drop the doubled word | P2-1073 |
+| R-085 | 12-10 | self | hud | - | 3m | talk | a small white usable dot stays over the elder's head while he talks | P2-1073 |
+| R-086 | 12-10 | self | givers | - | check | gp_giver_phone | last run before the final givers.gd and giver_body.gd edits; the pass card was not seen together with the text, so no-text-under-card is shown by 0 overlap frames only | P2-1073 |
 
 ## Closed rows (2)
 

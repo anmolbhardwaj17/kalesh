@@ -1,0 +1,72 @@
+{
+  "id": "COP0",
+  "_note": "P2-1073 (GAMEPLAY_TRACK.md GP-10): the cop lead's test giver, so the markers prove they show only for their lead: a duty officer on the east footpath by the M01 stand (the cop is not in the slice; this is data for the marker test only). Not a story milestone.",
+  "lead": "cop",
+  "name": "mission_cop0",
+  "giver": {
+    "kind": "talk",
+    "who": "duty_officer",
+    "place": {
+      "block": "centre",
+      "x": 716.0,
+      "z": -4668.0
+    },
+    "heading": 270,
+    "lines": {
+      "set": "givers",
+      "ids": []
+    }
+  },
+  "start": {
+    "pin": "pd01_auto_stand",
+    "vehicle": "patrol_car",
+    "hour": 15.0
+  },
+  "area": {
+    "block": "centre",
+    "x": 735,
+    "z": -4500,
+    "r": 600
+  },
+  "objectives": [
+    {
+      "id": "go",
+      "kind": "ride_to",
+      "goal": "goal_cop0_go",
+      "marker": {
+        "block": "centre",
+        "x": 704.4,
+        "z": -4517.2,
+        "r": 12
+      },
+      "expected_s": 40,
+      "fails": [
+        {
+          "when": "vehicle_wrecked",
+          "reason": "fail_drv0_wrecked"
+        }
+      ]
+    }
+  ],
+  "checkpoints": [],
+  "fails": [
+    {
+      "when": "left_area",
+      "reason": "fail_drv0_left"
+    }
+  ],
+  "rewards": {
+    "money": {
+      "cop": 50
+    },
+    "flag": "cop0_done"
+  },
+  "score": {
+    "kind": "time",
+    "medals": {
+      "gold": 40,
+      "silver": 55,
+      "bronze": 75
+    }
+  }
+}

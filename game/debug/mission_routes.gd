@@ -15,6 +15,9 @@
 ##   hud('subs')            the subtitle on screen (game/ui/hud/subtitles.gd info()) plus {lines: Lines.info()} (P2-1071)
 ##   hud('say', opts)       plays lines as a giver or a passer-by would (display and events only, no flag write):
 ##                          {set, id | ids, prio: bark | talk (default) | mission}; a missing id shows its key
+##   hud('givers')          the mission givers (game/missions/givers.gd info(), P2-1073): lead, offers, markers, the
+##                          givers in the scene, the ring the player is in, the talk, the phone queue and its card,
+##                          the minimap's giver markers; read only (E and Y are real keys through input/fly('key'))
 extends Node
 
 
@@ -89,7 +92,12 @@ func _hud(a: Array) -> Dictionary:
 			var r := _subs()
 			r.result["played"] = n
 			return r
-	return {"ok": false, "error": "hud(cmd): cmd is info, demo, minimap, map, subs or say, or hud(true|false) (got '%s')" % cmd}
+		"givers":
+			var gv := get_node_or_null("/root/Givers")
+			if gv == null:
+				return {"ok": false, "error": "hud('givers'): the Givers autoload is missing"}
+			return {"ok": true, "result": gv.info()}
+	return {"ok": false, "error": "hud(cmd): cmd is info, demo, minimap, map, subs, say or givers, or hud(true|false) (got '%s')" % cmd}
 
 
 ## The subtitle on screen and the line player (P2-1071): Subtitles.info() plus {lines: Lines.info()}.

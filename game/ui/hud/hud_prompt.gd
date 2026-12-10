@@ -46,6 +46,27 @@ static func items(tree: SceneTree, player: Node3D) -> Array:
 	return out
 
 
+## (P2-1073) The usable things a player in a stopped vehicle may use (a giver's ring): nodes of the group "usable"
+## whose usable() has `ride` true, their distance less `ride_slack` (the vehicle's centre stands off the kerb). None
+## while the vehicle moves faster than `stop_kmh`.
+static func ride_items(tree: SceneTree, player: Node3D, kmh: float, stop_kmh: float) -> Array:
+	var out := []
+	if player == null or kmh > stop_kmh:
+		return out
+	var at := player.global_position
+	for u in tree.get_nodes_in_group("usable"):
+		if not (u is Node3D) or not u.has_method("usable"):
+			continue
+		var info: Dictionary = u.usable()
+		if not bool(info.get("ride", false)):
+			continue
+		var a: Vector3 = info.get("anchor", (u as Node3D).global_position)
+		var d := maxf(0.0, Vector2(a.x - at.x, a.z - at.z).length() - float(info.get("ride_slack", 0.0)))
+		out.append({"id": str(u.name), "name": str(info.get("name", u.name)), "reach": float(info.get("reach", Model.PROMPT_M)),
+			"dist": snappedf(d, 0.01), "verbs": info.get("verbs", []), "anchor": a})
+	return out
+
+
 ## Where a vehicle's prompt sits: over the roof edge on the side of its nearest door (half way from the door point to
 ## the body's centre), PROMPT_UP_M above the roof. The door point is at the foot of the vehicle, so the roof is
 ## 2 * half_y above it.
