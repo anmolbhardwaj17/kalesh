@@ -13,7 +13,11 @@ extends RefCounted
 const SETTINGS := ["dynamic", "on", "off"]
 ## Defaults; game/data/hud.json `minimap` overrides each.
 const DEFAULTS := {"visibility": "dynamic", "hideAfterS": 8.0, "peekS": 5.0, "radiusFootM": 80.0, "radiusMaxM": 320.0,
-	"radiusMaxKmh": 120.0, "zoomEaseS": 0.6}
+	"radiusMaxKmh": 120.0, "zoomEaseS": 0.6, "arrowAt": 0.75, "blurPx": 14.0}
+## The road colours of the frosted panel (P2-1119; multiplied by each class's grey in minimap.gd): near white by day,
+## a slate grey with a hint of violet by night, eased with the look kit's day amount (hud_style.gd day_amount).
+const ROAD_DAY := Color(0.95, 0.95, 0.96)
+const ROAD_NIGHT := Color(0.42, 0.41, 0.50)
 
 var visibility := "dynamic"
 var hide_after_s := 8.0
@@ -22,6 +26,10 @@ var radius_foot := 80.0
 var radius_max := 320.0
 var radius_max_kmh := 120.0
 var zoom_ease_s := 0.6
+## The player arrow's height on the map (a share of the height from the top; P2-1119, about 75 percent as in GTA VI)
+## and the frosted glass's blur radius (px at 1080p).
+var arrow_at := 0.75
+var blur_px := 14.0
 
 ## Seconds of calm on foot with no target (Dynamic hides the map at hide_after_s).
 var calm_t := 0.0
@@ -47,6 +55,8 @@ func load_config(cfg: Dictionary) -> Array[String]:
 	radius_max = float(m.get("radiusMaxM", DEFAULTS.radiusMaxM))
 	radius_max_kmh = float(m.get("radiusMaxKmh", DEFAULTS.radiusMaxKmh))
 	zoom_ease_s = float(m.get("zoomEaseS", DEFAULTS.zoomEaseS))
+	arrow_at = float(m.get("arrowAt", DEFAULTS.arrowAt))
+	blur_px = float(m.get("blurPx", DEFAULTS.blurPx))
 	radius = radius_foot
 	radius_goal = radius_foot
 	return errs
@@ -64,10 +74,13 @@ static func validate(cfg: Dictionary) -> Array[String]:
 	var vis := str(m.get("visibility", DEFAULTS.visibility))
 	if not vis in SETTINGS:
 		errs.append("minimap.visibility must be one of %s (got %s)" % [SETTINGS, vis])
-	for k: String in ["hideAfterS", "peekS", "radiusFootM", "radiusMaxM", "radiusMaxKmh"]:
+	for k: String in ["hideAfterS", "peekS", "radiusFootM", "radiusMaxM", "radiusMaxKmh", "blurPx"]:
 		var v: Variant = m.get(k, DEFAULTS[k])
 		if not (v is float or v is int) or float(v) <= 0.0:
 			errs.append("minimap.%s must be a number above 0 (got %s)" % [k, v])
+	var aa: Variant = m.get("arrowAt", DEFAULTS.arrowAt)
+	if not (aa is float or aa is int) or float(aa) < 0.5 or float(aa) > 0.9:
+		errs.append("minimap.arrowAt must be a number from 0.5 to 0.9 (got %s)" % [aa])
 	if errs.is_empty() and float(m.get("radiusMaxM", DEFAULTS.radiusMaxM)) < float(m.get("radiusFootM", DEFAULTS.radiusFootM)):
 		errs.append("minimap.radiusMaxM must be at least radiusFootM")
 	return errs
@@ -174,17 +187,26 @@ static func clamp_to_edge(p: Vector2, rect: Rect2, inset: float) -> Dictionary:
 	return {"pos": c + d * k, "clamped": true}
 
 
-## The distance readout pill's place (P2-1101, closes R-063): on the map's top edge at the right (straddling the
-## edge), unless that covers the blip (a circle of radius `blip_r` at `blip`, Vector2.INF for none): then at the left,
-## then just left or right of the blip on the edge. Answers the pill's top left corner (map px).
-static func readout_at(map: Vector2, pill: Vector2, blip: Vector2, blip_r: float, pad: float) -> Vector2:
-	var y := -pill.y * 0.5
-	var spots: Array[Vector2] = [Vector2(map.x - pill.x - pad, y), Vector2(pad, y)]
+## The distance readout's place (P2-1119; R-063 kept): small white text inside the panel, always at the left (never
+## the other corner): the top row, unless it covers the blip (a circle of radius `blip_r` at `blip`, Vector2.INF for
+## none) or one of `others` ([[centre, r]], the north disc); then a row down, then just under the blip; when every
+## left place is covered the text stays on the top row over the blip (the text draws above the marks). Answers the
+## text's top left corner (map px).
+static func readout_at(map: Vector2, pill: Vector2, blip: Vector2, blip_r: float, pad: float, others: Array = []) -> Vector2:
+	var spots: Array[Vector2] = [Vector2(pad, pad), Vector2(pad, pad + pill.y + pad * 0.5)]
 	if blip.x < INF:
-		spots.append(Vector2(blip.x - blip_r - pad * 0.5 - pill.x, y))
-		spots.append(Vector2(blip.x + blip_r + pad * 0.5, y))
+		spots.append(Vector2(pad, blip.y + blip_r + pad * 0.5))
 	for p in spots:
-		if p.x >= -pill.x * 0.5 and p.x + pill.x <= map.x + pill.x * 0.5 and readout_overlap(Rect2(p, pill), blip, blip_r) <= 0.0:
+		if p.y + pill.y > map.y:
+			continue
+		var r := Rect2(p, pill)
+		if readout_overlap(r, blip, blip_r) > 0.0:
+			continue
+		var clear := true
+		for o: Array in others:
+			if readout_overlap(r, o[0], float(o[1])) > 0.0:
+				clear = false
+		if clear:
 			return p
 	return spots[0]
 
@@ -195,6 +217,51 @@ static func readout_overlap(pill: Rect2, blip: Vector2, blip_r: float) -> float:
 		return 0.0
 	var i := pill.intersection(Rect2(blip - Vector2(blip_r, blip_r), Vector2(blip_r, blip_r) * 2.0))
 	return i.get_area() if pill.intersects(Rect2(blip - Vector2(blip_r, blip_r), Vector2(blip_r, blip_r) * 2.0)) else 0.0
+
+
+## --- the frosted panel (P2-1119) -------------------------------------------------------------------------------
+## The player arrow's place: the middle of the width, `at` of the height from the top.
+static func arrow_point(size: Vector2, at: float) -> Vector2:
+	return Vector2(size.x * 0.5, size.y * at)
+
+
+## The signed distance from a point to a rounded rectangle (px; negative inside).
+static func rounded_sdf(p: Vector2, rect: Rect2, r: float) -> float:
+	var h := rect.size * 0.5
+	var rr := minf(r, minf(h.x, h.y))
+	var q := (p - rect.get_center()).abs() - (h - Vector2(rr, rr))
+	return Vector2(maxf(q.x, 0.0), maxf(q.y, 0.0)).length() + minf(maxf(q.x, q.y), 0.0) - rr
+
+
+## Where the ray from `origin` (inside) along `dir` crosses the rounded rectangle's edge (the north disc's place).
+static func edge_point(origin: Vector2, dir: Vector2, rect: Rect2, r: float) -> Vector2:
+	var d := dir.normalized()
+	if d == Vector2.ZERO:
+		return origin
+	var lo := 0.0
+	var hi := rect.size.length() + origin.distance_to(rect.get_center())
+	for i in 40:
+		var mid := (lo + hi) * 0.5
+		if rounded_sdf(origin + d * mid, rect, r) < 0.0:
+			lo = mid
+		else:
+			hi = mid
+	return origin + d * ((lo + hi) * 0.5)
+
+
+## World north (-Z, plan (0, -1)) as a unit direction in map px for a frame.
+static func north_dir(xf: Transform2D) -> Vector2:
+	return xf.basis_xform(Vector2(0, -1)).normalized()
+
+
+## A map px direction as a bearing in degrees clockwise from the map's up (-180 to 180).
+static func bearing_deg(v: Vector2) -> float:
+	return rad_to_deg(atan2(v.x, -v.y))
+
+
+## The road colour of the frosted panel for a day amount (1 day, 0 night).
+static func road_tint(day: float) -> Color:
+	return ROAD_NIGHT.lerp(ROAD_DAY, clampf(day, 0.0, 1.0))
 
 
 ## --- the route ----------------------------------------------------------------------------------------------------

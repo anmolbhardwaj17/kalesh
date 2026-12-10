@@ -1,5 +1,11 @@
-## The grey minimap (P2-1068, GAMEPLAY_TRACK.md GP-5 and section 5.2; HUD.md "Minimap"): fills the HUD's minimap slot
-## (hud.gd) bottom left, a rounded rectangle. Grey on purpose (the look pass is refine work).
+## The minimap (P2-1068, GAMEPLAY_TRACK.md GP-5 and section 5.2; HUD.md "Minimap"): fills the HUD's minimap slot
+## (hud.gd) bottom left, a rounded rectangle about 1.7 to 1.
+##   panel   (P2-1119, the owner's GTA VI minimap image) a frosted see-through glass: the screen behind blurred
+##           (minimap_glass.gdshader) under a tint at the game hour (the look kit's light grey by day, GLASS_NIGHT's
+##           slate navy by night, eased through dawn and dusk with hud_style.gd day_amount); a thin light edge, corners
+##           18 px at 1080p; soft wide roads (minimap_roads.gdshader). The player arrow is white in a small dark disc at
+##           75 percent of the height; the north disc (filled dark, white N) rides just inside the edge at the north
+##           bearing; the distance to the goal is small white text with the kit's soft dark halo, always at the left.
 ##   roads   the lane pieces of the loaded tiles (the lanes system of the streamed city, read only), one 2D mesh in
 ##           world plan metres, built again when the player has moved a fifth of the radius or the zoom changed
 ##   frame   heading up in a vehicle, north up on foot (owner Q3 A); the zoom radius grows with speed (80 m on foot,
@@ -22,22 +28,46 @@ extends Control
 const Model := preload("res://ui/hud/minimap_model.gd")
 const CONFIG := "res://data/hud.json"
 const Words := preload("res://ui/hud/hud_words.gd")
+const Style := preload("res://ui/hud/hud_style.gd")
+const GLASS := preload("res://ui/hud/minimap_glass.gdshader")
+const ROADS := preload("res://ui/hud/minimap_roads.gdshader")
 
-const BG := Color(0.12, 0.13, 0.14, 1.0)
-const EDGE := Color(0.75, 0.75, 0.72, 0.9)
-const ROAD_MAIN := Color(0.62, 0.62, 0.6)
-const ROAD_SMALL := Color(0.44, 0.44, 0.43)
-const ROAD_FOOT := Color(0.32, 0.33, 0.33)
-const ROAD_DECK := Color(0.72, 0.72, 0.7)
+## The thin light edge by day and by night.
+const EDGE_DAY := Color(1.0, 1.0, 1.0, 0.34)
+const EDGE_NIGHT := Color(0.86, 0.84, 1.0, 0.30)
+## Each road class's grey (the panel's road tint, Model.road_tint, multiplies it): main roads and decks full, small
+## roads and footways a soft step down.
+const ROAD_MAIN := Color(1.0, 1.0, 1.0)
+const ROAD_SMALL := Color(0.9, 0.9, 0.9)
+const ROAD_FOOT := Color(0.8, 0.8, 0.8)
+const ROAD_DECK := Color(1.0, 1.0, 1.0)
 const OBJECTIVE := Color("#ffb224")
 const WAYPOINT := Color(0.97, 0.97, 0.95)
 const MAIN_CLS := ["motorway", "trunk", "primary", "secondary", "tertiary", "motorway_link", "trunk_link", "primary_link",
 	"secondary_link", "tertiary_link"]
 ## Px: the narrowest road and the route line, the corner radius, the blip inset from the edge.
-const MIN_ROAD_PX := 1.6
+const MIN_ROAD_PX := 2.4
+## Roads draw wider than their real width (a soft wide band as in the reference) with a soft fringe (px at 1080p).
+const ROAD_WIDEN := 1.5
+const ROAD_FRINGE_PX := 1.6
 const ROUTE_PX := 4.0
-const CORNER := 10.0
+const CORNER := 18.0
 const BLIP_INSET := 10.0
+## The player arrow's dark disc and the north disc (radius px at 1080p), the readout's size (px at 1080p).
+const ARROW_DISC := 12.0
+const NORTH_DISC := 10.0
+const READOUT_PX := 18
+## How much of the world's light the glass lets through at night (1 by day).
+const NIGHT_WORLD := 0.85
+## The glass at night (P2-1119, reader 2026-12-11): a darker slate navy with violet only as a hint and more see-through
+## than the look kit's shared night tint (the phone card keeps the kit's); by day the kit's tint. The frost takes more
+## colour out of the world at night (lit warm ground reads grey under the navy) and a slight top to bottom gradient.
+const GLASS_NIGHT := Color(0.17, 0.165, 0.25, 0.56)
+const FROST := Vector2(0.75, 0.45)
+const GRADIENT := Vector2(0.22, 0.06)
+## The dark of the discs.
+const DISC := Color(0.06, 0.06, 0.08, 0.97)
+const DISC_RIM := Color(1, 1, 1, 0.3)
 
 var model := Model.new()
 ## What the model wants now (the HUD's motion fades the slot in and out on it, P2-1099).
@@ -70,14 +100,26 @@ var custom_px: Array = []
 var hint_px: Array = []
 ## Hook for the wanted HUD: a tint over the map during a police search (Color(0, 0, 0, 0) for none).
 var tint := Color(0, 0, 0, 0)
+## The frosted panel this frame (P2-1119): the game hour, the day amount, the glass tint (a = the panel's alpha), the
+## arrow's place and the north disc's place (map px).
+var hour := 15.0
+var day := 1.0
+var glass := Style.TINT_DAY
+var arrow_px := Vector2.ZERO
+var north_px := Vector2.ZERO
+var north_bearing := 0.0
 
+var _glass: ColorRect
 var _frame: Panel
+var _edge: StyleBoxFlat
 var _world: Node2D
 var _roads: MeshInstance2D
 var _route: Line2D
 var _over: Overlay
-var _readout: PanelContainer
+var _top: Top
+var _readout: Label
 var _readout_label: Label
+var _readout_k := -1.0
 var _built_at := Vector2.INF
 var _built_radius := 0.0
 var _built_tiles := -1
@@ -93,6 +135,7 @@ class Overlay extends Control:
 	var blip_col := Color.WHITE
 	var blip_r := 6.0
 	var blip_kind := ""
+	var arrow_disc := 12.0
 	var tint := Color(0, 0, 0, 0)
 	var givers := PackedVector2Array()
 	var giver_letter := ""
@@ -135,15 +178,32 @@ class Overlay extends Control:
 					blip_at + Vector2(-r, 0)]), blip_col)
 			else:
 				draw_circle(blip_at, blip_r, blip_col)
+		# P2-1119: the white arrow in a small dark disc with a thin light rim
+		draw_circle(arrow_at, arrow_disc + 1.0, DISC_RIM)
+		draw_circle(arrow_at, arrow_disc, DISC)
 		var f := Vector2(0, -1).rotated(arrow_rot)
 		var rt := Vector2(-f.y, f.x)
 		var r2 := arrow_r
-		var pts := PackedVector2Array([arrow_at + f * r2 * 1.3, arrow_at - f * r2 * 0.8 + rt * r2 * 0.95, arrow_at - f * r2 * 0.35,
-			arrow_at - f * r2 * 0.8 - rt * r2 * 0.95])
-		var outline := PackedVector2Array(pts)
-		outline.append(pts[0])
-		draw_colored_polygon(pts, Color(0.97, 0.97, 0.95))
-		draw_polyline(outline, Color(0, 0, 0, 0.7), 1.5, true)
+		var pts := PackedVector2Array([arrow_at + f * r2 * 0.95, arrow_at - f * r2 * 0.7 + rt * r2 * 0.72, arrow_at - f * r2 * 0.3,
+			arrow_at - f * r2 * 0.7 - rt * r2 * 0.72])
+		draw_colored_polygon(pts, Style.TEXT)
+
+
+## The north disc riding the panel's edge (not clipped by the frame).
+class Top extends Control:
+	var n_at := Vector2.INF
+	var n_r := 10.0
+	var font: Font
+
+	func _draw() -> void:
+		if n_at.x >= INF:
+			return
+		draw_circle(n_at, n_r + 1.0, DISC_RIM)
+		draw_circle(n_at, n_r, DISC)
+		var f := font if font != null else ThemeDB.fallback_font
+		var fs := int(round(n_r * 1.35))
+		var w := f.get_string_size("N", HORIZONTAL_ALIGNMENT_LEFT, -1, fs)
+		draw_string(f, n_at + Vector2(-w.x * 0.5, fs * 0.36), "N", HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Style.TEXT)
 
 
 func _init() -> void:
@@ -162,14 +222,23 @@ static func _read_config() -> Dictionary:
 
 
 func _ready() -> void:
+	# the frosted glass first, outside the clip parent (a screen read inside a canvas group sees only the group)
+	_glass = ColorRect.new()
+	_glass.name = "Glass"
+	_glass.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var gm := ShaderMaterial.new()
+	gm.shader = GLASS
+	_glass.material = gm
+	add_child(_glass)
+	# the frame only clips the map to the rounded rectangle (its own shape is not drawn)
 	_frame = Panel.new()
 	_frame.name = "Frame"
 	_frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_frame.clip_children = CanvasItem.CLIP_CHILDREN_AND_DRAW
+	_frame.clip_children = CanvasItem.CLIP_CHILDREN_ONLY
 	var st := StyleBoxFlat.new()
-	st.bg_color = BG
+	st.bg_color = Color.WHITE
 	st.set_corner_radius_all(int(CORNER))
-	st.anti_aliasing = false
+	st.anti_aliasing = true
 	_frame.add_theme_stylebox_override("panel", st)
 	add_child(_frame)
 	_world = Node2D.new()
@@ -177,6 +246,9 @@ func _ready() -> void:
 	_frame.add_child(_world)
 	_roads = MeshInstance2D.new()
 	_roads.name = "Roads"
+	var rm := ShaderMaterial.new()
+	rm.shader = ROADS
+	_roads.material = rm
 	_world.add_child(_roads)
 	_route = Line2D.new()
 	_route.name = "Route"
@@ -190,27 +262,25 @@ func _ready() -> void:
 	var edge := Panel.new()
 	edge.name = "Edge"
 	edge.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var es := StyleBoxFlat.new()
-	es.draw_center = false
-	es.border_color = EDGE
-	es.set_border_width_all(2)
-	es.set_corner_radius_all(int(CORNER))
-	edge.add_theme_stylebox_override("panel", es)
+	_edge = StyleBoxFlat.new()
+	_edge.draw_center = false
+	_edge.border_color = EDGE_DAY
+	_edge.set_border_width_all(1)
+	_edge.set_corner_radius_all(int(CORNER))
+	_edge.anti_aliasing = true
+	edge.add_theme_stylebox_override("panel", _edge)
 	edge.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(edge)
-	_readout = PanelContainer.new()
+	_top = Top.new()
+	_top.name = "North"
+	_top.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_top.font = Style.font("caption", 800)
+	add_child(_top)
+	# the distance: small white text, no panel (the look kit's readout style)
+	_readout = Label.new()
 	_readout.name = "Readout"
 	_readout.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var rs := StyleBoxFlat.new()
-	rs.bg_color = Color(0.08, 0.09, 0.1, 0.92)
-	rs.set_corner_radius_all(6)
-	rs.border_color = EDGE
-	rs.set_border_width_all(1)
-	_readout.add_theme_stylebox_override("panel", rs)
-	_readout_label = Label.new()
-	_readout_label.add_theme_color_override("font_color", Color(0.95, 0.95, 0.92))
-	_readout_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_readout.add_child(_readout_label)
+	_readout_label = _readout
 	add_child(_readout)
 
 
@@ -240,9 +310,21 @@ func refresh(player: Node3D, mode: String, on_mission: bool, hurt: bool, scale_k
 	up = Model.up_angle(in_vehicle, heading)
 	_frame.size = size
 	_over.size = size
+	_top.size = size
+	_show_glass()
 	scale_px = Model.px_per_m(size, model.radius)
-	var xf := Model.frame(player_plan, up, scale_px, size * 0.5)
+	arrow_px = Model.arrow_point(size, model.arrow_at)
+	var xf := Model.frame(player_plan, up, scale_px, arrow_px)
 	_world.transform = xf
+	# the north disc on the edge along the ray from the arrow toward world north
+	var nd := Model.north_dir(xf)
+	# just inside the edge, as in the reference (the disc's rim touches the border)
+	var ni := NORTH_DISC * k + 2.0 * k
+	north_px = Model.edge_point(arrow_px, nd, Rect2(Vector2.ZERO, size).grow(-ni), maxf(CORNER * k - ni, 0.0))
+	north_bearing = Model.bearing_deg(north_px - arrow_px)
+	_top.n_at = north_px
+	_top.n_r = NORTH_DISC * k
+	_top.queue_redraw()
 	var lanes: RefCounted = world.get("lanes") if world != null and "lanes" in world else null
 	if lanes != null:
 		_build_roads(lanes)
@@ -251,12 +333,36 @@ func refresh(player: Node3D, mode: String, on_mission: bool, hurt: bool, scale_k
 	_show_givers(xf)
 	_show_custom(xf)
 	_show_hints(xf)
-	_over.arrow_at = size * 0.5
+	_over.arrow_at = arrow_px
 	_over.arrow_rot = 0.0 if in_vehicle else heading
 	_over.arrow_r = 8.0 * k
+	_over.arrow_disc = ARROW_DISC * k
 	_over.blip_r = 6.0 * k
 	_over.tint = tint
 	_over.queue_redraw()
+
+
+## The frosted glass at the game hour: the look kit's tint, the road tint and the edge eased with the day amount.
+func _show_glass() -> void:
+	var dc := get_node_or_null("/root/DayClock")
+	hour = float(dc.get("hour")) if dc != null else 15.0
+	day = Style.day_amount(hour)
+	glass = GLASS_NIGHT.lerp(Style.TINT_DAY, day)
+	_glass.size = size
+	var gm := _glass.material as ShaderMaterial
+	gm.set_shader_parameter("tint", Vector4(glass.r, glass.g, glass.b, glass.a))
+	gm.set_shader_parameter("rect_px", size)
+	gm.set_shader_parameter("corner_px", CORNER * k)
+	gm.set_shader_parameter("blur_px", model.blur_px * k)
+	gm.set_shader_parameter("world_gain", lerpf(NIGHT_WORLD, 1.0, day))
+	gm.set_shader_parameter("frost", lerpf(FROST.x, FROST.y, day))
+	gm.set_shader_parameter("gradient", lerpf(GRADIENT.x, GRADIENT.y, day))
+	_roads.modulate = Model.road_tint(day)
+	_edge.border_color = EDGE_NIGHT.lerp(EDGE_DAY, day)
+	var cr := int(round(CORNER * k))
+	if _edge.corner_radius_top_left != cr:
+		_edge.set_corner_radius_all(cr)
+		(_frame.get_theme_stylebox("panel") as StyleBoxFlat).set_corner_radius_all(cr)
 
 
 static func _gps(world: Node) -> Node:
@@ -275,10 +381,14 @@ func _build_roads(lanes: RefCounted) -> void:
 	_built_at = player_plan
 	_built_radius = r
 	_built_tiles = tiles
-	var reach := r * 2.2
-	var min_w := MIN_ROAD_PX / maxf(0.001, Model.px_per_m(size, r))
+	# the arrow sits low (arrowAt), so the far top corner is about 2.3 radii away
+	var reach := r * 2.6
+	var px_m := maxf(0.001, Model.px_per_m(size, r))
+	var min_w := MIN_ROAD_PX * k / px_m
+	var fringe := ROAD_FRINGE_PX * k / px_m
 	var verts := PackedVector2Array()
 	var cols := PackedColorArray()
+	var uvs := PackedVector2Array()
 	var n := 0
 	# smaller roads first, decks last, so the main roads and the flyovers draw on top
 	var rows: Array = []
@@ -290,7 +400,9 @@ func _build_roads(lanes: RefCounted) -> void:
 	rows.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return _rank(a) < _rank(b))
 	for p: Dictionary in rows:
 		var pts: PackedVector3Array = p.pts
-		var w := maxf(float(p.get("width", 3.2)), min_w)
+		var w := maxf(float(p.get("width", 3.2)) * ROAD_WIDEN, min_w)
+		var half := w * 0.5 + fringe
+		var solid := (w * 0.5) / half
 		var col := _road_colour(p)
 		for i in pts.size() - 1:
 			var a := Vector2(pts[i].x, pts[i].z)
@@ -300,10 +412,11 @@ func _build_roads(lanes: RefCounted) -> void:
 			if l < 0.05:
 				continue
 			var f := d / l
-			var s := Vector2(-f.y, f.x) * w * 0.5
+			var s := Vector2(-f.y, f.x) * half
 			a -= f * w * 0.5
 			b += f * w * 0.5
 			verts.append_array([a + s, b + s, b - s, a + s, b - s, a - s])
+			uvs.append_array([Vector2(1, solid), Vector2(1, solid), Vector2(-1, solid), Vector2(1, solid), Vector2(-1, solid), Vector2(-1, solid)])
 			for j in 6:
 				cols.append(col)
 		n += 1
@@ -316,6 +429,7 @@ func _build_roads(lanes: RefCounted) -> void:
 		arrays.resize(Mesh.ARRAY_MAX)
 		arrays[Mesh.ARRAY_VERTEX] = verts
 		arrays[Mesh.ARRAY_COLOR] = cols
+		arrays[Mesh.ARRAY_TEX_UV] = uvs
 		var mesh := ArrayMesh.new()
 		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
 		_roads.mesh = mesh
@@ -380,19 +494,26 @@ func _show_route(gps: Node, xf: Transform2D) -> void:
 	_readout.visible = on and left_m >= 0.0
 	readout_overlap = 0.0
 	if _readout.visible:
-		_readout_label.add_theme_font_size_override("font_size", int(round(18 * k)))
-		var rs := _readout.get_theme_stylebox("panel") as StyleBoxFlat
-		rs.content_margin_left = 8 * k
-		rs.content_margin_right = 8 * k
-		rs.content_margin_top = 1 * k
-		rs.content_margin_bottom = 1 * k
-		_readout_label.text = Model.fmt_distance(left_m)
+		if _readout_k != k:
+			_readout_k = k
+			Style.apply(_readout, "readout", k)
+			var ls := _readout.label_settings
+			ls.font_size = int(round(READOUT_PX * k))
+			# the kit's stronger soft dark halo (the caption's), so the white text holds on the light day glass
+			ls.stacked_shadow_count = 0
+			for layer: Array in Style.CAPTION_HALO:
+				ls.add_stacked_shadow()
+				var i := ls.stacked_shadow_count - 1
+				ls.set_stacked_shadow_outline_size(i, maxi(1, int(round(float(layer[0]) * k))))
+				ls.set_stacked_shadow_color(i, Color(0, 0, 0, float(layer[1])))
+				ls.set_stacked_shadow_offset(i, Vector2(0.0, float(layer[2])) * k)
+		_readout.text = Model.fmt_distance(left_m)
 		_readout.size = Vector2.ZERO
 		var rz := _readout.get_combined_minimum_size()
 		_readout.size = rz
-		# off the blip when it is clamped to the top edge (R-063): the blip and its dark ring
+		# off the blip when it is clamped to the top edge (R-063) and off the north disc
 		var bp: Vector2 = blip.pos if not blip.is_empty() else Vector2.INF
-		_readout.position = Model.readout_at(size, rz, bp, _over.blip_r * 1.2 + 2.0, 8 * k)
+		_readout.position = Model.readout_at(size, rz, bp, _over.blip_r * 1.2 + 2.0, 12 * k, [[north_px, (NORTH_DISC + 2.0) * k]])
 		readout_overlap = Model.readout_overlap(Rect2(_readout.position, rz), bp, _over.blip_r * 1.2 + 2.0)
 
 
@@ -463,7 +584,15 @@ func info(text_px: Callable) -> Dictionary:
 			"upDeg": snappedf(rad_to_deg(Model.up_of(xf)), 0.01) if xf.determinant() != 0.0 else null,
 			"radiusM": snappedf(model.radius, 0.1), "radiusGoalM": snappedf(model.radius_goal, 0.1),
 			"radiusAt120": snappedf(model.radius_for(120.0), 0.1), "pxPerM": snappedf(scale_px, 0.0001),
-			"centre": [size.x * 0.5, size.y * 0.5], "size": [size.x, size.y],
+			"centre": [arrow_px.x, arrow_px.y], "size": [size.x, size.y],
+			"glass": {"hour": snappedf(hour, 0.0001), "day": snappedf(day, 0.0001), "rgba": [snappedf(glass.r, 0.0001), snappedf(glass.g, 0.0001),
+				snappedf(glass.b, 0.0001), snappedf(glass.a, 0.0001)], "luminance": snappedf(Style.luminance(glass), 0.0001),
+				"alpha": snappedf(glass.a, 0.0001), "blurPx": snappedf(model.blur_px * k, 0.01), "cornerPx": snappedf(CORNER * k, 0.01),
+				"road": _roads.modulate.to_html(false) if _roads != null else null},
+			"arrow": {"pos": [snappedf(arrow_px.x, 0.1), snappedf(arrow_px.y, 0.1)], "at": snappedf(arrow_px.y / maxf(size.y, 1.0), 0.001),
+				"discR": snappedf(ARROW_DISC * k, 0.01)},
+			"north": {"pos": [snappedf(north_px.x, 0.1), snappedf(north_px.y, 0.1)], "bearingDeg": snappedf(north_bearing, 0.01),
+				"discR": snappedf(NORTH_DISC * k, 0.01)},
 			"roads": pieces_drawn, "builds": builds, "buildMs": snappedf(build_ms, 0.01),
 			"target": target_kind, "leftM": snappedf(left_m, 0.1) if left_m >= 0.0 else null,
 			"readoutPx": text_px.call(_readout_label) if _readout != null and _readout.visible else null,
