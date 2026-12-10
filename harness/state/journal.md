@@ -3543,3 +3543,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-10 21:24 [P2-1112] failed attempt 1: Attempt 1: full soak 0 overlaps everywhere; two fixes (STOP_M creep stop, run reservation over both junction paths) kept on the branch. Quick soak still red at CP and the frame: 2 to 3 body wait loops on whole-stretch C conflicts between opposite-way paths and adjacent lanes (jn10246421063 with s2469.3/s2468.2, s2468.2:0 vs s2468.3:0, f:jf4963.4), stands 21 to 22 s (R-135 class). Two fixes done, so a read-only root cause task comes first (decisions 2026-11-17).
 - 2026-12-10 21:24 [P2-1126] added: Root cause (read only): whole-stretch C wait loops in the space ring at CP and the frame (type audit)
 - 2026-12-10 21:24 [P2-1112] deps now: P2-1111, P2-1126
+- 2026-12-10 21:24 [P2-1126] start (attempt 1): Root cause (read only): whole-stretch C wait loops in the space ring at CP and the frame
