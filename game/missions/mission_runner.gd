@@ -13,6 +13,8 @@
 ## P2-1071: an objective's `say` lines play through the autoload Lines at mission priority; a fail, retry, skip or
 ## quit stops them.
 ## P2-1074: passenger actors (actors/passenger.gd) board and drop through the adapter's check; info().passengers.
+## P2-1076: an objective's `routes` ([{key (text key), via: {block, x, z}}], advice only: M01's Kagazi Bazaar gali and
+## main road) are route hints the minimap marks while it runs (route_hints(); info().routeHints).
 extends Node
 
 const Core := preload("res://missions/mission_core.gd")
@@ -76,6 +78,8 @@ func info() -> Variant:
 	out["nodes"] = (core.adapter as WorldAdapter).owned_nodes()
 	out["passengers"] = (core.adapter as WorldAdapter).passenger_info()
 	out["chasers"] = (core.adapter as WorldAdapter).chaser_info()
+	out["routeHints"] = route_hints().map(func(h: Dictionary) -> Dictionary:
+		return {"key": h.key, "at": [snappedf((h.at as Vector2).x, 0.1), snappedf((h.at as Vector2).y, 0.1)]})
 	out["snapshot"] = _snapshot_info()
 	var cards := get_node_or_null("/root/Cards")
 	out["card"] = cards.info() if cards != null else null
@@ -249,6 +253,21 @@ func _place_marker(m: Variant) -> void:
 	var py: float = core.adapter.player_pos().y
 	mi.global_position = Vector3(w.x, (py if is_finite(py) else 0.0) + 1.5, w.y)
 	_marker = mi
+
+
+## The route hints of the running objective (its `routes`): [{key, at: Vector2 world x, z}], empty when none.
+func route_hints() -> Array:
+	var out := []
+	if core == null or not (core.state in ["running", "retrying"]) or core.index < 0 or core.index >= core._objs.size():
+		return out
+	var rs: Variant = (core._objs[core.index] as Dictionary).get("routes")
+	for r: Variant in (rs if rs is Array else []):
+		if not (r is Dictionary) or not (r.get("via") is Dictionary):
+			continue
+		var w: Variant = core.adapter.to_world(r.via)
+		if w is Vector2:
+			out.append({"key": str(r.get("key", "")), "at": w})
+	return out
 
 
 ## The current objective's marker in world metres, or null (the compass strip reads it, P2-1101).

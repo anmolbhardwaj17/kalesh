@@ -10,7 +10,9 @@
 ##    start: {pin, vehicle, hour},
 ##    objectives: [{id, kind, goal (text key), marker: {block, x, z, r}, route (advice only), timer (s), expected_s,
 ##                  mode (foot | vehicle, optional), wait_s (wait only), sets: {flag: value},
-##                  fails: [{when, reason (text key)}], say: {set, ids} (optional: lines played when it starts, P2-1071)}],
+##                  fails: [{when, reason (text key)}], say: {set, ids} (optional: lines played when it starts, P2-1071),
+##                  checkpoint_every_s (optional, P2-1076: a rolling checkpoint every that many seconds of play in it),
+##                  routes (optional, P2-1076: [{key (text key), via: {block, x, z}}], route hints the minimap marks)}],
 ##    checkpoints: [{id, at: <objective id>}],
 ##    fails: [{when, reason}] (every objective),
 ##    area: {block, x, z, r} (optional: the mission area; the fail left_area holds outside it, P2-1066),
@@ -50,6 +52,8 @@ const GIVERS: Array[String] = ["talk", "phone"]
 ## Fail conditions that would punish leaving the suggested route: refused (GAMEPLAY_TRACK.md section 5.2).
 const ROUTE_FAILS: Array[String] = ["off_route", "left_route", "route"]
 const MAX_GAP_S := 90.0
+## A rolling checkpoint (checkpoint_every_s) is at least this far apart (s): a checkpoint is a place to come back to.
+const MIN_ROLL_S := 20.0
 const KEY_RE := "^[a-z][a-z0-9_.]*$"
 const MEDALS: Array[String] = ["gold", "silver", "bronze"]
 const LEFT_AREA := "left_area"
@@ -58,6 +62,7 @@ const CHASE_MODES: Array[String] = ["hunt", "cameo"]
 const ACTOR_VEHICLES: Array[String] = ["car", "auto", "scooter", "patrol_car"]
 
 static var _key := RegEx.create_from_string(KEY_RE)
+static var _set := RegEx.create_from_string("^[A-Za-z][A-Za-z0-9_]*$")
 
 
 ## The refusals of a mission, each {rule, msg}; empty when the mission is good.
@@ -119,8 +124,18 @@ static func segments(d: Dictionary) -> Array[Dictionary]:
 			out.append({"from": at[i], "objectives": [], "expected_s": 0.0})
 		var o: Variant = objs[i]
 		out.back().objectives.append(i)
-		if o is Dictionary and _num(o.get("expected_s")):
-			out.back().expected_s += float(o.expected_s)
+		if not (o is Dictionary and _num(o.get("expected_s"))):
+			continue
+		var e := float(o.expected_s)
+		var every := float(o.get("checkpoint_every_s", 0.0)) if _num(o.get("checkpoint_every_s")) else 0.0
+		if every <= 0.0 or e <= every:
+			out.back().expected_s += e
+			continue
+		# P2-1076: rolling checkpoints split a long objective; the segment after the last one holds the rest
+		out.back().expected_s += every
+		var n := int(e / every)
+		var rest := e - every * n
+		out.append({"from": "%s_%d" % [str(o.get("id", i)), n], "objectives": [i], "expected_s": rest})
 	return out
 
 
@@ -168,11 +183,17 @@ static func _check_objective(o: Dictionary, i: int, ids: Dictionary, out: Array[
 		out.append(_r("kind", "%s: a wait needs wait_s above 0" % name))
 	if not _num(o.get("expected_s")) or float(o.get("expected_s", 0)) <= 0.0:
 		out.append(_r("expected", "%s needs expected_s (seconds of play) above 0" % name))
+	if o.has("checkpoint_every_s") and (not _num(o.checkpoint_every_s) or float(o.checkpoint_every_s) < MIN_ROLL_S
+			or float(o.checkpoint_every_s) > MAX_GAP_S):
+		out.append(_r("checkpoint", "%s: checkpoint_every_s must be seconds from %.0f to %.0f" % [name, MIN_ROLL_S, MAX_GAP_S]))
+	if o.has("routes") and (not (o.routes is Array) or (o.routes as Array).any(func(r: Variant) -> bool:
+			return not (r is Dictionary) or not _is_key(r.get("key")) or not is_place(r.get("via"), false))):
+		out.append(_r("routes", "%s: routes must be [{key (text key), via: {block, x, z}}]" % name))
 	if o.has("timer") and (not _num(o.timer) or float(o.timer) <= 0.0):
 		out.append(_r("timer_fail", "%s: timer must be seconds above 0" % name))
 	if o.has("say"):
 		var say: Variant = o.say
-		if not (say is Dictionary) or not _is_key(say.get("set")) or not (say.get("ids") is Array) or (say.ids as Array).is_empty() \
+		if not (say is Dictionary) or not _is_set(say.get("set")) or not (say.get("ids") is Array) or (say.ids as Array).is_empty() \
 				or (say.ids as Array).any(func(x: Variant) -> bool: return not _is_key(x)):
 			out.append(_r("say", "%s: say must be {set, ids: [line ids]} (game/data/lines/<set>.json)" % name))
 	var fails: Variant = o.get("fails", [])
@@ -338,6 +359,11 @@ static func _r(rule: String, msg: String) -> Dictionary:
 
 static func _num(v: Variant) -> bool:
 	return v is float or v is int
+
+
+## A line set id: a file name of game/data/lines (fixture, givers, M01).
+static func _is_set(v: Variant) -> bool:
+	return v is String and _set.search(v) != null
 
 
 static func _is_key(v: Variant) -> bool:
