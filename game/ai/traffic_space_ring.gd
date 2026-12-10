@@ -10,6 +10,8 @@
 ## in time slices (BUILD_MS a tick, nearest first); a body is put down and routed only on built pieces. The pose bound:
 ## the keep left of a narrow lane and the passing lat are clamped to Space.lat_room. Replaces, for this ring only,
 ## free_ahead, _gap_ahead, the guard, the right of way order, the bus band and the slide's band stop. Zones untouched.
+## A hold behind a stood blocker lasts while that blocker stands where the hold found it; a body with no way on (a
+## road's end, the table's edge, a junction path with no exit) is held there and left out of the wait graph.
 extends RefCounted
 
 const Space := preload("res://ai/traffic_space.gd")
@@ -39,6 +41,8 @@ const PASS_TOL := 0.15
 ## behind it (the wait graph looks Waits.NEAR_M ahead for its blocker).
 const DECIDE_S := 0.5
 const HOLD_MAX := 4.5
+## A hold is given up at once when the start of its blocker's span moved this far (or the blocker went), metres.
+const HOLD_MOVED_M := 0.5
 
 
 ## True when the ring should run on the ledger: the game arg or ring.json "space".
@@ -111,6 +115,14 @@ static func after(t: Node, dt: float) -> void:
 		# still ends where a body taken out stood)
 		if a.has("dead") or not (ls.ag as Dictionary).has(a.id) or float(a.wait) <= 0.0 or a.has("endheld") or float(a.get("tk", -INF)) < float(ls.wlast):
 			continue
+		# not waiting on anything: granted its junction path this tick by serve() above (room to go, it moves on its
+		# next step), or held behind a stood blocker that went or moved since it looked (it claims on at its next look)
+		var b: Dictionary = (ls.space as RefCounted).bodies.get(a.id, {})
+		if b.is_empty() or float(b.front) - float(b.u) - float(b.hl) + Space.E_M > GAP_M:
+			continue
+		if a.has("hold_u") and not _hold_stands(ls.space, a, b):
+			a.erase("hold_u")
+			continue
 		stopped.append(a.id)
 		if t._in_sight(a.p, sight_m) or (eye is Vector3 and Vector2((a.p as Vector3).x - (eye as Vector3).x, (a.p as Vector3).z - (eye as Vector3).z).length() < sight_m):
 			sight[a.id] = true
@@ -151,6 +163,8 @@ static func think(t: Node, a: Dictionary, _i: int, dt: float, focus: Vector3) ->
 	var v := float(a.speed)
 	var brake := float(k.get("brake", 5.0))
 	ls.sh.speed(o, v, brake)
+	if a.has("hold_u") and not _hold_stands(sp, a, b):
+		a.erase("hold_u")
 	var fr := float(b.u) + float(b.hl) + Space.E_M
 	var want_u := fr + GAP_M + maxf(2.0, cruise * HEADWAY_S + 2.0) + v * v / (2.0 * brake) + v * dt + 1.0
 	var to_u := minf(want_u, maxf(fr, float(a.hold_u))) if a.has("hold_u") else want_u
@@ -162,11 +176,14 @@ static func think(t: Node, a: Dictionary, _i: int, dt: float, focus: Vector3) ->
 	_foreign(t, sp, a, b)
 	var short := float(b.front) < want_u - 0.5
 	a.erase("endheld")
-	if not goes and float(a.speed) < 0.05 and float(b.u) + float(b.hl) + Waits.NEAR_M >= (b.off as PackedFloat32Array)[(b.route as PackedStringArray).size()]:
-		# a road's end, or the edge of the built table: no way on (out of sight taken out, in sight it waits)
-		t.lost(a, "end")
-		if not a.has("dead"):
-			a["endheld"] = true
+	# no way on: a road's end, the edge of the built table, or a junction path with no exit after it (the body waits at
+	# its line). Held there (the wait graph leaves it out: nothing blocks it), stopped: out of sight taken out.
+	var rt: PackedStringArray = b.route
+	var end_u: float = (b.off as PackedFloat32Array)[rt.size() - 1 if Junction.is_path(t.lanes.piece(rt[rt.size() - 1])) else rt.size()]
+	if not goes and float(b.u) + float(b.hl) + Waits.NEAR_M >= end_u:
+		a["endheld"] = true
+		if float(a.speed) < 0.05:
+			t.lost(a, "end")
 		return not a.has("dead")
 	if not short:
 		a.erase("hold_u")
@@ -175,26 +192,33 @@ static func think(t: Node, a: Dictionary, _i: int, dt: float, focus: Vector3) ->
 	return true
 
 
+## The hold of a body stands while its stood blocker does (the start of what is in its way where the hold found it):
+## gone or moved, the body claims on at its next look.
+static func _hold_stands(sp: RefCounted, a: Dictionary, b: Dictionary) -> bool:
+	var rm: Dictionary = sp.room(a.id)
+	return rm.get("by") != null and absf(float(b.u) + float(b.hl) + float(rm.m) - float(a.get("hold_at", INF))) <= HOLD_MOVED_M
+
+
 ## A body held short of its claim by a stood blocker (a foreign body, or one of ours standing): the lane beside when
 ## the ledger grants the change, else held back behind it far enough to pull out later.
 static func _decide(t: Node, ls: Dictionary, a: Dictionary, b: Dictionary) -> void:
 	var sp: RefCounted = ls.space
 	a["dec_t"] = t.now
+	# a hold stands only while the latest look finds its stood blocker (else it outlives it: a stop with no blocker)
+	a.erase("hold_u")
 	if Junction.is_path(t.lanes.piece(a.piece)):
 		return
 	b["lat"] = float(a.lat)
 	var d: Dictionary = ls.sh.decide(a.id)
 	if str(d.act) == "change":
-		a.erase("hold_u")
 		a.from = a.piece
 		a.bias = 0.0
 		a.erase("plat")
 		t.audit.laneChanges = int(t.audit.get("laneChanges", 0)) + 1
-	elif str(d.act) != "queue":
-		a.erase("hold_u")
-	elif float(d.hold) > 0.0:
+	elif str(d.act) == "queue" and float(d.hold) > 0.0:
 		var stop_at := float(b.u) + float(b.hl) + float(d.m) - minf(float(d.hold), HOLD_MAX) + Space.E_M
 		a["hold_u"] = stop_at
+		a["hold_at"] = float(b.u) + float(b.hl) + float(d.m)
 		sp.cut(a.id, stop_at)
 
 
