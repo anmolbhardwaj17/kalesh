@@ -1432,6 +1432,66 @@
       "what": "175 us per ask at load 4.1; judge in the window",
       "from": "P2-1108",
       "state": "open"
+    },
+    {
+      "id": "R-118",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "vehicles",
+      "class": "",
+      "sev": "car",
+      "where": "auto driver seat",
+      "what": "in the seated passenger shot the auto's driver seat looks empty while the mission runs; check the player is drawn in the seat when driving",
+      "from": "P2-1074",
+      "state": "open"
+    },
+    {
+      "id": "R-119",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "passengers",
+      "class": "",
+      "sev": "3m",
+      "where": "auto rear bench",
+      "what": "closed rear canopy hides riders from the side; seat points live in passenger_model.gd AUTO_SEATS until the vehicle data has them",
+      "from": "P2-1074",
+      "state": "open"
+    },
+    {
+      "id": "R-120",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "passengers",
+      "class": "",
+      "sev": "10m",
+      "where": "drop and hail",
+      "what": "people walk in straight lines through bollards and kerb barriers; no avoidance",
+      "from": "P2-1074",
+      "state": "open"
+    },
+    {
+      "id": "R-121",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "passengers",
+      "class": "",
+      "sev": "10m",
+      "where": "thrown",
+      "what": "riders thrown out just stand beside the auto; no fall or tumble",
+      "from": "P2-1074",
+      "state": "open"
+    },
+    {
+      "id": "R-122",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "passengers",
+      "class": "",
+      "sev": "check",
+      "where": "near miss",
+      "what": "people on foot are not counted for near misses",
+      "from": "P2-1074",
+      "state": "open"
     }
   ],
   "notes": [
