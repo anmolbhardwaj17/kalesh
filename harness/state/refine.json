@@ -1052,7 +1052,12 @@
       "where": "talk",
       "what": "a small white usable dot stays over the elder's head while he talks",
       "from": "P2-1073",
-      "state": "open"
+      "state": "closed",
+      "closed": {
+        "at": "2026-12-10T19:06:22.506Z",
+        "by": "P2-1118",
+        "note": "gp_prompt_look: 0 dots and 0 prompts on the elder over 91 day and 81 night reads while he talks"
+      }
     },
     {
       "id": "R-086",
