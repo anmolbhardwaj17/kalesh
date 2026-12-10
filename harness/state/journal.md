@@ -3434,3 +3434,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-10 15:52 refine R-087 added from P2-1097 [perf] lanes: join check adds about 0.6 ms a tile on the main thread at CP (attach 0.85 ms a tile), judge in the window
 - 2026-12-10 15:52 refine R-088 added from P2-1097 [check] bake: bake still writes wrong-way next and back links (CP 703 of 3889); fix at the source in the bake (R-056)
 - 2026-12-10 15:54 [P2-1104] start (attempt 1): One size per traffic body: the model is picked when the agent is made
+- 2026-12-10 16:01 refine R-073 closed by P2-1099: the bottom centre stack rises over the character's feet on foot (Hud.bottom_base); gp_hud_corners checks the subtitle bottom over feetY

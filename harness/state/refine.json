@@ -883,7 +883,12 @@
       "where": "subtitles on foot",
       "what": "the bottom centre subtitle covers the character's feet on foot; raise it on foot",
       "from": "P2-1071",
-      "state": "open"
+      "state": "closed",
+      "closed": {
+        "at": "2026-12-10T10:31:34.953Z",
+        "by": "P2-1099",
+        "note": "the bottom centre stack rises over the character's feet on foot (Hud.bottom_base); gp_hud_corners checks the subtitle bottom over feetY"
+      }
     },
     {
       "id": "R-074",

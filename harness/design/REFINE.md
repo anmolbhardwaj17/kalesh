@@ -2,7 +2,7 @@
 
 Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows: 88 (open 86, closed 2). Open by sev: car 18, 10m 21, 3m 9, perf 12, check 26.
+Rows: 88 (open 85, closed 3). Open by sev: car 18, 10m 20, 3m 9, perf 12, check 26.
 
 ## How to use it
 
@@ -19,7 +19,7 @@ None: no system has 2 open rows of one class.
 
 ## Open rows by system
 
-- hud: 10 (car 2, 10m 4, 3m 2, check 2)
+- hud: 9 (car 2, 10m 3, 3m 2, check 2)
 - missions: 7 (10m 2, check 5)
 - traffic: 5 (car 1, 10m 1, perf 2, check 1)
 - harness: 4 (check 4)
@@ -65,7 +65,7 @@ None: no system has 2 open rows of one class.
 - wires (Blender): 1 (10m 1)
 - Yamuna: 1 (10m 1)
 
-## Open rows (86)
+## Open rows (85)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
@@ -139,7 +139,6 @@ None: no system has 2 open rows of one class.
 | R-070 | 12-09 | self | gps | - | car | gp_map_waypoint_drive | the 33 route chevrons are in the data but hard to see in the shot | P2-1070 |
 | R-071 | 12-09 | self | map screen | - | check | waypoint in a mission | a waypoint replaces the mission's objective target until the next objective sets it back | P2-1070 |
 | R-072 | 12-09 | self | map screen | - | check | ui.csv | closed district reason lines are stand-in text for the content writer (GP-9) | P2-1070 |
-| R-073 | 12-09 | self | hud | - | 10m | subtitles on foot | the bottom centre subtitle covers the character's feet on foot; raise it on foot | P2-1071 |
 | R-074 | 12-09 | self | hud | - | check | subtitles vs prompt | moving off the prompt is proven only in the unit test; in play the prompt sat on the auto, never at the bottom centre fallback | P2-1071 |
 | R-075 | 12-09 | self | hud | - | 10m | subtitles look | grey look: no Teko or Mukta fonts and no Devanagari row yet (HUD look pass) | P2-1071 |
 | R-076 | 12-09 | self | missions | - | check | M01 M02 keys | milestones.json has no goal or fail keys for M01 and M02; the writer made goal_m01_*, fail_m01_* etc. from the summaries; GP-13 and GP-14 mission data must use them or rename them with the lines | P2-1072 |
@@ -156,12 +155,13 @@ None: no system has 2 open rows of one class.
 | R-087 | 12-10 | self | lanes | - | perf | composite city attach | join check adds about 0.6 ms a tile on the main thread at CP (attach 0.85 ms a tile), judge in the window | P2-1097 |
 | R-088 | 12-10 | self | bake | - | check | lane graph | bake still writes wrong-way next and back links (CP 703 of 3889); fix at the source in the bake (R-056) | P2-1097 |
 
-## Closed rows (2)
+## Closed rows (3)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From | Closed |
 |---|---|---|---|---|---|---|---|---|---|
 | R-008 | 12-08 | self | frame masses | overlap | car | 942 frame tiles | Masses overlap each other: 29 percent of bay columns stand in a neighbour mass (masses.ts) | P2-959, P2-1063 | 12-09 by orchestrator: a scan of all 121,045 frame masses found 0 pairs overlapping more than 5 cm; they touch along party walls; kit_recipe.gd clearance handles it |
 | R-045 | 12-08 | self | missions | - | check | game/missions/world_adapter.gd | restore() only puts back vehicle pose and health; on-foot mode, actors and left_area come with GP-3 | P2-1065 | 12-08 by P2-1066 |
+| R-073 | 12-09 | self | hud | - | 10m | subtitles on foot | the bottom centre subtitle covers the character's feet on foot; raise it on foot | P2-1071 | 12-10 by P2-1099: the bottom centre stack rises over the character's feet on foot (Hud.bottom_base); gp_hud_corners checks the subtitle bottom over feetY |
 
 ## Notes
 
