@@ -3381,3 +3381,44 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-10 04:35 replan RP-190 from note mmxgqkkzv: applied: GODOT PAUSED set OFF; decisions.md 2026-12-10
 - 2026-12-10 04:35 mentor message mmxgqkkzv handled (triage direction): Godot pause is off. Fresh session prompt is in harness/design/GOAL_PROMPT.md; P2-1095 and P2-1073 finish their checks first.
 - 2026-12-10 04:39 mentor message mmxgqpvpj handled (triage answer): No installed skill is made for game design. The real savings are in the process: briefs, checks and agent count. Options are in the terminal reply; say which to switch on.
+- 2026-12-10 05:12 replan RP-191 from note mmxgrwboz: open
+- 2026-12-10 05:12 mentor message mmxgrwboz handled (triage direction): Researching the GTA VI HUD properly online first (layout per corner, the control hints bottom right, minimap bottom left, map screen for exploring, motion). Then the planner turns it into a HUD layout and motion pass, our own colours. It goes after P2-1073.
+- 2026-12-10 05:17 mentor message mmxgs38ap handled (triage answer): Signed: the GTA VI HUD findings (HUD_GTA6_REFERENCE.md) get built, vitals top left, our own colours. The planner adds the tasks now (RP-191); they run in the gameplay lane after P2-1073.
+- 2026-12-10 05:22 added 6 tasks: P2-1098, P2-1099, P2-1100, P2-1101, P2-1102, P2-1103
+- 2026-12-10 05:22 [P2-1098] tagged: lane gameplay, look false
+- 2026-12-10 05:22 [P2-1099] tagged: lane gameplay, look false
+- 2026-12-10 05:22 [P2-1100] tagged: lane gameplay, look false
+- 2026-12-10 05:23 [P2-1101] tagged: lane gameplay, look false
+- 2026-12-10 05:23 [P2-1102] tagged: lane gameplay, look false
+- 2026-12-10 05:23 [P2-1103] tagged: lane gameplay, look false
+- 2026-12-10 05:23 [P2-1076] deps now: P2-1069, P2-1070, P2-1073, P2-1074, P2-1072, P2-1099, P2-1100, P2-1101, P2-1102
+- 2026-12-10 05:23 order set: P2-1073, P2-1098, P2-1099, P2-1100, P2-1101, P2-1102, P2-1074, P2-1075, P2-1076, P2-1077, P2-1103
+- 2026-12-10 05:24 replan RP-191 done: HUD rework from the signed GTA VI reference: P2-1098 HUD words, P2-1099 corners and motion (vitals top left), P2-1100 bottom right hints, P2-1101 compass and minimise, P2-1102 map for exploring, all in the gameplay lane after P2-1073 and before P2-1074; M01 waits on them; P2-1103 HUD settings after M02. No fog (reference section 5). Wanted HUD row in DEFERRED.md. decisions.md 2026-12-10.
+- 2026-12-10 05:25 [P2-1098] start (attempt 1): HUD words: control hints, compass marks and map place cards
+- 2026-12-10 05:26 [P2-1098] done: ui.csv: 17 hint rows (1 to 2 words), 3 romanized hintrom_ rows, compass, marker and card words; map_places.json: 33 cards (12 districts, 21 landmarks), every map_screen.json id covered, longest what line 12 words, no duplicate keys, respect rule checked per card; no audio needed (labels only). Orchestrator changed hint_foot_minimap_peek to Show map.
+- 2026-12-10 05:26 refine R-081 added from P2-1098 [check] hud: romanized hints sit in separate hintrom_ rows and card_distance uses %s; P2-1100 and P2-1102 decide how the code reads them
+- 2026-12-10 05:55 [P2-1095] failed attempt 1: Merge bar not met: frame soak test_no_overlap_on_the_frame_ring_road fails on junction dead locks (3 in seeds 13 and 16, 1 in 17 to 26 with a 56.3 s stand) where main has 0 on seeds 7 to 26. Overlaps are 0 at ITO, CP and frame; traffic_ring_cp ok; check:merge green apart from a boot_title smoke stall at load 33 to 48 (passed alone). Next round: root cause first. Save t.rng state before body()/place() and restore it on a refused spot so refusals use no draws, then compare branch and main seed by seed (1 min repro: frame seed 25, KALESH_SOAK_S=110: branch 1 dead lock, 318 holds, 55.7 s stand; main 0, 0, 1.9 s). Joins: f:jf4963.5/.4 into s1578.4 with jf4962.1, f:jf4853.x.
+- 2026-12-10 05:55 refine R-082 added [check] harness: 1 of 20 fails: --dry with --changed (seen in P2-1095 check:merge, not in its diff)
+- 2026-12-10 05:55 [P2-1095] start (attempt 2): The guard checks a long body where it is drawn: no overlap at ITO
+- 2026-12-10 05:59 replan RP-192 from note mmxgtlcyr: open
+- 2026-12-10 05:59 mentor message mmxgtlcyr handled (triage direction): Agreed. The traffic patch chain stops. P2-1095 is parked, and the planner designs one space ownership system for traffic (lanes and junctions reserved, one size source) with tests before any more traffic work.
+- 2026-12-10 06:08 added 11 tasks: P2-1104, P2-1105, P2-1106, P2-1107, P2-1108, P2-1109, P2-1110, P2-1111, P2-1112, P2-1113, P2-1114
+- 2026-12-10 06:08 [P2-1104] tagged: lane world, look false
+- 2026-12-10 06:08 [P2-1105] tagged: lane world, look false
+- 2026-12-10 06:08 [P2-1106] tagged: lane world, look false
+- 2026-12-10 06:08 [P2-1107] tagged: lane world, look false
+- 2026-12-10 06:08 [P2-1108] tagged: lane world, look false
+- 2026-12-10 06:08 [P2-1109] tagged: lane world, look false
+- 2026-12-10 06:08 [P2-1110] tagged: lane world, look false
+- 2026-12-10 06:08 [P2-1111] tagged: lane world, look false
+- 2026-12-10 06:08 [P2-1112] tagged: lane world, look false
+- 2026-12-10 06:09 [P2-1113] tagged: lane world, look false
+- 2026-12-10 06:09 [P2-1114] tagged: lane world, look false
+- 2026-12-10 06:09 [P2-1097] edited: desc+
+- 2026-12-10 06:09 [P2-1095] skipped: RP-192 traffic foundation (harness/design/TRAFFIC_FOUNDATION.md): the real size spawn idea and its unit test (branch task/P2-1095-long-body-spawn, bb451128b) moved to P2-1104 (one size per body, model picked when the agent is made) and P2-1110 (spawn through the space ledger, fixed random draws per attempt); the guard it patched is replaced by the ledger and deleted in P2-1113
+- 2026-12-10 06:09 [P2-1096] skipped: RP-192 traffic foundation (harness/design/TRAFFIC_FOUNDATION.md): its cases (the ITO bus beside the player's parked car, seed 11; the frame f:s1842.3 nosed out car; the queue behind a standing vehicle counted queued, not dead locked) moved to P2-1108 (lane change and passing as ledger claims) and P2-1109 (wait-for graph classes); the three site soak that closes R-001 is P2-1112
+- 2026-12-10 06:09 [P2-1086] deps now: P2-1085, P2-1094, P2-1112
+- 2026-12-10 06:09 [P2-961] deps now: P2-958, P2-1112
+- 2026-12-10 06:09 order set: P2-1097, P2-1104, P2-1105, P2-1106, P2-1107, P2-1108, P2-1109, P2-1110, P2-1111, P2-1112, P2-1113, P2-1086
+- 2026-12-10 06:10 replan RP-192 done: Design harness/design/TRAFFIC_FOUNDATION.md (one space ledger: one size per body, spans per piece, conflict table, junction reservation before entry, lane change and spawn as claims, foreign spans, wait-for graph with one breaking rule, clean lane graph). New world lane tasks in order: P2-1097 (kept, F1), P2-1104 to P2-1113, then P2-1086, P2-1114 at priority 3. Skipped P2-1095 (to P2-1104, P2-1110) and P2-1096 (to P2-1108, P2-1109, P2-1112). P2-1086 and P2-961 now wait for P2-1112. decisions.md and DEFERRED.md entries of 2026-12-10.
+- 2026-12-10 06:11 [P2-1097] start (attempt 1): The lane reader keeps only links that join: one clean lane graph for traffic, signals and the GPS

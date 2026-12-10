@@ -60,6 +60,7 @@ From the capability list in `GAME.md`. LATER there means after the first release
 |---|---|---|---|---|---|
 | Free switching between the three at any time, and off-screen life | Later | Chapters with a lead come first | Signed game design, 10 Nov | After Act 1, if playtests want it. All three states are saved from day 1 | none |
 | The cop's "internal pressure" meter in place of wanted stars | Later | An option, not a need | Our call in GAME.md | When the cop's chapters are planned | none |
+| Wanted HUD: Lal Batti beacons in the reserved top right slot, the police response row, the "what police know" row (GTA VI's red circle icons), the minimap search tint and the compass police tint; also the weapon card in its reserved top right slot | Held | No wanted or combat system exists yet; the HUD rework (RP-191) keeps empty slots and tint hooks for them | Planner, RP-191, 2026-12-10 (owner direction: follow GTA VI) | The wanted system task (GAME.md "Police and wanted") and the first combat task each bring their HUD part with them | none |
 | Climbing walls and ledges, roof to roof jumps | Later (mantle up to 2.2 m is in the slice) | Combat and movement grow in steps | Owner, 13 and 14 Nov | Act 5 planning at the latest: the roof chase of M63 needs roof to roof movement | P3-008 covers the mantle |
 | Swimming | Later | Deep water is a fail with a stated reason until then | Owner, 13 Nov: "if thats planned for later tis ok" | After the first release | none |
 | Grapples and throws, pistol whip and disarm, 10 or more weapons with a wheel and attachments, aiming from bikes | Later | Lean combat first | Owner, 10 Nov: "lean and then grow" | After the first release | none |
@@ -83,6 +84,7 @@ From the capability list in `GAME.md`. LATER there means after the first release
 | The full monsoon event | Later inside the plan (GAME.md: monsoon state RELEASE, Act 2 and Act 4) | One more state on the block data | Decision 11 | Flood points as data, the flooded underpasses with Act 2, the basti flood with Act 4. The grey test toggle was cut (P2-197 skipped) | P2-210, P7-013, P11-010 |
 | Mission beats, fails and checks for Acts 2 to 5 (M11 to M67) | Waiting | Written when each act's phase is planned | Planner rule | Each act's planning | P9 to P13 |
 | Story and cast sections of STORY.md | Waiting | Still a template beyond the approved seed | Content writer | Before dialogue work | P4-002 and later |
+| Traffic zones (golden pd01 and pd02) on the traffic space ledger | Held (2026-12-10, RP-192) | The ledger (harness/design/TRAFFIC_FOUNDATION.md) replaces the live ring's separation rules first; the zones carry the golden street's traffic, signals and Delhi red habits, and the golden corridor is not edited before its sign off | Planner, 2026-12-10, on the owner's "our foundation should be good" | The golden street sign off (after P2-863), with P2-1113 done; then one task moves the zones and judges golden_pd01_life counts unchanged | none yet (after P2-1113) |
 
 ### Look, assets, vehicles, people, audio
 
