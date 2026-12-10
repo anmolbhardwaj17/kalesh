@@ -529,7 +529,12 @@
       "where": "HUD",
       "what": "HUD look to Q1 B: the louder, filmi look the owner chose on 2026-11-11 (P3-002)",
       "from": "decisions_archive \"HUD answers (P1-003)\"",
-      "state": "open"
+      "state": "closed",
+      "closed": {
+        "at": "2026-12-10T22:22:21.397Z",
+        "by": "P2-1124",
+        "note": "replaced by the owner's 2026-12-10 GTA VI direction"
+      }
     },
     {
       "id": "R-044",
