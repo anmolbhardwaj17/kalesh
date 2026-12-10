@@ -128,12 +128,18 @@ func test_a_scooter_route_takes_a_two_wheeler_gali() -> void:
 	if lanes == null:
 		return
 	var router: RefCounted = LaneRouter.new(lanes)
-	# a gali closed to cars that scooters may ride, some way from Chandni Chowk main road
+	# a gali closed to cars that scooters may ride, some way from Chandni Chowk main road, that a piece a scooter may use
+	# leads into (P2-1097: the first one by id, s1790.1:0, was reached only by a wrong-way link the lane reader drops)
+	var entered := {}
+	for id: String in lanes.pieces:
+		if LaneRouter.usable(lanes.pieces[id], "two_wheeler"):
+			for n: Variant in lanes.pieces[id].next:
+				entered[str(n)] = true
 	var gali := {}
 	for id: String in lanes.near(AREA.x - 250.0, AREA.z, 200.0):
 		var p: Dictionary = lanes.piece(id)
 		var m: Array = p.modes
-		if str(p.kind) == "lane" and "two_wheeler" in m and not ("car" in m) and float(p.length) > 20.0 and (gali.is_empty() or str(id) < str(gali.id)):
+		if str(p.kind) == "lane" and "two_wheeler" in m and not ("car" in m) and float(p.length) > 20.0 and entered.has(id) and (gali.is_empty() or str(id) < str(gali.id)):
 			gali = p
 	t.ok(not gali.is_empty(), "a two-wheeler gali west of the test area")
 	if gali.is_empty():
