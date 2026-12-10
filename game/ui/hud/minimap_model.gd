@@ -174,6 +174,29 @@ static func clamp_to_edge(p: Vector2, rect: Rect2, inset: float) -> Dictionary:
 	return {"pos": c + d * k, "clamped": true}
 
 
+## The distance readout pill's place (P2-1101, closes R-063): on the map's top edge at the right (straddling the
+## edge), unless that covers the blip (a circle of radius `blip_r` at `blip`, Vector2.INF for none): then at the left,
+## then just left or right of the blip on the edge. Answers the pill's top left corner (map px).
+static func readout_at(map: Vector2, pill: Vector2, blip: Vector2, blip_r: float, pad: float) -> Vector2:
+	var y := -pill.y * 0.5
+	var spots: Array[Vector2] = [Vector2(map.x - pill.x - pad, y), Vector2(pad, y)]
+	if blip.x < INF:
+		spots.append(Vector2(blip.x - blip_r - pad * 0.5 - pill.x, y))
+		spots.append(Vector2(blip.x + blip_r + pad * 0.5, y))
+	for p in spots:
+		if p.x >= -pill.x * 0.5 and p.x + pill.x <= map.x + pill.x * 0.5 and readout_overlap(Rect2(p, pill), blip, blip_r) <= 0.0:
+			return p
+	return spots[0]
+
+
+## The overlap (px of area) between the readout pill and the blip's square around its circle (0 when apart).
+static func readout_overlap(pill: Rect2, blip: Vector2, blip_r: float) -> float:
+	if blip.x >= INF:
+		return 0.0
+	var i := pill.intersection(Rect2(blip - Vector2(blip_r, blip_r), Vector2(blip_r, blip_r) * 2.0))
+	return i.get_area() if pill.intersects(Rect2(blip - Vector2(blip_r, blip_r), Vector2(blip_r, blip_r) * 2.0)) else 0.0
+
+
 ## --- the route ----------------------------------------------------------------------------------------------------
 
 ## The nearest point of a plan polyline to `at`: {along (m from the start), off (m), i (segment)}.

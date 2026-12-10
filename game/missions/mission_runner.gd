@@ -70,6 +70,8 @@ func info() -> Variant:
 		return null
 	var out: Dictionary = core.info()
 	out["route"] = _route_info()
+	var mk: Variant = marker_at()
+	out["marker"] = [snappedf(mk.x, 0.01), snappedf(mk.z, 0.01)] if mk is Vector3 else null
 	out["nodes"] = (core.adapter as WorldAdapter).owned_nodes()
 	out["snapshot"] = _snapshot_info()
 	var cards := get_node_or_null("/root/Cards")
@@ -244,6 +246,11 @@ func _place_marker(m: Variant) -> void:
 	var py: float = core.adapter.player_pos().y
 	mi.global_position = Vector3(w.x, (py if is_finite(py) else 0.0) + 1.5, w.y)
 	_marker = mi
+
+
+## The current objective's marker in world metres, or null (the compass strip reads it, P2-1101).
+func marker_at() -> Variant:
+	return _marker.global_position if _marker != null and is_instance_valid(_marker) else null
 
 
 func _clear_marker() -> void:

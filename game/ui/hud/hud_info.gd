@@ -29,6 +29,7 @@ static func info(h: CanvasLayer) -> Dictionary:
 			"source": h._health_source}),
 		"speed": _el(h._speed, h._speed_num.text, h.kmh_now),
 		"minimap": h.minimap.info(_font_px),
+		"compass": h.compass.info(),
 		"hints": h.hints.info(),
 	}
 	var panels: Array = []
@@ -53,6 +54,9 @@ static func info(h: CanvasLayer) -> Dictionary:
 			"minTextPx": min_px if min_px < INF else null, "texts": texts.size()},
 		"words": Words.count(),
 		"groups": groups(h),
+		"layout": {"name": h.motion.layout, "changes": h.motion.layout_changes, "hintsLayout": h.hints.motion.layout,
+			"hintsPops": h.hints.motion.pops},
+		"slots": _slots(h),
 		"motion": {"pops": h.motion.pops, "maxStep": snappedf(h.motion.max_step, 0.001), "reduced": h.motion.reduced,
 			"enterMs": roundi(h.motion.enter_s * 1000.0), "exitMs": roundi(h.motion.exit_s * 1000.0), "wakeMs": roundi(h.motion.wake_s * 1000.0),
 			"slidePx": h.motion.slide_px, "queueMs": roundi(h.motion.queue_s * 1000.0), "configErrors": h.config_errors},
@@ -120,6 +124,14 @@ static func visible_names(h: CanvasLayer) -> Array[String]:
 	out.erase("hints")
 	if h.hints.motion.alpha("hints") > 0.01 and h.hints.stack.visible:
 		out.append("hints")
+	return out
+
+
+## The reserved slots (screen rects) by name: compass, reveal, wanted, weapon, hints.
+static func _slots(h: CanvasLayer) -> Dictionary:
+	var out := {}
+	for n: String in h.slots:
+		out[n] = _rect_arr(h.slots[n])
 	return out
 
 

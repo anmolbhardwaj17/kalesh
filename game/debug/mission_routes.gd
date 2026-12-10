@@ -15,6 +15,9 @@
 ##   hud('hints', opts)     the control hint stack (game/ui/hud/hud_hints.gd info(), P2-1100); opts set the prompt
 ##                          settings as the settings menu will: {bottomRight: off|dynamic|on, vehicle: off|dynamic|on,
 ##                          inWorld: off|on, visibility: 1..10}; resetPeak true starts the most-lines count again
+##   hud('compass', opts)   the compass strip (game/ui/hud/compass.gd info(), P2-1101); opts {visibility: dynamic|on|
+##                          off} sets the setting as the settings menu will; the minimise layout is the H key
+##                          (hud_minimise, a real key) and reads back in hud('info').layout
 ##   hud('subs')            the subtitle on screen (game/ui/hud/subtitles.gd info()) plus {lines: Lines.info()} (P2-1071)
 ##   hud('say', opts)       plays lines as a giver or a passer-by would (display and events only, no flag write):
 ##                          {set, id | ids, prio: bark | talk (default) | mission}; a missing id shows its key
@@ -67,6 +70,11 @@ func _hud(a: Array) -> Dictionary:
 			if mo is Dictionary and (mo as Dictionary).has("visibility") and not hud.minimap.model.set_visibility(str(mo.visibility)):
 				return {"ok": false, "error": "hud('minimap', {visibility}): dynamic, on or off (got %s)" % mo.visibility}
 			return {"ok": true, "result": hud.info().elements.minimap}
+		"compass":
+			var co: Variant = a[1] if a.size() > 1 else {}
+			if co is Dictionary and (co as Dictionary).has("visibility") and not hud.compass.model.set_visibility(str(co.visibility)):
+				return {"ok": false, "error": "hud('compass', {visibility}): dynamic, on or off (got %s)" % co.visibility}
+			return {"ok": true, "result": hud.compass.info()}
 		"map":
 			var ms := get_node_or_null("/root/MapScreen")
 			if ms == null:
@@ -110,7 +118,7 @@ func _hud(a: Array) -> Dictionary:
 			if gv == null:
 				return {"ok": false, "error": "hud('givers'): the Givers autoload is missing"}
 			return {"ok": true, "result": gv.info()}
-	return {"ok": false, "error": "hud(cmd): cmd is info, demo, minimap, hints, map, subs, say or givers, or hud(true|false) (got '%s')" % cmd}
+	return {"ok": false, "error": "hud(cmd): cmd is info, demo, minimap, compass, hints, map, subs, say or givers, or hud(true|false) (got '%s')" % cmd}
 
 
 ## Sets the prompt settings of hud('hints', opts) on the hint model; answers an error ("" when all were good).

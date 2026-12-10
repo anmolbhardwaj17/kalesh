@@ -55,6 +55,8 @@ var builds := 0
 var build_ms := 0.0
 ## The giver markers drawn this frame: [{id, pos: [x, y] map px}].
 var giver_px: Array = []
+## The readout pill's overlap with the blip (px of area; 0 wanted, R-063).
+var readout_overlap := 0.0
 ## Hook for the wanted HUD: a tint over the map during a police search (Color(0, 0, 0, 0) for none).
 var tint := Color(0, 0, 0, 0)
 
@@ -213,6 +215,7 @@ func refresh(player: Node3D, mode: String, on_mission: bool, hurt: bool, scale_k
 	var lanes: RefCounted = world.get("lanes") if world != null and "lanes" in world else null
 	if lanes != null:
 		_build_roads(lanes)
+	_over.blip_r = 6.0 * k
 	_show_route(gps, xf)
 	_show_givers(xf)
 	_over.arrow_at = size * 0.5
@@ -342,6 +345,7 @@ func _show_route(gps: Node, xf: Transform2D) -> void:
 		blip = {}
 		_over.blip_at = Vector2.INF
 	_readout.visible = on and left_m >= 0.0
+	readout_overlap = 0.0
 	if _readout.visible:
 		_readout_label.add_theme_font_size_override("font_size", int(round(18 * k)))
 		var rs := _readout.get_theme_stylebox("panel") as StyleBoxFlat
@@ -353,7 +357,10 @@ func _show_route(gps: Node, xf: Transform2D) -> void:
 		_readout.size = Vector2.ZERO
 		var rz := _readout.get_combined_minimum_size()
 		_readout.size = rz
-		_readout.position = Vector2(size.x - rz.x - 8 * k, -rz.y * 0.5)
+		# off the blip when it is clamped to the top edge (R-063): the blip and its dark ring
+		var bp: Vector2 = blip.pos if not blip.is_empty() else Vector2.INF
+		_readout.position = Model.readout_at(size, rz, bp, _over.blip_r * 1.2 + 2.0, 8 * k)
+		readout_overlap = Model.readout_overlap(Rect2(_readout.position, rz), bp, _over.blip_r * 1.2 + 2.0)
 
 
 ## The talk givers of the playing lead inside the map (GP-10).
@@ -403,4 +410,10 @@ func info(text_px: Callable) -> Dictionary:
 			"routeColour": _route.default_color.to_html(false) if _route != null and _route.visible else null,
 			"blip": {"pos": [snappedf(blip.pos.x, 0.1), snappedf(blip.pos.y, 0.1)], "clamped": blip.clamped} if not blip.is_empty() else null,
 			"route": head, "configErrors": config_errors, "givers": giver_px,
+			"readoutRect": _rect_of(_readout) if _readout != null and _readout.visible else null, "readoutOverlap": snappedf(readout_overlap, 0.01),
 		}}
+
+
+static func _rect_of(c: Control) -> Array:
+	var r := c.get_global_rect()
+	return [snappedf(r.position.x, 0.1), snappedf(r.position.y, 0.1), snappedf(r.size.x, 0.1), snappedf(r.size.y, 0.1)]
