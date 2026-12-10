@@ -6,7 +6,9 @@
 ## body first asked (its front in its stop zone: its stopping distance short of the line), then by id; a later request is
 ## granted early only when it needs nothing an earlier waiting request needs (two movements that do not cross run
 ## together). A waiting body holds nothing in the junction and a body inside holds its exit room, so no loop of waits
-## forms inside a junction. The same-way follow (traffic_follow.gd): a request whose path is free but for bodies granted
+## forms inside a junction. (P2-1112) The first holds by the safe line (line_u): a waiting body's claim stops before
+## the first metre that meets the junction's footprint (its paths, and ROOM_M after each) by the ledger's compare,
+## which may lie before the lane end (an approach lane end in a side stretch of another path; invariant W). The same-way follow (traffic_follow.gd): a request whose path is free but for bodies granted
 ## before it that are ahead on its lane or along a shallow pair (under about 30 degrees) is granted as their follower:
 ## its claim runs on behind them as they go (Space.reach_most), and what it still needs is kept from later requests as
 ## an earlier request's. Its exit room is never followed: it must be free. Steeper crossings stay whole-stretch. The path goes back as the body's rear leaves it (the ledger's release). A gate per approach
@@ -15,7 +17,7 @@
 ## it until the cleanup task. (P2-1127) A path baked as pieces with no lane between (jn249782337.0:0 then .0:1) is one
 ## path to the reservation: it runs on through every directly following path piece, all or nothing, its exit room on
 ## the first piece that is not a path (last_path), and stands while any piece of the run is on the route.
-## Pure: nothing in play calls it yet.
+## Played by the ring on the ledger (traffic_space_ring.gd).
 extends RefCounted
 
 const Space := preload("res://ai/traffic_space.gd")
@@ -24,6 +26,12 @@ const Follow := preload("res://ai/traffic_follow.gd")
 
 ## Room a body keeps behind the one ahead on its exit lane (traffic_geo.gd GAP_M), metres.
 const GAP_M := 1.6
+## (P2-1112) A junction's footprint on a piece after one of its paths: the exit room of the longest body, metres.
+const ROOM_M := Conf.BODY_L + 2.0 * Space.E_M + GAP_M
+## (P2-1112) The widest body as drawn (a DTC bus, 3.03 m across its mirrors; Conf.BODY_HW is the table's 1.4), metres.
+const WIDE_HW := 1.55
+## (P2-1112) The safe line looks back over at most this many pieces before a path.
+const BACK_N := 6
 ## Two needs that start this near level along a shallow pair are a follow of the one granted first, metres.
 const FOLLOW_TOL := 2.0
 
@@ -43,6 +51,8 @@ var held := {}
 var stats := {"asks": 0, "grants": 0, "early": 0, "follow": 0, "revoked": 0, "serves": 0, "serve_us": 0}
 ## path id -> the junction it is in (the lowest path id of its cluster).
 var _cl := {}
+## "piece|cluster|hw|hl" -> safe_s.
+var _safe := {}
 
 
 func _init(space: RefCounted) -> void:
@@ -78,11 +88,13 @@ func cluster(pid: String) -> String:
 
 func forget() -> void:
 	_cl.clear()
+	_safe.clear()
 
 
 ## Extends the body's claim to route metres `to_u` as Space.reach does, but never onto a junction path it holds no
-## reservation for: the claim stops at the path's start and the body asks for it (its place in the queue is `now`
-## the first time it asks for that path). The ledger's result, with `wait` (the path) while it waits at a line.
+## reservation for: the claim stops at the path's safe line (line_u) and the body asks for it (its place in the queue
+## is `now` the first time it asks for that path). The ledger's result, with `wait` (the path) and `line` (the route
+## metre its claim stops at) while it waits at a line.
 func reach(owner: Variant, to_u: float, now: float) -> Dictionary:
 	var b: Dictionary = sp.bodies.get(owner, {})
 	if b.is_empty():
@@ -91,20 +103,85 @@ func reach(owner: Variant, to_u: float, now: float) -> Dictionary:
 	var route: PackedStringArray = b.route
 	var off: PackedFloat32Array = b.off
 	for k in route.size():
-		if off[k] >= to_u:
-			break
 		# a path whose start is already behind its front is its own (held, or it was put down on it)
-		if off[k] < float(b.front) - 1e-4 or not is_path(lanes.piece(route[k])) or str(held.get(owner, {}).get("path", "")) == route[k] \
+		if not is_path(lanes.piece(route[k])) or off[k] < float(b.front) - 1e-4 or str(held.get(owner, {}).get("path", "")) == route[k] \
 				or route[k] in (held.get(owner, {}).get("paths", PackedStringArray()) as PackedStringArray):
 			continue
-		var r: Dictionary = sp.reach(owner, off[k])
+		var line := line_u(b, k)
+		if line >= to_u:
+			break
+		line = maxf(line, float(b.front))
+		var r: Dictionary = sp.reach(owner, line)
 		var q: Dictionary = reqs.get(owner, {})
 		if q.is_empty() or str(q.path) != route[k]:
 			reqs[owner] = {"path": route[k], "approach": route[k - 1] if k > 0 else "", "cluster": cluster(route[k]), "t": now, "by": null, "why": ""}
 			stats.asks += 1
 		r["wait"] = route[k]
+		r["line"] = line
 		return r
 	return sp.reach_most(owner, to_u) if bool(held.get(owner, {}).get("follow", false)) else sp.reach(owner, to_u)
+
+
+## (P2-1112, P2-1126) The safe line of the junction path at route index k for body record b: the route metre its claim
+## stops at while it waits. Not the path's start but the first route metre (on the pieces before the path, back to the
+## junction before) whose span would meet the junction's footprint by the ledger's own pair compare (safe_s), so a
+## waiting body holds nothing a reservation of its junction needs (invariant W) and no loop of waits forms there (CP
+## jn10246421063, the frame f:jf4962). Never earlier than the exit room after the path before (`raw` leaves that out:
+## last_path reads it). The path's start when nothing before it meets the footprint.
+func line_u(b: Dictionary, k: int, raw := false) -> float:
+	var route: PackedStringArray = b.route
+	var off: PackedFloat32Array = b.off
+	var cl := cluster(route[k])
+	var u := off[k]
+	var i := k - 1
+	while i >= 0 and k - i <= BACK_N and not is_path(lanes.piece(route[i])):
+		u = minf(u, off[i] + safe_s(route[i], cl, float(b.hw), float(b.hl)))
+		i -= 1
+	if i >= 0 and not raw and is_path(lanes.piece(route[i])):
+		u = maxf(u, minf(off[k], off[i + 1] + 2.0 * (float(b.hl) + Space.E_M) + GAP_M))
+	return u
+
+
+## The first metre of piece pid a body (half width hw, half length hl) may not reach while it waits for a path of
+## junction cl (its length when none): where a conflict stretch of pid meets the footprint (the paths of cl whole, the
+## first ROOM_M of a piece after one) by the ledger's compare: a shallow same-way pair from where the body would come
+## level with the footprint's start along it, an opposite pair (a two-way road) not at all when the body fits beside
+## the widest body (else at the stretch's start), any other pair at the stretch's start. Kept per (pid, cl, hw, hl).
+func safe_s(pid: String, cl: String, hw: float, hl: float) -> float:
+	var key := "%s|%s|%.2f|%.2f" % [pid, cl, hw, hl]
+	if _safe.has(key):
+		return _safe[key]
+	var X: Dictionary = lanes.piece(pid)
+	var best := float(X.get("length", 0.0))
+	for c: Dictionary in Conf.of(X):
+		var q := str(c.q)
+		var Q: Dictionary = lanes.piece(q)
+		var f1 := -1.0
+		if is_path(Q) and cluster(q) == cl:
+			f1 = float(Q.length)
+		else:
+			for bk: String in Q.get("back", []):
+				if is_path(lanes.piece(bk)) and cluster(bk) == cl:
+					f1 = ROOM_M
+		var g0 := maxf(float(c.q0), 0.0)
+		var g1 := minf(float(c.q1), f1)
+		if g1 <= g0 or float(c.s0) >= best:
+			continue
+		var s := float(c.s0)
+		var fw: Dictionary = sp.follow_of(pid, c)
+		if fw.is_empty():
+			var op: Dictionary = Follow.opp(sp, pid, c)
+			if not op.is_empty() and Follow.opp_fits(op, X, hw, hl, Q, WIDE_HW, 0.5 * Conf.BODY_L):
+				continue
+		else:
+			var lo := minf(Follow.along(Q, g0, fw.u), Follow.along(Q, g1, fw.u))
+			if Follow.along(X, float(c.s1), fw.u) <= lo:
+				continue
+			if Follow.along(X, float(c.s0), fw.u) < lo:
+				s = Follow.first_at(X, float(c.s0), float(c.s1), fw.u, lo)
+		best = minf(best, s)
+	_safe[key] = best
+	return best
 
 
 ## Drops a request or reservation whose path is no longer on the body's route (its rear has left it, or it chose again).
@@ -170,10 +247,14 @@ func serve() -> Array:
 				q.by = null
 				q.why = "exit"
 				continue
-			var need: Array = sp.route_spans(b, maxf(float(b.front), (b.off as PackedFloat32Array)[k]), end_u)
+			# (P2-1112) from its claim's front: the stretch between its safe line and the path's start is needed too
+			var need: Array = sp.route_spans(b, float(b.front), end_u)
+			var own: Array = sp.route_spans(b, float(b.rear), float(b.front))
 			var first: Variant = null
 			for w: Array in waiting:
-				if _clash(need, w[1], w[2]):
+				# an earlier request whose need this body stands in cannot go before it: not held behind it by order (the
+				# frame scenario: a bus waiting at its line stood in a car's approach to its safe line, each on the other)
+				if _clash(need, w[1], w[2]) and not _clash(own, w[1]):
 					first = w[0]
 					break
 			if first != null:
@@ -240,9 +321,10 @@ func _end_u(b: Dictionary, k: int) -> float:
 ## holding nothing or waiting for its next path. The run goes on through
 ## - a path piece straight after it (a path baked as two pieces, no lane between; P2-1127, the CP soak seed 9: a
 ##   two-wheeler stood 22.4 s on jn249782337.0:1), and
-## - a path after a lane too short to hold the body with its gap (short_exit; P2-1112, the CP soak: a car on
-##   jn10922054273.3 stood 22.7 s with its tail on that path, its front at the line of the next one across a 5 m lane).
-## The ring's route never ends on a path and reaches past such a lane (traffic_space_ring.gd _extend).
+## - a path after a lane too short to hold the body with its gap before that path's safe line (short_exit of the lane
+##   to line_u raw; P2-1112, the CP soak: a car on jn10922054273.3 stood 22.7 s with its tail on that path, its front at
+##   the line of the next one across a 5 m lane).
+## The ring's route never ends on a path and reaches past such a lane (traffic_space_ring.gd _extend, LOOK_M).
 func last_path(b: Dictionary, k: int) -> int:
 	var route: PackedStringArray = b.get("route", PackedStringArray())
 	var off: PackedFloat32Array = b.get("off", PackedFloat32Array())
@@ -250,7 +332,7 @@ func last_path(b: Dictionary, k: int) -> int:
 	while j >= 0:
 		if j + 1 < route.size() and is_path(lanes.piece(route[j + 1])):
 			j += 1
-		elif j + 2 < route.size() and is_path(lanes.piece(route[j + 2])) and short_exit(b, off[j + 2] - off[j + 1]):
+		elif j + 2 < route.size() and is_path(lanes.piece(route[j + 2])) and short_exit(b, line_u(b, j + 2, true) - off[j + 1]):
 			j += 2
 		else:
 			break

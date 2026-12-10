@@ -45,6 +45,9 @@ const PASS_TOL := 0.15
 ## A body held by a stood blocker looks for the lane beside at most every DECIDE_S, and is held back at most HOLD_MAX
 ## behind it (the wait graph looks Waits.NEAR_M ahead for its blocker).
 const DECIDE_S := 0.5
+## (P2-1112) The route looks this far past the exit room of a lane after a path, so Junction.last_path sees the next
+## path's safe line (a lane whose usable part is too short is reserved through with the path after it), metres.
+const LOOK_M := 30.0
 const HOLD_MAX := 4.5
 ## A hold is given up at once when the start of its blocker's span moved this far (or the blocker went), metres.
 const HOLD_MOVED_M := 0.5
@@ -136,6 +139,10 @@ static func after(t: Node, dt: float) -> void:
 		if a.has("hold_u") and not _hold_stands(ls.space, a, b):
 			a.erase("hold_u")
 			continue
+		# (P2-1112) nor one with no request whose way on is free now: what held its claim (a leader it follows, a body
+		# abreast on a two-way road) went since it looked, it claims on at its next look (ITO seed 9: a follower)
+		if not (ls.jn.reqs as Dictionary).has(a.id) and _free_on(ls.space, a.id, b):
+			continue
 		stopped.append(a.id)
 		if t._in_sight(a.p, sight_m) or (eye is Vector3 and Vector2((a.p as Vector3).x - (eye as Vector3).x, (a.p as Vector3).z - (eye as Vector3).z).length() < sight_m):
 			sight[a.id] = true
@@ -185,7 +192,7 @@ static func think(t: Node, a: Dictionary, _i: int, dt: float, focus: Vector3) ->
 	var r: Dictionary = ls.jn.reach(o, to_u, t.now)
 	if not bool(r.ok):
 		var kk := (b.route as PackedStringArray).find(str(r.get("wait", "")))
-		sp.reach_most(o, (b.off as PackedFloat32Array)[kk] if kk >= 0 else to_u)
+		sp.reach_most(o, float(r.get("line", (b.off as PackedFloat32Array)[kk])) if kk >= 0 else to_u)
 	_foreign(t, sp, a, b)
 	var short := float(b.front) < want_u - 0.5
 	a.erase("endheld")
@@ -242,8 +249,10 @@ static func _extend(t: Node, a: Dictionary, sp: RefCounted, b: Dictionary, need:
 		var route: PackedStringArray = b.route
 		var last: Dictionary = t.lanes.piece(route[route.size() - 1])
 		# (a junction path is never the route's last piece: its reservation needs the exit after it; P2-1112 nor is a lane
-		# after a path too short to hold the body: the reservation runs on through the path after it, Junction.last_path)
-		var short := route.size() >= 2 and Junction.is_path(t.lanes.piece(route[route.size() - 2])) and Junction.short_exit(b, float(last.get("length", 0.0)))
+		# after a path that may be too short to hold the body before the next path's safe line: the reservation runs on
+		# through the path after it, Junction.last_path, so the route looks LOOK_M past the lane's exit room)
+		var short := route.size() >= 2 and Junction.is_path(t.lanes.piece(route[route.size() - 2])) \
+			and Junction.short_exit(b, float(last.get("length", 0.0)) - LOOK_M)
 		if (b.off as PackedFloat32Array)[route.size()] >= need and not Junction.is_path(last) and not short:
 			return true
 		if last.is_empty():
@@ -332,6 +341,13 @@ static func go(t: Node, a: Dictionary, _i: int, dt: float) -> void:
 
 
 ## (P2-1112) The room a body has past the bumper gap: its claim's front less its own front, a pad and GAP_M, metres.
+## True when the ledger would grant the body's claim Waits.NEAR_M on from its front now (its route reaching that far).
+static func _free_on(sp: RefCounted, o: Variant, b: Dictionary) -> bool:
+	var end: float = (b.off as PackedFloat32Array)[(b.route as PackedStringArray).size()]
+	var fr := float(b.front)
+	return fr + Waits.NEAR_M <= end and not sp.blocker(o, sp.route_spans(b, fr, fr + Waits.NEAR_M), float(b.hw)).has("by")
+
+
 static func _room(b: Dictionary) -> float:
 	return float(b.front) - float(b.u) - float(b.hl) + Space.E_M - GAP_M
 

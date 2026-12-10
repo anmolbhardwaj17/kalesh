@@ -106,3 +106,121 @@ static func hit(sp: RefCounted, owner: Variant, pid: String, c: Dictionary, fw: 
 			if best.is_empty() or s < float(best[1]):
 				best = [x[2], s]
 	return best
+
+
+# ---- (P2-1112, P2-1126) opposite-way side pairs --------------------------------------------------------------------
+
+## Room kept between two bodies passing each other on an opposite-way side pair (traffic_space.gd PASS_M), metres.
+const OPP_PASS_M := 0.3
+
+
+## The opposite-way side pair of conflict entry c of piece pid: {gap (the nearest the two lines come over the
+## stretches)} when the two lines run opposite ways under about 30 degrees all along their stretches (a two-way road
+## whose lanes' corridors overlap, CP s2469.3 and .2: lines 3.2 m apart, corridors 3.77 m wide summed), else {}. Kept
+## per entry. Such a pair compares the two owners' real widths (opp_hit): two bodies that fit beside each other never
+## hold each other there (two cars pass, the road does not run single file); two that do not fit can never pass each
+## other in the stretch, so between them it stays whole-stretch (one waits outside it; compared only where abreast,
+## two buses met head-on in the middle and stood for good: the frame scenario, f:s2067.2).
+static func opp(sp: RefCounted, pid: String, c: Dictionary) -> Dictionary:
+	var k := "o|%s|%s|%.2f" % [pid, c.q, c.s0]
+	if sp._fw.has(k):
+		return sp._fw[k]
+	var X: Dictionary = sp.lanes.piece(pid)
+	var Q: Dictionary = sp.lanes.piece(str(c.q))
+	var out := {"gap": 0.0}
+	for f: float in [0.0, 0.5, 1.0]:
+		if _dir(X, lerpf(float(c.s0), float(c.s1), f)).dot(_dir(Q, lerpf(float(c.q0), float(c.q1), f))) >= -Conf.SIDE_C:
+			out = {}
+			break
+	if not out.is_empty():
+		out.gap = _gap(X, float(c.s0), float(c.s1), Q, float(c.q0), float(c.q1))
+	sp._fw[k] = out
+	return out
+
+
+## The nearest two stretches' lines come, in plan, metres (each sampled every metre against the other's segments).
+static func _gap(X: Dictionary, s0: float, s1: float, Q: Dictionary, q0: float, q1: float) -> float:
+	var ax := Conf._acc(X)
+	var aq := Conf._acc(Q)
+	var qs: Array = []
+	var s := q0
+	while true:
+		var p := Conf._at(Q.pts, aq, minf(s, q1))
+		qs.append(Vector2(p.x, p.z))
+		if s >= q1:
+			break
+		s += 1.0
+	var best := INF
+	s = s0
+	while true:
+		var p := Conf._at(X.pts, ax, minf(s, s1))
+		var at := Vector2(p.x, p.z)
+		for i in range(qs.size() - 1):
+			best = minf(best, at.distance_to(Geometry2D.get_closest_point_to_segment(at, qs[i], qs[i + 1])))
+		if qs.size() == 1:
+			best = minf(best, at.distance_to(qs[0]))
+		if s >= s1:
+			break
+		s += 1.0
+	return best
+
+
+## The overhang of a body of half length hl on piece P: the table's (for the longest body) scaled down by its length (a
+## bend's chord cut and a steered end's swing grow faster than the length, so this stays on the safe side), metres.
+static func cov_of(P: Dictionary, hl: float) -> float:
+	Conf.corridor(P)
+	return float(P.get("cov", 0.0)) * minf(1.0, 2.0 * hl / Conf.BODY_L)
+
+
+## True when bodies of half widths hw, hw2 and half lengths hl, hl2 on pieces X and Q of opposite pair op pass each
+## other abreast: the lines' gap holds both half widths, both overhangs and OPP_PASS_M.
+static func opp_fits(op: Dictionary, X: Dictionary, hw: float, hl: float, Q: Dictionary, hw2: float, hl2: float) -> bool:
+	return float(op.gap) >= hw + hw2 + OPP_PASS_M + cov_of(X, hl) + cov_of(Q, hl2)
+
+
+## The first owner on the other side of opposite pair c (on piece pid; op its opp) whose body does not fit beside a
+## body of half width hw and half length hl: [by, s (where the span [s0, s1] must stop: the stretch's start)], else
+## []. A span of an owner with no body on record counts as the widest and longest body.
+static func opp_hit(sp: RefCounted, owner: Variant, pid: String, c: Dictionary, op: Dictionary, s0: float, _s1: float, hw: float, hl: float) -> Array:
+	var X: Dictionary = sp.lanes.piece(pid)
+	var Q: Dictionary = sp.lanes.piece(str(c.q))
+	for f: int in sp.files.get(str(c.q), {}):
+		for x: Array in sp.spans.get(str(c.q) + "#" + str(f), []):
+			if x[0] >= float(c.q1):
+				break
+			if x[1] <= float(c.q0) or (typeof(x[2]) == typeof(owner) and x[2] == owner) or int(x[3]) == FOREIGN:
+				continue
+			var ob: Dictionary = sp.bodies.get(x[2], {})
+			if not opp_fits(op, X, hw, hl, Q, float(ob.get("hw", Conf.BODY_HW)), float(ob.get("hl", 0.5 * Conf.BODY_L))):
+				return [x[2], maxf(s0, float(c.s0))]
+	return []
+
+
+## The last s in [a0, a1] of piece X whose place along axis u is at most `at` (the mapping rises along u).
+static func first_at(X: Dictionary, a0: float, a1: float, u: Vector2, at: float) -> float:
+	var lo := a0
+	var hi := a1
+	for _i in 20:
+		var mid := 0.5 * (lo + hi)
+		if along(X, mid, u) <= at:
+			lo = mid
+		else:
+			hi = mid
+	return lo
+
+
+## The half length of an owner's body in ledger sp (the longest body's when it has none on record).
+static func hl_of(sp: RefCounted, owner: Variant) -> float:
+	return float((sp.bodies.get(owner, {}) as Dictionary).get("hl", 0.5 * Conf.BODY_L))
+
+
+## Invariant C on opposite pair c of piece pid (op its opp) for the spans `on` of pid in its stretch: no two owners in
+## its stretches that do not fit beside each other. ["C piece q a b", ...].
+static func opp_breaks(sp: RefCounted, pid: String, c: Dictionary, op: Dictionary, on: Array) -> Array:
+	var out := []
+	for x: Array in on:
+		var b: Dictionary = sp.bodies.get(x[2], {})
+		var oh := opp_hit(sp, x[2], pid, c, op, x[0], x[1], float(b.get("hw", Conf.BODY_HW)), hl_of(sp, x[2]))
+		if not oh.is_empty():
+			out.append("C %s %s %s %s" % [pid, c.q, x[2], oh[0]])
+	return out
