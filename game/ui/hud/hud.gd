@@ -1,17 +1,21 @@
 ## Autoload Hud: the grey HUD frame (P2-1067, GAMEPLAY_TRACK.md GP-4; HUD.md "Layouts", "Component list"; the
 ## owner's HUD answers of 2026-11-11). One CanvasLayer in the group "hud" (the debug hook hud(false) hides it), grey on
-## purpose: plain dark panels and light text; fonts, colours and motion are the refine look pass.
-## Elements (layout at 1080p, scaled with the window height; safe margins 64 px left and right, 56 px top and bottom):
-##   banner   a new goal top centre, large, for 4 s (then the tracker)       mission:objective, or hud('demo')
-##   tracker  top left: the mission name and the goal
-##   timer    under the tracker while a mission timer (or the demo's) runs
-##   money    on a balance change, counting up, for 4 s: top right in a vehicle, bottom right on foot
-##   prompt   on a usable thing within its reach (a vehicle: the door reach F works at): key glyph, verb, name, at
-##            most 2 verbs; bottom centre when its anchor is off screen
-##   dots     a small dot on each usable thing within 6 m
-##   health   under the minimap slot; hides when full and calm for 8 s (the driven vehicle's health in a vehicle)
-##   speed    bottom right in a vehicle, km/h
-##   minimap  bottom left: the grey minimap (minimap.gd, P2-1068) in its slot; the minimap_peek key calls it up
+## purpose: plain dark panels and light text; fonts and colours are the refine look pass.
+## P2-1099: the corners of harness/design/HUD_GTA6_REFERENCE.md section 2, safe margins 3 percent of the width and 5
+## percent of the height (hud_model.gd margin()), nothing in the centre third but a prompt on its object:
+##   top left       the objective tracker (mission name and goal, the timer under it) while a goal is on; the vitals
+##                  under it (health; the driven vehicle's health in a vehicle), shown on a change, gone after 8 s calm
+##   top centre     a reserved compass slot (the compass task fills it); the new-goal banner under it for 4 s
+##   top right      a reserved wanted slot and a reserved weapon slot (empty until those systems exist), the phone text
+##                  cards under them (phone_card.gd, P2-1073), the money on a change under the cards
+##   bottom left    the minimap alone (minimap.gd, P2-1068; the minimap_peek key calls it up)
+##   bottom centre  the subtitle (subtitles.gd) above the entry prompt fallback; on foot the stack rises over the
+##                  character's feet (bottom_base())
+##   bottom right   a reserved hint stack slot above the speed (km/h, only in a vehicle)
+##   on the object  the prompt (key glyph, verb, name, at most 2 verbs) and the usable dots within 6 m
+## Every group's show and hide goes through one motion module (hud_motion.gd, stepped on SimClock): enter 200 ms ease
+## out with a 14 px slide from its own edge, exit 160 ms ease in, wake fade 120 ms (a hit, a new target, a key press),
+## one move per corner at a time, reduced motion fades only; modes Off, Dynamic, On per group in game/data/hud.json.
 ## Hidden as a whole on pause, under a node of the group "hud_cover" (the map screen, cards), in fly mode and with no
 ## player. Words from game/data/translations/ui.csv (hud_words.gd). The logic is hud_model.gd, stepped on SimClock.
 ## Debug: hud('info') and hud('demo', opts) through game/debug/mission_routes.gd (docs/GAME_HOOKS.md "HUD").
@@ -21,6 +25,10 @@ const Model := preload("res://ui/hud/hud_model.gd")
 const Words := preload("res://ui/hud/hud_words.gd")
 const Prompt := preload("res://ui/hud/hud_prompt.gd")
 const Minimap := preload("res://ui/hud/minimap.gd")
+const Motion := preload("res://ui/hud/hud_motion.gd")
+const Info := preload("res://ui/hud/hud_info.gd")
+const Build := preload("res://ui/hud/hud_build.gd")
+const CONFIG := "res://data/hud.json"
 
 const BG := Color(0.1, 0.11, 0.12, 0.74)
 const INK := Color(0.95, 0.95, 0.92)
@@ -31,9 +39,23 @@ const BAR_BG := Color(0.3, 0.3, 0.3, 0.8)
 const MAP_DRIVE := Vector2(312, 208)
 const MAP_FOOT := Vector2(268, 180)
 const VITALS_H := 36.0
-const BANNER_TOP := 96.0
+const VITALS_W := 268.0
+## Reserved slots at 1080p (px): the compass strip top centre, the wanted and weapon slots top right, the hint stack
+## bottom right. Empty until their systems exist (DEFERRED.md 'Wanted HUD').
+const COMPASS := Vector2(480, 32)
+const WANTED := Vector2(220, 40)
+const WEAPON := Vector2(220, 56)
+const HINTS := Vector2(300, 120)
+const GAP := 10.0
+## The bottom centre stack's height at 1080p (a prompt and a subtitle of 3 rows): its base never rises above the
+## centre third plus this.
+const STACK_H := 200.0
+## How long a demo text card shows (s, as givers_model shows a text).
+const DEMO_TEXT_S := 6.0
 
 var model := Model.new()
+var motion := Motion.new()
+var config_errors: Array[String] = []
 var k := 1.0
 var screen := Vector2(1920, 1080)
 var mode := "none"
@@ -63,7 +85,7 @@ var _money_label: Label
 var _prompt: PanelContainer
 var _prompt_rows: VBoxContainer
 var _prompt_name: Label
-var _dots: DotLayer
+var _dots: Build.DotLayer
 var _vitals: Control
 var _vitals_label: Label
 var _vitals_panel: ColorRect
@@ -74,25 +96,32 @@ var _speed_num: Label
 var _speed_unit: Label
 var _map_slot: Control
 var minimap: Control
-
-
-## Draws the usable dots (screen points).
-class DotLayer extends Control:
-	var pts := PackedVector2Array()
-	var r := 5.0
-	var colour := Color(0.96, 0.96, 0.92, 0.95)
-
-	func _draw() -> void:
-		for p in pts:
-			draw_circle(p, r + 1.5, Color(0, 0, 0, 0.45))
-			draw_circle(p, r, colour)
+## The reserved slots (screen rects) by group name: compass, wanted, weapon, hints.
+var slots: Dictionary = {}
+## Where each corner stack starts this frame (px): the notifications' top, the bottom centre base line.
+var notif_top := 0.0
+var base_y := 0.0
+var feet_y := -1.0
+var _base_goal := -1.0
+var _last_health := -1.0
+var _prompt_id := ""
+var _prompt_base := Vector2.ZERO
+var _last_source := ""
+var _timer_held := false
+var _peeked := false
+## The demo text card: a line of game/data/lines (hud('demo', {text})) and its seconds left.
+var demo_text: Dictionary = {}
+var demo_text_left := 0.0
 
 
 func _ready() -> void:
 	layer = 80
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	add_to_group("hud")
-	_build()
+	Build.build(self)
+	config_errors = motion.load_config(_read_config())
+	if not config_errors.is_empty():
+		push_warning("hud: %s; using the defaults" % ", ".join(config_errors))
 	var clock := get_node_or_null("/root/SimClock")
 	if clock != null:
 		clock.sim_tick.connect(_tick)
@@ -109,12 +138,25 @@ func _exit_tree() -> void:
 		_connected = false
 
 
+static func _read_config() -> Dictionary:
+	if not FileAccess.file_exists(CONFIG):
+		return {}
+	var j := JSON.new()
+	if j.parse(FileAccess.get_file_as_string(CONFIG)) != OK or not (j.data is Dictionary):
+		return {}
+	return j.data
+
+
 func _tick(dt: float) -> void:
 	model.step(dt)
 	minimap.step(dt)
+	motion.step(dt)
+	demo_text_left = maxf(0.0, demo_text_left - dt)
+	if demo_text_left <= 0.0:
+		demo_text = {}
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	_read_events()
 	var player := get_tree().get_first_node_in_group("player") as Node3D
 	var pm := get_tree().get_first_node_in_group("player_mode")
@@ -130,12 +172,13 @@ func _process(_delta: float) -> void:
 		return
 	if peek_now:
 		minimap.model.peek()
+	_peeked = peek_now
 	mode = _mode(pm, player)
 	_read_money()
 	_read_health(pm, player)
 	kmh_now = Model.kmh(float(player.get("speed"))) if mode == "vehicle" and "speed" in player else 0
 	usables = Model.pick_usables(Prompt.items(get_tree(), player) if mode == "foot" else Prompt.ride_items(get_tree(), player, kmh_now, 3.6))
-	_show()
+	_show(delta)
 
 
 ## --- readings ---------------------------------------------------------------------------------------------------
@@ -206,7 +249,8 @@ func _covered() -> bool:
 
 ## hud('demo', opts): feeds the HUD as mission events and a balance change would, display only (no ledger, flag or
 ## mission write). opts: {title, goal (a new goal), clear (true clears it), timer (seconds; null or below 0 clears),
-## money (a change in rupees from the shown balance), health (0..1 shown for healthS, default 2 s)}.
+## money (a change in rupees from the shown balance), health (0..1 shown for healthS, default 2 s), text ({set, id}: a
+## phone text card for textS, default 6 s, P2-1099), resetPops (true: the motion pop counters start again)}.
 func demo(opts: Dictionary) -> Dictionary:
 	if bool(opts.get("clear", false)):
 		model.clear_objective()
@@ -220,91 +264,42 @@ func demo(opts: Dictionary) -> Dictionary:
 	if opts.has("health"):
 		model.demo_health = clampf(float(opts.health), 0.0, 1.0)
 		model.demo_health_left = float(opts.get("healthS", 2.0))
+	if opts.get("text") is Dictionary:
+		var line := _line_of(opts.text)
+		demo_text = line
+		demo_text_left = float(opts.get("textS", DEMO_TEXT_S)) if not line.is_empty() else 0.0
+	if bool(opts.get("resetPops", false)):
+		motion.reset_pops()
 	return info()
 
 
-## Every element: {visible, text, value, rect: [x, y, w, h]} plus the frame numbers of the checkable rules.
+## A line {speaker, romanized, en, id} of game/data/lines/<set>.json, or {} when the set or id is missing.
+func _line_of(ref: Dictionary) -> Dictionary:
+	var lines := get_node_or_null("/root/Lines")
+	if lines == null or not lines.has_method("set_lines"):
+		return {}
+	var l: Variant = (lines.set_lines(str(ref.get("set", ""))) as Dictionary).get(str(ref.get("id", "")))
+	return l if l is Dictionary else {}
+
+
+## The demo text card's line while it shows, else {} (the phone card shows it when no real text does).
+func demo_line() -> Dictionary:
+	return demo_text if demo_text_left > 0.0 else {}
+
+
+## Every element and group (hud_info.gd): {visible, text, value, rect} plus the frame numbers of the checkable rules.
 func info() -> Dictionary:
-	var shown := visible and _root.visible
-	var els := {
-		"banner": _el(_banner, _banner_title.text + " | " + _banner_goal.text, {"title": model.title, "goal": model.goal,
-			"leftS": snappedf(model.banner_left, 0.01)}),
-		"tracker": _el(_tracker, _tracker_title.text + " | " + _tracker_goal.text, {"title": model.title, "goal": model.goal}),
-		"timer": _el(_timer, _timer_label.text, snappedf(model.timer_shown(_mission_timer()), 0.01)),
-		"money": _el(_money, _money_label.text, {"shown": model.money_value(), "to": model.money_to, "from": model.money_from,
-			"leftS": snappedf(model.money_left, 0.01)}),
-		"prompt": _el(_prompt, _prompt_text(), {"target": str(usables.prompt.get("name", "")), "id": str(usables.prompt.get("id", "")),
-			"distM": usables.prompt.get("dist"), "verbs": (usables.prompt.get("verbs", []) as Array).map(func(v: Dictionary) -> String: return str(v.verb)),
-			"at": prompt_at}),
-		"dots": {"visible": _dots.is_visible_in_tree() and _dots.pts.size() > 0, "text": "", "value": _dots.pts.size(),
-			"items": (usables.dots as Array).map(func(i: Dictionary) -> Dictionary: return {"id": i.id, "name": i.name, "distM": i.dist})},
-		"health": _el(_vitals, _vitals_label.text, {"ratio": snappedf(model.health, 0.001), "calmS": snappedf(model.calm_t, 0.01),
-			"source": _health_source}),
-		"speed": _el(_speed, _speed_num.text, kmh_now),
-		"minimap": minimap.info(_font_px),
-	}
-	var panels: Array = []
-	var texts: Array = []
-	for key in ["banner", "tracker", "timer", "money", "health", "speed"]:
-		if els[key].visible:
-			panels.append(_rect_of(els[key].rect))
-	var with_slot := panels.duplicate()
-	with_slot.append(_map_slot.get_global_rect())
-	for l in _labels():
-		if l.is_visible_in_tree():
-			texts.append({"text": l.text, "px": _font_px(l)})
-	var min_px := INF
-	for t: Dictionary in texts:
-		min_px = minf(min_px, float(t.px))
-	var m := Model.margins(with_slot, screen)
-	return {
-		"visible": shown, "hidden": hidden, "layer": visible, "mode": mode, "screen": [screen.x, screen.y], "scale": snappedf(k, 0.001),
-		"elements": els, "goals": model.goals,
-		"frame": {"coverage": snappedf(Model.coverage(panels, screen), 0.0001), "coverageWithSlot": snappedf(Model.coverage(with_slot, screen), 0.0001),
-			"centreClear": Model.centre_clear(panels, screen), "margins": {"left": m.left, "right": m.right, "top": m.top, "bottom": m.bottom},
-			"minTextPx": min_px if min_px < INF else null, "texts": texts.size()},
-		"words": Words.count(),
-	}
+	return Info.info(self)
+
+
+## Every HUD group (hud_info.gd groups()).
+func groups_info() -> Dictionary:
+	return Info.groups(self)
 
 
 ## The prompt's screen rect while it shows, else null (the subtitle keeps off it, P2-1071).
 func prompt_rect() -> Variant:
 	return _prompt.get_global_rect() if _prompt != null and _prompt.is_visible_in_tree() else null
-
-
-func _el(c: Control, text: String, value: Variant) -> Dictionary:
-	var r := c.get_global_rect()
-	return {"visible": c.is_visible_in_tree(), "text": text, "value": value,
-		"rect": [snappedf(r.position.x, 0.1), snappedf(r.position.y, 0.1), snappedf(r.size.x, 0.1), snappedf(r.size.y, 0.1)]}
-
-
-static func _rect_of(a: Array) -> Rect2:
-	return Rect2(float(a[0]), float(a[1]), float(a[2]), float(a[3]))
-
-
-func _labels() -> Array[Label]:
-	var out: Array[Label] = [_banner_title, _banner_goal, _tracker_title, _tracker_goal, _timer_label, _money_label,
-		_prompt_name, _vitals_label, _speed_num, _speed_unit]
-	for row in _prompt_rows.get_children():
-		for c in row.get_children():
-			if c is Label:
-				out.append(c)
-			elif c is PanelContainer:
-				for cc in c.get_children():
-					if cc is Label:
-						out.append(cc)
-	return out
-
-
-static func _font_px(l: Label) -> int:
-	return l.get_theme_font_size("font_size")
-
-
-func _prompt_text() -> String:
-	var parts: Array[String] = []
-	for v: Dictionary in usables.prompt.get("verbs", []):
-		parts.append("%s %s" % [Prompt.glyph(str(v.action)), Words.word(str(v.verb))])
-	return " / ".join(parts)
 
 
 func _on_mission() -> bool:
@@ -327,100 +322,6 @@ func _mission_timer() -> float:
 
 ## --- the view ------------------------------------------------------------------------------------------------------
 
-func _build() -> void:
-	_root = Control.new()
-	_root.name = "HudRoot"
-	_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_root.set_anchors_preset(Control.PRESET_FULL_RECT)
-	add_child(_root)
-	_dots = DotLayer.new()
-	_dots.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_dots.set_anchors_preset(Control.PRESET_FULL_RECT)
-	_root.add_child(_dots)
-	_map_slot = Control.new()
-	_map_slot.name = "MinimapSlot"
-	_map_slot.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_root.add_child(_map_slot)
-	minimap = Minimap.new()
-	_map_slot.add_child(minimap)
-	_banner = _panel("Banner")
-	var bb := _vbox(_banner)
-	_banner_title = _label(bb, DIM, HORIZONTAL_ALIGNMENT_CENTER)
-	_banner_goal = _label(bb, INK, HORIZONTAL_ALIGNMENT_CENTER)
-	_tracker = _panel("Tracker")
-	var tb := _vbox(_tracker)
-	_tracker_title = _label(tb, DIM)
-	_tracker_goal = _label(tb, INK)
-	_tracker_goal.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_timer = _panel("Timer")
-	_timer_label = _label(_timer, INK)
-	_money = _panel("Money")
-	_money_label = _label(_money, INK)
-	_prompt = _panel("Prompt")
-	var pb := _vbox(_prompt)
-	_prompt_rows = VBoxContainer.new()
-	_prompt_rows.add_theme_constant_override("separation", 4)
-	pb.add_child(_prompt_rows)
-	_prompt_name = _label(pb, DIM)
-	_vitals = Control.new()
-	_vitals.name = "Vitals"
-	_vitals.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_root.add_child(_vitals)
-	_vitals_panel = ColorRect.new()
-	_vitals_panel.color = BG
-	_vitals_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_vitals.add_child(_vitals_panel)
-	_vitals_label = _label(_vitals, DIM)
-	_vitals_bg = ColorRect.new()
-	_vitals_bg.color = BAR_BG
-	_vitals.add_child(_vitals_bg)
-	_vitals_fill = ColorRect.new()
-	_vitals_fill.color = BAR
-	_vitals.add_child(_vitals_fill)
-	_speed = _panel("Speed")
-	var sb := HBoxContainer.new()
-	sb.add_theme_constant_override("separation", 8)
-	sb.alignment = BoxContainer.ALIGNMENT_END
-	_speed.add_child(sb)
-	_speed_num = _label(sb, INK)
-	_speed_unit = _label(sb, DIM)
-	_speed_unit.size_flags_vertical = Control.SIZE_SHRINK_END
-	for c: Control in [_banner, _tracker, _timer, _money, _prompt, _vitals, _speed]:
-		c.visible = false
-
-
-func _panel(n: String) -> PanelContainer:
-	var p := PanelContainer.new()
-	p.name = n
-	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var st := StyleBoxFlat.new()
-	st.bg_color = BG
-	st.set_corner_radius_all(8)
-	p.add_theme_stylebox_override("panel", st)
-	_root.add_child(p)
-	return p
-
-
-static func _vbox(parent: Control) -> VBoxContainer:
-	var b := VBoxContainer.new()
-	b.add_theme_constant_override("separation", 2)
-	b.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	parent.add_child(b)
-	return b
-
-
-static func _label(parent: Control, colour: Color, align := HORIZONTAL_ALIGNMENT_LEFT) -> Label:
-	var l := Label.new()
-	l.add_theme_color_override("font_color", colour)
-	l.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.5))
-	l.add_theme_constant_override("shadow_offset_x", 1)
-	l.add_theme_constant_override("shadow_offset_y", 1)
-	l.horizontal_alignment = align
-	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	parent.add_child(l)
-	return l
-
-
 func _size(l: Label, px: float) -> void:
 	l.add_theme_font_size_override("font_size", int(round(px * k)))
 
@@ -433,56 +334,27 @@ func _pad(p: PanelContainer, x: float, y: float) -> void:
 	st.content_margin_bottom = y * k
 
 
-## Puts a panel at a corner point: its size from its content.
-func _place(c: Control, pos: Vector2) -> void:
-	c.size = c.get_combined_minimum_size()
-	c.position = pos
-
-
-func _show() -> void:
+func _show(delta: float) -> void:
 	screen = get_viewport().get_visible_rect().size
 	k = maxf(0.5, screen.y / 1080.0)
-	var mx := Model.MARGIN_X * k
-	var my := Model.MARGIN_Y * k
+	var mg := Model.margin(screen)
+	var mx := mg.x
+	var my := mg.y
 	var driving := mode == "vehicle"
-	# minimap slot and vitals bottom left
-	var ms := (MAP_DRIVE if driving else MAP_FOOT) * k
-	var vit_h := VITALS_H * k
-	_map_slot.position = Vector2(mx, screen.y - my - vit_h - ms.y)
-	_map_slot.size = ms
-	minimap.size = ms
-	minimap.refresh(player_node(), mode, _on_mission(), model.calm_t < 1.0, k)
-	_vitals.visible = model.health_visible()
-	if _vitals.visible:
-		_size(_vitals_label, 16)
-		_vitals_label.text = Words.word("hud_vehicle_health" if _health_source == "vehicle" else "hud_health")
-		_vitals.position = Vector2(mx, screen.y - my - vit_h)
-		_vitals.size = Vector2(ms.x, vit_h)
-		_vitals_panel.position = Vector2.ZERO
-		_vitals_panel.size = _vitals.size
-		_vitals_label.position = Vector2(10 * k, 2 * k)
-		_vitals_label.size = Vector2(ms.x - 20 * k, 20 * k)
-		var bar := Rect2(10 * k, 24 * k, ms.x - 20 * k, 6 * k)
-		_vitals_bg.position = bar.position
-		_vitals_bg.size = bar.size
-		_vitals_fill.position = bar.position
-		_vitals_fill.size = Vector2(bar.size.x * model.health, bar.size.y)
-	# banner top centre, large
-	_banner.visible = model.banner_visible()
-	if _banner.visible:
-		_pad(_banner, 22, 10)
-		_size(_banner_title, 20)
-		_size(_banner_goal, 34)
-		_banner_title.text = model.title.to_upper()
-		_banner_title.visible = model.title != ""
-		_banner_goal.text = model.goal
-		_banner.size = Vector2.ZERO
-		var bs := _banner.get_combined_minimum_size()
-		_place(_banner, Vector2((screen.x - bs.x) * 0.5, BANNER_TOP * k))
-	# tracker top left
-	_tracker.visible = model.tracker_visible()
-	var below_tracker := my
-	if _tracker.visible:
+	var gap := GAP * k
+	# the reserved slots: compass top centre, wanted and weapon top right, hints bottom right
+	slots["compass"] = Rect2(Vector2((screen.x - COMPASS.x * k) * 0.5, my), COMPASS * k)
+	slots["wanted"] = Rect2(Vector2(screen.x - mx - WANTED.x * k, my), WANTED * k)
+	slots["weapon"] = Rect2(Vector2(screen.x - mx - WEAPON.x * k, my + WANTED.y * k + gap), WEAPON * k)
+	slots["hints"] = Rect2(Vector2(screen.x - mx - HINTS.x * k, screen.y - my - 64.0 * k - gap - HINTS.y * k), HINTS * k)
+	for n: String in ["compass", "wanted", "weapon", "hints"]:
+		motion.want(n, false, false)
+	notif_top = (slots.weapon as Rect2).end.y + gap
+	_bottom_base(delta, my, driving)
+	# top left: the objective tracker, the timer under it, the vitals under them
+	var obj_on := model.tracker_visible()
+	motion.want("objective", obj_on, obj_on)
+	if obj_on:
 		_pad(_tracker, 16, 8)
 		_size(_tracker_title, 16)
 		_size(_tracker_goal, 22)
@@ -493,40 +365,138 @@ func _show() -> void:
 		var tl := _tracker_goal.get_theme_font("font").get_string_size(model.goal, HORIZONTAL_ALIGNMENT_LEFT, -1, int(22 * k)).x
 		_tracker_goal.custom_minimum_size.x = minf(tl + 2.0, 440.0 * k)
 		_tracker.size = Vector2.ZERO
-		_place(_tracker, Vector2(mx, my))
-		below_tracker = _tracker.position.y + _tracker.size.y + 8 * k
-	# timer
+		_tracker.size = _tracker.get_combined_minimum_size()
+	_apply("objective", _tracker, Vector2(mx, my))
+	var obj_a := motion.alpha("objective")
+	var y := my + obj_a * (_tracker.size.y + gap)
 	var tleft := model.timer_shown(_mission_timer())
-	_timer.visible = tleft >= 0.0 and (model.tracker_on or model.banner_visible())
-	if _timer.visible:
+	var timer_on := tleft >= 0.0 and (model.tracker_on or model.banner_visible())
+	if timer_on:
+		_timer_held = true
+	var timer_a := maxf(obj_a, motion.alpha("banner")) if _timer_held else 0.0
+	if timer_a <= 0.0 and not timer_on:
+		_timer_held = false
+	if timer_on:
 		_pad(_timer, 16, 4)
 		_size(_timer_label, 28)
 		_timer_label.text = Model.fmt_timer(tleft)
 		_timer.size = Vector2.ZERO
-		_place(_timer, Vector2(mx, below_tracker))
-	# money: top right driving, bottom right on foot
-	_money.visible = model.money_visible()
-	if _money.visible:
+		_timer.size = _timer.get_combined_minimum_size()
+	_timer.visible = _timer_held and (motion.drawn("objective") or motion.drawn("banner"))
+	_timer.modulate.a = timer_a
+	_timer.position = Vector2(mx, y) + motion.offset("objective") * k
+	if _timer.visible:
+		y += timer_a * (_timer.size.y + gap)
+	var hit := _last_health >= 0.0 and _health_source == _last_source and absf(model.health - _last_health) > 0.0005
+	_last_health = model.health
+	_last_source = _health_source
+	if hit:
+		motion.poke("vitals")
+	var hurt := model.health < 0.999
+	motion.want("vitals", hurt or not motion.calm("vitals"), true, hit)
+	var vs := Vector2(VITALS_W * k, VITALS_H * k)
+	if motion.group("vitals").want:
+		_size(_vitals_label, 16)
+		_vitals_label.text = Words.word("hud_vehicle_health" if _health_source == "vehicle" else "hud_health")
+		_vitals.size = vs
+		_vitals_panel.position = Vector2.ZERO
+		_vitals_panel.size = vs
+		_vitals_label.position = Vector2(10 * k, 2 * k)
+		_vitals_label.size = Vector2(vs.x - 20 * k, 20 * k)
+		var bar := Rect2(10 * k, 24 * k, vs.x - 20 * k, 6 * k)
+		_vitals_bg.position = bar.position
+		_vitals_bg.size = bar.size
+		_vitals_fill.position = bar.position
+		_vitals_fill.size = Vector2(bar.size.x * model.health, bar.size.y)
+	_apply("vitals", _vitals, Vector2(mx, y))
+	# top centre: the goal banner under the compass slot
+	var ban_on := model.banner_visible()
+	motion.want("banner", ban_on, ban_on)
+	if ban_on:
+		_pad(_banner, 22, 10)
+		_size(_banner_title, 20)
+		_size(_banner_goal, 34)
+		_banner_title.text = model.title.to_upper()
+		_banner_title.visible = model.title != ""
+		_banner_goal.text = model.goal
+		_banner.size = Vector2.ZERO
+		_banner.size = _banner.get_combined_minimum_size()
+	_apply("banner", _banner, Vector2((screen.x - _banner.size.x) * 0.5, (slots.compass as Rect2).end.y + gap))
+	# top right: the money under the phone cards
+	var money_on := model.money_visible()
+	motion.want("money", money_on, money_on)
+	if money_on:
 		_pad(_money, 16, 6)
 		_size(_money_label, 26)
 		var d := model.money_to - model.money_from
 		_money_label.text = "%s %s   %s%s" % [Words.word("hud_rupee"), Model.fmt_money(model.money_value()), "+" if d >= 0 else "-",
 			Model.fmt_money(absi(d))]
 		_money.size = Vector2.ZERO
-		var mz := _money.get_combined_minimum_size()
-		_place(_money, Vector2(screen.x - mx - mz.x, my if driving else screen.y - my - mz.y))
-	# speed bottom right in a vehicle
-	_speed.visible = driving
-	if _speed.visible:
+		_money.size = _money.get_combined_minimum_size()
+	var card_h := _card_height()
+	_apply("money", _money, Vector2(screen.x - mx - _money.size.x, notif_top + motion.alpha("notifications") * (card_h + gap)))
+	# bottom left: the minimap alone
+	var ms := (MAP_DRIVE if driving else MAP_FOOT) * k
+	_map_slot.size = ms
+	minimap.size = ms
+	minimap.refresh(player_node(), mode, _on_mission(), model.calm_t < 1.0, k, motion.alpha("minimap") > 0.0)
+	motion.group("minimap").mode = str(minimap.model.visibility)
+	motion.want("minimap", bool(minimap.wants), true, _peeked)
+	_apply("minimap", _map_slot, Vector2(mx, screen.y - my - ms.y))
+	# bottom right: the speed in a vehicle (the hint slot above it stays empty)
+	motion.want("speed", driving, driving)
+	if driving:
 		_pad(_speed, 16, 4)
 		_size(_speed_num, 46)
 		_size(_speed_unit, 18)
 		_speed_num.text = str(kmh_now)
 		_speed_unit.text = Words.word("hud_kmh")
 		_speed.size = Vector2.ZERO
-		var sz := _speed.get_combined_minimum_size()
-		_place(_speed, Vector2(screen.x - mx - sz.x, screen.y - my - sz.y))
+		_speed.size = _speed.get_combined_minimum_size()
+	_apply("speed", _speed, Vector2(screen.x - mx - _speed.size.x, screen.y - my - _speed.size.y))
 	_show_usables()
+
+
+## Draws a group's control through the motion module: shown while wanted or fading, its alpha, its slide offset.
+func _apply(n: String, c: Control, pos: Vector2) -> void:
+	c.visible = motion.drawn(n)
+	c.modulate.a = motion.alpha(n)
+	c.position = pos + motion.offset(n) * k
+
+
+## The bottom centre base line (px from the top): the safe margin in a vehicle; on foot it rises over the character's
+## feet (closes R-073), never so high that the subtitle and the prompt reach into the centre third. Eased (0.15 s).
+func _bottom_base(delta: float, my: float, driving: bool) -> void:
+	var goal := screen.y - my
+	feet_y = -1.0
+	var player := player_node()
+	var cam := get_viewport().get_camera_3d()
+	if not driving and player != null and cam != null and not cam.is_position_behind(player.global_position):
+		var s := cam.unproject_position(player.global_position)
+		if s.y > 0.0 and s.y < screen.y:
+			feet_y = s.y
+			goal = minf(goal, s.y - GAP * k)
+	goal = maxf(goal, screen.y * 2.0 / 3.0 + STACK_H * k)
+	if _base_goal < 0.0 or absf(base_y - goal) < 0.5:
+		base_y = goal
+	else:
+		base_y = lerpf(base_y, goal, 1.0 - exp(-maxf(0.0, delta) / 0.15))
+	_base_goal = goal
+
+
+## The bottom centre base line for the subtitle (subtitles.gd): its panel's bottom edge sits on it.
+func bottom_base() -> float:
+	return base_y if base_y > 0.0 else get_viewport().get_visible_rect().size.y * (1.0 - Model.MARGIN_H)
+
+
+## The height of the phone card (0 when none is drawn).
+func _card_height() -> float:
+	var gv := get_node_or_null("/root/Givers")
+	var card: Variant = gv.get("card") if gv != null else null
+	if card is CanvasLayer and card.has_method("rect"):
+		var r: Rect2 = card.rect()
+		return r.size.y
+	return 0.0
 
 
 func _show_usables() -> void:
@@ -542,9 +512,14 @@ func _show_usables() -> void:
 	_dots.r = 5.0 * k
 	_dots.pts = pts
 	_dots.queue_redraw()
-	_prompt.visible = not p.is_empty()
-	if not _prompt.visible:
-		prompt_at = ""
+	var on := not p.is_empty()
+	var new_target := on and str(p.id) != _prompt_id
+	_prompt_id = str(p.id) if on else ""
+	motion.want("prompts", on, on, new_target)
+	if not on:
+		if not motion.drawn("prompts"):
+			prompt_at = ""
+		_apply("prompts", _prompt, _prompt_base)
 		return
 	_pad(_prompt, 12, 6)
 	Prompt.fill_rows(_prompt_rows, p.verbs, k)
@@ -552,16 +527,20 @@ func _show_usables() -> void:
 	_prompt_name.text = str(p.name)
 	_prompt.size = Vector2.ZERO
 	var size := _prompt.get_combined_minimum_size()
+	_prompt.size = size
 	var s2: Variant = _on_screen(cam, p.anchor)
+	var mg := Model.margin(screen)
+	var pos := Vector2.ZERO
 	if s2 != null:
 		prompt_at = "object"
-		var pos: Vector2 = s2 - Vector2(size.x * 0.5, size.y)
-		pos.x = clampf(pos.x, Model.MARGIN_X * k, screen.x - Model.MARGIN_X * k - size.x)
-		pos.y = clampf(pos.y, Model.MARGIN_Y * k, screen.y - Model.MARGIN_Y * k - size.y)
-		_place(_prompt, pos)
+		pos = s2 - Vector2(size.x * 0.5, size.y)
+		pos.x = clampf(pos.x, mg.x, screen.x - mg.x - size.x)
+		pos.y = clampf(pos.y, mg.y, screen.y - mg.y - size.y)
 	else:
 		prompt_at = "fallback"
-		_place(_prompt, Vector2((screen.x - size.x) * 0.5, screen.y - Model.MARGIN_Y * k - size.y - 120.0 * k))
+		pos = Vector2((screen.x - size.x) * 0.5, base_y - size.y)
+	_prompt_base = pos
+	_apply("prompts", _prompt, pos)
 
 
 ## A world point on screen inside the safe area, or null (behind the camera or outside).

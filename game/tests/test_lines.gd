@@ -152,11 +152,12 @@ func test_subtitle_place() -> void:
 	var avoid: Array[Rect2] = [prompt]
 	p = Subs.place(size, screen, 1.0, avoid)
 	t.ok(not Rect2(p, size).intersects(prompt) and p.y + size.y <= prompt.position.y, "it moves up above the prompt (%s)" % p)
-	var card := Rect2(760, 700, 400, 110)
+	var card := Rect2(760, 740, 400, 80)
 	avoid.append(card)
 	p = Subs.place(size, screen, 1.0, avoid)
-	t.ok(not Rect2(p, size).intersects(prompt) and not Rect2(p, size).intersects(card) and p.y >= 540.0,
-		"above both, never past the middle (%s)" % p)
+	t.ok(not Rect2(p, size).intersects(prompt) and p.y >= 720.0,
+		"above the prompt, never into the centre third (P2-1099: top at 720 or lower, %s)" % p)
+	t.ok(Subs.place(size, screen, 1.0, none, 930.0) == Vector2(660, 830), "on a raised base line its bottom edge sits on it (P2-1099)")
 	var off: Array[Rect2] = [Rect2(64, 700, 300, 300)]
 	t.ok(Subs.place(size, screen, 1.0, off) == Vector2(660, 1080 - Subs.BOTTOM - 100), "a rect off to the side does not move it")
 	t.ok(Subs.SPEAKER_PX >= 15.0 and Subs.EN_PX >= 15.0 and Subs.LINE_PX >= 15.0, "every row is 15 px or more at 1080p")

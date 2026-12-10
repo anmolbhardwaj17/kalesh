@@ -85,6 +85,7 @@ func _init() -> void:
 		g.corner = str(d.corner)
 		g.edge = d.edge
 		g.calm_s = float(d.get("calmS", 0.0))
+		g.calm_t = g.calm_s
 		groups[n] = g
 
 
@@ -110,6 +111,7 @@ func load_config(cfg: Dictionary) -> Array[String]:
 		var c: Variant = (gs[n] as Dictionary).get("calmS")
 		if (c is float or c is int) and float(c) > 0.0:
 			g.calm_s = float(c)
+			g.calm_t = g.calm_s
 	return errs
 
 
@@ -213,7 +215,7 @@ func step(dt: float) -> void:
 			continue
 		# reversing its own move, or a world-anchored group, never waits
 		var holder := str(busy.get(g.corner, ""))
-		if holder != "" and holder != n and g.corner != "object" and g.waited < queue_s:
+		if holder != "" and holder != n and g.corner != "object" and g.waited < queue_s - 1e-6:
 			g.waited += dt
 			continue
 		g.waited = 0.0
@@ -289,6 +291,21 @@ func offset(n: String) -> Vector2:
 	if g == null or reduced:
 		return Vector2.ZERO
 	return g.edge * slide_px * g.slide
+
+
+## The groups drawn now (alpha above 0.01).
+func visible_names() -> Array[String]:
+	var out: Array[String] = []
+	for n: String in groups:
+		if (groups[n] as Group).alpha > 0.01:
+			out.append(n)
+	return out
+
+
+## True while the group is wanted or still fading out: the view keeps its node visible (alpha 0 draws nothing).
+func drawn(n: String) -> bool:
+	var g: Group = groups.get(n)
+	return g != null and (g.want or g.alpha > 0.0)
 
 
 ## Resets the pop counters (a scenario's window starts).

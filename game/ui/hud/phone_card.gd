@@ -3,6 +3,9 @@
 ## English row and the reply key ("Y Reply"). Grey on purpose (the look pass is refine work). The autoload Givers
 ## (game/missions/givers.gd) owns the queue (givers_model.gd) and calls show_text each frame; this only draws.
 ## The avatar art is the requested asset ui_phone_avatar_chacha; the marigold disc with the initial stands in.
+## P2-1099: the HUD group "notifications": top right under the reserved wanted and weapon slots (Hud.notif_top), shown
+## and hidden through the HUD's motion module (Hud.motion), so a text slides in from the right edge and fades out. With
+## no real text it shows the HUD's demo text (hud('demo', {text})).
 extends CanvasLayer
 
 const Words := preload("res://ui/hud/hud_words.gd")
@@ -13,9 +16,8 @@ const INK := Color(0.95, 0.95, 0.92)
 const DIM := Color(0.78, 0.78, 0.75)
 const AVATAR := Color(1.0, 0.7, 0.14)
 const WIDTH := 440.0
-## The card's top below the screen top (px at 1080p): under the money slot of the driving layout.
-const TOP := 128.0
-const MARGIN_X := 64.0
+## The card's top below the screen top (px at 1080p) when there is no Hud to ask.
+const TOP := 170.0
 
 var _panel: PanelContainer
 var _avatar: Label
@@ -24,6 +26,7 @@ var _line: Label
 var _en: Label
 var _reply: Label
 var _key := ""
+var _size := Vector2.ZERO
 
 
 func _ready() -> void:
@@ -73,36 +76,59 @@ static func _label(parent: Control, colour: Color) -> Label:
 ## Draws `line` (a line of game/data/lines: speaker, romanized, en) or hides the card for {}. `hidden`: the HUD is
 ## hidden (pause, map, fly mode), so the card is too.
 func show_text(line: Dictionary, hidden: bool) -> void:
-	var on := not line.is_empty() and not hidden
-	_panel.visible = on
-	if not on:
-		return
+	var hud := get_node_or_null("/root/Hud")
+	var motion: RefCounted = hud.motion if hud != null and "motion" in hud else null
+	if line.is_empty() and hud != null and hud.has_method("demo_line"):
+		line = hud.demo_line()
+	var want := not line.is_empty()
+	if motion != null:
+		motion.want("notifications", true, want)
 	var screen := get_viewport().get_visible_rect().size
 	var k := maxf(0.5, screen.y / 1080.0)
+	if want:
+		_fill(line, k)
+		var sz := _panel.get_combined_minimum_size()
+		_size = Vector2(maxf(sz.x, WIDTH * k), sz.y)
+	var drawn: bool = motion.drawn("notifications") if motion != null else want
+	_panel.visible = drawn and not hidden
+	if not _panel.visible:
+		return
+	_panel.size = _size
+	_panel.modulate.a = motion.alpha("notifications") if motion != null else 1.0
+	var mx := screen.x * 0.03
+	var top: float = float(hud.notif_top) if hud != null and "notif_top" in hud and float(hud.notif_top) > 0.0 else TOP * k
+	var off: Vector2 = motion.offset("notifications") * k if motion != null else Vector2.ZERO
+	_panel.position = Vector2(screen.x - mx - _size.x, top) + off
+
+
+func _fill(line: Dictionary, k: float) -> void:
 	var key := "%s|%s" % [line.get("id", ""), k]
-	if key != _key:
-		_key = key
-		var who := str(line.get("speaker", ""))
-		_avatar.text = who.substr(0, 1).to_upper() if who != "" else "?"
-		_avatar.custom_minimum_size = Vector2(48, 48) * k
-		_avatar.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
-		_avatar.add_theme_font_size_override("font_size", int(24 * k))
-		_from.text = "%s  .  %s" % [Words.word("phone_new_text"), who]
-		_line.text = str(line.get("romanized", ""))
-		_en.text = str(line.get("en", ""))
-		_reply.text = "%s %s" % [Prompt.glyph("phone_reply"), Words.word("phone_reply")]
-		for p: Array in [[_from, 16], [_line, 21], [_en, 17], [_reply, 17]]:
-			(p[0] as Label).add_theme_font_size_override("font_size", int(float(p[1]) * k))
-		_from.custom_minimum_size.x = (WIDTH - 90.0) * k
-		var st := _panel.get_theme_stylebox("panel") as StyleBoxFlat
-		st.content_margin_left = 14 * k
-		st.content_margin_right = 14 * k
-		st.content_margin_top = 10 * k
-		st.content_margin_bottom = 10 * k
-		_panel.size = Vector2.ZERO
-	var sz := _panel.get_combined_minimum_size()
-	_panel.size = Vector2(maxf(sz.x, WIDTH * k), sz.y)
-	_panel.position = Vector2(screen.x - MARGIN_X * k - _panel.size.x, TOP * k)
+	if key == _key:
+		return
+	_key = key
+	var who := str(line.get("speaker", ""))
+	_avatar.text = who.substr(0, 1).to_upper() if who != "" else "?"
+	_avatar.custom_minimum_size = Vector2(48, 48) * k
+	_avatar.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	_avatar.add_theme_font_size_override("font_size", int(24 * k))
+	_from.text = "%s  .  %s" % [Words.word("phone_new_text"), who]
+	_line.text = str(line.get("romanized", ""))
+	_en.text = str(line.get("en", ""))
+	_reply.text = "%s %s" % [Prompt.glyph("phone_reply"), Words.word("phone_reply")]
+	for p: Array in [[_from, 16], [_line, 21], [_en, 17], [_reply, 17]]:
+		(p[0] as Label).add_theme_font_size_override("font_size", int(float(p[1]) * k))
+	_from.custom_minimum_size.x = (WIDTH - 90.0) * k
+	var st := _panel.get_theme_stylebox("panel") as StyleBoxFlat
+	st.content_margin_left = 14 * k
+	st.content_margin_right = 14 * k
+	st.content_margin_top = 10 * k
+	st.content_margin_bottom = 10 * k
+	_panel.size = Vector2.ZERO
+
+
+## The card's screen rect while it is drawn, else an empty rect (the HUD stacks the money under it).
+func rect() -> Rect2:
+	return _panel.get_global_rect() if _panel != null and _panel.is_visible_in_tree() else Rect2()
 
 
 ## {visible, text, rect} as the HUD's elements report.

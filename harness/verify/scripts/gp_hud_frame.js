@@ -5,7 +5,9 @@
 // 2. A real mission (DRV0 through mission('start'), as a player takes one from its giver): its first goal shows top
 //    centre within 1 s (event hud_objective), then the tracker and the timer; the auto drives the GPS route with real
 //    inputs and the driving shot gp_hud_play_golden checks the frame: under 9 percent covered, nothing in the centre
-//    40 by 50 percent box, margins of 64 px left and right and 56 px top and bottom, no text under 15 px.
+//    40 by 50 percent box, margins of 3 percent of the width left and right and 5 percent of the height top and bottom
+//    (P2-1099), no text under 15 px. P2-1099: every group fades in and out through the motion module, so a check that
+//    a panel went waits out its 160 ms exit.
 // No position, flag or save writes.
 const S = window.__sim;
 const D = S.D;
@@ -56,11 +58,12 @@ await S.frames(2);
 await S.shot('gp_hud_demo_banner');
 await waitHud((i) => i.elements.tracker.visible, { sim: 5.0, label: 'the goal moves to the tracker' });
 out.demoTrackerS = +(D.clock().t - t0).toFixed(2);
+await S.waitSim(0.3);
 h = await hud();
 if (!(out.demoTrackerS >= 3.9 && out.demoTrackerS <= 4.6)) problems.push(`the goal moved to the tracker after ${out.demoTrackerS} s (want 4)`);
 if (h.elements.banner.visible) problems.push('the banner still shows with the tracker');
 const tr = h.elements.tracker.rect;
-if (!(tr[0] >= 64 && tr[1] >= 56 && tr[0] < W * 0.25)) problems.push(`the tracker is not top left: ${JSON.stringify(tr)}`);
+if (!(tr[0] >= W * 0.03 - 0.5 && tr[1] >= HH * 0.05 - 0.5 && tr[0] < W * 0.25)) problems.push(`the tracker is not top left: ${JSON.stringify(tr)}`);
 out.tracker = { text: h.elements.tracker.text, rect: tr, timer: h.elements.timer.text };
 // money
 t0 = D.clock().t;
@@ -109,6 +112,7 @@ D.input('throttle', 0.35);
 // the first DRV0 objective has no timer: the demo adds one and a fare, so the shot holds every driving element
 await D.hud('demo', { timer: 45, money: 80 });
 await waitHud((i) => i.elements.tracker.visible, { sim: 4.0, label: 'the mission goal in the tracker' });
+await S.waitSim(0.3);
 h = await hud();
 await S.shot('gp_hud_play_golden');
 D.input('throttle', 0);
@@ -121,13 +125,13 @@ if (h.mode !== 'vehicle' || !h.elements.speed.visible || !(h.elements.speed.valu
 if (!h.elements.tracker.visible || !h.elements.timer.visible || !h.elements.money.visible) problems.push(`the tracker, timer or money is missing while driving (${h.elements.tracker.visible}, ${h.elements.timer.visible}, ${h.elements.money.visible})`);
 if (!(f.coverageWithSlot < 0.09)) problems.push(`the HUD covers ${(f.coverageWithSlot * 100).toFixed(1)} percent with the minimap slot (want under 9)`);
 if (!f.centreClear) problems.push('a HUD panel is in the centre 40 by 50 percent box');
-if (!(f.margins.left >= 64 && f.margins.right >= 64 && f.margins.top >= 56 && f.margins.bottom >= 56)) problems.push(`margins ${JSON.stringify(f.margins)}`);
+if (!(f.margins.left >= W * 0.03 - 0.5 && f.margins.right >= W * 0.03 - 0.5 && f.margins.top >= HH * 0.05 - 0.5 && f.margins.bottom >= HH * 0.05 - 0.5)) problems.push(`margins ${JSON.stringify(f.margins)}`);
 if (!(f.minTextPx >= 15)) problems.push(`text of ${f.minTextPx} px (want 15 or more)`);
 await S.until(() => Math.abs(st().player.speed) < 0.5, { sim: 8, label: 'the auto stops' });
 D.input('brake', 0);
 await D.mission('quit');
 await S.frames(3);
-h = await hud();
+h = await waitHud((i) => !i.elements.tracker.visible && !i.elements.banner.visible && !i.elements.timer.visible, { sim: 0.6, label: 'the goal fades out after the quit' }).catch(() => hud());
 if (h.elements.tracker.visible || h.elements.banner.visible || h.elements.timer.visible) problems.push('the goal or the timer still shows after the quit');
 S.log('hud_frame', out);
 return problems.length ? S.failed(problems.join('; '), out) : S.ok({ demoBannerS: out.demoBannerS, demoTrackerS: out.demoTrackerS, moneyHideS: out.moneyHideS,

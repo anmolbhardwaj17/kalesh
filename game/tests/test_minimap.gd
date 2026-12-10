@@ -167,9 +167,13 @@ func test_view_element() -> void:
 	root.add_child(hud)
 	await tree.process_frame
 	await tree.process_frame
+	# P2-1099: the slot slides in through the HUD motion module; step it to rest
+	for i in 20:
+		hud.motion.step(1.0 / 60.0)
+	await tree.process_frame
 	var e: Dictionary = hud.info().elements.minimap
 	t.ok(e.visible and e.value.setting == "dynamic" and not e.value.inVehicle, "the minimap shows on foot at first (%s)" % [e.value.why])
-	t.ok(e.rect[2] > 200 and e.rect[0] >= 64 and e.rect[1] + e.rect[3] <= 1080 - 56, "bottom left in the safe margins (%s)" % [e.rect])
+	t.ok(e.rect[2] > 200 and e.rect[0] >= 57.5 and e.rect[1] + e.rect[3] <= 1080 - 54, "bottom left in the safe margins of 3 and 5 percent (%s)" % [e.rect])
 	t.ok(absf(float(e.value.upDeg)) < 0.01 and absf(float(e.value.radiusM) - 80.0) < 0.5, "north up and 80 m on foot (%s, %s)" % [e.value.upDeg, e.value.radiusM])
 	t.ok(e.value.configErrors.is_empty() and e.text == "" and e.value.target == "", "no config error, no target, no readout")
 	hud.queue_free()

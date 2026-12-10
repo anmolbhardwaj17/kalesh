@@ -106,11 +106,11 @@ func _tick(dt: float) -> void:
 
 
 func _process(_delta: float) -> void:
-	if not active:
-		card.show_text({}, true)
-		return
 	var hud := get_node_or_null("/root/Hud")
 	var hidden: bool = hud != null and str(hud.get("hidden")) != ""
+	if not active:
+		card.show_text({}, hidden)
+		return
 	var blocked := _cards_up() or _running()
 	var s: Dictionary = model.showing
 	card.show_text(s.get("line", {}) if not s.is_empty() and not blocked else {}, hidden)

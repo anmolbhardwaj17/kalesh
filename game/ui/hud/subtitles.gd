@@ -6,6 +6,10 @@
 ## dialogue:line is sent (Lines plays on the sim tick, which runs before the frame's _process).
 ## Hidden with the HUD (pause, a card that covers the HUD, the map screen, fly mode, no player): it asks Hud.hidden.
 ## In the group "hud" (hud(false) hides it). Debug: hud('subs') is info() plus Lines.info().
+## P2-1099: the HUD group "subtitles" (bottom centre): its show and hide go through the HUD's motion module (Hud.motion:
+## a slide up from the bottom edge, a fade out that keeps the last line), its bottom edge on the HUD's bottom base line
+## (Hud.bottom_base(): the safe margin in a vehicle, over the character's feet on foot), above the entry prompt
+## fallback, never into the centre third of the screen.
 extends CanvasLayer
 
 const BG := Color(0.06, 0.07, 0.08, 0.72)
@@ -32,6 +36,7 @@ var _sig := ""
 var shown_frame := -1
 var event_frame := -1
 var _avoid: Array[Rect2] = []
+var _pos := Vector2.ZERO
 ## The last 8 lines shown: {seq, id, lagFrames}.
 var history: Array[Dictionary] = []
 
@@ -63,8 +68,21 @@ func _process(_delta: float) -> void:
 	var cur: Dictionary = lines.model.current if lines != null else {}
 	var hud := get_node_or_null("/root/Hud")
 	var hidden := hud != null and str(hud.get("hidden")) != ""
-	_panel.visible = not cur.is_empty() and not hidden
+	var motion: RefCounted = hud.motion if hud != null and "motion" in hud else null
+	var want := not cur.is_empty()
+	if motion != null:
+		motion.want("subtitles", true, want)
+	var drawn: bool = motion.drawn("subtitles") if motion != null else want
+	_panel.visible = drawn and not hidden
 	if not _panel.visible:
+		return
+	var screen := get_viewport().get_visible_rect().size
+	var base: float = float(hud.bottom_base()) if hud != null and hud.has_method("bottom_base") else screen.y - BOTTOM * k
+	if motion != null:
+		_panel.modulate.a = motion.alpha("subtitles")
+	if not want:
+		# fading out: the last line stays where it was
+		_panel.position = _pos + (motion.offset("subtitles") * k if motion != null else Vector2.ZERO)
 		return
 	var seq := int(lines.model.seq)
 	if seq != _seq:
@@ -76,9 +94,9 @@ func _process(_delta: float) -> void:
 			history.pop_front()
 	_fill(cur)
 	_avoid = avoid_rects()
-	var screen := get_viewport().get_visible_rect().size
 	_panel.size = Vector2.ZERO
-	_panel.position = place(_panel.get_combined_minimum_size(), screen, k, _avoid)
+	_pos = place(_panel.get_combined_minimum_size(), screen, k, _avoid, base)
+	_panel.position = _pos + (motion.offset("subtitles") * k if motion != null else Vector2.ZERO)
 
 
 func _fill(cur: Dictionary) -> void:
@@ -113,10 +131,12 @@ func _fill(cur: Dictionary) -> void:
 		l.custom_minimum_size.x = MAX_W * k if wrap else 0.0
 
 
-## Where the panel goes: bottom centre, BOTTOM px over the screen's bottom edge; when it would cover a rect to avoid
-## (grown by GAP), it moves up above that rect, and again for the next, never above the screen's middle.
-static func place(size: Vector2, screen: Vector2, k: float, avoid: Array[Rect2]) -> Vector2:
-	var pos := Vector2(floorf((screen.x - size.x) * 0.5), floorf(screen.y - BOTTOM * k - size.y))
+## Where the panel goes: bottom centre, its bottom edge on `base` (px from the top; below 0: BOTTOM px over the screen's
+## bottom edge); when it would cover a rect to avoid (grown by GAP), it moves up above that rect, and again for the
+## next, never into the centre third (its top stays under two thirds of the height).
+static func place(size: Vector2, screen: Vector2, k: float, avoid: Array[Rect2], base := -1.0) -> Vector2:
+	var bottom := base if base > 0.0 else screen.y - BOTTOM * k
+	var pos := Vector2(floorf((screen.x - size.x) * 0.5), floorf(bottom - size.y))
 	for _i in 6:
 		var moved := false
 		for r in avoid:
@@ -125,8 +145,13 @@ static func place(size: Vector2, screen: Vector2, k: float, avoid: Array[Rect2])
 				moved = true
 		if not moved:
 			break
-	pos.y = maxf(pos.y, floorf(screen.y * 0.5))
+	pos.y = maxf(pos.y, ceilf(screen.y * 2.0 / 3.0))
 	return pos
+
+
+## The panel's screen rect while it is drawn, else an empty rect (the HUD's group list).
+func rect() -> Rect2:
+	return _panel.get_global_rect() if _panel != null and _panel.is_visible_in_tree() else Rect2()
 
 
 ## What the subtitle must not cover: the HUD's prompt and the mission start card, when they show.
