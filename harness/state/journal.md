@@ -3520,3 +3520,5 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-10 20:15 refine R-135 added from P2-1111 [check] traffic: still whole-stretch; 2 loops in one mid-task soak, none in the final
 - 2026-12-10 20:15 refine R-136 added from P2-1111 [car] traffic: no horns and no hazard lights for a stood body
 - 2026-12-10 20:17 [P2-1112] start (attempt 1): The space traffic ring passes the three site soak and becomes the ring default
+- 2026-12-10 20:33 replan RP-195 from note mmxhor73f: open
+- 2026-12-10 20:33 mentor message mmxhor73f handled (triage direction): Got it. The HUD final look is built now from your three GTA VI images: frosted minimap with day and night tint, glowing route, world button prompts, plain white captions, stars and ammo top right. Captions in Hinglish only. It goes right after the M01 mission now in build.

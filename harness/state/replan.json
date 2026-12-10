@@ -2544,6 +2544,13 @@
         "by": "orchestrator",
         "note": "sessionLogLimitMB 0 (task.mjs prints no hint at 0), CLAUDE.md Session log line rewritten as off, GOAL_PROMPT line removed, decisions.md entry"
       }
+    },
+    {
+      "id": "RP-195",
+      "msg": "mmxhor73f",
+      "text": "Bring the HUD final look forward in the gameplay lane, right after P2-1076: rebuild the minimap, captions, button prompts, compass and the wanted, ammo and weapon corner to match harness/design/HUD_GTA6_REFERENCE.md 'Owner direction 2026-12-10' and the images in harness/design/reference/hud_owner_2026-12-10/ (own icons, shippable fonts, no Rockstar assets). Captions Hinglish only: convert existing caption and dialogue text, and the content-writer writes Hinglish from now on. Fold or cut overlapping tasks (P2-1103 HUD settings, grey HUD refine rows). Each task one system, at most 3 acceptance lines, a side by side shot against the reference image.",
+      "at": "2026-12-10T15:03:02.575Z",
+      "status": "open"
     }
   ]
 }
