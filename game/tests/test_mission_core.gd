@@ -236,3 +236,65 @@ func test_reward_once_best_kept() -> void:
 		"the best time and medal are kept (%s)" % [rec])
 	var r := Save.new(s.dir, "slot")
 	t.ok(r.load() and is_equal_approx(float(r.data.shared.missions.TST3.bestS), t1), "the best is in the autosave on disk")
+
+
+## P2-1076: rolling checkpoints (checkpoint_every_s). A 200 s timed drive objective takes a checkpoint every 60 s of
+## play at a safe moment (deferred while the adapter says no); a fail retries from the last one with its place and
+## the timer left there; the schema splits the objective's expected play at them and refuses a step under 20 s.
+class SafeWorld extends FakeWorld:
+	var safe := true
+
+	func safe_checkpoint() -> bool:
+		return safe
+
+
+func test_rolling_checkpoints() -> void:
+	var d: Dictionary = _fixture().duplicate(true)
+	d.objectives[1]["timer"] = 300
+	d.objectives[1]["expected_s"] = 200
+	d.objectives[1]["checkpoint_every_s"] = 60
+	t.ok(Schema.check(d).is_empty(), "a 200 s objective with a checkpoint every 60 s passes the gap rule (%s)" % [Schema.check(d)])
+	var segs := Schema.segments(d)
+	t.ok(segs.all(func(s: Dictionary) -> bool: return float(s.expected_s) <= Schema.MAX_GAP_S), "every segment is 90 s or less (%s)" % [segs])
+	var plain: Dictionary = d.duplicate(true)
+	plain.objectives[1].erase("checkpoint_every_s")
+	t.ok(Schema.check(plain).any(func(e: Dictionary) -> bool: return e.rule == "checkpoint_gap"), "without it the 200 s drive breaks the gap rule")
+	var tight: Dictionary = d.duplicate(true)
+	tight.objectives[1]["checkpoint_every_s"] = 10
+	t.ok(Schema.check(tight).any(func(e: Dictionary) -> bool: return e.rule == "checkpoint"), "a checkpoint every 10 s is refused")
+	var w := SafeWorld.new()
+	var c := Core.new(d, w, null)
+	t.ok(c.ok() and c.start(), "the mission starts")
+	w.spd = 8.0
+	c.tick(DT)
+	w.pos = Vector2(0, -50)
+	c.tick(DT)
+	t.ok(c.index == 1 and c.checkpoint == "cp_deliver", "at the declared checkpoint (%d, %s)" % [c.index, c.checkpoint])
+	w.pos = Vector2(10, -50)
+	_ticks(c, 61.0)
+	t.ok(c.checkpoint == "deliver_1", "a rolling checkpoint after 60 s of play (%s)" % c.checkpoint)
+	var rolled := c.events.filter(func(e: Dictionary) -> bool: return e.type == "mission:checkpoint" and e.data.get("rolling", false))
+	t.ok(rolled.size() == 1 and absf(float(rolled[0].data.timer) - 240.0) < 0.1, "mission:checkpoint rolling with the timer then (%s)" % [rolled])
+	w.safe = false
+	w.pos = Vector2(40, -50)
+	_ticks(c, 62.0)
+	t.ok(c.checkpoint == "deliver_1", "no rolling checkpoint while the adapter says it is not safe (%s)" % c.checkpoint)
+	w.safe = true
+	c.tick(DT)
+	t.ok(c.checkpoint == "deliver_2", "taken at the first safe tick (%s)" % c.checkpoint)
+	var snap_timer := c.timer_left
+	w.pos = Vector2(70, -50)
+	w.health = 0.0
+	c.tick(DT)
+	t.ok(c.state == "failed" and c.reason == "fail_tst3_wrecked", "the wreck fails with its reason (%s %s)" % [c.state, c.reason])
+	t.ok(c.retry(), "retry")
+	c.tick(DT)
+	t.ok(c.state == "running" and c.index == 1 and w.pos == Vector2(40, -50) and is_equal_approx(c.timer_left, snap_timer) and w.health == 1000.0,
+		"retry restores the last rolling checkpoint: place, timer %.2f, health (%s, %.2f, %.0f)" % [snap_timer, w.pos, c.timer_left, w.health])
+	_ticks(c, 30.0)
+	t.ok(c.checkpoint == "deliver_2", "no new rolling checkpoint right after the retry (%s)" % c.checkpoint)
+	_ticks(c, 100.0)
+	var late := c.events.filter(func(e: Dictionary) -> bool:
+		return e.type == "mission:checkpoint" and e.data.get("rolling", false) and float(e.data.timer) < 120.0)
+	t.ok(c.state == "running" and c.timer_left < 120.0 and late.is_empty(),
+		"with under 2 periods left no rolling checkpoint is taken (%.1f s left, %s, late %s)" % [c.timer_left, c.checkpoint, late])

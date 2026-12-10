@@ -1684,6 +1684,102 @@
       "what": "one body stood on a lane 20.3 s (taken out stuck), same before and after; not on a junction path",
       "from": "P2-1127",
       "state": "open"
+    },
+    {
+      "id": "R-139",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "hud",
+      "class": "",
+      "sev": "10m",
+      "where": "tracker",
+      "what": "keeps the old goal and its frozen station timer after the banner shows the next goal (M01_pahadi shows 5:54)",
+      "from": "P2-1076",
+      "state": "open"
+    },
+    {
+      "id": "R-140",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "hud",
+      "class": "",
+      "sev": "10m",
+      "where": "next-goal banner",
+      "what": "translucent banner over the compass is hard to read against buildings (M01_station)",
+      "from": "P2-1076",
+      "state": "open"
+    },
+    {
+      "id": "R-141",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "hud",
+      "class": "",
+      "sev": "10m",
+      "where": "M01_goal",
+      "what": "start card overlaps the subtitle box at bottom centre",
+      "from": "P2-1076",
+      "state": "open"
+    },
+    {
+      "id": "R-142",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "world lanes",
+      "class": "",
+      "sev": "car",
+      "where": "slip road at (1268, -4748)",
+      "what": "kerb lane crosses the island nose, an auto hits it at 30 km/h; baked links allow no lane changes",
+      "from": "P2-1076",
+      "state": "open"
+    },
+    {
+      "id": "R-143",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "missions",
+      "class": "",
+      "sev": "car",
+      "where": "Pahadi drop",
+      "what": "drop point on Janpath lane centre, the nervous man gets out mid-road",
+      "from": "P2-1076",
+      "state": "open"
+    },
+    {
+      "id": "R-144",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "traffic",
+      "class": "",
+      "sev": "check",
+      "where": "mission verify runs",
+      "what": "traffic off, so near misses and horn reaction are not exercised",
+      "from": "P2-1076",
+      "state": "open"
+    },
+    {
+      "id": "R-145",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "passengers",
+      "class": "",
+      "sev": "3m",
+      "where": "thrown passengers",
+      "what": "crouch in the climb pose on the road",
+      "from": "P2-1076",
+      "state": "open"
+    },
+    {
+      "id": "R-146",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "audio requests",
+      "class": "",
+      "sev": "check",
+      "where": "harness/requests/assets.json",
+      "what": "88 voice requests (vo_m01_*, vo_m02_*, vo_giv_elder_*, 5 shared barks) still carry the old text; switch them to the hinglish field once the owner decides on the held assets.json card",
+      "from": "P2-1115",
+      "state": "open"
     }
   ],
   "notes": [

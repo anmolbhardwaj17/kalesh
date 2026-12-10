@@ -3552,3 +3552,30 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-10 21:55 [P2-1127] done: Split junction path reserved whole (traffic_junction.gd last_path runs through a path straight into a path; exit room on the first non-path piece). test_split_path_is_reserved_whole fails on main (1258 bare ticks, grants [SP1] only) and passes after (grants [SP1, SP2], exit room exact, 0 bare). CP quick soak space on: longest junction path stand 22.4 s to 10.9 s, jn249782337.0:1 gone; 0 loops, 0 overlaps. check:merge green on 54b922588.
 - 2026-12-10 21:55 refine R-137 added from P2-1127 [check] traffic: exit room check looks only at the piece after a path; a reroute into a split path checks the second path piece, not the real exit
 - 2026-12-10 21:55 refine R-138 added from P2-1127 [check] traffic: one body stood on a lane 20.3 s (taken out stuck), same before and after; not on a junction path
+- 2026-12-10 21:55 [P2-1112] start (attempt 2): The space traffic ring passes the three site soak and becomes the ring default
+- 2026-12-10 22:53 [P2-1076] done: M01 Train at 6:10 as data on the runner: giver at the golden street stand, family hail, timer to New Delhi station with gali and main road marked, Ajmeri Gate drop, nervous passenger to Pahadi Market who leaves the bag, pass card with fare, time and best. travel_budget 0 problems (hail moved inside PD-01). route_m01_gali 280 s and route_m01_main 529 s inside the 660 s timer. verify --milestone M01 OK, 6 beats in 329 s. Goal and marker at 0.03 s. Fails show their reason, retry in under 0.2 s. check:merge green on f74ff13f4, 0 console errors.
+- 2026-12-10 22:53 refine R-139 added from P2-1076 [10m] hud: keeps the old goal and its frozen station timer after the banner shows the next goal (M01_pahadi shows 5:54)
+- 2026-12-10 22:53 refine R-140 added from P2-1076 [10m] hud: translucent banner over the compass is hard to read against buildings (M01_station)
+- 2026-12-10 22:53 refine R-141 added from P2-1076 [10m] hud: start card overlaps the subtitle box at bottom centre
+- 2026-12-10 22:53 refine R-142 added from P2-1076 [car] world lanes: kerb lane crosses the island nose, an auto hits it at 30 km/h; baked links allow no lane changes
+- 2026-12-10 22:53 refine R-143 added from P2-1076 [car] missions: drop point on Janpath lane centre, the nervous man gets out mid-road
+- 2026-12-10 22:53 refine R-144 added from P2-1076 [check] traffic: traffic off, so near misses and horn reaction are not exercised
+- 2026-12-10 22:53 refine R-145 added from P2-1076 [3m] passengers: crouch in the climb pose on the road
+- 2026-12-10 22:55 [P2-1115] start (attempt 1): Hinglish captions: a hinglish line for every dialogue line, and verb plus who prompt words
+- 2026-12-10 22:56 [P2-1112] failed attempt 2: Attempt 2: safe line (bodies stop before the junction's reserved space), width-based pass on two-way roads, new test_traffic_safe_line (fails on the old rule). Quick soak passes at all three sites: 0 overlaps, 0 loops, 0 dead locks, 0 no-blocker. Scenarios fail on long queues only: traffic_ring_frame auto 37.2 s on f:s2067.1:3, traffic_ring_ito two-wheeler 32.7 s on s6123.1:1; the last fix (approach stretch counts as needed) made queues wait longer. Full soak not run on the final code. Work on branch, WIP committed with space false.
+- 2026-12-10 22:58 [P2-1115] done: Hinglish field on all 100 lines (M01 57, M02 29, givers 7, fixture 7): 0 Devanagari, 0 over 90 chars, 92 percent at 60 chars or fewer, one shared spelling list per file. Independent Sonnet reader: 19 of 20 natural; the one (m01_250 Shukriya) rewritten to Thanks. ui.csv: prompt_talk_to, prompt_get_in, prompt_get_out, prompt_pick_up, prompt_open, 185 keys, no duplicates. Voice request text held with assets.json until the owner decides (88 ids listed in the refine row). check:merge green on 46f70371e.
+- 2026-12-10 22:58 refine R-146 added from P2-1115 [check] audio requests: 88 voice requests (vo_m01_*, vo_m02_*, vo_giv_elder_*, 5 shared barks) still carry the old text; switch them to the hinglish field once the owner decides on the held assets.json card
+- 2026-12-10 22:59 [P2-1116] start (attempt 1): HUD look kit: OFL fonts, text styles with a soft shadow, our own SVG icons and the side by side sheet tool
+- 2026-12-10 22:59 added 4 tasks: P2-1129, P2-1130, P2-1131, P2-1132
+- 2026-12-10 22:59 [P2-1113] deps now: P2-1132
+- 2026-12-10 22:59 [P2-1086] deps now: P2-1085, P2-1094, P2-1132
+- 2026-12-10 22:59 [P2-961] deps now: P2-958, P2-1132
+- 2026-12-10 22:59 [P2-1129] tagged: lane world, look false
+- 2026-12-10 22:59 [P2-1130] tagged: lane world, look false
+- 2026-12-10 22:59 [P2-1131] tagged: lane world, look false
+- 2026-12-10 22:59 [P2-1132] tagged: lane world, look false
+- 2026-12-10 22:59 [P2-1130] edited: desc+
+- 2026-12-10 23:00 [P2-1131] edited: desc+
+- 2026-12-10 23:00 [P2-1129] edited: desc+
+- 2026-12-10 23:00 [P2-1112] skipped: Cut at its second fail (REPLAN 2026-12-10): P2-1129 merges attempt 2 (safe line, width pass, tests) with space off; P2-1130 root cause of the long queues; P2-1131 the throughput fix; P2-1132 the full soak and the flip to default (closes R-001). WIP branch task/P2-1112-space-soak-default is the start of P2-1129.
+- 2026-12-10 23:00 order set: P2-1129, P2-1130, P2-1131, P2-1132, P2-1113, P2-1086

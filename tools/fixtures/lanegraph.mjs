@@ -61,8 +61,10 @@ export function nearest(pieces, x, z, { maxM = 400, minLen = 8, accept = null, m
 /**
  * Dijkstra over `next` links from piece a to piece b (length, small roads and turns cost). The piece ids, or null.
  * `mode` (P2-042): only pieces that mode may use (a car route never enters a car-free street).
+ * `maxTurnDeg` (P2-1076): links that turn more than this are not taken (a U-turn through a median gap); off by default.
  */
-export function route(pieces, a, b, { turnCost = 60, mode = null } = {}) {
+export function route(pieces, a, b, { turnCost = 60, mode = null, maxTurnDeg = 180 } = {}) {
+  const maxTurn = 1 - Math.cos((Math.min(180, maxTurnDeg) * Math.PI) / 180) + 1e-9;
   const dist = new Map([[a, 0]]);
   const prev = new Map();
   const open = [[0, a]];
@@ -81,6 +83,7 @@ export function route(pieces, a, b, { turnCost = 60, mode = null } = {}) {
       const e = endDir(p);
       const s = startDir(q);
       const turn = 1 - (e[0] * s[0] + e[1] * s[1]);
+      if (turn > maxTurn) continue;
       const nd = d + q.len * (SMALL[q.cls] || 1) + turn * turnCost;
       if (nd < (dist.get(n) ?? Infinity)) { dist.set(n, nd); prev.set(n, id); open.push([nd, n]); }
     }

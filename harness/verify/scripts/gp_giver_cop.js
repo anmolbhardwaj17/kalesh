@@ -1,6 +1,6 @@
 // P2-1073 (GAMEPLAY_TRACK.md GP-10): the giver markers follow the lead. Playing the cop (--lead=meera) at the M01 auto
 // stand, the minimap (in the vehicle) and the map screen (M) show the cop's test giver COP0 only, never the driver's
-// elder (DRV0). Shot gp_giver_cop_map. Real inputs only; no position, flag or save writes.
+// elder (M01, P2-1076). Shot gp_giver_cop_map. Real inputs only; no position, flag or save writes.
 const S = window.__sim;
 const D = S.D;
 await S.until(() => D.state().world && D.state().world.ready, { sim: 30, label: 'the city ring is attached' });

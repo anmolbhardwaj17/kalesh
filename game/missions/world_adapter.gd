@@ -127,6 +127,15 @@ func vehicle_health() -> float:
 	return maxf(0.0, float(v.get("health")))
 
 
+## A rolling checkpoint (P2-1076, mission_core.gd checkpoint_every_s) may be taken now: the player drives, the
+## vehicle stands on its wheels (up within about 25 degrees of the world's) and is not wrecked.
+func safe_checkpoint() -> bool:
+	var v := vehicle()
+	if mode() != "vehicle" or v == null:
+		return false
+	return v.global_basis.y.normalized().dot(Vector3.UP) > 0.9 and vehicle_health() != 0.0
+
+
 ## Actor objectives (P2-1074): board is done when every person of the objective's passengers (`actor`, else every
 ## group) sits in the auto; drop_off (the core asks only once the auto stopped in its marker) tells the group it is at
 ## the drop and is done once all of them are out of the auto (they walk away by themselves). escape, lose and talk

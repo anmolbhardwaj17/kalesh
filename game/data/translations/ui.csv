@@ -96,6 +96,7 @@ route_m01_main,Main road
 fail_m01_late,The train left
 fail_m01_wrecked,The auto is wrecked
 fail_m01_thrown,The family was thrown out
+fail_m01_thrown2,Your passenger was thrown out
 fail_m01_left,You left the area
 hook_m01,A stranger's bag is under your seat. Cash and a diary.
 goal_m02_escape,Get away from the men following you
@@ -177,3 +178,8 @@ fail_chs_wrecked,The auto is wrecked
 fail_chs_left,You left the area
 mission_chs1,Police jeep cameo test
 goal_chs1_drive,"Drive on, the police are behind you"
+prompt_talk_to,Talk to %s
+prompt_get_in,Get in %s
+prompt_get_out,Get out
+prompt_pick_up,Pick up %s
+prompt_open,Open %s

@@ -1,0 +1,171 @@
+// M01 "Train at 6:10" (P2-1076, GAMEPLAY_TRACK.md GP-13), played start to finish with real inputs only (keys and the
+// steer and throttle actions; never a position, flag or save write). milestones.json M01: the page starts at the auto
+// stand on the golden street (spawn pin pd01_auto_stand, givers on, 16:30), data harness/data/fixtures/route_m01.json
+// (tools/fixtures/gen_m01_routes.mjs). Six beats, each logged and shot:
+//  1 giver    F out, walk to the stand elder through the kerb barrier gap, E: his five lines, M01 starts; the goal line
+//             and the objective marker on the compass within 5 s of sim (M01_goal)
+//  2 pickup   walk back, F in, drive the GPS route to the family's hail and stop: they board (M01_pickup)
+//  3 station  "New Delhi station before 6:10": the Kagazi Bazaar gali line to the Ajmeri Gate forecourt inside the timer
+//             (M01_gali in the gali, M01_station at the drop)
+//  4 hail2    the nervous man 45 m on boards (M01_hail2)
+//  5 pahadi   leg 3 to Pahadi Market on Janpath; he gets off in a hurry (M01_pahadi)
+//  6 bag      the bag on the back seat, then the pass card: time, best, medal, fare and the bag and diary hook (M01_pass)
+// The drives run the sim at 2.5x (a time hook, as a player's own clock would; inputs still go once a frame) so the
+// whole run fits budgetMs on a loaded machine.
+const S = window.__sim;
+const D = S.D;
+const R = window.__scriptData || {};
+if (!R.gali || !R.leg3 || !R.toHail2) return S.failed('needs harness/data/fixtures/route_m01.json (node tools/fixtures/gen_m01_routes.mjs)');
+await S.until(() => D.state().world && D.state().world.ready, { sim: 30, label: 'the city ring is attached' });
+if (D.state().world.spawn && D.state().world.spawn.pin !== 'pd01_auto_stand') return S.failed(`started at ${JSON.stringify(D.state().world.spawn)}, not pd01_auto_stand`);
+await S.waitSim(2.0);
+const st = () => D.state();
+const ms = () => st().mission;
+const card = () => (ms() && ms().card) || {};
+const key = (k) => D.fly('key', { key: k });
+const problems = [];
+const beats = [];
+const seen = new Map();
+const collect = () => { for (const e of D.events()) if (!seen.has(e.seq)) seen.set(e.seq, e); };
+const evs = (type) => { collect(); return [...seen.values()].filter((e) => e.type === type); };
+const FAST = 2.5;
+const scale0 = D.clock().scale;
+async function beat(n, name, data, shot) {
+  const b = { n, name, t: +D.clock().t.toFixed(1), ...data };
+  beats.push(b);
+  S.log(`beat ${n}: ${name}`, b);
+  await S.shot(shot);
+}
+async function untilFrames(pred, n, label) {
+  for (let i = 0; i < n; i++) {
+    if (pred()) return i;
+    await S.frames(1);
+  }
+  throw new Error(`${label}: not within ${n} frames (card ${JSON.stringify(card())})`);
+}
+async function giv(pred, { sim, label }) {
+  const c0 = D.clock().t;
+  for (;;) {
+    const g = await D.hud('givers');
+    if (pred(g)) return g;
+    if (D.clock().t - c0 > sim) throw new Error(`${label}: not true after ${sim} s of sim (${JSON.stringify(g).slice(0, 400)})`);
+    await S.frames(1);
+  }
+}
+let lastF = null;
+const failCheck = (f) => {
+  if (f) lastF = { s: Math.round(f.s), off: +f.off.toFixed(1), kmh: Math.round(f.speed * 3.6), pos: f.pos.map((v) => +v.toFixed(1)) };
+  if (ms() && ms().state === 'failed') {
+    const c = evs('passenger:crash').pop();
+    throw new Error(`the mission failed: ${ms().reason} (drive ${JSON.stringify(lastF)}, crash ${JSON.stringify(c && c.data)}, beats ${beats.length})`);
+  }
+};
+
+// ---- 1. the giver: out of the auto, to the elder, E
+let g = await giv((x) => x.givers.length > 0 && x.givers.some((q) => q.mission === 'M01' && q.grounded), { sim: 25, label: 'the elder stands at the stand' });
+const elder = g.givers.find((x) => x.mission === 'M01');
+const auto0 = st().player.pos;
+await S.press('enter_exit', 1, 0.1);
+await S.until(() => st().player.mode === 'foot', { sim: 4, label: 'on foot after F' });
+await S.waitSim(0.8);
+const me = st().player.pos;
+// as gp_giver_talk.js: round the auto's back, through the gap in the kerb barrier (world 1334.0, -4185.7), stop on the
+// footpath just north of the elder, inside his ring
+const gap = [1334.0, me[1], -4185.7];
+const stop = [1335.0, me[1], -4185.1];
+const sx = gap[0] - me[0];
+const sz = gap[2] - me[2];
+const u = Math.max(0, Math.min(1, ((auto0[0] - me[0]) * sx + (auto0[2] - me[2]) * sz) / (sx * sx + sz * sz || 1)));
+let nx = me[0] + sx * u - auto0[0];
+let nz = me[2] + sz * u - auto0[2];
+let nl = Math.hypot(nx, nz);
+if (nl < 0.3) { nx = -sz; nz = sx; nl = Math.hypot(nx, nz) || 1; }
+const walkPath = [me];
+if (Math.hypot(me[0] + sx * u - auto0[0], me[2] + sz * u - auto0[2]) < 2.4) walkPath.push([auto0[0] + (nx / nl) * 3.0, me[1], auto0[2] + (nz / nl) * 3.0]);
+walkPath.push(gap, stop);
+await S.walk(walkPath, { gait: 'walk', label: 'walk to the elder', maxOffM: 2.5 });
+await S.waitSim(0.5);
+await giv((x) => x.inRing === 'M01', { sim: 3, label: 'in the elder\'s ring' });
+await S.press('interact', 1, 0.1);
+await S.until(() => evs('mission:start').some((e) => e.data.id === 'M01'), { sim: 40, label: 'M01 starts after the elder\'s lines' });
+const tStart = evs('mission:start').find((e) => e.data.id === 'M01').t;
+const giverLines = evs('dialogue:line').filter((e) => String(e.data.id).startsWith('giv_elder')).map((e) => e.data.id);
+let goal = null;
+await S.until(() => ms() && ms().goal, { sim: 5, label: 'the goal line within 5 s' });
+const goalAtS = +(D.clock().t - tStart).toFixed(2);
+let h = await D.hud('info');
+const t5 = tStart + 5;
+// the objective marker on screen: on the compass strip (when the hail is inside its window) or the minimap's target
+const onScreen = (x) => (x.elements.compass.visible && (x.elements.compass.value.markers || []).some((m) => m.kind === 'objective'))
+  || (x.elements.minimap.visible && !!x.elements.minimap.value.target);
+while (!onScreen(h) && D.clock().t < t5) { await S.frames(1); h = await D.hud('info'); }
+goal = { goal: ms().goal, goalAtS, markerAtS: +(D.clock().t - tStart).toFixed(2),
+  compass: (h.elements.compass.value.markers || []).filter((m) => m.kind === 'objective'), minimapTarget: h.elements.minimap.value.target, marker: ms().marker };
+if (!onScreen(h)) problems.push(`no objective marker on the compass or the minimap within 5 s of the start (${JSON.stringify(h.elements.compass.value).slice(0, 300)})`);
+if (giverLines.length !== 5) problems.push(`the elder said ${giverLines.length} lines (want 5)`);
+await beat(1, 'the elder gives M01', { lines: giverLines, ...goal }, 'M01_goal');
+
+// ---- 2. back to the auto, to the hail
+await S.walk([...walkPath].reverse(), { gait: 'walk', label: 'walk back to the auto', maxOffM: 2.5 });
+await S.press('enter_exit', 1, 0.1);
+await S.until(() => st().player.mode === 'vehicle', { sim: 6, label: 'in the auto after F' });
+D.timeScale(FAST);
+await S.until(() => ms().objective === 0 && ms().route && ms().route.on && ms().route.points > 1, { sim: 3, label: 'the GPS route to the hail' });
+await S.drive((await D.gps('info')).route.points, { kmh: 22, minKmh: 8, maxOffM: 8, stuckS: 8, label: 'to the hail', onFrame: (f) => { collect(); failCheck(f); } });
+await S.until(() => ms().objective === 1, { sim: 15, label: 'the family boards' });
+await beat(2, 'the family boards', { goal: ms().goal, timer: ms().timer, hints: ms().routeHints }, 'M01_pickup');
+
+// ---- 3. the station by the gali
+const timer0 = ms().timer;
+const t3 = D.clock().t;
+let galiShot = false;
+const galiAt = [R.offset[0] - 1, R.offset[1] - 4131];
+const res3 = await S.drive(R.gali.points, {
+  kmh: 38, minKmh: 10, bendLookM: 5, maxOffM: 8, stuckS: 12, sim: 600, label: 'the gali to the station',
+  onFrame: async (f) => {
+    collect();
+    failCheck(f);
+    if (!galiShot && Math.hypot(f.pos[0] - galiAt[0], f.pos[2] - galiAt[1]) < 40) {
+      galiShot = true;
+      D.timeScale(scale0);
+      await S.shot('M01_gali');
+      D.timeScale(FAST);
+    }
+  },
+});
+await S.until(() => ms().objective >= 2 || ms().state === 'failed', { sim: 15, label: 'the family gets off at the forecourt' });
+failCheck();
+await beat(3, 'the station inside the timer', { legS: +(D.clock().t - t3).toFixed(1), timerLeft: +(timer0 - (D.clock().t - t3)).toFixed(1), driveS: +res3.simS.toFixed(1), galiShot }, 'M01_station');
+
+// ---- 4. the nervous man
+await S.drive(R.toHail2.points, { kmh: 12, minKmh: 5, maxOffM: 6, stuckS: 8, label: 'to the nervous man', onFrame: (f) => { collect(); failCheck(f); } });
+await S.until(() => ms().objective >= 3 || ms().state === 'failed', { sim: 20, label: 'the nervous man boards' });
+failCheck();
+await beat(4, 'the nervous man boards', { goal: ms().goal }, 'M01_hail2');
+
+// ---- 5. Pahadi Market
+const t5b = D.clock().t;
+await S.drive(R.leg3.points, { kmh: 38, minKmh: 10, bendLookM: 5, maxOffM: 8, stuckS: 12, sim: 600, label: 'leg 3 to Pahadi Market', onFrame: (f) => { collect(); failCheck(f); } });
+await S.until(() => ms().objective >= 4 || ms().state === 'failed', { sim: 20, label: 'he gets off at Pahadi Market' });
+failCheck();
+await beat(5, 'Pahadi Market', { legS: +(D.clock().t - t5b).toFixed(1), goal: ms().goal }, 'M01_pahadi');
+
+// ---- 6. the bag, the pass card
+D.timeScale(scale0);
+await untilFrames(() => card().kind === 'pass' && D.clock().paused, 3600, 'the bag beat ends and the pass card holds');
+await untilFrames(() => card().phase === 'hook', 1200, 'the pass card shows its stats and the hook');
+const L = card().lines.join(' | ');
+const pass = { lines: card().lines, title: card().title, done: ms().done, medal: ms().medal, elapsedS: ms().elapsedS, flags: ms().flags };
+if (!/^Time\s+\d+:\d\d\.\d/.test(card().lines[0] || '')) problems.push(`no time line on the pass card: ${L}`);
+if (!/Best\s+\d+:\d\d\.\d/.test(L)) problems.push(`no best on the pass card: ${L}`);
+if (!/Rs 450/.test(L)) problems.push(`no fare Rs 450 on the pass card: ${L}`);
+if (!/bag/i.test(L) || !/diary/i.test(L)) problems.push(`no bag and diary hook on the pass card: ${L}`);
+const bagEv = evs('mission:objective').filter((e) => e.data.objective === 4);
+await beat(6, 'the bag and the pass card', { ...pass, bagBeat: bagEv.length > 0 }, 'M01_pass');
+await key('Enter');
+await untilFrames(() => !card().visible && !D.clock().paused, 60, 'Enter closes the pass card');
+const fails = evs('mission:fail');
+if (fails.length) problems.push(`the mission failed on the way: ${JSON.stringify(fails.map((e) => e.data.reason))}`);
+if (beats.length !== 6) problems.push(`${beats.length} beats of 6`);
+const summary = { beats: beats.map((b) => `${b.n} ${b.name} @${b.t}`), simS: +D.clock().t.toFixed(1), fails: fails.length };
+return problems.length ? S.failed(problems.join('; '), summary) : S.ok(summary);
