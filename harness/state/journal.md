@@ -3599,3 +3599,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-11 00:01 [P2-1133] added: A ring body is never let onto a lane chain with no way on, and one held at a road's end in sight gives way within 20 s (type bug)
 - 2026-12-11 00:01 [P2-1134] added: The quick traffic soak sees stands over 20 s in sight and fails on one (type tooling)
 - 2026-12-11 00:01 refine R-153 added [check] traffic: two approach lanes of one junction conflict before their safe lines and make long C chains across approaches (f:s2067.2:3 with f:s1842.1:0, CP s2462.4 with s2463.5); the two f:s2067 lanes zip each other by C (from P2-1130)
+- 2026-12-11 00:02 refine R-154 added [car] traffic: a bus queued 15 s behind the player's vehicle takes no lane change (ITO seed 9 bus 20, frame seed 8 car 26) (from P2-1130)
