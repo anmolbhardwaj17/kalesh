@@ -77,7 +77,11 @@ func _hud(a: Array) -> Dictionary:
 			var mo: Variant = a[1] if a.size() > 1 else {}
 			if mo is Dictionary and (mo as Dictionary).has("visibility") and not hud.minimap.model.set_visibility(str(mo.visibility)):
 				return {"ok": false, "error": "hud('minimap', {visibility}): dynamic, on or off (got %s)" % mo.visibility}
-			return {"ok": true, "result": hud.info().elements.minimap}
+			if mo is Dictionary and (mo as Dictionary).has("probe"):
+				_minimap_probe(hud.minimap, bool(mo.probe))
+			var mr: Dictionary = hud.info().elements.minimap
+			mr["probe"] = _probe_rect()
+			return {"ok": true, "result": mr}
 		"compass":
 			var co: Variant = a[1] if a.size() > 1 else {}
 			if co is Dictionary and (co as Dictionary).has("visibility") and not hud.compass.model.set_visibility(str(co.visibility)):
@@ -129,6 +133,39 @@ func _hud(a: Array) -> Dictionary:
 		"style":
 			return _style(a[1] if a.size() > 1 else {})
 	return {"ok": false, "error": "hud(cmd): cmd is info, demo, minimap, compass, hints, map, subs, say, givers or style, or hud(true|false) (got '%s')" % cmd}
+
+
+## hud('minimap', {probe}) (P2-1119): a bright white card drawn on a canvas layer under the HUD behind the left half
+## of the minimap (display only; nothing in the game reads it), so a check can see the world through the frosted glass.
+## Answers the card's screen rect, or null when off.
+func _minimap_probe(minimap: Control, on: bool) -> void:
+	var layer := get_node_or_null("/root/MinimapProbe") as CanvasLayer
+	if not on:
+		if layer != null:
+			layer.queue_free()
+		return
+	if layer == null:
+		layer = CanvasLayer.new()
+		layer.name = "MinimapProbe"
+		layer.layer = 79
+		var card := ColorRect.new()
+		card.name = "Card"
+		card.color = Color(1, 1, 1)
+		card.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		layer.add_child(card)
+		get_tree().root.add_child(layer)
+	var r: Rect2 = minimap.get_global_rect()
+	var c := layer.get_node("Card") as ColorRect
+	c.position = r.position + Vector2(r.size.x * 0.06, r.size.y * 0.12)
+	c.size = Vector2(r.size.x * 0.38, r.size.y * 0.4)
+
+
+func _probe_rect() -> Variant:
+	var layer := get_node_or_null("/root/MinimapProbe") as CanvasLayer
+	if layer == null or layer.is_queued_for_deletion():
+		return null
+	var c := layer.get_node("Card") as ColorRect
+	return [c.position.x, c.position.y, c.size.x, c.size.y]
 
 
 ## hud('style', opts): the look kit at the game hour; {sheet: true | false} adds or removes the kit sheet.

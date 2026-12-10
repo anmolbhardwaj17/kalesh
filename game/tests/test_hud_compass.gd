@@ -174,7 +174,7 @@ func test_readout_off_clamped_blip() -> void:
 	# top edge at every x: the pill covers 0 px of it
 	var worst := 0.0
 	var spots := 0
-	for map: Vector2 in [Vector2(268, 180), Vector2(312, 208), Vector2(468, 312)]:
+	for map: Vector2 in [Vector2(268, 180), Vector2(312, 208), Vector2(468, 312), Vector2(292, 172), Vector2(340, 200)]:
 		var k := map.x / 268.0
 		var pill := Vector2(70, 24) * k
 		var br := 6.0 * k * 1.2 + 2.0
@@ -187,10 +187,13 @@ func test_readout_off_clamped_blip() -> void:
 			spots += 1
 			x += 2.0
 	t.ok(worst == 0.0, "the readout pill overlaps a top-edge blip by 0 px at %d places (worst %.2f)" % [spots, worst])
+	# P2-1119: the readout is small text inside the panel at the top left
 	var plain := MM.readout_at(Vector2(268, 180), Vector2(70, 24), Vector2.INF, 9.0, 8.0)
-	t.ok(absf(plain.x - (268.0 - 70.0 - 8.0)) < 1e-3 and absf(plain.y + 12.0) < 1e-3, "with no blip it keeps the top right (%s)" % plain)
+	t.ok(absf(plain.x - 8.0) < 1e-3 and absf(plain.y - 8.0) < 1e-3, "with no blip it sits top left inside (%s)" % plain)
 	var mid := MM.readout_at(Vector2(268, 180), Vector2(70, 24), Vector2(134, 90), 9.0, 8.0)
-	t.ok(absf(mid.x - plain.x) < 1e-3, "a blip inside the map leaves it top right")
+	t.ok(absf(mid.x - plain.x) < 1e-3, "a blip inside the map leaves it top left")
+	var hit := MM.readout_at(Vector2(268, 180), Vector2(70, 24), Vector2(30, 10), 9.0, 8.0)
+	t.ok(absf(hit.x - 8.0) < 1e-3 and hit.y > 24.0, "a blip on the top left moves it a row down, never to the other corner (%s)" % hit)
 
 
 ## The view at 1920x1080: the strip top centre at 40 percent of the width, the goal banner under it and the area

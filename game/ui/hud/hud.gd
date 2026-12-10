@@ -37,9 +37,10 @@ const Hints := preload("res://ui/hud/hud_hints.gd")
 const Compass := preload("res://ui/hud/compass.gd")
 const CONFIG := "res://data/hud.json"
 
-## Sizes at 1080p (px): minimap slot driving and on foot (HUD.md 312 and 268; a rounded rectangle, GTA VI note 5.2).
-const MAP_DRIVE := Vector2(312, 208)
-const MAP_FOOT := Vector2(268, 180)
+## Sizes at 1080p (px): minimap slot driving and on foot (a rounded rectangle about 1.7 to 1 as in the owner's GTA VI
+## image, P2-1119; HUD.md had 312 by 208 and 268 by 180).
+const MAP_DRIVE := Vector2(340, 200)
+const MAP_FOOT := Vector2(292, 172)
 const VITALS_H := 36.0
 const VITALS_W := 268.0
 ## Reserved slots at 1080p (px): the wanted and weapon slots top right, the hint stack bottom right, the area reveal
