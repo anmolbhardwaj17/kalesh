@@ -4,6 +4,7 @@
 ## out of sight arrivals and departures, the junction watch) is the scenarios traffic_ring_cp and traffic_ring_frame.
 ## (P2-1013) Two paths meeting at a shallow angle give way by the crossing rule in the live ring (free_ahead merge).
 ## (P2-1085) A wrong-way `next` link (the next lane ends, not starts, where the path ends) is never taken.
+## (P2-1104, the P2-1095 repro) A long body is put down with its model's real size, where it will be drawn.
 extends RefCounted
 
 const Live := preload("res://ai/traffic_live.gd")
@@ -13,6 +14,8 @@ const TG := preload("res://ai/traffic_geo.gd")
 const Sweep := preload("res://ai/traffic_sweep.gd")
 const Traffic := preload("res://ai/traffic.gd")
 const LanesSys := preload("res://world/systems/lanes.gd")
+const VehicleSet := preload("res://vehicles/vehicle_set.gd")
+const Buildings := preload("res://world/systems/buildings.gd")
 
 var t
 var tree: SceneTree
@@ -306,6 +309,81 @@ func _wrong_way_run(with_g: bool, seed: int) -> Dictionary:
 	if clock != null:
 		clock.t = t_was
 	return out
+
+
+## (P2-1104, from P2-1095 and the P2-1093 repro: ITO seed 10, t 227.2, a 12 m car_any put down 0.25 m inside a car)
+## A long body is put down with its real size where it will be drawn. On a made site three lanes run north: A lined
+## with standing cars (4 m apart), B 2.1 m east of A (room for a car beside them, not for a 2.94 m wide body), C 3.0 m
+## west of A (room for it); B and C take the new agents. Forty puts of the live ring, each first agent an id whose
+## car_any pick is a model 11 m or
+## longer (the bus, the truck; the same seeded draw the body is made from): no long body goes on B, some on C, and no
+## put body is inside another as drawn. Fails on main (the spot judged with the kind's half, 0.87 + 0.15 fits B; the
+## drawn 1.47 is 0.24 m inside the cars).
+func test_a_long_body_is_put_down_with_its_real_size() -> void:
+	var lanes: RefCounted = LanesSys.new()
+	var made: Array[Dictionary] = []
+	for row: Array in [["A", 0.0], ["B", 2.1], ["C", -3.0]]:
+		var pts := PackedVector3Array([LB_O + Vector3(float(row[1]), 0, 0), LB_O + Vector3(float(row[1]), 0, -200)])
+		made.append({"id": str(row[0]), "of": "", "kind": "lane", "cls": "service", "layer": 0, "width": 3.0, "kl": false,
+			"next": [str(row[0]) + "x"], "back": [], "modes": LanesSys.ALL_MODES, "private": false, "tile": Vector2i.ZERO,
+			"pts": pts, "length": 200.0, "cells": LanesSys._cells_of(pts)})
+	lanes.attach({}, {"pieces": made, "on": false})
+	var traffic: Node3D = Traffic.new()
+	traffic.setup(lanes, null)
+	tree.root.add_child(traffic)
+	var clock: Node = tree.root.get_node_or_null("SimClock")
+	if clock != null and clock.sim_tick.is_connected(traffic._tick):
+		clock.sim_tick.disconnect(traffic._tick)
+	traffic.start({"live": true, "seed": 10, "at": [LB_O.x, LB_O.z - 100.0]})
+	# the ids whose car_any model is long (the pick of traffic_bodies.gd: hash of seed, id and "vehicle", the tile's kit)
+	var kit := Buildings.kit_of_tile(Vector2i.ZERO)
+	var body: Dictionary = Bodies.kind("car_any").body
+	var long_ids: Array[int] = []
+	var id := 1000
+	while long_ids.size() < 40 and id < 20000:
+		var r := RandomNumberGenerator.new()
+		r.seed = hash([10, id, "vehicle"])
+		var pk := VehicleSet.pick("traffic", str(body.set), kit, r, body.get("skip", []))
+		var dims: Array = ((pk.get("model", {}) as Dictionary).get("meta", {}) as Dictionary).get("dims", []) if not pk.is_empty() else []
+		if dims.size() >= 3 and float(dims[2]) >= 11.0:
+			long_ids.append(id)
+		id += 1
+	var cars := []
+	for i in 50:
+		cars.append({"id": -1 - i, "node": null, "p": LB_O + Vector3(0, 0, -2.0 - 4.0 * i), "f": Vector3(0, 0, -1), "l": Vector3(-1, 0, 0),
+			"hl": 1.95, "hw": 0.87, "vis": true, "speed": 0.0})
+	traffic.agents.append_array(cars)
+	var c := {"groups": {"local": ["default"]}, "mix": {"local": {"car_any": 1.0}}, "clear_m": 0.0, "radius_m": 1000.0, "sight_m": 0.0}
+	var ls := {"cands": PackedStringArray(["B", "C"]), "cum": PackedFloat32Array([200.0, 400.0]), "total": 400.0,
+		"zones": [], "byClass": {}, "frame": 0}
+	for k in mini(40, long_ids.size()):
+		traffic._next_id = long_ids[k]
+		Live.put(traffic, ls, c, LB_O + Vector3(0, 0, -100))
+	var on := {}
+	var worst := 0.0
+	var pair := ""
+	for a: Dictionary in traffic.agents:
+		if not a.has("k"):
+			continue
+		var key := "%s%s" % [str(a.piece), " long" if float(a.hl) >= 5.5 else ""]
+		on[key] = int(on.get(key, 0)) + 1
+		for b: Dictionary in traffic.agents:
+			if is_same(a, b):
+				continue
+			var d := TG.box_overlap(a, b, 0.0)
+			if d > worst:
+				worst = d
+				pair = "%s %d (%s, hl %.2f hw %.2f) and %s" % [a.kind, int(a.id), str(a.model), float(a.hl), float(a.hw), str(b.get("kind", "car %d" % int(b.id)))]
+	print("    long body put down (%d long ids): on %s, worst drawn overlap %.3f m %s" % [long_ids.size(), on, worst, pair])
+	t.ok(long_ids.size() >= 20, "the pick gives long car_any bodies (%d ids)" % long_ids.size())
+	t.ok(int(on.get("C long", 0)) >= 1, "a long body is put down where it has room (on C: %d)" % int(on.get("C long", 0)))
+	t.ok(int(on.get("B long", 0)) == 0, "none is put down beside the cars where only its kind's size fits (on B: %d)" % int(on.get("B long", 0)))
+	t.ok(worst <= 0.0, "no put body is inside another as drawn (worst %.3f m %s)" % [worst, pair])
+	traffic.stop()
+	traffic.free()
+
+
+const LB_O := Vector3(-21000.0, 0.0, 21000.0)
 
 
 func _agent(piece: String, s: float, at: Vector3) -> Dictionary:

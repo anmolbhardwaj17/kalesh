@@ -1712,3 +1712,7 @@ Owner, inbox mmxgrwboz: "ok but those when i see i dont feel theya re taking ref
 ## 2026-12-10: Two Godots at a time again (owner)
 
 Anmol: "u can run 2 godots onw its ok". heavySlots back to 2 in kit.config.json, so the world lane and the gameplay lane builders can each run one Godot check at once. Each builder still passes --jobs 1 to verify.mjs (one Godot per builder), and full npm test runs stay one at a time. Why: the machine has room again and the two lanes stop waiting on each other.
+
+## 2026-12-10 One size per traffic body (P2-1104)
+- Decision: a traffic agent's model is picked in traffic.gd new_agent (traffic_bodies.gd pick, the same seeded draw mesh_for made), and its hl and hw are the drawn traffic mesh's box about its middle, not meta.dims alone. The body shelf is keyed by model id; a stand-in's by its kind, sized from its own mesh. The live ring's spot check runs before the body is made, on the pose place() will draw (a long body's chord), and restores the rng and the next piece when it refuses.
+- Why: one size from the moment an agent exists, so the spawn check, scans, solid box and audit agree (P2-1093: a 12 m car_any judged as 3.9 m went down 0.25 m inside a car). The procedural models' meta.dims are 0.1 to 0.3 m short of what is drawn (bus 12.0 against 12.6 m). Checking before the body keeps refused spots free of body builds and keeps the rng stream as on main for every refused try.

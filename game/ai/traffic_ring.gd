@@ -9,6 +9,7 @@ const LaneRouter := preload("res://ai/lane_router.gd")
 const TG := preload("res://ai/traffic_geo.gd")
 const Buildings := preload("res://world/systems/buildings.gd")
 const Solid := preload("res://ai/traffic_solid.gd")
+const Bodies := preload("res://ai/traffic_bodies.gd")
 
 ## No agent is put down nearer the focus than this.
 const CLEAR_M := 30.0
@@ -79,6 +80,8 @@ static func put_down(t: Node, a: Dictionary) -> bool:
 	# with its real size (a 12 m bus, not a car)
 	if not is_instance_valid(a.node):
 		var first: Dictionary = lanes.piece(cands[rng.randi_range(0, cands.size() - 1)])
+		# (P2-1104) the model for that piece's kit, picked again before the body is made or any spot is judged
+		Bodies.pick(a, int(t.opts.get("seed", 7)), Buildings.kit_of_tile(first.get("tile")))
 		t.body(a, Buildings.kit_of_tile(first.get("tile")))
 	var pick := ""
 	var p2 := {}
