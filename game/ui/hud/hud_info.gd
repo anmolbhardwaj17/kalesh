@@ -21,10 +21,10 @@ static func info(h: CanvasLayer) -> Dictionary:
 		"prompt": _el(h._prompt, _prompt_text(h), {"target": str(h.usables.prompt.get("name", "")), "id": str(h.usables.prompt.get("id", "")),
 			"distM": h.usables.prompt.get("dist"), "verbs": (h.usables.prompt.get("verbs", []) as Array).map(func(v: Dictionary) -> String: return str(v.verb)),
 			"at": h.prompt_at, "opacity": snappedf(h._prompt.modulate.a if h._prompt.visible else 0.0, 0.001),
-			"opacityScale": snappedf(h.hints.model.opacity(), 0.001)}),
+			"opacityScale": snappedf(h.hints.model.opacity(), 0.001)}.merged(_prompt_look(h))),
 		"dots": {"visible": h._dots.is_visible_in_tree() and h._dots.pts.size() > 0, "text": "", "value": h._dots.pts.size(),
 			"opacity": snappedf(h._dots.modulate.a, 0.001), "outline": true,
-			"items": (h.usables.dots as Array).map(func(i: Dictionary) -> Dictionary: return {"id": i.id, "name": i.name, "distM": i.dist})},
+			"items": Prompt.dot_items(h.usables.dots).map(func(i: Dictionary) -> Dictionary: return {"id": i.id, "name": i.name, "distM": i.dist})},
 		"health": _el(h._vitals, h._vitals_label.text, {"ratio": snappedf(h.model.health, 0.001), "calmS": snappedf(h.model.calm_t, 0.01),
 			"source": h._health_source}),
 		"speed": _el(h._speed, h._speed_num.text, h.kmh_now),
@@ -157,19 +157,55 @@ static func _labels(h: CanvasLayer) -> Array[Label]:
 		for c in row.get_children():
 			if c is Label:
 				out.append(c)
-			elif c is PanelContainer:
+			elif c is Control:
 				for cc in c.get_children():
-					if cc is Label:
+					if cc is Label and (cc as Label).visible:
 						out.append(cc)
 	return out
 
 
 static func _font_px(l: Label) -> int:
-	return l.get_theme_font_size("font_size")
+	return l.label_settings.font_size if l.label_settings != null else l.get_theme_font_size("font_size")
+
+
+## The world prompt's look (P2-1118): the words and ring of each shown row, the pad flag, panels drawn (0: none), the
+## target on screen, the side, the first ring's centre and its px from the target, the anchor (the px from the target to
+## the prompt's nearest edge), a person's head box and the player's box with the prompt's px squared over each.
+static func _prompt_look(h: CanvasLayer) -> Dictionary:
+	var rows := []
+	var ring0 := Vector2(-1, -1)
+	for row in h._prompt_rows.get_children():
+		if not (row as Control).visible:
+			continue
+		var ring := row.get_child(0) as Control
+		var kl := ring.get_child(0) as Label
+		var vl := row.get_child(1) as Label
+		var rr := ring.get_global_rect()
+		if ring0.x < 0.0:
+			ring0 = rr.get_center()
+		rows.append({"ring": str(ring.get_meta("ring", "")), "key": kl.text if kl.visible else "", "words": vl.text.to_upper(),
+			"upper": vl.uppercase, "px": _font_px(vl), "ringRect": _rect_arr(rr), "drawn": ring.is_visible_in_tree() and str(ring.get_meta("ring", "")) != ""})
+	var box: StyleBox = (h._prompt as Control).get_theme_stylebox("panel")
+	var out := {"rows": rows, "pad": h.pad_in_use, "panels": 0 if box == null or box is StyleBoxEmpty else 1}
+	var g: Dictionary = h.prompt_geo
+	if g.has("target") and h._prompt.is_visible_in_tree():
+		var pr: Rect2 = (h._prompt as Control).get_global_rect()
+		var tgt: Vector2 = g.target
+		out["targetPx"] = [snappedf(tgt.x, 0.1), snappedf(tgt.y, 0.1)]
+		out["side"] = g.side
+		out["ringPx"] = snappedf(tgt.distance_to(ring0), 0.1)
+		out["anchorPx"] = snappedf(Prompt.gap_px(tgt, pr), 0.1)
+		if (g.get("player", Rect2()) as Rect2).has_area():
+			out["player"] = _rect_arr(g.player)
+			out["overPlayerPx"] = snappedf(Prompt.overlap_px(pr, g.player), 0.1)
+		if g.get("head") is Rect2:
+			out["head"] = _rect_arr(g.head)
+			out["overHeadPx"] = snappedf(Prompt.overlap_px(pr, g.head), 0.1)
+	return out
 
 
 static func _prompt_text(h: CanvasLayer) -> String:
 	var parts: Array[String] = []
 	for v: Dictionary in h.usables.prompt.get("verbs", []):
-		parts.append("%s %s" % [Prompt.glyph(str(v.action)), Words.word(str(v.verb))])
+		parts.append("%s %s" % [Prompt.glyph(str(v.action)), Prompt.words(v, str(h.usables.prompt.get("name", "")))])
 	return " / ".join(parts)

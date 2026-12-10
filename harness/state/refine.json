@@ -1052,7 +1052,12 @@
       "where": "talk",
       "what": "a small white usable dot stays over the elder's head while he talks",
       "from": "P2-1073",
-      "state": "open"
+      "state": "closed",
+      "closed": {
+        "at": "2026-12-10T19:06:22.506Z",
+        "by": "P2-1118",
+        "note": "gp_prompt_look: 0 dots and 0 prompts on the elder over 91 day and 81 night reads while he talks"
+      }
     },
     {
       "id": "R-086",
@@ -1912,6 +1917,42 @@
       "where": "traffic_ring_frame",
       "what": "load time 7.5 s over the 3 s warn",
       "from": "P2-1130",
+      "state": "open"
+    },
+    {
+      "id": "R-156",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "hud",
+      "class": "",
+      "sev": "10m",
+      "where": "world prompt",
+      "what": "the elder prompt sits over the auto roof, so it reads as part of the auto",
+      "from": "P2-1118",
+      "state": "open"
+    },
+    {
+      "id": "R-157",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "hud",
+      "class": "",
+      "sev": "10m",
+      "where": "world prompt",
+      "what": "the halo contrast of the words over a pale yellow roof is 2.6, below the 6.5 over dark ground",
+      "from": "P2-1118",
+      "state": "open"
+    },
+    {
+      "id": "R-158",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "input",
+      "class": "",
+      "sev": "check",
+      "where": "interact",
+      "what": "interact has no pad button, so a pad user still sees the E key ring",
+      "from": "P2-1118",
       "state": "open"
     }
   ],
