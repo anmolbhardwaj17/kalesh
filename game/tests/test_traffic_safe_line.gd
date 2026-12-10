@@ -229,3 +229,84 @@ func test_two_way_road_is_not_single_file() -> void:
 	var r3: Dictionary = sp2.enter(3, PackedStringArray(["AO"]), 10.0, bus[0], bus[1])
 	t.ok(not bool(r3.ok) and str(r3.get("why", "")) == "C", "a bus the other way not abreast of it is refused too (%s)" % [r3])
 	t.ok(bool(sp2.enter(4, PackedStringArray(["AO"]), 10.0, car[0], car[1]).ok), "a car the other way is put down beside the bus")
+
+
+## (P2-1130, P2-1131) Shape C, the frame f:jf4962 / f:jf4963: a run of two paths of one junction box joined by two stub
+## lanes (F1 -> P1 (10 m) -> S1 (5.24 m) -> S2 (1.68 m) -> P2 -> E1), a crossing path P3 over the stubs (P2 and P3 one
+## cluster; S1 and S2 in crossing stretches of P3). Together the stubs are longer than a car's exit room, so a
+## reservation of P1 alone (the run only across one lane) puts the body on the stubs waiting for P2, its body in P3's
+## stretch: W broken by construction (5 of 6 seeds on the code before P2-1131).
+static func stub_run() -> RefCounted:
+	var o := O + Vector3(1200, 0, 0)
+	return _site([
+		["F1", "lane", SpaceTest._line(o, Vector3(0, 0, 60), Vector3(0, 0, 20), 4), ["P1"], [], 3.2],
+		["P1", "path", SpaceTest._line(o, Vector3(0, 0, 20), Vector3(0, 0, 10)), ["S1"], ["F1"], 3.2],
+		["S1", "lane", SpaceTest._line(o, Vector3(0, 0, 10), Vector3(0, 0, 4.76)), ["S2"], ["P1"], 3.2],
+		["S2", "lane", SpaceTest._line(o, Vector3(0, 0, 4.76), Vector3(0, 0, 3.08)), ["P2"], ["S1"], 3.2],
+		["P2", "path", SpaceTest._line(o, Vector3(0, 0, 3.08), Vector3(0, 0, -7)), ["E1"], ["S2"], 3.2],
+		["E1", "lane", SpaceTest._line(o, Vector3(0, 0, -7), Vector3(0, 0, -70), 4), [], ["P2"], 3.2],
+		["F3", "lane", SpaceTest._line(o, Vector3(-80, 0, 33), Vector3(-20, 0, 12), 4), ["P3"], [], 3.2],
+		["P3", "path", SpaceTest._line(o, Vector3(-20, 0, 12), Vector3(20, 0, -2), 4), ["E3"], ["F3"], 3.2],
+		["E3", "lane", SpaceTest._line(o, Vector3(20, 0, -2), Vector3(80, 0, -23), 4), [], ["P3"], 3.2]])
+
+
+## Shape C every tick, six seeds (a car, auto, two-wheeler and bus through the run, a car on P3 behind it), the exit
+## after P2 held 6 s by a standing body: no waiting body ever stands on the stubs (W), every body through in 40 s.
+func test_a_run_through_stub_lanes_inside_a_junction_keeps_w() -> void:
+	var lanes := stub_run()
+	var bad_seeds := 0
+	var slow := 0
+	var lc := 0
+	for seed in 6:
+		var sp: RefCounted = Space.new(lanes)
+		var J: RefCounted = Junction.new(sp)
+		var drv: RefCounted = JTest.new()
+		var kinds := ["car", "auto", "two_wheeler", "bus", "car", "auto"]
+		var cast := [drv._body(1, kinds[seed], ["F1", "P1", "S1", "S2", "P2", "E1"], 1.0 + seed, 6.0, lanes),
+			drv._body(3, "car", ["F3", "P3", "E3"], 12.0 + 2.0 * seed, 8.0, lanes)]
+		var hold := SpaceTest._size("car", 9)
+		var ok: bool = drv._enter(sp, cast) and bool(sp.enter(9, PackedStringArray(["E1"]), 3.0, hold[0], hold[1]).ok)
+		var w_ticks := 0
+		var bad := 0
+		var first := ""
+		var now := 0.0
+		while now < 40.0 and cast.any(func(a: Dictionary) -> bool: return sp.bodies.has(a.id)):
+			now += JTest.DT
+			if now >= 6.0 and sp.bodies.has(9):
+				sp.drop(9)
+			drv._tick(J, cast, now)
+			var br := w_breaks(J)
+			if not br.is_empty():
+				w_ticks += 1
+				if first == "":
+					first = "t %.2f %s" % [now, br[0]]
+			if not sp.violations().is_empty():
+				bad += 1
+		var passed: int = cast.filter(func(a: Dictionary) -> bool: return not sp.bodies.has(a.id)).size()
+		print("    stub run seed %d (%s first): put %s, W broken %d ticks (first %s), %d ticks L or C broken, passed %d of 2" % [
+			seed, kinds[seed], ok, w_ticks, first, bad, passed])
+		bad_seeds += 1 if w_ticks > 0 or not ok else 0
+		slow += 1 if passed < 2 else 0
+		lc += 1 if bad > 0 else 0
+	t.ok(bad_seeds == 0, "a run through stub lanes inside one junction: invariant W every tick (%d of 6 seeds broke it)" % bad_seeds)
+	t.ok(lc == 0, "a run through stub lanes: invariants L and C every tick (%d of 6 seeds broke one)" % lc)
+	t.ok(slow == 0, "a run through stub lanes: every body passes in 40 s (%d of 6 seeds did not)" % slow)
+
+
+## (P2-1131) The ring's route reaches on past every lane after a path that may be too short to stand on (Junction
+## tail_short, read by traffic_space_ring.gd _extend), so last_path sees the next path of the run: a route that ends on
+## the first or the second stub of shape C is short, one that ends on the long exit after P2 is not; with the whole run
+## on the route a car's reservation of P1 runs through P2.
+func test_the_route_reaches_past_stub_lanes_to_the_next_path() -> void:
+	var lanes := stub_run()
+	var sp: RefCounted = Space.new(lanes)
+	var J: RefCounted = Junction.new(sp)
+	var car := SpaceTest._size("car", 1)
+	var b := {"hl": car[0], "hw": car[1]}
+	var look := 30.0
+	for r: Array in [[["F1", "P1", "S1"], true], [["F1", "P1", "S1", "S2"], true], [["F1", "P1", "S1", "S2", "P2", "E1"], false], [["F1"], false]]:
+		b.route = PackedStringArray(r[0])
+		t.ok(Junction.tail_short(lanes, b, look) == bool(r[1]), "route %s: tail short %s" % [r[0], r[1]])
+	t.ok(bool(sp.enter(1, PackedStringArray(["F1", "P1", "S1", "S2", "P2", "E1"]), 20.0, car[0], car[1]).ok), "a car on F1")
+	var k := 1
+	t.ok(J.last_path(sp.bodies[1], k) == 4, "the reservation of P1 runs through S1, S2 and P2 (last path index %d)" % J.last_path(sp.bodies[1], k))

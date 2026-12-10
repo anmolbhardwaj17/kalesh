@@ -321,9 +321,12 @@ func _end_u(b: Dictionary, k: int) -> float:
 ## holding nothing or waiting for its next path. The run goes on through
 ## - a path piece straight after it (a path baked as two pieces, no lane between; P2-1127, the CP soak seed 9: a
 ##   two-wheeler stood 22.4 s on jn249782337.0:1), and
-## - a path after a lane too short to hold the body with its gap before that path's safe line (short_exit of the lane
-##   to line_u raw; P2-1112, the CP soak: a car on jn10922054273.3 stood 22.7 s with its tail on that path, its front at
-##   the line of the next one across a 5 m lane).
+## - a path after one lane, or after several (up to BACK_N; P2-1131) that together lie inside the footprint after the
+##   path (ROOM_M), too short to hold the body with its gap before
+##   that path's safe line (short_exit of the stretch from the path's end to line_u raw; P2-1112, the CP soak: a car on
+##   jn10922054273.3 stood 22.7 s with its tail on that path, its front at the line of the next one across a 5 m lane;
+##   P2-1130, the frame: two stub lanes of 5.24 and 1.68 m inside one junction box, in a crossing stretch of its paths,
+##   so the safe line lies at their start and the body would wait inside the footprint).
 ## The ring's route never ends on a path and reaches past such a lane (traffic_space_ring.gd _extend, LOOK_M).
 func last_path(b: Dictionary, k: int) -> int:
 	var route: PackedStringArray = b.get("route", PackedStringArray())
@@ -332,11 +335,38 @@ func last_path(b: Dictionary, k: int) -> int:
 	while j >= 0:
 		if j + 1 < route.size() and is_path(lanes.piece(route[j + 1])):
 			j += 1
-		elif j + 2 < route.size() and is_path(lanes.piece(route[j + 2])) and short_exit(b, line_u(b, j + 2, true) - off[j + 1]):
-			j += 2
+			continue
+		# (P2-1131) the next path after any number of lane pieces (up to BACK_N, the safe line's reach): the frame run
+		# f:jf4962.1:0 -> stubs f:s1578.3:0 + f:s1579.3:0 -> f:jf4963.1:0 stood 36.9 s granted only its first path
+		var n := j + 1
+		while n < route.size() and n - j <= BACK_N and not is_path(lanes.piece(route[n])):
+			n += 1
+		# (only onto a path the route goes on after: one with no way on after it would leave the whole run waiting for
+		# an exit for good, the frame f:s1842.4:0 97.6 s; there the first path alone is granted as before. Several lanes
+		# only when together they lie inside the footprint after the path, ROOM_M: a stretch past it is a road between
+		# two junctions, f:s1887.4:0 + f:s1887.4:1 (24.9 m) to f:jf4853, and a run across it held 140 m all or nothing)
+		if n > j + 1 and n < route.size() - 1 and is_path(lanes.piece(route[n])) and (n == j + 2 or off[n] - off[j + 1] < ROOM_M) \
+				and short_exit(b, line_u(b, n, true) - off[j + 1]):
+			j = n
 		else:
 			break
 	return j
+
+
+## (P2-1131) True when the route of body record b ends in lane pieces after a path (one, or several together shorter
+## than ROOM_M) that, less `look_m`, cannot hold the body with its gap: the route must reach on to the next path so last_path can run the
+## reservation through it (traffic_space_ring.gd _extend; the frame stubs f:s1578.3:0 + f:s1579.3:0 between the paths
+## f:jf4962.1:0 and f:jf4963.1:0, where a route that looked one lane past a path ended on the second stub).
+static func tail_short(lanes_: RefCounted, b: Dictionary, look_m: float) -> bool:
+	var route: PackedStringArray = b.get("route", PackedStringArray())
+	var m := 0.0
+	var i := route.size() - 1
+	while i >= 1 and route.size() - 1 - i < BACK_N and not is_path(lanes_.piece(route[i])):
+		m += float(lanes_.piece(route[i]).get("length", 0.0))
+		i -= 1
+	# one lane as before (P2-1112), several only while they lie inside the footprint after the path (last_path)
+	return i < route.size() - 1 and i >= 0 and is_path(lanes_.piece(route[i])) and short_exit(b, m - look_m) \
+		and (i == route.size() - 2 or m < ROOM_M)
 
 
 ## True when a lane of this length cannot hold the body whole with the gap after it (the exit room of _end_u).

@@ -185,3 +185,26 @@ P2-1131 must show it on a made site before it removes or changes that rule.
    long C chains across approaches (f:s2067.2:3 with f:s1842.1:0, CP s2462.4 with s2463.5) and the two f:s2067 lanes
    zip each other by C; (b) a bus queued 15 s behind the player's vehicle takes no lane change (ITO seed 9 bus 20, frame
    seed 8 car 26); (c) traffic_ring_frame load time 7.5 s over the 3 s warn.
+
+## P2-1131: the class test before and after the fix
+
+The scratch test went into game/tests/test_traffic_safe_line.gd as `test_a_run_through_stub_lanes_inside_a_junction_keeps_w`
+(site `stub_run`). Before the fix (main at b83682fb2, `GODOT_TEST_ONLY=/test_traffic_safe_line`, load 2.8):
+
+```
+stub run seed 0 (car first): put true, W broken 291 ticks (first t 1.17 1 on S1 [1.70,5.24] vs P3 [17.89,24.36] crossing)
+stub run seed 1 (auto first): put true, W broken 290 ticks
+stub run seed 2 (two_wheeler first): put true, W broken 293 ticks
+stub run seed 3 (bus first): put true, W broken 0 ticks
+stub run seed 4 (car first): put true, W broken 271 ticks
+stub run seed 5 (auto first): put true, W broken 260 ticks
+FAIL test_traffic_safe_line test_a_run_through_stub_lanes_inside_a_junction_keeps_w (5 of 6 seeds broke it)
+```
+
+After (last_path across several lanes inside ROOM_M, Junction.tail_short in the ring's route look-ahead):
+
+```
+stub run seed 0..5: W broken 0 ticks, 0 ticks L or C broken, passed 2 of 2
+PASS test_traffic_safe_line test_a_run_through_stub_lanes_inside_a_junction_keeps_w (3 checks)
+PASS test_traffic_safe_line test_the_route_reaches_past_stub_lanes_to_the_next_path (6 checks)
+```
