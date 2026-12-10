@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-10T20:21:15.200Z",
+  "updated": "2026-12-10T20:21:18.667Z",
   "phases": [
     {
       "id": "P0",
@@ -40418,10 +40418,10 @@
       "id": "P2-1133",
       "phase": "P2",
       "title": "A ring body is never let onto a lane chain with no way on, and one held at a road's end in sight gives way within 20 s",
-      "desc": "Root cause P2-1130 (harness/reports/rootcause/P2-1112_queues.md, finding 2). At ITO car 106 took s1863.1:0 into s1864.1:0, whose chain ends five lanes later at s4595.1:0 (no next lane inside the pilot); the ring's next_of looks only 4 lanes ahead and a stuck body in sight is never taken out, so it stood 50 s and blocked s1863.2:0 (traffic_ring_ito, space on: a two-wheeler 32.7 s on s6123.1:1). Fix in the live ring's route choice and its stuck rule only; no new rule in traffic_guard, traffic_way or traffic_sweep (RP-192). Never edits the golden corridor.",
+      "desc": "Root cause P2-1130 (harness/reports/rootcause/P2-1112_queues.md, finding 2). At ITO car 106 took s1863.1:0 into s1864.1:0, whose chain ends five lanes later at s4595.1:0 (no next lane inside the pilot); the ring's next_of looks only 4 lanes ahead and a stuck body in sight is never taken out, so it stood 50 s and blocked s1863.2:0 (traffic_ring_ito, space on: a two-wheeler 32.7 s on s6123.1:1). Fix in the live ring's route choice and its stuck rule only; no new rule in traffic_guard, traffic_way or traffic_sweep (RP-192). Never edits the golden corridor.  REPLAN 2026-12-11: world lane, before the flip P2-1132; runs after P2-1131 merged (its route look-ahead past stub lanes is on main then); use the scenario traffic_ring_ito_space.",
       "accept": [
         "next_of never picks a piece whose chain ends within the ring's route horizon, shown by a test on a made dead end five pieces deep that fails on today's code",
-        "A body held at a road's end in sight gives way within 20 s (rerouted at its line, or taken out once out of sight); traffic_ring_ito with --traffic-space=on shows no body standing 20 s in view at the s1863 site",
+        "A body held at a road's end in sight gives way within 20 s (rerouted at its line, or taken out once out of sight); traffic_ring_ito_space runs once (--jobs 1, real inputs) with no body standing 20 s in view at the s1863 site",
         "The lane graph check names s4595.1:0 (a trunk lane with no next inside the pilot) or the bake rule that cut it",
         "typecheck and npm run check:merge are green on the final tree (the summary line is in the report)",
         "A scenario or test that fails before the fix and passes after it is named, and both outputs are in the report",
