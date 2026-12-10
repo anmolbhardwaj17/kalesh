@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-10T12:55:12.144Z",
+  "updated": "2026-12-10T13:05:26.542Z",
   "phases": [
     {
       "id": "P0",
@@ -39689,7 +39689,7 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-12-10T00:38:25.347Z",
@@ -39697,7 +39697,10 @@
       "lane": "world",
       "look": false,
       "order": 70,
-      "started": "2026-12-10T12:47:40.549Z"
+      "started": "2026-12-10T12:47:40.549Z",
+      "done": "2026-12-10T13:05:26.528Z",
+      "summary": "Wait-for graph (traffic_waits.gd): one blocker edge per stopped body from the ledger's refusals, chains followed in linear time, classes moving queue, queued behind foreign, at a gate, in a loop, no blocker; a loop's last arrival drops its claim and request and takes a free way on, else after 5 s is taken out out of sight or counted a dead lock in sight; audit.space counts. Gridlock of 14 cars round 4 junctions: loop found the tick it forms (2.13 s), broken at once with a free exit or taken out at 5.0 s out of sight, 1 dead lock in sight; 0 L or C breaks. Queue behind a parked car: all queued behind foreign, 0 dead locks; noBlocker counted with ids; 589 us for 56 cars in one loop. Pure, not wired into play. check:merge green on 1579d934b, 0 console errors.",
+      "commit": "1579d934b"
     },
     {
       "id": "P2-1110",
