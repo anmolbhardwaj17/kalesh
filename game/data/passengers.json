@@ -1,0 +1,27 @@
+{
+  "_doc": "P2-1074 (GAMEPLAY_TRACK.md GP-11): passenger groups a mission names in an actor {kind: passengers, group}. Each person: who (speaker id), row (a crowd body row of game/data/people/bodies.json, drawn read only), look (looks.json look id), band (adult or kid: the look draw's age), height (m). lines: reaction lines by event (near: a near miss, crash: a bump or a crash), each {set, ids} of game/data/lines; one plays per reaction, in turn. The seats are the rear bench of the drawn auto (passenger_model.gd AUTO_SEATS, read from the model) until the vehicle data carries seat points.",
+  "groups": {
+    "family": {
+      "_note": "M01's family (STORY.md Act 1): the father, the mother and Bunty, bound for New Delhi station.",
+      "people": [
+        {"who": "father", "row": "mh_male_middle_o3m", "look": "shirt_out", "band": "adult", "height": 1.7},
+        {"who": "mother", "row": "mh_female_middle_o9f", "look": "kurta_set", "band": "adult", "height": 1.56},
+        {"who": "bunty", "row": "mh_kid_boy_o8m", "look": "kurta_pyjama", "band": "kid", "height": 1.24}
+      ],
+      "lines": {
+        "near": {"set": "M01", "ids": ["m01_230", "m01_110"]},
+        "crash": {"set": "M01", "ids": ["m01_910"]}
+      }
+    },
+    "single": {
+      "_note": "A test fare of one (PSG1, the node count drill).",
+      "people": [
+        {"who": "father", "row": "mh_male_middle_o3m", "look": "shirt_out", "band": "adult", "height": 1.7}
+      ],
+      "lines": {
+        "near": {"set": "M01", "ids": ["m01_230"]},
+        "crash": {"set": "M01", "ids": ["m01_910"]}
+      }
+    }
+  }
+}
