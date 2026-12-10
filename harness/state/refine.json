@@ -1432,6 +1432,102 @@
       "what": "175 us per ask at load 4.1; judge in the window",
       "from": "P2-1108",
       "state": "open"
+    },
+    {
+      "id": "R-118",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "vehicles",
+      "class": "",
+      "sev": "car",
+      "where": "auto driver seat",
+      "what": "in the seated passenger shot the auto's driver seat looks empty while the mission runs; check the player is drawn in the seat when driving",
+      "from": "P2-1074",
+      "state": "open"
+    },
+    {
+      "id": "R-119",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "passengers",
+      "class": "",
+      "sev": "3m",
+      "where": "auto rear bench",
+      "what": "closed rear canopy hides riders from the side; seat points live in passenger_model.gd AUTO_SEATS until the vehicle data has them",
+      "from": "P2-1074",
+      "state": "open"
+    },
+    {
+      "id": "R-120",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "passengers",
+      "class": "",
+      "sev": "10m",
+      "where": "drop and hail",
+      "what": "people walk in straight lines through bollards and kerb barriers; no avoidance",
+      "from": "P2-1074",
+      "state": "open"
+    },
+    {
+      "id": "R-121",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "passengers",
+      "class": "",
+      "sev": "10m",
+      "where": "thrown",
+      "what": "riders thrown out just stand beside the auto; no fall or tumble",
+      "from": "P2-1074",
+      "state": "open"
+    },
+    {
+      "id": "R-122",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "passengers",
+      "class": "",
+      "sev": "check",
+      "where": "near miss",
+      "what": "people on foot are not counted for near misses",
+      "from": "P2-1074",
+      "state": "open"
+    },
+    {
+      "id": "R-123",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "traffic",
+      "class": "",
+      "sev": "perf",
+      "where": "traffic_waits.gd via Space.blocker",
+      "what": "about 10 us per stopped car, mostly scanning a piece's spans from its start; search from the body's own span",
+      "from": "P2-1109",
+      "state": "open"
+    },
+    {
+      "id": "R-124",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "traffic",
+      "class": "",
+      "sev": "check",
+      "where": "traffic_waits.gd NEAR_M",
+      "what": "a stopped car with nothing within 6 m counts noBlocker far; check 6 m against real ring stops when wired in",
+      "from": "P2-1109",
+      "state": "open"
+    },
+    {
+      "id": "R-125",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "traffic",
+      "class": "",
+      "sev": "check",
+      "where": "traffic_waits.gd stuck take out",
+      "what": "behind a foreign body cars go one at a time as the queue moves up and their 20 s restarts; check against the soak once wired",
+      "from": "P2-1109",
+      "state": "open"
     }
   ],
   "notes": [

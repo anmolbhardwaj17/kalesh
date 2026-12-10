@@ -16,6 +16,9 @@
 ##    area: {block, x, z, r} (optional: the mission area; the fail left_area holds outside it, P2-1066),
 ##    actors: [{id, kind: vehicle, vehicle: car | auto | scooter | patrol_car, at: {block, x, z, h (compass degrees)}}]
 ##            (optional: mission vehicles the runner spawns at the start and puts back on a retry, P2-1066),
+##            or {id, kind: passengers, group (game/data/passengers.json), at: {block, x, z, h (the way they face)},
+##            drop: {block, x, z}} (P2-1074: people who hail, board, ride and get off; objectives board and drop_off
+##            name them in `actor`; the fail passenger_thrown holds once they were thrown out),
 ##    rewards: {money: {<lead>: rupees}, flag, place (district code)},
 ##    score: {kind: time, medals: {gold, silver, bronze} (seconds, gold the fastest)}}
 ##
@@ -47,7 +50,7 @@ const MAX_GAP_S := 90.0
 const KEY_RE := "^[a-z][a-z0-9_.]*$"
 const MEDALS: Array[String] = ["gold", "silver", "bronze"]
 const LEFT_AREA := "left_area"
-const ACTOR_KINDS: Array[String] = ["vehicle"]
+const ACTOR_KINDS: Array[String] = ["vehicle", "passengers"]
 const ACTOR_VEHICLES: Array[String] = ["car", "auto", "scooter", "patrol_car"]
 
 static var _key := RegEx.create_from_string(KEY_RE)
@@ -243,6 +246,11 @@ static func _check_actors(a: Variant, out: Array[Dictionary]) -> void:
 		seen[str(x.id)] = true
 		if not (str(x.get("kind", "")) in ACTOR_KINDS):
 			out.append(_r("actors", "actor %s: kind must be one of %s" % [x.id, ACTOR_KINDS]))
+		elif str(x.kind) == "passengers":
+			if not (x.get("group") is String) or str(x.group) == "":
+				out.append(_r("actors", "actor %s: passengers need a group of game/data/passengers.json" % x.id))
+			if not is_place(x.get("drop"), false):
+				out.append(_r("actors", "actor %s: passengers need a drop place {block, x, z}" % x.id))
 		elif not (str(x.get("vehicle", "")) in ACTOR_VEHICLES):
 			out.append(_r("actors", "actor %s: vehicle must be one of %s" % [x.id, ACTOR_VEHICLES]))
 		if not is_place(x.get("at"), false):

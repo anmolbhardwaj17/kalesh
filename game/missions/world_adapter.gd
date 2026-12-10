@@ -15,6 +15,10 @@ extends RefCounted
 
 const Vehicle := preload("res://vehicles/vehicle.gd")
 const SpawnPins := preload("res://world/spawn_pins.gd")
+const PassengerModel := preload("res://missions/actors/passenger_model.gd")
+## The passenger group node loads with the first group (it preloads the crowd body code: kept off the boot).
+const PASSENGER := "res://missions/actors/passenger.gd"
+const PASSENGER_DATA := "res://data/passengers.json"
 const OWNED := "mission_owned"
 
 var tree: SceneTree
@@ -121,14 +125,62 @@ func vehicle_health() -> float:
 	return maxf(0.0, float(v.get("health")))
 
 
-## Actor objectives (board, drop_off, escape, lose, talk) come with their actors in later tasks: not done yet.
-func check(_kind: String, _o: Dictionary) -> bool:
+## Actor objectives (P2-1074): board is done when every person of the objective's passengers (`actor`, else every
+## group) sits in the auto; drop_off (the core asks only once the auto stopped in its marker) tells the group it is at
+## the drop and is done once all of them are out of the auto (they walk away by themselves). escape, lose and talk
+## come with their actors in later tasks: not done yet.
+func check(kind: String, o: Dictionary) -> bool:
+	var gs := _groups_of(o)
+	if gs.is_empty():
+		return false
+	match kind:
+		"board":
+			return gs.all(func(g: Node) -> bool: return g.model.all_seated())
+		"drop_off":
+			for g: Node in gs:
+				g.model.at_drop = true
+			return gs.all(func(g: Node) -> bool: return g.model.all_off())
 	return false
 
 
-## Fail conditions beyond the core's own (timer, vehicle_wrecked, left_area): none holds yet.
-func failing(_when: String, _o: Dictionary) -> bool:
+## Fail conditions beyond the core's own (timer, vehicle_wrecked, left_area): passenger_thrown (P2-1074, M01's 'the
+## family is thrown out') holds once a passenger group of the mission was thrown out of the auto.
+func failing(when: String, _o: Dictionary) -> bool:
+	if when == "passenger_thrown":
+		for id: String in actors:
+			var n: Variant = actors[id]
+			if n is Node and is_instance_valid(n) and (n as Node).is_in_group("mission_passengers") and n.model.state == "thrown":
+				return true
 	return false
+
+
+## The passenger groups an objective names (`actor`), else all of the mission's.
+func _groups_of(o: Dictionary) -> Array:
+	var out := []
+	var want := str(o.get("actor", ""))
+	for id: String in actors:
+		var n: Variant = actors[id]
+		if n is Node and is_instance_valid(n) and (n as Node).is_in_group("mission_passengers") and (want == "" or want == id):
+			out.append(n)
+	return out
+
+
+## The passenger groups of the running mission, info() each (state().mission.passengers).
+func passenger_info() -> Array:
+	var out := []
+	for id: String in actors:
+		var n: Variant = actors[id]
+		if n is Node and is_instance_valid(n) and (n as Node).is_in_group("mission_passengers"):
+			out.append(n.info())
+	return out
+
+
+## game/data/passengers.json groups ({} when missing).
+static func passenger_groups() -> Dictionary:
+	var j := JSON.new()
+	if not FileAccess.file_exists(PASSENGER_DATA) or j.parse(FileAccess.get_file_as_string(PASSENGER_DATA)) != OK or not (j.data is Dictionary):
+		return {}
+	return (j.data as Dictionary).get("groups", {})
 
 
 # ---------------------------------------------------------------- actors
@@ -138,7 +190,7 @@ func failing(_when: String, _o: Dictionary) -> bool:
 func spawn_actors(list: Array) -> int:
 	clear_actors()
 	for a: Variant in list:
-		if a is Dictionary and str(a.get("kind", "")) == "vehicle":
+		if a is Dictionary and str(a.get("kind", "")) in ["vehicle", "passengers"]:
 			_actor_data[str(a.id)] = a
 			_spawn_actor(a)
 	return actors.size()
@@ -148,7 +200,11 @@ func clear_actors() -> void:
 	for id: String in actors:
 		var n: Variant = actors[id]
 		if n is Node and is_instance_valid(n):
-			(n as Node).queue_free()
+			# passengers walking away from the drop finish their walk and go by themselves
+			if (n as Node).has_method("release"):
+				n.release()
+			else:
+				(n as Node).queue_free()
 	actors.clear()
 	_actor_data.clear()
 
@@ -163,6 +219,8 @@ func owned_nodes() -> int:
 
 
 func _spawn_actor(a: Dictionary) -> Node3D:
+	if str(a.get("kind", "")) == "passengers":
+		return _spawn_passengers(a)
 	var scene := tree.current_scene
 	var at: Dictionary = a.at
 	var w: Variant = to_world(at)
@@ -184,6 +242,24 @@ func _spawn_actor(a: Dictionary) -> Node3D:
 	(parent if parent != null else scene).add_child(v)
 	actors[str(a.id)] = v
 	return v
+
+
+## A passenger group (passenger.gd) at its hail place, bound for its drop.
+func _spawn_passengers(a: Dictionary) -> Node3D:
+	var scene := tree.current_scene
+	var g: Variant = passenger_groups().get(str(a.get("group", "")))
+	var w: Variant = to_world(a.at)
+	var dw: Variant = to_world(a.drop) if a.get("drop") is Dictionary else null
+	if scene == null or not (g is Dictionary) or w == null:
+		return null
+	var y := player_pos().y
+	y = y if is_finite(y) else 0.0
+	var n: Node3D = (load(PASSENGER) as GDScript).new()
+	n.setup(str(a.id), str(a.group), g, Vector3(w.x, y, w.y), deg_to_rad(float(a.at.get("h", 0.0))),
+		Vector3(dw.x, y, dw.y) if dw != null else Vector3(w.x, y, w.y))
+	scene.add_child(n)
+	actors[str(a.id)] = n
+	return n
 
 
 # ---------------------------------------------------------------- checkpoints
@@ -212,7 +288,7 @@ func snapshot() -> Dictionary:
 	for id: String in actors:
 		var n: Variant = actors[id]
 		if n is Node3D and is_instance_valid(n):
-			acts[id] = _pose(n)
+			acts[id] = n.snapshot() if (n as Node).is_in_group("mission_passengers") else _pose(n)
 	s["actors"] = acts
 	return s
 
@@ -242,7 +318,10 @@ func restore(s: Dictionary) -> void:
 			n = _spawn_actor(_actor_data[id])
 			if n == null:
 				continue
-		_put_back(n, acts[id])
+		if (n as Node).is_in_group("mission_passengers"):
+			n.restore(acts[id])
+		else:
+			_put_back(n, acts[id])
 
 
 ## A vehicle back at a pose, stopped, with its health (vehicle_core place(): the game's own staging).

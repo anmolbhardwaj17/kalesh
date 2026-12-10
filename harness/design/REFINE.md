@@ -2,7 +2,7 @@
 
 Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows: 117 (open 111, closed 6). Open by sev: car 17, 10m 32, 3m 10, perf 15, check 37.
+Rows: 125 (open 119, closed 6). Open by sev: car 18, 10m 34, 3m 11, perf 16, check 40.
 
 ## How to use it
 
@@ -19,11 +19,12 @@ None: no system has 2 open rows of one class.
 
 ## Open rows by system
 
+- traffic: 19 (car 1, 10m 2, 3m 1, perf 6, check 9)
 - hud: 18 (car 1, 10m 10, 3m 2, check 5)
-- traffic: 16 (car 1, 10m 2, 3m 1, perf 5, check 7)
 - map screen: 8 (10m 6, check 2)
 - missions: 7 (10m 2, check 5)
 - harness: 5 (check 5)
+- passengers: 4 (10m 2, 3m 1, check 1)
 - backdrop band: 3 (car 2, perf 1)
 - boot: 3 (perf 2, check 1)
 - gps: 3 (car 2, perf 1)
@@ -35,6 +36,7 @@ None: no system has 2 open rows of one class.
 - golden traffic: 2 (perf 1, check 1)
 - HUD look pass: 2 (10m 2)
 - traffic ring: 2 (car 1, perf 1)
+- vehicles: 2 (car 1, check 1)
 - cards: 1 (car 1)
 - CP kit: 1 (10m 1)
 - debug: 1 (check 1)
@@ -61,12 +63,11 @@ None: no system has 2 open rows of one class.
 - skyline marks: 1 (car 1)
 - skyline rim: 1 (car 1)
 - streaming: 1 (perf 1)
-- vehicles: 1 (check 1)
 - wanted HUD: 1 (10m 1)
 - wires (Blender): 1 (10m 1)
 - Yamuna: 1 (10m 1)
 
-## Open rows (111)
+## Open rows (119)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
@@ -181,6 +182,14 @@ None: no system has 2 open rows of one class.
 | R-115 | 12-10 | self | traffic | - | check | test_traffic_junction made site | no oncoming or steep crossing inside a real junction cluster; add one when P2-961 wires the gates | P2-1107 |
 | R-116 | 12-10 | self | traffic | - | 10m | lane change curve (traffic_habits.gd) | a bus nose swings about 2 m past the new lane, over the far lane or the road edge; a gentler curve for long bodies | P2-1108 |
 | R-117 | 12-10 | self | traffic | - | perf | traffic_shift.gd ask | 175 us per ask at load 4.1; judge in the window | P2-1108 |
+| R-118 | 12-10 | self | vehicles | - | car | auto driver seat | in the seated passenger shot the auto's driver seat looks empty while the mission runs; check the player is drawn in the seat when driving | P2-1074 |
+| R-119 | 12-10 | self | passengers | - | 3m | auto rear bench | closed rear canopy hides riders from the side; seat points live in passenger_model.gd AUTO_SEATS until the vehicle data has them | P2-1074 |
+| R-120 | 12-10 | self | passengers | - | 10m | drop and hail | people walk in straight lines through bollards and kerb barriers; no avoidance | P2-1074 |
+| R-121 | 12-10 | self | passengers | - | 10m | thrown | riders thrown out just stand beside the auto; no fall or tumble | P2-1074 |
+| R-122 | 12-10 | self | passengers | - | check | near miss | people on foot are not counted for near misses | P2-1074 |
+| R-123 | 12-10 | self | traffic | - | perf | traffic_waits.gd via Space.blocker | about 10 us per stopped car, mostly scanning a piece's spans from its start; search from the body's own span | P2-1109 |
+| R-124 | 12-10 | self | traffic | - | check | traffic_waits.gd NEAR_M | a stopped car with nothing within 6 m counts noBlocker far; check 6 m against real ring stops when wired in | P2-1109 |
+| R-125 | 12-10 | self | traffic | - | check | traffic_waits.gd stuck take out | behind a foreign body cars go one at a time as the queue moves up and their 20 s restarts; check against the soak once wired | P2-1109 |
 
 ## Closed rows (6)
 

@@ -160,3 +160,13 @@ marker_name_hint,"Type a name, Enter to place"
 marker_place,Place
 marker_remove,Remove
 marker_route_set,Route set
+mission_psg0,Passenger test ride
+goal_psg0_pick,Pick up the family on the left kerb
+goal_psg0_drop,Take the family to the drop
+mission_psg1,Passenger drill
+goal_psg1_pick,Pick up the fare on the left kerb
+goal_psg1_drop,Drop the fare
+goal_psg1_on,Drive on to the drop zone
+fail_psg_wrecked,The auto is wrecked
+fail_psg_thrown,The passengers were thrown out
+fail_psg_left,You left the area

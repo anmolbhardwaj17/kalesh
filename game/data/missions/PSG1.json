@@ -1,0 +1,26 @@
+{
+  "id": "PSG1",
+  "_note": "P2-1074 (GAMEPLAY_TRACK.md GP-11): the passenger drill. From the M01 auto stand a fare of one waits on the east kerb about 26 m south; the drop is 40 m on. After the drop the mission runs on to DRV0's drop zone, so the pause panel's Restart puts the auto and the fare back for the next ride (the node count drill). A parked car (actor crash_car) stands in the auto's lane about 85 m from the stand: driven into at speed with the fare aboard it throws the fare out (passenger:thrown, the fail). Not a story milestone.",
+  "lead": "driver",
+  "name": "mission_psg1",
+  "giver": {"kind": "phone", "who": "test"},
+  "start": {"pin": "pd01_auto_stand", "vehicle": "auto", "hour": 15.0},
+  "area": {"block": "centre", "x": 735, "z": -4500, "r": 600},
+  "actors": [
+    {"id": "fare", "kind": "passengers", "group": "single", "at": {"block": "centre", "x": 708.4, "z": -4625.0, "h": 277},
+     "drop": {"block": "centre", "x": 704.0, "z": -4585.0}},
+    {"id": "crash_car", "kind": "vehicle", "vehicle": "car", "at": {"block": "centre", "x": 703.7, "z": -4540.0, "h": 187}}
+  ],
+  "objectives": [
+    {"id": "pick", "kind": "board", "actor": "fare", "goal": "goal_psg1_pick", "marker": {"block": "centre", "x": 708.4, "z": -4625.0, "r": 6},
+     "expected_s": 20, "fails": [{"when": "vehicle_wrecked", "reason": "fail_psg_wrecked"}]},
+    {"id": "drop", "kind": "drop_off", "actor": "fare", "goal": "goal_psg1_drop", "marker": {"block": "centre", "x": 704.0, "z": -4585.0, "r": 10},
+     "mode": "vehicle", "expected_s": 20, "fails": [{"when": "vehicle_wrecked", "reason": "fail_psg_wrecked"}, {"when": "passenger_thrown", "reason": "fail_psg_thrown"}]},
+    {"id": "on", "kind": "stop_at", "goal": "goal_psg1_on", "marker": {"block": "centre", "x": 768.4, "z": -4377.2, "r": 12},
+     "expected_s": 40, "fails": [{"when": "vehicle_wrecked", "reason": "fail_psg_wrecked"}]}
+  ],
+  "checkpoints": [{"id": "cp_on", "at": "on"}],
+  "fails": [{"when": "left_area", "reason": "fail_psg_left"}],
+  "rewards": {"money": {"driver": 60}, "flag": "psg1_done"},
+  "score": {"kind": "time", "medals": {"gold": 60, "silver": 80, "bronze": 110}}
+}
