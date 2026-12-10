@@ -3655,3 +3655,8 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-11 02:29 refine R-103 closed by P2-1121: gp_compass shots: no strip, kit look; giver bearing within 0.001 degrees
 - 2026-12-11 02:30 refine R-104 closed by P2-1121: gp_compass shots: no strip, kit look; giver bearing within 0.001 degrees
 - 2026-12-11 02:30 [P2-1122] start (attempt 1): Wanted stars and police knowledge chips top right, like GTA VI
+- 2026-12-11 02:51 [P2-1122] done: Wanted stars and police knowledge chips top right like GTA VI, on the interface the wanted system will call (Hud.set_wanted; driven by hud('demo', {wanted}) until it exists). 5 own stars, filled white and dim grey at 35 percent, each on the kit caption halo, blink while searching (0.5 s), reduced motion pulse; level 0 hides the group; dark red chips with white icons for what police know. Top right stack overlaps 0 px with everything on, money in the top third (R-092). Reader row fixed (dim star contrast 1.33 to 1.75). gp_hud_wanted and _night ok, test_hud_wanted 7 of 7, check:merge OK 6abc952a0.
+- 2026-12-11 02:51 refine R-173 added from P2-1122 [car] hud: the money still draws on the old grey panel beside the panel-free stars
+- 2026-12-11 02:51 refine R-174 added from P2-1122 [10m] hud: large gap between the chips and the money (the empty reserved weapon slot)
+- 2026-12-11 02:51 refine R-175 added from P2-1122 [10m] hud: chips are a brighter red than the reference's muted red
+- 2026-12-11 02:51 refine R-176 added from P2-1122 [10m] hud: star gap a little tighter than the reference

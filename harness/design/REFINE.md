@@ -2,7 +2,7 @@
 
 Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows: 172 (open 156, closed 16). Open by sev: car 27, 10m 45, 3m 13, perf 19, check 52.
+Rows: 176 (open 160, closed 16). Open by sev: car 28, 10m 48, 3m 13, perf 19, check 52.
 
 ## How to use it
 
@@ -20,7 +20,7 @@ None: no system has 2 open rows of one class.
 ## Open rows by system
 
 - traffic: 31 (car 5, 10m 2, 3m 1, perf 8, check 15)
-- hud: 24 (car 1, 10m 17, 3m 1, check 5)
+- hud: 28 (car 2, 10m 20, 3m 1, check 5)
 - missions: 12 (car 1, 10m 5, 3m 1, check 5)
 - map screen: 8 (10m 6, check 2)
 - minimap: 6 (car 3, 10m 2, 3m 1)
@@ -74,7 +74,7 @@ None: no system has 2 open rows of one class.
 - world/ai: 1 (check 1)
 - Yamuna: 1 (10m 1)
 
-## Open rows (156)
+## Open rows (160)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
@@ -234,6 +234,10 @@ None: no system has 2 open rows of one class.
 | R-170 | 12-10 | self | hud | - | 10m | compass | night letters read a little brighter than the day ones | P2-1121 |
 | R-171 | 12-10 | self | hud | - | 10m | compass | two discs clamped at an end: a lower disc's icon can sit on top of the target's disc | P2-1121 |
 | R-172 | 12-10 | self | hud | - | 10m | compass | the letters sit on the marker row; in the reference they sit slightly under the disc | P2-1121 |
+| R-173 | 12-10 | self | hud | - | car | top right | the money still draws on the old grey panel beside the panel-free stars | P2-1122 |
+| R-174 | 12-10 | self | hud | - | 10m | top right | large gap between the chips and the money (the empty reserved weapon slot) | P2-1122 |
+| R-175 | 12-10 | self | hud | - | 10m | wanted | chips are a brighter red than the reference's muted red | P2-1122 |
+| R-176 | 12-10 | self | hud | - | 10m | wanted | star gap a little tighter than the reference | P2-1122 |
 
 ## Closed rows (16)
 
