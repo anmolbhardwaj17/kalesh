@@ -2,7 +2,7 @@
 // (spawn pin pd01_auto_stand) on the golden street, 1920x1080. Real inputs drive and walk; the demo hook hud('demo')
 // feeds a goal, a money change, a phone text card and a hit (display only), hud('say') a line as a giver would.
 // 1. Driving: the goal shows top centre, then the tracker top left with the vitals under it (the hit), the text card
-//    and the money under it top right, the minimap alone bottom left, the speed bottom right (shot
+//    under the money top right (P2-1122), the minimap alone bottom left, the speed bottom right (shot
 //    gp_hud_corners_drive). The reserved slots (compass top centre, wanted and weapon top right, hints bottom right)
 //    sit in their corners, empty.
 // 2. On foot by the auto (F), the entry prompt on the auto; a line plays: the subtitle sits bottom centre, its bottom
@@ -68,7 +68,10 @@ corners(h, { objective: 'top_left', vitals: 'top_left', compass: 'top_centre', w
 const G = h.groups;
 if (!(G.vitals.rect[1] >= G.objective.rect[1] + G.objective.rect[3])) problems.push(`the vitals are not under the tracker (${G.vitals.rect}, ${G.objective.rect})`);
 if (!(G.notifications.rect[1] >= G.weapon.rect[1] + G.weapon.rect[3])) problems.push(`the text card is not under the weapon slot (${G.notifications.rect})`);
-if (!(G.money.rect[1] >= G.notifications.rect[1] + G.notifications.rect[3])) problems.push(`the money is not under the text card (${G.money.rect}, ${G.notifications.rect})`);
+// P2-1122: the money sits under the weapon slot and the text card under the money (a long text never pushes the money
+// out of the top third, R-092)
+if (!(G.money.rect[1] >= G.weapon.rect[1] + G.weapon.rect[3])) problems.push(`the money is not under the weapon slot (${G.money.rect}, ${G.weapon.rect})`);
+if (!(G.notifications.rect[1] >= G.money.rect[1] + G.money.rect[3])) problems.push(`the text card is not under the money (${G.notifications.rect}, ${G.money.rect})`);
 if (!(G.hints.rect[1] + G.hints.rect[3] <= G.speed.rect[1])) problems.push(`the hint slot is not above the speed (${G.hints.rect}, ${G.speed.rect})`);
 const bl = Object.entries(G).filter(([n, g]) => g.visible && g.at === 'bottom_left').map(([n]) => n);
 if (bl.join() !== 'minimap') problems.push(`bottom left holds ${bl.join(', ')} (want the minimap alone)`);
