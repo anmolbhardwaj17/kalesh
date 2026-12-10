@@ -84,6 +84,7 @@ From the capability list in `GAME.md`. LATER there means after the first release
 | The full monsoon event | Later inside the plan (GAME.md: monsoon state RELEASE, Act 2 and Act 4) | One more state on the block data | Decision 11 | Flood points as data, the flooded underpasses with Act 2, the basti flood with Act 4. The grey test toggle was cut (P2-197 skipped) | P2-210, P7-013, P11-010 |
 | Mission beats, fails and checks for Acts 2 to 5 (M11 to M67) | Waiting | Written when each act's phase is planned | Planner rule | Each act's planning | P9 to P13 |
 | Story and cast sections of STORY.md | Waiting | Still a template beyond the approved seed | Content writer | Before dialogue work | P4-002 and later |
+| Traffic zones (golden pd01 and pd02) on the traffic space ledger | Held (2026-12-10, RP-192) | The ledger (harness/design/TRAFFIC_FOUNDATION.md) replaces the live ring's separation rules first; the zones carry the golden street's traffic, signals and Delhi red habits, and the golden corridor is not edited before its sign off | Planner, 2026-12-10, on the owner's "our foundation should be good" | The golden street sign off (after P2-863), with P2-1113 done; then one task moves the zones and judges golden_pd01_life counts unchanged | none yet (after P2-1113) |
 
 ### Look, assets, vehicles, people, audio
 
