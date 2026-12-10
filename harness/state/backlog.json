@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-10T15:10:38.134Z",
+  "updated": "2026-12-10T15:10:41.462Z",
   "phases": [
     {
       "id": "P0",
@@ -38756,7 +38756,7 @@
       "type": "mission",
       "lane": "gameplay",
       "look": false,
-      "order": 90,
+      "order": 10,
       "started": "2026-12-10T13:45:20.999Z"
     },
     {
@@ -38789,7 +38789,7 @@
       "type": "mission",
       "lane": "gameplay",
       "look": false,
-      "order": 100
+      "order": 130
     },
     {
       "id": "P2-1078",
@@ -39875,7 +39875,8 @@
       "created": "2026-12-10T15:09:48.477Z",
       "type": "content",
       "lane": "gameplay",
-      "look": false
+      "look": false,
+      "order": 20
     },
     {
       "id": "P2-1116",
@@ -39903,7 +39904,8 @@
       "model": "opus",
       "type": "system",
       "lane": "gameplay",
-      "look": false
+      "look": false,
+      "order": 30
     },
     {
       "id": "P2-1117",
@@ -39932,7 +39934,8 @@
       "model": "opus",
       "type": "system",
       "lane": "gameplay",
-      "look": false
+      "look": false,
+      "order": 40
     },
     {
       "id": "P2-1118",
@@ -39960,7 +39963,8 @@
       "model": "opus",
       "type": "system",
       "lane": "gameplay",
-      "look": false
+      "look": false,
+      "order": 50
     },
     {
       "id": "P2-1119",
@@ -39988,7 +39992,8 @@
       "model": "opus",
       "type": "system",
       "lane": "gameplay",
-      "look": false
+      "look": false,
+      "order": 60
     },
     {
       "id": "P2-1120",
@@ -40016,7 +40021,8 @@
       "model": "opus",
       "type": "system",
       "lane": "gameplay",
-      "look": false
+      "look": false,
+      "order": 70
     },
     {
       "id": "P2-1121",
@@ -40044,7 +40050,8 @@
       "model": "opus",
       "type": "system",
       "lane": "gameplay",
-      "look": false
+      "look": false,
+      "order": 80
     },
     {
       "id": "P2-1122",
@@ -40072,7 +40079,8 @@
       "model": "opus",
       "type": "system",
       "lane": "gameplay",
-      "look": false
+      "look": false,
+      "order": 90
     },
     {
       "id": "P2-1123",
@@ -40101,7 +40109,8 @@
       "model": "opus",
       "type": "system",
       "lane": "gameplay",
-      "look": false
+      "look": false,
+      "order": 100
     },
     {
       "id": "P2-1124",
@@ -40129,7 +40138,8 @@
       "model": "opus",
       "type": "system",
       "lane": "gameplay",
-      "look": false
+      "look": false,
+      "order": 110
     },
     {
       "id": "P2-1125",
@@ -40164,7 +40174,8 @@
       "model": "opus",
       "type": "system",
       "lane": "gameplay",
-      "look": false
+      "look": false,
+      "order": 120
     }
   ]
 }
