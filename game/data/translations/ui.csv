@@ -178,3 +178,8 @@ fail_chs_wrecked,The auto is wrecked
 fail_chs_left,You left the area
 mission_chs1,Police jeep cameo test
 goal_chs1_drive,"Drive on, the police are behind you"
+prompt_talk_to,Talk to %s
+prompt_get_in,Get in %s
+prompt_get_out,Get out
+prompt_pick_up,Pick up %s
+prompt_open,Open %s
