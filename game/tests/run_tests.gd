@@ -135,6 +135,7 @@ const SUITES := [
 	"res://tests/test_hud_motion.gd",
 	"res://tests/test_hud_compass.gd",
 	"res://tests/test_hud_hints.gd",
+	"res://tests/test_hud_style.gd",
 	"res://tests/test_minimap.gd",
 	"res://tests/test_cards.gd",
 	"res://tests/test_map_screen.gd",

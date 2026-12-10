@@ -26,7 +26,13 @@
 ##   hud('givers')          the mission givers (game/missions/givers.gd info(), P2-1073): lead, offers, markers, the
 ##                          givers in the scene, the ring the player is in, the talk, the phone queue and its card,
 ##                          the minimap's giver markers; read only (E and Y are real keys through input/fly('key'))
+##   hud('style', opts)     the HUD look kit (game/ui/hud/hud_style.gd info() at the game hour, P2-1116): fonts, icons,
+##                          the panel tint; opts {sheet: true | false} shows or removes the kit sheet (every text style
+##                          and icon in its HUD place over the street, game/debug/hud_style_sheet.gd), display only
 extends Node
+
+const HudStyle := preload("res://ui/hud/hud_style.gd")
+const HudStyleSheet := preload("res://debug/hud_style_sheet.gd")
 
 
 func hook(method: String, a: Array) -> Dictionary:
@@ -120,7 +126,29 @@ func _hud(a: Array) -> Dictionary:
 			if gv == null:
 				return {"ok": false, "error": "hud('givers'): the Givers autoload is missing"}
 			return {"ok": true, "result": gv.info()}
-	return {"ok": false, "error": "hud(cmd): cmd is info, demo, minimap, compass, hints, map, subs, say or givers, or hud(true|false) (got '%s')" % cmd}
+		"style":
+			return _style(a[1] if a.size() > 1 else {})
+	return {"ok": false, "error": "hud(cmd): cmd is info, demo, minimap, compass, hints, map, subs, say, givers or style, or hud(true|false) (got '%s')" % cmd}
+
+
+## hud('style', opts): the look kit at the game hour; {sheet: true | false} adds or removes the kit sheet.
+func _style(o: Variant) -> Dictionary:
+	if not (o is Dictionary):
+		return {"ok": false, "error": "hud('style', opts): opts must be an object {sheet}"}
+	var sheet := get_node_or_null("/root/HudStyleSheet")
+	if (o as Dictionary).has("sheet"):
+		if bool(o.sheet) and sheet == null:
+			sheet = HudStyleSheet.new()
+			sheet.name = "HudStyleSheet"
+			get_tree().root.add_child(sheet)
+		elif not bool(o.sheet) and sheet != null:
+			sheet.queue_free()
+			sheet = null
+	var day := get_node_or_null("/root/DayClock")
+	var hour: float = float(day.hour) if day != null else 15.0
+	var r: Dictionary = HudStyle.info(hour)
+	r["sheet"] = sheet.info() if sheet != null and not sheet.is_queued_for_deletion() else {"on": false}
+	return {"ok": true, "result": r}
 
 
 ## Sets the prompt settings of hud('hints', opts) on the hint model; answers an error ("" when all were good).
