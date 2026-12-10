@@ -3618,3 +3618,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-11 01:13 refine R-161 added from P2-1119 [3m] minimap: night is near-neutral slate; the reference reads a touch more navy
 - 2026-12-11 01:13 refine R-162 added from P2-1119 [car] minimap: the giver's marigold square can sit under the arrow disc
 - 2026-12-11 01:13 refine R-040 closed by P2-1119: gp_minimap_look shots: rounded rectangle about 1.7 to 1, 18 px corners, bottom left
+- 2026-12-11 01:15 [P2-1120] start (attempt 1): Minimap route and marks like GTA VI: a thick glowing line that fades toward the player, an edge dot and white waypoint dots
