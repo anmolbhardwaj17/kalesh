@@ -3463,3 +3463,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-10 16:58 refine R-102 added from P2-1101 [10m] hud: start card and a subtitle stack tight together bottom centre while driving
 - 2026-12-10 16:58 refine R-103 added from P2-1101 [10m] hud: grey strip and default font; Teko, Mukta and marigold accents are look-pass work
 - 2026-12-10 16:58 refine R-104 added from P2-1101 [check] hud: giver marker on the strip is not bearing-checked: no giver was in range while DRV0 ran
+- 2026-12-10 17:00 [P2-1102] start (attempt 1): Map screen for exploring: place cards, named markers, opened from the pause menu
