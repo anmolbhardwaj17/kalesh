@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-10T18:31:44.843Z",
+  "updated": "2026-12-10T18:32:08.696Z",
   "phases": [
     {
       "id": "P0",
@@ -40331,7 +40331,7 @@
       "agent": "builder",
       "priority": 1,
       "kind": "bug",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-12-10T17:29:26.677Z",
@@ -40339,7 +40339,10 @@
       "lane": "world",
       "look": false,
       "order": 20,
-      "started": "2026-12-10T17:56:38.606Z"
+      "started": "2026-12-10T17:56:38.606Z",
+      "done": "2026-12-10T18:32:08.679Z",
+      "summary": "Root cause in harness/reports/rootcause/P2-1112_queues.md. Frame 36.9 s stand: a reservation that ends inside its junction (last_path carries over one short lane only, so jf4962 to stubs s1578.3/s1579.3 to jf4963 is two requests; bodies stand 20 s on the stub and starve the queue back to auto 101): a fault. ITO 32.7 s: car 106 stuck at the end of a lane chain with no way on (s4595.1:0), next_of looks 4 lanes ahead, a stuck body in sight is never taken out. Class fix for P2-1131: last_path keeps a reservation over any number of lanes until the body can stand whole before the next safe line; scratch test breaks W in 5 of 6 seeds today. Not done: the bus versus approach dead lock was not reproduced on a made site (P2-1131 must reproduce it first). Tasks P2-1133 (dead-end chain) and P2-1134 (soak sees in-sight stands) added; polish as refine rows. No game code changed.",
+      "commit": "35b4dc09c"
     },
     {
       "id": "P2-1131",
