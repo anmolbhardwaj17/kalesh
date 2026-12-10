@@ -290,7 +290,9 @@ static func put(t: Node, ls: Dictionary, c: Dictionary, focus: Vector3) -> bool:
 		if d < float(c.clear_m) or d > float(c.radius_m) or in_zones(at.x, at.z, ls.zones) or t._in_sight(at, float(c.sight_m)):
 			t.audit.spawnRetries = int(t.audit.get("spawnRetries", 0)) + 1
 			continue
-		var a: Dictionary = t.new_agent(kind)
+		# (P2-1104) the model is picked with the agent, so the spot below is judged with its real size (P2-1093: with the
+		# kind's half a 12 m car_any, hw 1.47 against 0.87, was put down 0.25 m inside a car)
+		var a: Dictionary = t.new_agent(kind, Buildings.kit_of_tile(p.get("tile")))
 		var k: Dictionary = a.k
 		var vary: Array = k.get("vary", [0.9, 1.1])
 		a.v0 = rng.randf_range(float(vary[0]), float(vary[1]))
@@ -431,16 +433,23 @@ static func _refresh(t: Node, ls: Dictionary, c: Dictionary, focus: Vector3) -> 
 
 
 ## The new agent's spot on piece p is free: no body inside its footprint lengthened by the following gap and its speed.
+## The footprint is its real size (the model new_agent picked, P2-1104) where place() will draw it (t.frame_of: a long
+## body on its chord). A refused spot leaves the rng and the agent's next piece as they were (the chord of a long body
+## may choose its next piece, a draw), so a refusal changes no later draw; a free one keeps that choice for place().
 static func _free(t: Node, a: Dictionary, p: Dictionary) -> bool:
-	var fr := TG.frame(p, float(a.s), float(a.hw), TG.keeps_left(t.lanes, p))
+	var rng: RandomNumberGenerator = t.rng
+	var st := rng.state
+	var fr: Array = t.frame_of(a, p)
 	var f: Vector3 = fr[1]
 	f.y = 0.0
 	f = f.normalized() if f.length_squared() > 1e-6 else Vector3.FORWARD
-	var at: Vector3 = fr[0]
+	var at: Vector3 = (fr[0] as Vector3) + Vector3(f.z, 0.0, -f.x) * float(a.lat)
 	var me := {"p": at, "f": f, "l": Vector3(f.z, 0.0, -f.x), "hl": float(a.hl) + GAP_M + float(a.speed) * 0.6, "hw": float(a.hw) + 0.15}
 	# the tick's bodies (the player's among them) and the agents put down since (not in them yet)
 	for b: Dictionary in (t.bodies as Array) + (t.agents as Array):
 		if bool(b.get("vis", true)) and absf((b.p as Vector3).y - at.y) < 3.0 and ((b.p as Vector3) - at).length() < 40.0 and TG.box_overlap(me, b, 0.0) > 0.0:
+			rng.state = st
+			a.nxt = ""
 			return false
 	return true
 
