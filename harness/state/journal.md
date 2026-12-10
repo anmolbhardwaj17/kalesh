@@ -3419,3 +3419,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-10 06:09 [P2-1096] skipped: RP-192 traffic foundation (harness/design/TRAFFIC_FOUNDATION.md): its cases (the ITO bus beside the player's parked car, seed 11; the frame f:s1842.3 nosed out car; the queue behind a standing vehicle counted queued, not dead locked) moved to P2-1108 (lane change and passing as ledger claims) and P2-1109 (wait-for graph classes); the three site soak that closes R-001 is P2-1112
 - 2026-12-10 06:09 [P2-1086] deps now: P2-1085, P2-1094, P2-1112
 - 2026-12-10 06:09 [P2-961] deps now: P2-958, P2-1112
+- 2026-12-10 06:09 order set: P2-1097, P2-1104, P2-1105, P2-1106, P2-1107, P2-1108, P2-1109, P2-1110, P2-1111, P2-1112, P2-1113, P2-1086
