@@ -16,9 +16,13 @@ const CALM_S := 8.0
 const DOT_M := 6.0
 const PROMPT_M := 3.0
 const MAX_VERBS := 2
-## HUD.md: safe margins at 1080p and the centre box (share of the screen) only world markers may use.
-const MARGIN_X := 64.0
-const MARGIN_Y := 56.0
+## HUD.md: safe margins at 1080p and the centre box (share of the screen) only world markers may use. P2-1099 (the
+## GTA VI reference section 6 rule 9): the margins are 3 percent of the width at the sides and 5 percent of the height
+## top and bottom (margin()); MARGIN_X and MARGIN_Y are those shares of 1920 by 1080.
+const MARGIN_W := 0.03
+const MARGIN_H := 0.05
+const MARGIN_X := 57.6
+const MARGIN_Y := 54.0
 const CENTRE_W := 0.4
 const CENTRE_H := 0.5
 
@@ -239,3 +243,27 @@ static func centre_clear(rects: Array, screen: Vector2) -> bool:
 		if r.intersects(box):
 			return false
 	return true
+
+
+## The safe margins in px for a screen: 3 percent of the width, 5 percent of the height (P2-1099).
+static func margin(screen: Vector2) -> Vector2:
+	return Vector2(screen.x * MARGIN_W, screen.y * MARGIN_H)
+
+
+## The centre third of the screen (the middle third of its width and of its height): only the reticle and a prompt on
+## an object may draw there (the reference section 6 rule 6).
+static func centre_third(screen: Vector2) -> Rect2:
+	return Rect2(screen / 3.0, screen / 3.0)
+
+
+## The screen region a rect's middle falls in: top_left, top_centre, top_right, middle_left, centre, middle_right,
+## bottom_left, bottom_centre, bottom_right (thirds of the width and the height).
+static func region_of(r: Rect2, screen: Vector2) -> String:
+	var c := r.get_center()
+	var col := clampi(int(floor(c.x / maxf(1.0, screen.x) * 3.0)), 0, 2)
+	var row := clampi(int(floor(c.y / maxf(1.0, screen.y) * 3.0)), 0, 2)
+	if row == 1 and col == 1:
+		return "centre"
+	var rows: Array[String] = ["top", "middle", "bottom"]
+	var cols: Array[String] = ["left", "centre", "right"]
+	return rows[row] + "_" + cols[col]

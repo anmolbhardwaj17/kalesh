@@ -35,6 +35,8 @@ const CORNER := 10.0
 const BLIP_INSET := 10.0
 
 var model := Model.new()
+## What the model wants now (the HUD's motion fades the slot in and out on it, P2-1099).
+var wants := false
 var config_errors: Array[String] = []
 var k := 1.0
 ## The readings of the last frame.
@@ -185,7 +187,8 @@ func step(dt: float) -> void:
 
 
 ## One frame: the readings (hud.gd passes the player, its mode and whether a mission runs), then the view.
-func refresh(player: Node3D, mode: String, on_mission: bool, hurt: bool, scale_k: float) -> void:
+## `keep`: the HUD's motion still draws the map (fading out), so it keeps drawing while the model no longer wants it.
+func refresh(player: Node3D, mode: String, on_mission: bool, hurt: bool, scale_k: float, keep := false) -> void:
 	k = scale_k
 	var world := get_tree().get_first_node_in_group("world_stream")
 	var gps: Node = _gps(world)
@@ -193,7 +196,8 @@ func refresh(player: Node3D, mode: String, on_mission: bool, hurt: bool, scale_k
 	var has_target: bool = gps != null and gps.target != Vector3.INF
 	var kmh := absf(float(player.get("speed"))) * 3.6 if in_vehicle and "speed" in player else 0.0
 	model.seen(in_vehicle, on_mission, has_target, hurt, kmh)
-	visible = model.visible()
+	wants = model.visible()
+	visible = wants or keep
 	if not visible:
 		giver_px = []
 		return

@@ -189,6 +189,10 @@ func test_view_layout_1080() -> void:
 	await tree.process_frame
 	hud.demo({"title": "mission_drv0", "goal": "goal_drv0_leave", "timer": 60.0, "money": 150})
 	await tree.process_frame
+	# P2-1099: every group comes in through the motion module; step it to rest
+	for n in 20:
+		hud.motion.step(DT)
+	await tree.process_frame
 	await tree.process_frame
 	var i: Dictionary = hud.info()
 	var e: Dictionary = i.elements
@@ -198,8 +202,8 @@ func test_view_layout_1080() -> void:
 	var f: Dictionary = i.frame
 	t.ok(float(f.coverage) < 0.09 and float(f.coverageWithSlot) < 0.09, "under 9 percent of the frame (%.3f, %.3f with the minimap slot)" % [f.coverage, f.coverageWithSlot])
 	t.ok(bool(f.centreClear), "nothing in the centre box (banner %s)" % [e.banner.rect])
-	t.ok(float(f.margins.left) >= 64 and float(f.margins.right) >= 64 and float(f.margins.top) >= 56 and float(f.margins.bottom) >= 56,
-		"margins of 64 px and 56 px (%s)" % [f.margins])
+	t.ok(float(f.margins.left) >= 57.5 and float(f.margins.right) >= 57.5 and float(f.margins.top) >= 54 and float(f.margins.bottom) >= 54,
+		"margins of 3 percent of the width and 5 percent of the height (P2-1099: 57.6 and 54 px, %s)" % [f.margins])
 	t.ok(f.minTextPx != null and float(f.minTextPx) >= 15.0, "no text under 15 px (%s)" % [f.minTextPx])
 	t.ok(e.minimap.rect[2] > 200 and not e.health.visible and not e.speed.visible, "an empty minimap slot; health hidden when full; no speed on foot")
 	hud.queue_free()
