@@ -2,7 +2,7 @@
 
 Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows: 86 (open 84, closed 2). Open by sev: car 18, 10m 21, 3m 9, perf 11, check 25.
+Rows: 88 (open 86, closed 2). Open by sev: car 18, 10m 21, 3m 9, perf 12, check 26.
 
 ## How to use it
 
@@ -29,12 +29,12 @@ None: no system has 2 open rows of one class.
 - gps: 3 (car 2, perf 1)
 - people ring: 3 (10m 2, perf 1)
 - save: 3 (car 1, check 2)
+- bake: 2 (check 2)
 - frame landmarks: 2 (car 2)
 - givers: 2 (10m 1, check 1)
 - golden traffic: 2 (perf 1, check 1)
 - HUD look pass: 2 (10m 2)
 - traffic ring: 2 (car 1, perf 1)
-- bake: 1 (check 1)
 - cards: 1 (car 1)
 - CP kit: 1 (10m 1)
 - debug: 1 (check 1)
@@ -48,6 +48,7 @@ None: no system has 2 open rows of one class.
 - intake spec (Blender): 1 (check 1)
 - kit recipe: 1 (car 1)
 - lamps (Blender): 1 (3m 1)
+- lanes: 1 (perf 1)
 - lines: 1 (3m 1)
 - old city fronts (Blender): 1 (3m 1)
 - people: hair: 1 (3m 1)
@@ -64,7 +65,7 @@ None: no system has 2 open rows of one class.
 - wires (Blender): 1 (10m 1)
 - Yamuna: 1 (10m 1)
 
-## Open rows (84)
+## Open rows (86)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
@@ -152,6 +153,8 @@ None: no system has 2 open rows of one class.
 | R-084 | 12-10 | self | hud | - | 10m | phone card | header reads New message . Chacha (message): drop the doubled word | P2-1073 |
 | R-085 | 12-10 | self | hud | - | 3m | talk | a small white usable dot stays over the elder's head while he talks | P2-1073 |
 | R-086 | 12-10 | self | givers | - | check | gp_giver_phone | last run before the final givers.gd and giver_body.gd edits; the pass card was not seen together with the text, so no-text-under-card is shown by 0 overlap frames only | P2-1073 |
+| R-087 | 12-10 | self | lanes | - | perf | composite city attach | join check adds about 0.6 ms a tile on the main thread at CP (attach 0.85 ms a tile), judge in the window | P2-1097 |
+| R-088 | 12-10 | self | bake | - | check | lane graph | bake still writes wrong-way next and back links (CP 703 of 3889); fix at the source in the bake (R-056) | P2-1097 |
 
 ## Closed rows (2)
 

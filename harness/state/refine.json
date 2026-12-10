@@ -1040,6 +1040,30 @@
       "what": "last run before the final givers.gd and giver_body.gd edits; the pass card was not seen together with the text, so no-text-under-card is shown by 0 overlap frames only",
       "from": "P2-1073",
       "state": "open"
+    },
+    {
+      "id": "R-087",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "lanes",
+      "class": "",
+      "sev": "perf",
+      "where": "composite city attach",
+      "what": "join check adds about 0.6 ms a tile on the main thread at CP (attach 0.85 ms a tile), judge in the window",
+      "from": "P2-1097",
+      "state": "open"
+    },
+    {
+      "id": "R-088",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "bake",
+      "class": "",
+      "sev": "check",
+      "where": "lane graph",
+      "what": "bake still writes wrong-way next and back links (CP 703 of 3889); fix at the source in the bake (R-056)",
+      "from": "P2-1097",
+      "state": "open"
     }
   ],
   "notes": [
