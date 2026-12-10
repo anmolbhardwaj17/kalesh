@@ -3668,3 +3668,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-11 03:18 refine R-177 added from P2-1123 [10m] hud: the numerals' outline is thinner than the reference halo
 - 2026-12-11 03:18 refine R-178 added from P2-1123 [10m] hud: the pistol's dark edges fade into a dark night background; only its top highlight separates it
 - 2026-12-11 03:18 refine R-179 added from P2-1123 [check] hud: the file is at exactly the 600 line limit; split it before the next HUD addition
+- 2026-12-11 03:18 refine R-174 closed by P2-1123: each top right group takes room only as far as it shows; money ends at 203 px with no weapon

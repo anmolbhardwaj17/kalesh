@@ -2170,7 +2170,12 @@
       "where": "top right",
       "what": "large gap between the chips and the money (the empty reserved weapon slot)",
       "from": "P2-1122",
-      "state": "open"
+      "state": "closed",
+      "closed": {
+        "at": "2026-12-10T21:48:55.124Z",
+        "by": "P2-1123",
+        "note": "each top right group takes room only as far as it shows; money ends at 203 px with no weapon"
+      }
     },
     {
       "id": "R-175",
