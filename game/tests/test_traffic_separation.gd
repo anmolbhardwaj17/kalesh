@@ -12,7 +12,7 @@
 ## junction path (a piece of kind path, an f:jf id at the frame) or on a lane. A hold is on a junction path when the held
 ## body or the one holding it stands on one; a dead lock when its root (the loop, or the body standing with nothing ahead)
 ## does. At the frame the junction paths are judged and the lane counts printed, not judged here (P2-1096, the slide stop).
-## (P2-1112) The space ledger is the ring's default (ring.json space); KALESH_SOAK_SPACE=0 soaks the old ring.
+## (P2-1112) With no KALESH_SOAK_SPACE the soak follows the ring's default (ring.json space, false until P2-1132).
 ## (P2-1111) KALESH_SOAK_SPACE=1: the ring runs on the space ledger (traffic_space_ring.gd, --traffic-space=on) with
 ## its conflict table built round the site first; all three sites are judged: overlaps as above, and dead locks by the
 ## wait-for graph's classes (traffic_waits.gd audit.space): a loop that stood its LOOP_S (taken out, or in sight) is a
@@ -67,7 +67,7 @@ static func _soak_s() -> float:
 
 
 ## (P2-1111) The soak runs the ring on the space ledger: KALESH_SOAK_SPACE=1 or 0 picks, else the ring's default
-## (ring.json space, true from P2-1112).
+## (ring.json space, false until the flip task P2-1132).
 static func _space() -> bool:
 	var e := OS.get_environment("KALESH_SOAK_SPACE")
 	return e == "1" if e != "" else SpaceRing.wanted(PackedStringArray())

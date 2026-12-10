@@ -19,9 +19,9 @@
 // {holds, maxS, at} (steps taken back, the longest hold and who held whom).
 // (P2-1094) params jxStandS (s, 60): a body standing that long on a junction path fails; lanesBy (a task id): the
 // guard's holds are judged on junction paths only (audit.guard jxMaxS) and the lane holds printed, not judged here.
-// (P2-1112) The space ledger is the ring's default: every 2 s the longest any body in view has stood (traffic('view')
+// (P2-1112) On the space ledger (ring.json space, false until the flip task P2-1132; query traffic-space=on): every 2 s the longest any body in view has stood (traffic('view')
 // standMaxS); one in view standing standS (s, 20) or longer fails, and so does a dead lock of the wait graph (a loop
-// standing in sight) or a stop that names no blocker. Query traffic-space=off runs the old ring (until P2-1113).
+// standing in sight) or a stop that names no blocker. Query traffic-space=off forces the old ring (until P2-1113).
 // params: {pin, shot, settle (s, 35), watch (s, 90), reach (m, 120), jxStandS, lanesBy, standS}
 const S = window.__sim;
 const D = S.D;

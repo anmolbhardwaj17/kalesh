@@ -53,7 +53,7 @@ const HOLD_MAX := 4.5
 const HOLD_MOVED_M := 0.5
 
 
-## True when the ring should run on the ledger: ring.json "space" (true from P2-1112), --traffic-space=on turns it on
+## True when the ring should run on the ledger: ring.json "space" (false until the flip task P2-1132), --traffic-space=on turns it on
 ## and --traffic-space=off keeps the old ring (until the cleanup task P2-1113 deletes it).
 static func wanted(args: PackedStringArray) -> bool:
 	return pick(args, bool(Live.cfg().get("space", false)))

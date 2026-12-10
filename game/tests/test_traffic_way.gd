@@ -163,7 +163,7 @@ func _loop_run(seed: int, lanes: RefCounted = null, paths: Array = [], at: Array
 		clock.sim_tick.disconnect(traffic._tick)
 	var mid: Vector3 = (lanes.piece(str(paths[0])).pts as PackedVector3Array)[0]
 	# (P2-1112) the old ring's way order (traffic_way.gd) with bodies put down by hand: the space ring is the default
-	# since P2-1112 and has its own junction reservation (test_traffic_space.gd); the old ring goes in P2-1113
+	# from P2-1132 and has its own junction reservation (test_traffic_space.gd); the old ring goes in P2-1113
 	traffic.start({"live": true, "seed": seed, "at": [mid.x, mid.z - 30.0] if not made else [O.x, O.z - 30.0], "space": false})
 	var put := [["bus", "FA"], ["car_any", "FB"], ["two_wheeler", "FC"]] if made else [["bus", paths[0]], ["car_any", paths[1]], ["two_wheeler", paths[2]]]
 	var out := {"due": [], "arrive": [], "passed": [INF, INF, INF], "deep": 0.0, "guard": {}}

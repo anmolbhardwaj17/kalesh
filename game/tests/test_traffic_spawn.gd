@@ -46,7 +46,7 @@ func _traffic(lanes: RefCounted, seed: int, cands: PackedStringArray) -> Node3D:
 	var clock: Node = tree.root.get_node_or_null("SimClock")
 	if clock != null and clock.sim_tick.is_connected(traffic._tick):
 		clock.sim_tick.disconnect(traffic._tick)
-	# (P2-1112) a bare ledger of its own below, not the space ring (the ring's default since P2-1112)
+	# (P2-1112) a bare ledger of its own below, not the space ring (the ring's default from P2-1132)
 	traffic.start({"live": true, "seed": seed, "at": [0.0, 0.0], "space": false})
 	var cum := PackedFloat32Array()
 	var total := 0.0
