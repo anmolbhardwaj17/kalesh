@@ -69,7 +69,7 @@ static func read_missions(dir: String) -> Array:
 			continue
 		var m: Variant = _json(dir + f)
 		if m is Dictionary and (m as Dictionary).has("id"):
-			out.append({"id": str(m.id), "lead": str(m.get("lead", "")), "giver": m.get("giver", {}), "start": m.get("start", {})})
+			out.append({"id": str(m.id), "lead": str(m.get("lead", "")), "name": str(m.get("name", "")), "giver": m.get("giver", {}), "start": m.get("start", {})})
 	return out
 
 

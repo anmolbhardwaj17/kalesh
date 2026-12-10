@@ -212,6 +212,10 @@ func _block(h: CanvasLayer) -> String:
 	var subs := h.get_node_or_null("/root/Subtitles")
 	if subs != null and subs.has_method("rect") and (subs.rect() as Rect2).size.x > 0.0:
 		return "subtitle"
+	# P2-1102: a custom marker's name is being typed on the map (its keys are off the actions meanwhile)
+	var ms := h.get_node_or_null("/root/MapScreen")
+	if ms != null and ms.get("explore") != null and bool(ms.explore.typing()):
+		return "typing"
 	var hid := str(h.hidden)
 	if hid != "" and not (hid == "cover" and _map_open(h)):
 		return "hidden"
