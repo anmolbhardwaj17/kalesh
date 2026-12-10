@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-10T16:09:13.901Z",
+  "updated": "2026-12-10T16:15:36.165Z",
   "phases": [
     {
       "id": "P0",
@@ -40201,12 +40201,15 @@
       "agent": "builder",
       "priority": 1,
       "kind": "bug",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-12-10T15:54:19.034Z",
       "type": "audit",
-      "started": "2026-12-10T15:54:45.290Z"
+      "started": "2026-12-10T15:54:45.290Z",
+      "done": "2026-12-10T16:15:36.146Z",
+      "summary": "Root cause in harness/reports/rootcause/P2-1112_loops.md: two loop shapes (head-on at CP jn10246421063 and jn249782331; merge follow on the frame f:jf4963.4/.0); in each, a body waits at a junction line holding space its own junction's reservation needs (invariant W), because two-way road lanes 3.2 m apart count as one whole-stretch conflict and the wait graph's give-up never releases the body. Class fix for P2-1112 attempt 2: a safe line before the reserved space plus width-based opposite-lane pairs; scratch property test breaks W in 12 of 12 seeds today. Tasks P2-1127 (split junction path reservation) and P2-1128 (polish) added. No game code changed.",
+      "commit": "59328a551"
     },
     {
       "id": "P2-1127",
