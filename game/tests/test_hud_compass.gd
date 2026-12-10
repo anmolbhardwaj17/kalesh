@@ -73,6 +73,42 @@ func test_ticks_and_cardinals() -> void:
 	t.ok(ts.size() == 13, "15 degree ticks over 180 degrees: 13 (%d)" % ts.size())
 
 
+## P2-1121: the GTA VI look's data. Every marker kind draws a kit icon that exists; the letters are 50 to 65 percent
+## white away from a marker and gone under one, fading on the way; a distance stays on the slot; the wanted tint goes
+## on the letters; and the view's source draws no panel (no strip, no style box, no rect).
+func test_look_data() -> void:
+	const Style := preload("res://ui/hud/hud_style.gd")
+	for kind: String in ["objective", "waypoint", "giver", "custom"]:
+		var l: Dictionary = CM.marker_look(kind, Color(0.2, 0.5, 0.9))
+		t.ok(Style.ICONS.has(str(l.icon)) and Style.icon(str(l.icon)) != null, "%s draws the kit icon %s" % [kind, l.icon])
+		t.ok(float(l.scale) > 0.5 and float(l.scale) <= 1.5, "%s icon scale %.2f fits its disc" % [kind, l.scale])
+	t.ok(CM.marker_look("waypoint").tint.get_luminance() < 0.2, "the waypoint's glyph is dark on the white disc")
+	t.ok(CM.marker_look("custom", Color(0.98, 0.95, 0.9)).tint.get_luminance() < 0.2, "a light custom colour draws a dark flag")
+	t.ok(CM.marker_look("custom", Color(0.2, 0.5, 0.9)).tint.is_equal_approx(Color(0.2, 0.5, 0.9)), "a dark custom colour keeps its colour")
+	t.ok(CM.LETTER_ALPHA >= 0.5 and CM.LETTER_ALPHA <= 0.65, "letters 50 to 65 percent white (%.2f)" % CM.LETTER_ALPHA)
+	t.ok(is_equal_approx(CM.letter_alpha(0.0, 6.0, [], 12.0), CM.LETTER_ALPHA), "no marker: the letter at full faint alpha")
+	t.ok(is_equal_approx(CM.letter_alpha(0.0, 6.0, [200.0, -90.0], 12.0), CM.LETTER_ALPHA), "markers far off leave it")
+	t.ok(CM.letter_alpha(0.0, 6.0, [3.0], 12.0) == 0.0, "a disc on the letter hides it")
+	var prev := -1.0
+	var mono := true
+	for dx in range(0, 40):
+		var a := CM.letter_alpha(0.0, 6.0, [float(dx)], 12.0, 6.0)
+		mono = mono and a >= prev
+		prev = a
+	t.ok(mono and is_equal_approx(prev, CM.LETTER_ALPHA), "the letter fades in as the disc moves off (monotonic, %.2f at 39 px)" % prev)
+	t.ok(is_equal_approx(CM.label_x(100.0, 40.0, 768.0, 2.0), 80.0), "a distance centres under its disc")
+	t.ok(is_equal_approx(CM.label_x(760.0, 40.0, 768.0, 2.0), 726.0) and is_equal_approx(CM.label_x(4.0, 40.0, 768.0, 2.0), 2.0), "a distance at an end stays on the slot")
+	var c := CM.letter_colour(Style.TEXT, Color(0, 0, 0, 0), 0.6)
+	t.ok(c.is_equal_approx(Color(Style.TEXT, 0.6)), "no tint: kit white at the letter alpha (%s)" % c)
+	c = CM.letter_colour(Style.TEXT, Color(1, 0, 0, 0.5), 0.6)
+	t.ok(c.r > c.g + 0.3 and is_equal_approx(c.a, 0.6), "the police tint colours the letters (%s)" % c)
+	t.ok(CM.halo("dist", 1.0) == Style.CAPTION_HALO and CM.halo("dist", 0.0) == Style.CAPTION_HALO, "the distance takes the caption halo day and night")
+	t.ok(CM.halo("letter", 1.0) == Style.CAPTION_HALO and CM.halo("letter", 0.0) == Style.SHADOW_LAYERS, "the letters take the caption halo by day, the kit's softer shadow at night")
+	t.ok(is_equal_approx(CM.letter_alpha(0.0, 6.0, [], 12.0), CM.LETTER_ALPHA), "the halo leaves the letters' own alpha faint")
+	var src := FileAccess.get_file_as_string("res://ui/hud/compass.gd")
+	t.ok(src != "" and not src.contains("draw_style_box(") and not src.contains("draw_rect(") and not src.contains("StyleBoxFlat"), "the compass draws no panel: no style box, no rect")
+
+
 func test_dynamic_rule() -> void:
 	var m := CM.new()
 	t.ok(m.load_config({}).is_empty() and m.visibility == "dynamic" and m.calm_s == 8.0, "the defaults")
@@ -226,6 +262,7 @@ func test_view_strip_banner_reveal() -> void:
 	t.ok(bool(i.elements.banner.visible), "the goal banner shows")
 	t.ok(not cr.intersects(br) and not cr.intersects(rr) and not br.intersects(rr), "strip, banner and reveal slot apart (%s %s %s)" % [c, b, r])
 	t.ok(str(i.elements.compass.text) != "", "the strip carries cardinal words (%s)" % i.elements.compass.text)
+	t.ok(int(i.elements.compass.value.panels) == 0, "the compass reports 0 background panels (P2-1121)")
 	hud.queue_free()
 	player.queue_free()
 	root.size = old_size

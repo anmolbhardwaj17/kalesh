@@ -12,6 +12,12 @@
 //    until a hit, then the vitals alone), back; 0 pops across the cycle in both motion modules.
 // 4. DRV0 quit; a waypoint 300 m north-north-east: on foot north up its blip clamps to the minimap's top edge and the
 //    readout pill covers 0 px of it (R-063, shot gp_compass_readout); 60 s with no input: the minimap still shows.
+// P2-1121 (owner direction 2026-12-10, the top of caption_and_prompt.png): the GTA VI look. At every heading the
+//    compass reports 0 background panels, its letters 50 to 65 percent white and every marker disc's kit icon loaded.
+// 5. After DRV0 quits, givers on: a giver within 150 m; facing two ways its disc sits within 2 degrees of its true
+//    bearing (R-104, shot gp_compass_giver).
+// 6. The real L key twice: 22:00, really night (state().time and the screen's luminance); facing the waypoint the
+//    letters and the disc with its distance (shot gp_compass_night).
 // No position, flag or save writes.
 const S = window.__sim;
 const D = S.D;
@@ -32,6 +38,17 @@ async function waitHud(pred, { sim, label }) {
     if (D.clock().t - c0 > sim) throw new Error(`${label}: not true after ${sim} s of sim (${JSON.stringify(i.groups).slice(0, 500)})`);
     await S.frames(1);
   }
+}
+// P2-1121: the look: 0 panels, faint letters, every disc's kit icon loaded
+const looks = [];
+let dayLuma = null;
+function lookCheck(label, v) {
+  const lk = v.look || {};
+  looks.push({ label, panels: v.panels, letterAlpha: lk.letterAlpha, discs: (lk.discs || []).length, labels: lk.labels });
+  if (v.panels !== 0) problems.push(`${label}: the compass reports ${v.panels} background panels`);
+  if (!(lk.letterAlpha >= 0.5 && lk.letterAlpha <= 0.65)) problems.push(`${label}: letters at ${lk.letterAlpha} white (want 0.5 to 0.65)`);
+  for (const d of lk.discs || []) if (!d.loaded) problems.push(`${label}: the ${d.kind} disc's icon ${d.icon} did not load`);
+  if ((lk.discs || []).length !== v.markers.length) problems.push(`${label}: ${v.markers.length} markers but ${(lk.discs || []).length} discs drawn`);
 }
 const rectOf = (a) => ({ x: a[0], y: a[1], w: a[2], h: a[3] });
 const meets = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
@@ -91,6 +108,7 @@ for (const want of [0, 90, 180, 270]) {
   const ch = camHeading();
   const row = { want, cam: +ch.toFixed(2), strip: v.headingDeg, from: v.headingFrom, visible: c.visible, markers: [], cardinals: [] };
   if (!c.visible) problems.push(`heading ${want}: the strip is hidden (${v.why})`);
+  lookCheck(`heading ${want}`, v);
   if (v.headingFrom !== 'camera') problems.push(`on foot the strip turns with ${v.headingFrom}`);
   const truth = (m) => (m.kind === 'objective' ? objW : m.kind === 'waypoint' ? wp : m.kind === 'giver' ? giversW[m.id] : null);
   for (const m of v.markers) {
@@ -134,6 +152,7 @@ out.bearings = { checked, worstDeg: +worst.toFixed(3), clampedOk };
   await face(bo + wrap(bw - bo) / 2);
   await S.frames(2);
   out.golden = (await hud()).elements.compass;
+  try { const px = await D.city('pixels', { rects: [[0, 0, 1920, 1080], [576, 60, 768, 40]] }); const rr = (px.result || px).rects || []; dayLuma = { screen: +rr[0].luma.toFixed(3), compassRow: +rr[1].luma.toFixed(3) }; } catch (e) { dayLuma = null; }
   await S.shot('gp_compass_golden');
 }
 
@@ -180,6 +199,46 @@ if (h.motion.pops !== 0 || h.layout.hintsPops !== 0) problems.push(`pops across 
 // ---- 4. the readout off a clamped blip, then 60 s of calm with a target
 await D.mission('quit');
 await S.waitSim(0.5);
+
+// ---- 5. a giver within 150 m on the compass (R-104)
+{
+  const c0 = D.clock().t;
+  let near = [];
+  for (;;) {
+    const p = st().player.pos;
+    let gm = [];
+    try { gm = (await D.hud('givers')).markers || []; } catch (e) { gm = []; }
+    near = gm.map((g) => ({ ...g, d: Math.hypot(g.world[0] - p[0], g.world[1] - p[2]) })).filter((g) => g.d <= 150).sort((a, b) => a.d - b.d);
+    const v = (await hud()).elements.compass.value;
+    if (near.length && v.markers.some((m) => m.kind === 'giver' && m.id === near[0].id)) break;
+    if (D.clock().t - c0 > 4) break;
+    await S.frames(1);
+  }
+  out.giver = { near: near.map((g) => ({ id: g.id, who: g.who, world: g.world, distM: +g.d.toFixed(1) })), checks: [] };
+  if (!near.length) problems.push('no giver within 150 m after DRV0 quit (givers=on)');
+  else {
+    const g = near[0];
+    const p0 = st().player.pos;
+    const gb = deg(Math.atan2(g.world[0] - p0[0], -(g.world[1] - p0[2])));
+    for (const off of [-25, 40]) {
+      await face(gb + off);
+      const i = await hud();
+      const v = i.elements.compass.value;
+      const p = st().player.pos;
+      const ch = camHeading();
+      const m = v.markers.find((x) => x.kind === 'giver' && x.id === g.id);
+      const rel = wrap(deg(Math.atan2(g.world[0] - p[0], -(g.world[1] - p[2]))) - ch);
+      if (!i.elements.compass.visible) problems.push(`giver facing ${off}: the compass is hidden (${v.why})`);
+      lookCheck(`giver facing ${off}`, v);
+      if (!m) { problems.push(`giver facing ${off}: no giver marker for ${g.id} (${v.markers.map((x) => x.kind + ':' + x.id)})`); continue; }
+      const drawn = (m.x - v.centreX) / v.pxPerDeg;
+      const err = Math.abs(rel - drawn);
+      out.giver.checks.push({ off, rel: +rel.toFixed(2), drawn: +drawn.toFixed(2), errDeg: +err.toFixed(3), clamped: m.clamped });
+      if (err > 2 || m.clamped) problems.push(`giver facing ${off}: drawn at ${drawn.toFixed(2)} deg, true ${rel.toFixed(2)}`);
+      if (off === -25) await S.shot('gp_compass_giver');
+    }
+  }
+}
 const p4 = st().player.pos;
 const wp2 = [p4[0] + Math.sin(0.61) * 300, p4[2] - Math.cos(0.61) * 300];
 await D.gps('set', { to: wp2, kind: 'waypoint' });
@@ -214,6 +273,30 @@ h = await hud();
 out.calm60 = { samples, hiddenAt, visible: h.elements.minimap.visible, why: h.elements.minimap.value.why, mode: h.mode,
   calmS: h.elements.minimap.value.calmS, compass: h.elements.compass.visible, compassWhy: h.elements.compass.value.why };
 if (h.mode !== 'foot' || hiddenAt !== null || !h.elements.minimap.visible) problems.push(`with a target on foot the minimap hid at ${hiddenAt} s of 60 (${JSON.stringify(out.calm60)})`);
+
+// ---- 6. night by the real L key; facing the waypoint, its disc and distance with the letters
+await D.fly('key', { key: 'L' });
+await S.until(() => Math.abs(D.state().time.hour - 18.5) < 0.01, { sim: 3, label: 'L steps to the evening' });
+await D.fly('key', { key: 'L' });
+await S.until(() => Math.abs(D.state().time.hour - 22.0) < 0.01, { sim: 3, label: 'L steps to the night' });
+await S.waitSim(3.0); // the time note fades after 2.5 s
+{
+  const p = st().player.pos;
+  await face(deg(Math.atan2(wp2[0] - p[0], -(wp2[1] - p[2]))) - 20);
+  await S.frames(2);
+  const i = await hud();
+  const v = i.elements.compass.value;
+  lookCheck('night', v);
+  let luma = null;
+  try { const px = await D.city('pixels', { rects: [[0, 0, 1920, 1080], [576, 60, 768, 40]] }); const rr = (px.result || px).rects || []; luma = { screen: rr[0] && +rr[0].luma.toFixed(3), compassRow: rr[1] && +rr[1].luma.toFixed(3) }; } catch (e) { luma = { error: String(e) }; }
+  out.night = { hour: D.state().time.hour, clock: D.state().time.clock, luma, visible: i.elements.compass.visible, markers: v.markers.map((m) => ({ kind: m.kind, x: m.x, dist: m.distText })), letters: v.look && v.look.letters };
+  if (Math.abs(D.state().time.hour - 22) > 0.01) problems.push(`night: the hour is ${D.state().time.hour}`);
+  out.night.dayLuma = dayLuma;
+  if (!(luma && luma.compassRow >= 0 && luma.compassRow < 0.2 && luma.screen < 0.35 && dayLuma && luma.screen < dayLuma.screen * 0.75)) problems.push(`night: the luminance ${JSON.stringify(luma)} is not night (want the compass row under 0.2, the screen under 0.35 and under 0.75 of the day's ${JSON.stringify(dayLuma)})`);
+  if (!v.markers.some((m) => m.kind === 'waypoint' && m.distText)) problems.push('night: no waypoint disc with its distance');
+  await S.shot('gp_compass_night');
+}
+out.looks = looks;
 await D.gps('clear');
 S.log('compass', out);
 return problems.length ? S.failed(problems.join('; '), out) : S.ok(out);
