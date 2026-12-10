@@ -28,6 +28,8 @@ const GAP_M := 1.6
 const DEPTH := 4
 ## (P2-1013) A vehicle nobody drives this near a piece's start blocks that way on (next_of), metres.
 const BLOCK_M := 20.0
+## (P2-1110) The spawn through the space ledger (loaded when used: it preloads this file).
+const SPAWN := "res://ai/traffic_spawn.gd"
 
 ## (P2-1015) A body this long (half length, metres: a bus) stands on its piece by its axles (chord).
 const LONG_HL := 3.0
@@ -254,11 +256,15 @@ static func lost(t: Node, a: Dictionary, why: String) -> void:
 	drop(t, a, why)
 
 
-## Takes an agent out: its body back on the shelf, counted by why (and as a pop when in sight).
+## Takes an agent out: its body back on the shelf, counted by why (and as a pop when in sight). (P2-1110) In the ring
+## on the space ledger (ls.space) every span it holds goes back at once.
 static func drop(t: Node, a: Dictionary, why: String) -> void:
 	if a.has("dead"):
 		return
 	a["dead"] = true
+	var sp: Variant = (t.opts.get("ls", {}) as Dictionary).get("space")
+	if sp != null:
+		(sp as RefCounted).drop(a.id)
 	t.audit.despawned[why] = int(t.audit.despawned.get(why, 0)) + 1
 	if bool(a.vis) and t._in_sight(a.p, float(cfg().sight_m)):
 		t.audit.popOut += 1
@@ -268,7 +274,10 @@ static func drop(t: Node, a: Dictionary, why: String) -> void:
 
 ## Puts one new agent down: a piece drawn by its class's weight, a kind from its group's mix, a spot clear_m to
 ## radius_m from the player, out of sight, outside the zones and free of every body. False when none was found.
+## (P2-1110) A ring on the space ledger (ls.space) puts through traffic_spawn.gd: the body claims its real size.
 static func put(t: Node, ls: Dictionary, c: Dictionary, focus: Vector3) -> bool:
+	if ls.get("space") != null:
+		return load(SPAWN).put(t, ls, c, focus)
 	var cands: PackedStringArray = ls.cands
 	if cands.is_empty():
 		return false

@@ -53,10 +53,12 @@ static func kind(id: String) -> Dictionary:
 ## the scans, the solid box and the audit read one size from the start. `seed` and the agent id make the pick (its own
 ## rng, so the traffic's draws do not change); `kit` is the area kit of the tile it starts on. A kind with no
 ## delivered model keeps its kind's `half` (a stand-in). The pick waits in a.pk until mesh_for builds the body.
-static func pick(a: Dictionary, seed: int, kit: String) -> void:
+## (P2-1110) `draw` 0 or more (a number the live ring's spawn drew for this attempt) makes the pick instead of the id,
+## so the model of a spawn attempt is part of the seeded stream whether earlier attempts were refused or not.
+static func pick(a: Dictionary, seed: int, kit: String, draw := -1) -> void:
 	var body: Dictionary = (a.k as Dictionary).get("body", {})
 	var r := RandomNumberGenerator.new()
-	r.seed = hash([seed, int(a.id), "vehicle"])
+	r.seed = hash([seed, draw, "spawn"]) if draw >= 0 else hash([seed, int(a.id), "vehicle"])
 	var pk := {}
 	if body.has("model"):
 		pk = VehicleSet.pick_model(str(body.model), r)
