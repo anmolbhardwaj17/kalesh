@@ -660,7 +660,12 @@
       "where": "speed",
       "what": "speed panel background barely shows over road in shadow",
       "from": "P2-1067",
-      "state": "open"
+      "state": "closed",
+      "closed": {
+        "at": "2026-12-10T11:02:25.420Z",
+        "by": "P2-1100",
+        "note": "speed and hint stack share one near-black backing (0.03 at 88 percent) with a light hairline; shots gp_hints_auto and gp_hints_speed_back"
+      }
     },
     {
       "id": "R-055",
