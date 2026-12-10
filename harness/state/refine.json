@@ -1266,7 +1266,12 @@
       "where": "gp_compass_banner",
       "what": "start card and a subtitle stack tight together bottom centre while driving",
       "from": "P2-1101",
-      "state": "open"
+      "state": "closed",
+      "closed": {
+        "at": "2026-12-10T18:29:22.069Z",
+        "by": "P2-1117",
+        "note": "gp_captions shots: no Devanagari row, 0 px over the shins, 0 px overlap with the start card"
+      }
     },
     {
       "id": "R-103",

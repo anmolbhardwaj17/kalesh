@@ -2,7 +2,7 @@
 
 Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows: 152 (open 142, closed 10). Open by sev: car 23, 10m 40, 3m 13, perf 18, check 48.
+Rows: 152 (open 141, closed 11). Open by sev: car 23, 10m 39, 3m 13, perf 18, check 48.
 
 ## How to use it
 
@@ -20,7 +20,7 @@ None: no system has 2 open rows of one class.
 ## Open rows by system
 
 - traffic: 28 (car 4, 10m 2, 3m 1, perf 8, check 13)
-- hud: 22 (car 1, 10m 13, 3m 2, check 6)
+- hud: 21 (car 1, 10m 12, 3m 2, check 6)
 - missions: 12 (car 1, 10m 5, 3m 1, check 5)
 - map screen: 8 (10m 6, check 2)
 - harness: 5 (check 5)
@@ -71,7 +71,7 @@ None: no system has 2 open rows of one class.
 - world/ai: 1 (check 1)
 - Yamuna: 1 (10m 1)
 
-## Open rows (142)
+## Open rows (141)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
@@ -167,7 +167,6 @@ None: no system has 2 open rows of one class.
 | R-099 | 12-10 | self | harness | - | check | mergecheck.test.mjs | --dry with --changed test expects (sibling test) but gets (sibling test, last 0 s) | P2-1100 |
 | R-100 | 12-10 | self | traffic | - | perf | traffic_conflicts.gd build_tile | a CP tile takes 0.1 to 1.3 s on the main thread (avg 435 ms); slice it or move it off the main thread before the ledger wires it in (P2-1106) | P2-1105 |
 | R-101 | 12-10 | self | traffic | - | check | conflict table | about 5,500 side by side pairs at CP, mostly junction paths widened by the bus overhang; check the 3 m cap and 0.1 m touch margin against the ledger's wait counts | P2-1105 |
-| R-102 | 12-10 | self | hud | - | 10m | gp_compass_banner | start card and a subtitle stack tight together bottom centre while driving | P2-1101 |
 | R-103 | 12-10 | self | hud | - | 10m | compass | grey strip and default font; Teko, Mukta and marigold accents are look-pass work | P2-1101 |
 | R-104 | 12-10 | self | hud | - | check | gp_compass | giver marker on the strip is not bearing-checked: no giver was in range while DRV0 ran | P2-1101 |
 | R-105 | 12-10 | self | traffic | - | check | traffic_conflicts.gd _inside | table tests round corridor ends but a 12.96 m bus leaving a 15 m bend noses 0.6 m past; test the straight-on part like the ledger | P2-1106 |
@@ -218,7 +217,7 @@ None: no system has 2 open rows of one class.
 | R-151 | 12-10 | self | hud | - | 10m | wanted corner | dim stars faint over bright foliage by day | P2-1116 |
 | R-152 | 12-10 | self | hud | - | check | hud_style_sheet night frame | the 22:00 street frame on the sheet is lit like day; check the sheet sets the hour before the shot | P2-1116 |
 
-## Closed rows (10)
+## Closed rows (11)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From | Closed |
 |---|---|---|---|---|---|---|---|---|---|
@@ -231,6 +230,7 @@ None: no system has 2 open rows of one class.
 | R-075 | 12-09 | self | hud | - | 10m | subtitles look | grey look: no Teko or Mukta fonts and no Devanagari row yet (HUD look pass) | P2-1071 | 12-10 by P2-1117: gp_captions shots: no Devanagari row, 0 px over the shins, 0 px overlap with the start card |
 | R-089 | 12-10 | self | hud | - | 10m | subtitles on foot | raised over the feet, the subtitle now covers the shins; frame the character higher like GTA VI | P2-1099 | 12-10 by P2-1117: gp_captions shots: no Devanagari row, 0 px over the shins, 0 px overlap with the start card |
 | R-091 | 12-10 | self | hud | - | 10m | start card | subtitle top at two thirds of the height can overlap the mission start card at 77 percent | P2-1099 | 12-10 by P2-1117: gp_captions shots: no Devanagari row, 0 px over the shins, 0 px overlap with the start card |
+| R-102 | 12-10 | self | hud | - | 10m | gp_compass_banner | start card and a subtitle stack tight together bottom centre while driving | P2-1101 | 12-10 by P2-1117: gp_captions shots: no Devanagari row, 0 px over the shins, 0 px overlap with the start card |
 | R-135 | 12-10 | self | traffic | - | check | CP opposite-way side pairs s2468.2/.3, jn249782331 | still whole-stretch; 2 loops in one mid-task soak, none in the final | P2-1111 | 12-10 by P2-1129: Quick soak, space on, 3 seeds x 60 s: CP, ITO and frame 0 overlaps, 0 loops standing, 0 dead locks, 0 no-blocker (ticks 2.80 / 4.54 / 6.36 ms at load 3.0 to 3.7) |
 
 ## Notes

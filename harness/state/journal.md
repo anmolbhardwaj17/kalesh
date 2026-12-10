@@ -3595,3 +3595,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-10 23:59 refine R-075 closed by P2-1117: gp_captions shots: no Devanagari row, 0 px over the shins, 0 px overlap with the start card
 - 2026-12-10 23:59 refine R-089 closed by P2-1117: gp_captions shots: no Devanagari row, 0 px over the shins, 0 px overlap with the start card
 - 2026-12-10 23:59 refine R-091 closed by P2-1117: gp_captions shots: no Devanagari row, 0 px over the shins, 0 px overlap with the start card
+- 2026-12-10 23:59 refine R-102 closed by P2-1117: gp_captions shots: no Devanagari row, 0 px over the shins, 0 px overlap with the start card
