@@ -3561,3 +3561,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-10 22:53 refine R-143 added from P2-1076 [car] missions: drop point on Janpath lane centre, the nervous man gets out mid-road
 - 2026-12-10 22:53 refine R-144 added from P2-1076 [check] traffic: traffic off, so near misses and horn reaction are not exercised
 - 2026-12-10 22:53 refine R-145 added from P2-1076 [3m] passengers: crouch in the climb pose on the road
+- 2026-12-10 22:55 [P2-1115] start (attempt 1): Hinglish captions: a hinglish line for every dialogue line, and verb plus who prompt words
