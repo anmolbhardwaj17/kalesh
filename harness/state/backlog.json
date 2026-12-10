@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-10T13:45:05.300Z",
+  "updated": "2026-12-10T13:45:16.355Z",
   "phases": [
     {
       "id": "P0",
@@ -39755,8 +39755,8 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "todo",
-      "attempts": 1,
+      "status": "doing",
+      "attempts": 2,
       "notes": [
         "Carried from P2-1105, P2-1106, P2-1107: this task wires the ledger into play, so traffic_conflicts build_tile (0.1 to 1.3 s per CP tile on the main thread) must run in time slices or on the worker (print per frame cost with the load), and the ring's frame keep left must be clamped to lat_room (a 2.0 m car sits 0.15 m past its corridor on a 3.5 m lane). Largest body 12.96 m (BODY_L 13.0).",
         "attempt 1 failed: Attempt 1: wired, 0 overlaps at 3 sites, but adjacent lanes on curves count as each other's followers (symmetric follow margin in traffic_follow.gd and invariant C), forming 2 to 3 body loops: CP arc 8 dead locks, median 3 moving (needs 5). Attempt 2: make the follow rule one-way (a span wholly behind the claim's start does not block) and change the property tests in test_traffic_space and test_traffic_spawn with it; re-soak. Conflict-table build worst tick 36.7 ms is a refine row, not the bar."
@@ -39766,7 +39766,7 @@
       "lane": "world",
       "look": false,
       "order": 90,
-      "started": "2026-12-10T13:17:17.796Z"
+      "started": "2026-12-10T13:45:16.355Z"
     },
     {
       "id": "P2-1112",
