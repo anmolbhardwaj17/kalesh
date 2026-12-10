@@ -10,7 +10,7 @@
 ##   Panel tint (tint(hour)): the see-through frosted panel of the minimap and the phone card, light grey by day, soft
 ##     navy and violet by night, eased through dawn and dusk.
 ##   Icons (ICONS): our own SVGs in game/ui/hud/icons, imported as textures with mipmaps (128 px squares, the weapon
-##     side views 192 by 96), drawn at 24 to 64 px.
+##     side views drawn tight to their hud.json box: pistol 200 by 88, lathi 300 by 40), drawn at 20 to 64 px.
 ## Pure parts (style data, tint, luminance) are tested in game/tests/test_hud_style.gd.
 extends RefCounted
 

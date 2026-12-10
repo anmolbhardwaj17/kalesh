@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import sharp from 'sharp';
-import { parseRow, parseSide, clampBox, layoutRow, makeSheet, PAD, GAP } from './hudsheet.mjs';
+import { parseRow, parseSide, clampBox, layoutRow, makeSheet, sideKind, PAD, GAP } from './hudsheet.mjs';
 
 describe('hudsheet', () => {
   it('parses a row with and without crop boxes', () => {
@@ -15,6 +15,11 @@ describe('hudsheet', () => {
     expect(() => parseRow('no-equals.png')).toThrow(/OURS/);
     expect(() => parseSide('x.png@1,2,3')).toThrow(/crop box/);
     expect(() => parseSide('x.png@1,2,0,4')).toThrow(/crop box/);
+  });
+
+  it('names the right side reference only for a reference image (P2-1123)', () => {
+    expect(sideKind('harness/design/reference/hud_owner_2026-12-10/wanted_ammo_weapon.png')).toBe('reference');
+    expect(sideKind('harness/reports/shots/gp_hud_weapon_lathi_night.png')).toBe('ours');
   });
 
   it('clamps a crop box inside the image', () => {

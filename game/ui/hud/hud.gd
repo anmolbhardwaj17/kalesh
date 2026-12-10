@@ -7,8 +7,8 @@
 ##                  under it (health; the driven vehicle's health in a vehicle), shown on a change, gone after 8 s calm
 ##   top centre     the compass strip (compass.gd, P2-1101); the new-goal banner under it for 4 s; a reserved area
 ##                  reveal slot under the banner (empty until the area reveal exists)
-##   top right      the wanted stars and police knowledge chips (hud_wanted.gd, P2-1122), a reserved weapon slot (empty
-##                  until that system exists), the money on a change, the phone text cards under it (phone_card.gd)
+##   top right      the wanted stars and police knowledge chips (hud_wanted.gd, P2-1122), the ammo and weapon card
+##                  (hud_weapon.gd, P2-1123), the money on a change, the phone text cards under it (phone_card.gd)
 ##   bottom left    the minimap alone (minimap.gd, P2-1068; the minimap_peek key calls it up)
 ##   bottom centre  the subtitle (subtitles.gd) above the entry prompt fallback; on foot the stack rises over the
 ##                  character's feet (bottom_base())
@@ -36,6 +36,7 @@ const Build := preload("res://ui/hud/hud_build.gd")
 const Hints := preload("res://ui/hud/hud_hints.gd")
 const Compass := preload("res://ui/hud/compass.gd")
 const Wanted := preload("res://ui/hud/hud_wanted.gd")
+const Weapon := preload("res://ui/hud/hud_weapon.gd")
 const CONFIG := "res://data/hud.json"
 
 ## Sizes at 1080p (px): minimap slot driving and on foot (a rounded rectangle about 1.7 to 1 as in the owner's GTA VI
@@ -81,9 +82,10 @@ var _health_source := ""
 ## node's _process misses is_action_just_pressed, P2-1068)
 var _peek_held := false
 var _minimise_held := false
-## The compass strip top centre (compass.gd, P2-1101); the wanted group top right (hud_wanted.gd, P2-1122).
+## The compass strip top centre (compass.gd, P2-1101); the wanted group and the weapon card top right (P2-1122, P2-1123).
 var compass: Control
 var wanted: Wanted
+var weapon: Weapon
 
 var _root: Control
 var _banner: PanelContainer
@@ -141,6 +143,9 @@ func _ready() -> void:
 	_root.add_child(compass)
 	wanted = Wanted.new()
 	_root.add_child(wanted)
+	weapon = Weapon.new()
+	config_errors.append_array(weapon.load_config(cfg))
+	_root.add_child(weapon)
 	if not config_errors.is_empty():
 		push_warning("hud: %s; using the defaults" % ", ".join(config_errors))
 	var clock := get_node_or_null("/root/SimClock")
@@ -173,6 +178,7 @@ func _tick(dt: float) -> void:
 	minimap.step(dt)
 	compass.step(dt)
 	wanted.step(dt)
+	weapon.step(dt)
 	motion.step(dt)
 	demo_text_left = maxf(0.0, demo_text_left - dt)
 	if demo_text_left <= 0.0:
@@ -292,7 +298,8 @@ func _covered() -> bool:
 ## money (a change in rupees from the shown balance), health (0..1 shown for healthS, default 2 s), text ({set, id}: a
 ## phone text card for textS, default 6 s, P2-1099), resetPops (true: the motion pop counters start again),
 ## promptVerbs ([{action, verb}]: verb rows shown on the current prompt in place of its own, [] clears; P2-1118),
-## wanted ({level, searching, known}: as the wanted system would call set_wanted, P2-1122)}.
+## wanted ({level, searching, known}: as the wanted system would call set_wanted, P2-1122), weapon ({id, clip, reserve}:
+## as the combat system would call set_weapon, P2-1123)}.
 func demo(opts: Dictionary) -> Dictionary:
 	if bool(opts.get("clear", false)):
 		model.clear_objective()
@@ -314,6 +321,7 @@ func demo(opts: Dictionary) -> Dictionary:
 		Prompt.demo_verbs = opts.promptVerbs
 	if opts.get("wanted") is Dictionary:
 		set_wanted(opts.wanted)
+	if opts.get("weapon") is Dictionary: set_weapon(opts.weapon)
 	if bool(opts.get("resetPops", false)):
 		motion.reset_pops()
 	return info()
@@ -325,6 +333,14 @@ func set_wanted(state: Dictionary) -> Dictionary:
 	var p := wanted.set_state(state)
 	if not (p.errors as Array).is_empty():
 		push_warning("hud: set_wanted %s" % ", ".join(p.errors))
+	return p
+
+
+## The combat system's call (P2-1123): {id ("" unarmed), clip, reserve}; a change wakes the card (hud_weapon.gd).
+func set_weapon(state: Dictionary) -> Dictionary:
+	var p := weapon.set_state(state)
+	if not (p.errors as Array).is_empty(): push_warning("hud: set_weapon %s" % ", ".join(p.errors))
+	motion.wake_now("weapon", weapon.id != "", str(p.change) not in ["", "holster"])
 	return p
 
 

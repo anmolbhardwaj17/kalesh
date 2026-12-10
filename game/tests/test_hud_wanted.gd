@@ -10,6 +10,8 @@ const W := preload("res://ui/hud/hud_wanted.gd")
 const Hud := preload("res://ui/hud/hud.gd")
 const Style := preload("res://ui/hud/hud_style.gd")
 const DT := 1.0 / 60.0
+## A weapon card's height at 1080p (a number row and the side view, hud_weapon.gd).
+const CARD_H := 136.0
 
 var t
 var tree: SceneTree
@@ -94,12 +96,16 @@ func test_halo() -> void:
 func test_stack_pure() -> void:
 	var top := 54.0
 	var gap := 10.0
-	var ys := W.stack(top, W.SLOT.y, W.WEAPON.y, 46.0, 1.0, gap)
-	t.ok(ys.weapon >= top + W.SLOT.y + gap and ys.money >= ys.weapon + W.WEAPON.y + gap and ys.notif >= ys.money + 46.0 + gap,
+	var ys := W.stack(top, W.SLOT.y, CARD_H, 46.0, 1.0, gap)
+	t.ok(ys.weapon >= top + W.SLOT.y + gap and ys.money >= ys.weapon + CARD_H + gap and ys.notif >= ys.money + 46.0 + gap,
 		"wanted, weapon, money, cards in that order (%s)" % ys)
 	t.ok(ys.money + 46.0 <= 1080.0 / 3.0, "the money ends in the top third at 1080p (%.0f)" % (ys.money + 46.0))
-	var hid := W.stack(top, W.SLOT.y, W.WEAPON.y, 46.0, 0.0, gap)
+	var hid := W.stack(top, W.SLOT.y, CARD_H, 46.0, 0.0, gap)
 	t.ok(hid.notif == hid.money, "with no money the cards sit straight under the weapon slot")
+	var bare := W.stack(top, W.SLOT.y, CARD_H, 46.0, 1.0, gap, 1.0, 0.0)
+	t.ok(bare.money == bare.weapon and bare.weapon == top + W.SLOT.y + gap, "with no weapon card the money sits straight under the chips (P2-1123)")
+	var none := W.stack(top, W.SLOT.y, CARD_H, 46.0, 1.0, gap, 0.0, 0.0)
+	t.ok(none.money == top, "with no stars and no weapon the money takes the top margin")
 
 
 ## The HUD in the test tree at 1920x1080: every level through set_wanted (the wanted system's call) and the demo hook.
@@ -142,7 +148,7 @@ func test_view_levels_and_stack() -> void:
 			over += x.get_area()
 	t.ok(i.elements.money.visible and w2.chips.size() == 4 and wr.has_area(), "stars, 4 chips and the money all drawn (%s, %s)" % [w2.rect, i.elements.money.rect])
 	t.ok(over == 0.0, "the top right stack overlaps by 0 px (%s)" % rects)
-	t.ok(money.end.y <= 360.0 and money.position.y > weapon.end.y, "the money stays in the top third under the weapon slot (%s)" % money)
+	t.ok(money.end.y <= 360.0 and money.position.y >= weapon.end.y, "the money stays in the top third under the weapon slot (%s)" % money)
 	t.ok(wr.end.x <= 1920.0 * 0.97 + 0.5 and wr.position.y >= 54.0 - 0.5, "the stars keep the safe margins (%s)" % wr)
 	var chip_px := float(w2.chipRects[0].rect[2])
 	t.ok(chip_px >= 36.0 and chip_px <= 44.0 and Style.icon("chip_face") != null and Style.icon("star_filled") != null, "chips about 40 px with the kit icons")

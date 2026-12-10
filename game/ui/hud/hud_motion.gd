@@ -228,6 +228,15 @@ func want(n: String, dynamic_wants: bool, has_content := true, wake := false) ->
 			_start(g, "wake")
 
 
+## A wake that never waits on a sim step (P2-1123, rule 3: back in one frame): want() with the wake flag, then the
+## wake's first step of `first` s at once, so the group draws on the next drawn frame. Only a real wake steps.
+func wake_now(n: String, has_content: bool, wake: bool, first := 1.0 / 60.0) -> void:
+	want(n, true, has_content, wake)
+	var g: Group = groups.get(n)
+	if wake and g != null and g.phase == "wake" and g.t <= 0.0:
+		_advance(g, first)
+
+
 ## Resets a group's calm timer (a wake event for it).
 func poke(n: String) -> void:
 	var g: Group = groups.get(n)
