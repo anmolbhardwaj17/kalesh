@@ -2236,6 +2236,78 @@
       "what": "the file is at exactly the 600 line limit; split it before the next HUD addition",
       "from": "P2-1123",
       "state": "open"
+    },
+    {
+      "id": "R-180",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "hud",
+      "class": "",
+      "sev": "10m",
+      "where": "money corner",
+      "what": "the +120 earn line is not set apart from the balance (GTA VI shows it smaller and lighter)",
+      "from": "P2-1124",
+      "state": "open"
+    },
+    {
+      "id": "R-181",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "hud",
+      "class": "",
+      "sev": "3m",
+      "where": "button hints",
+      "what": "hint words are not in the condensed face like the prompt words",
+      "from": "P2-1124",
+      "state": "open"
+    },
+    {
+      "id": "R-182",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "hud",
+      "class": "",
+      "sev": "3m",
+      "where": "speed",
+      "what": "the KM/H unit is too small beside the number",
+      "from": "P2-1124",
+      "state": "open"
+    },
+    {
+      "id": "R-183",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "hud",
+      "class": "",
+      "sev": "10m",
+      "where": "saved note",
+      "what": "Saved note is small and sits inside the safe margin",
+      "from": "P2-1124",
+      "state": "open"
+    },
+    {
+      "id": "R-184",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "hud",
+      "class": "",
+      "sev": "3m",
+      "where": "hints",
+      "what": "the wide Space pill pushes its words right of the other rows",
+      "from": "P2-1124",
+      "state": "open"
+    },
+    {
+      "id": "R-185",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "hud",
+      "class": "",
+      "sev": "10m",
+      "where": "goal text night",
+      "what": "a lamp post behind the goal text cuts the words at night (no backing at all)",
+      "from": "P2-1124",
+      "state": "open"
     }
   ],
   "notes": [

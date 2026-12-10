@@ -2,7 +2,7 @@
 
 Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows: 179 (open 161, closed 18). Open by sev: car 28, 10m 48, 3m 13, perf 19, check 53.
+Rows: 185 (open 167, closed 18). Open by sev: car 28, 10m 51, 3m 16, perf 19, check 53.
 
 ## How to use it
 
@@ -19,8 +19,8 @@ None: no system has 2 open rows of one class.
 
 ## Open rows by system
 
+- hud: 35 (car 2, 10m 23, 3m 4, check 6)
 - traffic: 31 (car 5, 10m 2, 3m 1, perf 8, check 15)
-- hud: 29 (car 2, 10m 20, 3m 1, check 6)
 - missions: 12 (car 1, 10m 5, 3m 1, check 5)
 - map screen: 8 (10m 6, check 2)
 - minimap: 6 (car 3, 10m 2, 3m 1)
@@ -74,7 +74,7 @@ None: no system has 2 open rows of one class.
 - world/ai: 1 (check 1)
 - Yamuna: 1 (10m 1)
 
-## Open rows (161)
+## Open rows (167)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
@@ -239,6 +239,12 @@ None: no system has 2 open rows of one class.
 | R-177 | 12-10 | self | hud | - | 10m | weapon card | the numerals' outline is thinner than the reference halo | P2-1123 |
 | R-178 | 12-10 | self | hud | - | 10m | weapon card | the pistol's dark edges fade into a dark night background; only its top highlight separates it | P2-1123 |
 | R-179 | 12-10 | self | hud | - | check | hud.gd | the file is at exactly the 600 line limit; split it before the next HUD addition | P2-1123 |
+| R-180 | 12-10 | self | hud | - | 10m | money corner | the +120 earn line is not set apart from the balance (GTA VI shows it smaller and lighter) | P2-1124 |
+| R-181 | 12-10 | self | hud | - | 3m | button hints | hint words are not in the condensed face like the prompt words | P2-1124 |
+| R-182 | 12-10 | self | hud | - | 3m | speed | the KM/H unit is too small beside the number | P2-1124 |
+| R-183 | 12-10 | self | hud | - | 10m | saved note | Saved note is small and sits inside the safe margin | P2-1124 |
+| R-184 | 12-10 | self | hud | - | 3m | hints | the wide Space pill pushes its words right of the other rows | P2-1124 |
+| R-185 | 12-10 | self | hud | - | 10m | goal text night | a lamp post behind the goal text cuts the words at night (no backing at all) | P2-1124 |
 
 ## Closed rows (18)
 
