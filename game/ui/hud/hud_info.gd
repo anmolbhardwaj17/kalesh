@@ -31,6 +31,7 @@ static func info(h: CanvasLayer) -> Dictionary:
 		"minimap": h.minimap.info(_font_px),
 		"compass": h.compass.info(),
 		"wanted": h.wanted.info(),
+		"weapon": h.weapon.info(h.motion.info().get("weapon", {})),
 		"hints": h.hints.info(),
 	}
 	var panels: Array = []
@@ -98,6 +99,9 @@ static func group_rects(h: CanvasLayer) -> Dictionary:
 	}
 	for n: String in h.slots:
 		r[n] = h.slots[n]
+	# the weapon card's place at its full size (its stack slot has no height while it is hidden, P2-1123)
+	if h.slots.has("weapon"):
+		r["weapon"] = Rect2((h.slots.weapon as Rect2).position, h.weapon.size)
 	var gv: Node = h.get_node_or_null("/root/Givers")
 	var card: Variant = gv.get("card") if gv != null else null
 	r["notifications"] = card.rect() if card is CanvasLayer and card.has_method("rect") else Rect2()

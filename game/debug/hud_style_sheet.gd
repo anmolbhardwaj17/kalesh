@@ -67,8 +67,8 @@ func _build() -> void:
 	ammo.position = Vector2(reserve.position.x - 18.0 * k - ammo.get_minimum_size().x, reserve.position.y)
 	_labels["ammo"] = ammo
 	_labels["reserve"] = reserve
-	_icon("weapon_pistol", Vector2(right - 128.0 * k, (MY + 166.0) * k), Vector2(128.0 * k, 64.0 * k))
-	_icon("weapon_lathi", Vector2(right - 192.0 * k, (MY + 236.0) * k), Vector2(192.0 * k, 96.0 * k))
+	_icon("weapon_pistol", Vector2(right - 92.0 * k, (MY + 166.0) * k), Vector2(92.0 * k, 40.0 * k))
+	_icon("weapon_lathi", Vector2(right - 150.0 * k, (MY + 220.0) * k), Vector2(150.0 * k, 20.0 * k))
 	# ---- world prompts: a key ring with its key letter, a pad ring, then the action in condensed capitals
 	# the ui.csv verb plus who words the world prompt task will use (English UI, Hinglish captions only)
 	_prompt("key_ring", "F", Words.word("prompt_get_in") % Words.word("thing_auto"), Vector2(vs.x * 0.58, vs.y * 0.52))

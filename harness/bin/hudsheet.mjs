@@ -63,7 +63,12 @@ async function crop(side) {
   if (!fs.existsSync(f)) throw new Error(`no file ${side.file}`);
   const m = await sharp(f).metadata();
   const box = clampBox(side.box, m.width, m.height);
-  return { buf: await sharp(f).extract(box).png().toBuffer(), box, name: path.basename(side.file) };
+  return { buf: await sharp(f).extract(box).png().toBuffer(), box, name: path.basename(side.file), file: side.file };
+}
+
+/** The right side's caption word: "reference" for a file under a reference folder, else "ours" (our own shot). */
+export function sideKind(file) {
+  return /(^|[\\/])reference[\\/]/.test(String(file)) ? 'reference' : 'ours';
 }
 
 export async function makeSheet({ rows, width = 1600, out, title = '' }) {
@@ -75,7 +80,7 @@ export async function makeSheet({ rows, width = 1600, out, title = '' }) {
     const b = await crop(r.ref);
     const L = layoutRow(a.box, b.box, width);
     comps.push({ input: label(`ours: ${a.name}`, L.a.w), left: PAD, top: y });
-    comps.push({ input: label(`reference: ${b.name}`, L.b.w), left: PAD + L.a.w + GAP, top: y });
+    comps.push({ input: label(`${sideKind(b.file)}: ${b.name}`, L.b.w), left: PAD + L.a.w + GAP, top: y });
     y += CAPTION_H;
     comps.push({ input: await sharp(a.buf).resize(L.a.w, L.a.h).png().toBuffer(), left: PAD, top: y });
     comps.push({ input: await sharp(b.buf).resize(L.b.w, L.b.h).png().toBuffer(), left: PAD + L.a.w + GAP, top: y });
