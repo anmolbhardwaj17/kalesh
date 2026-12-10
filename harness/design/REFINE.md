@@ -2,7 +2,7 @@
 
 Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows: 88 (open 85, closed 3). Open by sev: car 18, 10m 20, 3m 9, perf 12, check 26.
+Rows: 92 (open 89, closed 3). Open by sev: car 18, 10m 24, 3m 9, perf 12, check 26.
 
 ## How to use it
 
@@ -19,7 +19,7 @@ None: no system has 2 open rows of one class.
 
 ## Open rows by system
 
-- hud: 9 (car 2, 10m 3, 3m 2, check 2)
+- hud: 13 (car 2, 10m 7, 3m 2, check 2)
 - missions: 7 (10m 2, check 5)
 - traffic: 5 (car 1, 10m 1, perf 2, check 1)
 - harness: 4 (check 4)
@@ -65,7 +65,7 @@ None: no system has 2 open rows of one class.
 - wires (Blender): 1 (10m 1)
 - Yamuna: 1 (10m 1)
 
-## Open rows (85)
+## Open rows (89)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
@@ -154,6 +154,10 @@ None: no system has 2 open rows of one class.
 | R-086 | 12-10 | self | givers | - | check | gp_giver_phone | last run before the final givers.gd and giver_body.gd edits; the pass card was not seen together with the text, so no-text-under-card is shown by 0 overlap frames only | P2-1073 |
 | R-087 | 12-10 | self | lanes | - | perf | composite city attach | join check adds about 0.6 ms a tile on the main thread at CP (attach 0.85 ms a tile), judge in the window | P2-1097 |
 | R-088 | 12-10 | self | bake | - | check | lane graph | bake still writes wrong-way next and back links (CP 703 of 3889); fix at the source in the bake (R-056) | P2-1097 |
+| R-089 | 12-10 | self | hud | - | 10m | subtitles on foot | raised over the feet, the subtitle now covers the shins; frame the character higher like GTA VI | P2-1099 |
+| R-090 | 12-10 | self | hud | - | 10m | mission timer | appears at full strength when a timer starts while the tracker already shows | P2-1099 |
+| R-091 | 12-10 | self | hud | - | 10m | start card | subtitle top at two thirds of the height can overlap the mission start card at 77 percent | P2-1099 |
+| R-092 | 12-10 | self | hud | - | 10m | top right stack | a long phone text pushes the money below the top third | P2-1099 |
 
 ## Closed rows (3)
 

@@ -1069,6 +1069,54 @@
       "what": "bake still writes wrong-way next and back links (CP 703 of 3889); fix at the source in the bake (R-056)",
       "from": "P2-1097",
       "state": "open"
+    },
+    {
+      "id": "R-089",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "hud",
+      "class": "",
+      "sev": "10m",
+      "where": "subtitles on foot",
+      "what": "raised over the feet, the subtitle now covers the shins; frame the character higher like GTA VI",
+      "from": "P2-1099",
+      "state": "open"
+    },
+    {
+      "id": "R-090",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "hud",
+      "class": "",
+      "sev": "10m",
+      "where": "mission timer",
+      "what": "appears at full strength when a timer starts while the tracker already shows",
+      "from": "P2-1099",
+      "state": "open"
+    },
+    {
+      "id": "R-091",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "hud",
+      "class": "",
+      "sev": "10m",
+      "where": "start card",
+      "what": "subtitle top at two thirds of the height can overlap the mission start card at 77 percent",
+      "from": "P2-1099",
+      "state": "open"
+    },
+    {
+      "id": "R-092",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "hud",
+      "class": "",
+      "sev": "10m",
+      "where": "top right stack",
+      "what": "a long phone text pushes the money below the top third",
+      "from": "P2-1099",
+      "state": "open"
     }
   ],
   "notes": [
