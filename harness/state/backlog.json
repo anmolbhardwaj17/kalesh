@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-10T14:47:07.528Z",
+  "updated": "2026-12-10T15:09:48.481Z",
   "phases": [
     {
       "id": "P0",
@@ -39848,6 +39848,299 @@
       "type": "system",
       "lane": "world",
       "look": false
+    },
+    {
+      "id": "P2-1115",
+      "phase": "P2",
+      "title": "Hinglish captions: a hinglish line for every dialogue line, and verb plus who prompt words",
+      "desc": "Owner direction RP-195, Anmol 2026-12-10: \"just straight up copy paste how gta 6 has it this is how they have captions, and we'll have captions in hinglish only\", and on the current HUD: \"in ouor captions u added some backgorund trnasluent bg and font looks weird too or maybe too big map is too dakr in day and night mode not a soft looks like how i shared now\". Spec: harness/design/HUD_GTA6_REFERENCE.md section \"Owner direction 2026-12-10\". Images: harness/design/reference/hud_owner_2026-12-10/ (caption_and_prompt.png, minimap_day_night.png, wanted_ammo_weapon.png); read them downscaled to about 1600 px. The final look is built now, not left as refine work (decisions.md 2026-12-10). Our own drawn icons and fonts under the SIL Open Font License only: no Rockstar logo, no Pricedown, no GTA image file goes into game/. Content-writer task, files only, no game code. Gameplay lane, worktree .worktrees/lane2, branch task/<id>-<slug> from an up to date main. Gameplay lane file rule: never edit game/world, game/render, game/ai, game/vehicles or game/debug/fly_probe.gd (read only; the day clock game/core/day_clock.gd and state().time are read, never changed). Shared files (project.godot, harness/verify/scenarios.json, docs/GAME_HOOKS.md, docs/ARCHITECTURE.md) take small appends only. (1) game/data/lines/M01.json, M02.json, givers.json and fixture.json (about 100 lines): add a field \"hinglish\" to every line: the caption as a Delhi person would say it or text it, Hindi words in Latin letters mixed with English the way people in Delhi text (for example \"Chal bhai, family kahan khadi hai?\"), sentence case, one line of 60 characters or fewer where it fits, never over 90, no Devanagari. Keep hi, romanized and en unchanged as reference data (the subtitles and the phone card will show only hinglish; the voice requests read hinglish from now on). Phone texts in the same Hinglish texting voice. One spelling for common words across all sets (hai, nahi, kya, bhai, chal, kahan, abhi): list them in a \"_hinglish\" note at the top of each file. (2) game/data/translations/ui.csv: world prompt rows in verb plus who form, English UI (owner HUD answer Q4 A): prompt_talk_to \"Talk to %s\", prompt_get_in \"Get in %s\", prompt_get_out \"Get out\", prompt_pick_up \"Pick up %s\", prompt_open \"Open %s\", plus any verb the existing verb_* rows use; the prompt draws them in capitals. (3) Update each changed line's voice request with assets.mjs so it carries the hinglish text. STORY.md tone and the GAME.md respect rule. Pillar: Three lives, one city.",
+      "accept": [
+        "A node one-liner prints per set: lines, lines with a non-empty hinglish field (all of them), lines with any Devanagari character in hinglish (0), lines over 90 characters (0), and lines of 60 characters or fewer (at least 80 percent)",
+        "An independent reader (Sonnet, not the writer) marks 20 random hinglish lines natural Delhi Hinglish or not: at least 18 of 20 natural, and the ones marked not are rewritten",
+        "ui.csv parses with no duplicate key and has prompt_talk_to, prompt_get_in, prompt_get_out, prompt_pick_up and prompt_open, each 1 to 3 words plus the %s name where it takes one",
+        "Every voice line and effect the text needs is registered with assets.mjs (voice or sfx request) so nothing waits for audio",
+        "Respect rule (GAME.md): the lines are read for it, and the text is plain direct English or natural Hinglish with no em dashes"
+      ],
+      "deps": [
+        "P2-1076"
+      ],
+      "agent": "content-writer",
+      "priority": 2,
+      "kind": "content",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-10T15:09:48.477Z",
+      "type": "content"
+    },
+    {
+      "id": "P2-1116",
+      "phase": "P2",
+      "title": "HUD look kit: OFL fonts, text styles with a soft shadow, our own SVG icons and the side by side sheet tool",
+      "desc": "Owner direction RP-195, Anmol 2026-12-10: \"just straight up copy paste how gta 6 has it this is how they have captions, and we'll have captions in hinglish only\", and on the current HUD: \"in ouor captions u added some backgorund trnasluent bg and font looks weird too or maybe too big map is too dakr in day and night mode not a soft looks like how i shared now\". Spec: harness/design/HUD_GTA6_REFERENCE.md section \"Owner direction 2026-12-10\". Images: harness/design/reference/hud_owner_2026-12-10/ (caption_and_prompt.png, minimap_day_night.png, wanted_ammo_weapon.png); read them downscaled to about 1600 px. The final look is built now, not left as refine work (decisions.md 2026-12-10). Our own drawn icons and fonts under the SIL Open Font License only: no Rockstar logo, no Pricedown, no GTA image file goes into game/. Gameplay lane, worktree .worktrees/lane2, branch task/<id>-<slug> from an up to date main. Gameplay lane file rule: never edit game/world, game/render, game/ai, game/vehicles or game/debug/fly_probe.gd (read only; the day clock game/core/day_clock.gd and state().time are read, never changed). Shared files (project.godot, harness/verify/scenarios.json, docs/GAME_HOOKS.md, docs/ARCHITECTURE.md) take small appends only. Files: game/ui/hud/hud_style.gd (new), game/ui/fonts/ (new), game/ui/hud/icons/ (new), game/data/credits.json (rows), game/tests/, harness/bin/hudsheet.mjs (new, small). Views on the golden street: spawn pd01_auto_stand (golden corridor x 0.660 to 0.740 km, y 4.620 to 4.800 km), 1920x1080, day time=15 and night time=22 unless the task says other hours. One shared look module every HUD group will use; this task restyles no group (each group task does). (a) Fonts, each SIL OFL with its licence file: a clean plain sans in regular or medium for captions (Figtree, Inter or Hanken Grotesk from github.com/google/fonts ofl folder; compare with the caption in caption_and_prompt.png); a condensed bold sans in capitals for prompts and labels (Oswald, already in tools/kits/fonts, copy it); heavy squared numerals for ammo and money (Russo One or Anton; compare with \"29 205\" in wanted_ammo_weapon.png). (b) Text styles: caption, prompt, label, small readout, numerals; white about #F5F5F2 with a soft dark shadow or outline (about 40 to 60 percent black, 4 to 8 px soft), never a panel behind text. (c) The frosted panel tint pair as a function of the game hour: light grey by day, soft navy and violet by night, eased through dawn and dusk (the minimap and the phone card use it). (d) SVG icons drawn by us: star (filled and dim), the four police knowledge chips (witnesses: two heads, clothes: a hanger, face: a head, vehicle: a car), a button ring glyph for keyboard keys and for pad buttons, player arrow, north disc, waypoint dot, objective dot, and side views of the SLICE weapons (pistol, lathi; GAME.md \"Weapons\"). (e) hudsheet.mjs: our PNG plus a reference image and a crop box in, a side by side PNG about 1600 px wide out, under harness/reports/hud/<task id>/. Side by side: harness/bin/hudsheet.mjs (from the HUD look kit task) puts our shot beside the named reference crop, about 1600 px wide, under harness/reports/hud/<task id>/. Reader: one independent Sonnet reader (never the builder) reads the sheet at the common bar (what a player notices in normal play) and writes a difference list; a difference a player notices is fixed once in this task, the rest are refine rows (task.mjs done --refine). Pillar: Filmi, never cheap.",
+      "accept": [
+        "A type and icon sheet (every text style and icon over a day and a night street frame at 1920x1080) put by hudsheet.mjs beside crops of the three reference images; the independent reader finds the caption face plain, the prompt capitals condensed and the numerals heavy like the reference, and 0 panels behind text",
+        "game/tests/test_hud_style.gd: every font loads and every icon imports and draws at 24 to 64 px; the tint gives panel luminance 0.6 to 0.8 at 13:00 and 0.12 to 0.25 at 23:00 with blue above red above green, and moves at most 0.05 per game minute through dawn and dusk",
+        "Every font in game/ui/fonts has its OFL licence file and a credits.json row; a search of game/ finds 0 files or names with Pricedown, Rockstar or GTA",
+        "A scenario or play script drives the feature with real inputs only (no position or flag writes) and its shots show it working; the scenario name is in the report",
+        "Any new debug hook is under window.__game.debug and documented in docs/GAME_HOOKS.md; the game logs no console error",
+        "Unit tests cover the pure logic (state machines, maths, data validation) and pass"
+      ],
+      "deps": [
+        "P2-1076"
+      ],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-10T15:09:48.478Z",
+      "model": "opus",
+      "type": "system"
+    },
+    {
+      "id": "P2-1117",
+      "phase": "P2",
+      "title": "Captions like GTA VI: one small Hinglish line in plain white sans, no background panel",
+      "desc": "Owner direction RP-195, Anmol 2026-12-10: \"just straight up copy paste how gta 6 has it this is how they have captions, and we'll have captions in hinglish only\", and on the current HUD: \"in ouor captions u added some backgorund trnasluent bg and font looks weird too or maybe too big map is too dakr in day and night mode not a soft looks like how i shared now\". Spec: harness/design/HUD_GTA6_REFERENCE.md section \"Owner direction 2026-12-10\". Images: harness/design/reference/hud_owner_2026-12-10/ (caption_and_prompt.png, minimap_day_night.png, wanted_ammo_weapon.png); read them downscaled to about 1600 px. The final look is built now, not left as refine work (decisions.md 2026-12-10). Our own drawn icons and fonts under the SIL Open Font License only: no Rockstar logo, no Pricedown, no GTA image file goes into game/. Gameplay lane, worktree .worktrees/lane2, branch task/<id>-<slug> from an up to date main. Gameplay lane file rule: never edit game/world, game/render, game/ai, game/vehicles or game/debug/fly_probe.gd (read only; the day clock game/core/day_clock.gd and state().time are read, never changed). Shared files (project.godot, harness/verify/scenarios.json, docs/GAME_HOOKS.md, docs/ARCHITECTURE.md) take small appends only. Files: game/ui/hud/subtitles.gd, game/ui/hud/phone_card.gd (the line text only), game/missions/lines_model.gd (validation only), game/data/hud.json, game/tests/, harness/verify/scripts/. Views on the golden street: spawn pd01_auto_stand (golden corridor x 0.660 to 0.740 km, y 4.620 to 4.800 km), 1920x1080, day time=15 and night time=22 unless the task says other hours. Today subtitles.gd draws a dark panel at 72 percent opacity, the speaker at 18 px, the romanized line at 28 px and an English row at 22 px: the owner's three faults (the translucent box, the odd font, too big). Build to caption_and_prompt.png: bottom centre, plain white sans from hud_style.gd in sentence case, a soft dark shadow only, no box or panel, no speaker colour bar, no speaker name by default (hud.json subtitles.speaker false), no English row and no Devanagari row (captions are Hinglish only). The text is the line's \"hinglish\" field (the Hinglish captions task); a line without one shows romanized and debug.hud flags it. Size 22 to 24 px at 1080p, scaled with the height. One line where it fits, at most 2 rows inside 60 percent of the width. It stays on the HUD base line above the entry prompt fallback (P2-1099) and below the world prompt. The phone card's line shows the hinglish text only. lines_model.gd validation fails on any line without hinglish. Close with task.mjs refine close --by <id>: R-075 (Devanagari row, now not wanted), R-089 (covers the shins on foot), R-091 and R-102 (tight against the start card), each only when the shot shows it gone. Side by side: harness/bin/hudsheet.mjs (from the HUD look kit task) puts our shot beside the named reference crop, about 1600 px wide, under harness/reports/hud/<task id>/. Reader: one independent Sonnet reader (never the builder) reads the sheet at the common bar (what a player notices in normal play) and writes a difference list; a difference a player notices is fixed once in this task, the rest are refine rows (task.mjs done --refine). Pillar: Filmi, never cheap.",
+      "accept": [
+        "Scenario gp_captions (spawn pd01_auto_stand, an M01 line played by its real cue, at time=15 and time=22): debug.hud subtitles shows 0 background panel, 1 text row at 22 to 24 px at 1080p, no speaker and no English row; hudsheet puts it beside the caption in caption_and_prompt.png by day and by night, and the independent reader finds the owner's faults gone (no translucent box, a plain clean sans, not too big) and the line readable over the street",
+        "game/tests/test_captions.gd: every line of game/data/lines/*.json has a hinglish caption, the subtitle and the phone card draw that text only (0 Devanagari characters, 0 English rows), and a 90 character line wraps to at most 2 rows inside 60 percent of the width",
+        "On foot the caption overlaps the character's shins by 0 px (shot gp_captions_foot) and the DRV0 start card by 0 px by rect (scenario log)",
+        "A scenario or play script drives the feature with real inputs only (no position or flag writes) and its shots show it working; the scenario name is in the report",
+        "Any new debug hook is under window.__game.debug and documented in docs/GAME_HOOKS.md; the game logs no console error",
+        "Unit tests cover the pure logic (state machines, maths, data validation) and pass"
+      ],
+      "deps": [
+        "P2-1115",
+        "P2-1116"
+      ],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-10T15:09:48.478Z",
+      "model": "opus",
+      "type": "system"
+    },
+    {
+      "id": "P2-1118",
+      "phase": "P2",
+      "title": "World button prompt like GTA VI: a white ring glyph beside the person or object and the action in condensed capitals",
+      "desc": "Owner direction RP-195, Anmol 2026-12-10: \"just straight up copy paste how gta 6 has it this is how they have captions, and we'll have captions in hinglish only\", and on the current HUD: \"in ouor captions u added some backgorund trnasluent bg and font looks weird too or maybe too big map is too dakr in day and night mode not a soft looks like how i shared now\". Spec: harness/design/HUD_GTA6_REFERENCE.md section \"Owner direction 2026-12-10\". Images: harness/design/reference/hud_owner_2026-12-10/ (caption_and_prompt.png, minimap_day_night.png, wanted_ammo_weapon.png); read them downscaled to about 1600 px. The final look is built now, not left as refine work (decisions.md 2026-12-10). Our own drawn icons and fonts under the SIL Open Font License only: no Rockstar logo, no Pricedown, no GTA image file goes into game/. Gameplay lane, worktree .worktrees/lane2, branch task/<id>-<slug> from an up to date main. Gameplay lane file rule: never edit game/world, game/render, game/ai, game/vehicles or game/debug/fly_probe.gd (read only; the day clock game/core/day_clock.gd and state().time are read, never changed). Shared files (project.godot, harness/verify/scenarios.json, docs/GAME_HOOKS.md, docs/ARCHITECTURE.md) take small appends only. Files: game/ui/hud/hud_prompt.gd, game/ui/hud/hud.gd (prompt drawing only), game/tests/, harness/verify/scripts/. Views on the golden street: spawn pd01_auto_stand (golden corridor x 0.660 to 0.740 km, y 4.620 to 4.800 km), 1920x1080, day time=15 and night time=22 unless the task says other hours. Build to the \"OPEN FOR LUCIA\" prompt in caption_and_prompt.png: it sits in the world beside the person or object (a person: beside the chest, never over the head; a vehicle: beside its nearest door), not at the screen edge. A white ring with the button glyph inside (from the kit; the key comes from the InputMap so a remap shows, a pad button when a pad is in use), then the action in white condensed bold capitals from ui.csv prompt_* rows, verb plus who (\"TALK TO CHACHA\", \"GET IN AUTO\"), soft shadow, no panel. At most 2 verbs, the second under the first. When the anchor is off screen the bottom centre fallback uses the same look. The usable dot keeps its outline (R-052) and hides while the player talks to that person (closes R-085). Side by side: harness/bin/hudsheet.mjs (from the HUD look kit task) puts our shot beside the named reference crop, about 1600 px wide, under harness/reports/hud/<task id>/. Reader: one independent Sonnet reader (never the builder) reads the sheet at the common bar (what a player notices in normal play) and writes a difference list; a difference a player notices is fixed once in this task, the rest are refine rows (task.mjs done --refine). Pillar: The city opens up.",
+      "accept": [
+        "Scenario gp_prompt_look (real inputs, spawn pd01_auto_stand): by the stand elder and by the auto door the prompt sits beside the target (anchor within 120 px of the target's projected point, 0 px over a person's head box), a ring glyph and capital words, 0 panel; hudsheet beside the prompt in caption_and_prompt.png by day and by night, read by the independent reader",
+        "game/tests/test_hud_prompt.gd: remapping interact changes the ring glyph in the next frame, the pad flag shows the pad glyph, and the words come from the prompt_* rows with the name filled in",
+        "While the elder talks the usable dot over him is hidden (closes R-085) and no prompt shows more than 2 verbs over the gp_prompt_look run (scenario log)",
+        "Any new debug hook is under window.__game.debug and documented in docs/GAME_HOOKS.md; the game logs no console error",
+        "Unit tests cover the pure logic (state machines, maths, data validation) and pass"
+      ],
+      "deps": [
+        "P2-1115",
+        "P2-1116"
+      ],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-10T15:09:48.479Z",
+      "model": "opus",
+      "type": "system"
+    },
+    {
+      "id": "P2-1119",
+      "phase": "P2",
+      "title": "Minimap panel like GTA VI: a frosted see-through rounded rectangle, light by day, soft navy and violet by night",
+      "desc": "Owner direction RP-195, Anmol 2026-12-10: \"just straight up copy paste how gta 6 has it this is how they have captions, and we'll have captions in hinglish only\", and on the current HUD: \"in ouor captions u added some backgorund trnasluent bg and font looks weird too or maybe too big map is too dakr in day and night mode not a soft looks like how i shared now\". Spec: harness/design/HUD_GTA6_REFERENCE.md section \"Owner direction 2026-12-10\". Images: harness/design/reference/hud_owner_2026-12-10/ (caption_and_prompt.png, minimap_day_night.png, wanted_ammo_weapon.png); read them downscaled to about 1600 px. The final look is built now, not left as refine work (decisions.md 2026-12-10). Our own drawn icons and fonts under the SIL Open Font License only: no Rockstar logo, no Pricedown, no GTA image file goes into game/. Gameplay lane, worktree .worktrees/lane2, branch task/<id>-<slug> from an up to date main. Gameplay lane file rule: never edit game/world, game/render, game/ai, game/vehicles or game/debug/fly_probe.gd (read only; the day clock game/core/day_clock.gd and state().time are read, never changed). Shared files (project.godot, harness/verify/scenarios.json, docs/GAME_HOOKS.md, docs/ARCHITECTURE.md) take small appends only. Files: game/ui/hud/minimap.gd, game/ui/hud/minimap_model.gd, a small shader under game/ui/hud/, game/data/hud.json, game/tests/, harness/verify/scripts/. Views on the golden street: spawn pd01_auto_stand (golden corridor x 0.660 to 0.740 km, y 4.620 to 4.800 km), 1920x1080, day time=15 and night time=22 unless the task says other hours. The owner's fault: the map is too dark by day and by night, a dark block, not the soft look of minimap_day_night.png. Today minimap.gd fills an opaque near black BG (0.12) with grey roads. Build: a frosted panel (a BackBufferCopy and a blur shader of the screen behind the rect), rounded rectangle about 1.7 to 1 with corners about 18 px at 1080p, bottom left as now; the tint from hud_style.gd's day and night pair on the game hour (light grey by day, soft navy and violet by night, eased through dawn and dusk); the world shows through. Roads light and soft (near white by day, light violet grey by night), blocks one soft step from the ground. The player arrow white in a small dark disc at about 75 percent of the height; heading up in a vehicle and north up on foot (owner HUD answer Q3 A stays). North a small lettered disc riding the edge at the north bearing. The distance to the goal top left inside the panel in small white text (\"1.62 km\", metres under 1 km). Behaviour (Dynamic visibility, zoom, readout logic) unchanged. Route and marks styling is the next task. Close R-040 (shape settled). Side by side: harness/bin/hudsheet.mjs (from the HUD look kit task) puts our shot beside the named reference crop, about 1600 px wide, under harness/reports/hud/<task id>/. Reader: one independent Sonnet reader (never the builder) reads the sheet at the common bar (what a player notices in normal play) and writes a difference list; a difference a player notices is fixed once in this task, the rest are refine rows (task.mjs done --refine). Pillar: The city opens up.",
+      "accept": [
+        "Scenario gp_minimap_look (in the auto with a target) at time=13 and time=23: the panel's mean luminance is 0.55 to 0.80 by day and 0.15 to 0.30 at night with blue above red above green, and the world shows through (a bright object behind the rect changes the panel's pixels; panel alpha 0.5 to 0.75)",
+        "hudsheet puts our day shot beside the Day half and our night shot beside the Night half of minimap_day_night.png; the independent reader finds the owner's fault gone (not too dark, soft and frosted, not a dark block) and the shape, arrow disc, N disc and distance text matching at normal viewing",
+        "Through dusk (time 17.5 to 19.5, clock running) the tint moves at most 0.02 luminance per frame (scenario log), and the N disc sits within 3 degrees of true north at 4 headings",
+        "A scenario or play script drives the feature with real inputs only (no position or flag writes) and its shots show it working; the scenario name is in the report",
+        "Any new debug hook is under window.__game.debug and documented in docs/GAME_HOOKS.md; the game logs no console error",
+        "Unit tests cover the pure logic (state machines, maths, data validation) and pass"
+      ],
+      "deps": [
+        "P2-1116"
+      ],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-10T15:09:48.479Z",
+      "model": "opus",
+      "type": "system"
+    },
+    {
+      "id": "P2-1120",
+      "phase": "P2",
+      "title": "Minimap route and marks like GTA VI: a thick glowing line that fades toward the player, an edge dot and white waypoint dots",
+      "desc": "Owner direction RP-195, Anmol 2026-12-10: \"just straight up copy paste how gta 6 has it this is how they have captions, and we'll have captions in hinglish only\", and on the current HUD: \"in ouor captions u added some backgorund trnasluent bg and font looks weird too or maybe too big map is too dakr in day and night mode not a soft looks like how i shared now\". Spec: harness/design/HUD_GTA6_REFERENCE.md section \"Owner direction 2026-12-10\". Images: harness/design/reference/hud_owner_2026-12-10/ (caption_and_prompt.png, minimap_day_night.png, wanted_ammo_weapon.png); read them downscaled to about 1600 px. The final look is built now, not left as refine work (decisions.md 2026-12-10). Our own drawn icons and fonts under the SIL Open Font License only: no Rockstar logo, no Pricedown, no GTA image file goes into game/. Gameplay lane, worktree .worktrees/lane2, branch task/<id>-<slug> from an up to date main. Gameplay lane file rule: never edit game/world, game/render, game/ai, game/vehicles or game/debug/fly_probe.gd (read only; the day clock game/core/day_clock.gd and state().time are read, never changed). Shared files (project.godot, harness/verify/scenarios.json, docs/GAME_HOOKS.md, docs/ARCHITECTURE.md) take small appends only. Files: game/ui/hud/minimap.gd, game/ui/hud/minimap_model.gd, game/tests/, harness/verify/scripts/. Views on the golden street: spawn pd01_auto_stand (golden corridor x 0.660 to 0.740 km, y 4.620 to 4.800 km), 1920x1080, day time=15 and night time=22 unless the task says other hours. Build to minimap_day_night.png: the route a thick line (8 to 10 px at 1080p) with a soft glow, solid toward the goal and fading out over the last stretch near the player arrow; the destination a filled dot in the route colour, clamped onto the panel edge when off the map; waypoints and stops small white dots; giver and custom markers small discs with the kit's icons. Colours stay ours (marigold to an objective, white to a player waypoint; HUD.md), only the form follows the image. Route logic (gps.gd) is unchanged. Side by side: harness/bin/hudsheet.mjs (from the HUD look kit task) puts our shot beside the named reference crop, about 1600 px wide, under harness/reports/hud/<task id>/. Reader: one independent Sonnet reader (never the builder) reads the sheet at the common bar (what a player notices in normal play) and writes a difference list; a difference a player notices is fixed once in this task, the rest are refine rows (task.mjs done --refine). Pillar: The city opens up.",
+      "accept": [
+        "gp_minimap_route passes unchanged and the new scenario gp_minimap_marks shows the route 8 to 10 px wide at 1080p, its alpha under 0.2 within 30 px of the arrow and over 0.8 mid route, and the destination dot on the panel edge within 2 px when the goal is off the map",
+        "hudsheet beside minimap_day_night.png by day and by night; the independent reader finds the line weight, glow, fade, edge dot and white dots matching at normal viewing",
+        "game/tests/test_minimap_marks.gd: waypoint dots, giver and custom marker icons draw from the kit and overlap the distance text and the N disc by 0 px (rects)",
+        "A scenario or play script drives the feature with real inputs only (no position or flag writes) and its shots show it working; the scenario name is in the report",
+        "Any new debug hook is under window.__game.debug and documented in docs/GAME_HOOKS.md; the game logs no console error",
+        "Unit tests cover the pure logic (state machines, maths, data validation) and pass"
+      ],
+      "deps": [
+        "P2-1119"
+      ],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-10T15:09:48.479Z",
+      "model": "opus",
+      "type": "system"
+    },
+    {
+      "id": "P2-1121",
+      "phase": "P2",
+      "title": "Compass like GTA VI: no bar, faint letters and white marker discs top centre",
+      "desc": "Owner direction RP-195, Anmol 2026-12-10: \"just straight up copy paste how gta 6 has it this is how they have captions, and we'll have captions in hinglish only\", and on the current HUD: \"in ouor captions u added some backgorund trnasluent bg and font looks weird too or maybe too big map is too dakr in day and night mode not a soft looks like how i shared now\". Spec: harness/design/HUD_GTA6_REFERENCE.md section \"Owner direction 2026-12-10\". Images: harness/design/reference/hud_owner_2026-12-10/ (caption_and_prompt.png, minimap_day_night.png, wanted_ammo_weapon.png); read them downscaled to about 1600 px. The final look is built now, not left as refine work (decisions.md 2026-12-10). Our own drawn icons and fonts under the SIL Open Font License only: no Rockstar logo, no Pricedown, no GTA image file goes into game/. Gameplay lane, worktree .worktrees/lane2, branch task/<id>-<slug> from an up to date main. Gameplay lane file rule: never edit game/world, game/render, game/ai, game/vehicles or game/debug/fly_probe.gd (read only; the day clock game/core/day_clock.gd and state().time are read, never changed). Shared files (project.godot, harness/verify/scenarios.json, docs/GAME_HOOKS.md, docs/ARCHITECTURE.md) take small appends only. Files: game/ui/hud/compass.gd, game/ui/hud/compass_model.gd (draw data only), game/tests/, harness/verify/scripts/gp_compass.js. Views on the golden street: spawn pd01_auto_stand (golden corridor x 0.660 to 0.740 km, y 4.620 to 4.800 km), 1920x1080, day time=15 and night time=22 unless the task says other hours. The top of caption_and_prompt.png shows the GTA VI compass: no strip behind it, small faint letters, a marker as a small white disc with a dark glyph at top centre. Today compass.gd draws a grey strip in the default font (R-103). Restyle: no background bar; cardinal letters small and faint (50 to 65 percent white) with the kit's soft shadow; markers as small white discs with the kit's icons (objective, waypoint, giver, custom); the target's distance in small white text under its marker. Bearings, clamping and the Off, Dynamic, On modes stay as built (P2-1101). Close R-103, and R-104 once a giver marker is bearing checked. Side by side: harness/bin/hudsheet.mjs (from the HUD look kit task) puts our shot beside the named reference crop, about 1600 px wide, under harness/reports/hud/<task id>/. Reader: one independent Sonnet reader (never the builder) reads the sheet at the common bar (what a player notices in normal play) and writes a difference list; a difference a player notices is fixed once in this task, the rest are refine rows (task.mjs done --refine). Pillar: The city opens up.",
+      "accept": [
+        "gp_compass passes with the new look (every marker within 2 degrees of its bearing) and debug.hud compass reports 0 background panel",
+        "hudsheet beside the top crop of caption_and_prompt.png by day and by night, read by the independent reader at the common bar",
+        "With givers=on and a giver within 150 m its marker sits within 2 degrees of its true bearing (closes R-104; scenario log)",
+        "A scenario or play script drives the feature with real inputs only (no position or flag writes) and its shots show it working; the scenario name is in the report",
+        "Any new debug hook is under window.__game.debug and documented in docs/GAME_HOOKS.md; the game logs no console error",
+        "Unit tests cover the pure logic (state machines, maths, data validation) and pass"
+      ],
+      "deps": [
+        "P2-1116"
+      ],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-10T15:09:48.479Z",
+      "model": "opus",
+      "type": "system"
+    },
+    {
+      "id": "P2-1122",
+      "phase": "P2",
+      "title": "Wanted stars and police knowledge chips top right, like GTA VI",
+      "desc": "Owner direction RP-195, Anmol 2026-12-10: \"just straight up copy paste how gta 6 has it this is how they have captions, and we'll have captions in hinglish only\", and on the current HUD: \"in ouor captions u added some backgorund trnasluent bg and font looks weird too or maybe too big map is too dakr in day and night mode not a soft looks like how i shared now\". Spec: harness/design/HUD_GTA6_REFERENCE.md section \"Owner direction 2026-12-10\". Images: harness/design/reference/hud_owner_2026-12-10/ (caption_and_prompt.png, minimap_day_night.png, wanted_ammo_weapon.png); read them downscaled to about 1600 px. The final look is built now, not left as refine work (decisions.md 2026-12-10). Our own drawn icons and fonts under the SIL Open Font License only: no Rockstar logo, no Pricedown, no GTA image file goes into game/. Gameplay lane, worktree .worktrees/lane2, branch task/<id>-<slug> from an up to date main. Gameplay lane file rule: never edit game/world, game/render, game/ai, game/vehicles or game/debug/fly_probe.gd (read only; the day clock game/core/day_clock.gd and state().time are read, never changed). Shared files (project.godot, harness/verify/scenarios.json, docs/GAME_HOOKS.md, docs/ARCHITECTURE.md) take small appends only. Files: game/ui/hud/ (a new hud_wanted.gd), game/data/hud.json, game/tests/, harness/verify/scripts/. Views on the golden street: spawn pd01_auto_stand (golden corridor x 0.660 to 0.740 km, y 4.620 to 4.800 km), 1920x1080, day time=15 and night time=22 unless the task says other hours. No wanted system exists yet (DEFERRED.md \"Wanted HUD\"): build the HUD part now on the interface the wanted system will call, Hud.set_wanted({level 0 to 5, searching, known: [witnesses, clothes, face, vehicle]}), plus hud('demo', {wanted: ...}) to drive it. Build to wanted_ammo_weapon.png: top right in the wanted slot P2-1099 reserved, right aligned, no panel. 5 stars (GAME.md wanted levels 1 to 5; the image has 6, we keep 5), our own star icon, filled white for the current level and dim grey (about 35 percent) for the rest, soft shadow; while searching the filled stars blink (0.5 s on, 0.5 s off; reduced motion: a soft pulse). Level 0 hides the group through the motion module. Under the stars, round dark red chips (about #8E1B1B) with white icons for what the police know, only the known ones, right aligned. \"Lal Batti\" stays the wanted level's name in words (GAME.md); the HUD draws stars by the owner's 2026-12-10 direction. The search tint of the minimap and the compass police tint stay deferred. Side by side: harness/bin/hudsheet.mjs (from the HUD look kit task) puts our shot beside the named reference crop, about 1600 px wide, under harness/reports/hud/<task id>/. Reader: one independent Sonnet reader (never the builder) reads the sheet at the common bar (what a player notices in normal play) and writes a difference list; a difference a player notices is fixed once in this task, the rest are refine rows (task.mjs done --refine). Pillar: Filmi, never cheap.",
+      "accept": [
+        "Scenario gp_hud_wanted (the demo hook through levels 0 to 5, searching on and off, 0 to 4 chips): debug.hud wanted reports the right filled and dim star counts at every level, chips only for known items, and the group hidden at level 0; shots by day and by night",
+        "hudsheet beside the stars and chips of wanted_ammo_weapon.png; the independent reader finds the star shape, the filled against dim contrast, the chip colour and the icons reading like the reference at normal viewing",
+        "With stars, chips, the weapon slot, the money and a long phone card all on, the top right stack overlaps by 0 px and the money stays in the top third (closes R-092; test_hud_wanted.gd)",
+        "A scenario or play script drives the feature with real inputs only (no position or flag writes) and its shots show it working; the scenario name is in the report",
+        "Any new debug hook is under window.__game.debug and documented in docs/GAME_HOOKS.md; the game logs no console error",
+        "Unit tests cover the pure logic (state machines, maths, data validation) and pass"
+      ],
+      "deps": [
+        "P2-1116"
+      ],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-10T15:09:48.479Z",
+      "model": "opus",
+      "type": "system"
+    },
+    {
+      "id": "P2-1123",
+      "phase": "P2",
+      "title": "Ammo and weapon card top right, like GTA VI: heavy numerals and a side view of the weapon",
+      "desc": "Owner direction RP-195, Anmol 2026-12-10: \"just straight up copy paste how gta 6 has it this is how they have captions, and we'll have captions in hinglish only\", and on the current HUD: \"in ouor captions u added some backgorund trnasluent bg and font looks weird too or maybe too big map is too dakr in day and night mode not a soft looks like how i shared now\". Spec: harness/design/HUD_GTA6_REFERENCE.md section \"Owner direction 2026-12-10\". Images: harness/design/reference/hud_owner_2026-12-10/ (caption_and_prompt.png, minimap_day_night.png, wanted_ammo_weapon.png); read them downscaled to about 1600 px. The final look is built now, not left as refine work (decisions.md 2026-12-10). Our own drawn icons and fonts under the SIL Open Font License only: no Rockstar logo, no Pricedown, no GTA image file goes into game/. Gameplay lane, worktree .worktrees/lane2, branch task/<id>-<slug> from an up to date main. Gameplay lane file rule: never edit game/world, game/render, game/ai, game/vehicles or game/debug/fly_probe.gd (read only; the day clock game/core/day_clock.gd and state().time are read, never changed). Shared files (project.godot, harness/verify/scenarios.json, docs/GAME_HOOKS.md, docs/ARCHITECTURE.md) take small appends only. Files: game/ui/hud/ (a new hud_weapon.gd), game/data/hud.json, game/tests/, harness/verify/scripts/. Views on the golden street: spawn pd01_auto_stand (golden corridor x 0.660 to 0.740 km, y 4.620 to 4.800 km), 1920x1080, day time=15 and night time=22 unless the task says other hours. No combat system exists yet: build the HUD part on the interface combat will call, Hud.set_weapon({id, clip, reserve}), plus hud('demo', {weapon: ...}). Build to wanted_ammo_weapon.png: under the police chips, right aligned, no panel: the clip count in white and the reserve in light grey in the kit's heavy numerals with a dark outline, then our own side view of the weapon (pistol, lathi; a melee weapon shows no numbers). It follows the calm rule with the vitals (fades after 8 s calm through the motion module) and wakes within 2 frames on fire or a switch; numbers ease (HUD_GTA6_REFERENCE.md section 6 rule 8). Side by side: harness/bin/hudsheet.mjs (from the HUD look kit task) puts our shot beside the named reference crop, about 1600 px wide, under harness/reports/hud/<task id>/. Reader: one independent Sonnet reader (never the builder) reads the sheet at the common bar (what a player notices in normal play) and writes a difference list; a difference a player notices is fixed once in this task, the rest are refine rows (task.mjs done --refine). Pillar: Filmi, never cheap.",
+      "accept": [
+        "Scenario gp_hud_weapon (demo: pistol 12 and 48, fire 3 to 9 and 48, switch to the lathi): debug.hud weapon shows the right numbers and icon, the lathi with no numbers; hidden after 8 s calm and back within 2 frames of a fire",
+        "hudsheet beside the ammo and weapon of wanted_ammo_weapon.png by day and by night, read by the independent reader at the common bar",
+        "With stars, chips and the weapon card all on, the block keeps its right edge within 2 px and overlaps by 0 px (test_hud_weapon.gd)",
+        "A scenario or play script drives the feature with real inputs only (no position or flag writes) and its shots show it working; the scenario name is in the report",
+        "Any new debug hook is under window.__game.debug and documented in docs/GAME_HOOKS.md; the game logs no console error",
+        "Unit tests cover the pure logic (state machines, maths, data validation) and pass"
+      ],
+      "deps": [
+        "P2-1116",
+        "P2-1122"
+      ],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-10T15:09:48.480Z",
+      "model": "opus",
+      "type": "system"
+    },
+    {
+      "id": "P2-1124",
+      "phase": "P2",
+      "title": "Every other HUD text group in the GTA VI type: tracker, timer, money, phone card, hints, speed and the Saved note",
+      "desc": "Owner direction RP-195, Anmol 2026-12-10: \"just straight up copy paste how gta 6 has it this is how they have captions, and we'll have captions in hinglish only\", and on the current HUD: \"in ouor captions u added some backgorund trnasluent bg and font looks weird too or maybe too big map is too dakr in day and night mode not a soft looks like how i shared now\". Spec: harness/design/HUD_GTA6_REFERENCE.md section \"Owner direction 2026-12-10\". Images: harness/design/reference/hud_owner_2026-12-10/ (caption_and_prompt.png, minimap_day_night.png, wanted_ammo_weapon.png); read them downscaled to about 1600 px. The final look is built now, not left as refine work (decisions.md 2026-12-10). Our own drawn icons and fonts under the SIL Open Font License only: no Rockstar logo, no Pricedown, no GTA image file goes into game/. Gameplay lane, worktree .worktrees/lane2, branch task/<id>-<slug> from an up to date main. Gameplay lane file rule: never edit game/world, game/render, game/ai, game/vehicles or game/debug/fly_probe.gd (read only; the day clock game/core/day_clock.gd and state().time are read, never changed). Shared files (project.godot, harness/verify/scenarios.json, docs/GAME_HOOKS.md, docs/ARCHITECTURE.md) take small appends only. Files: game/ui/hud/ (hud.gd, hud_hints.gd, phone_card.gd, save_note.gd, hud_info.gd drawing only), game/tests/, harness/verify/scripts/. Views on the golden street: spawn pd01_auto_stand (golden corridor x 0.660 to 0.740 km, y 4.620 to 4.800 km), 1920x1080, day time=15 and night time=22 unless the task says other hours. After the kit, these groups still draw grey panels and the default font (R-037 Saved note, R-097 hint stack, R-084 phone card header). Move each onto hud_style.gd: white text with the soft shadow and no panel where GTA VI shows none (objective tracker, mission timer, money, speed, hint stack: hints use the kit's ring glyphs like the world prompt), money in the kit's numerals; the phone card keeps a card, frosted in the minimap's tint pair; the Saved note in the label style. Layout, timings and modes stay as built (P2-1099 to P2-1101). Close with task.mjs refine close --by <id>: R-037, R-084, R-097, and R-043 (the Q1 B louder filmi look, replaced by the owner's 2026-12-10 GTA VI direction; say so in the note). Side by side: harness/bin/hudsheet.mjs (from the HUD look kit task) puts our shot beside the named reference crop, about 1600 px wide, under harness/reports/hud/<task id>/. Reader: one independent Sonnet reader (never the builder) reads the sheet at the common bar (what a player notices in normal play) and writes a difference list; a difference a player notices is fixed once in this task, the rest are refine rows (task.mjs done --refine). Pillar: Filmi, never cheap.",
+      "accept": [
+        "gp_hud_corners and gp_hud_calm pass unchanged with the new look; debug.hud reports 0 grey panels on the tracker, timer, money, speed and hints, and every text group in a kit font",
+        "hudsheet puts gp_hud_corners_drive and gp_hud_corners_foot by day and by night beside caption_and_prompt.png and wanted_ammo_weapon.png; the independent reader finds every group of one family with the reference at normal viewing",
+        "The phone card header names the sender once (R-084) and the hint ring glyphs follow a remap in the next frame (test)",
+        "A scenario or play script drives the feature with real inputs only (no position or flag writes) and its shots show it working; the scenario name is in the report",
+        "Any new debug hook is under window.__game.debug and documented in docs/GAME_HOOKS.md; the game logs no console error",
+        "Unit tests cover the pure logic (state machines, maths, data validation) and pass"
+      ],
+      "deps": [
+        "P2-1116"
+      ],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-10T15:09:48.481Z",
+      "model": "opus",
+      "type": "system"
+    },
+    {
+      "id": "P2-1125",
+      "phase": "P2",
+      "title": "The whole new HUD in M01 by day and by night: every group together, nothing overlaps",
+      "desc": "Owner direction RP-195, Anmol 2026-12-10: \"just straight up copy paste how gta 6 has it this is how they have captions, and we'll have captions in hinglish only\", and on the current HUD: \"in ouor captions u added some backgorund trnasluent bg and font looks weird too or maybe too big map is too dakr in day and night mode not a soft looks like how i shared now\". Spec: harness/design/HUD_GTA6_REFERENCE.md section \"Owner direction 2026-12-10\". Images: harness/design/reference/hud_owner_2026-12-10/ (caption_and_prompt.png, minimap_day_night.png, wanted_ammo_weapon.png); read them downscaled to about 1600 px. The final look is built now, not left as refine work (decisions.md 2026-12-10). Our own drawn icons and fonts under the SIL Open Font License only: no Rockstar logo, no Pricedown, no GTA image file goes into game/. Gameplay lane, worktree .worktrees/lane2, branch task/<id>-<slug> from an up to date main. Gameplay lane file rule: never edit game/world, game/render, game/ai, game/vehicles or game/debug/fly_probe.gd (read only; the day clock game/core/day_clock.gd and state().time are read, never changed). Shared files (project.godot, harness/verify/scenarios.json, docs/GAME_HOOKS.md, docs/ARCHITECTURE.md) take small appends only. Files: game/ui/hud/ (layout fixes only), game/data/hud.json, harness/verify/scripts/. Views on the golden street: spawn pd01_auto_stand (golden corridor x 0.660 to 0.740 km, y 4.620 to 4.800 km), 1920x1080, day time=15 and night time=22 unless the task says other hours. New to play for the owner: start a new game at the stand elder on the golden street and play M01 Train at 6:10 with the GTA VI style HUD and Hinglish captions: frosted minimap by day and night, captions with no box, world prompts with ring glyphs, the faint compass. Run the M01 play script (harness/verify/milestones/M01.js, real inputs) once at the mission's own hour and once with time=22, sampling debug.hud 4 times a second, and fix any overlap found between captions, prompts, the start and pass cards, the compass, the minimap and the top right stack (layout values only; no group is restyled here). Side by side: harness/bin/hudsheet.mjs (from the HUD look kit task) puts our shot beside the named reference crop, about 1600 px wide, under harness/reports/hud/<task id>/. Reader: one independent Sonnet reader (never the builder) reads the sheet at the common bar (what a player notices in normal play) and writes a difference list; a difference a player notices is fixed once in this task, the rest are refine rows (task.mjs done --refine). Pillar: Three lives, one city.",
+      "accept": [
+        "node harness/bin/verify.mjs --milestone M01 --jobs 1 passes on the new HUD, and its beat shots show the caption, prompt and minimap in the new look",
+        "Across the whole M01 run by day and at time=22, visible HUD groups overlap by 0 px (debug.hud 4 times a second, the count printed) and 0 groups sit in the centre third except a prompt on an object",
+        "A whole screen sheet (6 beat shots by day and by night) beside the three reference images, read by the independent reader at the common bar; a difference a player notices is fixed once, the rest are refine rows",
+        "A scenario or play script drives the feature with real inputs only (no position or flag writes) and its shots show it working; the scenario name is in the report",
+        "Any new debug hook is under window.__game.debug and documented in docs/GAME_HOOKS.md; the game logs no console error",
+        "Unit tests cover the pure logic (state machines, maths, data validation) and pass"
+      ],
+      "deps": [
+        "P2-1117",
+        "P2-1118",
+        "P2-1119",
+        "P2-1120",
+        "P2-1121",
+        "P2-1122",
+        "P2-1123",
+        "P2-1124"
+      ],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-10T15:09:48.481Z",
+      "model": "opus",
+      "type": "system"
     }
   ]
 }
