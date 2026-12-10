@@ -46,7 +46,7 @@ medal_none,No medal
 hook_drv0,The stand is watching. Tomorrow the real fares start.
 goal_drv0t_hold,Hold at the drop zone
 map_title,Map
-map_keys,"M close   Wheel or + - zoom   Drag or WASD pan   Click: set or clear a waypoint"
+map_keys,"M or Esc close   Wheel or + - zoom   Drag or WASD pan   Click: a place card, or a waypoint   Right click: name a marker   Tab filter   Enter set route"
 map_legend,Legend
 map_only,Only
 map_all,All
@@ -154,3 +154,9 @@ hint_map_zoom,Zoom
 glyph_mouse_left,Click
 glyph_mouse_drag,Drag
 glyph_mouse_wheel,Wheel
+map_row_markers,My markers
+marker_new,New marker
+marker_name_hint,"Type a name, Enter to place"
+marker_place,Place
+marker_remove,Remove
+marker_route_set,Route set

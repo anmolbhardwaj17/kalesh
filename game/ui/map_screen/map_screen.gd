@@ -14,6 +14,10 @@
 ##            "Route to next mission" (the GPS target to the next giver), the district list with states and reasons
 ##   clicks   a click on the map sets the player waypoint there (white route on the minimap and road chevrons,
 ##            game/ui/gps.gd); a click on the waypoint clears it
+##   explore  (P2-1102, map_explore.gd) the pause menu's Map entry opens it too; a click on a pin shows its place card
+##            (two scripts, the what line, the straight distance, Set route); a right click names a custom marker
+##            (5 at most, kept in the save, shown on the minimap and the compass too); Tab steps the filter, Enter sets
+##            the route of the card
 ## Grey on purpose (the look pass is refine work). Draws only: the map data is signed and locked. The logic is
 ## map_model.gd, the data map_data.gd. Debug: hud('map', ...) in game/debug/mission_routes.gd (docs/GAME_HOOKS.md).
 extends CanvasLayer
@@ -23,6 +27,8 @@ const Data := preload("res://ui/map_screen/map_data.gd")
 const Words := preload("res://ui/hud/hud_words.gd")
 const SpawnPins := preload("res://world/spawn_pins.gd")
 const MapDraw := preload("res://ui/map_screen/map_draw.gd")
+const Explore := preload("res://ui/map_screen/map_explore.gd")
+const MapInfo := preload("res://ui/map_screen/map_info.gd")
 
 const PANEL := Color(0.1, 0.11, 0.12, 0.9)
 const INK := Color(0.95, 0.95, 0.92)
@@ -32,6 +38,10 @@ const PAN_PX_S := 700.0
 const DRAG_PX := 4.0
 
 var model := Model.new()
+var explore := Explore.new()
+## How the map opened last: "key" (M) or "pause" (the pause menu's Map entry).
+var opened_from := ""
+var _open_frame := -1
 var data := Data.new()
 var is_open := false
 var opens := 0
@@ -87,25 +97,42 @@ func _ready() -> void:
 	for e in data.errors:
 		push_warning("map screen: " + e)
 	_build()
+	explore.build(self, _root)
+	for e in explore.errors:
+		push_warning("map screen: " + e)
 	get_viewport().size_changed.connect(_layout)
 	_layout()
+
+
+## While a marker's name is typed, the keys go to the name field only (map_explore.gd key_while_typing).
+func _input(event: InputEvent) -> void:
+	if is_open and explore.key_while_typing(event):
+		get_viewport().set_input_as_handled()
 
 
 func _process(delta: float) -> void:
 	var world := get_tree().get_first_node_in_group("world_stream")
 	if world != null and not _tex_tried:
 		_load_texture()
+	explore.sync(_save(), get_node_or_null("/root/Hud"))
 	var key := _edge("map_screen")
 	var esc_edge := _edge("pause_menu")
 	var esc := is_open and esc_edge
-	_edge("map_zoom_in")
-	_edge("map_zoom_out")
-	if is_open and (key or esc or not _can_stay(world)):
+	for a in ["map_zoom_in", "map_zoom_out", "map_route", "map_filter"]:
+		_edge(a)
+	# the pause menu's Map entry opened it this frame (its M press is not a close)
+	var fresh := _open_frame == Engine.get_process_frames()
+	if is_open and not fresh and (key or esc or not _can_stay(world)):
 		set_open(false)
 	elif not is_open and key and can_open() == "":
 		set_open(true)
 	if not is_open:
 		return
+	if _was("map_route"):
+		explore.set_route()
+	if _was("map_filter"):
+		model.cycle_only()
+		_refresh_panel()
 	if _was("map_zoom_in"):
 		model.zoom_at(model.mid(), 1)
 	if _was("map_zoom_out"):
@@ -139,6 +166,16 @@ func can_open() -> String:
 	return ""
 
 
+## The pause menu's Map entry (P2-1102): the menu has closed itself; opens the map ("" when it opened, else why not).
+func open_from_pause() -> String:
+	var why := can_open()
+	if why == "":
+		set_open(true)
+		opened_from = "pause"
+		_open_frame = Engine.get_process_frames()
+	return why
+
+
 func _can_stay(world: Node) -> bool:
 	return world != null and get_tree().get_first_node_in_group("player") != null
 
@@ -151,6 +188,7 @@ func set_open(on: bool) -> void:
 	var clock := get_node_or_null("/root/SimClock")
 	if on:
 		opens += 1
+		opened_from = "key"
 		_req_usec = Time.get_ticks_usec()
 		_req_frame = Engine.get_process_frames()
 		open_ms = -1.0
@@ -172,6 +210,7 @@ func set_open(on: bool) -> void:
 		if _held and clock != null:
 			clock.hold({"release": true})
 		_held = false
+		explore.close()
 		_dragging = false
 		_drag_from = Vector2.INF
 		if not _verify():
@@ -217,6 +256,8 @@ func map_input(event: InputEvent) -> void:
 		elif b.button_index == MOUSE_BUTTON_LEFT and b.pressed:
 			_drag_from = at
 			_dragging = false
+		elif b.button_index == MOUSE_BUTTON_RIGHT and not b.pressed and model.image_rect().has_point(at):
+			explore.begin_entry(data.px_to_world(model.to_image(at)))
 		elif b.button_index == MOUSE_BUTTON_LEFT and not b.pressed:
 			if not _dragging and _drag_from != Vector2.INF:
 				click(at)
@@ -239,6 +280,9 @@ func click(at: Vector2) -> void:
 	if g == null or not model.image_rect().has_point(at):
 		return
 	clicks += 1
+	if explore.click(at, view, _k, _player_plan()):
+		last_click = {"screen": [at.x, at.y], "action": "select", "pin": explore.selected.get("id", "")}
+		return
 	var wp: Variant = view.get("waypoint")
 	var wp_screen: Variant = Vector2(wp.screen[0], wp.screen[1]) if wp is Dictionary and str(wp.kind) == "waypoint" else null
 	var act := Model.click_action(at, wp_screen)
@@ -270,14 +314,14 @@ func route_next() -> Dictionary:
 
 ## The screen places of everything drawn this frame (and the counts info() reports).
 func _compute() -> void:
-	var v := {"missions": [], "landmarks": [], "districts": [], "waypoint": null, "route": PackedVector2Array(), "player": null}
+	var v := {"missions": [], "landmarks": [], "districts": [], "marks": [], "waypoint": null, "route": PackedVector2Array(), "player": null}
 	if data.cal.is_empty():
 		view = v
 		return
 	if bool(model.shown.missions):
 		for m: Dictionary in givers:
 			var s := _scr(m.at)
-			v.missions.append({"ids": m.ids, "lead": m.lead, "world": [m.at.x, m.at.y], "screen": [s.x, s.y]})
+			v.missions.append({"ids": m.ids, "lead": m.lead, "who": m.get("who", ""), "name": m.get("name", ""), "world": [m.at.x, m.at.y], "screen": [s.x, s.y]})
 	if bool(model.shown.landmarks):
 		for l: Dictionary in data.landmarks:
 			var s := _scr(l.at)
@@ -286,7 +330,11 @@ func _compute() -> void:
 		var open_codes := _open_codes()
 		for d: Dictionary in data.districts:
 			var s := _scr(Vector2(float(d.label[0]), float(d.label[1])))
-			v.districts.append({"code": str(d.code), "open": open_codes.has(str(d.code)), "screen": [s.x, s.y]})
+			v.districts.append({"code": str(d.code), "open": open_codes.has(str(d.code)), "world": [float(d.label[0]), float(d.label[1])], "screen": [s.x, s.y]})
+	if bool(model.shown.markers):
+		for mk: Dictionary in explore.marks.list:
+			var s := _scr(mk.at)
+			v.marks.append({"id": mk.id, "name": mk.name, "world": [mk.at.x, mk.at.y], "screen": [s.x, s.y]})
 	var g := _gps()
 	if g != null and g.target != Vector3.INF and bool(model.shown.waypoint):
 		var t: Vector3 = g.target
@@ -438,6 +486,7 @@ func _layout() -> void:
 	_panel.size = Vector2(pw, size.y - 2.0 * m)
 	_panel.custom_minimum_size = Vector2(pw, 0)
 	_size_labels(_panel)
+	explore.layout(Rect2(_map.position, _map.size), _k)
 	if _tex != null:
 		model.layout(_tex.get_size(), Rect2(_map.position, _map.size))
 	else:
@@ -461,6 +510,14 @@ func _gps() -> Node:
 	var world := get_tree().get_first_node_in_group("world_stream")
 	var g: Variant = world.get("gps") if world != null and "gps" in world else null
 	return g if g is Node and is_instance_valid(g) else null
+
+
+func _player_plan() -> Vector2:
+	var p := get_tree().get_first_node_in_group("player") as Node3D
+	if p == null:
+		return Vector2.ZERO
+	var at: Vector3 = p.foot_position() if p.has_method("foot_position") else p.global_position
+	return Vector2(at.x, at.z)
 
 
 func _player_y() -> float:
@@ -498,16 +555,25 @@ func _read_lead() -> void:
 	if gv != null:
 		lead = str(gv.lead)
 		for m: Dictionary in gv.markers(lead):
-			list.append({"id": m.id, "lead": m.lead, "at": m.at})
-		givers = Model.group_markers(list)
+			list.append({"id": m.id, "lead": m.lead, "at": m.at, "who": m.get("who", "")})
+		givers = _named(Model.group_markers(list))
 		return
 	for m: Dictionary in data.missions:
 		if str(m.lead) != lead:
 			continue
 		var at: Variant = Data.giver_at(m, frame, pins)
 		if at is Vector2:
-			list.append({"id": m.id, "lead": m.lead, "at": at})
-	givers = Model.group_markers(list)
+			list.append({"id": m.id, "lead": m.lead, "at": at, "who": str((m.giver as Dictionary).get("who", "")) if m.giver is Dictionary else ""})
+	givers = _named(Model.group_markers(list))
+
+
+## Each giver marker's mission name word (its first mission's), for the place card.
+func _named(list: Array) -> Array:
+	for g: Dictionary in list:
+		for m: Dictionary in data.missions:
+			if str(m.id) == str((g.ids as Array)[0]):
+				g["name"] = str(m.get("name", ""))
+	return list
 
 
 func _verify() -> bool:
@@ -517,39 +583,6 @@ func _verify() -> bool:
 
 ## --- the debug hook ------------------------------------------------------------------------------------------------
 
-static func _rect(c: Control) -> Array:
-	var r := c.get_global_rect()
-	return [snappedf(r.position.x, 0.1), snappedf(r.position.y, 0.1), snappedf(r.size.x, 0.1), snappedf(r.size.y, 0.1)]
-
-
-## hud('map'): the screen's state, every marker's world and screen place, the legend's rows and the district list.
+## hud('map'): map_info.gd.
 func info() -> Dictionary:
-	var clock := get_node_or_null("/root/SimClock")
-	var legend := []
-	for row: String in _rows:
-		legend.append({"row": row, "shown": bool(model.shown[row]), "only": model.is_only(row), "text": (_rows[row].toggle as Button).text,
-			"rect": _rect(_rows[row].toggle), "onlyRect": _rect(_rows[row].only)})
-	var counts := {}
-	for k in ["missions", "landmarks", "districts"]:
-		counts[k] = (view.get(k, []) as Array).size() if is_open else 0
-	counts["waypoint"] = 1 if is_open and view.get("waypoint") != null else 0
-	counts["player"] = 1 if is_open and view.get("player") != null else 0
-	var dl := []
-	for d: Dictionary in Model.district_list(data.districts, _open_codes()):
-		dl.append({"code": d.code, "name": Words.word(str(d.name)), "open": d.open, "act": d.act,
-			"reason": "" if d.open else Words.word(str(d.reason))})
-	var ir := model.image_rect()
-	var v := view.duplicate()
-	v.erase("route")
-	var g := _gps()
-	return {
-		"open": is_open, "opens": opens, "openMs": snappedf(open_ms, 0.01), "openFrames": open_frames, "openWorkMs": snappedf(open_work_ms, 0.01), "canOpen": can_open(),
-		"held": bool(clock.held()) if clock != null else false, "simT": float(clock.t) if clock != null else 0.0,
-		"zoomStep": model.zoom_i, "zoom": Model.ZOOMS[model.zoom_i], "scale": snappedf(model.scale(), 0.00001),
-		"centre": [model.centre.x, model.centre.y], "area": [model.area.position.x, model.area.position.y, model.area.size.x, model.area.size.y],
-		"imageRect": [ir.position.x, ir.position.y, ir.size.x, ir.size.y], "image": [model.image_size.x, model.image_size.y],
-		"filters": model.shown.duplicate(), "counts": counts, "markers": v, "routePoints": (view.get("route", PackedVector2Array()) as PackedVector2Array).size(),
-		"legend": legend, "nextRect": _rect(_next), "note": _note.text, "districts": dl, "lead": lead, "clicks": clicks, "lastClick": last_click,
-		"target": {"on": g.target != Vector3.INF, "kind": str(g.kind), "lengthM": (g.route as Dictionary).get("lengthM") if not (g.route as Dictionary).is_empty() else null} if g != null else null,
-		"hudCovered": _root.is_visible_in_tree(), "errors": data.errors, "cal": data.cal,
-	}
+	return MapInfo.of(self)

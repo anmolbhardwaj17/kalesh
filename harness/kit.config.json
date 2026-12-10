@@ -15,7 +15,7 @@
     "intents": 8,
     "tasksSince": 6
   },
-  "sessionLogLimitMB": 15,
+  "sessionLogLimitMB": 0,
   "inboxTriageFrom": "2026-11-17T23:30:00Z",
   "perfBudgetsFile": "harness/verify/perf_budgets.json",
   "gameSizeEstimate": {

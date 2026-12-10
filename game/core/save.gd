@@ -88,6 +88,7 @@ static func fresh() -> Dictionary:
 			"checkpoint": null,
 			"playtimeS": 0.0,
 			"hints": {},
+			"markers": [],
 		},
 		"parts": {},
 	}
@@ -306,6 +307,17 @@ func set_hint_seen(mode: String, n: int) -> void:
 	if not (data.shared.get("hints") is Dictionary):
 		data.shared["hints"] = {}
 	data.shared.hints[mode] = maxi(0, n)
+
+
+## The player's named map markers (P2-1102, game/ui/map_screen/map_marks.gd): [{id, name, x, z}], at most 5; the map
+## screen checks what it reads back.
+func markers() -> Array:
+	var m: Variant = data.shared.get("markers")
+	return m if m is Array else []
+
+
+func set_markers(list: Array) -> void:
+	data.shared["markers"] = list.duplicate(true)
 
 
 func open_district(code: String) -> void:

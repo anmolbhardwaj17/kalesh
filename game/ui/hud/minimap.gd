@@ -10,6 +10,8 @@
 ##           while the target is past the loaded city: gps.gd interim)
 ## givers  (P2-1073) the talk givers of the playing lead (autoload Givers markers()): a marigold square with the
 ##           lead's letter, drawn only inside the map
+## custom  (P2-1102) the player's named markers (`custom`, filled by the map screen: {id: {at, colour, name}}): a
+##           small flag, clamped to the edge when off the map
 ## Visibility Dynamic, On or Off (hud.json; minimap_model.gd). Hooks left for later: the search tint (tint()), police
 ## blips and the turn card (refine rows of the wanted HUD and the route guidance).
 ## The logic is minimap_model.gd; this view steps it on the sim clock through hud.gd.
@@ -57,6 +59,10 @@ var build_ms := 0.0
 var giver_px: Array = []
 ## The readout pill's overlap with the blip (px of area; 0 wanted, R-063).
 var readout_overlap := 0.0
+## Hook for the map screen (P2-1102): custom markers {id: {at: Vector2 world plan, colour: Color, name}}.
+var custom: Dictionary = {}
+## The custom markers drawn this frame: [{id, pos: [x, y] map px, clamped}].
+var custom_px: Array = []
 ## Hook for the wanted HUD: a tint over the map during a police search (Color(0, 0, 0, 0) for none).
 var tint := Color(0, 0, 0, 0)
 
@@ -85,6 +91,7 @@ class Overlay extends Control:
 	var tint := Color(0, 0, 0, 0)
 	var givers := PackedVector2Array()
 	var giver_letter := ""
+	var flags: Array = []
 
 	func _draw() -> void:
 		if tint.a > 0.0:
@@ -97,6 +104,14 @@ class Overlay extends Control:
 			var fs := int(h * 1.6)
 			var w := f.get_string_size(giver_letter, HORIZONTAL_ALIGNMENT_LEFT, -1, fs)
 			draw_string(f, g + Vector2(-w.x * 0.5, fs * 0.36), giver_letter, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color(0.08, 0.08, 0.08))
+		for fl: Array in flags:
+			var q: Vector2 = fl[0]
+			var top := q + Vector2(0, -blip_r * 2.2)
+			var pen := PackedVector2Array([top, top + Vector2(blip_r * 1.4, blip_r * 0.55), top + Vector2(0, blip_r * 1.1)])
+			draw_line(q, top, Color(0, 0, 0, 0.7), 3.5)
+			draw_line(q, top, fl[1], 2.0)
+			draw_colored_polygon(pen, fl[1])
+			draw_circle(q, blip_r * 0.45, fl[1])
 		if blip_at.x < INF:
 			draw_circle(blip_at, blip_r + 2.0, Color(0, 0, 0, 0.6))
 			if blip_kind == "waypoint":
@@ -202,6 +217,7 @@ func refresh(player: Node3D, mode: String, on_mission: bool, hurt: bool, scale_k
 	visible = wants or keep
 	if not visible:
 		giver_px = []
+		custom_px = []
 		return
 	var at: Vector3 = player.foot_position() if player.has_method("foot_position") else player.global_position
 	player_plan = Vector2(at.x, at.z)
@@ -218,6 +234,7 @@ func refresh(player: Node3D, mode: String, on_mission: bool, hurt: bool, scale_k
 	_over.blip_r = 6.0 * k
 	_show_route(gps, xf)
 	_show_givers(xf)
+	_show_custom(xf)
 	_over.arrow_at = size * 0.5
 	_over.arrow_rot = 0.0 if in_vehicle else heading
 	_over.arrow_r = 8.0 * k
@@ -381,6 +398,20 @@ func _show_givers(xf: Transform2D) -> void:
 	_over.giver_letter = {"driver": "B", "cop": "M", "fixer": "D"}.get(lead, "?")
 
 
+## The player's custom markers (P2-1102), clamped to the edge when off the map.
+func _show_custom(xf: Transform2D) -> void:
+	custom_px = []
+	var flags := []
+	for id: String in custom:
+		var c: Variant = custom[id]
+		if not (c is Dictionary) or not (c.get("at") is Vector2):
+			continue
+		var e := Model.clamp_to_edge(xf * (c.at as Vector2), Rect2(Vector2.ZERO, size), BLIP_INSET * k)
+		flags.append([e.pos, c.get("colour", WAYPOINT)])
+		custom_px.append({"id": id, "name": str(c.get("name", "")), "pos": [snappedf(e.pos.x, 0.1), snappedf(e.pos.y, 0.1)], "clamped": e.clamped})
+	_over.flags = flags
+
+
 ## The element hud('info') reads: {visible, text (the readout), value, rect}; value carries the frame and the route.
 func info(text_px: Callable) -> Dictionary:
 	var r := get_global_rect()
@@ -409,7 +440,7 @@ func info(text_px: Callable) -> Dictionary:
 			"readoutPx": text_px.call(_readout_label) if _readout != null and _readout.visible else null,
 			"routeColour": _route.default_color.to_html(false) if _route != null and _route.visible else null,
 			"blip": {"pos": [snappedf(blip.pos.x, 0.1), snappedf(blip.pos.y, 0.1)], "clamped": blip.clamped} if not blip.is_empty() else null,
-			"route": head, "configErrors": config_errors, "givers": giver_px,
+			"route": head, "configErrors": config_errors, "givers": giver_px, "custom": custom_px,
 			"readoutRect": _rect_of(_readout) if _readout != null and _readout.visible else null, "readoutOverlap": snappedf(readout_overlap, 0.01),
 		}}
 
