@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-10T20:21:25.590Z",
+  "updated": "2026-12-10T20:21:34.464Z",
   "phases": [
     {
       "id": "P0",
@@ -40446,7 +40446,7 @@
       "id": "P2-1134",
       "phase": "P2",
       "title": "The quick traffic soak sees stands over 20 s in sight and fails on one",
-      "desc": "Root cause P2-1130 finding 3. Headless there is no camera, so _in_sight is false and Live takes every body out at stuck_s: the quick soak can never show a 20 s stand, while the scenarios do. Pass the soak's sight point to Live's take-out (bodies within sight_m of sight_at are never taken out stuck), print the longest stand over 20 s with its blocker chain, and fail on one. Test only; no traffic rule changes.  REPLAN 2026-12-11: world lane, after P2-1135 (junction priority) so the frame soak is not red on main from the known capacity stand; before the flip P2-1132, whose full soak needs this to see in-sight stands. The stub stand of the old A3 is fixed by P2-1131, so a made stand proves the detector instead. If main shows a real in-sight stand over 20 s, the task still merges the detector only if it is reported and the stand gets its own task; the soak must not stay red in check:merge.",
+      "desc": "Root cause P2-1130 finding 3. Headless there is no camera, so _in_sight is false and Live takes every body out at stuck_s: the quick soak can never show a 20 s stand, while the scenarios do. Pass the soak's sight point to Live's take-out (bodies within sight_m of sight_at are never taken out stuck), print the longest stand over 20 s with its blocker chain, and fail on one. Test only; no traffic rule changes.",
       "accept": [
         "test_traffic_separation's quick soak passes its sight point to Live; bodies within sight_m of it are never taken out stuck",
         "The soak prints the longest stand over 20 s with its blocker chain and fails on one",
