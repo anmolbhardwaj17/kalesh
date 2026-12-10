@@ -447,7 +447,12 @@
       "where": "Saved note",
       "what": "The Saved note uses the default font and a grey panel; Teko or Mukta and the signed colours in the HUD look pass",
       "from": "P2-1064",
-      "state": "open"
+      "state": "closed",
+      "closed": {
+        "at": "2026-12-10T22:22:09.772Z",
+        "by": "P2-1124",
+        "note": "fixed in the text group rework"
+      }
     },
     {
       "id": "R-038",
@@ -524,7 +529,12 @@
       "where": "HUD",
       "what": "HUD look to Q1 B: the louder, filmi look the owner chose on 2026-11-11 (P3-002)",
       "from": "decisions_archive \"HUD answers (P1-003)\"",
-      "state": "open"
+      "state": "closed",
+      "closed": {
+        "at": "2026-12-10T22:22:21.397Z",
+        "by": "P2-1124",
+        "note": "replaced by the owner's 2026-12-10 GTA VI direction"
+      }
     },
     {
       "id": "R-044",
@@ -1045,7 +1055,12 @@
       "where": "phone card",
       "what": "header reads New message . Chacha (message): drop the doubled word",
       "from": "P2-1073",
-      "state": "open"
+      "state": "closed",
+      "closed": {
+        "at": "2026-12-10T22:22:12.500Z",
+        "by": "P2-1124",
+        "note": "fixed in the text group rework"
+      }
     },
     {
       "id": "R-085",
@@ -1221,7 +1236,12 @@
       "where": "hint stack look",
       "what": "still grey: no Teko or Mukta, plain key squares (HUD look pass)",
       "from": "P2-1100",
-      "state": "open"
+      "state": "closed",
+      "closed": {
+        "at": "2026-12-10T22:22:15.526Z",
+        "by": "P2-1124",
+        "note": "fixed in the text group rework"
+      }
     },
     {
       "id": "R-098",
@@ -2158,7 +2178,12 @@
       "where": "top right",
       "what": "the money still draws on the old grey panel beside the panel-free stars",
       "from": "P2-1122",
-      "state": "open"
+      "state": "closed",
+      "closed": {
+        "at": "2026-12-10T22:22:18.301Z",
+        "by": "P2-1124",
+        "note": "fixed in the text group rework"
+      }
     },
     {
       "id": "R-174",
@@ -2235,6 +2260,78 @@
       "where": "hud.gd",
       "what": "the file is at exactly the 600 line limit; split it before the next HUD addition",
       "from": "P2-1123",
+      "state": "open"
+    },
+    {
+      "id": "R-180",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "hud",
+      "class": "",
+      "sev": "10m",
+      "where": "money corner",
+      "what": "the +120 earn line is not set apart from the balance (GTA VI shows it smaller and lighter)",
+      "from": "P2-1124",
+      "state": "open"
+    },
+    {
+      "id": "R-181",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "hud",
+      "class": "",
+      "sev": "3m",
+      "where": "button hints",
+      "what": "hint words are not in the condensed face like the prompt words",
+      "from": "P2-1124",
+      "state": "open"
+    },
+    {
+      "id": "R-182",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "hud",
+      "class": "",
+      "sev": "3m",
+      "where": "speed",
+      "what": "the KM/H unit is too small beside the number",
+      "from": "P2-1124",
+      "state": "open"
+    },
+    {
+      "id": "R-183",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "hud",
+      "class": "",
+      "sev": "10m",
+      "where": "saved note",
+      "what": "Saved note is small and sits inside the safe margin",
+      "from": "P2-1124",
+      "state": "open"
+    },
+    {
+      "id": "R-184",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "hud",
+      "class": "",
+      "sev": "3m",
+      "where": "hints",
+      "what": "the wide Space pill pushes its words right of the other rows",
+      "from": "P2-1124",
+      "state": "open"
+    },
+    {
+      "id": "R-185",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "hud",
+      "class": "",
+      "sev": "10m",
+      "where": "goal text night",
+      "what": "a lamp post behind the goal text cuts the words at night (no backing at all)",
+      "from": "P2-1124",
       "state": "open"
     }
   ],
