@@ -1780,6 +1780,30 @@
       "what": "88 voice requests (vo_m01_*, vo_m02_*, vo_giv_elder_*, 5 shared barks) still carry the old text; switch them to the hinglish field once the owner decides on the held assets.json card",
       "from": "P2-1115",
       "state": "open"
+    },
+    {
+      "id": "R-147",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "verify smoke",
+      "class": "",
+      "sev": "check",
+      "where": "hooks_no_debug",
+      "what": "boot load time 9.9 to 10.9 s against the 10 s fail budget on a loaded machine; red on main too; judge in the window",
+      "from": "P2-1129",
+      "state": "open"
+    },
+    {
+      "id": "R-148",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "traffic",
+      "class": "",
+      "sev": "car",
+      "where": "traffic_ring_cp old ring",
+      "what": "a two-wheeler stood 40 s in view on s2462.6:0 (printed, not judged on the old ring)",
+      "from": "P2-1129",
+      "state": "open"
     }
   ],
   "notes": [
