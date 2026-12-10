@@ -2345,6 +2345,18 @@
       "what": "a body stands 23.8 s in view (bar 20 s); the stall P2-1136 and P2-1137 cover",
       "from": "P2-1135",
       "state": "open"
+    },
+    {
+      "id": "R-187",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "traffic",
+      "class": "",
+      "sev": "check",
+      "where": "traffic('junctions') hook (game/debug/route_probe.gd), docs/GAME_HOOKS.md",
+      "what": "byInfo u and front are route metres whose zero moves when release cuts the route (body 90: u 227.8 then 7.9 a second later); print piece and s along it beside u and front, and say so in GAME_HOOKS.md",
+      "from": "P2-1136",
+      "state": "open"
     }
   ],
   "notes": [
