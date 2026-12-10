@@ -48,29 +48,76 @@ static func kind(id: String) -> Dictionary:
 	return kinds().get(id, {})
 
 
-## The body of agent `a` (its kind in a.k): the mesh, and a.hl, a.hw, a.hh (height, for its collider) and a.model
-## set from a delivered model's own size. `seed` and the agent id make the pick (its own rng, so the traffic's draws do
-## not change); `kit` is the area kit of the tile it starts on; `parked` draws a delivered body with its parked mesh.
-static func mesh_for(a: Dictionary, seed: int, kit: String, parked: bool, used: Dictionary) -> Mesh:
-	var k: Dictionary = a.k
-	var body: Dictionary = k.get("body", {})
-	var id := int(a.id)
+## (P2-1104) The model of agent `a` (its kind in a.k), picked once when the agent is made (traffic.gd new_agent):
+## a.model and its size a.hl, a.hw, a.hh (height, for its collider) from the model's meta.dims, so the spawn check,
+## the scans, the solid box and the audit read one size from the start. `seed` and the agent id make the pick (its own
+## rng, so the traffic's draws do not change); `kit` is the area kit of the tile it starts on. A kind with no
+## delivered model keeps its kind's `half` (a stand-in). The pick waits in a.pk until mesh_for builds the body.
+static func pick(a: Dictionary, seed: int, kit: String) -> void:
+	var body: Dictionary = (a.k as Dictionary).get("body", {})
 	var r := RandomNumberGenerator.new()
-	r.seed = hash([seed, id, "vehicle"])
+	r.seed = hash([seed, int(a.id), "vehicle"])
 	var pk := {}
 	if body.has("model"):
 		pk = VehicleSet.pick_model(str(body.model), r)
 	elif body.has("set"):
 		pk = VehicleSet.pick("traffic", str(body.set), kit, r, body.get("skip", []))
+	fit(a, pk)
+
+
+## (P2-1104) Agent `a` takes the picked model `pk` ({} for a stand-in): its id and its size, the box of the mesh it is
+## drawn with about its middle (a procedural model's meta.dims leave out its bumpers and mirrors: the bus is 12.0 x
+## 2.94 there and drawn 12.6 x 3.02), else meta.dims (width, height, length); a stand-in its own mesh's box, else the
+## kind's half. The height a.hh is the model's (meta.dims) for the solid box; a stand-in's comes from its kind.
+static func fit(a: Dictionary, pk: Dictionary) -> void:
+	a.pk = pk
+	var half: Array = (a.k as Dictionary).get("half", [1.95, 0.87])
+	a.model = str(pk.get("id", ""))
+	a.hl = float(half[0])
+	a.hw = float(half[1])
+	a.erase("hh")
+	if pk.is_empty():
+		_size_of(a, _standin(a))
+		return
+	var m: Dictionary = pk.model
+	var dims: Array = (m.get("meta", {}) as Dictionary).get("dims", [])
+	if dims.size() >= 3:
+		a.hw = float(dims[0]) * 0.5
+		a.hl = float(dims[2]) * 0.5
+		a.hh = float(dims[1])
+	_size_of(a, m.get("traffic") as Mesh)
+
+
+## a.hl and a.hw from a drawn mesh's box about the body's middle (the larger side, as the box the scans read is
+## centred there); left as they are when there is no mesh.
+static func _size_of(a: Dictionary, mesh: Mesh) -> void:
+	if mesh == null:
+		return
+	var box := mesh.get_aabb()
+	if box.size.x < 0.05 or box.size.z < 0.05:
+		return
+	a.hw = maxf(-box.position.x, box.end.x)
+	a.hl = maxf(-box.position.z, box.end.z)
+
+
+## The shelf key of a body (P2-1104): its model, so a body taken off the shelf is always the size its agent was
+## given; a stand-in's kind (its size is the kind's half).
+static func shelf_of(a: Dictionary) -> String:
+	return str(a.model) if str(a.get("model", "")) != "" else "kind:" + str(a.kind)
+
+
+## The body of agent `a`: the mesh of the model picked for it (pick(), made now when the agent has none: `seed` and
+## `kit` as there); a.hl, a.hw and a.hh stay as the pick set them. `parked` draws a delivered body with its parked mesh.
+static func mesh_for(a: Dictionary, seed: int, kit: String, parked: bool, used: Dictionary) -> Mesh:
+	var k: Dictionary = a.k
+	var body: Dictionary = k.get("body", {})
+	var id := int(a.id)
+	if not a.has("pk"):
+		pick(a, seed, kit)
+	var pk: Dictionary = a.pk
+	a.erase("pk")
 	if not pk.is_empty():
 		used[pk.id] = int(used.get(pk.id, 0)) + 1
-		a.model = pk.id
-		# the body's own size (meta.dims: width, height, length)
-		var dims: Array = ((pk.model as Dictionary).get("meta", {}) as Dictionary).get("dims", [])
-		if dims.size() >= 3:
-			a.hw = float(dims[0]) * 0.5
-			a.hl = float(dims[2]) * 0.5
-			a.hh = float(dims[1])
 		# (P2-639) its contact shadow's box and hubs (dress() hangs it on the body)
 		a.shadow = ContactShadow.fit(pk.model)
 		if parked:
@@ -109,6 +156,14 @@ static func mesh_for(a: Dictionary, seed: int, kit: String, parked: bool, used: 
 		a.rider = _meshes[rk]
 		a.seat = seat_of("standin_" + shape, 0.0, 0.0)
 		a.lean = lean_of("standin_" + shape)
+	return _standin(a)
+
+
+## The stand-in mesh of agent `a`'s kind (built once per shape and variant, the agent id's).
+static func _standin(a: Dictionary) -> Mesh:
+	var body: Dictionary = (a.k as Dictionary).get("body", {})
+	var shape := str(body.get("standin", body.get("set", "car")))
+	var variant := int(a.id) % 3
 	var key := "%s|%d" % [shape, variant]
 	if _meshes.has(key):
 		return _meshes[key]

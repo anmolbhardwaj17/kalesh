@@ -84,7 +84,8 @@ var now := 0.0
 var _next_id := 0
 var _acc := 0.0
 var _cost := {"us": 0.0, "max": 0.0, "n": 0}
-## kind id -> [{node, hl, hw, model}]: bodies ready to use again (a zone's agents come and go all the time).
+## shelf key (Bodies.shelf_of: the model id, a stand-in's kind) -> [{node, hl, hw, model}]: bodies ready to use again
+## (a zone's agents come and go all the time). Keyed by model (P2-1104), so a body off the shelf is its agent's size.
 var _pool := {}
 var _dirty := true
 
@@ -173,28 +174,32 @@ func stop() -> void:
 	_dirty = true
 
 
-## A new agent of a kind, not yet on a piece and with no body.
-func new_agent(kind_id: String) -> Dictionary:
+## A new agent of a kind, not yet on a piece and with no body. Its model is picked now (P2-1104, Bodies.pick: its own
+## seeded draw, for the area kit `kit` of the tile it starts on), so a.hl, a.hw and a.hh are its drawn size from here
+## on: the spawn check, the scans, the solid box and the audit all read that one size.
+func new_agent(kind_id: String, kit := "") -> Dictionary:
 	var k := Bodies.kind(kind_id)
 	var half: Array = k.get("half", [1.95, 0.87])
 	var a := {"id": _next_id, "kind": kind_id, "k": k, "mode": str(k.get("mode", "car")), "piece": "", "nxt": "", "s": 0.0, "speed": 0.0,
 		"node": null, "dist": 0.0, "hl": float(half[0]), "hw": float(half[1]), "wait": 0.0, "v0": 1.0, "lat": 0.0, "bias": 0.0, "from": "",
 		"lc": 0.0, "model": "", "far": false, "free": INF, "cruise": float(k.get("speed", 8.0)), "p": Vector3.ZERO, "f": Vector3.FORWARD, "l": Vector3.LEFT, "vis": false, "held": false, "horn_at": 0.0, "horn_t": -99.0}
 	_next_id += 1
+	Bodies.pick(a, int(opts.get("seed", 7)), kit)
 	return a
 
 
-## The agent's body: made once, hidden until the agent stands on a piece (its real size is known from here on).
+## The agent's body: the mesh of the model new_agent picked (`kit` only for an agent that has no pick yet), made once
+## or taken off the shelf of that model, hidden until the agent stands on a piece. Its size stays the pick's.
 func body(a: Dictionary, kit: String) -> void:
 	if is_instance_valid(a.node):
 		return
-	var waiting: Array = _pool.get(a.kind, [])
+	if not a.has("pk"):
+		Bodies.pick(a, int(opts.get("seed", 7)), kit)
+	var waiting: Array = _pool.get(Bodies.shelf_of(a), [])
 	if not waiting.is_empty():
 		var b: Dictionary = waiting.pop_back()
 		a.node = b.node
-		a.hl = b.hl
-		a.hw = b.hw
-		a.model = b.model
+		a.erase("pk")
 		return
 	audit["bodies"] = int(audit.get("bodies", 0)) + 1
 	var m := MeshInstance3D.new()
@@ -212,7 +217,7 @@ func spawn(kind_id: String, piece_id: String, s0: float, speed_k: float, why: St
 	var p: Dictionary = lanes.piece(piece_id)
 	if p.is_empty() or (p.pts as PackedVector3Array).size() < 2:
 		return false
-	var a := new_agent(kind_id)
+	var a := new_agent(kind_id, Buildings.kit_of_tile(p.get("tile")))
 	var k: Dictionary = a.k
 	if not LaneRouter.usable(p, str(a.mode)):
 		_next_id -= 1
@@ -521,14 +526,15 @@ func lost(a: Dictionary, why: String) -> void:
 func _shelve(a: Dictionary) -> void:
 	if not is_instance_valid(a.node):
 		return
-	var waiting: Array = _pool.get(a.kind, [])
+	var key := Bodies.shelf_of(a)
+	var waiting: Array = _pool.get(key, [])
 	Solid.off(a.node)
 	if waiting.size() >= POOL:
 		(a.node as Node).queue_free()
 	else:
 		(a.node as Node3D).visible = false
 		waiting.append({"node": a.node, "hl": a.hl, "hw": a.hw, "model": a.model})
-		_pool[a.kind] = waiting
+		_pool[key] = waiting
 	a.node = null
 
 
@@ -544,10 +550,16 @@ func count_entry(a: Dictionary, p: Dictionary) -> void:
 		audit.turns[key] = int(audit.turns.get(key, 0)) + 1
 
 
+## [point, direction] of agent a's line on piece p at a.s, as place() stands it (a live ring long body on its chord,
+## which may choose its next piece: a draw of the rng).
+func frame_of(a: Dictionary, p: Dictionary) -> Array:
+	return Live.chord(self, a, p) if opts.has("live") and float(a.hl) >= Live.LONG_HL else TG.frame(p, float(a.s), float(a.hw), zone == null and TG.keeps_left(lanes, p))
+
+
 ## Stands the body on the piece at distance s, facing along it turned by its curve across the lane (P2-546), `lat`
 ## metres left of the lane's middle (kept left in a narrow shared lane), and keeps its footprint (p, f, l) for the scan.
 func place(a: Dictionary, p: Dictionary) -> void:
-	var fr := Live.chord(self, a, p) if opts.has("live") and float(a.hl) >= Live.LONG_HL else TG.frame(p, float(a.s), float(a.hw), zone == null and TG.keeps_left(lanes, p))
+	var fr := frame_of(a, p)
 	var dir: Vector3 = fr[1]
 	var flat := Vector3(dir.x, 0.0, dir.z)
 	if flat.length_squared() < 1e-6:

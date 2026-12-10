@@ -631,7 +631,12 @@
       "where": "dot",
       "what": "white 5 px dot with no outline is faint against the sky at 10 m",
       "from": "P2-1067",
-      "state": "open"
+      "state": "closed",
+      "closed": {
+        "at": "2026-12-10T11:02:22.544Z",
+        "by": "P2-1100",
+        "note": "the usable dot has a dark outline (2 px at 1080p, 90 percent); shot gp_hints_dot_sky shows it on the sky over the auto's roof"
+      }
     },
     {
       "id": "R-053",
@@ -655,7 +660,12 @@
       "where": "speed",
       "what": "speed panel background barely shows over road in shadow",
       "from": "P2-1067",
-      "state": "open"
+      "state": "closed",
+      "closed": {
+        "at": "2026-12-10T11:02:25.420Z",
+        "by": "P2-1100",
+        "note": "speed and hint stack share one near-black backing (0.03 at 88 percent) with a light hairline; shots gp_hints_auto and gp_hints_speed_back"
+      }
     },
     {
       "id": "R-055",
@@ -1116,6 +1126,90 @@
       "where": "top right stack",
       "what": "a long phone text pushes the money below the top third",
       "from": "P2-1099",
+      "state": "open"
+    },
+    {
+      "id": "R-093",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "traffic",
+      "class": "",
+      "sev": "perf",
+      "where": "golden_pd01_life",
+      "what": "tick max 8.9 ms against main 3.0 and 146 bodies made against 135: zone spares picked with kit empty rarely match the model-keyed shelf; judge in the window",
+      "from": "P2-1104",
+      "state": "open"
+    },
+    {
+      "id": "R-094",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "vehicles",
+      "class": "",
+      "sev": "check",
+      "where": "Solid.parked_box",
+      "what": "parked boxes still read meta.dims, 0.1 to 0.3 m short of the drawn procedural bus, truck and loader",
+      "from": "P2-1104",
+      "state": "open"
+    },
+    {
+      "id": "R-095",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "hud",
+      "class": "",
+      "sev": "car",
+      "where": "speed backing",
+      "what": "gp_hints_speed_back sits over sunlit asphalt, not deep shadow; recheck the backing over shadowed road",
+      "from": "P2-1100",
+      "state": "open"
+    },
+    {
+      "id": "R-096",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "hud",
+      "class": "",
+      "sev": "10m",
+      "where": "map screen",
+      "what": "legend key line (M close, Wheel zoom, Drag pan) repeats the new map hint stack; keep one",
+      "from": "P2-1100",
+      "state": "open"
+    },
+    {
+      "id": "R-097",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "hud",
+      "class": "",
+      "sev": "10m",
+      "where": "hint stack look",
+      "what": "still grey: no Teko or Mukta, plain key squares (HUD look pass)",
+      "from": "P2-1100",
+      "state": "open"
+    },
+    {
+      "id": "R-098",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "hud",
+      "class": "",
+      "sev": "check",
+      "where": "cutscene block",
+      "what": "hints hide for the group cutscene but no cutscene player joins it yet",
+      "from": "P2-1100",
+      "state": "open"
+    },
+    {
+      "id": "R-099",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "harness",
+      "class": "",
+      "sev": "check",
+      "where": "mergecheck.test.mjs",
+      "what": "--dry with --changed test expects (sibling test) but gets (sibling test, last 0 s)",
+      "from": "P2-1100",
       "state": "open"
     }
   ],
