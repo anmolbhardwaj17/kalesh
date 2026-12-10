@@ -3513,3 +3513,43 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-10 19:13 refine R-132 added from P2-1075 [3m] missions: line of sight is a single ray
 - 2026-12-10 19:15 [P2-1111] failed attempt 1: Attempt 1: wired, 0 overlaps at 3 sites, but adjacent lanes on curves count as each other's followers (symmetric follow margin in traffic_follow.gd and invariant C), forming 2 to 3 body loops: CP arc 8 dead locks, median 3 moving (needs 5). Attempt 2: make the follow rule one-way (a span wholly behind the claim's start does not block) and change the property tests in test_traffic_space and test_traffic_spawn with it; re-soak. Conflict-table build worst tick 36.7 ms is a refine row, not the bar.
 - 2026-12-10 19:15 [P2-1111] start (attempt 2): The live traffic ring drives on the space ledger behind --traffic-space=on
+- 2026-12-10 19:15 [P2-1076] start (attempt 1): M01 Train at 6:10: mission data, play script and both routes
+- 2026-12-10 20:15 [P2-1111] done: Live ring on the space ledger behind --traffic-space=on (traffic_space_ring.gd); same-way follow made one-way. Soak 3 seeds x 60 s at CP, ITO, frame: 0 overlaps, 0 dead locks, noBlocker 0. traffic_ring_cp_space: 0 overlaps, 5 moving in view, 3/3 flakecheck; space tick 3.67 ms vs old 1.79 ms at load 3 to 4. Switch off: traffic_ring_cp ok, 7 moving. 35 unit tests pass; check:merge green on 17077c759, 0 console errors.
+- 2026-12-10 20:15 refine R-133 added from P2-1111 [perf] traffic: worst tick 36 to 38 ms against the 4 ms slice; ring tick 3.67 ms vs 1.79 ms on the old ring
+- 2026-12-10 20:15 refine R-134 added from P2-1111 [car] traffic: 5 moving in view vs 7 on the old ring; queues wait up to 19 s
+- 2026-12-10 20:15 refine R-135 added from P2-1111 [check] traffic: still whole-stretch; 2 loops in one mid-task soak, none in the final
+- 2026-12-10 20:15 refine R-136 added from P2-1111 [car] traffic: no horns and no hazard lights for a stood body
+- 2026-12-10 20:17 [P2-1112] start (attempt 1): The space traffic ring passes the three site soak and becomes the ring default
+- 2026-12-10 20:33 replan RP-195 from note mmxhor73f: open
+- 2026-12-10 20:33 mentor message mmxhor73f handled (triage direction): Got it. The HUD final look is built now from your three GTA VI images: frosted minimap with day and night tint, glowing route, world button prompts, plain white captions, stars and ammo top right. Captions in Hinglish only. It goes right after the M01 mission now in build.
+- 2026-12-10 20:33 replan RP-196 from note mmxhot1z7: applied: Added caption and minimap faults to HUD_GTA6_REFERENCE.md and to the open replan RP-195
+- 2026-12-10 20:33 mentor message mmxhot1z7 handled (triage direction): Clear: captions lose the see-through box and get a smaller clean font; the map becomes the soft frosted panel by day and night. Added to the HUD plan in progress (RP-195).
+- 2026-12-10 20:39 added 11 tasks: P2-1115, P2-1116, P2-1117, P2-1118, P2-1119, P2-1120, P2-1121, P2-1122, P2-1123, P2-1124, P2-1125
+- 2026-12-10 20:39 [P2-1115] tagged: lane gameplay, look false
+- 2026-12-10 20:40 [P2-1116] tagged: lane gameplay, look false
+- 2026-12-10 20:40 [P2-1117] tagged: lane gameplay, look false
+- 2026-12-10 20:40 [P2-1118] tagged: lane gameplay, look false
+- 2026-12-10 20:40 [P2-1119] tagged: lane gameplay, look false
+- 2026-12-10 20:40 [P2-1120] tagged: lane gameplay, look false
+- 2026-12-10 20:40 [P2-1121] tagged: lane gameplay, look false
+- 2026-12-10 20:40 [P2-1122] tagged: lane gameplay, look false
+- 2026-12-10 20:40 [P2-1123] tagged: lane gameplay, look false
+- 2026-12-10 20:40 [P2-1124] tagged: lane gameplay, look false
+- 2026-12-10 20:40 [P2-1125] tagged: lane gameplay, look false
+- 2026-12-10 20:40 [P2-1077] deps now: P2-1076, P2-1075, P2-1115, P2-1125
+- 2026-12-10 20:40 order set: P2-1076, P2-1115, P2-1116, P2-1117, P2-1118, P2-1119, P2-1120, P2-1121, P2-1122, P2-1123, P2-1124, P2-1125, P2-1077
+- 2026-12-10 20:40 [P2-1103] skipped: RP-195 (owner 2026-12-10, GTA VI HUD look now): cut from this pass; the per group modes stay in hud.json and the page comes back after M02 with the pause menu look (DEFERRED.md row 'HUD settings page')
+- 2026-12-10 20:42 replan RP-195 done: Eleven gameplay lane tasks after P2-1076 and before P2-1077: Hinglish captions (content-writer), HUD look kit, captions, world prompt, minimap panel, minimap route and marks, compass, wanted stars and chips, ammo and weapon card, other text groups, whole HUD in M01 by day and night. Owner faults are acceptance lines in P2-1117 (no panel, 22 to 24 px) and P2-1119 (luminance by day and night, see-through). M02 waits on P2-1115 and P2-1125. P2-1103 skipped to DEFERRED. 13 grey HUD refine rows folded in. Docs: GAMEPLAY_TRACK, HUD, GAME, STORY, DEFERRED, decisions (commit 1ae74d962).
+- 2026-12-10 21:24 [P2-1112] failed attempt 1: Attempt 1: full soak 0 overlaps everywhere; two fixes (STOP_M creep stop, run reservation over both junction paths) kept on the branch. Quick soak still red at CP and the frame: 2 to 3 body wait loops on whole-stretch C conflicts between opposite-way paths and adjacent lanes (jn10246421063 with s2469.3/s2468.2, s2468.2:0 vs s2468.3:0, f:jf4963.4), stands 21 to 22 s (R-135 class). Two fixes done, so a read-only root cause task comes first (decisions 2026-11-17).
+- 2026-12-10 21:24 [P2-1126] added: Root cause (read only): whole-stretch C wait loops in the space ring at CP and the frame (type audit)
+- 2026-12-10 21:24 [P2-1112] deps now: P2-1111, P2-1126
+- 2026-12-10 21:24 [P2-1126] start (attempt 1): Root cause (read only): whole-stretch C wait loops in the space ring at CP and the frame
+- 2026-12-10 21:39 [P2-1127] added: Junction reservation through a split junction path (path piece straight into path piece) (type bug)
+- 2026-12-10 21:39 [P2-1128] added: Wait graph loop rows name their shape (polish from P2-1126) (type tooling)
+- 2026-12-10 21:45 [P2-1126] done: Root cause in harness/reports/rootcause/P2-1112_loops.md: two loop shapes (head-on at CP jn10246421063 and jn249782331; merge follow on the frame f:jf4963.4/.0); in each, a body waits at a junction line holding space its own junction's reservation needs (invariant W), because two-way road lanes 3.2 m apart count as one whole-stretch conflict and the wait graph's give-up never releases the body. Class fix for P2-1112 attempt 2: a safe line before the reserved space plus width-based opposite-lane pairs; scratch property test breaks W in 12 of 12 seeds today. Tasks P2-1127 (split junction path reservation) and P2-1128 (polish) added. No game code changed.
+- 2026-12-10 21:45 [P2-1112] deps now: P2-1111, P2-1126, P2-1127
+- 2026-12-10 21:45 [P2-1127] start (attempt 1): Junction reservation through a split junction path (path piece straight into path piece)
+- 2026-12-10 21:55 [P2-1127] done: Split junction path reserved whole (traffic_junction.gd last_path runs through a path straight into a path; exit room on the first non-path piece). test_split_path_is_reserved_whole fails on main (1258 bare ticks, grants [SP1] only) and passes after (grants [SP1, SP2], exit room exact, 0 bare). CP quick soak space on: longest junction path stand 22.4 s to 10.9 s, jn249782337.0:1 gone; 0 loops, 0 overlaps. check:merge green on 54b922588.
+- 2026-12-10 21:55 refine R-137 added from P2-1127 [check] traffic: exit room check looks only at the piece after a path; a reroute into a split path checks the second path piece, not the real exit
+- 2026-12-10 21:55 refine R-138 added from P2-1127 [check] traffic: one body stood on a lane 20.3 s (taken out stuck), same before and after; not on a junction path
+- 2026-12-10 21:55 [P2-1112] start (attempt 2): The space traffic ring passes the three site soak and becomes the ring default

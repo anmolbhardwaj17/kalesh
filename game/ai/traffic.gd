@@ -31,6 +31,7 @@ const Riders := preload("res://ai/traffic_riders.gd")
 const Turns := preload("res://ai/traffic_turns.gd")
 const Sweep := preload("res://ai/traffic_sweep.gd")
 const Guard := preload("res://ai/traffic_guard.gd")
+const SpaceRing := preload("res://ai/traffic_space_ring.gd")
 const Buildings := preload("res://world/systems/buildings.gd")
 
 ## The bumper to bumper gap kept to a body ahead when stopped, metres, and the time gap added at speed, seconds.
@@ -70,6 +71,10 @@ var riders: Node3D = null
 var auto := false
 ## (P2-958) The live ring round the player on every tile outside the zones (traffic_live.gd): --traffic-ring=on.
 var live_on := false
+## (P2-1111) The live ring runs on the space ledger (traffic_space_ring.gd): --traffic-space=on or ring.json space;
+## sring while a ring runs on it.
+var space_on := false
+var sring := false
 ## Delivered vehicle models in use by asset id: count of agents (info().models).
 var models_used := {}
 var rng := RandomNumberGenerator.new()
@@ -104,6 +109,7 @@ func setup(lanes_system: RefCounted, world: Node = null) -> void:
 		riders.city = world
 		add_child(riders)
 	live_on = world != null and "--traffic-ring=on" in args
+	space_on = SpaceRing.wanted(args)
 	auto = world != null and ("--traffic=on" in args or (not "--traffic=off" in args and not "--verify" in args and not "--grey" in args))
 
 
@@ -154,6 +160,7 @@ func start(o: Dictionary) -> Dictionary:
 
 func stop() -> void:
 	running = false
+	sring = false
 	if riders != null:
 		riders.clear()
 	zone = null
@@ -258,20 +265,9 @@ func spare(kind_id: String) -> void:
 	_shelve(a)
 
 
-## {on, count, agents: [...], audit, models, overlaps: [[id, id, metres]], zone, signals, cost}
+## {on, count, agents: [...], audit, models, overlaps: [[id, id, metres]], zone, signals, cost} (traffic_audit.gd info).
 func info(with_agents := true) -> Dictionary:
-	var list := []
-	if with_agents:
-		for a in agents:
-			var p: Dictionary = lanes.piece(a.piece)
-			var pos: Vector3 = a.p if bool(a.vis) else Vector3.ZERO
-			list.append({"id": a.id, "mode": a.mode, "kind": a.kind, "piece": a.piece, "modes": p.get("modes", []), "cls": p.get("cls", ""),
-				"pos": [pos.x, pos.y, pos.z], "speed": a.speed, "dist": a.dist, "model": a.get("model", ""), "held": a.held, "lat": a.lat, "yaw": a.get("yaw", 0.0), "steer": a.get("steer", 0.0), "ind": a.get("ind", 0), "hz": a.get("hz", false), "indLit": Indicators.lit(a, now), "head": [(a.get("hd", a.f) as Vector3).x, (a.get("hd", a.f) as Vector3).z],
-				"s": a.get("s", 0.0), "len": p.get("length", 0.0), "wait": a.get("wait", 0.0), "from": a.get("from", ""),
-				"rider": is_instance_valid(a.node) and bool((a.node as Node).get_meta("rider", false))})
-	return {"on": running, "auto": auto, "count": agents.size(), "agents": list, "audit": audit, "models": models_used, "overlaps": overlaps(),
-		"zone": zone.info(now) if zone != null else null, "live": Live.info(self) if opts.has("live") else null, "signals": signals.info(), "indicators": Indicators.info(self), "riders": riders.info() if riders != null else {},
-		"cost": {"tickMs": snappedf(float(_cost.us) / maxf(1.0, float(_cost.n)) / 1000.0, 0.001), "tickMsMax": snappedf(float(_cost.max) / 1000.0, 0.001), "ticks": _cost.n}}
+	return Audit.info(self, with_agents, _cost)
 
 
 ## The pairs of visible agents whose footprints overlap (boxes shrunk by 0.1 m a side), as [id, id, depth metres].
@@ -324,6 +320,8 @@ func _tick(dt: float) -> void:
 					by_piece[pid] = [i]
 		if zone != null:
 			signals.note(by_piece, agents)
+	if sring:
+		SpaceRing.pre(self, dt)
 	var dead := false
 	var tick := int(audit.ticks)
 	for i in n:
@@ -359,6 +357,8 @@ func _tick(dt: float) -> void:
 		_dirty = true
 	if opts.has("live"):
 		Live.step(self, dt, focus)
+		if sring:
+			SpaceRing.after(self, dt)
 	if tick % OVERLAP_EVERY == 0:
 		Audit.overlaps(self, n)
 		Audit.slides(self, n)
@@ -379,6 +379,8 @@ func _tick(dt: float) -> void:
 ## (a.cruise); then its habits (horns, moving over). `dt` is the time since it last looked. False when the agent has
 ## no piece to move on (waiting for a free spot, taken out).
 func _think(a: Dictionary, i: int, dt: float, focus: Vector3) -> bool:
+	if sring:
+		return SpaceRing.think(self, a, i, dt, focus)
 	if str(a.piece) == "":
 		a.retry = float(a.get("retry", 0.0)) - dt
 		if float(a.retry) <= 0.0:
@@ -392,7 +394,7 @@ func _think(a: Dictionary, i: int, dt: float, focus: Vector3) -> bool:
 	var cruise: float = float(k.speed) * float(a.v0) * (0.5 if float(p.width) < TG.NARROW_M - 0.8 else 1.0) * (0.8 if float(a.hl) > 3.0 else 1.0)
 	var fr := Habits.room_ahead(self, a, i)
 	# the live ring: also the joins, a bus's band and a mutual stand (traffic_guard.gd room, P2-1016, P2-1085)
-	var free := Guard.room(self, a, i, p, fr, minf(fr.x, _gap_ahead(a, i, p)), dt) if opts.has("live") else minf(fr.x, _gap_ahead(a, i, p))
+	var free := Guard.room(self, a, i, p, fr, minf(fr.x, Habits.gap_ahead(self, a, i, p)), dt) if opts.has("live") else minf(fr.x, Habits.gap_ahead(self, a, i, p))
 	# a red signal ahead: how far the front may still go
 	var hold := INF
 	if zone != null and signals.approaches.has(a.piece):
@@ -475,28 +477,12 @@ func _move(a: Dictionary, i: int, dt: float) -> void:
 
 ## (P2-1085) A step of the live ring under the separation guard (traffic_guard.gd): never into another body's box.
 func _go(a: Dictionary, i: int, dt: float) -> void:
+	if sring:
+		SpaceRing.go(self, a, i, dt)
+		return
 	var g: Variant = Guard.before(self, a, i, dt) if opts.has("live") else null
 	_move(a, i, dt)
 	Guard.after(self, a, g, dt)
-
-
-## The bumper to bumper room to the nearest agent ahead on this piece (in its way: not one riding beside it) or, near
-## the piece's end, on the piece it leads into (INF when none).
-func _gap_ahead(a: Dictionary, i: int, p: Dictionary) -> float:
-	var best := INF
-	var left := float(p.length) - float(a.s)
-	for j: int in by_piece.get(a.piece, []):
-		if j == i:
-			continue
-		var b: Dictionary = agents[j]
-		if float(b.s) > float(a.s) and absf(float(b.lat) - float(a.lat)) < float(a.hw) + float(b.hw) + TG.SIDE_M:
-			best = minf(best, float(b.s) - float(a.s) - float(a.hl) - float(b.hl))
-	if left < 40.0:
-		for nid: Variant in ([a.nxt] if str(a.nxt) != "" else p.next):
-			for j: int in by_piece.get(str(nid), []):
-				var b: Dictionary = agents[j]
-				best = minf(best, left + float(b.s) - float(a.hl) - float(b.hl))
-	return best
 
 
 ## The piece an agent takes after `p`: one its mode may use. In a zone the zone's turn weights (through, unless its
@@ -539,15 +525,7 @@ func _shelve(a: Dictionary) -> void:
 
 
 func count_entry(a: Dictionary, p: Dictionary) -> void:
-	audit.entries[a.mode] = int(audit.entries.get(a.mode, 0)) + 1
-	if not ("car" in (p.get("modes", []) as Array)):
-		audit.closedToCars[a.kind] = int(audit.closedToCars.get(a.kind, 0)) + 1
-		if a.kind != a.mode:
-			audit.closedToCars[a.mode] = int(audit.closedToCars.get(a.mode, 0)) + 1
-	# a junction path that turns (not the straightest way on) by kind: "no car turns at the crossing" reads this
-	if str(p.kind) == "path" and zone != null and (zone.d.get("turns", {}) as Dictionary).has(str(p.id)):
-		var key := "%s %s" % [str(p.id), a.kind]
-		audit.turns[key] = int(audit.turns.get(key, 0)) + 1
+	Audit.entry(self, a, p)
 
 
 ## [point, direction] of agent a's line on piece p at a.s, as place() stands it (a live ring long body on its chord,
@@ -559,6 +537,9 @@ func frame_of(a: Dictionary, p: Dictionary) -> Array:
 ## Stands the body on the piece at distance s, facing along it turned by its curve across the lane (P2-546), `lat`
 ## metres left of the lane's middle (kept left in a narrow shared lane), and keeps its footprint (p, f, l) for the scan.
 func place(a: Dictionary, p: Dictionary) -> void:
+	if sring:
+		SpaceRing.place(self, a, p)
+		return
 	var fr := frame_of(a, p)
 	var dir: Vector3 = fr[1]
 	var flat := Vector3(dir.x, 0.0, dir.z)

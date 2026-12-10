@@ -35,7 +35,7 @@ Reuse bark voice ids across missions where the same bark fits. Set a speaker's v
 - Short lines: usually under 15 words, never over 25. Players are busy driving.
 - Teach through character, not manuals.
 - Each speaker sounds like their STORY.md voice and stays distinct (words, sentence length, what they care about).
-- Language: mostly Hindi with English mixed in naturally, like a Hindi film; some lines in English where the character would speak it. Each line has `hi`, `romanized` and `en`. Only phrases you are certain are correct and natural; when unsure, simpler words.
+- Language: Hinglish first (Anmol 2026-12-10: captions in Hinglish only): Hindi words in Latin letters mixed with English, the way people in Delhi text. Every line has a `hinglish` field, which is what the caption shows; keep `hi`, `romanized` and `en` only where a file already has them (STORY.md "Script"). Only phrases you are certain are correct and natural; when unsure, simpler words.
 - Respect rule: real conditions shown honestly, never as a joke; no real person, party, brand or police unit; no slurs; no gore beyond what STORY.md allows; mild language unless STORY.md says otherwise.
 - No em dashes anywhere. Use commas, colons, ellipses or separate sentences.
 

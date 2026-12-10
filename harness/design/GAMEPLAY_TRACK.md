@@ -14,6 +14,8 @@ Both missions match `harness/data/milestones.json` and GAME.md "Act 1: Sawari" b
 
 **Grey means:** layout, behaviour and readability are final in function. Fonts, colours, panels and motion polish are refine work. The HUD answers the owner already gave on 2026-11-11 (decisions_archive.md "HUD answers (P1-003)") hold: road chevrons plus the minimap line (Q2 A), minimap turns while driving and is north up on foot (Q3 A), English UI with bilingual place names and Hinglish subtitles (Q4 A), Lal Batti with 5 beacons (Q5 A, not in this track), the pass card as a filmi freeze frame then stats (Q6 C, built in grey here), and "louder and more filmi" type and colour (Q1 B, the look pass, refine). So no HUD question waits on the owner. The GTA VI changes in section 5 are notes for him, never waited on.
 
+**HUD final look now (RP-195, owner 2026-12-10).** For the HUD, grey is over. Anmol: "just straight up copy paste how gta 6 has it this is how they have captions, and we'll have captions in hinglish only", and "in ouor captions u added some backgorund trnasluent bg and font looks weird too or maybe too big map is too dakr in day and night mode not a soft looks like how i shared now". The HUD, minimap, compass, prompts, captions and the wanted and weapon corner are built to his three GTA VI images (harness/design/reference/hud_owner_2026-12-10/, spec in harness/design/HUD_GTA6_REFERENCE.md "Owner direction 2026-12-10"), with our own icons and OFL fonts, no Rockstar files. Captions are Hinglish only. Order in section 7. The map screen and the mission cards keep the grey look until a later pass.
+
 ## 3. Systems in build order
 
 1. **Save and progress.** One save with all three leads, the money ledger, mission bests, opened districts.
@@ -55,7 +57,7 @@ The gameplay lane builds in `.worktrees/lane2`. The world lane builds in the mai
 
 ## 5. GTA VI reference
 
-GTA VI came out on 19 Nov 2026 (PS5 and Xbox Series X|S). The sources below are press reviews, post-launch guides and the pre-launch "Extended Look" footage write-ups. Many guide sites are low authority and some disagree on details; each row says how sure the source is. **Inspiration only:** we never copy its layouts, icons, fonts or colours (its pink route, its purple Focus bar), and no GTA names or logos appear in our game. Each row: what it does, the source and date, what we take, what we avoid.
+GTA VI came out on 19 Nov 2026 (PS5 and Xbox Series X|S). The sources below are press reviews, post-launch guides and the pre-launch "Extended Look" footage write-ups. Many guide sites are low authority and some disagree on details; each row says how sure the source is. **Inspiration only** (until 2026-12-10): we never copy its layouts, icons, fonts or colours (its pink route, its purple Focus bar), and no GTA names or logos appear in our game. **Changed by RP-195 (owner 2026-12-10):** the HUD now follows his GTA VI images closely in shape, layout, transparency and type; we still draw our own icons, ship only OFL fonts, keep our route colours (marigold and white) and put no GTA name, logo, font or image file in the game. Each row: what it does, the source and date, what we take, what we avoid.
 
 ### 5.1 HUD
 
@@ -165,7 +167,27 @@ Fail rule: one round. A second fail goes to the planner, who cuts it smaller. Le
 | 8 | P2-1075 (GP-12) | Chaser |
 | 9 | P2-1076 (GP-13) | M01, now waits on P2-1099 to P2-1102 so it is built on the new HUD |
 | 10 | P2-1077 (GP-14) | M02 and the slice in one sitting |
-| 11 | P2-1103 | HUD settings page in the pause menu (per group Off, Dynamic, On) |
+| 11 | P2-1103 | HUD settings page in the pause menu (per group Off, Dynamic, On). Cut by RP-195, see below and DEFERRED.md |
+
+**HUD final look order (RP-195, 2026-12-10).** The owner asked for the GTA VI look now (section 2). The gameplay lane runs, after M01:
+
+| Order | Task | What |
+|---|---|---|
+| 1 | P2-1076 (GP-13) | M01 (in flight) |
+| 2 | P2-1115 | Hinglish captions for every line, verb plus who prompt words (content-writer) |
+| 3 | P2-1116 | HUD look kit: OFL fonts, text styles with a soft shadow, our own SVG icons, the side by side sheet tool |
+| 4 | P2-1117 | Captions: one small Hinglish line, plain white sans, no panel |
+| 5 | P2-1118 | World button prompt: ring glyph beside the object, condensed capitals |
+| 6 | P2-1119 | Minimap panel: frosted, light by day, soft navy and violet by night |
+| 7 | P2-1120 | Minimap route and marks: glowing line fading to the player, edge dot, white dots |
+| 8 | P2-1121 | Compass: no bar, faint letters, white marker discs |
+| 9 | P2-1122 | Wanted stars and police knowledge chips (demo feed until the wanted system) |
+| 10 | P2-1123 | Ammo and weapon card (demo feed until combat) |
+| 11 | P2-1124 | Every other text group in the new type (tracker, timer, money, phone card, hints, speed, Saved note) |
+| 12 | P2-1125 | The whole new HUD in M01 by day and by night (new to play) |
+| 13 | P2-1077 (GP-14) | M02 and the slice, now after P2-1115 and P2-1125 so M02 is built on the new HUD and Hinglish lines |
+
+Each task: one system, 3 own acceptance lines, a side by side sheet against the matching reference image read by an independent reader at the common bar. P2-1103 (HUD settings page) is cut from this pass (DEFERRED.md "HUD settings page"). Grey HUD refine rows folded into these tasks: R-075, R-089, R-091, R-102 (P2-1117), R-085 (P2-1118), R-040 (P2-1119), R-103, R-104 (P2-1121), R-092 (P2-1122), R-037, R-084, R-097, R-043 (P2-1124).
 
 ## 8. Mode line draft for the project rules
 
@@ -174,7 +196,7 @@ Fail rule: one round. A second fail goes to the planner, who cuts it smaller. Le
   - **Lanes.** World lane in the main checkout, gameplay lane in `.worktrees/lane2` (tasks tagged lane gameplay, `task.mjs next --lane gameplay`). The CP trial lane stays paused: its P2-1010 work stays parked on branch task/P2-1010-cp-kit-round2, and lane2 switches to a new branch per task from an up to date main. BLENDER LANE PAUSED still holds: no Blender bakes in either lane.
   - **Files.** The gameplay lane never edits game/world, game/render, game/ai, game/vehicles, streaming, kits or bake inputs; the world lane never edits game/missions, game/ui/hud, game/ui/map_screen, game/core/save.gd or the M01 and M02 play scripts. Shared files (project.godot, scenarios.json, GAME_HOOKS.md, ARCHITECTURE.md) take small appends only.
   - **Checks.** As FOUNDATION FIRST, BUILD FAST: the merge bar, one round, refine rows for leftovers. `npm run check:merge` and any full test run one at a time across both lanes, never side by side; heavy checks share the two heavy lock slots.
-  - **Look.** The HUD, minimap, map screen and cards are built in grey on the owner's 2026-11-11 HUD answers; the final look is refine work.
+  - **Look.** The HUD, minimap, compass, prompts, captions and the wanted and weapon corner are built to the final look now, following the owner's GTA VI images (Anmol 2026-12-10: "just straight up copy paste how gta 6 has it"; spec harness/design/HUD_GTA6_REFERENCE.md "Owner direction 2026-12-10"), own icons and OFL fonts, captions Hinglish only. The map screen and the mission cards stay grey; their final look is refine work.
 ```
 
 ## 9. Applying this plan (orchestrator)

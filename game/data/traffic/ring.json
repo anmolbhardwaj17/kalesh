@@ -1,5 +1,5 @@
 {
-  "_doc": "The live traffic ring (P2-958, W8 of the 2026-12-03 world plan; game/ai/traffic_live.gd): lane followers round the player on every loaded tile, pilot and frame, outside the traffic zones (the golden streets pd01 and pd02 keep their own zones). Behind the game arg --traffic-ring=on until the cost pass W13. per_km: vehicles per km of one lane piece by its road class (the lane model's `cls`, OSM highway class); `default` for a class not listed; a class at 0 gets none. The target is the sum over the lane pieces within radius_m, capped at max_agents. mix: the kind shares (game/data/traffic/kinds.json ids) by class group; a piece's kind is drawn from its class's group. Agents are put down only out of the player's sight (outside the camera's view, or past sight_m), clear_m to radius_m from the player, and taken out only out of sight past drop_m, or when stuck out of sight for stuck_s. Pillar: The city opens up.",
+  "_doc": "The live traffic ring (P2-958, W8 of the 2026-12-03 world plan; game/ai/traffic_live.gd): lane followers round the player on every loaded tile, pilot and frame, outside the traffic zones (the golden streets pd01 and pd02 keep their own zones). Behind the game arg --traffic-ring=on until the cost pass W13. per_km: vehicles per km of one lane piece by its road class (the lane model's `cls`, OSM highway class); `default` for a class not listed; a class at 0 gets none. The target is the sum over the lane pieces within radius_m, capped at max_agents. mix: the kind shares (game/data/traffic/kinds.json ids) by class group; a piece's kind is drawn from its class's group. Agents are put down only out of the player's sight (outside the camera's view, or past sight_m), clear_m to radius_m from the player, and taken out only out of sight past drop_m, or when stuck out of sight for stuck_s. space (P2-1111): true runs the ring on the space ledger (game/ai/traffic_space_ring.gd), as the game arg --traffic-space=on does; false (the default) the old ring. Pillar: The city opens up.",
   "version": 1,
   "radius_m": 190,
   "drop_m": 240,
@@ -10,6 +10,7 @@
   "refresh_s": 2.0,
   "step_s": 0.25,
   "spawn_per_step": 3,
+  "space": false,
   "per_km": {
     "motorway": 16,
     "trunk": 16,

@@ -200,6 +200,40 @@ func test_property_invariants_hold() -> void:
 	t.ok(int(off.bad) > 0 and str(off.get("first_kind", "")) == "C", "with the conflict check removed invariant C breaks (%d ops, %s)" % [off.bad, off.first])
 
 
+## (P2-1111) The same-way follow is one way, on the side pair of the two lanes 2.2 m apart (margin 0.1 m): a claim
+## overlapping a span along the pair is refused; one starting 0.05 m past a span's end (wholly ahead of it, inside the
+## margin) is granted; the owner behind then keeps the margin (its claim on stops 0.1 m short: refused at its front).
+## Two abreast at a line (padded ends 0.2 m into each other, under a pad) do not hold each other; 0.5 m in does.
+## Invariant C holds by overlap: the two spans 0.05 m apart are no violation, an overlap made with the check off is.
+func test_follow_is_one_way() -> void:
+	var lanes := _sites()
+	var sp: RefCounted = Space.new(lanes)
+	var pc: Array = (lanes.piece("P").cf as Array).filter(func(c: Dictionary) -> bool: return str(c.q) == "P22")
+	var fw: Dictionary = sp.follow_of("P", pc[0]) if not pc.is_empty() else {}
+	t.ok(not fw.is_empty() and absf(float(fw.m) - 0.1) < 0.01, "P and P22 are a shallow pair, margin 0.1 m (%s)" % [fw])
+	var a: Dictionary = sp.claim(1, [["P", 0.0, 10.0]])
+	var over: Dictionary = sp.claim(2, [["P22", 5.0, 15.0]])
+	var ahead: Dictionary = sp.claim(2, [["P22", 10.05, 20.0]])
+	var on: Dictionary = sp.claim(1, [["P", 10.0, 12.0]])
+	print("    one way on P-P22: overlap %s, 0.05 m ahead %s, the one behind claims on %s; violations %s" % [over, ahead, on, sp.violations()])
+	t.ok(bool(a.ok) and not bool(over.ok) and str(over.why) == "C", "an overlapping claim along the pair is refused (%s)" % [over])
+	t.ok(bool(ahead.ok), "a claim wholly ahead of a span, inside the margin, is granted: the span behind never holds it (%s)" % [ahead])
+	t.ok(not bool(on.ok) and str(on.why) == "C" and absf(float(on.get("s", -1.0)) - 10.0) < 1e-3, "the owner behind keeps the margin: its claim on stops at its front (%s)" % [on])
+	t.ok(sp.violations().is_empty(), "invariant C holds: spans 0.05 m apart along the pair (%s)" % [sp.violations()])
+	# abreast at a line: padded ends overlapping by under a pad do not hold (the one that asks first goes), by more do
+	sp.claim(5, [["P", 60.0, 70.0]])
+	var tie: Dictionary = sp.claim(6, [["P22", 69.8, 80.0]])
+	var deep: Dictionary = sp.claim(7, [["P22", 69.5 - 20.0, 69.5]])
+	print("    abreast within a pad %s, overlapping 0.5 m %s" % [tie, deep])
+	t.ok(bool(tie.ok) and not bool(deep.ok) and str(deep.why) == "C", "abreast within a pad (0.2 m) is granted, 0.5 m into a span is refused (%s, %s)" % [tie, deep])
+	t.ok(sp.violations().is_empty(), "invariant C holds with two bodies abreast at a line (%s)" % [sp.violations()])
+	sp.check_c = false
+	sp.claim(3, [["P22", 40.0, 50.0]])
+	sp.claim(4, [["P", 45.0, 55.0]])
+	var v: Array = sp.violations()
+	t.ok(v.size() == 2 and str(v[0]).begins_with("C"), "an overlap along the pair breaks invariant C from both sides (%s)" % [v])
+
+
 ## Acceptance 2: every kind (its drawn size) at the extremes of lat and of the steered curve the ledger allows, along a
 ## straight route over a piece end and along a lane, a 15 m radius quarter turn and a lane, stood by traffic.gd place:
 ## each corner of the drawn box (dp, hd) lies inside the corridor of a span it owns. Worst margin printed.

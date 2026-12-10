@@ -30,6 +30,8 @@ const DEPTH := 4
 const BLOCK_M := 20.0
 ## (P2-1110) The spawn through the space ledger (loaded when used: it preloads this file).
 const SPAWN := "res://ai/traffic_spawn.gd"
+## (P2-1111) The ring on the space ledger (loaded when used: it preloads this file).
+const SPACE_RING := "res://ai/traffic_space_ring.gd"
 
 ## (P2-1015) A body this long (half length, metres: a bus) stands on its piece by its axles (chord).
 const LONG_HL := 3.0
@@ -190,6 +192,10 @@ static func begin(t: Node, o: Dictionary) -> Dictionary:
 	if o.get("at") is Array and (o.at as Array).size() >= 2:
 		t.opts["at"] = Vector3(float(o.at[0]), 0.0, float(o.at[1]))
 	t.running = true
+	# (P2-1111) on the space ledger with --traffic-space=on, ring.json space or {space: true}; {build: "now"} builds the
+	# conflict table round the ring at once (the headless soak), else in time slices
+	if bool(o.get("space", t.space_on)):
+		load(SPACE_RING).begin(t, t.opts.ls, t._focus(), str(o.get("build", "")) == "now")
 	step(t, float(c.step_s), t._focus())
 	return t.info()
 
@@ -262,9 +268,11 @@ static func drop(t: Node, a: Dictionary, why: String) -> void:
 	if a.has("dead"):
 		return
 	a["dead"] = true
-	var sp: Variant = (t.opts.get("ls", {}) as Dictionary).get("space")
-	if sp != null:
-		(sp as RefCounted).drop(a.id)
+	var ls: Dictionary = t.opts.get("ls", {})
+	if ls.has("jn"):
+		load(SPACE_RING).left(ls, a.id)
+	elif ls.get("space") != null:
+		(ls.space as RefCounted).drop(a.id)
 	t.audit.despawned[why] = int(t.audit.despawned.get(why, 0)) + 1
 	if bool(a.vis) and t._in_sight(a.p, float(cfg().sight_m)):
 		t.audit.popOut += 1
@@ -353,7 +361,8 @@ static func next_of(t: Node, a: Dictionary, p: Dictionary) -> String:
 	var stills := _stills(t)
 	for n: Variant in p.next:
 		var q: Dictionary = t.lanes.piece(str(n))
-		if q.is_empty() or not LaneRouter.usable(q, mode) or (q.pts as PackedVector3Array).size() < 2 or not TG.joins(p, q) or not _goes_on(t, q, mode, DEPTH):
+		# (P2-1111) on the space ledger only onto pieces whose conflict table is built
+		if q.is_empty() or (t.sring and not q.has("cfb")) or not LaneRouter.usable(q, mode) or (q.pts as PackedVector3Array).size() < 2 or not TG.joins(p, q) or not _goes_on(t, q, mode, DEPTH):
 			continue
 		var w := (3.0 if e.dot(TG.dir(q.pts, false)) > 0.9 else 1.0) * (0.001 if _blocked(t, q, stills) else 1.0)
 		ids.append(str(n))
