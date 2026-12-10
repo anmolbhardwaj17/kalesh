@@ -3653,3 +3653,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-11 02:29 refine R-171 added from P2-1121 [10m] hud: two discs clamped at an end: a lower disc's icon can sit on top of the target's disc
 - 2026-12-11 02:29 refine R-172 added from P2-1121 [10m] hud: the letters sit on the marker row; in the reference they sit slightly under the disc
 - 2026-12-11 02:29 refine R-103 closed by P2-1121: gp_compass shots: no strip, kit look; giver bearing within 0.001 degrees
+- 2026-12-11 02:30 refine R-104 closed by P2-1121: gp_compass shots: no strip, kit look; giver bearing within 0.001 degrees

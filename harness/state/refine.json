@@ -1310,7 +1310,12 @@
       "where": "gp_compass",
       "what": "giver marker on the strip is not bearing-checked: no giver was in range while DRV0 ran",
       "from": "P2-1101",
-      "state": "open"
+      "state": "closed",
+      "closed": {
+        "at": "2026-12-10T21:00:02.488Z",
+        "by": "P2-1121",
+        "note": "gp_compass shots: no strip, kit look; giver bearing within 0.001 degrees"
+      }
     },
     {
       "id": "R-105",
