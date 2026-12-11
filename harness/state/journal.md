@@ -3874,3 +3874,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-11 11:53 refine R-239 added from P2-968 [10m] props: two neighbours can pick the same green paint
 - 2026-12-11 11:53 refine R-240 added from P2-968 [3m] props: look-dev single bay rows draw StandardMaterial3D, so curtains stay neutral and both add-ons show at once
 - 2026-12-11 11:53 refine R-241 added from P2-968 [check] K4 kit: ground floor swap, parapet, tank and wing pieces not built; stacks repeat the upper bay on the ground floor
+- 2026-12-11 11:53 [P2-850] start (attempt 1): Parked two-wheelers (B8): a sourced CC0 or CC-BY scooter and motorcycle through the Blender path, three wear states
