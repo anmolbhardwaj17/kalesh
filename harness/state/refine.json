@@ -3406,6 +3406,30 @@
       "what": "a bus stops behind the player's parked car and the chase camera ends up inside its body",
       "from": "P2-1139",
       "state": "open"
+    },
+    {
+      "id": "R-270",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "bake lane graph",
+      "class": "",
+      "sev": "check",
+      "where": "pilot, 119 lanes (ITO s4595.1:0, s2793.1/.2, s5337.2-.4)",
+      "what": "the lane drop rule leaves the outer of two lanes that taper side by side with no next; fix the rule or link a lane with no next to the paths that start at its end",
+      "from": "P2-1133",
+      "state": "open"
+    },
+    {
+      "id": "R-271",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "traffic ring",
+      "class": "",
+      "sev": "perf",
+      "where": "traffic_ring_ito_space",
+      "what": "load time 7252 ms is over the 3000 ms warn budget",
+      "from": "P2-1133",
+      "state": "open"
     }
   ],
   "notes": [

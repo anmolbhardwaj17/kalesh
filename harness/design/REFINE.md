@@ -2,7 +2,7 @@
 
 Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows: 269 (open 233, closed 36). Open by sev: car 32, 10m 57, 3m 35, perf 23, check 86.
+Rows: 271 (open 235, closed 36). Open by sev: car 32, 10m 57, 3m 35, perf 24, check 87.
 
 ## How to use it
 
@@ -38,6 +38,7 @@ None: no system has 2 open rows of one class.
 - bake: 3 (check 3)
 - boot: 3 (perf 2, check 1)
 - people ring: 3 (10m 2, perf 1)
+- traffic ring: 3 (car 1, perf 2)
 - ai/car_riders: 2 (perf 2)
 - bake roads: 2 (check 2)
 - cc_median_fence: 2 (10m 1, 3m 1)
@@ -45,9 +46,9 @@ None: no system has 2 open rows of one class.
 - givers: 2 (10m 1, check 1)
 - golden traffic: 2 (perf 1, check 1)
 - road_bollard: 2 (10m 1, check 1)
-- traffic ring: 2 (car 1, perf 1)
 - world/lanes: 2 (car 1, check 1)
 - audio requests: 1 (check 1)
+- bake lane graph: 1 (check 1)
 - camera: 1 (car 1)
 - cards: 1 (car 1)
 - characters: 1 (3m 1)
@@ -92,7 +93,7 @@ None: no system has 2 open rows of one class.
 - world/props: 1 (car 1)
 - Yamuna: 1 (10m 1)
 
-## Open rows (233)
+## Open rows (235)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
@@ -329,6 +330,8 @@ None: no system has 2 open rows of one class.
 | R-267 | 12-11 | self | traffic | - | car | CP s2462.5:0 into jn10922054276.2:0 | junction requests wait 30.5 to 59.2 s behind an exit queue on s2463.5:0; CP reqAgeS goes back to 30 once fixed | P2-1139 |
 | R-268 | 12-11 | self | verify | - | check | traffic_ring_cp_space | the CP space scenario gives a different stand with no change (15.8 s then 22.7 s against its 20 s bar), a flake | P2-1139 |
 | R-269 | 12-11 | self | camera | - | car | traffic_ring_frame_space_b | a bus stops behind the player's parked car and the chase camera ends up inside its body | P2-1139 |
+| R-270 | 12-11 | self | bake lane graph | - | check | pilot, 119 lanes (ITO s4595.1:0, s2793.1/.2, s5337.2-.4) | the lane drop rule leaves the outer of two lanes that taper side by side with no next; fix the rule or link a lane with no next to the paths that start at its end | P2-1133 |
+| R-271 | 12-11 | self | traffic ring | - | perf | traffic_ring_ito_space | load time 7252 ms is over the 3000 ms warn budget | P2-1133 |
 
 ## Closed rows (36)
 
