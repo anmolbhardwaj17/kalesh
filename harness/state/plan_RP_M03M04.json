@@ -1,0 +1,479 @@
+[
+  {
+    "phase": "P2",
+    "title": "M03 and M04 text: mission lines, combat barks, police barks, UI words, Hinglish captions",
+    "desc": "Gameplay lane (harness/design/GAMEPLAY_TRACK.md section 7, 'M03 and M04 block', planner REPLAN 2026-12-11). Content-writer task, files only, no game code. Worktree .worktrees/lane2, branch task/<id>-<slug> from an up to date main. Replaces the M03 and M04 part of P4-002 (M01 and M02 lines are done, P2-1072 and P2-1115). Read harness/data/milestones.json M03 and M04, GAME.md 'Act 1: Sawari', 'First playable slice', 'Police and wanted', 'Civilians and violence' and 'Respect rule', STORY.md for Meera, Danny, ACP Khanna and the bag, and game/data/lines/M01.json for the format (id, speaker, hi, romanized, en, hinglish, sec, voice id). Write: (1) game/data/lines/M03.json, beat by beat: the radio call of the invented police force about the stolen car fleeing from Connaught Place (this is Meera's first case, the dead passenger of M02), Meera in the patrol car, the barricade call and its confirmation on the radio, the suspect's shouts in the standoff, the arrest, the clue in the car (the bag's auto number and a fixer's name in Chandni Chowk), ACP Khanna on the radio in a warm voice. (2) game/data/lines/M04.json: the client who hires Danny to get the bag back, the contact's shopkeeper (the courier is dead, the bag is missing, one lead: the auto number), the rival crew's taunts before the fight, police whistles and shouts, Danny on the scooter, the completion beat with the hook (the hunt for the bag). (3) game/data/lines/barks.json: short barks by kind: each lead when hit and at a takedown, each lead after hurting a civilian (a line that treats it as wrong, never a joke), thugs, the M03 suspect, foot officers of the invented force (stop, you are under arrest, lost him). (4) game/data/translations/ui.csv: mission names, every goal and fail reason key of M03 and M04 named goal_m03_*, fail_m03_*, goal_m04_*, fail_m04_* (the R-076 naming), with the fail words from milestones.json ('He got away', a civilian killed, the patrol car wrecked, 'You were beaten', 'The police got you'); prompts Takedown, Arrest, Call barricade, Pick up; the zone line 'Not here'; the busted and wasted card words in our own words; the wanted chips SEEN and SEARCHING. Captions are Hinglish only (owner 2026-12-10): the hinglish field 60 characters or fewer where it fits, never over 90, no Devanagari. Register every voice line with assets.mjs. Respect rule: the police force, its units and its officers are invented, no real names, no community is targeted, police are people doing a job. Pillar: Three lives, one city.",
+    "accept": [
+      "A node one-liner prints, for M03.json and M04.json, the milestone beats covered (6 of 6 for each) and ui.csv has every goal and fail key of both missions with no duplicate key",
+      "barks.json has at least 3 barks for each kind (each lead hit, each lead takedown, each lead after a civilian is hurt, thug, suspect, foot officer); every line in the three files has a hinglish field with 0 Devanagari characters and 0 lines over 90 characters",
+      "An independent reader (Sonnet, not the writer) marks 20 random hinglish lines natural Delhi Hinglish or not: at least 18 of 20 natural, and the rest are rewritten"
+    ],
+    "deps": [],
+    "agent": "content-writer",
+    "priority": 2,
+    "kind": "content",
+    "type": "content",
+    "model": "sonnet"
+  },
+  {
+    "phase": "P2",
+    "title": "HUD refine pass (5 rows) for the cop and fixer missions: stale goal lines, text over text, a marker on the fleeing car",
+    "desc": "Gameplay lane (harness/design/GAMEPLAY_TRACK.md section 7, 'M03 and M04 block'). Worktree .worktrees/lane2, a new branch from an up to date main. Refine pass under FOUNDATION FIRST, BUILD FAST: five open rows of system hud, worked before M03 and M04 are built on the HUD. Rows: R-139 (the tracker keeps the old goal and its frozen station timer after the banner shows the next goal, M01_pahadi shows 5:54) and R-236 (PSG0: the goal line still says Pick up one beat after boarding) are one class, a goal that lags its objective: one fix where the tracker and the goal line read the current objective, with a unit test that fails on any objective change that leaves the old goal shown. R-141 (M01_goal: the start card overlaps the subtitle box at bottom centre) and R-218 (timer 11:00 drawn over the goal line while the tracker is still coming in) are text drawn over text: one rule in the HUD layout that keeps groups apart during entry motion. R-230 (COP1: no marker on the stolen car; at 112 m it is hard to pick out): a mission target actor carries the mission marker (world marker, minimap and compass) like a place does. Files: game/ui/hud/, game/missions/mission_marker.gd, game/tests/test_hud_*.gd. Gameplay lane file rule: never edit game/world, game/render, game/ai, game/vehicles, streaming, kits or bake inputs. Close each row with task.mjs refine close in the done step. Pillar: Filmi, never cheap.",
+    "accept": [
+      "A unit test fails on the main tree before the fix and passes after it: one tick after any mission:objective event the goal line and the tracker show the new goal (R-139, R-236); shots M01_pahadi and the PSG0 seated beat read the new goal",
+      "Shots M01_goal and the day M01_pickup frame read with no text group drawn over another; the HUD layout test counts 0 overlapping text boxes over every tick of the M01 entry motions (R-141, R-218)",
+      "In scenario gp_flee_cop1 the stolen car carries the mission marker on the minimap, the compass and in the world, and a chase camera shot at about 110 m picks it out (R-230)"
+    ],
+    "deps": [],
+    "agent": "builder",
+    "priority": 2,
+    "kind": "fix",
+    "type": "system",
+    "model": "opus"
+  },
+  {
+    "phase": "P2",
+    "title": "Combat moves on humanoid bodies: a full body action slot playing the Mixamo combat clips at their contact frames",
+    "desc": "Gameplay lane (harness/design/GAMEPLAY_TRACK.md section 7, 'M03 and M04 block'). Worktree .worktrees/lane2, a new branch from an up to date main. First of the in-play combat tasks that replace P3-029 (planner REPLAN 2026-12-11). File grant for this block (decisions.md 2026-12-11): the gameplay lane may edit game/characters/humanoid_anim.gd, anim_layers.gd, tools/mixamo_lead.gd and rebuild the lead sets game/characters/rig/mx_<id>.res; never game/characters/crowd, and never game/world, render, ai, vehicles, streaming, kits or bake inputs. Today a lead has locomotion, an upper body layer (pistol, phone, gestures) and an additive flinch (anim_layers.gd). Combat needs one shot full body actions. Add an action slot over locomotion in humanoid_anim.gd's AnimationTree with these moves: light attack 1, 2 and 3 (lead_jab, cross_punch, and hook_punch or uppercut for the third), block held (right_block), dodge (standing_dodge_right, mirrored for the left), hit reactions front and side (head_hit, big_stomach_hit), knockdown (the fall part of dying or death) and get up (getting_up), and one takedown per lead as a pair, the attacker's move and the victim's reaction, the victim snapped to a mark within 0.3 m: Bittu a brawler, Meera trained, Danny a street fighter. Clips from game/data/mixamo_clips.json (categories combat and pistol), always through mixamo.gd for_skeleton, never raw (harness/state/knowledge/characters-ai-combat.md, read it in full). A build step writes each attack's contact tick (the frame the striking hand or foot is furthest forward) into game/data/combat.json, and the combat core (game/combat/combat_core.gd, P2-1144) reads it for its active windows; its tests stay green. No root motion: the capsule stays where the foot motor puts it. A move with no fitting clip (a distinct takedown) gets an asset request through assets.mjs and a stand-in clip. Debug hook combat('move', {lead, move}) plays one move; a second lead body stands in as the victim. Scenario gp_combat_moves in the course scene. Pillar: Filmi, never cheap.",
+    "accept": [
+      "Scenario gp_combat_moves plays every move on Bittu, Meera and Danny with no console error; frame strips of the combo, a side hit reaction, the knockdown and get up, and each lead's takedown are read by an independent reader at 10 m: no limb through a body, standing feet slide under 5 cm (hook print)",
+      "combat.json holds a contact tick for every attack, written by the build step; the striking hand or foot reaches its furthest point within 2 ticks of that tick for every attack and lead (hook prints both); test_combat_core passes",
+      "Each lead's takedown is a different clip, and the victim stands within 0.3 m of its mark when each takedown starts (hook prints the gap)"
+    ],
+    "deps": [],
+    "agent": "builder",
+    "priority": 2,
+    "kind": "feature",
+    "type": "system",
+    "model": "opus"
+  },
+  {
+    "phase": "P2",
+    "title": "Pursuit planner as pure logic in game/police: the barricade junction ahead, intercept routes, box-in slots",
+    "desc": "Gameplay lane (harness/design/GAMEPLAY_TRACK.md section 7, 'M03 and M04 block'). Worktree .worktrees/lane2, a new branch from an up to date main. Replaces P3-018 (planner REPLAN 2026-12-11): the same module, moved to game/police/pursuit_plan.gd so the gameplay lane owns it, as the wanted core moved (P2-1147). Pure module with no scene access, on the lane graph through game/ai/lane_router.gd (called, never edited). From the target's lane piece, heading and speed it gives: the next real junction ahead on the target's lane chain where a barricade fits (a junction of the lane model, 80 to 400 m ahead, never on a flyover deck or in a tunnel, the arm wide enough for two cars across), the arm to block and where the cars stand, leaving one lane width open on the far left; intercept routes for n pursuit cars from spawn points the caller marks as out of sight (over 120 m away on connected lanes); box-in slots round a stopped vehicle. The same code serves the cop's barricade call (B) in M03 and the patrol car pursuit later (P3-032). Tests in game/tests/test_pursuit_plan.gd on the committed test tiles (game/world/test_tiles: the ITO flyover with its junction and part of Connaught Place) loaded headless as data (read only). Read the lane piece notes in harness/state/knowledge/world-runtime.md (pieces chain through next only inside their own lane; back lists are often empty). Pure logic: the scenario line is met by naming the in-play task that drives it (the barricade call task of this block); the headless tests are the proof here. Respect rule: the police force is invented. Pillar: Filmi, never cheap.",
+    "accept": [
+      "For 20 seeded target states on the test tiles the barricade junction lies ahead on the target's lane chain at 80 to 400 m, never on a deck or in a tunnel, with one lane width left open",
+      "0 intercept routes use a piece the car mode may not use and every route ends on the chosen arm; box-in slots for a stopped car are 4, each clear of buildings",
+      "One plan costs under 2 ms headless, printed with the machine load"
+    ],
+    "deps": [],
+    "agent": "builder",
+    "priority": 2,
+    "kind": "feature",
+    "type": "system",
+    "model": "opus"
+  },
+  {
+    "phase": "P2",
+    "title": "Player melee in play: the 3 hit combo, block, dodge and the takedown on real inputs",
+    "desc": "Gameplay lane (harness/design/GAMEPLAY_TRACK.md section 7, 'M03 and M04 block'). Worktree .worktrees/lane2, a new branch from an up to date main. Part of P3-029's replacement. File grant (decisions.md 2026-12-11): small edits to game/characters/on_foot.gd and player_mode.gd to hand on-foot input to combat; never game/characters/crowd, game/world, render, ai, vehicles, streaming, kits or bake inputs. New game/combat/player_fighter.gd on the player in on-foot mode: input actions appended to project.godot (attack on the left mouse button, block on hold Q, dodge on V; the takedown uses the interact key E with a prompt), presses sent to the combat core (game/combat/combat_core.gd, P2-1144) with the target from combat_lock.gd (soft melee lock on the nearest threat in view), the moves played through the action slot of the combat moves task of this block, a lunge of up to 1.2 m toward the locked target through the foot motor (no root motion), a hit stop of 3 to 5 ticks and a small shake that the shake setting turns off, small blood hits only (GAME.md 'Respect rule'). Call combat_core set_place every tick in block metres (WorldFrame.world_to_block; knowledge P2-1145) so the no-combat zones work. Player health with the regen of combat.json and a down state at 0 (event player:down; the wasted outcome belongs to a later task of this block). The weapon card gets 'fists' through Hud.set_weapon. A training dummy for the course scene: combat('spawn', {kind: 'dummy'}) with health 100 that stands, staggers and falls, and a scripted swing for the block test. Numbers come from game/data/combat.json. Pillar: Filmi, never cheap (fistfights with weight and a fair read).",
+    "accept": [
+      "Scenario melee_combo with real inputs: three presses land 10, 10 and 20 on the dummy's 100 health and the third knocks it down; each hit lands within 2 ticks of its move's contact tick (hook prints both)",
+      "Scenario melee_block_dodge with the dummy's scripted swing: a held block takes 30 percent of the damage, a dodge started up to 0.25 s before contact takes 0, and no input takes it in full",
+      "Scenario melee_takedown: two hits inside 1.5 s open the stagger with the Takedown prompt; E inside it plays the lead's takedown and knocks the dummy out; E outside the window does nothing"
+    ],
+    "deps": [
+      "#3"
+    ],
+    "agent": "builder",
+    "priority": 2,
+    "kind": "feature",
+    "type": "system",
+    "model": "opus"
+  },
+  {
+    "phase": "P2",
+    "title": "Enemy fighters in the city: thugs, foot officers and a fleeing suspect on the fighter brain",
+    "desc": "Gameplay lane (harness/design/GAMEPLAY_TRACK.md section 7, 'M03 and M04 block'). Worktree .worktrees/lane2, a new branch from an up to date main. Part of P3-029's replacement. New game/combat/fighter_actor.gd and a small pool: a body that moves and fights for every fighter of game/combat/fighter_brain.gd (P2-1146). Body: the cheapest skinned humanoid with a Skeleton3D that the action slot of the combat moves task drives (game/characters/rig/mannequin_m.scn tinted by role, or a crowd body if one loads as a skinned scene); real thug and officer looks are refine work (DEFERRED.md row 'Thug and officer looks'). A CharacterBody3D capsule with ground follow that steers to the brain's goal, collides with buildings and the player, and walks the footpath graph for long ways (game/ai/people_paths.gd is read, never edited). Every tick: place() every body, the player too, into the brain (knowledge P2-1146: an unplaced brain idles) and act on its state: approach, circle, attack under the token pool (at most 2 attackers at once), staggered, down, flee, surrender. First split fighter_brain.gd's event reactions into their own file (R-246: 581 of 600 lines). Check the thugs' damage pacing in play and tune combat.json (R-247). Kinds: thug (fists, health 100, staggers, can be taken down), officer (the lathi, used by the foot police task), suspect (flees on foot, fights when cornered). Debug hooks combat('spawn', {kind, n, place}) and combat('info'), documented in docs/GAME_HOOKS.md. Gameplay lane file rule: never edit game/world, render, ai, vehicles, streaming, kits or bake inputs. Pillar: Filmi, never cheap.",
+    "accept": [
+      "Scenario melee_three_thugs with real inputs in a PD-02 lane outside every no-combat zone: over a 60 s fight never more than 2 thugs attack in the same tick; a scripted player who uses combo, block and dodge wins with over 40 health in 3 of 3 seeded runs, and one who never blocks loses (R-247 closed)",
+      "0 ticks with a fighter inside geometry or under the ground over the fight; a fleeing suspect covers 100 m of footpath in under 25 s (hook prints the path and the ticks)",
+      "Shots of the fight at 10 m are read: the thugs face, circle and swing at the player and the fight reads at a glance"
+    ],
+    "deps": [
+      "#3",
+      "#5"
+    ],
+    "agent": "builder",
+    "priority": 2,
+    "kind": "feature",
+    "type": "system",
+    "model": "opus"
+  },
+  {
+    "phase": "P2",
+    "title": "Fight camera on foot: the player and the locked enemy kept in frame at a 3.6 m pull back",
+    "desc": "Gameplay lane (harness/design/GAMEPLAY_TRACK.md section 7, 'M03 and M04 block'). Worktree .worktrees/lane2, a new branch from an up to date main. Part of P3-029's replacement. File grant (decisions.md 2026-12-11): game/camera/on_foot_camera.gd. In a fight (a locked melee target, or any fighter attacking the player) the on-foot camera eases back to 3.6 m and frames the player and the locked enemy; when the fight ends it eases back to the walking distance. Walls between the camera and the player fade as today. The soft lock brackets on the locked enemy (game/ui/hud, the final look of HUD_GTA6_REFERENCE.md) come with this task. Gameplay lane file rule: never edit game/world, render, ai, vehicles, streaming, kits or bake inputs. Pillar: Filmi, never cheap.",
+    "accept": [
+      "In scenario melee_three_thugs the player and the locked enemy stay inside the frame on every tick of the fight, with every thug moving; the camera is inside geometry on 0 ticks (hook counts)",
+      "The camera reaches 3.6 m within 0.6 s of the fight starting and the walking distance within 1.5 s after it ends (hook prints the distance by tick)",
+      "Shots of the fight at three moments, by day and at night, are read: the lock brackets sit on the locked enemy and nothing hides the player"
+    ],
+    "deps": [
+      "#6"
+    ],
+    "agent": "builder",
+    "priority": 2,
+    "kind": "feature",
+    "type": "system",
+    "model": "opus"
+  },
+  {
+    "phase": "P2",
+    "title": "No-combat zones in play: no attack starts inside, with the line 'Not here' at Gurdwara Sis Ganj Sahib",
+    "desc": "Gameplay lane (harness/design/GAMEPLAY_TRACK.md section 7, 'M03 and M04 block'). Worktree .worktrees/lane2, a new branch from an up to date main. Part of P3-029's replacement. The protection rules (game/combat/combat_protect.gd, game/data/no_combat_zones.json, P2-1145) in play: inside a zone no attack or shot starts, the weapon card shows the weapon lowered, and the caption row shows the line 'Not here' (ui.csv key from the M03 and M04 text task) once per entry; fighters inside a zone start no attacks; officers only follow there. Proven at Gurdwara Sis Ganj Sahib on Chandni Chowk, beside the M04 lane at Dariba Kalan. R-244: the Raj Ghat zone uses the whole 65 ha park outline; check with a hook print that it covers no Ring Road lane piece, and trim the outline in no_combat_zones.json if it does. Gameplay lane file rule: never edit game/world, render, ai, vehicles, streaming, kits or bake inputs. Respect rule (GAME.md): places of worship and memorials are quiet ground. Pillar: Filmi, never cheap.",
+    "accept": [
+      "Scenario no_combat_zone with real inputs at Gurdwara Sis Ganj Sahib: inside the zone an attack press starts no attack and 'Not here' shows once; one step outside an attack lands",
+      "A thug spawned inside the zone starts 0 attacks over 20 s and one outside it attacks within 5 s (hook counts)",
+      "A hook print of the Raj Ghat zone lists 0 Ring Road lane pieces inside it (R-244 closed)"
+    ],
+    "deps": [
+      "#5",
+      "#6"
+    ],
+    "agent": "builder",
+    "priority": 2,
+    "kind": "feature",
+    "type": "system",
+    "model": "opus"
+  },
+  {
+    "phase": "P2",
+    "title": "Wanted in play: crimes from fights and shots, police sight, the live level on the wanted corner",
+    "desc": "Gameplay lane (harness/design/GAMEPLAY_TRACK.md section 7, 'M03 and M04 block'). Worktree .worktrees/lane2, a new branch from an up to date main. Part of P3-031's replacement. New game/police/wanted_runtime.gd on the wanted core (game/police/wanted_core.gd, game/data/wanted.json, P2-1147) on the sim clock. Crime sources wired: assault (the player hits someone who did not attack first, or any fight seen by police), a civilian hurt or killed, a shot in public (+1, +2 with police within 40 m), police hurt. Sight: every police unit (fighter actors of kind officer, and the police marks of game/missions/actors/police_marks.gd) sees by distance (40 m), a 120 degree view cone and a ray to the player's head or vehicle roof; the runtime passes 'player' in sightings every tick (knowledge P2-1147). The wanted corner (P2-1122) swaps its demo feed for the live level and the SEEN or SEARCHING chip through Hud.set_wanted. Debug hook wanted('info') and state().wanted (level, state, circle, escapeLeft, pendingCalls) in docs/GAME_HOOKS.md. Witness calls come with the witness task of this block. Respect rule: police are people doing a job, the force is invented. Gameplay lane file rule: never edit game/world, render, ai, vehicles, streaming, kits or bake inputs. Pillar: Filmi, never cheap (a wanted level that is fair to escape).",
+    "accept": [
+      "Scenario wanted_raise_table with real inputs: punching a thug in an officer's sight gives level 1; a shot in public with no police near gives +1 and within 40 m +2; hurting an officer gives at least 3",
+      "Scenario wanted_escape_los: at level 1 on foot the player leaves the 150 m circle and stays unseen, and the level clears 14.5 to 16 s later; a sighting at second 10 restarts the count",
+      "Shots wanted_seen and wanted_search, by day and at night, are read: the wanted corner shows the live level and the matching chip"
+    ],
+    "deps": [
+      "#5",
+      "#6"
+    ],
+    "agent": "builder",
+    "priority": 2,
+    "kind": "feature",
+    "type": "system",
+    "model": "opus"
+  },
+  {
+    "phase": "P2",
+    "title": "Search area on the minimap and the map screen, with the police tint on the compass",
+    "desc": "Gameplay lane (harness/design/GAMEPLAY_TRACK.md section 7, 'M03 and M04 block'). Worktree .worktrees/lane2, a new branch from an up to date main. Brings forward part of the held DEFERRED.md row 'Wanted HUD' (the minimap search tint and the compass police tint; the response row of officer, car and helicopter icons stays held with the patrol car pursuit, P3-032). The search circle of the wanted runtime (state().wanted.circle) is drawn on the minimap in the final look (harness/design/HUD_GTA6_REFERENCE.md 'Owner direction 2026-12-10', the owner's image harness/design/reference/hud_owner_2026-12-10/minimap_day_night.png) and on the map screen (grey look); the compass carries the police tint while the level is above 0; police units show as dots on the minimap only while they see the player. Files: game/ui/hud/, game/ui/map_screen/. Gameplay lane file rule: never edit game/world, render, ai, vehicles, streaming, kits or bake inputs. The player has to see where the circle ends to escape it fairly (M04 beat 5). Pillar: Filmi, never cheap.",
+    "accept": [
+      "In scenario wanted_escape_los the minimap circle is centred on the last seen place within 5 m and its radius matches 150 m at the minimap's scale within 5 percent (hook print); shots by day and at night are read",
+      "The circle and the compass tint clear on the tick the level clears; seen officers show as minimap dots and hide when they lose sight (hook counts)",
+      "The side by side sheet against the owner's minimap image is read by an independent reader at the common bar"
+    ],
+    "deps": [
+      "#9"
+    ],
+    "agent": "builder",
+    "priority": 2,
+    "kind": "feature",
+    "type": "system",
+    "model": "opus"
+  },
+  {
+    "phase": "P2",
+    "title": "Foot police at wanted level 1: officers run to the player, whistle, and arrest when they hold him",
+    "desc": "Gameplay lane (harness/design/GAMEPLAY_TRACK.md section 7, 'M03 and M04 block'). Worktree .worktrees/lane2, a new branch from an up to date main. Part of P3-031's replacement. New game/police/foot_police.gd: at level 1, two officers (fighter actors of kind officer with the lathi) come from the nearest post (police booth props that exist and the station pins of game/data/wanted.json), spawned out of sight or over 60 m away, walk the footpath graph (game/ai/people_paths.gd is read, never edited) and run the last metres, blow a whistle (a sound id, placeholder) and shout barks (barks.json from the M03 and M04 text task). When they lose sight they search the last seen place and the footpaths inside the circle. Busted: an officer within 2 m while the player is stopped or down for 3 s sends event busted (the wanted core's rule; it also ends the fighter brain's open arrest, R-248). The lathi at levels 1 and 2, the pistol only at level 3 or when shot at. Inside a no-combat zone they only follow. Respect rule (GAME.md): police are people doing a job, shown without mockery; the force and its uniform are invented. Gameplay lane file rule: never edit game/world, render, ai, vehicles, streaming, kits or bake inputs. Pillar: Filmi, never cheap.",
+    "accept": [
+      "Scenario wanted_foot_police: officers reach a player standing 120 m away along the footpaths in under 60 s, with 0 ticks inside geometry or on a live lane outside a crossing (hook counts)",
+      "Scenario wanted_busted with real inputs: a player who stops beside an officer is busted after 3.0 s held (within one tick, event busted); moving off at 2.5 s escapes it; officers fire 0 pistol shots at level 1 (R-248 closed)",
+      "Shots wanted_chase at 10 m by day are read with the respect rule: an invented uniform, officers running and reaching, no real force name"
+    ],
+    "deps": [
+      "#9",
+      "#6"
+    ],
+    "agent": "builder",
+    "priority": 2,
+    "kind": "feature",
+    "type": "system",
+    "model": "opus"
+  },
+  {
+    "phase": "P2",
+    "title": "Mission objective kinds for fights: down the attackers, catch on foot, arrest, lose the wanted level",
+    "desc": "Gameplay lane (harness/design/GAMEPLAY_TRACK.md section 7, 'M03 and M04 block'). Worktree .worktrees/lane2, a new branch from an up to date main. The mission system (game/missions/mission_schema.gd, mission_core.gd, mission_runner.gd, world_adapter.gd) learns the objectives M03 and M04 need. Kinds: fight (down or knock out n named actors), catch (reach a fleeing actor on foot within 2 m, or stagger it), arrest (an arrest event on a named actor), lose_wanted (the wanted level back to 0). Fail whens: player_down ('You were beaten'), busted ('The police got you'), civilian_killed, actor_away_on_foot (over a distance for a time, the foot version of 'He got away'). A retry restores the player's health and every actor of the checkpoint (R-050: health restore shown in play now that the player can be hurt). Drill FGT0 (game/data/missions/FGT0.json, a drill, not a story milestone; lead fixer, on foot in a PD-02 lane outside every no-combat zone): three thugs, win the fight, then lose the wanted level that the fight raises (an officer stands in sight). Unit tests in game/tests/test_mission_kinds.gd. Fail words from ui.csv (the M03 and M04 text task). Gameplay lane file rule: never edit game/world, render, ai, vehicles, streaming, kits or bake inputs. Pillar: Filmi, never cheap (every fail is fair and says why).",
+    "accept": [
+      "Unit tests: each new kind passes and fails on its event at the tick edges (n-1 and n ticks), and each new fail when raises mission:fail with its reason key",
+      "Scenario gp_fight_fgt0 with real inputs wins the three thug fight, loses the wanted level and passes the drill (event mission:pass)",
+      "Scenario gp_fight_fgt0_down lets the player be downed: the fail card says 'You were beaten', and the retry returns control at the checkpoint in under 3 s of sim with full health and the thugs reset (R-050 closed)"
+    ],
+    "deps": [
+      "#6",
+      "#9"
+    ],
+    "agent": "builder",
+    "priority": 2,
+    "kind": "feature",
+    "type": "system",
+    "model": "opus"
+  },
+  {
+    "phase": "P2",
+    "title": "Busted and wasted outcomes: wake at a station or a hospital, pay 10 percent, a mission fail inside a mission",
+    "desc": "Gameplay lane (harness/design/GAMEPLAY_TRACK.md section 7, 'M03 and M04 block'). Worktree .worktrees/lane2, a new branch from an up to date main. Part of P3-031's replacement. On event busted or player:down outside a mission: a short fade, the wanted core's outcome (game/police/wanted_core.gd) picks the nearest station or hospital pin of game/data/wanted.json, the player wakes there, loses 10 percent of money (and the pistol when busted) through the save ledger (game/core/save.gd ledger()), and the game autosaves. R-249: the wake pins are hand picked; snap each to a lane or footpath of the bake and check it lies inside the pilot outline (a test prints each pin). Inside a mission both are mission fails through the fail whens busted and player_down (the mission kinds task) with the instant retry, and no money is lost. Card words from ui.csv (the M03 and M04 text task), in our own words. Gameplay lane file rule: never edit game/world, render, ai, vehicles, streaming, kits or bake inputs. Pillar: Filmi, never cheap.",
+    "accept": [
+      "Scenario wanted_busted_respawn: after busted the player wakes at the nearest station pin within 2 s of the fade with 10 percent less money and no pistol, and the save after the autosave shows both",
+      "Scenario wanted_wasted_respawn: at health 0 the player wakes at the nearest hospital pin with 10 percent less money; a test prints every wake pin on a lane or footpath and inside the pilot outline (R-249 closed)",
+      "Inside drill FGT0 a busted gives mission:fail 'The police got you' and the retry returns control at the checkpoint in under 3 s with the money unchanged and the level at 0"
+    ],
+    "deps": [
+      "#11",
+      "#12"
+    ],
+    "agent": "builder",
+    "priority": 2,
+    "kind": "feature",
+    "type": "system",
+    "model": "opus"
+  },
+  {
+    "phase": "P2",
+    "title": "Pistol in play for the player: over the shoulder aim, soft lock to 25 m, head shots, reload",
+    "desc": "Gameplay lane (harness/design/GAMEPLAY_TRACK.md section 7, 'M03 and M04 block'). Worktree .worktrees/lane2, a new branch from an up to date main. Part of P3-030's replacement. File grant (decisions.md 2026-12-11): game/camera/on_foot_camera.gd and small edits to game/characters/on_foot.gd. Aim on hold right mouse: over the shoulder (FOV 55, shoulder offset 0.45 m to the right, GAME.md 'Movement and camera feel'), soft lock on to the nearest threat in view within 25 m, on by default, kept for 0.5 s, a flick switches target. Shoot on the left button while aiming, reload on R: 12 rounds, 34 damage, 2x on the head, range 40 m (numbers from game/data/combat.json). New game/combat/hitscan.gd: rays against the three hit zones of fighter bodies; a tracer, a muzzle flash and a plain hit decal on walls, sound ids as placeholders. The upper body aims through anim_layers.gd ('pistol' and the spine aim); Danny's rig has no finger bones, so the grip is posed at the hand bone. The weapon card (P2-1123) swaps its demo feed for the live weapon and ammo through Hud.set_weapon; a small reticle and the lock brackets in the final HUD look. Crime events of a shot go out on the same event the wanted runtime reads. The cop starts with the pistol; the fixer has one when a mission gives it; the driver has none. Gameplay lane file rule: never edit game/world, render, ai, vehicles, streaming, kits or bake inputs. Pillar: Filmi, never cheap (every shot has a cost).",
+    "accept": [
+      "Scenario pistol_lock_headshot with real inputs: holding aim locks the nearest fighter within 25 m in under 0.2 s and none beyond 25 m; a body shot does 34, a head shot 68, a shot at 45 m does 0",
+      "12 shots empty the clip and R refills it in combat.json's reload time; the weapon card shows the live count after every shot (hook print and shot read)",
+      "Aim shots at 10 m by day and at night are read: the reticle and lock brackets on the target, the lead's hands on the pistol; the camera is inside geometry on 0 ticks of the scenario (hook count)"
+    ],
+    "deps": [
+      "#5"
+    ],
+    "agent": "builder",
+    "priority": 2,
+    "kind": "feature",
+    "type": "system",
+    "model": "opus"
+  },
+  {
+    "phase": "P2",
+    "title": "Pistol thugs and the standoff: enemies keep their distance, fire in bursts, never through a civilian",
+    "desc": "Gameplay lane (harness/design/GAMEPLAY_TRACK.md section 7, 'M03 and M04 block'). Worktree .worktrees/lane2, a new branch from an up to date main. Part of P3-030's replacement. The fighter brain's shooting (game/combat/fighter_brain.gd _shoot and hit_chance, P2-1146) in play through the fighter actors and game/combat/hitscan.gd: a pistol thug keeps 8 to 20 m, fires in bursts with a miss chance by distance, and never fires with a civilian or a crowd person on the line (a ray check; people positions from game/ai/people.gd are read, never edited). A damage direction arc on the HUD (game/ui/hud) when the player is hit. A standoff mode for M03 beat 4: a suspect behind a stopped car fires from its corners, takes cover between bursts, and breaks to run on foot under 50 health or after 20 s. Gameplay lane file rule: never edit game/world, render, ai, vehicles, streaming, kits or bake inputs. Respect rule: over the top in style, never cruel. Pillar: Filmi, never cheap.",
+    "accept": [
+      "Scenario pistol_thug_duel: the thug stays 8 to 20 m away when it can, its hit rate at 15 m is 25 to 45 percent over 40 seeded shots, and a scripted player who uses the lock wins with over 30 health",
+      "In scenario pistol_line_civilian a person walks between: 0 shots fired while anyone is on the line (hook count); the damage arc points to the shooter within 20 degrees (hook print and shot read)",
+      "Scenario standoff_car: the suspect fires from the car's corners, takes cover between bursts, and runs on foot under 50 health or after 20 s (event suspect:on_foot)"
+    ],
+    "deps": [
+      "#6",
+      "#14"
+    ],
+    "agent": "builder",
+    "priority": 2,
+    "kind": "feature",
+    "type": "system",
+    "model": "opus"
+  },
+  {
+    "phase": "P2",
+    "title": "Arrest for the cop: a surrender at gunpoint and the held arrest",
+    "desc": "Gameplay lane (harness/design/GAMEPLAY_TRACK.md section 7, 'M03 and M04 block'). Worktree .worktrees/lane2, a new branch from an up to date main. Part of P3-030's replacement. A lone enemy under 30 health who is aimed at for 1 s surrenders (the fighter brain's surrender state); holding E for the hold time of combat.json on a downed, staggered or surrendering target arrests him: the prompt 'Arrest' (ui.csv) with a hold ring, the target kneels with hands behind (a kneel clip from game/data/mixamo_clips.json through mixamo.gd), event arrest {actor}. Only the cop lead can arrest. Gameplay lane file rule: never edit game/world, render, ai, vehicles, streaming, kits or bake inputs. Pillar: Three lives, one city (the cop's verb).",
+    "accept": [
+      "Scenario arrest_hold with real inputs as Meera: a lone thug under 30 health aimed at for 1 s surrenders; holding E for the hold time sends event arrest and the thug kneels and stays",
+      "Letting go of E before the hold time ends sends nothing; as Bittu or Danny no Arrest prompt shows (hook counts)",
+      "A shot of the arrest at 10 m is read: the prompt with its hold ring beside the target, both bodies on the ground, no limb through the other body"
+    ],
+    "deps": [
+      "#6",
+      "#14"
+    ],
+    "agent": "builder",
+    "priority": 2,
+    "kind": "feature",
+    "type": "system",
+    "model": "opus"
+  },
+  {
+    "phase": "P2",
+    "title": "Barricade call for the cop (B): patrol cars across the next junction ahead of the fleeing car",
+    "desc": "Gameplay lane (harness/design/GAMEPLAY_TRACK.md section 7, 'M03 and M04 block'). Worktree .worktrees/lane2, a new branch from an up to date main. Part of P3-032's cop verb, built for M03 beat 3 (GAME.md 'Player verbs' and 'Vehicle actions'). New game/missions/actors/barricade.gd: as Meera in a vehicle while tailing a flee actor, B (input action barricade_call appended to project.godot; prompt 'Call barricade') asks game/police/pursuit_plan.gd (the pursuit planner of this block) for the junction ahead of the suspect; two patrol cars (the patrol_car stand-in) parked across the arm plus barricade props from the street library (read only), as static bodies, appear out of view or beyond 150 m, with one lane width open on the far left; a 20 s cooldown greys the prompt. The fleeing chaser (game/missions/actors/chaser.gd flee mode, P2-1143) takes another way at a blocked junction when one exists, else brakes and crashes into it, and the driver gets out as a suspect fighter actor who runs on foot. Pushable props with mass stay with P3-013 (world lane). Traffic that will not stop behind it is a world refine row. Drill COP2 (game/data/missions/COP2.json): the COP1 chase with the call. Gameplay lane file rule: never edit game/world, render, ai, vehicles, streaming, kits or bake inputs. Respect rule: the police force is invented. Pillar: Three lives, one city (the cop's signature skill).",
+    "accept": [
+      "Scenario cop_call_barricade with real inputs as Meera on drill COP2: B puts a barricade at the junction the planner names, 80 to 400 m ahead of the suspect and built out of view; the suspect stops or crashes within 8 s of reaching it; a second call inside 20 s is refused",
+      "After the crash the suspect leaves the car and runs on foot within 2 s (event suspect:on_foot); over 5 seeded calls 0 barricade pieces stand on a flyover deck or in a tunnel",
+      "Player-height shots of a barricade by day are read: cars and props stand on the road, nothing floats, an invented police livery and no real unit name"
+    ],
+    "deps": [
+      "#4",
+      "#6"
+    ],
+    "agent": "builder",
+    "priority": 2,
+    "kind": "feature",
+    "type": "system",
+    "model": "opus"
+  },
+  {
+    "phase": "P2",
+    "title": "Car lanes from Connaught Place east to the ITO crossing and onto the ITO flyover pair (R-228, R-270)",
+    "desc": "World lane (main checkout), asked by the gameplay lane for M03 (harness/design/GAMEPLAY_TRACK.md section 7, 'M03 and M04 block'; decisions.md 2026-12-11). M03 is a pursuit from Connaught Place over the ITO flyovers, but the car lanes from CP east dead-end about 590 m short of ITO at about (1286, -1241) (R-228, found by gp_flee_cop1), and at ITO the lane drop rule leaves the outer of two tapering lanes with no next (R-270: pilot, 119 lanes, ITO pieces s4595.1:0, s2793.1/.2, s5337.2-.4). Fix the bake's lane graph so a car drives from spawn pin cp_outer_east_patrol to the ITO crossing (about 1872, -1283) and onto each flyover deck: link the missing road or fix the rule that drops it, then fix the drop rule or link a lane with no next to the paths that start at its end. One bake. This is a place fix outside the golden corridor because M03 needs it; no city-wide numbers. The gameplay lane never edits these files. Pillar: Filmi, never cheap (chases on real junctions).",
+    "accept": [
+      "game/ai/lane_router.gd finds a car route from pin cp_outer_east_patrol to the ITO crossing and onto each flyover deck with 0 pieces a car may not use (a test prints each route's length)",
+      "The lane graph test counts 0 car lanes with no next in the pilot other than map edges and real dead ends (R-228 and R-270 closed); one bake",
+      "Input-only scenario route_cp_ito drives the patrol car from the pin to the ITO crossing and over the flyover; traffic_ring_ito still passes"
+    ],
+    "deps": [],
+    "agent": "builder",
+    "priority": 2,
+    "kind": "feature",
+    "type": "system",
+    "model": "opus"
+  },
+  {
+    "phase": "P2",
+    "title": "People flee and cower from a fight or a shot nearby through one alarm call, on the golden street first",
+    "desc": "World lane (main checkout), asked by the gameplay lane for M04 ('dense crowd that parts and flees', harness/data/milestones.json M04; GAMEPLAY_TRACK.md section 7, 'M03 and M04 block'). Carved out of P3-028 point 5 and point 7. Golden scope: built and judged on the golden street, corridor x 0.660 to 0.740 km, y 4.620 to 4.800 km, fixed views golden_pd01_people and golden_pd01_people_cost, plus the new scenario people_alarm_pd01 in the corridor; other streets get it for free since the people system is shared. game/ai/people.gd (and people_walk.gd as needed) gains alarm(pos: Vector3, kind: String, radius: float), called by the gameplay lane's combat and police code (it never edits game/ai): people inside the radius leave their walk and flee away along the footpaths, people with no way out cower, all calm after 20 to 25 s; children flee and are never hurt; panic does not spread past the radius. And witnesses(pos: Vector3, r: float) -> Array of the people with a clear ray to pos (ids and places) for the witness call. A debug hook people('alarm', {pos, kind}) sends the event (an event, not a position write). Clips from the crowd's built set (a run and a crouch exist); a missing clip is a stand-in plus an asset request. Respect rule (GAME.md): fear without mockery. Pillar: The city opens up (a bazaar is its people).",
+    "accept": [
+      "Scenario people_alarm_pd01 in the corridor: within 0.5 s of the alarm every adult within 30 m leaves walk; after 5 s the median distance to the alarm has grown by 8 m or more; at least one cornered person cowers; all calm after 20 to 25 s",
+      "0 people in a live lane outside a crossing or inside geometry during the flight (hook counts); a unit test on a fixture shows witnesses(pos, 40) returns only people with a clear ray",
+      "Shots crowd_flee and crowd_cower at 10 m in the corridor are read: people run away from the alarm, nobody slides or floats; golden_pd01_people_cost is printed with the load"
+    ],
+    "deps": [],
+    "agent": "builder",
+    "priority": 2,
+    "kind": "feature",
+    "type": "system",
+    "model": "opus"
+  },
+  {
+    "phase": "P2",
+    "title": "People part for the player on foot in a dense crowd, on the golden street first",
+    "desc": "World lane (main checkout), asked by the gameplay lane for M04 beat 2 (walk through the bazaar crowd; GAME.md 'Push through crowds', SLICE; GAMEPLAY_TRACK.md section 7, 'M03 and M04 block'). Carved out of P3-028 point 3. Golden scope: built and judged on the golden street, corridor x 0.660 to 0.740 km, y 4.620 to 4.800 km, fixed views golden_pd01_people and golden_pd01_people_cost, plus the new scenario people_part_pd01 in the corridor. game/ai/people.gd and people_walk.gd: people ahead of a walking player step aside; a bump at a walk moves a person with a small stagger and a line (barks from the gameplay lane's text, or a placeholder id); a sprint into a person knocks them down with weight, they get up after 3 to 5 s and say a line, people nearby look; children are never knocked down. The player moves through a dense stream at about 60 percent speed and is never stuck. Pillar: The city opens up.",
+    "accept": [
+      "Scenario people_part_pd01 with real inputs: the player walks 60 m through the busiest stretch of the corridor and is never held still for over 0.5 s; people within 1.5 m ahead step aside (hook counts)",
+      "A walk bump staggers a person and a sprint into one knocks them down, up again after 3 to 5 s; children are knocked down 0 times (hook counts in the same scenario)",
+      "Shots at 10 m in the corridor are read: people turn and step aside, no body passes through the player"
+    ],
+    "deps": [],
+    "agent": "builder",
+    "priority": 2,
+    "kind": "feature",
+    "type": "system",
+    "model": "opus"
+  },
+  {
+    "phase": "P2",
+    "title": "M04 Chandni Chowk pickup: the fixer's first mission with its play script",
+    "desc": "Gameplay lane (harness/design/GAMEPLAY_TRACK.md section 7, 'M03 and M04 block'). Worktree .worktrees/lane2, a new branch from an up to date main. Replaces P4-006. Build M04 as data (game/data/missions/M04.json) on the mission runner, beat by beat from harness/data/milestones.json M04 and GAME.md 'Act 1: Sawari' and 'First playable slice': 1. Danny on foot in a Chandni Chowk lane, the goal 'Collect the package' and a marker within 5 s. 2. Walk through the bazaar crowd (30 to 60 people) to the contact's shop: the courier is dead and the bag is missing (ties to M01 and M02); the shopkeeper gives one lead, an auto number. 3. A rival crew of 3 melee thugs jumps him: combo, block, dodge, one takedown (fight kind), outside every no-combat zone (Gurdwara Sis Ganj Sahib is next door; Jama Masjid and every place of worship stay out of the fight space). 4. Police whistles: an officer sees the fight and wanted level 1 starts. 5. The scooter at pin pd02_dariba_scooter; escape through the galis or the main road and lose the wanted level (leave the search circle, unseen 15 s). 6. The completion card: payment, escape time against the best, the auto number and the hunt for the bag. Fails: downed ('You were beaten') and busted ('The police got you'), each with the checkpoint retry. Lines from game/data/lines/M04.json. Wire the fight and any shot to people.gd alarm() (one call in game/combat, the people system is read only) so the crowd flees. Routes: input-only scooter routes route_m04_galis (a two-wheeler gali, new fixture) and route_m04_main_road (fixture exists, P2-372); missionLegs rows for M04 in harness/design/map/roads/drive_times.json. On-foot share: the signed beats put most of M04 on foot; the planner's exception is in decisions.md 2026-12-11 (up to about 65 percent on foot, the scooter escape is the objective that matters); the play script logs the share. Write the play script harness/verify/milestones/M04.js (VERIFY.md 'Play scripts'): real inputs only, no teleport and no flag writes, waits in sim time, a log line and a shot per beat. A gap in the grey world on a route is a world refine row naming the scenario. Respect rule: children in the crowd are never hurt, nobody is rewarded for hurting a civilian. Pillar: Three lives, one city (the fixer is hired for the driver's bag), and Filmi, never cheap.",
+    "accept": [
+      "Beat shots M04_bazaar (30 to 60 people alive in view, hook count), M04_shop, M04_fight (3 thugs, one takedown), M04_wanted (level 1 on the wanted corner), M04_escape and M04_done are read",
+      "Input-only scooter scenarios route_m04_galis and route_m04_main_road each lose the wanted level by leaving the circle and staying unseen 15 s",
+      "In M04_fight people within 20 m leave their walk within 0.5 s of the first punch (hook count); scenario m04_fail_retry covers both fails"
+    ],
+    "deps": [
+      "#1",
+      "#7",
+      "#8",
+      "#10",
+      "#12",
+      "#13",
+      "#19",
+      "#20"
+    ],
+    "agent": "builder",
+    "priority": 2,
+    "kind": "feature",
+    "type": "mission",
+    "model": "opus"
+  },
+  {
+    "phase": "P2",
+    "title": "M03 Barricade at ITO: the cop's first mission with its play script",
+    "desc": "Gameplay lane (harness/design/GAMEPLAY_TRACK.md section 7, 'M03 and M04 block'). Worktree .worktrees/lane2, a new branch from an up to date main. Replaces P4-005. Build M03 as data (game/data/missions/M03.json) on the mission runner, beat by beat from harness/data/milestones.json M03 and GAME.md 'Act 1: Sawari' and 'First playable slice': 1. Meera at the police station near ITO (the Thana by ITO; a start pin appended to game/data/spawn_pins.json as COP1 did); the radio call: the dark getaway car (stolen) flees from CP; the goal 'Stop the stolen car' and a marker within 5 s. 2. The patrol car; catch up with the suspect on the road from CP toward ITO (the chaser's flee mode, P2-1143). 3. The pursuit over the ITO flyovers, the goal 'Call a barricade' and the call at the next junction ahead (B, the barricade call task). 4. The suspect crashes at the barricade and fires from behind the car: the standoff and an exchange of fire with the pistol (soft lock on), then he runs on foot. 5. The foot chase a short way into the Feroz Shah Kotla ruins (IT-03; catch kind), melee hits stagger him, a takedown downs him, the held arrest. 6. The clue in the car (an interact): the bag's auto and a fixer's name in Chandni Chowk; ACP Khanna on the radio. The completion card: the case reward and the pursuit time against the best. Fails: the suspect away over 300 m for 10 s ('He got away', also on foot), a civilian killed, the patrol car wrecked, each with the checkpoint retry. Lines from game/data/lines/M03.json. Routes: input-only scenarios route_m03_over_flyover and route_m03_under_flyover; missionLegs rows for M03 in harness/design/map/roads/drive_times.json. If the Kotla ruins or a stretch of a route is missing in the grey world, the beat runs on the nearest built ground and a world refine row names it. Write the play script harness/verify/milestones/M03.js (VERIFY.md 'Play scripts'): real inputs only, no teleport and no flag writes, waits in sim time, a log line and a shot per beat. Respect rule: the force, its units and officers are invented. Pillar: Filmi, never cheap (pursuit, barricade, standoff, takedown, each with a reason), and Three lives, one city (her case is the driver's dead passenger).",
+    "accept": [
+      "Beat shots M03_call, M03_pursuit on an ITO flyover, M03_barricade at a real junction of the lane model, M03_standoff, M03_takedown and M03_clue are read",
+      "Input-only scenarios route_m03_over_flyover and route_m03_under_flyover each complete the pursuit leg to the barricade",
+      "Scenario m03_fail_retry raises each fail (suspect away, civilian killed, patrol car wrecked) with its reason in words and returns control at the checkpoint in under 3 s of sim"
+    ],
+    "deps": [
+      "#1",
+      "#7",
+      "#12",
+      "#15",
+      "#16",
+      "#17",
+      "#18"
+    ],
+    "agent": "builder",
+    "priority": 2,
+    "kind": "feature",
+    "type": "mission",
+    "model": "opus"
+  },
+  {
+    "phase": "P2",
+    "title": "Ragdoll on knockdown: physics bones for fighters, at most 8 at once, a get up without a pop",
+    "desc": "Gameplay lane (harness/design/GAMEPLAY_TRACK.md section 7, 'M03 and M04 block'), stretch after M03 and M04. Worktree .worktrees/lane2, a new branch from an up to date main. Part of P3-029's replacement (GAME.md capability 'Ragdoll on knockdown', SLICE). File grant (decisions.md 2026-12-11): new game/characters/ragdoll.gd. Knockdowns of fighter actors (and the player) go to a short ragdoll on PhysicalBoneSimulator3D: at most 8 at once (a ninth settles the oldest into a pose), asleep after about 2 s, then a get up through a pose match to the get up move, or staying down when knocked out. Never for children (they are never knocked down). Gameplay lane file rule: never edit game/characters/crowd, game/world, render, ai, vehicles, streaming, kits or bake inputs. Pillar: Filmi, never cheap.",
+    "accept": [
+      "Scenario ragdoll_cap: 10 knockdowns in a row keep at most 8 ragdolls alive; each sleeps within 3 s; nobody falls through the ground or flies off (top speed under 12 m/s)",
+      "Frame strips of a knockdown and its get up are read: the body lands with weight and the get up starts from the lying pose with no pop (largest bone jump under 10 cm in one tick, hook print)",
+      "Perf: the scenario prints the combat and physics cost with the machine load"
+    ],
+    "deps": [
+      "#6"
+    ],
+    "agent": "builder",
+    "priority": 4,
+    "kind": "feature",
+    "type": "system",
+    "model": "opus"
+  },
+  {
+    "phase": "P2",
+    "title": "Melee weapons as items: the lathi and the bat, dropped on a knockdown, picked up with E",
+    "desc": "Gameplay lane (harness/design/GAMEPLAY_TRACK.md section 7, 'M03 and M04 block'), stretch after M03 and M04. Worktree .worktrees/lane2, a new branch from an up to date main. Part of P3-029 and P3-030's replacement (GAME.md capabilities 'Melee weapons: lathi, bat', 'Picking up dropped weapons', SLICE). New game/combat/weapons.gd: a weapon slot (switch with the wheel or 1 to 4) with fists, the lathi, the bat and the pistol; the lathi and the bat use the combo with their damage from combat.json; a held weapon hangs off the hand bone with an offset per lead (Danny's rig has no finger bones). Meera starts with the lathi and the pistol. Enemies drop a held weapon on a knockdown; E picks it up; each lead's weapons and ammo go to the save. The weapon card shows the held weapon. Gameplay lane file rule: never edit game/world, render, ai, vehicles, streaming, kits or bake inputs. Pillar: Filmi, never cheap.",
+    "accept": [
+      "Scenario weapon_pickup with real inputs: a knocked down thug drops his bat within 1 m, E picks it up, and state().player.weapons and the save after an autosave both list it",
+      "A lathi and a bat combo land their combat.json damage on the dummy (hook prints each hit); switching with 1 to 4 changes the weapon card within 0.2 s",
+      "Shots at 10 m of each lead holding the lathi and the bat are read: the grip sits at the hand, nothing passes through the body"
+    ],
+    "deps": [
+      "#6"
+    ],
+    "agent": "builder",
+    "priority": 4,
+    "kind": "feature",
+    "type": "system",
+    "model": "opus"
+  },
+  {
+    "phase": "P2",
+    "title": "The witness call in play: an unseen crime phoned in after 5 s unless the player gets away",
+    "desc": "Gameplay lane (harness/design/GAMEPLAY_TRACK.md section 7, 'M03 and M04 block'), stretch after M03 and M04. Worktree .worktrees/lane2, a new branch from an up to date main. Part of P3-031's replacement. The wanted runtime takes witnesses from people.gd witnesses(pos, r) (the world lane's alarm task; read, never edited) for an unseen crime; the wanted core's call (P2-1147) raises after 5 s unless the witness is over 60 m from the player before it ends; the HUD shows the pending call with its countdown (state().wanted.pendingCalls); hurting the witness is a new crime. Gameplay lane file rule: never edit game/world, render, ai, vehicles, streaming, kits or bake inputs. Pillar: Filmi, never cheap.",
+    "accept": [
+      "Scenario wanted_witness_call with real inputs: an unseen assault with one witness raises the level after 4.9 to 5.2 s of sim, and state().wanted.pendingCalls shows the countdown meanwhile",
+      "When the player gets over 60 m from the witness before the call ends there is no raise; hurting the witness sends a new crime event (hook counts)",
+      "A shot of the pending call on the HUD by day is read"
+    ],
+    "deps": [
+      "#9",
+      "#19"
+    ],
+    "agent": "builder",
+    "priority": 4,
+    "kind": "feature",
+    "type": "system",
+    "model": "opus"
+  },
+  {
+    "phase": "P2",
+    "title": "One thrown item: a brick or a bottle on an aim arc that stuns for 1.5 s",
+    "desc": "Gameplay lane (harness/design/GAMEPLAY_TRACK.md section 7, 'M03 and M04 block'), stretch. Worktree .worktrees/lane2, a new branch from an up to date main. Part of P3-030's replacement (GAME.md capability 'One thrown item', SLICE). G throws a brick or a bottle picked from the ground or carried (2 at most): an aim arc shown while held, a short physics arc, a 1.5 s stun, 15 damage, a break effect, and an alarm at the landing place that startles the crowd (people.gd alarm, read only). Children take 0. Gameplay lane file rule: never edit game/world, render, ai, vehicles, streaming, kits or bake inputs. Pillar: Filmi, never cheap.",
+    "accept": [
+      "Scenario throw_stun with real inputs: a thrown brick lands within 0.5 m of the shown arc's end at 10 m, stuns for 1.4 to 1.6 s and does 15",
+      "Picking up a third item is refused; a child hit takes 0 (hook counts)",
+      "Shots of the arc and the break effect at 10 m are read"
+    ],
+    "deps": [
+      "#24"
+    ],
+    "agent": "builder",
+    "priority": 5,
+    "kind": "feature",
+    "type": "system",
+    "model": "opus"
+  }
+]

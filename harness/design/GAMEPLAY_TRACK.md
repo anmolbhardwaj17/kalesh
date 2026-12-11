@@ -55,6 +55,8 @@ The gameplay lane builds in `.worktrees/lane2`. The world lane builds in the mai
 
 **World lane promise:** it never edits the owned paths above.
 
+**Combat grant (planner REPLAN 2026-12-11, the M03 and M04 block).** Combat in play has to drive the leads' bodies and the on-foot camera. For the tasks of that block the gameplay lane also owns: `game/combat/` and `game/police/` (all of it, new files included), `game/characters/humanoid_anim.gd`, `anim_layers.gd`, `tools/mixamo_lead.gd` and the lead sets `rig/mx_<id>.res` (the combat action slot), small edits to `game/characters/on_foot.gd` and `player_mode.gd` (handing on-foot input to combat), the new `game/characters/ragdoll.gd`, and `game/camera/on_foot_camera.gd` (fight framing and the over the shoulder aim). `game/characters/crowd/`, the crowd build and `game/data/people/` stay with the world lane. The world lane does not edit these files while the block is open.
+
 ## 5. GTA VI reference
 
 GTA VI came out on 19 Nov 2026 (PS5 and Xbox Series X|S). The sources below are press reviews, post-launch guides and the pre-launch "Extended Look" footage write-ups. Many guide sites are low authority and some disagree on details; each row says how sure the source is. **Inspiration only** (until 2026-12-10): we never copy its layouts, icons, fonts or colours (its pink route, its purple Focus bar), and no GTA names or logos appear in our game. **Changed by RP-195 (owner 2026-12-10):** the HUD now follows his GTA VI images closely in shape, layout, transparency and type; we still draw our own icons, ship only OFL fonts, keep our route colours (marigold and white) and put no GTA name, logo, font or image file in the game. Each row: what it does, the source and date, what we take, what we avoid.
@@ -205,6 +207,35 @@ Each task: one system, 3 own acceptance lines, a side by side sheet against the 
 | 10 | P2-1152 | M02 jeep cameo from a real side road with Meera at the wheel; waits on P2-1150 |
 
 Other lanes: P2-1150 (world lane) seats a driver in mission cars by look id; P2-1151 (Blender lane) makes the police patrol jeep with an invented livery. P3-019 is skipped (split into P2-1144 to P2-1146); P3-018 keeps only the pursuit and barricade planner. The M03 and M04 play scripts wait for the combat, wanted and pursuit systems in play (DEFERRED.md).
+
+**M03 and M04 block (planner REPLAN, 2026-12-11).** The cores are merged and the lane ran out of ready tasks. This block puts combat, wanted and the barricade call in play and ends in the two missions with play scripts. It replaces the oversized P3-018, P3-029, P3-030, P3-031, P4-002 (M03 and M04 part), P4-005 and P4-006 (all skipped). File grant: section 4 "Combat grant".
+
+| Order | Task | Lane | Deps | What |
+|---|---|---|---|---|
+| 1 | P2-1158 | gameplay (content-writer) | none | M03 and M04 lines, combat and police barks, UI words, Hinglish captions |
+| 2 | P2-1160 | gameplay | none | Combat moves on humanoid bodies: the full body action slot, contact ticks into combat.json |
+| 3 | P2-1159 | gameplay | none | HUD refine pass: R-139, R-236 (one class), R-141, R-218, R-230 |
+| 4 | P2-1161 | gameplay | none | Pursuit planner, pure, game/police/pursuit_plan.gd (was P3-018) |
+| 5 | P2-1162 | gameplay | 1160 | Player melee on real inputs (combo, block, dodge, takedown) |
+| 6 | P2-1163 | gameplay | 1160, 1162 | Enemy fighters: thugs, foot officers, a fleeing suspect (R-246, R-247) |
+| 7 | P2-1164 | gameplay | 1163 | Fight camera on foot, lock brackets |
+| 8 | P2-1165 | gameplay | 1162, 1163 | No-combat zones in play at Gurdwara Sis Ganj Sahib (R-244) |
+| 9 | P2-1166 | gameplay | 1162, 1163 | Wanted in play: crimes, police sight, the live wanted corner |
+| 10 | P2-1167 | gameplay | 1166 | Search area on the minimap and map screen, compass police tint |
+| 11 | P2-1168 | gameplay | 1166, 1163 | Foot police at level 1 and busted (R-248) |
+| 12 | P2-1169 | gameplay | 1163, 1166 | Mission kinds fight, catch, arrest, lose_wanted; drill FGT0 (R-050) |
+| 13 | P2-1170 | gameplay | 1168, 1169 | Busted and wasted outcomes (R-249) |
+| 14 | P2-1171 | gameplay | 1162 | Player pistol: aim, soft lock, head shots, reload, live weapon card |
+| 15 | P2-1172 | gameplay | 1163, 1171 | Pistol thugs and the M03 standoff |
+| 16 | P2-1173 | gameplay | 1163, 1171 | Arrest for the cop |
+| 17 | P2-1174 | gameplay | 1161, 1163 | Barricade call (B), drill COP2 |
+| 18 | P2-1178 | gameplay | 1158, 1164, 1165, 1167, 1169, 1170, 1176, 1177 | M04 with harness/verify/milestones/M04.js (new to play) |
+| 19 | P2-1179 | gameplay | 1158, 1164, 1169, 1172, 1173, 1174, 1175 | M03 with harness/verify/milestones/M03.js (new to play) |
+| after | P2-1180, P2-1181, P2-1182, P2-1185 (priority 4), P2-1183 (priority 5) | gameplay | | Ragdoll, lathi and bat with pickups, the witness call, traffic crimes, the thrown item |
+
+World lane, ordered before the missions that need them: P2-1175 (car lanes from CP east to the ITO crossing and the flyovers, R-228 and R-270; M03), P2-1176 (people flee and cower through one alarm call, plus witnesses(); golden street first; M04), P2-1177 (people part for the player on foot; golden street first; M04). P3-032 keeps patrol cars at levels 2 and 3 and the chase loops; P3-028 keeps the rest of the pedestrians task.
+
+New to play at the end of the block: M04 (a bazaar fight, wanted 1 and a scooter escape) and M03 (a pursuit over the ITO flyovers, a barricade call, a standoff, a foot chase and an arrest), each with a play script, so all four slice missions play. Thug and officer bodies are stand-ins until people looks resume (DEFERRED.md).
 
 ## 8. Mode line draft for the project rules
 
