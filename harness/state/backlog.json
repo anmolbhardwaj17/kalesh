@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-11T00:53:19.873Z",
+  "updated": "2026-12-11T00:59:42.177Z",
   "phases": [
     {
       "id": "P0",
@@ -38784,7 +38784,7 @@
       "agent": "builder",
       "priority": 2,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-12-08T20:42:37.786Z",
@@ -38793,7 +38793,10 @@
       "lane": "gameplay",
       "look": false,
       "order": 130,
-      "started": "2026-12-10T23:41:00.954Z"
+      "started": "2026-12-10T23:41:00.954Z",
+      "done": "2026-12-11T00:59:42.158Z",
+      "summary": "M02 Who wants the bag plays end to end with real inputs: starts from the phone text after a saved M01, the dark car chase through CP on two routes (route_m02_main, route_m02_service_lane both lose the chaser and reach the hide-out), the police jeep cameo, the hide-out by Agrasen ki Baoli, the bag and diary, pass card with fare, time and best. verify --milestone M02 passes twice, 0 console errors; fails 'They got you' and 'The police stopped you' retry in 0.017 s (m02_fail_retry). 47 Godot tests; check:merge OK 30979e1f2. Not built: the new game slice (no quit and continue path in the harness); the jeep shows no driver.",
+      "commit": "30979e1f2"
     },
     {
       "id": "P2-1078",

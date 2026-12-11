@@ -2489,6 +2489,54 @@
       "what": "file is 659 lines, over the 600 line module size warning",
       "from": "P2-1137",
       "state": "open"
+    },
+    {
+      "id": "R-199",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "missions",
+      "class": "",
+      "sev": "check",
+      "where": "gp_slice_m01_m02",
+      "what": "the slice scenario (new game, M01, quit, continue, M02) is not built: the harness has no quit and continue path; M02 starts from save fixture m01",
+      "from": "P2-1077",
+      "state": "open"
+    },
+    {
+      "id": "R-200",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "missions",
+      "class": "",
+      "sev": "10m",
+      "where": "M02 jeep cameo",
+      "what": "the jeep shows no driver (people are not drawn in vehicles) and is a white MPV with no police marks, so Meera is not seen where the story meets her",
+      "from": "P2-1077",
+      "state": "open"
+    },
+    {
+      "id": "R-201",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "missions",
+      "class": "",
+      "sev": "check",
+      "where": "M02.js",
+      "what": "the M02_chase rear shot is never taken (the dark car never comes within 45 m in sight after 30 m driven)",
+      "from": "P2-1077",
+      "state": "open"
+    },
+    {
+      "id": "R-202",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "missions",
+      "class": "",
+      "sev": "car",
+      "where": "M02 jeep",
+      "what": "the jeep comes in from behind the auto, not out of a real side road",
+      "from": "P2-1077",
+      "state": "open"
     }
   ],
   "notes": [
