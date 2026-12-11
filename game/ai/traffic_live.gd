@@ -4,7 +4,8 @@
 ## radius_m asks for its length times its class's vehicles per km, capped at max_agents; the kinds are drawn from its
 ## class group's mix. An agent is put down only out of the player's sight (outside the camera's view or past sight_m)
 ## and taken out only out of sight: past drop_m, stuck for stuck_s, or at a road's end; one that reaches a road's end
-## in sight waits there until it is out of sight. No signals and no lane changes yet (W9).
+## in sight waits there until it is out of sight. (P2-1133) Its route choice (traffic_horizon.gd) never takes a way
+## that ends within 200 m while another leads on; a body with no other way is doomed and taken out once out of sight. No signals and no lane changes yet (W9).
 ## Started by the traffic node itself with the game arg --traffic-ring=on (traffic.gd _auto, once a second, when no
 ## zone runs) or by the hook traffic('start', {live: true}); a zone near the player (--traffic=on) takes over from it.
 ## Static: the traffic node holds the agents, the live state is opts.ls.
@@ -15,6 +16,7 @@ const TG := preload("res://ai/traffic_geo.gd")
 const Bodies := preload("res://ai/traffic_bodies.gd")
 const Zone := preload("res://ai/traffic_zone.gd")
 const Buildings := preload("res://world/systems/buildings.gd")
+const Horizon := preload("res://ai/traffic_horizon.gd")
 
 const DATA := "res://data/traffic/ring.json"
 const MOTOR := ["car", "auto", "two_wheeler"]
@@ -24,10 +26,6 @@ const FAR_M := 150.0
 const STAND_V := 0.3
 ## The bumper to bumper gap a new agent keeps to a body ahead or behind (traffic.gd GAP_M), metres.
 const GAP_M := 1.6
-## How many pieces ahead a turn is checked for a dead end (next_of).
-const DEPTH := 4
-## (P2-1013) A vehicle nobody drives this near a piece's start blocks that way on (next_of), metres.
-const BLOCK_M := 20.0
 ## (P2-1110) The spawn through the space ledger (loaded when used: it preloads this file).
 const SPAWN := "res://ai/traffic_spawn.gd"
 ## (P2-1111) The ring on the space ledger (loaded when used: it preloads this file).
@@ -251,11 +249,13 @@ static func step(t: Node, dt: float, focus: Vector3) -> void:
 		put(t, ls, c, focus)
 
 
-## The agent looked (traffic.gd _think): its far flag; one stuck for stuck_s out of sight is taken out. False when gone.
+## The agent looked (traffic.gd _think): its far flag; one stuck for stuck_s out of sight is taken out, and (P2-1133)
+## one doomed (a.doom, traffic_horizon.gd choose: every way on ends within the route horizon) once out of sight, so it
+## never reaches the road's end in view. False when gone.
 static func looked(t: Node, a: Dictionary, focus: Vector3) -> bool:
 	a["far"] = Vector2((a.p as Vector3).x - focus.x, (a.p as Vector3).z - focus.z).length() > FAR_M
-	if float(a.wait) > float(cfg().stuck_s) and not t._in_sight(a.p, float(cfg().sight_m)):
-		drop(t, a, "stuck")
+	if (a.has("doom") or float(a.wait) > float(cfg().stuck_s)) and not t._in_sight(a.p, float(cfg().sight_m)):
+		drop(t, a, "end" if a.has("doom") else "stuck")
 		return false
 	return true
 
@@ -309,7 +309,7 @@ static func put(t: Node, ls: Dictionary, c: Dictionary, focus: Vector3) -> bool:
 			kind = "two_wheeler"
 			if not LaneRouter.usable(p, "two_wheeler"):
 				continue
-		if not _goes_on(t, p, str(Bodies.kind(kind).get("mode", "car")), DEPTH):
+		if not Horizon.goes_on(t, p, str(Bodies.kind(kind).get("mode", "car"))):
 			continue
 		var s0 := rng.randf_range(0.0, float(p.length) * 0.8)
 		var at: Vector3 = TG.frame(p, s0, 0.9)[0]
@@ -357,97 +357,15 @@ static func info(t: Node) -> Dictionary:
 		"radius": float(cfg().radius_m), "sight": float(cfg().sight_m), "under": [str(under.get("id", "")), str(under.get("cls", ""))]}
 
 
-## The piece an agent takes after p (traffic.gd choose_next in the live ring): one its mode may use that does not run
-## into a dead end within DEPTH pieces (a piece of a tile not loaded counts as a way on), straight ahead three times as
-## likely as a turn. (P2-1013) A way whose first BLOCK_M (past a junction path, on the lane it leads into) holds a
-## vehicle nobody drives, the player's parked car among them, is taken only when no other is open: a junction path
-## leaves no room to go round it (a two-wheeler stood 91 s on one behind the player's car in P2-958). "" when none.
-## (P2-1155) On the space ledger a junction path only when the way on after it is built too (way_on_built): a path is
-## never the route's last piece (its reservation needs the exit after it), so a route that took a path next_of would
-## not leave ended on it, and the body stood at its line asking with no exit, naming no blocker (the frame: a body put
-## down on f:s1887.4:0 took f:jf4853.13:0 at t 39.4, whose next f:s2081.4:0 runs into a dead end one piece past the
-## DEPTH the lane's look reached: _goes_on looks DEPTH pieces from the piece it judges, so it judges the path's next
-## DEPTH - 1 deep from the lane and DEPTH deep from the path).
+## (P2-1133) The ring's route choice lives in traffic_horizon.gd (the route horizon): the piece a body takes after p,
+## one that leads on Horizon.HORIZON_M ("" when none), and choose(): next_of, else the way out of a chain into a road's
+## end with the body marked doomed.
 static func next_of(t: Node, a: Dictionary, p: Dictionary) -> String:
-	var mode := str(a.mode)
-	var e := TG.dir(p.pts, true)
-	var ids: Array = []
-	var weights: Array = []
-	var total := 0.0
-	var stills := _stills(t)
-	for n: Variant in p.next:
-		var q: Dictionary = t.lanes.piece(str(n))
-		# (P2-1111) on the space ledger only onto pieces whose conflict table is built
-		if q.is_empty() or (t.sring and not q.has("cfb")) or not LaneRouter.usable(q, mode) or (q.pts as PackedVector3Array).size() < 2 or not TG.joins(p, q) or not _goes_on(t, q, mode, DEPTH):
-			continue
-		if t.sring and str(q.get("kind", "")) == "path" and not way_on_built(t, q, mode, DEPTH):
-			continue
-		var w := (3.0 if e.dot(TG.dir(q.pts, false)) > 0.9 else 1.0) * (0.001 if _blocked(t, q, stills) else 1.0)
-		ids.append(str(n))
-		weights.append(w)
-		total += w
-	if ids.is_empty():
-		return ""
-	var r: float = t.rng.randf() * total
-	for j in ids.size():
-		r -= float(weights[j])
-		if r <= 0.0:
-			return ids[j]
-	return ids[ids.size() - 1]
+	return Horizon.next_of(t, a, p)
 
 
-## (P2-1155) True when junction path q leads on (its `next`) to a piece next_of would take after it on the space ledger:
-## loaded, its conflict table built (cfb), usable by the mode, joining q and no dead end within DEPTH; a path after it
-## the same way, `depth` deep at most.
-static func way_on_built(t: Node, q: Dictionary, mode: String, depth: int) -> bool:
-	if depth <= 0:
-		return false
-	for n: Variant in q.next:
-		var r: Dictionary = t.lanes.piece(str(n))
-		if r.is_empty() or not r.has("cfb") or not LaneRouter.usable(r, mode) or (r.pts as PackedVector3Array).size() < 2 or not TG.joins(q, r) \
-				or not _goes_on(t, r, mode, DEPTH):
-			continue
-		if str(r.get("kind", "")) != "path" or way_on_built(t, r, mode, depth - 1):
-			return true
-	return false
-
-
-## The vehicles nobody drives among the traffic's bodies (traffic_player.gd appends them after the agents).
-static func _stills(t: Node) -> Array:
-	var out := []
-	for j in range((t.bodies as Array).size() - 1, -1, -1):
-		var b: Dictionary = t.bodies[j]
-		if b.has("k"):
-			break
-		if b.has("still"):
-			out.append(b)
-	return out
-
-
-## True when a vehicle nobody drives stands across piece q within BLOCK_M of its start or, q being a junction path, on
-## the first BLOCK_M of a lane it leads into.
-static func _blocked(t: Node, q: Dictionary, stills: Array) -> bool:
-	for b: Dictionary in stills:
-		var bp: Vector3 = b.p
-		for id: Variant in [q.id] + ((q.next as Array) if str(q.kind) == "path" else []):
-			var c: Dictionary = t.lanes.closest_on(str(id), bp.x, bp.y, bp.z, 3.0)
-			var r: Dictionary = t.lanes.piece(str(id))
-			if not c.is_empty() and float(c.t) < BLOCK_M and float(c.d) < float(r.get("width", 3.0)) * 0.5 + float(b.hw):
-				return true
-	return false
-
-
-## True when a vehicle of `mode` on piece q has a way on for `depth` more pieces (an unloaded piece counts as one).
-static func _goes_on(t: Node, q: Dictionary, mode: String, depth: int) -> bool:
-	if depth <= 0:
-		return true
-	for n: Variant in q.next:
-		var r: Dictionary = t.lanes.piece(str(n))
-		if r.is_empty():
-			return true
-		if LaneRouter.usable(r, mode) and (r.pts as PackedVector3Array).size() >= 2 and TG.joins(q, r) and _goes_on(t, r, mode, depth - 1):
-			return true
-	return false
+static func choose(t: Node, a: Dictionary, p: Dictionary) -> String:
+	return Horizon.choose(t, a, p)
 
 
 ## The pieces within radius_m that may get an agent, their cumulative weights and the target.

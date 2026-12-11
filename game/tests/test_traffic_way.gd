@@ -162,6 +162,14 @@ func _loop_run(seed: int, lanes: RefCounted = null, paths: Array = [], at: Array
 	if clock != null and clock.sim_tick.is_connected(traffic._tick):
 		clock.sim_tick.disconnect(traffic._tick)
 	var mid: Vector3 = (lanes.piece(str(paths[0])).pts as PackedVector3Array)[0]
+	# (P2-1133) a camera on the junction: the three are watched, so one whose way on ends within the ring's route
+	# horizon (the bus on f:jf4853.12:0, its chain ends 261 m on) is doomed but drives on, not taken out unseen
+	var cam := Camera3D.new()
+	tree.root.add_child(cam)
+	var look: Vector3 = mid if not made else O + Vector3(0, 0, -40)
+	cam.global_position = look + Vector3(40, 50, 40)
+	cam.look_at(look)
+	cam.current = true
 	# (P2-1112) the old ring's way order (traffic_way.gd) with bodies put down by hand: the space ring is the default
 	# from P2-1132 and has its own junction reservation (test_traffic_space.gd); the old ring goes in P2-1113
 	traffic.start({"live": true, "seed": seed, "at": [mid.x, mid.z - 30.0] if not made else [O.x, O.z - 30.0], "space": false})
@@ -224,6 +232,7 @@ func _loop_run(seed: int, lanes: RefCounted = null, paths: Array = [], at: Array
 	out.guard = (traffic.audit as Dictionary).get("guard", {})
 	traffic.stop()
 	traffic.free()
+	cam.free()
 	if clock != null:
 		clock.t = t_was
 	return out
