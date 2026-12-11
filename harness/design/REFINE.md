@@ -2,7 +2,7 @@
 
 Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows: 257 (open 221, closed 36). Open by sev: car 29, 10m 56, 3m 33, perf 21, check 82.
+Rows: 262 (open 226, closed 36). Open by sev: car 29, 10m 57, 3m 35, perf 23, check 82.
 
 ## How to use it
 
@@ -31,11 +31,13 @@ None: no system has 2 open rows of one class.
 - gps: 4 (car 2, 10m 1, perf 1)
 - plot_barricade: 4 (3m 4)
 - save: 4 (car 1, check 3)
+- vehicles: 4 (car 1, 10m 1, 3m 1, check 1)
 - verify: 4 (perf 1, check 3)
 - wall_railing: 4 (10m 1, 3m 3)
 - backdrop band: 3 (car 2, perf 1)
 - boot: 3 (perf 2, check 1)
 - people ring: 3 (10m 2, perf 1)
+- ai/car_riders: 2 (perf 2)
 - bake: 2 (check 2)
 - cc_median_fence: 2 (10m 1, 3m 1)
 - frame landmarks: 2 (car 2)
@@ -43,10 +45,10 @@ None: no system has 2 open rows of one class.
 - golden traffic: 2 (perf 1, check 1)
 - road_bollard: 2 (10m 1, check 1)
 - traffic ring: 2 (car 1, perf 1)
-- vehicles: 2 (car 1, check 1)
 - world/lanes: 2 (car 1, check 1)
 - audio requests: 1 (check 1)
 - cards: 1 (car 1)
+- characters: 1 (3m 1)
 - content: 1 (check 1)
 - CP kit: 1 (10m 1)
 - debug: 1 (check 1)
@@ -88,7 +90,7 @@ None: no system has 2 open rows of one class.
 - world/props: 1 (car 1)
 - Yamuna: 1 (10m 1)
 
-## Open rows (221)
+## Open rows (226)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
@@ -313,6 +315,11 @@ None: no system has 2 open rows of one class.
 | R-255 | 12-11 | self | props | - | 3m | parked_moto, parked_scooter | the white helmet visor reads as black and white blocks | P2-850 |
 | R-256 | 12-11 | self | props | - | 3m | parked two-wheelers | bikes without helmets may keep a faint baked shadow at the grips | P2-850 |
 | R-257 | 12-11 | self | props | - | check | parked_moto | the RE Classic 350 stands in for the Splendor-class commuter until a Splendor source exists | P2-850 |
+| R-258 | 12-11 | self | vehicles | - | 10m | dark car windscreen at 10 m | the tint and grazing glare make the two crowd men dim from the front quarter | P2-1150 |
+| R-259 | 12-11 | self | characters | - | 3m | lead in a cabin | Meera's rig reads darker than the crowd bodies inside the car | P2-1150 |
+| R-260 | 12-11 | self | ai/car_riders | - | perf | crowd seats | one crowd per row costs about 23 draw calls a body; share one crowd across rows | P2-1150 |
+| R-261 | 12-11 | self | ai/car_riders | - | perf | first seat of a row | the row file loads synchronously when first seated, a possible hitch | P2-1150 |
+| R-262 | 12-11 | self | vehicles | - | 3m | Innova model | black jagged triangles on the roof rack and front wing | P2-1150 |
 
 ## Closed rows (36)
 

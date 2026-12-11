@@ -3262,6 +3262,66 @@
       "what": "the RE Classic 350 stands in for the Splendor-class commuter until a Splendor source exists",
       "from": "P2-850",
       "state": "open"
+    },
+    {
+      "id": "R-258",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "vehicles",
+      "class": "",
+      "sev": "10m",
+      "where": "dark car windscreen at 10 m",
+      "what": "the tint and grazing glare make the two crowd men dim from the front quarter",
+      "from": "P2-1150",
+      "state": "open"
+    },
+    {
+      "id": "R-259",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "characters",
+      "class": "",
+      "sev": "3m",
+      "where": "lead in a cabin",
+      "what": "Meera's rig reads darker than the crowd bodies inside the car",
+      "from": "P2-1150",
+      "state": "open"
+    },
+    {
+      "id": "R-260",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "ai/car_riders",
+      "class": "",
+      "sev": "perf",
+      "where": "crowd seats",
+      "what": "one crowd per row costs about 23 draw calls a body; share one crowd across rows",
+      "from": "P2-1150",
+      "state": "open"
+    },
+    {
+      "id": "R-261",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "ai/car_riders",
+      "class": "",
+      "sev": "perf",
+      "where": "first seat of a row",
+      "what": "the row file loads synchronously when first seated, a possible hitch",
+      "from": "P2-1150",
+      "state": "open"
+    },
+    {
+      "id": "R-262",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "vehicles",
+      "class": "",
+      "sev": "3m",
+      "where": "Innova model",
+      "what": "black jagged triangles on the roof rack and front wing",
+      "from": "P2-1150",
+      "state": "open"
     }
   ],
   "notes": [

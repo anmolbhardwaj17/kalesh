@@ -3930,3 +3930,9 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-11 14:58 refine R-257 added from P2-850 [check] props: the RE Classic 350 stands in for the Splendor-class commuter until a Splendor source exists
 - 2026-12-11 14:59 replan RP-198 from note mmxiriwdl: applied: Blender lane paused after P2-850 (mode line, decisions.md, DEFERRED.md row)
 - 2026-12-11 14:59 mentor message mmxiriwdl handled (triage direction): Fair point. P2-850 was nearly done, so it merged as a better stand-in than the code bike. The Blender lane is now paused for street props until you say restart.
+- 2026-12-11 15:03 [P2-1150] done: car_seats.gd and car_riders.gd seat a body by look id (crowd row or lead) in the driver and front passenger seats of any physics car, with the drive or sit clip. veh_seat_driver with real inputs: Meera drives the patrol car, a constable beside her; two crowd men in the dark car; offset 0 m over 52.7 s at about 48 km/h with turns, flakecheck 3/3. About 18 draw calls a body. 35 checks pass, check:merge OK 30785e33c. The gameplay lane seats Meera and the two men in M02 next (P2-1152). R-200 closes once P2-1152 seats them.
+- 2026-12-11 15:03 refine R-258 added from P2-1150 [10m] vehicles: the tint and grazing glare make the two crowd men dim from the front quarter
+- 2026-12-11 15:03 refine R-259 added from P2-1150 [3m] characters: Meera's rig reads darker than the crowd bodies inside the car
+- 2026-12-11 15:03 refine R-260 added from P2-1150 [perf] ai/car_riders: one crowd per row costs about 23 draw calls a body; share one crowd across rows
+- 2026-12-11 15:03 refine R-261 added from P2-1150 [perf] ai/car_riders: the row file loads synchronously when first seated, a possible hitch
+- 2026-12-11 15:03 refine R-262 added from P2-1150 [3m] vehicles: black jagged triangles on the roof rack and front wing

@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-11T09:28:32.459Z",
+  "updated": "2026-12-11T09:33:15.214Z",
   "phases": [
     {
       "id": "P0",
@@ -41044,7 +41044,7 @@
       "agent": "builder",
       "priority": 3,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-12-11T01:09:54.805Z",
@@ -41052,7 +41052,10 @@
       "type": "system",
       "lane": "world",
       "look": false,
-      "started": "2026-12-11T08:45:08.318Z"
+      "started": "2026-12-11T08:45:08.318Z",
+      "done": "2026-12-11T09:33:15.196Z",
+      "summary": "car_seats.gd and car_riders.gd seat a body by look id (crowd row or lead) in the driver and front passenger seats of any physics car, with the drive or sit clip. veh_seat_driver with real inputs: Meera drives the patrol car, a constable beside her; two crowd men in the dark car; offset 0 m over 52.7 s at about 48 km/h with turns, flakecheck 3/3. About 18 draw calls a body. 35 checks pass, check:merge OK 30785e33c. The gameplay lane seats Meera and the two men in M02 next (P2-1152). R-200 closes once P2-1152 seats them.",
+      "commit": "30785e33c"
     },
     {
       "id": "P2-1151",
