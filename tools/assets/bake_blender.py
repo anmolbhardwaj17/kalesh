@@ -146,6 +146,45 @@ def tile_mask(ob):
     return np.array([bool(names) and names[min(p.material_index, len(names) - 1)] in tl for p in ob.data.polygons], dtype=bool)
 
 
+def keep_slots():
+    """(P2-867) The slots the game draws with the library's own shader (blender_bake.mjs KEEP_SLOTS: the fence net cut
+    out per pixel): their faces keep their source UV and take no baked map."""
+    return set(JOB.get("keep") or [])
+
+
+def keep_mask(ob):
+    """Per polygon: True where the face's slot is a kept library slot (P2-867)."""
+    ks = keep_slots()
+    names = [s.material.name if s.material else "" for s in ob.material_slots]
+    return np.array([bool(names) and names[min(p.material_index, len(names) - 1)] in ks for p in ob.data.polygons], dtype=bool)
+
+
+def off_atlas(ob):
+    """Per polygon: True where the face is not on the unique atlas (a tiling slot or a kept library slot)."""
+    m = np.zeros(len(ob.data.polygons), dtype=bool)
+    if tiling_slots():
+        m |= tile_mask(ob)
+    if keep_slots():
+        m |= keep_mask(ob)
+    return m
+
+
+def keep_uv(ob):
+    """(P2-867) After every bake: the kept slots' faces take their source UV back into the first map (the library shader
+    reads UV: the fence net's metres along and 0 to 1 up the panel)."""
+    me = ob.data
+    src = "source_uv" if "source_uv" in me.uv_layers else ("tile" if "tile" in me.uv_layers else None)
+    if src is None:
+        raise Refuse("%s: a kept library slot (%s) needs its source UV" % (ob.name, ", ".join(sorted(keep_slots()))))
+    km = keep_mask(ob)
+    a = me.uv_layers[src].data
+    b = me.uv_layers["bake"].data
+    for i, p in enumerate(me.polygons):
+        if km[i]:
+            for li in p.loop_indices:
+                b[li].uv = tuple(a[li].uv)
+
+
 def area_faces(ob, mask=None):
     """World area of an object's faces (those under `mask` when given)."""
     k = abs(ob.matrix_world.determinant()) ** (2.0 / 3.0)
@@ -450,6 +489,16 @@ def unwrap(lods, margin):
             uv = uv.reshape(-1, 2)
             uv[lm] *= float(JOB.get("tile_density", 0.125))
             uv = uv.reshape(-1)
+        # (P2-867) a kept library slot's islands at a speck: no baked map reaches them (keep_uv restores their UV)
+        if keep_slots():
+            fm = keep_mask(ob)
+            lm = np.zeros(len(me.loops), dtype=bool)
+            for i, p in enumerate(me.polygons):
+                if fm[i]:
+                    lm[p.loop_start:p.loop_start + p.loop_total] = True
+            uv = uv.reshape(-1, 2)
+            uv[lm] *= float(JOB.get("keep_density", 0.02))
+            uv = uv.reshape(-1)
         me.uv_layers["bake"].data.foreach_set("uv", uv)
     return info
 
@@ -471,10 +520,12 @@ def pack_to_density(lods, lod0s, ppm, gap_px, max_size=2048):
     world area, LOD0 UV area)."""
     # (P2-1055) the texel of the unique faces only: a tiling slot's islands hold its occlusion and normal at
     # TILE_DENSITY and count at that share toward the start side
-    masks = {o.name: (~tile_mask(o) if tiling_slots() else None) for o in lod0s}
+    # (P2-867) a kept library slot's faces count nowhere: they hold no baked map
+    split = bool(tiling_slots() or keep_slots())
+    masks = {o.name: (~off_atlas(o) if split else None) for o in lod0s}
     a3 = sum(area_faces(o, masks[o.name]) for o in lod0s)
     td = float(JOB.get("tile_density", 0.125))
-    at = sum(area_faces(o, ~masks[o.name]) for o in lod0s) if tiling_slots() else 0.0
+    at = sum(area_faces(o, tile_mask(o)) for o in lod0s) if tiling_slots() else 0.0
     if a3 <= 0:
         raise Refuse("no unique face on LOD0: every face is a tiling slot")
     # start at the side LOD0 needs at 60 percent fill: a prop of many small parts (a handcart's spokes) packed at 256 px
@@ -988,6 +1039,10 @@ def main():
         bsdf.inputs["Metallic"].default_value = 0.0
         uvn = node(nt, "ShaderNodeUVMap", (-700, 0))
         uvn.uv_map = "bake"
+        if m.name in keep_slots():
+            # (P2-867) a kept library slot: no texture at all (the game draws the library's shader by its paint, COLOR_0)
+            bsdf.inputs["Base Color"].default_value = (1.0, 1.0, 1.0, 1.0)
+            continue
         tr = tiling_slots().get(m.name)
         if tr is not None:
             # (P2-1055) a tiling slot: the set draws its colour in the game (by the glb's extras); here its mean
@@ -1019,6 +1074,10 @@ def main():
         nt.links.new(to.outputs["Color"], sep.inputs["Color"])
         nt.links.new(sep.outputs["Red"], g.inputs["Occlusion"])
 
+    # (P2-867) the kept library slots take their source UV back, after every bake
+    if keep_slots():
+        for o in lods:
+            keep_uv(o)
     # export: the game mesh and its empties (collision body and shape, front marker), never the high or the ground
     for o in highs:
         bpy.data.objects.remove(o, do_unlink=True)
@@ -1029,7 +1088,7 @@ def main():
     # (P2-852) a kind with an emit_glow slot (the signal's lenses and digits) keeps its paint as COLOR_0: the game's
     # glow shader draws that slot by its vertex colour (prop_glow.gdshader), the baked maps never reach it
     vcol = "NONE"
-    if any(s.material and s.material.name.startswith("emit_glow") for o in lods for s in o.material_slots):
+    if keep_slots() or any(s.material and s.material.name.startswith("emit_glow") for o in lods for s in o.material_slots):
         vals = [i.identifier for i in bpy.ops.export_scene.gltf.get_rna_type().properties["export_vertex_color"].enum_items] \
             if "export_vertex_color" in {p.identifier for p in bpy.ops.export_scene.gltf.get_rna_type().properties} else []
         vcol = "ACTIVE" if "ACTIVE" in vals else "NONE"

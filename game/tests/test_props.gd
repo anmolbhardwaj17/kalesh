@@ -324,3 +324,17 @@ func test_the_placer_draws_one_multimesh_per_kind_and_level() -> void:
 	var ends: Array = Kinds.info("cc_bollard_octagonal").lod_m
 	t.ok(is_equal_approx(lod1.visibility_range_begin, float(ends[0])) and is_equal_approx(lod1.visibility_range_end, float(ends[1])), "level 1 draws from the end of level 0 to its own end")
 	root.free()
+
+
+## (P2-867) The median fence's welded mesh reads at 10 m: its kind draws the mesh as a see-through screen whose far
+## panel keeps its covered share by alpha (never a dither), with thicker wires; any other fence (the plot edge pass)
+## keeps the plot fence shader as it was.
+func test_the_median_fence_mesh_keeps_its_far_cover() -> void:
+	var opts: Dictionary = (Kinds.info("cc_median_fence").get("opts", {}) as Dictionary).get("plot_fence", {})
+	var m := PropLib.material("plot_fence", opts) as ShaderMaterial
+	t.ok(m != null and m.shader == PropLib.SCREEN_SHADER, "the median mesh is the see-through screen")
+	t.ok(absf(float(m.get_shader_parameter("wire_w")) - 0.09) < 1e-5, "the median mesh wire is thicker (%s)" % m.get_shader_parameter("wire_w"))
+	t.ok(float(m.get_shader_parameter("cover_keep")) >= 0.3, "a far median panel keeps its share of covered area (%s)" % m.get_shader_parameter("cover_keep"))
+	t.ok(not m.shader.code.contains("FRAGCOORD") and not m.shader.code.contains("ALPHA_HASH"), "no screen dither or hashed alpha")
+	var d := PropLib.material("plot_fence", {"kind": 3}) as ShaderMaterial
+	t.ok(d.shader == PropLib.FENCE_SHADER, "other fences keep the plot fence shader")
