@@ -1955,3 +1955,8 @@ Owner, 2026-12-10: "Bro i feel it still doesnt have hud and thes corner graphics
 - Edited: P2-1139 (deps no longer P2-1156; the frame's request age judged at reqAgeS 90), P2-1134 (deps no longer P2-1156; the soak's in-sight stand fails over 20 s at CP and ITO, over 40 s at the frame), P2-1132 (deps P2-1157 in place of P2-1156; the frame judged at 40 s with its chain a queue in the full soak and in traffic_ring_frame).
 - Why release the chain: five tasks (P2-1135, P2-1138, P2-1140, P2-1155, P2-1156) have carried the frame bars while P2-1139, P2-1134, P2-1132, P2-1113 and P2-1086 waited, and the owner cannot drive the rings in the play copy until P2-1086. Safety is not lowered: overlaps stay 0, dead locks 0, stall 0 and invariants W, L and C hold at all three sites. A 40 s queue at a saturated trunk junction is a long wait, not a fault, and a player sees a queue of moving traffic. Flow reset 2026-12-09: a bar a task cannot meet becomes a refine row, not a dep that holds every later task.
 - Order of the world lane: P2-1157, P2-1139, P2-1133, P2-1134, P2-1132, P2-1113, P2-1086. P2-1132 depends on P2-1157 so the flip's soak runs on the rebaked frame. P2-1139 and P2-1133 are ready now.
+
+## 2026-12-11 Blender lane paused after P2-850 (owner)
+- Decision: P2-850 (parked scooter and motorcycle) merged; the Blender lane then takes no new street prop rows until Anmol says so.
+- Why: Anmol, 2026-12-11: "bro why we doing this bike and all in blender, they will be changed for sure". Asked what the lane should do, he chose "Finish P2-850, then pause". Props he expects to replace are not worth builder hours now.
+- How: mode line in the project rules; DEFERRED.md row; `task.mjs next --lane blender` is not started.
