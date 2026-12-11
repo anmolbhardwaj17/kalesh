@@ -1,0 +1,13 @@
+{
+  "about": "What each demo clip shows, and its in and out points (frames or timecodes, out is exclusive).",
+  "handles": 12,
+  "clips": {
+    "roof_dusk": { "what": "Roofs at dusk, one kite drifting", "tags": ["dusk", "slow", "tall"], "in": 6, "out": 84 },
+    "street_day": { "what": "A busy road by day, three cars crossing", "tags": ["day", "fast", "wide"] },
+    "market_noon": { "what": "A crate falls through the noon market", "tags": ["noon", "fall", "tall"], "in": "00:00:00:10" },
+    "chase_night": { "what": "A white car crosses the night, a red light flashing", "tags": ["night", "fast", "wide"], "out": "00:00:02:15" },
+    "temple_still": { "what": "A still front, one lamp blinking", "tags": ["still", "tall"] },
+    "crowd_rain": { "what": "Rain over a swaying crowd", "tags": ["rain", "handheld", "wide"], "in": 3, "out": 87 }
+  },
+  "banned": []
+}

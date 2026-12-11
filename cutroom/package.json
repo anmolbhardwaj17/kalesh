@@ -4,13 +4,25 @@
   "private": true,
   "description": "A film toolset run by agents: brief, plan, edit list, sound cue sheet, look and delivery, with one adapter per project for capture.",
   "type": "module",
-  "bin": { "cutroom": "bin/cutroom.mjs" },
+  "bin": {
+    "cutroom": "bin/cutroom.mjs"
+  },
   "exports": {
     "./config": "./src/config.mjs",
     "./adapter": "./src/adapter.mjs",
-    "./schemas": "./src/schemas.mjs"
+    "./schemas": "./src/schemas.mjs",
+    "./media": "./src/media.mjs",
+    "./motion": "./src/motion.mjs",
+    "./raster": "./src/raster.mjs",
+    "./adapters/footage": "./adapters/footage/index.mjs"
   },
-  "engines": { "node": ">=20" },
-  "scripts": { "test": "vitest run" },
-  "devDependencies": { "vitest": "^5.1.0" }
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "vitest": "^5.1.0"
+  }
 }

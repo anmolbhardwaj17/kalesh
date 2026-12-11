@@ -1,8 +1,0 @@
-{
-  "about": "The built-in demo project: a footage folder adapter, no engine. Tests and doctor run on it.",
-  "adapter": "./adapter.mjs",
-  "style": "./style",
-  "pieces": "./pieces",
-  "output": "./out",
-  "rules": ["./rules/house.md"]
-}

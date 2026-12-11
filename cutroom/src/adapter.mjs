@@ -2,9 +2,21 @@
 //   subjects()                         what can be filmed today, and what is banned: { subjects: [...], banned: [...] }
 //   scout(plan, shapes)                stills with numbers at every camera key, in every shape
 //   capture(plan, { level, shape })    plates at level "previs" (quarter size, no blur) or "final"
-// Each method may be async. The module exports the methods by name, or a default object that has them.
+// Each method may be async. The module exports the methods by name, or a default object that has them, or a factory
+// create(options, ctx) that returns them (ctx: { dir: the config folder, output: the output folder }).
+// A config names a module by path, or a built-in adapter by name ("footage" -> adapters/footage/index.mjs).
 // validateAdapter names every missing method; loadAdapter imports a module and refuses one that breaks the contract.
-import { pathToFileURL } from 'node:url';
+import path from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+
+const PKG = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const BUILTIN = /^[a-z][a-z0-9_-]*$/;
+
+/** True when a config's adapter value names a built-in adapter rather than a path. */
+export const isBuiltin = (v) => typeof v === 'string' && BUILTIN.test(v);
+
+/** The module of a built-in adapter. */
+export const builtinPath = (name) => path.join(PKG, 'adapters', name, 'index.mjs');
 
 export const METHODS = [
   { name: 'subjects', sig: 'subjects()' },
@@ -29,12 +41,20 @@ export function validateAdapter(mod) {
   return errors;
 }
 
-/** Imports an adapter module by absolute path; throws with every contract error. */
-export async function loadAdapter(file) {
+/** True when a module is a factory: it has create() and none of the contract methods. */
+const isFactory = (a) => a && typeof a.create === 'function' && !METHODS.some((m) => m.name in a);
+
+/**
+ * Imports an adapter module by absolute path and returns the adapter; a factory module is called with
+ * create(options, ctx). Throws with every contract error, or with the factory's own refusal.
+ */
+export async function loadAdapter(file, options = {}, ctx = {}) {
   const mod = await import(pathToFileURL(file).href);
-  const errors = validateAdapter(mod);
+  const a = adapterOf(mod);
+  const inst = isFactory(a) ? await a.create(options, ctx) : mod;
+  const errors = validateAdapter(inst);
   if (errors.length) throw new Error(errors.join('; '));
-  return adapterOf(mod);
+  return adapterOf(inst);
 }
 
 /** Checks the options of a capture call: level previs or final, shape WxH. */

@@ -5,7 +5,7 @@ import { describe, it, expect } from 'vitest';
 import { KINDS, validate, validateFile, formatErrors, deriveCuts } from '../src/schemas.mjs';
 import { validateSchema } from '../src/schema.mjs';
 
-const DEMO = path.join(path.dirname(fileURLToPath(import.meta.url)), 'fixtures', 'demo');
+const DEMO = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'fixtures', 'demo');
 const GOOD = {
   brief: path.join(DEMO, 'pieces/demo01/brief.json'),
   plan: path.join(DEMO, 'pieces/demo01/plan.json'),
