@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-11T01:57:05.525Z",
+  "updated": "2026-12-11T02:22:34.471Z",
   "phases": [
     {
       "id": "P0",
@@ -41097,7 +41097,7 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-12-11T01:17:49.514Z",
@@ -41105,7 +41105,10 @@
       "lane": "world",
       "look": false,
       "order": 20,
-      "started": "2026-12-11T01:50:18.288Z"
+      "started": "2026-12-11T01:50:18.288Z",
+      "done": "2026-12-11T02:22:34.440Z",
+      "summary": "The space ledger keeps each body's sideways offset (ofs), bounds it to the lane (bound, slide), and every width check reads one helper (band). New test fails on main, passes after; 101 traffic tests. CP: 0 overlaps, 0 dead locks, stall 0, stand 12.3 s (main 12.3); ITO stand 0 s; tick 4.6 to 6.0 ms at load 5 to 16. check:merge OK b8f610dae.",
+      "commit": "b8f610dae"
     },
     {
       "id": "P2-1155",

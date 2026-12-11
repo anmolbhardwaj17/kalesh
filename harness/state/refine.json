@@ -2674,6 +2674,30 @@
       "what": "3 m cells frame the bollard small",
       "from": "P2-835",
       "state": "open"
+    },
+    {
+      "id": "R-214",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "traffic",
+      "class": "",
+      "sev": "check",
+      "where": "traffic_shift ask",
+      "what": "Space.blocker uses the old lane's ofs for the new lane's spans, not the curve offsets c0 and cb",
+      "from": "P2-1154",
+      "state": "open"
+    },
+    {
+      "id": "R-215",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "traffic",
+      "class": "",
+      "sev": "check",
+      "where": "CP ring",
+      "what": "5 bodies taken out as stuck in the CP run, not compared with main",
+      "from": "P2-1154",
+      "state": "open"
     }
   ],
   "notes": [

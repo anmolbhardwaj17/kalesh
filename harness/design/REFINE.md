@@ -2,7 +2,7 @@
 
 Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows: 213 (open 189, closed 24). Open by sev: car 28, 10m 54, 3m 22, perf 19, check 66.
+Rows: 215 (open 191, closed 24). Open by sev: car 28, 10m 54, 3m 22, perf 19, check 68.
 
 ## How to use it
 
@@ -20,7 +20,7 @@ None: no system has 2 open rows of one class.
 ## Open rows by system
 
 - hud: 40 (car 1, 10m 26, 3m 5, check 8)
-- traffic: 37 (car 5, 10m 2, 3m 1, perf 8, check 21)
+- traffic: 39 (car 5, 10m 2, 3m 1, perf 8, check 23)
 - missions: 15 (car 2, 10m 6, 3m 1, check 6)
 - map screen: 8 (10m 6, check 2)
 - harness: 6 (check 6)
@@ -76,7 +76,7 @@ None: no system has 2 open rows of one class.
 - world/ai: 1 (check 1)
 - Yamuna: 1 (10m 1)
 
-## Open rows (189)
+## Open rows (191)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
@@ -269,6 +269,8 @@ None: no system has 2 open rows of one class.
 | R-211 | 12-11 | self | road_bollard | - | check | reference | needs a dated photo of this kind | P2-835 |
 | R-212 | 12-11 | self | traffic_cone | - | 3m | body | cleaner and brighter than the photo, sleeve edge steps | P2-835 |
 | R-213 | 12-11 | self | lookdev | - | check | 3 m cells | 3 m cells frame the bollard small | P2-835 |
+| R-214 | 12-11 | self | traffic | - | check | traffic_shift ask | Space.blocker uses the old lane's ofs for the new lane's spans, not the curve offsets c0 and cb | P2-1154 |
+| R-215 | 12-11 | self | traffic | - | check | CP ring | 5 bodies taken out as stuck in the CP run, not compared with main | P2-1154 |
 
 ## Closed rows (24)
 

@@ -3809,3 +3809,6 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-11 07:26 refine R-212 added from P2-835 [3m] traffic_cone: cleaner and brighter than the photo, sleeve edge steps
 - 2026-12-11 07:26 refine R-213 added from P2-835 [check] lookdev: 3 m cells frame the bollard small
 - 2026-12-11 07:27 [P2-867] start (attempt 1): Railings and fences (B8): wall_railing and cc_median_fence through the Blender path
+- 2026-12-11 07:52 [P2-1154] done: The space ledger keeps each body's sideways offset (ofs), bounds it to the lane (bound, slide), and every width check reads one helper (band). New test fails on main, passes after; 101 traffic tests. CP: 0 overlaps, 0 dead locks, stall 0, stand 12.3 s (main 12.3); ITO stand 0 s; tick 4.6 to 6.0 ms at load 5 to 16. check:merge OK b8f610dae.
+- 2026-12-11 07:52 refine R-214 added from P2-1154 [check] traffic: Space.blocker uses the old lane's ofs for the new lane's spans, not the curve offsets c0 and cb
+- 2026-12-11 07:52 refine R-215 added from P2-1154 [check] traffic: 5 bodies taken out as stuck in the CP run, not compared with main
