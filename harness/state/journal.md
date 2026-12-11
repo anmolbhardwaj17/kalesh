@@ -4052,3 +4052,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-11 20:20 [P2-503] edited: title, desc, accept
 - 2026-12-11 20:20 [P2-503] edited: type system (+3 lines)
 - 2026-12-11 20:20 [P2-504] edited: title, desc, accept
+- 2026-12-11 20:20 [P2-504] edited: type system (+2 lines)
