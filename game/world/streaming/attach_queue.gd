@@ -30,6 +30,9 @@ var over := {}
 var worst_ms := {}
 ## The summed cost per "<system>:<op>" in ms (the boot profile, P2-509).
 var sum_ms := {}
+## (P2-1190) The last COSTS_KEPT step costs per "<system>:<op>" in ms, for a p95 (cost_p95).
+const COSTS_KEPT := 256
+var costs := {}
 var steps_total := 0
 var _avg := {}
 var _dirty := false
@@ -55,6 +58,19 @@ func rerank(rank_of: Callable) -> void:
 	for j in jobs:
 		j.rank = rank_of.call(j.key)
 	_dirty = true
+
+
+## (P2-1190) {"<system>:<op>": {n, p50, p95, max}} in ms over the kept step costs.
+func cost_stats() -> Dictionary:
+	var out := {}
+	for name: String in costs:
+		var a: Array = Array(costs[name] as PackedFloat32Array)
+		a.sort()
+		var n := a.size()
+		if n == 0:
+			continue
+		out[name] = {"n": n, "p50": snappedf(float(a[int(n * 0.5)]), 0.001), "p95": snappedf(float(a[mini(n - 1, int(ceil(n * 0.95)) - 1)]), 0.001), "max": snappedf(float(a[n - 1]), 0.001)}
+	return out
 
 
 func pending(op := "") -> int:
@@ -126,6 +142,12 @@ func run(burst := false) -> Array[Dictionary]:
 			_avg[name] = cost if not _avg.has(name) else lerpf(float(_avg[name]), cost, 0.2)
 			worst_ms[name] = maxf(float(worst_ms.get(name, 0.0)), cost)
 			sum_ms[name] = float(sum_ms.get(name, 0.0)) + cost
+			var kept: PackedFloat32Array = costs.get(name, PackedFloat32Array())
+			costs.erase(name)
+			if kept.size() >= COSTS_KEPT:
+				kept.remove_at(0)
+			kept.append(cost)
+			costs[name] = kept
 			if cost > sys.budget_ms:
 				over[name] = int(over.get(name, 0)) + 1
 			ran += 1

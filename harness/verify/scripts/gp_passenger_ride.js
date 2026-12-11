@@ -31,6 +31,9 @@ async function routeOf(objective, label) {
   return g.route.points;
 }
 
+// P2-1159: params.part 'psg0' runs PSG0 alone (scenario gp_passenger_psg0: the seated beat's goal line)
+const part = (window.__scriptParams && window.__scriptParams.part) || 'all';
+if (part !== 'psg0') {
 // ---------------------------------------------------------------- 2. PSG1: 5 rides, then the crash
 const nodesOf = async () => { const m = await D.stream('mem'); const g = pax() || {}; return { mission: ms() ? ms().nodes : null, group: g.subtree, crowd: g.crowdPeople, scene: m.nodes, live: m.live, held: m.held }; };
 const r1 = await D.mission('start', 'PSG1');
@@ -111,6 +114,7 @@ out.sceneDelta = n0.scene !== null ? n1.scene - n0.scene : null;
   out.afterQuit = ms() ? { state: ms().state, nodes: ms().nodes } : null;
   if (ms() && ms().nodes !== 0) problems.push(`${ms().nodes} mission nodes left after the quit`);
 }
+}
 // ---------------------------------------------------------------- 1. PSG0: the family
 const seqA = lastSeq();
 const r = await D.mission('start', 'PSG0');
@@ -125,6 +129,7 @@ out.stopFromHailM = +Math.hypot(pos[0] - hail[0], pos[2] - hail[1]).toFixed(2);
 const tStop = D.clock().t;
 if (!(out.stopFromHailM <= 6)) problems.push(`the auto stopped ${out.stopFromHailM} m from the hail (want within 6)`);
 await S.shot('gp_passenger_boarding');
+const pickGoal = (await D.hud('info')).elements.tracker.value.goal;
 try {
   await S.until(() => pax().state === 'riding', { sim: 10, label: 'the family is seated' });
 } catch (e) {
@@ -144,6 +149,14 @@ await S.until(() => ms().objective === 1, { sim: 2, label: 'the board objective 
   // from the road side (the auto's right: the next lane is clear), a little behind the bench
   await D.setCamera({ pos: [bench[0] - lx * 2.7 - fx * 1.0, ap[1] + 1.55, bench[2] - lz * 2.7 - fz * 1.0], target: bench });
   await S.frames(4);
+  // P2-1159 (R-236): one beat after boarding every goal text drawn reads the drop, never Pick up
+  const hs = await D.hud('info');
+  const tr = hs.elements.tracker;
+  const bn = hs.elements.banner;
+  out.seatedGoal = { pick: pickGoal, now: tr.value.goal, tracker: tr.visible ? tr.text : null, banner: bn.visible ? bn.text : null };
+  if (tr.value.goal === pickGoal || (tr.visible && !tr.text.endsWith(tr.value.goal)) || (bn.visible && !bn.text.endsWith(bn.value.goal)))
+    problems.push(`the seated beat's goal text is not the drop: ${JSON.stringify(out.seatedGoal)}`);
+  S.log('the seated beat goal', out.seatedGoal);
   await S.shot('gp_passenger_seated');
   // and from ahead on the kerb side (the auto's left, the door they used), 3 m off the bench, into the cabin
   await D.setCamera({ pos: [bench[0] + lx * 1.8 + fx * 2.4, ap[1] + 1.35, bench[2] + lz * 1.8 + fz * 2.4], target: bench });

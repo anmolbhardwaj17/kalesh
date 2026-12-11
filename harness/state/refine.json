@@ -1785,7 +1785,11 @@
       "where": "tracker",
       "what": "keeps the old goal and its frozen station timer after the banner shows the next goal (M01_pahadi shows 5:54)",
       "from": "P2-1076",
-      "state": "open"
+      "state": "closed",
+      "closed": {
+        "at": "2026-12-11T16:59:05.692Z",
+        "by": "P2-1159"
+      }
     },
     {
       "id": "R-140",
@@ -1809,7 +1813,11 @@
       "where": "M01_goal",
       "what": "start card overlaps the subtitle box at bottom centre",
       "from": "P2-1076",
-      "state": "open"
+      "state": "closed",
+      "closed": {
+        "at": "2026-12-11T16:59:12.213Z",
+        "by": "P2-1159"
+      }
     },
     {
       "id": "R-142",
@@ -2803,7 +2811,11 @@
       "where": "tracker entry",
       "what": "timer 11:00 drawn over the goal line while the tracker is still coming in (day M01_pickup, class of R-190)",
       "from": "P2-1142",
-      "state": "open"
+      "state": "closed",
+      "closed": {
+        "at": "2026-12-11T16:59:15.076Z",
+        "by": "P2-1159"
+      }
     },
     {
       "id": "R-219",
@@ -2947,7 +2959,11 @@
       "where": "COP1",
       "what": "no marker on the stolen car; at 112 m it is hard to pick out",
       "from": "P2-1143",
-      "state": "open"
+      "state": "closed",
+      "closed": {
+        "at": "2026-12-11T16:59:17.924Z",
+        "by": "P2-1159"
+      }
     },
     {
       "id": "R-231",
@@ -3019,7 +3035,11 @@
       "where": "PSG0 seated",
       "what": "the goal line still says Pick up one beat after boarding",
       "from": "P2-1149",
-      "state": "open"
+      "state": "closed",
+      "closed": {
+        "at": "2026-12-11T16:59:09.179Z",
+        "by": "P2-1159"
+      }
     },
     {
       "id": "R-237",
@@ -3871,6 +3891,102 @@
       "where": "tempo",
       "what": "3:4 ambiguous tracks read right only with the sidecar bpm hint (Hitman 100 or 75, Dark Fog 144 or 72)",
       "from": "P2-493",
+      "state": "open"
+    },
+    {
+      "id": "R-308",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "streaming",
+      "class": "",
+      "sev": "perf",
+      "where": "worker",
+      "what": "the ground caster build adds about 5 ms per dense tile on the worker; may push the CP teleport closer to its 2 s line (judge in window)",
+      "from": "P2-1190",
+      "state": "open"
+    },
+    {
+      "id": "R-309",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "streaming",
+      "class": "",
+      "sev": "perf",
+      "where": "boot",
+      "what": "first attach on a cold start went from about 99 to 128-187 ms for ground_roads and 11 to 20-90 ms for plot_dress (boot and teleports only)",
+      "from": "P2-1190",
+      "state": "open"
+    },
+    {
+      "id": "R-310",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "streaming",
+      "class": "",
+      "sev": "check",
+      "where": "stream_teleport CP",
+      "what": "the smoke's CP teleport runs 1.95 to 3.5 s at load 7 to 14 (1.4 s alone); load flake in check:merge, also seen on main before this change",
+      "from": "P2-1190",
+      "state": "open"
+    },
+    {
+      "id": "R-311",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "hud",
+      "class": "",
+      "sev": "10m",
+      "where": "gp_flee_30m",
+      "what": "the pin's diamond sits on the marker's own diamond over the car: two diamonds at 30 m",
+      "from": "P2-1159",
+      "state": "open"
+    },
+    {
+      "id": "R-312",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "hud",
+      "class": "",
+      "sev": "10m",
+      "where": "gp_flee_110m in a bend",
+      "what": "at about 100 m the car hides behind walls near the right edge; only the pin marks it",
+      "from": "P2-1159",
+      "state": "open"
+    },
+    {
+      "id": "R-313",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "hud",
+      "class": "",
+      "sev": "10m",
+      "where": "tracker on a new goal",
+      "what": "the tracker fades out showing the new goal, then the banner shows the same goal: it reads twice",
+      "from": "P2-1159",
+      "state": "open"
+    },
+    {
+      "id": "R-314",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "hud",
+      "class": "",
+      "sev": "10m",
+      "where": "stolen car",
+      "what": "no GPS route or ribbon to a moving car, only the blip, pin and compass mark",
+      "from": "P2-1159",
+      "state": "open"
+    },
+    {
+      "id": "R-315",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "missions",
+      "class": "",
+      "sev": "check",
+      "where": "gp_passenger_ride PSG1",
+      "what": "fails at ride 0: the fare boards, the same on main's code",
+      "from": "P2-1159",
       "state": "open"
     }
   ],

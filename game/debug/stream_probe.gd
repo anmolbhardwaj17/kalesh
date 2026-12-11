@@ -135,6 +135,9 @@ func hook(a: Array) -> Dictionary:
 			var out: Dictionary = city.info()
 			out["path"] = _path_state()
 			out["worstStepMs"] = city.core.queue.worst_ms
+			out["stepMs"] = city.core.queue.cost_stats()  # (P2-1190) p50, p95 and max of the last 256 steps per system and op
+			out["prepareUs"] = city.core.prepare_us  # (P2-1190) the worker threads' prepare time per system, summed over the tiles read
+			out["tilesRead"] = int(city.core.totals.read)
 			out["overBudget"] = city.core.queue.over
 			out["focus"] = [city.core.focus.x, city.core.focus.y, city.core.focus.z]
 			out["speed"] = city.core.speed

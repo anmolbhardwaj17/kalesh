@@ -10,6 +10,7 @@ extends RefCounted
 const Style := preload("res://ui/hud/hud_style.gd")
 const Model := preload("res://ui/hud/hud_model.gd")
 const Words := preload("res://ui/hud/hud_words.gd")
+const Motion := preload("res://ui/hud/hud_motion.gd")
 
 ## The vitals bar under its label (px at 1080p): a white fill over a soft dark track, no panel.
 const VITALS_BAR_H := 5.0
@@ -48,44 +49,52 @@ static func bare(p: PanelContainer) -> void:
 
 
 ## Top left: the tracker (title and goal), the timer under it, the vitals under them, through h.motion.
+## P2-1159 (R-139, R-236, class of R-190): every goal text drawn reads the current objective: the tracker's words are
+## the model's goal whenever the tracker draws (entering, shown or fading out), and the timer shows only while the
+## current objective has one, with its own seconds; it never stays drawn with the last objective's value. The stack
+## keeps its groups apart through the motion module's room rule (hud_motion.gd room(), R-218): the timer sits under
+## the tracker's whole height while the tracker draws, the vitals under the timer's while it draws.
 static func top_left(h: CanvasLayer, mx: float, my: float, gap: float) -> void:
 	var k: float = h.k
 	# one goal text at a time (P2-1125, decisions.md 2026-12-11): the tracker comes back only once the banner is gone
 	var obj_on: bool = h.model.tracker_visible() and h.motion.alpha("banner") <= 0.0
 	h.motion.want("objective", obj_on, obj_on)
-	if obj_on:
-		bare(h._tracker)
-		use(h._tracker_title, "title", k)
-		use(h._tracker_goal, "goal", k)
-		h._tracker_title.text = str(h.model.title).to_upper()
-		h._tracker_title.visible = h.model.title != ""
-		h._tracker_goal.text = h.model.goal
-		h._tracker_goal.custom_minimum_size = Vector2.ZERO
-		h._tracker_goal.custom_minimum_size.x = minf(text_w(h._tracker_goal, h.model.goal) + 2.0, GOAL_MAX_W * k)
-		h._tracker.size = Vector2.ZERO
-		h._tracker.size = h._tracker.get_combined_minimum_size()
+	# a cleared goal (a pass or a quit) keeps its last words for the fade out
+	if h.motion.drawn("objective") and (obj_on or h.model.goal != ""):
+		goal_words(h, k)
 	h._apply("objective", h._tracker, Vector2(mx, my))
 	var obj_a: float = h.motion.alpha("objective")
-	var y: float = my + obj_a * (h._tracker.size.y + gap)
+	var y: float = my + h.motion.room("objective") * (h._tracker.size.y + gap)
 	var tleft: float = h.model.timer_shown(h._mission_timer())
 	var timer_on: bool = tleft >= 0.0 and (h.model.tracker_on or h.model.banner_visible())
-	if timer_on:
-		h._timer_held = true
-	var timer_a: float = maxf(obj_a, h.motion.alpha("banner")) if h._timer_held else 0.0
-	if timer_a <= 0.0 and not timer_on:
-		h._timer_held = false
+	var timer_a: float = maxf(obj_a, h.motion.alpha("banner")) if timer_on else 0.0
 	if timer_on:
 		bare(h._timer)
 		use(h._timer_label, "timer", k)
 		h._timer_label.text = Model.fmt_timer(tleft)
 		h._timer.size = Vector2.ZERO
 		h._timer.size = h._timer.get_combined_minimum_size()
-	h._timer.visible = h._timer_held and (h.motion.drawn("objective") or h.motion.drawn("banner"))
+	h._timer_held = timer_on and timer_a > 0.0
+	h._timer.visible = h._timer_held
 	h._timer.modulate.a = timer_a
 	h._timer.position = Vector2(mx, y) + h.motion.offset("objective") * k
-	if h._timer.visible:
-		y += timer_a * (h._timer.size.y + gap)
+	h._timer_room = Motion.room_step(h._timer_room, h._timer_held, h.get_process_delta_time())
+	y += h._timer_room * (h._timer.size.y + gap)
 	_vitals(h, mx, y)
+
+
+## The tracker's words from the model (the current objective's title and goal) and its size.
+static func goal_words(h: CanvasLayer, k: float) -> void:
+	bare(h._tracker)
+	use(h._tracker_title, "title", k)
+	use(h._tracker_goal, "goal", k)
+	h._tracker_title.text = str(h.model.title).to_upper()
+	h._tracker_title.visible = h.model.title != ""
+	h._tracker_goal.text = h.model.goal
+	h._tracker_goal.custom_minimum_size = Vector2.ZERO
+	h._tracker_goal.custom_minimum_size.x = minf(text_w(h._tracker_goal, h.model.goal) + 2.0, GOAL_MAX_W * k)
+	h._tracker.size = Vector2.ZERO
+	h._tracker.size = h._tracker.get_combined_minimum_size()
 
 
 static func _vitals(h: CanvasLayer, mx: float, y: float) -> void:
@@ -121,7 +130,8 @@ static func banner(h: CanvasLayer, gap: float) -> void:
 	# a new goal waits for the tracker's exit (one goal text at a time, P2-1125)
 	var ban_on: bool = h.model.banner_visible() and h.motion.alpha("objective") <= 0.0
 	h.motion.want("banner", ban_on, ban_on)
-	if ban_on:
+	# its words are the current goal whenever it draws (P2-1159), and stay as they were only once the goal is cleared
+	if ban_on or (h.motion.drawn("banner") and h.model.goal != ""):
 		bare(h._banner)
 		use(h._banner_title, "title", k)
 		use(h._banner_goal, "banner", k)

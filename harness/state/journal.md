@@ -4191,3 +4191,19 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-11 22:02 refine R-305 added from P2-493 [check] film beat map: no drop found; Griphop comes back hard at about 42 s and 170 s
 - 2026-12-11 22:02 refine R-306 added from P2-493 [check] film beat map: the drop section runs to the next energy change; loud parts are not split by phrase
 - 2026-12-11 22:02 refine R-307 added from P2-493 [check] film beat map: 3:4 ambiguous tracks read right only with the sidecar bpm hint (Hitman 100 or 75, Dark Fog 144 or 72)
+- 2026-12-11 22:03 [P2X-006] start (attempt 1): Assembly: a frame-exact conform of plates from the edit list
+- 2026-12-11 22:25 [P2-1190] done: tile_casters.gd: flat ground and roads cast no shadow; kerbs, medians, walls and plot statics cast through one merged shadow-only mesh per tile. perf_baseline 3D 996 to 818 (HUD 136, load 5.6/5.7); ground_roads shadow calls 145 to 11, Plots_static 56 to 12; market_fp_n 1741 to 1543, crossing_chowk 1708 to 1450. Car and 10 m foot side by sides at both corridor views plus Vikas Marg deck 10 m and 3 m read: every kerb, median, bollard, wall and deck shadow kept. Attach p95 ground_roads 1.51 to 0.64 ms, plot_dress 1.44 to 1.72 ms. test_tile_casters 5/5, test_streaming green, 0 console errors. check:merge OK 766442f47.
+- 2026-12-11 22:25 refine R-308 added from P2-1190 [perf] streaming: the ground caster build adds about 5 ms per dense tile on the worker; may push the CP teleport closer to its 2 s line (judge in window)
+- 2026-12-11 22:25 refine R-309 added from P2-1190 [perf] streaming: first attach on a cold start went from about 99 to 128-187 ms for ground_roads and 11 to 20-90 ms for plot_dress (boot and teleports only)
+- 2026-12-11 22:25 refine R-310 added from P2-1190 [check] streaming: the smoke's CP teleport runs 1.95 to 3.5 s at load 7 to 14 (1.4 s alone); load flake in check:merge, also seen on main before this change
+- 2026-12-11 22:29 [P2-1159] done: HUD goal line follows the live objective (no stale goal, no frozen timer); a group keeps its whole place while it draws so the timer never covers the goal line; follow marker, world pin, minimap blip and compass mark on the fleeing car. test_hud_goal_flow fails on main's HUD code and passes now; test_no_text_over_text 0 overlaps over 1000+ frames; gp_flee_cop1 3/3 flakecheck; gp_passenger_psg0 and M01 pass; shots M01_pickup and gp_flee_110m read. 0 console errors. check:merge OK 5a39e2a8b.
+- 2026-12-11 22:29 refine R-311 added from P2-1159 [10m] hud: the pin's diamond sits on the marker's own diamond over the car: two diamonds at 30 m
+- 2026-12-11 22:29 refine R-312 added from P2-1159 [10m] hud: at about 100 m the car hides behind walls near the right edge; only the pin marks it
+- 2026-12-11 22:29 refine R-313 added from P2-1159 [10m] hud: the tracker fades out showing the new goal, then the banner shows the same goal: it reads twice
+- 2026-12-11 22:29 refine R-314 added from P2-1159 [10m] hud: no GPS route or ribbon to a moving car, only the blip, pin and compass mark
+- 2026-12-11 22:29 refine R-315 added from P2-1159 [check] missions: fails at ride 0: the fare boards, the same on main's code
+- 2026-12-11 22:29 refine R-139 closed by P2-1159
+- 2026-12-11 22:29 refine R-236 closed by P2-1159
+- 2026-12-11 22:29 refine R-141 closed by P2-1159
+- 2026-12-11 22:29 refine R-218 closed by P2-1159
+- 2026-12-11 22:29 refine R-230 closed by P2-1159

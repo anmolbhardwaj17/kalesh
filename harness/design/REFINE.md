@@ -2,7 +2,7 @@
 
 Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows: 307 (open 269, closed 38). Open by sev: car 33, 10m 62, 3m 42, perf 26, check 106.
+Rows: 315 (open 272, closed 43). Open by sev: car 33, 10m 61, 3m 42, perf 28, check 108.
 
 ## How to use it
 
@@ -19,9 +19,9 @@ None: no system has 2 open rows of one class.
 
 ## Open rows by system
 
-- hud: 44 (10m 26, 3m 9, perf 1, check 8)
+- hud: 43 (10m 25, 3m 9, perf 1, check 8)
 - traffic: 43 (car 7, 10m 2, 3m 1, perf 9, check 24)
-- missions: 13 (car 1, 10m 3, 3m 4, check 5)
+- missions: 14 (car 1, 10m 3, 3m 4, check 6)
 - harness: 10 (check 10)
 - map screen: 8 (10m 6, check 2)
 - props: 8 (10m 2, 3m 4, check 2)
@@ -36,6 +36,7 @@ None: no system has 2 open rows of one class.
 - gps: 4 (car 2, 10m 1, perf 1)
 - plot_barricade: 4 (3m 4)
 - save: 4 (car 1, check 3)
+- streaming: 4 (perf 3, check 1)
 - wall_railing: 4 (10m 1, 3m 3)
 - backdrop band: 3 (car 2, perf 1)
 - bake: 3 (check 3)
@@ -89,7 +90,6 @@ None: no system has 2 open rows of one class.
 - skyline marks: 1 (car 1)
 - skyline rim: 1 (car 1)
 - story: 1 (3m 1)
-- streaming: 1 (perf 1)
 - tests: 1 (check 1)
 - traffic_cone: 1 (3m 1)
 - ui: 1 (10m 1)
@@ -103,7 +103,7 @@ None: no system has 2 open rows of one class.
 - world/props: 1 (car 1)
 - Yamuna: 1 (10m 1)
 
-## Open rows (269)
+## Open rows (272)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
@@ -221,9 +221,7 @@ None: no system has 2 open rows of one class.
 | R-136 | 12-10 | self | traffic | - | car | space ring | no horns and no hazard lights for a stood body | P2-1111 |
 | R-137 | 12-10 | self | traffic | - | check | traffic_waits.gd other_way | exit room check looks only at the piece after a path; a reroute into a split path checks the second path piece, not the real exit | P2-1127 |
 | R-138 | 12-10 | self | traffic | - | check | CP soak | one body stood on a lane 20.3 s (taken out stuck), same before and after; not on a junction path | P2-1127 |
-| R-139 | 12-10 | self | hud | - | 10m | tracker | keeps the old goal and its frozen station timer after the banner shows the next goal (M01_pahadi shows 5:54) | P2-1076 |
 | R-140 | 12-10 | self | hud | - | 10m | next-goal banner | translucent banner over the compass is hard to read against buildings (M01_station) | P2-1076 |
-| R-141 | 12-10 | self | hud | - | 10m | M01_goal | start card overlaps the subtitle box at bottom centre | P2-1076 |
 | R-142 | 12-10 | self | world lanes | - | car | slip road at (1268, -4748) | kerb lane crosses the island nose, an auto hits it at 30 km/h; baked links allow no lane changes | P2-1076 |
 | R-144 | 12-10 | self | traffic | - | check | mission verify runs | traffic off, so near misses and horn reaction are not exercised | P2-1076 |
 | R-145 | 12-10 | self | passengers | - | 3m | thrown passengers | crouch in the climb pose on the road | P2-1076 |
@@ -286,7 +284,6 @@ None: no system has 2 open rows of one class.
 | R-215 | 12-11 | self | traffic | - | check | CP ring | 5 bodies taken out as stuck in the CP run, not compared with main | P2-1154 |
 | R-216 | 12-11 | self | hud | - | 10m | day text over pale sky | soft edge still reads as a grey glow; the 4.5 bar needs about 67% dark within 3 px, lighter than GTA VI's shadow is blocked by dim text and dim star greys | P2-1142 |
 | R-217 | 12-11 | self | hud | - | 10m | Saved note | SAVED / MISSION DONE draws over the KM/H unit in M01_end, day and night | P2-1142 |
-| R-218 | 12-11 | self | hud | - | 10m | tracker entry | timer 11:00 drawn over the goal line while the tracker is still coming in (day M01_pickup, class of R-190) | P2-1142 |
 | R-219 | 12-11 | self | hud | - | 3m | ammo numerals | slightly chunkier and brighter than the reference stencil numbers | P2-1142 |
 | R-220 | 12-11 | self | hud | - | 3m | minimap night | a bit darker and less violet than the reference | P2-1142 |
 | R-221 | 12-11 | self | wall_railing | - | 3m | colour | rail reads pale grey-tan and matte, photo is darker brushed steel | P2-867 |
@@ -298,13 +295,11 @@ None: no system has 2 open rows of one class.
 | R-227 | 12-11 | self | cc_median_fence | - | 10m | old row | old code fence now also draws with the screen shader at 0.55 cover | P2-867 |
 | R-228 | 12-11 | self | world/lanes | - | car | CP east (1286, -1241) | car lanes dead-end about 590 m short of ITO, so COP1 ends there (gp_flee_cop1) | P2-1143 |
 | R-229 | 12-11 | self | world/props | - | car | (232, -1754) | trees stand in the carriageway and stop every car | P2-1143 |
-| R-230 | 12-11 | self | hud | - | 10m | COP1 | no marker on the stolen car; at 112 m it is hard to pick out | P2-1143 |
 | R-231 | 12-11 | self | missions/chaser | - | perf | flee | route plus reach walk spikes to 25 ms every 4 s at load 10; p95 frame 17 to 20 ms on gp_flee_lost | P2-1143 |
 | R-232 | 12-11 | self | traffic | - | check | space ring a.hold_u and hold_at (traffic_space_ring.gd) | route metres kept on the ring record (a.hold_u, hold_at) go stale after Space.release restarts a body's route metres; read them with based like traffic_shift.gd x_of, with a made test | P2-1155 |
 | R-233 | 12-11 | self | verify | - | check | traffic_ring_frame_space shot b | the frame scenario's shot b camera sits inside a vehicle shell, so the shot shows the inside of a body, not the junction | P2-1155 |
 | R-234 | 12-11 | self | gps | - | 10m | chase camera | the first chevrons past the auto are 2 to 5 px tall at the roof line; the marker and pin carry the way | P2-1149 |
 | R-235 | 12-11 | self | world/lanes | - | check | cp_auto_stand | GPS reach from s4032.3:1 ends after 39 pieces, so M02 gets an interim 7.5 m route with no ribbon (M02_goal) | P2-1149 |
-| R-236 | 12-11 | self | hud | - | 10m | PSG0 seated | the goal line still says Pick up one beat after boarding | P2-1149 |
 | R-237 | 12-11 | self | props | - | 10m | K4 window stack | repaint patches on the cream block are faint at 10 m | P2-968 |
 | R-238 | 12-11 | self | props | - | check | K4 balcony texel | 238 px/m against a 230 pass line, any further item pushes it under | P2-968 |
 | R-239 | 12-11 | self | props | - | 10m | K4 balcony stack | two neighbours can pick the same green paint | P2-968 |
@@ -376,8 +371,16 @@ None: no system has 2 open rows of one class.
 | R-305 | 12-11 | self | film beat map | - | check | Griphop, Lotus | no drop found; Griphop comes back hard at about 42 s and 170 s | P2-493 |
 | R-306 | 12-11 | self | film beat map | - | check | sections | the drop section runs to the next energy change; loud parts are not split by phrase | P2-493 |
 | R-307 | 12-11 | self | film beat map | - | check | tempo | 3:4 ambiguous tracks read right only with the sidecar bpm hint (Hitman 100 or 75, Dark Fog 144 or 72) | P2-493 |
+| R-308 | 12-11 | self | streaming | - | perf | worker | the ground caster build adds about 5 ms per dense tile on the worker; may push the CP teleport closer to its 2 s line (judge in window) | P2-1190 |
+| R-309 | 12-11 | self | streaming | - | perf | boot | first attach on a cold start went from about 99 to 128-187 ms for ground_roads and 11 to 20-90 ms for plot_dress (boot and teleports only) | P2-1190 |
+| R-310 | 12-11 | self | streaming | - | check | stream_teleport CP | the smoke's CP teleport runs 1.95 to 3.5 s at load 7 to 14 (1.4 s alone); load flake in check:merge, also seen on main before this change | P2-1190 |
+| R-311 | 12-11 | self | hud | - | 10m | gp_flee_30m | the pin's diamond sits on the marker's own diamond over the car: two diamonds at 30 m | P2-1159 |
+| R-312 | 12-11 | self | hud | - | 10m | gp_flee_110m in a bend | at about 100 m the car hides behind walls near the right edge; only the pin marks it | P2-1159 |
+| R-313 | 12-11 | self | hud | - | 10m | tracker on a new goal | the tracker fades out showing the new goal, then the banner shows the same goal: it reads twice | P2-1159 |
+| R-314 | 12-11 | self | hud | - | 10m | stolen car | no GPS route or ribbon to a moving car, only the blip, pin and compass mark | P2-1159 |
+| R-315 | 12-11 | self | missions | - | check | gp_passenger_ride PSG1 | fails at ride 0: the fare boards, the same on main's code | P2-1159 |
 
-## Closed rows (38)
+## Closed rows (43)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From | Closed |
 |---|---|---|---|---|---|---|---|---|---|
@@ -405,6 +408,8 @@ None: no system has 2 open rows of one class.
 | R-104 | 12-10 | self | hud | - | check | gp_compass | giver marker on the strip is not bearing-checked: no giver was in range while DRV0 ran | P2-1101 | 12-10 by P2-1121: gp_compass shots: no strip, kit look; giver bearing within 0.001 degrees |
 | R-128 | 12-10 | self | missions | - | 10m | CHS0 at CP | dark car capped at 35 km/h, margin small (57.6 of 60 s); M02 should tune the cap | P2-1075 | 12-11 by P2-1149: fixed and shown in M01/M02 milestones and gp_mission_frame |
 | R-135 | 12-10 | self | traffic | - | check | CP opposite-way side pairs s2468.2/.3, jn249782331 | still whole-stretch; 2 loops in one mid-task soak, none in the final | P2-1111 | 12-10 by P2-1129: Quick soak, space on, 3 seeds x 60 s: CP, ITO and frame 0 overlaps, 0 loops standing, 0 dead locks, 0 no-blocker (ticks 2.80 / 4.54 / 6.36 ms at load 3.0 to 3.7) |
+| R-139 | 12-10 | self | hud | - | 10m | tracker | keeps the old goal and its frozen station timer after the banner shows the next goal (M01_pahadi shows 5:54) | P2-1076 | 12-11 by P2-1159 |
+| R-141 | 12-10 | self | hud | - | 10m | M01_goal | start card overlaps the subtitle box at bottom centre | P2-1076 | 12-11 by P2-1159 |
 | R-143 | 12-10 | self | missions | - | car | Pahadi drop | drop point on Janpath lane centre, the nervous man gets out mid-road | P2-1076 | 12-11 by P2-1149: fixed and shown in M01/M02 milestones and gp_mission_frame |
 | R-151 | 12-10 | self | hud | - | 10m | wanted corner | dim stars faint over bright foliage by day | P2-1116 | 12-11 by P2-1142: contrast test over six grounds passes; sheets read |
 | R-157 | 12-10 | self | hud | - | 10m | world prompt | the halo contrast of the words over a pale yellow roof is 2.6, below the 6.5 over dark ground | P2-1118 | 12-11 by P2-1142: contrast test over six grounds passes; sheets read |
@@ -419,6 +424,9 @@ None: no system has 2 open rows of one class.
 | R-200 | 12-11 | self | missions | - | 10m | M02 jeep cameo | the jeep shows no driver (people are not drawn in vehicles) and is a white MPV with no police marks, so Meera is not seen where the story meets her | P2-1077 | 12-11 by P2-1152: Meera seated at the wheel with cap, epaulettes and badges; the car has a light bar and POLICE marks; a blind reader named her a woman police officer |
 | R-201 | 12-11 | self | missions | - | check | M02.js | the M02_chase rear shot is never taken (the dark car never comes within 45 m in sight after 30 m driven) | P2-1077 | 12-11 by P2-1149: fixed and shown in M01/M02 milestones and gp_mission_frame |
 | R-202 | 12-11 | self | missions | - | car | M02 jeep | the jeep comes in from behind the auto, not out of a real side road | P2-1077 | 12-11 by P2-1152: the jeep enters from side arm s476.1:1 at jn10248656815, about 399 m ahead, in both M02 routes |
+| R-218 | 12-11 | self | hud | - | 10m | tracker entry | timer 11:00 drawn over the goal line while the tracker is still coming in (day M01_pickup, class of R-190) | P2-1142 | 12-11 by P2-1159 |
+| R-230 | 12-11 | self | hud | - | 10m | COP1 | no marker on the stolen car; at 112 m it is hard to pick out | P2-1143 | 12-11 by P2-1159 |
+| R-236 | 12-11 | self | hud | - | 10m | PSG0 seated | the goal line still says Pick up one beat after boarding | P2-1149 | 12-11 by P2-1159 |
 
 ## Notes
 

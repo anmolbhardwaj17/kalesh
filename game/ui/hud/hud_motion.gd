@@ -15,6 +15,10 @@
 ## compass, both shown) -> all (every group with something to show, shown) -> vital (only the vitals on a hit) -> back
 ## to dynamic. A group set Off stays off, and the subtitles (a text setting, not a HUD group) never change with it.
 ## Every change goes through the same enter and exit moves, so nothing pops.
+## P2-1159 (R-218, class of R-190): the room rule. A group stacked over another in its corner holds its whole place
+## (room 1) from the first step it draws until it is gone, and only then gives the place back, eased over ROOM_S; a
+## group that comes in takes its room at once. The groups under it never ride up into a group that is still coming in
+## or fading out (the stacks of hud_text.gd top_left() and hud_wanted.gd top_right() read room(), not alpha()).
 extends RefCounted
 
 const ENTER_S := 0.2
@@ -24,6 +28,8 @@ const SLIDE_PX := 14.0
 const QUEUE_S := 0.4
 const CALM_S := 8.0
 const POP := 0.5
+## The time constant (s) a gone group's room eases back over (P2-1159).
+const ROOM_S := 0.06
 const LAYOUTS: Array[String] = ["dynamic", "minimal", "all", "vital"]
 const LAYOUT_FREE: Array[String] = ["subtitles"]
 const MINIMAL: Array[String] = ["minimap", "compass"]
@@ -84,6 +90,8 @@ class Group:
 	var pops := 0
 	var max_step := 0.0
 	var moves := 0
+	## The share of its stack place it holds (room_step()).
+	var room := 0.0
 
 	func moving() -> bool:
 		return phase == "enter" or phase == "exit" or phase == "wake"
@@ -317,6 +325,7 @@ func _advance(g: Group, dt: float) -> void:
 				g.phase = "hidden"
 				g.alpha = 0.0
 				g.slide = 0.0
+	g.room = room_step(g.room, g.alpha > 0.0, dt)
 	var d := absf(g.alpha - a0)
 	g.max_step = maxf(g.max_step, d)
 	max_step = maxf(max_step, d)
@@ -328,6 +337,21 @@ func _advance(g: Group, dt: float) -> void:
 func alpha(n: String) -> float:
 	var g: Group = groups.get(n)
 	return g.alpha if g != null else 0.0
+
+
+## The room rule (P2-1159): the share (0 to 1) of its stack place a group holds after a step of dt s. Drawn: all of it
+## at once. Gone: eased back toward 0 (time constant ROOM_S), 0 under a hundredth. Pure.
+static func room_step(prev: float, drawn_now: bool, dt: float) -> float:
+	if drawn_now:
+		return 1.0
+	var r := prev * exp(-maxf(0.0, dt) / ROOM_S)
+	return r if r >= 0.01 else 0.0
+
+
+## The share of its stack place a group holds now (room_step()): 1 while it draws, eased to 0 after it is gone.
+func room(n: String) -> float:
+	var g: Group = groups.get(n)
+	return g.room if g != null else 0.0
 
 
 ## True while the group draws (shown or fading).
@@ -374,5 +398,5 @@ func info() -> Dictionary:
 		var g: Group = groups[n]
 		out[n] = {"corner": g.corner, "mode": mode_of(n), "want": g.want, "phase": g.phase, "alpha": snappedf(g.alpha, 0.001),
 			"slide": snappedf(offset(n).length(), 0.01), "calmS": snappedf(g.calm_t, 0.01), "pops": g.pops,
-			"maxStep": snappedf(g.max_step, 0.001), "moves": g.moves}
+			"maxStep": snappedf(g.max_step, 0.001), "moves": g.moves, "room": snappedf(g.room, 0.001)}
 	return out
