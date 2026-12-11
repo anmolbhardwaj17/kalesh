@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-11T14:49:34.754Z",
+  "updated": "2026-12-11T14:49:38.459Z",
   "phases": [
     {
       "id": "P0",
@@ -21614,14 +21614,12 @@
     {
       "id": "P2-499",
       "phase": "P2X",
-      "title": "Reel critic agent with an exam on the rejected reels",
-      "desc": "Reel lane task (lane reel, .worktrees/reel). Replan RP-109. Replaces P2-178 (skipped 19 Nov). Pillar: 2 Filmi, never cheap. Audit R6 and R25: makers never score. .claude/agents/reel-critic.md: a separate agent (Opus) that sees only the cut, a frame strip at 10 fps per shot plus every cut (so it judges motion, not stills), the brief, the preflight numbers, the owner's never list and rejection table, and the reference board; never the plan, the edit file or any maker's notes. It writes pass or fail with reasons against the owner's words to harness/reels/<id>/critic.json. Packet script harness/cine/critic_packet.mjs. Exam: the four rejected cuts must fail for the owner's reasons before its verdict counts; the exam is saved with the sha256 of its inputs and rerun when reel-critic.md changes.",
+      "title": "Critic: the packet, the agent file and its exam on real cuts",
+      "desc": "Film lane task (lane reel, worktree .worktrees/reel). Parked in P2X until the owner OKs harness/design/VIDEO_ENGINE_PLAN.md; read that plan first, section 'The bar, and the checks'. Replan RP-199 (this ticket was rewritten; its id is kept because rule rows of harness/data/rules.json or later tickets point at it). Pillar: 2 Filmi, never cheap (one film toolset for marketing pieces, cutscene previs and mission intros). cutroom/agents/critic.md (model opus), synced to .claude/agents/cutroom-critic.md: a separate agent that never sees the plan, the edit file or any maker notes, and never passes a piece because the makers tried. cutroom/src/packet.mjs builds what it sees: the frame strip (10 fps per shot plus a frame each side of every cut), the timeline view (waveform, beat grid, cuts, text events and sound cues on one time axis, so rhythm is visible), the listen sheet of the final mix, the preflight numbers, the brief, the format row, the house never list, and 3 references of the same format from the reference board. It answers the nine points of the plan section \"What makes a piece land\" (music first, hook, one idea, contrast, camera craft, life, sound, finish, the end) with a time or frame on every fault, then pass or fail, in critic.json. Its notes go to the showrunner, who writes the fix list. Exam: the four rejected cuts of harness/film/calibration/ must fail for the owner reasons before its verdict counts; the exam is saved with the sha256 of its inputs and rerun when critic.md changes. Files: the film lane edits only cutroom/, harness/film/, game/cine, game/data/cine, game/debug/reel_*.gd and the crew agent files; shared files (project.godot, scenarios.json, GAME_HOOKS.md, ARCHITECTURE.md, READ_MAP.md, package.json, the merge check area list) take small appends only; it never edits game/world, game/render, game/ai, game/vehicles, game/missions, game/ui or game/core/save.gd.",
       "accept": [
-        "The packet unit test shows only allowed inputs: 0 files from plan.json, edit.json or maker notes",
-        "Exam: 4 of 4 rejected cuts fail, each with a reason matching the owner's words; saved with the input hashes",
-        "The critic's verdict on the first reel draft is saved in harness/reels/<id>/critic.json",
-        "docs/ARCHITECTURE.md and the READ_MAP area say what was added, and a one-line gotcha is in harness/state/knowledge/<area>.md",
-        "The command has a --help line or a usage line in its header, and a wrong flag prints it and exits non-zero"
+        "The packet test shows only allowed inputs: 0 files from plan.json, edit.json or maker notes",
+        "Exam: 4 of 4 rejected cuts fail, each with a reason matching the owner words; saved with the input hashes",
+        "The verdict on the piece 1 draft is saved in the piece folder with a time or frame on every fault, and the timeline view is read"
       ],
       "deps": [
         "P2-496",
