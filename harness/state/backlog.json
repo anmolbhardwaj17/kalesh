@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-11T01:11:04.846Z",
+  "updated": "2026-12-11T01:11:08.455Z",
   "phases": [
     {
       "id": "P0",
@@ -40850,7 +40850,7 @@
       "id": "P2-1146",
       "phase": "P2",
       "title": "Fighter brain core as pure logic: enemy states and the attack token pool for thugs, foot cops and civilians",
-      "desc": "Gameplay lane (harness/design/GAMEPLAY_TRACK.md). Worktree .worktrees/lane2, a new branch from an up to date main. Part 3 of the combat core (replaces the last part of P3-019). game/combat/fighter_brain.gd, a pure module on the combat core (game/combat/combat_core.gd, game/data/combat.json). Enemy kinds of the slice: melee thug, pistol thug, foot cop, police driver on foot, civilian. States idle, alert, approach, circle, attack, staggered, down, flee, surrender. An attack token pool lets at most 2 enemies attack at once while the others circle, so fights stay fair and read like a film (M04's three thugs). The pistol thug keeps 8 to 20 m, fires in bursts with a miss chance by distance and never fires when the caller's line check shows a civilian in the way (M03's standoff). The foot cop arrests and uses the lathi at wanted 1 and 2, the pistol only at level 3 or when shot at. Civilians flee or cower and never fight back. Same seed, same result. Tests in game/tests/test_fighter_brain.gd, headless. Pure logic, no game window. Pillar: Filmi, never cheap.",
+      "desc": "Gameplay lane (harness/design/GAMEPLAY_TRACK.md). Worktree .worktrees/lane2, a new branch from an up to date main. Part 3 of the combat core (replaces the last part of P3-019). game/combat/fighter_brain.gd, a pure module on the combat core (game/combat/combat_core.gd, game/data/combat.json). Enemy kinds of the slice: melee thug, pistol thug, foot cop, police driver on foot, civilian. States idle, alert, approach, circle, attack, staggered, down, flee, surrender. An attack token pool lets at most 2 enemies attack at once while the others circle, so fights stay fair and read like a film (M04's three thugs). The pistol thug keeps 8 to 20 m, fires in bursts with a miss chance by distance and never fires when the caller's line check shows a civilian in the way (M03's standoff). The foot cop arrests and uses the lathi at wanted 1 and 2, the pistol only at level 3 or when shot at. Civilians flee or cower and never fight back. Same seed, same result. Tests in game/tests/test_fighter_brain.gd, headless. Pure logic, no game window. Pillar: Filmi, never cheap. Pure logic: no scene is needed here. The scenario line is met by naming the first in-play task that drives this module with real inputs (melee P3-029, pistol P3-030, wanted in the city P3-031) in the report; the headless tests are the proof for this task.",
       "accept": [
         "With 4 melee thugs, never more than 2 are in the attack state in any tick of a seeded 60 s fight; the same seed gives the same event list",
         "The pistol thug stays 8 to 20 m away when free and fires 0 shots while the line check reports a civilian in the way",
