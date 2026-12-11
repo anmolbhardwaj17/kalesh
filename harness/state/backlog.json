@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-11T15:03:11.081Z",
+  "updated": "2026-12-11T15:03:14.648Z",
   "phases": [
     {
       "id": "P0",
@@ -21432,7 +21432,7 @@
     },
     {
       "id": "P2-492",
-      "phase": "P2X",
+      "phase": "P2",
       "title": "Kalesh style pack: text styles, the wordmark end card, safe areas",
       "desc": "Film lane task (lane reel, worktree .worktrees/reel). Parked in P2X until the owner OKs harness/design/VIDEO_ENGINE_PLAN.md; read that plan first, section 'One package, Kalesh as the first client'. Replan RP-199 (this ticket was rewritten; its id is kept because rule rows of harness/data/rules.json or later tickets point at it). Pillar: 2 Filmi, never cheap (one film toolset for marketing pieces, cutscene previs and mission intros); the in-game title and subtitle layers of P3-003 read the same file later. The Kalesh data that the overlay renderer reads. game/data/cine/text_styles.json is the one source: the location title (top right, right aligned, appears whole; line 1 Geist SemiBold 30 px, lines 2 and 3 at 26 px, right edge x 990, top y 270 on 1080x1920), the subtitle (Geist Medium 34 px, white or yellow, a plain translucent square box, bottom edge above y 1440), the hook line, the wide shape equivalents, and the safe rectangles (1080x1920: clear the top 230 px, the bottom 480 px and the right 140 px from y 900 down; the cover middle 1080x1440). harness/film/style/pack.json points at it, at the fonts (harness/assets/fonts), the sound map (the nine sfx_reel_* files in public/assets/audio/sfx), the looks and the music folder. End card: the owner wordmark as uploaded (public/assets/keyart/keyart_kalesh_wordmark.webp) on a clean dark field for 1.2 s, keyed tight; a request card (node harness/bin/assets.mjs) asks for a wordmark on pure black and is never waited for. KALESH is never typed in a font. No shadow, no box behind a title, no dark patch (the never list of harness/design/REELS.md). Files: the film lane edits only cutroom/, harness/film/, game/cine, game/data/cine, game/debug/reel_*.gd and the crew agent files; shared files (project.godot, scenarios.json, GAME_HOOKS.md, ARCHITECTURE.md, READ_MAP.md, package.json, the merge check area list) take small appends only; it never edits game/world, game/render, game/ai, game/vehicles, game/missions, game/ui or game/core/save.gd.",
       "accept": [
