@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-11T22:16:16.028Z",
+  "updated": "2026-12-11T22:29:31.183Z",
   "phases": [
     {
       "id": "P0",
@@ -42404,7 +42404,7 @@
       "agent": "builder",
       "priority": 3,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-12-11T14:48:45.383Z",
@@ -42412,7 +42412,10 @@
       "lane": "reel",
       "look": false,
       "order": 90,
-      "started": "2026-12-11T22:01:41.299Z"
+      "started": "2026-12-11T22:01:41.299Z",
+      "done": "2026-12-11T22:29:31.150Z",
+      "summary": "cutroom finish <piece>: a look file (exposure, contrast, saturation, temperature, tint, lift, gamma, gain, optional 3D LUT, grain, vignette, letterbox) plus per-clip trims in grade.json, applied with ffmpeg on the conformed master; no default look; before and after sheet of 6 split frames. LUT maths moved from harness/cine/grade.mjs; Kalesh clean and crime looks in harness/film/style/looks/. Grey ramp: worst 0.70 of 255 off on 5 patches; letterbox 2.39 on 1080p gives 138 px bars; grain 0 leaves 144/144 frames identical; sheets read. 206 cutroom tests. check:merge OK 9d20bbdc6.",
+      "commit": "9d20bbdc6"
     },
     {
       "id": "P2X-008",
