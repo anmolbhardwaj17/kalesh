@@ -1,0 +1,7 @@
+{
+  "_doc": "P2-1150. The front seats of the delivered car models, by model id: the H-point (hip joint) of a seated adult in the vehicle's Lean frame (origin on the ground under the middle, -Z forward, +X right, up +Y, metres). driver on the right (right hand drive), front on the left; wheel the steering wheel's centre (a driver's hands go to its near rim). Measured from each model's mesh (a side profile of the driver's half: the cushion, the seat back, the wheel ring). Read by game/vehicles/car_seats.gd; a model without a row takes car_seats.gd estimate().",
+  "models": {
+    "model_veh_ertiga": {"driver": [0.37, 0.68, -0.02], "front": [-0.37, 0.68, -0.02], "wheel": [0.37, 0.98, -0.7]},
+    "model_veh_innova": {"driver": [0.38, 0.74, -0.05], "front": [-0.38, 0.74, -0.05], "wheel": [0.38, 0.96, -0.75]}
+  }
+}
