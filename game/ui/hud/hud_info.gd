@@ -69,6 +69,8 @@ static func info(h: CanvasLayer) -> Dictionary:
 		"inCentreThird": in_centre_third(h),
 		# P2-1125: the drawn groups and the mission cards that draw over each other ([{a, b, px}], 0 wanted)
 		"overlaps": Model.overlaps(drawn_rects(h)),
+		# P2-1159: the text boxes drawn now that draw over each other, inside a group too ([{a, b, px}], 0 wanted)
+		"textOverlaps": Model.overlaps(text_boxes(h)),
 		"bottom": {"base": snappedf(h.base_y, 0.1), "feetY": snappedf(h.feet_y, 0.1), "foot": h.mode == "foot"},
 		# P2-1124: panels and font families of every text group (hud_text.gd look())
 		"look": Text.look(h),
@@ -126,16 +128,65 @@ static func group_rects(h: CanvasLayer) -> Dictionary:
 
 ## hud('layout') (P2-1125): the lean read a play script samples 4 times a second: {visible, mode, screen, prompt (where
 ## the prompt stands: object, fallback or ""), visibleGroups, rects ({name: [x, y, w, h]} of drawn_rects), overlaps,
-## inCentreThird}.
+## inCentreThird, texts ({name: [x, y, w, h]} of text_boxes), textOverlaps (P2-1159)}.
 static func layout(h: CanvasLayer) -> Dictionary:
 	var drawn := drawn_rects(h)
+	var texts := text_boxes(h)
 	var rects := {}
 	for n: String in drawn:
 		rects[n] = _rect_arr(drawn[n])
 	var shown: bool = h.visible and h._root.visible
 	return {"visible": shown, "mode": h.mode, "screen": [h.screen.x, h.screen.y], "prompt": h.prompt_at,
 		"visibleGroups": visible_names(h) if shown else [], "rects": rects, "overlaps": Model.overlaps(drawn),
-		"inCentreThird": in_centre_third(h) if shown else []}
+		"inCentreThird": in_centre_third(h) if shown else [], "texts": _rects_arr(texts), "textOverlaps": Model.overlaps(texts)}
+
+
+## The text boxes drawn now by name (P2-1159, R-141, R-218): each word line of the HUD's text groups (the tracker's
+## title and goal, the timer, the banner's title and goal, the vitals label, the money, the speed), the caption
+## (subtitles) and the mission start card, each while it draws (visible, alpha above 0.01 along its parents, words in
+## it). Unlike drawn_rects (one rect a group) the lines of one group count apart, so a timer over its own tracker's
+## goal line is an overlap.
+static func text_boxes(h: CanvasLayer) -> Dictionary:
+	var out := {}
+	if h.visible and h._root.visible:
+		var lines := {"trackerTitle": h._tracker_title, "trackerGoal": h._tracker_goal, "timer": h._timer_label,
+			"bannerTitle": h._banner_title, "bannerGoal": h._banner_goal, "vitals": h._vitals_label, "money": h._money_label,
+			"speed": h._speed}
+		for n: String in lines:
+			var c: Control = lines[n]
+			var words: String = (c as Label).text if c is Label else "x"
+			if c.is_visible_in_tree() and words.strip_edges() != "" and _alpha_of(c) > 0.01:
+				var r := c.get_global_rect()
+				if r.has_area():
+					out[n] = r
+		var subs: Node = h.get_node_or_null("/root/Subtitles")
+		var sr: Rect2 = subs.rect() if subs != null and subs.has_method("rect") else Rect2()
+		var sbox: Variant = subs.get("_box") if subs != null else null
+		if sr.has_area() and (not (sbox is CanvasItem) or _alpha_of(sbox) > 0.01):
+			out["subtitles"] = sr
+	var cards: Node = h.get_node_or_null("/root/Cards")
+	if cards != null and cards.has_method("start_rect"):
+		var s: Variant = cards.start_rect()
+		if s is Rect2 and (s as Rect2).has_area():
+			out["startCard"] = s
+	return out
+
+
+## The alpha a control draws with: its modulate and self_modulate times every parent CanvasItem's modulate.
+static func _alpha_of(c: CanvasItem) -> float:
+	var a := c.self_modulate.a
+	var n: Node = c
+	while n is CanvasItem:
+		a *= (n as CanvasItem).modulate.a
+		n = n.get_parent()
+	return a
+
+
+static func _rects_arr(named: Dictionary) -> Dictionary:
+	var out := {}
+	for n: String in named:
+		out[n] = _rect_arr(named[n])
+	return out
 
 
 ## The screen rects drawn now by name (P2-1125): every visible group while the HUD shows (its rect, empty slots left

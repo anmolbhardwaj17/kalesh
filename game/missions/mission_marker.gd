@@ -6,7 +6,14 @@
 ## night; the HUD's world pin (game/ui/hud/world_pin.gd) carries it on screen from far away. Grounded with the city's
 ## ground query (group world_stream ground_at) for a while after it is made (the tile may come later); animates on
 ## the sim clock (a held sim holds it). Made by mission_runner.gd; in the group "mission_owned".
+## P2-1159 (R-230): a mission target actor carries the marker as a place does. An objective whose kind targets an actor
+## (ACTOR_KINDS: tail) and has no marker place gets a follow marker (follow_body()): the floating diamond only (no ground
+## ring and wall: they would sweep the road under a moving car), over the actor's body, moved to it every frame; at()
+## is its place for the compass, the minimap and the world pin (null until the body stands).
 extends Node3D
+
+## The objective kinds whose target is a mission actor, not a place (the actor carries the marker).
+const ACTOR_KINDS: Array[String] = ["tail"]
 
 const COLOUR := Color("#ffb224")
 const RING_BAND_M := 0.3
@@ -25,6 +32,11 @@ var _tries := 0
 var _diamond: MeshInstance3D
 var _ring_mat: StandardMaterial3D
 var _connected := false
+## The follow marker's source: a Callable answering the actor's body (a Node3D) or null (P2-1159); unset for a place.
+var follow := Callable()
+## The body it follows now, and whether it has stood on one yet.
+var body: Node3D = null
+var attached := false
 
 
 ## r: the objective's radius (m).
@@ -36,8 +48,43 @@ func setup(r: float) -> void:
 	radius = ring_radius(r)
 
 
+## Makes this a follow marker on an actor (P2-1159): `source` answers the actor's body (Node3D) or null; asked again
+## whenever the body is gone (a retry respawns the actor). Call it before the marker enters the tree (its _ready then
+## builds the diamond only).
+func follow_body(source: Callable) -> void:
+	follow = source
+	grounded = true
+	_attach()
+
+
+## Where the marker stands (world metres): its place, the followed body, or null while a follow marker has no body yet.
+func at() -> Variant:
+	if follow.is_valid() and not attached:
+		return null
+	return global_position
+
+
+func _process(_delta: float) -> void:
+	if follow.is_valid():
+		_attach()
+
+
+## Onto the followed body (asked again from the source while there is none).
+func _attach() -> void:
+	if body == null or not is_instance_valid(body) or body.is_queued_for_deletion():
+		var b: Variant = follow.call()
+		body = b if b is Node3D and is_instance_valid(b) else null
+	if body != null and body.is_inside_tree() and is_inside_tree():
+		global_position = body.global_position
+		attached = true
+
+
 func _ready() -> void:
 	_ring_mat = _material()
+	if follow.is_valid():
+		_ready_diamond()
+		_attach()
+		return
 	var ring := MeshInstance3D.new()
 	ring.name = "Ring"
 	ring.mesh = _ring_mesh(radius, RING_BAND_M)
@@ -50,6 +97,10 @@ func _ready() -> void:
 	wall.material_override = _material()
 	wall.position.y = 0.05
 	add_child(wall)
+	_ready_diamond()
+
+
+func _ready_diamond() -> void:
 	_diamond = MeshInstance3D.new()
 	_diamond.name = "Diamond"
 	_diamond.mesh = _diamond_mesh(DIAMOND_HALF.x, DIAMOND_HALF.y)
@@ -93,7 +144,8 @@ func _ground() -> void:
 
 
 func info() -> Dictionary:
-	return {"radius": radius, "grounded": grounded, "at": [snappedf(global_position.x, 0.01), snappedf(global_position.y, 0.01), snappedf(global_position.z, 0.01)],
+	return {"radius": radius, "grounded": grounded, "follow": follow.is_valid(), "attached": attached,
+		"body": str(body.name) if body != null and is_instance_valid(body) else "", "at": [snappedf(global_position.x, 0.01), snappedf(global_position.y, 0.01), snappedf(global_position.z, 0.01)],
 		"diamondY": snappedf(_diamond.position.y if _diamond != null else DIAMOND_Y, 0.01)}
 
 

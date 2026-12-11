@@ -5,7 +5,10 @@
 // routes. The patrol car follows the car's trail (the points the car drove, read from state() the way a player reads the
 // car ahead) by steer and throttle through debug.input: pure pursuit on the trail, a speed that holds a gap behind it.
 // params.part:
-//   cop1  keeps up (about 28 m back): shot gp_flee_30m (the chase camera with the car 25 to 35 m ahead), on to the
+//   cop1  (P2-1159, R-230) the first moment the car is about 110 m ahead (it pulls away in the bends), the chase
+//         camera shot gp_flee_110m (when it has not by 50 s, the patrol car hangs back once for it): the stolen car carries the mission marker (the follow marker's diamond over it,
+//         the HUD's world pin on it, the minimap blip and the compass objective disc at its place). It keeps up
+//         (about 28 m back): shot gp_flee_30m (the chase camera with the car 25 to 35 m ahead), on to the
 //         drill's place: chaser:arrived, the tail is done, mission:done (the pass), shots gp_flee_arrived, gp_flee_pass.
 //   lost  keeps up for 12 s, then falls back at half the car's speed: shot gp_flee_120m (the chase camera with the car
 //         112 to 130 m ahead, in sight when a corner does not hide it), then past 140 m stops: chaser:away and mission:fail fail_cop_away ('He got away') on the fail card (shot gp_flee_away);
@@ -132,6 +135,35 @@ const samples = [];
 let lastS = -1;
 let shot30 = null;
 let shot120 = null;
+let shot110 = null;
+let tries110 = 0;
+// the mission marker on the stolen car (P2-1159, R-230): the world marker, the pin, the minimap and the compass
+async function markerRead(c) {
+  const h = await D.hud('info');
+  const f = await D.mission('frame', 2);
+  const mm = h.elements.minimap.value;
+  const objs = (h.elements.compass.value.markers || []).filter((m) => m.kind === 'objective');
+  const mk = ms().marker;
+  const look = ms().markerLook;
+  const r = {
+    distM: c.distM, los: c.los,
+    marker: mk, offCarM: mk && c.pos ? +Math.hypot(mk[0] - c.pos[0], mk[1] - c.pos[2]).toFixed(2) : null,
+    look: look && { follow: look.follow, attached: look.attached, body: look.body },
+    world: f.marker && { inView: f.marker.inView, onScreen: f.marker.onScreen, rect: f.marker.rect },
+    pin: f.pin && { shown: f.pin.shown, mode: f.pin.mode, at: f.pin.at, text: f.pin.text },
+    minimap: { visible: h.elements.minimap.visible, target: mm.target, blip: mm.blip, leftM: mm.leftM },
+    compass: { visible: h.elements.compass.visible, objective: objs.map((m) => ({ relDeg: m.relDeg, distText: m.distText, target: m.target })) },
+  };
+  const why = [];
+  if (!(r.look && r.look.follow && r.look.attached)) why.push(`no follow marker on the car (${JSON.stringify(r.look)})`);
+  if (!(r.offCarM != null && r.offCarM < 3)) why.push(`the marker is ${r.offCarM} m off the car`);
+  if (!(r.world && r.world.inView)) why.push(`the world marker's diamond is not in view (${JSON.stringify(r.world)})`);
+  if (!(r.pin && r.pin.shown)) why.push(`no world pin (${JSON.stringify(r.pin)})`);
+  if (!(r.minimap.visible && r.minimap.target === 'objective' && r.minimap.blip)) why.push(`no objective blip on the minimap (${JSON.stringify(r.minimap)})`);
+  if (!(r.compass.visible && objs.length === 1)) why.push(`no objective disc on the compass (${JSON.stringify(r.compass)})`);
+  r.problems = why;
+  return r;
+}
 let last = null;
 let stuckT = 0;
 let lastT = null;
@@ -146,6 +178,8 @@ for (;;) {
   if (t > budget) { problems.push(`${part}: ${budget} s of sim and the chase did not end (${JSON.stringify(brief(last))})`); break; }
   let gapM = 28;
   let vcap = VMAX;
+  // cop1: when the car has not pulled 105 m ahead by itself in 50 s, the patrol car hangs back once for the 110 m shot
+  if (part === 'cop1' && !shot110 && t > 50 && t < 110) gapM = 118;
   if (part === 'lost' && t > 12) {
     if (slowAt === null) slowAt = t;
     // fall back: on behind it at half its speed, and past 140 m the patrol car stops
@@ -169,6 +203,18 @@ for (;;) {
     shot30 = { t: +t.toFixed(1), distM: c.distM, speed: c.speed, carSpeed: d.speed };
     await S.shot('gp_flee_30m');
   }
+  // the 110 m shot waits for a moment the car is in the chase camera's view (in a bend it is off the screen's edge)
+  if (part === 'cop1' && !shot110 && c && c.distM >= 100 && c.distM <= 125 && c.los && (tries110++ % 10) === 0) {
+    const r = await markerRead(c);
+    if (r.world && r.world.inView) {
+      shot110 = r;
+      shot110.t = +t.toFixed(1);
+      shot110.tries = Math.ceil(tries110 / 10);
+      await S.shot('gp_flee_110m');
+      S.log('marker on the stolen car at about 110 m', shot110);
+      for (const w of shot110.problems) problems.push(`110 m: ${w}`);
+    }
+  }
   // (in sight when it can be: a corner hides it often in these streets)
   if (part === 'lost' && !shot120 && c && ((c.distM >= 112 && c.distM <= 130 && c.los) || c.distM > 130)) {
     shot120 = { t: +t.toFixed(1), distM: c.distM, speed: c.speed, los: c.los };
@@ -182,6 +228,8 @@ out.maxOffM = +maxOff.toFixed(2);
 out.maxGapM = +maxGap.toFixed(1);
 out.shot30 = shot30;
 out.shot120 = shot120;
+out.shot110 = shot110;
+if (part === 'cop1' && !shot110) problems.push('no moment with the stolen car 100 to 125 m ahead in view for the 110 m marker shot');
 out.stuck = stuckInfo;
 out.backs = backs;
 out.chaseS = +(D.clock().t - t0).toFixed(2);
@@ -265,5 +313,5 @@ await stopInputs();
 const perf = await D.perf(1000);
 out.perf = perf && { cpuMs: perf.cpuMs, p95FrameMs: perf.p95FrameMs, avgFps: perf.avgFps, drawCalls: perf.drawCalls };
 S.log('flee result', out);
-const sum = { part, chaseS: out.chaseS, backs, maxGapM: out.maxGapM, maxOffM: out.maxOffM, shot30: out.shot30, shot120: out.shot120, car: out.car, perf: out.perf, done: out.done, failCard: out.failCard, retry: out.retry };
+const sum = { part, shot110: out.shot110, chaseS: out.chaseS, backs, maxGapM: out.maxGapM, maxOffM: out.maxOffM, shot30: out.shot30, shot120: out.shot120, car: out.car, perf: out.perf, done: out.done, failCard: out.failCard, retry: out.retry };
 return problems.length ? S.failed(problems.join('; '), out) : S.ok(sum);

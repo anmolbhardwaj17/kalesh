@@ -173,8 +173,9 @@ static func halo_alpha() -> float:
 
 
 ## The top right stack's tops (px): the wanted slot at the top margin, the weapon card under it, the money under that,
-## the phone cards (notifications) under the money. Each group takes its room only as far as it shows (wanted_a,
-## weapon_a, money_a 0..1, P2-1123: a hidden weapon card leaves no gap between the chips and the money). Nothing sits
+## the phone cards (notifications) under the money. Each group takes its room only as far as it holds it (wanted_a,
+## weapon_a, money_a 0..1: the motion module's room(), P2-1159; P2-1123: a hidden weapon card leaves no gap between the
+## chips and the money). Nothing sits
 ## under the cards, so a card of any length leaves the rest where it is. Pure.
 static func stack(top: float, wanted_h: float, weapon_h: float, money_h: float, money_a: float, gap: float,
 		wanted_a := 1.0, weapon_a := 1.0) -> Dictionary:
@@ -259,7 +260,9 @@ static func top_right(h: CanvasLayer, mx: float, my: float, gap: float) -> void:
 		Text.money(h)
 	var money_h: float = (h._money as Control).size.y
 	var weapon_a: float = h.motion.alpha("weapon")
-	var ys := stack(my, SLOT.y * kk, wp.stack_h * kk, money_h, h.motion.alpha("money"), gap, h.motion.alpha("wanted"), weapon_a)
+	# each group holds its place by the room rule (hud_motion.gd room(), P2-1159), never by its alpha, so the group
+	# under it never rides up into one still coming in or fading out
+	var ys := stack(my, SLOT.y * kk, wp.stack_h * kk, money_h, h.motion.room("money"), gap, h.motion.room("wanted"), h.motion.room("weapon"))
 	h.slots["wanted"] = Rect2(Vector2(sc.x - mx - SLOT.x * kk, float(ys.wanted)), SLOT * kk)
 	# the weapon slot is the card while it shows, a line of no height where it would come in when it does not
 	h.slots["weapon"] = Rect2(Vector2(sc.x - mx - wp.size.x, float(ys.weapon)), Vector2(wp.size.x, wp.stack_h * kk if weapon_a > 0.0 else 0.0))
