@@ -4191,3 +4191,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-11 22:02 refine R-305 added from P2-493 [check] film beat map: no drop found; Griphop comes back hard at about 42 s and 170 s
 - 2026-12-11 22:02 refine R-306 added from P2-493 [check] film beat map: the drop section runs to the next energy change; loud parts are not split by phrase
 - 2026-12-11 22:02 refine R-307 added from P2-493 [check] film beat map: 3:4 ambiguous tracks read right only with the sidecar bpm hint (Hitman 100 or 75, Dark Fog 144 or 72)
+- 2026-12-11 22:03 [P2X-006] start (attempt 1): Assembly: a frame-exact conform of plates from the edit list
