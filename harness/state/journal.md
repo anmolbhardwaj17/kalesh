@@ -4057,3 +4057,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-11 20:20 [P2-507] edited: type tooling (+2 lines)
 - 2026-12-11 20:20 [P2-491] deps now: P2-488, P2X-007, P2X-008, P2-494
 - 2026-12-11 20:20 [P2-492] deps now: P2X-008
+- 2026-12-11 20:20 added 3 tasks: P2-1188, P2-1189, P2-1190
