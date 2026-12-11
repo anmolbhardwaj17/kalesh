@@ -1,0 +1,46 @@
+{
+  "$id": "cutroom/edit",
+  "title": "Edit list",
+  "description": "The editor's cut: clips in timeline order with source in and out frames and the cut type into each clip, plus text events. Cuts are derived from the clips, never typed.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["piece", "fps", "shape", "clips"],
+  "properties": {
+    "piece": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_-]*$" },
+    "stage": { "enum": ["animatic", "cut"] },
+    "fps": { "enum": [24, 25, 30, 50, 60] },
+    "shape": { "type": "string", "pattern": "^[1-9][0-9]{1,4}x[1-9][0-9]{1,4}$" },
+    "cuts": { "x-refuse": "is not allowed: cuts are derived from the clips, never typed" },
+    "clips": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["source", "in", "out", "cut"],
+        "properties": {
+          "source": { "type": "string", "minLength": 1, "description": "A shot id of the plan or a clip file." },
+          "in": { "type": "integer", "minimum": 0, "description": "First source frame." },
+          "out": { "type": "integer", "minimum": 1, "description": "Source frame after the last one (exclusive)." },
+          "cut": { "enum": ["cut", "dissolve", "dip_black", "dip_white", "smash", "match", "whip"], "description": "How this clip comes in." },
+          "cut_frames": { "type": "integer", "minimum": 0, "maximum": 48, "description": "Length of a dissolve, dip or whip." },
+          "note": { "type": "string" }
+        }
+      }
+    },
+    "text": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["text", "at", "out", "style"],
+        "properties": {
+          "text": { "type": "string", "minLength": 1, "maxLength": 42 },
+          "at": { "type": "integer", "minimum": 0, "description": "Timeline frame." },
+          "out": { "type": "integer", "minimum": 1 },
+          "style": { "type": "string", "minLength": 1, "description": "A text style id of the style pack." }
+        }
+      }
+    }
+  }
+}

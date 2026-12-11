@@ -1,0 +1,16 @@
+{
+  "name": "cutroom",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A film toolset run by agents: brief, plan, edit list, sound cue sheet, look and delivery, with one adapter per project for capture.",
+  "type": "module",
+  "bin": { "cutroom": "bin/cutroom.mjs" },
+  "exports": {
+    "./config": "./src/config.mjs",
+    "./adapter": "./src/adapter.mjs",
+    "./schemas": "./src/schemas.mjs"
+  },
+  "engines": { "node": ">=20" },
+  "scripts": { "test": "vitest run" },
+  "devDependencies": { "vitest": "^5.1.0" }
+}

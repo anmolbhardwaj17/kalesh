@@ -1,0 +1,12 @@
+{
+  "piece": "demo01",
+  "fps": 30,
+  "loudness_lufs": -14,
+  "true_peak_db": -1,
+  "cues": [
+    { "id": "music", "kind": "music", "source": "standin_120bpm", "at": 0, "frames": 360, "gain_db": 0 },
+    { "id": "gap", "kind": "silence", "at": 105, "frames": 15 },
+    { "id": "street", "kind": "bed", "source": "street_bed", "at": 105, "frames": 255, "gain_db": -12, "lead": "J", "lead_frames": 15 },
+    { "id": "drop_hit", "kind": "hit", "source": "hit_low", "at": 120, "frames": 20 }
+  ]
+}

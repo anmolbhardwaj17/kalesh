@@ -1,0 +1,10 @@
+{
+  "piece": "demo01",
+  "masters": [
+    { "platform": "shorts", "shape": "1080x1920", "fps": 30, "codec": "h264", "container": "mp4", "loudness_lufs": -14, "max_mb": 100, "file": "demo01_1080x1920.mp4" },
+    { "platform": "wide", "shape": "1920x1080", "fps": 30, "codec": "h264", "container": "mp4", "loudness_lufs": -14, "file": "demo01_1920x1080.mp4" }
+  ],
+  "cover": { "shape": "1080x1920", "file": "demo01_cover.jpg", "frame": 120 },
+  "caption": "Roof to street.",
+  "sync_note": "Stand-in track: not for posting."
+}
