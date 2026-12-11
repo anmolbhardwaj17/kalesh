@@ -57,7 +57,7 @@ import { BakeStop } from '../report/health.ts';
 import type { InvariantResult } from '../report/health.ts';
 import { laneGraph, laneModelFile, laneModelHash, lanesLayer } from '../roads/laneout.ts';
 import { checkEdgeSteps } from '../roads/edgesteps.ts';
-import { checkLaneModel } from '../roads/lanechecks.ts';
+import { checkArmCrossings, checkLaneModel } from '../roads/lanechecks.ts';
 import { buildLaneModel, giveWaySolved } from '../roads/network.ts';
 import type { LaneBuild, LaneModelInput } from '../roads/network.ts';
 import type { OverheadResult } from '../elevation/overhead.ts';
@@ -333,7 +333,8 @@ export async function bakeFrame(args: BakeArgs, opts: FrameBakeOptions, district
       const pilotAlone = buildLaneModel(oneLaneInput(root, city, pilotGraph, united.pilotEdges));
       const seed = pilotAlone.settled;
       alone = { strips: pilotAlone.strips, ...(seed ? { settled: seed } : {}) };
-      const fit = fitJoins(united, (g) => buildLaneModel({ ...oneLaneInput(root, city, g, united.pilotEdges), ...(seed ? { settled: seed } : {}) }));
+      // the paths of one arriving arm never cross (P2-1157) on the frame's junctions; the pilot's own keep their plan
+      const fit = fitJoins(united, (g) => buildLaneModel({ ...oneLaneInput(root, city, g, united.pilotEdges), ...(seed ? { settled: seed } : {}), armOrder: { keep: united.pilotEdges } }));
       one = fit.one;
       for (const m of fit.record.stubs) log(`[joins] the pilot road ${m.stub} at the join ${m.join} is a stub of ${m.lenM} m, shorter than a lane model edge: taken out, the road of the final road map ends on ${m.onto} (${m.arms} roads) at ${m.x}, ${m.z}`);
       for (const m of fit.record.merged) log(`[joins] ${m.kept} and ${m.gone} stood ${m.gapM} m apart: one junction node of ${m.arms} roads at ${m.x}, ${m.z}`);
@@ -350,7 +351,7 @@ export async function bakeFrame(args: BakeArgs, opts: FrameBakeOptions, district
       // the pilot's own lane model (its graph alone, the signed model, built in the repair step): its rounds' settled
       // state seeds the one model, so a pilot road keeps its lanes and only the roads at the joins meet the design's
       if (!alone) throw new Error('the lanes step needs the repair step before it');
-      laneInput = { ...oneLaneInput(root, city, one.graph, one.pilotEdges), ...(alone.settled ? { settled: alone.settled } : {}) };
+      laneInput = { ...oneLaneInput(root, city, one.graph, one.pilotEdges), ...(alone.settled ? { settled: alone.settled } : {}), armOrder: { keep: one.pilotEdges } };
       const b: LaneBuild = buildLaneModel(laneInput);
       build = b;
       const kept = pilotLaneDiff(alone.strips, b.strips, one.pilotEdges, one.joined, offset);
@@ -363,8 +364,10 @@ export async function bakeFrame(args: BakeArgs, opts: FrameBakeOptions, district
       const model = laneModelFile(b, def.block, args.target);
       lanesHash = laneModelHash(model);
       const again = laneModelHash(laneModelFile(Object.assign(buildLaneModel(laneInput), { access: b.access }), def.block, args.target));
-      const c = checkLaneModel(b, heroes ?? []);
+      const pilotEdges = one.pilotEdges;
+      const c = checkLaneModel(b, heroes ?? [], true, (j) => j.arms.some((a) => !pilotEdges.has(a.edge)));
       laneChecks = c;
+      const pilotArms = checkArmCrossings(b.junctions, (j) => j.arms.every((a) => pilotEdges.has(a.edge)));
       const files = writeLanes(root, plan, reportDir, model, laneGraph(b, def.block, offset), lanesLayer(b, def.block, offset, origin));
       const ends: Record<string, number> = {};
       for (const e of b.ends) ends[e.kind] = (ends[e.kind] ?? 0) + 1;
@@ -375,6 +378,9 @@ export async function bakeFrame(args: BakeArgs, opts: FrameBakeOptions, district
         zones: { count: c.zones.zones, withoutGoreOrNose: c.zones.withoutGoreOrNose, offCentreLine: c.zones.endsOffCentreLine }, wrongSide: c.trafficSide.wrongSide, tooNarrow: c.widths.tooNarrow, planOverlap: c.overlap ? { areaM2: c.overlap.areaM2, pairs: c.overlap.pairs } : null,
       };
       log(`[lanes] ${b.strips.length} strips, ${b.junctions.length} junctions in ${b.rounds} rounds; ends ${Object.entries(ends).map(([k, v]) => `${k} ${v}`).join(', ')}; continuity breaks ${c.continuity.breaks}, tapers out of limits ${c.tapers.violations} (${c.tapers.unexplained} not explained by the model), width steps ${c.widthSteps.steps}, hero mismatches ${heroBad}, strips on each other ${c.overlap?.areaM2 ?? 0} m2 in ${c.overlap?.pairs ?? 0} pairs; hash ${lanesHash}`);
+      const ax = c.armCrossings;
+      (report['lanes'] as Record<string, unknown>)['armCrossings'] = { _doc: 'Pairs of paths of one arriving arm that cross at a junction (P2-1157, tools/bake/roads/lanechecks.ts checkArmCrossings): over the junctions with a road of the final road map (the rule is on there, must be 0), and over the junctions of the pilot\'s roads alone (the rule is off there until the golden sign-off, a count only).', frame: { junctions: ax.junctions, pairs: ax.pairs, junctionsWith: ax.junctionsWith, list: ax.list }, pilotRoads: { junctions: pilotArms.junctions, pairs: pilotArms.pairs, junctionsWith: pilotArms.junctionsWith } };
+      log(`[lanes] paths of one arm that cross: ${ax.pairs} pairs at ${ax.junctionsWith} of ${ax.junctions} junctions with a road of the final road map${ax.list.length ? ` (${ax.list.slice(0, 5).map((x) => `${x.junction} arm ${x.arm}: ${x.pairs}`).join(', ')})` : ''}; ${pilotArms.pairs} pairs at ${pilotArms.junctionsWith} of ${pilotArms.junctions} junctions of the pilot's roads alone (their plan kept)`);
       (report['lanes'] as Record<string, unknown>)['pilotRoads'] = kept;
       log(`[lanes] the pilot's roads against the pilot's own lane model: ${kept.same} of ${kept.strips} strips the same (lanes and stations to a millimetre), ${kept.changed} differ: ${Object.entries(kept.byDistance).map(([k, v]) => `${v} ${k} from a join`).join(', ')}`);
       check([
@@ -387,6 +393,8 @@ export async function bakeFrame(args: BakeArgs, opts: FrameBakeOptions, district
       const toWorld = <T extends { x: number; z: number }>(e: T): T => ({ ...e, x: r2(e.x + offset.x), z: r2(e.z + offset.z) });
       (report['lanes'] as Record<string, unknown>)['edgeSteps'] = { _doc: 'Road edges that read as one surface (tools/bake/roads/edgesteps.ts): steps: the carriageway edge moves sideways by more than 0.3 m faster than 1 in 10 along a strip, or the edges of two strips miss each other by more than 0.3 m at their joint; slivers: a lane under 0.5 m wide for more than 3 m that is not tapering to nothing. World metres. Must be 0, or each explained.', steps: es.steps, slivers: es.slivers, worstStepM: es.worstStepM, alongStrips: es.list.filter((x) => x.where === 'along').length, atJoints: es.list.filter((x) => x.where === 'joint').length, list: es.list.slice(0, 120).map(toWorld), sliverList: es.sliverList.slice(0, 60).map(toWorld) };
       note('lanes.edge_steps', es.steps + es.slivers === 0, `${es.steps} road edge steps over 0.3 m outside a 1 in 10 taper (${es.list.filter((x) => x.where === 'along').length} along strips, ${es.list.filter((x) => x.where === 'joint').length} at joints, worst ${es.worstStepM} m), ${es.slivers} slivers under 0.5 m`, 'finish work (STAGE4 "Skeleton now, finish later": small steps); frame_bake.json lanes.edgeSteps lists each');
+      // the paths of one arriving arm never cross (P2-1157): what is left is a mouth that lies across another exit's paths
+      note('lanes.arm_paths', ax.pairs === 0, ax.pairs === 0 ? `no two paths of one arriving arm cross at any of ${ax.junctions} junctions with a road of the final road map` : `${ax.pairs} pairs of paths of one arriving arm cross at ${ax.junctionsWith} of ${ax.junctions} junctions with a road of the final road map: ${ax.list.slice(0, 6).map((x) => `${x.junction} arm ${x.arm} ${x.pairs} (paths ${x.sample.map((q) => q.join(' x ')).join(', ')})`).join('; ')}`, 'refine rows of P2-1157: no lane share or path shape clears them; frame_bake.json lanes.armCrossings lists each');
       note('lanes.continuity', c.continuity.breaks === 0, `${c.continuity.breaks} lanes end with nothing after them${c.continuity.breaks ? `: ${c.continuity.list.slice(0, 4).map((x) => `${x.strip} lane ${x.lane}`).join(', ')}` : ''}`, 'grey test checks');
       note('lanes.zones', c.zones.withoutGoreOrNose + c.zones.endsOffCentreLine === 0, `${c.zones.withoutGoreOrNose} split zones without a gore or nose, ${c.zones.endsOffCentreLine} off a branch centre line`, 'grey test checks');
       note('lanes.widths', c.widths.tooNarrow === 0 && c.widthSteps.steps === 0, `${c.widths.tooNarrow} lanes under their width limit, ${c.widthSteps.steps} width steps of more than 1 m within 5 m`, 'grey test checks');

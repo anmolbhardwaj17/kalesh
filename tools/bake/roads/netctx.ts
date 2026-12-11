@@ -53,6 +53,11 @@ export interface LaneModelInput {
    * whole section, on their own side).
    */
   settled?: SettledLanes;
+  /**
+   * The paths of one arriving arm never cross (P2-1157, connect.ts planTurns armOrder): on for the frame stage. A
+   * junction whose every arm is an edge of `keep` keeps the plan as before (the pilot's roads, until the golden sign-off).
+   */
+  armOrder?: { keep?: ReadonlySet<string> };
 }
 
 /** What a build of the lane model settled over its rounds (LaneBuild.settled), in ids that hold in another graph too. */

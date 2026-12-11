@@ -11,7 +11,8 @@ import { checkHero } from './hero.ts';
 import type { HeroCheck, HeroSpec } from './hero.ts';
 import { GALI_MIN_LANE_M, MIN_DRIVE_LANE_M, MIN_TURN_RADIUS_M, NOSE_GAP } from './model.ts';
 import type { Joint, Junction, LaneDef, Station, Strip, StripEnd } from './model.ts';
-import type { LaneBuild } from './network.ts';
+import type { LaneBuild, LaneJunction, LanePath } from './network.ts';
+import { pathsCross } from './armorder.ts';
 import { stripOverlaps } from './overlap.ts';
 import { checkWidthSteps, pairedOf, ringOf } from './widthsteps.ts';
 import type { WidthStepCheck } from './widthsteps.ts';
@@ -245,10 +246,12 @@ export interface LaneChecks {
   overlap: PlanOverlapCheck | null;
   /** Width steps along corridors (P1-046, widthsteps.ts): 0, every width change lies in a taper. */
   widthSteps: WidthStepCheck;
+  /** Pairs of paths of one arriving arm that cross (P2-1157), over the junctions `armOnly` names (all when not given). */
+  armCrossings: ArmCrossingCheck;
 }
 
 /** All checks of a built lane model. `overlap` is left out when asked (it is the slowest). */
-export function checkLaneModel(b: LaneBuild, heroes: readonly HeroSpec[] = [], overlap = true): LaneChecks {
+export function checkLaneModel(b: LaneBuild, heroes: readonly HeroSpec[] = [], overlap = true, armOnly?: (j: LaneJunction) => boolean): LaneChecks {
   const siteEnds = new Set(b.ends.map((e) => `${e.strip}:${e.end}`));
   // the prototype's continuity check reads junctions as arms and lane connections
   const junctions = b.junctions.map((j) => ({ id: j.id, arms: j.arms.map((a) => ({ strip: a.strip, end: a.end, cut: a.cut })), connections: j.paths.map((p) => ({ from: p.from, to: p.to })) })) as unknown as Junction[];
@@ -280,5 +283,64 @@ export function checkLaneModel(b: LaneBuild, heroes: readonly HeroSpec[] = [], o
     continuity, explainedEnds, tapers: { ...tapers, explained, unexplained }, zones: checkZones(b), trafficSide: checkLeftHand(b.strips), widths: checkWidths(b.strips), paths: checkPaths(b),
     hero: heroes.map((h) => checkHero(h, b.strips)), overlap: overlap ? checkPlanOverlap(b.strips, b.joints) : null,
     widthSteps: checkWidthSteps(b.strips, b.joints, b.junctions, pairedOf(b.road.source), ringOf(b.road.source)),
+    armCrossings: checkArmCrossings(b.junctions, armOnly),
   };
+}
+
+export interface ArmCrossingCheck {
+  junctions: number;
+  /** Pairs of paths from one arriving arm, from two different lanes into two different lanes, whose lines cross. */
+  pairs: number;
+  /** Junctions with at least one such pair. */
+  junctionsWith: number;
+  /** The worst junctions: id, arm, pair count and the path indices of the first pairs. */
+  list: { junction: string; arm: number; pairs: number; sample: [number, number][] }[];
+}
+
+type CrossPath = Pick<LanePath, 'from' | 'to' | 'fromArm' | 'pts'>;
+export { pathsCross };
+
+/**
+ * The paths of one arriving arm never cross each other (P2-1157): a junction serves crossing paths one at a time, so an
+ * arm whose lanes cross on the way to their exits drains like one lane. Counts pairs of paths from one arm, from two
+ * different lanes into two different lanes, whose lines cross (a fan from one lane and a merge into one lane are not
+ * crossings). `only` limits the junctions checked.
+ */
+export function checkArmCrossings<J extends { id: string; paths: readonly CrossPath[] }>(junctions: readonly J[], only?: (j: J) => boolean): ArmCrossingCheck {
+  const out: ArmCrossingCheck = { junctions: 0, pairs: 0, junctionsWith: 0, list: [] };
+  const rows: ArmCrossingCheck['list'] = [];
+  for (const j of junctions) {
+    if (only && !only(j)) continue;
+    out.junctions++;
+    const byArm = new Map<number, number[]>();
+    j.paths.forEach((p, i) => {
+      const l = byArm.get(p.fromArm);
+      if (l) l.push(i);
+      else byArm.set(p.fromArm, [i]);
+    });
+    let here = 0;
+    for (const [arm, list] of byArm) {
+      let n = 0;
+      const sample: [number, number][] = [];
+      for (let x = 0; x < list.length; x++) {
+        const p = j.paths[list[x] as number] as CrossPath;
+        for (let y = x + 1; y < list.length; y++) {
+          const q = j.paths[list[y] as number] as CrossPath;
+          if (p.from[0] === q.from[0] && p.from[1] === q.from[1]) continue;
+          if (p.to[0] === q.to[0] && p.to[1] === q.to[1]) continue;
+          if (!pathsCross(p.pts, q.pts)) continue;
+          n++;
+          if (sample.length < 6) sample.push([list[x] as number, list[y] as number]);
+        }
+      }
+      if (n) {
+        here += n;
+        rows.push({ junction: j.id, arm, pairs: n, sample });
+      }
+    }
+    if (here) out.junctionsWith++;
+    out.pairs += here;
+  }
+  out.list = rows.sort((a, b) => b.pairs - a.pairs || (a.junction < b.junction ? -1 : 1)).slice(0, 40);
+  return out;
 }

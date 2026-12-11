@@ -1,8 +1,8 @@
 {
  "_doc": "The bake hash of the frame tile set (the stage's tile folder, index.json bakeHash) that the repo expects: the whole map written by one bake (P2-243), with the pilot bake whose 2D graph it was built from. Written by a whole `npm run bake -- frame`.",
  "stage": "frame",
- "bakeHash": "130115d1226b21",
+ "bakeHash": "1b4d7a1cde3ca7",
  "pilotBake": "04c7b6d34127ff",
  "tiles": 2000,
- "bytes": 834472227
+ "bytes": 832205903
 }

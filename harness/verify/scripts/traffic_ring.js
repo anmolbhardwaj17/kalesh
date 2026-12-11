@@ -144,8 +144,19 @@ if (info.space && P.jxOf) {
     for (const k of ['asksPerMin', 'grantsPerMin', 'platoonPerMin', 'maxWaitS']) pr[k] = Math.round(pr[k] * 10) / 10;
     S.log('junction pair', pr);
   }
-  if (P.mainStand !== undefined || P.mainGrants !== undefined) S.log('beside main', { standS: standMax.s, mainStandS: P.mainStand, grantsPerMin: jxSum.grantsPerMin, mainGrantsPerMin: P.mainGrants, asksPerMin: jxSum.asksPerMin, maxWaitS: jxSum.maxWaitS });
+  if (P.mainStand !== undefined || P.mainGrants !== undefined) S.log('beside main', { standS: standMax.s, mainStandS: P.mainStand, grantsPerMin: jxSum.grantsPerMin, mainGrantsPerMin: P.mainGrants, asksPerMin: jxSum.asksPerMin, maxWaitS: jxSum.maxWaitS, mainMaxWaitS: P.mainWait });
   S.log('junction order', { capS: jx.capS, now: jx.now, approaches: (jx.approaches || []).map((a) => ({ approach: a.approach, cluster: a.cluster, rank: a.rank, cls: a.cls, asks: a.asks, grants: a.grants, asksPerMin: a.asksPerMin, grantsPerMin: a.grantsPerMin, maxWaitS: a.maxWait, waiting: a.waiting, longestNowS: a.longestNow, oldestWhy: a.oldestWhy, oldestBy: a.oldestBy, byInfo: a.byInfo })) });
+}
+// (P2-1157) params jxAlso: path id prefixes of a junction beside the cluster (f:jf4853, where f:s1887 splits) whose
+// approaches are printed the same way, each lane's asks and grants a minute and the longest wait; jxAlsoMaxWaitS
+// (optional) judges its longest wait for a grant
+let alsoMaxWait = null;
+if (info.space && P.jxAlso) {
+  const jx2 = await D.traffic('junctions', { of: P.jxAlso });
+  const aps2 = jx2.approaches || [];
+  alsoMaxWait = Math.max(0, ...aps2.map((x) => Math.max(x.maxWait || 0, x.longestNow || 0)));
+  S.log('junction beside', { of: P.jxAlso, approaches: aps2.length, asksPerMin: Math.round(aps2.reduce((a, x) => a + (x.asksPerMin || 0), 0) * 10) / 10, grantsPerMin: Math.round(aps2.reduce((a, x) => a + (x.grantsPerMin || 0), 0) * 10) / 10, maxWaitS: alsoMaxWait });
+  S.log('junction beside approaches', aps2.map((a) => `${a.approach} asks ${a.asksPerMin}/min grants ${a.grantsPerMin}/min longest wait ${Math.max(a.maxWait || 0, a.longestNow || 0)} s oldest ${a.oldestWhy || '-'} by ${a.oldestBy || '-'}`));
 }
 const problems = [];
 if (!(row.movingInView.median >= 5 && row.movingInView.median <= 20)) problems.push(`median moving vehicles in view ${row.movingInView.median}, not 5 to 20 (samples ${rolling.join(' ')})`);
@@ -177,6 +188,7 @@ if (info.space) {
   if ((au.space?.noBlocker || 0) !== 0) problems.push(`${au.space.noBlocker} stops named no blocker (${JSON.stringify((au.space.noBlockerList || []).slice(0, 2))})`);
 }
 if (jxSum && P.jxMinPerMin !== undefined && !(jxSum.grantsPerMin >= P.jxMinPerMin)) problems.push(`the junction cluster granted ${jxSum.grantsPerMin} a minute, under ${P.jxMinPerMin}`);
+if (alsoMaxWait !== null && P.jxAlsoMaxWaitS !== undefined && !(alsoMaxWait < P.jxAlsoMaxWaitS)) problems.push(`a request at ${P.jxAlso.join(', ')} waited ${alsoMaxWait} s for its grant, ${P.jxAlsoMaxWaitS} s or more`);
 if (jxSum && P.jxMaxWaitS !== undefined && !(jxSum.maxWaitS < P.jxMaxWaitS)) problems.push(`a request at the junction cluster waited ${jxSum.maxWaitS} s for its grant, ${P.jxMaxWaitS} s or more`);
 if (au.jxSameWay !== 0) problems.push(`same-way overlaps on unsignalled junction paths: ${au.jxSameWay} checks, worst ${au.jxSameWayMax} m`);
 if (problems.length) return S.failed(problems.join('; '));
