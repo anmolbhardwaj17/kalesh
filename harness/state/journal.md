@@ -3891,3 +3891,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-11 12:42 [P2-1140] failed attempt 2: Attempt 2: the exit hold rule fixes the starved bus (49.5 s to 16.7 s) and CP 17.6 s and ITO 0 s pass with 0 overlaps, but the frame scenario stands 30.1 s (bar 20) and waits 47.5 s (bar 30). Every link in the worst chain is moving: the cluster gets 28.1 asks a minute and grants 18.3, so waits grow by demand. Runs .0 and .4 get only 4 grants a minute. Next lever: a bounded turn or signal-like phases per movement at the cluster, or lower spawn demand at the frame. Work is on branch task/P2-1140-junction-platoons commit after 2f894beb7.
 - 2026-12-11 12:44 added 1 tasks: P2-1156
 - 2026-12-11 12:44 [P2-1156] tagged: lane world, look false
+- 2026-12-11 12:45 [P2-1140] edited: title, desc, accept
