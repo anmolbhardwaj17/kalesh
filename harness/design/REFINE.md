@@ -2,7 +2,7 @@
 
 Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows: 220 (open 195, closed 25). Open by sev: car 27, 10m 57, 3m 24, perf 19, check 68.
+Rows: 220 (open 194, closed 26). Open by sev: car 27, 10m 56, 3m 24, perf 19, check 68.
 
 ## How to use it
 
@@ -19,7 +19,7 @@ None: no system has 2 open rows of one class.
 
 ## Open rows by system
 
-- hud: 44 (10m 29, 3m 7, check 8)
+- hud: 43 (10m 28, 3m 7, check 8)
 - traffic: 39 (car 5, 10m 2, 3m 1, perf 8, check 23)
 - missions: 15 (car 2, 10m 6, 3m 1, check 6)
 - map screen: 8 (10m 6, check 2)
@@ -76,7 +76,7 @@ None: no system has 2 open rows of one class.
 - world/ai: 1 (check 1)
 - Yamuna: 1 (10m 1)
 
-## Open rows (195)
+## Open rows (194)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
@@ -209,7 +209,6 @@ None: no system has 2 open rows of one class.
 | R-148 | 12-10 | self | traffic | - | car | traffic_ring_cp old ring | a two-wheeler stood 40 s in view on s2462.6:0 (printed, not judged on the old ring) | P2-1129 |
 | R-149 | 12-10 | self | hud | - | 10m | minimap | north disc clipped outside the panel, no drawn map (the live street shows through), route fade and colour differ (P2-1119, P2-1120) | P2-1116 |
 | R-150 | 12-10 | self | hud | - | 10m | minimap panel | no blur behind the frosted panel | P2-1116 |
-| R-151 | 12-10 | self | hud | - | 10m | wanted corner | dim stars faint over bright foliage by day | P2-1116 |
 | R-152 | 12-10 | self | hud | - | check | hud_style_sheet night frame | the 22:00 street frame on the sheet is lit like day; check the sheet sets the hour before the shot | P2-1116 |
 | R-153 | 12-10 | self | traffic | - | check | frame and CP approaches | two approach lanes of one junction conflict before their safe lines and make long C chains across approaches (f:s2067.2:3 with f:s1842.1:0, CP s2462.4 with s2463.5); the two f:s2067 lanes zip each other by C | P2-1130 |
 | R-154 | 12-10 | self | traffic | - | car | bus behind the player | a bus queued 15 s behind the player's vehicle takes no lane change (ITO seed 9 bus 20, frame seed 8 car 26) | P2-1130 |
@@ -276,7 +275,7 @@ None: no system has 2 open rows of one class.
 | R-219 | 12-11 | self | hud | - | 3m | ammo numerals | slightly chunkier and brighter than the reference stencil numbers | P2-1142 |
 | R-220 | 12-11 | self | hud | - | 3m | minimap night | a bit darker and less violet than the reference | P2-1142 |
 
-## Closed rows (25)
+## Closed rows (26)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From | Closed |
 |---|---|---|---|---|---|---|---|---|---|
@@ -301,6 +300,7 @@ None: no system has 2 open rows of one class.
 | R-103 | 12-10 | self | hud | - | 10m | compass | grey strip and default font; Teko, Mukta and marigold accents are look-pass work | P2-1101 | 12-10 by P2-1121: gp_compass shots: no strip, kit look; giver bearing within 0.001 degrees |
 | R-104 | 12-10 | self | hud | - | check | gp_compass | giver marker on the strip is not bearing-checked: no giver was in range while DRV0 ran | P2-1101 | 12-10 by P2-1121: gp_compass shots: no strip, kit look; giver bearing within 0.001 degrees |
 | R-135 | 12-10 | self | traffic | - | check | CP opposite-way side pairs s2468.2/.3, jn249782331 | still whole-stretch; 2 loops in one mid-task soak, none in the final | P2-1111 | 12-10 by P2-1129: Quick soak, space on, 3 seeds x 60 s: CP, ITO and frame 0 overlaps, 0 loops standing, 0 dead locks, 0 no-blocker (ticks 2.80 / 4.54 / 6.36 ms at load 3.0 to 3.7) |
+| R-151 | 12-10 | self | hud | - | 10m | wanted corner | dim stars faint over bright foliage by day | P2-1116 | 12-11 by P2-1142: contrast test over six grounds passes; sheets read |
 | R-162 | 12-10 | self | minimap | - | car | giver square | the giver's marigold square can sit under the arrow disc | P2-1119 | 12-10 by P2-1120: gp_minimap_marks_giver: the giver disc moves sideways off the arrow disc, 0 px overlap |
 | R-173 | 12-10 | self | hud | - | car | top right | the money still draws on the old grey panel beside the panel-free stars | P2-1122 | 12-10 by P2-1124: fixed in the text group rework |
 | R-174 | 12-10 | self | hud | - | 10m | top right | large gap between the chips and the money (the empty reserved weapon slot) | P2-1122 | 12-10 by P2-1123: each top right group takes room only as far as it shows; money ends at 203 px with no weapon |
