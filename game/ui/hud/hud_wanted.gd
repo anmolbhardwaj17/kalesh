@@ -4,9 +4,10 @@
 ## and hud('demo', {wanted}) drives it until then. "Lal Batti" stays the level's name in words (GAME.md); the HUD
 ## draws stars.
 ##   stars   5 (GAME.md levels 1 to 5; the image has 6), our own star icons right aligned in the wanted slot, no panel:
-##           filled white for the current level on the right, dim grey for the rest on the left, each over the
-##           kit's caption halo (hud_style.gd CAPTION_HALO: stacked dark star layers grown 10, 6, 3 and 1 px, about 83
-##           percent black at the edge), so dim stars hold over bright foliage (reader 2026-12-11). While searching the filled stars blink (0.5 s lit, 0.5 s dim, stepped on
+##           filled white for the current level on the right, mid grey for the rest on the left, each over the look kit's
+##           one edge (hud_style.gd edge(): stacked dark star layers grown 10 to 12, 6 to 7, 3 and 1 px, stronger by day),
+##           so dim stars hold over bright foliage (P2-1142: the dim grey was lightened, the dark one read 1.3 on its
+##           halo). While searching the filled stars blink (0.5 s lit, 0.5 s dim, stepped on
 ##           SimClock); with reduced motion they pulse softly instead (alpha 1 to 0.55 over 1.2 s).
 ##   chips   under the stars, round dark red chips (hud_style.gd CHIP_RED) with white icons for what the police know,
 ##           only the known ones, in the reference order, right aligned.
@@ -61,7 +62,7 @@ func _init() -> void:
 	visible = false
 	for i in MAX_LEVEL:
 		var layers: Array[TextureRect] = []
-		for j in Style.CAPTION_HALO.size():
+		for j in Style.edge().size():
 			var h := _icon_rect("Halo%d_%d" % [i, j])
 			h.texture = Style.icon("star_filled")
 			layers.append(h)
@@ -166,7 +167,7 @@ static func halo_rect(r: Rect2, g: float, down: float, kk: float) -> Rect2:
 ## The near-star alpha of the halo layers stacked (1 - product of (1 - alpha)). Pure.
 static func halo_alpha() -> float:
 	var keep := 1.0
-	for lay: Array in Style.CAPTION_HALO:
+	for lay: Array in Style.edge():
 		keep *= 1.0 - float(lay[1])
 	return 1.0 - keep
 
@@ -223,7 +224,7 @@ func draw_frame(kk: float, reduce: bool) -> void:
 		s.modulate.a = float(st.alpha)
 		var layers: Array = _halos[i]
 		for j in layers.size():
-			var lay: Array = Style.CAPTION_HALO[j]
+			var lay: Array = Style.edge()[j]
 			var hr := halo_rect(rects[i], float(lay[0]), float(lay[2]), kk)
 			var h: TextureRect = layers[j]
 			h.position = hr.position
@@ -307,7 +308,7 @@ func info() -> Dictionary:
 		"blinkOn": blink_on(search_t), "searchS": snappedf(search_t, 0.01), "reduced": reduced,
 		"pulse": snappedf(pulse(search_t), 0.001), "stars": stars, "chips": chips.map(func(c: Dictionary) -> String: return str(c.id)),
 		"chipRects": chips, "rect": _arr(drawn_rect()), "slot": _arr(get_global_rect()),
-		"starPx": snappedf(STAR_PX * k, 0.1), "halo": {"layers": Style.CAPTION_HALO.size(), "alpha": snappedf(halo_alpha(), 0.001)}, "chipPx": snappedf(CHIP_PX * k, 0.1), "chipColour": Style.CHIP_RED.to_html(false),
+		"starPx": snappedf(STAR_PX * k, 0.1), "halo": {"layers": Style.edge().size(), "alpha": snappedf(halo_alpha(), 0.001)}, "chipPx": snappedf(CHIP_PX * k, 0.1), "chipColour": Style.CHIP_RED.to_html(false),
 		"panels": 0}
 
 

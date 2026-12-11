@@ -72,7 +72,7 @@ const FLAGS = ['low', 'high', 'recipe', 'licence', 'url', 'author', 'out', 'ppm'
 const BEVEL_PY = path.join(HERE, 'bevel_blender.py');
 /** (P2-842) The longest UV island a kind may keep, in metres on the model (bake_blender.py split_long): a tall mast's
  * strips are cut into rows, or their length alone sets the atlas scale. */
-export const ISLAND_MAX_M = { plot_barricade: 0.6, bus_stop: 1.1, road_sign: 0.7, sign_post: 0.7, traffic_signal: 0.8, lamp_street_pole: 1.5, electric_pole: 0.8, kit_cables: 0.8, wire_bundle: 0.8, wire_clamps: 0.8, wire_coil: 0.8 };
+export const ISLAND_MAX_M = { wall_railing: 0.7, plot_barricade: 0.6, bus_stop: 1.1, road_sign: 0.7, sign_post: 0.7, traffic_signal: 0.8, lamp_street_pole: 1.5, electric_pole: 0.8, kit_cables: 0.8, wire_bundle: 0.8, wire_clamps: 0.8, wire_coil: 0.8 };
 /**
  * (P2-840) A kind's island gap and bake margin in px at the shipped side (bake_blender.py, default 6 and 4): the
  * electric pole's head tangle is some hundred line strips 10 to 20 px wide, where a 6 px gap on every side left LOD0 at
@@ -86,6 +86,9 @@ export const GAP_PX = { bus_stop: [4, 2], police_booth: [4, 2], road_sign: [4, 2
  * baked the glass's normal (sideways, a black bar on the look-dev stage).
  */
 export const CAGE_M = { cp_colonnade_lamp: [0.008, 0.016],
+  // (P2-867) the railing's 16 mm bars stand 12 cm apart on 38 mm rails, and the fence's 3 mm wires and ties lie on its
+  // 21 mm post: a 20 mm cage on a bar or a wire starts inside its neighbour
+  wall_railing: [0.008, 0.016], cc_median_fence: [0.006, 0.012],
   // (P2-835) the barricade's printed sheet is 6 mm thick between rails 40 mm round: a 20 mm cage on one face starts
   // behind the other
   plot_barricade: [0.01, 0.02] };
@@ -183,6 +186,16 @@ export const PRINTS = {
       origin: [-0.65, -0.775, 1.92], u: [-0.6, 0, 0], v: [0, 0, -0.83], normal: [0, 1, 0] },
   ],
 };
+/**
+ * (P2-867) Slots the game draws with the library's own shader on a Blender-made kind, never the baked atlas: the median
+ * fence's net is the cut-out fence shader (plot_fence kind 3: real holes, light through), which no opaque bake can
+ * draw. bake_blender.py keeps their faces' source UV (the code kind's metres along and 0 to 1 up the panel) in the
+ * first UV map, gives them only a speck of the atlas (KEEP_DENSITY), exports them with no texture and their paint as
+ * COLOR_0 (glowColoursOnly keeps it), and the texel judgement counts only the other faces; prop_library.gd _dress_own and
+ * lookdev_baked.gd draw a slot with no baked albedo by the library's material with the kind's OPTS.
+ */
+export const KEEP_SLOTS = { cc_median_fence: ['plot_fence'] };
+export const KEEP_DENSITY = 0.02;
 /**
  * (P2-1055, decisions.md 2026-12-08 "Big props on the Blender path") The slots of a kind that keep a library tiling
  * material beside the unique atlas: {slot: surface set id}. A big face (a shelter's platform and roof, a big board)
@@ -365,13 +378,14 @@ export function carryPhysics(src, dst) {
  * and glTF multiplies a base colour by COLOR_0: keep it only on the emit_ primitives (prop_glow.gdshader draws them by
  * it), so the baked slots read their albedo alone. Pure on the glTF JSON; returns the primitives stripped.
  */
-export function glowColoursOnly(json) {
+export function glowColoursOnly(json, keep = []) {
   let n = 0;
   for (const m of json.meshes || []) {
     for (const p of m.primitives || []) {
       if (!p.attributes || p.attributes.COLOR_0 == null) continue;
       const name = String(json.materials?.[p.material]?.name || '');
-      if (name.startsWith('emit_')) continue;
+      // (P2-867) a kept library slot draws its paint from COLOR_0 too (fence.gdshader)
+      if (name.startsWith('emit_') || keep.includes(name)) continue;
       delete p.attributes.COLOR_0;
       n++;
     }
@@ -535,7 +549,7 @@ export async function bake(job) {
       const { surfaceSets } = await import('./intake.mjs');
       try { tiling = tilingJob(job.tiling, check.materials, job.sets || surfaceSets()); } catch (e) { return { ok: false, text: `refused: ${e.message}` }; }
     }
-    fs.writeFileSync(jobFile, JSON.stringify({ kind: job.kind, low: job.low, high: job.high, recipe: job.recipe, out: job.out, ppm: job.ppm, samples: job.samples, tints, wear, bevel, ...(WEAR_CURV_M[job.kind] ? { curv_m: WEAR_CURV_M[job.kind] } : {}), ...(ISLAND_MAX_M[job.kind] ? { island_max_m: ISLAND_MAX_M[job.kind] } : {}), ...(GAP_PX[job.kind] ? { gap_px: GAP_PX[job.kind][0], margin_px: GAP_PX[job.kind][1] } : {}), ...(CAGE_M[job.kind] ? { cage_m: CAGE_M[job.kind][0], ray_m: CAGE_M[job.kind][1] } : {}), ...(tiling.length ? { tiling, tile_density: TILE_DENSITY_KIND[job.kind] ?? TILE_DENSITY } : {}), ...(PRINTS[job.kind] ? { prints: PRINTS[job.kind].map((p) => ({ ...p, image: path.join(ROOT, p.image) })) } : {}) }));
+    fs.writeFileSync(jobFile, JSON.stringify({ kind: job.kind, low: job.low, high: job.high, recipe: job.recipe, out: job.out, ppm: job.ppm, samples: job.samples, tints, wear, bevel, ...(WEAR_CURV_M[job.kind] ? { curv_m: WEAR_CURV_M[job.kind] } : {}), ...(ISLAND_MAX_M[job.kind] ? { island_max_m: ISLAND_MAX_M[job.kind] } : {}), ...(GAP_PX[job.kind] ? { gap_px: GAP_PX[job.kind][0], margin_px: GAP_PX[job.kind][1] } : {}), ...(CAGE_M[job.kind] ? { cage_m: CAGE_M[job.kind][0], ray_m: CAGE_M[job.kind][1] } : {}), ...(tiling.length ? { tiling, tile_density: TILE_DENSITY_KIND[job.kind] ?? TILE_DENSITY } : {}), ...(KEEP_SLOTS[job.kind] ? { keep: KEEP_SLOTS[job.kind], keep_density: KEEP_DENSITY } : {}), ...(PRINTS[job.kind] ? { prints: PRINTS[job.kind].map((p) => ({ ...p, image: path.join(ROOT, p.image) })) } : {}) }));
     const r = runBlender(job.blender, PY, jobFile);
     const doneFile = path.join(job.out, 'done.json');
     if (!fs.existsSync(doneFile)) return { ok: false, text: `Blender failed (exit ${r.status}${r.timedOut ? ', timed out' : ''}):\n${r.log.slice(-2500)}` };
@@ -546,7 +560,7 @@ export async function bake(job) {
     const src = readGlb(fs.readFileSync(job.low));
     const out = readGlb(fs.readFileSync(done.glb));
     const copied = carryPhysics(src.json, out.json);
-    glowColoursOnly(out.json);
+    glowColoursOnly(out.json, KEEP_SLOTS[job.kind] || []);
     const tiled = stampTiling(out.json, tiling);
     if (tiling.length && tiled.length !== tiling.length) return { ok: false, text: `refused: the baked glb lost tiling slot(s) ${tiling.map((t) => t.slot).filter((x) => !tiled.includes(x)).join(', ')}` };
     stampMaker(out.json, job.source.source);

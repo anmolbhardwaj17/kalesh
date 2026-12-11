@@ -1,0 +1,39 @@
+{
+ "asset": "cc_median_fence__bake_used",
+ "sheet": "2026-12-11.jpg",
+ "photo": "photo 2026-11-14, the owner, owner reference, local only",
+ "maker": "Blender lane builder",
+ "reader": "look-dev reader",
+ "model": "sonnet",
+ "batch": [
+  "cc_median_fence__bake_used"
+ ],
+ "bar": "common",
+ "minutes": 6,
+ "rows": [
+  {
+   "differs": "Colour: new mesh is a mid green with a lighter yellowish-green edge pole, close to the photo's green welded mesh. Reads a little bright and clean next to the weathered photo.",
+   "notice": 3
+  },
+  {
+   "differs": "Form: straight rectangular panels on posts with a diamond mesh pattern. The photo fence wraps a round planter and is low and ragged. A straight panel is fine for a median fence.",
+   "notice": 0
+  },
+  {
+   "differs": "Wear: no rust, bends, dirt or sagging. Uniform panel. The photo mesh is crumpled and has plant growth through it.",
+   "notice": 3
+  },
+  {
+   "differs": "Grounding: posts stand on the paving without a base or kerb; fine for a median fence.",
+   "notice": 0
+  },
+  {
+   "differs": "At 10 m: a small green translucent patch, readable as a fence in sun and dusk, fading in shade and at 22:00 but still visible. Better than the old grey ghost-like fence.",
+   "notice": 0
+  },
+  {
+   "differs": "Mesh is see-through and the diamond pattern is clear at 2 m. No speckle, dither, checker or moire at 10 m in any light.",
+   "notice": 0
+  }
+ ]
+}

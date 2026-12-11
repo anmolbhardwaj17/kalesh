@@ -3812,3 +3812,42 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-11 07:52 [P2-1154] done: The space ledger keeps each body's sideways offset (ofs), bounds it to the lane (bound, slide), and every width check reads one helper (band). New test fails on main, passes after; 101 traffic tests. CP: 0 overlaps, 0 dead locks, stall 0, stand 12.3 s (main 12.3); ITO stand 0 s; tick 4.6 to 6.0 ms at load 5 to 16. check:merge OK b8f610dae.
 - 2026-12-11 07:52 refine R-214 added from P2-1154 [check] traffic: Space.blocker uses the old lane's ofs for the new lane's spans, not the curve offsets c0 and cb
 - 2026-12-11 07:52 refine R-215 added from P2-1154 [check] traffic: 5 bodies taken out as stuck in the CP run, not compared with main
+- 2026-12-11 07:52 [P2-1155] start (attempt 1): Side by side lanes run together where the bodies' offsets leave room: the apart rule on the offset bound
+- 2026-12-11 08:13 [P2-1142] done: One soft HUD edge (12 thin layers by day, night unchanged) and one contrast test over six grounds for every text group; test fails on main (28 parts under the bar), 76 HUD and caption tests pass after. Weapon side view gets a light rim at night. Reader round: embossed day rim, tracker over brick and night pistol fixed. M01 day and night, gp_hud_* scenarios OK, 0 console errors. check:merge OK c670da428.
+- 2026-12-11 08:13 refine R-216 added from P2-1142 [10m] hud: soft edge still reads as a grey glow; the 4.5 bar needs about 67% dark within 3 px, lighter than GTA VI's shadow is blocked by dim text and dim star greys
+- 2026-12-11 08:13 refine R-217 added from P2-1142 [10m] hud: SAVED / MISSION DONE draws over the KM/H unit in M01_end, day and night
+- 2026-12-11 08:13 refine R-218 added from P2-1142 [10m] hud: timer 11:00 drawn over the goal line while the tracker is still coming in (day M01_pickup, class of R-190)
+- 2026-12-11 08:13 refine R-219 added from P2-1142 [3m] hud: slightly chunkier and brighter than the reference stencil numbers
+- 2026-12-11 08:13 refine R-220 added from P2-1142 [3m] hud: a bit darker and less violet than the reference
+- 2026-12-11 08:13 refine R-095 closed by P2-1142: contrast test over six grounds passes; sheets read
+- 2026-12-11 08:13 refine R-151 closed by P2-1142: contrast test over six grounds passes; sheets read
+- 2026-12-11 08:13 refine R-157 closed by P2-1142: contrast test over six grounds passes; sheets read
+- 2026-12-11 08:13 refine R-189 closed by P2-1142: contrast test over six grounds passes; sheets read
+- 2026-12-11 08:13 refine R-196 closed by P2-1142: contrast test over six grounds passes; sheets read
+- 2026-12-11 08:13 refine R-194 closed by P2-1142: contrast test over six grounds passes; sheets read
+- 2026-12-11 08:14 [P2-1143] start (attempt 1): A stolen car that flees: the chaser's flee mode and the cop's pursuit drill COP1 from Connaught Place toward ITO
+- 2026-12-11 08:35 [P2-867] failed attempt 1: Reader round 2 blocked both at 10 m: kerb rail still pale and nearly gone in shade and dusk, no concrete kerb plinth as in photo add_05; median fence has one post and no foot or base rail, faint in shade and dusk. Work kept on branch task/P2-867-railings-fences.
+- 2026-12-11 08:35 [P2-867] start (attempt 2): Railings and fences (B8): wall_railing and cc_median_fence through the Blender path
+- 2026-12-11 08:47 [P2-1155] failed attempt 1: Frame scenario: a body stood 30.4 s in view (bar 25): body 35 on f:s1842.1:0 asked at 67.6 and never granted, refused by car 78 on the shallow pair f:jf4963.7/f:jf4962.0 (not the apart or exit rule); grants 16.5 a minute vs 24.8 asks. One stop with no blocker (body 17, exit, t 39.4), cause not found. CP 11.6 s, ITO 0 s, tests and check:merge green. Work on branch task/P2-1155-apart-rule.
+- 2026-12-11 08:47 [P2-1155] start (attempt 2): Side by side lanes run together where the bodies' offsets leave room: the apart rule on the offset bound
+- 2026-12-11 08:55 [P2-867] done: wall_railing rebuilt as the steel kerb guard rail on a 0.35 m precast plinth and cc_median_fence as teal welded mesh with posts every 0.75 m and a foot rail, both through the Blender path with baked wear; median mesh draws as coverage alpha (fence_screen.gdshader), no dither. Reader round 3: both LOCK OK at the common bar. Intake PASS; railings_model 8/8, props tests green; check:merge OK 8d5a0dca3.
+- 2026-12-11 08:55 refine R-221 added from P2-867 [3m] wall_railing: rail reads pale grey-tan and matte, photo is darker brushed steel
+- 2026-12-11 08:55 refine R-222 added from P2-867 [3m] wall_railing: plinth plain and light; photo plinth darker with a yellow tactile strip; light lines at the 0.6 m run cuts
+- 2026-12-11 08:55 refine R-223 added from P2-867 [3m] wall_railing: pickets thinner than the photo and no tall angled end post
+- 2026-12-11 08:55 refine R-224 added from P2-867 [10m] wall_railing: 22 mm bars still break up a little at dusk; faint in shade and at 22:00
+- 2026-12-11 08:55 refine R-225 added from P2-867 [check] placement: 0.35 m taller with its plinth: road set placement must not lay a code kerb plinth under it; plot edge railings share the id and need splitting before the baked swap
+- 2026-12-11 08:55 refine R-226 added from P2-867 [3m] cc_median_fence: blended mesh casts no visible sun shadow; colour a little bright and clean, no dirt
+- 2026-12-11 08:55 refine R-227 added from P2-867 [10m] cc_median_fence: old code fence now also draws with the screen shader at 0.55 cover
+- 2026-12-11 08:55 [P2-968] start (attempt 1): Family kit K4 government flats, pieces 1: flat window and balcony bay (the most repeated piece)
+- 2026-12-11 09:29 [P2-1143] done: Flee mode for the mission chaser (flee_model.gd: picks the junction exit that grows the gap, speed cap, stuck time), the tail objective and the got-away fail ('He got away', 300 m for 10 s), drill COP1 from the CP outer circle toward ITO. 33 mission tests (10 of 10 seeded junctions grow the gap; fail at 10.0 s, not at 9 s). gp_flee_cop1 3/3 pass and gp_flee_lost 3/3 fail card plus retry in 0.03 s, real inputs. Stolen car stuck 0.15 s. Drill ends 590 m short of ITO at the last drivable junction. check:merge OK b3b1aa23d.
+- 2026-12-11 09:29 refine R-228 added from P2-1143 [car] world/lanes: car lanes dead-end about 590 m short of ITO, so COP1 ends there (gp_flee_cop1)
+- 2026-12-11 09:29 refine R-229 added from P2-1143 [car] world/props: trees stand in the carriageway and stop every car
+- 2026-12-11 09:29 refine R-230 added from P2-1143 [10m] hud: no marker on the stolen car; at 112 m it is hard to pick out
+- 2026-12-11 09:29 refine R-231 added from P2-1143 [perf] missions/chaser: route plus reach walk spikes to 25 ms every 4 s at load 10; p95 frame 17 to 20 ms on gp_flee_lost
+- 2026-12-11 09:32 [P2-1155] failed attempt 2: Attempt 2: stop with no blocker fixed (way_on_built, test fails on old code); CP 19.4 s, 0 overlaps. Frame stand 34.2 s over 25: queue on the shallow merge f:jf4963.4/f:jf4963.0 into f:s1887.4, 17.6 grants vs 23.7 asks a minute; ignoring offsets gives 23.3 s but is unsafe (0.82 m overlaps at CP). Needs the platoon follow of P2-1140. Branch task/P2-1155-apart-rule.
+- 2026-12-11 09:32 [P2-1149] start (attempt 1): Missions refine pass (5 rows): the Pahadi drop at the kerb, the marker and ribbon at the chase camera, the CHS0 cap, the M02 rear chase shot
+- 2026-12-11 09:33 refine R-232 added [check] traffic: route metres kept on the ring record (a.hold_u, hold_at) go stale after Space.release restarts a body's route metres; read them with based like traffic_shift.gd x_of, with a made test (from P2-1155)
+- 2026-12-11 09:34 refine R-233 added [check] verify: the frame scenario's shot b camera sits inside a vehicle shell, so the shot shows the inside of a body, not the junction (from P2-1155)
+- 2026-12-11 09:34 [P2-1155] edited: title, desc, accept
+- 2026-12-11 09:35 [P2-1140] edited: desc, accept
+- 2026-12-11 09:35 [P2-1140] edited: accept

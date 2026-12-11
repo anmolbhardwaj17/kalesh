@@ -22,16 +22,13 @@ const RING_PX := 34.0
 const RING_GAP_PX := 9.0
 ## The words at 1080p (reader round 2026-12-10: cap height 18 to 20 px at the play camera, so larger than the kit's
 ## 18 px "prompt" style): Oswald at its heaviest weight, a 1 px white outline for the reference's heavy bold, letter
-## spacing, and a stronger soft dark shadow than the kit's (it must hold on a pale yellow roof by day). The key letter
+## spacing, and the look kit's one edge (Style.set_edge; P2-1142, it holds on a pale yellow roof by day). The key letter
 ## inside the ring is KEY_SHARE of the ring.
 const WORDS_PX := 25.0
 const WORDS_WEIGHT := 700
 const WORDS_BOLD_PX := 1.0
 const WORDS_SPACING_PX := 1.0
 const KEY_SHARE := 0.6
-## [grow px, alpha, offset down px] at 1080p: a tight dark edge (2 px, 65 percent) over a soft spread (6 and 12 px):
-## about 85 percent black at the glyph edge, fading over 12 px.
-const WORDS_SHADOW := [[12.0, 0.26, 2.0], [6.0, 0.40, 1.0], [2.0, 0.65, 0.0]]
 ## hud('demo', {promptVerbs}) (display only): verb rows shown on the current prompt in place of its own, so a sheet can
 ## show the two verb stack; [] clears.
 static var demo_verbs: Array = []
@@ -312,12 +309,7 @@ static func words_settings(k: float, px: float) -> LabelSettings:
 	ls.font_color = Color(1, 1, 1, 1)
 	ls.outline_size = maxi(1, int(round(WORDS_BOLD_PX * k)))
 	ls.outline_color = Color(1, 1, 1, 1)
-	for layer: Array in WORDS_SHADOW:
-		ls.add_stacked_shadow()
-		var i := ls.stacked_shadow_count - 1
-		ls.set_stacked_shadow_outline_size(i, maxi(1, int(round(float(layer[0]) * k))))
-		ls.set_stacked_shadow_color(i, Color(0, 0, 0, float(layer[1])))
-		ls.set_stacked_shadow_offset(i, Vector2(0.0, round(float(layer[2]) * k)))
+	Style.set_edge(ls, k)
 	return ls
 
 
@@ -374,10 +366,10 @@ static func fill_rows(prompt_rows: VBoxContainer, verbs: Array, name: String, k:
 		var key := str(r.key)
 		# a long key name ("Space") gets a smaller letter so it stays inside the ring
 		var kpx := RING_PX * KEY_SHARE if key.length() <= 2 else 15.0
-		if kl.get_meta("style", "") != "%s@%s" % [k, kpx]:
+		if kl.get_meta("style", "") != "%s@%s" % [Style.edge_key(k), kpx]:
 			kl.label_settings = words_settings(k, kpx)
 			vl.label_settings = words_settings(k, WORDS_PX)
-			kl.set_meta("style", "%s@%s" % [k, kpx])
+			kl.set_meta("style", "%s@%s" % [Style.edge_key(k), kpx])
 		kl.text = key
 		kl.visible = key != ""
 		kl.position = Vector2.ZERO

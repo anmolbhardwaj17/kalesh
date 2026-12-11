@@ -18,6 +18,10 @@ const OPTS := {
 	"metal_painted": {"wear": 0.95, "contact": 1, "tone2": Color("#4a2c1e"), "age": [5.0, 0.0, 0.85, 0.75]},
 	"kit_masonry": {"wear": 0.75, "contact": 1, "age": [3.0, 0.38, 0.7, 0.75]},
 	"plot_fence": {"kind": 0},
+	# (P2-867) the Blender kerb guard rail's brushed SS 304 (tools/assets/railings_blender.py; the bake reads this tone,
+	# blender_wear.mjs materialTones): the Mathura Road photo of 2014, a mid grey dull steel that reads as a dark line on the
+	# paving at 10 m (reader rounds 1 and 2, 2026-12-11: #9a9c98 read pale near white, #747672 still pale cream in shade). The code model has no such slot.
+	"metal_galvanised": {"tone": Color("#5a5c58")},
 }
 const COLLISION := {"shape": "box", "size": [2.4, 1.65, 0.36], "centre": [0.0, 0.825, 0.0]}
 const IRON := Color("#4a2620")

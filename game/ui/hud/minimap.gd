@@ -136,7 +136,7 @@ var _over: Layers.Overlay
 var _top: Layers.Top
 var _readout: Label
 var _readout_label: Label
-var _readout_k := -1.0
+var _readout_k := ""
 var _built_at := Vector2.INF
 var _built_radius := 0.0
 var _built_tiles := -1
@@ -402,19 +402,13 @@ func _show_route(gps: Node, xf: Transform2D) -> void:
 	_readout.visible = on and left_m >= 0.0
 	readout_overlap = 0.0
 	if _readout.visible:
-		if _readout_k != k:
-			_readout_k = k
+		if _readout_k != Style.edge_key(k):
+			_readout_k = Style.edge_key(k)
 			Style.apply(_readout, "readout", k)
 			var ls := _readout.label_settings
 			ls.font_size = int(round(READOUT_PX * k))
-			# the kit's stronger soft dark halo (the caption's), so the white text holds on the light day glass
-			ls.stacked_shadow_count = 0
-			for layer: Array in Style.CAPTION_HALO:
-				ls.add_stacked_shadow()
-				var i := ls.stacked_shadow_count - 1
-				ls.set_stacked_shadow_outline_size(i, maxi(1, int(round(float(layer[0]) * k))))
-				ls.set_stacked_shadow_color(i, Color(0, 0, 0, float(layer[1])))
-				ls.set_stacked_shadow_offset(i, Vector2(0.0, float(layer[2])) * k)
+			# the kit's one edge (P2-1142), so the white text holds on the light day glass
+			Style.set_edge(ls, k)
 		_readout.text = Model.fmt_distance(left_m)
 		_readout.size = Vector2.ZERO
 		var rz := _readout.get_combined_minimum_size()

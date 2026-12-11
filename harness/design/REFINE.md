@@ -2,7 +2,7 @@
 
 Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows: 215 (open 191, closed 24). Open by sev: car 28, 10m 54, 3m 22, perf 19, check 68.
+Rows: 233 (open 203, closed 30). Open by sev: car 29, 10m 55, 3m 28, perf 20, check 71.
 
 ## How to use it
 
@@ -19,8 +19,8 @@ None: no system has 2 open rows of one class.
 
 ## Open rows by system
 
-- hud: 40 (car 1, 10m 26, 3m 5, check 8)
-- traffic: 39 (car 5, 10m 2, 3m 1, perf 8, check 23)
+- hud: 40 (10m 25, 3m 7, check 8)
+- traffic: 40 (car 5, 10m 2, 3m 1, perf 8, check 24)
 - missions: 15 (car 2, 10m 6, 3m 1, check 6)
 - map screen: 8 (10m 6, check 2)
 - harness: 6 (check 6)
@@ -28,12 +28,14 @@ None: no system has 2 open rows of one class.
 - passengers: 5 (10m 2, 3m 2, check 1)
 - plot_barricade: 4 (3m 4)
 - save: 4 (car 1, check 3)
+- verify: 4 (perf 1, check 3)
+- wall_railing: 4 (10m 1, 3m 3)
 - backdrop band: 3 (car 2, perf 1)
 - boot: 3 (perf 2, check 1)
 - gps: 3 (car 2, perf 1)
 - people ring: 3 (10m 2, perf 1)
-- verify: 3 (perf 1, check 2)
 - bake: 2 (check 2)
+- cc_median_fence: 2 (10m 1, 3m 1)
 - frame landmarks: 2 (car 2)
 - givers: 2 (10m 1, check 1)
 - golden traffic: 2 (perf 1, check 1)
@@ -57,9 +59,11 @@ None: no system has 2 open rows of one class.
 - lanes: 1 (perf 1)
 - lines: 1 (3m 1)
 - lookdev: 1 (check 1)
+- missions/chaser: 1 (perf 1)
 - old city fronts (Blender): 1 (3m 1)
 - people: hair: 1 (3m 1)
 - people: kurta: 1 (3m 1)
+- placement: 1 (check 1)
 - proof props (Blender): 1 (3m 1)
 - rail infra: 1 (car 1)
 - render: 1 (check 1)
@@ -74,9 +78,11 @@ None: no system has 2 open rows of one class.
 - wires (Blender): 1 (10m 1)
 - world lanes: 1 (car 1)
 - world/ai: 1 (check 1)
+- world/lanes: 1 (car 1)
+- world/props: 1 (car 1)
 - Yamuna: 1 (10m 1)
 
-## Open rows (191)
+## Open rows (203)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
@@ -159,7 +165,6 @@ None: no system has 2 open rows of one class.
 | R-090 | 12-10 | self | hud | - | 10m | mission timer | appears at full strength when a timer starts while the tracker already shows | P2-1099 |
 | R-093 | 12-10 | self | traffic | - | perf | golden_pd01_life | tick max 8.9 ms against main 3.0 and 146 bodies made against 135: zone spares picked with kit empty rarely match the model-keyed shelf; judge in the window | P2-1104 |
 | R-094 | 12-10 | self | vehicles | - | check | Solid.parked_box | parked boxes still read meta.dims, 0.1 to 0.3 m short of the drawn procedural bus, truck and loader | P2-1104 |
-| R-095 | 12-10 | self | hud | - | car | speed backing | gp_hints_speed_back sits over sunlit asphalt, not deep shadow; recheck the backing over shadowed road | P2-1100 |
 | R-096 | 12-10 | self | hud | - | 10m | map screen | legend key line (M close, Wheel zoom, Drag pan) repeats the new map hint stack; keep one | P2-1100 |
 | R-098 | 12-10 | self | hud | - | check | cutscene block | hints hide for the group cutscene but no cutscene player joins it yet | P2-1100 |
 | R-099 | 12-10 | self | harness | - | check | mergecheck.test.mjs | --dry with --changed test expects (sibling test) but gets (sibling test, last 0 s) | P2-1100 |
@@ -210,13 +215,11 @@ None: no system has 2 open rows of one class.
 | R-148 | 12-10 | self | traffic | - | car | traffic_ring_cp old ring | a two-wheeler stood 40 s in view on s2462.6:0 (printed, not judged on the old ring) | P2-1129 |
 | R-149 | 12-10 | self | hud | - | 10m | minimap | north disc clipped outside the panel, no drawn map (the live street shows through), route fade and colour differ (P2-1119, P2-1120) | P2-1116 |
 | R-150 | 12-10 | self | hud | - | 10m | minimap panel | no blur behind the frosted panel | P2-1116 |
-| R-151 | 12-10 | self | hud | - | 10m | wanted corner | dim stars faint over bright foliage by day | P2-1116 |
 | R-152 | 12-10 | self | hud | - | check | hud_style_sheet night frame | the 22:00 street frame on the sheet is lit like day; check the sheet sets the hour before the shot | P2-1116 |
 | R-153 | 12-10 | self | traffic | - | check | frame and CP approaches | two approach lanes of one junction conflict before their safe lines and make long C chains across approaches (f:s2067.2:3 with f:s1842.1:0, CP s2462.4 with s2463.5); the two f:s2067 lanes zip each other by C | P2-1130 |
 | R-154 | 12-10 | self | traffic | - | car | bus behind the player | a bus queued 15 s behind the player's vehicle takes no lane change (ITO seed 9 bus 20, frame seed 8 car 26) | P2-1130 |
 | R-155 | 12-10 | self | verify | - | perf | traffic_ring_frame | load time 7.5 s over the 3 s warn | P2-1130 |
 | R-156 | 12-10 | self | hud | - | 10m | world prompt | the elder prompt sits over the auto roof, so it reads as part of the auto | P2-1118 |
-| R-157 | 12-10 | self | hud | - | 10m | world prompt | the halo contrast of the words over a pale yellow roof is 2.6, below the 6.5 over dark ground | P2-1118 |
 | R-158 | 12-10 | self | input | - | check | interact | interact has no pad button, so a pad user still sees the E key ring | P2-1118 |
 | R-159 | 12-10 | self | minimap | - | car | day roads | roads still hard-edged and busy against the reference's soft wide shapes | P2-1119 |
 | R-160 | 12-10 | self | minimap | - | car | blocks | no darker building blocks: the minimap has only road data, so the blurred left half reads empty | P2-1119 |
@@ -245,14 +248,11 @@ None: no system has 2 open rows of one class.
 | R-186 | 12-10 | self | traffic | - | check | frame Ring Road f:jf4962/63 | a body stands 23.8 s in view (bar 20 s); the stall P2-1136 and P2-1137 cover | P2-1135 |
 | R-187 | 12-10 | self | traffic | - | check | traffic('junctions') hook (game/debug/route_probe.gd), docs/GAME_HOOKS.md | byInfo u and front are route metres whose zero moves when release cuts the route (body 90: u 227.8 then 7.9 a second later); print piece and s along it beside u and front, and say so in GAME_HOOKS.md | P2-1136 |
 | R-188 | 12-10 | self | traffic | - | check | life_probe.gd in_view rolling count, docs/GAME_HOOKS.md | rolling counts a body with speed over 0.5 m/s as moving without checking it moved; true by construction once P2-1137 sets speed from the move; check it then, and name what rolling means in GAME_HOOKS.md | P2-1136 |
-| R-189 | 12-10 | self | hud | - | 10m | M01 station caption | the caption caught mid fade still reads light over sunlit asphalt even with the day halo | P2-1125 |
 | R-190 | 12-10 | self | hud | - | check | M01 beat shots | beat shots land the frame a new goal arrives, so the tracker shows the old goal and the banner is not in yet | P2-1125 |
 | R-191 | 12-10 | self | hud | - | 10m | M01 goal caption | the caption sits low over busy ground texture | P2-1125 |
 | R-192 | 12-10 | self | hud | - | 3m | world prompt | the prompt ring sits over the busy auto canopy | P2-1125 |
 | R-193 | 12-10 | self | hud | - | 10m | minimap | distance label tiny; goal marker missing in the pahadi beat | P2-1125 |
-| R-194 | 12-10 | self | hud | - | 10m | compass | letters barely legible at 10 m | P2-1125 |
 | R-195 | 12-10 | self | hud | - | check | top right corner | the wanted and weapon corner is not shown in any M01 beat, so its M01 layout is unproven | P2-1125 |
-| R-196 | 12-10 | self | hud | - | 10m | saved note | SAVED / MISSION DONE tiny and low contrast by day | P2-1125 |
 | R-197 | 12-10 | self | traffic | - | check | space ring go() | a refused move reads speed 0 but its wait stays 0 when want is over 0.05, so the wait graph would not list it (refusals are 0 today) | P2-1137 |
 | R-198 | 12-10 | self | traffic | - | check | game/tests/test_traffic_junction.gd | file is 659 lines, over the 600 line module size warning | P2-1137 |
 | R-200 | 12-11 | self | missions | - | 10m | M02 jeep cameo | the jeep shows no driver (people are not drawn in vehicles) and is a white MPV with no police marks, so Meera is not seen where the story meets her | P2-1077 |
@@ -271,8 +271,26 @@ None: no system has 2 open rows of one class.
 | R-213 | 12-11 | self | lookdev | - | check | 3 m cells | 3 m cells frame the bollard small | P2-835 |
 | R-214 | 12-11 | self | traffic | - | check | traffic_shift ask | Space.blocker uses the old lane's ofs for the new lane's spans, not the curve offsets c0 and cb | P2-1154 |
 | R-215 | 12-11 | self | traffic | - | check | CP ring | 5 bodies taken out as stuck in the CP run, not compared with main | P2-1154 |
+| R-216 | 12-11 | self | hud | - | 10m | day text over pale sky | soft edge still reads as a grey glow; the 4.5 bar needs about 67% dark within 3 px, lighter than GTA VI's shadow is blocked by dim text and dim star greys | P2-1142 |
+| R-217 | 12-11 | self | hud | - | 10m | Saved note | SAVED / MISSION DONE draws over the KM/H unit in M01_end, day and night | P2-1142 |
+| R-218 | 12-11 | self | hud | - | 10m | tracker entry | timer 11:00 drawn over the goal line while the tracker is still coming in (day M01_pickup, class of R-190) | P2-1142 |
+| R-219 | 12-11 | self | hud | - | 3m | ammo numerals | slightly chunkier and brighter than the reference stencil numbers | P2-1142 |
+| R-220 | 12-11 | self | hud | - | 3m | minimap night | a bit darker and less violet than the reference | P2-1142 |
+| R-221 | 12-11 | self | wall_railing | - | 3m | colour | rail reads pale grey-tan and matte, photo is darker brushed steel | P2-867 |
+| R-222 | 12-11 | self | wall_railing | - | 3m | plinth | plinth plain and light; photo plinth darker with a yellow tactile strip; light lines at the 0.6 m run cuts | P2-867 |
+| R-223 | 12-11 | self | wall_railing | - | 3m | form | pickets thinner than the photo and no tall angled end post | P2-867 |
+| R-224 | 12-11 | self | wall_railing | - | 10m | bars | 22 mm bars still break up a little at dusk; faint in shade and at 22:00 | P2-867 |
+| R-225 | 12-11 | self | placement | - | check | wall_railing | 0.35 m taller with its plinth: road set placement must not lay a code kerb plinth under it; plot edge railings share the id and need splitting before the baked swap | P2-867 |
+| R-226 | 12-11 | self | cc_median_fence | - | 3m | net | blended mesh casts no visible sun shadow; colour a little bright and clean, no dirt | P2-867 |
+| R-227 | 12-11 | self | cc_median_fence | - | 10m | old row | old code fence now also draws with the screen shader at 0.55 cover | P2-867 |
+| R-228 | 12-11 | self | world/lanes | - | car | CP east (1286, -1241) | car lanes dead-end about 590 m short of ITO, so COP1 ends there (gp_flee_cop1) | P2-1143 |
+| R-229 | 12-11 | self | world/props | - | car | (232, -1754) | trees stand in the carriageway and stop every car | P2-1143 |
+| R-230 | 12-11 | self | hud | - | 10m | COP1 | no marker on the stolen car; at 112 m it is hard to pick out | P2-1143 |
+| R-231 | 12-11 | self | missions/chaser | - | perf | flee | route plus reach walk spikes to 25 ms every 4 s at load 10; p95 frame 17 to 20 ms on gp_flee_lost | P2-1143 |
+| R-232 | 12-11 | self | traffic | - | check | space ring a.hold_u and hold_at (traffic_space_ring.gd) | route metres kept on the ring record (a.hold_u, hold_at) go stale after Space.release restarts a body's route metres; read them with based like traffic_shift.gd x_of, with a made test | P2-1155 |
+| R-233 | 12-11 | self | verify | - | check | traffic_ring_frame_space shot b | the frame scenario's shot b camera sits inside a vehicle shell, so the shot shows the inside of a body, not the junction | P2-1155 |
 
-## Closed rows (24)
+## Closed rows (30)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From | Closed |
 |---|---|---|---|---|---|---|---|---|---|
@@ -291,14 +309,20 @@ None: no system has 2 open rows of one class.
 | R-089 | 12-10 | self | hud | - | 10m | subtitles on foot | raised over the feet, the subtitle now covers the shins; frame the character higher like GTA VI | P2-1099 | 12-10 by P2-1117: gp_captions shots: no Devanagari row, 0 px over the shins, 0 px overlap with the start card |
 | R-091 | 12-10 | self | hud | - | 10m | start card | subtitle top at two thirds of the height can overlap the mission start card at 77 percent | P2-1099 | 12-10 by P2-1117: gp_captions shots: no Devanagari row, 0 px over the shins, 0 px overlap with the start card |
 | R-092 | 12-10 | self | hud | - | 10m | top right stack | a long phone text pushes the money below the top third | P2-1099 | 12-10 by P2-1122: gp_hud_wanted all on: 0 px overlap, money ends at 269 px, phone card 167 px |
+| R-095 | 12-10 | self | hud | - | car | speed backing | gp_hints_speed_back sits over sunlit asphalt, not deep shadow; recheck the backing over shadowed road | P2-1100 | 12-11 by P2-1142: contrast test over six grounds passes; sheets read |
 | R-097 | 12-10 | self | hud | - | 10m | hint stack look | still grey: no Teko or Mukta, plain key squares (HUD look pass) | P2-1100 | 12-10 by P2-1124: fixed in the text group rework |
 | R-102 | 12-10 | self | hud | - | 10m | gp_compass_banner | start card and a subtitle stack tight together bottom centre while driving | P2-1101 | 12-10 by P2-1117: gp_captions shots: no Devanagari row, 0 px over the shins, 0 px overlap with the start card |
 | R-103 | 12-10 | self | hud | - | 10m | compass | grey strip and default font; Teko, Mukta and marigold accents are look-pass work | P2-1101 | 12-10 by P2-1121: gp_compass shots: no strip, kit look; giver bearing within 0.001 degrees |
 | R-104 | 12-10 | self | hud | - | check | gp_compass | giver marker on the strip is not bearing-checked: no giver was in range while DRV0 ran | P2-1101 | 12-10 by P2-1121: gp_compass shots: no strip, kit look; giver bearing within 0.001 degrees |
 | R-135 | 12-10 | self | traffic | - | check | CP opposite-way side pairs s2468.2/.3, jn249782331 | still whole-stretch; 2 loops in one mid-task soak, none in the final | P2-1111 | 12-10 by P2-1129: Quick soak, space on, 3 seeds x 60 s: CP, ITO and frame 0 overlaps, 0 loops standing, 0 dead locks, 0 no-blocker (ticks 2.80 / 4.54 / 6.36 ms at load 3.0 to 3.7) |
+| R-151 | 12-10 | self | hud | - | 10m | wanted corner | dim stars faint over bright foliage by day | P2-1116 | 12-11 by P2-1142: contrast test over six grounds passes; sheets read |
+| R-157 | 12-10 | self | hud | - | 10m | world prompt | the halo contrast of the words over a pale yellow roof is 2.6, below the 6.5 over dark ground | P2-1118 | 12-11 by P2-1142: contrast test over six grounds passes; sheets read |
 | R-162 | 12-10 | self | minimap | - | car | giver square | the giver's marigold square can sit under the arrow disc | P2-1119 | 12-10 by P2-1120: gp_minimap_marks_giver: the giver disc moves sideways off the arrow disc, 0 px overlap |
 | R-173 | 12-10 | self | hud | - | car | top right | the money still draws on the old grey panel beside the panel-free stars | P2-1122 | 12-10 by P2-1124: fixed in the text group rework |
 | R-174 | 12-10 | self | hud | - | 10m | top right | large gap between the chips and the money (the empty reserved weapon slot) | P2-1122 | 12-10 by P2-1123: each top right group takes room only as far as it shows; money ends at 203 px with no weapon |
+| R-189 | 12-10 | self | hud | - | 10m | M01 station caption | the caption caught mid fade still reads light over sunlit asphalt even with the day halo | P2-1125 | 12-11 by P2-1142: contrast test over six grounds passes; sheets read |
+| R-194 | 12-10 | self | hud | - | 10m | compass | letters barely legible at 10 m | P2-1125 | 12-11 by P2-1142: contrast test over six grounds passes; sheets read |
+| R-196 | 12-10 | self | hud | - | 10m | saved note | SAVED / MISSION DONE tiny and low contrast by day | P2-1125 | 12-11 by P2-1142: contrast test over six grounds passes; sheets read |
 | R-199 | 12-11 | self | missions | - | check | gp_slice_m01_m02 | the slice scenario (new game, M01, quit, continue, M02) is not built: the harness has no quit and continue path; M02 starts from save fixture m01 | P2-1077 | 12-11 by P2-1141: relaunch step and gp_slice_m01_m02 built and passing |
 
 ## Notes

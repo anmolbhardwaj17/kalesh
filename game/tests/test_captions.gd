@@ -81,14 +81,13 @@ func test_size_and_wrap() -> void:
 	t.ok(rows.size() == 2 and " ".join(rows) == long and absf(a - b) < narrow * 0.35, "two balanced rows (%.0f and %.0f px)" % [a, b])
 
 
-## The caption's own stronger halo (reader 2026-12-10); the prompt keeps the shared shadow.
+## The caption's strong halo (reader 2026-12-10); since P2-1142 it is the kit's one edge, shared by every style.
 func test_caption_halo() -> void:
 	t.ok(int(Style.style("caption").weight) == 500, "the caption is Figtree 500")
 	var cap := Style.shadow_alpha("caption")
-	var shared := Style.shadow_alpha("prompt")
-	t.ok(cap >= 0.8 and cap > shared + 0.1, "the caption halo is %.2f black at the glyph (shared %.2f)" % [cap, shared])
-	t.ok(Style.label_settings("caption").stacked_shadow_count == Style.CAPTION_HALO.size(), "the caption label carries the halo layers")
-	t.ok(Style.label_settings("prompt").stacked_shadow_count == Style.SHADOW_LAYERS.size(), "the prompt keeps the shared shadow")
+	t.ok(cap >= 0.6, "the caption halo is %.2f black at the glyph" % cap)
+	t.ok(Style.label_settings("caption").stacked_shadow_count == Style.edge().size(), "the caption label carries the halo layers")
+	t.ok(Style.layers_of("prompt") == Style.layers_of("caption"), "the prompt takes the same one edge")
 
 
 func test_base_line() -> void:

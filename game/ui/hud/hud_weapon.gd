@@ -57,11 +57,13 @@ var wake_frames := -1
 ## The card's height in the stack (px at 1080p), eased toward the drawn weapon's card.
 var stack_h := 0.0
 var k := 1.0
-var _k_styled := -1.0
+var _k_styled := ""
 var _clip: Label
 var _reserve: Label
 var _icon: TextureRect
 var _shadow: TextureRect
+## The light rim round the side view (hud_style.gd ICON_RIM), so the dark gun holds on dark ground at night.
+var _rim: TextureRect
 
 
 func _init() -> void:
@@ -69,6 +71,9 @@ func _init() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	visible = false
 	_shadow = _icon_rect("Shadow")
+	_rim = _icon_rect("HaloRim")
+	_rim.stretch_mode = TextureRect.STRETCH_SCALE
+	_rim.material = Style.silhouette_material()
 	_icon = _icon_rect("SideView")
 	_clip = _label("Clip")
 	_reserve = _label("Reserve")
@@ -248,10 +253,10 @@ func ammo_shown() -> bool:
 ## the control itself (hud_wanted.gd top_right()).
 func draw_frame(kk: float, delta: float) -> void:
 	k = kk
-	if _k_styled != kk:
+	if _k_styled != Style.edge_key(kk):
 		Style.apply(_clip, "numerals", kk)
 		Style.apply(_reserve, "numerals_dim", kk)
-		_k_styled = kk
+		_k_styled = Style.edge_key(kk)
 	var ammo := ammo_shown()
 	_clip.visible = ammo
 	_reserve.visible = ammo
@@ -278,6 +283,11 @@ func draw_frame(kk: float, delta: float) -> void:
 	_shadow.position = ir.position + Vector2(0.0, SHADOW_DOWN * kk)
 	_shadow.size = ir.size
 	_shadow.modulate = Color(0, 0, 0, SHADOW_A)
+	var g := float(Style.ICON_RIM[0]) * kk
+	_rim.texture = tex
+	_rim.position = ir.position - Vector2(g, g) + Vector2(0.0, float(Style.ICON_RIM[2]) * kk)
+	_rim.size = ir.size + Vector2(g, g) * 2.0
+	_rim.modulate = Style.ICON_RIM[1]
 	var goal := (lay.size as Vector2).y / maxf(kk, 1e-6)
 	# a taller card takes its room at once (nothing under it ever overlaps it); a shorter one gives it back eased
 	stack_h = goal if goal >= stack_h else lerpf(stack_h, goal, 1.0 - exp(-maxf(0.0, delta) / HEIGHT_S))

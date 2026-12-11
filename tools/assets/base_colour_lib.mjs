@@ -62,6 +62,9 @@ function percentile(sorted, p) {
   return sorted[i];
 }
 
+/** (P2-867) Library families whose shader takes its paint from the vertex colour (game/world/plots/fence.gdshader). */
+export const VERTEX_PAINT_FAMILIES = new Set(['fence']);
+
 /**
  * The drawn base colour of one material slot, from the surfaces that carry it. `surfaces` [{colour}] as intake.gd
  * prints them; `id` the library id the slot maps to; `entry` its game/data/materials.json entry (or null).
@@ -81,7 +84,9 @@ export function slotRange(slot, id, surfaces, entry = null) {
     for (const [k, n] of c.vc || []) vcMap.set(k, (vcMap.get(k) || 0) + n);
   }
   const surf = entry?.surface || null;
-  const useColor = surf ? Number(surf.use_color || 0) > 0 : vcAlbedo;
+  // (P2-867) a library family whose shader paints by the vertex colour (fence.gdshader: the plot fence's bars and the
+  // median fence's net, kept on a Blender-made kind by blender_bake.mjs KEEP_SLOTS) draws it, whatever the import flag
+  const useColor = surf ? Number(surf.use_color || 0) > 0 : (vcAlbedo || VERTEX_PAINT_FAMILIES.has(String(entry?.family || '')));
   const vcs = useColor && vcMap.size ? [...vcMap.keys()].map((k) => toLinear(hexRgb(k))) : [[1, 1, 1]];
   const metal = surf ? Number(surf.kind) === BARE_METAL : cols.some((c) => Number(c.metallic) >= 0.5);
   const flat = [];
