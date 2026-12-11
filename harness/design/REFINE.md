@@ -2,7 +2,7 @@
 
 Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows: 202 (open 179, closed 23). Open by sev: car 28, 10m 53, 3m 17, perf 19, check 62.
+Rows: 205 (open 181, closed 24). Open by sev: car 28, 10m 53, 3m 17, perf 19, check 64.
 
 ## How to use it
 
@@ -20,17 +20,17 @@ None: no system has 2 open rows of one class.
 ## Open rows by system
 
 - hud: 40 (car 1, 10m 26, 3m 5, check 8)
-- traffic: 36 (car 5, 10m 2, 3m 1, perf 8, check 20)
-- missions: 16 (car 2, 10m 6, 3m 1, check 7)
+- traffic: 37 (car 5, 10m 2, 3m 1, perf 8, check 21)
+- missions: 15 (car 2, 10m 6, 3m 1, check 6)
 - map screen: 8 (10m 6, check 2)
+- harness: 6 (check 6)
 - minimap: 6 (car 3, 10m 2, 3m 1)
-- harness: 5 (check 5)
 - passengers: 5 (10m 2, 3m 2, check 1)
+- save: 4 (car 1, check 3)
 - backdrop band: 3 (car 2, perf 1)
 - boot: 3 (perf 2, check 1)
 - gps: 3 (car 2, perf 1)
 - people ring: 3 (10m 2, perf 1)
-- save: 3 (car 1, check 2)
 - verify: 3 (perf 1, check 2)
 - bake: 2 (check 2)
 - frame landmarks: 2 (car 2)
@@ -72,7 +72,7 @@ None: no system has 2 open rows of one class.
 - world/ai: 1 (check 1)
 - Yamuna: 1 (10m 1)
 
-## Open rows (179)
+## Open rows (181)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
@@ -251,12 +251,14 @@ None: no system has 2 open rows of one class.
 | R-196 | 12-10 | self | hud | - | 10m | saved note | SAVED / MISSION DONE tiny and low contrast by day | P2-1125 |
 | R-197 | 12-10 | self | traffic | - | check | space ring go() | a refused move reads speed 0 but its wait stays 0 when want is over 0.05, so the wait graph would not list it (refusals are 0 today) | P2-1137 |
 | R-198 | 12-10 | self | traffic | - | check | game/tests/test_traffic_junction.gd | file is 659 lines, over the 600 line module size warning | P2-1137 |
-| R-199 | 12-11 | self | missions | - | check | gp_slice_m01_m02 | the slice scenario (new game, M01, quit, continue, M02) is not built: the harness has no quit and continue path; M02 starts from save fixture m01 | P2-1077 |
 | R-200 | 12-11 | self | missions | - | 10m | M02 jeep cameo | the jeep shows no driver (people are not drawn in vehicles) and is a white MPV with no police marks, so Meera is not seen where the story meets her | P2-1077 |
 | R-201 | 12-11 | self | missions | - | check | M02.js | the M02_chase rear shot is never taken (the dark car never comes within 45 m in sight after 30 m driven) | P2-1077 |
 | R-202 | 12-11 | self | missions | - | car | M02 jeep | the jeep comes in from behind the auto, not out of a real side road | P2-1077 |
+| R-203 | 12-11 | self | save | - | check | relaunch Continue | Continue does not put the player back at the saved place, so the second run starts from the step's query (cp_auto_stand, 19:30) | P2-1141 |
+| R-204 | 12-11 | self | harness | - | check | saves_harness | 3 save folders from older crashed runs remain; node harness/bin/relaunch.mjs --leftovers --clean removes them | P2-1141 |
+| R-205 | 12-11 | self | traffic | - | check | game/ai/traffic_junction.gd | file is now 608 lines, the module size tripwire warns | P2-1153 |
 
-## Closed rows (23)
+## Closed rows (24)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From | Closed |
 |---|---|---|---|---|---|---|---|---|---|
@@ -283,6 +285,7 @@ None: no system has 2 open rows of one class.
 | R-162 | 12-10 | self | minimap | - | car | giver square | the giver's marigold square can sit under the arrow disc | P2-1119 | 12-10 by P2-1120: gp_minimap_marks_giver: the giver disc moves sideways off the arrow disc, 0 px overlap |
 | R-173 | 12-10 | self | hud | - | car | top right | the money still draws on the old grey panel beside the panel-free stars | P2-1122 | 12-10 by P2-1124: fixed in the text group rework |
 | R-174 | 12-10 | self | hud | - | 10m | top right | large gap between the chips and the money (the empty reserved weapon slot) | P2-1122 | 12-10 by P2-1123: each top right group takes room only as far as it shows; money ends at 203 px with no weapon |
+| R-199 | 12-11 | self | missions | - | check | gp_slice_m01_m02 | the slice scenario (new game, M01, quit, continue, M02) is not built: the harness has no quit and continue path; M02 starts from save fixture m01 | P2-1077 | 12-11 by P2-1141: relaunch step and gp_slice_m01_m02 built and passing |
 
 ## Notes
 

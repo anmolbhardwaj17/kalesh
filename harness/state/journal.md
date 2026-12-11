@@ -3752,3 +3752,50 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-11 06:32 replan RP-197 from note mmxia73ge: applied: Mode BLENDER LANE PAUSED switched off, BLENDER LANE BACK on (CLAUDE.md Modes, decisions.md 2026-12-11); Blender lane resumes in .worktrees/blender
 - 2026-12-11 06:32 mentor message mmxia73ge handled (triage direction): Done: the Blender lane is back on. It starts now with P2-835 (street bollards, cones and barricades through the Blender path), next to the world lane. Heavy runs still share two slots so memory stays in check.
 - 2026-12-11 06:33 [P2-835] start (attempt 1): Street bollards and barricades (B6 part 1): road_bollard, traffic_cone and plot_barricade through the Blender path
+- 2026-12-11 06:39 added 12 tasks: P2-1141, P2-1142, P2-1143, P2-1144, P2-1145, P2-1146, P2-1147, P2-1148, P2-1149, P2-1150, P2-1151, P2-1152
+- 2026-12-11 06:40 [P2-1141] tagged: lane gameplay, look false
+- 2026-12-11 06:40 [P2-1142] tagged: lane gameplay, look false
+- 2026-12-11 06:40 [P2-1143] tagged: lane gameplay, look false
+- 2026-12-11 06:40 [P2-1144] tagged: lane gameplay, look false
+- 2026-12-11 06:40 [P2-1145] tagged: lane gameplay, look false
+- 2026-12-11 06:40 [P2-1146] tagged: lane gameplay, look false
+- 2026-12-11 06:40 [P2-1147] tagged: lane gameplay, look false
+- 2026-12-11 06:40 [P2-1148] tagged: lane gameplay, look false
+- 2026-12-11 06:40 [P2-1149] tagged: lane gameplay, look false
+- 2026-12-11 06:40 [P2-1152] tagged: lane gameplay, look false
+- 2026-12-11 06:40 [P2-1150] tagged: lane world, look false
+- 2026-12-11 06:40 [P2-1151] tagged: lane blender, look auto
+- 2026-12-11 06:40 order set: P2-1141, P2-1142, P2-1143, P2-1149, P2-1144, P2-1145, P2-1146, P2-1147, P2-1148, P2-1152
+- 2026-12-11 06:41 [P2-1144] edited: desc+
+- 2026-12-11 06:41 [P2-1145] edited: desc+
+- 2026-12-11 06:41 [P2-1146] edited: desc+
+- 2026-12-11 06:41 [P2-1147] edited: desc+
+- 2026-12-11 06:41 [P3-019] skipped: replaced by the gameplay lane split P2-1144 (combat rules), P2-1145 (protection rules and no-combat zones), P2-1146 (fighter brain), planner REPLAN 2026-12-11
+- 2026-12-11 06:41 [P3-018] edited: title, desc, accept
+- 2026-12-11 06:41 [P3-029] deps now: P3-019, P2-289, P2-165, P2-1144, P2-1145, P2-1146
+- 2026-12-11 06:41 [P3-030] deps now: P3-029, P2-1144
+- 2026-12-11 06:41 [P3-031] deps now: P3-018, P3-028, P3-030, P3-016, P2-961, P2-1147, P2-1145
+- 2026-12-11 06:41 [P3-031] edited: desc+
+- 2026-12-11 06:41 [P3-035] deps now: P3-002, P3-018, P3-019, P2-1147
+- 2026-12-11 06:42 [P2-1141] start (attempt 1): Quit and continue in the harness: a relaunch step that keeps the save, proven by the slice scenario gp_slice_m01_m02
+- 2026-12-11 06:44 [P2-1138] BLOCKED after 3 attempts: Attempt 3: frame passes (22.8 grants a minute, stand 21.4 s under 25, 0 overlaps) and ITO passes, but traffic_ring_cp_space fails: 42.8 s stand, and with the side by side rule alone two bodies inside each other by 0.82 m on 14 checks. Cause: the apart rule assumes each body stays on its lane line, but the live ring slides bodies sideways by up to 1.75 m. Missing foundation: the ledger must bound each body's sideways offset and count it in the width check. The exit queue rule was not tested alone. Main's ledger passes CP at 12.3 s.
+- 2026-12-11 06:47 added 3 tasks: P2-1153, P2-1154, P2-1155
+- 2026-12-11 06:47 [P2-1153] tagged: lane world, look false
+- 2026-12-11 06:48 [P2-1154] tagged: lane world, look false
+- 2026-12-11 06:48 [P2-1155] tagged: lane world, look false
+- 2026-12-11 06:48 [P2-1140] deps now: P2-1155
+- 2026-12-11 06:48 [P2-1139] deps now: P2-1137, P2-1140, P2-1155
+- 2026-12-11 06:48 [P2-1134] deps now: P2-1129, P2-1135, P2-1137, P2-1139, P2-1140, P2-1155
+- 2026-12-11 06:48 [P2-1132] deps now: P2-1135, P2-1133, P2-1134, P2-1137, P2-1139, P2-1140, P2-1155
+- 2026-12-11 06:48 [P2-1140] edited: desc+
+- 2026-12-11 06:48 [P2-1138] skipped: Replaced after its third fail (REPLAN 2026-12-11): the apart rule assumed bodies stay on their lane lines and failed CP (0.82 m overlap, 32.6 to 42.8 s stand). Its work lands as P2-1153 (exit queue rule alone), P2-1154 (sideways offset bound in the ledger, the missing foundation) and P2-1155 (apart rule on the offset bound). WIP stays on branch task/P2-1138-frame-junction-capacity.
+- 2026-12-11 06:48 order set: P2-1153, P2-1154, P2-1155, P2-1140, P2-1139, P2-1133, P2-1134, P2-1132, P2-1113, P2-1086
+- 2026-12-11 06:49 [P2-1153] start (attempt 1): Exit queue rule alone: a junction request refused only by the queue on its own exit holds no later request by order
+- 2026-12-11 07:08 [P2-1141] done: Harness relaunch step: quits through the window close path (quit autosave written) and starts again on the same user data with Continue. gp_relaunch_save: seq, money and flags equal before and after. gp_slice_m01_m02 passes first run with real inputs: new game, M01 pass, relaunch, phone text, M02 pass; both bests, both fares (money 300 to 750 to 950), bag flag kept. Relaunch 0.6 to 1.1 s quit, 7.5 to 10.8 s to control (load 5 to 16). relaunch.mjs with usage; 24 vitest, 9 save tests; check:merge OK 23396f818.
+- 2026-12-11 07:08 refine R-203 added from P2-1141 [check] save: Continue does not put the player back at the saved place, so the second run starts from the step's query (cp_auto_stand, 19:30)
+- 2026-12-11 07:08 refine R-204 added from P2-1141 [check] harness: 3 save folders from older crashed runs remain; node harness/bin/relaunch.mjs --leftovers --clean removes them
+- 2026-12-11 07:08 refine R-199 closed by P2-1141: relaunch step and gp_slice_m01_m02 built and passing
+- 2026-12-11 07:11 [P2-1142] start (attempt 1): HUD words readable over any ground: one contrast check for every text group (HUD refine pass, 5 rows)
+- 2026-12-11 07:19 [P2-1153] done: exit_q lands alone on main: a junction request refused only by the queue on its own exit holds no later request by order. Unit test fails on main's code, passes after; 103 traffic tests incl. safe line and the platoon rank. CP 12.3 s (main 12.3), ITO 0 s, frame 23.7 s under 25, cluster 11.4 grants a minute; 0 overlaps, 0 dead locks, stall 0; shots read. check:merge OK 72fe7bf84. Alone it changes nothing at the three sites: the P2-1138 CP stand came with the apart rule.
+- 2026-12-11 07:19 refine R-205 added from P2-1153 [check] traffic: file is now 608 lines, the module size tripwire warns
+- 2026-12-11 07:20 [P2-1154] start (attempt 1): The space ledger keeps each body's sideways offset and bounds it, and its width checks count it

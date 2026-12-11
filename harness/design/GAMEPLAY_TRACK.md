@@ -189,6 +189,23 @@ Fail rule: one round. A second fail goes to the planner, who cuts it smaller. Le
 
 Each task: one system, 3 own acceptance lines, a side by side sheet against the matching reference image read by an independent reader at the common bar. P2-1103 (HUD settings page) is cut from this pass (DEFERRED.md "HUD settings page"). Grey HUD refine rows folded into these tasks: R-075, R-089, R-091, R-102 (P2-1117), R-085 (P2-1118), R-040 (P2-1119), R-103, R-104 (P2-1121), R-092 (P2-1122), R-037, R-084, R-097, R-043 (P2-1124).
 
+**After the slice (planner REPLAN, 2026-12-11).** M01 and M02 are playable. The lane ran out of ready tasks, so the next block builds the slice in one sitting, two refine passes, the HUD settings page and the pure cores the cop's and the fixer's missions need. File ownership as section 4; the combat core is new in game/combat/ and the wanted core in game/police/ (never game/ai).
+
+| Order | Task | What |
+|---|---|---|
+| 1 | P2-1141 | Quit and continue in the harness (relaunch step) and gp_slice_m01_m02 (new to play: the slice in one sitting) |
+| 2 | P2-1142 | HUD refine pass as a class fix: every text group readable over any ground, one contrast test |
+| 3 | P2-1143 | The chaser's flee mode and the cop's pursuit drill COP1, CP toward ITO (new to play) |
+| 4 | P2-1149 | Missions refine pass: R-143, R-047, R-049, R-128, R-201 |
+| 5 | P2-1144 | Combat rules core (pure) |
+| 6 | P2-1145 | Protection rules and the no-combat zones file (pure) |
+| 7 | P2-1146 | Fighter brain core (pure) |
+| 8 | P2-1147 | Wanted rules core (pure), game/police/ |
+| 9 | P2-1148 | HUD settings page in the pause menu (was P2-1103) |
+| 10 | P2-1152 | M02 jeep cameo from a real side road with Meera at the wheel; waits on P2-1150 |
+
+Other lanes: P2-1150 (world lane) seats a driver in mission cars by look id; P2-1151 (Blender lane) makes the police patrol jeep with an invented livery. P3-019 is skipped (split into P2-1144 to P2-1146); P3-018 keeps only the pursuit and barricade planner. The M03 and M04 play scripts wait for the combat, wanted and pursuit systems in play (DEFERRED.md).
+
 ## 8. Mode line draft for the project rules
 
 ```
