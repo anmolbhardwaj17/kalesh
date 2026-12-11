@@ -3852,3 +3852,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-11 09:35 [P2-1140] edited: desc, accept
 - 2026-12-11 09:35 [P2-1140] edited: accept
 - 2026-12-11 09:35 [P2-1155] start (attempt 3): Land the apart rule on the offset band from its branch: frame grants above main with 0 overlaps, CP under 20 s
+- 2026-12-11 10:05 [P2-1155] done: Landed from its branch: the apart rule on the P2-1154 offset band, a lane change ends across released pieces, a body takes a junction path only with a built way past it. 105 traffic tests (made site 5 of 5 pairs, ceiling 20.0 a minute vs 8.7). CP stand 19.4 s (main 12.3), ITO 0 s, frame 34.3 s under the 40 s lock ceiling with 17.6 grants a minute (main 11.4); 0 overlaps, 0 dead locks, 0 stops with no blocker; the frame chain ends at a granted moving car (a queue). The 20 s frame bar is P2-1140's. check:merge OK 340e99c7d.
