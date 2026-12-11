@@ -43,14 +43,16 @@
       "text": "Vehicle model \"OLA Electric Activa\" by nijjar creative (Sketchfab), changed: simplified, repainted, badges and names removed; in game as the Ullu E-Zip",
       "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
       "source": "https://sketchfab.com/3d-models/ola-electric-activa-e1f193f3097344df851db30d07332257",
-      "since": "P2-054"
+      "since": "P2-054",
+      "note": "P2-850: the same model is also the parked scooter prop (game/assets/library/parked_scooter), rebuilt for parking by tools/assets/two_wheelers_model.mjs: repainted with no source texture or badge, levelled, on a rebuilt stand, Delhi plates and helmets added, wear baked"
     },
     {
       "id": "veh_royal_enfield_b",
       "text": "Vehicle model \"Royal enfield classic 350\" by Mansoor (Sketchfab), changed: simplified, repainted, badges and names removed; in game as the Shahi Thumper 350",
       "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
       "source": "https://sketchfab.com/3d-models/royal-enfield-classic-350-f6495bfbffe443e89c499a2ba8766c88",
-      "since": "P2-054"
+      "since": "P2-054",
+      "note": "P2-850: the same model is also the parked moto prop (game/assets/library/parked_moto), rebuilt for parking by tools/assets/two_wheelers_model.mjs: repainted with no source texture or badge, levelled, on a rebuilt stand, Delhi plates and helmets added, wear baked"
     },
     {
       "id": "veh_innova",

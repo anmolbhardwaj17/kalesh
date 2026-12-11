@@ -346,13 +346,75 @@ def join_thin(ob, thin_m):
         hinges += 1
     bm.to_mesh(me)
     bm.free()
+    smart = np.empty(len(me.loops) * 2, dtype=np.float64)
+    me.uv_layers["bake"].data.foreach_get("uv", smart)
     bpy.ops.object.mode_set(mode="EDIT")
     bpy.ops.mesh.select_all(action="SELECT")
     bpy.ops.uv.unwrap(**op_kwargs(bpy.ops.uv.unwrap, method="ANGLE_BASED", margin=0.002))
     bpy.ops.uv.select_all(action="SELECT")
     bpy.ops.uv.average_islands_scale()
     bpy.ops.object.mode_set(mode="OBJECT")
+    restore_failed(me, smart)
     return hinges
+
+
+def _loop_tri_areas(me, uv):
+    """Per face: (world area, UV area of `uv` (loops x 2), the face's loop indices)."""
+    out = []
+    for p in me.polygons:
+        ls = list(range(p.loop_start, p.loop_start + p.loop_total))
+        pts = uv[ls]
+        a2 = 0.0
+        for k in range(1, len(ls) - 1):
+            u = pts[k] - pts[0]
+            v = pts[k + 1] - pts[0]
+            a2 += 0.5 * abs(u[0] * v[1] - u[1] * v[0])
+        out.append((p.area, a2, ls))
+    return out
+
+
+def restore_failed(me, smart):
+    """(P2-850) The angle based unwrap leaves an island it fails to solve ("Unwrap failed to solve N islands") collapsed
+    or strung out, and the island scale average then blows it up to hundreds of UV units: the pack fits that one island
+    and every other one shrinks to nothing (a decimated scooter's LOD0 at 9 px/m). Each seam island whose UV is empty
+    or much wider than the mesh it covers gets its smart project UV back (pieces part at the old seams, which the pack
+    takes as islands), at the median scale of the solved islands. A mesh with no failed island is left as it was."""
+    uv = np.empty(len(me.loops) * 2, dtype=np.float64)
+    me.uv_layers["bake"].data.foreach_get("uv", uv)
+    uv = uv.reshape(-1, 2)
+    sm = smart.reshape(-1, 2)
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    bm.faces.ensure_lookup_table()
+    isl, _ = _islands_by(bm, lambda e, a, b: not e.seam)
+    faces = _loop_tri_areas(me, uv)
+    co = np.array([v.co[:] for v in me.vertices])
+    rows = []
+    for fs in isl.values():
+        ids = [f.index for f in fs]
+        a3 = sum(faces[i][0] for i in ids)
+        a2 = sum(faces[i][1] for i in ids)
+        ls = [l for i in ids for l in faces[i][2]]
+        ext = float(np.max(uv[ls].max(axis=0) - uv[ls].min(axis=0)))
+        vs = [v.index for f in fs for v in f.verts]
+        diag = float(np.linalg.norm(co[vs].max(axis=0) - co[vs].min(axis=0)))
+        rows.append((ids, ls, a3, a2, ext, diag))
+    bm.free()
+    good = [math.sqrt(r[3] / r[2]) for r in rows if r[2] > 1e-9 and r[3] > 0]
+    if not good:
+        return 0
+    k = float(np.median(good))
+    bad = [r for r in rows if r[2] > 1e-9 and (r[3] <= 0 or math.sqrt(r[3] / r[2]) < k / 8 or r[4] > 4 * k * max(r[5], 1e-4))]
+    if not bad:
+        return 0
+    sfaces = _loop_tri_areas(me, sm)
+    sk = [math.sqrt(f[1] / f[0]) for f in sfaces if f[0] > 1e-9 and f[1] > 0]
+    ks = float(np.median(sk)) if sk else 1.0
+    for ids, ls, a3, a2, ext, diag in bad:
+        uv[ls] = sm[ls] * (k / ks)
+    me.uv_layers["bake"].data.foreach_set("uv", uv.reshape(-1))
+    print("join_thin: %d failed island(s) of %s back to their smart project UV" % (len(bad), me.name))
+    return len(bad)
 
 
 def split_hollow(ob, fill_max, parts):
