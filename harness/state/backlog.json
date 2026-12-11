@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-11T21:43:25.885Z",
+  "updated": "2026-12-11T22:01:17.403Z",
   "phases": [
     {
       "id": "P0",
@@ -21512,14 +21512,17 @@
       "agent": "builder",
       "priority": 3,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-11-26T22:07:31.285Z",
       "type": "tooling",
       "lane": "reel",
       "order": 80,
-      "started": "2026-12-11T21:43:25.885Z"
+      "started": "2026-12-11T21:43:25.885Z",
+      "done": "2026-12-11T22:01:17.385Z",
+      "summary": "cutroom mix <piece>: sound.json cue sheet (music from its beat start with grid edits, ambience bed, plate stems, spot cues with J and L lead and tail, ducking, fades) mixed to the format's loudness target; cue ids resolve through the style pack's sound map, missing files listed; report of cue onsets against plan and a timeline PNG. Logic moved from harness/cine/audio.mjs (deleted). Demo: J cut audio 0.500 s before the picture, 6/6 cues within 0.04 frames; -14.1 LUFS, TP -1.5 dBTP; stem -18.0 dB set and measured; bed duck -10.0 dB set and measured. Timeline PNG read. 187 cutroom tests. check:merge OK 62f830458.",
+      "commit": "62f830458"
     },
     {
       "id": "P2-495",

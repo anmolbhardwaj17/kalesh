@@ -4024,6 +4024,30 @@
       "what": "the master is picture only: plate sound is not carried until the sound mix (P2-494); text events are not burned until P2X-008",
       "from": "P2X-006",
       "state": "open"
+    },
+    {
+      "id": "R-319",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "film sound",
+      "class": "",
+      "sev": "check",
+      "where": "mix onsets",
+      "what": "a quiet stem under music and bed matches its source weakly (ncc 0.16); add an ncc floor or measure against a minus-stem mix",
+      "from": "P2-494",
+      "state": "open"
+    },
+    {
+      "id": "R-320",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "film sound",
+      "class": "",
+      "sev": "check",
+      "where": "levels",
+      "what": "stem and duck levels are measured per cue track before the master limiter, not on the final master",
+      "from": "P2-494",
+      "state": "open"
     }
   ],
   "notes": [
