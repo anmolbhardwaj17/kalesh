@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-11T14:53:55.727Z",
+  "updated": "2026-12-11T15:02:38.199Z",
   "phases": [
     {
       "id": "P0",
@@ -42179,7 +42179,7 @@
     },
     {
       "id": "P2X-001",
-      "phase": "P2X",
+      "phase": "P2",
       "title": "Cutroom package skeleton: config, adapter contract, schemas",
       "desc": "Film lane task (lane reel, worktree .worktrees/reel). Parked in P2X until the owner OKs harness/design/VIDEO_ENGINE_PLAN.md; read that plan first, section 'One package, Kalesh as the first client'. Replan RP-199. Pillar: 2 Filmi, never cheap (one film toolset for marketing pieces, cutscene previs and mission intros). Create cutroom/ at the repo root as a self-contained node package: its own package.json, no import from harness/, game/ or tools/. bin/cutroom.mjs with `doctor` and --help. src/config.mjs loads a project config (cutroom.config.json: the adapter module, the style pack, the pieces folder, the output folder, the house rule files). src/adapter.mjs defines the contract every project implements, subjects(), scout(plan, shapes) and capture(plan, {level: previs or final, shape}), with a validator that names a missing method. JSON schemas with validators for the brief, the plan (a shot list; each shot has an adapter-owned capture block), the edit (an edit list: clips with source, in, out and cut type, text events; cuts are derived from the clips, never typed), the sound cue sheet, the look and the delivery list. A guard test fails on any project word or path in cutroom/ (kalesh, harness/, game/, godot, delhi; case ignored; cutroom/skills/vendor is skipped). Wire cutroom/**/*.test.mjs into vitest and the merge check area list. Files: the film lane edits only cutroom/, harness/film/, game/cine, game/data/cine, game/debug/reel_*.gd and the crew agent files; shared files (project.godot, scenarios.json, GAME_HOOKS.md, ARCHITECTURE.md, READ_MAP.md, package.json, the merge check area list) take small appends only; it never edits game/world, game/render, game/ai, game/vehicles, game/missions, game/ui or game/core/save.gd.",
       "accept": [
