@@ -3751,3 +3751,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-11 06:29 refine R-202 added from P2-1077 [car] missions: the jeep comes in from behind the auto, not out of a real side road
 - 2026-12-11 06:32 replan RP-197 from note mmxia73ge: applied: Mode BLENDER LANE PAUSED switched off, BLENDER LANE BACK on (CLAUDE.md Modes, decisions.md 2026-12-11); Blender lane resumes in .worktrees/blender
 - 2026-12-11 06:32 mentor message mmxia73ge handled (triage direction): Done: the Blender lane is back on. It starts now with P2-835 (street bollards, cones and barricades through the Blender path), next to the world lane. Heavy runs still share two slots so memory stays in check.
+- 2026-12-11 06:33 [P2-835] start (attempt 1): Street bollards and barricades (B6 part 1): road_bollard, traffic_cone and plot_barricade through the Blender path
