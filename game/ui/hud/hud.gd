@@ -139,6 +139,8 @@ var _prompt_id := ""
 var _prompt_base := Vector2.ZERO
 var _last_source := ""
 var _timer_held := false
+## The share of its place the timer holds in the top left stack (hud_motion.gd room_step(), P2-1159).
+var _timer_room := 0.0
 var _peeked := false
 ## The demo text card: a line of game/data/lines (hud('demo', {text})) and its seconds left.
 var demo_text: Dictionary = {}

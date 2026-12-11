@@ -208,6 +208,18 @@ func _of_group(o: Dictionary, group: String) -> Array:
 	return out
 
 
+## The body of a mission actor (P2-1159, the follow marker): a chaser's car, else the actor's own node; null when it
+## does not stand.
+func actor_body(id: String) -> Node3D:
+	var n: Variant = actors.get(id)
+	if not (n is Node3D) or not is_instance_valid(n) or (n as Node).is_queued_for_deletion():
+		return null
+	var v: Variant = n.get("vehicle") if (n as Node).is_in_group("mission_chasers") else null
+	if v is Node3D and is_instance_valid(v):
+		return v
+	return n
+
+
 ## The chasers of the running mission, info() each (state().mission.chasers, P2-1075).
 func chaser_info() -> Array:
 	return _of_group({}, "mission_chasers").map(func(c: Node) -> Dictionary: return c.info())

@@ -19,6 +19,9 @@
 ## diamond) on the city's ground, no longer the grey column; info().markerLook reads it.
 ## P2-1152: a `say` with `on: <event type>` waits for that event from the objective's actor (M02: SI Meera Rana's lines
 ## as her jeep is released from its side road, chaser:release), at most SAY_ON_MAX_S of the objective, then plays.
+## P2-1159 (R-230): an objective that targets an actor (Marker.ACTOR_KINDS: COP1's tail of the stolen car) and has no
+## marker place puts a follow marker on the actor's body (the diamond over the car); marker_at() follows it, so the
+## compass and the world pin carry it, and actor_target_at() gives the minimap its blip (no GPS route to a moving car).
 extends Node
 
 const Core := preload("res://missions/mission_core.gd")
@@ -183,7 +186,7 @@ func _on_event(type: String, d: Dictionary) -> void:
 	if ev != null:
 		ev.emit_event(type, d)
 	if type == "mission:objective":
-		_place_marker(d.get("marker"))
+		_place_marker(d.get("marker"), _target_actor(int(d.get("objective", -1))))
 		_set_gps(d.get("marker"))
 		_say(int(d.get("objective", -1)))
 	elif type in ["mission:fail", "mission:retry", "mission:skip"]:
@@ -267,9 +270,13 @@ static func _chevrons(g: Node) -> int:
 	return int((rib.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX] as PackedVector3Array).size() / 12)
 
 
-func _place_marker(m: Variant) -> void:
+func _place_marker(m: Variant, actor := "") -> void:
 	_clear_marker()
-	if not (m is Dictionary) or core == null:
+	if core == null:
+		return
+	if not (m is Dictionary):
+		if actor != "":
+			_follow_marker(actor)
 		return
 	var w: Variant = core.adapter.to_world(m)
 	var scene := get_tree().current_scene
@@ -284,6 +291,43 @@ func _place_marker(m: Variant) -> void:
 	var py: float = core.adapter.player_pos().y
 	mk.global_position = Vector3(w.x, py if is_finite(py) else 0.0, w.y)
 	_marker = mk
+
+
+## P2-1159 (R-230): the actor an objective targets (its `actor`, when its kind is one of Marker.ACTOR_KINDS and it has
+## no marker place), else "".
+func _target_actor(i: int) -> String:
+	var objs: Array = core.data.get("objectives", []) if core != null else []
+	if i < 0 or i >= objs.size():
+		return ""
+	var o: Dictionary = objs[i]
+	if o.get("marker") is Dictionary or not (str(o.get("kind", "")) in Marker.ACTOR_KINDS):
+		return ""
+	return str(o.get("actor", ""))
+
+
+## The marker on a target actor (mission_marker.gd follow_body): it carries the diamond, and marker_at() follows it.
+func _follow_marker(actor: String) -> void:
+	var scene := get_tree().current_scene
+	if not (scene is Node3D):
+		return
+	var mk := Marker.new()
+	mk.name = "MissionMarker"
+	mk.add_to_group(WorldAdapter.OWNED)
+	mk.follow_body(_actor_body.bind(actor))
+	scene.add_child(mk)
+	_marker = mk
+
+
+func _actor_body(actor: String) -> Variant:
+	return (core.adapter as WorldAdapter).actor_body(actor) if core != null and core.adapter is WorldAdapter else null
+
+
+## The running objective's target actor's place while the marker follows one (the minimap's blip when no GPS target
+## is set, P2-1159), else null.
+func actor_target_at() -> Variant:
+	if _marker == null or not is_instance_valid(_marker) or not _marker.follow.is_valid():
+		return null
+	return _marker.at()
 
 
 ## The route hints of the running objective (its `routes`): [{key, at: Vector2 world x, z}], empty when none.
@@ -303,7 +347,7 @@ func route_hints() -> Array:
 
 ## The current objective's marker in world metres, or null (the compass strip reads it, P2-1101).
 func marker_at() -> Variant:
-	return _marker.global_position if _marker != null and is_instance_valid(_marker) else null
+	return _marker.at() if _marker != null and is_instance_valid(_marker) else null
 
 
 func _clear_marker() -> void:

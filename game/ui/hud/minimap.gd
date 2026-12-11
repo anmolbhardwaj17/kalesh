@@ -16,7 +16,8 @@
 ##           14 px, full from 74 px; minimap_model.gd route_alpha); dashes from its end to the dot when it ends short
 ##           of the goal (gps.gd interim)
 ##   blip    the target: a filled dot in the route colour, on the panel's rounded edge (where the ray from the arrow
-##           crosses it) when off the map, drawn over the edge (not clipped); the player arrow low in the middle
+##           crosses it) when off the map, drawn over the edge (not clipped); the player arrow low in the middle;
+##           (P2-1159) a target actor the mission marker follows (no GPS target): the blip on it, the straight distance
 ##   marks   (P2-1120) the givers, custom markers and route stops as the kit's icons (hud_style.gd ICONS), pushed off
 ##           the distance text, the north disc and the arrow disc by the least move (minimap_model.gd settle)
 ##   readout the distance left along the route, on the top edge (plus the straight line from its end to the target
@@ -243,7 +244,7 @@ func refresh(player: Node3D, mode: String, on_mission: bool, hurt: bool, scale_k
 	var world := get_tree().get_first_node_in_group("world_stream")
 	var gps: Node = _gps(world)
 	in_vehicle = mode == "vehicle"
-	var has_target: bool = gps != null and gps.target != Vector3.INF
+	var has_target: bool = (gps != null and gps.target != Vector3.INF) or follow_target() != Vector3.INF
 	var kmh := absf(float(player.get("speed"))) * 3.6 if in_vehicle and "speed" in player else 0.0
 	model.seen(in_vehicle, on_mission, has_target, hurt, kmh)
 	wants = model.visible()
@@ -349,7 +350,10 @@ func _build_roads(lanes: RefCounted) -> void:
 ## The GPS route left from the player, the blip and the distance readout.
 func _show_route(gps: Node, xf: Transform2D) -> void:
 	var on: bool = gps != null and gps.target != Vector3.INF
-	target_kind = str(gps.get("kind")) if on and "kind" in gps else ("objective" if on else "")
+	# P2-1159 (R-230): with no GPS target, a target actor the mission marker follows is the blip (no route line)
+	var follow: Vector3 = Vector3.INF if on else follow_target()
+	var any := on or follow != Vector3.INF
+	target_kind = (str(gps.get("kind")) if "kind" in gps else "objective") if on else ("objective" if any else "")
 	var col := WAYPOINT if target_kind == "waypoint" else OBJECTIVE
 	var pts3: PackedVector3Array = gps.route.get("points", PackedVector3Array()) if on and not (gps.route as Dictionary).is_empty() else PackedVector3Array()
 	var plan := PackedVector2Array()
@@ -361,6 +365,8 @@ func _show_route(gps: Node, xf: Transform2D) -> void:
 	if left_m >= 0.0 and bool(gps.route.get("interim", false)):
 		var e: Vector3 = gps.route.end
 		left_m += Vector2(gps.target.x - e.x, gps.target.z - e.z).length()
+	if follow != Vector3.INF:
+		left_m = Vector2(follow.x, follow.z).distance_to(player_plan)
 	var sig := "%d:%s:%s" % [pts3.size(), left[0] if left.size() > 0 else Vector2.ZERO, target_kind]
 	if sig != _route_sig:
 		_route_sig = sig
@@ -384,8 +390,8 @@ func _show_route(gps: Node, xf: Transform2D) -> void:
 		route_px.append(xf * q)
 	route_read = Model.route_look(route_px, arrow_px, Rect2(Vector2.ZERO, size), CORNER * k, ROUTE_GLOW_PX * 0.5 * k, k) \
 		if _route.visible else {}
-	target_plan = Vector2(gps.target.x, gps.target.z) if on else Vector2.INF
-	if on:
+	target_plan = Vector2(gps.target.x, gps.target.z) if on else (Vector2(follow.x, follow.z) if any else Vector2.INF)
+	if any:
 		var c := Model.edge_dot(xf * target_plan, arrow_px, Rect2(Vector2.ZERO, size), CORNER * k)
 		blip = {"pos": c.pos, "clamped": c.clamped, "edge": c.edge}
 		_top.dest_at = c.pos
@@ -401,7 +407,7 @@ func _show_route(gps: Node, xf: Transform2D) -> void:
 	_over.cont = cont
 	_over.cont_col = col
 	_over.k = k
-	_readout.visible = on and left_m >= 0.0
+	_readout.visible = any and left_m >= 0.0
 	readout_overlap = 0.0
 	if _readout.visible:
 		if _readout_k != Style.edge_key(k):
@@ -419,6 +425,13 @@ func _show_route(gps: Node, xf: Transform2D) -> void:
 		var bp: Vector2 = blip.pos if not blip.is_empty() else Vector2.INF
 		_readout.position = Model.readout_at(size, rz, bp, (DEST_R + 2.0) * k, 12 * k, [[north_px, (NORTH_DISC + 2.0) * k]])
 		readout_overlap = Model.readout_overlap(Rect2(_readout.position, rz), bp, (DEST_R + 2.0) * k)
+
+
+## The target actor the mission marker follows (world metres, P2-1159), Vector3.INF when none.
+func follow_target() -> Vector3:
+	var ms := get_node_or_null("/root/Missions")
+	var v: Variant = ms.call("actor_target_at") if ms != null and ms.has_method("actor_target_at") else null
+	return v if v is Vector3 else Vector3.INF
 
 
 ## The talk givers of the playing lead inside the map (GP-10): raw marks [{kind, id, at (map px), clamped}].
