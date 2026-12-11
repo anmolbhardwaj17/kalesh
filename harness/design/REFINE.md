@@ -2,7 +2,7 @@
 
 Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows: 333 (open 290, closed 43). Open by sev: car 35, 10m 65, 3m 43, perf 29, check 118.
+Rows: 336 (open 293, closed 43). Open by sev: car 35, 10m 67, 3m 44, perf 29, check 118.
 
 ## How to use it
 
@@ -53,6 +53,7 @@ None: no system has 2 open rows of one class.
 - cc_median_fence: 2 (10m 1, 3m 1)
 - film finish: 2 (check 2)
 - film sound: 2 (check 2)
+- film text: 2 (10m 2)
 - film titles: 2 (check 2)
 - frame landmarks: 2 (car 2)
 - givers: 2 (10m 1, check 1)
@@ -72,6 +73,7 @@ None: no system has 2 open rows of one class.
 - far ring: 1 (car 1)
 - far_ring_edge check: 1 (check 1)
 - film: 1 (10m 1)
+- film end card: 1 (3m 1)
 - ground bench: 1 (3m 1)
 - harness task tool: 1 (check 1)
 - intake spec (Blender): 1 (check 1)
@@ -107,7 +109,7 @@ None: no system has 2 open rows of one class.
 - world/props: 1 (car 1)
 - Yamuna: 1 (10m 1)
 
-## Open rows (290)
+## Open rows (293)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
@@ -401,6 +403,9 @@ None: no system has 2 open rows of one class.
 | R-331 | 12-11 | self | combat | - | 3m | takedown_bittu | the clinch puts the arms into the victim's shoulder | P2-1162 |
 | R-332 | 12-11 | self | hud | - | 10m | weapon card | in the takedown shot the fists card shows a blob shape, not the fist icon | P2-1162 |
 | R-333 | 12-11 | self | input | - | check | melee | camera shake has no pause menu row and attack, block, dodge have no pad buttons | P2-1162 |
+| R-334 | 12-11 | self | film text | - | 10m | 9:16 location title | lines 2 and 3 read 9.4 px on a phone and are faint over pale sky and the pole | P2-492 |
+| R-335 | 12-11 | self | film text | - | 10m | 16:9 hook line | centred over the busy street, 9.3 px on a phone, weak contrast | P2-492 |
+| R-336 | 12-11 | self | film end card | - | 3m | wordmark | the brown DELHI line is barely readable on the dark field; the black-ground request may fix it | P2-492 |
 
 ## Closed rows (43)
 

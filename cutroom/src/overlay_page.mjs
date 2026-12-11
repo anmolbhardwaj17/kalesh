@@ -2,7 +2,8 @@
 // draws over a see-through background. Text appears whole: no shadow, no outline, no type-on; a style's box is a plain
 // square-cornered fill. Every size, position, font and colour comes from the laid-out events (textstyle.mjs).
 // In the page:  __ready()   waits for every font face and card image; rejects naming one that failed
-//               __measure() the layout box of each event: { <id>: { x0, y0, x1, y1 } } (x1, y1 exclusive)
+//               __measure() the layout box of each event: { <id>: { x0, y0, x1, y1 } } (x1, y1 exclusive); a card on a
+//                           field: the image's box
 //               __show(id)  shows that one event alone, at full opacity (null hides all)
 import fs from 'node:fs';
 import path from 'node:path';
@@ -29,7 +30,11 @@ function textHtml(e) {
   return `<div class="ev" id="${esc(e.id)}" style="left:${e.x}px;top:${e.y}px;transform:${shift(e.anchor)};text-align:${e.align};${box}">${lines}</div>`;
 }
 
-const cardHtml = (e) => `<img class="ev" id="${esc(e.id)}" src="${dataUrl(e.image)}" style="left:${e.x}px;top:${e.y}px;width:${e.width}px;height:auto;transform:${shift(e.anchor)}">`;
+const cardImg = (e, attrs) => `<img ${attrs} src="${dataUrl(e.image)}" style="position:absolute;left:${e.x}px;top:${e.y}px;width:${e.width}px;height:auto;transform:${shift(e.anchor)}">`;
+/** A card: its image; with a field, a full-frame plain field under it (the event's box is still the image's). */
+const cardHtml = (e, W, H) => (e.field
+  ? `<div class="ev" id="${esc(e.id)}" style="left:0;top:0;width:${W}px;height:${H}px;background:${css(e.field)};">${cardImg(e, 'class="box"')}</div>`
+  : cardImg(e, `class="ev" id="${esc(e.id)}"`));
 
 /** The page for a frame of W x H: the fonts the events use, inlined, and every event hidden. */
 export function pageHtml({ W, H, events, fonts, fontDir }) {
@@ -43,17 +48,17 @@ html,body{margin:0;padding:0;width:${W}px;height:${H}px;overflow:hidden;backgrou
 .ev{position:absolute;visibility:hidden;white-space:pre;box-sizing:border-box;width:max-content;}
 .ln{display:block;}
 </style></head><body>
-${events.map((e) => (e.kind === 'card' ? cardHtml(e) : textHtml(e))).join('\n')}
+${events.map((e) => (e.kind === 'card' ? cardHtml(e, W, H) : textHtml(e))).join('\n')}
 <script>
 const LOADS = ${JSON.stringify(loads)};
 window.__ready = async () => {
   for (const f of LOADS) { const got = await document.fonts.load(f); if (!got.length) throw new Error('font did not load: ' + f); }
   await document.fonts.ready;
-  for (const img of document.querySelectorAll('img.ev')) await img.decode().catch(() => { throw new Error('card image did not load: ' + img.id); });
+  for (const img of document.querySelectorAll('img')) await img.decode().catch(() => { throw new Error('card image did not load: ' + (img.id || img.parentElement.id)); });
   return true;
 };
 window.__measure = () => Object.fromEntries([...document.querySelectorAll('.ev')].map((el) => {
-  const b = el.getBoundingClientRect();
+  const b = (el.querySelector('.box') || el).getBoundingClientRect();
   return [el.id, { x0: Math.floor(b.left), y0: Math.floor(b.top), x1: Math.ceil(b.right), y1: Math.ceil(b.bottom) }];
 }));
 window.__show = (id) => { for (const el of document.querySelectorAll('.ev')) el.style.visibility = el.id === id ? 'visible' : 'hidden'; return true; };

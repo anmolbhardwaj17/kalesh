@@ -1,0 +1,14 @@
+{
+  "about": "P2-492: the sound map of the Kalesh style pack: cue ids to the nine reel effects (public/assets/audio/sfx, registered as sfx_reel_* requests). Files are relative to this file.",
+  "sounds": {
+    "sfx_reel_auto_passby": "../../../public/assets/audio/sfx/sfx_reel_auto_passby.mp3",
+    "sfx_reel_birds_morning": "../../../public/assets/audio/sfx/sfx_reel_birds_morning.mp3",
+    "sfx_reel_city_ambience": "../../../public/assets/audio/sfx/sfx_reel_city_ambience.mp3",
+    "sfx_reel_engine_passby": "../../../public/assets/audio/sfx/sfx_reel_engine_passby.mp3",
+    "sfx_reel_impact": "../../../public/assets/audio/sfx/sfx_reel_impact.mp3",
+    "sfx_reel_night_crickets": "../../../public/assets/audio/sfx/sfx_reel_night_crickets.mp3",
+    "sfx_reel_riser": "../../../public/assets/audio/sfx/sfx_reel_riser.mp3",
+    "sfx_reel_whoosh": "../../../public/assets/audio/sfx/sfx_reel_whoosh.mp3",
+    "sfx_reel_wind_high": "../../../public/assets/audio/sfx/sfx_reel_wind_high.mp3"
+  }
+}

@@ -4242,3 +4242,9 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-12 04:28 refine R-331 added from P2-1162 [3m] combat: the clinch puts the arms into the victim's shoulder
 - 2026-12-12 04:28 refine R-332 added from P2-1162 [10m] hud: in the takedown shot the fists card shows a blob shape, not the fist icon
 - 2026-12-12 04:28 refine R-333 added from P2-1162 [check] input: camera shake has no pause menu row and attack, block, dodge have no pad buttons
+- 2026-12-12 04:31 [P2-1163] start (attempt 1): Enemy fighters in the city: thugs, foot officers and a fleeing suspect on the fighter brain
+- 2026-12-12 04:31 [P2-492] start (attempt 1): Kalesh style pack: text styles, the wordmark end card, safe areas
+- 2026-12-12 05:05 [P2-492] done: Kalesh style pack: game/data/cine/text_styles.json is the one source (owner positions), harness/film/style/pack.json points at fonts, sounds, looks, music; cutroom stylepack.mjs and key.mjs; end card field and hold_s. Golden plate proof: 9:16 boxes exact (title right 990 top 270, subtitle bottom 1420, hook 540,820), 16:9 inside safe; end card 1.200 s, wordmark fringe 0 of 21,650 edge px. Phone sheets read. Request keyart_kalesh_wordmark_black. 240 cutroom tests. check:merge OK 47f13c1ab.
+- 2026-12-12 05:05 refine R-334 added from P2-492 [10m] film text: lines 2 and 3 read 9.4 px on a phone and are faint over pale sky and the pole
+- 2026-12-12 05:05 refine R-335 added from P2-492 [10m] film text: centred over the busy street, 9.3 px on a phone, weak contrast
+- 2026-12-12 05:05 refine R-336 added from P2-492 [3m] film end card: the brown DELHI line is barely readable on the dark field; the black-ground request may fix it

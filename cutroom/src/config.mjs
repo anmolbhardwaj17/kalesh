@@ -8,13 +8,15 @@
 //     "output":  "./out/film",           plates, cuts and masters (made on first use)
 //     "rules":   ["./film/RULES.md"],    the house rule files the crew reads
 //     "formats": "./film/formats"        optional: the project's own format rows, added to the package's formats/
-//     "music":   "./assets/music"        optional: the music folder, tracks by mood with sidecars (default <style>/music)
+//     "music":   "./assets/music"        optional: the music folder, tracks by mood with sidecars (default the style
+//                                        pack's: <style>/music, or the music folder its pack.json names)
 //   }
 // readConfig parses and resolves; checkConfig checks every part and returns one row per part for doctor.
 import fs from 'node:fs';
 import path from 'node:path';
 import { loadAdapter, isBuiltin, builtinPath } from './adapter.mjs';
 import { validateFile, formatErrors } from './schemas.mjs';
+import { stylePack } from './stylepack.mjs';
 
 export const CONFIG_NAME = 'cutroom.config.json';
 export const PARTS = ['adapter', 'style', 'pieces', 'output', 'rules'];
@@ -57,7 +59,7 @@ export function readConfig(file) {
     output: at(raw.output),
     rules: Array.isArray(raw.rules) ? raw.rules.map(at).filter(Boolean) : [],
     formats: at(raw.formats),
-    music: raw.music !== undefined ? at(raw.music) : at(raw.style) && path.join(at(raw.style), 'music'),
+    music: raw.music !== undefined ? at(raw.music) : at(raw.style) && stylePack(at(raw.style)).music,
   };
   return out;
 }
@@ -91,10 +93,12 @@ export async function checkConfig(cfg) {
     }
   }
 
-  // style pack: a folder; every looks/*.json must pass the look schema
+  // style pack: a folder; its pack.json (when there is one) must resolve; every looks/*.json must pass the look schema
+  const sp = p.style && isDir(p.style) ? stylePack(p.style) : null;
   if (!p.style || !isDir(p.style)) rows.push({ part: 'style', ok: false, path: rel(p.style), detail: 'no such folder' });
+  else if (sp.errors.length) rows.push({ part: 'style', ok: false, path: rel(p.style), detail: sp.errors.join('; ') });
   else {
-    const looksDir = path.join(p.style, 'looks');
+    const looksDir = sp.looks;
     const looks = isDir(looksDir) ? fs.readdirSync(looksDir).filter((f) => f.endsWith('.json')).sort() : [];
     const bad = looks.flatMap((f) => {
       const r = validateFile('look', path.join(looksDir, f));
@@ -102,7 +106,7 @@ export async function checkConfig(cfg) {
     });
     rows.push(bad.length
       ? { part: 'style', ok: false, path: rel(p.style), detail: bad.join('; ') }
-      : { part: 'style', ok: true, path: rel(p.style), detail: `${looks.length} look${looks.length === 1 ? '' : 's'}` });
+      : { part: 'style', ok: true, path: rel(p.style), detail: `${looks.length} look${looks.length === 1 ? '' : 's'}${sp.file ? ', parts from pack.json' : ''}` });
   }
 
   // pieces: a folder

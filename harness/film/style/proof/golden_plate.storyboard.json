@@ -1,0 +1,18 @@
+{
+  "date": "p2-492-style-proof",
+  "idea": "P2-492: the golden street plate under the Kalesh style pack's test render. One held camera at the fixed view pd01_market_fp_n (harness/data/zone_views.json: eye 1306.5, -4187.8 at 1.7 m, looking north up the market toward 1313.4, -4227.2), day, traffic and people on, scouted in both shapes. The stills are the plates the title, subtitle, hook line and end card are laid over (node harness/film/stylepack.mjs proof).",
+  "shots": [
+    {
+      "id": "market_fp_n",
+      "time_of_day": 15,
+      "duration_s": 2,
+      "subject": { "kind": "place", "id": "PD-01" },
+      "keys": [
+        { "t": 0, "pos": [1306.5, 1.7, -4187.8], "look": [1313.4, 1.7, -4227.2], "fov": 60 },
+        { "t": 2, "pos": [1306.5, 1.7, -4187.8], "look": [1313.4, 1.7, -4227.2], "fov": 60 }
+      ],
+      "ground_rel": true,
+      "stage": [1306.5, -4187.8]
+    }
+  ]
+}

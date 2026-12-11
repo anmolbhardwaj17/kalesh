@@ -1,0 +1,4 @@
+{
+  "about": "A style pack that keeps no text styles of its own: pack.json points at the text styles of style_b (fonts and card images default to that file's folder), so one file can stay the single source another tool also reads.",
+  "text": "../style_b/text.json"
+}
