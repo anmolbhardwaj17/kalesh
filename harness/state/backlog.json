@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-11T11:33:20.156Z",
+  "updated": "2026-12-11T11:33:23.462Z",
   "phases": [
     {
       "id": "P0",
@@ -3437,11 +3437,12 @@
       "agent": "content-writer",
       "priority": 3,
       "kind": "content",
-      "status": "todo",
+      "status": "skipped",
       "attempts": 0,
       "notes": [
         "Anmol 2026-11-14: every directed scene in M01 to M04 gets a written shot list (shot type, lens, move, light, sound cue) following STYLE_BIBLE.md 'Cinematography and cutscenes' and the P3-009 library, before it is built.",
-        "M01 and M02 lines are P2-1072; M03 and M04 remain."
+        "M01 and M02 lines are P2-1072; M03 and M04 remain.",
+        "skipped: M01 and M02 lines done by P2-1072 and P2-1115; M03 and M04 lines are P2-1158 (planner REPLAN 2026-12-11)"
       ],
       "created": "2026-11-11T12:33:40.827Z",
       "type": "content"
