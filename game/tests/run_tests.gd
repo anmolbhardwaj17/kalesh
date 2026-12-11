@@ -3,6 +3,9 @@
 ## Each suite is a script in SUITES that extends RefCounted, has `var t` (the assert helper, tests/check.gd) and
 ## `var tree` (this SceneTree), and methods named test_* (a test may await engine frames). Prints PASS or FAIL per test
 ## (SKIP when a test skips itself with t.skip, P2-741) and exits 1 on any failure.
+## (P2-1187) Every result line ends with the test's wall seconds, and the run ends with a table of the 10 slowest tests.
+## godot.mjs runs the suite in parts (harness/verify/godot_parts.json): GODOT_TEST_SKIP names the tests a part leaves
+## to another part, GODOT_TEST_PICK the only tests a part runs; both are "<suite> <test>" labels, comma separated.
 extends SceneTree
 
 const Check := preload("res://tests/check.gd")
@@ -195,21 +198,34 @@ func _run_all() -> void:
 	var failed := 0
 	var skipped := 0
 	var tripped: Array[Dictionary] = []
+	var times: Array[Dictionary] = []
+	var run_t0 := Time.get_ticks_usec()
 	# GODOT_TEST_ONLY=<part of a suite path>[,<another>] runs only the matching suites (a quick loop on a few suites)
 	var only := Array(OS.get_environment("GODOT_TEST_ONLY").split(",", false))
+	var skip_set := _label_set("GODOT_TEST_SKIP")
+	var pick_set := _label_set("GODOT_TEST_PICK")
 	for path in SUITES:
 		if not only.is_empty() and not only.any(func(o: String) -> bool: return o.strip_edges() in path):
 			continue
+		var base: String = str(path).get_file().get_basename()
+		if not pick_set.is_empty() and not pick_set.keys().any(func(l: String) -> bool: return l.begins_with(base + " ")):
+			continue
+		var load_t0 := Time.get_ticks_usec()
 		var script: GDScript = load(path)
 		if script == null or not script.can_instantiate():
 			failed += 1
 			print("FAIL ", path, " does not load (see the SCRIPT ERROR lines above)")
 			continue
 		var suite: RefCounted = script.new()
+		times.append({"label": "%s (load)" % base, "sec": (Time.get_ticks_usec() - load_t0) / 1e6})
 		for m in suite.get_method_list():
 			var name: String = m.name
 			if not name.begins_with("test_"):
 				continue
+			var label := "%s %s" % [base, name]
+			if skip_set.has(label) or (not pick_set.is_empty() and not pick_set.has(label)):
+				continue
+			var t0 := Time.get_ticks_usec()
 			var t := Check.new()
 			suite.set("t", t)
 			suite.set("tree", self)
@@ -219,22 +235,24 @@ func _run_all() -> void:
 			# such objects of the earlier tests were still waiting when test_streaming took its count before a build
 			for i in 2:
 				await process_frame
-			var label := "%s %s" % [path.get_file().get_basename(), name]
+			var sec := (Time.get_ticks_usec() - t0) / 1e6
+			times.append({"label": label, "sec": sec})
 			for w: Dictionary in t.warnings:
 				tripped.append({"name": w.name, "item": "%s: %s" % [label, w.item], "source": "godot"})
 				print("WARN tripwire ", w.name, ": ", label, ": ", w.item)
 			if t.failures.is_empty() and t.skipped != "":
 				skipped += 1
-				print("SKIP ", label, ": ", t.skipped)
+				print("SKIP ", label, ": ", t.skipped, " (%.2f s)" % sec)
 			elif t.failures.is_empty():
 				passed += 1
-				print("PASS ", label, " (", t.checks, " checks)")
+				print("PASS ", label, " (%d checks, %.2f s)" % [t.checks, sec])
 			else:
 				failed += 1
-				print("FAIL ", label)
+				print("FAIL ", label, " (%.2f s)" % sec)
 				for f in t.failures:
 					print("    ", f)
 	Check.remove_tree(Check.run_dir())
+	_print_slowest(times, (Time.get_ticks_usec() - run_t0) / 1e6)
 	# (P2-741) skipped tests (WARN SKIP lines above) count neither way; the summary line below keeps its form (godot.mjs reads it)
 	if skipped > 0:
 		print("WARN godot tests skipped: %d (inputs this checkout lacks, see the SKIP lines)" % skipped)
@@ -247,6 +265,29 @@ func _run_all() -> void:
 	# to wait for the static surface sets load: collect it, or the quit prints "Pages in use ... WorkerThreadPool::Group"
 	preload("res://render/materials/surface_sets.gd").finish()
 	quit(1 if failed > 0 or passed == 0 else 0)
+
+
+## (P2-1187) GODOT_TEST_<name> as a set of "<suite> <test>" labels (empty when unset).
+func _label_set(env: String) -> Dictionary:
+	var out := {}
+	for l in OS.get_environment(env).split(",", false):
+		var k := l.strip_edges()
+		if k != "":
+			out[k] = true
+	return out
+
+
+## (P2-1187) The 10 slowest tests of this run, slowest first; godot.mjs reads the per-test seconds from the result lines.
+func _print_slowest(times: Array[Dictionary], wall: float) -> void:
+	times.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a.sec > b.sec)
+	var sum := 0.0
+	var n := 0
+	for e in times:
+		sum += e.sec
+		n += 0 if str(e.label).ends_with(" (load)") else 1
+	print("godot test timings: %d tests in %.1f s (%.1f s outside tests and suite loads); the 10 slowest:" % [n, wall, wall - sum])
+	for i in mini(10, times.size()):
+		print("  %7.2f s  %s" % [times[i].sec, times[i].label])
 
 
 ## (P2-481) Appends the warnings, one JSON line each, to the log testguard.mjs names in KALESH_TRIPWIRE_LOG.

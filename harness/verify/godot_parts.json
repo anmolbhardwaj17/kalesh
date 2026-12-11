@@ -1,0 +1,61 @@
+{
+  "_doc": "(P2-1187) npm run test:godot runs game/tests/run_tests.gd in two parts, each its own engine run with its own wall limit (seconds, x3 when the 1 minute load is over half the cores; KALESH_GODOT_TEST_MS overrides both): main runs every test except slow.tests, slow runs only slow.tests. Both parts run in every npm run test:godot (the window and npm test), so every test still runs. A slow test is \"<suite> <test>\", the label of the runner's PASS line; godot.mjs refuses the config (runs nothing) when a label names no suite of SUITES or no method of its suite, or appears twice. sec is the test's time in the timing run that put it here (2026-12-11, load 8 to 14 on 12 cores; the suite is one GDScript thread, so the load barely moves it: the quiet window run of the same day cut at the same place). The rule: a test of 15 s or more goes to the slow set; the main part then ran 273 s of its 420 s and the slow set 494 s of its 720 s. The last run's times: node harness/bin/godotparts.mjs times.",
+  "main": {
+    "limitS": 420
+  },
+  "slow": {
+    "limitS": 720,
+    "tests": [
+      {
+        "test": "test_traffic_junction test_rank_runs_the_main_road_in_platoons",
+        "sec": 198.8,
+        "why": "traffic soak: six seeds of the four way, first come first served and by rank"
+      },
+      {
+        "test": "test_traffic_frame_cluster test_frame_cluster_runs_what_shares_no_space",
+        "sec": 84.1,
+        "why": "traffic soak: every pair of the frame cluster plus two saturated seeds of 60 s"
+      },
+      {
+        "test": "test_placement_layers test_the_test_tiles_have_no_two_placements_in_one_plane",
+        "sec": 41.6,
+        "why": "scans every placement of the test tiles"
+      },
+      {
+        "test": "test_vehicle_replay test_hand_written_tunes_replay_as_recorded_on_main",
+        "sec": 40.4,
+        "why": "replays every hand written tune"
+      },
+      {
+        "test": "test_traffic_separation test_the_ring_road_at_ito_is_reported",
+        "sec": 27.4,
+        "why": "traffic soak at ITO"
+      },
+      {
+        "test": "test_traffic_separation test_no_overlap_on_the_frame_ring_road",
+        "sec": 25.5,
+        "why": "traffic soak on the frame ring road"
+      },
+      {
+        "test": "test_traffic_frame_cluster test_a_bus_beside_a_queue_is_not_starved",
+        "sec": 22.5,
+        "why": "traffic soak: buses beside a saturated queue"
+      },
+      {
+        "test": "test_mesh_finish test_no_landmark_recipe_has_two_faces_in_one_plane",
+        "sec": 18.4,
+        "why": "builds every landmark recipe"
+      },
+      {
+        "test": "test_traffic_frame_cluster test_each_movement_drains_as_a_platoon",
+        "sec": 17.9,
+        "why": "traffic soak: each movement saturated alone"
+      },
+      {
+        "test": "test_mh_dress test_no_skin_through_the_cloth_in_walk_sit_and_squat",
+        "sec": 17.5,
+        "why": "poses every dressed body"
+      }
+    ]
+  }
+}

@@ -4,7 +4,8 @@
 //   node harness/bin/godot.mjs --version        prints "<version> <binary path>" (the pinned version, checked)
 //   node harness/bin/godot.mjs path             prints the binary path only
 //   node harness/bin/godot.mjs check            headless import of the project; fails on any ERROR or SCRIPT ERROR line
-//   node harness/bin/godot.mjs test             import, then the headless GDScript tests (game/tests/run_tests.gd)
+//   node harness/bin/godot.mjs test             import, then the headless GDScript tests (game/tests/run_tests.gd), in the
+//                                               parts of harness/verify/godot_parts.json, each with its own limit (P2-1187)
 //   node harness/bin/godot.mjs parse            import, then load every .gd under game/ (game/tests/parse_all.gd)
 //   node harness/bin/godot.mjs frame <out.png>  one windowed frame of the main scene through Movie Maker
 //                                               (--frames N, default 30; --resolution WxH, default 1280x720)
@@ -21,6 +22,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { spawn, spawnSync, execFile } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { PARTS_FILE, TIMES_FILE, checkParts, parseResults, planParts, readParts, readSuites, summaryOf, timingTable } from './godotparts.mjs';
 
 const ROOT = process.env.HARNESS_ROOT
   ? path.resolve(process.env.HARNESS_ROOT)
@@ -317,8 +319,8 @@ export function startFocusGuard(proc, { headless = false, intervalMs = 25, windo
   return handle;
 }
 
-function runGodot(bin, args, { timeoutMs = 300000, echo = true } = {}) {
-  const r = spawnSync(bin, args, { cwd: ROOT, encoding: 'utf8', timeout: timeoutMs, maxBuffer: 64 * 1024 * 1024 });
+function runGodot(bin, args, { timeoutMs = 300000, echo = true, env = null } = {}) {
+  const r = spawnSync(bin, args, { cwd: ROOT, encoding: 'utf8', timeout: timeoutMs, maxBuffer: 64 * 1024 * 1024, ...(env ? { env: { ...process.env, ...env } } : {}) });
   const out = stripAnsi(`${r.stdout || ''}${r.stderr || ''}`);
   if (echo && out.trim()) process.stdout.write(out.endsWith('\n') ? out : out + '\n');
   return { status: r.status ?? (r.signal ? 1 : 0), out, timedOut: r.error?.code === 'ETIMEDOUT' };
@@ -361,7 +363,7 @@ async function main(argv) {
   const allowDownload = !args.includes('--no-download');
   const cmd = args.find((a) => !a.startsWith('--')) || (args.includes('--version') ? '--version' : 'help');
   if (cmd === 'help') {
-    console.log(fs.readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(1, 13).map((l) => l.replace(/^\/\/ ?/, '')).join('\n'));
+    console.log(fs.readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(1, 14).map((l) => l.replace(/^\/\/ ?/, '')).join('\n'));
     return 0;
   }
   const g = await resolveGodot({ allowDownload });
@@ -375,6 +377,14 @@ async function main(argv) {
     return code;
   }
   if (cmd === 'test') {
+    // (P2-1187) refuse a broken parts config before anything runs
+    const partsCfg = readParts(ROOT);
+    const suites = readSuites(ROOT);
+    const refused = checkParts(partsCfg, suites);
+    if (refused.length) {
+      for (const e of refused) console.log(`godot test: REFUSED ${PARTS_FILE}: ${e}`);
+      return 1;
+    }
     const imp = runGodot(g.path, ['--headless', '--path', project, '--import'], { echo: false });
     if (judge('import', imp)) { process.stdout.write(imp.out); return 1; }
     // The timeout is the safety net if the runner dies before quit(). --quit-after counts frames, and a headless loop
@@ -383,16 +393,42 @@ async function main(argv) {
     // P2-1008: with three lanes on the machine the suite ran past 7 minutes after 663 passes and 0 failures, so the cap
     // follows the load like the P2-999 timing tests: busy (1 minute load over half the cores) gives three times the
     // quiet cap; KALESH_GODOT_TEST_MS overrides both.
+    // P2-1187: the suite runs in parts (harness/verify/godot_parts.json, harness/bin/godotparts.mjs), each its own engine
+    // run with its own cap: the main part, then the slow set (the traffic soak tests). Every part runs every time.
     const load = os.loadavg()[0];
     const busy = load > os.cpus().length / 2;
-    const capMs = Number(process.env.KALESH_GODOT_TEST_MS) || (busy ? 3 : 1) * 420000;
-    console.log(`godot test: suite limit ${Math.round(capMs / 1000)} s (load ${load.toFixed(1)} on ${os.cpus().length} cores, ${busy ? 'busy: limit x3' : 'quiet'})`);
-    const r = runGodot(g.path, ['--headless', '--path', project, '-s', 'res://tests/run_tests.gd', '--quit-after', '50000000'], { timeoutMs: capMs });
-    if (!/^godot tests: \d+ passed, 0 failed$/m.test(r.out) && r.status === 0 && !r.timedOut) {
-      console.log('godot test: FAIL (the runner never printed its summary line: it quit before every test ran)');
-      return 1;
+    const only = process.env.GODOT_TEST_ONLY || '';
+    const parts = planParts(partsCfg, suites, { only, busy, overrideMs: Number(process.env.KALESH_GODOT_TEST_MS) || 0 });
+    if (!parts.length) { console.log(`godot test: FAIL (GODOT_TEST_ONLY=${only} keeps no test)`); return 1; }
+    let code = 0;
+    const tests = [];
+    const report = { at: new Date().toISOString(), load: Number(load.toFixed(1)), only, parts: [], tests };
+    for (const p of parts) {
+      console.log(`godot test: part ${p.name}, ${p.tests} tests, limit ${Math.round(p.limitMs / 1000)} s (load ${os.loadavg()[0].toFixed(1)} on ${os.cpus().length} cores, ${busy ? 'busy: limit x3' : 'quiet'})`);
+      const t0 = Date.now();
+      const r = runGodot(g.path, ['--headless', '--path', project, '-s', 'res://tests/run_tests.gd', '--quit-after', '50000000'], { timeoutMs: p.limitMs, env: p.env });
+      const sec = (Date.now() - t0) / 1000;
+      const got = parseResults(r.out).map((x) => ({ ...x, part: p.name }));
+      tests.push(...got);
+      const sum = summaryOf(r.out);
+      report.parts.push({ name: p.name, sec: Number(sec.toFixed(1)), limitS: Math.round(p.limitMs / 1000), tests: p.tests, passed: sum?.passed ?? got.filter((x) => x.status === 'PASS').length, failed: sum?.failed ?? got.filter((x) => x.status === 'FAIL').length, timedOut: r.timedOut });
+      console.log(`godot test: part ${p.name} took ${sec.toFixed(1)} s of ${Math.round(p.limitMs / 1000)} s${r.timedOut ? `, cut after ${got.length} of ${p.tests} tests` : ''}`);
+      if (!(sum && sum.failed === 0) && r.status === 0 && !r.timedOut) {
+        console.log(`godot test: FAIL part ${p.name} (the runner never printed its summary line: it quit before every test ran)`);
+        code = 1;
+        continue;
+      }
+      if (judge(`test ${p.name}`, r)) code = 1;
     }
-    return judge('test', r);
+    for (const l of timingTable(tests)) console.log(l);
+    // a full run is last.json (godotparts.mjs times); a GODOT_TEST_ONLY run (the merge check) goes beside it
+    const timesFile = path.join(ROOT, only ? TIMES_FILE.replace(/\.json$/, '_only.json') : TIMES_FILE);
+    try {
+      fs.mkdirSync(path.dirname(timesFile), { recursive: true });
+      fs.writeFileSync(timesFile, JSON.stringify(report, null, 1) + '\n');
+    } catch (e) { console.log(`godot test: timings not written (${e.message})`); }
+    console.log(`godot test: ${code ? 'FAIL' : 'ok'} (${report.parts.map((p) => `${p.name} ${p.passed} passed ${p.failed} failed in ${p.sec} s of ${p.limitS} s${p.timedOut ? ' TIMED OUT' : ''}`).join('; ')})`);
+    return code;
   }
   if (cmd === 'parse') {
     const imp = runGodot(g.path, ['--headless', '--path', project, '--import'], { echo: false });

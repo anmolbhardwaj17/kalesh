@@ -59,7 +59,7 @@ kit.config.json `target` is `godot` (P0-026): verify.mjs and shoot.mjs run the G
 | `build` | `node harness/bin/godot.mjs check`: headless import of `game/` into `game/.godot/`, fails on any ERROR or SCRIPT ERROR line |
 | `typecheck` | `tsc --noEmit` (`tools/**/*.ts`), `tsc --noEmit -p tsconfig.tools.json` (syntax of every `.mjs` in `harness/bin/` and `tools/`), then `godot.mjs parse` (loads every `.gd` under `game/`) |
 | `test` | `vitest run`, then `test:godot` |
-| `test:godot` | `node harness/bin/godot.mjs test`: headless import of `game/`, then the GDScript tests |
+| `test:godot` | `node harness/bin/godot.mjs test`: headless import of `game/`, then the GDScript tests in two parts with their own limits, main and the slow set (`harness/verify/godot_parts.json`, P2-1187), and a 10 slowest table |
 | `check:merge` | `node harness/bin/mergecheck.mjs` (P2-1080): the per-merge check. Typecheck, the tests mapped to the files changed against origin/main (harness/verify/merge_check.json: vitest related plus mapped files, the mapped Godot suites) and a boot smoke only when game/ changed; `-- --dry` prints the plan. The full `test` runs only in the window |
 | `godot:check` | the same as `build` |
 | `godot:parse` | `node harness/bin/godot.mjs parse` on its own |
