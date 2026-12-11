@@ -6,7 +6,8 @@
 //     "style":   "./film/style",         the style pack: fonts, text styles, looks/*.json, sound map, music folder
 //     "pieces":  "./film/pieces",        one folder per piece: brief, plan, edit, sound, delivery
 //     "output":  "./out/film",           plates, cuts and masters (made on first use)
-//     "rules":   ["./film/RULES.md"]     the house rule files the crew reads
+//     "rules":   ["./film/RULES.md"],    the house rule files the crew reads
+//     "formats": "./film/formats"        optional: the project's own format rows, added to the package's formats/
 //   }
 // readConfig parses and resolves; checkConfig checks every part and returns one row per part for doctor.
 import fs from 'node:fs';
@@ -16,7 +17,7 @@ import { validateFile, formatErrors } from './schemas.mjs';
 
 export const CONFIG_NAME = 'cutroom.config.json';
 export const PARTS = ['adapter', 'style', 'pieces', 'output', 'rules'];
-const KNOWN = new Set([...PARTS, 'adapter_options', '$schema', 'about']);
+const KNOWN = new Set([...PARTS, 'adapter_options', 'formats', '$schema', 'about']);
 
 /** Reads a config file: { file, dir, raw, paths: { adapter, style, pieces, output, rules[] }, errors }. */
 export function readConfig(file) {
@@ -44,6 +45,7 @@ export function readConfig(file) {
   if (raw.rules !== undefined && (!Array.isArray(raw.rules) || raw.rules.some((r) => typeof r !== 'string' || !r))) {
     out.errors.push('config: rules must be a list of paths');
   }
+  if (raw.formats !== undefined && (typeof raw.formats !== 'string' || !raw.formats)) out.errors.push('config: formats must be a path');
   const at = (p) => (typeof p === 'string' && p ? path.resolve(out.dir, p) : null);
   out.builtin = isBuiltin(raw.adapter) ? raw.adapter : null;
   out.paths = {
@@ -52,6 +54,7 @@ export function readConfig(file) {
     pieces: at(raw.pieces),
     output: at(raw.output),
     rules: Array.isArray(raw.rules) ? raw.rules.map(at).filter(Boolean) : [],
+    formats: at(raw.formats),
   };
   return out;
 }

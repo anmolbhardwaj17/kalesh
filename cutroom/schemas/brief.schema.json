@@ -1,31 +1,107 @@
 {
   "$id": "cutroom/brief",
   "title": "Brief",
-  "description": "The showrunner's brief: the idea in one sentence, the hook, the structure laid on the track's sections, the candidate lines.",
+  "description": "The showrunner's brief, one per piece: the subject, the format row, the mood, the length and shapes, the idea in one sentence, the hook, the structure laid on the track's sections, the candidate lines and the chosen one, the track, the allowed asset kinds and the platforms. The schema checks the shape of the file; the format row checks the values (src/formats.mjs checkBrief).",
   "type": "object",
   "additionalProperties": false,
-  "required": ["id", "format", "idea", "hook", "structure"],
+  "required": [
+    "id",
+    "format",
+    "subject",
+    "mood",
+    "idea",
+    "hook",
+    "shapes",
+    "layers"
+  ],
   "properties": {
-    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_-]*$" },
-    "format": { "type": "string", "pattern": "^[a-z0-9_]+$", "description": "A format row id in formats/." },
-    "idea": { "type": "string", "minLength": 8, "maxLength": 200, "description": "The piece in one sentence." },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]*$"
+    },
+    "format": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]+$",
+      "description": "A format row id in formats/."
+    },
+    "subject": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 120,
+      "description": "The one subject of the piece."
+    },
+    "mood": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]+$",
+      "description": "The mood of the piece (the house rules list the moods)."
+    },
+    "length_s": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "The planned length; inside the format row's range, absent for a still."
+    },
+    "shapes": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[1-9][0-9]{1,4}x[1-9][0-9]{1,4}$"
+      },
+      "description": "The shapes made, each one of the row's."
+    },
+    "fps": {
+      "enum": [
+        24,
+        25,
+        30,
+        50,
+        60
+      ],
+      "description": "One of the row's frame rates; the row's first when absent."
+    },
+    "idea": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 200,
+      "description": "The piece in one sentence."
+    },
     "hook": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["frame0", "first2s"],
+      "required": [
+        "frame0"
+      ],
       "properties": {
-        "frame0": { "type": "string", "minLength": 3 },
-        "first2s": { "type": "string", "minLength": 3 }
+        "frame0": {
+          "type": "string",
+          "minLength": 3
+        },
+        "first2s": {
+          "type": "string",
+          "minLength": 3,
+          "description": "Required when the row has a length."
+        }
       }
     },
     "track": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["id"],
+      "required": [
+        "id"
+      ],
       "properties": {
-        "id": { "type": "string", "minLength": 1 },
-        "mood": { "type": "string" },
-        "standin": { "type": "boolean", "description": "True for a stand-in track: the piece is not for posting." }
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "mood": {
+          "type": "string"
+        },
+        "standin": {
+          "type": "boolean",
+          "description": "True for a stand-in track: the piece is not for posting."
+        }
       }
     },
     "structure": {
@@ -34,18 +110,82 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["section", "from_s", "to_s", "what"],
+        "required": [
+          "section",
+          "from_s",
+          "to_s",
+          "what"
+        ],
         "properties": {
-          "section": { "type": "string", "minLength": 1 },
-          "from_s": { "type": "number", "minimum": 0 },
-          "to_s": { "type": "number", "exclusiveMinimum": 0 },
-          "what": { "type": "string", "minLength": 3 },
-          "drop": { "type": "boolean" }
+          "section": {
+            "type": "string",
+            "minLength": 1
+          },
+          "from_s": {
+            "type": "number",
+            "minimum": 0
+          },
+          "to_s": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "what": {
+            "type": "string",
+            "minLength": 3
+          },
+          "drop": {
+            "type": "boolean"
+          }
         }
-      }
+      },
+      "description": "The sections on the track; required when the row has a length, the last to_s inside length_s."
     },
-    "lines": { "type": "array", "maxItems": 5, "items": { "type": "string", "minLength": 1, "maxLength": 42 } },
-    "layers": { "type": "array", "uniqueItems": true, "items": { "enum": ["footage", "text", "card", "music", "sfx", "voice"] } },
-    "never": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+    "lines": {
+      "type": "array",
+      "maxItems": 5,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200
+      },
+      "description": "The candidate lines: as many as the row's text.candidates."
+    },
+    "line": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200,
+      "description": "The chosen line, one of lines."
+    },
+    "layers": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "footage",
+          "text",
+          "card",
+          "music",
+          "sfx",
+          "voice"
+        ]
+      },
+      "description": "The asset kinds this piece may use, each one the row allows."
+    },
+    "platforms": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9_]+$"
+      },
+      "description": "Where it goes, each one of the row's platforms."
+    },
+    "never": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
   }
 }

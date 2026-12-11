@@ -1,4 +1,5 @@
-// The six cutroom file kinds and their validators: brief, plan, edit, sound (the cue sheet), look, delivery.
+// The seven cutroom file kinds and their validators: brief, plan, edit, sound (the cue sheet), look, delivery,
+// and format (a format row, formats/*.json; the brief's values are checked against its row in src/formats.mjs).
 // validate(kind, doc) runs the JSON schema in schemas/<kind>.schema.json, then the rules a schema cannot say
 // (an out after its in, unique ids, a silence with no source). Every error names its field.
 // deriveCuts(edit) turns the clips into the cut list: cuts are never typed in an edit file.
@@ -9,7 +10,10 @@ import { validateSchema } from './schema.mjs';
 
 const DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'schemas');
 
-export const KINDS = ['brief', 'plan', 'edit', 'sound', 'look', 'delivery'];
+export const KINDS = ['brief', 'plan', 'edit', 'sound', 'look', 'delivery', 'format'];
+
+/** The stages of the pipeline, in order. A format row lists the ones it runs, in this order. */
+export const STAGES = ['treatment', 'scout', 'plan', 'previs', 'animatic', 'plates', 'edit', 'sound', 'finish', 'preflight', 'critic'];
 
 const cache = new Map();
 /** The JSON schema of a kind. */
@@ -33,7 +37,7 @@ const dupes = (list, key, at) => {
 
 /** Rules past the schema, run only on a doc that passed it. */
 const RULES = {
-  brief: (d) => d.structure.flatMap((s, i) => (s.to_s <= s.from_s ? [{ path: `structure[${i}].to_s`, message: `must be after from_s (${s.from_s}), got ${s.to_s}` }] : [])),
+  brief: (d) => (d.structure || []).flatMap((s, i) => (s.to_s <= s.from_s ? [{ path: `structure[${i}].to_s`, message: `must be after from_s (${s.from_s}), got ${s.to_s}` }] : [])),
   plan: (d) => dupes(d.shots, 'id', 'shots'),
   edit: (d) => {
     const errors = [];
@@ -61,7 +65,58 @@ const RULES = {
   },
   look: (d) => dupes(d.trims || [], 'shot', 'trims'),
   delivery: (d) => dupes(d.masters, 'file', 'masters'),
+  format: formatRules,
 };
+
+const area = (size) => size.split('x').map(Number);
+const rangeErrors = (r, at) => (r && r.max !== undefined && r.max < r.min ? [{ path: `${at}.max`, message: `must be at least min (${r.min}), got ${r.max}` }] : []);
+
+/** A format row past its schema: shares add up to 1, ranges in order, stages in pipeline order, delivery inside the row. */
+function formatRules(d) {
+  const e = [];
+  const sum = d.structure.reduce((n, a) => n + a.share, 0);
+  if (Math.abs(sum - 1) > 0.001) e.push({ path: 'structure', message: `shares must add up to 1, got ${Math.round(sum * 1000) / 1000}` });
+  e.push(...dupes(d.structure, 'act', 'structure'), ...dupes(d.shapes, 'size', 'shapes'));
+  e.push(...rangeErrors(d.length_s, 'length_s'));
+  if (d.pacing) e.push(...rangeErrors(d.pacing.shot_s, 'pacing.shot_s'));
+  if (d.length_s === null && d.fps.length) e.push({ path: 'fps', message: 'must be empty for a row with no length (a still)' });
+  if (d.length_s !== null && !d.fps.length) e.push({ path: 'fps', message: 'must name at least one frame rate for a row with a length' });
+  if (d.length_s !== null && d.pacing === null) e.push({ path: 'pacing', message: 'is required for a row with a length' });
+  d.shapes.forEach((s, i) => {
+    e.push(...rangeErrors(s.length_s, `shapes[${i}].length_s`));
+    if (s.length_s && d.length_s && (s.length_s.min < d.length_s.min || (d.length_s.max !== undefined && (s.length_s.max ?? Infinity) > d.length_s.max))) {
+      e.push({ path: `shapes[${i}].length_s`, message: `must sit inside the row's length_s (${d.length_s.min} to ${d.length_s.max ?? 'any'})` });
+    }
+  });
+  if (!d.shapes.some((s) => s.role === 'master')) e.push({ path: 'shapes', message: 'must have one master shape' });
+  const ev = d.text.events;
+  if (ev.max < ev.min) e.push({ path: 'text.events.max', message: `must be at least min (${ev.min}), got ${ev.max}` });
+  if (ev.max === 0 && d.text.candidates > 0) e.push({ path: 'text.candidates', message: 'must be 0 when the row has no text events' });
+  if (ev.max > 0 && d.text.candidates === 0) e.push({ path: 'text.candidates', message: 'must be at least 1 when the row has text events' });
+  if (ev.max > 0 && !d.layers.includes('text')) e.push({ path: 'layers', message: 'must allow text when the row has text events' });
+  if (d.audio.music === 'none') {
+    for (const k of ['loudness_lufs', 'true_peak_dbtp']) if (d.audio[k] !== undefined) e.push({ path: `audio.${k}`, message: 'a row with no sound has no loudness' });
+    d.layers.forEach((l, i) => { if (l === 'music' || l === 'sfx' || l === 'voice') e.push({ path: `layers[${i}]`, message: `a row with no sound allows no ${l}` }); });
+  } else if (d.audio.loudness_lufs === undefined) e.push({ path: 'audio.loudness_lufs', message: `is required when music is ${d.audio.music}` });
+  const sizes = d.shapes.map((s) => s.size);
+  d.delivery.masters.forEach((m, i) => {
+    if (!d.platforms.includes(m.platform)) e.push({ path: `delivery.masters[${i}].platform`, message: `must be one of the row's platforms (${d.platforms.join(', ') || 'none'}), got ${m.platform}` });
+    if (!sizes.includes(m.shape)) e.push({ path: `delivery.masters[${i}].shape`, message: `must be one of the row's shapes (${sizes.join(', ')}), got ${m.shape}` });
+  });
+  const c = d.delivery.cover;
+  if (c && c.safe) {
+    const [cw, ch] = area(c.shape);
+    const [sw, sh] = area(c.safe);
+    if (sw > cw || sh > ch) e.push({ path: 'delivery.cover.safe', message: `must fit inside the cover (${c.shape}), got ${c.safe}` });
+  }
+  if (!d.delivery.masters.length && !d.delivery.shot_files) e.push({ path: 'delivery.masters', message: 'must list at least one master, unless the output is shot files' });
+  d.stages.forEach((s, i) => {
+    if (i > 0 && STAGES.indexOf(s) < STAGES.indexOf(d.stages[i - 1])) e.push({ path: `stages[${i}]`, message: `${s} must come before ${d.stages[i - 1]} (order: ${STAGES.join(', ')})` });
+  });
+  if (d.stages[0] !== 'treatment') e.push({ path: 'stages[0]', message: `must be treatment (every piece starts with its brief), got ${d.stages[0]}` });
+  if (d.trusted_by && d.untested) e.push({ path: 'untested', message: `a row trusted by ${d.trusted_by} is not untested` });
+  return e;
+}
 
 /** Validates a doc of a kind: { ok, errors: [{ path, message }] }. */
 export function validate(kind, doc) {

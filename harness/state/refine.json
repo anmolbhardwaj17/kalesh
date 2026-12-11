@@ -3644,6 +3644,30 @@
       "what": "tall thumbs are small (84x150) and vertical clips print a short timecode; rows could use more height",
       "from": "P2X-002",
       "state": "open"
+    },
+    {
+      "id": "R-289",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "cutroom",
+      "class": "",
+      "sev": "check",
+      "where": "doctor",
+      "what": "doctor does not check the config's formats folder (cutroom formats --config does)",
+      "from": "P2X-003",
+      "state": "open"
+    },
+    {
+      "id": "R-290",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "harness",
+      "class": "",
+      "sev": "check",
+      "where": "merge check",
+      "what": "a docs/ change in a cutroom task did not run harness/bin/docpaths.test.mjs, so P2X-001 and P2X-002 merged src/ paths that broke it on main; the docs/ area should always run docpaths.test",
+      "from": "P2X-003",
+      "state": "open"
     }
   ],
   "notes": [
