@@ -4211,3 +4211,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-11 22:30 refine R-316 added from P2X-006 [check] cutroom assembly: scale and crop take whole pixels, so a slow move may step by up to 1 px
 - 2026-12-11 22:30 refine R-317 added from P2X-006 [check] cutroom assembly: cuts under a full-frame overlay and repeats in near-still clips are not measured
 - 2026-12-11 22:30 refine R-318 added from P2X-006 [check] cutroom assembly: the master is picture only: plate sound is not carried until the sound mix (P2-494); text events are not burned until P2X-008
+- 2026-12-12 02:27 mentor message mmxjgtzp9 handled (triage answer): Good to hear the game plays fine. The window check is finishing on main now, then the world, gameplay and video builders start again.
