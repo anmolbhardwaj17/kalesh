@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-11T08:45:08.318Z",
+  "updated": "2026-12-11T08:49:14.715Z",
   "phases": [
     {
       "id": "P0",
@@ -41228,6 +41228,27 @@
       "look": false,
       "order": 20,
       "started": "2026-12-11T08:33:53.454Z"
+    },
+    {
+      "id": "P2-1157",
+      "phase": "P2",
+      "title": "Junction lane plan at a road split: the paths of one arriving arm never cross (frame bake, f:jf4853)",
+      "desc": "Traffic foundation F10b5d (planner REPLAN of P2-1156 after its second fail, 2026-12-11). Pillar: The city opens up. World lane, main checkout, from an up to date main. Why: P2-1156 attempt 2 showed that signal phases at the frame cluster f:jf4962/63 cannot work while its exits into f:s1887 (four lanes) stay jammed: bodies granted in a green hold their paths 20 s or more behind the queued s1887 exits, so every clearance hits its ceiling (frame stand 38.7 s, wait 75.4 s; main 30.1 s, 47.5 s, 18.3 grants against 28.1 asks a minute). The s1887 exits queue at the next junction, f:jf4853, and the cause is in the baked lane plan there. The P2-1138 probe (harness/reports/rootcause/P2-1138/a2_probe_jf4853.txt) shows s1887 splitting into f:s1888 (on to f:jf4810) and f:s2081, both within 30 degrees of straight on, and every s1887 lane has a path into both exits (f:jf4853.5 to .9 and .11 to .13), so paths from the same arm cross over 35 to 60 m (.13 crosses .6, .7 and .8; .12 crosses .7 and .8; .11 crosses .8). The ledger serves crossing paths one at a time, so a four lane road drains like one lane: 2.3 to 7.7 grants a minute per s1887 lane in the P2-1138 frame soak, longest waits 19.6 to 25.9 s, refusals C and order behind body 96 on f:jf4853.9 and .12. The code cause: tools/bake/roads/connect.ts planTurns pairs lanes for each exit on its own; turnKindOf calls both exits 'straight' (STRAIGHT_DEG 30) and straight on pairs every arriving lane from the fast side, once per exit. Build the class rule in planTurns: at one junction the paths of one arriving arm never cross each other. At a split (two or more exits of one kind from one arm) the arm's lanes are shared out in order between the exits (kerb side lanes to the kerb side exit, Delhi left-hand traffic, the order connect.ts arriving gives), every exit still reached by at least one lane and every leaving lane still reached; turn:lanes designations and restrictions still win. A lane check in tools/bake/roads/lanechecks.ts counts same-arm crossing pairs and fails on any. Scope: the rule is on for the frame stage bake (npm run bake -- frame, then the rim and city steps as harness/state/knowledge/world-and-map.md names them); the pilot stage keeps today's plan (the rule off there), so the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km, plus the Chowk mouth), its zones, its golden views and every pilot lane are unchanged. The pilot rollout is a DEFERRED.md row, behind the golden sign-off P2-165. If the rebake changes the ids of f:jf4962/63, f:s1887 or f:jf4853, the scenario params (jxOf, jxPair), pins and the made site in game/tests/test_traffic_frame_cluster.gd follow in this task. No traffic rule changes in game/ai. Do not touch traffic_guard.gd, traffic_way.gd, traffic_sweep.gd or the old ring branches (knowledge RP-192 line). The signal phase module stays parked on branch task/P2-1156-junction-phases (head 9b20b59bd): do not merge it. If the check finds no same-arm crossing at f:jf4853 on today's frame bake, stop and fail with the f:jf4853 conflict table and its per approach asks, grants and longest wait, so the planner chooses the next lever from numbers. Checks: the roads unit tests (connect, lanechecks), the frame rebake once, traffic_ring_frame_space once, npm run check:merge once.",
+      "accept": [
+        "A lane check in tools/bake/roads/lanechecks.ts counts pairs of paths from one arriving arm that cross at a junction and fails on any: on today's frame bake it names f:jf4853 with its pair count (output in the report); a planTurns unit test on a made split (one 4 lane arm into two exits under 30 degrees apart, and the same with turn:lanes on the arm) plans 0 such crossings, reaches every leaving lane and fails on today's code",
+        "The frame stage is rebaked once with the rule (bake time printed with the load): the check reads 0 same-arm crossings over every frame junction; the pilot stage keeps its lane plan (pilot tiles not rebaked, their bake hash unchanged, golden views unchanged)",
+        "traffic_ring_frame_space runs once (--jobs 1, real inputs) on the rebaked frame with its current bars (standS 40, at least 14.6 grants a minute at f:jf4962/63): 0 overlaps, 0 dead locks, stall 0; per approach of f:jf4853 the asks and grants a minute and the longest wait printed (P2-1138 soak: 2.3 to 7.7 grants a minute a lane, 19.6 to 25.9 s), its longest wait under 15 s; the f:jf4962/63 stand, longest wait and grants a minute printed beside main's 30.1 s, 47.5 s and 18.3 (not judged); one shot read",
+        "Any new debug hook is under window.__game.debug and documented in docs/GAME_HOOKS.md; the game logs no console error"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-12-11T08:49:14.715Z",
+      "type": "system"
     }
   ]
 }
