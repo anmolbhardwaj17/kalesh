@@ -515,6 +515,39 @@ func test_a_doomed_body_is_taken_out_once_out_of_sight() -> void:
 	t.ok(bool(rows[2][2]) and not bool(rows[2][3]), "a body not doomed nor stuck is kept out of sight")
 
 
+## (P2-1134) The soak's sight point (opts.sight_at, no camera headless): a body stuck past stuck_s out of the camera's
+## sight but within sight_m of it is kept; at sight_m or past it, or with no sight point (play), it is taken out stuck; a
+## sight point that is not a Vector3 counts as none; a doomed body out of the camera's sight still goes at a road's end.
+func test_a_stuck_body_near_the_sight_point_is_kept() -> void:
+	var gs := GDScript.new()
+	gs.source_code = "extends Node\nvar opts := {}\nvar audit := {\"despawned\": {}, \"popOut\": 0}\nfunc _in_sight(_p, _r) -> bool:\n\treturn false\nfunc _shelve(_a) -> void:\n\tpass\n"
+	gs.reload()
+	var fake: Node = Node.new()
+	fake.set_script(gs)
+	var sight := float(Live.cfg().sight_m)
+	var stuck := float(Live.cfg().stuck_s) + 1.0
+	var rows := []
+	# [sight point, body at, doomed, kept]
+	for w: Array in [[Vector3(100, 0, 100), Vector3(100 + sight - 1.0, 5, 100), false, true], [Vector3(100, 0, 100), Vector3(100, 0, 100 + sight), false, false],
+			[Vector3(100, 0, 100), Vector3(100 + sight + 30.0, 0, 100), false, false], [null, Vector3(100, 0, 100), false, false],
+			[[100.0, 100.0], Vector3(100, 0, 100), false, false], [Vector3(100, 0, 100), Vector3(100, 0, 100), true, false]]:
+		var o: Dictionary = fake.get("opts")
+		o.clear()
+		if w[0] != null:
+			o["sight_at"] = w[0]
+		var a := {"p": w[1], "wait": stuck, "vis": false}
+		if bool(w[2]):
+			a["doom"] = true
+		var kept := Live.looked(fake, a, Vector3.ZERO)
+		rows.append([w[0], w[1], w[2], kept, a.has("dead")])
+		t.ok(kept == bool(w[3]) and a.has("dead") != bool(w[3]), "sight point %s, body at %s%s: %s (got kept %s)" % [w[0], w[1], " doomed" if bool(w[2]) else "", "kept" if bool(w[3]) else "taken out", kept])
+	var dz: Dictionary = (fake.get("audit") as Dictionary).despawned
+	fake.free()
+	print("    looked with a sight point: [eye, at, doomed, kept, taken out] %s, despawned %s" % [rows, dz])
+	t.ok(int(dz.get("stuck", 0)) == 4 and int(dz.get("end", 0)) == 1, "four taken out stuck, the doomed one at a road's end (%s)" % [dz])
+	t.ok(not Live.near_eye(null, Vector3.ZERO, sight) and Live.near_eye(Vector3(0, 50, 0), Vector3(0, -50, 1), 2.0), "near_eye: no point is never near; height does not count")
+
+
 ## The made dead end site at o: L0 north 40 m; A1 to A5 on north, 20 m each, A5 ends (next []); B turns east from L0's
 ## end, its next not loaded; L1 into A1 alone; L2 into C1 to C11 (20 m each, C11 ends). All built (cfb) for the space ring.
 func _dead_end_site(o: Vector3) -> RefCounted:

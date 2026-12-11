@@ -251,13 +251,25 @@ static func step(t: Node, dt: float, focus: Vector3) -> void:
 
 ## The agent looked (traffic.gd _think): its far flag; one stuck for stuck_s out of sight is taken out, and (P2-1133)
 ## one doomed (a.doom, traffic_horizon.gd choose: every way on ends within the route horizon) once out of sight, so it
-## never reaches the road's end in view. False when gone.
+## never reaches the road's end in view. (P2-1134) The stuck take-out also spares a body within sight_m of
+## opts.sight_at (the headless soak's stand-in for a camera: with none, every body was out of sight and taken out at
+## stuck_s, so the soak could never see a stand past 20 s). False when gone.
 static func looked(t: Node, a: Dictionary, focus: Vector3) -> bool:
 	a["far"] = Vector2((a.p as Vector3).x - focus.x, (a.p as Vector3).z - focus.z).length() > FAR_M
-	if (a.has("doom") or float(a.wait) > float(cfg().stuck_s)) and not t._in_sight(a.p, float(cfg().sight_m)):
-		drop(t, a, "end" if a.has("doom") else "stuck")
+	var sight_m := float(cfg().sight_m)
+	if a.has("doom") and not t._in_sight(a.p, sight_m):
+		drop(t, a, "end")
+		return false
+	if float(a.wait) > float(cfg().stuck_s) and not t._in_sight(a.p, sight_m) and not near_eye(t.opts.get("sight_at"), a.p, sight_m):
+		drop(t, a, "stuck")
 		return false
 	return true
+
+
+## (P2-1134) True when `eye` is a point (opts.sight_at, the headless soak's camera) and `at` lies within `reach` metres
+## of it on the ground (pure). Not a point (no stand-in, as in play): false.
+static func near_eye(eye: Variant, at: Vector3, reach: float) -> bool:
+	return eye is Vector3 and Vector2(at.x - (eye as Vector3).x, at.z - (eye as Vector3).z).length() < reach
 
 
 ## An agent with no way on (traffic.gd lost): out of sight it is taken out; in sight it waits at the road's end.
