@@ -1785,7 +1785,11 @@
       "where": "tracker",
       "what": "keeps the old goal and its frozen station timer after the banner shows the next goal (M01_pahadi shows 5:54)",
       "from": "P2-1076",
-      "state": "open"
+      "state": "closed",
+      "closed": {
+        "at": "2026-12-11T16:59:05.692Z",
+        "by": "P2-1159"
+      }
     },
     {
       "id": "R-140",

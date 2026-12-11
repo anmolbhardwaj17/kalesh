@@ -4202,3 +4202,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-11 22:29 refine R-313 added from P2-1159 [10m] hud: the tracker fades out showing the new goal, then the banner shows the same goal: it reads twice
 - 2026-12-11 22:29 refine R-314 added from P2-1159 [10m] hud: no GPS route or ribbon to a moving car, only the blip, pin and compass mark
 - 2026-12-11 22:29 refine R-315 added from P2-1159 [check] missions: fails at ride 0: the fare boards, the same on main's code
+- 2026-12-11 22:29 refine R-139 closed by P2-1159
