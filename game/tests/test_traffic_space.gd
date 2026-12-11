@@ -7,6 +7,8 @@
 ## the cost of one claim printed with the machine load. Pure: nothing in play calls the ledger yet.
 ## (P2-1137) One made site runs the real live ring on the ledger (traffic.gd, traffic_space_ring.gd think and go): a
 ## body waits at its line behind a crossing, is granted, and advances every tick; invariant A (watch) is checked.
+## (P2-1139) A body creeping at a junction line under a closed gate reads its request age (JxOrder.req_age) whole while
+## its stand (SpaceRing.stood, a.wait) goes back to 0 at every creep; the request age check fails on it at 30 s.
 extends RefCounted
 
 const Space := preload("res://ai/traffic_space.gd")
@@ -19,6 +21,9 @@ const ConfTest := preload("res://tests/test_traffic_conflicts.gd")
 const SpaceRing := preload("res://ai/traffic_space_ring.gd")
 const Live := preload("res://ai/traffic_live.gd")
 const Follow := preload("res://ai/traffic_follow.gd")
+const Junction := preload("res://ai/traffic_junction.gd")
+const JxOrder := preload("res://ai/traffic_jx_order.gd")
+const LifeProbe := preload("res://debug/life_probe.gd")
 
 var t
 var tree: SceneTree
@@ -508,6 +513,64 @@ func test_ring_wait_then_grant_moves() -> void:
 	traffic.free()
 	if clock != null:
 		clock.t = t_was
+
+
+## (P2-1139, P2-1136 finding 3: body 90 queued 58 s at f:jf4962/63 and its wait never read over 15.3 s) A car short of
+## a junction path's line under a closed gate (F -> P (path) -> E, the ledger and the junction as the ring drives them:
+## it asks every step for the room it wants, the junction serves, it moves what its claim allows) creeps 0.5 m every
+## 5 s for 40 s. Its stand (SpaceRing.stood, the ring's a.wait) never reads over 5 s; its request age (JxOrder.req_age,
+## now less the ask time of its open request) reads 40 s; the request age check (LifeProbe.req_age_fail, the rule of
+## traffic_ring.js reqAgeS) fails on it at 30 s. Opened, the gate grants it and its request age reads 0.
+func test_creeping_body_keeps_its_request_age() -> void:
+	var o := O + Vector3(900, 0, -2600)
+	var lanes := _made([
+		["F", "lane", _line(o, Vector3(0, 0, 40), Vector3.ZERO, 4), ["P"], []],
+		["P", "path", _line(o, Vector3.ZERO, Vector3(0, 0, -10)), ["E"], ["F"]],
+		["E", "lane", _line(o, Vector3(0, 0, -10), Vector3(0, 0, -70), 6), [], ["P"]]])
+	Conf.build(lanes, ConfTest._all(lanes))
+	var sp: RefCounted = Space.new(lanes)
+	var J: RefCounted = Junction.new(sp)
+	J.gate("F", false)
+	var route := PackedStringArray(["F", "P", "E"])
+	var hl := 2.2
+	t.ok(bool(sp.enter(1, route, 40.0 - 5.0 - hl - Space.E_M, hl, 0.9).ok), "the car is put down with its front 5 m short of P")
+	var b: Dictionary = sp.bodies[1]
+	var line: float = J.line_u(b, 1)
+	var dt := 1.0 / 60.0
+	var wait := 0.0
+	var stand_max := 0.0
+	var crept := 0.0
+	var refused := 0
+	var now := 0.0
+	var n := int(round(40.0 / dt))
+	for i in n:
+		now = i * dt
+		# a creep of 0.5 m (1 m/s for 0.5 s) at 5, 10, ... 35 s; standing (and wanting to) in between
+		var phase := fmod(now + 1e-6, 5.0)
+		var creep := now >= 5.0 - 1e-6 and phase < 0.5 - 1e-6
+		var v := 1.0 if creep else 0.0
+		J.reach(1, float(b.front) + 8.0, now)
+		J.serve(now)
+		if creep:
+			if sp.move(1, v * dt):
+				crept += v * dt
+			else:
+				refused += 1
+		wait = SpaceRing.stood(wait, v, v, dt)
+		stand_max = maxf(stand_max, wait)
+	now = n * dt
+	var age := JxOrder.req_age(J, 1, now)
+	var fail := LifeProbe.req_age_fail(age, 30.0, "body 1 on F asking P")
+	print("    crept %.2f m in %d creeps (refused moves %d), front %.2f of line %.2f; request %s; stand max %.2f s, now %.2f s; request age %.2f s; check at 30 s: %s" % [
+		crept, 7, refused, float(b.front), line, J.reqs.get(1, {}), stand_max, wait, age, fail if fail != "" else "passes"])
+	t.ok(absf(crept - 3.5) < 0.05 and refused == 0 and not J.held.has(1), "the car crept 3.5 m (0.5 m every 5 s, %.2f m, %d refused) and was never granted under the closed gate" % [crept, refused])
+	t.ok(stand_max <= 5.0, "its stand (a.wait) never reads over 5 s while it creeps (%.2f s)" % stand_max)
+	t.ok(absf(age - 40.0) <= 0.5, "its request age reads 40 s plus or minus 0.5 (%.2f s)" % age)
+	t.ok(fail != "" and LifeProbe.req_age_fail(stand_max, 30.0) == "", "the request age check fails on it with a 30 s bar (%s), and would pass on its stand (%.2f s)" % [fail, stand_max])
+	J.gate("F", true)
+	J.reach(1, float(b.front) + 8.0, now + dt)
+	J.serve(now + dt)
+	t.ok(J.held.has(1) and JxOrder.req_age(J, 1, now + dt) == 0.0 and float(J.held[1].ask) == 0.0, "opened, the gate grants it, its hold keeps the ask time 0 and its request age reads 0 (%s)" % [J.held.get(1, {})])
 
 
 ## (P2-1154) The sideways offset of a body on the ledger, on two opposite-way lanes 3.5 m apart (3.8 m wide, so their

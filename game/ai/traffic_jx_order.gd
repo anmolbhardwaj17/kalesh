@@ -116,3 +116,13 @@ static func times(J: RefCounted, owner: Variant) -> Dictionary:
 		return {"askedAt": snappedf(float(h.ask), 0.01), "grantedAt": snappedf(float(h.grant), 0.01)}
 	var q: Dictionary = (J.reqs as Dictionary).get(owner, {})
 	return {"askedAt": snappedf(float(q.t), 0.01) if not q.is_empty() else -1.0, "grantedAt": -1.0}
+
+
+## (P2-1139) How long body `owner` has waited on its open junction request at time `at`, s: `at` less the request's ask
+## time (J.reqs t: kept while the body creeps, and when a closed gate takes its reservation back it asks again in its
+## old place), 0 when it has none (it waits at no line, or holds its reservation). The stand (a.wait) goes back to 0 at
+## every creep, so it undercounts a queue (body 90 queued 58 s at f:jf4962/63 and its wait never read over 15.3 s);
+## this does not.
+static func req_age(J: RefCounted, owner: Variant, at: float) -> float:
+	var q: Dictionary = (J.reqs as Dictionary).get(owner, {})
+	return 0.0 if q.is_empty() else maxf(0.0, at - float(q.t))
