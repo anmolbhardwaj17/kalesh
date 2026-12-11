@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-11T01:10:41.576Z",
+  "updated": "2026-12-11T01:10:44.855Z",
   "phases": [
     {
       "id": "P0",
@@ -40733,7 +40733,8 @@
       "model": "opus",
       "type": "tooling",
       "lane": "gameplay",
-      "look": false
+      "look": false,
+      "order": 10
     },
     {
       "id": "P2-1142",
@@ -40759,7 +40760,8 @@
       "model": "opus",
       "type": "system",
       "lane": "gameplay",
-      "look": false
+      "look": false,
+      "order": 20
     },
     {
       "id": "P2-1143",
@@ -40785,7 +40787,8 @@
       "model": "opus",
       "type": "system",
       "lane": "gameplay",
-      "look": false
+      "look": false,
+      "order": 30
     },
     {
       "id": "P2-1144",
@@ -40811,7 +40814,8 @@
       "model": "opus",
       "type": "system",
       "lane": "gameplay",
-      "look": false
+      "look": false,
+      "order": 50
     },
     {
       "id": "P2-1145",
@@ -40839,7 +40843,8 @@
       "model": "opus",
       "type": "system",
       "lane": "gameplay",
-      "look": false
+      "look": false,
+      "order": 60
     },
     {
       "id": "P2-1146",
@@ -40867,7 +40872,8 @@
       "model": "opus",
       "type": "system",
       "lane": "gameplay",
-      "look": false
+      "look": false,
+      "order": 70
     },
     {
       "id": "P2-1147",
@@ -40895,7 +40901,8 @@
       "model": "opus",
       "type": "system",
       "lane": "gameplay",
-      "look": false
+      "look": false,
+      "order": 80
     },
     {
       "id": "P2-1148",
@@ -40923,7 +40930,8 @@
       "model": "opus",
       "type": "system",
       "lane": "gameplay",
-      "look": false
+      "look": false,
+      "order": 90
     },
     {
       "id": "P2-1149",
@@ -40949,7 +40957,8 @@
       "model": "opus",
       "type": "system",
       "lane": "gameplay",
-      "look": false
+      "look": false,
+      "order": 40
     },
     {
       "id": "P2-1150",
@@ -41027,7 +41036,8 @@
       "model": "opus",
       "type": "mission",
       "lane": "gameplay",
-      "look": false
+      "look": false,
+      "order": 100
     }
   ]
 }
