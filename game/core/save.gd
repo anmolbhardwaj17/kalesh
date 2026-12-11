@@ -20,6 +20,10 @@
 ##
 ## Other systems keep their own part of the save without editing this file: register(name, getter, setter). save and
 ## autosave store getter.call() under parts[name]; load and register hand the stored value (or null) to the setter.
+##
+## Player settings (P2-1148, the HUD page of the pause menu): <profile>.settings.json beside the save, {version, <part>:
+## {...}}, read by load_settings() at boot and written at once (atomic) by set_settings(part, value): a settings
+## choice is not a save of the game, so it never touches seq or the save files. A damaged file is kept as .bak.
 extends RefCounted
 
 const VERSION := 1
@@ -59,6 +63,8 @@ var last_load: Dictionary = {}
 var migrations: Dictionary = {}
 ## name -> [getter, setter] of the systems that keep a part of the save.
 var parts: Dictionary = {}
+## The player settings by part (P2-1148): {hud: {...}}; {} before load_settings() or with no file.
+var settings: Dictionary = {}
 
 var _re := RegEx.create_from_string(REASON_RE)
 
@@ -382,6 +388,7 @@ func to_progress() -> Dictionary:
 		"checkpoint": sh.checkpoint, "playtimeS": snappedf(float(sh.playtimeS), 0.01),
 		"parts": parts.keys(), "lastSave": last_write if not last_write.is_empty() else null,
 		"lastLoad": last_load if not last_load.is_empty() else null, "warnings": warnings.size(), "refused": refused,
+		"settings": settings.duplicate(true),
 	}
 
 
@@ -391,6 +398,34 @@ func main_path() -> String:
 
 func auto_path() -> String:
 	return dir + profile + ".auto.json"
+
+
+func settings_path() -> String:
+	return dir + profile + ".settings.json"
+
+
+## Reads <profile>.settings.json into `settings`; false with none (or a damaged one, kept as .bak, one warning).
+func load_settings() -> bool:
+	settings = {}
+	var p := settings_path()
+	if not FileAccess.file_exists(p):
+		return false
+	var j := JSON.new()
+	if j.parse(FileAccess.get_file_as_string(p)) != OK or not (j.data is Dictionary):
+		_keep_bak(p)
+		_warn("the settings file %s is damaged, kept as .bak; the defaults hold" % p.get_file())
+		return false
+	settings = j.data
+	settings.erase("version")
+	return true
+
+
+## Sets one settings part (a JSON object) and writes the settings file at once. False when the write failed.
+func set_settings(part: String, value: Dictionary) -> bool:
+	settings[part] = value.duplicate(true)
+	var out := settings.duplicate(true)
+	out["version"] = VERSION
+	return _write(settings_path(), out) >= 0
 
 
 # ---------------------------------------------------------------- files

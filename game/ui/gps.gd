@@ -13,6 +13,8 @@
 ## (game/ui/hud/route_view.gd; at the close chase camera, its eye just over the auto's roof, 25 to 60 m ahead on a
 ## straight road and nearer in a bend), plus the
 ## distance the vehicle covers before the next draw, so the nearest chevrons never sit behind the auto.
+## P2-1148: the HUD page's navigation setting (Hud.settings, hud_settings.gd) may hide the chevrons (route line only);
+## the route and info().ribbon stay, info().ribbonShown says whether the mesh draws.
 extends Node3D
 
 const LaneRouter := preload("res://ai/lane_router.gd")
@@ -122,7 +124,15 @@ func info() -> Dictionary:
 		rib.append([snappedf(q.x, 0.01), snappedf(q.z, 0.01)])
 	return {"on": target != Vector3.INF, "target": null if target == Vector3.INF else [target.x, target.y, target.z],
 		"kind": kind, "mode": mode, "reroutes": reroutes, "rerouteMs": snappedf(reroute_ms, 0.01), "route": _public(route) if not route.is_empty() else null, "ribbon": rib,
-		"startM": snappedf(start_m, 0.1), "scale": [ribbon_scale.x, ribbon_scale.y], "reach": last_reach}
+		"startM": snappedf(start_m, 0.1), "scale": [ribbon_scale.x, ribbon_scale.y], "reach": last_reach,
+		"ribbonShown": _ribbon.visible and _ribbon.mesh != null}
+
+
+## The HUD page's navigation setting (P2-1148): false when it is the minimap line only.
+func chevrons_on() -> bool:
+	var hud := get_node_or_null("/root/Hud")
+	var st: Variant = hud.get("settings") if hud != null else null
+	return st == null or bool(st.nav_parts(str(st.nav)).chevrons)
 
 
 func _public(r: Dictionary) -> Dictionary:
@@ -217,6 +227,7 @@ func _off_route(at: Vector3) -> float:
 
 ## The ribbon stand-in: one chevron (two quads in a V pointing along the route) every STEP_M.
 func _draw(at: Vector3, p: Node3D = null) -> void:
+	_ribbon.visible = chevrons_on()
 	var pts: PackedVector3Array = route.get("points", PackedVector3Array())
 	ribbon = PackedVector3Array()
 	ribbon_dirs = PackedVector3Array()

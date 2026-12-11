@@ -7,7 +7,8 @@
 ##                                        "B" (buildings) and "N" (map key), P2-200, and "L" (next time of day), "P"
 ##                                        (pause menu) and "F" (get in or out), P2-319, and "C" (the vehicle camera
 ##                                        cycle) and "V" (look back), P2-543, and the mission cards' "R" (restart),
-##                                        "K" (skip checkpoint) and "Backspace" (quit), P2-1069. down true or false
+##                                        "K" (skip checkpoint) and "Backspace" (quit), P2-1069, and "H" (the HUD page in the open
+##                                        pause menu, else the HUD minimise key), P2-1148. down true or false
 ##                                        holds or lets go; no down taps it (pressed for 2 frames, then let go)
 ##   fly('mouse', {dx, dy})               cursor movement (a trackpad swipe) in pixels
 ##   fly('click', {row})                  a click on a row of the open place list's current page (0 is the top row)
@@ -17,7 +18,7 @@ const KEYS := {
 	"F8": KEY_F8, "T": KEY_T, "M": KEY_M, "Q": KEY_Q, "E": KEY_E, "W": KEY_W, "A": KEY_A, "S": KEY_S, "D": KEY_D,
 	"Shift": KEY_SHIFT, "Ctrl": KEY_CTRL, "Up": KEY_UP, "Down": KEY_DOWN, "Left": KEY_LEFT, "Right": KEY_RIGHT,
 	"Enter": KEY_ENTER, "Escape": KEY_ESCAPE, "B": KEY_B, "N": KEY_N, "L": KEY_L, "P": KEY_P, "F": KEY_F, "C": KEY_C, "V": KEY_V,
-	"R": KEY_R, "K": KEY_K, "Backspace": KEY_BACKSPACE,
+	"R": KEY_R, "K": KEY_K, "Backspace": KEY_BACKSPACE, "H": KEY_H,
 	"0": KEY_0, "1": KEY_1, "2": KEY_2, "3": KEY_3, "4": KEY_4, "5": KEY_5, "6": KEY_6, "7": KEY_7, "8": KEY_8, "9": KEY_9,
 }
 
