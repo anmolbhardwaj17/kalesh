@@ -1,0 +1,81 @@
+{
+  "about": "Text and card styles of the demo style pack, read by the overlay renderer (cutroom overlay). Pixels are on each shape's design frame. Fonts: Geist and Geist Mono, SIL Open Font License 1.1 (fonts/OFL.txt). The end card is the demo's generated title card.",
+  "colour": "#F2EFE9",
+  "fonts": {
+    "sans_semibold": { "file": "fonts/Geist-SemiBold.woff2", "family": "Demo Sans", "weight": 600, "licence": "OFL-1.1" },
+    "sans_medium": { "file": "fonts/Geist-Medium.woff2", "family": "Demo Sans", "weight": 500, "licence": "OFL-1.1" },
+    "mono": { "file": "fonts/GeistMono-Medium.woff2", "family": "Demo Mono", "weight": 500, "licence": "OFL-1.1" }
+  },
+  "shapes": {
+    "vertical": {
+      "design": [1080, 1920],
+      "safe": {
+        "default": { "rect": [60, 230, 1020, 1440], "avoid": [[940, 900, 1080, 1920]] },
+        "instagram_reels": { "rect": [40, 230, 1040, 1440], "avoid": [[940, 900, 1080, 1920]] },
+        "youtube_shorts": { "rect": [48, 260, 1032, 1400], "avoid": [[930, 860, 1080, 1920]] }
+      }
+    },
+    "wide": {
+      "design": [1920, 1080],
+      "safe": {
+        "default": { "rect": [96, 54, 1824, 1026] },
+        "x": { "rect": [96, 54, 1824, 960] }
+      }
+    }
+  },
+  "styles": {
+    "line": {
+      "lines": [{ "font": "sans_semibold", "size": 64, "tracking": 0.01 }],
+      "max_lines": 1,
+      "max_chars": 28,
+      "line_height": 1.1,
+      "reveal": "fade",
+      "fade_frames": 5,
+      "place": {
+        "vertical": { "anchor": "center", "x": 540, "y": 700 },
+        "wide": { "anchor": "center", "x": 960, "y": 470 }
+      }
+    },
+    "location": {
+      "lines": [
+        { "font": "sans_semibold", "size": 30, "tracking": 0.01 },
+        { "font": "sans_medium", "size": 26, "tracking": 0.01 },
+        { "font": "mono", "size": 26, "tracking": 0.02 }
+      ],
+      "max_lines": 3,
+      "max_chars": 30,
+      "line_height": 1,
+      "gap": 10,
+      "reveal": "whole",
+      "place": {
+        "vertical": { "anchor": "top-right", "x": 990, "y": 270 },
+        "wide": { "anchor": "top-right", "x": 1810, "y": 96 }
+      }
+    },
+    "subtitle": {
+      "lines": [{ "font": "sans_medium", "size": 34 }],
+      "max_lines": 1,
+      "max_chars": 42,
+      "line_height": 1.15,
+      "box": { "colour": "rgba(0,0,0,0.55)", "pad": [22, 12] },
+      "reveal": "fade",
+      "fade_frames": 4,
+      "place": {
+        "vertical": { "anchor": "bottom", "x": 540, "y": 1420 },
+        "wide": { "anchor": "bottom", "x": 960, "y": 940 }
+      }
+    }
+  },
+  "cards": {
+    "end": {
+      "image": "../stills/title_card.png",
+      "width": { "vertical": 720, "wide": 800 },
+      "reveal": "fade",
+      "fade_frames": 8,
+      "place": {
+        "vertical": { "anchor": "center", "x": 540, "y": 860 },
+        "wide": { "anchor": "center", "x": 960, "y": 540 }
+      }
+    }
+  }
+}

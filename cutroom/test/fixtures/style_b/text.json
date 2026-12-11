@@ -1,0 +1,38 @@
+{
+  "about": "A second text pack for the overlay test: the demo's events in another look with no code change. Mono type, left aligned, yellow, a red box, no fades. Fonts and the card come from the demo pack.",
+  "colour": "#FFD400",
+  "fonts": {
+    "mono": { "file": "../../../fixtures/demo/style/fonts/GeistMono-Medium.woff2", "family": "Pack B Mono", "weight": 500, "licence": "OFL-1.1" }
+  },
+  "shapes": {
+    "vertical": { "design": [1080, 1920], "safe": { "default": { "rect": [40, 200, 1040, 1500] } } },
+    "wide": { "design": [1920, 1080], "safe": { "default": { "rect": [60, 40, 1860, 1040] } } }
+  },
+  "styles": {
+    "line": {
+      "lines": [{ "font": "mono", "size": 44 }],
+      "max_lines": 1, "max_chars": 30, "line_height": 1.2, "reveal": "whole",
+      "place": { "vertical": { "anchor": "top-left", "x": 80, "y": 300 }, "wide": { "anchor": "top-left", "x": 120, "y": 120 } }
+    },
+    "location": {
+      "lines": [{ "font": "mono", "size": 28 }],
+      "max_lines": 3, "max_chars": 30, "line_height": 1.3, "reveal": "whole",
+      "place": { "vertical": { "anchor": "bottom-left", "x": 80, "y": 1450 }, "wide": { "anchor": "bottom-left", "x": 120, "y": 1000 } }
+    },
+    "subtitle": {
+      "lines": [{ "font": "mono", "size": 30, "colour": "#FFFFFF" }],
+      "max_lines": 1, "max_chars": 42, "line_height": 1.2,
+      "box": { "colour": "#B0161E", "pad": [16, 10] },
+      "reveal": "whole",
+      "place": { "vertical": { "anchor": "top", "x": 540, "y": 1000 }, "wide": { "anchor": "top", "x": 960, "y": 600 } }
+    }
+  },
+  "cards": {
+    "end": {
+      "image": "../../../fixtures/demo/stills/title_card.png",
+      "width": { "vertical": 400, "wide": 480 },
+      "reveal": "whole",
+      "place": { "vertical": { "anchor": "bottom-right", "x": 1000, "y": 1450 }, "wide": { "anchor": "bottom-right", "x": 1820, "y": 1000 } }
+    }
+  }
+}

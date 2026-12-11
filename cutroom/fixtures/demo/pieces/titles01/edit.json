@@ -1,0 +1,60 @@
+{
+  "piece": "titles01",
+  "stage": "cut",
+  "fps": 30,
+  "shape": "1080x1920",
+  "clips": [
+    {
+      "source": "../../clips/roof_dusk.mp4",
+      "in": 0,
+      "out": 90,
+      "cut": "cut"
+    },
+    {
+      "source": "../../clips/street_day.mp4",
+      "in": 0,
+      "out": 82,
+      "cut": "smash"
+    },
+    {
+      "source": "../../clips/market_noon.mp4",
+      "in": 0,
+      "out": 75,
+      "cut": "dissolve",
+      "cut_frames": 8
+    },
+    {
+      "source": "../../clips/temple_still.mp4",
+      "in": 0,
+      "out": 72,
+      "cut": "cut"
+    }
+  ],
+  "text": [
+    {
+      "text": "Roof to street",
+      "at": 12,
+      "out": 80,
+      "style": "line"
+    },
+    {
+      "text": "Market Lane\nOld Quarter\n06:40 PM",
+      "at": 100,
+      "out": 168,
+      "style": "location"
+    },
+    {
+      "text": "Keep the engine running",
+      "at": 188,
+      "out": 243,
+      "style": "subtitle"
+    }
+  ],
+  "cards": [
+    {
+      "card": "end",
+      "at": 254,
+      "out": 319
+    }
+  ]
+}

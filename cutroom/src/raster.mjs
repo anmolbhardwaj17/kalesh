@@ -173,15 +173,17 @@ const chunk = (type, data) => {
   return Buffer.concat([len, td, crc]);
 };
 
-/** An 8-bit RGB PNG from rgb24 pixel data. */
-export function encodePng(w, h, rgb) {
-  if (rgb.length !== w * h * 3) throw new Error(`png: data is ${rgb.length} bytes, want ${w * h * 3} for ${w}x${h}`);
-  const raw = Buffer.alloc((w * 3 + 1) * h);
-  for (let y = 0; y < h; y++) rgb.copy(raw, y * (w * 3 + 1) + 1, y * w * 3, (y + 1) * w * 3);
+/** An 8-bit PNG from rgb24 pixel data (channels 3) or rgba (channels 4, straight alpha). */
+export function encodePng(w, h, rgb, channels = 3) {
+  if (channels !== 3 && channels !== 4) throw new Error(`png: channels must be 3 or 4, got ${channels}`);
+  const row = w * channels;
+  if (rgb.length !== row * h) throw new Error(`png: data is ${rgb.length} bytes, want ${row * h} for ${w}x${h}x${channels}`);
+  const raw = Buffer.alloc((row + 1) * h);
+  for (let y = 0; y < h; y++) rgb.copy(raw, y * (row + 1) + 1, y * row, (y + 1) * row);
   const ihdr = Buffer.alloc(13);
   ihdr.writeUInt32BE(w, 0);
   ihdr.writeUInt32BE(h, 4);
-  ihdr[8] = 8; ihdr[9] = 2; ihdr[10] = 0; ihdr[11] = 0; ihdr[12] = 0;
+  ihdr[8] = 8; ihdr[9] = channels === 4 ? 6 : 2; ihdr[10] = 0; ihdr[11] = 0; ihdr[12] = 0;
   return Buffer.concat([
     Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]),
     chunk('IHDR', ihdr),

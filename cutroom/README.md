@@ -2,7 +2,7 @@
 
 A film toolset run by agents: one package for marketing pieces, previs and in-engine scenes. A project plugs in with one config file and one adapter. Everything else (the schemas, and later the crew, the board, assembly, sound, grade and delivery) lives here.
 
-This folder stands alone. It imports nothing from the project around it, has no runtime dependency, and a guard test fails on any project word in it. All its tests run on the built-in demo project in `fixtures/demo/` (contract stubs in `test/fixtures/`). It needs two outside tools: `ffmpeg` and `ffprobe` on the PATH, or named by `CUTROOM_FFMPEG` and `CUTROOM_FFPROBE`.
+This folder stands alone. It imports nothing from the project around it, has no runtime dependency, and a guard test fails on any project word in it. All its tests run on the built-in demo project in `fixtures/demo/` (contract stubs in `test/fixtures/`). It needs two outside tools: `ffmpeg` and `ffprobe` on the PATH, or named by `CUTROOM_FFMPEG` and `CUTROOM_FFPROBE`. Titles need a third: a headless Chrome or Chromium (`CUTROOM_BROWSER`, else a Playwright browser cache, else the PATH); only `cutroom overlay` starts it.
 
 ## Commands
 
@@ -32,6 +32,8 @@ node bin/cutroom.mjs mix <piece> [--sound <file>] [--edit <file>] [--config <fil
                                                         the sound mix of a piece's cue sheet: master, report, timeline view
 node bin/cutroom.mjs finish <piece> [--draft] [--grade <file>] [--edit <file>] [--config <file>]
                                                         the grade and film finish of a piece's master: graded master, report, before and after sheet
+node bin/cutroom.mjs overlay <piece> [--edit <file>] [--platform <p,...>] [--config <file>]
+                                                        the text events and cards of an edit as clips with alpha, from the style pack's text.json
 node bin/cutroom.mjs demo                               make the demo project's clips, stills and sounds
 node bin/cutroom.mjs --help
 ```
@@ -80,7 +82,7 @@ Refusals name the field: `shots[2].capture.clip x names no clip`, `sidecar: clip
 
 ## The demo project
 
-`fixtures/demo/` is a footage project made of generated media: six 3 s clips (three 540x960, three 960x540, at 24, 25 and 30 fps, each a distinct colour with clear motion, one with sound), four 1600x1200 stills (each its own colour, a grid of squares), a 1920x1080 grey ramp (a smooth ramp over five flat patches of 40 to 200), an 800x240 title card with alpha, a click track at 96 BPM and three cues (hit, whoosh, riser). Its pieces: `demo01` (the board's example, cut from plates by shot id), `conform10` (ten clips of ten colours, every cut type) `conform20` (20 s with the overlay track) and `grade01` (the ramp, a street clip and a card at 1920x1080 for the finish). `fixtures/demo/make.mjs` (or `cutroom demo`) makes them from ffmpeg test sources; they are gitignored, so no media is committed. Every core test runs on it.
+`fixtures/demo/` is a footage project made of generated media: six 3 s clips (three 540x960, three 960x540, at 24, 25 and 30 fps, each a distinct colour with clear motion, one with sound), four 1600x1200 stills (each its own colour, a grid of squares), a 1920x1080 grey ramp (a smooth ramp over five flat patches of 40 to 200), an 800x240 title card with alpha, a click track at 96 BPM and three cues (hit, whoosh, riser). Its pieces: `demo01` (the board's example, cut from plates by shot id), `conform10` (ten clips of ten colours, every cut type) `conform20` (20 s with the overlay track) `grade01` (the ramp, a street clip and a card at 1920x1080 for the finish) and `titles01` (four clips with three text events and the end card, in both shapes: `edit.json` 1080x1920, `edit_wide.json` 1920x1080, and `edit_bad.json` with three events the overlay renderer refuses). The demo style pack carries `text.json` and three OFL faces of Geist in `style/fonts/` (licence beside them). `fixtures/demo/make.mjs` (or `cutroom demo`) makes them from ffmpeg test sources; they are gitignored, so no media is committed. Every core test runs on it.
 
 ## Formats are rows
 
@@ -142,7 +144,7 @@ Tracks by mood: `<music>/<mood>/<name>.mp3` (or wav, ogg, flac, m4a, aac, opus),
 
 The posting mark (`src/music.mjs` `postingOf`, `piecePosting`): a piece cut to a stand-in is not for posting unless its sidecar says `posting_allowed: yes` and the owner said so (`owner_ok: true`). An owner track (`stand_in: false`) follows `posting_allowed`. A brief that marks its track `standin` holds the mark. `music --piece <id>` prints the mark of a piece.
 
-## The nine file kinds
+## The ten file kinds
 
 Schemas in `schemas/`, validators in `src/schemas.mjs`. Every refusal names its field, as `shots[1].capture`.
 
@@ -157,6 +159,7 @@ Schemas in `schemas/`, validators in `src/schemas.mjs`. Every refusal names its 
 | format | the package, or a project | One format row (above) |
 | track | the producer, or the project owner | The sidecar of a music track: source, licence, credit, posting allowed, stand-in |
 | grade | finisher | A piece's pick of one look, a letterbox that replaces the look's, and per-clip trims |
+| textstyles | style pack | `<style>/text.json`: fonts, the design frame and safe rectangles per shape and platform, text styles and image cards (below) |
 
 ## Lifting it out
 
@@ -185,7 +188,8 @@ The edit list (`schemas/edit.schema.json`) has one video track and one overlay t
 - `rate`: source frames per timeline frame, default 1 (frame for frame). The playback rate is rate x timeline fps / plate fps: a 25 fps plate on a 30 fps cut plays at 1.2x, every frame fresh. A playback rate under 1 is refused unless the style pack's `style.json` says `"slow_playback": true` (a slower shot is rendered slower at the source).
 - `fit`: `fill` (cover and crop at `focus`, the default) or `fit` (whole, black bars).
 - A still needs its `move`: the view at the start and end (`x`, `y` as shares of the image, `zoom` 1 = the frame just covers it), an `ease` and optionally the whole move's `frames`. A view off the image is refused.
-- `overlays`: clips with alpha (a png, or a video with alpha) on timeline frames `at` to `out`, centred. `text` events are not burned here: the overlay renderer makes them clips.
+- `overlays`: clips with alpha (a png, or a video with alpha) on timeline frames `at` to `out`, centred.
+- `text` and `cards`: title events, drawn by `cutroom overlay` (below) into clips with alpha. The assembly lays them last, at their own place, when their titles file is there; a stale one (the text, the cards, the cuts or the pack changed) is refused, a missing one is noted.
 
 How it renders: each clip becomes a lossless mezzanine (H.264 qp 0) of its frames plus the tail the next transition needs, at the cut's size and rate, cached in `<output>/cuts/mezz/` by a hash of the source and the recipe. One ffmpeg graph then cuts each clip's body and transition, blends transitions through a per-frame mask (`weight`, `maskExpr`), concatenates, lays the overlay track and the DRAFT stamp (`--draft`, drawn by `src/raster.mjs`), and writes the master (H.264 crf 12) and a half-size proxy.
 
@@ -232,4 +236,23 @@ The grade on a colour, in order (`src/lut.mjs` `gradeColor`): exposure and white
 How it renders: each distinct clip grade is baked into one 65-point .cube and applied with ffmpeg's lut3d on 8-bit RGB, only on its clips' frames; then the vignette, the grain (luma noise with a fixed seed, so two runs are identical; amount 0 adds no filter at all) and the letterbox bars, each bar `round((H - W / ratio) / 2)` (138 px for 2.39 on 1920x1080). A letterbox must be wider than the frame, and when the piece has a `piece.json` it must be the one its format row draws on that shape (a row that requires one refuses none).
 
 It reads `<output>/cuts/<piece>/<name>_mix.mp4` when the mix is there, else `<name>.mp4` (`<name>` is `<piece>_<shape>[_draft]`), refuses a master whose size or frame count differs from the edit, and writes `<name>_graded.mp4` (H.264 crf 12, the sound copied), `<name>.finish.json` (each clip grade, the filter, the bars measured on the output, the times and the load), `<name>.g<k>.cube` and the before and after sheet `<name>.finish.png`: 6 frames spread over the cut, each split down the middle (before left, after right), 1560 px wide.
+
+## Titles: the overlay renderer
+
+`cutroom overlay <piece>` draws the text events and image cards of the piece's edit list (or `--edit`) as clips with alpha. Nothing about the look is in code: every font, size, position, colour and safe rectangle is in the style pack's `text.json` (kind `textstyles`):
+
+- `fonts`: faces by id: an own or OFL file in the pack, its family and weight.
+- `shapes`: per exact size (`1080x1920`) or orientation (`vertical`, `wide`, `square`): the `design` frame the pixels are on, and `safe` per platform (`default` when a piece names none): a `rect` and keep-out rectangles `avoid` (a platform's buttons). Several platforms intersect their rectangles and add up their keep-outs. Positions scale with the frame per axis, sizes by the smaller scale.
+- `styles`: per style id: the look of each line (font, size, tracking, colour; the last entry holds for further lines), `max_lines`, `max_chars` per line, `line_height`, `gap`, `align`, an optional plain `box`, `reveal` (`whole`, or `fade` over `fade_frames` in and out; a fade frame k of n is `min(1, (k+1)/(n+1), (len-k)/(n+1))`, never fully clear) and `place` per shape: the `anchor` point of the block (top-left to bottom-right) at `x`, `y`.
+- `cards`: per card id: an `image` with alpha, its `width` per shape, `reveal` and `place`.
+
+A text event's `text` may hold new lines; each is a line on screen. The platforms are `--platform`, else the brief's `platforms`, else the default.
+
+How it works: the events are laid out in frame pixels, then refused, each naming its event, for an unknown style or card, more lines or characters than the style allows, an empty line, a run across a cut (a hard cut inside the event, or any overlap with a transition), or a fade longer than the event allows. The backend then loads one page with every event (HTML and CSS, `src/overlay_page.mjs`: the text and card layers of the old browser composition, no collage layers) and measures each event's box; a box outside the safe rectangle or in a keep-out is refused too, all before a frame is drawn. Only then is each event shot alone at full opacity with a see-through background, its ink checked against the safe rectangle again, cropped to even pixels and written: one PNG for a whole reveal, every frame as PNG in MOV for a fade.
+
+The backend is one interface, frames with alpha out: `open({ W, H })` gives `load(html)`, `measure()`, `shoot(id)` and `close()`. The built-in one (`src/browser.mjs`) drives a headless Chrome or Chromium over the DevTools protocol on a pipe, with no dependency; tests run the logic on a fake backend.
+
+It writes `<output>/titles/<piece>/<piece>_<shape>.titles.json` (each event's box, ink, clip and place, the safe area, a key of everything it was made from) and the clips beside it, and prints each event's box. Exit 0 when all are inside, 1 on a refusal, 2 on a wrong flag.
+
+The assembly then lays the clips last, each at its own place, and taps the picture just before and just after them at each title's first, middle and last frame (raw yuv420p, before the encode). It measures that outside the titles' alpha nothing changed (luma where the alpha is 0, chroma where the whole 2x2 block's alpha is 0), and draws the phone sheet `<name>.titles.png`: each title's middle frame 390 px wide, clean and then with the safe rectangle, the keep-outs and its box, with each size in pixels on the phone. Text sizes are judged on that sheet.
 

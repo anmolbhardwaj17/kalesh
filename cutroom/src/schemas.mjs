@@ -11,7 +11,7 @@ import { validateSchema } from './schema.mjs';
 
 const DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'schemas');
 
-export const KINDS = ['brief', 'plan', 'edit', 'sound', 'look', 'delivery', 'format', 'track', 'grade'];
+export const KINDS = ['brief', 'plan', 'edit', 'sound', 'look', 'delivery', 'format', 'track', 'grade', 'textstyles'];
 
 /** The cuts with no length: the incoming clip simply starts. The rest (dissolve, dips, flash, whip) take cut_frames. */
 export const HARD_CUTS = ['cut', 'smash', 'match'];
@@ -77,10 +77,12 @@ const RULES = {
       if (t.out <= t.at) errors.push({ path: `text[${i}].out`, message: `must be after at (${t.at}), got ${t.out}` });
       else if (t.out > length) errors.push({ path: `text[${i}].out`, message: `must end inside the cut (${length} frames), got ${t.out}` });
     });
-    (d.overlays || []).forEach((o, i) => {
-      if (o.out <= o.at) errors.push({ path: `overlays[${i}].out`, message: `must be after at (${o.at}), got ${o.out}` });
-      else if (o.out > length) errors.push({ path: `overlays[${i}].out`, message: `must end inside the cut (${length} frames), got ${o.out}` });
-    });
+    for (const list of ['overlays', 'cards']) {
+      (d[list] || []).forEach((o, i) => {
+        if (o.out <= o.at) errors.push({ path: `${list}[${i}].out`, message: `must be after at (${o.at}), got ${o.out}` });
+        else if (o.out > length) errors.push({ path: `${list}[${i}].out`, message: `must end inside the cut (${length} frames), got ${o.out}` });
+      });
+    }
     return errors;
   },
   sound: (d) => {
@@ -100,6 +102,7 @@ const RULES = {
   format: formatRules,
   track: trackRules,
   grade: (d) => dupes(d.trims || [], 'clip', 'trims'),
+  textstyles: () => [],
 };
 
 /** A track sidecar past its schema: a real licence line, a free licence and a web source for a stand-in, a credit for CC-BY. */
