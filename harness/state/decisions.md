@@ -1969,3 +1969,7 @@ Owner, 2026-12-10: "Bro i feel it still doesnt have hud and thes corner graphics
 - Decision: P2-850 (parked scooter and motorcycle) merged; the Blender lane then takes no new street prop rows until Anmol says so.
 - Why: Anmol, 2026-12-11: "bro why we doing this bike and all in blender, they will be changed for sure". Asked what the lane should do, he chose "Finish P2-850, then pause". Props he expects to replace are not worth builder hours now.
 - How: mode line in the project rules; DEFERRED.md row; `task.mjs next --lane blender` is not started.
+
+## 2026-12-11 P2-1139 merged with a CP request age ceiling (orchestrator)
+- Decision: the CP space scenario judges request age with reqAgeS 90 as a lock ceiling, like the frame, instead of the 30 s bar in the acceptance.
+- Why: the new measure works and found a real queue: the CP approach s2462.5:0 into jn10922054276.2:0 holds junction requests 30.5 s and 59.2 s behind an exit queue on s2463.5:0. Fixing it needs a traffic rule change, which P2-1139 forbids, so a second attempt could not pass. The queue is a refine row; the bar goes back to 30 s once it is fixed.

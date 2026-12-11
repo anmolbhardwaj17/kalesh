@@ -6,11 +6,16 @@
 ##     also `list`, every parked vehicle of that kind within the zone radius as [x, z] (shots of a rank);
 ##   in_view(city, reach): the traffic agents the current camera sees: inside its frustum, within `reach` metres,
 ##     with a clear ray to the body's middle (the rule GOLDEN_STREET.md gives for people); (P2-1112) standMaxS and
-##     standAt: the longest any of them has stood (its wait) and who; (P2-1155) standId its agent id (traffic('chain')).
+##     standAt: the longest any of them has stood (its wait) and who; (P2-1155) standId its agent id (traffic('chain'));
+##     (P2-1139) on the space ledger reqAgeMaxS, reqAgeAt and reqAgeId: the longest any of them has waited on its open
+##     junction request (now less its ask time, traffic_jx_order.gd req_age: a creep does not reset it, a.wait does);
+##   req_age_fail(age, bar): the request age check of harness/verify/scripts/traffic_ring.js (param reqAgeS): its
+##     failure text when `age` is over `bar`, else "".
 extends RefCounted
 
 const Zone := preload("res://ai/traffic_zone.gd")
 const LaneRouter := preload("res://ai/lane_router.gd")
+const JxOrder := preload("res://ai/traffic_jx_order.gd")
 ## Two-wheelers this near each other stand in one row, metres.
 const ROW_M := 1.7
 const TWO_WHEELERS := ["scooter", "moto"]
@@ -106,6 +111,11 @@ static func in_view(city: Node, reach: float) -> Dictionary:
 	var stand := 0.0
 	var stand_at := ""
 	var stand_id: Variant = null
+	# (P2-1139) the longest open junction request of a body in view (the ring on the space ledger only)
+	var jn: RefCounted = (traffic.opts.get("ls", {}) as Dictionary).get("jn", null)
+	var age := 0.0
+	var age_at := ""
+	var age_id: Variant = null
 	for a: Dictionary in traffic.agents:
 		if not bool(a.vis):
 			continue
@@ -124,7 +134,19 @@ static func in_view(city: Node, reach: float) -> Dictionary:
 			stand = float(a.wait)
 			stand_at = "%s %s on %s" % [a.id, a.kind, a.piece]
 			stand_id = a.id
+		var ra := JxOrder.req_age(jn, a.id, float(traffic.now)) if jn != null else 0.0
+		if ra > age:
+			age = ra
+			age_at = "%s %s on %s asking %s" % [a.id, a.kind, a.piece, (jn.reqs as Dictionary)[a.id].path]
+			age_id = a.id
 		var cls := str((a.k as Dictionary).get("class", a.kind))
 		by[cls] = int(by.get(cls, 0)) + 1
 	return {"ok": true, "inView": seen, "rolling": rolling, "hidden": hidden, "byKind": by, "reach": reach, "alive": traffic.agents.size(),
-		"standMaxS": snappedf(stand, 0.1), "standAt": stand_at, "standId": stand_id}
+		"standMaxS": snappedf(stand, 0.1), "standAt": stand_at, "standId": stand_id,
+		"reqAgeMaxS": snappedf(age, 0.1) if jn != null else null, "reqAgeAt": age_at, "reqAgeId": age_id}
+
+
+## (P2-1139) The request age check (traffic_ring.js param reqAgeS, default 30 s): the failure text when a body's open
+## junction request is over `bar` seconds old, else "".
+static func req_age_fail(age: float, bar: float, at := "") -> String:
+	return "a body in view waited %.1f s on its junction request, over %.0f s (%s)" % [age, bar, at] if age > bar else ""

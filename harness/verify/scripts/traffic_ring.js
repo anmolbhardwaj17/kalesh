@@ -30,6 +30,9 @@
 // queue, order, ...) and printed beside the stand; a stand failure names it.
 // (P2-1137) On the space ledger also invariant A: audit.space.stall (bodies whose speed read over 0.3 m/s for 3 s while
 // they advanced under 0.05 m) must be 0; the junction order's byInfo prints askedAt and grantedAt apart.
+// (P2-1139) On the space ledger every 2 s also the longest junction request age of the bodies in view (traffic('view')
+// reqAgeMaxS: now less the ask time of its open request; a creep resets the stand, never this), printed beside the
+// stand; one over param reqAgeS (s, 30) fails (life_probe.gd req_age_fail, the same rule).
 const S = window.__sim;
 const D = S.D;
 const P = window.__scriptParams || {};
@@ -52,6 +55,7 @@ S.log('settled', { under: s0.live.under, frame: s0.live.frame, target: s0.live.t
 const rolling = [];
 const seen = [];
 let standMax = { s: 0, at: '' };
+let reqAgeMax = { s: 0, at: '', seen: false };
 let standChain = null;
 const standTrail = [];
 // (P2-1155 attempt 3) where a chain ends: a queue when its last link moves (0.3 m/s or more), holds a granted
@@ -73,6 +77,10 @@ for (let t = 0; t < watch; t += 2) {
   await S.waitSim(2);
   const v = await D.traffic('view', { reach });
   rolling.push(v.rolling);
+  if (v.reqAgeMaxS !== null && v.reqAgeMaxS !== undefined) {
+    reqAgeMax.seen = true;
+    if (v.reqAgeMaxS > reqAgeMax.s) reqAgeMax = { s: v.reqAgeMaxS, at: `${v.reqAgeAt}, t ${t + 2}`, seen: true };
+  }
   seen.push(v.inView);
   if ((v.standMaxS || 0) > standMax.s) {
     standMax = { s: v.standMaxS, at: `${v.standAt}, t ${t + 2}` };
@@ -98,6 +106,7 @@ const live = info.live;
 const med = (xs) => { const s = [...xs].sort((a, b) => a - b); return s[Math.floor(s.length / 2)]; };
 const row = {
   pin, movingInView: { median: med(rolling), min: Math.min(...rolling), max: Math.max(...rolling) }, inView: { median: med(seen), max: Math.max(...seen) }, standInView: standMax,
+  reqAgeInView: reqAgeMax.seen ? { s: reqAgeMax.s, at: reqAgeMax.at } : null,
   target: live.target, alive: live.alive, pieces: live.pieces, byClass: live.byClass, putDown: au.putDown, despawned: au.despawned,
   popIn: au.popIn, popOut: au.popOut, heldAtEnd: live.held, junctionMaxS: live.junctionMaxS, junctionAt: live.junctionAt, junctionWhy: live.junctionWhy, under: live.under, frame: live.frame,
   bad: au.bad, overlapMax: au.overlapMax, overlapTicks: au.overlapTicks, overlapList: (au.overlapList || []).slice(0, 4), kinds: au.kinds,
@@ -113,6 +122,9 @@ S.log('longest stand chain end', standEnd);
 // (P2-1155 attempt 3) stops with no blocker, always printed (must be 0)
 S.log('stops with no blocker', info.space ? (au.space?.noBlocker || 0) : 'old ring (not counted)');
 if (standTrail.length) S.log('stand trail', standTrail);
+// (P2-1139) the longest junction request age in view beside the stand, always printed on the space ledger
+const reqAgeS = P.reqAgeS ?? 30;
+if (info.space) S.log('request age in view', { reqAgeMaxS: reqAgeMax.seen ? reqAgeMax.s : 'missing', at: reqAgeMax.at, reqAgeS, standMaxS: standMax.s, standAt: standMax.at });
 // (P2-1135) the space ring's junction order per approach of the junctions named in params jxOf (path id prefixes):
 // rank (road class x 10, class only), asks, grants, the longest granted wait and the oldest still waiting
 // (P2-1155, from P2-1138) the clusters named in jxOf, summed over their approaches: grants and asks a minute and the
@@ -180,6 +192,8 @@ if (P.lanesBy) {
 } else if (row.guard.maxS >= 20) problems.push(`a body held by the separation guard for ${row.guard.maxS} s (${(row.guard.at || []).join(' ')})`);
 if (info.space) {
   if (standMax.s >= (P.standS ?? 20)) problems.push(`a body in view stood ${standMax.s} s (${standMax.at})${standChain ? `; its chain at ${standChain.s} s: ${chainLine(standChain)}` : ''}`);
+  if (!reqAgeMax.seen) problems.push("traffic('view') carries no reqAgeMaxS (the ledger ring's junction request age)");
+  else if (reqAgeMax.s > reqAgeS) problems.push(`a body in view waited ${reqAgeMax.s} s on its junction request, over ${reqAgeS} s (${reqAgeMax.at})`);
   if ((au.space?.deadLocks || 0) !== 0) problems.push(`${au.space.deadLocks} dead locks by the wait graph (loops standing in sight)`);
   // (P2-1137) invariant A: no body reads over 0.3 m/s for 3 s while it advances under 0.05 m (audit.space.stall)
   if (au.space?.stall === undefined) problems.push('audit.space.stall missing (the ledger ring keeps invariant A)');
