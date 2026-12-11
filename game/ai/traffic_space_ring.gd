@@ -291,7 +291,8 @@ static func _decide(t: Node, ls: Dictionary, a: Dictionary, b: Dictionary) -> vo
 		a.erase("plat")
 		t.audit.laneChanges = int(t.audit.get("laneChanges", 0)) + 1
 	elif str(d.act) == "queue" and float(d.hold) > 0.0:
-		var stop_at := float(b.u) + float(b.hl) + float(d.m) - minf(float(d.hold), HOLD_MAX) + Space.E_M
+		# (P2-1140) never under a platoon head's room for its followers (Junction.keeps)
+		var stop_at := maxf(float(b.u) + float(b.hl) + float(d.m) - minf(float(d.hold), HOLD_MAX) + Space.E_M, Junction.Platoon.keep_u(ls.jn, a.id))
 		a["hold_u"] = stop_at
 		a["hold_at"] = float(b.u) + float(b.hl) + float(d.m)
 		sp.cut(a.id, stop_at)

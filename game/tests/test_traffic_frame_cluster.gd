@@ -14,6 +14,7 @@ const ConfTest := preload("res://tests/test_traffic_conflicts.gd")
 const Conf := preload("res://ai/traffic_conflicts.gd")
 const Follow := preload("res://ai/traffic_follow.gd")
 const JTest := preload("res://tests/test_traffic_junction.gd")
+const Platoon := preload("res://ai/traffic_platoon.gd")
 
 var t
 var tree: SceneTree
@@ -37,8 +38,11 @@ const FRAME_MOVES := {
 ## The cluster's grants a minute in play today (P2-1136: 20 in 107 s at traffic_ring_frame_space).
 const FRAME_RATE := 11.2
 ## (P2-1155) The made site's capacity ceiling the apart rule reached on branch task/P2-1138-frame-junction-capacity
-## (8.7 grants a minute before it), grants a minute.
+## (8.7 grants a minute before it), grants a minute. (P2-1140) The ceiling must now be above it.
 const CEIL_MIN := 20.0
+## (P2-1140) The ceiling of one movement with its approach saturated alone (about 4 a minute before the platoon follow,
+## one body at a time from a standstill), grants a minute.
+const MOVE_MIN := 6.0
 ## (P2-1155) How far a slid body stands off its lane's line toward the other lane: the lane's edge (3.5 m lanes), metres.
 const SLID_M := 1.75
 ## Seconds a saturated seed runs.
@@ -130,8 +134,9 @@ func _frame_pair(lanes: RefCounted, ra: Array, rb: Array, ka: String, kb: String
 ## One seed of the cluster saturated: every approach of FRAME_MOVES full for `secs` (a body put down at its start
 ## whenever there is room, kinds by the seed), the driver of this file. {grants, through, together (grants made while
 ## another movement held a reservation), waitMax, w and lc (ticks checked with a break, every third), loop, first, per
-## (grants per movement), stand (bodies standing at the end and what holds them)}.
-func _frame_sat(lanes: RefCounted, seed: int, secs: float) -> Dictionary:
+## (grants per movement), stand (bodies standing at the end and what holds them)}. (P2-1140) `only` saturates those
+## movements alone; platoon and perPl count the grants behind a moving leader (Junction held `lead`).
+func _frame_sat(lanes: RefCounted, seed: int, secs: float, only: Array = []) -> Dictionary:
 	var SL: GDScript = load("res://tests/test_traffic_safe_line.gd")
 	var rng := RandomNumberGenerator.new()
 	rng.seed = seed
@@ -145,12 +150,12 @@ func _frame_sat(lanes: RefCounted, seed: int, secs: float) -> Dictionary:
 	var move_of := {}
 	var asked := {}
 	var next_id := 1
-	var out := {"grants": 0, "through": 0, "together": 0, "waitMax": 0.0, "w": 0, "lc": 0, "loop": "", "first": "", "per": {}}
+	var out := {"grants": 0, "through": 0, "together": 0, "waitMax": 0.0, "w": 0, "lc": 0, "loop": "", "first": "", "per": {}, "platoon": 0, "perPl": {}}
 	var now := 0.0
 	while now < secs:
 		now += DT
 		for m: String in FRAME_MOVES:
-			if now < float(due[m]):
+			if now < float(due[m]) or (not only.is_empty() and not only.has(m)):
 				continue
 			var kind: String = kinds[rng.randi() % kinds.size()]
 			var size := SpaceTest._size(kind, next_id)
@@ -171,6 +176,9 @@ func _frame_sat(lanes: RefCounted, seed: int, secs: float) -> Dictionary:
 		for g: Variant in _drv.call("_tick", J, cast, now):
 			out.grants = int(out.grants) + 1
 			out.per[move_of[g]] = int((out.per as Dictionary).get(move_of[g], 0)) + 1
+			if (J.held.get(g, {}) as Dictionary).has("lead"):
+				out.platoon = int(out.platoon) + 1
+				out.perPl[move_of[g]] = int((out.perPl as Dictionary).get(move_of[g], 0)) + 1
 			out.waitMax = maxf(float(out.waitMax), now - float(asked.get(g, now)))
 			asked.erase(g)
 			for h: Variant in J.held:
@@ -250,13 +258,17 @@ func test_frame_cluster_runs_what_shares_no_space() -> void:
 	for seed in 2:
 		var r := _frame_sat(lanes, seed, FRAME_SAT_S)
 		var per_min := float(r.grants) / (FRAME_SAT_S / 60.0)
-		print("    saturated seed %d: capacity ceiling %.1f grants a minute (today at the frame %.1f; x%.2f), through %.1f a minute, %d of %d grants made while another movement held one, longest wait %.1f s, per movement %s; W broken %d ticks, L or C %d (%s), loop %s" % [
-			seed, per_min, FRAME_RATE, per_min / FRAME_RATE, float(r.through) / (FRAME_SAT_S / 60.0), int(r.together), int(r.grants), float(r.waitMax), r.per, int(r.w), int(r.lc), r.first, r.loop])
+		print("    saturated seed %d: capacity ceiling %.1f grants a minute (today at the frame %.1f; x%.2f), through %.1f a minute, %d of %d grants made while another movement held one, %d behind a moving leader (platoon), longest wait %.1f s, per movement %s, platoon %s; W broken %d ticks, L or C %d (%s), loop %s" % [
+			seed, per_min, FRAME_RATE, per_min / FRAME_RATE, float(r.through) / (FRAME_SAT_S / 60.0), int(r.together), int(r.grants), int(r.platoon), float(r.waitMax), r.per, r.perPl, int(r.w), int(r.lc), r.first, r.loop])
 		print("      standing at the end: %s" % [r.stand])
-		ok_rate += 1 if per_min >= CEIL_MIN else 0
+		var mins := []
+		for m: String in FRAME_MOVES:
+			mins.append(float((r.per as Dictionary).get(m, 0)) / (FRAME_SAT_S / 60.0))
+		print("      per movement with every approach saturated: lowest %.1f a minute, platoon grants %.1f a minute" % [mins.min(), float(r.platoon) / (FRAME_SAT_S / 60.0)])
+		ok_rate += 1 if per_min > CEIL_MIN else 0
 		ok_inv += 1 if int(r.w) == 0 and int(r.lc) == 0 and str(r.loop) == "" else 0
 	print("    two saturated seeds in %.1f s (load %s)" % [(Time.get_ticks_msec() - t0) / 1000.0, ConfTest._load()])
-	t.ok(ok_rate == 2, "the capacity ceiling is at least %.1f a minute (8.7 before the apart rule; %d of 2 seeds)" % [CEIL_MIN, ok_rate])
+	t.ok(ok_rate == 2, "the capacity ceiling is above %.1f a minute (8.7 before the apart rule, 20.0 before the platoon follow; %d of 2 seeds)" % [CEIL_MIN, ok_rate])
 	t.ok(ok_inv == 2, "W, L and C hold and no loop of waits forms, saturated (%d of 2 seeds)" % ok_inv)
 
 
@@ -322,3 +334,139 @@ func test_a_body_slid_toward_the_lane_beside_is_not_run_together() -> void:
 	_slide(sp, 2, to_a)
 	var br: Array = sp.violations().filter(func(v: String) -> bool: return v.begins_with("C "))
 	t.ok(not br.is_empty(), "the second slid %.2f m toward the first breaks invariant C (%d breaks, %s)" % [SLID_M, br.size(), br.slice(0, 1)])
+
+
+# ---- (P2-1140) the platoon follow ----------------------------------------------------------------------------------
+
+## (P2-1140) Acceptance 1: each movement of the cluster with its approach saturated alone (one seed of FRAME_SAT_S):
+## grants a minute and the platoon grants (followers granted behind a moving leader). One body at a time from a
+## standstill gave about 4 a minute; a lane drains as a platoon at headway: at least MOVE_MIN a minute each, W, L and
+## C every third tick, no loop of waits.
+func test_each_movement_drains_as_a_platoon() -> void:
+	var lanes := frame_site()
+	var t0 := Time.get_ticks_msec()
+	var ok_rate := 0
+	var ok_inv := 0
+	var low := 1e9
+	for m: String in FRAME_MOVES:
+		var r := _frame_sat(lanes, 3, FRAME_SAT_S, [m])
+		var per_min := float(r.grants) / (FRAME_SAT_S / 60.0)
+		low = minf(low, per_min)
+		print("    %-15s alone saturated: %.1f grants a minute, %d of %d behind a moving leader (platoon, %.1f a minute), through %.1f a minute, longest wait %.1f s; W broken %d ticks, L or C %d (%s), loop %s" % [
+			m, per_min, int(r.platoon), int(r.grants), float(r.platoon) / (FRAME_SAT_S / 60.0), float(r.through) / (FRAME_SAT_S / 60.0), float(r.waitMax), int(r.w), int(r.lc), r.first, r.loop])
+		print("      standing at the end: %s" % [r.stand])
+		ok_rate += 1 if per_min >= MOVE_MIN else 0
+		ok_inv += 1 if int(r.w) == 0 and int(r.lc) == 0 and str(r.loop) == "" else 0
+	print("    per movement ceiling %.1f a minute (the lowest), five movements in %.1f s (load %s)" % [low, (Time.get_ticks_msec() - t0) / 1000.0, ConfTest._load()])
+	t.ok(ok_rate == FRAME_MOVES.size(), "every movement alone saturated grants at least %.1f a minute (about 4 one at a time; %d of %d)" % [MOVE_MIN, ok_rate, FRAME_MOVES.size()])
+	t.ok(ok_inv == FRAME_MOVES.size(), "W, L and C hold and no loop forms with one approach saturated (%d of %d)" % [ok_inv, FRAME_MOVES.size()])
+
+
+## Bodies 1 (leader) and 2 (follower, behind it) of `kinds` on movement `route`, both standing, the first at its
+## line. Once the follower is granted behind the moving leader, after `delay` s a standing body (99, a bus) is put down
+## just past every claim on the leader's way, so the leader stops at the end of its claim in its exit. Driven for
+## `secs`: {platoon (the follower's grant was a platoon grant), grantAt, stopAt (when the leader stood), onPath (the
+## follower's body pieces that are junction paths at the end), past (the follower's body front past its line while the
+## leader stood before it got there, m), w, lc (ticks with a break), v (the two speeds at the end)}. With `freeze` the
+## leader stands where it is instead (as behind a foreign body inside its claim).
+func _leader_stops(lanes: RefCounted, route: Array, kinds: Array, delay: float, secs: float, freeze := false) -> Dictionary:
+	var SL: GDScript = load("res://tests/test_traffic_safe_line.gd")
+	var sp: RefCounted = Space.new(lanes)
+	var J: RefCounted = Junction.new(sp)
+	var s1 := SpaceTest._size(kinds[0], 1)
+	var cast := [_drv.call("_body", 1, kinds[0], route, 1.0, 0.0, lanes)]
+	cast.append(_drv.call("_body", 2, kinds[1], route, 1.0 + 2.0 * (float(s1[0]) + Space.E_M) + 0.5, 0.0, lanes))
+	var out := {"put": bool(_drv.call("_enter", sp, cast)), "platoon": false, "grantAt": -1.0, "stopAt": -1.0, "onPath": [], "past": 0.0, "w": 0, "lc": 0, "first": ""}
+	var line2 := INF
+	var block_at := INF
+	var now := 0.0
+	while now < secs:
+		now += DT
+		for g: Variant in _drv.call("_tick", J, cast, now):
+			if Space.same(g, 2):
+				out.grantAt = now
+				out.platoon = (J.held.get(2, {}) as Dictionary).has("lead")
+				var h: Dictionary = J.held.get(2, {})
+				line2 = float(h.get("line", float(sp.bodies[2].front) + float(sp.bodies[2].get("based", 0.0))))
+				block_at = now + delay
+		if now >= block_at and sp.bodies.has(1) and freeze:
+			block_at = INF
+			cast[0].vmax = 0.0
+		if now >= block_at and sp.bodies.has(1):
+			block_at = INF
+			var b1: Dictionary = sp.bodies[1]
+			var far := float(b1.front)
+			var bs := SpaceTest._size("bus", 99)
+			if not bool(sp.enter(99, b1.route, far + float(bs[0]) + Space.E_M + 0.05, float(bs[0]), float(bs[1])).ok):
+				out.first = "the blocker could not be put down"
+		var a1: Dictionary = cast[0]
+		if (sp.bodies.has(99) or float(a1.vmax) == 0.0) and out.stopAt < 0.0 and float(a1.v) < 0.05:
+			out.stopAt = now
+		if out.stopAt >= 0.0 and sp.bodies.has(2) and not is_inf(line2):
+			var b2: Dictionary = sp.bodies[2]
+			var fr2 := float(b2.u) + float(b2.hl) + Space.E_M + float(b2.get("based", 0.0))
+			if not out.has("lineAtStop"):
+				out["lineAtStop"] = fr2 <= line2 + Platoon.LINE_TOL
+			if bool(out.lineAtStop):
+				out.past = maxf(float(out.past), fr2 - line2)
+			out["lineAt"] = snappedf(line2, 0.01)
+		var br: Array = SL.w_breaks(J)
+		var v: Array = sp.violations()
+		if not br.is_empty() or not v.is_empty():
+			out.w = int(out.w) + (1 if not br.is_empty() else 0)
+			out.lc = int(out.lc) + (1 if not v.is_empty() else 0)
+			if str(out.first) == "":
+				out.first = "t %.2f %s %s" % [now, br.slice(0, 1), v.slice(0, 1)]
+	if sp.bodies.has(2):
+		var b2: Dictionary = sp.bodies[2]
+		for r: Array in sp.route_spans(b2, float(b2.u) - float(b2.hl) - Space.E_M, float(b2.u) + float(b2.hl) + Space.E_M):
+			if Junction.is_path(lanes.piece(str(r[0]))):
+				out.onPath.append("%s [%.2f,%.2f]" % r.slice(0, 3))
+	out["v"] = [snappedf(float(cast[0].v), 0.01), snappedf(float(cast[1].v), 0.01)]
+	out["held2"] = J.held.has(2)
+	return out
+
+
+## (P2-1140) Acceptance 1: a leader that stops at the end of its claim in its exit (a standing bus put down just past
+## every claim on its way, at the follower's platoon grant, 1 s and 2.5 s after it) never leaves its follower on a
+## crossing path: the platoon's room past the leader's reservation holds it. A follower whose body had not reached its
+## line when the leader stood waits there. W, L and C every tick. The movement over the longest path (f:jf4963.4,
+## 41.4 m) and the run over the stubs (run f:jf4962.0), a car behind a car and a car behind a bus.
+func test_a_leader_stopping_in_its_exit_never_leaves_its_follower_on_a_path() -> void:
+	var lanes := frame_site()
+	var cases := 0
+	var grants := 0
+	var bad := 0
+	var waits_ok := 0
+	var waited := 0
+	for m: String in ["f:jf4963.4", "run f:jf4962.0"]:
+		for ks: Array in [["car", "car"], ["bus", "car"]]:
+			for delay: float in [0.0, 1.0, 2.5]:
+				var r := _leader_stops(lanes, FRAME_MOVES[m], ks, delay, 25.0)
+				cases += 1
+				grants += 1 if bool(r.platoon) else 0
+				var ok := bool(r.put) and (r.onPath as Array).is_empty() and int(r.w) == 0 and int(r.lc) == 0
+				bad += 0 if ok else 1
+				if bool(r.get("lineAtStop", false)):
+					waited += 1
+					waits_ok += 1 if float(r.past) <= 0.05 else 0
+				print("    %-15s %s then %s, blocker %.1f s after the grant: platoon grant %s at %.2f s, leader stood at %.2f s, follower's line not reached then %s (front past it %.2f m), follower on paths at the end %s, speeds %s, W broken %d ticks, L or C %d %s" % [
+					m, ks[0], ks[1], delay, r.platoon, float(r.grantAt), float(r.stopAt), r.get("lineAtStop", "-"), float(r.past), r.onPath, r.v, int(r.w), int(r.lc), r.first])
+	# the leader stands where it is (behind a foreign body inside its claim) at the follower's grant: the follower waits at
+	# its line (within Platoon LINE_TOL)
+	for mk: Array in [["f:jf4963.4", "car"], ["f:jf4963.4", "bus"], ["run f:jf4962.0", "car"]]:
+		var m: String = mk[0]
+		var r := _leader_stops(lanes, FRAME_MOVES[m], [mk[1], "car"], 0.0, 15.0, true)
+		cases += 1
+		grants += 1 if bool(r.platoon) else 0
+		var ok := bool(r.put) and int(r.w) == 0 and int(r.lc) == 0
+		bad += 0 if ok else 1
+		if bool(r.get("lineAtStop", false)):
+			waited += 1
+			waits_ok += 1 if float(r.past) <= Platoon.LINE_TOL + 0.05 else 0
+		print("    %-15s %s then car, the leader stands where it is at the grant: platoon grant %s at %.2f s, leader stood at %.2f s, follower's line not reached then %s (front past it %.2f m at most), speeds %s, W broken %d ticks, L or C %d %s" % [
+			m, mk[1], r.platoon, float(r.grantAt), float(r.stopAt), r.get("lineAtStop", "-"), float(r.past), r.v, int(r.w), int(r.lc), r.first])
+	t.ok(waited >= 1, "the leader stood before its follower reached its line in the frozen cases (%d)" % waited)
+	t.ok(grants == cases, "the follower is granted behind its moving leader in every case (%d of %d)" % [grants, cases])
+	t.ok(bad == 0, "a leader stopping in its exit never leaves its follower on a junction path; W, L and C every tick (%d of %d cases broke one)" % [bad, cases])
+	t.ok(waits_ok == waited, "a follower whose body had not reached its line when the leader stood waits there (%d of %d)" % [waits_ok, waited])
