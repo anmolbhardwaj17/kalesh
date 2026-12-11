@@ -2,7 +2,7 @@
 
 Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows: 320 (open 277, closed 43). Open by sev: car 33, 10m 61, 3m 42, perf 28, check 113.
+Rows: 322 (open 279, closed 43). Open by sev: car 33, 10m 62, 3m 42, perf 29, check 113.
 
 ## How to use it
 
@@ -45,6 +45,7 @@ None: no system has 2 open rows of one class.
 - film board: 3 (check 3)
 - film music: 3 (check 3)
 - people ring: 3 (10m 2, perf 1)
+- police: 3 (10m 1, perf 1, check 1)
 - traffic ring: 3 (car 1, perf 2)
 - ai/car_riders: 2 (perf 2)
 - bake roads: 2 (check 2)
@@ -83,7 +84,6 @@ None: no system has 2 open rows of one class.
 - people: hair: 1 (3m 1)
 - people: kurta: 1 (3m 1)
 - placement: 1 (check 1)
-- police: 1 (check 1)
 - proof props (Blender): 1 (3m 1)
 - rail infra: 1 (car 1)
 - render: 1 (check 1)
@@ -105,7 +105,7 @@ None: no system has 2 open rows of one class.
 - world/props: 1 (car 1)
 - Yamuna: 1 (10m 1)
 
-## Open rows (277)
+## Open rows (279)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
@@ -386,6 +386,8 @@ None: no system has 2 open rows of one class.
 | R-318 | 12-11 | self | cutroom assembly | - | check | master | the master is picture only: plate sound is not carried until the sound mix (P2-494); text events are not burned until P2X-008 | P2X-006 |
 | R-319 | 12-11 | self | film sound | - | check | mix onsets | a quiet stem under music and bed matches its source weakly (ncc 0.16); add an ncc floor or measure against a minus-stem mix | P2-494 |
 | R-320 | 12-11 | self | film sound | - | check | levels | stem and duck levels are measured per cue track before the master limiter, not on the final master | P2-494 |
+| R-321 | 12-11 | self | police | - | perf | pursuit_plan intercepts | 97 of 112 spawn searches on the test tiles find no way to the arm (small broken graph); measure coverage and cost on the full city in P2-1174 | P2-1161 |
+| R-322 | 12-11 | self | police | - | 10m | barricade stand | cars stand slanted about 18 degrees on a 2-lane arm; judge the look at 10 m in P2-1174 | P2-1161 |
 
 ## Closed rows (43)
 

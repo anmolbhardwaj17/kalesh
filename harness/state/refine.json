@@ -4048,6 +4048,30 @@
       "what": "stem and duck levels are measured per cue track before the master limiter, not on the final master",
       "from": "P2-494",
       "state": "open"
+    },
+    {
+      "id": "R-321",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "police",
+      "class": "",
+      "sev": "perf",
+      "where": "pursuit_plan intercepts",
+      "what": "97 of 112 spawn searches on the test tiles find no way to the arm (small broken graph); measure coverage and cost on the full city in P2-1174",
+      "from": "P2-1161",
+      "state": "open"
+    },
+    {
+      "id": "R-322",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "police",
+      "class": "",
+      "sev": "10m",
+      "where": "barricade stand",
+      "what": "cars stand slanted about 18 degrees on a 2-lane arm; judge the look at 10 m in P2-1174",
+      "from": "P2-1161",
+      "state": "open"
     }
   ],
   "notes": [
