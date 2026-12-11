@@ -1212,7 +1212,12 @@
       "where": "speed backing",
       "what": "gp_hints_speed_back sits over sunlit asphalt, not deep shadow; recheck the backing over shadowed road",
       "from": "P2-1100",
-      "state": "open"
+      "state": "closed",
+      "closed": {
+        "at": "2026-12-11T02:43:34.284Z",
+        "by": "P2-1142",
+        "note": "contrast test over six grounds passes; sheets read"
+      }
     },
     {
       "id": "R-096",
@@ -1909,7 +1914,12 @@
       "where": "wanted corner",
       "what": "dim stars faint over bright foliage by day",
       "from": "P2-1116",
-      "state": "open"
+      "state": "closed",
+      "closed": {
+        "at": "2026-12-11T02:43:37.224Z",
+        "by": "P2-1142",
+        "note": "contrast test over six grounds passes; sheets read"
+      }
     },
     {
       "id": "R-152",
@@ -1981,7 +1991,12 @@
       "where": "world prompt",
       "what": "the halo contrast of the words over a pale yellow roof is 2.6, below the 6.5 over dark ground",
       "from": "P2-1118",
-      "state": "open"
+      "state": "closed",
+      "closed": {
+        "at": "2026-12-11T02:43:40.250Z",
+        "by": "P2-1142",
+        "note": "contrast test over six grounds passes; sheets read"
+      }
     },
     {
       "id": "R-158",
@@ -2380,7 +2395,12 @@
       "where": "M01 station caption",
       "what": "the caption caught mid fade still reads light over sunlit asphalt even with the day halo",
       "from": "P2-1125",
-      "state": "open"
+      "state": "closed",
+      "closed": {
+        "at": "2026-12-11T02:43:43.180Z",
+        "by": "P2-1142",
+        "note": "contrast test over six grounds passes; sheets read"
+      }
     },
     {
       "id": "R-190",
@@ -2440,7 +2460,12 @@
       "where": "compass",
       "what": "letters barely legible at 10 m",
       "from": "P2-1125",
-      "state": "open"
+      "state": "closed",
+      "closed": {
+        "at": "2026-12-11T02:43:48.927Z",
+        "by": "P2-1142",
+        "note": "contrast test over six grounds passes; sheets read"
+      }
     },
     {
       "id": "R-195",
@@ -2464,7 +2489,12 @@
       "where": "saved note",
       "what": "SAVED / MISSION DONE tiny and low contrast by day",
       "from": "P2-1125",
-      "state": "open"
+      "state": "closed",
+      "closed": {
+        "at": "2026-12-11T02:43:46.032Z",
+        "by": "P2-1142",
+        "note": "contrast test over six grounds passes; sheets read"
+      }
     },
     {
       "id": "R-197",
@@ -2673,6 +2703,90 @@
       "where": "3 m cells",
       "what": "3 m cells frame the bollard small",
       "from": "P2-835",
+      "state": "open"
+    },
+    {
+      "id": "R-214",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "traffic",
+      "class": "",
+      "sev": "check",
+      "where": "traffic_shift ask",
+      "what": "Space.blocker uses the old lane's ofs for the new lane's spans, not the curve offsets c0 and cb",
+      "from": "P2-1154",
+      "state": "open"
+    },
+    {
+      "id": "R-215",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "traffic",
+      "class": "",
+      "sev": "check",
+      "where": "CP ring",
+      "what": "5 bodies taken out as stuck in the CP run, not compared with main",
+      "from": "P2-1154",
+      "state": "open"
+    },
+    {
+      "id": "R-216",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "hud",
+      "class": "",
+      "sev": "10m",
+      "where": "day text over pale sky",
+      "what": "soft edge still reads as a grey glow; the 4.5 bar needs about 67% dark within 3 px, lighter than GTA VI's shadow is blocked by dim text and dim star greys",
+      "from": "P2-1142",
+      "state": "open"
+    },
+    {
+      "id": "R-217",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "hud",
+      "class": "",
+      "sev": "10m",
+      "where": "Saved note",
+      "what": "SAVED / MISSION DONE draws over the KM/H unit in M01_end, day and night",
+      "from": "P2-1142",
+      "state": "open"
+    },
+    {
+      "id": "R-218",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "hud",
+      "class": "",
+      "sev": "10m",
+      "where": "tracker entry",
+      "what": "timer 11:00 drawn over the goal line while the tracker is still coming in (day M01_pickup, class of R-190)",
+      "from": "P2-1142",
+      "state": "open"
+    },
+    {
+      "id": "R-219",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "hud",
+      "class": "",
+      "sev": "3m",
+      "where": "ammo numerals",
+      "what": "slightly chunkier and brighter than the reference stencil numbers",
+      "from": "P2-1142",
+      "state": "open"
+    },
+    {
+      "id": "R-220",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "hud",
+      "class": "",
+      "sev": "3m",
+      "where": "minimap night",
+      "what": "a bit darker and less violet than the reference",
+      "from": "P2-1142",
       "state": "open"
     }
   ],

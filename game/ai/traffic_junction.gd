@@ -159,7 +159,6 @@ func _cap(o: Variant, b: Dictionary, k: int, line: float, t_me: float) -> float:
 		return line
 	var route: PackedStringArray = b.route
 	var off: PackedFloat32Array = b.off
-	var hw := float(b.hw)
 	var hl := float(b.hl)
 	# (P2-1135) earlier in the serve order: a higher rank, or the same rank and asked before
 	var e_me := Order.eff_of(self, cluster((b.route as PackedStringArray)[k]), route[k - 1] if k > 0 else "", t_me)
@@ -190,7 +189,7 @@ func _cap(o: Variant, b: Dictionary, k: int, line: float, t_me: float) -> float:
 					var fw: Dictionary = sp.follow_of(route[i], c)
 					if fw.is_empty():
 						var op: Dictionary = Follow.opp(sp, route[i], c)
-						if not op.is_empty() and Follow.opp_fits(op, X, hw, hl, Q, WIDE_HW, 0.5 * Conf.BODY_L):
+						if not op.is_empty() and Follow.opp_fits(op, X, Follow.band(b, float(op.side)), hl, Q, WIDE_HW, 0.5 * Conf.BODY_L):
 							continue
 					else:
 						var lv := minf(Follow.along(Q, g0, fw.u), Follow.along(Q, g1, fw.u))
@@ -251,7 +250,8 @@ func safe_s(pid: String, cl: String, hw: float, hl: float) -> float:
 		var fw: Dictionary = sp.follow_of(pid, c)
 		if fw.is_empty():
 			var op: Dictionary = Follow.opp(sp, pid, c)
-			if not op.is_empty() and Follow.opp_fits(op, X, hw, hl, Q, WIDE_HW, 0.5 * Conf.BODY_L):
+			# (P2-1154) the safe line is a place per body size: the body centred (its claim through it reads its offset)
+			if not op.is_empty() and Follow.opp_fits(op, X, Follow.band({}, float(op.side), hw), hl, Q, WIDE_HW, 0.5 * Conf.BODY_L):
 				continue
 		else:
 			var lo := minf(Follow.along(Q, g0, fw.u), Follow.along(Q, g1, fw.u))

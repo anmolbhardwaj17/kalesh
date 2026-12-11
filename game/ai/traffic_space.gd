@@ -19,6 +19,12 @@
 ## start never holds it; invariant C on a shallow pair is then that mapped spans never overlap by more than a pad.
 ## (P2-1112) An opposite-way side pair (a two-way road) compares the two owners' real widths (traffic_follow.gd opp):
 ## two cars pass on a 3.2 m two-way road; two that do not fit beside each other stay whole-stretch.
+## (P2-1154) The sideways offset: every body's record keeps `ofs` (its middle's offset from the line of the piece it is
+## on, left +), set by slide() wherever the ring moves it sideways (traffic_space_ring.gd place, every tick), and a bound
+## (bound(): the lane half width less its half width, Space.lat_room; while a lane change runs the band of both lanes,
+## `cband` from traffic_shift.gd). A slide past the bound is clamped (lat_stats counts it). Every width comparison reads
+## Follow.band (half width plus the offset toward a side): the opposite pair fit of claims, invariant C, the safe line.
+## Invariant B: every body's offset inside its bound.
 extends RefCounted
 
 const Conf := preload("res://ai/traffic_conflicts.gd")
@@ -53,6 +59,9 @@ var _of := {}
 var bodies := {}
 ## "piece|q|s0" -> the shallow pair of a conflict entry ({} when it is not one): see follow_of().
 var _fw := {}
+## (P2-1154) The sideways offsets: clamps (slides that went past a bound, once per body until it is back inside),
+## clampTicks (slide steps clamped), ofsMax and boundMax (the largest offset and bound seen, metres).
+var lat_stats := {"clamps": 0, "clampTicks": 0, "ofsMax": 0.0, "boundMax": 0.0}
 
 
 func _init(lanes_system: RefCounted = null) -> void:
@@ -113,7 +122,7 @@ func blocker(owner: Variant, list: Array, hw := -1.0, follow := {}, skip := {}) 
 					continue
 				var op := Follow.opp(self, pid, c)
 				if not op.is_empty():
-					var oh := Follow.opp_hit(self, owner, pid, c, op, s0, s1, hw, Follow.hl_of(self, owner))
+					var oh := Follow.opp_hit(self, owner, pid, c, op, s0, s1, Follow.band(bodies.get(owner, {}), float(op.side), hw), Follow.hl_of(self, owner))
 					if not oh.is_empty() and float(oh[1]) < hit_s:
 						hit_s = oh[1]
 						hit = {"by": oh[0], "piece": pid, "s": hit_s, "why": "C", "q": str(c.q)}
@@ -217,7 +226,7 @@ func drop(owner: Variant) -> void:
 ## may reach) with its middle u metres from route[0]'s start, claiming its body span. {ok, ...} as claim().
 func enter(owner: Variant, route: PackedStringArray, u: float, hl: float, hw: float) -> Dictionary:
 	drop(owner)
-	var b := {"route": PackedStringArray(), "off": PackedFloat32Array([0.0]), "u": u, "hl": hl, "hw": hw, "rear": u - hl - E_M, "front": u + hl + E_M}
+	var b := {"route": PackedStringArray(), "off": PackedFloat32Array([0.0]), "u": u, "hl": hl, "hw": hw, "rear": u - hl - E_M, "front": u + hl + E_M, "ofs": 0.0}
 	_more(b, route)
 	bodies[owner] = b
 	var r := claim(owner, route_spans(b, b.rear, b.front), BODY, hw)
@@ -379,6 +388,55 @@ func room(owner: Variant) -> Dictionary:
 		if hit.has("by"):
 			return {"m": off[k] + float(hit.s) - fr, "by": hit.by, "piece": pid, "s": hit.s, "why": hit.why}
 	return {"m": off[b.route.size()] - fr, "by": null}
+
+
+# ---- (P2-1154) the sideways offset ---------------------------------------------------------------------------------
+
+## A slide step clamped by less than this is none (counted neither way), metres.
+const CLAMP_TOL := 1e-3
+
+
+## The band of offsets (left +, from the line of the piece its middle is on) body `owner` may stand at: Vector2(lo, hi).
+## On a lane change the band of both lanes (`cband`, traffic_shift.gd); else the lane half width less its half width
+## (lat_room at yaw 0, never under 0) both ways. Vector2.ZERO for an unknown owner.
+func bound(owner: Variant) -> Vector2:
+	var b: Dictionary = bodies.get(owner, {})
+	if b.is_empty():
+		return Vector2.ZERO
+	if b.has("cband"):
+		return b.cband
+	var r := maxf(0.0, lat_room(piece_at(b), float(b.hl), float(b.hw), 0.0))
+	return Vector2(-r, r)
+
+
+## The piece record body record b's middle is on.
+func piece_at(b: Dictionary) -> Dictionary:
+	var off: PackedFloat32Array = b.off
+	var route: PackedStringArray = b.route
+	var k := 0
+	while k < route.size() - 1 and float(b.u) >= off[k + 1]:
+		k += 1
+	return lanes.piece(route[k]) if route.size() > 0 else {}
+
+
+## Body `owner` moves sideways to offset `want` (left +, from its piece's line): clamped to its bound, kept on its
+## record (`ofs`), counted (lat_stats). The offset it stands at (`want` itself for an unknown owner).
+func slide(owner: Variant, want: float) -> float:
+	var b: Dictionary = bodies.get(owner, {})
+	if b.is_empty():
+		return want
+	var bd := bound(owner)
+	var got := clampf(want, bd.x, bd.y)
+	var clamped := absf(got - want) > CLAMP_TOL
+	if clamped:
+		lat_stats.clampTicks = int(lat_stats.clampTicks) + 1
+		if not bool(b.get("clamped", false)):
+			lat_stats.clamps = int(lat_stats.clamps) + 1
+	b["clamped"] = clamped
+	b["ofs"] = got
+	lat_stats.ofsMax = maxf(float(lat_stats.ofsMax), absf(got))
+	lat_stats.boundMax = maxf(float(lat_stats.boundMax), maxf(bd.y, -bd.x))
+	return got
 
 
 # ---- foreign bodies -----------------------------------------------------------------------------------------------
@@ -543,9 +601,16 @@ static func gap(P: Dictionary, s0: float, s1: float, q: Vector2) -> float:
 # ---- the invariants (the property test reads them; never called in a step) -------------------------------------
 
 
-## Every break of invariant L and C now: ["L piece a b", "C piece q a b", ...] (empty when both hold).
+## Every break of invariant L, C and B now: ["L piece a b", "C piece q a b", "B owner ofs lo hi", ...] (empty when
+## they hold). (P2-1154) C on an opposite pair widens each body by its offset toward the other (Follow.band); B: every
+## body's offset inside its bound.
 func violations() -> Array:
 	var out := []
+	for o: Variant in bodies:
+		var bd := bound(o)
+		var x := float((bodies[o] as Dictionary).get("ofs", 0.0))
+		if x < bd.x - CLAMP_TOL or x > bd.y + CLAMP_TOL:
+			out.append("B %s %.3f %.3f %.3f" % [o, x, bd.x, bd.y])
 	for k: String in spans:
 		var list: Array = spans[k]
 		for i in list.size():

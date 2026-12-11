@@ -90,7 +90,7 @@ func test_halo() -> void:
 	var h := W.halo_rect(r, 10.0, 2.0, 1.0)
 	t.ok(h.position == Vector2(90, 42) and h.size == Vector2(60, 60), "a 10 px layer grows the star box 10 px a side, 2 px down (%s)" % h)
 	t.near(W.halo_rect(r, 3.0, 0.0, 1.5).size.x, 49.0, 1e-4, "the halo scales with the window")
-	t.ok(W.halo_alpha() >= 0.8 and W.halo_alpha() <= 0.88, "the caption-strength halo: about 83 percent black at the edge (%.3f)" % W.halo_alpha())
+	t.ok(W.halo_alpha() >= 0.6 and W.halo_alpha() <= 0.9, "the kit's one edge: 60 to 90 percent black at the edge (%.3f)" % W.halo_alpha())
 
 
 func test_stack_pure() -> void:
@@ -126,7 +126,7 @@ func test_view_levels_and_stack() -> void:
 		hud.demo({"wanted": {"level": lv, "searching": false, "known": known}})
 		await _settle(hud)
 		var w: Dictionary = hud.info().elements.wanted
-		t.ok(int(w.halo.layers) == 4, "level %d: 4 halo layers under the stars" % lv)
+		t.ok(int(w.halo.layers) == Style.EDGE_LAYERS, "level %d: %d halo layers under the stars" % [lv, Style.EDGE_LAYERS])
 		t.ok(w.visible and w.filled == lv and w.dim == 5 - lv and str(w.chips) == str(known) and w.panels == 0,
 			"level %d: %d filled, %d dim, chips %s (%s %s %s)" % [lv, lv, 5 - lv, known, w.filled, w.dim, w.chips])
 	# all on: 5 stars, 4 chips, the money and a phone card longer than any real one

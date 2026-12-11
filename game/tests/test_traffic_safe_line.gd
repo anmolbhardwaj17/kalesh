@@ -110,7 +110,7 @@ static func w_breaks(J: RefCounted) -> Array:
 				if fw.is_empty():
 					# an opposite pair: no break when the body fits beside the widest one (else whole-stretch)
 					var op: Dictionary = Follow.opp(sp, pid, c)
-					if not op.is_empty() and Follow.opp_fits(op, X, float(b.hw), float(b.hl), Q, Junction.WIDE_HW, 0.5 * Conf.BODY_L):
+					if not op.is_empty() and Follow.opp_fits(op, X, Follow.band(b, float(op.side)), float(b.hl), Q, Junction.WIDE_HW, 0.5 * Conf.BODY_L):
 						continue
 				elif Follow.along(X, a1, fw.u) <= minf(Follow.along(Q, g0, fw.u), Follow.along(Q, g1, fw.u)) + 1e-3:
 					# a shallow pair: only from level with the footprint's start

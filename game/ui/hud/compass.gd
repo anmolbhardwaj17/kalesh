@@ -33,8 +33,6 @@ const CARDINAL_PX := 17
 const CARDINAL_WEIGHT := 600
 const DIST_PX := 15
 const DIST_WEIGHT := 600
-## The disc's soft shadow: [grow px, alpha, offset down px] at 1080p, under the white disc.
-const DISC_SHADOW := [[3.0, 0.16, 1.0], [1.2, 0.32, 0.5]]
 
 var model := Model.new()
 var config_errors: Array[String] = []
@@ -195,7 +193,7 @@ func _draw() -> void:
 	var labels := []
 	for m: Dictionary in _order:
 		var at := Vector2(float(m.x), row)
-		for l: Array in DISC_SHADOW:
+		for l: Array in Model.halo("disc", day):
 			draw_circle(at + Vector2(0.0, float(l[2]) * k), mr + float(l[0]) * k, Color(0, 0, 0, float(l[1])), true, -1.0, true)
 		draw_circle(at, mr, INK, true, -1.0, true)
 		var look := Model.marker_look(str(m.kind), m.colour)
@@ -271,6 +269,6 @@ func info() -> Dictionary:
 			"panels": int(_drawn.panels), "look": {"letterAlpha": Model.LETTER_ALPHA, "letters": _drawn.letters, "discs": _drawn.discs,
 			"labels": _drawn.labels, "discPx": snappedf(MARK_R * 2.0 * k, 0.1), "letterPx": int(round(CARDINAL_PX * k)),
 			"distPx": int(round(DIST_PX * k)), "font": str(Style.FONTS.caption.family), "hour": snappedf(hour, 0.01), "day": snappedf(day, 0.001),
-			"letterHalo": "caption" if Model.halo("letter", day) == Style.CAPTION_HALO else "kit", "distHalo": "caption",
+			"letterHalo": "edge", "distHalo": "edge",
 			"labelRects": _label_rects.map(func(q: Rect2) -> Array: return [snappedf(r.position.x + q.position.x, 0.1), snappedf(r.position.y + q.position.y, 0.1),
 				snappedf(q.size.x, 0.1), snappedf(q.size.y, 0.1)])}}}

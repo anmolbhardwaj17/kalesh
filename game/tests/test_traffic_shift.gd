@@ -94,6 +94,8 @@ func _tick(S: RefCounted, cast: Array, n: int, now: float) -> void:
 		sp.release(a.id)
 		if on and S.step(a.id) >= 1.0:
 			a.done = now
+		# (P2-1154) the ledger keeps the offset it stands at (its curve's lat) and its bound: invariant B in _checks
+		sp.slide(a.id, float(b.get("lat", 0.0)))
 		if is_inf(float(a.moved_at)) and absf(float(_along(S, a)) - float(a.s0)) > 3.0:
 			a.moved_at = now
 
@@ -241,6 +243,10 @@ func _ito(far: String) -> void:
 		t.ok(float(a.moved_at) <= DUE_S, "the %s %s behind the bus moves again within %d s (%.2f s)" % [a.kind, a.id, int(DUE_S), a.moved_at])
 	t.ok(int(r.bad) == 0, "invariants L and C hold every tick (%d broken: %s)" % [r.bad, r.first])
 	t.ok(float(r.out) >= -1e-3 and int(r.meet) == 0, "no drawn corner in a corridor where the body owns no span (worst margin %.3f m) and none meets another or the parked car (%d: %s)" % [r.out, r.meet, r.first_meet])
+	# (P2-1154) the bus's curve runs inside the band of both lanes its change holds: never clamped
+	var ls: Dictionary = S.sp.lat_stats
+	print("    sideways offsets: largest %.3f m, largest bound %.3f m, clamps %d" % [float(ls.ofsMax), float(ls.boundMax), int(ls.clamps)])
+	t.ok(int(ls.clamps) == 0 and float(ls.ofsMax) > 2.0, "the lane change curve stays inside the band of both lanes (largest offset %.3f m, bound %.3f m, clamps %d)" % [float(ls.ofsMax), float(ls.boundMax), int(ls.clamps)])
 
 
 ## Acceptance 1b: the frame f:s1842.3 car (P2-1093 notes on P2-1096, seed 9, car 295). A bus stood at a stop on

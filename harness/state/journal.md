@@ -3808,3 +3808,25 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-11 07:26 refine R-211 added from P2-835 [check] road_bollard: needs a dated photo of this kind
 - 2026-12-11 07:26 refine R-212 added from P2-835 [3m] traffic_cone: cleaner and brighter than the photo, sleeve edge steps
 - 2026-12-11 07:26 refine R-213 added from P2-835 [check] lookdev: 3 m cells frame the bollard small
+- 2026-12-11 07:27 [P2-867] start (attempt 1): Railings and fences (B8): wall_railing and cc_median_fence through the Blender path
+- 2026-12-11 07:52 [P2-1154] done: The space ledger keeps each body's sideways offset (ofs), bounds it to the lane (bound, slide), and every width check reads one helper (band). New test fails on main, passes after; 101 traffic tests. CP: 0 overlaps, 0 dead locks, stall 0, stand 12.3 s (main 12.3); ITO stand 0 s; tick 4.6 to 6.0 ms at load 5 to 16. check:merge OK b8f610dae.
+- 2026-12-11 07:52 refine R-214 added from P2-1154 [check] traffic: Space.blocker uses the old lane's ofs for the new lane's spans, not the curve offsets c0 and cb
+- 2026-12-11 07:52 refine R-215 added from P2-1154 [check] traffic: 5 bodies taken out as stuck in the CP run, not compared with main
+- 2026-12-11 07:52 [P2-1155] start (attempt 1): Side by side lanes run together where the bodies' offsets leave room: the apart rule on the offset bound
+- 2026-12-11 08:13 [P2-1142] done: One soft HUD edge (12 thin layers by day, night unchanged) and one contrast test over six grounds for every text group; test fails on main (28 parts under the bar), 76 HUD and caption tests pass after. Weapon side view gets a light rim at night. Reader round: embossed day rim, tracker over brick and night pistol fixed. M01 day and night, gp_hud_* scenarios OK, 0 console errors. check:merge OK c670da428.
+- 2026-12-11 08:13 refine R-216 added from P2-1142 [10m] hud: soft edge still reads as a grey glow; the 4.5 bar needs about 67% dark within 3 px, lighter than GTA VI's shadow is blocked by dim text and dim star greys
+- 2026-12-11 08:13 refine R-217 added from P2-1142 [10m] hud: SAVED / MISSION DONE draws over the KM/H unit in M01_end, day and night
+- 2026-12-11 08:13 refine R-218 added from P2-1142 [10m] hud: timer 11:00 drawn over the goal line while the tracker is still coming in (day M01_pickup, class of R-190)
+- 2026-12-11 08:13 refine R-219 added from P2-1142 [3m] hud: slightly chunkier and brighter than the reference stencil numbers
+- 2026-12-11 08:13 refine R-220 added from P2-1142 [3m] hud: a bit darker and less violet than the reference
+- 2026-12-11 08:13 refine R-095 closed by P2-1142: contrast test over six grounds passes; sheets read
+- 2026-12-11 08:13 refine R-151 closed by P2-1142: contrast test over six grounds passes; sheets read
+- 2026-12-11 08:13 refine R-157 closed by P2-1142: contrast test over six grounds passes; sheets read
+- 2026-12-11 08:13 refine R-189 closed by P2-1142: contrast test over six grounds passes; sheets read
+- 2026-12-11 08:13 refine R-196 closed by P2-1142: contrast test over six grounds passes; sheets read
+- 2026-12-11 08:13 refine R-194 closed by P2-1142: contrast test over six grounds passes; sheets read
+- 2026-12-11 08:14 [P2-1143] start (attempt 1): A stolen car that flees: the chaser's flee mode and the cop's pursuit drill COP1 from Connaught Place toward ITO
+- 2026-12-11 08:35 [P2-867] failed attempt 1: Reader round 2 blocked both at 10 m: kerb rail still pale and nearly gone in shade and dusk, no concrete kerb plinth as in photo add_05; median fence has one post and no foot or base rail, faint in shade and dusk. Work kept on branch task/P2-867-railings-fences.
+- 2026-12-11 08:35 [P2-867] start (attempt 2): Railings and fences (B8): wall_railing and cc_median_fence through the Blender path
+- 2026-12-11 08:47 [P2-1155] failed attempt 1: Frame scenario: a body stood 30.4 s in view (bar 25): body 35 on f:s1842.1:0 asked at 67.6 and never granted, refused by car 78 on the shallow pair f:jf4963.7/f:jf4962.0 (not the apart or exit rule); grants 16.5 a minute vs 24.8 asks. One stop with no blocker (body 17, exit, t 39.4), cause not found. CP 11.6 s, ITO 0 s, tests and check:merge green. Work on branch task/P2-1155-apart-rule.
+- 2026-12-11 08:47 [P2-1155] start (attempt 2): Side by side lanes run together where the bodies' offsets leave room: the apart rule on the offset bound
