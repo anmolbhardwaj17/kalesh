@@ -3704,6 +3704,30 @@
       "what": "a full Godot run now takes about 14 minutes (was 7) because both parts run every time",
       "from": "P2-1187",
       "state": "open"
+    },
+    {
+      "id": "R-294",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "hud",
+      "class": "",
+      "sev": "perf",
+      "where": "HUD style at 1080p by day",
+      "what": "a day line costs 13 calls (12 outline steps), so the boot view at 1920x1080 is 180 HUD calls: under the 250 fail, over the 150 warn; capping the day edge at 8 steps changes the 1 px fall-off",
+      "from": "P2-1188",
+      "state": "open"
+    },
+    {
+      "id": "R-295",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "hud",
+      "class": "",
+      "sev": "3m",
+      "where": "speed readout edge",
+      "what": "reader: the new edge on KM/H is a touch tighter and crisper than the old soft halo in magnified crops",
+      "from": "P2-1188",
+      "state": "open"
     }
   ],
   "notes": [
