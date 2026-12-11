@@ -19,6 +19,7 @@ const Prompt := preload("res://ui/hud/hud_prompt.gd")
 const HudModel := preload("res://ui/hud/hud_model.gd")
 const Ring := preload("res://ui/hud/prompt_ring.gd")
 const Text := preload("res://ui/hud/hud_text.gd")
+const Style := preload("res://ui/hud/hud_style.gd")
 const PATH := "res://data/hud_hints.json"
 const TICK := 1.0 / 60.0
 const GAP := 10.0
@@ -277,9 +278,9 @@ func _fill(box: VBoxContainer, lines: Array, k: float, pad := false) -> void:
 		var key := str(r.key)
 		var long := key.length() > KEY_SHORT
 		var kpx := KEY_LONG_PX if long else RING_PX * Prompt.KEY_SHARE
-		if str(kl.get_meta("kit", "")) != "%s@%s" % [k, kpx]:
+		if str(kl.get_meta("kit", "")) != "%s@%s" % [Style.edge_key(k), kpx]:
 			kl.label_settings = Prompt.words_settings(k, kpx)
-			kl.set_meta("kit", "%s@%s" % [k, kpx])
+			kl.set_meta("kit", "%s@%s" % [Style.edge_key(k), kpx])
 		kl.text = key
 		kl.visible = key != ""
 		# a long key name ("Shift", "Space") widens the ring into a pill

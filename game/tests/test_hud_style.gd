@@ -46,10 +46,10 @@ func test_styles() -> void:
 	t.ok(Style.px("caption", 2.0) == Style.px("caption") * 2, "the size scales with the window height")
 	t.ok(Style.px("caption") >= 22 and Style.px("caption") <= 24, "the caption is 22 to 24 px at 1080p, smaller than the grey one (%d)" % Style.px("caption"))
 	var a := Style.shadow_alpha()
-	t.ok(a >= 0.6 and a <= 0.7, "the edge and shadow are 60 to 70 percent black at the glyph (%.2f)" % a)
-	t.ok(Style.label_settings("numerals_dim").stacked_shadow_count == Style.SHADOW_LAYERS.size(), "the grey reserve number has the same edge")
+	t.ok(a >= 0.6 and a <= 0.9, "the one edge is 60 to 90 percent black at the glyph (%.2f)" % a)
+	t.ok(Style.label_settings("numerals_dim").stacked_shadow_count == Style.edge().size(), "the grey reserve number has the same edge")
 	t.ok(Style.px("prompt") <= 20 and int(Style.style("prompt").weight) >= 700, "the prompt is at the reference proportion and heavy (%d px, wght %d)" % [Style.px("prompt"), Style.style("prompt").weight])
-	t.ok(Style.shadow_px() >= 4.0 and Style.shadow_px() <= 8.0, "the shadow reaches 4 to 8 px (%.0f)" % Style.shadow_px())
+	t.ok(Style.shadow_px() >= 8.0 and Style.shadow_px() <= 12.0, "the soft spread reaches 8 to 12 px (%.0f)" % Style.shadow_px())
 	var l := Label.new()
 	Style.apply(l, "prompt")
 	t.ok(l.uppercase and l.label_settings != null, "apply styles a label in capitals")
@@ -175,18 +175,25 @@ static func _cover(img: Image) -> float:
 func test_day_halo() -> void:
 	var night := Style.halo_at(0.0)
 	var day := Style.halo_at(1.0)
-	t.ok(night == Style.CAPTION_HALO, "by night the caption halo is CAPTION_HALO")
-	t.ok(day.size() == Style.CAPTION_HALO.size(), "by day the same %d layers" % day.size())
+	t.ok(night.slice(0, Style.CAPTION_HALO.size()) == Style.CAPTION_HALO, "by night the edge is CAPTION_HALO")
+	t.ok(day.size() == Style.EDGE_LAYERS and night.size() == Style.EDGE_LAYERS, "day and night have the same %d layers" % day.size())
 	var keep_n := 1.0
 	var keep_d := 1.0
 	for i in day.size():
 		keep_n *= 1.0 - float(night[i][1])
 		keep_d *= 1.0 - float(day[i][1])
-	t.ok(1.0 - keep_d >= 0.92 and 1.0 - keep_d > 1.0 - keep_n, "the day halo is darker at the glyph edge (%.3f against %.3f)" % [1.0 - keep_d, 1.0 - keep_n])
+	t.ok(1.0 - keep_d >= 0.6 and 1.0 - keep_d <= 0.75, "the day edge is a soft shadow, 60 to 75 percent at the glyph (%.3f; night %.3f)" % [1.0 - keep_d, 1.0 - keep_n])
+	var hardest := 0.0
+	for l: Array in day:
+		hardest = maxf(hardest, float(l[1]))
+	t.ok(hardest <= 0.2, "no hard stroke by day: every step 20 percent or less (%.2f)" % hardest)
 	var mid := Style.halo_at(0.5)
-	t.ok(float(mid[0][1]) > float(night[0][1]) and float(mid[0][1]) < float(day[0][1]), "dusk sits between (%.3f)" % float(mid[0][1]))
+	var lo := minf(float(night[0][1]), float(day[0][1]))
+	var hi := maxf(float(night[0][1]), float(day[0][1]))
+	t.ok(float(mid[0][1]) > lo and float(mid[0][1]) < hi, "dusk sits between (%.3f)" % float(mid[0][1]))
 	var was := Style.day_now
 	Style.day_now = 1.0
 	t.ok(Style.layers_of("banner") == day and Style.layers_of("caption") == day, "the banner and the caption take the day halo by day")
-	t.ok(Style.layers_of("prompt") == Style.SHADOW_LAYERS, "the prompt keeps the kit's shadow")
+	t.ok(Style.layers_of("prompt") == day and Style.layers_of("numerals_dim") == day, "every style takes the one edge (P2-1142)")
+	t.ok(Style.edge_key(1.0) != "%.3f@%.2f" % [1.0, 0.0], "the restyle key moves with the day")
 	Style.day_now = was

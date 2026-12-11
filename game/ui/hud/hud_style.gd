@@ -5,8 +5,11 @@
 ##     caption   Figtree, a clean plain sans (captions, readouts)
 ##     prompt    Oswald, a condensed bold sans set in capitals (prompts, labels)
 ##     numerals  Russo One, heavy squared numerals (ammo, money)
-##   Text styles (STYLES): white #F5F5F2 with a tight dark edge and a soft dark spread made of stacked shadow layers
-##     (about 65 percent black at the glyph, fading out over 8 px at 1080p), never a panel behind text.
+##   The edge (P2-1142): ONE stacked dark halo for every HUD text and every light icon, halo_at(day_now): a tight dark
+##     edge under a soft spread by night, a twelve layer soft shadow out to 12 px by day (no hard stroke). Every group takes it from here
+##     (the styles, the prompt words, the compass letters, distance and discs, the wanted stars, the weapon numbers, the
+##     minimap readout), never a panel behind text. game/tests/test_hud_contrast.gd holds every group to 4.5 (words) and
+##     3.0 (icons) over four fixed grounds, day and night.
 ##   Panel tint (tint(hour)): the see-through frosted panel of the minimap and the phone card, light grey by day, soft
 ##     navy and violet by night, eased through dawn and dusk.
 ##   Icons (ICONS): our own SVGs in game/ui/hud/icons, imported as textures with mipmaps (128 px squares, the weapon
@@ -23,27 +26,37 @@ const FONTS := {
 	"numerals": {"file": "RussoOne-Regular.ttf", "family": "Russo One", "licence": "OFL_RussoOne.txt"},
 }
 const TEXT := Color("#F5F5F2")
-const TEXT_DIM := Color("#B9B9B5")
+## The dim white (the reserve ammo, the caption speaker): light enough to keep 4.5 on the halo over a pale yellow auto
+## roof at noon (P2-1142; #B9B9B5 read 1.8 there).
+const TEXT_DIM := Color("#C6C6C2")
 const CHIP_RED := Color("#8F1D22")
 const OBJECTIVE := Color("#FFB224")
-## The text edge and shadow at 1080p: stacked layers of [grow px, alpha, offset down px]. A tight dark edge round the
-## glyph (2 px, 45 percent, centred) over a soft spread (5 and 8 px, 2 px down): together about 65 percent black at
-## the glyph edge, about 18 percent at 8 px (reader 2026-12-10: the reference has a stronger dark edge).
-const SHADOW_LAYERS := [[8.0, 0.18, 2.0], [5.0, 0.22, 2.0], [2.0, 0.45, 0.0]]
-## The caption's own stronger soft halo (P2-1117, reader 2026-12-10: the reference caption keeps a dark halo that holds
-## it on sunlit road): a wide soft spread (10 and 6 px) over a tight dark edge (3 px) and a 1 px crisp rim, about 83
-## percent black at the glyph edge. Only styles with "halo": "caption" use it; the prompt and the rest keep SHADOW_LAYERS.
+## The halo by night at 1080p, stacked layers of [grow px, alpha, offset down px] (P2-1117, reader 2026-12-10: the
+## reference keeps a dark halo that holds white text on sunlit road): a wide soft spread (10 and 6 px) over a tight dark
+## edge (3 px) and a 1 px crisp rim, about 83 percent black at the glyph edge. Since P2-1142 every group takes it (the
+## older lighter SHADOW_LAYERS, 65 percent and 2 px tight, read 3.2 over a pale yellow roof and is gone).
 const CAPTION_HALO := [[10.0, 0.26, 2.0], [6.0, 0.30, 1.0], [3.0, 0.45, 0.0], [1.0, 0.40, 0.0]]
-## The same halo by day (P2-1125, reader 2026-12-11: the goal banner and the caption read hollow over bright sky,
-## asphalt and a yellow kerb by day; night was fine): the same four layers, darker and a little wider, about 94 percent
-## black at the glyph edge. The halo eases from CAPTION_HALO by night to this by day with day_amount (halo_at()).
-const CAPTION_HALO_DAY := [[12.0, 0.36, 2.0], [7.0, 0.42, 1.0], [3.0, 0.58, 0.0], [1.0, 0.52, 0.0]]
-## How far the day look is now (day_amount of the DayClock hour), set by the Hud each frame; text styled with the
-## caption halo takes its day strength from it. 0 (the night halo) until the Hud sets it, as in the tests.
+## The edge by day (P2-1142 reader round, replacing P2-1125's hard 94 percent rim that read as an embossed stroke on big
+## text over bright sky): a soft shadow made of twelve thin layers grown 1 to 12 px, 1 px apart, so the dark at d px from
+## the glyph (1 - the product of the layers that reach it) falls off like a blur: about 72 percent at 1 px, 67 at 3 px,
+## 49 at 6, 25 at 9, 4 at 12, with no step over 14 percent. It still holds white at 4.5 over a pale yellow auto roof at
+## noon at the weakest point of the 3 px ring (test_hud_contrast.gd).
+const CAPTION_HALO_DAY := [[12.0, 0.040, 0.0], [11.0, 0.052, 0.0], [10.0, 0.088, 0.0], [9.0, 0.096, 0.0],
+	[8.0, 0.107, 0.0], [7.0, 0.119, 0.0], [6.0, 0.136, 0.0], [5.0, 0.137, 0.0], [4.0, 0.136, 0.0], [3.0, 0.132, 0.0],
+	[2.0, 0.091, 0.0], [1.0, 0.067, 0.0]]
+## Every edge has this many layers (the night halo padded with clear ones), so a node built by night has its layers
+## by day.
+const EDGE_LAYERS := 12
+## The light rim of a dark side view (the weapon) on dark ground (P2-1142 reader: the pistol vanished over night
+## foliage; the reference gun has a light edge): [grow px, colour, offset down px] at 1080p.
+const ICON_RIM := [1.5, Color(0.92, 0.92, 0.9, 0.6), 0.0]
+## How far the day look is now (day_amount of the DayClock hour), set by the Hud each frame; every styled text and icon
+## takes its halo's day strength from it (restyle when edge_key() changes). 0 (the night halo) until the Hud sets it,
+## as in the tests.
 static var day_now := 0.0
 ## Text styles at 1080p: font role, OpenType weight, size px, capitals, letter spacing px, colour.
 const STYLES := {
-	"caption": {"font": "caption", "weight": 500, "px": 23, "upper": false, "spacing": 0, "colour": "text", "halo": "caption"},
+	"caption": {"font": "caption", "weight": 500, "px": 23, "upper": false, "spacing": 0, "colour": "text"},
 	"prompt": {"font": "prompt", "weight": 700, "px": 18, "upper": true, "spacing": 1, "colour": "text"},
 	"label": {"font": "prompt", "weight": 500, "px": 19, "upper": true, "spacing": 1, "colour": "text"},
 	"readout": {"font": "caption", "weight": 600, "px": 21, "upper": false, "spacing": 0, "colour": "text"},
@@ -52,15 +65,15 @@ const STYLES := {
 	# P2-1124, the other text groups: white capitals over a group (tracker and banner titles, the vitals, units; dim grey
 	# read muddy on bright sky), the tracker goal at about the caption's size, the goal banner, the numerals of the timer,
 	# money and speed, the hint words and their Hindi word (white since the reader: dim grey was unreadable by day). Text
-	# over the sky and lamp posts (tracker, timer, banner, hints) takes the caption halo (reader 2026-12-11).
-	"title": {"font": "prompt", "weight": 500, "px": 19, "upper": true, "spacing": 1, "colour": "text", "halo": "caption"},
-	"goal": {"font": "caption", "weight": 600, "px": 24, "upper": false, "spacing": 0, "colour": "text", "halo": "caption"},
-	"banner": {"font": "caption", "weight": 600, "px": 32, "upper": false, "spacing": 0, "colour": "text", "halo": "caption"},
-	"timer": {"font": "numerals", "weight": 0, "px": 30, "upper": false, "spacing": 1, "colour": "text", "halo": "caption"},
+	# over the sky and lamp posts took the caption halo (reader 2026-12-11); since P2-1142 every style takes the edge.
+	"title": {"font": "prompt", "weight": 500, "px": 19, "upper": true, "spacing": 1, "colour": "text"},
+	"goal": {"font": "caption", "weight": 600, "px": 24, "upper": false, "spacing": 0, "colour": "text"},
+	"banner": {"font": "caption", "weight": 600, "px": 32, "upper": false, "spacing": 0, "colour": "text"},
+	"timer": {"font": "numerals", "weight": 0, "px": 30, "upper": false, "spacing": 1, "colour": "text"},
 	"money": {"font": "numerals", "weight": 0, "px": 30, "upper": false, "spacing": 1, "colour": "text"},
 	"speed": {"font": "numerals", "weight": 0, "px": 44, "upper": false, "spacing": 1, "colour": "text"},
-	"hint": {"font": "caption", "weight": 600, "px": 19, "upper": false, "spacing": 0, "colour": "text", "halo": "caption"},
-	"hint_dim": {"font": "caption", "weight": 500, "px": 17, "upper": false, "spacing": 0, "colour": "text", "halo": "caption"},
+	"hint": {"font": "caption", "weight": 600, "px": 19, "upper": false, "spacing": 0, "colour": "text"},
+	"hint_dim": {"font": "caption", "weight": 500, "px": 17, "upper": false, "spacing": 0, "colour": "text"},
 }
 ## Every icon id (a file ICON_DIR/<id>.svg).
 const ICONS := [
@@ -123,12 +136,7 @@ static func label_settings(name: String, k := 1.0) -> LabelSettings:
 	ls.font_color = colour_of(name)
 	ls.shadow_size = 0
 	ls.shadow_color = Color(0, 0, 0, 0)
-	for layer: Array in layers_of(name):
-		ls.add_stacked_shadow()
-		var i := ls.stacked_shadow_count - 1
-		ls.set_stacked_shadow_outline_size(i, maxi(1, int(round(float(layer[0]) * k))))
-		ls.set_stacked_shadow_color(i, Color(0, 0, 0, float(layer[1])))
-		ls.set_stacked_shadow_offset(i, Vector2(0.0, float(layer[2])) * k)
+	set_edge(ls, k)
 	return ls
 
 
@@ -146,21 +154,40 @@ static func apply(l: Label, name: String, k := 1.0) -> void:
 	l.uppercase = bool(s.get("upper", false))
 
 
-## The stacked shadow layers of a style: the caption halo for "halo": "caption", else SHADOW_LAYERS. Pure.
-static func layers_of(name: String) -> Array:
-	return halo_at(day_now) if str(style(name).get("halo", "")) == "caption" else SHADOW_LAYERS
+## The stacked shadow layers of a style: the one HUD edge, halo_at(day_now), for every style (P2-1142). Pure.
+static func layers_of(_name: String) -> Array:
+	return edge()
 
 
-## The caption halo at a day amount: CAPTION_HALO at 0 (night), CAPTION_HALO_DAY at 1 (day), each layer's grow, alpha
-## and offset eased between them. Pure.
+## The one HUD edge now: the halo at the current day amount, for every text and light icon group. Pure.
+static func edge() -> Array:
+	return halo_at(day_now)
+
+
+## A key for a styled node's cache: the scale and the day amount, so a group restyles when either moves. Pure.
+static func edge_key(k: float) -> String:
+	return "%.3f@%.2f" % [k, day_now]
+
+
+## Stacked LabelSettings shadows from the edge at scale k (clears any old ones).
+static func set_edge(ls: LabelSettings, k: float) -> void:
+	ls.stacked_shadow_count = 0
+	for layer: Array in edge():
+		ls.add_stacked_shadow()
+		var i := ls.stacked_shadow_count - 1
+		ls.set_stacked_shadow_outline_size(i, maxi(1, int(round(float(layer[0]) * k))))
+		ls.set_stacked_shadow_color(i, Color(0, 0, 0, float(layer[1])))
+		ls.set_stacked_shadow_offset(i, Vector2(0.0, float(layer[2])) * k)
+
+
+## The edge at a day amount: CAPTION_HALO at 0 (night), CAPTION_HALO_DAY at 1 (day), each padded to EDGE_LAYERS with
+## clear layers, each layer's grow, alpha and offset eased between them. Pure.
 static func halo_at(day: float) -> Array:
 	var d := clampf(day, 0.0, 1.0)
-	if d <= 0.0:
-		return CAPTION_HALO
 	var out := []
-	for i in CAPTION_HALO.size():
-		var a: Array = CAPTION_HALO[i]
-		var b: Array = CAPTION_HALO_DAY[i]
+	for i in EDGE_LAYERS:
+		var a: Array = CAPTION_HALO[i] if i < CAPTION_HALO.size() else [1.0, 0.0, 0.0]
+		var b: Array = CAPTION_HALO_DAY[i] if i < CAPTION_HALO_DAY.size() else [1.0, 0.0, 0.0]
 		out.append([lerpf(float(a[0]), float(b[0]), d), lerpf(float(a[1]), float(b[1]), d), lerpf(float(a[2]), float(b[2]), d)])
 	return out
 
@@ -176,7 +203,7 @@ static func shadow_alpha(name := "") -> float:
 ## The widest shadow reach in px at 1080p. Pure.
 static func shadow_px() -> float:
 	var m := 0.0
-	for layer: Array in SHADOW_LAYERS:
+	for layer: Array in edge():
 		m = maxf(m, float(layer[0]))
 	return m
 
@@ -201,6 +228,21 @@ static func tint(hour: float) -> Color:
 ## The relative luminance of a colour's rgb (Rec. 709 weights on the stored values). Pure.
 static func luminance(c: Color) -> float:
 	return 0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b
+
+
+static var _silhouette: ShaderMaterial = null
+
+
+## A canvas material that draws a texture as a flat silhouette of the node's modulate (its alpha shape only), for the
+## light rim of a dark icon (ICON_RIM); one shared material.
+static func silhouette_material() -> ShaderMaterial:
+	if _silhouette == null:
+		var sh := Shader.new()
+		sh.code = "shader_type canvas_item;\nvarying vec4 tint;\nvoid vertex() { tint = COLOR; }\n" + \
+			"void fragment() { COLOR = vec4(tint.rgb, tint.a * texture(TEXTURE, UV).a); }\n"
+		_silhouette = ShaderMaterial.new()
+		_silhouette.shader = sh
+	return _silhouette
 
 
 ## The imported texture of an icon id, or null.
