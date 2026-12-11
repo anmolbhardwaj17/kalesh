@@ -3908,6 +3908,66 @@
       "what": "the smoke's CP teleport runs 1.95 to 3.5 s at load 7 to 14 (1.4 s alone); load flake in check:merge, also seen on main before this change",
       "from": "P2-1190",
       "state": "open"
+    },
+    {
+      "id": "R-311",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "hud",
+      "class": "",
+      "sev": "10m",
+      "where": "gp_flee_30m",
+      "what": "the pin's diamond sits on the marker's own diamond over the car: two diamonds at 30 m",
+      "from": "P2-1159",
+      "state": "open"
+    },
+    {
+      "id": "R-312",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "hud",
+      "class": "",
+      "sev": "10m",
+      "where": "gp_flee_110m in a bend",
+      "what": "at about 100 m the car hides behind walls near the right edge; only the pin marks it",
+      "from": "P2-1159",
+      "state": "open"
+    },
+    {
+      "id": "R-313",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "hud",
+      "class": "",
+      "sev": "10m",
+      "where": "tracker on a new goal",
+      "what": "the tracker fades out showing the new goal, then the banner shows the same goal: it reads twice",
+      "from": "P2-1159",
+      "state": "open"
+    },
+    {
+      "id": "R-314",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "hud",
+      "class": "",
+      "sev": "10m",
+      "where": "stolen car",
+      "what": "no GPS route or ribbon to a moving car, only the blip, pin and compass mark",
+      "from": "P2-1159",
+      "state": "open"
+    },
+    {
+      "id": "R-315",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "missions",
+      "class": "",
+      "sev": "check",
+      "where": "gp_passenger_ride PSG1",
+      "what": "fails at ride 0: the fare boards, the same on main's code",
+      "from": "P2-1159",
+      "state": "open"
     }
   ],
   "notes": [

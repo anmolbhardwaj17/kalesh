@@ -2,7 +2,7 @@
 
 Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows: 310 (open 272, closed 38). Open by sev: car 33, 10m 62, 3m 42, perf 28, check 107.
+Rows: 315 (open 277, closed 38). Open by sev: car 33, 10m 66, 3m 42, perf 28, check 108.
 
 ## How to use it
 
@@ -19,9 +19,9 @@ None: no system has 2 open rows of one class.
 
 ## Open rows by system
 
-- hud: 44 (10m 26, 3m 9, perf 1, check 8)
+- hud: 48 (10m 30, 3m 9, perf 1, check 8)
 - traffic: 43 (car 7, 10m 2, 3m 1, perf 9, check 24)
-- missions: 13 (car 1, 10m 3, 3m 4, check 5)
+- missions: 14 (car 1, 10m 3, 3m 4, check 6)
 - harness: 10 (check 10)
 - map screen: 8 (10m 6, check 2)
 - props: 8 (10m 2, 3m 4, check 2)
@@ -103,7 +103,7 @@ None: no system has 2 open rows of one class.
 - world/props: 1 (car 1)
 - Yamuna: 1 (10m 1)
 
-## Open rows (272)
+## Open rows (277)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
@@ -379,6 +379,11 @@ None: no system has 2 open rows of one class.
 | R-308 | 12-11 | self | streaming | - | perf | worker | the ground caster build adds about 5 ms per dense tile on the worker; may push the CP teleport closer to its 2 s line (judge in window) | P2-1190 |
 | R-309 | 12-11 | self | streaming | - | perf | boot | first attach on a cold start went from about 99 to 128-187 ms for ground_roads and 11 to 20-90 ms for plot_dress (boot and teleports only) | P2-1190 |
 | R-310 | 12-11 | self | streaming | - | check | stream_teleport CP | the smoke's CP teleport runs 1.95 to 3.5 s at load 7 to 14 (1.4 s alone); load flake in check:merge, also seen on main before this change | P2-1190 |
+| R-311 | 12-11 | self | hud | - | 10m | gp_flee_30m | the pin's diamond sits on the marker's own diamond over the car: two diamonds at 30 m | P2-1159 |
+| R-312 | 12-11 | self | hud | - | 10m | gp_flee_110m in a bend | at about 100 m the car hides behind walls near the right edge; only the pin marks it | P2-1159 |
+| R-313 | 12-11 | self | hud | - | 10m | tracker on a new goal | the tracker fades out showing the new goal, then the banner shows the same goal: it reads twice | P2-1159 |
+| R-314 | 12-11 | self | hud | - | 10m | stolen car | no GPS route or ribbon to a moving car, only the blip, pin and compass mark | P2-1159 |
+| R-315 | 12-11 | self | missions | - | check | gp_passenger_ride PSG1 | fails at ride 0: the fare boards, the same on main's code | P2-1159 |
 
 ## Closed rows (38)
 

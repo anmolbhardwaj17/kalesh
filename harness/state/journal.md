@@ -4196,3 +4196,9 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-11 22:25 refine R-308 added from P2-1190 [perf] streaming: the ground caster build adds about 5 ms per dense tile on the worker; may push the CP teleport closer to its 2 s line (judge in window)
 - 2026-12-11 22:25 refine R-309 added from P2-1190 [perf] streaming: first attach on a cold start went from about 99 to 128-187 ms for ground_roads and 11 to 20-90 ms for plot_dress (boot and teleports only)
 - 2026-12-11 22:25 refine R-310 added from P2-1190 [check] streaming: the smoke's CP teleport runs 1.95 to 3.5 s at load 7 to 14 (1.4 s alone); load flake in check:merge, also seen on main before this change
+- 2026-12-11 22:29 [P2-1159] done: HUD goal line follows the live objective (no stale goal, no frozen timer); a group keeps its whole place while it draws so the timer never covers the goal line; follow marker, world pin, minimap blip and compass mark on the fleeing car. test_hud_goal_flow fails on main's HUD code and passes now; test_no_text_over_text 0 overlaps over 1000+ frames; gp_flee_cop1 3/3 flakecheck; gp_passenger_psg0 and M01 pass; shots M01_pickup and gp_flee_110m read. 0 console errors. check:merge OK 5a39e2a8b.
+- 2026-12-11 22:29 refine R-311 added from P2-1159 [10m] hud: the pin's diamond sits on the marker's own diamond over the car: two diamonds at 30 m
+- 2026-12-11 22:29 refine R-312 added from P2-1159 [10m] hud: at about 100 m the car hides behind walls near the right edge; only the pin marks it
+- 2026-12-11 22:29 refine R-313 added from P2-1159 [10m] hud: the tracker fades out showing the new goal, then the banner shows the same goal: it reads twice
+- 2026-12-11 22:29 refine R-314 added from P2-1159 [10m] hud: no GPS route or ribbon to a moving car, only the blip, pin and compass mark
+- 2026-12-11 22:29 refine R-315 added from P2-1159 [check] missions: fails at ride 0: the fare boards, the same on main's code
