@@ -2,7 +2,7 @@
 
 Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows: 236 (open 206, closed 30). Open by sev: car 29, 10m 57, 3m 28, perf 20, check 72.
+Rows: 236 (open 205, closed 31). Open by sev: car 28, 10m 57, 3m 28, perf 20, check 72.
 
 ## How to use it
 
@@ -21,7 +21,7 @@ None: no system has 2 open rows of one class.
 
 - hud: 41 (10m 26, 3m 7, check 8)
 - traffic: 40 (car 5, 10m 2, 3m 1, perf 8, check 24)
-- missions: 15 (car 2, 10m 6, 3m 1, check 6)
+- missions: 14 (car 1, 10m 6, 3m 1, check 6)
 - map screen: 8 (10m 6, check 2)
 - harness: 6 (check 6)
 - minimap: 6 (car 3, 10m 2, 3m 1)
@@ -82,7 +82,7 @@ None: no system has 2 open rows of one class.
 - world/props: 1 (car 1)
 - Yamuna: 1 (10m 1)
 
-## Open rows (206)
+## Open rows (205)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
@@ -207,7 +207,6 @@ None: no system has 2 open rows of one class.
 | R-140 | 12-10 | self | hud | - | 10m | next-goal banner | translucent banner over the compass is hard to read against buildings (M01_station) | P2-1076 |
 | R-141 | 12-10 | self | hud | - | 10m | M01_goal | start card overlaps the subtitle box at bottom centre | P2-1076 |
 | R-142 | 12-10 | self | world lanes | - | car | slip road at (1268, -4748) | kerb lane crosses the island nose, an auto hits it at 30 km/h; baked links allow no lane changes | P2-1076 |
-| R-143 | 12-10 | self | missions | - | car | Pahadi drop | drop point on Janpath lane centre, the nervous man gets out mid-road | P2-1076 |
 | R-144 | 12-10 | self | traffic | - | check | mission verify runs | traffic off, so near misses and horn reaction are not exercised | P2-1076 |
 | R-145 | 12-10 | self | passengers | - | 3m | thrown passengers | crouch in the climb pose on the road | P2-1076 |
 | R-146 | 12-10 | self | audio requests | - | check | harness/requests/assets.json | 88 voice requests (vo_m01_*, vo_m02_*, vo_giv_elder_*, 5 shared barks) still carry the old text; switch them to the hinglish field once the owner decides on the held assets.json card | P2-1115 |
@@ -293,7 +292,7 @@ None: no system has 2 open rows of one class.
 | R-235 | 12-11 | self | world/lanes | - | check | cp_auto_stand | GPS reach from s4032.3:1 ends after 39 pieces, so M02 gets an interim 7.5 m route with no ribbon (M02_goal) | P2-1149 |
 | R-236 | 12-11 | self | hud | - | 10m | PSG0 seated | the goal line still says Pick up one beat after boarding | P2-1149 |
 
-## Closed rows (30)
+## Closed rows (31)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From | Closed |
 |---|---|---|---|---|---|---|---|---|---|
@@ -318,6 +317,7 @@ None: no system has 2 open rows of one class.
 | R-103 | 12-10 | self | hud | - | 10m | compass | grey strip and default font; Teko, Mukta and marigold accents are look-pass work | P2-1101 | 12-10 by P2-1121: gp_compass shots: no strip, kit look; giver bearing within 0.001 degrees |
 | R-104 | 12-10 | self | hud | - | check | gp_compass | giver marker on the strip is not bearing-checked: no giver was in range while DRV0 ran | P2-1101 | 12-10 by P2-1121: gp_compass shots: no strip, kit look; giver bearing within 0.001 degrees |
 | R-135 | 12-10 | self | traffic | - | check | CP opposite-way side pairs s2468.2/.3, jn249782331 | still whole-stretch; 2 loops in one mid-task soak, none in the final | P2-1111 | 12-10 by P2-1129: Quick soak, space on, 3 seeds x 60 s: CP, ITO and frame 0 overlaps, 0 loops standing, 0 dead locks, 0 no-blocker (ticks 2.80 / 4.54 / 6.36 ms at load 3.0 to 3.7) |
+| R-143 | 12-10 | self | missions | - | car | Pahadi drop | drop point on Janpath lane centre, the nervous man gets out mid-road | P2-1076 | 12-11 by P2-1149: fixed and shown in M01/M02 milestones and gp_mission_frame |
 | R-151 | 12-10 | self | hud | - | 10m | wanted corner | dim stars faint over bright foliage by day | P2-1116 | 12-11 by P2-1142: contrast test over six grounds passes; sheets read |
 | R-157 | 12-10 | self | hud | - | 10m | world prompt | the halo contrast of the words over a pale yellow roof is 2.6, below the 6.5 over dark ground | P2-1118 | 12-11 by P2-1142: contrast test over six grounds passes; sheets read |
 | R-162 | 12-10 | self | minimap | - | car | giver square | the giver's marigold square can sit under the arrow disc | P2-1119 | 12-10 by P2-1120: gp_minimap_marks_giver: the giver disc moves sideways off the arrow disc, 0 px overlap |

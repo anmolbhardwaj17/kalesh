@@ -1818,7 +1818,12 @@
       "where": "Pahadi drop",
       "what": "drop point on Janpath lane centre, the nervous man gets out mid-road",
       "from": "P2-1076",
-      "state": "open"
+      "state": "closed",
+      "closed": {
+        "at": "2026-12-11T06:12:38.902Z",
+        "by": "P2-1149",
+        "note": "fixed and shown in M01/M02 milestones and gp_mission_frame"
+      }
     },
     {
       "id": "R-144",
