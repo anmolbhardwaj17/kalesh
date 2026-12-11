@@ -3,7 +3,9 @@
 ## States: hunt (the player is seen, or was seen and the car goes to where), search (it reached the last seen point
 ## and drives on the way the player went), caught (within CAUGHT_M for CAUGHT_S), lost (no line of sight and over
 ## LOST_M for LOST_S), and for the cameo mode (the police jeep): cameo (follows for cameo_s, never catches), leave (it
-## turns off at the next junction on the path chaser.gd builds with leave_path()), off (past the turn).
+## turns off at the next junction on the path chaser.gd builds with leave_path()), off (past the turn), and pinned
+## (P2-1077: a cameo with pin_s above 0 pins a player who stands within PIN_M of it for pin_s while it follows: M02's
+## 'The police stopped you'; the jeep then stands).
 ## Driving: pure pursuit on a look-ahead point of the route (routed again every ROUTE_S), straight at the player when
 ## seen within DIRECT_M, a speed that slows for bends and small roads and holds a gap behind the player; signals are
 ## ignored and traffic is met only by physics. A car that wants to move and does not reverses out (an unstick).
@@ -41,11 +43,17 @@ const AVOID_M := 8.0
 const AVOID_S := 5.0
 ## The cameo turns off at the latest at this junction after its follow ends, the player's way or not.
 const MAX_JUNCTIONS := 3
+## P2-1077: the cameo pins a player standing (under PIN_MS) within PIN_M of it (its follow gap is CAMEO_HOLD_M).
+const PIN_M := 20.0
+const PIN_MS := 1.5
 
 var mode := "hunt"
 var state := "hunt"
 var top_kmh := 70.0
 var cameo_s := 20.0
+## P2-1077: seconds a standing player near the cameo takes to be pinned (0: never) and the time so far.
+var pin_s := 0.0
+var pin_t := 0.0
 var t := 0.0
 var dist := INF
 var los := true
@@ -72,11 +80,12 @@ var _seg := 1
 var turned := false
 
 
-func setup(chase_mode: String, top: float, cameo: float) -> void:
+func setup(chase_mode: String, top: float, cameo: float, pin := 0.0) -> void:
 	mode = chase_mode
 	state = "cameo" if mode == "cameo" else "hunt"
 	top_kmh = top
 	cameo_s = cameo
+	pin_s = pin if mode == "cameo" else 0.0
 
 
 func active() -> bool:
@@ -114,7 +123,8 @@ func set_leave(points: PackedVector3Array) -> void:
 
 
 ## One tick. me {pos, heading, speed}, pl {pos, vel, speed}, seen: the line of sight this tick. Answers the events
-## (close, caught, lost, search, cameo_end, stop, unstick), without the "chaser:" prefix.
+## (close, caught, lost, search, cameo_end, pinned, stop, unstick), without the "chaser:" prefix. P2-1077: a cameo or
+## a leaving jeep out of sight over LOST_M for LOST_S is lost as well (the player outran it).
 func step(dt: float, me: Dictionary, pl: Dictionary, seen: bool) -> Array[String]:
 	var evs: Array[String] = []
 	t += dt
@@ -148,12 +158,31 @@ func step(dt: float, me: Dictionary, pl: Dictionary, seen: bool) -> Array[String
 			elif state == "search" and seen:
 				state = "hunt"
 				route_t = INF
-		"cameo":
-			if t >= cameo_s:
-				state = "leave"
-				evs.append("cameo_end")
+		"cameo", "leave":
+			# P2-1077: a jeep the player outran is lost too (no sight, over LOST_M for LOST_S): M02 loses both
+			lost_t = lost_t + dt if (not seen and dist > LOST_M) else 0.0
+			if lost_t >= LOST_S:
+				state = "lost"
+				evs.append("lost")
+			elif state == "cameo":
+				_cameo_step(dt, pl, evs)
 	# a stand away from the player while the car should be moving
-	var sp := absf(float(me.speed))
+	_stand_log(dt, absf(float(me.speed)), mp, evs)
+	return evs
+
+
+func _cameo_step(dt: float, pl: Dictionary, evs: Array[String]) -> void:
+	var standing := float(pl.get("speed", 0.0)) < PIN_MS and dist <= PIN_M
+	pin_t = pin_t + dt if (pin_s > 0.0 and standing) else 0.0
+	if pin_s > 0.0 and pin_t >= pin_s:
+		state = "pinned"
+		evs.append("pinned")
+	elif t >= cameo_s:
+		state = "leave"
+		evs.append("cameo_end")
+
+
+func _stand_log(dt: float, sp: float, mp: Vector3, evs: Array[String]) -> void:
 	if state in ["hunt", "search", "cameo", "leave"] and sp < STOP_MS and dist > HOLD_ZONE_M:
 		stop_t += dt
 		max_stop_s = maxf(max_stop_s, stop_t)
@@ -162,7 +191,6 @@ func step(dt: float, me: Dictionary, pl: Dictionary, seen: bool) -> Array[String
 			stops.append({"at": [snappedf(mp.x, 0.1), snappedf(mp.z, 0.1)], "s": snappedf(stop_t, 0.01), "state": state})
 			evs.append("stop")
 		stop_t = 0.0
-	return evs
 
 
 ## The pedals for this tick: {throttle, brake, steer} (0..1, 0..1, -1 left .. 1 right).
@@ -236,7 +264,7 @@ func drive(dt: float, me: Dictionary, pl: Dictionary) -> Dictionary:
 
 func snapshot() -> Dictionary:
 	return {"state": state, "t": t, "close": close, "close_t": close_t, "lost_t": lost_t, "last_seen": last_seen,
-		"last_vel": last_vel, "turned": turned}
+		"last_vel": last_vel, "turned": turned, "pin_t": pin_t}
 
 
 func restore(s: Dictionary) -> void:
@@ -248,6 +276,7 @@ func restore(s: Dictionary) -> void:
 	last_seen = s.get("last_seen", Vector3.INF)
 	last_vel = s.get("last_vel", Vector3.ZERO)
 	turned = bool(s.get("turned", false))
+	pin_t = float(s.get("pin_t", 0.0))
 	path = PackedVector3Array()
 	route_t = INF
 	stop_t = 0.0

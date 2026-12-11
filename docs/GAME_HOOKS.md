@@ -337,3 +337,5 @@ if (new URLSearchParams(location.search).get('debug') === '1') {
 ```
 
 The kit's self-test sample (`KIT_README.md`, "Self-test") is a complete small example.
+
+M02 (P2-1077), small appends to the hooks above: `state().progress.flagsSet` lists the save's flags that are true. A chaser `at` may be `{rel: "player", back, side, h}` (metres behind and to the right of the player at spawn); an actor with `from: <objective id>` is spawned when that objective begins. A cameo with `pin_s` fails the mission with `police_pin` when the player stands (under 1.5 m/s) within 20 m of it for `pin_s` seconds; its chaser info adds `pinS`, its state may be `pinned`, and a cameo outrun by the player (no sight, over 150 m for 10 s) turns `lost`. Game arg `--save-fixture=m01` (page query `save-fixture=m01`, harness runs only, when no save loads): a new game with M01 passed (silver, Rs 450 to the driver, flags `m01_done`, `m01_bag`), saved at once.

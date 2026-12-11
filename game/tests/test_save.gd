@@ -6,6 +6,7 @@ extends RefCounted
 
 const Check := preload("res://tests/check.gd")
 const Save := preload("res://core/save.gd")
+const SaveService := preload("res://core/save_service.gd")
 
 var t
 var tree: SceneTree
@@ -272,3 +273,20 @@ func test_shared_and_reasons() -> void:
 	t.ok(c.errors == 0 and c.warnings == 1, "a bad reason is one warning, no error")
 	t.ok(s.autosave("mission_end") and s.last_write.ok and s.last_write.kind == "autosave" and int(s.last_write.bytes) > 500, "autosave writes (%s)" % [s.last_write])
 	t.ok(FileAccess.file_exists(s.auto_path()) and not FileAccess.file_exists(s.main_path()), "an autosave writes only the autosave file")
+
+
+## P2-1077: the harness save fixture m01 is the state after M01 (passed once, the fare in the ledger, the bag flag),
+## to_progress lists the flags set, and an unknown fixture changes nothing.
+func test_fixture_m01() -> void:
+	var s := _save("save_fixture")
+	t.ok(not s.apply_fixture("nope") and s.data.shared.missions.is_empty(), "an unknown fixture changes nothing")
+	t.ok(s.apply_fixture("m01"), "the m01 fixture applies")
+	var p := s.to_progress()
+	t.ok(int(p.missions.M01.passes) == 1 and float(p.missions.M01.bestS) > 0.0, "M01 passed once with a best (%s)" % [p.missions])
+	t.ok(s.money("driver") == 300 + 450 and s.state_of("driver").ledger.back().why == "mission_m01", "the fare is in the ledger")
+	t.ok("m01_bag" in p.flagsSet and "m01_done" in p.flagsSet and p.flags == 3, "the bag flag is set (%s)" % [p.flagsSet])
+	t.ok(s.save(), "the fixture saves")
+	var r := Save.new(s.dir, "slot")
+	t.ok(r.load() and r.flag("m01_bag") == true and int(r.data.shared.missions.M01.passes) == 1, "and loads back")
+	t.ok(SaveService.fixture_arg(PackedStringArray(["--verify", "--save-fixture=m01"])) == "m01"
+		and SaveService.fixture_arg(PackedStringArray(["--verify"])) == "", "the --save-fixture arg")

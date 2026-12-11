@@ -5,7 +5,10 @@
 ## The adapter interface is in mission_core.gd.
 ##
 ## Mission actors (P2-1066): the vehicles a mission names in `actors` are spawned at their places when it starts
-## (spawn_actors), kept in the snapshot of each checkpoint and removed when it ends (clear_actors). Every node the
+## (spawn_actors), kept in the snapshot of each checkpoint and removed when it ends (clear_actors). P2-1077: an actor
+## with `from` spawns when that objective begins (begin_objective), and a retry to a checkpoint from before it takes it
+## away again; an actor `at` {rel: player, back, side, h} stands that far behind and to the right of the player as it
+## spawns, facing the player's heading plus h. Every node the
 ## mission makes joins the group "mission_owned", so a retry can be shown to leave the node count equal.
 ##
 ## snapshot() and restore() are the game's own retry, not a script write: restore() puts the player back as the
@@ -169,6 +172,9 @@ func failing(when: String, _o: Dictionary) -> bool:
 	# P2-1075: chaser_caught (M02's 'They got you') holds once a chaser of the mission caught the player
 	if when == "chaser_caught":
 		return _of_group({}, "mission_chasers").any(func(c: Node) -> bool: return c.model.state == "caught")
+	# P2-1077: police_pin (M02's 'The police stopped you') once the cameo jeep pinned the player (chaser_model.gd pin_s)
+	if when == "police_pin":
+		return _of_group({}, "mission_chasers").any(func(c: Node) -> bool: return c.model.state == "pinned")
 	return false
 
 
@@ -220,8 +226,42 @@ func spawn_actors(list: Array) -> int:
 	for a: Variant in list:
 		if a is Dictionary and str(a.get("kind", "")) in ["vehicle", "passengers", "chaser"]:
 			_actor_data[str(a.id)] = a
-			_spawn_actor(a)
+			if str(a.get("from", "")) == "":
+				_spawn_actor(a)
 	return actors.size()
+
+
+## P2-1077: an objective begins: the actors that join at it (`from` its id) spawn now, unless they stand already.
+func begin_objective(o: Dictionary) -> void:
+	for id: String in _actor_data:
+		var a: Dictionary = _actor_data[id]
+		var n: Variant = actors.get(id)
+		if str(a.get("from", "")) == str(o.get("id", "")) and str(o.get("id", "")) != "" \
+				and not (n is Node and is_instance_valid(n) and not (n as Node).is_queued_for_deletion()):
+			_spawn_actor(a)
+
+
+## The world point and compass heading (radians) of an actor's place: a block place, or one relative to the player
+## ({rel: player, back, side, h}: metres behind and to the right, a heading in degrees added to the player's). Null when
+## the place is not in the loaded frame (or there is no player).
+func actor_place(at: Dictionary) -> Variant:
+	var h := deg_to_rad(float(at.get("h", 0.0)))
+	if str(at.get("rel", "")) != "player":
+		var w: Variant = to_world(at)
+		return null if w == null else {"pos": w, "heading": h}
+	var p := player()
+	if p == null:
+		return null
+	var pp := player_pos()
+	var ph := float(p.get("heading")) if "heading" in p else -p.global_rotation.y
+	return rel_place(Vector2(pp.x, pp.z), ph, float(at.get("back", 0.0)), float(at.get("side", 0.0)), h)
+
+
+## The pure part of actor_place for a relative place: heading in compass radians (0 north, east PI/2).
+static func rel_place(pp: Vector2, heading: float, back: float, side: float, dh: float) -> Dictionary:
+	var fwd := Vector2(sin(heading), -cos(heading))
+	var right := Vector2(cos(heading), sin(heading))
+	return {"pos": pp - fwd * back + right * side, "heading": wrapf(heading + dh, -PI, PI)}
 
 
 func clear_actors() -> void:
@@ -253,9 +293,10 @@ func _spawn_actor(a: Dictionary) -> Node3D:
 		return _spawn_chaser(a)
 	var scene := tree.current_scene
 	var at: Dictionary = a.at
-	var w: Variant = to_world(at)
-	if w == null or scene == null:
+	var ap: Variant = actor_place(at)
+	if ap == null or scene == null:
 		return null
+	var w: Vector2 = ap.pos
 	var tune := str(SpawnPins.VEHICLES.get(str(a.vehicle), ""))
 	if tune == "":
 		return null
@@ -263,7 +304,7 @@ func _spawn_actor(a: Dictionary) -> Node3D:
 	v.name = "MissionActor_%s" % a.id
 	v.tune_path = tune
 	v.is_player = false
-	var h := deg_to_rad(float(at.get("h", 0.0)))
+	var h := float(ap.heading)
 	var gy := player_pos().y
 	v.position = Vector3(w.x, gy if is_finite(gy) else 0.0, w.y)
 	v.rotation.y = -h
@@ -295,12 +336,13 @@ func _spawn_passengers(a: Dictionary) -> Node3D:
 ## A chaser (chaser.gd) with its car on the lane nearest its place (P2-1075).
 func _spawn_chaser(a: Dictionary) -> Node3D:
 	var scene := tree.current_scene
-	var w: Variant = to_world(a.at)
-	if scene == null or w == null:
+	var ap: Variant = actor_place(a.at)
+	if scene == null or ap == null:
 		return null
+	var w: Vector2 = ap.pos
 	var y := player_pos().y
 	var n: Node3D = (load(CHASER) as GDScript).new()
-	n.setup(str(a.id), a, Vector3(w.x, y if is_finite(y) else 0.0, w.y), deg_to_rad(float(a.at.get("h", 0.0))))
+	n.setup(str(a.id), a, Vector3(w.x, y if is_finite(y) else 0.0, w.y), float(ap.heading))
 	scene.add_child(n)
 	actors[str(a.id)] = n
 	return n
@@ -354,6 +396,13 @@ func restore(s: Dictionary) -> void:
 	elif v != null and float(s.get("health", -1.0)) >= 0.0 and "health" in v:
 		v.set("health", float(s.health))
 	var acts: Dictionary = s.get("actors", {})
+	# P2-1077: an actor that joined after this checkpoint (`from` a later objective) goes again
+	for id: String in actors.keys():
+		var n: Variant = actors[id]
+		if not acts.has(id) and str((_actor_data.get(id, {}) as Dictionary).get("from", "")) != "":
+			if n is Node and is_instance_valid(n):
+				(n as Node).queue_free()
+			actors.erase(id)
 	for id: String in acts:
 		var n: Variant = actors.get(id)
 		if not (n is Node3D) or not is_instance_valid(n) or (n as Node).is_queued_for_deletion():

@@ -273,3 +273,74 @@ func test_the_cameo_leaves_the_players_way_at_the_next_junction() -> void:
 	var only := func(q: Dictionary) -> bool: return str(q.id) != "jl"
 	var lp3: Dictionary = Model.leave_path(lanes, "in", 0, Vector3(0, 0, 90), only, 120.0, 3, PackedVector3Array([Vector3(0, 0, -50)]))
 	t.ok(str(lp3.turn) == "jr2" and int(lp3.junctions) == 2, "follows through the first, off at the second (%s at %d)" % [lp3.turn, lp3.junctions])
+
+
+## P2-1077: a cameo with pin_s pins a player who stands within PIN_M of it for pin_s while it follows (M02's 'The police
+## stopped you'); a moving player or one far off is never pinned, and without pin_s (CHS1) the cameo never pins.
+func test_the_cameo_pins_a_player_who_stands_near_it() -> void:
+	var m := Model.new()
+	m.setup("cameo", 55.0, 18.0, 5.0)
+	var evs := []
+	var s := _run(m, _me(0, 0), _pl(0, -12.0), true, 10.0, func() -> bool: return m.state == "pinned", evs)
+	t.ok(absf(s - 5.0) < 0.05 and evs.has("pinned"), "standing 12 m from it: pinned %.2f s in (want 5, %s)" % [s, evs])
+	t.ok(not m.active(), "pinned, the jeep stands (not active)")
+	var moving := Model.new()
+	moving.setup("cameo", 55.0, 18.0, 5.0)
+	_run(moving, _me(0, 0), _pl(0, -12.0, Vector3(0, 0, -6.0)), true, 10.0, func() -> bool: return moving.state == "pinned")
+	t.ok(moving.state == "cameo", "a player driving on is never pinned (%s)" % moving.state)
+	var far := Model.new()
+	far.setup("cameo", 55.0, 18.0, 5.0)
+	_run(far, _me(0, 0), _pl(0, -40.0), true, 10.0, func() -> bool: return far.state == "pinned")
+	t.ok(far.state == "cameo", "a player standing 40 m off is never pinned (%s)" % far.state)
+	var plain := Model.new()
+	plain.setup("cameo", 55.0, 18.0)
+	_run(plain, _me(0, 0), _pl(0, -12.0), true, 10.0, func() -> bool: return plain.state == "pinned")
+	t.ok(plain.state == "cameo", "a cameo without pin_s never pins (%s)" % plain.state)
+	var snap := m.snapshot()
+	var back := Model.new()
+	back.setup("cameo", 55.0, 18.0, 5.0)
+	back.restore(snap)
+	t.ok(back.state == "pinned" and absf(back.pin_t - m.pin_t) < 0.001, "the pin is in the snapshot")
+
+
+## P2-1077: M02 through the schema (the jeep joins at its objective, the dark car stands behind the player); a bad
+## join, a relative place without rel and pin_s on a hunter are refused. A relative place is behind and to the right.
+func test_m02_passes_the_schema_and_bad_joins_are_refused() -> void:
+	var m: Variant = Schema.read("M02")
+	t.ok(m is Dictionary, "M02 loads")
+	var errs := Schema.check(m)
+	t.ok(errs.is_empty(), "M02 passes the schema (%s)" % [errs])
+	var bad: Dictionary = (m as Dictionary).duplicate(true)
+	bad.actors[1]["from"] = "nowhere"
+	t.ok(Schema.check(bad).any(func(e: Dictionary) -> bool: return str(e.rule) == "actors"), "a join at no objective is refused")
+	bad = (m as Dictionary).duplicate(true)
+	bad.actors[0]["at"] = {"back": 70}
+	t.ok(Schema.check(bad).any(func(e: Dictionary) -> bool: return str(e.rule) == "actors"), "a place with neither block nor rel is refused")
+	bad = (m as Dictionary).duplicate(true)
+	bad.actors[0]["pin_s"] = 5
+	t.ok(Schema.check(bad).any(func(e: Dictionary) -> bool: return str(e.rule) == "actors"), "pin_s on a hunter is refused")
+	var WA := load("res://missions/world_adapter.gd")
+	# facing north (heading 0, -Z): 70 m behind is +Z, 2 m right is +X
+	var p: Dictionary = WA.rel_place(Vector2(10, 20), 0.0, 70.0, 2.0, 0.0)
+	t.ok((p.pos as Vector2).distance_to(Vector2(12, 90)) < 0.01 and absf(float(p.heading)) < 0.001, "north: behind is south, right is east (%s)" % [p])
+	p = WA.rel_place(Vector2(0, 0), PI / 2.0, 10.0, 0.0, 0.0)
+	t.ok((p.pos as Vector2).distance_to(Vector2(-10, 0)) < 0.01, "east: behind is west (%s)" % [p])
+
+
+## P2-1077: a cameo jeep the player outran (no sight, over 150 m for 10 s) is lost, following or leaving; in sight it
+## never is.
+func test_an_outrun_cameo_is_lost() -> void:
+	var m := Model.new()
+	m.setup("cameo", 55.0, 18.0, 5.0)
+	var evs := []
+	var s := _run(m, _me(0, 0), _pl(0, -200.0), false, 15.0, func() -> bool: return m.state == "lost", evs)
+	t.ok(absf(s - 10.0) < 0.05 and evs.has("lost"), "out of sight 200 m off: lost %.2f s in (want 10, %s)" % [s, evs])
+	var seen := Model.new()
+	seen.setup("cameo", 55.0, 60.0)
+	_run(seen, _me(0, 0), _pl(0, -200.0), true, 15.0, func() -> bool: return seen.state == "lost")
+	t.ok(seen.state == "cameo", "in sight it is never lost (%s)" % seen.state)
+	var leaving := Model.new()
+	leaving.setup("cameo", 55.0, 1.0)
+	_run(leaving, _me(0, 0), _pl(0, -5.0), true, 2.0, func() -> bool: return leaving.state == "leave")
+	_run(leaving, _me(0, 0), _pl(0, -300.0), false, 15.0, func() -> bool: return leaving.state == "lost")
+	t.ok(leaving.state == "lost", "a leaving jeep out of sight is lost (%s)" % leaving.state)

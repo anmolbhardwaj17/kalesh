@@ -1,0 +1,36 @@
+{
+  "id": "M02",
+  "_note": "P2-1077 (GAMEPLAY_TRACK.md GP-14): Who wants the bag, the driver's second mission, the same night as M01, beat by beat from harness/data/milestones.json M02. Plain world metres (block \"\": x east, z south); places and lines from tools/fixtures/gen_m02_routes.mjs (harness/data/fixtures/route_m02.json). 1. Chacha's phone texts come after M01 (giver.after); the reply starts it where the auto stands at CP, with the bag under the seat (save flag m01_bag): 'Get away from the men following you', the dark car of two men starts 70 m behind (a hunt chaser). 2. The chase north up Janpath and round the CP outer circle to the Barakhamba mouth, then two marked routes: the main road, or the service lane behind the blocks. 3. Once the dark car loses the auto, SI Meera Rana's police jeep joins from behind (a cameo chaser, 45 m back), follows 18 s and turns off; standing near it for 5 s is the pin ('The police stopped you'). The chase and the jeep objectives carry the hide-out as their marker (advice: the GPS leads to the Hailey lanes, where Bittu means to hide). 4. The hide-out: stop in the quiet Hailey lane by Agrasen ki Baoli (block CP-07), the radio news of the dead man, look in the bag (the diary, three pages torn out), 'Hide the bag' (get out with it). 5. The pass card: fare money, time against the best, the dead passenger and the jeep as the hook. Fails: caught by the dark car for 8 s (They got you), the auto wrecked, the police pin.",
+  "lead": "driver",
+  "name": "mission_m02",
+  "hook": "hook_m02",
+  "giver": {"kind": "phone", "who": "elder", "after": "M01", "texts": {"set": "givers", "ids": ["giv_m02_text_010", "giv_m02_text_020"]}},
+  "start": {"pin": "cp_auto_stand", "vehicle": "auto", "hour": 19.5},
+  "area": {"block": "", "x": -100, "z": -1450, "r": 1000},
+  "actors": [
+    {"id": "dark_car", "kind": "chaser", "vehicle": "car", "mode": "hunt", "top_kmh": 36, "at": {"rel": "player", "back": 70, "side": 0, "h": 0}},
+    {"id": "jeep", "kind": "chaser", "vehicle": "patrol_car", "mode": "cameo", "cameo_s": 18, "top_kmh": 55, "pin_s": 5, "from": "jeep",
+      "at": {"rel": "player", "back": 45, "side": 0, "h": 0}}
+  ],
+  "objectives": [
+    {"id": "chase", "kind": "lose", "actor": "dark_car", "goal": "goal_m02_escape", "marker": {"block": "", "x": 169.8, "z": -977.5, "r": 12}, "expected_s": 75,
+     "routes": [{"key": "route_m02_main", "via": {"block": "", "x": -37.5, "z": -1167.7}}, {"key": "route_m02_service", "via": {"block": "", "x": 31.3, "z": -1320.5}}],
+     "say": {"set": "M02", "ids": ["m02_010", "m02_020", "m02_030", "m02_040", "m02_050", "m02_060"]},
+     "fails": [{"when": "chaser_caught", "reason": "fail_m02_caught"}, {"when": "vehicle_wrecked", "reason": "fail_m02_wrecked"}]},
+    {"id": "jeep", "kind": "escape", "actor": "jeep", "goal": "goal_m02_jeep", "marker": {"block": "", "x": 169.8, "z": -977.5, "r": 12}, "expected_s": 40,
+     "say": {"set": "M02", "ids": ["m02_100", "m02_110", "m02_120", "m02_130"]},
+     "fails": [{"when": "police_pin", "reason": "fail_m02_police"}, {"when": "vehicle_wrecked", "reason": "fail_m02_wrecked"}]},
+    {"id": "hideout", "kind": "stop_at", "goal": "goal_m02_hideout", "marker": {"block": "", "x": 169.8, "z": -977.5, "r": 12},
+     "mode": "vehicle", "expected_s": 80, "checkpoint_every_s": 40,
+     "say": {"set": "M02", "ids": ["m02_140", "m02_150", "m02_070", "m02_080"]},
+     "fails": [{"when": "vehicle_wrecked", "reason": "fail_m02_wrecked"}]},
+    {"id": "bag", "kind": "wait", "wait_s": 13, "goal": "goal_m02_look", "expected_s": 13, "sets": {"m02_diary": true},
+     "say": {"set": "M02", "ids": ["m02_160", "m02_170", "m02_180"]}},
+    {"id": "hide", "kind": "get_out", "goal": "goal_m02_hide", "expected_s": 8, "sets": {"m02_bag_hidden": true},
+     "say": {"set": "M02", "ids": ["m02_190"]}}
+  ],
+  "checkpoints": [{"id": "cp_jeep", "at": "jeep"}, {"id": "cp_hideout", "at": "hideout"}, {"id": "cp_bag", "at": "bag"}],
+  "fails": [{"when": "left_area", "reason": "fail_m02_left"}],
+  "rewards": {"money": {"driver": 200}, "flag": "m02_done"},
+  "score": {"kind": "time", "medals": {"gold": 200, "silver": 260, "bronze": 340}}
+}

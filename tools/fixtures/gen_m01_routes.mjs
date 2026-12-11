@@ -56,14 +56,14 @@ const r1 = (v) => Math.round(v * 10) / 10;
 const toBlock = (q) => [r1(q[0] - OFF[0]), r1(q[2] - OFF[1])];
 
 /** Arc length of each point of a line. */
-function arcs(pts) {
+export function arcs(pts) {
   const s = [0];
   for (let i = 1; i < pts.length; i++) s.push(s[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][2] - pts[i - 1][2]));
   return s;
 }
 
 /** The point at arc length t and the direction there. */
-function at(pts, t) {
+export function at(pts, t) {
   const s = arcs(pts);
   for (let i = 1; i < pts.length; i++) {
     if (s[i] >= t || i === pts.length - 1) {
@@ -77,7 +77,7 @@ function at(pts, t) {
 }
 
 /** Arc length on `pts` nearest to world (x, z), searched from arc `from` on. */
-function project(pts, x, z, from = 0) {
+export function project(pts, x, z, from = 0) {
   const s = arcs(pts);
   let best = { d: Infinity, t: 0 };
   for (let i = 1; i < pts.length; i++) {
@@ -95,7 +95,7 @@ function project(pts, x, z, from = 0) {
 }
 
 /** The line from arc t0 to t1 of pts. */
-function cut(pts, t0, t1) {
+export function cut(pts, t0, t1) {
   const s = arcs(pts);
   const out = [at(pts, t0).p];
   for (let i = 0; i < pts.length; i++) if (s[i] > t0 + 0.05 && s[i] < t1 - 0.05) out.push(pts[i]);
@@ -133,7 +133,7 @@ export function lineOfIds(pieces, ids) {
 }
 
 /** A drive line from world point A on piece a to world point B on piece b, through `via` pieces, on `graph`. */
-function driveLine(graph, a, A, b, B, via = []) {
+export function driveLine(graph, a, A, b, B, via = []) {
   const chain = [a, ...via, b];
   let ids = [a];
   for (let k = 1; k < chain.length; k++) {
@@ -176,7 +176,7 @@ export function withLaneChanges(pieces) {
 }
 
 /** The lane point of a place: the point of its piece nearest the block point. */
-function lanePoint(pieces, place) {
+export function lanePoint(pieces, place) {
   const p = pieces.get(place.piece);
   if (!p) throw new Error(`no lane piece ${place.piece}: the bake moved the M01 lanes, pick them again`);
   const w = [place.block[0] + OFF[0], place.block[1] + OFF[1]];
@@ -185,7 +185,7 @@ function lanePoint(pieces, place) {
 }
 
 /** A kerb point KERB_M to the left of a lane point (left of travel: east +X, south +Z; left = (dz, -dx)). */
-function kerbOf(lp) {
+export function kerbOf(lp) {
   return [lp.p[0] + lp.dir[1] * KERB_M, lp.p[1], lp.p[2] - lp.dir[0] * KERB_M];
 }
 
