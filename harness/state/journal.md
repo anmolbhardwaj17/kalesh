@@ -4062,3 +4062,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-11 20:20 [P2-494] deps now: P2-490, P2-493, P2X-006
 - 2026-12-11 20:20 [P2-1188] tagged: lane gameplay, look false
 - 2026-12-11 20:20 [P2-497] deps now: P2X-014, P2X-004
+- 2026-12-11 20:20 [P2-499] deps now: P2-496, P2-498, P2X-013
