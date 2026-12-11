@@ -3005,6 +3005,66 @@
       "what": "the goal line still says Pick up one beat after boarding",
       "from": "P2-1149",
       "state": "open"
+    },
+    {
+      "id": "R-237",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "props",
+      "class": "",
+      "sev": "10m",
+      "where": "K4 window stack",
+      "what": "repaint patches on the cream block are faint at 10 m",
+      "from": "P2-968",
+      "state": "open"
+    },
+    {
+      "id": "R-238",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "props",
+      "class": "",
+      "sev": "check",
+      "where": "K4 balcony texel",
+      "what": "238 px/m against a 230 pass line, any further item pushes it under",
+      "from": "P2-968",
+      "state": "open"
+    },
+    {
+      "id": "R-239",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "props",
+      "class": "",
+      "sev": "10m",
+      "where": "K4 balcony stack",
+      "what": "two neighbours can pick the same green paint",
+      "from": "P2-968",
+      "state": "open"
+    },
+    {
+      "id": "R-240",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "props",
+      "class": "",
+      "sev": "3m",
+      "where": "single bay __bake_ rows",
+      "what": "look-dev single bay rows draw StandardMaterial3D, so curtains stay neutral and both add-ons show at once",
+      "from": "P2-968",
+      "state": "open"
+    },
+    {
+      "id": "R-241",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "K4 kit",
+      "class": "",
+      "sev": "check",
+      "where": "pieces",
+      "what": "ground floor swap, parapet, tank and wing pieces not built; stacks repeat the upper bay on the ground floor",
+      "from": "P2-968",
+      "state": "open"
     }
   ],
   "notes": [
