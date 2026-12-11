@@ -3887,3 +3887,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-11 12:28 refine R-246 added from P2-1146 [check] combat: 581 of 600 lines; P3-029 should split out the event reactions before adding more
 - 2026-12-11 12:28 refine R-247 added from P2-1146 [check] combat: two attackers land about 200 hits on the test player in 60 s; check thug damage pacing in play (P3-029)
 - 2026-12-11 12:28 refine R-248 added from P2-1146 [check] combat: nothing ends an arrest yet; the busted after 3 s held count belongs to the wanted core (P2-1147) and P3-031
+- 2026-12-11 12:29 [P2-1147] start (attempt 1): Wanted rules core as pure logic: crimes to levels, the witness call, the search circle, busted and wasted
