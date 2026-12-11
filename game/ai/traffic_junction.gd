@@ -49,6 +49,10 @@ const FOLLOW_TOL := 2.0
 const ONE_PIECE := "one_piece"
 ## (P2-1135) A request waiting this long is served with the top rank, in plain time order (s); ring.json junction.cap_s.
 const CAP_S := 12.0
+## (P2-1140) A request refused by the queue on its own exit for this long holds later requests that need its exit room
+## by order (a merge stream into the same exit refilled it for good: on the made frame site a bus on f:s2067.1:3
+## beside the saturated f:jf4963.5 stream waited 49.5 s).
+const EXIT_HOLD_S := 8.0
 
 var sp: RefCounted
 var lanes: RefCounted
@@ -438,7 +442,12 @@ func serve(at := -1.0) -> Array:
 				# one by order, or the two wait on each other for good (a loop of the CP soak, s2605.2 and .3). (P2-1153)
 				# Nor when refused only by the queue on its own exit (exit_q): a queue backing up from the next junction
 				# never stops the movements crossing its path; a later refusal by C puts it back among those held.
-				if not exit_q(b, j, r) and not (reqs.has(q.by) and str(reqs[q.by].cluster) == c):
+				# (P2-1140) Once refused so EXIT_HOLD_S, it holds by order the later requests that need its exit room (a
+				# merge into the same exit): the crossing movements still go, the merge stream no longer refills the room.
+				if exit_q(b, j, r):
+					if now - float(q.t) >= EXIT_HOLD_S:
+						waiting.append([o, sp.route_spans(b, (b.off as PackedFloat32Array)[j + 1], end_u), false])
+				elif not (reqs.has(q.by) and str(reqs[q.by].cluster) == c):
 					waiting.append([o, need, false])
 				continue
 			if fol:

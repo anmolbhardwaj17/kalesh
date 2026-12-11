@@ -67,7 +67,7 @@ const chainEnd = (ch) => {
   if (e.kind === 'foreign') return { ...end, verdict: 'queue (ends at a body the ring does not own)' };
   return { ...end, verdict: 'lock (ends at a standing body with no grant)' };
 };
-const chainLine = (ch) => ch.chain.map((e) => `${e.id} ${e.kind} on ${e.piece} ofs ${e.ofs}${e.req ? ` req ${e.req.why}/${e.req.by} asked ${e.req.askedAt} granted ${e.req.grantedAt}` : ''} room ${e.room ? `${e.room.why}/${e.room.by}` : '-'} [${e.rule || ''}]`).join(' -> ') + (ch.loop ? ' (loop)' : '');
+const chainLine = (ch) => ch.chain.map((e) => `${e.id} ${e.kind} on ${e.piece}${e.rear && e.rear !== e.piece ? ` (rear ${e.rear})` : ''} v ${e.speed} ofs ${e.ofs}${e.req ? ` req ${e.req.why}/${e.req.by} asked ${e.req.askedAt} granted ${e.req.grantedAt}` : ''} room ${e.room ? `${e.room.why}/${e.room.by}` : '-'}${e.held && e.held.path ? ` held ${e.held.path}${e.held.follow ? ' follow' : ''}${e.held.clear ? ' clear' : ''}${e.held.lead ? ` lead ${e.held.lead}` : ''} at ${e.held.grantedAt}` : ''}${e.claim !== undefined ? ` claim +${e.claim}` : ''} [${e.rule || ''}]`).join(' -> ') + (ch.loop ? ' (loop)' : '');
 const load0 = window.__hostLoad ? window.__hostLoad() : null;
 for (let t = 0; t < watch; t += 2) {
   await S.waitSim(2);

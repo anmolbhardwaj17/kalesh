@@ -136,7 +136,7 @@ func _frame_pair(lanes: RefCounted, ra: Array, rb: Array, ka: String, kb: String
 ## another movement held a reservation), waitMax, w and lc (ticks checked with a break, every third), loop, first, per
 ## (grants per movement), stand (bodies standing at the end and what holds them)}. (P2-1140) `only` saturates those
 ## movements alone; platoon and perPl count the grants behind a moving leader (Junction held `lead`).
-func _frame_sat(lanes: RefCounted, seed: int, secs: float, only: Array = []) -> Dictionary:
+func _frame_sat(lanes: RefCounted, seed: int, secs: float, only: Array = [], kind_of := {}) -> Dictionary:
 	var SL: GDScript = load("res://tests/test_traffic_safe_line.gd")
 	var rng := RandomNumberGenerator.new()
 	rng.seed = seed
@@ -150,7 +150,7 @@ func _frame_sat(lanes: RefCounted, seed: int, secs: float, only: Array = []) -> 
 	var move_of := {}
 	var asked := {}
 	var next_id := 1
-	var out := {"grants": 0, "through": 0, "together": 0, "waitMax": 0.0, "w": 0, "lc": 0, "loop": "", "first": "", "per": {}, "platoon": 0, "perPl": {}}
+	var out := {"grants": 0, "through": 0, "together": 0, "waitMax": 0.0, "w": 0, "lc": 0, "loop": "", "first": "", "per": {}, "platoon": 0, "perPl": {}, "perWait": {}}
 	var now := 0.0
 	while now < secs:
 		now += DT
@@ -158,6 +158,7 @@ func _frame_sat(lanes: RefCounted, seed: int, secs: float, only: Array = []) -> 
 			if now < float(due[m]) or (not only.is_empty() and not only.has(m)):
 				continue
 			var kind: String = kinds[rng.randi() % kinds.size()]
+			kind = str(kind_of.get(m, kind))
 			var size := SpaceTest._size(kind, next_id)
 			var k: Dictionary = Bodies.kind(kind)
 			var route := PackedStringArray(FRAME_MOVES[m])
@@ -180,6 +181,7 @@ func _frame_sat(lanes: RefCounted, seed: int, secs: float, only: Array = []) -> 
 				out.platoon = int(out.platoon) + 1
 				out.perPl[move_of[g]] = int((out.perPl as Dictionary).get(move_of[g], 0)) + 1
 			out.waitMax = maxf(float(out.waitMax), now - float(asked.get(g, now)))
+			out.perWait[move_of[g]] = maxf(float((out.perWait as Dictionary).get(move_of[g], 0.0)), now - float(asked.get(g, now)))
 			asked.erase(g)
 			for h: Variant in J.held:
 				if not Space.same(h, g) and str(move_of.get(h, "")) != str(move_of[g]):
@@ -202,6 +204,8 @@ func _frame_sat(lanes: RefCounted, seed: int, secs: float, only: Array = []) -> 
 		cast = cast.filter(func(a: Dictionary) -> bool: return sp.bodies.has(a.id))
 	for o: Variant in J.reqs:
 		out.waitMax = maxf(float(out.waitMax), now - float(J.reqs[o].t))
+		if move_of.has(o):
+			out.perWait[move_of[o]] = maxf(float((out.perWait as Dictionary).get(move_of[o], 0.0)), now - float(J.reqs[o].t))
 	var stand := []
 	for a: Dictionary in cast:
 		if sp.bodies.has(a.id) and float(a.v) < 0.05 and stand.size() < 8:
@@ -470,3 +474,32 @@ func test_a_leader_stopping_in_its_exit_never_leaves_its_follower_on_a_path() ->
 	t.ok(grants == cases, "the follower is granted behind its moving leader in every case (%d of %d)" % [grants, cases])
 	t.ok(bad == 0, "a leader stopping in its exit never leaves its follower on a junction path; W, L and C every tick (%d of %d cases broke one)" % [bad, cases])
 	t.ok(waits_ok == waited, "a follower whose body had not reached its line when the leader stood waits there (%d of %d)" % [waits_ok, waited])
+
+
+# ---- (P2-1140 attempt 2) no request starves behind a stream -------------------------------------------------------
+
+## The longest wait for a grant a request may have in the made site with its approach and the ones crossing it
+## saturated, s (the frame scenario's bar, jxMaxWaitS).
+const STARVE_S := 30.0
+
+
+## (P2-1140 attempt 2) A bus asking on the run f:jf4962.1 (from f:s2067.1:3, beside the f:s1842.1:0 queue: lines 1.80 m
+## apart, a bus and a car do not fit beside each other) while the movements crossing it (f:jf4963.7 and f:jf4963.5) are
+## saturated is granted within STARVE_S: the queue that stands in its need never keeps going before it for good (the
+## frame: a bus waited 75 s there). Every request of the three movements, two seeds; W, L and C every third tick.
+func test_a_bus_beside_a_queue_is_not_starved() -> void:
+	var lanes := frame_site()
+	var ok := 0
+	var inv := 0
+	for seed in 2:
+		var r := _frame_sat(lanes, 10 + seed, FRAME_SAT_S, ["run f:jf4962.1", "f:jf4963.7", "f:jf4963.5"], {"run f:jf4962.1": "bus"})
+		print("    seed %d, buses on run f:jf4962.1 beside the saturated f:jf4963.7 and .5: longest wait per movement %s, grants %s, platoon %s; W broken %d ticks, L or C %d (%s), loop %s" % [
+			seed, r.perWait, r.per, r.perPl, int(r.w), int(r.lc), r.first, r.loop])
+		print("      standing at the end: %s" % [r.stand])
+		var worst := 0.0
+		for m: String in r.perWait:
+			worst = maxf(worst, float(r.perWait[m]))
+		ok += 1 if worst < STARVE_S and int((r.per as Dictionary).get("run f:jf4962.1", 0)) > 0 else 0
+		inv += 1 if int(r.w) == 0 and int(r.lc) == 0 and str(r.loop) == "" else 0
+	t.ok(ok == 2, "no request of the bus run or the movements crossing it waits %.0f s or more, the bus run is granted (%d of 2 seeds)" % [STARVE_S, ok])
+	t.ok(inv == 2, "W, L and C hold and no loop forms (%d of 2 seeds)" % inv)
