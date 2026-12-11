@@ -23,7 +23,11 @@
 // standMaxS); one in view standing standS (s, 20) or longer fails, and so does a dead lock of the wait graph (a loop
 // standing in sight) or a stop that names no blocker. Query traffic-space=off forces the old ring (until P2-1113).
 // params: {pin, shot, settle (s, 35), watch (s, 90), reach (m, 120), jxStandS, lanesBy, standS, jxOf (P2-1135: path id
-// prefixes whose junction order per approach is printed)}
+// prefixes whose junction order per approach is printed), jxMinPerMin and jxMaxWaitS (P2-1155, from P2-1138: the
+// clusters' grants a minute at least, the longest wait for a grant under; P2-1140 brings the wait bar)}
+// (P2-1155) On the space ledger, when the longest stand in view reaches 15 s, its body's wait chain is read then
+// (traffic('chain'): each link's request with ask and grant times, its room, and the rule refusing it: apart, exit
+// queue, order, ...) and printed beside the stand; a stand failure names it.
 // (P2-1137) On the space ledger also invariant A: audit.space.stall (bodies whose speed read over 0.3 m/s for 3 s while
 // they advanced under 0.05 m) must be 0; the junction order's byInfo prints askedAt and grantedAt apart.
 const S = window.__sim;
@@ -48,13 +52,27 @@ S.log('settled', { under: s0.live.under, frame: s0.live.frame, target: s0.live.t
 const rolling = [];
 const seen = [];
 let standMax = { s: 0, at: '' };
+let standChain = null;
+const standTrail = [];
+const chainLine = (ch) => ch.chain.map((e) => `${e.id} ${e.kind} on ${e.piece} ofs ${e.ofs}${e.req ? ` req ${e.req.why}/${e.req.by} asked ${e.req.askedAt} granted ${e.req.grantedAt}` : ''} room ${e.room ? `${e.room.why}/${e.room.by}` : '-'} [${e.rule || ''}]`).join(' -> ') + (ch.loop ? ' (loop)' : '');
 const load0 = window.__hostLoad ? window.__hostLoad() : null;
 for (let t = 0; t < watch; t += 2) {
   await S.waitSim(2);
   const v = await D.traffic('view', { reach });
   rolling.push(v.rolling);
   seen.push(v.inView);
-  if ((v.standMaxS || 0) > standMax.s) standMax = { s: v.standMaxS, at: `${v.standAt}, t ${t + 2}` };
+  if ((v.standMaxS || 0) > standMax.s) {
+    standMax = { s: v.standMaxS, at: `${v.standAt}, t ${t + 2}` };
+    if (v.standMaxS >= 15 && v.standId !== null && v.standId !== undefined) {
+      const ch = await D.traffic('chain', { id: v.standId });
+      if (ch && ch.on) standChain = { s: v.standMaxS, t: t + 2, chain: ch.chain, loop: ch.loop };
+    }
+  }
+  // the chain of the body standing longest now, every poll from 10 s on (its blockers change while it stands)
+  if ((v.standMaxS || 0) >= 10 && v.standId !== null && v.standId !== undefined && standTrail.length < 40) {
+    const ch = await D.traffic('chain', { id: v.standId });
+    if (ch && ch.on) standTrail.push(`t ${t + 2} stand ${v.standMaxS}: ${chainLine(ch)}`);
+  }
   if (t === Math.round(watch / 2 / 2) * 2) await S.shot(`${shot}_a`);
 }
 const perf = await D.perf(2000);
@@ -76,10 +94,20 @@ const row = {
   cost: { tickMs: info.cost.tickMs, tickMsMax: info.cost.tickMsMax, frameP50: perf?.frameMs?.p50, frameP95: perf?.frameMs?.p95, drawCalls: perf?.drawCalls, load: [load0?.avg1, load1?.avg1], cores: load1?.cores },
 };
 S.log('traffic ring', row);
+if (standChain) S.log('stand chain', standChain);
+if (standTrail.length) S.log('stand trail', standTrail);
 // (P2-1135) the space ring's junction order per approach of the junctions named in params jxOf (path id prefixes):
 // rank (road class x 10, class only), asks, grants, the longest granted wait and the oldest still waiting
+// (P2-1155, from P2-1138) the clusters named in jxOf, summed over their approaches: grants and asks a minute and the
+// longest wait for a grant (granted, or still waiting at the end), always printed; params jxMinPerMin and jxMaxWaitS
+// (optional, P2-1140 brings the wait bar) judge them
+let jxSum = null;
 if (info.space && P.jxOf) {
   const jx = await D.traffic('junctions', { of: P.jxOf });
+  const aps = jx.approaches || [];
+  jxSum = { grantsPerMin: Math.round(aps.reduce((a, x) => a + (x.grantsPerMin || 0), 0) * 10) / 10, asksPerMin: Math.round(aps.reduce((a, x) => a + (x.asksPerMin || 0), 0) * 10) / 10,
+    maxWaitS: Math.max(0, ...aps.map((x) => Math.max(x.maxWait || 0, x.longestNow || 0))) };
+  S.log('junction cluster', jxSum);
   S.log('junction order', { capS: jx.capS, now: jx.now, approaches: (jx.approaches || []).map((a) => ({ approach: a.approach, cluster: a.cluster, rank: a.rank, cls: a.cls, asks: a.asks, grants: a.grants, asksPerMin: a.asksPerMin, grantsPerMin: a.grantsPerMin, maxWaitS: a.maxWait, waiting: a.waiting, longestNowS: a.longestNow, oldestWhy: a.oldestWhy, oldestBy: a.oldestBy, byInfo: a.byInfo })) });
 }
 const problems = [];
@@ -103,13 +131,15 @@ if (P.lanesBy) {
   if ((row.guard.jxMaxS || 0) >= 20) problems.push(`a body held by the separation guard on a junction path for ${row.guard.jxMaxS} s (${(row.guard.jxAt || []).join(' ')})`);
 } else if (row.guard.maxS >= 20) problems.push(`a body held by the separation guard for ${row.guard.maxS} s (${(row.guard.at || []).join(' ')})`);
 if (info.space) {
-  if (standMax.s >= (P.standS ?? 20)) problems.push(`a body in view stood ${standMax.s} s (${standMax.at})`);
+  if (standMax.s >= (P.standS ?? 20)) problems.push(`a body in view stood ${standMax.s} s (${standMax.at})${standChain ? `; its chain at ${standChain.s} s: ${chainLine(standChain)}` : ''}`);
   if ((au.space?.deadLocks || 0) !== 0) problems.push(`${au.space.deadLocks} dead locks by the wait graph (loops standing in sight)`);
   // (P2-1137) invariant A: no body reads over 0.3 m/s for 3 s while it advances under 0.05 m (audit.space.stall)
   if (au.space?.stall === undefined) problems.push('audit.space.stall missing (the ledger ring keeps invariant A)');
   else if (au.space.stall !== 0) problems.push(`${au.space.stall} bodies read moving and did not advance for 3 s (${JSON.stringify((au.space.stallList || []).slice(0, 2))})`);
   if ((au.space?.noBlocker || 0) !== 0) problems.push(`${au.space.noBlocker} stops named no blocker (${JSON.stringify((au.space.noBlockerList || []).slice(0, 2))})`);
 }
+if (jxSum && P.jxMinPerMin !== undefined && !(jxSum.grantsPerMin >= P.jxMinPerMin)) problems.push(`the junction cluster granted ${jxSum.grantsPerMin} a minute, under ${P.jxMinPerMin}`);
+if (jxSum && P.jxMaxWaitS !== undefined && !(jxSum.maxWaitS < P.jxMaxWaitS)) problems.push(`a request at the junction cluster waited ${jxSum.maxWaitS} s for its grant, ${P.jxMaxWaitS} s or more`);
 if (au.jxSameWay !== 0) problems.push(`same-way overlaps on unsignalled junction paths: ${au.jxSameWay} checks, worst ${au.jxSameWayMax} m`);
 if (problems.length) return S.failed(problems.join('; '));
 return S.ok(row);

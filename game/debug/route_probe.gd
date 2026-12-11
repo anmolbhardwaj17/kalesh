@@ -9,6 +9,8 @@
 ##           | beside {piece, at}  (P2-576: the loaded lane pieces beside a piece that traffic could move over to)
 ##           | why {id}  (P2-790: why agent id does or does not move over to the lane beside it now; read only)
 ##           | seen {reach, kinds, ring_km, parked, dressing}  (P2-432: what the camera sees, game/debug/sight_probe.gd)
+##           | chain {id, depth}  (P2-1155: what a body on the space ledger ring waits on, link by link, and the rule that
+##             refuses each link; game/debug/space_chain.gd; read only)
 ##   gps set {to: [x, y, z] or [x, z], kind: objective (default) or waypoint (P2-1068)} | clear | info | plan {from: [x, y, z], to: [x, y, z], mode, heading}
 extends Node
 
@@ -18,6 +20,7 @@ const Solid := preload("res://ai/traffic_solid.gd")
 const Habits := preload("res://ai/traffic_habits.gd")
 const Audit := preload("res://ai/traffic_audit.gd")
 const JxOrder := preload("res://ai/traffic_jx_order.gd")
+const SpaceChain := preload("res://debug/space_chain.gd")
 
 
 func hook(method: String, a: Array) -> Dictionary:
@@ -90,7 +93,13 @@ func hook(method: String, a: Array) -> Dictionary:
 			# (P2-432) the parked vehicles and street props the camera sees, each by a clear ray to its own box
 			"seen":
 				return {"ok": true, "result": SightProbe.seen(city, o)}
-		return {"ok": false, "error": "traffic(cmd): unknown cmd %s (start, stop, info, stats, signals, life, view, solid, beside, why, seen)" % cmd}
+			# (P2-1155) what a body on the space ledger ring waits on, link by link, and the rule refusing each
+			"chain":
+				var cid: Variant = o.get("id")
+				if typeof(cid) == TYPE_FLOAT:
+					cid = int(cid)
+				return {"ok": true, "result": SpaceChain.chain(city.traffic, cid, int(o.get("depth", 8)))}
+		return {"ok": false, "error": "traffic(cmd): unknown cmd %s (start, stop, info, stats, signals, life, view, solid, beside, why, seen, chain)" % cmd}
 	match cmd:
 		"set":
 			var to: Variant = _vec(o.get("to"))

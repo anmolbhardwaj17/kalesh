@@ -74,6 +74,7 @@ const SUITES := [
 	"res://tests/test_traffic_space.gd",
 	"res://tests/test_traffic_junction.gd",
 	"res://tests/test_traffic_exit_queue.gd",
+	"res://tests/test_traffic_frame_cluster.gd",
 	"res://tests/test_traffic_safe_line.gd",
 	"res://tests/test_traffic_shift.gd",
 	"res://tests/test_traffic_waits.gd",
