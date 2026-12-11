@@ -651,6 +651,136 @@
       ],
       "priority": 3,
       "created": "2026-12-09T07:48:55.535Z"
+    },
+    {
+      "id": "sfx_police_whistle",
+      "desc": "A traffic-police style whistle, two sharp blasts, close, from a street officer, no music",
+      "prompt": null,
+      "duration_s": 1.5,
+      "loop": false,
+      "mood": null,
+      "used_by": [
+        "M04"
+      ],
+      "priority": 2,
+      "created": "2026-12-11T13:50:28.199Z"
+    },
+    {
+      "id": "sfx_handcuff_click",
+      "desc": "Metal handcuffs closing, two quick ratchet clicks, dry, close",
+      "prompt": null,
+      "duration_s": 1,
+      "loop": false,
+      "mood": null,
+      "used_by": [
+        "M03"
+      ],
+      "priority": 2,
+      "created": "2026-12-11T13:50:28.231Z"
+    },
+    {
+      "id": "sfx_barricade_crash",
+      "desc": "A car hitting a steel police barricade, crunch of metal and a rattle of falling barriers, then a hissing radiator",
+      "prompt": null,
+      "duration_s": 3,
+      "loop": false,
+      "mood": null,
+      "used_by": [
+        "M03"
+      ],
+      "priority": 2,
+      "created": "2026-12-11T13:50:28.262Z"
+    },
+    {
+      "id": "sfx_pistol_shot",
+      "desc": "A single pistol shot outdoors between buildings, sharp crack with a short echo, no music",
+      "prompt": null,
+      "duration_s": 1.5,
+      "loop": false,
+      "mood": null,
+      "used_by": [
+        "M03"
+      ],
+      "priority": 2,
+      "created": "2026-12-11T13:50:28.295Z"
+    },
+    {
+      "id": "sfx_punch_hit",
+      "desc": "A fist hitting a body, dull thump with a short grunt of air, close, dry",
+      "prompt": null,
+      "duration_s": 0.6,
+      "loop": false,
+      "mood": null,
+      "used_by": [
+        "M04"
+      ],
+      "priority": 2,
+      "created": "2026-12-11T13:50:28.329Z"
+    },
+    {
+      "id": "sfx_block_hit",
+      "desc": "A forearm block against a swing, dull slap, short",
+      "prompt": null,
+      "duration_s": 0.5,
+      "loop": false,
+      "mood": null,
+      "used_by": [
+        "M04"
+      ],
+      "priority": 3,
+      "created": "2026-12-11T13:50:28.361Z"
+    },
+    {
+      "id": "sfx_scooter_start",
+      "desc": "An old petrol scooter kick start and a rough two-stroke idle, close, dry",
+      "prompt": null,
+      "duration_s": 2.5,
+      "loop": false,
+      "mood": null,
+      "used_by": [
+        "M04"
+      ],
+      "priority": 2,
+      "created": "2026-12-11T13:50:28.392Z"
+    },
+    {
+      "id": "sfx_patrol_siren",
+      "desc": "A police patrol car siren, steady wail rising and falling, heard from inside the car, loopable",
+      "prompt": null,
+      "duration_s": 6,
+      "loop": true,
+      "mood": null,
+      "used_by": [
+        "M03"
+      ],
+      "priority": 2,
+      "created": "2026-12-11T13:50:28.424Z"
+    },
+    {
+      "id": "sfx_crowd_flee",
+      "desc": "A bazaar crowd scattering: shouts, scuffing feet, a handcart pushed aside, no clear words",
+      "prompt": null,
+      "duration_s": 3,
+      "loop": false,
+      "mood": null,
+      "used_by": [
+        "M04"
+      ],
+      "priority": 2,
+      "created": "2026-12-11T13:50:28.455Z"
+    },
+    {
+      "id": "sfx_ui_wanted_start",
+      "desc": "Short tense sting when the wanted level starts, low pulse, under 1.5 s",
+      "prompt": null,
+      "duration_s": 1.5,
+      "loop": false,
+      "mood": null,
+      "used_by": [
+        "M04"
+      ],
+      "priority": 3,
+      "created": "2026-12-11T13:50:28.488Z"
     }
   ]
 }

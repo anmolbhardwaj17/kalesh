@@ -64,6 +64,51 @@
       "speaker": "news",
       "name": "Radio news",
       "profile": "Radio news reader, steady, formal, Hindi news register."
+    },
+    {
+      "speaker": "khanna",
+      "name": "ACP Khanna",
+      "profile": "Police assistant commissioner, late 50s, warm deep fatherly voice, unhurried Hindi with English words, a smile in it."
+    },
+    {
+      "speaker": "control",
+      "name": "Control room",
+      "profile": "Police radio dispatcher, calm clipped voice through radio static, Hindi with English words."
+    },
+    {
+      "speaker": "suspect",
+      "name": "Suspect",
+      "profile": "Man in his 30s on the run, panicked and loud, street Hindi, cracking under pressure."
+    },
+    {
+      "speaker": "danny",
+      "name": "Danny",
+      "profile": "Fixer, early 30s, charming and a little cocky, smooth city Hindi mixed with English, dry humour, expensive taste."
+    },
+    {
+      "speaker": "client",
+      "name": "Client",
+      "profile": "Wealthy anonymous client on the phone, 50s, cold and calm, measured Hindi with English words."
+    },
+    {
+      "speaker": "shopkeeper",
+      "name": "Shopkeeper",
+      "profile": "Old Delhi shopkeeper, 50s, nervous and hushed, Old Delhi Hindi."
+    },
+    {
+      "speaker": "rival",
+      "name": "Rival boss",
+      "profile": "Rival crew boss, 30s, rough and loud, street Hindi."
+    },
+    {
+      "speaker": "thug",
+      "name": "Thug",
+      "profile": "Street fighter, 20s to 30s, rough and mean, street Hindi."
+    },
+    {
+      "speaker": "officer",
+      "name": "Officer",
+      "profile": "Foot police officer, 30s, loud and formal when giving orders, plain Hindi, doing a job, not cruel."
     }
   ],
   "lines": [
@@ -770,6 +815,822 @@
       "direction": "gentle reminder, a bit stern",
       "milestone": "givers",
       "updated": "2026-12-09T07:48:43.063Z"
+    },
+    {
+      "id": "vo_m03_010",
+      "speaker": "control",
+      "text": "All units, a stolen dark car is fleeing Connaught Place toward ITO.",
+      "direction": "radio dispatch, clipped, urgent",
+      "milestone": "M03",
+      "updated": "2026-12-11T13:50:11.625Z"
+    },
+    {
+      "id": "vo_m03_020",
+      "speaker": "meera",
+      "text": "Control, SI Rana. That car is from my case. I am moving.",
+      "direction": "firm, short, already running",
+      "milestone": "M03",
+      "updated": "2026-12-11T13:50:11.658Z"
+    },
+    {
+      "id": "vo_m03_030",
+      "speaker": "control",
+      "text": "Understood, Rana. The car is fast, be careful.",
+      "direction": "radio, steady",
+      "milestone": "M03",
+      "updated": "2026-12-11T13:50:11.692Z"
+    },
+    {
+      "id": "vo_m03_040",
+      "speaker": "meera",
+      "text": "Ahead of me. I need to close the gap.",
+      "direction": "focused, low",
+      "milestone": "M03",
+      "updated": "2026-12-11T13:50:11.726Z"
+    },
+    {
+      "id": "vo_m03_050",
+      "speaker": "meera",
+      "text": "Stop the car! Police!",
+      "direction": "loud, through the loudhailer",
+      "milestone": "M03",
+      "updated": "2026-12-11T13:50:11.760Z"
+    },
+    {
+      "id": "vo_m03_060",
+      "speaker": "control",
+      "text": "The suspect is climbing the flyover, toward Mathura Road.",
+      "direction": "radio, quick",
+      "milestone": "M03",
+      "updated": "2026-12-11T13:50:11.795Z"
+    },
+    {
+      "id": "vo_m03_070",
+      "speaker": "meera",
+      "text": "He won't stop. I need a barricade ahead.",
+      "direction": "tight, deciding",
+      "milestone": "M03",
+      "updated": "2026-12-11T13:50:11.828Z"
+    },
+    {
+      "id": "vo_m03_080",
+      "speaker": "meera",
+      "text": "Control, I need a barricade at the next junction.",
+      "direction": "clear, calling it in",
+      "milestone": "M03",
+      "updated": "2026-12-11T13:50:11.862Z"
+    },
+    {
+      "id": "vo_m03_090",
+      "speaker": "control",
+      "text": "Barricade confirmed. Two cars are reaching the junction.",
+      "direction": "radio, calm",
+      "milestone": "M03",
+      "updated": "2026-12-11T13:50:11.896Z"
+    },
+    {
+      "id": "vo_m03_100",
+      "speaker": "meera",
+      "text": "Just stay behind him. The barricade will stop him.",
+      "direction": "low, to herself",
+      "milestone": "M03",
+      "updated": "2026-12-11T13:50:11.928Z"
+    },
+    {
+      "id": "vo_m03_110",
+      "speaker": "suspect",
+      "text": "Back off! Don't come near!",
+      "direction": "panicked, loud",
+      "milestone": "M03",
+      "updated": "2026-12-11T13:50:11.962Z"
+    },
+    {
+      "id": "vo_m03_120",
+      "speaker": "meera",
+      "text": "Put the weapon down! You are boxed in.",
+      "direction": "firm, controlled, loud",
+      "milestone": "M03",
+      "updated": "2026-12-11T13:50:11.995Z"
+    },
+    {
+      "id": "vo_m03_130",
+      "speaker": "suspect",
+      "text": "Let me go! I didn't do anything!",
+      "direction": "desperate, cracking",
+      "milestone": "M03",
+      "updated": "2026-12-11T13:50:12.028Z"
+    },
+    {
+      "id": "vo_m03_140",
+      "speaker": "meera",
+      "text": "Take cover. Careful.",
+      "direction": "sharp, short",
+      "milestone": "M03",
+      "updated": "2026-12-11T13:50:12.061Z"
+    },
+    {
+      "id": "vo_m03_150",
+      "speaker": "suspect",
+      "text": "You people won't catch me!",
+      "direction": "breathless, running",
+      "milestone": "M03",
+      "updated": "2026-12-11T13:50:12.095Z"
+    },
+    {
+      "id": "vo_m03_160",
+      "speaker": "meera",
+      "text": "He's on foot! Toward Kotla!",
+      "direction": "sharp, breathing hard",
+      "milestone": "M03",
+      "updated": "2026-12-11T13:50:12.130Z"
+    },
+    {
+      "id": "vo_m03_170",
+      "speaker": "meera",
+      "text": "Stop! You can't run!",
+      "direction": "loud, winded",
+      "milestone": "M03",
+      "updated": "2026-12-11T13:50:12.162Z"
+    },
+    {
+      "id": "vo_m03_180",
+      "speaker": "suspect",
+      "text": "Let go of me!",
+      "direction": "grunting",
+      "milestone": "M03",
+      "updated": "2026-12-11T13:50:12.194Z"
+    },
+    {
+      "id": "vo_m03_190",
+      "speaker": "meera",
+      "text": "That is enough. Hands behind you.",
+      "direction": "firm, quiet",
+      "milestone": "M03",
+      "updated": "2026-12-11T13:50:12.227Z"
+    },
+    {
+      "id": "vo_m03_200",
+      "speaker": "meera",
+      "text": "You are under arrest.",
+      "direction": "formal, steady",
+      "milestone": "M03",
+      "updated": "2026-12-11T13:50:12.260Z"
+    },
+    {
+      "id": "vo_m03_210",
+      "speaker": "meera",
+      "text": "Control, the suspect is in custody.",
+      "direction": "relieved, controlled",
+      "milestone": "M03",
+      "updated": "2026-12-11T13:50:12.295Z"
+    },
+    {
+      "id": "vo_m03_220",
+      "speaker": "meera",
+      "text": "There is a slip in the car. An auto number.",
+      "direction": "quiet, working it out",
+      "milestone": "M03",
+      "updated": "2026-12-11T13:50:12.330Z"
+    },
+    {
+      "id": "vo_m03_230",
+      "speaker": "meera",
+      "text": "It is the same number I already have.",
+      "direction": "low, certain",
+      "milestone": "M03",
+      "updated": "2026-12-11T13:50:12.364Z"
+    },
+    {
+      "id": "vo_m03_240",
+      "speaker": "meera",
+      "text": "A name is written below. Some Danny in Chandni Chowk.",
+      "direction": "slow, reading",
+      "milestone": "M03",
+      "updated": "2026-12-11T13:50:12.400Z"
+    },
+    {
+      "id": "vo_m03_250",
+      "speaker": "khanna",
+      "text": "Well done, Meera. You've got a grip on your first case already.",
+      "direction": "warm, fatherly, deep, a smile in it",
+      "milestone": "M03",
+      "updated": "2026-12-11T13:50:12.439Z"
+    },
+    {
+      "id": "vo_m03_260",
+      "speaker": "khanna",
+      "text": "But go carefully. This case looks big.",
+      "direction": "warm, a little weight",
+      "milestone": "M03",
+      "updated": "2026-12-11T13:50:12.476Z"
+    },
+    {
+      "id": "vo_m03_270",
+      "speaker": "meera",
+      "text": "Yes sir. I will work on the number and the name.",
+      "direction": "respectful, steady",
+      "milestone": "M03",
+      "updated": "2026-12-11T13:50:12.511Z"
+    },
+    {
+      "id": "vo_m03_280",
+      "speaker": "khanna",
+      "text": "Fine. Have some tea and come to the station, we will talk.",
+      "direction": "warm, easy",
+      "milestone": "M03",
+      "updated": "2026-12-11T13:50:12.547Z"
+    },
+    {
+      "id": "vo_m03_290",
+      "speaker": "meera",
+      "text": "He got away.",
+      "direction": "flat, annoyed at herself",
+      "milestone": "M03",
+      "updated": "2026-12-11T13:50:12.583Z"
+    },
+    {
+      "id": "vo_m03_300",
+      "speaker": "meera",
+      "text": "No... this should not have happened.",
+      "direction": "shaken, quiet",
+      "milestone": "M03",
+      "updated": "2026-12-11T13:50:12.619Z"
+    },
+    {
+      "id": "vo_m03_310",
+      "speaker": "meera",
+      "text": "The patrol car is gone. I cannot catch him now.",
+      "direction": "tight, frustrated",
+      "milestone": "M03",
+      "updated": "2026-12-11T13:50:12.655Z"
+    },
+    {
+      "id": "vo_m04_010",
+      "speaker": "client",
+      "text": "Danny, I need a bag back. The courier will meet you at the shop.",
+      "direction": "calm, rich, in control, over the phone",
+      "milestone": "M04",
+      "updated": "2026-12-11T13:50:12.691Z"
+    },
+    {
+      "id": "vo_m04_020",
+      "speaker": "danny",
+      "text": "The price is settled, right? Then consider it done.",
+      "direction": "easy, charming, a little cocky",
+      "milestone": "M04",
+      "updated": "2026-12-11T13:50:12.727Z"
+    },
+    {
+      "id": "vo_m04_030",
+      "speaker": "client",
+      "text": "You will get paid. Just keep it quiet.",
+      "direction": "flat, firm",
+      "milestone": "M04",
+      "updated": "2026-12-11T13:50:12.762Z"
+    },
+    {
+      "id": "vo_m04_040",
+      "speaker": "danny",
+      "text": "Chandni Chowk's crowd never thins.",
+      "direction": "dry, to himself",
+      "milestone": "M04",
+      "updated": "2026-12-11T13:50:12.802Z"
+    },
+    {
+      "id": "vo_m04_050",
+      "speaker": "shopkeeper",
+      "text": "Danny bhaiya... the courier won't come.",
+      "direction": "nervous, low, glancing around",
+      "milestone": "M04",
+      "updated": "2026-12-11T13:50:12.841Z"
+    },
+    {
+      "id": "vo_m04_060",
+      "speaker": "danny",
+      "text": "Why? Where is he?",
+      "direction": "sharp, still smiling",
+      "milestone": "M04",
+      "updated": "2026-12-11T13:50:12.879Z"
+    },
+    {
+      "id": "vo_m04_070",
+      "speaker": "shopkeeper",
+      "text": "He is dead. He was found near Pahadi Market this evening.",
+      "direction": "heavy, hushed",
+      "milestone": "M04",
+      "updated": "2026-12-11T13:50:12.915Z"
+    },
+    {
+      "id": "vo_m04_080",
+      "speaker": "danny",
+      "text": "And the bag?",
+      "direction": "quiet, serious",
+      "milestone": "M04",
+      "updated": "2026-12-11T13:50:12.952Z"
+    },
+    {
+      "id": "vo_m04_090",
+      "speaker": "shopkeeper",
+      "text": "The bag is missing. All I have is an auto number.",
+      "direction": "hushed, handing over a slip",
+      "milestone": "M04",
+      "updated": "2026-12-11T13:50:12.988Z"
+    },
+    {
+      "id": "vo_m04_100",
+      "speaker": "danny",
+      "text": "An auto number. Well, it is something.",
+      "direction": "thoughtful, pocketing it",
+      "milestone": "M04",
+      "updated": "2026-12-11T13:50:13.025Z"
+    },
+    {
+      "id": "vo_m04_110",
+      "speaker": "shopkeeper",
+      "text": "Brother, leave quickly. Some men were looking for you.",
+      "direction": "urgent, whispering",
+      "milestone": "M04",
+      "updated": "2026-12-11T13:50:13.065Z"
+    },
+    {
+      "id": "vo_m04_120",
+      "speaker": "rival",
+      "text": "Danny! Give us the lead on the bag.",
+      "direction": "rough, loud, blocking the lane",
+      "milestone": "M04",
+      "updated": "2026-12-11T13:50:13.101Z"
+    },
+    {
+      "id": "vo_m04_130",
+      "speaker": "thug",
+      "text": "Today you're alone.",
+      "direction": "mean, low",
+      "milestone": "M04",
+      "updated": "2026-12-11T13:50:13.137Z"
+    },
+    {
+      "id": "vo_m04_140",
+      "speaker": "danny",
+      "text": "Three? My rate just went up.",
+      "direction": "cool, rolling his sleeves",
+      "milestone": "M04",
+      "updated": "2026-12-11T13:50:13.173Z"
+    },
+    {
+      "id": "vo_m04_150",
+      "speaker": "rival",
+      "text": "Grab him!",
+      "direction": "shouting",
+      "milestone": "M04",
+      "updated": "2026-12-11T13:50:13.209Z"
+    },
+    {
+      "id": "vo_m04_160",
+      "speaker": "danny",
+      "text": "That is enough. I am leaving.",
+      "direction": "breathing hard, flat",
+      "milestone": "M04",
+      "updated": "2026-12-11T13:50:13.243Z"
+    },
+    {
+      "id": "vo_m04_170",
+      "speaker": "officer",
+      "text": "Stop! Stay right there!",
+      "direction": "loud, whistle in his hand",
+      "milestone": "M04",
+      "updated": "2026-12-11T13:50:13.280Z"
+    },
+    {
+      "id": "vo_m04_180",
+      "speaker": "officer",
+      "text": "Stop the fight! Everyone stop!",
+      "direction": "shouting over the crowd",
+      "milestone": "M04",
+      "updated": "2026-12-11T13:50:13.314Z"
+    },
+    {
+      "id": "vo_m04_190",
+      "speaker": "danny",
+      "text": "Police. I have to go now.",
+      "direction": "low, quick",
+      "milestone": "M04",
+      "updated": "2026-12-11T13:50:13.349Z"
+    },
+    {
+      "id": "vo_m04_200",
+      "speaker": "danny",
+      "text": "The scooter is parked there.",
+      "direction": "quick, spotting it",
+      "milestone": "M04",
+      "updated": "2026-12-11T13:50:13.386Z"
+    },
+    {
+      "id": "vo_m04_210",
+      "speaker": "danny",
+      "text": "Through the galis or the main road?",
+      "direction": "weighing it, engine starting",
+      "milestone": "M04",
+      "updated": "2026-12-11T13:50:13.423Z"
+    },
+    {
+      "id": "vo_m04_220",
+      "speaker": "officer",
+      "text": "There he is! The scooter!",
+      "direction": "sharp, pointing",
+      "milestone": "M04",
+      "updated": "2026-12-11T13:50:13.461Z"
+    },
+    {
+      "id": "vo_m04_230",
+      "speaker": "danny",
+      "text": "I must not be seen. Just disappear.",
+      "direction": "low, focused",
+      "milestone": "M04",
+      "updated": "2026-12-11T13:50:13.497Z"
+    },
+    {
+      "id": "vo_m04_240",
+      "speaker": "danny",
+      "text": "Clear. Now to find the auto driver.",
+      "direction": "relieved, slow breath",
+      "milestone": "M04",
+      "updated": "2026-12-11T13:50:13.535Z"
+    },
+    {
+      "id": "vo_m04_250",
+      "speaker": "client",
+      "text": "What happened with the bag?",
+      "direction": "impatient, over the phone",
+      "milestone": "M04",
+      "updated": "2026-12-11T13:50:13.572Z"
+    },
+    {
+      "id": "vo_m04_260",
+      "speaker": "danny",
+      "text": "I have an auto number. The bag will lead to him.",
+      "direction": "steady, confident",
+      "milestone": "M04",
+      "updated": "2026-12-11T13:50:13.609Z"
+    },
+    {
+      "id": "vo_m04_270",
+      "speaker": "client",
+      "text": "Be quick. Other people are looking too.",
+      "direction": "cold, pressing",
+      "milestone": "M04",
+      "updated": "2026-12-11T13:50:13.646Z"
+    },
+    {
+      "id": "vo_m04_280",
+      "speaker": "danny",
+      "text": "Fine. Now the hunt for the bag begins.",
+      "direction": "low, a decision",
+      "milestone": "M04",
+      "updated": "2026-12-11T13:50:13.683Z"
+    },
+    {
+      "id": "vo_m04_290",
+      "speaker": "danny",
+      "text": "They were too much today.",
+      "direction": "winded, down",
+      "milestone": "M04",
+      "updated": "2026-12-11T13:50:13.719Z"
+    },
+    {
+      "id": "vo_m04_300",
+      "speaker": "officer",
+      "text": "You're coming with us.",
+      "direction": "firm, not cruel",
+      "milestone": "M04",
+      "updated": "2026-12-11T13:50:13.756Z"
+    },
+    {
+      "id": "vo_bark_bittu_lead_hit_aah_lagi",
+      "speaker": "bittu",
+      "text": "Ow! That hurt!",
+      "direction": "pained, short",
+      "milestone": "barks",
+      "updated": "2026-12-11T13:50:13.793Z"
+    },
+    {
+      "id": "vo_bark_bittu_lead_hit_haath_mat",
+      "speaker": "bittu",
+      "text": "Brother, don't raise your hand!",
+      "direction": "alarmed",
+      "milestone": "barks",
+      "updated": "2026-12-11T13:50:13.828Z"
+    },
+    {
+      "id": "vo_bark_bittu_lead_hit_ruk_ruk",
+      "speaker": "bittu",
+      "text": "Wait, wait! What are you doing!",
+      "direction": "startled",
+      "milestone": "barks",
+      "updated": "2026-12-11T13:50:13.865Z"
+    },
+    {
+      "id": "vo_bark_meera_lead_hit_theek_hoon",
+      "speaker": "meera",
+      "text": "Ugh. I am fine.",
+      "direction": "grunt, controlled",
+      "milestone": "barks",
+      "updated": "2026-12-11T13:50:13.902Z"
+    },
+    {
+      "id": "vo_bark_meera_lead_hit_chot_chalegi",
+      "speaker": "meera",
+      "text": "Hurt, but I can go on.",
+      "direction": "tight",
+      "milestone": "barks",
+      "updated": "2026-12-11T13:50:13.940Z"
+    },
+    {
+      "id": "vo_bark_meera_lead_hit_dobara_nahi",
+      "speaker": "meera",
+      "text": "Don't try that again.",
+      "direction": "cold, firm",
+      "milestone": "barks",
+      "updated": "2026-12-11T13:50:13.975Z"
+    },
+    {
+      "id": "vo_bark_danny_lead_hit_muh_par_nahi",
+      "speaker": "danny",
+      "text": "Hey! Not the face!",
+      "direction": "irritated",
+      "milestone": "barks",
+      "updated": "2026-12-11T13:50:14.011Z"
+    },
+    {
+      "id": "vo_bark_danny_lead_hit_mehnga_padega",
+      "speaker": "danny",
+      "text": "You'll pay for that.",
+      "direction": "low, annoyed",
+      "milestone": "barks",
+      "updated": "2026-12-11T13:50:14.044Z"
+    },
+    {
+      "id": "vo_bark_danny_lead_hit_kapde",
+      "speaker": "danny",
+      "text": "Come on, you ruined my shirt!",
+      "direction": "dry, irritated",
+      "milestone": "barks",
+      "updated": "2026-12-11T13:50:14.078Z"
+    },
+    {
+      "id": "vo_bark_bittu_lead_takedown_so_ja",
+      "speaker": "bittu",
+      "text": "Go on, sleep it off.",
+      "direction": "tired, breathless",
+      "milestone": "barks",
+      "updated": "2026-12-11T13:50:14.111Z"
+    },
+    {
+      "id": "vo_bark_bittu_lead_takedown_ho_gaya",
+      "speaker": "bittu",
+      "text": "There, done.",
+      "direction": "relieved",
+      "milestone": "barks",
+      "updated": "2026-12-11T13:50:14.145Z"
+    },
+    {
+      "id": "vo_bark_bittu_lead_takedown_aaram_kar",
+      "speaker": "bittu",
+      "text": "Brother, now you rest.",
+      "direction": "winded",
+      "milestone": "barks",
+      "updated": "2026-12-11T13:50:14.180Z"
+    },
+    {
+      "id": "vo_bark_meera_lead_takedown_neeche_haath",
+      "speaker": "meera",
+      "text": "Down. Hands behind you.",
+      "direction": "firm, quick",
+      "milestone": "barks",
+      "updated": "2026-12-11T13:50:14.214Z"
+    },
+    {
+      "id": "vo_bark_meera_lead_takedown_control_batao",
+      "speaker": "meera",
+      "text": "Done. Tell control.",
+      "direction": "controlled, to herself",
+      "milestone": "barks",
+      "updated": "2026-12-11T13:50:14.250Z"
+    },
+    {
+      "id": "vo_bark_meera_lead_takedown_sambhal_gayi",
+      "speaker": "meera",
+      "text": "I have him.",
+      "direction": "steady",
+      "milestone": "barks",
+      "updated": "2026-12-11T13:50:14.284Z"
+    },
+    {
+      "id": "vo_bark_danny_lead_takedown_hisaab",
+      "speaker": "danny",
+      "text": "One account settled.",
+      "direction": "cool, breath out",
+      "milestone": "barks",
+      "updated": "2026-12-11T13:50:14.318Z"
+    },
+    {
+      "id": "vo_bark_danny_lead_takedown_so_ja",
+      "speaker": "danny",
+      "text": "Enough, go to sleep.",
+      "direction": "flat",
+      "milestone": "barks",
+      "updated": "2026-12-11T13:50:14.353Z"
+    },
+    {
+      "id": "vo_bark_danny_lead_takedown_agla",
+      "speaker": "danny",
+      "text": "Who is next?",
+      "direction": "steady, sharp",
+      "milestone": "barks",
+      "updated": "2026-12-11T13:50:14.385Z"
+    },
+    {
+      "id": "vo_bark_bittu_lead_civ_hurt_maaf_karo",
+      "speaker": "bittu",
+      "text": "Oh no! I'm sorry, brother!",
+      "direction": "shaken, sincere",
+      "milestone": "barks",
+      "updated": "2026-12-11T13:50:14.418Z"
+    },
+    {
+      "id": "vo_bark_bittu_lead_civ_hurt_galat",
+      "speaker": "bittu",
+      "text": "That was wrong. I never wanted that.",
+      "direction": "quiet, ashamed",
+      "milestone": "barks",
+      "updated": "2026-12-11T13:50:14.453Z"
+    },
+    {
+      "id": "vo_bark_bittu_lead_civ_hurt_kisi_ko_lagi",
+      "speaker": "bittu",
+      "text": "Oh God, somebody got hurt.",
+      "direction": "low, shaken",
+      "milestone": "barks",
+      "updated": "2026-12-11T13:50:14.486Z"
+    },
+    {
+      "id": "vo_bark_meera_lead_civ_hurt_nahi_hona",
+      "speaker": "meera",
+      "text": "No! This should not have happened.",
+      "direction": "sharp, shaken",
+      "milestone": "barks",
+      "updated": "2026-12-11T13:50:14.520Z"
+    },
+    {
+      "id": "vo_bark_meera_lead_civ_hurt_madad",
+      "speaker": "meera",
+      "text": "Help is needed, now!",
+      "direction": "urgent",
+      "milestone": "barks",
+      "updated": "2026-12-11T13:50:14.554Z"
+    },
+    {
+      "id": "vo_bark_meera_lead_civ_hurt_meri_galti",
+      "speaker": "meera",
+      "text": "My fault. Nobody should get hurt.",
+      "direction": "quiet, hard on herself",
+      "milestone": "barks",
+      "updated": "2026-12-11T13:50:14.586Z"
+    },
+    {
+      "id": "vo_bark_danny_lead_civ_hurt_sahi_nahi",
+      "speaker": "danny",
+      "text": "Oh... that was not right.",
+      "direction": "low, serious",
+      "milestone": "barks",
+      "updated": "2026-12-11T13:50:14.619Z"
+    },
+    {
+      "id": "vo_bark_danny_lead_civ_hurt_sorry_bhai",
+      "speaker": "danny",
+      "text": "Sorry, brother. My mistake.",
+      "direction": "sincere",
+      "milestone": "barks",
+      "updated": "2026-12-11T13:50:14.655Z"
+    },
+    {
+      "id": "vo_bark_danny_lead_civ_hurt_chot_nahi",
+      "speaker": "danny",
+      "text": "I never meant to hurt anyone.",
+      "direction": "quiet, uneasy",
+      "milestone": "barks",
+      "updated": "2026-12-11T13:50:14.694Z"
+    },
+    {
+      "id": "vo_bark_thug_thug_pakad",
+      "speaker": "thug",
+      "text": "Grab him!",
+      "direction": "shouted",
+      "milestone": "barks",
+      "updated": "2026-12-11T13:50:14.731Z"
+    },
+    {
+      "id": "vo_bark_thug_thug_aaj_nahi",
+      "speaker": "thug",
+      "text": "You won't get away today!",
+      "direction": "mean",
+      "milestone": "barks",
+      "updated": "2026-12-11T13:50:14.768Z"
+    },
+    {
+      "id": "vo_bark_thug_thug_peeche_se",
+      "speaker": "thug",
+      "text": "Come from behind!",
+      "direction": "shouted, quick",
+      "milestone": "barks",
+      "updated": "2026-12-11T13:50:14.804Z"
+    },
+    {
+      "id": "vo_bark_thug_thug_maar_ke_dekh",
+      "speaker": "thug",
+      "text": "Come on, try touching me!",
+      "direction": "taunting",
+      "milestone": "barks",
+      "updated": "2026-12-11T13:50:14.837Z"
+    },
+    {
+      "id": "vo_bark_suspect_suspect_peeche_hato",
+      "speaker": "suspect",
+      "text": "Back off!",
+      "direction": "panicked",
+      "milestone": "barks",
+      "updated": "2026-12-11T13:50:14.872Z"
+    },
+    {
+      "id": "vo_bark_suspect_suspect_mat_pakdo",
+      "speaker": "suspect",
+      "text": "Don't catch me!",
+      "direction": "frantic",
+      "milestone": "barks",
+      "updated": "2026-12-11T13:50:14.906Z"
+    },
+    {
+      "id": "vo_bark_suspect_suspect_raaste_se",
+      "speaker": "suspect",
+      "text": "Get out of my way!",
+      "direction": "shouting, running",
+      "milestone": "barks",
+      "updated": "2026-12-11T13:50:14.943Z"
+    },
+    {
+      "id": "vo_bark_suspect_suspect_kuch_nahi",
+      "speaker": "suspect",
+      "text": "You can't do anything!",
+      "direction": "desperate bluster",
+      "milestone": "barks",
+      "updated": "2026-12-11T13:50:14.979Z"
+    },
+    {
+      "id": "vo_bark_officer_officer_ruko_police",
+      "speaker": "officer",
+      "text": "Stop! Police!",
+      "direction": "loud, formal",
+      "milestone": "barks",
+      "updated": "2026-12-11T13:50:15.015Z"
+    },
+    {
+      "id": "vo_bark_officer_officer_arrest",
+      "speaker": "officer",
+      "text": "You are under arrest.",
+      "direction": "formal, steady",
+      "milestone": "barks",
+      "updated": "2026-12-11T13:50:15.050Z"
+    },
+    {
+      "id": "vo_bark_officer_officer_haath_upar",
+      "speaker": "officer",
+      "text": "Hands up!",
+      "direction": "loud",
+      "milestone": "barks",
+      "updated": "2026-12-11T13:50:15.085Z"
+    },
+    {
+      "id": "vo_bark_officer_officer_kho_diya",
+      "speaker": "officer",
+      "text": "Where did he go? I lost him.",
+      "direction": "annoyed, looking around",
+      "milestone": "barks",
+      "updated": "2026-12-11T13:50:15.119Z"
+    },
+    {
+      "id": "vo_bark_officer_officer_nikal_gaya",
+      "speaker": "officer",
+      "text": "Look around, he got away.",
+      "direction": "calling to a partner",
+      "milestone": "barks",
+      "updated": "2026-12-11T13:50:15.153Z"
+    },
+    {
+      "id": "vo_bark_officer_officer_search",
+      "speaker": "officer",
+      "text": "Search everywhere.",
+      "direction": "brisk",
+      "milestone": "barks",
+      "updated": "2026-12-11T13:50:15.186Z"
     }
   ]
 }
