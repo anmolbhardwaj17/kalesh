@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-11T14:53:25.778Z",
+  "updated": "2026-12-11T14:53:52.134Z",
   "phases": [
     {
       "id": "P0",
@@ -4896,7 +4896,9 @@
       "kind": "mentor",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "RP-199 (2026-12-11): the video engine plan (harness/design/VIDEO_ENGINE_PLAN.md) has a cutscene_previs format row: the DP plans from scout stills, the board stops at the animatic, and the output is shot files that game/cine plays. Use it for the shot lists of this toolkit and of P4-007 once the film lane has run. P2-503 (looks in the running game) and P2-504 (follow mode) were rewritten in place; their ids and what they deliver to this task hold."
+      ],
       "created": "2026-11-13T19:54:15.052Z",
       "model": "opus",
       "type": "system",
