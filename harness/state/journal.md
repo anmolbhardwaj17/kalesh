@@ -3889,3 +3889,12 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-11 12:28 refine R-248 added from P2-1146 [check] combat: nothing ends an arrest yet; the busted after 3 s held count belongs to the wanted core (P2-1147) and P3-031
 - 2026-12-11 12:29 [P2-1147] start (attempt 1): Wanted rules core as pure logic: crimes to levels, the witness call, the search circle, busted and wasted
 - 2026-12-11 12:42 [P2-1140] failed attempt 2: Attempt 2: the exit hold rule fixes the starved bus (49.5 s to 16.7 s) and CP 17.6 s and ITO 0 s pass with 0 overlaps, but the frame scenario stands 30.1 s (bar 20) and waits 47.5 s (bar 30). Every link in the worst chain is moving: the cluster gets 28.1 asks a minute and grants 18.3, so waits grow by demand. Runs .0 and .4 get only 4 grants a minute. Next lever: a bounded turn or signal-like phases per movement at the cluster, or lower spawn demand at the frame. Work is on branch task/P2-1140-junction-platoons commit after 2f894beb7.
+- 2026-12-11 12:44 added 1 tasks: P2-1156
+- 2026-12-11 12:44 [P2-1156] tagged: lane world, look false
+- 2026-12-11 12:45 [P2-1140] edited: title, desc, accept
+- 2026-12-11 12:45 [P2-1139] deps now: P2-1137, P2-1140, P2-1155, P2-1156
+- 2026-12-11 12:45 [P2-1134] deps now: P2-1129, P2-1135, P2-1137, P2-1139, P2-1140, P2-1155, P2-1156
+- 2026-12-11 12:45 [P2-1132] deps now: P2-1135, P2-1133, P2-1134, P2-1137, P2-1139, P2-1140, P2-1155, P2-1156
+- 2026-12-11 12:45 order set: P2-1140, P2-1156, P2-1139, P2-1133, P2-1134, P2-1132, P2-1113, P2-1086
+- 2026-12-11 12:46 [P2-1147] done: game/police/wanted_core.gd with game/data/wanted.json: crimes raise the level by the GAME.md table (9 cases), witness call after 5 s unless past 60 m, search circle 150/250/400 m that clears after 15/30/45 s unseen outside it, a sighting recentres and restarts, busted after 3 s held on foot or boxed in, wasted at 0 health, wake at the nearest invented thana or hospital and lose 10 percent (and guns when busted) through the save ledger. 60 Godot tests pass, check:merge OK c7f5f636f. In-play drive: P3-031, P3-029, P3-030.
+- 2026-12-11 12:46 refine R-249 added from P2-1147 [check] police: wake points are hand-picked near the slice districts; snap each to a lane or footpath of the bake and check it lies inside the pilot outline (P3-031)

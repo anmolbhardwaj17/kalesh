@@ -2,7 +2,7 @@
 
 Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows: 248 (open 213, closed 35). Open by sev: car 28, 10m 56, 3m 29, perf 20, check 80.
+Rows: 249 (open 214, closed 35). Open by sev: car 28, 10m 56, 3m 29, perf 20, check 81.
 
 ## How to use it
 
@@ -69,6 +69,7 @@ None: no system has 2 open rows of one class.
 - people: hair: 1 (3m 1)
 - people: kurta: 1 (3m 1)
 - placement: 1 (check 1)
+- police: 1 (check 1)
 - proof props (Blender): 1 (3m 1)
 - rail infra: 1 (car 1)
 - render: 1 (check 1)
@@ -87,7 +88,7 @@ None: no system has 2 open rows of one class.
 - world/props: 1 (car 1)
 - Yamuna: 1 (10m 1)
 
-## Open rows (213)
+## Open rows (214)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
@@ -304,6 +305,7 @@ None: no system has 2 open rows of one class.
 | R-246 | 12-11 | self | combat | - | check | fighter_brain.gd | 581 of 600 lines; P3-029 should split out the event reactions before adding more | P2-1146 |
 | R-247 | 12-11 | self | combat | - | check | fighter_brain | two attackers land about 200 hits on the test player in 60 s; check thug damage pacing in play (P3-029) | P2-1146 |
 | R-248 | 12-11 | self | combat | - | check | fighter_brain | nothing ends an arrest yet; the busted after 3 s held count belongs to the wanted core (P2-1147) and P3-031 | P2-1146 |
+| R-249 | 12-11 | self | police | - | check | wanted.json stations, hospitals | wake points are hand-picked near the slice districts; snap each to a lane or footpath of the bake and check it lies inside the pilot outline (P3-031) | P2-1147 |
 
 ## Closed rows (35)
 

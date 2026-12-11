@@ -3149,6 +3149,18 @@
       "what": "nothing ends an arrest yet; the busted after 3 s held count belongs to the wanted core (P2-1147) and P3-031",
       "from": "P2-1146",
       "state": "open"
+    },
+    {
+      "id": "R-249",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "police",
+      "class": "",
+      "sev": "check",
+      "where": "wanted.json stations, hospitals",
+      "what": "wake points are hand-picked near the slice districts; snap each to a lane or footpath of the bake and check it lies inside the pilot outline (P3-031)",
+      "from": "P2-1147",
+      "state": "open"
     }
   ],
   "notes": [
