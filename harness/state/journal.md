@@ -3848,3 +3848,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-11 09:32 [P2-1149] start (attempt 1): Missions refine pass (5 rows): the Pahadi drop at the kerb, the marker and ribbon at the chase camera, the CHS0 cap, the M02 rear chase shot
 - 2026-12-11 09:33 refine R-232 added [check] traffic: route metres kept on the ring record (a.hold_u, hold_at) go stale after Space.release restarts a body's route metres; read them with based like traffic_shift.gd x_of, with a made test (from P2-1155)
 - 2026-12-11 09:34 refine R-233 added [check] verify: the frame scenario's shot b camera sits inside a vehicle shell, so the shot shows the inside of a body, not the junction (from P2-1155)
+- 2026-12-11 09:34 [P2-1155] edited: title, desc, accept
