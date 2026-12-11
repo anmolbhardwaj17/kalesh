@@ -1,7 +1,7 @@
 ## The combat rules core (P2-1144, game/combat/combat_core.gd, combat_lock.gd, game/data/combat.json): the damage table
 ## (fist combo 10, 10, 20 with a knockdown, lathi 25, block 30 percent, dodge 0, pistol 34 and 68 with nothing beyond
 ## 40 m, brick 15 and a 1.5 s stun), stagger and takedown, regen to 50 after 8 s, the input buffer (0.2 s early chains,
-## 0.3 s does not), windows read from the data, dodge cancelling a recovery and block not, the soft lock (nearest threat
+## 0.3 s does not), windows read from the data (round each fist move's contact tick, P2-1160), dodge cancelling a recovery and block not, the soft lock (nearest threat
 ## in view within 25 m, held 0.5 s), the data check, and the same result from the same seed and inputs.
 extends RefCounted
 
@@ -238,18 +238,36 @@ func test_buffer_chain() -> void:
 
 
 func test_windows_come_from_data() -> void:
+	# P2-1160: a fist move's active window is laid round its contact tick (written by the combat build); a move with
+	# no contact tick keeps its windup.
+	var rules := Core.load_rules()
+	var jab: Dictionary = rules.melee.fists.combo[0]
+	t.ok(jab.has("contact"), "the shipped jab has a contact tick")
+	var w := Core.windup_of(jab)
+	t.ok(w == int(jab.contact) - int(jab.active) / 2, "the jab's window opens %d ticks in, round its contact tick %d" % [w, int(jab.contact)])
 	var real := _core()
 	real.press("p", "attack")
-	_run(real, 7)
-	t.ok(bool(real.strike("p", "e").landed), "the jab is active 7 ticks in with the shipped windows")
-	var rules := Core.load_rules().duplicate(true)
-	rules.melee.fists.combo[0].windup = 20
-	var slow := _core(rules)
+	_run(real, w - 1)
+	t.ok(real.strike("p", "e").reason == "not_active", "the jab is not active a tick before its window")
+	real.tick()
+	t.ok(bool(real.strike("p", "e").landed), "the jab is active %d ticks in with the shipped windows" % w)
+	var moved := rules.duplicate(true)
+	moved.melee.fists.combo[0].contact = 30
+	var slow := _core(moved)
 	slow.press("p", "attack")
-	_run(slow, 7)
-	t.ok(slow.strike("p", "e").reason == "not_active", "with a 20 tick windup the jab is not active at 7 ticks")
-	_run(slow, 13)
-	t.ok(bool(slow.strike("p", "e").landed), "it is active at 20 ticks: the fixture moved the window")
+	_run(slow, w)
+	t.ok(slow.strike("p", "e").reason == "not_active", "with a contact tick of 30 the jab is not active at %d ticks" % w)
+	_run(slow, 28 - w)
+	t.ok(bool(slow.strike("p", "e").landed), "it is active at 28 ticks: the contact tick moved the window")
+	var plain := rules.duplicate(true)
+	plain.melee.fists.combo[0].erase("contact")
+	plain.melee.fists.combo[0].windup = 20
+	var old := _core(plain)
+	old.press("p", "attack")
+	_run(old, 19)
+	t.ok(old.strike("p", "e").reason == "not_active", "without a contact tick a 20 tick windup is not active at 19 ticks")
+	old.tick()
+	t.ok(bool(old.strike("p", "e").landed), "it is active at 20 ticks: the windup still moves the window")
 
 
 func test_dodge_cancels_recovery_block_does_not() -> void:
@@ -259,12 +277,18 @@ func test_dodge_cancels_recovery_block_does_not() -> void:
 	_until(c, "p", "recovery")
 	t.ok(c.press("p", "dodge") and c.fighter("p").phase == "dodge", "dodge cancels a recovery")
 	var b := _core()
+	# both throw the jab: e's recovery starts windup + active ticks after its press, so p pressing active + 1 ticks
+	# after e opens its window a tick into that recovery, whatever the windows are (P2-1160 lays them round the clips'
+	# contact ticks)
+	var jab: Dictionary = Core.load_rules().melee.fists.combo[0]
 	b.press("e", "attack")
+	_run(b, int(jab.active) + 1)
+	b.press("p", "attack")
 	_until(b, "e", "recovery")
 	b.set_block("e", true)
 	t.ok(b.fighter("e").phase == "recovery" and not b.is_blocking(b.fighter("e")), "block does not cancel a recovery")
-	b.press("p", "attack")
 	_until(b, "p", "active")
+	t.ok(b.fighter("e").phase == "recovery", "p's jab lands while e is still in its recovery")
 	t.near(float(b.strike("p", "e").damage), 10.0, 1e-6, "a hit in the recovery is not blocked")
 	_until(b, "e", "idle")
 	t.ok(b.is_blocking(b.fighter("e")), "the held block takes hold once the recovery ends")

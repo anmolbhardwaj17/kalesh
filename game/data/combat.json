@@ -1,5 +1,5 @@
 {
-  "_doc": "Combat rules numbers (P2-1144, GAME.md 'Combat and on foot' and 'Shooting and aiming'). Read by game/combat/combat_core.gd (validate() names a bad row). P2-1145: a child is never damageable (the code, not this row, holds it) and a civilian never pays (pays rows on child or civilian are refused); civilianRepeatS is the gap after which a player's new hit on the same civilian is a new incident (one more crime event and line cue). Times in seconds carry an S suffix; move windows are in sim ticks (60 a second) so the animation task can retime them per move. Starting numbers, tuned in playtests.",
+  "_doc": "Combat rules numbers (P2-1144, GAME.md 'Combat and on foot' and 'Shooting and aiming'). Read by game/combat/combat_core.gd (validate() names a bad row). P2-1145: a child is never damageable (the code, not this row, holds it) and a civilian never pays (pays rows on child or civilian are refused); civilianRepeatS is the gap after which a player's new hit on the same civilian is a new incident (one more crime event and line cue). Times in seconds carry an S suffix; move windows are in sim ticks (60 a second) so the animation task can retime them per move. P2-1160: a fist move's contact (the tick of its clip where the striking hand is furthest forward, written by tools/characters/mixamo_build.mjs --combat) lays its active window round it (windup = contact - active / 2; its windup is then unused). Starting numbers, tuned in playtests.",
   "version": 1,
   "tickHz": 60,
   "bufferS": 0.2,
@@ -17,9 +17,9 @@
   "melee": {
     "fists": {
       "combo": [
-        { "id": "jab", "damage": 10, "windup": 7, "active": 4, "recovery": 14 },
-        { "id": "cross", "damage": 10, "windup": 7, "active": 4, "recovery": 14 },
-        { "id": "hook", "damage": 20, "windup": 12, "active": 5, "recovery": 22, "knockdown": true }
+        { "id": "jab", "damage": 10, "windup": 7, "active": 4, "recovery": 14, "contact": 16 },
+        { "id": "cross", "damage": 10, "windup": 7, "active": 4, "recovery": 14, "contact": 22 },
+        { "id": "hook", "damage": 20, "windup": 12, "active": 5, "recovery": 22, "knockdown": true, "contact": 20 }
       ]
     },
     "lathi": {
@@ -34,6 +34,12 @@
         { "id": "backswing", "damage": 25, "windup": 16, "active": 5, "recovery": 22 }
       ]
     }
+  },
+  "takedowns": {
+    "_doc": "P2-1160: one takedown per lead, written by tools/characters/mixamo_build.mjs --combat. move and victim are the action slot moves (characters/anim_actions.gd) the attacker and the victim play from the same tick; contact the tick the blow lands, ticks the attacker's length; markM how far in front of the attacker the victim stands, facing it (the striking limb's reach at contact plus half a chest, at least 0.6 m). game/combat/combat_moves.gd snaps a victim within 0.3 m of the mark onto it.",
+    "bittu": { "style": "brawler", "move": "takedown_bittu", "victim": "takedown_bittu_victim", "contact": 20, "ticks": 40, "markM": 0.6 },
+    "meera": { "style": "trained", "move": "takedown_meera", "victim": "takedown_meera_victim", "contact": 26, "ticks": 78, "markM": 1.48 },
+    "danny": { "style": "street", "move": "takedown_danny", "victim": "takedown_danny_victim", "contact": 86, "ticks": 113, "markM": 0.92 }
   },
   "pistol": {
     "rounds": 12,

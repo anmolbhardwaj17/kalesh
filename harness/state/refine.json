@@ -3560,6 +3560,54 @@
       "what": "sub-frames are blended in gamma space; blend in linear light so lamps, headlights and police lights streak as on film (left by P2-490; matters for the night teaser piece P2X-022)",
       "from": "P2-490",
       "state": "open"
+    },
+    {
+      "id": "R-282",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "combat anim",
+      "class": "",
+      "sev": "10m",
+      "where": "combo jab cross hook",
+      "what": "a press chained mid recovery slides the feet 5.1 to 6.0 cm in the 6 tick blend; each move alone is under 3 cm",
+      "from": "P2-1160",
+      "state": "open"
+    },
+    {
+      "id": "R-283",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "combat anim",
+      "class": "",
+      "sev": "10m",
+      "where": "takedowns",
+      "what": "stand-in single clips (asset request model_anim_takedown_pairs); the victim stands upright until 2 ticks before contact; reader doubt on close overlap in Bittu's clinch frames 2 to 4",
+      "from": "P2-1160",
+      "state": "open"
+    },
+    {
+      "id": "R-284",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "combat anim",
+      "class": "",
+      "sev": "10m",
+      "where": "bittu combo",
+      "what": "reader: the jab combo reads light, stiff upright stance with little weight shift; wants more body into the hook",
+      "from": "P2-1160",
+      "state": "open"
+    },
+    {
+      "id": "R-285",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "combat anim",
+      "class": "",
+      "sev": "3m",
+      "where": "dodge left",
+      "what": "the right dodge mirrored; no real left dodge clip and no shot read",
+      "from": "P2-1160",
+      "state": "open"
     }
   ],
   "notes": [
