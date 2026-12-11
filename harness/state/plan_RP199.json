@@ -1,0 +1,425 @@
+[
+  {
+    "phase": "P2X",
+    "priority": 3,
+    "kind": "feature",
+    "agent": "builder",
+    "type": "tooling",
+    "deps": [],
+    "title": "Cutroom package skeleton: config, adapter contract, schemas",
+    "desc": "Film lane task (lane reel, worktree .worktrees/reel). Parked in P2X until the owner OKs harness/design/VIDEO_ENGINE_PLAN.md; read that plan first, section 'One package, Kalesh as the first client'. Replan RP-199. Pillar: 2 Filmi, never cheap (one film toolset for marketing pieces, cutscene previs and mission intros). Create cutroom/ at the repo root as a self-contained node package: its own package.json, no import from harness/, game/ or tools/. bin/cutroom.mjs with `doctor` and --help. src/config.mjs loads a project config (cutroom.config.json: the adapter module, the style pack, the pieces folder, the output folder, the house rule files). src/adapter.mjs defines the contract every project implements, subjects(), scout(plan, shapes) and capture(plan, {level: previs or final, shape}), with a validator that names a missing method. JSON schemas with validators for the brief, the plan (a shot list; each shot has an adapter-owned capture block), the edit (an edit list: clips with source, in, out and cut type, text events; cuts are derived from the clips, never typed), the sound cue sheet, the look and the delivery list. A guard test fails on any project word or path in cutroom/ (kalesh, harness/, game/, godot, delhi; case ignored; cutroom/skills/vendor is skipped). Wire cutroom/**/*.test.mjs into vitest and the merge check area list. Files: the film lane edits only cutroom/, harness/film/, game/cine, game/data/cine, game/debug/reel_*.gd and the crew agent files; shared files (project.godot, scenarios.json, GAME_HOOKS.md, ARCHITECTURE.md, READ_MAP.md, package.json, the merge check area list) take small appends only; it never edits game/world, game/render, game/ai, game/vehicles, game/missions, game/ui or game/core/save.gd.",
+    "accept": [
+      "`node cutroom/bin/cutroom.mjs doctor --config <fixture config>` prints each config part as ok, and a wrong flag prints the usage and exits non-zero",
+      "The guard test finds 0 project words or paths in cutroom/ (count printed)",
+      "Each of the 6 schemas refuses a bad file with the field named (6 refusals, unit tests)"
+    ]
+  },
+  {
+    "phase": "P2X",
+    "priority": 3,
+    "kind": "feature",
+    "agent": "builder",
+    "type": "tooling",
+    "deps": [
+      "#1"
+    ],
+    "title": "Footage adapter: a folder of clips as plates, with the demo project",
+    "desc": "Film lane task (lane reel, worktree .worktrees/reel). Parked in P2X until the owner OKs harness/design/VIDEO_ENGINE_PLAN.md; read that plan first, section 'One package, Kalesh as the first client'. Replan RP-199. Pillar: 2 Filmi, never cheap (one film toolset for marketing pieces, cutscene previs and mission intros). The built-in adapter cutroom/adapters/footage, for projects with real footage and for every core test. subjects() comes from the clip names and an optional sidecar. scout() writes a shot log: a contact sheet per clip with timecodes, plus probe data (size, fps, length, motion energy per second). capture() returns the clips as plates with handles from their in and out points; at final level nothing is re-encoded. The demo project cutroom/fixtures/demo/: 6 generated clips of 3 s (ffmpeg test sources with clear motion and distinct colours, 540x960 and 960x540), a generated click track at 96 BPM and 3 generated cue sounds, all made by a script so no binary over 1 MB is committed. Core rule: nothing under cutroom/ may name this project or its paths (the guard test), and every core test runs on the demo project with no game. Files: the film lane edits only cutroom/, harness/film/, game/cine, game/data/cine, game/debug/reel_*.gd and the crew agent files; shared files (project.godot, scenarios.json, GAME_HOOKS.md, ARCHITECTURE.md, READ_MAP.md, package.json, the merge check area list) take small appends only; it never edits game/world, game/render, game/ai, game/vehicles, game/missions, game/ui or game/core/save.gd.",
+    "accept": [
+      "`cutroom scout` on the demo project writes the shot log sheet (under 1600 px, read) and its JSON for 6 clips",
+      "capture() returns a plates manifest whose frames, fps and length match ffprobe within 1 frame for all 6 clips (printed)",
+      "The adapter test file passes with no Godot binary on the PATH (the test clears it), in under 60 s"
+    ]
+  },
+  {
+    "phase": "P2X",
+    "priority": 3,
+    "kind": "feature",
+    "agent": "builder",
+    "type": "tooling",
+    "deps": [
+      "#1"
+    ],
+    "title": "Format presets as data rows, with the piece brief",
+    "desc": "Film lane task (lane reel, worktree .worktrees/reel). Parked in P2X until the owner OKs harness/design/VIDEO_ENGINE_PLAN.md; read that plan first, section 'Formats are rows, not pipelines'. Replan RP-199. Pillar: 2 Filmi, never cheap (one film toolset for marketing pieces, cutscene previs and mission intros). cutroom/formats/*.json, one row per format: shapes and sizes, fps, the length range, pacing (shot length range, the hook window), a structure template (acts as shares of the length), text limits, audio (loudness target, music policy), the delivery list (masters, cover, caption, sync note) and the stages that run. Rows: short_vertical, teaser_wide, build_story, gameplay_showcase, feature_spotlight, still, and trailer_wide, long_cut, cutscene_previs marked untested (a row is trusted only after one piece passed with it). short_vertical carries the numbers of harness/design/REELS.md \"What a reel is\" unchanged (1080x1920 plus a 1920x1080 cut, 12 to 30 s, 30 fps, the line by 0.5 s). brief.json per piece: subject, format id, mood, length, the hook, five candidate lines and the chosen one, the track id, allowed asset kinds, platforms; a value outside the format row is refused. `cutroom new <id> --format <row>` creates the tracked piece folder. Core rule: nothing under cutroom/ may name this project or its paths (the guard test), and every core test runs on the demo project with no game. Files: the film lane edits only cutroom/, harness/film/, game/cine, game/data/cine, game/debug/reel_*.gd and the crew agent files; shared files (project.godot, scenarios.json, GAME_HOOKS.md, ARCHITECTURE.md, READ_MAP.md, package.json, the merge check area list) take small appends only; it never edits game/world, game/render, game/ai, game/vehicles, game/missions, game/ui or game/core/save.gd.",
+    "accept": [
+      "9 format rows pass the schema, and a brief outside its format length or shape is refused with the field named (3 refusals, unit tests)",
+      "`cutroom new` with short_vertical and with still creates piece folders whose stage lists differ as the rows say (printed)",
+      "A new format added as one JSON file passes `cutroom new` with 0 code changes (a test adds a row in a scratch copy)"
+    ]
+  },
+  {
+    "phase": "P2X",
+    "priority": 3,
+    "kind": "feature",
+    "agent": "builder",
+    "type": "tooling",
+    "deps": [
+      "#2",
+      "#3"
+    ],
+    "title": "The piece board: stages, next step, role briefs",
+    "desc": "Film lane task (lane reel, worktree .worktrees/reel). Parked in P2X until the owner OKs harness/design/VIDEO_ENGINE_PLAN.md; read that plan first, section 'The workflow, from idea to your phone'. Replan RP-199. Pillar: 2 Filmi, never cheap (one film toolset for marketing pieces, cutscene previs and mission intros). cutroom/src/board.mjs with `cutroom status <piece>`, `cutroom next <piece>` and `cutroom brief <piece> --role <role>`. Stages come from the format row: treatment, scout, plan, previs, animatic, plates, edit, sound, finish, preflight, critic, fix, ready (or shelved). next prints exactly one thing: a command for the producer to run, or the role to spawn with its brief (the stage inputs, the one output file it must write, the house rule files from the config, the skills of the role). A stage advances only when its output file exists, validates and is newer than its inputs. A piece missing any stage output is labelled machinery test and cannot reach ready (reel audit R1: the designed process had never run). The board refuses a verdict file written at a maker stage. The fix stage runs once; a second critic fail prints SHELVED. Core rule: nothing under cutroom/ may name this project or its paths (the guard test), and every core test runs on the demo project with no game. Files: the film lane edits only cutroom/, harness/film/, game/cine, game/data/cine, game/debug/reel_*.gd and the crew agent files; shared files (project.godot, scenarios.json, GAME_HOOKS.md, ARCHITECTURE.md, READ_MAP.md, package.json, the merge check area list) take small appends only; it never edits game/world, game/render, game/ai, game/vehicles, game/missions, game/ui or game/core/save.gd.",
+    "accept": [
+      "On the demo project with scripted stage outputs, `cutroom next` walks treatment to ready in the order of the format row (the printed trace equals the row, test)",
+      "A missing, an invalid and a stale stage output each hold the board at that stage with the reason named (3 refusals), and a second critic fail prints SHELVED",
+      "`cutroom brief <piece> --role editor` lists its inputs, its output path, the house rule files and its skills in under 4 KB"
+    ]
+  },
+  {
+    "phase": "P2X",
+    "priority": 3,
+    "kind": "feature",
+    "agent": "builder",
+    "type": "tooling",
+    "deps": [],
+    "title": "Stand-in music by mood, with the owner's track folder",
+    "desc": "Film lane task (lane reel, worktree .worktrees/reel). Parked in P2X until the owner OKs harness/design/VIDEO_ENGINE_PLAN.md; read that plan first, section 'The workflow, from idea to your phone'. Replan RP-199. Pillar: 2 Filmi, never cheap (one film toolset for marketing pieces, cutscene previs and mission intros). harness/assets/music/<mood>/ (gitignored) with a README of the moods from harness/design/REELS.md \"Sound rules\": thriller score in the Mirzapur style, Delhi rap and desi hip-hop, Punjabi beat, Delhi pop, high-beat Bollywood, calm hip-hop; never qawwali or shehnai by default. 6 stand-in tracks, 2 each for thriller, hip-hop or Punjabi beat, and calm, from CC0, CC-BY or Pixabay Content License sources. Each has a sidecar JSON: source URL, licence, credit line, posting allowed yes or no. A request card (node harness/bin/assets.mjs) asks the owner for his own tracks per mood; it is never waited for. A piece cut to a stand-in is marked not for posting unless the sidecar allows it and the owner says so. Send no project or owner name to any outside service. Files: the film lane edits only cutroom/, harness/film/, game/cine, game/data/cine, game/debug/reel_*.gd and the crew agent files; shared files (project.godot, scenarios.json, GAME_HOOKS.md, ARCHITECTURE.md, READ_MAP.md, package.json, the merge check area list) take small appends only; it never edits game/world, game/render, game/ai, game/vehicles, game/missions, game/ui or game/core/save.gd.",
+    "accept": [
+      "6 tracks of at least 30 s, each with a sidecar; a schema test refuses a track with no licence line",
+      "The request card shows in `node harness/bin/assets.mjs list` and the README names the moods",
+      "Integrated loudness and length of each track are printed"
+    ]
+  },
+  {
+    "phase": "P2X",
+    "priority": 3,
+    "kind": "feature",
+    "agent": "builder",
+    "type": "tooling",
+    "deps": [
+      "#2"
+    ],
+    "title": "Assembly: a frame-exact conform of plates from the edit list",
+    "desc": "Film lane task (lane reel, worktree .worktrees/reel). Parked in P2X until the owner OKs harness/design/VIDEO_ENGINE_PLAN.md; read that plan first, section 'Verdict on what exists'. Replan RP-199. Pillar: 2 Filmi, never cheap (one film toolset for marketing pieces, cutscene previs and mission intros). cutroom/src/assemble.mjs with `cutroom assemble <piece> [--draft]`. Reads edit.json (clips with source plate, in, out and cut type hard, dissolve, dip or flash; image clips with a designed move; one video track and one overlay track), trims plates to mezzanine clips, joins them, burns the DRAFT stamp on drafts, and writes a visually lossless master and a small review proxy. Cuts are derived from the clips. ffmpeg only: no browser on the plate path. A playback rate under 1 is refused unless the style pack allows it (the Kalesh house rule: a slower shot is rendered slower in the game). Writes the frame strip sheet (10 fps per clip plus a frame each side of every cut). It replaces the plate path of harness/cine/compose.mjs, which the Kalesh capture adapter ticket retires. Core rule: nothing under cutroom/ may name this project or its paths (the guard test), and every core test runs on the demo project with no game. Files: the film lane edits only cutroom/, harness/film/, game/cine, game/data/cine, game/debug/reel_*.gd and the crew agent files; shared files (project.godot, scenarios.json, GAME_HOOKS.md, ARCHITECTURE.md, READ_MAP.md, package.json, the merge check area list) take small appends only; it never edits game/world, game/render, game/ai, game/vehicles, game/missions, game/ui or game/core/save.gd.",
+    "accept": [
+      "A 10 clip edit on the demo project renders with every cut on its planned frame, 0 frames off (measured from the distinct clip colours, printed)",
+      "0 repeated frames, the length equals the sum of the clips within 1 frame, and a draft render carries the stamp on 10 of 10 sampled frames",
+      "A 20 s 1080x1920 render takes under 60 s with the load printed, and starts no browser process"
+    ]
+  },
+  {
+    "phase": "P2X",
+    "priority": 3,
+    "kind": "feature",
+    "agent": "builder",
+    "type": "tooling",
+    "deps": [
+      "#6"
+    ],
+    "title": "Grade and film finish from a look file",
+    "desc": "Film lane task (lane reel, worktree .worktrees/reel). Parked in P2X until the owner OKs harness/design/VIDEO_ENGINE_PLAN.md; read that plan first, section 'The crew'. Replan RP-199. Pillar: 2 Filmi, never cheap (one film toolset for marketing pieces, cutscene previs and mission intros). cutroom/src/finish.mjs with `cutroom finish <piece>`. A look file (style pack data): exposure, contrast, saturation, temperature, tint, lift, gamma, gain, an optional 3D LUT, grain amount, vignette, letterbox ratio. grade.json per piece holds the chosen look and per-clip trims (the finisher writes them to match shots). Applied with ffmpeg on the conformed master. The LUT maths of harness/cine/grade.mjs moves here; its two LUTs (clean, crime) become Kalesh look files under harness/film/style/looks/. No look is a default (harness/design/REELS.md: no default format, mood or grade). Writes a before and after sheet per piece (6 frames, split screen) for the finisher and the critic. Core rule: nothing under cutroom/ may name this project or its paths (the guard test), and every core test runs on the demo project with no game. Files: the film lane edits only cutroom/, harness/film/, game/cine, game/data/cine, game/debug/reel_*.gd and the crew agent files; shared files (project.godot, scenarios.json, GAME_HOOKS.md, ARCHITECTURE.md, READ_MAP.md, package.json, the merge check area list) take small appends only; it never edits game/world, game/render, game/ai, game/vehicles, game/missions, game/ui or game/core/save.gd.",
+    "accept": [
+      "A look applied to the demo master changes a grey ramp by the set exposure and contrast within 2 of 255 on 5 patches (printed), and an unknown key is refused (test)",
+      "Letterbox 2.39 on a 1920x1080 master gives bars of 138 px within 1 px, and grain at 0 leaves frames identical (printed)",
+      "The before and after sheet is written under 1600 px and read"
+    ]
+  },
+  {
+    "phase": "P2X",
+    "priority": 3,
+    "kind": "feature",
+    "agent": "builder",
+    "type": "tooling",
+    "deps": [
+      "#6"
+    ],
+    "title": "Overlay renderer: text events and logo cards as clips with alpha",
+    "desc": "Film lane task (lane reel, worktree .worktrees/reel). Parked in P2X until the owner OKs harness/design/VIDEO_ENGINE_PLAN.md; read that plan first, section 'Verdict on what exists'. Replan RP-199. Pillar: 2 Filmi, never cheap (one film toolset for marketing pieces, cutscene previs and mission intros). cutroom/src/overlay.mjs renders the text events and image cards (a logo end card) of the edit list to clips with alpha, which the assembly composites over the plates. Every size, position, font and safe rectangle comes from the style pack (text styles per shape and platform; reveal whole or by a short fade). The HTML renderer sits behind one interface (frames with alpha out); the first backend is the Remotion composition trimmed to text and card layers (harness/motion/Reel.jsx and the textSystem of harness/bin/motion_lib.mjs are the source to port). The collage layer types (cutout, paper, tear, texture, flash) and keyed art are not ported: the owner rejected that look. Text that leaves its safe rectangle, crosses a cut or exceeds the style line limits is refused before the render. Writes a phone-size preview sheet (the frame at 390 px wide). Core rule: nothing under cutroom/ may name this project or its paths (the guard test), and every core test runs on the demo project with no game. Files: the film lane edits only cutroom/, harness/film/, game/cine, game/data/cine, game/debug/reel_*.gd and the crew agent files; shared files (project.godot, scenarios.json, GAME_HOOKS.md, ARCHITECTURE.md, READ_MAP.md, package.json, the merge check area list) take small appends only; it never edits game/world, game/render, game/ai, game/vehicles, game/missions, game/ui or game/core/save.gd.",
+    "accept": [
+      "On the demo project every text event lands inside its safe rectangle in both shapes (boxes printed), and 3 bad events (outside the safe area, across a cut, over the line limit) are refused with the event named",
+      "0 hard-coded font sizes or positions in the overlay code (grep count printed), and a second style pack changes the look with 0 code changes (test)",
+      "Outside the overlay alpha the composite leaves plate pixels unchanged (max difference under 1 of 255, printed), and the phone-size sheet is read"
+    ]
+  },
+  {
+    "phase": "P2X",
+    "priority": 3,
+    "kind": "feature",
+    "agent": "builder",
+    "type": "tooling",
+    "deps": [
+      "#1",
+      "#6",
+      "#8"
+    ],
+    "title": "Kalesh capture adapter: scout and plates behind the contract",
+    "desc": "Film lane task (lane reel, worktree .worktrees/reel). Parked in P2X until the owner OKs harness/design/VIDEO_ENGINE_PLAN.md; read that plan first, section 'One package, Kalesh as the first client'. Replan RP-199. Pillar: 2 Filmi, never cheap (one film toolset for marketing pieces, cutscene previs and mission intros). harness/film/adapter/ implements the cutroom contract for the Godot game, with harness/bin/film.mjs as the thin CLI (the config path harness/film/cutroom.config.json, the heavy lock, a pass-through to cutroom). Move the Godot side there with git mv and keep its tests: harness/cine/plates.mjs, scout.mjs, blur.mjs, blurcheck.mjs and harness/bin/reel_lib.mjs. harness/bin/reel.mjs, motion.mjs, motion_lib.mjs, harness/cine/compose.mjs and harness/motion go once nothing imports them (the assembly and overlay tickets replaced them). scout(): stills and numbers at every key in the shapes of the piece, as today. capture(level): previs is quarter size with no sub-frame blur; final is the 240 to 30 fps blur plate with the sound stem, plus 12 handle frames each side. One heavy lock hold per shot, released between shots, never two slots, and no capture while a window run holds the lock. Captures run from the lane worktree at a main commit, recorded in the plates manifest. Scope: golden corridor only (x 0.660 to 0.740 km, y 4.620 to 4.800 km; fixed views pd01_* in harness/data/zone_views.json). Files: the film lane edits only cutroom/, harness/film/, game/cine, game/data/cine, game/debug/reel_*.gd and the crew agent files; shared files (project.godot, scenarios.json, GAME_HOOKS.md, ARCHITECTURE.md, READ_MAP.md, package.json, the merge check area list) take small appends only; it never edits game/world, game/render, game/ai, game/vehicles, game/missions, game/ui or game/core/save.gd.",
+    "accept": [
+      "Through the contract, the scout of harness/fixtures/reel/scout_pd01.json reproduces its saved numbers (subject height within 2 points, 3 or more movers at pd01_market_fp_n), and the stills are read",
+      "A 5 s shot at pd01_stand: the previs plate costs under one eighth of the final plate render time (both printed with the load), and the final plate has 12 handle frames each side with 0 repeated frames",
+      "The lock log shows one acquire and release pair per shot, and grep finds 0 imports of harness/bin/reel.mjs, motion.mjs or harness/cine in the tree"
+    ]
+  },
+  {
+    "phase": "P2X",
+    "priority": 3,
+    "kind": "feature",
+    "agent": "builder",
+    "type": "tooling",
+    "deps": [
+      "#9"
+    ],
+    "title": "Satellite plate: a sharp aligned satellite image of a world rectangle",
+    "desc": "Film lane task (lane reel, worktree .worktrees/reel). Parked in P2X until the owner OKs harness/design/VIDEO_ENGINE_PLAN.md; read that plan first, section 'The first three pieces'. Replan RP-199. Pillar: 3 The city opens up (the pieces show the real city rebuilt). harness/film/adapter/satplate.mjs: for a world rectangle in km (the game projection, tools/geo/projection.ts) fetch Esri World Imagery tiles at zoom 19, or the best zoom that has them, mosaic and crop them to the rectangle, north up, and write a sidecar with the source, zoom and fetch date for the caption credits (owner 2026-11-15: real satellite may be used, credited in the caption). Output: a still plate at native size with its metres per pixel, usable as an image clip of the edit list, and the camera key (height, fov) at which the game top view matches it. First use: the golden corridor rectangle x 0.660 to 0.740 km, y 4.620 to 4.800 km plus 60 m around it. House rules (harness/design/REELS.md \"Shot rules\"): never shown above native size, at least 1080 px wide for the shown area, aligned with the game view for top views. Send no project or owner name to the tile service. Files: the film lane edits only cutroom/, harness/film/, game/cine, game/data/cine, game/debug/reel_*.gd and the crew agent files; shared files (project.godot, scenarios.json, GAME_HOOKS.md, ARCHITECTURE.md, READ_MAP.md, package.json, the merge check area list) take small appends only; it never edits game/world, game/render, game/ai, game/vehicles, game/missions, game/ui or game/core/save.gd.",
+    "accept": [
+      "The corridor plate is at least 1080 px wide for the shown area at native size (pixels and metres per pixel printed)",
+      "Laid over the game top view from the matching camera key, 3 marked road corners align within 2 percent of the frame width (offsets printed; the overlay sheet is read)",
+      "The sidecar names the source, the zoom and the fetch date"
+    ]
+  },
+  {
+    "phase": "P2X",
+    "priority": 3,
+    "kind": "feature",
+    "agent": "planner",
+    "type": "planner",
+    "deps": [
+      "#1"
+    ],
+    "title": "House skills, picture side: structure, beat sync, vertical hooks",
+    "desc": "Film lane task (lane reel, worktree .worktrees/reel). Parked in P2X until the owner OKs harness/design/VIDEO_ENGINE_PLAN.md; read that plan first, section 'Skills'. Replan RP-199. Pillar: 2 Filmi, never cheap (one film toolset for marketing pieces, cutscene previs and mission intros). Three short skills in cutroom/skills/<name>/SKILL.md, each under 6 KB, written for this pipeline with numbers a maker can act on, each with a sources section and 3 eval cases (an example and the verdict the rule gives). trailer-structure: the cold open, the line of rising action, the stopdown before the drop, the button, and a timed template per format row (15 s, 30 s, 60 to 90 s). Sources: the Derek Lieu posts listed in the plan, and game-trailer-production of calesthio/generative-media-skills (MIT). beat-sync: cut to the fitted grid and not to a tempo guess, keep the 2 or 3 biggest picture hits for the strongest beats and the drop, picture leads the transient by 0 to 2 frames, re-measure after the render. Sources: video-shotcraft music-beat-sync (Apache-2.0), editing-montage (MIT). vertical-hooks: frame 0 is the hook, motion in the first half second, the line by the format hook time, loop endings, safe zones read from data and never from memory. Sources: hyperframes references/types/vertical.md (Apache-2.0), social-short-production (MIT). Paraphrase and credit; never copy text from a page with no licence. Each skill says: where a house rule file of the project is stricter, the house rule wins. Core rule: nothing under cutroom/ may name this project or its paths (the guard test), and every core test runs on the demo project with no game. Files: the film lane edits only cutroom/, harness/film/, game/cine, game/data/cine, game/debug/reel_*.gd and the crew agent files; shared files (project.godot, scenarios.json, GAME_HOOKS.md, ARCHITECTURE.md, READ_MAP.md, package.json, the merge check area list) take small appends only; it never edits game/world, game/render, game/ai, game/vehicles, game/missions, game/ui or game/core/save.gd.",
+    "accept": [
+      "3 SKILL.md files, each under 6 KB with a sources section and 3 eval cases (sizes printed), and the guard test finds 0 project words in them",
+      "A fresh reader agent given only one skill and one of its eval cases reaches the stated verdict, 3 of 3 (the reader answers are in the report)"
+    ]
+  },
+  {
+    "phase": "P2X",
+    "priority": 3,
+    "kind": "feature",
+    "agent": "planner",
+    "type": "planner",
+    "deps": [
+      "#1"
+    ],
+    "title": "House skills, finish side: sound pass, grade for game footage, titles",
+    "desc": "Film lane task (lane reel, worktree .worktrees/reel). Parked in P2X until the owner OKs harness/design/VIDEO_ENGINE_PLAN.md; read that plan first, section 'Skills'. Replan RP-199. Pillar: 2 Filmi, never cheap (one film toolset for marketing pieces, cutscene previs and mission intros). Three short skills in cutroom/skills/<name>/SKILL.md, each under 6 KB, with a sources section and 3 eval cases. sound-pass: the cue vocabulary (hit, whoosh, riser, sub drop, bed, pass-by, the one silence), one riser into one impact per short piece, hits 3 to 6 dB over the bed, rotate two or three takes of a repeated cue, tie whooshes to camera speed, picture leads sound by 0 to 2 frames, the loudness target from the format row. Sources: the two Derek Lieu posts on trailer sound, hyperframes references/sound.md (Apache-2.0), sound-design-foley (MIT). grade-game-footage: one look per piece, match shots before styling, protect skin and sky, grain and letterbox as the finish, judge only on rendered frames. Source: color-grading-finishing (MIT). titles: text appears whole, holds 0.5 s plus 0.3 s a word, title height 4 to 9 percent of the frame height, checked on a phone-size sheet. Sources: hyperframes references/motion.md, title-kinetic-typography (MIT). Paraphrase and credit. Each skill says: where a house rule file of the project is stricter, the house rule wins. Core rule: nothing under cutroom/ may name this project or its paths (the guard test), and every core test runs on the demo project with no game. Files: the film lane edits only cutroom/, harness/film/, game/cine, game/data/cine, game/debug/reel_*.gd and the crew agent files; shared files (project.godot, scenarios.json, GAME_HOOKS.md, ARCHITECTURE.md, READ_MAP.md, package.json, the merge check area list) take small appends only; it never edits game/world, game/render, game/ai, game/vehicles, game/missions, game/ui or game/core/save.gd.",
+    "accept": [
+      "3 SKILL.md files, each under 6 KB with a sources section and 3 eval cases (sizes printed), and the guard test finds 0 project words in them",
+      "A fresh reader agent given only one skill and one of its eval cases reaches the stated verdict, 3 of 3 (the reader answers are in the report)"
+    ]
+  },
+  {
+    "phase": "P2X",
+    "priority": 3,
+    "kind": "feature",
+    "agent": "planner",
+    "type": "planner",
+    "deps": [
+      "#4"
+    ],
+    "title": "Crew agent files: showrunner, DP, editor, sound designer, finisher",
+    "desc": "Film lane task (lane reel, worktree .worktrees/reel). Parked in P2X until the owner OKs harness/design/VIDEO_ENGINE_PLAN.md; read that plan first, section 'The crew'. Replan RP-199. Pillar: 2 Filmi, never cheap (one film toolset for marketing pieces, cutscene previs and mission intros). cutroom/agents/showrunner.md, dp.md, editor.md, sound.md and finisher.md: five maker files, project-agnostic (the guard test covers them), model opus. Each states its stage, its inputs, the one output file, the skills it loads (the frontmatter skills list), what it never does, and its self-check (a maker check is never a verdict; only the preflight, the critic and the owner pass a piece). The table in the plan section is the source: the showrunner writes the treatment (the idea in one sentence, the hook, the structure laid on the sections of the track, what lands on the drop, five candidate lines) and later the fix list from the critic notes; the DP writes the shot plan from scout stills and numbers and never from coordinates alone; the editor cuts the animatic on previs plates, then the cut on the beat map, picture only; the sound designer writes the cue sheet from the cut, the beat map and the listen sheet; the finisher sets the look, the per-clip trims, the titles, the end card and the delivery. A sync script (cutroom/bin/sync-agents.mjs) copies them to .claude/agents/cutroom-<role>.md under a generated header. In the same change .claude/agents/director.md and editor.md are removed and their Kalesh lines (the respect rule of GAME.md, no real brand logos, harness/design/REELS.md as the house rulebook, plain English with no em dashes) go to harness/film/PROJECT_NOTES.md, which the Kalesh config lists as a house rule file. Files: the film lane edits only cutroom/, harness/film/, game/cine, game/data/cine, game/debug/reel_*.gd and the crew agent files; shared files (project.godot, scenarios.json, GAME_HOOKS.md, ARCHITECTURE.md, READ_MAP.md, package.json, the merge check area list) take small appends only; it never edits game/world, game/render, game/ai, game/vehicles, game/missions, game/ui or game/core/save.gd.",
+    "accept": [
+      "5 files exist, each with stage, inputs, output, skills, never and self-check headings (a test checks the headings), and the guard test finds 0 project words in them",
+      "The sync test shows .claude/agents/cutroom-*.md equal to the package files below the header; director.md and editor.md are gone and each of their Kalesh lines is listed with its new place in PROJECT_NOTES.md",
+      "`cutroom brief` for each of the 5 roles names an agent file that exists (test)"
+    ]
+  },
+  {
+    "phase": "P2X",
+    "priority": 3,
+    "kind": "feature",
+    "agent": "cutroom-showrunner",
+    "type": "reel",
+    "deps": [
+      "#4",
+      "#7",
+      "#9",
+      "#10",
+      "#11",
+      "#12",
+      "#13",
+      "P2-492",
+      "P2-493",
+      "P2-494"
+    ],
+    "title": "Piece 1, draft: satellite to street in one move (short_vertical)",
+    "desc": "Film lane task (lane reel, worktree .worktrees/reel). Parked in P2X until the owner OKs harness/design/VIDEO_ENGINE_PLAN.md; read that plan first, section 'The first three pieces'. Replan RP-199. Pillar: 3 The city opens up (the pieces show the real city rebuilt). Production ticket, run by the producer loop, not by a builder: the orchestrator runs `node harness/bin/film.mjs next <piece>` and spawns the role it prints (cutroom-showrunner, cutroom-dp, cutroom-editor, cutroom-sound, cutroom-finisher, cutroom-critic) with the brief it prints, or runs the capture command it prints, and repeats. Makers never score; the producer never creates or judges. This ticket runs the board to the end of the finish stage. Format short_vertical, 13 to 15 s, golden hour, one continuous move. It opens on the sharp satellite plate of the Red Fort crossing with the hook line on screen by 0.5 s. At the matching camera key (about 100 m up, where the street fills the vertical frame) the satellite becomes the game. The camera falls to Netaji Subhash Marg and runs low into the market side with its traffic and people. The fall is timed to the track so the street arrives on the drop, and the sound of the market leads the picture by about half a second (a J cut). It ends on the wordmark end card. Once in the game the frame stays inside the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km; fixed views pd01_* in harness/data/zone_views.json), views pd01_top, pd01_stand and pd01_market_fp_n, so no blockout ground shows. Track: a stand-in from harness/assets/music until the owner gives his (the piece is then marked not for posting). The line is written like a film title, 1 to 5 words, never \"I built\" or \"my game\" (harness/design/REELS.md \"Text rules\"). The draft stays stamped DRAFT and goes to nobody: the checks and the critic are built next and are calibrated on it.",
+    "accept": [
+      "The piece folder holds every stage output up to finish (brief, treatment, scout with stills, plan, animatic, plates manifest, edit, sound, grade), and the draft frame strip, timeline view and listen sheet are read (paths in the report)",
+      "Scout numbers on every game key: subject 30 to 55 percent of frame height, world edge and blockout false (table printed), and the satellite match within 2 percent of the frame width",
+      "One take: 0 cuts between the satellite and the end card, length 12 to 15 s, the hook line on screen by 0.5 s, the street arrives within 1 frame of the drop (printed)"
+    ]
+  },
+  {
+    "phase": "P2X",
+    "priority": 3,
+    "kind": "feature",
+    "agent": "cutroom-showrunner",
+    "type": "reel",
+    "deps": [
+      "#14",
+      "P2-500"
+    ],
+    "title": "Piece 1 to the owner: the fix round, release, his words recorded",
+    "desc": "Film lane task (lane reel, worktree .worktrees/reel). Parked in P2X until the owner OKs harness/design/VIDEO_ENGINE_PLAN.md; read that plan first, section 'The workflow, from idea to your phone'. Replan RP-199. Pillar: 3 The city opens up (the pieces show the real city rebuilt). Production ticket, run by the producer loop, not by a builder: the orchestrator runs `node harness/bin/film.mjs next <piece>` and spawns the role it prints (cutroom-showrunner, cutroom-dp, cutroom-editor, cutroom-sound, cutroom-finisher, cutroom-critic) with the brief it prints, or runs the capture command it prints, and repeats. Makers never score; the producer never creates or judges. This ticket runs the board from the preflight stage to ready. The showrunner reads the preflight and critic results on the piece 1 draft and writes the fix list; the makers it names run once, with pickup plates only where a note needs one; the preflight and the critic run again; then `film.mjs release`. A second critic fail shelves the piece and fails this ticket. Scope: golden corridor only (x 0.660 to 0.740 km, y 4.620 to 4.800 km; fixed views pd01_* in harness/data/zone_views.json). The owner track and line replace the stand-ins when he gives them. His words are recorded verbatim with `film.mjs verdict` and become a replaced line in harness/design/REELS.md and a calibration case. Nothing waits for his answer.",
+    "accept": [
+      "The preflight and the critic pass, and both reports are newer than the render (paths in the report)",
+      "The ready folder holds the 9:16 master, the 16:9 cut, the cover, the caption with credits and the sync note, and the notice gives the options (post as is, swap the line, swap the track) and the default (wait for his track before posting)",
+      "The owner words are recorded verbatim when they come, and no other task waits for them"
+    ]
+  },
+  {
+    "phase": "P2X",
+    "priority": 3,
+    "kind": "feature",
+    "agent": "cutroom-showrunner",
+    "type": "reel",
+    "deps": [
+      "#15",
+      "P2-502"
+    ],
+    "title": "Piece 2: a build story, one street through its history (build_story)",
+    "desc": "Film lane task (lane reel, worktree .worktrees/reel). Parked in P2X until the owner OKs harness/design/VIDEO_ENGINE_PLAN.md; read that plan first, section 'The first three pieces'. Replan RP-199. Pillar: 3 The city opens up (the pieces show the real city rebuilt). Production ticket, run by the producer loop, not by a builder: the orchestrator runs `node harness/bin/film.mjs next <piece>` and spawns the role it prints (cutroom-showrunner, cutroom-dp, cutroom-editor, cutroom-sound, cutroom-finisher, cutroom-critic) with the brief it prints, or runs the capture command it prints, and repeats. Makers never score; the producer never creates or judges. Format build_story, vertical, 30 to 40 s, bright day, a calm hip-hop stand-in. The idea: the same camera move down the golden street, rendered in 4 or 5 old builds and in today's (the old-build path of the plate renderer: the identical camera path in an older commit, from the play copies in harness/reports/play or a checkout by sha), cut on the beat so the street fills in. Order: today's best shot first (the owner's process format), the satellite plate, the grey blockout from the air shown honestly as work in progress, the measured road drawing itself on, the first buildings, the shop fronts, the people and traffic, and today again at golden hour. Text: at most 3 short lines in the owner's register, never \"I built\" or \"my game\". This is a map and build story, so blockout may show where it is the subject (harness/design/REELS.md \"Shot rules\"). Before and after pieces stay at most one in four.",
+    "accept": [
+      "Every stage output is saved in the piece folder; the preflight and the critic pass (reports newer than the render)",
+      "4 or more builds on one camera path: the end frame of the path aligns across builds within 2 percent of the frame width at 3 marked points (printed), and every still or drawing is at native size or better",
+      "The masters, the cover and the caption with credits are in the ready folder with the notice; the owner words are recorded when they come"
+    ]
+  },
+  {
+    "phase": "P2X",
+    "priority": 3,
+    "kind": "feature",
+    "agent": "builder",
+    "type": "tooling",
+    "deps": [
+      "#1"
+    ],
+    "title": "Public skills, vendored after a safety read",
+    "desc": "Film lane task (lane reel, worktree .worktrees/reel). Parked in P2X until the owner OKs harness/design/VIDEO_ENGINE_PLAN.md; read that plan first, section 'Skills'. Replan RP-199. Pillar: 2 Filmi, never cheap (one film toolset for marketing pieces, cutscene previs and mission intros). Read every file of these skills before copying any of them. From calesthio/generative-media-skills (MIT): cinematic-shot-direction, storyboard-previsualization, editing-montage, color-grading-finishing and lighting-direction (already at user level on this machine), plus game-trailer-production, social-short-production, sound-design-foley and title-kinetic-typography. Safety read: no network call, no shell beyond its stdlib helper scripts, no instruction that widens an agent's permissions or settings, no telemetry; a skill that fails is left out and listed with the reason. Copies go to cutroom/skills/vendor/<name>/ with the licence file, and cutroom/skills/vendor/LOCK.json holds the source, the commit and a sha256 per skill. The crew files name which role loads which. Left out by decision, named in the package README: remotion-dev/skills (no licence file; one line tells a user how to add it), hyperframes (a usage beacon), ffmpeg-skill (own ffmpeg code here; doubtful provenance), OpenMontage (AGPL). Install nothing outside the repo. Files: the film lane edits only cutroom/, harness/film/, game/cine, game/data/cine, game/debug/reel_*.gd and the crew agent files; shared files (project.godot, scenarios.json, GAME_HOOKS.md, ARCHITECTURE.md, READ_MAP.md, package.json, the merge check area list) take small appends only; it never edits game/world, game/render, game/ai, game/vehicles, game/missions, game/ui or game/core/save.gd.",
+    "accept": [
+      "9 skills vendored or listed as left out with the reason; LOCK.json has the source, commit and sha256 of each (a test recomputes the hashes)",
+      "The safety read table (skill, files read, network, shell, findings) is in the report with 0 open findings on a vendored skill",
+      "The licence text and a credits line for each source are in cutroom/skills/vendor/"
+    ]
+  },
+  {
+    "phase": "P2X",
+    "priority": 3,
+    "kind": "feature",
+    "agent": "builder",
+    "type": "tooling",
+    "deps": [
+      "#13",
+      "#17",
+      "P2-499"
+    ],
+    "title": "Install: crew and skills into any project, with the plugin manifest",
+    "desc": "Film lane task (lane reel, worktree .worktrees/reel). Parked in P2X until the owner OKs harness/design/VIDEO_ENGINE_PLAN.md; read that plan first, section 'One package, Kalesh as the first client'. Replan RP-199. Pillar: 2 Filmi, never cheap (one film toolset for marketing pieces, cutscene previs and mission intros). `cutroom install --project <dir>` copies the agent files to <dir>/.claude/agents/cutroom-<role>.md and the skills to <dir>/.claude/skills/cutroom-<name>/, writes a starter cutroom.config.json for the footage adapter and prints the next command. cutroom/.claude-plugin/plugin.json (name cutroom) and marketplace.json (name, owner.name, a plugins entry with source ./), so the same folder installs as a Claude Code plugin once it has its own repo (`claude plugin marketplace add <owner>/<repo>`, then `claude plugin install cutroom@<marketplace> --scope project`); bin/ holds the cutroom command for the plugin PATH. cutroom/README.md: the two install routes, the adapter contract and how to write an adapter, the format rows, the Remotion licence note (free for individuals and companies of up to 3 people, paid above that) and how to swap the overlay backend. This ticket changes no settings file of this repo. Core rule: nothing under cutroom/ may name this project or its paths (the guard test), and every core test runs on the demo project with no game. Files: the film lane edits only cutroom/, harness/film/, game/cine, game/data/cine, game/debug/reel_*.gd and the crew agent files; shared files (project.godot, scenarios.json, GAME_HOOKS.md, ARCHITECTURE.md, READ_MAP.md, package.json, the merge check area list) take small appends only; it never edits game/world, game/render, game/ai, game/vehicles, game/missions, game/ui or game/core/save.gd.",
+    "accept": [
+      "Install into a scratch folder gives the 6 agents and every skill, and `cutroom doctor` passes there with the footage adapter (test)",
+      "plugin.json and marketplace.json pass a schema test on the documented fields (name; owner.name; plugins with name and source)",
+      "The README quick start, run line by line in the scratch folder, ends with a rendered demo cut (the commands and the output path are in the report)"
+    ]
+  },
+  {
+    "phase": "P2X",
+    "priority": 3,
+    "kind": "feature",
+    "agent": "builder",
+    "type": "tooling",
+    "deps": [
+      "#18",
+      "P2-500"
+    ],
+    "title": "Lift test: the package alone makes a cut from footage",
+    "desc": "Film lane task (lane reel, worktree .worktrees/reel). Parked in P2X until the owner OKs harness/design/VIDEO_ENGINE_PLAN.md; read that plan first, section 'One package, Kalesh as the first client'. Replan RP-199. Pillar: 2 Filmi, never cheap (one film toolset for marketing pieces, cutscene previs and mission intros). The reuse proof, on its hardest case. Copy cutroom/ alone into a scratch folder outside the repo tree, install its own dependencies there, and with the footage adapter on a folder of 10 short real clips (old Kalesh plates exported as plain mp4 files count as plain footage) run the whole board with scripted stage files to a released 15 s vertical cut and a wide cut. Nothing of this repo is on the path. Keep it as `npm run lift` in the package and list it for the window run. Write cutroom/docs/SPLIT.md: the one command that lifts the folder into its own repo with history (git subtree split --prefix=cutroom), for the owner to run when he creates the repo. The lane never creates a remote. Files: the film lane edits only cutroom/, harness/film/, game/cine, game/data/cine, game/debug/reel_*.gd and the crew agent files; shared files (project.godot, scenarios.json, GAME_HOOKS.md, ARCHITECTURE.md, READ_MAP.md, package.json, the merge check area list) take small appends only; it never edits game/world, game/render, game/ai, game/vehicles, game/missions, game/ui or game/core/save.gd.",
+    "accept": [
+      "In the scratch copy the package tests pass and `cutroom` runs from brief to release with 0 files opened from this repo (the run prints the paths it opened)",
+      "The 15 s vertical and the wide master pass both preflights (printed)",
+      "The guard test finds 0 project words in cutroom/ outside skills/vendor (count printed)"
+    ]
+  },
+  {
+    "phase": "P2X",
+    "priority": 3,
+    "kind": "feature",
+    "agent": "builder",
+    "type": "system",
+    "deps": [
+      "#9"
+    ],
+    "title": "In-engine slow motion: a shot's sim rate, with ramps",
+    "desc": "Film lane task (lane reel, worktree .worktrees/reel). Parked in P2X until the owner OKs harness/design/VIDEO_ENGINE_PLAN.md; read that plan first, section 'Verdict on what exists'. Replan RP-199. Pillar: 2 Filmi, never cheap (one film toolset for marketing pieces, cutscene previs and mission intros). The game/cine shot schema gains sim_rate keys along a shot (1 is real time, 0.25 is quarter speed), and the plate renderer drives SimClock (game/core/sim_clock.gd; set_rate exists for the sub-frame render) so the world itself runs slower while the camera path keeps its own timing: true slow motion with a fresh image on every frame. House rule (harness/design/REELS.md): no playback under 1x; a slower shot is rendered slower in the game. A ramp eases between rates and can be pinned to a time, so the editor lands it on a beat. The sound stem of a slowed span is muted and listed for the sound designer to cover. The film lane does not edit game/core beyond a small append if set_rate needs a getter; anything larger is a ticket for the world lane. Scope: golden corridor only (x 0.660 to 0.740 km, y 4.620 to 4.800 km; fixed views pd01_* in harness/data/zone_views.json). Files: the film lane edits only cutroom/, harness/film/, game/cine, game/data/cine, game/debug/reel_*.gd and the crew agent files; shared files (project.godot, scenarios.json, GAME_HOOKS.md, ARCHITECTURE.md, READ_MAP.md, package.json, the merge check area list) take small appends only; it never edits game/world, game/render, game/ai, game/vehicles, game/missions, game/ui or game/core/save.gd.",
+    "accept": [
+      "A 2 s shot at rate 0.25 at pd01_market_fp_n has 0 repeated frames, and a tracked vehicle travels one quarter of its real-time distance within 5 percent (printed)",
+      "A ramp from 1 to 0.25 pinned to 1.0 s reaches 0.25 within 1 frame of that time (printed), and the frame strip is read",
+      "Unit tests (gd) cover the rate keys and the validator"
+    ]
+  },
+  {
+    "phase": "P2X",
+    "priority": 3,
+    "kind": "feature",
+    "agent": "builder",
+    "type": "system",
+    "deps": [
+      "#9",
+      "P2-504"
+    ],
+    "title": "Play capture: film a play script with a cine camera or the play camera",
+    "desc": "Film lane task (lane reel, worktree .worktrees/reel). Parked in P2X until the owner OKs harness/design/VIDEO_ENGINE_PLAN.md; read that plan first, section 'Verdict on what exists'. Replan RP-199. Pillar: 1 Three lives, one city; 2 Filmi, never cheap (one film toolset for marketing pieces, cutscene previs and mission intros). The Kalesh adapter capture gains the shot kind play: a play script (the milestone scripts in harness/verify/milestones drive the game with real inputs only) runs under the plate renderer's fixed step and is filmed either by a cine camera (follow mode, HUD hidden) or by the game's own play camera with the HUD on (for the gameplay_showcase and feature_spotlight formats). The script waits read sim time, never wall time, so a 240 fps render plays the same run as real time. Hardest case first: 10 s of the M02 police jeep chase. The film lane never edits game/missions, game/ui/hud or the M01 and M02 play scripts: it wraps them, and a hook it lacks is a ticket for the gameplay lane. If the chase cannot be made to repeat, record the inputs of one real-time run and replay them under the fixed step. Files: the film lane edits only cutroom/, harness/film/, game/cine, game/data/cine, game/debug/reel_*.gd and the crew agent files; shared files (project.godot, scenarios.json, GAME_HOOKS.md, ARCHITECTURE.md, READ_MAP.md, package.json, the merge check area list) take small appends only; it never edits game/world, game/render, game/ai, game/vehicles, game/missions, game/ui or game/core/save.gd.",
+    "accept": [
+      "10 s of the M02 chase filmed by a follow camera: the jeep and the player vehicle are both in frame on every frame (framing probe numbers printed), 0 repeated frames, HUD hidden",
+      "The same span rendered twice gives the same vehicle positions within 0.5 m at 3 marked times (printed)",
+      "5 s of M01 filmed by the play camera shows the HUD (frame read), and the game logs no console error"
+    ]
+  },
+  {
+    "phase": "P2X",
+    "priority": 3,
+    "kind": "feature",
+    "agent": "cutroom-showrunner",
+    "type": "reel",
+    "deps": [
+      "#15",
+      "#20",
+      "#21",
+      "P2-502"
+    ],
+    "title": "Piece 3: a wide teaser beat, the night shift (teaser_wide)",
+    "desc": "Film lane task (lane reel, worktree .worktrees/reel). Parked in P2X until the owner OKs harness/design/VIDEO_ENGINE_PLAN.md; read that plan first, section 'The first three pieces'. Replan RP-199. Pillar: 1 Three lives, one city; 2 Filmi, never cheap. Production ticket, run by the producer loop, not by a builder: the orchestrator runs `node harness/bin/film.mjs next <piece>` and spawns the role it prints (cutroom-showrunner, cutroom-dp, cutroom-editor, cutroom-sound, cutroom-finisher, cutroom-critic) with the brief it prints, or runs the capture command it prints, and repeats. Makers never score; the producer never creates or judges. Format teaser_wide, 20 to 30 s, 1920x1080 with a 2.39 letterbox, night, the dark story look (allowed for story and teaser pieces: harness/design/REELS.md \"Formats and moods\"). The idea: one night of the auto driver's life, told in pictures. A quiet open at the lit auto stand; the meter goes down and the fare gets in (M01); the street at night from the moving auto; the dark car appears on the tail; one beat of silence; on the drop the police jeep lights and the chase (M02), with one true slow motion moment rendered in the game; a smash to black; the wordmark. In-game characters only; no poster art over footage. A thriller stand-in track until the owner gives his. This is a teaser beat, not the launch teaser, which stays the owner's own call (owner 2026-12-02: \"teaser when i want I'll run another agent for it\"). Places: the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km) and the M01 and M02 routes as their play scripts drive them; a shot that shows blockout is cut or reframed. If play capture is not usable, the piece falls back to camera-only shots of the same places and still ships.",
+    "accept": [
+      "Every stage output is saved in the piece folder; the preflight and the critic pass (reports newer than the render)",
+      "From the edit: 8 or more shots of 3 or more sizes, 80 percent or more of cuts within 1 frame of a beat, the chase lands within 1 frame of the drop, one slow motion shot rendered in the game (printed)",
+      "The 16:9 master, its vertical cut, the cover and the caption are in the ready folder with the notice; the owner words are recorded when they come"
+    ]
+  },
+  {
+    "phase": "P2X",
+    "priority": 4,
+    "kind": "feature",
+    "agent": "planner",
+    "type": "planner",
+    "deps": [
+      "#15"
+    ],
+    "title": "Rulebook split: craft to the package skills, house rules stay in REELS.md",
+    "desc": "Film lane task (lane reel, worktree .worktrees/reel). Parked in P2X until the owner OKs harness/design/VIDEO_ENGINE_PLAN.md; read that plan first, section 'One package, Kalesh as the first client'. Replan RP-199. Pillar: 2 Filmi, never cheap (one film toolset for marketing pieces, cutscene previs and mission intros). After piece 1 is released. harness/design/REELS.md keeps only the Kalesh house rules, for every format: the owner's never list, the voice, the text styles and words, the music moods, the moods and variety rules, the wordmark, the places. The project-agnostic craft in it (the shot vocabulary, the lens table, the cut list, the generic shot and edit rules) moves to the cutroom skills, and every moved line is listed with where it lives now. The sections Roles, The ten steps, The shot file and Module boundary are rewritten to what the lane built (the crew, the board stages, the schemas, cutroom plus harness/film). Every reel row of harness/data/rules.json is re-pointed or re-anchored (node harness/bin/rules.mjs relink, validate), and the rl_* lines of harness/data/brief_digest.json follow. A changed owner rule quotes the owner words it follows.",
+    "accept": [
+      "Every rule moved, merged or removed is listed with where it lives now, and no owner rule is lost (the list is in the report)",
+      "`node harness/bin/rules.mjs validate` passes and 0 reel rule rows point at a removed line or a skipped task (counts before and after)",
+      "A grep for the old step and tool names (reel.mjs, motion.mjs, harness/cine, ten steps) in REELS.md and .claude/agents finds 0 live lines (count printed)"
+    ]
+  },
+  {
+    "phase": "P2X",
+    "priority": 5,
+    "kind": "feature",
+    "agent": "builder",
+    "type": "tooling",
+    "deps": [
+      "#6"
+    ],
+    "title": "Edit list export for DaVinci Resolve (FCPXML)",
+    "desc": "Film lane task (lane reel, worktree .worktrees/reel). Parked in P2X until the owner OKs harness/design/VIDEO_ENGINE_PLAN.md; read that plan first, section 'One package, Kalesh as the first client'. Replan RP-199. Pillar: 2 Filmi, never cheap (one film toolset for marketing pieces, cutscene previs and mission intros). Stretch. `cutroom export-timeline <piece> --format fcpxml` writes the conformed edit as an FCPXML 1.9 timeline (clips with in and out, cuts, audio tracks, markers on the beats) that DaVinci Resolve imports, for hand finishing of a hero piece. The Resolve bridge on the owner's machine can then grade and render with him present (it asks before any render). The unattended path stays ffmpeg and never needs Resolve. Opening the file in Resolve is the owner's try, never a check of this ticket. Core rule: nothing under cutroom/ may name this project or its paths (the guard test), and every core test runs on the demo project with no game. Files: the film lane edits only cutroom/, harness/film/, game/cine, game/data/cine, game/debug/reel_*.gd and the crew agent files; shared files (project.godot, scenarios.json, GAME_HOOKS.md, ARCHITECTURE.md, READ_MAP.md, package.json, the merge check area list) take small appends only; it never edits game/world, game/render, game/ai, game/vehicles, game/missions, game/ui or game/core/save.gd.",
+    "accept": [
+      "The demo piece exports an FCPXML that validates against the 1.9 DTD and round-trips through the package parser with every clip in and out equal (test)",
+      "Beat markers land on the frames of the beat map (printed)",
+      "The package docs name the 4 steps to open it in Resolve"
+    ]
+  }
+]
