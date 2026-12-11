@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-11T00:52:35.173Z",
+  "updated": "2026-12-11T00:53:19.873Z",
   "phases": [
     {
       "id": "P0",
@@ -40625,8 +40625,8 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "todo",
-      "attempts": 2,
+      "status": "doing",
+      "attempts": 3,
       "notes": [
         "attempt 1 failed: Attempt 1: made site passes (5 of 5 pairs, ceiling 20.0 a minute) and the frame grants 22.8 a minute (bar 14.6), but the frame stands a bus 21.5 s (bar 20) and the longest grant wait is 36.2 s (bar 30). Per numbers: the downstream junction f:jf4853 backs up into f:s1887, and order waits inside the cluster sit behind a run whose leader is still on its path (body 110 refused L by 115). WIP on branch task/P2-1138-frame-junction-capacity. Exit-queue rule has no own unit test; junction suite now about 250 s.",
         "attempt 2 failed: Attempt 2: the frame cluster is over capacity, not misordered: 24 to 27 asks against 19 to 23 grants a minute, each approach lane sending one body at a time from a standstill. f:jf4853 is not a ledger fault and not saturated (grant wait 6.6 to 25.9 s in a soak). The own-leader order rule was built and dropped (broke the platoon test, frame no better). Tree as attempt 1 run 2: 22.8 grants a minute, stand 21.5 s, wait 36.2 s, 0 overlaps. Next lever: a follower goes behind a moving leader on the same path and exit (Junction._clearing), made-site ceiling only 4 grants a minute per movement; or ring density (DEFERRED)."
@@ -40636,12 +40636,17 @@
       "lane": "world",
       "look": false,
       "order": 10,
-      "started": "2026-12-11T00:31:26.681Z",
+      "started": "2026-12-11T00:53:19.873Z",
       "approaches": [
         {
           "attempt": 2,
           "approach": "continue from branch WIP; fix the downstream backup (f:jf4853 into f:s1887) and the order wait behind a run whose leader is still on its path, in the shared ledger; unit test the exit-queue rule",
           "at": "2026-12-11T00:31:26.681Z"
+        },
+        {
+          "attempt": 3,
+          "approach": "merge main into the branch, standS 25, keep jxMinPerMin 14.6, drop jxMaxWaitS, note names P2-1140; rerun frame, ITO, CP once and check:merge",
+          "at": "2026-12-11T00:53:19.873Z"
         }
       ]
     },

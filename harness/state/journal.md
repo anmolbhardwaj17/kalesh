@@ -3743,3 +3743,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-11 06:22 [P2-1134] edited: desc+
 - 2026-12-11 06:22 [P2-1132] edited: desc+
 - 2026-12-11 06:22 order set: P2-1138, P2-1140, P2-1139, P2-1133, P2-1134, P2-1132, P2-1113, P2-1086
+- 2026-12-11 06:23 [P2-1138] start (attempt 3): The frame junction f:jf4962/63 runs side by side lanes together: the apart rule, the exit queue rule and the made site (merge from the branch) [approach: merge main into the branch, standS 25, keep jxMinPerMin 14.6, drop jxMaxWaitS, note names P2-1140; rerun frame, ITO, CP once and check:merge]
