@@ -2,8 +2,10 @@
 // connecting lane paths, and the explained ends. A taper too short for its class asks for another round. Pure.
 import type { P2 } from '../geom.ts';
 import type { GraphEdge } from '../graph/build.ts';
-import { turnPath } from './connect.ts';
-import type { PathGeom } from './connect.ts';
+import { arriving, biarcPath, leaving, turnPath } from './connect.ts';
+import { laneAllows } from './turns.ts';
+import { mouthSide, untangleBuilt } from './armorder.ts';
+import type { ArmLane, PathGeom, Turn, TurnKind } from './connect.ts';
 import type { GEdge, GEnd, GNode } from './graph.ts';
 import { edgePoint } from './junction.ts';
 import type { ArmPlan, JunctionPlan } from './junction.ts';
@@ -223,9 +225,13 @@ export function buildPaths(c: NetCtx, cl: ClusterPhase, sp: StripPhase): PathPha
     // the planned surface of a J1 junction (a J2 surface is built from the paths' own corridors)
     const ring: P2[] | null = jp.method === 'J1' && jp.ring.length >= 3 ? jp.ring.map((it) => (it.kind === 'pt' ? { x: it.x, z: it.z } : cutPoint(it.arm, it.border))) : null;
     const paths: LanePath[] = [];
+    // the paths of one arriving arm never cross (P2-1157): on unless every arm is a road whose plan is kept
+    const order = input.armOrder;
+    const armOrder = !!order && (!order.keep || jp.arms.some((a) => !(order.keep as ReadonlySet<string>).has((source[a.end.edge] as GraphEdge).id)));
     /** Paths that run along the junction's own roads (routes.ts), by index. */
     const alongRoads = new Set<number>();
-    for (const t of pl.turns) {
+    type Made = { t: Turn; f: ReturnType<typeof lanePoint>; g: ReturnType<typeof lanePoint>; geo: PathGeom; alts: () => PathGeom[] };
+    const shape = (t: Turn): Made => {
       const f = lanePoint(t.from, t.fromLane);
       const g = lanePoint(t.to, t.toLane);
       const p0 = { x: f.x, z: f.z, hx: -f.ox, hz: -f.oz };
@@ -259,6 +265,22 @@ export function buildPaths(c: NetCtx, cl: ClusterPhase, sp: StripPhase): PathPha
           }
         }
       }
+      // the other shapes this path may take where two paths of one arm cross (P2-1157): the plain arcs, along the roads, direct
+      const alts = (): PathGeom[] => [turnPath(p0, p1), biarcPath(p0, p1), ...ALONG_TOL_M.map((tol) => pathAlong(p0, via, p1, tol)), directPath(p0, p1)].filter((a) => !wanders(a) && a.radius >= Math.min(MIN_TURN_RADIUS_M, geo.radius));
+      return { t, f, g, geo, alts };
+    };
+    let made = pl.turns.map(shape);
+    if (armOrder) {
+      const ins = pl.views.map(arriving);
+      const outs = pl.views.map(leaving);
+      const marked = pl.views.map((v, i) => {
+        const ai = ins[i] as ArmLane[];
+        const tl = v.turns;
+        return tl && tl.length === ai.length && ai.length ? (kind: TurnKind): number[] => ai.filter((_, k) => laneAllows(tl[k] ?? [], kind)).map((l) => l.k) : null;
+      });
+      made = untangleBuilt(made, { ins, outs, side: (i, j) => mouthSide(pl.views, i, j) }, marked, shape, ring);
+    }
+    for (const { t, f, g, geo } of made) {
       paths.push({
         from: [f.strip, f.lane], to: [g.strip, g.lane], fromArm: t.from, toArm: t.to, turn: t.kind, radius: Number.isFinite(geo.radius) ? Math.round(geo.radius * 100) / 100 : null,
         length: Math.round(geo.length * 100) / 100, pts: geo.pts.map((p) => ({ x: Math.round(p.x * 1000) / 1000 + 0, z: Math.round(p.z * 1000) / 1000 + 0 })),

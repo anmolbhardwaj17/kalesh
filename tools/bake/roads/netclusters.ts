@@ -4,6 +4,7 @@
 // edge plan. Pure.
 import type { GraphEdge } from '../graph/build.ts';
 import { lanePose, planTurns, turnPath } from './connect.ts';
+import { pathsCross } from './armorder.ts';
 import { arrivingTurns } from './turns.ts';
 import type { MappedRestriction } from './turns.ts';
 import type { ArmLane, ArmView, PathGeom, Turn } from './connect.ts';
@@ -142,7 +143,21 @@ export function planClusters(c: NetCtx, z: ZonePhase): ClusterPhase {
       const here = new Set(ids.map((n) => nodeId[n] as string));
       const mapped = resolveRules(c.turnRules.filter((r) => here.has(r.via)), views, here, source);
       const rules = [...(input.restrictions ?? []), ...mapped];
-      const tp = planTurns(views, rules, (f, fl, t, tl) => turnPath(pose(f, fl, true), pose(t, tl, false)).radius, PLAN_RADIUS_M + 0.15);
+      const order = input.armOrder;
+      const armOrder = !!order && (!order.keep || views.some((v) => !(order.keep as ReadonlySet<string>).has(v.edge)));
+      // the planner's own path lines, once per lane pair: what crosses among one arm's paths (P2-1157)
+      const lines = new Map<string, PathGeom>();
+      const line = (f: number, fl: ArmLane, t: number, tl: ArmLane): PathGeom => {
+        const k = `${f}:${fl.k}>${t}:${tl.k}`;
+        let g = lines.get(k);
+        if (!g) {
+          g = turnPath(pose(f, fl, true), pose(t, tl, false));
+          lines.set(k, g);
+        }
+        return g;
+      };
+      const crosses = (f: number, a: ArmLane, ta: number, la: ArmLane, b: ArmLane, tb: number, lb: ArmLane): boolean => pathsCross(line(f, a, ta, la).pts, line(f, b, tb, lb).pts);
+      const tp = planTurns(views, rules, (f, fl, t, tl) => line(f, fl, t, tl).radius, PLAN_RADIUS_M + 0.15, { armOrder, crosses });
       res = { jp, views, turns: tp.turns, pairs: tp.pairs, uTurnsTooTight: tp.uTurnsTooTight, restricted: tp.restricted, laneRestricted: tp.laneRestricted, laneArms: tp.laneArms, rules: mapped, dropped: 0, tight: 0 };
       let changed = false;
       const failing: { t: Turn; g: PathGeom }[] = [];
