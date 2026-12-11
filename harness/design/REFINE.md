@@ -2,7 +2,7 @@
 
 Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows: 205 (open 181, closed 24). Open by sev: car 28, 10m 53, 3m 17, perf 19, check 64.
+Rows: 213 (open 189, closed 24). Open by sev: car 28, 10m 54, 3m 22, perf 19, check 66.
 
 ## How to use it
 
@@ -26,6 +26,7 @@ None: no system has 2 open rows of one class.
 - harness: 6 (check 6)
 - minimap: 6 (car 3, 10m 2, 3m 1)
 - passengers: 5 (10m 2, 3m 2, check 1)
+- plot_barricade: 4 (3m 4)
 - save: 4 (car 1, check 3)
 - backdrop band: 3 (car 2, perf 1)
 - boot: 3 (perf 2, check 1)
@@ -36,6 +37,7 @@ None: no system has 2 open rows of one class.
 - frame landmarks: 2 (car 2)
 - givers: 2 (10m 1, check 1)
 - golden traffic: 2 (perf 1, check 1)
+- road_bollard: 2 (10m 1, check 1)
 - traffic ring: 2 (car 1, perf 1)
 - vehicles: 2 (car 1, check 1)
 - audio requests: 1 (check 1)
@@ -54,6 +56,7 @@ None: no system has 2 open rows of one class.
 - lamps (Blender): 1 (3m 1)
 - lanes: 1 (perf 1)
 - lines: 1 (3m 1)
+- lookdev: 1 (check 1)
 - old city fronts (Blender): 1 (3m 1)
 - people: hair: 1 (3m 1)
 - people: kurta: 1 (3m 1)
@@ -65,6 +68,7 @@ None: no system has 2 open rows of one class.
 - skyline marks: 1 (car 1)
 - skyline rim: 1 (car 1)
 - streaming: 1 (perf 1)
+- traffic_cone: 1 (3m 1)
 - verify smoke: 1 (check 1)
 - wanted HUD: 1 (10m 1)
 - wires (Blender): 1 (10m 1)
@@ -72,7 +76,7 @@ None: no system has 2 open rows of one class.
 - world/ai: 1 (check 1)
 - Yamuna: 1 (10m 1)
 
-## Open rows (181)
+## Open rows (189)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
@@ -257,6 +261,14 @@ None: no system has 2 open rows of one class.
 | R-203 | 12-11 | self | save | - | check | relaunch Continue | Continue does not put the player back at the saved place, so the second run starts from the step's query (cp_auto_stand, 19:30) | P2-1141 |
 | R-204 | 12-11 | self | harness | - | check | saves_harness | 3 save folders from older crashed runs remain; node harness/bin/relaunch.mjs --leftovers --clean removes them | P2-1141 |
 | R-205 | 12-11 | self | traffic | - | check | game/ai/traffic_junction.gd | file is now 608 lines, the module size tripwire warns | P2-1153 |
+| R-206 | 12-11 | self | plot_barricade | - | 3m | feet | clean paint with no dust at the feet | P2-835 |
+| R-207 | 12-11 | self | plot_barricade | - | 3m | panel | panel shade a little off the frame | P2-835 |
+| R-208 | 12-11 | self | plot_barricade | - | 3m | sheet | seam lines across the sheet cells and no mesh top section | P2-835 |
+| R-209 | 12-11 | self | plot_barricade | - | 3m | text | text smaller and thinner than the photo, Hindi line dark not red | P2-835 |
+| R-210 | 12-11 | self | road_bollard | - | 10m | body | thin at 10 m | P2-835 |
+| R-211 | 12-11 | self | road_bollard | - | check | reference | needs a dated photo of this kind | P2-835 |
+| R-212 | 12-11 | self | traffic_cone | - | 3m | body | cleaner and brighter than the photo, sleeve edge steps | P2-835 |
+| R-213 | 12-11 | self | lookdev | - | check | 3 m cells | 3 m cells frame the bollard small | P2-835 |
 
 ## Closed rows (24)
 
