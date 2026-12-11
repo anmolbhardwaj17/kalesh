@@ -3777,3 +3777,17 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-11 06:41 [P3-031] deps now: P3-018, P3-028, P3-030, P3-016, P2-961, P2-1147, P2-1145
 - 2026-12-11 06:41 [P3-031] edited: desc+
 - 2026-12-11 06:41 [P3-035] deps now: P3-002, P3-018, P3-019, P2-1147
+- 2026-12-11 06:42 [P2-1141] start (attempt 1): Quit and continue in the harness: a relaunch step that keeps the save, proven by the slice scenario gp_slice_m01_m02
+- 2026-12-11 06:44 [P2-1138] BLOCKED after 3 attempts: Attempt 3: frame passes (22.8 grants a minute, stand 21.4 s under 25, 0 overlaps) and ITO passes, but traffic_ring_cp_space fails: 42.8 s stand, and with the side by side rule alone two bodies inside each other by 0.82 m on 14 checks. Cause: the apart rule assumes each body stays on its lane line, but the live ring slides bodies sideways by up to 1.75 m. Missing foundation: the ledger must bound each body's sideways offset and count it in the width check. The exit queue rule was not tested alone. Main's ledger passes CP at 12.3 s.
+- 2026-12-11 06:47 added 3 tasks: P2-1153, P2-1154, P2-1155
+- 2026-12-11 06:47 [P2-1153] tagged: lane world, look false
+- 2026-12-11 06:48 [P2-1154] tagged: lane world, look false
+- 2026-12-11 06:48 [P2-1155] tagged: lane world, look false
+- 2026-12-11 06:48 [P2-1140] deps now: P2-1155
+- 2026-12-11 06:48 [P2-1139] deps now: P2-1137, P2-1140, P2-1155
+- 2026-12-11 06:48 [P2-1134] deps now: P2-1129, P2-1135, P2-1137, P2-1139, P2-1140, P2-1155
+- 2026-12-11 06:48 [P2-1132] deps now: P2-1135, P2-1133, P2-1134, P2-1137, P2-1139, P2-1140, P2-1155
+- 2026-12-11 06:48 [P2-1140] edited: desc+
+- 2026-12-11 06:48 [P2-1138] skipped: Replaced after its third fail (REPLAN 2026-12-11): the apart rule assumed bodies stay on their lane lines and failed CP (0.82 m overlap, 32.6 to 42.8 s stand). Its work lands as P2-1153 (exit queue rule alone), P2-1154 (sideways offset bound in the ledger, the missing foundation) and P2-1155 (apart rule on the offset bound). WIP stays on branch task/P2-1138-frame-junction-capacity.
+- 2026-12-11 06:48 order set: P2-1153, P2-1154, P2-1155, P2-1140, P2-1139, P2-1133, P2-1134, P2-1132, P2-1113, P2-1086
+- 2026-12-11 06:49 [P2-1153] start (attempt 1): Exit queue rule alone: a junction request refused only by the queue on its own exit holds no later request by order
