@@ -3779,3 +3779,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-11 06:41 [P3-035] deps now: P3-002, P3-018, P3-019, P2-1147
 - 2026-12-11 06:42 [P2-1141] start (attempt 1): Quit and continue in the harness: a relaunch step that keeps the save, proven by the slice scenario gp_slice_m01_m02
 - 2026-12-11 06:44 [P2-1138] BLOCKED after 3 attempts: Attempt 3: frame passes (22.8 grants a minute, stand 21.4 s under 25, 0 overlaps) and ITO passes, but traffic_ring_cp_space fails: 42.8 s stand, and with the side by side rule alone two bodies inside each other by 0.82 m on 14 checks. Cause: the apart rule assumes each body stays on its lane line, but the live ring slides bodies sideways by up to 1.75 m. Missing foundation: the ledger must bound each body's sideways offset and count it in the width check. The exit queue rule was not tested alone. Main's ledger passes CP at 12.3 s.
+- 2026-12-11 06:47 added 3 tasks: P2-1153, P2-1154, P2-1155
