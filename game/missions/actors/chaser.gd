@@ -13,6 +13,12 @@
 ## comes up to keeps the route's way out only while that grows its distance from the player (flee_model.gd), else it
 ## turns away. Events chaser:junction {piece, gain} (a way out kept), chaser:flee_turn {piece, route, gain, gains},
 ## chaser:arrived, chaser:away (the player over 300 m behind for 10 s: 'He got away').
+## P2-1152, the cameo's way in (`entry: {kind: side_arm, ahead_m: [min, max], hold_m}`, chaser_way_in.gd over the pure
+## cameo_entry.gd): the jeep stands out of the player's sight up a side arm of a junction ahead of them, is released as
+## they near it, drives to the arm's stop line and meets them there nose on, then follows. Events chaser:entry {kind,
+## junction, arm, aheadM, side, heldSeen}, chaser:release {mouthM}, chaser:meet, chaser:join, chaser:repick. The
+## mission's riders (`riders: [{seat, look}]`) sit in its car through the world lane's seat call (CarRiders.seat: SI
+## Meera Rana at the jeep's wheel, two men in the dark car).
 extends Node3D
 
 const Model := preload("res://missions/actors/chaser_model.gd")
@@ -21,6 +27,7 @@ const Reach := preload("res://ui/gps_reach.gd")
 const Vehicle := preload("res://vehicles/vehicle.gd")
 const SpawnPins := preload("res://world/spawn_pins.gd")
 const LaneRouter := preload("res://ai/lane_router.gd")
+const WayIn := preload("res://missions/actors/chaser_way_in.gd")
 const OWNED := "mission_owned"
 ## The line of sight is looked at this often (s), against the world's static bodies (layer 1).
 const LOS_S := 0.2
@@ -68,6 +75,8 @@ const REACH_S := 4.0
 const REACHED_M := 30.0
 var _reach_at := -INF
 var _reach_to := Vector3.INF
+## P2-1152: the way in from a side arm and the riders.
+var way := WayIn.new()
 
 
 ## chaser_data: the mission's actor {vehicle, mode: hunt | cameo | flee, cameo_s, top_kmh, to}; at: world point; heading:
@@ -87,7 +96,8 @@ func setup(actor_id: String, chaser_data: Dictionary, at: Vector3, heading: floa
 func _ready() -> void:
 	top_level = true
 	global_transform = Transform3D.IDENTITY
-	_spawn_vehicle(_start.origin, -_start.basis.get_euler().y)
+	if not way.start(self):
+		_spawn_vehicle(_start.origin, -_start.basis.get_euler().y)
 	var clock := get_node_or_null("/root/SimClock")
 	if clock != null:
 		clock.sim_tick.connect(_tick)
@@ -110,8 +120,9 @@ func _lanes() -> RefCounted:
 	return world.get("lanes") if world != null and "lanes" in world else null
 
 
-## The chaser's car on the lane nearest its place that runs its way (the place is a mission's point, not a lane).
-func _spawn_vehicle(at: Vector3, heading: float) -> void:
+## The chaser's car on the lane nearest its place that runs its way (the place is a mission's point, not a lane); a
+## way in's hold is a lane point already (snap false).
+func _spawn_vehicle(at: Vector3, heading: float, snap := true) -> void:
 	var tune := str(SpawnPins.VEHICLES.get(str(data.get("vehicle", "car")), ""))
 	if tune == "":
 		error = "unknown chaser vehicle %s" % data.get("vehicle", "")
@@ -120,7 +131,7 @@ func _spawn_vehicle(at: Vector3, heading: float) -> void:
 	var x := at.x
 	var z := at.z
 	var h := heading
-	if lanes != null:
+	if lanes != null and snap:
 		var s: Dictionary = lanes.snap(at.x, at.z, heading, 30.0)
 		if not s.is_empty():
 			x = (s.pos as Vector3).x
@@ -134,6 +145,7 @@ func _spawn_vehicle(at: Vector3, heading: float) -> void:
 	v.rotation.y = -h
 	add_child(v)
 	vehicle = v
+	way.seat(self, v)
 
 
 # ---------------------------------------------------------------- the sim tick
@@ -144,7 +156,7 @@ func _player() -> Node3D:
 
 
 func _tick(dt: float) -> void:
-	if not is_inside_tree() or vehicle == null or not is_instance_valid(vehicle):
+	if not is_inside_tree():
 		return
 	var p := _player()
 	if p == null:
@@ -155,6 +167,10 @@ func _tick(dt: float) -> void:
 		pv = (p as RigidBody3D).linear_velocity
 	elif p is CharacterBody3D:
 		pv = (p as CharacterBody3D).velocity
+	if not way.entry.is_empty():
+		way.tick(self, dt, pp, pv)
+	if vehicle == null or not is_instance_valid(vehicle):
+		return
 	var me := {"pos": vehicle.global_position, "heading": float(vehicle.get("heading")), "speed": float(vehicle.get("speed"))}
 	var pl := {"pos": pp, "vel": pv, "speed": Vector2(pv.x, pv.z).length()}
 	_los_t += dt
@@ -170,6 +186,8 @@ func _tick(dt: float) -> void:
 		var d := {}
 		if e == "stop":
 			d["s"] = (model.stops[model.stops.size() - 1] as Dictionary).s
+		elif e in ["release", "meet", "join"]:
+			way.on_event(self, e, d)
 		_emit(e, d)
 		if e == "cameo_end":
 			_leave(me)
@@ -415,7 +433,7 @@ func _emit(e: String, extra: Dictionary) -> void:
 
 
 func snapshot() -> Dictionary:
-	var s := {"model": model.snapshot()}
+	var s := {"model": model.snapshot(), "way": way.snapshot()}
 	if vehicle != null and is_instance_valid(vehicle):
 		var at := vehicle.global_position
 		s["car"] = {"x": at.x, "y": at.y, "z": at.z, "h": float(vehicle.get("heading"))}
@@ -431,6 +449,7 @@ func restore(s: Dictionary) -> void:
 	turn_piece = ""
 	turned_at = -1.0
 	through.clear()
+	way.restore(self, s.get("way", {}))
 	var c: Variant = s.get("car")
 	if not (c is Dictionary):
 		return
@@ -440,6 +459,8 @@ func restore(s: Dictionary) -> void:
 		vehicle.place(float(c.x), float(c.z), float(c.h), float(c.y))
 		var inp: Variant = vehicle.get("input")
 		inp.reset()
+		if way.seated.is_empty() and not (data.get("riders", []) as Array).is_empty():
+			way.seat(self, vehicle)
 
 
 func info() -> Dictionary:
@@ -459,4 +480,6 @@ func info() -> Dictionary:
 		"dest": [snappedf(model.dest.x, 0.1), snappedf(model.dest.z, 0.1)] if model.dest != Vector3.INF else null,
 		"destM": snappedf(Model.flat(at, model.dest), 0.1) if v and model.dest != Vector3.INF else null,
 		"awayS": snappedf(model.away_t, 0.01), "standS": snappedf(model.stand_s, 0.01), "junctions": junctions,
-		"fleeTurns": flee_turns.size(), "turns": flee_turns.slice(-5)}
+		"fleeTurns": flee_turns.size(), "turns": flee_turns.slice(-5), "entry": way.info(), "riders": way.seated,
+		"cameoS": snappedf(model.cameo_t, 0.01), "meetS": snappedf(model.meet_t, 0.01)}
+

@@ -7,8 +7,13 @@
 //             following you' and the objective marker on the compass or the minimap within 5 s of sim (M02_text, M02_goal)
 //  2 chase    the dark car behind the auto (a rear view, M02_chase), north up Janpath and round the CP outer circle to
 //             the Barakhamba mouth, then the main road; the car loses the auto (M02_lost)
-//  3 jeep     SI Meera Rana's police jeep joins from behind and follows (M02_jeep: a camera within 10 m of the jeep's
-//             cab), then turns off and goes (M02_jeep_gone)
+//  3 jeep     SI Meera Rana's police jeep joins from a side road ahead (P2-1152: held up a side arm of a junction
+//             ahead, out of sight, released as the auto nears; state().mission.chasers entry names the arm), noses out to
+//             its stop line and meets the auto there (the driver slows to a crawl for the police: auto and jeep within
+//             15 m at low speed for about 2 s, the chase camera's view M02_jeep_meet), Meera at the wheel seen through the
+//             windscreen (M02_jeep: a camera 12 m or nearer over the bonnet, looking down at the driver; M02_jeep_side the
+//             front three-quarter on her side; M02_jeep_car the whole jeep with its police marks), then
+//             it follows, turns off and goes (M02_jeep_gone); two men sit in the dark car (riders)
 //  4 hideout  the stop in the quiet Hailey lane by Agrasen ki Baoli, the radio news of the dead man (M02_hideout)
 //  5 bag      look in the bag: the diary, three pages torn out (M02_bag); F: out of the auto to hide the bag
 //  6 pass     the pass card: time, best, the fare money and the hook (the dead man and the jeep) (M02_pass)
@@ -60,13 +65,15 @@ async function untilFrames(pred, n, label) {
 }
 /** A camera at `pos` looking at `target` for one shot, at the sim's own pace, then back to the chase camera. */
 async function camShot(name, pos, target) {
-  await still(async () => {
-    await D.setCamera({ pos, target });
-    await S.frames(4);
-    await S.shot(name);
-    await D.setCamera(null);
-    await S.frames(1);
-  });
+  await still(() => camRaw(name, pos, target));
+}
+/** camShot inside a still() already running (two still() calls back to back read the held scale 0 as the pace). */
+async function camRaw(name, pos, target) {
+  await D.setCamera({ pos, target });
+  await S.frames(4);
+  await S.shot(name);
+  await D.setCamera(null);
+  await S.frames(1);
 }
 /** A rear view: ahead of the auto looking back past it at a chaser. */
 async function rearShot(name, c, up = 3.5, ahead = 8) {
@@ -74,15 +81,26 @@ async function rearShot(name, c, up = 3.5, ahead = 8) {
   const fx = Math.sin(p.heading), fz = -Math.cos(p.heading);
   await camShot(name, [p.pos[0] + fx * ahead, p.pos[1] + up, p.pos[2] + fz * ahead], [(p.pos[0] + c.pos[0]) / 2, p.pos[1] + 0.8, (p.pos[2] + c.pos[2]) / 2]);
 }
-/** The jeep's cab from its right side and a little ahead, `m` metres away, at eye height. */
-async function cabShot(name, c, m = 6) {
+/** P2-1152: the driver at the wheel through the windscreen: the camera `ahead` m ahead of the driver's head, `side` m
+ * to her side (right hand drive) and `up` m over it, looking down at her head, shoulders and hands on the wheel, so the
+ * jeep's headlamps stay under the frame, not in it (attempt 2: the reader saw them blown out). The head comes from the
+ * seated lead's dress (police_marks.gd, the Lean frame), else an estimate. Raised over the auto when it stands
+ * between. Answers the camera's distance to the driver's head. Call it inside still(). */
+function jeepHead(c) {
   const h = (c.heading * Math.PI) / 180;
-  const fx = Math.sin(h), fz = -Math.cos(h);
-  const rx = Math.cos(h), rz = Math.sin(h);
-  const cab = [c.pos[0] + fx * 0.3, c.pos[1] + 1.2, c.pos[2] + fz * 0.3];
-  const pos = [cab[0] + rx * m * 0.8 + fx * m * 0.6, c.pos[1] + 1.7, cab[2] + rz * m * 0.8 + fz * m * 0.6];
-  await camShot(name, pos, cab);
-  return +Math.hypot(pos[0] - cab[0], pos[1] - cab[1], pos[2] - cab[2]).toFixed(2);
+  const f = [Math.sin(h), -Math.cos(h)], r = [Math.cos(h), Math.sin(h)];
+  const d = ((c.riders || [])[0] || {}).dress;
+  const l = d && Array.isArray(d.head) ? d.head : [0.37, 1.05, 0.05];
+  return { f, r, head: [c.pos[0] + r[0] * l[0] - f[0] * l[2], c.pos[1] + l[1], c.pos[2] + r[1] * l[0] - f[1] * l[2]] };
+}
+async function windscreenShot(name, c, ahead = 2.8, side = 0.3, up = 0.9) {
+  const { f, r, head } = jeepHead(c);
+  const pos = [head[0] + f[0] * ahead + r[0] * side, head[1] + up, head[2] + f[1] * ahead + r[1] * side];
+  const ap = st().player.pos;
+  if (Math.hypot(ap[0] - pos[0], ap[2] - pos[2]) < 3) pos[1] += 2.0;
+  const target = [head[0] + f[0] * 0.15, head[1] - 0.16, head[2] + f[1] * 0.15];
+  await camRaw(name, pos, target);
+  return +Math.hypot(pos[0] - head[0], pos[1] - head[1], pos[2] - head[2]).toFixed(2);
 }
 // P2-1149: the framing read (game/debug/mission_frame.gd)
 const fscan = { samples: 0, chevBehindPlayer: 0, markerBehindPlayer: 0, bothOnScreen: 0, pinShown: 0, actorCovers: 0, coveredBy: {}, examples: [] };
@@ -136,6 +154,9 @@ const goal = { goal: ms().goal, goalAtS, markerAtS: +(D.clock().t - tStart).toFi
 if (goal.goal !== 'goal_m02_escape') problems.push(`the first goal is ${goal.goal}`);
 if (!goal.onScreen) problems.push(`no objective marker on the compass or the minimap within 5 s of the start (${JSON.stringify(h.elements.compass.value).slice(0, 300)})`);
 await S.until(() => chaser('dark_car') && chaser('dark_car').pos, { sim: 5, label: 'the dark car is spawned' });
+// P2-1152: two men in the dark car (the world lane's seat call)
+const darkRiders = chaser('dark_car').riders || [];
+if (!(darkRiders.length === 2 && darkRiders.every((r) => r.ok))) problems.push(`the dark car's riders: ${JSON.stringify(darkRiders)}`);
 await S.until(() => ms().route && ms().route.on, { sim: 3, label: 'the GPS route is set' });
 // the GPS from the CP stand reaches the hide-out only as an interim stub (the lane walk ends after 39 pieces, a world
 // lane graph fault): no ribbon to check then, printed as routeInterim; with a full route the ribbon must show
@@ -160,6 +181,9 @@ const line = R[ROUTE].points;
 let shotChase = false, shotLost = false, shotJeep = false, shotGone = false;
 let jeepCabM = null;
 let jeepClose = null;
+// P2-1152: the meet (auto and jeep within 15 m, the auto under 15 km/h, the jeep entering, at its stop line or just
+// joined), in sim seconds, and where the jeep stood when it came
+const meet = { s: 0, frames: 0, minM: null, lastT: null, entry: null, joined: false };
 trace = [];
 let traceAt = 0;
 const onFrame = async (f) => {
@@ -172,21 +196,36 @@ const onFrame = async (f) => {
   if (!shotLost && dc && dc.state === 'lost') { shotLost = true; await beat(2.5, 'the dark car lost the auto', { s: Math.round(s), distM: dc.distM, objective: ms().objective }, 'M02_lost'); }
   const jp = chaser('jeep');
   if (jp && jp.pos && jp.distM != null && (jeepClose === null || jp.distM < jeepClose)) jeepClose = jp.distM;
-  if (!shotJeep && jp && jp.pos && jp.state === 'cameo' && jp.distM < 26) {
+  if (jp && jp.entry) meet.entry = jp.entry;
+  const now = D.clock().t;
+  if (jp && jp.pos && jp.distM != null && jp.distM < 15 && f.speed < 15 / 3.6 && (['enter', 'meet'].includes(jp.state) || (jp.state === 'cameo' && jp.cameoS < 3))) {
+    if (meet.lastT !== null) meet.s += Math.min(0.1, now - meet.lastT);
+    meet.frames++;
+    meet.minM = meet.minM === null ? jp.distM : Math.min(meet.minM, jp.distM);
+    meet.lastT = now;
+  } else meet.lastT = null;
+  if (jp && jp.state === 'cameo') meet.joined = true;
+  // the shots at the meet's closest: the jeep at its stop line with the auto crawling by (or just joined)
+  if (!shotJeep && jp && jp.pos && ((jp.state === 'meet' && jp.distM < 14) || (jp.state === 'cameo' && jp.cameoS < 3 && jp.distM < 25))) {
     shotJeep = true;
-    jeepCabM = await cabShot('M02_jeep', jp);
-    await beat(3, 'the police jeep follows', { distM: jp.distM, cabCameraM: jeepCabM, s: Math.round(s), lines: evs('dialogue:line').filter((e) => /m02_1[0-3]0/.test(e.data.id)).map((e) => e.data.id) });
+    // one still for both shots: the chase camera's view of the meet, then the windscreen
+    await still(async () => { await S.shot('M02_jeep_meet'); jeepCabM = await windscreenShot('M02_jeep', jp); await windscreenShot('M02_jeep_side', jp, 2.2, 1.9, 0.3); await windscreenShot('M02_jeep_car', jp, 5.5, 3.5, 0.9); });
+    await beat(3, 'the police jeep noses out of the side road, Meera at the wheel', { state: jp.state, distM: jp.distM, cabCameraM: jeepCabM, s: Math.round(s), entry: jp.entry, riders: jp.riders, lines: evs('dialogue:line').filter((e) => /m02_1[0-3]0/.test(e.data.id)).map((e) => e.data.id) });
   }
   if (shotJeep && !shotGone && jp && ['leave', 'off', 'lost'].includes(jp.state)) { shotGone = true; await rearShot('M02_jeep_gone', jp, 5, 6); await beat(3.5, 'the jeep turns off or is lost', { state: jp.state, turnPiece: jp.turnPiece, distM: jp.distM }); }
 };
 // one drive; the pace is the driver's: full pace in the chase, easing off once the dark car is lost (he thinks he is
 // clear) until the jeep is on him, then full pace again (S.drive speedAt: the throttle follows it)
+// P2-1152: after the dark car is lost the driver eases to 36 km/h (he thinks he is clear); a police jeep nosing out of
+// a side road ahead: he crawls past it (13 km/h) until it has joined
 let easeFrom = null;
 const speedAt = () => {
   const dc = chaser('dark_car');
   if (dc && dc.state === 'lost' && easeFrom === null) easeFrom = D.clock().t;
-  const easing = easeFrom !== null && !shotJeep && D.clock().t - easeFrom < 45;
-  return (easing ? 24 : 46) / 3.6;
+  const jp = chaser('jeep');
+  if (jp && ['enter', 'meet'].includes(jp.state)) return 13 / 3.6;
+  const easing = easeFrom !== null && !meet.joined && D.clock().t - easeFrom < 120;
+  return (easing ? 36 : 46) / 3.6;
 };
 let res = null;
 try {
@@ -212,7 +251,22 @@ S.log('frame_scan', fscan);
 if (fscan.chevBehindPlayer) problems.push(`a near chevron behind the auto in ${fscan.chevBehindPlayer} of ${fscan.samples} reads: ${JSON.stringify(fscan.examples.slice(0, 2))}`);
 if (fscan.markerBehindPlayer) problems.push(`the marker behind the auto in ${fscan.markerBehindPlayer} of ${fscan.samples} reads: ${JSON.stringify(fscan.examples.slice(0, 2))}`);
 if (!shotJeep) problems.push(`no jeep shot (closest ${jeepClose} m)`);
-if (!(jeepCabM !== null && jeepCabM <= 10)) problems.push(`the jeep cab shot from ${jeepCabM} m (want 10 or nearer)`);
+if (!(jeepCabM !== null && jeepCabM <= 12)) problems.push(`the jeep windscreen shot from ${jeepCabM} m (want 12 or nearer)`);
+// P2-1152 (R-202, R-200): the jeep came from a side arm ahead of the auto, met it for about 2 s, Meera at its wheel
+const je = meet.entry || {};
+S.log('jeep_entry', { entry: je, meetS: +meet.s.toFixed(2), meetMinM: meet.minM, frames: meet.frames });
+if (je.kind !== 'side_arm') problems.push(`the jeep did not come from a side arm: ${JSON.stringify(je)}`);
+else if (!(je.fwdM > 0)) problems.push(`the jeep's hold is not ahead of the auto (fwdM ${je.fwdM})`);
+if (!(meet.s >= 1.5)) problems.push(`the meet lasted ${meet.s.toFixed(2)} s (want about 2: within 15 m, under 15 km/h)`);
+const ridersOf = (id) => ((chaser(id) || {}).riders || []);
+const jeepRiders = (beats.find((b) => b.n === 3) || {}).riders || ridersOf('jeep');
+if (!jeepRiders.some((r) => r.seat === 'driver' && r.look === 'meera' && r.ok)) problems.push(`Meera is not at the jeep's wheel: ${JSON.stringify(jeepRiders)}`);
+// attempt 2: the police read (police_marks.gd): Meera's cap and shoulder marks, the jeep's light bar and POLICE words
+const meera = jeepRiders.find((r) => r.look === 'meera') || {};
+if (!(meera.dress && meera.dress.ok)) problems.push(`Meera wears no police dress: ${JSON.stringify(meera.dress)}`);
+const jm = (beats.find((b) => b.n === 3) || {}).entry?.marks || ((chaser('jeep') || {}).entry || {}).marks;
+if (!(jm && jm.roofY > 1)) problems.push(`the jeep has no police marks: ${JSON.stringify(jm)}`);
+S.log('jeep_police', { dress: meera.dress, marks: jm });
 const news = evs('dialogue:line').filter((e) => ['m02_070', 'm02_080'].includes(e.data.id)).map((e) => e.data.id);
 await S.waitSim(1.0);
 await beat(4, 'the hide-out by Agrasen ki Baoli', { goal: ms().goal, objective: ms().objective, pos: st().player.pos, newsLines: news }, 'M02_hideout');
@@ -242,6 +296,7 @@ if (fails.length) problems.push(`the mission failed on the way: ${JSON.stringify
 const lines = evs('dialogue:line').filter((e) => String(e.data.id).startsWith('m02_')).map((e) => e.data.id);
 const chaseBeat = beats.find((b) => b.n === 2);
 const summary = { beats: beats.map((b) => `${b.n} ${b.name} @${b.t}`), simS: +D.clock().t.toFixed(1), fails: fails.length, lines: lines.length, after, jeepCabM, hour: st().time,
+  jeep: { kind: je.kind, junction: je.junction, arm: je.arm, side: je.side, aheadM: je.aheadM, fwdM: je.fwdM, holdM: je.holdM, heldSeen: je.heldSeen, releaseM: je.releaseM, repicks: je.repicks, meetS: +meet.s.toFixed(2), meetMinM: meet.minM },
   chase: chaseBeat ? { distM: chaseBeat.distM, s: chaseBeat.s } : null, goalFrame,
   frame: { samples: fscan.samples, chevBehindPlayer: fscan.chevBehindPlayer, markerBehindPlayer: fscan.markerBehindPlayer, bothOnScreen: fscan.bothOnScreen, pinShown: fscan.pinShown, actorCovers: fscan.actorCovers, coveredBy: fscan.coveredBy } };
 S.log('M02', summary);

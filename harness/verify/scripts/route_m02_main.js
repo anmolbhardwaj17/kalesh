@@ -5,7 +5,8 @@
 // to the Hailey lane) with S.drive (the InputMap actions, as a player's keys). The driver eases off once the dark car
 // has lost him, so the police jeep comes up (the cameo), then drives on to the hide-out.
 // Pass: the dark car is lost (objective 1), the jeep is lost or leaves (objective 2) and the hide-out stop completes
-// (objective 3), with no mission:fail. Shots at player height: route_m02_main_in (near the main via point) and
+// (objective 3), with no mission:fail; P2-1152: the jeep came from a side arm of a junction ahead of the auto (entry kind
+// side_arm, its hold ahead along the auto's heading: fwdM above 0), the arm and the distance printed (jeep_entry). Shots at player height: route_m02_main_in (near the main via point) and
 // route_m02_main_hide (the hide-out). The other route is route_m02_service_lane.js (the same flow, the service lane line).
 const ROUTE = 'main';
 const NAME = 'route_m02_main';
@@ -50,12 +51,14 @@ const scale0 = D.clock().scale;
 D.timeScale(2.5);
 let shotIn = false;
 let lostAt = null, jeepAt = null, jeepGone = null, jeepClose = null;
+// P2-1152 (R-202): the jeep's way in, as state().mission.chasers prints it (the arm, the junction, how far ahead)
+let jeepEntry = null;
 const trace = [];
 let traceAt = 0;
 const speedAt = () => {
   const dc = chaser('dark_car');
   if (dc && dc.state === 'lost' && lostAt === null) lostAt = D.clock().t;
-  const easing = lostAt !== null && jeepAt === null && D.clock().t - lostAt < 45;
+  const easing = lostAt !== null && jeepAt === null && D.clock().t - lostAt < 120;
   return (easing ? 24 : 46) / 3.6;
 };
 let res = null;
@@ -69,6 +72,7 @@ try {
       if (f.s > traceAt) { traceAt = f.s + 20; trace.push([Math.round(f.s), Math.round(f.speed * 3.6), ms().objective, dc && dc.state, dc && dc.distM, jp && jp.state, jp && jp.distM]); }
       if (ms() && ms().state === 'failed') throw new Error(`the mission failed: ${ms().reason}`);
       if (jp && jp.distM != null && (jeepClose === null || jp.distM < jeepClose)) jeepClose = jp.distM;
+      if (jp && jp.entry) jeepEntry = jp.entry;
       if (jeepAt === null && jp && jp.state === 'cameo' && jp.distM < 30) jeepAt = Math.round(f.s);
       if (jeepAt !== null && jeepGone === null && jp && ['leave', 'off', 'lost'].includes(jp.state)) jeepGone = [Math.round(f.s), jp.state];
       if (!shotIn && Math.hypot(f.pos[0] - via.x, f.pos[2] - via.z) < 40) { shotIn = true; await eyeShot(`${NAME}_in`); }
@@ -90,6 +94,11 @@ try {
 D.timeScale(scale0);
 out.lost = evs('chaser:lost').map((e) => [e.data.actor, +e.t.toFixed(1)]);
 out.jeep = { at: jeepAt, gone: jeepGone, closestM: jeepClose };
+const je = jeepEntry || {};
+out.entry = { kind: je.kind, junction: je.junction, arm: je.arm, side: je.side, turnDeg: je.turnDeg, aheadM: je.aheadM, fwdM: je.fwdM, spawnM: je.spawnM, holdM: je.holdM, heldSeen: je.heldSeen, releaseM: je.releaseM, meetS: je.meetS, repicks: je.repicks, why: je.why };
+S.log('jeep_entry', out.entry);
+if (je.kind !== 'side_arm') problems.push(`the jeep did not come from a side arm ahead: ${JSON.stringify(out.entry)}`);
+else if (!(je.fwdM > 0)) problems.push(`the jeep's hold is not ahead of the auto (fwdM ${je.fwdM})`);
 out.trace = trace;
 const fails = evs('mission:fail');
 if (fails.length) problems.push(`the mission failed on the ${ROUTE}: ${JSON.stringify(fails.map((e) => e.data.reason))}`);
@@ -99,4 +108,4 @@ if (!shotIn) problems.push(`no shot on the ${ROUTE} (the line never came within 
 await eyeShot(`${NAME}_hide`);
 S.log(NAME, out);
 await D.mission('quit');
-return problems.length ? S.failed(problems.join('; '), out) : S.ok({ drive: out.drive, lost: out.lost, jeep: out.jeep });
+return problems.length ? S.failed(problems.join('; '), out) : S.ok({ drive: out.drive, lost: out.lost, jeep: out.jeep, entry: out.entry });

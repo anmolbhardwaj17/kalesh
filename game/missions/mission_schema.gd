@@ -31,7 +31,9 @@
 ##            P2-1077, any actor: at may be {rel: "player", back, side, h} (metres behind and to the right of the
 ##            player and a heading relative to theirs, at the moment it spawns: M02's dark car starts behind the auto
 ##            wherever the player took the mission), and from: <objective id> spawns it when that objective begins
-##            (the jeep joins from a side road), not at the start,
+##            (the jeep joins from a side road), not at the start; P2-1152: entry {kind: side_arm, ahead_m: [min, max],
+##            hold_m} on a cameo (it waits up a side arm of a junction ahead and meets the player there; `at` is where it
+##            starts when no junction ahead has one) and riders [{seat: driver | front, look}] on a car (the people in it),
 ##    rewards: {money: {<lead>: rupees}, flag, place (district code)},
 ##    score: {kind: time, medals: {gold, silver, bronze} (seconds, gold the fastest)}}
 ##
@@ -209,6 +211,8 @@ static func _check_objective(o: Dictionary, i: int, ids: Dictionary, out: Array[
 		if not (say is Dictionary) or not _is_set(say.get("set")) or not (say.get("ids") is Array) or (say.ids as Array).is_empty() \
 				or (say.ids as Array).any(func(x: Variant) -> bool: return not _is_key(x)):
 			out.append(_r("say", "%s: say must be {set, ids: [line ids]} (game/data/lines/<set>.json)" % name))
+		elif (say as Dictionary).has("on") and not (say.on is String and str(say.on).contains(":")):
+			out.append(_r("say", "%s: say.on is the event type its lines wait for (P2-1152, e.g. chaser:release)" % name))
 	var fails: Variant = o.get("fails", [])
 	_check_fails(fails, name, out)
 	if o.has("timer") and fails is Array:
@@ -303,6 +307,15 @@ static func _check_actors(a: Variant, out: Array[Dictionary]) -> void:
 			out.append(_r("actors", "actor %s: pin_s is seconds above 0 on a cameo chaser" % x.id))
 		if x.has("from") and not (x.from is String and str(x.from) != ""):
 			out.append(_r("actors", "actor %s: from names the objective it joins at" % x.id))
+		# P2-1152: a cameo's way in from a side arm ahead, and the people in a car
+		if x.has("entry") and not _is_entry(x.entry, str(x.get("mode", ""))):
+			out.append(_r("actors", "actor %s: entry is {kind: side_arm, ahead_m: [min, max], hold_m} on a cameo chaser" % x.id))
+		if x.has("cab_light") and not (x.cab_light is bool):
+			out.append(_r("actors", "actor %s: cab_light is true or false" % x.id))
+		if x.has("riders") and not _are_riders(x.riders):
+			out.append(_r("actors", "actor %s: riders are [{seat: driver | front, look, dress?: police}] with each seat once" % x.id))
+		if x.has("marks") and str(x.marks) != "police":
+			out.append(_r("actors", "actor %s: marks is police" % x.id))
 
 
 ## P2-1143: a tail objective names a fleeing chaser of the mission in `actor`.
@@ -314,6 +327,30 @@ static func _check_tails(objs: Variant, actors: Variant, out: Array[Dictionary])
 	for o: Variant in (objs if objs is Array else []):
 		if o is Dictionary and str(o.get("kind", "")) == "tail" and not flee.has(str(o.get("actor", ""))):
 			out.append(_r("actors", "objective %s: a tail names a fleeing chaser (mode flee) in actor" % o.get("id", "?")))
+
+
+## P2-1152: a cameo chaser's way in: {kind: "side_arm", ahead_m: [min, max] (0 <= min < max), hold_m (above 10)}.
+static func _is_entry(e: Variant, chase_mode: String) -> bool:
+	if not (e is Dictionary) or chase_mode != "cameo" or str((e as Dictionary).get("kind", "")) != "side_arm":
+		return false
+	var a: Variant = e.get("ahead_m", [60, 260])
+	if not (a is Array) or (a as Array).size() != 2 or not _num(a[0]) or not _num(a[1]) or float(a[0]) < 0.0 or float(a[1]) <= float(a[0]):
+		return false
+	return _num(e.get("hold_m", 35)) and float(e.get("hold_m", 35)) > 10.0
+
+
+## P2-1152: the riders of a mission car: [{seat: driver | front, look: a lead id or a crowd row}], each seat once.
+static func _are_riders(r: Variant) -> bool:
+	if not (r is Array) or (r as Array).is_empty():
+		return false
+	var seats := {}
+	for x: Variant in r:
+		if not (x is Dictionary) or not (str(x.get("seat", "")) in ["driver", "front"]) or str(x.get("look", "")) == "" or seats.has(str(x.seat)):
+			return false
+		if (x as Dictionary).has("dress") and str(x.dress) != "police":
+			return false
+		seats[str(x.seat)] = true
+	return true
 
 
 ## True for a place relative to the player at spawn (P2-1077): {rel: "player", back, side (m, optional), h (deg)}.
