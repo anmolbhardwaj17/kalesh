@@ -99,7 +99,10 @@ if (photo) {
     const m = await img.metadata();
     if (Array.isArray(photo.crop) && photo.crop.length === 4) {
       const [x0, y0, x1, y1] = photo.crop;
-      img = sharp(pf).extract({ left: Math.round(x0 * m.width), top: Math.round(y0 * m.height), width: Math.max(1, Math.round((x1 - x0) * m.width)), height: Math.max(1, Math.round((y1 - y0) * m.height)) });
+      // (P2-835) the size from the rounded corners, so a crop to the photo's edge never reaches a pixel past it
+      const left = Math.round(x0 * m.width);
+      const top = Math.round(y0 * m.height);
+      img = sharp(pf).extract({ left, top, width: Math.max(1, Math.min(m.width, Math.round(x1 * m.width)) - left), height: Math.max(1, Math.min(m.height, Math.round(y1 * m.height)) - top) });
     }
     photoBuf = await img.resize(photoBox.w, photoBox.h, { fit: 'inside' }).png().toBuffer();
     photoLine = `photo ${photo.date}${photo.author ? `, ${photo.author}` : ''}${photo.lic ? `, ${String(photo.lic).split(' (')[0]}` : ''}`;
