@@ -1,0 +1,163 @@
+{
+  "$id": "cutroom/format",
+  "title": "Format row",
+  "description": "One format as data: shapes and sizes, frame rate, the length range, pacing, the structure as shares of the length, text limits, audio, the delivery list and the stages that run. A new format is a new file in formats/, no code.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "title", "shapes", "fps", "length_s", "pacing", "structure", "text", "audio", "layers", "platforms", "delivery", "stages"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "id": { "type": "string", "pattern": "^[a-z0-9_]+$", "description": "Equals the file name without .json." },
+    "title": { "type": "string", "minLength": 3, "maxLength": 80 },
+    "about": { "type": "string" },
+    "untested": { "type": "boolean", "description": "True until one piece has passed with this row. An untested row works, but is not trusted." },
+    "trusted_by": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_-]*$", "description": "The first piece that passed with this row." },
+    "basis": { "type": "string", "description": "Where the numbers come from." },
+    "shapes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["size", "role"],
+        "properties": {
+          "size": { "$ref": "#/$defs/size" },
+          "role": { "enum": ["master", "cut", "alt"], "description": "master: the main shape; cut: a second cut made from the master; alt: the piece is made in this shape instead." },
+          "letterbox": { "type": "number", "minimum": 1, "maximum": 3, "description": "An aspect drawn inside the frame, such as 2.39." },
+          "letterbox_required": { "type": "boolean" },
+          "length_s": { "$ref": "#/$defs/range", "description": "A length range for this shape only, inside the row range." }
+        }
+      }
+    },
+    "fps": { "type": "array", "uniqueItems": true, "items": { "enum": [24, 25, 30, 50, 60] }, "description": "Empty for a still." },
+    "length_s": {
+      "description": "The length range in seconds; null for a still (no length); a range with no max for any length.",
+      "anyOf": [{ "type": "null" }, { "$ref": "#/$defs/range" }]
+    },
+    "pacing": {
+      "description": "null for a still.",
+      "anyOf": [
+        { "type": "null" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["shot_s", "hook", "end"],
+          "properties": {
+            "shot_s": { "$ref": "#/$defs/range", "description": "The shot length range; no max means no cap." },
+            "hook": {
+              "type": "object",
+              "additionalProperties": false,
+              "description": "The hook window: by when each thing must be on screen, in seconds.",
+              "properties": {
+                "line_by_s": { "type": "number", "exclusiveMinimum": 0 },
+                "motion_by_s": { "type": "number", "exclusiveMinimum": 0 },
+                "subject_by_s": { "type": "number", "exclusiveMinimum": 0 },
+                "premise_by_s": { "type": "number", "exclusiveMinimum": 0 }
+              }
+            },
+            "slideshow_within_pct": { "type": "number", "exclusiveMinimum": 0, "maximum": 100, "description": "A cut whose shots are all within this percent of each other in length is a slideshow, unless it is one take." },
+            "stopdown": { "type": "boolean", "description": "One beat of silence or black before the drop." },
+            "end": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "enum": ["loop", "end_card", "button", "payoff", "black", "chapter_card", "cut_out"] }, "description": "The allowed endings." },
+            "end_card_s": { "type": "number", "exclusiveMinimum": 0 }
+          }
+        }
+      ]
+    },
+    "structure": {
+      "type": "array",
+      "minItems": 1,
+      "description": "The acts as shares of the length; the shares add up to 1.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["act", "share"],
+        "properties": {
+          "act": { "type": "string", "pattern": "^[a-z0-9_]+$" },
+          "share": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 },
+          "what": { "type": "string" },
+          "drop": { "type": "boolean" }
+        }
+      }
+    },
+    "text": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["events", "max_chars", "candidates"],
+      "properties": {
+        "events": { "$ref": "#/$defs/count", "description": "How many text events a piece may have." },
+        "max_chars": { "type": "integer", "minimum": 0, "maximum": 200 },
+        "lines_on_screen": { "type": "integer", "minimum": 0, "maximum": 4 },
+        "across_cut": { "type": "boolean" },
+        "candidates": { "type": "integer", "minimum": 0, "maximum": 10, "description": "How many candidate lines the brief writes; 0 when the row has no text." }
+      }
+    },
+    "audio": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["music"],
+      "properties": {
+        "music": { "enum": ["cut_to_track", "calm_bed", "game_forward", "none"], "description": "cut_to_track: the picture is cut to the track; calm_bed: a calmer bed under the picture; game_forward: the game's own sound forward, music under it; none: no sound." },
+        "loudness_lufs": { "type": "number", "minimum": -30, "maximum": -6 },
+        "true_peak_dbtp": { "type": "number", "minimum": -6, "maximum": 0 }
+      }
+    },
+    "layers": { "type": "array", "uniqueItems": true, "items": { "enum": ["footage", "text", "card", "music", "sfx", "voice"] }, "description": "The asset kinds a piece of this format may use." },
+    "platforms": { "type": "array", "uniqueItems": true, "items": { "type": "string", "pattern": "^[a-z0-9_]+$" } },
+    "capture": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "A hint for the adapter: which camera and whether the play overlay shows.",
+      "properties": {
+        "camera": { "enum": ["film", "play"] },
+        "overlay": { "type": "boolean" }
+      }
+    },
+    "delivery": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["masters", "caption", "sync_note"],
+      "properties": {
+        "masters": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["platform", "shape"],
+            "properties": { "platform": { "type": "string", "pattern": "^[a-z0-9_]+$" }, "shape": { "$ref": "#/$defs/size" } }
+          }
+        },
+        "cover": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["shape"],
+          "properties": { "shape": { "$ref": "#/$defs/size" }, "safe": { "$ref": "#/$defs/size", "description": "The centred area that holds the subject and the line." } }
+        },
+        "caption": { "type": "boolean" },
+        "sync_note": { "type": "boolean" },
+        "shot_files": { "type": "boolean", "description": "The output is shot files a runtime plays, not a video." }
+      }
+    },
+    "stages": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "enum": ["treatment", "scout", "plan", "previs", "animatic", "plates", "edit", "sound", "finish", "preflight", "critic"] },
+      "description": "The stages that run, in pipeline order."
+    }
+  },
+  "$defs": {
+    "size": { "type": "string", "pattern": "^[1-9][0-9]{1,4}x[1-9][0-9]{1,4}$" },
+    "range": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["min"],
+      "properties": { "min": { "type": "number", "minimum": 0 }, "max": { "type": "number", "exclusiveMinimum": 0 } }
+    },
+    "count": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["min", "max"],
+      "properties": { "min": { "type": "integer", "minimum": 0 }, "max": { "type": "integer", "minimum": 0 } }
+    }
+  }
+}

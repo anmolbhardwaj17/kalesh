@@ -1,6 +1,11 @@
 {
   "id": "demo01",
   "format": "short_vertical",
+  "subject": "A roof that falls into a street",
+  "mood": "golden",
+  "length_s": 12,
+  "shapes": ["1080x1920", "1920x1080"],
+  "fps": 30,
   "idea": "A quiet roof at dusk turns into a loud street on the drop.",
   "hook": { "frame0": "Roofs at dusk, one kite moving", "first2s": "The camera falls toward the street" },
   "track": { "id": "standin_120bpm", "mood": "build", "standin": true },
@@ -8,7 +13,9 @@
     { "section": "intro", "from_s": 0, "to_s": 4, "what": "Roofs, slow fall" },
     { "section": "drop", "from_s": 4, "to_s": 12, "what": "The street, fast and alive", "drop": true }
   ],
-  "lines": ["Roof to street"],
+  "lines": ["Roof to street", "Then the street", "Dusk, then noise", "Up here, quiet", "Down there, loud"],
+  "line": "Roof to street",
   "layers": ["footage", "text", "music", "sfx"],
+  "platforms": ["instagram_reels", "x"],
   "never": ["slow playback of a fast plate"]
 }

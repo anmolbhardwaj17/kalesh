@@ -1,6 +1,7 @@
 // A small JSON Schema validator: the subset the cutroom schemas use, no dependency.
 // Keywords: type, required, properties, additionalProperties, items, minItems, maxItems, uniqueItems, enum, const,
-// minimum, maximum, exclusiveMinimum, exclusiveMaximum, minLength, maxLength, pattern, $ref (#/$defs/<name>), $defs.
+// minimum, maximum, exclusiveMinimum, exclusiveMaximum, minLength, maxLength, pattern, $ref (#/$defs/<name>), $defs,
+// anyOf (the errors of the closest branch: one whose type fits the value, then the one with the fewest errors).
 // Extra keyword: "x-refuse" on a property schema forbids the property with its own message
 // (the edit list uses it to say cuts are derived, never typed).
 // Every error names the field as a path: shots[2].lens.focal_mm.
@@ -30,6 +31,19 @@ function resolveRef(root, ref) {
 function walk(root, schema, value, at, errors) {
   if (schema.$ref) schema = resolveRef(root, schema.$ref);
   const field = at || '(root)';
+  if (schema.anyOf) {
+    const tries = schema.anyOf.map((s) => {
+      const sub = s.$ref ? resolveRef(root, s.$ref) : s;
+      const errs = [];
+      walk(root, sub, value, at, errs);
+      const wants = sub.type === undefined ? null : Array.isArray(sub.type) ? sub.type : [sub.type];
+      return { errs, fits: !wants || wants.some((w) => typeOk(w, value)) };
+    });
+    if (!tries.some((t) => t.errs.length === 0)) {
+      const best = [...tries].sort((a, b) => Number(b.fits) - Number(a.fits) || a.errs.length - b.errs.length)[0];
+      errors.push(...best.errs);
+    }
+  }
   if (schema.type !== undefined) {
     const wants = Array.isArray(schema.type) ? schema.type : [schema.type];
     if (!wants.some((w) => typeOk(w, value))) {

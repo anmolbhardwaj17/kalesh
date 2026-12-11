@@ -11,6 +11,8 @@
     "./config": "./src/config.mjs",
     "./adapter": "./src/adapter.mjs",
     "./schemas": "./src/schemas.mjs",
+    "./formats": "./src/formats.mjs",
+    "./piece": "./src/piece.mjs",
     "./media": "./src/media.mjs",
     "./motion": "./src/motion.mjs",
     "./raster": "./src/raster.mjs",
