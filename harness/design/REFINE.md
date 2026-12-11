@@ -2,7 +2,7 @@
 
 Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows: 220 (open 193, closed 27). Open by sev: car 27, 10m 55, 3m 24, perf 19, check 68.
+Rows: 220 (open 192, closed 28). Open by sev: car 27, 10m 54, 3m 24, perf 19, check 68.
 
 ## How to use it
 
@@ -19,7 +19,7 @@ None: no system has 2 open rows of one class.
 
 ## Open rows by system
 
-- hud: 42 (10m 27, 3m 7, check 8)
+- hud: 41 (10m 26, 3m 7, check 8)
 - traffic: 39 (car 5, 10m 2, 3m 1, perf 8, check 23)
 - missions: 15 (car 2, 10m 6, 3m 1, check 6)
 - map screen: 8 (10m 6, check 2)
@@ -76,7 +76,7 @@ None: no system has 2 open rows of one class.
 - world/ai: 1 (check 1)
 - Yamuna: 1 (10m 1)
 
-## Open rows (193)
+## Open rows (192)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
@@ -242,7 +242,6 @@ None: no system has 2 open rows of one class.
 | R-186 | 12-10 | self | traffic | - | check | frame Ring Road f:jf4962/63 | a body stands 23.8 s in view (bar 20 s); the stall P2-1136 and P2-1137 cover | P2-1135 |
 | R-187 | 12-10 | self | traffic | - | check | traffic('junctions') hook (game/debug/route_probe.gd), docs/GAME_HOOKS.md | byInfo u and front are route metres whose zero moves when release cuts the route (body 90: u 227.8 then 7.9 a second later); print piece and s along it beside u and front, and say so in GAME_HOOKS.md | P2-1136 |
 | R-188 | 12-10 | self | traffic | - | check | life_probe.gd in_view rolling count, docs/GAME_HOOKS.md | rolling counts a body with speed over 0.5 m/s as moving without checking it moved; true by construction once P2-1137 sets speed from the move; check it then, and name what rolling means in GAME_HOOKS.md | P2-1136 |
-| R-189 | 12-10 | self | hud | - | 10m | M01 station caption | the caption caught mid fade still reads light over sunlit asphalt even with the day halo | P2-1125 |
 | R-190 | 12-10 | self | hud | - | check | M01 beat shots | beat shots land the frame a new goal arrives, so the tracker shows the old goal and the banner is not in yet | P2-1125 |
 | R-191 | 12-10 | self | hud | - | 10m | M01 goal caption | the caption sits low over busy ground texture | P2-1125 |
 | R-192 | 12-10 | self | hud | - | 3m | world prompt | the prompt ring sits over the busy auto canopy | P2-1125 |
@@ -274,7 +273,7 @@ None: no system has 2 open rows of one class.
 | R-219 | 12-11 | self | hud | - | 3m | ammo numerals | slightly chunkier and brighter than the reference stencil numbers | P2-1142 |
 | R-220 | 12-11 | self | hud | - | 3m | minimap night | a bit darker and less violet than the reference | P2-1142 |
 
-## Closed rows (27)
+## Closed rows (28)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From | Closed |
 |---|---|---|---|---|---|---|---|---|---|
@@ -304,6 +303,7 @@ None: no system has 2 open rows of one class.
 | R-162 | 12-10 | self | minimap | - | car | giver square | the giver's marigold square can sit under the arrow disc | P2-1119 | 12-10 by P2-1120: gp_minimap_marks_giver: the giver disc moves sideways off the arrow disc, 0 px overlap |
 | R-173 | 12-10 | self | hud | - | car | top right | the money still draws on the old grey panel beside the panel-free stars | P2-1122 | 12-10 by P2-1124: fixed in the text group rework |
 | R-174 | 12-10 | self | hud | - | 10m | top right | large gap between the chips and the money (the empty reserved weapon slot) | P2-1122 | 12-10 by P2-1123: each top right group takes room only as far as it shows; money ends at 203 px with no weapon |
+| R-189 | 12-10 | self | hud | - | 10m | M01 station caption | the caption caught mid fade still reads light over sunlit asphalt even with the day halo | P2-1125 | 12-11 by P2-1142: contrast test over six grounds passes; sheets read |
 | R-199 | 12-11 | self | missions | - | check | gp_slice_m01_m02 | the slice scenario (new game, M01, quit, continue, M02) is not built: the harness has no quit and continue path; M02 starts from save fixture m01 | P2-1077 | 12-11 by P2-1141: relaunch step and gp_slice_m01_m02 built and passing |
 
 ## Notes

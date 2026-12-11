@@ -2395,7 +2395,12 @@
       "where": "M01 station caption",
       "what": "the caption caught mid fade still reads light over sunlit asphalt even with the day halo",
       "from": "P2-1125",
-      "state": "open"
+      "state": "closed",
+      "closed": {
+        "at": "2026-12-11T02:43:43.180Z",
+        "by": "P2-1142",
+        "note": "contrast test over six grounds passes; sheets read"
+      }
     },
     {
       "id": "R-190",
