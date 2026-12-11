@@ -3795,3 +3795,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-11 07:08 refine R-203 added from P2-1141 [check] save: Continue does not put the player back at the saved place, so the second run starts from the step's query (cp_auto_stand, 19:30)
 - 2026-12-11 07:08 refine R-204 added from P2-1141 [check] harness: 3 save folders from older crashed runs remain; node harness/bin/relaunch.mjs --leftovers --clean removes them
 - 2026-12-11 07:08 refine R-199 closed by P2-1141: relaunch step and gp_slice_m01_m02 built and passing
+- 2026-12-11 07:11 [P2-1142] start (attempt 1): HUD words readable over any ground: one contrast check for every text group (HUD refine pass, 5 rows)
