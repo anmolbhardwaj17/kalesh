@@ -55,9 +55,14 @@ uniform vec3 addon_c_min = vec3(0.0);
 uniform vec3 addon_c_max = vec3(0.0);
 uniform vec3 addon_d_min = vec3(0.0);
 uniform vec3 addon_d_max = vec3(0.0);
-// the joinery's paint (its authored colour, linear): the slot takes one of PAINTS per instance
+// the joinery's paint (its authored colour, linear): the slot takes the baked one or one of paint_1 to paint_3 per instance
 uniform bool vary_paint = false;
 uniform vec3 paint_ref = vec3(0.2);
+// (P2-850) the three other paints (linear), a kind's own through its VARY "paints" (a bike's tank and panels); the
+// defaults are the joinery's: a bottle green, a grey blue, a faded cream
+uniform vec3 paint_1 = vec3(0.06, 0.13, 0.08);
+uniform vec3 paint_2 = vec3(0.14, 0.19, 0.24);
+uniform vec3 paint_3 = vec3(0.42, 0.37, 0.26);
 // the bay's half width: the wear shift and the grime fade out over its last 0.4 m, so neighbours meet in the base state
 uniform float bay_half = 1.5;
 instance uniform vec4 code = vec4(-1.0);
@@ -76,8 +81,6 @@ const vec3 FRESH[5] = vec3[](vec3(0.62, 0.55, 0.38), vec3(0.62, 0.5, 0.42), vec3
 // faded cotton curtains (linear): printed red, blue, cream, mustard, grey green, rose, off white
 const vec3 CURTAINS[7] = vec3[](vec3(0.32, 0.11, 0.08), vec3(0.12, 0.17, 0.25), vec3(0.46, 0.4, 0.26), vec3(0.4, 0.26, 0.07),
 	vec3(0.17, 0.21, 0.16), vec3(0.4, 0.2, 0.22), vec3(0.55, 0.52, 0.45));
-// enamel on doors and window joinery (linear): the brown as baked, a bottle green, a grey blue, a faded cream
-const vec3 PAINTS[4] = vec3[](vec3(-1.0), vec3(0.06, 0.13, 0.08), vec3(0.14, 0.19, 0.24), vec3(0.42, 0.37, 0.26));
 const vec3 LUM = vec3(0.2126, 0.7152, 0.0722);
 
 bool in_box(vec3 p, vec3 lo, vec3 hi) {
@@ -169,7 +172,8 @@ void fragment() {
 	if (vary_paint) {
 		int pi = (ca / 3) % 4;
 		if (pi > 0) {
-			a = min(a * PAINTS[pi] / max(paint_ref, vec3(0.01)), vec3(0.8));
+			vec3 pc = pi == 1 ? paint_1 : (pi == 2 ? paint_2 : paint_3);
+			a = min(a * pc / max(paint_ref, vec3(0.01)), vec3(0.8));
 		}
 	}
 	if (vary_curtain) {

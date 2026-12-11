@@ -2,7 +2,7 @@
 
 Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows: 252 (open 216, closed 36). Open by sev: car 28, 10m 56, 3m 30, perf 21, check 81.
+Rows: 257 (open 221, closed 36). Open by sev: car 29, 10m 56, 3m 33, perf 21, check 82.
 
 ## How to use it
 
@@ -20,16 +20,16 @@ None: no system has 2 open rows of one class.
 ## Open rows by system
 
 - hud: 42 (10m 26, 3m 8, check 8)
-- traffic: 41 (car 5, 10m 2, 3m 1, perf 9, check 24)
+- traffic: 42 (car 6, 10m 2, 3m 1, perf 9, check 24)
 - missions: 10 (car 1, 10m 3, 3m 1, check 5)
 - map screen: 8 (10m 6, check 2)
+- props: 8 (10m 2, 3m 4, check 2)
 - harness: 6 (check 6)
 - minimap: 6 (car 3, 10m 2, 3m 1)
 - combat: 5 (check 5)
 - passengers: 5 (10m 2, 3m 2, check 1)
 - gps: 4 (car 2, 10m 1, perf 1)
 - plot_barricade: 4 (3m 4)
-- props: 4 (10m 2, 3m 1, check 1)
 - save: 4 (car 1, check 3)
 - verify: 4 (perf 1, check 3)
 - wall_railing: 4 (10m 1, 3m 3)
@@ -88,7 +88,7 @@ None: no system has 2 open rows of one class.
 - world/props: 1 (car 1)
 - Yamuna: 1 (10m 1)
 
-## Open rows (216)
+## Open rows (221)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
@@ -308,6 +308,11 @@ None: no system has 2 open rows of one class.
 | R-250 | 12-11 | self | traffic | - | perf | frame f:jf4962/63 | runs .0 and .4 stay at 4 grants a minute with every approach saturated (P2-1156 carries the 20 s and 30 s bars) | P2-1140 |
 | R-251 | 12-11 | self | hud | - | 3m | pause menu HUD page | grey page with no Paused header; the final look is refine work | P2-1148 |
 | R-252 | 12-11 | self | hud | - | check | gp_hud_settings | the reduced motion strip samples only 6 frames in 1 s because each shot takes wall time (test_reduced_has_no_slide covers every frame) | P2-1148 |
+| R-253 | 12-11 | self | traffic | - | car | frame Ring Road by the ISBT, junction cluster f:jf4962/63 (traffic_ring_frame_space) | frame bars not met: longest stand 30.1 s (bar 20) and longest grant wait 47.5 s (bar 30), 18.3 grants against 28.1 asks a minute on main (P2-1140). Scenarios and the soak judge the frame with standS 40 as a lock ceiling until this row closes. Levers in order: re-measure after the split lane plan P2-1157 frees the f:jf4853 exits; then the parked phase module (branch task/P2-1156-junction-phases 9b20b59bd); then ring density (32f6f6d36). DEFERRED.md rows. | P2-1156 |
+| R-254 | 12-11 | self | props | - | 3m | parked_moto | thin white shards under the rear mudguard; mirror stalks thin and spiky on LOD1 | P2-850 |
+| R-255 | 12-11 | self | props | - | 3m | parked_moto, parked_scooter | the white helmet visor reads as black and white blocks | P2-850 |
+| R-256 | 12-11 | self | props | - | 3m | parked two-wheelers | bikes without helmets may keep a faint baked shadow at the grips | P2-850 |
+| R-257 | 12-11 | self | props | - | check | parked_moto | the RE Classic 350 stands in for the Splendor-class commuter until a Splendor source exists | P2-850 |
 
 ## Closed rows (36)
 

@@ -3202,6 +3202,66 @@
       "what": "the reduced motion strip samples only 6 frames in 1 s because each shot takes wall time (test_reduced_has_no_slide covers every frame)",
       "from": "P2-1148",
       "state": "open"
+    },
+    {
+      "id": "R-253",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "traffic",
+      "class": "",
+      "sev": "car",
+      "where": "frame Ring Road by the ISBT, junction cluster f:jf4962/63 (traffic_ring_frame_space)",
+      "what": "frame bars not met: longest stand 30.1 s (bar 20) and longest grant wait 47.5 s (bar 30), 18.3 grants against 28.1 asks a minute on main (P2-1140). Scenarios and the soak judge the frame with standS 40 as a lock ceiling until this row closes. Levers in order: re-measure after the split lane plan P2-1157 frees the f:jf4853 exits; then the parked phase module (branch task/P2-1156-junction-phases 9b20b59bd); then ring density (32f6f6d36). DEFERRED.md rows.",
+      "from": "P2-1156",
+      "state": "open"
+    },
+    {
+      "id": "R-254",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "props",
+      "class": "",
+      "sev": "3m",
+      "where": "parked_moto",
+      "what": "thin white shards under the rear mudguard; mirror stalks thin and spiky on LOD1",
+      "from": "P2-850",
+      "state": "open"
+    },
+    {
+      "id": "R-255",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "props",
+      "class": "",
+      "sev": "3m",
+      "where": "parked_moto, parked_scooter",
+      "what": "the white helmet visor reads as black and white blocks",
+      "from": "P2-850",
+      "state": "open"
+    },
+    {
+      "id": "R-256",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "props",
+      "class": "",
+      "sev": "3m",
+      "where": "parked two-wheelers",
+      "what": "bikes without helmets may keep a faint baked shadow at the grips",
+      "from": "P2-850",
+      "state": "open"
+    },
+    {
+      "id": "R-257",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "props",
+      "class": "",
+      "sev": "check",
+      "where": "parked_moto",
+      "what": "the RE Classic 350 stands in for the Splendor-class commuter until a Splendor source exists",
+      "from": "P2-850",
+      "state": "open"
     }
   ],
   "notes": [
