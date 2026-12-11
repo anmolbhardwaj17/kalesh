@@ -1,0 +1,127 @@
+{
+  "$schema": "../schemas/format.schema.json",
+  "id": "trailer_wide",
+  "title": "Trailer, wide",
+  "untested": true,
+  "shapes": [
+    {
+      "size": "1920x1080",
+      "role": "master",
+      "letterbox": 2.39
+    }
+  ],
+  "fps": [
+    24,
+    30
+  ],
+  "length_s": {
+    "min": 60,
+    "max": 90
+  },
+  "pacing": {
+    "shot_s": {
+      "min": 0.3
+    },
+    "hook": {
+      "motion_by_s": 0.5,
+      "premise_by_s": 5
+    },
+    "slideshow_within_pct": 15,
+    "stopdown": true,
+    "end": [
+      "button",
+      "end_card"
+    ],
+    "end_card_s": 2
+  },
+  "structure": [
+    {
+      "act": "act1",
+      "share": 0.3,
+      "what": "The world and the premise"
+    },
+    {
+      "act": "act2",
+      "share": 0.4,
+      "what": "The stakes rise"
+    },
+    {
+      "act": "stopdown",
+      "share": 0.05,
+      "what": "The silence"
+    },
+    {
+      "act": "act3",
+      "share": 0.2,
+      "what": "The peak, fast",
+      "drop": true
+    },
+    {
+      "act": "button",
+      "share": 0.05,
+      "what": "Title, then one last beat"
+    }
+  ],
+  "text": {
+    "events": {
+      "min": 2,
+      "max": 8
+    },
+    "max_chars": 42,
+    "lines_on_screen": 1,
+    "across_cut": false,
+    "candidates": 5
+  },
+  "audio": {
+    "music": "cut_to_track",
+    "loudness_lufs": -14,
+    "true_peak_dbtp": -1
+  },
+  "layers": [
+    "footage",
+    "text",
+    "card",
+    "music",
+    "sfx",
+    "voice"
+  ],
+  "platforms": [
+    "youtube",
+    "x",
+    "store_page"
+  ],
+  "delivery": {
+    "masters": [
+      {
+        "platform": "youtube",
+        "shape": "1920x1080"
+      },
+      {
+        "platform": "x",
+        "shape": "1920x1080"
+      },
+      {
+        "platform": "store_page",
+        "shape": "1920x1080"
+      }
+    ],
+    "cover": {
+      "shape": "1920x1080"
+    },
+    "caption": true,
+    "sync_note": false
+  },
+  "stages": [
+    "treatment",
+    "scout",
+    "plan",
+    "previs",
+    "animatic",
+    "plates",
+    "edit",
+    "sound",
+    "finish",
+    "preflight",
+    "critic"
+  ]
+}

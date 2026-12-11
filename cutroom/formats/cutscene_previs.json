@@ -1,0 +1,76 @@
+{
+  "$schema": "../schemas/format.schema.json",
+  "id": "cutscene_previs",
+  "title": "Cutscene previs (a shot list for an in-engine scene)",
+  "about": "The output is shot files that the runtime plays, not a video.",
+  "untested": true,
+  "shapes": [
+    {
+      "size": "1920x1080",
+      "role": "master",
+      "letterbox": 2.39,
+      "letterbox_required": true
+    }
+  ],
+  "fps": [
+    30
+  ],
+  "length_s": {
+    "min": 1
+  },
+  "pacing": {
+    "shot_s": {
+      "min": 0.5
+    },
+    "hook": {},
+    "end": [
+      "cut_out",
+      "black"
+    ]
+  },
+  "structure": [
+    {
+      "act": "setup",
+      "share": 0.25,
+      "what": "Where we are"
+    },
+    {
+      "act": "turn",
+      "share": 0.5,
+      "what": "What happens"
+    },
+    {
+      "act": "out",
+      "share": 0.25,
+      "what": "Hand back to play"
+    }
+  ],
+  "text": {
+    "events": {
+      "min": 0,
+      "max": 0
+    },
+    "max_chars": 0,
+    "candidates": 0
+  },
+  "audio": {
+    "music": "none"
+  },
+  "layers": [
+    "footage"
+  ],
+  "platforms": [],
+  "delivery": {
+    "masters": [],
+    "caption": false,
+    "sync_note": false,
+    "shot_files": true
+  },
+  "stages": [
+    "treatment",
+    "scout",
+    "plan",
+    "previs",
+    "animatic"
+  ]
+}

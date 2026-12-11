@@ -13,24 +13,26 @@ const GOOD = {
   sound: path.join(DEMO, 'pieces/demo01/sound.json'),
   look: path.join(DEMO, 'style/looks/clean.json'),
   delivery: path.join(DEMO, 'pieces/demo01/delivery.json'),
+  format: path.join(DEMO, '..', '..', 'formats', 'short_vertical.json'),
 };
 const good = (kind) => JSON.parse(fs.readFileSync(GOOD[kind], 'utf8'));
 const paths = (r) => r.errors.map((e) => e.path);
 
-describe('the six schemas', () => {
-  it('cover the six kinds and pass every demo file', () => {
-    expect(KINDS).toEqual(['brief', 'plan', 'edit', 'sound', 'look', 'delivery']);
+describe('the seven schemas', () => {
+  it('cover the seven kinds and pass every demo file', () => {
+    expect(KINDS).toEqual(['brief', 'plan', 'edit', 'sound', 'look', 'delivery', 'format']);
     for (const k of KINDS) expect(validateFile(k, GOOD[k]), k).toEqual({ ok: true, errors: [] });
   });
 
   // One bad file per kind, refused with the field named.
   const BAD = {
-    brief: [(d) => { d.lines.push('This line is far too long to read on a phone screen'); }, 'lines[1]'],
+    brief: [(d) => { d.lines[1] = ''; }, 'lines[1]'],
     plan: [(d) => { delete d.shots[1].capture; }, 'shots[1].capture'],
     edit: [(d) => { d.clips[1].cut = 'star_wipe'; }, 'clips[1].cut'],
     sound: [(d) => { d.cues[2].gain_db = 30; }, 'cues[2].gain_db'],
     look: [(d) => { d.grade.lift = [0, 0]; }, 'grade.lift'],
     delivery: [(d) => { d.masters[0].codec = 'gif'; }, 'masters[0].codec'],
+    format: [(d) => { d.shapes[1].role = 'poster'; }, 'shapes[1].role'],
   };
   for (const kind of Object.keys(BAD)) {
     it(`${kind}: refuses a bad file and names ${BAD[kind][1]}`, () => {
@@ -93,6 +95,15 @@ describe('the six schemas', () => {
 });
 
 describe('validateSchema', () => {
+  it('anyOf passes on any branch and reports the branch whose type fits', () => {
+    const s = { type: 'object', properties: { r: { anyOf: [{ type: 'null' }, { type: 'object', required: ['min'], properties: { min: { type: 'number' } } }] } } };
+    expect(validateSchema(s, { r: null })).toEqual([]);
+    expect(validateSchema(s, { r: { min: 1 } })).toEqual([]);
+    expect(validateSchema(s, { r: { min: 'x' } }).map((e) => e.path)).toEqual(['r.min']);
+    expect(validateSchema(s, { r: 'x' }).length).toBe(1);
+  });
+
+
   it('handles refs, integers, const and uniqueItems', () => {
     const s = { $defs: { n: { type: 'integer', minimum: 0 } }, type: 'object', properties: { a: { $ref: '#/$defs/n' }, b: { const: 'x' }, c: { type: 'array', uniqueItems: true } } };
     expect(validateSchema(s, { a: 1.5, b: 'y', c: [1, 1] }).map((e) => e.path)).toEqual(['a', 'b', 'c[1]']);
