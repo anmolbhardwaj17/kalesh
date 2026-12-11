@@ -5,7 +5,11 @@
 ## LOST_M for LOST_S), and for the cameo mode (the police jeep): cameo (follows for cameo_s, never catches), leave (it
 ## turns off at the next junction on the path chaser.gd builds with leave_path()), off (past the turn), and pinned
 ## (P2-1077: a cameo with pin_s above 0 pins a player who stands within PIN_M of it for pin_s while it follows: M02's
-## 'The police stopped you'; the jeep then stands), and for the flee mode (P2-1143, M03's stolen car): flee (it drives
+## 'The police stopped you'; the jeep then stands); P2-1152, a cameo with a way in from a side arm (set_entry,
+## cameo_entry.gd) starts held (standing up the arm out of sight until the player nears the junction: RELEASE_S at
+## their speed, at least RELEASE_MIN_M), enter (down the arm to its stop line), meet (standing at the stop line, its nose
+## to the player's road, until the player has passed the mouth or MEET_MAX_S), then cameo (cameo_s counts from here);
+## and for the flee mode (P2-1143, M03's stolen car): flee (it drives
 ## to its place `dest` on routes chaser.gd asks for, turning away from the player at junctions, flee_model.gd), arrived
 ## (within ARRIVE_M of the place; it stands) and away (the player more than AWAY_M behind for AWAY_S: 'He got away').
 ## Driving: pure pursuit on a look-ahead point of the route (routed again every ROUTE_S), straight at the player when
@@ -58,6 +62,14 @@ const FLEE_ROUTE_S := 4.0
 const FLEE_REROUTE_LEFT_M := 60.0
 ## Its speed cap on a small road (a getaway pushes harder than a hunter).
 const FLEE_SMALL_KMH := 40.0
+## P2-1152, the way in from a side arm: released when the player is this many seconds of their speed from the mouth,
+## or this near (m); the arm is driven at most at ENTER_KMH; the meet ends once the player is PASSED_M past the mouth
+## (along their way) or after MEET_MAX_S.
+const RELEASE_S := 6.0
+const RELEASE_MIN_M := 40.0
+const ENTER_KMH := 30.0
+const MEET_MAX_S := 12.0
+const PASSED_M := 4.0
 
 var mode := "hunt"
 var state := "hunt"
@@ -95,6 +107,13 @@ var _back_steer := 0.0
 var _seg := 1
 ## The leave path's turn piece entered (cameo).
 var turned := false
+## P2-1152: the junction mouth of the way in (Vector3.INF: none), the seconds of the follow (cameo_s counts these), the
+## meet's seconds, the player's distance to the mouth at the release and the nearest it came while held.
+var mouth := Vector3.INF
+var cameo_t := 0.0
+var meet_t := 0.0
+var release_m := -1.0
+var held_min_m := INF
 
 
 func setup(chase_mode: String, top: float, cameo: float, pin := 0.0, to := Vector3.INF) -> void:
@@ -107,7 +126,28 @@ func setup(chase_mode: String, top: float, cameo: float, pin := 0.0, to := Vecto
 
 
 func active() -> bool:
-	return state in ["hunt", "search", "cameo", "leave", "off", "flee"]
+	return state in ["hunt", "search", "cameo", "leave", "off", "flee", "enter"]
+
+
+## P2-1152: the way in from a side arm: held at the first point of `arm` (the drive to the stop line) until released.
+func set_entry(junction_mouth: Vector3, arm: PackedVector3Array) -> void:
+	mouth = junction_mouth
+	path = arm
+	_seg = 1
+	state = "held"
+	held_min_m = INF
+
+
+## True once the player at `pp` moving `vel` is past the mouth: PASSED_M beyond it along their way (or, standing, along
+## the jeep's own way out, the mouth to where the player is).
+func player_passed(pp: Vector3, vel: Vector3) -> bool:
+	if mouth == Vector3.INF:
+		return true
+	var d := Vector2(pp.x - mouth.x, pp.z - mouth.z)
+	var v := Vector2(vel.x, vel.z)
+	if v.length() < 0.5:
+		return false
+	return d.dot(v.normalized()) > PASSED_M
 
 
 ## True when the car should ask for a new route now (every ROUTE_S while it hunts, searches or follows; a fleeing car
@@ -165,6 +205,25 @@ func step(dt: float, me: Dictionary, pl: Dictionary, seen: bool) -> Array[String
 	elif close and dist > CLOSE_OUT_M:
 		close = false
 	match state:
+		"held":
+			# P2-1152: out of sight up the side arm until the player nears the junction
+			var to_m := flat(pp, mouth)
+			held_min_m = minf(held_min_m, to_m)
+			if to_m <= maxf(RELEASE_MIN_M, float(pl.get("speed", 0.0)) * RELEASE_S):
+				state = "enter"
+				release_m = to_m
+				evs.append("release")
+		"enter":
+			if player_passed(pp, pl.get("vel", Vector3.ZERO)):
+				_join(evs)
+			elif path.size() >= 2 and length_of(path) - float(project(path, mp).s) < 1.5 and absf(float(me.speed)) < 0.6:
+				state = "meet"
+				meet_t = 0.0
+				evs.append("meet")
+		"meet":
+			meet_t += dt
+			if player_passed(pp, pl.get("vel", Vector3.ZERO)) or meet_t >= MEET_MAX_S:
+				_join(evs)
 		"hunt", "search":
 			close_t = close_t + dt if dist <= CAUGHT_M else 0.0
 			lost_t = lost_t + dt if (not seen and dist > LOST_M) else 0.0
@@ -204,14 +263,23 @@ func step(dt: float, me: Dictionary, pl: Dictionary, seen: bool) -> Array[String
 
 
 func _cameo_step(dt: float, pl: Dictionary, evs: Array[String]) -> void:
+	cameo_t += dt
 	var standing := float(pl.get("speed", 0.0)) < PIN_MS and dist <= PIN_M
 	pin_t = pin_t + dt if (pin_s > 0.0 and standing) else 0.0
 	if pin_s > 0.0 and pin_t >= pin_s:
 		state = "pinned"
 		evs.append("pinned")
-	elif t >= cameo_s:
+	elif cameo_t >= cameo_s:
 		state = "leave"
 		evs.append("cameo_end")
+
+
+## P2-1152: from the side arm into the follow: the route is asked at once.
+func _join(evs: Array[String]) -> void:
+	state = "cameo"
+	cameo_t = 0.0
+	route_t = INF
+	evs.append("join")
 
 
 func _stand_log(dt: float, sp: float, mp: Vector3, evs: Array[String]) -> void:
@@ -231,7 +299,7 @@ func _stand_log(dt: float, sp: float, mp: Vector3, evs: Array[String]) -> void:
 func drive(dt: float, me: Dictionary, pl: Dictionary) -> Dictionary:
 	var out := {"throttle": 0.0, "brake": 0.0, "steer": 0.0}
 	var sp := float(me.speed)
-	if not active() or (state in ["off", "flee"] and path.size() < 2):
+	if not active() or (state in ["off", "flee", "enter"] and path.size() < 2):
 		out.brake = 1.0 if absf(sp) > 0.4 else 0.0
 		return out
 	if back_t > 0.0:
@@ -259,6 +327,8 @@ func drive(dt: float, me: Dictionary, pl: Dictionary) -> Dictionary:
 	var err := wrapf(want - float(me.heading), -PI, PI)
 	out.steer = clampf(err * STEER_GAIN, -1.0, 1.0)
 	var vmax := top_kmh / 3.6
+	if state == "enter":
+		vmax = minf(vmax, ENTER_KMH / 3.6)
 	if small:
 		vmax = minf(vmax, (FLEE_SMALL_KMH if state == "flee" else SMALL_KMH) / 3.6)
 	var v := maxf(minf(4.0, vmax), vmax * (1.0 - bend / 1.3))
@@ -274,6 +344,11 @@ func drive(dt: float, me: Dictionary, pl: Dictionary) -> Dictionary:
 		v = minf(v, sqrt(2.0 * 3.0 * maxf(0.0, left - 2.0)))
 	if state == "off" and left < 3.0:
 		v = 0.0
+	# P2-1152: down the side arm to a stop on its stop line (the path's end)
+	if state == "enter" and is_finite(left):
+		v = minf(v, sqrt(2.0 * 3.0 * maxf(0.0, left - 0.5)))
+		if left < 1.0:
+			v = 0.0
 	if v < 0.3 and absf(sp) < 0.5:
 		# no pedal near a standstill: the parking hold (a brake here would reverse)
 		stuck_t = 0.0
@@ -298,7 +373,8 @@ func drive(dt: float, me: Dictionary, pl: Dictionary) -> Dictionary:
 
 func snapshot() -> Dictionary:
 	return {"state": state, "t": t, "close": close, "close_t": close_t, "lost_t": lost_t, "last_seen": last_seen,
-		"last_vel": last_vel, "turned": turned, "pin_t": pin_t, "away_t": away_t}
+		"last_vel": last_vel, "turned": turned, "pin_t": pin_t, "away_t": away_t, "cameo_t": cameo_t, "meet_t": meet_t,
+		"mouth": mouth, "release_m": release_m}
 
 
 func restore(s: Dictionary) -> void:
@@ -312,6 +388,10 @@ func restore(s: Dictionary) -> void:
 	turned = bool(s.get("turned", false))
 	pin_t = float(s.get("pin_t", 0.0))
 	away_t = float(s.get("away_t", 0.0))
+	cameo_t = float(s.get("cameo_t", t))
+	meet_t = float(s.get("meet_t", 0.0))
+	mouth = s.get("mouth", Vector3.INF)
+	release_m = float(s.get("release_m", -1.0))
 	path = PackedVector3Array()
 	route_t = INF
 	stop_t = 0.0

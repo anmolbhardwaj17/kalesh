@@ -17,6 +17,8 @@
 ## main road) are route hints the minimap marks while it runs (route_hints(); info().routeHints).
 ## P2-1149 (R-047): the marker is mission_marker.gd (a marigold ground ring, a fading wall of light and a floating
 ## diamond) on the city's ground, no longer the grey column; info().markerLook reads it.
+## P2-1152: a `say` with `on: <event type>` waits for that event from the objective's actor (M02: SI Meera Rana's lines
+## as her jeep is released from its side road, chaser:release), at most SAY_ON_MAX_S of the objective, then plays.
 extends Node
 
 const Core := preload("res://missions/mission_core.gd")
@@ -29,6 +31,11 @@ var _marker: Marker = null
 var _connected := false
 ## The save's checkpoint before the start (a quit puts it back).
 var _cp_before: Variant = null
+## P2-1152: the objective whose `say` waits for its event (-1: none), the events seen up to, the seconds waited.
+const SAY_ON_MAX_S := 45.0
+var _say_wait := -1
+var _say_seq := 0
+var _say_t := 0.0
 
 
 func _ready() -> void:
@@ -141,6 +148,34 @@ func _tick(dt: float) -> void:
 	if get_tree().current_scene == null:
 		return
 	core.tick(dt)
+	if _say_wait >= 0:
+		_say_on(dt)
+
+
+## P2-1152: plays the waiting objective's lines once its event came from its actor (or SAY_ON_MAX_S passed); dropped
+## when the objective is no longer the running one.
+func _say_on(dt: float) -> void:
+	var objs: Array = core.data.get("objectives", [])
+	if core.state != "running" or core.index != _say_wait or _say_wait >= objs.size():
+		_say_wait = -1
+		return
+	var o: Dictionary = objs[_say_wait]
+	var s: Dictionary = o.say
+	_say_t += dt
+	var hit := _say_t >= SAY_ON_MAX_S
+	var ev := get_node_or_null("/root/GameEvents")
+	if ev != null and not hit:
+		for e: Dictionary in ev.since(_say_seq):
+			_say_seq = int(e.seq)
+			var d: Variant = e.get("data")
+			if str(e.type) == str(s.on) and (str(o.get("actor", "")) == "" or (d is Dictionary and str(d.get("actor", "")) == str(o.actor))):
+				hit = true
+				break
+	if hit:
+		_say_wait = -1
+		var lines := get_node_or_null("/root/Lines")
+		if lines != null:
+			lines.say(str(s.get("set", "")), s.get("ids", []), lines.Model.MISSION)
 
 
 func _on_event(type: String, d: Dictionary) -> void:
@@ -166,12 +201,19 @@ func _say(i: int) -> void:
 	if lines == null or i < 0 or i >= objs.size():
 		return
 	var s: Variant = (objs[i] as Dictionary).get("say")
+	if s is Dictionary and str(s.get("on", "")) != "":
+		var ev := get_node_or_null("/root/GameEvents")
+		_say_wait = i
+		_say_seq = int(ev.seq) if ev != null else 0
+		_say_t = 0.0
+		return
 	if s is Dictionary:
 		lines.say(str(s.get("set", "")), s.get("ids", []), lines.Model.MISSION)
 
 
 ## A fail, retry, skip or quit stops the mission's talk.
 func _hush() -> void:
+	_say_wait = -1
 	var lines := get_node_or_null("/root/Lines")
 	if lines != null:
 		lines.stop(lines.Model.MISSION)
