@@ -4120,6 +4120,30 @@
       "what": "two 862 KB text LUTs at 33 points are committed; bake at 65 points or keep binary",
       "from": "P2X-007",
       "state": "open"
+    },
+    {
+      "id": "R-327",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "film titles",
+      "class": "",
+      "sev": "check",
+      "where": "demo pack wide shape",
+      "what": "location lines are 26 px, 5.3 px on a phone; the Kalesh pack (P2-492) should size wide text from the phone sheet",
+      "from": "P2X-008",
+      "state": "open"
+    },
+    {
+      "id": "R-328",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "film titles",
+      "class": "",
+      "sev": "check",
+      "where": "safe areas",
+      "what": "the platforms' safe areas have no checked numbers in REELS yet; demo values are stand-ins",
+      "from": "P2X-008",
+      "state": "open"
     }
   ],
   "notes": [

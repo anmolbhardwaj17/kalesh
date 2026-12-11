@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-11T22:29:53.834Z",
+  "updated": "2026-12-11T22:54:20.582Z",
   "phases": [
     {
       "id": "P0",
@@ -42436,14 +42436,17 @@
       "agent": "builder",
       "priority": 3,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-12-11T14:48:45.383Z",
       "type": "tooling",
       "lane": "reel",
       "order": 100,
-      "started": "2026-12-11T22:29:53.834Z"
+      "started": "2026-12-11T22:29:53.834Z",
+      "done": "2026-12-11T22:54:20.559Z",
+      "summary": "cutroom overlay: text events and logo cards rendered to alpha clips from the style pack (sizes, positions, fonts, safe rectangles per shape and platform), composited by the assembly. HTML and CSS through headless Chrome behind one backend interface (Remotion not used: the guard forbids runtime deps; decisions.md). Bad events refused before render (outside safe area, across a cut, over the line limit). All 4 demo events inside the safe area in both shapes; 0 hard-coded sizes; a second pack changes the look with no code; plate pixels outside alpha unchanged (max 0 of 255). Phone sheet read. 226 cutroom tests. check:merge OK f33b0d3ac.",
+      "commit": "f33b0d3ac"
     },
     {
       "id": "P2X-009",
