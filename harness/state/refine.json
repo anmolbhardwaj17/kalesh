@@ -4204,6 +4204,42 @@
       "what": "camera shake has no pause menu row and attack, block, dodge have no pad buttons",
       "from": "P2-1162",
       "state": "open"
+    },
+    {
+      "id": "R-334",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "film text",
+      "class": "",
+      "sev": "10m",
+      "where": "9:16 location title",
+      "what": "lines 2 and 3 read 9.4 px on a phone and are faint over pale sky and the pole",
+      "from": "P2-492",
+      "state": "open"
+    },
+    {
+      "id": "R-335",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "film text",
+      "class": "",
+      "sev": "10m",
+      "where": "16:9 hook line",
+      "what": "centred over the busy street, 9.3 px on a phone, weak contrast",
+      "from": "P2-492",
+      "state": "open"
+    },
+    {
+      "id": "R-336",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "film end card",
+      "class": "",
+      "sev": "3m",
+      "where": "wordmark",
+      "what": "the brown DELHI line is barely readable on the dark field; the black-ground request may fix it",
+      "from": "P2-492",
+      "state": "open"
     }
   ],
   "notes": [

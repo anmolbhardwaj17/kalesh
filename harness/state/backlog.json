@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-11T23:01:09.572Z",
+  "updated": "2026-12-11T23:35:47.897Z",
   "phases": [
     {
       "id": "P0",
@@ -21449,7 +21449,7 @@
       "agent": "builder",
       "priority": 3,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [
         "REELS.md 'Text rules' (P2-486) is the source for text_styles.json: title line 30 px, lines 2 and 3 at 26 px, subtitle 34 px white or yellow in a square translucent box; safe area on 1080x1920 is the top 230 px, bottom 480 px and right 140 px from y 900 down (stricter than the 10 and 20 percent in this task's text: the pixel numbers win)."
@@ -21458,7 +21458,10 @@
       "type": "tooling",
       "lane": "reel",
       "order": 110,
-      "started": "2026-12-11T23:01:09.572Z"
+      "started": "2026-12-11T23:01:09.572Z",
+      "done": "2026-12-11T23:35:47.879Z",
+      "summary": "Kalesh style pack: game/data/cine/text_styles.json is the one source (owner positions), harness/film/style/pack.json points at fonts, sounds, looks, music; cutroom stylepack.mjs and key.mjs; end card field and hold_s. Golden plate proof: 9:16 boxes exact (title right 990 top 270, subtitle bottom 1420, hook 540,820), 16:9 inside safe; end card 1.200 s, wordmark fringe 0 of 21,650 edge px. Phone sheets read. Request keyart_kalesh_wordmark_black. 240 cutroom tests. check:merge OK 47f13c1ab.",
+      "commit": "aaf3f2688"
     },
     {
       "id": "P2-493",
