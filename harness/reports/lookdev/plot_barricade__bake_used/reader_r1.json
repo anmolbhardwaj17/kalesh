@@ -1,0 +1,37 @@
+{
+ "asset": "plot_barricade__bake_used",
+ "sheet": "sheet.jpg",
+ "photo": "photo 2026-11-14, the owner, owner reference, local only",
+ "maker": "P2-835 builder",
+ "reader": "P2-835 look-dev reader",
+ "model": "sonnet",
+ "batch": [
+  "road_bollard__bake_used",
+  "traffic_cone__bake_used",
+  "plot_barricade__bake_used"
+ ],
+ "bar": "common",
+ "minutes": 6,
+ "rows": [
+  {
+   "differs": "Black diagonal hazard stripes on the panel ends are not visible in the photo, which shows a plain yellow panel with a dark line of text; stripes read clearly at 10 m",
+   "notice": 10
+  },
+  {
+   "differs": "Panel is a darker orange-mustard than the bright yellow frame; the photo barricade is one yellow",
+   "notice": 3
+  },
+  {
+   "differs": "Faint diagonal seams across the printed sheet cells: not visible at the sheet's scale, only a suspicion",
+   "notice": 0
+  },
+  {
+   "differs": "Paint is clean and fresh; photo barricades are dusty and scuffed with rust at the feet",
+   "notice": 3
+  },
+  {
+   "differs": "Photo barricades are often joined in a line or leaning; the single clean standing unit looks staged",
+   "notice": 0
+  }
+ ]
+}

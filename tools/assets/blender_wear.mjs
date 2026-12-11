@@ -432,6 +432,32 @@ export const WEAR_KINDS = {
     kit_glass: { bare: '#3e4746', rough: 0.1, bare_rough: 0.3 },
     concrete_precast: { bare: '#a49e94', rough: 0.9, bare_rough: 0.95 },
   },
+  // (P2-835) The steel road bollard: its hot dip zinc dulls and spots with rust where knocks bare it (as the road
+  // lamp's mast), rust blooms round the anchor nuts and the weld bead at the plate where water stands (used and old);
+  // the reflective tape chips and tears back to the zinc under it at its edges.
+  road_bollard: {
+    metal_galvanised: { bare: '#6f5d4d', rough: 0.5, bare_rough: 0.8,
+      regions: [{ x: [-0.13, 0.13], z: [0.0, 0.035], soft: 0.02, col: '#6b4b37', cover: 0.5, states: ['used', 'old'] }] },
+    kit_paint: { bare: '#7c7d79', rough: 0.35, bare_rough: 0.55 },
+  },
+  // (P2-835) The traffic cone: through-coloured PVC scuffs to its own dull, sun-paled orange (never another paint), and
+  // the white film tears back to that orange; a tyre's black rub on its east side at wheel height where it was run over
+  // (used and old).
+  traffic_cone: {
+    plastic_moulded: { bare: '#a3603f', rough: 0.6, bare_rough: 0.85, edge_k: 0.4,
+      regions: [{ x: [0.02, 0.17], z: [0.16, 0.34], soft: 0.05, col: '#4d4642', cover: 0.4, states: ['used', 'old'] }] },
+  },
+  // (P2-835) The Delhi Police barricade: the yellow enamel chips to rust on the tube arrises, the welds and the feet;
+  // rust runs down from the welds of the middle rail (used and old); the castors' grey paint to rust; the printed sheet's
+  // paint chips at its pressed border to the grey primer, and the road's dust settles over its lower half.
+  plot_barricade: {
+    metal_painted: { bare: '#5c3e2c', rough: 0.5, bare_rough: 0.85, edge_k: 0.6,
+      regions: [
+        ...[-0.96, 0.96].map((x) => ({ x: [x - 0.03, x + 0.03], z: [0.2, 0.58], soft: 0.02, col: '#7a4a30', cover: 0.45, fall: 'down', zs: 3, xs: 1.4, states: ['used', 'old'] })),
+      ] },
+    print_sign: { bare: '#8a8478', rough: 0.45, bare_rough: 0.8,
+      regions: [{ x: [-0.96, 0.96], z: [0.62, 0.78], soft: 0.06, col: '#9d8874', cover: 0.3, fall: 'up', zs: 2, xs: 1.4, states: ['used', 'old'] }] },
+  },
   // (P2-852) The signs: hot dip galvanised posts and channels wear to dull zinc spotted with rust (as the road lamp), and
   // rust runs down each post from under its lower clamp, where the U bolt's cut threads and the plate hold water (used
   // and old); the retroreflective sheeting chips at the rim and the rivet heads to the bare aluminium sheet, and a film
@@ -631,7 +657,7 @@ WEAR_KINDS.k2_window_bay_ac = {
  * far as the curvature does: a 4 mm reach on a handcart's 4 mm arris is a 1 px line at 3 m, while a thela's green
  * paint is chipped back a centimetre or two along every arris (Street View 04 of Netaji Subhash Marg, 2025-10).
  */
-export const WEAR_CURV_M = { dustbin_street: 0.01, police_booth: 0.012, road_sign: 0.008, sign_post: 0.008, traffic_signal: 0.006, electric_box: 0.02, electric_pole: 0.01, handcart: 0.015, barricade_water_red: 0.012, lamp_street_pole: 0.01, cc_lamp_heritage: 0.008, cp_column: 0.012, cp_colonnade_bay: 0.012, cp_walk_strip: 0.006, cp_colonnade_lamp: 0.004, k2_window_bay: 0.01, k2_window_bay_ac: 0.01, k3_window_band: 0.01, facade_window_bay: 0.01, facade_shutter_box: 0.008, bus_stop: 0.01 };
+export const WEAR_CURV_M = { road_bollard: 0.006, traffic_cone: 0.008, plot_barricade: 0.006, dustbin_street: 0.01, police_booth: 0.012, road_sign: 0.008, sign_post: 0.008, traffic_signal: 0.006, electric_box: 0.02, electric_pole: 0.01, handcart: 0.015, barricade_water_red: 0.012, lamp_street_pole: 0.01, cc_lamp_heritage: 0.008, cp_column: 0.012, cp_colonnade_bay: 0.012, cp_walk_strip: 0.006, cp_colonnade_lamp: 0.004, k2_window_bay: 0.01, k2_window_bay_ac: 0.01, k3_window_band: 0.01, facade_window_bay: 0.01, facade_shutter_box: 0.008, bus_stop: 0.01 };
 
 /** The material table of a kind for the Blender job: every material of the glb gets an entry. */
 export function wearMaterials(kind, materialNames) {

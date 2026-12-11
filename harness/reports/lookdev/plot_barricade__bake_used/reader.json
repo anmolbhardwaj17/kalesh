@@ -1,0 +1,9 @@
+{"asset":"plot_barricade__bake_used","sheet":"sheet.jpg","photo":"photo 2026-11-14, the owner, owner reference, local only","maker":"P2-835 builder","reader":"P2-835 look-dev reader r2","model":"sonnet","batch":["plot_barricade__bake_used"],"bar":"common","minutes":4,"rows":[
+{"differs":"Black diagonal hazard stripes on the panel ends are gone in the new version and the panel is plain yellow with Hindi and English text, as in the photo. The change shows in every angle and light. Not a difference any more.","notice":0},
+{"differs":"New panel yellow looks a little paler and flatter than the photo's deep saturated yellow, most in open shade and dusk cells.","notice":3},
+{"differs":"Text is smaller and thinner than the photo's bold DELHI POLICE lettering, and the Hindi line is dark with little of the photo's red. Unreadable at 10 m in both.","notice":3},
+{"differs":"New barricade has a clean unworn finish: no dirt, scuffs, dents or faded paint like the photo's street-worn panel.","notice":3},
+{"differs":"Lower frame is a row of thin vertical bars with a plain rail, wider and more open than what shows under the photo's panel. The photo is partly hidden by people, so this is uncertain.","notice":3},
+{"differs":"At 10 m the new barricade reads as a small yellow board on legs, matching the photo's yellow block. No shape or colour mismatch seen.","notice":0},
+{"differs":"Photo has crowd, rickshaws and shopfronts around the barricade. The sheet has a bare pavement. This is scene, not asset.","notice":0}
+]}

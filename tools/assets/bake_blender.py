@@ -679,6 +679,16 @@ def add_print(m, pr):
     else:
         mix.inputs[6].default_value = tuple(bsdf.inputs["Base Color"].default_value)
     col = ti.outputs["Color"]
+    if pr.get("lift") is not None:
+        # (P2-835) a print's black lifted toward white by `lift` (linear): an ink or enamel black is about 0.02 to 0.03,
+        # not the image's 0 (the base colour check wants 30 sRGB at least)
+        lf = node(nt, "ShaderNodeMix", (-450, -400))
+        lf.data_type = "RGBA"
+        lf.blend_type = "MIX"
+        lf.inputs[0].default_value = float(pr["lift"])
+        nt.links.new(col, lf.inputs[6])
+        lf.inputs[7].default_value = (1.0, 1.0, 1.0, 1.0)
+        col = lf.outputs[2]
     if pr.get("gain") is not None:
         # (P2-1056) a print's albedo scale (linear): a printed flex or paper white is about 0.8, not the image's 1.0
         g = float(pr["gain"])
