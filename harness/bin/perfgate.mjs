@@ -109,6 +109,17 @@ export function msTriple(s, missing = 'n/a') {
   return s && typeof s.p95 === 'number' ? `${f1(s.p50)} / ${f1(s.p95)} / ${f1(s.max)}` : missing;
 }
 
+/**
+ * P2-1189: the draw call text of a perf block: "draw calls 3D 993 + HUD 139" when the perf carries the split
+ * (drawCalls3d, canvasDrawCalls), "draw calls 993" for an older perf with the total only, "draw calls -" for none.
+ * `short`: "993+139" or "993", for table columns.
+ */
+export function drawCallsText(perf, short = false) {
+  const r = (v) => (num(v) ? Math.round(v) : '-');
+  if (num(perf?.drawCalls3d)) return short ? `${r(perf.drawCalls3d)}+${r(perf.canvasDrawCalls)}` : `draw calls 3D ${r(perf.drawCalls3d)} + HUD ${r(perf.canvasDrawCalls)}`;
+  return short ? String(r(perf?.drawCalls)) : `draw calls ${r(perf?.drawCalls)}`;
+}
+
 /** The compact per scenario perf summary stored in sweep reports and served to the dashboard. */
 export function perfSummary(perf) {
   if (!perf) return null;
@@ -122,6 +133,8 @@ export function perfSummary(perf) {
     rafP95: num(perf.p95FrameMs) ? Math.round(perf.p95FrameMs * 10) / 10 : null,
     fps: typeof perf.avgFps === 'number' ? Math.round(perf.avgFps * 10) / 10 : null,
     drawCalls: perf.drawCalls ?? null,
+    drawCalls3d: perf.drawCalls3d ?? null,
+    canvasDrawCalls: perf.canvasDrawCalls ?? null,
     triangles: perf.triangles ?? null,
     gpuMB: perf.gpuMB ?? null,
     load: l ? { avg1: Math.round(l.avg1 * 100) / 100, cores: l.cores, loaded: l.loaded } : null,
@@ -139,12 +152,12 @@ export function perfSummary(perf) {
 /** Text table of perf rows ({name, perf}) for the verify and sweep console summaries. Gate comes right after the name. */
 export function perfTable(rows) {
   // P2B-102: `gpu cost` is the stable GPU cost (ms per frame at full clock), the gate's GPU number.
-  const head = `    ${'scenario'.padEnd(26)} ${'gate'.padEnd(20)} ${'cpu ms p50/p95/max'.padEnd(20)} ${'gpu cost'.padEnd(9)} ${'raw gpu p50/p95/max'.padEnd(20)} ${'rAF p95'.padStart(7)} ${'fps'.padStart(5)} ${'calls'.padStart(5)}  load`;
+  const head = `    ${'scenario'.padEnd(26)} ${'gate'.padEnd(20)} ${'cpu ms p50/p95/max'.padEnd(20)} ${'gpu cost'.padEnd(9)} ${'raw gpu p50/p95/max'.padEnd(20)} ${'rAF p95'.padStart(7)} ${'fps'.padStart(5)} ${'calls 3D+HUD'.padStart(12)}  load`;
   const lines = rows.map(({ name, perf }) => {
     const gpu = msTriple(perf?.gpuMs, 'unavailable');
     const st = stableGpuMs(perf);
     const cost = st != null ? f2(st) : '-';
-    return `    ${name.padEnd(26)} ${gateLabel(perf).padEnd(20)} ${msTriple(perf?.cpuMs).padEnd(20)} ${cost.padEnd(9)} ${gpu.padEnd(20)} ${f1(perf?.p95FrameMs).padStart(7)} ${f1(perf?.avgFps).padStart(5)} ${String(perf?.drawCalls ?? '-').padStart(5)}  ${loadText(perf)}`;
+    return `    ${name.padEnd(26)} ${gateLabel(perf).padEnd(20)} ${msTriple(perf?.cpuMs).padEnd(20)} ${cost.padEnd(9)} ${gpu.padEnd(20)} ${f1(perf?.p95FrameMs).padStart(7)} ${f1(perf?.avgFps).padStart(5)} ${drawCallsText(perf, true).padStart(12)}  ${loadText(perf)}`;
   });
   const notes = [...new Set(rows.map(({ perf }) => (perf && !perf.gpuMs && perf.gpuNote) || null).filter(Boolean))].map((n) => `    gpu: ${n}`);
   return [head, ...lines, ...notes];

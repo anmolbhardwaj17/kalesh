@@ -57,6 +57,26 @@ static func apply(city: Node, o: Dictionary) -> Dictionary:
 		# (P2-745) group "kit" or "ground": only the kit, or only the road and ground materials
 		out["param"] = {"materials": load("res://render/materials/surface_sets.gd").use_variant(bool(param.sets_variant), bool(o.get("lib", true)), str(o.get("group", "")))}
 		return out
+	# (P2-1190) {cast: "off" | "restore", of: [names]}: the sun shadow casting of those nodes off (each keeps its own
+	# setting in meta cast0) or back to it; {casters: true}: the casting nodes under the city by name group (the tile
+	# keys taken out), for a shadow call split by A/B perf windows
+	if o.get("cast") is String:
+		var count := 0
+		for n: Variant in o.get("of", []):
+			var name := str(n)
+			for node: Node in city.find_children(name if name.contains("*") else "%s_*" % name, "GeometryInstance3D", true, false):
+				var g := node as GeometryInstance3D
+				if str(o.cast) == "off":
+					if not g.has_meta("cast0"):
+						g.set_meta("cast0", int(g.cast_shadow))
+					g.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+				elif g.has_meta("cast0"):
+					g.cast_shadow = int(g.get_meta("cast0")) as GeometryInstance3D.ShadowCastingSetting
+					g.remove_meta("cast0")
+				count += 1
+		out["cast"] = {"meshes": count, "cast": str(o.cast)}
+	if bool(o.get("casters", false)):
+		out["casters"] = casters(city)
 	if param is Dictionary:
 		var mats := {}
 		for n: Variant in o.get("of", []):
@@ -76,6 +96,29 @@ static func apply(city: Node, o: Dictionary) -> Dictionary:
 			for k: String in param:
 				m.set_shader_parameter(k, param[k])
 		out["param"] = {"materials": mats.size()}
+	return out
+
+
+## (P2-1190) The visible nodes that cast a sun shadow under the city, by name group (the numbers of the tile keys and
+## bands taken out): {group: {nodes, surfaces, only (shadow-only nodes)}}.
+static func casters(city: Node) -> Dictionary:
+	var re := RegEx.create_from_string("_-?\\d+")
+	var out := {}
+	for node: Node in city.find_children("*", "GeometryInstance3D", true, false):
+		var g := node as GeometryInstance3D
+		if g.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_OFF or not g.is_visible_in_tree():
+			continue
+		var key := re.sub(String(g.name), "", true)
+		var mesh: Mesh = null
+		if g is MultiMeshInstance3D and (g as MultiMeshInstance3D).multimesh != null:
+			mesh = (g as MultiMeshInstance3D).multimesh.mesh
+		elif g is MeshInstance3D:
+			mesh = (g as MeshInstance3D).mesh
+		var row: Dictionary = out.get(key, {"nodes": 0, "surfaces": 0, "only": 0})
+		row.nodes = int(row.nodes) + 1
+		row.surfaces = int(row.surfaces) + (mesh.get_surface_count() if mesh != null else 0)
+		row.only = int(row.only) + (1 if g.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY else 0)
+		out[key] = row
 	return out
 
 

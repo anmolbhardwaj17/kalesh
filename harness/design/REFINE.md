@@ -2,7 +2,7 @@
 
 Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows: 295 (open 257, closed 38). Open by sev: car 33, 10m 62, 3m 42, perf 25, check 95.
+Rows: 310 (open 272, closed 38). Open by sev: car 33, 10m 62, 3m 42, perf 28, check 107.
 
 ## How to use it
 
@@ -22,7 +22,7 @@ None: no system has 2 open rows of one class.
 - hud: 44 (10m 26, 3m 9, perf 1, check 8)
 - traffic: 43 (car 7, 10m 2, 3m 1, perf 9, check 24)
 - missions: 13 (car 1, 10m 3, 3m 4, check 5)
-- harness: 9 (check 9)
+- harness: 10 (check 10)
 - map screen: 8 (10m 6, check 2)
 - props: 8 (10m 2, 3m 4, check 2)
 - vehicles: 7 (car 3, 10m 1, 3m 2, check 1)
@@ -32,13 +32,17 @@ None: no system has 2 open rows of one class.
 - verify: 5 (perf 1, check 4)
 - combat anim: 4 (10m 3, 3m 1)
 - cutroom: 4 (check 4)
+- film beat map: 4 (check 4)
 - gps: 4 (car 2, 10m 1, perf 1)
 - plot_barricade: 4 (3m 4)
 - save: 4 (car 1, check 3)
+- streaming: 4 (perf 3, check 1)
 - wall_railing: 4 (10m 1, 3m 3)
 - backdrop band: 3 (car 2, perf 1)
 - bake: 3 (check 3)
 - boot: 3 (perf 2, check 1)
+- film board: 3 (check 3)
+- film music: 3 (check 3)
 - people ring: 3 (10m 2, perf 1)
 - traffic ring: 3 (car 1, perf 2)
 - ai/car_riders: 2 (perf 2)
@@ -86,20 +90,20 @@ None: no system has 2 open rows of one class.
 - skyline marks: 1 (car 1)
 - skyline rim: 1 (car 1)
 - story: 1 (3m 1)
-- streaming: 1 (perf 1)
 - tests: 1 (check 1)
 - traffic_cone: 1 (3m 1)
 - ui: 1 (10m 1)
 - verify smoke: 1 (check 1)
 - wanted HUD: 1 (10m 1)
 - wires (Blender): 1 (10m 1)
+- world: 1 (perf 1)
 - world lanes: 1 (car 1)
 - world registry: 1 (check 1)
 - world/ai: 1 (check 1)
 - world/props: 1 (car 1)
 - Yamuna: 1 (10m 1)
 
-## Open rows (257)
+## Open rows (272)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
@@ -360,6 +364,21 @@ None: no system has 2 open rows of one class.
 | R-293 | 12-11 | self | harness | - | check | test:godot | a full Godot run now takes about 14 minutes (was 7) because both parts run every time | P2-1187 |
 | R-294 | 12-11 | self | hud | - | perf | HUD style at 1080p by day | a day line costs 13 calls (12 outline steps), so the boot view at 1920x1080 is 180 HUD calls: under the 250 fail, over the 150 warn; capping the day edge at 8 steps changes the 1 px fall-off | P2-1188 |
 | R-295 | 12-11 | self | hud | - | 3m | speed readout edge | reader: the new edge on KM/H is a touch tighter and crisper than the old soft halo in magnified crops | P2-1188 |
+| R-296 | 12-11 | self | world | - | perf | perf_baseline boot view | 3D draw calls 996 sit 4 under the look fail line of 1000 with no HUD in them; any world addition at the boot view fails (P2-1190 targets 900) | P2-1189 |
+| R-297 | 12-11 | self | harness | - | check | window.mjs | the window tool named in the project rules does not exist; the window is run by hand and the two draw call counts show only in the verify perf table | P2-1189 |
+| R-298 | 12-11 | self | film board | - | check | plates and previs stages | only the format row's master shape is filmed; other shapes (1920x1080 cut) have no stage output yet | P2X-004 |
+| R-299 | 12-11 | self | film board | - | check | brief | beat map and listen sheet are not editor or sound inputs until P2-493 lands | P2X-004 |
+| R-300 | 12-11 | self | film board | - | check | preflight | preflight stage prints cutroom preflight, which does not exist until P2-497; a producer stops there | P2X-004 |
+| R-301 | 12-11 | self | film music | - | check | harness/assets/music | no real Punjabi, Delhi pop or Bollywood stand-in; those mood folders are empty until the owner's tracks arrive | P2X-005 |
+| R-302 | 12-11 | self | film music | - | check | harness/assets/music | music files live only in the reel worktree's gitignored folder; a fresh clone must refetch from the sidecar URLs | P2X-005 |
+| R-303 | 12-11 | self | film music | - | check | loudness | stand-ins peak above 0 dBTP (up to +0.7); the mix must limit before posting | P2X-005 |
+| R-304 | 12-11 | self | film beat map | - | check | Hitman | grid drift from onsets cannot resolve 1 frame when onset residual is over 25 ms (orchestral) | P2-493 |
+| R-305 | 12-11 | self | film beat map | - | check | Griphop, Lotus | no drop found; Griphop comes back hard at about 42 s and 170 s | P2-493 |
+| R-306 | 12-11 | self | film beat map | - | check | sections | the drop section runs to the next energy change; loud parts are not split by phrase | P2-493 |
+| R-307 | 12-11 | self | film beat map | - | check | tempo | 3:4 ambiguous tracks read right only with the sidecar bpm hint (Hitman 100 or 75, Dark Fog 144 or 72) | P2-493 |
+| R-308 | 12-11 | self | streaming | - | perf | worker | the ground caster build adds about 5 ms per dense tile on the worker; may push the CP teleport closer to its 2 s line (judge in window) | P2-1190 |
+| R-309 | 12-11 | self | streaming | - | perf | boot | first attach on a cold start went from about 99 to 128-187 ms for ground_roads and 11 to 20-90 ms for plot_dress (boot and teleports only) | P2-1190 |
+| R-310 | 12-11 | self | streaming | - | check | stream_teleport CP | the smoke's CP teleport runs 1.95 to 3.5 s at load 7 to 14 (1.4 s alone); load flake in check:merge, also seen on main before this change | P2-1190 |
 
 ## Closed rows (38)
 

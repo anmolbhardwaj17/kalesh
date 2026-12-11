@@ -1,1 +1,19 @@
-{ "requests": [] }
+{
+  "requests": [
+    {
+      "id": "mus_owner_tracks",
+      "desc": "Your own tracks for reels, two or three per mood: thriller (Mirzapur style score), hiphop (Delhi rap, desi hip-hop), punjabi (dhol, bhangra beat), delhi_pop, bollywood (high beat), calm (slow hip-hop). Drop each file in harness/assets/music/<mood>/. Until then six licence-free stand-ins are used and every piece cut to one is marked not for posting. Never waited for.",
+      "prompt": "Put 2 or 3 tracks per mood folder in harness/assets/music/ (thriller, hiphop, punjabi, delhi_pop, bollywood, calm). Any length over 30 s; mp3, wav or m4a. Say per track whether a posted reel may carry it (or Instagram in-app sound only). No qawwali or shehnai as the main sound.",
+      "duration_s": 120,
+      "loop": false,
+      "mood": "thriller, hiphop, punjabi, delhi_pop, bollywood, calm",
+      "used_by": [
+        "reels",
+        "trailers",
+        "cutscene_previs"
+      ],
+      "priority": 3,
+      "created": "2026-12-11T16:08:34.448Z"
+    }
+  ]
+}

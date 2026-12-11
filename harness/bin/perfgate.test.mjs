@@ -120,7 +120,7 @@ describe('perf summary and table', () => {
   });
   it('puts the gate right after the name and the load last', () => {
     const lines = perfTable([{ name: 'den_high_dpr2', perf: block(8, null, { load: busy }) }, { name: 'street_high_dpr2', perf: block(5, 30) }]);
-    expect(lines[0]).toMatch(/scenario\s+gate\s+cpu ms p50\/p95\/max\s+gpu cost\s+raw gpu p50\/p95\/max\s+rAF p95\s+fps\s+calls\s+load/);
+    expect(lines[0]).toMatch(/scenario\s+gate\s+cpu ms p50\/p95\/max\s+gpu cost\s+raw gpu p50\/p95\/max\s+rAF p95\s+fps\s+calls 3D\+HUD\s+load/);
     expect(lines[1]).toMatch(/den_high_dpr2\s+ok\s+4\.0 \/ 8\.0 \/ 12\.0\s+-\s+unavailable\s+16\.7\s+60\.0\s+200\s+load 15\.3 \/ 12 cores/);
     expect(lines[2]).toMatch(/street_high_dpr2\s+warn \(gpu overlap\)/);
     expect(lines[3]).toMatch(/gpu: gpu timer unavailable/);

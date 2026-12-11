@@ -18,6 +18,14 @@ node bin/cutroom.mjs scout [--config <file>] [--piece <id>]
                                                         the adapter's scout: all subjects, or a piece's clips
 node bin/cutroom.mjs capture --piece <id> --level <previs|final> --shape <WxH> [--config <file>]
                                                         the plates of a piece, written as a manifest
+node bin/cutroom.mjs status <piece> [--config <file>]   the board of a piece: each stage, who runs it, its file, its state
+node bin/cutroom.mjs next <piece> [--config <file>]     the one next step: RUN, SPAWN with a brief, READY or SHELVED
+node bin/cutroom.mjs brief <piece> --role <role> [--stage <stage>] [--config <file>]
+                                                        a role's brief: inputs, its one output, house rules, skills
+node bin/cutroom.mjs music [--config <file> | --dir <folder>] [--mood <m>] [--min-s <n>] [--piece <id>]
+                                                        the music folder: length, loudness, licence and posting per track
+node bin/cutroom.mjs listen <track> [--out <folder>] [--fps <n>] [--bpm <n>] [--edit <file> [--start <s>]] [--expect-drop <s>]
+                                                        the beat map and the listen sheet of a track or a finished mix
 node bin/cutroom.mjs demo                               make the demo project's clips and sounds
 node bin/cutroom.mjs --help
 ```
@@ -35,6 +43,7 @@ Exit 0 when all is ok, 1 when a check fails, 2 on a wrong flag or command.
 | `output` | Plates, cuts and masters. Made on first use |
 | `rules` | The house rule files the crew reads |
 | `formats` | Optional. A folder of the project's own format rows, added to the package's `formats/` |
+| `music` | Optional. The music folder (below); default `<style>/music` |
 
 Paths are relative to the config file. `doctor` prints one row per part and checks every look in the style pack against the look schema.
 
@@ -91,7 +100,43 @@ A row is trusted only after one piece has passed with it. Until then it carries 
 
 The brief is checked against its row (`src/formats.mjs` `checkBrief`, and `cutroom validate brief`): the shapes and the frame rate must be the row's, the length inside the row's range and the range of each chosen shape, the structure must end inside the length, the brief holds as many candidate lines as the row asks with the chosen `line` among them, a `track` when the row has music and none when it has no sound, and only the layers and platforms the row allows. Each refusal names the field: `length_s must be 12 to 30 s for short_vertical, got 45`.
 
-## The seven file kinds
+## The piece board
+
+`src/board.mjs` reads a piece's files and says where it stands. It keeps no state of its own: the files are the state. `src/stages.mjs` says, for each stage, who runs it, the one file it writes, the stages it reads and how its file is checked. The crew rows (title, skills, what the role never does) are in `crew/roles.json`.
+
+| Stage | Who | Writes | Reads |
+|---|---|---|---|
+| treatment | showrunner | `brief.json` (checked against its row) | the format row |
+| scout | producer: `cutroom scout --piece <id>` | `scout.json` (points at the adapter's shot log) | treatment |
+| plan | dp | `plan.json` | treatment, scout |
+| previs | producer: `cutroom capture --level previs` | `<output>/plates/<id>_previs_<master>.json` | plan |
+| animatic | editor | `animatic.json` (an edit list, `"stage": "animatic"`) | treatment, plan, previs |
+| plates | producer: `cutroom capture --level final` | `<output>/plates/<id>_final_<master>.json` | plan, animatic |
+| edit | editor | `edit.json` | treatment, plan, animatic, plates |
+| sound | sound | `sound.json` | treatment, edit |
+| finish | finisher | `delivery.json` | treatment, scout, edit, sound |
+| preflight | producer: `cutroom preflight --piece <id>` | `preflight.json` (`verdict`, `checks`) | treatment, finish |
+| critic | critic | `critic.json` (`verdict`, `notes` with a time each) | treatment, finish, preflight. Never the plan or the edit list |
+| fix | showrunner | `fix.json` (`redo`: the stages to redo, a note each) | treatment, preflight, critic |
+
+A piece runs the stages of its format row (the copy in `piece.json`). A stage is done when its file exists, passes its check and is not older than any file it reads. The board walks the stages in order and stops at the first one that is not done; `next` prints the one step for it: `RUN <command>` for a producer stage, or `SPAWN <role>` followed by the role's brief. The reason is always named: `no output yet`, `plan.json does not validate: shots[0].lens.focal_mm must be at least 8, got 2`, `plan.json is older than its input scout.json (scout)`.
+
+- A preflight fail goes back to the maker its first failed check names (`"stage": "sound"`), or the finisher.
+- A critic fail opens the fix stage, once. The stages `fix.json` names must then be rewritten after it; preflight and critic run again into `preflight_2.json` and `critic_2.json`. A second fail is `SHELVED`, and stays shelved whatever changes after it.
+- A verdict file that is there while a stage before it has no output (or, in the fix round, is not redone) was written at a maker stage: `REFUSED` until it is deleted. A maker never scores.
+- A machinery test never reaches `READY`: a piece with no `piece.json` (made by hand), one whose stages lost some of its row's, or one with a stage skipped while a later stage has a file. `status` prints the label and the reason.
+
+`next` exits 0 on RUN, SPAWN and READY, and 1 on SHELVED, REFUSED and HELD. `brief <piece> --role <role>` prints the brief of the role's stage the board holds, or its first stage not done (`--stage` picks one): the inputs, the one output path, the house rule files from the config and the role's skills, under 4 KB.
+
+## The music folder
+
+Tracks by mood: `<music>/<mood>/<name>.mp3` (or wav, ogg, flac, m4a, aac, opus), each with a sidecar `<name>.json` beside it (kind `track`, `schemas/track.schema.json`): title, source URL, licence, credit line, `posting_allowed` yes or no, `owner_ok`, `stand_in`. A mood is any lower case folder name. A track id is its file name in lower case, unique across moods; a brief's `track.id` names it.
+
+`cutroom music` scans the folder, measures each track (length by ffprobe; integrated loudness, loudness range and true peak by ffmpeg's EBU R128 scanner, `src/media.mjs` `loudness`) and prints one row per track. Refusals: no sidecar, a sidecar that fails its schema (no licence line, a blank one, a stand-in licence outside `CC0-1.0`, `CC-BY-3.0`, `CC-BY-4.0`, `Pixabay-Content-License`, a stand-in with no web source, CC-BY with no credit, the owner allowing what the licence does not), a mood in the sidecar that is not its folder, a track under `--min-s` (30 s by default), a silent track, a file outside a mood folder, a sidecar with no track, two tracks with one id. Exit 1 on any refusal.
+
+The posting mark (`src/music.mjs` `postingOf`, `piecePosting`): a piece cut to a stand-in is not for posting unless its sidecar says `posting_allowed: yes` and the owner said so (`owner_ok: true`). An owner track (`stand_in: false`) follows `posting_allowed`. A brief that marks its track `standin` holds the mark. `music --piece <id>` prints the mark of a piece.
+
+## The eight file kinds
 
 Schemas in `schemas/`, validators in `src/schemas.mjs`. Every refusal names its field, as `shots[1].capture`.
 
@@ -104,7 +149,20 @@ Schemas in `schemas/`, validators in `src/schemas.mjs`. Every refusal names its 
 | look | style pack | One grade, grain, vignette and per-shot trims |
 | delivery | finisher | The masters per platform and shape, the cover, the caption, the sync note |
 | format | the package, or a project | One format row (above) |
+| track | the producer, or the project owner | The sidecar of a music track: source, licence, credit, posting allowed, stand-in |
 
 ## Lifting it out
 
 The folder is built to move to its own repo with its history: `git subtree split --prefix=cutroom`.
+
+## The beat map
+
+`cutroom listen <track>` reads a track (or the sound of any finished mix) and writes two files beside it, or in `--out`:
+
+- `<name>.beats.json`: the tempo (`bpm`, `period_s`, `first_beat_s`, the fit: onsets, inliers, residual), the half and double check (salience and score of each level, and what chose it), the drift, `beats`, `downbeats`, `bar_phase`, `sections` (`intro`, `build`, `drop`, `main`, `break`, `outro`, each with start, end and energy), `drop` (time, bar, on a downbeat) and up to three `drops` ranked, and the energy per bar and per beat.
+- `<name>.listen.png`: one sheet 1560 px wide. Sections with the energy line, the waveform with downbeats, a log spectrogram from 30 Hz, the grid with bar numbers every 8 bars, the cuts of `--edit` (green within one frame of a beat, red off it) and the time axis. The drop is a red line through every strip. Agents cannot hear: this sheet is how the showrunner, editor, sound designer and critic read a track.
+
+How it works: onsets are peaks of a 20-band spectral flux, each moved to the attack in the signal to the millisecond. The tempo candidates come from the flux autocorrelation, each with its half and double; the level is the best windowed comb salience times a prior at 110 BPM, or the one nearest a hint (`--bpm`, else the sidecar's `bpm`). The hint picks the level only: the period is a weighted least-squares grid fitted to the onsets, grown from the strongest 10 s out to the whole track. Drift is how far the grid's offset to one cluster of onsets moves between two 20 s windows 20 s apart; on a track with soft or mixed attacks (residual over 25 ms) read `drift.offsets` before trusting it. The drop is the beat where the next 8 beats rise most over the 8 before, weighted by how long the energy stayed under it (the build), then moved to the biggest one-beat rise.
+
+`--edit <edit.json>` prints the share of its cuts within one frame of a beat (`--start`: the track time of the edit's frame 0). `--expect-drop <s>` fails (exit 1) when the drop is over 0.5 s from that hand-marked time. In code: `beatShare(cutTimes, beats, { fps })` and `editBeatShare(edit, map, { start_s })` in `src/beat.mjs`.
+

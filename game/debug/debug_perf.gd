@@ -56,7 +56,11 @@ func bench(cmd: String, o: Dictionary) -> Dictionary:
 
 
 ## A window of ms of drawn frames: frame intervals, CPU (game logic plus render CPU), GPU, draw calls, triangles, memory.
+## P2-1189: drawCalls stays the RenderingServer total (every viewport, 3D and canvas); drawCalls3d is the main viewport's
+## visible plus shadow calls and canvasDrawCalls its canvas (HUD) calls, each the max per frame, judged apart (perfbudget.mjs).
+## P2-1190: shadowDrawCalls (max) and shadowDrawCallsAvg, the sun and light shadow passes' part of drawCalls3d.
 func perf(ms: float) -> Dictionary:
+	var main_vp: Viewport = get_tree().root
 	var vp := get_viewport().get_viewport_rid()
 	RenderingServer.viewport_set_measure_render_time(vp, true)
 	await RenderingServer.frame_post_draw
@@ -65,6 +69,9 @@ func perf(ms: float) -> Dictionary:
 	var frame: Array[float] = []
 	var calls: Array[float] = []
 	var tris: Array[float] = []
+	var calls_3d: Array[float] = []
+	var calls_canvas: Array[float] = []
+	var calls_shadow: Array[float] = []
 	var start := Time.get_ticks_usec()
 	var last := start
 	while float(Time.get_ticks_usec() - start) < ms * 1000.0:
@@ -77,6 +84,10 @@ func perf(ms: float) -> Dictionary:
 		gpu.append(RenderingServer.viewport_get_measured_render_time_gpu(vp))
 		calls.append(RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME))
 		tris.append(RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME))
+		var shadow_calls := main_vp.get_render_info(Viewport.RENDER_INFO_TYPE_SHADOW, Viewport.RENDER_INFO_DRAW_CALLS_IN_FRAME)
+		calls_3d.append(main_vp.get_render_info(Viewport.RENDER_INFO_TYPE_VISIBLE, Viewport.RENDER_INFO_DRAW_CALLS_IN_FRAME) + shadow_calls)
+		calls_shadow.append(shadow_calls)
+		calls_canvas.append(main_vp.get_render_info(Viewport.RENDER_INFO_TYPE_CANVAS, Viewport.RENDER_INFO_DRAW_CALLS_IN_FRAME))
 	var avg_frame := Stats.mean(frame)
 	var mb := 1024.0 * 1024.0
 	var out := {
@@ -86,6 +97,8 @@ func perf(ms: float) -> Dictionary:
 		"frameMs": Stats.stats(frame),
 		"avgFps": 1000.0 / avg_frame if avg_frame > 0.0 else 0.0,
 		"drawCalls": Stats.stats(calls).max, "drawCallsAvg": Stats.mean(calls),
+		"drawCalls3d": Stats.stats(calls_3d).max, "canvasDrawCalls": Stats.stats(calls_canvas).max,
+		"shadowDrawCalls": Stats.stats(calls_shadow).max, "shadowDrawCallsAvg": Stats.mean(calls_shadow),
 		"triangles": Stats.stats(tris).max, "trianglesAvg": Stats.mean(tris),
 		"gpuMB": RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_VIDEO_MEM_USED) / mb,
 		"textureMB": RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TEXTURE_MEM_USED) / mb,

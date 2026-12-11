@@ -3,18 +3,39 @@
 //   cutroom doctor [--config <file>]           check each part of the config: adapter, style, pieces, output, rules
 //   cutroom validate <kind> <file> [...file] [--config <file>]
 //                                              check files against a schema (kinds: brief, plan, edit, sound, look, delivery,
-//                                              format); a brief is also checked against its format row
+//                                              format, track); a brief is also checked against its format row
 //   cutroom formats [--config <file>]          list the format rows (the package's and the project's) and check each
 //   cutroom new <id> --format <row> [--config <file>]
 //                                              make the piece folder <pieces>/<id>/ with piece.json and print its stages
 //   cutroom cuts <edit file>                   print the cuts derived from an edit list's clips
 //   cutroom scout [--config <file>] [--piece <id>]
-//                                              the adapter's scout: all subjects, or the clips of a piece's plan
+//                                              the adapter's scout: all subjects, or the clips of a piece's plan; with
+//                                              --piece it writes the piece's scout.json (the scout stage)
 //   cutroom capture --piece <id> --level <previs|final> --shape <WxH> [--config <file>]
 //                                              the adapter's plates for a piece; writes <output>/plates/<piece>_<level>_<shape>.json
+//   cutroom status <piece> [--config <file>]   the board of a piece: each stage, who runs it, its file and its state
+//   cutroom next <piece> [--config <file>]     the one next step: RUN <command>, SPAWN <role> with its brief, READY,
+//                                              SHELVED, or REFUSED (a verdict written at a maker stage) / HELD
+//   cutroom brief <piece> --role <role> [--stage <stage>] [--config <file>]
+//                                              a role's brief: its inputs, its one output, the house rules, its skills
+//   cutroom music [--config <file> | --dir <folder>] [--mood <m>] [--min-s <n>] [--piece <id>]
+//                                              the music folder: each track by mood with its length, integrated loudness,
+//                                              true peak, licence and whether a piece cut to it may be posted; refuses a
+//                                              track with no sidecar, no licence or under --min-s seconds (default 30).
+//                                              --piece (with --config) says whether that piece may be posted
+//   cutroom listen <track> [--out <folder>] [--fps <n>] [--bpm <n>] [--edit <edit file> [--start <s>]] [--expect-drop <s>]
+//                                              the beat map of a track or a finished mix: the tempo as a least-squares
+//                                              grid on the onsets (with the half and double check), downbeats, sections
+//                                              by energy and the drop. --bpm (else the sidecar's bpm) only picks the
+//                                              metrical level; the grid is always fitted to the onsets. Writes <name>.beats.json and <name>.listen.png
+//                                              (waveform, spectrogram, grid, sections) beside it or in --out. --edit
+//                                              prints the share of its cuts within one frame of a beat (--start: the
+//                                              track time of the edit's frame 0); --expect-drop fails when the drop is
+//                                              over 0.5 s from that hand-marked time
 //   cutroom demo                               make the demo project's media (clips and sounds) from test sources
 //   cutroom --help                             this text
 // --config defaults to ./cutroom.config.json. Exit 0 when all is ok, 1 when a check fails, 2 on a wrong flag or command.
+// next exits 0 on RUN, SPAWN and READY, 1 on SHELVED, REFUSED and HELD.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -23,6 +44,11 @@ import { KINDS, validateFile, formatErrors, deriveCuts } from '../src/schemas.mj
 import { capture, checkCaptureOptions } from '../src/adapter.mjs';
 import { loadFormats, validateBrief, BUILTIN_FORMATS } from '../src/formats.mjs';
 import { makePiece } from '../src/piece.mjs';
+import { readBoard, nextStep, roleBrief, statusLines } from '../src/board.mjs';
+import { loadRoles } from '../src/stages.mjs';
+import { readLibrary, postingOf, piecePosting, MIN_TRACK_S } from '../src/music.mjs';
+import { listenTrack } from '../src/listen.mjs';
+import { editCutTimes, beatShare } from '../src/beat.mjs';
 
 const USAGE = fs.readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(1)
   .filter((l, i, all) => all.slice(0, i + 1).every((x) => x.startsWith('//')))
@@ -37,6 +63,11 @@ const COMMANDS = {
   scout: { flags: ['config', 'piece'], positional: 0 },
   capture: { flags: ['config', 'piece', 'level', 'shape'], positional: 0, required: ['piece', 'level', 'shape'] },
   demo: { flags: [], positional: 0 },
+  music: { flags: ['config', 'dir', 'mood', 'min-s', 'piece'], positional: 0 },
+  status: { flags: ['config'], positional: 1 },
+  next: { flags: ['config'], positional: 1 },
+  brief: { flags: ['config', 'role', 'stage'], positional: 1, required: ['role'] },
+  listen: { flags: ['out', 'fps', 'bpm', 'edit', 'start', 'expect-drop'], positional: 1 },
 };
 const ALL_FLAGS = new Set(Object.values(COMMANDS).flatMap((c) => c.flags));
 
@@ -187,10 +218,29 @@ function readPlan(cfg, piece) {
 async function scoutCmd(flags) {
   const p = await project(flags);
   if (!p) return 1;
-  const plan = flags.piece ? readPlan(p.cfg, flags.piece) : null;
-  if (flags.piece && !plan) return 1;
+  let plan = null;
+  let shapes = [];
+  if (flags.piece) {
+    const dir = path.join(p.cfg.paths.pieces, flags.piece);
+    if (!fs.existsSync(dir)) { console.error(`cutroom: no piece ${flags.piece} at ${dir}`); return 1; }
+    // before the plan (the scout stage) every subject is scouted in the piece's shapes; after it, the plan's clips
+    if (fs.existsSync(path.join(dir, 'plan.json'))) {
+      plan = readPlan(p.cfg, flags.piece);
+      if (!plan) return 1;
+      shapes = plan.shapes;
+    } else {
+      const rec = path.join(dir, 'piece.json');
+      shapes = fs.existsSync(rec) ? JSON.parse(fs.readFileSync(rec, 'utf8')).shapes || [] : [];
+    }
+  }
   let r;
-  try { r = await p.adapter.scout(plan, plan ? plan.shapes : []); } catch (e) { console.error(`cutroom scout: ${e.message}`); return 1; }
+  try { r = await p.adapter.scout(plan, shapes); } catch (e) { console.error(`cutroom scout: ${e.message}`); return 1; }
+  if (flags.piece && r && r.log) {
+    const out = path.join(p.cfg.paths.pieces, flags.piece, 'scout.json');
+    const clips = Array.isArray(r.clips) ? r.clips.map((c) => c.id) : [];
+    fs.writeFileSync(out, `${JSON.stringify({ kind: 'scout', piece: flags.piece, made: new Date().toISOString(), log: r.log, sheet: r.sheet, shapes, clips }, null, 2)}\n`);
+    console.log(`cutroom scout: the scout stage of ${flags.piece} is ${out}`);
+  }
   if (!r || !Array.isArray(r.clips)) { console.log('cutroom scout: done (the adapter returned no shot log)'); return 0; }
   console.log(`cutroom scout: ${r.clips.length} clip${r.clips.length === 1 ? '' : 's'}`);
   console.log(`  ${'clip'.padEnd(16)} ${'size'.padEnd(9)} ${'fps'.padStart(6)} ${'frames'.padStart(6)} ${'secs'.padStart(6)}  in..out    motion`);
@@ -224,6 +274,44 @@ async function captureCmd(flags) {
   return 0;
 }
 
+const fixed = (v, n = 1) => (typeof v === 'number' && Number.isFinite(v) ? v.toFixed(n) : '-');
+
+function musicCmd(flags) {
+  if (flags.dir && flags.config) { console.error(`cutroom music: give --dir or --config, not both\n\n${USAGE}`); return 2; }
+  if (flags.piece && !flags.config) { console.error(`cutroom music: --piece needs --config (the pieces folder)\n\n${USAGE}`); return 2; }
+  const min_s = flags['min-s'] === undefined ? MIN_TRACK_S : Number(flags['min-s']);
+  if (!Number.isFinite(min_s) || min_s < 0) { console.error(`cutroom music: --min-s must be a number of seconds, got ${flags['min-s']}\n\n${USAGE}`); return 2; }
+  let dir = flags.dir ? path.resolve(flags.dir) : null;
+  let cfg = null;
+  if (!dir) {
+    cfg = readConfig(path.resolve(flags.config || CONFIG_NAME));
+    if (cfg.errors.length) { for (const e of cfg.errors) console.error(`cutroom: ${e}`); return 1; }
+    dir = cfg.paths.music;
+  }
+  const lib = readLibrary(dir, { min_s, mood: flags.mood });
+  console.log(`cutroom music: ${lib.tracks.length} track${lib.tracks.length === 1 ? '' : 's'} in ${lib.moods.length} mood${lib.moods.length === 1 ? '' : 's'}, ${dir}`);
+  for (const m of lib.moods) {
+    console.log(`  ${m.mood} (${m.tracks.length})${m.tracks.length ? '' : '  empty: stand-ins are used until a track is here'}`);
+    for (const t of lib.tracks.filter((x) => x.mood === m.mood)) {
+      const me = t.measure || {};
+      const p = postingOf(t);
+      const s = t.sidecar || {};
+      console.log(`    ${t.errors.length ? 'FAIL' : 'ok  '}  ${t.id.padEnd(18)} ${`${fixed(me.duration_s)} s`.padStart(8)} ${`${fixed(me.lufs)} LUFS`.padStart(11)} ${`TP ${fixed(me.true_peak_db)} dBFS`.padStart(14)}  ${String(s.licence || 'no licence').padEnd(16)} ${s.stand_in ? 'stand-in' : s.stand_in === false ? 'owner   ' : '-       '}  posting ${p.postable ? 'yes' : 'no'} (${p.why})`);
+      for (const e of t.errors) console.log(`          ${t.id} ${e}`);
+    }
+  }
+  for (const e of lib.errors) console.log(`  FAIL  ${e}`);
+  if (flags.piece) {
+    const file = path.join(cfg.paths.pieces, flags.piece, 'brief.json');
+    if (!fs.existsSync(file)) { console.log(`  FAIL  piece ${flags.piece}: no brief at ${file}`); return 1; }
+    const p = piecePosting(JSON.parse(fs.readFileSync(file, 'utf8')), lib);
+    console.log(`piece ${flags.piece}: ${p.postable ? 'may be posted' : 'NOT FOR POSTING'} (${p.why})`);
+  }
+  const bad = lib.errors.length + lib.tracks.filter((t) => t.errors.length).length;
+  console.log(bad ? `cutroom music: ${bad} problem${bad === 1 ? '' : 's'}` : 'cutroom music: all tracks ok');
+  return bad ? 1 : 0;
+}
+
 async function demoCmd() {
   const { makeDemo } = await import('../fixtures/demo/make.mjs');
   try {
@@ -234,6 +322,118 @@ async function demoCmd() {
     console.error(`cutroom demo: ${e.message}`);
     return 1;
   }
+}
+
+/** Config, format rows and the board of a piece; prints the refusal and returns null when any fails. */
+function board(id, flags) {
+  const cfgFile = path.resolve(flags.config || CONFIG_NAME);
+  const cfg = readConfig(cfgFile);
+  if (cfg.errors.length) { for (const e of cfg.errors) console.error(`cutroom: ${e}`); return null; }
+  const dirs = cfg.paths.formats ? [BUILTIN_FORMATS, cfg.paths.formats] : [BUILTIN_FORMATS];
+  try {
+    const { rows, files } = loadFormats(dirs);
+    const b = readBoard({ cfg, id, rows, files });
+    return { b, cfg, cfgFile, rel: short };
+  } catch (e) {
+    console.error(`cutroom: ${e.message}`);
+    return null;
+  }
+}
+
+function statusCmd([id], flags) {
+  const p = board(id, flags);
+  if (!p) return 1;
+  for (const l of statusLines(p.b, p.rel)) console.log(l);
+  const n = nextStep(p.b, prog(p.cfgFile));
+  console.log(`next: ${n.kind}${n.role ? ` ${n.role}` : ''}${n.stage ? ` (${n.stage})` : ''}${n.command ? `  ${n.command}` : ''}`);
+  return 0;
+}
+
+/** A path as the producer types it: relative to the working folder when inside it, else absolute. */
+const short = (f) => {
+  const r = path.relative(process.cwd(), f);
+  return !r ? '.' : r.startsWith('..') || path.isAbsolute(r) ? f : r;
+};
+const prog = (cfgFile) => ({ head: ['node', short(fileURLToPath(import.meta.url))], tail: ['--config', short(cfgFile)] });
+
+function nextCmd([id], flags) {
+  const p = board(id, flags);
+  if (!p) return 1;
+  const n = nextStep(p.b, prog(p.cfgFile));
+  if (n.kind === 'RUN') console.log(`RUN ${n.command}`);
+  else if (n.kind === 'SPAWN') console.log(`SPAWN ${n.role}`);
+  else if (n.kind === 'REFUSED') console.log(`REFUSED ${n.files.map(p.rel).join(' ')}`);
+  else console.log(n.kind);
+  console.log(`stage: ${n.stage || '-'}${p.b.round === 2 ? ' (fix round)' : ''}${p.b.machinery ? ', MACHINERY TEST' : ''}`);
+  if (n.why) console.log(`why: ${n.why}`);
+  if (n.kind === 'SPAWN') process.stdout.write(`\n${roleBrief(p.b, n.role, { stage: n.stage, rules: p.cfg.paths.rules, rel: p.rel })}`);
+  return n.kind === 'RUN' || n.kind === 'SPAWN' || n.kind === 'READY' ? 0 : 1;
+}
+
+function briefCmd([id], flags) {
+  const roles = loadRoles();
+  if (!roles[flags.role]) { console.error(`cutroom brief: role must be one of ${Object.keys(roles).join(', ')}, got ${flags.role}${flags.role === 'producer' ? ' (the producer runs commands: cutroom next)' : ''}\n\n${USAGE}`); return 2; }
+  const p = board(id, flags);
+  if (!p) return 1;
+  try {
+    process.stdout.write(roleBrief(p.b, flags.role, { stage: flags.stage, rules: p.cfg.paths.rules, roles, rel: p.rel }));
+    return 0;
+  } catch (e) {
+    console.error(`cutroom brief: ${e.message}`);
+    return 1;
+  }
+}
+
+/** Max drop distance from a hand mark, in seconds. */
+const DROP_TOL_S = 0.5;
+
+function listenCmd([file], flags) {
+  const num = (k, def) => {
+    if (flags[k] === undefined) return def;
+    const v = Number(flags[k]);
+    return Number.isFinite(v) && v >= 0 ? v : NaN;
+  };
+  const fps = num('fps', 30), start = num('start', 0), expect = num('expect-drop', null), bpm = num('bpm', null);
+  for (const [k, v] of [['fps', fps], ['start', start], ['expect-drop', expect], ['bpm', bpm]]) {
+    if (Number.isNaN(v) || ((k === 'fps' || k === 'bpm') && v !== null && v <= 0)) { console.error(`cutroom listen: --${k} must be a number of ${k === 'fps' ? 'frames per second' : 'seconds'}, got ${flags[k]}\n\n${USAGE}`); return 2; }
+  }
+  if (flags.start !== undefined && !flags.edit) { console.error(`cutroom listen: --start needs --edit\n\n${USAGE}`); return 2; }
+  if (!fs.existsSync(file)) { console.error(`cutroom listen: no file at ${file}`); return 1; }
+  let edit = null;
+  if (flags.edit) {
+    const r = validateFile('edit', flags.edit);
+    if (!r.ok) { console.error(`cutroom listen: ${flags.edit} is not a valid edit list`); for (const l of formatErrors('edit', r.errors)) console.error(`  ${l}`); return 1; }
+    edit = JSON.parse(fs.readFileSync(flags.edit, 'utf8'));
+  }
+  const cuts = edit ? editCutTimes(edit, { start_s: start }) : null;
+  let res;
+  const t0 = Date.now();
+  try { res = listenTrack(path.resolve(file), { out: flags.out && path.resolve(flags.out), fps: edit ? edit.fps : fps, cuts, bpm }); } catch (e) { console.error(`cutroom listen: ${e.message}`); return 1; }
+  const m = res.map, tp = m.tempo;
+  console.log(`cutroom listen: ${m.track}  ${m.duration_s.toFixed(1)} s  (${((Date.now() - t0) / 1000).toFixed(1)} s to read)`);
+  if (!tp) { console.log(`  FAIL  no tempo: ${m.error}`); return 1; }
+  const c = tp.check, alt = (x) => `${x.bpm}${x.score === null ? ` (${x.why})` : ` (salience ${x.salience}, score ${x.score})`}`;
+  console.log(`  tempo     ${tp.bpm.toFixed(3)} BPM, period ${tp.period_s} s, first beat ${tp.first_beat_s} s; least-squares fit on ${tp.fit.inliers} of ${tp.fit.onsets} onsets, residual ${tp.fit.residual_ms} ms${tp.fit.half_beat_shift ? ', moved half a beat onto the low band' : ''}`);
+  console.log(`  check     chosen ${alt(c.chosen)} by ${c.chosen.by}; half ${alt(c.half)}; double ${alt(c.double)}`);
+  const d = m.drift;
+  console.log(`  drift     ${d.max_ms === null ? 'not measured (track under one window)' : `worst ${d.max_ms} ms over ${d.window_s} s (${d.max_frames} frames at ${d.fps} fps, at ${d.worst_at_s} s), mean ${d.mean_ms} ms, ${d.windows} windows`}`);
+  console.log(`  bars      ${m.downbeats.length} downbeats, phase ${m.bar_phase} (confidence ${m.downbeat_confidence})`);
+  console.log(`  sections  ${m.sections.map((s) => `${s.name} ${s.start_s.toFixed(1)}-${s.end_s.toFixed(1)}`).join(' | ')}`);
+  console.log(`  drop      ${m.drop ? `${m.drop.t.toFixed(3)} s (bar ${m.drop.bar}${m.drop.on_downbeat ? ', on a downbeat' : ''}, score ${m.drop.score})${m.drops.length > 1 ? `; others ${m.drops.slice(1).map((x) => `${x.t.toFixed(2)} s`).join(', ')}` : ''}` : 'none (no section rises enough)'}`);
+  console.log(`  wrote     ${short(res.json)}`);
+  console.log(`  wrote     ${short(res.png)} (${res.size[0]}x${res.size[1]})`);
+  let code = 0;
+  if (edit) {
+    const s = beatShare(cuts, m.beats, { fps: edit.fps });
+    console.log(`  cuts      ${s.on} of ${s.total} within 1 frame of a beat at ${edit.fps} fps: ${s.percent} percent${s.misses.length ? `; off: ${s.misses.map((x) => `${x.t} s (${x.off_frames} frames)`).join(', ')}` : ''}`);
+  }
+  if (expect !== null) {
+    const off = m.drop ? Math.abs(m.drop.t - expect) : null;
+    const ok = off !== null && off <= DROP_TOL_S;
+    console.log(`  ${ok ? 'ok  ' : 'FAIL'}      drop ${m.drop ? `${m.drop.t.toFixed(3)} s` : 'none'} against the hand mark ${expect} s: ${off === null ? 'no drop' : `${off.toFixed(3)} s off`} (limit ${DROP_TOL_S} s)`);
+    if (!ok) code = 1;
+  }
+  return code;
 }
 
 export async function main(argv) {
@@ -248,6 +448,11 @@ export async function main(argv) {
   if (a.cmd === 'scout') return scoutCmd(a.flags);
   if (a.cmd === 'capture') return captureCmd(a.flags);
   if (a.cmd === 'demo') return demoCmd();
+  if (a.cmd === 'music') return musicCmd(a.flags);
+  if (a.cmd === 'status') return statusCmd(a.rest, a.flags);
+  if (a.cmd === 'next') return nextCmd(a.rest, a.flags);
+  if (a.cmd === 'brief') return briefCmd(a.rest, a.flags);
+  if (a.cmd === 'listen') return listenCmd(a.rest, a.flags);
   return 2;
 }
 

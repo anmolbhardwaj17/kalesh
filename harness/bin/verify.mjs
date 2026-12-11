@@ -32,7 +32,7 @@ import { bootWithRetry } from './bootretry.mjs';
 import { coldBootLine, wantsWarmReboot } from './coldboot.mjs';
 import { pickQuick, describePick, changedScenarioNames, useCommitFiles } from './quickset.mjs';
 import { quickJobs, writeQuickJobs } from './ledger.mjs';
-import { frameTimeGate, loadText, perfSummary, perfTable, repeatList, runOrder } from './perfgate.mjs';
+import { frameTimeGate, loadText, perfSummary, perfTable, repeatList, runOrder, drawCallsText } from './perfgate.mjs';
 import { checkVerifyArgs, scenarioNames, milestoneIds, VERIFY_BOOLEANS } from './cliguard.mjs';
 import { loadBudgets, judgeBudgets } from './perfbudget.mjs';
 import { ballastPerf, measureBlank } from './ballast.mjs';
@@ -319,7 +319,7 @@ async function runScenarioOnce(browser, base, sc, solo) {
   if (!res.ok) fail(`scenario ${sc.name}: ${res.errors[0]}`);
   res.ms = Date.now() - t0;
   res.parallel = !solo;
-  console.log(`  scenario ${sc.name}: ${res.ok ? 'ok' : 'FAIL ' + res.errors.join('; ')}${res.perf ? ` (p95 ${b.frame?.p95 != null ? b.frame.p95.toFixed(1) : '-'} ms, ${res.perf.avgFps != null ? res.perf.avgFps.toFixed(1) : '-'} fps, ${res.perf.drawCalls ?? '-'} calls, ${res.perf.triangles != null ? Math.round(res.perf.triangles / 1000) + 'k' : '-'} tris, ${loadText(res.perf)})` : ''}`);
+  console.log(`  scenario ${sc.name}: ${res.ok ? 'ok' : 'FAIL ' + res.errors.join('; ')}${res.perf ? ` (p95 ${b.frame?.p95 != null ? b.frame.p95.toFixed(1) : '-'} ms, ${res.perf.avgFps != null ? res.perf.avgFps.toFixed(1) : '-'} fps, ${drawCallsText(res.perf)}, ${res.perf.triangles != null ? Math.round(res.perf.triangles / 1000) + 'k' : '-'} tris, ${loadText(res.perf)})` : ''}`);
   for (const w of b.warnings) console.log(`    WARN ${w}`);
   if (res.perfWindow) {
     for (const [id, w] of Object.entries(res.perfWindow.poses)) console.log(`    perf window ${id}: ${w.costMs != null ? `cost ${w.costMs.toFixed(3)} ms${w.budgetMs != null ? ` (budget ${w.budgetMs})` : ''}${w.spread != null ? `, spread ${w.spread.toFixed(2)}` : ''}, ` : ''}${windowText(w)}${w.costShareOfRef != null ? `, cost / ref ${w.costShareOfRef}` : ''}`);

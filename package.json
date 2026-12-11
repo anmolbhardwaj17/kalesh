@@ -22,7 +22,8 @@
     "test:godot": "node harness/bin/heavylock.mjs -- node harness/bin/godot.mjs test",
     "godot:check": "node harness/bin/godot.mjs check",
     "godot:parse": "node harness/bin/godot.mjs parse",
-    "check:merge": "node harness/bin/mergecheck.mjs"
+    "check:merge": "node harness/bin/mergecheck.mjs",
+    "music": "node cutroom/bin/cutroom.mjs music --dir harness/assets/music"
   },
   "devDependencies": {
     "@duckdb/node-api": "^2.0.0-r.1",
