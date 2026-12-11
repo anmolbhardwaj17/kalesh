@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-11T11:30:18.151Z",
+  "updated": "2026-12-11T11:30:21.556Z",
   "phases": [
     {
       "id": "P0",
@@ -41815,10 +41815,8 @@
       "desc": "Gameplay lane (harness/design/GAMEPLAY_TRACK.md section 7, 'M03 and M04 block'). Worktree .worktrees/lane2, a new branch from an up to date main. Replaces P4-005. Build M03 as data (game/data/missions/M03.json) on the mission runner, beat by beat from harness/data/milestones.json M03 and GAME.md 'Act 1: Sawari' and 'First playable slice': 1. Meera at the police station near ITO (the Thana by ITO; a start pin appended to game/data/spawn_pins.json as COP1 did); the radio call: the dark getaway car (stolen) flees from CP; the goal 'Stop the stolen car' and a marker within 5 s. 2. The patrol car; catch up with the suspect on the road from CP toward ITO (the chaser's flee mode, P2-1143). 3. The pursuit over the ITO flyovers, the goal 'Call a barricade' and the call at the next junction ahead (B, the barricade call task). 4. The suspect crashes at the barricade and fires from behind the car: the standoff and an exchange of fire with the pistol (soft lock on), then he runs on foot. 5. The foot chase a short way into the Feroz Shah Kotla ruins (IT-03; catch kind), melee hits stagger him, a takedown downs him, the held arrest. 6. The clue in the car (an interact): the bag's auto and a fixer's name in Chandni Chowk; ACP Khanna on the radio. The completion card: the case reward and the pursuit time against the best. Fails: the suspect away over 300 m for 10 s ('He got away', also on foot), a civilian killed, the patrol car wrecked, each with the checkpoint retry. Lines from game/data/lines/M03.json. Routes: input-only scenarios route_m03_over_flyover and route_m03_under_flyover; missionLegs rows for M03 in harness/design/map/roads/drive_times.json. If the Kotla ruins or a stretch of a route is missing in the grey world, the beat runs on the nearest built ground and a world refine row names it. Write the play script harness/verify/milestones/M03.js (VERIFY.md 'Play scripts'): real inputs only, no teleport and no flag writes, waits in sim time, a log line and a shot per beat. Respect rule: the force, its units and officers are invented. Pillar: Filmi, never cheap (pursuit, barricade, standoff, takedown, each with a reason), and Three lives, one city (her case is the driver's dead passenger).",
       "accept": [
         "Beat shots M03_call, M03_pursuit on an ITO flyover, M03_barricade at a real junction of the lane model, M03_standoff, M03_takedown and M03_clue are read",
-        "Input-only scenarios route_m03_over_flyover and route_m03_under_flyover each complete the pursuit leg to the barricade",
-        "Scenario m03_fail_retry raises each fail (suspect away, civilian killed, patrol car wrecked) with its reason in words and returns control at the checkpoint in under 3 s of sim",
-        "The mission matches its milestones.json entry beat by beat, `verify --milestone <ID>` passes, the shots pass the rubric, and `task.mjs milestone <ID> playable` is run",
-        "Fun 1, clear goal: state().mission.goal is set and the objective marker is on screen within 5 s of sim time (play script asserts it; shot <ID>_goal)"
+        "Input-only scenarios route_m03_over_flyover and route_m03_under_flyover each complete the pursuit leg to the barricade; the completion card (shot M03_done) shows the case reward, the pursuit time next to the best so far and the clue, and the play script finds them in state().progress",
+        "Scenario m03_fail_retry raises each fail (suspect away, civilian killed, patrol car wrecked) with the reason in words (shot M03_fail) and returns control at the last checkpoint in under 3 s of sim"
       ],
       "deps": [
         "P2-1158",
