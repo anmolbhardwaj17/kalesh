@@ -22,6 +22,8 @@
 ## (P2-1155, from P2-1138) Movements on lanes side by side (a pair whose lines never meet, traffic_follow.gd apart) run
 ## together when their bodies fit beside each other, each widened by its sideways offset toward the other (band): in
 ## the reservation, the order between requests and the safe line alike.
+## (P2-1140) A request whose leader is granted on its path or run with the same exit, drives ahead of it and is moving,
+## follows it as a platoon (traffic_platoon.gd): the platoon's head claims the follower's room past its reservation.
 ## Played by the ring on the ledger (traffic_space_ring.gd).
 extends RefCounted
 
@@ -29,6 +31,7 @@ const Space := preload("res://ai/traffic_space.gd")
 const Conf := preload("res://ai/traffic_conflicts.gd")
 const Follow := preload("res://ai/traffic_follow.gd")
 const Order := preload("res://ai/traffic_jx_order.gd")
+const Platoon := preload("res://ai/traffic_platoon.gd")
 
 ## Room a body keeps behind the one ahead on its exit lane (traffic_geo.gd GAP_M), metres.
 const GAP_M := 1.6
@@ -46,6 +49,10 @@ const FOLLOW_TOL := 2.0
 const ONE_PIECE := "one_piece"
 ## (P2-1135) A request waiting this long is served with the top rank, in plain time order (s); ring.json junction.cap_s.
 const CAP_S := 12.0
+## (P2-1140) A request refused by the queue on its own exit for this long holds later requests that need its exit room
+## by order (a merge stream into the same exit refilled it for good: on the made frame site a bus on f:s2067.1:3
+## beside the saturated f:jf4963.5 stream waited 49.5 s).
+const EXIT_HOLD_S := 8.0
 
 var sp: RefCounted
 var lanes: RefCounted
@@ -57,9 +64,16 @@ var gates := {}
 var reqs := {}
 ## owner -> {path, paths, approach, cluster, ask, grant, follow, clear}: a body's reservation until its rear leaves the
 ## path; `ask` and `grant` its two times (P2-1137); `follow` while it follows bodies granted before it, not claimed all.
+## (P2-1140) A platoon follower also keeps lead (the body it follows), chain (its leaders to the head) and line (the
+## absolute route metre it waited at).
 var held := {}
-## Counts: asks, grants, early (ahead of an earlier waiting request), follow (as a follower), revoked, serves, serve_us.
-var stats := {"asks": 0, "grants": 0, "early": 0, "follow": 0, "revoked": 0, "serves": 0, "serve_us": 0}
+## Counts: asks, grants, early (ahead of an earlier waiting request), follow (as a follower), platoon (a follower behind
+## a moving leader, P2-1140; platoonPass: of them before an earlier request), revoked, serves, serve_us.
+var stats := {"asks": 0, "grants": 0, "early": 0, "follow": 0, "platoon": 0, "platoonPass": 0, "revoked": 0, "serves": 0, "serve_us": 0}
+## (P2-1140) owner -> the absolute route metre its claim must keep reaching: a platoon head's room for its followers.
+var keeps := {}
+## (P2-1140) owner -> [absolute middle, t, v]: the speeds of held bodies and platoon leaders at the last serve.
+var _mv := {}
 ## path id -> the junction it is in (the lowest path id of its cluster).
 var _cl := {}
 ## "piece|cluster|hw|hl" -> safe_s.
@@ -148,6 +162,11 @@ func reach(owner: Variant, to_u: float, now: float) -> Dictionary:
 		r["wait"] = route[k]
 		r["line"] = line
 		return r
+	# (P2-1140) a platoon follower whose body has not reached its line waits there while its leader stands
+	var cap := Platoon.line_cap(self, owner, b)
+	if cap < INF:
+		sp.cut(owner, cap)
+		to_u = minf(to_u, cap)
 	return sp.reach_most(owner, to_u) if bool(held.get(owner, {}).get("follow", false)) else sp.reach(owner, to_u)
 
 
@@ -316,6 +335,7 @@ func serve(at := -1.0) -> Array:
 			by_cl[c] = []
 		(by_cl[c] as Array).append(o)
 	var out := []
+	Platoon.speeds(self)
 	_wn.clear()
 	_top.clear()
 	_eff.clear()
@@ -373,16 +393,19 @@ func serve(at := -1.0) -> Array:
 				if _clash(need, w[1], w[2], o, w[0]) and not _clash(own, w[1], false, o, w[0]):
 					first = w[0]
 					break
-			if first != null:
+			# (P2-1140) a follower behind a moving leader goes before earlier requests refused only by its platoon while
+			# they have waited under Platoon.PASS_S (only as a platoon follower)
+			var pl := Platoon.grant_of(self, o, b, k, j, end_u, GAP_M, need, own, waiting, left) if first != null else {}
+			if first != null and pl.is_empty():
 				q.by = first
 				q.why = "order"
 				waiting.append([o, need, false])
 				continue
-			var r: Dictionary = sp.reach(o, end_u)
+			var r: Dictionary = sp.reach(o, end_u) if pl.is_empty() else {"ok": false}
 			var fol := false
 			var clr := false
 			# (the same-way follow through a shallow pair is for one path piece)
-			if not bool(r.ok) and j == k:
+			if not bool(r.ok) and j == k and pl.is_empty():
 				# free but for leaders granted before it, ahead on its way in and path; its exit room free outright
 				var hw := float(b.hw)
 				var u_line: float = (b.off as PackedFloat32Array)[k + 1]
@@ -391,10 +414,24 @@ func serve(at := -1.0) -> Array:
 			# (P2-1131) or, a run too, free but for bodies ahead on its own way that already own the room to leave its
 			# whole reservation, exit room included (the frame f:jf4962/63 ran one whole run at a time, about 8 s each,
 			# and a crossing request four deep stood 25.6 s)
-			if not bool(r.ok) and not fol:
+			if not bool(r.ok) and not fol and pl.is_empty():
 				var clear := _clearing(o, b, end_u)
 				fol = not clear.is_empty() and not sp.blocker(o, need, float(b.hw), {}, clear).has("by")
 				clr = fol
+			# (P2-1140) or behind a moving leader on its own paths and exit, the platoon's head claiming its room
+			if not bool(r.ok) and not fol:
+				pl = Platoon.grant_of(self, o, b, k, j, end_u, GAP_M, need, own, waiting, left) if pl.is_empty() else pl
+				if not pl.is_empty() and Platoon.take(self, pl):
+					fol = true
+					clr = true
+				else:
+					pl = {}
+			if first != null and not fol:
+				# (a platoon grant before an earlier request the ledger refused: held by order as before)
+				q.by = first
+				q.why = "order"
+				waiting.append([o, need, false])
+				continue
 			if not bool(r.ok) and not fol:
 				q.by = r.get("by")
 				q.why = str(r.get("why", ""))
@@ -405,13 +442,23 @@ func serve(at := -1.0) -> Array:
 				# one by order, or the two wait on each other for good (a loop of the CP soak, s2605.2 and .3). (P2-1153)
 				# Nor when refused only by the queue on its own exit (exit_q): a queue backing up from the next junction
 				# never stops the movements crossing its path; a later refusal by C puts it back among those held.
-				if not exit_q(b, j, r) and not (reqs.has(q.by) and str(reqs[q.by].cluster) == c):
+				# (P2-1140) Once refused so EXIT_HOLD_S, it holds by order the later requests that need its exit room (a
+				# merge into the same exit): the crossing movements still go, the merge stream no longer refills the room.
+				if exit_q(b, j, r):
+					if now - float(q.t) >= EXIT_HOLD_S:
+						waiting.append([o, sp.route_spans(b, (b.off as PackedFloat32Array)[j + 1], end_u), false])
+				elif not (reqs.has(q.by) and str(reqs[q.by].cluster) == c):
 					waiting.append([o, need, false])
 				continue
 			if fol:
 				sp.reach_most(o, end_u)
 				stats.follow += 1
 			held[o] = {"path": q.path, "paths": _paths(b, k, j), "approach": q.approach, "cluster": q.cluster, "ask": q.t, "grant": now, "follow": fol, "clear": clr}
+			if not pl.is_empty():
+				(held[o] as Dictionary).merge({"lead": pl.lead, "chain": pl.chain, "line": pl.line})
+				stats.platoon += 1
+				stats.platoonPass += 1 if first != null else 0
+				Order.count(self, q, "platoon")
 			lead[o] = true
 			if fol:
 				waiting.append([o, _rest(o), ONE_PIECE if clr else true])
@@ -623,6 +670,10 @@ func gate(approach: String, open: bool, keep := 0.0) -> Array:
 
 ## What a waiting body waits on: {by, why} of its request, {} when it waits at no line.
 func waits(owner: Variant) -> Dictionary:
+	# (P2-1140) a platoon follower held at its line while its leader stands waits on its leader
+	var h: Dictionary = held.get(owner, {})
+	if h.has("capped"):
+		return {"by": h.lead, "why": "platoon", "path": h.path}
 	var q: Dictionary = reqs.get(owner, {})
 	return {} if q.is_empty() else {"by": q.by, "why": q.why, "path": q.path}
 
@@ -631,4 +682,6 @@ func waits(owner: Variant) -> Dictionary:
 func leave(owner: Variant) -> void:
 	reqs.erase(owner)
 	held.erase(owner)
+	keeps.erase(owner)
+	_mv.erase(owner)
 	sp.drop(owner)

@@ -35,23 +35,28 @@ static func eff_of(J: RefCounted, c: String, approach: String, t: float) -> int:
 	return r
 
 
-## (P2-1135) Counts a request's ask or grant on its approach (summary()); t0 is the approach's first ask.
+## (P2-1135) Counts a request's ask or grant on its approach (summary()); t0 is the approach's first ask. (P2-1140) Also
+## `platoon` (a grant behind a moving leader), and each count per path (byPath: the first path of the request).
 static func count(J: RefCounted, q: Dictionary, what: String) -> void:
 	var a := str(q.approach)
 	var ap: Dictionary = J.ap
 	if not ap.has(a):
-		ap[a] = {"cluster": str(q.cluster), "rank": rank_of(J, a), "asks": 0, "grants": 0, "maxWait": 0.0, "waitSum": 0.0, "paths": {}, "t0": float(J.now)}
+		ap[a] = {"cluster": str(q.cluster), "rank": rank_of(J, a), "asks": 0, "grants": 0, "platoon": 0, "maxWait": 0.0, "waitSum": 0.0, "paths": {}, "t0": float(J.now)}
 	var e: Dictionary = ap[a]
 	e[what] = int(e[what]) + 1
-	(e.paths as Dictionary)[str(q.path)] = true
+	var pc: Dictionary = (e.paths as Dictionary).get(str(q.path), {"asks": 0, "grants": 0, "platoon": 0, "maxWait": 0.0})
+	pc[what] = int(pc[what]) + 1
+	(e.paths as Dictionary)[str(q.path)] = pc
 	if what == "grants":
 		var w := float(J.now) - float(q.t)
 		e.maxWait = maxf(float(e.maxWait), w)
 		e.waitSum = float(e.waitSum) + w
+		pc.maxWait = maxf(float(pc.maxWait), w)
 
 
 ## (P2-1135) Per approach that asked: {approach, cluster, rank, cls, asks, grants, asksPerMin and grantsPerMin (since
-## its first ask, at least a minute), maxWait (granted, s), waiting
+## its first ask, at least a minute), platoon and platoonPerMin (P2-1140: grants behind a moving leader), byPath (path ->
+## {asks, grants, platoon, maxWait}, P2-1140), maxWait (granted, s), waiting
 ## (its requests waiting now), longestNow (the oldest of them, s), oldestWhy and oldestBy (what refused it at the last
 ## serve: order, exit, gate or the ledger's L, C, foreign, and the owner in its way), paths}. With `prefixes` only the
 ## approaches whose
@@ -79,7 +84,9 @@ static func summary(J: RefCounted, prefixes: Array = []) -> Array:
 		var span := maxf(60.0, float(J.now) - float(e.get("t0", J.now)))
 		out.append({"approach": a, "cluster": e.cluster, "rank": e.rank, "cls": rk.get("cls", ""),
 			"asks": e.asks, "grants": e.grants, "asksPerMin": snappedf(float(e.asks) * 60.0 / span, 0.1),
-			"grantsPerMin": snappedf(float(e.grants) * 60.0 / span, 0.1), "maxWait": snappedf(float(e.maxWait), 0.1), "waiting": w[0],
+			"grantsPerMin": snappedf(float(e.grants) * 60.0 / span, 0.1), "platoon": e.get("platoon", 0),
+			"platoonPerMin": snappedf(float(e.get("platoon", 0)) * 60.0 / span, 0.1), "byPath": (e.paths as Dictionary).duplicate(true),
+			"span": snappedf(span, 0.1), "maxWait": snappedf(float(e.maxWait), 0.1), "waiting": w[0],
 			"longestNow": snappedf(maxf(0.0, float(w[1])), 0.1), "oldestWhy": w[2], "oldestBy": w[3], "paths": ps})
 	return out
 
