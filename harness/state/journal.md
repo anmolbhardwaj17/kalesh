@@ -3777,3 +3777,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-11 06:41 [P3-031] deps now: P3-018, P3-028, P3-030, P3-016, P2-961, P2-1147, P2-1145
 - 2026-12-11 06:41 [P3-031] edited: desc+
 - 2026-12-11 06:41 [P3-035] deps now: P3-002, P3-018, P3-019, P2-1147
+- 2026-12-11 06:42 [P2-1141] start (attempt 1): Quit and continue in the harness: a relaunch step that keeps the save, proven by the slice scenario gp_slice_m01_m02
