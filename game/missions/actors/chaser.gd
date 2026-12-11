@@ -8,9 +8,16 @@
 ## chaser:stop {s} (a stand over 5 s away from the player), chaser:unstick, chaser:cameo_end, chaser:through {piece}
 ## (a junction passed on the player's way, every way out of it being theirs), chaser:turn_off {piece, turnDeg,
 ## throughBefore}, chaser:off, chaser:gone. state().mission.chasers is info().
+## P2-1143, the flee mode (M03's stolen car): the car drives to its place (`to`) on lane router routes asked every 4 s
+## (toward the loaded lane point nearest it while the lanes do not reach it yet, gps_reach.gd), and at each junction it
+## comes up to keeps the route's way out only while that grows its distance from the player (flee_model.gd), else it
+## turns away. Events chaser:junction {piece, gain} (a way out kept), chaser:flee_turn {piece, route, gain, gains},
+## chaser:arrived, chaser:away (the player over 300 m behind for 10 s: 'He got away').
 extends Node3D
 
 const Model := preload("res://missions/actors/chaser_model.gd")
+const Flee := preload("res://missions/actors/flee_model.gd")
+const Reach := preload("res://ui/gps_reach.gd")
 const Vehicle := preload("res://vehicles/vehicle.gd")
 const SpawnPins := preload("res://world/spawn_pins.gd")
 const LaneRouter := preload("res://ai/lane_router.gd")
@@ -50,10 +57,22 @@ var _small_t := INF
 var _router: RefCounted = null
 var _unsticks := 0
 var _leave_t := 0.0
+## P2-1143, flee: the route's piece ids, the junction paths decided (id -> true), the junctions passed and the turns away.
+var _ids := PackedStringArray()
+var _decided := {}
+var junctions := 0
+var flee_turns: Array = []
+## A reach walk (gps_reach.gd) toward the place at most this often (s): it walks the loaded lane graph.
+const REACH_S := 4.0
+## The place counts as reached by the loaded lanes when a reached lane point lies within this of it (m).
+const REACHED_M := 30.0
+var _reach_at := -INF
+var _reach_to := Vector3.INF
 
 
-## chaser_data: the mission's actor {vehicle, mode: hunt | cameo, cameo_s, top_kmh}; at: world point; heading: compass radians.
-func setup(actor_id: String, chaser_data: Dictionary, at: Vector3, heading: float) -> void:
+## chaser_data: the mission's actor {vehicle, mode: hunt | cameo | flee, cameo_s, top_kmh, to}; at: world point; heading:
+## compass radians; to: the flee mode's place in world metres (Vector3.INF for the other modes).
+func setup(actor_id: String, chaser_data: Dictionary, at: Vector3, heading: float, to := Vector3.INF) -> void:
 	actor = actor_id
 	data = chaser_data
 	name = "Chaser_" + actor_id
@@ -61,7 +80,7 @@ func setup(actor_id: String, chaser_data: Dictionary, at: Vector3, heading: floa
 	add_to_group("mission_chasers")
 	mode = LaneRouter.mode_of_tune(str(data.get("vehicle", "car")))
 	model.setup(str(data.get("mode", "hunt")), float(data.get("top_kmh", 70.0)), float(data.get("cameo_s", 20.0)),
-		float(data.get("pin_s", 0.0)))
+		float(data.get("pin_s", 0.0)), to)
 	_start = Transform3D(Basis(Vector3.UP, -heading), at)
 
 
@@ -154,7 +173,12 @@ func _tick(dt: float) -> void:
 		_emit(e, d)
 		if e == "cameo_end":
 			_leave(me)
-	if model.wants_route():
+	var left := INF
+	if model.state == "flee" and model.path.size() >= 2:
+		var s_car := float(Model.project(model.path, me.pos).s)
+		left = Model.length_of(model.path) - s_car
+		_flee_junction(pp, s_car)
+	if model.wants_route(left):
 		_route(me, pp)
 	if model.state == "leave" and not model.turned:
 		_leave_t += dt
@@ -236,7 +260,10 @@ func _route(me: Dictionary, pp: Vector3) -> void:
 	if _router == null:
 		_router = LaneRouter.new(lanes)
 	var t0 := Time.get_ticks_usec()
-	var r: Dictionary = _router.route_to(me.pos, model.target(pp), mode, float(me.heading), 40.0)
+	var to := model.target(pp)
+	if model.state == "flee":
+		to = _flee_target(lanes, me.pos, float(me.heading), to)
+	var r: Dictionary = _router.route_to(me.pos, to, mode, float(me.heading), 40.0)
 	route_ms = (Time.get_ticks_usec() - t0) / 1000.0
 	route_ms_max = maxf(route_ms_max, route_ms)
 	if not bool(r.ok) or (r.points as PackedVector3Array).size() < 2:
@@ -245,6 +272,87 @@ func _route(me: Dictionary, pp: Vector3) -> void:
 		return
 	_log_pieces(r.ids)
 	model.set_route(r.points)
+	_ids = r.ids
+
+
+## The flee mode's route end: the place, or while the loaded lanes do not reach it the reached lane point nearest it
+## (gps_reach.gd: a router search toward a place it cannot reach settles the whole loaded graph per candidate end).
+## The walk runs at most every REACH_S of the car's time.
+func _flee_target(lanes: RefCounted, from: Vector3, heading: float, to: Vector3) -> Vector3:
+	if model.t - _reach_at >= REACH_S or _reach_to == Vector3.INF:
+		_reach_at = model.t
+		var reach := Reach.toward(lanes, from, to, mode, heading)
+		var far: bool = reach.ok and reach.done and float(reach.bestM) > REACHED_M and reach.best != Vector3.INF
+		_reach_to = reach.best if far else to
+	return _reach_to
+
+
+## The flee mode's junction choice (flee_model.gd): once per junction on the route within DECIDE_M ahead, the route's
+## way out is kept while it grows the distance from the player, else the car turns away and the route is asked again
+## from the end of the way it took.
+func _flee_junction(pp: Vector3, s_car: float) -> void:
+	var lanes := _lanes()
+	if lanes == null or _ids.is_empty():
+		return
+	var jn := Flee.next_junction(lanes, _ids, model.path, s_car, _decided)
+	if jn.is_empty():
+		return
+	_decided[jn.path] = true
+	var usable := func(q: Dictionary) -> bool: return LaneRouter.usable(q, mode)
+	var exits := Flee.exits_of(lanes, str(jn.lane), usable)
+	if exits.size() < 2:
+		return
+	var pick := Flee.pick(exits, pp, str(jn.path))
+	junctions += 1
+	if not bool(pick.flee):
+		_emit("junction", {"piece": pick.id, "gain": pick.gain})
+		return
+	var ex: Dictionary = {}
+	for e: Dictionary in exits:
+		if str(e.id) == str(pick.id):
+			ex = e
+	_decided[str(pick.id)] = true
+	# the way to the mouth, the way out the car takes and the route from its end
+	var pts := PackedVector3Array()
+	var acc := 0.0
+	for i in model.path.size():
+		if i > 0:
+			acc += Model.flat(model.path[i - 1], model.path[i])
+		if acc >= float(jn.mouthS):
+			break
+		pts.append(model.path[i])
+	var ids := PackedStringArray()
+	for id in _ids:
+		if id == str(jn.path):
+			break
+		ids.append(id)
+	ids.append(str(pick.id))
+	if str(ex.after) != "":
+		ids.append(str(ex.after))
+	for p: Vector3 in ex.pts:
+		if pts.is_empty() or pts[pts.size() - 1].distance_to(p) > 0.05:
+			pts.append(p)
+	var ep: PackedVector3Array = ex.pts
+	if _router == null:
+		_router = LaneRouter.new(lanes)
+	var end := ep[ep.size() - 1]
+	var h := Model.compass(ep[ep.size() - 2], end)
+	_reach_to = Vector3.INF
+	var r: Dictionary = _router.route_to(end, _flee_target(lanes, end, h, model.dest), mode, h, 20.0)
+	if bool(r.ok):
+		for p: Vector3 in r.points:
+			if pts[pts.size() - 1].distance_to(p) > 0.05:
+				pts.append(p)
+		for id in r.ids:
+			if ids[ids.size() - 1] != id:
+				ids.append(id)
+	_log_pieces(ids)
+	model.set_route(pts)
+	# no new route until the car is through the turn it chose
+	model.route_t = -Model.FLEE_ROUTE_S
+	_ids = ids
+	flee_turns.append({"piece": pick.id, "route": jn.path, "gain": pick.gain, "t": snappedf(model.t, 0.01)})
+	_emit("flee_turn", {"piece": pick.id, "route": jn.path, "gain": pick.gain, "gains": pick.gains})
 
 
 func _log_pieces(ids: PackedStringArray) -> void:
@@ -316,6 +424,10 @@ func snapshot() -> Dictionary:
 
 func restore(s: Dictionary) -> void:
 	model.restore(s.get("model", {}))
+	_ids = PackedStringArray()
+	_decided.clear()
+	_reach_at = -INF
+	_reach_to = Vector3.INF
 	turn_piece = ""
 	turned_at = -1.0
 	through.clear()
@@ -343,4 +455,8 @@ func info() -> Dictionary:
 		"routeMsMax": snappedf(route_ms_max, 0.01), "pieces": pieces.size(), "badPieces": bad.size(), "bad": bad.slice(0, 10),
 		"stops": model.stops, "stopS": snappedf(model.stop_t, 0.01), "maxStopS": snappedf(model.max_stop_s, 0.01),
 		"unsticks": model.unsticks, "turnPiece": turn_piece, "turnDeg": turn_deg, "turnJunction": turn_junction, "through": through, "turnedAtS": snappedf(turned_at, 0.01),
-		"pathM": snappedf(Model.length_of(model.path), 0.1), "error": error, "released": released}
+		"pathM": snappedf(Model.length_of(model.path), 0.1), "error": error, "released": released,
+		"dest": [snappedf(model.dest.x, 0.1), snappedf(model.dest.z, 0.1)] if model.dest != Vector3.INF else null,
+		"destM": snappedf(Model.flat(at, model.dest), 0.1) if v and model.dest != Vector3.INF else null,
+		"awayS": snappedf(model.away_t, 0.01), "standS": snappedf(model.stand_s, 0.01), "junctions": junctions,
+		"fleeTurns": flee_turns.size(), "turns": flee_turns.slice(-5)}
