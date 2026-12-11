@@ -458,6 +458,36 @@ export const WEAR_KINDS = {
     print_sign: { bare: '#8a8478', rough: 0.45, bare_rough: 0.8,
       regions: [{ x: [-0.96, 0.96], z: [0.62, 0.78], soft: 0.06, col: '#9d8874', cover: 0.3, fall: 'up', zs: 2, xs: 1.4, states: ['used', 'old'] }] },
   },
+  // (P2-867) The kerb guard railing: SS 304 pipe dulled by the road (the Mathura Road photo of 2014 and the Welcome
+  // photo of 2024: a mid grey dull steel, tea brown where the welds were ground and at the feet); the arrises of the
+  // base cups and domes rub to a brighter steel, and shoes, bags and handcart wheels scuff the rails to a paler grey in
+  // a patchwork (used and old); the road's black splash and dust climb the post's foot and the bars' feet and settle on
+  // the bottom rail (used and old); rust blooms on the post's foot cup where the mop water and the rain stand (used and
+  // old) and tea brown round the welds of the bars on the bottom rail (old). Reader round 1 (2026-12-11): at 10 m the
+  // rail read pale near white, so the tone came down (wall_railing.gd OPTS) and the steel dulled (rough 0.5).
+  wall_railing: {
+    metal_galvanised: { bare: '#bdbcb6', rough: 0.5, bare_rough: 0.35, edge_k: 0.3,
+      patches: [{ scan: 'edge', tile: [0.6, 0.6], lo: 0.18, hi: 0.32, col: '#d2cfc8', cover: 0.3, rough: 0.42 }],
+      regions: [
+        { x: [-1.26, -1.14], z: [0.0, 0.22], soft: 0.03, col: '#463f37', cover: 0.75, fall: 'up', zs: 2, xs: 1.2, states: ['used', 'old'] },
+        { x: [-1.26, -1.14], z: [0.0, 0.05], soft: 0.015, col: '#6b4b37', cover: 0.7, states: ['used', 'old'] },
+        { x: [-1.2, 1.2], z: [0.13, 0.175], soft: 0.015, col: '#625a50', cover: 0.65, states: ['used', 'old'] },
+        { x: [-1.2, 1.2], z: [0.12, 0.185], soft: 0.02, col: '#7a6450', cover: 0.45, states: ['old'] },
+        { x: [-1.2, 1.2], z: [0.15, 0.45], soft: 0.05, col: '#57514a', cover: 0.45, fall: 'up', zs: 3, xs: 1.2, states: ['used', 'old'] },
+      ] },
+  },
+  // (P2-867) The median fence: the green paint of the pipe post chips to rust on the cap and the foot's flare; rust and
+  // the bed's wet soil climb the post's foot (used and old) and run down from under the cap's weld; the tension wires
+  // and ties rust where the paint cracks at each twist. The net keeps the library's cut-out shader (KEEP_SLOTS): its
+  // row only fills the wear bake's table.
+  cc_median_fence: {
+    metal_painted: { bare: '#5a3c2a', rough: 0.55, bare_rough: 0.85, edge_k: 0.6,
+      regions: [
+        { x: [-0.8, -0.7], z: [0.0, 0.1], soft: 0.03, col: '#4a3527', cover: 0.6, fall: 'up', zs: 2, xs: 1.2, states: ['used', 'old'] },
+        { x: [-0.78, -0.72], z: [0.9, 0.99], soft: 0.02, col: '#6e4630', cover: 0.4, fall: 'down', zs: 3, xs: 1.4, states: ['used', 'old'] },
+      ] },
+    plot_fence: { bare: '#5a3c2a', rough: 0.6, bare_rough: 0.85 },
+  },
   // (P2-852) The signs: hot dip galvanised posts and channels wear to dull zinc spotted with rust (as the road lamp), and
   // rust runs down each post from under its lower clamp, where the U bolt's cut threads and the plate hold water (used
   // and old); the retroreflective sheeting chips at the rim and the rivet heads to the bare aluminium sheet, and a film
@@ -657,7 +687,7 @@ WEAR_KINDS.k2_window_bay_ac = {
  * far as the curvature does: a 4 mm reach on a handcart's 4 mm arris is a 1 px line at 3 m, while a thela's green
  * paint is chipped back a centimetre or two along every arris (Street View 04 of Netaji Subhash Marg, 2025-10).
  */
-export const WEAR_CURV_M = { road_bollard: 0.006, traffic_cone: 0.008, plot_barricade: 0.006, dustbin_street: 0.01, police_booth: 0.012, road_sign: 0.008, sign_post: 0.008, traffic_signal: 0.006, electric_box: 0.02, electric_pole: 0.01, handcart: 0.015, barricade_water_red: 0.012, lamp_street_pole: 0.01, cc_lamp_heritage: 0.008, cp_column: 0.012, cp_colonnade_bay: 0.012, cp_walk_strip: 0.006, cp_colonnade_lamp: 0.004, k2_window_bay: 0.01, k2_window_bay_ac: 0.01, k3_window_band: 0.01, facade_window_bay: 0.01, facade_shutter_box: 0.008, bus_stop: 0.01 };
+export const WEAR_CURV_M = { wall_railing: 0.005, cc_median_fence: 0.005, road_bollard: 0.006, traffic_cone: 0.008, plot_barricade: 0.006, dustbin_street: 0.01, police_booth: 0.012, road_sign: 0.008, sign_post: 0.008, traffic_signal: 0.006, electric_box: 0.02, electric_pole: 0.01, handcart: 0.015, barricade_water_red: 0.012, lamp_street_pole: 0.01, cc_lamp_heritage: 0.008, cp_column: 0.012, cp_colonnade_bay: 0.012, cp_walk_strip: 0.006, cp_colonnade_lamp: 0.004, k2_window_bay: 0.01, k2_window_bay_ac: 0.01, k3_window_band: 0.01, facade_window_bay: 0.01, facade_shutter_box: 0.008, bus_stop: 0.01 };
 
 /** The material table of a kind for the Blender job: every material of the glb gets an entry. */
 export function wearMaterials(kind, materialNames) {
