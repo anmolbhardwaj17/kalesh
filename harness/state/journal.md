@@ -4016,3 +4016,5 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-11 19:22 refine R-279 added from P2-1158 [3m] story: three M03 captions are 61 to 67 characters; trim to 60 when the captions get a length pass
 - 2026-12-11 19:40 refine R-280 added [10m] ui: mission start, passed and failed cards still use the grey placeholder look; owner finds them weird: build them to the GTA VI style like the HUD (big title, freeze frame, own fonts) (from mmxj2d28o)
 - 2026-12-11 19:41 mentor message mmxj2d28o handled (triage answer): Yes, placeholders. The mission cards were kept grey on purpose while the HUD got its final look. Logged as refine row R-280 for the GTA VI style.
+- 2026-12-11 19:44 replan RP-199 from note mmxj2gu8e: open
+- 2026-12-11 19:44 mentor message mmxj2gu8e handled (triage direction): On it. A Fable run now reviews the whole reel plan (22 tickets, REELS.md, the engine built so far), adds proper film roles and good shot, edit and grade skills, and rewrites the plan. The reel lane starts in parallel only after you see that plan.
