@@ -3771,3 +3771,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-11 06:41 [P2-1146] edited: desc+
 - 2026-12-11 06:41 [P2-1147] edited: desc+
 - 2026-12-11 06:41 [P3-019] skipped: replaced by the gameplay lane split P2-1144 (combat rules), P2-1145 (protection rules and no-combat zones), P2-1146 (fighter brain), planner REPLAN 2026-12-11
+- 2026-12-11 06:41 [P3-018] edited: title, desc, accept
