@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-11T10:02:55.581Z",
+  "updated": "2026-12-11T10:41:08.032Z",
   "phases": [
     {
       "id": "P0",
@@ -40697,7 +40697,7 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-12-10T23:06:17.177Z",
@@ -40705,7 +40705,10 @@
       "lane": "world",
       "look": false,
       "order": 20,
-      "started": "2026-12-11T10:02:55.581Z"
+      "started": "2026-12-11T10:02:55.581Z",
+      "done": "2026-12-11T10:41:08.009Z",
+      "summary": "Request age (now minus the ask time of a body's open junction request) in traffic_jx_order.gd req_age; traffic('view') prints reqAgeMaxS beside the stand; traffic_ring.js judges it with reqAgeS (default 30). Made test: a body creeping 0.5 m every 5 s reads 40.0 s request age with a 5 s stand, and the 30 s check fails on it. Frame 44.5 s under its 90 s ceiling, ITO 0. CP found a real queue (30.5 and 59.2 s behind an exit queue), so CP takes reqAgeS 90 as a lock ceiling like the frame (decisions.md). 18 traffic tests, check:merge OK f0db47eb9.",
+      "commit": "f0db47eb9"
     },
     {
       "id": "P2-1140",

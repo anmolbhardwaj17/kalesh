@@ -3370,6 +3370,42 @@
       "what": "a white traffic car's wheels and body look sunk or garbled",
       "from": "P2-1157",
       "state": "open"
+    },
+    {
+      "id": "R-267",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "traffic",
+      "class": "",
+      "sev": "car",
+      "where": "CP s2462.5:0 into jn10922054276.2:0",
+      "what": "junction requests wait 30.5 to 59.2 s behind an exit queue on s2463.5:0; CP reqAgeS goes back to 30 once fixed",
+      "from": "P2-1139",
+      "state": "open"
+    },
+    {
+      "id": "R-268",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "verify",
+      "class": "",
+      "sev": "check",
+      "where": "traffic_ring_cp_space",
+      "what": "the CP space scenario gives a different stand with no change (15.8 s then 22.7 s against its 20 s bar), a flake",
+      "from": "P2-1139",
+      "state": "open"
+    },
+    {
+      "id": "R-269",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "camera",
+      "class": "",
+      "sev": "car",
+      "where": "traffic_ring_frame_space_b",
+      "what": "a bus stops behind the player's parked car and the chase camera ends up inside its body",
+      "from": "P2-1139",
+      "state": "open"
     }
   ],
   "notes": [

@@ -2,7 +2,7 @@
 
 Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows: 266 (open 230, closed 36). Open by sev: car 30, 10m 57, 3m 35, perf 23, check 85.
+Rows: 269 (open 233, closed 36). Open by sev: car 32, 10m 57, 3m 35, perf 23, check 86.
 
 ## How to use it
 
@@ -19,8 +19,8 @@ None: no system has 2 open rows of one class.
 
 ## Open rows by system
 
+- traffic: 43 (car 7, 10m 2, 3m 1, perf 9, check 24)
 - hud: 42 (10m 26, 3m 8, check 8)
-- traffic: 42 (car 6, 10m 2, 3m 1, perf 9, check 24)
 - missions: 10 (car 1, 10m 3, 3m 1, check 5)
 - map screen: 8 (10m 6, check 2)
 - props: 8 (10m 2, 3m 4, check 2)
@@ -29,10 +29,10 @@ None: no system has 2 open rows of one class.
 - combat: 5 (check 5)
 - passengers: 5 (10m 2, 3m 2, check 1)
 - vehicles: 5 (car 2, 10m 1, 3m 1, check 1)
+- verify: 5 (perf 1, check 4)
 - gps: 4 (car 2, 10m 1, perf 1)
 - plot_barricade: 4 (3m 4)
 - save: 4 (car 1, check 3)
-- verify: 4 (perf 1, check 3)
 - wall_railing: 4 (10m 1, 3m 3)
 - backdrop band: 3 (car 2, perf 1)
 - bake: 3 (check 3)
@@ -48,6 +48,7 @@ None: no system has 2 open rows of one class.
 - traffic ring: 2 (car 1, perf 1)
 - world/lanes: 2 (car 1, check 1)
 - audio requests: 1 (check 1)
+- camera: 1 (car 1)
 - cards: 1 (car 1)
 - characters: 1 (3m 1)
 - content: 1 (check 1)
@@ -91,7 +92,7 @@ None: no system has 2 open rows of one class.
 - world/props: 1 (car 1)
 - Yamuna: 1 (10m 1)
 
-## Open rows (230)
+## Open rows (233)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
@@ -325,6 +326,9 @@ None: no system has 2 open rows of one class.
 | R-264 | 12-11 | self | bake roads | - | check | f:jf4853 | the planner gives 1 lane to f:s2081 and 3 to f:s1888 (an even split crosses); watch s2081's demand | P2-1157 |
 | R-265 | 12-11 | self | bake | - | check | frame tiles | vegetation:frame and gen_grey_routes were not rerun after the P2-1157 rebake; run them before the next grey drive | P2-1157 |
 | R-266 | 12-11 | self | vehicles | - | car | frame Ring Road | a white traffic car's wheels and body look sunk or garbled | P2-1157 |
+| R-267 | 12-11 | self | traffic | - | car | CP s2462.5:0 into jn10922054276.2:0 | junction requests wait 30.5 to 59.2 s behind an exit queue on s2463.5:0; CP reqAgeS goes back to 30 once fixed | P2-1139 |
+| R-268 | 12-11 | self | verify | - | check | traffic_ring_cp_space | the CP space scenario gives a different stand with no change (15.8 s then 22.7 s against its 20 s bar), a flake | P2-1139 |
+| R-269 | 12-11 | self | camera | - | car | traffic_ring_frame_space_b | a bus stops behind the player's parked car and the chase camera ends up inside its body | P2-1139 |
 
 ## Closed rows (36)
 
