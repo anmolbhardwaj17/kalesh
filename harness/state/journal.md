@@ -4072,3 +4072,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-11 20:21 [P2-504] deps now: P2-489, P2X-009
 - 2026-12-11 20:21 [P2-507] deps now: P2X-015
 - 2026-12-11 20:21 [P2-495] skipped: Replaced by P2X-014 (replan RP-199): pieces are made by the crew through the producer loop, not by a builder; same idea, satellite to street in one move
+- 2026-12-11 20:21 order set: P2-1190, P2-1189
