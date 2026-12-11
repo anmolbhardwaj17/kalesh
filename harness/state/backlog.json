@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-11T15:02:45.826Z",
+  "updated": "2026-12-11T15:02:49.484Z",
   "phases": [
     {
       "id": "P0",
@@ -42255,7 +42255,7 @@
     },
     {
       "id": "P2X-004",
-      "phase": "P2X",
+      "phase": "P2",
       "title": "The piece board: stages, next step, role briefs",
       "desc": "Film lane task (lane reel, worktree .worktrees/reel). Parked in P2X until the owner OKs harness/design/VIDEO_ENGINE_PLAN.md; read that plan first, section 'The workflow, from idea to your phone'. Replan RP-199. Pillar: 2 Filmi, never cheap (one film toolset for marketing pieces, cutscene previs and mission intros). cutroom/src/board.mjs with `cutroom status <piece>`, `cutroom next <piece>` and `cutroom brief <piece> --role <role>`. Stages come from the format row: treatment, scout, plan, previs, animatic, plates, edit, sound, finish, preflight, critic, fix, ready (or shelved). next prints exactly one thing: a command for the producer to run, or the role to spawn with its brief (the stage inputs, the one output file it must write, the house rule files from the config, the skills of the role). A stage advances only when its output file exists, validates and is newer than its inputs. A piece missing any stage output is labelled machinery test and cannot reach ready (reel audit R1: the designed process had never run). The board refuses a verdict file written at a maker stage. The fix stage runs once; a second critic fail prints SHELVED. Core rule: nothing under cutroom/ may name this project or its paths (the guard test), and every core test runs on the demo project with no game. Files: the film lane edits only cutroom/, harness/film/, game/cine, game/data/cine, game/debug/reel_*.gd and the crew agent files; shared files (project.godot, scenarios.json, GAME_HOOKS.md, ARCHITECTURE.md, READ_MAP.md, package.json, the merge check area list) take small appends only; it never edits game/world, game/render, game/ai, game/vehicles, game/missions, game/ui or game/core/save.gd.",
       "accept": [
