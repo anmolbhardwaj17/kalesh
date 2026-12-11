@@ -1,0 +1,21 @@
+{
+  "id": "COP1",
+  "_note": "P2-1143 (M03 beats 2 and 3, a drill, not a story milestone): Meera in the patrol car tails the stolen getaway car from Connaught Place toward ITO. Plain world metres (block \"\": x east, z south). The patrol car starts on the residential street east of CP on the Barakhamba side, about 250 m east of the outer circle (spawn pin cp_outer_east_patrol, the lane at about 262, -1698, north-eastbound; the narrow street west of it has trees standing in its carriageway at about 232, -1754, world refine row); the stolen car (a chaser in flee mode, capped at 55 km/h, 40 on small roads) starts about 45 m ahead of it on the same street and runs on lane router routes to its place, turning away from the patrol car at junctions where its way leads toward it. The place is the last junction toward ITO the car network of the streamed city reaches (about 1262, -1240, 600 m short of the ITO crossing at 1872, -1283: the car lanes from CP east end in a residential dead end there; world refine row). The tail is done once the car is there and the patrol car is within 60 m of it. Fails: over 300 m behind it for 10 s ('He got away'), the patrol car wrecked, left the area. A rolling checkpoint every 45 s of the tail while the car is within 150 m.",
+  "lead": "cop",
+  "name": "mission_cop1",
+  "giver": {"kind": "phone", "who": "test"},
+  "start": {"pin": "cp_outer_east_patrol", "vehicle": "patrol_car", "hour": 15.0},
+  "area": {"block": "", "x": 640, "z": -1530, "r": 1100},
+  "actors": [
+    {"id": "stolen", "kind": "chaser", "vehicle": "car", "mode": "flee", "top_kmh": 55, "at": {"block": "", "x": 301.0, "z": -1674.0, "h": 59},
+     "to": {"block": "", "x": 1262.0, "z": -1240.0}}
+  ],
+  "objectives": [
+    {"id": "tail", "kind": "tail", "actor": "stolen", "goal": "goal_cop1_tail", "expected_s": 150, "checkpoint_every_s": 45,
+     "fails": [{"when": "chaser_away", "reason": "fail_cop_away"}, {"when": "vehicle_wrecked", "reason": "fail_cop_wrecked"}]}
+  ],
+  "checkpoints": [],
+  "fails": [{"when": "left_area", "reason": "fail_cop_left"}],
+  "rewards": {"money": {"cop": 40}, "flag": "cop1_done"},
+  "score": {"kind": "time", "medals": {"gold": 130, "silver": 160, "bronze": 210}}
+}

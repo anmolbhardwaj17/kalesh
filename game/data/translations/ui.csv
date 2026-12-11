@@ -180,6 +180,11 @@ fail_chs_wrecked,The auto is wrecked
 fail_chs_left,You left the area
 mission_chs1,Police jeep cameo test
 goal_chs1_drive,"Drive on, the police are behind you"
+mission_cop1,Stolen car drill
+goal_cop1_tail,Stay with the stolen car
+fail_cop_away,He got away
+fail_cop_wrecked,The patrol car is wrecked
+fail_cop_left,You left the area
 prompt_talk_to,Talk to %s
 prompt_get_in,Get in %s
 prompt_get_out,Get out

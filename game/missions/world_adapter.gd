@@ -24,6 +24,10 @@ const PASSENGER := "res://missions/actors/passenger.gd"
 const PASSENGER_DATA := "res://data/passengers.json"
 ## The chaser node loads with the first chaser (P2-1075).
 const CHASER := "res://missions/actors/chaser.gd"
+## P2-1143: a tail is done with the player within this of the fleeing car at its place; no rolling checkpoint is taken
+## while the car is more than TAIL_SAFE_M ahead.
+const TAIL_DONE_M := 60.0
+const TAIL_SAFE_M := 150.0
 const OWNED := "mission_owned"
 
 var tree: SceneTree
@@ -136,6 +140,9 @@ func safe_checkpoint() -> bool:
 	var v := vehicle()
 	if mode() != "vehicle" or v == null:
 		return false
+	# P2-1143: never while a fleeing car is far ahead (a retry there would start half lost)
+	if _of_group({}, "mission_chasers").any(func(c: Node) -> bool: return c.model.state == "flee" and c.model.dist > TAIL_SAFE_M):
+		return false
 	return v.global_basis.y.normalized().dot(Vector3.UP) > 0.9 and vehicle_health() != 0.0
 
 
@@ -145,6 +152,10 @@ func safe_checkpoint() -> bool:
 ## come with their actors in later tasks: not done yet. P2-1075: lose and escape are done once every chaser the
 ## objective names (`actor`, else all of the mission's) is lost, or has turned off and gone (a cameo).
 func check(kind: String, o: Dictionary) -> bool:
+	# P2-1143: a tail is done once the fleeing car is at its place and the player is up with it (within TAIL_DONE_M)
+	if kind == "tail":
+		var ts := _of_group(o, "mission_chasers")
+		return not ts.is_empty() and ts.all(func(c: Node) -> bool: return c.model.state == "arrived" and c.model.dist <= TAIL_DONE_M)
 	if kind in ["lose", "escape"]:
 		var cs := _of_group(o, "mission_chasers")
 		return not cs.is_empty() and cs.all(func(c: Node) -> bool: return c.model.state in ["lost", "off"])
@@ -175,6 +186,9 @@ func failing(when: String, _o: Dictionary) -> bool:
 	# P2-1077: police_pin (M02's 'The police stopped you') once the cameo jeep pinned the player (chaser_model.gd pin_s)
 	if when == "police_pin":
 		return _of_group({}, "mission_chasers").any(func(c: Node) -> bool: return c.model.state == "pinned")
+	# P2-1143: chaser_away (M03's 'He got away') once the player was over 300 m behind a fleeing car for 10 s
+	if when == "chaser_away":
+		return _of_group({}, "mission_chasers").any(func(c: Node) -> bool: return c.model.state == "away")
 	return false
 
 
@@ -342,7 +356,12 @@ func _spawn_chaser(a: Dictionary) -> Node3D:
 	var w: Vector2 = ap.pos
 	var y := player_pos().y
 	var n: Node3D = (load(CHASER) as GDScript).new()
-	n.setup(str(a.id), a, Vector3(w.x, y if is_finite(y) else 0.0, w.y), float(ap.heading))
+	# P2-1143: a fleeing car's place (`to`), in world metres
+	var to := Vector3.INF
+	var tw: Variant = to_world(a.to) if a.get("to") is Dictionary else null
+	if tw is Vector2:
+		to = Vector3((tw as Vector2).x, y if is_finite(y) else 0.0, (tw as Vector2).y)
+	n.setup(str(a.id), a, Vector3(w.x, y if is_finite(y) else 0.0, w.y), float(ap.heading), to)
 	scene.add_child(n)
 	actors[str(a.id)] = n
 	return n

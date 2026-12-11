@@ -24,7 +24,10 @@
 ##            or {id, kind: chaser, vehicle, at, mode: hunt | cameo, cameo_s, top_kmh} (P2-1075: a car that hunts the
 ##            player; objectives lose and escape are done once it is lost or, a cameo, turned off; the fail
 ##            chaser_caught holds once it caught the player; P2-1077: pin_s on a cameo, the fail police_pin holds once
-##            the player stood within its PIN_M for that long, M02's 'The police stopped you'),
+##            the player stood within its PIN_M for that long, M02's 'The police stopped you'; P2-1143: mode flee with
+##            to: {block, x, z}, a car that runs to that place away from the player; the objective tail is done once it
+##            is there with the player up with it, the fail chaser_away holds once the player was over 300 m behind it
+##            for 10 s, M03's 'He got away'),
 ##            P2-1077, any actor: at may be {rel: "player", back, side, h} (metres behind and to the right of the
 ##            player and a heading relative to theirs, at the moment it spawns: M02's dark car starts behind the auto
 ##            wherever the player took the mission), and from: <objective id> spawns it when that objective begins
@@ -46,12 +49,13 @@
 extends RefCounted
 
 ## get_in and get_out (P2-1066): done when the player is in a vehicle, or on foot.
+## tail (P2-1143): stay with a fleeing chaser (`actor`) until it reaches its place; done with the player up with it there.
 const KINDS: Array[String] = ["go_to", "stop_at", "board", "ride_to", "drop_off", "escape", "lose", "talk", "wait",
-	"get_in", "get_out"]
+	"get_in", "get_out", "tail"]
 ## Kinds that are a place to reach: they need a marker.
 const PLACE_KINDS: Array[String] = ["go_to", "stop_at", "ride_to", "drop_off"]
 ## Kinds that are a drive by nature; any objective with mode "vehicle" is one too.
-const DRIVE_KINDS: Array[String] = ["ride_to", "escape", "lose"]
+const DRIVE_KINDS: Array[String] = ["ride_to", "escape", "lose", "tail"]
 const LEADS: Array[String] = ["driver", "cop", "fixer"]
 const GIVERS: Array[String] = ["talk", "phone"]
 ## Fail conditions that would punish leaving the suggested route: refused (GAMEPLAY_TRACK.md section 5.2).
@@ -63,7 +67,7 @@ const KEY_RE := "^[a-z][a-z0-9_.]*$"
 const MEDALS: Array[String] = ["gold", "silver", "bronze"]
 const LEFT_AREA := "left_area"
 const ACTOR_KINDS: Array[String] = ["vehicle", "passengers", "chaser"]
-const CHASE_MODES: Array[String] = ["hunt", "cameo"]
+const CHASE_MODES: Array[String] = ["hunt", "cameo", "flee"]
 const ACTOR_VEHICLES: Array[String] = ["car", "auto", "scooter", "patrol_car"]
 
 static var _key := RegEx.create_from_string(KEY_RE)
@@ -105,6 +109,7 @@ static func check(m: Variant) -> Array[Dictionary]:
 	for x: Variant in (d.get("actors", []) if d.get("actors", []) is Array else []):
 		if x is Dictionary and x.get("from") is String and str(x.from) != "" and not ids.has(str(x.from)):
 			out.append(_r("actors", "actor %s: from '%s' is not an objective id" % [x.get("id", "?"), x.from]))
+	_check_tails(objs, d.get("actors", []), out)
 	_check_checkpoints(d, ids, out)
 	_check_rewards(d.get("rewards"), out)
 	_check_score(d.get("score"), out)
@@ -288,6 +293,8 @@ static func _check_actors(a: Variant, out: Array[Dictionary]) -> void:
 			out.append(_r("actors", "actor %s: a chaser's mode must be one of %s" % [x.id, CHASE_MODES]))
 		elif str(x.kind) == "chaser" and str(x.get("mode", "")) == "cameo" and not (_num(x.get("cameo_s")) and float(x.get("cameo_s", 0)) > 0.0):
 			out.append(_r("actors", "actor %s: a cameo chaser needs cameo_s above 0" % x.id))
+		elif str(x.kind) == "chaser" and str(x.get("mode", "")) == "flee" and not is_place(x.get("to"), false):
+			out.append(_r("actors", "actor %s: a fleeing chaser needs the place it runs to, to {block, x, z}" % x.id))
 		if str(x.get("kind", "")) in ["vehicle", "chaser"] and not (str(x.get("vehicle", "")) in ACTOR_VEHICLES):
 			out.append(_r("actors", "actor %s: vehicle must be one of %s" % [x.id, ACTOR_VEHICLES]))
 		if not is_place(x.get("at"), false) and not is_rel(x.get("at")):
@@ -296,6 +303,17 @@ static func _check_actors(a: Variant, out: Array[Dictionary]) -> void:
 			out.append(_r("actors", "actor %s: pin_s is seconds above 0 on a cameo chaser" % x.id))
 		if x.has("from") and not (x.from is String and str(x.from) != ""):
 			out.append(_r("actors", "actor %s: from names the objective it joins at" % x.id))
+
+
+## P2-1143: a tail objective names a fleeing chaser of the mission in `actor`.
+static func _check_tails(objs: Variant, actors: Variant, out: Array[Dictionary]) -> void:
+	var flee := {}
+	for x: Variant in (actors if actors is Array else []):
+		if x is Dictionary and str(x.get("kind", "")) == "chaser" and str(x.get("mode", "")) == "flee":
+			flee[str(x.get("id", ""))] = true
+	for o: Variant in (objs if objs is Array else []):
+		if o is Dictionary and str(o.get("kind", "")) == "tail" and not flee.has(str(o.get("actor", ""))):
+			out.append(_r("actors", "objective %s: a tail names a fleeing chaser (mode flee) in actor" % o.get("id", "?")))
 
 
 ## True for a place relative to the player at spawn (P2-1077): {rel: "player", back, side (m, optional), h (deg)}.
