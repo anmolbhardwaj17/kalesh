@@ -80,7 +80,7 @@ static func along(P: Dictionary, s: float, u: Vector2) -> float:
 ## (P2-1155) With `ap` (apart(): the pair's lines never meet) an owner whose body fits beside the claimer's (reaching ra
 ## toward it, band; half length hl) is not in the way.
 static func hit(sp: RefCounted, owner: Variant, pid: String, c: Dictionary, fw: Dictionary, s0: float, s1: float, follow: Dictionary, behind := BEHIND_M,
-		ap := {}, ra := 0.0, hl := 0.0) -> Array:
+		ap := {}, ra := 0.0, hl := 0.0, rc := -1.0) -> Array:
 	var a0 := maxf(s0, float(c.s0))
 	var a1 := minf(s1, float(c.s1))
 	var X: Dictionary = sp.lanes.piece(pid)
@@ -95,7 +95,7 @@ static func hit(sp: RefCounted, owner: Variant, pid: String, c: Dictionary, fw: 
 				break
 			if x[1] <= float(c.q0) or (typeof(x[2]) == typeof(owner) and x[2] == owner) or int(x[3]) == FOREIGN:
 				continue
-			if not ap.is_empty() and fits_by(sp, ap, X, ra, hl, Q, x[2]):
+			if not ap.is_empty() and fits_by(sp, ap, X, ra, hl, Q, x[2], rc):
 				continue
 			var mb := Vector2(along(Q, maxf(x[0], float(c.q0)), u), along(Q, minf(x[1], float(c.q1)), u))
 			if mb.x >= ma.y + m or mb.y <= ma.x + behind or (follow.has(x[2]) and mb.x + mb.y > 2.0 * ma.x):
@@ -324,6 +324,15 @@ static func _sub(P: Dictionary, s0: float, s1: float) -> PackedVector2Array:
 ## True when owner o's body (band toward X's line: its half width plus its offset that way; the widest and longest
 ## centred when it has none on record) fits beside a body reaching ra toward Q's line, of half length hl, across pair
 ## ap (X the claimer's piece, Q the other's).
-static func fits_by(sp: RefCounted, ap: Dictionary, X: Dictionary, ra: float, hl: float, Q: Dictionary, o: Variant) -> bool:
+## (P2-1155) With rc (the claimer's half width, centred) a refusal is counted on the ledger's lat_stats: apartNo, and
+## apartByOfs when the two would fit centred (the offsets alone refuse it).
+static func fits_by(sp: RefCounted, ap: Dictionary, X: Dictionary, ra: float, hl: float, Q: Dictionary, o: Variant, rc := -1.0) -> bool:
 	var ob: Dictionary = sp.bodies.get(o, {})
-	return opp_fits(ap, X, ra, hl, Q, band(ob, float(ap.qside)), float(ob.get("hl", 0.5 * Conf.BODY_L)))
+	var ohl := float(ob.get("hl", 0.5 * Conf.BODY_L))
+	var ok := opp_fits(ap, X, ra, hl, Q, band(ob, float(ap.qside)), ohl)
+	if not ok and rc >= 0.0:
+		var st: Dictionary = sp.lat_stats
+		st["apartNo"] = int(st.get("apartNo", 0)) + 1
+		if opp_fits(ap, X, rc, hl, Q, float(ob.get("hw", Conf.BODY_HW)), ohl):
+			st["apartByOfs"] = int(st.get("apartByOfs", 0)) + 1
+	return ok

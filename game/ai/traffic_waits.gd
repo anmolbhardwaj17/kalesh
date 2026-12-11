@@ -207,7 +207,7 @@ func _tally(now: float) -> void:
 			seen[NONE] = true
 			counts.noBlocker += 1
 			if (counts.noBlockerList as Array).size() < LIST_MAX:
-				counts.noBlockerList.append({"id": o, "why": edges[o][2], "t": snappedf(now, 0.01)})
+				counts.noBlockerList.append(_why_none(o, edges[o][2], now))
 		_seen[o] = seen
 
 
@@ -352,3 +352,22 @@ func into(audit: Dictionary) -> void:
 	var s := counts.duplicate(true)
 	s["now"] = now_classes.duplicate()
 	audit["space"] = s
+
+
+## (P2-1155) A row of noBlockerList: id, why, t, and where it stood: its route's first and last pieces, its middle and
+## claim front (route metres), and its junction request's path and whether that path is on its route.
+func _why_none(o: Variant, why: Variant, now: float) -> Dictionary:
+	var row := {"id": o, "why": why, "t": snappedf(now, 0.01)}
+	var b: Dictionary = sp.bodies.get(o, {})
+	if b.is_empty():
+		return row
+	var route: PackedStringArray = b.route
+	row["route"] = [route[0], route[route.size() - 1], route.size()]
+	row["u"] = snappedf(float(b.u), 0.1)
+	row["front"] = snappedf(float(b.front), 0.1)
+	row["end"] = snappedf(float((b.off as PackedFloat32Array)[route.size()]), 0.1)
+	var q: Dictionary = jn.waits(o) if jn != null else {}
+	if not q.is_empty():
+		row["path"] = q.path
+		row["onRoute"] = route.find(str(q.path))
+	return row

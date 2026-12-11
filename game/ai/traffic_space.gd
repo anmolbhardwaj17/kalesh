@@ -125,7 +125,7 @@ func blocker(owner: Variant, list: Array, hw := -1.0, follow := {}, skip := {}) 
 				var ap := Follow.apart(self, pid, c)
 				var ar := Follow.band(me, float(ap.side)) if not ap.is_empty() else 0.0
 				if not fw.is_empty():
-					var fh := Follow.hit(self, owner, pid, c, fw, s0, s1, follow, Follow.BEHIND_M, ap, ar, al)
+					var fh := Follow.hit(self, owner, pid, c, fw, s0, s1, follow, Follow.BEHIND_M, ap, ar, al, float(me.get("hw", Conf.BODY_HW)))
 					if not fh.is_empty() and float(fh[1]) < hit_s:
 						hit_s = fh[1]
 						hit = {"by": fh[0], "piece": pid, "s": hit_s, "why": "C", "q": str(c.q)}
@@ -169,7 +169,7 @@ func _in_stretch(owner: Variant, q: String, q0: float, q1: float, ap := {}, X :=
 			if sp[0] >= q1:
 				break
 			if sp[1] > q0 and not same(sp[2], owner) and int(sp[3]) != FOREIGN:
-				if not ap.is_empty() and Follow.fits_by(self, ap, X, ra, Follow.hl_of(self, owner), lanes.piece(q), sp[2]):
+				if not ap.is_empty() and Follow.fits_by(self, ap, X, ra, Follow.hl_of(self, owner), lanes.piece(q), sp[2], float((bodies.get(owner, {}) as Dictionary).get("hw", Conf.BODY_HW))):
 					continue
 				return sp[2]
 	return null
