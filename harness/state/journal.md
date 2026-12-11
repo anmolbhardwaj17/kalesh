@@ -4075,3 +4075,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-11 20:21 order set: P2-1190, P2-1189
 - 2026-12-11 20:21 [P2-501] skipped: Replaced by P2X-015 (replan RP-199): the fix round and release of piece 1 run through the producer loop
 - 2026-12-11 20:21 [P2-505] skipped: Replaced by P2X-022 (replan RP-199): the third piece is a wide teaser beat with the auto and the M02 chase; follow mode stays in P2-504
+- 2026-12-11 20:21 [P2-506] skipped: Replaced by P2X-016 (replan RP-199): the build story, one street through its history, on old-build plates
