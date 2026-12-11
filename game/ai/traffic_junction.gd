@@ -400,8 +400,8 @@ func serve(at := -1.0) -> Array:
 				# never stops the movements that cross its path (the frame: run f:jf4962.1 waited 49 s on f:s1887.3,
 				# which backed up from f:jf4853, and four approaches waited behind it). It is still served before them
 				# in the order once its exit frees, and a refusal by C puts it back among those held by order.
-				var exit_q := str(r.get("why", "")) == "L" and (b.route as PackedStringArray).find(str(r.get("piece", ""))) > j
-				if not exit_q and not (reqs.has(q.by) and str(reqs[q.by].cluster) == c):
+				var own_q := exit_q(b, j, r)
+				if not own_q and not (reqs.has(q.by) and str(reqs[q.by].cluster) == c):
 					waiting.append([o, need, false])
 				continue
 			if fol:
@@ -421,6 +421,12 @@ func serve(at := -1.0) -> Array:
 	stats.serves += 1
 	stats.serve_us += Time.get_ticks_usec() - t0
 	return out
+
+
+## (P2-1138) True when ledger refusal r of a reservation for body record b (last path at route index j) lies on a
+## piece after its last path: the queue on its own exit (the pieces before were free).
+func exit_q(b: Dictionary, j: int, r: Dictionary) -> bool:
+	return str(r.get("why", "")) == "L" and (b.route as PackedStringArray).find(str(r.get("piece", ""))) > j
 
 
 ## The route metre a reservation of the path at route index k reaches: the path's end plus the body's whole length
