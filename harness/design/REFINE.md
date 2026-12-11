@@ -2,7 +2,7 @@
 
 Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows: 196 (open 173, closed 23). Open by sev: car 27, 10m 52, 3m 17, perf 19, check 58.
+Rows: 198 (open 175, closed 23). Open by sev: car 27, 10m 52, 3m 17, perf 19, check 60.
 
 ## How to use it
 
@@ -20,7 +20,7 @@ None: no system has 2 open rows of one class.
 ## Open rows by system
 
 - hud: 40 (car 1, 10m 26, 3m 5, check 8)
-- traffic: 34 (car 5, 10m 2, 3m 1, perf 8, check 18)
+- traffic: 36 (car 5, 10m 2, 3m 1, perf 8, check 20)
 - missions: 12 (car 1, 10m 5, 3m 1, check 5)
 - map screen: 8 (10m 6, check 2)
 - minimap: 6 (car 3, 10m 2, 3m 1)
@@ -72,7 +72,7 @@ None: no system has 2 open rows of one class.
 - world/ai: 1 (check 1)
 - Yamuna: 1 (10m 1)
 
-## Open rows (173)
+## Open rows (175)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
@@ -249,6 +249,8 @@ None: no system has 2 open rows of one class.
 | R-194 | 12-10 | self | hud | - | 10m | compass | letters barely legible at 10 m | P2-1125 |
 | R-195 | 12-10 | self | hud | - | check | top right corner | the wanted and weapon corner is not shown in any M01 beat, so its M01 layout is unproven | P2-1125 |
 | R-196 | 12-10 | self | hud | - | 10m | saved note | SAVED / MISSION DONE tiny and low contrast by day | P2-1125 |
+| R-197 | 12-10 | self | traffic | - | check | space ring go() | a refused move reads speed 0 but its wait stays 0 when want is over 0.05, so the wait graph would not list it (refusals are 0 today) | P2-1137 |
+| R-198 | 12-10 | self | traffic | - | check | game/tests/test_traffic_junction.gd | file is 659 lines, over the 600 line module size warning | P2-1137 |
 
 ## Closed rows (23)
 

@@ -14,6 +14,7 @@ const Bodies := preload("res://ai/traffic_bodies.gd")
 const SpaceTest := preload("res://tests/test_traffic_space.gd")
 const ConfTest := preload("res://tests/test_traffic_conflicts.gd")
 const Conf := preload("res://ai/traffic_conflicts.gd")
+const JxOrder := preload("res://ai/traffic_jx_order.gd")
 
 var t
 var tree: SceneTree
@@ -162,6 +163,47 @@ func test_three_crossing_paths_each_pass() -> void:
 		cost_us += int(J.stats.serve_us)
 		serves += int(J.stats.serves)
 	print("    worst pass %.2f s; one serve %.1f us over %d serves (load %s)" % [worst, float(cost_us) / maxf(1.0, serves), serves, ConfTest._load()])
+
+
+## (P2-1137) A request asked at t1 and granted at t2 reads ask t1 and grant t2 in its hold record and in what the debug
+## traffic('junctions') byInfo prints (JxOrder.times): the bus, car and two-wheeler of acceptance 1, the car's approach
+## gate closed until 3 s so it waits at its line. P2-1136: the hold kept one t, the ask, and heldAt was read as the grant.
+func test_a_hold_keeps_its_ask_and_its_grant_time() -> void:
+	var lanes: RefCounted = SpaceTest.new()._sites()
+	var J: RefCounted = Junction.new(Space.new(lanes))
+	var cast := [_body(1, "bus", ["FA", "A", "EA"], 6.0, 6.0, lanes), _body(2, "car", ["FB", "B", "EB"], 9.0, 6.0, lanes), _body(3, "two_wheeler", ["FC", "C", "EC"], 12.0, 6.0, lanes)]
+	t.ok(_enter(J.sp, cast), "the three are put down")
+	# (called by name, so this test runs and fails on code without JxOrder.times)
+	var jo: Variant = JxOrder
+	var has_times := (JxOrder as GDScript).get_script_method_list().any(func(m: Dictionary) -> bool: return str(m.name) == "times")
+	var asked := {}
+	var rows := []
+	var waited := 0
+	var now := 0.0
+	J.gate("FB", false)
+	while now < 20.0 and rows.size() < 3:
+		now += DT
+		if now >= 3.0 and J.gates.has("FB"):
+			J.gate("FB", true)
+		for o: Variant in _tick(J, cast, now):
+			var h: Dictionary = J.held.get(o, {})
+			var tm: Dictionary = jo.call("times", J, o) if has_times else {}
+			var t1 := float(asked.get(o, now))  # (not seen waiting: it asked and was granted this tick)
+			rows.append("body %s asked %.2f granted %.2f: hold ask %s grant %s, byInfo askedAt %s grantedAt %s" % [o, t1, now, h.get("ask", "none"), h.get("grant", "none"),
+				tm.get("askedAt", "none"), tm.get("grantedAt", "none")])
+			waited += 1 if now - t1 > 0.5 else 0
+			t.ok(absf(float(h.get("ask", -1.0)) - t1) < 1e-4 and absf(float(h.get("grant", -1.0)) - now) < 1e-4,
+				"body %s: the hold record reads ask %.2f and grant %.2f (%s)" % [o, t1, now, h])
+			t.ok(absf(float(tm.get("askedAt", -9.0)) - t1) < 0.006 and absf(float(tm.get("grantedAt", -9.0)) - now) < 0.006,
+				"body %s: byInfo (JxOrder.times) reads askedAt %.2f and grantedAt %.2f (%s)" % [o, t1, now, tm])
+		for o: Variant in J.reqs:
+			if not asked.has(o):
+				asked[o] = float(J.reqs[o].t)
+				var w: Dictionary = jo.call("times", J, o) if has_times else {}
+				t.ok(w.get("grantedAt", 0.0) == -1.0 and absf(float(w.get("askedAt", -9.0)) - float(asked[o])) < 0.006, "body %s waiting: askedAt %.2f, grantedAt -1 (%s)" % [o, float(asked[o]), w])
+	for r: String in rows:
+		print("    " + r)
+	t.ok(rows.size() == 3 and waited >= 1, "all three granted, at least one after waiting at its line over 0.5 s (%d granted, %d waited)" % [rows.size(), waited])
 
 
 ## Acceptance 2a: two paths merging into one lane whose first 15 m are full (three standing cars): no body enters either

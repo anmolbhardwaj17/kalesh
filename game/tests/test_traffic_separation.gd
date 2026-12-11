@@ -334,12 +334,15 @@ func _site(pin_id: String, open_by := "", lanes_by := "") -> void:
 	var wait_max := 0.0
 	var by_place := {"jx": {"dead": 0, "held": 0.0, "at": "", "list": []}, "lane": {"dead": 0, "held": 0.0, "at": "", "list": []}}
 	var seed0 := int(OS.get_environment("KALESH_SOAK_SEED0")) if OS.get_environment("KALESH_SOAK_SEED0") != "" else 7
-	var spc := {"near": [], "rolling": [], "loops": 0, "rerouted": 0, "takenOut": 0, "deadLocks": 0, "noBlocker": 0, "queuedForeign": 0, "stuckOut": 0, "stepUs": 0, "steps": 0, "lists": [], "build": []}
+	var spc := {"near": [], "rolling": [], "loops": 0, "rerouted": 0, "takenOut": 0, "deadLocks": 0, "noBlocker": 0, "queuedForeign": 0, "stuckOut": 0, "stepUs": 0, "steps": 0, "lists": [], "build": [], "stall": 0, "stallList": []}
 	for seed in _seeds():
 		var r := _soak(lanes, at, stand, seed0 + seed)
 		var rs: Dictionary = r.space
-		for key: String in ["loops", "rerouted", "takenOut", "deadLocks", "noBlocker", "queuedForeign", "stuckOut", "stepUs", "steps"]:
+		for key: String in ["loops", "rerouted", "takenOut", "deadLocks", "noBlocker", "queuedForeign", "stuckOut", "stepUs", "steps", "stall"]:
 			spc[key] = int(spc[key]) + int(rs.get(key, 0))
+		for row: Variant in rs.get("stallList", []):
+			if (spc.stallList as Array).size() < 4:
+				spc.stallList.append("seed %d %s" % [seed0 + seed, row])
 		for row: Variant in (rs.get("noBlockerList", []) as Array) + (rs.get("loopList", []) as Array):
 			if (spc.lists as Array).size() < 6:
 				spc.lists.append("seed %d %s" % [seed0 + seed, row])
@@ -403,6 +406,9 @@ func _site(pin_id: String, open_by := "", lanes_by := "") -> void:
 			int(spc.loops), int(spc.rerouted), int(Waits.LOOP_S), int(spc.takenOut), int(spc.deadLocks), int(spc.noBlocker), int(spc.queuedForeign), int(spc.stuckOut), float(spc.stepUs) / 1000.0 / maxf(1.0, float(spc.steps)), spc.build])
 		for s5: String in spc.lists:
 			print("        " + s5)
+		# (P2-1137) invariant A: a body whose speed reads over STAND_V (0.3 m/s) for 3 s advances 0.05 m or more
+		print("      invariant A (reads moving, advances): stalls %d%s" % [int(spc.stall), " %s" % [spc.stallList] if int(spc.stall) > 0 else ""])
+		t.ok(int(spc.stall) == 0, "%s (space): no body reads over %.1f m/s for %.0f s and advances under %.2f m (%d did: %s)" % [pin_id, SpaceRing.STAND_V, SpaceRing.STALL_S, SpaceRing.STALL_M, int(spc.stall), spc.stallList])
 		t.ok(over == 0, "%s (space): no two bodies over %.2f m inside each other (%d checks did, worst %.2f m: %s)" % [pin_id, OVER_M, over, worst, list])
 		t.ok(dl == 0, "%s (space): no dead lock by the wait graph (%d loops stood %d s within sight of the pin)" % [pin_id, dl, int(Waits.LOOP_S)])
 		t.ok(int(spc.noBlocker) == 0, "%s (space): every stop names a blocker (%d did not: %s)" % [pin_id, int(spc.noBlocker), spc.lists])

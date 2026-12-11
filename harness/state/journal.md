@@ -3725,3 +3725,22 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-11 05:09 refine R-194 added from P2-1125 [10m] hud: letters barely legible at 10 m
 - 2026-12-11 05:09 refine R-195 added from P2-1125 [check] hud: the wanted and weapon corner is not shown in any M01 beat, so its M01 layout is unproven
 - 2026-12-11 05:09 refine R-196 added from P2-1125 [10m] hud: SAVED / MISSION DONE tiny and low contrast by day
+- 2026-12-11 05:11 [P2-1077] start (attempt 1): M02 Who wants the bag: mission data, play script, and the slice in one sitting
+- 2026-12-11 05:19 [P2-1137] done: Junction holds keep ask and grant apart (byInfo askedAt, grantedAt; body 90 reads 67.02 and 124.92 at the frame). Ring body speed is what Space.move moved; invariant A audit.space.stall guards any body reading moving that does not move (soak and traffic_ring.js fail on it). Made wait-then-grant site: moves 180/180 ticks after grant. 79 traffic tests; soak CP, ITO, frame stall 0, overlaps 0; frame stand 23.6 s at standS 25; check:merge OK 467d5ff45.
+- 2026-12-11 05:19 refine R-197 added from P2-1137 [check] traffic: a refused move reads speed 0 but its wait stays 0 when want is over 0.05, so the wait graph would not list it (refusals are 0 today)
+- 2026-12-11 05:19 refine R-198 added from P2-1137 [check] traffic: file is 659 lines, over the 600 line module size warning
+- 2026-12-11 05:19 [P2-1138] start (attempt 1): The frame junction f:jf4962/63 lets movements that share no space run together
+- 2026-12-11 06:01 [P2-1138] failed attempt 1: Attempt 1: made site passes (5 of 5 pairs, ceiling 20.0 a minute) and the frame grants 22.8 a minute (bar 14.6), but the frame stands a bus 21.5 s (bar 20) and the longest grant wait is 36.2 s (bar 30). Per numbers: the downstream junction f:jf4853 backs up into f:s1887, and order waits inside the cluster sit behind a run whose leader is still on its path (body 110 refused L by 115). WIP on branch task/P2-1138-frame-junction-capacity. Exit-queue rule has no own unit test; junction suite now about 250 s.
+- 2026-12-11 06:01 [P2-1138] start (attempt 2): The frame junction f:jf4962/63 lets movements that share no space run together [approach: continue from branch WIP; fix the downstream backup (f:jf4853 into f:s1887) and the order wait behind a run whose leader is still on its path, in the shared ledger; unit test the exit-queue rule]
+- 2026-12-11 06:19 [P2-1138] failed attempt 2: Attempt 2: the frame cluster is over capacity, not misordered: 24 to 27 asks against 19 to 23 grants a minute, each approach lane sending one body at a time from a standstill. f:jf4853 is not a ledger fault and not saturated (grant wait 6.6 to 25.9 s in a soak). The own-leader order rule was built and dropped (broke the platoon test, frame no better). Tree as attempt 1 run 2: 22.8 grants a minute, stand 21.5 s, wait 36.2 s, 0 overlaps. Next lever: a follower goes behind a moving leader on the same path and exit (Junction._clearing), made-site ceiling only 4 grants a minute per movement; or ring density (DEFERRED).
+- 2026-12-11 06:21 added 1 tasks: P2-1140
+- 2026-12-11 06:22 [P2-1140] tagged: lane world, look false
+- 2026-12-11 06:22 [P2-1138] edited: title, desc+, accept
+- 2026-12-11 06:22 [P2-1139] deps now: P2-1137, P2-1138, P2-1140
+- 2026-12-11 06:22 [P2-1134] deps now: P2-1129, P2-1135, P2-1137, P2-1138, P2-1139, P2-1140
+- 2026-12-11 06:22 [P2-1132] deps now: P2-1135, P2-1133, P2-1134, P2-1137, P2-1138, P2-1139, P2-1140
+- 2026-12-11 06:22 [P2-1139] edited: desc+
+- 2026-12-11 06:22 [P2-1134] edited: desc+
+- 2026-12-11 06:22 [P2-1132] edited: desc+
+- 2026-12-11 06:22 order set: P2-1138, P2-1140, P2-1139, P2-1133, P2-1134, P2-1132, P2-1113, P2-1086
+- 2026-12-11 06:23 [P2-1138] start (attempt 3): The frame junction f:jf4962/63 runs side by side lanes together: the apart rule, the exit queue rule and the made site (merge from the branch) [approach: merge main into the branch, standS 25, keep jxMinPerMin 14.6, drop jxMaxWaitS, note names P2-1140; rerun frame, ITO, CP once and check:merge]

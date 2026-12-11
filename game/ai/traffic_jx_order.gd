@@ -97,3 +97,15 @@ static func before(a: Variant, b: Variant, J: RefCounted) -> bool:
 	if typeof(a) == TYPE_INT and typeof(b) == TYPE_INT:
 		return int(a) < int(b)
 	return str(a) < str(b)
+
+
+## (P2-1137) When body `owner` asked for its junction path and when it was granted, s of sim: {askedAt, grantedAt}.
+## A body holding a reservation reads both (the hold record's ask and grant); one still waiting reads its request's ask
+## and grantedAt -1; one with neither reads -1 and -1. The debug traffic('junctions') byInfo prints these two, never
+## a single time a reader could take for the other (P2-1136: heldAt was the ask time, read as the grant).
+static func times(J: RefCounted, owner: Variant) -> Dictionary:
+	var h: Dictionary = (J.held as Dictionary).get(owner, {})
+	if not h.is_empty():
+		return {"askedAt": snappedf(float(h.ask), 0.01), "grantedAt": snappedf(float(h.grant), 0.01)}
+	var q: Dictionary = (J.reqs as Dictionary).get(owner, {})
+	return {"askedAt": snappedf(float(q.t), 0.01) if not q.is_empty() else -1.0, "grantedAt": -1.0}

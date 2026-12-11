@@ -2465,6 +2465,30 @@
       "what": "SAVED / MISSION DONE tiny and low contrast by day",
       "from": "P2-1125",
       "state": "open"
+    },
+    {
+      "id": "R-197",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "traffic",
+      "class": "",
+      "sev": "check",
+      "where": "space ring go()",
+      "what": "a refused move reads speed 0 but its wait stays 0 when want is over 0.05, so the wait graph would not list it (refusals are 0 today)",
+      "from": "P2-1137",
+      "state": "open"
+    },
+    {
+      "id": "R-198",
+      "date": "2026-12-10",
+      "source": "self",
+      "system": "traffic",
+      "class": "",
+      "sev": "check",
+      "where": "game/tests/test_traffic_junction.gd",
+      "what": "file is 659 lines, over the 600 line module size warning",
+      "from": "P2-1137",
+      "state": "open"
     }
   ],
   "notes": [
