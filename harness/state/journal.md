@@ -4181,3 +4181,7 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-11 21:29 refine R-299 added from P2X-004 [check] film board: beat map and listen sheet are not editor or sound inputs until P2-493 lands
 - 2026-12-11 21:29 refine R-300 added from P2X-004 [check] film board: preflight stage prints cutroom preflight, which does not exist until P2-497; a producer stops there
 - 2026-12-11 21:30 [P2X-005] start (attempt 1): Stand-in music by mood, with the owner's track folder
+- 2026-12-11 21:42 [P2X-005] done: cutroom music: per-mood folder harness/assets/music (gitignored, README of 6 moods), track sidecar schema refusing a missing licence, npm run music prints length, LUFS and true peak per track and the posting mark. 6 Kevin MacLeod CC BY 4.0 stand-ins (thriller, hiphop, calm, 2 each, 200 to 328 s), all marked posting no. Request card mus_owner_tracks. vitest cutroom 127/127, check:merge OK 5e560006b.
+- 2026-12-11 21:42 refine R-301 added from P2X-005 [check] film music: no real Punjabi, Delhi pop or Bollywood stand-in; those mood folders are empty until the owner's tracks arrive
+- 2026-12-11 21:42 refine R-302 added from P2X-005 [check] film music: music files live only in the reel worktree's gitignored folder; a fresh clone must refetch from the sidecar URLs
+- 2026-12-11 21:42 refine R-303 added from P2X-005 [check] film music: stand-ins peak above 0 dBTP (up to +0.7); the mix must limit before posting

@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-11T16:00:21.990Z",
+  "updated": "2026-12-11T16:12:14.524Z",
   "phases": [
     {
       "id": "P0",
@@ -42321,14 +42321,17 @@
       "agent": "builder",
       "priority": 3,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-12-11T14:48:45.383Z",
       "type": "tooling",
       "lane": "reel",
       "order": 50,
-      "started": "2026-12-11T16:00:21.990Z"
+      "started": "2026-12-11T16:00:21.990Z",
+      "done": "2026-12-11T16:12:14.506Z",
+      "summary": "cutroom music: per-mood folder harness/assets/music (gitignored, README of 6 moods), track sidecar schema refusing a missing licence, npm run music prints length, LUFS and true peak per track and the posting mark. 6 Kevin MacLeod CC BY 4.0 stand-ins (thriller, hiphop, calm, 2 each, 200 to 328 s), all marked posting no. Request card mus_owner_tracks. vitest cutroom 127/127, check:merge OK 5e560006b.",
+      "commit": "5e560006b"
     },
     {
       "id": "P2X-006",

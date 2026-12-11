@@ -2,7 +2,7 @@
 
 Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows: 300 (open 262, closed 38). Open by sev: car 33, 10m 62, 3m 42, perf 26, check 99.
+Rows: 303 (open 265, closed 38). Open by sev: car 33, 10m 62, 3m 42, perf 26, check 102.
 
 ## How to use it
 
@@ -40,6 +40,7 @@ None: no system has 2 open rows of one class.
 - bake: 3 (check 3)
 - boot: 3 (perf 2, check 1)
 - film board: 3 (check 3)
+- film music: 3 (check 3)
 - people ring: 3 (10m 2, perf 1)
 - traffic ring: 3 (car 1, perf 2)
 - ai/car_riders: 2 (perf 2)
@@ -101,7 +102,7 @@ None: no system has 2 open rows of one class.
 - world/props: 1 (car 1)
 - Yamuna: 1 (10m 1)
 
-## Open rows (262)
+## Open rows (265)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
@@ -367,6 +368,9 @@ None: no system has 2 open rows of one class.
 | R-298 | 12-11 | self | film board | - | check | plates and previs stages | only the format row's master shape is filmed; other shapes (1920x1080 cut) have no stage output yet | P2X-004 |
 | R-299 | 12-11 | self | film board | - | check | brief | beat map and listen sheet are not editor or sound inputs until P2-493 lands | P2X-004 |
 | R-300 | 12-11 | self | film board | - | check | preflight | preflight stage prints cutroom preflight, which does not exist until P2-497; a producer stops there | P2X-004 |
+| R-301 | 12-11 | self | film music | - | check | harness/assets/music | no real Punjabi, Delhi pop or Bollywood stand-in; those mood folders are empty until the owner's tracks arrive | P2X-005 |
+| R-302 | 12-11 | self | film music | - | check | harness/assets/music | music files live only in the reel worktree's gitignored folder; a fresh clone must refetch from the sidecar URLs | P2X-005 |
+| R-303 | 12-11 | self | film music | - | check | loudness | stand-ins peak above 0 dBTP (up to +0.7); the mix must limit before posting | P2X-005 |
 
 ## Closed rows (38)
 

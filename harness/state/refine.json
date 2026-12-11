@@ -3788,6 +3788,42 @@
       "what": "preflight stage prints cutroom preflight, which does not exist until P2-497; a producer stops there",
       "from": "P2X-004",
       "state": "open"
+    },
+    {
+      "id": "R-301",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "film music",
+      "class": "",
+      "sev": "check",
+      "where": "harness/assets/music",
+      "what": "no real Punjabi, Delhi pop or Bollywood stand-in; those mood folders are empty until the owner's tracks arrive",
+      "from": "P2X-005",
+      "state": "open"
+    },
+    {
+      "id": "R-302",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "film music",
+      "class": "",
+      "sev": "check",
+      "where": "harness/assets/music",
+      "what": "music files live only in the reel worktree's gitignored folder; a fresh clone must refetch from the sidecar URLs",
+      "from": "P2X-005",
+      "state": "open"
+    },
+    {
+      "id": "R-303",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "film music",
+      "class": "",
+      "sev": "check",
+      "where": "loudness",
+      "what": "stand-ins peak above 0 dBTP (up to +0.7); the mix must limit before posting",
+      "from": "P2X-005",
+      "state": "open"
     }
   ],
   "notes": [
