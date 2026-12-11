@@ -32,7 +32,7 @@ function files() {
 describe('reel engine cleanup', () => {
   it('scans the reel engine files', () => {
     const f = files();
-    for (const want of ['harness/bin/reel.mjs', 'harness/bin/motion.mjs', 'harness/cine/plates.mjs', 'harness/cine/compose.mjs', 'harness/cine/grade.mjs', 'harness/cine/audio.mjs', 'harness/motion/Reel.jsx']) expect(f).toContain(want);
+    for (const want of ['harness/bin/reel.mjs', 'harness/bin/motion.mjs', 'harness/cine/plates.mjs', 'harness/cine/compose.mjs', 'harness/cine/grade.mjs', 'harness/motion/Reel.jsx']) expect(f).toContain(want);
   });
   it('has 0 occurrences of the deleted options', () => {
     const hits = [];

@@ -40,6 +40,17 @@
 //                                              proxy, the frame strip and the conform report in <output>/cuts/<piece>/,
 //                                              then measures the master: each cut's frame, repeated frames, the length.
 //                                              A playback rate under 1 is refused unless <style>/style.json allows it
+//   cutroom mix <piece> [--sound <file>] [--edit <file>] [--config <file>]
+//                                              the sound mix of the piece's cue sheet (sound.json, or --sound) on the
+//                                              timeline of its edit: the music from its beat map start point with
+//                                              section edits, the bed, the plates' stems, spot cues with J and L leads,
+//                                              ducks under marked hits, the one silence, fades; cue ids resolve through
+//                                              the style pack's sounds.json (a cue with no file plays nothing and is
+//                                              listed). Mastered to the format row's loudness and true peak. Writes the
+//                                              mix, the report and the timeline view in <output>/cuts/<piece>/ and muxes
+//                                              the mix into the assembled cut when it is there. Prints each cue's
+//                                              measured onset against its planned frame, the stem and duck levels by
+//                                              RMS, and the ebur128 loudness
 //   cutroom demo                               make the demo project's media (clips, stills and sounds) from test sources
 //   cutroom --help                             this text
 // --config defaults to ./cutroom.config.json. Exit 0 when all is ok, 1 when a check fails, 2 on a wrong flag or command.
@@ -58,6 +69,7 @@ import { readLibrary, postingOf, piecePosting, MIN_TRACK_S } from '../src/music.
 import { listenTrack } from '../src/listen.mjs';
 import { editCutTimes, beatShare } from '../src/beat.mjs';
 import { assemble, Refusal } from '../src/assemble.mjs';
+import { mix } from '../src/mix.mjs';
 
 const USAGE = fs.readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(1)
   .filter((l, i, all) => all.slice(0, i + 1).every((x) => x.startsWith('//')))
@@ -78,6 +90,7 @@ const COMMANDS = {
   brief: { flags: ['config', 'role', 'stage'], positional: 1, required: ['role'] },
   listen: { flags: ['out', 'fps', 'bpm', 'edit', 'start', 'expect-drop'], positional: 1 },
   assemble: { flags: ['config', 'draft', 'edit'], positional: 1 },
+  mix: { flags: ['config', 'sound', 'edit'], positional: 1 },
 };
 /** Flags that take no value. */
 const SWITCHES = new Set(['draft']);
@@ -490,6 +503,44 @@ async function assembleCmd([piece], flags) {
   return ok ? 0 : 1;
 }
 
+const sgn = (v, n = 2) => (v === null || v === undefined ? '-' : `${v >= 0 ? '+' : ''}${v.toFixed(n)}`);
+const f2 = (v, n = 2) => (v === null || v === undefined || !Number.isFinite(v) ? '-' : v.toFixed(n));
+
+async function mixCmd([piece], flags) {
+  const cfg = readConfig(path.resolve(flags.config || CONFIG_NAME));
+  if (cfg.errors.length) { for (const e of cfg.errors) console.error(`cutroom: ${e}`); return 1; }
+  const dirs = cfg.paths.formats ? [BUILTIN_FORMATS, cfg.paths.formats] : [BUILTIN_FORMATS];
+  let r;
+  try {
+    r = await mix({ cfg, piece, soundFile: flags.sound, editFile: flags.edit, rows: loadFormats(dirs).rows });
+  } catch (e) {
+    if (e instanceof Refusal) { console.error(`cutroom mix: refused, ${e.lines.length} problem${e.lines.length === 1 ? '' : 's'}`); for (const l of e.lines) console.error(`  ${l}`); return 1; }
+    console.error(`cutroom mix: ${e.message}`);
+    return 1;
+  }
+  console.log(`cutroom mix: ${r.piece} at ${r.fps} fps, ${r.frames} frames (${f2(r.length_s)} s), ${r.cues.length} cues${r.missing.length ? ` (${r.missing.length} missing)` : ''}, ${r.rate} Hz stereo; cuts at ${r.cuts.join(', ') || 'none'}`);
+  if (r.music) console.log(`  music  ${r.music.id}: ${r.music.tempo ? `${r.music.tempo.toFixed(2)} BPM` : 'no tempo'}, ${r.music.segments.map((s) => `${f2(s.at_s)} s <- track ${f2(s.src_s)} s for ${f2(s.len_s)} s`).join('; ')}`);
+  for (const o of r.onsets) console.log(`  onset  ${o.ok ? 'ok  ' : 'FAIL'}  ${o.id.padEnd(14)} ${o.kind.padEnd(7)} planned frame ${f2(o.planned_frame).padStart(7)}  measured ${f2(o.measured_frame).padStart(7)}  off ${sgn(o.off_frames)} f  (ncc ${f2(o.ncc)})${o.lead ? `  ${o.lead} lead ${o.lead_frames} f` : ''}`);
+  for (const l of r.leads) console.log(`  lead   ${l.ok ? 'ok  ' : 'FAIL'}  ${l.id}: ${l.lead} cut at picture frame ${l.picture_frame}, audio measured from frame ${f2(l.audio_frame)}${l.lead_s !== null ? `: ${f2(l.lead_s, 3)} s before the picture (set ${f2(l.frames / r.fps, 3)} s)` : ''}`);
+  for (const s of r.stems) {
+    if (s.measured === null) { console.log(`  stem   -     ${s.id}: not measured, ${s.why}`); continue; }
+    console.log(`  stem   ${s.ok ? 'ok  ' : 'FAIL'}  ${s.id}: set ${sgn(s.set_db, 1)} dB, measured ${sgn(s.gain_db, 1)} dB (RMS ${f2(s.rms_db, 1)} dBFS against its source ${f2(s.src_rms_db, 1)} dBFS, ${f2(s.window_s[0])} to ${f2(s.window_s[1])} s)${s.music_rms_db !== null ? `; music there ${f2(s.music_rms_db, 1)} dBFS, the stem ${f2(Math.abs(s.under_music_db), 1)} dB ${s.under_music_db >= 0 ? 'under' : 'OVER'} it` : ''}`);
+  }
+  for (const d of r.ducks) {
+    if (d.measured === null) { console.log(`  duck   -     ${d.track} under ${d.by}: not measured, ${d.why}`); continue; }
+    console.log(`  duck   ${d.ok ? 'ok  ' : 'FAIL'}  ${d.track} (${d.kind}) under ${d.by}: set ${sgn(d.set_db, 1)} dB, measured ${sgn(d.measured_db, 1)} dB (RMS ${f2(d.before_rms_db, 1)} dBFS before, ${f2(d.under_rms_db, 1)} dBFS under the hit; depth by RMS against the source in each window)`);
+  }
+  const L = r.loudness;
+  console.log(`  loud   ${L.ok ? 'ok  ' : 'FAIL'}  ebur128 on the master: I ${f2(L.lufs, 1)} LUFS (target ${L.target_lufs}${L.row ? `, row ${L.row}` : ''}, off ${sgn(L.off_lu)} LU), true peak ${f2(L.true_peak_db, 1)} dBTP (under ${L.tp_limit_db}), LRA ${f2(L.lra, 1)} LU; gain ${sgn(L.master_gain_db, 1)} dB in ${L.passes.length} pass${L.passes.length === 1 ? '' : 'es'}`);
+  if (L.muxed) console.log(`  loud   ${L.muxed.ok ? 'ok  ' : 'FAIL'}  ebur128 on the muxed cut (AAC): I ${f2(L.muxed.lufs, 1)} LUFS, true peak ${f2(L.muxed.true_peak_db, 1)} dBTP`);
+  for (const m of r.missing) console.log(`  missing  ${m.id} (${m.kind}, source ${m.source}): plays nothing${m.why ? `, ${m.why}` : ''}`);
+  for (const w of r.warnings) console.log(`  note   ${w}`);
+  for (const [k, f] of Object.entries(r.files)) if (f) console.log(`  ${k.padEnd(8)} ${short(f)}`);
+  console.log(`  time   ${f2(r.seconds, 1)} s`);
+  console.log(r.ok ? 'cutroom mix: ok' : 'cutroom mix: a check fails');
+  return r.ok ? 0 : 1;
+}
+
 export async function main(argv) {
   const a = parseArgv(argv);
   if (a.error) { console.error(`cutroom: ${a.error}\n\n${USAGE}`); return 2; }
@@ -508,6 +559,7 @@ export async function main(argv) {
   if (a.cmd === 'brief') return briefCmd(a.rest, a.flags);
   if (a.cmd === 'listen') return listenCmd(a.rest, a.flags);
   if (a.cmd === 'assemble') return assembleCmd(a.rest, a.flags);
+  if (a.cmd === 'mix') return mixCmd(a.rest, a.flags);
   return 2;
 }
 

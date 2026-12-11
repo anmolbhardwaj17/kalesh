@@ -1,6 +1,6 @@
 // Makes the demo project's media from ffmpeg test sources, so no clip or sound is committed:
 //   clips/   six 3 s clips with clear motion and distinct colours, three tall (540x960) and three wide (960x540)
-//   audio/   a click track at 96 BPM (accent every 4 beats) and three cues: hit, whoosh, riser
+//   audio/   a click track at 96 BPM (accent every 4 beats), three cues (hit, whoosh, riser) and a steady bed
 //   stills/  four 1600x1200 cards, each its own colour with a grid of darker squares, for stills with a move
 // Idempotent: a stamp (media.json) holds the recipe's hash; files are remade only when one is missing or the recipe
 // changed. Each file is written to a temp name and renamed, so two runs at once do no harm.
@@ -90,6 +90,7 @@ export const SOUNDS = {
   cue_hit: [`aevalsrc=exprs='0.9*sin(2*PI*(55+90*exp(-18*t))*t)*exp(-5*t)':s=${SR}:d=1`, 1],
   cue_whoosh: [`anoisesrc=d=1.2:c=pink:a=0.6:r=${SR},highpass=f=400,lowpass=f=5000,afade=t=in:d=0.7,afade=t=out:st=0.7:d=0.5`, 1.2],
   cue_riser: [`aevalsrc=exprs='0.5*sin(2*PI*(180*t+140*t*t))*(t/3)':s=${SR}:d=3`, 3],
+  bed_street: [`anoisesrc=d=8:c=pink:a=0.4:r=${SR}:seed=7,lowpass=f=1500`, 8],
 };
 
 const recipeHash = () => crypto.createHash('sha1').update(JSON.stringify({ CLIPS, SOUNDS, STILLS, OVERLAY_CARD, D, v: 4 })).digest('hex').slice(0, 12);

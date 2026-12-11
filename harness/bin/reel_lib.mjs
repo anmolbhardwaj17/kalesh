@@ -1,7 +1,7 @@
 // Pure logic of the plate renderer (P2-107, P2-488: harness/cine/plates.mjs renders, harness/bin/reel.mjs is its CLI):
 // storyboard checks, the frames of each plate, the game args of a shot, marker detection, the scout still frames, the
 // render passes (mattes) and the reel hook of old builds. reel.mjs no longer cuts, titles or mixes reels: motion.mjs
-// is the one path to a finished cut (REELS.md "Edit rules"), and the sound plan moved to harness/cine/audio.mjs.
+// is the one path to a finished cut (REELS.md "Edit rules"), and the sound plan moved to the film package (cutroom/src/sound.mjs, P2-494).
 // No processes, no files: tested by reel_lib.test.mjs.
 
 export const FPS = 60;

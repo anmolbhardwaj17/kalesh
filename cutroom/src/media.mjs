@@ -9,7 +9,8 @@
 //   streamFrames(file, opts, onFrame) the same, frame by frame, for long clips
 //   probeAudio(file) / parseAudioProbe(json)   { duration_s, codec, sample_rate, channels } of the first audio stream
 //   loudness(file) / parseLoudness(text)       { lufs, lra, true_peak_db } from ffmpeg's EBU R128 scanner
-//   readAudio(file, { rate })        the first audio stream as mono float samples at rate (default 22050): Float32Array
+//   readAudio(file, { rate, channels, from_s, dur_s })  the first audio stream as float samples at rate (default
+//                                    22050), mono or interleaved stereo, the whole file or a span: Float32Array
 //   runAsync(name, args)             run a tool without blocking: resolves with stdout, rejects with its error line
 //   started()                        how many processes of each tool this process has started: { ffmpeg, ffprobe }
 import { spawn, spawnSync } from 'node:child_process';
@@ -224,9 +225,13 @@ export function loudness(file) {
   return parseLoudness(err);
 }
 
-/** The first audio stream of any media file as mono 32-bit float samples at `rate` Hz (a video's sound too). */
-export function readAudio(file, { rate = 22050 } = {}) {
-  const buf = run('ffmpeg', ['-v', 'error', '-nostdin', '-i', file, '-vn', '-ac', '1', '-ar', String(rate), '-f', 'f32le', '-']);
+/**
+ * The first audio stream of any media file as 32-bit float samples at `rate` Hz (a video's sound too): mono, or
+ * interleaved when channels is 2. from_s and dur_s decode only that span (output seeking, sample exact).
+ */
+export function readAudio(file, { rate = 22050, channels = 1, from_s = 0, dur_s = null } = {}) {
+  const span = [...(from_s > 0 ? ['-ss', from_s.toFixed(6)] : []), ...(dur_s !== null ? ['-t', Math.max(0, dur_s).toFixed(6)] : [])];
+  const buf = run('ffmpeg', ['-v', 'error', '-nostdin', '-i', file, ...span, '-vn', '-ac', String(channels), '-ar', String(rate), '-f', 'f32le', '-']);
   const out = new Float32Array(Math.floor(buf.length / 4));
   for (let i = 0; i < out.length; i++) out[i] = buf.readFloatLE(i * 4);
   return out;
