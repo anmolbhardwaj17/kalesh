@@ -284,8 +284,37 @@ func _call(method: String, a: Array) -> Dictionary:
 				return _fail("bench(%s): %s" % [a[0], res.error])
 			return _ok(res)
 		"quit":
+			if a.size() > 0 and a[0] is Dictionary and bool(a[0].get("window", false)):
+				return _ok(_close_window(a[0]))
 			return _ok(true)
 	return _fail("unknown method '%s' (methods: %s)" % [method, ", ".join(METHODS)])
+
+
+## quit({window: true, keepSave}) (P2-1141): the window close path before the quit. Every node gets the notification
+## the OS window close sends (NOTIFICATION_WM_CLOSE_REQUEST), so SaveGame writes its "quit" autosave as it does for a
+## player; keepSave keeps the run's save folder for the next run (--save-continue=<slot>). Returns the progress after
+## the close, the save folder (absolute) and its slot name.
+func _close_window(o: Dictionary) -> Dictionary:
+	_notify_close(get_tree().root)
+	var sg := get_node_or_null("/root/SaveGame")
+	if sg == null:
+		return {"window": true, "progress": null, "dir": "", "slot": "", "kept": false}
+	var keep := bool(o.get("keepSave", false)) and bool(sg.harness)
+	if keep:
+		sg.keep_on_exit = true
+	return {"window": true, "progress": sg.to_progress(), "dir": ProjectSettings.globalize_path(str(sg.save.dir)),
+		"slot": sg.slot(), "kept": keep}
+
+
+## As Window does for a close request (scene/main/window.cpp _propagate_window_notification): the node, then its
+## children, never a child Window, and without propagate_notification's lock, so a node may add a child as it saves
+## (SaveGame's Saved note).
+func _notify_close(n: Node) -> void:
+	n.notification(NOTIFICATION_WM_CLOSE_REQUEST)
+	for c in n.get_children():
+		if c is Window:
+			continue
+		_notify_close(c)
 
 
 # ---------------------------------------------------------------- snapshot

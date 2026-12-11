@@ -9,6 +9,9 @@
 ## and is a GameEvents event "save:written" {kind, reason, ok, seq}.
 ## Harness runs (--debug or --verify) keep their saves in user://saves_harness/<pid>/, deleted when the run ends, so a
 ## verify run never touches the player's own save in user://saves/.
+## Quit and continue in the harness (P2-1141): the debug quit({window: true, keepSave: true}) closes the game the way the
+## window close does (the "quit" autosave) and keeps the run's folder; the next run started with --save-continue=<slot>
+## uses that folder, so its play scene loads the profile (Continue). The last run deletes the folder as before.
 ## state().progress (docs/GAME_HOOKS.md "Save and progress") is to_progress().
 extends Node
 
@@ -24,6 +27,8 @@ var save: Save = null
 ## True once the profile was loaded (or a new game started) for a play scene.
 var started := false
 var harness := false
+## True after the harness asked to keep this run's save folder for the next run (P2-1141).
+var keep_on_exit := false
 
 var _since_auto := 0.0
 var _last_auto_t := -1e9
@@ -38,7 +43,8 @@ func _ready() -> void:
 	harness = args != null and (bool(args.debug) or bool(args.verify))
 	var folder := PLAYER_DIR
 	if harness:
-		folder = HARNESS_DIR + "%d/" % OS.get_process_id()
+		var kept := continue_arg(OS.get_cmdline_user_args())
+		folder = HARNESS_DIR + (kept if kept != "" else "%d" % OS.get_process_id()) + "/"
 	save = Save.new(folder, "default")
 	var clock := get_node_or_null("/root/SimClock")
 	if clock != null:
@@ -51,7 +57,7 @@ func _exit_tree() -> void:
 	if clock != null and _connected:
 		clock.sim_tick.disconnect(_tick)
 		_connected = false
-	if harness and save != null:
+	if harness and save != null and not keep_on_exit:
 		_remove_tree(save.dir)
 
 
@@ -66,6 +72,27 @@ static func fixture_arg(args: PackedStringArray) -> String:
 		if a.begins_with("--save-fixture="):
 			return a.substr("--save-fixture=".length())
 	return ""
+
+
+## The --save-continue=<slot> arg (P2-1141): the folder name under user://saves_harness/ of an earlier run's kept saves;
+## "" when none or not a plain name (letters, digits, _ and -, at most 40).
+static func continue_arg(args: PackedStringArray) -> String:
+	for a in args:
+		if a.begins_with("--save-continue="):
+			var v := a.substr("--save-continue=".length())
+			var ok := v.length() > 0 and v.length() <= 40
+			for c in v:
+				if not (c in "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_-"):
+					ok = false
+			return v if ok else ""
+	return ""
+
+
+## The folder name of this run's saves under the harness folder ("" for the player's own saves).
+func slot() -> String:
+	if not harness or save == null:
+		return ""
+	return save.dir.trim_suffix("/").get_file()
 
 
 ## The calls of the save core, for systems in the scene.
