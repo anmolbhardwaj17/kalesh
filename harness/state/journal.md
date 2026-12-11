@@ -3917,3 +3917,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-11 14:19 refine R-253 added [car] traffic: frame bars not met: longest stand 30.1 s (bar 20) and longest grant wait 47.5 s (bar 30), 18.3 grants against 28.1 asks a minute on main (P2-1140). Scenarios and the soak judge the frame with standS 40 as a lock ceiling until this row closes. Levers in order: re-measure after the split lane plan P2-1157 frees the f:jf4853 exits; then the parked phase module (branch task/P2-1156-junction-phases 9b20b59bd); then ring density (32f6f6d36). DEFERRED.md rows. (from P2-1156)
 - 2026-12-11 14:19 [P2-1139] deps now: P2-1137, P2-1140, P2-1155
 - 2026-12-11 14:19 [P2-1139] edited: desc+, accept
+- 2026-12-11 14:19 [P2-1134] deps now: P2-1129, P2-1135, P2-1137, P2-1139, P2-1140, P2-1155
