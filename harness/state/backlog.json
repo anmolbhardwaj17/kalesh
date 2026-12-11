@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-11T14:49:03.004Z",
+  "updated": "2026-12-11T14:49:06.318Z",
   "phases": [
     {
       "id": "P0",
@@ -21458,7 +21458,9 @@
       "accept": [
         "Tempo within 1 BPM and downbeats within 1 frame at 30 fps on generated click tracks at 90, 96 and 128 BPM (unit tests)",
         "On 2 real stand-in tracks the drop is within 0.5 s of a hand-marked time and the grid drifts under 1 frame over 20 s (printed)",
-        "The listen sheet of one real track is read, and an edit with 5 of 6 cuts on beats reports 83 percent (test)"
+        "The listen sheet of one real track is read, and an edit with 5 of 6 cuts on beats reports 83 percent (test)",
+        "docs/ARCHITECTURE.md and the READ_MAP area say what was added, and a one-line gotcha is in harness/state/knowledge/<area>.md",
+        "The command has a --help line or a usage line in its header, and a wrong flag prints it and exits non-zero"
       ],
       "deps": [
         "P2-488"
