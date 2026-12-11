@@ -2920,6 +2920,30 @@
       "what": "route plus reach walk spikes to 25 ms every 4 s at load 10; p95 frame 17 to 20 ms on gp_flee_lost",
       "from": "P2-1143",
       "state": "open"
+    },
+    {
+      "id": "R-232",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "traffic",
+      "class": "",
+      "sev": "check",
+      "where": "space ring a.hold_u and hold_at (traffic_space_ring.gd)",
+      "what": "route metres kept on the ring record (a.hold_u, hold_at) go stale after Space.release restarts a body's route metres; read them with based like traffic_shift.gd x_of, with a made test",
+      "from": "P2-1155",
+      "state": "open"
+    },
+    {
+      "id": "R-233",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "verify",
+      "class": "",
+      "sev": "check",
+      "where": "traffic_ring_frame_space shot b",
+      "what": "the frame scenario's shot b camera sits inside a vehicle shell, so the shot shows the inside of a body, not the junction",
+      "from": "P2-1155",
+      "state": "open"
     }
   ],
   "notes": [

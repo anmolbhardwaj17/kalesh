@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-11T04:02:00.695Z",
+  "updated": "2026-12-11T06:02:08.521Z",
   "phases": [
     {
       "id": "P0",
@@ -35256,14 +35256,16 @@
       "priority": 2,
       "kind": "feature",
       "status": "doing",
-      "attempts": 1,
-      "notes": [],
+      "attempts": 2,
+      "notes": [
+        "attempt 1 failed: Reader round 2 blocked both stacks at 10 m: bays still read copy-pasted (per bay variation too subtle), the chhajja is a thin pale dash with little shadow at noon, and the stack is staged with no wall mass so the back view shows floating chhajjas and rails. Work on branch task/P2-968-k4-flat-bay."
+      ],
       "created": "2026-12-03T13:42:29.898Z",
       "type": "prop",
       "look": false,
       "order": 740,
       "lane": "blender",
-      "started": "2026-12-11T03:25:46.828Z"
+      "started": "2026-12-11T05:14:50.606Z"
     },
     {
       "id": "P2-969",
@@ -40700,10 +40702,10 @@
       "id": "P2-1140",
       "phase": "P2",
       "title": "Junction platoons: a follower crosses behind its moving leader on the same path and exit",
-      "desc": "Traffic foundation F10b5b (planner REPLAN after the second fail of P2-1138, 2026-12-11). Pillar: The city opens up. One system: the follow grant of the junction ledger (game/ai/traffic_junction.gd, Junction._clearing and the follow branch of the grant loop). P2-1138 made side by side lanes run together and the frame cluster f:jf4962/63 now grants 22.8 a minute, but it is over capacity: 24 to 27 asks against 19 to 23 grants a minute, and each approach lane sends one body at a time from a standstill (harness/reports/rootcause/P2-1138/a2_frame_run1_junctions.txt: per approach asks 2.8 to 6.3 and grants 1.7 to 4.9 a minute, longest grant wait 35.1 s on f:s2067.1:3). Today a follower is granted only when its exit room is free outright, or when its leader already owns room past the follower's whole reservation (_clearing, P2-1131). So the second body in a lane waits at the line until its leader is out, and the made site's ceiling is about 4 grants a minute per movement (test_traffic_frame_cluster.gd). Build the platoon follow: a request whose leader is granted on the same path or run and the same exit piece, drives ahead of it and is moving (over STAND_V), is granted as a follower behind it (the follow mode, need trimmed to what the leader frees as it drives), so a lane drains as a platoon at headway, not one start at a time. Safety rule: the follow grant is given only while the exit room past the leader's reservation can hold the follower's body too (its length plus gaps), so a leader that stops in the exit never leaves its follower standing on a crossing path; a stop of the leader takes back no grant but a follower that has not reached the line yet waits there. Keep invariants W, L and C every tick, the safe line (test_traffic_safe_line.gd), the class rank of P2-1135 (test_rank_runs_the_main_road_in_platoons green), the apart rule and the exit queue rule of P2-1138. The own-leader order rule of attempt 2 (free the order hold of a request refused by its own leader) broke the rank test and did not help: do not rebuild it. The frame scenario takes back its bars: traffic_ring_frame_space standS 20 and jxMaxWaitS 30 (P2-1138 left standS 25 and no wait bar), its _note updated. If the frame still misses a bar, the task fails and prints, per approach of f:jf4962/63, asks and grants a minute, the longest wait, the platoon grants (followers granted behind a moving leader) and what refuses the oldest request, plus the cluster's asks and grants a minute, so the next lever is chosen from numbers. Fallback lever if platoons do not close the bar: ring density near a saturated junction, parked in DEFERRED.md (branch task/P2-1135-junction-priority commit 32f6f6d36); this task does not build it. Do not touch traffic_guard.gd, traffic_way.gd, traffic_sweep.gd or the old ring branches (knowledge RP-192 line). ring.json space stays false (the flip is P2-1132). Never edits the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km, plus the Chowk mouth): the zones keep their old step, golden views unchanged. Start from an up to date main after P2-1138 merged.  REPLAN 2026-12-11 (third fail of P2-1138): P2-1138 is skipped; its work lands in three tasks: P2-1153 (the exit queue rule alone), P2-1154 (the ledger keeps each body's sideways offset and bounds it, and its width checks count it) and P2-1155 (the apart rule on the offset bound, frame standS 25). Read 'the apart rule and the exit queue rule of P2-1138' as those tasks' rules. Start from an up to date main after P2-1155 merged; the follow grant's room check uses the offset band of P2-1154, never the bare half width.",
+      "desc": "Traffic foundation F10b5b. Pillar: The city opens up. World lane, main checkout. Start from an up to date main after P2-1155 merged (the apart rule on the P2-1154 offset band, the lane change across released pieces, way_on_built). One system: the follow grant of the junction ledger (game/ai/traffic_junction.gd, Junction._clearing and the follow branch of the grant loop). Why: with the apart rule the frame cluster f:jf4962/63 grants 17.6 a minute (main 11.4) but is asked 23.7 times a minute, and a body stands 34.2 s in view (main 23.7 s) in a queue on the shallow merge pair f:jf4963.4/f:jf4963.0 into f:s1887.4 (P2-1155 attempt 2; earlier run: body 35 on f:s1842.1:0 refused 30.4 s on the shallow pair f:jf4963.7/f:jf4962.0; per approach asks 2.8 to 6.3 and grants 1.7 to 4.9 a minute, harness/reports/rootcause/P2-1138/a2_frame_run1_junctions.txt). Each approach lane sends one body at a time from a standstill: today a follower is granted only when its exit room is free outright, or when its leader already owns room past the follower's whole reservation (_clearing, P2-1131), so the made site's ceiling is about 4 grants a minute per movement (test_traffic_frame_cluster.gd). Comparing widths without offsets is not a lever: it gives 23.3 s but overlaps 0.82 m at CP. Build the platoon follow: a request whose leader is granted on the same path or run and the same exit piece, drives ahead of it and is moving (over STAND_V), is granted as a follower behind it (the follow mode, need trimmed to what the leader frees as it drives), so a lane drains as a platoon at headway. Safety rule: the follow grant is given only while the exit room past the leader's reservation can hold the follower's body too (its length plus gaps, its band from the P2-1154 offset bound, never the bare half width), so a leader that stops in the exit never leaves its follower on a crossing path; a stop of the leader takes back no grant, but a follower that has not reached the line yet waits there. Route metres kept outside the body record go stale after Space.release (knowledge P2-1155 line; refine row R-232 on a.hold_u and hold_at): any route metre the follow grant keeps reads based, like traffic_shift.gd x_of. Keep invariants W, L and C every tick, the safe line (test_traffic_safe_line.gd), the class rank of P2-1135 (test_rank_runs_the_main_road_in_platoons green), the apart rule, the exit queue rule (P2-1153) and the offset bound (P2-1154). The own-leader order rule (free the order hold of a request refused by its own leader) broke the rank test and did not help: do not rebuild it. The frame scenario takes back its bars: traffic_ring_frame_space standS 20 and jxMaxWaitS 30 (P2-1155 left standS 40 as a lock ceiling and no wait bar), its _note updated. If the frame still misses a bar, the task fails and prints, per approach of f:jf4962/63, asks and grants a minute, the longest wait, the platoon grants (followers granted behind a moving leader) and what refuses the oldest request, plus the cluster's asks and grants a minute and the merge pair f:jf4963.4/f:jf4963.0 into f:s1887.4 on its own, so the next lever is chosen from numbers. Fallback lever if platoons do not close the bar: ring density near a saturated junction, parked in DEFERRED.md (branch task/P2-1135-junction-priority commit 32f6f6d36); this task does not build it. Do not touch traffic_guard.gd, traffic_way.gd, traffic_sweep.gd or the old ring branches (knowledge RP-192 line). ring.json space stays false (the flip is P2-1132). Never edits the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km, plus the Chowk mouth): the zones keep their old step, golden views unchanged.",
       "accept": [
         "The made site in game/tests/test_traffic_frame_cluster.gd prints, per movement with its approach saturated, grants a minute and the platoon grants, and the cluster ceiling: the per movement ceiling is at least 6 a minute (about 4 before) and the cluster ceiling above 20.0; a made case where the leader stops in its exit room never leaves the follower on a crossing path; W, L and C hold every tick; it fails on the code before and passes after (both outputs in the report); every traffic suite and test_traffic_safe_line.gd green (test count printed)",
-        "traffic_ring_frame_space runs once (--jobs 1, real inputs) with standS 20 and jxMaxWaitS 30: no body standing over 20 s in view, the longest wait for a grant at f:jf4962/63 under 30 s, the cluster grants at least 14.6 a minute, overlaps 0, 0 dead locks, stall 0, 5 to 20 moving in view; the per approach table (asks, grants, platoon grants a minute, longest wait) printed; one shot read; the ring tick printed with the load",
+        "traffic_ring_frame_space runs once (--jobs 1, real inputs) with standS 20 and jxMaxWaitS 30: no body standing over 20 s in view (34.2 s after P2-1155), the longest wait for a grant at f:jf4962/63 under 30 s, the cluster grants at least 14.6 a minute, overlaps 0, 0 dead locks, stall 0, 5 to 20 moving in view; the per approach table (asks, grants, platoon grants a minute, longest wait) printed, with the merge pair f:jf4963.4/f:jf4963.0 into f:s1887.4 on its own line; one shot read; the ring tick printed with the load",
         "traffic_ring_ito_space and traffic_ring_cp_space run once each (--jobs 1, real inputs) and the quick soak (3 seeds x 60 s, KALESH_SOAK_SPACE=1) at the CP arc, ITO and the frame Ring Road: 0 overlaps over 0.05 m, 0 dead locks, stall 0, no body over 20 s in view in the two scenarios",
         "Any new debug hook is under window.__game.debug and documented in docs/GAME_HOOKS.md; the game logs no console error",
         "Unit tests cover the pure logic (state machines, maths, data validation) and pass"
@@ -40714,14 +40716,17 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "todo",
-      "attempts": 0,
-      "notes": [],
+      "status": "doing",
+      "attempts": 2,
+      "notes": [
+        "attempt 1 failed: Frame stand 30.2 s (bar 20), longest grant wait 47.5 s (bar 30); grants 18.3 vs 28.1 asks a minute, platoon 3.8. Blocker is not the follow: a car on f:s1842.4:0 refused C by a car on f:jf4963.0:0 on the shallow merge, and queued bodies skip the order because their own body stands in a bus's need (Junction.serve). With every approach saturated the lowest movement stays 4.0 a minute. CP 17.6 s, ITO 0 s, 0 overlaps, soak clean. Branch task/P2-1140-junction-platoons."
+      ],
       "created": "2026-12-11T00:51:51.211Z",
       "type": "system",
       "lane": "world",
       "look": false,
-      "order": 40
+      "order": 40,
+      "started": "2026-12-11T06:02:08.520Z"
     },
     {
       "id": "P2-1141",
@@ -40976,15 +40981,16 @@
       "agent": "builder",
       "priority": 2,
       "kind": "polish",
-      "status": "todo",
-      "attempts": 0,
+      "status": "doing",
+      "attempts": 1,
       "notes": [],
       "created": "2026-12-11T01:09:54.804Z",
       "model": "opus",
       "type": "system",
       "lane": "gameplay",
       "look": false,
-      "order": 40
+      "order": 40,
+      "started": "2026-12-11T04:02:17.447Z"
     },
     {
       "id": "P2-1150",
@@ -41125,12 +41131,12 @@
     {
       "id": "P2-1155",
       "phase": "P2",
-      "title": "Side by side lanes run together where the bodies' offsets leave room: the apart rule on the offset bound",
-      "desc": "Traffic foundation F10b5c (planner REPLAN after the third fail of P2-1138, 2026-12-11; this is the part of P2-1138 that did not merge). Pillar: The city opens up. World lane, main checkout. One rule in the ledger: the apart rule. A conflict pair whose two lines never meet over its stretches (traffic_follow.gd apart, nearest gap segment to segment at least 1 m, the gap kept on the entry as ap) compares the two bodies' real widths, so lanes side by side at a junction run together when both bodies fit in the gap. It was built and proven on branch task/P2-1138-frame-junction-capacity (commits c0f711355, 34278130d, ae8883140: traffic_follow.gd apart, its users in Space.blocker, Space.violations, Junction._clash, safe_s and _cap, the W check of test_traffic_safe_line.gd, the made site game/tests/test_traffic_frame_cluster.gd with fixture frame_jf4962_cluster.json, traffic_ring.js changes and the frame scenario params; the exit_q part landed in #1). It failed CP because it assumed each body stays on its lane line: with it, two bodies were 0.82 m inside each other at CP (two_wheeler and erick on s2465.6:0) and a body stood 32.6 s, 42.8 s with the exit rule (harness/reports/rootcause/P2-1138/a3cp_noexit2.txt and a3itocp.txt, ignored files in the main checkout; main's ledger 12.3 s). Land the apart rule from the branch on an up to date main (after #1 and #2), and make every apart comparison read the offset band of #2 (half width plus the body's sideways offset toward the other line), never the bare half width. The frame scenario takes the params P2-1138 attempt 3 set: traffic_ring_frame_space standS 25, jxMinPerMin 14.6, no jxMaxWaitS, its _note naming P2-1140 for the 20 s stand and the 30 s wait bars. Proven numbers to keep: made site 5 of 5 pairs that share no space run together, ceiling 20.0 a minute (8.7 before); frame 22.8 grants a minute, stand 21.4 s. If CP stands a body over 20 s in view with 0 overlaps, the task fails and prints that body's blocker chain, its junction request (ask and grant times) and whether the apart rule or the exit rule refuses it. Keep invariants W, L and C, the safe line, the class rank of P2-1135 (test_rank_runs_the_main_road_in_platoons green) and the offset bound of #2. Do not rebuild the own-leader order rule (it broke the rank test). Do not touch traffic_guard.gd, traffic_way.gd, traffic_sweep.gd or the old ring branches (knowledge RP-192 line). ring.json space stays false (the flip is P2-1132). Never edits the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km, plus the Chowk mouth): the zones keep their old step, golden views unchanged.",
+      "title": "Land the apart rule on the offset band from its branch: frame grants above main with 0 overlaps, CP under 20 s",
+      "desc": "Traffic foundation F10b5c, re-scoped by planner REPLAN after its second fail (2026-12-11). Pillar: The city opens up. World lane, main checkout. This task lands the work already built and proven on branch task/P2-1155-apart-rule (commits fa39d1985 and d60bc0577, pushed) on an up to date main; it builds no new rule. What it lands: (1) the apart rule: a conflict pair whose two lines never meet (traffic_follow.gd apart, gap at least 1 m) compares the two bodies' bands (half width plus the sideways offset toward the other line, the P2-1154 bound), never the bare half width, so side by side lanes run together when both bands fit; (2) a lane change ends across released pieces (Space.release keeps based, traffic_shift.gd x_of; test_a_change_ends_across_released_pieces; a real CP bug that stood a body 37.4 s); (3) a body takes a junction path only with a built way past it (traffic_live.gd way_on_built; test_a_path_is_taken_only_with_its_way_on_built; fixed the frame stop with no blocker); plus the made site game/tests/test_traffic_frame_cluster.gd, the space_chain debug print and the traffic_ring.js changes. Merge main into the branch (or rebase the two commits onto a new branch from main, never a force push to main), rerun, merge. Measured on the branch: made site 5 of 5 pairs run together, ceiling 20.0 a minute (8.7 before); 84 traffic tests and check:merge green; CP 0 overlaps, stand 19.4 s (main 12.3 s); ITO stand 0 s; frame cluster f:jf4962/63 17.6 grants a minute against 23.7 asks (main 11.4 grants) but a longest stand of 34.2 s (main 23.7 s, attempt 1 30.4 s). The frame stand is a queue on the shallow merge pair f:jf4963.4/f:jf4963.0 into f:s1887.4, not a refusal by the apart or exit rule; comparing without offsets gives 23.3 s but overlaps 0.82 m at CP, so it is not allowed. The frame stand bar moves to P2-1140 (platoon follow, standS 20 and jxMaxWaitS 30). In this task traffic_ring_frame_space takes standS 40 (a ceiling that still catches a lock; both measured runs were under it), jxMinPerMin 14.6, no jxMaxWaitS, and its _note says why and names P2-1140 and the merge pair. This is safe to land because ring.json space stays false: no player sees the space ring until the flip P2-1132, which waits for P2-1140's 20 s bar. Safety is not lowered: overlaps 0 everywhere, invariants W, L and C, the safe line (test_traffic_safe_line.gd, its W check with bands), the class rank of P2-1135 (test_rank_runs_the_main_road_in_platoons green) and the offset bound of P2-1154 all hold. Do not touch traffic_guard.gd, traffic_way.gd, traffic_sweep.gd or the old ring branches (knowledge RP-192 line). Do not rebuild the own-leader order rule. Never edits the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km, plus the Chowk mouth): the zones keep their old step, golden views unchanged. If the frame stands a body over 40 s, or any run shows an overlap, the task fails and prints that body's blocker chain (traffic('chain')), its junction request ask and grant times, and which rule refuses it. Refine rows already filed for this branch, do not add them again: R-232 (a.hold_u and hold_at stale after Space.release), R-233 (frame shot b camera inside a vehicle shell). CP at 19.4 s sits close to its 20 s bar: if CP misses it by under 1 s on one run, rerun it once alone before judging (stand varies run to run).",
       "accept": [
-        "test_traffic_frame_cluster.gd prints 5 of 5 pairs that share no space run together and the cluster ceiling (at least 20.0 a minute, 8.7 before); a made pair on lanes side by side with one body slid 1.75 m toward the other is not run together; every traffic suite and test_traffic_safe_line.gd green (test count printed)",
-        "traffic_ring_cp_space and traffic_ring_ito_space run once each (--jobs 1, real inputs): overlaps 0 (the CP pair on s2465.6:0 gone), 0 dead locks, stall 0, no body over 20 s in view; the longest stand printed beside main's (CP 12.3 s)",
-        "traffic_ring_frame_space runs once (--jobs 1, real inputs) with standS 25, jxMinPerMin 14.6 and no jxMaxWaitS: the cluster f:jf4962/63 grants at least 14.6 a minute, no body over 25 s in view, the longest grant wait printed, overlaps 0, 5 to 20 moving in view; one shot read; the ring tick printed with the load; npm run check:merge green",
+        "test_traffic_frame_cluster.gd prints 5 of 5 pairs that share no space run together and the cluster ceiling (at least 20.0 a minute, 8.7 before); a made pair side by side with one body slid 1.75 m toward the other is not run together; test_a_change_ends_across_released_pieces and test_a_path_is_taken_only_with_its_way_on_built green; every traffic suite and test_traffic_safe_line.gd green (test count printed); npm run check:merge green on the merged tree",
+        "traffic_ring_cp_space and traffic_ring_ito_space run once each (--jobs 1, real inputs): overlaps 0, 0 dead locks, stall 0, 0 stops with no blocker, no body over 20 s in view; the longest stand printed beside main's (CP 12.3 s, ITO 0 s)",
+        "traffic_ring_frame_space runs once (--jobs 1, real inputs) with standS 40, jxMinPerMin 14.6 and no jxMaxWaitS: overlaps 0, 0 dead locks, stall 0, 0 stops with no blocker, the cluster f:jf4962/63 grants at least 14.6 a minute, no body over 40 s in view, 5 to 20 moving in view; the longest stand, grants and asks a minute printed beside main's run (23.7 s, 11.4 grants) with the longest stand's blocker chain ending at a granted body (a queue, not a lock); one shot read; the ring tick printed with the load",
         "Any new debug hook is under window.__game.debug and documented in docs/GAME_HOOKS.md; the game logs no console error",
         "Unit tests cover the pure logic (state machines, maths, data validation) and pass"
       ],
@@ -41141,8 +41147,8 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "todo",
-      "attempts": 2,
+      "status": "done",
+      "attempts": 3,
       "notes": [
         "attempt 1 failed: Frame scenario: a body stood 30.4 s in view (bar 25): body 35 on f:s1842.1:0 asked at 67.6 and never granted, refused by car 78 on the shallow pair f:jf4963.7/f:jf4962.0 (not the apart or exit rule); grants 16.5 a minute vs 24.8 asks. One stop with no blocker (body 17, exit, t 39.4), cause not found. CP 11.6 s, ITO 0 s, tests and check:merge green. Work on branch task/P2-1155-apart-rule.",
         "attempt 2 failed: Attempt 2: stop with no blocker fixed (way_on_built, test fails on old code); CP 19.4 s, 0 overlaps. Frame stand 34.2 s over 25: queue on the shallow merge f:jf4963.4/f:jf4963.0 into f:s1887.4, 17.6 grants vs 23.7 asks a minute; ignoring offsets gives 23.3 s but is unsafe (0.82 m overlaps at CP). Needs the platoon follow of P2-1140. Branch task/P2-1155-apart-rule."
@@ -41152,7 +41158,10 @@
       "lane": "world",
       "look": false,
       "order": 30,
-      "started": "2026-12-11T03:17:35.068Z"
+      "started": "2026-12-11T04:05:58.726Z",
+      "done": "2026-12-11T04:35:28.644Z",
+      "summary": "Landed from its branch: the apart rule on the P2-1154 offset band, a lane change ends across released pieces, a body takes a junction path only with a built way past it. 105 traffic tests (made site 5 of 5 pairs, ceiling 20.0 a minute vs 8.7). CP stand 19.4 s (main 12.3), ITO 0 s, frame 34.3 s under the 40 s lock ceiling with 17.6 grants a minute (main 11.4); 0 overlaps, 0 dead locks, 0 stops with no blocker; the frame chain ends at a granted moving car (a queue). The 20 s frame bar is P2-1140's. check:merge OK 340e99c7d.",
+      "commit": "340e99c7d"
     }
   ]
 }

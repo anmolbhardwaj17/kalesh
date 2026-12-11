@@ -2,7 +2,7 @@
 
 Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows: 231 (open 201, closed 30). Open by sev: car 29, 10m 55, 3m 28, perf 20, check 69.
+Rows: 233 (open 203, closed 30). Open by sev: car 29, 10m 55, 3m 28, perf 20, check 71.
 
 ## How to use it
 
@@ -20,7 +20,7 @@ None: no system has 2 open rows of one class.
 ## Open rows by system
 
 - hud: 40 (10m 25, 3m 7, check 8)
-- traffic: 39 (car 5, 10m 2, 3m 1, perf 8, check 23)
+- traffic: 40 (car 5, 10m 2, 3m 1, perf 8, check 24)
 - missions: 15 (car 2, 10m 6, 3m 1, check 6)
 - map screen: 8 (10m 6, check 2)
 - harness: 6 (check 6)
@@ -28,12 +28,12 @@ None: no system has 2 open rows of one class.
 - passengers: 5 (10m 2, 3m 2, check 1)
 - plot_barricade: 4 (3m 4)
 - save: 4 (car 1, check 3)
+- verify: 4 (perf 1, check 3)
 - wall_railing: 4 (10m 1, 3m 3)
 - backdrop band: 3 (car 2, perf 1)
 - boot: 3 (perf 2, check 1)
 - gps: 3 (car 2, perf 1)
 - people ring: 3 (10m 2, perf 1)
-- verify: 3 (perf 1, check 2)
 - bake: 2 (check 2)
 - cc_median_fence: 2 (10m 1, 3m 1)
 - frame landmarks: 2 (car 2)
@@ -82,7 +82,7 @@ None: no system has 2 open rows of one class.
 - world/props: 1 (car 1)
 - Yamuna: 1 (10m 1)
 
-## Open rows (201)
+## Open rows (203)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
@@ -287,6 +287,8 @@ None: no system has 2 open rows of one class.
 | R-229 | 12-11 | self | world/props | - | car | (232, -1754) | trees stand in the carriageway and stop every car | P2-1143 |
 | R-230 | 12-11 | self | hud | - | 10m | COP1 | no marker on the stolen car; at 112 m it is hard to pick out | P2-1143 |
 | R-231 | 12-11 | self | missions/chaser | - | perf | flee | route plus reach walk spikes to 25 ms every 4 s at load 10; p95 frame 17 to 20 ms on gp_flee_lost | P2-1143 |
+| R-232 | 12-11 | self | traffic | - | check | space ring a.hold_u and hold_at (traffic_space_ring.gd) | route metres kept on the ring record (a.hold_u, hold_at) go stale after Space.release restarts a body's route metres; read them with based like traffic_shift.gd x_of, with a made test | P2-1155 |
+| R-233 | 12-11 | self | verify | - | check | traffic_ring_frame_space shot b | the frame scenario's shot b camera sits inside a vehicle shell, so the shot shows the inside of a body, not the junction | P2-1155 |
 
 ## Closed rows (30)
 
