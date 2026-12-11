@@ -3851,3 +3851,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-11 09:34 [P2-1155] edited: title, desc, accept
 - 2026-12-11 09:35 [P2-1140] edited: desc, accept
 - 2026-12-11 09:35 [P2-1140] edited: accept
+- 2026-12-11 09:35 [P2-1155] start (attempt 3): Land the apart rule on the offset band from its branch: frame grants above main with 0 overlaps, CP under 20 s

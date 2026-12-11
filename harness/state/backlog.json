@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-11T04:05:17.207Z",
+  "updated": "2026-12-11T04:05:58.726Z",
   "phases": [
     {
       "id": "P0",
@@ -41142,8 +41142,8 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "todo",
-      "attempts": 2,
+      "status": "doing",
+      "attempts": 3,
       "notes": [
         "attempt 1 failed: Frame scenario: a body stood 30.4 s in view (bar 25): body 35 on f:s1842.1:0 asked at 67.6 and never granted, refused by car 78 on the shallow pair f:jf4963.7/f:jf4962.0 (not the apart or exit rule); grants 16.5 a minute vs 24.8 asks. One stop with no blocker (body 17, exit, t 39.4), cause not found. CP 11.6 s, ITO 0 s, tests and check:merge green. Work on branch task/P2-1155-apart-rule.",
         "attempt 2 failed: Attempt 2: stop with no blocker fixed (way_on_built, test fails on old code); CP 19.4 s, 0 overlaps. Frame stand 34.2 s over 25: queue on the shallow merge f:jf4963.4/f:jf4963.0 into f:s1887.4, 17.6 grants vs 23.7 asks a minute; ignoring offsets gives 23.3 s but is unsafe (0.82 m overlaps at CP). Needs the platoon follow of P2-1140. Branch task/P2-1155-apart-rule."
@@ -41153,7 +41153,7 @@
       "lane": "world",
       "look": false,
       "order": 30,
-      "started": "2026-12-11T03:17:35.068Z"
+      "started": "2026-12-11T04:05:58.726Z"
     }
   ]
 }
