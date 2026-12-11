@@ -2579,7 +2579,12 @@
       "where": "M02.js",
       "what": "the M02_chase rear shot is never taken (the dark car never comes within 45 m in sight after 30 m driven)",
       "from": "P2-1077",
-      "state": "open"
+      "state": "closed",
+      "closed": {
+        "at": "2026-12-11T06:12:51.403Z",
+        "by": "P2-1149",
+        "note": "fixed and shown in M01/M02 milestones and gp_mission_frame"
+      }
     },
     {
       "id": "R-202",
