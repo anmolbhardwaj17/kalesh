@@ -74,6 +74,8 @@ static func info(id: String) -> Dictionary:
 		"trim": c.get("TRIM_SHEET", {}),
 		# (P2-776) how it stands: a kind's PIVOT, the ground's base centre unless it says it hangs on a wall bay
 		"pivot": str(c.get("PIVOT", GROUND_PIVOT)),
+		# (P2-968) per slot variation per instance of a repeated piece (prop_library.gd _vary, prop_baked.gdshader)
+		"vary": c.get("VARY", {}),
 	}
 
 

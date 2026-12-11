@@ -15,6 +15,8 @@
     {"file": "k2_window_bay.gd", "reason": "P2-966: no code build, a Blender model kind (tools/assets/blender_models/k2_window_bay.py); the script only names its levels, shadows and pivot for the game"},
     {"file": "k2_window_bay_ac.gd", "reason": "P2-1047: no code build, a Blender model kind (tools/assets/blender_models/k2_window_bay_ac.py, the AC box variant of k2_window_bay); the script only names its levels, shadows and pivot for the game"},
     {"file": "k3_window_band.gd", "reason": "P2-967: no code build, a Blender model kind (tools/assets/blender_models/k3_window_band.py); the script only names its levels, shadows and pivot for the game"},
+    {"file": "k4_window_bay.gd", "reason": "P2-968: no code build, a Blender model kind (tools/assets/blender_models/k4_window_bay.py); the script only names its levels, shadows and pivot for the game"},
+    {"file": "k4_balcony_bay.gd", "reason": "P2-968: no code build, a Blender model kind (tools/assets/blender_models/k4_balcony_bay.py, the balcony swap on the k4_window_bay frame); the script only names its levels, shadows and pivot for the game"},
     {"file": "facade_shutter_box.gd", "reason": "P2-862: no code build, a Blender model kind (tools/assets/blender_models/facade_shutter_box.py, the old city shop shutter rolled up); the script only names its levels, shadows and pivot for the game"},
     {"file": "cc_jaali_screen.gd", "reason": "in use at the freeze (2026-12-03): code blockout, stands until its Blender model lands through the intake"},
     {"file": "cc_kiosk_sandstone.gd", "reason": "in use at the freeze (2026-12-03): code blockout, stands until its Blender model lands through the intake"},
