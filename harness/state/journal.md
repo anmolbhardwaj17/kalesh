@@ -4008,3 +4008,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-11 17:03 [P4-006] skipped: replaced by P2-1178 (M04 with its play script, gameplay lane; planner REPLAN 2026-12-11)
 - 2026-12-11 17:03 [P4-002] skipped: M01 and M02 lines done by P2-1072 and P2-1115; M03 and M04 lines are P2-1158 (planner REPLAN 2026-12-11)
 - 2026-12-11 17:03 [P3-013] deps now: P2-165, P2-1171
+- 2026-12-11 17:03 [P3-032] deps now: P3-026, P3-013, P2-1168, P2-1161, P2-1174
