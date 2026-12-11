@@ -79,8 +79,9 @@ const row = {
 S.log('traffic ring', row);
 // (P2-1135) the space ring's junction order per approach of the junctions named in params jxOf (path id prefixes):
 // rank (road class x 10, class only), asks, grants, the longest granted wait and the oldest still waiting
-// (P2-1138) params jxMinPerMin and jxMaxWaitS judge the clusters named: their grants a minute summed over the
-// approaches, and the longest wait for a grant (granted, or still waiting at the end)
+// (P2-1138) the clusters named in jxOf, summed over their approaches: grants and asks a minute and the longest wait
+// for a grant (granted, or still waiting at the end), always printed; params jxMinPerMin and jxMaxWaitS (optional,
+// P2-1140 brings the wait bar) judge them
 let jxSum = null;
 if (info.space && P.jxOf) {
   const jx = await D.traffic('junctions', { of: P.jxOf });
