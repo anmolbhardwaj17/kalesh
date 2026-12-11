@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-11T15:03:36.717Z",
+  "updated": "2026-12-11T15:03:40.364Z",
   "phases": [
     {
       "id": "P0",
@@ -21577,7 +21577,7 @@
     },
     {
       "id": "P2-497",
-      "phase": "P2X",
+      "phase": "P2",
       "title": "Preflight, picture: the measurable basics, each with a real case",
       "desc": "Film lane task (lane reel, worktree .worktrees/reel). Parked in P2X until the owner OKs harness/design/VIDEO_ENGINE_PLAN.md; read that plan first, section 'The bar, and the checks'. Replan RP-199 (this ticket was rewritten; its id is kept because rule rows of harness/data/rules.json or later tickets point at it). Pillar: 2 Filmi, never cheap (one film toolset for marketing pieces, cutscene previs and mission intros). cutroom/src/checks/ with `cutroom check <piece>`. Thresholds come from the format row and the house rules data, never from code. Rule: no check without a case; each check names the real draft it was calibrated on. First build the calibration set in harness/film/calibration/: a 540 px proxy (under 2 MB, tracked) of each of the four cuts the owner rejected on 2026-11-15 (in the main checkout, read only, under harness/reports/reels: 2026-11-15/reel.mp4, 2026-11-15-test/reel.mp4, 2026-11-15-motion/motion_dark_v1_rejected.mp4 and 2026-11-15-motion/motion.mp4), a facts sidecar for each in the new schemas (cuts, text events, subject heights from the scout) and the owner words from harness/design/audits/2026-11-15_REEL_AUDIT.md section A. The piece 1 draft is the fifth case. Checks: length inside the format row; equal shot lengths (all within 15 percent, unless one take); the same subject at a similar size in over half the shots; dead shots (camera travel under 5 percent of the subject distance and 0 movers) held over 1.5 s, or more than one; repeated frames outside a declared hold; subject size and margins from the scout (30 to 55 percent of frame height, 6 percent from an edge, horizon under 1 degree); a dark or empty first frame; the hook line missing at the hook time of the format; a still held over 2 beats or shown above native size; over 2 styled transitions in 25 s. stillnessOf is deleted. Core rule: nothing under cutroom/ may name this project or its paths (the guard test), and every core test runs on the demo project with no game. Files: the film lane edits only cutroom/, harness/film/, game/cine, game/data/cine, game/debug/reel_*.gd and the crew agent files; shared files (project.godot, scenarios.json, GAME_HOOKS.md, ARCHITECTURE.md, READ_MAP.md, package.json, the merge check area list) take small appends only; it never edits game/world, game/render, game/ai, game/vehicles, game/missions, game/ui or game/core/save.gd.",
       "accept": [
