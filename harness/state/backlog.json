@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-11T03:05:48.558Z",
+  "updated": "2026-12-11T03:17:31.867Z",
   "phases": [
     {
       "id": "P0",
@@ -41134,9 +41134,11 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "doing",
+      "status": "todo",
       "attempts": 1,
-      "notes": [],
+      "notes": [
+        "attempt 1 failed: Frame scenario: a body stood 30.4 s in view (bar 25): body 35 on f:s1842.1:0 asked at 67.6 and never granted, refused by car 78 on the shallow pair f:jf4963.7/f:jf4962.0 (not the apart or exit rule); grants 16.5 a minute vs 24.8 asks. One stop with no blocker (body 17, exit, t 39.4), cause not found. CP 11.6 s, ITO 0 s, tests and check:merge green. Work on branch task/P2-1155-apart-rule."
+      ],
       "created": "2026-12-11T01:17:49.515Z",
       "type": "system",
       "lane": "world",
