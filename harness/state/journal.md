@@ -3883,3 +3883,7 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-11 12:14 refine R-244 added from P2-1145 [check] combat: the zone uses the whole 65 ha park outline; confirm in play it does not spill onto the Ring Road
 - 2026-12-11 12:14 refine R-245 added from P2-1145 [check] content: no line rows or voice ids exist for the cue yet
 - 2026-12-11 12:14 [P2-1146] start (attempt 1): Fighter brain core as pure logic: enemy states and the attack token pool for thugs, foot cops and civilians
+- 2026-12-11 12:28 [P2-1146] done: game/combat/fighter_brain.gd and fighter_aim.gd: enemy states and a 2-token attack pool for melee and pistol thugs, foot cops, police drivers on foot and civilians. 4 thugs over 60 s never exceed 2 attackers; same seed same events. Pistol thug keeps 9 to 20 m and fires 0 shots with a civilian in the line. Cop lathi at wanted 1 and 2, pistol at 3 or when shot at. Civilians never attack in 100 runs. 31 combat tests pass, check:merge OK b51be9a15. In-play drive: P3-029, P3-030, P3-031.
+- 2026-12-11 12:28 refine R-246 added from P2-1146 [check] combat: 581 of 600 lines; P3-029 should split out the event reactions before adding more
+- 2026-12-11 12:28 refine R-247 added from P2-1146 [check] combat: two attackers land about 200 hits on the test player in 60 s; check thug damage pacing in play (P3-029)
+- 2026-12-11 12:28 refine R-248 added from P2-1146 [check] combat: nothing ends an arrest yet; the busted after 3 s held count belongs to the wanted core (P2-1147) and P3-031

@@ -2,7 +2,7 @@
 
 Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows: 245 (open 210, closed 35). Open by sev: car 28, 10m 56, 3m 29, perf 20, check 77.
+Rows: 248 (open 213, closed 35). Open by sev: car 28, 10m 56, 3m 29, perf 20, check 80.
 
 ## How to use it
 
@@ -25,6 +25,7 @@ None: no system has 2 open rows of one class.
 - map screen: 8 (10m 6, check 2)
 - harness: 6 (check 6)
 - minimap: 6 (car 3, 10m 2, 3m 1)
+- combat: 5 (check 5)
 - passengers: 5 (10m 2, 3m 2, check 1)
 - gps: 4 (car 2, 10m 1, perf 1)
 - plot_barricade: 4 (3m 4)
@@ -37,7 +38,6 @@ None: no system has 2 open rows of one class.
 - people ring: 3 (10m 2, perf 1)
 - bake: 2 (check 2)
 - cc_median_fence: 2 (10m 1, 3m 1)
-- combat: 2 (check 2)
 - frame landmarks: 2 (car 2)
 - givers: 2 (10m 1, check 1)
 - golden traffic: 2 (perf 1, check 1)
@@ -87,7 +87,7 @@ None: no system has 2 open rows of one class.
 - world/props: 1 (car 1)
 - Yamuna: 1 (10m 1)
 
-## Open rows (210)
+## Open rows (213)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
@@ -301,6 +301,9 @@ None: no system has 2 open rows of one class.
 | R-243 | 12-11 | self | world registry | - | check | pilot | Sunehri Masjid has no footprint and the National War Memorial has no entry; Bangla Sahib, Hanuman Mandir, Fatehpuri Masjid, Gauri Shankar and Sacred Heart are missing from the registry, so they have no no-combat zones | P2-1145 |
 | R-244 | 12-11 | self | combat | - | check | Raj Ghat zone | the zone uses the whole 65 ha park outline; confirm in play it does not spill onto the Ring Road | P2-1145 |
 | R-245 | 12-11 | self | content | - | check | cue lead:wrong:civilian_hurt | no line rows or voice ids exist for the cue yet | P2-1145 |
+| R-246 | 12-11 | self | combat | - | check | fighter_brain.gd | 581 of 600 lines; P3-029 should split out the event reactions before adding more | P2-1146 |
+| R-247 | 12-11 | self | combat | - | check | fighter_brain | two attackers land about 200 hits on the test player in 60 s; check thug damage pacing in play (P3-029) | P2-1146 |
+| R-248 | 12-11 | self | combat | - | check | fighter_brain | nothing ends an arrest yet; the busted after 3 s held count belongs to the wanted core (P2-1147) and P3-031 | P2-1146 |
 
 ## Closed rows (35)
 

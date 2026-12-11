@@ -3113,6 +3113,42 @@
       "what": "no line rows or voice ids exist for the cue yet",
       "from": "P2-1145",
       "state": "open"
+    },
+    {
+      "id": "R-246",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "combat",
+      "class": "",
+      "sev": "check",
+      "where": "fighter_brain.gd",
+      "what": "581 of 600 lines; P3-029 should split out the event reactions before adding more",
+      "from": "P2-1146",
+      "state": "open"
+    },
+    {
+      "id": "R-247",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "combat",
+      "class": "",
+      "sev": "check",
+      "where": "fighter_brain",
+      "what": "two attackers land about 200 hits on the test player in 60 s; check thug damage pacing in play (P3-029)",
+      "from": "P2-1146",
+      "state": "open"
+    },
+    {
+      "id": "R-248",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "combat",
+      "class": "",
+      "sev": "check",
+      "where": "fighter_brain",
+      "what": "nothing ends an arrest yet; the busted after 3 s held count belongs to the wanted core (P2-1147) and P3-031",
+      "from": "P2-1146",
+      "state": "open"
     }
   ],
   "notes": [
