@@ -2,7 +2,7 @@
 
 Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows: 303 (open 265, closed 38). Open by sev: car 33, 10m 62, 3m 42, perf 26, check 102.
+Rows: 307 (open 269, closed 38). Open by sev: car 33, 10m 62, 3m 42, perf 26, check 106.
 
 ## How to use it
 
@@ -32,6 +32,7 @@ None: no system has 2 open rows of one class.
 - verify: 5 (perf 1, check 4)
 - combat anim: 4 (10m 3, 3m 1)
 - cutroom: 4 (check 4)
+- film beat map: 4 (check 4)
 - gps: 4 (car 2, 10m 1, perf 1)
 - plot_barricade: 4 (3m 4)
 - save: 4 (car 1, check 3)
@@ -102,7 +103,7 @@ None: no system has 2 open rows of one class.
 - world/props: 1 (car 1)
 - Yamuna: 1 (10m 1)
 
-## Open rows (265)
+## Open rows (269)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
@@ -371,6 +372,10 @@ None: no system has 2 open rows of one class.
 | R-301 | 12-11 | self | film music | - | check | harness/assets/music | no real Punjabi, Delhi pop or Bollywood stand-in; those mood folders are empty until the owner's tracks arrive | P2X-005 |
 | R-302 | 12-11 | self | film music | - | check | harness/assets/music | music files live only in the reel worktree's gitignored folder; a fresh clone must refetch from the sidecar URLs | P2X-005 |
 | R-303 | 12-11 | self | film music | - | check | loudness | stand-ins peak above 0 dBTP (up to +0.7); the mix must limit before posting | P2X-005 |
+| R-304 | 12-11 | self | film beat map | - | check | Hitman | grid drift from onsets cannot resolve 1 frame when onset residual is over 25 ms (orchestral) | P2-493 |
+| R-305 | 12-11 | self | film beat map | - | check | Griphop, Lotus | no drop found; Griphop comes back hard at about 42 s and 170 s | P2-493 |
+| R-306 | 12-11 | self | film beat map | - | check | sections | the drop section runs to the next energy change; loud parts are not split by phrase | P2-493 |
+| R-307 | 12-11 | self | film beat map | - | check | tempo | 3:4 ambiguous tracks read right only with the sidecar bpm hint (Hitman 100 or 75, Dark Fog 144 or 72) | P2-493 |
 
 ## Closed rows (38)
 

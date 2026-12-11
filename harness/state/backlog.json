@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-11T16:12:41.616Z",
+  "updated": "2026-12-11T16:32:41.654Z",
   "phases": [
     {
       "id": "P0",
@@ -21479,14 +21479,17 @@
       "agent": "builder",
       "priority": 3,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-11-26T22:07:31.285Z",
       "type": "tooling",
       "lane": "reel",
       "order": 60,
-      "started": "2026-12-11T16:12:41.616Z"
+      "started": "2026-12-11T16:12:41.616Z",
+      "done": "2026-12-11T16:32:41.632Z",
+      "summary": "cutroom listen: onset detection, least-squares tempo grid with half and double check, downbeats, energy sections and drop, <name>.beats.json beside the track, a listen sheet PNG (wave, spectrum, grid, sections), and a cuts-on-beat helper. Clicks at 90, 96, 128 BPM: 0.00 BPM off, downbeats within 1.3 ms. Real tracks: Jalandhar drop 0.013 s off hand mark, drift 0.95 frame/20 s; Chillin Hard drop 0.028 s off, drift 0.10 frame; Hitman drop 0.036 s off but drift 1.76 frames (orchestral onset spread). Sheet read: drop line on the bass return. 5 of 6 cuts test reports 83 percent. check:merge OK 8e564bd0c.",
+      "commit": "8e564bd0c"
     },
     {
       "id": "P2-494",
