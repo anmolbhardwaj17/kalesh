@@ -7,7 +7,8 @@
 // lanes behind the CP blocks (a gps('plan') auto route, driven by S.drive with the InputMap actions): the car loses
 // the auto (chaser:lost) within 60 s of sim and the mission passes; shots gp_chaser_escape and gp_chaser_lost. Both
 // parts check the chaser's route log: 0 pieces its mode (car) may not use, 0 stands over 5 s away from the player.
-// No position, flag or save writes.
+// No position, flag or save writes. P2-1149 (R-128): the escape's margin to the 60 s line is printed (marginS) and must be
+// 5 s or more.
 const S = window.__sim;
 const D = S.D;
 await S.until(() => D.state().world && D.state().world.ready, { sim: 30, label: 'the city ring is attached' });
@@ -126,6 +127,10 @@ const ev2 = evFrom(ev0);
 out.part2Events = ev2.map((e) => `${e.type}${e.data && e.data.distM != null ? '@' + e.data.distM : ''}`);
 if (caughtAt !== null) problems.push(`the escape was caught at ${caughtAt.toFixed(1)} s`);
 if (!(out.lostAfterS !== null && out.lostAfterS <= 60)) problems.push(`the car did not lose the auto within 60 s (${out.lostAfterS})`);
+// P2-1149 (R-128): the margin to the 60 s line, printed; the CHS0 cap (top_kmh) is tuned so it is at least 5 s
+out.marginS = out.lostAfterS === null ? null : +(60 - out.lostAfterS).toFixed(2);
+out.capKmh = (ms().chasers && ms().chasers[0] && ms().chasers[0].topKmh) || null;
+if (out.marginS !== null && out.marginS < 5) problems.push(`the car lost the auto with only ${out.marginS} s of margin to 60 s (want 5 or more)`);
 if (!ev2.some((e) => e.type === 'chaser:lost')) problems.push('no chaser:lost');
 out.part2Log = routeLog('escape');
 await S.frames(2);
@@ -133,4 +138,4 @@ await S.shot('gp_chaser_lost');
 try { await S.until(() => ms().done, { sim: 4, label: 'the mission passes' }); } catch (e) { problems.push(String(e.message || e)); }
 out.done = { state: ms().state, elapsedS: ms().elapsedS, nodes: ms().nodes };
 S.log('chaser', out);
-return problems.length ? S.failed(problems.join('; '), out) : S.ok({ caughtAfterS: out.caughtAfterS, lostAfterS: out.lostAfterS, escapeM: out.escapeM, part1Log: out.part1Log, part2Log: out.part2Log, failCard: out.failCard });
+return problems.length ? S.failed(problems.join('; '), out) : S.ok({ caughtAfterS: out.caughtAfterS, lostAfterS: out.lostAfterS, marginS: out.marginS, capKmh: out.capKmh, escapeM: out.escapeM, part1Log: out.part1Log, part2Log: out.part2Log, failCard: out.failCard });

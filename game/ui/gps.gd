@@ -8,9 +8,15 @@
 ## Nothing is drawn while no target is set (missions set it later; the debug hook gps() now). Steps on the sim tick.
 ## P2-1068: a target has a kind, `objective` (a mission marker, marigold) or `waypoint` (a player's own, white); the
 ## minimap (game/ui/hud/minimap.gd) draws the same route in the same colour. info().ribbon lists the chevrons drawn.
+## P2-1149 (closes R-049): in a vehicle the chevrons are 1.4 times as wide and twice as long (they read at the chase
+## camera's grazing angle) and the ribbon starts at the first chevron the player's own vehicle does not cover at the camera in use
+## (game/ui/hud/route_view.gd; at the close chase camera, its eye just over the auto's roof, 25 to 60 m ahead on a
+## straight road and nearer in a bend), plus the
+## distance the vehicle covers before the next draw, so the nearest chevrons never sit behind the auto.
 extends Node3D
 
 const LaneRouter := preload("res://ai/lane_router.gd")
+const RouteView := preload("res://ui/hud/route_view.gd")
 const Reach := preload("res://ui/gps_reach.gd")
 ## Sim seconds between checks of the player against the route.
 const CHECK_S := 0.25
@@ -27,6 +33,13 @@ const LIFT_M := 0.06
 const COLOR := Color("#ffb224")
 const WAYPOINT_COLOR := Color(0.97, 0.97, 0.95)
 const KINDS := ["objective", "waypoint"]
+## In a vehicle (P2-1149): the chevron size (x across, y along the route), the farthest start (m ahead) and the screen
+## gap kept to the vehicle (px).
+const VEHICLE_SCALE := Vector2(1.4, 2.0)
+const START_MAX_M := 90.0
+## the clearance (px across, px up and down) the first chevron keeps from the vehicle's screen box at a draw: across is
+## wider, since a turn pans the view sideways before the next draw (CHECK_S)
+const START_PAD_PX := Vector2(40.0, 8.0)
 
 var lanes: RefCounted
 var router: RefCounted
@@ -35,6 +48,11 @@ var target := Vector3.INF
 var kind := "objective"
 ## The chevron centres drawn now (world metres), in route order.
 var ribbon := PackedVector3Array()
+## Their directions along the route, and the chevron size drawn (1, or VEHICLE_SCALE in a vehicle).
+var ribbon_dirs := PackedVector3Array()
+var ribbon_scale := Vector2.ONE
+## Metres ahead of the player the ribbon starts now (AHEAD_M, or past the player's vehicle on screen).
+var start_m := AHEAD_M
 ## The current route (LaneRouter.route_to), {} without a target.
 var route := {}
 var mode := ""
@@ -45,8 +63,13 @@ var _since := 0.0
 var _along := 0.0
 ## Milliseconds the last reroute took (the cost line, printed with the load).
 var reroute_ms := 0.0
+## The last reach walk (gps_reach.gd): {bestM, walked, done}, for info().
+var last_reach := {}
 var _ribbon: MeshInstance3D
 var _mat: StandardMaterial3D
+## The player's vehicle's own-frame box (route_view.gd body_box), kept per vehicle.
+var _box := AABB()
+var _box_id := 0
 
 
 func setup(lanes_system: RefCounted) -> void:
@@ -82,6 +105,7 @@ func clear() -> void:
 	target = Vector3.INF
 	route = {}
 	ribbon = PackedVector3Array()
+	ribbon_dirs = PackedVector3Array()
 	_ribbon.mesh = null
 
 
@@ -97,7 +121,8 @@ func info() -> Dictionary:
 	for q in ribbon:
 		rib.append([snappedf(q.x, 0.01), snappedf(q.z, 0.01)])
 	return {"on": target != Vector3.INF, "target": null if target == Vector3.INF else [target.x, target.y, target.z],
-		"kind": kind, "mode": mode, "reroutes": reroutes, "rerouteMs": snappedf(reroute_ms, 0.01), "route": _public(route) if not route.is_empty() else null, "ribbon": rib}
+		"kind": kind, "mode": mode, "reroutes": reroutes, "rerouteMs": snappedf(reroute_ms, 0.01), "route": _public(route) if not route.is_empty() else null, "ribbon": rib,
+		"startM": snappedf(start_m, 0.1), "scale": [ribbon_scale.x, ribbon_scale.y], "reach": last_reach}
 
 
 func _public(r: Dictionary) -> Dictionary:
@@ -136,7 +161,7 @@ func _tick(dt: float) -> void:
 	if m != mode or route.is_empty() or _since >= REROUTE_S or (route.ok and _off_route(_player_pos(p)) > STRAY_M):
 		_reroute()
 	else:
-		_draw(_player_pos(p))
+		_draw(_player_pos(p), p)
 
 
 func _reroute() -> void:
@@ -150,6 +175,7 @@ func _reroute() -> void:
 	# what the loaded lanes reach (gps_reach.gd): a target they do not reach gets the route to the reached point nearest
 	# it (`interim`), so the router never searches toward a place it cannot reach (P2-1068)
 	var reach := Reach.toward(lanes, at, target, mode, heading)
+	last_reach = {"bestM": snappedf(float(reach.bestM), 0.1) if is_finite(float(reach.bestM)) else null, "walked": int(reach.walked), "done": bool(reach.done)}
 	if reach.ok and reach.done and float(reach.bestM) > REACHED_M:
 		route = router.route_to(at, reach.best, mode, heading)
 		route["interim"] = route.ok
@@ -161,7 +187,7 @@ func _reroute() -> void:
 	reroutes += 1
 	reroute_ms = (Time.get_ticks_usec() - t0) / 1000.0
 	_since = 0.0
-	_draw(_player_pos(p))
+	_draw(_player_pos(p), p)
 
 
 static func _player_pos(p: Node3D) -> Vector3:
@@ -190,18 +216,22 @@ func _off_route(at: Vector3) -> float:
 
 
 ## The ribbon stand-in: one chevron (two quads in a V pointing along the route) every STEP_M.
-func _draw(at: Vector3) -> void:
+func _draw(at: Vector3, p: Node3D = null) -> void:
 	var pts: PackedVector3Array = route.get("points", PackedVector3Array())
 	ribbon = PackedVector3Array()
+	ribbon_dirs = PackedVector3Array()
 	if pts.size() < 2:
 		_ribbon.mesh = null
 		return
 	_off_route(at)
+	var in_vehicle := p != null and mode != "foot"
+	ribbon_scale = VEHICLE_SCALE if in_vehicle else Vector2.ONE
+	start_m = _start_past(p, pts) if in_vehicle else AHEAD_M
 	var base := WAYPOINT_COLOR if kind == "waypoint" else COLOR
 	var verts := PackedVector3Array()
 	var cols := PackedColorArray()
 	var run := 0.0
-	var next_d := _along + AHEAD_M
+	var next_d := _along + start_m
 	var end_d := _along + RANGE_M
 	for i in pts.size() - 1:
 		var seg := pts[i].distance_to(pts[i + 1])
@@ -210,9 +240,12 @@ func _draw(at: Vector3) -> void:
 		var dir := (pts[i + 1] - pts[i]) / seg
 		while next_d <= run + seg and next_d <= end_d:
 			var q := pts[i].lerp(pts[i + 1], (next_d - run) / seg)
-			var fade := clampf((next_d - _along - AHEAD_M + 4.0) / 12.0, 0.0, 1.0) * clampf((end_d - next_d) / 60.0, 0.0, 1.0)
-			_chevron(verts, cols, q + Vector3.UP * LIFT_M, dir, Color(base, 0.92 * fade))
+			# on foot it fades in from AHEAD_M; in a vehicle the first chevron past the auto is already strong
+			var near_fade := clampf((next_d - _along - start_m + 4.0) / 12.0, 0.0, 1.0) if not in_vehicle else clampf(0.6 + (next_d - _along - start_m) / 15.0, 0.0, 1.0)
+			var fade := near_fade * clampf((end_d - next_d) / 60.0, 0.0, 1.0)
+			_chevron(verts, cols, q + Vector3.UP * LIFT_M, dir, Color(base, 0.92 * fade), ribbon_scale)
 			ribbon.append(q)
+			ribbon_dirs.append(dir)
 			next_d += STEP_M
 		run += seg
 		if next_d > end_d:
@@ -230,13 +263,52 @@ func _draw(at: Vector3) -> void:
 	_ribbon.mesh = mesh
 
 
-static func _chevron(verts: PackedVector3Array, cols: PackedColorArray, c: Vector3, dir: Vector3, col: Color) -> void:
+## The first distance ahead (m, from AHEAD_M to START_MAX_M) where a chevron is clear of the player's vehicle on screen
+## at the camera in use, plus what the vehicle covers before the next draw (CHECK_S at its speed, and 20 percent).
+## START_MAX_M (past a short route's end, so none is drawn) when the vehicle hides every point of the rest of the route.
+func _start_past(p: Node3D, pts: PackedVector3Array) -> float:
+	var cam := get_viewport().get_camera_3d() if is_inside_tree() else null
+	if cam == null or p == null:
+		return AHEAD_M
+	if p.get_instance_id() != _box_id:
+		_box_id = p.get_instance_id()
+		_box = RouteView.body_box(p)
+	var body := RouteView.body_screen(cam, p, _box)
+	if not bool(body.ok):
+		return AHEAD_M
+	var lead := absf(float(p.get("speed")) if "speed" in p else 0.0) * CHECK_S * 1.2
+	var d := AHEAD_M
+	while d < START_MAX_M:
+		var q: Dictionary = _at_along(pts, _along + d)
+		if q.is_empty():
+			return START_MAX_M  # the vehicle hides the whole rest of the route: no chevrons; the marker and the pin lead
+		var item := RouteView.screen_box(cam, RouteView.chevron_points(q.at + Vector3.UP * LIFT_M, q.dir, VEHICLE_SCALE))
+		if not RouteView.behind(item, body, START_PAD_PX):
+			return minf(START_MAX_M, d + lead)
+		d += 1.0 if d < 30.0 else 2.0
+	return START_MAX_M
+
+
+## The point and direction `d` metres along the route line, or {} past its end.
+static func _at_along(pts: PackedVector3Array, d: float) -> Dictionary:
+	var run := 0.0
+	for i in pts.size() - 1:
+		var seg := pts[i].distance_to(pts[i + 1])
+		if seg < 1e-4:
+			continue
+		if run + seg >= d:
+			return {"at": pts[i].lerp(pts[i + 1], clampf((d - run) / seg, 0.0, 1.0)), "dir": (pts[i + 1] - pts[i]) / seg}
+		run += seg
+	return {}
+
+
+static func _chevron(verts: PackedVector3Array, cols: PackedColorArray, c: Vector3, dir: Vector3, col: Color, scale := Vector2.ONE) -> void:
 	var f := Vector3(dir.x, 0.0, dir.z).normalized()
 	var r := Vector3(-f.z, 0.0, f.x)
 	var rise := Vector3(0.0, dir.y, 0.0)
-	var half_w := 1.05
-	var back := 1.25
-	var thick := 0.6
+	var half_w := 1.05 * scale.x
+	var back := 1.25 * scale.y
+	var thick := 0.6 * scale.y
 	# the two arms of the V: tip at c, ends back and to each side, each arm `thick` long along the route
 	for side: float in [-1.0, 1.0]:
 		var tip := c

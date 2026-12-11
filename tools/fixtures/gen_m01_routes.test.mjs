@@ -50,6 +50,15 @@ describe('M01 route fixture', () => {
   it('no line loops back past itself (the projection of S.drive would jump)', () => {
     for (const k of ['gali', 'main', 'leg3']) expect([k, selfNear(rec[k].points)]).toEqual([k, 0]);
   });
+  it('P2-1149: the Pahadi drop is in the kerb lane (the auto stops within 1.5 m of the kerb) and leg 3 ends there', () => {
+    const k = rec.places.pahadi.kerbLine;
+    expect(k).not.toBeNull();
+    // the lane centre to the kerb face, less half an auto (0.7 m), is the gap at the kerb
+    expect(k.offM - 0.7).toBeLessThan(1.5);
+    expect(k.offM).toBeGreaterThan(1.0);
+    const end = rec.leg3.points[rec.leg3.points.length - 1];
+    expect(Math.hypot(end[0] - rec.places.pahadi.lane[0], end[2] - rec.places.pahadi.lane[2])).toBeLessThan(0.5);
+  });
   it('the gali leg is under 3 km and leg 3 under 3 km (5 min legs at town speed)', () => {
     expect(rec.gali.lengthM).toBeLessThan(3000);
     expect(rec.leg3.lengthM).toBeLessThan(3000);

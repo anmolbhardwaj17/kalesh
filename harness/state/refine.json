@@ -586,7 +586,12 @@
       "where": "mission_runner.gd marker",
       "what": "grey translucent column is a placeholder world marker; Saved note shows the raw reason mission crs0",
       "from": "P2-1065",
-      "state": "open"
+      "state": "closed",
+      "closed": {
+        "at": "2026-12-11T06:12:41.987Z",
+        "by": "P2-1149",
+        "note": "fixed and shown in M01/M02 milestones and gp_mission_frame"
+      }
     },
     {
       "id": "R-048",
@@ -610,7 +615,12 @@
       "where": "golden street",
       "what": "at the chase camera the ribbon's near chevrons hide behind the auto and the marker column barely reads",
       "from": "P2-1066",
-      "state": "open"
+      "state": "closed",
+      "closed": {
+        "at": "2026-12-11T06:12:45.041Z",
+        "by": "P2-1149",
+        "note": "fixed and shown in M01/M02 milestones and gp_mission_frame"
+      }
     },
     {
       "id": "R-050",
@@ -1633,7 +1643,12 @@
       "where": "CHS0 at CP",
       "what": "dark car capped at 35 km/h, margin small (57.6 of 60 s); M02 should tune the cap",
       "from": "P2-1075",
-      "state": "open"
+      "state": "closed",
+      "closed": {
+        "at": "2026-12-11T06:12:48.213Z",
+        "by": "P2-1149",
+        "note": "fixed and shown in M01/M02 milestones and gp_mission_frame"
+      }
     },
     {
       "id": "R-129",
@@ -1818,7 +1833,12 @@
       "where": "Pahadi drop",
       "what": "drop point on Janpath lane centre, the nervous man gets out mid-road",
       "from": "P2-1076",
-      "state": "open"
+      "state": "closed",
+      "closed": {
+        "at": "2026-12-11T06:12:38.902Z",
+        "by": "P2-1149",
+        "note": "fixed and shown in M01/M02 milestones and gp_mission_frame"
+      }
     },
     {
       "id": "R-144",
@@ -2559,7 +2579,12 @@
       "where": "M02.js",
       "what": "the M02_chase rear shot is never taken (the dark car never comes within 45 m in sight after 30 m driven)",
       "from": "P2-1077",
-      "state": "open"
+      "state": "closed",
+      "closed": {
+        "at": "2026-12-11T06:12:51.403Z",
+        "by": "P2-1149",
+        "note": "fixed and shown in M01/M02 milestones and gp_mission_frame"
+      }
     },
     {
       "id": "R-202",
@@ -2871,6 +2896,114 @@
       "where": "old row",
       "what": "old code fence now also draws with the screen shader at 0.55 cover",
       "from": "P2-867",
+      "state": "open"
+    },
+    {
+      "id": "R-228",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "world/lanes",
+      "class": "",
+      "sev": "car",
+      "where": "CP east (1286, -1241)",
+      "what": "car lanes dead-end about 590 m short of ITO, so COP1 ends there (gp_flee_cop1)",
+      "from": "P2-1143",
+      "state": "open"
+    },
+    {
+      "id": "R-229",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "world/props",
+      "class": "",
+      "sev": "car",
+      "where": "(232, -1754)",
+      "what": "trees stand in the carriageway and stop every car",
+      "from": "P2-1143",
+      "state": "open"
+    },
+    {
+      "id": "R-230",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "hud",
+      "class": "",
+      "sev": "10m",
+      "where": "COP1",
+      "what": "no marker on the stolen car; at 112 m it is hard to pick out",
+      "from": "P2-1143",
+      "state": "open"
+    },
+    {
+      "id": "R-231",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "missions/chaser",
+      "class": "",
+      "sev": "perf",
+      "where": "flee",
+      "what": "route plus reach walk spikes to 25 ms every 4 s at load 10; p95 frame 17 to 20 ms on gp_flee_lost",
+      "from": "P2-1143",
+      "state": "open"
+    },
+    {
+      "id": "R-232",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "traffic",
+      "class": "",
+      "sev": "check",
+      "where": "space ring a.hold_u and hold_at (traffic_space_ring.gd)",
+      "what": "route metres kept on the ring record (a.hold_u, hold_at) go stale after Space.release restarts a body's route metres; read them with based like traffic_shift.gd x_of, with a made test",
+      "from": "P2-1155",
+      "state": "open"
+    },
+    {
+      "id": "R-233",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "verify",
+      "class": "",
+      "sev": "check",
+      "where": "traffic_ring_frame_space shot b",
+      "what": "the frame scenario's shot b camera sits inside a vehicle shell, so the shot shows the inside of a body, not the junction",
+      "from": "P2-1155",
+      "state": "open"
+    },
+    {
+      "id": "R-234",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "gps",
+      "class": "",
+      "sev": "10m",
+      "where": "chase camera",
+      "what": "the first chevrons past the auto are 2 to 5 px tall at the roof line; the marker and pin carry the way",
+      "from": "P2-1149",
+      "state": "open"
+    },
+    {
+      "id": "R-235",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "world/lanes",
+      "class": "",
+      "sev": "check",
+      "where": "cp_auto_stand",
+      "what": "GPS reach from s4032.3:1 ends after 39 pieces, so M02 gets an interim 7.5 m route with no ribbon (M02_goal)",
+      "from": "P2-1149",
+      "state": "open"
+    },
+    {
+      "id": "R-236",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "hud",
+      "class": "",
+      "sev": "10m",
+      "where": "PSG0 seated",
+      "what": "the goal line still says Pick up one beat after boarding",
+      "from": "P2-1149",
       "state": "open"
     }
   ],

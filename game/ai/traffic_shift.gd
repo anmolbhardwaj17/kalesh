@@ -39,7 +39,9 @@ const PULL_SPARE_M := 0.5
 var sp: RefCounted
 var lanes: RefCounted
 ## owner -> {old (its route before), d (old route metres less new), u0, cv (curve: c0, cb, cl, cm), leave (new route
-## metres where its box is out of the old lane's corridor), tf, tr (front and rear of what it holds of the old lane)}.
+## metres where its box is out of the old lane's corridor), tf, tr (front and rear of what it holds of the old lane),
+## based0 (the record's `based` when it began: Space.release takes the pieces behind off the route and its metres
+## start again, so x_of reads the curve's metres as b.u plus what was taken off since)}.
 var changes := {}
 ## Counts: asks, grants, refused, done (curves ended), cut (claims of bodies behind cut back), and the time asks took.
 var stats := {"asks": 0, "grants": 0, "refused": 0, "done": 0, "cut": 0, "ask_us": 0}
@@ -153,7 +155,7 @@ func _ask(owner: Variant, to_pid: String, bias: float) -> Dictionary:
 		sp._add(owner, Space.key(str(r[0])), r[1], r[2], Space.BODY)
 	var cv: Dictionary = pl.cv
 	changes[owner] = {"old": old, "d": u - float(pl.u), "u0": float(pl.u), "cv": cv, "leave": float(pl.x_leave),
-		"tf": u + float(pl.x_leave) + float(b.hl) + Space.E_M, "tr": old_rear, "wide": wide}
+		"tf": u + float(pl.x_leave) + float(b.hl) + Space.E_M, "tr": old_rear, "wide": wide, "based0": float(b.get("based", 0.0))}
 	b["lat"] = float(cv.c0)
 	b["yaw"] = 0.0
 	b["cband"] = Vector2(minf(-r_new, -sh - r_old), maxf(r_new, -sh + r_old))
@@ -250,7 +252,9 @@ func step(owner: Variant) -> float:
 		b.erase("cband")
 		return -1.0
 	var cv: Dictionary = ch.cv
-	var x := float(b.u) - float(ch.u0)
+	# (P2-1155) the metres since the curve began, across a release that took pieces off the route (CP: a two-wheeler's
+	# change never ended, its lat stood 3.24 m off its line and it held the old lane's junction path 30 s, 200 m behind)
+	var x := x_of(owner)
 	var ly := lat_yaw(cv, x)
 	b["lat"] = ly.x
 	b["yaw"] = ly.y
@@ -259,7 +263,7 @@ func step(owner: Variant) -> float:
 		if not (b.route as PackedStringArray).has(pid):
 			sp._remove(owner, Space.key(pid), [Space.BODY, Space.CLAIM])
 	if x < float(ch.leave) - 1e-6:
-		var rear := maxf(float(ch.tr), float(b.u) + float(ch.d) - float(b.hl) - Space.E_M)
+		var rear := maxf(float(ch.tr), float(ch.u0) + x + float(ch.d) - float(b.hl) - Space.E_M)
 		ch.tr = rear
 		for r: Array in sp.route_spans(old, rear, float(ch.tf)):
 			sp._add(owner, Space.key(str(r[0])), r[1], r[2], Space.BODY)
@@ -274,6 +278,16 @@ func step(owner: Variant) -> float:
 		stats.done += 1
 		return 1.0
 	return clampf(x / float(cv.cl), 0.0, 1.0)
+
+
+## (P2-1155) The metres body `owner` has driven since its change began (its curve's x), whatever the ledger took off
+## the front of its route since (Space.release, `based`). 0 when it is not changing.
+func x_of(owner: Variant) -> float:
+	var ch: Dictionary = changes.get(owner, {})
+	var b: Dictionary = sp.bodies.get(owner, {})
+	if ch.is_empty() or b.is_empty():
+		return 0.0
+	return float(b.u) + float(b.get("based", 0.0)) - float(ch.get("based0", 0.0)) - float(ch.u0)
 
 
 ## The lat (left of the new line) and yaw (radians, left) of a curve cv after x metres driven: Vector2(lat, yaw).

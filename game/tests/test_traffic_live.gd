@@ -417,3 +417,44 @@ class _Lanes extends RefCounted:
 
 	func piece(id: String) -> Dictionary:
 		return by.get(id, {})
+
+
+## (P2-1155) On the space ledger the ring takes a junction path only when next_of would leave it: a made lane L0 into
+## path J into lane G, then G1, G2, G3. (a) G3 leads on (its next not loaded) but G's conflict table is not built (no
+## `cfb`): next_of after L0 is "" (the route ends on L0, the body drives on and extends once G is built), never J. (b)
+## all built: J. (c) G3 ends (next []): from L0 the look (_goes_on, DEPTH 4 from J) reaches G3 at its last level and
+## passes J, but next_of after J (DEPTH 4 from G) finds the dead end and returns "": the route would end on J, its
+## request "exit", a stop with no blocker (the frame f:jf4853.13:0, t 39.4); so after L0 it is "". Pure: a stand-in
+## traffic node with the fields next_of reads.
+func test_a_path_is_taken_only_with_its_way_on_built() -> void:
+	var out := []
+	for dead: bool in [false, true]:
+		var lanes: RefCounted = LanesSys.new()
+		var made: Array[Dictionary] = []
+		var o := WW_O + Vector3(400 + (200 if dead else 0), 0, 0)
+		var rows := [["L0", "lane", 0.0, 40.0, ["J"]], ["J", "path", 40.0, 50.0, ["G"]], ["G", "lane", 50.0, 70.0, ["G1"]],
+			["G1", "lane", 70.0, 90.0, ["G2"]], ["G2", "lane", 90.0, 110.0, ["G3"]], ["G3", "lane", 110.0, 130.0, [] if dead else ["Gx"]]]
+		for w: Array in rows:
+			var pts := PackedVector3Array([o + Vector3(0, 0, -float(w[2])), o + Vector3(0, 0, -float(w[3]))])
+			made.append({"id": w[0], "of": "", "kind": w[1], "cls": "service", "layer": 0, "width": 3.5, "next": w[4], "back": [],
+				"modes": LanesSys.ALL_MODES, "private": false, "tile": Vector2i.ZERO, "pts": pts, "length": float(w[3]) - float(w[2]), "cells": LanesSys._cells_of(pts)})
+		lanes.attach({}, {"pieces": made, "on": false})
+		var gs := GDScript.new()
+		gs.source_code = "extends Node\nvar lanes: RefCounted\nvar sring := true\nvar bodies := []\nvar rng := RandomNumberGenerator.new()\n"
+		gs.reload()
+		var fake: Node = Node.new()
+		fake.set_script(gs)
+		fake.set("lanes", lanes)
+		var a := {"mode": "car"}
+		for id: String in ["L0", "J", "G1", "G2", "G3"]:
+			(lanes.piece(id) as Dictionary)["cfb"] = true
+		var unbuilt := Live.next_of(fake, a, lanes.piece("L0"))
+		(lanes.piece("G") as Dictionary)["cfb"] = true
+		var built := Live.next_of(fake, a, lanes.piece("L0"))
+		var after_j := Live.next_of(fake, a, lanes.piece("J"))
+		fake.free()
+		out.append([unbuilt, built, after_j])
+		print("    %s: next_of after L0 with G not built '%s', built '%s'; after J '%s'" % ["G3 a dead end" if dead else "G3 leads on", unbuilt, built, after_j])
+	t.ok(out[0][0] == "", "(a) with G's table not built the ring does not take the path J (next '%s')" % out[0][0])
+	t.ok(out[0][1] == "J" and out[0][2] == "G", "(b) with G built it takes J, and G after it ('%s', '%s')" % [out[0][1], out[0][2]])
+	t.ok(out[1][2] == "" and out[1][1] == "", "(c) G3 a dead end: nothing after J ('%s'), so the ring does not take J after L0 ('%s')" % [out[1][2], out[1][1]])

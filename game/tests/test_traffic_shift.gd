@@ -89,7 +89,7 @@ func _tick(S: RefCounted, cast: Array, n: int, now: float) -> void:
 			du = 0.0
 		a.v = du / DT
 		S.speed(a.id, a.v, a.dec)
-		if on and du <= 1e-6 and float(b.u) - float(S.changes[a.id].u0) > 0.2:
+		if on and du <= 1e-6 and float(S.x_of(a.id)) > 0.2:
 			a.stops = int(a.stops) + 1
 		sp.release(a.id)
 		if on and S.step(a.id) >= 1.0:
@@ -383,3 +383,67 @@ func test_one_lane_queue_names_the_parked_car() -> void:
 	var us := float(Time.get_ticks_usec() - t0) / float(n)
 	print("    cost: one enter, ask and leave %.1f us (asks alone %.1f us, %d of %d granted) among 20 bodies (load %s)" % [us, float(S4.stats.ask_us) / float(S4.stats.asks), granted, n, ConfTest._load()])
 	t.ok(float(S4.stats.ask_us) / float(S4.stats.asks) < 1000.0, "one ask costs under 1 ms (%.1f us, load %s)" % [float(S4.stats.ask_us) / float(S4.stats.asks), ConfTest._load()])
+
+
+## (P2-1155) A lane change across pieces the ledger takes off the route behind (Space.release starts the route metres
+## again at the new first piece, `based`): two lanes made of 6 m pieces, a car changes from one to the other at 8 m/s.
+## The change ends within DUE_S (its curve read from the metres driven, not from route metres that start again), its
+## lat ends on the new line, its bound is the lane's again, and it holds nothing of the old lane after (the CP soak of
+## P2-1155: a two-wheeler's change never ended, its lat stood 3.24 m off its line and it held the old lane's junction
+## path 30 s while it drove 200 m on).
+func test_a_change_ends_across_released_pieces() -> void:
+	var o := O + Vector3(1500, 0, 0)
+	var list := []
+	var n := 60
+	for i in n:
+		for side: Array in [["A", 0.0], ["B", -3.5]]:
+			var id := "s9006.%d:%d" % [1 if side[0] == "A" else 2, i]
+			var nx := ["s9006.%d:%d" % [1 if side[0] == "A" else 2, i + 1]] if i < n - 1 else []
+			var bk := ["s9006.%d:%d" % [1 if side[0] == "A" else 2, i - 1]] if i > 0 else []
+			list.append([id, "lane", SpaceTest._line(o, Vector3(float(side[1]), 0, -6.0 * i), Vector3(float(side[1]), 0, -6.0 * (i + 1)), 1), nx, bk])
+	var lanes: RefCounted = SpaceTest.new()._made(list)
+	Conf.build(lanes, ConfTest._all(lanes))
+	var S: RefCounted = Shift.new(Space.new(lanes))
+	var sp: RefCounted = S.sp
+	var route := PackedStringArray()
+	for i in range(0, 12):
+		route.append("s9006.1:%d" % i)
+	t.ok(bool(sp.enter(1, route, 40.0, 2.2, 0.9).ok), "a car put down on lane 1 at 40 m")
+	S.speed(1, 8.0, 5.0)
+	sp.reach_most(1, 40.0 + 2.2 + Space.E_M + 12.0)
+	var r: Dictionary = S.ask(1, "s9006.2:6", 0.0)
+	t.ok(bool(r.get("ok", false)), "its change to lane 2 is granted (%s)" % [r])
+	var now := 0.0
+	var done := INF
+	var based_on := 0.0
+	var lat_max := 0.0
+	while now < DUE_S and S.changing(1):
+		now += DT
+		var b: Dictionary = sp.bodies[1]
+		var rt: PackedStringArray = b.route
+		var last: Dictionary = lanes.piece(rt[rt.size() - 1])
+		var off: PackedFloat32Array = b.off
+		if off[rt.size()] - float(b.u) < 40.0 and not (last.next as Array).is_empty():
+			sp.extend_route(1, PackedStringArray([str(last.next[0])]))
+		sp.reach_most(1, float(b.u) + 2.2 + Space.E_M + 8.0 * 8.0 / 10.0 + Shift.GAP_M)
+		var free := maxf(0.0, float(b.front) - (float(b.u) + 2.2 + Space.E_M))
+		sp.move(1, minf(8.0 * DT, free))
+		sp.release(1)
+		if S.changing(1):
+			based_on = float(b.get("based", 0.0))
+		if S.step(1) >= 1.0:
+			done = now
+		lat_max = maxf(lat_max, absf(float(b.get("lat", 0.0))))
+		sp.slide(1, float(b.get("lat", 0.0)))
+	var b1: Dictionary = sp.bodies[1]
+	var old := 0
+	for i in n:
+		for s_: Array in sp.on("s9006.1:%d" % i):
+			if Space.same(s_[2], 1):
+				old += 1
+	print("    the change ended at %.2f s, %.1f m of route taken off behind while it ran, lat %.2f at most then %.2f, bound %s, old lane spans %d" % [
+		done, based_on, lat_max, float(b1.get("lat", 0.0)), sp.bound(1), old])
+	t.ok(based_on > 0.0, "the ledger took pieces off the route behind while the change ran (%.1f m)" % based_on)
+	t.ok(done < DUE_S and not S.changing(1), "the change ends within %.0f s (%.2f s)" % [DUE_S, done])
+	t.ok(absf(float(b1.get("lat", 0.0))) < 1e-3 and not b1.has("cband") and old == 0, "its lat is back on the new line (%.3f), its bound is the lane's, and it holds nothing of the old lane (%d spans)" % [float(b1.get("lat", 0.0)), old])
+	t.ok(sp.violations().is_empty(), "L, C and B hold (%s)" % [sp.violations().slice(0, 2)])
