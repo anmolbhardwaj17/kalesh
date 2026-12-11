@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-11T11:30:29.624Z",
+  "updated": "2026-12-11T11:30:33.042Z",
   "phases": [
     {
       "id": "P0",
@@ -41818,7 +41818,9 @@
       "accept": [
         "Beat shots M03_call, M03_pursuit on an ITO flyover, M03_barricade at a real junction of the lane model, M03_standoff, M03_takedown and M03_clue are read",
         "Input-only scenarios route_m03_over_flyover and route_m03_under_flyover each complete the pursuit leg to the barricade; the completion card (shot M03_done) shows the case reward, the pursuit time next to the best so far and the clue, and the play script finds them in state().progress",
-        "Scenario m03_fail_retry raises each fail (suspect away, civilian killed, patrol car wrecked) with the reason in words (shot M03_fail) and returns control at the last checkpoint in under 3 s of sim"
+        "Scenario m03_fail_retry raises each fail (suspect away, civilian killed, patrol car wrecked) with the reason in words (shot M03_fail) and returns control at the last checkpoint in under 3 s of sim",
+        "The mission matches its milestones.json entry beat by beat, `verify --milestone <ID>` passes, the shots pass the rubric, and `task.mjs milestone <ID> playable` is run",
+        "Fun 1, clear goal: state().mission.goal is set and the objective marker is on screen within 5 s of sim time (play script asserts it; shot <ID>_goal)"
       ],
       "deps": [
         "P2-1158",
