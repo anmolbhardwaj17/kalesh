@@ -2460,7 +2460,12 @@
       "where": "compass",
       "what": "letters barely legible at 10 m",
       "from": "P2-1125",
-      "state": "open"
+      "state": "closed",
+      "closed": {
+        "at": "2026-12-11T02:43:48.927Z",
+        "by": "P2-1142",
+        "note": "contrast test over six grounds passes; sheets read"
+      }
     },
     {
       "id": "R-195",

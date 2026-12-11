@@ -2,7 +2,7 @@
 
 Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows: 220 (open 191, closed 29). Open by sev: car 27, 10m 53, 3m 24, perf 19, check 68.
+Rows: 220 (open 190, closed 30). Open by sev: car 27, 10m 52, 3m 24, perf 19, check 68.
 
 ## How to use it
 
@@ -19,7 +19,7 @@ None: no system has 2 open rows of one class.
 
 ## Open rows by system
 
-- hud: 40 (10m 25, 3m 7, check 8)
+- hud: 39 (10m 24, 3m 7, check 8)
 - traffic: 39 (car 5, 10m 2, 3m 1, perf 8, check 23)
 - missions: 15 (car 2, 10m 6, 3m 1, check 6)
 - map screen: 8 (10m 6, check 2)
@@ -76,7 +76,7 @@ None: no system has 2 open rows of one class.
 - world/ai: 1 (check 1)
 - Yamuna: 1 (10m 1)
 
-## Open rows (191)
+## Open rows (190)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
@@ -246,7 +246,6 @@ None: no system has 2 open rows of one class.
 | R-191 | 12-10 | self | hud | - | 10m | M01 goal caption | the caption sits low over busy ground texture | P2-1125 |
 | R-192 | 12-10 | self | hud | - | 3m | world prompt | the prompt ring sits over the busy auto canopy | P2-1125 |
 | R-193 | 12-10 | self | hud | - | 10m | minimap | distance label tiny; goal marker missing in the pahadi beat | P2-1125 |
-| R-194 | 12-10 | self | hud | - | 10m | compass | letters barely legible at 10 m | P2-1125 |
 | R-195 | 12-10 | self | hud | - | check | top right corner | the wanted and weapon corner is not shown in any M01 beat, so its M01 layout is unproven | P2-1125 |
 | R-197 | 12-10 | self | traffic | - | check | space ring go() | a refused move reads speed 0 but its wait stays 0 when want is over 0.05, so the wait graph would not list it (refusals are 0 today) | P2-1137 |
 | R-198 | 12-10 | self | traffic | - | check | game/tests/test_traffic_junction.gd | file is 659 lines, over the 600 line module size warning | P2-1137 |
@@ -272,7 +271,7 @@ None: no system has 2 open rows of one class.
 | R-219 | 12-11 | self | hud | - | 3m | ammo numerals | slightly chunkier and brighter than the reference stencil numbers | P2-1142 |
 | R-220 | 12-11 | self | hud | - | 3m | minimap night | a bit darker and less violet than the reference | P2-1142 |
 
-## Closed rows (29)
+## Closed rows (30)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From | Closed |
 |---|---|---|---|---|---|---|---|---|---|
@@ -303,6 +302,7 @@ None: no system has 2 open rows of one class.
 | R-173 | 12-10 | self | hud | - | car | top right | the money still draws on the old grey panel beside the panel-free stars | P2-1122 | 12-10 by P2-1124: fixed in the text group rework |
 | R-174 | 12-10 | self | hud | - | 10m | top right | large gap between the chips and the money (the empty reserved weapon slot) | P2-1122 | 12-10 by P2-1123: each top right group takes room only as far as it shows; money ends at 203 px with no weapon |
 | R-189 | 12-10 | self | hud | - | 10m | M01 station caption | the caption caught mid fade still reads light over sunlit asphalt even with the day halo | P2-1125 | 12-11 by P2-1142: contrast test over six grounds passes; sheets read |
+| R-194 | 12-10 | self | hud | - | 10m | compass | letters barely legible at 10 m | P2-1125 | 12-11 by P2-1142: contrast test over six grounds passes; sheets read |
 | R-196 | 12-10 | self | hud | - | 10m | saved note | SAVED / MISSION DONE tiny and low contrast by day | P2-1125 | 12-11 by P2-1142: contrast test over six grounds passes; sheets read |
 | R-199 | 12-11 | self | missions | - | check | gp_slice_m01_m02 | the slice scenario (new game, M01, quit, continue, M02) is not built: the harness has no quit and continue path; M02 starts from save fixture m01 | P2-1077 | 12-11 by P2-1141: relaunch step and gp_slice_m01_m02 built and passing |
 
