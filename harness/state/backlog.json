@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-11T15:03:55.976Z",
+  "updated": "2026-12-11T15:03:59.661Z",
   "phases": [
     {
       "id": "P0",
@@ -21663,7 +21663,7 @@
     },
     {
       "id": "P2-500",
-      "phase": "P2X",
+      "phase": "P2",
       "title": "Release: the ready folder, the notice, the owner's words kept as a case",
       "desc": "Film lane task (lane reel, worktree .worktrees/reel). Parked in P2X until the owner OKs harness/design/VIDEO_ENGINE_PLAN.md; read that plan first, section 'The workflow, from idea to your phone'. Replan RP-199 (this ticket was rewritten; its id is kept because rule rows of harness/data/rules.json or later tickets point at it). Pillar: 3 The city opens up (the pieces show the real city rebuilt). `cutroom release <piece>` requires a preflight pass and a critic pass, both newer than the render; renders without the DRAFT stamp; writes the three-line report (what it is, what the checks found, the weakest moment) and puts the delivery files in the ready folder (Kalesh: harness/reports/film/<id>/ready/). A piece missing any stage output is a machinery test and is refused. The Kalesh side in harness/bin/film.mjs adds a Needs-you notice that links the folder (node harness/bin/notice.mjs), keeps drafts off the dashboard live strip, and has `film.mjs verdict <piece> \"<the owner words>\"`: it records his words verbatim (task.mjs inbox-add), adds the piece to harness/film/calibration/ as a pass or fail case, and lists the lines of harness/design/REELS.md to replace. The first five pieces need the owner yes, recorded verbatim (owner decision 15). No piece reaches the owner before the preflight and the critic pass. Point the reel_owner line of harness/data/accept_templates.json at this task. Files: the film lane edits only cutroom/, harness/film/, game/cine, game/data/cine, game/debug/reel_*.gd and the crew agent files; shared files (project.godot, scenarios.json, GAME_HOOKS.md, ARCHITECTURE.md, READ_MAP.md, package.json, the merge check area list) take small appends only; it never edits game/world, game/render, game/ai, game/vehicles, game/missions, game/ui or game/core/save.gd.",
       "accept": [
