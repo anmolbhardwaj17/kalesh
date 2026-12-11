@@ -27,6 +27,9 @@
 ##                    contactTick (combat.json), animTick (the striker's action slot tick), health, t, tick), tick, stepUs}
 ##   player {shake}   the camera shake setting for this run (true, false, or null: the profile's setting)
 ##   despawn {id}     takes a dummy away (every dummy without id)
+## P2-1163, the enemy fighters (combat/fighter_pool.gd): spawn with kind thug, officer or suspect, and fighters, pilot,
+## watch, where and reset are answered by game/debug/fighter_probe.gd (documented there); info adds `fighters` (the
+## pool's numbers) and despawn without id takes every fighter away too.
 extends Node
 
 const Moves := preload("res://combat/combat_moves.gd")
@@ -39,12 +42,14 @@ const VICTIM_M := 1.25
 const PLANT_TOL := 0.025
 const VICTIM := "CombatVictim"
 const Dummy := preload("res://combat/training_dummy.gd")
+const FighterProbe := preload("res://debug/fighter_probe.gd")
 ## Ticks the feet are still read after a move hands back to the guard (its cross fade).
 const TAIL := 8
 
 var _rec := {}
 var _rules := {}
 var _dummies := {}
+var _fighters: Node = null
 
 
 func hook(_method: String, a: Array) -> Dictionary:
@@ -64,6 +69,8 @@ func hook(_method: String, a: Array) -> Dictionary:
 			for l: String in LEADS:
 				var lib := Actions.library(l)
 				out.sets[l] = lib.get_meta("moves", {}) if lib != null else {}
+			var pool: Node = get_tree().get_first_node_in_group("fighter_pool")
+			out["fighters"] = pool.info() if pool != null else {}
 			return {"ok": true, "result": out}
 		"result":
 			return {"ok": true, "result": _rec}
@@ -75,7 +82,16 @@ func hook(_method: String, a: Array) -> Dictionary:
 			await fp.ticks(2)
 			return {"ok": true, "result": {"cleared": true}}
 		"spawn", "swing", "state", "player", "despawn":
+			if cmd == "spawn" and str(o.get("kind", "dummy")) != "dummy":
+				return await _fighter_probe().hook("spawn", fp, c, o)
+			var pool: Node = get_tree().get_first_node_in_group("fighter_pool")
+			if cmd == "despawn" and pool != null:
+				for id: String in pool.actors.keys():
+					if not o.has("id") or str(o.id) == id:
+						pool.despawn(id)
 			return await _melee(cmd, fp, c, o)
+		"fighters", "pilot", "watch", "where", "reset":
+			return await _fighter_probe().hook(cmd, fp, c, o)
 		"move":
 			var r: Dictionary = await _start(fp, c, o)
 			if r.has("error"):
@@ -85,7 +101,15 @@ func hook(_method: String, a: Array) -> Dictionary:
 					await fp.ticks(1)
 				return {"ok": true, "result": _rec}
 			return {"ok": true, "result": r}
-	return {"ok": false, "error": "combat(cmd): unknown cmd %s (move, result, clear, info, spawn, swing, state, player, despawn)" % cmd}
+	return {"ok": false, "error": "combat(cmd): unknown cmd %s (move, result, clear, info, spawn, swing, state, player, despawn, fighters, pilot, watch, where, reset)" % cmd}
+
+
+func _fighter_probe() -> Node:
+	if _fighters == null:
+		_fighters = FighterProbe.new()
+		_fighters.name = "FighterProbe"
+		add_child(_fighters)
+	return _fighters
 
 
 ## The melee commands of P2-1162 (spawn, swing, state, player, despawn).

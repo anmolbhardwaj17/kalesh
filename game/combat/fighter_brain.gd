@@ -15,7 +15,8 @@
 ## States: idle, alert (the reaction beat before it moves), approach, circle, attack, staggered and down (read from the
 ## core's phases), flee (a civilian's cower is flee standing still: cowering(id)), surrender.
 ## - The attack token pool: at most brain.tokens (2) fighters are in the attack state against one target at once; the
-##   others circle. A free token goes to the asker that has waited longest since its last attack; an attack ends after
+##   others circle. Two tokens on one target are granted at least attackGapS apart (P2-1163), so attacks overlap but
+##   never start together. A free token goes to the asker that has waited longest since its last attack; an attack ends after
 ##   its presses or burst (or attackMaxS), then the fighter rests tokenRestS before it asks again, so turns rotate.
 ## - Melee: approach to the ring (ringM), circle it; with a token, close to attackRangeM, press 1 to 3 attacks and
 ##   strike while the move is active and the target within reachM.
@@ -26,9 +27,14 @@
 ##   arrest.resistS is arrested instead of hit (brain:arrest while the cop holds it in reach; busted is the wanted
 ##   core's count).
 ## - Thug: at or under breakShare of its health it surrenders or flees, once (rolled).
+## - Suspect (P2-1163, kinds.suspect flees): flees its target on sight at the kind's fleeGait, gives up beyond
+##   suspect.loseM, and fights like a thug once cornered: its target within suspect.cornerM for suspect.cornerS, or the
+##   caller's corner(id) (a path that ends). The caller may steer the flight along footpaths (combat/fighter_pool.gd).
 ## - Civilian: never attacks (the attack state is refused for the role). A hit on it, a hit within panicM or a shot
 ##   within hearM makes it flee or cower for a rolled time, then it calms down.
 ## Same seed, same places, same result: every roll comes from `rng`, seeded at _init, in fighter order.
+## The reactions to the core's events are in game/combat/fighter_events.gd (split for size, R-246). In play the combat
+## host strikes at each move's contact tick (strikes false); the tests leave the brain to strike itself.
 ## Events (to `sink`, Callable(type, data), and kept in `events`): brain:state {id, state, from}, brain:token {id,
 ## target, take}, brain:arrest {id, target, hold}.
 extends RefCounted
@@ -36,6 +42,7 @@ extends RefCounted
 const Core := preload("res://combat/combat_core.gd")
 const Rules := preload("res://combat/combat_rules.gd")
 const Aim := preload("res://combat/fighter_aim.gd")
+const Events := preload("res://combat/fighter_events.gd")
 const STATES := ["idle", "alert", "approach", "circle", "attack", "staggered", "down", "flee", "surrender"]
 
 
@@ -69,6 +76,12 @@ class Mind extends RefCounted:
 	## Its circling direction, +1 or -1.
 	var orbit := 1.0
 	var steer := Vector2.ZERO
+	## A suspect still running (kinds.suspect flees), its flight gait, the ticks its target stood within cornerM, and
+	## a corner the caller reported.
+	var flees := false
+	var flee_gait := "run"
+	var corner_ticks := 0
+	var cornered := false
 
 
 var core: Core
@@ -86,10 +99,14 @@ var line_check := Callable()
 var sight := Callable()
 var events: Array[Dictionary] = []
 var sink := Callable()
+## The brain strikes with an active move itself (false: the caller strikes at the move's contact, combat_host.gd).
+var strikes := true
 ## id -> the tick it last swung or fired (a cop arrests only a target that stopped fighting).
 var _aggro := {}
 var _seen := 0
 var _asks: Array[Mind] = []
+## target id -> the tick its last token was granted (P2-1163: attackGapS between two attack starts on one target).
+var _granted := {}
 
 
 func _init(combat: Core, seed_value: int = 0) -> void:
@@ -115,6 +132,8 @@ func add(id: String, kind: String, target: String = "", weapon: String = "") -> 
 	m.target = target
 	m.hostile = target != "" and m.role == "thug"
 	m.orbit = 1.0 if rng.randf() < 0.5 else -1.0
+	m.flees = bool(row.get("flees", false))
+	m.flee_gait = String(row.get("fleeGait", "run"))
 	minds[id] = m
 	core.add_fighter(id, String(row.get("core", "civilian")), m.melee)
 	return m
@@ -144,7 +163,7 @@ func set_wanted(level: int, target: String = "player") -> void:
 # ---- the tick ----------------------------------------------------------------------------------------------------
 
 func tick() -> void:
-	_read_core()
+	Events.read_core(self)
 	_asks.clear()
 	for id: String in minds:
 		_think(minds[id] as Mind)
@@ -201,8 +220,12 @@ func _civilian(m: Mind) -> void:
 func _fighter(m: Mind, f: Core.Fighter) -> void:
 	if m.state == "surrender":
 		return
+	if m.flees:
+		_suspect(m)
+		if m.flees:
+			return
 	if m.state == "flee":
-		m.steer = _away(m.id, _at(m.target)) * _speed("run")
+		m.steer = _away(m.id, _at(m.target)) * _speed(m.flee_gait)
 		return
 	if m.role == "cop":
 		_cop_mode(m)
@@ -227,6 +250,37 @@ func _fighter(m: Mind, f: Core.Fighter) -> void:
 			_keep(m, d)
 			if core.tick_now >= m.rest_until and _may_attack(m, d):
 				_asks.append(m)
+
+
+## A suspect on the run: flee on sight, give up beyond loseM, turn and fight once cornered.
+func _suspect(m: Mind) -> void:
+	var s: Dictionary = data.get("suspect", {})
+	if not m.hostile or core.fighter(m.target) == null or not pos.has(m.target) or not pos.has(m.id):
+		_to(m, "idle")
+		return
+	var d := _dist(m.id, m.target)
+	if m.state != "flee":
+		if d > float(data.get("sightM", 30.0)):
+			return
+		m.corner_ticks = 0
+		_to(m, "flee")
+	if d > float(s.get("loseM", 80.0)):
+		_to(m, "idle")
+		return
+	m.corner_ticks = m.corner_ticks + 1 if d <= float(s.get("cornerM", 1.8)) else 0
+	if m.cornered or m.corner_ticks >= core.ticks(float(s.get("cornerS", 0.8))):
+		m.flees = false
+		m.cornered = false
+		_alert(m)
+		return
+	m.steer = _away(m.id, _at(m.target)) * _speed(m.flee_gait)
+
+
+## The caller's word that a fleeing suspect has nowhere left to run: it turns and fights.
+func corner(id: String) -> void:
+	var m := mind(id)
+	if m != null and m.flees:
+		m.cornered = true
 
 
 ## Cop: hostility from the wanted level (or a hit on it), lathi under pistolAt, the pistol at it or once shot at.
@@ -301,10 +355,13 @@ func _grant() -> void:
 		i += 1
 	_asks.sort_custom(func(a: Mind, b: Mind) -> bool:
 		return a.since < b.since or (a.since == b.since and int(order[a.id]) < int(order[b.id])))
+	var gap := core.ticks(float(data.get("attackGapS", 0.0)))
 	for m in _asks:
 		var held: Array = tokens.get(m.target, [])
-		if held.size() >= int(data.get("tokens", 2)) or m.state == "attack":
+		if held.size() >= int(data.get("tokens", 2)) or m.state == "attack" \
+				or core.tick_now - int(_granted.get(m.target, -1000000)) < gap:
 			continue
+		_granted[m.target] = core.tick_now
 		held.append(m.id)
 		tokens[m.target] = held
 		_emit("brain:token", {"id": m.id, "target": m.target, "take": true})
@@ -371,7 +428,7 @@ func _swing(m: Mind, f: Core.Fighter, t: Core.Fighter, d: float) -> void:
 		if core.press(m.id, "attack", m.target):
 			m.presses_left -= 1
 			_aggro[m.id] = now
-	if f.phase == "active" and d <= float(me.get("reachM", 1.6)):
+	if strikes and f.phase == "active" and d <= float(me.get("reachM", 1.6)):
 		core.strike(m.id, m.target)
 	if (m.presses_left <= 0 and f.phase == "idle") or now >= m.attack_until:
 		_end_attack(m)
@@ -415,70 +472,10 @@ func hit_chance(d: float) -> float:
 	return Aim.hit_chance(data, d)
 
 
-# ---- what happened -----------------------------------------------------------------------------------------------
-
-## Reacts to the core's new events: hits provoke and panic, shots panic and arm the cops whose target fired.
-func _read_core() -> void:
-	while _seen < core.events.size():
-		var ev: Dictionary = core.events[_seen]
-		_seen += 1
-		var d: Dictionary = ev.data
-		match String(ev.type):
-			"combat:move":
-				_aggro[String(d.id)] = core.tick_now
-			"combat:hit":
-				_on_hit(String(d.id), String(d.get("by", "")), String(d.get("source", "")))
-			"combat:shot":
-				var shooter := String(d.id)
-				_aggro[shooter] = core.tick_now
-				if minds.has(shooter) and (minds[shooter] as Mind).role == "cop":
-					continue
-				for id: String in minds:
-					var m := minds[id] as Mind
-					if m.role == "cop" and m.target == shooter and m.hostile and pos.has(id) and pos.has(shooter) \
-							and _dist(id, shooter) <= float(data.get("hearM", 40.0)):
-						m.shot_at = true
-				_panic_near(shooter, float(data.get("hearM", 40.0)))
-
-
-func _on_hit(victim: String, by: String, source: String) -> void:
-	var m := mind(victim)
-	if m != null:
-		var ally := minds.has(by) and (minds[by] as Mind).role == m.role
-		if m.role == "civilian":
-			_panic(m, _at(by), false)
-		elif not ally and by != "":
-			m.provoked = true
-			m.hostile = true
-			m.target = by
-			if m.role == "cop" and source == "pistol":
-				m.shot_at = true
-			if m.state == "idle":
-				_alert(m)
-	_panic_near(victim, float(data.get("panicM", 15.0)))
-
-
-## Civilians within radius of a body flee from it (a fresh scare restarts the flight; a scared one keeps running).
-func _panic_near(at_id: String, radius: float) -> void:
-	if not pos.has(at_id):
-		return
-	for id: String in minds:
-		var m := minds[id] as Mind
-		if m.role == "civilian" and id != at_id and pos.has(id) and (pos[id] as Vector2).distance_to(pos[at_id]) <= radius:
-			_panic(m, pos[at_id], false)
-
+# ---- what happened (game/combat/fighter_events.gd) ---------------------------------------------------------
 
 func _panic(m: Mind, from: Vector2, now_flee: bool) -> void:
-	m.threat = from
-	if m.state == "flee" and not now_flee:
-		m.until = maxi(m.until, core.tick_now + _roll_ticks((data.get("civilian", {}) as Dictionary).get("fleeS", [6.0, 10.0])))
-		return
-	if now_flee:
-		m.cower = false
-		m.until = core.tick_now + _roll_ticks((data.get("civilian", {}) as Dictionary).get("fleeS", [6.0, 10.0]))
-		_to(m, "flee")
-	elif m.state != "alert":
-		_alert(m)
+	Events.panic(self, m, from, now_flee)
 
 
 # ---- state -------------------------------------------------------------------------------------------------------
@@ -500,7 +497,7 @@ func state(id: String) -> Dictionary:
 	if m == null:
 		return {}
 	return {"id": id, "kind": m.kind, "state": m.state, "target": m.target, "hostile": m.hostile, "ranged": m.ranged,
-		"weapon": core.fighter(id).weapon, "cower": m.cower, "arresting": m.arresting, "steer": m.steer}
+		"weapon": core.fighter(id).weapon, "cower": m.cower, "arresting": m.arresting, "steer": m.steer, "flees": m.flees}
 
 
 func steer(id: String) -> Vector2:

@@ -9,6 +9,9 @@
 ## when that stands within reach (player.reachM) and the arc (player.arcDeg) in front, else at the nearest fighter
 ## there. The hit goes to both controllers (on_hit) with the hit tick and the contact tick, and is kept in `hits`.
 ## Events of the core go to GameEvents (combat:*) and to every controller (on_event).
+## P2-1163: thinkers (the enemy fighters' pool, combat/fighter_pool.gd: think(dt)) run after the core's tick and before
+## the strikes; a controller with only_target true strikes its own target or nothing (an enemy never hits an ally that
+## stands in its arc); attach() joins a body whose core fighter exists already (the brain added it).
 ## In the group "combat_host"; of(tree, parent) finds it or makes it under parent.
 extends Node
 
@@ -30,6 +33,8 @@ var move_start := {}
 var hits: Array[Dictionary] = []
 ## The world frame of the streamed city (null on the course).
 var frame: RefCounted = null
+## Nodes with think(dt), run each step after the core's tick (P2-1163).
+var thinkers: Array[Node] = []
 var step_us := 0
 var _connected := false
 
@@ -77,6 +82,12 @@ func join(id: String, kind: String, body: Node3D, actor: Node, weapon: String = 
 	actors[id] = actor
 
 
+## A body and its controller for a fighter the core has already (the fighter brain adds its own).
+func attach(id: String, body: Node3D, actor: Node) -> void:
+	bodies[id] = body
+	actors[id] = actor
+
+
 func leave(id: String) -> void:
 	bodies.erase(id)
 	actors.erase(id)
@@ -98,6 +109,9 @@ func step(_dt: float) -> void:
 			a.before(_dt)
 	_places()
 	core.tick()
+	for th: Node in thinkers:
+		if is_instance_valid(th):
+			th.think(_dt)
 	for id: String in actors.keys():
 		_strike(id)
 	for id: String in actors.keys():
@@ -143,6 +157,8 @@ func _strike(id: String) -> void:
 	var a: Node = actors.get(id)
 	var want := str(a.target()) if a != null and is_instance_valid(a) and a.has_method("target") else ""
 	var to := reach_pick(id, want)
+	if to != want and a != null and is_instance_valid(a) and a.get("only_target") == true:
+		to = ""
 	if to == "":
 		# a swing at the air: the move goes on, nothing is struck (once per move)
 		f.struck["-"] = true

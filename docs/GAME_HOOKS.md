@@ -330,6 +330,16 @@ The full body action slot of the leads (`game/characters/anim_actions.gd`, built
 - `combat('player', {shake})`: the camera shake setting for this run (true, false, null for the profile's `camera.shake`). `combat('despawn', {id})`: takes a dummy away (all without id).
 - Events: the core's `combat:*` events go to GameEvents; `player:down` when the player's health reaches 0.
 
+### Enemy fighters (P2-1163)
+
+`game/combat/fighter_pool.gd` (the brain and the bodies, `fighter_actor.gd`), answered by `game/debug/fighter_probe.gd`, in any scene with a PlayerMode (the city, the course). Staging only: the player is moved by `foot('stage')`, never here, and fights with the keys or the scripted player below, which presses them through the InputMap.
+- `combat('spawn', {kind: 'thug'|'officer'|'suspect', n: 1, place, distM: 6, spreadDeg: 80, seed, wanted, target: 'player'})`: `n` fighters facing the player. `place` is `[x, z]` (world metres) or `{path: '<zone>:<path id>', s, lat}` (a footpath of `game/data/people/zones.json`, each next one 1.5 m further along); without it they stand `distM` in front of the player spread over `spreadDeg`. `seed` starts a new brain (same seed, same fight; the pool is emptied first). `wanted` sets the brain's wanted level (an officer is hostile at 1 and up). Answers `{ids, pos, seed, zone}` (`zone`: the no-combat zone there, "" none). Kind `dummy` (or none) is the training dummy above.
+- `combat('fighters')`: `{seed, ticks, maxAttackers (the most fighters in the attack state against one target in a tick), attackHist {n: ticks}, thinkUs, thinkUsMean, watch {ticks, inside, under, worst}, routes {id: {metres (footpath covered), ticks, at100 (ticks to 100 m, -1 before), paths, off, done}}, fighters {id: {health, phase, move, state, target, hostile, flees, kind, pos [x, y, z], heading, speed, anim, beaten}}, player {health, phase, pos}, pilot {style, result, target, ticks, stats}, stepUs}`. `combat('info')` adds the same pool numbers as `fighters`.
+- `combat('pilot', {style: 'full'|'noblock'|'chase'|'off', limitS: 60, target})`: the scripted player (`game/debug/fight_pilot.gd`), keys only: full throws the combo at the nearest fighter, takes a staggered one down and blocks or dodges a swing coming at it; noblock never defends; chase sprints after `target`. `pilot.result`: won, lost or timeout.
+- `combat('watch', {on: true, reset: true})`: per tick, ticks with a fighter's capsule inside the world or a vehicle (`inside`) or its feet under the ground (`under`).
+- `combat('where', {path, s, lat})`: a footpath point `{x, z, heading (compass radians along the path), length, s, zone}`.
+- `combat('reset')`: every fighter away, the pilot stopped, the player's fighter at full health on its feet. `combat('despawn')` without `id` takes the fighters away too.
+
 ## How each harness number is measured
 
 | Number | Source |
