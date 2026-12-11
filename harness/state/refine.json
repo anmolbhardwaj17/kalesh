@@ -2601,7 +2601,12 @@
       "where": "M02 jeep",
       "what": "the jeep comes in from behind the auto, not out of a real side road",
       "from": "P2-1077",
-      "state": "open"
+      "state": "closed",
+      "closed": {
+        "at": "2026-12-11T11:18:30.615Z",
+        "by": "P2-1152",
+        "note": "the jeep enters from side arm s476.1:1 at jn10248656815, about 399 m ahead, in both M02 routes"
+      }
     },
     {
       "id": "R-203",
