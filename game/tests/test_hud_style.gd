@@ -38,7 +38,8 @@ func test_styles() -> void:
 		var ls := Style.label_settings(name)
 		t.ok(ls.font != null, "style %s has its font" % name)
 		t.ok(ls.font_size >= 15, "style %s is 15 px or more at 1080p (%d)" % [name, ls.font_size])
-		t.ok(ls.stacked_shadow_count == Style.layers_of(name).size(), "style %s carries the stacked soft shadow" % name)
+		var plan := Style.edge_plan(Style.layers_of(name), 1.0)
+		t.ok(Style.drawn_layers(ls).size() == plan.outlines.size() + plan.shadows.size() and ls.stacked_outline_count == plan.outlines.size(), "style %s draws the edge's %d layers (%d drawn)" % [name, plan.outlines.size() + plan.shadows.size(), Style.drawn_layers(ls).size()])
 		var c := ls.font_color
 		t.ok(c.r > 0.7 and c.a == 1.0, "style %s is light text (%s)" % [name, c])
 	t.ok(Style.colour_of("caption").is_equal_approx(Color("#F5F5F2")), "the text white is #F5F5F2")
@@ -47,7 +48,7 @@ func test_styles() -> void:
 	t.ok(Style.px("caption") >= 22 and Style.px("caption") <= 24, "the caption is 22 to 24 px at 1080p, smaller than the grey one (%d)" % Style.px("caption"))
 	var a := Style.shadow_alpha()
 	t.ok(a >= 0.6 and a <= 0.9, "the one edge is 60 to 90 percent black at the glyph (%.2f)" % a)
-	t.ok(Style.label_settings("numerals_dim").stacked_shadow_count == Style.edge().size(), "the grey reserve number has the same edge")
+	t.ok(Style.drawn_layers(Style.label_settings("numerals_dim")) == Style.drawn_layers(Style.label_settings("caption")), "the grey reserve number has the same edge")
 	t.ok(Style.px("prompt") <= 20 and int(Style.style("prompt").weight) >= 700, "the prompt is at the reference proportion and heavy (%d px, wght %d)" % [Style.px("prompt"), Style.style("prompt").weight])
 	t.ok(Style.shadow_px() >= 8.0 and Style.shadow_px() <= 12.0, "the soft spread reaches 8 to 12 px (%.0f)" % Style.shadow_px())
 	var l := Label.new()
@@ -197,3 +198,59 @@ func test_day_halo() -> void:
 	t.ok(Style.layers_of("prompt") == day and Style.layers_of("numerals_dim") == day, "every style takes the one edge (P2-1142)")
 	t.ok(Style.edge_key(1.0) != "%.3f@%.2f" % [1.0, 0.0], "the restyle key moves with the day")
 	Style.day_now = was
+
+
+## P2-1188: the edge draws as stacked outlines (one canvas call a layer) with a stacked shadow only for a layer with a
+## real drop, skips clear layers, merges layers of one px, and keeps the look: at every point the dark is the same as the
+## twelve stacked shadows it replaced.
+func test_edge_as_outlines() -> void:
+	var day := Style.edge_plan(Style.halo_at(1.0), 1.0)
+	t.ok(day.shadows.is_empty() and day.outlines.size() == Style.CAPTION_HALO_DAY.size(), "by day every layer is an outline (%d outlines, %d shadows)" % [day.outlines.size(), day.shadows.size()])
+	var night := Style.edge_plan(Style.halo_at(0.0), 1.0)
+	t.ok(night.shadows.size() == 2 and night.outlines.size() == 2, "by night the 2 dropped layers stay shadows, the 2 tight ones are outlines, the 8 clear ones are gone (%d, %d)" % [night.shadows.size(), night.outlines.size()])
+	# the outlines are cumulative in Godot: each step is its reach minus the reach inside it
+	var reach := 0
+	for o: Array in day.outlines:
+		t.ok(int(o[0]) >= 1, "every outline step is 1 px or more")
+		reach += int(o[0])
+	t.ok(reach == 12, "the day outlines reach 12 px in all (%d)" % reach)
+	var small := Style.edge_plan(Style.halo_at(1.0), 0.667)
+	t.ok(small.outlines.size() < day.outlines.size() and int(small.reach[small.reach.size() - 1][0]) == 8, "layers of one px merge at a 720p window (%d outlines to 8 px)" % small.outlines.size())
+	var hidden := Style.edge_plan(Style.halo_at(1.0), 1.0, 1)
+	t.ok(hidden.outlines.size() == 11 and int(hidden.outlines[0][0]) == 1 and int(hidden.reach[0][0]) == 2, "a layer under the label's own opaque outline is dropped and the next steps from it")
+	# the same dark at every px from the glyph as the twelve stacked shadows (day and dusk, scale 1 and 0.667)
+	for d: float in [1.0, 0.6, 0.0]:
+		for k: float in [1.0, 0.667]:
+			var was := Style.day_now
+			Style.day_now = d
+			var ls := Style.label_settings("caption", k)
+			Style.day_now = was
+			var drawn := Style.drawn_layers(ls)
+			var worst := 0.0
+			for px in range(0, 14):
+				worst = maxf(worst, absf(_dark_at(drawn, px) - _dark_at(_as_shadows(Style.halo_at(d), k), px)))
+			t.ok(worst < 0.002, "day %.1f at scale %.3f: the drawn edge matches the stacked shadows within 0.2 percent at every px (%.4f)" % [d, k, worst])
+	var cap := Style.label_settings("caption", 1.0)
+	t.ok(Style.edge_calls(cap) <= 13, "a caption by night costs %d canvas calls a line (was 25)" % Style.edge_calls(cap))
+	var was2 := Style.day_now
+	Style.day_now = 1.0
+	var capd := Style.label_settings("caption", 1.0)
+	Style.day_now = was2
+	t.ok(Style.edge_calls(capd) == 13, "a caption by day costs 13 canvas calls a line at 1080p (was 25; %d)" % Style.edge_calls(capd))
+
+
+## The old twelve stacked shadows of an edge at k, as drawn layers [reach px, colour, drop px].
+static func _as_shadows(layers: Array, k: float) -> Array:
+	var out := []
+	for l: Array in layers:
+		out.append([float(maxi(1, int(round(float(l[0]) * k)))), Color(0, 0, 0, float(l[1])), float(l[2]) * k])
+	return out
+
+
+## The black alpha at px from the glyph's top edge under drawn layers (each covers px <= reach - drop).
+static func _dark_at(layers: Array, px: float) -> float:
+	var keep := 1.0
+	for l: Array in layers:
+		if px <= float(l[0]) - float(l[2]):
+			keep *= 1.0 - (l[1] as Color).a
+	return 1.0 - keep

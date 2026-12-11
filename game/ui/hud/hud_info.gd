@@ -7,6 +7,7 @@ const Model := preload("res://ui/hud/hud_model.gd")
 const Words := preload("res://ui/hud/hud_words.gd")
 const Prompt := preload("res://ui/hud/hud_prompt.gd")
 const Text := preload("res://ui/hud/hud_text.gd")
+const Style := preload("res://ui/hud/hud_style.gd")
 
 
 ## Every element: {visible, text, value, rect: [x, y, w, h]} plus the frame numbers of the checkable rules.
@@ -71,6 +72,10 @@ static func info(h: CanvasLayer) -> Dictionary:
 		"bottom": {"base": snappedf(h.base_y, 0.1), "feetY": snappedf(h.feet_y, 0.1), "foot": h.mode == "foot"},
 		# P2-1124: panels and font families of every text group (hud_text.gd look())
 		"look": Text.look(h),
+		# P2-1188: the canvas draw calls of the main viewport's last frame (the HUD: the 3D world draws none) and what one
+		# styled caption line's edge and text cost now (Style.edge_calls)
+		"canvas": {"drawCalls": h.get_viewport().get_render_info(Viewport.RENDER_INFO_TYPE_CANVAS, Viewport.RENDER_INFO_DRAW_CALLS_IN_FRAME),
+			"labelCalls": Style.edge_calls(Style.label_settings("caption", h.k)), "day": snappedf(Style.day_now, 0.01)},
 	}
 
 

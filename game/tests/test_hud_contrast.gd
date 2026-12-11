@@ -128,11 +128,18 @@ func _styled(what: String, style: String) -> Dictionary:
 	return p
 
 
-## A word part from the LabelSettings a label draws with: its font colour and its stacked shadows.
+## A word part from the LabelSettings a label draws with: its font colour and the edge layers it draws, its stacked
+## shadows and its stacked outlines at their cumulative reach (P2-1188, Style.drawn_layers). A label's own opaque outline
+## in its ink (the prompt words' white bold) widens the glyph: the ring is measured from its edge, so each layer's reach
+## is taken from there, and a layer hidden under it counts for nothing.
 static func _part_of(what: String, ls: LabelSettings) -> Dictionary:
+	var bold := 0.0
+	if ls.outline_size > 0 and ls.outline_color.a >= 1.0 and Style.luminance(ls.outline_color) >= Style.luminance(ls.font_color) - 0.05:
+		bold = float(ls.outline_size)
 	var layers := []
-	for i in ls.stacked_shadow_count:
-		layers.append([float(ls.get_stacked_shadow_outline_size(i)), ls.get_stacked_shadow_color(i), ls.get_stacked_shadow_offset(i).y])
+	for l: Array in Style.drawn_layers(ls):
+		if float(l[0]) - bold > 0.0:
+			layers.append([float(l[0]) - bold, l[1], float(l[2])])
 	return {"what": what, "kind": "word", "ink": ls.font_color, "layers": layers}
 
 
