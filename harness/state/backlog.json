@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-11T14:49:31.014Z",
+  "updated": "2026-12-11T14:49:34.754Z",
   "phases": [
     {
       "id": "P0",
@@ -21593,7 +21593,10 @@
       "accept": [
         "\"Real Delhi. Rebuilt.\" and \"I rebuilt India Gate for my game\" fail the text lint, the collage cut (motion_dark_test) fails relevance, and the synth bed fails sound (4 of 4, from the calibration set)",
         "A text layer 10 px into the bottom 480 px of a 1080x1920 frame fails the safe area (test), and the piece 1 draft result is printed check by check",
-        "0 checks without a named case and 0 thresholds hard-coded in cutroom/src/checks (counts printed)"
+        "0 checks without a named case and 0 thresholds hard-coded in cutroom/src/checks (counts printed)",
+        "Unit tests (vitest) cover the logic including the refusal and edge cases; a test that touches harness state runs on a scratch HARNESS_ROOT copy (HARNESS_STATE=local), never on the real state",
+        "docs/ARCHITECTURE.md and the READ_MAP area say what was added, and a one-line gotcha is in harness/state/knowledge/<area>.md",
+        "typecheck and npm run check:merge are green on the final tree (the summary line is in the report)"
       ],
       "deps": [
         "P2-497"
