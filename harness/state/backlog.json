@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-11T15:04:18.393Z",
+  "updated": "2026-12-11T15:04:22.943Z",
   "phases": [
     {
       "id": "P0",
@@ -42641,7 +42641,7 @@
     },
     {
       "id": "P2X-018",
-      "phase": "P2X",
+      "phase": "P2",
       "title": "Install: crew and skills into any project, with the plugin manifest",
       "desc": "Film lane task (lane reel, worktree .worktrees/reel). Parked in P2X until the owner OKs harness/design/VIDEO_ENGINE_PLAN.md; read that plan first, section 'One package, Kalesh as the first client'. Replan RP-199. Pillar: 2 Filmi, never cheap (one film toolset for marketing pieces, cutscene previs and mission intros). `cutroom install --project <dir>` copies the agent files to <dir>/.claude/agents/cutroom-<role>.md and the skills to <dir>/.claude/skills/cutroom-<name>/, writes a starter cutroom.config.json for the footage adapter and prints the next command. cutroom/.claude-plugin/plugin.json (name cutroom) and marketplace.json (name, owner.name, a plugins entry with source ./), so the same folder installs as a Claude Code plugin once it has its own repo (`claude plugin marketplace add <owner>/<repo>`, then `claude plugin install cutroom@<marketplace> --scope project`); bin/ holds the cutroom command for the plugin PATH. cutroom/README.md: the two install routes, the adapter contract and how to write an adapter, the format rows, the Remotion licence note (free for individuals and companies of up to 3 people, paid above that) and how to swap the overlay backend. This ticket changes no settings file of this repo. Core rule: nothing under cutroom/ may name this project or its paths (the guard test), and every core test runs on the demo project with no game. Files: the film lane edits only cutroom/, harness/film/, game/cine, game/data/cine, game/debug/reel_*.gd and the crew agent files; shared files (project.godot, scenarios.json, GAME_HOOKS.md, ARCHITECTURE.md, READ_MAP.md, package.json, the merge check area list) take small appends only; it never edits game/world, game/render, game/ai, game/vehicles, game/missions, game/ui or game/core/save.gd.",
       "accept": [
