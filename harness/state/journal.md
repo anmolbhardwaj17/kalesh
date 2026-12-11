@@ -4170,3 +4170,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-11 21:14 refine R-294 added from P2-1188 [perf] hud: a day line costs 13 calls (12 outline steps), so the boot view at 1920x1080 is 180 HUD calls: under the 250 fail, over the 150 warn; capping the day edge at 8 steps changes the 1 px fall-off
 - 2026-12-11 21:14 refine R-295 added from P2-1188 [3m] hud: reader: the new edge on KM/H is a touch tighter and crisper than the old soft halo in magnified crops
 - 2026-12-11 21:16 [P2-1189] start (attempt 1): Perf hook and budget judge split draw calls into 3D and HUD canvas
+- 2026-12-11 21:16 [P2-1159] start (attempt 1): HUD refine pass (5 rows) for the cop and fixer missions: stale goal lines, text over text, a marker on the fleeing car
