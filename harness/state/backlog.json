@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-11T14:49:06.318Z",
+  "updated": "2026-12-11T14:49:09.793Z",
   "phases": [
     {
       "id": "P0",
@@ -21478,15 +21478,12 @@
     {
       "id": "P2-494",
       "phase": "P2X",
-      "title": "Reel audio layers: ambience, spot effects, the game's own sound, J and L cuts, loudness",
-      "desc": "Reel lane task (lane reel, .worktrees/reel). Replan RP-109. Replaces P2-169 (skipped 19 Nov). Pillar: 2 Filmi, never cheap. Audit R20. edit.json gets audio layers: music from its beat map start point, an ambience bed, the plate's game audio stem (from the plates task), spot effects with lead and tail times (J and L cuts), riser and impact, using the nine sfx_reel_* files in public/assets/audio/sfx; fades; a loudness target of -14 LUFS integrated with true peak under -1 dBTP. The logic lives in harness/cine/audio.mjs (moved from reel_lib.mjs soundPlan by the cleanup task), so the trailer uses it too.",
+      "title": "Sound mix from a cue sheet: music, bed, stems, spot cues, loudness",
+      "desc": "Film lane task (lane reel, worktree .worktrees/reel). Parked in P2X until the owner OKs harness/design/VIDEO_ENGINE_PLAN.md; read that plan first, section 'The crew'. Replan RP-199 (this ticket was rewritten; its id is kept because rule rows of harness/data/rules.json or later tickets point at it). Pillar: 2 Filmi, never cheap (one film toolset for marketing pieces, cutscene previs and mission intros). cutroom/src/sound.mjs with `cutroom mix <piece>`. sound.json is the cue sheet the sound designer writes: the music from its beat map start point with optional section edits on the grid, an ambience bed, the sound stems of the plates, spot cues (id, time, gain, lead and tail for J and L cuts), ducking of the bed and the music under marked hits, fades, and the loudness target of the format row (short_vertical: -14 LUFS integrated, true peak under -1 dBTP). Cue ids resolve through the sound map of the style pack; a cue with no file plays nothing and is listed. The timing and graph logic moves from harness/cine/audio.mjs. The mix report prints the measured onset of each cue against its planned frame, and the timeline view (one PNG: waveform, beat grid, cuts, text events and cues on one time axis). Core rule: nothing under cutroom/ may name this project or its paths (the guard test), and every core test runs on the demo project with no game. Files: the film lane edits only cutroom/, harness/film/, game/cine, game/data/cine, game/debug/reel_*.gd and the crew agent files; shared files (project.godot, scenarios.json, GAME_HOOKS.md, ARCHITECTURE.md, READ_MAP.md, package.json, the merge check area list) take small appends only; it never edits game/world, game/render, game/ai, game/vehicles, game/missions, game/ui or game/core/save.gd.",
       "accept": [
-        "A test edit with a J cut renders its audio starting 0.5 s before the picture cut, measured within 1 frame",
-        "Integrated loudness within 1 LU of -14 LUFS and true peak under -1 dBTP on the test render (ffmpeg ebur128 numbers printed)",
-        "The game audio stem sits under the music at its set level within 1 dB (RMS numbers printed)",
-        "Unit tests (vitest) cover the layer timing and the mix graph",
-        "docs/ARCHITECTURE.md and the READ_MAP area say what was added, and a one-line gotcha is in harness/state/knowledge/<area>.md",
-        "The command has a --help line or a usage line in its header, and a wrong flag prints it and exits non-zero"
+        "A test edit with a J cut starts its audio 0.5 s before the picture cut within 1 frame, and every spot cue is measured within 1 frame of its plan (printed)",
+        "Integrated loudness within 1 LU of the target and true peak under -1 dBTP on the demo render (ebur128 numbers printed)",
+        "The stem sits under the music at its set level within 1 dB, and the bed ducks by the set amount under a marked hit (RMS numbers printed)"
       ],
       "deps": [
         "P2-490",
