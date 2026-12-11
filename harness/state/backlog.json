@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-11T15:02:56.580Z",
+  "updated": "2026-12-11T15:03:00.232Z",
   "phases": [
     {
       "id": "P0",
@@ -42308,7 +42308,7 @@
     },
     {
       "id": "P2X-006",
-      "phase": "P2X",
+      "phase": "P2",
       "title": "Assembly: a frame-exact conform of plates from the edit list",
       "desc": "Film lane task (lane reel, worktree .worktrees/reel). Parked in P2X until the owner OKs harness/design/VIDEO_ENGINE_PLAN.md; read that plan first, section 'Verdict on what exists'. Replan RP-199. Pillar: 2 Filmi, never cheap (one film toolset for marketing pieces, cutscene previs and mission intros). cutroom/src/assemble.mjs with `cutroom assemble <piece> [--draft]`. Reads edit.json (clips with source plate, in, out and cut type hard, dissolve, dip or flash; image clips with a designed move; one video track and one overlay track), trims plates to mezzanine clips, joins them, burns the DRAFT stamp on drafts, and writes a visually lossless master and a small review proxy. Cuts are derived from the clips. ffmpeg only: no browser on the plate path. A playback rate under 1 is refused unless the style pack allows it (the Kalesh house rule: a slower shot is rendered slower in the game). Writes the frame strip sheet (10 fps per clip plus a frame each side of every cut). It replaces the plate path of harness/cine/compose.mjs, which the Kalesh capture adapter ticket retires. Core rule: nothing under cutroom/ may name this project or its paths (the guard test), and every core test runs on the demo project with no game. Files: the film lane edits only cutroom/, harness/film/, game/cine, game/data/cine, game/debug/reel_*.gd and the crew agent files; shared files (project.godot, scenarios.json, GAME_HOOKS.md, ARCHITECTURE.md, READ_MAP.md, package.json, the merge check area list) take small appends only; it never edits game/world, game/render, game/ai, game/vehicles, game/missions, game/ui or game/core/save.gd.",
       "accept": [
