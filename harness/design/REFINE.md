@@ -2,7 +2,7 @@
 
 Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows: 236 (open 205, closed 31). Open by sev: car 28, 10m 57, 3m 28, perf 20, check 72.
+Rows: 236 (open 204, closed 32). Open by sev: car 28, 10m 56, 3m 28, perf 20, check 72.
 
 ## How to use it
 
@@ -21,7 +21,7 @@ None: no system has 2 open rows of one class.
 
 - hud: 41 (10m 26, 3m 7, check 8)
 - traffic: 40 (car 5, 10m 2, 3m 1, perf 8, check 24)
-- missions: 14 (car 1, 10m 6, 3m 1, check 6)
+- missions: 13 (car 1, 10m 5, 3m 1, check 6)
 - map screen: 8 (10m 6, check 2)
 - harness: 6 (check 6)
 - minimap: 6 (car 3, 10m 2, 3m 1)
@@ -82,7 +82,7 @@ None: no system has 2 open rows of one class.
 - world/props: 1 (car 1)
 - Yamuna: 1 (10m 1)
 
-## Open rows (205)
+## Open rows (204)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
@@ -127,7 +127,6 @@ None: no system has 2 open rows of one class.
 | R-042 | 12-09 | self | route guidance | missing | car | HUD | Turn card: HUD.md route guidance turn card, not in the gameplay track | GAMEPLAY_TRACK 9.5 |
 | R-044 | 12-08 | self | harness task tool | - | check | task.mjs refine | refine add with a pipe inside the text needs the flag form; the row string cannot carry one | P2-1078 |
 | R-046 | 12-08 | self | debug | - | check | game/debug/debug_server.gd | 613 lines, over the 600 module size tripwire; split the probe table out | P2-1065 |
-| R-047 | 12-08 | self | missions | - | 10m | mission_runner.gd marker | grey translucent column is a placeholder world marker; Saved note shows the raw reason mission crs0 | P2-1065 |
 | R-048 | 12-08 | self | harness | - | check | mergecheck | a replay whose sha equals HEAD overwrites the normal run's <sha>.json report | P2-1080 |
 | R-049 | 12-08 | self | missions | - | 10m | golden street | at the chase camera the ribbon's near chevrons hide behind the auto and the marker column barely reads | P2-1066 |
 | R-050 | 12-08 | self | missions | - | check | world_adapter restore | health restore not shown in play (never damaged before retry); platform car dents not restored | P2-1066 |
@@ -292,7 +291,7 @@ None: no system has 2 open rows of one class.
 | R-235 | 12-11 | self | world/lanes | - | check | cp_auto_stand | GPS reach from s4032.3:1 ends after 39 pieces, so M02 gets an interim 7.5 m route with no ribbon (M02_goal) | P2-1149 |
 | R-236 | 12-11 | self | hud | - | 10m | PSG0 seated | the goal line still says Pick up one beat after boarding | P2-1149 |
 
-## Closed rows (31)
+## Closed rows (32)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From | Closed |
 |---|---|---|---|---|---|---|---|---|---|
@@ -301,6 +300,7 @@ None: no system has 2 open rows of one class.
 | R-040 | 12-09 | self | HUD look pass | shape | 10m | minimap | Minimap shape: rounded rectangle against HUD.md's rounded square; settle in the look pass (P3-002) | GAMEPLAY_TRACK 5.5 | 12-10 by P2-1119: gp_minimap_look shots: rounded rectangle about 1.7 to 1, 18 px corners, bottom left |
 | R-043 | 12-09 | self | HUD look pass | look | 10m | HUD | HUD look to Q1 B: the louder, filmi look the owner chose on 2026-11-11 (P3-002) | decisions_archive "HUD answers (P1-003)" | 12-10 by P2-1124: replaced by the owner's 2026-12-10 GTA VI direction |
 | R-045 | 12-08 | self | missions | - | check | game/missions/world_adapter.gd | restore() only puts back vehicle pose and health; on-foot mode, actors and left_area come with GP-3 | P2-1065 | 12-08 by P2-1066 |
+| R-047 | 12-08 | self | missions | - | 10m | mission_runner.gd marker | grey translucent column is a placeholder world marker; Saved note shows the raw reason mission crs0 | P2-1065 | 12-11 by P2-1149: fixed and shown in M01/M02 milestones and gp_mission_frame |
 | R-052 | 12-09 | self | hud | - | 10m | dot | white 5 px dot with no outline is faint against the sky at 10 m | P2-1067 | 12-10 by P2-1100: the usable dot has a dark outline (2 px at 1080p, 90 percent); shot gp_hints_dot_sky shows it on the sky over the auto's roof |
 | R-054 | 12-09 | self | hud | - | car | speed | speed panel background barely shows over road in shadow | P2-1067 | 12-10 by P2-1100: speed and hint stack share one near-black backing (0.03 at 88 percent) with a light hairline; shots gp_hints_auto and gp_hints_speed_back |
 | R-063 | 12-09 | self | hud | - | car | minimap | readout pill on the top edge covers the objective blip when the blip is clamped to the top edge | P2-1068 | 12-10 by P2-1101: minimap_model.gd readout_at keeps the pill off a top-edge blip; 0 px over 300+ places (test_hud_compass) and in gp_compass |

@@ -3863,3 +3863,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-11 11:42 refine R-235 added from P2-1149 [check] world/lanes: GPS reach from s4032.3:1 ends after 39 pieces, so M02 gets an interim 7.5 m route with no ribbon (M02_goal)
 - 2026-12-11 11:42 refine R-236 added from P2-1149 [10m] hud: the goal line still says Pick up one beat after boarding
 - 2026-12-11 11:42 refine R-143 closed by P2-1149: fixed and shown in M01/M02 milestones and gp_mission_frame
+- 2026-12-11 11:42 refine R-047 closed by P2-1149: fixed and shown in M01/M02 milestones and gp_mission_frame

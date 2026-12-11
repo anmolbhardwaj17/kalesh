@@ -586,7 +586,12 @@
       "where": "mission_runner.gd marker",
       "what": "grey translucent column is a placeholder world marker; Saved note shows the raw reason mission crs0",
       "from": "P2-1065",
-      "state": "open"
+      "state": "closed",
+      "closed": {
+        "at": "2026-12-11T06:12:41.987Z",
+        "by": "P2-1149",
+        "note": "fixed and shown in M01/M02 milestones and gp_mission_frame"
+      }
     },
     {
       "id": "R-048",
