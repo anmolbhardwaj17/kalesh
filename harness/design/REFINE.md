@@ -2,7 +2,7 @@
 
 Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows: 227 (open 197, closed 30). Open by sev: car 27, 10m 54, 3m 28, perf 19, check 69.
+Rows: 231 (open 201, closed 30). Open by sev: car 29, 10m 55, 3m 28, perf 20, check 69.
 
 ## How to use it
 
@@ -19,7 +19,7 @@ None: no system has 2 open rows of one class.
 
 ## Open rows by system
 
-- hud: 39 (10m 24, 3m 7, check 8)
+- hud: 40 (10m 25, 3m 7, check 8)
 - traffic: 39 (car 5, 10m 2, 3m 1, perf 8, check 23)
 - missions: 15 (car 2, 10m 6, 3m 1, check 6)
 - map screen: 8 (10m 6, check 2)
@@ -59,6 +59,7 @@ None: no system has 2 open rows of one class.
 - lanes: 1 (perf 1)
 - lines: 1 (3m 1)
 - lookdev: 1 (check 1)
+- missions/chaser: 1 (perf 1)
 - old city fronts (Blender): 1 (3m 1)
 - people: hair: 1 (3m 1)
 - people: kurta: 1 (3m 1)
@@ -77,9 +78,11 @@ None: no system has 2 open rows of one class.
 - wires (Blender): 1 (10m 1)
 - world lanes: 1 (car 1)
 - world/ai: 1 (check 1)
+- world/lanes: 1 (car 1)
+- world/props: 1 (car 1)
 - Yamuna: 1 (10m 1)
 
-## Open rows (197)
+## Open rows (201)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
@@ -280,6 +283,10 @@ None: no system has 2 open rows of one class.
 | R-225 | 12-11 | self | placement | - | check | wall_railing | 0.35 m taller with its plinth: road set placement must not lay a code kerb plinth under it; plot edge railings share the id and need splitting before the baked swap | P2-867 |
 | R-226 | 12-11 | self | cc_median_fence | - | 3m | net | blended mesh casts no visible sun shadow; colour a little bright and clean, no dirt | P2-867 |
 | R-227 | 12-11 | self | cc_median_fence | - | 10m | old row | old code fence now also draws with the screen shader at 0.55 cover | P2-867 |
+| R-228 | 12-11 | self | world/lanes | - | car | CP east (1286, -1241) | car lanes dead-end about 590 m short of ITO, so COP1 ends there (gp_flee_cop1) | P2-1143 |
+| R-229 | 12-11 | self | world/props | - | car | (232, -1754) | trees stand in the carriageway and stop every car | P2-1143 |
+| R-230 | 12-11 | self | hud | - | 10m | COP1 | no marker on the stolen car; at 112 m it is hard to pick out | P2-1143 |
+| R-231 | 12-11 | self | missions/chaser | - | perf | flee | route plus reach walk spikes to 25 ms every 4 s at load 10; p95 frame 17 to 20 ms on gp_flee_lost | P2-1143 |
 
 ## Closed rows (30)
 

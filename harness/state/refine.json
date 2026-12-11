@@ -2872,6 +2872,54 @@
       "what": "old code fence now also draws with the screen shader at 0.55 cover",
       "from": "P2-867",
       "state": "open"
+    },
+    {
+      "id": "R-228",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "world/lanes",
+      "class": "",
+      "sev": "car",
+      "where": "CP east (1286, -1241)",
+      "what": "car lanes dead-end about 590 m short of ITO, so COP1 ends there (gp_flee_cop1)",
+      "from": "P2-1143",
+      "state": "open"
+    },
+    {
+      "id": "R-229",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "world/props",
+      "class": "",
+      "sev": "car",
+      "where": "(232, -1754)",
+      "what": "trees stand in the carriageway and stop every car",
+      "from": "P2-1143",
+      "state": "open"
+    },
+    {
+      "id": "R-230",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "hud",
+      "class": "",
+      "sev": "10m",
+      "where": "COP1",
+      "what": "no marker on the stolen car; at 112 m it is hard to pick out",
+      "from": "P2-1143",
+      "state": "open"
+    },
+    {
+      "id": "R-231",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "missions/chaser",
+      "class": "",
+      "sev": "perf",
+      "where": "flee",
+      "what": "route plus reach walk spikes to 25 ms every 4 s at load 10; p95 frame 17 to 20 ms on gp_flee_lost",
+      "from": "P2-1143",
+      "state": "open"
     }
   ],
   "notes": [

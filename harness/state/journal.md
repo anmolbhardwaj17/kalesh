@@ -3839,3 +3839,8 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-11 08:55 refine R-226 added from P2-867 [3m] cc_median_fence: blended mesh casts no visible sun shadow; colour a little bright and clean, no dirt
 - 2026-12-11 08:55 refine R-227 added from P2-867 [10m] cc_median_fence: old code fence now also draws with the screen shader at 0.55 cover
 - 2026-12-11 08:55 [P2-968] start (attempt 1): Family kit K4 government flats, pieces 1: flat window and balcony bay (the most repeated piece)
+- 2026-12-11 09:29 [P2-1143] done: Flee mode for the mission chaser (flee_model.gd: picks the junction exit that grows the gap, speed cap, stuck time), the tail objective and the got-away fail ('He got away', 300 m for 10 s), drill COP1 from the CP outer circle toward ITO. 33 mission tests (10 of 10 seeded junctions grow the gap; fail at 10.0 s, not at 9 s). gp_flee_cop1 3/3 pass and gp_flee_lost 3/3 fail card plus retry in 0.03 s, real inputs. Stolen car stuck 0.15 s. Drill ends 590 m short of ITO at the last drivable junction. check:merge OK b3b1aa23d.
+- 2026-12-11 09:29 refine R-228 added from P2-1143 [car] world/lanes: car lanes dead-end about 590 m short of ITO, so COP1 ends there (gp_flee_cop1)
+- 2026-12-11 09:29 refine R-229 added from P2-1143 [car] world/props: trees stand in the carriageway and stop every car
+- 2026-12-11 09:29 refine R-230 added from P2-1143 [10m] hud: no marker on the stolen car; at 112 m it is hard to pick out
+- 2026-12-11 09:29 refine R-231 added from P2-1143 [perf] missions/chaser: route plus reach walk spikes to 25 ms every 4 s at load 10; p95 frame 17 to 20 ms on gp_flee_lost
