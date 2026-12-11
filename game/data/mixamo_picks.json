@@ -83,6 +83,27 @@
       "run_turn": "running_turn_180"
     }
   },
+  "combat": {
+    "_doc": "P2-1160: the full body action slot's moves (characters/anim_actions.gd), built per lead into rig/combat_<id>.res by characters/tools/mixamo_combat.gd (tools/characters/mixamo_build.mjs --combat), which writes each attack's contact tick into data/combat.json. kind: attack (cut round the strike; limb found by the build unless named), reaction (cut from the first move to where the body settles; down: holds the lowest point; rise: the get up; slip: the lean to the tick before a foot lifts, played there and back), held (the pose furthest from the start, held), stance (the guard: one pose held, at `at` s; every standing move is pinned to start and end on its feet), mirror (another move mirrored left to right). takedowns: one per lead, the attacker's clip and the victim's reaction (stand-ins until a paired clip exists, asset request model_anim_takedowns). The takedowns are stand-ins (single clips with the victim's fall timed to the contact) until paired clips arrive (asset request model_anim_takedown_pairs).",
+    "moves": {
+      "guard": {"clip": "lead_jab", "kind": "stance", "at": 0.0},
+      "jab": {"clip": "lead_jab", "kind": "attack"},
+      "cross": {"clip": "cross_punch", "kind": "attack"},
+      "hook": {"clip": "hook_punch", "kind": "attack"},
+      "block": {"clip": "right_block", "kind": "held"},
+      "dodge_r": {"clip": "standing_dodge_right", "kind": "reaction", "slip": true},
+      "dodge_l": {"mirror": "dodge_r", "kind": "reaction"},
+      "hit_front": {"clip": "big_stomach_hit", "kind": "reaction"},
+      "hit_side": {"clip": "head_hit", "kind": "reaction"},
+      "knockdown": {"clip": "death", "kind": "reaction", "down": true},
+      "getup": {"clip": "getting_up", "kind": "reaction", "rise": true}
+    },
+    "takedowns": {
+      "bittu": {"style": "brawler", "clip": "uppercut", "victim": "death"},
+      "meera": {"style": "trained", "clip": "roundhouse_kick", "victim": "dying"},
+      "danny": {"style": "street", "clip": "punching_bag", "from": 0.0, "victim": "death"}
+    }
+  },
   "shared": {
     "up_pistol": "pistol_aim",
     "up_phone": {

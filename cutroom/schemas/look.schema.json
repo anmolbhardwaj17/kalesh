@@ -1,0 +1,52 @@
+{
+  "$id": "cutroom/look",
+  "title": "Look",
+  "description": "A look file of the style pack: one grade for a piece, grain and vignette, with per-shot trims.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "grade"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_-]*$" },
+    "about": { "type": "string" },
+    "lut": { "type": "string", "pattern": "\\.cube$" },
+    "grade": { "$ref": "#/$defs/grade" },
+    "grain": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["amount"],
+      "properties": { "amount": { "type": "number", "minimum": 0, "maximum": 1 }, "size": { "type": "number", "exclusiveMinimum": 0, "maximum": 4 } }
+    },
+    "vignette": { "type": "number", "minimum": 0, "maximum": 1 },
+    "trims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["shot"],
+        "properties": {
+          "shot": { "type": "string", "minLength": 1 },
+          "exposure": { "type": "number", "minimum": -2, "maximum": 2 },
+          "temperature": { "type": "number", "minimum": -1, "maximum": 1 },
+          "saturation": { "type": "number", "minimum": 0, "maximum": 2 }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "rgb": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number", "minimum": -1, "maximum": 4 } },
+    "grade": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "exposure": { "type": "number", "minimum": -3, "maximum": 3 },
+        "contrast": { "type": "number", "minimum": 0, "maximum": 3 },
+        "saturation": { "type": "number", "minimum": 0, "maximum": 3 },
+        "temperature": { "type": "number", "minimum": -1, "maximum": 1 },
+        "tint": { "type": "number", "minimum": -1, "maximum": 1 },
+        "lift": { "$ref": "#/$defs/rgb" },
+        "gamma": { "$ref": "#/$defs/rgb" },
+        "gain": { "$ref": "#/$defs/rgb" }
+      }
+    }
+  }
+}

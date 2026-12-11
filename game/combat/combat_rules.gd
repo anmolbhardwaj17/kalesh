@@ -53,6 +53,9 @@ static func validate(rules: Dictionary) -> Array[String]:
 			_num(errs, m, "damage", 0.0, at + ".damage")
 			for key: String in ["windup", "active", "recovery"]:
 				_whole(errs, m, key, 1, "%s.%s" % [at, key])
+			if m.has("contact"):
+				# P2-1160: the active window is laid round the contact tick, so it must leave a windup of a tick or more
+				_whole(errs, m, "contact", int(m.get("active", 1)) / 2 + 1, at + ".contact")
 	var p: Dictionary = rules.get("pistol", {})
 	_whole(errs, p, "rounds", 1, "pistol.rounds")
 	_num(errs, p, "damage", 0.0, "pistol.damage")

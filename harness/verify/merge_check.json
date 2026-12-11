@@ -33,6 +33,7 @@
     { "path": "docs/", "_note": "docs only: the typecheck, no tests (a doc a test reads is named in that test: give it its own area)" },
     { "path": "package.json", "vitest": ["harness/bin/mergecheck.test.mjs"] },
     { "path": "vitest.config.ts", "vitest": ["harness/bin/mergecheck.test.mjs"] },
+    { "path": "cutroom/", "vitest": ["cutroom/**/*.test.mjs"], "_note": "the film package (P2X-001): its own tests, no game" },
     { "path": "game/project.godot", "godot": ["test_boot_preload.gd", "test_scene.gd"], "scenarios": ["drive_north"] },
     { "path": "game/tests/run_tests.gd", "godot": ["test_test_dirs.gd", "test_sim_clock.gd"] },
     { "path": "game/tests/check.gd", "godot": ["test_test_dirs.gd", "test_sim_clock.gd"] },

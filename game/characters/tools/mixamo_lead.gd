@@ -19,6 +19,7 @@ const LeadLooks := preload("res://characters/leads.gd")
 const Layers := preload("res://characters/anim_layers.gd")
 const LegIK := preload("res://characters/leg_ik.gd")
 const ClipOps := preload("res://characters/tools/clip_ops.gd")
+const Combat := preload("res://characters/tools/mixamo_combat.gd")
 ## Share of a stance at each end over which the planted foot hands over from the clip's path to the held one.
 const PLANT_EASE := 0.15
 const PICKS := "res://data/mixamo_picks.json"
@@ -37,6 +38,9 @@ const GAIT_SPEED := {"Walk_K": 1.6, "Jog_K": 3.8, "Sprint_K": 6.5}
 static func build_all(root: Node, ids: Array) -> String:
 	if not ids.is_empty() and ids[0] == "measure":
 		return measure(root, str(ids[1]), ids.slice(2))
+	if not ids.is_empty() and ids[0] == "combat":
+		# (P2-1160) the combat sets rig/combat_<id>.res, characters/tools/mixamo_combat.gd
+		return Combat.build_all(root, ids.slice(1))
 	if not FileAccess.file_exists(PICKS):
 		return "no " + PICKS
 	var picks: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(PICKS))

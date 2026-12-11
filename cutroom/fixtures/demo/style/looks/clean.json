@@ -1,0 +1,8 @@
+{
+  "id": "clean",
+  "about": "Daylight, true colour, a little grain.",
+  "grade": { "exposure": 0, "contrast": 1.05, "saturation": 1.0, "temperature": 0.05, "lift": [0, 0, 0], "gamma": [1, 1, 1], "gain": [1, 1, 1] },
+  "grain": { "amount": 0.08, "size": 1 },
+  "vignette": 0.15,
+  "trims": [{ "shot": "s02", "exposure": -0.2 }]
+}

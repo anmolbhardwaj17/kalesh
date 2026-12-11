@@ -310,6 +310,14 @@ The full screen map is the autoload `MapScreen` (`game/ui/map_screen/map_screen.
 
 Events (GameEvents): `map:open` and `map:close` `{t}`.
 
+## Combat moves (P2-1160)
+
+The full body action slot of the leads (`game/characters/anim_actions.gd`, built into the AnimationTree by `anim_layers.gd`; clips `game/characters/rig/combat_<id>.res` from `tools/characters/mixamo_build.mjs --combat`), driven through `game/combat/combat_moves.gd`. Hook `combat(cmd, opts)` (`game/debug/combat_probe.gd`, course scene, staging only: it dresses the player and stands a second lead body, the victim, in front of it):
+
+- `combat('move', {lead, move, victim, wait: true, offM: 0.15})`: dresses the player as `lead` when it is not and plays `move` (`jab`, `cross`, `hook`, `block`, `dodge_r`, `dodge_l`, `hit_front`, `hit_side`, `knockdown`, `getup`, or `takedown`: the lead's own pair, its victim placed `offM` beside the mark and snapped onto it). Answers when the move is over: `{lead, move, clip, kind, limb, contactTick (combat.json), furthestTick (the tick of the move the striking limb was furthest forward), dTicks, reachM, slideCm: {Left, Right, max} (planted feet), standing, gapM (the victim's distance from its mark as the takedown started), markM, victimMove, victimTicks, lengthTicks, ticks, startT (sim seconds), msPerTick (the body's median animation cost during the move), loopMsPerTick (before it)}`. With `wait: false` it answers `{startT, lengthTicks, victimTicks}` at once (a script holds the sim at frames of the move) and `combat('result')` reads the record (`done` false while it plays).
+- `combat('clear')`: lets a held move go and takes the victim away. `combat('info')`: `{contacts (fist moves), takedowns (combat.json), sets: {lead: moves meta}}`.
+- The body's action also shows in `foot('info').anim.layers.action`: `{move, w, t, ticks, hold, clip, moves}`.
+
 ## How each harness number is measured
 
 | Number | Source |

@@ -139,6 +139,7 @@ const SUITES := [
 	"res://tests/test_mission_core.gd",
 	"res://tests/test_combat_core.gd",
 	"res://tests/test_combat_protect.gd",
+	"res://tests/test_combat_moves.gd",
 	"res://tests/test_fighter_brain.gd",
 	"res://tests/test_wanted_core.gd",
 	"res://tests/test_mission_runner.gd",

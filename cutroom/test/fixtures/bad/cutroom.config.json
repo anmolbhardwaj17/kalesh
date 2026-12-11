@@ -1,0 +1,7 @@
+{
+  "adapter": "./adapter_no_capture.mjs",
+  "style": "./no_style_here",
+  "pieces": "./no_pieces_here",
+  "output": "./out",
+  "rules": ["./missing_rules.md"]
+}

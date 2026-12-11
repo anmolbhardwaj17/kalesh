@@ -2,7 +2,7 @@
 
 Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows: 280 (open 242, closed 38). Open by sev: car 32, 10m 58, 3m 40, perf 24, check 88.
+Rows: 288 (open 250, closed 38). Open by sev: car 32, 10m 62, 3m 41, perf 24, check 91.
 
 ## How to use it
 
@@ -30,6 +30,7 @@ None: no system has 2 open rows of one class.
 - combat: 5 (check 5)
 - passengers: 5 (10m 2, 3m 2, check 1)
 - verify: 5 (perf 1, check 4)
+- combat anim: 4 (10m 3, 3m 1)
 - gps: 4 (car 2, 10m 1, perf 1)
 - plot_barricade: 4 (3m 4)
 - save: 4 (car 1, check 3)
@@ -37,6 +38,7 @@ None: no system has 2 open rows of one class.
 - backdrop band: 3 (car 2, perf 1)
 - bake: 3 (check 3)
 - boot: 3 (perf 2, check 1)
+- cutroom: 3 (check 3)
 - people ring: 3 (10m 2, perf 1)
 - traffic ring: 3 (car 1, perf 2)
 - ai/car_riders: 2 (perf 2)
@@ -59,6 +61,7 @@ None: no system has 2 open rows of one class.
 - far city: 1 (perf 1)
 - far ring: 1 (car 1)
 - far_ring_edge check: 1 (check 1)
+- film: 1 (10m 1)
 - ground bench: 1 (3m 1)
 - harness task tool: 1 (check 1)
 - input: 1 (check 1)
@@ -95,7 +98,7 @@ None: no system has 2 open rows of one class.
 - world/props: 1 (car 1)
 - Yamuna: 1 (10m 1)
 
-## Open rows (242)
+## Open rows (250)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
@@ -341,6 +344,14 @@ None: no system has 2 open rows of one class.
 | R-278 | 12-11 | self | harness | - | check | task.mjs milestone | marking a milestone changes harness/data/milestones.json but leaves harness/data/map/manifest.json with the old hash, so mapdata.test drifts each time; re-export the manifest in the milestone command | P2-1184 |
 | R-279 | 12-11 | self | story | - | 3m | game/data/lines/M03.json | three M03 captions are 61 to 67 characters; trim to 60 when the captions get a length pass | P2-1158 |
 | R-280 | 12-11 | owner | ui | - | 10m | game/ui mission cards | mission start, passed and failed cards still use the grey placeholder look; owner finds them weird: build them to the GTA VI style like the HUD (big title, freeze frame, own fonts) | mmxj2d28o |
+| R-281 | 12-11 | self | film | - | 10m | night plates of the plate renderer (harness/cine/blur.mjs) | sub-frames are blended in gamma space; blend in linear light so lamps, headlights and police lights streak as on film (left by P2-490; matters for the night teaser piece P2X-022) | P2-490 |
+| R-282 | 12-11 | self | combat anim | - | 10m | combo jab cross hook | a press chained mid recovery slides the feet 5.1 to 6.0 cm in the 6 tick blend; each move alone is under 3 cm | P2-1160 |
+| R-283 | 12-11 | self | combat anim | - | 10m | takedowns | stand-in single clips (asset request model_anim_takedown_pairs); the victim stands upright until 2 ticks before contact; reader doubt on close overlap in Bittu's clinch frames 2 to 4 | P2-1160 |
+| R-284 | 12-11 | self | combat anim | - | 10m | bittu combo | reader: the jab combo reads light, stiff upright stance with little weight shift; wants more body into the hook | P2-1160 |
+| R-285 | 12-11 | self | combat anim | - | 3m | dodge left | the right dodge mirrored; no real left dodge clip and no shot read | P2-1160 |
+| R-286 | 12-11 | self | cutroom | - | check | tsconfig.tools.json | the root tsc syntax check does not cover cutroom/*.mjs yet; vitest imports catch syntax errors for now | P2X-001 |
+| R-287 | 12-11 | self | cutroom | - | check | shot log | temple_still motion reads 0.0000: a 20 px lamp blink is lost on 64 px wide frames | P2X-002 |
+| R-288 | 12-11 | self | cutroom | - | check | shot log sheet | tall thumbs are small (84x150) and vertical clips print a short timecode; rows could use more height | P2X-002 |
 
 ## Closed rows (38)
 
