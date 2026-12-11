@@ -3923,3 +3923,8 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-11 14:20 [P2-1132] edited: desc+, accept
 - 2026-12-11 14:20 order set: P2-1157, P2-1139, P2-1133, P2-1134, P2-1132, P2-1113, P2-1086
 - 2026-12-11 14:21 [P2-1157] start (attempt 1): Junction lane plan at a road split: the paths of one arriving arm never cross (frame bake, f:jf4853)
+- 2026-12-11 14:58 [P2-850] done: Parked scooter and motorcycle through the Blender path (CC-BY sources: RE Classic 350, OLA Activa), meshopt low cut, baked maps and three wear states; both pass intake (moto 6788/2790/710 tris, texel 502.6; scooter 7124/2850/748, 496.3). Sheets read in four lights at 3 m and 10 m. Old code moto stays the fallback until the owner approves. check:merge OK 040b4852d.
+- 2026-12-11 14:58 refine R-254 added from P2-850 [3m] props: thin white shards under the rear mudguard; mirror stalks thin and spiky on LOD1
+- 2026-12-11 14:58 refine R-255 added from P2-850 [3m] props: the white helmet visor reads as black and white blocks
+- 2026-12-11 14:58 refine R-256 added from P2-850 [3m] props: bikes without helmets may keep a faint baked shadow at the grips
+- 2026-12-11 14:58 refine R-257 added from P2-850 [check] props: the RE Classic 350 stands in for the Splendor-class commuter until a Splendor source exists
