@@ -2,7 +2,7 @@
 
 Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows: 271 (open 234, closed 37). Open by sev: car 31, 10m 57, 3m 35, perf 24, check 87.
+Rows: 271 (open 233, closed 38). Open by sev: car 31, 10m 56, 3m 35, perf 24, check 87.
 
 ## How to use it
 
@@ -21,8 +21,8 @@ None: no system has 2 open rows of one class.
 
 - traffic: 43 (car 7, 10m 2, 3m 1, perf 9, check 24)
 - hud: 42 (10m 26, 3m 8, check 8)
-- missions: 9 (10m 3, 3m 1, check 5)
 - map screen: 8 (10m 6, check 2)
+- missions: 8 (10m 2, 3m 1, check 5)
 - props: 8 (10m 2, 3m 4, check 2)
 - harness: 6 (check 6)
 - minimap: 6 (car 3, 10m 2, 3m 1)
@@ -93,7 +93,7 @@ None: no system has 2 open rows of one class.
 - world/props: 1 (car 1)
 - Yamuna: 1 (10m 1)
 
-## Open rows (234)
+## Open rows (233)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
@@ -261,7 +261,6 @@ None: no system has 2 open rows of one class.
 | R-195 | 12-10 | self | hud | - | check | top right corner | the wanted and weapon corner is not shown in any M01 beat, so its M01 layout is unproven | P2-1125 |
 | R-197 | 12-10 | self | traffic | - | check | space ring go() | a refused move reads speed 0 but its wait stays 0 when want is over 0.05, so the wait graph would not list it (refusals are 0 today) | P2-1137 |
 | R-198 | 12-10 | self | traffic | - | check | game/tests/test_traffic_junction.gd | file is 659 lines, over the 600 line module size warning | P2-1137 |
-| R-200 | 12-11 | self | missions | - | 10m | M02 jeep cameo | the jeep shows no driver (people are not drawn in vehicles) and is a white MPV with no police marks, so Meera is not seen where the story meets her | P2-1077 |
 | R-203 | 12-11 | self | save | - | check | relaunch Continue | Continue does not put the player back at the saved place, so the second run starts from the step's query (cp_auto_stand, 19:30) | P2-1141 |
 | R-204 | 12-11 | self | harness | - | check | saves_harness | 3 save folders from older crashed runs remain; node harness/bin/relaunch.mjs --leftovers --clean removes them | P2-1141 |
 | R-205 | 12-11 | self | traffic | - | check | game/ai/traffic_junction.gd | file is now 608 lines, the module size tripwire warns | P2-1153 |
@@ -332,7 +331,7 @@ None: no system has 2 open rows of one class.
 | R-270 | 12-11 | self | bake lane graph | - | check | pilot, 119 lanes (ITO s4595.1:0, s2793.1/.2, s5337.2-.4) | the lane drop rule leaves the outer of two lanes that taper side by side with no next; fix the rule or link a lane with no next to the paths that start at its end | P2-1133 |
 | R-271 | 12-11 | self | traffic ring | - | perf | traffic_ring_ito_space | load time 7252 ms is over the 3000 ms warn budget | P2-1133 |
 
-## Closed rows (37)
+## Closed rows (38)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From | Closed |
 |---|---|---|---|---|---|---|---|---|---|
@@ -371,6 +370,7 @@ None: no system has 2 open rows of one class.
 | R-194 | 12-10 | self | hud | - | 10m | compass | letters barely legible at 10 m | P2-1125 | 12-11 by P2-1142: contrast test over six grounds passes; sheets read |
 | R-196 | 12-10 | self | hud | - | 10m | saved note | SAVED / MISSION DONE tiny and low contrast by day | P2-1125 | 12-11 by P2-1142: contrast test over six grounds passes; sheets read |
 | R-199 | 12-11 | self | missions | - | check | gp_slice_m01_m02 | the slice scenario (new game, M01, quit, continue, M02) is not built: the harness has no quit and continue path; M02 starts from save fixture m01 | P2-1077 | 12-11 by P2-1141: relaunch step and gp_slice_m01_m02 built and passing |
+| R-200 | 12-11 | self | missions | - | 10m | M02 jeep cameo | the jeep shows no driver (people are not drawn in vehicles) and is a white MPV with no police marks, so Meera is not seen where the story meets her | P2-1077 | 12-11 by P2-1152: Meera seated at the wheel with cap, epaulettes and badges; the car has a light bar and POLICE marks; a blind reader named her a woman police officer |
 | R-201 | 12-11 | self | missions | - | check | M02.js | the M02_chase rear shot is never taken (the dark car never comes within 45 m in sight after 30 m driven) | P2-1077 | 12-11 by P2-1149: fixed and shown in M01/M02 milestones and gp_mission_frame |
 | R-202 | 12-11 | self | missions | - | car | M02 jeep | the jeep comes in from behind the auto, not out of a real side road | P2-1077 | 12-11 by P2-1152: the jeep enters from side arm s476.1:1 at jn10248656815, about 399 m ahead, in both M02 routes |
 

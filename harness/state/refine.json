@@ -2572,7 +2572,12 @@
       "where": "M02 jeep cameo",
       "what": "the jeep shows no driver (people are not drawn in vehicles) and is a white MPV with no police marks, so Meera is not seen where the story meets her",
       "from": "P2-1077",
-      "state": "open"
+      "state": "closed",
+      "closed": {
+        "at": "2026-12-11T11:18:35.597Z",
+        "by": "P2-1152",
+        "note": "Meera seated at the wheel with cap, epaulettes and badges; the car has a light bar and POLICE marks; a blind reader named her a woman police officer"
+      }
     },
     {
       "id": "R-201",
