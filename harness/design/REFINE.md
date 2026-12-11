@@ -2,7 +2,7 @@
 
 Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows: 241 (open 206, closed 35). Open by sev: car 28, 10m 56, 3m 29, perf 20, check 73.
+Rows: 253 (open 217, closed 36). Open by sev: car 29, 10m 56, 3m 30, perf 21, check 81.
 
 ## How to use it
 
@@ -19,12 +19,13 @@ None: no system has 2 open rows of one class.
 
 ## Open rows by system
 
-- hud: 41 (10m 26, 3m 7, check 8)
-- traffic: 40 (car 5, 10m 2, 3m 1, perf 8, check 24)
+- hud: 42 (10m 26, 3m 8, check 8)
+- traffic: 42 (car 6, 10m 2, 3m 1, perf 9, check 24)
 - missions: 10 (car 1, 10m 3, 3m 1, check 5)
 - map screen: 8 (10m 6, check 2)
 - harness: 6 (check 6)
 - minimap: 6 (car 3, 10m 2, 3m 1)
+- combat: 5 (check 5)
 - passengers: 5 (10m 2, 3m 2, check 1)
 - gps: 4 (car 2, 10m 1, perf 1)
 - plot_barricade: 4 (3m 4)
@@ -46,6 +47,7 @@ None: no system has 2 open rows of one class.
 - world/lanes: 2 (car 1, check 1)
 - audio requests: 1 (check 1)
 - cards: 1 (car 1)
+- content: 1 (check 1)
 - CP kit: 1 (10m 1)
 - debug: 1 (check 1)
 - economy: 1 (10m 1)
@@ -67,6 +69,7 @@ None: no system has 2 open rows of one class.
 - people: hair: 1 (3m 1)
 - people: kurta: 1 (3m 1)
 - placement: 1 (check 1)
+- police: 1 (check 1)
 - proof props (Blender): 1 (3m 1)
 - rail infra: 1 (car 1)
 - render: 1 (check 1)
@@ -80,11 +83,12 @@ None: no system has 2 open rows of one class.
 - wanted HUD: 1 (10m 1)
 - wires (Blender): 1 (10m 1)
 - world lanes: 1 (car 1)
+- world registry: 1 (check 1)
 - world/ai: 1 (check 1)
 - world/props: 1 (car 1)
 - Yamuna: 1 (10m 1)
 
-## Open rows (206)
+## Open rows (217)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
@@ -236,7 +240,6 @@ None: no system has 2 open rows of one class.
 | R-176 | 12-10 | self | hud | - | 10m | wanted | star gap a little tighter than the reference | P2-1122 |
 | R-177 | 12-10 | self | hud | - | 10m | weapon card | the numerals' outline is thinner than the reference halo | P2-1123 |
 | R-178 | 12-10 | self | hud | - | 10m | weapon card | the pistol's dark edges fade into a dark night background; only its top highlight separates it | P2-1123 |
-| R-179 | 12-10 | self | hud | - | check | hud.gd | the file is at exactly the 600 line limit; split it before the next HUD addition | P2-1123 |
 | R-180 | 12-10 | self | hud | - | 10m | money corner | the +120 earn line is not set apart from the balance (GTA VI shows it smaller and lighter) | P2-1124 |
 | R-181 | 12-10 | self | hud | - | 3m | button hints | hint words are not in the condensed face like the prompt words | P2-1124 |
 | R-182 | 12-10 | self | hud | - | 3m | speed | the KM/H unit is too small beside the number | P2-1124 |
@@ -294,8 +297,20 @@ None: no system has 2 open rows of one class.
 | R-239 | 12-11 | self | props | - | 10m | K4 balcony stack | two neighbours can pick the same green paint | P2-968 |
 | R-240 | 12-11 | self | props | - | 3m | single bay __bake_ rows | look-dev single bay rows draw StandardMaterial3D, so curtains stay neutral and both add-ons show at once | P2-968 |
 | R-241 | 12-11 | self | K4 kit | - | check | pieces | ground floor swap, parapet, tank and wing pieces not built; stacks repeat the upper bay on the ground floor | P2-968 |
+| R-242 | 12-11 | self | combat | - | check | combat.json | numbers GAME.md does not give (limb 0.75x, regen 10 a second, knockdown 1.6 s, 12 ticks between shots, reload 1.5 s, fist and lathi move ticks) need a playtest feel check | P2-1144 |
+| R-243 | 12-11 | self | world registry | - | check | pilot | Sunehri Masjid has no footprint and the National War Memorial has no entry; Bangla Sahib, Hanuman Mandir, Fatehpuri Masjid, Gauri Shankar and Sacred Heart are missing from the registry, so they have no no-combat zones | P2-1145 |
+| R-244 | 12-11 | self | combat | - | check | Raj Ghat zone | the zone uses the whole 65 ha park outline; confirm in play it does not spill onto the Ring Road | P2-1145 |
+| R-245 | 12-11 | self | content | - | check | cue lead:wrong:civilian_hurt | no line rows or voice ids exist for the cue yet | P2-1145 |
+| R-246 | 12-11 | self | combat | - | check | fighter_brain.gd | 581 of 600 lines; P3-029 should split out the event reactions before adding more | P2-1146 |
+| R-247 | 12-11 | self | combat | - | check | fighter_brain | two attackers land about 200 hits on the test player in 60 s; check thug damage pacing in play (P3-029) | P2-1146 |
+| R-248 | 12-11 | self | combat | - | check | fighter_brain | nothing ends an arrest yet; the busted after 3 s held count belongs to the wanted core (P2-1147) and P3-031 | P2-1146 |
+| R-249 | 12-11 | self | police | - | check | wanted.json stations, hospitals | wake points are hand-picked near the slice districts; snap each to a lane or footpath of the bake and check it lies inside the pilot outline (P3-031) | P2-1147 |
+| R-250 | 12-11 | self | traffic | - | perf | frame f:jf4962/63 | runs .0 and .4 stay at 4 grants a minute with every approach saturated (P2-1156 carries the 20 s and 30 s bars) | P2-1140 |
+| R-251 | 12-11 | self | hud | - | 3m | pause menu HUD page | grey page with no Paused header; the final look is refine work | P2-1148 |
+| R-252 | 12-11 | self | hud | - | check | gp_hud_settings | the reduced motion strip samples only 6 frames in 1 s because each shot takes wall time (test_reduced_has_no_slide covers every frame) | P2-1148 |
+| R-253 | 12-11 | self | traffic | - | car | frame Ring Road by the ISBT, junction cluster f:jf4962/63 (traffic_ring_frame_space) | frame bars not met: longest stand 30.1 s (bar 20) and longest grant wait 47.5 s (bar 30), 18.3 grants against 28.1 asks a minute on main (P2-1140). Scenarios and the soak judge the frame with standS 40 as a lock ceiling until this row closes. Levers in order: re-measure after the split lane plan P2-1157 frees the f:jf4853 exits; then the parked phase module (branch task/P2-1156-junction-phases 9b20b59bd); then ring density (32f6f6d36). DEFERRED.md rows. | P2-1156 |
 
-## Closed rows (35)
+## Closed rows (36)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From | Closed |
 |---|---|---|---|---|---|---|---|---|---|
@@ -329,6 +344,7 @@ None: no system has 2 open rows of one class.
 | R-162 | 12-10 | self | minimap | - | car | giver square | the giver's marigold square can sit under the arrow disc | P2-1119 | 12-10 by P2-1120: gp_minimap_marks_giver: the giver disc moves sideways off the arrow disc, 0 px overlap |
 | R-173 | 12-10 | self | hud | - | car | top right | the money still draws on the old grey panel beside the panel-free stars | P2-1122 | 12-10 by P2-1124: fixed in the text group rework |
 | R-174 | 12-10 | self | hud | - | 10m | top right | large gap between the chips and the money (the empty reserved weapon slot) | P2-1122 | 12-10 by P2-1123: each top right group takes room only as far as it shows; money ends at 203 px with no weapon |
+| R-179 | 12-10 | self | hud | - | check | hud.gd | the file is at exactly the 600 line limit; split it before the next HUD addition | P2-1123 | 12-11 by P2-1148: hud.gd split to 516 lines (hud_settings.gd, hud_usables.gd); every HUD file under 600 |
 | R-189 | 12-10 | self | hud | - | 10m | M01 station caption | the caption caught mid fade still reads light over sunlit asphalt even with the day halo | P2-1125 | 12-11 by P2-1142: contrast test over six grounds passes; sheets read |
 | R-194 | 12-10 | self | hud | - | 10m | compass | letters barely legible at 10 m | P2-1125 | 12-11 by P2-1142: contrast test over six grounds passes; sheets read |
 | R-196 | 12-10 | self | hud | - | 10m | saved note | SAVED / MISSION DONE tiny and low contrast by day | P2-1125 | 12-11 by P2-1142: contrast test over six grounds passes; sheets read |

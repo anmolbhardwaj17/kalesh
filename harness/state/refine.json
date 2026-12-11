@@ -2295,7 +2295,12 @@
       "where": "hud.gd",
       "what": "the file is at exactly the 600 line limit; split it before the next HUD addition",
       "from": "P2-1123",
-      "state": "open"
+      "state": "closed",
+      "closed": {
+        "at": "2026-12-11T08:01:19.879Z",
+        "by": "P2-1148",
+        "note": "hud.gd split to 516 lines (hud_settings.gd, hud_usables.gd); every HUD file under 600"
+      }
     },
     {
       "id": "R-180",
@@ -3064,6 +3069,150 @@
       "where": "pieces",
       "what": "ground floor swap, parapet, tank and wing pieces not built; stacks repeat the upper bay on the ground floor",
       "from": "P2-968",
+      "state": "open"
+    },
+    {
+      "id": "R-242",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "combat",
+      "class": "",
+      "sev": "check",
+      "where": "combat.json",
+      "what": "numbers GAME.md does not give (limb 0.75x, regen 10 a second, knockdown 1.6 s, 12 ticks between shots, reload 1.5 s, fist and lathi move ticks) need a playtest feel check",
+      "from": "P2-1144",
+      "state": "open"
+    },
+    {
+      "id": "R-243",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "world registry",
+      "class": "",
+      "sev": "check",
+      "where": "pilot",
+      "what": "Sunehri Masjid has no footprint and the National War Memorial has no entry; Bangla Sahib, Hanuman Mandir, Fatehpuri Masjid, Gauri Shankar and Sacred Heart are missing from the registry, so they have no no-combat zones",
+      "from": "P2-1145",
+      "state": "open"
+    },
+    {
+      "id": "R-244",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "combat",
+      "class": "",
+      "sev": "check",
+      "where": "Raj Ghat zone",
+      "what": "the zone uses the whole 65 ha park outline; confirm in play it does not spill onto the Ring Road",
+      "from": "P2-1145",
+      "state": "open"
+    },
+    {
+      "id": "R-245",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "content",
+      "class": "",
+      "sev": "check",
+      "where": "cue lead:wrong:civilian_hurt",
+      "what": "no line rows or voice ids exist for the cue yet",
+      "from": "P2-1145",
+      "state": "open"
+    },
+    {
+      "id": "R-246",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "combat",
+      "class": "",
+      "sev": "check",
+      "where": "fighter_brain.gd",
+      "what": "581 of 600 lines; P3-029 should split out the event reactions before adding more",
+      "from": "P2-1146",
+      "state": "open"
+    },
+    {
+      "id": "R-247",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "combat",
+      "class": "",
+      "sev": "check",
+      "where": "fighter_brain",
+      "what": "two attackers land about 200 hits on the test player in 60 s; check thug damage pacing in play (P3-029)",
+      "from": "P2-1146",
+      "state": "open"
+    },
+    {
+      "id": "R-248",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "combat",
+      "class": "",
+      "sev": "check",
+      "where": "fighter_brain",
+      "what": "nothing ends an arrest yet; the busted after 3 s held count belongs to the wanted core (P2-1147) and P3-031",
+      "from": "P2-1146",
+      "state": "open"
+    },
+    {
+      "id": "R-249",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "police",
+      "class": "",
+      "sev": "check",
+      "where": "wanted.json stations, hospitals",
+      "what": "wake points are hand-picked near the slice districts; snap each to a lane or footpath of the bake and check it lies inside the pilot outline (P3-031)",
+      "from": "P2-1147",
+      "state": "open"
+    },
+    {
+      "id": "R-250",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "traffic",
+      "class": "",
+      "sev": "perf",
+      "where": "frame f:jf4962/63",
+      "what": "runs .0 and .4 stay at 4 grants a minute with every approach saturated (P2-1156 carries the 20 s and 30 s bars)",
+      "from": "P2-1140",
+      "state": "open"
+    },
+    {
+      "id": "R-251",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "hud",
+      "class": "",
+      "sev": "3m",
+      "where": "pause menu HUD page",
+      "what": "grey page with no Paused header; the final look is refine work",
+      "from": "P2-1148",
+      "state": "open"
+    },
+    {
+      "id": "R-252",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "hud",
+      "class": "",
+      "sev": "check",
+      "where": "gp_hud_settings",
+      "what": "the reduced motion strip samples only 6 frames in 1 s because each shot takes wall time (test_reduced_has_no_slide covers every frame)",
+      "from": "P2-1148",
+      "state": "open"
+    },
+    {
+      "id": "R-253",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "traffic",
+      "class": "",
+      "sev": "car",
+      "where": "frame Ring Road by the ISBT, junction cluster f:jf4962/63 (traffic_ring_frame_space)",
+      "what": "frame bars not met: longest stand 30.1 s (bar 20) and longest grant wait 47.5 s (bar 30), 18.3 grants against 28.1 asks a minute on main (P2-1140). Scenarios and the soak judge the frame with standS 40 as a lock ceiling until this row closes. Levers in order: re-measure after the split lane plan P2-1157 frees the f:jf4853 exits; then the parked phase module (branch task/P2-1156-junction-phases 9b20b59bd); then ring density (32f6f6d36). DEFERRED.md rows.",
+      "from": "P2-1156",
       "state": "open"
     }
   ],

@@ -67,7 +67,7 @@ const chainEnd = (ch) => {
   if (e.kind === 'foreign') return { ...end, verdict: 'queue (ends at a body the ring does not own)' };
   return { ...end, verdict: 'lock (ends at a standing body with no grant)' };
 };
-const chainLine = (ch) => ch.chain.map((e) => `${e.id} ${e.kind} on ${e.piece} ofs ${e.ofs}${e.req ? ` req ${e.req.why}/${e.req.by} asked ${e.req.askedAt} granted ${e.req.grantedAt}` : ''} room ${e.room ? `${e.room.why}/${e.room.by}` : '-'} [${e.rule || ''}]`).join(' -> ') + (ch.loop ? ' (loop)' : '');
+const chainLine = (ch) => ch.chain.map((e) => `${e.id} ${e.kind} on ${e.piece}${e.rear && e.rear !== e.piece ? ` (rear ${e.rear})` : ''} v ${e.speed} ofs ${e.ofs}${e.req ? ` req ${e.req.why}/${e.req.by} asked ${e.req.askedAt} granted ${e.req.grantedAt}` : ''} room ${e.room ? `${e.room.why}/${e.room.by}` : '-'}${e.held && e.held.path ? ` held ${e.held.path}${e.held.follow ? ' follow' : ''}${e.held.clear ? ' clear' : ''}${e.held.lead ? ` lead ${e.held.lead}` : ''} at ${e.held.grantedAt}` : ''}${e.claim !== undefined ? ` claim +${e.claim}` : ''} [${e.rule || ''}]`).join(' -> ') + (ch.loop ? ' (loop)' : '');
 const load0 = window.__hostLoad ? window.__hostLoad() : null;
 for (let t = 0; t < watch; t += 2) {
   await S.waitSim(2);
@@ -123,8 +123,27 @@ if (info.space && P.jxOf) {
   const jx = await D.traffic('junctions', { of: P.jxOf });
   const aps = jx.approaches || [];
   jxSum = { grantsPerMin: Math.round(aps.reduce((a, x) => a + (x.grantsPerMin || 0), 0) * 10) / 10, asksPerMin: Math.round(aps.reduce((a, x) => a + (x.asksPerMin || 0), 0) * 10) / 10,
+    platoonPerMin: Math.round(aps.reduce((a, x) => a + (x.platoonPerMin || 0), 0) * 10) / 10,
     maxWaitS: Math.max(0, ...aps.map((x) => Math.max(x.maxWait || 0, x.longestNow || 0))) };
   S.log('junction cluster', jxSum);
+  // (P2-1140) per approach: asks, grants and platoon grants (followers granted behind a moving leader) a minute, the
+  // longest wait and what refuses the oldest request; then the paths named in params jxPair ({label, paths}) summed on
+  // their own line (the merge pair f:jf4963.4/f:jf4963.0 into f:s1887.4 at the frame)
+  S.log('junction approaches', aps.map((a) => `${a.approach} asks ${a.asksPerMin}/min grants ${a.grantsPerMin}/min platoon ${a.platoonPerMin}/min longest wait ${Math.max(a.maxWait || 0, a.longestNow || 0)} s oldest ${a.oldestWhy || '-'} by ${a.oldestBy || '-'}`));
+  if (P.jxPair) {
+    const pr = { label: P.jxPair.label, asks: 0, grants: 0, platoon: 0, asksPerMin: 0, grantsPerMin: 0, platoonPerMin: 0, maxWaitS: 0 };
+    for (const a of aps) {
+      for (const [pid, c] of Object.entries(a.byPath || {})) {
+        if (!P.jxPair.paths.includes(pid) || typeof c !== 'object') continue;
+        const span = a.span || 60;
+        pr.asks += c.asks || 0; pr.grants += c.grants || 0; pr.platoon += c.platoon || 0;
+        pr.asksPerMin += (c.asks || 0) * 60 / span; pr.grantsPerMin += (c.grants || 0) * 60 / span; pr.platoonPerMin += (c.platoon || 0) * 60 / span;
+        pr.maxWaitS = Math.max(pr.maxWaitS, c.maxWait || 0, Object.keys(a.byPath).length === 1 ? (a.longestNow || 0) : 0);
+      }
+    }
+    for (const k of ['asksPerMin', 'grantsPerMin', 'platoonPerMin', 'maxWaitS']) pr[k] = Math.round(pr[k] * 10) / 10;
+    S.log('junction pair', pr);
+  }
   if (P.mainStand !== undefined || P.mainGrants !== undefined) S.log('beside main', { standS: standMax.s, mainStandS: P.mainStand, grantsPerMin: jxSum.grantsPerMin, mainGrantsPerMin: P.mainGrants, asksPerMin: jxSum.asksPerMin, maxWaitS: jxSum.maxWaitS });
   S.log('junction order', { capS: jx.capS, now: jx.now, approaches: (jx.approaches || []).map((a) => ({ approach: a.approach, cluster: a.cluster, rank: a.rank, cls: a.cls, asks: a.asks, grants: a.grants, asksPerMin: a.asksPerMin, grantsPerMin: a.grantsPerMin, maxWaitS: a.maxWait, waiting: a.waiting, longestNowS: a.longestNow, oldestWhy: a.oldestWhy, oldestBy: a.oldestBy, byInfo: a.byInfo })) });
 }

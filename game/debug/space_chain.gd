@@ -48,6 +48,9 @@ static func link(traffic: Node, sp: RefCounted, jn: RefCounted, o: Variant) -> D
 	if b.is_empty():
 		e["next"] = null
 		return e
+	# (P2-1140) the piece its rear stands on (a long body's tail left on a junction path)
+	var rs: Array = sp.route_spans(b, float(b.rear), float(b.rear) + 0.01)
+	e["rear"] = str(rs[0][0]) if not rs.is_empty() else ""
 	var q: Dictionary = (jn.reqs as Dictionary).get(o, {})
 	var next: Variant = null
 	if not q.is_empty():
@@ -57,6 +60,10 @@ static func link(traffic: Node, sp: RefCounted, jn: RefCounted, o: Variant) -> D
 		e["rule"] = _req_rule(sp, jn, b, q)
 	elif (jn.held as Dictionary).has(o):
 		e["held"] = JxOrder.times(jn, o)
+		var h: Dictionary = jn.held[o]
+		(e.held as Dictionary).merge({"path": str(h.path), "follow": bool(h.follow), "clear": bool(h.get("clear", false)), "lead": str(h.get("lead", ""))})
+	# (P2-1140) how far its claim reaches past its body front, metres
+	e["claim"] = snappedf(float(b.front) - float(b.u) - float(b.hl), 0.01)
 	var rm: Dictionary = sp.room(o)
 	e["room"] = {"m": snappedf(float(rm.get("m", 0.0)), 0.01), "by": str(rm.get("by", "")), "why": str(rm.get("why", "")), "piece": str(rm.get("piece", "")), "q": str(rm.get("q", ""))}
 	if next == null:
@@ -99,8 +106,8 @@ static func _pair_rule(sp: RefCounted, me: Dictionary, pid: String, q: String, b
 			var by: Dictionary = sp.bodies.get(by_o, {})
 			return "apart (gap %.2f m, bands %.2f + %.2f m)" % [float(ap.gap), Follow.band(me, float(ap.side)), Follow.band(by, float(ap.qside))]
 		if not Follow.pair(sp, pid, c).is_empty():
-			return "shallow"
+			return "shallow (%s, %s)" % [pid, q]
 		if not Follow.opp(sp, pid, c).is_empty():
-			return "opposite"
-		return "cross"
+			return "opposite (%s, %s)" % [pid, q]
+		return "cross (%s, %s)" % [pid, q]
 	return "C (%s, %s)" % [pid, q]

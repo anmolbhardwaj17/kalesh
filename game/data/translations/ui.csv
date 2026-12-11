@@ -190,3 +190,27 @@ prompt_get_in,Get in %s
 prompt_get_out,Get out
 prompt_pick_up,Pick up %s
 prompt_open,Open %s
+hud_set_entry,HUD settings
+hud_set_title,HUD
+hud_set_minimap,Minimap
+hud_set_compass,Compass
+hud_set_vitals,Health
+hud_set_money,Money
+hud_set_speed,Speed
+hud_set_hints,Control hints
+hud_set_prompts,Prompts
+hud_set_captions,Subtitles
+hud_set_wanted,Wanted and weapon
+hud_set_navigation,Navigation
+hud_set_sub_size,Subtitle size
+hud_set_reduced,Reduced motion
+hud_set_off,Off
+hud_set_dynamic,Dynamic
+hud_set_on,On
+hud_set_nav_both,Line and chevrons
+hud_set_nav_line,Route line only
+hud_set_nav_chevrons,Chevrons only
+hud_set_sub_normal,Normal
+hud_set_sub_large,Large
+hud_set_sub_larger,Larger
+hud_set_keys,Up Down pick a row   Left Right change it   or click   Esc or P back

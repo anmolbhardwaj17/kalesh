@@ -12,10 +12,15 @@
 ## R Restart mission, Backspace Quit mission; a pick closes the menu, then the runner acts. state().pause.mission.
 ## P2-1102: the Map entry (a click, or M `map_screen` in the open menu) closes the menu and opens the map screen
 ## (MapScreen.open_from_pause); closing the map goes back to play. state().pause.mapRect.
+## P2-1148: the HUD entry (a click, or H in the open menu) shows the HUD page (game/ui/hud/settings_page.gd) in place
+## of the menu: Up and Down pick a row, Left and Right change it, a click on a choice picks it; Esc or P goes back to
+## the menu. state().pause.page ("main" or "hud"), hudRect and hudPage.
 extends CanvasLayer
 
 const Presets := preload("res://core/time_presets.gd")
 const MissionPanel := preload("res://ui/hud/mission_panel.gd")
+const SettingsPage := preload("res://ui/hud/settings_page.gd")
+const Words := preload("res://ui/hud/hud_words.gd")
 
 const BG := Color(0.08, 0.09, 0.1, 0.8)
 const INK := Color("#fbf7ea")
@@ -55,6 +60,11 @@ var _note: Label
 ## P2-1069: the mission panel (game/ui/hud/mission_panel.gd), shown while a mission runs.
 var _mission: MissionPanel
 var _map_button: Button
+## P2-1148: the menu's own content, the HUD entry and the HUD page; page is "main" or "hud".
+var _main: VBoxContainer
+var _hud_button: Button
+var _page: SettingsPage
+var page := "main"
 ## Why the Map entry last did not open the map ("" when it did).
 var map_refused := ""
 
@@ -93,9 +103,14 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_panel = _make_panel(BG)
 	add_child(_panel)
+	var outer := VBoxContainer.new()
+	_panel.add_child(outer)
 	var box := VBoxContainer.new()
 	box.add_theme_constant_override("separation", 8)
-	_panel.add_child(box)
+	outer.add_child(box)
+	_main = box
+	_page = SettingsPage.new()
+	outer.add_child(_page)
 	_title = _label(box, INK, "Paused")
 	_mission = MissionPanel.new()
 	box.add_child(_mission)
@@ -105,6 +120,12 @@ func _ready() -> void:
 	_map_button.text = "M   Map"
 	_map_button.pressed.connect(open_map)
 	box.add_child(_map_button)
+	_hud_button = Button.new()
+	_hud_button.focus_mode = Control.FOCUS_NONE
+	_hud_button.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	_hud_button.text = "H   " + Words.word("hud_set_entry")
+	_hud_button.pressed.connect(show_page.bind("hud"))
+	box.add_child(_hud_button)
 	_row_label = _label(box, INK, "Time of day")
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 6)
@@ -155,12 +176,15 @@ func _process(delta: float) -> void:
 	var map := get_node_or_null("/root/MapScreen")
 	var map_open: bool = map != null and bool(map.get("is_open"))
 	if _just("pause_menu") and not fly_menu and not _fly_menu_prev and not map_open and not _map_prev:
-		set_open(not is_open)
+		if is_open and page != "main":
+			show_page("main")
+		else:
+			set_open(not is_open)
 	_fly_menu_prev = fly_menu
 	_map_prev = map_open
-	if is_open and _just("map_screen"):
+	if is_open and page == "main" and _just("map_screen"):
 		open_map()
-	var choice := _mission.poll()
+	var choice := _mission.poll() if page == "main" else ""
 	if choice != "" and is_open:
 		set_open(false)
 		_mission.choose(choice)
@@ -177,7 +201,14 @@ func _input(event: InputEvent) -> void:
 	if not is_open or not (event is InputEventKey) or not event.pressed or event.echo:
 		return
 	var k: int = event.physical_keycode if event.physical_keycode != 0 else event.keycode
-	if k == KEY_LEFT or k == KEY_RIGHT:
+	if page == "hud":
+		if _page.key(k):
+			get_viewport().set_input_as_handled()
+		return
+	if k == KEY_H:
+		show_page("hud")
+		get_viewport().set_input_as_handled()
+	elif k == KEY_LEFT or k == KEY_RIGHT:
 		pick(Presets.cycled(_hour(), -1 if k == KEY_LEFT else 1))
 		get_viewport().set_input_as_handled()
 	elif k >= KEY_1 and k < KEY_1 + Presets.count():
@@ -212,11 +243,22 @@ func set_open(on: bool) -> void:
 		if _held and clock != null:
 			clock.hold({"release": true})
 		_held = false
+		show_page("main")
 	if not _verify():
 		var fly := get_node_or_null("/root/FlyMode")
 		var flying: bool = fly != null and bool(fly.get("on"))
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if on or not flying else Input.MOUSE_MODE_CAPTURED
 	_event("pause", {"open": on})
+
+
+## Shows the menu's own content ("main") or the HUD page ("hud") in the open menu.
+func show_page(p: String) -> void:
+	page = p if p in ["main", "hud"] else "main"
+	_main.visible = page == "main"
+	_page.visible = page == "hud"
+	if page == "hud":
+		_page.refresh()
+	_layout()
 
 
 ## The Map entry: closes the menu, then the map screen opens (it refuses over the menu).
@@ -291,7 +333,8 @@ func info() -> Dictionary:
 	for l in _help:
 		help.append(l.text)
 	return {"open": is_open, "held": _held, "preset": Presets.PRESETS[cur].id if cur >= 0 else "", "picks": picks,
-		"lastPick": last_pick, "mission": _mission.info(), "mapRect": _rect_of(_map_button) if is_open else null, "mapRefused": map_refused, "note": _note.text if _note_panel.visible else "", "help": help,
+		"lastPick": last_pick, "mission": _mission.info(), "mapRect": _rect_of(_map_button) if is_open else null, "mapRefused": map_refused,
+		"page": page, "hudRect": _rect_of(_hud_button) if is_open and page == "main" else null, "hudPage": _page.info(), "note": _note.text if _note_panel.visible else "", "help": help,
 		"presets": Presets.PRESETS.map(func(p: Dictionary) -> String: return str(p.id))}
 
 
@@ -338,6 +381,8 @@ func _layout() -> void:
 	for b in _buttons:
 		b.add_theme_font_size_override("font_size", int(14 * _k))
 	_map_button.add_theme_font_size_override("font_size", int(16 * _k))
+	_hud_button.add_theme_font_size_override("font_size", int(16 * _k))
+	_page.set_scale_k(_k)
 	for l in _help:
 		l.add_theme_font_size_override("font_size", int(13 * _k))
 		l.custom_minimum_size = Vector2(minf(820.0 * _k, size.x * 0.86), 0)

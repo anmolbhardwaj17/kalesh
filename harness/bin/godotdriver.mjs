@@ -497,7 +497,7 @@ async function relaunch(ctx, step) {
   const controlMs = Date.now() - t0;
   const before = progressDigest(reply.progress);
   const after = progressDigest(p);
-  const summary = { slot: reply.slot, quitMs, readyMs, controlMs, load: loadNow(), quitSave: reply.progress.lastSave, lastLoad: p?.lastLoad ?? null, before, after, diff: p ? digestDiff(before, after) : ['no progress after the relaunch'], query: spec.query };
+  const summary = { slot: reply.slot, quitMs, readyMs, controlMs, load: loadNow(), quitSave: reply.progress.lastSave, quitSettings: reply.progress.settings ?? null, lastLoad: p?.lastLoad ?? null, before, after, diff: p ? digestDiff(before, after) : ['no progress after the relaunch'], query: spec.query };
   console.log(`  ${relaunchLine(summary)}`);
   (ctx.relaunches ||= []).push(summary);
   page.win.__relaunch = JSON.parse(JSON.stringify(summary));

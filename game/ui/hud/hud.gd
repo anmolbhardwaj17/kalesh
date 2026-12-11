@@ -23,6 +23,9 @@
 ## Hidden as a whole on pause, under a node of the group "hud_cover" (the map screen, cards), in fly mode and with no
 ## player. Words from game/data/translations/ui.csv (hud_words.gd). The logic is hud_model.gd, stepped on SimClock.
 ## P2-1101: the H key (hud_minimise) cycles the motion module's minimise layout (hud_motion.gd next_layout()).
+## P2-1148: `settings` (hud_settings.gd) holds the HUD page's choices (per group Off, Dynamic or On, navigation,
+## subtitle size, reduced motion), read from the profile's settings file on the first frame and written there by
+## set_setting(); the usable dots and the object prompt are drawn by hud_usables.gd (split from here).
 ## Debug: hud('info') and hud('demo', opts) through game/debug/mission_routes.gd (docs/GAME_HOOKS.md "HUD").
 extends CanvasLayer
 
@@ -39,6 +42,8 @@ const Wanted := preload("res://ui/hud/hud_wanted.gd")
 const Weapon := preload("res://ui/hud/hud_weapon.gd")
 const Text := preload("res://ui/hud/hud_text.gd")
 const Style := preload("res://ui/hud/hud_style.gd")
+const Usables := preload("res://ui/hud/hud_usables.gd")
+const Settings := preload("res://ui/hud/hud_settings.gd")
 const CONFIG := "res://data/hud.json"
 
 ## Sizes at 1080p (px): minimap slot driving and on foot (a rounded rectangle about 1.7 to 1 as in the owner's GTA VI
@@ -61,6 +66,12 @@ const DEMO_TEXT_S := 6.0
 
 var model := Model.new()
 var motion := Motion.new()
+## The HUD page's choices (P2-1148); settings_loaded once the profile's settings applied; settings_write the last write.
+var settings := Settings.new()
+var settings_loaded := false
+var settings_write := {}
+## A save core to keep the settings in instead of the SaveGame autoload's (tests set it before the first frame).
+var settings_store: Object = null
 ## The control hint stack bottom right and the prompt settings (hud_hints.gd, P2-1100).
 var hints := Hints.new()
 var config_errors: Array[String] = []
@@ -150,6 +161,7 @@ func _ready() -> void:
 	weapon = Weapon.new()
 	config_errors.append_array(weapon.load_config(cfg))
 	_root.add_child(weapon)
+	settings.load_defaults(cfg)
 	if not config_errors.is_empty():
 		push_warning("hud: %s; using the defaults" % ", ".join(config_errors))
 	var clock := get_node_or_null("/root/SimClock")
@@ -200,6 +212,8 @@ func _input(event: InputEvent) -> void:
 
 
 func _process(delta: float) -> void:
+	if not settings_loaded:
+		_load_settings()
 	_read_events()
 	var player := get_tree().get_first_node_in_group("player") as Node3D
 	var pm := get_tree().get_first_node_in_group("player_mode")
@@ -229,6 +243,44 @@ func _process(delta: float) -> void:
 	usables = Prompt.with_demo(usables) if hints.model.in_world else {"dots": [], "prompt": {}}
 	_show(delta)
 	hints.frame(self)
+
+
+## The profile's HUD settings over the hud.json defaults (SaveGame read them at boot), applied once.
+func _load_settings() -> void:
+	# a play scene only, as SaveGame: the headless test runner has no current scene and never reads the player's file
+	if settings_store == null and get_tree().current_scene == null:
+		return
+	settings_loaded = true
+	var st := _store()
+	var stored: Variant = st.settings.get("hud") if st != null else null
+	if stored is Dictionary:
+		var errs := settings.from_dict(stored)
+		if not errs.is_empty():
+			push_warning("hud: settings %s; kept the defaults there" % ", ".join(errs))
+	settings.apply(self)
+
+
+## Where the settings live: settings_store (a save.gd core, tests) or the SaveGame autoload's profile.
+func _store() -> Object:
+	if settings_store != null:
+		return settings_store
+	var sg := get_node_or_null("/root/SaveGame")
+	return sg.get("save") if sg != null else null
+
+
+## The HUD page's change (settings_page.gd): row id to value, applied at once and written to the profile. True when
+## it changed.
+func set_setting(id: String, value: String) -> bool:
+	if not settings.set_row(id, value):
+		return false
+	settings.apply(self)
+	var st := _store()
+	var ok: bool = st != null and st.set_settings("hud", settings.to_dict())
+	settings_write = {"ok": ok, "row": id, "value": value, "file": st.settings_path() if st != null else ""}
+	var ev := get_node_or_null("/root/GameEvents")
+	if ev != null:
+		ev.emit_event("hud:settings", {"row": id, "value": value, "saved": ok})
+	return true
 
 
 ## --- readings ---------------------------------------------------------------------------------------------------
@@ -429,7 +481,7 @@ func _show(delta: float) -> void:
 	_apply("minimap", _map_slot, Vector2(mx, screen.y - my - ms.y))
 	# bottom right: the speed in a vehicle (the hint stack above it, hud_hints.gd)
 	Text.speed(self, mx, my, driving)
-	_show_usables()
+	Usables.show(self)
 
 
 ## Draws a group's control through the motion module: shown while wanted or fading, its alpha, its slide offset.
@@ -462,72 +514,3 @@ func _bottom_base(delta: float, my: float, driving: bool) -> void:
 ## The bottom centre base line for the subtitle (subtitles.gd): its panel's bottom edge sits on it.
 func bottom_base() -> float:
 	return base_y if base_y > 0.0 else get_viewport().get_visible_rect().size.y * (1.0 - Model.MARGIN_H)
-
-
-func _show_usables() -> void:
-	var cam := get_viewport().get_camera_3d()
-	var pts := PackedVector2Array()
-	var p: Dictionary = usables.prompt
-	for i: Dictionary in Prompt.dot_items(usables.dots):
-		if not p.is_empty() and str(i.id) == str(p.id):
-			continue
-		var s: Variant = _on_screen(cam, i.anchor)
-		if s != null:
-			pts.append(s)
-	_dots.r = 5.0 * k
-	_dots.modulate.a = hints.model.opacity() if motion.mode_of("prompts") != "off" else 0.0
-	_dots.pts = pts
-	_dots.queue_redraw()
-	var on := not p.is_empty()
-	var new_target := on and str(p.id) != _prompt_id
-	_prompt_id = str(p.id) if on else ""
-	motion.want("prompts", on, on, new_target)
-	if not on:
-		if not motion.drawn("prompts"):
-			prompt_at = ""
-			prompt_geo = {}
-		_apply("prompts", _prompt, _prompt_base)
-		_prompt.modulate.a *= hints.model.opacity()
-		return
-	Prompt.fill_rows(_prompt_rows, p.verbs, str(p.name), k, pad_in_use)
-	_prompt.size = Vector2.ZERO
-	var size := _prompt.get_combined_minimum_size()
-	_prompt.size = size
-	var target: Variant = p.get("target", p.anchor)
-	var s2: Variant = _on_screen(cam, target)
-	var mg := Model.margin(screen)
-	var pos := Vector2.ZERO
-	prompt_geo = {}
-	if s2 != null:
-		prompt_at = "object"
-		prompt_geo = Prompt.stand(cam, p, s2, size, k, screen, mg, player_node() if mode == "foot" else null)
-		pos = Prompt.keep_out((prompt_geo.pos as Vector2), size, _prompt_blocks(), screen, mg).round()
-	else:
-		prompt_at = "fallback"
-		pos = Vector2((screen.x - size.x) * 0.5, base_y - size.y).round()
-	_prompt_base = pos
-	_apply("prompts", _prompt, pos)
-	_prompt.modulate.a *= hints.model.opacity()
-
-
-## The drawn HUD groups a prompt on its object keeps off (P2-1125): every visible group's rect but the prompt's own and
-## the caption's (the caption keeps off the prompt).
-func _prompt_blocks() -> Array:
-	var out := []
-	var rects := Info.group_rects(self)
-	for n: String in Info.visible_names(self):
-		if n == "prompts" or n == "subtitles":
-			continue
-		var r: Rect2 = rects.get(n, Rect2())
-		if r.size.x > 0.0 and r.size.y > 0.0:
-			out.append(r)
-	return out
-
-
-## A world point on screen inside the safe area, or null (behind the camera or outside).
-func _on_screen(cam: Camera3D, at: Variant) -> Variant:
-	if cam == null or not (at is Vector3) or cam.is_position_behind(at):
-		return null
-	var s := cam.unproject_position(at)
-	var safe := Rect2(Vector2(Model.MARGIN_X, Model.MARGIN_Y) * k, screen - Vector2(Model.MARGIN_X, Model.MARGIN_Y) * 2.0 * k)
-	return s if safe.has_point(s) else null
