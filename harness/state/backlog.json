@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-11T15:03:29.373Z",
+  "updated": "2026-12-11T15:03:32.863Z",
   "phases": [
     {
       "id": "P0",
@@ -42498,7 +42498,7 @@
     },
     {
       "id": "P2X-013",
-      "phase": "P2X",
+      "phase": "P2",
       "title": "Crew agent files: showrunner, DP, editor, sound designer, finisher",
       "desc": "Film lane task (lane reel, worktree .worktrees/reel). Parked in P2X until the owner OKs harness/design/VIDEO_ENGINE_PLAN.md; read that plan first, section 'The crew'. Replan RP-199. Pillar: 2 Filmi, never cheap (one film toolset for marketing pieces, cutscene previs and mission intros). cutroom/agents/showrunner.md, dp.md, editor.md, sound.md and finisher.md: five maker files, project-agnostic (the guard test covers them), model opus. Each states its stage, its inputs, the one output file, the skills it loads (the frontmatter skills list), what it never does, and its self-check (a maker check is never a verdict; only the preflight, the critic and the owner pass a piece). The table in the plan section is the source: the showrunner writes the treatment (the idea in one sentence, the hook, the structure laid on the sections of the track, what lands on the drop, five candidate lines) and later the fix list from the critic notes; the DP writes the shot plan from scout stills and numbers and never from coordinates alone; the editor cuts the animatic on previs plates, then the cut on the beat map, picture only; the sound designer writes the cue sheet from the cut, the beat map and the listen sheet; the finisher sets the look, the per-clip trims, the titles, the end card and the delivery. A sync script (cutroom/bin/sync-agents.mjs) copies them to .claude/agents/cutroom-<role>.md under a generated header. In the same change .claude/agents/director.md and editor.md are removed and their Kalesh lines (the respect rule of GAME.md, no real brand logos, harness/design/REELS.md as the house rulebook, plain English with no em dashes) go to harness/film/PROJECT_NOTES.md, which the Kalesh config lists as a house rule file. Files: the film lane edits only cutroom/, harness/film/, game/cine, game/data/cine, game/debug/reel_*.gd and the crew agent files; shared files (project.godot, scenarios.json, GAME_HOOKS.md, ARCHITECTURE.md, READ_MAP.md, package.json, the merge check area list) take small appends only; it never edits game/world, game/render, game/ai, game/vehicles, game/missions, game/ui or game/core/save.gd.",
       "accept": [
