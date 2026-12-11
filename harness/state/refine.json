@@ -2698,6 +2698,66 @@
       "what": "5 bodies taken out as stuck in the CP run, not compared with main",
       "from": "P2-1154",
       "state": "open"
+    },
+    {
+      "id": "R-216",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "hud",
+      "class": "",
+      "sev": "10m",
+      "where": "day text over pale sky",
+      "what": "soft edge still reads as a grey glow; the 4.5 bar needs about 67% dark within 3 px, lighter than GTA VI's shadow is blocked by dim text and dim star greys",
+      "from": "P2-1142",
+      "state": "open"
+    },
+    {
+      "id": "R-217",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "hud",
+      "class": "",
+      "sev": "10m",
+      "where": "Saved note",
+      "what": "SAVED / MISSION DONE draws over the KM/H unit in M01_end, day and night",
+      "from": "P2-1142",
+      "state": "open"
+    },
+    {
+      "id": "R-218",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "hud",
+      "class": "",
+      "sev": "10m",
+      "where": "tracker entry",
+      "what": "timer 11:00 drawn over the goal line while the tracker is still coming in (day M01_pickup, class of R-190)",
+      "from": "P2-1142",
+      "state": "open"
+    },
+    {
+      "id": "R-219",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "hud",
+      "class": "",
+      "sev": "3m",
+      "where": "ammo numerals",
+      "what": "slightly chunkier and brighter than the reference stencil numbers",
+      "from": "P2-1142",
+      "state": "open"
+    },
+    {
+      "id": "R-220",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "hud",
+      "class": "",
+      "sev": "3m",
+      "where": "minimap night",
+      "what": "a bit darker and less violet than the reference",
+      "from": "P2-1142",
+      "state": "open"
     }
   ],
   "notes": [

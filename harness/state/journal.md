@@ -3813,3 +3813,9 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-11 07:52 refine R-214 added from P2-1154 [check] traffic: Space.blocker uses the old lane's ofs for the new lane's spans, not the curve offsets c0 and cb
 - 2026-12-11 07:52 refine R-215 added from P2-1154 [check] traffic: 5 bodies taken out as stuck in the CP run, not compared with main
 - 2026-12-11 07:52 [P2-1155] start (attempt 1): Side by side lanes run together where the bodies' offsets leave room: the apart rule on the offset bound
+- 2026-12-11 08:13 [P2-1142] done: One soft HUD edge (12 thin layers by day, night unchanged) and one contrast test over six grounds for every text group; test fails on main (28 parts under the bar), 76 HUD and caption tests pass after. Weapon side view gets a light rim at night. Reader round: embossed day rim, tracker over brick and night pistol fixed. M01 day and night, gp_hud_* scenarios OK, 0 console errors. check:merge OK c670da428.
+- 2026-12-11 08:13 refine R-216 added from P2-1142 [10m] hud: soft edge still reads as a grey glow; the 4.5 bar needs about 67% dark within 3 px, lighter than GTA VI's shadow is blocked by dim text and dim star greys
+- 2026-12-11 08:13 refine R-217 added from P2-1142 [10m] hud: SAVED / MISSION DONE draws over the KM/H unit in M01_end, day and night
+- 2026-12-11 08:13 refine R-218 added from P2-1142 [10m] hud: timer 11:00 drawn over the goal line while the tracker is still coming in (day M01_pickup, class of R-190)
+- 2026-12-11 08:13 refine R-219 added from P2-1142 [3m] hud: slightly chunkier and brighter than the reference stencil numbers
+- 2026-12-11 08:13 refine R-220 added from P2-1142 [3m] hud: a bit darker and less violet than the reference

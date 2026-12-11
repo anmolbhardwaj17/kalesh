@@ -2,7 +2,7 @@
 
 Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows: 215 (open 191, closed 24). Open by sev: car 28, 10m 54, 3m 22, perf 19, check 68.
+Rows: 220 (open 196, closed 24). Open by sev: car 28, 10m 57, 3m 24, perf 19, check 68.
 
 ## How to use it
 
@@ -19,7 +19,7 @@ None: no system has 2 open rows of one class.
 
 ## Open rows by system
 
-- hud: 40 (car 1, 10m 26, 3m 5, check 8)
+- hud: 45 (car 1, 10m 29, 3m 7, check 8)
 - traffic: 39 (car 5, 10m 2, 3m 1, perf 8, check 23)
 - missions: 15 (car 2, 10m 6, 3m 1, check 6)
 - map screen: 8 (10m 6, check 2)
@@ -76,7 +76,7 @@ None: no system has 2 open rows of one class.
 - world/ai: 1 (check 1)
 - Yamuna: 1 (10m 1)
 
-## Open rows (191)
+## Open rows (196)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
@@ -271,6 +271,11 @@ None: no system has 2 open rows of one class.
 | R-213 | 12-11 | self | lookdev | - | check | 3 m cells | 3 m cells frame the bollard small | P2-835 |
 | R-214 | 12-11 | self | traffic | - | check | traffic_shift ask | Space.blocker uses the old lane's ofs for the new lane's spans, not the curve offsets c0 and cb | P2-1154 |
 | R-215 | 12-11 | self | traffic | - | check | CP ring | 5 bodies taken out as stuck in the CP run, not compared with main | P2-1154 |
+| R-216 | 12-11 | self | hud | - | 10m | day text over pale sky | soft edge still reads as a grey glow; the 4.5 bar needs about 67% dark within 3 px, lighter than GTA VI's shadow is blocked by dim text and dim star greys | P2-1142 |
+| R-217 | 12-11 | self | hud | - | 10m | Saved note | SAVED / MISSION DONE draws over the KM/H unit in M01_end, day and night | P2-1142 |
+| R-218 | 12-11 | self | hud | - | 10m | tracker entry | timer 11:00 drawn over the goal line while the tracker is still coming in (day M01_pickup, class of R-190) | P2-1142 |
+| R-219 | 12-11 | self | hud | - | 3m | ammo numerals | slightly chunkier and brighter than the reference stencil numbers | P2-1142 |
+| R-220 | 12-11 | self | hud | - | 3m | minimap night | a bit darker and less violet than the reference | P2-1142 |
 
 ## Closed rows (24)
 
