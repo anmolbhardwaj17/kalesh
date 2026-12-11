@@ -312,7 +312,9 @@ static func _extend(t: Node, a: Dictionary, sp: RefCounted, b: Dictionary, need:
 			return true
 		if last.is_empty():
 			return false
-		var nx: String = Live.next_of(t, a, last)
+		# (P2-1133) never into a road's end within the route horizon while another way leads on; with none, the way that
+		# leads on farthest, the body doomed (taken out once out of sight), never held at this piece's end
+		var nx: String = Live.choose(t, a, last)
 		if nx == "" or route.has(nx):
 			return false
 		sp.extend_route(a.id, PackedStringArray([nx]))
@@ -375,7 +377,7 @@ static func go(t: Node, a: Dictionary, _i: int, dt: float) -> void:
 	else:
 		a.speed = move_toward(float(a.speed), want, (float(k.get("brake", 5.0)) if want < float(a.speed) else float(k.get("accel", 2.0))) * dt)
 	a.speed = minf(float(a.speed), maxf(0.0, room_c) / maxf(dt, 1e-3))
-	a.wait = float(a.wait) + dt if float(a.speed) < 0.05 and want < 0.05 else 0.0
+	a.wait = stood(float(a.wait), float(a.speed), want, dt)
 	# (P2-1137) the speed is what Space.move moved, never a wish: 0 on a refusal or a skip, so a body that reads moving
 	# and does not advance cannot exist (six readers of the speed would miss it: harness/reports/rootcause/P2-1112_queues.md)
 	var step := float(a.speed) * dt
@@ -394,6 +396,12 @@ static func go(t: Node, a: Dictionary, _i: int, dt: float) -> void:
 		a.yaw = 0.0
 	_sync(t, a, b)
 	place(t, a, t.lanes.piece(a.piece))
+
+
+## A body's stand (a.wait, s) after a step of dt: it grows while the body stands and wants to stand (speed and wish
+## under 0.05 m/s) and goes back to 0 at any creep (P2-1139: the junction request age, Junction.req_age, does not).
+static func stood(wait: float, speed: float, want: float, dt: float) -> float:
+	return wait + dt if speed < 0.05 and want < 0.05 else 0.0
 
 
 ## (P2-1112) The room a body has past the bumper gap: its claim's front less its own front, a pad and GAP_M, metres.

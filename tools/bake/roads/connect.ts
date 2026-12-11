@@ -14,6 +14,8 @@
 import type { P2 } from '../geom.ts';
 import { MIN_TURN_RADIUS_M } from './model.ts';
 import { laneAllows } from './turns.ts';
+import { armCrossingCount, mouthSide, untangleArm } from './armorder.ts';
+import type { ArmCross } from './armorder.ts';
 
 export interface ArmLane {
   /** The caller's name for the lane (an index into the arm's cross-section). */
@@ -170,7 +172,8 @@ function filletPath(p0: Pose, p1: Pose): PathGeom | null {
   return null;
 }
 
-function biarcPath(p0: Pose, p1: Pose): PathGeom {
+/** Two arcs that meet on one tangent (turnPath's other shape; P2-1157 takes it where a fillet crosses a path of the same arm). */
+export function biarcPath(p0: Pose, p1: Pose): PathGeom {
   const dx = p1.x - p0.x;
   const dz = p1.z - p0.z;
   const dist = Math.hypot(dx, dz);
@@ -223,14 +226,32 @@ export interface TurnPlan {
   laneRestricted: number;
   /** Arms whose turn designations were used. */
   laneArms: number;
+  /** With `armOrder`: arriving arms whose lanes were shared out again so their paths do not cross (P2-1157). */
+  untangled: number;
+  /** Pairs of paths of one arriving arm that still cross in lane order (turn designations that ask for it): 0 without designations. */
+  armCrossings: number;
+}
+
+export interface PlanOptions {
+  /**
+   * The paths of one arriving arm never cross (P2-1157): an arm whose planned lanes cross on the way to their exits (a
+   * split of one road into two, lanes filled in for an exit's lanes no other movement reaches) has its lanes shared out
+   * again in order, kerb side lanes to the kerb side exit. Off: the plan as before (the pilot stage).
+   */
+  armOrder?: boolean;
+  /**
+   * With `armOrder`: true when the paths of arm `from`, lane `a` into (`toA`, `la`) and lane `b` into (`toB`, `lb`),
+   * cross on the junction (the planner's own path geometry). Without it the lane order alone says what crosses.
+   */
+  crosses?: ArmCross;
 }
 
 /**
  * The turns of one junction. `radiusOf` measures the path between two lanes (used to pick the lane a U-turn ends in).
  * Every arriving lane gets a turn and every leaving lane is reached by one, where the rules leave any movement.
  */
-export function planTurns(arms: readonly ArmView[], restrictions: readonly TurnRestriction[] = [], radiusOf: (from: number, fromLane: ArmLane, to: number, toLane: ArmLane) => number = () => Infinity, minRadius = MIN_TURN_RADIUS_M): TurnPlan {
-  const out: TurnPlan = { turns: [], pairs: [], uTurnsTooTight: 0, restricted: 0, laneRestricted: 0, laneArms: 0 };
+export function planTurns(arms: readonly ArmView[], restrictions: readonly TurnRestriction[] = [], radiusOf: (from: number, fromLane: ArmLane, to: number, toLane: ArmLane) => number = () => Infinity, minRadius = MIN_TURN_RADIUS_M, opts: PlanOptions = {}): TurnPlan {
+  const out: TurnPlan = { turns: [], pairs: [], uTurnsTooTight: 0, restricted: 0, laneRestricted: 0, laneArms: 0, untangled: 0, armCrossings: 0 };
   const ins = arms.map(arriving);
   const outs = arms.map(leaving);
   const seen = new Set<string>();
@@ -395,6 +416,18 @@ export function planTurns(arms: readonly ArmView[], restrictions: readonly TurnR
       if (!p) return;
       add(p.from, i, nearest(ins[p.from] as ArmLane[], bo.length > 1 ? idx / (bo.length - 1) : 0), l, p.kind);
     });
+  }
+  if (opts.armOrder) {
+    const pick = designated.map((d) => (d ? (kind: TurnKind): number[] => d(kind).map((l) => l.k) : null));
+    const side = (i: number, j: number): number => mouthSide(arms, i, j);
+    const arm = { ins, outs, side, ...(opts.crosses ? { crosses: opts.crosses } : {}) };
+    for (let i = 0; i < arms.length; i++) {
+      const r = untangleArm(arm, i, out.turns, pick[i] ?? null);
+      if (!r) continue;
+      out.turns = r;
+      out.untangled++;
+    }
+    for (let i = 0; i < arms.length; i++) out.armCrossings += armCrossingCount(arm, i, out.turns);
   }
   return out;
 }

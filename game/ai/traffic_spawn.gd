@@ -17,6 +17,7 @@ const Bodies := preload("res://ai/traffic_bodies.gd")
 const Live := preload("res://ai/traffic_live.gd")
 const Space := preload("res://ai/traffic_space.gd")
 const Buildings := preload("res://world/systems/buildings.gd")
+const Horizon := preload("res://ai/traffic_horizon.gd")
 
 ## The draws of one attempt: piece, kind, spot, speed spread, model.
 const DRAWS := 5
@@ -77,7 +78,7 @@ static func _try(t: Node, ls: Dictionary, c: Dictionary, focus: Vector3, d: Arra
 	if ls.has("jn") and not p.has("cfb"):
 		return out
 	out.why = "way"
-	if not Live._goes_on(t, p, str(Bodies.kind(kind).get("mode", "car")), Live.DEPTH):
+	if not Horizon.goes_on(t, p, str(Bodies.kind(kind).get("mode", "car"))):
 		return out
 	var kit := Buildings.kit_of_tile(p.get("tile"))
 	var a: Dictionary = t.new_agent(kind, kit, int(d[4]))
