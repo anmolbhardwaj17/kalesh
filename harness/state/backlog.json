@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-11T14:48:56.156Z",
+  "updated": "2026-12-11T14:48:59.493Z",
   "phases": [
     {
       "id": "P0",
@@ -21430,7 +21430,10 @@
       "accept": [
         "A test render on a golden street plate (corridor x 0.660 to 0.740 km, y 4.620 to 4.800 km, view pd01_market_fp_n) puts the title, the subtitle and the hook line at the owner positions within 2 px in 9:16 and inside the safe rectangle in 16:9 (boxes printed)",
         "End card 1.2 s within 1 frame, and the keyed wordmark has under 0.5 percent light fringe pixels on its edge (printed)",
-        "The phone-size preview sheet (390 px wide) is read, and the wordmark request card shows in `node harness/bin/assets.mjs list`"
+        "The phone-size preview sheet (390 px wide) is read, and the wordmark request card shows in `node harness/bin/assets.mjs list`",
+        "Unit tests (vitest) cover the logic including the refusal and edge cases; a test that touches harness state runs on a scratch HARNESS_ROOT copy (HARNESS_STATE=local), never on the real state",
+        "docs/ARCHITECTURE.md and the READ_MAP area say what was added, and a one-line gotcha is in harness/state/knowledge/<area>.md",
+        "The command has a --help line or a usage line in its header, and a wrong flag prints it and exits non-zero"
       ],
       "deps": [
         "P2-491"
