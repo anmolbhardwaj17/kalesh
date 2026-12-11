@@ -196,7 +196,7 @@ static func after(t: Node, dt: float) -> void:
 		if not (ls.jn.reqs as Dictionary).has(a.id) and _free_on(ls.space, a.id, b):
 			continue
 		stopped.append(a.id)
-		if t._in_sight(a.p, sight_m) or (eye is Vector3 and Vector2((a.p as Vector3).x - (eye as Vector3).x, (a.p as Vector3).z - (eye as Vector3).z).length() < sight_m):
+		if t._in_sight(a.p, sight_m) or Live.near_eye(eye, a.p, sight_m):
 			sight[a.id] = true
 	ls.wlast = t.now
 	var r: Dictionary = ls.wt.step(t.now, stopped, sight)

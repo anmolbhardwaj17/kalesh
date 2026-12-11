@@ -4,7 +4,8 @@
 ## KALESH_SOAK=full, 3 seeds x 60 s in the suite. Every second tick every pair of drawn boxes is measured with no inset:
 ## a pair over 0.05 m inside each other is an overlap. The separation guard (traffic_guard.gd) may hold a body still;
 ## one held 20 s is a dead lock, and so is one that stood 19 s not queued behind the player's vehicle (the live ring's
-## 20 s stuck take-out would else hide it: headless, every body is out of sight). Counts are printed per site. Fails on
+## 20 s stuck take-out would else hide one out of sight; from P2-1134 those within sight_m of the pin are kept). Counts
+## are printed per site. Fails on
 ## main before the guard (10 seeds x 300 s: 1434, 127 and 3892 overlap checks at CP, ITO and the frame, worst 1.43 m):
 ## the rule list alone left cut-ins, bus sweeps and crossing paths at these sites.
 ## Judged at the CP arc and (P2-1094) the frame: ITO prints its counts as a report naming the tasks that close it
@@ -18,6 +19,15 @@
 ## wait-for graph's classes (traffic_waits.gd audit.space): a loop that stood its LOOP_S (taken out, or in sight) is a
 ## dead lock, and so is a stop with no blocker (noBlocker); (P2-1112) no body stands HELD_S on a junction path. Loops, reroutes and the classes are printed, and every 2 s
 ## the bodies within MOVE_R of the pin and those rolling (medians printed, the scenario's count: not judged here).
+## (P2-1134) In sight stands: the soak's sight point (opts.sight_at, the pin) stands for the camera in the ring's stuck
+## take-out too (traffic_live.gd looked: a body within sight_m of it is never taken out stuck), so a stand past the ring's
+## stuck_s shows. The longest stand of a body within sight_m of the pin is printed with its blocker chain and, on the
+## space ledger, the longest junction request age in sight (traffic_jx_order.gd req_age, P2-1139); a stand in sight over
+## STAND_BAR fails: 20 s at the CP arc and ITO, 40 s at the frame Ring Road (its lock ceiling, the scenario
+## traffic_ring_frame_space standS 40, until refine row R-253 brings it to 20 s). KALESH_SOAK_MAKE_STAND=<s> holds one
+## body near the pin still that long (its speed factor v0 at 0) to prove the check fails on a made stand. A body queued
+## behind the player's standing vehicle (old ring: its chain of bodies ahead ends there; ledger: the wait graph's class
+## foreign) is a stand the player makes: printed on its own line, not judged (a camera behind the car does not see it).
 ## The lanes come from the composite city's tiles (game/world/tiles_city/, gitignored): a checkout without them skips.
 extends RefCounted
 
@@ -33,6 +43,9 @@ const Check := preload("res://tests/check.gd")
 const Habits := preload("res://ai/traffic_habits.gd")
 const Waits := preload("res://ai/traffic_waits.gd")
 const SpaceRing := preload("res://ai/traffic_space_ring.gd")
+const Live := preload("res://ai/traffic_live.gd")
+const JxOrder := preload("res://ai/traffic_jx_order.gd")
+const SpaceChain := preload("res://debug/space_chain.gd")
 
 const SITES := ["cp_inner_circle", "ito_flyover_south", "frame_ring_road_isbt"]
 ## Sim seconds a seed runs, and the seeds a site runs: the full soak (KALESH_SOAK=full, about 11 minutes on a loaded
@@ -49,6 +62,15 @@ const HELD_S := 20.0
 ## A body that stands this long (a.wait) is a dead lock unless it queues behind the player's standing vehicle: just
 ## under the live ring's stuck take-out (ring.json stuck_s 20, which takes one out of sight and would else hide it).
 const STAND_S := 19.0
+## (P2-1134) A body within sight_m of the pin standing longer than this fails the soak, seconds by site; a site not
+## listed takes STAND_BAR_S. The frame's 40 s is its lock ceiling (traffic_ring_frame_space standS 40) until R-253.
+const STAND_BAR := {"cp_inner_circle": 20.0, "ito_flyover_south": 20.0, "frame_ring_road_isbt": 40.0}
+const STAND_BAR_S := 20.0
+## (P2-1134) The longest stand in sight is printed with its chain once it reaches this, seconds (the scenario's 15 s).
+const CHAIN_S := 15.0
+## (P2-1134) A made stand (KALESH_SOAK_MAKE_STAND): from this sim time, the first body rolling within MAKE_R of the pin.
+const MAKE_T := 10.0
+const MAKE_R := 80.0
 ## (P2-1111) Bodies within this of the pin are counted every 2 s, and those rolling (over 0.5 m/s), metres.
 const MOVE_R := 120.0
 ## Tiles whose middle lies within this of the site are read (the ring's drop_m, 240 m, plus a tile).
@@ -78,6 +100,47 @@ static func _seeds() -> int:
 	return int(e) if e != "" else (SEEDS if OS.get_environment("KALESH_SOAK") == "full" else QUICK_SEEDS)
 
 
+## (P2-1134) The stand bar of a site, seconds.
+static func stand_bar(pin_id: String) -> float:
+	return float(STAND_BAR.get(pin_id, STAND_BAR_S))
+
+
+## (P2-1134) The failure text of the longest stand in sight at a site ("" when it is within the bar, pure): over the bar
+## fails, the bar itself does not; a negative or missing stand (no body stood in sight) never fails.
+static func stand_fail(pin_id: String, stand_s: float, at := "") -> String:
+	var bar := stand_bar(pin_id)
+	return "%s: a body within sight of the pin stood %.1f s, over %.0f s (%s)" % [pin_id, stand_s, bar, at] if stand_s > bar else ""
+
+
+## (KALESH_SOAK_MAKE_STAND, seconds; 0 when unset) How long the made stand holds its body still.
+static func _make_s() -> float:
+	var e := OS.get_environment("KALESH_SOAK_MAKE_STAND")
+	return maxf(0.0, float(e)) if e != "" else 0.0
+
+
+## (P2-1134) The blocker chain of a body standing in sight: {line, behind}. line: on the space ledger the wait chain
+## (game/debug/space_chain.gd, as traffic('chain')), on the old ring the chain of bodies ahead (a.ld, _stand_chain).
+## behind: it queues behind the player's standing vehicle (space ledger: the wait graph's class foreign; old ring: its
+## chain ends at the player's vehicle or one nobody drives), a stand the player makes, printed and not judged.
+static func _chain_of(traffic: Node, lanes: RefCounted, a: Dictionary) -> Dictionary:
+	var ls: Dictionary = traffic.opts.get("ls", {})
+	if ls.has("jn"):
+		var ch: Dictionary = SpaceChain.chain(traffic, a.id, 8)
+		var links: Array[String] = []
+		for e: Dictionary in ch.get("chain", []):
+			var req: Dictionary = e.get("req", {})
+			var rm: Dictionary = e.get("room", {})
+			links.append("%s %s on %s v %.2f wait %.1f%s room %s%s" % [e.id, e.kind, e.piece, float(e.speed), float(e.wait),
+				" req %s/%s asked %s" % [req.get("why", ""), req.get("by", ""), req.get("askedAt", "")] if not req.is_empty() else "",
+				"%s/%s" % [rm.get("why", ""), rm.get("by", "")] if not rm.is_empty() else "-", " [%s]" % e.rule if e.has("rule") else ""])
+		var cls := str((ls.wt.classes as Dictionary).get(a.id, ""))
+		return {"line": " -> ".join(links) + (" (loop)" if bool(ch.get("loop", false)) else "") + " (class %s)" % cls, "behind": cls == Waits.FOREIGN}
+	var sc := _stand_chain(traffic, lanes, a)
+	if str(sc.why) == "":
+		return {"line": "%s %s on %s: queued behind the player's vehicle or one nobody drives" % [a.id, a.kind, a.piece], "behind": true}
+	return {"line": str(sc.why), "behind": false}
+
+
 ## The lane graph round a world point, read straight from the tiles (no meshes, no colliders).
 func _lanes_round(index: RefCounted, at: Vector2) -> RefCounted:
 	var lanes: RefCounted = Lanes.new()
@@ -96,7 +159,7 @@ func _lanes_round(index: RefCounted, at: Vector2) -> RefCounted:
 
 
 ## One seed at one site: the live ring round `at` for SOAK_S of sim. {over, worst, overList, heldMaxS, agents, guard}.
-func _soak(lanes: RefCounted, at: Vector2, stand: Dictionary, seed: int) -> Dictionary:
+func _soak(lanes: RefCounted, at: Vector2, stand: Dictionary, seed: int, pin_id := "") -> Dictionary:
 	var clock: Node = tree.root.get_node_or_null("SimClock")
 	var t_was := float(clock.t) if clock != null else 0.0
 	var traffic: Node3D = Traffic.new()
@@ -117,7 +180,13 @@ func _soak(lanes: RefCounted, at: Vector2, stand: Dictionary, seed: int) -> Dict
 	# there standing the wait graph's LOOP_S is a dead lock, as in play
 	traffic.opts["sight_at"] = Vector3(at.x, 0.0, at.y)
 	var out := {"over": 0, "worst": 0.0, "overList": [], "heldMaxS": 0.0, "agents": 0, "dead": 0, "deadList": [],
-		"held": {"jx": 0.0, "lane": 0.0}, "heldAt": {"jx": "", "lane": ""}, "deads": {"jx": 0, "lane": 0}, "deadLists": {"jx": [], "lane": []}, "near": [], "rolling": []}
+		"held": {"jx": 0.0, "lane": 0.0}, "heldAt": {"jx": "", "lane": ""}, "deads": {"jx": 0, "lane": 0}, "deadLists": {"jx": [], "lane": []}, "near": [], "rolling": [],
+		"sight": {"s": 0.0, "at": "", "chain": "", "over": 0}, "behind": {"s": 0.0, "at": "", "chain": ""}, "age": {"s": 0.0, "at": "", "on": false}, "made": {}, "pin": pin_id, "peaks": {}}
+	# (P2-1134) the in sight stands: bodies within sight_m of the pin, each counted once over its site's bar
+	var sight_m := float(Live.cfg().sight_m)
+	var eye: Vector3 = traffic.opts.sight_at
+	var make_s := _make_s()
+	var made: Dictionary = {}
 	var ticks := int(_soak_s() / DT)
 	var tick_us := 0
 	var look_us := 0
@@ -151,6 +220,9 @@ func _soak(lanes: RefCounted, at: Vector2, stand: Dictionary, seed: int) -> Dict
 			out.worst = maxf(float(out.worst), float(hit[2]))
 			if (out.overList as Array).size() < 3:
 				out.overList.append("%s/%s %.2f m t %.1f on %s, %s" % [A.kind, B.kind, float(hit[2]), k * DT, A.piece, B.piece])
+		_sight_look(traffic, lanes, out, eye, sight_m, k * DT)
+		if make_s > 0.0:
+			made = _make_stand(traffic, made, at, make_s, k * DT)
 		for a: Dictionary in traffic.agents:
 			var gh := float(a.get("gh", 0.0))
 			out.heldMaxS = maxf(float(out.heldMaxS), gh)
@@ -184,6 +256,16 @@ func _soak(lanes: RefCounted, at: Vector2, stand: Dictionary, seed: int) -> Dict
 			(out.near as Array).append(near)
 			(out.rolling as Array).append(rolling)
 		look_us += Time.get_ticks_usec() - u0
+	# (P2-1134) each body's longest stand in sight into the judged one and the one behind the player's vehicle
+	for pk: Dictionary in (out.peaks as Dictionary).values():
+		var rec: Dictionary = out.behind if bool(pk.behind) else out.sight
+		if float(pk.s) > float(rec.s):
+			rec.s = float(pk.s)
+			rec.at = pk.at
+			rec.chain = pk.chain
+	if not made.is_empty():
+		var ma: Dictionary = made.a
+		out.made = {"id": ma.id, "kind": ma.kind, "heldS": snappedf(float(made.get("peak", 0.0)), 0.1), "goneByEnd": ma.has("dead"), "from": snappedf(float(made.t0), 0.1)}
 	out["tickMs"] = tick_us / 1000.0 / maxf(1.0, ticks)
 	out["lookMs"] = look_us / 1000.0 / maxf(1.0, ticks)
 	out["guard"] = (traffic.audit as Dictionary).get("guard", {})
@@ -199,6 +281,63 @@ func _soak(lanes: RefCounted, at: Vector2, stand: Dictionary, seed: int) -> Dict
 	if clock != null:
 		clock.t = t_was
 	return out
+
+
+## (P2-1134) One look at the bodies within sight_m of the soak's sight point: the longest stand (a.wait) with its chain
+## and the bodies standing over the site's bar (each counted once), apart from those queued behind the player's standing
+## vehicle (out.behind, printed, not judged); on the space ledger the longest junction request age. A body standing
+## CHAIN_S or more has its chain read at most once a second (_chain_of); the made stand's body is always judged.
+func _sight_look(traffic: Node, lanes: RefCounted, out: Dictionary, eye: Vector3, sight_m: float, now: float) -> void:
+	var sg: Dictionary = out.sight
+	var ls: Dictionary = traffic.opts.get("ls", {})
+	var jn: Variant = ls.get("jn")
+	var bar := stand_bar(str(out.get("pin", "")))
+	for a: Dictionary in traffic.agents:
+		if a.has("dead") or not Live.near_eye(eye, a.p, sight_m):
+			continue
+		var w := float(a.get("wait", 0.0))
+		if w >= CHAIN_S and now - float(a.get("sq", -INF)) >= 1.0:
+			var ch := _chain_of(traffic, lanes, a)
+			a["sq"] = now
+			a["sqp"] = bool(ch.behind) and not a.has("made")
+			a["sch"] = str(ch.line)
+		var behind := w >= CHAIN_S and bool(a.get("sqp", false))
+		if w > bar and not behind and not a.has("sov"):
+			a["sov"] = true
+			sg.over = int(sg.over) + 1
+		# each body's longest stand, with its class then (a body is classed once it has stood CHAIN_S)
+		var pk: Dictionary = (out.peaks as Dictionary).get(a.id, {})
+		if w > float(pk.get("s", 0.0)):
+			(out.peaks as Dictionary)[a.id] = {"s": w, "behind": behind, "at": "%s %s on %s, t %.1f" % [a.id, a.kind, a.piece, now],
+				"chain": str(a.get("sch", "")) if w >= CHAIN_S else ""}
+		if jn != null:
+			var ra := JxOrder.req_age(jn, a.id, float(traffic.now))
+			if ra > float(out.age.s):
+				out.age = {"s": ra, "at": "%s %s on %s asking %s, t %.1f" % [a.id, a.kind, a.piece, ((jn.reqs as Dictionary)[a.id] as Dictionary).get("path", ""), now], "on": true}
+	if jn != null:
+		out.age.on = true
+
+
+## (P2-1134, KALESH_SOAK_MAKE_STAND) The made stand: from MAKE_T the first body rolling within MAKE_R of the pin has its
+## speed factor v0 set to 0, so it brakes to a stand by the ring's own rules, until it has stood `make_s`; then v0 is
+## given back. {a, v0, t0, peak, done} once chosen.
+static func _make_stand(traffic: Node, made: Dictionary, at: Vector2, make_s: float, now: float) -> Dictionary:
+	if made.is_empty():
+		if now < MAKE_T:
+			return made
+		for a: Dictionary in traffic.agents:
+			if not a.has("dead") and float(a.speed) > 1.0 and Vector2((a.p as Vector3).x - at.x, (a.p as Vector3).z - at.y).length() < MAKE_R:
+				made = {"a": a, "v0": float(a.v0), "t0": now, "peak": 0.0, "done": false}
+				a.v0 = 0.0
+				a["made"] = true
+				break
+		return made
+	var ma: Dictionary = made.a
+	made.peak = maxf(float(made.peak), float(ma.get("wait", 0.0)))
+	if not bool(made.done) and (float(made.peak) >= make_s or ma.has("dead")):
+		made.done = true
+		ma.v0 = float(made.v0)
+	return made
 
 
 ## (KALESH_SOAK_TRACE=1, while hunting a fault) After one tick: each pair that went deeper into each other (TRACE, both
@@ -334,10 +473,30 @@ func _site(pin_id: String, open_by := "", lanes_by := "") -> void:
 	var wait_max := 0.0
 	var by_place := {"jx": {"dead": 0, "held": 0.0, "at": "", "list": []}, "lane": {"dead": 0, "held": 0.0, "at": "", "list": []}}
 	var seed0 := int(OS.get_environment("KALESH_SOAK_SEED0")) if OS.get_environment("KALESH_SOAK_SEED0") != "" else 7
+	var sight := {"s": 0.0, "at": "", "chain": "", "over": 0}
+	var behind := {"s": 0.0, "at": "", "chain": ""}
+	var age := {"s": 0.0, "at": "", "on": false}
+	var mades: Array[String] = []
 	var spc := {"near": [], "rolling": [], "loops": 0, "rerouted": 0, "takenOut": 0, "deadLocks": 0, "noBlocker": 0, "queuedForeign": 0, "stuckOut": 0, "stepUs": 0, "steps": 0, "lists": [], "build": [], "stall": 0, "stallList": []}
 	for seed in _seeds():
-		var r := _soak(lanes, at, stand, seed0 + seed)
+		var r := _soak(lanes, at, stand, seed0 + seed, pin_id)
 		var rs: Dictionary = r.space
+		var rg: Dictionary = r.sight
+		sight.over = int(sight.over) + int(rg.over)
+		if float(rg.s) > float(sight.s):
+			sight.s = float(rg.s)
+			sight.at = "seed %d %s" % [seed0 + seed, rg.at]
+			sight.chain = str(rg.chain)
+		if float(r.behind.s) > float(behind.s):
+			behind.s = float(r.behind.s)
+			behind.at = "seed %d %s" % [seed0 + seed, r.behind.at]
+			behind.chain = str(r.behind.chain)
+		age.on = bool(age.on) or bool(r.age.on)
+		if float(r.age.s) > float(age.s):
+			age.s = float(r.age.s)
+			age.at = "seed %d %s" % [seed0 + seed, r.age.at]
+		if not (r.made as Dictionary).is_empty():
+			mades.append("seed %d %s" % [seed0 + seed, r.made])
 		for key: String in ["loops", "rerouted", "takenOut", "deadLocks", "noBlocker", "queuedForeign", "stuckOut", "stepUs", "steps", "stall"]:
 			spc[key] = int(spc[key]) + int(rs.get(key, 0))
 		for row: Variant in rs.get("stallList", []):
@@ -399,6 +558,17 @@ func _site(pin_id: String, open_by := "", lanes_by := "") -> void:
 		for s3: String in bq.list:
 			print("        dead lock on %s: %s" % ["a junction path" if place == "jx" else "a lane", s3])
 	t.ok(most >= 10 and put > most, "%s: the ring ran (up to %d agents, %d put down)" % [pin_id, most, put])
+	# (P2-1134) the in sight stands: the longest, its chain, the bodies over the bar, the longest junction request age
+	var bar := stand_bar(pin_id)
+	print("      in sight (within %d m of the pin, never taken out stuck): longest stand %.1f s%s, %d bodies stood over %.0f s; longest junction request age %s" % [
+		int(Live.cfg().sight_m), float(sight.s), " (%s)" % sight.at if str(sight.at) != "" else "", int(sight.over), bar,
+		"%.1f s (%s)" % [float(age.s), age.at] if bool(age.on) and str(age.at) != "" else ("0.0 s" if bool(age.on) else "none (the old ring keeps no junction requests)")])
+	if float(sight.s) >= CHAIN_S and str(sight.chain) != "":
+		print("        longest stand's chain: " + str(sight.chain))
+	print("      in sight, queued behind the player's standing vehicle (not judged): longest %.1f s%s" % [float(behind.s), " (%s; %s)" % [behind.at, behind.chain] if str(behind.at) != "" else ""])
+	for m: String in mades:
+		print("        made stand: " + m)
+	t.ok(stand_fail(pin_id, float(sight.s)) == "", stand_fail(pin_id, float(sight.s), "%s; chain %s" % [sight.at, sight.chain]) if float(sight.s) > bar else "%s: no body within sight of the pin stood over %.0f s (longest %.1f s)" % [pin_id, bar, float(sight.s)])
 	if _space():
 		var dl := int(spc.deadLocks)
 		print("      within %d m of the pin every 2 s: bodies median %d, rolling median %d (max %d)" % [int(MOVE_R), _median(spc.near), _median(spc.rolling), (spc.rolling as Array).max() if not (spc.rolling as Array).is_empty() else 0])
@@ -445,6 +615,20 @@ func test_the_ring_road_at_ito_is_reported() -> void:
 ## Its lane stands (the slide stop in traffic_habits.gd slide(), side by side holds) are printed, closed by P2-1096.
 func test_no_overlap_on_the_frame_ring_road() -> void:
 	_site("frame_ring_road_isbt", "", "P2-1096, the lane change slide stop and side by side holds of the P2-1093 pattern")
+
+
+## (P2-1134, pure: runs without the tiles) The stand bar by site: over the bar fails, the bar itself and under do not,
+## the frame's ceiling is 40 s until R-253, a site not listed takes 20 s, and no stand (0 or less) never fails.
+func test_the_in_sight_stand_bar_by_site() -> void:
+	var rows := []
+	for w: Array in [["cp_inner_circle", 20.0, false], ["cp_inner_circle", 20.1, true], ["ito_flyover_south", 25.0, true],
+			["frame_ring_road_isbt", 39.9, false], ["frame_ring_road_isbt", 40.0, false], ["frame_ring_road_isbt", 40.5, true],
+			["somewhere_else", 20.5, true], ["somewhere_else", 19.0, false], ["cp_inner_circle", 0.0, false], ["cp_inner_circle", -1.0, false]]:
+		var f := stand_fail(str(w[0]), float(w[1]), "x")
+		rows.append([w[0], w[1], f != ""])
+		t.ok((f != "") == bool(w[2]), "%s stand %.1f s %s (bar %.0f s: '%s')" % [w[0], float(w[1]), "fails" if bool(w[2]) else "passes", stand_bar(str(w[0])), f])
+	print("    stand bar [site, stand s, fails] %s" % [rows])
+	t.ok("frame_ring_road_isbt" in stand_fail("frame_ring_road_isbt", 41.0, "chain") and "chain" in stand_fail("frame_ring_road_isbt", 41.0, "chain"), "the failure names the site and carries the chain")
 
 
 static func _median(xs: Array) -> int:
