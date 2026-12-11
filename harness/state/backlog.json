@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-11T08:33:53.454Z",
+  "updated": "2026-12-11T08:44:45.215Z",
   "phases": [
     {
       "id": "P0",
@@ -41215,10 +41215,11 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "doing",
+      "status": "todo",
       "attempts": 2,
       "notes": [
-        "attempt 1 failed: Attempt 1: the made site passes (41 and 44 grants a minute, lowest movement 6 and 8, wait under 16 s, cycle 19.1 s) but the frame ring is worse than main: stand 39 s, wait 51.5 s, 25.3 grants against 28.8 asks. The clearance is capped at clear_s and ends while bodies are still on the 41 to 44 m paths, so the next green spends its time refused by C (s2067 phase 1.7 to 3.3 grants a green), and a request refused by its exit queue in its own green waits a whole red. CP, ITO and the soak not run. Next: end the clearance only when the granted bodies have left, start a green's timer at its first grant, keep an exit-queue refusal from losing a cycle. Branch task/P2-1156-junction-phases."
+        "attempt 1 failed: Attempt 1: the made site passes (41 and 44 grants a minute, lowest movement 6 and 8, wait under 16 s, cycle 19.1 s) but the frame ring is worse than main: stand 39 s, wait 51.5 s, 25.3 grants against 28.8 asks. The clearance is capped at clear_s and ends while bodies are still on the 41 to 44 m paths, so the next green spends its time refused by C (s2067 phase 1.7 to 3.3 grants a green), and a request refused by its exit queue in its own green waits a whole red. CP, ITO and the soak not run. Next: end the clearance only when the granted bodies have left, start a green's timer at its first grant, keep an exit-queue refusal from losing a cycle. Branch task/P2-1156-junction-phases.",
+        "attempt 2 failed: Attempt 2: all three levers in; the made site passes (41 and 46 a minute, lowest 7 and 8, cycle 22.5 s) but the frame ring stands 38.7 s, waits 75.4 s and grants 17.6 against 24.7 asks. Bodies granted in a green keep their paths 20 s or more behind the queued s1887 exits (downstream f:jf4853), so every clearance runs to the 20 s ceiling and cycles stretch to 47 to 52 s. Phases cannot get round a jammed exit. Next lever: exit capacity at f:jf4853, or the parked ring density lever. Branch task/P2-1156-junction-phases."
       ],
       "created": "2026-12-11T07:14:41.108Z",
       "type": "system",
