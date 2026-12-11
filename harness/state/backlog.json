@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-11T15:04:11.814Z",
+  "updated": "2026-12-11T15:04:18.393Z",
   "phases": [
     {
       "id": "P0",
@@ -42614,7 +42614,7 @@
     },
     {
       "id": "P2X-017",
-      "phase": "P2X",
+      "phase": "P2",
       "title": "Public skills, vendored after a safety read",
       "desc": "Film lane task (lane reel, worktree .worktrees/reel). Parked in P2X until the owner OKs harness/design/VIDEO_ENGINE_PLAN.md; read that plan first, section 'Skills'. Replan RP-199. Pillar: 2 Filmi, never cheap (one film toolset for marketing pieces, cutscene previs and mission intros). Read every file of these skills before copying any of them. From calesthio/generative-media-skills (MIT): cinematic-shot-direction, storyboard-previsualization, editing-montage, color-grading-finishing and lighting-direction (already at user level on this machine), plus game-trailer-production, social-short-production, sound-design-foley and title-kinetic-typography. Safety read: no network call, no shell beyond its stdlib helper scripts, no instruction that widens an agent's permissions or settings, no telemetry; a skill that fails is left out and listed with the reason. Copies go to cutroom/skills/vendor/<name>/ with the licence file, and cutroom/skills/vendor/LOCK.json holds the source, the commit and a sha256 per skill. The crew files name which role loads which. Left out by decision, named in the package README: remotion-dev/skills (no licence file; one line tells a user how to add it), hyperframes (a usage beacon), ffmpeg-skill (own ffmpeg code here; doubtful provenance), OpenMontage (AGPL). Install nothing outside the repo. Files: the film lane edits only cutroom/, harness/film/, game/cine, game/data/cine, game/debug/reel_*.gd and the crew agent files; shared files (project.godot, scenarios.json, GAME_HOOKS.md, ARCHITECTURE.md, READ_MAP.md, package.json, the merge check area list) take small appends only; it never edits game/world, game/render, game/ai, game/vehicles, game/missions, game/ui or game/core/save.gd.",
       "accept": [
