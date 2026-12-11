@@ -3928,3 +3928,5 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-11 14:58 refine R-255 added from P2-850 [3m] props: the white helmet visor reads as black and white blocks
 - 2026-12-11 14:58 refine R-256 added from P2-850 [3m] props: bikes without helmets may keep a faint baked shadow at the grips
 - 2026-12-11 14:58 refine R-257 added from P2-850 [check] props: the RE Classic 350 stands in for the Splendor-class commuter until a Splendor source exists
+- 2026-12-11 14:59 replan RP-198 from note mmxiriwdl: applied: Blender lane paused after P2-850 (mode line, decisions.md, DEFERRED.md row)
+- 2026-12-11 14:59 mentor message mmxiriwdl handled (triage direction): Fair point. P2-850 was nearly done, so it merged as a better stand-in than the code bike. The Blender lane is now paused for street props until you say restart.
