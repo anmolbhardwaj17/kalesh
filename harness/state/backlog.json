@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-11T15:02:49.484Z",
+  "updated": "2026-12-11T15:02:53.017Z",
   "phases": [
     {
       "id": "P0",
@@ -42283,7 +42283,7 @@
     },
     {
       "id": "P2X-005",
-      "phase": "P2X",
+      "phase": "P2",
       "title": "Stand-in music by mood, with the owner's track folder",
       "desc": "Film lane task (lane reel, worktree .worktrees/reel). Parked in P2X until the owner OKs harness/design/VIDEO_ENGINE_PLAN.md; read that plan first, section 'The workflow, from idea to your phone'. Replan RP-199. Pillar: 2 Filmi, never cheap (one film toolset for marketing pieces, cutscene previs and mission intros). harness/assets/music/<mood>/ (gitignored) with a README of the moods from harness/design/REELS.md \"Sound rules\": thriller score in the Mirzapur style, Delhi rap and desi hip-hop, Punjabi beat, Delhi pop, high-beat Bollywood, calm hip-hop; never qawwali or shehnai by default. 6 stand-in tracks, 2 each for thriller, hip-hop or Punjabi beat, and calm, from CC0, CC-BY or Pixabay Content License sources. Each has a sidecar JSON: source URL, licence, credit line, posting allowed yes or no. A request card (node harness/bin/assets.mjs) asks the owner for his own tracks per mood; it is never waited for. A piece cut to a stand-in is marked not for posting unless the sidecar allows it and the owner says so. Send no project or owner name to any outside service. Files: the film lane edits only cutroom/, harness/film/, game/cine, game/data/cine, game/debug/reel_*.gd and the crew agent files; shared files (project.godot, scenarios.json, GAME_HOOKS.md, ARCHITECTURE.md, READ_MAP.md, package.json, the merge check area list) take small appends only; it never edits game/world, game/render, game/ai, game/vehicles, game/missions, game/ui or game/core/save.gd.",
       "accept": [
