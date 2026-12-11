@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-11T00:31:16.644Z",
+  "updated": "2026-12-11T00:31:26.681Z",
   "phases": [
     {
       "id": "P0",
@@ -40623,8 +40623,8 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "todo",
-      "attempts": 1,
+      "status": "doing",
+      "attempts": 2,
       "notes": [
         "attempt 1 failed: Attempt 1: made site passes (5 of 5 pairs, ceiling 20.0 a minute) and the frame grants 22.8 a minute (bar 14.6), but the frame stands a bus 21.5 s (bar 20) and the longest grant wait is 36.2 s (bar 30). Per numbers: the downstream junction f:jf4853 backs up into f:s1887, and order waits inside the cluster sit behind a run whose leader is still on its path (body 110 refused L by 115). WIP on branch task/P2-1138-frame-junction-capacity. Exit-queue rule has no own unit test; junction suite now about 250 s."
       ],
@@ -40633,7 +40633,14 @@
       "lane": "world",
       "look": false,
       "order": 20,
-      "started": "2026-12-10T23:49:43.404Z"
+      "started": "2026-12-11T00:31:26.681Z",
+      "approaches": [
+        {
+          "attempt": 2,
+          "approach": "continue from branch WIP; fix the downstream backup (f:jf4853 into f:s1887) and the order wait behind a run whose leader is still on its path, in the shared ledger; unit test the exit-queue rule",
+          "at": "2026-12-11T00:31:26.681Z"
+        }
+      ]
     },
     {
       "id": "P2-1139",
