@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-11T11:33:42.599Z",
+  "updated": "2026-12-11T11:33:46.078Z",
   "phases": [
     {
       "id": "P0",
@@ -14311,7 +14311,9 @@
       "kind": "feature",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "Planner REPLAN 2026-12-11: points 3 (the player parts the crowd) and 5 and 7 (fear and witnesses) are carved out as world lane tasks P2-1177 and P2-1176, built on the golden street first; this task keeps the rest (spawn ring numbers, crossings, vehicles and people, child rule end to end, cost)."
+      ],
       "created": "2026-11-19T22:45:37.233Z",
       "model": "opus",
       "type": "system",
