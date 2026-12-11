@@ -2788,6 +2788,90 @@
       "what": "a bit darker and less violet than the reference",
       "from": "P2-1142",
       "state": "open"
+    },
+    {
+      "id": "R-221",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "wall_railing",
+      "class": "",
+      "sev": "3m",
+      "where": "colour",
+      "what": "rail reads pale grey-tan and matte, photo is darker brushed steel",
+      "from": "P2-867",
+      "state": "open"
+    },
+    {
+      "id": "R-222",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "wall_railing",
+      "class": "",
+      "sev": "3m",
+      "where": "plinth",
+      "what": "plinth plain and light; photo plinth darker with a yellow tactile strip; light lines at the 0.6 m run cuts",
+      "from": "P2-867",
+      "state": "open"
+    },
+    {
+      "id": "R-223",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "wall_railing",
+      "class": "",
+      "sev": "3m",
+      "where": "form",
+      "what": "pickets thinner than the photo and no tall angled end post",
+      "from": "P2-867",
+      "state": "open"
+    },
+    {
+      "id": "R-224",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "wall_railing",
+      "class": "",
+      "sev": "10m",
+      "where": "bars",
+      "what": "22 mm bars still break up a little at dusk; faint in shade and at 22:00",
+      "from": "P2-867",
+      "state": "open"
+    },
+    {
+      "id": "R-225",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "placement",
+      "class": "",
+      "sev": "check",
+      "where": "wall_railing",
+      "what": "0.35 m taller with its plinth: road set placement must not lay a code kerb plinth under it; plot edge railings share the id and need splitting before the baked swap",
+      "from": "P2-867",
+      "state": "open"
+    },
+    {
+      "id": "R-226",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "cc_median_fence",
+      "class": "",
+      "sev": "3m",
+      "where": "net",
+      "what": "blended mesh casts no visible sun shadow; colour a little bright and clean, no dirt",
+      "from": "P2-867",
+      "state": "open"
+    },
+    {
+      "id": "R-227",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "cc_median_fence",
+      "class": "",
+      "sev": "10m",
+      "where": "old row",
+      "what": "old code fence now also draws with the screen shader at 0.55 cover",
+      "from": "P2-867",
+      "state": "open"
     }
   ],
   "notes": [
