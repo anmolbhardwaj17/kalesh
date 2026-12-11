@@ -3850,3 +3850,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-11 09:34 refine R-233 added [check] verify: the frame scenario's shot b camera sits inside a vehicle shell, so the shot shows the inside of a body, not the junction (from P2-1155)
 - 2026-12-11 09:34 [P2-1155] edited: title, desc, accept
 - 2026-12-11 09:35 [P2-1140] edited: desc, accept
+- 2026-12-11 09:35 [P2-1140] edited: accept
