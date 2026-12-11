@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-11T15:03:14.648Z",
+  "updated": "2026-12-11T15:03:18.234Z",
   "phases": [
     {
       "id": "P0",
@@ -42390,7 +42390,7 @@
     },
     {
       "id": "P2X-009",
-      "phase": "P2X",
+      "phase": "P2",
       "title": "Kalesh capture adapter: scout and plates behind the contract",
       "desc": "Film lane task (lane reel, worktree .worktrees/reel). Parked in P2X until the owner OKs harness/design/VIDEO_ENGINE_PLAN.md; read that plan first, section 'One package, Kalesh as the first client'. Replan RP-199. Pillar: 2 Filmi, never cheap (one film toolset for marketing pieces, cutscene previs and mission intros). harness/film/adapter/ implements the cutroom contract for the Godot game, with harness/bin/film.mjs as the thin CLI (the config path harness/film/cutroom.config.json, the heavy lock, a pass-through to cutroom). Move the Godot side there with git mv and keep its tests: harness/cine/plates.mjs, scout.mjs, blur.mjs, blurcheck.mjs and harness/bin/reel_lib.mjs. harness/bin/reel.mjs, motion.mjs, motion_lib.mjs, harness/cine/compose.mjs and harness/motion go once nothing imports them (the assembly and overlay tickets replaced them). scout(): stills and numbers at every key in the shapes of the piece, as today. capture(level): previs is quarter size with no sub-frame blur; final is the 240 to 30 fps blur plate with the sound stem, plus 12 handle frames each side. One heavy lock hold per shot, released between shots, never two slots, and no capture while a window run holds the lock. Captures run from the lane worktree at a main commit, recorded in the plates manifest. Scope: golden corridor only (x 0.660 to 0.740 km, y 4.620 to 4.800 km; fixed views pd01_* in harness/data/zone_views.json). Files: the film lane edits only cutroom/, harness/film/, game/cine, game/data/cine, game/debug/reel_*.gd and the crew agent files; shared files (project.godot, scenarios.json, GAME_HOOKS.md, ARCHITECTURE.md, READ_MAP.md, package.json, the merge check area list) take small appends only; it never edits game/world, game/render, game/ai, game/vehicles, game/missions, game/ui or game/core/save.gd.",
       "accept": [
