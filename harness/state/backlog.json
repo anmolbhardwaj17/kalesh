@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-11T15:03:52.392Z",
+  "updated": "2026-12-11T15:03:55.976Z",
   "phases": [
     {
       "id": "P0",
@@ -21400,7 +21400,7 @@
     },
     {
       "id": "P2-491",
-      "phase": "P2X",
+      "phase": "P2",
       "title": "Delivery from the format row: masters, the cover, the caption, the sync note",
       "desc": "Film lane task (lane reel, worktree .worktrees/reel). Parked in P2X until the owner OKs harness/design/VIDEO_ENGINE_PLAN.md; read that plan first, section 'The workflow, from idea to your phone'. Replan RP-199 (this ticket was rewritten; its id is kept because rule rows of harness/data/rules.json or later tickets point at it). Pillar: 3 The city opens up (the pieces show the real city rebuilt). cutroom/src/deliver.mjs with `cutroom deliver <piece>`: from the finished master, write the delivery list of the format row: a master per platform and shape (short_vertical: 1080x1920 at 30 fps and the 1920x1080 cut), the cover (the cover frame of the brief with the chosen line; subject and line inside the middle 1080x1440), caption.txt with the credits of every real image and track sidecar used, and the sync note (the track and the start time to pick in the app). A piece cut to a stand-in track is marked not for posting. Every file before release carries the DRAFT stamp. Owner rule kept (harness/design/REELS.md \"What a reel is\"): the owner posts; the lane prepares the video in 9:16 and 16:9, the cover, the caption with credits and the sync note. Core rule: nothing under cutroom/ may name this project or its paths (the guard test), and every core test runs on the demo project with no game. Files: the film lane edits only cutroom/, harness/film/, game/cine, game/data/cine, game/debug/reel_*.gd and the crew agent files; shared files (project.godot, scenarios.json, GAME_HOOKS.md, ARCHITECTURE.md, READ_MAP.md, package.json, the merge check area list) take small appends only; it never edits game/world, game/render, game/ai, game/vehicles, game/missions, game/ui or game/core/save.gd.",
       "accept": [
