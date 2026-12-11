@@ -143,10 +143,17 @@ The one rulebook for the marketing reels (P2-486, from the reel audit of 2026-11
 - The reel layer: the brief, the tracked sources in harness/reels/<id>/, the preflight, the reel critic, the release, the ledger and the slate. Only this layer knows platform rules.
 
 ## Ideas list
-- Satellite to street at the Red Fort crossing, in one move (the first reel, P2-495).
-- The Bichhoo in Chandni Chowk traffic (P2-505).
-- How a Delhi road is rebuilt from satellite: the width table and lane model drawing on (P2-506).
+- Satellite to street at the Red Fort crossing, in one move (piece 1, P2X-014 and P2X-015).
+- One street through its history: the same camera move in old builds and today (piece 2, a build story, P2X-016).
+- The night shift: the auto, the fare, the dark car, the police jeep (piece 3, a wide teaser beat, P2X-022).
+- The Bichhoo in Chandni Chowk traffic (a feature piece; needs follow mode, P2-504).
+- How a Delhi road is rebuilt from satellite: the width table and lane model drawing on.
 - India Gate first sight down Kartavya Path, once its lawns have life.
 - Real vs game: CP Middle Circle satellite to game.
 - How a flyover is modelled: lanes, ramps, gores.
 - Golden hour to night on a Chandni Chowk street.
+
+## Scope and the plan under review (owner 2026-12-11)
+- The engine is not only for reels (owner 2026-12-11: "Also it wont be just about reels, it can do any format man"). A format (vertical short, wide teaser, build story, gameplay showcase, feature spotlight, still, long cut, cutscene previs) is a data row. This file is the Kalesh house rulebook for pieces of every format; the numbers under "What a reel is" are the short vertical row.
+- The engine is built to be used in other projects too (owner 2026-12-11: "i hope this video engine is built in a way that i can use it in other projects as well not just by this kalesh project"): a standalone package with Kalesh as its first client, behind an adapter.
+- The plan is harness/design/VIDEO_ENGINE_PLAN.md (replan RP-199). The lane stays parked until the owner OKs it. Until its tickets land, the sections Roles, The ten steps, The shot file and Module boundary describe what exists today. Each ticket updates its own lines when it lands, and P2X-023 does the final split of this file into house rules here and craft in the package skills.

@@ -23,3 +23,7 @@ You are a maker. You watch your own cut before handing it on, but you never scor
 ## Rules
 - Restraint: fewer, better moves. If an effect is noticed for itself, cut it.
 - Write in plain English, no em dashes, for anything the owner reads.
+
+## Plan under review (replan RP-199, 2026-12-11)
+- harness/design/VIDEO_ENGINE_PLAN.md widens the reel engine to a video engine for any format, as a standalone package with Kalesh as its first client. In that plan this role keeps the picture cut only, in a crew of six (showrunner, DP, editor, sound designer, finisher, critic): the sound designer takes the sound layers, the finisher takes the grade, the titles and the delivery, and the showrunner writes the lines.
+- Nothing runs until the owner OKs that plan. Until ticket P2X-013 replaces this file with the package crew files, this file stands as written above.
