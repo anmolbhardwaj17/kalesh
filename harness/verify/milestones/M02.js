@@ -11,7 +11,8 @@
 //             ahead, out of sight, released as the auto nears; state().mission.chasers entry names the arm), noses out to
 //             its stop line and meets the auto there (the driver slows to a crawl for the police: auto and jeep within
 //             15 m at low speed for about 2 s, the chase camera's view M02_jeep_meet), Meera at the wheel seen through the
-//             windscreen (M02_jeep: a camera 12 m or nearer in front of the jeep, looking at the driver's seat), then
+//             windscreen (M02_jeep: a camera 12 m or nearer over the bonnet, looking down at the driver; M02_jeep_side the
+//             front three-quarter on her side; M02_jeep_car the whole jeep with its police marks), then
 //             it follows, turns off and goes (M02_jeep_gone); two men sit in the dark car (riders)
 //  4 hideout  the stop in the quiet Hailey lane by Agrasen ki Baoli, the radio news of the dead man (M02_hideout)
 //  5 bag      look in the bag: the diary, three pages torn out (M02_bag); F: out of the auto to hide the bag
@@ -80,18 +81,25 @@ async function rearShot(name, c, up = 3.5, ahead = 8) {
   const fx = Math.sin(p.heading), fz = -Math.cos(p.heading);
   await camShot(name, [p.pos[0] + fx * ahead, p.pos[1] + up, p.pos[2] + fz * ahead], [(p.pos[0] + c.pos[0]) / 2, p.pos[1] + 0.8, (p.pos[2] + c.pos[2]) / 2]);
 }
-/** P2-1152: the driver's seat through the windscreen: a camera `m` metres ahead of the jeep and a little to the
- * driver's side (right hand drive), at eye height, looking at the driver's head. Raised over the auto when it stands
+/** P2-1152: the driver at the wheel through the windscreen: the camera `ahead` m ahead of the driver's head, `side` m
+ * to her side (right hand drive) and `up` m over it, looking down at her head, shoulders and hands on the wheel, so the
+ * jeep's headlamps stay under the frame, not in it (attempt 2: the reader saw them blown out). The head comes from the
+ * seated lead's dress (police_marks.gd, the Lean frame), else an estimate. Raised over the auto when it stands
  * between. Answers the camera's distance to the driver's head. Call it inside still(). */
-async function windscreenShot(name, c, m = 3.2) {
+function jeepHead(c) {
   const h = (c.heading * Math.PI) / 180;
-  const fx = Math.sin(h), fz = -Math.cos(h);
-  const rx = Math.cos(h), rz = Math.sin(h);
-  const head = [c.pos[0] + rx * 0.37 - fx * 0.05, c.pos[1] + 1.05, c.pos[2] + rz * 0.37 - fz * 0.05];
-  const pos = [head[0] + fx * m + rx * 0.8, c.pos[1] + 1.45, head[2] + fz * m + rz * 0.8];
+  const f = [Math.sin(h), -Math.cos(h)], r = [Math.cos(h), Math.sin(h)];
+  const d = ((c.riders || [])[0] || {}).dress;
+  const l = d && Array.isArray(d.head) ? d.head : [0.37, 1.05, 0.05];
+  return { f, r, head: [c.pos[0] + r[0] * l[0] - f[0] * l[2], c.pos[1] + l[1], c.pos[2] + r[1] * l[0] - f[1] * l[2]] };
+}
+async function windscreenShot(name, c, ahead = 2.8, side = 0.3, up = 0.9) {
+  const { f, r, head } = jeepHead(c);
+  const pos = [head[0] + f[0] * ahead + r[0] * side, head[1] + up, head[2] + f[1] * ahead + r[1] * side];
   const ap = st().player.pos;
   if (Math.hypot(ap[0] - pos[0], ap[2] - pos[2]) < 3) pos[1] += 2.0;
-  await camRaw(name, pos, head);
+  const target = [head[0] + f[0] * 0.15, head[1] - 0.16, head[2] + f[1] * 0.15];
+  await camRaw(name, pos, target);
   return +Math.hypot(pos[0] - head[0], pos[1] - head[1], pos[2] - head[2]).toFixed(2);
 }
 // P2-1149: the framing read (game/debug/mission_frame.gd)
@@ -201,7 +209,7 @@ const onFrame = async (f) => {
   if (!shotJeep && jp && jp.pos && ((jp.state === 'meet' && jp.distM < 14) || (jp.state === 'cameo' && jp.cameoS < 3 && jp.distM < 25))) {
     shotJeep = true;
     // one still for both shots: the chase camera's view of the meet, then the windscreen
-    await still(async () => { await S.shot('M02_jeep_meet'); jeepCabM = await windscreenShot('M02_jeep', jp); });
+    await still(async () => { await S.shot('M02_jeep_meet'); jeepCabM = await windscreenShot('M02_jeep', jp); await windscreenShot('M02_jeep_side', jp, 2.2, 1.9, 0.3); await windscreenShot('M02_jeep_car', jp, 5.5, 3.5, 0.9); });
     await beat(3, 'the police jeep noses out of the side road, Meera at the wheel', { state: jp.state, distM: jp.distM, cabCameraM: jeepCabM, s: Math.round(s), entry: jp.entry, riders: jp.riders, lines: evs('dialogue:line').filter((e) => /m02_1[0-3]0/.test(e.data.id)).map((e) => e.data.id) });
   }
   if (shotJeep && !shotGone && jp && ['leave', 'off', 'lost'].includes(jp.state)) { shotGone = true; await rearShot('M02_jeep_gone', jp, 5, 6); await beat(3.5, 'the jeep turns off or is lost', { state: jp.state, turnPiece: jp.turnPiece, distM: jp.distM }); }
@@ -253,6 +261,12 @@ if (!(meet.s >= 1.5)) problems.push(`the meet lasted ${meet.s.toFixed(2)} s (wan
 const ridersOf = (id) => ((chaser(id) || {}).riders || []);
 const jeepRiders = (beats.find((b) => b.n === 3) || {}).riders || ridersOf('jeep');
 if (!jeepRiders.some((r) => r.seat === 'driver' && r.look === 'meera' && r.ok)) problems.push(`Meera is not at the jeep's wheel: ${JSON.stringify(jeepRiders)}`);
+// attempt 2: the police read (police_marks.gd): Meera's cap and shoulder marks, the jeep's light bar and POLICE words
+const meera = jeepRiders.find((r) => r.look === 'meera') || {};
+if (!(meera.dress && meera.dress.ok)) problems.push(`Meera wears no police dress: ${JSON.stringify(meera.dress)}`);
+const jm = (beats.find((b) => b.n === 3) || {}).entry?.marks || ((chaser('jeep') || {}).entry || {}).marks;
+if (!(jm && jm.roofY > 1)) problems.push(`the jeep has no police marks: ${JSON.stringify(jm)}`);
+S.log('jeep_police', { dress: meera.dress, marks: jm });
 const news = evs('dialogue:line').filter((e) => ['m02_070', 'm02_080'].includes(e.data.id)).map((e) => e.data.id);
 await S.waitSim(1.0);
 await beat(4, 'the hide-out by Agrasen ki Baoli', { goal: ms().goal, objective: ms().objective, pos: st().player.pos, newsLines: news }, 'M02_hideout');

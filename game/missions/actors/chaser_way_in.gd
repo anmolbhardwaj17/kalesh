@@ -6,7 +6,8 @@
 ## behind them at the actor's `at` as before. While held, a player who turned away from the junction gets a new way in
 ## (the car put on the new arm, out of sight); held over HELD_MAX_S, the car comes out and follows from where it stands.
 ## The riders (`riders: [{seat, look}]`) sit in the car through the world lane's seat call (CarRiders.seat); with
-## `cab_light: true` a small warm dome light shows the driver at night.
+## `cab_light: true` a small warm dome light shows the driver at night. `marks: police` and a rider's `dress: police`
+## put the police read on the car and the seated lead (police_marks.gd).
 extends RefCounted
 
 const Entry := preload("res://missions/actors/cameo_entry.gd")
@@ -14,12 +15,15 @@ const Model := preload("res://missions/actors/chaser_model.gd")
 const LaneRouter := preload("res://ai/lane_router.gd")
 const CarRiders := preload("res://ai/car_riders.gd")
 const Seats := preload("res://vehicles/car_seats.gd")
+const Police := preload("res://missions/actors/police_marks.gd")
 ## The cab light (`cab_light: true`, the jeep's dome light on: Meera noting the auto's number at night): this far over
-## the driver's hip point and toward the car's middle (m, the Lean frame), its energy and reach.
-const CAB_LIGHT_UP := 0.72
-const CAB_LIGHT_IN := 0.25
-const CAB_LIGHT_ENERGY := 0.9
-const CAB_LIGHT_RANGE := 1.3
+## the driver's hip point, toward the car's middle and ahead of it (m, the Lean frame: in front of her face, so her
+## face, shoulders and hands at the wheel take it), its energy and reach.
+const CAB_LIGHT_UP := 0.66
+const CAB_LIGHT_IN := 0.2
+const CAB_LIGHT_AHEAD := 0.42
+const CAB_LIGHT_ENERGY := 1.5
+const CAB_LIGHT_RANGE := 1.5
 
 const REPICK_S := 1.0
 const HELD_MAX_S := 150.0
@@ -38,6 +42,8 @@ var repicks := 0
 var waiting := false
 var wait_s := 0.0
 var held_t := 0.0
+## Where the police marks went on the car (police_marks.gd car()), {} without `marks`.
+var marks: Dictionary = {}
 var _repick_t := 0.0
 ## The riders seated: [{seat, look, ok, kind, error}].
 var seated: Array = []
@@ -193,10 +199,17 @@ func seat(ch: Node3D, v: Node3D) -> void:
 		if not (r is Dictionary) or v == null:
 			continue
 		var res: Dictionary = CarRiders.seat(v, str(r.get("seat", "driver")), str(r.get("look", "")))
-		seated.append({"seat": str(r.get("seat", "driver")), "look": str(r.get("look", "")), "ok": bool(res.get("ok", false)),
-			"kind": str(res.get("kind", "")), "error": str(res.get("error", ""))})
+		var row := {"seat": str(r.get("seat", "driver")), "look": str(r.get("look", "")), "ok": bool(res.get("ok", false)),
+			"kind": str(res.get("kind", "")), "error": str(res.get("error", ""))}
 		if not bool(res.get("ok", false)):
 			push_warning("chaser %s: rider %s did not sit: %s" % [ch.actor, r, res.get("error", "")])
+		elif str(r.get("dress", "")) == "police":
+			var lean := v.get_node_or_null("Lean") as Node3D
+			lean = lean if lean != null else v
+			row["dress"] = Police.rider(lean.get_node_or_null("Seated_%s_%s" % [row.seat, row.look]) as Node3D, lean)
+		seated.append(row)
+	if str(ch.data.get("marks", "")) == "police" and v != null:
+		marks = Police.car(v)
 	if bool(ch.data.get("cab_light", false)) and v != null and v.get_node_or_null("CabLight") == null:
 		var lean := v.get_node_or_null("Lean") as Node3D
 		var hip := Seats.seat_of(v, "driver")
@@ -206,7 +219,7 @@ func seat(ch: Node3D, v: Node3D) -> void:
 		l.light_energy = CAB_LIGHT_ENERGY
 		l.omni_range = CAB_LIGHT_RANGE
 		l.shadow_enabled = false
-		l.position = hip + Vector3(-signf(hip.x) * CAB_LIGHT_IN, CAB_LIGHT_UP, 0.1)
+		l.position = hip + Vector3(-signf(hip.x) * CAB_LIGHT_IN, CAB_LIGHT_UP, -CAB_LIGHT_AHEAD)
 		(lean if lean != null else v).add_child(l)
 
 
@@ -248,6 +261,8 @@ func info() -> Dictionary:
 			out[k] = Array(v)
 		else:
 			out[k] = v
+	if not marks.is_empty():
+		out["marks"] = marks
 	if not entry.is_empty():
 		out["repicks"] = repicks
 		out["waiting"] = waiting

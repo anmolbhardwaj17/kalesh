@@ -313,7 +313,9 @@ static func _check_actors(a: Variant, out: Array[Dictionary]) -> void:
 		if x.has("cab_light") and not (x.cab_light is bool):
 			out.append(_r("actors", "actor %s: cab_light is true or false" % x.id))
 		if x.has("riders") and not _are_riders(x.riders):
-			out.append(_r("actors", "actor %s: riders are [{seat: driver | front, look}] with each seat once" % x.id))
+			out.append(_r("actors", "actor %s: riders are [{seat: driver | front, look, dress?: police}] with each seat once" % x.id))
+		if x.has("marks") and str(x.marks) != "police":
+			out.append(_r("actors", "actor %s: marks is police" % x.id))
 
 
 ## P2-1143: a tail objective names a fleeing chaser of the mission in `actor`.
@@ -344,6 +346,8 @@ static func _are_riders(r: Variant) -> bool:
 	var seats := {}
 	for x: Variant in r:
 		if not (x is Dictionary) or not (str(x.get("seat", "")) in ["driver", "front"]) or str(x.get("look", "")) == "" or seats.has(str(x.seat)):
+			return false
+		if (x as Dictionary).has("dress") and str(x.dress) != "police":
 			return false
 		seats[str(x.seat)] = true
 	return true

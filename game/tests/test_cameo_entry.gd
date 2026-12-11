@@ -205,3 +205,10 @@ func test_m02_entry_and_riders_pass_the_schema_and_bad_ones_are_refused() -> voi
 	bad = (m as Dictionary).duplicate(true)
 	bad.objectives[1].say["on"] = 5
 	t.ok(Schema.check(bad).any(func(e: Dictionary) -> bool: return str(e.rule) == "say"), "a say.on that is no event type is refused")
+	t.ok(str(jeep.get("marks", "")) == "police" and str(jeep.riders[0].get("dress", "")) == "police", "the jeep carries police marks and Meera the uniform read")
+	bad = (m as Dictionary).duplicate(true)
+	bad.actors[1]["marks"] = "taxi"
+	t.ok(Schema.check(bad).any(func(e: Dictionary) -> bool: return str(e.rule) == "actors"), "marks other than police are refused")
+	bad = (m as Dictionary).duplicate(true)
+	bad.actors[1].riders[0]["dress"] = "clown"
+	t.ok(Schema.check(bad).any(func(e: Dictionary) -> bool: return str(e.rule) == "actors"), "a dress other than police is refused")

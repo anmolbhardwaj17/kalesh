@@ -12,7 +12,7 @@
       "riders": [{"seat": "driver", "look": "mh_male_middle_o5m"}, {"seat": "front", "look": "mh_male_thin_o8m"}]},
     {"id": "jeep", "kind": "chaser", "vehicle": "patrol_car", "mode": "cameo", "cameo_s": 18, "top_kmh": 55, "pin_s": 5, "from": "jeep",
       "entry": {"kind": "side_arm", "ahead_m": [60, 420], "hold_m": 35},
-      "riders": [{"seat": "driver", "look": "meera"}], "cab_light": true,
+      "riders": [{"seat": "driver", "look": "meera", "dress": "police"}], "marks": "police", "cab_light": true,
       "at": {"rel": "player", "back": 45, "side": 0, "h": 0}}
   ],
   "objectives": [
