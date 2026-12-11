@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-11T14:49:46.974Z",
+  "updated": "2026-12-11T14:49:50.737Z",
   "phases": [
     {
       "id": "P0",
@@ -21648,7 +21648,9 @@
       "accept": [
         "A piece missing its scout, its preflight or its critic report is refused (3 refusals, unit tests), and a complete demo piece releases",
         "The released master has no DRAFT stamp and the draft has it on 10 of 10 sampled frames (pixel check)",
-        "`film.mjs verdict` on a scratch state adds the case with the words verbatim (test), and the notice names the piece and its ready folder"
+        "`film.mjs verdict` on a scratch state adds the case with the words verbatim (test), and the notice names the piece and its ready folder",
+        "docs/ARCHITECTURE.md and the READ_MAP area say what was added, and a one-line gotcha is in harness/state/knowledge/<area>.md",
+        "The command has a --help line or a usage line in its header, and a wrong flag prints it and exits non-zero"
       ],
       "deps": [
         "P2-499"
