@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-11T15:02:53.017Z",
+  "updated": "2026-12-11T15:02:56.580Z",
   "phases": [
     {
       "id": "P0",
@@ -21461,7 +21461,7 @@
     },
     {
       "id": "P2-493",
-      "phase": "P2X",
+      "phase": "P2",
       "title": "Beat map: the grid, the sections and the drop of a track, with a picture of it",
       "desc": "Film lane task (lane reel, worktree .worktrees/reel). Parked in P2X until the owner OKs harness/design/VIDEO_ENGINE_PLAN.md; read that plan first, section 'The bar, and the checks'. Replan RP-199 (this ticket was rewritten; its id is kept because rule rows of harness/data/rules.json or later tickets point at it). Pillar: 2 Filmi, never cheap (one film toolset for marketing pieces, cutscene previs and mission intros). cutroom/src/beat.mjs with `cutroom listen <track>`: onset detection, the tempo as a least-squares grid fitted to the onsets (not one tempo guess), a half and double tempo check, downbeats, sections by energy (intro, build, drop, outro) and the drop time; written beside the track as <name>.beats.json. The listen sheet is one PNG under 1600 px: waveform, spectrogram, the grid and the section marks. Agents cannot hear, so this sheet is how the showrunner, the editor, the sound designer and the critic read a track; the same command makes the sheet of a finished mix. A helper reports the share of cuts within one frame of a beat. Owner rules kept (harness/design/REELS.md \"Sound rules\"): every piece is cut to the beat map of its own track, and the sync note names the track and the start time to pick in the app. Core rule: nothing under cutroom/ may name this project or its paths (the guard test), and every core test runs on the demo project with no game. Files: the film lane edits only cutroom/, harness/film/, game/cine, game/data/cine, game/debug/reel_*.gd and the crew agent files; shared files (project.godot, scenarios.json, GAME_HOOKS.md, ARCHITECTURE.md, READ_MAP.md, package.json, the merge check area list) take small appends only; it never edits game/world, game/render, game/ai, game/vehicles, game/missions, game/ui or game/core/save.gd.",
       "accept": [
