@@ -3753,3 +3753,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-11 06:32 mentor message mmxia73ge handled (triage direction): Done: the Blender lane is back on. It starts now with P2-835 (street bollards, cones and barricades through the Blender path), next to the world lane. Heavy runs still share two slots so memory stays in check.
 - 2026-12-11 06:33 [P2-835] start (attempt 1): Street bollards and barricades (B6 part 1): road_bollard, traffic_cone and plot_barricade through the Blender path
 - 2026-12-11 06:39 added 12 tasks: P2-1141, P2-1142, P2-1143, P2-1144, P2-1145, P2-1146, P2-1147, P2-1148, P2-1149, P2-1150, P2-1151, P2-1152
+- 2026-12-11 06:40 [P2-1141] tagged: lane gameplay, look false
