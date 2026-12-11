@@ -24,6 +24,7 @@ const Traffic := preload("res://ai/traffic.gd")
 const Solid := preload("res://ai/traffic_solid.gd")
 const Bodies := preload("res://ai/traffic_bodies.gd")
 const ContactShadow := preload("res://vehicles/platform/contact_shadow.gd")
+const TileCasters := preload("res://world/systems/tile_casters.gd")
 ## (P2-775) Parked autos with their driver in the seat (a stand rank: most wait in it): one auto in each run of
 ## AUTO_EMPTY_EVERY of a tile stands empty (the driver at the tea stall), which one by the tile's seed.
 const AUTO_EMPTY_EVERY := 4
@@ -80,6 +81,7 @@ var drivers := [[], []]
 var crowd_drivers := false
 ## Parked kinds come from delivered vehicle models (P2-096); false under --vehicle-models=off (the stand-in A/B).
 var models_on := true
+var casters := true  ## (P2-1190) Plots_static casts no sun shadow, a shadow-only Plots_casters mesh does (tile_casters.gd)
 var live := 0
 var triangles := 0
 var vehicles := 0
@@ -264,7 +266,8 @@ func prepare(tile: Dictionary) -> Variant:
 		autos += 1 if k == "auto" else 0
 		(part.parked as Array).append([k, tile.origin.x + xf.origin.x, tile.origin.z + xf.origin.z, ds, "", float(p[4]), tile.origin.y + xf.origin.y])
 		part.vehicles += 1
-	_add(part, Static.mesh_of(st.far, materials), int(st.farTris), "static", FAR_M, true)
+	_add(part, Static.mesh_of(st.far, materials), int(st.farTris), "static", FAR_M, not casters)
+	TileCasters.plot_entry(part.meshes, st.far if casters else [], materials, FAR_M)
 	_add(part, Static.mesh_of(st.near, materials), int(st.nearTris), "small", NEAR_M, true)
 	var vt := 0
 	for k: String in veh:
@@ -419,8 +422,7 @@ func attach(tile: Dictionary, part: Variant) -> bool:
 		mi.visibility_range_end_margin = float(m.range) * 0.1
 		# vehicles switch whole with their shadow (a dithered fade can leave a shadow without its car); the rest fades
 		mi.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_DISABLED if m.level == "vehicles" else GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF
-		if not m.shadow:
-			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		TileCasters.cast_of(mi, m)
 		root.add_child(mi)
 		part.nodes.append(mi)
 		part["next"] = at + 1

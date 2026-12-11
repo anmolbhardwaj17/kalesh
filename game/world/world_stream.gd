@@ -171,6 +171,11 @@ func setup(dir: String, build_landmarks := true) -> bool:
 	StreamCore.BootProfile.part("plots")
 	# trees, shrubs and hedges (P2-037) from the committed planting of this bake; `--style-off=vegetation` leaves it out
 	var off := str(ga.get("style_off")) if ga != null else ""
+	# (P2-1190) one shadow-only caster mesh a tile for the ground and roads and the plot statics; `--style-off=casters`
+	# keeps every drawn mesh casting (the A/B)
+	ground_roads.casters = not "casters" in off.split(",")
+	if plots != null:
+		plots.casters = ground_roads.casters
 	# (P2-555) the river sheet's file, read before the planting streams (no tree stands in its water)
 	if index.composite_hash != "":
 		RiverSheet.read_for(str(index.bake_hash), str(index.frame_bake_hash), off.split(","))
