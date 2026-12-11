@@ -4242,3 +4242,5 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-12 04:28 refine R-331 added from P2-1162 [3m] combat: the clinch puts the arms into the victim's shoulder
 - 2026-12-12 04:28 refine R-332 added from P2-1162 [10m] hud: in the takedown shot the fists card shows a blob shape, not the fist icon
 - 2026-12-12 04:28 refine R-333 added from P2-1162 [check] input: camera shake has no pause menu row and attack, block, dodge have no pad buttons
+- 2026-12-12 04:31 [P2-1163] start (attempt 1): Enemy fighters in the city: thugs, foot officers and a fleeing suspect on the fighter brain
+- 2026-12-12 04:31 [P2-492] start (attempt 1): Kalesh style pack: text styles, the wordmark end card, safe areas
