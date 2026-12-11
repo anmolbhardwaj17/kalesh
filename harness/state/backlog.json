@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-11T11:33:46.078Z",
+  "updated": "2026-12-11T11:33:49.487Z",
   "phases": [
     {
       "id": "P0",
@@ -14463,7 +14463,9 @@
       "kind": "feature",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "Planner REPLAN 2026-12-11: the pursuit planner is P2-1161 (game/police/pursuit_plan.gd), the cop's barricade call is P2-1174 (M03); this task keeps patrol cars on the lane graph, levels 2 and 3, the box-in busted and the chase loops."
+      ],
       "created": "2026-11-19T22:45:37.234Z",
       "model": "opus",
       "type": "system",
