@@ -1,0 +1,249 @@
+## The hook combat(cmd, opts) of docs/GAME_HOOKS.md (P2-1160): the full body action slot of the leads
+## (characters/anim_actions.gd) played and measured in the course scene, the way the melee system (P2-1162) will drive
+## it (combat/combat_moves.gd). A second lead body (an on_foot.gd character, not the player) stands in as the victim.
+## Staging only: the player is dressed as a lead and the victim is put in front of it; nothing moves the player.
+##   move {lead, move, victim, wait, offM}   dresses the player as `lead` (bittu, meera, danny) when it is not, stands
+##                    the victim lead (default the next lead) facing it (VICTIM_M in front; for a takedown, offM (0.15 m)
+##                    to the side of the takedown's mark, so the snap is shown) and plays `move` (a move of the set, or
+##                    "takedown": the lead's own pair). Each tick of the move records the striking limb's reach (skeleton
+##                    +Z), each foot's ball and the body's animation cost. wait (true) answers when the move is over:
+##                    {lead, move, clip, contactTick (combat.json), furthestTick (the tick the limb was furthest forward),
+##                    dTicks, limb, reachM, slideCm {Left, Right, max} (planted feet: the largest flat distance a ball
+##                    moved while within 2.5 cm of its lowest), standing, gapM (the victim's distance from its mark as the
+##                    takedown started), markM, ticks, startT, msPerTick (median), loopMsPerTick (the same before the
+##                    move), chain}; `then` [[move, tick], ...] plays a combo: each next move asked at that tick of the
+##                    one before (chain: per move {move, startT, contactTick, furthestTick, dTicks}); wait false answers {startT, lengthTicks} at once and result reads the record later
+##   result           the last move's record ({done: false} while it plays)
+##   clear            lets any held move go and takes the victim away
+##   info             the set's moves per lead and the rules' contact ticks
+extends Node
+
+const Moves := preload("res://combat/combat_moves.gd")
+const Core := preload("res://combat/combat_core.gd")
+const AnimProbe := preload("res://debug/foot_anim_probe.gd")
+const OnFoot := preload("res://characters/on_foot.gd")
+const Actions := preload("res://characters/anim_actions.gd")
+const LEADS := ["bittu", "meera", "danny"]
+const VICTIM_M := 1.25
+const PLANT_TOL := 0.025
+const VICTIM := "CombatVictim"
+## Ticks the feet are still read after a move hands back to the guard (its cross fade).
+const TAIL := 8
+
+var _rec := {}
+var _rules := {}
+
+
+func hook(_method: String, a: Array) -> Dictionary:
+	var cmd: String = a[0] if a.size() > 0 and a[0] is String else "info"
+	var o: Dictionary = a[1] if a.size() > 1 and a[1] is Dictionary else {}
+	var fp: Node = get_parent().call("_foot_probe")
+	var c: CharacterBody3D = fp.character()
+	if c == null:
+		return {"ok": false, "error": "combat(%s): no on-foot character in this scene (load('course'))" % cmd}
+	if _rules.is_empty():
+		_rules = Core.load_rules()
+	match cmd:
+		"info":
+			var out := {"contacts": {}, "takedowns": _rules.get("takedowns", {}), "sets": {}}
+			for m: String in Moves.COMBO:
+				out.contacts[m] = Moves.contact(_rules, m)
+			for l: String in LEADS:
+				var lib := Actions.library(l)
+				out.sets[l] = lib.get_meta("moves", {}) if lib != null else {}
+			return {"ok": true, "result": out}
+		"result":
+			return {"ok": true, "result": _rec}
+		"clear":
+			Moves.act(c, "")
+			var v := c.get_parent().get_node_or_null(VICTIM)
+			if v != null:
+				v.queue_free()
+			await fp.ticks(2)
+			return {"ok": true, "result": {"cleared": true}}
+		"move":
+			var r: Dictionary = await _start(fp, c, o)
+			if r.has("error"):
+				return {"ok": false, "error": "combat(move): " + str(r.error)}
+			if bool(o.get("wait", true)):
+				while not bool(_rec.get("done", false)):
+					await fp.ticks(1)
+				return {"ok": true, "result": _rec}
+			return {"ok": true, "result": r}
+	return {"ok": false, "error": "combat(cmd): unknown cmd %s (move, result, clear, info)" % cmd}
+
+
+func _start(fp: Node, c: CharacterBody3D, o: Dictionary) -> Dictionary:
+	var lead := str(o.get("lead", c.look))
+	if not lead in LEADS:
+		return {"error": "lead %s (bittu, meera, danny)" % lead}
+	if c.look != lead or c.humanoid == null or c.humanoid.layers == null:
+		AnimProbe.dress(fp, lead)
+		await fp.ticks(2)
+	var h: Node3D = c.humanoid
+	if h == null or h.layers == null or h.layers.actions == null:
+		return {"error": "the body has no action slot (rig/combat_%s.res)" % lead}
+	var acts: Actions = h.layers.actions
+	var move := str(o.get("move", "jab"))
+	if move == "takedown":
+		move = "takedown_" + lead
+	if not acts.moves.has(move):
+		return {"error": "no move %s in %s's set (%s)" % [move, lead, acts.moves.keys()]}
+	var v_look := str(o.get("victim", LEADS[(LEADS.find(lead) + 1) % 3]))
+	var victim := _victim(c, v_look)
+	var td := move.begins_with("takedown_")
+	var heading: float = c.motor.heading
+	var at: Vector3 = c.global_position
+	if td:
+		var spot := Moves.mark(at, heading, float(Moves.takedown(_rules, lead).get("markM", 1.0)))
+		var off := float(o.get("offM", 0.15))
+		spot += Vector3(cos(heading), 0.0, sin(heading)) * off
+		victim.place(spot.x, spot.z, wrapf(heading + PI, -PI, PI))
+	else:
+		var spot := Moves.mark(at, heading, float(o.get("victimM", VICTIM_M)))
+		victim.place(spot.x, spot.z, wrapf(heading + PI, -PI, PI))
+	# the body's cost before the guard (on its locomotion only when nothing was played since it was dressed)
+	var loop_acting := acts.acting()
+	var loop_us := []
+	for i in 20:
+		await fp.ticks(1)
+		loop_us.append(_last_us(h))
+	# both take the guard, the fight stance every standing move starts and ends in (a body that lies after a knockdown
+	# stays down for its get up)
+	Moves.act(victim, "guard")
+	if acts.move != "guard" and not (move == "getup" and acts.move == "knockdown"):
+		Moves.act(c, "guard")
+	await fp.ticks(int(o.get("settleTicks", 24)))
+	var started := {}
+	if td:
+		started = Moves.start_takedown(c, victim, _rules)
+		if not bool(started.ok):
+			return {"error": "takedown refused: %s (gap %.3f m)" % [started.get("reason", ""), float(started.get("gap", -1.0))]}
+	elif not Moves.act(c, move):
+		return {"error": "act %s refused" % move}
+	var row: Dictionary = acts.moves[move]
+	var clock := get_node("/root/SimClock")
+	_rec = {"done": false, "lead": lead, "move": move, "victim": v_look, "clip": str(row.get("clip", "")),
+		"kind": str(row.get("kind", "")), "limb": str(row.get("limb", "")), "contactTick": Moves.contact(_rules, move),
+		"lengthTicks": int(row.get("ticks", 0)), "standing": bool(row.get("standing", false)), "startT": clock.t,
+		"gapM": float(started.get("gap", -1.0)), "markM": float(started.get("markM", -1.0)),
+		"victimMove": str(started.get("victimMove", "")), "victimTicks": int((acts.moves.get(str(started.get("victimMove", "")), {}) as Dictionary).get("ticks", 0)),
+		"loopMsPerTick": snappedf(_median(loop_us) / 1000.0, 0.0001), "loopActing": loop_acting}
+	_sample(fp, c, h, acts, move, int(row.get("ticks", 0)), bool(row.get("hold", false)), (o.get("then", []) as Array).duplicate())
+	return {"startT": clock.t, "lengthTicks": int(row.get("ticks", 0)), "move": move, "lead": lead, "gapM": _rec.gapM,
+		"victimTicks": _rec.victimTicks}
+
+
+## The victim body: an on_foot.gd character that is not the player, dressed as `look` (made again for another look).
+func _victim(c: CharacterBody3D, look: String) -> CharacterBody3D:
+	var world := c.get_parent()
+	var v := world.get_node_or_null(VICTIM) as CharacterBody3D
+	if v != null and v.look != look:
+		world.remove_child(v)
+		v.free()
+		v = null
+	if v == null:
+		v = OnFoot.new()
+		v.name = VICTIM
+		v.is_player = false
+		v.look = look
+		world.add_child(v)
+	return v
+
+
+func _sample(fp: Node, c: CharacterBody3D, h: Node3D, acts: Actions, move: String, length: int, hold: bool, chain: Array) -> void:
+	var sk: Skeleton3D = h.skeleton
+	var clock := get_node("/root/SimClock")
+	# per move of the chain: [move, limb, start time, [[tick, reach]]]
+	var segs := [[move, str(_rec.limb), float(_rec.startT), []]]
+	var balls := []
+	var us := []
+	var played := 0
+	var tail := 0
+	while true:
+		await fp.ticks(1)
+		if not chain.is_empty() and acts.ticks >= int(chain[0][1]):
+			# the next move of a combo, asked at a tick of this one (as a press in its recovery would)
+			move = str(chain[0][0])
+			chain.pop_front()
+			Moves.act(c, move)
+			var row: Dictionary = acts.moves.get(move, {})
+			length = int(row.get("ticks", 0))
+			hold = bool(row.get("hold", false))
+			segs.append([move, str(row.get("limb", "")), clock.t, []])
+			continue
+		if acts.move != move:
+			# back into the stance: the feet are read over its cross fade too
+			if acts.move != "" and acts.move == acts.stance and tail < TAIL:
+				tail += 1
+				var bt: Array = h.balls()
+				balls.append([bt[0], bt[1]])
+				continue
+			break
+		played = acts.ticks
+		var seg: Array = segs[-1]
+		if str(seg[1]) != "":
+			(seg[3] as Array).append([acts.ticks, limb_point(sk, str(seg[1])).z * h.body_scale])
+		var b: Array = h.balls()
+		balls.append([b[0], b[1]])
+		us.append(_last_us(h))
+		if (hold and acts.ticks >= length + 2) or acts.ticks > length + 30:
+			break
+	var out := []
+	for seg in segs:
+		var best := -1
+		var far := -1e9
+		for r in seg[3]:
+			if float(r[1]) > far:
+				far = float(r[1])
+				best = int(r[0])
+		var ct := Moves.contact(_rules, str(seg[0]))
+		out.append({"move": seg[0], "limb": seg[1], "startT": seg[2], "contactTick": ct, "furthestTick": best,
+			"reachM": snappedf(far, 0.001), "dTicks": best - ct if best >= 0 and ct >= 0 else null})
+	_rec.merge({"done": true, "furthestTick": out[0].furthestTick, "reachM": out[0].reachM, "dTicks": out[0].dTicks,
+		"ticks": played, "chain": out, "slideCm": _slide(balls), "msPerTick": snappedf(_median(us) / 1000.0, 0.0001)}, true)
+
+
+## The striking point of a limb in skeleton space (characters/tools/mixamo_combat.gd limb_point: a hand's knuckles,
+## a foot's ankle).
+static func limb_point(sk: Skeleton3D, limb: String) -> Vector3:
+	if limb.ends_with("Hand"):
+		var kn := sk.find_bone(limb.trim_suffix("Hand") + "MiddleProximal")
+		if kn >= 0:
+			return sk.get_bone_global_pose(kn).origin
+	return sk.get_bone_global_pose(sk.find_bone(limb)).origin
+
+
+## Per foot, the largest flat distance its ball moved during a run of ticks within PLANT_TOL of its lowest (cm).
+static func _slide(balls: Array) -> Dictionary:
+	var out := {"Left": 0.0, "Right": 0.0}
+	for s in 2:
+		var lo := 1e9
+		for b in balls:
+			lo = minf(lo, (b[s] as Vector3).y)
+		var start := Vector3.INF
+		var worst := 0.0
+		for b in balls:
+			var p: Vector3 = b[s]
+			if p.y > lo + PLANT_TOL:
+				start = Vector3.INF
+				continue
+			if start == Vector3.INF:
+				start = p
+			worst = maxf(worst, Vector2(p.x - start.x, p.z - start.z).length())
+		out["Left" if s == 0 else "Right"] = snappedf(worst * 100.0, 0.01)
+	out["max"] = maxf(out.Left, out.Right)
+	return out
+
+
+static func _last_us(h: Node3D) -> int:
+	var ring: PackedInt32Array = h.us_ring
+	return ring[(int(h.ticks) - 1) % ring.size()] if ring.size() > 0 else 0
+
+
+static func _median(a: Array) -> float:
+	if a.is_empty():
+		return 0.0
+	var s := a.duplicate()
+	s.sort()
+	return float(s[s.size() / 2])
