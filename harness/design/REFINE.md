@@ -2,7 +2,7 @@
 
 Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows: 315 (open 276, closed 39). Open by sev: car 33, 10m 65, 3m 42, perf 28, check 108.
+Rows: 315 (open 275, closed 40). Open by sev: car 33, 10m 64, 3m 42, perf 28, check 108.
 
 ## How to use it
 
@@ -19,7 +19,7 @@ None: no system has 2 open rows of one class.
 
 ## Open rows by system
 
-- hud: 47 (10m 29, 3m 9, perf 1, check 8)
+- hud: 46 (10m 28, 3m 9, perf 1, check 8)
 - traffic: 43 (car 7, 10m 2, 3m 1, perf 9, check 24)
 - missions: 14 (car 1, 10m 3, 3m 4, check 6)
 - harness: 10 (check 10)
@@ -103,7 +103,7 @@ None: no system has 2 open rows of one class.
 - world/props: 1 (car 1)
 - Yamuna: 1 (10m 1)
 
-## Open rows (276)
+## Open rows (275)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
@@ -303,7 +303,6 @@ None: no system has 2 open rows of one class.
 | R-233 | 12-11 | self | verify | - | check | traffic_ring_frame_space shot b | the frame scenario's shot b camera sits inside a vehicle shell, so the shot shows the inside of a body, not the junction | P2-1155 |
 | R-234 | 12-11 | self | gps | - | 10m | chase camera | the first chevrons past the auto are 2 to 5 px tall at the roof line; the marker and pin carry the way | P2-1149 |
 | R-235 | 12-11 | self | world/lanes | - | check | cp_auto_stand | GPS reach from s4032.3:1 ends after 39 pieces, so M02 gets an interim 7.5 m route with no ribbon (M02_goal) | P2-1149 |
-| R-236 | 12-11 | self | hud | - | 10m | PSG0 seated | the goal line still says Pick up one beat after boarding | P2-1149 |
 | R-237 | 12-11 | self | props | - | 10m | K4 window stack | repaint patches on the cream block are faint at 10 m | P2-968 |
 | R-238 | 12-11 | self | props | - | check | K4 balcony texel | 238 px/m against a 230 pass line, any further item pushes it under | P2-968 |
 | R-239 | 12-11 | self | props | - | 10m | K4 balcony stack | two neighbours can pick the same green paint | P2-968 |
@@ -384,7 +383,7 @@ None: no system has 2 open rows of one class.
 | R-314 | 12-11 | self | hud | - | 10m | stolen car | no GPS route or ribbon to a moving car, only the blip, pin and compass mark | P2-1159 |
 | R-315 | 12-11 | self | missions | - | check | gp_passenger_ride PSG1 | fails at ride 0: the fare boards, the same on main's code | P2-1159 |
 
-## Closed rows (39)
+## Closed rows (40)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From | Closed |
 |---|---|---|---|---|---|---|---|---|---|
@@ -427,6 +426,7 @@ None: no system has 2 open rows of one class.
 | R-200 | 12-11 | self | missions | - | 10m | M02 jeep cameo | the jeep shows no driver (people are not drawn in vehicles) and is a white MPV with no police marks, so Meera is not seen where the story meets her | P2-1077 | 12-11 by P2-1152: Meera seated at the wheel with cap, epaulettes and badges; the car has a light bar and POLICE marks; a blind reader named her a woman police officer |
 | R-201 | 12-11 | self | missions | - | check | M02.js | the M02_chase rear shot is never taken (the dark car never comes within 45 m in sight after 30 m driven) | P2-1077 | 12-11 by P2-1149: fixed and shown in M01/M02 milestones and gp_mission_frame |
 | R-202 | 12-11 | self | missions | - | car | M02 jeep | the jeep comes in from behind the auto, not out of a real side road | P2-1077 | 12-11 by P2-1152: the jeep enters from side arm s476.1:1 at jn10248656815, about 399 m ahead, in both M02 routes |
+| R-236 | 12-11 | self | hud | - | 10m | PSG0 seated | the goal line still says Pick up one beat after boarding | P2-1149 | 12-11 by P2-1159 |
 
 ## Notes
 

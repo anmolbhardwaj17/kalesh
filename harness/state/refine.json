@@ -3023,7 +3023,11 @@
       "where": "PSG0 seated",
       "what": "the goal line still says Pick up one beat after boarding",
       "from": "P2-1149",
-      "state": "open"
+      "state": "closed",
+      "closed": {
+        "at": "2026-12-11T16:59:09.179Z",
+        "by": "P2-1159"
+      }
     },
     {
       "id": "R-237",
