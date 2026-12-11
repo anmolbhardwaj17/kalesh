@@ -2484,7 +2484,12 @@
       "where": "saved note",
       "what": "SAVED / MISSION DONE tiny and low contrast by day",
       "from": "P2-1125",
-      "state": "open"
+      "state": "closed",
+      "closed": {
+        "at": "2026-12-11T02:43:46.032Z",
+        "by": "P2-1142",
+        "note": "contrast test over six grounds passes; sheets read"
+      }
     },
     {
       "id": "R-197",
