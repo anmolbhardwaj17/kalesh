@@ -4072,6 +4072,30 @@
       "what": "cars stand slanted about 18 degrees on a 2-lane arm; judge the look at 10 m in P2-1174",
       "from": "P2-1161",
       "state": "open"
+    },
+    {
+      "id": "R-323",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "traffic",
+      "class": "",
+      "sev": "car",
+      "where": "old ring CP s2462.6, ITO s6120.7",
+      "what": "a queue behind the player's standing car never edges round: 48.1 s and 46.4 s (printed, not judged)",
+      "from": "P2-1134",
+      "state": "open"
+    },
+    {
+      "id": "R-324",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "traffic",
+      "class": "",
+      "sev": "car",
+      "where": "space ring CP jn1191294765",
+      "what": "in a perturbed seed a two-wheeler stood 29.5 s on a cross request (age 37.4 s) while a stream moved; matters for the flip P2-1132",
+      "from": "P2-1134",
+      "state": "open"
     }
   ],
   "notes": [

@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-11T22:08:12.794Z",
+  "updated": "2026-12-11T22:15:49.946Z",
   "phases": [
     {
       "id": "P0",
@@ -40590,14 +40590,17 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-12-10T18:31:44.842Z",
       "type": "tooling",
       "lane": "world",
       "order": 40,
-      "started": "2026-12-11T21:43:18.911Z"
+      "started": "2026-12-11T21:43:18.911Z",
+      "done": "2026-12-11T22:15:49.911Z",
+      "summary": "Quick soak passes its sight point to Live: bodies within sight_m are never taken out stuck (test_a_stuck_body_near_the_sight_point_is_kept). The soak prints the longest in-sight stand with its blocker chain and the longest junction request age per site, and fails over 20 s at CP arc and ITO, 40 s at the frame Ring Road. Main: old ring CP 4.1 s, ITO 8.4 s, frame 4.5 s; space ring CP 16.5 s (age 33.4), ITO 7.8 s, frame 14.8 s: all pass. A made 25 s stand fails CP and ITO on both rings. check:merge OK fe1d2c8e3.",
+      "commit": "fe1d2c8e3"
     },
     {
       "id": "P2-1135",
