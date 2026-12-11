@@ -23,6 +23,15 @@
 //                                              true peak, licence and whether a piece cut to it may be posted; refuses a
 //                                              track with no sidecar, no licence or under --min-s seconds (default 30).
 //                                              --piece (with --config) says whether that piece may be posted
+//   cutroom listen <track> [--out <folder>] [--fps <n>] [--bpm <n>] [--edit <edit file> [--start <s>]] [--expect-drop <s>]
+//                                              the beat map of a track or a finished mix: the tempo as a least-squares
+//                                              grid on the onsets (with the half and double check), downbeats, sections
+//                                              by energy and the drop. --bpm (else the sidecar's bpm) only picks the
+//                                              metrical level; the grid is always fitted to the onsets. Writes <name>.beats.json and <name>.listen.png
+//                                              (waveform, spectrogram, grid, sections) beside it or in --out. --edit
+//                                              prints the share of its cuts within one frame of a beat (--start: the
+//                                              track time of the edit's frame 0); --expect-drop fails when the drop is
+//                                              over 0.5 s from that hand-marked time
 //   cutroom demo                               make the demo project's media (clips and sounds) from test sources
 //   cutroom --help                             this text
 // --config defaults to ./cutroom.config.json. Exit 0 when all is ok, 1 when a check fails, 2 on a wrong flag or command.
@@ -38,6 +47,8 @@ import { makePiece } from '../src/piece.mjs';
 import { readBoard, nextStep, roleBrief, statusLines } from '../src/board.mjs';
 import { loadRoles } from '../src/stages.mjs';
 import { readLibrary, postingOf, piecePosting, MIN_TRACK_S } from '../src/music.mjs';
+import { listenTrack } from '../src/listen.mjs';
+import { editCutTimes, beatShare } from '../src/beat.mjs';
 
 const USAGE = fs.readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(1)
   .filter((l, i, all) => all.slice(0, i + 1).every((x) => x.startsWith('//')))
@@ -56,6 +67,7 @@ const COMMANDS = {
   status: { flags: ['config'], positional: 1 },
   next: { flags: ['config'], positional: 1 },
   brief: { flags: ['config', 'role', 'stage'], positional: 1, required: ['role'] },
+  listen: { flags: ['out', 'fps', 'bpm', 'edit', 'start', 'expect-drop'], positional: 1 },
 };
 const ALL_FLAGS = new Set(Object.values(COMMANDS).flatMap((c) => c.flags));
 
@@ -372,6 +384,58 @@ function briefCmd([id], flags) {
   }
 }
 
+/** Max drop distance from a hand mark, in seconds. */
+const DROP_TOL_S = 0.5;
+
+function listenCmd([file], flags) {
+  const num = (k, def) => {
+    if (flags[k] === undefined) return def;
+    const v = Number(flags[k]);
+    return Number.isFinite(v) && v >= 0 ? v : NaN;
+  };
+  const fps = num('fps', 30), start = num('start', 0), expect = num('expect-drop', null), bpm = num('bpm', null);
+  for (const [k, v] of [['fps', fps], ['start', start], ['expect-drop', expect], ['bpm', bpm]]) {
+    if (Number.isNaN(v) || ((k === 'fps' || k === 'bpm') && v !== null && v <= 0)) { console.error(`cutroom listen: --${k} must be a number of ${k === 'fps' ? 'frames per second' : 'seconds'}, got ${flags[k]}\n\n${USAGE}`); return 2; }
+  }
+  if (flags.start !== undefined && !flags.edit) { console.error(`cutroom listen: --start needs --edit\n\n${USAGE}`); return 2; }
+  if (!fs.existsSync(file)) { console.error(`cutroom listen: no file at ${file}`); return 1; }
+  let edit = null;
+  if (flags.edit) {
+    const r = validateFile('edit', flags.edit);
+    if (!r.ok) { console.error(`cutroom listen: ${flags.edit} is not a valid edit list`); for (const l of formatErrors('edit', r.errors)) console.error(`  ${l}`); return 1; }
+    edit = JSON.parse(fs.readFileSync(flags.edit, 'utf8'));
+  }
+  const cuts = edit ? editCutTimes(edit, { start_s: start }) : null;
+  let res;
+  const t0 = Date.now();
+  try { res = listenTrack(path.resolve(file), { out: flags.out && path.resolve(flags.out), fps: edit ? edit.fps : fps, cuts, bpm }); } catch (e) { console.error(`cutroom listen: ${e.message}`); return 1; }
+  const m = res.map, tp = m.tempo;
+  console.log(`cutroom listen: ${m.track}  ${m.duration_s.toFixed(1)} s  (${((Date.now() - t0) / 1000).toFixed(1)} s to read)`);
+  if (!tp) { console.log(`  FAIL  no tempo: ${m.error}`); return 1; }
+  const c = tp.check, alt = (x) => `${x.bpm}${x.score === null ? ` (${x.why})` : ` (salience ${x.salience}, score ${x.score})`}`;
+  console.log(`  tempo     ${tp.bpm.toFixed(3)} BPM, period ${tp.period_s} s, first beat ${tp.first_beat_s} s; least-squares fit on ${tp.fit.inliers} of ${tp.fit.onsets} onsets, residual ${tp.fit.residual_ms} ms${tp.fit.half_beat_shift ? ', moved half a beat onto the low band' : ''}`);
+  console.log(`  check     chosen ${alt(c.chosen)} by ${c.chosen.by}; half ${alt(c.half)}; double ${alt(c.double)}`);
+  const d = m.drift;
+  console.log(`  drift     ${d.max_ms === null ? 'not measured (track under one window)' : `worst ${d.max_ms} ms over ${d.window_s} s (${d.max_frames} frames at ${d.fps} fps, at ${d.worst_at_s} s), mean ${d.mean_ms} ms, ${d.windows} windows`}`);
+  console.log(`  bars      ${m.downbeats.length} downbeats, phase ${m.bar_phase} (confidence ${m.downbeat_confidence})`);
+  console.log(`  sections  ${m.sections.map((s) => `${s.name} ${s.start_s.toFixed(1)}-${s.end_s.toFixed(1)}`).join(' | ')}`);
+  console.log(`  drop      ${m.drop ? `${m.drop.t.toFixed(3)} s (bar ${m.drop.bar}${m.drop.on_downbeat ? ', on a downbeat' : ''}, score ${m.drop.score})${m.drops.length > 1 ? `; others ${m.drops.slice(1).map((x) => `${x.t.toFixed(2)} s`).join(', ')}` : ''}` : 'none (no section rises enough)'}`);
+  console.log(`  wrote     ${short(res.json)}`);
+  console.log(`  wrote     ${short(res.png)} (${res.size[0]}x${res.size[1]})`);
+  let code = 0;
+  if (edit) {
+    const s = beatShare(cuts, m.beats, { fps: edit.fps });
+    console.log(`  cuts      ${s.on} of ${s.total} within 1 frame of a beat at ${edit.fps} fps: ${s.percent} percent${s.misses.length ? `; off: ${s.misses.map((x) => `${x.t} s (${x.off_frames} frames)`).join(', ')}` : ''}`);
+  }
+  if (expect !== null) {
+    const off = m.drop ? Math.abs(m.drop.t - expect) : null;
+    const ok = off !== null && off <= DROP_TOL_S;
+    console.log(`  ${ok ? 'ok  ' : 'FAIL'}      drop ${m.drop ? `${m.drop.t.toFixed(3)} s` : 'none'} against the hand mark ${expect} s: ${off === null ? 'no drop' : `${off.toFixed(3)} s off`} (limit ${DROP_TOL_S} s)`);
+    if (!ok) code = 1;
+  }
+  return code;
+}
+
 export async function main(argv) {
   const a = parseArgv(argv);
   if (a.error) { console.error(`cutroom: ${a.error}\n\n${USAGE}`); return 2; }
@@ -388,6 +452,7 @@ export async function main(argv) {
   if (a.cmd === 'status') return statusCmd(a.rest, a.flags);
   if (a.cmd === 'next') return nextCmd(a.rest, a.flags);
   if (a.cmd === 'brief') return briefCmd(a.rest, a.flags);
+  if (a.cmd === 'listen') return listenCmd(a.rest, a.flags);
   return 2;
 }
 
