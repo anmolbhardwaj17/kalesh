@@ -2,7 +2,7 @@
 
 Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows: 242 (open 207, closed 35). Open by sev: car 28, 10m 56, 3m 29, perf 20, check 74.
+Rows: 245 (open 210, closed 35). Open by sev: car 28, 10m 56, 3m 29, perf 20, check 77.
 
 ## How to use it
 
@@ -37,6 +37,7 @@ None: no system has 2 open rows of one class.
 - people ring: 3 (10m 2, perf 1)
 - bake: 2 (check 2)
 - cc_median_fence: 2 (10m 1, 3m 1)
+- combat: 2 (check 2)
 - frame landmarks: 2 (car 2)
 - givers: 2 (10m 1, check 1)
 - golden traffic: 2 (perf 1, check 1)
@@ -46,7 +47,7 @@ None: no system has 2 open rows of one class.
 - world/lanes: 2 (car 1, check 1)
 - audio requests: 1 (check 1)
 - cards: 1 (car 1)
-- combat: 1 (check 1)
+- content: 1 (check 1)
 - CP kit: 1 (10m 1)
 - debug: 1 (check 1)
 - economy: 1 (10m 1)
@@ -81,11 +82,12 @@ None: no system has 2 open rows of one class.
 - wanted HUD: 1 (10m 1)
 - wires (Blender): 1 (10m 1)
 - world lanes: 1 (car 1)
+- world registry: 1 (check 1)
 - world/ai: 1 (check 1)
 - world/props: 1 (car 1)
 - Yamuna: 1 (10m 1)
 
-## Open rows (207)
+## Open rows (210)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
@@ -296,6 +298,9 @@ None: no system has 2 open rows of one class.
 | R-240 | 12-11 | self | props | - | 3m | single bay __bake_ rows | look-dev single bay rows draw StandardMaterial3D, so curtains stay neutral and both add-ons show at once | P2-968 |
 | R-241 | 12-11 | self | K4 kit | - | check | pieces | ground floor swap, parapet, tank and wing pieces not built; stacks repeat the upper bay on the ground floor | P2-968 |
 | R-242 | 12-11 | self | combat | - | check | combat.json | numbers GAME.md does not give (limb 0.75x, regen 10 a second, knockdown 1.6 s, 12 ticks between shots, reload 1.5 s, fist and lathi move ticks) need a playtest feel check | P2-1144 |
+| R-243 | 12-11 | self | world registry | - | check | pilot | Sunehri Masjid has no footprint and the National War Memorial has no entry; Bangla Sahib, Hanuman Mandir, Fatehpuri Masjid, Gauri Shankar and Sacred Heart are missing from the registry, so they have no no-combat zones | P2-1145 |
+| R-244 | 12-11 | self | combat | - | check | Raj Ghat zone | the zone uses the whole 65 ha park outline; confirm in play it does not spill onto the Ring Road | P2-1145 |
+| R-245 | 12-11 | self | content | - | check | cue lead:wrong:civilian_hurt | no line rows or voice ids exist for the cue yet | P2-1145 |
 
 ## Closed rows (35)
 

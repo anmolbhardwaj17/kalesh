@@ -3077,6 +3077,42 @@
       "what": "numbers GAME.md does not give (limb 0.75x, regen 10 a second, knockdown 1.6 s, 12 ticks between shots, reload 1.5 s, fist and lathi move ticks) need a playtest feel check",
       "from": "P2-1144",
       "state": "open"
+    },
+    {
+      "id": "R-243",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "world registry",
+      "class": "",
+      "sev": "check",
+      "where": "pilot",
+      "what": "Sunehri Masjid has no footprint and the National War Memorial has no entry; Bangla Sahib, Hanuman Mandir, Fatehpuri Masjid, Gauri Shankar and Sacred Heart are missing from the registry, so they have no no-combat zones",
+      "from": "P2-1145",
+      "state": "open"
+    },
+    {
+      "id": "R-244",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "combat",
+      "class": "",
+      "sev": "check",
+      "where": "Raj Ghat zone",
+      "what": "the zone uses the whole 65 ha park outline; confirm in play it does not spill onto the Ring Road",
+      "from": "P2-1145",
+      "state": "open"
+    },
+    {
+      "id": "R-245",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "content",
+      "class": "",
+      "sev": "check",
+      "where": "cue lead:wrong:civilian_hurt",
+      "what": "no line rows or voice ids exist for the cue yet",
+      "from": "P2-1145",
+      "state": "open"
     }
   ],
   "notes": [
