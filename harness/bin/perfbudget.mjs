@@ -28,9 +28,18 @@
 // perf window verdict (`windows.load`, `windows.frame`: perfwindow.mjs windowVerdict, {clean, loadMax, limit, reasons})
 // that is not clean, a timed line over its fail budget is not judged: it goes to `unjudged` and prints as a WARN with the
 // load, never to `fails`. Counts (draw calls, triangles, GPU memory) do not change with the load and are always judged.
+// P2-1189: a perf block that carries drawCalls3d (main viewport visible plus shadow) has its 3D calls judged against the
+// scene kind's drawCalls line and its canvasDrawCalls (the HUD) against the top-level "canvasDrawCalls" block (a scenario
+// `budget.canvasDrawCalls` overrides it); an older perf with only the total `drawCalls` is judged on the total as before.
+//
+// Usage: node harness/bin/perfbudget.mjs [--perf <file.json>] [--scenario <name>] [--scene-kind look|city] [--help]
+//   no --perf: prints the draw call limits of the scene kind (3D and HUD canvas).
+//   --perf: judges a perf block, or the perf of one scenario of a verify report (harness/reports/verify-*.json, --scenario
+//   picks it, else the first with a perf), and prints the draw call line, fails and warnings; exits 1 on a fail.
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { ROOT, readJSON, config } from './lib.mjs';
-import { frameTimeGate } from './perfgate.mjs';
+import { frameTimeGate, drawCallsText } from './perfgate.mjs';
 
 export const SCENE_KINDS = ['look', 'city'];
 export const DEFAULT_SCENE_KIND = 'look';
@@ -43,6 +52,7 @@ export const DEFAULTS = {
   fpsFloor: 45,
   loadMs: { warn: 5000, fail: 15000 },
   presets: { default: { drawCalls: { warn: 400, fail: 1000 }, triangles: { warn: 750000, fail: 2000000 }, gpuMB: { warn: 384, fail: 768 } } },
+  canvasDrawCalls: { warn: 150, fail: 250 },
 };
 
 /** The budgets with defaults filled in, plus `gateOpts` for perfgate.frameTimeGate and `source` for the report. */
@@ -57,6 +67,8 @@ export function normalize(raw, source = 'inline') {
   b.loadMs = { ...DEFAULTS.loadMs, ...(raw?.loadMs || {}) };
   b.presets = { ...DEFAULTS.presets, ...(raw?.presets || {}) };
   b.scenes = raw?.scenes && typeof raw.scenes === 'object' ? raw.scenes : {};
+  const canvas = raw?.canvasDrawCalls;
+  b.canvasDrawCalls = canvas && typeof canvas === 'object' ? { warn: canvas.warn, fail: canvas.fail } : { ...DEFAULTS.canvasDrawCalls };
   b.frameMsWarn = b.frameMs.warn;
   b.frameMsFail = b.frameMs.fail;
   b.gateOpts = { warnMs: b.frameMs.warn, failMs: b.frameMs.fail, fpsFloor: b.fpsFloor };
@@ -137,10 +149,72 @@ export function judgeBudgets({ perf = null, loadMs = null, quality = null, scene
       if (frame.level === 'fail') timedFail(`frame time: ${frame.message}`, windows.frame, fails, warnings, unjudged);
       else if (frame.level === 'warn') warnings.push(`frame time: ${frame.message}`);
     }
-    limit('draw calls', perf.drawCalls, lim('drawCalls'), '', fails, warnings);
+    if (num(perf.drawCalls3d)) {
+      // P2-1189: the 3D calls against the kind's line, the HUD canvas calls against their own block
+      limit('3D draw calls', perf.drawCalls3d, lim('drawCalls'), '', fails, warnings);
+      limit('HUD canvas draw calls', perf.canvasDrawCalls, o.canvasDrawCalls || budgets.canvasDrawCalls, '', fails, warnings);
+    } else limit('draw calls', perf.drawCalls, lim('drawCalls'), '', fails, warnings);
     limit('triangles', perf.triangles, lim('triangles'), '', fails, warnings);
     const gpuMB = num(perf.gpuMB) ? perf.gpuMB : num(perf.textureMB) ? perf.textureMB + (perf.renderbufferMB || 0) : null;
     limit('GPU memory', gpuMB, lim('gpuMB'), ' MB', fails, warnings);
   }
   return { fails, warnings, unjudged, frame, sceneKind: kind };
 }
+
+export const USAGE = 'usage: node harness/bin/perfbudget.mjs [--perf <file.json>] [--scenario <name>] [--scene-kind look|city] [--help]';
+
+/** Parses the command line: {perf, scenario, sceneKind, help} or {error}. */
+export function parseArgs(argv) {
+  const out = { perf: null, scenario: null, sceneKind: null, help: false };
+  const takes = { '--perf': 'perf', '--scenario': 'scenario', '--scene-kind': 'sceneKind' };
+  for (let i = 0; i < argv.length; i++) {
+    const a = argv[i];
+    if (a === '--help' || a === '-h') out.help = true;
+    else if (takes[a]) {
+      const v = argv[i + 1];
+      if (v == null || v.startsWith('--')) return { error: `${a} needs a value` };
+      out[takes[a]] = v;
+      i++;
+    } else return { error: `unknown argument ${a}` };
+  }
+  if (out.sceneKind && !SCENE_KINDS.includes(out.sceneKind)) return { error: `--scene-kind must be one of ${SCENE_KINDS.join(', ')}` };
+  if (out.scenario && !out.perf) return { error: '--scenario needs --perf <verify report>' };
+  return out;
+}
+
+/**
+ * The perf block and scenario of a file: a bare perf block, or a verify report's scenario (report.scenarios, an object by
+ * name or a list; the named one, else the first with a perf). Returns {perf, scenario} or {error}.
+ */
+export function pickPerf(doc, scenarioName = null) {
+  if (!doc || typeof doc !== 'object') return { error: 'the file is not a JSON object' };
+  const raw = doc.scenarios;
+  if (!raw || typeof raw !== 'object') return num(doc.drawCalls) || num(doc.drawCalls3d) ? { perf: doc, scenario: null } : { error: 'no perf block (drawCalls) and no scenarios' };
+  const list = Array.isArray(raw) ? raw : Object.entries(raw).map(([name, v]) => ({ name, ...v }));
+  const sc = scenarioName ? list.find((s) => s.name === scenarioName) : list.find((s) => s.perf);
+  if (!sc) return { error: scenarioName ? `no scenario ${scenarioName} in the report` : 'no scenario with a perf in the report' };
+  if (!sc.perf) return { error: `scenario ${sc.name} has no perf` };
+  return { perf: sc.perf, scenario: sc };
+}
+
+function main(argv) {
+  const a = parseArgs(argv);
+  if (a.error) { console.error(`perfbudget: ${a.error}\n${USAGE}`); return 2; }
+  if (a.help) { console.log(USAGE); return 0; }
+  const budgets = loadBudgets();
+  if (!a.perf) {
+    const kind = a.sceneKind || DEFAULT_SCENE_KIND;
+    const d = sceneLimits(budgets, kind).drawCalls || {};
+    console.log(`${kind}: 3D draw calls warn ${d.warn ?? '-'} fail ${d.fail ?? '-'}; HUD canvas draw calls warn ${budgets.canvasDrawCalls.warn ?? '-'} fail ${budgets.canvasDrawCalls.fail ?? '-'} (${budgets.source})`);
+    return 0;
+  }
+  const p = pickPerf(readJSON(path.resolve(a.perf), null), a.scenario);
+  if (p.error) { console.error(`perfbudget: ${a.perf}: ${p.error}`); return 2; }
+  const r = judgeBudgets({ perf: p.perf, budgets, sceneKind: a.sceneKind || p.perf.sceneKind || null, scenario: p.scenario || {}, software: true });
+  console.log(`${p.scenario ? p.scenario.name + ': ' : ''}${drawCallsText(p.perf)} (${r.sceneKind})`);
+  for (const f of r.fails) console.log(`  FAIL ${f}`);
+  for (const w of r.warnings) console.log(`  WARN ${w}`);
+  return r.fails.length ? 1 : 0;
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) process.exitCode = main(process.argv.slice(2));
