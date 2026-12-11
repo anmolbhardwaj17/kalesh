@@ -192,6 +192,15 @@ describe('lookdev stack ids', async () => {
     expect(posesFor([9, 9.6], [0, 0.15, 0], 0, [4.8, 10, 60])[0].pos[1]).toBeCloseTo(1.75, 6);
   });
 
+  it('(P2-968) --compare-size and --compare-aim frame the compare asset; they need --compare', () => {
+    const o = parseLookdevArgs(['k4_window_bay__stack_used', '--compare', 'k4_window_bay__bake_used', '--compare-size', '3,3.2', '--compare-aim', '1.6,4,50,1.6']);
+    expect(o.ok).toBe(true);
+    expect(o.compareSize).toEqual([3, 3.2]);
+    expect(o.compareAim).toEqual([1.6, 4, 50, 1.6]);
+    expect(parseLookdevArgs(['x', '--compare-aim', '1.6,4']).ok).toBe(false);
+    expect(parseLookdevArgs(['x', '--compare', 'y', '--compare-size', '3']).ok).toBe(false);
+  });
+
   it('a stack id parses with --compare, --size and --aim', () => {
     const o = parseLookdevArgs(['k3_window_band__stack_used', '--compare', 'k3_window_band__bake_used', '--size', '10.8,10.8', '--aim', '5.4,11,60']);
     expect(o.ok).toBe(true);

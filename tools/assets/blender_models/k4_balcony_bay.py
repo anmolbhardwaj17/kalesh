@@ -14,6 +14,10 @@
 #              1.22 m, past the slab and the railing below so it draws its shadow band over them), its nose run down
 #              as a 6 cm drip lip (a 24 cm nose face) in the pale nose wash, its soffit darker: the balcony's strongest
 #              line in sun, in shade and at dusk
+# Add-ons switched on per instance by the seed (k4_window_bay.py ADDONS, the kind's VARY): a desert cooler standing on
+# the balcony floor in front of the window, and a split AC's outdoor box on brackets over the door; and, by a second
+# pick, the balcony's items (ITEMS): a row of potted plants hung on the railing, or a bamboo chik blind let half down
+# from the slab above. Each stands off the walls, the slabs and the railing past the occlusion bake's reach.
 # No laundry on the piece: the same towel on every balcony of a block is copy and paste at 10 m (its first look-dev
 # sheet); clothes are dressing, placed per instance with variety.
 # Blender space +Z up, +Y toward the road, the origin at the bay's foot centre on the building shell.
@@ -40,6 +44,18 @@ STEP = 0.12
 # (hand set) each bar's offset off the even step, metres
 DX = (0.0, 0.003, -0.004, 0.002, 0.005, -0.002, 0.0, -0.005, 0.003, 0.001, -0.003, 0.004)
 
+ADDONS = {
+    "cooler": (0.36, 1.10, 0.40, 1.00, 0.1205, 1.25),
+    "ac": (-1.14, -0.26, 0.2005, 0.64, 2.30, 2.90),
+}
+ITEMS = {
+    "pots": (-1.30, -0.18, 0.90, 1.2245, 0.50, 1.15),
+    "chik": (-1.40, 1.40, 1.08, 1.22, 1.90, 3.019),
+}
+POT = "#9a5a3c"      # a terracotta pot, sun faded
+LEAF = "#4f6b35"     # a tulsi or money plant's leaves, dusty green
+CHIK = "#a68d5e"     # split bamboo, sun bleached
+CHIK_DK = "#6e5a3a"  # its cotton ties and the shadow lines between its slats
 RAIL = "#4d524c"     # dark green grey enamel on the railing, sun dulled (k4_kit_07 roof railing)
 MATS = bay.MATS + ["metal_painted"]
 
@@ -87,14 +103,18 @@ def door(L, x0, x1, z0, z1):
 
 def slab(L, s):
     """A balcony slab or the canopy over it: the bay wide, its body in s["col"] back from the nose, and the nose run
-    down past the soffit as the drip lip, in the pale nose wash (one box, so the nose face is one face, never two)."""
+    down past the soffit as the drip lip: the nose in the pale wash, the lip dark (two boxes meeting at the soffit's
+    level, with no face between them)."""
     x, out, (z0, z1) = s["x"], s["out"], s["z"]
     ny = bay.FACE + out
     lp, ld = s["lip"]
     keep = ("-x", "+x", "bottom", "top")
     L.part(-x, x, bay.FACE, ny - lp, z0, z1, "kit_structure", s["col"], k0=keep, k1=keep, k2=("top", "bottom"), rr=0.008)
-    L.part(-x, x, ny - lp, ny, z0 - ld, z1, "kit_structure", bay.NOSE, k0=("+y", "-y", "-x", "+x", "top", "bottom"),
-           k1=("+y", "-y", "top", "bottom"), k2=("+y", "top", "bottom"), rr=0.006)
+    L.part(-x, x, ny - lp, ny, z0, z1, "kit_structure", bay.NOSE, k0=("+y", "-x", "+x", "top"), k1=("+y", "top"),
+           k2=("+y", "top"), rr=0.006)
+    # the drip lip under the nose, dark with soot (k4_window_bay.py DRIP): the dark edge of the line
+    L.part(-x, x, ny - lp, ny, z0 - ld, z0, "kit_structure", bay.DRIP, k0=("+y", "-y", "-x", "+x", "bottom"),
+           k1=("+y", "-y", "bottom"), k2=("+y", "bottom"), rr=0.006)
 
 
 def railing(L):
@@ -144,7 +164,55 @@ def layout():
     slab(L, SLAB)
     slab(L, CANOPY)
     railing(L)
+
+    def floor_cooler(L):
+        bay.cooler(L, 0.40, 1.06, 0.44, 0.94, 0.30, 1.20, brackets=False)
+        # its stand: four steel legs on castors (only their feet touch the floor: a bay without the cooler keeps no
+        # shadow of it in the baked occlusion)
+        for lx in (0.44, 0.99):
+            for ly in (0.48, 0.87):
+                L.part(lx, lx + 0.03, ly, ly + 0.03, 0.121, 0.30, "kit_paint", bay.BARS, k0=("+y", "-y", "-x", "+x"), k1=("+y",), rr=0.002)
+    L.addon("cooler", ADDONS["cooler"], floor_cooler)
+    L.addon("ac", ADDONS["ac"], lambda L: bay.ac_box(L, -1.08, -0.32, 0.34, 0.60, 2.36, 2.84))
+    L.addon("pots", ITEMS["pots"], pots)
+    L.addon("chik", ITEMS["chik"], chik)
     return L
+
+
+def pots(L):
+    """Three terracotta pots hung on the inside of the railing on steel hooks over its top rail, each with its plant: a
+    leaf mass over the rim. Hung, not on the floor: a pot standing on the slab would leave its baked shadow on the
+    floor of every balcony without one."""
+    for (x, h, w) in ((-1.14, 0.24, 0.22), (-0.76, 0.2, 0.19), (-0.42, 0.26, 0.22)):
+        y1 = RAIL_Y - 0.035 - 0.07
+        y0 = y1 - w * 0.8
+        z0 = 0.58
+        L.part(x - w / 2, x + w / 2, y0, y1, z0, z0 + h, "kit_structure", POT, k0=("+y", "-y", "-x", "+x", "bottom"),
+               k1=("+y", "-x", "+x", "bottom"), k2=("+y",), rr=0.01)
+        L.part(x - w / 2 - 0.01, x + w / 2 + 0.01, y0 - 0.01, y1 + 0.01, z0 + h - 0.03, z0 + h, "kit_structure", POT,
+               k0=("+y", "-y", "-x", "+x", "bottom"), k1=("+y",), rr=0.006)
+        # the hook: a flat from the pot's rim over the top rail's inner edge
+        L.part(x - 0.012, x + 0.012, y1, RAIL_Y - 0.026, z0 + h - 0.03, RAIL_TOP[1] + 0.012, "kit_paint", RAIL,
+               k0=("+y", "-x", "+x", "top"), k1=("+y",), rr=0.001)
+        lz = z0 + h
+        L.part(x - w * 0.6, x + w * 0.6, y0 - 0.01, y1, lz, lz + 0.2, "kit_structure", LEAF,
+               k0=("+y", "-y", "-x", "+x", "top", "bottom"), k1=("+y", "-x", "+x", "top"), k2=("+y", "top"), rr=0.04)
+
+
+def chik(L):
+    """A split bamboo chik blind hung from the slab above and let half down across the balcony's front: the blind, its
+    roll, the ties and the shadow lines of its slats, on two cords to hooks under the slab. In the kit_paint slot, not the
+    joinery's kit_satin, so the door paint the seed picks never recolours it."""
+    x0, x1, y = -1.36, 1.36, 1.15
+    L.part(x0, x1, y - 0.008, y + 0.008, 1.95, 2.80, "kit_paint", CHIK, k0=("+y", "-y", "bottom"), k1=("+y",), k2=("+y",), rr=0.002)
+    L.part(x0 - 0.01, x1 + 0.01, y - 0.04, y + 0.04, 2.80, 2.88, "kit_paint", CHIK, k0=("+y", "-y", "-x", "+x", "top", "bottom"),
+           k1=("+y", "bottom"), k2=("+y",), rr=0.03)
+    for i in range(1, 9):
+        z = 1.95 + 0.85 * i / 9
+        L.part(x0, x1, y + 0.008, y + 0.011, z - 0.004, z + 0.004, "kit_paint", CHIK_DK, k0=("+y",), k1=None, rr=0.001)
+    for xx in (x0 + 0.3, x1 - 0.3):
+        L.part(xx - 0.012, xx + 0.012, y + 0.04, y + 0.046, 1.95, 2.88, "kit_paint", CHIK_DK, k0=("+y", "-x", "+x"), k1=("+y",), rr=0.001)
+        L.part(xx - 0.004, xx + 0.004, y - 0.004, y + 0.004, 2.88, 3.018, "kit_paint", CHIK_DK, k0=("+y", "-x", "+x"), rr=0.001)
 
 
 if __name__ == "__main__":

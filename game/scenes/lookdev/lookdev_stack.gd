@@ -5,8 +5,9 @@
 ## judged as it stands on a slab front. Look-dev only.
 ## (P2-968) A kind with VARY (a repeated piece that varies per instance from one mesh) draws the game's material
 ## (prop_library.gd own_material_from, prop_baked.gdshader) with this bake's wear states, each bay with the state asked
-## and its own seed from its place (prop_library.gd vary_seed, as mass_pieces.gd gives a placed piece), so the stack
-## shows the variation the game gives.
+## and its own variation code from its place (prop_library.gd vary_custom, as mass_pieces.gd gives a placed piece), so
+## the stack shows the variation the game gives. A plain plaster mass stands behind the bays (MASS_M deep), as the
+## building's mass stands behind its pieces in the game, so a facade piece is never seen hanging in the air.
 extends RefCounted
 
 const Baked := preload("res://scenes/lookdev/lookdev_baked.gd")
@@ -15,6 +16,8 @@ const Kinds := preload("res://world/props/prop_kinds.gd")
 const SUFFIX := "__stack_"
 const COLS := 3
 const ROWS := 3
+const MASS_M := 5.0
+const MASS_COLOUR := Color(0.62, 0.57, 0.48)
 
 
 ## {kind, state} of a stack id, or {} when `id` is not one.
@@ -70,8 +73,34 @@ static func build(kind: String, state: String) -> Node3D:
 				continue
 			n.position = Vector3((float(c) - float(COLS - 1) * 0.5) * step.x, float(r) * step.y, 0.0)
 			if not maps.is_empty():
-				_dress(n, kind, Baked.STATES.find(state), PropLib.vary_seed(n.position), maps, mats)
+				# one block: one tint for the whole stack (as one mass in the game)
+				_dress(n, kind, PropLib.vary_custom(Baked.STATES.find(state), n.position, absi(hash(kind))), maps, mats)
 			root.add_child(n)
+	root.add_child(_mass(box, step))
+	return root
+
+
+## The building's plain plaster mass behind the stacked bays: from the shell (the bays' origin plane) MASS_M back, the
+## stack's width and height, as the game's mass under its pieces (kit_recipe.gd).
+static func _mass(box: AABB, step: Vector2) -> Node3D:
+	var w := step.x * float(COLS)
+	var h := step.y * float(ROWS)
+	var mat := StandardMaterial3D.new()
+	mat.albedo_color = MASS_COLOUR
+	mat.roughness = 0.95
+	var root := Node3D.new()
+	root.name = "Mass"
+	# the bays' front is -Z (their wall face 0.2 m out of the shell at z 0): the mass runs back into +Z, and two thin
+	# returns close the shell to 5 mm behind the end bays' wall face (never in its plane), so the side views show no slot
+	for part: Array in [[Vector3(w, h, MASS_M), Vector3(0.0, 0.0, MASS_M * 0.5 + 0.001)],
+			[Vector3(0.02, h, 0.195), Vector3(-w * 0.5 + 0.01, 0.0, -0.0975)], [Vector3(0.02, h, 0.195), Vector3(w * 0.5 - 0.01, 0.0, -0.0975)]]:
+		var bm := BoxMesh.new()
+		bm.size = part[0]
+		bm.material = mat
+		var mi := MeshInstance3D.new()
+		mi.mesh = bm
+		mi.position = (part[1] as Vector3) + Vector3(0.0, box.position.y + h * 0.5, 0.0)
+		root.add_child(mi)
 	return root
 
 
@@ -92,9 +121,10 @@ static func _maps(kind: String) -> Dictionary:
 	return {"albedo": albedo, "rough": rough}
 
 
-## (P2-968) One bay drawn with the game's material of each textured slot (shared across the stack in `mats`), its wear
-## state and its seed set per mesh as the instance uniforms the game's custom data stands for.
-static func _dress(n: Node3D, kind: String, state: int, seed: float, maps: Dictionary, mats: Dictionary) -> void:
+## (P2-968) One bay drawn with the game's material of each textured slot (shared across the stack in `mats`), its code
+## (wear state and variation, prop_library.gd vary_custom) set per mesh as the instance uniform the game's custom data
+## stands for.
+static func _dress(n: Node3D, kind: String, code: Color, maps: Dictionary, mats: Dictionary) -> void:
 	for v: Node in n.find_children("*", "MeshInstance3D", true, false):
 		var mi := v as MeshInstance3D
 		var own := false
@@ -112,5 +142,4 @@ static func _dress(n: Node3D, kind: String, state: int, seed: float, maps: Dicti
 			mi.set_surface_override_material(k, mats[id])
 			own = true
 		if own:
-			mi.set_instance_shader_parameter("state", maxi(state, 0))
-			mi.set_instance_shader_parameter("seed", seed)
+			mi.set_instance_shader_parameter("code", Vector4(code.r, code.g, code.b, code.a))

@@ -37,8 +37,9 @@ export const WEAR_K4 = {
         { x: [0.52, 0.66], z: [0.12, 0.92], soft: 0.05, col: '#776d5d', cover: 0.75, fall: 'down', zs: 3, xs: 1.4, mirror: true },
         // run-off under the chhajja's two ends
         { x: [1.14, 1.3], z: [1.05, 2.25], soft: 0.05, col: '#7a7061', cover: 0.6, fall: 'down', zs: 3, xs: 1.4, mirror: true },
-        // soot and dust in the shelter under the chhajja
-        { x: [-1.3, 1.3], z: [2.12, 2.25], soft: 0.06, col: '#8a7f6e', cover: 0.5 },
+        // soot and dust in the shelter under the chhajja, darkest at its soffit (the line reads in shade and under a
+        // high sun, not only by the sun's shadow band)
+        { x: [-1.3, 1.3], z: [1.85, 2.25], soft: 0.06, col: '#776c59', cover: 0.75, fall: 'down' },
         // splash over the chhajja's top
         { x: [-1.32, 1.32], z: [2.4, 2.7], soft: 0.06, col: '#867b6a', cover: 0.5, fall: 'up', zs: 2 },
         // run-off from the floor above down the top of the wall
@@ -72,7 +73,7 @@ export const WEAR_K4 = {
         { x: [0.12, 0.24], z: [0.12, 0.92], soft: 0.04, col: '#776d5d', cover: 0.7, fall: 'down', zs: 3, xs: 1.4 },
         { x: [1.24, 1.36], z: [0.12, 0.92], soft: 0.04, col: '#776d5d', cover: 0.7, fall: 'down', zs: 3, xs: 1.4 },
         // soot and dust in the shelter under the slab above
-        { x: [-1.8, 1.8], z: [2.8, 3.02], soft: 0.06, col: '#857a69', cover: 0.5, fall: 'down' },
+        { x: [-1.8, 1.8], z: [2.5, 3.02], soft: 0.06, col: '#776c59', cover: 0.75, fall: 'down' },
         // splash and mop marks along the balcony floor
         { x: [-1.8, 1.8], z: [0.12, 0.45], soft: 0.05, col: '#867b6a', cover: 0.55, fall: 'up', zs: 2 },
         // hands and shoulders beside the door

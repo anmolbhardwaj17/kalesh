@@ -24,7 +24,7 @@
 #   sill       cement, 1.16 m long, 4 cm proud of the wall, top 0.97 m
 #   chhajja    RCC, 2.5 m long, out 0.58 m, 12 cm thick at the wall falling to 10 cm at its nose (K4.md: 0.45 to
 #              0.6 m out, about 0.1 m at the edge), underside 2.25 m, a 5 cm drip lip under the nose (a 15 cm nose
-#              face), the nose and lip in a paler wash, the soffit darker
+#              face), the nose in a paler wash, the lip (the drip edge) and the soffit dark with soot
 # The balcony bay (k4_balcony_bay, K4 piece 4) takes this window, its frame, bars and the part list builder
 # (K4.md, "The 8 pieces"). The bake recipe (bake_recipes/k4_window_bay.py) builds the high from the same parts.
 #   blender -b --factory-startup -P tools/assets/blender_models/k4_window_bay.py -- <out.glb>
@@ -62,7 +62,9 @@ GLASS = "#3e4645"    # glass over a dark room
 CURTAIN = "#b3a78f"  # a faded cotton curtain behind the glass: the one light tone of the glass slot, which the game
                      # recolours per instance (prop_baked.gdshader vary_curtain; VARY curtain in the kind)
 NOSE = "#e0d7c0"     # the chhajja's and the slabs' noses, a paler rain washed lime wash over the distemper
-SOFFIT = "#94876d"   # their soffits, the distemper in the shelter, darker with soot and never sun bleached
+SOFFIT = "#7f7462"   # their soffits, the distemper in the shelter, darker with soot and never sun bleached
+DRIP = "#6c6354"     # the drip lip under the nose, sooted and streaked by the water it sheds: a dark edge under the
+                     # pale nose, so the chhajja is a dark line with a light top in every light, not a pale dash
 VGLASS = "#5f6460"   # the ventilator's frosted glass
 
 MATS = ["kit_masonry", "kit_structure", "kit_satin", "kit_paint", "kit_glass"]
@@ -110,9 +112,18 @@ class Layout:
         self.parts = []
         self.panes = []
         self.slopes = []
+        # (seed switched add-ons) name -> (box, first part index, end part index); the box holds only that add-on
+        self.addons = {}
 
     def part(self, x0, x1, y0, y1, z0, z1, slot, col, k0=ALL, k1=("+y",), k2=None, rr=0.003):
         self.parts.append((x0, x1, y0, y1, z0, z1, slot, col, (k0, k1, k2), rr))
+
+    def addon(self, name, box, build):
+        """An add-on the game switches on per instance (prop_baked.gdshader collapses it elsewhere): its parts, added by
+        build(L), must lie in box (x0, x1, y0, y1, z0, z1) and nothing else of the bay may (check_addons)."""
+        i0 = len(self.parts)
+        build(self)
+        self.addons[name] = (box, i0, len(self.parts))
 
     def pane(self, x0, x1, z0, z1, y, slot, col, fold=None, lod2=False):
         self.panes.append((x0, x1, z0, z1, y, slot, col, fold, lod2))
@@ -200,11 +211,93 @@ def chhajja_top(c, y):
     return c["z"] + c["t"][0] + (c["t"][1] - c["t"][0]) * t
 
 
+# (P2-968) The household add-ons a K4 bay carries on some flats (K4.md: coolers and AC boxes on the brackets of the
+# blocks), each one switched on per instance by the seed (the kind's VARY "all" addons, prop_baked.gdshader): a window
+# desert cooler on angle brackets over the sill, and the outdoor box of a split AC beside the window under the
+# ventilator. Each stands 12 cm or more off the wall and the bars, past the occlusion bake's 10 cm reach, so a bay
+# without it shows no shadow of it; only the bracket feet touch the wall (old bracket marks). Boxes in this model's
+# space; the kind lists them in Godot's (x, z, -y), checked by blender_model.test.mjs.
+ADDONS = {
+    "cooler": (-0.40, 0.40, 0.2005, 0.90, 0.975, 1.76),
+    "ac": (0.60, 1.44, 0.2005, 0.64, 0.90, 1.56),
+}
+COOLER = "#93a3a6"     # a sheet steel desert cooler in pale blue grey enamel
+COOLER_DK = "#5f6b6c"  # its louvres
+PAD = "#7a6f55"        # the wet aspen pads behind the side louvres
+AC = "#c9c7bd"         # an off white AC box
+AC_DK = "#3d3f3c"      # its fan grille
+ADDON_K = (("+y", "-x", "+x", "top", "bottom"), ("+y", "-x", "+x", "top"), ("+y",))
+
+
+def cooler(L, x0, x1, y0, y1, z0, z1, brackets=True):
+    """A desert cooler: the body, five louvres across its front, the pads on its sides, a lid lip; on two angle
+    brackets back to the wall when it hangs (a window cooler)."""
+    k0, k1, k2 = ADDON_K
+    L.part(x0, x1, y0, y1, z0, z1, "kit_paint", COOLER, k0=k0, k1=k1, k2=k2, rr=0.006)
+    L.part(x0 - 0.01, x1 + 0.01, y0 - 0.01, y1 + 0.01, z1, z1 + 0.025, "kit_paint", COOLER, k0=k0, k1=("+y", "top"), rr=0.004)
+    n = 5
+    for i in range(n):
+        zc = z0 + (z1 - z0) * (i + 0.6) / (n + 0.4)
+        L.part(x0 + 0.06, x1 - 0.06, y1, y1 + 0.015, zc - 0.03, zc + 0.03, "kit_paint", COOLER_DK, k0=("+y", "top", "bottom"),
+               k1=("+y",), rr=0.002)
+    for sx, (a, b) in ((-1, (x0 - 0.012, x0)), (1, (x1, x1 + 0.012))):
+        L.part(a, b, y0 + 0.06, y1 - 0.06, z0 + 0.08, z1 - 0.08, "kit_paint", PAD, k0=(("-x",) if sx < 0 else ("+x",)) + ("+y",),
+               k1=(("-x",) if sx < 0 else ("+x",)), rr=0.002)
+    if brackets:
+        for bx in (x0 + 0.08, x1 - 0.11):
+            L.part(bx, bx + 0.03, 0.201, y1, z0 - 0.04, z0, "kit_paint", BARS, k0=("+y", "-x", "+x", "bottom"), k1=("-x", "+x"), rr=0.002)
+
+
+def ac_box(L, x0, x1, y0, y1, z0, z1):
+    """A split AC's outdoor box on two angle brackets: the body, the round fan's dark grille, two guard bars."""
+    k0, k1, k2 = ADDON_K
+    L.part(x0, x1, y0, y1, z0, z1, "kit_paint", AC, k0=k0, k1=k1, k2=k2, rr=0.008)
+    gx0, gx1, gz0, gz1 = x0 + 0.06, x0 + 0.06 + (z1 - z0) - 0.12, z0 + 0.06, z1 - 0.06
+    L.part(gx0, gx1, y1, y1 + 0.006, gz0, gz1, "kit_paint", AC_DK, k0=("+y",), k1=("+y",), rr=0.002)
+    for zz in (gz0 + (gz1 - gz0) / 3, gz0 + 2 * (gz1 - gz0) / 3):
+        L.part(gx0, gx1, y1 + 0.006, y1 + 0.016, zz - 0.006, zz + 0.006, "kit_paint", AC, k0=("+y", "top", "bottom"), rr=0.002)
+    for bx in (x0 + 0.06, x1 - 0.09):
+        L.part(bx, bx + 0.03, 0.201, y1, z0 - 0.04, z0, "kit_paint", BARS, k0=("+y", "-x", "+x", "bottom"), k1=("-x", "+x"), rr=0.002)
+
+
+def check_addons(L):
+    """Each add-on's parts lie in its box and nothing else of the bay does (the wall, the reveals, every other part,
+    every pane, every chhajja): the shader hides an add-on by its box, so a stray vertex would vanish with it."""
+    def inside(p, b):
+        return b[0] < p[0] < b[1] and b[2] < p[1] < b[3] and b[4] < p[2] < b[5]
+
+    def corners(x0, x1, y0, y1, z0, z1):
+        return [(x, y, z) for x in (x0, x1) for y in (y0, y1) for z in (z0, z1)]
+    own = set()
+    for name, (b, i0, i1) in L.addons.items():
+        for i in range(i0, i1):
+            own.add(i)
+            for p in corners(*L.parts[i][:6]):
+                assert b[0] <= p[0] <= b[1] and b[2] <= p[1] <= b[3] and b[4] <= p[2] <= b[5], "%s part %d leaves its box" % (name, i)
+    pts = []
+    for i, prt in enumerate(L.parts):
+        if i not in own:
+            pts += corners(*prt[:6])
+    for (x0, x1, z0, z1, y, *_r) in L.panes:
+        pts += corners(x0, x1, y, y, z0, z1)
+    for (a, c, d, e) in wall_cells(L.wall):
+        pts += corners(a, c, FACE, FACE, d, e)
+    for (x0, x1, z0, z1, back, _b) in L.reveals:
+        pts += corners(x0, x1, back, FACE, z0, z1)
+    for c in L.slopes:
+        pts += corners(c["x0"], c["x1"], FACE, FACE + c["out"], c["z"] - c["lip"][1], chhajja_top(c, FACE))
+    for name, (b, _i0, _i1) in L.addons.items():
+        for p in pts:
+            assert not inside(p, b), "%s box holds a vertex of the bay at %s" % (name, p)
+
+
 def layout():
     L = Layout()
     window(L, *WIN, curtains=("full", 0.6))
     ventilator(L, *VENT)
     L.slopes.append(dict(CH, x0=-CH["x"], x1=CH["x"]))
+    L.addon("cooler", ADDONS["cooler"], lambda L: cooler(L, -0.36, 0.36, 0.32, 0.86, 1.05, 1.72))
+    L.addon("ac", ADDONS["ac"], lambda L: ac_box(L, 0.66, 1.38, 0.34, 0.60, 0.95, 1.50))
     return L
 
 
@@ -256,7 +349,7 @@ def build_lod(L, lod, mats, kind):
         for s, xx in ((-1, x0), (1, x1)):
             face(b, [(xx, FACE, zb), (xx, ny, zb), (xx, ny, zt1), (xx, FACE, zt0)], (s, 0, 0), "kit_structure", nose_c)
         lp, ld = c["lip"]
-        box(b, x0, x1, ny - lp, ny, zb - ld, zb, "kit_structure", nose_c,
+        box(b, x0, x1, ny - lp, ny, zb - ld, zb, "kit_structure", C(DRIP),
             keep=("+y", "-y", "-x", "+x", "bottom") if lod < 2 else ("+y", "bottom"))
     for (x0, x1, y0, y1, z0, z1, slot, col, keeps, _rr) in L.parts:
         keep = keeps[lod]
@@ -272,6 +365,7 @@ def build_lod(L, lod, mats, kind):
 
 def run(kind, L, mats_names):
     import common
+    check_addons(L)
     common.reset()
     mats = common.materials(mats_names)
     for lod in range(3):

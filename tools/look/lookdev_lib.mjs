@@ -18,6 +18,8 @@ One game run (shoot.mjs, the heavy lock), then the sheet:
   --aim <y,d[,fov[,eye]]>  the near cells stand d m off on the ground and look up at y m, through a fov degree lens
                        when given (a tall mast's head: 8.8,5,28); eye: their eye height (default 1.6 m), level with
                        y for a square on elevation with no lens taper (a 3 by 3 stack: 4.8,10,60,4.8)
+  --compare-size w,h, --compare-aim y,d[,fov[,eye]]  the same for the --compare asset (a single bay beside its
+                       stack: --compare-size 3,3.2 --compare-aim 1.6,4,50,1.6)
   --light-cal          the light calibration on (game arg --light-cal=on, P2-831): the sheet says light rig: calibrated
   --sheet-only         no game run: draw the sheet again from the shots already taken
 
@@ -26,13 +28,13 @@ A Blender bake (P2-830, tools/assets/blender_bake.mjs) is the id <kind>__bake (t
   node tools/look/lookdev.mjs handcart__bake_used --compare handcart --light-cal
   --help               this text`;
 
-const VALUE_FLAGS = ['photo', 'compare', 'size', 'date', 'out', 'aim'];
+const VALUE_FLAGS = ['photo', 'compare', 'size', 'date', 'out', 'aim', 'compare-size', 'compare-aim'];
 const BOOL_FLAGS = ['sheet-only', 'help', 'light-cal'];
 const ID_RE = /^[a-z0-9_]+$/;
 
 // argv (after the script) -> {ok: true, id, photo, compare, size, date, out, sheetOnly, help} or {ok: false, error}
 export function parseLookdevArgs(argv) {
-  const o = { ok: true, id: null, photo: null, compare: null, size: null, date: null, out: null, aim: null, sheetOnly: false, help: false, lightCal: false };
+  const o = { ok: true, id: null, photo: null, compare: null, size: null, date: null, out: null, aim: null, 'compare-size': null, 'compare-aim': null, sheetOnly: false, help: false, lightCal: false };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a.startsWith('--')) {
@@ -53,16 +55,24 @@ export function parseLookdevArgs(argv) {
   if (!o.id) return { ok: false, error: 'an asset id is needed' };
   for (const [k, v] of [['asset id', o.id], ['--compare', o.compare]]) if (v !== null && !ID_RE.test(v)) return { ok: false, error: `${k} "${v}" is not an id (a to z, 0 to 9, _)` };
   if (o.compare === o.id) return { ok: false, error: '--compare names the same asset' };
-  if (o.size !== null) {
-    const s = o.size.split(',').map(Number);
-    if (s.length !== 2 || s.some((x) => !(x > 0) || x > 60)) return { ok: false, error: `--size "${o.size}" is not w,h in metres` };
-    o.size = s;
+  // (P2-968) --compare-size and --compare-aim frame the --compare asset as --size and --aim frame the first
+  for (const k of ['size', 'compare-size']) {
+    if (o[k] === null) continue;
+    const s = o[k].split(',').map(Number);
+    if (s.length !== 2 || s.some((x) => !(x > 0) || x > 60)) return { ok: false, error: `--${k} "${o[k]}" is not w,h in metres` };
+    o[k] = s;
   }
-  if (o.aim !== null) {
-    const s = o.aim.split(',').map(Number);
-    if ((s.length < 2 || s.length > 4) || !(s[0] > 0 && s[0] <= 40) || !(s[1] >= 1 && s[1] <= 30) || (s.length >= 3 && !(s[2] >= 10 && s[2] <= 60)) || (s.length === 4 && !(s[3] > 0 && s[3] <= 40))) return { ok: false, error: `--aim "${o.aim}" is not y,d[,fov[,eye]] in metres and degrees (the height the near cells look at, their distance, a narrower lens, their eye height)` };
-    o.aim = s;
+  for (const k of ['aim', 'compare-aim']) {
+    if (o[k] === null) continue;
+    const s = o[k].split(',').map(Number);
+    if ((s.length < 2 || s.length > 4) || !(s[0] > 0 && s[0] <= 40) || !(s[1] >= 1 && s[1] <= 30) || (s.length >= 3 && !(s[2] >= 10 && s[2] <= 60)) || (s.length === 4 && !(s[3] > 0 && s[3] <= 40))) return { ok: false, error: `--${k} "${o[k]}" is not y,d[,fov[,eye]] in metres and degrees (the height the near cells look at, their distance, a narrower lens, their eye height)` };
+    o[k] = s;
   }
+  if ((o['compare-size'] !== null || o['compare-aim'] !== null) && o.compare === null) return { ok: false, error: '--compare-size and --compare-aim need --compare' };
+  o.compareSize = o['compare-size'];
+  o.compareAim = o['compare-aim'];
+  delete o['compare-size'];
+  delete o['compare-aim'];
   if (o.date !== null && !/^\d{4}-\d{2}-\d{2}$/.test(o.date)) return { ok: false, error: `--date "${o.date}" is not YYYY-MM-DD` };
   if (o.out !== null && !/\.jpe?g$/i.test(o.out)) return { ok: false, error: '--out must be a .jpg' };
   return o;

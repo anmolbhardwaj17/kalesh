@@ -1,6 +1,7 @@
 ## Per instance variation of a repeated Blender piece (P2-968, prop_baked.gdshader, prop_library.gd own_material_from,
-## _vary, vary_seed, vary_custom; the kind's VARY): a kind with VARY turns the variation on per slot, a kind without it
-## draws exactly as before, and the seed is fixed by a piece's place and differs between the bays of a block.
+## _vary, vary_picks, vary_custom; the kind's VARY): a kind with VARY turns the variation on per slot, a kind without
+## it draws exactly as before, the code is fixed by a piece's place, the tint is one per block, and no two neighbouring
+## bays of a block read alike at 10 m (patch, grime, add-on, wear shift, paint, curtain, item).
 extends RefCounted
 
 const PropLib := preload("res://world/props/prop_library.gd")
@@ -33,34 +34,81 @@ func test_varied_kinds_turn_the_variation_on_per_slot() -> void:
 		var vary: Dictionary = info.get("vary", {})
 		t.ok(vary.size() > 0, "%s has VARY" % kind)
 		for id: String in vary:
+			if id == "all":
+				continue
 			t.ok((info["opts"] as Dictionary).has(id), "%s VARY names its own slot %s" % [kind, id])
 			t.ok(bool(_own(kind, id).get_shader_parameter("vary_wear")), "%s %s: the wear state shifts per instance (the whole bay as one)" % [kind, id])
-		t.ok(float(_own(kind, "kit_masonry").get_shader_parameter("vary_tint")) > 0.0, "%s: the plaster takes a repaint tint" % kind)
+		var wall := _own(kind, "kit_masonry")
+		t.ok(float(wall.get_shader_parameter("vary_tint")) > 0.0 and float(wall.get_shader_parameter("vary_grime")) > 0.0, "%s: the plaster takes a repaint tint and a grime level" % kind)
+		t.ok(bool(wall.get_shader_parameter("vary_patch")), "%s: the plaster takes a repainted patch" % kind)
+		if kind == "k4_balcony_bay":
+			var dmax: Variant = _own(kind, "kit_paint").get_shader_parameter("addon_d_max")
+			t.ok(dmax is Vector3 and (dmax as Vector3).z < 0.0, "%s: the item pick's boxes too" % kind)
+		for id: String in info["opts"]:
+			var amax: Vector3 = _own(kind, id).get_shader_parameter("addon_a_max")
+			var bmax: Vector3 = _own(kind, id).get_shader_parameter("addon_b_max")
+			t.ok(amax != null and bmax != null and amax.z < 0.0 and bmax.z < 0.0, "%s %s: both add-on boxes, in front of the shell" % [kind, id])
+		var satin := _own(kind, "kit_satin")
+		t.ok(bool(satin.get_shader_parameter("vary_paint")), "%s: the joinery takes a paint per instance" % kind)
 		var glass := _own(kind, "kit_glass")
 		t.ok(bool(glass.get_shader_parameter("vary_curtain")), "%s: the curtains take a colour per instance" % kind)
 		var ref: Vector3 = glass.get_shader_parameter("curtain_ref")
 		t.ok(ref.dot(Vector3(0.2126, 0.7152, 0.0722)) > 0.24, "%s: the authored curtain is over the shader's light threshold (%.3f)" % [kind, ref.dot(Vector3(0.2126, 0.7152, 0.0722))])
 		var r: Vector4 = glass.get_shader_parameter("open_rect")
-		var share := float(glass.get_shader_parameter("open_share"))
 		t.ok(r.x < r.y and r.z < r.w and r.x > -1.5 and r.y < 1.5 and r.z > 0.0 and r.w < 3.2, "%s: the open leaf lies on the bay's face (%s)" % [kind, r])
-		t.ok(float(glass.get_shader_parameter("open_z")) < 0.0 and share > 0.0 and share < 0.5, "%s: behind the bars, a minority open (%.2f)" % [kind, share])
+		t.ok(float(glass.get_shader_parameter("open_z")) < 0.0, "%s: the open leaf is behind the bars" % kind)
 
 
 func test_a_kind_without_vary_draws_as_before() -> void:
 	var m := _own("no_such_kind_p2_968", "kit_masonry")
 	t.ok(m.get_shader_parameter("vary_wear") == null and m.get_shader_parameter("vary_tint") == null, "no VARY: no variation uniform set")
-	t.ok(m.get_shader_parameter("vary_curtain") == null and m.get_shader_parameter("open_share") == null, "no curtain colour, no open leaf")
+	t.ok(m.get_shader_parameter("vary_curtain") == null and m.get_shader_parameter("open_z") == null and m.get_shader_parameter("addon_a_max") == null, "no curtain colour, no open leaf, no add-on")
 
 
-func test_the_seed_is_fixed_by_place_and_differs_per_bay() -> void:
-	var seen := {}
-	for r in 3:
-		for c in 3:
-			var at := Vector3(float(c - 1) * 3.0, float(r) * 3.2, 0.0)
-			var s := PropLib.vary_seed(at)
-			t.ok(s >= 0.0 and s < 1.0, "seed in 0..1 at %s" % at)
-			t.ok(is_equal_approx(s, PropLib.vary_seed(at)), "the same place gives the same seed")
-			seen[snappedf(s, 0.001)] = true
-	t.ok(seen.size() == 9, "nine bays of a 3 by 3 block, nine seeds (%d)" % seen.size())
-	var wc := PropLib.vary_custom(1, Vector3(4.0, 6.4, -2.0))
-	t.ok(is_equal_approx(wc.r, 0.5) and is_equal_approx(wc.g, PropLib.vary_seed(Vector3(4.0, 6.4, -2.0))), "custom data: the wear state in red, the seed in green")
+## What tells a bay from its neighbour at 10 m (the tint is the block's: the same on both): patch, grime, curtain,
+## add-on, wear shift, paint, item.
+func _far(at: Vector3) -> Array:
+	var p := PropLib.vary_picks(at, 7)
+	return [p[1], p[2], p[3], p[5], p[6], p[7], p[8]]
+
+
+func test_the_code_is_fixed_by_place_and_packs_the_picks() -> void:
+	var at := Vector3(4.0, 6.4, -2.0)
+	var p := PropLib.vary_picks(at)
+	t.ok(p == PropLib.vary_picks(at), "the same place gives the same picks")
+	t.ok(p.size() == PropLib.VARY_WEIGHTS.size(), "one pick per feature")
+	for k in p.size():
+		t.ok(p[k] >= 0 and p[k] < (PropLib.VARY_WEIGHTS[k] as Array).size(), "pick %d in range (%d)" % [k, p[k]])
+	var c := PropLib.vary_custom(1, at)
+	t.ok(is_equal_approx(c.r, 0.5), "red: the wear state")
+	t.ok(is_equal_approx(c.g, float(p[0] + 5 * p[1] + 15 * p[2])) and is_equal_approx(c.b, float(p[3] + 7 * p[4] + 14 * p[5])) and is_equal_approx(c.a, float(p[6] + 3 * p[7] + 12 * p[8])), "green, blue, alpha: the packed picks %s" % [p])
+	# a block is painted whole: every bay of one mass takes the block's tint
+	var tints := {}
+	for i in 12:
+		tints[PropLib.vary_picks(Vector3(float(i) * 3.0, float(i % 3) * 3.2, 0.0), 4242)[0]] = true
+	t.ok(tints.size() == 1, "one tint per block (%d)" % tints.size())
+	var blocks := {}
+	for b in 40:
+		blocks[PropLib.vary_picks(at, b)[0]] = true
+	t.ok(blocks.size() >= 4, "blocks differ in tint (%d of 5 seen over 40 blocks)" % blocks.size())
+
+
+func test_no_two_neighbouring_bays_read_alike() -> void:
+	# the look-dev stack (lookdev_stack.gd: bays at their LOD0 step, 3 m by 3.2 m and 3.25 m)
+	for h: float in [3.2, 3.25]:
+		for r in 3:
+			for c in 3:
+				var at := Vector3(float(c - 1) * 3.0, float(r) * h, 0.0)
+				for d: Vector3 in [Vector3(3.0, 0.0, 0.0), Vector3(0.0, h, 0.0)]:
+					var nb := at + d
+					if nb.x > 3.01 or nb.y > 2.0 * h + 0.01:
+						continue
+					t.ok(_far(at) != _far(nb), "stack %.2f: bay %s and its neighbour %s differ at 10 m (%s, %s)" % [h, at, nb, _far(at), _far(nb)])
+	# a long street front: the share of neighbouring bays alike at 31 m stays small
+	var same := 0
+	var n := 2000
+	for i in n:
+		var at := Vector3(float(i) * 3.0 + 1000.0, 3.0 * float(i % 4), -500.0 + float(i / 4))
+		if _far(at) == _far(at + Vector3(3.0, 0.0, 0.0)):
+			same += 1
+	t.ok(float(same) / float(n) < 0.01, "neighbours alike at 10 m: %d of %d" % [same, n])

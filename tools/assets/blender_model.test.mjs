@@ -41,6 +41,27 @@ describe('blender_model.mjs planModel', () => {
       expect(gd, kind).not.toMatch(/func build\(/);
     }
   });
+  it('(P2-968) the K4 kinds hide each add-on and item by the model\'s own box (ADDONS, ITEMS, Blender x, y, z to Godot x, z, -y)', () => {
+    const num = (t) => t.split(',').map(Number);
+    for (const kind of ['k4_window_bay', 'k4_balcony_bay']) {
+      const py = fs.readFileSync(path.join(ROOT, 'tools', 'assets', 'blender_models', `${kind}.py`), 'utf8');
+      const boxesOf = (name) => {
+        const block = py.match(new RegExp(`^${name} = \\{([\\s\\S]*?)^\\}`, 'm'));
+        return block ? [...block[1].matchAll(/"(\w+)": \(([^)]*)\)/g)].map((m) => num(m[2])) : [];
+      };
+      // the add-on pick's two boxes (ADDONS), then the item pick's two (ITEMS, the balcony's)
+      const boxes = [...boxesOf('ADDONS'), ...boxesOf('ITEMS')];
+      expect(boxes.length, kind).toBe(kind === 'k4_balcony_bay' ? 4 : 2);
+      const gd = fs.readFileSync(path.join(ROOT, 'game', 'world', 'props', 'kinds', `${kind}.gd`), 'utf8');
+      const g = gd.match(/^const ADDONS := \[(.*)\]$/m);
+      expect(g, kind).not.toBe(null);
+      const gb = [...g[1].matchAll(/\[([^\]]*)\]/g)].map((m) => num(m[1]));
+      expect(gb.length, kind).toBe(boxes.length);
+      boxes.forEach(([x0, x1, y0, y1, z0, z1], i) => {
+        expect(gb[i], `${kind} add-on ${i}`).toEqual([x0, z0, -y1, x1, z1, -y0]);
+      });
+    }
+  });
   it('every piece of kits.json pieces.cp has a model script, a recipe and a kind script that is not a code build', () => {
     const kits = JSON.parse(fs.readFileSync(path.join(ROOT, 'game', 'world', 'kits', 'kits.json'), 'utf8'));
     const pieces = Object.values(kits.pieces.cp.pieces);

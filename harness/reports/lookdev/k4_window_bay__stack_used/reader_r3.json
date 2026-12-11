@@ -1,0 +1,47 @@
+{
+ "asset": "k4_window_bay__stack_used",
+ "sheet": "2026-12-11.jpg",
+ "photo": "photo 2023-11-30, Sourabh.biswas003, CC BY-SA 4.0",
+ "maker": "Blender lane builder",
+ "reader": "look-dev reader",
+ "model": "sonnet",
+ "batch": [
+  "k4_window_bay__stack_used"
+ ],
+ "bar": "common",
+ "minutes": 8,
+ "rows": [
+  {
+   "differs": "Copy-paste: the 3 x 3 front is a strict grid of identical window bays with the same small dark window, same thin chhajja and same sill. Only the blotchy pink and yellow tint changes per bay. From 10 m it reads as a stamped pattern, but still as a government block.",
+   "notice": 10
+  },
+  {
+   "differs": "Colour: patches of salmon pink and mustard on buff plaster look like random stain squares, one tint per bay, with hard edges between bays in sun and dusk. The dated photo is mural-painted so gives no colour truth, but real DDA plaster fades gradually, not in boxes.",
+   "notice": 10
+  },
+  {
+   "differs": "Form and proportion: windows are small against the wall and the chhajjas are thin lines at 10 m. The photo wings have a clearer window and projecting chhajja per room. Reads right but flat from the front.",
+   "notice": 3
+  },
+  {
+   "differs": "Coolers and AC boxes: only a few bays carry one, scattered, which breaks the grid well. The single bay AC box is very large for the window and mostly hides it at 3 m.",
+   "notice": 3
+  },
+  {
+   "differs": "Grilles: visible as dark bars in the single bay, mostly lost in the stack at 10 m. Acceptable.",
+   "notice": 3
+  },
+  {
+   "differs": "Side and back: the east and west 3/4 views show a plain bright flat plaster side with no wear or stain, brighter than the front at dusk (left edge of the 3/4 west dusk cell). Back is a blank slab, by design.",
+   "notice": 0
+  },
+  {
+   "differs": "At 31 m the stack reads as a small buff block with a window grid and no pop in colour or shape. Fine for the far view.",
+   "notice": 0
+  },
+  {
+   "differs": "Night at 22:00: windows glow faint blue and the stack is dark but legible. No speckle, dither, moire or floating parts seen at any distance or light.",
+   "notice": 0
+  }
+ ]
+}

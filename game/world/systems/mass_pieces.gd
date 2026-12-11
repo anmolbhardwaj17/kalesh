@@ -237,9 +237,11 @@ static func build(groups: Dictionary, library: Library, pieces: Dictionary) -> A
 					# about up, its x and z columns point the other way (still right handed, never mirrored)
 					for j: int in PIECE_FLIP:
 						buf[o + j] = -buf[o + j]
-					# (prop_library.gd vary_custom) a used wear state on the Blender piece's own maps, and the seed its
+					# (prop_library.gd vary_custom) a used wear state on the Blender piece's own maps, and the code its
 					# kind's VARY varies by (P2-968: no two bays of a block alike), fixed by the piece's place
-					var wc := PropLib.vary_custom(1, Vector3(float(v[3]), float(v[7]), float(v[11])))
+					# the block's tint from its mass (kit_recipe.gd lay: the mass's wall colour and wear, one per mass)
+					var block := absi(hash([float(v[12]), float(v[13]), float(v[14]), float(v[15])]))
+					var wc := PropLib.vary_custom(1, Vector3(float(v[3]), float(v[7]), float(v[11])), block)
 					buf[o + 12] = wc.r
 					buf[o + 13] = wc.g
 					buf[o + 14] = wc.b
