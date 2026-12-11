@@ -2500,7 +2500,12 @@
       "where": "gp_slice_m01_m02",
       "what": "the slice scenario (new game, M01, quit, continue, M02) is not built: the harness has no quit and continue path; M02 starts from save fixture m01",
       "from": "P2-1077",
-      "state": "open"
+      "state": "closed",
+      "closed": {
+        "at": "2026-12-11T01:38:48.897Z",
+        "by": "P2-1141",
+        "note": "relaunch step and gp_slice_m01_m02 built and passing"
+      }
     },
     {
       "id": "R-200",
@@ -2536,6 +2541,30 @@
       "where": "M02 jeep",
       "what": "the jeep comes in from behind the auto, not out of a real side road",
       "from": "P2-1077",
+      "state": "open"
+    },
+    {
+      "id": "R-203",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "save",
+      "class": "",
+      "sev": "check",
+      "where": "relaunch Continue",
+      "what": "Continue does not put the player back at the saved place, so the second run starts from the step's query (cp_auto_stand, 19:30)",
+      "from": "P2-1141",
+      "state": "open"
+    },
+    {
+      "id": "R-204",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "harness",
+      "class": "",
+      "sev": "check",
+      "where": "saves_harness",
+      "what": "3 save folders from older crashed runs remain; node harness/bin/relaunch.mjs --leftovers --clean removes them",
+      "from": "P2-1141",
       "state": "open"
     }
   ],

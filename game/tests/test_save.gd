@@ -290,3 +290,10 @@ func test_fixture_m01() -> void:
 	t.ok(r.load() and r.flag("m01_bag") == true and int(r.data.shared.missions.M01.passes) == 1, "and loads back")
 	t.ok(SaveService.fixture_arg(PackedStringArray(["--verify", "--save-fixture=m01"])) == "m01"
 		and SaveService.fixture_arg(PackedStringArray(["--verify"])) == "", "the --save-fixture arg")
+	# P2-1141: the --save-continue=<slot> arg names an earlier run's kept folder; anything but a plain name is refused
+	t.ok(SaveService.continue_arg(PackedStringArray(["--verify", "--save-continue=4821"])) == "4821"
+		and SaveService.continue_arg(PackedStringArray(["--save-continue=a_b-9"])) == "a_b-9"
+		and SaveService.continue_arg(PackedStringArray(["--verify"])) == ""
+		and SaveService.continue_arg(PackedStringArray(["--save-continue="])) == ""
+		and SaveService.continue_arg(PackedStringArray(["--save-continue=../saves"])) == ""
+		and SaveService.continue_arg(PackedStringArray(["--save-continue=" + "x".repeat(41)])) == "", "the --save-continue arg")
