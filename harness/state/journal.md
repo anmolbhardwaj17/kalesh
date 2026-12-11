@@ -4077,3 +4077,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-11 20:21 [P2-505] skipped: Replaced by P2X-022 (replan RP-199): the third piece is a wide teaser beat with the auto and the M02 chase; follow mode stays in P2-504
 - 2026-12-11 20:21 [P2-506] skipped: Replaced by P2X-016 (replan RP-199): the build story, one street through its history, on old-build plates
 - 2026-12-11 20:21 [P2X-001] tagged: lane reel, look auto
+- 2026-12-11 20:21 [P2X-002] tagged: lane reel, look auto
