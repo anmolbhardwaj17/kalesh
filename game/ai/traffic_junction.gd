@@ -383,8 +383,10 @@ func serve(at := -1.0) -> Array:
 				q.why = str(r.get("why", ""))
 				# (P2-1111) refused by the body of a later request of this junction standing at its own line (its
 				# approach lane's end is in a conflict stretch of this path): that request is not held behind this
-				# one by order, or the two wait on each other for good (a loop of the CP soak, s2605.2 and .3)
-				if not (reqs.has(q.by) and str(reqs[q.by].cluster) == c):
+				# one by order, or the two wait on each other for good (a loop of the CP soak, s2605.2 and .3). (P2-1153)
+				# Nor when refused only by the queue on its own exit (exit_q): a queue backing up from the next junction
+				# never stops the movements crossing its path; a later refusal by C puts it back among those held.
+				if not exit_q(b, j, r) and not (reqs.has(q.by) and str(reqs[q.by].cluster) == c):
 					waiting.append([o, need, false])
 				continue
 			if fol:
@@ -404,6 +406,12 @@ func serve(at := -1.0) -> Array:
 	stats.serves += 1
 	stats.serve_us += Time.get_ticks_usec() - t0
 	return out
+
+
+## (P2-1153) True when ledger refusal r of body record b (last path at route index j) is by L on a piece after its last
+## path: the queue on its own exit, the pieces before free (don't block the box).
+func exit_q(b: Dictionary, j: int, r: Dictionary) -> bool:
+	return str(r.get("why", "")) == "L" and (b.route as PackedStringArray).find(str(r.get("piece", ""))) > j
 
 
 ## The route metre a reservation of the path at route index k reaches: the path's end plus the body's whole length
