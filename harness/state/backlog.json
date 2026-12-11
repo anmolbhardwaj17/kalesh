@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-11T11:33:23.462Z",
+  "updated": "2026-12-11T11:33:32.462Z",
   "phases": [
     {
       "id": "P0",
@@ -7678,8 +7678,8 @@
         "Scenario veh_damage with real inputs: the car at 60 km/h into a wall loses 250 to 450 health and at 20 km/h under 60; smoke shows under 300; at 0 the vehicle is disabled and the event vehicle:wrecked fires; a scooter into a barricade at 40 km/h pushes it and loses health by the mass table (numbers printed)"
       ],
       "deps": [
-        "P3-030",
-        "P2-165"
+        "P2-165",
+        "P2-1171"
       ],
       "agent": "builder",
       "priority": 3,
