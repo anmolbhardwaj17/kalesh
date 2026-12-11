@@ -2,7 +2,7 @@
 
 Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows: 204 (open 180, closed 24). Open by sev: car 28, 10m 53, 3m 17, perf 19, check 63.
+Rows: 205 (open 181, closed 24). Open by sev: car 28, 10m 53, 3m 17, perf 19, check 64.
 
 ## How to use it
 
@@ -20,7 +20,7 @@ None: no system has 2 open rows of one class.
 ## Open rows by system
 
 - hud: 40 (car 1, 10m 26, 3m 5, check 8)
-- traffic: 36 (car 5, 10m 2, 3m 1, perf 8, check 20)
+- traffic: 37 (car 5, 10m 2, 3m 1, perf 8, check 21)
 - missions: 15 (car 2, 10m 6, 3m 1, check 6)
 - map screen: 8 (10m 6, check 2)
 - harness: 6 (check 6)
@@ -72,7 +72,7 @@ None: no system has 2 open rows of one class.
 - world/ai: 1 (check 1)
 - Yamuna: 1 (10m 1)
 
-## Open rows (180)
+## Open rows (181)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
@@ -256,6 +256,7 @@ None: no system has 2 open rows of one class.
 | R-202 | 12-11 | self | missions | - | car | M02 jeep | the jeep comes in from behind the auto, not out of a real side road | P2-1077 |
 | R-203 | 12-11 | self | save | - | check | relaunch Continue | Continue does not put the player back at the saved place, so the second run starts from the step's query (cp_auto_stand, 19:30) | P2-1141 |
 | R-204 | 12-11 | self | harness | - | check | saves_harness | 3 save folders from older crashed runs remain; node harness/bin/relaunch.mjs --leftovers --clean removes them | P2-1141 |
+| R-205 | 12-11 | self | traffic | - | check | game/ai/traffic_junction.gd | file is now 608 lines, the module size tripwire warns | P2-1153 |
 
 ## Closed rows (24)
 

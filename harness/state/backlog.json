@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-11T01:41:33.331Z",
+  "updated": "2026-12-11T01:49:43.620Z",
   "phases": [
     {
       "id": "P0",
@@ -41064,7 +41064,7 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-12-11T01:17:49.513Z",
@@ -41072,7 +41072,10 @@
       "lane": "world",
       "look": false,
       "order": 10,
-      "started": "2026-12-11T01:19:23.939Z"
+      "started": "2026-12-11T01:19:23.939Z",
+      "done": "2026-12-11T01:49:43.601Z",
+      "summary": "exit_q lands alone on main: a junction request refused only by the queue on its own exit holds no later request by order. Unit test fails on main's code, passes after; 103 traffic tests incl. safe line and the platoon rank. CP 12.3 s (main 12.3), ITO 0 s, frame 23.7 s under 25, cluster 11.4 grants a minute; 0 overlaps, 0 dead locks, stall 0; shots read. check:merge OK 72fe7bf84. Alone it changes nothing at the three sites: the P2-1138 CP stand came with the apart rule.",
+      "commit": "72fe7bf84"
     },
     {
       "id": "P2-1154",

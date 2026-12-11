@@ -2566,6 +2566,18 @@
       "what": "3 save folders from older crashed runs remain; node harness/bin/relaunch.mjs --leftovers --clean removes them",
       "from": "P2-1141",
       "state": "open"
+    },
+    {
+      "id": "R-205",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "traffic",
+      "class": "",
+      "sev": "check",
+      "where": "game/ai/traffic_junction.gd",
+      "what": "file is now 608 lines, the module size tripwire warns",
+      "from": "P2-1153",
+      "state": "open"
     }
   ],
   "notes": [
