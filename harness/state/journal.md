@@ -3936,3 +3936,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-11 15:03 refine R-260 added from P2-1150 [perf] ai/car_riders: one crowd per row costs about 23 draw calls a body; share one crowd across rows
 - 2026-12-11 15:03 refine R-261 added from P2-1150 [perf] ai/car_riders: the row file loads synchronously when first seated, a possible hitch
 - 2026-12-11 15:03 refine R-262 added from P2-1150 [3m] vehicles: black jagged triangles on the roof rack and front wing
+- 2026-12-11 15:03 [P2-1152] start (attempt 1): M02 jeep cameo: the jeep joins from a real side road with Meera seen at the wheel
