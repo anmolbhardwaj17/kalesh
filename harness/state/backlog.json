@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-11T15:03:32.863Z",
+  "updated": "2026-12-11T15:03:36.717Z",
   "phases": [
     {
       "id": "P0",
@@ -42525,7 +42525,7 @@
     },
     {
       "id": "P2X-014",
-      "phase": "P2X",
+      "phase": "P2",
       "title": "Piece 1, draft: satellite to street in one move (short_vertical)",
       "desc": "Film lane task (lane reel, worktree .worktrees/reel). Parked in P2X until the owner OKs harness/design/VIDEO_ENGINE_PLAN.md; read that plan first, section 'The first three pieces'. Replan RP-199. Pillar: 3 The city opens up (the pieces show the real city rebuilt). Production ticket, run by the producer loop, not by a builder: the orchestrator runs `node harness/bin/film.mjs next <piece>` and spawns the role it prints (cutroom-showrunner, cutroom-dp, cutroom-editor, cutroom-sound, cutroom-finisher, cutroom-critic) with the brief it prints, or runs the capture command it prints, and repeats. Makers never score; the producer never creates or judges. This ticket runs the board to the end of the finish stage. Format short_vertical, 13 to 15 s, golden hour, one continuous move. It opens on the sharp satellite plate of the Red Fort crossing with the hook line on screen by 0.5 s. At the matching camera key (about 100 m up, where the street fills the vertical frame) the satellite becomes the game. The camera falls to Netaji Subhash Marg and runs low into the market side with its traffic and people. The fall is timed to the track so the street arrives on the drop, and the sound of the market leads the picture by about half a second (a J cut). It ends on the wordmark end card. Once in the game the frame stays inside the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km; fixed views pd01_* in harness/data/zone_views.json), views pd01_top, pd01_stand and pd01_market_fp_n, so no blockout ground shows. Track: a stand-in from harness/assets/music until the owner gives his (the piece is then marked not for posting). The line is written like a film title, 1 to 5 words, never \"I built\" or \"my game\" (harness/design/REELS.md \"Text rules\"). The draft stays stamped DRAFT and goes to nobody: the checks and the critic are built next and are calibrated on it.",
       "accept": [
