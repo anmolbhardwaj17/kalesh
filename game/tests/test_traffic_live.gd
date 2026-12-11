@@ -5,7 +5,8 @@
 ## (P2-1013) Two paths meeting at a shallow angle give way by the crossing rule in the live ring (free_ahead merge).
 ## (P2-1085) A wrong-way `next` link (the next lane ends, not starts, where the path ends) is never taken.
 ## (P2-1104, the P2-1095 repro) A long body is put down with its model's real size, where it will be drawn.
-## (P2-1112) ring.json space stays false until the flip task P2-1132; --traffic-space=on runs the ledger ring, =off the old one.
+## (P2-1112, P2-1132) ring.json space is true since the flip task P2-1132: the ledger ring is the default; --traffic-space=off
+## keeps the old ring until the cleanup task P2-1113, =on the ledger one.
 extends RefCounted
 
 const Live := preload("res://ai/traffic_live.gd")
@@ -30,9 +31,10 @@ func test_the_ring_config_is_whole() -> void:
 	t.ok(bad.is_empty(), "ring.json has no problems (%s)" % ", ".join(bad))
 
 
-func test_the_space_switch_keeps_the_old_ring_until_the_flip() -> void:
-	t.ok(Live.cfg().get("space") is bool and not bool(Live.cfg().space), "ring.json space is false until the flip task P2-1132")
-	t.ok(not SpaceRing.wanted(PackedStringArray([])), "no game arg: the old ring runs")
+func test_the_space_ledger_is_the_ring_default_after_the_flip() -> void:
+	t.ok(Live.cfg().get("space") is bool and bool(Live.cfg().space), "ring.json space is true since the flip task P2-1132")
+	t.ok(SpaceRing.wanted(PackedStringArray([])), "no game arg: the space ledger ring runs")
+	t.ok(SpaceRing.wanted(PackedStringArray(["--traffic-ring=on"])), "--traffic-ring=on alone: the space ledger ring runs")
 	t.ok(SpaceRing.wanted(PackedStringArray(["--traffic-ring=on", "--traffic-space=on"])), "--traffic-space=on runs the space ledger ring")
 	t.ok(not SpaceRing.wanted(PackedStringArray(["--traffic-ring=on", "--traffic-space=off"])), "--traffic-space=off keeps the old ring")
 	t.ok(SpaceRing.pick(PackedStringArray(["--traffic-space=on"]), false), "--traffic-space=on turns it on over a false default")
