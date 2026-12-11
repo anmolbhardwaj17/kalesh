@@ -2,7 +2,7 @@
 
 Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows: 336 (open 293, closed 43). Open by sev: car 35, 10m 67, 3m 44, perf 29, check 118.
+Rows: 340 (open 297, closed 43). Open by sev: car 35, 10m 68, 3m 45, perf 29, check 120.
 
 ## How to use it
 
@@ -23,14 +23,14 @@ None: no system has 2 open rows of one class.
 - traffic: 45 (car 9, 10m 2, 3m 1, perf 9, check 24)
 - missions: 14 (car 1, 10m 3, 3m 4, check 6)
 - harness: 10 (check 10)
+- combat: 8 (3m 1, check 7)
 - map screen: 8 (10m 6, check 2)
 - props: 8 (10m 2, 3m 4, check 2)
 - vehicles: 7 (car 3, 10m 1, 3m 2, check 1)
-- combat: 6 (3m 1, check 5)
 - minimap: 6 (car 3, 10m 2, 3m 1)
+- combat anim: 5 (10m 3, 3m 2)
 - passengers: 5 (10m 2, 3m 2, check 1)
 - verify: 5 (perf 1, check 4)
-- combat anim: 4 (10m 3, 3m 1)
 - cutroom: 4 (check 4)
 - film beat map: 4 (check 4)
 - gps: 4 (car 2, 10m 1, perf 1)
@@ -65,6 +65,7 @@ None: no system has 2 open rows of one class.
 - bake lane graph: 1 (check 1)
 - cards: 1 (car 1)
 - characters: 1 (3m 1)
+- combat bodies: 1 (10m 1)
 - content: 1 (check 1)
 - CP kit: 1 (10m 1)
 - debug: 1 (check 1)
@@ -109,7 +110,7 @@ None: no system has 2 open rows of one class.
 - world/props: 1 (car 1)
 - Yamuna: 1 (10m 1)
 
-## Open rows (293)
+## Open rows (297)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
@@ -406,6 +407,10 @@ None: no system has 2 open rows of one class.
 | R-334 | 12-11 | self | film text | - | 10m | 9:16 location title | lines 2 and 3 read 9.4 px on a phone and are faint over pale sky and the pole | P2-492 |
 | R-335 | 12-11 | self | film text | - | 10m | 16:9 hook line | centred over the busy street, 9.3 px on a phone, weak contrast | P2-492 |
 | R-336 | 12-11 | self | film end card | - | 3m | wordmark | the brown DELHI line is barely readable on the dark field; the black-ground request may fix it | P2-492 |
+| R-337 | 12-11 | self | combat bodies | - | 10m | fighters | thugs and suspect are Danny's model tinted, the officer is Bittu's, so they read as the leads (DEFERRED Thug and officer looks) | P2-1163 |
+| R-338 | 12-11 | self | combat anim | - | 3m | fighter_actor | circling in guard slides sideways with no strafe clips; the officer lathi swing plays the fist hook clip | P2-1163 |
+| R-339 | 12-11 | self | combat | - | check | fighter_brain.gd | 578 of 600 lines again after the suspect and attack gap; split before the next addition | P2-1163 |
+| R-340 | 12-11 | self | combat | - | check | pacing | fights end in about 20 s (thugs give up at 30 percent health); the noblock player loses in about 12 s, worth an owner playtest | P2-1163 |
 
 ## Closed rows (43)
 

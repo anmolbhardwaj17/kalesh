@@ -4240,6 +4240,54 @@
       "what": "the brown DELHI line is barely readable on the dark field; the black-ground request may fix it",
       "from": "P2-492",
       "state": "open"
+    },
+    {
+      "id": "R-337",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "combat bodies",
+      "class": "",
+      "sev": "10m",
+      "where": "fighters",
+      "what": "thugs and suspect are Danny's model tinted, the officer is Bittu's, so they read as the leads (DEFERRED Thug and officer looks)",
+      "from": "P2-1163",
+      "state": "open"
+    },
+    {
+      "id": "R-338",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "combat anim",
+      "class": "",
+      "sev": "3m",
+      "where": "fighter_actor",
+      "what": "circling in guard slides sideways with no strafe clips; the officer lathi swing plays the fist hook clip",
+      "from": "P2-1163",
+      "state": "open"
+    },
+    {
+      "id": "R-339",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "combat",
+      "class": "",
+      "sev": "check",
+      "where": "fighter_brain.gd",
+      "what": "578 of 600 lines again after the suspect and attack gap; split before the next addition",
+      "from": "P2-1163",
+      "state": "open"
+    },
+    {
+      "id": "R-340",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "combat",
+      "class": "",
+      "sev": "check",
+      "where": "pacing",
+      "what": "fights end in about 20 s (thugs give up at 30 percent health); the noblock player loses in about 12 s, worth an owner playtest",
+      "from": "P2-1163",
+      "state": "open"
     }
   ],
   "notes": [

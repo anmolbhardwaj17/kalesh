@@ -4248,3 +4248,8 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-12 05:05 refine R-334 added from P2-492 [10m] film text: lines 2 and 3 read 9.4 px on a phone and are faint over pale sky and the pole
 - 2026-12-12 05:05 refine R-335 added from P2-492 [10m] film text: centred over the busy street, 9.3 px on a phone, weak contrast
 - 2026-12-12 05:05 refine R-336 added from P2-492 [3m] film end card: the brown DELHI line is barely readable on the dark field; the black-ground request may fix it
+- 2026-12-12 05:10 [P2-1163] done: Enemy fighters: fighter_pool, fighter_actor, fighter_events (R-246 split, 581 to 522 then 578 lines), fight_pilot scripted player, melee_three_thugs. Never more than 2 attackers in a tick; full player won seeds 1/2/3 with 90/80/80 health, noblock player lost (R-247: attackGapS 0.8, tokenRestS 2.0). 0 ticks in geometry or under ground; suspect 100 m of pd02:walk_n in 18.18 s. 10 m shots read. Pool think 151 to 204 us a tick at load 31.5. flakecheck 3/3. check:merge OK 7e8eaec06.
+- 2026-12-12 05:10 refine R-337 added from P2-1163 [10m] combat bodies: thugs and suspect are Danny's model tinted, the officer is Bittu's, so they read as the leads (DEFERRED Thug and officer looks)
+- 2026-12-12 05:10 refine R-338 added from P2-1163 [3m] combat anim: circling in guard slides sideways with no strafe clips; the officer lathi swing plays the fist hook clip
+- 2026-12-12 05:10 refine R-339 added from P2-1163 [check] combat: 578 of 600 lines again after the suspect and attack gap; split before the next addition
+- 2026-12-12 05:10 refine R-340 added from P2-1163 [check] combat: fights end in about 20 s (thugs give up at 30 percent health); the noblock player loses in about 12 s, worth an owner playtest
