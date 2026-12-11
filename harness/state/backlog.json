@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-11T01:18:30.075Z",
+  "updated": "2026-12-11T01:18:33.996Z",
   "phases": [
     {
       "id": "P0",
@@ -40632,12 +40632,13 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "blocked",
+      "status": "skipped",
       "attempts": 3,
       "notes": [
         "attempt 1 failed: Attempt 1: made site passes (5 of 5 pairs, ceiling 20.0 a minute) and the frame grants 22.8 a minute (bar 14.6), but the frame stands a bus 21.5 s (bar 20) and the longest grant wait is 36.2 s (bar 30). Per numbers: the downstream junction f:jf4853 backs up into f:s1887, and order waits inside the cluster sit behind a run whose leader is still on its path (body 110 refused L by 115). WIP on branch task/P2-1138-frame-junction-capacity. Exit-queue rule has no own unit test; junction suite now about 250 s.",
         "attempt 2 failed: Attempt 2: the frame cluster is over capacity, not misordered: 24 to 27 asks against 19 to 23 grants a minute, each approach lane sending one body at a time from a standstill. f:jf4853 is not a ledger fault and not saturated (grant wait 6.6 to 25.9 s in a soak). The own-leader order rule was built and dropped (broke the platoon test, frame no better). Tree as attempt 1 run 2: 22.8 grants a minute, stand 21.5 s, wait 36.2 s, 0 overlaps. Next lever: a follower goes behind a moving leader on the same path and exit (Junction._clearing), made-site ceiling only 4 grants a minute per movement; or ring density (DEFERRED).",
-        "attempt 3 failed: Attempt 3: frame passes (22.8 grants a minute, stand 21.4 s under 25, 0 overlaps) and ITO passes, but traffic_ring_cp_space fails: 42.8 s stand, and with the side by side rule alone two bodies inside each other by 0.82 m on 14 checks. Cause: the apart rule assumes each body stays on its lane line, but the live ring slides bodies sideways by up to 1.75 m. Missing foundation: the ledger must bound each body's sideways offset and count it in the width check. The exit queue rule was not tested alone. Main's ledger passes CP at 12.3 s."
+        "attempt 3 failed: Attempt 3: frame passes (22.8 grants a minute, stand 21.4 s under 25, 0 overlaps) and ITO passes, but traffic_ring_cp_space fails: 42.8 s stand, and with the side by side rule alone two bodies inside each other by 0.82 m on 14 checks. Cause: the apart rule assumes each body stays on its lane line, but the live ring slides bodies sideways by up to 1.75 m. Missing foundation: the ledger must bound each body's sideways offset and count it in the width check. The exit queue rule was not tested alone. Main's ledger passes CP at 12.3 s.",
+        "skipped: Replaced after its third fail (REPLAN 2026-12-11): the apart rule assumed bodies stay on their lane lines and failed CP (0.82 m overlap, 32.6 to 42.8 s stand). Its work lands as P2-1153 (exit queue rule alone), P2-1154 (sideways offset bound in the ledger, the missing foundation) and P2-1155 (apart rule on the offset bound). WIP stays on branch task/P2-1138-frame-junction-capacity."
       ],
       "created": "2026-12-10T23:06:17.176Z",
       "type": "system",
