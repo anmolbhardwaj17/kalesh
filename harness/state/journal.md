@@ -3997,3 +3997,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-11 17:02 [P2-1184] added: Window 2026-12-11 reds: three harness test files drifted (map manifest hash, M01 travel budget test, merge check plan pattern) (type fix)
 - 2026-12-11 17:02 [P2-1184] start (attempt 1): Window 2026-12-11 reds: three harness test files drifted (map manifest hash, M01 travel budget test, merge check plan pattern)
 - 2026-12-11 17:02 [P2-1185] added: Traffic crimes seen by police: a red light jump or wrong side riding in an officer's sight raises the level (type system)
+- 2026-12-11 17:02 [P2-1185] tagged: lane gameplay, look false
