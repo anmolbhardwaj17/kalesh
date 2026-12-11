@@ -2624,6 +2624,18 @@
         "by": "orchestrator",
         "note": "RP-199 widened in flight: the Fable planner was told to plan a general video engine with formats as presets"
       }
+    },
+    {
+      "id": "RP-201",
+      "msg": "mmxj2tjzo",
+      "text": "Also man i hope this video engine is built in a way that i can use it in other projects as well not just by this kalesh project",
+      "at": "2026-12-11T14:23:45.857Z",
+      "status": "done",
+      "done": {
+        "at": "2026-12-11T14:23:45.857Z",
+        "by": "orchestrator",
+        "note": "RP-199 widened in flight: the engine is planned as a reusable package with a per-project adapter"
+      }
     }
   ]
 }

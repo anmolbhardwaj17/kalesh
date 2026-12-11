@@ -4024,3 +4024,5 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-11 19:45 [P2-1160] start (attempt 1): Combat moves on humanoid bodies: a full body action slot playing the Mixamo combat clips at their contact frames
 - 2026-12-11 19:47 replan RP-200 from note mmxj2lrac: applied: RP-199 widened in flight: the Fable planner was told to plan a general video engine with formats as presets
 - 2026-12-11 19:47 mentor message mmxj2lrac handled (triage direction): Sent to the Fable run now: it plans one video engine for every format (reels, trailers, teasers, showcases, dev logs, stills, longer cuts), with each format as a preset on the same crew and pipeline.
+- 2026-12-11 19:53 replan RP-201 from note mmxj2tjzo: applied: RP-199 widened in flight: the engine is planned as a reusable package with a per-project adapter
+- 2026-12-11 19:53 mentor message mmxj2tjzo handled (triage direction): Sent to the Fable run: the video engine is planned as a standalone package (agents, skills, format presets, schemas, checks, render tools) with Kalesh as the first client through a small adapter, so any other project can plug in its own.
