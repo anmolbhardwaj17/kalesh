@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-11T23:45:43.154Z",
+  "updated": "2026-12-11T23:45:46.577Z",
   "phases": [
     {
       "id": "P0",
@@ -40533,7 +40533,8 @@
       "status": "todo",
       "attempts": 1,
       "notes": [
-        "attempt 1 failed: Full soak (KALESH_SOAK=full) fails at the frame Ring Road with space on: 83 overlap checks over 0.05 m (worst 0.26 m; seeds 11 and 13 rows at f:s1841.5/1841.4 side by side lanes and f:jf4962.0 against f:s1578.3), 19 stands in sight over 40 s (longest 52.6 s, seed 9, two_wheeler at f:s1842.2 behind a cross at f:jf4963.6). CP and ITO pass (0 overlaps, stands 18.9 s and 14.0 s). Next attempt: root cause the frame overlaps first with KALESH_SOAK_SITE=frame_ring_road_isbt, seeds 11 and 13, KALESH_SOAK_TRACE=1, and print every overlap row with its seed; then flip. WIP on branch task/P2-1132-space-ring-default."
+        "attempt 1 failed: Full soak (KALESH_SOAK=full) fails at the frame Ring Road with space on: 83 overlap checks over 0.05 m (worst 0.26 m; seeds 11 and 13 rows at f:s1841.5/1841.4 side by side lanes and f:jf4962.0 against f:s1578.3), 19 stands in sight over 40 s (longest 52.6 s, seed 9, two_wheeler at f:s1842.2 behind a cross at f:jf4963.6). CP and ITO pass (0 overlaps, stands 18.9 s and 14.0 s). Next attempt: root cause the frame overlaps first with KALESH_SOAK_SITE=frame_ring_road_isbt, seeds 11 and 13, KALESH_SOAK_TRACE=1, and print every overlap row with its seed; then flip. WIP on branch task/P2-1132-space-ring-default.",
+        "replan 2026-12-12: waits for P2-1191 (frame overlap class root cause and fix; the frame stand judged by R-253's queue rule). Resume on branch task/P2-1132-space-ring-default after merging main."
       ],
       "created": "2026-12-10T17:29:26.678Z",
       "type": "system",
