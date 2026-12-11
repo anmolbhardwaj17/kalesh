@@ -1,0 +1,103 @@
+{
+  "piece": "conform20",
+  "stage": "cut",
+  "fps": 30,
+  "shape": "1080x1920",
+  "clips": [
+    {
+      "source": "../../clips/roof_dusk.mp4",
+      "in": 0,
+      "out": 78,
+      "cut": "dip_black",
+      "cut_frames": 10
+    },
+    {
+      "source": "../../clips/street_day.mp4",
+      "in": 3,
+      "out": 75,
+      "cut": "dissolve",
+      "cut_frames": 8
+    },
+    {
+      "source": "../../clips/market_noon.mp4",
+      "in": 0,
+      "out": 60,
+      "cut": "smash"
+    },
+    {
+      "source": "../../stills/card_green.png",
+      "in": 0,
+      "out": 60,
+      "cut": "flash",
+      "cut_frames": 4,
+      "move": {
+        "from": {
+          "x": 0.4,
+          "y": 0.5,
+          "zoom": 1
+        },
+        "to": {
+          "x": 0.6,
+          "y": 0.5,
+          "zoom": 1.25
+        },
+        "ease": "in_out"
+      }
+    },
+    {
+      "source": "../../clips/chase_night.mp4",
+      "in": 0,
+      "out": 80,
+      "cut": "whip",
+      "cut_frames": 6
+    },
+    {
+      "source": "../../clips/temple_still.mp4",
+      "in": 0,
+      "out": 60,
+      "cut": "dissolve",
+      "cut_frames": 8
+    },
+    {
+      "source": "../../clips/crowd_rain.mp4",
+      "in": 0,
+      "out": 80,
+      "cut": "cut"
+    },
+    {
+      "source": "../../stills/card_pink.png",
+      "in": 0,
+      "out": 50,
+      "cut": "dip_white",
+      "cut_frames": 8,
+      "move": {
+        "from": {
+          "x": 0.5,
+          "y": 0.5,
+          "zoom": 1.2
+        },
+        "to": {
+          "x": 0.5,
+          "y": 0.5,
+          "zoom": 1
+        },
+        "ease": "in_out"
+      }
+    },
+    {
+      "source": "../../clips/roof_dusk.mp4",
+      "in": 10,
+      "out": 70,
+      "cut": "dissolve",
+      "cut_frames": 10
+    }
+  ],
+  "overlays": [
+    {
+      "source": "../../stills/title_card.png",
+      "at": 20,
+      "out": 110,
+      "note": "a title card with alpha"
+    }
+  ]
+}

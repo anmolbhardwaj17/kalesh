@@ -10,7 +10,14 @@
 //   probeAudio(file) / parseAudioProbe(json)   { duration_s, codec, sample_rate, channels } of the first audio stream
 //   loudness(file) / parseLoudness(text)       { lufs, lra, true_peak_db } from ffmpeg's EBU R128 scanner
 //   readAudio(file, { rate })        the first audio stream as mono float samples at rate (default 22050): Float32Array
+//   runAsync(name, args)             run a tool without blocking: resolves with stdout, rejects with its error line
+//   started()                        how many processes of each tool this process has started: { ffmpeg, ffprobe }
 import { spawn, spawnSync } from 'node:child_process';
+
+const STARTED = { ffmpeg: 0, ffprobe: 0 };
+/** A copy of the count of processes started per tool. Only ffmpeg and ffprobe can ever appear: no other binary is run. */
+export const started = () => ({ ...STARTED });
+const count = (name) => { STARTED[name] += 1; };
 
 const ENV = { ffmpeg: 'CUTROOM_FFMPEG', ffprobe: 'CUTROOM_FFPROBE' };
 
@@ -23,6 +30,7 @@ export function tool(name) {
 /** Runs a tool and returns stdout as a Buffer; throws with the tool's own error line. */
 export function run(name, args, { input } = {}) {
   const bin = tool(name);
+  count(name);
   const r = spawnSync(bin, args, { input, maxBuffer: 1 << 30 });
   if (r.error) {
     if (r.error.code === 'ENOENT') throw new Error(`media: ${name} not found (set ${ENV[name]} or put ${name} on the PATH)`);
@@ -33,6 +41,24 @@ export function run(name, args, { input } = {}) {
     throw new Error(`media: ${name} failed (${r.status}): ${err || 'no message'}`);
   }
   return r.stdout;
+}
+
+/** Runs a tool without blocking: resolves with stdout as a Buffer, rejects with the tool's own last error lines. */
+export function runAsync(name, args) {
+  const bin = tool(name);
+  count(name);
+  return new Promise((resolve, reject) => {
+    const p = spawn(bin, args);
+    const out = [];
+    let err = '';
+    p.stdout.on('data', (d) => out.push(d));
+    p.stderr.on('data', (d) => { err += d; });
+    p.on('error', (e) => reject(e.code === 'ENOENT' ? new Error(`media: ${name} not found (set ${ENV[name]} or put ${name} on the PATH)`) : e));
+    p.on('close', (code) => {
+      if (code === 0) resolve(Buffer.concat(out));
+      else reject(new Error(`media: ${name} failed (${code}): ${err.trim().split('\n').filter(Boolean).slice(-2).join(' | ') || 'no message'}`));
+    });
+  });
 }
 
 /** 'num/den' or a plain number as frames per second; 0 when it does not parse. */
@@ -134,6 +160,7 @@ export function readFrames(file, { width, height, select, pix = 'rgb24' }) {
 export function streamFrames(file, { width, height, pix = 'gray' }, onFrame) {
   return new Promise((resolve, reject) => {
     const size = width * height * (pix === 'gray' ? 1 : 3);
+    count('ffmpeg');
     const p = spawn(tool('ffmpeg'), ffArgs(file, { width, height, pix }));
     let pending = Buffer.alloc(0);
     let n = 0;
@@ -186,6 +213,7 @@ export function parseLoudness(text) {
 /** Integrated loudness (LUFS), loudness range (LU) and true peak (dBFS) of a file's audio, by ffmpeg's ebur128 filter. */
 export function loudness(file) {
   const bin = tool('ffmpeg');
+  count('ffmpeg');
   const r = spawnSync(bin, ['-nostdin', '-hide_banner', '-nostats', '-i', file, '-vn', '-af', 'ebur128=peak=true:framelog=quiet', '-f', 'null', '-'], { maxBuffer: 1 << 26 });
   if (r.error) {
     if (r.error.code === 'ENOENT') throw new Error(`media: ffmpeg not found (set ${ENV.ffmpeg} or put ffmpeg on the PATH)`);

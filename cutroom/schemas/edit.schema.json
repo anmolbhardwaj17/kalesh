@@ -1,30 +1,184 @@
 {
   "$id": "cutroom/edit",
   "title": "Edit list",
-  "description": "The editor's cut: clips in timeline order with source in and out frames and the cut type into each clip, plus text events. Cuts are derived from the clips, never typed.",
+  "description": "The editor's cut: one video track of clips in timeline order (plates by shot id, clip files, or still images with a designed move) with source in and out frames and the cut type into each clip, one overlay track of clips with alpha, and text events. Cuts are derived from the clips, never typed.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["piece", "fps", "shape", "clips"],
+  "required": [
+    "piece",
+    "fps",
+    "shape",
+    "clips"
+  ],
   "properties": {
-    "piece": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_-]*$" },
-    "stage": { "enum": ["animatic", "cut"] },
-    "fps": { "enum": [24, 25, 30, 50, 60] },
-    "shape": { "type": "string", "pattern": "^[1-9][0-9]{1,4}x[1-9][0-9]{1,4}$" },
-    "cuts": { "x-refuse": "is not allowed: cuts are derived from the clips, never typed" },
+    "piece": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]*$"
+    },
+    "stage": {
+      "enum": [
+        "animatic",
+        "cut"
+      ]
+    },
+    "fps": {
+      "enum": [
+        24,
+        25,
+        30,
+        50,
+        60
+      ]
+    },
+    "shape": {
+      "type": "string",
+      "pattern": "^[1-9][0-9]{1,4}x[1-9][0-9]{1,4}$"
+    },
+    "cuts": {
+      "x-refuse": "is not allowed: cuts are derived from the clips, never typed"
+    },
     "clips": {
       "type": "array",
       "minItems": 1,
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["source", "in", "out", "cut"],
+        "required": [
+          "source",
+          "in",
+          "out",
+          "cut"
+        ],
         "properties": {
-          "source": { "type": "string", "minLength": 1, "description": "A shot id of the plan or a clip file." },
-          "in": { "type": "integer", "minimum": 0, "description": "First source frame." },
-          "out": { "type": "integer", "minimum": 1, "description": "Source frame after the last one (exclusive)." },
-          "cut": { "enum": ["cut", "dissolve", "dip_black", "dip_white", "smash", "match", "whip"], "description": "How this clip comes in." },
-          "cut_frames": { "type": "integer", "minimum": 0, "maximum": 48, "description": "Length of a dissolve, dip or whip." },
-          "note": { "type": "string" }
+          "source": {
+            "type": "string",
+            "minLength": 1,
+            "description": "A shot id of the plan (its plate), or a file relative to the piece folder: a video clip, or a still image (png, jpg, webp) shown with a move."
+          },
+          "in": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "First source frame. For a still: the first frame of its move."
+          },
+          "out": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Source frame after the last one (exclusive)."
+          },
+          "cut": {
+            "enum": [
+              "cut",
+              "smash",
+              "match",
+              "dissolve",
+              "dip_black",
+              "dip_white",
+              "flash",
+              "whip"
+            ],
+            "description": "How this clip comes in. Hard: cut, smash, match. With a length (cut_frames): dissolve, dip_black, dip_white, flash, whip. Every transition starts on the cut frame."
+          },
+          "cut_frames": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 48,
+            "description": "Length of a dissolve, dip, flash or whip in timeline frames."
+          },
+          "rate": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 8,
+            "description": "Source frames per timeline frame (default 1: frame for frame). The playback rate is rate x timeline fps / plate fps; under 1 is refused unless the style pack allows slow playback."
+          },
+          "fit": {
+            "enum": [
+              "fill",
+              "fit"
+            ],
+            "description": "How a plate of another shape sits in the frame: fill (cover and crop, the default) or fit (whole, with black bars)."
+          },
+          "focus": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "minItems": 2,
+            "maxItems": 2,
+            "description": "With fill: the point of the plate kept in the frame centre, as shares of its width and height (default [0.5, 0.5])."
+          },
+          "move": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "from",
+              "to"
+            ],
+            "description": "A still's designed move: the view at its first and last frame.",
+            "properties": {
+              "from": {
+                "$ref": "#/$defs/view"
+              },
+              "to": {
+                "$ref": "#/$defs/view"
+              },
+              "ease": {
+                "enum": [
+                  "linear",
+                  "in",
+                  "out",
+                  "in_out"
+                ]
+              },
+              "frames": {
+                "type": "integer",
+                "minimum": 2,
+                "description": "Length of the whole move in frames (default: the clip's out). The clip shows frames in to out of it."
+              }
+            }
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "overlays": {
+      "type": "array",
+      "description": "The overlay track: clips with alpha (titles, logo cards) over the cut, centred.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "source",
+          "at",
+          "out"
+        ],
+        "properties": {
+          "source": {
+            "type": "string",
+            "minLength": 1,
+            "description": "A file relative to the piece folder: a still image (png, webp) or a video with alpha."
+          },
+          "at": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "First timeline frame."
+          },
+          "out": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Timeline frame after the last one."
+          },
+          "in": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "First frame of a video overlay (default 0)."
+          },
+          "note": {
+            "type": "string"
+          }
         }
       }
     },
@@ -33,12 +187,63 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["text", "at", "out", "style"],
+        "required": [
+          "text",
+          "at",
+          "out",
+          "style"
+        ],
         "properties": {
-          "text": { "type": "string", "minLength": 1, "maxLength": 42 },
-          "at": { "type": "integer", "minimum": 0, "description": "Timeline frame." },
-          "out": { "type": "integer", "minimum": 1 },
-          "style": { "type": "string", "minLength": 1, "description": "A text style id of the style pack." }
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 42
+          },
+          "at": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Timeline frame."
+          },
+          "out": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "style": {
+            "type": "string",
+            "minLength": 1,
+            "description": "A text style id of the style pack."
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "view": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "x",
+        "y",
+        "zoom"
+      ],
+      "properties": {
+        "x": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Centre of the view, a share of the image width."
+        },
+        "y": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Centre of the view, a share of the image height."
+        },
+        "zoom": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 16,
+          "description": "1: the frame just covers the image; 2: twice as close."
         }
       }
     }

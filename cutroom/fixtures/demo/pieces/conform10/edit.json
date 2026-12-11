@@ -1,0 +1,132 @@
+{
+  "piece": "conform10",
+  "stage": "cut",
+  "fps": 30,
+  "shape": "1080x1920",
+  "clips": [
+    {
+      "source": "../../stills/card_green.png",
+      "in": 0,
+      "out": 30,
+      "cut": "cut",
+      "move": {
+        "from": {
+          "x": 0.5,
+          "y": 0.5,
+          "zoom": 1
+        },
+        "to": {
+          "x": 0.5,
+          "y": 0.45,
+          "zoom": 1.15
+        },
+        "ease": "in_out"
+      },
+      "note": "a still pushes in"
+    },
+    {
+      "source": "../../clips/roof_dusk.mp4",
+      "in": 6,
+      "out": 40,
+      "cut": "dissolve",
+      "cut_frames": 6
+    },
+    {
+      "source": "../../clips/street_day.mp4",
+      "in": 15,
+      "out": 45,
+      "cut": "dip_black",
+      "cut_frames": 7
+    },
+    {
+      "source": "../../stills/card_pink.png",
+      "in": 0,
+      "out": 30,
+      "cut": "flash",
+      "cut_frames": 4,
+      "move": {
+        "from": {
+          "x": 0.3,
+          "y": 0.5,
+          "zoom": 1
+        },
+        "to": {
+          "x": 0.7,
+          "y": 0.5,
+          "zoom": 1
+        },
+        "ease": "linear"
+      },
+      "note": "a still pans"
+    },
+    {
+      "source": "../../clips/market_noon.mp4",
+      "in": 10,
+      "out": 40,
+      "cut": "smash"
+    },
+    {
+      "source": "../../stills/card_brick.png",
+      "in": 0,
+      "out": 30,
+      "cut": "whip",
+      "cut_frames": 6,
+      "move": {
+        "from": {
+          "x": 0.5,
+          "y": 0.5,
+          "zoom": 1.3
+        },
+        "to": {
+          "x": 0.5,
+          "y": 0.5,
+          "zoom": 1
+        },
+        "ease": "in_out"
+      }
+    },
+    {
+      "source": "../../clips/temple_still.mp4",
+      "in": 0,
+      "out": 30,
+      "cut": "dip_white",
+      "cut_frames": 7
+    },
+    {
+      "source": "../../clips/crowd_rain.mp4",
+      "in": 3,
+      "out": 40,
+      "cut": "match",
+      "focus": [
+        0.45,
+        0.5
+      ]
+    },
+    {
+      "source": "../../stills/card_olive.png",
+      "in": 0,
+      "out": 30,
+      "cut": "dissolve",
+      "cut_frames": 8,
+      "move": {
+        "from": {
+          "x": 0.4,
+          "y": 0.5,
+          "zoom": 1.2
+        },
+        "to": {
+          "x": 0.6,
+          "y": 0.5,
+          "zoom": 1.2
+        },
+        "ease": "linear"
+      }
+    },
+    {
+      "source": "../../clips/chase_night.mp4",
+      "in": 0,
+      "out": 40,
+      "cut": "cut"
+    }
+  ]
+}

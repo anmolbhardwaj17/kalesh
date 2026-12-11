@@ -49,7 +49,7 @@ describe('cutroom CLI', () => {
     expect(bad.status).toBe(1);
     expect(bad.stdout).toMatch(/look: id is required/);
     expect(run('validate', 'nope', edit).status).toBe(2);
-    expect(run('cuts', edit).stdout).toMatch(/120 {2}smash {2}clip 0 -> 1/);
+    expect(run('cuts', edit).stdout).toMatch(/78 {2}smash {2}clip 0 -> 1/);
   });
 
   it('scout and capture run the demo through the footage adapter and print the numbers', () => {
@@ -89,6 +89,6 @@ describe('cutroom CLI', () => {
     makeDemo();
     const r = run('demo');
     expect(r.status).toBe(0);
-    expect(r.stdout).toMatch(/cutroom demo: 0 made, 10 kept/);
+    expect(r.stdout).toMatch(/cutroom demo: 0 made, 15 kept/);
   });
 });

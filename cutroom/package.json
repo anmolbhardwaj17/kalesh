@@ -21,6 +21,9 @@
     "./music": "./src/music.mjs",
     "./beat": "./src/beat.mjs",
     "./listen": "./src/listen.mjs",
+    "./conform": "./src/conform.mjs",
+    "./conform_check": "./src/conform_check.mjs",
+    "./assemble": "./src/assemble.mjs",
     "./adapters/footage": "./adapters/footage/index.mjs"
   },
   "engines": {

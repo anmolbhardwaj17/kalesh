@@ -1,6 +1,7 @@
 // Makes the demo project's media from ffmpeg test sources, so no clip or sound is committed:
 //   clips/   six 3 s clips with clear motion and distinct colours, three tall (540x960) and three wide (960x540)
 //   audio/   a click track at 96 BPM (accent every 4 beats) and three cues: hit, whoosh, riser
+//   stills/  four 1600x1200 cards, each its own colour with a grid of darker squares, for stills with a move
 // Idempotent: a stamp (media.json) holds the recipe's hash; files are remade only when one is missing or the recipe
 // changed. Each file is written to a temp name and renamed, so two runs at once do no harm.
 // Run: node fixtures/demo/make.mjs   (or node bin/cutroom.mjs demo)
@@ -61,6 +62,25 @@ export function clipArgs({ size: [w, h], fps, bg, still, moving }) {
   return { inputs: args, filter: chain.join(';'), out: `[b${moving.length}]` };
 }
 
+// Stills: a colour field with a grid of squares a shade darker, so a move shows. id: [colour, square colour]
+export const STILLS = {
+  card_green: ['0x2f9e44', '0x1f6e2f'],
+  card_pink: ['0xe86fb0', '0xb04a82'],
+  card_brick: ['0xa8321e', '0x701f12'],
+  card_olive: ['0x6b6b1a', '0x45450f'],
+};
+const STILL_SIZE = [1600, 1200];
+// An overlay card with alpha: a see-through field, a white bar at 85 percent and a solid dark stripe in it.
+export const OVERLAY_CARD = ['-f', 'lavfi', '-i', 'color=c=white:s=800x240:d=1,drawbox=x=60:y=100:w=680:h=40:color=0x202020:t=fill,format=rgba,geq=r=\'r(X,Y)\':g=\'g(X,Y)\':b=\'b(X,Y)\':a=\'if(between(X,20,779)*between(Y,20,219),if(between(X,60,739)*between(Y,100,139),255,217),0)\'', '-frames:v', '1'];
+
+/** ffmpeg args for a still: the colour field and a 8 x 6 grid of squares. */
+export function stillArgs([bg, sq]) {
+  const [w, h] = STILL_SIZE;
+  const boxes = [];
+  for (let gy = 0; gy < 6; gy++) for (let gx = 0; gx < 8; gx++) if ((gx + gy) % 2 === 0) boxes.push(`drawbox=x=${gx * 200 + 50}:y=${gy * 200 + 50}:w=100:h=100:color=${sq}:t=fill`);
+  return ['-f', 'lavfi', '-i', `color=c=${bg}:s=${w}x${h}:d=1`, '-vf', boxes.join(','), '-frames:v', '1'];
+}
+
 const SR = 44100;
 const LEN = 18; // the click track spans the six clips end to end
 const beat = 60 / BPM;
@@ -72,7 +92,7 @@ export const SOUNDS = {
   cue_riser: [`aevalsrc=exprs='0.5*sin(2*PI*(180*t+140*t*t))*(t/3)':s=${SR}:d=3`, 3],
 };
 
-const recipeHash = () => crypto.createHash('sha1').update(JSON.stringify({ CLIPS, SOUNDS, D, v: 2 })).digest('hex').slice(0, 12);
+const recipeHash = () => crypto.createHash('sha1').update(JSON.stringify({ CLIPS, SOUNDS, STILLS, OVERLAY_CARD, D, v: 4 })).digest('hex').slice(0, 12);
 
 /** The files the demo needs: [{ kind, id, file, args }]. */
 export function plan(dir = DEMO_DIR) {
@@ -88,6 +108,10 @@ export function plan(dir = DEMO_DIR) {
     args.push('-t', String(D), '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '23', '-g', String(clip.fps), '-pix_fmt', 'yuv420p', '-movflags', '+faststart');
     out.push({ kind: 'clip', id, file, args });
   }
+  for (const [id, colours] of Object.entries(STILLS)) {
+    out.push({ kind: 'still', id, file: path.join(dir, 'stills', `${id}.png`), args: stillArgs(colours) });
+  }
+  out.push({ kind: 'still', id: 'title_card', file: path.join(dir, 'stills', 'title_card.png'), args: OVERLAY_CARD });
   for (const [id, [src]] of Object.entries(SOUNDS)) {
     out.push({ kind: 'sound', id, file: path.join(dir, 'audio', `${id}.wav`), args: ['-f', 'lavfi', '-i', src, '-ac', '1', '-c:a', 'pcm_s16le'] });
   }
@@ -113,7 +137,7 @@ export function makeDemo({ dir = DEMO_DIR, force = false } = {}) {
   }
   if (made.length) {
     const tmp = `${stampFile}.${process.pid}.tmp`;
-    fs.writeFileSync(tmp, `${JSON.stringify({ hash, bpm: BPM, clips: Object.keys(CLIPS), sounds: Object.keys(SOUNDS) }, null, 2)}\n`);
+    fs.writeFileSync(tmp, `${JSON.stringify({ hash, bpm: BPM, clips: Object.keys(CLIPS), stills: Object.keys(STILLS), sounds: Object.keys(SOUNDS) }, null, 2)}\n`);
     fs.renameSync(tmp, stampFile);
   }
   return { made, kept, dir };

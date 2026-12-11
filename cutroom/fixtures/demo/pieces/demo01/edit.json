@@ -4,8 +4,25 @@
   "fps": 30,
   "shape": "1080x1920",
   "clips": [
-    { "source": "s01", "in": 12, "out": 132, "cut": "cut" },
-    { "source": "s02", "in": 12, "out": 252, "cut": "smash" }
+    {
+      "source": "s01",
+      "in": 6,
+      "out": 84,
+      "cut": "cut"
+    },
+    {
+      "source": "s02",
+      "in": 15,
+      "out": 75,
+      "cut": "smash"
+    }
   ],
-  "text": [{ "text": "Roof to street", "at": 15, "out": 90, "style": "line" }]
+  "text": [
+    {
+      "text": "Roof to street",
+      "at": 15,
+      "out": 90,
+      "style": "line"
+    }
+  ]
 }
