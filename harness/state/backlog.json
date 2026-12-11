@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-11T15:03:03.768Z",
+  "updated": "2026-12-11T15:03:07.558Z",
   "phases": [
     {
       "id": "P0",
@@ -42335,7 +42335,7 @@
     },
     {
       "id": "P2X-007",
-      "phase": "P2X",
+      "phase": "P2",
       "title": "Grade and film finish from a look file",
       "desc": "Film lane task (lane reel, worktree .worktrees/reel). Parked in P2X until the owner OKs harness/design/VIDEO_ENGINE_PLAN.md; read that plan first, section 'The crew'. Replan RP-199. Pillar: 2 Filmi, never cheap (one film toolset for marketing pieces, cutscene previs and mission intros). cutroom/src/finish.mjs with `cutroom finish <piece>`. A look file (style pack data): exposure, contrast, saturation, temperature, tint, lift, gamma, gain, an optional 3D LUT, grain amount, vignette, letterbox ratio. grade.json per piece holds the chosen look and per-clip trims (the finisher writes them to match shots). Applied with ffmpeg on the conformed master. The LUT maths of harness/cine/grade.mjs moves here; its two LUTs (clean, crime) become Kalesh look files under harness/film/style/looks/. No look is a default (harness/design/REELS.md: no default format, mood or grade). Writes a before and after sheet per piece (6 frames, split screen) for the finisher and the critic. Core rule: nothing under cutroom/ may name this project or its paths (the guard test), and every core test runs on the demo project with no game. Files: the film lane edits only cutroom/, harness/film/, game/cine, game/data/cine, game/debug/reel_*.gd and the crew agent files; shared files (project.godot, scenarios.json, GAME_HOOKS.md, ARCHITECTURE.md, READ_MAP.md, package.json, the merge check area list) take small appends only; it never edits game/world, game/render, game/ai, game/vehicles, game/missions, game/ui or game/core/save.gd.",
       "accept": [
