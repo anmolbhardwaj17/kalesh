@@ -4000,3 +4000,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-11 17:02 [P2-1185] tagged: lane gameplay, look false
 - 2026-12-11 17:02 [P3-018] skipped: replaced by P2-1161 (same planner, moved to game/police/pursuit_plan.gd in the gameplay lane; planner REPLAN 2026-12-11)
 - 2026-12-11 17:02 [P3-029] skipped: split into right-sized gameplay lane tasks: P2-1160 combat moves, P2-1162 player melee, P2-1163 enemy fighters, P2-1164 fight camera, P2-1165 no-combat zones in play, P2-1180 ragdoll, P2-1181 melee weapons (planner REPLAN 2026-12-11)
+- 2026-12-11 17:02 [P3-030] skipped: split into gameplay lane tasks: P2-1171 player pistol, P2-1172 pistol thugs and the standoff, P2-1173 arrest, P2-1181 weapons as items, P2-1183 thrown item (planner REPLAN 2026-12-11)
