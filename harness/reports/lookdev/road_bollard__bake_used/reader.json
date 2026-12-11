@@ -1,0 +1,33 @@
+{
+ "asset": "road_bollard__bake_used",
+ "sheet": "sheet.jpg",
+ "photo": "photo 2023-08-13, the owner, owner reference, local only",
+ "maker": "P2-835 builder",
+ "reader": "P2-835 look-dev reader",
+ "model": "sonnet",
+ "batch": [
+  "road_bollard__bake_used",
+  "traffic_cone__bake_used",
+  "plot_barricade__bake_used"
+ ],
+ "bar": "common",
+ "minutes": 6,
+ "rows": [
+  {
+   "differs": "Photo shows red sandstone posts with a sagging chain at Kartavya Path, no steel pipe bollard: the photo does not match the kind, so there is no true reference for this prop",
+   "notice": 3
+  },
+  {
+   "differs": "Bollard is very thin and short; at 10 m it is a barely visible speck, far less presence than the photo's posts",
+   "notice": 3
+  },
+  {
+   "differs": "Surface is clean and uniform, no dirt, scuffs or paint wear; real street bollards are dusty with chipped paint",
+   "notice": 3
+  },
+  {
+   "differs": "Reflective band at dusk and night reads as a pale ring; no matching detail in the photo",
+   "notice": 0
+  }
+ ]
+}

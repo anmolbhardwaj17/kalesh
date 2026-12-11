@@ -2578,6 +2578,102 @@
       "what": "file is now 608 lines, the module size tripwire warns",
       "from": "P2-1153",
       "state": "open"
+    },
+    {
+      "id": "R-206",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "plot_barricade",
+      "class": "",
+      "sev": "3m",
+      "where": "feet",
+      "what": "clean paint with no dust at the feet",
+      "from": "P2-835",
+      "state": "open"
+    },
+    {
+      "id": "R-207",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "plot_barricade",
+      "class": "",
+      "sev": "3m",
+      "where": "panel",
+      "what": "panel shade a little off the frame",
+      "from": "P2-835",
+      "state": "open"
+    },
+    {
+      "id": "R-208",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "plot_barricade",
+      "class": "",
+      "sev": "3m",
+      "where": "sheet",
+      "what": "seam lines across the sheet cells and no mesh top section",
+      "from": "P2-835",
+      "state": "open"
+    },
+    {
+      "id": "R-209",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "plot_barricade",
+      "class": "",
+      "sev": "3m",
+      "where": "text",
+      "what": "text smaller and thinner than the photo, Hindi line dark not red",
+      "from": "P2-835",
+      "state": "open"
+    },
+    {
+      "id": "R-210",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "road_bollard",
+      "class": "",
+      "sev": "10m",
+      "where": "body",
+      "what": "thin at 10 m",
+      "from": "P2-835",
+      "state": "open"
+    },
+    {
+      "id": "R-211",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "road_bollard",
+      "class": "",
+      "sev": "check",
+      "where": "reference",
+      "what": "needs a dated photo of this kind",
+      "from": "P2-835",
+      "state": "open"
+    },
+    {
+      "id": "R-212",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "traffic_cone",
+      "class": "",
+      "sev": "3m",
+      "where": "body",
+      "what": "cleaner and brighter than the photo, sleeve edge steps",
+      "from": "P2-835",
+      "state": "open"
+    },
+    {
+      "id": "R-213",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "lookdev",
+      "class": "",
+      "sev": "check",
+      "where": "3 m cells",
+      "what": "3 m cells frame the bollard small",
+      "from": "P2-835",
+      "state": "open"
     }
   ],
   "notes": [
