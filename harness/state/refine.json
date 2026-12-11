@@ -1643,7 +1643,12 @@
       "where": "CHS0 at CP",
       "what": "dark car capped at 35 km/h, margin small (57.6 of 60 s); M02 should tune the cap",
       "from": "P2-1075",
-      "state": "open"
+      "state": "closed",
+      "closed": {
+        "at": "2026-12-11T06:12:48.213Z",
+        "by": "P2-1149",
+        "note": "fixed and shown in M01/M02 milestones and gp_mission_frame"
+      }
     },
     {
       "id": "R-129",

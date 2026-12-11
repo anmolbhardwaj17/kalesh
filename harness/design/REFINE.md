@@ -2,7 +2,7 @@
 
 Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows: 236 (open 203, closed 33). Open by sev: car 28, 10m 55, 3m 28, perf 20, check 72.
+Rows: 236 (open 202, closed 34). Open by sev: car 28, 10m 54, 3m 28, perf 20, check 72.
 
 ## How to use it
 
@@ -21,7 +21,7 @@ None: no system has 2 open rows of one class.
 
 - hud: 41 (10m 26, 3m 7, check 8)
 - traffic: 40 (car 5, 10m 2, 3m 1, perf 8, check 24)
-- missions: 12 (car 1, 10m 4, 3m 1, check 6)
+- missions: 11 (car 1, 10m 3, 3m 1, check 6)
 - map screen: 8 (10m 6, check 2)
 - harness: 6 (check 6)
 - minimap: 6 (car 3, 10m 2, 3m 1)
@@ -82,7 +82,7 @@ None: no system has 2 open rows of one class.
 - world/props: 1 (car 1)
 - Yamuna: 1 (10m 1)
 
-## Open rows (203)
+## Open rows (202)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
@@ -191,7 +191,6 @@ None: no system has 2 open rows of one class.
 | R-125 | 12-10 | self | traffic | - | check | traffic_waits.gd stuck take out | behind a foreign body cars go one at a time as the queue moves up and their 20 s restarts; check against the soak once wired | P2-1109 |
 | R-126 | 12-10 | self | traffic | - | perf | traffic_spawn.gd attempt | a refused attempt costs about 45 us, mostly making the agent to learn its size; test the window with a cheap smallest-body bound first | P2-1110 |
 | R-127 | 12-10 | self | traffic | - | check | test_traffic_spawn standing cars | only 3 long car_any bodies over 400 attempts; the long body line passes on a small count | P2-1110 |
-| R-128 | 12-10 | self | missions | - | 10m | CHS0 at CP | dark car capped at 35 km/h, margin small (57.6 of 60 s); M02 should tune the cap | P2-1075 |
 | R-129 | 12-10 | self | missions | - | 10m | gp_chaser_escape | the car reads small at 120 m | P2-1075 |
 | R-130 | 12-10 | self | missions | - | 10m | gp_chaser_mirror | jeep reads small at 26 m; patrol_car stand-in is a white saloon | P2-1075 |
 | R-131 | 12-10 | self | world/ai | - | check | lanes round CP | no service lanes behind the CP blocks | P2-1075 |
@@ -290,7 +289,7 @@ None: no system has 2 open rows of one class.
 | R-235 | 12-11 | self | world/lanes | - | check | cp_auto_stand | GPS reach from s4032.3:1 ends after 39 pieces, so M02 gets an interim 7.5 m route with no ribbon (M02_goal) | P2-1149 |
 | R-236 | 12-11 | self | hud | - | 10m | PSG0 seated | the goal line still says Pick up one beat after boarding | P2-1149 |
 
-## Closed rows (33)
+## Closed rows (34)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From | Closed |
 |---|---|---|---|---|---|---|---|---|---|
@@ -316,6 +315,7 @@ None: no system has 2 open rows of one class.
 | R-102 | 12-10 | self | hud | - | 10m | gp_compass_banner | start card and a subtitle stack tight together bottom centre while driving | P2-1101 | 12-10 by P2-1117: gp_captions shots: no Devanagari row, 0 px over the shins, 0 px overlap with the start card |
 | R-103 | 12-10 | self | hud | - | 10m | compass | grey strip and default font; Teko, Mukta and marigold accents are look-pass work | P2-1101 | 12-10 by P2-1121: gp_compass shots: no strip, kit look; giver bearing within 0.001 degrees |
 | R-104 | 12-10 | self | hud | - | check | gp_compass | giver marker on the strip is not bearing-checked: no giver was in range while DRV0 ran | P2-1101 | 12-10 by P2-1121: gp_compass shots: no strip, kit look; giver bearing within 0.001 degrees |
+| R-128 | 12-10 | self | missions | - | 10m | CHS0 at CP | dark car capped at 35 km/h, margin small (57.6 of 60 s); M02 should tune the cap | P2-1075 | 12-11 by P2-1149: fixed and shown in M01/M02 milestones and gp_mission_frame |
 | R-135 | 12-10 | self | traffic | - | check | CP opposite-way side pairs s2468.2/.3, jn249782331 | still whole-stretch; 2 loops in one mid-task soak, none in the final | P2-1111 | 12-10 by P2-1129: Quick soak, space on, 3 seeds x 60 s: CP, ITO and frame 0 overlaps, 0 loops standing, 0 dead locks, 0 no-blocker (ticks 2.80 / 4.54 / 6.36 ms at load 3.0 to 3.7) |
 | R-143 | 12-10 | self | missions | - | car | Pahadi drop | drop point on Janpath lane centre, the nervous man gets out mid-road | P2-1076 | 12-11 by P2-1149: fixed and shown in M01/M02 milestones and gp_mission_frame |
 | R-151 | 12-10 | self | hud | - | 10m | wanted corner | dim stars faint over bright foliage by day | P2-1116 | 12-11 by P2-1142: contrast test over six grounds passes; sheets read |
