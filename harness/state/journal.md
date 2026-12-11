@@ -4180,3 +4180,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-11 21:29 refine R-298 added from P2X-004 [check] film board: only the format row's master shape is filmed; other shapes (1920x1080 cut) have no stage output yet
 - 2026-12-11 21:29 refine R-299 added from P2X-004 [check] film board: beat map and listen sheet are not editor or sound inputs until P2-493 lands
 - 2026-12-11 21:29 refine R-300 added from P2X-004 [check] film board: preflight stage prints cutroom preflight, which does not exist until P2-497; a producer stops there
+- 2026-12-11 21:30 [P2X-005] start (attempt 1): Stand-in music by mood, with the owner's track folder
