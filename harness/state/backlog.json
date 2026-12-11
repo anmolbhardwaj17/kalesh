@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-11T11:30:21.556Z",
+  "updated": "2026-12-11T11:30:29.624Z",
   "phases": [
     {
       "id": "P0",
@@ -41786,7 +41786,9 @@
       "accept": [
         "Beat shots M04_bazaar (30 to 60 people alive in view, hook count), M04_shop, M04_fight (3 thugs, one takedown; people within 20 m leave their walk within 0.5 s of the first punch, hook count), M04_wanted (level 1 on the wanted corner) and M04_escape are read",
         "Input-only scooter scenarios route_m04_galis and route_m04_main_road each lose the wanted level (leave the circle, unseen 15 s); the completion card (shot M04_done) shows the payment, the escape time next to the best so far and the auto number, and the play script finds them in state().progress",
-        "Scenario m04_fail_retry: downed and busted each raise mission:fail with the reason in words (shot M04_fail) and the retry returns control at the last checkpoint in under 3 s of sim"
+        "Scenario m04_fail_retry: downed and busted each raise mission:fail with the reason in words (shot M04_fail) and the retry returns control at the last checkpoint in under 3 s of sim",
+        "The mission matches its milestones.json entry beat by beat, `verify --milestone <ID>` passes, the shots pass the rubric, and `task.mjs milestone <ID> playable` is run",
+        "Fun 1, clear goal: state().mission.goal is set and the objective marker is on screen within 5 s of sim time (play script asserts it; shot <ID>_goal)"
       ],
       "deps": [
         "P2-1158",
