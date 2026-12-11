@@ -13,6 +13,22 @@ const DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'schem
 
 export const KINDS = ['brief', 'plan', 'edit', 'sound', 'look', 'delivery', 'format', 'track'];
 
+/** The cuts with no length: the incoming clip simply starts. The rest (dissolve, dips, flash, whip) take cut_frames. */
+export const HARD_CUTS = ['cut', 'smash', 'match'];
+/** A clip source that is a still image, shown with a designed move. */
+export const IMAGE_SOURCE = /\.(png|jpe?g|webp)$/i;
+const EPS = 1e-9;
+
+/** Timeline frames a clip fills: (out - in) source frames at rate source frames per timeline frame (1 by default). */
+export function clipFrames(c) {
+  const n = c.out - c.in;
+  const r = c.rate ?? 1;
+  return r === 1 ? n : Math.max(1, Math.ceil(n / r - EPS));
+}
+
+/** Timeline frames of a whole edit: the sum of its clips (transitions start on the cut and take no frames). */
+export const editFrames = (edit) => edit.clips.reduce((n, c) => n + (c.out > c.in ? clipFrames(c) : 0), 0);
+
 /** The licences a stand-in track may carry: free to use in a posted piece, with a credit line for CC-BY. */
 export const FREE_LICENCES = ['CC0-1.0', 'CC-BY-3.0', 'CC-BY-4.0', 'Pixabay-Content-License'];
 
@@ -46,15 +62,24 @@ const RULES = {
   edit: (d) => {
     const errors = [];
     d.clips.forEach((c, i) => {
-      if (c.out <= c.in) errors.push({ path: `clips[${i}].out`, message: `must be after in (${c.in}), got ${c.out}` });
-      if (c.cut_frames !== undefined && (c.cut === 'cut' || c.cut === 'smash' || c.cut === 'match') && c.cut_frames > 0) {
-        errors.push({ path: `clips[${i}].cut_frames`, message: `a ${c.cut} has no length, got ${c.cut_frames}` });
-      }
+      const at = `clips[${i}]`;
+      if (c.out <= c.in) errors.push({ path: `${at}.out`, message: `must be after in (${c.in}), got ${c.out}` });
+      if (HARD_CUTS.includes(c.cut) && c.cut_frames > 0) errors.push({ path: `${at}.cut_frames`, message: `a ${c.cut} has no length, got ${c.cut_frames}` });
+      if (!HARD_CUTS.includes(c.cut) && !(c.cut_frames > 0)) errors.push({ path: `${at}.cut_frames`, message: `a ${c.cut} needs its length in frames (1 to 48)` });
+      const still = IMAGE_SOURCE.test(c.source);
+      if (c.move && !still) errors.push({ path: `${at}.move`, message: `only a still image moves; ${c.source} is not one (png, jpg, webp)` });
+      if (still && c.rate !== undefined) errors.push({ path: `${at}.rate`, message: 'a still has no playback rate: its move sets the speed' });
+      if (still && (c.fit !== undefined || c.focus !== undefined)) errors.push({ path: `${at}.${c.fit !== undefined ? 'fit' : 'focus'}`, message: 'a still is framed by its move' });
+      if (c.move && c.move.frames !== undefined && c.out > c.move.frames) errors.push({ path: `${at}.out`, message: `must be inside the move (${c.move.frames} frames), got ${c.out}` });
     });
-    const length = d.clips.reduce((n, c) => n + Math.max(0, c.out - c.in), 0);
+    const length = editFrames(d);
     (d.text || []).forEach((t, i) => {
       if (t.out <= t.at) errors.push({ path: `text[${i}].out`, message: `must be after at (${t.at}), got ${t.out}` });
       else if (t.out > length) errors.push({ path: `text[${i}].out`, message: `must end inside the cut (${length} frames), got ${t.out}` });
+    });
+    (d.overlays || []).forEach((o, i) => {
+      if (o.out <= o.at) errors.push({ path: `overlays[${i}].out`, message: `must be after at (${o.at}), got ${o.out}` });
+      else if (o.out > length) errors.push({ path: `overlays[${i}].out`, message: `must end inside the cut (${length} frames), got ${o.out}` });
     });
     return errors;
   },
@@ -156,7 +181,8 @@ export function validateFile(kind, file) {
 export const formatErrors = (kind, errors) => errors.map((e) => `${kind}: ${e.path} ${e.message}`);
 
 /**
- * The cut list of an edit, derived from its clips: one cut where each clip after the first comes in.
+ * The cut list of an edit, derived from its clips: one cut where each clip after the first comes in. A clip fills
+ * clipFrames(c) timeline frames; a transition starts on its cut frame and takes no extra frames.
  * { at: timeline frame, type, frames, from: clip index, to: clip index }. A first clip that does not start on a
  * plain cut (a dip from black) is an entry at frame 0 with from -1.
  */
@@ -165,7 +191,7 @@ export function deriveCuts(edit) {
   let t = 0;
   edit.clips.forEach((c, i) => {
     if (i > 0 || c.cut !== 'cut') cuts.push({ at: t, type: c.cut, frames: c.cut_frames || 0, from: i - 1, to: i });
-    t += c.out - c.in;
+    t += clipFrames(c);
   });
   return cuts;
 }

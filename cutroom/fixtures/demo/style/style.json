@@ -1,0 +1,4 @@
+{
+  "about": "Assembly rules of the demo style pack. slow_playback: a playback rate under 1 is refused unless this is true.",
+  "slow_playback": false
+}

@@ -32,7 +32,15 @@
 //                                              prints the share of its cuts within one frame of a beat (--start: the
 //                                              track time of the edit's frame 0); --expect-drop fails when the drop is
 //                                              over 0.5 s from that hand-marked time
-//   cutroom demo                               make the demo project's media (clips and sounds) from test sources
+//   cutroom assemble <piece> [--draft] [--edit <file>] [--config <file>]
+//                                              the frame-exact conform of the piece's edit.json (or --edit) with ffmpeg
+//                                              only: each clip trimmed to a lossless mezzanine, joined with its cut
+//                                              (hard, dissolve, dip_black, dip_white, flash, whip), the overlay track
+//                                              on top; --draft burns the DRAFT stamp. Writes the master, a half size
+//                                              proxy, the frame strip and the conform report in <output>/cuts/<piece>/,
+//                                              then measures the master: each cut's frame, repeated frames, the length.
+//                                              A playback rate under 1 is refused unless <style>/style.json allows it
+//   cutroom demo                               make the demo project's media (clips, stills and sounds) from test sources
 //   cutroom --help                             this text
 // --config defaults to ./cutroom.config.json. Exit 0 when all is ok, 1 when a check fails, 2 on a wrong flag or command.
 // next exits 0 on RUN, SPAWN and READY, 1 on SHELVED, REFUSED and HELD.
@@ -49,6 +57,7 @@ import { loadRoles } from '../src/stages.mjs';
 import { readLibrary, postingOf, piecePosting, MIN_TRACK_S } from '../src/music.mjs';
 import { listenTrack } from '../src/listen.mjs';
 import { editCutTimes, beatShare } from '../src/beat.mjs';
+import { assemble, Refusal } from '../src/assemble.mjs';
 
 const USAGE = fs.readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(1)
   .filter((l, i, all) => all.slice(0, i + 1).every((x) => x.startsWith('//')))
@@ -68,7 +77,10 @@ const COMMANDS = {
   next: { flags: ['config'], positional: 1 },
   brief: { flags: ['config', 'role', 'stage'], positional: 1, required: ['role'] },
   listen: { flags: ['out', 'fps', 'bpm', 'edit', 'start', 'expect-drop'], positional: 1 },
+  assemble: { flags: ['config', 'draft', 'edit'], positional: 1 },
 };
+/** Flags that take no value. */
+const SWITCHES = new Set(['draft']);
 const ALL_FLAGS = new Set(Object.values(COMMANDS).flatMap((c) => c.flags));
 
 /** Splits argv into { cmd, flags, rest }; returns { error } on an unknown flag or a flag with no value. */
@@ -81,6 +93,11 @@ export function parseArgv(argv) {
     if (a.startsWith('-')) {
       const m = /^--([a-z][a-z-]*)(?:=(.*))?$/.exec(a);
       if (!m || !ALL_FLAGS.has(m[1])) return { error: `unknown flag ${a.split('=')[0]}` };
+      if (SWITCHES.has(m[1])) {
+        if (m[2] !== undefined) return { error: `flag --${m[1]} takes no value` };
+        flags[m[1]] = true;
+        continue;
+      }
       const val = m[2] !== undefined ? m[2] : argv[i + 1];
       if (val === undefined || (m[2] === undefined && val.startsWith('-'))) return { error: `flag --${m[1]} needs a value` };
       if (m[2] === undefined) i++;
@@ -436,6 +453,43 @@ function listenCmd([file], flags) {
   return code;
 }
 
+const pad = (v, n) => String(v).padStart(n);
+
+async function assembleCmd([piece], flags) {
+  const cfg = readConfig(path.resolve(flags.config || CONFIG_NAME));
+  if (cfg.errors.length) { for (const e of cfg.errors) console.error(`cutroom: ${e}`); return 1; }
+  let r;
+  try {
+    r = await assemble({ cfg, piece, draft: flags.draft === true, editFile: flags.edit });
+  } catch (e) {
+    if (e instanceof Refusal) { console.error(`cutroom assemble: refused, ${e.lines.length} problem${e.lines.length === 1 ? '' : 's'}`); for (const l of e.lines) console.error(`  ${l}`); return 1; }
+    console.error(`cutroom assemble: ${e.message}`);
+    return 1;
+  }
+  const c = r.check;
+  const cutsN = r.cuts.filter((x) => x.at > 0).length;
+  console.log(`cutroom assemble: ${r.piece} ${r.shape} at ${r.fps} fps, ${r.clips.length} clips, ${cutsN} cuts, ${r.length} frames (${r.length_s.toFixed(2)} s)${r.draft ? ', DRAFT' : ''}`);
+  for (const k of r.clips) {
+    const range = k.kind === 'image' ? `still ${k.in}..${k.out}` : `${k.in}..${k.out}${k.rate !== 1 ? ` rate ${k.rate}` : ''} ${k.speed}x`;
+    console.log(`  clip ${pad(k.index, 2)}  T ${pad(k.T, 5)}  ${pad(k.L, 4)} f  ${k.cut.padEnd(9)} ${k.n ? `${pad(k.n, 2)} f` : '    '}  ${String(k.label).slice(0, 26).padEnd(26)} ${range.padEnd(20)} ${k.fit}`);
+  }
+  console.log(`  cuts derived: ${r.cuts.map((x) => `${x.at} ${x.type}${x.frames ? ` ${x.frames}f` : ''}`).join(', ')}`);
+  if (r.text_events) console.log(`  text events: ${r.text_events}, not burned here (the overlay renderer makes them clips with alpha)`);
+  console.log(`  mezzanines ${r.mezzanines.count} (${r.mezzanines.made} made, ${r.mezzanines.reused} reused); overlays ${r.overlays}`);
+  const offs = c.cuts.map((x) => `${x.planned}${x.measured === x.planned ? '' : `->${x.measured}`}`).join(' ');
+  console.log(`  check  cuts: ${c.cuts_on_frame} of ${c.cuts_measured} measured on their planned frame, worst ${c.max_off} frames off (${offs})${c.cuts.length > c.cuts_measured ? `; ${c.cuts.length - c.cuts_measured} too low in contrast to measure` : ''}`);
+  console.log(`         repeated frames: ${c.repeats.count} in ${c.repeats.pairs} moving pairs${c.repeats.count ? ` (${c.repeats.frames.slice(0, 10).join(', ')})` : ''}; frame exact: ${c.exact.frames} of ${c.exact.checked} body frames${c.exact.off.length ? ` (off at ${c.exact.off.slice(0, 10).join(', ')})` : ''}`);
+  console.log(`         length: ${c.length.frames} frames decoded, ${c.length.probed} in the container (${c.length.duration_s} s), sum of clips ${c.length.sum_of_clips}: ${c.length.off === 0 ? 'equal' : `${c.length.off} off`}`);
+  if (c.stamp) console.log(`         stamp: on ${c.stamp.carried} of ${c.stamp.sampled} sampled frames (mean difference ${c.stamp.mean_diff.join(' ')})`);
+  const s = r.seconds;
+  console.log(`  time   render ${s.render.toFixed(1)} s (mezzanines ${s.mezzanines.toFixed(1)}, join ${s.join.toFixed(1)}), check and strip ${s.check.toFixed(1)}, total ${s.total.toFixed(1)} s; load ${r.load.join(' ')} on ${r.cpus} cpus`);
+  console.log(`  procs  ${Object.entries(r.processes).map(([k, v]) => `${k} ${v}`).join(', ')}`);
+  for (const [k, f] of Object.entries(r.files)) if (f) console.log(`  ${k.padEnd(6)} ${short(f)}`);
+  const ok = c.cuts_on_frame === c.cuts_measured && c.repeats.count === 0 && Math.abs(c.length.off) <= 1 && (!c.stamp || c.stamp.carried === c.stamp.sampled);
+  console.log(ok ? 'cutroom assemble: ok' : 'cutroom assemble: the master does not match its edit list');
+  return ok ? 0 : 1;
+}
+
 export async function main(argv) {
   const a = parseArgv(argv);
   if (a.error) { console.error(`cutroom: ${a.error}\n\n${USAGE}`); return 2; }
@@ -453,6 +507,7 @@ export async function main(argv) {
   if (a.cmd === 'next') return nextCmd(a.rest, a.flags);
   if (a.cmd === 'brief') return briefCmd(a.rest, a.flags);
   if (a.cmd === 'listen') return listenCmd(a.rest, a.flags);
+  if (a.cmd === 'assemble') return assembleCmd(a.rest, a.flags);
   return 2;
 }
 

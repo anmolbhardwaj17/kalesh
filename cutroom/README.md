@@ -26,7 +26,9 @@ node bin/cutroom.mjs music [--config <file> | --dir <folder>] [--mood <m>] [--mi
                                                         the music folder: length, loudness, licence and posting per track
 node bin/cutroom.mjs listen <track> [--out <folder>] [--fps <n>] [--bpm <n>] [--edit <file> [--start <s>]] [--expect-drop <s>]
                                                         the beat map and the listen sheet of a track or a finished mix
-node bin/cutroom.mjs demo                               make the demo project's clips and sounds
+node bin/cutroom.mjs assemble <piece> [--draft] [--edit <file>] [--config <file>]
+                                                        the frame-exact conform of a piece's edit list: master, proxy, frame strip
+node bin/cutroom.mjs demo                               make the demo project's clips, stills and sounds
 node bin/cutroom.mjs --help
 ```
 
@@ -74,7 +76,7 @@ Refusals name the field: `shots[2].capture.clip x names no clip`, `sidecar: clip
 
 ## The demo project
 
-`fixtures/demo/` is a footage project made of generated media: six 3 s clips (three 540x960, three 960x540, at 24, 25 and 30 fps, each a distinct colour with clear motion, one with sound), a click track at 96 BPM and three cues (hit, whoosh, riser). `fixtures/demo/make.mjs` (or `cutroom demo`) makes them from ffmpeg test sources; they are gitignored, so no media is committed. Every core test runs on it.
+`fixtures/demo/` is a footage project made of generated media: six 3 s clips (three 540x960, three 960x540, at 24, 25 and 30 fps, each a distinct colour with clear motion, one with sound), four 1600x1200 stills (each its own colour, a grid of squares), an 800x240 title card with alpha, a click track at 96 BPM and three cues (hit, whoosh, riser). Its pieces: `demo01` (the board's example, cut from plates by shot id), `conform10` (ten clips of ten colours, every cut type) and `conform20` (20 s with the overlay track). `fixtures/demo/make.mjs` (or `cutroom demo`) makes them from ffmpeg test sources; they are gitignored, so no media is committed. Every core test runs on it.
 
 ## Formats are rows
 
@@ -166,3 +168,32 @@ How it works: onsets are peaks of a 20-band spectral flux, each moved to the att
 
 `--edit <edit.json>` prints the share of its cuts within one frame of a beat (`--start`: the track time of the edit's frame 0). `--expect-drop <s>` fails (exit 1) when the drop is over 0.5 s from that hand-marked time. In code: `beatShare(cutTimes, beats, { fps })` and `editBeatShare(edit, map, { start_s })` in `src/beat.mjs`.
 
+
+## Assembly: the conform
+
+`cutroom assemble <piece> [--draft]` turns the piece's `edit.json` (or `--edit <file>`) into a master with ffmpeg alone: no browser touches a plate. It refuses before rendering anything that would not be exact, each refusal naming its field.
+
+The edit list (`schemas/edit.schema.json`) has one video track and one overlay track:
+
+- `clips`: in timeline order. `source` is a shot id of the plan (its plate from `<output>/plates/<piece>_<final, or previs for an animatic>_<shape>.json`), a video file or a still image (png, jpg, webp), files relative to the piece folder. `in` and `out` are frames of the plate file (out exclusive); a plate's handles are the frames between its `plate_in` and `plate_out` outside them.
+- `cut` is how the clip comes in. Hard: `cut`, `smash`, `match`. With a length `cut_frames`: `dissolve`, `dip_black`, `dip_white`, `flash`, `whip`. Every transition starts on its cut frame and lasts inside the incoming clip: the incoming clip plays from its own in, the outgoing one runs on under it from its tail handles. So the length of the cut is the sum of its clips, and the cuts are derived from the clips (`deriveCuts`). A first clip with a transition comes in from black (white for `dip_white` and `flash`).
+- `rate`: source frames per timeline frame, default 1 (frame for frame). The playback rate is rate x timeline fps / plate fps: a 25 fps plate on a 30 fps cut plays at 1.2x, every frame fresh. A playback rate under 1 is refused unless the style pack's `style.json` says `"slow_playback": true` (a slower shot is rendered slower at the source).
+- `fit`: `fill` (cover and crop at `focus`, the default) or `fit` (whole, black bars).
+- A still needs its `move`: the view at the start and end (`x`, `y` as shares of the image, `zoom` 1 = the frame just covers it), an `ease` and optionally the whole move's `frames`. A view off the image is refused.
+- `overlays`: clips with alpha (a png, or a video with alpha) on timeline frames `at` to `out`, centred. `text` events are not burned here: the overlay renderer makes them clips.
+
+How it renders: each clip becomes a lossless mezzanine (H.264 qp 0) of its frames plus the tail the next transition needs, at the cut's size and rate, cached in `<output>/cuts/mezz/` by a hash of the source and the recipe. One ffmpeg graph then cuts each clip's body and transition, blends transitions through a per-frame mask (`weight`, `maskExpr`), concatenates, lays the overlay track and the DRAFT stamp (`--draft`, drawn by `src/raster.mjs`), and writes the master (H.264 crf 12) and a half-size proxy.
+
+It writes to `<output>/cuts/<piece>/`: `<piece>_<shape>[_draft].mp4`, `_proxy.mp4`, `.strip.png`, `.graph.txt` (the filter graph) and `.conform.json` (the plan, the measures, the seconds, the load, the processes started).
+
+Then it measures the master (`src/conform_check.mjs`), leaving out the stamp and overlay boxes:
+
+- each cut: the first frame whose mean colour leaves the outgoing clip run on, against its planned frame;
+- repeated frames: two master frames alike where their mezzanine frames differ (still moments are not judged);
+- frame exactness: each body frame matches its own mezzanine frame better than its neighbours;
+- the length: decoded frames and the container count against the sum of the clips;
+- the stamp: its box on 10 frames spread over a draft.
+
+The frame strip (`stripSheet`, 1560 px wide) has one row per clip: a frame every fps/10 frames, the first frame after each cut in red and the last before it in yellow, each with its timeline frame number. Agents read it instead of watching.
+
+Exit 0 when the master matches its edit list, 1 on a refusal or a failed measure, 2 on a wrong flag.

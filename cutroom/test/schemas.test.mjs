@@ -57,7 +57,7 @@ describe('the eight schemas', () => {
 
   it('edit: refuses typed cuts and derives them from the clips', () => {
     const e = good('edit');
-    expect(deriveCuts(e)).toEqual([{ at: 120, type: 'smash', frames: 0, from: 0, to: 1 }]);
+    expect(deriveCuts(e)).toEqual([{ at: 78, type: 'smash', frames: 0, from: 0, to: 1 }]);
     e.cuts = [{ at: 120 }];
     const r = validate('edit', e);
     expect(paths(r)).toEqual(['cuts']);
@@ -65,12 +65,12 @@ describe('the eight schemas', () => {
     const dip = good('edit');
     dip.clips[0].cut = 'dip_black';
     dip.clips[0].cut_frames = 6;
-    expect(deriveCuts(dip).map((c) => [c.at, c.type, c.frames, c.from])).toEqual([[0, 'dip_black', 6, -1], [120, 'smash', 0, 0]]);
+    expect(deriveCuts(dip).map((c) => [c.at, c.type, c.frames, c.from])).toEqual([[0, 'dip_black', 6, -1], [78, 'smash', 0, 0]]);
   });
 
   it('applies the rules a schema cannot say', () => {
     const e = good('edit');
-    e.clips[0].out = 12;
+    e.clips[0].out = 6;
     e.text[0].out = 999;
     expect(paths(validate('edit', e))).toEqual(['clips[0].out', 'text[0].out']);
     const p = good('plan');
