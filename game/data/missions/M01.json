@@ -1,6 +1,6 @@
 {
   "id": "M01",
-  "_note": "P2-1076 (GAMEPLAY_TRACK.md GP-13): Train at 6:10, the first mission, beat by beat from harness/data/milestones.json M01. Block centre metres (x east, z south; world = block + the frame offset); places and lines from tools/fixtures/gen_m01_routes.mjs (harness/data/fixtures/route_m01.json). 1. The stand elder (Chacha) gives it by talk at the auto stand on the golden street (pin pd01_auto_stand). 2. The family waits on the east kerb of Netaji Subhash Marg 120 m south of the stand (block PD-01). 3. New Delhi station before 6:10: one timed drop_off to the Ajmeri Gate forecourt (block ST-01), the Kagazi Bazaar gali (about 2.7 km, the GPS route) or the main roads round the gali (about 5.3 km); a rolling checkpoint every 60 s of the drive. 4. The family get off at the forecourt. 5. The nervous man waves 45 m on, rides to Pahadi Market on Janpath (block CP-05) and gets out in a hurry. 6. The bag under the seat (flag m01_bag), then the pass card: fare money, time against the best, the hook. Fails: the timer (fail_m01_late), the auto wrecked, the family thrown out.",
+  "_note": "P2-1076 (GAMEPLAY_TRACK.md GP-13): Train at 6:10, the first mission, beat by beat from harness/data/milestones.json M01. Block centre metres (x east, z south; world = block + the frame offset); places and lines from tools/fixtures/gen_m01_routes.mjs (harness/data/fixtures/route_m01.json). 1. The stand elder (Chacha) gives it by talk at the auto stand on the golden street (pin pd01_auto_stand). 2. The family waits on the east kerb of Netaji Subhash Marg 120 m south of the stand (block PD-01). 3. New Delhi station before 6:10: one timed drop_off to the Ajmeri Gate forecourt (block ST-01), the Kagazi Bazaar gali (about 2.7 km, the GPS route) or the main roads round the gali (about 5.3 km); a rolling checkpoint every 60 s of the drive. 4. The family get off at the forecourt. 5. The nervous man waves 45 m on, rides to Pahadi Market on Janpath (block CP-05) and gets out in a hurry (P2-1149: the drop and its marker are on the kerb lane, s4215.3, so he steps off onto the footpath). 6. The bag under the seat (flag m01_bag), then the pass card: fare money, time against the best, the hook. Fails: the timer (fail_m01_late), the auto wrecked, the family thrown out.",
   "lead": "driver",
   "name": "mission_m01",
   "hook": "hook_m01",
@@ -12,7 +12,7 @@
     {"id": "family", "kind": "passengers", "group": "family", "at": {"block": "centre", "x": 706.6, "z": -4530.0, "h": 270},
      "drop": {"block": "centre", "x": -561.8, "z": -3666.0}},
     {"id": "nervous_man", "kind": "passengers", "group": "nervous", "at": {"block": "centre", "x": -559.2, "z": -3621.1, "h": 270},
-     "drop": {"block": "centre", "x": -974.3, "z": -1649.8}}
+     "drop": {"block": "centre", "x": -974.0, "z": -1650.0}}
   ],
   "objectives": [
     {"id": "pickup", "kind": "board", "actor": "family", "goal": "goal_m01_pickup", "marker": {"block": "centre", "x": 706.6, "z": -4530.0, "r": 6},
@@ -28,7 +28,7 @@
     {"id": "hail2", "kind": "board", "actor": "nervous_man", "goal": "goal_m01_hail2", "marker": {"block": "centre", "x": -559.2, "z": -3621.1, "r": 6},
      "expected_s": 30, "say": {"set": "M01", "ids": ["m01_250", "m01_260", "m01_270", "m01_280", "m01_290"]},
      "fails": [{"when": "vehicle_wrecked", "reason": "fail_m01_wrecked"}]},
-    {"id": "pahadi", "kind": "drop_off", "actor": "nervous_man", "goal": "goal_m01_pahadi", "marker": {"block": "centre", "x": -977.3, "z": -1649.9, "r": 10},
+    {"id": "pahadi", "kind": "drop_off", "actor": "nervous_man", "goal": "goal_m01_pahadi", "marker": {"block": "centre", "x": -974.0, "z": -1650.0, "r": 10},
      "mode": "vehicle", "checkpoint_every_s": 60, "expected_s": 300,
      "say": {"set": "M01", "ids": ["m01_300", "m01_310", "m01_320", "m01_330", "m01_340", "m01_350", "m01_360", "m01_370", "m01_380", "m01_390",
        "m01_400", "m01_410", "m01_420", "m01_430", "m01_440", "m01_450"]},

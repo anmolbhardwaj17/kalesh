@@ -44,7 +44,10 @@ static func toward(lanes: RefCounted, from: Vector3, to: Vector3, mode: String, 
 		var p: Dictionary = lanes.piece(id)
 		var pts: PackedVector3Array = p.get("pts", PackedVector3Array())
 		if str(p.get("kind", "")) == "lane" and pts.size() >= 2:
-			for q: Vector3 in [pts[0], pts[pts.size() - 1]]:
+			# P2-1149: of the start piece only its end counts (in a vehicle): its start lies behind the player, and an
+			# interim route to it ran back down the piece the wrong way (M02 at the CP stand: 50 m south, behind the auto)
+			var ends := [pts[pts.size() - 1]] if head == 1 and not both else [pts[0], pts[pts.size() - 1]]
+			for q: Vector3 in ends:
 				var d := Vector2(q.x, q.z).distance_to(to2)
 				if d < float(out.bestM):
 					out.bestM = d

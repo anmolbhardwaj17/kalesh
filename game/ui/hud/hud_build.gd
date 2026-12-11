@@ -4,6 +4,7 @@
 extends RefCounted
 
 const Minimap := preload("res://ui/hud/minimap.gd")
+const WorldPin := preload("res://ui/hud/world_pin.gd")
 const Text := preload("res://ui/hud/hud_text.gd")
 const INK := Color(0.95, 0.95, 0.92)
 const DIM := Color(0.78, 0.78, 0.75)
@@ -34,6 +35,11 @@ static func build(h: CanvasLayer) -> void:
 	h._dots.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	h._dots.set_anchors_preset(Control.PRESET_FULL_RECT)
 	h._root.add_child(h._dots)
+	# the world objective pin over the mission marker, under every text group (P2-1149, world_pin.gd)
+	h.pin = WorldPin.new()
+	h.pin.name = "WorldPin"
+	h.pin.hud = h
+	h._root.add_child(h.pin)
 	h._map_slot = Control.new()
 	h._map_slot.name = "MinimapSlot"
 	h._map_slot.mouse_filter = Control.MOUSE_FILTER_IGNORE

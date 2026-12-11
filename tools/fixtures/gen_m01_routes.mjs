@@ -28,7 +28,10 @@ let OFF = [621.6, 467.2];
 export const PLACES = {
   hail: { piece: 's3815.2:1', block: [705, -4530], what: 'the family, east kerb of Netaji Subhash Marg south of the stand (PD-01)' },
   drop: { piece: 's4956.2:0', block: [-565, -3672], what: 'the Ajmeri Gate forecourt of New Delhi station (ST-01)' },
-  pahadi: { piece: 's4215.4:0', block: [-980, -1650], what: 'Pahadi Market on Janpath (CP-05)' },
+  // P2-1149 (R-143): the kerb lane of Janpath southbound (s4215.3, 3.46 m wide, its centre about 1.95 m from the east
+  // kerb face; s4215.2 is a 1.94 m strip half on the kerb), not the middle lane .4: the auto stops by the kerb and the
+  // nervous man steps off onto the footpath
+  pahadi: { piece: 's4215.3:0', block: [-974, -1650], what: 'Pahadi Market on Janpath (CP-05)' },
 };
 /** The middle piece of the Kagazi Bazaar gali the gali line runs through (Chawri Bazar, final_network w264592551). */
 export const GALI_PIECE = 's2756.3:0';
@@ -189,6 +192,41 @@ export function kerbOf(lp) {
   return [lp.p[0] + lp.dir[1] * KERB_M, lp.p[1], lp.p[2] - lp.dir[0] * KERB_M];
 }
 
+/**
+ * The kerb line beside a lane point (P2-1149): the face of the baked kerb mesh nearest to the left of the lane (left of
+ * travel), from the tile of the composite city that holds the point. {offM: lane centre to the kerb face (m), at: world
+ * [x, z] of the face across from the lane point, left: the unit normal from the road toward the kerb}, or null when no
+ * kerb stands within 8 m to the left (kerb vertices within 3 m along the road, at road level: the face's foot).
+ */
+export function kerbLine(WORLD, index, lp) {
+  const left = [lp.dir[1], -lp.dir[0]];
+  let best = null;
+  for (const rec of index.tiles) {
+    const o = rec.origin;
+    if (!o || lp.p[0] < o[0] - 1 || lp.p[0] > o[0] + 251 || lp.p[2] < o[2] - 1 || lp.p[2] > o[2] + 251) continue;
+    const buf = fs.readFileSync(path.join(WORLD, rec.file));
+    const hl = buf.readUInt32LE(8);
+    const h = JSON.parse(buf.subarray(12, 12 + hl).toString('latin1'));
+    const m = (h.meshes || []).find((q) => q.name === 'kerb');
+    if (!m) continue;
+    const base = 12 + hl + m.pos;
+    for (let i = 0; i < m.vertices; i++) {
+      const a = base + i * 12;
+      const x = h.origin[0] + buf.readFloatLE(a);
+      const y = h.origin[1] + buf.readFloatLE(a + 4);
+      const z = h.origin[2] + buf.readFloatLE(a + 8);
+      const dx = x - lp.p[0];
+      const dz = z - lp.p[2];
+      const along = dx * lp.dir[0] + dz * lp.dir[1];
+      const side = dx * left[0] + dz * left[1];
+      if (Math.abs(along) > 3 || side <= 0 || side > 8 || y > lp.p[1] + 0.08) continue;
+      if (!best || side < best.offM) best = { offM: side };
+    }
+  }
+  if (!best) return null;
+  return { offM: r3(best.offM), at: [r3(lp.p[0] + left[0] * best.offM), r3(lp.p[2] + left[1] * best.offM)], left: left.map(r3) };
+}
+
 const headingDeg = (dir) => Math.round(((Math.atan2(dir[0], -dir[1]) * 180) / Math.PI + 360) % 360);
 
 export function build(WORLD = path.join(ROOT, 'game', 'world')) {
@@ -215,7 +253,7 @@ export function build(WORLD = path.join(ROOT, 'game', 'world')) {
     hail: { ...place(hail, PLACES.hail.what), piece: PLACES.hail.piece },
     drop: { ...place(drop, PLACES.drop.what), piece: PLACES.drop.piece },
     hail2: { ...place({ p: h2.p, dir: h2.dir }, 'the nervous man, 45 m on from the drop along leg 3') },
-    pahadi: { ...place(pahadi, PLACES.pahadi.what), piece: PLACES.pahadi.piece },
+    pahadi: { ...place(pahadi, PLACES.pahadi.what), piece: PLACES.pahadi.piece, kerbLine: kerbLine(WORLD, index, pahadi) },
   };
   return {
     _doc: 'M01 Train at 6:10 (P2-1076, tools/fixtures/gen_m01_routes.mjs): places (block centre metres; lane: world metres on the lane, kerb: block metres of the hail point beside it) and drive lines (world metres [x, y, z] on lane pieces an auto may use) on the composite city lane graph. gali: leg 2 through the Kagazi Bazaar gali; main: leg 2 held off the gali block; leg3: the nervous man to Pahadi Market. expectedS at 8 m/s.',

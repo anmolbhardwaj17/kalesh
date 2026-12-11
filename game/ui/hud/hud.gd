@@ -86,6 +86,8 @@ var _peek_held := false
 var _minimise_held := false
 ## The compass strip top centre (compass.gd, P2-1101); the wanted group and the weapon card top right (P2-1122, P2-1123).
 var compass: Control
+## The world objective pin over the mission marker (world_pin.gd, P2-1149).
+var pin: Control
 var wanted: Wanted
 var weapon: Weapon
 

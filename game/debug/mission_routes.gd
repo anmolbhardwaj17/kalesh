@@ -3,6 +3,9 @@
 ##   mission('start', id)   starts game/data/missions/<id>.json (a player taking the mission from its giver)
 ##   mission('state')       the Missions autoload's info() (the same as state().mission)
 ##   mission('retry' | 'restart' | 'skip' | 'quit')   the fail card's and the pause panel's choices
+##   mission('frame', n)    the framing read (P2-1149, mission_frame.gd): the screen boxes of the player's vehicle, every
+##                          actor in the frame, the nearest n (default 2) ribbon chevrons and the marker, which bodies
+##                          cover each, and the HUD's world pin; read only
 ## The HUD's string commands (P2-1067; hud(true|false) stays in debug_server.gd):
 ##   hud('info')            every element of the grey HUD (game/ui/hud/hud.gd info())
 ##   hud('demo', opts)      feeds the HUD as mission events and a balance change would, display only
@@ -38,6 +41,7 @@ extends Node
 const HudStyle := preload("res://ui/hud/hud_style.gd")
 const HudStyleSheet := preload("res://debug/hud_style_sheet.gd")
 const Info := preload("res://ui/hud/hud_info.gd")
+const MissionFrame := preload("res://debug/mission_frame.gd")
 
 
 func hook(method: String, a: Array) -> Dictionary:
@@ -57,12 +61,14 @@ func hook(method: String, a: Array) -> Dictionary:
 			if not r.ok:
 				return {"ok": false, "error": "%s %s" % [r.error, r.get("errors", "")]}
 			return {"ok": true, "result": r.mission}
+		"frame":
+			return {"ok": true, "result": MissionFrame.report(get_tree(), int(a[1]) if a.size() > 1 and (a[1] is int or a[1] is float) else 2)}
 		"retry", "restart", "skip", "quit":
 			var done: bool = runner.call(cmd)
 			if not done:
 				return {"ok": false, "error": "mission('%s'): not possible now (%s)" % [cmd, runner.info()]}
 			return {"ok": true, "result": runner.info()}
-	return {"ok": false, "error": "mission(cmd): cmd is start, state, retry, restart, skip or quit (got '%s')" % cmd}
+	return {"ok": false, "error": "mission(cmd): cmd is start, state, frame, retry, restart, skip or quit (got '%s')" % cmd}
 
 
 func _hud(a: Array) -> Dictionary:
