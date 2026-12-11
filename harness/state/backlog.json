@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-11T15:03:48.488Z",
+  "updated": "2026-12-11T15:03:52.392Z",
   "phases": [
     {
       "id": "P0",
@@ -21632,7 +21632,7 @@
     },
     {
       "id": "P2-499",
-      "phase": "P2X",
+      "phase": "P2",
       "title": "Critic: the packet, the agent file and its exam on real cuts",
       "desc": "Film lane task (lane reel, worktree .worktrees/reel). Parked in P2X until the owner OKs harness/design/VIDEO_ENGINE_PLAN.md; read that plan first, section 'The bar, and the checks'. Replan RP-199 (this ticket was rewritten; its id is kept because rule rows of harness/data/rules.json or later tickets point at it). Pillar: 2 Filmi, never cheap (one film toolset for marketing pieces, cutscene previs and mission intros). cutroom/agents/critic.md (model opus), synced to .claude/agents/cutroom-critic.md: a separate agent that never sees the plan, the edit file or any maker notes, and never passes a piece because the makers tried. cutroom/src/packet.mjs builds what it sees: the frame strip (10 fps per shot plus a frame each side of every cut), the timeline view (waveform, beat grid, cuts, text events and sound cues on one time axis, so rhythm is visible), the listen sheet of the final mix, the preflight numbers, the brief, the format row, the house never list, and 3 references of the same format from the reference board. It answers the nine points of the plan section \"What makes a piece land\" (music first, hook, one idea, contrast, camera craft, life, sound, finish, the end) with a time or frame on every fault, then pass or fail, in critic.json. Its notes go to the showrunner, who writes the fix list. Exam: the four rejected cuts of harness/film/calibration/ must fail for the owner reasons before its verdict counts; the exam is saved with the sha256 of its inputs and rerun when critic.md changes. Files: the film lane edits only cutroom/, harness/film/, game/cine, game/data/cine, game/debug/reel_*.gd and the crew agent files; shared files (project.godot, scenarios.json, GAME_HOOKS.md, ARCHITECTURE.md, READ_MAP.md, package.json, the merge check area list) take small appends only; it never edits game/world, game/render, game/ai, game/vehicles, game/missions, game/ui or game/core/save.gd.",
       "accept": [
