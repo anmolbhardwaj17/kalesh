@@ -28,6 +28,8 @@ node bin/cutroom.mjs listen <track> [--out <folder>] [--fps <n>] [--bpm <n>] [--
                                                         the beat map and the listen sheet of a track or a finished mix
 node bin/cutroom.mjs assemble <piece> [--draft] [--edit <file>] [--config <file>]
                                                         the frame-exact conform of a piece's edit list: master, proxy, frame strip
+node bin/cutroom.mjs mix <piece> [--sound <file>] [--edit <file>] [--config <file>]
+                                                        the sound mix of a piece's cue sheet: master, report, timeline view
 node bin/cutroom.mjs demo                               make the demo project's clips, stills and sounds
 node bin/cutroom.mjs --help
 ```
@@ -197,3 +199,21 @@ Then it measures the master (`src/conform_check.mjs`), leaving out the stamp and
 The frame strip (`stripSheet`, 1560 px wide) has one row per clip: a frame every fps/10 frames, the first frame after each cut in red and the last before it in yellow, each with its timeline frame number. Agents read it instead of watching.
 
 Exit 0 when the master matches its edit list, 1 on a refusal or a failed measure, 2 on a wrong flag.
+
+## The sound mix
+
+`cutroom mix <piece>` renders the piece's cue sheet `sound.json` (or `--sound <file>`, schema `schemas/sound.schema.json`) on the timeline of its `edit.json` (or `--edit`). Frames are at the edit's rate; the sheet must be at the same rate.
+
+- A cue: `id`, `kind` (music, bed, stem, hit, whoosh, riser, silence, sfx, voice), `source`, `at` (the picture frame it belongs to), `frames`, `gain_db`, `fade_in`, `fade_out` (frames) and `source_in` (the source frame heard at `at`).
+- `source` resolves, in order: a file relative to the piece folder; an id of the style pack's sound map `<style>/sounds.json` (`{ "sounds": { "hit_low": "../audio/hit.wav" } }`, files relative to the style folder); for music, a track id of the music folder; for a stem, a shot id of the piece's final plates (the plate's `stem` file, else the plate's own sound). A stem of a shot in the edit takes that clip's in frame when `source_in` is not given. A cue with no file plays nothing and is listed.
+- `lead`: `J` starts the audio `lead_frames` (default half a second) before `at`, the source that much earlier so sync holds at the cut; `L` carries it `lead_frames` past `at + frames`.
+- Music: `from_beat` (the beat of the track's beat map heard at `at`) or `drop_at` (the frame where the beat map's drop lands), and `edits`: `[{ at_beat, to_beat }]` in play order, a jump on the grid with a 10 ms crossfade. The beat map is `<track>.beats.json` beside it (`cutroom listen`), else made in memory.
+- `duck` on a hit: `{ bed_db, music_db, release }`. The bed and the music reach that depth 2 frames before the hit, hold through its frames and let go over `release` frames (default 6).
+- A `silence` mutes the music, the bed and the stems for its frames (5 ms ramps outside it). Spot cues still play.
+- A bed loops its source when the cue is longer.
+
+How it renders: each source is decoded at 48 kHz stereo over the span it plays, placed sample exact, given its envelope (`src/sound.mjs`) and summed. The master pass (ffmpeg) sets the gain to the format row's loudness (`audio.loudness_lufs`; the sheet's `loudness_lufs` must equal it) and limits at 0.5 dB under the row's true peak with a limiter running at 192 kHz (delay compensated), then measures with ebur128 and corrects the gain once more when over 0.3 LU off.
+
+Then it measures the master: each cue's own source found in it by normalised cross-correlation within 0.25 s of its planned start (onset against plan, within 1 frame), each J or L lead, each stem's level against its source and against the music in its window, and each duck's depth (RMS against the source before the attack and under the hit). It writes to `<output>/cuts/<piece>/`: `<piece>.mix.wav` (24-bit), `<piece>.mix.json` (the report) and `<piece>.timeline.png` (`src/timeline.mjs`, 1560 px: the master's waveform with the beat grid, the beats, the cuts, the text events, one lane per cue with its planned and measured start, ducks and the silence shaded). When the assembled cut is there, it muxes the mix into `<piece>_<shape>[_draft]_mix.mp4` (AAC) and measures that too.
+
+Exit 0 when every onset, level, duck and loudness number is inside its limit, 1 on a refusal or a failed measure, 2 on a wrong flag.

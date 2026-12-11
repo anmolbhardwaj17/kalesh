@@ -89,6 +89,9 @@ const RULES = {
       if (c.kind === 'silence' && c.source !== undefined) errors.push({ path: `cues[${i}].source`, message: 'a silence has no source' });
       if (c.kind !== 'silence' && c.source === undefined) errors.push({ path: `cues[${i}].source`, message: `is required for a ${c.kind}` });
       if (c.lead_frames !== undefined && c.lead === undefined) errors.push({ path: `cues[${i}].lead`, message: 'is required when lead_frames is set' });
+      for (const k of ['from_beat', 'drop_at', 'edits']) if (c[k] !== undefined && c.kind !== 'music') errors.push({ path: `cues[${i}].${k}`, message: `is for the music only, not a ${c.kind}` });
+      if (c.from_beat !== undefined && c.drop_at !== undefined) errors.push({ path: `cues[${i}].drop_at`, message: 'give from_beat or drop_at, not both' });
+      if (c.duck !== undefined && ['music', 'bed', 'silence'].includes(c.kind)) errors.push({ path: `cues[${i}].duck`, message: `a ${c.kind} cannot duck the bed and the music (mark a hit)` });
     });
     return errors;
   },
