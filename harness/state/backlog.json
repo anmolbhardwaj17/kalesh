@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-11T11:32:57.246Z",
+  "updated": "2026-12-11T11:33:00.720Z",
   "phases": [
     {
       "id": "P0",
@@ -14417,9 +14417,11 @@
       "agent": "builder",
       "priority": 3,
       "kind": "feature",
-      "status": "todo",
+      "status": "skipped",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "skipped: split into gameplay lane tasks: P2-1166 wanted in play, P2-1167 search area on the minimap, P2-1168 foot police, P2-1170 busted and wasted, P2-1182 witness call, P2-1185 traffic crimes; crowd fear and witnesses in the world lane P2-1176 (planner REPLAN 2026-12-11)"
+      ],
       "created": "2026-11-19T22:45:37.234Z",
       "model": "opus",
       "type": "system",
