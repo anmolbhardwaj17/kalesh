@@ -37,6 +37,12 @@
       }
     }
   },
+  "canvasDrawCalls": {
+    "_doc": "HUD canvas draw calls, judged apart from the 3D calls (planner REPLAN of P2-1186, decisions.md 2026-12-11 'perf_baseline judges 3D and HUD draw calls apart'). Every scene kind. From P2-1189 the perf hook reports drawCalls3d (visible plus shadow) and canvasDrawCalls; drawCalls3d is judged against the scene kind's drawCalls line (unchanged) and canvasDrawCalls against this block. Until P2-1189 lands the total is still judged against the drawCalls line. Sizing: the peak GTA-style HUD (minimap with blips and route, compass, wanted stars and chips, weapon and ammo, cash, objective, prompt ring, a two-line caption, a three-line hint stack, the speed readout) is about 18 labels and 50 icon and minimap calls; at the stacked-outline halo of 9 calls a label (P2-1186 prototype) that is about 210 at the very peak and 139 at perf_baseline's boot view. warn 150 asks for a look when a normal view passes the measured boot view; fail 250 is about 1.2x the peak. Render CPU measured 1.2 ms at 1,609 draw calls (systems.cpuMs.render), about 0.75 us a call, so 250 canvas calls cost about 0.2 ms CPU at most.",
+    "warn": 150,
+    "fail": 250,
+    "measured": "perf_baseline boot view, 2026-12-11 (P2-1186 attempt 1): 277 with the 12-layer stacked shadow halo (24 calls a label; the 3 boot hint rows 201 of them), 139 with the stacked-outline prototype; 0 on 2026-12-08 before the HUD."
+  },
   "measured": {
     "style": "stylised_b",
     "at": "2026-11-11",

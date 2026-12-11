@@ -4018,3 +4018,91 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-11 19:41 mentor message mmxj2d28o handled (triage answer): Yes, placeholders. The mission cards were kept grey on purpose while the HUD got its final look. Logged as refine row R-280 for the GTA VI style.
 - 2026-12-11 19:44 replan RP-199 from note mmxj2gu8e: open
 - 2026-12-11 19:44 mentor message mmxj2gu8e handled (triage direction): On it. A Fable run now reviews the whole reel plan (22 tickets, REELS.md, the engine built so far), adds proper film roles and good shot, edit and grade skills, and rewrites the plan. The reel lane starts in parallel only after you see that plan.
+- 2026-12-11 19:45 [P2-1186] added: Window red: perf_baseline draw calls 1273 over the 1000 budget (type fix)
+- 2026-12-11 19:45 [P2-1187] added: Window red: the Godot test suite runs past its 420 s limit (type tooling)
+- 2026-12-11 19:45 [P2-1186] start (attempt 1): Window red: perf_baseline draw calls 1273 over the 1000 budget
+- 2026-12-11 19:45 [P2-1160] start (attempt 1): Combat moves on humanoid bodies: a full body action slot playing the Mixamo combat clips at their contact frames
+- 2026-12-11 19:47 replan RP-200 from note mmxj2lrac: applied: RP-199 widened in flight: the Fable planner was told to plan a general video engine with formats as presets
+- 2026-12-11 19:47 mentor message mmxj2lrac handled (triage direction): Sent to the Fable run now: it plans one video engine for every format (reels, trailers, teasers, showcases, dev logs, stills, longer cuts), with each format as a preset on the same crew and pipeline.
+- 2026-12-11 19:53 replan RP-201 from note mmxj2tjzo: applied: RP-199 widened in flight: the engine is planned as a reusable package with a per-project adapter
+- 2026-12-11 19:53 mentor message mmxj2tjzo handled (triage direction): Sent to the Fable run: the video engine is planned as a standalone package (agents, skills, format presets, schemas, checks, render tools) with Kalesh as the first client through a small adapter, so any other project can plug in its own.
+- 2026-12-11 20:16 [P2-1186] failed attempt 1: Bisect done: 3D stays 993 calls at every commit; the whole rise 996 to 1273 is HUD canvas calls from the 12-layer stacked text shadow (P2-1142 hud contrast, P2-1124/1125 text groups), 24 calls per label. Outline halo prototype cut HUD 277 to 139 but total 1135. Fix spans the gameplay lane (hud_style.gd set_edge plus 4 HUD tests) and the world lane (merged shadow-only mesh per tile for ground_roads and Plots_static, about -150 est.), plus a budget call on a separate HUD canvas budget. Needs a planner split.
+- 2026-12-11 20:17 [P2-1187] start (attempt 1): Window red: the Godot test suite runs past its 420 s limit
+- 2026-12-11 20:18 added 24 tasks: P2X-001, P2X-002, P2X-003, P2X-004, P2X-005, P2X-006, P2X-007, P2X-008, P2X-009, P2X-010, P2X-011, P2X-012, P2X-013, P2X-014, P2X-015, P2X-016, P2X-017, P2X-018, P2X-019, P2X-020, P2X-021, P2X-022, P2X-023, P2X-024
+- 2026-12-11 20:18 [P2-491] edited: title, desc, accept
+- 2026-12-11 20:18 [P2-491] edited: type tooling (+3 lines)
+- 2026-12-11 20:18 [P2-492] edited: title, desc, accept
+- 2026-12-11 20:18 [P2-492] edited: type tooling (+3 lines)
+- 2026-12-11 20:19 [P2-493] edited: title, desc, accept
+- 2026-12-11 20:19 [P2-493] edited: type tooling (+2 lines)
+- 2026-12-11 20:19 [P2-494] edited: title, desc, accept
+- 2026-12-11 20:19 [P2-494] edited: type tooling (+3 lines)
+- 2026-12-11 20:19 [P2-496] edited: title, desc, accept
+- 2026-12-11 20:19 [P2-496] edited: type tooling (+2 lines)
+- 2026-12-11 20:19 [P2-497] edited: title, desc, accept
+- 2026-12-11 20:19 [P2-497] edited: type tooling (+3 lines)
+- 2026-12-11 20:19 [P2-498] edited: title, desc, accept
+- 2026-12-11 20:19 [P2-498] edited: type tooling (+3 lines)
+- 2026-12-11 20:19 [P2-499] edited: title, desc, accept
+- 2026-12-11 20:19 [P2-499] edited: type tooling (+3 lines)
+- 2026-12-11 20:19 [P2-500] edited: title, desc, accept
+- 2026-12-11 20:19 [P2-500] edited: type tooling (+2 lines)
+- 2026-12-11 20:19 [P2-502] edited: title, desc, accept
+- 2026-12-11 20:19 [P2-502] edited: type tooling (+2 lines)
+- 2026-12-11 20:20 [P2-503] edited: title, desc, accept
+- 2026-12-11 20:20 [P2-503] edited: type system (+3 lines)
+- 2026-12-11 20:20 [P2-504] edited: title, desc, accept
+- 2026-12-11 20:20 [P2-504] edited: type system (+2 lines)
+- 2026-12-11 20:20 [P2-507] edited: title, desc, accept
+- 2026-12-11 20:20 [P2-507] edited: type tooling (+2 lines)
+- 2026-12-11 20:20 [P2-491] deps now: P2-488, P2X-007, P2X-008, P2-494
+- 2026-12-11 20:20 [P2-492] deps now: P2X-008
+- 2026-12-11 20:20 added 3 tasks: P2-1188, P2-1189, P2-1190
+- 2026-12-11 20:20 [P2-493] deps now: P2-488, P2X-001, P2X-005
+- 2026-12-11 20:20 [P2-494] deps now: P2-490, P2-493, P2X-006
+- 2026-12-11 20:20 [P2-1188] tagged: lane gameplay, look false
+- 2026-12-11 20:20 [P2-497] deps now: P2X-014, P2X-004
+- 2026-12-11 20:20 [P2-499] deps now: P2-496, P2-498, P2X-013
+- 2026-12-11 20:20 [P2-1189] tagged: lane world, look false
+- 2026-12-11 20:20 [P2-500] deps now: P2-499, P2-491
+- 2026-12-11 20:20 [P2-502] deps now: P2-489, P2-497, P2X-009
+- 2026-12-11 20:21 [P2-1190] tagged: lane world, look false
+- 2026-12-11 20:21 [P2-503] deps now: P2-488, P2X-007, P2X-009
+- 2026-12-11 20:21 order set: P2-1160, P2-1188, P2-1159, P2-1161, P2-1162, P2-1163, P2-1164, P2-1165, P2-1166, P2-1167, P2-1168, P2-1169, P2-1170, P2-1171, P2-1172, P2-1173, P2-1174, P2-1178, P2-1179
+- 2026-12-11 20:21 [P2-504] deps now: P2-489, P2X-009
+- 2026-12-11 20:21 [P2-507] deps now: P2X-015
+- 2026-12-11 20:21 [P2-495] skipped: Replaced by P2X-014 (replan RP-199): pieces are made by the crew through the producer loop, not by a builder; same idea, satellite to street in one move
+- 2026-12-11 20:21 order set: P2-1190, P2-1189
+- 2026-12-11 20:21 [P2-501] skipped: Replaced by P2X-015 (replan RP-199): the fix round and release of piece 1 run through the producer loop
+- 2026-12-11 20:21 [P2-505] skipped: Replaced by P2X-022 (replan RP-199): the third piece is a wide teaser beat with the auto and the M02 chase; follow mode stays in P2-504
+- 2026-12-11 20:21 [P2-506] skipped: Replaced by P2X-016 (replan RP-199): the build story, one street through its history, on old-build plates
+- 2026-12-11 20:21 [P2X-001] tagged: lane reel, look auto
+- 2026-12-11 20:21 [P2X-002] tagged: lane reel, look auto
+- 2026-12-11 20:21 [P2X-003] tagged: lane reel, look auto
+- 2026-12-11 20:21 [P2X-004] tagged: lane reel, look auto
+- 2026-12-11 20:21 [P2X-005] tagged: lane reel, look auto
+- 2026-12-11 20:21 [P2X-006] tagged: lane reel, look auto
+- 2026-12-11 20:22 [P2X-007] tagged: lane reel, look auto
+- 2026-12-11 20:22 [P2-1186] skipped: split into P2-1188 (gameplay: HUD halo as stacked outlines), P2-1189 (world: perf hook and budget judge split 3D and HUD canvas calls) and P2-1190 (world: tile shadow casters); budget call in decisions.md 2026-12-11 'perf_baseline judges 3D and HUD draw calls apart'
+- 2026-12-11 20:22 [P2X-008] tagged: lane reel, look auto
+- 2026-12-11 20:22 [P2X-009] tagged: lane reel, look auto
+- 2026-12-11 20:22 [P2X-010] tagged: lane reel, look auto
+- 2026-12-11 20:22 [P2X-011] tagged: lane reel, look auto
+- 2026-12-11 20:22 [P2X-012] tagged: lane reel, look auto
+- 2026-12-11 20:22 [P2X-013] tagged: lane reel, look auto
+- 2026-12-11 20:22 [P2X-014] tagged: lane reel, look auto
+- 2026-12-11 20:22 [P2X-015] tagged: lane reel, look auto
+- 2026-12-11 20:22 [P2X-016] tagged: lane reel, look auto
+- 2026-12-11 20:22 [P2X-017] tagged: lane reel, look auto
+- 2026-12-11 20:22 [P2X-018] tagged: lane reel, look auto
+- 2026-12-11 20:22 [P2X-019] tagged: lane reel, look auto
+- 2026-12-11 20:22 [P2X-020] tagged: lane reel, look auto
+- 2026-12-11 20:23 [P2X-021] tagged: lane reel, look auto
+- 2026-12-11 20:23 [P2X-022] tagged: lane reel, look auto
+- 2026-12-11 20:23 [P2X-023] tagged: lane reel, look auto
+- 2026-12-11 20:23 [P2X-024] tagged: lane reel, look auto
+- 2026-12-11 20:23 [P2X-007] tagged: lane reel, look false
+- 2026-12-11 20:23 order set: P2X-001, P2X-002, P2X-003, P2X-004, P2X-005, P2-493, P2X-006, P2-494, P2X-007, P2X-008, P2-492, P2X-009, P2X-010, P2X-011, P2X-012, P2X-013, P2X-014, P2-497, P2-498, P2-496, P2-499, P2-491, P2-500, P2X-015, P2-502, P2X-016, P2X-017, P2X-018, P2X-019, P2-504, P2X-020, P2X-021, P2X-022, P2-507, P2X-023, P2-503, P2X-024
+- 2026-12-11 20:23 [P2-503] moved P2X -> P2X, priority 4
+- 2026-12-11 20:23 refine R-281 added [10m] film: sub-frames are blended in gamma space; blend in linear light so lamps, headlights and police lights streak as on film (left by P2-490; matters for the night teaser piece P2X-022) (from P2-490)
+- 2026-12-11 20:24 replan RP-199 done: Plan written for the owner: harness/design/VIDEO_ENGINE_PLAN.md (a video engine for any format, a standalone package cutroom with Kalesh as its first client, a crew of six, the film lane on tag reel). 24 tickets added (P2X-001 to P2X-024), 13 rewritten in place (P2-491 to P2-494, P2-496 to P2-500, P2-502 to P2-504, P2-507), 4 skipped and replaced (P2-495, P2-501, P2-505, P2-506). All 37 sit in P2X, so the lane stays parked until the owner OKs the plan; then add the FILM LANE mode line with his words and move the tickets to P2.
