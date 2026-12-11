@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-11T15:02:42.177Z",
+  "updated": "2026-12-11T15:02:45.826Z",
   "phases": [
     {
       "id": "P0",
@@ -42229,7 +42229,7 @@
     },
     {
       "id": "P2X-003",
-      "phase": "P2X",
+      "phase": "P2",
       "title": "Format presets as data rows, with the piece brief",
       "desc": "Film lane task (lane reel, worktree .worktrees/reel). Parked in P2X until the owner OKs harness/design/VIDEO_ENGINE_PLAN.md; read that plan first, section 'Formats are rows, not pipelines'. Replan RP-199. Pillar: 2 Filmi, never cheap (one film toolset for marketing pieces, cutscene previs and mission intros). cutroom/formats/*.json, one row per format: shapes and sizes, fps, the length range, pacing (shot length range, the hook window), a structure template (acts as shares of the length), text limits, audio (loudness target, music policy), the delivery list (masters, cover, caption, sync note) and the stages that run. Rows: short_vertical, teaser_wide, build_story, gameplay_showcase, feature_spotlight, still, and trailer_wide, long_cut, cutscene_previs marked untested (a row is trusted only after one piece passed with it). short_vertical carries the numbers of harness/design/REELS.md \"What a reel is\" unchanged (1080x1920 plus a 1920x1080 cut, 12 to 30 s, 30 fps, the line by 0.5 s). brief.json per piece: subject, format id, mood, length, the hook, five candidate lines and the chosen one, the track id, allowed asset kinds, platforms; a value outside the format row is refused. `cutroom new <id> --format <row>` creates the tracked piece folder. Core rule: nothing under cutroom/ may name this project or its paths (the guard test), and every core test runs on the demo project with no game. Files: the film lane edits only cutroom/, harness/film/, game/cine, game/data/cine, game/debug/reel_*.gd and the crew agent files; shared files (project.godot, scenarios.json, GAME_HOOKS.md, ARCHITECTURE.md, READ_MAP.md, package.json, the merge check area list) take small appends only; it never edits game/world, game/render, game/ai, game/vehicles, game/missions, game/ui or game/core/save.gd.",
       "accept": [
