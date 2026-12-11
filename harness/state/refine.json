@@ -3536,6 +3536,18 @@
       "what": "three M03 captions are 61 to 67 characters; trim to 60 when the captions get a length pass",
       "from": "P2-1158",
       "state": "open"
+    },
+    {
+      "id": "R-280",
+      "date": "2026-12-11",
+      "source": "owner",
+      "system": "ui",
+      "class": "",
+      "sev": "10m",
+      "where": "game/ui mission cards",
+      "what": "mission start, passed and failed cards still use the grey placeholder look; owner finds them weird: build them to the GTA VI style like the HUD (big title, freeze frame, own fonts)",
+      "from": "mmxj2d28o",
+      "state": "open"
     }
   ],
   "notes": [

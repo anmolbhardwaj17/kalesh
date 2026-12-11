@@ -2,7 +2,7 @@
 
 Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows: 279 (open 241, closed 38). Open by sev: car 32, 10m 57, 3m 40, perf 24, check 88.
+Rows: 280 (open 242, closed 38). Open by sev: car 32, 10m 58, 3m 40, perf 24, check 88.
 
 ## How to use it
 
@@ -85,6 +85,7 @@ None: no system has 2 open rows of one class.
 - story: 1 (3m 1)
 - streaming: 1 (perf 1)
 - traffic_cone: 1 (3m 1)
+- ui: 1 (10m 1)
 - verify smoke: 1 (check 1)
 - wanted HUD: 1 (10m 1)
 - wires (Blender): 1 (10m 1)
@@ -94,7 +95,7 @@ None: no system has 2 open rows of one class.
 - world/props: 1 (car 1)
 - Yamuna: 1 (10m 1)
 
-## Open rows (241)
+## Open rows (242)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
@@ -339,6 +340,7 @@ None: no system has 2 open rows of one class.
 | R-277 | 12-11 | self | missions | - | car | M02 jeep | the jeep has no car for about 12 s after the dark car is lost on the CP circle, until an arm ahead is found | P2-1152 |
 | R-278 | 12-11 | self | harness | - | check | task.mjs milestone | marking a milestone changes harness/data/milestones.json but leaves harness/data/map/manifest.json with the old hash, so mapdata.test drifts each time; re-export the manifest in the milestone command | P2-1184 |
 | R-279 | 12-11 | self | story | - | 3m | game/data/lines/M03.json | three M03 captions are 61 to 67 characters; trim to 60 when the captions get a length pass | P2-1158 |
+| R-280 | 12-11 | owner | ui | - | 10m | game/ui mission cards | mission start, passed and failed cards still use the grey placeholder look; owner finds them weird: build them to the GTA VI style like the HUD (big title, freeze frame, own fonts) | mmxj2d28o |
 
 ## Closed rows (38)
 
