@@ -3896,3 +3896,5 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-11 12:45 [P2-1134] deps now: P2-1129, P2-1135, P2-1137, P2-1139, P2-1140, P2-1155, P2-1156
 - 2026-12-11 12:45 [P2-1132] deps now: P2-1135, P2-1133, P2-1134, P2-1137, P2-1139, P2-1140, P2-1155, P2-1156
 - 2026-12-11 12:45 order set: P2-1140, P2-1156, P2-1139, P2-1133, P2-1134, P2-1132, P2-1113, P2-1086
+- 2026-12-11 12:46 [P2-1147] done: game/police/wanted_core.gd with game/data/wanted.json: crimes raise the level by the GAME.md table (9 cases), witness call after 5 s unless past 60 m, search circle 150/250/400 m that clears after 15/30/45 s unseen outside it, a sighting recentres and restarts, busted after 3 s held on foot or boxed in, wasted at 0 health, wake at the nearest invented thana or hospital and lose 10 percent (and guns when busted) through the save ledger. 60 Godot tests pass, check:merge OK c7f5f636f. In-play drive: P3-031, P3-029, P3-030.
+- 2026-12-11 12:46 refine R-249 added from P2-1147 [check] police: wake points are hand-picked near the slice districts; snap each to a lane or footpath of the bake and check it lies inside the pilot outline (P3-031)
