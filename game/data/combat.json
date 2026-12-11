@@ -1,12 +1,15 @@
 {
-  "_doc": "Combat rules numbers (P2-1144, GAME.md 'Combat and on foot' and 'Shooting and aiming'). Read by game/combat/combat_core.gd (validate() names a bad row). Times in seconds carry an S suffix; move windows are in sim ticks (60 a second) so the animation task can retime them per move. Starting numbers, tuned in playtests.",
+  "_doc": "Combat rules numbers (P2-1144, GAME.md 'Combat and on foot' and 'Shooting and aiming'). Read by game/combat/combat_core.gd (validate() names a bad row). P2-1145: a child is never damageable (the code, not this row, holds it) and a civilian never pays (pays rows on child or civilian are refused); civilianRepeatS is the gap after which a player's new hit on the same civilian is a new incident (one more crime event and line cue). Times in seconds carry an S suffix; move windows are in sim ticks (60 a second) so the animation task can retime them per move. Starting numbers, tuned in playtests.",
   "version": 1,
   "tickHz": 60,
   "bufferS": 0.2,
   "kinds": {
     "player": { "health": 100, "staggers": false, "knockdown": false, "regen": { "delayS": 8.0, "to": 50, "perS": 10.0 } },
-    "basic": { "health": 100, "staggers": true, "knockdown": true }
+    "basic": { "health": 100, "staggers": true, "knockdown": true },
+    "civilian": { "health": 100, "staggers": true, "knockdown": true },
+    "child": { "health": 100, "staggers": false, "knockdown": false }
   },
+  "civilianRepeatS": 10.0,
   "block": { "meleeTakenShare": 0.3 },
   "dodge": { "iframeTicks": 15, "recoveryTicks": 9 },
   "stagger": { "hits": 2, "windowS": 1.5, "staggerS": 1.0 },
