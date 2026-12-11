@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-11T15:14:34.897Z",
+  "updated": "2026-12-11T15:30:15.473Z",
   "phases": [
     {
       "id": "P0",
@@ -42226,14 +42226,17 @@
       "agent": "builder",
       "priority": 3,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-12-11T14:48:45.382Z",
       "type": "tooling",
       "lane": "reel",
       "order": 20,
-      "started": "2026-12-11T15:13:49.511Z"
+      "started": "2026-12-11T15:13:49.511Z",
+      "done": "2026-12-11T15:30:15.455Z",
+      "summary": "Footage adapter cutroom/adapters/footage: subjects from clip names and a sidecar, scout writes a shot log (sheet read: 6 clips, timecodes, in/out dimming, motion bars) and JSON, capture returns plates whose frames, fps and length equal ffprobe exactly; final plates are the source files, previs plates are small proxies. Demo project of 6 generated clips, click track and cues made by a script. footage.test.mjs runs with no engine binary on the PATH in 2.4 s; 66 tests in 8 files. check:merge OK f12266a7a.",
+      "commit": "f12266a7a"
     },
     {
       "id": "P2X-003",

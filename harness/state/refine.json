@@ -3620,6 +3620,30 @@
       "what": "the root tsc syntax check does not cover cutroom/*.mjs yet; vitest imports catch syntax errors for now",
       "from": "P2X-001",
       "state": "open"
+    },
+    {
+      "id": "R-287",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "cutroom",
+      "class": "",
+      "sev": "check",
+      "where": "shot log",
+      "what": "temple_still motion reads 0.0000: a 20 px lamp blink is lost on 64 px wide frames",
+      "from": "P2X-002",
+      "state": "open"
+    },
+    {
+      "id": "R-288",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "cutroom",
+      "class": "",
+      "sev": "check",
+      "where": "shot log sheet",
+      "what": "tall thumbs are small (84x150) and vertical clips print a short timecode; rows could use more height",
+      "from": "P2X-002",
+      "state": "open"
     }
   ],
   "notes": [

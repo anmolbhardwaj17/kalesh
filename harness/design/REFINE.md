@@ -2,7 +2,7 @@
 
 Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows: 286 (open 248, closed 38). Open by sev: car 32, 10m 62, 3m 41, perf 24, check 89.
+Rows: 288 (open 250, closed 38). Open by sev: car 32, 10m 62, 3m 41, perf 24, check 91.
 
 ## How to use it
 
@@ -38,6 +38,7 @@ None: no system has 2 open rows of one class.
 - backdrop band: 3 (car 2, perf 1)
 - bake: 3 (check 3)
 - boot: 3 (perf 2, check 1)
+- cutroom: 3 (check 3)
 - people ring: 3 (10m 2, perf 1)
 - traffic ring: 3 (car 1, perf 2)
 - ai/car_riders: 2 (perf 2)
@@ -55,7 +56,6 @@ None: no system has 2 open rows of one class.
 - characters: 1 (3m 1)
 - content: 1 (check 1)
 - CP kit: 1 (10m 1)
-- cutroom: 1 (check 1)
 - debug: 1 (check 1)
 - economy: 1 (10m 1)
 - far city: 1 (perf 1)
@@ -98,7 +98,7 @@ None: no system has 2 open rows of one class.
 - world/props: 1 (car 1)
 - Yamuna: 1 (10m 1)
 
-## Open rows (248)
+## Open rows (250)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
@@ -350,6 +350,8 @@ None: no system has 2 open rows of one class.
 | R-284 | 12-11 | self | combat anim | - | 10m | bittu combo | reader: the jab combo reads light, stiff upright stance with little weight shift; wants more body into the hook | P2-1160 |
 | R-285 | 12-11 | self | combat anim | - | 3m | dodge left | the right dodge mirrored; no real left dodge clip and no shot read | P2-1160 |
 | R-286 | 12-11 | self | cutroom | - | check | tsconfig.tools.json | the root tsc syntax check does not cover cutroom/*.mjs yet; vitest imports catch syntax errors for now | P2X-001 |
+| R-287 | 12-11 | self | cutroom | - | check | shot log | temple_still motion reads 0.0000: a 20 px lamp blink is lost on 64 px wide frames | P2X-002 |
+| R-288 | 12-11 | self | cutroom | - | check | shot log sheet | tall thumbs are small (84x150) and vertical clips print a short timecode; rows could use more height | P2X-002 |
 
 ## Closed rows (38)
 
