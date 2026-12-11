@@ -3735,3 +3735,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-11 06:19 [P2-1138] failed attempt 2: Attempt 2: the frame cluster is over capacity, not misordered: 24 to 27 asks against 19 to 23 grants a minute, each approach lane sending one body at a time from a standstill. f:jf4853 is not a ledger fault and not saturated (grant wait 6.6 to 25.9 s in a soak). The own-leader order rule was built and dropped (broke the platoon test, frame no better). Tree as attempt 1 run 2: 22.8 grants a minute, stand 21.5 s, wait 36.2 s, 0 overlaps. Next lever: a follower goes behind a moving leader on the same path and exit (Junction._clearing), made-site ceiling only 4 grants a minute per movement; or ring density (DEFERRED).
 - 2026-12-11 06:21 added 1 tasks: P2-1140
 - 2026-12-11 06:22 [P2-1140] tagged: lane world, look false
+- 2026-12-11 06:22 [P2-1138] edited: title, desc+, accept
