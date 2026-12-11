@@ -28,6 +28,7 @@ import { ROW_RATIO_MAX, judgeCost, judgeRatio, pairStats, pairText, perfWindowCo
 import { ROOT, config } from './lib.mjs';
 import { FENCE_AT, FENCE_TEXT, isFenceEvent, isFenceLine } from './fencewarn.mjs';
 import { loadZone } from '../../tools/plots/zone_views.mjs';
+import { digestDiff, loadNow, parseRelaunchStep, progressDigest, quitReplyProblem, relaunchLine, relaunchRefusal, removeSlot, nextQuery, stripSaveArgs } from './relaunch_lib.mjs';
 
 export const kind = 'godot';
 export { npmRun } from './browser.mjs';
@@ -95,30 +96,48 @@ export async function startServer() {
  */
 export async function openPage(browser, spec = {}, { width = 1280, height = 720 } = {}) {
   const { page, log, onLog } = newPage(browser, !!spec.headless, width, height);
+  page.launch = { browser, spec, width, height, onLog };
+  await startRun(page, spec);
+  wireGame(page);
+  return { page, log };
+}
+
+/**
+ * Starts one game process for the page (openPage, and again for a relaunch step): page.run and page.client, or
+ * page.startError. `extraArgs` go after the spec's game args (the relaunch's --save-continue=<slot>); `dropSave` leaves
+ * the save fixture out (a relaunch continues the save the game kept). Never throws.
+ */
+async function startRun(page, spec, { extraArgs = [], dropSave = false } = {}) {
+  const { browser, width, height, onLog } = page.launch;
+  const { log } = page;
   const headless = page.headless;
+  page.startError = null;
   try {
-    page.run = await launchGame({
+    const base = [...specArgs(spec), ...(spec.args || [])];
+    const run = await launchGame({
       // spec.quitAfter: a longer cap for a scenario whose step budgets need it (verify.mjs), never a shorter one
       debug: true, verify: true, headless, resolution: `${width}x${height}`, quitAfter: Math.max(QUIT_AFTER, Math.round(Number(spec.quitAfter) || 0)), binary: browser?.binary,
-      extra: [...specArgs(spec), ...(spec.args || [])], engineExtra: engineArgs(), onLog,
+      extra: [...(dropSave ? stripSaveArgs(base) : base), ...extraArgs], engineExtra: engineArgs(), onLog,
       // HARNESS_GODOT_PROJECT=<folder with project.godot> runs the scenarios on another copy of the game (benchmark.mjs
       // --build <sha>: an old build for the safeguard replay); unset, the main checkout's game/
       projectDir: process.env.HARNESS_GODOT_PROJECT || undefined,
     });
-    page.client = page.run.client;
-    page.run.exited.then((code) => { page.exited = true; page.exitCode = code; if (!page.closed) page.exitedEarly = code; });
-    page.client.listeners.add((s) => {
+    page.run = run;
+    page.client = run.client;
+    page.exited = false;
+    // a run the page retired (a relaunch quit it on purpose) is no crash
+    run.exited.then((code) => { if (page.run !== run || run.retired) return; page.exited = true; page.exitCode = code; if (!page.closed) page.exitedEarly = code; });
+    const client = run.client;
+    client.listeners.add((s) => {
       for (const e of s.events || []) if (e.type === 'error') log.eventErrors.push(e);
     });
-    const r = page.client.hello?.renderer;
+    const r = client.hello?.renderer;
     if (r && browser?.gl && !headless) Object.assign(browser.gl, { renderer: `Godot ${browser.version} ${r.adapter || '?'} (${r.driver || '?'}, ${r.method || '?'})`, vendor: r.vendor || '' });
   } catch (e) {
     page.startError = String(e.message || e).split('\n')[0];
     log.errors.push({ text: `godot did not start: ${String(e.message || e).slice(0, 600)}` });
     page.exited = true;
   }
-  wireGame(page);
-  return { page, log };
 }
 
 /** A page object with its log (shared by openPage and attachPage). */
@@ -233,6 +252,8 @@ async function closePage(page) {
     else if (code !== 0 || run.exitSignal) page.log.errors.push({ text: `godot crashed while quitting (exit code ${code}${run.exitSignal ? `, ${run.exitSignal}` : ''})` });
   }
   page.client?.close();
+  // P2-1141: the continued run deletes its save folder when it quits; one left behind (a crash) goes here
+  if (page.saveDir) { try { removeSlot(page.saveDir); } catch { /* not a harness folder: leave it */ } }
   const lines = page.log.errors.map((e) => e.text).join('\n');
   let fenceEvents = 0;
   for (const e of page.log.eventErrors) {
@@ -376,7 +397,7 @@ export async function probeNoDebug({ bootMs = 30000, binary } = {}) {
 
 // Steps the Godot target cannot run: raw keys and mouse, browser-only emulation, reload, viewport changes mid-run.
 const BROWSER_ONLY = { key: 'raw keys', hold: 'raw keys', click: 'mouse clicks', emulate: 'media emulation', cpuThrottle: 'CPU throttling', reload: 'reload', viewport: 'viewport changes (use the scenario `viewport` option)' };
-const ACTION_KEYS = new Set(['call', 'eval', 'waitFor', 'settle', 'key', 'hold', 'input', 'script', 'viewport', 'reload', 'emulate', 'click', 'perf', 'shot', 'sheets', 'cpuThrottle']);
+const ACTION_KEYS = new Set(['relaunch', 'call', 'eval', 'waitFor', 'settle', 'key', 'hold', 'input', 'script', 'viewport', 'reload', 'emulate', 'click', 'perf', 'shot', 'sheets', 'cpuThrottle']);
 
 /** One scenario step (browser.mjs runStep for Godot). ctx = {page, shotsDir, shots[], perf}. */
 export async function runStep(ctx, step) {
@@ -393,6 +414,7 @@ export async function runStep(ctx, step) {
 async function runAction(ctx, step) {
   const { page } = ctx;
   for (const k of Object.keys(BROWSER_ONLY)) if (step[k] !== undefined) return { ok: false, error: `${k} step: the godot target has no ${BROWSER_ONLY[k]} (drive the game with input steps)` };
+  if (step.relaunch !== undefined) return relaunch(ctx, step);
   if (step.call) return debugCall(page, step.call, step.args || [], step.timeout || 60000);
   if (step.eval) {
     try { return { ok: true, value: await page.evaluate(`(async () => (${step.eval}))()`) }; }
@@ -430,6 +452,59 @@ async function runAction(ctx, step) {
   }
   if (step.shot) return shot(ctx, String(step.shot));
   return { ok: false, error: `unknown step ${JSON.stringify(step)}` };
+}
+
+/**
+ * P2-1141: the relaunch step ({relaunch: true | {query}}; relaunch_lib.mjs, docs/GAME_HOOKS.md "Quit and continue").
+ * Quits the game the way a player closes its window (quit({window: true, keepSave: true}): the "quit" autosave, the run's
+ * save folder kept), waits for the process to end, starts the game again on the same page with --save-continue=<slot>
+ * and no save fixture, and waits until the play scene loaded the profile (state().progress started, lastLoad ok):
+ * control is back. The page's log keeps both runs' lines. Prints the times with the load and the save digest before
+ * and after; a digest that changed fails the step. Later scripts read the summary as window.__relaunch.
+ */
+async function relaunch(ctx, step) {
+  const { page } = ctx;
+  const opt = parseRelaunchStep(step);
+  if (!opt.ok) return { ok: false, error: opt.error };
+  const refused = relaunchRefusal(page);
+  if (refused) return { ok: false, error: refused };
+  const t0 = Date.now();
+  const deadline = t0 + opt.timeoutMs;
+  const old = page.run;
+  let reply;
+  try { reply = await page.client.call('quit', { window: true, keepSave: true }); } catch (e) { return { ok: false, error: `relaunch: the quit hook failed: ${String(e.message || e).split('\n')[0]}` }; }
+  // a kept folder is removed when the page closes, even when the step fails here
+  if (reply && reply.kept && typeof reply.dir === 'string' && reply.dir) page.saveDir = reply.dir;
+  const why = quitReplyProblem(reply);
+  if (why) return { ok: false, error: `relaunch: ${why}` };
+  old.retired = true;
+  const code = await Promise.race([old.exited, sleep(20000).then(() => 'timeout')]);
+  if (code === 'timeout') { old.proc.kill('SIGKILL'); await old.exited; return { ok: false, error: 'relaunch: the game did not quit within 20 s of the window close' }; }
+  if (code !== 0 || old.exitSignal) page.log.errors.push({ text: `godot crashed while quitting for the relaunch (exit code ${code}${old.exitSignal ? `, ${old.exitSignal}` : ''})` });
+  page.client?.close();
+  const quitMs = Date.now() - t0;
+  const spec = { ...page.launch.spec, query: nextQuery(page.launch.spec.query, opt.query) };
+  page.launch.spec = spec;
+  await startRun(page, spec, { extraArgs: [`--save-continue=${reply.slot}`], dropSave: true });
+  wireGame(page);
+  const ready = await waitReady(page, Math.max(10000, deadline - Date.now()));
+  if (!ready.ok) return { ok: false, error: `relaunch: the game did not come back: ${ready.reason}` };
+  const readyMs = Date.now() - t0;
+  // control back: the play scene has its player and SaveGame loaded the kept profile
+  const prog = () => page.client?.snapshot?.state?.progress || null;
+  while (!(prog()?.started && prog()?.lastLoad) && Date.now() < deadline && !page.exited) await sleep(50);
+  const p = prog();
+  const controlMs = Date.now() - t0;
+  const before = progressDigest(reply.progress);
+  const after = progressDigest(p);
+  const summary = { slot: reply.slot, quitMs, readyMs, controlMs, load: loadNow(), quitSave: reply.progress.lastSave, lastLoad: p?.lastLoad ?? null, before, after, diff: p ? digestDiff(before, after) : ['no progress after the relaunch'], query: spec.query };
+  console.log(`  ${relaunchLine(summary)}`);
+  (ctx.relaunches ||= []).push(summary);
+  page.win.__relaunch = JSON.parse(JSON.stringify(summary));
+  if (!p || !p.started) return { ok: false, error: `relaunch: the save did not start within ${Math.round(opt.timeoutMs / 1000)} s (no play scene with a player)`, value: summary };
+  if (!p.lastLoad.ok) return { ok: false, error: `relaunch: the continue did not load the kept save (lastLoad ${JSON.stringify(p.lastLoad)})`, value: summary };
+  if (summary.diff.length) return { ok: false, error: `relaunch: the save changed across the relaunch: ${summary.diff.join('; ')}`, value: summary };
+  return { ok: true, value: summary };
 }
 
 /** `{settle: s}`: s seconds of SIM pass, polled once per frame; the wall cap only catches a sim that stopped. */
@@ -512,20 +587,25 @@ function scriptGlobals(ctx) {
     __zoneViews: (id) => JSON.parse(JSON.stringify(loadZone(String(id || ''), ROOT))),
     // P2-365: runs another page-side script of harness/verify/scripts with these params (a thin wrapper such as
     // golden_pd01_views.js calls zone_views.js with zone PD-01) and returns its result; the step's params come back after
-    __runScript: async (rel, params = {}) => {
+    // P2-1141: also a milestone play script (harness/verify/milestones/<ID>.js) as a helper of a longer play, with
+    // opts.data (a repo file, read as the step's `data`) as its window.__scriptData while it runs
+    __runScript: async (rel, params = {}, opts = {}) => {
       const file = nestedScriptPath(rel);
       const prev = page.win.__scriptParams;
+      const prevData = page.win.__scriptData;
       page.win.__scriptParams = JSON.parse(JSON.stringify(params || {}));
-      try { return await evaluateIn(page.win, `(async () => {\n${fs.readFileSync(file, 'utf8')}\n})()`); } finally { page.win.__scriptParams = prev; }
+      if (opts && opts.data) page.win.__scriptData = JSON.parse(fs.readFileSync(path.resolve(ROOT, String(opts.data)), 'utf8'));
+      try { return await evaluateIn(page.win, `(async () => {\n${fs.readFileSync(file, 'utf8')}\n})()`); } finally { page.win.__scriptParams = prev; page.win.__scriptData = prevData; }
     },
   };
 }
 
-/** P2-365: the file of a script `__runScript` may run: a .js file under harness/verify/scripts, else it throws. */
+/** P2-365: the file of a script `__runScript` may run: a .js file under harness/verify/scripts (or, P2-1141, a milestone
+ * play script under harness/verify/milestones), else it throws. */
 export function nestedScriptPath(rel, root = ROOT) {
-  const dir = path.join(root, 'harness', 'verify', 'scripts');
+  const dirs = [path.join(root, 'harness', 'verify', 'scripts'), path.join(root, 'harness', 'verify', 'milestones')];
   const file = path.resolve(root, String(rel || ''));
-  if (!file.startsWith(dir + path.sep) || !file.endsWith('.js') || !fs.existsSync(file)) throw new Error(`__runScript: ${rel} is not a script of harness/verify/scripts`);
+  if (!dirs.some((d) => file.startsWith(d + path.sep)) || !file.endsWith('.js') || !fs.existsSync(file)) throw new Error(`__runScript: ${rel} is not a script of harness/verify/scripts or harness/verify/milestones`);
   return file;
 }
 
