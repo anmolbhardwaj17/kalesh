@@ -4263,3 +4263,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-12 05:15 [P2-1132] deps now: P2-1135, P2-1133, P2-1134, P2-1137, P2-1139, P2-1140, P2-1155, P2-1157, P2-1191
 - 2026-12-12 05:15 order set: P2-1191, P2-1132, P2-1113, P2-1086
 - 2026-12-12 05:15 [P2-1132] edited: desc+, accept
+- 2026-12-12 05:16 [P2-1191] start (attempt 1): Frame ring overlaps on the space ledger: side by side lanes on f:s1841 and the f:jf4962.0 merge onto f:s1578.3
