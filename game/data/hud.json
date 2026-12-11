@@ -92,6 +92,11 @@
       "icon": "weapon_lathi",
       "ammo": false,
       "box": [150, 20]
+    },
+    "fists": {
+      "icon": "weapon_fists",
+      "ammo": false,
+      "box": [44, 44]
     }
   }
 }

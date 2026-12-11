@@ -321,6 +321,15 @@ The full body action slot of the leads (`game/characters/anim_actions.gd`, built
 - `combat('clear')`: lets a held move go and takes the victim away. `combat('info')`: `{contacts (fist moves), takedowns (combat.json), sets: {lead: moves meta}}`.
 - The body's action also shows in `foot('info').anim.layers.action`: `{move, w, t, ticks, hold, clip, moves}`.
 
+### The player's melee in play (P2-1162)
+
+`game/combat/player_fighter.gd` (made by `player_mode.gd`, active on foot), `combat_host.gd` (the scene's combat core and strikes), `training_dummy.gd`, `takedown_prompt.gd`. The player fights with the keys only: `input('attack')` (left mouse), `input('block')` (hold Q), `input('dodge')` (V), `input('interact')` (E, the takedown). The hook stages only the dummy (course scene):
+- `combat('spawn', {kind: 'dummy', distM: 1.6, look, health, id: 'dummy'})`: a training dummy (a lead body, by default the next lead, a stand-in) `distM` in front of the player, facing it, kind `basic` with 100 health: `{id, look, pos, health}`.
+- `combat('swing', {id})`: the dummy's scripted swing at the player (its first fist move), pressed at the next combat tick (do not hold the sim while asking): `{pressTick, startT, contactTick, contactT (sim seconds of its contact), move}`.
+- `combat('state')`: `{player: {state, lock, lunged, down, armed, shake, takedown: {t, tick, victim, result (done, none or the core's refusal), started, gap, move}, takingDown, dodgeTick, anim, phase, health, pos: [x, z], heading}, dummies: {id: {health, phase, knocked_out, anim, pos, swing, prompt, ...}}, hits: [{by, target, move, landed, reason, damage, blocked, knockdown, stagger, hitTick (ticks from the move's start), contactTick (combat.json), animTick (the striker's action slot tick), health, t, tick}] (the last 32 contacts), tick, stepUs}`.
+- `combat('player', {shake})`: the camera shake setting for this run (true, false, null for the profile's `camera.shake`). `combat('despawn', {id})`: takes a dummy away (all without id).
+- Events: the core's `combat:*` events go to GameEvents; `player:down` when the player's health reaches 0.
+
 ## How each harness number is measured
 
 | Number | Source |

@@ -35,6 +35,8 @@ const MASK := 3
 ## Ticks after getting out of a seat with collisions against the world only (seat()).
 const UNSEAT_TICKS := 3
 const LAYER := 4
+## How fast combat turns the body to its target (radians a second, P2-1162).
+const FIGHT_TURN := PI / 0.12
 
 @export var is_player := true
 @export var body_color := Color(0.36, 0.72, 0.42)
@@ -59,6 +61,16 @@ var vaults := 0
 var jumps := 0
 ## Eased head height over the feet (crouch moves it).
 var head_h := HEAD
+## Combat (P2-1162, combat/player_fighter.gd, the training dummy): `fight` (the player's controller) is asked once a
+## tick before the body moves (steer(body)) and sets `fight_hold`: {v (the ground velocity of this tick: a lunge, or
+## zero to stand in a swing), face (the compass heading to turn to)}; empty leaves the body to its keys or controls().
+## `anim_freeze` ticks hold the drawn pose (a hit stop); health and health_max are the combat core's (the HUD reads
+## them on foot).
+var fight: Object = null
+var fight_hold := {}
+var anim_freeze := 0
+var health := 100.0
+var health_max := 100.0
 
 ## Compass heading the body faces and its ground speed along it (state().player reads these).
 var heading: float:
@@ -279,6 +291,8 @@ func sim_step(dt: float) -> void:
 	var t0 := Time.get_ticks_usec()
 	if is_player:
 		read_input()
+	if fight != null and is_instance_valid(fight):
+		fight.steer(self)
 	var jump_edge := _cmd_jump and not _jump_was
 	_jump_was = _cmd_jump
 	var crouch_edge := _cmd_crouch and not _crouch_was
@@ -302,7 +316,11 @@ func sim_step(dt: float) -> void:
 			intent = "stop" if motor.gait == "idle" else ("turn" if motor.turning else "go")
 		humanoid.sense(Motor.forward(motor.heading) * motor.speed, motor.heading, view_yaw)
 		var shown := "ground" if state == "air" and not _jumped and _air <= FALL_ANIM_TICKS else state
-		humanoid.step(dt, shown, motor.speed, motor.crouched, intent)
+		var adt := dt
+		if anim_freeze > 0:
+			anim_freeze -= 1
+			adt = 0.0
+		humanoid.step(adt, shown, motor.speed, motor.crouched, intent)
 
 
 ## A one-shot of the body ("sit_enter" at a vehicle door, "sit_exit" after getting out) over `seconds`.
@@ -313,7 +331,7 @@ func pose(shot: String, seconds: float) -> void:
 
 func _move_step(dt: float, jump_edge: bool) -> void:
 	var on_ground := state == "ground" and _grounded
-	if on_ground and jump_edge:
+	if on_ground and jump_edge and fight_hold.is_empty():
 		var fwd := Motor.forward(motor.heading)
 		var v := Vault.find(get_world_3d().direct_space_state, global_position, fwd, RADIUS, HEIGHT, MASK, [get_rid()])
 		if not v.is_empty() and not motor.crouched:
@@ -332,6 +350,15 @@ func _move_step(dt: float, jump_edge: bool) -> void:
 		motor.step(dt, _cmd_move, _cmd_walk, false)
 		motor.speed = keep
 		hv = Motor.forward(motor.heading) * keep
+	elif not fight_hold.is_empty():
+		var face := float(fight_hold.get("face", motor.heading))
+		var turn := clampf(Motor.angle_to(motor.heading, face), -FIGHT_TURN * dt, FIGHT_TURN * dt)
+		motor.heading = wrapf(motor.heading + turn, -PI, PI)
+		hv = fight_hold.get("v", Vector3.ZERO)
+		hv.y = 0.0
+		motor.speed = hv.length()
+		motor.accel = 0.0
+		motor.gait = "idle" if motor.speed < 0.05 else "jog"
 	else:
 		hv = motor.step(dt, _cmd_move, _cmd_walk, _cmd_sprint)
 	velocity.x = hv.x

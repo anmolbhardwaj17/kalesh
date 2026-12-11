@@ -14,6 +14,11 @@
   "dodge": { "iframeTicks": 15, "recoveryTicks": 9 },
   "stagger": { "hits": 2, "windowS": 1.5, "staggerS": 1.0 },
   "knockdownS": 1.6,
+  "player": {
+    "_doc": "The player's melee in play (P2-1162, game/combat/player_fighter.gd and combat_host.gd). lockRangeM and lockHoldS: the soft melee lock (the nearest threat in view). A move's windup lunges the body through the foot motor toward the locked target, at most lungeM at lungeMS, to stand standM from it. A move strikes at its contact tick a fighter within reachM and arcDeg either side of the striker's heading (the lock target first). hitStopTicks: both poses hold that long on a landed hit; shakeTrauma: the camera kick (0..1); shake: the default of the camera shake setting. takedownReachM: the Takedown prompt and E reach; before the pair starts the player steps at takedownCloseMS for at most takedownCloseTicks until the victim stands on the lead's mark. Starting numbers, tuned in playtests.",
+    "lockRangeM": 4.0, "lockHoldS": 0.5, "standM": 1.25, "lungeM": 1.2, "lungeMS": 6.0, "reachM": 1.6, "arcDeg": 60,
+    "hitStopTicks": 4, "shakeTrauma": 0.35, "shake": true, "takedownReachM": 2.2, "takedownCloseMS": 4.0, "takedownCloseTicks": 18
+  },
   "melee": {
     "fists": {
       "combo": [
