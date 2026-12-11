@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-11T15:03:00.232Z",
+  "updated": "2026-12-11T15:03:03.768Z",
   "phases": [
     {
       "id": "P0",
@@ -21489,7 +21489,7 @@
     },
     {
       "id": "P2-494",
-      "phase": "P2X",
+      "phase": "P2",
       "title": "Sound mix from a cue sheet: music, bed, stems, spot cues, loudness",
       "desc": "Film lane task (lane reel, worktree .worktrees/reel). Parked in P2X until the owner OKs harness/design/VIDEO_ENGINE_PLAN.md; read that plan first, section 'The crew'. Replan RP-199 (this ticket was rewritten; its id is kept because rule rows of harness/data/rules.json or later tickets point at it). Pillar: 2 Filmi, never cheap (one film toolset for marketing pieces, cutscene previs and mission intros). cutroom/src/sound.mjs with `cutroom mix <piece>`. sound.json is the cue sheet the sound designer writes: the music from its beat map start point with optional section edits on the grid, an ambience bed, the sound stems of the plates, spot cues (id, time, gain, lead and tail for J and L cuts), ducking of the bed and the music under marked hits, fades, and the loudness target of the format row (short_vertical: -14 LUFS integrated, true peak under -1 dBTP). Cue ids resolve through the sound map of the style pack; a cue with no file plays nothing and is listed. The timing and graph logic moves from harness/cine/audio.mjs. The mix report prints the measured onset of each cue against its planned frame, and the timeline view (one PNG: waveform, beat grid, cuts, text events and cues on one time axis). Core rule: nothing under cutroom/ may name this project or its paths (the guard test), and every core test runs on the demo project with no game. Files: the film lane edits only cutroom/, harness/film/, game/cine, game/data/cine, game/debug/reel_*.gd and the crew agent files; shared files (project.godot, scenarios.json, GAME_HOOKS.md, ARCHITECTURE.md, READ_MAP.md, package.json, the merge check area list) take small appends only; it never edits game/world, game/render, game/ai, game/vehicles, game/missions, game/ui or game/core/save.gd.",
       "accept": [
