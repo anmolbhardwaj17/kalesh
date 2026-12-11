@@ -4143,3 +4143,5 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-11 20:34 [P2X-023] moved P2X -> P2, priority 4
 - 2026-12-11 20:34 [P2-503] moved P2X -> P2, priority 4
 - 2026-12-11 20:35 [P2X-024] moved P2X -> P2, priority 5
+- 2026-12-11 20:35 replan RP-202 from note mmxj47abs: applied: FILM LANE mode on; 37 film tickets moved P2X to P2; dedicated builder in .worktrees/reel
+- 2026-12-11 20:35 mentor message mmxj47abs handled (triage direction): Done. Film lane is on: the 37 tickets are in the plan and one dedicated builder works only on the video engine in its own worktree. The section 12 choices keep their defaults (Opus crew); say if you meant Fable for the showrunner and critic.
