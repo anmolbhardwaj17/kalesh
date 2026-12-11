@@ -4144,6 +4144,66 @@
       "what": "the platforms' safe areas have no checked numbers in REELS yet; demo values are stand-ins",
       "from": "P2X-008",
       "state": "open"
+    },
+    {
+      "id": "R-329",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "camera",
+      "class": "",
+      "sev": "10m",
+      "where": "melee in play",
+      "what": "the play camera behind the player hides the dummy at close range (fight framing is P2-1164)",
+      "from": "P2-1162",
+      "state": "open"
+    },
+    {
+      "id": "R-330",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "hud",
+      "class": "",
+      "sev": "10m",
+      "where": "takedown prompt",
+      "what": "the TAKEDOWN prompt beside the victim can sit over the player's body",
+      "from": "P2-1162",
+      "state": "open"
+    },
+    {
+      "id": "R-331",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "combat",
+      "class": "",
+      "sev": "3m",
+      "where": "takedown_bittu",
+      "what": "the clinch puts the arms into the victim's shoulder",
+      "from": "P2-1162",
+      "state": "open"
+    },
+    {
+      "id": "R-332",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "hud",
+      "class": "",
+      "sev": "10m",
+      "where": "weapon card",
+      "what": "in the takedown shot the fists card shows a blob shape, not the fist icon",
+      "from": "P2-1162",
+      "state": "open"
+    },
+    {
+      "id": "R-333",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "input",
+      "class": "",
+      "sev": "check",
+      "where": "melee",
+      "what": "camera shake has no pause menu row and attack, block, dodge have no pad buttons",
+      "from": "P2-1162",
+      "state": "open"
     }
   ],
   "notes": [

@@ -2,7 +2,7 @@
 
 Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows: 328 (open 285, closed 43). Open by sev: car 35, 10m 62, 3m 42, perf 29, check 117.
+Rows: 333 (open 290, closed 43). Open by sev: car 35, 10m 65, 3m 43, perf 29, check 118.
 
 ## How to use it
 
@@ -19,15 +19,15 @@ None: no system has 2 open rows of one class.
 
 ## Open rows by system
 
+- hud: 45 (10m 27, 3m 9, perf 1, check 8)
 - traffic: 45 (car 9, 10m 2, 3m 1, perf 9, check 24)
-- hud: 43 (10m 25, 3m 9, perf 1, check 8)
 - missions: 14 (car 1, 10m 3, 3m 4, check 6)
 - harness: 10 (check 10)
 - map screen: 8 (10m 6, check 2)
 - props: 8 (10m 2, 3m 4, check 2)
 - vehicles: 7 (car 3, 10m 1, 3m 2, check 1)
+- combat: 6 (3m 1, check 5)
 - minimap: 6 (car 3, 10m 2, 3m 1)
-- combat: 5 (check 5)
 - passengers: 5 (10m 2, 3m 2, check 1)
 - verify: 5 (perf 1, check 4)
 - combat anim: 4 (10m 3, 3m 1)
@@ -49,6 +49,7 @@ None: no system has 2 open rows of one class.
 - traffic ring: 3 (car 1, perf 2)
 - ai/car_riders: 2 (perf 2)
 - bake roads: 2 (check 2)
+- camera: 2 (car 1, 10m 1)
 - cc_median_fence: 2 (10m 1, 3m 1)
 - film finish: 2 (check 2)
 - film sound: 2 (check 2)
@@ -56,11 +57,11 @@ None: no system has 2 open rows of one class.
 - frame landmarks: 2 (car 2)
 - givers: 2 (10m 1, check 1)
 - golden traffic: 2 (perf 1, check 1)
+- input: 2 (check 2)
 - road_bollard: 2 (10m 1, check 1)
 - world/lanes: 2 (car 1, check 1)
 - audio requests: 1 (check 1)
 - bake lane graph: 1 (check 1)
-- camera: 1 (car 1)
 - cards: 1 (car 1)
 - characters: 1 (3m 1)
 - content: 1 (check 1)
@@ -73,7 +74,6 @@ None: no system has 2 open rows of one class.
 - film: 1 (10m 1)
 - ground bench: 1 (3m 1)
 - harness task tool: 1 (check 1)
-- input: 1 (check 1)
 - intake spec (Blender): 1 (check 1)
 - K4 kit: 1 (check 1)
 - kit recipe: 1 (car 1)
@@ -107,7 +107,7 @@ None: no system has 2 open rows of one class.
 - world/props: 1 (car 1)
 - Yamuna: 1 (10m 1)
 
-## Open rows (285)
+## Open rows (290)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
@@ -396,6 +396,11 @@ None: no system has 2 open rows of one class.
 | R-326 | 12-11 | self | film finish | - | check | harness/film/style/looks/*.cube | two 862 KB text LUTs at 33 points are committed; bake at 65 points or keep binary | P2X-007 |
 | R-327 | 12-11 | self | film titles | - | check | demo pack wide shape | location lines are 26 px, 5.3 px on a phone; the Kalesh pack (P2-492) should size wide text from the phone sheet | P2X-008 |
 | R-328 | 12-11 | self | film titles | - | check | safe areas | the platforms' safe areas have no checked numbers in REELS yet; demo values are stand-ins | P2X-008 |
+| R-329 | 12-11 | self | camera | - | 10m | melee in play | the play camera behind the player hides the dummy at close range (fight framing is P2-1164) | P2-1162 |
+| R-330 | 12-11 | self | hud | - | 10m | takedown prompt | the TAKEDOWN prompt beside the victim can sit over the player's body | P2-1162 |
+| R-331 | 12-11 | self | combat | - | 3m | takedown_bittu | the clinch puts the arms into the victim's shoulder | P2-1162 |
+| R-332 | 12-11 | self | hud | - | 10m | weapon card | in the takedown shot the fists card shows a blob shape, not the fist icon | P2-1162 |
+| R-333 | 12-11 | self | input | - | check | melee | camera shake has no pause menu row and attack, block, dodge have no pad buttons | P2-1162 |
 
 ## Closed rows (43)
 
