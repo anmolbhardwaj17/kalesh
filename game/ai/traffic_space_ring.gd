@@ -213,6 +213,8 @@ static func after(t: Node, dt: float) -> void:
 	t.audit.space["build"] = ls.build
 	t.audit.space["junction"] = ls.jn.stats
 	t.audit.space["shift"] = ls.sh.stats
+	# (P2-1154) the sideways offsets the ledger keeps: clamps, the largest offset and bound
+	t.audit.space["lat"] = (ls.space.lat_stats as Dictionary).duplicate()
 
 
 ## The agent looks (traffic.gd _think): its claim and route ahead, a pass or a cut behind a foreign body, the lane
@@ -425,7 +427,8 @@ static func _sync(t: Node, a: Dictionary, b: Dictionary) -> void:
 
 ## traffic.gd place on the ledger: the body stood as there, its offset from the piece's line (the narrow lane's keep
 ## left, its lat) clamped to Space.lat_room, so its drawn box stays inside the corridor it owns (not while it changes
-## lane: the change owns both lanes and its curve).
+## lane: the change owns both lanes and its curve). (P2-1154) The ledger clamps it (Space.slide: its bound, the band of
+## both lanes while it changes) and keeps it on the body's record every tick, so the width checks read where it stands.
 static func place(t: Node, a: Dictionary, p: Dictionary) -> void:
 	var fr: Array = t.frame_of(a, p)
 	var dir: Vector3 = fr[1]
@@ -435,9 +438,12 @@ static func place(t: Node, a: Dictionary, p: Dictionary) -> void:
 	flat = flat.normalized()
 	var left := Vector3(flat.z, 0.0, -flat.x)
 	var pos: Vector3 = (fr[0] as Vector3) + left * float(a.lat)
-	if not (t.opts.ls.sh as RefCounted).changing(a.id):
-		var line: Vector3 = TG.frame(p, float(a.s), float(a.hw), false)[0]
-		var off := (pos - line).dot(left)
+	var sp: RefCounted = t.opts.ls.space
+	var line: Vector3 = TG.frame(p, float(a.s), float(a.hw), false)[0]
+	var off := (pos - line).dot(left)
+	if sp.bodies.has(a.id):
+		pos += left * (float(sp.slide(a.id, off)) - off)
+	elif not (t.opts.ls.sh as RefCounted).changing(a.id):
 		var lim := maxf(0.0, Space.lat_room(p, float(a.hl), float(a.hw), float(a.get("yaw", 0.0))))
 		pos += left * (clampf(off, -lim, lim) - off)
 	a.p = pos

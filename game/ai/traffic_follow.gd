@@ -114,8 +114,15 @@ static func hit(sp: RefCounted, owner: Variant, pid: String, c: Dictionary, fw: 
 const OPP_PASS_M := 0.3
 
 
+## (P2-1154) The one width helper: how far body record b reaches from its line toward `side` (+1 left, -1 right), its
+## half width plus its sideways offset that way (`ofs`, traffic_space.gd slide), metres. hw at 0 or over stands for the
+## record's half width (a claim asked with another width); a record with no body is the widest body, centred.
+static func band(b: Dictionary, side: float, hw := -1.0) -> float:
+	return (hw if hw >= 0.0 else float(b.get("hw", Conf.BODY_HW))) + side * float(b.get("ofs", 0.0))
+
+
 ## The opposite-way side pair of conflict entry c of piece pid: {gap (the nearest the two lines come over the
-## stretches)} when the two lines run opposite ways under about 30 degrees all along their stretches (a two-way road
+## stretches), side (+1 when Q's line lies left of X's, -1 right), qside (X's from Q's)} when the two lines run opposite ways under about 30 degrees all along their stretches (a two-way road
 ## whose lanes' corridors overlap, CP s2469.3 and .2: lines 3.2 m apart, corridors 3.77 m wide summed), else {}. Kept
 ## per entry. Such a pair compares the two owners' real widths (opp_hit): two bodies that fit beside each other never
 ## hold each other there (two cars pass, the road does not run single file); two that do not fit can never pass each
@@ -134,8 +141,19 @@ static func opp(sp: RefCounted, pid: String, c: Dictionary) -> Dictionary:
 			break
 	if not out.is_empty():
 		out.gap = _gap(X, float(c.s0), float(c.s1), Q, float(c.q0), float(c.q1))
+		out["side"] = _side(X, 0.5 * (float(c.s0) + float(c.s1)), Q, 0.5 * (float(c.q0) + float(c.q1)))
+		out["qside"] = _side(Q, 0.5 * (float(c.q0) + float(c.q1)), X, 0.5 * (float(c.s0) + float(c.s1)))
 	sp._fw[k] = out
 	return out
+
+
+## (P2-1154) +1 when route metre q of piece Q lies left of piece X's heading at route metre s, else -1.
+static func _side(X: Dictionary, s: float, Q: Dictionary, q: float) -> float:
+	var px := Conf._at(X.pts, Conf._acc(X), s)
+	var pq := Conf._at(Q.pts, Conf._acc(Q), q)
+	var d := _dir(X, s)
+	# left of a heading (x, z) is (z, -x), as traffic.gd place stands a body
+	return 1.0 if Vector2(pq.x - px.x, pq.z - px.z).dot(Vector2(d.y, -d.x)) >= 0.0 else -1.0
 
 
 ## The nearest two stretches' lines come, in plan, metres (each sampled every metre against the other's segments).
@@ -172,16 +190,17 @@ static func cov_of(P: Dictionary, hl: float) -> float:
 	return float(P.get("cov", 0.0)) * minf(1.0, 2.0 * hl / Conf.BODY_L)
 
 
-## True when bodies of half widths hw, hw2 and half lengths hl, hl2 on pieces X and Q of opposite pair op pass each
-## other abreast: the lines' gap holds both half widths, both overhangs and OPP_PASS_M.
-static func opp_fits(op: Dictionary, X: Dictionary, hw: float, hl: float, Q: Dictionary, hw2: float, hl2: float) -> bool:
-	return float(op.gap) >= hw + hw2 + OPP_PASS_M + cov_of(X, hl) + cov_of(Q, hl2)
+## True when bodies reaching ra and rb toward each other (band: half width plus offset that way) and of half lengths hl,
+## hl2 on pieces X and Q of opposite pair op pass each other abreast: the lines' gap holds both reaches, both overhangs
+## and OPP_PASS_M.
+static func opp_fits(op: Dictionary, X: Dictionary, ra: float, hl: float, Q: Dictionary, rb: float, hl2: float) -> bool:
+	return float(op.gap) >= ra + rb + OPP_PASS_M + cov_of(X, hl) + cov_of(Q, hl2)
 
 
 ## The first owner on the other side of opposite pair c (on piece pid; op its opp) whose body does not fit beside a
-## body of half width hw and half length hl: [by, s (where the span [s0, s1] must stop: the stretch's start)], else
-## []. A span of an owner with no body on record counts as the widest and longest body.
-static func opp_hit(sp: RefCounted, owner: Variant, pid: String, c: Dictionary, op: Dictionary, s0: float, _s1: float, hw: float, hl: float) -> Array:
+## body reaching ra toward it (band) of half length hl: [by, s (where the span [s0, s1] must stop: the stretch's start)],
+## else []. A span of an owner with no body on record counts as the widest and longest body, centred.
+static func opp_hit(sp: RefCounted, owner: Variant, pid: String, c: Dictionary, op: Dictionary, s0: float, _s1: float, ra: float, hl: float) -> Array:
 	var X: Dictionary = sp.lanes.piece(pid)
 	var Q: Dictionary = sp.lanes.piece(str(c.q))
 	for f: int in sp.files.get(str(c.q), {}):
@@ -191,7 +210,7 @@ static func opp_hit(sp: RefCounted, owner: Variant, pid: String, c: Dictionary, 
 			if x[1] <= float(c.q0) or (typeof(x[2]) == typeof(owner) and x[2] == owner) or int(x[3]) == FOREIGN:
 				continue
 			var ob: Dictionary = sp.bodies.get(x[2], {})
-			if not opp_fits(op, X, hw, hl, Q, float(ob.get("hw", Conf.BODY_HW)), float(ob.get("hl", 0.5 * Conf.BODY_L))):
+			if not opp_fits(op, X, ra, hl, Q, band(ob, float(op.qside)), float(ob.get("hl", 0.5 * Conf.BODY_L))):
 				return [x[2], maxf(s0, float(c.s0))]
 	return []
 
@@ -215,12 +234,13 @@ static func hl_of(sp: RefCounted, owner: Variant) -> float:
 
 
 ## Invariant C on opposite pair c of piece pid (op its opp) for the spans `on` of pid in its stretch: no two owners in
-## its stretches that do not fit beside each other. ["C piece q a b", ...].
+## its stretches that do not fit beside each other, each widened by its offset toward the other (band, P2-1154).
+## ["C piece q a b", ...].
 static func opp_breaks(sp: RefCounted, pid: String, c: Dictionary, op: Dictionary, on: Array) -> Array:
 	var out := []
 	for x: Array in on:
 		var b: Dictionary = sp.bodies.get(x[2], {})
-		var oh := opp_hit(sp, x[2], pid, c, op, x[0], x[1], float(b.get("hw", Conf.BODY_HW)), hl_of(sp, x[2]))
+		var oh := opp_hit(sp, x[2], pid, c, op, x[0], x[1], band(b, float(op.side)), hl_of(sp, x[2]))
 		if not oh.is_empty():
 			out.append("C %s %s %s %s" % [pid, c.q, x[2], oh[0]])
 	return out

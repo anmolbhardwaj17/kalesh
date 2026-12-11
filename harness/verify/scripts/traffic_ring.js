@@ -71,7 +71,7 @@ const row = {
   popIn: au.popIn, popOut: au.popOut, heldAtEnd: live.held, junctionMaxS: live.junctionMaxS, junctionAt: live.junctionAt, junctionWhy: live.junctionWhy, under: live.under, frame: live.frame,
   bad: au.bad, overlapMax: au.overlapMax, overlapTicks: au.overlapTicks, overlapList: (au.overlapList || []).slice(0, 4), kinds: au.kinds,
   // (P2-1111) the ring on the space ledger (query traffic-space=on): the wait graph's counts and the table's build cost
-  space: info.space ? { loops: au.space?.loops, deadLocks: au.space?.deadLocks, takenOut: au.space?.takenOut, noBlocker: au.space?.noBlocker, noBlockerList: (au.space?.noBlockerList || []).slice(0, 4), stall: au.space?.stall, stallList: (au.space?.stallList || []).slice(0, 4), now: au.space?.now, build: au.space?.build, laneChanges: au.space?.shift?.grants } : null,
+  space: info.space ? { loops: au.space?.loops, deadLocks: au.space?.deadLocks, takenOut: au.space?.takenOut, noBlocker: au.space?.noBlocker, noBlockerList: (au.space?.noBlockerList || []).slice(0, 4), stall: au.space?.stall, stallList: (au.space?.stallList || []).slice(0, 4), now: au.space?.now, build: au.space?.build, laneChanges: au.space?.shift?.grants, lat: au.space?.lat } : null,
   guard: au.guard || { holds: 0, maxS: 0 }, jxSameWay: au.jxSameWay, jxSameWayMax: au.jxSameWayMax, jxList: au.jxList || [], laneChanges: au.laneChanges, slides: au.slides, slideMaxM: au.slideMaxM, stuckList: (au.stuckList || []).slice(0, 2),
   cost: { tickMs: info.cost.tickMs, tickMsMax: info.cost.tickMsMax, frameP50: perf?.frameMs?.p50, frameP95: perf?.frameMs?.p95, drawCalls: perf?.drawCalls, load: [load0?.avg1, load1?.avg1], cores: load1?.cores },
 };
