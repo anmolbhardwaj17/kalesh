@@ -159,7 +159,6 @@ func _cap(o: Variant, b: Dictionary, k: int, line: float, t_me: float) -> float:
 		return line
 	var route: PackedStringArray = b.route
 	var off: PackedFloat32Array = b.off
-	var hw := float(b.hw)
 	var hl := float(b.hl)
 	# (P2-1135) earlier in the serve order: a higher rank, or the same rank and asked before
 	var e_me := Order.eff_of(self, cluster((b.route as PackedStringArray)[k]), route[k - 1] if k > 0 else "", t_me)
@@ -190,7 +189,7 @@ func _cap(o: Variant, b: Dictionary, k: int, line: float, t_me: float) -> float:
 					var fw: Dictionary = sp.follow_of(route[i], c)
 					if fw.is_empty():
 						var op: Dictionary = Follow.opp(sp, route[i], c)
-						if not op.is_empty() and Follow.opp_fits(op, X, hw, hl, Q, WIDE_HW, 0.5 * Conf.BODY_L):
+						if not op.is_empty() and Follow.opp_fits(op, X, Follow.band(b, float(op.side)), hl, Q, WIDE_HW, 0.5 * Conf.BODY_L):
 							continue
 					else:
 						var lv := minf(Follow.along(Q, g0, fw.u), Follow.along(Q, g1, fw.u))
@@ -251,7 +250,8 @@ func safe_s(pid: String, cl: String, hw: float, hl: float) -> float:
 		var fw: Dictionary = sp.follow_of(pid, c)
 		if fw.is_empty():
 			var op: Dictionary = Follow.opp(sp, pid, c)
-			if not op.is_empty() and Follow.opp_fits(op, X, hw, hl, Q, WIDE_HW, 0.5 * Conf.BODY_L):
+			# (P2-1154) the safe line is a place per body size: the body centred (its claim through it reads its offset)
+			if not op.is_empty() and Follow.opp_fits(op, X, Follow.band({}, float(op.side), hw), hl, Q, WIDE_HW, 0.5 * Conf.BODY_L):
 				continue
 		else:
 			var lo := minf(Follow.along(Q, g0, fw.u), Follow.along(Q, g1, fw.u))
@@ -383,8 +383,10 @@ func serve(at := -1.0) -> Array:
 				q.why = str(r.get("why", ""))
 				# (P2-1111) refused by the body of a later request of this junction standing at its own line (its
 				# approach lane's end is in a conflict stretch of this path): that request is not held behind this
-				# one by order, or the two wait on each other for good (a loop of the CP soak, s2605.2 and .3)
-				if not (reqs.has(q.by) and str(reqs[q.by].cluster) == c):
+				# one by order, or the two wait on each other for good (a loop of the CP soak, s2605.2 and .3). (P2-1153)
+				# Nor when refused only by the queue on its own exit (exit_q): a queue backing up from the next junction
+				# never stops the movements crossing its path; a later refusal by C puts it back among those held.
+				if not exit_q(b, j, r) and not (reqs.has(q.by) and str(reqs[q.by].cluster) == c):
 					waiting.append([o, need, false])
 				continue
 			if fol:
@@ -404,6 +406,12 @@ func serve(at := -1.0) -> Array:
 	stats.serves += 1
 	stats.serve_us += Time.get_ticks_usec() - t0
 	return out
+
+
+## (P2-1153) True when ledger refusal r of body record b (last path at route index j) is by L on a piece after its last
+## path: the queue on its own exit, the pieces before free (don't block the box).
+func exit_q(b: Dictionary, j: int, r: Dictionary) -> bool:
+	return str(r.get("why", "")) == "L" and (b.route as PackedStringArray).find(str(r.get("piece", ""))) > j
 
 
 ## The route metre a reservation of the path at route index k reaches: the path's end plus the body's whole length

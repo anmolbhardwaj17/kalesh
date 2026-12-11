@@ -134,6 +134,11 @@ func _ask(owner: Variant, to_pid: String, bias: float) -> Dictionary:
 		stats.cut += 1
 	var old := {"route": b.route, "off": b.off}
 	var old_rear := float(b.rear)
+	# (P2-1154) the sideways bound while the change runs: the band of both lanes, from the new lane's line (the old
+	# lane's line lies `shift` right of it)
+	var r_old: float = (sp.bound(owner) as Vector2).y
+	var r_new := maxf(0.0, Space.lat_room(lanes.piece(to_pid), float(b.hl), hw, 0.0))
+	var sh := float(pl.shift)
 	for pid in b.route:
 		sp._remove(owner, Space.key(pid), [Space.BODY, Space.CLAIM])
 	var nb: Dictionary = pl.nb
@@ -151,6 +156,7 @@ func _ask(owner: Variant, to_pid: String, bias: float) -> Dictionary:
 		"tf": u + float(pl.x_leave) + float(b.hl) + Space.E_M, "tr": old_rear, "wide": wide}
 	b["lat"] = float(cv.c0)
 	b["yaw"] = 0.0
+	b["cband"] = Vector2(minf(-r_new, -sh - r_old), maxf(r_new, -sh + r_old))
 	return {"ok": true, "piece": to_pid, "shift": pl.shift, "cl": cv.cl, "leave": pl.x_leave, "cut": cuts.keys(), "wide": wide.map(func(r: Array) -> String: return str(r[0]))}
 
 
@@ -241,6 +247,7 @@ func step(owner: Variant) -> float:
 	var b: Dictionary = sp.bodies.get(owner, {})
 	if ch.is_empty() or b.is_empty():
 		changes.erase(owner)
+		b.erase("cband")
 		return -1.0
 	var cv: Dictionary = ch.cv
 	var x := float(b.u) - float(ch.u0)
@@ -263,6 +270,7 @@ func step(owner: Variant) -> float:
 		changes.erase(owner)
 		b["lat"] = float(cv.cb)
 		b["yaw"] = 0.0
+		b.erase("cband")
 		stats.done += 1
 		return 1.0
 	return clampf(x / float(cv.cl), 0.0, 1.0)

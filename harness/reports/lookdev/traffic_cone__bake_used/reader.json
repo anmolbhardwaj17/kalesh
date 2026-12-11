@@ -1,0 +1,33 @@
+{
+ "asset": "traffic_cone__bake_used",
+ "sheet": "sheet.jpg",
+ "photo": "photo 2025-10, Google Street View, sent by the owner, owner reference, local only",
+ "maker": "P2-835 builder",
+ "reader": "P2-835 look-dev reader",
+ "model": "sonnet",
+ "batch": [
+  "road_bollard__bake_used",
+  "traffic_cone__bake_used",
+  "plot_barricade__bake_used"
+ ],
+ "bar": "common",
+ "minutes": 6,
+ "rows": [
+  {
+   "differs": "Cone sleeve edges look stair-stepped at 3 m and closer; confirmed faintly, not visible at 10 m",
+   "notice": 3
+  },
+  {
+   "differs": "Photo cones are a deeper red-orange and look dusty and faded; new cone is a cleaner, brighter orange",
+   "notice": 3
+  },
+  {
+   "differs": "Photo cones are small and flat-toned; new cone's white reflective band stays bright and clean, stronger contrast than the photo",
+   "notice": 3
+  },
+  {
+   "differs": "No base wear, tilt or knocked-over variation as seen on real Delhi roadside cones",
+   "notice": 0
+  }
+ ]
+}

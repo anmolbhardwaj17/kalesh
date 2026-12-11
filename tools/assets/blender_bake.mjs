@@ -72,7 +72,7 @@ const FLAGS = ['low', 'high', 'recipe', 'licence', 'url', 'author', 'out', 'ppm'
 const BEVEL_PY = path.join(HERE, 'bevel_blender.py');
 /** (P2-842) The longest UV island a kind may keep, in metres on the model (bake_blender.py split_long): a tall mast's
  * strips are cut into rows, or their length alone sets the atlas scale. */
-export const ISLAND_MAX_M = { bus_stop: 1.1, road_sign: 0.7, sign_post: 0.7, traffic_signal: 0.8, lamp_street_pole: 1.5, electric_pole: 0.8, kit_cables: 0.8, wire_bundle: 0.8, wire_clamps: 0.8, wire_coil: 0.8 };
+export const ISLAND_MAX_M = { plot_barricade: 0.6, bus_stop: 1.1, road_sign: 0.7, sign_post: 0.7, traffic_signal: 0.8, lamp_street_pole: 1.5, electric_pole: 0.8, kit_cables: 0.8, wire_bundle: 0.8, wire_clamps: 0.8, wire_coil: 0.8 };
 /**
  * (P2-840) A kind's island gap and bake margin in px at the shipped side (bake_blender.py, default 6 and 4): the
  * electric pole's head tangle is some hundred line strips 10 to 20 px wide, where a 6 px gap on every side left LOD0 at
@@ -85,7 +85,10 @@ export const GAP_PX = { bus_stop: [4, 2], police_booth: [4, 2], road_sign: [4, 2
  * cage bars stand 14 mm off its glass dome, and a 20 mm cage cast the bars' inner faces from inside the dome, so they
  * baked the glass's normal (sideways, a black bar on the look-dev stage).
  */
-export const CAGE_M = { cp_colonnade_lamp: [0.008, 0.016] };
+export const CAGE_M = { cp_colonnade_lamp: [0.008, 0.016],
+  // (P2-835) the barricade's printed sheet is 6 mm thick between rails 40 mm round: a 20 mm cage on one face starts
+  // behind the other
+  plot_barricade: [0.01, 0.02] };
 /**
  * (P2-1011) Printed plates baked into a kind's albedo (bake_blender.py add_print): the slot's faces turned to `normal`
  * on the plate's plane draw the image, its top left at `origin`, `u` across and `v` down (metres, Blender space of the
@@ -130,6 +133,14 @@ export const PRINTS = {
     origin: [0.9, 0, 2.9], u: [-1.8, 0, 0], v: [0, 0, -0.9], normal: [0, 1, 0] }],
   sign_post: [{ slot: 'print_sign', image: 'game/assets/library/sign_post/sign_post_print_sign_albedo.png',
     origin: [0.3, 0, 2.9], u: [-0.6, 0, 0], v: [0, 0, -0.9], normal: [0, 1, 0] }],
+  // (P2-835) the barricade's sheet from the code kind's panel (plot_barricade.gd IMAGES, plot_barricade_panel.png 1024 by
+  // 240): only its middle cell (x 0.16 to 0.84: the Hindi and English lines, no hazard stripes; the dated photos, owner
+  // photo 05 of 2026-11-14 and Commons 2017 and 2020, show a plain yellow sheet with the force's name, reader P2-835) at
+  // its own aspect in the middle of both broad faces (barriers_blender.py SHEET: z 0.62 to 1.06, the faces at y +-0.003;
+  // the ends keep the sheet's paint, PANEL); read from +y the reader's right is Blender -x, from -y it is +x; gain 0.85,
+  // a painted sheet's yellow, and `lift` for an enamel black
+  plot_barricade: [[1, 0.003], [-1, -0.003]].map(([s, y]) => ({ slot: 'print_sign', image: 'game/assets/library/plot_barricade/plot_barricade_print_sign_albedo.png',
+    crop: [0.16, 0, 0.84, 1], gain: 0.85, lift: 0.022, origin: [s * 0.638, y, 1.06], u: [-s * 1.276, 0, 0], v: [0, 0, -0.44], normal: [0, s, 0] })),
   // (P2-848) the bins' printed panels from the code kind's atlas (dustbin_street.gd _panel: 0.3 by 0.3 m, 0.42 to 0.72 m
   // up; the green bin's cell the top half, the blue's the bottom) on each bin's front, which leans out 4 cm over its
   // height (booths_blender.py BFOOT to BTOP: the plane y 0.2893 at z 0.42 to 0.3126 at 0.72, read from +y, the reader's

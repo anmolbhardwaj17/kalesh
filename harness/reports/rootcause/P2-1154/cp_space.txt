@@ -1,0 +1,9 @@
+verify only traffic_ring_cp_space
+  build: ok (8 s)
+  driver: godot, Godot 4.7.2.stable Apple M2 Pro (Apple8) (metal, forward_plus)
+  boot: ok (8313 ms to ready)
+  scenario traffic_ring_cp_space: ok
+    WARN load time 7865 ms is over the warn budget 3000 ms
+
+VERIFY ONLY: OK  scenarios 1/1  console errors 0
+report: harness/reports/latest.json   screenshots: harness/reports/shots/

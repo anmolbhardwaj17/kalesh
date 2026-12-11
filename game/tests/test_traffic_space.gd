@@ -18,6 +18,7 @@ const LanesSys := preload("res://world/systems/lanes.gd")
 const ConfTest := preload("res://tests/test_traffic_conflicts.gd")
 const SpaceRing := preload("res://ai/traffic_space_ring.gd")
 const Live := preload("res://ai/traffic_live.gd")
+const Follow := preload("res://ai/traffic_follow.gd")
 
 var t
 var tree: SceneTree
@@ -507,6 +508,61 @@ func test_ring_wait_then_grant_moves() -> void:
 	traffic.free()
 	if clock != null:
 		clock.t = t_was
+
+
+## (P2-1154) The sideways offset of a body on the ledger, on two opposite-way lanes 3.5 m apart (3.8 m wide, so their
+## corridors overlap: an opposite side pair, a wide two-way road). Two cars centred abreast fit (granted, invariants
+## hold). One slid 1.75 m toward the other with its record written past the ledger (as the live ring's slide was
+## before: the ledger copied the offset only in _decide) breaks invariant C by the offset widened widths and the bound
+## (B). The ledger's slide of the same step is clamped to the body's bound (lane half width less its half width), and
+## C holds again. A claim beside a body slid to its bound compares the widened width: the widest body fits beside the
+## car centred and not beside it slid. Fails on the code before P2-1154 (no offset, no bound).
+func test_offset_widens_the_width_check() -> void:
+	var o := O + Vector3(2400, 0, 0)
+	var lanes := _made([
+		["ON", "lane", _line(o, Vector3.ZERO, Vector3(0, 0, -100), 4), [], [], 3.8],
+		["OS", "lane", _line(o, Vector3(3.5, 0, -100), Vector3(3.5, 0, 0), 4), [], [], 3.8]])
+	Conf.build(lanes, ConfTest._all(lanes))
+	var sp: RefCounted = Space.new(lanes)
+	var pc: Array = Conf.of(lanes.piece("ON")).filter(func(c: Dictionary) -> bool: return str(c.q) == "OS")
+	var op: Dictionary = Follow.opp(sp, "ON", pc[0]) if not pc.is_empty() else {}
+	t.ok(not op.is_empty() and absf(float(op.get("gap", 0.0)) - 3.5) < 0.05, "ON and OS are an opposite side pair 3.5 m apart (%s)" % [op])
+	var ea: Dictionary = sp.enter(1, PackedStringArray(["ON"]), 50.0, 2.2, 0.9)
+	var eb: Dictionary = sp.enter(2, PackedStringArray(["OS"]), 50.0, 2.2, 0.9)
+	var v0: Array = sp.violations()
+	t.ok(bool(ea.ok) and bool(eb.ok) and v0.is_empty(), "two cars centred abreast on the two-way road fit (%s, %s, %s)" % [ea, eb, v0])
+	# OS lies right of ON (east of a north-bound line): left is +, so 1.75 m toward it is -1.75
+	var rec: Dictionary = sp.bodies[1]
+	rec["ofs"] = -1.75
+	rec["lat"] = -1.75
+	var v1: Array = sp.violations()
+	var c1 := v1.filter(func(x: String) -> bool: return x.begins_with("C "))
+	print("    slid 1.75 m toward the other past the ledger: violations %s" % [v1])
+	t.ok(not c1.is_empty(), "a car slid 1.75 m toward the car abreast breaks invariant C by the offset widened widths (%s)" % [v1])
+	rec["ofs"] = 0.0
+	rec["lat"] = 0.0
+	var has := sp.has_method("slide") and sp.has_method("bound")
+	t.ok(has, "the ledger keeps a body's sideways offset and its bound (slide, bound)")
+	if not has:
+		return
+	var got: float = sp.slide(1, -1.75)
+	var bd: Vector2 = sp.bound(1)
+	var st: Dictionary = sp.lat_stats
+	print("    the ledger's slide of 1.75 m toward the other: offset %.3f m, bound [%.3f, %.3f] m, clamps %d, largest offset %.3f m, largest bound %.3f m" % [
+		got, bd.x, bd.y, int(st.clamps), float(st.ofsMax), float(st.boundMax)])
+	t.ok(absf(got - bd.x) < 1e-4 and absf(bd.x + (1.9 - 0.9 - Space.SPARE_M)) < 1e-3 and int(st.clamps) == 1,
+		"a slide step past the bound is clamped to it: offset %.3f m, bound %.3f m (lane half width 1.9 less half width 0.9 less %.2f), clamps %d" % [got, bd.x, Space.SPARE_M, int(st.clamps)])
+	var v2: Array = sp.violations()
+	t.ok(v2.is_empty() and absf(float(sp.bodies[1].ofs) - got) < 1e-6, "clamped, invariant C holds and the record keeps the offset (%s)" % [v2])
+	# a claim beside: the widest body (hw 1.4) fits beside the car centred (1.4 + 0.9 + 0.3 = 2.6 m) and not beside it
+	# slid to its bound (1.4 + 0.9 + 0.98 + 0.3 = 3.58 m over the 3.5 m gap)
+	sp.drop(2)
+	var slid: Dictionary = sp.claim(3, [["OS", 40.0, 60.0]], Space.CLAIM, Conf.BODY_HW)
+	sp.slide(1, 0.0)
+	var mid: Dictionary = sp.claim(3, [["OS", 40.0, 60.0]], Space.CLAIM, Conf.BODY_HW)
+	print("    the widest body beside the car slid to its bound %s, beside it centred %s" % [slid, mid])
+	t.ok(not bool(slid.ok) and str(slid.get("why", "")) == "C" and bool(mid.ok), "a claim beside reads the widened width: refused beside the slid car, granted beside it centred (%s, %s)" % [slid, mid])
+	t.ok(sp.violations().is_empty(), "invariants hold after (%s)" % [sp.violations()])
 
 
 ## A ring body put down by hand as traffic_spawn.gd does (P2-1136 scratch): entered, a short claim, joined and drawn.

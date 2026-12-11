@@ -3795,3 +3795,21 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-11 07:08 refine R-203 added from P2-1141 [check] save: Continue does not put the player back at the saved place, so the second run starts from the step's query (cp_auto_stand, 19:30)
 - 2026-12-11 07:08 refine R-204 added from P2-1141 [check] harness: 3 save folders from older crashed runs remain; node harness/bin/relaunch.mjs --leftovers --clean removes them
 - 2026-12-11 07:08 refine R-199 closed by P2-1141: relaunch step and gp_slice_m01_m02 built and passing
+- 2026-12-11 07:11 [P2-1142] start (attempt 1): HUD words readable over any ground: one contrast check for every text group (HUD refine pass, 5 rows)
+- 2026-12-11 07:19 [P2-1153] done: exit_q lands alone on main: a junction request refused only by the queue on its own exit holds no later request by order. Unit test fails on main's code, passes after; 103 traffic tests incl. safe line and the platoon rank. CP 12.3 s (main 12.3), ITO 0 s, frame 23.7 s under 25, cluster 11.4 grants a minute; 0 overlaps, 0 dead locks, stall 0; shots read. check:merge OK 72fe7bf84. Alone it changes nothing at the three sites: the P2-1138 CP stand came with the apart rule.
+- 2026-12-11 07:19 refine R-205 added from P2-1153 [check] traffic: file is now 608 lines, the module size tripwire warns
+- 2026-12-11 07:20 [P2-1154] start (attempt 1): The space ledger keeps each body's sideways offset and bounds it, and its width checks count it
+- 2026-12-11 07:26 [P2-835] done: road_bollard, traffic_cone and plot_barricade baked through the Blender path with wear, look-dev sheets read by an independent reader; all three LOCK OK on the common bar (barricade after round 2: plain yellow panel). check:merge OK aee972986.
+- 2026-12-11 07:26 refine R-206 added from P2-835 [3m] plot_barricade: clean paint with no dust at the feet
+- 2026-12-11 07:26 refine R-207 added from P2-835 [3m] plot_barricade: panel shade a little off the frame
+- 2026-12-11 07:26 refine R-208 added from P2-835 [3m] plot_barricade: seam lines across the sheet cells and no mesh top section
+- 2026-12-11 07:26 refine R-209 added from P2-835 [3m] plot_barricade: text smaller and thinner than the photo, Hindi line dark not red
+- 2026-12-11 07:26 refine R-210 added from P2-835 [10m] road_bollard: thin at 10 m
+- 2026-12-11 07:26 refine R-211 added from P2-835 [check] road_bollard: needs a dated photo of this kind
+- 2026-12-11 07:26 refine R-212 added from P2-835 [3m] traffic_cone: cleaner and brighter than the photo, sleeve edge steps
+- 2026-12-11 07:26 refine R-213 added from P2-835 [check] lookdev: 3 m cells frame the bollard small
+- 2026-12-11 07:27 [P2-867] start (attempt 1): Railings and fences (B8): wall_railing and cc_median_fence through the Blender path
+- 2026-12-11 07:52 [P2-1154] done: The space ledger keeps each body's sideways offset (ofs), bounds it to the lane (bound, slide), and every width check reads one helper (band). New test fails on main, passes after; 101 traffic tests. CP: 0 overlaps, 0 dead locks, stall 0, stand 12.3 s (main 12.3); ITO stand 0 s; tick 4.6 to 6.0 ms at load 5 to 16. check:merge OK b8f610dae.
+- 2026-12-11 07:52 refine R-214 added from P2-1154 [check] traffic: Space.blocker uses the old lane's ofs for the new lane's spans, not the curve offsets c0 and cb
+- 2026-12-11 07:52 refine R-215 added from P2-1154 [check] traffic: 5 bodies taken out as stuck in the CP run, not compared with main
+- 2026-12-11 07:52 [P2-1155] start (attempt 1): Side by side lanes run together where the bodies' offsets leave room: the apart rule on the offset bound
