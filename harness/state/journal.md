@@ -4030,3 +4030,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-11 20:17 [P2-1187] start (attempt 1): Window red: the Godot test suite runs past its 420 s limit
 - 2026-12-11 20:18 added 24 tasks: P2X-001, P2X-002, P2X-003, P2X-004, P2X-005, P2X-006, P2X-007, P2X-008, P2X-009, P2X-010, P2X-011, P2X-012, P2X-013, P2X-014, P2X-015, P2X-016, P2X-017, P2X-018, P2X-019, P2X-020, P2X-021, P2X-022, P2X-023, P2X-024
 - 2026-12-11 20:18 [P2-491] edited: title, desc, accept
+- 2026-12-11 20:18 [P2-491] edited: type tooling (+3 lines)
