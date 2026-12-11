@@ -1,0 +1,37 @@
+{
+  "_doc": "Wanted rules numbers, Lal Batti (P2-1147, GAME.md 'Police and wanted'). Read by game/police/wanted_core.gd (validate() names a bad row). crimes: what a crime event of each kind does to the level: add raises it, atLeast sets it to at least that, policeOnly counts it only when a police unit saw it (no witness call). A shot_public event with near_police true is read as shot_near_police. levels: one row per level 1 to 5; the search circle radius round the last seen place, the seconds unseen and outside it that clear the level, and the response the pursuit task reads (cars to carsMax). maxLevel caps the level: rows 4 and 5 wait for RELEASE. witness: an unseen crime with witnesses is phoned in after callS unless every witness is farther than rangeM from the player before the call ends. busted: held holdS on foot (an officer within rangeM while the player is stopped or down) or boxed in a stopped vehicle for holdS. outcome: the share of money lost and the weapon ids a bust takes. stations and hospitals: where the player wakes (the nearest of the list); invented names (respect rule: the police force is invented, no real unit names), points in WGS84 like spawn_pins.json, read as centre block metres. Starting numbers, tuned in playtests.",
+  "version": 1,
+  "maxLevel": 3,
+  "crimes": {
+    "assault": { "add": 1 },
+    "civilian_hurt": { "add": 1 },
+    "civilian_killed": { "atLeast": 2 },
+    "shot_public": { "add": 1 },
+    "shot_near_police": { "add": 2 },
+    "police_hurt": { "atLeast": 3 },
+    "red_light": { "add": 1, "policeOnly": true },
+    "wrong_side": { "add": 1, "policeOnly": true }
+  },
+  "levels": [
+    { "level": 1, "radiusM": 150, "clearS": 15, "response": { "foot": 2, "cars": 1, "carsMax": 1, "barricade": false, "armed": false } },
+    { "level": 2, "radiusM": 250, "clearS": 30, "response": { "foot": 2, "cars": 2, "carsMax": 3, "barricade": true, "armed": false } },
+    { "level": 3, "radiusM": 400, "clearS": 45, "response": { "foot": 2, "cars": 4, "carsMax": 4, "barricade": true, "armed": true } },
+    { "level": 4, "radiusM": 600, "clearS": 60, "response": { "foot": 4, "cars": 5, "carsMax": 6, "barricade": true, "armed": true, "roadblocks": true, "spikes": true } },
+    { "level": 5, "radiusM": 800, "clearS": 75, "response": { "foot": 4, "cars": 6, "carsMax": 8, "barricade": true, "armed": true, "roadblocks": true, "spikes": true, "air": true } }
+  ],
+  "witness": { "callS": 5.0, "rangeM": 60.0 },
+  "busted": { "holdS": 3.0, "rangeM": 2.0 },
+  "outcome": { "moneyShare": 0.1, "guns": ["pistol", "revolver", "shotgun", "smg", "rifle"] },
+  "stations": [
+    { "id": "thana_indraprastha", "name": "Thana Indraprastha", "lat": 28.6286, "lon": 77.2405 },
+    { "id": "thana_qila_road", "name": "Thana Qila Road", "lat": 28.6530, "lon": 77.2380 },
+    { "id": "thana_panchkuian", "name": "Thana Panchkuian Marg", "lat": 28.6365, "lon": 77.2085 },
+    { "id": "thana_ajmeri_darwaza", "name": "Thana Ajmeri Darwaza", "lat": 28.6415, "lon": 77.2225 }
+  ],
+  "hospitals": [
+    { "id": "sethi_seva", "name": "Sethi Seva Hospital", "lat": 28.5675, "lon": 77.2095 },
+    { "id": "jan_kalyan", "name": "Jan Kalyan Aspataal", "lat": 28.6395, "lon": 77.2405 },
+    { "id": "shanti_seva", "name": "Shanti Seva Aspataal", "lat": 28.6320, "lon": 77.2030 },
+    { "id": "nayi_subah", "name": "Nayi Subah Aspataal", "lat": 28.6440, "lon": 77.2130 }
+  ]
+}
