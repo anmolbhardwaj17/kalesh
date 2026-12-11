@@ -1,0 +1,48 @@
+{
+  "_doc": "Combat rules numbers (P2-1144, GAME.md 'Combat and on foot' and 'Shooting and aiming'). Read by game/combat/combat_core.gd (validate() names a bad row). Times in seconds carry an S suffix; move windows are in sim ticks (60 a second) so the animation task can retime them per move. Starting numbers, tuned in playtests.",
+  "version": 1,
+  "tickHz": 60,
+  "bufferS": 0.2,
+  "kinds": {
+    "player": { "health": 100, "staggers": false, "knockdown": false, "regen": { "delayS": 8.0, "to": 50, "perS": 10.0 } },
+    "basic": { "health": 100, "staggers": true, "knockdown": true }
+  },
+  "block": { "meleeTakenShare": 0.3 },
+  "dodge": { "iframeTicks": 15, "recoveryTicks": 9 },
+  "stagger": { "hits": 2, "windowS": 1.5, "staggerS": 1.0 },
+  "knockdownS": 1.6,
+  "melee": {
+    "fists": {
+      "combo": [
+        { "id": "jab", "damage": 10, "windup": 7, "active": 4, "recovery": 14 },
+        { "id": "cross", "damage": 10, "windup": 7, "active": 4, "recovery": 14 },
+        { "id": "hook", "damage": 20, "windup": 12, "active": 5, "recovery": 22, "knockdown": true }
+      ]
+    },
+    "lathi": {
+      "combo": [
+        { "id": "swing", "damage": 25, "windup": 16, "active": 5, "recovery": 18 },
+        { "id": "backswing", "damage": 25, "windup": 16, "active": 5, "recovery": 22 }
+      ]
+    },
+    "bat": {
+      "combo": [
+        { "id": "swing", "damage": 25, "windup": 16, "active": 5, "recovery": 18 },
+        { "id": "backswing", "damage": 25, "windup": 16, "active": 5, "recovery": 22 }
+      ]
+    }
+  },
+  "pistol": {
+    "rounds": 12,
+    "damage": 34,
+    "rangeM": 40.0,
+    "shotTicks": 12,
+    "reloadTicks": 90,
+    "zones": { "head": 2.0, "torso": 1.0, "limbs": 0.75 },
+    "lock": { "rangeM": 25.0, "holdS": 0.5 }
+  },
+  "thrown": {
+    "brick": { "damage": 15, "stunS": 1.5 },
+    "bottle": { "damage": 15, "stunS": 1.5 }
+  }
+}
