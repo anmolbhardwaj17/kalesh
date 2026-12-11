@@ -18,6 +18,10 @@ node bin/cutroom.mjs scout [--config <file>] [--piece <id>]
                                                         the adapter's scout: all subjects, or a piece's clips
 node bin/cutroom.mjs capture --piece <id> --level <previs|final> --shape <WxH> [--config <file>]
                                                         the plates of a piece, written as a manifest
+node bin/cutroom.mjs status <piece> [--config <file>]   the board of a piece: each stage, who runs it, its file, its state
+node bin/cutroom.mjs next <piece> [--config <file>]     the one next step: RUN, SPAWN with a brief, READY or SHELVED
+node bin/cutroom.mjs brief <piece> --role <role> [--stage <stage>] [--config <file>]
+                                                        a role's brief: inputs, its one output, house rules, skills
 node bin/cutroom.mjs demo                               make the demo project's clips and sounds
 node bin/cutroom.mjs --help
 ```
@@ -90,6 +94,34 @@ A row is trusted only after one piece has passed with it. Until then it carries 
 `cutroom new <id> --format <row>` makes `<pieces>/<id>/piece.json`: the format id, whether the row is untested, the date, and a copy of the row's stages, shapes and length, so a later change to the row does not move a piece in flight. The showrunner then writes `brief.json` beside it.
 
 The brief is checked against its row (`src/formats.mjs` `checkBrief`, and `cutroom validate brief`): the shapes and the frame rate must be the row's, the length inside the row's range and the range of each chosen shape, the structure must end inside the length, the brief holds as many candidate lines as the row asks with the chosen `line` among them, a `track` when the row has music and none when it has no sound, and only the layers and platforms the row allows. Each refusal names the field: `length_s must be 12 to 30 s for short_vertical, got 45`.
+
+## The piece board
+
+`src/board.mjs` reads a piece's files and says where it stands. It keeps no state of its own: the files are the state. `src/stages.mjs` says, for each stage, who runs it, the one file it writes, the stages it reads and how its file is checked. The crew rows (title, skills, what the role never does) are in `crew/roles.json`.
+
+| Stage | Who | Writes | Reads |
+|---|---|---|---|
+| treatment | showrunner | `brief.json` (checked against its row) | the format row |
+| scout | producer: `cutroom scout --piece <id>` | `scout.json` (points at the adapter's shot log) | treatment |
+| plan | dp | `plan.json` | treatment, scout |
+| previs | producer: `cutroom capture --level previs` | `<output>/plates/<id>_previs_<master>.json` | plan |
+| animatic | editor | `animatic.json` (an edit list, `"stage": "animatic"`) | treatment, plan, previs |
+| plates | producer: `cutroom capture --level final` | `<output>/plates/<id>_final_<master>.json` | plan, animatic |
+| edit | editor | `edit.json` | treatment, plan, animatic, plates |
+| sound | sound | `sound.json` | treatment, edit |
+| finish | finisher | `delivery.json` | treatment, scout, edit, sound |
+| preflight | producer: `cutroom preflight --piece <id>` | `preflight.json` (`verdict`, `checks`) | treatment, finish |
+| critic | critic | `critic.json` (`verdict`, `notes` with a time each) | treatment, finish, preflight. Never the plan or the edit list |
+| fix | showrunner | `fix.json` (`redo`: the stages to redo, a note each) | treatment, preflight, critic |
+
+A piece runs the stages of its format row (the copy in `piece.json`). A stage is done when its file exists, passes its check and is not older than any file it reads. The board walks the stages in order and stops at the first one that is not done; `next` prints the one step for it: `RUN <command>` for a producer stage, or `SPAWN <role>` followed by the role's brief. The reason is always named: `no output yet`, `plan.json does not validate: shots[0].lens.focal_mm must be at least 8, got 2`, `plan.json is older than its input scout.json (scout)`.
+
+- A preflight fail goes back to the maker its first failed check names (`"stage": "sound"`), or the finisher.
+- A critic fail opens the fix stage, once. The stages `fix.json` names must then be rewritten after it; preflight and critic run again into `preflight_2.json` and `critic_2.json`. A second fail is `SHELVED`, and stays shelved whatever changes after it.
+- A verdict file that is there while a stage before it has no output (or, in the fix round, is not redone) was written at a maker stage: `REFUSED` until it is deleted. A maker never scores.
+- A machinery test never reaches `READY`: a piece with no `piece.json` (made by hand), one whose stages lost some of its row's, or one with a stage skipped while a later stage has a file. `status` prints the label and the reason.
+
+`next` exits 0 on RUN, SPAWN and READY, and 1 on SHELVED, REFUSED and HELD. `brief <piece> --role <role>` prints the brief of the role's stage the board holds, or its first stage not done (`--stage` picks one): the inputs, the one output path, the house rule files from the config and the role's skills, under 4 KB.
 
 ## The seven file kinds
 
