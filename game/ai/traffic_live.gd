@@ -362,6 +362,12 @@ static func info(t: Node) -> Dictionary:
 ## likely as a turn. (P2-1013) A way whose first BLOCK_M (past a junction path, on the lane it leads into) holds a
 ## vehicle nobody drives, the player's parked car among them, is taken only when no other is open: a junction path
 ## leaves no room to go round it (a two-wheeler stood 91 s on one behind the player's car in P2-958). "" when none.
+## (P2-1155) On the space ledger a junction path only when the way on after it is built too (way_on_built): a path is
+## never the route's last piece (its reservation needs the exit after it), so a route that took a path next_of would
+## not leave ended on it, and the body stood at its line asking with no exit, naming no blocker (the frame: a body put
+## down on f:s1887.4:0 took f:jf4853.13:0 at t 39.4, whose next f:s2081.4:0 runs into a dead end one piece past the
+## DEPTH the lane's look reached: _goes_on looks DEPTH pieces from the piece it judges, so it judges the path's next
+## DEPTH - 1 deep from the lane and DEPTH deep from the path).
 static func next_of(t: Node, a: Dictionary, p: Dictionary) -> String:
 	var mode := str(a.mode)
 	var e := TG.dir(p.pts, true)
@@ -373,6 +379,8 @@ static func next_of(t: Node, a: Dictionary, p: Dictionary) -> String:
 		var q: Dictionary = t.lanes.piece(str(n))
 		# (P2-1111) on the space ledger only onto pieces whose conflict table is built
 		if q.is_empty() or (t.sring and not q.has("cfb")) or not LaneRouter.usable(q, mode) or (q.pts as PackedVector3Array).size() < 2 or not TG.joins(p, q) or not _goes_on(t, q, mode, DEPTH):
+			continue
+		if t.sring and str(q.get("kind", "")) == "path" and not way_on_built(t, q, mode, DEPTH):
 			continue
 		var w := (3.0 if e.dot(TG.dir(q.pts, false)) > 0.9 else 1.0) * (0.001 if _blocked(t, q, stills) else 1.0)
 		ids.append(str(n))
@@ -386,6 +394,22 @@ static func next_of(t: Node, a: Dictionary, p: Dictionary) -> String:
 		if r <= 0.0:
 			return ids[j]
 	return ids[ids.size() - 1]
+
+
+## (P2-1155) True when junction path q leads on (its `next`) to a piece next_of would take after it on the space ledger:
+## loaded, its conflict table built (cfb), usable by the mode, joining q and no dead end within DEPTH; a path after it
+## the same way, `depth` deep at most.
+static func way_on_built(t: Node, q: Dictionary, mode: String, depth: int) -> bool:
+	if depth <= 0:
+		return false
+	for n: Variant in q.next:
+		var r: Dictionary = t.lanes.piece(str(n))
+		if r.is_empty() or not r.has("cfb") or not LaneRouter.usable(r, mode) or (r.pts as PackedVector3Array).size() < 2 or not TG.joins(q, r) \
+				or not _goes_on(t, r, mode, DEPTH):
+			continue
+		if str(r.get("kind", "")) != "path" or way_on_built(t, r, mode, depth - 1):
+			return true
+	return false
 
 
 ## The vehicles nobody drives among the traffic's bodies (traffic_player.gd appends them after the agents).

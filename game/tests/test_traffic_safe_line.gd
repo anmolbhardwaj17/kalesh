@@ -106,6 +106,10 @@ static func w_breaks(J: RefCounted) -> Array:
 				var g1 := minf(float(c.q1), f1)
 				if g1 <= g0:
 					continue
+				# (P2-1155) a pair whose lines never meet: no break when the body's band fits beside the widest one
+				var ap: Dictionary = Follow.apart(sp, pid, c)
+				if not ap.is_empty() and Follow.opp_fits(ap, X, Follow.band(b, float(ap.side)), float(b.hl), Q, Junction.WIDE_HW, 0.5 * Conf.BODY_L):
+					continue
 				var fw: Dictionary = sp.follow_of(pid, c)
 				if fw.is_empty():
 					# an opposite pair: no break when the body fits beside the widest one (else whole-stretch)
