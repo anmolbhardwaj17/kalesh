@@ -3752,3 +3752,28 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-11 06:32 replan RP-197 from note mmxia73ge: applied: Mode BLENDER LANE PAUSED switched off, BLENDER LANE BACK on (CLAUDE.md Modes, decisions.md 2026-12-11); Blender lane resumes in .worktrees/blender
 - 2026-12-11 06:32 mentor message mmxia73ge handled (triage direction): Done: the Blender lane is back on. It starts now with P2-835 (street bollards, cones and barricades through the Blender path), next to the world lane. Heavy runs still share two slots so memory stays in check.
 - 2026-12-11 06:33 [P2-835] start (attempt 1): Street bollards and barricades (B6 part 1): road_bollard, traffic_cone and plot_barricade through the Blender path
+- 2026-12-11 06:39 added 12 tasks: P2-1141, P2-1142, P2-1143, P2-1144, P2-1145, P2-1146, P2-1147, P2-1148, P2-1149, P2-1150, P2-1151, P2-1152
+- 2026-12-11 06:40 [P2-1141] tagged: lane gameplay, look false
+- 2026-12-11 06:40 [P2-1142] tagged: lane gameplay, look false
+- 2026-12-11 06:40 [P2-1143] tagged: lane gameplay, look false
+- 2026-12-11 06:40 [P2-1144] tagged: lane gameplay, look false
+- 2026-12-11 06:40 [P2-1145] tagged: lane gameplay, look false
+- 2026-12-11 06:40 [P2-1146] tagged: lane gameplay, look false
+- 2026-12-11 06:40 [P2-1147] tagged: lane gameplay, look false
+- 2026-12-11 06:40 [P2-1148] tagged: lane gameplay, look false
+- 2026-12-11 06:40 [P2-1149] tagged: lane gameplay, look false
+- 2026-12-11 06:40 [P2-1152] tagged: lane gameplay, look false
+- 2026-12-11 06:40 [P2-1150] tagged: lane world, look false
+- 2026-12-11 06:40 [P2-1151] tagged: lane blender, look auto
+- 2026-12-11 06:40 order set: P2-1141, P2-1142, P2-1143, P2-1149, P2-1144, P2-1145, P2-1146, P2-1147, P2-1148, P2-1152
+- 2026-12-11 06:41 [P2-1144] edited: desc+
+- 2026-12-11 06:41 [P2-1145] edited: desc+
+- 2026-12-11 06:41 [P2-1146] edited: desc+
+- 2026-12-11 06:41 [P2-1147] edited: desc+
+- 2026-12-11 06:41 [P3-019] skipped: replaced by the gameplay lane split P2-1144 (combat rules), P2-1145 (protection rules and no-combat zones), P2-1146 (fighter brain), planner REPLAN 2026-12-11
+- 2026-12-11 06:41 [P3-018] edited: title, desc, accept
+- 2026-12-11 06:41 [P3-029] deps now: P3-019, P2-289, P2-165, P2-1144, P2-1145, P2-1146
+- 2026-12-11 06:41 [P3-030] deps now: P3-029, P2-1144
+- 2026-12-11 06:41 [P3-031] deps now: P3-018, P3-028, P3-030, P3-016, P2-961, P2-1147, P2-1145
+- 2026-12-11 06:41 [P3-031] edited: desc+
+- 2026-12-11 06:41 [P3-035] deps now: P3-002, P3-018, P3-019, P2-1147
