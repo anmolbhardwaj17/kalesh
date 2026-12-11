@@ -1,0 +1,194 @@
+[
+  {
+    "phase": "P2",
+    "title": "Quit and continue in the harness: a relaunch step that keeps the save, proven by the slice scenario gp_slice_m01_m02",
+    "desc": "Gameplay lane (harness/design/GAMEPLAY_TRACK.md, GAMEPLAY TRACK mode). Worktree .worktrees/lane2, a new branch from an up to date main. Foundation piece the slice was missing (refine row R-199, from P2-1077): the harness cannot quit the game and continue, so M02's play script starts from the save fixture m01 and the slice was never played in one sitting. Build a scenario step (for example `relaunch`) in the harness Godot driver (harness/bin: godot.mjs, driver.mjs or the scenario runner, whichever owns the game process) that quits the game the way a player does (the window close path, so game/core/save_service.gd writes its 'quit' autosave), then starts the game again on the same user data folder with no save fixture, so the play scene loads the profile (Continue). Then write scenario gp_slice_m01_m02 in harness/verify/scripts/ (real inputs only): a new game at the auto stand (spawn pin pd01_auto_stand, golden corridor x 0.660 to 0.740 km, y 4.620 to 4.800 km), talk to the elder, M01 to its pass card, relaunch, Chacha's phone text, reply, M02 to its pass card. Reuse the M01 and M02 play script steps (harness/verify/milestones/M01.js and M02.js) as helpers; do not change their beats. Files: harness tooling, harness/verify/scripts/gp_*.js, harness/verify/scenarios.json (append only), docs/GAME_HOOKS.md (append only). Never edit game/world, game/render, game/ai, game/vehicles, streaming, kits or bake inputs. New to play for this block: the slice (new game, M01, quit, continue, M02) in one sitting. Pillar: Three lives, one city.",
+    "accept": [
+      "Scenario gp_relaunch_save: the relaunch step quits through the window close path and starts again on the same user data; save seq, the driver's money and the mission flags read through state() are equal before and after (both printed)",
+      "Scenario gp_slice_m01_m02 with real inputs only: new game, M01 to its pass card, relaunch, continue, the phone text, M02 to its pass card; state().progress holds both bests, both fares and the bag flag; shots slice_m01_pass, slice_continue and slice_m02_pass read",
+      "The relaunch time (quit to control back) is printed with the machine load; the step is documented in docs/GAME_HOOKS.md; refine row R-199 is closed"
+    ],
+    "deps": [],
+    "agent": "builder",
+    "priority": 2,
+    "kind": "feature",
+    "type": "tooling",
+    "model": "opus"
+  },
+  {
+    "phase": "P2",
+    "title": "HUD words readable over any ground: one contrast check for every text group (HUD refine pass, 5 rows)",
+    "desc": "Gameplay lane (harness/design/GAMEPLAY_TRACK.md). Worktree .worktrees/lane2, a new branch from an up to date main. HUD refine pass, sorted car then 10 m, as a class fix: five open rows of the hud system are one class, text or icons that do not read over bright or busy ground by day: R-095 (speed backing over shadowed road), R-151 (dim wanted stars over bright foliage), R-157 (world prompt halo contrast 2.6 over a pale yellow auto roof), R-189 (M01 station caption mid fade over sunlit asphalt), R-196 (SAVED and MISSION DONE low contrast by day). Fix it once in the shared look kit (game/ui/hud/hud_style.gd, its halo and soft shadow), never per element, and keep the owner's GTA VI look (Anmol 2026-12-10: \"just straight up copy paste how gta 6 has it\"; harness/design/HUD_GTA6_REFERENCE.md \"Owner direction 2026-12-10\"): white text straight on the world with a soft shadow, no panels back. Add a test that renders every HUD text and icon group (tracker, banner, timer, money, speed, hints, prompt, caption, compass, wanted, weapon, Saved note) over four fixed grounds: sunlit asphalt at noon, a pale yellow auto roof, bright foliage at noon, and a night street under a lamp, and fails on any group below the bar. Close the five rows with --refine notes on the done line; any other hud row the test now passes (R-140, R-185, R-194) is closed too. Files: game/ui/hud/, game/tests/test_hud_*.gd, the HUD sheet tool. Never edit game/world, render, ai, vehicles, streaming, kits or bake inputs. Pillar: Filmi, never cheap.",
+    "accept": [
+      "game/tests/test_hud_contrast.gd measures every HUD text and icon group over the four fixed grounds and fails when a word group is under 4.5 or an icon or star under 3.0 contrast with its surround; it fails on the main tree before the fix for at least the rows named (output pasted)",
+      "After the one fix in hud_style.gd the test is green and prints each group's lowest contrast, day and night; rows R-095, R-151, R-157, R-189 and R-196 are closed",
+      "The HUD side by side sheet (day and night M01 frames beside the owner's GTA VI images) is read by an independent reader at the common bar: no panel came back and no group reads heavier than the reference"
+    ],
+    "deps": [],
+    "agent": "builder",
+    "priority": 2,
+    "kind": "polish",
+    "type": "system",
+    "model": "opus"
+  },
+  {
+    "phase": "P2",
+    "title": "A stolen car that flees: the chaser's flee mode and the cop's pursuit drill COP1 from Connaught Place toward ITO",
+    "desc": "Gameplay lane (harness/design/GAMEPLAY_TRACK.md). Worktree .worktrees/lane2, a new branch from an up to date main. First piece of M03 Barricade at ITO (harness/data/milestones.json M03, beats 2 and 3): Meera in the patrol car chases the stolen getaway car from Connaught Place toward ITO. Add a flee mode to the mission chaser (game/missions/actors/chaser.gd and chaser_model.gd, which today has hunt and cameo modes): the car drives away from the player on the lane graph through traffic (game/ai/lane_router.gd is called, never edited), takes turns that lead away from the player, keeps a speed cap from the mission data, and logs stuck time. Add a mission objective kind for the tail (stay with the car until it reaches a place) and a fail when the gap is over 300 m for 10 s with the reason 'He got away' (milestones.json M03 fails), with its line key in game/data/translations/ui.csv. Make drill COP1 (game/data/missions/COP1.json, a drill, not a story milestone; lead cop, vehicle patrol_car, start near the CP outer circle, the target place at the ITO crossing). If a stretch of the route toward ITO is missing from the grey world, end the drill at the last drivable junction toward ITO and add a world refine row naming the gap and the scenario. The barricade call, the standoff and the arrest stay in later tasks. Files: game/missions/, game/data/missions/, game/tests/test_mission_*.gd, harness/verify/scripts/gp_*.js, scenarios.json (append). Never edit game/world, render, ai, vehicles, streaming, kits or bake inputs; a traffic fault goes to the world lane as a refine row. New to play: chase the stolen car as the cop. Pillar: Three lives, one city.",
+    "accept": [
+      "Unit tests in game/tests/test_mission_chaser.gd: in flee mode the car picks the junction exit that grows its distance from the player in at least 8 of 10 seeded junctions; the got-away fail fires at 10.0 s (within one tick) over 300 m and not when the gap closes at 9 s",
+      "Input-only scenario gp_flee_cop1 keeps up with the stolen car and ends at the drill's target (event mission:pass); scenario gp_flee_lost falls back, gets 'He got away' on the fail card and the retry returns control at the checkpoint in under 3 s of sim time",
+      "Chase camera shots at 30 m and 120 m behind the fleeing car are read: the car and its direction read at 30 m; the stolen car's stuck time over the drill is printed with the machine load"
+    ],
+    "deps": [],
+    "agent": "builder",
+    "priority": 2,
+    "kind": "feature",
+    "type": "system",
+    "model": "opus"
+  },
+  {
+    "phase": "P2",
+    "title": "Combat rules core as pure logic: the damage table, the combo, block, dodge, stagger, takedown and health regen",
+    "desc": "Gameplay lane (harness/design/GAMEPLAY_TRACK.md). Worktree .worktrees/lane2, a new branch from an up to date main. Part 1 of the combat core that M03 and M04 need (replaces part of P3-019, which is skipped). Pure module, no scene access, new files only: game/combat/combat_core.gd with numbers in game/data/combat.json (GAME.md 'Combat and on foot', 'Shooting and aiming'). Rules: player health 100; 8 s out of combat, then health regenerates to 50. Fists do 10, 10 and 20 on the 3 hit combo and the third knocks down a basic enemy. Lathi or bat 25 a hit. Block takes 70 percent off melee damage. Dodge gives 0.25 s of no damage. An enemy that took 2 hits in 1.5 s staggers for 1 s; a takedown in that window knocks them out. Pistol: 12 rounds, 34 damage, 2x on the head, range 40 m, soft lock on within 25 m, the lock target the nearest threat in view within range, held 0.5 s. A thrown brick or bottle stuns for 1.5 s and does 15. Basic enemy health 100. Hit zones head, torso, limbs. The combo is a state machine with input buffering (a press up to 0.2 s early counts) and attack windows in ticks (wind up, active, recovery) read per move from combat.json, so the animation task can retime them; dodge cancels a recovery, block does not. Same seed, same result. Tests in game/tests/test_combat_core.gd, run headless alone. The protection rules and the fighter brain are the next two tasks. No game window needed; the first proof with real inputs is the melee in play task P3-029. Never cruel: no gore. Pillar: Filmi, never cheap.",
+    "accept": [
+      "Damage table tests: combo 10, 10, 20 with a knockdown on the third; lathi 25; a blocked hit does 30 percent; a hit inside the 0.25 s dodge does 0; pistol 34 and 68 on the head, 0 beyond 40 m; brick 15 with a 1.5 s stun",
+      "Stagger, takedown and regen tests: 2 hits within 1.5 s open a 1.0 s stagger; a takedown inside it knocks out and outside it is refused; regen waits 8 s, rises to 50 and not above, and damage restarts the wait",
+      "Buffer and window tests: a press 0.2 s early chains and 0.3 s early does not; the windows come from combat.json (a changed fixture changes the result); the lock target is the nearest threat in view within 25 m and holds 0.5 s"
+    ],
+    "deps": [],
+    "agent": "builder",
+    "priority": 2,
+    "kind": "feature",
+    "type": "system",
+    "model": "opus"
+  },
+  {
+    "phase": "P2",
+    "title": "Protection rules in the combat core: children never hurt, a hurt civilian pays nothing, and the no-combat zones file",
+    "desc": "Gameplay lane (harness/design/GAMEPLAY_TRACK.md). Worktree .worktrees/lane2, a new branch from an up to date main. Part 2 of the combat core (replaces part of P3-019). The respect rules as code in game/combat/combat_core.gd (GAME.md 'Respect rule', 'Civilians and violence'), each with a test: a child is never damageable (damage 0, the only reaction is flee); hurting a civilian pays nothing of any kind, sends exactly one crime event (the format the wanted core reads: kind, place, seen by police or not, witness ids) and one cue for the lead's line that treats it as wrong; no attack starts while the attacker or the target stands inside a no-combat zone. Write game/data/no_combat_zones.json (id, name, outline in block metres) from the landmark registry harness/data/landmarks/: every place of worship and memorial inside the built pilot, at least Jama Masjid with its steps (block PD-08 is quiet ground), Sunehri Masjid, Raj Ghat and the National War Memorial. A place with no registry outline is listed in the report, never guessed. Tests in game/tests/test_combat_core.gd (or test_combat_protect.gd), headless. Pure logic, no game window. Pillar: Filmi, never cheap.",
+    "accept": [
+      "A child takes 0 damage and no knockdown from each of the 6 attack kinds (fist, lathi, bat, pistol, brick, takedown) in the tests",
+      "Hurting a civilian sends exactly one crime event and one line cue and pays 0 money in the tests",
+      "An attack is refused when the attacker or the target is inside a zone of no_combat_zones.json; the file lists the named places or the report names each one without a registry outline"
+    ],
+    "deps": ["#4"],
+    "agent": "builder",
+    "priority": 2,
+    "kind": "feature",
+    "type": "system",
+    "model": "opus"
+  },
+  {
+    "phase": "P2",
+    "title": "Fighter brain core as pure logic: enemy states and the attack token pool for thugs, foot cops and civilians",
+    "desc": "Gameplay lane (harness/design/GAMEPLAY_TRACK.md). Worktree .worktrees/lane2, a new branch from an up to date main. Part 3 of the combat core (replaces the last part of P3-019). game/combat/fighter_brain.gd, a pure module on the combat core (game/combat/combat_core.gd, game/data/combat.json). Enemy kinds of the slice: melee thug, pistol thug, foot cop, police driver on foot, civilian. States idle, alert, approach, circle, attack, staggered, down, flee, surrender. An attack token pool lets at most 2 enemies attack at once while the others circle, so fights stay fair and read like a film (M04's three thugs). The pistol thug keeps 8 to 20 m, fires in bursts with a miss chance by distance and never fires when the caller's line check shows a civilian in the way (M03's standoff). The foot cop arrests and uses the lathi at wanted 1 and 2, the pistol only at level 3 or when shot at. Civilians flee or cower and never fight back. Same seed, same result. Tests in game/tests/test_fighter_brain.gd, headless. Pure logic, no game window. Pillar: Filmi, never cheap.",
+    "accept": [
+      "With 4 melee thugs, never more than 2 are in the attack state in any tick of a seeded 60 s fight; the same seed gives the same event list",
+      "The pistol thug stays 8 to 20 m away when free and fires 0 shots while the line check reports a civilian in the way",
+      "The foot cop takes the lathi at wanted 1 and 2 and the pistol only at 3 or after being shot at; a civilian never enters the attack state in 100 seeded runs"
+    ],
+    "deps": ["#4"],
+    "agent": "builder",
+    "priority": 2,
+    "kind": "feature",
+    "type": "system",
+    "model": "opus"
+  },
+  {
+    "phase": "P2",
+    "title": "Wanted rules core as pure logic: crimes to levels, the witness call, the search circle, busted and wasted",
+    "desc": "Gameplay lane (harness/design/GAMEPLAY_TRACK.md). Worktree .worktrees/lane2, a new branch from an up to date main. The Lal Batti rules M04 needs (wanted level 1 and its escape) and every later police task reads. Replaces the wanted part of P3-018 (which keeps only the pursuit and barricade planner). New folder game/police/ (the gameplay lane never edits game/ai): game/police/wanted_core.gd with its numbers in game/data/wanted.json, the rules of GAME.md 'Police and wanted'. Crimes arrive as events (kind, place, seen by police or not, witness ids; the combat core sends this format). Assault +1. Hurting a civilian +1, killing a civilian sets at least 2. Shooting in public +1, near police +2. Hurting police sets at least 3. Jumping a red light and wrong side riding +1 only when a police unit sees it (owner 2026-11-20). An unseen crime is phoned in by a witness after 5 s, unless the witness is over 60 m away before the call ends; pending_calls() gives who and the seconds left for the HUD. Levels 1 to 3 in the slice; rows 4 and 5 behind a max_level of 3. Search: a circle of 150, 250 or 400 m round the last seen place; SEEN while any police unit has line of sight, SEARCHING otherwise; the level clears after 15, 30 or 45 s unseen and outside the circle; a new sighting recentres the circle and restarts the count. Busted: held 3 s on foot (an officer within 2 m while the player is stopped or down) or boxed in a stopped vehicle for 3 s. Wasted at health 0. Outcomes: wake at the nearest police station or hospital from a data list, lose 10 percent of money (and the guns when busted) through the save ledger (game/core/save.gd ledger()). Calls: report_crime, tick(dt, sightings), level(), state(), circle(), pending_calls(), response(). Respect rule: the police force is invented, no real unit names. Tests in game/tests/test_wanted_core.gd, headless. The wanted corner (P2-1122) keeps its demo feed until the wanted in the city task. Pillar: Filmi, never cheap.",
+    "accept": [
+      "Raise rule tests, a table of 9 cases (assault seen 1; civilian hurt +1; civilian killed at least 2; shot in public +1 and +2 near police; police hurt at least 3; red light jump unseen 0 and seen +1; wrong side seen +1), and the witness call raises after 5.0 s (within one tick) unless the witness is past 60 m",
+      "Escape tests: levels 1, 2 and 3 clear after 15, 30 and 45 s unseen and outside 150, 250 and 400 m; a sighting at second 14 restarts the count and recentres the circle; inside the circle the count does not run",
+      "Busted and wasted tests: the 3 s rule on foot and boxed in a vehicle; the outcome picks the nearest station or hospital of the data list and takes 10 percent through the save ledger (and the guns when busted)"
+    ],
+    "deps": ["#5"],
+    "agent": "builder",
+    "priority": 2,
+    "kind": "feature",
+    "type": "system",
+    "model": "opus"
+  },
+  {
+    "phase": "P2",
+    "title": "HUD settings page in the pause menu: per group Off, Dynamic or On, subtitle size and reduced motion",
+    "desc": "Gameplay lane (harness/design/GAMEPLAY_TRACK.md). Worktree .worktrees/lane2, a new branch from an up to date main. Was P2-1103, held by RP-195 until after M02 (harness/design/DEFERRED.md row 'HUD settings page'); M02 is playable now (P2-1077). First keep every HUD file under the 600 line limit: game/ui/hud/hud.gd was at the limit (refine row R-179); split it before adding anything. Then a HUD page in the pause menu (game/ui/pause_menu.gd, the page only): one row per HUD group of game/data/hud.json (minimap, compass, vitals, money, speed, hints, prompts, captions, wanted and weapon corner) with Off, Dynamic and On, the three navigation presets (route line and chevrons, route line only, chevrons only, from HUD.md and GAMEPLAY_TRACK.md 5.2), subtitle size in three steps, and reduced motion (the HUD motion module game/ui/hud/hud_motion.gd snaps instead of sliding). The choices are saved in the profile (game/core/save.gd) and hold after a relaunch (the harness step of the quit and continue task). The page keeps the grey look of the pause menu; its final look is refine work. UI words in game/data/translations/ui.csv (English UI). Files: game/ui/hud/, game/ui/pause_menu.gd, game/core/save.gd, game/data/hud.json, ui.csv, tests, gp_ scenarios. Never edit game/world, render, ai, vehicles, streaming, kits or bake inputs. Pillar: Three lives, one city.",
+    "accept": [
+      "No file in game/ui/hud/ is over 600 lines after the split (counts printed) and every test_hud_* file is green; refine row R-179 is closed",
+      "Scenario gp_hud_settings with real inputs: minimap Off hides it while driving, the compass On keeps it on foot, and both choices hold after a relaunch (state().hud.groups printed before and after)",
+      "Subtitle size large and reduced motion on are shown in shots hud_settings_caption_large and hud_settings_reduced (no slide frames in a 1 s frame strip), both read"
+    ],
+    "deps": ["#1", "#2"],
+    "agent": "builder",
+    "priority": 2,
+    "kind": "feature",
+    "type": "system",
+    "model": "opus"
+  },
+  {
+    "phase": "P2",
+    "title": "Missions refine pass (5 rows): the Pahadi drop at the kerb, the marker and ribbon at the chase camera, the CHS0 cap, the M02 rear chase shot",
+    "desc": "Gameplay lane (harness/design/GAMEPLAY_TRACK.md). Worktree .worktrees/lane2, a new branch from an up to date main. Refine pass of the missions system after M01 and M02 became playable, up to 5 rows sorted car, 10 m (task.mjs refine list --system missions): R-143 (car: the Pahadi drop point sits on the Janpath lane centre, so the nervous man gets out mid-road), R-047 (10 m: the grey translucent marker column is a placeholder, and the Saved note shows the raw reason 'mission crs0'), R-049 (10 m: at the chase camera the route ribbon's near chevrons hide behind the auto and the marker column barely reads), R-128 (10 m: drill CHS0 at CP, the dark car is capped at 35 km/h and the margin is small, 57.6 of 60 s), R-201 (check: M02.js never takes the M02_chase rear shot because the dark car never comes within 45 m in sight after 30 m driven). R-202 and R-200 (the jeep cameo) are the jeep cameo task's. Files: game/missions/, game/data/missions/, game/ui/gps.gd (small edits), game/ui/hud/, ui.csv, harness/verify/milestones/M01.js and M02.js, gp_ scenarios. Never edit game/world, render, ai, vehicles, streaming, kits or bake inputs. Pillar: Filmi, never cheap.",
+    "accept": [
+      "M01: the drop point at Pahadi Market is on the kerb side; the auto stops within 1.5 m of the kerb line and the nervous man steps onto the footpath (shot M01_pahadi read, kerb gap printed); R-143 closed",
+      "At the chase camera the marker and the nearest two ribbon chevrons are on screen and not behind the auto in shots M01_goal and M02_goal, and the Saved note shows words, not a mission id; R-047 and R-049 closed",
+      "verify --milestone M02 takes the M02_chase rear shot with the dark car in sight within 45 m, and CHS0's cap is tuned so the drill passes with at least 5 s of margin (printed); R-128 and R-201 closed"
+    ],
+    "deps": [],
+    "agent": "builder",
+    "priority": 2,
+    "kind": "polish",
+    "type": "system",
+    "model": "opus"
+  },
+  {
+    "phase": "P2",
+    "title": "A driver in mission cars: seated bodies in the chaser's dark car and the police jeep, by look id",
+    "desc": "World lane (main checkout). The gameplay lane never edits game/vehicles or game/ai, so this piece is the world lane's. Refine row R-200 (from P2-1077): in M02 the police jeep shows no driver because people are not drawn in mission vehicles, so SI Meera Rana is not seen where the story meets her; the dark car of two men is empty too. Traffic riders (game/ai/traffic_riders.gd) seat crowd bodies on traffic autos and two-wheelers, and P2-775 put a driver in every auto; mission cars are physics vehicles (game/vehicles/vehicle.gd: patrol_car, the platform cars) and have no rider. Build one call (on the vehicle or a small rider module in game/ai or game/vehicles, documented in docs/GAME_HOOKS.md and docs/ARCHITECTURE.md) that seats a body by look id in the driver seat and the front passenger seat of any physics car: a crowd row of game/data/people/bodies.json, or a lead look (meera, from game/characters/leads.gd). Use the drive clip the riders use; if a lead rig cannot play it, hold the sitting pose. Prove it with a debug hook and a scenario veh_seat_driver (no mission code here). The gameplay lane then seats Meera and the two men from the mission data. Pillar: Three lives, one city.",
+    "accept": [
+      "Scenario veh_seat_driver: the call seats Meera's look at the wheel of the patrol_car and two crowd men in the dark car; shots at 10 m beside each show head, shoulders and hands at the wheel through the windscreen, read",
+      "Driving 30 s at 50 km/h with turns, the seated body stays on its seat: the largest offset from the seat transform is under 2 cm (printed)",
+      "The cost per seated body (draw calls and ms) is printed with the machine load"
+    ],
+    "deps": [],
+    "agent": "builder",
+    "priority": 3,
+    "kind": "feature",
+    "type": "system",
+    "model": "opus"
+  },
+  {
+    "phase": "P2",
+    "title": "Police patrol jeep (patrol_car): an owner model or a sourced CC0 or CC-BY SUV through the Blender path, with an invented police livery and a light bar",
+    "desc": "Blender lane (.worktrees/blender, next --lane blender). Refine row R-130 (from P2-1075): the patrol_car stand-in is a white saloon, so the M02 police jeep and the cop's patrol car do not read as police. Source first: the owner's models in assets_inbox/vehicles_raw (P2-054: Scorpio-N, Innova, Ertiga, Endeavour; CC-BY, credit lines in game/data/credits.json), else a CC0 or CC-BY SUV from Poly Haven, Sketchfab or Poly Pizza. Through the Blender asset path of P2-830 (bevelled high model, baked normal and occlusion, wear from the baked maps, three wear states new, used, old). Livery: an invented, Delhi-like police force (GAME.md respect rule: no real police unit, name or crest), white and blue body bands, an invented crest and words in the right script, a red and blue roof light bar with emissive slots for night. Brand badges removed, parody names only. The game id stays patrol_car (game/data/vehicles/patrol_car.tres); physics shape and handling tune do not change, the visual mesh only. No paid assets, no paid AI generation. Outside the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km): no golden view changes. Pillar: Three lives, one city.",
+    "accept": [
+      "One command rebuilds the jeep from its script (tools/assets/*_blender.py through its node wrapper); intake green with LOD0 under 25 k triangles, library entry with source and licence (intake report pasted)",
+      "Look-dev sheet (tools/look/lookdev.mjs): four lights, 3 m angles and the 10 m view, the white saloon stand-in beside it and a dated Delhi police vehicle photo; at 10 m it reads as a police jeep with no real force name, read by the orchestrator and shown to the owner",
+      "The game draws the new body for patrol_car in drill COP0 and in M02 (shots read); physics shape and tune unchanged (test_vehicle green); refine row R-130 closed"
+    ],
+    "deps": [],
+    "agent": "builder",
+    "priority": 3,
+    "kind": "feature",
+    "type": "vehicle",
+    "model": "opus"
+  },
+  {
+    "phase": "P2",
+    "title": "M02 jeep cameo: the jeep joins from a real side road with Meera seen at the wheel",
+    "desc": "Gameplay lane (harness/design/GAMEPLAY_TRACK.md). Worktree .worktrees/lane2, a new branch from an up to date main. milestones.json M02 beat 3: 'A police jeep joins from a side road; SI Meera Rana is at the wheel for a few seconds (cameo, she is introduced here, not playable) ... the jeep cameo framed so Meera is recognisable later.' Today the jeep spawns 45 m behind the auto (R-202, decisions.md 2026-12-11 'M02 starts at the CP auto stand') and has no driver (R-200). Pick the jeep's entry from the lane graph: the next junction ahead of the auto with a side arm, the jeep held out of sight on that arm and released as the auto nears, on either M02 route (the main road, or the service lane behind the blocks). Seat Meera's look at the wheel through the world lane's seat call (the task 'A driver in mission cars'), and two men in the dark car. Give the cameo a beat where the auto and the jeep are side by side or nose to nose at low speed for about 2 s, so the chase camera sees her through the windscreen. If the patrol jeep livery (Blender lane task) has landed, the jeep draws it by its id; if not, the patrol_car as it is. Files: game/missions/, game/data/missions/M02.json, harness/verify/milestones/M02.js, route_m02_* scripts. Never edit game/world, render, ai, vehicles, streaming, kits or bake inputs. Pillar: Three lives, one city (Meera is met here).",
+    "accept": [
+      "The jeep enters from a side arm ahead of the auto, not from behind, in both route_m02_main and route_m02_service_lane (entry arm and distance printed); R-202 closed",
+      "Shot M02_jeep at 12 m or nearer shows Meera's head and shoulders at the wheel through the windscreen; an independent reader names the driver as a woman police officer; R-200 closed",
+      "verify --milestone M02 passes with the new beat and task.mjs milestone M02 playable is run again"
+    ],
+    "deps": ["#10", "#9"],
+    "agent": "builder",
+    "priority": 2,
+    "kind": "feature",
+    "type": "mission",
+    "model": "opus"
+  }
+]
