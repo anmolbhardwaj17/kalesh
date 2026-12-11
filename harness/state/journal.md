@@ -3913,3 +3913,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-11 14:15 [P2-1150] start (attempt 1): A driver in mission cars: seated bodies in the chaser's dark car and the police jeep, by look id
 - 2026-12-11 14:19 added 1 tasks: P2-1157
 - 2026-12-11 14:19 [P2-1157] tagged: lane world, look auto
+- 2026-12-11 14:19 [P2-1156] skipped: Parked after two Opus fails (planner REPLAN 2026-12-11). The phase module (game/ai/traffic_jx_phase.gd, tests) stays on branch task/P2-1156-junction-phases head 9b20b59bd, not merged: it passes the made site (41 and 46 grants a minute) but cannot get round the jammed s1887 exits of the frame. The missing foundation is the baked lane plan at the split f:jf4853 (paths of one arm cross): P2-1157. The frame 20 s stand and 30 s wait bars become a refine row; phases come back by the DEFERRED.md row if the frame still misses them with f:jf4853 clear.
