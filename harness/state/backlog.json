@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-11T15:04:31.630Z",
+  "updated": "2026-12-11T15:04:36.164Z",
   "phases": [
     {
       "id": "P0",
@@ -42696,7 +42696,7 @@
     },
     {
       "id": "P2X-020",
-      "phase": "P2X",
+      "phase": "P2",
       "title": "In-engine slow motion: a shot's sim rate, with ramps",
       "desc": "Film lane task (lane reel, worktree .worktrees/reel). Parked in P2X until the owner OKs harness/design/VIDEO_ENGINE_PLAN.md; read that plan first, section 'Verdict on what exists'. Replan RP-199. Pillar: 2 Filmi, never cheap (one film toolset for marketing pieces, cutscene previs and mission intros). The game/cine shot schema gains sim_rate keys along a shot (1 is real time, 0.25 is quarter speed), and the plate renderer drives SimClock (game/core/sim_clock.gd; set_rate exists for the sub-frame render) so the world itself runs slower while the camera path keeps its own timing: true slow motion with a fresh image on every frame. House rule (harness/design/REELS.md): no playback under 1x; a slower shot is rendered slower in the game. A ramp eases between rates and can be pinned to a time, so the editor lands it on a beat. The sound stem of a slowed span is muted and listed for the sound designer to cover. The film lane does not edit game/core beyond a small append if set_rate needs a getter; anything larger is a ticket for the world lane. Scope: golden corridor only (x 0.660 to 0.740 km, y 4.620 to 4.800 km; fixed views pd01_* in harness/data/zone_views.json). Files: the film lane edits only cutroom/, harness/film/, game/cine, game/data/cine, game/debug/reel_*.gd and the crew agent files; shared files (project.godot, scenarios.json, GAME_HOOKS.md, ARCHITECTURE.md, READ_MAP.md, package.json, the merge check area list) take small appends only; it never edits game/world, game/render, game/ai, game/vehicles, game/missions, game/ui or game/core/save.gd.",
       "accept": [
