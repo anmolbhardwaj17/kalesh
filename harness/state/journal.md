@@ -3942,3 +3942,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-11 15:32 refine R-264 added from P2-1157 [check] bake roads: the planner gives 1 lane to f:s2081 and 3 to f:s1888 (an even split crosses); watch s2081's demand
 - 2026-12-11 15:32 refine R-265 added from P2-1157 [check] bake: vegetation:frame and gen_grey_routes were not rerun after the P2-1157 rebake; run them before the next grey drive
 - 2026-12-11 15:32 refine R-266 added from P2-1157 [car] vehicles: a white traffic car's wheels and body look sunk or garbled
+- 2026-12-11 15:32 [P2-1139] start (attempt 1): Stand checks judge a queued body by the age of its junction request
