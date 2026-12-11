@@ -4228,3 +4228,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-12 03:45 refine R-323 added from P2-1134 [car] traffic: a queue behind the player's standing car never edges round: 48.1 s and 46.4 s (printed, not judged)
 - 2026-12-12 03:45 refine R-324 added from P2-1134 [car] traffic: in a perturbed seed a two-wheeler stood 29.5 s on a cross request (age 37.4 s) while a stream moved; matters for the flip P2-1132
 - 2026-12-12 03:46 [P2-1132] start (attempt 1): The space traffic ring becomes the ring default after the full three site soak
+- 2026-12-12 03:46 [P2-1162] start (attempt 1): Player melee in play: the 3 hit combo, block, dodge and the takedown on real inputs
