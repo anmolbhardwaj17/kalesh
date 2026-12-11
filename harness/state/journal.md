@@ -4005,3 +4005,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-11 17:02 refine R-278 added from P2-1184 [check] harness: marking a milestone changes harness/data/milestones.json but leaves harness/data/map/manifest.json with the old hash, so mapdata.test drifts each time; re-export the manifest in the milestone command
 - 2026-12-11 17:03 [P3-031] skipped: split into gameplay lane tasks: P2-1166 wanted in play, P2-1167 search area on the minimap, P2-1168 foot police, P2-1170 busted and wasted, P2-1182 witness call, P2-1185 traffic crimes; crowd fear and witnesses in the world lane P2-1176 (planner REPLAN 2026-12-11)
 - 2026-12-11 17:03 [P4-005] skipped: replaced by P2-1179 (M03 with its play script, gameplay lane; planner REPLAN 2026-12-11)
+- 2026-12-11 17:03 [P4-006] skipped: replaced by P2-1178 (M04 with its play script, gameplay lane; planner REPLAN 2026-12-11)
