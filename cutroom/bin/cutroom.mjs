@@ -3,7 +3,7 @@
 //   cutroom doctor [--config <file>]           check each part of the config: adapter, style, pieces, output, rules
 //   cutroom validate <kind> <file> [...file] [--config <file>]
 //                                              check files against a schema (kinds: brief, plan, edit, sound, look, delivery,
-//                                              format, track, grade, textstyles); a brief is also checked against its format row
+//                                              format, track, grade, textstyles, stylepack); a brief is also checked against its format row
 //   cutroom formats [--config <file>]          list the format rows (the package's and the project's) and check each
 //   cutroom new <id> --format <row> [--config <file>]
 //                                              make the piece folder <pieces>/<id>/ with piece.json and print its stages
@@ -72,6 +72,14 @@
 //                                              or breaks its style's line limits, before a frame is drawn. Writes the
 //                                              clips and <output>/titles/<piece>/<piece>_<shape>.titles.json, which the
 //                                              assembly lays over the cut; prints each event's box
+//   cutroom key <image> --out <png> [--max-fringe <pct>]
+//                                              cut a logo or wordmark off its flat plain background into a card image
+//                                              with alpha, tight: the background is the frame's outer ring (refused
+//                                              when it is not flat), counters and slivers of it are cut too, the
+//                                              matte choked 1 px and softened 1 px, the edge recoloured from the art.
+//                                              Writes the PNG and <png>.key.json; prints the box and the fringe (edge
+//                                              pixels still the old background's colour), refused at or over
+//                                              --max-fringe percent (default 0.5)
 //   cutroom demo                               make the demo project's media (clips, stills and sounds) from test sources
 //   cutroom --help                             this text
 // --config defaults to ./cutroom.config.json. Exit 0 when all is ok, 1 when a check fails, 2 on a wrong flag or command.
@@ -93,6 +101,7 @@ import { assemble, Refusal } from '../src/assemble.mjs';
 import { mix } from '../src/mix.mjs';
 import { finish } from '../src/finish.mjs';
 import { renderTitles, OverlayRefusal, fmtBox } from '../src/overlay.mjs';
+import { keyFile, KeyRefusal, MAX_FRINGE_PCT } from '../src/key.mjs';
 
 const USAGE = fs.readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(1)
   .filter((l, i, all) => all.slice(0, i + 1).every((x) => x.startsWith('//')))
@@ -116,6 +125,7 @@ const COMMANDS = {
   mix: { flags: ['config', 'sound', 'edit'], positional: 1 },
   finish: { flags: ['config', 'draft', 'grade', 'edit'], positional: 1 },
   overlay: { flags: ['config', 'edit', 'platform'], positional: 1 },
+  key: { flags: ['out', 'max-fringe'], positional: 1, required: ['out'] },
 };
 /** Flags that take no value. */
 const SWITCHES = new Set(['draft']);
@@ -633,6 +643,26 @@ async function overlayCmd([piece], flags) {
   return 0;
 }
 
+function keyCmd([input], flags) {
+  const max = flags['max-fringe'] === undefined ? MAX_FRINGE_PCT : Number(flags['max-fringe']);
+  if (!(max > 0 && max <= 100)) { console.error(`cutroom key: --max-fringe is a percent above 0, got ${flags['max-fringe']}\n\n${USAGE}`); return 2; }
+  let r;
+  try {
+    r = keyFile(input, flags.out, { maxFringePct: max });
+  } catch (e) {
+    if (e instanceof KeyRefusal) { console.error('cutroom key: refused'); for (const l of e.lines) console.error(`  ${l}`); return 1; }
+    console.error(`cutroom key: ${e.message}`);
+    return 1;
+  }
+  console.log(`cutroom key: ${short(path.resolve(input))} ${r.source_size.join('x')}, background rgb(${r.bg.join(', ')}) (${r.ring_flat_pct}% of the outer ring)`);
+  console.log(`  box    ${r.box.x0}..${r.box.x1} x ${r.box.y0}..${r.box.y1}, card ${r.size.join('x')}`);
+  console.log(`  fringe ${r.fringe} of ${r.edge} edge pixels ${r.tone} (${r.fringe_pct}%, limit under ${r.max_fringe_pct}%); a plain threshold key leaves ${r.naive_fringe_pct}%`);
+  console.log(`  card   ${short(path.resolve(flags.out))} and its record ${short(path.resolve(flags.out).replace(/\.png$/i, '.key.json'))}`);
+  console.log(`  time   ${f2(r.seconds, 2)} s`);
+  console.log('cutroom key: ok');
+  return 0;
+}
+
 export async function main(argv) {
   const a = parseArgv(argv);
   if (a.error) { console.error(`cutroom: ${a.error}\n\n${USAGE}`); return 2; }
@@ -654,6 +684,7 @@ export async function main(argv) {
   if (a.cmd === 'mix') return mixCmd(a.rest, a.flags);
   if (a.cmd === 'finish') return finishCmd(a.rest, a.flags);
   if (a.cmd === 'overlay') return overlayCmd(a.rest, a.flags);
+  if (a.cmd === 'key') return keyCmd(a.rest, a.flags);
   return 2;
 }
 

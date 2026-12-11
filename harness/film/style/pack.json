@@ -1,0 +1,10 @@
+{
+  "about": "P2-492: Kalesh's style pack for the film package (cutroom). The text styles live in game/data/cine/text_styles.json, the one source the overlay renderer and later the game's title layers read; the fonts are the reel fonts in harness/assets/fonts; the card images (the keyed owner wordmark) are in cards/; the sound map names the nine sfx_reel_* files; the looks are in looks/; the music is the owner's folder by mood; REELS.md is the house rulebook. The end card is the owner wordmark keyed off its grey ground (cards/kalesh_wordmark.key.json); a wordmark on pure black is requested (keyart_kalesh_wordmark_black) and never waited for. Check it with node harness/film/stylepack.mjs check.",
+  "text": "../../../game/data/cine/text_styles.json",
+  "fonts": "../../assets/fonts",
+  "images": "cards",
+  "sounds": "sounds.json",
+  "looks": "looks",
+  "music": "../../assets/music",
+  "rules": ["../../design/REELS.md"]
+}

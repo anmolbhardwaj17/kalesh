@@ -20,6 +20,7 @@ import { probe, run, readFrames, started } from './media.mjs';
 import { Refusal } from './assemble.mjs';
 import { Raster, textWidth } from './raster.mjs';
 import { withTrim, bakeLut, parseCube, letterboxBars, grainStrength, vignetteAngle, TRIM_KEYS, BAKE_SIZE } from './lut.mjs';
+import { stylePack } from './stylepack.mjs';
 
 export const GRADE_FILE = 'grade.json';
 export const SHEET_W = 1560;
@@ -29,9 +30,9 @@ export const GRAIN_SEED = 7;
 const readJson = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
 const r3 = (v) => Math.round(v * 1000) / 1000;
 
-/** The look ids of a style pack (<style>/looks/*.json). */
+/** The look ids of a style pack (<style>/looks/*.json, or the looks folder its pack.json names). */
 export function listLooks(styleDir) {
-  const dir = styleDir && path.join(styleDir, 'looks');
+  const dir = styleDir && stylePack(styleDir).looks;
   return dir && fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => f.endsWith('.json')).map((f) => f.slice(0, -5)).sort() : [];
 }
 
@@ -40,7 +41,7 @@ export function readLook(styleDir, id) {
   const out = { look: null, file: null, lut: null, lutFile: null, errors: [] };
   const ids = listLooks(styleDir);
   if (!ids.includes(id)) { out.errors.push(`grade: look ${id} is not in the style pack (looks: ${ids.join(', ') || 'none'}); there is no default look`); return out; }
-  out.file = path.join(styleDir, 'looks', `${id}.json`);
+  out.file = path.join(stylePack(styleDir).looks, `${id}.json`);
   const v = validateFile('look', out.file);
   if (!v.ok) { out.errors.push(...formatErrors(`look ${id}`, v.errors)); return out; }
   out.look = readJson(out.file);

@@ -159,7 +159,8 @@ Schemas in `schemas/`, validators in `src/schemas.mjs`. Every refusal names its 
 | format | the package, or a project | One format row (above) |
 | track | the producer, or the project owner | The sidecar of a music track: source, licence, credit, posting allowed, stand-in |
 | grade | finisher | A piece's pick of one look, a letterbox that replaces the look's, and per-clip trims |
-| textstyles | style pack | `<style>/text.json`: fonts, the design frame and safe rectangles per shape and platform, text styles and image cards (below) |
+| textstyles | style pack | `<style>/text.json` (or where `pack.json` points): fonts, the design frame and safe rectangles per shape and platform, text styles and image cards (below) |
+| stylepack | style pack | `<style>/pack.json`, optional: where the pack's text styles, fonts, card images, sound map, looks, music and rules live (below) |
 
 ## Lifting it out
 
@@ -237,6 +238,14 @@ How it renders: each distinct clip grade is baked into one 65-point .cube and ap
 
 It reads `<output>/cuts/<piece>/<name>_mix.mp4` when the mix is there, else `<name>.mp4` (`<name>` is `<piece>_<shape>[_draft]`), refuses a master whose size or frame count differs from the edit, and writes `<name>_graded.mp4` (H.264 crf 12, the sound copied), `<name>.finish.json` (each clip grade, the filter, the bars measured on the output, the times and the load), `<name>.g<k>.cube` and the before and after sheet `<name>.finish.png`: 6 frames spread over the cut, each split down the middle (before left, after right), 1560 px wide.
 
+## The style pack's parts (pack.json)
+
+By default every part of the style pack sits in its folder: `text.json` with its fonts and card images beside it, `sounds.json`, `looks/`, `music/`. A project that keeps one of them elsewhere (a text styles file its own engine also reads, a shared font folder) adds `<style>/pack.json` (kind `stylepack`, `src/stylepack.mjs`): `text` (the text styles file), `fonts` and `images` (the folders their files are in; default the text file's folder), `sounds` (the sound map, files relative to it), `looks`, `music` (a config's own `music` wins) and `rules`. Paths are relative to the style folder; a pointer to nothing is refused naming its field, and `doctor` shows the pack.
+
+## Cards from a flat ground: cutroom key
+
+`cutroom key <image> --out <png> [--max-fringe <pct>]` (`src/key.mjs`) cuts a logo or wordmark delivered on a flat plain ground into a card with alpha. The ground is the median of the outer 2 px ring and must be flat (95 % within 8); a pixel within 8 of it is ground, from 28 on art, edge in between. Ground regions that touch the frame or hold 64 px or more (a letter's counter) are cut, and so are smaller specks within 2 px of the cut (slivers); the matte is choked 1 px and softened 1 px, every soft edge pixel takes the colour of the nearest solid art pixel, and the card is trimmed to its alpha with 2 px on even edges. The fringe is the share of the edge band (alpha within 2 px of clear) still within 24 of the old ground; at or over 0.5 % (or `--max-fringe`) it is refused. It writes the PNG and `<card>.key.json` (the source relative to it and its sha1, the ground, the box, the fringe and what a plain threshold key would leave). Exit 0, 1 on a refusal, 2 on a wrong flag.
+
 ## Titles: the overlay renderer
 
 `cutroom overlay <piece>` draws the text events and image cards of the piece's edit list (or `--edit`) as clips with alpha. Nothing about the look is in code: every font, size, position, colour and safe rectangle is in the style pack's `text.json` (kind `textstyles`):
@@ -244,7 +253,7 @@ It reads `<output>/cuts/<piece>/<name>_mix.mp4` when the mix is there, else `<na
 - `fonts`: faces by id: an own or OFL file in the pack, its family and weight.
 - `shapes`: per exact size (`1080x1920`) or orientation (`vertical`, `wide`, `square`): the `design` frame the pixels are on, and `safe` per platform (`default` when a piece names none): a `rect` and keep-out rectangles `avoid` (a platform's buttons). Several platforms intersect their rectangles and add up their keep-outs. Positions scale with the frame per axis, sizes by the smaller scale.
 - `styles`: per style id: the look of each line (font, size, tracking, colour; the last entry holds for further lines), `max_lines`, `max_chars` per line, `line_height`, `gap`, `align`, an optional plain `box`, `reveal` (`whole`, or `fade` over `fade_frames` in and out; a fade frame k of n is `min(1, (k+1)/(n+1), (len-k)/(n+1))`, never fully clear) and `place` per shape: the `anchor` point of the block (top-left to bottom-right) at `x`, `y`.
-- `cards`: per card id: an `image` with alpha, its `width` per shape, `reveal` and `place`.
+- `cards`: per card id: an `image` with alpha, its `width` per shape, `reveal` and `place`; optionally a `field` (a plain full-frame colour under the image: an end card on a clean dark ground, its safe check on the image's box) and `hold_s` (the card's length; an event more than one frame off it is refused).
 
 A text event's `text` may hold new lines; each is a line on screen. The platforms are `--platform`, else the brief's `platforms`, else the default.
 

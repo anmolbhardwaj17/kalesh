@@ -1,6 +1,8 @@
-// The nine cutroom file kinds and their validators: brief, plan, edit, sound (the cue sheet), look, delivery,
+// The eleven cutroom file kinds and their validators: brief, plan, edit, sound (the cue sheet), look, delivery,
 // format (a format row, formats/*.json; the brief's values are checked against its row in src/formats.mjs), track
-// (the sidecar of a music track, src/music.mjs) and grade (a piece's pick of a look with per-clip trims, src/finish.mjs).
+// (the sidecar of a music track, src/music.mjs), grade (a piece's pick of a look with per-clip trims, src/finish.mjs),
+// textstyles (the style pack's text and card styles, src/textstyle.mjs) and stylepack (the optional <style>/pack.json
+// that points a part of the pack elsewhere, src/stylepack.mjs).
 // validate(kind, doc) runs the JSON schema in schemas/<kind>.schema.json, then the rules a schema cannot say
 // (an out after its in, unique ids, a silence with no source). Every error names its field.
 // deriveCuts(edit) turns the clips into the cut list: cuts are never typed in an edit file.
@@ -11,7 +13,7 @@ import { validateSchema } from './schema.mjs';
 
 const DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'schemas');
 
-export const KINDS = ['brief', 'plan', 'edit', 'sound', 'look', 'delivery', 'format', 'track', 'grade', 'textstyles'];
+export const KINDS = ['brief', 'plan', 'edit', 'sound', 'look', 'delivery', 'format', 'track', 'grade', 'textstyles', 'stylepack'];
 
 /** The cuts with no length: the incoming clip simply starts. The rest (dissolve, dips, flash, whip) take cut_frames. */
 export const HARD_CUTS = ['cut', 'smash', 'match'];
@@ -103,6 +105,7 @@ const RULES = {
   track: trackRules,
   grade: (d) => dupes(d.trims || [], 'clip', 'trims'),
   textstyles: () => [],
+  stylepack: () => [],
 };
 
 /** A track sidecar past its schema: a real licence line, a free licence and a web source for a stand-in, a credit for CC-BY. */
