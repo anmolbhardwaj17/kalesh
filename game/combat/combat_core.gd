@@ -29,10 +29,16 @@
 ## Same seed, same inputs, same result: the rules roll nothing; `rng` (seeded at _init) is for the brain's rolls.
 ## Events (to `sink`, a Callable(type, data), and kept in `events`): combat:move, combat:active, combat:dodge,
 ## combat:hit, combat:dodged, combat:stagger, combat:knockdown, combat:stun, combat:takedown, combat:out, combat:shot,
-## combat:reloaded. Never cruel: no gore here or downstream (GAME.md pillar "Filmi, never cheap").
+## combat:reloaded, combat:flee, combat:refused, crime:report, cue:line. Never cruel: no gore here or downstream (GAME.md
+## pillar "Filmi, never cheap").
+## Protection (P2-1145, combat_protect.gd): a child takes nothing and flees; a civilian pays nothing and a player's hit
+## on one sends one crime event and one line cue; no attack starts while the attacker or the target stands in a
+## no-combat zone (set_place(id, x, z) in block metres; a fighter with no place is in no zone).
 extends RefCounted
 
 const Lock := preload("res://combat/combat_lock.gd")
+const Protect := preload("res://combat/combat_protect.gd")
+const Rules := preload("res://combat/combat_rules.gd")
 const PATH := "res://data/combat.json"
 const ZONES := ["head", "torso", "limbs"]
 const BUSY := ["stagger", "stun", "down", "out"]
@@ -61,6 +67,8 @@ class Fighter extends RefCounted:
 	var rounds := 0
 	var next_shot_tick := 0
 	var reload_until := 0
+	## {block, x, z} in block metres, empty while unknown.
+	var place := {}
 
 
 var data: Dictionary = {}
@@ -73,10 +81,14 @@ var events: Array[Dictionary] = []
 ## Callable(type: String, data: Dictionary); unset in tests that read `events`.
 var sink := Callable()
 var rng := RandomNumberGenerator.new()
+var protect: Protect
+## Callable(by, victim, place) -> {seen_by_police, witnesses}: who saw a crime (the caller's sight test).
+var witness := Callable()
 
 
-func _init(rules: Dictionary = {}, seed_value: int = 0) -> void:
+func _init(rules: Dictionary = {}, seed_value: int = 0, zones: Dictionary = {}) -> void:
 	data = rules if not rules.is_empty() else load_rules()
+	protect = Protect.new(zones)
 	errors = validate(data)
 	for e in errors:
 		push_warning("combat.json: " + e)
@@ -122,6 +134,24 @@ func set_weapon(id: String, weapon: String) -> void:
 		f.weapon = weapon
 
 
+## Where a fighter stands, in block metres of block.
+func set_place(id: String, x: float, z: float, block: String = "centre") -> void:
+	var f := fighter(id)
+	if f != null:
+		f.place = {"block": block, "x": x, "z": z}
+
+
+## The no-combat zone the attacker or the target stands in ("" when neither); a refusal sends combat:refused.
+func _zone_refuses(attacker: String, target: String) -> String:
+	for id: String in [attacker, target]:
+		var f := fighter(id)
+		var z := protect.zone_at(f.place) if f != null else ""
+		if z != "":
+			_emit("combat:refused", {"id": attacker, "target": target, "reason": "no_combat_zone", "zone": z})
+			return z
+	return ""
+
+
 func set_block(id: String, held: bool) -> void:
 	var f := fighter(id)
 	if f != null:
@@ -133,8 +163,8 @@ func is_blocking(f: Fighter) -> bool:
 
 
 ## An attack or dodge press now. False when the press is refused outright (a buffered press returns true even when it
-## is dropped later for being too early).
-func press(id: String, action: String) -> bool:
+## is dropped later for being too early; an attack inside a no-combat zone, by or at target, never starts).
+func press(id: String, action: String, target: String = "") -> bool:
 	var f := fighter(id)
 	if f == null or f.phase in BUSY:
 		return false
@@ -147,7 +177,7 @@ func press(id: String, action: String) -> bool:
 		_enter(f, "dodge", int(_dodge().get("iframeTicks", 15)))
 		_emit("combat:dodge", {"id": f.id})
 		return true
-	if action != "attack" or _combo(f).is_empty():
+	if action != "attack" or _combo(f).is_empty() or _zone_refuses(id, target) != "":
 		return false
 	match f.phase:
 		"idle":
@@ -255,6 +285,8 @@ func strike(attacker: String, target: String) -> Dictionary:
 		return _refused("not_active")
 	if a.struck.has(target):
 		return _refused("already_hit")
+	if _zone_refuses(attacker, target) != "":
+		return _refused("no_combat_zone")
 	a.struck[target] = true
 	var m := _move(a)
 	return _damage(fighter(target), {"by": attacker, "kind": "melee", "source": a.weapon, "damage": float(m.damage),
@@ -272,6 +304,8 @@ func fire(attacker: String, target: String, distance: float, zone: String = "tor
 		return _refused("cooldown")
 	if a.rounds <= 0:
 		return _refused("empty")
+	if _zone_refuses(attacker, target) != "":
+		return _refused("no_combat_zone")
 	var p := _pistol()
 	a.rounds -= 1
 	a.next_shot_tick = tick_now + int(p.get("shotTicks", 0))
@@ -305,6 +339,8 @@ func throw_hit(attacker: String, target: String, item: String) -> Dictionary:
 	var thrown: Dictionary = data.get("thrown", {})
 	if not thrown.has(item):
 		return _refused("unknown_item")
+	if _zone_refuses(attacker, target) != "":
+		return _refused("no_combat_zone")
 	var a := fighter(attacker)
 	if a != null:
 		a.last_combat_tick = tick_now
@@ -321,13 +357,19 @@ func takedown(attacker: String, target: String) -> Dictionary:
 		return _refused("no_target")
 	if a.phase != "idle" and a.phase != "recovery":
 		return _refused("busy")
+	if Protect.is_child(t.kind):
+		_emit("combat:flee", {"id": t.id, "by": attacker})
+		return _protected()
+	if _zone_refuses(attacker, target) != "":
+		return _refused("no_combat_zone")
 	if t.phase != "stagger":
 		return _refused("not_staggered")
 	a.last_combat_tick = tick_now
 	t.knocked_out = true
 	_halt(t, "out", 0)
 	_emit("combat:takedown", {"by": attacker, "id": target})
-	_emit("combat:out", {"id": target, "knocked_out": true})
+	_report_civilian(t, attacker, false)
+	_emit("combat:out", {"id": target, "knocked_out": true, "pays": pays(target)})
 	return {"done": true, "landed": true, "reason": "", "out": true}
 
 
@@ -339,6 +381,9 @@ func _damage(t: Fighter, hit: Dictionary) -> Dictionary:
 	if t.phase == "dodge":
 		_emit("combat:dodged", {"id": t.id, "by": String(hit.get("by", ""))})
 		return _refused("dodged")
+	if Protect.is_child(t.kind):
+		_emit("combat:flee", {"id": t.id, "by": String(hit.get("by", ""))})
+		return _protected()
 	var kind := _kind(t)
 	var dmg := float(hit.damage)
 	var blocked: bool = hit.kind == "melee" and is_blocking(t)
@@ -350,9 +395,10 @@ func _damage(t: Fighter, hit: Dictionary) -> Dictionary:
 		"stagger": false, "stun": false, "out": false}
 	_emit("combat:hit", {"id": t.id, "by": String(hit.get("by", "")), "source": String(hit.source),
 		"damage": dmg, "blocked": blocked, "zone": String(hit.get("zone", "")), "health": t.health})
+	_report_civilian(t, String(hit.get("by", "")), t.health <= 0.0)
 	if t.health <= 0.0:
 		_halt(t, "out", 0)
-		_emit("combat:out", {"id": t.id, "knocked_out": false})
+		_emit("combat:out", {"id": t.id, "knocked_out": false, "pays": pays(t.id)})
 		res.out = true
 		return res
 	if blocked:
@@ -396,6 +442,29 @@ func _refused(why: String) -> Dictionary:
 	return {"landed": false, "damage": 0.0, "reason": why, "out": false}
 
 
+## A hit on a child: nothing lands, nothing staggers, stuns or knocks down; the child flees.
+func _protected() -> Dictionary:
+	return {"landed": false, "damage": 0.0, "reason": "protected", "out": false, "flee": true, "knockdown": false,
+		"stagger": false, "stun": false}
+
+
+## The player's landed hit on a civilian: one crime event and one line cue per incident (combat_protect.gd).
+func _report_civilian(t: Fighter, by: String, killed: bool) -> void:
+	var a := fighter(by)
+	if a == null or a.kind != "player" or t.kind != Protect.CIVILIAN:
+		return
+	var place := t.place if not t.place.is_empty() else a.place
+	for ev: Array in protect.civilian_hit(by, t.id, place, killed, tick_now, ticks(float(data.get("civilianRepeatS", 10.0))),
+			witness):
+		_emit(String(ev[0]), ev[1])
+
+
+## What taking out this fighter pays ({money, respect}); always 0 for a civilian or a child.
+func pays(id: String) -> Dictionary:
+	var f := fighter(id)
+	return Protect.pays(data, f.kind if f != null else "")
+
+
 # ---- lock --------------------------------------------------------------------------------------------------------
 
 func lock(id: String) -> Object:
@@ -404,13 +473,13 @@ func lock(id: String) -> Object:
 	return locks[id]
 
 
-## candidates: [{id, distance, in_view, threat}]; a candidate that is a fighter who is out is never locked.
+## candidates: [{id, distance, in_view, threat}]; a fighter who is out, or a child, is never locked.
 func update_lock(id: String, candidates: Array) -> String:
 	var seen: Array = []
 	for c: Dictionary in candidates:
 		var d := c.duplicate()
 		var f := fighter(String(c.id))
-		if f != null and f.phase == "out":
+		if f != null and (f.phase == "out" or Protect.is_child(f.kind)):
 			d["out"] = true
 		seen.append(d)
 	return lock(id).update(tick_now, seen)
@@ -459,84 +528,6 @@ func _emit(type: String, d: Dictionary) -> void:
 
 # ---- data validation ----------------------------------------------------------------------------------------------
 
-## Every rule the data breaks, named by its path; empty when the rules are sound.
+## Every rule the data breaks, named by its path; empty when the rules are sound (game/combat/combat_rules.gd).
 static func validate(rules: Dictionary) -> Array[String]:
-	var errs: Array[String] = []
-	if rules.is_empty():
-		errs.append("no rules")
-		return errs
-	_whole(errs, rules, "tickHz", 1, "tickHz")
-	_num(errs, rules, "bufferS", 0.0, "bufferS")
-	_num(errs, rules, "knockdownS", 0.0, "knockdownS")
-	var kinds: Dictionary = rules.get("kinds", {})
-	if not kinds.has("player") or not kinds.has("basic"):
-		errs.append("kinds: needs player and basic")
-	for k: String in kinds:
-		_num(errs, kinds[k], "health", 1.0, "kinds.%s.health" % k)
-		var regen: Dictionary = (kinds[k] as Dictionary).get("regen", {})
-		if not regen.is_empty():
-			for key: String in ["delayS", "to", "perS"]:
-				_num(errs, regen, key, 0.0, "kinds.%s.regen.%s" % [k, key])
-			if float(regen.get("to", 0)) > float((kinds[k] as Dictionary).get("health", 0)):
-				errs.append("kinds.%s.regen.to: above health" % k)
-	var share := float((rules.get("block", {}) as Dictionary).get("meleeTakenShare", -1))
-	if share < 0.0 or share > 1.0:
-		errs.append("block.meleeTakenShare: 0 to 1")
-	_whole(errs, rules.get("dodge", {}), "iframeTicks", 1, "dodge.iframeTicks")
-	_whole(errs, rules.get("dodge", {}), "recoveryTicks", 0, "dodge.recoveryTicks")
-	var st: Dictionary = rules.get("stagger", {})
-	_whole(errs, st, "hits", 2, "stagger.hits")
-	_num(errs, st, "windowS", 0.01, "stagger.windowS")
-	_num(errs, st, "staggerS", 0.01, "stagger.staggerS")
-	var melee: Dictionary = rules.get("melee", {})
-	if not melee.has("fists"):
-		errs.append("melee: needs fists")
-	for w: String in melee:
-		var combo: Array = (melee[w] as Dictionary).get("combo", [])
-		if combo.is_empty():
-			errs.append("melee.%s.combo: empty" % w)
-		for i in combo.size():
-			var m: Dictionary = combo[i]
-			var at := "melee.%s.combo[%d]" % [w, i]
-			if String(m.get("id", "")) == "":
-				errs.append(at + ".id: missing")
-			_num(errs, m, "damage", 0.0, at + ".damage")
-			for key: String in ["windup", "active", "recovery"]:
-				_whole(errs, m, key, 1, "%s.%s" % [at, key])
-	var p: Dictionary = rules.get("pistol", {})
-	_whole(errs, p, "rounds", 1, "pistol.rounds")
-	_num(errs, p, "damage", 0.0, "pistol.damage")
-	_num(errs, p, "rangeM", 0.1, "pistol.rangeM")
-	_whole(errs, p, "shotTicks", 0, "pistol.shotTicks")
-	_whole(errs, p, "reloadTicks", 1, "pistol.reloadTicks")
-	var zones: Dictionary = p.get("zones", {})
-	for z: String in ZONES:
-		_num(errs, zones, z, 0.0, "pistol.zones." + z)
-	var lk: Dictionary = p.get("lock", {})
-	_num(errs, lk, "rangeM", 0.1, "pistol.lock.rangeM")
-	_num(errs, lk, "holdS", 0.0, "pistol.lock.holdS")
-	if float(lk.get("rangeM", 0)) > float(p.get("rangeM", 0)):
-		errs.append("pistol.lock.rangeM: beyond pistol.rangeM")
-	var thrown: Dictionary = rules.get("thrown", {})
-	for item: String in thrown:
-		_num(errs, thrown[item], "damage", 0.0, "thrown.%s.damage" % item)
-		_num(errs, thrown[item], "stunS", 0.0, "thrown.%s.stunS" % item)
-	return errs
-
-
-static func _num(errs: Array[String], d: Variant, key: String, lo: float, at: String) -> void:
-	var v: Variant = (d as Dictionary).get(key) if d is Dictionary else null
-	if not (v is float or v is int):
-		errs.append(at + ": missing")
-	elif float(v) < lo:
-		errs.append("%s: under %s" % [at, lo])
-
-
-static func _whole(errs: Array[String], d: Variant, key: String, lo: int, at: String) -> void:
-	var v: Variant = (d as Dictionary).get(key) if d is Dictionary else null
-	if not (v is float or v is int):
-		errs.append(at + ": missing")
-	elif not is_equal_approx(float(v), roundf(float(v))):
-		errs.append(at + ": not a whole number of ticks")
-	elif int(v) < lo:
-		errs.append("%s: under %d" % [at, lo])
+	return Rules.validate(rules)
