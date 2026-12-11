@@ -6,6 +6,9 @@
 ## so two boxes apart on the axis never meet (a separating axis). Pairs at 30 degrees or more stay whole-stretch.
 ## (P2-1111) The margin is one way (hit): a claim keeps it short of a span ahead, never from one wholly behind it; so
 ## invariant C on a shallow pair is that two owners' mapped spans never overlap by more than a body span's pad.
+## (P2-1138) A pair whose two lines never meet over its stretches (apart: two lanes side by side whose corridors overlap
+## only because the table sizes them for the widest and longest body) compares the two owners' real widths, as an
+## opposite pair does: two bodies that fit in the gap share no space there and never hold each other.
 ## Static; reads the ledger's spans and the lane system.
 extends RefCounted
 
@@ -73,7 +76,10 @@ static func along(P: Dictionary, s: float, u: Vector2) -> float:
 ## than `behind` past it) never holds the claim: the body behind keeps the margin when it claims on (it follows), so two
 ## bodies near abreast at a stop line (CP: lane ends along a side pair with the path beside) never hold each other; the
 ## one that asks first goes. Invariant C reads it with no margin and `behind` TOUCH_M (traffic_space.gd violations()).
-static func hit(sp: RefCounted, owner: Variant, pid: String, c: Dictionary, fw: Dictionary, s0: float, s1: float, follow: Dictionary, behind := BEHIND_M) -> Array:
+## (P2-1138) With `ap` (apart(): the pair's lines never meet) an owner whose body fits beside the claimer's (half width
+## hw, half length hl) is not in the way.
+static func hit(sp: RefCounted, owner: Variant, pid: String, c: Dictionary, fw: Dictionary, s0: float, s1: float, follow: Dictionary, behind := BEHIND_M,
+		ap := {}, hw := 0.0, hl := 0.0) -> Array:
 	var a0 := maxf(s0, float(c.s0))
 	var a1 := minf(s1, float(c.s1))
 	var X: Dictionary = sp.lanes.piece(pid)
@@ -87,6 +93,8 @@ static func hit(sp: RefCounted, owner: Variant, pid: String, c: Dictionary, fw: 
 			if x[0] >= float(c.q1):
 				break
 			if x[1] <= float(c.q0) or (typeof(x[2]) == typeof(owner) and x[2] == owner) or int(x[3]) == FOREIGN:
+				continue
+			if not ap.is_empty() and fits_by(sp, ap, X, hw, hl, Q, x[2]):
 				continue
 			var mb := Vector2(along(Q, maxf(x[0], float(c.q0)), u), along(Q, minf(x[1], float(c.q1)), u))
 			if mb.x >= ma.y + m or mb.y <= ma.x + behind or (follow.has(x[2]) and mb.x + mb.y > 2.0 * ma.x):
@@ -173,7 +181,8 @@ static func cov_of(P: Dictionary, hl: float) -> float:
 
 
 ## True when bodies of half widths hw, hw2 and half lengths hl, hl2 on pieces X and Q of opposite pair op pass each
-## other abreast: the lines' gap holds both half widths, both overhangs and OPP_PASS_M.
+## other abreast: the lines' gap holds both half widths, both overhangs and OPP_PASS_M. (P2-1138) The same for a pair
+## apart (apart()).
 static func opp_fits(op: Dictionary, X: Dictionary, hw: float, hl: float, Q: Dictionary, hw2: float, hl2: float) -> bool:
 	return float(op.gap) >= hw + hw2 + OPP_PASS_M + cov_of(X, hl) + cov_of(Q, hl2)
 
@@ -224,3 +233,65 @@ static func opp_breaks(sp: RefCounted, pid: String, c: Dictionary, op: Dictionar
 		if not oh.is_empty():
 			out.append("C %s %s %s %s" % [pid, c.q, x[2], oh[0]])
 	return out
+
+
+# ---- (P2-1138) pairs whose lines stay apart ------------------------------------------------------------------------
+
+## A pair whose lines come nearer than this is never compared by width (two two-wheelers, 0.4 m half widths, and
+## OPP_PASS_M need more), metres.
+const APART_MIN_M := 1.0
+
+
+## The pair of conflict entry c of piece pid whose two lines never meet over its stretches: {gap (the nearest they come
+## in plan, exactly: segment to segment)}, else {} (they cross, merge or diverge, or come nearer than APART_MIN_M). The
+## corridors of such a pair meet only because the table sizes them for the widest and longest body: the frame's Ring
+## Road lanes f:jf4963.4 to .7 run side by side 3.5 m apart over 41 m, so whole-stretch or along-the-axis compares made
+## the four lanes one file and the cluster f:jf4962/63 granted one movement at a time. Kept on the entry (`ap`: the
+## gap is the same from either side, and the entry goes with its table).
+static func apart(sp: RefCounted, pid: String, c: Dictionary) -> Dictionary:
+	var v: Variant = c.get("ap")
+	if v != null:
+		return v
+	var gap := gap_exact(sp.lanes.piece(pid), float(c.s0), float(c.s1), sp.lanes.piece(str(c.q)), float(c.q0), float(c.q1))
+	var out := {"gap": gap} if gap >= APART_MIN_M else {}
+	c["ap"] = out
+	return out
+
+
+## The nearest the line of X over [s0, s1] comes to the line of Q over [q0, q1], in plan, metres.
+static func gap_exact(X: Dictionary, s0: float, s1: float, Q: Dictionary, q0: float, q1: float) -> float:
+	var a := _sub(X, s0, s1)
+	var b := _sub(Q, q0, q1)
+	var best := INF
+	for i in a.size() - 1:
+		for j in b.size() - 1:
+			var cp := Geometry2D.get_closest_points_between_segments(a[i], a[i + 1], b[j], b[j + 1])
+			best = minf(best, cp[0].distance_to(cp[1]))
+	if a.size() == 1 or b.size() == 1:
+		for p: Vector2 in a:
+			for q: Vector2 in b:
+				best = minf(best, p.distance_to(q))
+	return best
+
+
+## The line of P from s0 to s1 in plan: its ends and the corners between.
+static func _sub(P: Dictionary, s0: float, s1: float) -> PackedVector2Array:
+	var acc := Conf._acc(P)
+	var pts: PackedVector3Array = P.pts
+	var out := PackedVector2Array()
+	var p0 := Conf._at(pts, acc, s0)
+	out.append(Vector2(p0.x, p0.z))
+	for i in acc.size():
+		if acc[i] > s0 + 1e-4 and acc[i] < s1 - 1e-4:
+			out.append(Vector2(pts[i].x, pts[i].z))
+	if s1 > s0 + 1e-4:
+		var p1 := Conf._at(pts, acc, s1)
+		out.append(Vector2(p1.x, p1.z))
+	return out
+
+
+## True when owner o's body (the widest and longest when it has none on record) fits beside a body of half width hw and
+## half length hl across pair ap (X the claimer's piece, Q the other's).
+static func fits_by(sp: RefCounted, ap: Dictionary, X: Dictionary, hw: float, hl: float, Q: Dictionary, o: Variant) -> bool:
+	var ob: Dictionary = sp.bodies.get(o, {})
+	return opp_fits(ap, X, hw, hl, Q, float(ob.get("hw", Conf.BODY_HW)), float(ob.get("hl", 0.5 * Conf.BODY_L)))

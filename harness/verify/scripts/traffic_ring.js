@@ -23,7 +23,8 @@
 // standMaxS); one in view standing standS (s, 20) or longer fails, and so does a dead lock of the wait graph (a loop
 // standing in sight) or a stop that names no blocker. Query traffic-space=off forces the old ring (until P2-1113).
 // params: {pin, shot, settle (s, 35), watch (s, 90), reach (m, 120), jxStandS, lanesBy, standS, jxOf (P2-1135: path id
-// prefixes whose junction order per approach is printed)}
+// prefixes whose junction order per approach is printed), jxMinPerMin and jxMaxWaitS (P2-1138: the clusters' grants a
+// minute at least, the longest wait for a grant under)}
 // (P2-1137) On the space ledger also invariant A: audit.space.stall (bodies whose speed read over 0.3 m/s for 3 s while
 // they advanced under 0.05 m) must be 0; the junction order's byInfo prints askedAt and grantedAt apart.
 const S = window.__sim;
@@ -78,8 +79,15 @@ const row = {
 S.log('traffic ring', row);
 // (P2-1135) the space ring's junction order per approach of the junctions named in params jxOf (path id prefixes):
 // rank (road class x 10, class only), asks, grants, the longest granted wait and the oldest still waiting
+// (P2-1138) params jxMinPerMin and jxMaxWaitS judge the clusters named: their grants a minute summed over the
+// approaches, and the longest wait for a grant (granted, or still waiting at the end)
+let jxSum = null;
 if (info.space && P.jxOf) {
   const jx = await D.traffic('junctions', { of: P.jxOf });
+  const aps = jx.approaches || [];
+  jxSum = { grantsPerMin: Math.round(aps.reduce((a, x) => a + (x.grantsPerMin || 0), 0) * 10) / 10, asksPerMin: Math.round(aps.reduce((a, x) => a + (x.asksPerMin || 0), 0) * 10) / 10,
+    maxWaitS: Math.max(0, ...aps.map((x) => Math.max(x.maxWait || 0, x.longestNow || 0))) };
+  S.log('junction cluster', jxSum);
   S.log('junction order', { capS: jx.capS, now: jx.now, approaches: (jx.approaches || []).map((a) => ({ approach: a.approach, cluster: a.cluster, rank: a.rank, cls: a.cls, asks: a.asks, grants: a.grants, asksPerMin: a.asksPerMin, grantsPerMin: a.grantsPerMin, maxWaitS: a.maxWait, waiting: a.waiting, longestNowS: a.longestNow, oldestWhy: a.oldestWhy, oldestBy: a.oldestBy, byInfo: a.byInfo })) });
 }
 const problems = [];
@@ -110,6 +118,8 @@ if (info.space) {
   else if (au.space.stall !== 0) problems.push(`${au.space.stall} bodies read moving and did not advance for 3 s (${JSON.stringify((au.space.stallList || []).slice(0, 2))})`);
   if ((au.space?.noBlocker || 0) !== 0) problems.push(`${au.space.noBlocker} stops named no blocker (${JSON.stringify((au.space.noBlockerList || []).slice(0, 2))})`);
 }
+if (jxSum && P.jxMinPerMin !== undefined && !(jxSum.grantsPerMin >= P.jxMinPerMin)) problems.push(`the junction cluster granted ${jxSum.grantsPerMin} a minute, under ${P.jxMinPerMin}`);
+if (jxSum && P.jxMaxWaitS !== undefined && !(jxSum.maxWaitS < P.jxMaxWaitS)) problems.push(`a request at the junction cluster waited ${jxSum.maxWaitS} s for its grant, ${P.jxMaxWaitS} s or more`);
 if (au.jxSameWay !== 0) problems.push(`same-way overlaps on unsignalled junction paths: ${au.jxSameWay} checks, worst ${au.jxSameWayMax} m`);
 if (problems.length) return S.failed(problems.join('; '));
 return S.ok(row);

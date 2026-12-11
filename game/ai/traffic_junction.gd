@@ -19,6 +19,8 @@
 ## the first piece that is not a path (last_path), and stands while any piece of the run is on the route.
 ## (P2-1135) Served by the rank of the approach's road class (traffic_jx_order.gd), then by time: a main road's platoon
 ## goes together, a side road noses in when free; a request waiting cap_s ranks top (no starving; cap_s 0 is FCFS).
+## (P2-1138) Movements on lanes side by side (a pair whose lines never meet, traffic_follow.gd apart) run together when
+## their bodies fit beside each other: in the reservation, the order between requests and the safe line alike.
 ## Played by the ring on the ledger (traffic_space_ring.gd).
 extends RefCounted
 
@@ -187,6 +189,10 @@ func _cap(o: Variant, b: Dictionary, k: int, line: float, t_me: float) -> float:
 						continue
 					var at := maxf(float(c.s0), lo)
 					var Q: Dictionary = lanes.piece(str(c.q))
+					# (P2-1138) a pair whose lines never meet: not when the body fits beside the widest one
+					var ap: Dictionary = Follow.apart(sp, route[i], c)
+					if not ap.is_empty() and Follow.opp_fits(ap, X, hw, hl, Q, WIDE_HW, 0.5 * Conf.BODY_L):
+						continue
 					var fw: Dictionary = sp.follow_of(route[i], c)
 					if fw.is_empty():
 						var op: Dictionary = Follow.opp(sp, route[i], c)
@@ -226,7 +232,8 @@ func line_u(b: Dictionary, k: int, raw := false) -> float:
 ## junction cl (its length when none): where a conflict stretch of pid meets the footprint (the paths of cl whole, the
 ## first ROOM_M of a piece after one) by the ledger's compare: a shallow same-way pair from where the body would come
 ## level with the footprint's start along it, an opposite pair (a two-way road) not at all when the body fits beside
-## the widest body (else at the stretch's start), any other pair at the stretch's start. Kept per (pid, cl, hw, hl).
+## the widest body (else at the stretch's start), any other pair at the stretch's start. (P2-1138) A pair whose lines
+## never meet (Follow.apart) not at all when the body fits beside the widest body. Kept per (pid, cl, hw, hl).
 func safe_s(pid: String, cl: String, hw: float, hl: float) -> float:
 	var key := "%s|%s|%.2f|%.2f" % [pid, cl, hw, hl]
 	if _safe.has(key):
@@ -248,6 +255,10 @@ func safe_s(pid: String, cl: String, hw: float, hl: float) -> float:
 		if g1 <= g0 or float(c.s0) >= best:
 			continue
 		var s := float(c.s0)
+		# (P2-1138) a pair whose lines never meet (lanes side by side): not when the body fits beside the widest one
+		var ap: Dictionary = Follow.apart(sp, pid, c)
+		if not ap.is_empty() and Follow.opp_fits(ap, X, hw, hl, Q, WIDE_HW, 0.5 * Conf.BODY_L):
+			continue
 		var fw: Dictionary = sp.follow_of(pid, c)
 		if fw.is_empty():
 			var op: Dictionary = Follow.opp(sp, pid, c)
@@ -353,7 +364,7 @@ func serve(at := -1.0) -> Array:
 			for w: Array in waiting:
 				# an earlier request whose need this body stands in cannot go before it: not held behind it by order (the
 				# frame scenario: a bus waiting at its line stood in a car's approach to its safe line, each on the other)
-				if _clash(need, w[1], w[2]) and not _clash(own, w[1]):
+				if _clash(need, w[1], w[2], o, w[0]) and not _clash(own, w[1], false, o, w[0]):
 					first = w[0]
 					break
 			if first != null:
@@ -384,7 +395,13 @@ func serve(at := -1.0) -> Array:
 				# (P2-1111) refused by the body of a later request of this junction standing at its own line (its
 				# approach lane's end is in a conflict stretch of this path): that request is not held behind this
 				# one by order, or the two wait on each other for good (a loop of the CP soak, s2605.2 and .3)
-				if not (reqs.has(q.by) and str(reqs[q.by].cluster) == c):
+				# (P2-1138) Refused only by the queue on its own exit (L on a piece after its last path; the pieces
+				# before were free): it holds no later request by order, so a queue backing up from the next junction
+				# never stops the movements that cross its path (the frame: run f:jf4962.1 waited 49 s on f:s1887.3,
+				# which backed up from f:jf4853, and four approaches waited behind it). It is still served before them
+				# in the order once its exit frees, and a refusal by C puts it back among those held by order.
+				var exit_q := str(r.get("why", "")) == "L" and (b.route as PackedStringArray).find(str(r.get("piece", ""))) > j
+				if not exit_q and not (reqs.has(q.by) and str(reqs[q.by].cluster) == c):
 					waiting.append([o, need, false])
 				continue
 			if fol:
@@ -537,10 +554,12 @@ func _rest(o: Variant) -> Array:
 ## True when two needs ([[piece, s0, s1, file]]) share a stretch: the same piece where they meet, or two stretches of
 ## one conflict pair. With `lead` (nb is what a follower granted earlier still needs) a share where nb starts ahead of
 ## na (on one piece, or along a shallow pair, FOLLOW_TOL to spare) is a follow, not a clash; with lead ONE_PIECE
-## (P2-1131, a follower behind a clearing leader) only on one piece.
-func _clash(na: Array, nb: Array, lead: Variant = false) -> bool:
+## (P2-1131, a follower behind a clearing leader) only on one piece. (P2-1138) With owners oa and ob (whose needs na
+## and nb are) a pair whose lines never meet is no share where their bodies fit beside each other.
+func _clash(na: Array, nb: Array, lead: Variant = false, oa: Variant = null, ob: Variant = null) -> bool:
 	var on_piece := typeof(lead) == TYPE_STRING or bool(lead)
 	var on_pair := typeof(lead) == TYPE_BOOL and bool(lead)
+	var ba: Dictionary = sp.bodies.get(oa, {}) if oa != null else {}
 	for ra: Array in na:
 		var pa := str(ra[0])
 		var cf: Array = Conf.of(lanes.piece(pa))
@@ -552,6 +571,11 @@ func _clash(na: Array, nb: Array, lead: Variant = false) -> bool:
 				continue
 			for x: Dictionary in cf:
 				if str(x.q) == pb and float(x.s0) < float(ra[2]) and float(x.s1) > float(ra[1]) and float(x.q0) < float(rb[2]) and float(x.q1) > float(rb[1]):
+					# (P2-1138) a pair whose lines never meet, two bodies that fit beside each other: no share
+					if not ba.is_empty() and ob != null:
+						var ap: Dictionary = Follow.apart(sp, pa, x)
+						if not ap.is_empty() and Follow.fits_by(sp, ap, lanes.piece(pa), float(ba.hw), float(ba.hl), lanes.piece(pb), ob):
+							continue
 					var fw: Dictionary = sp.follow_of(pa, x) if on_pair else {}
 					if fw.is_empty() or Follow.along(lanes.piece(pb), maxf(float(rb[1]), float(x.q0)), fw.u) < Follow.along(lanes.piece(pa), maxf(float(ra[1]), float(x.s0)), fw.u) - FOLLOW_TOL:
 						return true
