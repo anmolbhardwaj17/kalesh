@@ -18,6 +18,7 @@
     "./media": "./src/media.mjs",
     "./motion": "./src/motion.mjs",
     "./raster": "./src/raster.mjs",
+    "./music": "./src/music.mjs",
     "./adapters/footage": "./adapters/footage/index.mjs"
   },
   "engines": {

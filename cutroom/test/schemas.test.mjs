@@ -14,13 +14,14 @@ const GOOD = {
   look: path.join(DEMO, 'style/looks/clean.json'),
   delivery: path.join(DEMO, 'pieces/demo01/delivery.json'),
   format: path.join(DEMO, '..', '..', 'formats', 'short_vertical.json'),
+  track: path.join(DEMO, '..', '..', 'test', 'fixtures', 'track.json'),
 };
 const good = (kind) => JSON.parse(fs.readFileSync(GOOD[kind], 'utf8'));
 const paths = (r) => r.errors.map((e) => e.path);
 
-describe('the seven schemas', () => {
-  it('cover the seven kinds and pass every demo file', () => {
-    expect(KINDS).toEqual(['brief', 'plan', 'edit', 'sound', 'look', 'delivery', 'format']);
+describe('the eight schemas', () => {
+  it('cover the eight kinds and pass every demo file', () => {
+    expect(KINDS).toEqual(['brief', 'plan', 'edit', 'sound', 'look', 'delivery', 'format', 'track']);
     for (const k of KINDS) expect(validateFile(k, GOOD[k]), k).toEqual({ ok: true, errors: [] });
   });
 
@@ -33,6 +34,7 @@ describe('the seven schemas', () => {
     look: [(d) => { d.grade.lift = [0, 0]; }, 'grade.lift'],
     delivery: [(d) => { d.masters[0].codec = 'gif'; }, 'masters[0].codec'],
     format: [(d) => { d.shapes[1].role = 'poster'; }, 'shapes[1].role'],
+    track: [(d) => { delete d.licence; }, 'licence'],
   };
   for (const kind of Object.keys(BAD)) {
     it(`${kind}: refuses a bad file and names ${BAD[kind][1]}`, () => {

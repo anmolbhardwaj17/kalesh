@@ -1,5 +1,6 @@
-// The seven cutroom file kinds and their validators: brief, plan, edit, sound (the cue sheet), look, delivery,
-// and format (a format row, formats/*.json; the brief's values are checked against its row in src/formats.mjs).
+// The eight cutroom file kinds and their validators: brief, plan, edit, sound (the cue sheet), look, delivery,
+// format (a format row, formats/*.json; the brief's values are checked against its row in src/formats.mjs) and
+// track (the sidecar of a music track, src/music.mjs).
 // validate(kind, doc) runs the JSON schema in schemas/<kind>.schema.json, then the rules a schema cannot say
 // (an out after its in, unique ids, a silence with no source). Every error names its field.
 // deriveCuts(edit) turns the clips into the cut list: cuts are never typed in an edit file.
@@ -10,7 +11,10 @@ import { validateSchema } from './schema.mjs';
 
 const DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'schemas');
 
-export const KINDS = ['brief', 'plan', 'edit', 'sound', 'look', 'delivery', 'format'];
+export const KINDS = ['brief', 'plan', 'edit', 'sound', 'look', 'delivery', 'format', 'track'];
+
+/** The licences a stand-in track may carry: free to use in a posted piece, with a credit line for CC-BY. */
+export const FREE_LICENCES = ['CC0-1.0', 'CC-BY-3.0', 'CC-BY-4.0', 'Pixabay-Content-License'];
 
 /** The stages of the pipeline, in order. A format row lists the ones it runs, in this order. */
 export const STAGES = ['treatment', 'scout', 'plan', 'previs', 'animatic', 'plates', 'edit', 'sound', 'finish', 'preflight', 'critic'];
@@ -66,7 +70,19 @@ const RULES = {
   look: (d) => dupes(d.trims || [], 'shot', 'trims'),
   delivery: (d) => dupes(d.masters, 'file', 'masters'),
   format: formatRules,
+  track: trackRules,
 };
+
+/** A track sidecar past its schema: a real licence line, a free licence and a web source for a stand-in, a credit for CC-BY. */
+function trackRules(d) {
+  const e = [];
+  if (!d.licence.trim()) e.push({ path: 'licence', message: 'is blank: every track needs its licence line' });
+  else if (d.stand_in && !FREE_LICENCES.includes(d.licence)) e.push({ path: 'licence', message: `a stand-in must carry one of ${FREE_LICENCES.join(', ')}, got ${d.licence}` });
+  if (d.stand_in && !/^https?:\/\//.test(d.source_url)) e.push({ path: 'source_url', message: `a stand-in names the web address it came from, got ${d.source_url}` });
+  if (/^CC-BY/.test(d.licence) && !d.credit.trim()) e.push({ path: 'credit', message: `is required for ${d.licence}: the line printed with a posted piece` });
+  if (d.owner_ok === true && d.posting_allowed === 'no') e.push({ path: 'owner_ok', message: 'the owner cannot allow posting what the licence does not (posting_allowed is no)' });
+  return e;
+}
 
 const area = (size) => size.split('x').map(Number);
 const rangeErrors = (r, at) => (r && r.max !== undefined && r.max < r.min ? [{ path: `${at}.max`, message: `must be at least min (${r.min}), got ${r.max}` }] : []);

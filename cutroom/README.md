@@ -22,6 +22,8 @@ node bin/cutroom.mjs status <piece> [--config <file>]   the board of a piece: ea
 node bin/cutroom.mjs next <piece> [--config <file>]     the one next step: RUN, SPAWN with a brief, READY or SHELVED
 node bin/cutroom.mjs brief <piece> --role <role> [--stage <stage>] [--config <file>]
                                                         a role's brief: inputs, its one output, house rules, skills
+node bin/cutroom.mjs music [--config <file> | --dir <folder>] [--mood <m>] [--min-s <n>] [--piece <id>]
+                                                        the music folder: length, loudness, licence and posting per track
 node bin/cutroom.mjs demo                               make the demo project's clips and sounds
 node bin/cutroom.mjs --help
 ```
@@ -39,6 +41,7 @@ Exit 0 when all is ok, 1 when a check fails, 2 on a wrong flag or command.
 | `output` | Plates, cuts and masters. Made on first use |
 | `rules` | The house rule files the crew reads |
 | `formats` | Optional. A folder of the project's own format rows, added to the package's `formats/` |
+| `music` | Optional. The music folder (below); default `<style>/music` |
 
 Paths are relative to the config file. `doctor` prints one row per part and checks every look in the style pack against the look schema.
 
@@ -123,7 +126,15 @@ A piece runs the stages of its format row (the copy in `piece.json`). A stage is
 
 `next` exits 0 on RUN, SPAWN and READY, and 1 on SHELVED, REFUSED and HELD. `brief <piece> --role <role>` prints the brief of the role's stage the board holds, or its first stage not done (`--stage` picks one): the inputs, the one output path, the house rule files from the config and the role's skills, under 4 KB.
 
-## The seven file kinds
+## The music folder
+
+Tracks by mood: `<music>/<mood>/<name>.mp3` (or wav, ogg, flac, m4a, aac, opus), each with a sidecar `<name>.json` beside it (kind `track`, `schemas/track.schema.json`): title, source URL, licence, credit line, `posting_allowed` yes or no, `owner_ok`, `stand_in`. A mood is any lower case folder name. A track id is its file name in lower case, unique across moods; a brief's `track.id` names it.
+
+`cutroom music` scans the folder, measures each track (length by ffprobe; integrated loudness, loudness range and true peak by ffmpeg's EBU R128 scanner, `src/media.mjs` `loudness`) and prints one row per track. Refusals: no sidecar, a sidecar that fails its schema (no licence line, a blank one, a stand-in licence outside `CC0-1.0`, `CC-BY-3.0`, `CC-BY-4.0`, `Pixabay-Content-License`, a stand-in with no web source, CC-BY with no credit, the owner allowing what the licence does not), a mood in the sidecar that is not its folder, a track under `--min-s` (30 s by default), a silent track, a file outside a mood folder, a sidecar with no track, two tracks with one id. Exit 1 on any refusal.
+
+The posting mark (`src/music.mjs` `postingOf`, `piecePosting`): a piece cut to a stand-in is not for posting unless its sidecar says `posting_allowed: yes` and the owner said so (`owner_ok: true`). An owner track (`stand_in: false`) follows `posting_allowed`. A brief that marks its track `standin` holds the mark. `music --piece <id>` prints the mark of a piece.
+
+## The eight file kinds
 
 Schemas in `schemas/`, validators in `src/schemas.mjs`. Every refusal names its field, as `shots[1].capture`.
 
@@ -136,6 +147,7 @@ Schemas in `schemas/`, validators in `src/schemas.mjs`. Every refusal names its 
 | look | style pack | One grade, grain, vignette and per-shot trims |
 | delivery | finisher | The masters per platform and shape, the cover, the caption, the sync note |
 | format | the package, or a project | One format row (above) |
+| track | the producer, or the project owner | The sidecar of a music track: source, licence, credit, posting allowed, stand-in |
 
 ## Lifting it out
 

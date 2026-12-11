@@ -3,7 +3,7 @@
 //   cutroom doctor [--config <file>]           check each part of the config: adapter, style, pieces, output, rules
 //   cutroom validate <kind> <file> [...file] [--config <file>]
 //                                              check files against a schema (kinds: brief, plan, edit, sound, look, delivery,
-//                                              format); a brief is also checked against its format row
+//                                              format, track); a brief is also checked against its format row
 //   cutroom formats [--config <file>]          list the format rows (the package's and the project's) and check each
 //   cutroom new <id> --format <row> [--config <file>]
 //                                              make the piece folder <pieces>/<id>/ with piece.json and print its stages
@@ -18,6 +18,11 @@
 //                                              SHELVED, or REFUSED (a verdict written at a maker stage) / HELD
 //   cutroom brief <piece> --role <role> [--stage <stage>] [--config <file>]
 //                                              a role's brief: its inputs, its one output, the house rules, its skills
+//   cutroom music [--config <file> | --dir <folder>] [--mood <m>] [--min-s <n>] [--piece <id>]
+//                                              the music folder: each track by mood with its length, integrated loudness,
+//                                              true peak, licence and whether a piece cut to it may be posted; refuses a
+//                                              track with no sidecar, no licence or under --min-s seconds (default 30).
+//                                              --piece (with --config) says whether that piece may be posted
 //   cutroom demo                               make the demo project's media (clips and sounds) from test sources
 //   cutroom --help                             this text
 // --config defaults to ./cutroom.config.json. Exit 0 when all is ok, 1 when a check fails, 2 on a wrong flag or command.
@@ -32,6 +37,7 @@ import { loadFormats, validateBrief, BUILTIN_FORMATS } from '../src/formats.mjs'
 import { makePiece } from '../src/piece.mjs';
 import { readBoard, nextStep, roleBrief, statusLines } from '../src/board.mjs';
 import { loadRoles } from '../src/stages.mjs';
+import { readLibrary, postingOf, piecePosting, MIN_TRACK_S } from '../src/music.mjs';
 
 const USAGE = fs.readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(1)
   .filter((l, i, all) => all.slice(0, i + 1).every((x) => x.startsWith('//')))
@@ -46,6 +52,7 @@ const COMMANDS = {
   scout: { flags: ['config', 'piece'], positional: 0 },
   capture: { flags: ['config', 'piece', 'level', 'shape'], positional: 0, required: ['piece', 'level', 'shape'] },
   demo: { flags: [], positional: 0 },
+  music: { flags: ['config', 'dir', 'mood', 'min-s', 'piece'], positional: 0 },
   status: { flags: ['config'], positional: 1 },
   next: { flags: ['config'], positional: 1 },
   brief: { flags: ['config', 'role', 'stage'], positional: 1, required: ['role'] },
@@ -255,6 +262,44 @@ async function captureCmd(flags) {
   return 0;
 }
 
+const fixed = (v, n = 1) => (typeof v === 'number' && Number.isFinite(v) ? v.toFixed(n) : '-');
+
+function musicCmd(flags) {
+  if (flags.dir && flags.config) { console.error(`cutroom music: give --dir or --config, not both\n\n${USAGE}`); return 2; }
+  if (flags.piece && !flags.config) { console.error(`cutroom music: --piece needs --config (the pieces folder)\n\n${USAGE}`); return 2; }
+  const min_s = flags['min-s'] === undefined ? MIN_TRACK_S : Number(flags['min-s']);
+  if (!Number.isFinite(min_s) || min_s < 0) { console.error(`cutroom music: --min-s must be a number of seconds, got ${flags['min-s']}\n\n${USAGE}`); return 2; }
+  let dir = flags.dir ? path.resolve(flags.dir) : null;
+  let cfg = null;
+  if (!dir) {
+    cfg = readConfig(path.resolve(flags.config || CONFIG_NAME));
+    if (cfg.errors.length) { for (const e of cfg.errors) console.error(`cutroom: ${e}`); return 1; }
+    dir = cfg.paths.music;
+  }
+  const lib = readLibrary(dir, { min_s, mood: flags.mood });
+  console.log(`cutroom music: ${lib.tracks.length} track${lib.tracks.length === 1 ? '' : 's'} in ${lib.moods.length} mood${lib.moods.length === 1 ? '' : 's'}, ${dir}`);
+  for (const m of lib.moods) {
+    console.log(`  ${m.mood} (${m.tracks.length})${m.tracks.length ? '' : '  empty: stand-ins are used until a track is here'}`);
+    for (const t of lib.tracks.filter((x) => x.mood === m.mood)) {
+      const me = t.measure || {};
+      const p = postingOf(t);
+      const s = t.sidecar || {};
+      console.log(`    ${t.errors.length ? 'FAIL' : 'ok  '}  ${t.id.padEnd(18)} ${`${fixed(me.duration_s)} s`.padStart(8)} ${`${fixed(me.lufs)} LUFS`.padStart(11)} ${`TP ${fixed(me.true_peak_db)} dBFS`.padStart(14)}  ${String(s.licence || 'no licence').padEnd(16)} ${s.stand_in ? 'stand-in' : s.stand_in === false ? 'owner   ' : '-       '}  posting ${p.postable ? 'yes' : 'no'} (${p.why})`);
+      for (const e of t.errors) console.log(`          ${t.id} ${e}`);
+    }
+  }
+  for (const e of lib.errors) console.log(`  FAIL  ${e}`);
+  if (flags.piece) {
+    const file = path.join(cfg.paths.pieces, flags.piece, 'brief.json');
+    if (!fs.existsSync(file)) { console.log(`  FAIL  piece ${flags.piece}: no brief at ${file}`); return 1; }
+    const p = piecePosting(JSON.parse(fs.readFileSync(file, 'utf8')), lib);
+    console.log(`piece ${flags.piece}: ${p.postable ? 'may be posted' : 'NOT FOR POSTING'} (${p.why})`);
+  }
+  const bad = lib.errors.length + lib.tracks.filter((t) => t.errors.length).length;
+  console.log(bad ? `cutroom music: ${bad} problem${bad === 1 ? '' : 's'}` : 'cutroom music: all tracks ok');
+  return bad ? 1 : 0;
+}
+
 async function demoCmd() {
   const { makeDemo } = await import('../fixtures/demo/make.mjs');
   try {
@@ -339,6 +384,7 @@ export async function main(argv) {
   if (a.cmd === 'scout') return scoutCmd(a.flags);
   if (a.cmd === 'capture') return captureCmd(a.flags);
   if (a.cmd === 'demo') return demoCmd();
+  if (a.cmd === 'music') return musicCmd(a.flags);
   if (a.cmd === 'status') return statusCmd(a.rest, a.flags);
   if (a.cmd === 'next') return nextCmd(a.rest, a.flags);
   if (a.cmd === 'brief') return briefCmd(a.rest, a.flags);
