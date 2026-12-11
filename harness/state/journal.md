@@ -4260,3 +4260,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-12 05:11 [P2X-009] start (attempt 1): Kalesh capture adapter: scout and plates behind the contract
 - 2026-12-12 05:15 added 1 tasks: P2-1191
 - 2026-12-12 05:15 [P2-1191] tagged: lane world, look auto
+- 2026-12-12 05:15 [P2-1132] deps now: P2-1135, P2-1133, P2-1134, P2-1137, P2-1139, P2-1140, P2-1155, P2-1157, P2-1191
