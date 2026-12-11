@@ -2,7 +2,7 @@
 
 Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows: 290 (open 252, closed 38). Open by sev: car 32, 10m 62, 3m 41, perf 24, check 93.
+Rows: 293 (open 255, closed 38). Open by sev: car 33, 10m 62, 3m 41, perf 24, check 95.
 
 ## How to use it
 
@@ -22,11 +22,11 @@ None: no system has 2 open rows of one class.
 - traffic: 43 (car 7, 10m 2, 3m 1, perf 9, check 24)
 - hud: 42 (10m 26, 3m 8, check 8)
 - missions: 13 (car 1, 10m 3, 3m 4, check 5)
-- harness: 8 (check 8)
+- harness: 9 (check 9)
 - map screen: 8 (10m 6, check 2)
 - props: 8 (10m 2, 3m 4, check 2)
+- vehicles: 7 (car 3, 10m 1, 3m 2, check 1)
 - minimap: 6 (car 3, 10m 2, 3m 1)
-- vehicles: 6 (car 2, 10m 1, 3m 2, check 1)
 - combat: 5 (check 5)
 - passengers: 5 (10m 2, 3m 2, check 1)
 - verify: 5 (perf 1, check 4)
@@ -87,6 +87,7 @@ None: no system has 2 open rows of one class.
 - skyline rim: 1 (car 1)
 - story: 1 (3m 1)
 - streaming: 1 (perf 1)
+- tests: 1 (check 1)
 - traffic_cone: 1 (3m 1)
 - ui: 1 (10m 1)
 - verify smoke: 1 (check 1)
@@ -98,7 +99,7 @@ None: no system has 2 open rows of one class.
 - world/props: 1 (car 1)
 - Yamuna: 1 (10m 1)
 
-## Open rows (252)
+## Open rows (255)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
@@ -354,6 +355,9 @@ None: no system has 2 open rows of one class.
 | R-288 | 12-11 | self | cutroom | - | check | shot log sheet | tall thumbs are small (84x150) and vertical clips print a short timecode; rows could use more height | P2X-002 |
 | R-289 | 12-11 | self | cutroom | - | check | doctor | doctor does not check the config's formats folder (cutroom formats --config does) | P2X-003 |
 | R-290 | 12-11 | self | harness | - | check | merge check | a docs/ change in a cutroom task did not run harness/bin/docpaths.test.mjs, so P2X-001 and P2X-002 merged src/ paths that broke it on main; the docs/ area should always run docpaths.test | P2X-003 |
+| R-291 | 12-11 | self | vehicles | - | car | vehicle_p_glass.gdshader | dent_shift is declared in a different order than vehicle_p.gdshader: Godot prints 660 instance uniform warnings per test run and dents may show wrong on the glass | P2-1187 |
+| R-292 | 12-11 | self | tests | - | check | test_traffic_junction platoons | one test takes 199 to 211 s (six seeds run two ways); cut seeds once the ranking rule is stable | P2-1187 |
+| R-293 | 12-11 | self | harness | - | check | test:godot | a full Godot run now takes about 14 minutes (was 7) because both parts run every time | P2-1187 |
 
 ## Closed rows (38)
 

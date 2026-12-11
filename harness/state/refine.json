@@ -3668,6 +3668,42 @@
       "what": "a docs/ change in a cutroom task did not run harness/bin/docpaths.test.mjs, so P2X-001 and P2X-002 merged src/ paths that broke it on main; the docs/ area should always run docpaths.test",
       "from": "P2X-003",
       "state": "open"
+    },
+    {
+      "id": "R-291",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "vehicles",
+      "class": "",
+      "sev": "car",
+      "where": "vehicle_p_glass.gdshader",
+      "what": "dent_shift is declared in a different order than vehicle_p.gdshader: Godot prints 660 instance uniform warnings per test run and dents may show wrong on the glass",
+      "from": "P2-1187",
+      "state": "open"
+    },
+    {
+      "id": "R-292",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "tests",
+      "class": "",
+      "sev": "check",
+      "where": "test_traffic_junction platoons",
+      "what": "one test takes 199 to 211 s (six seeds run two ways); cut seeds once the ranking rule is stable",
+      "from": "P2-1187",
+      "state": "open"
+    },
+    {
+      "id": "R-293",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "harness",
+      "class": "",
+      "sev": "check",
+      "where": "test:godot",
+      "what": "a full Godot run now takes about 14 minutes (was 7) because both parts run every time",
+      "from": "P2-1187",
+      "state": "open"
     }
   ],
   "notes": [
