@@ -3947,3 +3947,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-11 16:11 refine R-267 added from P2-1139 [car] traffic: junction requests wait 30.5 to 59.2 s behind an exit queue on s2463.5:0; CP reqAgeS goes back to 30 once fixed
 - 2026-12-11 16:11 refine R-268 added from P2-1139 [check] verify: the CP space scenario gives a different stand with no change (15.8 s then 22.7 s against its 20 s bar), a flake
 - 2026-12-11 16:11 refine R-269 added from P2-1139 [car] camera: a bus stops behind the player's parked car and the chase camera ends up inside its body
+- 2026-12-11 16:11 [P2-1133] start (attempt 1): A ring body is never let onto a lane chain with no way on, and one held at a road's end in sight gives way within 20 s
