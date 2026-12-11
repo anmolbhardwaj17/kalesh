@@ -1212,7 +1212,12 @@
       "where": "speed backing",
       "what": "gp_hints_speed_back sits over sunlit asphalt, not deep shadow; recheck the backing over shadowed road",
       "from": "P2-1100",
-      "state": "open"
+      "state": "closed",
+      "closed": {
+        "at": "2026-12-11T02:43:34.284Z",
+        "by": "P2-1142",
+        "note": "contrast test over six grounds passes; sheets read"
+      }
     },
     {
       "id": "R-096",
