@@ -3178,6 +3178,30 @@
       "what": "runs .0 and .4 stay at 4 grants a minute with every approach saturated (P2-1156 carries the 20 s and 30 s bars)",
       "from": "P2-1140",
       "state": "open"
+    },
+    {
+      "id": "R-251",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "hud",
+      "class": "",
+      "sev": "3m",
+      "where": "pause menu HUD page",
+      "what": "grey page with no Paused header; the final look is refine work",
+      "from": "P2-1148",
+      "state": "open"
+    },
+    {
+      "id": "R-252",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "hud",
+      "class": "",
+      "sev": "check",
+      "where": "gp_hud_settings",
+      "what": "the reduced motion strip samples only 6 frames in 1 s because each shot takes wall time (test_reduced_has_no_slide covers every frame)",
+      "from": "P2-1148",
+      "state": "open"
     }
   ],
   "notes": [
