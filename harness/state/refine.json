@@ -3322,6 +3322,54 @@
       "what": "black jagged triangles on the roof rack and front wing",
       "from": "P2-1150",
       "state": "open"
+    },
+    {
+      "id": "R-263",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "bake roads",
+      "class": "",
+      "sev": "check",
+      "where": "f:jf9776, jf101, jf6955, jf8367, jf8747, jm463699077.0",
+      "what": "7 same-arm crossing pairs left where an exit mouth lies across another exit's paths; next lever: let two lane blocks share their boundary lane; the bake check lists them (lanes.arm_paths) instead of failing",
+      "from": "P2-1157",
+      "state": "open"
+    },
+    {
+      "id": "R-264",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "bake roads",
+      "class": "",
+      "sev": "check",
+      "where": "f:jf4853",
+      "what": "the planner gives 1 lane to f:s2081 and 3 to f:s1888 (an even split crosses); watch s2081's demand",
+      "from": "P2-1157",
+      "state": "open"
+    },
+    {
+      "id": "R-265",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "bake",
+      "class": "",
+      "sev": "check",
+      "where": "frame tiles",
+      "what": "vegetation:frame and gen_grey_routes were not rerun after the P2-1157 rebake; run them before the next grey drive",
+      "from": "P2-1157",
+      "state": "open"
+    },
+    {
+      "id": "R-266",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "vehicles",
+      "class": "",
+      "sev": "car",
+      "where": "frame Ring Road",
+      "what": "a white traffic car's wheels and body look sunk or garbled",
+      "from": "P2-1157",
+      "state": "open"
     }
   ],
   "notes": [

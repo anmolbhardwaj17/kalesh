@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-11T09:33:38.393Z",
+  "updated": "2026-12-11T10:02:28.066Z",
   "phases": [
     {
       "id": "P0",
@@ -41250,14 +41250,17 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-12-11T08:49:14.715Z",
       "type": "system",
       "lane": "world",
       "order": 10,
-      "started": "2026-12-11T08:51:28.969Z"
+      "started": "2026-12-11T08:51:28.969Z",
+      "done": "2026-12-11T10:02:28.046Z",
+      "summary": "Arm order rule in the frame bake (tools/bake/roads/armorder.ts): at a split the lanes of one arriving arm are shared out so its paths never cross. Check checkArmCrossings named f:jf4853 (6 pairs; 270 pairs at 93 frame junctions before). Frame rebaked (632 s): 7 pairs left at 6 junctions, f:jf4853 at 0; pilot untouched. traffic_ring_frame_space: 0 overlaps, 0 dead locks; f:jf4853 longest wait 5.6 s (was 19.6 to 25.9 s); f:jf4962/63 stand 31 s, wait 43.1 s, 18.9 grants a minute. Merged with the 7 leftover pairs as a refine row (orchestrator call: the junction the task names is fixed and its wait is well under the bar). check:merge OK 5cc4f3217.",
+      "commit": "f979d9dbc"
     }
   ]
 }
