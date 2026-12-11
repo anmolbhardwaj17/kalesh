@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-11T14:49:16.797Z",
+  "updated": "2026-12-11T14:49:20.507Z",
   "phases": [
     {
       "id": "P0",
@@ -21542,7 +21542,9 @@
       "accept": [
         "reference.json lists 20 to 30 frames and 5 or 6 clips, each with source, reason, format row and mood (schema unit test)",
         "Each of short_vertical, teaser_wide and build_story has 4 or more references (counts printed)",
-        "The pick sheet is under 1600 px and read, and the notice is on the dashboard (node harness/bin/notice.mjs list shows it)"
+        "The pick sheet is under 1600 px and read, and the notice is on the dashboard (node harness/bin/notice.mjs list shows it)",
+        "docs/ARCHITECTURE.md and the READ_MAP area say what was added, and a one-line gotcha is in harness/state/knowledge/<area>.md",
+        "typecheck and npm run check:merge are green on the final tree (the summary line is in the report)"
       ],
       "deps": [
         "P2-486"
