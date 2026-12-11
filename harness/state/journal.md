@@ -3955,3 +3955,10 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-11 16:46 refine R-271 added from P2-1133 [perf] traffic ring: load time 7252 ms is over the 3000 ms warn budget
 - 2026-12-11 16:48 refine R-202 closed by P2-1152: the jeep enters from side arm s476.1:1 at jn10248656815, about 399 m ahead, in both M02 routes
 - 2026-12-11 16:48 refine R-200 closed by P2-1152: Meera seated at the wheel with cap, epaulettes and badges; the car has a light bar and POLICE marks; a blind reader named her a woman police officer
+- 2026-12-11 16:48 [P2-1152] done: M02 jeep cameo: the jeep is held on a side arm ahead (s476.1:1 at jn10248656815, 399 m) and released as the auto nears, in both routes; Meera is seated at the wheel with a cap, epaulettes and badges, the car has a red and blue light bar and POLICE marks (mission code stand-ins until the livery and a uniformed Meera model). A blind reader named the driver a woman police officer. verify --milestone M02 OK (meet 4.6 s at 9 m), goal at 0.13 s. R-200 and R-202 closed. check:merge OK a7e82698d.
+- 2026-12-11 16:48 refine R-272 added from P2-1152 [3m] missions: the cap peak reads as a dark band over Meera's eyes from above; raise the cap about 1.5 cm
+- 2026-12-11 16:48 refine R-273 added from P2-1152 [10m] missions: the light bar lenses are large steady boxes; a slimmer bar is livery work (R-130)
+- 2026-12-11 16:48 refine R-274 added from P2-1152 [3m] vehicles: the jeep's headlamps blow to white in the side view (vehicles lane code)
+- 2026-12-11 16:48 refine R-275 added from P2-1152 [3m] missions: her shirt is the built model's darker khaki; a lighter tone needs a Meera model update
+- 2026-12-11 16:48 refine R-276 added from P2-1152 [3m] missions: Meera cannot be read from the chase camera at 14 m; only the placed windscreen shot shows her
+- 2026-12-11 16:48 refine R-277 added from P2-1152 [car] missions: the jeep has no car for about 12 s after the dark car is lost on the CP circle, until an arm ahead is found

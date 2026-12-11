@@ -3440,6 +3440,78 @@
       "what": "load time 7252 ms is over the 3000 ms warn budget",
       "from": "P2-1133",
       "state": "open"
+    },
+    {
+      "id": "R-272",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "missions",
+      "class": "",
+      "sev": "3m",
+      "where": "M02 jeep",
+      "what": "the cap peak reads as a dark band over Meera's eyes from above; raise the cap about 1.5 cm",
+      "from": "P2-1152",
+      "state": "open"
+    },
+    {
+      "id": "R-273",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "missions",
+      "class": "",
+      "sev": "10m",
+      "where": "M02 jeep",
+      "what": "the light bar lenses are large steady boxes; a slimmer bar is livery work (R-130)",
+      "from": "P2-1152",
+      "state": "open"
+    },
+    {
+      "id": "R-274",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "vehicles",
+      "class": "",
+      "sev": "3m",
+      "where": "M02 jeep",
+      "what": "the jeep's headlamps blow to white in the side view (vehicles lane code)",
+      "from": "P2-1152",
+      "state": "open"
+    },
+    {
+      "id": "R-275",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "missions",
+      "class": "",
+      "sev": "3m",
+      "where": "M02 Meera",
+      "what": "her shirt is the built model's darker khaki; a lighter tone needs a Meera model update",
+      "from": "P2-1152",
+      "state": "open"
+    },
+    {
+      "id": "R-276",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "missions",
+      "class": "",
+      "sev": "3m",
+      "where": "M02 jeep meet",
+      "what": "Meera cannot be read from the chase camera at 14 m; only the placed windscreen shot shows her",
+      "from": "P2-1152",
+      "state": "open"
+    },
+    {
+      "id": "R-277",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "missions",
+      "class": "",
+      "sev": "car",
+      "where": "M02 jeep",
+      "what": "the jeep has no car for about 12 s after the dark car is lost on the CP circle, until an arm ahead is found",
+      "from": "P2-1152",
+      "state": "open"
     }
   ],
   "notes": [
