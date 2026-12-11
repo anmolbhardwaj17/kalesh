@@ -3825,3 +3825,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-11 08:13 refine R-189 closed by P2-1142: contrast test over six grounds passes; sheets read
 - 2026-12-11 08:13 refine R-196 closed by P2-1142: contrast test over six grounds passes; sheets read
 - 2026-12-11 08:13 refine R-194 closed by P2-1142: contrast test over six grounds passes; sheets read
+- 2026-12-11 08:14 [P2-1143] start (attempt 1): A stolen car that flees: the chaser's flee mode and the cop's pursuit drill COP1 from Connaught Place toward ITO
