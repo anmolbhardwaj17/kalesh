@@ -3867,3 +3867,11 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-11 11:42 refine R-049 closed by P2-1149: fixed and shown in M01/M02 milestones and gp_mission_frame
 - 2026-12-11 11:42 refine R-128 closed by P2-1149: fixed and shown in M01/M02 milestones and gp_mission_frame
 - 2026-12-11 11:42 refine R-201 closed by P2-1149: fixed and shown in M01/M02 milestones and gp_mission_frame
+- 2026-12-11 11:45 [P2-1144] start (attempt 1): Combat rules core as pure logic: the damage table, the combo, block, dodge, stagger, takedown and health regen
+- 2026-12-11 11:53 [P2-968] done: K4 window bay and balcony bay through the Blender path (intake PASS, 1180 and 1106 tris on LOD0). Deep dark-lipped chhajjas, per bay picks from the piece's position (grime, damp, curtains, joinery paint, open window, cooler or AC, pots on the rail, chik blind), one plaster tint per block from the mass, soft repaint patches from baked wear; no noise or dither. Look-dev stack on a plaster mass. Reader rounds 1 to 3 worked; the last two reader rows (patchwork tint, same doors) fixed and judged by the orchestrator on the r4 fronts; whole building rows (wings, arch, parapet, tank, ground floor swap) out of scope. prop_vary and props tests green; check:merge OK 9721faafb.
+- 2026-12-11 11:53 refine R-237 added from P2-968 [10m] props: repaint patches on the cream block are faint at 10 m
+- 2026-12-11 11:53 refine R-238 added from P2-968 [check] props: 238 px/m against a 230 pass line, any further item pushes it under
+- 2026-12-11 11:53 refine R-239 added from P2-968 [10m] props: two neighbours can pick the same green paint
+- 2026-12-11 11:53 refine R-240 added from P2-968 [3m] props: look-dev single bay rows draw StandardMaterial3D, so curtains stay neutral and both add-ons show at once
+- 2026-12-11 11:53 refine R-241 added from P2-968 [check] K4 kit: ground floor swap, parapet, tank and wing pieces not built; stacks repeat the upper bay on the ground floor
+- 2026-12-11 11:53 [P2-850] start (attempt 1): Parked two-wheelers (B8): a sourced CC0 or CC-BY scooter and motorcycle through the Blender path, three wear states

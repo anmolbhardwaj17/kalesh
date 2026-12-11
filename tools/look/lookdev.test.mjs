@@ -180,6 +180,27 @@ describe('lookdev stack ids', async () => {
     expect(rowTag('handcart__bake_used', true, false)).toEqual({ tag: 'new', what: null });
     expect(rowTag('handcart', false, false)).toEqual({ tag: 'old', what: null });
   });
+  it('(P2-968) --aim y,d,fov,eye: the near cells stand at that eye height, level with y for a stack with no lens taper', () => {
+    const o = parseLookdevArgs(['k4_window_bay__stack_used', '--aim', '4.8,10,60,4.8']);
+    expect(o.ok).toBe(true);
+    expect(o.aim).toEqual([4.8, 10, 60, 4.8]);
+    expect(parseLookdevArgs(['x', '--aim', '4.8,10,60,0']).ok).toBe(false);
+    expect(parseLookdevArgs(['x', '--aim', '4.8,10,60,4.8,1']).ok).toBe(false);
+    const near = posesFor([9, 9.6], [0, 0.15, 0], 0, o.aim).filter((p) => p.distM === 10);
+    expect(near.length).toBeGreaterThan(0);
+    for (const p of near) expect(p.pos[1]).toBeCloseTo(p.target[1], 6);
+    expect(posesFor([9, 9.6], [0, 0.15, 0], 0, [4.8, 10, 60])[0].pos[1]).toBeCloseTo(1.75, 6);
+  });
+
+  it('(P2-968) --compare-size and --compare-aim frame the compare asset; they need --compare', () => {
+    const o = parseLookdevArgs(['k4_window_bay__stack_used', '--compare', 'k4_window_bay__bake_used', '--compare-size', '3,3.2', '--compare-aim', '1.6,4,50,1.6']);
+    expect(o.ok).toBe(true);
+    expect(o.compareSize).toEqual([3, 3.2]);
+    expect(o.compareAim).toEqual([1.6, 4, 50, 1.6]);
+    expect(parseLookdevArgs(['x', '--compare-aim', '1.6,4']).ok).toBe(false);
+    expect(parseLookdevArgs(['x', '--compare', 'y', '--compare-size', '3']).ok).toBe(false);
+  });
+
   it('a stack id parses with --compare, --size and --aim', () => {
     const o = parseLookdevArgs(['k3_window_band__stack_used', '--compare', 'k3_window_band__bake_used', '--size', '10.8,10.8', '--aim', '5.4,11,60']);
     expect(o.ok).toBe(true);

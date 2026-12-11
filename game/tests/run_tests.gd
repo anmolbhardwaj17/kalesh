@@ -113,6 +113,7 @@ const SUITES := [
 	"res://tests/test_lookdev_baked.gd",
 	"res://tests/test_lookdev_stack.gd",
 	"res://tests/test_prop_tiling.gd",
+	"res://tests/test_prop_vary.gd",
 	"res://tests/test_fps_counter.gd",
 	"res://tests/test_fly.gd",
 	"res://tests/test_time_presets.gd",

@@ -2,7 +2,7 @@
 
 Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows: 236 (open 201, closed 35). Open by sev: car 28, 10m 54, 3m 28, perf 20, check 71.
+Rows: 241 (open 206, closed 35). Open by sev: car 28, 10m 56, 3m 29, perf 20, check 73.
 
 ## How to use it
 
@@ -28,6 +28,7 @@ None: no system has 2 open rows of one class.
 - passengers: 5 (10m 2, 3m 2, check 1)
 - gps: 4 (car 2, 10m 1, perf 1)
 - plot_barricade: 4 (3m 4)
+- props: 4 (10m 2, 3m 1, check 1)
 - save: 4 (car 1, check 3)
 - verify: 4 (perf 1, check 3)
 - wall_railing: 4 (10m 1, 3m 3)
@@ -55,6 +56,7 @@ None: no system has 2 open rows of one class.
 - harness task tool: 1 (check 1)
 - input: 1 (check 1)
 - intake spec (Blender): 1 (check 1)
+- K4 kit: 1 (check 1)
 - kit recipe: 1 (car 1)
 - lamps (Blender): 1 (3m 1)
 - lanes: 1 (perf 1)
@@ -82,7 +84,7 @@ None: no system has 2 open rows of one class.
 - world/props: 1 (car 1)
 - Yamuna: 1 (10m 1)
 
-## Open rows (201)
+## Open rows (206)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
@@ -287,6 +289,11 @@ None: no system has 2 open rows of one class.
 | R-234 | 12-11 | self | gps | - | 10m | chase camera | the first chevrons past the auto are 2 to 5 px tall at the roof line; the marker and pin carry the way | P2-1149 |
 | R-235 | 12-11 | self | world/lanes | - | check | cp_auto_stand | GPS reach from s4032.3:1 ends after 39 pieces, so M02 gets an interim 7.5 m route with no ribbon (M02_goal) | P2-1149 |
 | R-236 | 12-11 | self | hud | - | 10m | PSG0 seated | the goal line still says Pick up one beat after boarding | P2-1149 |
+| R-237 | 12-11 | self | props | - | 10m | K4 window stack | repaint patches on the cream block are faint at 10 m | P2-968 |
+| R-238 | 12-11 | self | props | - | check | K4 balcony texel | 238 px/m against a 230 pass line, any further item pushes it under | P2-968 |
+| R-239 | 12-11 | self | props | - | 10m | K4 balcony stack | two neighbours can pick the same green paint | P2-968 |
+| R-240 | 12-11 | self | props | - | 3m | single bay __bake_ rows | look-dev single bay rows draw StandardMaterial3D, so curtains stay neutral and both add-ons show at once | P2-968 |
+| R-241 | 12-11 | self | K4 kit | - | check | pieces | ground floor swap, parapet, tank and wing pieces not built; stacks repeat the upper bay on the ground floor | P2-968 |
 
 ## Closed rows (35)
 

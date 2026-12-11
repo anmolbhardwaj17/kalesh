@@ -29,7 +29,7 @@ const top = Number(LD.stage.strip.top);
 const ids = [opt.id, opt.compare].filter(Boolean);
 // (P2-1039) the wire strip: its own five cells round the middle pole (game/data/lookdev_wire_strip.json)
 const stripMid = () => { const d = readJson(R('game', 'data', 'lookdev_wire_strip.json')); const p = d.poles[Math.floor(d.poles.length / 2)]; return [p.x, top, p.z]; };
-const assets = ids.map((id, k) => STRIP_RE.test(id) ? { id, size: [60, 16], poses: stripPoses(stripMid().map((v, j) => v + (j === 0 ? k * Number(LD.compareStep) : 0))) } : ({ id, size: sizeFor(kindOf(id), props, id === opt.id ? opt.size : null), poses: posesFor(sizeFor(kindOf(id), props, id === opt.id ? opt.size : null), [k * Number(LD.compareStep), top, 0], mountOf(fs.readFileSync(kindFile(kindOf(id)), 'utf8')), id === opt.id ? opt.aim : null) }));
+const assets = ids.map((id, k) => STRIP_RE.test(id) ? { id, size: [60, 16], poses: stripPoses(stripMid().map((v, j) => v + (j === 0 ? k * Number(LD.compareStep) : 0))) } : ({ id, size: sizeFor(kindOf(id), props, id === opt.id ? opt.size : opt.compareSize), poses: posesFor(sizeFor(kindOf(id), props, id === opt.id ? opt.size : opt.compareSize), [k * Number(LD.compareStep), top, 0], mountOf(fs.readFileSync(kindFile(kindOf(id)), 'utf8')), id === opt.id ? opt.aim : opt.compareAim) }));
 const lights = LD.lights.map((l) => ({ id: l.id, label: l.label, hour: Number(l.hour), shade: !!l.shade }));
 const date = opt.date || new Date().toISOString().slice(0, 10);
 const out = opt.out ? path.resolve(opt.out) : R('harness', 'reports', 'lookdev', opt.id, `${date}.jpg`);

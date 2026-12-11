@@ -1,0 +1,43 @@
+{
+ "asset": "k4_balcony_bay__stack_used",
+ "sheet": "2026-12-11.jpg",
+ "photo": "K4-02/K4-03 series, 2023-11-30, Sourabh.biswas003, CC BY-SA 4.0",
+ "maker": "Blender lane builder",
+ "reader": "look-dev reader",
+ "model": "sonnet",
+ "batch": [
+  "k4_balcony_bay__stack_used"
+ ],
+ "bar": "common",
+ "minutes": 10,
+ "rows": [
+  {
+   "differs": "Back 3/4 view: no back wall. The balcony rails and slabs float as thin frames with nothing behind. This shows from behind or from the air.",
+   "notice": 10
+  },
+  {
+   "differs": "Repetition: nine identical bays with the same door, rail and slab. The rails join into continuous bands and the front reads as a regular arcade of verandas, heavy for a Lodhi block, plausible for DDA stacks.",
+   "notice": 10
+  },
+  {
+   "differs": "Rail: dark steel with vertical pickets gives a clear horizontal line at 10 m and 31 m. Good. Near black at 22:00 but still readable.",
+   "notice": 0
+  },
+  {
+   "differs": "Chhajja over the balcony door is hard to see in the stack. The door is dark brown and small against the plaster.",
+   "notice": 3
+  },
+  {
+   "differs": "Colour: tan plaster, a little more yellow than the faded cream of the board. Fine.",
+   "notice": 3
+  },
+  {
+   "differs": "Wear: clean plaster and slab edges. No damp, soot or fade. The close bake shows only light mottling.",
+   "notice": 3
+  },
+  {
+   "differs": "Close bake: balcony projects about 1 m with a picket rail and a brown timber door, as the board. No speckle, dither or moire at any distance.",
+   "notice": 0
+  }
+ ]
+}
