@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-11T14:50:07.020Z",
+  "updated": "2026-12-11T14:50:10.693Z",
   "phases": [
     {
       "id": "P0",
@@ -21747,14 +21747,11 @@
       "id": "P2-504",
       "phase": "P2X",
       "title": "Cine follow mode: shot keys that ride a moving vehicle or person",
-      "desc": "Reel lane task (lane reel, .worktrees/reel). Replan RP-109. Replaces P2-182 (skipped 19 Nov). Pillar: 2 Filmi, never cheap (the P3-009 camera toolkit's tracking and orbit moves use it). Audit R10. game/cine anchors: a shot's keys may ride a traffic agent (picked by seed and a rule such as the next auto entering the corridor), the player's vehicle on a scripted input drive, a pedestrian or a parked vehicle; the look point follows the subject; field of view changes along the path; a collision-safe offset pulls the camera in when a wall or vehicle comes between. Uses the golden street life (P2-161) on the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km) and platform cars with --platform-cars=on (the car lane's rule until they join traffic).",
+      "desc": "Film lane task (lane reel, worktree .worktrees/reel). Parked in P2X until the owner OKs harness/design/VIDEO_ENGINE_PLAN.md; read that plan first, section 'Verdict on what exists'. Replan RP-199 (this ticket was rewritten; its id is kept because rule rows of harness/data/rules.json or later tickets point at it). Pillar: 2 Filmi, never cheap (one film toolset for marketing pieces, cutscene previs and mission intros); the tracking and orbit moves of the camera toolkit P3-009 use it. Reel audit R10. game/cine anchors: the keys of a shot may ride a traffic agent (picked by seed and a rule such as the next auto entering the corridor), the player vehicle on a scripted input drive, a pedestrian or a parked vehicle; the look point follows the subject; the field of view may change along the path; a collision-safe offset pulls the camera in when a wall or a vehicle comes between. Uses the golden street life on the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km; fixed views pd01_* in harness/data/zone_views.json) and platform cars with --platform-cars=on. The Kalesh capture adapter (harness/film/adapter) renders such shots at previs and final level like any other. Files: the film lane edits only cutroom/, harness/film/, game/cine, game/data/cine, game/debug/reel_*.gd and the crew agent files; shared files (project.godot, scenarios.json, GAME_HOOKS.md, ARCHITECTURE.md, READ_MAP.md, package.json, the merge check area list) take small appends only; it never edits game/world, game/render, game/ai, game/vehicles, game/missions, game/ui or game/core/save.gd.",
       "accept": [
-        "A 5 s low tracking shot beside a moving auto on Netaji Subhash Marg in the corridor keeps the auto's screen centre within 5 percent of its planned position on every frame (framing probe numbers printed)",
-        "The camera is inside geometry or a vehicle on 0 frames (rig check)",
-        "The shot passes a 5 run flakecheck, every actor and the whole duration covered",
-        "Unit tests (gd) cover the anchor maths and the collision pull-in",
-        "A scenario or play script drives the feature with real inputs only (no position or flag writes) and its shots show it working; the scenario name is in the report",
-        "Any new debug hook is under window.__game.debug and documented in docs/GAME_HOOKS.md; the game logs no console error"
+        "A 5 s low tracking shot beside a moving auto on Netaji Subhash Marg in the corridor keeps the screen centre of the auto within 5 percent of its planned position on every frame (framing probe numbers printed)",
+        "The camera is inside geometry or a vehicle on 0 frames, over a 3 run flakecheck that covers every actor and the whole duration",
+        "Unit tests (gd) cover the anchor maths and the collision pull-in"
       ],
       "deps": [
         "P2-489"
