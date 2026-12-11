@@ -9,6 +9,7 @@
 //   streamFrames(file, opts, onFrame) the same, frame by frame, for long clips
 //   probeAudio(file) / parseAudioProbe(json)   { duration_s, codec, sample_rate, channels } of the first audio stream
 //   loudness(file) / parseLoudness(text)       { lufs, lra, true_peak_db } from ffmpeg's EBU R128 scanner
+//   readAudio(file, { rate })        the first audio stream as mono float samples at rate (default 22050): Float32Array
 import { spawn, spawnSync } from 'node:child_process';
 
 const ENV = { ffmpeg: 'CUTROOM_FFMPEG', ffprobe: 'CUTROOM_FFPROBE' };
@@ -193,4 +194,12 @@ export function loudness(file) {
   const err = String(r.stderr || '');
   if (r.status !== 0) throw new Error(`media: ffmpeg failed (${r.status}): ${err.trim().split('\n').slice(-1)[0] || 'no message'}`);
   return parseLoudness(err);
+}
+
+/** The first audio stream of any media file as mono 32-bit float samples at `rate` Hz (a video's sound too). */
+export function readAudio(file, { rate = 22050 } = {}) {
+  const buf = run('ffmpeg', ['-v', 'error', '-nostdin', '-i', file, '-vn', '-ac', '1', '-ar', String(rate), '-f', 'f32le', '-']);
+  const out = new Float32Array(Math.floor(buf.length / 4));
+  for (let i = 0; i < out.length; i++) out[i] = buf.readFloatLE(i * 4);
+  return out;
 }

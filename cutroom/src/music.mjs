@@ -16,6 +16,8 @@ import { probeAudio, loudness } from './media.mjs';
 
 export const AUDIO_EXT = ['.mp3', '.wav', '.ogg', '.flac', '.m4a', '.aac', '.opus'];
 export const MIN_TRACK_S = 30;
+/** The beat map cutroom listen writes beside a track: <name>.beats.json. */
+export const BEATS_EXT = '.beats.json';
 /** Integrated loudness at or under this is silence (the scanner's floor is -70 LUFS). */
 export const SILENT_LUFS = -60;
 const MOOD = /^[a-z0-9][a-z0-9_-]*$/;
@@ -50,6 +52,7 @@ export function scanLibrary(dir) {
     const audio = files.filter(isAudio);
     const stems = new Set(audio.map((f) => path.basename(f, path.extname(f))));
     for (const f of files) {
+      if (f.endsWith(BEATS_EXT)) continue; // a beat map (cutroom listen) sits beside its track, not a sidecar
       if (path.extname(f).toLowerCase() === '.json' && !stems.has(path.basename(f, '.json'))) lib.errors.push(`music: ${e.name}/${f} is a sidecar with no track beside it`);
     }
     const tracks = audio.map((f) => {

@@ -24,6 +24,8 @@ node bin/cutroom.mjs brief <piece> --role <role> [--stage <stage>] [--config <fi
                                                         a role's brief: inputs, its one output, house rules, skills
 node bin/cutroom.mjs music [--config <file> | --dir <folder>] [--mood <m>] [--min-s <n>] [--piece <id>]
                                                         the music folder: length, loudness, licence and posting per track
+node bin/cutroom.mjs listen <track> [--out <folder>] [--fps <n>] [--bpm <n>] [--edit <file> [--start <s>]] [--expect-drop <s>]
+                                                        the beat map and the listen sheet of a track or a finished mix
 node bin/cutroom.mjs demo                               make the demo project's clips and sounds
 node bin/cutroom.mjs --help
 ```
@@ -152,3 +154,15 @@ Schemas in `schemas/`, validators in `src/schemas.mjs`. Every refusal names its 
 ## Lifting it out
 
 The folder is built to move to its own repo with its history: `git subtree split --prefix=cutroom`.
+
+## The beat map
+
+`cutroom listen <track>` reads a track (or the sound of any finished mix) and writes two files beside it, or in `--out`:
+
+- `<name>.beats.json`: the tempo (`bpm`, `period_s`, `first_beat_s`, the fit: onsets, inliers, residual), the half and double check (salience and score of each level, and what chose it), the drift, `beats`, `downbeats`, `bar_phase`, `sections` (`intro`, `build`, `drop`, `main`, `break`, `outro`, each with start, end and energy), `drop` (time, bar, on a downbeat) and up to three `drops` ranked, and the energy per bar and per beat.
+- `<name>.listen.png`: one sheet 1560 px wide. Sections with the energy line, the waveform with downbeats, a log spectrogram from 30 Hz, the grid with bar numbers every 8 bars, the cuts of `--edit` (green within one frame of a beat, red off it) and the time axis. The drop is a red line through every strip. Agents cannot hear: this sheet is how the showrunner, editor, sound designer and critic read a track.
+
+How it works: onsets are peaks of a 20-band spectral flux, each moved to the attack in the signal to the millisecond. The tempo candidates come from the flux autocorrelation, each with its half and double; the level is the best windowed comb salience times a prior at 110 BPM, or the one nearest a hint (`--bpm`, else the sidecar's `bpm`). The hint picks the level only: the period is a weighted least-squares grid fitted to the onsets, grown from the strongest 10 s out to the whole track. Drift is how far the grid's offset to one cluster of onsets moves between two 20 s windows 20 s apart; on a track with soft or mixed attacks (residual over 25 ms) read `drift.offsets` before trusting it. The drop is the beat where the next 8 beats rise most over the 8 before, weighted by how long the energy stayed under it (the build), then moved to the biggest one-beat rise.
+
+`--edit <edit.json>` prints the share of its cuts within one frame of a beat (`--start`: the track time of the edit's frame 0). `--expect-drop <s>` fails (exit 1) when the drop is over 0.5 s from that hand-marked time. In code: `beatShare(cutTimes, beats, { fps })` and `editBeatShare(edit, map, { start_s })` in `src/beat.mjs`.
+
