@@ -2581,6 +2581,18 @@
         "by": "orchestrator",
         "note": "Added caption and minimap faults to HUD_GTA6_REFERENCE.md and to the open replan RP-195"
       }
+    },
+    {
+      "id": "RP-197",
+      "msg": "mmxia73ge",
+      "text": "we can do blender work as well now, just saying",
+      "at": "2026-12-11T01:02:57.748Z",
+      "status": "done",
+      "done": {
+        "at": "2026-12-11T01:02:57.748Z",
+        "by": "orchestrator",
+        "note": "Mode BLENDER LANE PAUSED switched off, BLENDER LANE BACK on (CLAUDE.md Modes, decisions.md 2026-12-11); Blender lane resumes in .worktrees/blender"
+      }
     }
   ]
 }

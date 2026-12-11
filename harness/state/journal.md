@@ -3749,3 +3749,5 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-11 06:29 refine R-200 added from P2-1077 [10m] missions: the jeep shows no driver (people are not drawn in vehicles) and is a white MPV with no police marks, so Meera is not seen where the story meets her
 - 2026-12-11 06:29 refine R-201 added from P2-1077 [check] missions: the M02_chase rear shot is never taken (the dark car never comes within 45 m in sight after 30 m driven)
 - 2026-12-11 06:29 refine R-202 added from P2-1077 [car] missions: the jeep comes in from behind the auto, not out of a real side road
+- 2026-12-11 06:32 replan RP-197 from note mmxia73ge: applied: Mode BLENDER LANE PAUSED switched off, BLENDER LANE BACK on (CLAUDE.md Modes, decisions.md 2026-12-11); Blender lane resumes in .worktrees/blender
+- 2026-12-11 06:32 mentor message mmxia73ge handled (triage direction): Done: the Blender lane is back on. It starts now with P2-835 (street bollards, cones and barricades through the Blender path), next to the world lane. Heavy runs still share two slots so memory stays in check.
