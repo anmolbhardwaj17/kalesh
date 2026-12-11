@@ -1813,7 +1813,11 @@
       "where": "M01_goal",
       "what": "start card overlaps the subtitle box at bottom centre",
       "from": "P2-1076",
-      "state": "open"
+      "state": "closed",
+      "closed": {
+        "at": "2026-12-11T16:59:12.213Z",
+        "by": "P2-1159"
+      }
     },
     {
       "id": "R-142",

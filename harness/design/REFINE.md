@@ -2,7 +2,7 @@
 
 Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows: 315 (open 275, closed 40). Open by sev: car 33, 10m 64, 3m 42, perf 28, check 108.
+Rows: 315 (open 274, closed 41). Open by sev: car 33, 10m 63, 3m 42, perf 28, check 108.
 
 ## How to use it
 
@@ -19,7 +19,7 @@ None: no system has 2 open rows of one class.
 
 ## Open rows by system
 
-- hud: 46 (10m 28, 3m 9, perf 1, check 8)
+- hud: 45 (10m 27, 3m 9, perf 1, check 8)
 - traffic: 43 (car 7, 10m 2, 3m 1, perf 9, check 24)
 - missions: 14 (car 1, 10m 3, 3m 4, check 6)
 - harness: 10 (check 10)
@@ -103,7 +103,7 @@ None: no system has 2 open rows of one class.
 - world/props: 1 (car 1)
 - Yamuna: 1 (10m 1)
 
-## Open rows (275)
+## Open rows (274)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
@@ -222,7 +222,6 @@ None: no system has 2 open rows of one class.
 | R-137 | 12-10 | self | traffic | - | check | traffic_waits.gd other_way | exit room check looks only at the piece after a path; a reroute into a split path checks the second path piece, not the real exit | P2-1127 |
 | R-138 | 12-10 | self | traffic | - | check | CP soak | one body stood on a lane 20.3 s (taken out stuck), same before and after; not on a junction path | P2-1127 |
 | R-140 | 12-10 | self | hud | - | 10m | next-goal banner | translucent banner over the compass is hard to read against buildings (M01_station) | P2-1076 |
-| R-141 | 12-10 | self | hud | - | 10m | M01_goal | start card overlaps the subtitle box at bottom centre | P2-1076 |
 | R-142 | 12-10 | self | world lanes | - | car | slip road at (1268, -4748) | kerb lane crosses the island nose, an auto hits it at 30 km/h; baked links allow no lane changes | P2-1076 |
 | R-144 | 12-10 | self | traffic | - | check | mission verify runs | traffic off, so near misses and horn reaction are not exercised | P2-1076 |
 | R-145 | 12-10 | self | passengers | - | 3m | thrown passengers | crouch in the climb pose on the road | P2-1076 |
@@ -383,7 +382,7 @@ None: no system has 2 open rows of one class.
 | R-314 | 12-11 | self | hud | - | 10m | stolen car | no GPS route or ribbon to a moving car, only the blip, pin and compass mark | P2-1159 |
 | R-315 | 12-11 | self | missions | - | check | gp_passenger_ride PSG1 | fails at ride 0: the fare boards, the same on main's code | P2-1159 |
 
-## Closed rows (40)
+## Closed rows (41)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From | Closed |
 |---|---|---|---|---|---|---|---|---|---|
@@ -412,6 +411,7 @@ None: no system has 2 open rows of one class.
 | R-128 | 12-10 | self | missions | - | 10m | CHS0 at CP | dark car capped at 35 km/h, margin small (57.6 of 60 s); M02 should tune the cap | P2-1075 | 12-11 by P2-1149: fixed and shown in M01/M02 milestones and gp_mission_frame |
 | R-135 | 12-10 | self | traffic | - | check | CP opposite-way side pairs s2468.2/.3, jn249782331 | still whole-stretch; 2 loops in one mid-task soak, none in the final | P2-1111 | 12-10 by P2-1129: Quick soak, space on, 3 seeds x 60 s: CP, ITO and frame 0 overlaps, 0 loops standing, 0 dead locks, 0 no-blocker (ticks 2.80 / 4.54 / 6.36 ms at load 3.0 to 3.7) |
 | R-139 | 12-10 | self | hud | - | 10m | tracker | keeps the old goal and its frozen station timer after the banner shows the next goal (M01_pahadi shows 5:54) | P2-1076 | 12-11 by P2-1159 |
+| R-141 | 12-10 | self | hud | - | 10m | M01_goal | start card overlaps the subtitle box at bottom centre | P2-1076 | 12-11 by P2-1159 |
 | R-143 | 12-10 | self | missions | - | car | Pahadi drop | drop point on Janpath lane centre, the nervous man gets out mid-road | P2-1076 | 12-11 by P2-1149: fixed and shown in M01/M02 milestones and gp_mission_frame |
 | R-151 | 12-10 | self | hud | - | 10m | wanted corner | dim stars faint over bright foliage by day | P2-1116 | 12-11 by P2-1142: contrast test over six grounds passes; sheets read |
 | R-157 | 12-10 | self | hud | - | 10m | world prompt | the halo contrast of the words over a pale yellow roof is 2.6, below the 6.5 over dark ground | P2-1118 | 12-11 by P2-1142: contrast test over six grounds passes; sheets read |
