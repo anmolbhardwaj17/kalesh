@@ -4104,3 +4104,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-11 20:23 [P2X-007] tagged: lane reel, look false
 - 2026-12-11 20:23 order set: P2X-001, P2X-002, P2X-003, P2X-004, P2X-005, P2-493, P2X-006, P2-494, P2X-007, P2X-008, P2-492, P2X-009, P2X-010, P2X-011, P2X-012, P2X-013, P2X-014, P2-497, P2-498, P2-496, P2-499, P2-491, P2-500, P2X-015, P2-502, P2X-016, P2X-017, P2X-018, P2X-019, P2-504, P2X-020, P2X-021, P2X-022, P2-507, P2X-023, P2-503, P2X-024
 - 2026-12-11 20:23 [P2-503] moved P2X -> P2X, priority 4
+- 2026-12-11 20:23 refine R-281 added [10m] film: sub-frames are blended in gamma space; blend in linear light so lamps, headlights and police lights streak as on film (left by P2-490; matters for the night teaser piece P2X-022) (from P2-490)
