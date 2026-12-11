@@ -1,0 +1,13 @@
+{
+  "title": "Click bed",
+  "artist": "Generated test source",
+  "mood": "build",
+  "source_url": "https://example.org/click_96bpm.wav",
+  "licence": "CC0-1.0",
+  "credit": "",
+  "posting_allowed": "yes",
+  "owner_ok": false,
+  "stand_in": true,
+  "bpm": 96,
+  "fetched": "2026-12-11"
+}
