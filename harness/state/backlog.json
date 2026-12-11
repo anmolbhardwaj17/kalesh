@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-11T15:02:38.199Z",
+  "updated": "2026-12-11T15:02:42.177Z",
   "phases": [
     {
       "id": "P0",
@@ -42202,7 +42202,7 @@
     },
     {
       "id": "P2X-002",
-      "phase": "P2X",
+      "phase": "P2",
       "title": "Footage adapter: a folder of clips as plates, with the demo project",
       "desc": "Film lane task (lane reel, worktree .worktrees/reel). Parked in P2X until the owner OKs harness/design/VIDEO_ENGINE_PLAN.md; read that plan first, section 'One package, Kalesh as the first client'. Replan RP-199. Pillar: 2 Filmi, never cheap (one film toolset for marketing pieces, cutscene previs and mission intros). The built-in adapter cutroom/adapters/footage, for projects with real footage and for every core test. subjects() comes from the clip names and an optional sidecar. scout() writes a shot log: a contact sheet per clip with timecodes, plus probe data (size, fps, length, motion energy per second). capture() returns the clips as plates with handles from their in and out points; at final level nothing is re-encoded. The demo project cutroom/fixtures/demo/: 6 generated clips of 3 s (ffmpeg test sources with clear motion and distinct colours, 540x960 and 960x540), a generated click track at 96 BPM and 3 generated cue sounds, all made by a script so no binary over 1 MB is committed. Core rule: nothing under cutroom/ may name this project or its paths (the guard test), and every core test runs on the demo project with no game. Files: the film lane edits only cutroom/, harness/film/, game/cine, game/data/cine, game/debug/reel_*.gd and the crew agent files; shared files (project.godot, scenarios.json, GAME_HOOKS.md, ARCHITECTURE.md, READ_MAP.md, package.json, the merge check area list) take small appends only; it never edits game/world, game/render, game/ai, game/vehicles, game/missions, game/ui or game/core/save.gd.",
       "accept": [
