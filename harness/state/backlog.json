@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-11T15:03:22.094Z",
+  "updated": "2026-12-11T15:03:25.704Z",
   "phases": [
     {
       "id": "P0",
@@ -42446,7 +42446,7 @@
     },
     {
       "id": "P2X-011",
-      "phase": "P2X",
+      "phase": "P2",
       "title": "House skills, picture side: structure, beat sync, vertical hooks",
       "desc": "Film lane task (lane reel, worktree .worktrees/reel). Parked in P2X until the owner OKs harness/design/VIDEO_ENGINE_PLAN.md; read that plan first, section 'Skills'. Replan RP-199. Pillar: 2 Filmi, never cheap (one film toolset for marketing pieces, cutscene previs and mission intros). Three short skills in cutroom/skills/<name>/SKILL.md, each under 6 KB, written for this pipeline with numbers a maker can act on, each with a sources section and 3 eval cases (an example and the verdict the rule gives). trailer-structure: the cold open, the line of rising action, the stopdown before the drop, the button, and a timed template per format row (15 s, 30 s, 60 to 90 s). Sources: the Derek Lieu posts listed in the plan, and game-trailer-production of calesthio/generative-media-skills (MIT). beat-sync: cut to the fitted grid and not to a tempo guess, keep the 2 or 3 biggest picture hits for the strongest beats and the drop, picture leads the transient by 0 to 2 frames, re-measure after the render. Sources: video-shotcraft music-beat-sync (Apache-2.0), editing-montage (MIT). vertical-hooks: frame 0 is the hook, motion in the first half second, the line by the format hook time, loop endings, safe zones read from data and never from memory. Sources: hyperframes references/types/vertical.md (Apache-2.0), social-short-production (MIT). Paraphrase and credit; never copy text from a page with no licence. Each skill says: where a house rule file of the project is stricter, the house rule wins. Core rule: nothing under cutroom/ may name this project or its paths (the guard test), and every core test runs on the demo project with no game. Files: the film lane edits only cutroom/, harness/film/, game/cine, game/data/cine, game/debug/reel_*.gd and the crew agent files; shared files (project.godot, scenarios.json, GAME_HOOKS.md, ARCHITECTURE.md, READ_MAP.md, package.json, the merge check area list) take small appends only; it never edits game/world, game/render, game/ai, game/vehicles, game/missions, game/ui or game/core/save.gd.",
       "accept": [
