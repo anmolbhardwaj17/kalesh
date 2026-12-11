@@ -86,7 +86,8 @@ func test_caption_halo() -> void:
 	t.ok(int(Style.style("caption").weight) == 500, "the caption is Figtree 500")
 	var cap := Style.shadow_alpha("caption")
 	t.ok(cap >= 0.6, "the caption halo is %.2f black at the glyph" % cap)
-	t.ok(Style.label_settings("caption").stacked_shadow_count == Style.edge().size(), "the caption label carries the halo layers")
+	var plan := Style.edge_plan(Style.edge(), 1.0)
+	t.ok(Style.drawn_layers(Style.label_settings("caption")).size() == plan.outlines.size() + plan.shadows.size(), "the caption label carries the halo layers (%d drawn)" % Style.drawn_layers(Style.label_settings("caption")).size())
 	t.ok(Style.layers_of("prompt") == Style.layers_of("caption"), "the prompt takes the same one edge")
 
 

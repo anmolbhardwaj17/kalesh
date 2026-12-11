@@ -63,7 +63,7 @@ func test_remap_changes_the_ring_next_frame() -> void:
 	t.ok(vl.label_settings.font_size == int(Prompt.WORDS_PX), "the words are %d px at 1080p (%d)" % [Prompt.WORDS_PX, vl.label_settings.font_size])
 	t.ok(vl.label_settings.outline_size >= 1 and vl.label_settings.outline_color == Color.WHITE, "the words carry the thin white outline for weight")
 	t.ok(Style.font("prompt", Prompt.WORDS_WEIGHT) != null and Prompt.WORDS_WEIGHT >= 700, "the words use Oswald's heaviest weight (700)")
-	t.ok(vl.label_settings.stacked_shadow_count > 0, "the words carry the soft shadow")
+	t.ok(Style.drawn_layers(vl.label_settings).size() > 0, "the words carry the soft shadow")
 	t.ok(not vl.has_theme_stylebox_override("normal"), "no panel behind the words")
 	var ring := rows.get_child(0).get_child(0) as Control
 	t.ok(ring.get("ring") == "key_ring" and ring.custom_minimum_size.x == Prompt.RING_PX, "the ring is drawn in code at %d px" % Prompt.RING_PX)
@@ -112,7 +112,8 @@ func test_at_most_two_verbs() -> void:
 	Prompt.demo_verbs = []
 	t.ok(Prompt.with_demo(picked) == picked, "an empty demo list leaves the prompt as it is")
 	var ws := Prompt.words_settings(1.0, Prompt.WORDS_PX)
-	t.ok(ws.stacked_shadow_count == Style.edge().size(), "the words take the kit's one edge (%d layers)" % ws.stacked_shadow_count)
+	var wplan := Style.edge_plan(Style.edge(), 1.0, ws.outline_size)
+	t.ok(Style.drawn_layers(ws).size() == wplan.outlines.size() + wplan.shadows.size() and wplan.outlines.size() + wplan.shadows.size() > 0, "the words take the kit's one edge (%d layers drawn)" % Style.drawn_layers(ws).size())
 	Prompt.fill_rows(rows, [three[0]], "Chacha", 1.0)
 	shown = rows.get_children().filter(func(c: Node) -> bool: return (c as Control).visible).size()
 	t.ok(shown == 1, "one verb draws one row")

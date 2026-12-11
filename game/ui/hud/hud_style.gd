@@ -9,7 +9,8 @@
 ##     edge under a soft spread by night, a twelve layer soft shadow out to 12 px by day (no hard stroke). Every group takes it from here
 ##     (the styles, the prompt words, the compass letters, distance and discs, the wanted stars, the weapon numbers, the
 ##     minimap readout), never a panel behind text. game/tests/test_hud_contrast.gd holds every group to 4.5 (words) and
-##     3.0 (icons) over four fixed grounds, day and night.
+##     3.0 (icons) over four fixed grounds, day and night. On a label it draws as stacked outlines, one canvas call a
+##     layer, with a stacked shadow only for a dropped layer (set_edge, edge_plan; P2-1188).
 ##   Panel tint (tint(hour)): the see-through frosted panel of the minimap and the phone card, light grey by day, soft
 ##     navy and violet by night, eased through dawn and dusk.
 ##   Icons (ICONS): our own SVGs in game/ui/hud/icons, imported as textures with mipmaps (128 px squares, the weapon
@@ -169,15 +170,96 @@ static func edge_key(k: float) -> String:
 	return "%.3f@%.2f" % [k, day_now]
 
 
-## Stacked LabelSettings shadows from the edge at scale k (clears any old ones).
+## The edge on a LabelSettings at scale k (P2-1188; clears any old layers): the layers with no offset as stacked
+## outlines, one canvas call each (a stacked shadow is two: its outline, then a fill pass), and only a layer with a real
+## drop (the night halo's 2 px and 1 px) as a stacked shadow. Same look as twelve stacked shadows: every layer is black,
+## so the dark at a point is 1 - the product of the layers that reach it, whatever their order. See edge_plan.
 static func set_edge(ls: LabelSettings, k: float) -> void:
 	ls.stacked_shadow_count = 0
-	for layer: Array in edge():
+	ls.stacked_outline_count = 0
+	var plan := edge_plan(edge(), k, ls.outline_size if ls.outline_color.a >= 1.0 else 0)
+	for o: Array in plan.outlines:
+		ls.add_stacked_outline()
+		var i := ls.stacked_outline_count - 1
+		ls.set_stacked_outline_size(i, int(o[0]))
+		ls.set_stacked_outline_color(i, Color(0, 0, 0, float(o[1])))
+	for s: Array in plan.shadows:
 		ls.add_stacked_shadow()
-		var i := ls.stacked_shadow_count - 1
-		ls.set_stacked_shadow_outline_size(i, maxi(1, int(round(float(layer[0]) * k))))
-		ls.set_stacked_shadow_color(i, Color(0, 0, 0, float(layer[1])))
-		ls.set_stacked_shadow_offset(i, Vector2(0.0, float(layer[2])) * k)
+		var j := ls.stacked_shadow_count - 1
+		ls.set_stacked_shadow_outline_size(j, int(s[0]))
+		ls.set_stacked_shadow_color(j, Color(0, 0, 0, float(s[1])))
+		ls.set_stacked_shadow_offset(j, Vector2(0.0, float(s[2])))
+
+
+## Below this drop in px a layer counts as no offset; any real drop (dusk eases the night drops to 0) stays a shadow,
+## so the edge is the same dark at every px as the stacked shadows were.
+const DROP_MIN_PX := 0.05
+## Below this alpha a layer is clear (the night halo's padding) and is not drawn.
+const CLEAR_ALPHA := 0.002
+
+
+## How the edge layers [grow, alpha, drop] at scale k are drawn (P2-1188). Pure. {"outlines": [[step px, alpha]],
+## "shadows": [[grow px, alpha, drop px]], "reach": [[reach px, alpha]]}:
+##   clear layers are skipped; a layer whose drop at k is under DROP_MIN_PX is an outline, others a stacked shadow.
+##   Outlines of the same px merge (alpha 1 - (1 - a)(1 - b)), so a small window draws fewer layers. Godot's stacked
+##   outlines are cumulative (label.cpp: outline i is drawn at the label's own outline size plus the sizes of 0 to i), so
+##   each outline's step is its reach minus the reach inside it, starting from opaque_px, the label's own opaque
+##   outline (the prompt words' white bold): a layer no wider than that is hidden under it and is dropped.
+##   "reach" lists each outline's px from the glyph, for the contrast test.
+static func edge_plan(layers: Array, k: float, opaque_px := 0) -> Dictionary:
+	var by_px := {}
+	var shadows := []
+	for layer: Array in layers:
+		var a := float(layer[1])
+		if a < CLEAR_ALPHA:
+			continue
+		var grow := maxi(1, int(round(float(layer[0]) * k)))
+		var drop := float(layer[2]) * k
+		if absf(drop) >= DROP_MIN_PX:
+			shadows.append([grow, a, drop])
+			continue
+		if grow <= opaque_px:
+			continue
+		by_px[grow] = 1.0 - (1.0 - float(by_px.get(grow, 0.0))) * (1.0 - a)
+	var sizes: Array = by_px.keys()
+	sizes.sort()
+	var outlines := []
+	var reach := []
+	var inside := opaque_px
+	for px: int in sizes:
+		outlines.append([px - inside, by_px[px]])
+		reach.append([px, by_px[px]])
+		inside = px
+	return {"outlines": outlines, "shadows": shadows, "reach": reach}
+
+
+## The edge layers a LabelSettings draws, as [reach px from the glyph, colour, drop px] (stacked shadows, then the
+## stacked outlines at their cumulative reach), and how many there are: the canvas cost of the edge is one call an
+## outline and two a shadow. Pure.
+static func drawn_layers(ls: LabelSettings) -> Array:
+	var out := []
+	for i in ls.stacked_shadow_count:
+		out.append([float(ls.get_stacked_shadow_outline_size(i)), ls.get_stacked_shadow_color(i), ls.get_stacked_shadow_offset(i).y])
+	var at := ls.outline_size
+	for i in ls.stacked_outline_count:
+		var s := ls.get_stacked_outline_size(i)
+		if s <= 0:
+			continue
+		at += s
+		out.append([float(at), ls.get_stacked_outline_color(i), 0.0])
+	return out
+
+
+## The canvas draw calls a label's edge and text take per line (P2-1188, Godot 4.7 label.cpp): two a stacked shadow
+## (an outline pass, then a fill pass), one a stacked outline, one the label's own outline, one the text. Pure.
+static func edge_calls(ls: LabelSettings) -> int:
+	var n := 1 + 2 * ls.stacked_shadow_count
+	for i in ls.stacked_outline_count:
+		if ls.get_stacked_outline_size(i) > 0:
+			n += 1
+	if ls.outline_size > 0 and ls.outline_color.a != 0.0:
+		n += 1
+	return n
 
 
 ## The edge at a day amount: CAPTION_HALO at 0 (night), CAPTION_HALO_DAY at 1 (day), each padded to EDGE_LAYERS with

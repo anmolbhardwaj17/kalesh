@@ -205,8 +205,9 @@ func _fill(line: Dictionary, k: float) -> void:
 	Style.apply(_avatar, "label", k)
 	_avatar.label_settings.font_size = int(24 * k)
 	_avatar.label_settings.font_color = Color(0.1, 0.1, 0.1)
-	for i in _avatar.label_settings.stacked_shadow_count:
-		_avatar.label_settings.set_stacked_shadow_color(i, Color(0, 0, 0, 0))
+	# dark ink on its own marigold disc: no edge layers at all (P2-1188: clear layers still cost draw calls)
+	_avatar.label_settings.stacked_shadow_count = 0
+	_avatar.label_settings.stacked_outline_count = 0
 	Style.apply(_from, "label", k)
 	_from.text = who
 	Style.apply(_line, "readout", k)
