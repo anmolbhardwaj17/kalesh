@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-11T14:49:20.507Z",
+  "updated": "2026-12-11T14:49:23.930Z",
   "phases": [
     {
       "id": "P0",
@@ -21562,15 +21562,12 @@
     {
       "id": "P2-497",
       "phase": "P2X",
-      "title": "Reel preflight 1: rhythm, angles, dead shots, stills, cadence, subject size, first frame, length",
-      "desc": "Reel lane task (lane reel, .worktrees/reel). Replan RP-109. Replaces P2-174 (skipped 19 Nov). Pillar: 2 Filmi, never cheap. Audit R8, R11, R12, R13, R14 (replaces stillnessOf) and section C. Built after the first draft on purpose: the checks are calibrated on real cuts, the rejected ones and a new one. harness/bin/reelcheck.mjs <reel id>, pure logic in harness/cine/checks/: shot lengths all within 15 percent of each other fails unless one take; the same subject at similar size in more than half the shots fails; dead shots (camera travel under 5 percent of the subject distance and 0 movers) held over 1.5 s, more than one fails; a still held over 2 beats without a designed move, or shown above its native size; a repeated frame outside a declared hold; framing from scout (place subjects under 30 or over 55 percent of height, within 6 percent of an edge, horizon tilt over 1 degree); a dark or empty first frame, or the brief's hook line missing at 0.5 s; more than 2 styled transitions in 25 s; length under 12 or over 30 s. Calibration: the four rejected cuts (harness/reports/reels/2026-11-15, 2026-11-15-test, 2026-11-15-motion motion_dark_v1_rejected and the motion.mp4 sample) fail for the owner's reasons. The first reel draft is judged too; its fails go to the first reel release task as its second round.",
+      "title": "Preflight, picture: the measurable basics, each with a real case",
+      "desc": "Film lane task (lane reel, worktree .worktrees/reel). Parked in P2X until the owner OKs harness/design/VIDEO_ENGINE_PLAN.md; read that plan first, section 'The bar, and the checks'. Replan RP-199 (this ticket was rewritten; its id is kept because rule rows of harness/data/rules.json or later tickets point at it). Pillar: 2 Filmi, never cheap (one film toolset for marketing pieces, cutscene previs and mission intros). cutroom/src/checks/ with `cutroom check <piece>`. Thresholds come from the format row and the house rules data, never from code. Rule: no check without a case; each check names the real draft it was calibrated on. First build the calibration set in harness/film/calibration/: a 540 px proxy (under 2 MB, tracked) of each of the four cuts the owner rejected on 2026-11-15 (in the main checkout, read only, under harness/reports/reels: 2026-11-15/reel.mp4, 2026-11-15-test/reel.mp4, 2026-11-15-motion/motion_dark_v1_rejected.mp4 and 2026-11-15-motion/motion.mp4), a facts sidecar for each in the new schemas (cuts, text events, subject heights from the scout) and the owner words from harness/design/audits/2026-11-15_REEL_AUDIT.md section A. The piece 1 draft is the fifth case. Checks: length inside the format row; equal shot lengths (all within 15 percent, unless one take); the same subject at a similar size in over half the shots; dead shots (camera travel under 5 percent of the subject distance and 0 movers) held over 1.5 s, or more than one; repeated frames outside a declared hold; subject size and margins from the scout (30 to 55 percent of frame height, 6 percent from an edge, horizon under 1 degree); a dark or empty first frame; the hook line missing at the hook time of the format; a still held over 2 beats or shown above native size; over 2 styled transitions in 25 s. stillnessOf is deleted. Core rule: nothing under cutroom/ may name this project or its paths (the guard test), and every core test runs on the demo project with no game. Files: the film lane edits only cutroom/, harness/film/, game/cine, game/data/cine, game/debug/reel_*.gd and the crew agent files; shared files (project.godot, scenarios.json, GAME_HOOKS.md, ARCHITECTURE.md, READ_MAP.md, package.json, the merge check area list) take small appends only; it never edits game/world, game/render, game/ai, game/vehicles, game/missions, game/ui or game/core/save.gd.",
       "accept": [
-        "Each of the 4 rejected cuts fails with at least one reason matching the owner's words in REEL_AUDIT.md section A (report sets reason and his words side by side, 4 of 4)",
-        "stillnessOf is deleted (grep 0); unit tests (vitest) with fixtures cover 10 or more checks",
-        "The first reel draft's result is printed check by check",
-        "A run on a 15 s cut takes under 60 s (printed)",
-        "docs/ARCHITECTURE.md and the READ_MAP area say what was added, and a one-line gotcha is in harness/state/knowledge/<area>.md",
-        "The command has a --help line or a usage line in its header, and a wrong flag prints it and exits non-zero"
+        "Each of the 4 rejected cuts fails with at least one reason matching the owner words (the report sets reason and words side by side, 4 of 4)",
+        "The piece 1 draft result is printed check by check, and every check names its case (0 checks without a case)",
+        "A run on a 15 s cut takes under 60 s (printed with the load)"
       ],
       "deps": [
         "P2-495"
