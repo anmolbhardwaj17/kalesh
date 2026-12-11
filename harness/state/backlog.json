@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-11T14:49:13.225Z",
+  "updated": "2026-12-11T14:49:16.797Z",
   "phases": [
     {
       "id": "P0",
@@ -21537,14 +21537,12 @@
     {
       "id": "P2-496",
       "phase": "P2X",
-      "title": "Reel reference board: frames and clips the critic compares against",
-      "desc": "Reel lane task (lane reel), no game run, no bake, no heavy lock: may run ahead in any free light slot. Replan RP-109. Replaces P2-177 (skipped 19 Nov). Pillar: 2 Filmi, never cheap. Audit R7; owner decision 3 as the owner set it (we build it from public trailers and creators, he does not supply one). 20 to 30 frames and 5 or 6 short clips (game trailers, solo developer devlog reels, Indian series title work, drone city films), kept local and gitignored in harness/assets/reel_refs/, each with its source URL, a one-line reason and its format and mood tags in harness/reels/reference.json. A pick sheet image and a Needs-you notice ask the owner to pick; the default set is used, marked unsigned, until he does.",
+      "title": "Reference board: frames and clips the critic compares against",
+      "desc": "Film lane task (lane reel, worktree .worktrees/reel). Parked in P2X until the owner OKs harness/design/VIDEO_ENGINE_PLAN.md; read that plan first, section 'The bar, and the checks'. Replan RP-199 (this ticket was rewritten; its id is kept because rule rows of harness/data/rules.json or later tickets point at it). Pillar: 2 Filmi, never cheap (one film toolset for marketing pieces, cutscene previs and mission intros). No game run, no heavy lock. Owner decision 3 as he set it: we build the board from public trailers and creators; he does not supply one. 20 to 30 frames and 5 or 6 short clips (game trailers, solo developer build stories, Indian series title work, drone city films), kept local and gitignored in harness/assets/film_refs/, each with its source URL, a one-line reason, its format row and its mood in harness/film/refs/reference.json. The critic packet takes 3 references of the format of the piece. A pick sheet image and a Needs-you notice ask the owner to pick; the default set is used, marked unsigned, until he does. Send no project or owner name to any outside service. Files: the film lane edits only cutroom/, harness/film/, game/cine, game/data/cine, game/debug/reel_*.gd and the crew agent files; shared files (project.godot, scenarios.json, GAME_HOOKS.md, ARCHITECTURE.md, READ_MAP.md, package.json, the merge check area list) take small appends only; it never edits game/world, game/render, game/ai, game/vehicles, game/missions, game/ui or game/core/save.gd.",
       "accept": [
-        "reference.json lists 20 to 30 frames and 5 or 6 clips, each with source, reason, format and mood (schema unit test)",
-        "Every brief format except postcard has 2 or more references (counts printed)",
-        "The pick sheet exists under 1600 px and the notice is on the dashboard (notice.mjs list shows it)",
-        "docs/ARCHITECTURE.md and the READ_MAP area say what was added, and a one-line gotcha is in harness/state/knowledge/<area>.md",
-        "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)"
+        "reference.json lists 20 to 30 frames and 5 or 6 clips, each with source, reason, format row and mood (schema unit test)",
+        "Each of short_vertical, teaser_wide and build_story has 4 or more references (counts printed)",
+        "The pick sheet is under 1600 px and read, and the notice is on the dashboard (node harness/bin/notice.mjs list shows it)"
       ],
       "deps": [
         "P2-486"
