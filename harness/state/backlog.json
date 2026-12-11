@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-11T01:11:11.928Z",
+  "updated": "2026-12-11T01:11:15.315Z",
   "phases": [
     {
       "id": "P0",
@@ -14030,9 +14030,11 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "todo",
+      "status": "skipped",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "skipped: replaced by the gameplay lane split P2-1144 (combat rules), P2-1145 (protection rules and no-combat zones), P2-1146 (fighter brain), planner REPLAN 2026-12-11"
+      ],
       "created": "2026-11-19T22:45:37.231Z",
       "model": "opus",
       "type": "system",
