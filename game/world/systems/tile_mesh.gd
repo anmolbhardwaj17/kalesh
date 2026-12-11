@@ -77,7 +77,8 @@ static func _flat(color: Color) -> StandardMaterial3D:
 ## outside the tile plus its margin (the magnitude rule, on the bounds the engine worked out).
 ## `uv2_fn` (optional) rewrites the UV2 array of each surface that has one (buildings.gd repaints the shell tints);
 ## `arrays_fn` (optional) rewrites each surface's arrays last (P2-350: buildings.gd cuts the folded shops' openings).
-static func build(tile: Dictionary, materials: Dictionary, only: Array, skip: Array, uv2_fn := Callable(), arrays_fn := Callable()) -> Dictionary:
+## `sink` (optional, P2-1190) gets [material, positions, normals, indices] of every surface (tile_casters.gd ground).
+static func build(tile: Dictionary, materials: Dictionary, only: Array, skip: Array, uv2_fn := Callable(), arrays_fn := Callable(), sink: Variant = null) -> Dictionary:
 	var mesh := ArrayMesh.new()
 	var triangles := 0
 	var surfaces := 0
@@ -104,6 +105,8 @@ static func build(tile: Dictionary, materials: Dictionary, only: Array, skip: Ar
 		if arrays_fn.is_valid():
 			arrays = arrays_fn.call(arrays)
 		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+		if sink is Array:
+			(sink as Array).append([material, arrays[Mesh.ARRAY_VERTEX], arrays[Mesh.ARRAY_NORMAL], arrays[Mesh.ARRAY_INDEX]])
 		mesh.surface_set_name(surfaces, str(m.name))
 		mesh.surface_set_material(surfaces, materials.get(material, materials[OTHER]))
 		surfaces += 1

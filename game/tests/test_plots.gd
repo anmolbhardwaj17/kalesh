@@ -124,12 +124,25 @@ func test_a_tile_record_builds_walls_vehicles_props_and_paint() -> void:
 	t.ok(steps == part.meshes.size(), "one node a step (%d steps for %d meshes)" % [steps, part.meshes.size()])
 	t.ok(root.get_child_count() == part.meshes.size(), "one node per mesh")
 	# a vehicle and its shadow come and go together: the vehicles cast their own shadow from the node that draws them
-	# (no shadow-only node anywhere) and switch whole at their range (no dithered fade)
+	# (no shadow-only node but the walls' casters) and switch whole at their range (no dithered fade)
 	for n: Node in root.get_children():
 		var gi := n as GeometryInstance3D
+		if String(n.name).begins_with("Plots_casters_"):
+			continue
 		t.ok(gi.cast_shadow != GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY, "%s draws what it shadows" % n.name)
 		if String(n.name).begins_with("Plots_vehicles_"):
 			t.ok(gi.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_ON and gi.visibility_range_fade_mode == GeometryInstance3D.VISIBILITY_RANGE_FADE_DISABLED, "the vehicles cast their shadow and switch whole")
+	# (P2-1190) the walls and props cast through one shadow-only mesh to the walls' range: the opaque surfaces merged,
+	# the grille and the shade net apart with their own cut materials; the drawn walls cast none
+	var sn := root.get_node_or_null("Plots_static_0_0") as GeometryInstance3D
+	var cn := root.get_node_or_null("Plots_casters_0_0") as MeshInstance3D
+	t.ok(sn != null and sn.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_OFF, "the drawn walls cast no shadow")
+	t.ok(cn != null and cn.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY and is_equal_approx(cn.visibility_range_end, sn.visibility_range_end), "the walls' casters are shadow only, to the walls' range")
+	var cm: ArrayMesh = cn.mesh if cn != null else null
+	var cut := {}
+	for i in (cm.get_surface_count() if cm != null else 0):
+		cut[cm.surface_get_material(i)] = true
+	t.ok(cm != null and cm.surface_get_material(0) == null and cut.has(sys.materials["fence_bars"]) and cut.has(sys.materials["fence_net"]) and cm.get_surface_count() < st.get_surface_count(), "one merged opaque surface plus the cut fence surfaces (%d against %d drawn)" % [cm.get_surface_count() if cm != null else -1, st.get_surface_count()])
 	t.ok(sys.info().vehicles == 2 and sys.info().tiles == 1, "info counts the live tile and its vehicles")
 	sys.dispose(tile, part)
 	t.ok(sys.info().tiles == 0 and sys.info().vehicles == 0, "dispose takes them back")

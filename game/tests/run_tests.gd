@@ -62,6 +62,7 @@ const SUITES := [
 	"res://tests/test_physics_bench.gd",
 	"res://tests/test_tiles.gd",
 	"res://tests/test_streaming.gd",
+	"res://tests/test_tile_casters.gd",
 	"res://tests/test_spawn_pins.gd",
 	"res://tests/test_access_routes.gd",
 	"res://tests/test_city_index.gd",
