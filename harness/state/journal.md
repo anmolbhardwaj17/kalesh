@@ -3827,3 +3827,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-11 08:13 refine R-194 closed by P2-1142: contrast test over six grounds passes; sheets read
 - 2026-12-11 08:14 [P2-1143] start (attempt 1): A stolen car that flees: the chaser's flee mode and the cop's pursuit drill COP1 from Connaught Place toward ITO
 - 2026-12-11 08:35 [P2-867] failed attempt 1: Reader round 2 blocked both at 10 m: kerb rail still pale and nearly gone in shade and dusk, no concrete kerb plinth as in photo add_05; median fence has one post and no foot or base rail, faint in shade and dusk. Work kept on branch task/P2-867-railings-fences.
+- 2026-12-11 08:35 [P2-867] start (attempt 2): Railings and fences (B8): wall_railing and cc_median_fence through the Blender path
